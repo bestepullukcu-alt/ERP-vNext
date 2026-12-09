@@ -1,0 +1,32 @@
+---
+status: kayıt — açık sorular (sahip kararı bekleniyor); bu belge karar vermez, paket yazımında çıkan soruları ve CT önerisini kayda geçirir
+opened: 2026-12-09
+module: MOD-0168
+work_package: MOD-0168-FU01 (Pre-Order Mobile Hardening) — taslak paket `execution/domains/commercial-suite/module-packs/MOD-0168-FU01-pre-order-mobile-hardening.md`
+decision_ids: K-PO-1…K-PO-5 (açık — Beste)
+parent_record: docs/records/decisions/2026-12/crm-mobile-faz-c-owner-decisions-01.md (K-FC-8…K-FC-11, K-FC-16, K-FC-17)
+---
+
+# MOD-0168-FU01 — sahip soruları (2026-12-09)
+
+> **Karar sahibi:** commercial-suite sahibi (Beste, K2). Sorular koordinatör (CT) tarafından paket yazımında çıkarıldı;
+> her birinde CT önerisi yazılı.
+> **Sınır:** Bu kayıt push, PR, birleştirme, kod ya da dağıtım izni değildir.
+
+## Kaynak
+
+- Faz C birinci tur kararları K-FC-8…K-FC-11 (Beste, 2026-12-07) — bu soruların hepsi o kararların bıraktığı boşluklardır.
+- Kod ölçümleri `origin/main` 7af2a36f7 (2026-12-09); atıflar paketin §4 ve §19'unda.
+- `verify_module_id.py . --check-id MOD-0168-FU01 --name "Pre-Order Mobile Hardening" --parent MOD-0168` → çıkış 0.
+
+## Açık sorular
+
+| Kimlik | Soru | CT önerisi | Neden | Pakette |
+|---|---|---|---|---|
+| K-PO-1 | K-FC-8 "eczanenin bağlı distribütörleri" veride neye karşılık gelir? | Eczaneden (kaynak) depoya (hedef) **etkin `served-by`** kurum ilişkisi (MOD-0150 `AccountRelationship`; durum `active`, geçerlilik tarihleri içinde, hedef `distributor` / `wholesaler`). Bağ yoksa tür süzgeci | Veri modelinde eczane → depo için başka alan yok (`Account` ve sipariş anlık görüntüsünde yok); `served-by` şablon setinde yönlü "hizmet alır" anlamıyla tanımlı | §4.1, AC-4 |
+| K-PO-2 | (a) Bölge ataması olmayan temsilciye eczane seçicisi ne döndürür? (b) Seçicinin dışındaki eczaneye sipariş oluşturulabilir mi? | (a) Kiracının bütün eczaneleri + `territoryStatus = unassigned` (my-accounts K-5 deseni). (b) Evet, bugünkü gibi — seçici UX süzgecidir, yetki kapısı değildir | (a) temsilci atamasız kalınca iş durmaz, ekran uyarır (ziyaret planlamadaki kararın aynısı). (b) oluşturma kuralını değiştirmek Web'i ve mevcut siparişleri etkiler; ayrı karar ister (§20) | §4.1, §2, AC-2 |
+| K-PO-3 | (a) Ürün seçicisi için CRM ucu yazılsın mı? (b) Geri çekmede onaycıya posta / bildirim gitsin mi? | (a) Hayır — mobil MDM `api/product-master/stockable-items`'ı Web gibi kullanır; temsilciye göre süzme yok (K-FC-8). (b) Hayır — onay görevi Work Center'dan düşer, e-posta bağlantısı açılırsa "geçersiz" görünür | (a) CRM ucu yalnız MDM'yi kopyalar; izin (`mdm.product-master.read`) temsilcide zaten gerekli. (b) yeni şablon 7 dil + Platform bildirim tohumu ister; görev kalktığı için onaycı yanlış iş yapmaz | §1, §4.4 |
+| K-PO-4 | Tekrar anahtarı nerede tutulsun? | K-FC-10'daki gibi sipariş kaydında, **partial filtreli tekil indeksle** (anahtarsız siparişler indekse girmez). Ön sipariş indekslerindeki "partial filtre yok" notunun tek istisnası olur | Ayrı koleksiyon ikinci yazım ve tutarlılık sorunu getirir; partial filtre CRM'de başka koleksiyonlarda kullanılıyor (`ux_accounts_tenant_code`) | §4.3 |
+| K-PO-5 | K-FC-10 "aynı anahtar + aynı gövde → ilk sonuç" nasıl uygulanır? | Yeniden oynatma: 201 + ilk siparişin **bugünkü hali** (saklanmış eski yanıt değil), komuttan önce bir okumayla — denetim kaydı yazmaz. Aynı anda gelen iki istekte kaybeden 409 `pre_order_idempotency_in_progress` alır ve tekrar dener | Ortak denetim iletici başarılı her komutu kaydeder; yeniden oynatma komut olursa bir oluşturma iki kez denetlenir. Eşzamanlı ikizde kaybedenin numarası harcanmış olabilir (silinen taslaktaki gibi geri verilmez) | §4.3, AC-15, AC-22 |
+
+Bu kayıt sahip cevabıyla güncellenir; cevap gelene kadar paket `draft` ve `runtime_code_allowed: false` kalır.
