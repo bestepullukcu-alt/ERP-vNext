@@ -11,7 +11,14 @@
   <data name="ClaimNumber" xml:space="preserve"><value>Numéro de réclamation</value></data>
   <data name="ClaimId" xml:space="preserve"><value>Identifiant de la réclamation</value></data>
   <data name="ShipmentId" xml:space="preserve"><value>Identifiant de l’expédition</value></data>
-  <data name="ShipmentIdHelp" xml:space="preserve"><value>Saisissez l’UUID de l’expédition.</value></data>
+  <data name="ShipmentSelect" xml:space="preserve"><value>Rechercher et sélectionner une expédition</value></data>
+  <data name="ShipmentPickerHelp" xml:space="preserve"><value>Recherchez par numéro d’expédition ou document source.</value></data>
+  <data name="PickerSearching" xml:space="preserve"><value>Recherche…</value></data>
+  <data name="PickerNoResults" xml:space="preserve"><value>Aucune expédition correspondante.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>La liste n’a pas pu être chargée.</value></data>
+  <data name="OldRecord" xml:space="preserve"><value>Ancien enregistrement</value></data>
+  <data name="NameNotFound" xml:space="preserve"><value>Introuvable</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Nom indisponible</value></data>
   <data name="ClaimedAmount" xml:space="preserve"><value>Montant réclamé</value></data>
   <data name="CurrencyLabel" xml:space="preserve"><value>Devise</value></data>
   <data name="ClaimSummary" xml:space="preserve"><value>Résumé de la réclamation</value></data>
@@ -40,8 +47,6 @@
   <data name="ShipmentStatusClosed" xml:space="preserve"><value>Clôturée</value></data>
   <data name="ShipmentStatusCancelled" xml:space="preserve"><value>Annulée</value></data>
   <data name="FormTitleCreate" xml:space="preserve"><value>Nouvelle réclamation</value></data>
-  <data name="Resolve" xml:space="preserve"><value>Rechercher</value></data>
-  <data name="ResolveFirst" xml:space="preserve"><value>Recherchez l’expédition avant de créer la réclamation.</value></data>
   <data name="ShipmentNumber" xml:space="preserve"><value>Numéro d’expédition</value></data>
   <data name="ShipmentStatus" xml:space="preserve"><value>Statut de l’expédition</value></data>
   <data name="EligibilityNote" xml:space="preserve"><value>Une réclamation peut être créée pour les expéditions Expédiée, En transit, Livrée, Incident ou Clôturée.</value></data>
@@ -55,7 +60,7 @@
   <data name="EvidenceReference" xml:space="preserve"><value>Référence de justificatif</value></data>
   <data name="AddEvidenceReference" xml:space="preserve"><value>Ajouter une référence</value></data>
   <data name="RemoveEvidenceReference" xml:space="preserve"><value>Retirer la référence</value></data>
-  <data name="EvidenceHelp" xml:space="preserve"><value>Facultatif. Les références sont envoyées dans l’ordre affiché.</value></data>
+  <data name="EvidenceHelp" xml:space="preserve"><value>Facultatif. Saisissez une référence, p. ex. n° de constat de dommage, n° de CMR / bon de livraison, nom du fichier photo. Les références sont envoyées dans l’ordre affiché.</value></data>
   <data name="CreateClaim" xml:space="preserve"><value>Créer la réclamation</value></data>
   <data name="ClaimCreated" xml:space="preserve"><value>Réclamation créée.</value></data>
   <data name="ClaimCreateReplayed" xml:space="preserve"><value>Cette réclamation a déjà été créée par la même demande ; elle est affichée comme terminée.</value></data>

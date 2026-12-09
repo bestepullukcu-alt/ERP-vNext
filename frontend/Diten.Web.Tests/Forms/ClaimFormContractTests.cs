@@ -278,6 +278,68 @@ public sealed class ClaimFormContractTests
         }
     }
 
+    // ── WP-0187-PICK-01: shipment picker (CCC-1, CCC-15 S-4/S-7) and the evidence help (CCC-3) ─────────────────────
+
+    [Fact] // T-5: one eligible-status list for the adapter (ClaimViewModels.cs) and the page (index.js)
+    public void Eligible_status_lists_agree()
+    {
+        var script = Read("frontend/Diten.Web/wwwroot/assets/js/SupplyChain/Claims/index.js");
+        var match = Regex.Match(script, @"const ELIGIBLE_SHIPMENT_STATUSES = new Set\(\[(?<list>[^\]]*)\]\);");
+        Assert.True(match.Success);
+        var page = Regex.Matches(match.Groups["list"].Value, "'(?<s>[A-Za-z]+)'").Select(m => m.Groups["s"].Value).ToArray();
+        Assert.Equal(ClaimUiLifecycle.EligibleShipmentStatuses.Order(StringComparer.Ordinal), page.Order(StringComparer.Ordinal));
+        Assert.Equal(page.Length, page.Distinct(StringComparer.Ordinal).Count());
+    }
+
+    [Fact] // T-6
+    public void Create_form_has_a_shipment_picker_not_a_uuid_input()
+    {
+        var form = Read($"{ViewDir}/_CreateEditOffcanvas.cshtml");
+        Assert.Contains("<select id=\"claimShipmentId\" class=\"form-select\" data-placeholder=\"@Localizer[\"ShipmentSelect\"]\" aria-describedby=\"claimShipmentIdHelp\"></select>", form);
+        Assert.DoesNotMatch(new Regex(@"<input[^>]*id=""claimShipmentId"""), form);
+        Assert.DoesNotContain("btnResolveShipment", form);
+        Assert.Contains("<div id=\"claimShipmentIdHelp\" class=\"form-text\">@Localizer[\"ShipmentPickerHelp\"]</div>", form);
+        Assert.DoesNotContain("ShipmentIdHelp\"]", form);
+        foreach (var kept in new[] { "id=\"claimShipmentResolved\"", "id=\"claimEligibilityNote\"", "id=\"claimIneligibleNote\"", "id=\"claimLinkCarrier\"" })
+        {
+            Assert.Contains(kept, form);
+        }
+    }
+
+    [Fact] // T-9
+    public void Filter_has_a_shipment_picker_not_a_uuid_input()
+    {
+        var filter = Read($"{ViewDir}/_Filter.cshtml");
+        Assert.Contains("<select id=\"filterShipmentId\" class=\"form-select form-select-sm\" data-placeholder=\"@Localizer[\"ShipmentSelect\"]\"></select>", filter);
+        Assert.DoesNotMatch(new Regex(@"<input[^>]*id=""filterShipmentId"""), filter);
+        Assert.DoesNotContain("filterShipmentIdHelp", filter);
+    }
+
+    [Fact] // T-7
+    public void Evidence_help_names_examples_and_old_keys_are_gone()
+    {
+        var english = Resx($"{ResxDir}/ClaimsIndex.en.resx");
+        var turkish = Resx($"{ResxDir}/ClaimsIndex.tr.resx");
+        Assert.Contains("CMR", english["EvidenceHelp"]);
+        Assert.Contains("tutanak", turkish["EvidenceHelp"]);
+        Assert.Contains("irsaliye", turkish["EvidenceHelp"]);
+        // The search matches the shipment number or source document only; a row shows the customer, the search never
+        // promises it (ReturnFormContractTests.cs:310-311 pattern).
+        Assert.DoesNotMatch(new Regex("(?i)customer name"), english["ShipmentPickerHelp"]);
+        foreach (var language in Languages)
+        {
+            var rows = Resx($"{ResxDir}/ClaimsIndex.{language}.resx");
+            foreach (var gone in new[] { "ShipmentIdHelp", "Resolve", "ResolveFirst" })
+            {
+                Assert.False(rows.ContainsKey(gone), $"{language}: {gone}");
+            }
+            foreach (var added in new[] { "ShipmentSelect", "ShipmentPickerHelp", "PickerSearching", "PickerNoResults", "PickerUnavailable", "OldRecord", "NameNotFound", "NameUnavailable" })
+            {
+                Assert.True(rows.ContainsKey(added), $"{language}: {added}");
+            }
+        }
+    }
+
     private static Dictionary<string, string> Resx(string path) =>
         XDocument.Load(Path.Combine(Root(), path)).Root!.Elements("data")
             .ToDictionary(e => e.Attribute("name")!.Value, e => e.Element("value")?.Value ?? string.Empty, StringComparer.Ordinal);

@@ -387,7 +387,7 @@ public sealed class SupplyChainReturnsController : Controller
     }
 
     // ── r10 read helpers ─────────────────────────────────────────────────────────────────────────────────────────
-    internal const string CrmAccountRead = "crm.account.read";
+    internal const string CrmAccountRead = Diten.Web.Models.SupplyChain.Shipments.ShipmentCustomerNames.CrmAccountRead;
     internal const string QuarantineHoldsRead = "quarantine.holds.read";
     internal const int PickerPageSize = 20;
     internal const int LocationLayerPageSize = 200;
@@ -468,17 +468,22 @@ public sealed class SupplyChainReturnsController : Controller
         private readonly Dictionary<string, Task<JsonObject>> _cache = new(StringComparer.Ordinal);
         private readonly object _sync = new();
 
+        // WP-0187-PICK-01 §2.7 (CCC-16): the customer rule lives in the shared ShipmentCustomerNames; it reads with this
+        // controller's header policy and shares this gate, so a request still has at most four concurrent reads.
+        private Diten.Web.Models.SupplyChain.Shipments.ShipmentCustomerNames? _customers;
+
         public Task<JsonObject> CustomerAsync(string? customerRef, CancellationToken ct)
         {
-            if (string.IsNullOrEmpty(customerRef)) return Task.FromResult(new JsonObject { ["state"] = "oldRecord" });
-            if (!Diten.Web.Models.SupplyChain.Shipments.ShipmentCustomer.IsCustomerRef(customerRef)) return Task.FromResult(new JsonObject { ["state"] = "notFound" });
-            return Once("c:" + customerRef, null, async () =>
+            Diten.Web.Models.SupplyChain.Shipments.ShipmentCustomerNames customers;
+            lock (_sync)
             {
-                var reply = await owner.GatewayGetAsync($"/api/crm/accounts/{customerRef}", scope, ct);
-                if (reply.Status == StatusCodes.Status404NotFound) return new JsonObject { ["state"] = "notFound" };
-                var account = reply.Status == StatusCodes.Status200OK ? Diten.Web.Models.SupplyChain.Shipments.ShipmentCustomer.ReadDetail(reply.Body) : null;
-                return account is null ? new JsonObject { ["state"] = "unavailable" } : new JsonObject { ["state"] = "resolved", ["name"] = account.Name, ["code"] = account.Code };
-            });
+                customers = _customers ??= new(async (path, token) =>
+                {
+                    var reply = await owner.GatewayGetAsync(path, scope, token);
+                    return (reply.Status, reply.Body);
+                }, _gate);
+            }
+            return customers.CustomerAsync(customerRef, ct);
         }
 
         public Task<JsonObject> LocationAsync(string locationId, CancellationToken ct) => Once("l:" + locationId, locationId, async () =>

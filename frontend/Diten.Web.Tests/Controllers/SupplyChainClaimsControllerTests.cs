@@ -294,6 +294,198 @@ public sealed class SupplyChainClaimsControllerTests
         Assert.Empty(handler.Requests);
     }
 
+    // ── WP-0187-PICK-01 eligible-shipment picker (§2.1; K-AC-1…K-AC-4) ──────────────────────────────────────────
+
+    private const string CrmRead = "crm.account.read";
+    private const string ShipmentPath = "http://localhost:5000/api/shipment-bundle/shipments?";
+    private const string CrmPath = "http://localhost:5000/api/crm/accounts/";
+    private const string CustomerA = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+    private const string CustomerB = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+    private const string CustomerC = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+
+    // T-3: the five claim-eligible statuses as a fixed array — the single source itself is a sabotage target (PS-4/PS-5).
+    private static readonly string[] ClaimEligibleStatuses = ["Dispatched", "InTransit", "Delivered", "Exception", "Closed"];
+
+    private static string Page(int filteredTotal, params string[] rows) =>
+        $"{{\"items\":[{string.Join(',', rows)}],\"total\":{filteredTotal},\"filteredTotal\":{filteredTotal},\"contractVersion\":\"v1\"}}";
+
+    private static string Row(string shipmentId, string? customerRef = null, string number = "SHP-1", string status = "Delivered") =>
+        $"{{\"shipmentId\":\"{shipmentId}\",\"shipmentNumber\":\"{number}\",\"status\":\"{status}\",\"plannedShipAt\":\"2026-12-01T08:00:00Z\","
+        + $"\"plannedDeliverAt\":\"2026-12-02T08:00:00Z\",\"carrierId\":\"{Carrier:D}\",\"lifecycleCorrelationId\":\"{Root:D}\""
+        + (customerRef is null ? string.Empty : $",\"customerRef\":\"{customerRef}\"") + "}";
+
+    private static JsonElement Body(IActionResult result)
+    {
+        var content = Assert.IsType<ContentResult>(result);
+        Assert.Equal(StatusCodes.Status200OK, content.StatusCode);
+        return JsonDocument.Parse(content.Content!).RootElement.Clone();
+    }
+
+    private static Dictionary<string, string> QueryOf(string uri) =>
+        new Uri(uri).Query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries)
+            .Select(pair => pair.Split('=', 2))
+            .ToDictionary(pair => pair[0], pair => Uri.UnescapeDataString(pair.Length > 1 ? pair[1] : string.Empty), StringComparer.Ordinal);
+
+    [Theory] // T-1 (K-AC-2; PS-1, PS-2)
+    [InlineData(false, new[] { Create })]
+    [InlineData(false, new[] { ShipmentRead })]
+    [InlineData(false, new string[0])]
+    [InlineData(false, new[] { Read, ShipmentRead })]   // the create picker needs .create, not .read
+    [InlineData(true, new[] { Read })]
+    [InlineData(true, new[] { ShipmentRead })]
+    [InlineData(true, new[] { Create, ShipmentRead })]   // the filter picker needs .read
+    public async Task Eligible_shipments_needs_create_and_shipments_read(bool any, string[] permissions)
+    {
+        var handler = new CaptureHandler(_ => throw new InvalidOperationException("must not be called"));
+        var result = await CreateController(handler, permissions).EligibleShipments(null, 1, any, CancellationToken.None);
+        AssertFailure(result, StatusCodes.Status403Forbidden, "FORBIDDEN");
+        Assert.Empty(handler.Requests);
+    }
+
+    [Fact] // T-2 (K-AC-1; PS-3)
+    public async Task Eligible_shipments_scope_rides_headers_only()
+    {
+        var handler = new CaptureHandler(request => request.Uri.StartsWith(CrmPath, StringComparison.Ordinal)
+            ? Json(HttpStatusCode.OK, "{\"data\":{\"accountName\":\"Acme\",\"accountCode\":\"C-1\"}}")
+            : Json(HttpStatusCode.OK, Page(1, Row(Shipment.ToString("D"), CustomerA))));
+        var result = await CreateController(handler, [Read, ShipmentRead, CrmRead]).EligibleShipments(null, 1, true, CancellationToken.None);
+
+        Body(result);
+        Assert.Equal(2, handler.Requests.Count);
+        Assert.Contains(handler.Requests, r => r.Uri.StartsWith(ShipmentPath, StringComparison.Ordinal));
+        Assert.Contains(handler.Requests, r => r.Uri == CrmPath + CustomerA);
+        Assert.All(handler.Requests, request =>
+        {
+            Assert.DoesNotContain("legalEntityId", request.Uri, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("tenantId", request.Uri, StringComparison.OrdinalIgnoreCase);
+            Assert.Equal("Bearer test-token", request.Headers["Authorization"]);
+            Assert.Equal(Tenant.ToString("D"), request.Headers["X-Tenant-Id"]);
+            Assert.Equal(LegalEntity.ToString("D"), request.Headers["X-Legal-Entity-Id"]);
+            Assert.Equal(Trace.ToString("D"), request.Headers["X-Correlation-Id"]);
+        });
+
+        var noCompany = new CaptureHandler(_ => throw new InvalidOperationException("must not be called"));
+        AssertFailure(await CreateController(noCompany, [Create, ShipmentRead], withLegalEntity: false)
+            .EligibleShipments(null, 1, false, CancellationToken.None), StatusCodes.Status400BadRequest, "INVALID_REQUEST");
+        Assert.Empty(noCompany.Requests);
+
+        var noTenant = new CaptureHandler(_ => throw new InvalidOperationException("must not be called"));
+        AssertFailure(await CreateController(noTenant, [Create, ShipmentRead], withTenant: false)
+            .EligibleShipments(null, 1, false, CancellationToken.None), StatusCodes.Status403Forbidden, "FORBIDDEN");
+        Assert.Empty(noTenant.Requests);
+    }
+
+    [Fact] // T-3 (K-AC-3; PS-4, PS-5, PS-6)
+    public async Task Eligible_shipments_queries_each_claim_eligible_status_once()
+    {
+        var create = new CaptureHandler(_ => Json(HttpStatusCode.OK, Page(0)));
+        Body(await CreateController(create, [Create, ShipmentRead]).EligibleShipments(" 0042 ", 2, false, CancellationToken.None));
+        Assert.Equal(ClaimEligibleStatuses.Length, create.Requests.Count);
+        Assert.Equal(ClaimEligibleStatuses, create.Requests.Select(r => QueryOf(r.Uri)["status"]).ToArray());
+        Assert.All(create.Requests, request =>
+        {
+            Assert.StartsWith(ShipmentPath, request.Uri, StringComparison.Ordinal);
+            var query = QueryOf(request.Uri);
+            Assert.Equal("2", query["page"]);
+            Assert.Equal("20", query["pageSize"]);
+            Assert.Equal("plannedShipAt", query["orderBy"]);
+            Assert.Equal("desc", query["orderDir"]);
+            Assert.Equal("0042", query["search"]);
+            Assert.Equal(new[] { "page", "pageSize", "orderBy", "orderDir", "status", "search" }, query.Keys.ToArray());
+        });
+
+        var filter = new CaptureHandler(_ => Json(HttpStatusCode.OK, Page(0)));
+        Body(await CreateController(filter, [Read, ShipmentRead]).EligibleShipments("a&b", 1, true, CancellationToken.None));
+        var only = Assert.Single(filter.Requests);
+        Assert.False(QueryOf(only.Uri).ContainsKey("status"));
+        Assert.Contains("search=a%26b", only.Uri, StringComparison.Ordinal);
+
+        var blank = new CaptureHandler(_ => Json(HttpStatusCode.OK, Page(0)));
+        Body(await CreateController(blank, [Read, ShipmentRead]).EligibleShipments("   ", 1, true, CancellationToken.None));
+        Assert.False(QueryOf(Assert.Single(blank.Requests).Uri).ContainsKey("search"));
+
+        foreach (var (search, page) in new (string?, int)[] { (null, 0), (null, 51), (new string('9', 101), 1) })
+        {
+            var refused = new CaptureHandler(_ => throw new InvalidOperationException("must not be called"));
+            AssertFailure(await CreateController(refused, [Create, ShipmentRead]).EligibleShipments(search, page, false, CancellationToken.None),
+                StatusCodes.Status400BadRequest, "INVALID_REQUEST");
+            Assert.Empty(refused.Requests);
+        }
+    }
+
+    [Fact] // T-4 (K-AC-4; PS-7)
+    public async Task Eligible_shipments_projects_five_fields_and_never_the_root()
+    {
+        var handler = new CaptureHandler(_ => Json(HttpStatusCode.OK,
+            Page(25, Row(Shipment.ToString("D"), CustomerA), Row("not-a-uuid", CustomerA, "SHP-X"))));
+        var body = Body(await CreateController(handler, [Read, ShipmentRead]).EligibleShipments(null, 1, true, CancellationToken.None));
+
+        Assert.Equal(new[] { "items", "hasMore" }, body.EnumerateObject().Select(p => p.Name).ToArray());
+        Assert.True(body.GetProperty("hasMore").GetBoolean()); // 1 × 20 < 25
+        var item = Assert.Single(body.GetProperty("items").EnumerateArray());
+        Assert.Equal(new[] { "id", "number", "date", "status", "customer" }, item.EnumerateObject().Select(p => p.Name).ToArray());
+        Assert.Equal(Shipment.ToString("D"), item.GetProperty("id").GetString());
+        Assert.Equal("SHP-1", item.GetProperty("number").GetString());
+        Assert.Equal("2026-12-02T08:00:00Z", item.GetProperty("date").GetString());
+        Assert.Equal("Delivered", item.GetProperty("status").GetString());
+        var text = body.GetRawText();
+        foreach (var leak in new[] { Root.ToString("D"), Carrier.ToString("D"), CustomerA, "lifecycleCorrelationId", "carrierId", "customerRef", "SHP-X" })
+        {
+            Assert.DoesNotContain(leak, text);
+        }
+
+        var down = new CaptureHandler(_ => new HttpResponseMessage(HttpStatusCode.BadGateway) { Content = new StringContent(string.Empty) });
+        AssertFailure(await CreateController(down, [Read, ShipmentRead]).EligibleShipments(null, 1, true, CancellationToken.None),
+            StatusCodes.Status503ServiceUnavailable, "CLAIM_REFERENCE_UNAVAILABLE");
+        var broken = new CaptureHandler(_ => Json(HttpStatusCode.OK, "{\"items\":{}}"));
+        AssertFailure(await CreateController(broken, [Read, ShipmentRead]).EligibleShipments(null, 1, true, CancellationToken.None),
+            StatusCodes.Status503ServiceUnavailable, "CLAIM_REFERENCE_UNAVAILABLE");
+        var denied = new CaptureHandler(_ => Json(HttpStatusCode.Forbidden, "{\"error\":{\"code\":\"SECRET\"}}"));
+        var deniedBody = AssertFailure(await CreateController(denied, [Read, ShipmentRead]).EligibleShipments(null, 1, true, CancellationToken.None),
+            StatusCodes.Status403Forbidden, "FORBIDDEN");
+        Assert.DoesNotContain("SECRET", deniedBody);
+    }
+
+    [Fact] // T-8 (K-AC-2 CRM half; PS-8, PS-9, PS-10, PS-11)
+    public async Task Eligible_shipments_customer_follows_crm_permission_and_states()
+    {
+        const string upper = "DDDDDDDD-DDDD-4DDD-8DDD-DDDDDDDDDDDD";
+        var ids = Enumerable.Range(1, 7).Select(i => new Guid(i, 0, 0, new byte[8]).ToString("D")).ToArray();
+        var page = Page(7,
+            Row(ids[0]),                     // no customerRef → oldRecord
+            Row(ids[1], upper),              // upper case → notFound, no CRM call
+            Row(ids[2], "broken"),           // malformed → notFound, no CRM call
+            Row(ids[3], CustomerA),          // CRM 404 → notFound
+            Row(ids[4], CustomerB),          // CRM 200 → resolved
+            Row(ids[5], CustomerC),          // CRM 503 → unavailable, the row stays
+            Row(ids[6], CustomerB));         // same customerRef → one CRM read
+        HttpResponseMessage Respond(CapturedRequest request) => request.Uri switch
+        {
+            CrmPath + CustomerA => Json(HttpStatusCode.NotFound, "{}"),
+            CrmPath + CustomerB => Json(HttpStatusCode.OK, "{\"data\":{\"accountName\":\"Acme Ltd\",\"accountCode\":\"C-042\"}}"),
+            CrmPath + CustomerC => Json(HttpStatusCode.ServiceUnavailable, "{}"),
+            _ when request.Uri.StartsWith(CrmPath, StringComparison.Ordinal) => throw new InvalidOperationException("unexpected CRM read " + request.Uri),
+            _ => Json(HttpStatusCode.OK, page)
+        };
+
+        var withoutCrm = new CaptureHandler(Respond);
+        var plain = Body(await CreateController(withoutCrm, [Read, ShipmentRead]).EligibleShipments(null, 1, true, CancellationToken.None));
+        Assert.All(plain.GetProperty("items").EnumerateArray(), item => Assert.Equal(JsonValueKind.Null, item.GetProperty("customer").ValueKind));
+        Assert.DoesNotContain(withoutCrm.Requests, r => r.Uri.StartsWith(CrmPath, StringComparison.Ordinal));
+
+        var withCrm = new CaptureHandler(Respond);
+        var body = Body(await CreateController(withCrm, [Read, ShipmentRead, CrmRead]).EligibleShipments(null, 1, true, CancellationToken.None));
+        var customers = body.GetProperty("items").EnumerateArray().Select(item => item.GetProperty("customer")).ToArray();
+        Assert.Equal(7, customers.Length);
+        Assert.Equal(new[] { "oldRecord", "notFound", "notFound", "notFound", "resolved", "unavailable", "resolved" },
+            customers.Select(c => c.GetProperty("state").GetString()).ToArray());
+        Assert.Equal("Acme Ltd", customers[4].GetProperty("name").GetString());
+        Assert.Equal("C-042", customers[4].GetProperty("code").GetString());
+        Assert.Equal(customers[4].GetRawText(), customers[6].GetRawText());
+        var crmReads = withCrm.Requests.Where(r => r.Uri.StartsWith(CrmPath, StringComparison.Ordinal)).Select(r => r.Uri).OrderBy(u => u, StringComparer.Ordinal).ToArray();
+        Assert.Equal(new[] { CrmPath + CustomerA, CrmPath + CustomerB, CrmPath + CustomerC }, crmReads);
+    }
+
     // ── Route surface (W-01 frontend half; CU-SCR-02/03; §32.3) ─────────────────────────────────────────────────
 
     [Fact]
@@ -310,7 +502,7 @@ public sealed class SupplyChainClaimsControllerTests
     }
 
     [Fact]
-    public void Adapter_surface_is_exactly_the_four_bound_operations()
+    public void Adapter_surface_is_exactly_the_four_bound_operations_and_the_shipment_picker()
     {
         var routes = Actions()
             .SelectMany(m => m.GetCustomAttributes<HttpMethodAttribute>().Select(a => $"{string.Join(',', a.HttpMethods)} {a.Template}"))
@@ -320,6 +512,7 @@ public sealed class SupplyChainClaimsControllerTests
         Assert.Equal(new[]
         {
             "GET api",
+            "GET api/eligible-shipments",
             "GET api/shipments/{shipmentId:guid}",
             "POST api",
             "POST api/{claimId:guid}/transition"
@@ -367,7 +560,8 @@ public sealed class SupplyChainClaimsControllerTests
     }
 
     private static SupplyChainClaimsController CreateController(CaptureHandler handler, string[] permissions,
-        string? body = null, string? idempotencyKey = null, string contentType = "application/json")
+        string? body = null, string? idempotencyKey = null, string contentType = "application/json",
+        bool withLegalEntity = true, bool withTenant = true)
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
             { ["GatewayUrl"] = "http://localhost:5000" }).Build();
@@ -376,15 +570,15 @@ public sealed class SupplyChainClaimsControllerTests
         var claims = new List<Claim>
         {
             new(ClaimTypes.NameIdentifier, "claims-tester"),
-            new("tenant_id", Tenant.ToString("D")),
             new("legal_entity_id", LegalEntity.ToString("D"))
         };
+        if (withTenant) claims.Add(new Claim("tenant_id", Tenant.ToString("D")));
         claims.AddRange(permissions.Select(permission => new Claim("permission", permission)));
         var context = new DefaultHttpContext { User = new ClaimsPrincipal(new ClaimsIdentity(claims, "test")) };
         // R-2 (SHIPMENT-BUNDLE 3.2.0): the adapter reads LegalEntityId from the query, not the token, so the
         // harness sends what the page sends. The adapter builds the downstream query from bound action
         // parameters only, so this key never reaches the gateway.
-        context.Request.QueryString = new QueryString("?legalEntityId=" + LegalEntity.ToString("D"));
+        if (withLegalEntity) context.Request.QueryString = new QueryString("?legalEntityId=" + LegalEntity.ToString("D"));
         context.Request.Headers.Cookie = "access_token=test-token";
         context.Request.Headers["X-Correlation-Id"] = Trace.ToString("D");
         if (idempotencyKey is not null) context.Request.Headers["Idempotency-Key"] = idempotencyKey;
@@ -417,7 +611,7 @@ public sealed class SupplyChainClaimsControllerTests
             foreach (var header in request.Headers) headers[header.Key] = string.Join(',', header.Value);
             var body = request.Content is null ? string.Empty : await request.Content.ReadAsStringAsync(cancellationToken);
             var captured = new CapturedRequest(request.Method, request.RequestUri?.ToString() ?? string.Empty, headers, body);
-            Requests.Add(captured);
+            lock (Requests) Requests.Add(captured); // the picker's customer reads run concurrently
             return responder(captured);
         }
     }

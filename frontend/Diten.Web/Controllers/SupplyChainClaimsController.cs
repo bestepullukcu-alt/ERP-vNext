@@ -1,7 +1,9 @@
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Diten.Web.Models.SupplyChain.Claims;
+using Diten.Web.Models.SupplyChain.Shipments;
 using Diten.Web.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -15,6 +17,8 @@ namespace Diten.Web.Controllers;
 //
 // Browser → this controller → Gateway (GatewayUrl) → SupplyChain. The browser never calls the Gateway or holds a token.
 // Bound operations only: queryClaims, createClaim, transitionClaim, and Shipment-owned getShipment read-only.
+// WP-0187-PICK-01 (CCC-1, CCC-16): + GET api/eligible-shipments — read-only Shipment-owned queryShipments and the CRM
+// account name (shared ShipmentCustomerNames) for the shipment picker; Shipment lookup header policy.
 // No by-ID Claim GET, no detail page, no edit/delete/bulk/import/export route.
 //
 // Header policy (pack §32.4):
@@ -35,6 +39,8 @@ public sealed class SupplyChainClaimsController : Controller
     private const string IdempotencyHeader = "Idempotency-Key";
     private const string ClaimsPath = "/api/shipment-bundle/claims";
     private const string ShipmentsPath = "/api/shipment-bundle/shipments";
+    private const int PickerPageSize = 20;            // queryShipments pageSize per call (Returns picker precedent)
+    private const int PickerSearchMaxLength = 100;    // SHIPMENT-BUNDLE queryShipments search maxLength
 
     // The 18 published Claims codes (annex D187-05, pack §32.8). The adapter never relays a code outside this set.
     private static readonly HashSet<string> PublishedCodes = new(StringComparer.Ordinal)
@@ -102,6 +108,78 @@ public sealed class SupplyChainClaimsController : Controller
 
         Response.Headers[CorrelationHeader] = trace.ToString("D");
         return new JsonResult(ClaimShipmentProjection.From(lookup.Detail), _jsonOptions);
+    }
+
+    // ── WP-0187-PICK-01 (CCC-1) eligible-shipment picker: GET api/eligible-shipments?search=&page=&any= → queryShipments ──
+    // Create (any=false): .create + shipments.read, one call per claim-eligible status (CCC-15 S-2; the list is
+    // ClaimUiLifecycle.EligibleShipmentStatuses). List filter (any=true): .read + shipments.read, one call, no status.
+    // Rows carry id (option value), number, date, status and the customer (shared ShipmentCustomerNames, CCC-16) — never
+    // customerRef, the lifecycle root or the carrier; no per-row getShipment. Without crm.account.read: customer null.
+    [HttpGet("api/eligible-shipments")]
+    [JsonAdapterEndpoint]
+    public async Task<IActionResult> EligibleShipments([FromQuery] string? search, [FromQuery] int page = 1,
+        [FromQuery] bool any = false, CancellationToken cancellationToken = default)
+    {
+        var allowed = any ? HasPermission(ClaimUiPermissions.Read) : HasPermission(ClaimUiPermissions.Create);
+        if (!allowed || !HasPermission(ClaimUiPermissions.ShipmentRead))
+        {
+            return ContractFailure(StatusCodes.Status403Forbidden, "FORBIDDEN");
+        }
+
+        if (page is < 1 or > 50 || (search?.Length ?? 0) > PickerSearchMaxLength)
+        {
+            return ContractFailure(StatusCodes.Status400BadRequest, "INVALID_REQUEST");
+        }
+
+        if (!TryGetToken(out var token)) return ContractFailure(StatusCodes.Status401Unauthorized, "UNAUTHENTICATED");
+        if (!TryGetBrowserTrace(out var trace)) return ContractFailure(StatusCodes.Status400BadRequest, "INVALID_REQUEST");
+        if (!TryResolveScopeClaim(["tenant_id", "tenantId"], "/tenantId", out var tenantId))
+        {
+            return ContractFailure(StatusCodes.Status403Forbidden, "FORBIDDEN");
+        }
+        if (!LegalEntityScopeRequest.TryResolve(Request, out var legalEntityId))
+        {
+            return ContractFailure(StatusCodes.Status400BadRequest, "INVALID_REQUEST");
+        }
+
+        Task<(int Status, string Body)> Read(string pathAndQuery, CancellationToken ct) =>
+            PickerGatewayGetAsync(pathAndQuery, token, tenantId, legalEntityId, trace, ct);
+
+        var filter = string.IsNullOrWhiteSpace(search) ? string.Empty : "&search=" + Uri.EscapeDataString(search.Trim());
+        var statuses = any ? new string?[] { null } : ClaimUiLifecycle.EligibleShipmentStatuses.ToArray<string?>();
+        var rows = new List<JsonObject>();
+        var more = false;
+        foreach (var status in statuses)
+        {
+            var query = $"page={page}&pageSize={PickerPageSize}&orderBy=plannedShipAt&orderDir=desc"
+                        + (status is null ? string.Empty : "&status=" + Uri.EscapeDataString(status)) + filter;
+            var reply = await Read($"{ShipmentsPath}?{query}", cancellationToken);
+            if (reply.Status != StatusCodes.Status200OK) return PickerFailure(reply.Status);
+            if (ParseObject(reply.Body) is not { } body || body["items"] is not JsonArray items)
+            {
+                return ContractFailure(StatusCodes.Status503ServiceUnavailable, "CLAIM_REFERENCE_UNAVAILABLE");
+            }
+            rows.AddRange(items.OfType<JsonObject>().Where(row => Guid.TryParseExact(Str(row, "shipmentId"), "D", out _)));
+            more |= (long)page * PickerPageSize < (Num(body, "filteredTotal") ?? Num(body, "total") ?? 0);
+        }
+
+        var names = HasPermission(ShipmentCustomerNames.CrmAccountRead) ? new ShipmentCustomerNames(Read) : null;
+        var answer = await Task.WhenAll(rows.Select(async row => (JsonNode?)new JsonObject
+        {
+            ["id"] = Str(row, "shipmentId"),
+            ["number"] = Str(row, "shipmentNumber"),
+            ["date"] = Str(row, "plannedDeliverAt") ?? Str(row, "plannedShipAt"),
+            ["status"] = Str(row, "status"),
+            ["customer"] = names is null ? null : (await names.CustomerAsync(Str(row, "customerRef"), cancellationToken)).DeepClone()
+        }));
+
+        Response.Headers[CorrelationHeader] = trace.ToString("D");
+        return new ContentResult
+        {
+            StatusCode = StatusCodes.Status200OK,
+            ContentType = "application/json",
+            Content = new JsonObject { ["items"] = new JsonArray(answer), ["hasMore"] = more }.ToJsonString()
+        };
     }
 
     // ── Create adapter: POST /SupplyChain/Claims/api → root via getShipment → POST /api/shipment-bundle/claims ─────
@@ -340,6 +418,60 @@ public sealed class SupplyChainClaimsController : Controller
             return new(default, ContractFailure(StatusCodes.Status503ServiceUnavailable, "CLAIM_REFERENCE_UNAVAILABLE"));
         }
     }
+
+    /// <summary>
+    /// A picker read (queryShipments or a CRM account) through the Gateway with the Shipment lookup header policy: the
+    /// caller's token, X-Tenant-Id from the JWT, X-Legal-Entity-Id from ?legalEntityId=, the browser trace; no scope key in
+    /// the query. Status 0 = unreachable. Only the status and the trace are logged, never the body (RB-26).
+    /// </summary>
+    private async Task<(int Status, string Body)> PickerGatewayGetAsync(string pathAndQuery, string token, Guid tenantId,
+        Guid legalEntityId, Guid trace, CancellationToken cancellationToken)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, _gatewayUrl + pathAndQuery);
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        request.Headers.TryAddWithoutValidation(TenantHeader, tenantId.ToString("D"));
+        request.Headers.TryAddWithoutValidation(LegalEntityHeader, legalEntityId.ToString("D"));
+        request.Headers.TryAddWithoutValidation(CorrelationHeader, trace.ToString("D"));
+        try
+        {
+            using var response = await _httpClient.SendAsync(request, cancellationToken);
+            var body = await response.Content.ReadAsStringAsync(cancellationToken);
+            _logger.LogInformation("Claims picker read answered {StatusCode}. Trace {Trace}.", (int)response.StatusCode, trace);
+            return ((int)response.StatusCode, body);
+        }
+        catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            _logger.LogWarning("Claims picker read timed out. Trace {Trace}.", trace);
+        }
+        catch (HttpRequestException)
+        {
+            _logger.LogWarning("Claims picker read failed: Gateway unreachable. Trace {Trace}.", trace);
+        }
+        return (0, string.Empty);
+    }
+
+    /// <summary>Gateway 401/403 keep their code; 5xx or unreachable → 503 CLAIM_REFERENCE_UNAVAILABLE; other → 400.</summary>
+    private IActionResult PickerFailure(int status) => status switch
+    {
+        StatusCodes.Status401Unauthorized => ContractFailure(status, "UNAUTHENTICATED"),
+        StatusCodes.Status403Forbidden => ContractFailure(status, "FORBIDDEN"),
+        0 or >= 500 => ContractFailure(StatusCodes.Status503ServiceUnavailable, "CLAIM_REFERENCE_UNAVAILABLE"),
+        _ => ContractFailure(StatusCodes.Status400BadRequest, "INVALID_REQUEST")
+    };
+
+    private static JsonObject? ParseObject(string text)
+    {
+        try { return JsonNode.Parse(text) as JsonObject; }
+        catch (JsonException) { return null; }
+    }
+
+    private static string? Str(JsonObject node, string name) =>
+        node[name]?.GetValueKind() == JsonValueKind.String ? node[name]!.GetValue<string>() : null;
+
+    private static long? Num(JsonObject node, string name) =>
+        node[name] is JsonValue value && value.GetValueKind() == JsonValueKind.Number && value.TryGetValue<long>(out var number)
+            ? number
+            : null;
 
     private static async Task<IActionResult> PassThroughAsync(HttpResponseMessage response,
         CancellationToken cancellationToken) => new ContentResult

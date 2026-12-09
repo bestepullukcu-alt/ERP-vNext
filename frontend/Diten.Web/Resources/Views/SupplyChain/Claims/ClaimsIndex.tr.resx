@@ -11,7 +11,14 @@
   <data name="ClaimNumber" xml:space="preserve"><value>Talep Numarası</value></data>
   <data name="ClaimId" xml:space="preserve"><value>Talep Kimliği</value></data>
   <data name="ShipmentId" xml:space="preserve"><value>Sevkiyat Kimliği</value></data>
-  <data name="ShipmentIdHelp" xml:space="preserve"><value>Sevkiyatın UUID değerini girin.</value></data>
+  <data name="ShipmentSelect" xml:space="preserve"><value>Sevkiyat arayın ve seçin</value></data>
+  <data name="ShipmentPickerHelp" xml:space="preserve"><value>Sevkiyat numarası ya da kaynak belge ile arayın.</value></data>
+  <data name="PickerSearching" xml:space="preserve"><value>Aranıyor…</value></data>
+  <data name="PickerNoResults" xml:space="preserve"><value>Eşleşen sevkiyat yok.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Liste yüklenemedi.</value></data>
+  <data name="OldRecord" xml:space="preserve"><value>Eski kayıt</value></data>
+  <data name="NameNotFound" xml:space="preserve"><value>Bulunamadı</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Ad alınamadı</value></data>
   <data name="ClaimedAmount" xml:space="preserve"><value>Talep Edilen Tutar</value></data>
   <data name="CurrencyLabel" xml:space="preserve"><value>Para Birimi</value></data>
   <data name="ClaimSummary" xml:space="preserve"><value>Talep Özeti</value></data>
@@ -40,8 +47,6 @@
   <data name="ShipmentStatusClosed" xml:space="preserve"><value>Kapandı</value></data>
   <data name="ShipmentStatusCancelled" xml:space="preserve"><value>İptal Edildi</value></data>
   <data name="FormTitleCreate" xml:space="preserve"><value>Yeni Talep</value></data>
-  <data name="Resolve" xml:space="preserve"><value>Sorgula</value></data>
-  <data name="ResolveFirst" xml:space="preserve"><value>Talebi oluşturmadan önce sevkiyatı sorgulayın.</value></data>
   <data name="ShipmentNumber" xml:space="preserve"><value>Sevkiyat Numarası</value></data>
   <data name="ShipmentStatus" xml:space="preserve"><value>Sevkiyat Durumu</value></data>
   <data name="EligibilityNote" xml:space="preserve"><value>Talep yalnızca Sevk Edildi, Yolda, Teslim Edildi, İstisna veya Kapandı durumundaki sevkiyatlar için oluşturulabilir.</value></data>
@@ -55,7 +60,7 @@
   <data name="EvidenceReference" xml:space="preserve"><value>Kanıt referansı</value></data>
   <data name="AddEvidenceReference" xml:space="preserve"><value>Referans Ekle</value></data>
   <data name="RemoveEvidenceReference" xml:space="preserve"><value>Referansı kaldır</value></data>
-  <data name="EvidenceHelp" xml:space="preserve"><value>İsteğe bağlı. Referanslar gösterilen sırayla gönderilir.</value></data>
+  <data name="EvidenceHelp" xml:space="preserve"><value>İsteğe bağlı. Referans yazın; ör. tutanak no, CMR / irsaliye no, fotoğraf dosya adı. Referanslar gösterilen sırayla gönderilir.</value></data>
   <data name="CreateClaim" xml:space="preserve"><value>Talep Oluştur</value></data>
   <data name="ClaimCreated" xml:space="preserve"><value>Talep oluşturuldu.</value></data>
   <data name="ClaimCreateReplayed" xml:space="preserve"><value>Bu talep aynı istekle zaten oluşturulmuştu; tamamlandı olarak gösteriliyor.</value></data>

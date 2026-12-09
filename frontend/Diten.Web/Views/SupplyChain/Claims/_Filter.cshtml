@@ -34,12 +34,10 @@
                         </select>
                     </div>
 
-                    @* Filter Chip: Shipment ID (UUID text, not a lookup) *@
+                    @* WP-0187-PICK-01 (CCC-15 S-4): shipment picker; sends the frozen shipmentId parameter. *@
                     <div class="filter-chip filter-shipment-id">
                         <label for="filterShipmentId" class="visually-hidden">@Localizer["ShipmentId"]</label>
-                        <input type="text" id="filterShipmentId" class="form-control form-control-sm" dir="ltr" autocomplete="off" spellcheck="false"
-                               placeholder="@Localizer["ShipmentId"]" aria-describedby="filterShipmentIdHelp" />
-                        <span id="filterShipmentIdHelp" class="visually-hidden">@Localizer["ShipmentIdHelp"]</span>
+                        <select id="filterShipmentId" class="form-select form-select-sm" data-placeholder="@Localizer["ShipmentSelect"]"></select>
                     </div>
 
                     <div class="ms-auto d-flex gap-3">
