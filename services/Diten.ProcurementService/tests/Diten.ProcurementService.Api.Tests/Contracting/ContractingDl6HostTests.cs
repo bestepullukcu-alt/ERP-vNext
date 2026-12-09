@@ -300,19 +300,28 @@ public sealed class ContractingDl6HostTests(ProcurementMongoReplicaSet mongo) : 
         Assert.Empty(await AuditRowsAsync(action == "submit" ? "SubmitContractCommand" : "WithdrawContractCommand"));
     }
 
-    [Fact]
-    public async Task Concurrent_withdraw_and_activate_write_once_the_loser_is_409()
+    /// <summary>
+    /// CT Y-1: two concurrent transitions that leave the SAME state through the same gate (two withdraws, two activates, each
+    /// with its own key) — in every ordering exactly one writes: overlapping requests lose on the version filter, serial ones
+    /// on the state gate. (Withdraw vs activate is not used: withdraw-then-activate is two valid transitions, Draft → Active.)
+    /// The overlap itself is forced deterministically on the real repository in <see cref="ContractingRepositoryRaceTests"/>.
+    /// </summary>
+    [Theory]
+    [InlineData("withdraw", "WithdrawContractCommand", ContractStatus.Draft)]
+    [InlineData("activate", "ActivateContractCommand", ContractStatus.Active)]
+    public async Task Concurrent_transitions_from_the_same_state_write_once_the_loser_is_409(string action, string command, ContractStatus target)
     {
         var record = await SeedAsync(ContractStatus.InReview);
         var owner = Operator();
         var answers = await Task.WhenAll(
-            Send(owner, "POST", $"/api/contracts/{record.ContractId}/withdraw", key: "w-1"),
-            Send(owner, "POST", $"/api/contracts/{record.ContractId}/activate", key: "a-1"));
+            Send(owner, "POST", $"/api/contracts/{record.ContractId}/{action}", key: "k-1"),
+            Send(owner, "POST", $"/api/contracts/{record.ContractId}/{action}", key: "k-2"));
 
         Assert.Equal(1, answers.Count(a => a.StatusCode == HttpStatusCode.OK));
         Assert.Equal(1, answers.Count(a => a.StatusCode == HttpStatusCode.Conflict));
-        Assert.Equal(1, (await StoredAsync(record.Id)).Version);
-        Assert.Equal(1, (await AuditRowsAsync("WithdrawContractCommand")).Count + (await AuditRowsAsync("ActivateContractCommand")).Count);
+        var stored = await StoredAsync(record.Id);
+        Assert.Equal((target, 1), (stored.Status, stored.Version));
+        Assert.Single(await AuditRowsAsync(command));
     }
 
     // ============================================================================ AC-3, AC-4 — the derived status in the Mongo filter
