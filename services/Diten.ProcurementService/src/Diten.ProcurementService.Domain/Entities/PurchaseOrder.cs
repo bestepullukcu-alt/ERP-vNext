@@ -71,7 +71,10 @@ public sealed class PurchaseOrder : EntityBase
     /// <summary>SERVER-COMPUTED (Σ lineAmount) Decimal string; kullanıcı girmez.</summary>
     public string TotalAmount { get; set; } = "0";
 
-    /// <summary>Approve'da MOD-0023 workflow seam'inden atanır (bu dilimde server-side üretilir; nullable).</summary>
+    /// <summary>
+    /// MOD-0023 iş akışı örneğinin kimliği. MOD-0141 DL-7 (sahip kararı R-3): modül içi sipariş onayında BOŞ kalır — sahte
+    /// <c>WF-</c> kimliği üretilmez; MOD-0023 bağlanınca dolar.
+    /// </summary>
     public string? WorkflowInstanceId { get; set; }
 
     // ── Dış besleme (DEC-INV-19) ────────────────────────────────────────────────
