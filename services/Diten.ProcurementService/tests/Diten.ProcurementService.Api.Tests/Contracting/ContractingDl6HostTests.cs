@@ -13,8 +13,9 @@ namespace Diten.ProcurementService.Api.Tests.Contracting;
 /// <summary>
 /// MOD-0144 DL-6 on the REAL Procurement host (<see cref="ProcurementApiFactory"/>: Program.cs, the [HasPermission] pipeline,
 /// the tenant middleware, BL-501 with RequireEnlistment) over the test's own replica set, a fresh database per test — pack
-/// §16 AC-1…AC-6, AC-12, the V-8 / X-2 / D-02 criteria and the 403 → 404 → 409 → 422 order. The host's clock is the system
-/// clock: dates are chosen far from today (2020 / 2030) or are today's UTC day itself.
+/// §16 AC-1…AC-6, AC-12, the V-8 / X-2 / D-02 criteria and the 403 → 404 → 409 → 422 order. The host's TimeProvider is
+/// pinned (<see cref="FixedClock"/>, 2026-12-09 12:00Z) so the date rules never depend on the moment the suite runs (no UTC
+/// midnight flake). F-1 (CT review): when the central-audit row cannot be written, the contract write is not there either.
 /// </summary>
 [Collection(ProcurementMongoCollection.Name)]
 public sealed class ContractingDl6HostTests(ProcurementMongoReplicaSet mongo) : IAsyncLifetime
@@ -39,12 +40,13 @@ public sealed class ContractingDl6HostTests(ProcurementMongoReplicaSet mongo) : 
 
     private IMongoDatabase Database => _factory.Database;
 
-    private static string TodayUtc => DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd");
+    private static readonly FixedClock HostClock = new(new DateTimeOffset(2026, 12, 9, 12, 0, 0, TimeSpan.Zero));
+    private const string TodayUtc = "2026-12-09";
 
     public async Task InitializeAsync()
     {
         await mongo.FreshDatabaseAsync();
-        _factory = new ProcurementApiFactory(mongo, "PerLegalEntity");
+        _factory = new ProcurementApiFactory(mongo, "PerLegalEntity", HostClock);
         _ = _factory.Server;
     }
 
@@ -491,5 +493,81 @@ public sealed class ContractingDl6HostTests(ProcurementMongoReplicaSet mongo) : 
 
         Assert.Single(await AuditRowsAsync("CreateContractCommand"));
         Assert.Single(await AuditRowsAsync("UpdateContractCommand"));
+    }
+
+    // ============================================================================ F-1 — the audit row and the write share one transaction
+    /// <summary>A real failure of the outbox insert (emsal GrnApiHostTests AC24): a unique index every new row violates.</summary>
+    private async Task<Func<Task>> BlockOutboxAsync()
+    {
+        var outbox = Database.GetCollection<CentralAuditOutboxRecord>(CentralAuditOutboxRecord.CollectionName);
+        await outbox.InsertOneAsync(new CentralAuditOutboxRecord { Id = Guid.NewGuid(), TenantId = Guid.NewGuid(), SourceService = "Diten.ProcurementService" });
+        await outbox.Indexes.CreateOneAsync(new CreateIndexModel<CentralAuditOutboxRecord>(
+            Builders<CentralAuditOutboxRecord>.IndexKeys.Ascending(x => x.SourceService), new CreateIndexOptions { Name = "ux_test_block", Unique = true }));
+        return () => outbox.Indexes.DropOneAsync("ux_test_block");
+    }
+
+    private static async Task AssertNotWritten(Func<Task<HttpResponseMessage>> call, string what)
+    {
+        HttpResponseMessage? response = null;
+        try
+        {
+            response = await call();
+        }
+        catch (Exception)
+        {
+            // the test server may surface the aborted transaction as an exception — the request still failed
+        }
+
+        Assert.True(response is null || !response.IsSuccessStatusCode, $"{what}: expected a failure, got {(int?)response?.StatusCode}");
+    }
+
+    [Fact]
+    public async Task Create_when_the_audit_row_cannot_be_written_no_contract_is_stored_and_the_same_key_creates_it_later()
+    {
+        var supplier = await SeedSupplierAsync();
+        var owner = Operator();
+        var unblock = await BlockOutboxAsync();
+
+        await AssertNotWritten(() => Send(owner, "POST", "/api/contracts", Body(supplier), "ctr-audit"), "create with a blocked outbox");
+        Assert.Equal(0, await ContractCountAsync());
+        Assert.Empty(await AuditRowsAsync("CreateContractCommand"));
+
+        await unblock();
+        await Data(await Send(owner, "POST", "/api/contracts", Body(supplier), "ctr-audit"), HttpStatusCode.Created);
+        Assert.Equal(1, await ContractCountAsync());
+        Assert.Single(await AuditRowsAsync("CreateContractCommand"));
+    }
+
+    [Fact]
+    public async Task Submit_when_the_audit_row_cannot_be_written_the_contract_stays_draft_and_the_same_key_submits_it_later()
+    {
+        var draft = await SeedAsync();
+        var owner = Operator();
+        var unblock = await BlockOutboxAsync();
+
+        await AssertNotWritten(() => Send(owner, "POST", $"/api/contracts/{draft.ContractId}/submit", key: "s-audit"), "submit with a blocked outbox");
+        var stored = await StoredAsync(draft.Id);
+        Assert.Equal((ContractStatus.Draft, 0, (string?)null), (stored.Status, stored.Version, stored.SubmitIdempotencyKey));
+        Assert.Empty(await AuditRowsAsync("SubmitContractCommand"));
+
+        await unblock();
+        Assert.Equal("InReview", (await Data(await Send(owner, "POST", $"/api/contracts/{draft.ContractId}/submit", key: "s-audit"))).GetProperty("status").GetString());
+        Assert.Single(await AuditRowsAsync("SubmitContractCommand"));
+    }
+
+    [Fact]
+    public void Guard_every_contract_write_inside_the_transaction_callback_uses_its_session()
+    {
+        var text = Diten.ProcurementService.Api.Tests.Suppliers.Contract.SupplierContractChecks.Read(
+            "services/Diten.ProcurementService/src/Diten.ProcurementService.Persistence/Repositories/ContractingRepository.cs");
+        var callbacks = System.Text.RegularExpressions.Regex.Matches(text, @"WithTransactionAsync\(async \(s, ct\) =>(?<body>.*?)\}, cancellationToken",
+            System.Text.RegularExpressions.RegexOptions.Singleline);
+        Assert.Equal(2, callbacks.Count); // CreateAsync, UpdateAsync
+        foreach (System.Text.RegularExpressions.Match callback in callbacks)
+        {
+            var writes = System.Text.RegularExpressions.Regex.Matches(callback.Groups["body"].Value, @"_contracts\.(?<op>\w+Async)\((?<first>[^,)]*)");
+            Assert.NotEmpty(writes);
+            Assert.All(writes, w => Assert.True(w.Groups["first"].Value.Trim() == "s", $"{w.Groups["op"].Value} outside the session"));
+        }
     }
 }

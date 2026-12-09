@@ -5,7 +5,10 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 using MongoDB.Driver;
@@ -16,9 +19,10 @@ namespace Diten.ProcurementService.Api.Tests.TestInfrastructure;
 /// MOD-0140 DL-3 — the REAL Procurement host (<c>Program.cs</c>: its DI, the store switch, BL-501 registration, the
 /// authorization pipeline, the tenant middleware) over the test replica set (<see cref="ProcurementMongoReplicaSet"/>).
 /// <c>Suppliers:Model</c> is the constructor argument. Tokens are signed with a per-run key; the central-audit dispatcher
-/// and module self-registration are off (no Platform). Pattern: Manufacturing <c>BomApiFactory</c>.
+/// and module self-registration are off (no Platform). Pattern: Manufacturing <c>BomApiFactory</c>. MOD-0144 DL-6: an optional
+/// <paramref name="clock"/> replaces the host's <see cref="TimeProvider"/> (date rules on a pinned day; null = the system clock).
 /// </summary>
-public sealed class ProcurementApiFactory(ProcurementMongoReplicaSet mongo, string supplierModel) : WebApplicationFactory<Program>
+public sealed class ProcurementApiFactory(ProcurementMongoReplicaSet mongo, string supplierModel, TimeProvider? clock = null) : WebApplicationFactory<Program>
 {
     private const string Issuer = "procurement-tests";
     private static readonly string Secret = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
@@ -50,6 +54,10 @@ public sealed class ProcurementApiFactory(ProcurementMongoReplicaSet mongo, stri
     {
         builder.UseEnvironment("Testing");
         builder.ConfigureAppConfiguration((_, c) => c.AddInMemoryCollection(Settings));
+        if (clock is not null)
+        {
+            builder.ConfigureTestServices(services => services.Replace(ServiceDescriptor.Singleton(clock)));
+        }
     }
 
     /// <summary>A client acting as <paramref name="user"/> of <paramref name="company"/> in <paramref name="tenant"/> with exactly these permission claims.</summary>
