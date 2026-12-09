@@ -21,14 +21,34 @@ namespace Diten.Web.Tests.Controllers;
 /// <c>comment</c>) — never a second approve route. Bulk approve re-reads the caller's queue and approves only weeks
 /// that are there and carry no mark. The list proxies name their own endpoint and pass status and body through.
 /// </summary>
-public sealed class TimeEntryT2bRouteTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class TimeEntryT2bRouteTests : IClassFixture<TimeEntryT2bRouteTests.SharedHost>
 {
     private const string Gateway = "http://gateway.test";
     private static readonly Guid TenantId = Guid.Parse("99999999-9999-9999-9999-999999999999");
 
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly SharedHost _host;
 
-    public TimeEntryT2bRouteTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public TimeEntryT2bRouteTests(SharedHost host) => _host = host;
+
+    /// <summary>
+    /// One Development host for every case of the class, disposed by xUnit when the class ends. Deriving a new host per client
+    /// (<c>WithWebHostBuilder</c> on every call) kept each host and its <c>reloadOnChange</c> file watchers alive until the
+    /// class ended; on Linux CI that exhausted the inotify instance limit (128) and failed unrelated Web tests.
+    /// </summary>
+    public sealed class SharedHost : IDisposable
+    {
+        private readonly WebApplicationFactory<Program> _base = new();
+
+        public SharedHost() => Factory = _base.WithWebHostBuilder(builder => builder.UseEnvironment("Development"));
+
+        public WebApplicationFactory<Program> Factory { get; }
+
+        public void Dispose()
+        {
+            Factory.Dispose();
+            _base.Dispose();
+        }
+    }
 
     [Fact]
     public async Task A_return_goes_to_the_Task_Centers_work_item_action_with_the_reason_as_comment()
@@ -246,9 +266,7 @@ public sealed class TimeEntryT2bRouteTests : IClassFixture<WebApplicationFactory
     [InlineData("/TimeEntry/Categories/api/manage")]
     public async Task The_new_routes_are_served_by_the_web_tier(string url)
     {
-        using var client = _factory
-            .WithWebHostBuilder(builder => builder.UseEnvironment("Development"))
-            .CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        using var client = _host.Factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
 
         var response = await client.GetAsync(url);
 

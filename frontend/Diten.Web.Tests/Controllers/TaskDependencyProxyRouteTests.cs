@@ -20,14 +20,34 @@ namespace Diten.Web.Tests.Controllers;
 /// 302-to-login means the URL resolved to an endpoint, and 404 means the button would be dead. Asserting a
 /// successful proxy hop would require a live Platform behind it, which is a different test.</para>
 /// </summary>
-public sealed class TaskDependencyProxyRouteTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class TaskDependencyProxyRouteTests : IClassFixture<TaskDependencyProxyRouteTests.SharedHost>
 {
     private static readonly Guid TaskId = Guid.Parse("11111111-1111-1111-1111-111111111111");
     private static readonly Guid DependencyId = Guid.Parse("22222222-2222-2222-2222-222222222222");
 
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly SharedHost _host;
 
-    public TaskDependencyProxyRouteTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public TaskDependencyProxyRouteTests(SharedHost host) => _host = host;
+
+    /// <summary>
+    /// One Development host for every case of the class, disposed by xUnit when the class ends. Deriving a new host per client
+    /// (<c>WithWebHostBuilder</c> on every call) kept each host and its <c>reloadOnChange</c> file watchers alive until the
+    /// class ended; on Linux CI that exhausted the inotify instance limit (128) and failed unrelated Web tests.
+    /// </summary>
+    public sealed class SharedHost : IDisposable
+    {
+        private readonly WebApplicationFactory<Program> _base = new();
+
+        public SharedHost() => Factory = _base.WithWebHostBuilder(builder => builder.UseEnvironment("Development"));
+
+        public WebApplicationFactory<Program> Factory { get; }
+
+        public void Dispose()
+        {
+            Factory.Dispose();
+            _base.Dispose();
+        }
+    }
 
     [Fact]
     public async Task Adding_a_dependency_reaches_the_proxy_controller()
@@ -76,9 +96,7 @@ public sealed class TaskDependencyProxyRouteTests : IClassFixture<WebApplication
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
-    private HttpClient CreateClient() => _factory
-        .WithWebHostBuilder(builder => builder.UseEnvironment("Development"))
-        .CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+    private HttpClient CreateClient() => _host.Factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
 
     private static void AssertReachedController(HttpResponseMessage response, string route)
     {

@@ -1,4 +1,6 @@
 using Diten.SafetyStockService.Application;
+using Diten.SafetyStockService.Application.Features.ManualQuantities.Commands;
+using Diten.SafetyStockService.Infrastructure.Authorization;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -37,6 +39,23 @@ public sealed class ManualQuantityController(IMediator mediator) : CustomBaseCon
         => WriteAsync(ManualQuantityOperation.Approve, policyId, request.PolicyRevisionId,
             quantityId, request.SkuId, request.WarehouseId, null, null, null, null,
             request.ExpectedVersion, ct);
+
+    // MOD-0191 DL-2 (§23.2, K1): Approved → Active. Action-level [HasPermission] (O-R5-2, AC-S40 (a)); no
+    // [Authorize(Policy = …)] and no Program.cs policy for the new key.
+    [HttpPost("{policyId:guid}/manual-quantities/{quantityId:guid}/activate")]
+    [HasPermission("safety-stock.quantities.activate")]
+    public async Task<IActionResult> Activate(Guid policyId, Guid quantityId,
+        [FromBody] ManualQuantityTransitionRequest request, CancellationToken ct)
+    {
+        if (!TryScope(out var tenant, out var company, out var actor)) return Forbid();
+        var key = Request.Headers["Idempotency-Key"];
+        if (key.Count != 1 || string.IsNullOrWhiteSpace(key[0]))
+            return UnprocessableEntity(new { error = "Idempotency-Key is required." });
+        var result = await mediator.Send(new ActivateManualQuantityCommand(tenant, company, actor, policyId,
+            quantityId, request.PolicyRevisionId, request.SkuId, request.WarehouseId, request.ExpectedVersion,
+            key[0]!), ct);
+        return Respond(result);
+    }
 
     [HttpGet("manual-quantities/effective")]
     [Authorize(Policy = "safety-stock.policies.read")]
