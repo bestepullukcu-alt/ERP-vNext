@@ -60,4 +60,16 @@
   <data name="Grn.Error.GRN_POSTING_ATTEMPTS_EXHAUSTED" xml:space="preserve">
     <value>بلغ استلام البضاعة هذا الحد الأقصى لعدد محاولات الترحيل.</value>
   </data>
+  <data name="Grn.Error.PO_NOT_RECEIVABLE" xml:space="preserve">
+    <value>أمر الشراء غير مفتوح لاستلام البضائع. لا يمكن الاستلام إلا لأمر معتمد أو مستلم جزئيًا.</value>
+  </data>
+  <data name="Grn.Error.PO_LINE_MISMATCH" xml:space="preserve">
+    <value>أحد البنود لا يطابق بندًا في أمر الشراء. اختر بند الأمر؛ يجب أن يكون الصنف ووحدة SKU ووحدة القياس هي نفسها في بند الأمر.</value>
+  </data>
+  <data name="Grn.Error.PO_QUANTITY_EXCEEDED" xml:space="preserve">
+    <value>الكمية تتجاوز المتبقي للاستلام في بند الأمر. قلّل الكمية؛ يتم التصحيح بقيد عكسي.</value>
+  </data>
+  <data name="Grn.Error.CONFLICT" xml:space="preserve">
+    <value>تغيّرت استلامات أمر الشراء هذا في الوقت نفسه. حاول مرة أخرى.</value>
+  </data>
 </root>

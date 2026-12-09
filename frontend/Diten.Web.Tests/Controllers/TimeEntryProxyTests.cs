@@ -21,14 +21,34 @@ namespace Diten.Web.Tests.Controllers;
 /// <c>TIME_ENTRY_*</c> / <c>TIMESHEET_*</c> codes into sentences in seven languages, and a proxy that re-shaped the body
 /// would leave it reading "an error occurred". The query string goes on still encoded; the path can only carry segments.
 /// </summary>
-public sealed class TimeEntryProxyTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class TimeEntryProxyTests : IClassFixture<TimeEntryProxyTests.SharedHost>
 {
     private const string Gateway = "http://gateway.test";
     private static readonly Guid TenantId = Guid.Parse("88888888-8888-8888-8888-888888888888");
 
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly SharedHost _host;
 
-    public TimeEntryProxyTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public TimeEntryProxyTests(SharedHost host) => _host = host;
+
+    /// <summary>
+    /// One Development host for every case of the class, disposed by xUnit when the class ends. Deriving a new host per client
+    /// (<c>WithWebHostBuilder</c> on every call) kept each host and its <c>reloadOnChange</c> file watchers alive until the
+    /// class ended; on Linux CI that exhausted the inotify instance limit (128) and failed unrelated Web tests.
+    /// </summary>
+    public sealed class SharedHost : IDisposable
+    {
+        private readonly WebApplicationFactory<Program> _base = new();
+
+        public SharedHost() => Factory = _base.WithWebHostBuilder(builder => builder.UseEnvironment("Development"));
+
+        public WebApplicationFactory<Program> Factory { get; }
+
+        public void Dispose()
+        {
+            Factory.Dispose();
+            _base.Dispose();
+        }
+    }
 
     [Fact]
     public async Task A_week_read_is_forwarded_to_the_gateway_route_and_returned_verbatim()
@@ -145,9 +165,7 @@ public sealed class TimeEntryProxyTests : IClassFixture<WebApplicationFactory<Pr
     [InlineData("/TimeEntry/api/weeks/2026-W41")]
     public async Task The_routes_are_served_by_the_web_tier(string url)
     {
-        using var client = _factory
-            .WithWebHostBuilder(builder => builder.UseEnvironment("Development"))
-            .CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        using var client = _host.Factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
 
         var response = await client.GetAsync(url);
 

@@ -13,5 +13,7 @@
     <ProjectReference Include="../../src/Diten.PlanningService.Api/Diten.PlanningService.Api.csproj" />
     <None Include="../../contracts/drafts/demand-v2.events.schema.json"
           Link="demand-v2.events.schema.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../contracts/drafts/demand-v2.openapi.yaml"
+          Link="demand-v2.openapi.yaml" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

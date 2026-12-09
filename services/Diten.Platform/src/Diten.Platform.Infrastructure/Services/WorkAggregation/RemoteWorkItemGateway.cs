@@ -21,8 +21,13 @@ namespace Diten.Platform.Infrastructure.Services.WorkAggregation;
 /// authorises the HUMAN and not Platform — a service-to-service key here would make every remote module see one
 /// omnipotent caller and lose the actor entirely. The tenant header is written here, from the request-scoped
 /// <see cref="ITenantContext"/>. The correlation id is forwarded so one reader's click can be followed across two
-/// services' logs. NOTHING ELSE is copied from the inbound request: a blanket header copy would forward cookies
-/// and internal API keys to a third party.</para>
+/// services' logs. The reader's <c>Accept-Language</c> is forwarded, and that is the ONE other header: some
+/// labels a module returns come from reference data the tenant edits (a visit's cancellation reason in CRM,
+/// MOD-0155-FU08), which no resx file can translate, so only the module can send them in the reader's language —
+/// and the token carries no language. It is forwarded only when it parses as a quality-weighted list and is at
+/// most <see cref="MaxAcceptLanguageLength"/> characters; otherwise it is dropped and the module uses its own
+/// default. It is never rewritten or invented. NOTHING ELSE is copied from the inbound request: a blanket header
+/// copy would forward cookies and internal API keys to a third party.</para>
 ///
 /// <para><b>⚠ Why the tenant header is NOT left to a <c>DelegatingHandler</c>, MEASURED 2026-08-28.</b> The
 /// intent was to reuse the shared tenant-propagation handler the MDM and Auth clients then carried, so tenancy on
@@ -63,6 +68,14 @@ public sealed class RemoteWorkItemGateway
     public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
     private const string TenantHeader = "X-Tenant-Id";
+
+    private const string AcceptLanguageHeader = "Accept-Language";
+
+    /// <summary>
+    /// Longest inbound <c>Accept-Language</c> that is forwarded. A browser's list is a few dozen characters; a value
+    /// past this is not a reader's preference and is dropped rather than shipped to another service.
+    /// </summary>
+    public const int MaxAcceptLanguageLength = 256;
 
     private readonly IHttpClientFactory _clients;
     private readonly IHttpContextAccessor _http;
@@ -118,6 +131,13 @@ public sealed class RemoteWorkItemGateway
         if (!string.IsNullOrWhiteSpace(correlation))
         {
             request.Headers.TryAddWithoutValidation(CorrelationHeader, correlation);
+        }
+
+        // The reader's language, so labels from tenant-edited reference data come back translated (MOD-0155-FU08).
+        var language = AcceptLanguageToForward(_http.HttpContext?.Request.Headers.AcceptLanguage.ToString());
+        if (language is not null)
+        {
+            request.Headers.TryAddWithoutValidation(AcceptLanguageHeader, language);
         }
 
         if (body is not null)
@@ -178,6 +198,33 @@ public sealed class RemoteWorkItemGateway
                 Data: envelope.Data,
                 FailureDetail: null);
         }
+    }
+
+    /// <summary>
+    /// The inbound <c>Accept-Language</c> exactly as the reader's browser sent it, or <c>null</c>. All-or-nothing:
+    /// one entry that does not parse as a <see cref="StringWithQualityHeaderValue"/> drops the whole header, because
+    /// forwarding the half that parsed would be a preference the reader never sent. The value is checked, never
+    /// rebuilt, so the module receives the reader's own bytes.
+    /// </summary>
+    private static string? AcceptLanguageToForward(string? inbound)
+    {
+        if (string.IsNullOrWhiteSpace(inbound) || inbound.Length > MaxAcceptLanguageLength)
+        {
+            return null;
+        }
+
+        var any = false;
+        foreach (var entry in inbound.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (!StringWithQualityHeaderValue.TryParse(entry, out _))
+            {
+                return null;
+            }
+
+            any = true;
+        }
+
+        return any ? inbound : null;
     }
 }
 

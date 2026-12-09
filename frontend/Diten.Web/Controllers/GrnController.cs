@@ -46,6 +46,16 @@ public sealed class GrnController : Controller
         ["VALIDATION_FAILED"] = "ErrorValidationFailed"
     };
 
+    // MOD-0142 DL-6 (AC-P6, AC-P12): the purchase-order link codes only the Create form receives (recordGrn). Kept apart from
+    // ErrorCodeKeys — that map is the Details / list scripts' shared set (GrnErrorL10nTests parity). CONFLICT (the order's
+    // receipts changed at the same time) keeps ErrorConflict: "reload and try again".
+    private static readonly Dictionary<string, string> CreateErrorCodeKeys = new(StringComparer.Ordinal)
+    {
+        { "PO_NOT_RECEIVABLE", "ErrorPoNotReceivable" },
+        { "PO_LINE_MISMATCH", "ErrorPoLineMismatch" },
+        { "PO_QUANTITY_EXCEEDED", "ErrorPoQuantityExceeded" }
+    };
+
     private readonly HttpClient _httpClient;
     private readonly string _gatewayUrl;
     private readonly IStringLocalizer<SharedResource> _sharedLocalizer;
@@ -145,6 +155,45 @@ public sealed class GrnController : Controller
             return Json(new { success = false });
 
         return Json(new { success = true, data = model });
+    }
+
+    // MOD-0142 DL-6 (sahip kararı Y-1, AC-P11): the Create form's order-line picker (form.js, same-origin fetch) — a read through
+    // the Gateway with the caller's token. The answer is localized here: 404 → order not found, 422 → not open for receipt,
+    // 403 → access denied, anything else (or a transport failure) → "could not be loaded"; never a raw code or exception text.
+    [HttpGet("po-lines/{poId}")]
+    public async Task<IActionResult> PoLines(string poId)
+    {
+        if (!AddAuthHeaders())
+            return StatusCode(StatusCodes.Status401Unauthorized, new { success = false, errors = new[] { _sharedLocalizer["Unauthorized"].Value } });
+
+        try
+        {
+            var response = await _httpClient.GetAsync($"{_gatewayUrl}/api/grn/po-lines/{Uri.EscapeDataString((poId ?? string.Empty).Trim())}");
+            if (response.IsSuccessStatusCode)
+            {
+                var data = await ReadDataAsync<GrnPoLinesApiModel>(response);
+                if (data is not null)
+                    return Json(new { success = true, data });
+            }
+            else
+            {
+                var message = response.StatusCode switch
+                {
+                    HttpStatusCode.Unauthorized => _sharedLocalizer["Unauthorized"].Value,
+                    HttpStatusCode.Forbidden => _sharedLocalizer["AccessDenied"].Value,
+                    HttpStatusCode.NotFound => _localizer["PoLinePickerNotFound"].Value,
+                    HttpStatusCode.UnprocessableEntity => _localizer["PoLinePickerNotReceivable"].Value,
+                    _ => _localizer["PoLinePickerLoadFailed"].Value
+                };
+                return StatusCode((int)response.StatusCode, new { success = false, errors = new[] { message } });
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "GRN order-line picker read failed.");
+        }
+
+        return StatusCode(StatusCodes.Status502BadGateway, new { success = false, errors = new[] { _localizer["PoLinePickerLoadFailed"].Value } });
     }
 
     // ── GRN lifecycle sub-action (Details page, premium-modal driven) — server proxy keeps Idempotency-Key server-side ──
@@ -322,7 +371,9 @@ public sealed class GrnController : Controller
     }
 
     private string LocalizeErrorCode(string code) =>
-        ErrorCodeKeys.TryGetValue(code.Trim(), out var key) ? _localizer[key].Value : _sharedLocalizer["GatewayError"].Value;
+        ErrorCodeKeys.TryGetValue(code.Trim(), out var key) || CreateErrorCodeKeys.TryGetValue(code.Trim(), out key)
+            ? _localizer[key].Value
+            : _sharedLocalizer["GatewayError"].Value;
 
     private async Task<List<string>> ExtractGatewayErrorsAsync(HttpResponseMessage response)
     {

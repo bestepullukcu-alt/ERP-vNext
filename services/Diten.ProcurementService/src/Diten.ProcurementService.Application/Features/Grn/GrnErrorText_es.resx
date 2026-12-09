@@ -60,4 +60,16 @@
   <data name="Grn.Error.GRN_POSTING_ATTEMPTS_EXHAUSTED" xml:space="preserve">
     <value>Esta recepción alcanzó el número máximo de intentos de registro.</value>
   </data>
+  <data name="Grn.Error.PO_NOT_RECEIVABLE" xml:space="preserve">
+    <value>El pedido no está abierto a la recepción. Solo se puede recibir un pedido aprobado o recibido parcialmente.</value>
+  </data>
+  <data name="Grn.Error.PO_LINE_MISMATCH" xml:space="preserve">
+    <value>Una línea no coincide con ninguna línea del pedido. Elija la línea del pedido; el artículo, el SKU y la unidad deben ser los de esa línea.</value>
+  </data>
+  <data name="Grn.Error.PO_QUANTITY_EXCEEDED" xml:space="preserve">
+    <value>La cantidad supera lo pendiente de recibir en la línea del pedido. Reduzca la cantidad; las correcciones se hacen con una reversión.</value>
+  </data>
+  <data name="Grn.Error.CONFLICT" xml:space="preserve">
+    <value>Las recepciones de este pedido cambiaron al mismo tiempo. Inténtelo de nuevo.</value>
+  </data>
 </root>
