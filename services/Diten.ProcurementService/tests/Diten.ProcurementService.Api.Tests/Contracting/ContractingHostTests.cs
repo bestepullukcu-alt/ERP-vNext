@@ -12,6 +12,7 @@ namespace Diten.ProcurementService.Api.Tests.Contracting;
 /// WP-PROC-COMMON-01 DL-3 = MOD-0144 DL-4 on the REAL host + real Mongo: AC-D1 permission matrix (contracts and the
 /// clause library), AC-D2 tenant and company isolation (contract: read, list, update, activate, terminate, delete, bulk
 /// delete → 404 / not listed / untouched; clause: not listed and not usable in another scope's contract), AC-D3 soft delete.
+/// MOD-0144 DL-6 adds the submit and withdraw endpoints to the matrix; their own rules are ContractingDl6HostTests.
 /// </summary>
 [Collection(ProcurementMongoCollection.Name)]
 public sealed class ContractingHostTests(ProcurementMongoReplicaSet mongo) : ProcurementHostTestsBase(mongo)
@@ -54,6 +55,11 @@ public sealed class ContractingHostTests(ProcurementMongoReplicaSet mongo) : Pro
         }),
         new("POST", "api/contracts/{contractId}/terminate", "procurement.contracts.update", async () =>
             new HostCall($"/api/contracts/{(await SeedAsync(ContractStatus.Active)).ContractId}/terminate", null, HttpStatusCode.OK)),
+        // MOD-0144 DL-6 (AC-D1: "DL-6'nın submit ucu kendi diliminde aynı matrise eklenir"; W-5 withdraw) — procurement.contracts.update
+        new("POST", "api/contracts/{contractId}/submit", "procurement.contracts.update", async () =>
+            new HostCall($"/api/contracts/{(await SeedAsync()).ContractId}/submit", null, HttpStatusCode.OK, Next("sub-key"))),
+        new("POST", "api/contracts/{contractId}/withdraw", "procurement.contracts.update", async () =>
+            new HostCall($"/api/contracts/{(await SeedAsync(ContractStatus.InReview)).ContractId}/withdraw", null, HttpStatusCode.OK, Next("wd-key"))),
         new("DELETE", "api/contracts/{contractId}", "procurement.contracts.delete", async () =>
             new HostCall($"/api/contracts/{(await SeedAsync()).ContractId}", null, HttpStatusCode.OK)),
         new("DELETE", "api/contracts/bulk", "procurement.contracts.bulk-delete", async () =>
