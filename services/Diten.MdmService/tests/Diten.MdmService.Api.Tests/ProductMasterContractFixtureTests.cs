@@ -6,7 +6,7 @@ namespace Diten.MdmService.Api.Tests;
 
 /// <summary>
 /// MOD-0290-FU04 S4 — the contract file the schema tests read. v1.1 is not on this branch: the YAML is copied byte for
-/// byte from the contract (1.1.0-draft.17, MOD-0290-FU07 DL-1; provenance in Fixtures/.../SOURCE.txt) and
+/// byte from the contract (1.1.0 FROZEN, 2026-12-09; provenance in Fixtures/.../SOURCE.txt) and
 /// pinned by SHA-256; the JSON next to it is its rendering (YAML → JSON, no edit) and is tied back to the YAML by every
 /// name it carries.
 /// <para>
@@ -18,8 +18,8 @@ namespace Diten.MdmService.Api.Tests;
 /// </summary>
 public sealed class ProductMasterContractFixtureTests
 {
-    public const string V11YamlSha256 = "0129f81ef1861aa56933af94a66997b7f5ea5a6db330564a0ddc364ccdd9b7db";
-    public const string V11JsonSha256 = "467de609d03a07ce817c6bc73edc46b20bcc5ac1a0fc64d1a5ed244de771c0ef";
+    public const string V11YamlSha256 = "f5eafe0dea2fa654f87159054db649224faf9a092c167be1c95cca0349aed02c";
+    public const string V11JsonSha256 = "2372d30e1b7abd4c92348b2e13cf15a7b6c8ddb0cf257983dea6a1d9b32b6e43";
     public const string V10JsonSha256 = "9dec887b5b124acfa8d022df155789113fded5abc06e976b41366a1950182e8d";
     // The frozen v1.0 (the contract line's product-master-bundle.v1.0.openapi.yaml; measured byte-identical to the v1.0
     // file this branch carries). Copied too, so the test never reads outside its fixtures.
@@ -59,7 +59,7 @@ public sealed class ProductMasterContractFixtureTests
     {
         var yaml = File.ReadAllText(ProductMasterContractSchema.FixturePath(ProductMasterContractSchema.V11Yaml));
         var root = ProductMasterContractSchema.V11.Root;
-        Assert.Equal("1.1.0-draft.17", root.GetProperty("info").GetProperty("version").GetString());
+        Assert.Equal("1.1.0", root.GetProperty("info").GetProperty("version").GetString());
         var names = new List<string>();
         foreach (var path in root.GetProperty("paths").EnumerateObject())
         {
