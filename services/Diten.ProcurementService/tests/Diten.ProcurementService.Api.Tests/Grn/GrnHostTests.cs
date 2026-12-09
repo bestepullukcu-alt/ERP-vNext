@@ -40,6 +40,17 @@ public sealed class GrnHostTests(ProcurementMongoReplicaSet mongo) : Procurement
             await SeedAsync(GrnStatus.Posted);
             return new HostCall("/api/grn/export?format=csv", null, HttpStatusCode.OK);
         }),
+        // MOD-0142 DL-6 (additive row): the PO-line picker; its own rules are in Grn/PoLink/GrnPoLinkApiHostTests.cs.
+        new("GET", "api/grn/po-lines/{poId}", "procurement.grn.create", async () =>
+        {
+            var poId = "PO-MATRIX-" + Guid.NewGuid().ToString("N")[..8];
+            await Database.GetCollection<PurchaseOrder>(RequisitionPoIndexConfiguration.PurchaseOrderCollectionName).InsertOneAsync(new PurchaseOrder
+            {
+                TenantId = Tenant, LegalEntityId = Company, PoId = poId, SupplierId = "SUP-1", Status = PoStatus.Approved, Currency = "EUR",
+                Lines = [new PoLine { PoLineId = "1", ItemId = "item-1", Quantity = "1", UomId = "BOX" }]
+            });
+            return new HostCall($"/api/grn/po-lines/{poId}", null, HttpStatusCode.OK);
+        }),
         new("GET", "api/grn/{grnId}", "procurement.grn.read", async () =>
             new HostCall($"/api/grn/{(await SeedAsync(GrnStatus.Posted)).GrnId}", null, HttpStatusCode.OK)),
         new("POST", "api/grn", "procurement.grn.create", () =>

@@ -8,6 +8,11 @@
     var title = isEdit ? Localizer["FormTitleEdit"].Value : Localizer["FormTitleCreate"].Value;
     var action = isEdit ? "Edit" : "Create";
     var lines = (Model.Lines is { Count: > 0 }) ? Model.Lines : [new Diten.Web.Models.Procurement.Grn.GrnLineInput()];
+    // MOD-0142 DL-6 (sahip kararı Y-1, AC-P11): on the Create form the order line is CHOSEN from the order's own lines (picker,
+    // form.js); with no order code there is no picker. Edit keeps the read-only text field (no update endpoint).
+    var picker = !isEdit;
+    var hasPo = !string.IsNullOrWhiteSpace(Model.PoId);
+    var poLineColumn = picker && !hasPo ? "grn-po-line-col d-none" : "grn-po-line-col";
 }
 
 <div class="d-flex align-items-center justify-content-between mb-3">
@@ -68,6 +73,10 @@
                                 <input asp-for="PoId" class="form-control" maxlength="120" placeholder="@Localizer["PoIdPlaceholder"]" />
                             </div>
                             <span class="text-muted small mt-1 d-block">@Localizer["PoIdHint"]</span>
+                            @if (picker)
+                            {
+                                <div id="grnPoLinesMessage" class="alert alert-warning small py-2 mt-2 mb-0 d-none" role="status" aria-live="polite"></div>
+                            }
                         </div>
                     </div>
                 </div>
@@ -82,7 +91,13 @@
                         </button>
                     </div>
                     <div class="table-responsive">
-                        <table class="table table-sm align-middle mb-0" id="grnLinesTable">
+                        <table class="table table-sm align-middle mb-0" id="grnLinesTable"
+                               data-po-picker="@(picker ? "true" : "false")"
+                               data-po-lines-url="/Grn/po-lines/"
+                               data-text-ordered="@Localizer["PoLinePickerOrdered"].Value"
+                               data-text-remaining="@Localizer["PoLinePickerRemaining"].Value"
+                               data-text-completed="@Localizer["PoLinePickerCompleted"].Value"
+                               data-text-load-failed="@Localizer["PoLinePickerLoadFailed"].Value">
                             <thead>
                                 <tr>
                                     <th>@Localizer["LineItemId"] <span class="text-danger">*</span></th>
@@ -93,7 +108,7 @@
                                     <th>@Localizer["LineQuantity"] <span class="text-danger">*</span></th>
                                     <th>@Localizer["LineUomId"] <span class="text-danger">*</span></th>
                                     <th>@Localizer["LineToStockStatus"] <span class="text-danger">*</span></th>
-                                    <th>@Localizer["LinePoLineId"]</th>
+                                    <th class="@poLineColumn">@Localizer["LinePoLineId"]</th>
                                     <th class="cell-fit"></th>
                                 </tr>
                             </thead>
@@ -135,8 +150,22 @@
                                                 <option value="QUARANTINE">@Localizer["StockQuarantine"]</option>
                                             </select>
                                         </td>
-                                        <td>
-                                            <input asp-for="Lines[i].PoLineId" class="form-control form-control-sm grn-line-input" data-line-field="PoLineId" placeholder="@Localizer["LinePoLineIdPlaceholder"]" />
+                                        <td class="@poLineColumn">
+                                            @if (picker)
+                                            {
+                                                <select asp-for="Lines[i].PoLineId" class="form-select form-select-sm grn-line-input grn-po-line-picker" data-line-field="PoLineId"
+                                                        disabled="@(!hasPo)" aria-label="@Localizer["LinePoLineId"].Value">
+                                                    <option value="">@Localizer["PoLinePickerPlaceholder"]</option>
+                                                    @if (!string.IsNullOrWhiteSpace(lines[i].PoLineId))
+                                                    {
+                                                        <option value="@lines[i].PoLineId">@lines[i].PoLineId</option>
+                                                    }
+                                                </select>
+                                            }
+                                            else
+                                            {
+                                                <input asp-for="Lines[i].PoLineId" class="form-control form-control-sm grn-line-input" data-line-field="PoLineId" placeholder="@Localizer["LinePoLineIdPlaceholder"]" />
+                                            }
                                         </td>
                                         <td class="cell-fit">
                                             <button type="button" class="btn btn-icon btn-sm btn-label-danger grn-line-remove" title="@SharedLocalizer["Delete"]">
