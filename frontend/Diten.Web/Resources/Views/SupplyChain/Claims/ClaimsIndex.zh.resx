@@ -54,8 +54,12 @@
   <data name="LinkShipmentCarrier" xml:space="preserve"><value>关联该货运的承运商</value></data>
   <data name="NoShipmentCarrier" xml:space="preserve"><value>仅当所查询的货运已指定承运商时可用。</value></data>
   <data name="ReasonCode" xml:space="preserve"><value>原因代码</value></data>
+  <data name="ReasonSelect" xml:space="preserve"><value>选择原因</value></data>
+  <data name="ReasonCodeHelp" xml:space="preserve"><value>该列表在参考数据中管理。</value></data>
+  <data name="CurrencySelect" xml:space="preserve"><value>选择币种</value></data>
+  <data name="ReferenceListUnavailable" xml:space="preserve"><value>无法加载列表。请关闭面板后重新打开。</value></data>
   <data name="AmountHelp" xml:space="preserve"><value>按输入原样发送，例如 250.00。</value></data>
-  <data name="CurrencyHelp" xml:space="preserve"><value>三字母代码，按输入原样发送，例如 EUR。</value></data>
+  <data name="CurrencyHelp" xml:space="preserve"><value>币种来自参考数据。</value></data>
   <data name="EvidenceReferenceIds" xml:space="preserve"><value>证据引用</value></data>
   <data name="EvidenceReference" xml:space="preserve"><value>证据引用</value></data>
   <data name="AddEvidenceReference" xml:space="preserve"><value>添加引用</value></data>

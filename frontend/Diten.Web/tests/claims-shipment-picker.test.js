@@ -29,16 +29,30 @@ const L10N = {
     ShipmentId: 'Shipment ID', ErrForbidden: 'forbidden'
 };
 
+// WP-0187-BRD-01: Save also needs a chosen reason and currency (CCC-41).
+const REFERENCE_LISTS = {
+    reasons: { state: 'ok', items: [{ code: 'TRANSIT_DAMAGE', label: 'Damaged in transit' }] },
+    currencies: { state: 'ok', items: [{ code: 'EUR', label: 'Euro' }] }
+};
+const chooseReasonAndCurrency = () => ['claimReasonCode', 'claimCurrency'].forEach((id) => {
+    const select = document.getElementById(id);
+    select.value = select.options[1].value;
+    select.dispatchEvent(new Event('change'));
+});
+
 let pickers;
+let closes;
 const installJQuery = () => {
     pickers = new Map();
+    closes = [];
     const jq = (target) => {
         const element = typeof target === 'string' ? document.querySelector(target) : target;
         return {
             hasClass: () => false,
             data: () => '',
             stop: () => {},
-            select2: (config) => { if (element?.id) pickers.set(element.id, config); },
+            // a string is a method call (select2('close')), not a configuration
+            select2: (config) => { if (typeof config === 'string') closes.push(`${element?.id}:${config}`); else if (element?.id) pickers.set(element.id, config); },
             on: (type, fn) => element?.addEventListener(type, fn),
             trigger: (type) => element?.dispatchEvent(new Event(type))
         };
@@ -88,7 +102,8 @@ async function mount(permissions = { canCreate: true }) {
                 <div id="claimShipmentResolved" class="d-none"><bdi id="claimShipmentNumber"></bdi><span id="claimShipmentStatus"></span></div>
                 <div id="claimIneligibleNote" class="d-none"></div>
                 <input type="checkbox" id="claimLinkCarrier" disabled />
-                <input id="claimReasonCode" /><input id="claimClaimedAmount" /><input id="claimCurrency" />
+                <select id="claimReasonCode"><option value="">reason</option></select><input id="claimClaimedAmount" />
+                <select id="claimCurrency"><option value="">currency</option></select>
                 <div id="claimEvidenceList"></div>
                 <button type="button" id="btnSaveClaim" disabled>Save</button>
             </form>
@@ -118,6 +133,8 @@ async function mount(permissions = { canCreate: true }) {
         const text = String(url);
         calls.push(text);
         if (text.startsWith('/SupplyChain/api/legal-entities')) return Promise.resolve({ ok: true, status: 200, json: async () => ENTITIES });
+        // WP-0187-BRD-01: the reason and currency Reference Data lists the panel reads when it opens.
+        if (text.startsWith('/SupplyChain/Claims/api/create-options')) return ok(REFERENCE_LISTS);
         const route = routes.find((r) => r.match(text));
         if (route) return route.answer(text);
         return Promise.resolve({ ok: true, status: 200, json: async () => ({ items: [], total: 0 }), headers: { get: () => '' } });
@@ -166,6 +183,8 @@ describe('WP-0187-PICK-01 — Claims shipment pickers', () => {
         await mount();
         applyFilterCompany(PAGE);
         openCreate();
+        await settle();
+        chooseReasonAndCurrency();
         routes.push({ match: (u) => u.includes(`/shipments/${SHIP_A}`), answer: () => shipmentAnswer('Delivered') });
         pick('claimShipmentId', SHIP_A);
         await settle();
@@ -287,10 +306,9 @@ describe('WP-0187-PICK-01 — Claims shipment pickers', () => {
         expect(window.showToast).toHaveBeenCalled();
     });
 
-    it('(h) the filter picker searches every status in the applied company; Apply sends the pick; Reset clears it', async () => {
+    it('(h) the filter picker searches every status in the filter company; Apply sends the pick; Reset clears it', async () => {
         const { tableOptions } = await mount();
         applyFilterCompany(PAGE);
-        document.getElementById('filterLegalEntity').value = THIRD; // chosen but not applied yet
         await search('filterShipmentId', { term: 'X', page: 1 });
         const url = calls.filter((c) => c.includes('/eligible-shipments')).at(-1);
         expect(query(url).get('any')).toBe('true');
@@ -320,5 +338,94 @@ describe('WP-0187-PICK-01 — Claims shipment pickers', () => {
         filterCompany.value = THIRD;
         filterCompany.dispatchEvent(new Event('change'));
         expect(document.getElementById('filterShipmentId').value).toBe('');
+    });
+
+    // ── WP-0187-BRD-01 §2.8 (CCC-108): PICK-01 live tour 01 findings B-1 and G-1 ─────────────────────────────────────
+
+    it('T-B1 the filter picker searches in the company chosen in the filter now, before Apply', async () => {
+        await mount();
+        applyFilterCompany(PAGE);
+        document.getElementById('filterLegalEntity').value = THIRD; // chosen, Apply not pressed
+        await search('filterShipmentId', { term: 'X', page: 1 });
+        const url = calls.filter((c) => c.includes('/eligible-shipments')).at(-1);
+        expect(query(url).get('any')).toBe('true');
+        expect(query(url).get('legalEntityId')).toBe(THIRD);
+
+        // no company in the filter select → the applied page company
+        document.getElementById('filterLegalEntity').value = '';
+        await search('filterShipmentId', { page: 1 });
+        expect(query(calls.filter((c) => c.includes('/eligible-shipments')).at(-1)).get('legalEntityId')).toBe(PAGE);
+    });
+
+    it('T-B1b the create picker still searches in the panel company, whatever the filter holds', async () => {
+        await mount();
+        applyFilterCompany(PAGE);
+        document.getElementById('filterLegalEntity').value = THIRD;
+        openCreate();
+        document.getElementById('formLegalEntity').value = FIRST;
+        await search('claimShipmentId', { page: 1 });
+        const url = calls.filter((c) => c.includes('/eligible-shipments')).at(-1);
+        expect(query(url).get('legalEntityId')).toBe(FIRST);
+        expect(query(url).has('any')).toBe(false);
+    });
+
+    /** Bootstrap's offcanvas closes on an Escape keydown that bubbles to the panel element; this stands in for it. */
+    const bootstrapEscape = () => {
+        const panelHides = { count: 0 };
+        document.getElementById('offcanvasCreateEdit').addEventListener('keydown', (event) => { if (event.key === 'Escape') panelHides.count += 1; });
+        return panelHides;
+    };
+    /** Select2 puts its search box in the dropdown, inside the panel (dropdownParent); the key starts there. */
+    const escapeFromList = () => {
+        const searchBox = document.createElement('input');
+        document.getElementById('offcanvasCreateEdit').appendChild(searchBox);
+        const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+        searchBox.dispatchEvent(event);
+        return event;
+    };
+
+    it('T-G1 Escape on an open picker list closes the list only; the panel stays open and focus stays on the picker', async () => {
+        await mount();
+        openCreate();
+        const panelHides = bootstrapEscape();
+        const select = document.getElementById('claimShipmentId');
+        select.dispatchEvent(new Event('select2:open'));
+        const event = escapeFromList();
+        expect(panelHides.count).toBe(0);
+        expect(event.defaultPrevented).toBe(true);
+        expect(closes).toEqual(['claimShipmentId:close']);
+        expect(document.activeElement).toBe(select);
+
+        // the filter picker the same way: its list closes, the key goes no further
+        const filter = document.getElementById('filterShipmentId');
+        filter.dispatchEvent(new Event('select2:open'));
+        const beyond = vi.fn();
+        document.body.addEventListener('keydown', beyond);
+        filter.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+        expect(closes).toEqual(['claimShipmentId:close', 'filterShipmentId:close']);
+        expect(beyond).not.toHaveBeenCalled();
+    });
+
+    it('T-G1b Escape with the list closed reaches the panel and closes it', async () => {
+        await mount();
+        openCreate();
+        const panelHides = bootstrapEscape();
+        const select = document.getElementById('claimShipmentId');
+        escapeFromList();
+        expect(panelHides.count).toBe(1);
+
+        // a list that was opened and then closed by Select2 itself no longer holds the key
+        select.dispatchEvent(new Event('select2:open'));
+        select.dispatchEvent(new Event('select2:close'));
+        escapeFromList();
+        expect(panelHides.count).toBe(2);
+        expect(closes).toEqual([]);
+
+        // the second Escape after a list close closes the panel
+        select.dispatchEvent(new Event('select2:open'));
+        escapeFromList();
+        expect(panelHides.count).toBe(2);
+        escapeFromList();
+        expect(panelHides.count).toBe(3);
     });
 });

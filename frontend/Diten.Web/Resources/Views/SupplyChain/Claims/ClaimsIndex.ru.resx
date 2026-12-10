@@ -54,8 +54,12 @@
   <data name="LinkShipmentCarrier" xml:space="preserve"><value>Привязать перевозчика отгрузки</value></data>
   <data name="NoShipmentCarrier" xml:space="preserve"><value>Доступно, только если у найденной отгрузки есть перевозчик.</value></data>
   <data name="ReasonCode" xml:space="preserve"><value>Код причины</value></data>
+  <data name="ReasonSelect" xml:space="preserve"><value>Выберите причину</value></data>
+  <data name="ReasonCodeHelp" xml:space="preserve"><value>Список ведётся в разделе «Справочные данные».</value></data>
+  <data name="CurrencySelect" xml:space="preserve"><value>Выберите валюту</value></data>
+  <data name="ReferenceListUnavailable" xml:space="preserve"><value>Не удалось загрузить список. Закройте панель и откройте её снова.</value></data>
   <data name="AmountHelp" xml:space="preserve"><value>Отправляется в точности как введено, например 250.00.</value></data>
-  <data name="CurrencyHelp" xml:space="preserve"><value>Трёхбуквенный код, отправляется как введено, например EUR.</value></data>
+  <data name="CurrencyHelp" xml:space="preserve"><value>Валюты берутся из раздела «Справочные данные».</value></data>
   <data name="EvidenceReferenceIds" xml:space="preserve"><value>Ссылки на доказательства</value></data>
   <data name="EvidenceReference" xml:space="preserve"><value>Ссылка на доказательство</value></data>
   <data name="AddEvidenceReference" xml:space="preserve"><value>Добавить ссылку</value></data>

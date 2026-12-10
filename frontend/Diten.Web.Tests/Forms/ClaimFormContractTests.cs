@@ -340,6 +340,44 @@ public sealed class ClaimFormContractTests
         }
     }
 
+    // ── WP-0187-BRD-01 (CCC-4, CCC-8): reason and currency are Reference Data selects ───────────────────────────────
+
+    [Fact] // T-5 (AC-6; PS-8)
+    public void Create_form_has_reference_selects_for_reason_and_currency()
+    {
+        var form = Read($"{ViewDir}/_CreateEditOffcanvas.cshtml");
+        Assert.Contains("<select id=\"claimReasonCode\" class=\"form-select\" aria-describedby=\"claimReasonCodeHelp\">", form);
+        Assert.Contains("<option value=\"\">@Localizer[\"ReasonSelect\"]</option>", form);
+        Assert.Contains("<div id=\"claimReasonCodeHelp\" class=\"form-text\">@Localizer[\"ReasonCodeHelp\"]</div>", form);
+        Assert.Contains("<select id=\"claimCurrency\" class=\"form-select\" dir=\"ltr\" aria-describedby=\"claimCurrencyHelp\">", form);
+        Assert.Contains("<option value=\"\">@Localizer[\"CurrencySelect\"]</option>", form);
+        Assert.Contains("<div id=\"claimCurrencyHelp\" class=\"form-text\">@Localizer[\"CurrencyHelp\"]</div>", form);
+        Assert.DoesNotMatch(new Regex(@"<input[^>]*id=""claimReasonCode"""), form);
+        Assert.DoesNotMatch(new Regex(@"<input[^>]*id=""claimCurrency"""), form);
+        Assert.Equal(2, Count(form, "@Localizer[\"ReferenceListUnavailable\"]"));
+        Assert.Contains("id=\"claimReasonCodeUnavailable\"", form);
+        Assert.Contains("id=\"claimCurrencyUnavailable\"", form);
+        foreach (var language in Languages)
+        {
+            var rows = Resx($"{ResxDir}/ClaimsIndex.{language}.resx");
+            foreach (var added in new[] { "ReasonSelect", "ReasonCodeHelp", "CurrencySelect", "CurrencyHelp", "ReferenceListUnavailable" })
+            {
+                Assert.True(rows.ContainsKey(added), $"{language}: {added}");
+            }
+        }
+    }
+
+    [Fact] // T-6 (AC-7)
+    public void Currency_help_no_longer_says_typed()
+    {
+        var english = Resx($"{ResxDir}/ClaimsIndex.en.resx");
+        var turkish = Resx($"{ResxDir}/ClaimsIndex.tr.resx");
+        Assert.DoesNotMatch(new Regex("(?i)as typed"), english["CurrencyHelp"]);
+        Assert.DoesNotMatch(new Regex("(?i)yazıldığı gibi"), turkish["CurrencyHelp"]);
+        Assert.Contains("Reference Data", english["CurrencyHelp"]);
+        Assert.Contains("Referans Verileri", turkish["CurrencyHelp"]);
+    }
+
     private static Dictionary<string, string> Resx(string path) =>
         XDocument.Load(Path.Combine(Root(), path)).Root!.Elements("data")
             .ToDictionary(e => e.Attribute("name")!.Value, e => e.Element("value")?.Value ?? string.Empty, StringComparer.Ordinal);

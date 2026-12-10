@@ -54,8 +54,12 @@
   <data name="LinkShipmentCarrier" xml:space="preserve"><value>Link the shipment’s carrier</value></data>
   <data name="NoShipmentCarrier" xml:space="preserve"><value>Available only when the looked-up shipment has a carrier.</value></data>
   <data name="ReasonCode" xml:space="preserve"><value>Reason Code</value></data>
+  <data name="ReasonSelect" xml:space="preserve"><value>Select a reason</value></data>
+  <data name="ReasonCodeHelp" xml:space="preserve"><value>The list is managed in Reference Data.</value></data>
+  <data name="CurrencySelect" xml:space="preserve"><value>Select a currency</value></data>
+  <data name="ReferenceListUnavailable" xml:space="preserve"><value>The list could not be loaded. Close the panel and open it again.</value></data>
   <data name="AmountHelp" xml:space="preserve"><value>Sent exactly as typed, for example 250.00.</value></data>
-  <data name="CurrencyHelp" xml:space="preserve"><value>Three-letter code sent exactly as typed, for example EUR.</value></data>
+  <data name="CurrencyHelp" xml:space="preserve"><value>Currencies come from Reference Data.</value></data>
   <data name="EvidenceReferenceIds" xml:space="preserve"><value>Evidence References</value></data>
   <data name="EvidenceReference" xml:space="preserve"><value>Evidence reference</value></data>
   <data name="AddEvidenceReference" xml:space="preserve"><value>Add Reference</value></data>

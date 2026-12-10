@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
@@ -5,6 +6,7 @@ using System.Text.Json.Nodes;
 using Diten.Web.Models.SupplyChain.Claims;
 using Diten.Web.Models.SupplyChain.Shipments;
 using Diten.Web.Security;
+using Diten.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Diten.Web.Services.SupplyChain;
@@ -19,6 +21,9 @@ namespace Diten.Web.Controllers;
 // Bound operations only: queryClaims, createClaim, transitionClaim, and Shipment-owned getShipment read-only.
 // WP-0187-PICK-01 (CCC-1, CCC-16): + GET api/eligible-shipments — read-only Shipment-owned queryShipments and the CRM
 // account name (shared ShipmentCustomerNames) for the shipment picker; Shipment lookup header policy.
+// WP-0187-BRD-01 (CCC-4, CCC-8): + GET api/create-options — the "New claim" reason (logistics-claim-reason) and currency
+// (currency-minor-units) lists from Reference Data, read with the shared CrmReferenceSetReader (Platform consumable-sets
+// route, X-Tenant-Id from the JWT, no company); the chosen code travels as the frozen reasonCode / currency string.
 // No by-ID Claim GET, no detail page, no edit/delete/bulk/import/export route.
 //
 // Header policy (pack §32.4):
@@ -180,6 +185,73 @@ public sealed class SupplyChainClaimsController : Controller
             ContentType = "application/json",
             Content = new JsonObject { ["items"] = new JsonArray(answer), ["hasMore"] = more }.ToJsonString()
         };
+    }
+
+    // ── WP-0187-BRD-01 (CCC-4, CCC-8, CCC-42): GET api/create-options → Platform consumable-sets (Reference Data) ──────
+    // .create only (UAS-001; no new key — the Platform route is LoginOnly, no Platform permission for tenant roles). The
+    // tenant comes from the JWT (X-Tenant-Id through the shared reader); no company, no scope key in the query. The two
+    // sets are read in parallel and independently: one unreadable set is "unavailable" with no items, the other is not
+    // affected, and the answer is still 200 (the page keeps Save shut for an unavailable list, CCC-42). Only the set
+    // code, the status and the trace are logged; a Platform body never reaches the browser (RB-26).
+    [HttpGet("api/create-options")]
+    [JsonAdapterEndpoint]
+    public async Task<IActionResult> CreateOptions(CancellationToken cancellationToken)
+    {
+        if (!HasPermission(ClaimUiPermissions.Create))
+        {
+            return ContractFailure(StatusCodes.Status403Forbidden, "FORBIDDEN");
+        }
+
+        if (!TryGetToken(out var token)) return ContractFailure(StatusCodes.Status401Unauthorized, "UNAUTHENTICATED");
+        if (!TryResolveScopeClaim(["tenant_id", "tenantId"], "/tenantId", out var tenantId))
+        {
+            return ContractFailure(StatusCodes.Status403Forbidden, "FORBIDDEN");
+        }
+
+        var trace = TryGetBrowserTrace(out var browserTrace) ? browserTrace : Guid.NewGuid();
+        var reader = new CrmReferenceSetReader(_httpClient, _gatewayUrl, _logger);
+        var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        var reasons = ReadReferenceListAsync(reader, ClaimReferenceOptions.ReasonSetCode, false, token, tenantId, language, trace, cancellationToken);
+        var currencies = ReadReferenceListAsync(reader, ClaimReferenceOptions.CurrencySetCode, true, token, tenantId, language, trace, cancellationToken);
+        await Task.WhenAll(reasons, currencies);
+
+        Response.Headers[CorrelationHeader] = trace.ToString("D");
+        return new ContentResult
+        {
+            StatusCode = StatusCodes.Status200OK,
+            ContentType = "application/json",
+            Content = new JsonObject { ["reasons"] = (await reasons).ToJson(), ["currencies"] = (await currencies).ToJson() }.ToJsonString()
+        };
+    }
+
+    /// <summary>One Reference Data set → its browser list; null, non-2xx, unreadable or malformed → unavailable.</summary>
+    private async Task<ClaimReferenceOptions.OptionList> ReadReferenceListAsync(CrmReferenceSetReader reader, string setCode,
+        bool currency, string token, Guid tenantId, string language, Guid trace, CancellationToken cancellationToken)
+    {
+        var status = 0;
+        string? body = null;
+        try
+        {
+            using var response = await reader.ReadAsync(setCode, token, tenantId.ToString("D"), cancellationToken);
+            status = response is null ? 0 : (int)response.StatusCode;
+            if (response is { IsSuccessStatusCode: true })
+            {
+                body = await response.Content.ReadAsStringAsync(cancellationToken);
+            }
+        }
+        catch (HttpRequestException)
+        {
+            body = null;
+        }
+        catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            body = null;
+        }
+
+        var list = ClaimReferenceOptions.Project(body, language, currency);
+        _logger.LogInformation("Claims reference set {SetCode} answered {StatusCode} ({State}). Trace {Trace}.",
+            setCode, status, list.State, trace);
+        return list;
     }
 
     // ── Create adapter: POST /SupplyChain/Claims/api → root via getShipment → POST /api/shipment-bundle/claims ─────

@@ -116,7 +116,9 @@ public sealed class BusinessReferenceDataConsumableSetsOptions
         // provider tenant when no other tenant holds it).
         "market",
         "payment-method",
-        "currency-minor-units"
+        "currency-minor-units",
+        // WP-0187-BRD-01 (CCC-4) — the MOD-0187 Claims "New claim" reason list (tenant set; the Web Claims screen reads it).
+        "logistics-claim-reason"
     ];
 
     /// <summary>The configured list when it names at least one set, otherwise the code default.</summary>

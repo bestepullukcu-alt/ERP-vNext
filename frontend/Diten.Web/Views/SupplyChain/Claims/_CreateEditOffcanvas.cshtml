@@ -9,7 +9,8 @@
 
 @* Create-only offcanvas (pack §32.6, form_field_count 6). No edit mode (CU-SCR-02).
    No client tightening (no HTML validation attributes, no trim, no auto-uppercase) — the backend is authoritative
-   (ClaimModels.cs:29-33). Values are sent exactly as typed by index.js. *@
+   (ClaimModels.cs:29-33). Values are sent exactly as typed or chosen by index.js; reason and currency are Reference Data
+   lists (WP-0187-BRD-01), whose option value is the code itself. *@
 <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCreateEdit" aria-labelledby="offcanvasCreateEditLabel">
     <div class="offcanvas-header p-4">
         <h5 id="offcanvasCreateEditLabel" class="offcanvas-title">@Localizer["FormTitleCreate"]</h5>
@@ -60,13 +61,17 @@
                     <div id="claimLinkCarrierHelp" class="form-text">@Localizer["NoShipmentCarrier"]</div>
                 </div>
 
-                @* 3 — reasonCode (presence required; empty text allowed) *@
+                @* 3 — reasonCode: WP-0187-BRD-01 (CCC-4) BRD set logistics-claim-reason; the code is sent as the frozen reasonCode string. *@
                 <div class="col-12">
                     <label for="claimReasonCode" class="form-label fw-medium">@Localizer["ReasonCode"] <span class="text-danger">*</span></label>
                     <div class="diten-field">
                         <i class="bx bx-purchase-tag diten-field-icon" aria-hidden="true"></i>
-                        <input type="text" id="claimReasonCode" class="form-control" autocomplete="off" />
+                        <select id="claimReasonCode" class="form-select" aria-describedby="claimReasonCodeHelp">
+                            <option value="">@Localizer["ReasonSelect"]</option>
+                        </select>
                     </div>
+                    <div id="claimReasonCodeHelp" class="form-text">@Localizer["ReasonCodeHelp"]</div>
+                    <div id="claimReasonCodeUnavailable" class="form-text text-danger d-none" aria-live="polite">@Localizer["ReferenceListUnavailable"]</div>
                 </div>
 
                 @* 4 — claimedAmount (required): JSON string exactly as typed *@
@@ -80,15 +85,17 @@
                     <div id="claimClaimedAmountHelp" class="form-text">@Localizer["AmountHelp"]</div>
                 </div>
 
-                @* 5 — currency (required): text as typed; no ISO list, no auto-uppercase *@
+                @* 5 — currency: WP-0187-BRD-01 (CCC-8) BRD set currency-minor-units; the code is sent as the frozen currency string. *@
                 <div class="col-12">
                     <label for="claimCurrency" class="form-label fw-medium">@Localizer["CurrencyLabel"] <span class="text-danger">*</span></label>
                     <div class="diten-field">
                         <i class="bx bx-coin diten-field-icon" aria-hidden="true"></i>
-                        <input type="text" id="claimCurrency" class="form-control" dir="ltr" autocomplete="off" spellcheck="false"
-                               aria-describedby="claimCurrencyHelp" />
+                        <select id="claimCurrency" class="form-select" dir="ltr" aria-describedby="claimCurrencyHelp">
+                            <option value="">@Localizer["CurrencySelect"]</option>
+                        </select>
                     </div>
                     <div id="claimCurrencyHelp" class="form-text">@Localizer["CurrencyHelp"]</div>
+                    <div id="claimCurrencyUnavailable" class="form-text text-danger d-none" aria-live="polite">@Localizer["ReferenceListUnavailable"]</div>
                 </div>
 
                 @* 6 — evidenceReferenceIds (optional, repeatable): omitted when no row; order, duplicates and empty strings kept *@

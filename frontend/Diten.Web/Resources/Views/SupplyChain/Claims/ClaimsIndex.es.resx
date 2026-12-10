@@ -54,8 +54,12 @@
   <data name="LinkShipmentCarrier" xml:space="preserve"><value>Vincular el transportista del envío</value></data>
   <data name="NoShipmentCarrier" xml:space="preserve"><value>Disponible solo si el envío consultado tiene transportista.</value></data>
   <data name="ReasonCode" xml:space="preserve"><value>Código de motivo</value></data>
+  <data name="ReasonSelect" xml:space="preserve"><value>Seleccione un motivo</value></data>
+  <data name="ReasonCodeHelp" xml:space="preserve"><value>La lista se gestiona en Datos de referencia.</value></data>
+  <data name="CurrencySelect" xml:space="preserve"><value>Seleccione una moneda</value></data>
+  <data name="ReferenceListUnavailable" xml:space="preserve"><value>No se pudo cargar la lista. Cierre el panel y ábralo de nuevo.</value></data>
   <data name="AmountHelp" xml:space="preserve"><value>Se envía tal como se escribe, por ejemplo 250.00.</value></data>
-  <data name="CurrencyHelp" xml:space="preserve"><value>Código de tres letras enviado tal como se escribe, por ejemplo EUR.</value></data>
+  <data name="CurrencyHelp" xml:space="preserve"><value>Las monedas provienen de Datos de referencia.</value></data>
   <data name="EvidenceReferenceIds" xml:space="preserve"><value>Referencias de evidencia</value></data>
   <data name="EvidenceReference" xml:space="preserve"><value>Referencia de evidencia</value></data>
   <data name="AddEvidenceReference" xml:space="preserve"><value>Añadir referencia</value></data>

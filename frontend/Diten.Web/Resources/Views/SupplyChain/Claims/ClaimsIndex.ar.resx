@@ -54,8 +54,12 @@
   <data name="LinkShipmentCarrier" xml:space="preserve"><value>ربط شركة النقل الخاصة بالشحنة</value></data>
   <data name="NoShipmentCarrier" xml:space="preserve"><value>متاح فقط عندما يكون للشحنة التي تم الاستعلام عنها شركة نقل.</value></data>
   <data name="ReasonCode" xml:space="preserve"><value>رمز السبب</value></data>
+  <data name="ReasonSelect" xml:space="preserve"><value>اختر سببًا</value></data>
+  <data name="ReasonCodeHelp" xml:space="preserve"><value>تتم إدارة القائمة في البيانات المرجعية.</value></data>
+  <data name="CurrencySelect" xml:space="preserve"><value>اختر عملة</value></data>
+  <data name="ReferenceListUnavailable" xml:space="preserve"><value>تعذّر تحميل القائمة. أغلق اللوحة ثم افتحها مرة أخرى.</value></data>
   <data name="AmountHelp" xml:space="preserve"><value>يُرسل كما كُتب تمامًا، مثل 250.00.</value></data>
-  <data name="CurrencyHelp" xml:space="preserve"><value>رمز من ثلاثة أحرف يُرسل كما كُتب، مثل EUR.</value></data>
+  <data name="CurrencyHelp" xml:space="preserve"><value>تأتي العملات من البيانات المرجعية.</value></data>
   <data name="EvidenceReferenceIds" xml:space="preserve"><value>مراجع الأدلة</value></data>
   <data name="EvidenceReference" xml:space="preserve"><value>مرجع دليل</value></data>
   <data name="AddEvidenceReference" xml:space="preserve"><value>إضافة مرجع</value></data>

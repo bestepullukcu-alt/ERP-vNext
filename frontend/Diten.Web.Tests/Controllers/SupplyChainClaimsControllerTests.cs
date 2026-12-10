@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Reflection;
 using System.Security.Claims;
@@ -486,6 +487,153 @@ public sealed class SupplyChainClaimsControllerTests
         Assert.Equal(new[] { CrmPath + CustomerA, CrmPath + CustomerB, CrmPath + CustomerC }, crmReads);
     }
 
+    // ── WP-0187-BRD-01 (CCC-4, CCC-8): GET api/create-options — reason and currency from Reference Data ───────────
+
+    private const string ReasonSetUrl = "http://localhost:5000/api/lookups/reference-data/consumable-sets/logistics-claim-reason/published-values";
+    private const string CurrencySetUrl = "http://localhost:5000/api/lookups/reference-data/consumable-sets/currency-minor-units/published-values";
+
+    private static string Published(string setCode, params string[] items) =>
+        $"{{\"data\":{{\"setCode\":\"{setCode}\",\"versionNumber\":3,\"publishedAt\":null,\"items\":[{string.Join(',', items)}]}},\"statusCode\":200,\"isSuccess\":true}}";
+
+    private static string Item(string code, string label, int sort, bool active = true, string? attributes = null) =>
+        $"{{\"code\":\"{code}\",\"label\":\"{label}\",\"description\":\"secret description\",\"isActive\":{(active ? "true" : "false")},\"sortOrder\":{sort},\"attributes\":{attributes ?? "null"}}}";
+
+    private static async Task<JsonElement> CreateOptionsBody(CaptureHandler handler, string culture = "en")
+    {
+        var previous = CultureInfo.CurrentUICulture;
+        CultureInfo.CurrentUICulture = new CultureInfo(culture);
+        try
+        {
+            var result = await CreateController(handler, [Create]).CreateOptions(CancellationToken.None);
+            return Body(result);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previous;
+        }
+    }
+
+    [Theory] // T-1 (AC-1; PS-1, PS-2)
+    [InlineData("")]
+    [InlineData(Read)]
+    [InlineData(Read + "," + ShipmentRead)]
+    public async Task Create_options_needs_create_permission(string held)
+    {
+        var permissions = held.Split(',', StringSplitOptions.RemoveEmptyEntries);
+        var handler = new CaptureHandler(_ => throw new InvalidOperationException("must not be called"));
+        AssertFailure(await CreateController(handler, permissions).CreateOptions(CancellationToken.None),
+            StatusCodes.Status403Forbidden, "FORBIDDEN");
+        Assert.Empty(handler.Requests);
+
+        var anonymous = new CaptureHandler(_ => throw new InvalidOperationException("must not be called"));
+        AssertFailure(await CreateController(anonymous, [Create], withToken: false).CreateOptions(CancellationToken.None),
+            StatusCodes.Status401Unauthorized, "UNAUTHENTICATED");
+        Assert.Empty(anonymous.Requests);
+
+        var tenantless = new CaptureHandler(_ => throw new InvalidOperationException("must not be called"));
+        AssertFailure(await CreateController(tenantless, [Create], withTenant: false).CreateOptions(CancellationToken.None),
+            StatusCodes.Status403Forbidden, "FORBIDDEN");
+        Assert.Empty(tenantless.Requests);
+    }
+
+    [Fact] // T-2 (AC-2, D-2; PS-3)
+    public async Task Create_options_reads_the_two_sets_by_tenant_header_only()
+    {
+        var handler = new CaptureHandler(request => Json(HttpStatusCode.OK,
+            Published(request.Uri.Contains("currency", StringComparison.Ordinal) ? "currency-minor-units" : "logistics-claim-reason")));
+        await CreateOptionsBody(handler);
+
+        Assert.Equal(new[] { CurrencySetUrl, ReasonSetUrl }, handler.Requests.Select(r => r.Uri).OrderBy(u => u, StringComparer.Ordinal).ToArray());
+        Assert.All(handler.Requests, request =>
+        {
+            Assert.Equal(HttpMethod.Get, request.Method);
+            Assert.Equal(Tenant.ToString("D"), request.Headers["X-Tenant-Id"]);
+            Assert.Equal("Bearer test-token", request.Headers["Authorization"]);
+            Assert.False(request.Headers.ContainsKey("X-Legal-Entity-Id"));
+            Assert.DoesNotContain("?", request.Uri, StringComparison.Ordinal);
+            foreach (var key in new[] { "scope_key", "legalEntityId", "tenantId" })
+            {
+                Assert.DoesNotContain(key, request.Uri, StringComparison.OrdinalIgnoreCase);
+            }
+        });
+    }
+
+    [Fact] // T-3 (AC-3; PS-4, PS-5)
+    public async Task Create_options_projects_code_and_label_only()
+    {
+        var handler = new CaptureHandler(request => Json(HttpStatusCode.OK, request.Uri == ReasonSetUrl
+            ? Published("logistics-claim-reason",
+                Item("OTHER", "Other", 90),
+                Item("LOST", "Lost shipment", 60, attributes: "{\"label_tr\":\"Kayıp gönderi\"}"),
+                Item("RETIRED", "Retired", 5, active: false),
+                Item("  ", "Blank", 1),
+                Item("lost", "Lost again", 61),
+                Item("TRANSIT_DAMAGE", "Damaged in transit", 10))
+            : Published("currency-minor-units",
+                Item("USD", "US Dollar", 0),
+                Item("usd", "lower", 0),
+                Item("EURO", "Euro text", 0),
+                Item("EUR", "Euro", 0),
+                Item("TRY", "Turkish Lira", 0, active: false))));
+
+        var body = await CreateOptionsBody(handler);
+
+        Assert.Equal(new[] { "reasons", "currencies" }, body.EnumerateObject().Select(p => p.Name).ToArray());
+        var reasons = body.GetProperty("reasons");
+        Assert.Equal(new[] { "state", "items" }, reasons.EnumerateObject().Select(p => p.Name).ToArray());
+        Assert.Equal("ok", reasons.GetProperty("state").GetString());
+        Assert.Equal(new[] { "TRANSIT_DAMAGE", "LOST", "OTHER" }, Codes(reasons));
+        Assert.Equal(new[] { "Damaged in transit", "Lost shipment", "Other" },
+            reasons.GetProperty("items").EnumerateArray().Select(i => i.GetProperty("label").GetString()).ToArray());
+        Assert.All(reasons.GetProperty("items").EnumerateArray(),
+            item => Assert.Equal(new[] { "code", "label" }, item.EnumerateObject().Select(p => p.Name).ToArray()));
+
+        var currencies = body.GetProperty("currencies");
+        Assert.Equal("ok", currencies.GetProperty("state").GetString());
+        Assert.Equal(new[] { "EUR", "USD" }, Codes(currencies));
+        var text = body.GetRawText();
+        foreach (var leak in new[] { "secret description", "attributes", "versionNumber", "RETIRED", "EURO", "\"usd\"", "TRY", "Blank" })
+        {
+            Assert.DoesNotContain(leak, text);
+        }
+
+        static string?[] Codes(JsonElement list) => list.GetProperty("items").EnumerateArray().Select(i => i.GetProperty("code").GetString()).ToArray();
+    }
+
+    [Fact] // T-4 (AC-4; PS-7)
+    public async Task One_unreadable_set_does_not_hide_the_other()
+    {
+        var notPublished = new CaptureHandler(request => request.Uri == ReasonSetUrl
+            ? Json(HttpStatusCode.NotFound, "{\"errors\":[\"reference_set_not_published secret-body\"],\"statusCode\":404}")
+            : Json(HttpStatusCode.OK, Published("currency-minor-units", Item("EUR", "Euro", 0))));
+        var body = await CreateOptionsBody(notPublished);
+        Assert.Equal("unavailable", body.GetProperty("reasons").GetProperty("state").GetString());
+        Assert.Empty(body.GetProperty("reasons").GetProperty("items").EnumerateArray());
+        Assert.Equal("ok", body.GetProperty("currencies").GetProperty("state").GetString());
+        Assert.DoesNotContain("secret-body", body.GetRawText());
+
+        // A Gateway 502 with an empty body (the shared reader then tries the consumer path once, which fails the same way).
+        var down = new CaptureHandler(request => request.Uri.Contains("logistics-claim-reason", StringComparison.Ordinal)
+            ? new HttpResponseMessage(HttpStatusCode.BadGateway) { Content = new StringContent(string.Empty) }
+            : Json(HttpStatusCode.OK, Published("currency-minor-units", Item("EUR", "Euro", 0))));
+        body = await CreateOptionsBody(down);
+        Assert.Equal("unavailable", body.GetProperty("reasons").GetProperty("state").GetString());
+        Assert.Equal("ok", body.GetProperty("currencies").GetProperty("state").GetString());
+
+        var broken = new CaptureHandler(request => request.Uri == CurrencySetUrl
+            ? Json(HttpStatusCode.OK, "{\"data\":{\"items\":{}}}")
+            : Json(HttpStatusCode.OK, Published("logistics-claim-reason", Item("OTHER", "Other", 90))));
+        body = await CreateOptionsBody(broken);
+        Assert.Equal("ok", body.GetProperty("reasons").GetProperty("state").GetString());
+        Assert.Equal("unavailable", body.GetProperty("currencies").GetProperty("state").GetString());
+
+        var garbage = new CaptureHandler(_ => Json(HttpStatusCode.OK, "<html>not json"));
+        body = await CreateOptionsBody(garbage);
+        Assert.Equal("unavailable", body.GetProperty("reasons").GetProperty("state").GetString());
+        Assert.Equal("unavailable", body.GetProperty("currencies").GetProperty("state").GetString());
+        Assert.DoesNotContain("html", body.GetRawText());
+    }
+
     // ── Route surface (W-01 frontend half; CU-SCR-02/03; §32.3) ─────────────────────────────────────────────────
 
     [Fact]
@@ -502,7 +650,7 @@ public sealed class SupplyChainClaimsControllerTests
     }
 
     [Fact]
-    public void Adapter_surface_is_exactly_the_four_bound_operations_and_the_shipment_picker()
+    public void Adapter_surface_is_exactly_the_four_bound_operations_the_shipment_picker_and_the_create_options()
     {
         var routes = Actions()
             .SelectMany(m => m.GetCustomAttributes<HttpMethodAttribute>().Select(a => $"{string.Join(',', a.HttpMethods)} {a.Template}"))
@@ -512,6 +660,7 @@ public sealed class SupplyChainClaimsControllerTests
         Assert.Equal(new[]
         {
             "GET api",
+            "GET api/create-options",
             "GET api/eligible-shipments",
             "GET api/shipments/{shipmentId:guid}",
             "POST api",
@@ -561,7 +710,7 @@ public sealed class SupplyChainClaimsControllerTests
 
     private static SupplyChainClaimsController CreateController(CaptureHandler handler, string[] permissions,
         string? body = null, string? idempotencyKey = null, string contentType = "application/json",
-        bool withLegalEntity = true, bool withTenant = true)
+        bool withLegalEntity = true, bool withTenant = true, bool withToken = true)
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
             { ["GatewayUrl"] = "http://localhost:5000" }).Build();
@@ -579,7 +728,7 @@ public sealed class SupplyChainClaimsControllerTests
         // harness sends what the page sends. The adapter builds the downstream query from bound action
         // parameters only, so this key never reaches the gateway.
         if (withLegalEntity) context.Request.QueryString = new QueryString("?legalEntityId=" + LegalEntity.ToString("D"));
-        context.Request.Headers.Cookie = "access_token=test-token";
+        if (withToken) context.Request.Headers.Cookie = "access_token=test-token";
         context.Request.Headers["X-Correlation-Id"] = Trace.ToString("D");
         if (idempotencyKey is not null) context.Request.Headers["Idempotency-Key"] = idempotencyKey;
         if (body is not null)
