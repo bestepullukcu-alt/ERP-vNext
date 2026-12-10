@@ -1,0 +1,15 @@
+{
+ "total": 2218,
+ "executed": 2214,
+ "passed": 2214,
+ "failed": 0,
+ "notExecuted": 0,
+ "not_passed": [
+  "Diten.InventoryService.Tests.Expiry.ExpiryHookPerformanceTests.The_hooks_add_at_most_50_ms_p95_with_200_lots_per_SKU",
+  "Diten.InventoryService.Tests.Expiry.ExpiryReadPerformanceTests.Panel_lists_and_order_answer_within_500_ms_p95_with_1000_lots",
+  "Diten.InventoryService.Tests.Recall.RecallTracePerformanceTests.About_5000_nodes_answer_within_8_s",
+  "Diten.InventoryService.Tests.Recall.RecallTracePerformanceTests.Three_levels_about_500_nodes_answer_within_2_s_p95"
+ ],
+ "rc": 0,
+ "must_pass": {}
+}

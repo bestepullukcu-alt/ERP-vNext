@@ -1,0 +1,41 @@
+{
+ "head": "0ba015c3a4922a645446c2af28b9cac25787ce37",
+ "base": "57d1b48fbadab5b652c8a7937e017831cde0a0a4",
+ "code_changed": [
+  "services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditCommandRunnerTests.cs",
+  "services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditCoreAssemblyTests.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCommandRunner.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCoreServiceCollectionExtensions.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditDispatcher.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditEnding.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditHealthCheck.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditOptions.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditOutboxInitializerHostedService.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditOutboxRecord.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditOutboxStore.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditPlatformValues.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditRecorder.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/Diten.BuildingBlocks.CentralAudit.Core.csproj",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/ICentralAuditCommandRunner.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/ICentralAuditScope.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/PlatformCentralAuditClient.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditBehavior.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditServiceCollectionExtensions.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/Diten.BuildingBlocks.CentralAudit.csproj",
+  "tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs"
+ ],
+ "outside_allowed": [],
+ "untouched_violations": {
+  "tests/architecture/audit-ledger/": [],
+  "services/Diten.CrmService/": [],
+  "services/Diten.SupplyChainService/": [],
+  "services/Diten.ProcurementService/": [],
+  "services/Diten.InventoryService/": [],
+  "services/Diten.PvgService/": [],
+  "services/Diten.Platform/": [],
+  "services/Diten.Platform.Common/": [],
+  "services/Diten.Platform.Contracts/": []
+ },
+ "diff_check_rc": 0,
+ "diff_check_out": ""
+}

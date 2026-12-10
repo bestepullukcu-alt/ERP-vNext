@@ -1,0 +1,1 @@
+Failed	TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.RunnerCall_InSourceTypeFixture_CountsAsWriterTrail

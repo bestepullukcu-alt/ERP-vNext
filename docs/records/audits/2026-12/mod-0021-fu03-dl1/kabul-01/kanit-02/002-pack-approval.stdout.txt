@@ -1,0 +1,9 @@
+PACK-APPROVAL v1 — execution/domains/platform-shared-services/module-packs/MOD-0021-FU03-central-audit-forwarder-extensions.md @ HEAD
+hesaplanan risk: HIGH
+  - ilk onay — paketin onaylı bir önceki sürümü yok
+inceleme (CT-APR-02): gerekli — onaylı önceki sürüm yok (ilk onay ya da iptal sonrası)
+  - başka sürümlere 4 inceleme (UYGUN DEĞİL: 0) — bu sürüm için sayılmaz
+  - bu sürüm için 1 inceleme: claude UYGUN
+insan adımı: satırı ekleyen ali tufanoğlu, merge eden bestepullukcu-alt (991e269db8b1) — git'ten türetildi; PR #531: açan gmg-erp, merge eden bestepullukcu-alt (GitHub)
+sonuç: onaylı — HIGH · onaylayan bestepullukcu-alt · 2026-12-09
+çıkış: 0

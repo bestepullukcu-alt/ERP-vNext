@@ -1,0 +1,18 @@
+{
+ "total": 39,
+ "executed": 39,
+ "passed": 39,
+ "failed": 0,
+ "notExecuted": 0,
+ "not_passed": [],
+ "rc": 0,
+ "must_pass": {
+  "Core_assembly_does_not_reference_MediatR": true,
+  "Runner_body_enlisting_in_a_transaction_writes_the_row_in_that_transaction": true,
+  "AddCentralAuditCore_registers_no_pipeline_behavior": true,
+  "Behavior_takes_only_the_runner_and_has_no_recorder_dependency": true,
+  "Runner_and_behavior_write_identical_rows_for_the_same_declaration": true,
+  "Runner_restores_ambient_when_the_body_throws": true,
+  "Outbox_store_interface_members_are_exactly_the_v1_set": true
+ }
+}
