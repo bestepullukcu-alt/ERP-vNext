@@ -63,10 +63,27 @@ public sealed class BusinessReferenceDataCatalogLoadWorker : BackgroundService
             var loader = scope.ServiceProvider.GetRequiredService<IBusinessReferenceDataCatalogLoaderService>();
             var actorId = string.IsNullOrWhiteSpace(_options.ActorId) ? "business-reference-data-seed-loader" : _options.ActorId.Trim();
             var totalBlockedConflicts = 0;
+            var filesFailed = 0;
 
             foreach (var catalogFile in catalogFiles)
             {
-                var summary = await loader.LoadFromFileAsync(catalogFile, tenantId, actorId, _options.RequiredSetCodes, stoppingToken);
+                // BRD live tour 02 B-5 — each file is isolated: one failing catalog (e.g. a verified-contract guard)
+                // must not stop the remaining files from loading. Cancellation still stops the whole loop.
+                BusinessReferenceDataCatalogLoadSummary summary;
+                try
+                {
+                    summary = await loader.LoadFromFileAsync(catalogFile, tenantId, actorId, _options.RequiredSetCodes, stoppingToken);
+                }
+                catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+                {
+                    throw;
+                }
+                catch (Exception ex)
+                {
+                    filesFailed++;
+                    _logger.LogError(ex, "BusinessReferenceData catalog file load failed. file={File}", Path.GetFileName(catalogFile));
+                    continue;
+                }
 
                 _logger.LogInformation(
                     "BusinessReferenceData catalog load completed. file={File}, sets_processed={SetsProcessed}, sets_inserted={SetsInserted}, sets_updated={SetsUpdated}, sets_loaded={SetsLoaded}, sets_already_loaded={SetsAlreadyLoaded}, values_inserted={ValuesInserted}, values_updated={ValuesUpdated}, values_unchanged={ValuesUnchanged}, blocked_conflicts={BlockedConflictsCount}",
@@ -99,6 +116,12 @@ public sealed class BusinessReferenceDataCatalogLoadWorker : BackgroundService
 
                 totalBlockedConflicts += summary.BlockedConflicts.Count;
             }
+
+            _logger.LogInformation(
+                "BusinessReferenceData catalog load run finished. files_total={FilesTotal}, files_failed={FilesFailed}, blocked_conflicts={BlockedConflictsCount}",
+                catalogFiles.Count,
+                filesFailed,
+                totalBlockedConflicts);
 
             if (totalBlockedConflicts > 0 && _options.FailOnBlockedConflicts)
             {
