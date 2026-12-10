@@ -43,6 +43,7 @@
   <data name="DecidedAt" xml:space="preserve"><value>Время решения</value></data>
   <data name="SignOffNeedsSnapshot" xml:space="preserve"><value>Перед фиксацией согласования зафиксируйте снимок.</value></data>
   <data name="SignOffFinalNote" xml:space="preserve"><value>Зафиксированное согласование окончательно: его нельзя изменить или удалить.</value></data>
+  <data name="SignOffCurrentSnapshotNote" xml:space="preserve"><value>Только согласования текущего снимка утверждают или отклоняют план.</value></data>
   <data name="RoleDemandPlanning" xml:space="preserve"><value>Планирование спроса</value></data>
   <data name="RoleSupplyPlanning" xml:space="preserve"><value>Планирование поставок</value></data>
   <data name="RoleFinance" xml:space="preserve"><value>Финансы</value></data>
@@ -72,6 +73,8 @@
   <data name="ErrSandopPlanStateConflict" xml:space="preserve"><value>План тем временем изменился, и это действие больше невозможно. План перезагружен.</value></data>
   <data name="ErrSandopSignOffStateConflict" xml:space="preserve"><value>Согласования можно фиксировать только пока план на рассмотрении. План перезагружен.</value></data>
   <data name="ErrSignOffAlreadyRecorded" xml:space="preserve"><value>Для этой роли и этого снимка согласование уже зафиксировано. Первое решение остаётся в силе.</value></data>
+  <data name="ErrSignOffSameActor" xml:space="preserve"><value>Вы уже согласовали этот снимок в другой роли.</value></data>
+  <data name="ErrSignOffRoleForbidden" xml:space="preserve"><value>У вас нет права согласовывать от имени этой роли.</value></data>
   <data name="ErrInvalidSnapshotReference" xml:space="preserve"><value>Выбранный снимок не относится к этому плану.</value></data>
   <data name="ErrInvalidDemandReference" xml:space="preserve"><value>Ссылка на план спроса недействительна. Проверьте данные плана спроса.</value></data>
   <data name="ErrIdempotencyKeyReused" xml:space="preserve"><value>Этот запрос уже был получен с другими значениями. Чтобы отправить другой запрос, закройте эту форму и откройте новую.</value></data>

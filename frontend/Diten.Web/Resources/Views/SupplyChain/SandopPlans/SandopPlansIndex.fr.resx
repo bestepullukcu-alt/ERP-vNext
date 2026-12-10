@@ -43,6 +43,7 @@
   <data name="DecidedAt" xml:space="preserve"><value>Décidé le</value></data>
   <data name="SignOffNeedsSnapshot" xml:space="preserve"><value>Capturez un instantané avant d’enregistrer une validation.</value></data>
   <data name="SignOffFinalNote" xml:space="preserve"><value>Une validation enregistrée est définitive et ne peut être ni modifiée ni supprimée.</value></data>
+  <data name="SignOffCurrentSnapshotNote" xml:space="preserve"><value>Seules les validations de l’instantané actuel approuvent ou rejettent le plan.</value></data>
   <data name="RoleDemandPlanning" xml:space="preserve"><value>Planification de la demande</value></data>
   <data name="RoleSupplyPlanning" xml:space="preserve"><value>Planification de l’approvisionnement</value></data>
   <data name="RoleFinance" xml:space="preserve"><value>Finances</value></data>
@@ -72,6 +73,8 @@
   <data name="ErrSandopPlanStateConflict" xml:space="preserve"><value>Le plan a été modifié entre-temps et cette action n’est plus possible. Le plan a été rechargé.</value></data>
   <data name="ErrSandopSignOffStateConflict" xml:space="preserve"><value>Les validations ne peuvent être enregistrées que lorsque le plan est en révision. Le plan a été rechargé.</value></data>
   <data name="ErrSignOffAlreadyRecorded" xml:space="preserve"><value>Une validation est déjà enregistrée pour ce rôle et cet instantané. La première décision est conservée.</value></data>
+  <data name="ErrSignOffSameActor" xml:space="preserve"><value>Vous avez déjà validé cet instantané dans un autre rôle.</value></data>
+  <data name="ErrSignOffRoleForbidden" xml:space="preserve"><value>Vous n’êtes pas autorisé à valider au nom de ce rôle.</value></data>
   <data name="ErrInvalidSnapshotReference" xml:space="preserve"><value>L’instantané sélectionné n’appartient pas à ce plan.</value></data>
   <data name="ErrInvalidDemandReference" xml:space="preserve"><value>La référence du plan de demande n’est pas valide. Vérifiez les informations du plan de demande.</value></data>
   <data name="ErrIdempotencyKeyReused" xml:space="preserve"><value>Cette demande a déjà été reçue avec des valeurs différentes. Pour une autre demande, fermez ce formulaire et ouvrez-en un nouveau.</value></data>
