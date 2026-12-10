@@ -313,7 +313,7 @@ uç ve rota var). İşleyici CRM içinde çalışır; Ocelot gövdeyi ve durum k
 **DL-2 — CRM 403 zarfı**
 - [ ] AC-6 (zorunlu) — Kimliği doğrulanmış ama `crm.account.update` izni olmayan kullanıcıya `PUT api/crm/accounts/{id}` 403 döner; `Content-Type` `application/json`; gövde tam olarak `{"data":null,"errors":["This needs crm.account.update.","permission_denied"],"statusCode":403,"isSuccessful":false}`; kayıt değişmez (S-7, S-8, S-9, S-10, S-11).
 - [ ] AC-7 (zorunlu) — Aynı 403 biçimi en az üç ayrı özellik alanındaki uçta ölçülür: `PUT api/crm/accounts/{id}`, `GET api/commercial/pre-orders` (`commercial.pre-orders.read`), `PUT api/crm/visit-notifications/settings` (`crm.visit-notifications.settings.manage` — `VisitNotificationsController.cs:54-55`). Her birinde mesaj o ucun eksik anahtarını adlandırır; gövdede ProblemDetails alanı (`type`, `title`, `status`) yoktur (S-7, S-12).
-- [ ] AC-8 (zorunlu) — Aynı üç uç izni olan kullanıcıyla 403 dönmez ve gövde ProblemDetails değildir (işleyici başarı yolunda eylemi atlamaz, gövdeye dokunmaz); hesap PUT'u için tam yanıt AC-4'te ölçülür (S-13).
+- [ ] AC-8 (zorunlu) — Aynı üç uç izni olan kullanıcıyla 403 dönmez, gövde ProblemDetails değildir ve yanıt CRM zarfıdır (`isSuccessful` ve `statusCode` alanları var, `statusCode` = HTTP durumu) — işleyici başarı yolunda eylemi atlamaz, gövdeye dokunmaz. `PUT api/crm/visit-notifications/settings` gövdesi `{}`'dir (alanların hepsi nullable, `VisitNotifications.cs:577-578`; gövdesiz istek `[ApiController]` ile 400 döner). Hesap PUT'u için tam yanıt AC-4'te ölçülür (S-13).
 - [ ] AC-9 (zorunlu) — Token'sız istek 401 döner; içerik türü `application/problem+json`, gövdede `status = 401`, `data` ve `errors` alanı yok (yapısal ölçüm; bugünkü gövde her istekte değişen `traceId` taşıdığından bayt eşitliği aranmaz — F-5). CRM-ACCOUNT-LOOKUP testleri (`AccountLookupApiTests`, `AccountShipToApiTests` — 403 durumları ve kiracı 400'ünün `title`'ı) değişmeden yeşil (S-14, S-15).
 - [ ] AC-10 (zorunlu) — Birim: `PolicyAuthorizationResult.Forbid(AuthorizationFailure.Failed([izin dışı gereksinim]))` ile işleyici varsayılan işleyiciye düşer (403, gövde yazılmaz); kimliği doğrulanmamış kullanıcıyla `Forbid` da varsayılana düşer; iki `PermissionRequirement` reddinde mesaj `"This needs a and b."` (geliş sırası, tekrarsız). Varsayılan işleyici `ForbidAsync` çağırdığı için birim testi `HttpContext.RequestServices`'e `IAuthenticationService` sahtesi koyar (F-4) (S-16, S-17).
 - [ ] AC-11 (zorunlu) — Uçların kendi 403'ü değişmez: `[HasPermission]` taşımayan ve kendi kuralıyla reddeden uç — `GET api/crm/visit-notifications`, iki anahtardan hiçbiri yokken (`VisitNotificationsController.cs:36-40`, `:59-63` `Forbidden()`) — bugünkü gövdesini (`["Reading the visit notifications needs crm.visit-notifications.read or .settings.manage.", "permission_denied"]`) aynen döner (S-18).
@@ -334,8 +334,15 @@ token'ında) ve `ConfigureTestServices`'te iki servisi değiştirir:
 - `IAccountRepository` → sürümlü yazımı destekleyen bir sahte (`ReplaceIfVersionAsync`'i ezer; arayüz varsayılanı
   `NotSupportedException` atar — `IAccountRepository.cs:88-89`; `AccountEditTests`'teki `CopyingAccounts` (`:386`) private
   olduğu için eşdeğeri `Fu01/` altında yazılır).
-- `IReferenceDataValidator` → `TerritoryFakes.FakeReferenceValidator` (`AccountEditTests.cs:62` kalıbı); üretim kaydı Gateway'e
-  gider (`Infrastructure/DependencyInjection.cs:267`).
+- Referans verisi üçlüsü → üçünü birden uygulayan tek sahte (emsal `VisitReport/VisitWorkspaceTestDoubles.cs` `FakeVisitReasonSet`:
+  `IReferenceDataValidator, IReferenceMetadataReader, IReferenceDataCatalogReader`) ya da `Territory/FakeReferenceSeams.cs`'teki
+  üç sahte (`FakeReferenceValidator` :7, `FakeMetadataReader` :38, `FakeCatalogReader` :53). Üçü de değiştirilir: üretim
+  `IReferenceMetadataReader` ve `IReferenceDataCatalogReader`'ı `IReferenceDataValidator`'dan tür dönüştürmeyle alır
+  (`Infrastructure/DependencyInjection.cs:267-274`); yalnız doğrulayıcı değişirse izinli `GET api/commercial/pre-orders`
+  (`PreOrderQueryHandlers.cs:29` → `PreOrderCommandHandlers.cs:27`) `InvalidCastException` ile 500 döner ve AC-8 FU01'den bağımsız
+  bir nedenle kırmızı kalır (tur 2 F-9).
+- **Değiştirilen servisler tam listedir.** Listede olmayan bir dış çağrı test ana makinesinde 500 verirse uygulayıcı üretim
+  koduna dokunmaz; durur ve CT'ye bildirir.
 İki HTTP test sınıfı `DisableParallelization = true` olan kendi koleksiyonundadır (fabrika başına statik ortam kilidi —
 `AccountLookupApiCollection` emsali, `AccountLookupApiTests.cs:22-23`).
 
@@ -343,7 +350,7 @@ token'ında) ve `ConfigureTestServices`'te iki servisi değiştirir:
 |---|---|---|
 | S-1 | Başarıda bugünkü `true`'yu bırakmak | `AccountEditTests.E1_…` (yanıt iddiası) + `AccountUpdateVersionApiTests.Put_returns_account_id_and_new_version` (AC-1, AC-4) |
 | S-2 | `version` olarak `expectedVersion`'ı (yazımdan önceki sürümü) döndürmek | `AccountUpdateVersionApiTests.Returned_version_equals_the_version_read_back` (AC-1) |
-| S-3 | `version`'ı yazımdan önce `+1` ile hesaplayıp depo sonucundan bağımsız döndürmek (ör. yarışta kaybeden de sürüm alır) | `AccountEditTests.E4_…` genişletilmiş: kaybeden 409 ve `data: null`; kazananın sürümü okunanla aynı (AC-1, AC-2) |
+| S-3 | `ReplaceIfVersionAsync` `false` iken `Success(…)` döndürmek (yarışı kaybeden de başarı ve sürüm alır). Not: başarı dalında sürümü yazımdan önce `+1` ile hesaplamak gözlemlenemez eşdeğer mutasyondur (`AccountRepository.cs:253`), sabotaj sayılmaz (tur 2 F-12) | `AccountEditTests.E4_…` genişletilmiş: kaybeden 409 ve `data: null`; kazananın sürümü okunanla aynı (AC-1, AC-2) |
 | S-4 | Hata dallarında `data`'ya kayıt bilgisi koymak (ör. 409'da mevcut sürüm) | `AccountUpdateVersionApiTests.Errors_keep_null_data` — 400, 404, 409, kiracı 404 ayrı satırlar (AC-2, AC-3) |
 | S-5 | Alan adlarını değiştirmek (`id`, `newVersion`, PascalCase) ya da fazladan alan eklemek | `AccountUpdateVersionApiTests.Put_body_has_exactly_the_contract_fields` (AC-4) |
 | S-6 | Komut türü değişirken denetim beyanını bozmak (`CentralAuditEntityId` yanıttan kimlik okumaya çalışır) | `CrmCentralAuditF8bTests` (AC-5) |
@@ -353,7 +360,7 @@ token'ında) ve `ConfigureTestServices`'te iki servisi değiştirir:
 | S-10 | Durumu 200 / 400 yazmak | aynı test — durum 403 (AC-6) |
 | S-11 | `Content-Type`'ı boş bırakmak (durum kodu sayfası ProblemDetails ekler) ya da `text/plain` yazmak | aynı test — içerik türü + gövde tam eşitlik (AC-6) |
 | S-12 | Mesajda anahtarı sabit yazmak ya da çağıranın izin listesini yazmak | `CrmPermissionDeniedTests.Message_names_the_missing_key_per_endpoint` (AC-7) |
-| S-13 | Başarıda `next`'i çağırmamak ya da gövdeye yazmak | `CrmPermissionDeniedTests.With_the_key_the_endpoint_behaves_as_before` (AC-8) |
+| S-13 | Başarıda `next`'i çağırmamak ya da gövdeye yazmak | `CrmPermissionDeniedTests.With_the_key_the_endpoint_behaves_as_before` (zarf alanları) ve `AccountUpdateVersionApiTests.Put_body_has_exactly_the_contract_fields` (AC-4, AC-8) |
 | S-14 | 401'i de zarfa çevirmek | `CrmPermissionDeniedTests.No_token_is_401_problem_details_without_envelope` (yapısal: içerik türü, `status`, `data` / `errors` yok) (AC-9) |
 | S-15 | Kiracı 400'ünü ya da arama sözleşmesinin 403 durumunu değiştirmek | `AccountLookupApiTests`, `AccountShipToApiTests` (değişmeden) (AC-9) |
 | S-16 | Her `Forbidden`'ı (izin dışı gereksinim dahil) zarfa çevirmek | `CrmPermissionDeniedResultHandlerTests.Non_permission_failure_falls_back_to_default` (AC-10) |
@@ -373,7 +380,8 @@ token'ında) ve `ConfigureTestServices`'te iki servisi değiştirir:
 - Build 0 hata; mimari testler yeşil.
 - **Kardeş pakette etkilenen iddia (F-1).** MOD-0155-FU08 S-49 (`VisitWorkItemProviderControllerTests.Filter_rejections_are_problem_details_without_reason_code`),
   AC-26'nın 403 satırı ve §8 cümlesi `[HasPermission]` 403'ünü `application/problem+json` olarak sabitliyordu. K-FC-15'in
-  "FU08 paketine not düşülür" maddesi FU08 paketine işlendi (dal `docs/crm/mod0155-fu08-pack-02`, 673af9d3f, 2026-12-10): FU08
+  "FU08 paketine not düşülür" maddesi FU08 paketine işlendi (dal `docs/crm/mod0155-fu08-pack-02`; 673af9d3f S-49 + §19 notu,
+  ff16d86c0 AC-26 son cümlesi + §8 ilk paragrafı — tur 2 F-1; FU08 paket sha `a73dde87`): S-49, §8 ve AC-26 hizalı, FU08
   testi 403'ü yalnız durum koduyla okur (403, `reason_code` yok, eylem çalışmadı). K-FC-16 sırasıyla FU08 önce birleşir;
   testi FU01'den önce ve sonra yeşildir. FU01 uygulayıcısı FU08 testine dokunmaz; gövde biçimini sabitleyen bir iddia
   bulursa durur ve CT'ye bildirir.
@@ -387,8 +395,8 @@ token'ında) ve `ConfigureTestServices`'te iki servisi değiştirir:
 - [x] Audited Events: dokunulan yazma komutu tabloda; yeni komut yok (§21).
 - [x] Sayfa yardım metni (UXH-001): yeni sayfa yok → gerekmez.
 - [x] Sahip kararları: K-FC-14, K-FC-15 kapalı (2026-12-07). Bu paket için açık sahip sorusu yok.
-- [ ] CT-APR-02 bağımsız inceleme — tur 1 KOŞULLU (2026-12-10; `docs/records/reviews/MOD-0149-FU01/2026-12-10-37124e19.md`;
-  1 ENGEL, 1 ORTA, 6 DÜŞÜK — F-1…F-8 bu sürümde işlendi, §19). Sıradaki: tur 2 (kapanış ölçümü).
+- [ ] CT-APR-02 bağımsız inceleme — tur 1 KOŞULLU (`2026-12-10-37124e19.md`; F-1…F-8 işlendi), tur 2 KOŞULLU
+  (`2026-12-10-312731b6.md`; 0 engel, 2 orta, 3 düşük — F-1, F-9…F-12 bu sürümde işlendi, §19). Sıradaki: tur 3 (kapanış ölçümü).
 - [ ] CT-APR-01 onay satırı.
 - [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
 
@@ -420,12 +428,18 @@ token'ında) ve `ConfigureTestServices`'te iki servisi değiştirir:
   `IAuthenticationService` sahtesi. F-5 AC-9 / S-14 yapısal. F-6 kayıt satırı tam nitelikli, `using` yok (§3.2, AC-12). F-7 atıflar
   (§6 ara katman yolu, AC-11 `:59-63`, §11 sözleşme ve Inventory satırları, §14 sayı). F-8 §1 geri düşüş cümlesi + §20 resx adı.
 
+- **İnceleme turu 2 işlenişi (2026-12-10; kayıt `2026-12-10-312731b6.md`, KOŞULLU):** tur 1'den F-2…F-8 kapandı. F-1 (ORTA'ya
+  indi) FU08 AC-26 son cümlesi ve §8 ilk paragrafı hâlâ 403'ü ProblemDetails sabitliyordu → FU08 ff16d86c0 ile hizalandı;
+  §17.2 iki commit'i ve FU08 sha'sını adlandırır (tur 1 işlenişindeki "AC-26 ve §8 işlendi" ifadesi o tarihte eksikti). F-9 (ORTA)
+  referans üçlüsünün tamamı sahtelenir + "tam liste, dışında 500 → dur" kuralı (§17.1). F-10 AC-8 zarf alanlarını okur, ayar
+  PUT gövdesi `{}`, S-13 yakalayanına AC-4 testi. F-11 resx 7 dil dosyası (nötr yok). F-12 S-3 gözlemlenebilir sabotaja çevrildi.
+
 ## 20. Follow-up Items
 
 - Öteki hesap yazma uçlarının (`POST {id}/parent`, `PUT {id}/attributes`, ilişki uçları) yeni sürümü dönmesi — mobil
   isterse; bugün mobil yalnız `PUT {id}` kullanır.
 - Web müşteri ekranında `permission_denied` için yerelleştirilmiş "izin yok" metni: `Error.permission_denied` anahtarı
-  `frontend/Diten.Web/Resources/Views/CRM/Accounts/AccountIndex{,.en,.tr,.fr,.es,.zh,.ar,.ru}.resx`'e (7 dil + nötr;
+  `frontend/Diten.Web/Resources/Views/CRM/Accounts/AccountIndex.{en,tr,fr,es,zh,ar,ru}.resx`'e (7 dil dosyası; nötr dosya yok;
   `AccountGatewayErrors.ResourceKey` `"Error." + code`). Emsal: `Err_permission_denied` başka CRM ekranlarında 7 dilde var
   (PharmacyReport, PotentialThresholds, VisitNotifications, VisitEvidence). Ayrı küçük iş (F-8).
 - 401 gövdesinin de CRM zarfına alınması — K-FC-15 kapsam dışı bıraktı; mobil isterse yeni sahip kararı.
@@ -477,7 +491,7 @@ değiştirmez (emsal K-AUD-2, `CrmCentralAudit.cs:13-18`).
 
 ## Handoff
 
-- **Sıradaki adım:** CT-APR-02 tur 2 (yazandan ayrı oturum; tur 1 F-1…F-8 kapanışı) → CT-APR-01 onay satırı → `ready-for-dev` sahip
+- **Sıradaki adım:** CT-APR-02 tur 3 (yazandan ayrı oturum; tur 2 F-1, F-9…F-12 kapanışı) → CT-APR-01 onay satırı → `ready-for-dev` sahip
   kararı.
 - **Beste'ye:** açık sahip sorusu yok; K-FC-14 ve K-FC-15 bu pakette uygulanıyor.
 - **Mobil ekibe:** "Mobil notu" bölümü (FU01 canlıya çıkınca geçerli).
