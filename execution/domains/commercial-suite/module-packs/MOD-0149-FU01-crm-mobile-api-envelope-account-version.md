@@ -330,18 +330,23 @@ Yeni test dosyaları (hepsi `services/Diten.CrmService/tests/Diten.CrmService.Ap
 `AccountUpdateVersionApiTests.cs` (HTTP), `CrmPermissionDeniedTests.cs` (HTTP), `CrmPermissionDeniedResultHandlerTests.cs`
 (birim). **HTTP düzeni (F-2):** yeni fabrika `Fu01ApiFactory : WebApplicationFactory<Program>`, `AccountLookupApiFactory`
 (`AccountLookupApiTests.cs:343-412`) desenini izler (sahipli test Mongo'su, test imza anahtarı, kiracı ve izin talepleri test
-token'ında) ve `ConfigureTestServices`'te iki servisi değiştirir:
+token'ında) ve `ConfigureTestServices`'te **dört arayüzü** değiştirir (hesap deposu + referans verisi üçlüsü):
 - `IAccountRepository` → sürümlü yazımı destekleyen bir sahte (`ReplaceIfVersionAsync`'i ezer; arayüz varsayılanı
   `NotSupportedException` atar — `IAccountRepository.cs:88-89`; `AccountEditTests`'teki `CopyingAccounts` (`:386`) private
-  olduğu için eşdeğeri `Fu01/` altında yazılır).
+  olduğu için eşdeğeri `Fu01/` altında yazılır). Sahte, üretim deposu gibi geçirilen nesnenin sürümünü ilerletir
+  (`account.Version = expectedVersion + 1`; emsal `AccountEditTests.cs:438`, üretim `AccountRepository.cs:253`); ilerletmezse
+  işleyici eski sürümü döner ve AC-1 yanlış nedenle kırmızı olur (tur 3 F-13).
 - Referans verisi üçlüsü → üçünü birden uygulayan tek sahte (emsal `VisitReport/VisitWorkspaceTestDoubles.cs` `FakeVisitReasonSet`:
   `IReferenceDataValidator, IReferenceMetadataReader, IReferenceDataCatalogReader`) ya da `Territory/FakeReferenceSeams.cs`'teki
-  üç sahte (`FakeReferenceValidator` :7, `FakeMetadataReader` :38, `FakeCatalogReader` :53). Üçü de değiştirilir: üretim
+  üç sahte (`FakeReferenceValidator` :7, `FakeMetadataReader` :38, `FakeCatalogReader` :53). Kurulum (tur 3 F-13):
+  `FakeVisitReasonSet.Permissive()` (`:30`; `FromCatalog()` yalnız ziyaret nedenlerini bilir → hesap türü geçersiz, 400) ya da
+  `FakeReferenceValidator` üç hesap setiyle yayımlanmış — `.Publish("account-type", …).Publish("account-status", …)
+  .Publish("account-category", …)` (`AccountEditTests.cs:62-63` kalıbı; yayımlanmamış set `SetMissing` döner). Üçü de değiştirilir: üretim
   `IReferenceMetadataReader` ve `IReferenceDataCatalogReader`'ı `IReferenceDataValidator`'dan tür dönüştürmeyle alır
   (`Infrastructure/DependencyInjection.cs:267-274`); yalnız doğrulayıcı değişirse izinli `GET api/commercial/pre-orders`
   (`PreOrderQueryHandlers.cs:29` → `PreOrderCommandHandlers.cs:27`) `InvalidCastException` ile 500 döner ve AC-8 FU01'den bağımsız
   bir nedenle kırmızı kalır (tur 2 F-9).
-- **Değiştirilen servisler tam listedir.** Listede olmayan bir dış çağrı test ana makinesinde 500 verirse uygulayıcı üretim
+- **Değiştirilen dört arayüz tam listedir.** Listede olmayan bir dış çağrı test ana makinesinde 500 verirse uygulayıcı üretim
   koduna dokunmaz; durur ve CT'ye bildirir.
 İki HTTP test sınıfı `DisableParallelization = true` olan kendi koleksiyonundadır (fabrika başına statik ortam kilidi —
 `AccountLookupApiCollection` emsali, `AccountLookupApiTests.cs:22-23`).
@@ -395,8 +400,9 @@ token'ında) ve `ConfigureTestServices`'te iki servisi değiştirir:
 - [x] Audited Events: dokunulan yazma komutu tabloda; yeni komut yok (§21).
 - [x] Sayfa yardım metni (UXH-001): yeni sayfa yok → gerekmez.
 - [x] Sahip kararları: K-FC-14, K-FC-15 kapalı (2026-12-07). Bu paket için açık sahip sorusu yok.
-- [ ] CT-APR-02 bağımsız inceleme — tur 1 KOŞULLU (`2026-12-10-37124e19.md`; F-1…F-8 işlendi), tur 2 KOŞULLU
-  (`2026-12-10-312731b6.md`; 0 engel, 2 orta, 3 düşük — F-1, F-9…F-12 bu sürümde işlendi, §19). Sıradaki: tur 3 (kapanış ölçümü).
+- [ ] CT-APR-02 bağımsız inceleme — tur 1 KOŞULLU (`2026-12-10-37124e19.md`), tur 2 KOŞULLU (`2026-12-10-312731b6.md`),
+  tur 3 UYGUN (`2026-12-10-697617f1.md`; 0 engel, 0 orta, 3 düşük — F-13 ve F-15 bu sürümde işlendi, F-14 FU08'in). Sıradaki:
+  tur 4 (yalnız F-13/F-15 farkının kapanış ölçümü; onay satırı incelenen sürüme bağlanır).
 - [ ] CT-APR-01 onay satırı.
 - [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
 
@@ -405,7 +411,7 @@ token'ında) ve `ConfigureTestServices`'te iki servisi değiştirir:
 | Bağımlılık | Sahip | Ne zaman |
 |---|---|---|
 | Birleşme sırası (K-FC-16) | Beste | MOD-0155-FU08 ve MOD-0162-FU06'dan sonra. FU01 denetim defterine ve `AuditTrailStandardTests.cs:65`'e DOKUNMAZ (yeni komut yok); kardeşlerle çakışma beklenmez |
-| FU08 paketinde K-FC-15 notu (403 yalnız durum koduyla) | CT (FU08 paketi) | yapıldı: `docs/crm/mod0155-fu08-pack-02` 673af9d3f (F-1); FU08 yeniden incelemesi bunu da ölçer |
+| FU08 paketinde K-FC-15 notu (403 yalnız durum koduyla) | CT (FU08 paketi) | yapıldı: `docs/crm/mod0155-fu08-pack-02` 673af9d3f + ff16d86c0 (FU08 sha a73dde87; tur 1 ve tur 2 F-1); FU08 yeniden incelemesi bunu da ölçer |
 | Mobilin yeni gövdeleri okuması | mobil ekip | FU01 canlıya çıktığında; o güne kadar mobil bugünkü yanıtları okur (Mobil notu) |
 
 ## 19. Implementation Notes / Decisions
@@ -433,6 +439,10 @@ token'ında) ve `ConfigureTestServices`'te iki servisi değiştirir:
   §17.2 iki commit'i ve FU08 sha'sını adlandırır (tur 1 işlenişindeki "AC-26 ve §8 işlendi" ifadesi o tarihte eksikti). F-9 (ORTA)
   referans üçlüsünün tamamı sahtelenir + "tam liste, dışında 500 → dur" kuralı (§17.1). F-10 AC-8 zarf alanlarını okur, ayar
   PUT gövdesi `{}`, S-13 yakalayanına AC-4 testi. F-11 resx 7 dil dosyası (nötr yok). F-12 S-3 gözlemlenebilir sabotaja çevrildi.
+- **İnceleme turu 3 işlenişi (2026-12-10; kayıt `2026-12-10-697617f1.md`, UYGUN):** tur 2'nin F-1, F-9…F-12'si kapandı; geri açılan
+  yok. F-13 §17.1: "dört arayüz", sahte kurulumu (`Permissive()` ya da üç hesap seti yayımlanmış doğrulayıcı) ve depo sahtesinin sürümü
+  ilerletmesi yazıldı. F-15 §18 FU08 satırı iki commit'i ve FU08 sha'sını anar. F-14 FU08 paketinindir (S-49'a token'sız 401
+  satırı; FU08 3cc954641, FU08 sha ea3bf112) ve FU01'i bekletmez.
 
 ## 20. Follow-up Items
 
@@ -491,7 +501,7 @@ değiştirmez (emsal K-AUD-2, `CrmCentralAudit.cs:13-18`).
 
 ## Handoff
 
-- **Sıradaki adım:** CT-APR-02 tur 3 (yazandan ayrı oturum; tur 2 F-1, F-9…F-12 kapanışı) → CT-APR-01 onay satırı → `ready-for-dev` sahip
+- **Sıradaki adım:** CT-APR-02 tur 4 (yazandan ayrı oturum; yalnız tur 3 F-13/F-15 farkı) → CT-APR-01 onay satırı → `ready-for-dev` sahip
   kararı.
 - **Beste'ye:** açık sahip sorusu yok; K-FC-14 ve K-FC-15 bu pakette uygulanıyor.
 - **Mobil ekibe:** "Mobil notu" bölümü (FU01 canlıya çıkınca geçerli).
