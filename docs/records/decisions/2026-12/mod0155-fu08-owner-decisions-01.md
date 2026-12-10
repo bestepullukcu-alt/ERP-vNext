@@ -47,7 +47,7 @@ decision_ids: T8-1, T8-2, T8-3, T8-4, T8-5, T8-6, T8-AYAR (kapalı); K-FU08-2, K
 | T8-AYAR | Ayar ekranı | **Kapalı karar:** "Hafta planı yönetici onayı" ayarı için mockup YOK; standart Golden Compact; yeni bağımsız sayfa YOK; mevcut Ziyaret Kanıt Ayarları (`/CRM/VisitEvidenceSettings`) emsaliyle küçük bir bölüm | 2026-12-02, Beste |
 | ARCH GATE | Temsilci yüzeyi | Temsilci kalemlerinde strateji şablonu / kampanya / segment bilgisi yok (mevcut mimari kapı; Ali katıldı) | yürürlükte |
 
-## Açık (paket §18'de izlenir) — bu tablodaki dört madde KAPALI (2026-12-07); K-FU08-9 da üçüncü turda kapandı. Bugün açık olan yalnız K-FU08-11 (Ali, aşağıda "Üçüncü tur"); K-FU08-12 sahip kararıyla seçildi, Ali'nin teyidi bekleniyor ("Dördüncü tur")
+## Açık (paket §18'de izlenir) — bu tablodaki dört madde KAPALI (2026-12-07); K-FU08-9 üçüncü turda, K-FU08-11 ve K-FU08-12 beşinci turda (2026-12-09) kapandı. Açık karar yok; açık dış bağımlılık yalnız `crm-visits` Platform satırını kimin yazacağı ("Beşinci tur")
 
 | # | Soru | Kime |
 |---|---|---|
@@ -126,3 +126,16 @@ Aynı turda: PR #503 (Kanban hızlı düğmesi, K-FU08-9-B) main'e birleşti (6d
 "birleşme bekliyor" ifadesi tarihsel kayıttır, bağımlılık kapandı. F-17…F-24 paket metninde mekanik düzeltmelerle
 işlendi (paket §19 "Dördüncü tur"); F-17'deki 503 için yeni kapalı küme kodu `CRM_VISIT_WI_REASON_LIST_UNAVAILABLE`
 (K-FU08-9-C'nin `CRM_VISIT_WI_` öneki izni içinde; yeni sahip kararı değil).
+
+## Beşinci tur (Ali cevapları, 2026-12-09)
+
+Kaynak: Ali'nin K-FU08-11 ve K-FU08-12 cevapları, CT · CRM oturumunda Beste tarafından iletildi (2026-12-09); repoda
+metin dosyası yok. Kod ölçümleri `origin/main` a728bdab6. Bu kayıt push, PR, birleştirme, kod ya da dağıtım izni değildir.
+
+| # | Karar | Durum | Paket | Tarih / sahip |
+|---|---|---|---|---|
+| K-FU08-11 | **Evet, ekleyebilir.** (1) CRM ekibi `Views/Tasks/_IndexL10n.cshtml` dosyasına yalnız `CrmVisitWi*` ile başlayan yük satırlarını ekler; başka satıra dokunulmaz. (2) resx ve yük adlarının `CrmVisitWi<Ad>` biçimi (haritadaki değer `crmVisitWi<Ad>`) daha önce verilen `CRM_VISIT_WI_` izninin (K-FU08-9-C) içindedir. Şart: değişiklik PR'da Ali'nin incelemesinden geçer | kapalı | §2, §5, §6, §7, §11.3, AC-33, S-45 | 2026-12-09, Ali |
+| K-FU08-12 | **(a) Platform'da yapıldı, PR #518 main'de** (21cfe090a). Uzak sağlayıcı satırında `RequiredPermission` alanı var (`RemoteWorkItemProviderOptions.cs:91`); izni olmayan kullanıcı için kaynak çağrılmaz ve hata sayılmaz, şerit çıkmaz (`HttpWorkItemProvider.cs:94-111`). Alan var olan satırlar bozulmasın diye isteğe bağlıdır; **`crm-visits` satırında zorunludur** → paket AC-35 (kabul ölçütü), S-54. Platform ayarlarında bugün `crm-visits` satırı yok; satırı kimin ekleyeceğini Ali ayrıca bildirecek. CRM ucundaki `[HasPermission]` kalır | kapalı; F-16 kapandı; satır yazımı dış bağımlılık | §2, §3.1, §7, §13, §14, §18, AC-34, AC-35, S-54 | 2026-12-07 Beste (a) · 2026-12-09 Ali teyidi |
+
+Aynı ölçümde: PR #518 köprünün kullanıcının `Accept-Language` başlığını iletmesini de (K-FU08-9-A) main'e getirdi
+(`RemoteWorkItemGateway.cs:137-140`); AC-23'ün dil adımı artık denenebilir.
