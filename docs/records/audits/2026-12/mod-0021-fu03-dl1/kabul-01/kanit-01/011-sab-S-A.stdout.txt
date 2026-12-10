@@ -1,0 +1,29 @@
+{
+ "id": "S-A",
+ "file": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCommandRunner.cs",
+ "named_test": "Runner_restores_ambient_when_the_body_throws",
+ "anchor_count": 1,
+ "restored_sha_ok": true,
+ "red": {
+  "total": 1,
+  "executed": 1,
+  "passed": 0,
+  "failed": 1,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCommandRunnerTests.Runner_restores_ambient_when_the_body_throws"
+  ],
+  "rc": 1
+ },
+ "named_not_passed": true,
+ "green_after": {
+  "total": 1,
+  "executed": 1,
+  "passed": 1,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean": true
+}

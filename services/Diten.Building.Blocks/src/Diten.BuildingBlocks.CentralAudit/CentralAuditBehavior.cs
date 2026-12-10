@@ -12,6 +12,9 @@ namespace Diten.BuildingBlocks.CentralAudit;
 /// <c>Response&lt;T&gt;</c> envelope — Inventory, MDM, Procurement, Manufacturing), that flag is true. A response without
 /// the flag is judged by the exception alone.</para>
 ///
+/// <para>MOD-0021-FU03 DL-1: the behavior is a thin MediatR adapter — it only calls
+/// <see cref="ICentralAuditCommandRunner.RunAsync{T}"/>, the same core a service without MediatR calls.</para>
+///
 /// <para>Registered by <see cref="CentralAuditServiceCollectionExtensions.AddCentralAudit{TScope}"/>, after the service's own
 /// behaviors (innermost: it wraps the handler only, and sees the handler's own exception).</para>
 /// </summary>
@@ -19,11 +22,11 @@ public sealed class CentralAuditBehavior<TRequest, TResponse> : IPipelineBehavio
     where TRequest : notnull
 {
     private static readonly ConcurrentDictionary<Type, PropertyInfo?> SuccessFlags = new();
-    private readonly CentralAuditRecorder _recorder;
+    private readonly ICentralAuditCommandRunner _runner;
 
-    public CentralAuditBehavior(CentralAuditRecorder recorder)
+    public CentralAuditBehavior(ICentralAuditCommandRunner runner)
     {
-        _recorder = recorder;
+        _runner = runner;
     }
 
     public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
@@ -33,37 +36,14 @@ public sealed class CentralAuditBehavior<TRequest, TResponse> : IPipelineBehavio
             return await next();
         }
 
-        var pending = _recorder.Begin(declaration, typeof(TRequest).Name);
-        if (pending is null)
-        {
-            return await next();
-        }
-
-        TResponse response;
-        var outer = CentralAuditRecorder.Ambient.Value;
-        CentralAuditRecorder.Ambient.Value = _recorder;
-        try
-        {
-            response = await next();
-        }
-        catch
-        {
-            await _recorder.AbandonAsync(pending);
-            throw;
-        }
-        finally
-        {
-            CentralAuditRecorder.Ambient.Value = outer;
-        }
-
-        if (!Succeeded(response))
-        {
-            await _recorder.AbandonAsync(pending);
-            return response;
-        }
-
-        await _recorder.CompleteAsync(pending, declaration.CentralAuditEntityId(response), cancellationToken);
-        return response;
+        return await _runner.RunAsync(
+            declaration,
+            typeof(TRequest).Name,
+            _ => next(),
+            response => Succeeded(response)
+                ? CentralAuditEnding.Succeeded(declaration.CentralAuditEntityId(response))
+                : CentralAuditEnding.NotSucceeded,
+            cancellationToken);
     }
 
     internal static bool Succeeded(object? response)

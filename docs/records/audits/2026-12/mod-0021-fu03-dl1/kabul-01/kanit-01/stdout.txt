@@ -1,0 +1,14 @@
+001-scope-AC4-AC24: geçti
+002-pack-approval: geçti
+003-lib-AC1-2-3-5-30: geçti
+004-arch-AC24-AC38: geçti
+005-crm-AC4: geçti
+006-inv-AC4: geçti
+007-build-Diten.CrmService: geçti
+008-build-Diten.InventoryService: geçti
+009-build-Diten.ProcurementService: geçti
+010-build-Diten.SupplyChainService: geçti
+011-sab-S-A: geçti
+012-sab-S-B: geçti
+013-sab-S-C: geçti
+{"results": [["001-scope-AC4-AC24", true], ["002-pack-approval", true], ["003-lib-AC1-2-3-5-30", true], ["004-arch-AC24-AC38", true], ["005-crm-AC4", true], ["006-inv-AC4", true], ["007-build-Diten.CrmService", true], ["008-build-Diten.InventoryService", true], ["009-build-Diten.ProcurementService", true], ["010-build-Diten.SupplyChainService", true], ["011-sab-S-A", true], ["012-sab-S-B", true], ["013-sab-S-C", true]]}

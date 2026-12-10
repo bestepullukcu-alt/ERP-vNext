@@ -1,0 +1,11 @@
+services/Diten.CrmService/src/Diten.CrmService.Application/Features/Territory/AccountAssignments/Handlers/AccountTerritoryAssignmentHandlers.cs(155,34): warning CS8602: Dereference of a possibly null reference. [services/Diten.CrmService/src/Diten.CrmService.Application/Diten.CrmService.Application.csproj]
+services/Diten.CrmService/src/Diten.CrmService.Persistence/Repositories/AccountTerritoryAssignmentRepository.cs(23,12): warning CS8619: Nullability of reference types in value of type 'Task<AccountTerritoryAssignment>' doesn't match target type 'Task<AccountTerritoryAssignment?>'. [services/Diten.CrmService/src/Diten.CrmService.Persistence/Diten.CrmService.Persistence.csproj]
+
+Build succeeded.
+
+services/Diten.CrmService/src/Diten.CrmService.Application/Features/Territory/AccountAssignments/Handlers/AccountTerritoryAssignmentHandlers.cs(155,34): warning CS8602: Dereference of a possibly null reference. [services/Diten.CrmService/src/Diten.CrmService.Application/Diten.CrmService.Application.csproj]
+services/Diten.CrmService/src/Diten.CrmService.Persistence/Repositories/AccountTerritoryAssignmentRepository.cs(23,12): warning CS8619: Nullability of reference types in value of type 'Task<AccountTerritoryAssignment>' doesn't match target type 'Task<AccountTerritoryAssignment?>'. [services/Diten.CrmService/src/Diten.CrmService.Persistence/Diten.CrmService.Persistence.csproj]
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.68

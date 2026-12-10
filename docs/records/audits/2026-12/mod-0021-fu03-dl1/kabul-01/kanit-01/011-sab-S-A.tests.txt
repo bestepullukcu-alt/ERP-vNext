@@ -1,0 +1,1 @@
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCommandRunnerTests.Runner_restores_ambient_when_the_body_throws

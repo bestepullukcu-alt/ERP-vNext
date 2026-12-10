@@ -1,0 +1,1 @@
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCommandRunnerTests.Behavior_takes_only_the_runner_and_has_no_recorder_dependency

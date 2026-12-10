@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    MOD-0021-FU03 DL-1 (G-a) — the central-audit core WITHOUT MediatR: recorder, outbox store, dispatcher, Platform
+    client, options, value mapping and the one command runner (ICentralAuditCommandRunner). A service without MediatR
+    references this project and calls AddCentralAuditCore<TScope>; Diten.BuildingBlocks.CentralAudit (the MediatR
+    adapter) references it and adds only the pipeline behavior. Same namespace as before the split (source compatibility).
+    Must never reference MediatR: CentralAuditCoreAssemblyTests measures the assembly and its restore closure.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Diten.BuildingBlocks.CentralAudit</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MongoDB.Driver" Version="2.27.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Diten.BuildingBlocks.CentralAudit.Abstractions\Diten.BuildingBlocks.CentralAudit.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The library's own tests only (the existing test calls the internal Begin). Never the MediatR adapter: it uses the public runner. -->
+    <InternalsVisibleTo Include="Diten.BuildingBlocks.CentralAudit.Tests" />
+  </ItemGroup>
+</Project>
