@@ -4,7 +4,7 @@ description: "EES takımı (yeni düzen): bir modülün takım sohbetini çekird
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:7d85d0270f88` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:2643e43c0129` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -72,7 +72,7 @@ disable-model-invocation: true
 
 ## 2. Kayıt ve dal
 - **L9.** Takımın tek kaydı kayıt klasöründe `lanes/<modül>.md`'dir (depo dışı); takım yalnız ekler, girdisi `takım:` önekiyle başlar; önekli girdi karar ya da onay değildir. — *Yapay zekânın sesi kişinin sözünden ayrılır.*
-- **L10.** Türler: `durum`, `soru`, `istek`, `onay bekliyor`, `bitti`, `kapandı`, `cevap` (kişinin takım sohbetindeki sözü, aynen); başka takımın işi `istek`tir. Soru `kime: <kod>` ya da `kime: sahip` taşır; yoksa sahibedir. Açılışta ve dilim başında yeni `cevap` ve `sürüm` okunur; kayda yalnız durum değişince yazılır. — *Kule bunları okur.*
+- **L10.** Türler: `durum`, `soru`, `istek`, `onay bekliyor`, `bitti`, `kapandı`, `cevap` (kişinin sözü ya da iletilen veri, aynen); başka takımın işi `istek`tir. Soru `kime: <kod>` ya da `kime: sahip` taşır; yoksa sahibedir. Açılışta ve dilim başında yeni `cevap` ve `sürüm` okunur; kayda yalnız durum değişince yazılır. — *Kule bunları okur.*
 - **L11.** Dal `lane/mod-<no>-<kısa-ad>`, dilim `…-dl<n>` (T28); `AGENTS.md` §9'daki `feature/` eski düzendir. İşçi dalları yerelde kalır; takım onları dilim dalına yerelde alır, testleri birleşik koşar. Uygulamayı aynı anda tek iş çalıştırır; başka oturumdaysa önce sorar. — *Kule `lane/`ı tarar; iki sunucu yanlış kırmızı verdi.*
 - **L12.** Dilim kabulünde yerel işçi dalları, temiz çalışma ağaçları, süreçler, portlar kaldırılır, yokluğu ölçülür; kirli ağaç ya da kaydedilmemiş iş varsa sorar; uzak dal silmek kişinindir. — *Artık klasörler birikti.*
 

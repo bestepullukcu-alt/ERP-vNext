@@ -51,6 +51,13 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
     kutu çizmez, cevabını kayda yazmaz. Takımın satırı "🟡 sizi bekliyor", "Sıradaki iş" hücresi "kutusu gelen kutusu
     sohbetinizde" olur; iş "Sizden istenen"in sayısına girer ve ilk satırın altında tek bilgi satırıdır: "Soru ·
     <modülün adı> · kutusu gelen kutusu sohbetinizde bekliyor (DTN-EES-INBOX)".
+  - **Gelen kutusu sohbetinde yapılacak iş** (takımın açık bir taşınacak metni varsa: ` · gelen kutusu sohbetinde ·
+    carry/<dosya>` ile biten `soru` girdisinden sonra ` · carry/<dosya>` ile biten başka girdi yok; `owner-inbox.md` 2,
+    5; sohbet kişinin şimdiki gelen kutusu sohbetinin değilse "Sohbeti gelen kutusu sohbetinden açılmamış takım"
+    geçer): kule soru kurmaz, kutu çizmez, cevap yazmaz, metni göstermez. Takımın satırı
+    "🟡 sizi bekliyor", "Sıradaki iş" hücresi "gelen kutusu sohbetinizde: <girdideki iş>" olur (parantez içi, yani paket ve
+    kayıt kimliği yazılmaz); iş sayıya girer ve tek bilgi satırıdır: "Soru · <modülün adı> · <girdideki iş> · gelen
+    kutusu sohbetinizde yapılır".
   - **Takım sohbetinde yapılacak iş** (takımın cevapsız `soru` girdisi ` · takım sohbetinde` ile bitiyorsa;
     `owner-inbox.md` 2, 5): kutuya sığmayan iştir (ör. ikinci aracın metni). Kule soru kurmaz, kutu çizmez, cevap
     yazmaz. Takımın satırı "🟡 sizi bekliyor", "Sıradaki iş" hücresi "AT sohbetinde: <girdideki iş>" olur; iş
@@ -65,7 +72,7 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
     11). Takımın satırı "🟡 sizi bekliyor", "Sıradaki iş" hücresi "soruları eski sohbetinde" olur ve iş tek bilgi
     satırıdır: "Soru · <modülün adı> · soruları eski sohbetinde; gelen kutusu sohbetinizde yeniden açtırın
     (DTN-EES-INBOX; o sohbet yoksa bu klasörde yeni sohbet açıp `/ees-inbox` yazın)".
-  - **Kutusuz soru** (`owner-inbox.md` 6): girdi ` · kutuda` da ` · takım sohbetinde` de taşımıyorsa soru yukarıdaki "Soru"
+  - **Kutusuz soru** (`owner-inbox.md` 6): girdi ` · kutuda`, ` · gelen kutusu sohbetinde` ya da ` · takım sohbetinde` taşımıyorsa soru yukarıdaki "Soru"
     kurallarıyla sorulur. Girdi sorunun kendisini taşımıyorsa ("paket yazarının 4 sorusu soruldu" gibi) kule soru
     kurmaz: bilgi satırı, "Soru · <modülün adı> · <girdideki söz> · AT sohbetinde cevaplanır".
   Aşağıdaki kurallarda "kutu" sorulan işte soru kutusunu, bilgi satırında o satırı; "buton" seçeneği; "yazı alanı" aracın

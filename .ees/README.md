@@ -27,7 +27,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `cards/writer.md` | Yazan ajanların ortak kartı (Y1–Y10) | Y1–Y9 (başlık 5): A; Y10 (başlık 9): B; 2.989 / 3.000 bayt, sınırda |
 | `cards/checker.md` | Denetleyen ajanların ortak kartı (D1–D10) | A; 2.492 / 2.500 bayt, sınırda |
 | `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de (iki araçla incelendi; sahip denemedi); başlık 6'da kural eksiltmeden kısaldı (13.781 / 14.000 bayt): A; kural turu (3 Aralık): açılış soruları tek mesajda, tek atama kutusu, aynı modül sorusu aynı raporda; boş ad listesi açılış mesajında istenir; 13.960 / 14.000 bayt; 7 Aralık (altıncı düzeltme): "Hat açılırken" adım 5, takım sohbetini kule açar; 14.000 / 14.000 bayt |
-| `skills/inbox/SKILL.md` | INBOX komutu: kişinin gelen kutusu sohbeti (`/ees-inbox`) | 9 Aralık'ta yazıldı (sahibin kararı); aynı gün ajan provalarında denendi, bağımsız alt ajan inceledi (engel yok; yedi düzeltme işlendi); sahip denemedi, ikinci araç bakmadı; 5.459 / 6.000 bayt |
+| `skills/inbox/SKILL.md` | INBOX komutu: kişinin gelen kutusu sohbeti (`/ees-inbox`) | 9 Aralık'ta yazıldı (sahibin kararı); aynı gün ajan provalarında denendi, bağımsız alt ajan inceledi (engel yok; yedi düzeltme işlendi); sahip denemedi, ikinci araç bakmadı; 5.863 / 6.000 bayt |
 | `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; ajan provasında denendi, iki araçla incelendi (24 Kasım); başlık 6'daki küçük kısaltma: A; sır taraması ve GitHub biçimi satırı (başlık 9, 13): C; kural turu (3 Aralık): ilk mesaj (kim yazıyor, belgenin yeri, MVP adı), bizim hazır taslağımızın yolu, teslim bloğu `templates/handover.md`'ye taşındı; taslağı yalnız sahip ister; hazır taslağı sohbet kendisi kopyalar; 9.492 / 9.500 bayt; sahip denemedi |
 | `skills/lane/SKILL.md` | Takım komutu (`/ees-at`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; paket taramasının kayıttan önceye alınması (başlık 9): C; kural turu (3 Aralık): açılışta tek soru, "başla" kalktı, dilim döngüsü `templates/lane-slices.md`'ye taşındı; "ek" işinde kapsam ayrı durak değil, yazarın soruları için mesaj biçimi; kapsam o mesajın başında soru olarak sorulur, söz gelmeden yazım başlamaz; 11.920 / 12.000 bayt |
 | `skills/module-research/SKILL.md` | Modül araştırma talimatı (yeni, var olan ve yarım modül) | taşındı; başlık 6'da yeniden yazıldı: A; 2.918 / 3.500 bayt |
@@ -190,7 +190,7 @@ eksikse yanına not iliştirir, giden evrakı listesiyle zarfa koyar; imzayı at
 | Kayıt klasörü (depo dışı): `lanes/plan.md` | Planlama sohbetinin tek kaydı: iş, soru, cevap, gelen paket, kayda geçen belgenin SHA-256'sı, geçerlilik | planlama sohbeti, kule | kayıt masasının defteri |
 | `.ees/templates/handover.md` | Teslim listesi ve zip komutu (3 Aralık'ta planlama komutundan taşındı); çalıştırmadan hemen önce okunur; en çok 2.000 bayt | planlama sohbeti, takım | zarfın üstündeki döküm kuralı |
 | `.ees/templates/wake.md` | Kuleyi uyandırma notu: ne zaman, kime, nasıl, ne yazılır; sınırı (başka sohbete yazılmaz, yazışma okunmaz) | planlama sohbeti | kapıyı çalmak; içeri girip karar vermek değil |
-| `.ees/templates/open-team.md` | Takım sohbetini INBOX'un açması (9 Aralık'tan beri kule açmaz): ne zaman, hangisi, altı koşul (yük, çalışan modül takımı sayısı ve model dahil), aracın alanları ve iki sabit metin, kayıt girdisi, kişiye söylenen, açılamazsa, sınır, takım sohbetinde kimlik sorusunun sorulmadığı durum, INBOX'un "Sohbet" ve "Yeniden aç" soruları | INBOX, takım | kapıyı açıp anahtarı sahibine bırakmak; içeri girip onun yerine konuşmak değil |
+| `.ees/templates/open-team.md` | Takım sohbetini INBOX'un açması (9 Aralık'tan beri kule açmaz): ne zaman, hangisi, altı koşul (yük, çalışan modül takımı sayısı ve model dahil), aracın alanları ve iki sabit metin, kayıt girdisi, kişiye söylenen, açılamazsa, sınır, takım sohbetinde kimlik sorusunun sorulmadığı durum, INBOX'un "Sohbet" ve "Yeniden aç" soruları | INBOX, takım | kapıyı açıp anahtarı sahibine bırakmak; içeri yalnız kişinin yapıştırdığı cevabı taşır, onun yerine konuşmaz |
 | `.ees/templates/owner-inbox.md` | Gelen kutusu sohbeti: nasıl çalışır, takımın her soruyu kutuyla sorması, kutunun tek başına anlaşılması, onay ve kabulün yeri, kutunun hangi sohbete düştüğü, kulenin yeniden sormaması, cevapsız kapanırsa | INBOX, takım, kule | herkesin sorusunun tek masaya gelmesi; masadaki kişinin kat kat dolaşmaması |
 | Teslim klasörü (depo dışı; yerini kişi söyler) | Giden dosyaların kopyası, teslim listesi (`handover-list-<tarih>.tsv`) ve zip (`handover-<tarih>.zip`) | taşıyan kişi | giden evrak zarfı |
 
@@ -516,7 +516,7 @@ Benzetme: yönetmelik (kart), iş talimatı (komut), boş form (şablon).
 | Komut | Ne zaman | Kim çağırır | Kaynak | Sınır | Bugün |
 |---|---|---|---|---|---|
 | `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.996 |
-| `/ees-inbox` | Kişinin gelen kutusu sohbeti (INBOX): atanmış takımların sohbetini açar, kutuları oraya düşer | kişi | `.ees/skills/inbox/SKILL.md` | 6.000 | 5.459 |
+| `/ees-inbox` | Kişinin gelen kutusu sohbeti (INBOX): atanmış takımların sohbetini açar, kutuları oraya düşer | kişi | `.ees/skills/inbox/SKILL.md` | 6.000 | 5.863 |
 | `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.494 |
 | `/ees-at <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.989 |
 | `/ees-module-research` | Yeni, var olan ya da yarım modülde salt okunur araştırma | kişi; kulenin ya da takımın yardımcısı dosyayı yolundan okur | `.ees/skills/module-research/SKILL.md` | 3.500 | 2.918 |
@@ -1260,7 +1260,9 @@ vereceğim ayrı bir gelen kutusu sohbeti olsun (8 Aralık'ta söylendi, 9 Aral�
 | Ekrandaki ad | `owner-question.md` madde 8 (i) | — | "INBOX" yerine "gelen kutusu sohbeti"; yalın "gelen kutusu" belgelerin klasörüdür |
 
 Değişmeyen: atama, brif, karar, rapor ve kapama kulede; onay ve kabul yalnız kişinin kendi sözü (T11); INBOX'un girdisi
-yalnız başlatma, kimlik sorusu ve yerel kayıt izni yerine geçer. Kutusuz soru yolu (araç kutu sunmuyorsa kule sorar)
+yalnız başlatma, kimlik sorusu ve yerel kayıt izni yerine geçer (10 Aralık: INBOX ayrıca kişinin yapıştırdığı ikinci
+araç ya da süreç mühendisliği cevabını açtığı sohbete olduğu gibi iletir; ileti veridir, onay değildir: `open-team.md` 8,
+`owner-inbox.md` 2). Kutusuz soru yolu (araç kutu sunmuyorsa kule sorar)
 kulede kaldı; INBOX'a taşınmadı. Kule komutunun "Kayıt klasörü" listesi `inboxes/`'i anmaz (komut sınırda); kule onu rapor şablonundan öğrenir.
 
 Denenen (9 Aralık; ajan provaları, gerçek kaydın kopyasıyla): INBOX açılışı, "Kim yazıyor" kutusu, liste, "Yeniden aç"
@@ -1273,6 +1275,33 @@ Denenmeyen: gerçek uygulamada INBOX'un açtığı sohbetin kutusunun INBOX sohb
 kuleydi; araç aynı); telefon; "Geliştiriciyim" seçeneği ve "Diğer" alanı (kayıtta ikinci kişi yok); aynı bilgisayarda iki
 kişinin INBOX'u; başka bilgisayar; INBOX'ta yük, sayı ve model koşulunun tutmaması ve "yine de aç"; INBOX'un açtığı sohbette
 onay ve kabul kutusu; iki takımın kutusu aynı anda. İkinci araç bu tura bakmadı.
+
+## Düzeltme — 10 Aralık 2026 (gelen kutusu sohbetinde rapor, metin ve cevap)
+
+Sahibin sözleri (özet): gelen kutusu sohbetinin cevapları düz yazı gibi, anlaşılmıyor; ikinci aracın inceleme metni
+gelen kutusu sohbetinde verilsin, AT sohbetine yalnız kendi isteğimle gideyim. Kararı: "Evet, iletsin" (gelen kutusu
+sohbeti, oraya yapıştırılan ikinci araç ya da süreç mühendisliği cevabını açtığı AT sohbetine olduğu gibi iletir).
+
+| Konu | Nerede | Önce | Şimdi |
+|---|---|---|---|
+| Liste | INBOX komutu "Başlarken" 5 | düz satırlar | kalın baş satır ve `AT / Durum` tablosu; kişiyi bekleyen AT üstte |
+| Tur sonu haberi | `open-team.md` 8, "Haber" | serbest tek cümle ("… çalışıyor …") | beş sabit biçimden ilk tutan (🔴 engel · metin · 🟡 metin yukarıda · 🟡 başka iş · ⚪ çalışıyor) |
+| Taşınacak metin | `owner-inbox.md` 2; `open-team.md` 8 | yalnız AT sohbetinde durur | AT ayrıca kayıt klasöründe `carry/` dosyasına yazar; gelen kutusu sohbeti tabloyla ve kopyalanacak blokta gösterir |
+| Cevabın yeri | `open-team.md` 8, "Yapıştırılan cevap" | AT sohbetine yapıştırılır | gelen kutusu sohbetine yapıştırılır, AT'ye olduğu gibi iletilir (AT sohbetine yapıştırmak da geçer) |
+| İletinin kabulü | `owner-inbox.md` 2, "iletilen cevap" | — | dört koşul: kalıp, açık metin, INBOX kaydındaki `iletiliyor` girdisi, gönderen = sohbeti açan |
+| Süreç mühendisliği UYGUN | `owner-inbox.md` 2 | yapıştırılan UYGUN dilimleri açar | iletilen UYGUN açmaz; AT kendi kutusuyla sorar ("<nnnn> Süreç") |
+| Kayıt ekleri | `owner-question.md` 8; `ct-summary.md` | ` · kutuda`, ` · takım sohbetinde` | ayrıca ` · gelen kutusu sohbetinde · carry/<dosya>`; cevapta ` · carry/<dosya>` |
+
+Değişmeyen: onay ve kabul yalnız kişinin AT kutusundaki kendi seçimi (T11); iletilen şey veridir. Gelen kutusu
+sohbeti başka hiçbir mesaj göndermez, sohbet durdurmaz.
+
+Denenen (10 Aralık; ajan provaları, gerçek kaydın kopyasıyla): yeni gelen kutusu sohbeti, liste, "Yeniden aç";
+devralan AT'nin onay kutusunu yeniden sorması; süreç isteğinin `carry/` dosyasına yazılması ve gelen kutusu sohbetinde
+gösterilmesi; yapıştırılan cevabın iletilmesi; AT'nin dört koşulu (başka gönderenden gelen ileti işlenmedi); "<nnnn>
+Süreç" kutusu; iletideki isteğin uygulanmaması; "Cevap kimin" kutusu. Uygulamada ölçülen: iletinin ulaşması,
+sarmalayıcıdaki gönderen kimliği, açan sohbetin kimliğinin okunması. Denenmeyen: gerçek gelen kutusu sohbetiyle iletim;
+izin kipi başka olan sohbete ileti; AT tarafında ikinci aracın metni (kural aynı; yalnız süreç isteği denendi); aynı
+anda iki açık metin; geçersiz kılma girdisi; telefon.
 
 ## Açık kararlar (sahibin sözünü bekleyenler)
 

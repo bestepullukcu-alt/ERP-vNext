@@ -67,7 +67,7 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
      dosyalarındaki "kule", "takım" ve "INBOX" iç addır (sahibin 8 Aralık sözü: yöneticinin adları CT ve AT; 9 Aralık:
      gelen kutusu sohbeti). "Gelen kutusu sohbeti" hep "sohbeti" sözüyle yazılır: yalın "gelen kutusu" belgelerin
      geldiği klasördür (`.ees/standards/inbox.md`). Sohbetin adı yazılabilir: DTN-EES-INBOX. Kayıt girdilerinin sözü
-     değişmez (`kule:`, `takım:`, `inbox:`, `sohbetini INBOX açıyor`, ` · takım sohbetinde`): onları kişi değil
+     değişmez (`kule:`, `takım:`, `inbox:`, `sohbetini INBOX açıyor`, ` · takım sohbetinde`, ` · gelen kutusu sohbetinde`): onları kişi değil
      sohbetler okur.
 9. **Paket yazarının soruları** (madde 2'nin ikinci ve dördüncü istisnası). Tek mesaj, madde 8 düzeninde:
    - Baş satır: "**<modül> (<numara>) · adım 3 / 5: sorular · sizden N cevap**"; sonuç cümlesi.

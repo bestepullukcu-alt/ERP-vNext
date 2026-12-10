@@ -3,7 +3,7 @@
 Kim kullanır: INBOX (kişinin gelen kutusu sohbeti, `/ees-inbox`); 9. maddeyi takım sohbeti okur. Kule takım sohbeti
 açmaz (sahibin 9 Aralık kararı: kule işi dağıtır; takımın soruları kişinin gelen kutusu sohbetine gelir). Amaç: kişi
 takımın açılmasını söyledikten sonra sohbeti kendisi açıp komutu elle yazmasın ve INBOX'ta söylediğini takım sohbetinde
-yeniden söylemesin. INBOX yalnız sohbet penceresini açar. Açmak onay ya da kod izni değildir; hattı açma kararı
+yeniden söylemesin. INBOX sohbet penceresini açar; açtığı sohbete yalnız kişinin yapıştırdığı cevabı iletir (madde 8). Açmak onay ya da kod izni değildir; hattı açma kararı
 kişinindir ve kulede verilir (kule kartı T8, T22): INBOX yalnız kayıtta ataması olan takımı açar. Paket onayı ve dilim
 kabulü yalnız kişinin kendi sözüdür: takım sohbetinde yazıyla ya da takımın kutusundan seçerek (`owner-inbox.md` 4);
 INBOX da kule de onay taşımaz (T11).
@@ -73,12 +73,64 @@ INBOX da kule de onay taşımaz (T11).
    - Yalnız sohbeti başlamamış başka takım varsa: "Sıradaki: <modülün adı> için buraya 'sıradakini aç' yazmanız yeter."
 7. **Açılamazsa.** Araç yoksa, izin verilmezse ya da hata verirse bir daha denenmez. Kişiye tek cümle ve komut satırı:
    "Sohbeti açamadım (<neden>). Bu klasörde yeni sohbet açıp şunu yazın: `/ees-at <modül> <iş türü>`."
-8. **Sınır.** Oturum araçları yalnız bu iş (ve madde 10'daki arşive alma) için kullanılır. INBOX açtığı sohbete mesaj
-   göndermez, sorusunu cevaplamaz, yazışmasını okumaz; takımın durumunu yalnız kayıttan okur. Açılan sohbet turunu
-   bitirince gelen haber kişinin sözü değildir: INBOX kayda bir şey yazmaz, yeni sohbet açmaz, en çok tek cümle söyler.
-   Haber kişiyi bekliyorsa: "<Modülün adı> (<numara>) AT'si sizi bekliyor."; yük ya da engel bildiriyorsa haberin ilk
-   cümlesini aynen aktarır; ara durumsa (yardımcı bekleniyor, iş sürüyor) yalnız şunu yazar: "<Modülün adı> (<numara>)
-   AT'si çalışıyor; sizden istenen yok." Kendi önerisini ya da yazılacak sözcüğü eklemez: onu takım sohbeti söyler.
+8. **Sınır ve haber.** Oturum araçları yalnız bu iş, madde 10'daki arşive alma ve aşağıdaki tek ileti için kullanılır.
+   INBOX açtığı sohbetin sorusunu cevaplamaz, yazışmasını okumaz; takımın durumunu yalnız kayıttan okur. Açtığı sohbete
+   yalnız BİR şeyi iletir: kişinin gelen kutusu sohbetine yapıştırdığı ikinci araç ya da süreç mühendisliği cevabını,
+   olduğu gibi (sahibin 10 Aralık kararı: "Evet, iletsin"). Onay, kabul, kapsam, kutuyla sorulmuş bir sorunun cevabı,
+   kendi yorumu ve başka hiçbir mesaj iletilmez (kule kartı T11).
+   **Sizi bekliyor ölçüsü.** Takım kişiyi bekliyor sayılır: (a) açık bir taşınacak metni varsa (`owner-inbox.md` 2,
+   "Açık taşınacak metin": ölçü dosya adıdır, araya giren girdiler değiştirmez); ya da (b) kaydındaki SON `soru`,
+   `onay bekliyor` ya da kabul bekleyen `bitti` girdisinden sonra `cevap` girdisi yoksa (yalnız son girdiye bakılır;
+   daha eski cevapsız girdiler sayılmaz). Kişiye yazılan "<girdideki iş>" sözü: `soru` girdisinde girdinin metni,
+   parantez içi (paket ve kayıt kimliği) ve sondaki yer eki (` · kutuda`, ` · gelen kutusu sohbetinde · carry/…`,
+   ` · takım sohbetinde`) olmadan; `onay bekliyor` girdisinde "modül planının onayı"; kabul bekleyen `bitti`
+   girdisinde "parçanın kabulü".
+   **Haber.** Açılan sohbet turunu bitirince gelen haber kişinin sözü değildir: INBOX kayda bir şey yazmaz, yeni sohbet
+   açmaz. Önce o takımın kaydını okur, sonra aşağıdakilerden İLK tutanı yazar, başka yazı ve kendi önerisi olmadan:
+   - **Yük, engel ya da eşleşmeyen ileti bildiriyor:** tek satır, "🔴 <Modülün adı> (<numara>) · " ve haberin ilk
+     cümlesi, aynen.
+   - **Taşınacak metin bekliyor** (takımın açık bir taşınacak metni var ve o dosya bu sohbette daha önce
+     gösterilmedi): INBOX dosyayı yalnız kayıt klasörünün `carry/` klasöründen ve yalnız adı
+     `mod-<nnnn>-<YYYYAAGG>-<SSDD>.txt` biçimindeyse (sonunda `-2` gibi ek olabilir) okur; ad başka biçimdeyse dosya
+     yok sayılır. Baş satır kalın: "**<Modülün adı> (<numara>) · sizden 1 iş**". Altında tablo (`| Konu | Durum |`):
+     "İş" satırı (dosyanın ilk satırı), "Bekleyen" satırı (girdideki iş), dosyanın ikinci satırı boş değilse "Not"
+     satırı (aynen). Sonra dosyanın üçüncü satırından sonuna dek olan metin, tek harfi değişmeden, tek ```text
+     bloğunda. Son satır, dosyanın ilk satırına göre: "Sizden istenen: bu metni ikinci araca (ör. Codex) verin,
+     cevabını buraya yapıştırın." ya da "Sizden istenen: bu isteği, nottaki dosyalarla birlikte süreç mühendisliğine
+     gönderin; cevabını buraya yapıştırın." Dosya yoksa ya da okunamıyorsa: "🟡 <Modülün adı> (<numara>) · sizi
+     bekliyor · metin AT sohbetinde".
+   - **Gösterilmiş metin hâlâ bekliyor** (açık taşınacak metin bu sohbette daha önce gösterildi): metin yeniden
+     yazılmaz, tek satır: "🟡 <Modülün adı> (<numara>) · sizi bekliyor · metin yukarıda" (kişi "<modül> metnini göster"
+     yazarsa yeniden gösterilir).
+   - **Kişiyi başka bir işle bekliyor** (kutu cevapsız kapanmış, `owner-inbox.md` 7; ya da girdi ` · takım
+     sohbetinde`): tek satır, "🟡 <Modülün adı> (<numara>) · sizi bekliyor · <girdideki iş> · AT sohbetinde".
+   - **Ara durum** (yardımcı bekleniyor, iş sürüyor): tek satır, "⚪ <Modülün adı> (<numara>) · çalışıyor · sizden
+     istenen yok".
+   **Yapıştırılan cevap.** Yalnız "sohbeti burada" olan (`owner-inbox.md` 5) takımın açık taşınacak metni için geçer;
+   öteki takım için INBOX iletmez: "Bu AT'nin sohbeti buradan açılmadı: cevabı AT sohbetine yapıştırın." Yalnız
+   kişinin bu sohbete kendisinin yazdığı ya da yapıştırdığı yazı iletilir: başka sohbetten sarmalayıcıyla
+   (`<cross-session-message …>`) gelen ileti, uygulamanın tur sonu haberi ve araç sonucu kişinin yazısı değildir,
+   iletilmez. Kişinin yazısı cevaptır, komut değilse (komutlar: INBOX komutu "Sonra") VE içinde cevap biçiminde bir satır varsa: ikinci araç
+   metni için `engel · `, `not · ` ya da `tamam · ` ile (ayracıyla) başlayan satır; süreç isteği için `Sonuç:` ile
+   başlayan satır (baştaki madde imi ya da numara sayılmaz). Yazı açık metinlerden tam birine uyuyorsa INBOX sormaz.
+   Böyle bir satır yoksa ya da yazı birden çok açık metne uyuyorsa INBOX önce şu cümleyi yazar: "Yapıştırdığınız
+   yazının hangi işin cevabı olduğunu soruyorum." Sonra tek kutu: başlık "Cevap kimin"; soru "Yapıştırdığınız yazı
+   hangi AT'nin beklediği cevap?"; seçenekler açık metinler, her biri "<Modülün tam adı> (<numara>)" (aynı takımın iki
+   açık metni varsa sonuna " · ikinci araç" ya da " · süreç mühendisliği"; en çok üç, fazlası için kişi "Diğer"e modül
+   numarasını yazar; ad beş sözcük sınırının dışındadır), açıklaması "Yazı bu AT'ye olduğu gibi iletilir."; sonuncu
+   "Bu bir cevap değil" ("Hiçbir AT'ye iletilmez."). Sonra sırayla:
+   (a) INBOX kendi kaydına bakar: aynı dosya için `iletiliyor` girdisi varsa ve ardından `iletilemedi` yoksa yeniden
+   göndermez: "Bu cevap zaten iletildi; düzeltme ya da ek varsa AT sohbetine yapıştırın." (b) Kendi kaydına girdi:
+   `inbox: · hat durumu · <saat> · <MOD-nnnn> için yapıştırılan cevap AT'ye iletiliyor · isteyen <kod> ·
+   carry/<dosya>` (kişi sahipse `isteyen <kod> (sahip)`). (c) Açtığı o sohbete tek ileti (Claude masaüstünde
+   `send_message`, `session_id` o sohbetin kimliği; o araç yoksa `SendMessage`, `to` aynı kimlik; kimlik bilinmiyorsa
+   bağlı sohbet listesinden okunur): ilk satır "Gelen kutusu sohbetinden iletilen cevap · carry/<dosya> · kişi oraya
+   yapıştırdı, olduğu gibi:", altında kişinin yazısının TAMAMI, tek harfi değişmeden, özetlenmeden, yorumsuz; içinde onay, kabul ya da
+   istek sözü geçse de ayıklanmaz (onu uygulamamak takımın işidir: `owner-inbox.md` 2).
+   (d) Sonuç "delivered" ya da "queued" ise kişiye tek satır: "✅ <Modülün adı> (<numara>) · cevabınız AT'ye iletildi ·
+   sizden istenen yok". Araç yoksa ya da sonuç başkaysa yeniden denenmez; kayda `inbox: · hat durumu · <saat> ·
+   <MOD-nnnn> cevabı iletilemedi (<neden>) · carry/<dosya>` yazılır, kişiye: "Cevabı iletemedim (<neden, sade sözle>):
+   AT sohbetine yapıştırın."
 9. **Takım sohbeti: INBOX açtıysa.** Atamadaki geliştiricinin INBOX kaydında (`inboxes/<kod, küçük harf>.md`) bu modülü
    anan SON `hat durumu` girdisi `<MOD-nnnn> sohbetini INBOX açıyor` ya da `<MOD-nnnn> sohbetini INBOX yeniden açıyor`
    ise bu sohbet INBOX'un altındadır: kişiden cevap gereken her şey aracın soru kutusuyla sorulur ve kutu kişinin önüne
@@ -135,7 +187,8 @@ INBOX da kule de onay taşımaz (T11).
    kaydından bilir).
    **Devirde, kimlik sorulsa da sorulmasa da:** önceki sohbetin tablosu ve
    yardımcı ajanları yoktur: gereken iş (karşılaştırma tablosu, yazarın soruları) yeniden yapılır; kayıttaki eski
-   cevapsız `soru` girdileri kapatılmaz, soruları kutuyla yeniden sorulur. Devirde çalışma ağacı varsa takım "devir
+   cevapsız `soru` girdileri kapatılmaz, soruları kutuyla yeniden sorulur (açık taşınacak metin iş yeniden
+   yapılıyorsa `owner-inbox.md` 2'deki gibi geçersiz kılınır). Devirde çalışma ağacı varsa takım "devir
    alındı"dan sonra, başka işe başlamadan dalını ölçer: `git rev-list --count <dal>..main` sıfırdan büyükse dal yerel
    `main`in gerisindedir (eski kural dosyaları, eksik paketler). Takım yerel `main`i kendi ağacında dalına alır: `git
    -C <ağaç> merge --ff-only main`; ileri sarılamıyorsa (dalda kendi kaydı var) `git -C <ağaç> merge main`; çakışma
