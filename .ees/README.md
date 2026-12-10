@@ -27,7 +27,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `cards/writer.md` | Yazan ajanların ortak kartı (Y1–Y10) | Y1–Y9 (başlık 5): A; Y10 (başlık 9): B; 2.989 / 3.000 bayt, sınırda |
 | `cards/checker.md` | Denetleyen ajanların ortak kartı (D1–D10) | A; 2.492 / 2.500 bayt, sınırda |
 | `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de (iki araçla incelendi; sahip denemedi); başlık 6'da kural eksiltmeden kısaldı (13.781 / 14.000 bayt): A; kural turu (3 Aralık): açılış soruları tek mesajda, tek atama kutusu, aynı modül sorusu aynı raporda; boş ad listesi açılış mesajında istenir; 13.960 / 14.000 bayt; 7 Aralık (altıncı düzeltme): "Hat açılırken" adım 5, takım sohbetini kule açar; 14.000 / 14.000 bayt |
-| `skills/inbox/SKILL.md` | INBOX komutu: kişinin gelen kutusu sohbeti (`/ees-inbox`) | 9 Aralık'ta yazıldı (sahibin kararı); aynı gün ajan provalarında denendi, bağımsız alt ajan inceledi (engel yok; yedi düzeltme işlendi); sahip denemedi, ikinci araç bakmadı; 5.863 / 6.000 bayt |
+| `skills/inbox/SKILL.md` | INBOX komutu: kişinin gelen kutusu sohbeti (`/ees-inbox`) | 9 Aralık'ta yazıldı (sahibin kararı); aynı gün ajan provalarında denendi, bağımsız alt ajan inceledi (engel yok; yedi düzeltme işlendi); sahip denemedi, ikinci araç bakmadı; 5.986 / 6.000 bayt |
 | `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; ajan provasında denendi, iki araçla incelendi (24 Kasım); başlık 6'daki küçük kısaltma: A; sır taraması ve GitHub biçimi satırı (başlık 9, 13): C; kural turu (3 Aralık): ilk mesaj (kim yazıyor, belgenin yeri, MVP adı), bizim hazır taslağımızın yolu, teslim bloğu `templates/handover.md`'ye taşındı; taslağı yalnız sahip ister; hazır taslağı sohbet kendisi kopyalar; 9.492 / 9.500 bayt; sahip denemedi |
 | `skills/lane/SKILL.md` | Takım komutu (`/ees-at`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; paket taramasının kayıttan önceye alınması (başlık 9): C; kural turu (3 Aralık): açılışta tek soru, "başla" kalktı, dilim döngüsü `templates/lane-slices.md`'ye taşındı; "ek" işinde kapsam ayrı durak değil, yazarın soruları için mesaj biçimi; kapsam o mesajın başında soru olarak sorulur, söz gelmeden yazım başlamaz; 11.920 / 12.000 bayt |
 | `skills/module-research/SKILL.md` | Modül araştırma talimatı (yeni, var olan ve yarım modül) | taşındı; başlık 6'da yeniden yazıldı: A; 2.918 / 3.500 bayt |
@@ -516,7 +516,7 @@ Benzetme: yönetmelik (kart), iş talimatı (komut), boş form (şablon).
 | Komut | Ne zaman | Kim çağırır | Kaynak | Sınır | Bugün |
 |---|---|---|---|---|---|
 | `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.996 |
-| `/ees-inbox` | Kişinin gelen kutusu sohbeti (INBOX): atanmış takımların sohbetini açar, kutuları oraya düşer | kişi | `.ees/skills/inbox/SKILL.md` | 6.000 | 5.863 |
+| `/ees-inbox` | Kişinin gelen kutusu sohbeti (INBOX): atanmış takımların sohbetini açar, kutuları oraya düşer | kişi | `.ees/skills/inbox/SKILL.md` | 6.000 | 5.986 |
 | `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.494 |
 | `/ees-at <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.989 |
 | `/ees-module-research` | Yeni, var olan ya da yarım modülde salt okunur araştırma | kişi; kulenin ya da takımın yardımcısı dosyayı yolundan okur | `.ees/skills/module-research/SKILL.md` | 3.500 | 2.918 |
@@ -1302,6 +1302,40 @@ Süreç" kutusu; iletideki isteğin uygulanmaması; "Cevap kimin" kutusu. Uygula
 sarmalayıcıdaki gönderen kimliği, açan sohbetin kimliğinin okunması. Denenmeyen: gerçek gelen kutusu sohbetiyle iletim;
 izin kipi başka olan sohbete ileti; AT tarafında ikinci aracın metni (kural aynı; yalnız süreç isteği denendi); aynı
 anda iki açık metin; geçersiz kılma girdisi; telefon.
+
+## Düzeltme 2 — 10 Aralık 2026 (gerçek sohbetten bulgular)
+
+Pilot 1'in yeniden başlatılmasında ve Pilot 2'nin ilk saatinde gerçek sohbetlerden ölçülenler ve yapılan düzeltmeler:
+
+- **Uygulama gerçeği.** Açan sohbet, açtığı sohbetin her turunda haber almaz. Gerçek AT sohbetinin 15:07'ye kadarki
+  18 tur sonundan 2'si haber getirdi (ilk tur ve kişinin kutu cevapladığı tur); kutusuz biten öteki 16 tur getirmedi.
+  Ayrı bir denemede açanın iletisiyle başlayan tur da haber getirdi.
+  Kutular her turda açan sohbete düşer. Bu yüzden sonraki turlarda yazılan taşınacak metin gelen kutusu sohbetinde
+  kendiliğinden görünmez: takım haber gönderir (aşağıda); gönderemezse kişiye "<Modülün adı> metnini göster"
+  yazmasını söyler (`owner-inbox.md` 2). Gelen kutusu sohbeti de kişinin her yazısında gösterilmemiş metne bakar
+  (`open-team.md` 8).
+- **Kutusuz bekleyiş haberi** (yeni izin; sahibin 10 Aralık sözü: "Evet, göndersin"). Sahip, AT sohbeti "bitti"
+  göründüğü hâlde gelen kutusu sohbetinin yazmadığını gördü. Kapsam, soruda yazıldığı gibi: AT yalnız iki durumda
+  (kutusuz bekleyen hazır metin; duran ve kişiyi bekleyen iş) sohbetini açan gelen kutusu sohbetine tek satırlık sabit
+  haber gönderir (`owner-inbox.md` 8; önce açanın adını ölçer). Gelen kutusu sohbeti göndereni ölçer, tam kalıba
+  uymayan iletiyi işlemez, uyanı tur sonu haberi gibi işler (kırmızı ve "çalışıyor" satırlarını yazmaz; `open-team.md`
+  8). Kapsam
+  dışı: ara raporlar; onay, kabul ya da içerik taşımak; başka her ileti; gelen kutusu sohbetinin AT'ye cevabı. Örnek
+  aldığı düzen: planlama sohbetinin kuleyi uyandırma notu (`templates/wake.md`, 7 Aralık).
+- **Liste.** Gerçek gelen kutusu sohbeti açılışta tabloyu yazmadan kutuya geçti; komut artık "liste yazılmadan kutu
+  açılmaz" der. Aynı kalıp devir kutusundan önceki ilk mesaj için de yazıldı.
+- **Kırmızı işaret.** Gelen kutusu sohbeti, raporunda yalnız yükten söz eden çalışan bir takımı "🔴" ile yazdı; işaret
+  artık yalnız iş durduysa kullanılır (`open-team.md` 8).
+- **Yapıştırılan cevap.** Cevap biçiminde satır taşımayan tek satırlık yazı (teşekkür, soru) cevap sayılmaz, "Cevap
+  kimin" kutusu açılmaz (`open-team.md` 8).
+- **Devir kutusu.** Sorudaki "onayınızı bekliyor" sözü kutuyu onay kutusu sandırdı; soruda artık işin durumu ve kişiden onay ya da
+  kabul istendiğini düşündüren söz geçmez, "Evet, durdu"nun açıklaması "bu cevap onay değildir" ile biter.
+
+Denenen (10 Aralık, ajan provası, gerçek kaydın kopyasıyla): işçi teslimi, birleşik test, iki bağımsız denetçi, yüksek
+etkili parçada ikinci araç metni, "<modül> metnini göster", yapıştırılan cevabın iletilmesi, "<nnnn> Kabul" kutusu ve
+kabulden sonraki toplama; haber için takımın beş tur sonu ve gelen kutusu sohbetine gelen dört ileti (biri ek satırlı,
+biri başka gönderenden). Uygulamada ölçülen: açılan sohbetin açana ileti göndermesi (ulaştı; açan meşgulken sıraya
+girdi) ve açanın adını okuyabilmesi. Denenmeyen: bu bölümdeki yeni cümlelerin gerçek sohbetteki etkisi.
 
 ## Açık kararlar (sahibin sözünü bekleyenler)
 

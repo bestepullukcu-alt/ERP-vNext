@@ -32,8 +32,13 @@ kişinin takımı elle açılır, soruları kendi sohbetinde kalır.
      carry/mod-0023-20261210-1105.txt`). Mesajın "Sizden istenen" satırı şudur: "metin gelen kutusu sohbetinizde;
      cevabını oraya yapıştırın." Takım bu iş için kutu açmaz. Dosya ve girdi başka işten ÖNCE yazılır; beklerken
      başlayabilecek işi varsa (takım komutu "Paket aşaması" 8) ondan sonra, aynı turda başlatır, yoksa turunu bitirir.
-     Gelen kutusu sohbetini, takımın turu bitince (yardımcı beklerken de biter) gelen uygulama haberi uyandırır
-     (`open-team.md` 8).
+     Uygulama gelen kutusu sohbetini her turda uyandırmaz. 10 Aralık'ta ölçülen: takımın ilk turu, gelen kutusu
+     sohbetinin iletisiyle başlayan tur ve kişinin kutu cevapladığı tur bitince uyandırdı; yardımcının ya da arka plan
+     işinin haberiyle başlayıp kutusuz biten turlar uyandırmadı (`open-team.md` 8). Takım metni böyle bir turda (ilk tur
+     değil, gelen kutusu sohbetinin iletisiyle başlamadı, kişi bu turda kutu cevaplamadı) yazdıysa metin orada
+     kendiliğinden görünmez: takım madde 8'deki haberi gönderir. Haber gittiyse "Sizden istenen" satırı değişmez;
+     gitmediyse şudur: "metin hazır; gelen kutusu sohbetinize '<Modülün adı> metnini göster' yazın, cevabını oraya
+     yapıştırın." (ad, parantezli eki olmadan). Turun hangisi olduğundan emin değilse takım haberi gönderir.
    - **Açık taşınacak metin.** Bir taşınacak metin açıktır, takımın kaydında o dosya adını taşıyan `soru`
      girdisinden sonra ` · carry/<dosya>` ile biten başka bir girdi yoksa; araya başka girdi girmesi (süren dilimler, başka soru) bunu
      değiştirmez. Kapatan girdi iki türdür. Cevap: hangi yoldan gelirse gelsin `cevap` girdisi ` · carry/<dosya>` ile
@@ -138,8 +143,30 @@ kişinin takımı elle açılır, soruları kendi sohbetinde kalır.
    haberde tek cümle söyler (`open-team.md` 8); kişi o takım sohbetine herhangi bir şey yazınca takım aynı kutuyu
    yeniden açar. Kutuyu INBOX'tan yeniden açtırmanın yolu yoktur (INBOX açtığı sohbete yalnız yapıştırılan cevabı iletir: `open-team.md` 8); kişi takım
    sohbetine girmek istemezse gelen kutusu sohbetinde "<modül> AT'sini yeniden aç" der (`open-team.md` 10).
-8. **Ölçülmeyenler** (kural değil, not): telefonda görünüm; iki takımın kutusunun aynı anda beklemesi; açan sohbet
+8. **Kutusuz bekleyiş haberi** (sahibin 10 Aralık sözü: "Evet, göndersin"; yalnız INBOX'un açtığı takım sohbetinde).
+   Takım, kişiyi kutusuz bekleyerek bitirdiği turda sohbetini açan gelen kutusu sohbetine tek satırlık haber gönderir.
+   Yalnız iki durumda: (a) bu turda taşınacak metin yazdı (madde 2; beklerken başka iş başlatmış olsa da); (b) iş
+   durdu ve kişiyi bekliyor: mesajının "Sizden istenen" satırı kişiden bir şey istiyor ("yok, bekleyin" değil). Bu
+   ikisi dışında (iş sürüyor, kişiden bir şey istenmiyor) gönderilmez. Uygulamanın gelen kutusu sohbetini
+   kendiliğinden uyandırdığı turda (madde 2: ilk tur, gelen kutusu sohbetinin iletisiyle başlayan tur, kişinin kutu
+   cevapladığı tur) gönderilmez; emin değilse gönderilir. Turda en çok bir kez.
+   - **Kime.** Yalnız bu sohbeti açan gelen kutusu sohbetine. Önce ölçülür: takımın açılış `durum` girdisi "(INBOX
+     açtı" ya da "(INBOX yeniden açtı" taşıyor VE `get_session` (`self`) bir `parentSessionId` gösteriyor VE o kimlik
+     `get_session` ile okununca adı tam `DTN-EES-INBOX` (10 Aralık'ta ölçüldü: açılan sohbet açanın adını okuyabiliyor).
+     Biri tutmuyorsa ya da ölçülemiyorsa haber gönderilmez.
+   - **Nasıl.** `send_message`, `session_id: "parent"` (10 Aralık'ta ölçüldü: açan sohbete ulaştı, açan meşgulken
+     sıraya girdi ve açanın turu bitince işlendi; sonuç `delivered` ya da `queued` ise gitmiş sayılır). Araç yoksa, izin verilmezse ya da teslim
+     edilmezse bir daha denenmez.
+   - **Ne.** Tam şu satır, başka hiçbir şey: `Haber · MOD-<nnnn> · sizi bekleyen iş var`. Metnin kendisi,
+     bulgu, istek, onay, kabul ya da "kişi şunu dedi" yazılmaz.
+   - **Sıra.** Kayıt girdisi (ve varsa `carry/` dosyası) yazıldıktan sonra, kişiye görünen mesajdan önce.
+   - **Kayıt.** `durum` girdisi: `gelen kutusu sohbetine haber verildi` ya da `haber verilemedi · <neden>`.
+   - **Kişiye.** Gittiyse (b)'de "Sizden istenen" satırının sonuna: " (gelen kutusu sohbetinize haber verdim)".
+     Gitmediyse (a)'da madde 2'nin "metin hazır; …" satırı; (b)'de satır olduğu gibi kalır.
+   - **Sınır.** Haber onay, kabul ya da kişinin sözü değildir. Takım gelen kutusu sohbetinden cevap beklemez. Bu izin
+     başka hiçbir iletiyi kapsamaz.
+9. **Ölçülmeyenler** (kural değil, not): telefonda görünüm; iki takımın kutusunun aynı anda beklemesi; açan sohbet
    arşive alınınca altındaki takımın kutusunun nereye düştüğü; başka bilgisayardaki kişinin INBOX'u; aynı
    bilgisayarda iki kişinin gelen kutusu sohbeti (adları aynıdır). 10 Aralık eki: takım kutuda ya da tur ortasındayken
    gelen ileti; arşive alınmış sohbete ileti; gecikmeli teslim ("queued"); izin kipi başka olan sohbete ileti (uygulama onay için bekletebilir);
-   telefondan yapıştırma; kişinin sahip olmadığı durumda taşınacak metin.
+   telefondan yapıştırma; kişinin sahip olmadığı durumda taşınacak metin. Madde 8'in haberi: gerçek sohbetteki etkisi.
