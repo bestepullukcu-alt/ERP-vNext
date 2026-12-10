@@ -50,14 +50,19 @@ public sealed class ContractingBackendTests
         public required ISupplierRepository Suppliers;
         public required IRfxRepository Rfx;
 
-        public CreateContractHandler Create() => new(Contracting, Suppliers, Rfx);
-        public UpdateContractHandler Update() => new(Contracting, Rfx);
-        public TerminateContractHandler Terminate() => new(Contracting);
-        public ActivateContractHandler Activate() => new(Contracting);
+        // MOD-0144 DL-6: a fixed clock (2026-12-09 12:00Z) — the date rules (W-4, X-2) never depend on the day the suite runs.
+        public FixedClock Clock = new(new DateTimeOffset(2026, 12, 9, 12, 0, 0, TimeSpan.Zero));
+
+        public CreateContractHandler Create() => new(Contracting, Suppliers, Rfx, Clock);
+        public UpdateContractHandler Update() => new(Contracting, Rfx, Clock);
+        public TerminateContractHandler Terminate() => new(Contracting, Clock);
+        public ActivateContractHandler Activate() => new(Contracting, Clock);
+        public SubmitContractHandler Submit() => new(Contracting, Clock);
+        public WithdrawContractHandler Withdraw() => new(Contracting, Clock);
         public DeleteContractHandler Delete() => new(Contracting);
         public BulkDeleteContractHandler BulkDelete() => new(Contracting);
-        public GetContractByIdHandler Get() => new(Contracting);
-        public ListContractsHandler ListContracts() => new(Contracting);
+        public GetContractByIdHandler Get() => new(Contracting, Clock);
+        public ListContractsHandler ListContracts() => new(Contracting, Clock);
         public CreateClauseHandler CreateClause() => new(Contracting);
         public ListClauseLibraryHandler ListClauses() => new(Contracting);
     }
@@ -86,8 +91,16 @@ public sealed class ContractingBackendTests
     private static async Task SeedSupplier(Fixture f)
         => await f.Suppliers.CreateAsync(new SupplierEntity { SupplierId = Sup1 }, default);
 
-    private static async Task SeedRfx(Fixture f)
-        => await f.Rfx.CreateAsync(new RfxEntity { RfxId = Rfx1 }, default);
+    // MOD-0144 DL-6 (D-02, J-4): the seeded RFx is Awarded to Sup1 — the only RFx a contract of Sup1 may link to.
+    private static async Task SeedRfx(Fixture f, RfxStatus status = RfxStatus.Awarded, string awardedTo = Sup1, string rfxId = Rfx1)
+        => await f.Rfx.CreateAsync(new RfxEntity
+        {
+            RfxId = rfxId,
+            Status = status,
+            Award = status is RfxStatus.Awarded or RfxStatus.Closed
+                ? new AwardDecision { AwardedBidId = "BID-1", AwardedSupplierId = awardedTo }
+                : null
+        }, default);
 
     private static async Task<string> SeedClause(Fixture f, string clauseId = "CL-PAY", string category = "Payment", string title = "Net 30")
     {
@@ -219,15 +232,26 @@ public sealed class ContractingBackendTests
         Assert.All(stored.EvidenceRefs, r => Assert.IsType<string>(r));
     }
 
-    [Fact]
-    public async Task Create_empty_currency_defaults_to_server_base()
+    // MOD-0144 DL-6 AC-17 (1/2) — rewritten, not deleted: the server default is gone (sahip kararı M-4); an empty currency
+    // (absent, empty text, blank) is 422 VALIDATION_FAILED and nothing is written. Was: Create_empty_currency_defaults_to_server_base.
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task Create_empty_currency_is_422_and_writes_nothing(string? currency)
     {
         var f = NewFixture();
         await SeedSupplier(f);
 
-        var result = await f.Create().Handle(NewCreate(currency: null), default);
-        Assert.Equal(201, result.StatusCode);
-        Assert.Equal(ContractingContract.DefaultCurrency, result.Data!.Currency); // ASSUMPTION-0144-04
+        var result = await f.Create().Handle(NewCreate(currency: currency), default);
+        Assert.Equal(422, result.StatusCode);
+        Assert.Equal("VALIDATION_FAILED", Assert.Single(result.Errors));
+        Assert.Empty(f.ContractStore);
+
+        // Vacuity control: the same request with a currency succeeds and keeps it (trimmed).
+        var ok = await f.Create().Handle(NewCreate(currency: " EUR "), default);
+        Assert.Equal(201, ok.StatusCode);
+        Assert.Equal("EUR", ok.Data!.Currency);
     }
 
     [Fact]
@@ -274,8 +298,11 @@ public sealed class ContractingBackendTests
 
     // ══ ACTIVATE (lifecycle state machine) ═════════════════════════════════════════════════════════
 
+    // MOD-0144 DL-6 AC-17 (2/2) — rewritten, not deleted (sahip kararı V-8): activation is the module's own single step until
+    // MOD-0023 is wired; no workflow id is invented — workflowInstanceId stays empty in the answer and in the record.
+    // Was: Activate_draft_transitions_to_active_with_approval_trail.
     [Fact]
-    public async Task Activate_draft_transitions_to_active_with_approval_trail()
+    public async Task Activate_draft_transitions_to_active_without_a_workflow_instance_id()
     {
         var f = NewFixture();
         await SeedSupplier(f);
@@ -285,11 +312,13 @@ public sealed class ContractingBackendTests
 
         Assert.True(result.IsSuccessful);
         Assert.Equal(ContractStatus.Active, result.Data!.Status);
-        Assert.NotNull(result.Data.WorkflowInstanceId); // MOD-0023 approval instance (ASSUMPTION-0144-05)
-        Assert.StartsWith("WF-", result.Data.WorkflowInstanceId);
+        Assert.Null(result.Data.WorkflowInstanceId);
+        Assert.Null(f.ContractStore.Single().WorkflowInstanceId);
+        Assert.Equal("a-1", f.ContractStore.Single().ActivateIdempotencyKey);
 
         var read = await f.Get().Handle(new GetContractByIdQuery(contractId), default);
         Assert.Equal(ContractStatus.Active, read.Data!.Status);
+        Assert.Null(read.Data.WorkflowInstanceId);
     }
 
     [Fact]
@@ -298,8 +327,9 @@ public sealed class ContractingBackendTests
         var f = NewFixture();
         await SeedSupplier(f);
         var contractId = await CreateAsync(f);
-        // Move to InReview (submit is additive/ASSUMPTION-0144-02; seed the state directly here).
-        f.ContractStore.Single().Status = ContractStatus.InReview;
+        // MOD-0144 DL-6 AC-2: InReview is reached by the real transition (SubmitContract), not seeded.
+        var submitted = await f.Submit().Handle(new SubmitContractCommand(contractId, "s-1"), default);
+        Assert.Equal(ContractStatus.InReview, submitted.Data!.Status);
 
         var result = await f.Activate().Handle(new ActivateContractCommand(contractId, null), default);
         Assert.True(result.IsSuccessful);
@@ -662,6 +692,419 @@ public sealed class ContractingBackendTests
         var replay = await f.Create().Handle(NewCreate(idem: "ctr-dl6"), default);
         Assert.Equal(201, replay.StatusCode);
         Assert.Equal(first.Data!.ContractId, replay.Data!.ContractId);
+        Assert.Single(f.ContractStore);
+    }
+
+    // ══════════════════════════════════════════════════════════════════════════════════════════════
+    // MOD-0144 DL-6 — handler rules over the fake repository and a fixed clock (2026-12-09 12:00Z). The real host + real
+    // Mongo half (permissions, isolation, the Mongo status filter, central-audit rows) is ContractingDl6HostTests.
+    // ══════════════════════════════════════════════════════════════════════════════════════════════
+
+    private const string Today = "2026-12-09";
+    private const string Yesterday = "2026-12-08";
+
+    private static async Task<ContractEntity> SeedContract(
+        Fixture f, ContractStatus status, string? effectiveTo = "2027-09-30", string? submitKey = null, string? withdrawKey = null,
+        string? activateKey = null, string? workflowInstanceId = null)
+        => await f.Contracting.CreateAsync(new ContractEntity
+        {
+            ContractId = "CTR-" + Guid.NewGuid().ToString("N")[..8].ToUpperInvariant(),
+            SupplierId = Sup1,
+            Title = "Seeded",
+            Status = status,
+            EffectiveFrom = "2026-01-01",
+            EffectiveTo = effectiveTo,
+            Currency = "TRY",
+            SubmitIdempotencyKey = submitKey,
+            WithdrawIdempotencyKey = withdrawKey,
+            ActivateIdempotencyKey = activateKey,
+            WorkflowInstanceId = workflowInstanceId
+        }, default);
+
+    private static void AssertRefused<T>(Diten.Shared.Core.Response<T> response, int status, string code)
+    {
+        Assert.False(response.IsSuccessful);
+        Assert.Equal(status, response.StatusCode);
+        Assert.Equal(code, Assert.Single(response.Errors));
+    }
+
+    // ── AC-1: submit ───────────────────────────────────────────────────────────────────────────────
+
+    [Fact]
+    public async Task Dl6_submit_moves_a_draft_to_in_review_and_keeps_the_key_on_the_record_only()
+    {
+        var f = NewFixture();
+        var draft = await SeedContract(f, ContractStatus.Draft);
+
+        var result = await f.Submit().Handle(new SubmitContractCommand(draft.ContractId, "s-1"), default);
+
+        Assert.Equal(200, result.StatusCode);
+        Assert.Equal(ContractStatus.InReview, result.Data!.Status);
+        var stored = f.ContractStore.Single();
+        Assert.Equal((ContractStatus.InReview, "s-1", 1), (stored.Status, stored.SubmitIdempotencyKey, stored.Version));
+        Assert.DoesNotContain(typeof(ContractDto).GetProperties(), p => p.Name.Contains("Idempotency", StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData(ContractStatus.InReview, "2027-09-30")]
+    [InlineData(ContractStatus.Active, "2027-09-30")]
+    [InlineData(ContractStatus.Active, Yesterday)]      // seen as Expired
+    [InlineData(ContractStatus.Terminated, "2027-09-30")]
+    public async Task Dl6_submit_of_a_contract_that_is_not_a_draft_is_409_and_changes_nothing(ContractStatus status, string effectiveTo)
+    {
+        var f = NewFixture();
+        var record = await SeedContract(f, status, effectiveTo);
+
+        AssertRefused(await f.Submit().Handle(new SubmitContractCommand(record.ContractId, "s-1"), default), 409, "INVALID_STATE");
+        var stored = f.ContractStore.Single();
+        Assert.Equal((status, 0, (string?)null), (stored.Status, stored.Version, stored.SubmitIdempotencyKey));
+    }
+
+    [Fact]
+    public async Task Dl6_submit_replay_with_the_same_key_returns_the_record_without_a_second_transition()
+    {
+        var f = NewFixture();
+        var draft = await SeedContract(f, ContractStatus.Draft);
+        Assert.Equal(200, (await f.Submit().Handle(new SubmitContractCommand(draft.ContractId, "s-1"), default)).StatusCode);
+
+        var replay = await f.Submit().Handle(new SubmitContractCommand(draft.ContractId, "s-1"), default);
+        Assert.Equal(200, replay.StatusCode);
+        Assert.Equal(ContractStatus.InReview, replay.Data!.Status);
+        Assert.Equal(1, f.ContractStore.Single().Version); // no second write
+
+        // another key on the same InReview contract is not a replay → 409
+        AssertRefused(await f.Submit().Handle(new SubmitContractCommand(draft.ContractId, "s-2"), default), 409, "INVALID_STATE");
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task Dl6_submit_without_an_idempotency_key_follows_404_409_422(string? key)
+    {
+        var f = NewFixture();
+        var draft = await SeedContract(f, ContractStatus.Draft);
+        var active = await SeedContract(f, ContractStatus.Active);
+
+        AssertRefused(await f.Submit().Handle(new SubmitContractCommand("CTR-NONE", key), default), 404, "NOT_FOUND");
+        AssertRefused(await f.Submit().Handle(new SubmitContractCommand(active.ContractId, key), default), 409, "INVALID_STATE");
+        AssertRefused(await f.Submit().Handle(new SubmitContractCommand(draft.ContractId, key), default), 422, "VALIDATION_FAILED");
+        Assert.All(f.ContractStore, c => Assert.Equal(0, c.Version));
+        Assert.Equal(ContractStatus.Draft, f.ContractStore.Single(c => c.Id == draft.Id).Status);
+    }
+
+    [Fact]
+    public async Task Dl6_submit_on_another_company_is_404()
+    {
+        var a = NewFixture(LeA);
+        var draft = await SeedContract(a, ContractStatus.Draft);
+        var b = new FakeContractingRepository(a.ContractStore, a.ClauseStore, TenantA, LeB);
+
+        AssertRefused(await new SubmitContractHandler(b, a.Clock).Handle(new SubmitContractCommand(draft.ContractId, "s-1"), default), 404, "NOT_FOUND");
+        Assert.Equal(ContractStatus.Draft, a.ContractStore.Single().Status);
+    }
+
+    // ── W-5: withdraw ──────────────────────────────────────────────────────────────────────────────
+
+    [Fact]
+    public async Task Dl6_withdraw_returns_an_in_review_contract_to_draft_which_can_then_be_updated_resubmitted_and_deleted()
+    {
+        var f = NewFixture();
+        await SeedSupplier(f);
+        var contractId = await CreateAsync(f);
+        f.ContractStore.Single().WorkflowInstanceId = "LEGACY-ID"; // a pre-DL-6 value stays untouched
+        Assert.Equal(200, (await f.Submit().Handle(new SubmitContractCommand(contractId, "s-1"), default)).StatusCode);
+
+        var withdrawn = await f.Withdraw().Handle(new WithdrawContractCommand(contractId, "w-1"), default);
+        Assert.Equal(200, withdrawn.StatusCode);
+        Assert.Equal(ContractStatus.Draft, withdrawn.Data!.Status);
+        Assert.Equal(("w-1", "LEGACY-ID"), (f.ContractStore.Single().WithdrawIdempotencyKey, f.ContractStore.Single().WorkflowInstanceId));
+
+        // replay → the record, no second transition
+        var versionAfter = f.ContractStore.Single().Version;
+        Assert.Equal(200, (await f.Withdraw().Handle(new WithdrawContractCommand(contractId, "w-1"), default)).StatusCode);
+        Assert.Equal(versionAfter, f.ContractStore.Single().Version);
+
+        // Draft again: update works; the OLD submit key is 409, a NEW key submits
+        Assert.Equal(200, (await f.Update().Handle(NewUpdate(contractId, title: "After withdraw"), default)).StatusCode);
+        AssertRefused(await f.Submit().Handle(new SubmitContractCommand(contractId, "s-1"), default), 409, "INVALID_STATE");
+        Assert.Equal(ContractStatus.InReview, (await f.Submit().Handle(new SubmitContractCommand(contractId, "s-2"), default)).Data!.Status);
+
+        // the old withdraw key on the re-submitted contract is not a replay → 409
+        AssertRefused(await f.Withdraw().Handle(new WithdrawContractCommand(contractId, "w-1"), default), 409, "INVALID_STATE");
+        Assert.Equal(200, (await f.Withdraw().Handle(new WithdrawContractCommand(contractId, "w-2"), default)).StatusCode);
+        Assert.True((await f.Delete().Handle(new DeleteContractCommand(contractId), default)).IsSuccessful);
+        Assert.True(f.ContractStore.Single().IsDeleted);
+    }
+
+    [Theory]
+    [InlineData(ContractStatus.Draft, "2027-09-30")]
+    [InlineData(ContractStatus.Active, "2027-09-30")]
+    [InlineData(ContractStatus.Active, Yesterday)]      // seen as Expired
+    [InlineData(ContractStatus.Terminated, "2027-09-30")]
+    public async Task Dl6_withdraw_of_a_contract_that_is_not_in_review_is_409_and_changes_nothing(ContractStatus status, string effectiveTo)
+    {
+        var f = NewFixture();
+        var record = await SeedContract(f, status, effectiveTo);
+
+        AssertRefused(await f.Withdraw().Handle(new WithdrawContractCommand(record.ContractId, "w-1"), default), 409, "INVALID_STATE");
+        var stored = f.ContractStore.Single();
+        Assert.Equal((status, 0, (string?)null), (stored.Status, stored.Version, stored.WithdrawIdempotencyKey));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task Dl6_withdraw_without_an_idempotency_key_follows_404_409_422(string? key)
+    {
+        var f = NewFixture();
+        var inReview = await SeedContract(f, ContractStatus.InReview);
+        var active = await SeedContract(f, ContractStatus.Active);
+
+        AssertRefused(await f.Withdraw().Handle(new WithdrawContractCommand("CTR-NONE", key), default), 404, "NOT_FOUND");
+        AssertRefused(await f.Withdraw().Handle(new WithdrawContractCommand(active.ContractId, key), default), 409, "INVALID_STATE");
+        AssertRefused(await f.Withdraw().Handle(new WithdrawContractCommand(inReview.ContractId, key), default), 422, "VALIDATION_FAILED");
+        Assert.Equal((ContractStatus.InReview, 0), (f.ContractStore.Single(c => c.Id == inReview.Id).Status, f.ContractStore.Single(c => c.Id == inReview.Id).Version));
+    }
+
+    // ── AC-3 / W-4: Expired is derived at read time (UTC day; the EffectiveTo day is still valid) ─────────────
+
+    [Theory]
+    [InlineData(ContractStatus.Active, Yesterday, ContractStatus.Expired)]
+    [InlineData(ContractStatus.Active, Today, ContractStatus.Active)]
+    [InlineData(ContractStatus.Active, null, ContractStatus.Active)]
+    [InlineData(ContractStatus.Draft, Yesterday, ContractStatus.Draft)]
+    [InlineData(ContractStatus.InReview, Yesterday, ContractStatus.InReview)]
+    [InlineData(ContractStatus.Terminated, Yesterday, ContractStatus.Terminated)]
+    public async Task Dl6_read_shows_the_derived_status(ContractStatus stored, string? effectiveTo, ContractStatus seen)
+    {
+        var f = NewFixture();
+        var record = await SeedContract(f, stored, effectiveTo);
+
+        Assert.Equal(seen, (await f.Get().Handle(new GetContractByIdQuery(record.ContractId), default)).Data!.Status);
+        Assert.Equal(seen, (await f.ListContracts().Handle(new ListContractsQuery(), default)).Data!.Items.Single().Status);
+        Assert.Equal(stored, f.ContractStore.Single().Status); // nothing written
+    }
+
+    [Fact]
+    public async Task Dl6_the_day_boundary_is_UTC_even_when_the_local_date_is_already_the_next_day()
+    {
+        var f = NewFixture();
+        f.Clock = new FixedClock(new DateTimeOffset(2026, 12, 1, 22, 30, 0, TimeSpan.Zero), FixedClock.UtcPlus3); // local 2026-12-02 01:30
+        var record = await SeedContract(f, ContractStatus.Active, "2026-12-01");
+
+        Assert.Equal(ContractStatus.Active, (await f.Get().Handle(new GetContractByIdQuery(record.ContractId), default)).Data!.Status);
+
+        f.Clock.UtcNow = new DateTimeOffset(2026, 12, 2, 0, 30, 0, TimeSpan.Zero);
+        Assert.Equal(ContractStatus.Expired, (await f.Get().Handle(new GetContractByIdQuery(record.ContractId), default)).Data!.Status);
+    }
+
+    [Fact]
+    public async Task Dl6_the_list_status_filter_uses_the_derived_status()
+    {
+        var f = NewFixture();
+        var expired = await SeedContract(f, ContractStatus.Active, Yesterday);
+        var active = await SeedContract(f, ContractStatus.Active, Today);
+
+        var onlyExpired = (await f.ListContracts().Handle(new ListContractsQuery(Status: ContractStatus.Expired), default)).Data!.Items;
+        Assert.Equal([expired.ContractId], onlyExpired.Select(c => c.ContractId));
+        var onlyActive = (await f.ListContracts().Handle(new ListContractsQuery(Status: ContractStatus.Active), default)).Data!.Items;
+        Assert.Equal([active.ContractId], onlyActive.Select(c => c.ContractId));
+    }
+
+    // ── AC-4 / W-5: an Expired (stored Active) contract can be terminated ───────────────────────────
+
+    [Fact]
+    public async Task Dl6_a_contract_seen_as_expired_is_terminated()
+    {
+        var f = NewFixture();
+        var record = await SeedContract(f, ContractStatus.Active, Yesterday);
+        Assert.Equal(ContractStatus.Expired, (await f.Get().Handle(new GetContractByIdQuery(record.ContractId), default)).Data!.Status);
+
+        var result = await f.Terminate().Handle(new TerminateContractCommand(record.ContractId), default);
+        Assert.Equal(200, result.StatusCode);
+        Assert.Equal(ContractStatus.Terminated, result.Data!.Status);
+        Assert.Equal(ContractStatus.Terminated, (await f.Get().Handle(new GetContractByIdQuery(record.ContractId), default)).Data!.Status);
+    }
+
+    // ── X-2: activation with a past EffectiveTo is 422 CONTRACT_EFFECTIVE_TO_PAST ─────────────────────────
+
+    [Theory]
+    [InlineData(ContractStatus.Draft)]
+    [InlineData(ContractStatus.InReview)]
+    public async Task Dl6_activating_with_a_past_effective_to_is_422_and_writes_nothing(ContractStatus status)
+    {
+        var f = NewFixture();
+        var record = await SeedContract(f, status, Yesterday);
+
+        AssertRefused(await f.Activate().Handle(new ActivateContractCommand(record.ContractId, "a-1"), default), 422, "CONTRACT_EFFECTIVE_TO_PAST");
+        var stored = f.ContractStore.Single();
+        Assert.Equal((status, 0, (string?)null, (string?)null), (stored.Status, stored.Version, stored.ActivateIdempotencyKey, stored.WorkflowInstanceId));
+    }
+
+    [Theory]
+    [InlineData(Today)]
+    [InlineData(null)]
+    public async Task Dl6_activating_on_the_effective_to_day_or_without_an_end_is_200(string? effectiveTo)
+    {
+        var f = NewFixture();
+        var record = await SeedContract(f, ContractStatus.Draft, effectiveTo);
+
+        var result = await f.Activate().Handle(new ActivateContractCommand(record.ContractId, "a-1"), default);
+        Assert.Equal(200, result.StatusCode);
+        Assert.Equal(ContractStatus.Active, result.Data!.Status);
+        Assert.Null(result.Data.WorkflowInstanceId);
+    }
+
+    [Fact]
+    public async Task Dl6_activation_reads_the_UTC_day_late_evening_passes_and_after_midnight_is_refused()
+    {
+        var f = NewFixture();
+        f.Clock = new FixedClock(new DateTimeOffset(2026, 12, 1, 23, 30, 0, TimeSpan.Zero), FixedClock.UtcPlus3); // local 2026-12-02 02:30
+        var first = await SeedContract(f, ContractStatus.Draft, "2026-12-01");
+        var second = await SeedContract(f, ContractStatus.Draft, "2026-12-01");
+
+        Assert.Equal(200, (await f.Activate().Handle(new ActivateContractCommand(first.ContractId, "a-1"), default)).StatusCode);
+
+        f.Clock.UtcNow = new DateTimeOffset(2026, 12, 2, 0, 30, 0, TimeSpan.Zero);
+        AssertRefused(await f.Activate().Handle(new ActivateContractCommand(second.ContractId, "a-2"), default), 422, "CONTRACT_EFFECTIVE_TO_PAST");
+    }
+
+    [Fact]
+    public async Task Dl6_activation_order_404_then_replay_then_409_then_422()
+    {
+        var f = NewFixture();
+        var terminated = await SeedContract(f, ContractStatus.Terminated, Yesterday);
+        var alreadyActive = await SeedContract(f, ContractStatus.Active, Yesterday, activateKey: "a-1");
+
+        AssertRefused(await f.Activate().Handle(new ActivateContractCommand("CTR-NONE", "a-1"), default), 404, "NOT_FOUND");
+        AssertRefused(await f.Activate().Handle(new ActivateContractCommand(terminated.ContractId, "a-1"), default), 409, "INVALID_STATE");
+        var replay = await f.Activate().Handle(new ActivateContractCommand(alreadyActive.ContractId, "a-1"), default);
+        Assert.Equal(200, replay.StatusCode);                       // the replay comes before the date rule
+        Assert.Equal(ContractStatus.Expired, replay.Data!.Status);  // and reads as it is
+        Assert.All(f.ContractStore, c => Assert.Equal(0, c.Version));
+    }
+
+    // ── AC-5 / M-4: update with an empty currency ───────────────────────────────────────────────────
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task Dl6_update_with_an_empty_currency_follows_404_409_422_and_changes_nothing(string? currency)
+    {
+        var f = NewFixture();
+        var draft = await SeedContract(f, ContractStatus.Draft);
+        var active = await SeedContract(f, ContractStatus.Active);
+
+        AssertRefused(await f.Update().Handle(NewUpdate("CTR-NONE", currency: currency), default), 404, "NOT_FOUND");
+        AssertRefused(await f.Update().Handle(NewUpdate(active.ContractId, currency: currency), default), 409, "INVALID_STATE");
+        AssertRefused(await f.Update().Handle(NewUpdate(draft.ContractId, currency: currency), default), 422, "VALIDATION_FAILED");
+        var stored = f.ContractStore.Single(c => c.Id == draft.Id);
+        Assert.Equal(("TRY", "Seeded", 0), (stored.Currency, stored.Title, stored.Version));
+    }
+
+    [Fact]
+    public void Dl6_the_validators_carry_no_currency_rule_the_handlers_do()
+    {
+        // The pipeline validator answers 400; the currency rule must answer 422 (pack §8 Revizyon 3) — so it is not there.
+        Assert.True(new CreateContractValidator().Validate(NewCreate(currency: null)).IsValid);
+        Assert.True(new UpdateContractValidator().Validate(NewUpdate("CTR-1", currency: "")).IsValid);
+        foreach (var file in new[] { "CreateContractValidator.cs", "UpdateContractValidator.cs" })
+        {
+            var text = Diten.ProcurementService.Api.Tests.Suppliers.Contract.SupplierContractChecks.Read(
+                "services/Diten.ProcurementService/src/Diten.ProcurementService.Application/Features/Contract/Validators/" + file);
+            Assert.DoesNotContain("Currency", text, StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
+    public void Dl6_no_fixed_currency_and_no_invented_workflow_id_remain_in_the_contract_feature()
+    {
+        var root = Path.Combine(Diten.ProcurementService.Api.Tests.Suppliers.Contract.SupplierContractChecks.RepoRoot,
+            "services/Diten.ProcurementService/src/Diten.ProcurementService.Application/Features/Contract");
+        var files = Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories).ToList();
+        Assert.NotEmpty(files);
+        var hits = files.SelectMany(file => File.ReadAllLines(file)
+                .Select((line, i) => (file, line, i))
+                .Where(x => x.line.Contains("\"USD\"", StringComparison.Ordinal) || x.line.Contains("\"WF-\"", StringComparison.Ordinal)))
+            .Select(x => $"{Path.GetFileName(x.file)}:{x.i + 1}: {x.line.Trim()}")
+            .ToList();
+        Assert.True(hits.Count == 0, string.Join(Environment.NewLine, hits));
+    }
+
+    // ── D-02 / J-4: a contract links only an Awarded RFx whose award went to its supplier ──────────────────
+
+    [Fact]
+    public async Task Dl6_create_with_an_rfx_awarded_to_the_supplier_is_201_and_without_rfx_too()
+    {
+        var f = NewFixture();
+        await SeedSupplier(f);
+        await SeedRfx(f);
+
+        Assert.Equal(Rfx1, (await f.Create().Handle(NewCreate(rfxId: Rfx1), default)).Data!.RfxId);
+        Assert.Equal(201, (await f.Create().Handle(NewCreate(rfxId: null), default)).StatusCode);
+    }
+
+    [Theory]
+    [InlineData(RfxStatus.Draft, Sup1)]
+    [InlineData(RfxStatus.Published, Sup1)]
+    [InlineData(RfxStatus.Evaluating, Sup1)]
+    [InlineData(RfxStatus.Cancelled, Sup1)]
+    [InlineData(RfxStatus.Closed, Sup1)]          // J-4: closed after the award, even to the same supplier
+    [InlineData(RfxStatus.Awarded, "SUP-OTHER")]  // awarded to another supplier
+    public async Task Dl6_create_with_an_rfx_not_awarded_to_the_supplier_is_422_and_writes_nothing(RfxStatus status, string awardedTo)
+    {
+        var f = NewFixture();
+        await SeedSupplier(f);
+        await SeedRfx(f, status, awardedTo);
+
+        AssertRefused(await f.Create().Handle(NewCreate(rfxId: Rfx1), default), 422, "CONTRACT_RFX_NOT_AWARDED_TO_SUPPLIER");
+        Assert.Empty(f.ContractStore);
+    }
+
+    [Theory]
+    [InlineData(RfxStatus.Published, Sup1)]
+    [InlineData(RfxStatus.Awarded, "SUP-OTHER")]
+    public async Task Dl6_update_with_an_rfx_not_awarded_to_the_contracts_supplier_is_422_and_changes_nothing(RfxStatus status, string awardedTo)
+    {
+        var f = NewFixture();
+        var draft = await SeedContract(f, ContractStatus.Draft);
+        await SeedRfx(f, status, awardedTo);
+
+        AssertRefused(await f.Update().Handle(NewUpdate(draft.ContractId, rfxId: Rfx1), default), 422, "CONTRACT_RFX_NOT_AWARDED_TO_SUPPLIER");
+        var stored = f.ContractStore.Single();
+        Assert.Equal(((string?)null, 0), (stored.RfxId, stored.Version));
+
+        await SeedRfx(f, rfxId: "RFX-OK");
+        Assert.Equal("RFX-OK", (await f.Update().Handle(NewUpdate(draft.ContractId, rfxId: "RFX-OK"), default)).Data!.RfxId);
+    }
+
+    [Fact]
+    public async Task Dl6_rfx_rule_order_unknown_rfx_404_supplier_first_then_rfx_rule_then_clause()
+    {
+        var f = NewFixture();
+        await SeedRfx(f, RfxStatus.Published);
+
+        // unknown supplier + un-awarded RFx → the supplier's 404
+        AssertRefused(await f.Create().Handle(NewCreate(rfxId: Rfx1), default), 404, "UNKNOWN_REFERENCE");
+
+        // not-transactable supplier + un-awarded RFx → the supplier rule (MOD-0140 DL-6) first
+        await f.Suppliers.CreateAsync(new SupplierEntity { SupplierId = Sup1, Status = SupplierStatus.Blocked }, default);
+        AssertRefused(await f.Create().Handle(NewCreate(rfxId: Rfx1), default), 422, "SUPPLIER_NOT_TRANSACTABLE");
+        f.SupplierStore.Single().Status = SupplierStatus.Active;
+
+        // unknown RFx → 404, not the new 422
+        AssertRefused(await f.Create().Handle(NewCreate(rfxId: "RFX-NONE"), default), 404, "UNKNOWN_REFERENCE");
+
+        // un-awarded RFx + unknown clause → the RFx rule before the clause's VALIDATION_FAILED
+        var withBadClause = NewCreate(rfxId: Rfx1, clauses: [new ClauseRefInput("CL-NONE", null, null)]);
+        AssertRefused(await f.Create().Handle(withBadClause, default), 422, "CONTRACT_RFX_NOT_AWARDED_TO_SUPPLIER");
+
+        // update: Active contract + un-awarded RFx → 409 first
+        var active = await SeedContract(f, ContractStatus.Active);
+        AssertRefused(await f.Update().Handle(NewUpdate(active.ContractId, rfxId: Rfx1), default), 409, "INVALID_STATE");
         Assert.Single(f.ContractStore);
     }
 }

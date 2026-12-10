@@ -15,7 +15,7 @@ namespace Diten.Web.Tests.Lists;
 /// closed local port). UAS-001: without read, the denied card and nothing of the page; with read, the surfaces, and the
 /// action buttons only for the permissions held. The workspace hands the page only a scope the adapter would accept.
 /// </summary>
-public sealed class SandopPlansPageRenderTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class SandopPlansPageRenderTests : IClassFixture<SandopPlansPageRenderTests.RenderHost>
 {
     // Test-only signing material for a token this test makes and this test's web host checks; not a credential.
     private const string SigningKey = "sandop-render-test-signing-key-0123456789abcdef";
@@ -26,9 +26,9 @@ public sealed class SandopPlansPageRenderTests : IClassFixture<WebApplicationFac
     private const string PlanId = "44444444-4444-4444-8444-444444444444";
     private const string LegalEntity = "22222222-2222-4222-8222-222222222222";
 
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly RenderHost _host;
 
-    public SandopPlansPageRenderTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public SandopPlansPageRenderTests(RenderHost host) => _host = host;
 
     [Theory]
     [InlineData("/SupplyChain/SandopPlans")]
@@ -121,17 +121,7 @@ public sealed class SandopPlansPageRenderTests : IClassFixture<WebApplicationFac
 
     private async Task<(HttpStatusCode Status, string Html)> GetPageAsync(string path, params string[] permissions)
     {
-        using var client = _factory
-            .WithWebHostBuilder(builder =>
-            {
-                builder.UseEnvironment("Development");
-                builder.UseSetting("JwtSettings:Secret", SigningKey);
-                builder.UseSetting("JwtSettings:Issuer", Issuer);
-                builder.UseSetting("JwtSettings:Audience", Audience);
-                builder.UseSetting("GatewayUrl", ClosedPort);
-                builder.UseSetting("PlatformServiceUrl", ClosedPort);
-            })
-            .CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        using var client = _host.Factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
 
         var claims = new List<Claim>
         {
@@ -154,5 +144,34 @@ public sealed class SandopPlansPageRenderTests : IClassFixture<WebApplicationFac
         request.Headers.Add("Accept", "text/html");
         using var response = await client.SendAsync(request);
         return (response.StatusCode, await response.Content.ReadAsStringAsync());
+    }
+
+    /// <summary>
+    /// One Development host for every case of the class, disposed by xUnit when the class ends. Deriving a new host
+    /// per request (<c>WithWebHostBuilder</c> on every call) kept each host and its <c>reloadOnChange</c> file watchers
+    /// alive until the class ended; on Linux CI that exhausted the inotify instance limit (128) and failed unrelated
+    /// Web tests.
+    /// </summary>
+    public sealed class RenderHost : IDisposable
+    {
+        private readonly WebApplicationFactory<Program> _base = new();
+
+        public RenderHost() => Factory = _base.WithWebHostBuilder(builder =>
+        {
+            builder.UseEnvironment("Development");
+            builder.UseSetting("JwtSettings:Secret", SigningKey);
+            builder.UseSetting("JwtSettings:Issuer", Issuer);
+            builder.UseSetting("JwtSettings:Audience", Audience);
+            builder.UseSetting("GatewayUrl", ClosedPort);
+            builder.UseSetting("PlatformServiceUrl", ClosedPort);
+        });
+
+        public WebApplicationFactory<Program> Factory { get; }
+
+        public void Dispose()
+        {
+            Factory.Dispose();
+            _base.Dispose();
+        }
     }
 }

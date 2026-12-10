@@ -7,7 +7,7 @@ info:
     Sözleşme + clause library + clause deviation + approval. Award (MOD-0145) veya
     supplier (MOD-0140) bağlanabilir; evidence/retention MOD-0029/0031 üzerinden (binary burada tutulmaz).
     Tenant + Legal-Entity scoped; server-resolved. Parasal alanlar Decimal (string); float YASAK.
-  version: 1.2.0                    # 1.1.0 → 1.2.0 (WP-PROC-COMMON-01 DL-4 = MOD-0144 DL-5): listContracts server mode + statuses, exportContracts (additive; existing ops unchanged)
+  version: 1.3.0                    # 1.2.0 → 1.3.0 (MOD-0144 DL-6): submitContract, withdrawContract, activateContract 422, derived Expired / currency / RFx-award notes (additive; existing ops unchanged). 1.1.0 → 1.2.0 was WP-PROC-COMMON-01 DL-4 = MOD-0144 DL-5
   x-status: FROZEN                  # frozen 2026-09-23 (CT A2); implementation-accurate, additive-only sonrası genişletilir
   x-owner: MOD-0144
   x-authored-by: control-tower
@@ -37,7 +37,7 @@ paths:
       responses:
         '201': { description: Sözleşme oluşturuldu, content: { application/json: { schema: { $ref: '#/components/schemas/Contract' } } } }
         '404': { $ref: '#/components/responses/UnknownReference' }
-        '422': { $ref: '#/components/responses/Unprocessable' }
+        '422': { $ref: '#/components/responses/Unprocessable', description: "(1.3.0, MOD-0144 DL-6) VALIDATION_FAILED — currency boş (yok, boş ya da yalnız boşluk; sunucu varsayılanı yok, M-4) ya da başka iş kuralı | SUPPLIER_NOT_TRANSACTABLE — tedarikçi işlem yapılabilir durumda değil (MOD-0140 DL-6) | CONTRACT_RFX_NOT_AWARDED_TO_SUPPLIER — rfxId verildi ama RFx Awarded değil ya da ödülü bu tedarikçiye gitmedi (D-02, J-4). Sıra: 404 UNKNOWN_REFERENCE (tedarikçi, sonra RFx) → 422." }
     get:
       operationId: listContracts
       parameters:
@@ -102,7 +102,7 @@ paths:
         '200': { description: Güncellendi, content: { application/json: { schema: { $ref: '#/components/schemas/Contract' } } } }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/StateConflict' }
-        '422': { $ref: '#/components/responses/Unprocessable' }
+        '422': { $ref: '#/components/responses/Unprocessable', description: "(1.3.0, MOD-0144 DL-6) VALIDATION_FAILED — currency boş (yok, boş ya da yalnız boşluk; M-4) ya da başka iş kuralı | CONTRACT_RFX_NOT_AWARDED_TO_SUPPLIER — rfxId'nin RFx'i Awarded değil ya da ödülü sözleşmenin tedarikçisine gitmedi (D-02, J-4). Sıra: 404 → 409 INVALID_STATE → 422; redde kayıt değişmez." }
     delete:
       operationId: deleteContract
       summary: "Soft delete (pack §14 procurement.contracts.delete; yalnız Draft — aktive edilmiş → 409). Hard delete YOK."
@@ -122,10 +122,38 @@ paths:
         '200': { description: Aktif, content: { application/json: { schema: { $ref: '#/components/schemas/Contract' } } } }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/StateConflict' }
+        '422': { description: "(1.3.0, MOD-0144 DL-6, X-2) CONTRACT_EFFECTIVE_TO_PAST — effectiveTo dolu ve UTC bugün effectiveTo'dan sonra (effectiveTo günü geçerlidir); durum değişmez. Sıra: 404 → aynı Idempotency-Key ile tekrar → 409 INVALID_STATE → 422. Etkinleştirme workflowInstanceId yazmaz (V-8).", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /{contractId}/submit:
+    post:
+      operationId: submitContract
+      summary: "(1.3.0, MOD-0144 DL-6) İncelemeye gönder: Draft → InReview (pack §14 procurement.contracts.update). Gövde yok."
+      parameters:
+        - { name: contractId, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: "InReview. Aynı Idempotency-Key ile tekrar mevcut kaydı döner (ikinci geçiş yok); sözleşme artık InReview değilse aynı anahtar 409.", content: { application/json: { schema: { $ref: '#/components/schemas/Contract' } } } }
+        '403': { description: 'procurement.contracts.update izni yok' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/StateConflict' }
+        '422': { description: "VALIDATION_FAILED — Idempotency-Key yok ya da boş. Sıra: 403 → 404 → 409 → 422.", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /{contractId}/withdraw:
+    post:
+      operationId: withdrawContract
+      summary: "(1.3.0, MOD-0144 DL-6, W-5) Taslağa geri çek: InReview → Draft (pack §14 procurement.contracts.update). Gövde yok; geri çekilen sözleşme yeniden düzenlenir ve yeni anahtarla yeniden gönderilir."
+      parameters:
+        - { name: contractId, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: "Draft. Aynı Idempotency-Key ile tekrar mevcut kaydı döner (ikinci geçiş yok); sözleşme artık Draft değilse aynı anahtar 409.", content: { application/json: { schema: { $ref: '#/components/schemas/Contract' } } } }
+        '403': { description: 'procurement.contracts.update izni yok' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/StateConflict' }
+        '422': { description: "VALIDATION_FAILED — Idempotency-Key yok ya da boş. Sıra: 403 → 404 → 409 → 422.", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /{contractId}/terminate:
     post:
       operationId: terminateContract
       summary: "Sözleşmeyi sonlandır (pack §14 procurement.contracts.update; ASSUMPTION-0144-02 additive; Active→Terminated — aksi 409)."
+      description: "(1.3.0, MOD-0144 DL-6, W-5) Kapı saklanan Active durumuna bakar: görünen durumu Expired olan sözleşme de sonlandırılır."
       parameters:
         - { name: contractId, in: path, required: true, schema: { type: string } }
         - { $ref: '#/components/parameters/IdempotencyKey' }
@@ -209,7 +237,7 @@ components:
         supplierId: { type: string }
         rfxId: { type: string, nullable: true }
         title: { type: string }
-        status: { $ref: '#/components/schemas/ContractStatus' }
+        status: { $ref: '#/components/schemas/ContractStatus', description: "(1.3.0, MOD-0144 DL-6, W-4) Görünen durum: saklanan Active ve UTC bugün > effectiveTo → Expired (okuma anında türetilir, yazılmaz; effectiveTo günü geçerlidir). Liste status / statuses süzgeci ve dışa aktarma aynı türetmeyi kullanır." }
         effectiveFrom: { type: string, format: date }
         effectiveTo: { type: string, format: date, nullable: true }
         currency: { type: string, nullable: true }

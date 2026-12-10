@@ -73,4 +73,14 @@
   <data name="RecordNotFoundMessage" xml:space="preserve"><value>ربما تم حذف السجل أو أنه يتبع شركة أخرى. ارجع إلى القائمة وافتح السجل منها.</value></data>
   <data name="RecordLoadFailedTitle" xml:space="preserve"><value>تعذّر تحميل السجل</value></data>
   <data name="RecordLoadFailedMessage" xml:space="preserve"><value>لم تستجب الخدمة كما هو متوقع. حدّث الصفحة بعد قليل؛ وإذا استمرت المشكلة فتواصل مع المسؤول.</value></data>
+  <data name="ErrorPoNotReceivable" xml:space="preserve"><value>أمر الشراء غير مفتوح لاستلام البضائع. لا يمكن الاستلام إلا لأمر معتمد أو مستلم جزئيًا؛ تحقق من رمز الأمر.</value></data>
+  <data name="ErrorPoLineMismatch" xml:space="preserve"><value>أحد البنود لا يطابق بندًا في أمر الشراء. اختر بند الأمر في كل صف؛ يجب أن يكون الصنف وSKU ووحدة القياس هي نفسها في بند الأمر.</value></data>
+  <data name="ErrorPoQuantityExceeded" xml:space="preserve"><value>الكمية تتجاوز المتبقي للاستلام في بند الأمر. خفّض الكمية إلى المتبقي؛ يُصحَّح الاستلام الخاطئ بقيد عكسي.</value></data>
+  <data name="PoLinePickerPlaceholder" xml:space="preserve"><value>اختر بند الأمر</value></data>
+  <data name="PoLinePickerOrdered" xml:space="preserve"><value>المطلوب</value></data>
+  <data name="PoLinePickerRemaining" xml:space="preserve"><value>المتبقي</value></data>
+  <data name="PoLinePickerCompleted" xml:space="preserve"><value>مكتمل</value></data>
+  <data name="PoLinePickerNotFound" xml:space="preserve"><value>لم يُعثر على أمر شراء بهذا الرمز في هذه الشركة. تحقق من رمز الأمر.</value></data>
+  <data name="PoLinePickerNotReceivable" xml:space="preserve"><value>أمر الشراء هذا غير مفتوح لاستلام البضائع (المفتوح فقط الأوامر المعتمدة أو المستلمة جزئيًا). تحقق من رمز الأمر أو حالته.</value></data>
+  <data name="PoLinePickerLoadFailed" xml:space="preserve"><value>تعذّر تحميل بنود الأمر. حاول مرة أخرى بعد قليل؛ إذا استمرت المشكلة فاتصل بالمسؤول.</value></data>
 </root>

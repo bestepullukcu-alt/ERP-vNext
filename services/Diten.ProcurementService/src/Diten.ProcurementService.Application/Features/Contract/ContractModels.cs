@@ -7,13 +7,14 @@ public static class ContractingContract
 {
     public const string Version = "v1";
 
-    /// <summary>
-    /// ASSUMPTION-0144-04: currency boş bırakılırsa server LE base currency ile doldurulur. LE-base-currency seam
-    /// (DEC-INV-18) bu dilimde bağlı değil; permissive-seam deseniyle (bkz. IProductReferenceValidator) server default
-    /// kullanılır. Gerçek LE base currency servisi bağlanınca yalnız bu doldurma noktası değişir; kullanıcı uydurması
-    /// DEĞİL — boş currency için deterministik sunucu varsayılanı.
-    /// </summary>
-    public const string DefaultCurrency = "USD";
+    // MOD-0144 DL-6 (sahip kararı M-4): sunucu tarafı para birimi varsayılanı KALKTI — boş para birimi oluşturma ve
+    // güncellemede 422 VALIDATION_FAILED alır (handler'da). Şirketin taban para biriminin MDM'den okunması ayrı revizyondur.
+
+    /// <summary>MOD-0144 DL-6 (sahip kararı X-2 / Q-5; ad CT önerisi): süresi geçmiş <c>EffectiveTo</c> ile etkinleştirme.</summary>
+    public const string EffectiveToPast = "CONTRACT_EFFECTIVE_TO_PAST";
+
+    /// <summary>MOD-0144 DL-6 (düzeltme planı D-02, sahip kararı J-4; ad CT önerisi): RFx Awarded değil ya da ödülü başka tedarikçiye.</summary>
+    public const string RfxNotAwardedToSupplier = "CONTRACT_RFX_NOT_AWARDED_TO_SUPPLIER";
 }
 
 // ══ READ DTOs (contracting.openapi.yaml şekilleriyle uyumlu) ═══════════════════════

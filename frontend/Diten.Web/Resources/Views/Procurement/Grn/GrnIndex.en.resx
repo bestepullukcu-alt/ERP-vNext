@@ -73,4 +73,14 @@
   <data name="RecordNotFoundMessage" xml:space="preserve"><value>It may have been deleted, or it belongs to another company. Go back to the list and open the record from there.</value></data>
   <data name="RecordLoadFailedTitle" xml:space="preserve"><value>The record could not be loaded</value></data>
   <data name="RecordLoadFailedMessage" xml:space="preserve"><value>The service did not respond as expected. Refresh the page in a moment; if the problem continues, contact your administrator.</value></data>
+  <data name="ErrorPoNotReceivable" xml:space="preserve"><value>The purchase order is not open for goods receipt. Only an approved or partially received order can be received; check the order code.</value></data>
+  <data name="ErrorPoLineMismatch" xml:space="preserve"><value>A line does not match a line of the purchase order. Choose the order line in each row; the item, SKU and unit must be the order line's.</value></data>
+  <data name="ErrorPoQuantityExceeded" xml:space="preserve"><value>The quantity exceeds what remains to be received on the order line. Reduce the quantity to the remaining amount; a wrong receipt is corrected with a reversal.</value></data>
+  <data name="PoLinePickerPlaceholder" xml:space="preserve"><value>Choose an order line</value></data>
+  <data name="PoLinePickerOrdered" xml:space="preserve"><value>Ordered</value></data>
+  <data name="PoLinePickerRemaining" xml:space="preserve"><value>Remaining</value></data>
+  <data name="PoLinePickerCompleted" xml:space="preserve"><value>Completed</value></data>
+  <data name="PoLinePickerNotFound" xml:space="preserve"><value>No purchase order with this code was found in this company. Check the order code.</value></data>
+  <data name="PoLinePickerNotReceivable" xml:space="preserve"><value>This purchase order is not open for goods receipt (only approved or partially received orders are). Check the order code or the order's status.</value></data>
+  <data name="PoLinePickerLoadFailed" xml:space="preserve"><value>The order lines could not be loaded. Try again in a moment; if the problem continues, contact your administrator.</value></data>
 </root>
