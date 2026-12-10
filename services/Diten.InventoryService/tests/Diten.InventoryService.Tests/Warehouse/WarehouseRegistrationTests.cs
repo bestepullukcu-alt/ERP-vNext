@@ -96,8 +96,9 @@ public sealed class WarehouseRegistrationTests
             ["LOCATION_ROLE_BULK_DELETE"] = (WarehousePermissions.LocationRolesManage, true)
         }, actions);
 
-        // DL-6: the S2 keys that DL-4 / DL-5 declared as API permissions moved onto the S2 pages (AC34_… below); none is API-only any more
-        Assert.Empty(manifest.ApiPermissions ?? []);
+        // DL-6: the S2 keys that DL-4 / DL-5 declared as API permissions moved onto the S2 pages (AC34_… below). MOD-0178-FU02 DL-1: the layout
+        // view key is the only API-only key until its DL-2 page exists (FU02 pack §14); DL-2 moves it onto WAREHOUSEVIEW and this is empty again
+        Assert.Equal([WarehousePermissions.LayoutViewRead], (manifest.ApiPermissions ?? []).Select(p => p.PermissionKey));
     }
 
     /// <summary>

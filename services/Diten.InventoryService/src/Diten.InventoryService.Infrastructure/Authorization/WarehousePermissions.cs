@@ -61,6 +61,10 @@ public static class WarehousePermissions
     /// <summary>S3 (DL-7) — the integration monitor <c>GET /integration/status</c>.</summary>
     public const string IntegrationMonitorRead = "warehouse.integration-monitor.read";
 
+    /// <summary>MOD-0178-FU02 DL-1 — the layout view <c>GET /layout-view</c> (read-only, Tier 1; FU02 pack §14, O-7). An API permission until
+    /// the DL-2 page exists.</summary>
+    public const string LayoutViewRead = "warehouse.layout-view.read";
+
     /// <summary>Pack §14.2 — the S1 keys of the namespace.</summary>
     public static readonly IReadOnlyList<string> S1 =
     [
@@ -84,9 +88,12 @@ public static class WarehousePermissions
     /// <summary>DL-7 — the three S3 monitoring read keys (pack §14.2; Tier 1, no action keys — S3 has no button).</summary>
     public static readonly IReadOnlyList<string> Dl7 = [ExceptionsRead, ActivityRead, IntegrationMonitorRead];
 
+    /// <summary>MOD-0178-FU02 DL-1 — the layout view read key (FU02 pack §5, §14).</summary>
+    public static readonly IReadOnlyList<string> Fu02Dl1 = [LayoutViewRead];
+
     /// <summary>
     /// The keys the controllers enforce so far — exactly what the manifest declares (DL-1 location roles; DL-2 putaway tasks + the frozen outbound
-    /// GETs; DL-4 the outbound create / update keys; DL-5 the S2 keys; DL-7 the three S3 read keys).
+    /// GETs; DL-4 the outbound create / update keys; DL-5 the S2 keys; DL-7 the three S3 read keys; MOD-0178-FU02 DL-1 the layout view key).
     /// </summary>
-    public static readonly IReadOnlyList<string> Implemented = [.. S1, .. Dl4, .. Dl5, .. Dl7];
+    public static readonly IReadOnlyList<string> Implemented = [.. S1, .. Dl4, .. Dl5, .. Dl7, .. Fu02Dl1];
 }

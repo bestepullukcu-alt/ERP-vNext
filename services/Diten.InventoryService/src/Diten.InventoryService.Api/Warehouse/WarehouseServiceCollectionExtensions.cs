@@ -96,6 +96,11 @@ public static class WarehouseServiceCollectionExtensions
         // DL-7 — the S3 monitoring reads (pack §8.23): read-only, company-scoped; the exceptions are derived at read time (nothing stored).
         services.AddScoped<IWarehouseMonitoringReads, WarehouseMonitoringReads>();
 
+        // MOD-0178-FU02 DL-1 — the layout view (FU02 pack §8.2): MOD-0178's own Find / Aggregate / CountDocuments-only reader of LOCATION and
+        // of the balance projection (nothing written), and the bin threshold above which a zone must be chosen (K-4, temporary 5 000).
+        services.AddOptions<WarehouseLayoutViewOptions>().BindConfiguration(WarehouseLayoutViewOptions.SectionName);
+        services.AddScoped<IWarehouseLayoutReader, WarehouseLayoutReads>();
+
         // Index gate (fail-closed): the unique indexes carry "one record per node", the request keys, the counter, the task number and the
         // serial slot.
         services.AddHostedService<WarehouseIndexInitializerHostedService>();

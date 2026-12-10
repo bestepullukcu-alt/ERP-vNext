@@ -65,6 +65,15 @@ public sealed class WmsBundleContractTests
     private static readonly string[] BarcodeDl3Pending = ["BARCODE_SESSION_REQUIRED", "BARCODE_SESSION_CONSUMED"];
     private static readonly string[] GatedConfirmations = ["confirmPutawayTask", "confirmPickTask"];
 
+    /// <summary>
+    /// Served routes the CT single-writer step has not frozen yet (route → key): MOD-0178-FU02 DL-1's layout view (FU02 pack §15, K-2 / Y-2).
+    /// <see cref="Every_served_warehouse_route_is_an_operation_with_its_permission_key"/> turns red when the contract gains one of them.
+    /// </summary>
+    private static readonly IReadOnlyDictionary<string, string> ContractStepPending = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["GET /api/warehouse/layout-view"] = WarehousePermissions.LayoutViewRead
+    };
+
     private static string OutboundFixtureV10Path
         => Path.Combine(RepoPaths.ServiceRoot, "tests", "Diten.InventoryService.Tests", "Contract", "Fixtures", "warehouse-outbound-v1.0.0.openapi.yaml");
 
@@ -552,9 +561,18 @@ public sealed class WmsBundleContractTests
             }
         }
 
-        Assert.Equal(served.Keys.Order(StringComparer.Ordinal), contract.Keys.Order(StringComparer.Ordinal));
-        Assert.Equal(20 + 2 + 26, served.Count); // S1 20 (§4) + the frozen 2 + §11's 26 (S2 23 + S3 3)
-        foreach (var (route, permission) in served)
+        // MOD-0178-FU02 DL-1: the layout view is served before the CT single-writer step freezes it into the next additive WMS-BUNDLE version
+        // (FU02 pack §15, K-2 / Y-2 — the developer never writes the contract). It is named here, served with its key and ABSENT from the
+        // contract; the day the CT step adds it this assertion turns red and the entry is removed (the BarcodeDl3Pending pattern).
+        foreach (var (route, key) in ContractStepPending)
+        {
+            Assert.Equal(key, served[route]);
+            Assert.False(contract.ContainsKey(route), $"{route} is in the contract now — remove it from ContractStepPending");
+        }
+
+        Assert.Equal(served.Keys.Except(ContractStepPending.Keys).Order(StringComparer.Ordinal), contract.Keys.Order(StringComparer.Ordinal));
+        Assert.Equal(20 + 2 + 26 + 1, served.Count); // S1 20 (§4) + the frozen 2 + §11's 26 (S2 23 + S3 3) + MOD-0178-FU02 DL-1's 1
+        foreach (var (route, permission) in served.Where(r => !ContractStepPending.ContainsKey(r.Key)))
         {
             if (contract[route] is null) Assert.Equal(WarehousePermissions.OutboundShipmentsRead, permission); // the two frozen GETs
             else Assert.Equal(permission, contract[route]);

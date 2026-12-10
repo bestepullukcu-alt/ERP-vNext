@@ -164,6 +164,10 @@ public sealed class PutawayPickingPackingManifestProvider : IModuleManifestProvi
                     Actions: [])
             ],
             Icon: "bx-package",
-            // DL-6: every key is a page or an action key now (the frozen outbound read is the OUTBOUNDSHIPMENTS page key) — none is API-only
-            ApiPermissions: []);
+            // DL-6: every key is a page or an action key now (the frozen outbound read is the OUTBOUNDSHIPMENTS page key). MOD-0178-FU02 DL-1: the
+            // layout view key is API-only until its DL-2 page (WAREHOUSEVIEW) exists — the "sayfasız ilk dilim" pattern above (FU02 pack §14)
+            ApiPermissions:
+            [
+                new ModuleManifestPermission(WarehousePermissions.LayoutViewRead, "Warehouse layout view (read)", "Tenant")
+            ]);
 }
