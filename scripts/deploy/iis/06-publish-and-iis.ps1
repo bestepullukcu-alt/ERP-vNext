@@ -104,6 +104,25 @@ if (-not $CorrelationSigningKey -and -not $Rehearsal) {
 }
 if ($CorrelationSigningKey) { Ok ("Correlation signing key yuklu (uzunluk " + $CorrelationSigningKey.Length + ")") }
 elseif (-not $Rehearsal) { Warn "Correlation signing key YOK - gateway acilista reddedecek!" }
+
+# PlatformRegistration: modul self-registration ve merkezi audit icin servisler Platform'a S2S cagirir
+# ({BaseUrl}/api/internal/module-catalog/register-manifest, X-Internal-Api-Key). Platform gelen anahtari kendi
+# AuthService:InternalApiKey degeriyle dogrular; onu platform config'inden okuyup platform disindaki servislere yazariz.
+# Bu olmadan modul katalogu bos kalir ve audit "NOT DELIVERING" verir.
+$platformInternalApiKey = ""
+$platformWc = Join-Path (Join-Path $ConfigDir "platform") "web.config"
+if (Test-Path $platformWc) {
+    try {
+        [xml]$pwx = Get-Content $platformWc -Raw
+        $kn = $pwx.SelectNodes("//environmentVariable") | Where-Object { $_.name -eq "AuthService__InternalApiKey" } | Select-Object -First 1
+        if ($kn) { $platformInternalApiKey = [string]$kn.value }
+    } catch { Warn ("platform web.config okunamadi: " + $_.Exception.Message) }
+}
+$platformSvc = $services | Where-Object { $_.Key -eq "platform" } | Select-Object -First 1
+$platformLocalPort = if ($platformSvc) { $platformSvc.Port } else { 5057 }
+if ($platformInternalApiKey) { Ok ("PlatformRegistration internal key bulundu (uzunluk " + $platformInternalApiKey.Length + ")") }
+else { Warn "platform AuthService:InternalApiKey bulunamadi - modul self-registration ayarlanamayacak (katalog bos kalabilir)" }
+
 $dotnet = Join-Path $env:ProgramFiles "dotnet\dotnet.exe"
 $runtimes = & $dotnet --list-runtimes | Where-Object { $_ -match '^Microsoft\.AspNetCore\.App 8\.0\.(\d+)' } | ForEach-Object { [int]([regex]::Match($_, '8\.0\.(\d+)').Groups[1].Value) }
 $maxPatch = ($runtimes | Measure-Object -Maximum).Maximum
@@ -191,6 +210,11 @@ function Write-SiteConfig($s, [string]$dir) {
     $vars["ASPNETCORE_ENVIRONMENT"] = "Production"
     # Paylasimli korelasyon imza anahtari (gateway + tum servisler ayni deger)
     if ($CorrelationSigningKey) { $vars["Observability__Correlation__SigningKey"] = $CorrelationSigningKey }
+    # Modul self-registration + merkezi audit: platform disindaki servisler Platform'a S2S cagirir
+    if ($platformInternalApiKey -and $s.Key -notin @("platform", "gateway", "web")) {
+        $vars["PlatformRegistration__BaseUrl"] = "http://127.0.0.1:" + $platformLocalPort
+        $vars["PlatformRegistration__InternalApiKey"] = $platformInternalApiKey
+    }
     if ($Rehearsal -and $s.Key -eq "platform") {
         # Enabled=false tek basina Platform'u acilista dusurur: EmailDispatchSweepJob her zaman kayitli ama
         # IBackgroundJobScheduler yalnizca Hangfire yapilandirilinca kaydediliyor (ValidateOnBuild=true).
