@@ -32,10 +32,16 @@ public sealed class Bid : EntityBase
 
     public List<BidLine> Lines { get; set; } = new();
 
-    /// <summary>Değerlendirme skoru — Decimal string; Evaluating aşamasında set edilir (okuma-yalnız yüzey). Nullable.</summary>
+    /// <summary>Değerlendirme skoru — Decimal string (≥ 0); MOD-0145 DL-6: RecordBidEvaluation yazar (Published / Evaluating RFx, kapanış sonrası ya da kapanışsız). Nullable.</summary>
     public string? EvaluationScore { get; set; }
 
     // ── Idempotency (MOD-0145 §8 idempotent bid) — internal, DTO'da yok ──
     /// <summary>Submit-bid idempotency anahtarı. Aynı key ile replay → yeni bid yaratmaz, mevcut döner.</summary>
     public string? IdempotencyKey { get; set; }
+
+    /// <summary>
+    /// MOD-0145 DL-6 (pack §4, Revizyon 3 F-3): the <c>Idempotency-Key</c> of the last successful score write — internal, not
+    /// in the DTO or the contract. A request carrying this key is a replay (the bid is returned, nothing is written).
+    /// </summary>
+    public string? EvaluationIdempotencyKey { get; set; }
 }
