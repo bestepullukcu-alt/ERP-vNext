@@ -501,6 +501,14 @@ Dilime göre gruplu; her madde bir yol grubu (ayrıntı §3, §11, §17, §21). 
   sonuç "erişilemedi" (504 `RemoteUnavailable`) olurdu — iki durumda da CRM kararı değildir ve CRM tarafı bunu değiştirmez.
   Bu retler CRM testinde durum kodu + `ProblemDetails` biçimiyle sabitlenir (S-49); Platform sonucu CRM kabul ölçütü
   değildir (Platform kodu korunan yol).
+  **`[HasPermission]` 403'ünün gövdesi bu paketin değildir (K-FC-15; MOD-0149-FU01 inceleme 2026-12-10 F-1).** MOD-0149-FU01
+  CRM'in `[HasPermission]` reddini CRM zarfına çevirir: `{ data: null, errors: ["This needs <izin>.", "permission_denied"],
+  statusCode: 403, isSuccessful: false }`, `reason_code` yok. K-FC-16 sırasıyla FU08 önce birleşir; bu yüzden FU08 testleri 403'ü
+  **yalnız durum koduyla** okur (403, `reason_code` yok, eylem çalışmadı) ve gövde biçimini sabitlemez — FU01 öncesi
+  `ProblemDetails`, sonrası CRM zarfı; iki durumda da yeşil. Platform'da FU01 sonrası zarf `RemoteEnvelope`'a çözülür ve
+  yazma yolunda `errors[]` olduğu gibi iletilir (`HttpWorkItemActionDispatcher.cs:145-154`); Work Center 403'e yine
+  `errorNoAccess` gösterir (`Tasks/api.js:448`). Okuma yolunda `crm-visits` satırındaki `RequiredPermission` (AC-35) izinsiz
+  okuyucuda sağlayıcıyı çağırmaz. Kiracı 400'leri ve 401 bu değişiklikten etkilenmez.
 - **Boş değil, eksik.** İsteğe bağlı alan gönderilmez (null gönderilen kalem tarayıcıda bütünüyle düşer,
   `ReferenceWorkItemProviderController.cs:164-171`).
 - **Soft delete.** Yeni kayıtlar `IsDeleted` / `DeletedAt`; fiziksel silme yok.
@@ -601,7 +609,7 @@ T8-5: CRM kendi anahtarlarını ekler; 7 dil en, tr, fr, es, zh, ar, ru.
 | CRM okuma izni (`crm.planned-visit.read`) olmayan Work Center kullanıcısı | K-FU08-12 (a): satırın `RequiredPermission`'ı `crm.planned-visit.read` olduğunda Platform bu kullanıcı için `crm-visits`'i çağırmaz, şerit yok (PR #518 main'de; AC-35). CRM tarafı: uç doğrudan çağrılırsa 403 (`[HasPermission]` kalır; AC-34, S-53). Satırda alan boş bırakılırsa bu kullanıcıda "crm-visits erişilemiyor" şeridi çıkar (F-16; AC-35 / S-54 bunu yakalar) |
 | Başka kiracının ziyareti | 404 `CRM_VISIT_WI_NOT_FOUND`; aynı kimlik sahibine 200 (farklı-çift test) |
 | Aynı kiracıda başka temsilcinin ziyareti (read-all sahibi dahil) | 404 `CRM_VISIT_WI_NOT_FOUND` (varlık sızmaz; AC-29) |
-| İzinsiz iptal | Platform düğmeyi `PERMISSION_DENIED` ile kapatır; uç doğrudan çağrılırsa CRM 403 `ProblemDetails` (`reason_code` yok; §8, S-49) |
+| İzinsiz iptal | Platform düğmeyi `PERMISSION_DENIED` ile kapatır; uç doğrudan çağrılırsa CRM 403, `reason_code` yok (gövde bugün `ProblemDetails`, MOD-0149-FU01 sonrası CRM zarfı; §8, S-49) |
 | Neden listesi okunamıyor (Reference Data kapalı) | projeksiyonda `cancel` yok (S-26); yarışta komut 503 döner → zarf 503 `CRM_VISIT_WI_REASON_LIST_UNAVAILABLE`, hiçbir şey yazılmaz; 400 `REASON_INVALID` DEĞİL (F-17, S-48) |
 | Eşzamanlılık (koruma sorgusunda ya da komutta `planned_visit_concurrency_conflict`) | 409 `TASK_CONCURRENCY_CONFLICT`, kayıt değişmez; Work Center bunu eşzamanlılık sayar, listeyi yeniler ve `ErrorConcurrencyRefreshed`'ı 7 dilde gösterir (`Tasks/api.js:421-424`, `app.js:8333-8337`, 108e6137e) — K-FU08-9-C |
 | Ziyaret başlamış / raporlanmış / günü geçmiş iken iptal | 409 `CRM_VISIT_WI_NOT_CANCELLABLE` (koruma sorgusu); yarışta mevcut komutun 409'u (`cancel-past-day`, başlamış ziyaret kodu) zarfta yine `CRM_VISIT_WI_NOT_CANCELLABLE`'a çevrilir (Work Center'a yalnız kapalı küme gider, §3.1) |
@@ -618,7 +626,7 @@ T8-5: CRM kendi anahtarlarını ekler; 7 dil en, tr, fr, es, zh, ar, ru.
 | Beklerken temsilci haftayı düzenler / yeniden planlar / yeniden açar | 409 `week_pending_approval` |
 
 Handler'ın döndürdüğü tüm `reason_code`'lar kararlı koddur ve §3.1'deki kapalı kümededir (filtre / ara katman retleri
-kodsuz `ProblemDetails`'tir, §8). Work Center'da cümlesi ret metni köprüsünden 7 dilde
+kodsuzdur: kiracı 400'leri `ProblemDetails`, `[HasPermission]` 403'ü MOD-0149-FU01 sonrası CRM zarfı, §8). Work Center'da cümlesi ret metni köprüsünden 7 dilde
 çözülür (K-FU08-9-C, §11.3; yük halkası K-FU08-11, Ali 2026-12-09); CRM tarafı zarfla kodu taşır (AC-26, AC-33).
 
 ## 14. Authorization Convention
@@ -743,7 +751,7 @@ Her biri için ("for each"): her zorunlu AC'nin en az bir satırı vardır (AC-2
 | S-46 | Sağlayıcı ucunda dili sabit `en` yapmak ya da `Accept-Language`'ı yok saymak | `VisitWorkItemProjectionTests.Reason_labels_follow_accept_language_and_default_to_en` (`tr` başlıklı istek Türkçe etiket + `locale: tr`; başlıksız istek `en`) (AC-32) |
 | S-47 | Sürüm çakışmasında CRM'e özgü bir kod döndürmek ya da komutun `planned_visit_concurrency_conflict`'ini çevirmeden iletmek | `VisitWorkItemEnvelopeTests.Concurrency_is_task_concurrency_conflict_from_guard_and_command` (AC-10) |
 | S-48 | Komutun 503 `reference_data_unavailable`'ını 400 `CRM_VISIT_WI_REASON_INVALID`'e (ya da başka bir koda / 400'e) eşlemek, ya da komut eşlemesinden bir ret dalını düşürmek | `VisitWorkItemEnvelopeTests.Every_command_refusal_maps_into_the_closed_set` — parametreli, `CancelPlannedVisitHandler`'ın her ret dalı (neden yok, uzunluk, 404, arşiv, geçiş, geçmiş gün, başlamış, neden geçersiz, not zorunlu, neden listesi okunamadı — okuyucu yok ve küme okunamadı ayrı vaka, sürüm çakışması) → beklenen durum + kod; neden listesi vakası 503 `CRM_VISIT_WI_REASON_LIST_UNAVAILABLE` ve kayıt değişmedi (AC-26; F-17) |
-| S-49 | Filtre retlerinin biçimini değiştirmek (ör. `[RequireTokenTenant]`'ın 400'ünü 200'e ya da zarfa çevirmek, `UseStatusCodePages` / `AddProblemDetails`'i kaldırmak) ya da AC-26 testini filtre retlerine genişletip kodsuz retleri "geçti" saymak | `VisitWorkItemProviderControllerTests.Filter_rejections_are_problem_details_without_reason_code` — gerçek CRM ana makinesinde: token'da `tenant_id` yok 400, kiracı çelişkisi 400, izinsiz 403; her biri `application/problem+json`, `status` dolu, `reason_code` yok, eylem çalışmadı (AC-4, AC-26) |
+| S-49 | Filtre retlerinin biçimini değiştirmek (ör. `[RequireTokenTenant]`'ın 400'ünü 200'e ya da zarfa çevirmek, `UseStatusCodePages` / `AddProblemDetails`'i kaldırmak) ya da AC-26 testini filtre retlerine genişletip kodsuz retleri "geçti" saymak | `VisitWorkItemProviderControllerTests.Filter_rejections_are_problem_details_without_reason_code` — gerçek CRM ana makinesinde: token'da `tenant_id` yok 400 ve kiracı çelişkisi 400, her biri `application/problem+json`, `status` dolu, `reason_code` yok, eylem çalışmadı; izinsiz 403 **yalnız durum koduyla**: 403, `reason_code` yok, eylem çalışmadı — gövde biçimi sabitlenmez (K-FC-15, MOD-0149-FU01; §8) (AC-4, AC-26) |
 | S-50 | `locale`'i dönen metnin dili yerine istenen dil yapmak (yedek görünen ad `locale: "tr"` / `"de"` ile gider) | `VisitWorkItemProjectionTests.Reason_label_locale_is_the_language_of_the_returned_text` — `tr` + `label_tr` var → `tr`; `tr` + `label_tr` yok → görünen ad, `en`; `de` (etiketsiz dil) → görünen ad, `en`; görünen ad da yok → değer kodu, `und` (AC-32; F-18) |
 | S-51 | Sistem aktörü işaretini `finally` dışında kapatmak, kapatmamak ya da önceki değere döndürmeden sıfırlamak (sabotaj işaretin açıldığı çerçevede uygulanır) | `PlanningWeekApprovalOutcomeAuditTests.System_actor_flag_does_not_leak_to_next_user_command` — aynı async akışta okumada uzlaştırma (iç komut başarılı / 409 / istisna, üç vaka) + ardından kullanıcı komutu: kullanıcı komutunun merkezi kaydı `TenantUser` ve okuyanın `sub`'ı. Sabotajın testi kırdığı CT'nin kendi sabotajıyla kanıtlanır (AsyncLocal'in async dönüşte değeri geri yüklemesi sızıntıyı gizleyebilir; test bunu gizlemeyecek biçimde kurulur) (AC-24; F-20) |
 | S-52 | İki yeni birim-iş yönteminde standalone telafisini kaldırmak (işlem yoksa sıralı yazıp geri almamak) ya da işlem yoksa 500 vermek | `PlanningWeekOutcomeAtomicityTests.Standalone_failure_restores_approval_session_and_visits` + `PlanningWeekSubmitOrderTests.Standalone_failure_restores_session_and_removes_atoms` — standalone test mongod'unda (`DisposableCrmMongod`), yazımın ortasında hata enjekte edilir; tüm belgeler asıllarına döner (AC-28; F-21) |
@@ -841,6 +849,11 @@ Ali ayrıca teyit etti: Work Center `taskType.cancellationOutcomes`'ı `{ code, 
   | K-FU08-11 (Ali) | CRM `_IndexL10n.cshtml`'e yalnız `CrmVisitWi*` yük satırlarını ekler; `CrmVisitWi<Ad>` adı 9-C izninin içinde; PR'da Ali incelemesi | kapalı | AC-33 canlı kabulünün üçüncü halkası | §2, §5, §6, §7, §11.3, §12, AC-33, S-45 |
   | K-FU08-12 (Ali teyidi) | Platform tarafı PR #518 ile main'de: isteğe bağlı `RequiredPermission`, izinsiz okuyucu çağrılmaz ve hata sayılmaz; `crm-visits` satırında zorunlu; CRM `[HasPermission]` kalır; satırı kimin yazacağı Ali'den gelecek | kapalı (satır yazımı dış bağımlılık) | F-16 | §2, §3.1, §7, §13, §14, §18, AC-34, AC-35, S-54 |
   | 9-A durum | `Accept-Language` iletimi aynı PR ile main'de | kapalı | F-1 kuyruğu | §4.1, §7, §11.3, §18, AC-23 |
+
+- **K-FC-15 notu (2026-12-10; MOD-0149-FU01 bağımsız incelemesi F-1, `docs/records/reviews/MOD-0149-FU01/2026-12-10-37124e19.md`):**
+  karar kaydı "FU08 sağlayıcı uçlarının 403'ü durum koduyla okunur, FU08 paketine not düşülür" diyordu; not bu sürümde
+  işlendi. `[HasPermission]` 403'ünün gövdesi MOD-0149-FU01'indir; FU08 testleri (S-49) ve metni (§8, §13) 403'ü yalnız
+  durum kodu, `reason_code` yokluğu ve eylemin çalışmamasıyla okur. Kiracı 400'leri `ProblemDetails` olarak sabit kalır.
 
 - **T8-2'nin uygulanışı (ölçüm, karar değişikliği değil):** T8-2 iptal için "neden kodu + not, `requiresReason`" der.
   Work Center'da eylem düzeyindeki `requiresReason: true` neden kodu seçtirmez, yalnız metin ister ve gövdeye kod koymaz
@@ -945,8 +958,8 @@ ya da özel nitelikli veri değiştirmez; K-AUD-2 emsali `CrmCentralAudit.cs:13-
 
 ## Handoff
 
-- **Sıradaki adım:** CT-APR-02 yeniden inceleme (yazandan ayrı oturum; 7b93bfff bulgularının kapanışı ve beşinci tur
-  ölçülür) → CT-APR-01 onay satırı. Ali'ye soru kalmadı.
+- **Sıradaki adım:** CT-APR-02 yeniden inceleme (yazandan ayrı oturum; 7b93bfff bulgularının kapanışı, beşinci tur ve
+  K-FC-15 notu — §8 403 satırı, S-49 — ölçülür) → CT-APR-01 onay satırı. Ali'ye soru kalmadı.
 - **Ali'den beklenen:** `crm-visits` Platform satırını kimin yazacağı (T8-6). Satır alanları: `ProviderCode crm-visits`,
   `ContractVersion 1.0`, `BaseUrl` CRM 5061 servisler arası, `ProjectionPath api/crm/work-items/projection`,
   `ActionPathTemplate api/crm/work-items/{itemId}/actions/{actionCode}`, `Actions { cancel: crm.planned-visit.manage }`,
