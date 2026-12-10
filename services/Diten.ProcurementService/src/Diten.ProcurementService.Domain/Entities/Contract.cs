@@ -2,7 +2,8 @@ namespace Diten.ProcurementService.Domain.Entities;
 
 /// <summary>
 /// Sözleşme yaşam döngüsü durumu (MOD-0144 §4 / contracting.openapi.yaml ContractStatus). Sunucu-güdümlü:
-/// Draft → (submit/InReview) → (activate) Active → Expired (EffectiveTo geçince) | Terminated (additive terminate).
+/// Draft → (submit) InReview → (activate) Active → Terminated; InReview → (withdraw) Draft (W-5). Expired SAKLANMAZ —
+/// okuma anında türetilir (saklanan Active + UTC bugün &gt; EffectiveTo; W-4 — ContractEffectiveStatus).
 /// Geçiş kuralı state machine ile korunur (geçersiz geçiş → 409 INVALID_STATE); sessiz overwrite YOK.
 /// </summary>
 public enum ContractStatus
@@ -37,9 +38,9 @@ public sealed class ClauseRef
 /// IsDeleted=false ile filtrelenir. Soft-delete zorunlu. Idempotent create/activate (Idempotency-Key) — replay yan
 /// etki üretmez. Supplier (MOD-0140) ve award/rfx (MOD-0145) CONSUME edilir (bilinmeyen → 404 UNKNOWN_REFERENCE,
 /// fail-closed); lokal supplier/rfx kimliği YARATILMAZ. Doküman BINARY saklanmaz — yalnız <see cref="EvidenceRefs"/>
-/// (MOD-0029/0031 Evidence referansları). Para/currency Decimal politikası: currency LE base currency (boşsa server
-/// default; ASSUMPTION-0144-04). Approval MOD-0023 üzerinden; <see cref="WorkflowInstanceId"/> activate'te doldurulur
-/// (ASSUMPTION-0144-05).
+/// (MOD-0029/0031 Evidence referansları). Para/currency Decimal politikası: currency zorunlu (MOD-0144 DL-6, M-4 — boş
+/// para birimi reddedilir). Approval MOD-0023 bağı gelene kadar modül içi tek adımdır; <see cref="WorkflowInstanceId"/>
+/// boş kalır (V-8).
 /// </summary>
 public sealed class Contract : EntityBase
 {
@@ -63,13 +64,15 @@ public sealed class Contract : EntityBase
     /// <summary>ISO date string; nullable; ≥ EffectiveFrom.</summary>
     public string? EffectiveTo { get; set; }
 
-    /// <summary>LE base currency; boşsa server default doldurur (ASSUMPTION-0144-04). float YASAK — currency salt kod.</summary>
+    /// <summary>Para birimi kodu — MOD-0144 DL-6 (M-4): zorunlu; boşsa oluşturma / güncelleme 422 VALIDATION_FAILED (handler),
+    /// sunucu varsayılan YAZMAZ (ASSUMPTION-0144-04 kalktı). DL-6'dan önceki kayıtlar nullable kalır. float YASAK — salt kod.</summary>
     public string? Currency { get; set; }
 
     /// <summary>Embedded clause set (ClauseRef); her clauseId clause library'de var olmalı.</summary>
     public List<ClauseRef> Clauses { get; set; } = new();
 
-    /// <summary>MOD-0023 approval instance (activate'te set edilir; ASSUMPTION-0144-05). nullable.</summary>
+    /// <summary>MOD-0023 approval instance — nullable. MOD-0144 DL-6 (sahip kararı V-8): modül içi etkinleştirme bunu
+    /// YAZMAZ (sahte WF- kimliği yok); MOD-0023 bağlanınca dolar. Eski kayıtlardaki WF-… değerleri taşınmaz.</summary>
     public string? WorkflowInstanceId { get; set; }
 
     /// <summary>MOD-0029/0031 Evidence referansları — BINARY burada değil (yalnız referans). nullable.</summary>
@@ -80,4 +83,12 @@ public sealed class Contract : EntityBase
 
     /// <summary>Activate idempotency anahtarı. Aynı key ile replay → ikinci geçiş YOK, aynı sözleşme döner.</summary>
     public string? ActivateIdempotencyKey { get; set; }
+
+    /// <summary>MOD-0144 DL-6 (§4, ortak F-3; ad CT önerisi): başarılı <c>submit</c>'in Idempotency-Key değeri. İç alan —
+    /// yanıtta ve sözleşmede yok. Aynı anahtar + InReview → tekrar (mevcut kayıt); aynı anahtar + başka durum → 409.</summary>
+    public string? SubmitIdempotencyKey { get; set; }
+
+    /// <summary>MOD-0144 DL-6 (§4, sahip kararı W-5; ad CT önerisi): başarılı <c>withdraw</c>'un Idempotency-Key değeri. İç
+    /// alan — yanıtta ve sözleşmede yok. Aynı anahtar + Draft → tekrar (mevcut kayıt); aynı anahtar + başka durum → 409.</summary>
+    public string? WithdrawIdempotencyKey { get; set; }
 }

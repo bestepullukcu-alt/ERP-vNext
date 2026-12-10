@@ -60,4 +60,16 @@
   <data name="Grn.Error.GRN_POSTING_ATTEMPTS_EXHAUSTED" xml:space="preserve">
     <value>Cette réception a atteint le nombre maximal de tentatives d'enregistrement.</value>
   </data>
+  <data name="Grn.Error.PO_NOT_RECEIVABLE" xml:space="preserve">
+    <value>La commande n'est pas ouverte à la réception. Seule une commande approuvée ou partiellement reçue peut être réceptionnée.</value>
+  </data>
+  <data name="Grn.Error.PO_LINE_MISMATCH" xml:space="preserve">
+    <value>Une ligne ne correspond à aucune ligne de la commande. Choisissez la ligne de commande ; l'article, le SKU et l'unité doivent être ceux de la ligne.</value>
+  </data>
+  <data name="Grn.Error.PO_QUANTITY_EXCEEDED" xml:space="preserve">
+    <value>La quantité dépasse le reste à recevoir sur la ligne de commande. Réduisez la quantité ; une correction se fait par une extourne.</value>
+  </data>
+  <data name="Grn.Error.CONFLICT" xml:space="preserve">
+    <value>Les réceptions de cette commande ont changé au même moment. Réessayez.</value>
+  </data>
 </root>

@@ -60,4 +60,16 @@
   <data name="Grn.Error.GRN_POSTING_ATTEMPTS_EXHAUSTED" xml:space="preserve">
     <value>This goods receipt has reached the maximum number of posting attempts.</value>
   </data>
+  <data name="Grn.Error.PO_NOT_RECEIVABLE" xml:space="preserve">
+    <value>The purchase order is not open for goods receipt. Only an approved or partially received order can be received.</value>
+  </data>
+  <data name="Grn.Error.PO_LINE_MISMATCH" xml:space="preserve">
+    <value>A line does not match a line of the purchase order. Choose the order line; the item, SKU and unit must be the order line's.</value>
+  </data>
+  <data name="Grn.Error.PO_QUANTITY_EXCEEDED" xml:space="preserve">
+    <value>The quantity exceeds what remains to be received on the order line. Reduce the quantity; a correction is made with a reversal.</value>
+  </data>
+  <data name="Grn.Error.CONFLICT" xml:space="preserve">
+    <value>Receipts of this purchase order changed at the same time. Try again.</value>
+  </data>
 </root>

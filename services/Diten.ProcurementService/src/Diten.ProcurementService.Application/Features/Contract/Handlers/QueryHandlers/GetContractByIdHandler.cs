@@ -6,14 +6,16 @@ using MediatR;
 namespace Diten.ProcurementService.Application.Features.Contract.Handlers.QueryHandlers;
 
 /// <summary>getContract (contract GET /api/contracts/{contractId}). Cross-tenant/LE → repository null → 404 NOT_FOUND
-/// (sızıntı yok).</summary>
+/// (sızıntı yok). MOD-0144 DL-6 (W-4): status görünen durumdur (Expired okuma anında türetilir).</summary>
 public sealed class GetContractByIdHandler : IRequestHandler<GetContractByIdQuery, Response<ContractDto>>
 {
     private readonly IContractingRepository _repository;
+    private readonly TimeProvider _clock;
 
-    public GetContractByIdHandler(IContractingRepository repository)
+    public GetContractByIdHandler(IContractingRepository repository, TimeProvider? clock = null)
     {
         _repository = repository;
+        _clock = clock ?? TimeProvider.System;
     }
 
     public async Task<Response<ContractDto>> Handle(GetContractByIdQuery request, CancellationToken cancellationToken)
@@ -24,6 +26,6 @@ public sealed class GetContractByIdHandler : IRequestHandler<GetContractByIdQuer
             return Response<ContractDto>.Fail("NOT_FOUND", 404);
         }
 
-        return Response<ContractDto>.Success(ContractMapping.ToDto(entity));
+        return Response<ContractDto>.Success(ContractMapping.ToDto(entity, ContractEffectiveStatus.Today(_clock)));
     }
 }

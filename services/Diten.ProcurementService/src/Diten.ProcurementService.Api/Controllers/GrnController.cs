@@ -85,6 +85,19 @@ public sealed class GrnController : CustomBaseController
             c => GrnExportColumns.Label("Title", c),
             cap => _mediator.Send(new GetGrnPageQuery(poId, status, statuses, search, orderBy, orderDir, null, null, cap), cancellationToken));
 
+    /// <summary>
+    /// MOD-0142 DL-6 (sahip kararları Y-1, Q-4 (a)) — the PO-line picker of the Create form: the order's own lines with ordered,
+    /// received (the X-1 count) and remaining quantities. Create permission only (the picker lives on the Create form). Not in
+    /// the GRN-EVENT contract (ASSUMPTION-GRN-04). 404 NOT_FOUND (no order in this tenant + company), 422 PO_NOT_RECEIVABLE.
+    /// </summary>
+    [HttpGet("po-lines/{poId}")]
+    [HasPermission("procurement.grn.create")]
+    public async Task<IActionResult> GetPoLines(string poId, CancellationToken cancellationToken)
+    {
+        var response = await _mediator.Send(new GetGrnPoLinesQuery(poId), cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
     /// <summary>getGrn — contract GET /api/grn/{grnId}. Cross-tenant/LE → 404 UNKNOWN_GRN.</summary>
     [HttpGet("{grnId}")]
     [HasPermission("procurement.grn.read")]

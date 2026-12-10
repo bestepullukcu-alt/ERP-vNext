@@ -111,6 +111,27 @@ public sealed class GrnLinePayload
     public string ToStockStatus { get; set; } = string.Empty;
 }
 
+// MOD-0142 DL-6 (sahip kararı Y-1) — GET /api/grn/po-lines/{poId}: the order's lines for the Create form's line picker.
+// Quantities are Decimal strings (float YASAK); received = the X-1 count (Posted + in-flight Drafts).
+public sealed class GrnPoLinesApiModel
+{
+    public string PoId { get; set; } = string.Empty;
+    public string? PoStatus { get; set; }
+    public List<GrnPoLineApiModel> Lines { get; set; } = [];
+}
+
+public sealed class GrnPoLineApiModel
+{
+    public string PoLineId { get; set; } = string.Empty;
+    public string ItemId { get; set; } = string.Empty;
+    public string? SkuId { get; set; }
+    public string UomId { get; set; } = string.Empty;
+    public string OrderedQuantity { get; set; } = "0";
+    public string ReceivedQuantity { get; set; } = "0";
+    public string RemainingQuantity { get; set; } = "0";
+    public bool Completed { get; set; }
+}
+
 // House response envelope (Response<T>): { data, isSuccessful, statusCode, errors }.
 public sealed class GatewayResponse<T>
 {
