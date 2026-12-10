@@ -1309,6 +1309,21 @@
   <data name="Perm.Entity.SANDOPPLANSSIGNOFF" xml:space="preserve">
     <value>S&amp;OP 计划签核</value>
   </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFDEMANDPLANNING" xml:space="preserve">
+    <value>S&amp;OP 计划签核（需求计划）</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFSUPPLYPLANNING" xml:space="preserve">
+    <value>S&amp;OP 计划签核（供应计划）</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFFINANCE" xml:space="preserve">
+    <value>S&amp;OP 计划签核（财务）</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFOPERATIONS" xml:space="preserve">
+    <value>S&amp;OP 计划签核（运营）</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFEXECUTIVE" xml:space="preserve">
+    <value>S&amp;OP 计划签核（管理层）</value>
+  </data>
   <data name="Perm.Entity.SANDOPPLANSSNAPSHOT" xml:space="preserve">
     <value>S&amp;OP 计划快照</value>
   </data>

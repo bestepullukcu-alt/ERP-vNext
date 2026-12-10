@@ -43,6 +43,7 @@
   <data name="DecidedAt" xml:space="preserve"><value>Decidido el</value></data>
   <data name="SignOffNeedsSnapshot" xml:space="preserve"><value>Capture una instantánea antes de registrar una validación.</value></data>
   <data name="SignOffFinalNote" xml:space="preserve"><value>Una validación registrada es definitiva y no se puede modificar ni eliminar.</value></data>
+  <data name="SignOffCurrentSnapshotNote" xml:space="preserve"><value>Solo las validaciones de la instantánea actual aprueban o rechazan el plan.</value></data>
   <data name="RoleDemandPlanning" xml:space="preserve"><value>Planificación de la demanda</value></data>
   <data name="RoleSupplyPlanning" xml:space="preserve"><value>Planificación del suministro</value></data>
   <data name="RoleFinance" xml:space="preserve"><value>Finanzas</value></data>
@@ -72,6 +73,8 @@
   <data name="ErrSandopPlanStateConflict" xml:space="preserve"><value>El plan cambió mientras tanto y esta acción ya no es posible. Se ha recargado el plan.</value></data>
   <data name="ErrSandopSignOffStateConflict" xml:space="preserve"><value>Las validaciones solo se pueden registrar mientras el plan está en revisión. Se ha recargado el plan.</value></data>
   <data name="ErrSignOffAlreadyRecorded" xml:space="preserve"><value>Ya hay una validación registrada para este rol e instantánea. Se conserva la primera decisión.</value></data>
+  <data name="ErrSignOffSameActor" xml:space="preserve"><value>Ya ha validado esta instantánea con otro rol.</value></data>
+  <data name="ErrSignOffRoleForbidden" xml:space="preserve"><value>No tiene autorización para validar en nombre de este rol.</value></data>
   <data name="ErrInvalidSnapshotReference" xml:space="preserve"><value>La instantánea seleccionada no pertenece a este plan.</value></data>
   <data name="ErrInvalidDemandReference" xml:space="preserve"><value>La referencia del plan de demanda no es válida. Revise los datos del plan de demanda.</value></data>
   <data name="ErrIdempotencyKeyReused" xml:space="preserve"><value>Esta solicitud ya se recibió con valores diferentes. Para hacer otra solicitud, cierre este formulario y abra uno nuevo.</value></data>

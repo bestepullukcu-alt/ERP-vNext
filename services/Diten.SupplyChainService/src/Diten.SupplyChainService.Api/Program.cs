@@ -222,7 +222,20 @@ app.UseWhen(context => !CarrierContextMiddleware.IsCarrierPath(context) && !Load
     branch => branch.UseMiddleware<ShipmentContextMiddleware>());
 app.UseAuthorization();
 app.MapGet("/health", () => Results.Ok(new { status = "up", module = "MOD-0183", warehouseIntake = "unimplemented", outboxTransport = "integration-owned" })).AllowAnonymous();
-app.MapHealthChecks("/health/central-audit").AllowAnonymous();
+// DL-4 (MOD-0190 pack §27.4 r9 HH-3, r9b): /health/central-audit reports the central-audit check alone — the S&OP schema
+// check has its own tag and its own endpoint, mapped only where S&OP is composed (same condition as its registration), so a
+// host without S&OP has no /health/sandop-schema at all (404) rather than an unchecked 200.
+app.MapHealthChecks("/health/central-audit", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
+{
+    Predicate = check => check.Name == Diten.BuildingBlocks.CentralAudit.CentralAuditHealthCheck.Name
+}).AllowAnonymous();
+if (demandSeed is not null)
+{
+    app.MapHealthChecks("/health/sandop-schema", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
+    {
+        Predicate = check => check.Tags.Contains(SandopSchemaHealthCheck.Tag)
+    }).AllowAnonymous();
+}
 app.MapControllers();
 app.Run();
 public partial class Program { }

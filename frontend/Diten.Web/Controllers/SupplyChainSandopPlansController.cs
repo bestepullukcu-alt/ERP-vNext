@@ -36,7 +36,7 @@ public sealed class SupplyChainSandopPlansController : Controller
         "INTERNAL_ERROR",
         "INVALID_REQUEST", "INVALID_CORRELATION_ID", "UNAUTHENTICATED", "FORBIDDEN", "UNKNOWN_SANDOP_PLAN",
         "SANDOP_PLAN_ALREADY_EXISTS", "SANDOP_PLAN_STATE_CONFLICT", "SANDOP_SIGN_OFF_STATE_CONFLICT",
-        "SIGN_OFF_ALREADY_RECORDED", "IDEMPOTENCY_KEY_REUSED", "INVALID_DEMAND_REFERENCE", "INVALID_SNAPSHOT_REFERENCE",
+        "SIGN_OFF_ALREADY_RECORDED", "SIGN_OFF_SAME_ACTOR", "IDEMPOTENCY_KEY_REUSED", "INVALID_DEMAND_REFERENCE", "INVALID_SNAPSHOT_REFERENCE",
         "DEPENDENCY_UNAVAILABLE", "COMMIT_RESULT_UNRESOLVED"
     };
 
@@ -94,7 +94,8 @@ public sealed class SupplyChainSandopPlansController : Controller
     [JsonAdapterEndpoint]
     [ValidateAntiForgeryToken]
     public Task<IActionResult> RecordSignOff(Guid sandopPlanId, CancellationToken cancellationToken) =>
-        MutationAsync(SandopUiPermissions.SignOff, $"{PlansPath}/{sandopPlanId:D}/sign-offs", cancellationToken);
+        // DL-4 (pack §27.3 S-D1): any of the six sign-off keys opens the action; which role the body names is the service's check.
+        MutationAsync(SandopUiPermissions.SignOffAny, $"{PlansPath}/{sandopPlanId:D}/sign-offs", cancellationToken);
 
     [HttpGet("api/{sandopPlanId:guid}/sign-offs")]
     [JsonAdapterEndpoint]
@@ -108,9 +109,12 @@ public sealed class SupplyChainSandopPlansController : Controller
         return ProxyAsync(HttpMethod.Get, path, null, null, cancellationToken);
     }
 
-    private async Task<IActionResult> MutationAsync(string permission, string path, CancellationToken cancellationToken)
+    private Task<IActionResult> MutationAsync(string permission, string path, CancellationToken cancellationToken) =>
+        MutationAsync([permission], path, cancellationToken);
+
+    private async Task<IActionResult> MutationAsync(IReadOnlyList<string> permissions, string path, CancellationToken cancellationToken)
     {
-        if (!HasPermission(permission)) return ContractFailure(StatusCodes.Status403Forbidden, "FORBIDDEN");
+        if (!permissions.Any(HasPermission)) return ContractFailure(StatusCodes.Status403Forbidden, "FORBIDDEN");
         if (!Request.HasJsonContentType()) return ContractFailure(StatusCodes.Status400BadRequest, "INVALID_REQUEST");
         if (!TryGetIdempotencyKey(out var key)) return ContractFailure(StatusCodes.Status400BadRequest, "INVALID_REQUEST");
         var body = await ReadBodyAsync(cancellationToken);

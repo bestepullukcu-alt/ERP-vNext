@@ -127,7 +127,10 @@ public sealed class EnforcedPermissionDeclarationGuardTests
     // declaration, and the sync carries a key once the provider is composed.
     private static IEnumerable<(string Key, string Provider)> Declared() =>
         Providers().SelectMany(p => p.Manifest.Pages.SelectMany(page =>
-            page.Actions.Select(a => a.PermissionKey).Append(page.RequiredPermission)).Select(key => (key, p.Type.Name)));
+                page.Actions.Select(a => a.PermissionKey).Append(page.RequiredPermission))
+            // MOD-0190 DL-4: an API-only key (ModuleManifestPermission) is declared too — Platform syncs it like a page or action key
+            // (FU-RSV-01), so the S&OP sign-off role keys enforced on recordSandopSignOff count as declared.
+            .Concat((p.Manifest.ApiPermissions ?? []).Select(a => a.PermissionKey)).Select(key => (key, p.Type.Name)));
 
     private static string Area(string key) => key.Split('.') is { Length: >= 3 } parts ? parts[1] : key;
 }
