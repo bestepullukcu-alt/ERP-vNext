@@ -215,6 +215,9 @@ function Write-SiteConfig($s, [string]$dir) {
         $vars["PlatformRegistration__BaseUrl"] = "http://127.0.0.1:" + $platformLocalPort
         $vars["PlatformRegistration__InternalApiKey"] = $platformInternalApiKey
     }
+    # Davet / parola-belirleme e-posta linklerinin taban adresi (auth uretir). Bos kalirsa localhost:5001'e duser
+    # ve davet linkleri kirik gider. Tum servislere canli adresi yaz (kullanmayan yok sayar).
+    if ($s.Key -notin @("gateway", "web")) { $vars["PlatformService__FrontendBaseUrl"] = $PublicUrl }
     if ($Rehearsal -and $s.Key -eq "platform") {
         # Enabled=false tek basina Platform'u acilista dusurur: EmailDispatchSweepJob her zaman kayitli ama
         # IBackgroundJobScheduler yalnizca Hangfire yapilandirilinca kaydediliyor (ValidateOnBuild=true).
