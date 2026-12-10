@@ -6,5 +6,6 @@ module.exports = {
     globals: true,
     restoreMocks: true,
     clearMocks: true,
+    setupFiles: ["./tests/setup/swal-teardown.js"],
   },
 };
