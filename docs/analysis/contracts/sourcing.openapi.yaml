@@ -195,7 +195,7 @@ components:
   securitySchemes: { bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT } }
   parameters:
     IdempotencyKey: { name: Idempotency-Key, in: header, required: true, schema: { type: string } }
-    IfMatch: { name: If-Match, in: header, required: true, description: "(1.3.0) the bid's version (integer; 0 is valid — a bid that was never scored is 0). Missing or not an integer → 422 VALIDATION_FAILED; different from the stored version → 409 CONCURRENCY_CONFLICT", schema: { type: integer, minimum: 0 } }
+    IfMatch: { name: If-Match, in: header, required: true, description: "(1.3.0) the bid's version (integer; 0 is valid — a bid that was never scored is 0). Missing or not an integer → 422 VALIDATION_FAILED; any integer different from the stored version (a negative one included, e.g. -1) → 409 CONCURRENCY_CONFLICT", schema: { type: integer } }
   schemas:
     Decimal: { type: string, pattern: '^-?\d+(\.\d+)?$' }
     RfxStatus: { type: string, enum: [Draft, Published, Evaluating, Awarded, Cancelled, Closed] }
