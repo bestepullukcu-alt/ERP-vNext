@@ -245,7 +245,7 @@ public sealed class WarehouseLayoutViewTests : IClassFixture<LayoutViewApiFactor
         var sl = owner.Add(LocationType.StorageLocation, "SL-SECRET", owner.Warehouse);
         var zone = owner.Add(LocationType.Zone, "Z-SECRET", sl);
         owner.Bin("A-01-01-01", zone);
-        var stranger = new LayoutWorld(_factory);                                   // another tenant
+        var stranger = new LayoutWorld(_factory, company: owner.Company);           // another tenant (with the same company id)
         var sibling = new LayoutWorld(_factory, tenant: owner.Tenant);              // the same tenant, another company
 
         foreach (var (world, id) in new[] { (stranger, owner.Warehouse.Id), (sibling, owner.Warehouse.Id), (owner, Guid.NewGuid()), (owner, zone.Id), (owner, owner.Site.Id) })
