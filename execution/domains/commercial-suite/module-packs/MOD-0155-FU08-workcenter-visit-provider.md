@@ -488,19 +488,20 @@ Dilime göre gruplu; her madde bir yol grubu (ayrıntı §3, §11, §17, §21). 
   kapalı kümesinden; başarılıda null (AC-26). Zarf olmayan gövde Platform'da "erişilemedi" sayılır
   (`RemoteWorkItemGateway.cs:159-167`).
 - **Filtre ve ara katman retleri zarf DEĞİLDİR (F-17; 108e6137e, kod okuması — çalıştırılmadı).** Eylem çalışmadan
-  dönen dört ret ASP.NET `ProblemDetails`'tir, `reason_code` taşımaz ve AC-26'nın kapsamı dışındadır:
-  kiracı çelişkisi 400 (`TenantResolutionMiddleware.cs:40-49`, AC-4), `[RequireTokenTenant]` 400
-  (`RequireTokenTenantAttribute.cs:35-43`, AC-4), token yok 401 ve `[HasPermission]` 403. Son ikisinin gövdesi boş değildir:
-  CRM `AddProblemDetails()` + `UseStatusCodePages()` kullanır (`Program.cs:98`, `:141`, kimlik doğrulama / yetkiden önce)
-  ve boş 4xx'e `ProblemDetails` yazar. **Platform'daki sonucu:** `ProblemDetails` nesnesi `RemoteEnvelope`'a varsayılan
+  dönen dört ret `reason_code` taşımaz ve AC-26'nın kapsamı dışındadır: kiracı çelişkisi 400
+  (`TenantResolutionMiddleware.cs:40-49`, AC-4), `[RequireTokenTenant]` 400 (`RequireTokenTenantAttribute.cs:35-43`, AC-4),
+  token yok 401 ve `[HasPermission]` 403. İlk üçü ASP.NET `ProblemDetails`'tir: CRM `AddProblemDetails()` +
+  `UseStatusCodePages()` kullanır (`Program.cs:98`, `:141`, kimlik doğrulama / yetkiden önce) ve boş 4xx'e `ProblemDetails`
+  yazar. `[HasPermission]` 403'ünün gövdesi bugün de `ProblemDetails`'tir ama **bu paketin değildir** — MOD-0149-FU01 onu CRM
+  zarfına çevirir (K-FC-15; aşağıdaki paragraf). **Platform'daki sonucu:** `ProblemDetails` nesnesi `RemoteEnvelope`'a varsayılan
   değerlerle çözülür (bilinmeyen alanlar atlanır; `statusCode` 0 → taşıma durumu, `reason_code` null) → okuma yolunda
   sağlayıcı istisnası ve "crm-visits erişilemiyor" şeridi (`HttpWorkItemProvider.cs:86-91`, `GetMyWorkItemsHandler.cs:139-150`);
   yazma yolunda modülün reddi olarak aynı durum koduyla, kodsuz iletilir (`HttpWorkItemActionDispatcher.cs:145-154`) ve
   Work Center 403'e `errorNoAccess`, öteki kodsuz retlere genel `errorOccurred` gösterir (`Tasks/api.js:438-450`).
   İnceleme 7b93bfff'in "403 boş gövde → erişilemedi" okuması CRM için tutmuyor: gövde `ProblemDetails`'tir; çözülemezse
   sonuç "erişilemedi" (504 `RemoteUnavailable`) olurdu — iki durumda da CRM kararı değildir ve CRM tarafı bunu değiştirmez.
-  Bu retler CRM testinde durum kodu + `ProblemDetails` biçimiyle sabitlenir (S-49); Platform sonucu CRM kabul ölçütü
-  değildir (Platform kodu korunan yol).
+  Kiracı 400'leri ve 401 CRM testinde durum kodu + `ProblemDetails` biçimiyle, `[HasPermission]` 403'ü yalnız durum koduyla
+  sabitlenir (S-49); Platform sonucu CRM kabul ölçütü değildir (Platform kodu korunan yol).
   **`[HasPermission]` 403'ünün gövdesi bu paketin değildir (K-FC-15; MOD-0149-FU01 inceleme 2026-12-10 F-1).** MOD-0149-FU01
   CRM'in `[HasPermission]` reddini CRM zarfına çevirir: `{ data: null, errors: ["This needs <izin>.", "permission_denied"],
   statusCode: 403, isSuccessful: false }`, `reason_code` yok. K-FC-16 sırasıyla FU08 önce birleşir; bu yüzden FU08 testleri 403'ü
@@ -684,7 +685,7 @@ Karar: Gateway değişikliği **gereksiz**.
 - [ ] AC-23 (zorunlu, kabulde canlı — K-FU08-3, K-FU08-9; Ali 2026-12-07) — Platform satırı (Ali) yazıldıktan sonra canlı: temsilci Work Center'da bugünkü ziyaretini görür; iptal listede satır menüsünde, detayda "CRM'de tamamla" bağlantısının altındaki kırmızı bölümde çizilir ve satırın ana düğmesi değildir; **Kanban görünümünde** kartın hızlı düğmesi iptal değildir (yıkıcı eylem ana değil) — Ali'nin PR #503'ü main'de (6d496a32c), bu adım şimdi denenebilir (K-FU08-9-B, §18); neden seçicisi Türkçe arayüzde neden adlarını Türkçe gösterir — Ali'nin `Accept-Language` köprü değişikliği main'de (PR #518, K-FU08-9-A), bu adım da şimdi denenebilir; iptal eder; Çalışma Alanı aynı durumu gösterir (E4). Birim düzeyindeki karşılığı S-22, S-46.
 - [ ] AC-24 (zorunlu) — Workflow sonucu yalnız işaretli iç komut `ApplyPlanningWeekApprovalOutcomeCommand` ile uygulanır (K-FU08-7, yol b): uygulanan her sonuç merkezi denetimde tam bir kayıt bırakır (`LifecycleTransition`, `PlanningWeekApproval`, kategori `Crm`, kaynak modül `CRM`, aktör türü `System` — olay tüketicisinde de okumada uzlaştırmada da); aynı sonucun ikinci uygulaması kayıt üretmez. Sistem aktörü işareti `try/finally` kapsamıyla kapanır (§4.2 U-6): uzlaştırmadan sonra aynı async akışta gönderilen kullanıcı komutunun kaydı aktör türü `TenantUser` ve okuyanın kimliğiyle yazılır — iç komut başarılı, başarısız ya da istisnayla bittiğinde de. Ölçüm merkezi kayıt (outbox satırı) üzerindendir, uygulama günlüğü değil (S-21, S-33, S-43, S-51).
 - [ ] AC-25 (zorunlu) — Projeksiyonda `primaryActionCode` gönderilmez; `cancel` hiçbir kalemde ana eylem olarak işaretlenmez ve `riskLevel: destructive` taşır (K-FU08-3) (S-22).
-- [ ] AC-26 (zorunlu) — İki sağlayıcı ucu `VisitWorkItemEnvelope` döner: **handler'ın** (koruma sorgusu, zarf doğrulaması, komut retlerinin eşlemesi) başarısız her yanıtında `reason_code` (JSON adı tam olarak bu) dolu ve §3.1 kapalı kümesinden biri; Platform'un `RemoteEnvelope` biçimiyle çözülen test her ret kodunu okur (S-36). Komutun her ret dalı eşlenir: neden listesi okunamadığında (komutun 503 `reference_data_unavailable`'ı) zarf 503 `CRM_VISIT_WI_REASON_LIST_UNAVAILABLE` döner, 400 `CRM_VISIT_WI_REASON_INVALID` değil (S-48). Filtre ve ara katman retleri (kiracı çelişkisi, `[RequireTokenTenant]`, 401, `[HasPermission]` 403) bu ölçütün dışındadır: eylem çalışmaz ve yanıt `reason_code`'suz `ProblemDetails`'tir; test durum kodunu ve gövde biçimini sabitler (§8; S-49).
+- [ ] AC-26 (zorunlu) — İki sağlayıcı ucu `VisitWorkItemEnvelope` döner: **handler'ın** (koruma sorgusu, zarf doğrulaması, komut retlerinin eşlemesi) başarısız her yanıtında `reason_code` (JSON adı tam olarak bu) dolu ve §3.1 kapalı kümesinden biri; Platform'un `RemoteEnvelope` biçimiyle çözülen test her ret kodunu okur (S-36). Komutun her ret dalı eşlenir: neden listesi okunamadığında (komutun 503 `reference_data_unavailable`'ı) zarf 503 `CRM_VISIT_WI_REASON_LIST_UNAVAILABLE` döner, 400 `CRM_VISIT_WI_REASON_INVALID` değil (S-48). Filtre ve ara katman retleri (kiracı çelişkisi, `[RequireTokenTenant]`, 401, `[HasPermission]` 403) bu ölçütün dışındadır: eylem çalışmaz ve yanıtta `reason_code` yoktur. Kiracı 400'leri ve 401 `ProblemDetails`'tir; test durum kodunu ve gövde biçimini sabitler. `[HasPermission]` 403'ünde test yalnız durum kodunu, `reason_code` yokluğunu ve eylemin çalışmadığını okur; gövde biçimi MOD-0149-FU01'indir (K-FC-15) (§8; S-49).
 - [ ] AC-27 (zorunlu) — Gönderme telafisi: G-5 işlemi düşerse açık MOD-0023 görevi iptal edilir ve CRM'de hiçbir kayıt kalmaz; telafi de düşerse aynı haftanın yeniden göndermesi aynı idempotency anahtarını kullanır (S-37).
 - [ ] AC-28 (zorunlu) — Sonuç uygulaması atomiktir: onay kaydı, oturum haftası ve ziyaret iptalleri ya hep ya hiç yazılır; yazım düşerse hiçbiri kalmaz, tur açık kalır ve sonraki okumada uzlaştırma (`sessions/{id}`, `sessions`, `week-approvals/{id}`) sonucu uygular; `timed-out` haftayı `returned` yapar (onaylamaz). İki Mongo düzeninde ölçülür (§4.2 "Standalone yedek yol"): tek düğümlü replica set (işlem yolu) ve standalone test mongod'u (telafili yol, `SubmitWeekForApprovalAsync` için de) (S-38, S-39, S-52).
 - [ ] AC-29 (zorunlu) — Aynı kiracıda başka temsilcinin ziyaretine `POST …/actions/cancel` 404 `CRM_VISIT_WI_NOT_FOUND` döner — `crm.planned-visit.read-all` sahibi için de; ziyaret değişmez (S-34).
@@ -853,7 +854,8 @@ Ali ayrıca teyit etti: Work Center `taskType.cancellationOutcomes`'ı `{ code, 
 - **K-FC-15 notu (2026-12-10; MOD-0149-FU01 bağımsız incelemesi F-1, `docs/records/reviews/MOD-0149-FU01/2026-12-10-37124e19.md`):**
   karar kaydı "FU08 sağlayıcı uçlarının 403'ü durum koduyla okunur, FU08 paketine not düşülür" diyordu; not bu sürümde
   işlendi. `[HasPermission]` 403'ünün gövdesi MOD-0149-FU01'indir; FU08 testleri (S-49) ve metni (§8, §13) 403'ü yalnız
-  durum kodu, `reason_code` yokluğu ve eylemin çalışmamasıyla okur. Kiracı 400'leri `ProblemDetails` olarak sabit kalır.
+  durum kodu, `reason_code` yokluğu ve eylemin çalışmamasıyla okur. Kiracı 400'leri `ProblemDetails` olarak sabit kalır. MOD-0149-FU01 tur 2 (`2026-12-10-312731b6.md` F-1): AC-26'nın
+  son cümlesi ve §8'in ilk paragrafı da aynı ayrıma hizalandı.
 
 - **T8-2'nin uygulanışı (ölçüm, karar değişikliği değil):** T8-2 iptal için "neden kodu + not, `requiresReason`" der.
   Work Center'da eylem düzeyindeki `requiresReason: true` neden kodu seçtirmez, yalnız metin ister ve gövdeye kod koymaz
