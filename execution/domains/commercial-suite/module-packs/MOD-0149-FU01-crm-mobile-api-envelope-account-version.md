@@ -340,8 +340,8 @@ token'ında) ve `ConfigureTestServices`'te **dört arayüzü** değiştirir (hes
   `IReferenceDataValidator, IReferenceMetadataReader, IReferenceDataCatalogReader`) ya da `Territory/FakeReferenceSeams.cs`'teki
   üç sahte (`FakeReferenceValidator` :7, `FakeMetadataReader` :38, `FakeCatalogReader` :53). Kurulum (tur 3 F-13):
   `FakeVisitReasonSet.Permissive()` (`:30`; `FromCatalog()` yalnız ziyaret nedenlerini bilir → hesap türü geçersiz, 400) ya da
-  `FakeReferenceValidator` üç hesap setiyle yayımlanmış — `.Publish("account-type", …).Publish("account-status", …)
-  .Publish("account-category", …)` (`AccountEditTests.cs:62-63` kalıbı; yayımlanmamış set `SetMissing` döner). Üçü de değiştirilir: üretim
+  `FakeReferenceValidator` üç hesap seti (account-type, account-status, account-category) yayımlanmış olarak
+  (`AccountEditTests.cs:62-63`); yayımlanmamış set `SetMissing` döner. Üçü de değiştirilir: üretim
   `IReferenceMetadataReader` ve `IReferenceDataCatalogReader`'ı `IReferenceDataValidator`'dan tür dönüştürmeyle alır
   (`Infrastructure/DependencyInjection.cs:267-274`); yalnız doğrulayıcı değişirse izinli `GET api/commercial/pre-orders`
   (`PreOrderQueryHandlers.cs:29` → `PreOrderCommandHandlers.cs:27`) `InvalidCastException` ile 500 döner ve AC-8 FU01'den bağımsız
