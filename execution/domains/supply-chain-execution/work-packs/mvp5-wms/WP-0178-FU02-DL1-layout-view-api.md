@@ -5,6 +5,18 @@ Durum: **taslak (draft) — kod yok.** Açık kod başlama kapıları: **K-1** (
 **K-4** (taban, Beste) ve **K-5** (kod sırası, Beste). K-3'ün dört kararı r4b künye notuyla ve r4b onay satırıyla kesinleşir (K-1'e bağlı).
 **Yayın kapısı** Y-1 (MOD-0018-FU32 Auth anahtarı `main`'de) kodlamayı bloklamaz (II-4). Bu belge kod, commit, push ya da dağıtım izni değildir.
 
+> **Durum güncellemesi 2026-12-10 — HAZIR (kod başlayabilir; CCC-111 (5), CCC-113).** Bu blok aşağıdaki 2026-12-07 ölçümünün yerine geçer;
+> çelişkide bu blok geçerlidir.
+> - **K-1 KAPALI:** r4b `origin/main`'de (LF sha256 `8de8bf21cc07454a…`), onay satırı `approvals.tsv` **:158** (sha eşleşir, yazan
+>   `bestepullukcu-alt`, onaylayan `GMG-ERP`, PR #500 ile 2026-12-07'de birleşti). Hattaki kopya hâlâ r4 (`eb65bba9…`, `draft`); **yetkili metin
+>   `origin/main`'deki r4b'dir** (gövde r4 ile bayt-eşit). Geliştirici dala r4b paket dosyasını `origin/main`'den alır (yalnız künye farkı).
+> - **K-3 KAPALI:** :158 satırının notu K-1, K-3, K-7, K-9 CT önerilerini kesinleştirir.
+> - **K-4 KAPALI:** taban MVP-1 hattı (CCC-56), bugünkü uç `7e4e7ab82`.
+> - **K-5 KAPALI:** Beste 2026-12-10, CCC-111 (5) "3D DL-1 başlar"; CCC-113 başlatma.
+> - **Y-1:** FU32 DL-6 (a) PR #516 ile `main`'de (`0f0cba64a`); hat main'i almadığı için hattan kesilen dalda anahtar yok → AC-15'in anahtarlı
+>   200 kolu ve dağıtım, hat main ile eşitlenene kadar ölçülmez (kodlamayı bloklamaz, II-4).
+> - Y-2, Y-3 AÇIK (kabul / yayın adımları, kodu bloklamaz).
+
 > **Kapı sözcükleri (bu sürümden itibaren).** **KAPALI** = kapı karşılandı, engel değil. **AÇIK** = engel sürüyor. Önceki sürümde K-1 ve Y-1
 > satırlarında "KAPALI" sözcüğü "engel var" anlamında kullanılmıştı; bu sürümde düzeltildi.
 
