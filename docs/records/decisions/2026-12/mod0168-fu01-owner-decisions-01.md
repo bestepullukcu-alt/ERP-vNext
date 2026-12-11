@@ -1,9 +1,9 @@
 ---
-status: kayıt — açık sorular (sahip kararı bekleniyor); bu belge karar vermez, paket yazımında çıkan soruları ve CT önerisini kayda geçirir
+status: kayıt — K-PO-1…K-PO-7 karara bağlandı (K-PO-6 2026-12-09; öteki altısı 2026-12-11); açık soru yok
 opened: 2026-12-09
 module: MOD-0168
 work_package: MOD-0168-FU01 (Pre-Order Mobile Hardening) — taslak paket `execution/domains/commercial-suite/module-packs/MOD-0168-FU01-pre-order-mobile-hardening.md`
-decision_ids: K-PO-6 (KARAR 2026-12-09); K-PO-1…K-PO-5, K-PO-7 (açık — Beste; K-PO-6 ve K-PO-7 bağımsız inceleme turu 1'den)
+decision_ids: K-PO-6 (KARAR 2026-12-09); K-PO-1…K-PO-5, K-PO-7 (KARAR 2026-12-11); K-PO-6 ve K-PO-7 bağımsız inceleme turu 1'den
 parent_record: docs/records/decisions/2026-12/crm-mobile-faz-c-owner-decisions-01.md (K-FC-8…K-FC-11, K-FC-16, K-FC-17)
 ---
 
@@ -54,4 +54,23 @@ başlattıkları örneğin görevini iptal eder. Yeni izin anahtarı açılmaz. 
 
 Bağımsız inceleme turu 1: `docs/records/reviews/MOD-0168-FU01/2026-12-09-bf3f3028.md` (KOŞULLU; K-PO-1…5 önerilerine katılıyor).
 
-Bu kayıt sahip cevabıyla güncellenir; cevap gelene kadar paket `draft` ve `runtime_code_allowed: false` kalır.
+## Karar — K-PO-1…K-PO-5, K-PO-7 (2026-12-11, sahip; CT oturumunda sohbetle)
+
+Sahip cevabı: "evet ikisini de kabul ediyorum" — yukarıdaki tabloda yazılı CT önerilerinin altısı da **aynen** kabul
+edildi (bağımsız inceleme turu 1 de bu önerilere katılıyordu):
+
+- **K-PO-1:** "Eczanenin bağlı distribütörü" = eczaneden (kaynak) depoya (hedef) etkin `served-by` kurum ilişkisi
+  (MOD-0150 `AccountRelationship`; durum `active`, geçerlilik tarihleri içinde).
+- **K-PO-2:** (a) Bölge ataması olmayan temsilciye kiracının bütün eczaneleri + `territoryStatus = unassigned`
+  (my-accounts K-5 deseni). (b) Seçicinin dışındaki eczaneye oluşturma bugünkü gibi kabul edilir; seçici süzgeci UX
+  içindir, yetki kapısı değildir.
+- **K-PO-3:** (a) Ürün seçicisi için CRM ucu yazılmaz; mobil MDM `api/product-master/stockable-items`'ı kullanır.
+  (b) Geri çekmede onaycıya posta ya da bildirim gitmez (görev Work Center'dan düşer, e-posta bağlantısı `superseded`).
+- **K-PO-4:** Tekrar anahtarı sipariş kaydında, partial filtreli tekil indeksle tutulur (ön sipariş indekslerindeki
+  "partial filtre yok" notunun tek istisnası).
+- **K-PO-5:** Yeniden oynatma 201 + ilk siparişin bugünkü hali, denetim kaydı yazmadan (komut öncesi okuma); eşzamanlı
+  ikizin kaybedeni 409 `pre_order_idempotency_in_progress`.
+- **K-PO-7:** Geçmiş, sipariş listesinin süzgecini aynen kullanır: çağıranın onaycısı olduğu (başka ekipten) siparişler
+  de görünür; listede görünmeyen geçmişte de görünmez.
+
+Paket hâlâ `draft` ve `runtime_code_allowed: false`: `ready-for-dev` ayrı sahip kararıdır; önce CT-APR-02 tur 3.

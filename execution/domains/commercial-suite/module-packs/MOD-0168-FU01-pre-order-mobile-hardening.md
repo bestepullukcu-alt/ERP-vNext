@@ -640,13 +640,13 @@ genişletilir.
 - [x] Validation Rules, Failure Path, Authorization, Gateway kararı yazılı.
 - [x] Audited Events tablosu yeni ve dokunulan yazma komutlarını içerir (§21).
 - [x] Sayfa yardım metni (UXH-001): yeni sayfa yok → gerekmez.
-- [ ] **K-PO-1 (açık — Beste):** "eczanenin bağlı distribütörü" = eczaneden (kaynak) depoya (hedef) etkin `served-by` ilişkisi mi? Öneri: evet. §4.1, AC-4.
-- [ ] **K-PO-2 (açık — Beste):** ataması olmayan temsilciye bütün eczaneler + `unassigned` (my-accounts K-5 deseni) ve seçici dışı eczane oluşturmada bugünkü gibi kabul mü? Öneri: ikisine de evet. §4.1, §2, AC-2.
-- [ ] **K-PO-3 (açık — Beste):** (a) ürün seçicisi için CRM ucu yazılmaz, mobil MDM `stockable-items`'ı kullanır; (b) geri çekmede onaycıya posta ya da bildirim gitmez (görev Work Center'dan düşer, bağlantı `superseded`). Öneri: ikisine de evet. §1, §4.4.
-- [ ] **K-PO-4 (açık — Beste):** tekrar anahtarı K-FC-10'daki gibi sipariş kaydında, partial filtreli tekil indeksle (ön sipariş indekslerindeki "partial filtre yok" notunun tek istisnası). Öneri: evet. §4.3.
-- [ ] **K-PO-5 (açık — Beste):** yeniden oynatma 201 + bugünkü hal, denetim kaydı yazmadan (komut öncesi okuma); eşzamanlı ikizin kaybedeni 409 `pre_order_idempotency_in_progress` (K-FC-10'un "ilk sonuç" ifadesinden bilinçli sapma: kaybeden bir kez daha dener). Öneri: evet. §4.3, AC-15, AC-22.
+- [x] **K-PO-1 — KARAR (sahip, 2026-12-11; CT önerisi kabul):** "eczanenin bağlı distribütörü" = eczaneden (kaynak) depoya (hedef) etkin `served-by` ilişkisi mi? Öneri: evet. §4.1, AC-4.
+- [x] **K-PO-2 — KARAR (sahip, 2026-12-11; CT önerisi kabul):** ataması olmayan temsilciye bütün eczaneler + `unassigned` (my-accounts K-5 deseni) ve seçici dışı eczane oluşturmada bugünkü gibi kabul mü? Öneri: ikisine de evet. §4.1, §2, AC-2.
+- [x] **K-PO-3 — KARAR (sahip, 2026-12-11; CT önerisi kabul):** (a) ürün seçicisi için CRM ucu yazılmaz, mobil MDM `stockable-items`'ı kullanır; (b) geri çekmede onaycıya posta ya da bildirim gitmez (görev Work Center'dan düşer, bağlantı `superseded`). Öneri: ikisine de evet. §1, §4.4.
+- [x] **K-PO-4 — KARAR (sahip, 2026-12-11; CT önerisi kabul):** tekrar anahtarı K-FC-10'daki gibi sipariş kaydında, partial filtreli tekil indeksle (ön sipariş indekslerindeki "partial filtre yok" notunun tek istisnası). Öneri: evet. §4.3.
+- [x] **K-PO-5 — KARAR (sahip, 2026-12-11; CT önerisi kabul):** yeniden oynatma 201 + bugünkü hal, denetim kaydı yazmadan (komut öncesi okuma); eşzamanlı ikizin kaybedeni 409 `pre_order_idempotency_in_progress` (K-FC-10'un "ilk sonuç" ifadesinden bilinçli sapma: kaybeden bir kez daha dener). Öneri: evet. §4.3, AC-15, AC-22.
 - [x] **K-PO-6 — KARAR (sahip, CT oturumunda 2026-12-09; F-1 ENGEL kapandı):** (b) + (c). (b) Platform genel iptal ucuna "yalnız örneği başlatan (`StartedByUserId`) iptal eder" kuralı — ayrı paket **MOD-0023-FU06** (Platform bizim ekibin; `verify_module_id --check-id MOD-0023-FU06` çıkış 0). (c) CRM'de geri çekme eşlemesi yalnız iptal eden = `Rep.UserId` iken — FU01'de (§4.4). Temsilci rolüne `platform.workflow.tasks.cancel` FU06 canlıya çıkana kadar VERİLMEZ; FU01 kodu main'e girebilir, o süre geri çekme 403 `pre_order_withdraw_forbidden` döner, sipariş bozulmaz.
-- [ ] **K-PO-7 (açık — Beste; F-12):** K-FC-9 "kendisi + ekibi" geçmişte sipariş listesinin süzgeciyle uygulanır; yani çağıranın onaycısı olduğu (başka ekipten) siparişler de satırlarda görünür. Öneri: evet — geçmiş, listede görüneni saklamasın, görünmeyeni göstermesin. §4.2, AC-39.
+- [x] **K-PO-7 — KARAR (sahip, 2026-12-11; CT önerisi kabul; F-12):** K-FC-9 "kendisi + ekibi" geçmişte sipariş listesinin süzgeciyle uygulanır; yani çağıranın onaycısı olduğu (başka ekipten) siparişler de satırlarda görünür. Öneri: evet — geçmiş, listede görüneni saklamasın, görünmeyeni göstermesin. §4.2, AC-39.
 - [ ] CT-APR-02 bağımsız inceleme — tur 1 KOŞULLU (2026-12-09; `docs/records/reviews/MOD-0168-FU01/2026-12-09-bf3f3028.md`; F-1…F-16 işlendi, F-1 K-PO-6 kararıyla kapandı). Tur 2 / 2b KOŞULLU (2026-12-09; `docs/records/reviews/MOD-0168-FU01/2026-12-09-4198d6c9.md`; G-1…G-7 ve H-1 bu sürümde işlendi, §19). Sıradaki: tur 3 (yeni sürümde G-1…G-7 kapanışının ölçümü). Ardından CT-APR-01 onay satırı.
 - [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
 
@@ -792,9 +792,9 @@ tekrar anahtarının değeri (`PreOrderCommands.cs:8-9` kuralı + anahtar).
 
 ## Handoff
 
-- **Sıradaki adım:** CT-APR-02 tur 3 (yazandan ayrı oturum; tur 2 / 2b KOŞULLU, G-1…G-7 ve H-1 işlendi) → K-PO-1…5 ve
-  K-PO-7 sahip cevabı (K-PO-6 karara bağlandı) → CT-APR-01 onay satırı → `ready-for-dev` sahip kararı.
-- **Beste'ye:** K-PO-1…K-PO-5 ve K-PO-7 (§18) — öneriler yazılı. K-PO-6 karara bağlandı (2026-12-09).
+- **Sıradaki adım:** CT-APR-02 tur 3 (yazandan ayrı oturum; tur 2 / 2b KOŞULLU, G-1…G-7 ve H-1 işlendi) →
+  `ready-for-dev` sahip kararı → CT-APR-01 onay satırı.
+- **Beste'ye:** K-PO-1…K-PO-7 karara bağlandı (K-PO-6 2026-12-09; öteki altısı 2026-12-11, CT önerileri aynen).
 - **Platform (biz):** MOD-0023-FU06 paketi — genel iptal ucuna başlatan kuralı (K-PO-6 b). Work Center / Task / Meeting
   (Ali Bey) bu uca dokunmuyor; ölçülen tek arayüz çağıranı Platform iş akışı konsolu (`Platform/Workflow/tasks.js:380`).
 - **Kiracı yöneticisine (bilgi):** temsilci rolüne `platform.workflow.tasks.cancel` YALNIZ K-PO-6 sonrası; eczane → depo `served-by` ilişkileri.
