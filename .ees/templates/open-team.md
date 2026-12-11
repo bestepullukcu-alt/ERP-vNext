@@ -207,7 +207,9 @@ INBOX da kule de onay taşımaz (T11).
    **Devirde, kimlik sorulsa da sorulmasa da:** önceki sohbetin tablosu ve
    yardımcı ajanları yoktur: gereken iş (karşılaştırma tablosu, yazarın soruları) yeniden yapılır; kayıttaki eski
    cevapsız `soru` girdileri kapatılmaz, soruları kutuyla yeniden sorulur (açık taşınacak metin iş yeniden
-   yapılıyorsa `owner-inbox.md` 2'deki gibi geçersiz kılınır). Devirde çalışma ağacı varsa takım "devir
+   yapılıyorsa `owner-inbox.md` 2'deki gibi geçersiz kılınır). Cevapsız `onay bekliyor` ve kabul bekleyen `bitti` de
+   kapatılmaz: koşulları bugünkü kuralla yeniden ölçülür (dilimde `lane-slices.md` 7); eksik varsa `durum · <girdi>
+   geçersiz: <neden>` yazılır ve soru eksik tamamlanınca, eksik yoksa hemen, kutuyla yeniden sorulur. Devirde çalışma ağacı varsa takım "devir
    alındı"dan sonra, başka işe başlamadan dalını ölçer: `git rev-list --count <dal>..main` sıfırdan büyükse dal yerel
    `main`in gerisindedir (eski kural dosyaları, eksik paketler). Takım yerel `main`i kendi ağacında dalına alır: `git
    -C <ağaç> merge --ff-only main`; ileri sarılamıyorsa (dalda kendi kaydı var) `git -C <ağaç> merge main`; çakışma
@@ -244,7 +246,8 @@ INBOX da kule de onay taşımaz (T11).
       Başlık "Yeniden aç"; soru: "<Modülün adı> (<numara>) AT'sinin sohbeti buradan açılmadığı için soruları buraya
       gelmiyor: yeniden açayım mı?" Seçenekler: [Evet, yeniden aç], açıklaması: eski sohbet arşive alınır (silinmez),
       yenisi açılır; AT kayıttan sürer, sorularını buraya kutuyla sorar; yeni sohbet kim olduğunuzu sormaz, yalnız eski
-      sohbetin durduğunu sorar · [Şimdi değil], açıklaması: AT eski sohbetinde bekler; cevabı orada verirsiniz. "Evet,
+      sohbetin durduğunu sorar · [Şimdi değil], açıklaması: AT bekler; eski sohbet açıksa cevabı orada verirsiniz, arşivdeyse sohbeti sonra buradan
+      açarsınız. "Evet,
       yeniden aç" madde 10'daki açık sözdür.
     - **Sohbet** (takımın kaydında `takım:` girdisi yok; sırası gelen: madde 2). Başlık "Sohbet"; soru: "<Modülün adı> (<numara>) AT sohbeti
       başlamadı: şimdi açayım mı?" Seçenekler: [Evet, aç], açıklaması: AT'nin sohbeti bu klasörde açılır; kim

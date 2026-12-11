@@ -1358,6 +1358,11 @@ Pilot 2'nin ölçülen kısmında (10 Aralık, gerçek AT sohbeti; iki parça ya
   yürürlükteydi. Adım 7 kuralı dilim döngüsünün içinde yineler.
 - **Haber ve "Sizden istenen".** Provada `owner-inbox.md` 2 ile 8 çelişti: hazır metin beklerken haber gittiyse satır
   değişmez; "(gelen kutusu sohbetinize haber verdim)" eki yalnız (b) durumunda yazılır (madde 8).
+- **Devirde cevapsız kabul sorusu.** Yeniden açılan AT'nin provasında kayıtta cevapsız bir kabul `bitti`si vardı; kural
+  yalnız cevapsız `soru` girdilerini anıyordu. `open-team.md` 9: cevapsız `onay bekliyor` ve kabul bekleyen `bitti` de
+  kapatılmaz, koşulları bugünkü kuralla yeniden ölçülür; eksik varsa `durum · <girdi> geçersiz: <neden>` yazılır ve soru
+  eksik tamamlanınca yeniden sorulur. Aynı dosyada "Yeniden aç" kutusunun "Şimdi değil" açıklaması, eski sohbet
+  arşivdeyken yanlış yönlendirmesin diye iki durumu da söyler.
 
 Denenen (11 Aralık, ajan provası, gerçek kaydın 110 satırlık kopyasıyla, iki tur, sekiz durum): üst seviye istenen
 işçinin çağrısı ve kayıttan ölçümü (düşük çıkınca sunmama, yeniden başlatma, ikinci kez düşükte ve "?" ölçümde sorma);
@@ -1366,6 +1371,9 @@ borçlu dilimlerin denenmesi; ikinci aracın cevabı yokken `bitti` ve kabul kut
 "tamam" cevabından sonra cevap → `bitti` → kabul yazısı → kutu sırası; "engel" cevabında tek düzeltme; iki bekleyen
 dilime tek metin (kabul edilmişler girmez); kabul sorusunda "ikinci araç" alanı. Bağımsız denetçi (tek bakış): KOŞULLU,
 engel 0; beş önemli bulgusu işlendi.
+Yeniden başlatma da aynı gün iki rol ajanıyla, kaydın 117 satırlık kopyasında denendi: gelen kutusu sohbetinin açılışı,
+"Yeniden aç" kutusu ve AT'yi açması; yeni AT'nin devri, cevapsız kabul sorusunu yeniden açmadan önce ikinci araç metnini
+hazırlaması, borç girdisi ve işçi seviyesini eski oturum kaydından ölçmesi.
 
 Açık kalan (metin söylemiyor): ikinci aracın engeli hangi olayla kapanmış sayılır (düzeltme ve denetçinin ikinci
 bakışı mı, ikinci aracın yeni cevabı mı); borcun kapanış girdisinin biçimi ve kabul edilmiş dilimde canlı deneme kırmızı
