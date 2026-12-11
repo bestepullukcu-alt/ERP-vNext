@@ -1,0 +1,65 @@
+---
+status: kayıt — K-VIS-1…K-VIS-7 karara bağlandı (2026-12-12); OD-1…OD-14 açık (CT önerisi yazılı, sahip cevabı bekleniyor)
+opened: 2026-12-12
+module: MOD-0149
+work_package: MOD-0149-FU02 (CRM Account and Contact Row Visibility) — taslak paket `execution/domains/commercial-suite/module-packs/MOD-0149-FU02-crm-account-contact-row-visibility.md`
+decision_ids: K-VIS-1…K-VIS-7 (KARAR 2026-12-12); OD-1…OD-14 (açık)
+parent_record: yok (canlı bulgudan doğan yeni iş; Faz C kararlarına bağlı değil)
+---
+
+# MOD-0149-FU02 — Hesap ve kişi satır görünürlüğü: sahip kararları (2026-12-12)
+
+> **Karar sahibi:** commercial-suite sahibi (Beste). Kararlar CT oturumunda sohbetle verildi; CT yazıya geçirdi.
+> **Sınır:** Bu kayıt push, PR, birleştirme, kod ya da dağıtım izni değildir. Paket `draft`, `runtime_code_allowed: false`.
+
+## Kaynak — canlı bulgu (2026-12-12)
+
+- AZ temsilcisi Elmir (bölge atamaları: AZ-BAKU bölgesi, AZ-SUMQAYIT bölgesi, AZ ülkesi) `/CRM/Accounts` ekranında UZ
+  kurumlarını görüyor.
+- Kök neden (`origin/main` 0bbb6eb33): `GET api/crm/accounts` yalnız `[HasPermission("crm.account.read")]` taşır, satır
+  kapsamı yoktur (`services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/CRM/AccountController.cs:24-43`). Bölge
+  ve ülke çipleri yalnız süzgeçtir (`GetAccountListHandler.cs:119-159` `ResolveTerritoryCoverageScopeAsync`; çip yoksa
+  kapsam `null`). Kişiler aynı durumda (`ContactController.cs:25-37`). Temsilciye göre süzülen tek uç
+  `api/crm/visit-plan/my-accounts`'tır (`GetMyAccountsQuery.cs:129-162`).
+- Temsilci rolü `CrmUser`: `crm.account.read`, `crm.contact.read`, `crm.account-contact.read`
+  (`scripts/rbac/w6_cfg_role_matrix.json:19-33`; `ROL-VE-TEST-KULLANICISI.md:30-32`). Bugün `crm.account.read-all` ve
+  `crm.contact.read-all` anahtarı yoktur.
+- Kimlik geçidi: `verify_module_id.py . --check-id MOD-0149-FU02 --name "CRM Account and Contact Row Visibility" --parent MOD-0149`
+  → çıkış 0 (`OK  MOD-0149-FU02: proven against Blueprint/registry.`).
+
+## Kararlar (2026-12-12, sahip; CT oturumunda sohbetle)
+
+| Kimlik | Karar | Pakette |
+|---|---|---|
+| K-VIS-1 | Temsilci Hesaplar ve Kişiler'de (liste VE ayrıntı) yalnız **güncel** bölge atamalarının kapsadığı kurumları (kendi düğümleri, alt ağaç dahil — `RepTerritoryCoverage` / `AccountCurrentCoverageResolver` kuralı) ve bu kurumlara **etkin** bağlı kişileri görür. Kapsam dışı kayıt 404 döner (kiracı yalıtımındaki gibi: kapsam dışı = yok). | §4.1, AC-1…AC-4 |
+| K-VIS-2 | Ataması olmayan temsilci hiçbir şey görmez: liste boş, ayrıntı 404 (fail-closed; `DoctorInsightsVisibility` emsali). Bilinçli ayrılık: "benim kurumlarım" ucunun K-5 kuralı (atamasız ⇒ bütün kiracı) bu FU'da DEĞİŞMEZ; ileride hizalanıp hizalanmayacağı açık soru (OD-6). | §4.1, AC-5, AC-6, AC-14 |
+| K-VIS-3 | Ekip lideri (alt ağaç ataması taşıyan) ekibinin bölgelerini kendiliğinden görür (`TeamScopeResolver` kalıbı). | §4.1, AC-7 |
+| K-VIS-4 | Yeni izin anahtarları `crm.account.read-all` ve `crm.contact.read-all`; yalnız açık hibe (`ExplicitGrantOnlyPermissions`'a eklenir; Platform `CrmManifestProvider`'da tanımlanır); hibe ELLE, parametreli operatör betiğiyle (depoda kiracı kimliği yok). Hedef: yöneticiler, pazarlama, yönetici rolü ve öteki bölüm kullanıcıları (ör. tedarik zinciri, ön sipariş seçicileri). | §3.4, §14, AC-15, AC-16 |
+| K-VIS-5 | read-all kiracı geneli DEĞİLDİR: sahibi, çağıranın **birincil Platform koltuğunun tüzel kişiliği** ve onun **bütün alt şirketlerinin** ülkelerindeki kurumları görür (ön siparişteki yol: koltuk → `LegalEntityId` → MDM; alt şirketler MDM `ParentLegalEntityId` ile). `Account.CountryRef` ile `LegalEntity.CountryCode` karşılaştırması ülke sözlüğünü normalleştirerek yapılır. Kabul edilen sınır: aynı ülkede iki şirketimiz varsa ikisi de o ülkenin tamamını görür. Fail-closed: koltuk / tüzel kişilik yoksa görünür kayıt yok; Platform / MDM ulaşılamazsa 503 — kiracı geneline asla düşülmez. Birleşim kuralı: hem read-all hem bölge ataması olan kullanıcı ikisinin birleşimini görür. | §3.5, §4.1, §4.2, AC-17…AC-25 |
+| K-VIS-6 | Kapsam: bu FU **yalnız Hesaplar ve Kişiler** uçları ("önce yalnız Hesaplar ve Kişiler"). Kapsam içi uç listesi paketin §2 tablosudur. Servisler arası uçlar (`accounts/lookup`, `lookup-validation`, `ship-to`) DEĞİŞMEZ. Öteki yan kapılar (izin / tercih, segment ve kampanya hedefi, kişi uygunluğu, bölge hazırlığı, bölge modeli kurum atamaları, ziyaret QR, rota önizlemesi, `my-accounts/{id}/doctors` bölge dışı işareti, ön sipariş oluşturmada eczane denetimi) sonraki FU'ya yazılır. | §2, AC-13, §20 |
+| K-VIS-7 | Mobil de değişir ("mobil de değişmesi gerekir, bizim API'leri kullanıyorlar"). Kural sunucudadır; mobil listeler kendiliğinden daralır. Pakete mobil notu yazılır; kapsam dışı kurum / kişi 404 döndüğünde uygulama çökmez, nötr yer tutucu gösterir. | Mobil notu, AC-35 |
+
+CT varsayılanı olarak pakete yazılan ve sahip cevabı bekleyen kurallar aşağıdaki açık sorulardadır; her biri pakette
+"CT varsayılanı" diye işaretlidir.
+
+## Açık sorular (CT önerisi yazılı)
+
+| Kimlik | Soru | CT önerisi (pakette varsayılan) | Neden |
+|---|---|---|---|
+| OD-1 | read-all sahibinin birincil koltuğu yok, tüzel kişiliği yok ya da tüzel kişilik ağacında hiç ülke yok: ne görür? **TBD — sahip teyidi bekleniyor (2026-12-12).** Aynı gün çalışan ikinci bir ajan sahibin "Hepsi görür" dediğini bildirdi; bu yazılı kayıtta yok ve fail-closed ilkesiyle çelişiyor, CT yeniden teyit ediyor | **A (CT önerisi, pakette yazılı):** 422 değil; liste 200, yalnız bölge kısmı, `visibility.companyScope = no_company`; ayrıntı kapsam dışıysa 404. **B (bildirilen, teyitsiz):** read-all sahibi bütün kiracıyı görür | A: koltuk verisi eksik yönetici dar liste görür (canlıya çıkıştan önce koltuklar tamamlanmalı). B: eksik koltuk kaydı erişimi genişletir ve K-VIS-5'i (read-all kiracı geneli değil) deler; canlı hata koltuksuz yöneticilerde sürer. Her iki seçenekte: Platform / MDM sorulamazsa 503 `crm_visibility_company_unavailable`, asla kiracı geneli |
+| OD-2 | `CountryRef`'i boş ya da tanınmayan (2 harfli ISO kodu olmayan) kurum read-all sahibine görünsün mü? **TBD — sahip teyidi bekleniyor** (bildirilen "Hepsi görür" teyitsiz) | **A (CT önerisi, pakette yazılı):** hayır — yalnız bölge kapsamıyla görünür; E-0 bu kurumları sayar. **B (bildirilen, teyitsiz):** her read-all sahibine görünür | A: ülkesiz kurumlar yönetici seçicilerinde görünmez, veri düzeltmesi gerekir. B: ülkesi bilinmeyen (ör. UZ'deki) kurum her şirketin read-all sahibine açılır; boş alan erişimi genişletir |
+| OD-3 | Hiçbir kuruma etkin bağı olmayan kişi (yetim kişi) kime görünür? | **Kimseye** (K-VIS-1 ve K-VIS-5'in harfiyen okunuşu). E-0 yetim kişi sayısını ölçer; sayı büyükse sahip, read-all sahibine "kişinin kendi `CountryRef`'i şirket ülkelerindeyse görünür" ek kuralını seçebilir | Kişi görünürlüğü kurum üzerinden tanımlandı; yeni bir kural sahip kararıdır |
+| OD-4 | Görünür bir kaydın projeksiyonunda (kurumun kişileri, kişinin kurumları, kurum ilişkileri, hiyerarşi, 360 alt listeleri, kişi listesinin bölge sütunu) öteki tarafı görünmeyen satırlar? | **Gösterilmez** (satır ve adı yanıtta yok); hiyerarşide görünmeyen çocuğun dalı budanır | "Yalnız kapsadığı kurumları görür" (K-VIS-1). Yan etki: bölge ataması olmayan distribütör / depo, eczanenin "hizmet alır" ilişkisinde temsilciye görünmez (OD-12 ile bağlantılı) |
+| OD-5 | Yazma uçlarında yalnız yoldaki kayıt mı (`{id}`, `{accountId}`, `{contactId}`) denetlenir, gövdede adı geçen kayıt da mı (bağlanan kişi, ilişki hedefi, üst kurum)? | **Yalnız yoldaki kayıt.** Gövdedeki kayıt bugünkü gibi var olma ve kiracı denetiminden geçer | Kişi bir kuruma bağlanınca görünür olur; bağlanacak kişiyi de görünürlüğe bağlamak yeni kişinin hiç bağlanamaması demektir |
+| OD-6 | "Benim kurumlarım" (`my-accounts`) ve `filter-options` uçlarının atamasız ⇒ bütün kiracı kuralı (K-5) K-VIS-2 ile hizalansın mı? | **Bu FU'da hayır** (K-VIS-2 notu). Ayrı karar; hizalanırsa ziyaret planlama ve mobil "bölge dışı ekle" akışı da değişir | Kapsam K-VIS-6 ile Hesaplar ve Kişiler'e sınırlı |
+| OD-7 | Bölge ataması yokken kurum oluşturan kullanıcı, oluşturduğu kurumu hemen göremez (oluşturma 200, ayrıntı 404). Kabul mü? | **Kabul** — kurum bölge ataması (MOD-0151) ya da read-all ile görünür olur; mobil oluşturmadan sonra ayrıntıya gitmez, "oluşturuldu, bölgeye atanınca görünür" der | Oluşturanı ayrıcalıklı kılmak üçüncü bir görünürlük kuralı açar. `CrmUser` bugün `crm.account.create` taşımıyor (rol matrisi) |
+| OD-8 | Şirket ağacına hangi tüzel kişilikler girer? | **Silinmemiş bütün alt şirketler**, işletim durumundan (aktif / askıda / arşiv) bağımsız | Askıya alınmış bir iştirakin eski müşterileri yönetimce okunabilmeli; durum süzgeci ayrı karar |
+| OD-9 | Başarım eşiği | Yerel 97c5 verisinde (≈ 43 K kurum, ≈ 129 K kişi) ilk sayfa, temsilci / ekip lideri / read-all sahibi için ardışık 20 çağrıda p95 ≤ 1,5 sn; `explain` hiçbir dalda `COLLSCAN` göstermez | Eşik CT önerisidir; ölçüm DL-1 / DL-2 kanıtına girer |
+| OD-10 | Kişi içe aktarım şablonunun ve kişi dışa aktarımının "Kurumlar" sayfası (`includeAccounts`) kapsama girsin mi? (sahip listesinde yoktu) | **Evet**, aynı görünürlükle süzülür | Aynı kurum listesini ikinci bir yoldan bütün kiracı olarak verir (paket §2) |
+| OD-11 | Auth hizmetindeki değişiklik (iki izin satırı + `ExplicitGrantOnlyPermissions`) için Auth sahibinin izni (XMC-001) | İzin istenir; FU02'nin DL-2'si onay gelmeden başlamaz | Auth başka ekibin servisidir; önceki `read-all` anahtarları da aynı dosyaya CRM işleriyle eklendi (`ExplicitGrantOnlyPermissions.cs:73`, `:79`, `:87`) |
+| OD-12 | Dağıtım sırası: mobil ön sipariş akışı, `pickers/*` ucu yokken eczane ve depo listesini `api/crm/accounts`'tan alıyor. FU02 canlıya çıkınca bölgesi olmayan depolar temsilcinin depo listesinden düşer | **FU02, MOD-0168-FU01 seçici uçları canlıda olduktan sonra** dağıtılır (ya da aynı sürümde) | Aksi halde temsilci ön siparişte depo seçemez (paket §7, Mobil notu madde 4) |
+| OD-13 | read-all sahibinin MDM tüzel kişilik okuma izni (`mdm.legal-entities.read`) yoksa? | **503** (`crm_visibility_company_unavailable`) — MDM'nin 403'ü "sorulamadı" sayılır; hibe betiği rolde bu anahtar yoksa uyarı basar, kendisi vermez | Emsal F-MDM-PERM (MOD-0165-FU07). MDM anahtarını CRM betiği vermez (MDM'nin anahtarı) |
+| OD-14 | Temsilcinin yazma yetkisi (`crm.account.update`) görünürlük dışındaki kurumda 404 olur; mobil "müşteri düzenle" görünmeyen kurumda zaten açılamaz. Ek bir "yazma görünürlüğü" kuralı gerekli mi? | **Hayır** — yazma, okuma görünürlüğünü izler (K-VIS-6 CT varsayılanı) | Tek kural; ayrı yazma kapsamı yeni anahtar ister |
+
+Bağımsız inceleme (CT-APR-02) bu kayıttaki kararları ve açık soruları da okur. Paket `ready-for-dev`'e açık soru
+kalmadan geçmez.

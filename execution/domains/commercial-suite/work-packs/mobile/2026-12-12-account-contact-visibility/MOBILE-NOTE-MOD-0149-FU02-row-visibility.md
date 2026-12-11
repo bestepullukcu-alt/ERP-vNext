@@ -1,0 +1,60 @@
+---
+status: taslak — mobil ekibe HENÜZ İLETİLMEDİ
+updated: 2026-12-12
+audience: mobil ekip (Cihan) — Android, KMP shared, MyPossibility, iOS
+source: MOD-0149-FU02 paketinin "Mobil notu" bölümü (`execution/domains/commercial-suite/module-packs/MOD-0149-FU02-crm-account-contact-row-visibility.md`, dal docs/crm/mod0149-fu02-pack-01)
+---
+
+# CRM → mobil: müşteri ve kişi satır görünürlüğü (MOD-0149-FU02)
+
+> **Durum:** Paket `draft`; kod yazılmadı. Not, FU02 main'e girip canlıya çıktığında geçerli olur; o güne kadar bugünkü
+> davranış sürer. **Tek doğru kaynak pakettir.** Paket değişirse bu dosya paketin "Mobil notu" bölümünden yeniden
+> üretilir; aşağıdaki "Maddeler" o bölümle aynıdır. Ne zaman ve hangi sırayla iletileceğine Beste karar verir.
+>
+> **Neden:** canlıda (2026-12-12) AZ temsilcisi UZ müşterilerini görüyordu. Sahip kararı K-VIS-7'ye göre mobil de
+> değişir. Kural sunucuda olduğu için mobil listeler kendiliğinden daralır.
+>
+> **Açık karar:** bilgisi eksik read-all kullanıcısı ne görür (OD-1 / OD-2) sahip teyidi bekliyor. Cevap 5. maddedeki
+> `companyScope` değerlerini değiştirebilir; değişirse not yeniden üretilir.
+>
+> Atıflar salt okunur mobil kaynak kopyasından (`DitenMultiApp-master`). iOS kaynağı kopyada yok.
+
+## Sizden istenenler (özet)
+
+| # | Konu | İstenen | Madde |
+|---|---|---|---|
+| 1 | 404'e dayanıklılık | Müşteri / kişi ayrıntısı, 360 ve ad okumasında 404 gelirse uygulama çökmesin, nötr yer tutucu göstersin | 3 |
+| 2 | Boş listenin nedeni | `data.visibility.territoryStatus = unassigned` iken "bölge atamanız yok" metni | 5 |
+| 3 | Ön sipariş seçicisi | Eczane / depo için `pickers/*` yolu kullanılsın | 4 |
+| 4 | Yeni müşteri | Oluşturduktan sonra ayrıntıya gitmeyin | 7 |
+| 5 | iOS | Aynı çağrıların iOS karşılıklarını ve 404 davranışını ölçün | 8 |
+
+## Maddeler
+
+1. **Kural sunucuda.** Temsilci yalnız güncel bölge atamalarının kapsadığı müşterileri ve onlara etkin bağlı kişileri
+   alır; ekip lideri ekibininkileri de; ataması olmayan hiçbir şey almaz; `crm.account.read-all` / `crm.contact.read-all`
+   sahibi şirket ağacının ülkelerini alır. Uygulamada süzgeç yazmayın; sunucunun döndürdüğünü gösterin.
+2. **Davranışı değişen çağrılar.**
+   - Android CRM modülü (`CRM/src/main/java/com/diten/crm/lookup/data/api/`): `CrmLookupApi.kt:48` (müşteri listesi),
+     `:67` (müşteri ayrıntısı), `:71` (hiyerarşi), `:74` (müşterinin kişileri), `:78` (kişi arama), `:89` (kişi ayrıntısı),
+     `:99` (kişi listesi), `:115` (kişi 360), `:122` (kişinin müşterileri).
+   - Paylaşılan KMP istemcisi (`shared/src/commonMain/kotlin/com/diten/shared/network/`): `ErpCrmLookupClient.kt:59`,
+     `:72`, `:75`, `:78`, `:81`, `:87`, `:97`, `:108`, `:111` — aynı dokuz çağrı.
+   - MyPossibility: `PreOrderApi.kt:105` (`pickers/*` yokken eczane / depo seçicisinin geri düşüşü — `PreOrderWrite.kt:72`,
+     `:114`); `TargetNameApi.kt:17`, `:20`, `:24` (ziyaret satırındaki müşteri / kişi adı ve kişi araması).
+   - **Değişmeyen:** `api/crm/visit-plan/my-accounts` ve `api/crm/accounts/filter-options` (ziyaret planlamada
+     "müşteri ekle" bugünkü gibi çalışır).
+3. **Kapsam dışı kayıt = 404.** Müşteri / kişi ayrıntısı, hiyerarşi, 360 ve bağ uçları kapsam dışı kayıt için silinmiş
+   kayıttaki 404'ün aynısını döner. Uygulama çökmez; ziyaret satırında ad yerine nötr yer tutucu ("Bilinmeyen müşteri"
+   gibi kendi metniniz) gösterir, ayrıntıya gitmez. Yazma uçları da (müşteri düzenle) kapsam dışı kayıtta 404 döner.
+4. **Ön sipariş geri düşüşü.** Sunucuda `pickers/*` yokken eczane ve depo listesi `api/crm/accounts?accountType=…`'den
+   gelir; FU02 sonrası bu liste temsilcinin bölgesiyle daralır ve bölgesi olmayan depolar listeden düşer. CRM, FU02'yi
+   MOD-0168-FU01 seçicileri canlıdayken dağıtır (OD-12); uygulamanın `pickers/*` yolunu kullanması yeterlidir.
+5. **Boş liste ve neden.** Liste yanıtı eklemeli `data.visibility` taşır: `territoryStatus` (`assigned` | `unassigned` —
+   `my-accounts`'taki değerlerle aynı), `companyScope` (`none` | `resolved` | `no_company`), `countries`. Boş listede
+   `territoryStatus = unassigned` ise "bölge atamanız yok" metninizi gösterin. Alan yoksa (eski sunucu) bugünkü gibi davranın.
+6. **503 `crm_visibility_company_unavailable`.** Yalnız read-all sahiplerinde, Platform / MDM sorulamadığında; "tekrar
+   deneyin" gösterin. Temsilci bu kodu almaz.
+7. **Yeni müşteri.** Bölge ataması gelmeden oluşturulan müşteri oluşturana görünmez (OD-7): oluşturmadan sonra ayrıntıya
+   gitmeyin; "oluşturuldu, bölgeye atanınca listede görünür" deyin.
+8. **iOS.** Aynı uçları çağırıyorsa aynı maddeler geçerlidir; kaynak bu kopyada olmadığı için CRM ölçemedi.
