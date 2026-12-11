@@ -1,7 +1,6 @@
 # WORK PACKAGE — WP-MDM-COMP-UI · Rakip ürünler liste ekranı standarda geçer — 2026-12-12
 
-> **Durum: TASLAK** (CT, 2026-12-12). Kapsam kararı kullanıcının (aşağıda §0). Kod istemi §İstem'de; paket onaylanmadan
-> çalıştırılmaz.
+> **Durum: ONAYLI** (kullanıcı, 2026-12-12; §0 CT varsayılanları 1–4 aynen kabul). Kod istemi §İstem'de.
 >
 > - **Kaynak:** İş planı satırı MDM-COMP-UI (11 Ara, kullanıcı kararı: "Rakip ürünler sayfası standartlara uydurulur").
 > - **Ölçüm (CT, `0bbb6eb33`, 2026-12-12):**
@@ -24,7 +23,7 @@
 **Kullanıcı (2026-12-12):** Liste ekranı standart listeye çevrilir (yukarıdaki kapsam). Liste sayfalarında ortak standart
 tasarımın (mockup) önüne geçer; tasarımdan yalnız içerik, sütunlar ve metinler alınır.
 
-**CT (bu paketin varsayılanları; kullanıcı değiştirebilir):**
+**CT varsayılanları — kullanıcı onayladı (2026-12-12):**
 
 1. **Sunucu modu.** Rakip ürünler kiracının sınırsız ekleyebildiği bir kayıttır; kurala göre (`frontend-datatable-template.md`
    §Veri modeli) liste `data_mode: server` olur. Referans: **Golden Compact** ve aynı servisteki örnek **MDM Markalar**
@@ -172,7 +171,7 @@ Yok. Mobil rakip ürünleri MDM `lookup` ucundan okur; bu paket o uca dokunmaz.
 
 ## Açık konular
 - Form, detay, birleştirme ve öneri sayfalarının standarda çevrilmesi: iş planına "bilinen sapma" satırı (sonraki iş).
-- §0 CT varsayılanları (sunucu modu, dışa aktarma izni `read`, öneriler kart listesi) kullanıcı onayıyla kesinleşir.
+- MDM kısmını da bu paketin kod istemi yazar (rakip ürün kaydı WP-VW-W4'te bizim yazdığımız kod; kullanıcı kararı 2026-12-12).
 
 ## İstem (MDM-COMP-UI · tek istem)
 
