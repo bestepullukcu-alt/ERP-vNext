@@ -18,7 +18,7 @@ branch: feature/crm/mod-0155-fu09-visit-mobile-contract-alignment
 started: 2026-12-07
 target: TBD (sahip onayı + CT-APR-02 bağımsız inceleme + ready-for-dev geçişi sonrası; birleşme FU08 ve MOD-0162-FU06'dan sonra — K-FC-16)
 form_field_count: 0
-decision_ids: [K-FC-1, K-FC-2, K-FC-3, K-FC-4, K-FC-5, K-FC-6, K-FC-7, K-FC-12, K-FC-13, K-FC-16, K-FU09-1, K-FU09-2, K-FU09-3, K-FU09-4, K-FU09-5, K-FU09-6]
+decision_ids: [K-FC-1, K-FC-2, K-FC-3, K-FC-4, K-FC-5, K-FC-6, K-FC-7, K-FC-12, K-FC-13, K-FC-16, K-FU09-1, K-FU09-2, K-FU09-3, K-FU09-4, K-FU09-5, K-FU09-6, K-FU09-7]
 predecessor: MOD-0155-FU01 (PlannedVisit, onay, iptal) · MOD-0155-FU02 (rapor, 48 saat kuralı, VisitWorkStatus) · WP-VW-W3 / W3E (yürütme, konum, fotoğraf, QR) · WP-VW-W4 (rapor v2, rakip kullanımı) · WP-VW-W5 (bildirim ayarı)
 consumers: mobil uygulamalar (Android, iOS — Cihan'ın ekibi) · Web (değişmeden; yalnız eklemeli alanları görür)
 dependencies:
@@ -47,6 +47,11 @@ dependencies:
 > 8993d858e). Tüm kod atıfları `origin/main` 108e6137e'den ölçüldü (2026-12-07); üçüncü turun (K-FU09-5, K-FU09-6, inceleme
 > F-1…F-9) yeni atıfları `origin/main` 6b1be4f2d'den ölçüldü (2026-12-08; dokunulan CRM ve Platform dosyaları 108e6137e ile
 > aynı — `git diff --stat 108e6137e 6b1be4f2d -- services/Diten.CrmService services/Diten.Platform tests/architecture` boş).
+>
+> **Dördüncü tur (2026-12-09).** Mobilin 8 Aralık sorusu 11 üzerine sahip kararı K-FU09-7 (Beste, 2026-12-09): sözleşme
+> ucu uzaktan başlatılabilen türleri `remoteAllowedVisitTypes` olarak döner; mobil "Uzaktan" seçeneğini bu listeye göre
+> gösterir, listeyi koda gömmez (§3.1, M-4, AC-9, S-51, Mobil notu madde 2). Atıflar `origin/main` a728bdab6'dan ölçüldü
+> (`VisitExecutionModels.cs:104-131` değişmedi).
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -127,7 +132,7 @@ da mevcut bir sorgunun eklemeli parametresidir. Üç mevcut yazma komutu merkezi
 | Handler | `StartVisitExecutionHandler` (`VisitExecutionCommandHandlers.cs:106-180`) | muaf uzak başlangıçta konum kuralı (`:138-144`) ve fotoğraf kuralı (`:170-175`) uygulanmaz; konum kaydı §4.1'deki gibi yazılır. Koordinat biçim denetimi (`:120-124`), QR (uzakta zaten `not_applicable`, `VisitQrVerifier.cs:67`) ve cihaz beyanı (`:164-168`) AYNEN |
 | Sabit | `VisitLocationStatus.Remote = "remote"` + yeni `VisitLocationStatus.All` (`VisitExecution.cs:298-305`) | kapalı küme: `ok`, `far`, `missing`, `inaccurate`, `account_unknown`, `remote` |
 | Sabit | `VisitExecutionErrorCodes.RemoteNotAllowed = "visit_remote_not_allowed"` (409) + `All`'a ekleme (`VisitExecutionContract.cs:22-73`) | mobil sözleşme `GET api/crm/visit-execution/contract` `errorCodes`'ta görür |
-| DTO | `VisitExecutionContractDto` (`VisitExecutionModels.cs:104-131`) eklemeli `LocationStatuses` | sözleşme ucu `VisitLocationStatus.All`'u döner (`VisitExecutionQueryHandlers.cs:44-59` kalıbı) |
+| DTO | `VisitExecutionContractDto` (`VisitExecutionModels.cs:104-131`) eklemeli `LocationStatuses` ve `RemoteAllowedVisitTypes` (sonda, isteğe bağlı parametre — W3E alanlarının kalıbı; K-FU09-7) | sözleşme ucu `VisitLocationStatus.All`'u ve kapının kullandığı **aynı** `VisitExecutionRules.RemoteExemptVisitTypes` kümesini döner (`VisitExecutionQueryHandlers.cs:44-59` kalıbı); ikinci bir liste yazılmaz |
 
 ### 3.2 Planlı ziyaret
 
@@ -299,7 +304,7 @@ Bu tablo kapalıdır: FU09 mobil sözleşmeye bunların dışında bir şey ekle
 | M-1 | `POST api/crm/visit-execution/start`, `POST …/qr-check` | uzak üç tür dışında planlanmış ziyaret (`field-visit`, `event`, türsüz — plansız `source=unplanned` kayıt dahil, §4.1) `kind=remote` | `visit_remote_not_allowed` (yeni) | 409 | DL-1 |
 | M-2 | `start` yanıtı ve yürütmeyi döndüren okumalar (`GET …/visit-execution/by-plan/{id}`, `finish` — `VisitExecutionController.cs:34`, `:48`, `:126`) `location.status` | yeni kapalı değer; saklanır, uzaktan başlatılmış yürütmeyi okuyan her istemci görür. **Eski istemci riski:** `remote`'u tanımayan sürüm bilinmeyen değerle karşılaşır — Mobil notu madde 2 (asgari sürüm) | `remote` (yeni) | 200 | DL-1 |
 | M-3 | `start` | uzak tür + `remote`: `visit_photo_required`, `visit_location_required` / `_too_far` / `_inaccurate`, `visit_account_location_unknown` artık dönmez | — | 200 | DL-1 |
-| M-4 | `GET api/crm/visit-execution/contract` | eklemeli `locationStatuses`; `errorCodes`'a M-1 | `ok`, `far`, `missing`, `inaccurate`, `account_unknown`, `remote` | 200 | DL-1 |
+| M-4 | `GET api/crm/visit-execution/contract` | eklemeli `locationStatuses` ve `remoteAllowedVisitTypes` (K-FU09-7); `errorCodes`'a M-1 | `locationStatuses`: `ok`, `far`, `missing`, `inaccurate`, `account_unknown`, `remote`; `remoteAllowedVisitTypes`: `remote-visit`, `phone`, `digital-detailing` | 200 | DL-1 |
 | M-5 | `POST api/crm/planned-visits/{id}/confirm` | planlanan gün < bugün (UTC) | `visit_confirm_past_day` (yeni) | 409 | DL-2 |
 | M-6 | `GET api/crm/planned-visits` | satıra eklemeli `workStatus`, `reportDeadline` | ayrıntıdakiyle aynı | 200 | DL-2 |
 | M-7 | `GET api/crm/visit-report` | eklemeli `from`, `to`, `page`, `pageSize` | `visit_report_list_query_invalid` (yeni) | 400 | DL-3 |
@@ -508,7 +513,7 @@ Karar: Gateway değişikliği **gereksiz**.
 - [ ] AC-6 (zorunlu) — Muaf uzak başlangıçta gönderilen geçerli koordinat, doğruluk ve `locationError` kaydedilir, `distanceMeters` `null`; bozuk koordinat (yalnız enlem) 400 `visit_capture_invalid` (aynen) (S-8).
 - [ ] AC-7 (zorunlu) — `POST api/crm/visit-execution/qr-check` aynı kapıyı kullanır: `field-visit` + `remote` 409 `visit_remote_not_allowed`; `remote-visit` + `remote` bugünkü gibi `not_applicable` (iki ayrı test) (S-9).
 - [ ] AC-8 (zorunlu) — K-FU09-1: uzak üç tür dışındaki her plan türü `kind=remote` ile başlatılınca 409 `visit_remote_not_allowed` döner ve hiçbir şey yazılmaz; `event`, boş `VisitType` ve kümede olmayan bir tür (depoya doğrudan tohumlanan `webinar`) için üç ayrı test; aynı `event` planı `kind=in_person` ile ve geçerli konumla 200 (farklı-çift) (S-10).
-- [ ] AC-9 (zorunlu) — `GET api/crm/visit-execution/contract` yanıtında `errorCodes` `visit_remote_not_allowed`'ı içerir ve `locationStatuses` tam olarak `ok`, `far`, `missing`, `inaccurate`, `account_unknown`, `remote` kümesidir (eksik ya da fazla değer yok) (S-11).
+- [ ] AC-9 (zorunlu) — `GET api/crm/visit-execution/contract` yanıtında `errorCodes` `visit_remote_not_allowed`'ı içerir ve `locationStatuses` tam olarak `ok`, `far`, `missing`, `inaccurate`, `account_unknown`, `remote` kümesidir (eksik ya da fazla değer yok) (S-11). Aynı yanıtta `remoteAllowedVisitTypes` tam olarak `VisitExecutionRules.RemoteExemptVisitTypes` kümesidir (bugün `remote-visit`, `phone`, `digital-detailing`); test listeyi sabitten okur ve listedeki her tür için `kind=remote` başlangıcının 409 almadığını, listede olmayan `field-visit` için 409 `visit_remote_not_allowed` aldığını aynı testte doğrular (K-FU09-7, S-51).
 - [ ] AC-10 (zorunlu) — Başlangıçta kiracı ve yetki aynen: başka kiracının plan kimliği 404, aynı kimlik sahibine 200 (farklı-çift); başka temsilcinin planı 404 / read-all sahibine 403 `resource_not_caller`; `start` ve `qr-check` eylemleri `[HasPermission("crm.visit-execution.record")]` taşır (yansıma testi) (S-12).
 - [ ] AC-11 (zorunlu) — `POST api/crm/planned-visits/{id}/confirm` planlanan günü bugünden (UTC) önce olan planda 409 `visit_confirm_past_day` döner; plan `planned` kalır, `Version` ve rıza kaydı değişmez (depo çağrılmaz). Saat 2026-12-08T00:00:01Z'de 2026-12-07 planı 409 (sınır testi) (S-13, S-14).
 - [ ] AC-12 (zorunlu) — Aynı saatte bugünün (2026-12-08) planı 200 ve `confirmed`; yarının planı 200 (iki ayrı test; AC-11 ile farklı-çift) (S-13).
@@ -609,6 +614,7 @@ süresi testleri) ve `VisitPlanning/VisitPlanningTests.cs` (yalnız `The_mobile_
 | S-48 | Parçalamayı kaldırmak (1.201 kimlik tek çağrıda), parça boyunu 500'ün üstüne çıkarmak ya da satır başına okumak | `PlannedVisitFu09ListWorkStatusTests.Bulk_reads_are_chunked_at_500_ids` (AC-42) |
 | S-49 | Yeni iki alanı satırın sonuna değil ortasına eklemek, sıralarını değiştirmek ya da şekil testini `list[^8..]` bırakıp yeni adları denetlememek | `VisitPlanningTests.The_mobile_planned_visit_contract_only_gains_trailing_fields` (güncellenmiş: uzunluk 36, `list[^10..^2]`, `list[^2..]`) (AC-43) |
 | S-50 | Doğrulayıcıyı biçim denetiminden önce ya da ilk yazımdan sonra çağırmak; `completed` dışı yola da koymak | `VisitReportFu09CodeValidationTests.Submit_format_error_wins_and_reader_not_called`, `.Amend_format_error_wins_and_reader_not_called`, `.Unknown_code_refused_before_any_write`, `.Missed_outcome_does_not_read_the_set` (AC-44) |
+| S-51 | `remoteAllowedVisitTypes`'ı kapının kümesinden değil ayrı bir listeden doldurmak, bir türü düşürmek ya da alanı kaldırmak | `VisitExecutionFu09RemoteStartTests.Contract_remote_allowed_types_match_the_gate` (AC-9; sabotajda liste ile kapı ayrışır → kırmızı) |
 
 ### 17.2 Diğer testler
 
@@ -641,9 +647,10 @@ süresi testleri) ve `VisitPlanning/VisitPlanningTests.cs` (yalnız `The_mobile_
 - [x] **K-FU09-5 (kapalı — Beste, 2026-12-08; inceleme F-1):** dağıtım sırası Platform → CRM pakette ve sürüm notu
   maddesinde; "tüketilemez" set işareti 5 dk sonra kendiliğinden düşer (süre paket yazarının önerisi, karar süreyi yazara
   bıraktı), CRM yeniden başlatılmaz; işaretliyken v1 davranışı yazılı — §3.4, §4.4, §7, §8, AC-39, AC-40, S-44…S-46.
+- [x] **K-FU09-7 (kapalı — Beste, 2026-12-09; mobil soru 11, 8 Aralık belgesi):** sözleşme ucu uzaktan başlatılabilen türleri `remoteAllowedVisitTypes` olarak döner (kapının kümesiyle aynı kaynak); mobil seçeneği bu listeye göre gösterir, sabit gömmez — §3.1, M-4, AC-9, S-51, Mobil notu madde 2. Kayıt: `docs/records/decisions/2026-12/crm-mobile-answers-2026-12-09-owner-decisions.md`.
 - [x] **K-FU09-6 (kapalı — Beste, 2026-12-08; inceleme F-7):** §19 "kararın doldurduğu boşluklar" listesi kabul edildi;
   Handoff'taki onay satırı kaldırıldı — §19.
-- [x] Bekleyen sahip kararı yok: K-FC-1…K-FC-17 ve K-FU09-1…K-FU09-6 karar kaydında kapalı. Kalanlar karar değil süreç
+- [x] Bekleyen sahip kararı yok: K-FC-1…K-FC-17 ve K-FU09-1…K-FU09-7 karar kaydında kapalı. Kalanlar karar değil süreç
   adımıdır (aşağıdaki iki satır) ve dış bağımlılıktır (tablo).
 - [ ] CT-APR-02 bağımsız inceleme (UYGUN ya da açık engel yok) + CT-APR-01 onay satırı.
 - [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
@@ -774,8 +781,10 @@ istisna satırı yok. Birleşme sırası §18.
    tabidir: uzaktan başlatılacaksa yaratırken `visitType` olarak `remote-visit`, `phone` ya da `digital-detailing` gönderin;
    türsüz plansız kayıt `kind=remote` ile 409 alır. Cihaz beyanını uzak ziyarette de göndermeye devam edin (kayıt edilir, ret
    sebebi değil). QR ön kontrolü (`qr-check`) başlangıçla aynı cevabı verir.
-2. **Sözleşme ucu ve eski sürümler.** `GET api/crm/visit-execution/contract` yanıtı `locationStatuses` listesini (6 değer)
-   ve `errorCodes`'ta yeni kodu taşır; sabit gömmeyin, buradan okuyun. `location.status = "remote"` saklanır: uzaktan
+2. **Sözleşme ucu ve eski sürümler.** `GET api/crm/visit-execution/contract` yanıtı `locationStatuses` listesini (6 değer),
+   uzaktan başlatılabilen türleri `remoteAllowedVisitTypes` (bugün `remote-visit`, `phone`, `digital-detailing`; K-FU09-7)
+   ve `errorCodes`'ta yeni kodu taşır; sabit gömmeyin, buradan okuyun. "Uzaktan" seçeneğini yalnız planın türü bu listede
+   ise gösterin; alan gelmiyorsa (FU09 öncesi sunucu) seçeneği bugünkü gibi gösterin. `location.status = "remote"` saklanır: uzaktan
    başlatılmış yürütmeyi okuyan her istemci (`start`, `finish`, `by-plan`) bu değeri görür — yöneticinin ya da başka bir
    cihazın eski sürümü dahil. Kapalı kümeyi uygulamaya gömmüş eski sürüm bilinmeyen değerde çökebilir ya da yanlış durum
    gösterebilir; CRM'de istemci sürümü kapısı YOK (`appVersion` yalnız cihaz kanıtı olarak kaydedilir —
@@ -811,7 +820,7 @@ istisna satırı yok. Birleşme sırası §18.
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-1 | Başlangıç kuralları — uzak muafiyet, `field-visit` + `remote` 409, `location.status = remote`, sözleşme eki, kiracı ve yetki sabitleme, plansız + türsüz uzak başlangıç (AC-1…AC-10, AC-37 yürütme kodu, AC-41; S-1…S-12, S-40 yürütme parçası, S-47) — çekirdek | Başlangıç kuralları, Uzak başlangıç ve konum kaydı, Mobil sözleşme değişiklikleri — kapalı tablo, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events (Denetlenen Olaylar), Mobil notu (mobil ekip — Cihan) | CT-E2 + mobil ekip teyidi (E4: mobil uygulamadan bir uzak, bir saha başlangıcı) | plan kimliği yok | plan satırı yok |
+| DL-1 | Başlangıç kuralları — uzak muafiyet, `field-visit` + `remote` 409, `location.status = remote`, sözleşme eki, kiracı ve yetki sabitleme, plansız + türsüz uzak başlangıç (AC-1…AC-10, AC-37 yürütme kodu, AC-41; S-1…S-12, S-40 yürütme parçası, S-47, S-51) — çekirdek | Başlangıç kuralları, Uzak başlangıç ve konum kaydı, Mobil sözleşme değişiklikleri — kapalı tablo, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events (Denetlenen Olaylar), Mobil notu (mobil ekip — Cihan) | CT-E2 + mobil ekip teyidi (E4: mobil uygulamadan bir uzak, bir saha başlangıcı) | plan kimliği yok | plan satırı yok |
 | DL-2 | Planlı ziyaret — DL-1'den bağımsız; günü geçen onay 409, onayın merkezi denetimi ve defter satırı, liste satırına `workStatus` / `reportDeadline`, 500 kimlikli toplu okuma, mobil şekil testi (AC-11…AC-17, AC-37 çalışma alanı kodu, AC-42, AC-43; S-13…S-19, S-40 parçası, S-41, S-48, S-49) | Planlı ziyaret, Planlı ziyaret liste satırı, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events (Denetlenen Olaylar) | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-3 | Rapor — DL-1'den bağımsız; P-4 tarih / sayfa, P-3 "hepsi" kipi + ad / firma, §5-9 kod doğrulaması ve yayım okuyucusu, gönderme / düzeltme denetimi, süreli "tüketilemez" işareti ve dağıtım sırası, doğrulayıcı yeri (AC-18…AC-32, AC-36, AC-37 rapor kodları, AC-38, AC-39, AC-40, AC-44; S-20…S-35, S-39, S-40 parçası, S-41…S-46, S-50); Platform set listesine iki kod (K-FU09-3); Platform → CRM sırası (K-FU09-5) | Rapor listesi ve rakip kullanımı, Rapor kod doğrulaması, Rapor listesi ve rakip kullanımı kuralları, Rapor kodları (§5-9), Dependencies, Runtime Constraints, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events (Denetlenen Olaylar) | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-4 | Bildirim ayarı maskesi — DL-1'den bağımsız (AC-33…AC-35; S-36…S-38) | Bildirim ayarı maskesi, Posta adresi maskesi, Authorization Convention, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |

@@ -9,6 +9,7 @@ using Diten.Shared.Core;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Diten.ProcurementService.Api.Controllers;
 
@@ -26,6 +27,7 @@ namespace Diten.ProcurementService.Api.Controllers;
 public sealed class SourcingController : CustomBaseController
 {
     private const string IdempotencyKeyHeader = "Idempotency-Key";
+    private const string IfMatchHeader = "If-Match";
 
     private readonly IMediator _mediator;
 
@@ -152,6 +154,30 @@ public sealed class SourcingController : CustomBaseController
             rfxId,
             body.AwardedBidId,
             body.Rationale,
+            ReadHeader(IdempotencyKeyHeader));
+
+        var response = await _mediator.Send(command, cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
+    /// recordBidEvaluation — MOD-0145 DL-6 (P-4, M-5, V-3, H-7): POST /events/{rfxId}/bids/{bidId}/evaluation, body
+    /// <c>{ evaluationScore }</c>, <c>If-Match</c> (the bid's version) and <c>Idempotency-Key</c> required. Headers and body are
+    /// passed raw; the handler answers 403 → 404 → 409 → 422. An empty body reaches the handler (Revizyon 7 F-5: 422, not 400).
+    /// </summary>
+    [HttpPost("events/{rfxId}/bids/{bidId}/evaluation")]
+    [HasPermission("procurement.sourcing.evaluate")]
+    public async Task<IActionResult> RecordEvaluation(
+        string rfxId,
+        string bidId,
+        [FromBody(EmptyBodyBehavior = EmptyBodyBehavior.Allow)] BidEvaluationRequest? body,
+        CancellationToken cancellationToken)
+    {
+        var command = new RecordBidEvaluationCommand(
+            rfxId,
+            bidId,
+            body?.EvaluationScore,
+            ReadHeader(IfMatchHeader),
             ReadHeader(IdempotencyKeyHeader));
 
         var response = await _mediator.Send(command, cancellationToken);

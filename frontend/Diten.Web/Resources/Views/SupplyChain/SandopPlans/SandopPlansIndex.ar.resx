@@ -43,6 +43,7 @@
   <data name="DecidedAt" xml:space="preserve"><value>وقت القرار</value></data>
   <data name="SignOffNeedsSnapshot" xml:space="preserve"><value>التقط لقطة قبل تسجيل الاعتماد.</value></data>
   <data name="SignOffFinalNote" xml:space="preserve"><value>الاعتماد المسجَّل نهائي ولا يمكن تعديله أو حذفه.</value></data>
+  <data name="SignOffCurrentSnapshotNote" xml:space="preserve"><value>الاعتمادات على اللقطة الحالية وحدها تعتمد الخطة أو ترفضها.</value></data>
   <data name="RoleDemandPlanning" xml:space="preserve"><value>تخطيط الطلب</value></data>
   <data name="RoleSupplyPlanning" xml:space="preserve"><value>تخطيط التوريد</value></data>
   <data name="RoleFinance" xml:space="preserve"><value>المالية</value></data>
@@ -72,6 +73,8 @@
   <data name="ErrSandopPlanStateConflict" xml:space="preserve"><value>تغيّرت الخطة في هذه الأثناء ولم يعد هذا الإجراء ممكنًا. تمت إعادة تحميل الخطة.</value></data>
   <data name="ErrSandopSignOffStateConflict" xml:space="preserve"><value>لا يمكن تسجيل الاعتمادات إلا أثناء مراجعة الخطة. تمت إعادة تحميل الخطة.</value></data>
   <data name="ErrSignOffAlreadyRecorded" xml:space="preserve"><value>يوجد اعتماد مسجَّل بالفعل لهذا الدور وهذه اللقطة. يبقى القرار الأول كما هو.</value></data>
+  <data name="ErrSignOffSameActor" xml:space="preserve"><value>لقد اعتمدت هذه اللقطة بالفعل بدور آخر.</value></data>
+  <data name="ErrSignOffRoleForbidden" xml:space="preserve"><value>ليس لديك صلاحية الاعتماد نيابةً عن هذا الدور.</value></data>
   <data name="ErrInvalidSnapshotReference" xml:space="preserve"><value>اللقطة المحددة لا تنتمي إلى هذه الخطة.</value></data>
   <data name="ErrInvalidDemandReference" xml:space="preserve"><value>مرجع خطة الطلب غير صالح. تحقق من بيانات خطة الطلب.</value></data>
   <data name="ErrIdempotencyKeyReused" xml:space="preserve"><value>تم استلام هذا الطلب بالفعل بقيم مختلفة. لتقديم طلب مختلف، أغلق هذا النموذج وافتح نموذجًا جديدًا.</value></data>

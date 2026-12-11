@@ -43,6 +43,7 @@
   <data name="DecidedAt" xml:space="preserve"><value>决定时间</value></data>
   <data name="SignOffNeedsSnapshot" xml:space="preserve"><value>记录签核前请先捕获快照。</value></data>
   <data name="SignOffFinalNote" xml:space="preserve"><value>签核一经记录即为最终结果，无法修改或删除。</value></data>
+  <data name="SignOffCurrentSnapshotNote" xml:space="preserve"><value>只有对当前快照的签核才会批准或拒绝该计划。</value></data>
   <data name="RoleDemandPlanning" xml:space="preserve"><value>需求计划</value></data>
   <data name="RoleSupplyPlanning" xml:space="preserve"><value>供应计划</value></data>
   <data name="RoleFinance" xml:space="preserve"><value>财务</value></data>
@@ -72,6 +73,8 @@
   <data name="ErrSandopPlanStateConflict" xml:space="preserve"><value>计划已在此期间发生变化，无法再执行此操作。计划已重新加载。</value></data>
   <data name="ErrSandopSignOffStateConflict" xml:space="preserve"><value>仅当计划处于审核中时才能记录签核。计划已重新加载。</value></data>
   <data name="ErrSignOffAlreadyRecorded" xml:space="preserve"><value>此角色和快照已有签核记录。首次决定保持不变。</value></data>
+  <data name="ErrSignOffSameActor" xml:space="preserve"><value>您已以其他角色签核过此快照。</value></data>
+  <data name="ErrSignOffRoleForbidden" xml:space="preserve"><value>您无权以此角色的名义签核。</value></data>
   <data name="ErrInvalidSnapshotReference" xml:space="preserve"><value>所选快照不属于此计划。</value></data>
   <data name="ErrInvalidDemandReference" xml:space="preserve"><value>需求计划引用无效。请检查需求计划信息。</value></data>
   <data name="ErrIdempotencyKeyReused" xml:space="preserve"><value>此请求已使用不同的值接收。如需提交不同的请求，请关闭此表单并打开新表单。</value></data>

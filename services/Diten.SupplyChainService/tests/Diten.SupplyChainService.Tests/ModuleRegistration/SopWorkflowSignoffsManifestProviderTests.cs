@@ -47,24 +47,43 @@ public sealed class SopWorkflowSignoffsManifestProviderTests
         Assert.Equal("bx-check-double", Manifest.Icon);
     }
 
-    [Fact] // M-02
+    // DL-4 (pack §27.3, AC-SG02): the five sign-off role keys are API permissions — the role is chosen in the form, so they are
+    // neither pages nor buttons. The allow-list is exactly these five; anything else must be a page or an action.
+    private static readonly HashSet<string> ApiOnlyAllowList = new(StringComparer.Ordinal)
+    {
+        "supplychain.sandop-plans.sign-off.demand-planning.record", "supplychain.sandop-plans.sign-off.supply-planning.record",
+        "supplychain.sandop-plans.sign-off.finance.record", "supplychain.sandop-plans.sign-off.operations.record",
+        "supplychain.sandop-plans.sign-off.executive.record"
+    };
+
+    [Fact] // M-02 — manifest → constant, ApiPermissions included (AC-SG02)
     public void M02_Every_manifest_key_is_a_reflected_SandopPermissions_constant()
     {
-        Assert.Equal(4, EnforcedPermissions.Count);
+        Assert.Equal(9, EnforcedPermissions.Count);
         foreach (var page in Manifest.Pages)
         {
             Assert.Contains(page.RequiredPermission, EnforcedPermissions);
             Assert.All(page.Actions, action => Assert.Contains(action.PermissionKey, EnforcedPermissions));
         }
+        Assert.NotNull(Manifest.ApiPermissions);
+        Assert.All(Manifest.ApiPermissions!, permission =>
+        {
+            Assert.Contains(permission.PermissionKey, EnforcedPermissions);
+            Assert.False(string.IsNullOrWhiteSpace(permission.DisplayName));
+            Assert.Equal("Tenant", permission.Scope);
+        });
     }
 
-    [Fact] // M-03 — none on an API-only allow-list: all four constants are modeled
+    [Fact] // M-03 — constant → manifest page/action, or the reasoned API-only allow-list (exactly the five role keys, AC-SG02)
     public void M03_Every_reflected_key_is_modeled()
     {
         var modeled = Manifest.Pages
             .SelectMany(p => p.Actions.Select(a => a.PermissionKey).Append(p.RequiredPermission))
             .ToHashSet(StringComparer.Ordinal);
-        Assert.All(EnforcedPermissions, key => Assert.True(modeled.Contains(key), $"'{key}' is enforced by the API but not modeled."));
+        var apiOnly = (Manifest.ApiPermissions ?? []).Select(a => a.PermissionKey).ToHashSet(StringComparer.Ordinal);
+        Assert.True(apiOnly.SetEquals(ApiOnlyAllowList), "ApiPermissions must be exactly the five sign-off role keys: " + string.Join(", ", apiOnly));
+        Assert.Empty(modeled.Intersect(apiOnly));
+        Assert.All(EnforcedPermissions, key => Assert.True(modeled.Contains(key) || apiOnly.Contains(key), $"'{key}' is enforced by the API but not modeled."));
     }
 
     [Fact] // M-04

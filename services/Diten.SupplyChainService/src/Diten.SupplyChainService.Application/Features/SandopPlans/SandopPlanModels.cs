@@ -1,7 +1,9 @@
 using System.Text.Json;
 using Diten.SupplyChainService.Domain.Features.SandopPlans;
 namespace Diten.SupplyChainService.Application.Features.SandopPlans;
-public sealed record SandopCommandContext(SandopScope Scope,string Key,Guid Correlation);
+// DL-4 (pack §27.3, §27.6 step 9): SignOffRoles is the set of roles the caller's token may sign for, resolved by the gate from
+// the permission claims (.sign-off.record → all five, otherwise the held role keys). Null or empty refuses every role.
+public sealed record SandopCommandContext(SandopScope Scope,string Key,Guid Correlation,IReadOnlySet<string>? SignOffRoles=null);
 public sealed record SandopQueryContext(SandopScope Scope,Guid Correlation);
 public static class SandopWire
 {

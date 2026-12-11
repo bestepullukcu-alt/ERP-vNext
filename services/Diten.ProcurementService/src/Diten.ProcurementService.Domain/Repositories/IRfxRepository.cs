@@ -57,6 +57,37 @@ public interface IRfxRepository
 
     /// <summary>Idempotency-Key ile bid replay tespiti (tenant+LE filtreli).</summary>
     Task<Bid?> GetBidByIdempotencyKeyAsync(string idempotencyKey, CancellationToken cancellationToken = default);
+
+    // ── MOD-0145 DL-6 (pack §8, §21; H-7, Revizyon 8 F-2) ──────────────────────────────────────────────
+    /// <summary>
+    /// The score write: in ONE Mongo transaction, FIRST the bid (only while its version is <paramref name="expectedBidVersion"/>;
+    /// version + 1), THEN — when <paramref name="rfxToEvaluating"/> is given (the first score: Published → Evaluating) — the RFx
+    /// (only while its version is <paramref name="expectedRfxVersion"/>; version + 1), then the running marked command's
+    /// central-audit row. A bid write that changes nothing → <see cref="BidEvaluationWrite.BidConflict"/>, an RFx write that
+    /// changes nothing → <see cref="BidEvaluationWrite.RfxConflict"/>; either way the transaction is aborted and nothing is written.
+    /// </summary>
+    Task<BidEvaluationWrite> RecordBidEvaluationAsync(Bid bid, int expectedBidVersion, RfxEvent? rfxToEvaluating, int expectedRfxVersion,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// The award write: the RFx (award decision, Awarded, the embedded RfxAwarded record) only while its version is
+    /// <paramref name="expectedVersion"/> (version + 1), together with the running marked command's central-audit row in ONE
+    /// Mongo transaction. A version mismatch writes nothing and files nothing → false.
+    /// </summary>
+    Task<bool> AwardAsync(RfxEvent entity, int expectedVersion, CancellationToken cancellationToken = default);
+}
+
+/// <summary>MOD-0145 DL-6 — the outcome of <see cref="IRfxRepository.RecordBidEvaluationAsync"/>.</summary>
+public enum BidEvaluationWrite
+{
+    /// <summary>The bid (and on the first score the RFx) and the audit row are committed.</summary>
+    Written = 0,
+
+    /// <summary>The bid's version moved (another score won) — nothing written; the handler answers 409 CONCURRENCY_CONFLICT.</summary>
+    BidConflict = 1,
+
+    /// <summary>The RFx's version moved (another first score / an award won) — nothing written; 409 INVALID_STATE.</summary>
+    RfxConflict = 2
 }
 
 /// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0145 DL-5) — the list's filters: the statuses (any of), the RFx types (any of) and the search text.</summary>
