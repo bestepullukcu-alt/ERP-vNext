@@ -11,8 +11,8 @@ shell: none
 golden_reference: none (yeni ya da değişen ekran yok; iki seçici okuma ucu, bir yazma komutu, bir başlık kuralı, bir görünürlük düzeltmesi — Golden DataTable yüzeyi değil, `verify_datatable_page` gerekmez)
 data_mode: n/a (liste ekranı yok)
 entity_base: n/a (yeni entity yok; `PreOrder`'a eklemeli bir alt belge — §4.3)
-status: draft
-runtime_code_allowed: false
+status: ready-for-dev
+runtime_code_allowed: true
 owner: module-pack-author
 branch: feature/crm/mod-0168-fu01-pre-order-mobile-hardening
 started: 2026-12-09
@@ -32,9 +32,10 @@ dependencies:
 
 # MOD-0168-FU01 — Ön siparişin mobile hazırlanması
 
-> **⛔ TASLAK — KOD YETKİSİ YOKTUR (`runtime_code_allowed: false`).**
-> Bu paket bir planlama + hazırlık belgesidir. `ready-for-dev` geçişi ve kod izni AYRI sahip kararıdır; önce CT-APR-02
-> bağımsız inceleme, sonra CT-APR-01 onay satırı gerekir. `@orchestrator` bu paketle kod yazamaz.
+> **READY-FOR-DEV — kod, bu SHA'ya CT-APR-01 onay satırı yazılınca başlar.**
+> `ready-for-dev` sahip kararı 2026-12-12'de verildi (karar kaydı). Sıra (üç yerde aynı: burası, §18, Handoff): CT-APR-02
+> tur 1–3 (taslak sürümler; tur 3 UYGUN) → `ready-for-dev` sahip kararı → bu künyeli sürüm için yalnız farkı ölçen kısa
+> CT-APR-02 tur 4 → aynı SHA'ya CT-APR-01 onay satırı → kod. Onay satırı yazılmadan `@orchestrator` bu paketle kod yazamaz.
 >
 > **Ne getirir (dört dilim + bir etiket dilimi, dört madde):** CRM mobil backend planının Faz C maddelerinden MOD-0168'e
 > düşen dördü (K-FC-1): temsilciye göre süzülmüş eczane ve depo seçicileri (A05-2.3), eczane geçmişinin temsilcinin kendi
@@ -43,7 +44,7 @@ dependencies:
 >
 > **Kaynak:** sahip kararları K-FC-1…K-FC-17 (Beste, 2026-12-07;
 > `docs/records/decisions/2026-12/crm-mobile-faz-c-owner-decisions-01.md`). Bu FU K-FC-8, 9, 10 ve 11'in sahibidir;
-> kapsamı K-FC-1 çizer, adı K-FC-17'dir. Paket yazımında ve bağımsız incelemede çıkan açık sorular (K-PO-1…K-PO-7) ayrı kayıtta:
+> kapsamı K-FC-1 çizer, adı K-FC-17'dir. Paket yazımında ve bağımsız incelemede çıkan sorular (K-PO-1…K-PO-7; hepsi karara bağlandı, 2026-12-09 ve 2026-12-11) ayrı kayıtta:
 > `docs/records/decisions/2026-12/mod0168-fu01-owner-decisions-01.md`. Mobil cevap belgeleri: `execution/domains/commercial-suite/work-packs/mobile/2026-12-07-mobile-backend-answers/`
 > (`MOBILE-NOTE-W6-pre-order.md` AÇIK-1, AÇIK-5, AÇIK-12; `MOBILE-ANSWERS-2026-12-07.md` §C). Tüm kod atıfları
 > `origin/main` 7af2a36f7'den ölçüldü (2026-12-09).
@@ -228,7 +229,7 @@ MOD-0150'de, kurum MOD-0149'da; FU01 yalnız okur. Onay görevi Platform'da (MOD
 
 **Tekil indeks (K-PO-4).** `ux_commercial_pre_orders_tenant_idempotency` = (`TenantId`, `Idempotency.UserId`,
 `Idempotency.Endpoint`, `Idempotency.Key`), `Unique = true`, `PartialFilterExpression` = `Idempotency.Key` alanı string
-(anahtarsız siparişler indekse girmez). `DependencyInjection.cs:2436-2437`'deki "No partial filters" yorumu bu indeks için
+(anahtarsız siparişler indekse girmez). `DependencyInjection.cs:2437-2438`'deki (main 0bbb6eb33) "No partial filters" yorumu bu indeks için
 güncellenir; öteki ön sipariş indeksleri değişmez.
 
 **Akış (K-FC-10, K-PO-5):**
@@ -243,8 +244,8 @@ güncellenir; öteki ön sipariş indeksleri değişmez.
 5. Eşzamanlı ikiz: iki istek 3'ü aynı anda geçerse ikincinin eklemesi tekil indekse çarpar → komut **409**
    `pre_order_idempotency_in_progress` döner (başarısız zarf → denetim kaydı yok). Bu istek bir sıra numarası harcamış
    olabilir (silinen taslakta olduğu gibi numara geri verilmez — `MOBILE-NOTE-W6-pre-order.md` §14). Kapı 409'u aldığında
-   aramayı BİR KEZ daha yapar: kazanan görünüyorsa 201 + `Idempotency-Replayed: true` döner (K-PO-5 iyileştirmesi; K-FC-10
-   "ilk sonuç"a daha yakın, denetim kaydı yok); görünmüyorsa 409. Mobil 409'da aynı anahtarla yeniden dener.
+   aramayı BİR KEZ daha yapar: kazanan görünüyorsa 201 + `Idempotency-Replayed: true` döner (K-PO-5 notu, karar kaydı
+   2026-12-12: K-FC-10 "ilk sonuç"a daha yakın, denetim kaydı yok); görünmüyorsa 409. Mobil 409'da aynı anahtarla yeniden dener.
 6. İlk istek 4xx / 5xx ile bittiyse hiçbir şey saklanmaz; aynı anahtarla tekrar sıfırdan çalışır.
 7. Kopyalama oluşturmayı içeriden çağırır (`PreOrderCommandHandlers.cs:650-696`); damga (`Endpoint = copy`, parmak izi =
    kaynak kimliği) iç `Create`'e geçirilir ve alt belge iç EKLEMEDE yazılır. Kopyalamanın sonraki ikinci `SaveAsync`'i
@@ -524,8 +525,8 @@ controller testinde ölçülür).
 - [ ] AC-24 (zorunlu) — Sahibi bekleyen siparişi geri çeker: 200, durum `draft`, olay `withdrawn` (yük `channel = rep`), imza silindi ve `signature-cleared` olayı yazıldı, Platform `CancelTaskAsync` bir kez doğru görevle ve `COMMERCIAL_PRE_ORDER_WITHDRAWN` sebebiyle çağrıldı, e-posta bağlantısı durumu `superseded` (S-29, S-30).
 - [ ] AC-25 (zorunlu) — Onaycı, ekip lideri ve `read-all` sahibi geri çekemez: 403 `pre_order_not_owner`; Platform çağrılmaz (üç ayrı test) (S-31).
 - [ ] AC-26 (zorunlu) — `draft`, `approved`, `rejected` siparişte 409 `pre_order_invalid_transition`; eski sürümle 409 `pre_order_stale_version` (S-32).
-- [ ] AC-27 (zorunlu) — Platform `Forbidden` → 403 `pre_order_withdraw_forbidden`; `Unavailable` → 503; görev kapalı → 409 `pre_order_already_decided`; `Rejected` → 409 `pre_order_withdraw_not_possible`; üçünde de sipariş, imza ve bağlantı DEĞİŞMEDİ (S-33, S-34).
-- [ ] AC-28 (zorunlu) — Sonuç eşlemesi: `ApplyOutcomeAsync(cancelled, reason = COMMERCIAL_PRE_ORDER_WITHDRAWN)` (işlemi yapan = `Rep.UserId`) bekleyen siparişi `withdrawn` ile `draft`'a alır ve `ChangesRequestedAsync` ÇAĞRILMAZ; aynı çağrı CRM geri çekmesinden sonra gelirse hiçbir şey yazmaz; sebebi başka olan `cancelled` ve işlemi yapanı başka kullanıcı olan aynı sebepli `cancelled` bugünkü gibi `request-changes` (dört ayrı test) (S-35, S-36).
+- [ ] AC-27 (zorunlu) — Platform `Forbidden` → 403 `pre_order_withdraw_forbidden`; `Unavailable` → 503; görev kapalı → 409 `pre_order_already_decided`; `Rejected` → 409 `pre_order_withdraw_not_possible`; dördünde de sipariş, imza ve bağlantı DEĞİŞMEDİ (S-33, S-34).
+- [ ] AC-28 (zorunlu) — Sonuç eşlemesi: `ApplyOutcomeAsync(cancelled, reason = COMMERCIAL_PRE_ORDER_WITHDRAWN)` (işlemi yapan = `Rep.UserId`) bekleyen siparişi `withdrawn` ile `draft`'a alır ve `ChangesRequestedAsync` ÇAĞRILMAZ; aynı çağrı CRM geri çekmesinden sonra gelirse hiçbir şey yazmaz; sebebi başka olan `cancelled` ve işlemi yapanı başka kullanıcı olan aynı sebepli `cancelled` bugünkü gibi `request-changes` (dört ayrı test) (S-35, S-36, S-50).
 - [ ] AC-29 (zorunlu) — Kiracı: B'nin siparişine A'dan geri çekme 404; Platform çağrılmaz (S-37).
 - [ ] AC-30 (zorunlu) — Onaycısı çözülemeden bekleyen sipariş (`WorkflowInstanceId` yok) Platform çağrılmadan geri çekilir (S-38).
 - [ ] AC-31 (zorunlu) — Durum makinesi: tek yeni geçiş `(pending_approval, withdraw) → draft`; öteki her `(durum, withdraw)` çifti hiçbir şey değiştirmez (`PreOrderStateMachineTests.T1` tablosuna eklenir); `can.withdraw` yalnız sahibine ve `pending_approval`'da `true` (S-39).
@@ -537,7 +538,7 @@ controller testinde ölçülür).
 
 **İnceleme turu 1 ekleri (CT-APR-02, 2026-12-09)**
 - [ ] AC-35 (zorunlu) — Açık görev `Escalated` → 409 `pre_order_withdraw_not_possible`, `CancelTaskAsync` çağrılmaz, sipariş / imza / bağlantı değişmez (S-43).
-- [ ] AC-36 (zorunlu) — Platform olayı geri çekmeyi komuttan önce uyguladı (`ApplyWithdrawalAsync` `false`): komut 200 + `draft` döner ve merkezi denetim kaydı bir tane — imzasız ve imzalı siparişte ayrı test (imzalıda son olay `signature-cleared`, G-1); sipariş başka sebeple `draft` olduysa (değişiklik istendi) 409 `pre_order_already_decided` (iki ayrı test) (S-44).
+- [ ] AC-36 (zorunlu) — Platform olayı geri çekmeyi komuttan önce uyguladı (`ApplyWithdrawalAsync` `false`): komut 200 + `draft` döner ve merkezi denetim kaydı bir tane — imzasız ve imzalı siparişte ayrı test (imzalıda son olay `signature-cleared`, G-1); sipariş başka sebeple `draft` olduysa (değişiklik istendi) 409 `pre_order_already_decided` (iki ayrı test); önceki gönderimde geri çekilmiş, yeniden gönderilmiş ve sonra değişiklik istenmiş siparişte (olaylarda yalnız ESKİ `submissionNo`'ya ait `withdrawn` var) 409 `pre_order_already_decided` (üçüncü test) (S-44, S-53).
 - [ ] AC-37 (zorunlu) — Onaycısı geç çözülen sipariş: geri çekme 6'yı geçtikten sonra `RequestAsync` turu kayda düşer → döngü yeni görevi de iptal eder; sonunda açık görev kalmaz (`CancelTaskAsync` iki kez, iki ayrı görevle) (S-45).
 - [ ] AC-38 (zorunlu) — Kopyalama eşzamanlı ikizi: aynı anahtar + aynı kaynakla iki kopyalama → depoda tek kopya ve kaybeden 409 ya da 201 aynı kimlik; anahtarsız ikinci kopya kalmaz (gerçek Mongo) (S-46).
 - [ ] AC-39 (zorunlu) — Süzülen ekip lideri, başka ekipten temsilcinin onaycısı olduğu siparişini geçmişte görür; onaycısı olmadığı aynı ekipteki siparişi görmez (K-PO-7) (S-47).
@@ -546,7 +547,7 @@ controller testinde ölçülür).
 - [ ] AC-42 (zorunlu) — Controller: yeniden oynatma sonucu 201 + `Idempotency-Replayed: true`; yeni sipariş 201 ve başlık yok; bozuk anahtar 400 ve `IMediator.Send` çağrılmaz; yeniden oynatmada komut gönderilmez (controller testi, sahte `IMediator`) (S-19, S-20, S-26).
 - [ ] AC-43 (zorunlu) — Parmak izi: null alan içeren ve içermeyen eşdeğer gövde aynı izi üretir; `v0:` önekli saklanmış iz karşılaştırılmadan yeniden oynatma sayılır (S-49).
 - [ ] AC-44 (zorunlu) — Yarım kalan geri çekmenin tekrarı (G-5): Platform iptali `Ok` döndükten sonra CRM yazımı düşmüş sipariş (durum hâlâ `pending_approval`, açık görev yok, son görev `Cancelled` / `ActionedBy` = sahip / `ActionReasonCode` = `WithdrawnReason`) aynı istekle tekrar geri çekilince Platform iptali yeniden çağrılmaz ve 200 + `draft` döner; son görev başkasının iptali ya da kararıysa 409 `pre_order_already_decided` (iki ayrı test) (S-51).
-- [ ] AC-45 (zorunlu) — Mongo gidiş-dönüş (G-2): `Idempotency`'li sipariş kaydedilip okununca alanlar aynen gelir ve ham belgede `Idempotency.UserId` string (`D` biçimi) saklanır; anahtarla arama bu biçimle eşleşir ve tekil indeks iki aynı anahtarlı eklemeden ikincisini reddeder (`PreOrderStructureAndMongoTests` kalıbı) (S-52).
+- [ ] AC-45 (zorunlu) — Mongo gidiş-dönüş (G-2): `Idempotency`'li sipariş kaydedilip okununca alanlar aynen gelir ve ham belgede `Idempotency.UserId` string (`D` biçimi) saklanır; anahtarla arama bu biçimle eşleşir ve tekil indeks iki aynı anahtarlı eklemeden ikincisini reddeder (`PreOrderStructureAndMongoTests` kalıbı). Ek olarak mongod gerektirmeyen bir test: kayıtlı sınıf eşlemesiyle `ToBsonDocument()` çıktısında `Idempotency.UserId` string (`D` biçimi) (S-52).
 
 ## 17. Test Expectations
 
@@ -578,7 +579,7 @@ genişletilir.
 | S-17 | onaycıya da süzgeç uygulanır | AC-13 |
 | S-18 | geçmiş sorgusunda kiracı düşer | AC-14 |
 | S-19 | yeniden oynatma komutu yeniden çalıştırır | AC-15 (iki sipariş / iki denetim kaydı), AC-42 |
-| S-20 | yeniden oynatma 200 döner / başlık yazılmaz | AC-42 (controller) |
+| S-20 | yeniden oynatma 200 döner / başlık yazılmaz | AC-42 (controller), AC-15 |
 | S-21 | parmak izi karşılaştırılmaz | AC-16 |
 | S-22 | ilk yanıtın kopyası saklanıp döndürülür | AC-17 |
 | S-23 | kapsamda uç yok | AC-18 |
@@ -610,7 +611,8 @@ genişletilir.
 | S-49 | null alanlar parmak izine yazılır / önek karşılaştırması yok | AC-43 |
 | S-50 | `ActionedBy` denetlenmez (başkasının iptali geri çekme sayılır) | AC-28 (dördüncü test) |
 | S-51 | Açık görev yokken yarım kalmış geri çekmeyi aramamak (doğrudan `already_decided`) ya da `ActionedBy` / sebep kodunu denetlemeden 7'ye geçmek | AC-44 (iki test: sahibin yarım iptali 200, başkasının iptali 409) |
-| S-52 | `PreOrderIdempotency` eşlemesini yazmamak (`UserId` ikili Guid saklanır) | AC-45 (ham belgede string beklenir; arama eşleşmez → kırmızı) |
+| S-52 | `PreOrderIdempotency` eşlemesini yazmamak (`UserId` ikili Guid saklanır) | AC-45 (ham belgede string beklenir; arama eşleşmez → kırmızı; mongod'suz `ToBsonDocument` testi de kırmızı) |
+| S-53 | 7a'da `submissionNo` koşulunu atlamak (herhangi bir `withdrawn` olayı 200 sayılır) | AC-36 (üçüncü test 409 bekler) |
 
 ### 17.2 Değişen mevcut testler ve diğer testler
 
@@ -630,12 +632,17 @@ genişletilir.
 - Mevcut testler yeşil kalır: `PreOrderFlowTests`, `PreOrderApprovalTests` (V3 dışında), `W6FixeCancellationAndHistoryTests`,
   `PreOrderStructureAndMongoTests` (S1 sayısı dışında), `PreOrderRetryMongoTests`, `GetMyAccountsQuery` testleri, `CrmCentralAuditF8bTests`.
 - Saat her testte `TimeProvider` ile sabitlenir; Mongo parçaları bugünkü test sunucusunda.
+- **Gerçek Mongo kanıtı (inceleme tur 3 F-23).** Mongo testleri `CRM_TEST_MONGO_URI` yoksa ya da 27017'yi gösteriyorsa
+  sessizce geçer (`PreOrderStructureAndMongoTests.cs:125-126`) ve main'de bu değişkeni ayarlayan CI ya da betik yok. Bu
+  yüzden CT-E2 kanıtı şunu içerir: AC-22, AC-38, AC-40 ve AC-45 değişken AYARLI ve 27017 DIŞI bir portta koşulmuş
+  (komut ve çıktı); S-27, S-46 ve S-52 sabotaj kanıtı da o koşuda kırmızı. S-52'nin mongod'suz `ToBsonDocument` testi
+  (AC-45) ayrıca her koşuda çalışır.
 - Build 0 hata; mimari testler (`AuditTrailStandardTests`) yeşil, CRM `Debt` ve `Exceptions` değişmez (§21).
 
 ## 18. Ready-for-dev Checklist
 
 - [x] Golden Reference: ekran yok (`golden_reference: none`); backend düzeni mevcut klasörlerde (§10).
-- [x] Frontmatter zorunlu alanları dolu; `status: draft`, `runtime_code_allowed: false`, `decision_ids`.
+- [x] Frontmatter zorunlu alanları dolu; `status: ready-for-dev`, `runtime_code_allowed: true` (sahip kararı 2026-12-12), `decision_ids`.
 - [x] Layout & Shell Contract: görünüm değişmez; DL-5 yalnız sözlük + resx (AC-33).
 - [x] Validation Rules, Failure Path, Authorization, Gateway kararı yazılı.
 - [x] Audited Events tablosu yeni ve dokunulan yazma komutlarını içerir (§21).
@@ -644,11 +651,13 @@ genişletilir.
 - [x] **K-PO-2 — KARAR (sahip, 2026-12-11; CT önerisi kabul):** ataması olmayan temsilciye bütün eczaneler + `unassigned` (my-accounts K-5 deseni) ve seçici dışı eczane oluşturmada bugünkü gibi kabul mü? Öneri: ikisine de evet. §4.1, §2, AC-2.
 - [x] **K-PO-3 — KARAR (sahip, 2026-12-11; CT önerisi kabul):** (a) ürün seçicisi için CRM ucu yazılmaz, mobil MDM `stockable-items`'ı kullanır; (b) geri çekmede onaycıya posta ya da bildirim gitmez (görev Work Center'dan düşer, bağlantı `superseded`). Öneri: ikisine de evet. §1, §4.4.
 - [x] **K-PO-4 — KARAR (sahip, 2026-12-11; CT önerisi kabul):** tekrar anahtarı K-FC-10'daki gibi sipariş kaydında, partial filtreli tekil indeksle (ön sipariş indekslerindeki "partial filtre yok" notunun tek istisnası). Öneri: evet. §4.3.
-- [x] **K-PO-5 — KARAR (sahip, 2026-12-11; CT önerisi kabul):** yeniden oynatma 201 + bugünkü hal, denetim kaydı yazmadan (komut öncesi okuma); eşzamanlı ikizin kaybedeni 409 `pre_order_idempotency_in_progress` (K-FC-10'un "ilk sonuç" ifadesinden bilinçli sapma: kaybeden bir kez daha dener). Öneri: evet. §4.3, AC-15, AC-22.
+- [x] **K-PO-5 — KARAR (sahip, 2026-12-11; CT önerisi kabul):** yeniden oynatma 201 + bugünkü hal, denetim kaydı yazmadan (komut öncesi okuma); eşzamanlı ikizin kaybedeni 409 `pre_order_idempotency_in_progress` (K-FC-10'un "ilk sonuç" ifadesinden bilinçli sapma: kapı bir kez daha arar, görünmezse istemci aynı anahtarla dener — sapma ve kapının ikinci araması karar kaydında K-PO-5 notu, 2026-12-12). Öneri: evet. §4.3, AC-15, AC-22.
 - [x] **K-PO-6 — KARAR (sahip, CT oturumunda 2026-12-09; F-1 ENGEL kapandı):** (b) + (c). (b) Platform genel iptal ucuna "yalnız örneği başlatan (`StartedByUserId`) iptal eder" kuralı — ayrı paket **MOD-0023-FU06** (Platform bizim ekibin; `verify_module_id --check-id MOD-0023-FU06` çıkış 0). (c) CRM'de geri çekme eşlemesi yalnız iptal eden = `Rep.UserId` iken — FU01'de (§4.4). Temsilci rolüne `platform.workflow.tasks.cancel` FU06 canlıya çıkana kadar VERİLMEZ; FU01 kodu main'e girebilir, o süre geri çekme 403 `pre_order_withdraw_forbidden` döner, sipariş bozulmaz.
 - [x] **K-PO-7 — KARAR (sahip, 2026-12-11; CT önerisi kabul; F-12):** K-FC-9 "kendisi + ekibi" geçmişte sipariş listesinin süzgeciyle uygulanır; yani çağıranın onaycısı olduğu (başka ekipten) siparişler de satırlarda görünür. Öneri: evet — geçmiş, listede görüneni saklamasın, görünmeyeni göstermesin. §4.2, AC-39.
-- [ ] CT-APR-02 bağımsız inceleme — tur 1 KOŞULLU (2026-12-09; `docs/records/reviews/MOD-0168-FU01/2026-12-09-bf3f3028.md`; F-1…F-16 işlendi, F-1 K-PO-6 kararıyla kapandı). Tur 2 / 2b KOŞULLU (2026-12-09; `docs/records/reviews/MOD-0168-FU01/2026-12-09-4198d6c9.md`; G-1…G-7 ve H-1 bu sürümde işlendi, §19). Sıradaki: tur 3 (yeni sürümde G-1…G-7 kapanışının ölçümü). Ardından CT-APR-01 onay satırı.
-- [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
+- [ ] CT-APR-02 bağımsız inceleme — tur 1 KOŞULLU (2026-12-09; `docs/records/reviews/MOD-0168-FU01/2026-12-09-bf3f3028.md`; F-1…F-16 işlendi, F-1 K-PO-6 kararıyla kapandı). Tur 2 / 2b KOŞULLU (2026-12-09; `docs/records/reviews/MOD-0168-FU01/2026-12-09-4198d6c9.md`; G-1…G-7 ve H-1 işlendi, §19). Tur 3 UYGUN (2026-12-12; `docs/records/reviews/MOD-0168-FU01/2026-12-12-1d144325.md`; taslak sürüm 1d144325'e bağlı; düşük bulgular F-17…F-23 bu sürümde işlendi, §19).
+- [x] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı (Beste, 2026-12-12; karar kaydı).
+- [ ] CT-APR-02 tur 4 — bu künyeli sürüm için yalnız tur 3'ten bu yana farkı ölçen kısa inceleme (tur 3 SHA'ya bağlı olduğu ve künye değişimi muaf olmadığı için gerekir — F-17).
+- [ ] CT-APR-01 onay satırı tur 4'ün ölçtüğü AYNI SHA'ya. Kod bundan sonra başlar.
 
 **Dış bağımlılıklar (FU01 kodu değil):**
 
@@ -675,7 +684,7 @@ genişletilir.
   | K-FC-16 | birleşme FU08 ve FU06'dan sonra | §18 |
   | K-FC-17 | ad yeniden kullanılır, eski etiket notu | başlık notu |
 
-- **Kararın doldurduğu boşluklar (K-PO-1…5 ile onaya sunulur):**
+- **Kararın doldurduğu boşluklar (K-PO-1…5 ile karara bağlandı, 2026-12-11):**
   - K-FC-8 "bağlı distribütör" için veri modelinde tek aday `AccountRelationship` (`served-by`, yönlü "hizmet alır").
     Başka bir eczane → depo alanı yok (`Account`'ta, `PreOrderParty`'de yok — `PreOrderCommandHandlers.cs:74-80`).
   - K-FC-9 "kendisi + ekibi" ifadesi, sipariş listesinin süzgeci olarak uygulanır (onaycısı olduğu siparişler de listede
@@ -702,6 +711,12 @@ genişletilir.
   dosya satırı + AC-45, S-52; G-3 → §4.4 6 aktör `_c.CallerText`; G-4 → §4.4 6 `Rejected` notu + Mobil notu madde 6;
   G-5 → §4.4 6 yarım kalmış geri çekme + AC-44, S-51; G-6 → §18 dış bağımlılık notu düzeltildi (uzlaştırmadaki başlatma
   yalnız sahipte); G-7 → AC-32 `LifecycleTransition`, §4.3 parmak izi tekrarı; H-1 → §18 ve Handoff durum satırları.
+- **İnceleme turu 3 (2026-12-12) işlenişi** (`docs/records/reviews/MOD-0168-FU01/2026-12-12-1d144325.md`, UYGUN; inceleyenin
+  J-1…J-7'si araç biçimi için F-17…F-23 yazıldı): F-17 → sıra başlık bandı, §18 ve Handoff'ta aynı; künye bu sürümde
+  `ready-for-dev`, tur 4 yalnız farkı ölçer, onay satırı o SHA'ya; F-18 → karar kaydına K-PO-5 notu + §18 K-PO-5 parantezi +
+  §4.3 5 atfı; F-19 → başlık notu, §19 başlığı ve karar kaydı bölüm başlığı "karara bağlandı"; F-20 → Mobil notu madde 4
+  onaycı siparişleri; F-21 → AC-28 S-50, S-20 AC-15, AC-27 "dördünde de", §21 `LifecycleTransition`, `:2437-2438`;
+  F-22 → AC-36 üçüncü test + S-53; F-23 → §17.2 gerçek Mongo kanıtı şartı + AC-45 mongod'suz `ToBsonDocument` testi.
 - **Neden geçmişte yeni izin yok.** Satır süzgeci liste görünürlüğüyle aynı olduğu için temsilci geçmişte, sipariş
   listesinden zaten göremediği hiçbir şeyi görmez.
 
@@ -726,7 +741,7 @@ tablosunda `crm-merkezi-iletim | b | işaret | ICentralAuditDeclaration` (`:18`)
 
 | Komut | Olay adı | Nesne (tür) | Yol | Önceki/sonraki ya da değişen alanlar | İstisna sınıfı + gerekçe |
 |---|---|---|---|---|---|
-| `WithdrawPreOrderCommand` (YENİ) | Lifecycle | PreOrder | b | kimlik (komutun `Id`'si); durum `pending_approval → draft`; imza silindiyse olay satırında içerik kimliği + imzalayan adı (görüntü asla) | — |
+| `WithdrawPreOrderCommand` (YENİ) | LifecycleTransition | PreOrder | b | kimlik (komutun `Id`'si); durum `pending_approval → draft`; imza silindiyse olay satırında içerik kimliği + imzalayan adı (görüntü asla) | — |
 | `CreatePreOrderCommand` (mevcut; anahtar parametresi) | Create | PreOrder | b | değişmez; yeniden oynatma komutu çalıştırmaz → kayıt yok (AC-15) | — |
 | `CopyPreOrderCommand` (mevcut; anahtar parametresi) | Create | PreOrder | b | değişmez | — |
 
@@ -759,7 +774,8 @@ tekrar anahtarının değeri (`PreOrderCommands.cs:8-9` kuralı + anahtar).
 3. **Ürün seçici.** Değişmedi: MDM `GET api/product-master/stockable-items?status=Active&page=1&pageSize=25&q=` (Web ile
    aynı, `MOBILE-NOTE-W6-pre-order.md` §15).
 4. **Eczane geçmişi (A05-2.3b).** `GET api/commercial/pre-orders/{id}/pharmacy-history` artık temsilcinin kendi
-   siparişlerinde açık; satırlarda yalnız sizin ve ekibinizin siparişleri gelir. Gizlediğiniz bölümü açabilirsiniz.
+   siparişlerinde açık; satırlarda sizin ve ekibinizin siparişleri ile onaycısı olduğunuz siparişler gelir (sipariş
+   listesindeki kural — K-PO-7; ekip liderinde başka ekipten satır görmek normaldir). Gizlediğiniz bölümü açabilirsiniz.
 5. **Tekrar anahtarı (W6-1).** Taslak oluştururken (`POST /`) ve kopyalarken (`POST /{id}/copy`) her yeni işlem için bir
    UUID üretip `Idempotency-Key` başlığında gönderin; ağ hatasında AYNI anahtar ve AYNI gövdeyle tekrar edin. Cevap:
    - `201` + `Idempotency-Replayed: true` → sipariş zaten açılmıştı, gelen kayıt odur (ikinci taslak açılmaz);
@@ -787,13 +803,14 @@ tekrar anahtarının değeri (`PreOrderCommands.cs:8-9` kuralı + anahtar).
 | DL-1 | Seçiciler — eczane (bölge kapsamı, K-5) ve depo (`served-by` bağı, tür yedeği) (AC-1…AC-9, AC-41; S-1…S-12, S-48) | Seçiciler, Seçici yanıtları, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-2 | Eczane geçmişi — DL-1'den bağımsız; kapı ve satır süzgeci, iki mevcut testin bilinçli değişimi (AC-10…AC-14, AC-39; S-13…S-18, S-47) | Eczane geçmişi, Eczane geçmişi satırları, Authorization Convention, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-3 | Tekrar anahtarı — DL-1'den bağımsız; alt belge, tekil indeks, yeniden oynatma okuması, eşzamanlı ikiz (AC-15…AC-23, AC-38, AC-40, AC-42, AC-43, AC-45; S-19…S-28, S-46, S-49, S-52) | Tekrar anahtarı, Tekrar anahtarı kuralları, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations, Audited Events (Denetlenen Olaylar) | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-4 | Geri çekme — DL-1'den bağımsız; komut, geçiş, Platform iptali, sonuç eşlemesi, denetim (AC-24…AC-32, AC-34…AC-37, AC-44; S-29…S-40, S-42…S-45, S-50, S-51) | Geri çekme, Geri çekme kuralları, Mobil sözleşme değişiklikleri — kapalı tablo, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events (Denetlenen Olaylar) | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-4 | Geri çekme — DL-1'den bağımsız; komut, geçiş, Platform iptali, sonuç eşlemesi, denetim (AC-24…AC-32, AC-34…AC-37, AC-44; S-29…S-40, S-42…S-45, S-50, S-51, S-53) | Geri çekme, Geri çekme kuralları, Mobil sözleşme değişiklikleri — kapalı tablo, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events (Denetlenen Olaylar) | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-5 | Web zaman çizelgesi etiketi — DL-4'e bağlı; `EVENTS.withdrawn` + `Ev_withdrawn` 8 resx (AC-33; S-41) | Frontend File Contract, Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
 
 ## Handoff
 
-- **Sıradaki adım:** CT-APR-02 tur 3 (yazandan ayrı oturum; tur 2 / 2b KOŞULLU, G-1…G-7 ve H-1 işlendi) →
-  `ready-for-dev` sahip kararı → CT-APR-01 onay satırı.
+- **Sıradaki adım:** CT-APR-02 tur 1–3 tamam (tur 3 UYGUN, F-17…F-23 bu sürümde işlendi) → `ready-for-dev` sahip kararı
+  verildi (2026-12-12) → bu sürüm için kısa CT-APR-02 tur 4 (yazandan ayrı oturum; yalnız fark) → aynı SHA'ya CT-APR-01
+  onay satırı → kod.
 - **Beste'ye:** K-PO-1…K-PO-7 karara bağlandı (K-PO-6 2026-12-09; öteki altısı 2026-12-11, CT önerileri aynen).
 - **Platform (biz):** MOD-0023-FU06 paketi — genel iptal ucuna başlatan kuralı (K-PO-6 b). Work Center / Task / Meeting
   (Ali Bey) bu uca dokunmuyor; ölçülen tek arayüz çağıranı Platform iş akışı konsolu (`Platform/Workflow/tasks.js:380`).

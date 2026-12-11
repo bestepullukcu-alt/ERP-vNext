@@ -1,5 +1,5 @@
 ---
-status: kayıt — K-PO-1…K-PO-7 karara bağlandı (K-PO-6 2026-12-09; öteki altısı 2026-12-11); açık soru yok
+status: kayıt — K-PO-1…K-PO-7 karara bağlandı (K-PO-6 2026-12-09; öteki altısı 2026-12-11); ready-for-dev kararı 2026-12-12; açık soru yok
 opened: 2026-12-09
 module: MOD-0168
 work_package: MOD-0168-FU01 (Pre-Order Mobile Hardening) — taslak paket `execution/domains/commercial-suite/module-packs/MOD-0168-FU01-pre-order-mobile-hardening.md`
@@ -19,7 +19,7 @@ parent_record: docs/records/decisions/2026-12/crm-mobile-faz-c-owner-decisions-0
 - Kod ölçümleri `origin/main` 7af2a36f7 (2026-12-09); atıflar paketin §4 ve §19'unda.
 - `verify_module_id.py . --check-id MOD-0168-FU01 --name "Pre-Order Mobile Hardening" --parent MOD-0168` → çıkış 0.
 
-## Açık sorular
+## Sorular (hepsi karara bağlandı — K-PO-6 2026-12-09, öteki altısı 2026-12-11)
 
 | Kimlik | Soru | CT önerisi | Neden | Pakette |
 |---|---|---|---|---|
@@ -73,4 +73,19 @@ edildi (bağımsız inceleme turu 1 de bu önerilere katılıyordu):
 - **K-PO-7:** Geçmiş, sipariş listesinin süzgecini aynen kullanır: çağıranın onaycısı olduğu (başka ekipten) siparişler
   de görünür; listede görünmeyen geçmişte de görünmez.
 
-Paket hâlâ `draft` ve `runtime_code_allowed: false`: `ready-for-dev` ayrı sahip kararıdır; önce CT-APR-02 tur 3.
+Paket bu kararlarla `draft` kaldı; `ready-for-dev` ayrı sahip kararı olarak 2026-12-12'de verildi (aşağıda).
+
+## K-PO-5 notu (2026-12-12; bağımsız inceleme tur 3 F-18)
+
+K-PO-5 kararı K-FC-10'un "aynı anahtar + aynı gövde → ilk sonuç" ifadesinden bilinçli olarak ayrılır: aynı anda gelen
+iki istekte kaybeden "ilk sonucu" değil 409 `pre_order_idempotency_in_progress` alabilir. Paket bu sapmayı daraltan
+bir iyileştirme yazar (§4.3 5): kapı 409'u aldığında aramayı **bir kez daha** yapar; kazanan görünüyorsa 201 +
+`Idempotency-Replayed: true` döner (denetim kaydı yok), görünmüyorsa 409 döner ve **istemci** aynı anahtar ve gövdeyle
+tekrar dener (mobil notu madde 5). Sahip kararı ("kaybeden 409") değişmez; ikinci arama yalnız 409 sıklığını azaltır.
+
+## Karar — ready-for-dev (2026-12-12, sahip; CT oturumunda)
+
+Beste, tur 3 UYGUN sonucundan sonra `status: ready-for-dev` + `runtime_code_allowed: true` geçişini onayladı ("Evet,
+ready-for-dev"). Geçiş, tur 3 düşük bulgularının (F-17…F-23) işlendiği sürümle birlikte yapılır. Bu sürüm için yalnız farkı
+ölçen kısa CT-APR-02 tur 4 ve aynı SHA'ya CT-APR-01 onay satırı gerekir; kod onay satırından sonra başlar. Bu karar push,
+PR, birleştirme ya da dağıtım izni değildir.
