@@ -154,7 +154,7 @@ public sealed class PlatformProductIdentityWorkflowClient : IProductIdentityWork
         var requiresDelegatedToken = path is StartPath or CancellationPath;
         if (tenantId == Guid.Empty || !ValidConfiguration()
             || !ValidHeader(idempotencyKey, 256, allowNull: !requiresIdempotency)
-            || !ValidHeader(delegatedToken, 16 * 1024, allowNull: !requiresDelegatedToken))
+            || !ValidHeader(delegatedToken, ProductIdentityDelegatedTokenLimits.MaxTokenBytes, allowNull: !requiresDelegatedToken))
             return ProductIdentityWorkflowTransportResult<T>.Fail(ProductIdentityWorkflowTransportOutcome.Invalid, "PRODUCT_WORKFLOW_REQUEST_INVALID");
 
         using var budget = CancellationTokenSource.CreateLinkedTokenSource(callerToken);

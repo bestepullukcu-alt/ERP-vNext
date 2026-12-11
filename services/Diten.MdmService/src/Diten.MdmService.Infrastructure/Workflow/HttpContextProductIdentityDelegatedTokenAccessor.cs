@@ -52,7 +52,7 @@ public sealed class HttpContextProductIdentityDelegatedTokenAccessor : IProductI
             || rawAuthorization["Bearer ".Length..].Any(char.IsWhiteSpace)
             || !AuthenticationHeaderValue.TryParse(rawAuthorization, out var parsed)
             || !string.Equals(parsed.Scheme, "Bearer", StringComparison.Ordinal)
-            || string.IsNullOrWhiteSpace(parsed.Parameter) || parsed.Parameter.Length > 16 * 1024
+            || string.IsNullOrWhiteSpace(parsed.Parameter) || parsed.Parameter.Length > ProductIdentityDelegatedTokenLimits.MaxTokenBytes
             || !string.Equals(parsed.Parameter, parsed.Parameter.Trim(), StringComparison.Ordinal))
             throw new ProductIdentityDelegatedTokenException("PRODUCT_WORKFLOW_DELEGATED_IDENTITY_INVALID");
 

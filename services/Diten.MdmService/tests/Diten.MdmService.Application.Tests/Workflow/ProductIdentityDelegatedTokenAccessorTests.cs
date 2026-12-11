@@ -107,6 +107,22 @@ public sealed class ProductIdentityDelegatedTokenAccessorTests
         Assert.Throws<ProductIdentityDelegatedTokenException>(() => Accessor(context).GetRequiredToken());
     }
 
+    [Fact]
+    public void Token_at_the_shared_limit_is_accepted_and_above_it_is_rejected()
+    {
+        // A live Admin session token is ~31 KB; it must pass. One just past the 48 KB shared budget must fail closed,
+        // proving the limit actually moved (both sides read ProductIdentityDelegatedTokenLimits.MaxTokenBytes).
+        var withinLimit = new string('a', 31 * 1024);
+        var acceptContext = Context([new("sub", Guid.NewGuid().ToString("D"))]);
+        acceptContext.Request.Headers.Authorization = "Bearer " + withinLimit;
+        Assert.Equal(withinLimit, Accessor(acceptContext).GetRequiredToken());
+
+        var aboveLimit = new string('a', 49 * 1024);
+        var rejectContext = Context([new("sub", Guid.NewGuid().ToString("D"))]);
+        rejectContext.Request.Headers.Authorization = "Bearer " + aboveLimit;
+        Assert.Throws<ProductIdentityDelegatedTokenException>(() => Accessor(rejectContext).GetRequiredToken());
+    }
+
     private static HttpContextProductIdentityDelegatedTokenAccessor Accessor(HttpContext context) =>
         new(new HttpContextAccessor { HttpContext = context });
     private static DefaultHttpContext Context(IEnumerable<Claim> claims)
