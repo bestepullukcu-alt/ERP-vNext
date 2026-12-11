@@ -1337,6 +1337,45 @@ kabulden sonraki toplama; haber için takımın beş tur sonu ve gelen kutusu so
 biri başka gönderenden). Uygulamada ölçülen: açılan sohbetin açana ileti göndermesi (ulaştı; açan meşgulken sıraya
 girdi) ve açanın adını okuyabilmesi. Denenmeyen: bu bölümdeki yeni cümlelerin gerçek sohbetteki etkisi.
 
+## Düzeltme 3 — 11 Aralık 2026 (Pilot 2 · Kod bulguları)
+
+Pilot 2'nin ölçülen kısmında (10 Aralık, gerçek AT sohbeti; iki parça yazıldı, denetlendi, sahip kabul etti) dört sapma
+ölçüldü. Düzeltmeler `templates/lane-slices.md`'de (sınırı 4.500 bayt; şimdi 4.499):
+
+- **İkinci araç atlandı.** İş kule brifinde "yüksek etkili" işaretliydi; gerçek AT iki parçayı ikinci araca baktırmadan
+  kabule sundu. Kural vardı (adım 5, L26), kabule sunmayı durduran bir kapı yoktu. Adım 7: ikinci aracın cevabı kayıtta
+  yoksa ya da engeli açıksa `bitti` ve kabul mesajı yazılmaz; sunulacak dilimlere tek metin yazılabilir; kabul mesajı
+  ve sorusu ikinci aracın sonucunu söyler (`owner-inbox.md` 4'teki kabul sorusuna alan eklendi).
+- **İşçinin seviyesi.** Brif üst seviye istedi; iki işçi standart seviyede çalıştı, biri teslim notuna "üst" yazdı;
+  sapma kabulden sonra ölçüldü (çağrıda `model` alanının verilmediği çıkarımdır: ajan tanımındaki model standarttır).
+  Adım 2: model çağrının `model` alanıyla verilir; teslimde nottan değil çalıştırma kaydından ölçülür; düşükse iş kabule
+  sunulmaz, bir kez yeniden başlatılır; yine düşükse ya da ölçülemiyorsa kişiye sorulur.
+- **Canlı deneme.** Örnek veride iki kiracının ve yetkisiz kullanıcının test hesabı yoktu; AT kutuyla sordu, sahip
+  "denemesiz kabule sun" dedi; denemenin ne zaman yapılacağı hiçbir yere yazılmadı. Adım 4: "denemesiz" kabul değildir;
+  `durum · canlı deneme borcu: <dilimler>` yazılır; kabul sorusu "yapılmadı (borç)" der; borç kapanmadan son dilim
+  kabule sunulmaz.
+- **Kutudan önce yazı.** Kabul kutuları, öncesinde kabul mesajı yazılmadan açıldı; `owner-question.md` 8e o sırada da
+  yürürlükteydi. Adım 7 kuralı dilim döngüsünün içinde yineler.
+- **Haber ve "Sizden istenen".** Provada `owner-inbox.md` 2 ile 8 çelişti: hazır metin beklerken haber gittiyse satır
+  değişmez; "(gelen kutusu sohbetinize haber verdim)" eki yalnız (b) durumunda yazılır (madde 8).
+
+Denenen (11 Aralık, ajan provası, gerçek kaydın 110 satırlık kopyasıyla, iki tur, sekiz durum): üst seviye istenen
+işçinin çağrısı ve kayıttan ölçümü (düşük çıkınca sunmama, yeniden başlatma, ikinci kez düşükte ve "?" ölçümde sorma);
+test hesabı yokken "<numara> Canlı" kutusu ve borç girdisi; son dilimde açık borçla kabule sunmama, hesap gelince
+borçlu dilimlerin denenmesi; ikinci aracın cevabı yokken `bitti` ve kabul kutusunun gelmemesi, önce metin ve haber;
+"tamam" cevabından sonra cevap → `bitti` → kabul yazısı → kutu sırası; "engel" cevabında tek düzeltme; iki bekleyen
+dilime tek metin (kabul edilmişler girmez); kabul sorusunda "ikinci araç" alanı. Bağımsız denetçi (tek bakış): KOŞULLU,
+engel 0; beş önemli bulgusu işlendi.
+
+Açık kalan (metin söylemiyor): ikinci aracın engeli hangi olayla kapanmış sayılır (düzeltme ve denetçinin ikinci
+bakışı mı, ikinci aracın yeni cevabı mı); borcun kapanış girdisinin biçimi ve kabul edilmiş dilimde canlı deneme kırmızı
+çıkarsa ne olacağı; ikinci araç görmeden kabul edilmiş dilimler; dilim için ikinci araç metninin soru kalıbı; seviye
+sorusunun kutu seçenekleri; efor ölçülmüyor (araç yazdırmıyor); `lane-forms.md` §5'te ikinci araç alanı yok (dosyada 4
+bayt yer var); iki kiracılı test hesabının örnek veriye eklenmesi (ürün işi).
+
+Denenmeyen: bu bölümdeki cümlelerin gerçek sohbetteki etkisi. İletme ve kutusuz bekleyiş haberi gerçek sohbette henüz
+hiç çalışmadı.
+
 ## Açık kararlar (sahibin sözünü bekleyenler)
 
 25 Kasım'da cevaplananlar (sahibin sözü, aynen: "Hepsi evet"): ortak kart Ç6'daki yerel alma açıklaması kalır; dört güvenlik

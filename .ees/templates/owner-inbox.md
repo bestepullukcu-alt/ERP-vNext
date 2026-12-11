@@ -104,7 +104,7 @@ kişinin takımı elle açılır, soruları kendi sohbetinde kalır.
      ikinci aracın sonucu <…> | riskli değil>; açık soru <n>. Onaylansın mı?" Paket kimliği ve kayıt kimliği yazılır
      (madde 3'ün kod yasağının tek istisnası): söz o sürüme bağlanır.
    - Kabul sorusu: "<Modülün adı> (MOD-<nnnn>), parça <n> / <N> '<kısa ad>': <parçanın yaptığı iş, tek cümle>. Testler:
-     <sonuç>; canlı deneme: <sonuç | yapılmadı (<neden>)>; bağımsız denetim: <sonuç>. Kabul edilsin mi?"
+     <sonuç>; canlı deneme: <sonuç | yapılmadı (<neden>)>; bağımsız denetim: <sonuç>[; ikinci araç: <sonuç>]. Kabul edilsin mi?" (ikinci araç yalnız yüksek etkili işte)
    - Seçenekler formun seçenekleridir, aynı sırayla. Birincisi "Sahibim, onaylıyorum" / "Sahibim, kabul ediyorum"
      (`open-team.md` 9). "(Önerilen)" yazılmaz: onay kişinin kendi kararıdır; takımın önerisi ve nedeni birinci
      seçeneğin açıklamasında durur ("AT'nin önerisi: …"), ardından seçilince ne olacağı ("Paket geliştirmeye hazır
@@ -161,7 +161,7 @@ kişinin takımı elle açılır, soruları kendi sohbetinde kalır.
      bulgu, istek, onay, kabul ya da "kişi şunu dedi" yazılmaz.
    - **Sıra.** Kayıt girdisi (ve varsa `carry/` dosyası) yazıldıktan sonra, kişiye görünen mesajdan önce.
    - **Kayıt.** `durum` girdisi: `gelen kutusu sohbetine haber verildi` ya da `haber verilemedi · <neden>`.
-   - **Kişiye.** Gittiyse (b)'de "Sizden istenen" satırının sonuna: " (gelen kutusu sohbetinize haber verdim)".
+   - **Kişiye.** Gittiyse (a)'da satır değişmez (madde 2); yalnız (b) ise "Sizden istenen" satırının sonuna: " (gelen kutusu sohbetinize haber verdim)".
      Gitmediyse (a)'da madde 2'nin "metin hazır; …" satırı; (b)'de satır olduğu gibi kalır.
    - **Sınır.** Haber onay, kabul ya da kişinin sözü değildir. Takım gelen kutusu sohbetinden cevap beklemez. Bu izin
      başka hiçbir iletiyi kapsamaz.
