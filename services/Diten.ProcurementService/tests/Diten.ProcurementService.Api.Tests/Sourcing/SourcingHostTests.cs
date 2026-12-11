@@ -52,8 +52,16 @@ public sealed class SourcingHostTests(ProcurementMongoReplicaSet mongo) : Procur
         }),
         new("POST", "api/sourcing/events/{rfxId}/award", "procurement.sourcing.award", async () =>
         {
-            var (rfx, bid) = await SeedWithBidAsync();
+            // MOD-0145 DL-6 (W-1): an award only after the closing date → the permitted call is seeded with a closed RFx.
+            var (rfx, bid) = await SeedWithBidAsync(PastClosing);
             return new HostCall($"/api/sourcing/events/{rfx.RfxId}/award", new { awardedBidId = bid.BidId, rationale = "best price" }, HttpStatusCode.OK, Next("award-key"));
+        }),
+        // MOD-0145 DL-6: no If-Match in the matrix (HostCall has none) → the permitted call stops at the handler's 422, past the
+        // permission, the lookups and the state / closing checks (emsal PurchaseOrderHostTests PATCH row).
+        new("POST", "api/sourcing/events/{rfxId}/bids/{bidId}/evaluation", "procurement.sourcing.evaluate", async () =>
+        {
+            var (rfx, bid) = await SeedWithBidAsync(PastClosing);
+            return new HostCall($"/api/sourcing/events/{rfx.RfxId}/bids/{bid.BidId}/evaluation", new { evaluationScore = "87.5" }, HttpStatusCode.UnprocessableEntity, Next("eval-key"));
         }),
         new("DELETE", "api/sourcing/events/{rfxId}", "procurement.sourcing.delete", async () =>
             new HostCall($"/api/sourcing/events/{(await SeedAsync()).RfxId}", null, HttpStatusCode.OK)),
@@ -76,7 +84,10 @@ public sealed class SourcingHostTests(ProcurementMongoReplicaSet mongo) : Procur
         lines = new[] { new { itemId = "ITEM-1", unitPrice = "9.5", leadTimeDays = 7 } }
     };
 
-    private async Task<RfxEvent> SeedAsync(RfxStatus status = RfxStatus.Draft, string? invited = null)
+    /// <summary>MOD-0145 DL-6: a closing date that has passed (score and award need one — V-3, W-1).</summary>
+    private static readonly DateTimeOffset PastClosing = new(2020, 1, 1, 0, 0, 0, TimeSpan.Zero);
+
+    private async Task<RfxEvent> SeedAsync(RfxStatus status = RfxStatus.Draft, string? invited = null, DateTimeOffset? closesAt = null)
     {
         var entity = new RfxEvent
         {
@@ -84,7 +95,7 @@ public sealed class SourcingHostTests(ProcurementMongoReplicaSet mongo) : Procur
             Type = RfxType.RFQ,
             Title = "Seeded tender",
             Status = status,
-            ClosesAt = DateTimeOffset.UtcNow.AddDays(30),
+            ClosesAt = closesAt ?? DateTimeOffset.UtcNow.AddDays(30),
             InvitedSupplierIds = invited is null ? [] : [invited],
             Lines = [new RfxLine { ItemId = "ITEM-1", Quantity = "10", UomId = "EA" }],
             TenantId = Tenant,
@@ -95,10 +106,10 @@ public sealed class SourcingHostTests(ProcurementMongoReplicaSet mongo) : Procur
     }
 
     /// <summary>A Published RFx of the owner with one bid of an invited, Active supplier.</summary>
-    private async Task<(RfxEvent Rfx, Bid Bid)> SeedWithBidAsync()
+    private async Task<(RfxEvent Rfx, Bid Bid)> SeedWithBidAsync(DateTimeOffset? closesAt = null)
     {
         var supplier = await SeedSupplierAsync();
-        var rfx = await SeedAsync(RfxStatus.Published, supplier);
+        var rfx = await SeedAsync(RfxStatus.Published, supplier, closesAt);
         var bid = new Bid
         {
             BidId = Next("BID"),

@@ -43,6 +43,7 @@
   <data name="DecidedAt" xml:space="preserve"><value>Karar zamanı</value></data>
   <data name="SignOffNeedsSnapshot" xml:space="preserve"><value>Onay kaydetmeden önce bir anlık görüntü alın.</value></data>
   <data name="SignOffFinalNote" xml:space="preserve"><value>Kaydedilen bir onay kesindir; değiştirilemez veya silinemez.</value></data>
+  <data name="SignOffCurrentSnapshotNote" xml:space="preserve"><value>Yalnız güncel anlık görüntüdeki imzalar planı onaylar ya da reddeder.</value></data>
   <data name="RoleDemandPlanning" xml:space="preserve"><value>Talep planlama</value></data>
   <data name="RoleSupplyPlanning" xml:space="preserve"><value>Tedarik planlama</value></data>
   <data name="RoleFinance" xml:space="preserve"><value>Finans</value></data>
@@ -72,6 +73,8 @@
   <data name="ErrSandopPlanStateConflict" xml:space="preserve"><value>Plan bu arada değişti ve bu işlem artık mümkün değil. Plan yeniden yüklendi.</value></data>
   <data name="ErrSandopSignOffStateConflict" xml:space="preserve"><value>Onaylar yalnızca plan incelemedeyken kaydedilebilir. Plan yeniden yüklendi.</value></data>
   <data name="ErrSignOffAlreadyRecorded" xml:space="preserve"><value>Bu rol ve anlık görüntü için zaten bir onay kaydedilmiş. İlk karar geçerliliğini korur.</value></data>
+  <data name="ErrSignOffSameActor" xml:space="preserve"><value>Bu anlık görüntüyü başka bir rolde zaten imzaladınız.</value></data>
+  <data name="ErrSignOffRoleForbidden" xml:space="preserve"><value>Bu rol adına imza yetkiniz yok.</value></data>
   <data name="ErrInvalidSnapshotReference" xml:space="preserve"><value>Seçilen anlık görüntü bu plana ait değil.</value></data>
   <data name="ErrInvalidDemandReference" xml:space="preserve"><value>Talep planı referansı geçerli değil. Talep planı bilgilerini kontrol edin.</value></data>
   <data name="ErrIdempotencyKeyReused" xml:space="preserve"><value>Bu istek farklı değerlerle zaten alındı. Farklı bir istek için bu formu kapatıp yeni bir form açın.</value></data>

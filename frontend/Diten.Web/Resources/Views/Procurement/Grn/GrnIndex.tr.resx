@@ -73,4 +73,14 @@
   <data name="RecordNotFoundMessage" xml:space="preserve"><value>Kayıt silinmiş ya da başka bir şirkete ait olabilir. Listeye dönün ve kaydı oradan açın.</value></data>
   <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Kayıt yüklenemedi</value></data>
   <data name="RecordLoadFailedMessage" xml:space="preserve"><value>Servis beklendiği gibi yanıt vermedi. Biraz sonra sayfayı yenileyin; sorun sürerse yöneticinize başvurun.</value></data>
+  <data name="ErrorPoNotReceivable" xml:space="preserve"><value>Sipariş mal kabule açık değil. Yalnız onaylı ya da kısmen teslim alınmış siparişe mal kabul yapılabilir; sipariş kodunu kontrol edin.</value></data>
+  <data name="ErrorPoLineMismatch" xml:space="preserve"><value>Bir satır siparişin satırıyla uyuşmuyor. Her satırda sipariş satırını seçin; ürün, SKU ve birim sipariş satırınınki olmalı.</value></data>
+  <data name="ErrorPoQuantityExceeded" xml:space="preserve"><value>Miktar, sipariş satırında teslim alınmayı bekleyen miktarı aşıyor. Miktarı kalan miktara indirin; hatalı mal kabul ters kayıtla düzeltilir.</value></data>
+  <data name="PoLinePickerPlaceholder" xml:space="preserve"><value>Sipariş satırı seçin</value></data>
+  <data name="PoLinePickerOrdered" xml:space="preserve"><value>Sipariş edilen</value></data>
+  <data name="PoLinePickerRemaining" xml:space="preserve"><value>Kalan</value></data>
+  <data name="PoLinePickerCompleted" xml:space="preserve"><value>Tamamlandı</value></data>
+  <data name="PoLinePickerNotFound" xml:space="preserve"><value>Bu şirkette bu kodla bir sipariş bulunamadı. Sipariş kodunu kontrol edin.</value></data>
+  <data name="PoLinePickerNotReceivable" xml:space="preserve"><value>Bu sipariş mal kabule açık değil (yalnız onaylı ya da kısmen teslim alınmış siparişler açıktır). Sipariş kodunu ya da siparişin durumunu kontrol edin.</value></data>
+  <data name="PoLinePickerLoadFailed" xml:space="preserve"><value>Sipariş satırları yüklenemedi. Biraz sonra yeniden deneyin; sorun sürerse yöneticinize başvurun.</value></data>
 </root>

@@ -41,13 +41,14 @@ public sealed record BidLineDto(
     string UnitPrice,
     int? LeadTimeDays);
 
-/// <summary>Bid read DTO — contract Bid.</summary>
+/// <summary>Bid read DTO — contract Bid. MOD-0145 DL-6 (H-7): <see cref="Version"/> is the <c>If-Match</c> of the score write (a new bid is 0).</summary>
 public sealed record BidDto(
     string BidId,
     string RfxId,
     string SupplierId,
     IReadOnlyList<BidLineDto> Lines,
     string? EvaluationScore,
+    int Version,
     string ContractVersion);
 
 /// <summary>Bid liste sonucu — contract listBids {items, contractVersion}.</summary>
@@ -90,6 +91,10 @@ public sealed record BidLineInput(
 public sealed record BidUpsertRequest(
     string SupplierId,
     List<BidLineInput>? Lines);
+
+/// <summary>MOD-0145 DL-6 — contract recordBidEvaluation body ({ evaluationScore }); the field may be absent (→ 422 in the handler).</summary>
+public sealed record BidEvaluationRequest(
+    string? EvaluationScore);
 
 /// <summary>contract award request body ({awardedBidId, rationale?}).</summary>
 public sealed record AwardRequest(

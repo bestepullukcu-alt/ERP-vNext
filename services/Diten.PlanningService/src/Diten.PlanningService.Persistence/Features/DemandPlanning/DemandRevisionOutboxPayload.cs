@@ -49,9 +49,11 @@ internal static class DemandRevisionOutboxPayload
             integritySummary = IntegritySummary(manifest)
         });
 
+    // Business impact is a mandatory field of the invalidation record (Q-7) and is
+    // deliberately not part of the event (bound-run 1.0.0 K-9 / A-7).
     public static string Invalidated(PublishedRevisionManifest manifest, Guid eventId,
         DateTimeOffset occurredAt, InvalidationImpactCode impactCode, string reason,
-        string businessImpact, string evidenceReference, Guid actorId) =>
+        string evidenceReference, Guid actorId) =>
         JsonSerializer.Serialize(new
         {
             eventId,
@@ -71,7 +73,6 @@ internal static class DemandRevisionOutboxPayload
             {
                 reasonCategory = ReasonCategory(impactCode),
                 reason,
-                businessImpact,
                 evidenceReference,
                 actorId,
                 occurredAt
@@ -95,12 +96,13 @@ internal static class DemandRevisionOutboxPayload
         verificationState = "Verified"
     };
 
+    // One vocabulary for API impactCode and event reasonCategory (K-9).
     private static string ReasonCategory(InvalidationImpactCode code) => code switch
     {
         InvalidationImpactCode.IdentityOrScope => "IdentityOrScope",
-        InvalidationImpactCode.CalendarTimeUnitOrQuantity => "CalendarUnitOrQuantity",
-        InvalidationImpactCode.SourceMethodOrPolicy => "SourceOrMethod",
-        InvalidationImpactCode.ContentIntegrity => "MissingDuplicateOrCorruptContent",
+        InvalidationImpactCode.CalendarTimeUnitOrQuantity => "CalendarTimeUnitOrQuantity",
+        InvalidationImpactCode.SourceMethodOrPolicy => "SourceMethodOrPolicy",
+        InvalidationImpactCode.ContentIntegrity => "ContentIntegrity",
         _ => throw new InvalidDataException("Invalidation has no material-impact category.")
     };
 

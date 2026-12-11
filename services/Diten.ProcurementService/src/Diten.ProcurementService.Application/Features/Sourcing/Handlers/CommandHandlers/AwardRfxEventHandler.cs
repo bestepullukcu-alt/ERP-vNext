@@ -10,14 +10,20 @@ namespace Diten.ProcurementService.Application.Features.Sourcing.Handlers.Comman
 /// awardRfxEvent: kazanan bid seçilir. awardedBidId RFx'e ait mevcut bir bid olmalı (yabancı/olmayan → 404 NOT_FOUND,
 /// sessiz overwrite YOK). RFx status ∈ {Published, Evaluating} (aksi 409 INVALID_STATE). awardedSupplierId sunucu
 /// tarafından bid'den çözülür (payload'dan alınmaz). Idempotent (Idempotency-Key). Cross-tenant/LE → 404 NOT_FOUND.
+/// MOD-0145 DL-6: (W-1) the closing gate — <c>closesAt</c> set and now ≤ closesAt → 409 INVALID_STATE, nothing written —
+/// after the state gate, before "no bid" and the foreign-bid 404 (Revizyon 5 F-1); a replay is answered before it. The
+/// successful award appends one embedded RfxAwarded record (with the winning bid's score when it has one) and is written
+/// with its central-audit row in one transaction (<see cref="IRfxRepository.AwardAsync"/>). The clock is injectable.
 /// </summary>
 public sealed class AwardRfxEventHandler : IRequestHandler<AwardRfxEventCommand, Response<AwardDecisionDto>>
 {
     private readonly IRfxRepository _repository;
+    private readonly TimeProvider _clock;
 
-    public AwardRfxEventHandler(IRfxRepository repository)
+    public AwardRfxEventHandler(IRfxRepository repository, TimeProvider? clock = null)
     {
         _repository = repository;
+        _clock = clock ?? TimeProvider.System;
     }
 
     public async Task<Response<AwardDecisionDto>> Handle(AwardRfxEventCommand request, CancellationToken cancellationToken)
@@ -42,6 +48,13 @@ public sealed class AwardRfxEventHandler : IRequestHandler<AwardRfxEventCommand,
             return Response<AwardDecisionDto>.Fail("INVALID_STATE", 409);
         }
 
+        // ── W-1 closing gate: an award only after the closing date, or when there is none (aksi 409, hiçbir şey yazılmaz) ──
+        var now = _clock.GetUtcNow();
+        if (rfx.ClosesAt.HasValue && now <= rfx.ClosesAt.Value)
+        {
+            return Response<AwardDecisionDto>.Fail("INVALID_STATE", 409);
+        }
+
         // ── ≥1 bid zorunlu: hiç teklif yoksa award edilemez → 409 INVALID_STATE ──
         var bids = await _repository.GetBidsByRfxIdAsync(rfx.RfxId, cancellationToken);
         if (bids.Count == 0)
@@ -62,13 +75,22 @@ public sealed class AwardRfxEventHandler : IRequestHandler<AwardRfxEventCommand,
             AwardedBidId = bid.BidId,
             AwardedSupplierId = bid.SupplierId, // server-resolved from bid
             Rationale = string.IsNullOrWhiteSpace(request.Rationale) ? null : request.Rationale!.Trim(),
-            DecidedAt = DateTimeOffset.UtcNow
+            DecidedAt = now
         };
         rfx.Award = award;
         rfx.Status = RfxStatus.Awarded;
         rfx.AwardIdempotencyKey = string.IsNullOrWhiteSpace(request.IdempotencyKey) ? null : request.IdempotencyKey;
+        rfx.EmittedEvents.Add(new RfxAwardedEventRecord
+        {
+            RfxId = rfx.RfxId,
+            AwardedBidId = award.AwardedBidId,
+            AwardedSupplierId = award.AwardedSupplierId,
+            Rationale = award.Rationale,
+            DecidedAt = award.DecidedAt,
+            EvaluationScore = bid.EvaluationScore
+        });
 
-        var ok = await _repository.UpdateRfxAsync(rfx, expectedVersion, cancellationToken);
+        var ok = await _repository.AwardAsync(rfx, expectedVersion, cancellationToken);
         if (!ok)
         {
             // Eşzamanlı değişim (stale) → award uygulanamadı.

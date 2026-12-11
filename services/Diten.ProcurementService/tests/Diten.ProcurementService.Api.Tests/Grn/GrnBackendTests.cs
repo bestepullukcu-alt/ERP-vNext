@@ -253,8 +253,13 @@ public sealed class GrnBackendTests
         Assert.Contains("UNKNOWN_PO", unknown.Errors);
         Assert.Equal(0, f.Inventory.CallCount);
 
-        // Control: once the PO exists, the same record succeeds and posts to inventory.
-        await SeedPo(f, "PO-NONE");
+        // Control (MOD-0142 DL-6, AC-P7): once the PO exists — approved, with a line — the same record against that line
+        // succeeds and posts to inventory.
+        await f.PurchaseOrders.CreateAsync(new PurchaseOrderEntity
+        {
+            PoId = "PO-NONE", SupplierId = "SUP-1", Currency = "TRY", Status = PoStatus.Approved,
+            Lines = [new PoLine { PoLineId = "3", ItemId = Item1, SkuId = Sku1, Quantity = "100.000", UomId = "BOX" }]
+        }, default);
         var ok = await f.Record().Handle(NewRecord(poId: "PO-NONE"), default);
         Assert.Equal(201, ok.StatusCode);
         Assert.Equal("PO-NONE", ok.Data!.PoId);

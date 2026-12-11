@@ -151,7 +151,6 @@
       "required": [
         "reasonCategory",
         "reason",
-        "businessImpact",
         "evidenceReference",
         "actorId",
         "occurredAt"
@@ -161,19 +160,15 @@
           "type": "string",
           "enum": [
             "IdentityOrScope",
-            "CalendarUnitOrQuantity",
-            "SourceOrMethod",
-            "MissingDuplicateOrCorruptContent"
-          ]
+            "CalendarTimeUnitOrQuantity",
+            "SourceMethodOrPolicy",
+            "ContentIntegrity"
+          ],
+          "description": "Same vocabulary as the API impactCode (bound-run 1.0.0 K-9). Business impact stays on the invalidation record only; evidenceReference is the event-side pointer."
         },
         "reason": {
           "type": "string",
           "minLength": 1
-        },
-        "businessImpact": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Material MRP effect; natural forecast deviation alone is insufficient."
         },
         "evidenceReference": {
           "type": "string",

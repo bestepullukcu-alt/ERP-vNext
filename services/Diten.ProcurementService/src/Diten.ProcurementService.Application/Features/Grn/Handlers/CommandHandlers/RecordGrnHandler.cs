@@ -1,5 +1,6 @@
 using Diten.ProcurementService.Application.Common;
 using Diten.ProcurementService.Application.Features.Grn.Commands;
+using Diten.ProcurementService.Application.Features.Grn.PoLink;
 using Diten.ProcurementService.Application.Features.Grn.Services;
 using Diten.ProcurementService.Application.Features.Grn.Validators;
 using Diten.ProcurementService.Application.Interfaces;
@@ -93,6 +94,41 @@ public sealed class RecordGrnHandler : IRequestHandler<RecordGrnCommand, Respons
             return Response<GrnResponseDto>.Fail("UNKNOWN_PO", 422);
         }
 
+        // MOD-0142 DL-6 — the purchase-order link (§8 (a), (b), (e); order of codes: UNKNOWN_PO → PO_NOT_RECEIVABLE →
+        // PO_LINE_MISMATCH → PO_QUANTITY_EXCEEDED → 409 CONFLICT at the write). Nothing is written before the guarded Draft.
+        GrnReceiptGuardWrite? guard = null;
+        if (poId is not null)
+        {
+            var order = await _purchaseOrderRepository.GetByPoIdAsync(poId, cancellationToken);
+            if (order is null)
+            {
+                return Response<GrnResponseDto>.Fail("UNKNOWN_PO", 422);
+            }
+
+            // (a) K-090 / K-158 / K-225, X-1: only an Approved or PartiallyReceived order takes a receipt.
+            if (!GrnPoLinkRules.IsReceivable(order.Status))
+            {
+                return await RefuseUnlessReplayAsync(GrnPoLinkErrorCodes.PoNotReceivable, key, fingerprint, cancellationToken);
+            }
+
+            // (b) K-090: every line names a line of the order with the same item / unit (and SKU when the order line has one).
+            if (!GrnPoLinkRules.LinesMatch(order, lines.Select(l => (l.PoLineId, l.ItemId, l.SkuId, l.UomId))))
+            {
+                return Fail(GrnPoLinkErrorCodes.PoLineMismatch, 422);
+            }
+
+            // (e) X-1: the guard version first, then the count — both ONCE, outside the guarded transaction.
+            var guardVersion = await _repository.GetReceiptGuardVersionAsync(poId, cancellationToken);
+            var counted = GrnPoLinkRules.QuantityByLine(
+                (await _repository.GetAllAsync(poId, null, cancellationToken)).Where(GrnPoLinkRules.CountsForQuantity));
+            if (GrnPoLinkRules.ExceedsOrdered(order, counted, lines.Select(l => (l.PoLineId!.Trim(), l.Quantity))))
+            {
+                return await RefuseUnlessReplayAsync(GrnPoLinkErrorCodes.PoQuantityExceeded, key, fingerprint, cancellationToken);
+            }
+
+            guard = new GrnReceiptGuardWrite(poId, guardVersion, order.Id, order.Version);
+        }
+
         // GrnId (and ReceivedAt, in the service) are produced ONCE, in the Draft; every continuation reuses them (B-2).
         var draft = new GoodsReceiptEntity
         {
@@ -109,7 +145,16 @@ public sealed class RecordGrnHandler : IRequestHandler<RecordGrnCommand, Respons
 
         try
         {
-            return await _posting.StartNewAsync(draft, cancellationToken);
+            return await _posting.StartNewAsync(draft, cancellationToken, guard);
+        }
+        catch (GrnReceiptGuardConflictException)
+        {
+            // MOD-0142 DL-6 §8 (e) (Revizyon 7 F-2): the guard (or the order) changed — first ONE re-read by key (a concurrent
+            // request with the same key may be the winner → its replay result), otherwise 409 CONFLICT. No Draft, no stock call.
+            var winner = await _repository.GetByIdempotencyKeyIncludingDeletedAsync(key, cancellationToken);
+            return winner is not null
+                ? await ExistingAsync(winner, fingerprint, cancellationToken)
+                : Fail(GrnPoLinkErrorCodes.Conflict, 409);
         }
         catch (GrnIdempotencyKeyConflictException)
         {
@@ -124,6 +169,19 @@ public sealed class RecordGrnHandler : IRequestHandler<RecordGrnCommand, Respons
             _logger.LogError("GRN record: the key index refused a Draft but no record with that key was found on re-read.");
             return Fail(GrnErrorCodes.PostingUncertain, 503);
         }
+    }
+
+    /// <summary>
+    /// MOD-0142 DL-6 §8 (e) (Revizyon 8 F-4): before <c>PO_NOT_RECEIVABLE</c> / <c>PO_QUANTITY_EXCEEDED</c>, the record is read by
+    /// key ONCE (deleted included) — a concurrent request with the same key may have finished in between; then its replay
+    /// result, otherwise the 422. Reads only.
+    /// </summary>
+    private async Task<Response<GrnResponseDto>> RefuseUnlessReplayAsync(string code, string key, string fingerprint, CancellationToken cancellationToken)
+    {
+        var existing = await _repository.GetByIdempotencyKeyIncludingDeletedAsync(key, cancellationToken);
+        return existing is not null
+            ? await ExistingAsync(existing, fingerprint, cancellationToken)
+            : Fail(code, 422);
     }
 
     /// <summary>§8.2 step 2 items (i)–(viii), in order; the first that holds applies (r4, F-5@bdea9ecf).</summary>

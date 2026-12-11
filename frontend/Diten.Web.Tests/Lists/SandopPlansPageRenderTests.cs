@@ -15,7 +15,7 @@ namespace Diten.Web.Tests.Lists;
 /// closed local port). UAS-001: without read, the denied card and nothing of the page; with read, the surfaces, and the
 /// action buttons only for the permissions held. The workspace hands the page only a scope the adapter would accept.
 /// </summary>
-public sealed class SandopPlansPageRenderTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class SandopPlansPageRenderTests : IClassFixture<SandopPlansPageRenderTests.RenderHost>
 {
     // Test-only signing material for a token this test makes and this test's web host checks; not a credential.
     private const string SigningKey = "sandop-render-test-signing-key-0123456789abcdef";
@@ -26,9 +26,9 @@ public sealed class SandopPlansPageRenderTests : IClassFixture<WebApplicationFac
     private const string PlanId = "44444444-4444-4444-8444-444444444444";
     private const string LegalEntity = "22222222-2222-4222-8222-222222222222";
 
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly RenderHost _host;
 
-    public SandopPlansPageRenderTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public SandopPlansPageRenderTests(RenderHost host) => _host = host;
 
     [Theory]
     [InlineData("/SupplyChain/SandopPlans")]
@@ -85,6 +85,32 @@ public sealed class SandopPlansPageRenderTests : IClassFixture<WebApplicationFac
         Assert.Contains("SandopPlans/details.js", html);
     }
 
+    // MOD-0190 DL-4 (pack §27.10 r8, AC-SG09): the role choice lists only the roles the user may sign for — all five with
+    // .sign-off.record, only the held roles otherwise; with none of the six keys there is no sign-off button at all.
+    [Theory]
+    [InlineData(new[] { "supplychain.sandop-plans.sign-off.record" }, new[] { "DemandPlanning", "SupplyPlanning", "Finance", "Operations", "Executive" })]
+    [InlineData(new[] { "supplychain.sandop-plans.sign-off.finance.record" }, new[] { "Finance" })]
+    [InlineData(new[] { "supplychain.sandop-plans.sign-off.demand-planning.record", "supplychain.sandop-plans.sign-off.executive.record" }, new[] { "DemandPlanning", "Executive" })]
+    public async Task The_sign_off_panel_lists_only_the_roles_the_user_may_sign_for(string[] keys, string[] roles)
+    {
+        var (_, html) = await GetPageAsync($"/SupplyChain/SandopPlans/Details/{PlanId}?legalEntityId={LegalEntity}", keys.Prepend(Read).ToArray());
+        Assert.Contains("id=\"btnRecordSignOff\"", html);
+        Assert.Contains("id=\"offcanvasSignOff\"", html);
+        var select = System.Text.RegularExpressions.Regex.Match(html, @"<select id=""signOffRole""[\s\S]*?</select>").Value;
+        var listed = System.Text.RegularExpressions.Regex.Matches(select, "<option value=\"([A-Za-z]+)\"").Select(m => m.Groups[1].Value).ToArray();
+        Assert.Equal(roles, listed);
+        Assert.Contains("\"signOffRoles\":[" + string.Join(",", roles.Select(r => $"\"{r}\"")) + "]", html);
+    }
+
+    [Fact]
+    public async Task Without_any_of_the_six_sign_off_keys_there_is_no_sign_off_button()
+    {
+        var (_, html) = await GetPageAsync($"/SupplyChain/SandopPlans/Details/{PlanId}?legalEntityId={LegalEntity}", Read, "supplychain.sandop-plans.snapshot.capture");
+        Assert.DoesNotContain("btnRecordSignOff", html);
+        Assert.DoesNotContain("offcanvasSignOff", html);
+        Assert.Contains("\"canSignOff\":false", html);
+    }
+
     [Fact]
     public async Task A_malformed_scope_reaches_the_workspace_as_empty_so_the_script_fails_closed()
     {
@@ -95,17 +121,7 @@ public sealed class SandopPlansPageRenderTests : IClassFixture<WebApplicationFac
 
     private async Task<(HttpStatusCode Status, string Html)> GetPageAsync(string path, params string[] permissions)
     {
-        using var client = _factory
-            .WithWebHostBuilder(builder =>
-            {
-                builder.UseEnvironment("Development");
-                builder.UseSetting("JwtSettings:Secret", SigningKey);
-                builder.UseSetting("JwtSettings:Issuer", Issuer);
-                builder.UseSetting("JwtSettings:Audience", Audience);
-                builder.UseSetting("GatewayUrl", ClosedPort);
-                builder.UseSetting("PlatformServiceUrl", ClosedPort);
-            })
-            .CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        using var client = _host.Factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
 
         var claims = new List<Claim>
         {
@@ -128,5 +144,34 @@ public sealed class SandopPlansPageRenderTests : IClassFixture<WebApplicationFac
         request.Headers.Add("Accept", "text/html");
         using var response = await client.SendAsync(request);
         return (response.StatusCode, await response.Content.ReadAsStringAsync());
+    }
+
+    /// <summary>
+    /// One Development host for every case of the class, disposed by xUnit when the class ends. Deriving a new host
+    /// per request (<c>WithWebHostBuilder</c> on every call) kept each host and its <c>reloadOnChange</c> file watchers
+    /// alive until the class ended; on Linux CI that exhausted the inotify instance limit (128) and failed unrelated
+    /// Web tests.
+    /// </summary>
+    public sealed class RenderHost : IDisposable
+    {
+        private readonly WebApplicationFactory<Program> _base = new();
+
+        public RenderHost() => Factory = _base.WithWebHostBuilder(builder =>
+        {
+            builder.UseEnvironment("Development");
+            builder.UseSetting("JwtSettings:Secret", SigningKey);
+            builder.UseSetting("JwtSettings:Issuer", Issuer);
+            builder.UseSetting("JwtSettings:Audience", Audience);
+            builder.UseSetting("GatewayUrl", ClosedPort);
+            builder.UseSetting("PlatformServiceUrl", ClosedPort);
+        });
+
+        public WebApplicationFactory<Program> Factory { get; }
+
+        public void Dispose()
+        {
+            Factory.Dispose();
+            _base.Dispose();
+        }
     }
 }

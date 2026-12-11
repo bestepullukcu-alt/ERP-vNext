@@ -73,4 +73,14 @@
   <data name="RecordNotFoundMessage" xml:space="preserve"><value>该记录可能已被删除，或属于其他公司。请返回列表并从列表中打开该记录。</value></data>
   <data name="RecordLoadFailedTitle" xml:space="preserve"><value>无法加载该记录</value></data>
   <data name="RecordLoadFailedMessage" xml:space="preserve"><value>服务未按预期响应。请稍后刷新页面；如果问题仍然存在，请联系管理员。</value></data>
+  <data name="ErrorPoNotReceivable" xml:space="preserve"><value>该采购订单不可收货。只有已批准或部分收货的订单才能收货；请检查订单编号。</value></data>
+  <data name="ErrorPoLineMismatch" xml:space="preserve"><value>某一行与采购订单的行不匹配。请在每一行选择订单行；物料、SKU 和单位必须与订单行一致。</value></data>
+  <data name="ErrorPoQuantityExceeded" xml:space="preserve"><value>数量超过订单行剩余待收数量。请将数量减至剩余数量；错误的收货需通过冲销更正。</value></data>
+  <data name="PoLinePickerPlaceholder" xml:space="preserve"><value>选择订单行</value></data>
+  <data name="PoLinePickerOrdered" xml:space="preserve"><value>订购</value></data>
+  <data name="PoLinePickerRemaining" xml:space="preserve"><value>剩余</value></data>
+  <data name="PoLinePickerCompleted" xml:space="preserve"><value>已完成</value></data>
+  <data name="PoLinePickerNotFound" xml:space="preserve"><value>在本公司未找到该编号的采购订单。请检查订单编号。</value></data>
+  <data name="PoLinePickerNotReceivable" xml:space="preserve"><value>该采购订单不可收货（只有已批准或部分收货的订单可以收货）。请检查订单编号或订单状态。</value></data>
+  <data name="PoLinePickerLoadFailed" xml:space="preserve"><value>无法加载订单行。请稍后重试；如果问题仍然存在，请联系管理员。</value></data>
 </root>
