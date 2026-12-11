@@ -11,8 +11,9 @@ shell: none
 golden_reference: none (ekran yok; bir yanıt gövdesi değişikliği ve servis genelinde bir yetki sonucu işleyicisi — Golden DataTable yüzeyi değil, `verify_datatable_page` gerekmez)
 data_mode: n/a (liste ekranı yok)
 entity_base: n/a (entity değişmez; `Account.Version` zaten var)
-status: draft
-runtime_code_allowed: false
+status: ready-for-dev
+status_note: "ready-for-dev (2026-12-11, sahip kararı Beste, CT oturumunda sohbetle) — yalnız künye ve başlık uyarısı değişti (S-49). Gövde (§1 ve sonrası) 5500f53f ile bayt bayt aynı; o sürümün bağımsız incelemesi UYGUN (docs/records/reviews/MOD-0149-FU01/2026-12-10-5500f53f.md). Kod izni için bu sürümün kısa bağımsız kontrolü (CT-APR-02, tur 5) ve onay satırı (CT-APR-01, onaylayan GMG-ERP) gerekir."
+runtime_code_allowed: true
 owner: module-pack-author
 branch: feature/crm/mod-0149-fu01-mobile-envelope-account-version
 started: 2026-12-10
@@ -28,9 +29,8 @@ dependencies:
 
 # MOD-0149-FU01 — Müşteri güncellemesinin yeni sürümü ve CRM 403 gövdesi
 
-> **⛔ TASLAK — KOD YETKİSİ YOKTUR (`runtime_code_allowed: false`).**
-> Bu paket bir planlama + hazırlık belgesidir. `ready-for-dev` geçişi ve kod izni AYRI sahip kararıdır; önce CT-APR-02
-> bağımsız inceleme, sonra CT-APR-01 onay satırı gerekir. `@orchestrator` bu paketle kod yazamaz.
+> **ready-for-dev (künye, 2026-12-11; gövde 5500f53f ile aynı).** Bu sürüm tek başına kod izni vermez: kısa bağımsız
+> kontrol (CT-APR-02, tur 5) ve onay satırı (CT-APR-01) alınmadan hiçbir dilim başlamaz.
 >
 > **Ne getirir (iki dilim, iki madde):** CRM mobil backend planının Faz C maddelerinden MOD-0149'a düşen ikisi (K-FC-1):
 > başarılı müşteri güncellemesi yeni sürümü döner (iş planı FU-ACC-EDIT-RETURN-VERSION, K-FC-14) ve CRM'in `[HasPermission]`
