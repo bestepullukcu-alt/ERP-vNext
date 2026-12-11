@@ -1,6 +1,6 @@
 # WORK PACKAGE — WP-VW-W3-FIX-2 · İçeriği olmayan ürün sunumda ve ziyarette görünür — 2026-12-11
 
-> **Durum: TASLAK.** Kullanıcı onayı gelmeden kod istemi verilmez.
+> **Durum: ONAYLI** (kullanıcı, 2026-12-11). Kod istemi §İstem'de.
 >
 > **CT, 2026-12-11.**
 > - **Kaynak:** Kullanıcı bulgusu (2026-12-11): "Ürün uygula" ile seçilen ürün, "Ziyarete başla" ile açılan sunumda yok. Kullanıcının kararı: içeriği olmayan ürün de sunumda planlanmış ürün olarak yer almalı.
@@ -161,3 +161,34 @@ CRM Application, Web, mimari testler: tabanı ölç, farkı yaz. Build 0 hata.
 ## Açık konular
 - **FU-VP-PICK-ROLE:** Web "ilk seçilen tanıtım, diğerleri hatırlatma" diyor. Yerelde saklanan bütün `rep-pick` rolleri `promo`. Kök araştırılacak: istemci mi, sunucu `Merge` mı, eski veri mi.
 - **Birden çok yolculuk:** `ambiguous_journey` veride görülürse pazarlamanın hangi yolculuğun geçerli olduğunu seçmesi gerekir. Ürün başına "varsayılan yolculuk" kararı ayrı bir iş.
+
+## İstem (W3-FIX-2 · tek istem)
+
+```text
+Görev: WP-VW-W3-FIX-2 — içeriği olmayan ürün sunumda ve ziyarette görünür.
+Paket: execution/domains/commercial-suite/work-packs/WP-VW-W3-FIX-2-product-without-content.md
+(ONAYLI 2026-12-11). Paketi baştan sona oku; §0 kararları, §NE 1–5, §KORU / YAPMA ve
+§Acceptance bağlayıcıdır. Bağlam tablosundaki dosya:satır kökleri `0bbb6eb33` tabanına göredir.
+
+Çalışma yeri: `git worktree add C:\tmp\vw-w3-fix-2-code -b wp/vw-w3-fix-2 origin/main`.
+Commit bu dala; push YOK, PR YOK.
+
+Sıra:
+1. Taban ölç: CRM Application, Web, mimari testler (geçen / kalan / atlanan; denetimsiz komut sayısı).
+2. CRM: §NE 1 (sunum ürün kartı + DTO ek alanları), §NE 3 CRM kısmı (takvim öğesi `Warnings`),
+   §NE 4 (`ValidateCapture` esnemesi), §NE 5 okuma ucu. Önce testler (Acceptance 1–5), sonra kod.
+3. Web: §NE 2 (sunum sayfası + `captureBody`), §NE 3 detay paneli, §NE 5 vekil + pencere rozeti.
+   Acceptance 6 testi (Node / xUnit; vitest bu makinede koşmuyor).
+4. Yeni metinler 7 dilde, görünüm resx'lerine (`VisitPresentationIndex.*`, `VisitWorkspaceIndex.*`).
+5. Sabotaj: Acceptance'taki üç sabotajı uygula, kırmızıyı gör, geri al.
+6. Son ölçüm: taban farkı, build 0 hata.
+
+DUR ve raporla:
+- Paketteki bir dosya:satır kökü tutmuyorsa.
+- Mevcut bir alan adının ya da sırasının değişmesi gerekiyorsa.
+- Yeni bir yazma komutu ya da `ocelot.json` değişikliği gerekiyorsa.
+
+Rapor (§37 biçimi): commit kimliği; değişen dosyalar; testler (taban → son); sabotaj sonuçları;
+pakettan sapmalar ve gerekçeleri; açık kalanlar. Canlı E4'ü CT yapar.
+```
+
