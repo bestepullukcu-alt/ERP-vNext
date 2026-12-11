@@ -114,4 +114,8 @@
   <data name="Err_visit_execution_concurrency_conflict" xml:space="preserve"><value>拜访已在其他屏幕更改，请刷新页面。</value></data>
   <data name="Err_resource_not_caller" xml:space="preserve"><value>只有该拜访的代表可以记录。</value></data>
   <data name="SummaryLineNoAccount" xml:space="preserve"><value>{0} · {1}–{2}</value></data>
+  <data name="ProductInfo" xml:space="preserve"><value>产品信息</value></data>
+  <data name="NoApprovedContent" xml:space="preserve"><value>无已批准的演示内容 · 口头介绍</value></data>
+  <data name="NoContentReason_no_approved_content" xml:space="preserve"><value>该产品没有已发布的内容。</value></data>
+  <data name="NoContentReason_ambiguous_journey" xml:space="preserve"><value>该产品有多个内容旅程；需由市场部选择其一。</value></data>
 </root>

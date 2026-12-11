@@ -336,4 +336,9 @@
   <data name="StartErr_visit_qr_wrong_account" xml:space="preserve"><value>رمز QR هذا يخص مؤسسة أخرى.</value></data>
   <data name="StartErr_visit_qr_revoked" xml:space="preserve"><value>تم استبدال رمز QR هذا أو إلغاؤه. امسح الرمز الحالي للمؤسسة.</value></data>
   <data name="StartErr_visit_qr_signing_unavailable" xml:space="preserve"><value>لا يمكن التحقق من رمز QR الآن. حاول بعد قليل.</value></data>
+  <data name="NoPresentationContent" xml:space="preserve"><value>لا يوجد محتوى عرض</value></data>
+  <data name="NoPresentationContentHint" xml:space="preserve"><value>لا يوجد لهذا المنتج محتوى عرض منشور؛ يظهر كبطاقة منتج في الزيارة.</value></data>
+  <data name="SeveralJourneys" xml:space="preserve"><value>أكثر من رحلة محتوى</value></data>
+  <data name="ContentReason_no_approved_content" xml:space="preserve"><value>لا يوجد محتوى منشور لهذا المنتج.</value></data>
+  <data name="ContentReason_ambiguous_journey" xml:space="preserve"><value>لهذا المنتج أكثر من رحلة محتوى؛ يجب على التسويق اختيار واحدة.</value></data>
 </root>

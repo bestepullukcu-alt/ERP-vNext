@@ -336,4 +336,9 @@
   <data name="StartErr_visit_qr_wrong_account" xml:space="preserve"><value>This QR code belongs to another institution.</value></data>
   <data name="StartErr_visit_qr_revoked" xml:space="preserve"><value>This QR code has been replaced or revoked. Scan the institution’s current code.</value></data>
   <data name="StartErr_visit_qr_signing_unavailable" xml:space="preserve"><value>The QR code cannot be verified right now. Try again shortly.</value></data>
+  <data name="NoPresentationContent" xml:space="preserve"><value>No presentation content</value></data>
+  <data name="NoPresentationContentHint" xml:space="preserve"><value>This product has no published presentation content; it appears as a product card in the visit.</value></data>
+  <data name="SeveralJourneys" xml:space="preserve"><value>More than one content journey</value></data>
+  <data name="ContentReason_no_approved_content" xml:space="preserve"><value>No content has been published for this product.</value></data>
+  <data name="ContentReason_ambiguous_journey" xml:space="preserve"><value>This product has more than one content journey; marketing must choose one.</value></data>
 </root>

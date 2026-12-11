@@ -38,6 +38,9 @@
  *   LEGEND                            the legend's statuses
  *   productDistribution(visits)       the selection summary's "TUTUKON 12 · ALMIBA 10"
  *   alertFor(v, nowMs)                the detail panel's status box (title + text keys)
+ * WP-VW-W3-FIX-2:
+ *   noContentReason(item)             a step-less product's reason (no_approved_content | ambiguous_journey)
+ *   journeyBadge(count)               the "apply products" sign: 0 → 'none', >1 → 'several', else none
  * WP-VW-W3 (WEB-a) — start the visit (E3) and the in_progress status:
  *   in_progress                       a started, unfinished visit (info tone + a pulse dot, "N min" on the card)
  *   minutesSince(iso, nowMs) / clockOf(iso, offset)   the running minutes; the server start instant as hh:mm
@@ -226,6 +229,17 @@
 
     /** "What do I present": the first product is the promo, the others reminders (the mockup rule). */
     const contentRoles = items => (items || []).map((c, i) => ({ name: productLabel(c), roleKey: i === 0 ? 'RolePromo' : 'RoleReminder' }));
+
+    /** WP-VW-W3-FIX-2 — why a planned product has no content: its first frozen no_approved_content / ambiguous_journey
+     *  warning, else no_approved_content. */
+    const noContentReason = item => {
+        const found = ((item && item.warnings) || []).find(w => w === 'no_approved_content' || w === 'ambiguous_journey');
+        return found || 'no_approved_content';
+    };
+
+    /** WP-VW-W3-FIX-2 — the "apply products" dialog's sign for one product (never a block): 0 published journeys →
+     *  'none', several → 'several', one or unknown (the read failed) → null (no badge). */
+    const journeyBadge = count => (typeof count !== 'number' ? null : count === 0 ? 'none' : count > 1 ? 'several' : null);
 
     // ── filters ──────────────────────────────────────────────────────────────────────────────────────────────
     /** f = { statuses: [], accountId, productId } — empty = everything EXCEPT cancelled (W2 closing, CT 2026-10-12: a
@@ -770,7 +784,7 @@
 
     return {
         STATUSES, statusStyle, countdown, showsCountdown, layoutFor, PHONE_MAX, actionsFor, noteState, canSave,
-        saveNotDone, ERROR_CODES, errorKey, errorText, productLabel, contentRoles, filterVisits, loadFilters,
+        saveNotDone, ERROR_CODES, errorKey, errorText, productLabel, contentRoles, noContentReason, journeyBadge, filterVisits, loadFilters,
         saveFilters, FILTER_KEY, addDays, mondayOf, weekWindow, capacity, reopenOk, REOPEN_MIN, lastReportOf, visitKey,
         eventOf, unplannedBody, endTimeOf, UNPLANNED_MINUTES,
         canPlanWeek, PIN_STEP, roundToStep, pinFromDrop, pinsWith, PIN_CODES, pinKey, pinText, pinMoveCode,
