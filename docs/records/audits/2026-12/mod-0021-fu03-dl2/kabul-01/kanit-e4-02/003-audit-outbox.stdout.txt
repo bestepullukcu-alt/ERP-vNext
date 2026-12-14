@@ -1,0 +1,10 @@
+JSON.stringify(db.audit_outbox.find({ IdempotencyKey: "audit:event:95daaf1d51d54f6d8c5f6244ef12adb0" }, { Status: 1, LastError: 1, Attempts: 1 }).toArray(), null, 1)
+
+[
+ {
+  "_id": "719e39d7-ff8a-4fae-ab80-f49e5dd01d2d",
+  "Status": 3,
+  "Attempts": 0,
+  "LastError": null
+ }
+]
