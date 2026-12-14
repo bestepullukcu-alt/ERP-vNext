@@ -162,7 +162,7 @@ eklenir (`AuditEnums.cs:3-35`, `:37-59`).
 
 ### Ortak kütüphane — testler
 
-- `services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/**` (mevcut dosyalar **değişmeden** yeşil kalır; yeni: `CentralAuditCommandRunnerTests.cs`, `CentralAuditCoreAssemblyTests.cs`, `CentralAuditRefusalTests.cs`, `CentralAuditChangedFieldsTests.cs`, `CentralAuditReadRecordTests.cs`, `CentralAuditEntityKeyTests.cs`, `CentralAuditRollingDeployTests.cs`, `CentralAuditEnlistmentTests.cs` — AC-39, `CentralAuditCatalogLeakTests.cs` — AC-42)
+- `services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/**` (proje 2026-12-14'te `services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/` yolundan buraya `git mv` ile taşındı: cross-DB kapısı gerçek Mongo açan test dosyasını yalnız `/tests/` altında kabul eder; csproj'da yalnız ProjectReference göreli yolu bir düzey derinleşti, CT teknik kararı 2026-12-14; mevcut dosyalar **değişmeden** yeşil kalır; yeni: `CentralAuditCommandRunnerTests.cs`, `CentralAuditCoreAssemblyTests.cs`, `CentralAuditRefusalTests.cs`, `CentralAuditChangedFieldsTests.cs`, `CentralAuditReadRecordTests.cs`, `CentralAuditEntityKeyTests.cs`, `CentralAuditRollingDeployTests.cs`, `CentralAuditEnlistmentTests.cs` — AC-39, `CentralAuditCatalogLeakTests.cs` — AC-42)
 
 ### Platform
 
