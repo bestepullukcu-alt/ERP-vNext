@@ -60,6 +60,25 @@ public sealed class PlatformCentralAuditClient : ICentralAuditPlatformClient
                 $"Category '{record.Category}' / operation '{record.Operation}' / actor type '{record.ActorType}' is not a Platform audit enum name.");
         }
 
+        // Identifiers only — never a request body (AUD-001 §3: names, not values). DL-2: the catalogued event name and the
+        // bounded reason code, only when set.
+        var metadata = new Dictionary<string, object?>
+        {
+            ["eventId"] = record.Id,
+            ["companyId"] = record.CompanyId,
+            ["writtenInCommandTransaction"] = record.WrittenInCommandTransaction,
+            ["confirmedByCommand"] = record.ConfirmedByCommand
+        };
+        if (record.EventName is { } eventName)
+        {
+            metadata["eventName"] = eventName;
+        }
+
+        if (record.FailureReason is { } failureReason)
+        {
+            metadata["failureReason"] = failureReason;
+        }
+
         var payload = new
         {
             record.CorrelationId,
@@ -73,14 +92,7 @@ public sealed class PlatformCentralAuditClient : ICentralAuditPlatformClient
             record.EntityId,
             Operation = operation,
             Outcome = CentralAuditPlatformValues.OutcomeOf(record),
-            // Identifiers only — never a request body (AUD-001 §3: names, not values).
-            Metadata = new Dictionary<string, object?>
-            {
-                ["eventId"] = record.Id,
-                ["companyId"] = record.CompanyId,
-                ["writtenInCommandTransaction"] = record.WrittenInCommandTransaction,
-                ["confirmedByCommand"] = record.ConfirmedByCommand
-            },
+            Metadata = metadata,
             OccurredAtUtc = new DateTimeOffset(DateTime.SpecifyKind(record.OccurredAtUtc, DateTimeKind.Utc)),
             record.SourceService,
             record.SourceModule,

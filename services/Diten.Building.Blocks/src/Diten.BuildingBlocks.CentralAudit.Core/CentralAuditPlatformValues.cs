@@ -61,13 +61,24 @@ public static class CentralAuditPlatformValues
         [CentralAuditActorTypes.Service] = 5
     };
 
-    /// <summary>Platform <c>AuditOutcome.Succeeded</c>. Only a succeeded command produces a central record.</summary>
+    /// <summary>Platform <c>AuditOutcome.Succeeded</c>.</summary>
     public const int OutcomeSucceeded = 1;
 
     /// <summary>Platform <c>AuditOutcome.Unconfirmed</c>: an orphan row — committed, but its command never confirmed the end.</summary>
     public const int OutcomeUnconfirmed = 4;
 
-    public static int OutcomeOf(CentralAuditOutboxRecord record) => record.ConfirmedByCommand ? OutcomeSucceeded : OutcomeUnconfirmed;
+    /// <summary>Platform <c>AuditOutcome.Failed</c> (MOD-0021-FU03 DL-2: a regulated command's refusal row).</summary>
+    public const int OutcomeFailed = 2;
+
+    /// <summary>Platform <c>AuditOutcome.Denied</c> (MOD-0021-FU03 DL-2: refused by the command's own code).</summary>
+    public const int OutcomeDenied = 3;
+
+    public static int OutcomeOf(CentralAuditOutboxRecord record) => record.Outcome switch
+    {
+        CentralAuditFailureClass.FailedOutcome => OutcomeFailed,
+        CentralAuditFailureClass.DeniedOutcome => OutcomeDenied,
+        _ => record.ConfirmedByCommand ? OutcomeSucceeded : OutcomeUnconfirmed
+    };
 
     public static bool IsKnown(CentralAuditMetadata metadata) =>
         Categories.ContainsKey(metadata.Category) && Operations.ContainsKey(metadata.Operation);

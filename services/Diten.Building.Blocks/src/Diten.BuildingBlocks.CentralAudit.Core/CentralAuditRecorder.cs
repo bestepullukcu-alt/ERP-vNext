@@ -14,6 +14,16 @@ namespace Diten.BuildingBlocks.CentralAudit;
 public interface ICentralAuditTransaction
 {
     Task EnlistAsync(IClientSessionHandle session, Guid? entityId = null, CancellationToken ct = default);
+
+    /// <summary>
+    /// MOD-0021-FU03 DL-2 (F-8, AC-39) — the explicit "nothing to write" of a regulated command's idempotent replay: called
+    /// inside the transaction that found nothing to change. No row is written and the command succeeds. Accepted only with a
+    /// session that has an OPEN transaction (<c>session.IsInTransaction</c>); otherwise the command does not succeed
+    /// (<see cref="CentralAuditNotEnlistedException"/>, nothing written). <see cref="EnlistAsync"/> in the same command →
+    /// it does not succeed (<c>CentralAuditDeclarationInvalid</c>). No marked command in flight → no-op. For a declaration
+    /// without <see cref="ICentralAuditRegulated"/> it changes nothing.
+    /// </summary>
+    void DeclareNoChange(IClientSessionHandle session);
 }
 
 /// <summary>
@@ -29,6 +39,9 @@ public static class CentralAuditTransaction
         CentralAuditRecorder.Ambient.Value is { } recorder
             ? recorder.EnlistAsync(session, entityId, ct)
             : Task.CompletedTask;
+
+    /// <summary>The same as <see cref="ICentralAuditTransaction.DeclareNoChange"/>, through the ambient recorder (none → no-op).</summary>
+    public static void DeclareNoChange(IClientSessionHandle session) => CentralAuditRecorder.Ambient.Value?.DeclareNoChange(session);
 }
 
 /// <summary>
@@ -110,12 +123,12 @@ public sealed class CentralAuditRecorder : ICentralAuditTransaction
             CorrelationId = _scope.CorrelationId == Guid.Empty ? eventId : _scope.CorrelationId,
             OccurredAtUtc = now,
 
-            Status = CentralAuditOutboxStatus.Pending,
             NextAttemptAtUtc = now,
             CreatedAtUtc = now
         };
+        record.Status = CentralAuditOutboxStatus.Pending;
 
-        var pending = new PendingCentralAuditEvent(record, declaration is ICentralAuditOutsideTransaction);
+        var pending = new PendingCentralAuditEvent(record, declaration is ICentralAuditOutsideTransaction, declaration is ICentralAuditRegulated);
         _inFlight.Push(pending);
         return pending;
     }
@@ -130,13 +143,66 @@ public sealed class CentralAuditRecorder : ICentralAuditTransaction
         var pending = _inFlight.Peek();
         var row = pending.Snapshot(entityId);
         row.WrittenInCommandTransaction = true;
-        row.Status = CentralAuditOutboxStatus.AwaitingCommand;
+        row.Status = row.IsV2() ? CentralAuditOutboxStatus.AwaitingCommandV2 : CentralAuditOutboxStatus.AwaitingCommand;
+        // Never swallowed (AC-39): a row that cannot be written fails the transaction, so the business write does not commit
+        // without its record.
         await _store.InsertInTransactionAsync(session, row, ct);
 
         // Set on every attempt: WithTransactionAsync re-runs the callback after a transient conflict, and an attempt that
         // aborted took its row with it — only a committed attempt's row exists.
         pending.Enlisted = true;
         pending.Record.EntityId ??= entityId;
+    }
+
+    /// <summary>
+    /// DL-2 — the declaration's catalogued event name (checked by the runner before the body): the row becomes a V2 row and
+    /// waits as <see cref="CentralAuditOutboxStatus.PendingV2"/>, which an earlier version's dispatcher never reads.
+    /// </summary>
+    internal static void Name(PendingCentralAuditEvent pending, string eventName)
+    {
+        pending.Record.EventName = eventName;
+        pending.Record.Status = CentralAuditOutboxStatus.PendingV2;
+    }
+
+    public void DeclareNoChange(IClientSessionHandle session)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        if (_inFlight.Count == 0)
+        {
+            return;
+        }
+
+        var pending = _inFlight.Peek();
+        pending.NoChangeDeclared = true;
+        // Read NOW: once the callback returns the transaction is over. Without an open transaction the "no change" is not
+        // tied to anything the command wrote — refused by the runner (not-enlisted, nothing written).
+        if (!session.IsInTransaction)
+        {
+            pending.NoChangeOutsideTransaction = true;
+        }
+    }
+
+    /// <summary>
+    /// MOD-0021-FU03 DL-2 — the refusal row of a regulated command: written AFTER the command's transaction ended, outside any
+    /// transaction, with a NEW event id and the V2 status (an earlier version never sends it as a success). The reason is
+    /// already the recordable code. A write that fails does not change the command's result (logged, like today).
+    /// </summary>
+    internal Task RecordRefusalAsync(PendingCentralAuditEvent pending, string outcome, string reasonCode)
+    {
+        var now = _clock.GetUtcNow().UtcDateTime;
+        var row = pending.Record.Copy();
+        row.Id = Guid.NewGuid();
+        row.Outcome = outcome;
+        row.FailureReason = reasonCode;
+        row.WrittenInCommandTransaction = false;
+        row.ConfirmedByCommand = true;
+        row.Status = CentralAuditOutboxStatus.PendingV2;
+        row.Attempts = 0;
+        row.LastError = null;
+        row.DeliveredAtUtc = null;
+        row.NextAttemptAtUtc = now;
+        row.CreatedAtUtc = now;
+        return TryAsync(() => _store.InsertAsync(row, CancellationToken.None), row, "refusal row");
     }
 
     /// <summary>The command succeeded.</summary>
@@ -215,13 +281,22 @@ public sealed class CentralAuditRecorder : ICentralAuditTransaction
     }
 }
 
-internal sealed class PendingCentralAuditEvent(CentralAuditOutboxRecord record, bool outsideTransaction)
+internal sealed class PendingCentralAuditEvent(CentralAuditOutboxRecord record, bool outsideTransaction, bool regulated = false)
 {
     public CentralAuditOutboxRecord Record { get; } = record;
 
     public bool OutsideTransaction { get; } = outsideTransaction;
 
+    /// <summary>The declaration carries <see cref="ICentralAuditRegulated"/> (DL-2).</summary>
+    public bool Regulated { get; } = regulated;
+
     public bool Enlisted { get; set; }
+
+    /// <summary><see cref="ICentralAuditTransaction.DeclareNoChange"/> was called for this event (DL-2).</summary>
+    public bool NoChangeDeclared { get; set; }
+
+    /// <summary>...with a session that had no open transaction (refused by the runner).</summary>
+    public bool NoChangeOutsideTransaction { get; set; }
 
     /// <summary>A copy for one transaction attempt — the in-memory record is never the object a driver serialized and tracked.</summary>
     public CentralAuditOutboxRecord Snapshot(Guid? entityId)
