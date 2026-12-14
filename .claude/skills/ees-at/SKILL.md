@@ -4,7 +4,7 @@ description: "EES takımı (yeni düzen): bir modülün takım sohbetini çekird
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:2643e43c0129` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:e65b74fbf1cb` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -219,5 +219,5 @@ değişince yazılır. Her girdiden önce bak: kendi açılış girdinden sonra 
 Örnekler `.ees/templates/lane-record.md`'de.
 
 ## Sohbette yazım
-İlk cümle sonuç; kişi "ayrıntı" demedikçe ≤12 satır; sade söz (`ct-summary.md` sözlüğü); dal, yol ve kimlik yalnız gerekince. Mesaj ve soru `owner-question.md` biçiminde, onay ve
+İlk cümle sonuç; kişi "ayrıntı" demedikçe ≤12 satır; sade Türkçe (`ct-summary.md` sözlüğü); dal, yol ve kimlik yalnız gerekince. Mesaj ve soru `owner-question.md` biçiminde, onay ve
 kabul sorusu tek başına.

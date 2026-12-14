@@ -42,14 +42,14 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `standards/inbox.md` | Gelen kutusu ve belgelerin yeri (IB1–IB13) | yazıldı (30 Kasım); testleri yeşil; ipucusuz denetim ve ikinci araç bakmadı; sahip denemedi |
 | `standards/github-form.md` | GitHub biçimi: canlıya geçişte onay, kabul ve kayıt (G1–G17) | C (başlık 13); YÜRÜRLÜKTE DEĞİL; 5.165 / 6.000 bayt |
 | `templates/ct-summary.md` | Kulenin sahibe raporu | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; MVP satırı ve süreç–plan kutuları başlık 2'de (iki araçla incelendi, 24 Kasım); "denemede yok" (başlık 8): A; "hiçbir kod tek başına yazılmaz" (başlık 10) ve bakım denetimi notu (başlık 12): B; 7 Aralık: rapor düz yazı, sorular aracın soru kutusunda, en çok üçü (beşinci düzeltme; iki kör rol ajanıyla denendi); "Sohbet" sorusu ve "sohbeti başlamadı" durumu (altıncı düzeltme; iki kör rol ajanıyla denendi) |
-| `templates/ct-record.md` | Kule kaydının türleri, biçimleri, örnekleri, komut blokları | başlık 6'da komuttan taşındı: A; 5.011 bayt (dağıtım listesinde sınırı yok) |
+| `templates/ct-record.md` | Kule kaydının türleri, biçimleri, örnekleri, komut blokları | başlık 6'da komuttan taşındı: A; 14 Aralık'ta bölüm 6 (arşiv) eklendi; 17.072 bayt (dağıtım listesinde sınırı yok) |
 | `templates/owner-question.md` | Sahibe soru biçimi | kulenin kullandığı kadarı denendi, incelendi; takımlar da bu biçimi kullanır (takım kartı L32); 7 Aralık: kulenin raporu en çok üç soruyu ayrı kutularda sorar, görsel kart yok (beşinci düzeltme) |
 | `templates/module-pack.md` | Paket şablonu: künye, yedi sabit bölüm | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `templates/process-draft.md` | Kendi yazdığımız süreç taslağının biçimi | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `templates/pack-review-request.md` | Paketi karşı tarafa götüren isteğin kalıbı | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
-| `templates/lane-forms.md` | Takımın yedi formu | başlık 4–8: A; belge ajanının brif satırı (başlık 12): B; tarama cümlesi (başlık 9): C; 7.995 / 8.000 bayt |
+| `templates/lane-forms.md` | Takımın yedi formu | başlık 4–8: A; belge ajanının brif satırı (başlık 12): B; tarama cümlesi (başlık 9): C; 7.998 / 8.000 bayt |
 | `templates/lane-record.md` | Takım kaydının örnek girdileri (on iki takım girdisi, bir kanca girdisi) | A (başlık 8); devir ve kapanış örnekleri: B; bekleme kancası örneği: C; kural turu (3 Aralık): açılış ve soru–cevap örnekleri; 2.268 / 2.500 bayt |
-| `templates/lane-slices.md` | Dilim döngüsünün dokuz adımı | kural turu (3 Aralık): takım komutundan sözcüğü değişmeden taşındı; bir dilimle denenmedi; 3.860 / 4.500 bayt |
+| `templates/lane-slices.md` | Dilim döngüsünün dokuz adımı | kural turu (3 Aralık): takım komutundan sözcüğü değişmeden taşındı; 10–14 Aralık'ta üç dilimle denendi, dört kez düzeltildi; 4.479 / 4.500 bayt |
 | `templates/handover.md` | Teslim listesi ve zip: dışarı gidecek dosyaların tek çağrılık komutu ve çıktılarının anlamı | kural turu (3 Aralık): planlama komutundan taşındı, komut bloğu bayt bayt aynı (`cmp`); yeni yerinden okunarak denenmedi; 1.909 / 2.000 bayt |
 | `templates/wake.md` | Kuleyi uyandırma notu: planlama sohbeti "geçerli"den sonra kuleye tek satırlık haber gönderir; not onay değildir | 7 Aralık'ta yazıldı; iki rol ajanıyla denendi; gerçek iki sohbet arasında denenmedi |
 | `templates/open-team.md` | Takım sohbetini INBOX'un açması: kişi gelen kutusu sohbetinde "aç" deyince INBOX o takımın sohbetini açar, her sözde bir tane; kule açmaz; açmak onay ya da kod izni değildir | 7 Aralık'ta yazıldı (altıncı düzeltme); iki kule ve bir takım rol ajanıyla denendi; aracın sohbet açması gerçekte bir kez ölçüldü; gerçek kule ile denenmedi 8 Aralık: yedinci düzeltme (takımda kimlik bir kez; kule yüke ve çalışan sohbet sayısına bakar); iki kör rol ajanı, yedi ve üç aşama. 8 Aralık: sekizinci düzeltme (model koşulu açmadan önce; sayım yalnız modül takımları); üç kör rol ajanı. |
@@ -404,9 +404,9 @@ işi kendisi teslim almaz.
 
 - Bir kural → `.ees/cards/lane.md` (düzenin sahibinin onayıyla). Kart sınırdadır (10.000 / 10.000 bayt): yeni ayrıntı komuta
   ya da forma gider.
-- Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.920 / 12.000); dilim adımı →
-  `.ees/templates/lane-slices.md` (3.860 / 4.500). Bir kayıt örneği → `.ees/templates/lane-record.md`.
-- Bir formun alanı → `.ees/templates/lane-forms.md` (7.988 / 8.000). Ajan gövdeleri form numarasına gönderir (§1 brif, §2
+- Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.993 / 12.000); dilim adımı →
+  `.ees/templates/lane-slices.md` (4.479 / 4.500). Bir kayıt örneği → `.ees/templates/lane-record.md`.
+- Bir formun alanı → `.ees/templates/lane-forms.md` (7.998 / 8.000). Ajan gövdeleri form numarasına gönderir (§1 brif, §2
   kapsam satırı, §3 teslim notu): numara değişirse `.ees/agents/` ve iki rol kartı da değişir.
 - Ortak kart Ç… → `.ees/cards/core.md` (sınırda: 9.989 / 10.000 bayt; 26 Kasım'da bütün olarak ipucusuz denetlendi: sıkılaştırma ve gönderme düzeltmeleri yapıldı, sahibin "Hepsi evet" sözüyle beş açıklama eklendi: Ç6 kişinin sözünü önekli girdide aynen aktarmak onay değildir, Ç7 "değiştirmez" yalnız kendi talimatı için, Ç10 rol adı ya da kod, Ç12 alt ajana verilen brif de talimattır, Ç25 kayıt klasörü, ayar dosyası ve geçici klasör çalışma ağacının dışında yazılır); kart sekiz ajanın on altı kopyasına da girer, kopya
   sınırı 16.000 bayttır.
@@ -518,7 +518,7 @@ Benzetme: yönetmelik (kart), iş talimatı (komut), boş form (şablon).
 | `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.996 |
 | `/ees-inbox` | Kişinin gelen kutusu sohbeti (INBOX): atanmış takımların sohbetini açar, kutuları oraya düşer | kişi | `.ees/skills/inbox/SKILL.md` | 6.000 | 5.986 |
 | `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.494 |
-| `/ees-at <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.989 |
+| `/ees-at <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.993 |
 | `/ees-module-research` | Yeni, var olan ya da yarım modülde salt okunur araştırma | kişi; kulenin ya da takımın yardımcısı dosyayı yolundan okur | `.ees/skills/module-research/SKILL.md` | 3.500 | 2.918 |
 | `ees-live-check` | Ekran ya da uç nokta değişince canlı deneme | takım dosyayı yolundan okur | `.ees/skills/live-check/SKILL.md` | 3.000 | 2.334 |
 
@@ -662,8 +662,8 @@ dosya silmemesi (yazan kartı
 
 **İletişim ve devir**
 
-- Denetçinin bozma kopyaları dilim kabulünde listelenir; yalnız raporda yazan ve geçici klasör altındaki yollar, kişinin tek
-  "evet"iyle silinir (`lane-slices.md` adım 8).
+- Denetçinin bozma kopyaları dilim kabulünde listelenir; yalnız raporda yazan ve geçici klasör altındaki yollar sorulmadan
+  kayıt klasörünün `_archive/<dilim>-<sıra>/` klasörüne taşınır, silinmez (sahibin 1 Aralık kararı; koşulları `ct-record.md` 6; `lane-slices.md` adım 8).
 - Devir işareti: devri alan sohbet açılıştaki "evet"ten sonra kişiye "önceki sohbet durdu mu?" diye sorar, "evet"ten sonra "devir
   alındı" yazar. Eski sohbet her kayıt girdisinden önce bakar: işareti görürse yazmayı bırakır ve söyler. Yeni sohbet de
   kendi işaretinden sonra başka sohbetin girdisini görürse durur, kişiye sorar (takım komutu açılış adım 7, "Kayıt
@@ -1383,6 +1383,95 @@ bayt yer var); iki kiracılı test hesabının örnek veriye eklenmesi (ürün i
 
 Denenmeyen: bu bölümdeki cümlelerin gerçek sohbetteki etkisi. İletme ve kutusuz bekleyiş haberi gerçek sohbette henüz
 hiç çalışmadı.
+
+## Düzeltme 4 — 14 Aralık 2026 (Pilot 2 · üçüncü parça: gelen kutusu sohbetinin yazıları ve kabul)
+
+Üçüncü parça 14 Aralık'ta gerçek sohbetlerde, 11 Aralık kurallarıyla yürüdü ve sahip kabul etti. Ölçülenler: yeniden
+açma ve devir provadaki gibi işledi; eski kabul girdisi geçersiz sayıldı, canlı deneme borcu kayda yazıldı, ikinci
+aracın cevabı gelmeden kabul kutusu açılmadı; yapıştırılan cevap gelen kutusu sohbetinden AT'ye ilk kez gerçekte
+iletildi, ikinci yapıştırma iletilmedi. İkinci araç, iki iç denetimin (denetçi ve güvenlik, ikisi de UYGUN) kaçırdığı
+bir engel buldu; kabulden önce düzeltildi. Aynı gün sahip gelen kutusu sohbetinin yazılarını üç kez anlayamadığını
+söyledi; on sapma not edildi. Düzeltmeler:
+
+- **"Sizi bekliyor · metin yukarıda".** Gelen kutusu sohbeti "✅ … sizden istenen yok" satırının ardından, her tur sonu
+  haberinde "🟡 … sizi bekliyor · metin yukarıda" yazdı; bekleyen, 10 Aralık'tan kalan süreç isteğiydi, "yukarıdaki"
+  son blok ise cevaplanmış ikinci araç metniydi (sahip o metni ikinci araca bir kez daha verdi). İlk gösterimde iki
+  metin tek mesajda, iki "sizden 1 iş" başlığıyla çıkmıştı. `open-team.md` 8: satır bekleyen metni adıyla ve tarihiyle
+  söyler ("bekleyen: <dosyanın ilk satırının başı> (<gün ay>) · görmek için … yazın"), "yukarıda" sözü yazılmaz; bir
+  cevapta bir takımın en çok bir metni blokla gösterilir (en yenisi), ötekiler tek satırla anılır; baş satır metnin
+  tarihini taşır; "iletildi" satırı hangi metnin cevabının iletildiğini söyler ve "şimdi sizden istenen yok; gereken
+  olursa kutuyla sorulur" diye biter.
+- **AT ne yapıyor.** Gelen kutusu sohbeti yalnız sabit satırı yazıyordu; AT'nin o an ne yaptığı kişiye ulaşmıyordu.
+  Tur sonu haberinde seçilen yazının üstüne "AT'nin haberi: <haberin ilk cümlesi, aynen>" yazılır ("Çalışan:" etiketi
+  olmadan). Yeni bir ileti yolu değildir: uygulamanın zaten getirdiği haberin bir cümlesi gösterilir.
+- **Cevap bekleyen bir metne uymuyorsa.** Cevabı iletilmiş, kapanmış bir metnin cevabı yeniden yapıştırılınca ne olacağı
+  yazılı değildi (gerçek sohbet iletmedi). Artık yazılı: kutu açılmaz, iletilmez, tek tarafsız cümle yazılır ("Bu yazıyı
+  bekleyen bir metin yok; iletmedim. Daha önce iletilen bir cevabın tekrarıysa sizden istenen yok; yeni bir cevapsa AT
+  sohbetine yapıştırın."). "Daha önce iletildi" cümlesi yalnız aynı dosya hâlâ açıkken söylenir.
+- **Dil.** AT, gelen kutusu sohbetinin ilettiği İngilizce cevapla başlayan turdan sonra raporlarını İngilizce yazdı
+  (kutular Türkçe kaldı). Takım komutu "sade Türkçe" der; `owner-question.md` 8(j): kişiye yazılan her yazı, kutu ve
+  özet Türkçedir, tur neyle başlarsa başlasın.
+- **Kabul sorusundaki test sayısı.** Kutu işçinin bütün çözüm için bildirdiği sayıyı taşıdı; takımın kendi koşusu
+  daha dardı. `owner-inbox.md` 4: "Testler" takımın kendi birleşik koşusudur, kapsamıyla ve sade sözle yazılır.
+- **Engelin kapanışı.** "İkinci aracın engeli kapandı" sözünü AT'nin kendi denetçisi doğruladı; ikinci araç düzeltmeyi
+  görmedi, kural kapanışı tanımlamıyordu. Adım 7: engel, denetçi düzeltmeyi doğrulayınca kapanır (denetçiye engel kapsam
+  satırının `belirti` alanıyla, teşhissiz gider; kapanış `durum`a yazılır); ikinci araca yeni tur yalnız kişinin sözüyle.
+  Bu, ikinci aracın kendi doğrulamasından daha zayıf bir kapanıştır; bu yüzden kabul formu ve sorusu bunu açıkça söyler
+  ("düzeltildi, denetçi doğruladı; ikinci araç düzeltmeyi görmedi") ve ikinci sırada "İkinci araca yeniden baktır"
+  seçeneği çıkar: karar her kabulde kişinindir. O metin yalnız düzeltmenin farkını ve ikinci aracın kendi engel
+  satırını taşır (`owner-inbox.md` 4; formda `lane-forms.md` 5'teki "İkinci araç" satırı).
+- **Geçici kopyalar.** Sahibin 1 Aralık kararı ("denetçinin geçici kopyaları silinmez, arşive taşınır; 'sileyim mi'
+  sorusu kalkar") kural metnine hiç işlenmemişti; AT "silinsin mi" diye sordu, sahip "evet" dedi, kopyalar silindi.
+  Adım 8 ve `ct-record.md` 6: kopyalar sorulmadan kayıt klasörünün `_archive/<dilim>-<sıra>/` klasörüne taşınır,
+  silinmez. Soru kalkınca yol denetimi geldi (yol bir ajanın raporundan gelir): gerçek yolu geçici klasörün altında,
+  kökünde (ya da tek alt klasörünün kökünde) `AGENTS.md` olan, kayıtlı çalışma ağacı olmayan, bu dilimde oluşmuş klasör, üstüne yazmadan taşınır; tutmayan
+  yol yerinde kalır; her yol `durum`a yazılır.
+- **"Canlı" kutusu.** 10 Aralık'ta "(Önerilen)" etiketiyle, 14 Aralık'ta etiketsiz çıktı; kural söylemiyordu.
+  Adım 4: kutu önerisizdir (canlı denemeyi atlamak önerilmez).
+- **Denetçi.** İki iç denetim, işçinin yanlış sonucu bekleyen testini ölçüte bağlı saydı. `agents/auditor.md`: ölçüt ↔
+  test eşlemesinde testin ölçütün istediği sonucu bekleyip beklemediğine bakılır.
+- **"INBOX'un altında" ölçüsü.** Provada çıktı: gelen kutusu sohbetinin cevap iletimi girdisi de modülü anan bir `hat
+  durumu` girdisidir; "SON `hat durumu` girdisi" ölçüsünü bozuyordu. `open-team.md` 9: cevap iletimi girdileri sayılmaz.
+- `lane-slices.md`'de yer açmak için üç kesinti (sınır 4.500 bayt; şimdi 4.479): tarihçe cümlesi; ikinci bakışta
+  oturum sürdürülemezse ne verileceği (`lane-forms.md` 2'de yazılı, oraya atıf kaldı); uzun komuttan önce uyarı (L29'da
+  yazılı, atıf kaldı). `lane-forms.md`'de "İkinci araç" satırına yer açmak için başlık cümlesi kısaldı, `belirti` alanının parantezi genelleşti (7.998 / 8.000).
+
+Denenen (14 Aralık, ajan provası, o günkü gerçek kaydın kopyalarıyla; iki rol ajanı, dörder tur; her rol kuralı ilk kez
+okuyan sohbet gibi çalıştı): gelen kutusu sohbetinde iki açık metinle "liste" (bir blok, öteki tek satır), cevabın
+iletilmesi ve "iletildi" satırı, tur sonu haberinde "AT'nin haberi" ve bekleyen satırı, aynı cevabın yeniden
+yapıştırılması (metin kapanmışken ve açıkken), "metnini göster" (bir ve iki metinle), süreç cevabının iletilmesi; AT'de
+düzeltilmiş engelle kabul formu ve kutusu (takımın kendi test sayısı, "düzeltmeyi görmedi", üç seçenek), "İkinci araca
+yeniden baktır" cevabı ve yeni metin, kabulden sonra arşive taşıma (iki turda on iki yol: dördü taşındı, biri `mktemp -d`
+klasörünün içindeki tek kopya olarak; geçici klasörün kendisi, üst klasör, geçici klasör dışı, aynı yerin ikinci yazımı,
+kayıtlı çalışma ağacı, iki kopyalı klasör, dilimden önce oluşmuş kopya ve oluşma zamanı ölçülemeyen kopya taşınmadı),
+tur sonu haberinde AT'nin cümlesi kişiden bir şey isterken yazılan satır, İngilizce cevapla başlayan
+turda Türkçe iki satır, "Canlı" kutusu. Denetçi cümlesi uydurma bir örnekte tek kez denendi: ölçütün tersini bekleyen
+test engel olarak yazıldı. Provada çıkıp düzeltilenler: "INBOX'un altında" ölçüsü; "AT'nin haberi" satırındaki
+"Çalışan:" etiketi; öteki metnin satırının yeri; seçeneğin sırası; yeniden baktırma metninin biçimi; arşivde ad
+çakışması. Bağımsız denetçi: ilk bakış UYGUN DEĞİL (bir engel: sorulmadan taşımada yol denetimi yoktu; dört önemli
+bulgu), ikinci bakış KOŞULLU (engel kapandı; iki önemli bulgu: kabul formunda ikinci seçenek yazmıyordu, kopya `mktemp -d`
+klasörünün içine açılmışsa taşınmıyordu); ikisi de işlendi; üçüncü bakış UYGUN (iki küçük bulgusu da işlendi). Taşıma komutları uydurma klasörlerle ayrıca çalıştırıldı (yol
+çözme, oluşma zamanı, taşıma, ölçüm); hedef klasör varken `mv -n`'nin kaynağı hedefin içine taşıdığı orada görüldü ve
+altıncı koşula yazıldı.
+
+Açık kalan: (1) "birleşik" testin kapsamı tanımsız (bütün çözüm mü, modülün testleri mi); kabul sorusu artık kapsamı
+söylüyor ama hangisinin gerektiği yazılı değil. (2) Arşivin süresi ve boyut sınırı yok; bir dilim yaklaşık 2 GB bırakır;
+kayıt klasörü ileride paylaşılırsa arşiv de gider; koşulu tutmayan kopya geçici klasörde kalır, işletim sistemi onu silebilir
+(dilim raporu söyler); aynı anda çalışan başka bir AT'nin bu dilimde oluşmuş kopyası rapora yanlışlıkla girerse koşullar
+onu ayırmaz. (3) Taşınacak metnin dosyasının ilk satırında modül adı parantezli
+ekiyle yazılabiliyor (gerçek sohbet öyle yazdı; kural eksiz ister); gelen kutusu sohbeti "İş" satırında aynen gösterir.
+(4) Modül kimliği taşımayan bir cevap, başka bir takımın aynı türden tek açık metnine sorulmadan iletilebilir; o AT
+cevabı reddetmez, bulguları pakete ve koda karşı doğrular; kişi ayrıca uyarılmaz. (5) "AT'nin haberi" cümlesi aynen gösterildiği için AT'nin
+yazdığı kısaltma ("DL-3") kişiye ulaşabilir. (6) Geçersiz kalan bir taşınacak metni AT'nin kendiliğinden kapatmasını
+tetikleyen bir kural yok. (7) Ç16'nın "bir düzeltme"si hata başına mı, dilim başına mı, yazılı değil. (8) Ölçüm aracı
+devirle bölünen dilimde tek oturum dosyası alıyor. (9) Gelen kutusu komutunda liste satırı tek "girdideki iş" taşıyor;
+iki açık metinde en yenisi yazılıyor. (10) Haber iletisi (AT → gelen kutusu sohbeti) gerçek sohbette hiç gerekmedi. (11) Tur sonu haberinde AT kişiden bir şey
+isterken açık bir metin de bekliyorsa seçilen satır yalnız metni söyler; istek yalnız "AT'nin haberi" satırında görünür.
+(12) Kabul formunun bloğunda ikinci seçenek eklenince "Geri gönder"in üçüncü sıraya indiği yazılı değil (prova doğru
+çıkardı); formda birinci seçenek "Kabul", kutuda "Sahibim, kabul ediyorum" diye geçer.
+
+Denenmeyen: bu bölümdeki cümlelerin gerçek sohbetteki etkisi (rol ajanı kuralı sadakatle okur; gerçek sohbet adım
+atlayabilir). Arşive taşıma gerçek bir depo kopyasıyla çalıştırılmadı (yalnız uydurma klasörlerle). Denetçi cümlesi gerçek bir dilimde denenmedi.
 
 ## Açık kararlar (sahibin sözünü bekleyenler)
 

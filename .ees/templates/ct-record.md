@@ -1,6 +1,6 @@
 # Şablon — kule kaydının girdileri
 
-Kim kullanır: kule (`/ees-ct`), girdi yazmadan ya da komut vermeden hemen önce. Sınırlar (tek cümle, en çok 200 karakter,
+Kim kullanır: kule (`/ees-ct`), girdi yazmadan ya da komut vermeden hemen önce; bölüm 6'yı takım (`/ees-at`) uygular. Sınırlar (tek cümle, en çok 200 karakter,
 kural numarası yok, kişi koduyla, K-nn'den önce kaydı yeniden okumak) kule komutunun "Kayıt klasörü" bölümündedir; burada
 türler, biçimler, örnekler ve komut blokları durur. Örneklerdeki kod, saat, yol ve kimlikler uydurmadır.
 
@@ -126,3 +126,31 @@ mesajında ister (kule komutu "Başlarken"; kişi orada yazarsa kule komutu ilk 
 ```bash
 printf '%s\n' 'G-01 · <ad>' 'G-02 · <ad>' >> '<özel yer>/people.md'
 ```
+
+## 6. Arşiv (`_archive/`): denetçinin geçici kopyaları (dilim döngüsü adım 8; takım uygular)
+Denetçinin bozma kopyaları silinmez, silinmesi kişiye sorulmaz (sahibin 1 Aralık kararı); kabulden sonra takım onları kayıt
+klasörünün `_archive/<dilim>-<sıra>/` klasörünün İÇİNE, kendi adıyla taşır (`<sıra>`: o dilimde taşınan kopyanın sıra
+numarası, 1'den; ör. `_archive/DL-3-1/repo`; klasör yoksa önce kurulur, `mkdir -p`). `_archive/` kayıt değildir (takımın tek kaydı yine hat kaydıdır, takım kartı
+L9); `carry/` gibi kayıt klasörünün yan klasörüdür. Yol bir ajanın raporundan gelir; bu yüzden önce rapordaki bütün yollar
+çözülür (`realpath`: `..` ve kısayol çözülmüş hâli; aynı yere çözülen ikinci yazım ayrı sayılmaz), sonra çözülmüş yol
+yalnız şu altısını da tutuyorsa taşınır:
+1. O dilimin denetçi raporunda yazıyor.
+2. Bu bilgisayarın geçici klasörünün (`$TMPDIR`, `/tmp`; onlar da çözülmüş hâliyle) ALTINDA bir klasör; geçici klasörün
+   kendisi değil.
+3. Kökünde `AGENTS.md` adlı dosya var (depo kopyasının işareti). Yoksa ve o yolun TEK bir alt klasörünün kökünde varsa
+   (kopya `mktemp -d` klasörünün içine açılmış), o alt klasör kopya sayılır ve 2, 4, 5 ve 6. koşullar ona uygulanır; iki ya da daha
+   çok alt klasörde varsa ya da hiçbirinde yoksa yol taşınmaz.
+4. Git'in kayıtlı çalışma ağacı değil (`git worktree list`'te yok); kayıtlıysa taşınmaz, yerinde kalır.
+5. Oluşma zamanı bu dilimin başlangıcından (kayıttaki ilk girdisi; devir yeni başlangıç değildir) sonra (macOS: `stat -f
+   %B <yol>`); ölçülemiyorsa (komut hata ya da 0 veriyorsa) taşınmaz.
+6. Hedefte o adda bir şey yok. Bu, taşımadan hemen önce ölçülür: hedef klasör varsa `mv` kaynağı onun İÇİNE taşır, `-n`
+   bunu önlemez.
+Taşınan, koşulları tutan klasörün kendisidir, üst klasörü değil; üstüne yazmadan (`mv -n`), sonra kaynağın yokluğu ve
+hedefin varlığı ölçülür. Koşulu tutmayan yol yerinde bırakılır, silinmez; raporda yazmayan öteki geçici dosyalara
+dokunulmaz, onlar için de soru sorulmaz. Rapordaki her yol için bir `durum` girdisi yazılır (taşındı ya da taşınmadı,
+nedeniyle); girdiye tam yol değil son iki parça yazılır (taşınanda taşınan klasörün, taşınmayanda rapordaki yolun; `…/tmp.AB12/repo`:
+tam yol kullanıcı adını taşıyabilir).
+Dilim raporuna yol yazılmaz, yalnız o turun sayısı ve neden ("Arşiv: 2 kopya taşındı; 1 yol yerinde: geçici klasör altında değil").
+Geçici klasörde kalan yolu işletim sistemi kendiliğinden silebilir; rapor satırı bunu söyler ("… 1 yol yerinde,
+kendiliğinden silinebilir: depo kopyası olduğu anlaşılmadı"). Arşivin ne kadar tutulacağı ve boyut sınırı tanımlı değildir (bir kopya
+yaklaşık 1 GB).

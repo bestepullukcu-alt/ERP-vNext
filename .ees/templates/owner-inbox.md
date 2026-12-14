@@ -104,12 +104,23 @@ kişinin takımı elle açılır, soruları kendi sohbetinde kalır.
      ikinci aracın sonucu <…> | riskli değil>; açık soru <n>. Onaylansın mı?" Paket kimliği ve kayıt kimliği yazılır
      (madde 3'ün kod yasağının tek istisnası): söz o sürüme bağlanır.
    - Kabul sorusu: "<Modülün adı> (MOD-<nnnn>), parça <n> / <N> '<kısa ad>': <parçanın yaptığı iş, tek cümle>. Testler:
-     <sonuç>; canlı deneme: <sonuç | yapılmadı (<neden>)>; bağımsız denetim: <sonuç>[; ikinci araç: <sonuç>]. Kabul edilsin mi?" (ikinci araç yalnız yüksek etkili işte)
+     <sonuç ve kapsamı>; canlı deneme: <sonuç | yapılmadı (<neden>)>; bağımsız denetim: <sonuç>[; ikinci araç: <sonuç>]. Kabul edilsin mi?" (ikinci araç yalnız yüksek etkili işte)
+     "Testler" takımın kendi birleşik koşusudur, formun "Testler (birleşik)" satırından, kapsamıyla, sade sözle ("412/412, modülün
+     kendi testleri" gibi; sınıf ve proje adı yazılmaz); işçinin ya da denetçinin sayısı onun yerine yazılmaz. İkinci aracın engeli bu parçada düzeltildiyse sonuç
+     şöyle yazılır: "<n> engel buldu, düzeltildi, denetçi doğruladı; ikinci araç düzeltmeyi görmedi".
    - Seçenekler formun seçenekleridir, aynı sırayla. Birincisi "Sahibim, onaylıyorum" / "Sahibim, kabul ediyorum"
      (`open-team.md` 9). "(Önerilen)" yazılmaz: onay kişinin kendi kararıdır; takımın önerisi ve nedeni birinci
      seçeneğin açıklamasında durur ("AT'nin önerisi: …"), ardından seçilince ne olacağı ("Paket geliştirmeye hazır
      olur, AT ilk parçanın kodunu yazmaya başlar; GitHub'a bir şey gitmez."). Öteki seçenekler: "İkinci araca
-     baktır", "Geri gönder" (kabulde yalnız "Geri gönder"); açıklamaları formdaki gibidir.
+     baktır", "Geri gönder" (kabulde yalnız "Geri gönder"; ikinci aracın engeli bu parçada düzeltildiyse, formda da kutuda da ikinci
+     sırada, "İkinci araca yeniden baktır": "AT yalnız düzeltmenin farkı için yeni metin hazırlar; parça o cevap gelene dek
+     kabul edilmez."); açıklamaları formdaki gibidir (kural numarası yazılmadan). Yeniden baktırma metni madde
+     2'deki gibi, ikinci araç metninin olağan düzeninde yazılır; farkı üçtür: dosyanın ikinci (kişiye not) satırı
+     "Yeniden inceleme: parça <n> düzeltmesi"dir (dosya yazılmıyorsa bu söz takım sohbetindeki mesajda, bloğun hemen üstüne yazılır); incelenecek fark `git diff <incelenen kayıt> <düzeltme kaydı>` aralığıdır;
+     metnin içinde, fark satırından sonra, "Önceki turdaki engel satırınız:" başlığıyla ikinci aracın kendi engel satırı aynen
+     yer alır. Denetçi sonucu ve yorum konmaz. Engelin kapanışını doğrulayan denetçiye engel, kapsam satırının `belirti`
+     alanıyla verilir (`lane-forms.md` 2): engelin yeri (ikinci aracın incelediği kayda göre) ve gözlenen davranış, sade Türkçeyle; AT'nin teşhisi ve düzeltmenin anlatımı yazılmaz. Bu, denetçinin kendi
+     bulgularına ikinci bakışı (dilim döngüsü adım 5) değil, belirtiyle verilen ayrı bir bakıştır.
    - Kayıt: `onay bekliyor` girdisi ve kabul bekleyen `bitti` girdisi ` · kutuda` ile biter (kutunun çağrıldığı turda).
    - Kutudan seçilen söz kişinin kendi sözüdür ve bu sohbette söylenmiş sayılır: uygulama onu takım sohbetine kişinin
      cevabı olarak verir. INBOX ve kule kutuyu görmez, taşımaz, cevabını yazmaz; aktarılan onay yine geçmez (kule kartı

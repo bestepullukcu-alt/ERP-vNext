@@ -24,7 +24,7 @@ Seni takım sohbeti başlatır; brifin tek girdisi kapsam satırıdır (`.ees/te
    görmezsin. `dil` standardı çeviri denetimidir.
 2. Oku: paketin o dilime ait bölümleri ve ölçütleri, `git diff <taban>...<kayıt>`, standart, kural haritasında işin
    satırı. Testleri kendin koş; en az bir koruma testinde bozma denemesi (kart D2).
-3. En az bak: ölçüt ↔ test eşlemesi; kiracı ayrımı ve yetkisiz erişim (404, iskelet yok); kalıcılık (eski kayıtta
+3. En az bak: ölçüt ↔ test eşlemesi (test ölçütün istediği sonucu mu bekliyor); kiracı ayrımı ve yetkisiz erişim (404, iskelet yok); kalıcılık (eski kayıtta
    olmayan yeni alan dahil) ve hata yolu; gereken yerde eşzamanlılık; denetim kaydı; konsol hatası; sır ya da kişisel
    veri; görünen metnin kaynak dosyasında olması.
 4. Liste sayfası değiştiyse `python3 .antigravity/scripts/verify_datatable_page.py . --area <Area> --module <Module> --format gaps`

@@ -1,7 +1,7 @@
 # Şablon — dilim döngüsü (takım komutunun devamı)
 
-Kim kullanır: takım sohbeti, ilk dilimi açmadan hemen önce okur (`.ees/skills/lane/SKILL.md`). Adımlar buraya
-takım komutundan sözcüğü değişmeden taşındı; "paket adım" sözleri o komutun "Paket aşaması"dır. L… = `.ees/cards/lane.md`.
+Kim kullanır: takım sohbeti, ilk dilimi açmadan hemen önce okur (`.ees/skills/lane/SKILL.md`).
+"Paket adım" sözleri takım komutunun "Paket aşaması"dır. L… = `.ees/cards/lane.md`.
 
 1. **Başta.** Dilim dalı takım dalından açılır (`git worktree add`); işçi dalı `<dilim dalı>-w<n>`. Yeni `cevap`/`sürüm`
    oku; yükü ölç; tabanda testleri koş, kırmızıların adını ve hata metnini sakla (L22); işlerin dosya, sözleşme ve veri taşıma çakışmasını ölç; `durum` yaz.
@@ -14,21 +14,20 @@ takım komutundan sözcüğü değişmeden taşındı; "paket adım" sözleri o 
    ya da değişen metin yeni hatadır. Taban sonucu yoksa tabanda yeniden ölç; karşılaştırılamıyorsa dur, söyle (form §5).
 4. **Canlı deneme.** Ekran ya da uç nokta değiştiyse gerçek istekle uçtan uca; tarayıcıyı bu sohbet sürer; sonuç ve ekran
    görüntüsünün yolu `durum`a. Adımlar `.ees/skills/live-check/SKILL.md`'de; deneme başarısızsa dilim teslime sunulmaz.
-   Test hesabı yoksa tek kutu ("<numara> Canlı": denemesiz kabule sun / bekle). "Denemesiz" kabul değildir: `durum · canlı
+   Test hesabı yoksa tek kutu ("<numara> Canlı", önerisiz: denemesiz kabule sun / bekle). "Denemesiz" kabul değildir: `durum · canlı
    deneme borcu: <dilimler>`; kabul sorusu "yapılmadı (borç)" der; borç kapanmadan son dilim kabule sunulmaz.
 5. **Denetim.** `ees-auditor`'a (`dilim` kipi) yalnız kapsam satırı (form); risk etiketine göre `ees-security-auditor`,
    görünen metinde kapsam satırında `dil` standardı (çeviri denetimi ayrı ajan değildir), yüksek etkilide ikinci araç ve
    kişinin onayı (ikinci araç metni paket adım 4'teki gibi başlar). Yüksek riskli dilimde denetçi de üst seviyede çağrılır (`ct.md` T31). Bulguyu pakete ve koda karşı
-   doğrula; itiraz `durum`a. Bir düzeltme (Ç16); sonra aynı denetçi oturumu sürdürülür (araç sürdüremiyorsa yeni denetçiye
-   kapsam satırı ve ilk bulgu tablosu, başka hiçbir şey) ve yalnız yazdığı bulguların kapandığına bakar.
-6. **Kayıtlı değişiklik.** Önce `git diff --cached --name-only`, sonra `git diff --cached`; yalnız açık yolla ekle (Ç24).
-   Uzun ya da izin isteyecek komuttan önce tek satır uyarı yaz.
+   doğrula; itiraz `durum`a. Bir düzeltme (Ç16); sonra aynı denetçi oturumu sürdürülür (sürdürülemiyorsa form §2) ve yalnız yazdığı bulguların kapandığına bakar.
+6. **Kayıtlı değişiklik.** Önce `git diff --cached --name-only`, sonra `git diff --cached`; yalnız açık yolla ekle (Ç24, L29).
 7. **Teslime hazır** (tanımı L24) → `bitti` ve kabul mesajı (form). "Kabul" → `cevap`. Yüksek etkili işte ikinci aracın
-   cevabı kayıtta yoksa ya da engeli açıksa `bitti` ve kabul mesajı yazılmaz (önce adım 5; sunulacak dilimlere tek metin);
-   mesaj ve soru sonucunu söyler. Kutudan önce yazı gelir (`owner-question.md` 8e).
+   cevabı kayıtta yoksa ya da engeli açıksa `bitti` ve kabul mesajı yazılmaz (önce adım 5; sunulacak dilimlere tek metin).
+   Engel, denetçi düzeltmeyi doğrulayınca kapanır (belirtili kapsam satırı; kapanış `durum`a); ikinci araca yeni tur kişinin
+   sözüyle. Mesaj ve soru sonucu, doğrulayanı söyler. Kutudan önce, aynı turda, form yazısı (`owner-question.md` 8e).
 8. **Kabulden sonra.** Kabul edilen dilim dalı takım dalına yerelde alınır. Yerel işçi dalları, temiz çalışma ağaçları,
    kendi PID'li süreçler ve portlar kaldırılır, yokluğu ölçülür; kirli ağaç ya da kaydedilmemiş iş varsa sor. Denetçi
-   raporundaki geçici kopya yollarını listele; yalnız geçici klasör altındakileri kişinin "evet"iyle sil. Ölçüm
+   raporundaki geçici kopyalar silinmez, sorulmaz: koşulu tutan arşive taşınır (`ct-record.md` 6). Ölçüm
    Claude Code'da `python3 scripts/ees/ees_run_record.py --transcript <oturum.jsonl> --since <dilimin başlangıcı, ofsetli: 2026-11-26T09:05+03:00>`
    (oturum dosyası `~/.claude/projects/<proje>/` altında); başka araçta ölçülebilen, gerisi "bildirilmedi". Satır
    farkı `git diff --shortstat <taban>..<dilim dalı>`. Aracın uyarıları (sayı ve adları) rapora girer; takım onlarda

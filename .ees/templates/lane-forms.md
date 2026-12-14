@@ -1,8 +1,7 @@
 # Şablon — takımın kısa formları
 
-Kim kullanır: takım sohbeti (`.ees/cards/lane.md`). `<…>` alanları doldurulur. Örnek satırlar Legal Entity (MOD-0220)
-içindir; FU01, L-3, kayıt kimlikleri ve özet değerleri uydurmadır. Kayda giden her satır kule komutunun 200
-karakter kuralına uyar.
+Kim kullanır: takım sohbeti (`.ees/cards/lane.md`). `<…>` alanları doldurulur. Örnekler Legal Entity (MOD-0220)
+içindir, değerleri uydurma. Kayda giden satır 200 karakter kuralına uyar.
 
 ## 1. İşçi brifi
 ```text
@@ -21,11 +20,10 @@ Seviye ve efor: <üst|standart|hafif> · <efor>
 - `ees-integration`: rota · servis (port `AGENTS.md` §3'ten)
 - `ees-docs`: belge listesi (`module-close.md` §1) · ekran görüntülerinin yolları · dil · denetim raporunun metni (denetçinin raporu, aynen) ve dosya adı
 
-
 ## 2. Denetçinin kapsam satırı (kip sözcüğüyle başlar)
 ```text
 paket · <paket yolu> @ <kayıt kimliği> · çalışma ağacı <yol> · süreç <yol> · ek bölüm koşulları <yol> · ad taraması <sayı> · sır taraması <sayı>
-dilim · <dal> @ <kayıt kimliği> · taban <kayıt kimliği> · çalışma ağacı <yol> · paket <yol> · standart <kiracı, yetki, dil …> [· taban kırmızısı: <test adları>] [· belirti: <…> (küçük düzeltme; teşhis yazılmaz)]
+dilim · <dal> @ <kayıt kimliği> · taban <kayıt kimliği> · çalışma ağacı <yol> · paket <yol> · standart <kiracı, yetki, dil …> [· taban kırmızısı: <test adları>] [· belirti: <…> (teşhis yazılmaz)]
 ```
 Ad ve sır taramasını takım kayıttan önce koşar (planlama komutundaki iki komut; sır sayısı aracın "uyarı" ve "not" toplamıdır) ve sayıyı yazar. `dil` standardı çeviri denetimidir
 (`.antigravity/rules/localization-standard.md`: her yeni anahtar her dilde, metin kaynak dosyasında); ayrı ajan yoktur.
@@ -63,6 +61,7 @@ DL-<n> "<kısa ad>" teslime hazır · <dilim dalı> @ <kayıt kimliği>
 Testler (birleşik): <komut> → <sonuç> [· taban kırmızısı <n>: <test adları>; yeni hata 0] · ölçütler: <AC-n listesi> her biri bir teste bağlı
 Canlı deneme: <ne denendi, sonuç, ekran görüntüsünün yolu> | yapılmadı (<neden>)
 Denetim: <UYGUN|KOŞULLU|UYGUN DEĞİL> · itiraz: <…> | yok
+[İkinci araç: <sonuç>; 2. sıraya "İkinci araca yeniden baktır" (`owner-inbox.md` 4)]
 [Son dilim: bağlantılar <var>/<gerekmez>/<eksik> · gerekmez: <satır: neden> · modül turu ve bütün modül denetimi: <sonuç> · belgeler <n>/6]
 DL-<n> için sözünüz:
 1 Kabul (önerilen: <neden> | önerilmiyor: <neden>) — dilim AT dalına yerelde alınır; GitHub'a bir şey gitmez

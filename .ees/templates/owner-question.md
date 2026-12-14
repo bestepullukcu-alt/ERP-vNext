@@ -69,6 +69,8 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
      geldiği klasördür (`.ees/standards/inbox.md`). Sohbetin adı yazılabilir: DTN-EES-INBOX. Kayıt girdilerinin sözü
      değişmez (`kule:`, `takım:`, `inbox:`, `sohbetini INBOX açıyor`, ` · takım sohbetinde`, ` · gelen kutusu sohbetinde`): onları kişi değil
      sohbetler okur.
+   - (j) **Dil.** Kişiye yazılan her yazı, kutu ve özet Türkçedir; tur kişinin sözüyle, başka sohbetin iletisiyle,
+     yardımcının haberiyle ya da İngilizce bir metinle başlasa da. Aynen aktarılan alıntı ve taşınacak metin bloğu hariç.
 9. **Paket yazarının soruları** (madde 2'nin ikinci ve dördüncü istisnası). Tek mesaj, madde 8 düzeninde:
    - Baş satır: "**<modül> (<numara>) · adım 3 / 5: sorular · sizden N cevap**"; sonuç cümlesi.
    - **Ne yapılacak,** en çok üç satır, sade sözle: bu işin ne yapacağı, gerekiyorsa bir örnekle ("Bu ek iki iş yapar:
