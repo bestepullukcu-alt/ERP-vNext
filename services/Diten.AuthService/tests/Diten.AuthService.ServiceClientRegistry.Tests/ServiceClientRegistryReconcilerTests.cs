@@ -160,6 +160,47 @@ public sealed class ServiceClientRegistryReconcilerTests
         Assert.DoesNotContain(notices, notice => notice.Outcome == ServiceClientRegistryOutcome.IdentityDiffers);
     }
 
+    // MOD-0033-FU04 DL-1 AC-8: the supplier eligibility client, declared beside FU03's svc-supplychain, reconciles to its
+    // own code-derived identity and a grant for its own audience — one service name, two identities.
+    [Fact]
+    public async Task Apply_WhenTheSupplierEligibilityClientIsDeclaredBesideTheMdmReferenceClient_CreatesTwoIdentitiesForOneServiceName()
+    {
+        const string reference = "TRUSTED_MDM_REFERENCE_CONSUMER";
+        const string eligibility = "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER";
+        const string code = "svc-supplychain-supplier-eligibility";
+        var world = new World();
+        var declarations = new[]
+        {
+            new ServiceClientDeclaration("svc-supplychain", "Diten.SupplyChain", reference, "declared-hash-1", "v1", [Tenant]),
+            new ServiceClientDeclaration(code, "Diten.SupplyChain", eligibility, "declared-hash-2", "v1", [Tenant])
+        };
+
+        await world.Reconciler.ApplyAsync(declarations, CancellationToken.None);
+
+        var referenceIdentity = world.Identities.Documents["svc-supplychain"];
+        var eligibilityIdentity = world.Identities.Documents[code];
+        Assert.Equal(ServiceClientIdentityIds.FromClientCode(code), eligibilityIdentity.Id);
+        Assert.NotEqual(referenceIdentity.Id, eligibilityIdentity.Id);
+        Assert.Equal(("Diten.SupplyChain", eligibility), (eligibilityIdentity.ServiceName, eligibilityIdentity.AllowedAudience));
+        Assert.Equal(("Diten.SupplyChain", reference), (referenceIdentity.ServiceName, referenceIdentity.AllowedAudience));
+        Assert.Equal(2, world.Grants.Documents.Count);
+        Assert.Single(world.Grants.Documents, grant => grant.IsEnabled
+            && (grant.TenantId, grant.ServiceClientIdentityId, grant.Audience) == (Tenant, eligibilityIdentity.Id, eligibility));
+        Assert.Single(world.Grants.Documents, grant => grant.IsEnabled
+            && (grant.TenantId, grant.ServiceClientIdentityId, grant.Audience) == (Tenant, referenceIdentity.Id, reference));
+        Assert.All(world.Audit.Events, entry =>
+        {
+            Assert.DoesNotContain("declared-hash-1", entry.Metadata, StringComparison.Ordinal);
+            Assert.DoesNotContain("declared-hash-2", entry.Metadata, StringComparison.Ordinal);
+        });
+
+        // A second start with the same declarations writes nothing (create-if-absent, never modified).
+        var notices = await world.Reconciler.ApplyAsync(declarations, CancellationToken.None);
+        Assert.Equal(2, world.Identities.CreateAttempts);
+        Assert.Equal(2, world.Grants.CreateAttempts);
+        Assert.DoesNotContain(notices, notice => notice.Outcome == ServiceClientRegistryOutcome.IdentityDiffers);
+    }
+
     // ── Item 1: write-ahead audit ─────────────────────────────────────────────────────────────────────────────
 
     [Fact]

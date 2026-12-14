@@ -297,6 +297,60 @@ public sealed class ServiceClientOperationalProvisioningRunnerTests
         Assert.Equal(0, world.Identity.OperationalVersion);
     }
 
+    // ── MOD-0033-FU04 DL-1 AC-8: the REAL operational service (not RunnerHarness) and the supplier eligibility pair ──
+
+    private const string SupplierEligibility = "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER";
+
+    [Theory]
+    [InlineData("read-identity")]
+    [InlineData("read-grant")]
+    [InlineData("rotate-credential")]
+    public async Task Operational_service_accepts_the_supplier_eligibility_pair(string operation)
+    {
+        var world = new OperationalWorld("svc-supplychain-supplier-eligibility", "Diten.SupplyChain", SupplierEligibility);
+        var request = world.Request(operation);
+
+        var result = await world.Service.ExecuteAsync(request, OperationalTestData.Actor, CancellationToken.None);
+
+        Assert.Equal(operation, result.Operation);
+        Assert.Equal(ServiceClientIdentityIds.FromClientCode("svc-supplychain-supplier-eligibility"), result.ServiceClientIdentityId);
+        Assert.Equal(("svc-supplychain-supplier-eligibility", "Diten.SupplyChain", SupplierEligibility),
+            (result.ClientCode, result.ServiceName, result.Audience));
+        Assert.Equal(1, world.Operations.StorageChecks);
+        if (operation == "read-grant") Assert.True(result.GrantEnabled);
+        if (operation == "rotate-credential")
+        {
+            Assert.Equal(1, world.Identity.OperationalVersion);
+            Assert.Equal(1, world.Sink.Deliveries);
+            Assert.Equal("sink-written-once", result.SecretDisposition);
+        }
+        else Assert.Equal(0, world.Sink.Deliveries);
+    }
+
+    [Theory]
+    [InlineData("read-identity", "Diten.Procurement", SupplierEligibility)]
+    [InlineData("read-grant", "Diten.MDM", SupplierEligibility)]
+    [InlineData("rotate-credential", "Diten.Manufacturing", SupplierEligibility)]
+    [InlineData("read-identity", "Diten.GOAL", SupplierEligibility)]
+    [InlineData("read-grant", "Diten.SupplyChainService", SupplierEligibility)]
+    [InlineData("rotate-credential", "Diten.SupplyChain", "TRUSTED_WORKFLOW_CONSUMER")]
+    public async Task Operational_service_refuses_a_supplier_eligibility_pair_outside_the_table(
+        string operation, string serviceName, string audience)
+    {
+        // The persisted identity matches the request exactly, so only the pair check stands between it and success.
+        var world = new OperationalWorld("fu04-operational-client", serviceName, audience);
+        var request = world.Request(operation);
+
+        var refused = await Assert.ThrowsAsync<ServiceClientOperationalContractException>(
+            () => world.Service.ExecuteAsync(request, OperationalTestData.Actor, CancellationToken.None));
+
+        Assert.Equal("Service client purpose is not supported.", refused.Message);
+        Assert.Equal(0, world.Operations.StorageChecks);
+        Assert.Equal(0, world.Identities.Lookups);
+        Assert.Equal(0, world.Sink.Deliveries);
+        Assert.Equal(0, world.Identity.OperationalVersion);
+    }
+
     private sealed class OperationalWorld
     {
         public OperationalWorld(string clientCode, string serviceName, string audience)
