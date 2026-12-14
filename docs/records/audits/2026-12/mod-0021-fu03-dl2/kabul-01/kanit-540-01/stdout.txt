@@ -1,0 +1,3 @@
+001-cross-db exit 0
+002-phase1 exit 1
+003-lib-tests exit 0
