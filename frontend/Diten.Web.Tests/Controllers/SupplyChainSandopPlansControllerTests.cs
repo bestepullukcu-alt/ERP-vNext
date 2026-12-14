@@ -83,6 +83,34 @@ public sealed class SupplyChainSandopPlansControllerTests
         Assert.Empty(handler.Requests);
     }
 
+    // MOD-0190 DL-4 (pack §27.3 S-D1, AC-SG01): any one of the six sign-off keys opens the adapter's sign-off action; which
+    // role the body names is the service's check (a role 403 is relayed like any published code).
+    [Theory]
+    [InlineData("supplychain.sandop-plans.sign-off.record")]
+    [InlineData("supplychain.sandop-plans.sign-off.demand-planning.record")]
+    [InlineData("supplychain.sandop-plans.sign-off.supply-planning.record")]
+    [InlineData("supplychain.sandop-plans.sign-off.finance.record")]
+    [InlineData("supplychain.sandop-plans.sign-off.operations.record")]
+    [InlineData("supplychain.sandop-plans.sign-off.executive.record")]
+    public async Task Any_one_of_the_six_sign_off_keys_reaches_the_gateway(string key)
+    {
+        var handler = new CaptureHandler(_ => Json(HttpStatusCode.Created, "{\"contractVersion\":\"v1\"}"));
+        var controller = CreateController(handler, [key], body: "{}", idempotencyKey: "k");
+        Assert.Equal(StatusCodes.Status201Created, Assert.IsType<ContentResult>(await controller.RecordSignOff(Plan, CancellationToken.None)).StatusCode);
+        Assert.Single(handler.Requests);
+    }
+
+    [Theory]
+    [InlineData("SIGN_OFF_SAME_ACTOR", HttpStatusCode.Conflict, StatusCodes.Status409Conflict)]
+    [InlineData("FORBIDDEN", HttpStatusCode.Forbidden, StatusCodes.Status403Forbidden)]
+    public async Task The_DL4_sign_off_refusals_are_relayed_with_their_code(string code, HttpStatusCode upstream, int status)
+    {
+        var handler = new CaptureHandler(_ => Json(upstream,
+            $"{{\"error\":{{\"code\":\"{code}\",\"message\":\"x\",\"correlationId\":\"{ServiceCorrelation:D}\"}},\"contractVersion\":\"v1\"}}"));
+        var controller = CreateController(handler, ["supplychain.sandop-plans.sign-off.finance.record"], body: "{}", idempotencyKey: "k");
+        AssertFailure(await controller.RecordSignOff(Plan, CancellationToken.None), status, code);
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("not-a-uuid")]

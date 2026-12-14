@@ -1,3 +1,4 @@
+using Diten.BuildingBlocks.CentralAudit;
 using Diten.ProcurementService.Application.Common;
 using Diten.ProcurementService.Domain.Entities;
 using Diten.ProcurementService.Domain.Repositories;
@@ -16,9 +17,11 @@ public sealed class RfxRepository : IRfxRepository
     private readonly IMongoCollection<Bid> _bids;
     private readonly Guid _tenantId;
     private readonly Guid _legalEntityId;
+    private readonly IMongoClient _client;
 
     public RfxRepository(IMongoDatabase database, ITenantContext tenantContext)
     {
+        _client = database.Client;
         _rfx = database.GetCollection<RfxEvent>(SourcingIndexConfiguration.RfxCollectionName);
         _bids = database.GetCollection<Bid>(SourcingIndexConfiguration.BidCollectionName);
         _tenantId = tenantContext.TenantId;
@@ -178,6 +181,118 @@ public sealed class RfxRepository : IRfxRepository
             BidTenantFilter(),
             Builders<Bid>.Filter.Eq(x => x.IdempotencyKey, idempotencyKey));
         return await _bids.Find(filter).FirstOrDefaultAsync(cancellationToken);
+    }
+
+    // ── MOD-0145 DL-6 (pack §8, §21; BL-501 path b, RequireEnlistment) ────────────────────────────────────
+
+    public async Task<BidEvaluationWrite> RecordBidEvaluationAsync(Bid bid, int expectedBidVersion, RfxEvent? rfxToEvaluating, int expectedRfxVersion,
+        CancellationToken cancellationToken = default)
+    {
+        var now = DateTimeOffset.UtcNow;
+        bid.TenantId = _tenantId;
+        bid.LegalEntityId = _legalEntityId;
+        bid.UpdatedAt = now;
+        bid.Version = expectedBidVersion + 1;
+        var bidFilter = Builders<Bid>.Filter.And(
+            BidTenantFilter(),
+            Builders<Bid>.Filter.Eq(x => x.Id, bid.Id),
+            Builders<Bid>.Filter.Eq(x => x.Version, expectedBidVersion));
+
+        FilterDefinition<RfxEvent>? rfxFilter = null;
+        if (rfxToEvaluating is not null)
+        {
+            rfxToEvaluating.TenantId = _tenantId;
+            rfxToEvaluating.LegalEntityId = _legalEntityId;
+            rfxToEvaluating.UpdatedAt = now;
+            rfxToEvaluating.Version = expectedRfxVersion + 1;
+            rfxFilter = Builders<RfxEvent>.Filter.And(
+                RfxTenantFilter(),
+                Builders<RfxEvent>.Filter.Eq(x => x.Id, rfxToEvaluating.Id),
+                Builders<RfxEvent>.Filter.Eq(x => x.Version, expectedRfxVersion));
+        }
+
+        // Revizyon 8 F-2: first the bid, then the RFx, then the audit row — all in the session. A write conflict
+        // (TransientTransactionError) re-runs the callback with the same conditional writes; a write that changes nothing
+        // aborts the transaction (the exception below) so an earlier write of the same attempt is rolled back.
+        using var session = await _client.StartSessionAsync(cancellationToken: cancellationToken);
+        try
+        {
+            await session.WithTransactionAsync(async (s, ct) =>
+            {
+                var bidResult = await _bids.ReplaceOneAsync(s, bidFilter, bid, cancellationToken: ct);
+                if (bidResult.ModifiedCount == 0)
+                {
+                    throw new ConditionalWriteLost(BidEvaluationWrite.BidConflict);
+                }
+
+                if (rfxFilter is not null)
+                {
+                    var rfxResult = await _rfx.ReplaceOneAsync(s, rfxFilter, rfxToEvaluating!, cancellationToken: ct);
+                    if (rfxResult.ModifiedCount == 0)
+                    {
+                        throw new ConditionalWriteLost(BidEvaluationWrite.RfxConflict);
+                    }
+                }
+
+                await CentralAuditTransaction.EnlistAsync(s, bid.Id, ct);
+                return true;
+            }, cancellationToken: cancellationToken);
+            return BidEvaluationWrite.Written;
+        }
+        catch (ConditionalWriteLost lost)
+        {
+            bid.Version = expectedBidVersion;
+            if (rfxToEvaluating is not null) rfxToEvaluating.Version = expectedRfxVersion;
+            return lost.Outcome;
+        }
+        catch (MongoException e) when (e.HasErrorLabel("TransientTransactionError"))
+        {
+            // Pack §8 (Revizyon 8 F-2): the driver's retries ran out — nothing is written; the caller answers CONCURRENCY_CONFLICT.
+            bid.Version = expectedBidVersion;
+            if (rfxToEvaluating is not null) rfxToEvaluating.Version = expectedRfxVersion;
+            return BidEvaluationWrite.BidConflict;
+        }
+    }
+
+    public async Task<bool> AwardAsync(RfxEvent entity, int expectedVersion, CancellationToken cancellationToken = default)
+    {
+        entity.TenantId = _tenantId;
+        entity.LegalEntityId = _legalEntityId;
+        entity.UpdatedAt = DateTimeOffset.UtcNow;
+
+        var filter = Builders<RfxEvent>.Filter.And(
+            RfxTenantFilter(),
+            Builders<RfxEvent>.Filter.Eq(x => x.Id, entity.Id),
+            Builders<RfxEvent>.Filter.Eq(x => x.Version, expectedVersion));
+
+        entity.Version = expectedVersion + 1;
+
+        // The award (decision + status + RfxAwarded record) and — only when it wrote — the audit row in the SAME transaction.
+        using var session = await _client.StartSessionAsync(cancellationToken: cancellationToken);
+        var written = await session.WithTransactionAsync(async (s, ct) =>
+        {
+            var result = await _rfx.ReplaceOneAsync(s, filter, entity, cancellationToken: ct);
+            var wrote = result.ModifiedCount > 0;
+            if (wrote)
+            {
+                await CentralAuditTransaction.EnlistAsync(s, entity.Id, ct);
+            }
+
+            return wrote;
+        }, cancellationToken: cancellationToken);
+
+        if (!written)
+        {
+            entity.Version = expectedVersion;
+        }
+
+        return written;
+    }
+
+    /// <summary>A conditional write of the score transaction changed nothing: abort the transaction, report which one.</summary>
+    private sealed class ConditionalWriteLost(BidEvaluationWrite outcome) : Exception("conditional write lost")
+    {
+        public BidEvaluationWrite Outcome { get; } = outcome;
     }
 
     /// <summary>Tenant + LegalEntity + IsDeleted=false — RFx sorgularının zorunlu giriş filtresi.</summary>

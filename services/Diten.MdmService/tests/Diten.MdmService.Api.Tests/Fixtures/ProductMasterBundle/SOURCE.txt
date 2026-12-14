@@ -8,7 +8,10 @@ worktree: kanban-preview
 v1.1: docs/analysis/contracts/product-master-bundle.openapi.yaml
 v1.0: docs/analysis/contracts/product-master-bundle.v1.0.openapi.yaml
 
-v1.1 copied at: 1.1.0-draft.17, docs/analysis/contracts/product-master-bundle.openapi.yaml ffe5b206a (2026-12-02)
+v1.1 copied at: 1.1.0 FROZEN (2026-12-09, owner decision), docs/analysis/contracts/product-master-bundle.openapi.yaml on
+  chore/ct/mdm-ct-02 over 31e46eb68 with the blind-review description fixes; byte-identical to the frozen copy
+  docs/analysis/contracts/product-master-bundle.v1.1.0.openapi.yaml
+  (sha256 f59deab901459c65cd9aca3c78ef62f2b891f16cf038dca3b0643e69bc423595). Before: 1.1.0-draft.17, ffe5b206a (2026-12-02)
 v1.0 is frozen, unchanged since 4f9c63309^
 
 The .json files are the YAML rendered as JSON with no edit:
