@@ -187,6 +187,11 @@ eklenir (`AuditEnums.cs:3-35`, `:37-59`).
   (`AuditTrailStandardTests.cs:433-436`, "iz hayalet"); ölçüm DL-1'de AC-38 ile `AuditTrailStandardTests.cs` içinde bellek içi
   `SourceType` fikstürüyle yapılır (kalıp `:940`; defter değişmez, AC-24, §6). AC-25 (DL-0) yalnız okuma tahminidir.
 
+### CI kapıları gereği — DL-2 (#540, CT teknik kararı 2026-12-14)
+
+- `.github/workflows/service-tests.yml`, `.github/ci/service-suites.tsv`, `scripts/run_phase1_gates.sh` — yalnız test projesinin yeni yolu (`services/Diten.Building.Blocks/tests/…`); başka satır değişmez.
+- `tests/architecture/TenantArchitecture.ArchitectureTests/MongoTestDatabaseGuardTests.cs` — `KnownPerRunDatabase` listesine yalnız `services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditTestMongo.cs` tam yolu, gerekçesiyle (fikstür kendi başlattığı replica set'te çalıştırma başına veritabanı açar, paylaşılan sunucuya düşen yol yok; emsal: aynı listedeki iki sahipli-mongod fikstürü). Kural ve öteki girişler değişmez.
+
 ### Yönetişim
 
 - Bu paket dosyası; `execution/registries/module-id-registry.md` FU03 satırı (onay işinde, §26).
