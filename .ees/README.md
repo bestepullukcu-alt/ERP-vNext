@@ -1473,6 +1473,63 @@ isterken açık bir metin de bekliyorsa seçilen satır yalnız metni söyler; i
 Denenmeyen: bu bölümdeki cümlelerin gerçek sohbetteki etkisi (rol ajanı kuralı sadakatle okur; gerçek sohbet adım
 atlayabilir). Arşive taşıma gerçek bir depo kopyasıyla çalıştırılmadı (yalnız uydurma klasörlerle). Denetçi cümlesi gerçek bir dilimde denenmedi.
 
+## Düzeltme 5 — 14 Aralık 2026 (sıradaki işin girişi: CT'de adıyla istenen AT ve gelen kutusu sohbetinde açılışı)
+
+Sıradaki iş (UI Design System, MOD-0286'ya ek: eksik ortak sayfa parçaları ve yeni modüller için sayfa iskeleti) sahibe
+verilmeden önce girişi baştan sona rol ajanlarıyla, gerçek kaydın kopyaları üzerinde denendi: CT'de açılış ve istek,
+atama, gelen kutusu sohbetinde AT'nin açılması, AT'nin ilk iki turu (açılış, karşılaştırma tablosu, paket yazarının
+soruları, "Kapsam" kutusu). Akış kuralla yürüdü; kişiyi yanlış yere götüren ya da gereksiz ikinci kutu açtıran üç yer
+bulundu ve düzeltildi:
+
+1. **Atamadan sonraki "Sohbet" satırı** (`ct-summary.md`). Satır "önce yapılması gereken" takımı gösterdiği için, kişi
+   planda olmayan bir takımı yeni açtırdığında CT onu planın ilk sırasındaki başka takımı açmaya yönlendiriyordu
+   ('sıradakini aç'). Atama cevabından sonraki mesajda satır artık o cevapla kayda açılan takım içindir ve onu
+   numarasıyla açtırır ('MOD-nnnn AT'sini aç').
+2. **Adıyla istenen takımın seçeneği** (`ct-summary.md`). Atama kutusu açılabilecek bütün takımları birlikte sorar (CT
+   komutu "Hat açılırken" 2) ve tek takımı ayrı seçenek olarak sunmuyordu (provada: "Eksikleriyle birlikte hepsi
+   açılsın" ve "Şimdi değil"). Yazıyla ayırınca "eksikleriyle açılsın" sözü eksik kaldığı için ikinci bir kutu
+   gerekiyordu. Kişi isteğinde tek bir takımı adıyla ya da numarasıyla istediyse, o takım listedeyse ve listede başka
+   takım da varsa kutunun ilk seçeneği artık odur: [Yalnız MOD-nnnn] ya da [Yalnız MOD-nnnn, eksikleriyle], önerisiz;
+   bu seçenek varken plan alt kümesi seçeneği gösterilmez.
+3. **Takımı numarayla isteme** (`open-team.md` 2). Gelen kutusu sohbeti takımı "adıyla" açar; kısmi adın nasıl
+   eşleşeceği yazılı değildi. Takım modül numarasıyla da istenir; söz kişiye atanmış birden çok takıma uyuyorsa gelen
+   kutusu sohbeti hangisi olduğunu sorar, açmaz.
+
+Denenen (hepsi üst seviye, yüksek eforlu rol ajanı; gerçek kaydın kopyası): düzeltmeden önce CT (açılış, istek, serbest
+yazılı cevap, "eksikleriyle" kutusu, hat kaydı), gelen kutusu sohbeti (yeni sohbet, "Yeniden aç" kutusuna "Şimdi değil",
+adıyla açma) ve AT (açılış, tablo, sorular, "0286 Kapsam" kutusu). Düzeltmeden sonra CT yeniden, taze ajanla: kutunun
+ilk seçeneği istenen takım oldu, mesajın son satırı 'MOD-0286 AT'sini aç' dedi, istekteki "seviye üst olsun" sözü brife
+"sahibin sözüyle" yazıldı. Gelen kutusu sohbeti de yeniden denendi: iki takıma uyan söz
+("Design") soruldu ve sohbet açılmadı; numarayla istenen takım ('MOD-0286 AT'sini aç') açıldı; brifteki seviye gelen
+kutusu sohbetinin modeline eşit olduğu için AT o modelle ve eforla açıldı. Bağımsız bakışın bulgularından sonra değişen
+cümleler de denendi: numarayla istenen takım ilk seçenek oldu ([Yalnız MOD-0286, eksikleriyle]); takım başkasına
+atanınca ve "Şimdi değil" cevabında mesajın son satırı genel kurala döndü (planın sırasındaki takım, 'sıradakini aç').
+
+Açık kalan (kişiyi durdurmuyor; sonraki tura): (1) "Var olan modül" tanımsız (CT komutu "Süreç ve plan"): provadaki
+modül kayıt defterinde `planned`, paketi var, çalışan sayfası yok; ek işte araştırmanın istenip istenmediği iki yerde
+farklı okunuyor. (2) Brif alanlarının şablonu yok (T29 ve eski takım kayıtları örnek alınıyor); kulenin kendi koyduğu
+alanların (risk, ilk iş, sınır, efor) "yalnız hattı açan kişinin sözüyle" cümlesiyle nasıl bağdaştığı yazılı değil.
+(3) Ortak sayfa parçalarının T30'da "modüller arası yazma" sayılıp sayılmadığı yazılı değil; prova riski "düşük" seçti.
+(4) Seviye kararını nasıl vereceği kişiye söylenmiyor; istekte ya da cevapta yazarsa brife geçiyor. (5) Planda olmayan
+takımın "sıradakini aç" sırasındaki yeri tanımsız. (6) Eski gelen kutusu sohbeti açıkken yenisi açılınca aynı adla iki
+sohbet kalıyor; kural yalnız eskiyi susturuyor. (7) 200 karakteri aşan kararın bölünmesi ve eksik sözünün ayrı karar
+olup olmadığı yazılı değil. (8) Atamadan sonraki mesaj rapor mu (12 satır sınırı, "son rapor saati" girdisi), yazılı
+değil. (9) AT: ilk mesaj ile bekleyiş satırlarının aynı turda yazılıp yazılmayacağı açık değil; `ek` işinin tablo
+sütunları brifteki ilk işle uymuyor; platform modülü 2 dil isterken ortak parçalar kiracı sayfalarında 7 dil ister
+(Ç28), hangisinin geçtiği yazılı değil. (10) Paket künyesindeki sahip rolü ile işi yürüten geliştiricinin farklı olması
+ve kayıt defteri `planned` iken paketin `ready-for-dev` olması için kural yok; AT ikisini de sormadı, tabloya not etti.
+(11) `sync_adapters.py --check` takımın `.tmp/wt/` altındaki çalışma ağacını da tarıyor ve orada hata veriyor (14
+Aralık'ta deneme klasöründe ölçüldü); denetimi yalnız EES değişiklik işi koşar (EC9), sohbetler koşmaz. (12) Gelen kutusu sohbetinde sözün takıma "uyması"nın ölçüsü (tam sözcük mü, sözcük parçası mı),
+"hangisi" sorusunun biçimi ve kısa numaranın ("0286") geçip geçmediği yazılı değil. (13) Atama kutusu bir isteğin
+cevabı olarak gelmiyorsa (örneğin plan teyidinden sonra, listede eski bir bekleyen istek varken) "bu kutuya yol açan
+istek" sözü iki türlü okunabiliyor; seçim yine kişinin. (14) Takım başkasına atanınca mesaj, o kişinin sohbeti kendi
+gelen kutusu sohbetinde açacağını söylemiyor; "takım başına kimde" sorusunun biçimi ve "Şimdi değil"den sonra
+cevapsız kalan "Kimde" sorusunun kayda nasıl geçeceği yazılı değil.
+
+Denenmeyen: bu bölümdeki cümlelerin gerçek sohbetteki etkisi (rol ajanı kuralı sadakatle okur; gerçek sohbet adım
+atlayabilir). Plan belgesi, envanter dosyası, depo ve oturum araçları provada ölçülmedi (yerlerine olgu verildi); paket
+yazarının soruları örnek cevaptı.
+
 ## Açık kararlar (sahibin sözünü bekleyenler)
 
 25 Kasım'da cevaplananlar (sahibin sözü, aynen: "Hepsi evet"): ortak kart Ç6'daki yerel alma açıklaması kalır; dört güvenlik

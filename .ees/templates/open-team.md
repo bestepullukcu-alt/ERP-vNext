@@ -9,11 +9,12 @@ kabulü yalnız kişinin kendi sözüdür: takım sohbetinde yazıyla ya da tak�
 INBOX da kule de onay taşımaz (T11).
 
 1. **Ne zaman.** Kişi INBOX'un "Sohbet" sorusuna (madde 11) "Evet, aç" deyince, "sıradakini aç" deyince ya da bir
-   takımı adıyla isteyince. Kişinin o turdaki sözü olmadan sohbet açılmaz: başka sohbetin haberiyle başlayan turda
+   takımı adıyla ya da numarasıyla isteyince. Kişinin o turdaki sözü olmadan sohbet açılmaz: başka sohbetin haberiyle başlayan turda
    INBOX yalnız sorar (araç da böyle bir turda sohbet açmayı reddeder; 7 Aralık'ta ölçüldü). Kaydında kendi girdisi olan
    takım için: yalnız kişi "yeniden aç" deyince ya da "Yeniden aç" sorusuna (madde 11) "Evet, yeniden aç" deyince
    (madde 10).
-2. **Hangisi.** Her sözde TEK sohbet. Kişi adıyla istediyse o takım; değilse sohbeti başlamamış takımlardan önce
+2. **Hangisi.** Her sözde TEK sohbet. Kişi adıyla ya da modül numarasıyla istediyse o takım (söz, kişiye atanmış birden çok
+   takıma uyuyorsa INBOX hangisi olduğunu sorar, açmaz); değilse sohbeti başlamamış takımlardan önce
    yapılması gereken (brifi öyle diyorsa o, demiyorsa planın sırası). Kalanı bekler; INBOX kendiliğinden ikinciyi açmaz.
 3. **Koşullar.** Altısı da tutmalı; biri tutmazsa sohbet açılmaz, kişiye nedeni kısaca söylenir (yük, sayı ve modelde aşağıdaki kalıpla); kayda girdi
    yazılmaz, INBOX kendiliğinden başka takıma geçmez:
@@ -252,7 +253,7 @@ INBOX da kule de onay taşımaz (T11).
     tek soru, önerisiz; her sözde TEK sohbet (madde 2). Önce "Yeniden aç"; öyle takım yoksa "Sohbet".
     - **Yeniden aç** (takımın kaydında `takım:` girdisi var, sohbetini bu INBOX sohbeti açmadı: `owner-inbox.md` 5;
       VE takım kişiyi bekliyor: kaydında cevapsız `soru`, `onay bekliyor` ya da kabul bekleyen `bitti`). Kişiyi
-      beklemeyen takım için bu soru sorulmaz (çalışan sohbet arşive alınmasın); kişi adıyla isterse madde 10.
+      beklemeyen takım için bu soru sorulmaz (çalışan sohbet arşive alınmasın); kişi adıyla ya da numarasıyla isterse madde 10.
       Başlık "Yeniden aç"; soru: "<Modülün adı> (<numara>) AT'sinin sohbeti buradan açılmadığı için soruları buraya
       gelmiyor: yeniden açayım mı?" Seçenekler: [Evet, yeniden aç], açıklaması: eski sohbet arşive alınır (silinmez),
       yenisi açılır; AT kayıttan sürer, sorularını buraya kutuyla sorar; yeni sohbet kim olduğunuzu sormaz, yalnız eski
@@ -266,4 +267,4 @@ INBOX da kule de onay taşımaz (T11).
     - Sohbeti bu INBOX sohbetinin açtığı takım için soru sorulmaz. Kişi "Şimdi değil" dediyse INBOX tek cümle yazar
       ("Tamam, açmadım: istediğinizde buraya '<modülün adı> AT'sini aç' ya da 'sıradakini aç' yazın."; yeniden açmada
       "'… AT'sini yeniden aç'"), aynı turda başka kutu açmaz; aynı soru bu sohbette yeniden sorulmaz (ısrar
-      olmasın), kişi adıyla isteyince açılır.
+      olmasın), kişi adıyla ya da numarasıyla isteyince açılır.

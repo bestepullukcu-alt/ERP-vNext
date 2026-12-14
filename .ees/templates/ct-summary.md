@@ -83,7 +83,7 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
   - **Öneri kuralı:** koordinasyon kararında (sıra, öncelik, kapasite, teyit) kule önerir ve dayandığı ölçümü tek cümleyle
     yazar. Belge teyidinde ("… geçerli dediniz mi?") kule önermez: soru kişinin kendi sözünü sorar, ilk buton
     vurgusuzdur. Eksikli takımı açan seçenekte de kule önermez: seçenek "(Önerilen)" taşımaz, açıklaması neyin eksik
-    olduğunu ve kararın kişide olduğunu söyler (kule komutu "Hat açılırken" adım 3). Takımın iş sorusunda kule önermez, takımın önerisini aktarır ("AT'nin önerisi: …"). Onay ve Kabul işinde öneri
+    olduğunu ve kararın kişide olduğunu söyler (kule komutu "Hat açılırken" adım 3). Kişinin adıyla ya da numarasıyla istediği tek takımın seçeneğinde de önermez: istek kişinindir. Takımın iş sorusunda kule önermez, takımın önerisini aktarır ("AT'nin önerisi: …"). Onay ve Kabul işinde öneri
     de buton da yoktur: kutu yalnız neyin kontrol edildiğini ve onayın nerede verileceğini söyler (denemede takımın
     sohbetinde ya da takımın bu sohbete düşen kendi kutusunda; canlı biçim `.ees/standards/github-form.md` G2'de). Kule onay taşımaz (kart T10, T11, T14).
   - Takımı belli olmayan istek de bir kutudur: "Bu istek hangi AT'ye gitsin?"; kulenin önerdiği takım ilk buton.
@@ -124,7 +124,13 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
     yazılır ("12 açık AT sınırı", "modül başka AT'de"); seçenek onu açmaz. Yer adaydan azsa önce plandaki takımlar planın sırasıyla, sonra öbürleri karar
     numarasıyla girer. Soru "AT'ler" başlıklı tek kutudur; seçenekler: hiçbir satırda eksik yoksa [Hepsi açılsın] [Şimdi
     değil]; eksikli satır varsa [Yalnız eksiksizler açılsın] [Eksikleriyle birlikte hepsi açılsın] [Şimdi değil] (eksiksiz
-    satır hiç yoksa ilk seçenek gösterilmez). Plan ilk teslim için bir alt küme gösteriyorsa o alt küme ilk seçenektir:
+    satır hiç yoksa ilk seçenek gösterilmez). Kişi bu kutuya yol açan isteğinde TEK bir takımı adıyla ya da numarasıyla
+    istediyse (araya araştırma ya da başka bir soru girmiş olsa da), o takım listedeyse ve listede başka takım da varsa
+    ilk seçenek odur: [Yalnız MOD-nnnn] (eksikliyse [Yalnız MOD-nnnn, eksikleriyle]). İki etikette de yalnız numara yazılır (kayda geçen söz
+    takımı göstersin diye); açıklaması takımı adıyla söyler,
+    öbür takımların açılmadığını ve listede beklediğini yazar. Seçenek öneri taşımaz (Öneri kuralı); bu seçenek varken
+    plan alt kümesi seçeneği gösterilmez. Sınıra takıldığı için listeye girmeyen takımın seçeneği olmaz; kişi birden çok
+    takım istediyse de bu seçenek gösterilmez (ayırmak isterse "başka" yoluyla yazar). Plan ilk teslim için bir alt küme gösteriyorsa o alt küme ilk seçenektir:
     yazısı kısadır ("İlk iki AT"; eksikliyse "İlk iki AT, eksikleriyle"), açıklaması takımları adıyla sayar ve
     planın ilk teslimi olduğunu söyler. Bu seçenek eksikli takım açmıyorsa "(Önerilen)" taşır, açıyorsa taşımaz (Öneri
     kuralı); eksikli takımı açan her seçeneğin açıklaması neyin eksik olduğunu ve kararın kayda yazılacağını söyler.
@@ -146,7 +152,12 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
     AT sohbeti başlamadı; gelen kutusu sohbetinizde 'sıradakini aç' yazın (DTN-EES-INBOX; o sohbet yoksa bu klasörde
     yeni sohbet açıp `/ees-inbox` yazın)". Öbür başlamamış takımlar yalnız tabloda görünür. Bu satır "Soru" satırlarından sonra yazılır (önce kişiyi bekleyen
     takım). Atama cevabından sonraki
-    mesaj da bu satırla biter: kule sohbeti kendisi açmaz.
+    mesaj da bu satırla biter (kule sohbeti kendisi açmaz). O cevap yazan kişiye atanmış bir takımı kayda açtıysa satır o
+    takım içindir ve onu numarasıyla açtırır: "Sohbet · <modülün adı> · AT kayda açıldı; gelen kutusu sohbetinizde
+    '<MOD-nnnn> AT'sini aç' yazın (DTN-EES-INBOX; o sohbet yoksa bu klasörde yeni sohbet açıp `/ees-inbox` yazın)";
+    'sıradakini aç' planın sırasındaki başka bir takımı açabilir. Böyle birden çok takım açıldıysa satır, onlardan önce
+    yapılması gereken içindir. Cevap yazan kişiye atanmış takım açmadıysa ("Şimdi değil"; takım başkasına atandı) satır
+    yukarıdaki genel kurala göre yazılır.
   - Kutunun çizimi: aracın kendi soru kutusu (Claude Code'da `AskUserQuestion`), rapordan hemen sonra, aynı turda,
     raporun bütün soruları TEK çağrıda (araç bir çağrıda en çok dört soru alır); seçenek
     seçilince cevap sahibin mesajı olarak gider. Önce yazı, sonra kutu (`owner-question.md` 8 e): raporun yazısı (baş
