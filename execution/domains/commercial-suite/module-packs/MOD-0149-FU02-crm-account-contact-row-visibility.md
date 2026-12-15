@@ -730,7 +730,7 @@ OD-3 ve OD-13'e eklenir. Kişisel veri yazılmaz; yalnız sayılar.
 - [x] Audited Events: dokunulan her yazma komutu tabloda (§21).
 - [x] Sayfa yardım metni (UXH-001): yeni sayfa yok (Page Help bölümü).
 - [x] Tur: gerekmez (beş akıştan biri değil).
-- [x] Açık sorular OD-1…OD-14 sahip cevabı (karar kaydı `docs/records/decisions/2026-12/mod0149-fu02-owner-decisions-01.md`: OD-1/OD-2 B; OD-3…OD-14 CT önerisi aynen, 2026-12-15).
+- [x] Açık sorular OD-1…OD-14 sahip cevabı (bu dalın karar kaydı, "Açık kararlar (OD)" bölümündeki yol: OD-1/OD-2 B; OD-3…OD-14 CT önerisi aynen, 2026-12-15).
 - [ ] OD-11: Auth sahibinin XMC-001 izni (DL-2 için).
 - [ ] CT-APR-02 bağımsız inceleme (yazandan ayrı oturum).
 - [ ] CT-APR-01 onay satırı (yüksek risk).
