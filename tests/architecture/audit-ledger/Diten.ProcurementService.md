@@ -31,6 +31,10 @@ Bu dosyada yalnız **bildirim** durur; bir komutun denetlenip denetlenmediği bu
 
 > **Sözleşme komutları** — yeni `SubmitContractCommand`, `WithdrawContractCommand` ve davranışı değişen `CreateContractCommand`, `UpdateContractCommand`, `ActivateContractCommand`, `TerminateContractCommand` (sahip kararı R-5) aynı izle işaretlidir (`ContractCentralAudit`: kategori `MasterData`, kaynak modül `procurement-contracts`, nesne `Contract`; olay `Create`, `Update` ya da `LifecycleTransition` — paket §21). Olay, sözleşmenin yazımıyla aynı Mongo işleminde yazılır (`ContractingRepository.CreateAsync` / `UpdateAsync` → `CentralAuditTransaction.EnlistAsync`; güncellemede yalnız sürüm koşullu yazım bir kayıt değiştirdiyse); ret (403 / 404 / 409 / 422), yarışı kaybeden yazım ve aynı `Idempotency-Key` ile tekrar satır bırakmaz. Dört satır "Bilinen borç"tan çıkarıldı (24 → 20); `DeleteContractCommand`, `BulkDeleteContractCommand` ve `CreateClauseCommand` borçta kalır (DL-6 kapsamı dışında).
 
+Ölçüm notları (2026-12-10, MOD-0145 DL-6):
+
+> **Kaynak bulma komutları** — yeni `RecordBidEvaluationCommand` (`Update` · `Bid`) ve davranışı değişen `AwardRfxEventCommand` (`LifecycleTransition` · `RfxEvent`; sahip kararı R-5) aynı izle işaretlidir (`SourcingCentralAudit`: kategori `MasterData`, kaynak modül `procurement-sourcing` — paket §21). Olay, iş verisiyle aynı Mongo işleminde yazılır (`RfxRepository.RecordBidEvaluationAsync`: önce teklif, ilk puanda sonra RFx durumu, sonra kayıt; `RfxRepository.AwardAsync`: ödül + gömülü `RfxAwarded` kaydı, yalnız sürüm koşullu yazım bir kayıt değiştirdiyse); ret (403 / 404 / 409 / 422), yarışı kaybeden yazım ve aynı `Idempotency-Key` ile tekrar satır bırakmaz. Puan değeri, gerekçe metni ve fiyatlar kayda yazılmaz. `AwardRfxEventCommand` satırı "Bilinen borç"tan çıkarıldı (20 → 19); `CreateRfxEventCommand`, `PublishRfxEventCommand`, `SubmitBidCommand`, `DeleteRfxEventCommand`, `BulkDeleteRfxEventCommand` borçta kalır (DL-6 kapsamı dışında; `CreateRfxEvent` ve `SubmitBid` için sahip kararı V-9).
+
 ## İstisnalar
 
 | komut | sınıf | gerekçe |
@@ -45,7 +49,6 @@ Bu dosyada yalnız **bildirim** durur; bir komutun denetlenip denetlenmediği bu
 
 Bu liste **yalnız küçülür**. Satır eklemek yasaktır; denetlenen ya da silinen komutun satırı çıkarılır (test bunu zorlar).
 
-- AwardRfxEventCommand
 - BulkDeleteContractCommand
 - BulkDeleteInvoiceCommand
 - BulkDeletePurchaseOrderCommand

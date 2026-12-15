@@ -862,6 +862,7 @@ Node 16'da vitest koşmazsa nedeni yazılır), build 0 hata, mimari testler (tab
 - [x] İnceleme b477c9af mekanik bulguları pakette kapatıldı: F-2 — §4.5 notu ölçülen duruma göre yeniden yazıldı (yol anahtarları 4231dd9d9 ile tohumlu, manifestte kayıtlı, CRM yol uçları istiyor; orta katman bugün etkin), `KnowledgePathContract.cs:150` bayatlığı §20'de ayrı takip; F-4 — karar kaydının `decision_ids` başlığı K-FU06-17…K-FU06-20'yi anıyor. Ayrıca §5 `Assert.Equal` atfı `:199-206` olarak düzeltildi. İnceleme kaydının durum sütunu inceleyenindir; değiştirilmedi.
 - [x] MOD-0155-FU08 ayna notu (7286779b F-3) FU08 dalında yapıldı (`docs/crm/mod0155-fu08-pack-01` 5f7ea6383; ölçüldü 597fcc54d — FU08 AC-30 ve S-40): K-11 beklenen listesi sabit sayı taşımaz — MOD-0149'un eylemleri + FU06'nın iki eylemi + FU08'in iki eylemi (her biri main'e birleşince); **ikinci birleşen dal** listeyi, yorumu, özeti ve test adını günceller, öbürünün satırını silmez (§5, AC-12, S-5).
 - [x] Rol belgesine not (K-FU06-19) — eklendi, PR #508 commit 8993d858e: `ROL-VE-TEST-KULLANICISI.md` (PR #508, dal `docs/crm/mobile-backend-answers-2026-12-07-r2`) §2 "Temsilciye verilmeyecek anahtarlar" tablosuna `crm.knowledge.path.read`, `crm.knowledge.path.manage`, `crm.knowledge.path.publish` satırı (neden: ileride geçerli, lansmanı yapılmamış içeriği açar) eklenmeli; o belge bu işte düzenlenmedi.
+- [x] K-FU06-21 (Beste, 2026-12-09; mobil soru 14, 8 Aralık belgesi) — sabitlenmemiş eski içeriklerin bir kez kaydedilmesi: FU06 canlıya çıkınca kiracının içerik yazarı her içeriği bir kez kaydeder (kural 2; toplu sabitleme komutu yine YOK). Listeyi CRM ekibi `GET api/crm/knowledge/contents?filePinned=false` ile çıkarır, yazara iletir ve izler. Canlı kabul ölçümü: kiracıda bu liste boş (temsilciye `file: null` dönen yayımlanmış içerik kalmadı). Bu bir süreç adımıdır, kod değil; kayıt `docs/records/decisions/2026-12/crm-mobile-answers-2026-12-09-owner-decisions.md`.
 - [ ] Platform dilimi (DL-1) için XMC-001 onayı Beste'den (FU06-K6) kayıtlı.
 - [ ] DL-2'nin MOD-0149 dosyasına (`AccountLookupApiTests.cs`, `RequireTokenTenantAttribute.cs` yorumu) dokunuşu için XMC-001 notu: K-FU06-14 (Beste) kayıtlı; dokunuş anında MOD-0149 sahibine bildirim (MOD-0155-FU08 / K-FU08-5 ile aynı liste — birleştirme sırası notu §5).
 - [x] Golden Reference: yeni DataTable yok (`golden_reference: none`); mevcut Compact form ve ayrıntı sayfası.
@@ -881,7 +882,8 @@ Node 16'da vitest koşmazsa nedeni yazılır), build 0 hata, mimari testler (tab
   İkinci tur K-FU06-1…K-FU06-8 ve FU06-K7, Üçüncü tur K-FU06-9…K-FU06-10, Dördüncü tur K-FU06-11…K-FU06-16 (inceleme
   57ac11ff sonrası), Beşinci tur K-FU06-17…K-FU06-18 (inceleme 7286779b sonrası), Altıncı tur K-FU06-19…K-FU06-20
   (inceleme b477c9af sonrası) aynı kayıtta. Bu paket o kararları
-  uygular; yeni karar vermez. Kilitli kararlar §19.1; açık K-FU06 kararı yok.
+  uygular; yeni karar vermez. Kilitli kararlar §19.1; açık K-FU06 kararı yok. K-FU06-21 (Beste, 2026-12-09) yalnız canlıya
+  alma sürecini belirler (eski içeriklerin bir kez kaydedilmesi, §18); kodu değiştirmez.
 - **Kapalı eşlemelerde paket yazarının mekanik tamamlamaları (karar değil, incelemede görülsün):** sabitleme yoklamasında
   eşlenmemiş kod (ör. 401) kapalı-başarısız 503 sayılır (§4.1 kural 2; F-5 "her kod açıkça eşlensin"); K-FU06-17 teyidinde
   404 / 200 dışındaki yanıt silme yapmaz, sonraki eşitlemede yeniden denenir (§11.4) ve eski `total` değişince baştan alma
