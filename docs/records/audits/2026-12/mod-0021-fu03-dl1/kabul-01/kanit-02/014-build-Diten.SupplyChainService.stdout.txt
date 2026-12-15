@@ -1,0 +1,9 @@
+services/Diten.SupplyChainService/src/Diten.SupplyChainService.Application/Features/Shipments/Dispatch/ShipmentDispatchCoordinator.cs(237,139): warning CS8629: Nullable value type may be null. [services/Diten.SupplyChainService/src/Diten.SupplyChainService.Application/Diten.SupplyChainService.Application.csproj]
+
+Build succeeded.
+
+services/Diten.SupplyChainService/src/Diten.SupplyChainService.Application/Features/Shipments/Dispatch/ShipmentDispatchCoordinator.cs(237,139): warning CS8629: Nullable value type may be null. [services/Diten.SupplyChainService/src/Diten.SupplyChainService.Application/Diten.SupplyChainService.Application.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.25

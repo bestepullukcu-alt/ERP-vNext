@@ -1,0 +1,6 @@
+services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/
+services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/
+services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditCommandRunnerTests.cs
+services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditCoreAssemblyTests.cs
+tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs
+tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandard/AuditTrailMeasurement.cs

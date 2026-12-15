@@ -1,0 +1,13 @@
+PQG RAPORU v1
+prompt-sha256: 3d45c3087ab51fb6d144d1f6debb9d9eb26dc09b7a48acd888e623bb46682d0c
+kip: DAĞITIM DENETİMİ
+wp: AUDIT-FU03-DL1 · prompt PSS-AUDIT-FU03-DL1-P v1.3 · risk HIGH · sınıf ürün
+kaynak-paketi-sha256: d7c8e1b97515e67e60b2cf7d61326cc3a3cc020dbd0687b0b5f841c3bcfd28f5 · 15 dosya
+BİLGİ sözleşme: 4 alıntı Expected HEAD'de birebir denetlendi
+BİLGİ dilim: DL-1 · paketin 7 diliminden
+BİLGİ dağıtım kapısı (S-5): bu sürümün dalda ya da main'deki incelemesi geçerli (execution/domains/platform-shared-services/module-packs/MOD-0021-FU03-central-audit-forwarder-extensions.md)
+BİLGİ kuyruk: DAĞITILABİLİR AUDIT-FU03-DL1: READY
+BİLGİ YÜRÜRLÜK: yerel origin/main 991e269db8b17fb85aa3ed84292ac527f734c7aa — kayıtlı
+sonuç: geçti
+çıkış: 0
+rapor-sha256: d71f7df0c554b838f30538751e3cf1c1afc4c8fee4a4a762865dc6af237f483e
