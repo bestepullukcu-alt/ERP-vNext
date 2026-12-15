@@ -21,6 +21,10 @@ source: MOD-0149-FU02 paketinin "Mobil notu" bölümü (`execution/domains/comme
 > read-all (DL-2) Auth izni yüzünden gecikirse temsilci kısıtı onsuz erken canlıya çıkabilir, o sürümde `companyScope`
 > hep `none`'dır (F-4). "Bölge atamanız yok" koşulu Web ile hizalandı (5. madde, F-10).
 >
+> **Güncelleme (2026-12-15, tur 2 ve OD-11):** Auth izni verildi; öncelikli yol read-all'un (DL-2) müşteri / kişi
+> kısıtıyla birlikte çıkmasıdır, erken çıkış yalnız yedek yoldur. `companyScope` liste başınadır: müşteri ve kişi
+> listesi ayrı değer taşıyabilir (5. madde, tur 2 F-4).
+>
 > Atıflar salt okunur mobil kaynak kopyasından (`DitenMultiApp-master`). iOS kaynağı kopyada yok.
 
 ## Sizden istenenler (özet)
@@ -28,7 +32,7 @@ source: MOD-0149-FU02 paketinin "Mobil notu" bölümü (`execution/domains/comme
 | # | Konu | İstenen | Madde |
 |---|---|---|---|
 | 1 | 404'e dayanıklılık | Müşteri / kişi ayrıntısı, 360 ve ad okumasında 404 gelirse uygulama çökmesin, nötr yer tutucu göstersin | 3 |
-| 2 | Boş listenin nedeni | `data.visibility.territoryStatus = unassigned` **ve** `companyScope = none` iken "bölge atamanız yok" metni (Web şeridiyle aynı koşul) | 5 |
+| 2 | Boş listenin nedeni | `data.visibility.territoryStatus = unassigned` **ve** `companyScope = none` iken "bölge atamanız yok" metni (Web şeridiyle aynı koşul; her liste kendi `visibility` değeriyle) | 5 |
 | 3 | Ön sipariş seçicisi | Eczane / depo için `pickers/*` yolu kullanılsın | 4 |
 | 4 | Yeni müşteri | Oluşturduktan sonra ayrıntıya gitmeyin | 7 |
 | 5 | iOS | Aynı çağrıların iOS karşılıklarını ve 404 davranışını ölçün | 8 |
@@ -61,9 +65,13 @@ source: MOD-0149-FU02 paketinin "Mobil notu" bölümü (`execution/domains/comme
    `companyScope = tenant_wide`: read-all sahibinin şirket kapsamı belirlenemedi (birincil görev yeri yok, görev yerinde
    şirket yok, şirket ana veride yok ya da şirket grubunda geçerli ülke yok), sunucu bütün kiracıyı döndürdü (OD-1); kişi
    listesinde bu durumda hiçbir müşteriye bağlı olmayan kişiler de gelir (tur 1 F-2); isterseniz "görev yeri / şirket
-   bilginiz eksik" bilgisini gösterin. Ülkesi boş ya da tanınmayan müşteri her read-all sahibine görünür (OD-2). read-all
-   (DL-2) canlıya çıkmadan önceki sürümde `companyScope` hep `none`'dır (tur 1 F-4). Alan yoksa (eski sunucu) bugünkü gibi
-   davranın.
+   bilginiz eksik" bilgisini gösterin. Ülkesi boş ya da tanınmayan müşteri her read-all sahibine görünür (OD-2).
+   `companyScope` **liste başınadır** (tur 2 F-4): müşteri listesindeki değer `crm.account.read-all`'a, kişi listesindeki
+   `crm.contact.read-all`'a bakar; yalnız müşteri read-all'u olan, bölge ataması olmayan kullanıcının müşteri listesi
+   `resolved` ya da `tenant_wide` iken kişi listesi `none` + `unassigned` ve boştur — metni her liste kendi `visibility`
+   değerine göre seçin. read-all (DL-2) müşteri ve kişi kısıtıyla birlikte çıkar (öncelikli yol); ayrı ve sonra çıkarsa
+   (erken çıkış yedek yolu, tur 1 F-4) aradaki sürümde `companyScope` hep `none`'dır. Alan yoksa (eski sunucu) bugünkü
+   gibi davranın.
 6. **503 `crm_visibility_company_unavailable`.** Yalnız read-all sahiplerinde, Platform / MDM sorulamadığında; "tekrar
    deneyin" gösterin. Temsilci bu kodu almaz.
 7. **Yeni müşteri.** Bölge ataması gelmeden oluşturulan müşteri oluşturana görünmez (OD-7): oluşturmadan sonra ayrıntıya
