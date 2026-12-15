@@ -1,6 +1,6 @@
 # WORK PACKAGE — WP-VW-W4-FIX-e · Ziyarete ekstra ürün: plan dışı açılışta, detay panelinde, sunumda ve raporda — 2026-12-15
 
-> **Durum: TASLAK** — 3. tur. Kullanıcı kararları (2026-12-15, üç mesaj) §0'a işlendi. §0'daki CT varsayılanları kullanıcı onayı bekliyor. Onaydan sonra kod istemi §İstem'dedir.
+> **Durum: ONAYLI** (kullanıcı, 2026-12-15; 3. tur, §0 CT varsayılanları dahil). Kod istemi §İstem'de; ön koşul PR #544'ün main'de olması.
 >
 > **CT, 2026-12-15.**
 > - **Kaynak:** WP-VW-W3-FIX-2 canlı E4'ünden sonra kullanıcıyla birlikte yapılan canlı deneme (yerel filo, 2026-12-15, dal `wp/vw-w3-fix-2` = PR #544). Bugün 17:00'ye ABDULHALİM AYDIN için plan dışı ziyaret açıldı, başlatıldı, bitirildi; rapor açıldı, gönderilmedi.
