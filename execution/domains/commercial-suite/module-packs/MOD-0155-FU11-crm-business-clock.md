@@ -111,7 +111,7 @@ bölge hazırlığı (`TerritoryReadinessHandlers.cs:402`, MOD-0151), bilgi ve i
 `ClaimV2Support.cs:315`, MOD-0162). FU11'in saati onların takip işlerinde tüketilir; FU11 bu dosyalara dokunmaz.
 
 **Kapsam dışı (genel):** Platform kodu — tek istisna OD-2 A kararının salt-okur kiracı saat dilimi ucu (Platform
-sahibinin XMC-001 izni ve integration-agent rotası ile; izin henüz yok); MDM kodu; Gateway / `ocelot.json` (CRM rotası
+sahibinin XMC-001 izni ve integration-agent rotası ile; izin verildi 2026-12-15); MDM kodu; Gateway / `ocelot.json` (CRM rotası
 değişmez; OD-2 A'nın Platform rotası integration-agent görevidir, §15); çalışma takvimi
 (MOD-0362 — saat dilimi alanı yok, gün türünü verir, FU11 onu değiştirmez); zaman damgaları (`CreatedAt`, `ExecutedAt`,
 `StartedAt`, bildirim kuyruğu tıkları) — bunlar UTC anıdır ve UTC kalır (§4.1 C sınıfı); `.antigravity/**`,
