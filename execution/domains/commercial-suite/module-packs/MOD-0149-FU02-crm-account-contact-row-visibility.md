@@ -730,7 +730,7 @@ OD-3 ve OD-13'e eklenir. Kişisel veri yazılmaz; yalnız sayılar.
 - [x] Audited Events: dokunulan her yazma komutu tabloda (§21).
 - [x] Sayfa yardım metni (UXH-001): yeni sayfa yok (Page Help bölümü).
 - [x] Tur: gerekmez (beş akıştan biri değil).
-- [ ] Açık sorular OD-1…OD-14 sahip cevabı (bu dalda yeni karar kaydı `docs/records/decisions/2026-12/mod0149-fu02-owner-decisions-01.md`).
+- [x] Açık sorular OD-1…OD-14 sahip cevabı (karar kaydı `docs/records/decisions/2026-12/mod0149-fu02-owner-decisions-01.md`: OD-1/OD-2 B; OD-3…OD-14 CT önerisi aynen, 2026-12-15).
 - [ ] OD-11: Auth sahibinin XMC-001 izni (DL-2 için).
 - [ ] CT-APR-02 bağımsız inceleme (yazandan ayrı oturum).
 - [ ] CT-APR-01 onay satırı (yüksek risk).
@@ -830,7 +830,7 @@ değiştirmez. Görünürlük kuralı kullanıcıya bilgi şeridiyle anlatılır
 ## Açık kararlar (OD)
 
 Ayrıntı, gerekçe ve CT önerisi bu dalda yeni yazılan karar kaydındadır (`docs/records/decisions/2026-12/mod0149-fu02-owner-decisions-01.md`).
-Paket her birinde CT önerisini varsayılan olarak yazar; sahip farklı karar verirse ilgili AC ve sabotaj satırı değişir.
+OD-1 ve OD-2 sahip kararıyla B seçeneğindedir; OD-3…OD-14 sahip kararıyla CT önerisi aynen (2026-12-15). OD-11'in yürütmesi (Auth sahibinin XMC-001 izni) açıktır.
 
 | Kimlik | Konu | CT varsayılanı | Pakette |
 |---|---|---|---|
@@ -901,8 +901,7 @@ olmayan yöneticiler boş liste görür). AC-36 ve AC-37 dört dilimin ortak kap
 
 ## Handoff
 
-- **Sıradaki adım:** OD-1 ve OD-2 karara bağlandı (2026-12-15); Beste OD-3…OD-14'ün CT varsayılanlarını onaylar ya da
-  değiştirir (karar kaydına yazılır) → OD-11 için Auth sahibinden XMC-001 izni →
+- **Sıradaki adım:** OD-1…OD-14 karara bağlandı (2026-12-15) → OD-11 için Auth sahibinden XMC-001 izni (DL-2'den önce) →
   CT-APR-02 bağımsız inceleme (yazandan ayrı oturum) → CT-APR-01 onay satırı (yüksek risk) → `ready-for-dev` sahip kararı.
 - **E-0 ön ölçümü** (salt okuma, §17.3) OD-3 ve OD-13 cevabından önce yapılırsa sahip sayıları görerek karar verir;
   OD-1 / OD-2 sayıları (koltuksuz read-all sahibi, tanınmayan ülkeli kurum) dağıtımdan önce sahibe raporlanır.

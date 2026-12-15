@@ -1,9 +1,9 @@
 ---
-status: kayıt — K-VIS-1…K-VIS-7 karara bağlandı (2026-12-12); OD-1 ve OD-2 karara bağlandı (2026-12-15); OD-3…OD-14 açık (CT önerisi yazılı, sahip cevabı bekleniyor)
+status: kayıt — K-VIS-1…K-VIS-7 karara bağlandı (2026-12-12); OD-1 ve OD-2 karara bağlandı (2026-12-15); OD-3…OD-14 CT önerileriyle karara bağlandı (2026-12-15); OD-11 için Auth sahibinin XMC-001 izni bekleniyor
 opened: 2026-12-12
 module: MOD-0149
 work_package: MOD-0149-FU02 (CRM Account and Contact Row Visibility) — taslak paket `execution/domains/commercial-suite/module-packs/MOD-0149-FU02-crm-account-contact-row-visibility.md`
-decision_ids: K-VIS-1…K-VIS-7 (KARAR 2026-12-12); OD-1, OD-2 (KARAR 2026-12-15); OD-3…OD-14 (açık)
+decision_ids: K-VIS-1…K-VIS-7 (KARAR 2026-12-12); OD-1, OD-2 (KARAR 2026-12-15); OD-3…OD-14 (KARAR 2026-12-15, CT önerisi aynen)
 parent_record: yok (canlı bulgudan doğan yeni iş; Faz C kararlarına bağlı değil)
 ---
 
@@ -84,5 +84,14 @@ bütün şirketleri görür; ülkesi boş ya da hatalı yazılmış kurum her ş
 kullanıcıları ve kurumları sayıp dağıtımdan önce sahibe raporlar; veri düzeltmesi kiracı yöneticisinindir; Web şeridi
 kullanıcıya kiracı geneli gördüğünü söyler.
 
-Bağımsız inceleme (CT-APR-02) bu kayıttaki kararları ve açık soruları da okur. Paket `ready-for-dev`'e açık soru
+## Karar — OD-3…OD-14 (2026-12-15, sahip; CT oturumunda sohbetle)
+
+CT, OD-3…OD-14 için yukarıdaki tabloda yazılı önerilerin onaylanmasını sordu ("OD-3…OD-14'te benim önerdiğim
+varsayılanları onaylarsanız bağımsız inceleme istemini yazarım"). Sahibin cevabı (Beste, 2026-12-15): **"evet başlat"**.
+
+Bu yüzden OD-3…OD-14'ün her biri tablodaki **CT önerisi** ile aynen karara bağlanmıştır; pakette "CT varsayılanı" diye
+yazılı kurallar artık sahip kararıdır. Tek istisna yürütmeyle ilgilidir: **OD-11** kararı "Auth değişikliği için Auth
+sahibinden XMC-001 izni istenir; DL-2 izin gelmeden başlamaz" şeklindedir; izin henüz alınmadı (dış bağımlılık, paket §18).
+
+Bağımsız inceleme (CT-APR-02) bu kayıttaki kararları da okur. Paket `ready-for-dev`'e açık soru
 kalmadan geçmez.
