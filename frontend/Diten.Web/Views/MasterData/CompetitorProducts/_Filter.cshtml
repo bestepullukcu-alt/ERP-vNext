@@ -1,0 +1,73 @@
+@model Diten.Web.Models.MasterData.CompetitorProductsPageViewModel
+@using Diten.Web.Views.MasterData.CompetitorProducts
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<CompetitorProductsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+
+@* WP-MDM-COMP-UI §NE 4 — the inline collapse filter of the standard. Every control maps to a filter of the MDM list
+   (GET api/mdm/competitor-products: productId, company, ingredient, market, reimbursement, status) — no client-side
+   filtering. The option lists that come from a source are written by index.js: our products (only with
+   mdm.global-products.read), the countries (the `market` reference set — never the rows on screen), the reimbursement
+   statuses (the `mdm-reimbursement-status` set). Save View keeps the applied values. *@
+<div id="inlineFilterHost">
+    <div class="collapse" id="inlineFilterCollapse">
+        <div class="pt-0 pb-3">
+            <form class="m-0" id="filterForm" data-no-tracker>
+                <div class="dt-filter-bar d-flex flex-wrap align-items-center gap-3">
+
+                    @if (Model.CanReadProducts)
+                    {
+                        @* Filter Chip: Our product *@
+                        <div class="filter-chip filter-product">
+                            <select id="filterProduct" class="form-select form-select-sm select2" data-placeholder="@Localizer["FilterOurs"]" aria-label="@Localizer["FilterOurs"]">
+                                <option value=""></option>
+                            </select>
+                        </div>
+                    }
+
+                    @* Filter Chip: Company (text) *@
+                    <div class="filter-chip filter-company">
+                        <input type="text" id="filterCompany" class="form-control form-control-sm" autocomplete="off" placeholder="@Localizer["FilterCompany"]" aria-label="@Localizer["FilterCompany"]" />
+                    </div>
+
+                    @* Filter Chip: Active ingredient (text) *@
+                    <div class="filter-chip filter-ingredient">
+                        <input type="text" id="filterIngredient" class="form-control form-control-sm" autocomplete="off" placeholder="@Localizer["FilterIngredient"]" aria-label="@Localizer["FilterIngredient"]" />
+                    </div>
+
+                    @* Filter Chip: Country (the market set: the name in the reader's language + the code) *@
+                    <div class="filter-chip filter-market">
+                        <select id="filterMarket" class="form-select form-select-sm select2" data-placeholder="@Localizer["FilterCountry"]" aria-label="@Localizer["FilterCountry"]">
+                            <option value=""></option>
+                        </select>
+                    </div>
+
+                    @* Filter Chip: Reimbursement (the mdm-reimbursement-status set) *@
+                    <div class="filter-chip filter-reimbursement">
+                        <select id="filterReimbursement" class="form-select form-select-sm select2" data-placeholder="@Localizer["FilterReimbursement"]" aria-label="@Localizer["FilterReimbursement"]">
+                            <option value=""></option>
+                        </select>
+                    </div>
+
+                    @* Filter Chip: Status (active / inactive) *@
+                    <div class="filter-chip filter-status">
+                        <select id="filterStatus" class="form-select form-select-sm select2" data-placeholder="@Localizer["FilterStatus"]" aria-label="@Localizer["FilterStatus"]">
+                            <option value=""></option>
+                            <option value="active">@Localizer["Status_active"]</option>
+                            <option value="inactive">@Localizer["Status_inactive"]</option>
+                        </select>
+                    </div>
+
+                    <div class="ms-auto d-flex gap-3">
+                        <button type="button" class="btn btn-sm btn-primary" id="btnFilterApply">
+                            @SharedLocalizer["Apply"]
+                        </button>
+                        <button type="reset" class="btn btn-sm btn-label-danger" id="btnFilterReset">
+                            @SharedLocalizer["Reset"]
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

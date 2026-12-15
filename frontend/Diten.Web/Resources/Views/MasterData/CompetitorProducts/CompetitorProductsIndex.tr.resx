@@ -325,4 +325,6 @@
   <data name="Form_extended_release_tablet" xml:space="preserve"><value>uzatılmış salımlı tablet</value></data>
   <data name="Form_modified_release_capsule" xml:space="preserve"><value>değiştirilmiş salımlı kapsül</value></data>
   <data name="Form_ampoule" xml:space="preserve"><value>ampul</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Ürünlerimizin rakipleri: ülke fiyatları, geri ödeme durumu ve temsilci önerileri.</value></data>
+  <data name="ColPricedCountries" xml:space="preserve"><value>Fiyatlı ülke</value></data>
 </root>
