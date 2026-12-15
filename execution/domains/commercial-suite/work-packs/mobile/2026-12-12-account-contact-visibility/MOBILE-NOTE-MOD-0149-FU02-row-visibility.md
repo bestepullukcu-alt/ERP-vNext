@@ -1,6 +1,6 @@
 ---
 status: taslak — mobil ekibe HENÜZ İLETİLMEDİ
-updated: 2026-12-12
+updated: 2026-12-15
 audience: mobil ekip (Cihan) — Android, KMP shared, MyPossibility, iOS
 source: MOD-0149-FU02 paketinin "Mobil notu" bölümü (`execution/domains/commercial-suite/module-packs/MOD-0149-FU02-crm-account-contact-row-visibility.md`, dal docs/crm/mod0149-fu02-pack-01)
 ---
@@ -17,6 +17,10 @@ source: MOD-0149-FU02 paketinin "Mobil notu" bölümü (`execution/domains/comme
 > **Karar (2026-12-15):** Platform'da görev yeri tanımlı olmayan read-all kullanıcısı bütün kiracıyı görür (OD-1);
 > ülkesi boş ya da tanınmayan müşteri her read-all sahibine görünür (OD-2). 5. maddedeki `companyScope = tenant_wide`.
 >
+> **Karar (2026-12-15, tur 1):** `tenant_wide` kişi listesinde hiçbir müşteriye bağlı olmayan kişiler de gelir (F-2);
+> read-all (DL-2) Auth izni yüzünden gecikirse temsilci kısıtı onsuz erken canlıya çıkabilir, o sürümde `companyScope`
+> hep `none`'dır (F-4). "Bölge atamanız yok" koşulu Web ile hizalandı (5. madde, F-10).
+>
 > Atıflar salt okunur mobil kaynak kopyasından (`DitenMultiApp-master`). iOS kaynağı kopyada yok.
 
 ## Sizden istenenler (özet)
@@ -24,7 +28,7 @@ source: MOD-0149-FU02 paketinin "Mobil notu" bölümü (`execution/domains/comme
 | # | Konu | İstenen | Madde |
 |---|---|---|---|
 | 1 | 404'e dayanıklılık | Müşteri / kişi ayrıntısı, 360 ve ad okumasında 404 gelirse uygulama çökmesin, nötr yer tutucu göstersin | 3 |
-| 2 | Boş listenin nedeni | `data.visibility.territoryStatus = unassigned` iken "bölge atamanız yok" metni | 5 |
+| 2 | Boş listenin nedeni | `data.visibility.territoryStatus = unassigned` **ve** `companyScope = none` iken "bölge atamanız yok" metni (Web şeridiyle aynı koşul) | 5 |
 | 3 | Ön sipariş seçicisi | Eczane / depo için `pickers/*` yolu kullanılsın | 4 |
 | 4 | Yeni müşteri | Oluşturduktan sonra ayrıntıya gitmeyin | 7 |
 | 5 | iOS | Aynı çağrıların iOS karşılıklarını ve 404 davranışını ölçün | 8 |
@@ -51,11 +55,15 @@ source: MOD-0149-FU02 paketinin "Mobil notu" bölümü (`execution/domains/comme
    gelir; FU02 sonrası bu liste temsilcinin bölgesiyle daralır ve bölgesi olmayan depolar listeden düşer. CRM, FU02'yi
    MOD-0168-FU01 seçicileri canlıdayken dağıtır (OD-12); uygulamanın `pickers/*` yolunu kullanması yeterlidir.
 5. **Boş liste ve neden.** Liste yanıtı eklemeli `data.visibility` taşır: `territoryStatus` (`assigned` | `unassigned` —
-   `my-accounts`'taki değerlerle aynı), `companyScope` (`none` | `resolved` | `tenant_wide`), `countries`. Boş listede
-   `territoryStatus = unassigned` ise "bölge atamanız yok" metninizi gösterin. `companyScope = tenant_wide`: read-all
-   sahibinin Platform'da görev yeri (birincil koltuk / şirket) tanımlı değil, sunucu bütün kiracıyı döndürdü (OD-1);
-   isterseniz "görev yeriniz tanımlı değil" bilgisini gösterin. Ülkesi boş ya da tanınmayan müşteri her read-all sahibine
-   görünür (OD-2). Alan yoksa (eski sunucu) bugünkü gibi davranın.
+   `my-accounts`'taki değerlerle aynı), `companyScope` (`none` | `resolved` | `tenant_wide`), `countries`. "Bölge atamanız
+   yok" metninizi yalnız `territoryStatus = unassigned` **ve** `companyScope = none` iken gösterin (Web şeridiyle aynı
+   koşul); `companyScope = resolved` iken liste boş olsa da bu metni göstermeyin (kullanıcı şirket ülkeleriyle görüyor).
+   `companyScope = tenant_wide`: read-all sahibinin şirket kapsamı belirlenemedi (birincil görev yeri yok, görev yerinde
+   şirket yok, şirket ana veride yok ya da şirket grubunda geçerli ülke yok), sunucu bütün kiracıyı döndürdü (OD-1); kişi
+   listesinde bu durumda hiçbir müşteriye bağlı olmayan kişiler de gelir (tur 1 F-2); isterseniz "görev yeri / şirket
+   bilginiz eksik" bilgisini gösterin. Ülkesi boş ya da tanınmayan müşteri her read-all sahibine görünür (OD-2). read-all
+   (DL-2) canlıya çıkmadan önceki sürümde `companyScope` hep `none`'dır (tur 1 F-4). Alan yoksa (eski sunucu) bugünkü gibi
+   davranın.
 6. **503 `crm_visibility_company_unavailable`.** Yalnız read-all sahiplerinde, Platform / MDM sorulamadığında; "tekrar
    deneyin" gösterin. Temsilci bu kodu almaz.
 7. **Yeni müşteri.** Bölge ataması gelmeden oluşturulan müşteri oluşturana görünmez (OD-7): oluşturmadan sonra ayrıntıya

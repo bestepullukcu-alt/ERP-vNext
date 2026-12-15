@@ -22,7 +22,7 @@ risk: "HIGH — (1) güvenlik ve kiracı içi satır görünürlüğü: bugün a
 owner: module-pack-author
 branch: feature/crm/mod-0149-fu02-account-contact-row-visibility
 started: 2026-12-12
-target: TBD (OD-1…OD-14 sahip cevabı + CT-APR-02 bağımsız inceleme + CT-APR-01 onay satırı + ready-for-dev sahip kararı sonrası; dağıtım MOD-0168-FU01 seçicilerinden sonra — OD-12)
+target: TBD (OD-1…OD-14 karara bağlandı 2026-12-15; tur 1 bulguları işlendi, §19 · sırada CT-APR-02 bağımsız incelemenin kapanışı + CT-APR-01 onay satırı + ready-for-dev sahip kararı; DL-2 OD-11 Auth iznine bağlı, izin gecikir ya da reddedilirse DL-1, DL-3 ve Web şeridi (DL-4) erken çıkabilir — tur 1 F-4 kararı; dağıtım MOD-0168-FU01 seçicilerinden sonra — OD-12)
 form_field_count: 0
 decision_ids: [K-VIS-1, K-VIS-2, K-VIS-3, K-VIS-4, K-VIS-5, K-VIS-6, K-VIS-7]
 predecessor: MOD-0149 (Account kayıt sistemi, 360, hiyerarşi) · MOD-0150 FU01/FU03/FU04/FU06 (kişi, kurum-kişi bağı, kurum ilişkisi, içe / dışa aktarım) · MOD-0151 (bölge ataması ve kurum kapsaması) · WP-VW-W4 (DoctorInsightsVisibility, TeamScopeResolver)
@@ -41,9 +41,15 @@ dependencies:
 # MOD-0149-FU02 — CRM hesap ve kişi satır görünürlüğü
 
 > **⛔ TASLAK — KOD YETKİSİ YOKTUR (`runtime_code_allowed: false`).**
-> Bu paket bir planlama + hazırlık belgesidir. `ready-for-dev` geçişi ve kod izni AYRI sahip kararıdır; önce açık
-> sorular (OD-1…OD-14) cevaplanır, sonra CT-APR-02 bağımsız inceleme, sonra CT-APR-01 onay satırı (yüksek risk:
-> onaylayan paketi yazmamış ve `high: evet` olan biri). `@orchestrator` bu paketle kod yazamaz.
+> Bu paket bir planlama + hazırlık belgesidir. `ready-for-dev` geçişi ve kod izni AYRI sahip kararıdır. Açık sorular
+> OD-1…OD-14 karara bağlandı (2026-12-15); CT-APR-02 bağımsız incelemenin tur 1 bulguları (KOŞULLU) bu sürümde işlendi
+> (§19 "Tur 1 işlenişi"); sırada incelemenin kapanışı, sonra CT-APR-01 onay satırı (yüksek risk: onaylayan paketi
+> yazmamış ve `high: evet` olan biri). `@orchestrator` bu paketle kod yazamaz.
+>
+> **Dağıtım (tur 1 F-4, sahip kararı 2026-12-15):** varsayılan dört dilimin birlikte çıkışıdır; OD-11 Auth izni
+> gecikir ya da reddedilirse DL-1 (satır süzgeci), DL-3 (yazma 404'ü, dışa aktarım) ve Web şeridi (DL-4) DL-2'siz
+> erken çıkabilir (fail-closed; "Teslim dilimleri"; dilim etiketi notu karar kaydında). read-all (şirket / ülke)
+> görünürlüğü yalnız DL-2 ile açılır.
 >
 > **Ne getirir (dört dilim):** CRM'in Hesaplar ve Kişiler uçlarına sunucu tarafında satır görünürlüğü. Temsilci yalnız
 > güncel bölge atamalarının kapsadığı kurumları ve onlara etkin bağlı kişileri görür (ekip lideri ekibininkileri de);
@@ -54,7 +60,8 @@ dependencies:
 > **Kaynak:** canlı bulgu (2026-12-12): AZ temsilcisi Elmir `/CRM/Accounts`'ta UZ kurumlarını görüyor. Sahip kararları
 > K-VIS-1…K-VIS-7 (Beste, 2026-12-12) ve açık sorular OD-1…OD-14:
 > `docs/records/decisions/2026-12/mod0149-fu02-owner-decisions-01.md`. Tüm kod atıfları `origin/main` 0bbb6eb33'ten
-> ölçüldü (2026-12-12). Mobil atıflar salt okunur mobil kaynak kopyasından (`DitenMultiApp-master`, depoda değil).
+> ölçüldü (2026-12-12); tur 1 işlenişinde eklenen atıflar `origin/main` e6399d765'ten (2026-12-15). Mobil atıflar salt
+> okunur mobil kaynak kopyasından (`DitenMultiApp-master`, depoda değil).
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -180,13 +187,22 @@ Yeni klasör `services/Diten.CrmService/src/Diten.CrmService.Application/Feature
     (`AccountCurrentCoverageResolver.cs:56`). Şirket kısmı: yalnız çağıran bir read-all anahtarı taşıyorsa §3.5 okunur.
     Bir istekte bir kez hesaplanır (istek kapsamlı önbellek; istekler arası önbellek YOK).
   - `Task<bool> CanSeeAccountAsync(Guid tenantId, AccountRowScope scope, Account account, CancellationToken ct)` —
-    bölge kümesinde ya da `CountryCodes.Normalize(account.CountryRef)` ∈ `AccountCountries`.
+    liste sorgusuyla (§4.3) aynı karar (AC-19): `AccountTenantWide` ise kiracının her silinmemiş kurumu (OD-1); değilse
+    bölge kümesinde ise görünür; bölge kümesinde değilse ve çağıran `crm.account.read-all` taşıyıp şirket kapsamı `resolved` ise: `CountryCodes.IsCanonicalStored(account.CountryRef)`
+    doğruysa `CountryCodes.Normalize(account.CountryRef)` ∈ `AccountCountries` olduğunda görünür, yanlışsa (tanınmayan
+    ülke — alan yok, `null`, boş, boşluklu, karışık harf, 2 harf dışı, satır sonlu; §4.2) görünür (OD-2); kurum read-all'u
+    yoksa yalnız bölge kümesi.
   - `Task<IReadOnlySet<Guid>> VisibleAccountIdsAsync(Guid tenantId, AccountRowScope scope, IReadOnlyCollection<Guid>
     candidates, CancellationToken ct)` — projeksiyonlar ve toplu uçlar için.
   - `Task<IReadOnlySet<Guid>> ContactIdsAsync(Guid tenantId, AccountRowScope scope, CancellationToken ct)` — görünür
-    kurumlara **etkin** bağlı kişiler (`RelationshipLifecycle.IsActiveLink`, `RelationshipLifecycle.cs:35`; kişi kuralı
-    kendi ülke kümesini kullanır: bölge kurumları ∪ `ContactCountries`'teki kurumlar).
-  - `Task<bool> CanSeeContactAsync(Guid tenantId, AccountRowScope scope, Guid contactId, CancellationToken ct)`.
+    kurumlara **etkin** bağlı kişiler (`RelationshipLifecycle.IsActiveLink`, `RelationshipLifecycle.cs:35`). Kişi
+    kuralı kendi kurum kümesini kullanır: bölge kurumları ∪ (`crm.contact.read-all` var ve şirket kapsamı `resolved` iken)
+    `CountryRef`'i `ContactCountries`'in iki biçiminden biri olan kurumlar ∪ `CountryRef`'i tanınmayan kurumlar (OD-2 kişi
+    dalı; tek projeksiyon `ListIdsByCountryVariantsAsync(tenantId, variants, includeUnrecognized: true)`, §4.3).
+    `ContactTenantWide` iken çağrılmaz: kişi listesi satır süzgeçsizdir (tur 1 F-2 kararı, §4.3).
+  - `Task<bool> CanSeeContactAsync(Guid tenantId, AccountRowScope scope, Guid contactId, CancellationToken ct)` —
+    `ContactTenantWide` ise kiracının her silinmemiş kişisi, yetim kişi dahil (F-2); değilse kişinin etkin bağlarından en
+    az birinin kurumu kişi kuralının kurum kümesindeyse görünür (yetim kişi görünmez — OD-3).
 - `CountryCodes` (statik) — §4.2 normalleştirmesi; tek kopya.
 - `ICompanyCountryReader` (Application portu) — §3.5.
 - `AccountVisibilityErrors` — `CompanyUnavailable = "crm_visibility_company_unavailable"`.
@@ -214,6 +230,14 @@ Komut kayıtları (`record`) DEĞİŞMEZ; denetim beyanları aynen. Handler'ın 
 sorar: `if (account is null || !await _visibility.CanSeeAccountAsync(...)) return <handler'ın bugünkü 404'ü>`. Böylece
 görünmeyen kayıt, aynı ucun eksik kayıt yanıtını bayt bayt aynı verir (AC-26) ve hiçbir yazım ya da denetim kaydı
 oluşmaz (ortak iletici yalnız başarılı komutu yazar).
+
+**Şirket kapsamı sorulamazsa (tur 1 F-7).** read-all sahibinde kapsam (`ScopeAsync`) kayıt yüklenmeden ÖNCE hesaplanır.
+Platform ya da MDM sorulamazsa (§3.5 `Unavailable`) yazma ucu ve dışa aktarım ucu da liste ve ayrıntı gibi **503**
+`crm_visibility_company_unavailable` döner (`data = null`; §8 hata sırası): kayıt yüklenmez, yazım ve denetim kaydı yok,
+toplu silmede hiçbir kimlik silinmez, dışa aktarımda dosya üretilmez. Kapsam yüklemeden önce hesaplandığı için var olan ve
+olmayan kimlik aynı 503'ü alır (404 / 503 farkı varlık sızdırmaz); yalnız bölge kısmıyla devam edilmez (S-12 ilkesi).
+Ayrıntı okumaları da aynı sırayı izler (AC-22). read-all'u olmayan çağıranın yazma ve dışa aktarım yolu Platform / MDM'ye
+bağımlı değildir (AC-38, S-37).
 
 | Komut (handler) | Yoldaki kayıt |
 |---|---|
@@ -286,10 +310,10 @@ gelir; başka kiracının kaydı bugünkü gibi 404'tür.
 | `crm.account.read-all` | + `Normalize(CountryRef)` ∈ şirket ağacının ülkeleri olan kurum | (değişmez — kişi kuralı kendi anahtarına bakar) |
 | `crm.contact.read-all` | (değişmez) | + `Normalize(CountryRef)` ∈ şirket ağacının ülkeleri olan bir kuruma etkin bağlı kişi |
 | read-all + bölge ataması | birleşim (K-VIS-5) | birleşim |
-| read-all, koltuk / tüzel kişilik / ülke kaydı yok (`NoCompany`) | **bütün kiracı** (OD-1, sahip kararı 2026-12-15); `companyScope = tenant_wide` | aynı (kendi anahtarıyla) |
-| read-all, Platform ya da MDM sorulamadı | **503** `crm_visibility_company_unavailable` — liste ve ayrıntı; kiracı geneline düşülmez | aynı |
-| `CountryRef`'i boş ya da tanınmayan kurum (§4.2) | **her read-all sahibine** (`resolved` ya da `tenant_wide`) görünür (OD-2, sahip kararı 2026-12-15); read-all'u olmayana yalnız bölge kapsamıyla | read-all kişi sahibine: böyle bir kuruma etkin bağlı kişi görünür |
-| hiçbir kuruma etkin bağı olmayan kişi | — | kimseye (OD-3) |
+| read-all, koltuk / tüzel kişilik / ülke kaydı yok (`NoCompany`) | **bütün kiracı** (OD-1, sahip kararı 2026-12-15); `companyScope = tenant_wide` | aynı (kendi anahtarıyla): kiracının bütün kişileri, yetim kişi dahil — kiracı süzgeci dışında satır süzgeci yok (tur 1 F-2 kararı) |
+| read-all, Platform ya da MDM sorulamadı | **503** `crm_visibility_company_unavailable` — liste, ayrıntı, yazma ve dışa aktarım (§3.3); kiracı geneline düşülmez | aynı |
+| `CountryRef`'i boş ya da tanınmayan kurum (§4.2) | **her read-all sahibine** (`resolved` ya da `tenant_wide`) görünür (OD-2, sahip kararı 2026-12-15); read-all'u olmayana yalnız bölge kapsamıyla | kişi read-all sahibine (`resolved` ya da `tenant_wide`): böyle bir kuruma etkin bağlı kişi görünür; read-all'u olmayana yalnız kurum bölge kapsamındaysa |
+| hiçbir kuruma etkin bağı olmayan kişi (yetim) | — | bölge kapsamında ve `resolved` şirket kapsamında **kimseye** (OD-3); yalnız `crm.contact.read-all` şirket kapsamı `tenant_wide` olana görünür (tur 1 F-2 kararı, 2026-12-15) |
 
 **Eksik veri kararı — OD-1 ve OD-2 (sahip kararı, Beste, 2026-12-15).** Sahip iki soruyu da "görsün" diye cevapladı:
 "görev yeri tanımlı olmayan ama tümünü görme izni olan kullanıcı tüm kiracıyı görsün"; "ülkesi boş müşterileri tümünü
@@ -299,7 +323,8 @@ görme yetkisi olanlar görsün". Bu karar K-VIS-5'in "koltuk / tüzel kişilik 
 | Durum | Sonuç |
 |---|---|
 | OD-1: read-all sahibinin birincil koltuğu / koltukta tüzel kişiliği / ağaçta geçerli ülkesi yok | o anahtarın listesi ve ayrıntısı **kiracı geneli** (FU02 öncesi satırlarla aynı); `companyScope = tenant_wide`; Web'de `VisibilityTenantWide` şeridi |
-| OD-2: `CountryRef`'i boş ya da tanınmayan kurum (§4.2) | her read-all sahibine görünür (`resolved` kapsamda ayrı bir dal); read-all'u olmayana yalnız bölge kapsamıyla |
+| OD-2: `CountryRef`'i boş ya da tanınmayan kurum (§4.2) | her read-all sahibine görünür (`resolved` kapsamda ayrı bir dal); read-all'u olmayana yalnız bölge kapsamıyla; kişi read-all sahibine böyle bir kuruma etkin bağlı kişi de görünür (§3.1 kişi dalı, AC-23) |
+| Tur 1 F-2 (sahip kararı 2026-12-15): `crm.contact.read-all` sahibinin şirket kapsamı `tenant_wide` | kişi listesi ve ayrıntısı kiracı süzgeci dışında satır süzgeci taşımaz: yetim kişi dahil bütün kiracı kişileri (`tenant_wide` = o anahtar için satır süzgeci yok). OD-3 ("yetim kişi kimseye görünmez") bölge kapsamı ve `resolved` şirket kapsamı için aynen geçerlidir (AC-21, S-35) |
 
 **Sahibin kabul ettiği risk (2026-12-15).** Eksik veri erişimi genişletir: Platform'da koltuğu silinmiş ya da hiç girilmemiş
 bir read-all sahibi UZ dahil bütün şirketleri görür; ülkesi boş ya da hatalı yazılmış bir kurum (ör. UZ'deki) her şirketin
@@ -323,18 +348,32 @@ iki biçimi de yazar (`ContactLocationPiiHardeningTests.cs:221` `"TR"`, `Contact
 (`LegalEntity.cs:27`, `LegalEntityWriteRequestValidator.cs:25`, `LegalEntityModels.cs:181`); ön siparişin MDM okuyucusu
 onu büyük harfe çevirir (`PreOrderClients.cs:65`).
 
-**Kural (`CountryCodes.Normalize`).** `Trim()` → `ToUpperInvariant()` → yalnız `^[A-Z]{2}$` kabul; değilse `null`
-(eşleşmez). `other`, `AZE`, `Azerbaijan`, boş → `null`. İki taraf da aynı işlevden geçer.
+**Kural (`CountryCodes.Normalize`).** `Trim()` → `ToUpperInvariant()` → yalnız uzunluğu tam 2 olan ve iki karakteri de
+ASCII `'A'..'Z'` olan değer kabul; değilse `null` (eşleşmez). `other`, `AZE`, `Azerbaijan`, boş → `null`. İki taraf da
+aynı işlevden geçer. Düzenli ifadede `$` çapası kullanılmaz (aşağıdaki satır sonu nedeni).
 
 **Mongo'da eşleşme.** Saklanan değer değiştirilmez (göç yok). Saklanan `CountryRef` iki sınıfa ayrılır:
-- **Kanonik:** tam olarak `^[A-Z]{2}$` ya da `^[a-z]{2}$` (boşluksuz). Sorgu her şirket ülkesi için iki biçimi arar:
-  `CountryRef $in ["AZ", "az", "TR", "tr", …]` (yeni indeksle).
+- **Kanonik:** dizenin tamamı tam iki ASCII büyük harf ya da tam iki ASCII küçük harf; başında ya da sonunda hiçbir
+  karakter yok (boşluk, `\n`, `\r` dahil). Sorgu her şirket ülkesi için iki biçimi arar:
+  `CountryRef $in ["AZ", "az", "TR", "tr", …]` (yeni indeksle; `$in` tam eşitliktir, `"TR\n"` tutmaz).
 - **Tanınmayan (OD-2):** kanonik olmayan her değer — alan yok, `null`, boş, boşluklu (`" tr "`), karışık harf (`"Az"`),
-  2 harf dışı (`"AZE"`, `"other"`, `"Azerbaijan"`). Dal: `{ CountryRef: { $not: /^([A-Z]{2}|[a-z]{2})$/ } }` (alanı
-  olmayanı ve `null`'u da yakalar). Bu kurumlar her `resolved` read-all sahibine görünür.
+  2 harf dışı (`"AZE"`, `"other"`, `"Azerbaijan"`), satır sonlu (`"TR\n"`, `"TR\r\n"`, `"\nTR"`). Dal:
+  `{ CountryRef: { $not: /\A(?:[A-Z]{2}|[a-z]{2})\z/ } }` (alanı olmayanı ve `null`'u da yakalar). Bu kurumlar her
+  `resolved` read-all sahibine görünür.
+- **Çapa seçimi (tur 1 F-6).** `\A` ve `\z` dize başı ve dize sonu çapalarıdır; `^` / `$` YASAK: PCRE'de ve .NET'te `$`
+  son satır sonundan önce de eşleşir, `"TR\n"` kanonik sayılır, `$in`'e de tanınmayan dalına da girmez ve hiçbir
+  read-all sahibine görünmezdi (OD-2'ye aykırı; bellek içi karar ise farklı olurdu). MongoDB `$regex` PCRE (6.0 ve öncesi)
+  ya da PCRE2 (6.1 ve sonrası) kullanır; ikisi de `\A` ve `\z`'yi destekler. CI sunucusu MongoDB 7.0.28'dir
+  (`.github/workflows/service-tests.yml:40`), CRM sürücüsü `MongoDB.Driver` 2.27.0 (`Diten.CrmService.Persistence.csproj:10`).
+  Desen `BsonRegularExpression` ile seçeneksiz (`i`, `m`, `x`, `s` yok) yazılır; LINQ `Regex` çevirisi kullanılmaz.
 
 Kanonik ama şirket ağacında olmayan kod (`"UZ"`, var olmayan `"XX"`) read-all'a görünmez. Bellek içi `CanSeeAccountAsync`
-aynı iki sınıfı `CountryCodes.IsCanonicalStored` ile ayırır — liste ve ayrıntı aynı kararı verir (AC-19). E-0 tanınmayan
+aynı iki sınıfı `CountryCodes.IsCanonicalStored` ile ayırır — liste ve ayrıntı aynı kararı verir (AC-19).
+`IsCanonicalStored` düzenli ifade kullanmaz: değer `null` değil, uzunluğu tam 2 ve iki karakter de ASCII `'A'..'Z'` ya da
+ikisi de ASCII `'a'..'z'`. Eşlik ölçülür: tek ortak örnek kümesi (`CountryCodesTests.StoredSamples`: `"AZ"`, `"az"`,
+`"Az"`, `" tr "`, `"TR\n"`, `"TR\r\n"`, `"\nTR"`, `"AZE"`, `"other"`, `""`, `null`, alan yok) gerçek Mongo'ya yazılır ve
+her örnek için "tanınmayan dalı eşleşti" = `!IsCanonicalStored(örnek)` iddia edilir
+(`AccountVisibilityRepositoryTests.Unrecognized_branch_agrees_with_IsCanonicalStored`, S-36). E-0 tanınmayan
 değerleri sayar ve veri sahibine normal düzenleme / içe aktarma ile düzeltilmek üzere listeler (FU02 veri yazmaz).
 
 ### 4.3 Mongo sorgusu ve toplamlar ile indeks
@@ -356,9 +395,15 @@ değerleri sayar ve veri sahibine normal düzenleme / içe aktarma ile düzeltil
   indekslerinin yanına (`services/Diten.CrmService/src/Diten.CrmService.Persistence/DependencyInjection.cs:1604-1622`).
 - **Kişiler.** `IContactRepository`'e ek parametreli `ListAsync` (`IContactRepository.cs:18-20` + `IReadOnlyCollection<Guid>
   contactIdScope`): `_id $in` kiracı süzgecine AND; boş küme → sorgu yok. Aynı `UnfilteredTotal` kuralı.
-- **read-all kişi kümesi** için yeni projeksiyon `IAccountRepository.ListIdsByCountryVariantsAsync(tenantId, variants)`
-  (yalnız `_id`, yeni indeksten), ardından bağlar `IAccountContactLinkRepository.ListByAccountIdsAsync` ile
-  (`ix_account_contact_links_tenant_account`).
+  **`ContactTenantWide` (tur 1 F-2 kararı):** kişi listesi, araması ve dışa aktarımı satır süzgeci yazmaz
+  (`contactIdScope = null`, yalnız kiracı süzgeci — FU02 öncesi sorgu); yetim kişi dahil kiracının bütün kişileri döner,
+  `UnfilteredTotal` kiracının kişi sayısıdır. Etkin bağlı kişi kimlikleri `$in` ile GÖNDERİLMEZ (≈ 129 K kimlik, OD-9
+  riski; yetim kişiyi de düşürürdü — S-35).
+- **read-all kişi kümesi** (`resolved`) için yeni projeksiyon `IAccountRepository.ListIdsByCountryVariantsAsync(tenantId,
+  variants, includeUnrecognized)` (yalnız `_id`, yeni indeksten): `{ TenantId, $or: [ { CountryRef: { $in: variants } },
+  <tanınmayan dalı §4.2> ] }` — kişi kuralı `includeUnrecognized: true` ile çağırır (OD-2 kişi dalı, tur 1 F-1). Ardından
+  bağlar `IAccountContactLinkRepository.ListByAccountIdsAsync` ile (`ix_account_contact_links_tenant_account`). Gerçek
+  Mongo testi: `AccountVisibilityRepositoryTests.Contact_read_all_projection_includes_unrecognized_accounts` (AC-23, S-34).
 - **Sonradan süzme YASAK:** sayfa Mongo'dan döndükten sonra satır atmak toplamı ve sayfalamayı bozar (S-5).
 - **Başarım (OD-9, CT varsayılanı).** Kanıt: yerel 97c5 verisinde temsilci, ekip lideri (ülke alt ağacı) ve read-all
   sahibi için ilk sayfa p95 ≤ 1,5 sn (20 ardışık çağrı), `explain("executionStats")` her dalda `IXSCAN`, `COLLSCAN` yok.
@@ -372,7 +417,7 @@ değerleri sayar ve veri sahibine normal düzenleme / içe aktarma ile düzeltil
 | Alan | Tür | Anlam |
 |---|---|---|
 | `territoryStatus` | `assigned` \| `unassigned` | çağıranın güncel bölge ataması var mı (my-accounts `territoryStatus` ile aynı değerler — `GetMyAccountsQuery.cs:44-48`) |
-| `companyScope` | `none` \| `resolved` \| `tenant_wide` | `none` = o listenin read-all anahtarı yok; `resolved` = şirket ülkeleri (+ tanınmayan ülkeli kurumlar, OD-2) uygulandı; `tenant_wide` = anahtar var ama koltuk / tüzel kişilik / ülke kaydı yok, bütün kiracı (OD-1) |
+| `companyScope` | `none` \| `resolved` \| `tenant_wide` | `none` = o listenin read-all anahtarı yok (DL-2 canlıya çıkmadan önce hep `none` — F-4); `resolved` = şirket ülkeleri (+ tanınmayan ülkeli kurumlar, OD-2) uygulandı; `tenant_wide` = anahtar var ama koltuk / tüzel kişilik / ülke kaydı yok, bütün kiracı (OD-1; kişi listesinde yetim kişiler dahil — F-2) |
 | `countries` | dizi (büyük harf ISO-2) | yalnız `resolved` iken; uygulanan ülkeler |
 
 503 yanıtında `visibility` yoktur (`data: null`).
@@ -429,8 +474,13 @@ değerleri sayar ve veri sahibine normal düzenleme / içe aktarma ile düzeltil
 - `GetMyAccountsQuery.cs`, `GetAccountFilterOptionsQuery.cs`, `RepTerritoryCoverage.cs`, `AccountCurrentCoverageResolver.cs`,
   `DoctorInsightsVisibility.cs` — değişmez (çağrılır, kopyalanmaz).
 - Komut kayıtları (`Features/*/Commands/*.cs`) ve denetim beyanları — değişmez (§21).
-- `IAccountRepository.ListAsync`'in MEVCUT iki imzası ve davranışı (servisler ve öteki özellikler kullanıyor:
-  `ListByIdsAsync` `:17-27`, MOD-0168 seçicileri, segment / kampanya) — yalnız yeni aşırı yükleme eklenir.
+- `IAccountRepository.ListAsync`'in MEVCUT iki imzası ve davranışı (öteki özellikler kullanıyor, e6399d765'te ölçüldü:
+  my-accounts K-5 ve bölge yolu `GetMyAccountsQuery.cs:133`, `:148`; `ListByIdsAsync` varsayılanı `IAccountRepository.cs:17-27`
+  üzerinden ziyaret hedef adları `VisitTargetNameReader.cs:31` ve kanıt işaretleri `VisitEvidenceFlagsHandlers.cs:193`;
+  dağıtımdan sonra MOD-0168-FU01 seçicileri — bugün main'de seçici kodu yok, §7) — yalnız yeni aşırı yükleme eklenir.
+  Servisler arası uçlar `ListAsync`'i çağırmaz (`GetAccountLookupValidationHandler.cs:39` ve `GetAccountShipToHandler.cs:38`
+  `GetByIdAsync`, `SearchAccountLookupHandler.cs:61` `SearchLookupAsync`); mevcut imzanın korunması bu yüzden ayrı bir
+  gerçek Mongo testiyle ölçülür (S-16).
 - MDM (`services/Diten.MdmService/**`), Platform koltuk kodu (`OrganizationSeatsController.cs` ve okuyucusu) — değişmez.
 - AuthService'te §5 DL-2'deki iki dosyanın DIŞI; OD-11 izni gelene kadar o ikisi de.
 - `frontend/Diten.Web/Views/CRM/Accounts/_Form.cshtml`, `Details.cshtml`, `Contacts/_Form.cshtml`, `Details.cshtml` — değişmez.
@@ -490,13 +540,18 @@ okuyucusu `Infrastructure/Account/`'ta, port Application'da. `Response<T>` zarf�
   (`Accounts/index.js:631`, `Contacts/index.js:709`); FU02 sonrası kapsamlı sayıdır (AC-32).
 - **Bilgi şeridi** (tablonun üstünde, mevcut uyarı bileşeniyle; birincil renk düzenden — sabit renk yok):
   `visibility.territoryStatus = unassigned` ve `companyScope = none` → `VisibilityNoTerritory`;
-  `companyScope = tenant_wide` → `VisibilityTenantWide`. 503 → mevcut genel hata yolu.
+  `companyScope = tenant_wide` → `VisibilityTenantWide`; `territoryStatus = unassigned` ve `companyScope = resolved` →
+  şerit yok (liste boş olsa da: kullanıcı şirket ülkeleriyle görüyor). 503 → mevcut genel hata yolu. Mobil not 5. madde
+  aynı koşulu yazar (tur 1 F-10).
 - Yeni resx anahtarları (7 dil, iki ekranın kendi dosyasında; tr ve en metni):
 
   | Anahtar | en | tr |
   |---|---|---|
   | `VisibilityNoTerritory` | You have no current territory assignment, so no records are shown. Ask your manager to assign you a territory. | Güncel bölge atamanız olmadığı için kayıt gösterilmiyor. Yöneticinizden size bölge atamasını isteyin. |
-  | `VisibilityTenantWide` | Your user is not linked to a company (primary seat), so all records of the tenant are shown. Ask your administrator to define your position. | Kullanıcınız bir şirkete (birincil koltuk) bağlı olmadığı için kiracının tüm kayıtları gösteriliyor. Yöneticinizden görev yerinizi tanımlamasını isteyin. |
+  | `VisibilityTenantWide` | Your company scope could not be determined (you have no primary position, your position has no company, your company is not in master data, or your company group has no valid country), so all records of the tenant are shown. Ask your administrator to complete your position and company data. | Şirket kapsamınız belirlenemedi (birincil görev yeriniz yok, görev yerinizde şirket yok, şirketiniz ana veride yok ya da şirket grubunuzda geçerli ülke yok); bu yüzden kiracının tüm kayıtları gösteriliyor. Yöneticinizden görev yeri ve şirket bilgilerinizi tamamlamasını isteyin. |
+
+  `VisibilityTenantWide` metni AC-21'in dört durumunu (a: birincil koltuk yok, b: koltukta tüzel kişilik yok, c: tüzel
+  kişilik MDM'de yok, d: ağaçta geçerli ülke yok) tek metinde kapsar (tur 1 F-10).
 
   fr, es, zh, ar, ru çevirileri DL-4'te yazılır; eksik dil = iş bitmemiş (AC-31).
 - Ayrıntı ekranı: görünmeyen kurum için Web bugün silinmiş kurumdaki gibi listeye döner ve genel hata iletisini gösterir
@@ -535,7 +590,7 @@ Yeni kullanıcı girdisi yok. Mevcut doğrulamalar aynen (`hasActiveContacts`, `
 | `GET api/crm/accounts/related?accountIds=<görünmeyen>` | görünmeyen kimlik eksik gibi | 200, o kimlik için satır yok |
 | `DELETE api/crm/accounts/bulk` gövdesinde görünmeyen kimlik | eksik gibi atlanır | 200, `data` = silinen görünür sayısı |
 | Görünmeyen kayda yazma | — | o ucun bugünkü eksik kayıt yanıtı (404) |
-| read-all sahibi, Platform / MDM sorulamadı | — | 503 `crm_visibility_company_unavailable` |
+| read-all sahibi, Platform / MDM sorulamadı (liste, ayrıntı, yazma, dışa aktarım) | — | 503 `crm_visibility_company_unavailable` (yazmada kayıt yüklenmeden; §3.3) |
 
 ## 13. Failure Path to Verify
 
@@ -548,6 +603,8 @@ Yeni kullanıcı girdisi yok. Mevcut doğrulamalar aynen (`hasActiveContacts`, `
 | Başka kiracının kurumu | 404 (bugünkü gibi) |
 | read-all sahibi, MDM 503 / zaman aşımı / 403 | 503 `crm_visibility_company_unavailable`; kiracı geneli liste YOK |
 | read-all sahibi, Platform koltuk okuması sorulamadı | 503 aynı kod |
+| read-all sahibi, MDM sorulamadı, var olan ya da olmayan kimlikle `PUT api/crm/accounts/{id}`, toplu silme ya da `contacts/export` | ikisinde de 503 aynı kod; kayıt / sürüm değişmez, hiçbir kimlik silinmez, dosya yok, denetim kaydı yok (tur 1 F-7, AC-38) |
+| `crm.contact.read-all` sahibi, birincil koltuğu yok; kiracıda yetim kişi var | kişi listesi 200, yetim kişi dahil kiracının bütün kişileri, `companyScope = tenant_wide` (tur 1 F-2, AC-21) |
 | read-all sahibi, birincil koltuğu yok (Platform cevap verdi) | 200, kiracı geneli, `companyScope = tenant_wide` (OD-1) |
 | read-all sahibi, koltuk tüzel kişiliği MDM listesinde yok (MDM 200) | 200, kiracı geneli, `companyScope = tenant_wide` (OD-1) |
 | Tüzel kişilik ağacında döngü (A→B→A) | sonlanır; her kayıt bir kez |
@@ -567,8 +624,11 @@ Yeni kullanıcı girdisi yok. Mevcut doğrulamalar aynen (`hasActiveContacts`, `
 - **RBAC notu (canlı uygulama, kod değil):** FU02 canlıya çıkmadan ÖNCE read-all, bölgesi olmayan ve kurum / kişi
   listesine ihtiyacı olan rollere verilir: kiracı yönetici rolü, bölüm yöneticisi, pazarlama, tedarik zinciri sevkiyat /
   iade kullanıcıları, Web ön sipariş operasyonu. Aynı rollerde `mdm.legal-entities.read` **zorunludur**: CRM, MDM'yi çağıranın token'ıyla okur; anahtar yoksa read-all sahibi 503 alır (§3.4, OD-13). Temsilci rolüne
-  (`CrmUser`) read-all VERİLMEZ (`ROL-VE-TEST-KULLANICISI.md:50`'deki öteki read-all anahtarlarının gerekçesiyle aynı);
-  rol belgesine satır eklenir (DL-4 belge adımı).
+  (`CrmUser`) read-all VERİLMEZ (`execution/domains/commercial-suite/work-packs/mobile/2026-12-07-mobile-backend-answers/ROL-VE-TEST-KULLANICISI.md:52`'deki
+  öteki read-all anahtarlarının gerekçesiyle aynı; e6399d765); rol belgesine satır eklenir (DL-4 belge adımı).
+  **Erken çıkışta (tur 1 F-4):** DL-2 canlıda değilken read-all anahtarı Auth kataloğunda yoktur ve hibe edilemez; bu
+  roller DL-2'ye kadar yalnız kendi bölge kapsamlarıyla görür (bölgesi olmayan kullanıcıda boş liste ve boş seçici, §11.2) —
+  sahibin kabul ettiği fail-closed sonuç (§18, "Teslim dilimleri").
 
 ## 15. Gateway / API Routing Decision
 
@@ -593,7 +653,7 @@ değişmez; gerekirse yalnız integration-agent dokunur.
 - [ ] AC-10 (zorunlu) — sunucu tarafı sayfalama: gerçek Mongo depo testi, kapsam süzgecinin `Find` / `CountDocuments` sorgusunda olduğunu (sayfa 2'de doğru satırlar, `total` = kapsam içi sayı, `pageSize = 25`'te 60 kapsam içi satırda 3 sayfa) ve `explain` çıktısında `COLLSCAN` olmadığını ölçer; yerel 97c5 ölçümü (OD-9) kanıt dosyasına yazılır (S-5).
 - [ ] AC-11 (zorunlu) — `territoryNodeId`, `countryScope`, `hasActiveContacts` ve `search` kapsamın İÇİNDE AND olur: kapsam dışı bir düğüm çipi 0 satır verir, kapsam içi çip yalnız kesişimi verir (S-2).
 - [ ] AC-12 (zorunlu) — iki liste yanıtı `data.visibility` taşır (§4.4 alanları, camelCase); öteki alanlar ve sıraları bugünkü gibidir (mevcut liste testleri değişmeden yeşil) (S-15).
-- [ ] AC-13 (zorunlu) — K-VIS-6: bölge ataması olmayan ve read-all'u olmayan, `crm.account.lookup-validation` / `crm.account-ship-to.read` taşıyan çağıran `lookup`, `{id}/lookup-validation`, `{id}/ship-to` uçlarından bugünkü yanıtı alır; `AccountLookupApiTests`, `AccountShipToApiTests`, `AccountLookupRepositoryTests`, `AccountShipToRepositoryTests` değişmeden yeşil (S-16).
+- [ ] AC-13 (zorunlu) — K-VIS-6: bölge ataması olmayan ve read-all'u olmayan, `crm.account.lookup-validation` / `crm.account-ship-to.read` taşıyan çağıran `lookup`, `{id}/lookup-validation`, `{id}/ship-to` uçlarından bugünkü yanıtı alır; `AccountLookupApiTests`, `AccountShipToApiTests`, `AccountLookupRepositoryTests`, `AccountShipToRepositoryTests` değişmeden yeşil; `IAccountRepository.ListAsync`'in mevcut iki imzası ve `ListByIdsAsync` gerçek Mongo `AccountRepository`'de satır süzgeçsiz kalır: ataması olmayan, kimliksiz çağıran bağlamında kiracının bütün kurumlarını ve kiracı geneli `UnfilteredTotal`'ı döndürür, my-accounts K-5 yolu (`GetMyAccountsQuery.cs:133`) gerçek depoyla kiracı genelidir (S-16).
 - [ ] AC-14 (zorunlu) — K-VIS-2 notu: ataması olmayan temsilciye `GET api/crm/visit-plan/my-accounts` bugünkü gibi bütün kiracı + `territoryStatus = unassigned` döner; `filter-options` yanıtı değişmez (mevcut testler yeşil) (S-17).
 
 **DL-2 — read-all ve şirket ağacı**
@@ -601,11 +661,11 @@ değişmez; gerekirse yalnız integration-agent dokunur.
 - [ ] AC-16 (zorunlu) — K-VIS-4: hibe betiği `--tenant` ve `--role` olmadan çalışmaz, `--apply` olmadan yazmaz, rol / izin oluşturmaz, tekrar çalıştırmada ikinci satır yazmaz, rolde `mdm.legal-entities.read` yoksa uyarı basar; betik ve testi depoda hiçbir kiracı kimliği (GUID biçimli kiracı sabiti) taşımaz (S-19).
 - [ ] AC-17 (zorunlu) — K-VIS-5: `crm.account.read-all` sahibinin birincil koltuğu TR tüzel kişiliğinde; TR'nin çocuğu AZ, AZ'nin çocuğu GE (torun); kiracıda TR, AZ, GE, UZ kurumları. Liste TR, AZ, GE kurumlarını verir, UZ'yi vermez; `visibility.companyScope = resolved`, `countries = ["AZ","GE","TR"]` (sıralı) (S-20, S-21).
 - [ ] AC-18 (zorunlu) — K-VIS-5: yalnız çocuk şirketin ülkesinde olan kurum (AZ) görünür; çocuk listeden çıkarılırsa (MDM sahtesi) aynı kurum görünmez (S-21).
-- [ ] AC-19 (zorunlu) — §4.2 / OD-2: ağacı yalnız AZ olan read-all sahibine `CountryRef` = `"AZ"` ve `"az"` görünür, `"UZ"` ve `"uz"` görünmez; tanınmayan `" tr "`, `"Az"`, `"AZE"`, `"other"`, `""`, `null` ve alanı olmayan kurum görünür (ağacı yalnız UZ olan read-all sahibine de); read-all'u olmayan, bölgesi bu kurumları kapsamayan temsilciye hiçbiri görünmez; liste ve ayrıntı aynı kararı verir; tüzel kişilik `countryCode = "az"` olsa da aynı sonuç (S-22).
+- [ ] AC-19 (zorunlu) — §4.2 / OD-2: ağacı yalnız AZ olan read-all sahibine `CountryRef` = `"AZ"` ve `"az"` görünür, `"UZ"` ve `"uz"` görünmez; tanınmayan `" tr "`, `"Az"`, `"AZE"`, `"other"`, `""`, `null`, satır sonlu `"TR\n"` / `"TR\r\n"` / `"\nTR"` ve alanı olmayan kurum görünür (ağacı yalnız UZ olan read-all sahibine de); read-all'u olmayan, bölgesi bu kurumları kapsamayan temsilciye hiçbiri görünmez; liste ve ayrıntı aynı kararı verir (§4.2 ortak örnek kümesinde Mongo tanınmayan dalı = `!IsCanonicalStored`); tüzel kişilik `countryCode = "az"` olsa da aynı sonuç (S-22, S-36).
 - [ ] AC-20 (zorunlu) — K-VIS-5 birleşim: read-all (yalnız AZ) + UZ-TASHKENT ataması olan kullanıcı AZ ∪ TASHKENT kurumlarını görür; iki kümede de olan kurum bir kez sayılır (`total` tekrarsız) (S-23).
-- [ ] AC-21 (zorunlu) — OD-1 (sahip kararı 2026-12-15): `crm.account.read-all` sahibinin (a) birincil koltuğu yok, (b) koltukta tüzel kişilik yok, (c) koltuk tüzel kişiliği MDM listesinde yok, (d) ağaçta geçerli ülke yok → dört durumun her birinde kurum listesi 200, kiracının bütün kurumları (FU02 öncesi `total` ile aynı), `companyScope = tenant_wide`, ayrıntı her kiracı kurumunda 200; başka kiracının kurumu yine 404. Aynı durumda yalnız `crm.contact.read-all` taşıyanın kurum listesi kiracı geneli DEĞİLDİR (anahtar başına) ve read-all'u olmayan temsilcinin yanıtı değişmez (S-24).
+- [ ] AC-21 (zorunlu) — OD-1 (sahip kararı 2026-12-15): `crm.account.read-all` sahibinin (a) birincil koltuğu yok, (b) koltukta tüzel kişilik yok, (c) koltuk tüzel kişiliği MDM listesinde yok, (d) ağaçta geçerli ülke yok → dört durumun her birinde kurum listesi 200, kiracının bütün kurumları (FU02 öncesi `total` ile aynı), `companyScope = tenant_wide`, ayrıntı her kiracı kurumunda 200; başka kiracının kurumu yine 404. Aynı durumda yalnız `crm.contact.read-all` taşıyanın kurum listesi kiracı geneli DEĞİLDİR (anahtar başına) ve read-all'u olmayan temsilcinin yanıtı değişmez. Kişi listesi eşi (tur 1 F-2 kararı): `crm.contact.read-all` sahibi aynı dört durumun her birinde kişi listesinde kiracının bütün kişilerini **yetim kişiler dahil** (hiçbir kuruma etkin bağı olmayan) alır — `total` FU02 öncesi kişi `total`'ına eşit, `companyScope = tenant_wide`, gerçek Mongo sorgusu kiracı süzgeci dışında satır süzgeci (kişi kimliği `$in`) taşımaz, yetim kişinin ayrıntısı 200; aynı yetim kişi `resolved` kişi read-all sahibine ve bölge kapsamlı temsilciye görünmez, ayrıntısı 404'tür (OD-3) (S-24, S-35).
 - [ ] AC-22 (zorunlu) — K-VIS-5 fail-closed: read-all sahibi için Platform koltuk okuması `Available = false`, MDM 5xx, MDM 403, zaman aşımı ya da ayrıştırılamayan gövde → liste ve ayrıntı 503, `errors = [mesaj, "crm_visibility_company_unavailable"]`, `data = null`; hiçbir durumda kiracı geneli satır dönmez; read-all'u olmayan temsilcinin yanıtı aynı arızada değişmez (S-12, S-14).
-- [ ] AC-23 (zorunlu) — K-VIS-4: yalnız `crm.account.read-all` taşıyan kullanıcı kişi listesinde şirket ülkesi genişlemesi almaz; yalnız `crm.contact.read-all` taşıyan kurum listesinde almaz; kişi listesinde şirket ülkelerindeki kurumlara etkin bağlı kişiler görünür (S-25).
+- [ ] AC-23 (zorunlu) — K-VIS-4: yalnız `crm.account.read-all` taşıyan kullanıcı kişi listesinde şirket ülkesi genişlemesi almaz; yalnız `crm.contact.read-all` taşıyan kurum listesinde almaz; kişi listesinde şirket ülkelerindeki kurumlara etkin bağlı kişiler görünür. OD-2 kişi dalı (tur 1 F-1): ağacı yalnız AZ olan (`resolved`) `crm.contact.read-all` sahibine `CountryRef` = `" tr "` ve `null` olan kuruma etkin bağlı kişi listede, aramada ve ayrıntıda görünür; aynı kişi yalnız `crm.account.read-all` taşıyana ve kurumu bölgesinde olmayan temsilciye görünmez; gerçek Mongo depo testi `AccountVisibilityRepositoryTests.Contact_read_all_projection_includes_unrecognized_accounts` projeksiyonun (`ListIdsByCountryVariantsAsync`, `includeUnrecognized: true`) tanınmayan dalını sorguda taşıdığını ve bu kurumların kimliklerini döndürdüğünü ölçer (S-25, S-34).
 - [ ] AC-24 (zorunlu) — K-VIS-5 read-all kiracı geneli değildir: ağacı yalnız AZ olan (koltuğu ve ülkesi tanımlı) read-all sahibi `CountryRef = "UZ"` kurumunu listede görmez ve ayrıntısı 404'tür (canlı hatanın sınama karşılığı); kiracı geneli yalnız AC-21'in dört "kayıt yok" durumunda açılır (S-20, S-26).
 - [ ] AC-25 (zorunlu) — tüzel kişilik ağacında döngü (A.parent = B, B.parent = A) ya da kendine ebeveyn sonsuz döngüye girmez; her ülke bir kez (S-27).
 
@@ -615,9 +675,10 @@ değişmez; gerekirse yalnız integration-agent dokunur.
 - [ ] AC-28 (zorunlu) — OD-5 / OD-7 CT varsayılanı: `POST api/crm/accounts` ve `POST api/crm/contacts` bugünkü gibi çalışır; görünür kuruma, görünmeyen bir kişiyi bağlama 200'dür ve kişi bundan sonra görünür olur (S-30).
 - [ ] AC-29 (zorunlu) — K-VIS-6 / OD-10: `contacts/export` (CSV; xlsx `includeLinks` + `includeAccounts`), `contacts/import-template?format=xlsx&includeAccounts=true`, `accounts/contact-links/export`, `accounts/relationships/export` yalnız çağıranın görünür satırlarını taşır; ataması olmayan temsilcide yalnız başlık satırı; read-all sahibinde şirket ülkeleri (S-31).
 - [ ] AC-30 (zorunlu) — read-all sahibi şirket ülkesindeki (bölgesi dışındaki) kurumu düzenleyebilir (200, sürüm ilerler) (S-28).
+- [ ] AC-38 (zorunlu) — tur 1 F-7 / K-VIS-5 fail-closed: read-all sahibi için Platform koltuk okuması `Available = false`, MDM 5xx, 403, zaman aşımı ya da ayrıştırılamayan gövde iken §3.3 tablosundaki her yazma ucu ve AC-29'daki her dışa aktarım ucu 503, `errors = [mesaj, "crm_visibility_company_unavailable"]`, `data = null` döner; var olan ve olmayan kimlik aynı 503'ü alır (kapsam kayıt yüklenmeden hesaplanır); kayıt, sürüm ve bağlar değişmez, toplu silmede hiçbir kimlik silinmez, dışa aktarımda dosya gövdesi yok, merkezi denetimde kayıt yok; read-all'u olmayan temsilcinin yazma ve dışa aktarım yanıtı aynı arızada değişmez (S-37).
 
 **DL-4 — Web, yerelleştirme ve mobil not**
-- [ ] AC-31 (zorunlu) — `VisibilityNoTerritory` ve `VisibilityTenantWide` anahtarları `AccountIndex.*.resx` ve `ContactIndex.*.resx`'in 7 dilinde dolu; Web testi şeridin `visibility` değerine göre görünüp gizlendiğini ölçer; görünümde ve JS'de sabit metin yok; resx eşlik testi yeşil (S-32).
+- [ ] AC-31 (zorunlu) — `VisibilityNoTerritory` ve `VisibilityTenantWide` anahtarları `AccountIndex.*.resx` ve `ContactIndex.*.resx`'in 7 dilinde dolu; Web testi şeridin `visibility` değerine göre görünüp gizlendiğini ölçer (`unassigned` + `none` → `VisibilityNoTerritory`; `unassigned` + `resolved` → şerit yok; `tenant_wide` → `VisibilityTenantWide`, en ve tr metni AC-21'in dört durumunu anar); görünümde ve JS'de sabit metin yok; resx eşlik testi yeşil (S-32, S-38).
 - [ ] AC-32 (zorunlu) — Web listesinin "toplam" sayısı kapsamlı `unfilteredTotal`'dır (Web testi: sahte yanıtta `unfilteredTotal = 12` → `recordsTotal = 12`) (S-5).
 - [ ] AC-33 (zorunlu) — `Views/CRM/Accounts/Index.cshtml` ve `Views/CRM/Contacts/Index.cshtml` `Layout = "_LayoutTenantShell"` satırını AÇIKÇA taşımaya devam eder.
 - [ ] AC-34 (zorunlu) — `verify_datatable_page.py` iki ekranda koşturuldu; sapma listesi sahibe soruldu; cevap ve sonuç uygulama raporunda (BL-440).
@@ -657,13 +718,13 @@ MDM okuyucusu her çağrıyı sayar (S-14).
 | S-13 | Depo sorgusundan `TenantId`'yi kaldırmak ya da ülke dalını kiracısız yazmak | `AccountVisibilityRepositoryTests.Other_tenant_rows_never_match` (AC-9) |
 | S-14 | read-all'u olmayan çağıran için de Platform / MDM'yi çağırmak | `AccountListVisibilityTests.Rep_path_never_calls_platform_or_mdm` (çağrı sayacı 0) (AC-5, AC-22) |
 | S-15 | `visibility` alanını kaldırmak ya da öteki alan adlarını değiştirmek | `AccountVisibilityApiTests.List_body_carries_visibility_additively` (AC-12) |
-| S-16 | Satır süzgecini depo katmanında `ListAsync`'in mevcut imzasına ya da lookup / ship-to handler'larına koymak | `AccountLookupApiTests`, `AccountShipToApiTests` + `AccountVisibilityApiTests.Service_routes_ignore_row_visibility` (AC-13) |
+| S-16 | Satır süzgecini depo katmanında `ListAsync`'in mevcut imzasına ya da lookup / ship-to handler'larına koymak | mevcut imza yarısı: `AccountVisibilityRepositoryTests.Existing_ListAsync_signatures_stay_tenant_wide` (gerçek Mongo `AccountRepository` — `AccountLookupMongoFixture`; ataması olmayan, kimliksiz çağıran bağlamında mevcut iki `ListAsync` imzası, `ListByIdsAsync` ve gerçek depoyla my-accounts K-5 yolu kiracının bütün kurumlarını ve kiracı geneli `UnfilteredTotal`'ı döndürür). Handler yarısı: `AccountLookupApiTests`, `AccountShipToApiTests` + `AccountVisibilityApiTests.Service_routes_ignore_row_visibility`. Not: servisler arası uçlar `ListAsync`'i çağırmaz (`GetAccountLookupValidationHandler.cs:39`, `GetAccountShipToHandler.cs:38` `GetByIdAsync`; `SearchAccountLookupHandler.cs:61` `SearchLookupAsync`) ve API testi sahte depo kullanır (`AccountLookupApiTests.cs:43`, `:353`) — bu yüzden mevcut imza yarısını yalnız ilk test yakalar (AC-13) |
 | S-17 | my-accounts ya da filter-options'ı da daraltmak | mevcut `VisitPlanning` my-accounts testleri + `AccountListVisibilityTests.My_accounts_K5_unchanged` (AC-14) |
 | S-18 | read-all anahtarını açık-hibe listesine eklememek ya da varsayılan role vermek | `AccountContactReadAllPermissionSeedTests` + `DefaultRolePermissionTemplateTests` (AC-15) |
 | S-19 | Betikte kiracıyı sabitlemek ya da kuru çalıştırmayı varsayılan yapmamak | `scripts/tests/test_grant_crm_account_contact_read_all.py` (AC-16) |
 | S-20 | read-all'u kiracı geneli saymak | `CompanyCountryScopeTests.Read_all_is_company_countries_not_tenant` (AC-17, AC-24) |
 | S-21 | Alt şirketleri (ya da torunları) yok saymak | `CompanyCountryScopeTests.Descendant_companies_add_their_countries` (AC-17, AC-18) |
-| S-22 | Normalleştirmeyi bir tarafta atlamak, büyük / küçük biçimin birini aramamak, tanınmayan dalını atlamak ya da kanonik başka ülke kodunu (`"UZ"`) tanınmayan saymak | `CountryCodesTests` + `AccountVisibilityRepositoryTests.Both_stored_cases_match` + `AccountVisibilityRepositoryTests.Unrecognized_country_visible_to_every_read_all` (AC-19) |
+| S-22 | Normalleştirmeyi bir tarafta atlamak, büyük / küçük biçimin birini aramamak, tanınmayan dalını atlamak ya da kanonik başka ülke kodunu (`"UZ"`) tanınmayan saymak | `CountryCodesTests` + `AccountVisibilityRepositoryTests.Both_stored_cases_match` + `AccountVisibilityRepositoryTests.Unrecognized_country_visible_to_every_read_all` + `AccountVisibilityRepositoryTests.Unrecognized_branch_agrees_with_IsCanonicalStored` (AC-19) |
 | S-23 | Birleşim yerine kesişim ya da read-all varken bölgeyi atlamak | `CompanyCountryScopeTests.Read_all_and_territory_union` (AC-20) |
 | S-24 | Koltuksuz read-all sahibine boş / yalnız bölge listesi ya da 422 / 503 vermek; kiracı genelini öteki anahtarın listesine ya da read-all'u olmayana açmak | `CompanyCountryScopeTests.No_company_is_tenant_wide_per_key` (dört "kayıt yok" satırı) (AC-21) |
 | S-25 | Kişi kuralında hesap anahtarına bakmak (ya da tersi) | `ContactVisibilityTests.Each_read_all_key_widens_its_own_list` (AC-23) |
@@ -675,6 +736,11 @@ MDM okuyucusu her çağrıyı sayar (S-14).
 | S-31 | Dışa aktarımda `ListAllAsync`'i süzmeden bırakmak | `AccountVisibilityExportTests` — beş çıktı ayrı satır (AC-29) |
 | S-32 | Şerit metnini sabit yazmak ya da bir dili eksik bırakmak | Web `AccountsVisibilityBannerTests` + resx eşlik testi (AC-31) |
 | S-33 | Bir komutun denetim beyanını değiştirmek / defteri büyütmek | `AuditTrailStandardTests`, `CrmCentralAuditF8bTests` (AC-36) |
+| S-34 | Kişi read-all projeksiyonunda tanınmayan ülkeli kurum dalını atlamak (`includeUnrecognized` yok sayılır ya da `$or`'dan düşer) | `AccountVisibilityRepositoryTests.Contact_read_all_projection_includes_unrecognized_accounts` (gerçek Mongo) + `ContactVisibilityTests.Contact_of_unrecognized_country_account_is_visible_to_contact_read_all` (AC-23) |
+| S-35 | Kişi listesinde `tenant_wide` iken satır süzgeci yazmak (yetim kişiyi düşürmek ya da etkin bağlı kişi kimliklerini `$in` ile göndermek) ya da yetim kişiyi `resolved` / bölge kapsamında göstermek | `ContactVisibilityTests.Tenant_wide_contact_list_includes_orphans` + `ContactVisibilityTests.Orphan_contact_hidden_outside_tenant_wide` + `AccountVisibilityRepositoryTests.Tenant_wide_contact_query_has_no_row_filter` (AC-21) |
+| S-36 | Mongo tanınmayan dal desenini `^` / `$` çapasıyla ya da `m` seçeneğiyle yazmak, ya da `IsCanonicalStored`'ı Mongo dalından farklı tanımlamak (`"TR\n"` iki tarafta ayrışır) | `AccountVisibilityRepositoryTests.Unrecognized_branch_agrees_with_IsCanonicalStored` (§4.2 ortak örnek kümesi, gerçek Mongo) (AC-19) |
+| S-37 | read-all sahibinin yazma ya da dışa aktarma çağrısında Platform / MDM sorulamadığında 404, boş dosya ya da yalnız bölge kapsamıyla devam etmek; kapsamı kayıt yüklendikten sonra hesaplamak (var olan / olmayan kimlik ayrışır) | `AccountVisibilityWriteTests.Company_unavailable_write_is_503` (her yazma ucu ve toplu silme ayrı satır) + `AccountVisibilityExportTests.Company_unavailable_export_is_503` (beş çıktı) + `AccountVisibilityApiTests.Company_unavailable_write_503_equal_for_existing_and_missing` (AC-38) |
+| S-38 | `VisibilityNoTerritory` şeridini `companyScope`'a bakmadan (`resolved` iken de) göstermek | Web `AccountsVisibilityBannerTests.No_territory_banner_only_when_company_scope_none` (Hesaplar ve Kişiler ayrı satır) (AC-31) |
 
 ### 17.2 Değişen mevcut testler ve diğer testler
 
@@ -703,7 +769,8 @@ MDM okuyucusu her çağrıyı sayar (S-14).
 olmayan kişi sayısı, (c) read-all verilecek rollerin `mdm.legal-entities.read` durumu, (d) tüzel kişilik ağacı (kodlar,
 ülke, ebeveyn), (e) read-all verilecek kullanıcılardan birincil koltuğu olmayanların sayısı (OD-1 gereği kiracı geneli
 görecekler). Tanınmayan ülkeli kurum sayısı (OD-2 gereği her read-all sahibine açılır) ve (e) sahibe raporlanır; (b) ve (c)
-OD-3 ve OD-13'e eklenir. Kişisel veri yazılmaz; yalnız sayılar.
+OD-3 ve OD-13'e eklenir; (b) yetim kişiler `tenant_wide` kişi read-all sahibine görünür (tur 1 F-2). (a)'da satır sonlu
+değerler (`"TR\n"` gibi) ayrı sayılır (§4.2, F-6). Kişisel veri yazılmaz; yalnız sayılar.
 
 **E4 (dağıtımdan sonra, sahip ya da CT; ayrı tarayıcı sekmesi):**
 1. Elmir (AZ temsilcisi) Web `/CRM/Accounts`: listede UZ kurumu yok; toplam AZ kapsam sayısı; UZ çipi seçilirse boş.
@@ -718,6 +785,10 @@ OD-3 ve OD-13'e eklenir. Kişisel veri yazılmaz; yalnız sayılar.
    (RBAC notunun doğrulaması).
 8. Web ön sipariş eczane seçicisi temsilcide bölgesiyle sınırlı.
 
+Erken çıkışta (tur 1 F-4; DL-2 canlıda değil) 6. ve 7. adımlar ile AC-37'nin read-all cümlesi DL-2 dağıtımına kalır;
+1–5 ve 8 erken sürümde koşulur; ek olarak bölgesi olmayan bir yönetici hesabında iki listenin boş, `companyScope = none`
+olduğu ve `VisibilityNoTerritory` şeridinin göründüğü doğrulanır (fail-closed kanıtı).
+
 ## 18. Ready-for-dev Checklist
 
 - [x] Golden Reference: mevcut Compact ekranlar; form değişmez; dokunulan dosyalar §11.1 (BL-440 protokolü yazılı).
@@ -731,7 +802,8 @@ OD-3 ve OD-13'e eklenir. Kişisel veri yazılmaz; yalnız sayılar.
 - [x] Sayfa yardım metni (UXH-001): yeni sayfa yok (Page Help bölümü).
 - [x] Tur: gerekmez (beş akıştan biri değil).
 - [x] Açık sorular OD-1…OD-14 sahip cevabı (bu dalın karar kaydı, "Açık kararlar (OD)" bölümündeki yol: OD-1/OD-2 B; OD-3…OD-14 CT önerisi aynen, 2026-12-15).
-- [ ] OD-11: Auth sahibinin XMC-001 izni (DL-2 için).
+- [x] Tur 1 (CT-APR-02, 3967ccd4, KOŞULLU) bulguları F-1…F-10 işlendi; F-2 ve F-4 sahip kararı (2026-12-15) — §19 "Tur 1 işlenişi".
+- [ ] OD-11: Auth sahibinin XMC-001 izni (DL-2 için). Gecikir ya da reddedilirse DL-2 beklenmez: DL-1, DL-3 ve Web şeridi (DL-4) erken çıkabilir (tur 1 F-4 sahip kararı; "Teslim dilimleri"); bu madde DL-2'nin başlamasını engeller, öteki dilimlerin çıkışını engellemez.
 - [ ] CT-APR-02 bağımsız inceleme (yazandan ayrı oturum).
 - [ ] CT-APR-01 onay satırı (yüksek risk).
 - [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
@@ -740,16 +812,18 @@ OD-3 ve OD-13'e eklenir. Kişisel veri yazılmaz; yalnız sayılar.
 
 | Bağımlılık | Sahip | Ne zaman |
 |---|---|---|
-| read-all ve `mdm.legal-entities.read` hibeleri (yönetici, pazarlama, tedarik zinciri, ön sipariş operasyonu) | kiracı yöneticisi (canlı) | FU02 dağıtımından ÖNCE; yoksa bu kullanıcılar boş liste görür |
+| read-all ve `mdm.legal-entities.read` hibeleri (yönetici, pazarlama, tedarik zinciri, ön sipariş operasyonu) | kiracı yöneticisi (canlı) | DL-2 dağıtımından ÖNCE; yoksa bu kullanıcılar boş liste görür. Erken çıkışta (F-4) DL-2'ye kadar hibe edilemez; bölgesiz kullanıcıların boş listesi sahibin kabulüdür |
 | MOD-0168-FU01 seçicilerinin canlıda olması | Beste | FU02 dağıtımından önce ya da aynı sürümde (OD-12) |
 | Mobil notun iletilmesi | Beste | FU02 dağıtımından önce |
 | iOS kaynağı (bu kopyada yok) | mobil ekip | etki analizi mobil ekibindir |
 
 ## 19. Implementation Notes / Decisions
 
-- **Neden handler'da, depo katmanında değil.** `IAccountRepository.ListAsync` servisler arası uçlar, MOD-0168 seçicileri,
-  segment ve kampanya okumaları tarafından da kullanılır; görünürlük depoya gömülürse K-VIS-6'nın "değişmez" uçları da
-  daralır (S-16). Kural yalnız kapsam içi handler'larda çağrılır; depo yalnız verilen süzgeci uygular.
+- **Neden handler'da, depo katmanında değil.** `IAccountRepository.ListAsync` kapsam dışı özellikler tarafından da
+  kullanılır (my-accounts K-5, ziyaret hedef adları, kanıt işaretleri; dağıtımdan sonra MOD-0168-FU01 seçicileri — §6
+  atıfları); görünürlük depoya gömülürse bu bilinçli bırakılan yollar da daralır (S-16). Servisler arası uçlar `ListAsync`'i
+  değil `GetByIdAsync` / `SearchLookupAsync`'i çağırır; onları handler testleri korur. Kural yalnız kapsam içi handler'larda
+  çağrılır; depo yalnız verilen süzgeci uygular.
 - **Neden 404, 403 değil.** K-VIS-1: kapsam dışı = yok. 403 varlığı açığa çıkarır ve MOD-0149-FU01'in G8 zarfıyla
   (`permission_denied`) karışır.
 - **Neden yazma da 404.** K-VIS-6 CT varsayılanı: okuyamadığın kaydı kimliğiyle düzenleyebilmek, kimliği tahmin eden için
@@ -771,6 +845,21 @@ OD-3 ve OD-13'e eklenir. Kişisel veri yazılmaz; yalnız sayılar.
 - **Mobil oluşturma.** OD-7: oluşturulan kurum bölge ataması gelene kadar oluşturana görünmez.
 - **Plan hizalaması.** Plan satırı bu oturumda verilmedi (plan dosyası depoda değil): teslim dilimlerinde
   `plan kimliği yok` / `plan satırı yok` yazıldı; değer uydurulmadı.
+- **Tur 1 işlenişi (2026-12-15).** CT-APR-02 tur 1 (`docs/records/reviews/MOD-0149-FU02/2026-12-15-3967ccd4.md`, hedef
+  3967ccd4, KOŞULLU) bulgularının kapandığı yerler; kod atıfları `origin/main` e6399d765'ten:
+
+  | Bulgu | Kapanış yeri |
+  |---|---|
+  | F-1 (orta) — kişi tarafında OD-2 dalı | §3.1 `ContactIdsAsync` / `CanSeeContactAsync`; §4.1 OD-2 satırları; §4.3 projeksiyon `ListIdsByCountryVariantsAsync(…, includeUnrecognized)`; AC-23 tanınmayan ülkeli kuruma bağlı kişi + gerçek Mongo testi; S-34 |
+  | F-2 (orta) — kişi listesinde `tenant_wide` ve OD-3 | sahip kararı (karar kaydı); §3.1; §4.1 karar tablosu ve OD satırları; §4.3 kişi `tenant_wide` süzgeçsiz; §4.4; §13; AC-21 kişi satırı; S-35; OD tablosu OD-3; Mobil notu 5 |
+  | F-3 (orta) — S-16'nın mevcut imza yarısı | §6 doğrulanmış tüketiciler; AC-13; S-16'ya `Existing_ListAsync_signatures_stay_tenant_wide` (gerçek Mongo); bu bölümün "Neden handler'da" maddesi |
+  | F-4 (orta) — OD-11 gecikir / reddedilirse | sahip kararı (karar kaydı); başlık bandı; frontmatter `target`; §4.4; §14 RBAC notu; §17.3 E4 notu; §18 madde ve dış bağımlılık satırı; "Teslim dilimleri" dağıtım kuralı; Handoff; OD tablosu OD-11 |
+  | F-5 (düşük) — `CanSeeAccountAsync` tanımı | §3.1 (`tenant_wide`, `IsCanonicalStored`, OD-2 dalı) |
+  | F-6 (düşük) — satır sonu çapası | §4.2 `\A…\z` deseni, çapa seçimi, regex'siz `IsCanonicalStored`, ortak örnek kümesi; AC-19; S-22; S-36; §17.3 E-0 (a) |
+  | F-7 (düşük) — yazma / dışa aktarmada sorulamadı | §3.3 "Şirket kapsamı sorulamazsa"; §4.1; §12; §13; AC-38; S-37 |
+  | F-8 (düşük) — bayat metin | frontmatter `target`; başlık bandı; mobil not `updated` |
+  | F-9 (düşük) — atıf kaymaları | §14 `ROL-VE-TEST-KULLANICISI.md:52`; §6 ve bu bölümde MOD-0168-FU01 "dağıtım sonrası tüketici" |
+  | F-10 (düşük) — şerit koşulu ve metni | §11.1 şerit koşulu ve `VisibilityTenantWide` en / tr metni (dört durum; 7 dil kuralı aynen); AC-31; S-38; Mobil notu 5 ve mobil not özet tablosu |
 
 ## 20. Follow-up Items
 
@@ -830,13 +919,13 @@ değiştirmez. Görünürlük kuralı kullanıcıya bilgi şeridiyle anlatılır
 ## Açık kararlar (OD)
 
 Ayrıntı, gerekçe ve CT önerisi bu dalda yeni yazılan karar kaydındadır (`docs/records/decisions/2026-12/mod0149-fu02-owner-decisions-01.md`).
-OD-1 ve OD-2 sahip kararıyla B seçeneğindedir; OD-3…OD-14 sahip kararıyla CT önerisi aynen (2026-12-15). OD-11'in yürütmesi (Auth sahibinin XMC-001 izni) açıktır.
+OD-1 ve OD-2 sahip kararıyla B seçeneğindedir; OD-3…OD-14 sahip kararıyla CT önerisi aynen (2026-12-15). Tur 1 F-2 (OD-3'ü `tenant_wide` için daraltır) ve F-4 (OD-11 gecikirse erken çıkış) sahip kararıdır (2026-12-15, karar kaydı "Karar — tur 1 bulguları F-2 ve F-4"). OD-11'in yürütmesi (Auth sahibinin XMC-001 izni) açıktır.
 
 | Kimlik | Konu | CT varsayılanı | Pakette |
 |---|---|---|---|
 | OD-1 | Koltuksuz / tüzel kişiliksiz read-all sahibi — **KARAR (sahip, 2026-12-15)** | bütün kiracı, `companyScope = tenant_wide`; sorulamazsa yine 503 | §3.5, §4.1, AC-21 |
 | OD-2 | Ülkesiz / tanınmayan ülkeli kurum — **KARAR (sahip, 2026-12-15)** | her read-all sahibine görünür | §4.1, §4.2, AC-19 |
-| OD-3 | Yetim kişi | kimseye görünmez | §4.1 |
+| OD-3 | Yetim kişi | bölge ve `resolved` kapsamda kimseye görünmez; `tenant_wide` kişi read-all sahibine görünür (tur 1 F-2 sahip kararı, 2026-12-15) | §3.1, §4.1, §4.3, AC-21 |
 | OD-4 | Öteki tarafı görünmeyen projeksiyon satırı | gösterilmez; hiyerarşi budanır | §2, AC-4 |
 | OD-5 | Yazmada gövdedeki kayıt | denetlenmez (yalnız yol kaydı) | §3.3, AC-28 |
 | OD-6 | my-accounts / filter-options K-5 hizalaması | bu FU'da yok | §2, AC-14 |
@@ -844,7 +933,7 @@ OD-1 ve OD-2 sahip kararıyla B seçeneğindedir; OD-3…OD-14 sahip kararıyla 
 | OD-8 | Ağaca giren tüzel kişilikler | silinmemiş hepsi, durumdan bağımsız | §3.5 |
 | OD-9 | Başarım eşiği | p95 ≤ 1,5 sn, `COLLSCAN` yok | §4.3, AC-10 |
 | OD-10 | Şablon / dışa aktarım kurum sayfası | kapsama girer | §2, AC-29 |
-| OD-11 | Auth XMC-001 izni | DL-2 izin gelmeden başlamaz | §3.4, §5 |
+| OD-11 | Auth XMC-001 izni | DL-2 izin gelmeden başlamaz; izin gecikir ya da reddedilirse DL-1, DL-3 ve Web şeridi (DL-4) erken çıkabilir (tur 1 F-4 sahip kararı, 2026-12-15) | §3.4, §5, §18, Teslim dilimleri |
 | OD-12 | Dağıtım sırası (MOD-0168-FU01 seçicileri) | FU02 sonra ya da aynı sürüm | §7, Mobil notu |
 | OD-13 | read-all sahibinde MDM okuma izni yok | 503; betik uyarır | §3.5, AC-22 |
 | OD-14 | Ayrı yazma görünürlüğü | yok; yazma okumayı izler | §3.3 |
@@ -876,11 +965,15 @@ OD-1 ve OD-2 sahip kararıyla B seçeneğindedir; OD-3…OD-14 sahip kararıyla 
    gelir; FU02 sonrası bu liste temsilcinin bölgesiyle daralır ve bölgesi olmayan depolar listeden düşer. CRM, FU02'yi
    MOD-0168-FU01 seçicileri canlıdayken dağıtır (OD-12); uygulamanın `pickers/*` yolunu kullanması yeterlidir.
 5. **Boş liste ve neden.** Liste yanıtı eklemeli `data.visibility` taşır: `territoryStatus` (`assigned` | `unassigned` —
-   `my-accounts`'taki değerlerle aynı), `companyScope` (`none` | `resolved` | `tenant_wide`), `countries`. Boş listede
-   `territoryStatus = unassigned` ise "bölge atamanız yok" metninizi gösterin. `companyScope = tenant_wide`: read-all
-   sahibinin Platform'da görev yeri (birincil koltuk / şirket) tanımlı değil, sunucu bütün kiracıyı döndürdü (OD-1);
-   isterseniz "görev yeriniz tanımlı değil" bilgisini gösterin. Ülkesi boş ya da tanınmayan müşteri her read-all sahibine
-   görünür (OD-2). Alan yoksa (eski sunucu) bugünkü gibi davranın.
+   `my-accounts`'taki değerlerle aynı), `companyScope` (`none` | `resolved` | `tenant_wide`), `countries`. "Bölge atamanız
+   yok" metninizi yalnız `territoryStatus = unassigned` **ve** `companyScope = none` iken gösterin (Web şeridiyle aynı
+   koşul); `companyScope = resolved` iken liste boş olsa da bu metni göstermeyin (kullanıcı şirket ülkeleriyle görüyor).
+   `companyScope = tenant_wide`: read-all sahibinin şirket kapsamı belirlenemedi (birincil görev yeri yok, görev yerinde
+   şirket yok, şirket ana veride yok ya da şirket grubunda geçerli ülke yok), sunucu bütün kiracıyı döndürdü (OD-1); kişi
+   listesinde bu durumda hiçbir müşteriye bağlı olmayan kişiler de gelir (tur 1 F-2); isterseniz "görev yeri / şirket
+   bilginiz eksik" bilgisini gösterin. Ülkesi boş ya da tanınmayan müşteri her read-all sahibine görünür (OD-2). read-all
+   (DL-2) canlıya çıkmadan önceki sürümde `companyScope` hep `none`'dır (tur 1 F-4). Alan yoksa (eski sunucu) bugünkü gibi
+   davranın.
 6. **503 `crm_visibility_company_unavailable`.** Yalnız read-all sahiplerinde, Platform / MDM sorulamadığında; "tekrar
    deneyin" gösterin. Temsilci bu kodu almaz.
 7. **Yeni müşteri.** Bölge ataması gelmeden oluşturulan müşteri oluşturana görünmez (OD-7): oluşturmadan sonra ayrıntıya
@@ -892,19 +985,33 @@ OD-1 ve OD-2 sahip kararıyla B seçeneğindedir; OD-3…OD-14 sahip kararıyla 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
 | DL-1 | Bölge görünürlüğü ve okuma uçları — çekirdek (K-VIS-1/2/3; AC-1…AC-14; S-1…S-17) | Görünürlük çözücüsü, Hesap ve kişi okuma uçlarında kapsam, Liste yanıtına görünürlük bloğu, Görünürlük kuralı (karar tablosu), Mongo sorgusu ve toplamlar ile indeks, Liste yanıtının visibility alanı, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-2 | read-all ve şirket ağacı (K-VIS-4/5; AC-15…AC-25; S-18…S-27) — DL-1'e dayanır; OD-11 izni gelmeden başlamaz | Tümünü okuma izinleri (K-VIS-4), Şirket ağacı ve ülke kümesi (K-VIS-5), Ülke kodu normalleştirmesi, Authorization Convention, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-3 | Yazma 404'ü ve dışa aktarım (K-VIS-6; AC-26…AC-30; S-28…S-31) — DL-1'e dayanır | Yazma uçlarında 404 kapısı (K-VIS-6 CT varsayılanı), Hesap ve kişi okuma uçlarında kapsam, Audited Events (Denetlenen Olaylar), Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-4 | Web şeridi, yerelleştirme ve mobil not (K-VIS-7; AC-31…AC-35; S-32) — DL-1'e dayanır | Web Hesaplar ve Kişiler ekranları, CRM dışındaki ve öteki CRM ekranlarındaki seçiciler (etki), Layout & Shell Contract, Mobil notu (mobil ekip — Cihan), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-2 | read-all ve şirket ağacı (K-VIS-4/5; AC-15…AC-25; S-18…S-27, S-34…S-36) — DL-1'e dayanır; OD-11 izni gelmeden başlamaz (gecikirse öteki dilimler erken çıkabilir — F-4) | Tümünü okuma izinleri (K-VIS-4), Şirket ağacı ve ülke kümesi (K-VIS-5), Ülke kodu normalleştirmesi, Authorization Convention, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-3 | Yazma 404'ü ve dışa aktarım (K-VIS-6; AC-26…AC-30, AC-38; S-28…S-31, S-37) — DL-1'e dayanır | Yazma uçlarında 404 kapısı (K-VIS-6 CT varsayılanı), Hesap ve kişi okuma uçlarında kapsam, Audited Events (Denetlenen Olaylar), Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-4 | Web şeridi, yerelleştirme ve mobil not (K-VIS-7; AC-31…AC-35; S-32, S-38) — DL-1'e dayanır | Web Hesaplar ve Kişiler ekranları, CRM dışındaki ve öteki CRM ekranlarındaki seçiciler (etki), Layout & Shell Contract, Mobil notu (mobil ekip — Cihan), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
 
-Dağıtım kuralı: dört dilim ayrı iş paketleri olabilir ama **canlıya birlikte** çıkar (DL-1 tek başına çıkarsa bölgesi
-olmayan yöneticiler boş liste görür). AC-36 ve AC-37 dört dilimin ortak kapanışıdır.
+Dağıtım kuralı: dört dilim ayrı iş paketleri olabilir; varsayılan olarak **canlıya birlikte** çıkar. **Koşullu erken çıkış
+(tur 1 F-4, sahip kararı 2026-12-15):** OD-11 Auth izni gecikir ya da reddedilirse DL-1, DL-3 ve Web şeridi (DL-4) DL-2'siz
+canlıya çıkabilir. Gerekçe: fail-closed — Auth kataloğunda read-all anahtarı olmadığı için hiçbir çağıran read-all taşımaz,
+`companyScope` her listede `none`'dır ve kimse fazladan erişim almaz; canlı sızıntı (AZ temsilcisinin UZ müşterilerini
+görmesi) hemen kapanır; AZ yöneticilerine 2026-12-15'te temsilci görev yeri ve bölge verildi, kendi bölgelerini görmeye
+devam ederler (sahibin bildirimi; CRM ölçmedi). Bedeli: bölgesi olmayan öteki yönetici, pazarlama ve tedarik zinciri
+kullanıcıları DL-2'ye kadar boş liste ve boş seçici görür (§11.2, §14). read-all (şirket / ülke) görünürlüğü yalnız DL-2
+ile açılır. DL-3 erken kümede kalır: `accounts/contact-links/export` temsilcinin taşıdığı `crm.account-contact.read` ile
+açıktır (§2), DL-3 olmadan bu dışa aktarım kiracı geneli kalırdı. OD-12 sırası (MOD-0168-FU01 seçicileri) erken çıkışta
+da geçerlidir. AC-36 dört dilimin ortak kapanışıdır; erken çıkışta AC-36 DL-1/DL-3/DL-4 sürümünde ve DL-2 sürümünde ayrı
+ayrı yeşil olur, AC-37 iki adımda kapanır (§17.3).
 
 ## Handoff
 
-- **Sıradaki adım:** OD-1…OD-14 karara bağlandı (2026-12-15) → OD-11 için Auth sahibinden XMC-001 izni (DL-2'den önce) →
-  CT-APR-02 bağımsız inceleme (yazandan ayrı oturum) → CT-APR-01 onay satırı (yüksek risk) → `ready-for-dev` sahip kararı.
+- **Sıradaki adım:** OD-1…OD-14 karara bağlandı (2026-12-15); CT-APR-02 tur 1 (KOŞULLU) bulguları F-1…F-10 işlendi, F-2
+  ve F-4 sahip kararıyla (2026-12-15; §19) → CT-APR-02 incelemesinin kapanışı (yazandan ayrı oturum) → CT-APR-01 onay
+  satırı (yüksek risk) → `ready-for-dev` sahip kararı. OD-11 için Auth sahibinden XMC-001 izni DL-2'den önce istenir;
+  gecikir ya da reddedilirse DL-1, DL-3 ve Web şeridi (DL-4) erken çıkabilir (F-4, "Teslim dilimleri").
+- **Dilim etiketi teyidi (F-4):** sahibe sorulan metinde Web şeridi "DL-3" diye anıldı; pakette Web şeridi DL-4, DL-3
+  yazma 404'ü ve dışa aktarımdır. Erken küme iki okumayı da kapsayacak biçimde DL-1 + DL-3 + DL-4 yazıldı; CT sahipten
+  teyit alır (karar kaydı, "Karar — tur 1 bulguları F-2 ve F-4").
 - **E-0 ön ölçümü** (salt okuma, §17.3) OD-3 ve OD-13 cevabından önce yapılırsa sahip sayıları görerek karar verir;
   OD-1 / OD-2 sayıları (koltuksuz read-all sahibi, tanınmayan ülkeli kurum) dağıtımdan önce sahibe raporlanır.
 - **Mobil ekibe:** "Mobil notu" bölümü / ayrı not dosyası (iletim sahibin kararı; FU02 dağıtımından önce).
-- **Dağıtım:** MOD-0168-FU01 seçicilerinden sonra (OD-12); read-all hibeleri dağıtımdan önce (§18).
+- **Dağıtım:** MOD-0168-FU01 seçicilerinden sonra (OD-12); read-all hibeleri DL-2 dağıtımından önce (§18).
 - Bu paket kod, commit, push ya da dağıtım izni değildir.

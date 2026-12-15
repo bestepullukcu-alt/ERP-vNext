@@ -1,9 +1,9 @@
 ---
-status: kayıt — K-VIS-1…K-VIS-7 karara bağlandı (2026-12-12); OD-1 ve OD-2 karara bağlandı (2026-12-15); OD-3…OD-14 CT önerileriyle karara bağlandı (2026-12-15); OD-11 için Auth sahibinin XMC-001 izni bekleniyor
+status: kayıt — K-VIS-1…K-VIS-7 karara bağlandı (2026-12-12); OD-1 ve OD-2 karara bağlandı (2026-12-15); OD-3…OD-14 CT önerileriyle karara bağlandı (2026-12-15); tur 1 bulguları F-2 ve F-4 karara bağlandı (2026-12-15, CT önerisi aynen); OD-11 için Auth sahibinin XMC-001 izni bekleniyor
 opened: 2026-12-12
 module: MOD-0149
 work_package: MOD-0149-FU02 (CRM Account and Contact Row Visibility) — taslak paket `execution/domains/commercial-suite/module-packs/MOD-0149-FU02-crm-account-contact-row-visibility.md`
-decision_ids: K-VIS-1…K-VIS-7 (KARAR 2026-12-12); OD-1, OD-2 (KARAR 2026-12-15); OD-3…OD-14 (KARAR 2026-12-15, CT önerisi aynen)
+decision_ids: K-VIS-1…K-VIS-7 (KARAR 2026-12-12); OD-1, OD-2 (KARAR 2026-12-15); OD-3…OD-14 (KARAR 2026-12-15, CT önerisi aynen); tur 1 F-2, F-4 (KARAR 2026-12-15, CT önerisi aynen)
 parent_record: yok (canlı bulgudan doğan yeni iş; Faz C kararlarına bağlı değil)
 ---
 
@@ -48,7 +48,7 @@ CT varsayılanı olarak pakete yazılan ve sahip cevabı bekleyen kurallar aşa�
 |---|---|---|---|
 | OD-1 | read-all sahibinin birincil koltuğu yok, tüzel kişiliği yok ya da tüzel kişilik ağacında hiç ülke yok: ne görür? **KARAR 2026-12-15: B — bütün kiracı (aşağıdaki "Karar — OD-1 / OD-2").** İlk kayıt (2026-12-12): TBD — sahip teyidi bekleniyor. Aynı gün çalışan ikinci bir ajan sahibin "Hepsi görür" dediğini bildirdi; bu yazılı kayıtta yok ve fail-closed ilkesiyle çelişiyor, CT yeniden teyit ediyor | **A (CT önerisi, pakette yazılı):** 422 değil; liste 200, yalnız bölge kısmı, `visibility.companyScope = no_company`; ayrıntı kapsam dışıysa 404. **B (bildirilen, teyitsiz):** read-all sahibi bütün kiracıyı görür | A: koltuk verisi eksik yönetici dar liste görür (canlıya çıkıştan önce koltuklar tamamlanmalı). B: eksik koltuk kaydı erişimi genişletir ve K-VIS-5'i (read-all kiracı geneli değil) deler; canlı hata koltuksuz yöneticilerde sürer. Her iki seçenekte: Platform / MDM sorulamazsa 503 `crm_visibility_company_unavailable`, asla kiracı geneli |
 | OD-2 | `CountryRef`'i boş ya da tanınmayan (2 harfli ISO kodu olmayan) kurum read-all sahibine görünsün mü? **KARAR 2026-12-15: B — her read-all sahibine görünür (aşağıdaki "Karar — OD-1 / OD-2").** İlk kayıt: TBD (bildirilen "Hepsi görür" teyitsiz) | **A (CT önerisi, pakette yazılı):** hayır — yalnız bölge kapsamıyla görünür; E-0 bu kurumları sayar. **B (bildirilen, teyitsiz):** her read-all sahibine görünür | A: ülkesiz kurumlar yönetici seçicilerinde görünmez, veri düzeltmesi gerekir. B: ülkesi bilinmeyen (ör. UZ'deki) kurum her şirketin read-all sahibine açılır; boş alan erişimi genişletir |
-| OD-3 | Hiçbir kuruma etkin bağı olmayan kişi (yetim kişi) kime görünür? | **Kimseye** (K-VIS-1 ve K-VIS-5'in harfiyen okunuşu). E-0 yetim kişi sayısını ölçer; sayı büyükse sahip, read-all sahibine "kişinin kendi `CountryRef`'i şirket ülkelerindeyse görünür" ek kuralını seçebilir | Kişi görünürlüğü kurum üzerinden tanımlandı; yeni bir kural sahip kararıdır |
+| OD-3 | Hiçbir kuruma etkin bağı olmayan kişi (yetim kişi) kime görünür? | **Kimseye** (K-VIS-1 ve K-VIS-5'in harfiyen okunuşu). E-0 yetim kişi sayısını ölçer; sayı büyükse sahip, read-all sahibine "kişinin kendi `CountryRef`'i şirket ülkelerindeyse görünür" ek kuralını seçebilir | Kişi görünürlüğü kurum üzerinden tanımlandı; yeni bir kural sahip kararıdır. **Daraltıldı 2026-12-15:** `tenant_wide` kişi read-all sahibine yetim kişi görünür (aşağıdaki "Karar — tur 1 bulguları F-2 ve F-4") |
 | OD-4 | Görünür bir kaydın projeksiyonunda (kurumun kişileri, kişinin kurumları, kurum ilişkileri, hiyerarşi, 360 alt listeleri, kişi listesinin bölge sütunu) öteki tarafı görünmeyen satırlar? | **Gösterilmez** (satır ve adı yanıtta yok); hiyerarşide görünmeyen çocuğun dalı budanır | "Yalnız kapsadığı kurumları görür" (K-VIS-1). Yan etki: bölge ataması olmayan distribütör / depo, eczanenin "hizmet alır" ilişkisinde temsilciye görünmez (OD-12 ile bağlantılı) |
 | OD-5 | Yazma uçlarında yalnız yoldaki kayıt mı (`{id}`, `{accountId}`, `{contactId}`) denetlenir, gövdede adı geçen kayıt da mı (bağlanan kişi, ilişki hedefi, üst kurum)? | **Yalnız yoldaki kayıt.** Gövdedeki kayıt bugünkü gibi var olma ve kiracı denetiminden geçer | Kişi bir kuruma bağlanınca görünür olur; bağlanacak kişiyi de görünürlüğe bağlamak yeni kişinin hiç bağlanamaması demektir |
 | OD-6 | "Benim kurumlarım" (`my-accounts`) ve `filter-options` uçlarının atamasız ⇒ bütün kiracı kuralı (K-5) K-VIS-2 ile hizalansın mı? | **Bu FU'da hayır** (K-VIS-2 notu). Ayrı karar; hizalanırsa ziyaret planlama ve mobil "bölge dışı ekle" akışı da değişir | Kapsam K-VIS-6 ile Hesaplar ve Kişiler'e sınırlı |
@@ -56,7 +56,7 @@ CT varsayılanı olarak pakete yazılan ve sahip cevabı bekleyen kurallar aşa�
 | OD-8 | Şirket ağacına hangi tüzel kişilikler girer? | **Silinmemiş bütün alt şirketler**, işletim durumundan (aktif / askıda / arşiv) bağımsız | Askıya alınmış bir iştirakin eski müşterileri yönetimce okunabilmeli; durum süzgeci ayrı karar |
 | OD-9 | Başarım eşiği | Yerel 97c5 verisinde (≈ 43 K kurum, ≈ 129 K kişi) ilk sayfa, temsilci / ekip lideri / read-all sahibi için ardışık 20 çağrıda p95 ≤ 1,5 sn; `explain` hiçbir dalda `COLLSCAN` göstermez | Eşik CT önerisidir; ölçüm DL-1 / DL-2 kanıtına girer |
 | OD-10 | Kişi içe aktarım şablonunun ve kişi dışa aktarımının "Kurumlar" sayfası (`includeAccounts`) kapsama girsin mi? (sahip listesinde yoktu) | **Evet**, aynı görünürlükle süzülür | Aynı kurum listesini ikinci bir yoldan bütün kiracı olarak verir (paket §2) |
-| OD-11 | Auth hizmetindeki değişiklik (iki izin satırı + `ExplicitGrantOnlyPermissions`) için Auth sahibinin izni (XMC-001) | İzin istenir; FU02'nin DL-2'si onay gelmeden başlamaz | Auth başka ekibin servisidir; önceki `read-all` anahtarları da aynı dosyaya CRM işleriyle eklendi (`ExplicitGrantOnlyPermissions.cs:73`, `:79`, `:87`) |
+| OD-11 | Auth hizmetindeki değişiklik (iki izin satırı + `ExplicitGrantOnlyPermissions`) için Auth sahibinin izni (XMC-001) | İzin istenir; FU02'nin DL-2'si onay gelmeden başlamaz | Auth başka ekibin servisidir; önceki `read-all` anahtarları da aynı dosyaya CRM işleriyle eklendi (`ExplicitGrantOnlyPermissions.cs:73`, `:79`, `:87`). **Tamamlandı 2026-12-15:** izin gecikir ya da reddedilirse erken çıkış (aşağıdaki "Karar — tur 1 bulguları F-2 ve F-4") |
 | OD-12 | Dağıtım sırası: mobil ön sipariş akışı, `pickers/*` ucu yokken eczane ve depo listesini `api/crm/accounts`'tan alıyor. FU02 canlıya çıkınca bölgesi olmayan depolar temsilcinin depo listesinden düşer | **FU02, MOD-0168-FU01 seçici uçları canlıda olduktan sonra** dağıtılır (ya da aynı sürümde) | Aksi halde temsilci ön siparişte depo seçemez (paket §7, Mobil notu madde 4) |
 | OD-13 | read-all sahibinin MDM tüzel kişilik okuma izni (`mdm.legal-entities.read`) yoksa? | **503** (`crm_visibility_company_unavailable`) — MDM'nin 403'ü "sorulamadı" sayılır; hibe betiği rolde bu anahtar yoksa uyarı basar, kendisi vermez | Emsal F-MDM-PERM (MOD-0165-FU07). MDM anahtarını CRM betiği vermez (MDM'nin anahtarı) |
 | OD-14 | Temsilcinin yazma yetkisi (`crm.account.update`) görünürlük dışındaki kurumda 404 olur; mobil "müşteri düzenle" görünmeyen kurumda zaten açılamaz. Ek bir "yazma görünürlüğü" kuralı gerekli mi? | **Hayır** — yazma, okuma görünürlüğünü izler (K-VIS-6 CT varsayılanı) | Tek kural; ayrı yazma kapsamı yeni anahtar ister |
@@ -95,3 +95,34 @@ sahibinden XMC-001 izni istenir; DL-2 izin gelmeden başlamaz" şeklindedir; izi
 
 Bağımsız inceleme (CT-APR-02) bu kayıttaki kararları da okur. Paket `ready-for-dev`'e açık soru
 kalmadan geçmez.
+
+## Karar — tur 1 bulguları F-2 ve F-4 (2026-12-15)
+
+**Kaynak.** CT-APR-02 bağımsız inceleme tur 1 (`docs/records/reviews/MOD-0149-FU02/2026-12-15-3967ccd4.md`, hedef
+3967ccd4, KOŞULLU). F-2 ve F-4 sahip kararı istedi. CT iki soruyu önerisiyle birlikte CT oturumunda sohbetle sordu; sahip
+(Beste, 2026-12-15) **CT önerilerini aynen kabul etti**. Öteki bulgular (F-1, F-3, F-5…F-10) paket yazarının düzeltmesidir;
+nerede kapandıkları paketin §19 "Tur 1 işlenişi" tablosundadır.
+
+| Kimlik | Soru | Cevap (CT önerisi, sahip aynen kabul) | Pakette |
+|---|---|---|---|
+| F-2 | Kişi listesinde `crm.contact.read-all` sahibinin şirket kapsamı `tenant_wide` ise (OD-1: görev yeri / şirket kaydı yok → bütün kiracı) hiçbir kuruma etkin bağı olmayan (yetim) kişiler görünsün mü? Paket bir yerde "`tenant_wide`'da satır süzgeci yok" (yetim görünür), OD-3 ise "yetim kişi kimseye görünmez" diyordu. | **Görür.** `tenant_wide` = o anahtar için `TenantId` dışında hiçbir satır süzgeci yok; kişi listesi, araması, ayrıntısı ve dışa aktarımı yetim kişiler dahil kiracının bütün kişilerini verir (etkin bağlı kişi kimlikleri `$in` ile gönderilmez). OD-3 kuralı ("yetim kişi kimseye görünmez") bölge (temsilci) kapsamı ve `resolved` şirket kapsamı için aynen kalır. | §3.1, §4.1, §4.3, §4.4, §13, AC-21, S-35, OD tablosu, Mobil notu 5 |
+| F-4 | OD-11 (Auth sahibinin XMC-001 izni, DL-2) gecikir ya da reddedilirse ne olur: izin beklenir mi, yoksa CRM satır süzgeci DL-2'siz erken mi çıkar? | **Erken çıkabilir.** İzin gecikir ya da reddedilirse CRM satır süzgeci (DL-1) ve Web şeridi dilimi DL-2'siz erken canlıya çıkabilir. read-all (şirket / ülke) görünürlüğü yalnız DL-2 geldiğinde açılır. | başlık bandı, frontmatter `target`, §4.4, §14, §17.3, §18, "Teslim dilimleri", Handoff, OD tablosu |
+
+**F-4 gerekçesi (sahibin kabul ettiği).** Fail-closed: Auth kataloğunda read-all anahtarı olmadığı için read-all sahibi
+olamaz; her listede `companyScope = none`'dır ve kimse fazladan erişim almaz. Canlı sızıntı (AZ temsilcisinin UZ
+müşterilerini görmesi) hemen kapanır. AZ yöneticilerine 2026-12-15'te temsilci görev yeri ve bölge verildi; kendi
+bölgelerini görmeye devam ederler (sahibin bildirimi; CRM ölçmedi). Bedeli: bölgesi olmayan öteki yönetici, pazarlama ve
+tedarik zinciri kullanıcıları DL-2'ye kadar boş liste ve boş seçici görür (paket §11.2, §14).
+
+**OD-3'e etkisi.** OD-3 bölge kapsamı ve `resolved` şirket kapsamı için aynen geçerlidir; yalnız `crm.contact.read-all`
+şirket kapsamı `tenant_wide` olan kullanıcıya yetim kişi görünür.
+
+**OD-11'e etkisi.** OD-11 kararı ("DL-2 izin gelmeden başlamaz") aynen; izin yokluğu artık öteki dilimlerin çıkışını
+durdurmaz.
+
+**Dilim etiketi notu (CT, kayıt sırasında; sahip teyidi bekliyor).** Soruda Web şeridi dilimi "DL-3" diye anıldı. Pakette
+Web şeridi ve yerelleştirme **DL-4**'tür; **DL-3** yazma uçlarının 404'ü ve dışa aktarımdır. İncelemenin kapanış önerisi de
+"DL-1 ve DL-3 erken çıkışı" diyordu. Paket iki okumayı da kapsayacak biçimde erken kümeyi **DL-1 + DL-3 + DL-4**
+(DL-2 dışındaki her dilim) olarak yazdı. DL-3'ün kümede kalmasının nedeni: `accounts/contact-links/export`, temsilcinin
+taşıdığı `crm.account-contact.read` ile açıktır; DL-3 olmadan bu dışa aktarım kiracı geneli kalır ve sızıntı orada
+sürer. CT bu etiketi sahibe teyit ettirir; teyit farklı çıkarsa paketin "Teslim dilimleri" dağıtım kuralı düzeltilir.
