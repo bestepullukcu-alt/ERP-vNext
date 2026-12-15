@@ -84,6 +84,7 @@ public sealed class ServiceIdentityTokenSecurityContractTests
     [InlineData("TRUSTED_WORKFLOW_CONSUMER")]
     [InlineData("TRUSTED_REFERENCE_DATA_CONSUMER")]
     [InlineData("TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData("TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER")]
     public void Validator_accepts_only_each_exact_bounded_audience(string audience)
     {
         var result = new IssueServiceIdentityTokenValidator().Validate(new IssueServiceIdentityTokenCommand(
@@ -108,6 +109,15 @@ public sealed class ServiceIdentityTokenSecurityContractTests
     [InlineData("TRUSTED_MDM_REFERENCE_CONSUMER_X")]
     [InlineData("TRUSTED_DOCUMENT_REPOSITORY_CONSUMER")]
     [InlineData("TRUSTED_MDM_REFERENCE_CONSUMER,TRUSTED_AUDIT_SOURCE_INGEST")]
+    // MOD-0033-FU04 DL-1 AC-7: Failure Path row 1 — trailing space, case, comma list and the example name of the new audience.
+    [InlineData("TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER ")]
+    [InlineData(" TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER")]
+    [InlineData("trusted_supplier_eligibility_consumer")]
+    [InlineData("Trusted_Supplier_Eligibility_Consumer")]
+    [InlineData("TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER,TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData("SUPPLIER_ELIGIBILITY_READ")]
+    [InlineData("TRUSTED_SUPPLIER_ELIGIBILITY")]
+    [InlineData("TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER_X")]
     public void Validator_rejects_case_trim_and_multi_audience_drift(string audience)
     {
         var result = new IssueServiceIdentityTokenValidator().Validate(new IssueServiceIdentityTokenCommand(
@@ -177,6 +187,66 @@ public sealed class ServiceIdentityTokenSecurityContractTests
                  })
             Assert.ThrowsAny<Microsoft.IdentityModel.Tokens.SecurityTokenInvalidAudienceException>(
                 () => handler.ValidateToken(token, For(platformAudience), out _));
+    }
+
+    // MOD-0033-FU04 DL-1 AC-2 security contract: the supplier eligibility token names Procurement as its one receiver.
+    // It validates for TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER and for no other audience — one audience = one receiver.
+    [Fact]
+    public void Supplier_eligibility_token_validates_only_for_the_procurement_receiver_audience()
+    {
+        using var rsa = System.Security.Cryptography.RSA.Create(2048);
+        var issuer = new Diten.AuthService.Infrastructure.Services.ServiceIdentityTokenIssuer(
+            Microsoft.Extensions.Options.Options.Create(new Diten.AuthService.Infrastructure.Settings.ServiceIdentityTokenIssuerOptions
+            {
+                Issuer = "https://auth.local",
+                ActiveKeyId = "service-key-1",
+                ActivePrivateKeyPem = rsa.ExportPkcs8PrivateKeyPem(),
+                TokenLifetimeSeconds = 300
+            }), TimeProvider.System);
+        var subject = Diten.AuthService.Domain.Entities.ServiceClientIdentityIds.FromClientCode("svc-supplychain-supplier-eligibility");
+        var tenantId = Guid.NewGuid();
+        var token = issuer.Issue(subject, "Diten.SupplyChain", tenantId, "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER").AccessToken;
+        var handler = new System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler();
+        Microsoft.IdentityModel.Tokens.TokenValidationParameters For(string audience) => new()
+        {
+            ValidateIssuer = true,
+            ValidIssuer = "https://auth.local",
+            ValidateAudience = true,
+            ValidAudience = audience,
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.Zero,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new Microsoft.IdentityModel.Tokens.RsaSecurityKey(rsa.ExportParameters(false)) { KeyId = "service-key-1" },
+            ValidAlgorithms = [Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSha256]
+        };
+
+        var principal = handler.ValidateToken(token, For("TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER"), out var validated);
+
+        var jwt = (System.IdentityModel.Tokens.Jwt.JwtSecurityToken)validated;
+        Assert.Equal(Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSha256, jwt.Header.Alg);
+        Assert.Equal("service-key-1", jwt.Header.Kid);
+        Assert.Equal(subject.ToString("D"), jwt.Subject);
+        Assert.Equal("Diten.SupplyChain", principal.FindFirst("service_name")?.Value);
+        Assert.Equal(tenantId.ToString("D"), principal.FindFirst("tenant_id")?.Value);
+        Assert.Equal(300, (int)(validated.ValidTo - validated.ValidFrom).TotalSeconds);
+        foreach (var otherAudience in new[]
+                 {
+                     "TRUSTED_AUDIT_SOURCE_INGEST", "TRUSTED_WORKFLOW_CONSUMER", "TRUSTED_REFERENCE_DATA_CONSUMER",
+                     "TRUSTED_MDM_REFERENCE_CONSUMER", "TRUSTED_DOCUMENT_REPOSITORY_CONSUMER"
+                 })
+            Assert.ThrowsAny<Microsoft.IdentityModel.Tokens.SecurityTokenInvalidAudienceException>(
+                () => handler.ValidateToken(token, For(otherAudience), out _));
+    }
+
+    [Fact]
+    public async Task Parser_accepts_the_supplier_eligibility_audience_in_the_unchanged_two_field_body()
+    {
+        var tenantId = Guid.NewGuid();
+        await using var body = new MemoryStream(Encoding.UTF8.GetBytes(
+            $"{{\"tenantId\":\"{tenantId:D}\",\"audience\":\"TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER\"}}"));
+        var parsed = await ServiceIdentityTokenRequestParser.ParseAsync(body, CancellationToken.None);
+        Assert.Equal(tenantId, parsed.TenantId);
+        Assert.Equal("TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER", parsed.Audience);
     }
 
     [Fact]
