@@ -1,6 +1,6 @@
 ---
 status: taslak — mobil ekibe HENÜZ İLETİLMEDİ
-updated: 2026-12-15
+updated: 2026-12-15 (OD-1…OD-12 sahip kararından sonra yeniden üretildi)
 audience: mobil ekip (Cihan) — Android, iOS
 source: MOD-0155-FU11 paketinin "Mobil notu" bölümü (`execution/domains/commercial-suite/module-packs/MOD-0155-FU11-crm-business-clock.md`, dal docs/crm/mod0155-fu11-pack-01)
 ---
@@ -13,21 +13,21 @@ source: MOD-0155-FU11 paketinin "Mobil notu" bölümü (`execution/domains/comme
 >
 > **Neden:** AZ saha açılışında (kiracı GMG, Bakü UTC+4) sunucu "bugün"ü UTC'den hesaplıyor; Bakü'de gece 00:00–04:00
 > arasında bir önceki günde sanıyor (ziyaret başlatma, plansız ziyaret, "kaçırıldı" durumu, rapor süresi, hafta durumu).
-> Sahip bu konuyu "Faz G"den öne aldı (2026-12-15). Açık sorular (alan adları dahil) sahip kararını bekliyor; kesinleşen
-> değişiklikte not yeniden üretilir.
+> Sahip bu konuyu "Faz G"den öne aldı (2026-12-15). Açık sorular (alan adları dahil) sahip tarafından karara bağlandı
+> (2026-12-15, `docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md`); paket değişirse not yeniden üretilir.
 
 ## Maddeler
 
 1. **Tarih biçimi değişmez.** Ziyaret tarihleri (`plannedDate`, hafta başları) `yyyy-MM-dd` metin olarak kalır; siz de
    `yyyy-MM-dd` göndermeye devam edin.
 2. **"Bugün" artık temsilcinin saat dilimidir.** Sunucu "bugün"ü temsilcinin şirketinin ülkesinden (AZ → Bakü) hesaplar
-   (OD-1'e göre kiracının saat dilimi ya da UTC'ye düşebilir). Bakü'de gece 00:00–04:00 arasında bugünkü "dün" hataları
+   (ülke bulunamazsa kiracının saat dilimine, o da yoksa UTC'ye düşer). Bakü'de gece 00:00–04:00 arasında bugünkü "dün" hataları
    biter: o saatte bugünün ziyareti başlatılabilir, plansız ziyaret bugüne eklenebilir, dünün ziyareti "kaçırıldı" görünür.
 3. **Sunucunun "bugün"ünü kullanın.** Çalışma alanı takvimi (`GET api/crm/visit-workspace/calendar`), ziyaret takvimi
    (`GET api/crm/visit-report/calendar`) ve plan ayrıntısı (`GET api/crm/visit-plan/sessions/{id}`) yanıtına iki eklemeli
    alan gelir: `today` (`yyyy-MM-dd`) ve `timeZone` (IANA, örn. `Asia/Baku`; bölge bulunamazsa `UTC`). "Bugün" rozeti,
    plansız ziyaret tarihi ve "geçmiş gün" kararları için cihaz tarihini değil `today`'i kullanın. Alan yoksa (eski sunucu)
-   bugünkü gibi davranın. Alan adları sahip kararıyla kesinleşir (OD-7).
+   bugünkü gibi davranın. Alan adları kesindir (sahip kararı, 2026-12-15).
 4. **`reportDeadline` biçimi aynı, değeri erken.** Hâlâ UTC anı (`…Z`). Artık planlanan günün **yerel** gece yarısından
    hesaplanır: Bakü'de 16 Aralık ziyaretinin süresi `2026-12-18T19:59:59Z`'dir (eskiden `2026-12-18T23:59:59Z`). Geri sayımı
    bu alandan yapın; kendi hesabınızı yapmayın.
