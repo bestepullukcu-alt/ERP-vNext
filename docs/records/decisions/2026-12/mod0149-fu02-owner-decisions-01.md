@@ -1,9 +1,9 @@
 ---
-status: kayıt — K-VIS-1…K-VIS-7 karara bağlandı (2026-12-12); OD-1…OD-14 açık (CT önerisi yazılı, sahip cevabı bekleniyor)
+status: kayıt — K-VIS-1…K-VIS-7 karara bağlandı (2026-12-12); OD-1 ve OD-2 karara bağlandı (2026-12-15); OD-3…OD-14 açık (CT önerisi yazılı, sahip cevabı bekleniyor)
 opened: 2026-12-12
 module: MOD-0149
 work_package: MOD-0149-FU02 (CRM Account and Contact Row Visibility) — taslak paket `execution/domains/commercial-suite/module-packs/MOD-0149-FU02-crm-account-contact-row-visibility.md`
-decision_ids: K-VIS-1…K-VIS-7 (KARAR 2026-12-12); OD-1…OD-14 (açık)
+decision_ids: K-VIS-1…K-VIS-7 (KARAR 2026-12-12); OD-1, OD-2 (KARAR 2026-12-15); OD-3…OD-14 (açık)
 parent_record: yok (canlı bulgudan doğan yeni iş; Faz C kararlarına bağlı değil)
 ---
 
@@ -46,8 +46,8 @@ CT varsayılanı olarak pakete yazılan ve sahip cevabı bekleyen kurallar aşa�
 
 | Kimlik | Soru | CT önerisi (pakette varsayılan) | Neden |
 |---|---|---|---|
-| OD-1 | read-all sahibinin birincil koltuğu yok, tüzel kişiliği yok ya da tüzel kişilik ağacında hiç ülke yok: ne görür? **TBD — sahip teyidi bekleniyor (2026-12-12).** Aynı gün çalışan ikinci bir ajan sahibin "Hepsi görür" dediğini bildirdi; bu yazılı kayıtta yok ve fail-closed ilkesiyle çelişiyor, CT yeniden teyit ediyor | **A (CT önerisi, pakette yazılı):** 422 değil; liste 200, yalnız bölge kısmı, `visibility.companyScope = no_company`; ayrıntı kapsam dışıysa 404. **B (bildirilen, teyitsiz):** read-all sahibi bütün kiracıyı görür | A: koltuk verisi eksik yönetici dar liste görür (canlıya çıkıştan önce koltuklar tamamlanmalı). B: eksik koltuk kaydı erişimi genişletir ve K-VIS-5'i (read-all kiracı geneli değil) deler; canlı hata koltuksuz yöneticilerde sürer. Her iki seçenekte: Platform / MDM sorulamazsa 503 `crm_visibility_company_unavailable`, asla kiracı geneli |
-| OD-2 | `CountryRef`'i boş ya da tanınmayan (2 harfli ISO kodu olmayan) kurum read-all sahibine görünsün mü? **TBD — sahip teyidi bekleniyor** (bildirilen "Hepsi görür" teyitsiz) | **A (CT önerisi, pakette yazılı):** hayır — yalnız bölge kapsamıyla görünür; E-0 bu kurumları sayar. **B (bildirilen, teyitsiz):** her read-all sahibine görünür | A: ülkesiz kurumlar yönetici seçicilerinde görünmez, veri düzeltmesi gerekir. B: ülkesi bilinmeyen (ör. UZ'deki) kurum her şirketin read-all sahibine açılır; boş alan erişimi genişletir |
+| OD-1 | read-all sahibinin birincil koltuğu yok, tüzel kişiliği yok ya da tüzel kişilik ağacında hiç ülke yok: ne görür? **KARAR 2026-12-15: B — bütün kiracı (aşağıdaki "Karar — OD-1 / OD-2").** İlk kayıt (2026-12-12): TBD — sahip teyidi bekleniyor. Aynı gün çalışan ikinci bir ajan sahibin "Hepsi görür" dediğini bildirdi; bu yazılı kayıtta yok ve fail-closed ilkesiyle çelişiyor, CT yeniden teyit ediyor | **A (CT önerisi, pakette yazılı):** 422 değil; liste 200, yalnız bölge kısmı, `visibility.companyScope = no_company`; ayrıntı kapsam dışıysa 404. **B (bildirilen, teyitsiz):** read-all sahibi bütün kiracıyı görür | A: koltuk verisi eksik yönetici dar liste görür (canlıya çıkıştan önce koltuklar tamamlanmalı). B: eksik koltuk kaydı erişimi genişletir ve K-VIS-5'i (read-all kiracı geneli değil) deler; canlı hata koltuksuz yöneticilerde sürer. Her iki seçenekte: Platform / MDM sorulamazsa 503 `crm_visibility_company_unavailable`, asla kiracı geneli |
+| OD-2 | `CountryRef`'i boş ya da tanınmayan (2 harfli ISO kodu olmayan) kurum read-all sahibine görünsün mü? **KARAR 2026-12-15: B — her read-all sahibine görünür (aşağıdaki "Karar — OD-1 / OD-2").** İlk kayıt: TBD (bildirilen "Hepsi görür" teyitsiz) | **A (CT önerisi, pakette yazılı):** hayır — yalnız bölge kapsamıyla görünür; E-0 bu kurumları sayar. **B (bildirilen, teyitsiz):** her read-all sahibine görünür | A: ülkesiz kurumlar yönetici seçicilerinde görünmez, veri düzeltmesi gerekir. B: ülkesi bilinmeyen (ör. UZ'deki) kurum her şirketin read-all sahibine açılır; boş alan erişimi genişletir |
 | OD-3 | Hiçbir kuruma etkin bağı olmayan kişi (yetim kişi) kime görünür? | **Kimseye** (K-VIS-1 ve K-VIS-5'in harfiyen okunuşu). E-0 yetim kişi sayısını ölçer; sayı büyükse sahip, read-all sahibine "kişinin kendi `CountryRef`'i şirket ülkelerindeyse görünür" ek kuralını seçebilir | Kişi görünürlüğü kurum üzerinden tanımlandı; yeni bir kural sahip kararıdır |
 | OD-4 | Görünür bir kaydın projeksiyonunda (kurumun kişileri, kişinin kurumları, kurum ilişkileri, hiyerarşi, 360 alt listeleri, kişi listesinin bölge sütunu) öteki tarafı görünmeyen satırlar? | **Gösterilmez** (satır ve adı yanıtta yok); hiyerarşide görünmeyen çocuğun dalı budanır | "Yalnız kapsadığı kurumları görür" (K-VIS-1). Yan etki: bölge ataması olmayan distribütör / depo, eczanenin "hizmet alır" ilişkisinde temsilciye görünmez (OD-12 ile bağlantılı) |
 | OD-5 | Yazma uçlarında yalnız yoldaki kayıt mı (`{id}`, `{accountId}`, `{contactId}`) denetlenir, gövdede adı geçen kayıt da mı (bağlanan kişi, ilişki hedefi, üst kurum)? | **Yalnız yoldaki kayıt.** Gövdedeki kayıt bugünkü gibi var olma ve kiracı denetiminden geçer | Kişi bir kuruma bağlanınca görünür olur; bağlanacak kişiyi de görünürlüğe bağlamak yeni kişinin hiç bağlanamaması demektir |
@@ -60,6 +60,29 @@ CT varsayılanı olarak pakete yazılan ve sahip cevabı bekleyen kurallar aşa�
 | OD-12 | Dağıtım sırası: mobil ön sipariş akışı, `pickers/*` ucu yokken eczane ve depo listesini `api/crm/accounts`'tan alıyor. FU02 canlıya çıkınca bölgesi olmayan depolar temsilcinin depo listesinden düşer | **FU02, MOD-0168-FU01 seçici uçları canlıda olduktan sonra** dağıtılır (ya da aynı sürümde) | Aksi halde temsilci ön siparişte depo seçemez (paket §7, Mobil notu madde 4) |
 | OD-13 | read-all sahibinin MDM tüzel kişilik okuma izni (`mdm.legal-entities.read`) yoksa? | **503** (`crm_visibility_company_unavailable`) — MDM'nin 403'ü "sorulamadı" sayılır; hibe betiği rolde bu anahtar yoksa uyarı basar, kendisi vermez | Emsal F-MDM-PERM (MOD-0165-FU07). MDM anahtarını CRM betiği vermez (MDM'nin anahtarı) |
 | OD-14 | Temsilcinin yazma yetkisi (`crm.account.update`) görünürlük dışındaki kurumda 404 olur; mobil "müşteri düzenle" görünmeyen kurumda zaten açılamaz. Ek bir "yazma görünürlüğü" kuralı gerekli mi? | **Hayır** — yazma, okuma görünürlüğünü izler (K-VIS-6 CT varsayılanı) | Tek kural; ayrı yazma kapsamı yeni anahtar ister |
+
+## Karar — OD-1 / OD-2 (2026-12-15, sahip; CT oturumunda sohbetle)
+
+CT iki seçeneği (A: eksik veri = dar görünürlük; B: eksik veri = geniş görünürlük) riskleriyle birlikte sordu; CT A'yı
+önerdi. Sahibin cevabı (Beste, 2026-12-15, sohbet):
+
+- OD-1 sorusu "görev yeri tanımlı olmayan ama 'tümünü görme' izni olan kullanıcı tüm kiracıyı mı görsün" → **"tüm kiracıyı
+  görsün"**.
+- OD-2 sorusu "ülkesi boş müşteriler tüm 'tümünü görme' sahiplerine mi görünsün" → **"tümünü görme yetkisi olanlar görsün"**.
+
+| Kimlik | Karar | Pakette |
+|---|---|---|
+| OD-1 | read-all sahibinin şirket kaydı yoksa (birincil koltuk yok, koltukta tüzel kişilik yok, tüzel kişilik MDM listesinde yok, ağaçta geçerli ülke yok) o anahtarın listesi ve ayrıntısı **kiracı geneli**dir; yanıt `companyScope = tenant_wide`, Web şeridi `VisibilityTenantWide`. Yalnız "kayıt yok" durumunu kapsar: Platform / MDM **sorulamazsa** (403 dahil) 503 `crm_visibility_company_unavailable` kalır, kiracı geneline düşülmez. | §3.5, §4.1, §4.4, §11.1, AC-21, AC-22, S-24 |
+| OD-2 | `CountryRef`'i kanonik olmayan kurum (alan yok, `null`, boş, boşluklu, karışık harf, 2 harf dışı) her read-all sahibine görünür; read-all'u olmayana yalnız bölge kapsamıyla. Kanonik ama ağaçta olmayan kod (`UZ`) görünmez. | §4.1, §4.2, AC-19, S-22 |
+
+**K-VIS-5'e etkisi.** K-VIS-5'teki "Fail-closed: koltuk / tüzel kişilik yoksa görünür kayıt yok" cümlesi OD-1 ile
+değişti: koltuk / tüzel kişilik kaydı yoksa read-all sahibi kiracı genelini görür. K-VIS-5'in geri kalanı (read-all
+şirket ağacının ülkeleridir; sorulamazsa 503; birleşim kuralı) aynen geçerlidir.
+
+**Sahibin kabul ettiği risk.** Eksik veri erişimi genişletir: koltuğu silinmiş ya da hiç girilmemiş read-all sahibi UZ dahil
+bütün şirketleri görür; ülkesi boş ya da hatalı yazılmış kurum her şirketin read-all sahibine açılır. Azaltım: E-0 bu
+kullanıcıları ve kurumları sayıp dağıtımdan önce sahibe raporlar; veri düzeltmesi kiracı yöneticisinindir; Web şeridi
+kullanıcıya kiracı geneli gördüğünü söyler.
 
 Bağımsız inceleme (CT-APR-02) bu kayıttaki kararları ve açık soruları da okur. Paket `ready-for-dev`'e açık soru
 kalmadan geçmez.

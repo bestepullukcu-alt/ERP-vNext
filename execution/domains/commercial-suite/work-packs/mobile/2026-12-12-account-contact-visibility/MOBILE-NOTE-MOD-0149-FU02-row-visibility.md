@@ -14,8 +14,8 @@ source: MOD-0149-FU02 paketinin "Mobil notu" bölümü (`execution/domains/comme
 > **Neden:** canlıda (2026-12-12) AZ temsilcisi UZ müşterilerini görüyordu. Sahip kararı K-VIS-7'ye göre mobil de
 > değişir. Kural sunucuda olduğu için mobil listeler kendiliğinden daralır.
 >
-> **Açık karar:** bilgisi eksik read-all kullanıcısı ne görür (OD-1 / OD-2) sahip teyidi bekliyor. Cevap 5. maddedeki
-> `companyScope` değerlerini değiştirebilir; değişirse not yeniden üretilir.
+> **Karar (2026-12-15):** Platform'da görev yeri tanımlı olmayan read-all kullanıcısı bütün kiracıyı görür (OD-1);
+> ülkesi boş ya da tanınmayan müşteri her read-all sahibine görünür (OD-2). 5. maddedeki `companyScope = tenant_wide`.
 >
 > Atıflar salt okunur mobil kaynak kopyasından (`DitenMultiApp-master`). iOS kaynağı kopyada yok.
 
@@ -51,8 +51,11 @@ source: MOD-0149-FU02 paketinin "Mobil notu" bölümü (`execution/domains/comme
    gelir; FU02 sonrası bu liste temsilcinin bölgesiyle daralır ve bölgesi olmayan depolar listeden düşer. CRM, FU02'yi
    MOD-0168-FU01 seçicileri canlıdayken dağıtır (OD-12); uygulamanın `pickers/*` yolunu kullanması yeterlidir.
 5. **Boş liste ve neden.** Liste yanıtı eklemeli `data.visibility` taşır: `territoryStatus` (`assigned` | `unassigned` —
-   `my-accounts`'taki değerlerle aynı), `companyScope` (`none` | `resolved` | `no_company`), `countries`. Boş listede
-   `territoryStatus = unassigned` ise "bölge atamanız yok" metninizi gösterin. Alan yoksa (eski sunucu) bugünkü gibi davranın.
+   `my-accounts`'taki değerlerle aynı), `companyScope` (`none` | `resolved` | `tenant_wide`), `countries`. Boş listede
+   `territoryStatus = unassigned` ise "bölge atamanız yok" metninizi gösterin. `companyScope = tenant_wide`: read-all
+   sahibinin Platform'da görev yeri (birincil koltuk / şirket) tanımlı değil, sunucu bütün kiracıyı döndürdü (OD-1);
+   isterseniz "görev yeriniz tanımlı değil" bilgisini gösterin. Ülkesi boş ya da tanınmayan müşteri her read-all sahibine
+   görünür (OD-2). Alan yoksa (eski sunucu) bugünkü gibi davranın.
 6. **503 `crm_visibility_company_unavailable`.** Yalnız read-all sahiplerinde, Platform / MDM sorulamadığında; "tekrar
    deneyin" gösterin. Temsilci bu kodu almaz.
 7. **Yeni müşteri.** Bölge ataması gelmeden oluşturulan müşteri oluşturana görünmez (OD-7): oluşturmadan sonra ayrıntıya
