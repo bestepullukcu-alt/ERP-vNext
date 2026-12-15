@@ -17,7 +17,7 @@ risk: "HIGH — OD-2 A kararıyla (2026-12-15) Platform'a kiracı kapsamlı yeni
 owner: module-pack-author
 branch: feature/crm/mod-0155-fu11-crm-business-clock
 started: 2026-12-15
-target: TBD (OD-1…OD-12 karara bağlandı 2026-12-15 · sırada E-0 ölçümü + OD-2 A için Platform sahibinin XMC-001 izni ve integration-agent rota görevi + CT-APR-02 bağımsız inceleme + CT-APR-01 onay satırı + ready-for-dev sahip kararı; dağıtım dört dilim birlikte, Bakü 04:00 sonrası — OD-6 A)
+target: TBD (OD-1…OD-12 karara bağlandı 2026-12-15 · sırada E-0 ölçümü + OD-2 A integration-agent rota görevi (Platform XMC-001 izni verildi 2026-12-15) + CT-APR-02 bağımsız inceleme + CT-APR-01 onay satırı + ready-for-dev sahip kararı; dağıtım dört dilim birlikte, Bakü 04:00 sonrası — OD-6 A)
 form_field_count: 0
 decision_ids: [K-FC-4, OD-1, OD-2, OD-3, OD-4, OD-5, OD-6, OD-7, OD-8, OD-9, OD-10, OD-11, OD-12]
 decision_record: docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md (OD-1…OD-12 KARAR 2026-12-15; K-FC-4 öne alındı)
@@ -27,7 +27,7 @@ dependencies:
   - MOD-0155 (parent — saha ziyaret kayıt sistemi)
   - Platform organizasyon koltuğu (mevcut `GET api/platform/organization/seats/{userId}` ve `POST …/seats/lookup`; mevcut `IOrganizationSeatReader`) — salt okuma
   - MDM tüzel kişilik ülkesi (mevcut `GET api/legal-entities/{id}`; mevcut `ILegalEntityCountryReader`) — salt okuma
-  - Platform kiracı saat dilimi (`Tenant.Settings.Timezone` / `Tenant.DefaultTimezone`) — bugün kiracı kullanıcısının okuyabileceği uç yok; OD-2 A kararı: Platform'a tek salt-okur uç (Platform sahibinin XMC-001 izni bekleniyor + integration-agent rotası)
+  - Platform kiracı saat dilimi (`Tenant.Settings.Timezone` / `Tenant.DefaultTimezone`) — bugün kiracı kullanıcısının okuyabileceği uç yok; OD-2 A kararı: Platform'a tek salt-okur uç (Platform sahibinin XMC-001 izni verildi 2026-12-15 + integration-agent rotası)
   - MOD-0151 bölge ataması ve düğüm ülkesi (`TerritoryNode.CountryCode`) — kullanılmaz (OD-1 A kararı; bölge düğümü halkası OD-1 B ile reddedildi)
 ---
 
@@ -163,7 +163,7 @@ sonrakine geçilir:
 | # | Halka | Nasıl | Kaynak / emsal |
 |---|---|---|---|
 | 1 | Temsilcinin ülkesi | birincil koltuk → tüzel kişilik (`IOrganizationSeatReader.GetAsync`) → MDM ülkesi (`ILegalEntityCountryReader.CountryOfAsync`) → `CountryTimeZones.TryForCountry` | W5 dış alıcı dili yolu birebir (`ExternalRecipientLanguage.cs:74-96`); MDM okuyucu `PreOrderClients.cs:290-301`; ön sipariş aynı ülkeyi yazar (`PreOrderCommandHandlers.cs:218`) |
-| 2 | Kiracı saat dilimi | Platform `Tenant.Settings.Timezone`, yoksa `Tenant.DefaultTimezone` (Platform'un kendi sırası: `WorkingHoursProvider.cs:346-359`) | bugün CRM'in okuyabileceği uç yok; **OD-2 A kararı:** Platform'a tek salt-okur uç (Platform sahibinin XMC-001 izni bekleniyor, §18) |
+| 2 | Kiracı saat dilimi | Platform `Tenant.Settings.Timezone`, yoksa `Tenant.DefaultTimezone` (Platform'un kendi sırası: `WorkingHoursProvider.cs:346-359`) | bugün CRM'in okuyabileceği uç yok; **OD-2 A kararı:** Platform'a tek salt-okur uç (Platform sahibinin XMC-001 izni verildi 2026-12-15, §18) |
 | 3 | UTC | — | bugünkü davranış |
 
 **Reddedilen alternatif (OD-1 B — paket yazarının önerisiydi; sahip 2026-12-15'te A'yı seçti):** 1. halkadan önce temsilcinin güncel bölge atamasının düğüm ülkesi
@@ -332,7 +332,7 @@ Yeni alan, koleksiyon ya da indeks yok (OD-3 A kararı, 2026-12-15). Reddedilen 
 - `services/Diten.CrmService/src/Diten.CrmService.Application/Features/VisitReport/VisitReportDeadline.cs` (bölge alan imzalar; eski imzalar kaldırılır — derleme kırılan çağıranlar DL-2 / DL-3'te taşınır, DL-1 dalında geçici köprü YOK: DL-1 tek başına birleşmez, §Teslim dilimleri).
 - `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/DependencyInjection.cs` (tek kayıt satırı).
 - OD-2 A kararıyla: Platform okuma ucu için CRM tarafında yeni `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/VisitEvidence/PlatformTenantTimeZoneReader.cs` (koltuk okuyucusunun taşıma profiliyle: 3 sn, bir tekrar, `Authorization` / `X-Tenant-Id` iletilir).
-- OD-2 A — Platform tarafı (yalnız Platform sahibinin XMC-001 izni geldikten sonra): tek salt-okur uç + testi; Platform manifest değişmez. Dosya yolları ve uç kapısı izin cevabıyla bu bölüme yazılır; Ocelot rotası integration-agent görevidir (§15).
+- OD-2 A — Platform tarafı (Platform sahibinin XMC-001 izni verildi, 2026-12-15): tek salt-okur uç + testi; Platform manifest değişmez. Dosya yolları ve uç kapısı izin cevabıyla bu bölüme yazılır; Ocelot rotası integration-agent görevidir (§15).
 - Testler: yeni `services/Diten.CrmService/tests/Diten.CrmService.Application.Tests/BusinessClock/` (`CrmBusinessClockTests.cs`, `ReportDeadlineTests.cs`, `BusinessClockGuardTests.cs`).
 
 **DL-2 — planlama ve çalışma alanı** (§4.1 A1–A14)
@@ -393,7 +393,7 @@ Gateway rotası integration-agent görevidir (§15).
 | `IOrganizationSeatReader` (`VisitEvidenceLayers.cs:76-82`) + Platform `seats/{userId}`, `seats/lookup` | 1. halka: koltuk → tüzel kişilik | var (main); kendi koltuğu anahtarsız, başkasınınki `platform.organization-seats.read` ister |
 | `ILegalEntityCountryReader` (`ExternalRecipientLanguage.cs:48-51`) → `MdmLegalEntityCountryReader` (`PreOrderClients.cs:290-301`) | 1. halka: tüzel kişilik → ülke | var (main); MDM `api/legal-entities/{id}` çağıranın token'ıyla, 10 sn (`PreOrderClients.cs:27`); çağıranda `mdm.legal-entities.read` gerekir (E-0) |
 | `CountryTimeZones` (`CountryTimeZones.cs:14-48`) | ülke → IANA (AZ → `Asia/Baku`) | var (main); `TryForCountry` eklenir |
-| Platform kiracı saat dilimi (`Tenant.cs:42`, `:131`; yazan `UpdateTenantCommandHandler.cs:82-85`, `UpdateTenantSettingsCommandHandler.cs:32`) | 2. halka | **CRM'in okuyabileceği uç yok**: `GET api/admin/tenants/{id}/settings` `PlatformActor` politikasında (`TenantsController.cs:15-16`, `:187-197`); `GET api/v1/work/calendar` yalnız çağıranın kendi takvimini, görev ve toplantılarla birlikte verir (`WorkCalendarController.cs:16`, `:34`) — saat için uygun değil. **OD-2 A kararı: Platform'a tek salt-okur uç — Platform sahibinin XMC-001 izni bekleniyor** |
+| Platform kiracı saat dilimi (`Tenant.cs:42`, `:131`; yazan `UpdateTenantCommandHandler.cs:82-85`, `UpdateTenantSettingsCommandHandler.cs:32`) | 2. halka | **CRM'in okuyabileceği uç yok**: `GET api/admin/tenants/{id}/settings` `PlatformActor` politikasında (`TenantsController.cs:15-16`, `:187-197`); `GET api/v1/work/calendar` yalnız çağıranın kendi takvimini, görev ve toplantılarla birlikte verir (`WorkCalendarController.cs:16`, `:34`) — saat için uygun değil. **OD-2 A kararı: Platform'a tek salt-okur uç — Platform sahibinin XMC-001 izni verildi (2026-12-15)** |
 | Platform `IWorkingHoursProvider` (`IWorkingHoursProvider.cs:9`; `WorkingHoursProvider.cs:67`) | emsal (kişi → atama → birim → tüzel kişilik → kiracı zinciri; v1 yalnız kiracı halkası) | Platform içi; HTTP ucu yok, CRM çağıramaz |
 | `RepTerritoryCoverage.CurrentAssignmentsAsync` (`RepTerritoryCoverage.cs:16`) + `TerritoryNode.CountryCode` (`TerritoryNode.cs:24`) | kullanılmaz (OD-1 A kararı; bölge düğümü halkası OD-1 B ile reddedildi) | var (main); FU11 okumaz |
 | Enjekte `TimeProvider` | sabit saatli testler | var (handler'ların çoğunda); `UpdatePlannedVisitHandler` ve `PlannedVisit` komutlarının bir kısmı `DateTimeOffset.UtcNow` kullanıyor — yalnız iş günü noktası (A11) saate taşınır |
@@ -647,7 +647,7 @@ OD-2'yi yeniden açar.
 - [x] Sayfa yardım metni (UXH-001): yeni sayfa yok (Page Help bölümü).
 - [x] Açık sorular OD-1…OD-12 sahip cevabı (2026-12-15, CT önerileri aynen: «kararlar önerilerin gibi»).
 - [x] Karar kaydı `docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md` (K-FC-4'ün öne alınması dahil).
-- [ ] OD-2 A (karar): Platform sahibinin XMC-001 izni (uç kapısı dahil) ve integration-agent rota görevi — henüz yok.
+- [x] OD-2 A (karar): Platform sahibinin XMC-001 izni VERİLDİ (Beste, 2026-12-15; karar kaydı "OD-2 — Platform sahibinin XMC-001 izni verildi"). Açık: uç kapısının kesinleşmesi ve integration-agent rota görevi.
 - [ ] E-0 sayıları sahibe raporlandı.
 - [ ] CT-APR-02 bağımsız inceleme (yazandan ayrı oturum).
 - [ ] CT-APR-01 onay satırı.

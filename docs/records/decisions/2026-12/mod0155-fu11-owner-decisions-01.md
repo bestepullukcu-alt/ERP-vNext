@@ -83,3 +83,13 @@ yazılı kurallar artık sahip kararıdır.
   tablosu, ilgili bölümler, §18 ve Handoff bu kayda göre güncellendi.
 - Mobil not: `execution/domains/commercial-suite/work-packs/mobile/2026-12-15-business-clock/MOBILE-NOTE-MOD-0155-FU11-business-clock.md`
   (mobil ekibe henüz iletilmedi; iletim sahibin kararı).
+
+## OD-2 — Platform sahibinin XMC-001 izni verildi (2026-12-15)
+
+CT'nin sorusu (kule sohbeti 780dee5f · CT · CRM): «MOD-0155-FU11'deki Platform izni (XMC-001) için izni siz mi
+veriyorsunuz, yoksa Ali Bey'e mi soralım?» Beste'nin cevabı: «Platform izni (XMC-001) ben veriyorum».
+
+Kapsam: paketin OD-2 A kararındaki tek salt-okur Platform ucu (token'daki kiracının saat dilimi) ve bunun için
+integration-agent'ın açacağı Gateway rotası. Platform'da bunun dışında bir değişiklik yapılmaz. Kod, paket onaylanıp
+`ready-for-dev` olduktan sonra yazılır. Uç kapısı (mevcut bir okuma anahtarı mı, yalnız `[Authorize]` mı) inceleme
+sırasında paket metninde kesinleşir.
