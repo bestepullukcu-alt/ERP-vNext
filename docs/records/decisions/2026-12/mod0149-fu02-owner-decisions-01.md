@@ -136,3 +136,20 @@ Auth izni gelene kadar bölgesiz kullanıcıların listeleri boş görmesini kab
 2. Erken çıkışın bedeli kabul edildi: OD-11 izni gelip DL-2 çıkana kadar bölgesi olmayan ve read-all taşımayan
    kullanıcılar (ör. pazarlama, tedarik zinciri) hesap / kişi listelerini ve seçicileri boş görür; bölge yönetimi
    ekranının kurum listesi de buna dahildir. Önlem: OD-11 izni hızlandırılır (Auth sahibine not iletildi).
+
+## OD-11 — Auth sahibinin XMC-001 izni verildi (2026-12-15)
+
+Auth sahibinin yazılı cevabı Beste üzerinden CT'ye iletildi (kule sohbeti 780dee5f · CT · CRM, 2026-12-15). Auth
+sahibinin kendi sohbetindeki sorusu: «CRM'nin iki izin satırını Auth'a eklemesine izin veriyor musunuz?» Cevabı:
+«Evet, izin ver».
+
+Kapsam (Auth sahibinin yazdığı, paketin §3.4'üyle aynı):
+
+1. `DataSeeder.cs`'e iki katalog satırı: `crm.account.read-all` ve `crm.contact.read-all`; ikisi de "explicit grant
+   only; never granted automatically".
+2. `ExplicitGrantOnlyPermissions.cs`'e iki sabit.
+
+Auth'ta bunun dışında hiçbir şey değişmez. Kod, paket onaylanıp `ready-for-dev` olduktan sonra yazılır.
+
+**Sonuç:** OD-11'in izin koşulu karşılandı; DL-2 artık izin beklemez, yalnız paketin `ready-for-dev` kararını bekler.
+F-4'teki erken çıkış kuralı yürürlükte kalır ama izin geldiği için öncelikli yol DL-1…DL-4'ün birlikte çıkmasıdır.
