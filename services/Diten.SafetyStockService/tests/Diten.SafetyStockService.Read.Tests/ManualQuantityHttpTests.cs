@@ -5,6 +5,8 @@ using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
 using Diten.SafetyStockService.Application;
+using Diten.SafetyStockService.Application.Features.ManualQuantities;
+using Diten.SafetyStockService.Application.Features.ManualQuantities.Commands;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -61,6 +63,21 @@ public sealed class ManualQuantityHttpTests
         Assert.Equal(expected, (await client.SendAsync(request)).StatusCode);
     }
 
+    [Fact]
+    public async Task Health_ReportsTheMigrationStateWithCountsOnly()
+    {
+        using var factory = Factory(ManualQuantityStatus.Found, ReferenceCheck.Valid);
+        using var client = factory.CreateClient();
+        using var response = await client.GetAsync("/health");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var migration = json.RootElement.GetProperty("migrationK1");
+        Assert.Equal("CompletedWithHeldSeries", migration.GetProperty("state").GetString());
+        Assert.Equal(1, migration.GetProperty("heldSeriesCount").GetInt32());
+        Assert.Equal(2, migration.GetProperty("heldRecordCount").GetInt32());
+        Assert.Equal(3, migration.EnumerateObject().Count());
+    }
+
     private static string Path() => $"/api/v1/safety-stock/policies/manual-quantities/effective" +
         $"?skuId={Sku:D}&warehouseId={Warehouse:D}&asOf=2026-10-21";
 
@@ -104,6 +121,15 @@ public sealed class ManualQuantityHttpTests
     {
         public Task<ManualQuantityResult> ExecuteAsync(ManualQuantityCommand command,
             ActorSeriesScope scope, string uom, CancellationToken ct) => throw new NotSupportedException();
+
+        public Task<ManualQuantityResult> ExecuteAsync(ActivateManualQuantityCommand command,
+            ActorSeriesScope scope, string uom, CancellationToken ct) => throw new NotSupportedException();
+
+        public Task<MigrationK1Result> ExecuteAsync(MigrateApprovedQuantitiesCommand command, CancellationToken ct) =>
+            Task.FromResult(new MigrationK1Result(MigrationK1Health.Completed, 0, 0, 0));
+
+        public Task<MigrationK1Result> ReadMigrationStatusAsync(CancellationToken ct) =>
+            Task.FromResult(new MigrationK1Result(MigrationK1Health.CompletedWithHeldSeries, 4, 1, 2));
 
         public Task<ManualQuantityResult> ReadEffectiveAsync(EffectiveManualQuantityQuery query,
             ActorSeriesScope scope, string uom, CancellationToken ct)

@@ -8,9 +8,9 @@ namespace Diten.ProcurementService.Api.Tests.Contracting;
 
 /// <summary>
 /// WP-PROC-COMMON-01 DL-4 = MOD-0144 DL-5: §16 AC-C3, AC-C5, AC-C7 on the real host + real Mongo. The clause library
-/// list (<c>GET /api/contracts/clauses</c>) is not part of this slice and is not touched. MOD-0144 DL-6 (derived
-/// <c>Expired</c>) is not on main: the status filter and the file use the stored status (AC-C3: "birleşmemişse DL-6'nın
-/// ölçütüdür").
+/// list (<c>GET /api/contracts/clauses</c>) is not part of this slice and is not touched. Since MOD-0144 DL-6 the
+/// status filter and the file use the derived status (<c>Expired</c>); its measurement (both list modes, the export,
+/// <c>Active</c> vs <c>Expired</c> on the UTC day) is <c>ContractingDl6HostTests</c>.
 /// </summary>
 [Collection(ProcurementMongoCollection.Name)]
 public sealed class ContractServerListHostTests(ProcurementMongoReplicaSet mongo) : ServerListHostTestsBase(mongo)

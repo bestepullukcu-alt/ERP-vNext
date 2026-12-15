@@ -1,0 +1,4 @@
+DÜZELDİ	TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.EveryServiceWithWriteCommands_HasALedger_AndCommandNamesAreUnambiguous
+DÜZELDİ	TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.EveryWriteCommand_IsAudited_OrADeclaredException_OrKnownDebt
+ÖZET BİLİNEN=0 KISMEN-DÜZELDİ=0 YENİ=0 YENİ-AYRINTI=0 DÜZELDİ=2 KOŞMADI=0 BİLİNMİYOR=0
+NOT: DÜZELDİ satırları için kaydı güncelleyin (status=fixed ve last_verified_commit); sessizce silmeyin.

@@ -153,15 +153,32 @@ public sealed class PolicyMutationMongoTests
         Assert.Equal(1, await context.Audit.CountDocumentsAsync(a => a.TenantId == tenant.ToString("D")));
     }
 
-    internal static SafetyStockMongoContext Context()
+    internal static SafetyStockMongoContext Context() => Context(SharedDatabase);
+
+    private const string SharedDatabase = "DitenERPTests";
+
+    /// <summary>
+    /// <paramref name="database"/> is a FIXED name (never a per-run GUID): the shared test database, or one of the
+    /// MOD-0191 K1 migration databases that own the service-wide migration marker. On the shared database the K1 marker is
+    /// written Completed once (insert-only), as it is after the migration has run in a deployed service.
+    /// </summary>
+    internal static SafetyStockMongoContext Context(string database)
     {
         var uri = OwnedMongoConnection.Uri;
         EnsureReplicaSet(uri);
-        return new SafetyStockMongoContext(new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        var context = new SafetyStockMongoContext(new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
             ["Mongo:ConnectionString"] = uri,
-            ["Mongo:DatabaseName"] = "DitenERPTests"
+            ["Mongo:DatabaseName"] = database
         }).Build());
+        if (database == SharedDatabase)
+            context.Migrations.UpdateOne(d => d.Id == Diten.SafetyStockService.Application.Features.ManualQuantities.MigrationK1.DocumentId,
+                Builders<SafetyStockMigrationDocument>.Update
+                    .SetOnInsert(d => d.State, Diten.SafetyStockService.Application.Features.ManualQuantities.MigrationK1.Completed)
+                    .SetOnInsert(d => d.StartedAtUtc, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc))
+                    .SetOnInsert(d => d.CompletedAtUtc, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)),
+                new UpdateOptions { IsUpsert = true });
+        return context;
     }
 
     private static void EnsureReplicaSet(string uri)
@@ -238,7 +255,19 @@ internal static class OwnedMongoConnection
             .FirstOrDefault(IsPortAvailable);
         if (port == 0) throw new InvalidOperationException("No allowed loopback Mongo test port is free.");
 
-        var directory = Path.Combine(Path.GetTempPath(), $"mod0191-mongo-{Guid.NewGuid():N}");
+        try
+        {
+            // SMALL-01 (b): residue of earlier runs — vstest ends the test host ~100 ms after ProcessExit starts, before
+            // Cleanup reaches Directory.Delete — is swept here: only "mod0191-mongo-" directories, at least an hour old,
+            // whose mongod.lock no running mongod holds.
+            OwnedMongoDirectories.Sweep(Path.GetTempPath(), OwnedMongoDirectories.SweepMinAge, DateTime.UtcNow);
+        }
+        catch (Exception exception)
+        {
+            Console.Error.WriteLine($"MOD-0191 owned mongod residue sweep failed: {exception.GetType().Name}: {exception.Message}");
+        }
+
+        var directory = Path.Combine(Path.GetTempPath(), $"{OwnedMongoDirectories.Prefix}{Guid.NewGuid():N}");
         Directory.CreateDirectory(directory);
         Process? process = null;
         try
@@ -271,7 +300,7 @@ internal static class OwnedMongoConnection
         catch
         {
             if (process is not null) Cleanup(process, directory);
-            else Directory.Delete(directory, recursive: true);
+            else OwnedMongoDirectories.DeleteWithRetry(directory, OwnedMongoDirectories.DeleteAttempts, OwnedMongoDirectories.DeleteDelay);
             throw;
         }
     }
@@ -293,11 +322,100 @@ internal static class OwnedMongoConnection
         finally
         {
             process.Dispose();
-            var temp = Path.GetFullPath(Path.GetTempPath()).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-            var full = Path.GetFullPath(directory);
-            if (full.StartsWith(temp, StringComparison.OrdinalIgnoreCase)
-                && Path.GetFileName(full).StartsWith("mod0191-mongo-", StringComparison.Ordinal)
-                && Directory.Exists(full)) Directory.Delete(full, recursive: true);
+            if (OwnedMongoDirectories.IsOwned(Path.GetTempPath(), directory))
+                OwnedMongoDirectories.DeleteWithRetry(directory, OwnedMongoDirectories.DeleteAttempts, OwnedMongoDirectories.DeleteDelay);
         }
+    }
+}
+
+/// <summary>
+/// MOD-0191 SMALL-01 (CCC-7 b): deletion of the owned mongod data directories. Only directories named
+/// "mod0191-mongo-*" directly under the given temp root are ever touched; a failed delete is reported, never silent.
+/// </summary>
+internal static class OwnedMongoDirectories
+{
+    internal const string Prefix = "mod0191-mongo-";
+    internal const int DeleteAttempts = 10;
+    internal static readonly TimeSpan DeleteDelay = TimeSpan.FromMilliseconds(200);
+    internal static readonly TimeSpan SweepMinAge = TimeSpan.FromHours(1);
+
+    internal static bool IsOwned(string tempRoot, string directory)
+    {
+        var root = Path.GetFullPath(tempRoot).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        var full = Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar);
+        return full.StartsWith(root, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(Path.GetDirectoryName(full) + Path.DirectorySeparatorChar, root, StringComparison.OrdinalIgnoreCase)
+            && Path.GetFileName(full).StartsWith(Prefix, StringComparison.Ordinal);
+    }
+
+    /// <summary>Deletes <paramref name="directory"/> recursively, retrying while files are still locked; after the
+    /// last attempt the failure is written to <paramref name="error"/> (stderr by default) and rethrown.</summary>
+    internal static void DeleteWithRetry(string directory, int attempts, TimeSpan delay, TextWriter? error = null)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                // Linux does not refuse deleting a file another process holds open, so a held mongod lock is
+                // checked explicitly: the directory of a running mongod is never deleted on any platform.
+                if (Directory.Exists(directory) && IsLockHeld(directory))
+                    throw new IOException($"A mongod lock file in {directory} is still held.");
+                if (Directory.Exists(directory)) Directory.Delete(directory, recursive: true);
+                return;
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                if (attempt >= attempts)
+                {
+                    (error ?? Console.Error).WriteLine(
+                        $"MOD-0191 owned mongod directory {directory} was not deleted after {attempts} attempt(s): " +
+                        $"{exception.GetType().Name}: {exception.Message}");
+                    throw;
+                }
+                Thread.Sleep(delay);
+            }
+        }
+    }
+
+    /// <summary>Deletes leftover owned directories under <paramref name="tempRoot"/>: name prefix "mod0191-mongo-",
+    /// untouched for at least <paramref name="minAge"/> at <paramref name="nowUtc"/>, and no lock file held open
+    /// (a running mongod keeps mongod.lock open). Returns the deleted directories.</summary>
+    internal static IReadOnlyList<string> Sweep(string tempRoot, TimeSpan minAge, DateTime nowUtc, TextWriter? error = null)
+    {
+        var deleted = new List<string>();
+        foreach (var directory in Directory.EnumerateDirectories(tempRoot))
+        {
+            if (!Path.GetFileName(directory).StartsWith(Prefix, StringComparison.Ordinal)) continue;
+            var touched = Directory.GetCreationTimeUtc(directory) > Directory.GetLastWriteTimeUtc(directory)
+                ? Directory.GetCreationTimeUtc(directory) : Directory.GetLastWriteTimeUtc(directory);
+            if (nowUtc - touched < minAge) continue;
+            if (IsLockHeld(directory)) continue;
+            try
+            {
+                DeleteWithRetry(directory, attempts: 2, DeleteDelay, error);
+                deleted.Add(directory);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                // Already reported by DeleteWithRetry; the next sweep tries again.
+            }
+        }
+        return deleted;
+    }
+
+    private static bool IsLockHeld(string directory)
+    {
+        foreach (var name in new[] { "mongod.lock", "WiredTiger.lock" })
+        {
+            var path = Path.Combine(directory, name);
+            if (!File.Exists(path)) continue;
+            try
+            {
+                using var probe = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None);
+            }
+            catch (IOException) { return true; }
+            catch (UnauthorizedAccessException) { return true; }
+        }
+        return false;
     }
 }

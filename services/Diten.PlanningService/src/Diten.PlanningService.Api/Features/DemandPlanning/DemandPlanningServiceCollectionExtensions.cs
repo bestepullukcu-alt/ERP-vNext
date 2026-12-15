@@ -117,6 +117,10 @@ public static class DemandPlanningServiceCollectionExtensions
         services.AddSingleton<TimeProvider>(TimeProvider.System);
         services.AddSingleton<IInternalSnapshotReadAuthority, UnconfiguredSnapshotReadAuthority>();
         services.AddSingleton<IInternalPublishedSnapshotReader, PublishedSnapshotPageReader>();
+        // bound-run 1.0.0 K-7: service-internal seam, no HTTP route. CCC-26: "not bound"
+        // until MOD-0189 DL-2 registers the durable binding reader.
+        services.AddSingleton<IBoundRunBindingReader, UnconfiguredBoundRunBindingReader>();
+        services.AddSingleton<IInternalBoundRunDemandReader, BoundRunDemandReader>();
         services.AddSingleton<IInternalRevisionStatusAuthority, UnconfiguredRevisionStatusAuthority>();
         services.AddSingleton<IInternalAuthoritativeRevisionStatusReader, AuthoritativeRevisionStatusReader>();
         services.AddSingleton<IInternalCurrentPublishedAuthority, UnconfiguredCurrentPublishedAuthority>();

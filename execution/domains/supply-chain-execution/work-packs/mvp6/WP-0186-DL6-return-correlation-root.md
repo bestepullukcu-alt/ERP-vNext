@@ -1,6 +1,6 @@
 # WP-0186-DL6 — MOD-0186 Reverse Logistics DL-6: iade korelasyon kökü servisin (C yolu) + SHIPMENT-BUNDLE 3.6.0 / returns-semantics v3.1.0
 
-Tarih: 2026-11-27 · Veren: CT (MVP-6 CT / merkez, Beste adına) · Durum: **TASLAK — §0 başlama kapıları açık; §2'deki iki TBD Beste'nin**
+Tarih: 2026-11-27 · Veren: CT (MVP-6 CT / merkez, Beste adına) · Durum: **HAZIR — kapılar CT ölçümüyle kapalı (2026-12-04): K-1 3.5.1 + `8f7564b3…`, K-2 dal `feature/sce/mod-0186-dl6-correlation-root` (origin/main `600d5ec27`), K-3 `f533773b…`, K-4 satır 114, K-6 LL-1 / LL-2; sıra LL-4 (FIX-01 hatta, `ddf17b87a`)**
 
 - Modül: **MOD-0186 — Reverse Logistics**, servis `Diten.SupplyChainService` (5066, AGENTS.md §3), kiracı modülü. Gateway 5000;
   `ocelot.json` bu WP'nin kapsamında **değildir** (iade rotaları yalnız geçirir; paket 36.2 son cümle).
@@ -28,11 +28,14 @@ Tarih: 2026-11-27 · Veren: CT (MVP-6 CT / merkez, Beste adına) · Durum: **TAS
    Dönmüyorsa **dur**: DL-8'in `main`'e alınması (MVP-1 hattının PR'ı, Beste onayıyla, merge commit — squash değil) bu WP'nin ön adımıdır.
    Gerekçe: DL-6 `main`'e 3.6.0 ile girer; 3.5.1 `main`'de yokken 3.6.0 yaması `main`'e uygulanamaz (yamanın ilk hunk'ı `version: 3.5.1`
    taşır; öneri §5) ve DL-6 dalı `main`'e alınırken DL-8'i de sürükler (iki dilim tek PR'da, ayrı onaysız).
+   **Güncelleme 2026-12-03 (CT):** DL-8 #480 ile `main`'e **yeni hash'lerle** girdi; `20aaffc78` / `9b89fd8c3` `main`'in atası değildir, yukarıdaki `merge-base` ölçümü yanlış kırmızı verir ve **kullanılmaz**. Yerine: `git show origin/main:docs/analysis/contracts/shipment-bundle.openapi.yaml` → `info.version: 3.5.1` ve K-5'teki LF sha256 `8f7564b3…e241` (CT ölçümü 2026-12-03, `origin/main` @ `9ecce653c`: tutuyor). K-1 **açık**.
 2. **K-2 — CT kayıtları çalışma hattında.** Tek çalışma dalı `feature/sce/mod-0173-inventory-ledger-valuation` (ana checkout
    `C:\Users\Ali\erp-vnext`; **yeni dal yok**). Dal şunları içermeli (ölçüm 2026-11-27: hiçbiri dalda değil): r12 onay satırı
    (`1bbb10a3a`, `origin/main`), 3.6.0 öneri + yama (`090b78f47`, CT kayıt dalı), sürüm kararı ve bu WP. CT etiketi **`<CT belirler>`**
    (öneri `ct/line-ff-2026-11-27a`; son etiket `ct/line-ff-2026-11-14i`): etiket dalın atasıysa devam; değilse `git merge --ff-only <etiket>`;
    olmazsa `git merge --no-ff <etiket>`; çakışmada `git merge --abort` ve CT'ye yaz. Etiket yoksa **dur**.
+   **Güncelleme 2026-12-03 (CT):** AA-12 (`ct-owner-decisions-2026-12-02-04.md`) MVP-6 işleri için "origin/main'den kısa dal (P-5 deseni)" dedi; bu, yukarıdaki "tek çalışma dalı" cümlesinin yerini alır. Dal adı, taban ve CT kayıtlarının (bu WP, LL-1/LL-2, 3.6.0 öneri + yama) dala alınma yolu iş başlatılırken CT brifinde yazılır; o güne dek K-2 **açık**.
+   **Güncelleme 2026-12-04 (CT, K-2 kapandı):** dal `feature/sce/mod-0186-dl6-correlation-root`, taban `origin/main` `600d5ec27` (AA-12 kısa dal). Dalın ilk commit'i CT'nindir: bu WP'nin güncel hâli ve `ct-owner-decisions-2026-12-03-07.md` (LL-1…LL-4). Etiket / ff adımı uygulanmaz. 3.6.0 öneri + yama ve sürüm kararı `origin/main`'de. Worktree `C:/Users/Ali/erp-vnext-wt-0186-dl6` (LF, `core.autocrlf=false`). Push / PR yalnız Beste'nin açık onayıyla, modül bitince.
 3. **K-3 — Paket sha'sı:** `git show HEAD:execution/domains/supply-chain-execution/module-packs/MOD-0186-reverse-logistics.md | tr -d '\r' | sha256sum`
    → `f533773b…2229`; raporun ilk satırına yaz. Farklıysa **dur**.
 4. **K-4 — Onay satırı:** `approvals.tsv`'de bu paket yolu için **son** satır: 2. sütun `f533773b…2229`, 3. sütun `approve` (bugün `main`
@@ -112,10 +115,10 @@ kök kodları) ve O-R11-3 (ön okuma) temizliği; DL-5 (K2 onay iş akışı); G
 
 ## 2. Kararlar
 
-1. **Yamanın uygulanma zamanı — TBD (Beste).** CT önerisi: 3.6.0 yaması DL-6'nın servis değişikliğiyle **aynı commit'te** uygulanır
+1. **Yamanın uygulanma zamanı — KARARLANDI (Beste 2026-12-03, LL-1: CT önerisi kabul).** CT önerisi: 3.6.0 yaması DL-6'nın servis değişikliğiyle **aynı commit'te** uygulanır
    (MOD-0183 DL-8 deseni). Gerekçe: semver istisnasının (a) dayanağı "sunucu kodu artık göndermez"dir; sözleşmenin, sunucunun hâlâ gönderdiği
    bir kodu atladığı bir aralık olmamalı (karar kaydı "Açık kalanlar" 1. madde; öneri §3 son paragraf).
-2. **DocsPathGuard yeniden sabitlemesi — TBD (Beste); taslak hazır.** CT önerisi: 3.5.0 / 3.5.1 deseni — geliştirici `docs-path-authority.json`'a
+2. **DocsPathGuard yeniden sabitlemesi — KARARLANDI (Beste 2026-12-03, LL-2: evet).** CT önerisi: 3.5.0 / 3.5.1 deseni — geliştirici `docs-path-authority.json`'a
    dokunmaz; DL-6 commit'inden sonra `DocsPathGuardTests` 1 beklenen kırmızı verir (adıyla rapora); CT hemen ardından aynı hatta **ayrı
    commit**'le sahip kaydını (`mod0186-docs-path-shipment-bundle-360-repin-owner-decision-01.json` + `.md`) ve authority satırını yazar
    (`8f7564b3…e241` → `6024d3f0…d7bb`). Kırmızı pencere `main`'e çıkmaz. Taslak:

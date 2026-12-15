@@ -90,9 +90,13 @@ public sealed record AssignFinishedGoodGtinCommand(
     int ExpectedVersion,
     Guid OperationId,
     string Gtin)
-    : IRequest<Response<StockBehaviourResult>>, IAuditableCommand, IAuditMetadataProvider,
+    : IRequest<Response<StockBehaviourResult>>, IAuditableCommand, IAuditMetadataProvider, IAuditDetailsProvider,
       global::Diten.MdmService.Application.Features.ProductLegalEntityScopes.IProductLegalEntityScopeInventoryMutation
 {
+    // MOD-0290-FU07 §15 (AC-9): the GTIN before / after and the previous GTIN the ledger withdrew.
+    [System.Text.Json.Serialization.JsonIgnore]
+    public AuditDetails AuditDetails { get; } = new();
+
     public AuditMetadata GetAuditMetadata() => new(
         Category: AuditCategory.MasterData, Operation: AuditOperation.Assign,
         EntityType: "FinishedGood", SourceModule: "product-item-sku-master");

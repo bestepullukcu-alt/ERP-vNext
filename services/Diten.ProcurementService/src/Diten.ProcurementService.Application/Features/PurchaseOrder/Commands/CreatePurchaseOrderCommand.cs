@@ -12,7 +12,7 @@ namespace Diten.ProcurementService.Application.Features.PurchaseOrder.Commands;
 public sealed record CreatePurchaseOrderCommand(
     string SupplierId,
     string? RequisitionId,
-    string Currency,
+    string? Currency,
     List<PoLineInput>? Lines,
     string? SourceSystem,
     string? ExternalRef,

@@ -1,4 +1,5 @@
 using Diten.ProcurementService.Application.Common;
+using Diten.ProcurementService.Application.Features.Grn.PoLink;
 using Diten.ProcurementService.Domain.Entities;
 using Diten.ProcurementService.Domain.Repositories;
 using Diten.Shared.Core;
@@ -39,6 +40,9 @@ public sealed class GrnInventoryPostingService
     private readonly TimeProvider _clock;
     private readonly ILogger<GrnInventoryPostingService> _logger;
 
+    /// <summary>MOD-0142 DL-6 §8 (c): the order whose status the completion writes (resolved by DI; null only in the FU01-era test kit).</summary>
+    private readonly IPurchaseOrderRepository? _purchaseOrders;
+
     public GrnInventoryPostingService(
         IGrnRepository repository,
         IInventoryPostingClient inventory,
@@ -47,8 +51,10 @@ public sealed class GrnInventoryPostingService
         IUpstreamCallContext context,
         GrnPostingOptions options,
         TimeProvider clock,
-        ILogger<GrnInventoryPostingService> logger)
+        ILogger<GrnInventoryPostingService> logger,
+        IPurchaseOrderRepository? purchaseOrders = null)
     {
+        _purchaseOrders = purchaseOrders;
         _repository = repository;
         _inventory = inventory;
         _trace = trace;
@@ -71,7 +77,9 @@ public sealed class GrnInventoryPostingService
     /// (the request that writes it holds the lease), then lots and movements. The key index refusing the Draft surfaces as
     /// <see cref="GrnIdempotencyKeyConflictException"/> for the handler's single re-read.
     /// </summary>
-    public async Task<Response<GrnResponseDto>> StartNewAsync(GoodsReceipt draft, CancellationToken cancellationToken)
+    /// <remarks>MOD-0142 DL-6 §8 (e): with <paramref name="guard"/> (a receipt against a purchase order) the Draft is written in the
+    /// receipt-guard transaction; its refusal surfaces as <see cref="GrnReceiptGuardConflictException"/> for the handler.</remarks>
+    public async Task<Response<GrnResponseDto>> StartNewAsync(GoodsReceipt draft, CancellationToken cancellationToken, GrnReceiptGuardWrite? guard = null)
     {
         var location = await _locations.ValidateReceivingLocationAsync(draft.WarehouseId, draft.LocationId!, _ => Task.FromResult(true), cancellationToken);
         if (location != LocationCheckResult.Valid)
@@ -86,7 +94,7 @@ public sealed class GrnInventoryPostingService
         draft.ClaimToken = Guid.NewGuid().ToString("D");
         draft.ClaimExpiresAt = LeaseEnd();
 
-        var created = await _repository.CreateDraftAsync(draft, cancellationToken);
+        var created = guard is null ? await _repository.CreateDraftAsync(draft, cancellationToken) : await _repository.CreateDraftWithReceiptGuardAsync(draft, guard, cancellationToken);
         return await RunAttemptAsync(new Session(created, created.ClaimToken!, GrnPostingOrigin.Form, 201), cancellationToken);
     }
 
@@ -320,7 +328,15 @@ public sealed class GrnInventoryPostingService
         bool written;
         try
         {
-            written = await SaveAsync(session, release: true, final: true, cancellationToken);
+            // MOD-0142 DL-6 §8 (c): a receipt against a purchase order writes the order's status in this same transaction.
+            if (entity.PoId is not null && _purchaseOrders is not null)
+            {
+                written = await SaveFinalWithPurchaseOrderAsync(session, cancellationToken);
+            }
+            else
+            {
+                written = await SaveAsync(session, release: true, final: true, cancellationToken);
+            }
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
@@ -562,6 +578,14 @@ public sealed class GrnInventoryPostingService
         }
 
         return await _repository.SaveClaimedAsync(entity, entity.Version, session.Token, final, cancellationToken);
+    }
+
+    /// <summary>MOD-0142 DL-6 §8 (c): the final, released write together with the purchase order's status (one re-read + retry inside).</summary>
+    private Task<bool> SaveFinalWithPurchaseOrderAsync(Session session, CancellationToken cancellationToken)
+    {
+        session.Entity.ClaimToken = null;
+        session.Entity.ClaimExpiresAt = null;
+        return GrnPurchaseOrderStatusWriter.SaveFinalAsync(_repository, _purchaseOrders!, session.Entity, session.Token, cancellationToken);
     }
 
     /// <summary>§8.2 step 2b (r4, F-6@bdea9ecf): the renewal right before every upstream call. False → the call is not made.</summary>

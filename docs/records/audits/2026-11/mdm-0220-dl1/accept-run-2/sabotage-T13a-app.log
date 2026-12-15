@@ -1,0 +1,162 @@
+  Geri yüklenecek projeler belirleniyor...
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-6vhm-j9h7-f9gh güvenlik açığı var [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-gpwp-5797-mjff güvenlik açığı var [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj]
+  Geri yükleme için tüm projeler güncel.
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-6vhm-j9h7-f9gh güvenlik açığı var
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-gpwp-5797-mjff güvenlik açığı var
+  Diten.BuildingBlocks.BackgroundJobs -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.BackgroundJobs/bin/Debug/net8.0/Diten.BuildingBlocks.BackgroundJobs.dll
+  Diten.BuildingBlocks.Email -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.Email/bin/Debug/net8.0/Diten.BuildingBlocks.Email.dll
+  Diten.BuildingBlocks.Eventing -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.Eventing/bin/Debug/net8.0/Diten.BuildingBlocks.Eventing.dll
+  Diten.BuildingBlocks.InterfaceRegistry.Abstractions -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.InterfaceRegistry.Abstractions/bin/Debug/net8.0/Diten.BuildingBlocks.InterfaceRegistry.Abstractions.dll
+  Diten.BuildingBlocks.ListExport -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ListExport/bin/Debug/net8.0/Diten.BuildingBlocks.ListExport.dll
+  Diten.Platform.Common -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Platform.Common/src/Diten.Platform.Common/bin/Debug/net8.0/Diten.Platform.Common.dll
+  Diten.BuildingBlocks.Security.Secrets -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/bin/Debug/net8.0/Diten.BuildingBlocks.Security.Secrets.dll
+  Diten.MdmService.Domain -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Domain/bin/Debug/net8.0/Diten.MdmService.Domain.dll
+  Diten.BuildingBlocks.ModuleRegistration.Abstractions -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/bin/Debug/net8.0/Diten.BuildingBlocks.ModuleRegistration.Abstractions.dll
+  Diten.Platform.Contracts -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Platform.Contracts/bin/Debug/net8.0/Diten.Platform.Contracts.dll
+  Diten.Platform.Domain -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Platform/src/Diten.Platform.Domain/bin/Debug/net8.0/Diten.Platform.Domain.dll
+  Diten.Platform.Application -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Platform/src/Diten.Platform.Application/bin/Debug/net8.0/Diten.Platform.Application.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductMaster/Handlers/ProductMasterQueryHandler.cs(215,25): warning CS8620: 'IEnumerable<(int Bracket, ProductMasterRowKind Kind, string? CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)>' türündeki bağımsız değişken, başvuru türlerinin null atanabilirlik farklılıkları nedeniyle 'IEnumerable<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)> Enumerable.Concat<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)>(IEnumerable<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)> first, IEnumerable<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)> second)' içinde 'IEnumerable<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)>' türündeki 'second' parametresi için kullanılamaz. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/Diten.MdmService.Application.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/Handlers/CommandHandlers/CreateFinishedGoodDraftHandler.cs(131,24): warning CS8603: Olası null başvuru dönüşü. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/Diten.MdmService.Application.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/Workflow/LskuIdentityWorkflowProcessor.cs(542,17): warning CS8604: 'Task<ProductIdentityWorkflowTransportResult<ProductIdentityWorkflowStartResult>> IProductIdentityWorkflowClient.StartAsync(Guid tenantId, ProductIdentityWorkflowStartRequest request, string delegatedUserToken, CancellationToken cancellationToken = default(CancellationToken))' içindeki 'delegatedUserToken' parametresi için olası null başvuru bağımsız değişkeni. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/Diten.MdmService.Application.csproj]
+  Diten.MdmService.Application -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/bin/Debug/net8.0/Diten.MdmService.Application.dll
+  Diten.MdmService.Infrastructure -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Infrastructure/bin/Debug/net8.0/Diten.MdmService.Infrastructure.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/AuditIntentDeliveryRepository.cs(70,9): warning CS0618: 'MongoClientSettings.GuidRepresentation' artık kullanılmıyor: 'Configure serializers instead.' [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs(42,9): warning CS0618: 'MongoClientSettings.GuidRepresentation' artık kullanılmıyor: 'Configure serializers instead.' [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/GskuRepository.cs(40,12): warning CS8619: 'Task<Gsku>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<Gsku?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductLegalEntityScopeRolloutStateRepository.cs(357,51): warning CS8619: 'Task<ProductLegalEntityScopeRolloutState>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<ProductLegalEntityScopeRolloutState?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/GskuRepository.cs(530,12): warning CS8619: 'Task<Gsku>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<Gsku?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductDefinitionRevisionRepository.cs(28,12): warning CS8619: 'Task<ProductDefinitionRevision>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<ProductDefinitionRevision?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductDefinitionRevisionRepository.cs(57,12): warning CS8619: 'Task<ProductDefinitionRevision>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<ProductDefinitionRevision?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+  Diten.MdmService.Persistence -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/bin/Debug/net8.0/Diten.MdmService.Persistence.dll
+  Diten.MdmService.Api -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Api/bin/Debug/net8.0/Diten.MdmService.Api.dll
+  Diten.MdmService.Application.Tests -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll (.NETCoreApp,Version=v8.0) için test çalıştırması
+VSTest sürümü 17.11.1 (arm64)
+
+Test yürütmesi başlatılıyor, lütfen bekleyin...
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+[xUnit.net 00:00:03.97]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R05") [FAIL]
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R05") [709 ms]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 62
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:04.23]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on [FAIL]
+[xUnit.net 00:00:04.86]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R10") [FAIL]
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on [625 ms]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillOneTimeTests.cs:line 135
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillOneTimeTests.cs:line 150
+--- End of stack trace from previous location ---
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R10") [888 ms]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 62
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:05.44]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts [FAIL]
+[xUnit.net 00:00:05.71]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R02") [FAIL]
+[xUnit.net 00:00:05.82]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field [FAIL]
+[xUnit.net 00:00:05.95]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes [FAIL]
+[xUnit.net 00:00:06.28]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer [FAIL]
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts [1 s]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillOneTimeTests.cs:line 116
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillOneTimeTests.cs:line 121
+--- End of stack trace from previous location ---
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R02") [848 ms]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 62
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field [694 ms]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: 9
+Actual:   0
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillReceiptTests.cs:line 38
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillReceiptTests.cs:line 96
+--- End of stack trace from previous location ---
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes [508 ms]
+  Hata İletisi:
+   Assert.ThrowsAny() Failure: No exception was thrown
+Expected: typeof(System.Exception)
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillOneTimeTests.cs:line 73
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillOneTimeTests.cs:line 93
+--- End of stack trace from previous location ---
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer [461 ms]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: 1
+Actual:   0
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillReceiptTests.cs:line 119
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillReceiptTests.cs:line 125
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillReceiptTests.cs:line 125
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:06.67]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R01") [FAIL]
+[xUnit.net 00:00:06.87]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker [FAIL]
+[xUnit.net 00:00:07.17]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R04") [FAIL]
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R01") [572 ms]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 62
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker [486 ms]
+  Hata İletisi:
+   Assert.ThrowsAny() Failure: No exception was thrown
+Expected: typeof(System.Exception)
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillReceiptTests.cs:line 141
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillReceiptTests.cs:line 154
+--- End of stack trace from previous location ---
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R04") [500 ms]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 62
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:08.10]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R06") [FAIL]
+[xUnit.net 00:00:08.58]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R03") [FAIL]
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R06") [587 ms]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 62
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R03") [477 ms]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 62
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:09.31]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker [FAIL]
+  Başarısız Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker [382 ms]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: 9
+Actual:   0
+  Yığın İzleme:
+     at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 125
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 132
+--- End of stack trace from previous location ---
+Sonuç Dosyası: /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T13a-app.trx
+
+Başarısız! - Başarısız:    14, Başarılı:    77, Atlanan:     0, Toplam:    91, Süre: 8 s - Diten.MdmService.Application.Tests.dll (net8.0)

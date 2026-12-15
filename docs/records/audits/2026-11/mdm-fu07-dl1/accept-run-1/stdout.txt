@@ -1,0 +1,147 @@
+MDM-FU07-DL1 kabul kanıtı · betik execution/domains/master-data-management/work-packs/scripts/mdm_fu07_dl1_accept.py (sha256 7e57a31982cbfb0abb8c9b96816c88865c50507a5c73b55259ebb93d34824c37) · repo HEAD c6099ac97cb2b23c88c6e92c4319d85d2daf386e · --out-dir docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1
+kapsam: taban 52304dae3f8f · 61 yol · izinli dışı 0 · silinen 0 · tests izinsiz M 0 · 0220 kesişimi 0 · TUTTU
+statik: 42 / 42 · TUTTU
+sabotaj planı ön denetimi: 14 / 14 tamam
+== testler (taban)
+yük (taban app): 1 dakikalık 11.74 (eşik 12)
+dotnet test (taban app) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/tests-app.trx
+  taban app: dotnet çıkış 0 · 222 / 222 geçti · NotExecuted 0 · kalan: yok
+  taban app: YEŞİL
+yük (taban api): 1 dakikalık 24.45 (eşik 12)
+yük (taban api): 1 dakikalık 14.55 (eşik 12)
+yük (taban api): 1 dakikalık 9.18 (eşik 12)
+dotnet test (taban api) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/tests-api.trx
+  taban api: dotnet çıkış 0 · 347 / 348 geçti · NotExecuted 1 · kalan: yok
+  taban api: YEŞİL
+yük (taban arch): 1 dakikalık 27.93 (eşik 12)
+yük (taban arch): 1 dakikalık 15.78 (eşik 12)
+yük (taban arch): 1 dakikalık 9.63 (eşik 12)
+dotnet test (taban arch) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/tests-arch.trx
+  taban arch: dotnet çıkış 0 · 22 / 22 geçti · NotExecuted 0 · kalan: yok
+  taban arch: YEŞİL
+== sabotaj S1: (1) tekil dizinden `Retired`'ı çıkar → AC-2 (kısmi süzgeç yalnız Active)
+yük (sabotaj S1 api): 1 dakikalık 8.05 (eşik 12)
+dotnet test (sabotaj S1 api) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S1-api.trx
+  sabotaj S1 api: dotnet çıkış 1 · 346 / 348 geçti · NotExecuted 1 · kalan: H5
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductIdentifierRepository.cs (sha256 4a423572fdbf, bayt eşit)
+  sabotaj S1 api: beklenen H5 · görülen H5 · 346 / 348 · TUTTU
+== sabotaj S2: (2) kiracı süzgecini kaldır → AC-3 (defter deposunun bir okumasında TenantId koşulu)
+yük (sabotaj S2 api): 1 dakikalık 7.75 (eşik 12)
+dotnet test (sabotaj S2 api) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S2-api.trx
+  sabotaj S2 api: dotnet çıkış 1 · 346 / 348 geçti · NotExecuted 1 · kalan: H6
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductIdentifierRepository.cs (sha256 4a423572fdbf, bayt eşit)
+  sabotaj S2 api: beklenen H6 · görülen H6 · 346 / 348 · TUTTU
+== sabotaj S3: (3) atama işleyicisinden kapsam korumasını kaldır → AC-15
+yük (sabotaj S3 api): 1 dakikalık 7.64 (eşik 12)
+dotnet test (sabotaj S3 api) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S3-api.trx
+  sabotaj S3 api: dotnet çıkış 1 · 346 / 348 geçti · NotExecuted 1 · kalan: H10
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/ProductIdentifiers/Handlers/CommandHandlers/AssignProductIdentifierHandler.cs (sha256 df77bc50c2ef, bayt eşit)
+  sabotaj S3 api: beklenen H10 · görülen H10 · 346 / 348 · TUTTU
+== sabotaj S4: (4) tamamlamayı kaldır → AC-1
+yük (sabotaj S4 app): 1 dakikalık 21.94 (eşik 12)
+yük (sabotaj S4 app): 1 dakikalık 12.21 (eşik 12)
+yük (sabotaj S4 app): 1 dakikalık 8.39 (eşik 12)
+dotnet test (sabotaj S4 app) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S4-app.trx
+  sabotaj S4 app: dotnet çıkış 1 · 218 / 222 geçti · NotExecuted 0 · kalan: G1, G3
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Domain/ValueObjects/Gs1Rules.cs (sha256 234feca3cb9b, bayt eşit)
+  sabotaj S4 app: beklenen G1 · görülen G1, G3 · 218 / 222 · TUTTU
+yük (sabotaj S4 api): 1 dakikalık 12.18 (eşik 12)
+yük (sabotaj S4 api): 1 dakikalık 7.63 (eşik 12)
+dotnet test (sabotaj S4 api) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S4-api.trx
+  sabotaj S4 api: dotnet çıkış 1 · 345 / 348 geçti · NotExecuted 1 · kalan: H1, H9
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Domain/ValueObjects/Gs1Rules.cs (sha256 234feca3cb9b, bayt eşit)
+  sabotaj S4 api: beklenen H1 · görülen H1, H9 · 345 / 348 · TUTTU
+== sabotaj S5: (5) FG ucunda defter denetimini kaldır → AC-6 koli satırı — en küçük gerçekleşme (B4): defter ön denetimi VE defter dizin çakışmasının FG_GTIN_CONFLICT'e eşlenmesi birlikte kaldırılır
+yük (sabotaj S5 app): 1 dakikalık 8.76 (eşik 12)
+dotnet test (sabotaj S5 app) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S5-app.trx
+  sabotaj S5 app: dotnet çıkış 1 · 219 / 222 geçti · NotExecuted 0 · kalan: M2, M5, M3
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductStockBehaviourRepository.cs (sha256 c583effdc8b5, bayt eşit)
+  sabotaj S5 app: beklenen M5 · görülen M2, M5, M3 · 219 / 222 · TUTTU
+== sabotaj S6: (6) FG ucunda emekli GTIN'i serbest say → AC-6 emekli satırı — en küçük gerçekleşme (B4, B9): GTIN'i tutan satırın hedefi emekli FG ise (targetLifecycleStatus Retired; satırın Status'u ne olursa olsun) satır aynı işlemde geri çekilir ve atamaya izin verilir
+yük (sabotaj S6 app): 1 dakikalık 15.12 (eşik 12)
+yük (sabotaj S6 app): 1 dakikalık 15.85 (eşik 12)
+yük (sabotaj S6 app): 1 dakikalık 11.46 (eşik 12)
+dotnet test (sabotaj S6 app) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S6-app.trx
+  sabotaj S6 app: dotnet çıkış 1 · 221 / 222 geçti · NotExecuted 0 · kalan: M2
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductStockBehaviourRepository.cs (sha256 c583effdc8b5, bayt eşit)
+  sabotaj S6 app: beklenen M2 · görülen M2 · 221 / 222 · TUTTU
+== sabotaj S7: (7) FG ucunda işlemi iki ayrı yazıma böl → AC-6 atomiklik
+yük (sabotaj S7 app): 1 dakikalık 16.40 (eşik 12)
+yük (sabotaj S7 app): 1 dakikalık 12.30 (eşik 12)
+yük (sabotaj S7 app): 1 dakikalık 13.22 (eşik 12)
+yük (sabotaj S7 app): 1 dakikalık 8.21 (eşik 12)
+dotnet test (sabotaj S7 app) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S7-app.trx
+  sabotaj S7 app: dotnet çıkış 1 · 220 / 222 geçti · NotExecuted 0 · kalan: T1, T2
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductStockBehaviourRepository.cs (sha256 c583effdc8b5, bayt eşit)
+  sabotaj S7 app: beklenen T2 · görülen T1, T2 · 220 / 222 · TUTTU
+== sabotaj S8: (8) göçte "en son emekli" seçimini kaldır → AC-7
+yük (sabotaj S8 app): 1 dakikalık 13.76 (eşik 12)
+yük (sabotaj S8 app): 1 dakikalık 8.59 (eşik 12)
+dotnet test (sabotaj S8 app) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S8-app.trx
+  sabotaj S8 app: dotnet çıkış 0 · 222 / 222 geçti · NotExecuted 0 · kalan: yok
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/ProductIdentifiers/Handlers/CommandHandlers/MigrateFinishedGoodGtinsHandler.cs (sha256 252967fff653, bayt eşit)
+  sabotaj S8 app: beklenen N2 · görülen yok · 222 / 222 · TUTMADI
+== sabotaj S9: (9) LSKU `gtin`'ini defterden doldur → AC-8
+yük (sabotaj S9 api): 1 dakikalık 21.78 (eşik 12)
+yük (sabotaj S9 api): 1 dakikalık 11.40 (eşik 12)
+dotnet test (sabotaj S9 api) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S9-api.trx
+  sabotaj S9 api: dotnet çıkış 1 · 346 / 348 geçti · NotExecuted 1 · kalan: C2
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductMaster/ProductMasterContract.cs (sha256 e4fbf78841d1, bayt eşit)
+  sabotaj S9 api: beklenen C2 · görülen C2 · 346 / 348 · TUTTU
+== sabotaj S10: (10) FG taslak iptalinde yalnız satış kutusu satırını geri çek → AC-17
+yük (sabotaj S10 app): 1 dakikalık 13.56 (eşik 12)
+yük (sabotaj S10 app): 1 dakikalık 10.26 (eşik 12)
+dotnet test (sabotaj S10 app) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S10-app.trx
+  sabotaj S10 app: dotnet çıkış 1 · 221 / 222 geçti · NotExecuted 0 · kalan: T4
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/FinishedGoodRepository.cs (sha256 f6ed1e060bc2, bayt eşit)
+  sabotaj S10 app: beklenen T4 · görülen T4 · 221 / 222 · TUTTU
+== sabotaj S11: (11) önek denetiminde emekli önekleri say → AC-18
+yük (sabotaj S11 api): 1 dakikalık 8.65 (eşik 12)
+dotnet test (sabotaj S11 api) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S11-api.trx
+  sabotaj S11 api: dotnet çıkış 1 · 346 / 348 geçti · NotExecuted 1 · kalan: H13
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/ProductIdentifiers/Handlers/CommandHandlers/AssignProductIdentifierHandler.cs (sha256 df77bc50c2ef, bayt eşit)
+  sabotaj S11 api: beklenen H13 · görülen H13 · 346 / 348 · TUTTU
+== sabotaj S12: (12) defter deposunda dizin hazırlık denetimini kaldır → AC-20
+yük (sabotaj S12 app): 1 dakikalık 12.57 (eşik 12)
+yük (sabotaj S12 app): 1 dakikalık 8.10 (eşik 12)
+dotnet test (sabotaj S12 app) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S12-app.trx
+  sabotaj S12 app: dotnet çıkış 1 · 220 / 222 geçti · NotExecuted 0 · kalan: I1, I2
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductIdentifierRepository.cs (sha256 4a423572fdbf, bayt eşit)
+  sabotaj S12 app: beklenen I1 · görülen I1, I2 · 220 / 222 · TUTTU
+== sabotaj S13: (13) göçte satırı MediatR'sız doğrudan yaz → AC-9 (`AuditTrailStandardTests` / `ProductIdentifierAuditTests`)
+yük (sabotaj S13 api): 1 dakikalık 12.66 (eşik 12)
+yük (sabotaj S13 api): 1 dakikalık 8.98 (eşik 12)
+dotnet test (sabotaj S13 api) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S13-api.trx
+  sabotaj S13 api: dotnet çıkış 1 · 346 / 348 geçti · NotExecuted 1 · kalan: A2
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Api/Services/ProductIdentifiers/ProductIdentifierMigrationRunner.cs (sha256 754e41bbb4da, bayt eşit)
+  sabotaj S13 api: beklenen A2 · görülen A2 · 346 / 348 · TUTTU
+== sabotaj S14: (14) LSKU iptalinde geri çekmeyi işleyiciye, işlem dışına taşı → AC-17 atomiklik — en küçük gerçekleşme (B4): geri çekme LskuRepository.CancelDraftAsync işleminden çıkarılır ve CancelLskuDraftHandler'da depo çağrısından ÖNCE, ayrı yazımla yapılır
+yük (sabotaj S14 app): 1 dakikalık 13.73 (eşik 12)
+yük (sabotaj S14 app): 1 dakikalık 8.60 (eşik 12)
+dotnet test (sabotaj S14 app) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S14-app.trx
+  sabotaj S14 app: dotnet çıkış 1 · 221 / 222 geçti · NotExecuted 0 · kalan: T7
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LskuRepository.cs (sha256 b7b3f0ec23fb, bayt eşit)
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/Lifecycle/Handlers/CommandHandlers/CancelLskuDraftHandler.cs (sha256 3a742c6def1c, bayt eşit)
+  sabotaj S14 app: beklenen T7 · görülen T7 · 221 / 222 · TUTTU
+== testler (son)
+yük (son app): 1 dakikalık 18.36 (eşik 12)
+yük (son app): 1 dakikalık 11.36 (eşik 12)
+dotnet test (son app) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/tests-final-app.trx
+  son app: dotnet çıkış 0 · 222 / 222 geçti · NotExecuted 0 · kalan: yok
+  son app: YEŞİL
+yük (son api): 1 dakikalık 15.99 (eşik 12)
+yük (son api): 1 dakikalık 12.59 (eşik 12)
+yük (son api): 1 dakikalık 12.08 (eşik 12)
+yük (son api): 1 dakikalık 7.77 (eşik 12)
+dotnet test (son api) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/tests-final-api.trx
+  son api: dotnet çıkış 0 · 347 / 348 geçti · NotExecuted 1 · kalan: yok
+  son api: YEŞİL
+yük (son arch): 1 dakikalık 7.34 (eşik 12)
+dotnet test (son arch) → docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/tests-final-arch.trx
+  son arch: dotnet çıkış 0 · 22 / 22 geçti · NotExecuted 0 · kalan: yok
+  son arch: YEŞİL
+known_failures mdm-app: çıkış 0
+known_failures mdm-api: çıkış 0
+known_failures TenantArchitecture.ArchitectureTests: çıkış 0
+ÖZET: AC-1=GEÇTİ, AC-2=GEÇTİ, AC-3=GEÇTİ, AC-4=GEÇTİ, AC-5=GEÇTİ, AC-6=GEÇTİ, AC-7=KALDI, AC-8=GEÇTİ, AC-9=GEÇTİ, AC-10=KALDI, AC-15=GEÇTİ, AC-16=GEÇTİ, AC-17=GEÇTİ, AC-18=GEÇTİ, AC-20=GEÇTİ, KAPSAM=GEÇTİ, STATİK=GEÇTİ, KNOWN_FAILURES=GEÇTİ
+SONUÇ: KIRMIZI — AC-7 kaldı, AC-10 kaldı

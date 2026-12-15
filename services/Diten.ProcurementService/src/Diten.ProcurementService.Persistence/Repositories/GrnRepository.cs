@@ -338,4 +338,204 @@ public sealed class GrnRepository : IGrnRepository
             Builders<GoodsReceipt>.Filter.Eq(x => x.TenantId, (Guid?)_tenantId),
             Builders<GoodsReceipt>.Filter.Eq(x => x.LegalEntityId, (Guid?)_legalEntityId),
             Builders<GoodsReceipt>.Filter.Eq(x => x.IsDeleted, false));
+
+    // ── MOD-0142 DL-6 (sipariş bağı; §8 (c), (e)) ───────────────────────────────────────────────────────────────────
+    // The order collection is written ONLY here and ONLY Status / Version / UpdatedAt, tenant + company + live + version
+    // conditional (§6: MOD-0141's files are not changed). The guard collection belongs to the GRN.
+
+    private IMongoCollection<GrnPoReceiptGuard> Guards
+        => _goodsReceipts.Database.GetCollection<GrnPoReceiptGuard>(GrnIndexConfiguration.ReceiptGuardCollectionName);
+
+    private IMongoCollection<PurchaseOrder> PurchaseOrders
+        => _goodsReceipts.Database.GetCollection<PurchaseOrder>(RequisitionPoIndexConfiguration.PurchaseOrderCollectionName);
+
+    public async Task<int?> GetReceiptGuardVersionAsync(string poId, CancellationToken cancellationToken = default)
+    {
+        var guard = await Guards.Find(GuardFilter(poId)).FirstOrDefaultAsync(cancellationToken);
+        return guard?.Version;
+    }
+
+    public async Task<GoodsReceipt> CreateDraftWithReceiptGuardAsync(GoodsReceipt entity, GrnReceiptGuardWrite guard, CancellationToken cancellationToken = default)
+    {
+        entity.TenantId = _tenantId;
+        entity.LegalEntityId = _legalEntityId;
+        entity.CreatedAt = DateTimeOffset.UtcNow;
+        entity.UpdatedAt = DateTimeOffset.UtcNow;
+        entity.IsDeleted = false;
+
+        try
+        {
+            // §8 (e): the versions were read ONCE, outside; a driver retry of this callback (WriteConflict) re-runs only the
+            // conditional writes — the expected versions no longer hold and the answer is the conflict, never a recount.
+            // NO central-audit enlistment here: the command's one row is filed by the completion (FU01 CompleteAsync).
+            using var session = await _client.StartSessionAsync(cancellationToken: cancellationToken);
+            await session.WithTransactionAsync(async (s, ct) =>
+            {
+                var now = DateTimeOffset.UtcNow;
+                if (guard.ExpectedGuardVersion is null)
+                {
+                    try
+                    {
+                        await Guards.InsertOneAsync(s, new GrnPoReceiptGuard
+                        {
+                            Id = GrnPoReceiptGuard.IdOf(_tenantId, _legalEntityId, guard.PoId),
+                            TenantId = _tenantId,
+                            LegalEntityId = _legalEntityId,
+                            PoId = guard.PoId,
+                            Version = 1,
+                            UpdatedAt = now
+                        }, cancellationToken: ct);
+                    }
+                    catch (MongoWriteException ex) when (ex.WriteError?.Category == ServerErrorCategory.DuplicateKey)
+                    {
+                        throw new ReceiptGuardNotTakenException();
+                    }
+                }
+                else
+                {
+                    var taken = await Guards.UpdateOneAsync(s,
+                        Builders<GrnPoReceiptGuard>.Filter.And(GuardFilter(guard.PoId),
+                            Builders<GrnPoReceiptGuard>.Filter.Eq(x => x.Version, guard.ExpectedGuardVersion.Value)),
+                        Builders<GrnPoReceiptGuard>.Update.Inc(x => x.Version, 1).Set(x => x.UpdatedAt, now),
+                        cancellationToken: ct);
+                    if (taken.ModifiedCount == 0)
+                    {
+                        throw new ReceiptGuardNotTakenException();
+                    }
+                }
+
+                // H-6: the order's version + 1 at the version rule (a) read — a cancel / close written in between makes this 0.
+                var order = await PurchaseOrders.UpdateOneAsync(s,
+                    PurchaseOrderFilter(guard.PurchaseOrderId, guard.ExpectedPurchaseOrderVersion),
+                    Builders<PurchaseOrder>.Update.Inc(x => x.Version, 1).Set(x => x.UpdatedAt, (DateTimeOffset?)now),
+                    cancellationToken: ct);
+                if (order.ModifiedCount == 0)
+                {
+                    throw new ReceiptGuardNotTakenException();
+                }
+
+                try
+                {
+                    await _goodsReceipts.InsertOneAsync(s, entity, cancellationToken: ct);
+                }
+                catch (MongoWriteException ex) when (ex.WriteError?.Category == ServerErrorCategory.DuplicateKey
+                                                     && ex.Message.Contains("ux_tenant_le_idempotencykey", StringComparison.Ordinal))
+                {
+                    // FU01's path, unchanged: the key index refused the Draft.
+                    throw new GrnIdempotencyKeyConflictException(ex);
+                }
+
+                return true;
+            }, cancellationToken: cancellationToken);
+
+            return entity;
+        }
+        catch (ReceiptGuardNotTakenException)
+        {
+            throw new GrnReceiptGuardConflictException();
+        }
+        catch (MongoException ex) when (IsTransientConflict(ex) || IsDuplicateKeyOf(ex, GrnIndexConfiguration.ReceiptGuardUniqueIndexName))
+        {
+            throw new GrnReceiptGuardConflictException(ex);
+        }
+    }
+
+    public async Task<bool> SaveClaimedWithPurchaseOrderAsync(
+        GoodsReceipt entity, int expectedVersion, string claimToken, GrnPurchaseOrderStatusWrite purchaseOrder, CancellationToken cancellationToken = default)
+    {
+        entity.TenantId = _tenantId;
+        entity.LegalEntityId = _legalEntityId;
+        entity.UpdatedAt = DateTimeOffset.UtcNow;
+
+        var filter = Builders<GoodsReceipt>.Filter.And(
+            TenantFilter(),
+            Builders<GoodsReceipt>.Filter.Eq(x => x.Id, entity.Id),
+            Builders<GoodsReceipt>.Filter.Eq(x => x.Version, expectedVersion),
+            Builders<GoodsReceipt>.Filter.Eq(x => x.ClaimToken, claimToken));
+
+        var orderFilter = Builders<PurchaseOrder>.Filter.And(
+            PurchaseOrderFilter(purchaseOrder.PurchaseOrderId, purchaseOrder.ExpectedVersion),
+            Builders<PurchaseOrder>.Filter.In(x => x.Status, new[] { PoStatus.Approved, PoStatus.PartiallyReceived, PoStatus.Received }));
+        var orderUpdate = Builders<PurchaseOrder>.Update
+            .Set(x => x.Status, purchaseOrder.Status)
+            .Inc(x => x.Version, 1)
+            .Set(x => x.UpdatedAt, (DateTimeOffset?)DateTimeOffset.UtcNow);
+
+        entity.Version = expectedVersion + 1;
+        try
+        {
+            // The GRN's final state, the order's status / version and the command's central-audit row: one transaction.
+            var written = await InTransactionAsync(entity.Id, async (s, ct) =>
+            {
+                if ((await _goodsReceipts.ReplaceOneAsync(s, filter, entity, cancellationToken: ct)).ModifiedCount == 0)
+                {
+                    return false;
+                }
+
+                if ((await PurchaseOrders.UpdateOneAsync(s, orderFilter, orderUpdate, cancellationToken: ct)).ModifiedCount == 0)
+                {
+                    throw new PurchaseOrderNotTakenException();
+                }
+
+                return true;
+            }, cancellationToken);
+
+            if (!written)
+            {
+                entity.Version = expectedVersion;
+            }
+
+            return written;
+        }
+        catch (PurchaseOrderNotTakenException)
+        {
+            entity.Version = expectedVersion;
+            throw new GrnPurchaseOrderWriteConflictException();
+        }
+        catch (MongoException ex) when (IsTransientConflict(ex))
+        {
+            entity.Version = expectedVersion;
+            throw new GrnPurchaseOrderWriteConflictException(ex);
+        }
+        catch
+        {
+            entity.Version = expectedVersion;
+            throw;
+        }
+    }
+
+    private FilterDefinition<GrnPoReceiptGuard> GuardFilter(string poId)
+        => Builders<GrnPoReceiptGuard>.Filter.And(
+            Builders<GrnPoReceiptGuard>.Filter.Eq(x => x.TenantId, _tenantId),
+            Builders<GrnPoReceiptGuard>.Filter.Eq(x => x.LegalEntityId, _legalEntityId),
+            Builders<GrnPoReceiptGuard>.Filter.Eq(x => x.PoId, poId));
+
+    /// <summary>The order as it was read: tenant + company + live + id + version.</summary>
+    private FilterDefinition<PurchaseOrder> PurchaseOrderFilter(Guid id, int expectedVersion)
+        => Builders<PurchaseOrder>.Filter.And(
+            Builders<PurchaseOrder>.Filter.Eq(x => x.TenantId, (Guid?)_tenantId),
+            Builders<PurchaseOrder>.Filter.Eq(x => x.LegalEntityId, (Guid?)_legalEntityId),
+            Builders<PurchaseOrder>.Filter.Eq(x => x.IsDeleted, false),
+            Builders<PurchaseOrder>.Filter.Eq(x => x.Id, id),
+            Builders<PurchaseOrder>.Filter.Eq(x => x.Version, expectedVersion));
+
+    /// <summary>A WriteConflict (112) / TransientTransactionError left after the driver's own retries of the transaction.</summary>
+    private static bool IsTransientConflict(MongoException ex)
+        => ex.HasErrorLabel("TransientTransactionError") || ex is MongoCommandException { Code: 112 };
+
+    private static bool IsDuplicateKeyOf(MongoException ex, string indexName) => ex switch
+    {
+        MongoWriteException w => w.WriteError?.Category == ServerErrorCategory.DuplicateKey && w.Message.Contains(indexName, StringComparison.Ordinal),
+        MongoBulkWriteException b => b.WriteErrors.Any(e => e.Category == ServerErrorCategory.DuplicateKey) && b.Message.Contains(indexName, StringComparison.Ordinal),
+        MongoCommandException c => c.Code == 11000 && c.Message.Contains(indexName, StringComparison.Ordinal),
+        _ => false
+    };
+
+    private sealed class ReceiptGuardNotTakenException : Exception
+    {
+    }
+
+    private sealed class PurchaseOrderNotTakenException : Exception
+    {
+    }
 }

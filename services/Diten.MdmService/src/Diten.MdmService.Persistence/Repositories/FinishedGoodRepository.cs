@@ -1,4 +1,5 @@
 using Diten.MdmService.Application.Common;
+using Diten.MdmService.Application.Features.ProductItemSkuMaster.ProductIdentifiers;
 using Diten.MdmService.Domain.Entities;
 using Diten.MdmService.Domain.Enums;
 using Diten.MdmService.Domain.Repositories;
@@ -20,8 +21,10 @@ public sealed class FinishedGoodRepository : IFinishedGoodRepository
     private readonly IMongoCollection<ProductDefinitionRevision> _revisions;
     private readonly IMongoCollection<CodeReservation> _reservations;
     private readonly Guid _tenantId;
+    private readonly ProductIdentifierRepository _ledger;
 
-    public FinishedGoodRepository(IMongoDatabase database, ITenantContext tenantContext)
+    public FinishedGoodRepository(
+        IMongoDatabase database, ITenantContext tenantContext, BrandProductStoreOptions? storeOptions = null)
     {
         _finishedGoods = database.GetCollection<FinishedGood>(CollectionName);
         _creationAttempts = database.GetCollection<FinishedGoodCreationAttempt>(CreationAttemptCollectionName);
@@ -31,7 +34,15 @@ public sealed class FinishedGoodRepository : IFinishedGoodRepository
         _reservations = database.GetCollection<CodeReservation>("mdm_code_reservations");
         _tenantId = tenantContext.TenantId;
         EnsureIndexes();
+        _ledger = new ProductIdentifierRepository(database, tenantContext, storeOptions);
     }
+
+    /// <summary>
+    /// MOD-0290-FU07 (the <see cref="BeforeReservationWriteForTests"/> twin): tests only — runs inside the draft cancel's
+    /// transaction after the ledger withdrawals and before the Finished Good write. Internal, null by default, no
+    /// configuration path; only the test assemblies see it (InternalsVisibleTo).
+    /// </summary>
+    internal Func<Task>? BeforeSecondWriteForTests { get; set; }
 
     public async Task<FinishedGoodCreationAttemptResult> BindCreationAttemptAsync(
         Guid gskuId,
@@ -545,6 +556,8 @@ public sealed class FinishedGoodRepository : IFinishedGoodRepository
         {
             return new(false, null, "FINISHED_GOOD_DRAFT_CANCEL_CONTRACT_INVALID");
         }
+        // MOD-0290-FU07 K-15: the cancel withdraws the draft's ledger rows — refused whole while the ledger is not ready.
+        if (!_ledger.Ready) return new(false, null, ProductIdentifierCodes.StoreUnavailable);
 
         // Not Eq(IsDeleted, false) / Eq(DraftCancellation, null) on purpose: a document written before a field existed
         // has no such field — Ne(true) and Eq(null) both match a missing field (FG FIX1 legacy rule).
@@ -570,12 +583,31 @@ public sealed class FinishedGoodRepository : IFinishedGoodRepository
         // value it gave back as ReleasedGtin, so it stays traceable to the record that held it. Read AT the expected
         // version: the version check pins it (a GTIN change moves the version), so this is exactly the value the write
         // below unsets; the cancel's filter is not touched.
-        var atExpectedVersion = await _finishedGoods.Find(filter).FirstOrDefaultAsync(cancellationToken);
-        if (atExpectedVersion?.Gtin is { } releasedGtin)
-            update = update.Set(x => x.ReleasedGtin, releasedGtin);
-        var written = await _finishedGoods.FindOneAndUpdateAsync(filter, update,
-            new FindOneAndUpdateOptions<FinishedGood> { ReturnDocument = ReturnDocument.After }, cancellationToken);
-        if (written is not null) return new(true, written);
+        // MOD-0290-FU07 (pack §12, N-2): the draft's every ACTIVE ledger row (sales box, case, pallet) is withdrawn in
+        // the SAME transaction as the cancel — never in the handler, never apart.
+        var cancelled = await _ledger.TransactAsync<FinishedGoodDraftCancelResult?>(async session =>
+        {
+            var atExpectedVersion = await (session is null ? _finishedGoods.Find(filter) : _finishedGoods.Find(session, filter))
+                .FirstOrDefaultAsync(cancellationToken);
+            var cancel = update;
+            if (atExpectedVersion?.Gtin is { } releasedGtin)
+                cancel = cancel.Set(x => x.ReleasedGtin, releasedGtin);
+            if (atExpectedVersion is not null)
+            {
+                var rows = await _ledger.ActiveRowsOfTargetAsync(session, ProductIdentifierTargetKind.FinishedGood, id,
+                    cancellationToken);
+                foreach (var row in rows)
+                    await _ledger.WithdrawInAsync(session, row, ProductIdentifierCodes.WithdrawnFinishedGoodDraftCancelled,
+                        cancellation.OperationId, auditIntent.TimestampUtc, cancellationToken);
+            }
+            if (BeforeSecondWriteForTests is { } hook) await hook();
+            var options = new FindOneAndUpdateOptions<FinishedGood> { ReturnDocument = ReturnDocument.After };
+            var written = session is null
+                ? await _finishedGoods.FindOneAndUpdateAsync(filter, cancel, options, cancellationToken)
+                : await _finishedGoods.FindOneAndUpdateAsync(session, filter, cancel, options, cancellationToken);
+            return written is null ? (false, null) : (true, new FinishedGoodDraftCancelResult(true, written));
+        }, new FinishedGoodDraftCancelResult(false, null, ProductIdentifierCodes.StoreUnavailable), cancellationToken);
+        if (cancelled is not null) return cancelled;
 
         var current = await _finishedGoods.Find(target).FirstOrDefaultAsync(cancellationToken);
         if (current is null) return new(false, null, "FINISHED_GOOD_NOT_FOUND");

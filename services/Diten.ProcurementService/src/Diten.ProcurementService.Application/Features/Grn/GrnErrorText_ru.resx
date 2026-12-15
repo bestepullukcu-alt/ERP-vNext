@@ -60,4 +60,16 @@
   <data name="Grn.Error.GRN_POSTING_ATTEMPTS_EXHAUSTED" xml:space="preserve">
     <value>Для этой приёмки достигнуто максимальное число попыток проведения.</value>
   </data>
+  <data name="Grn.Error.PO_NOT_RECEIVABLE" xml:space="preserve">
+    <value>Заказ закрыт для приёмки. Принимать можно только по утверждённому или частично полученному заказу.</value>
+  </data>
+  <data name="Grn.Error.PO_LINE_MISMATCH" xml:space="preserve">
+    <value>Строка не совпадает со строкой заказа. Выберите строку заказа; товар, SKU и единица должны совпадать со строкой заказа.</value>
+  </data>
+  <data name="Grn.Error.PO_QUANTITY_EXCEEDED" xml:space="preserve">
+    <value>Количество превышает остаток к приёмке по строке заказа. Уменьшите количество; исправление делается сторнированием.</value>
+  </data>
+  <data name="Grn.Error.CONFLICT" xml:space="preserve">
+    <value>Приёмки по этому заказу изменились одновременно. Повторите попытку.</value>
+  </data>
 </root>

@@ -1,0 +1,205 @@
+  Geri yüklenecek projeler belirleniyor...
+  Geri yükleme için tüm projeler güncel.
+  Diten.BuildingBlocks.ModuleRegistration.Abstractions -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/bin/Debug/net8.0/Diten.BuildingBlocks.ModuleRegistration.Abstractions.dll
+  Diten.MdmService.Domain -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Domain/bin/Debug/net8.0/Diten.MdmService.Domain.dll
+  Diten.BuildingBlocks.Security.Secrets -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/bin/Debug/net8.0/Diten.BuildingBlocks.Security.Secrets.dll
+  Diten.BuildingBlocks.ListExport -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ListExport/bin/Debug/net8.0/Diten.BuildingBlocks.ListExport.dll
+  Diten.MdmService.Application -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/bin/Debug/net8.0/Diten.MdmService.Application.dll
+  Diten.MdmService.Persistence -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/bin/Debug/net8.0/Diten.MdmService.Persistence.dll
+  Diten.MdmService.Infrastructure -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Infrastructure/bin/Debug/net8.0/Diten.MdmService.Infrastructure.dll
+  Diten.MdmService.Api -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Api/bin/Debug/net8.0/Diten.MdmService.Api.dll
+  Diten.MdmService.Api.Tests -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll (.NETCoreApp,Version=v8.0) için test çalıştırması
+VSTest sürümü 17.11.1 (arm64)
+
+Test yürütmesi başlatılıyor, lütfen bekleyin...
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+[xUnit.net 00:00:16.16]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: 1
+Actual:   0
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateObservabilityTests.cs:line 145
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateObservabilityTests.cs:line 165
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:33.62]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures [17 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   OK
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateObservabilityTests.cs:line 37
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateObservabilityTests.cs:line 51
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:36.30]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   OK
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 121
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 126
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:38.86]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G04") [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G04") [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   OK
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 83
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:41.43]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G07") [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G07") [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   Conflict
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 83
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:44.24]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G08") [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G08") [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   NoContent
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 83
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:48.48]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G03") [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G03") [4 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   OK
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 83
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:51.08]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G02") [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G02") [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   OK
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 83
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:53.65]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G09") [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G09") [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   NoContent
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 83
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:56.25]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G06") [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G06") [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   NoContent
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 83
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:59.02]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G10") [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G10") [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   NoContent
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 83
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:01.91]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G05") [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G05") [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   Created
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 83
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:04.75]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G01") [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: "G01") [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   OK
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 83
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(String gatedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:07.42]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   OK
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 167
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 187
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:11.60]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill [4 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 217
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 231
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:15.73]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending [4 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   InternalServerError
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 203
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 204
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:18.45]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: ServiceUnavailable
+Actual:   OK
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.AssertPendingAsync(HttpResponseMessage response) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 119
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 138
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 154
+--- End of stack trace from previous location ---
+Sonuç Dosyası: /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7c-api.trx
+
+Başarısız! - Başarısız:    17, Başarılı:    41, Atlanan:     0, Toplam:    58, Süre: 1 m 38 s - Diten.MdmService.Api.Tests.dll (net8.0)

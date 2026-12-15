@@ -60,4 +60,16 @@
   <data name="Grn.Error.GRN_POSTING_ATTEMPTS_EXHAUSTED" xml:space="preserve">
     <value>Bu mal kabul en yüksek kayıt denemesi sayısına ulaştı.</value>
   </data>
+  <data name="Grn.Error.PO_NOT_RECEIVABLE" xml:space="preserve">
+    <value>Sipariş mal kabule açık değil. Yalnız onaylı ya da kısmen teslim alınmış siparişe mal kabul yapılabilir.</value>
+  </data>
+  <data name="Grn.Error.PO_LINE_MISMATCH" xml:space="preserve">
+    <value>Bir satır siparişin satırıyla uyuşmuyor. Sipariş satırını seçin; ürün, SKU ve birim sipariş satırınınki olmalı.</value>
+  </data>
+  <data name="Grn.Error.PO_QUANTITY_EXCEEDED" xml:space="preserve">
+    <value>Miktar, sipariş satırında teslim alınmayı bekleyen miktarı aşıyor. Miktarı azaltın; düzeltme ters kayıtla yapılır.</value>
+  </data>
+  <data name="Grn.Error.CONFLICT" xml:space="preserve">
+    <value>Bu siparişin mal kabulleri aynı anda değişti. Yeniden deneyin.</value>
+  </data>
 </root>

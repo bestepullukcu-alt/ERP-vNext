@@ -1,0 +1,369 @@
+{
+ "başlık": "AC-T4 (MDM WP kısmı) — regresyon dumanı; uyumluluk kanıtı değildir",
+ "not": "Bu testler kendi gövdelerini kurar, MdmService'i çağırmaz; DTO bozulsa da yeşil kalır. Kabul şartı değildir (kabul şartı LegalEntityLookupConsumerReadFormTests ve S5 / S6). Test dosyası değişmeden koşuldu.",
+ "koşular": {
+  "manufacturing": {
+   "komut": [
+    "DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod",
+    "dotnet",
+    "test",
+    "services/Diten.ManufacturingService/tests/Diten.ManufacturingService.Tests/Diten.ManufacturingService.Tests.csproj",
+    "--filter",
+    "FullyQualifiedName~MdmLegalEntityReferenceValidatorTests",
+    "--logger",
+    "trx;LogFileName=docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-manufacturing.trx"
+   ],
+   "çıkış": 0,
+   "süre_sn": 7.8,
+   "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-manufacturing.trx",
+   "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-manufacturing.log",
+   "trx_okundu": true,
+   "derleme_hatası": false,
+   "owned_test_mongo": [],
+   "toplam": 11,
+   "geçen": 11,
+   "not_executed": 0,
+   "kalan": [],
+   "trx_sayaçları": {
+    "total": "11",
+    "executed": "11",
+    "passed": "11",
+    "failed": "0",
+    "notExecuted": "0"
+   },
+   "testler": [
+    {
+     "ad": "Diten.ManufacturingService.Tests.Tenancy.MdmLegalEntityReferenceValidatorTests.A_different_id_echoed_back_is_not_proof",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.ManufacturingService.Tests.Tenancy.MdmLegalEntityReferenceValidatorTests.Mdm_answer_maps_fail_closed(status: 200, state: \"ACTIVE\", referenceable: False, expected: NotReferenceable)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.ManufacturingService.Tests.Tenancy.MdmLegalEntityReferenceValidatorTests.Mdm_answer_maps_fail_closed(status: 200, state: \"ACTIVE\", referenceable: True, expected: Valid)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.ManufacturingService.Tests.Tenancy.MdmLegalEntityReferenceValidatorTests.Mdm_answer_maps_fail_closed(status: 200, state: \"SUSPENDED\", referenceable: True, expected: NotReferenceable)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.ManufacturingService.Tests.Tenancy.MdmLegalEntityReferenceValidatorTests.Mdm_answer_maps_fail_closed(status: 400, state: \"\", referenceable: False, expected: Unavailable)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.ManufacturingService.Tests.Tenancy.MdmLegalEntityReferenceValidatorTests.Mdm_answer_maps_fail_closed(status: 403, state: \"\", referenceable: False, expected: Unavailable)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.ManufacturingService.Tests.Tenancy.MdmLegalEntityReferenceValidatorTests.Mdm_answer_maps_fail_closed(status: 404, state: \"\", referenceable: False, expected: NotReferenceable)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.ManufacturingService.Tests.Tenancy.MdmLegalEntityReferenceValidatorTests.Mdm_answer_maps_fail_closed(status: 500, state: \"\", referenceable: False, expected: Unavailable)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.ManufacturingService.Tests.Tenancy.MdmLegalEntityReferenceValidatorTests.One_transient_failure_is_retried_two_are_unavailable",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.ManufacturingService.Tests.Tenancy.MdmLegalEntityReferenceValidatorTests.The_callers_token_tenant_and_correlation_travel_through_the_gateway_path",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.ManufacturingService.Tests.Tenancy.MdmLegalEntityReferenceValidatorTests.Unreachable_is_unavailable_never_valid",
+     "sonuç": "Passed"
+    }
+   ],
+   "dotnet_çıkış": 0,
+   "yük_1dk": 9.39,
+   "proje": "services/Diten.ManufacturingService/tests/Diten.ManufacturingService.Tests/Diten.ManufacturingService.Tests.csproj",
+   "süzgeç": "FullyQualifiedName~MdmLegalEntityReferenceValidatorTests",
+   "yeşil": true
+  },
+  "supplychain": {
+   "komut": [
+    "DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod",
+    "dotnet",
+    "test",
+    "services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Diten.SupplyChainService.Tests.csproj",
+    "--filter",
+    "FullyQualifiedName~LegalEntityScopeValidatorTests",
+    "--logger",
+    "trx;LogFileName=docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-supplychain.trx"
+   ],
+   "çıkış": 0,
+   "süre_sn": 8.2,
+   "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-supplychain.trx",
+   "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-supplychain.log",
+   "trx_okundu": true,
+   "derleme_hatası": false,
+   "owned_test_mongo": [],
+   "toplam": 16,
+   "geçen": 16,
+   "not_executed": 0,
+   "kalan": [],
+   "trx_sayaçları": {
+    "total": "16",
+    "executed": "16",
+    "passed": "16",
+    "failed": "0",
+    "notExecuted": "0"
+   },
+   "testler": [
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.EmptyIdentifiersOrBlankToken_AreRejectedBeforeAnyCall",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.EveryOtherStatus_IsUnavailable_NeverValid(status: BadGateway)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.EveryOtherStatus_IsUnavailable_NeverValid(status: BadRequest)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.EveryOtherStatus_IsUnavailable_NeverValid(status: Forbidden)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.EveryOtherStatus_IsUnavailable_NeverValid(status: InternalServerError)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.EveryOtherStatus_IsUnavailable_NeverValid(status: ServiceUnavailable)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.EveryOtherStatus_IsUnavailable_NeverValid(status: Unauthorized)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.MissingOrNonHttpBaseUrl_IsUnavailable_AndNoCallIsMade(baseUrl: \"   \")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.MissingOrNonHttpBaseUrl_IsUnavailable_AndNoCallIsMade(baseUrl: \"\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.MissingOrNonHttpBaseUrl_IsUnavailable_AndNoCallIsMade(baseUrl: \"ftp://mdm.invalid/\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.MissingOrNonHttpBaseUrl_IsUnavailable_AndNoCallIsMade(baseUrl: \"not-a-url\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.MissingOrNonHttpBaseUrl_IsUnavailable_AndNoCallIsMade(baseUrl: null)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.NotFound_IsNotReferenceable_ForForeignAndForInactiveAlike",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.Ok_IsValid_AndTheRequestIsOneGetCarryingTenantAndCallerToken",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.Timeout_IsUnavailable",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.SupplyChainService.Tests.Common.LegalEntityScopeValidatorTests.TransportFailure_IsUnavailable",
+     "sonuç": "Passed"
+    }
+   ],
+   "dotnet_çıkış": 0,
+   "yük_1dk": 11.12,
+   "proje": "services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Diten.SupplyChainService.Tests.csproj",
+   "süzgeç": "FullyQualifiedName~LegalEntityScopeValidatorTests",
+   "yeşil": true
+  },
+  "planning": {
+   "komut": [
+    "DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod",
+    "dotnet",
+    "test",
+    "services/Diten.PlanningService/tests/Diten.PlanningService.Cycles.Tests/Diten.PlanningService.Cycles.Tests.csproj",
+    "--filter",
+    "FullyQualifiedName~MrpUpstreamReaderTests|FullyQualifiedName~LiveHistoryImportReferencesTests",
+    "--logger",
+    "trx;LogFileName=docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-planning.trx"
+   ],
+   "çıkış": 0,
+   "süre_sn": 7.7,
+   "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-planning.trx",
+   "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-planning.log",
+   "trx_okundu": true,
+   "derleme_hatası": false,
+   "owned_test_mongo": [],
+   "toplam": 19,
+   "geçen": 19,
+   "not_executed": 0,
+   "kalan": [],
+   "trx_sayaçları": {
+    "total": "19",
+    "executed": "19",
+    "passed": "19",
+    "failed": "0",
+    "notExecuted": "0"
+   },
+   "testler": [
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.LiveHistoryImportReferencesTests.ActiveCompanyWarehouseAndSku_AreVerifiedButUnitIsPending",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.LiveHistoryImportReferencesTests.MdmReferenceReader_ForwardsGatewayCorrelation",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.LiveHistoryImportReferencesTests.ProductMasterV1_DifferentUnitNeedsDatedConversionAndIsRejected",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.LiveHistoryImportReferencesTests.ProductMasterV1_MatchingBaseUnitIsVerified",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.LiveHistoryImportReferencesTests.RetiredSku_IsInvalid",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.LiveHistoryImportReferencesTests.UpstreamFailure_DoesNotBecomeVerified",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.LiveHistoryImportReferencesTests.WrongCompanyWarehouse_IsInvalid",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.MrpUpstreamReaderTests.InventoryReader_RequiresMatchingScopeUnitAndFreshWireShape",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.MrpUpstreamReaderTests.MdmReader_FailsClosedOnUnavailableOrWrongCompany",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.MrpUpstreamReaderTests.MdmReader_ValidatesActiveCompanyAndListsOnlyActive",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.MrpUpstreamReaderTests.PlanningCorrelation_RejectsInvalidInboundIdentity(value: \"00000000-0000-0000-0000-000000000000\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.MrpUpstreamReaderTests.PlanningCorrelation_RejectsInvalidInboundIdentity(value: \"AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.MrpUpstreamReaderTests.PlanningCorrelation_RejectsInvalidInboundIdentity(value: \"not-a-guid\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.MrpUpstreamReaderTests.PlanningCorrelation_RejectsMultipleValuesAndAcceptsCanonicalGuid",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.MrpUpstreamReaderTests.SafetyStockReader_DistinguishesAbsentRecordFromUnavailableAuthority(status: Forbidden, expected: Unavailable)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.MrpUpstreamReaderTests.SafetyStockReader_DistinguishesAbsentRecordFromUnavailableAuthority(status: NotFound, expected: NotFound)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.MrpUpstreamReaderTests.SafetyStockReader_DistinguishesAbsentRecordFromUnavailableAuthority(status: ServiceUnavailable, expected: Unavailable)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.MrpUpstreamReaderTests.SafetyStockReader_ForwardsScopeAndReadsVersionedEffectiveQuantity",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.PlanningService.Cycles.Tests.MrpUpstreamReaderTests.SafetyStockReader_RejectsMalformedSuccessAndWrongTenant",
+     "sonuç": "Passed"
+    }
+   ],
+   "dotnet_çıkış": 0,
+   "yük_1dk": 8.02,
+   "proje": "services/Diten.PlanningService/tests/Diten.PlanningService.Cycles.Tests/Diten.PlanningService.Cycles.Tests.csproj",
+   "süzgeç": "FullyQualifiedName~MrpUpstreamReaderTests|FullyQualifiedName~LiveHistoryImportReferencesTests",
+   "yeşil": true
+  },
+  "web": {
+   "komut": [
+    "DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod",
+    "dotnet",
+    "test",
+    "frontend/Diten.Web.Tests/Diten.Web.Tests.csproj",
+    "--filter",
+    "FullyQualifiedName~CompanySelectionTests",
+    "--logger",
+    "trx;LogFileName=docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-web.trx"
+   ],
+   "çıkış": 0,
+   "süre_sn": 46.5,
+   "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-web.trx",
+   "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-web.log",
+   "trx_okundu": true,
+   "derleme_hatası": false,
+   "owned_test_mongo": [],
+   "toplam": 6,
+   "geçen": 6,
+   "not_executed": 0,
+   "kalan": [],
+   "trx_sayaçları": {
+    "total": "6",
+    "executed": "6",
+    "passed": "6",
+    "failed": "0",
+    "notExecuted": "0"
+   },
+   "testler": [
+    {
+     "ad": "Diten.Web.Tests.Inventory.CompanySelectionTests.Only_referenceable_companies_of_the_lookup_are_offered_with_code_and_name",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.Web.Tests.Inventory.CompanySelectionTests.The_cookie_is_named_per_user_so_a_second_user_does_not_inherit_the_choice",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.Web.Tests.Inventory.CompanySelectionTests.The_selected_company_is_a_UUID_from_this_users_cookie_or_nothing(value: \"00000000-0000-0000-0000-000000000000\", accepted: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.Web.Tests.Inventory.CompanySelectionTests.The_selected_company_is_a_UUID_from_this_users_cookie_or_nothing(value: \"3fa85f64-5717-4562-b3fc-2c963f66afa6\", accepted: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.Web.Tests.Inventory.CompanySelectionTests.The_selected_company_is_a_UUID_from_this_users_cookie_or_nothing(value: \"not-a-uuid\", accepted: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.Web.Tests.Inventory.CompanySelectionTests.The_token_company_is_read_from_the_claim_and_only_when_it_is_one_UUID",
+     "sonuç": "Passed"
+    }
+   ],
+   "dotnet_çıkış": 0,
+   "yük_1dk": 7.86,
+   "proje": "frontend/Diten.Web.Tests/Diten.Web.Tests.csproj",
+   "süzgeç": "FullyQualifiedName~CompanySelectionTests",
+   "yeşil": true
+  }
+ },
+ "hepsi_yeşil": true,
+ "koşmayanlar": {
+  "Platform MdmLegalEntityReferenceValidatorTests": "koşmadı — §22.6a Platform sahibinin (§22.4 AC-T4 listesinde yok)",
+  "Platform MdmLegalEntityShortCodeReader (okuma noktası 14)": "koşmadı — Platform sahibinin (Beste, FU-RCS-15); docs/records/decisions/2026-11/mdm-0220-dl1-platform-reader-owner-decision-01.md",
+  "CRM (parser testi yok), Inventory, HCM, SafetyStock": "koşmadı — §22.6a sahibinin",
+  "MdmService tam mdm-app / mdm-api": "yerelde koşmadı — PR CI'ında"
+ }
+}

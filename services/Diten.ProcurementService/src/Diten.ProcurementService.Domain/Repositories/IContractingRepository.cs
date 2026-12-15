@@ -12,8 +12,10 @@ namespace Diten.ProcurementService.Domain.Repositories;
 public interface IContractingRepository
 {
     // ── Contract ─────────────────────────────────────────────────────────────
-    /// <summary>Tenant+LE filtreli liste; opsiyonel supplierId + status filtresi (contract listContracts).</summary>
-    Task<IReadOnlyList<Contract>> GetAllAsync(string? supplierId = null, ContractStatus? status = null, CancellationToken cancellationToken = default);
+    /// <summary>Tenant+LE filtreli liste; opsiyonel supplierId + status filtresi (contract listContracts). MOD-0144 DL-6 (W-4):
+    /// <paramref name="status"/> GÖRÜNEN durumdur — <c>Active</c> / <c>Expired</c> <paramref name="today"/> (UTC günü) ile
+    /// Mongo süzgecinde türetilir (saklanan Active + EffectiveTo &lt; bugün = Expired).</summary>
+    Task<IReadOnlyList<Contract>> GetAllAsync(DateOnly today, string? supplierId = null, ContractStatus? status = null, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5, AC-C3 / AC-C5 / AC-C7) — the server-mode page and the export read: counts and
@@ -38,7 +40,8 @@ public interface IContractingRepository
     /// <summary>
     /// Optimistic concurrency update (state geçişi: activate/soft-delete-hazırlık): yalnız Version ==
     /// <paramref name="expectedVersion"/> iken uygular ve Version'ı bir artırır. Version uyuşmazsa hiçbir şey yazılmaz
-    /// → false → handler 409.
+    /// → false → handler 409. MOD-0144 DL-6 (§21, BL-501 yol b): yazım bir Mongo işlemindedir ve yalnız yazdığında
+    /// çalışan işaretli komutun merkezi denetim satırını aynı işleme enlist eder (<see cref="CreateAsync"/> da öyle).
     /// </summary>
     Task<bool> UpdateAsync(Contract entity, int expectedVersion, CancellationToken cancellationToken = default);
 
@@ -67,8 +70,10 @@ public interface IContractingRepository
     Task<IReadOnlyList<Clause>> ListClausesAsync(string? category = null, CancellationToken cancellationToken = default);
 }
 
-/// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5) — the list's filters: the supplier (exact), the statuses (any of) and the search text.</summary>
-public sealed record ContractListCriteria(string? SupplierId, IReadOnlyCollection<ContractStatus> Statuses, string? Search);
+/// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5) — the list's filters: the supplier (exact), the statuses (any of) and the search text.
+/// MOD-0144 DL-6 (W-4): the statuses are the statuses a reader SEES — <c>Active</c> / <c>Expired</c> are derived against
+/// <paramref name="Today"/> (the UTC day) in the Mongo filter.</summary>
+public sealed record ContractListCriteria(string? SupplierId, IReadOnlyCollection<ContractStatus> Statuses, string? Search, DateOnly Today);
 
 /// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5) — the keys the list may be ordered by: the screen's sortable columns.</summary>
 public static class ContractListKeys
