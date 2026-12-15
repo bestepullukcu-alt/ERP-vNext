@@ -120,9 +120,19 @@ tedarik zinciri kullanıcıları DL-2'ye kadar boş liste ve boş seçici görü
 **OD-11'e etkisi.** OD-11 kararı ("DL-2 izin gelmeden başlamaz") aynen; izin yokluğu artık öteki dilimlerin çıkışını
 durdurmaz.
 
-**Dilim etiketi notu (CT, kayıt sırasında; sahip teyidi bekliyor).** Soruda Web şeridi dilimi "DL-3" diye anıldı. Pakette
+**Dilim etiketi notu (CT, kayıt sırasında; sahip 2026-12-15'te teyit etti — aşağıdaki "Teyit" paragrafı).** Soruda Web şeridi dilimi "DL-3" diye anıldı. Pakette
 Web şeridi ve yerelleştirme **DL-4**'tür; **DL-3** yazma uçlarının 404'ü ve dışa aktarımdır. İncelemenin kapanış önerisi de
 "DL-1 ve DL-3 erken çıkışı" diyordu. Paket iki okumayı da kapsayacak biçimde erken kümeyi **DL-1 + DL-3 + DL-4**
 (DL-2 dışındaki her dilim) olarak yazdı. DL-3'ün kümede kalmasının nedeni: `accounts/contact-links/export`, temsilcinin
 taşıdığı `crm.account-contact.read` ile açıktır; DL-3 olmadan bu dışa aktarım kiracı geneli kalır ve sızıntı orada
 sürer. CT bu etiketi sahibe teyit ettirir; teyit farklı çıkarsa paketin "Teslim dilimleri" dağıtım kuralı düzeltilir.
+
+**Teyit (2026-12-15, kule sohbeti 780dee5f · CT · CRM).** CT'nin sorusu: «FU02'de dışa aktarımın da erken çıkmasını ve
+Auth izni gelene kadar bölgesiz kullanıcıların listeleri boş görmesini kabul ediyor musunuz?» Sahibin (Beste) cevabı:
+«evet kabul ediyorum». Sonuç:
+
+1. Erken çıkış kümesi **DL-1 + DL-3 + DL-4**'tür (DL-2 dışındaki her dilim); dışa aktarım (DL-3) kümededir. Paketin
+   "Teslim dilimleri" dağıtım kuralı değişmez.
+2. Erken çıkışın bedeli kabul edildi: OD-11 izni gelip DL-2 çıkana kadar bölgesi olmayan ve read-all taşımayan
+   kullanıcılar (ör. pazarlama, tedarik zinciri) hesap / kişi listelerini ve seçicileri boş görür; bölge yönetimi
+   ekranının kurum listesi de buna dahildir. Önlem: OD-11 izni hızlandırılır (Auth sahibine not iletildi).

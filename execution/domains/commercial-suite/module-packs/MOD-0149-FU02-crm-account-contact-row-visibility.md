@@ -1008,8 +1008,9 @@ ayrı yeşil olur, AC-37 iki adımda kapanır (§17.3).
   satırı (yüksek risk) → `ready-for-dev` sahip kararı. OD-11 için Auth sahibinden XMC-001 izni DL-2'den önce istenir;
   gecikir ya da reddedilirse DL-1, DL-3 ve Web şeridi (DL-4) erken çıkabilir (F-4, "Teslim dilimleri").
 - **Dilim etiketi teyidi (F-4):** sahibe sorulan metinde Web şeridi "DL-3" diye anıldı; pakette Web şeridi DL-4, DL-3
-  yazma 404'ü ve dışa aktarımdır. Erken küme iki okumayı da kapsayacak biçimde DL-1 + DL-3 + DL-4 yazıldı; CT sahipten
-  teyit alır (karar kaydı, "Karar — tur 1 bulguları F-2 ve F-4").
+  yazma 404'ü ve dışa aktarımdır. Erken küme iki okumayı da kapsayacak biçimde DL-1 + DL-3 + DL-4 yazıldı; sahip
+  2026-12-15'te teyit etti, erken çıkışın bedelini (bölgesiz kullanıcıya boş liste) de kabul etti (karar kaydı, "Karar —
+  tur 1 bulguları F-2 ve F-4", "Teyit" paragrafı).
 - **E-0 ön ölçümü** (salt okuma, §17.3) OD-3 ve OD-13 cevabından önce yapılırsa sahip sayıları görerek karar verir;
   OD-1 / OD-2 sayıları (koltuksuz read-all sahibi, tanınmayan ülkeli kurum) dağıtımdan önce sahibe raporlanır.
 - **Mobil ekibe:** "Mobil notu" bölümü / ayrı not dosyası (iletim sahibin kararı; FU02 dağıtımından önce).
