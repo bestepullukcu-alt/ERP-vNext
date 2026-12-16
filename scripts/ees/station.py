@@ -11,14 +11,18 @@ nothing into the record (lanes/, ct.md): the team writes its own entries.
     python3 scripts/ees/station.py watch        rounds in a bounded loop; one instance; state_dir/stop ends it
     python3 scripts/ees/station.py status       code, lock, started sessions and whether each wrote to its record
 
-Options of every command: --config <file> (default ~/.config/ees/station.json); --record <folder>, or --paths <file>
-(default ~/.config/ees/paths, its first line is the record folder); --load <number> (given instead of measured).
+Options of every command: --config <file> (default ~/.config/ees/station.json); --record <folder> (above all), else
+`record` of the settings (the paths file is then not read), else --paths <file> (default ~/.config/ees/paths, its
+first line is the record folder); --load <number> (given instead of measured).
 
 Settings (JSON object): code (the station's code, ^[A-Z]{1,3}-[0-9]{2,4}$), repo (the code repository; sessions start
 there), start (argv list; placeholders {mod} {kind} {name} {prompt}; no shell), max_active (1), load_limit (12),
-state_dir (~/.local/state/ees-station), sync (argv list; default: record_sync.py next to this file with
-`sync --record <record> --station <code>`). A missing or malformed file, an unknown field or no `start`: nothing is
-guessed, nothing runs, exit 2.
+state_dir (~/.local/state/ees-station), record (absolute record folder), scan (the scan command text record_sync.py
+runs before it sends), sync (argv list, used exactly as given: the person's decision, the scan included; default:
+record_sync.py next to this file with `sync --record <record> --station <code> --scan <scan>`, where <scan> is `scan`
+or the added-lines scanner (scripts/scan_added_lines.py, absolute, --base refs/remotes/origin/records --head HEAD);
+with neither `sync`, `scan` nor that scanner the sync does not run: exit 2). A missing or malformed file, an unknown
+field or no `start`: nothing is guessed, nothing runs, exit 2.
 
 Entries: a line that a line feed ends; fields are separated by the middle dot; `kule: · atama · <time> · <CODE> ·
 <MOD-nnnn> · ...` in that fixed order. A team is started only when ALL of these hold:
@@ -36,11 +40,20 @@ At most one start per round, the oldest assignment first. From the record only t
 four work-type words reach the command; no free text of the record ever does. A file whose last line has no line
 feed, or a file that begins with a byte-order mark, is not read further: the team is not started and the line says so.
 A round goes on when the sync exits 0, 3 or 5 (5: another instance is syncing; the record is read as it is).
+The record is read without following a link: lanes must be a real folder (a link: no decision, exit 2) and every
+lanes/mod-<nnnn>.md a regular file opened with O_NOFOLLOW (a link or any other kind of file: that team is not started).
+
+Trust boundary. Whoever can write to the record repository can make this station start work: give write access to
+the record repository only to the owner's and the station's accounts. The team record a session started here reads
+is free text anyone with write access to the record wrote; the permission mode of that session is the person's
+decision.
 
 state_dir holds started.tsv (module, work type, time, pid; the row is reserved with `başlatılıyor` before the start
 and nothing starts when it cannot be written; a `yeniden` row is a --retry), <MOD-nnnn>.log (what the
-session prints), sync.log (what the last sync printed), station.lock (pid of the running instance) and, put there by
-a person, `stop`: watch ends at the next look, run-once and watch start nothing while it is there.
+session prints), sync.log (every round appended: `== <time> · çıkış <code>` and that round's output; over 1 MB it
+moves to sync.log.1; lines that start with UYARI or RET are counted in the output, never copied), sync.last (time,
+exit code and warning count of the last sync, for status), station.lock (pid of the running instance) and, put there by
+a person, `stop` (asked with lexists: a link that points nowhere stops too): watch ends at the next look, run-once and watch start nothing while it is there.
 
 Exit codes: 0 done (started or not) · 2 settings, usage or file system error (one line, no traceback) · 3 sync
 failed (nothing started) · 5 another instance is running. Output is short Turkish; it names no person and prints no full path (the home folder is ~).
@@ -58,6 +71,7 @@ import json          # noqa: E402
 import math          # noqa: E402
 import os            # noqa: E402
 import re            # noqa: E402
+import shlex         # noqa: E402
 import stat          # noqa: E402
 import subprocess    # noqa: E402
 import time          # noqa: E402
@@ -86,7 +100,7 @@ BOM = "﻿"
 ENDED = ("kapandı", "durdurma istendi", "durduruldu")
 TEAM_PREFIXES = ("takım:", "takim:")                    # `TAKIM:` lowered is `takim:`
 PLACEHOLDER = re.compile(r"\{(mod|kind|name|prompt)\}")
-KEYS = frozenset({"code", "repo", "start", "max_active", "load_limit", "state_dir", "sync"})
+KEYS = frozenset({"code", "repo", "start", "max_active", "load_limit", "state_dir", "sync", "record", "scan"})
 DEFAULT_STATE = "~/.local/state/ees-station"
 RETRY = "yeniden"                 # kind column of a --retry row
 STARTING = "başlatılıyor"         # pid column of the row reserved BEFORE a start
@@ -100,6 +114,10 @@ MAX_SETTINGS = 1024 * 1024
 SHOWN_NAME = re.compile(r"[^A-Za-z0-9._-]")
 O_NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
 O_NONBLOCK = getattr(os, "O_NONBLOCK", 0)
+O_DIRECTORY = getattr(os, "O_DIRECTORY", 0)
+SYNC_LOG_LIMIT = 1024 * 1024      # sync.log over this moves to sync.log.1 (the older one is replaced)
+WARNING_STARTS = ("UYARI", "RET")  # a sync output line that starts so is counted, never copied to the output
+NOT_REGULAR = "dosya sembolik bağ (ya da olağan dosya değil)"
 
 
 class SettingsError(Exception):
@@ -191,6 +209,18 @@ class Settings:
             raise SettingsError("load_limit: sıfırdan büyük bir sayı olmalı")
         self.state_dir = expand(data.get("state_dir", DEFAULT_STATE), "state_dir")
         self.sync = argv_list(data["sync"], "sync") if "sync" in data else None
+        self.record = None
+        if "record" in data:
+            value = data["record"]
+            if (not isinstance(value, str) or not value or value != value.strip() or "\n" in value
+                    or "\x00" in value or not Path(value).is_absolute()):
+                raise SettingsError("record: kayıt klasörü mutlak bir yol olmalı")
+            self.record = Path(value)
+        self.scan = None
+        if "scan" in data:
+            if not isinstance(data["scan"], str) or not data["scan"].strip() or "\x00" in data["scan"]:
+                raise SettingsError("scan: tarama komutu boş olmayan bir metin olmalı")
+            self.scan = data["scan"]
 
 
 def load_settings(path):
@@ -204,10 +234,13 @@ def load_settings(path):
     return Settings(data)
 
 
-def record_folder(args):
-    """--record, or the first line of the paths file; nothing is guessed."""
+def record_folder(args, settings):
+    """--record, else `record` of the settings (the paths file is then not read), else the first line of the paths
+    file; nothing is guessed."""
     if args.record is not None:
         return expand(args.record, "--record")
+    if settings.record is not None:
+        return settings.record
     paths = args.paths if args.paths is not None else str(Path.home() / ".config" / "ees" / "paths")
     _, text = read_text(paths, 64 * 1024)
     if text is None:
@@ -329,34 +362,95 @@ def work_type(module, later_rows):
     return found[0], None
 
 
-def read_lanes(record, code):
-    folder = record / "lanes"
+def open_lanes(record):
+    """A descriptor of record/lanes, opened without following a link; None when there is no lanes folder. Whoever can
+    write to the record repository can put anything into the record folder: a link is never followed."""
+    path = str(record / "lanes")
     try:
-        names = sorted(os.listdir(str(folder)))
+        info = os.lstat(path)
     except FileNotFoundError:
-        return []
+        return None
     except OSError:
-        raise SettingsError("kayıt klasöründe lanes/ okunamadı") from None
-    lanes = []
-    for name in names:
-        lowered = name.lower()
-        if not (lowered.startswith("mod-") and lowered.endswith(".md")):   # plan.md and the like are no team
-            continue
-        match = LANE_FILE.fullmatch(name)
-        if not match:
-            lanes.append(Lane(f"dosya {shown(name)}", "ret", "dosya adı lanes/mod-<4 hane>.md biçiminde değil"))
-            continue
-        _, text = read_text(folder / name)
-        lanes.append(judge(f"MOD-{match.group(1)}", text, code))
-    return lanes
+        raise SettingsError("kayıt klasöründe lanes okunamadı") from None
+    if stat.S_ISLNK(info.st_mode):
+        raise SettingsError("kayıt klasöründe lanes sembolik bağ: karar verilmedi")
+    if not stat.S_ISDIR(info.st_mode):
+        raise SettingsError("kayıt klasöründe lanes bir klasör değil: karar verilmedi")
+    try:
+        return os.open(path, os.O_RDONLY | O_DIRECTORY | O_NOFOLLOW)
+    except OSError:
+        raise SettingsError("kayıt klasöründe lanes açılamadı (sembolik bağ ya da izin): karar verilmedi") from None
+
+
+def read_in(folder, name, limit=MAX_TEXT):
+    """(state, text) of a file in the folder descriptor: state `ok`, `bağ` (a link or not a regular file: never
+    followed, never opened) or `okunamadı`. Asked with lstat, opened with O_NOFOLLOW, checked again on the open file."""
+    try:
+        info = os.stat(name, dir_fd=folder, follow_symlinks=False)
+    except OSError:
+        return "okunamadı", None
+    if not stat.S_ISREG(info.st_mode):
+        return "bağ", None
+    try:
+        fd = os.open(name, os.O_RDONLY | O_NOFOLLOW | O_NONBLOCK, dir_fd=folder)
+    except OSError as error:
+        return ("bağ" if error.errno == errno.ELOOP else "okunamadı"), None
+    with os.fdopen(fd, "rb") as handle:
+        try:
+            if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+                return "bağ", None
+            data = handle.read(limit + 1)
+        except OSError:
+            return "okunamadı", None
+    if len(data) > limit:
+        return "okunamadı", None
+    try:
+        return "ok", data.decode("utf-8")
+    except UnicodeDecodeError:
+        return "okunamadı", None
+
+
+def read_lanes(record, code):
+    folder = open_lanes(record)
+    if folder is None:
+        return []
+    try:
+        try:
+            names = sorted(os.listdir(folder))
+        except OSError:
+            raise SettingsError("kayıt klasöründe lanes okunamadı") from None
+        lanes = []
+        for name in names:
+            lowered = name.lower()
+            if not (lowered.startswith("mod-") and lowered.endswith(".md")):   # plan.md and the like are no team
+                continue
+            match = LANE_FILE.fullmatch(name)
+            if not match:
+                lanes.append(Lane(f"dosya {shown(name)}", "ret", "dosya adı lanes/mod-<4 hane>.md biçiminde değil"))
+                continue
+            module = f"MOD-{match.group(1)}"
+            state, text = read_in(folder, name)
+            lanes.append(Lane(module, "ret", NOT_REGULAR) if state == "bağ" else judge(module, text, code))
+        return lanes
+    finally:
+        os.close(folder)
 
 
 def team_wrote(record, module):
-    """True when the team record of module holds a `takım:` entry; None when it cannot be read."""
+    """True when the team record of module holds a `takım:` entry; None when it cannot be read (a link included)."""
     if record is None:
         return None
-    _, text = read_text(record / "lanes" / f"mod-{module[4:]}.md")
-    if text is None:
+    try:
+        folder = open_lanes(record)
+    except SettingsError:
+        return None
+    if folder is None:
+        return None
+    try:
+        state, text = read_in(folder, f"mod-{module[4:]}.md")
+    finally:
+        os.close(folder)
+    if state != "ok":
         return None
     return any(line.lstrip().lower().startswith(TEAM_PREFIXES) for line in text.split("\n"))
 
@@ -437,6 +531,11 @@ def ensure_state_dir(state_dir):
 
 def stop_file(settings):
     return settings.state_dir / "stop"
+
+
+def stopped(settings):
+    """The stop file is there: asked with lexists, so a link that points nowhere stops too."""
+    return os.path.lexists(str(stop_file(settings)))
 
 
 class Lock:
@@ -602,29 +701,85 @@ def launch(settings, module, kind):
     return process.pid
 
 
+def scanner_path():
+    """The added-lines scanner the default sync runs before it sends anything (absolute)."""
+    return Path(__file__).resolve().parent.parent / "scan_added_lines.py"
+
+
 def sync_command(settings, record):
+    """The sync argv. An explicit `sync` list of the settings is used as it is: that is the person's decision, the
+    scan included. Otherwise record_sync.py next to this file, always with --scan: `scan` of the settings, or the
+    added-lines scanner against the record branch. Without either the sync does not run (taranmadan gönderilmez)."""
     if settings.sync is not None:
         return list(settings.sync)
+    scan = settings.scan
+    if scan is None:
+        scanner = scanner_path()
+        if not scanner.is_file():
+            raise SettingsError("tarama aracı yok: taranmadan gönderilmez, eşitleme koşmadı")
+        scan = " ".join(shlex.quote(part) for part in (sys.executable, "-B", str(scanner), "--base",
+                                                       "refs/remotes/origin/records", "--head", "HEAD"))
     tool = Path(__file__).resolve().parent / "record_sync.py"
-    return [sys.executable, str(tool), "sync", "--record", str(record), "--station", settings.code]
+    return [sys.executable, "-B", str(tool), "sync", "--record", str(record), "--station", settings.code,
+            "--scan", scan]
+
+
+def append_sync_log(state_dir, header, output):
+    """sync.log keeps every round: a header line and that round's output, appended; past SYNC_LOG_LIMIT the file
+    moves to sync.log.1 (the older one is replaced) and a new one starts."""
+    log = state_dir / "sync.log"
+    try:
+        if os.lstat(str(log)).st_size >= SYNC_LOG_LIMIT:
+            os.replace(str(log), str(state_dir / "sync.log.1"))
+    except FileNotFoundError:
+        pass
+    if output and not output.endswith(b"\n"):
+        output += b"\n"
+    fd = os.open(str(log), os.O_WRONLY | os.O_CREAT | os.O_APPEND | O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "wb") as handle:
+        handle.write(header.encode("utf-8") + b"\n" + output)
+
+
+def write_last_sync(state_dir, when, code_text, warnings):
+    temporary = state_dir / "sync.last.tmp"
+    fd = os.open(str(temporary), os.O_WRONLY | os.O_CREAT | os.O_TRUNC | O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as handle:
+        handle.write(f"{when}\t{code_text}\t{warnings}\n")
+    os.replace(str(temporary), str(state_dir / "sync.last"))
 
 
 def run_sync(settings, record):
-    """(exit code, None) or (None, reason). What the sync prints goes to state_dir/sync.log, not to the output."""
+    """(exit code or None, reason or None, warning lines). What the sync prints goes to state_dir/sync.log, never to
+    the output; lines that start with UYARI or RET are counted, not copied."""
+    argv = sync_command(settings, record)            # no scanner: SettingsError, nothing runs
+    turn = os.open(str(settings.state_dir / "sync.turn"), os.O_RDWR | os.O_CREAT | os.O_TRUNC | O_NOFOLLOW, 0o600)
+    code, why = None, None
     try:
-        log = os.open(str(settings.state_dir / "sync.log"), os.O_WRONLY | os.O_CREAT | os.O_TRUNC | O_NOFOLLOW, 0o600)
-    except OSError:
-        return None, "eşitleme günlüğü açılamadı"
-    try:
-        done = subprocess.run(sync_command(settings, record), stdin=subprocess.DEVNULL, stdout=log, stderr=log,
-                              shell=False, timeout=SYNC_TIMEOUT, check=False)
-    except subprocess.TimeoutExpired:
-        return None, "eşitleme zaman aşımına uğradı"
-    except OSError:
-        return None, "eşitleme komutu çalıştırılamadı"
+        try:
+            code = subprocess.run(argv, stdin=subprocess.DEVNULL, stdout=turn, stderr=turn, shell=False,
+                                  timeout=SYNC_TIMEOUT, check=False).returncode
+        except subprocess.TimeoutExpired:
+            why = "eşitleme zaman aşımına uğradı"
+        except OSError:
+            why = "eşitleme komutu çalıştırılamadı"
+        os.lseek(turn, 0, os.SEEK_SET)
+        chunks, total = [], 0
+        while total <= MAX_TEXT:
+            chunk = os.read(turn, 65536)
+            if not chunk:
+                break
+            chunks.append(chunk)
+            total += len(chunk)
+        output = b"".join(chunks)
     finally:
-        os.close(log)
-    return done.returncode, None
+        os.close(turn)
+    warnings = sum(1 for line in output.decode("utf-8", "replace").split("\n")
+                   if line.startswith(WARNING_STARTS))
+    when = datetime.now().strftime(STAMP)
+    code_text = str(code) if code is not None else "yok"
+    append_sync_log(settings.state_dir, f"== {when} · çıkış {code_text}", output)
+    write_last_sync(settings.state_dir, when, code_text, warnings)
+    return code, why, warnings
 
 
 class Round:
@@ -634,15 +789,15 @@ class Round:
 
 def one_round(settings, record, load, may_start=True):
     """Sync, decide, start at most one session. The caller holds the lock and has made state_dir."""
-    if stop_file(settings).exists():
+    if stopped(settings):
         return Round(notes=["durdurma dosyası var: bu turda eşitleme ve başlatma yok"])
-    code, why = run_sync(settings, record)
-    notes = []
+    code, why, warnings = run_sync(settings, record)
+    notes = [f"eşitleme uyarı verdi ({warnings} satır): sync.log"] if warnings else []
     if code == SYNC_SKIPPED:
         notes.append("eşitleme atlandı (başka örnek eşitliyor): karar kayıttaki hâliyle sürer")
     elif code not in SYNC_OK:
         reason = why if code is None else f"çıkış {code}"
-        return Round(SYNC_FAILED, notes=[f"eşitleme başarısız ({reason}): bu turda başlatılmadı"])
+        return Round(SYNC_FAILED, notes=notes + [f"eşitleme başarısız ({reason}): bu turda başlatılmadı"])
     require_record(record)
     lanes = read_lanes(record, settings.code)
     rows = read_started(settings.state_dir)
@@ -666,7 +821,7 @@ def cmd_check(settings, record, load, out):
     require_record(record)
     rows = read_started(settings.state_dir)
     measured = load if load is not None else measure_load()
-    halt = "durdurma dosyası var" if stop_file(settings).exists() else None
+    halt = "durdurma dosyası var" if stopped(settings) else None
     decision = decide(read_lanes(record, settings.code), started_modules(rows), measured, settings.load_limit,
                       live_sessions(rows), settings.max_active, halt)
     say(out, f"istasyon · {settings.code} · kontrol: eşitleme yok, başlatma yok")
@@ -695,7 +850,7 @@ def pause(until, stop):
     """Sleep until the monotonic time until, looking for the stop file twice a second; bounded by until."""
     while True:
         left = until - time.monotonic()
-        if left <= 0 or stop.exists():
+        if left <= 0 or os.path.lexists(str(stop)):
             return
         time.sleep(min(0.5, left))
 
@@ -720,7 +875,7 @@ def cmd_watch(settings, record, load, args, out):
         say(out, f"izleme başladı · {settings.code} · aralık {args.interval} sn · en çok {args.max_minutes} dk{limit}"
                  f" · en çok {args.max_starts} başlatma")
         while True:
-            if stop.exists():
+            if os.path.lexists(str(stop)):
                 why = "durdurma dosyası görüldü"
                 break
             if args.max_rounds is not None and rounds >= args.max_rounds:
@@ -758,8 +913,15 @@ def cmd_status(settings, record, out):
         say(out, f"kilit · var (pid {holder} çalışıyor)")
     else:
         say(out, f"kilit · boşta (pid {holder} çalışmıyor)")
-    say(out, "durdurma dosyası · " + ("var: başlatma yapılmaz" if stop_file(settings).exists() else "yok"))
+    say(out, "durdurma dosyası · " + ("var: başlatma yapılmaz" if stopped(settings) else "yok"))
     say(out, f"durum klasörü · {shown_path(settings.state_dir)}")
+    _, last = read_text(settings.state_dir / "sync.last", 256)
+    parts = (last or "").strip().split("\t")
+    if (len(parts) == 3 and STAMP_SHAPE.fullmatch(parts[0]) and re.fullmatch(r"-?[0-9]{1,4}|yok", parts[1])
+            and re.fullmatch(r"[0-9]{1,9}", parts[2])):
+        say(out, f"son eşitleme · {parts[0]} · çıkış {parts[1]} · uyarı {parts[2]}")
+    else:
+        say(out, "son eşitleme · yok")
     try:
         record = require_record(record)
     except SettingsError:
@@ -846,11 +1008,11 @@ def main(argv=None, out=None):
         settings = load_settings(config)
         if args.command == "status":
             try:
-                record = record_folder(args)
+                record = record_folder(args, settings)
             except SettingsError:
                 record = None
             return cmd_status(settings, record, out)
-        record = record_folder(args)
+        record = record_folder(args, settings)
         if args.command == "check":
             return cmd_check(settings, record, args.load, out)
         if args.command == "run-once":

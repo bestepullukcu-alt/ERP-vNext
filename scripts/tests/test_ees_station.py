@@ -11,6 +11,7 @@ import importlib.util
 import io
 import json
 import os
+import shlex
 import stat
 import subprocess
 import sys
@@ -41,7 +42,7 @@ FAKE_START = (
     "os.replace(out + '.tmp', out)\n"
 )
 SYNC = ("import pathlib, sys; pathlib.Path(sys.argv[1]).write_text('x'); print('SYNC-CIKTISI-7f3a');"
-        " sys.exit(int(sys.argv[2]))")
+        " [print(line) for line in sys.argv[3:]]; sys.exit(int(sys.argv[2]))")
 
 
 def prompt(module, kind):
@@ -109,8 +110,8 @@ class Station:
     def save(self):
         self.config.write_text(json.dumps(self.settings), encoding="utf-8")
 
-    def sync_exit(self, code):
-        self.settings["sync"] = [sys.executable, "-c", SYNC, str(self.synced), str(code)]
+    def sync_exit(self, code, *lines):
+        self.settings["sync"] = [sys.executable, "-c", SYNC, str(self.synced), str(code), *lines]
         self.save()
 
     def lane(self, digits, *lines, name=None):
@@ -710,8 +711,195 @@ class Status(Base):
         self.assertClean(result.stdout)
 
 
+
+
+class RecordTrust(Base):
+    """Whoever can write to the record repository can put any file into the record folder: nothing is followed."""
+
+    def test_lane_file_linked_outside_the_record_is_not_started_and_others_go_on(self):
+        outside = self.st.base / "outside.md"
+        outside.write_text(atama() + "\n" + kimlik("ek iş") + "\n", encoding="utf-8")
+        os.symlink(str(outside), str(self.st.record / "lanes" / "mod-0023.md"))
+        self.st.lane("0024", atama(module="MOD-0024"), kimlik("küçük iş", module="MOD-0024"))
+        result = self.st.run("run-once")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("MOD-0023 · başlatılmaz: dosya sembolik bağ (ya da olağan dosya değil)", result.stdout)
+        self.assertIn("başlatıldı · MOD-0024", result.stdout)
+        self.assertEqual(self.st.starts(), ["MOD-0024"])
+
+    def test_lane_that_is_a_pipe_is_not_read(self):
+        os.mkfifo(str(self.st.record / "lanes" / "mod-0023.md"))
+        result = self.st.run("check")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("MOD-0023 · başlatılmaz: dosya sembolik bağ (ya da olağan dosya değil)", result.stdout)
+
+    def test_lanes_folder_that_is_a_link_gives_no_decision_exit_2(self):
+        outside = self.st.base / "outside-lanes"
+        outside.mkdir()
+        (outside / "mod-0023.md").write_text(atama() + "\n" + kimlik("ek iş") + "\n", encoding="utf-8")
+        real = self.st.record / "lanes"
+        for path in real.iterdir():
+            path.unlink()
+        real.rmdir()
+        os.symlink(str(outside), str(real))
+        for command in ("check", "run-once"):
+            result = self.st.run(command)
+            self.assertEqual(result.returncode, 2, result.stdout)
+            self.assertIn("kayıt klasöründe lanes sembolik bağ", result.stdout)
+            self.assertClean(result.stdout)
+        self.assertEqual(self.st.starts(), [])
+
+    def test_status_does_not_follow_a_linked_lane(self):
+        outside = self.st.base / "outside.md"
+        outside.write_text("takım: · durum · 2026-12-10 10:00 · sahte\n", encoding="utf-8")
+        os.symlink(str(outside), str(self.st.record / "lanes" / "mod-0023.md"))
+        self.st.state.mkdir(parents=True)
+        (self.st.state / "started.tsv").write_text("MOD-0023\tek\t2026-12-10 09:10:00\t999999\n", encoding="utf-8")
+        result = self.st.run("status", load=None)
+        self.assertIn("takım girdisi: okunamadı", result.stdout)
+
+
+class SyncLog(Base):
+    def test_sync_log_keeps_every_round_with_a_header(self):
+        self.st.lane("0023", atama(code="G-07"), kimlik("ek iş"))
+        for _ in range(2):
+            self.assertEqual(self.st.run("run-once").returncode, 0)
+        log = (self.st.state / "sync.log").read_text(encoding="utf-8")
+        headers = [line for line in log.splitlines() if line.startswith("== ")]
+        self.assertEqual(len(headers), 2, log)
+        self.assertRegex(headers[0], r"^== [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2} · çıkış 0$")
+        self.assertEqual(log.count("SYNC-CIKTISI-7f3a"), 2)
+
+    def test_sync_log_over_one_megabyte_moves_to_dot_one(self):
+        self.st.state.mkdir(parents=True)
+        old = b"x" * (1024 * 1024 + 10)
+        (self.st.state / "sync.log").write_bytes(old)
+        (self.st.state / "sync.log.1").write_bytes(b"older")
+        self.assertEqual(self.st.run("run-once").returncode, 0)
+        self.assertEqual((self.st.state / "sync.log.1").read_bytes(), old)
+        fresh = (self.st.state / "sync.log").read_text(encoding="utf-8")
+        self.assertTrue(fresh.startswith("== "), fresh[:40])
+        self.assertLess(len(fresh), 1000)
+
+    def test_warning_lines_are_counted_not_copied_and_status_shows_them(self):
+        self.st.sync_exit(0, "UYARI · gizli-gibi-metin-1", "RET · gizli-gibi-metin-2", "  UYARI içeride değil",
+                          "bilgi · olağan")
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        result = self.st.run("run-once")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("eşitleme uyarı verdi (2 satır): sync.log", result.stdout)
+        self.assertNotIn("gizli-gibi-metin", result.stdout)
+        self.assertIn("gizli-gibi-metin-1", (self.st.state / "sync.log").read_text(encoding="utf-8"))
+        status = self.st.run("status", load=None)
+        self.assertRegex(status.stdout, r"son eşitleme · [0-9-]+ [0-9:]+ · çıkış 0 · uyarı 2")
+
+    def test_warning_note_also_when_the_sync_fails(self):
+        self.st.sync_exit(4, "RET · tarama bulgusu")
+        result = self.st.run("run-once")
+        self.assertEqual(result.returncode, 3, result.stdout)
+        self.assertIn("eşitleme uyarı verdi (1 satır): sync.log", result.stdout)
+        status = self.st.run("status", load=None)
+        self.assertIn("çıkış 4 · uyarı 1", status.stdout)
+
+
+class DefaultSyncScans(Base):
+    def settings(self, **extra):
+        data = {key: value for key, value in self.st.settings.items() if key != "sync"}
+        data.update(extra)
+        return station.Settings(data)
+
+    def test_default_sync_command_always_carries_scan_with_absolute_scanner(self):
+        command = station.sync_command(self.settings(), self.st.record)
+        self.assertEqual(command[:3], [sys.executable, "-B", str(TOOL.parent.resolve() / "record_sync.py")])
+        self.assertEqual(command[3:8], ["sync", "--record", str(self.st.record), "--station", CODE])
+        self.assertEqual(command[8], "--scan")
+        scan = shlex.split(command[9])
+        self.assertEqual(scan[:2], [sys.executable, "-B"])
+        self.assertTrue(Path(scan[2]).is_absolute())
+        self.assertEqual(Path(scan[2]), (REPO_ROOT / "scripts" / "scan_added_lines.py").resolve())
+        self.assertEqual(scan[3:], ["--base", "refs/remotes/origin/records", "--head", "HEAD"])
+        own = station.sync_command(self.settings(scan="benim-tarayicim --sıkı"), self.st.record)
+        self.assertEqual(own[-2:], ["--scan", "benim-tarayicim --sıkı"])
+
+    def test_explicit_sync_list_is_used_as_given(self):
+        self.assertEqual(station.sync_command(self.settings(sync=["x", "y"]), self.st.record), ["x", "y"])
+
+    def test_no_scanner_and_no_scan_setting_runs_no_sync_and_exits_2(self):
+        self.st.settings.pop("sync")
+        self.st.save()
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        out = io.StringIO()
+        with unittest.mock.patch.object(station, "scanner_path", return_value=self.st.base / "yok.py"), \
+                unittest.mock.patch.object(station.subprocess, "run", side_effect=AssertionError("eşitleme koştu")):
+            code = station.main(["run-once", "--config", str(self.st.config), "--record", str(self.st.record),
+                                 "--load", "1"], out)
+        self.assertEqual(code, 2, out.getvalue())
+        self.assertIn("tarama aracı yok: taranmadan gönderilmez", out.getvalue())
+        self.assertEqual(self.st.starts(), [])
+        self.assertEqual(list(self.st.out.glob("launch-*.json")), [])
+
+    def test_bad_scan_setting_exit_2(self):
+        self.st.settings["scan"] = ["liste", "değil"]
+        self.st.save()
+        self.assertEqual(self.st.run("check").returncode, 2)
+
+
+class RecordSetting(Base):
+    def run_without_record_option(self, *extra):
+        cmd = [sys.executable, "-B", str(TOOL), "check", "--config", str(self.st.config), "--load", "1", *extra]
+        return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=self.st.env(),
+                              timeout=60)
+
+    def test_record_setting_is_used_and_paths_file_is_not_read(self):
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        other = self.st.base / "other-record"
+        (other / "lanes").mkdir(parents=True)
+        (other / "lanes" / "mod-0077.md").write_text(atama(module="MOD-0077") + "\n"
+                                                     + kimlik("ek iş", module="MOD-0077") + "\n", encoding="utf-8")
+        paths = self.st.base / "paths"
+        paths.write_text(f"{other}\n", encoding="utf-8")
+        self.st.settings["record"] = str(self.st.record)
+        self.st.save()
+        for extra in ((), ("--paths", str(paths)), ("--paths", str(self.st.base / "olmayan-paths"))):
+            result = self.run_without_record_option(*extra)
+            self.assertEqual(result.returncode, 0, (extra, result.stdout))
+            self.assertIn("MOD-0023 · başlatılır", result.stdout)
+            self.assertNotIn("MOD-0077", result.stdout)
+        option = self.run_without_record_option("--record", str(other))      # the command line is above all
+        self.assertIn("MOD-0077 · başlatılır", option.stdout)
+
+    def test_relative_or_tilde_record_setting_is_refused(self):
+        for value in ("record", "./record", "~/.config/ees/records", ""):
+            self.st.settings["record"] = value
+            self.st.save()
+            result = self.st.run("check")
+            self.assertEqual(result.returncode, 2, (value, result.stdout))
+            self.assertIn("AYAR · record", result.stdout)
+
+
+class StopFile(Base):
+    def test_dangling_link_as_stop_file_stops_watch_and_run_once(self):
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        self.st.state.mkdir(parents=True)
+        os.symlink(str(self.st.base / "hicbir-yer"), str(self.st.state / "stop"))
+        watch = self.st.run("watch", "--interval", "1", "--max-rounds", "2")
+        self.assertIn("durdurma dosyası görüldü", watch.stdout)
+        once = self.st.run("run-once")
+        self.assertIn("durdurma dosyası var", once.stdout)
+        check = self.st.run("check")
+        self.assertIn("MOD-0023 · başlatılmaz: durdurma dosyası var", check.stdout)
+        self.assertEqual(self.st.starts(), [])
+        self.assertFalse(self.st.synced.exists())
+
+
+LEFTOVER = ("Kurulum hiçbir şeyi silmez; yarım kalmış bir kurulumdan kalan klasörü başka bir ada siz taşıyın, "
+            "sonra yeniden çalıştırın.")
+TRUST = ("Kayıt deposuna yazabilen herkes bu istasyonda iş başlattırabilir: depoya yazma iznini yalnız sahibin ve "
+         "istasyonun hesabına verin.")
+
+
 class Setup(unittest.TestCase):
-    """scripts/ees/station_setup.sh in a temporary --home; the clone comes from a local bare repository."""
+    """scripts/ees/station_setup.sh, always with a temporary --home; the clone comes from a local bare repository."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix="ees-setup-")
@@ -719,6 +907,7 @@ class Setup(unittest.TestCase):
         self.base = Path(self.tmp.name)
         self.home = self.base / "home"
         self.home.mkdir()
+        self.ees = self.home / ".config" / "ees"
         self.env = dict(os.environ, HOME=str(self.home), PYTHONDONTWRITEBYTECODE="1", GIT_CONFIG_NOSYSTEM="1",
                         GIT_TERMINAL_PROMPT="0")
 
@@ -727,8 +916,12 @@ class Setup(unittest.TestCase):
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=self.env, timeout=120)
 
     def snapshot(self):
-        return {str(path.relative_to(self.home)): (path.is_dir(), path.read_bytes() if path.is_file() else None)
+        return {str(path.relative_to(self.home)): (path.is_dir(), stat.S_IMODE(os.lstat(str(path)).st_mode),
+                                                   path.read_bytes() if path.is_file() else None)
                 for path in sorted(self.home.rglob("*"))}
+
+    def mode(self, path):
+        return stat.S_IMODE(os.lstat(str(path)).st_mode)
 
     def remote_with_records_branch(self):
         remote = self.base / "remote.git"
@@ -749,15 +942,39 @@ class Setup(unittest.TestCase):
             self.assertIn("DUR · istasyon kodu biçimi", result.stdout)
             self.assertEqual(self.snapshot(), {}, code)
 
-    def test_existing_paths_file_stops_and_changes_nothing(self):
-        ees = self.home / ".config" / "ees"
-        ees.mkdir(parents=True)
-        (ees / "paths").write_text("~/kayit\n~/ozel\n~/degisim\n", encoding="utf-8")
-        before = self.snapshot()
-        result = self.setup("G-06", self.base / "remote.git")
+    def test_existing_paths_station_json_or_records_stops_and_changes_nothing(self):
+        for name, make in (("paths", lambda p: p.write_text("~/kayit\n", encoding="utf-8")),
+                           ("station.json", lambda p: p.write_text("{}\n", encoding="utf-8")),
+                           ("records", lambda p: p.mkdir()),
+                           ("records", lambda p: os.symlink(str(self.base / "hicbir-yer"), str(p)))):
+            self.ees.mkdir(parents=True, exist_ok=True)
+            for leftover in list(self.ees.iterdir()):
+                (leftover.unlink() if leftover.is_symlink() or leftover.is_file() else leftover.rmdir())
+            make(self.ees / name)
+            before = self.snapshot()
+            result = self.setup("G-06", self.base / "remote.git")
+            self.assertNotEqual(result.returncode, 0, (name, result.stdout))
+            self.assertIn(f"bu bilgisayarda düzen kurulu görünüyor (~/.config/ees/{name} var)", result.stdout)
+            self.assertIn(LEFTOVER, result.stdout)
+            self.assertEqual(self.snapshot(), before, name)
+
+    def test_failed_clone_writes_no_paths_and_deletes_nothing(self):
+        # runs in every tree: here the clone fails because the remote is missing (or record_sync.py is not there yet)
+        result = self.setup("G-06", self.base / "olmayan-uzak.git")
         self.assertNotEqual(result.returncode, 0, result.stdout)
-        self.assertIn("bu bilgisayarda düzen kurulu görünüyor", result.stdout)
-        self.assertEqual(self.snapshot(), before)
+        self.assertIn("kayıt deposu kopyalanamadı", result.stdout)
+        self.assertIn(LEFTOVER, result.stdout)
+        self.assertFalse(os.path.lexists(str(self.ees / "paths")))
+        self.assertFalse(os.path.lexists(str(self.ees / "station.json")))
+        self.assertEqual(self.mode(self.ees), 0o700)
+        self.assertEqual(self.mode(self.ees / "private"), 0o700)
+
+    def test_existing_folder_keeps_its_mode(self):
+        self.ees.mkdir(parents=True)
+        self.ees.chmod(0o755)
+        self.setup("G-06", self.base / "olmayan-uzak.git")
+        self.assertEqual(self.mode(self.ees), 0o755)
+        self.assertEqual(self.mode(self.ees / "private"), 0o700)
 
     @unittest.skipUnless(RECORD_SYNC.exists(), "scripts/ees/record_sync.py bu ağaçta yok (başka işçinin işi): "
                                                "kurulumun kopyalama adımı birleştirme kopyasında koşar")
@@ -765,32 +982,26 @@ class Setup(unittest.TestCase):
         remote = self.remote_with_records_branch()
         result = self.setup("G-06", remote)
         self.assertEqual(result.returncode, 0, result.stdout)
-        ees = self.home / ".config" / "ees"
-        self.assertEqual((ees / "paths").read_text(encoding="utf-8"),
+        self.assertEqual((self.ees / "paths").read_text(encoding="utf-8"),
                          "~/.config/ees/records\n~/.config/ees/private\n~/EES-exchange\n")
-        self.assertTrue((ees / "private").is_dir())
+        self.assertEqual(self.mode(self.ees), 0o700)
+        self.assertEqual(self.mode(self.ees / "private"), 0o700)
+        self.assertEqual(self.mode(self.ees / "station.json"), 0o600)
         self.assertTrue((self.home / "EES-exchange").is_dir())
-        self.assertTrue((ees / "records").is_dir())
-        settings = json.loads((ees / "station.json").read_text(encoding="utf-8"))
+        self.assertTrue((self.ees / "records").is_dir())
+        settings = json.loads((self.ees / "station.json").read_text(encoding="utf-8"))
         self.assertEqual(settings, {"code": "G-06", "repo": str(REPO_ROOT.resolve()),
-                                    "state_dir": str(self.home / ".local" / "state" / "ees-station")})
-        self.assertNotIn("start", settings)
-        self.assertEqual(result.stdout.strip().splitlines()[-1],
-                         "Başlatma komutu henüz ayarlı değil: bekçi hiçbir şey başlatmaz")
-        check = subprocess.run([sys.executable, "-B", str(TOOL), "check", "--config", str(ees / "station.json"),
-                                "--record", str(ees / "records")], stdout=subprocess.PIPE,
-                               stderr=subprocess.STDOUT, text=True, env=self.env, timeout=60)
+                                    "state_dir": str(self.home / ".local" / "state" / "ees-station"),
+                                    "record": str(self.ees / "records")})
+        lines = result.stdout.strip().splitlines()
+        self.assertEqual(lines[-1], "Başlatma komutu henüz ayarlı değil: bekçi hiçbir şey başlatmaz")
+        self.assertIn(TRUST, lines)
+        self.assertTrue(any("station.py watch --config" in line and ".config/ees/station.json" in line
+                            for line in lines), lines)
+        check = subprocess.run([sys.executable, "-B", str(TOOL), "check", "--config", str(self.ees / "station.json")],
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=self.env, timeout=60)
         self.assertEqual(check.returncode, 2, check.stdout)
         self.assertIn("start yok", check.stdout)
-
-    @unittest.skipUnless(RECORD_SYNC.exists(), "scripts/ees/record_sync.py bu ağaçta yok (başka işçinin işi): "
-                                               "kurulumun kopyalama adımı birleştirme kopyasında koşar")
-    def test_missing_remote_stops_with_nonzero_exit_and_deletes_nothing(self):
-        result = self.setup("G-06", self.base / "olmayan-uzak.git")
-        self.assertNotEqual(result.returncode, 0, result.stdout)
-        self.assertIn("kayıt deposu kopyalanamadı", result.stdout)
-        self.assertTrue((self.home / ".config" / "ees" / "paths").exists())
-        self.assertFalse((self.home / ".config" / "ees" / "station.json").exists())
 
 
 if __name__ == "__main__":
