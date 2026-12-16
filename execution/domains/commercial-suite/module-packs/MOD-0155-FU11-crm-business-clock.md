@@ -13,13 +13,13 @@ data_mode: n/a (liste ekranı yok)
 entity_base: n/a (yeni entity yok, şema değişmez — OD-3 A kararı, 2026-12-15; dokunulan kayıtlar mevcut EntityBase türleri)
 status: draft
 runtime_code_allowed: false
-risk: "HIGH — OD-2 A kararıyla (2026-12-15) Platform'a kiracı kapsamlı yeni bir salt-okur uç gelir (XMC-001 Platform sahibi izni + integration-agent rotası); ayrıca (1) ziyaret yaşam döngüsünün iş günü anlamı değişir: AZ'de rapor kilidi bugünkünden 4 saat erken düşer, dağıtım anında açık pencereler kısalır (OD-6 A, kabul edildi); (2) okumalar Platform ve MDM'ye çağıranın token'ıyla çağrı ekler (gecikme, OD-8 A: eşik +300 ms); (3) arka plan işi token taşımaz, tarama UTC'de kalır (OD-3 A). Şema değişmez (OD-3 B reddedildi)."
+risk: "HIGH — OD-2 A kararıyla (2026-12-15) Platform'a kiracı kapsamlı yeni bir salt-okur uç gelir (XMC-001 Platform sahibi izni; yer ve kapı OD-2b, 2026-12-16 — Gateway değişmez); ayrıca (1) ziyaret yaşam döngüsünün iş günü anlamı değişir: AZ'de rapor kilidi bugünkünden 4 saat erken düşer, dağıtım anında açık pencereler kısalır (OD-6 A, kabul edildi); (2) okumalar Platform ve MDM'ye çağıranın token'ıyla çağrı ekler (gecikme, OD-8 A: eşik +300 ms); (3) arka plan işi token taşımaz, tarama UTC'de kalır (OD-3 A). Şema değişmez (OD-3 B reddedildi)."
 owner: module-pack-author
 branch: feature/crm/mod-0155-fu11-crm-business-clock
 started: 2026-12-15
-target: TBD (OD-1…OD-12 karara bağlandı 2026-12-15 · sırada E-0 ölçümü + OD-2 A integration-agent rota görevi (Platform XMC-001 izni verildi 2026-12-15) + CT-APR-02 bağımsız inceleme + CT-APR-01 onay satırı + ready-for-dev sahip kararı; dağıtım dört dilim birlikte, Bakü 04:00 sonrası — OD-6 A)
+target: TBD (OD-1…OD-12 karara bağlandı 2026-12-15 · OD-2b ve OD-9 değişikliği 2026-12-16 · sırada E-0 ölçümü + CT-APR-02 bağımsız inceleme + CT-APR-01 onay satırı + ready-for-dev sahip kararı; dağıtım dört dilim birlikte, Bakü 04:00 sonrası — OD-6 A)
 form_field_count: 0
-decision_ids: [K-FC-4, OD-1, OD-2, OD-3, OD-4, OD-5, OD-6, OD-7, OD-8, OD-9, OD-10, OD-11, OD-12]
+decision_ids: [K-FC-4, OD-1, OD-2, OD-3, OD-4, OD-5, OD-6, OD-7, OD-8, OD-9, OD-10, OD-11, OD-12, OD-2b]
 decision_record: docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md (OD-1…OD-12 KARAR 2026-12-15; K-FC-4 öne alındı)
 predecessor: MOD-0155-FU01 (PlannedVisit, iptal kuralı) · MOD-0155-FU02 (rapor, 48 saat kuralı, VisitWorkStatus) · WP-E2E-FIX-1 (UTC "bugün") · WP-VW-W1/W2/W3/W3E/W3L/W4/W5 (çalışma durumu, çalışma alanı, yürütme, QR, kanıt istisnası, rapor v2, bildirim) · WP-VP-3A/4A (plan haftası durumu)
 consumers: mobil uygulamalar (Android, iOS — Cihan'ın ekibi) · Web Ziyaret Çalışma Alanı ve Ziyaret Planlama · CRM arka plan bildirim işi
@@ -27,7 +27,7 @@ dependencies:
   - MOD-0155 (parent — saha ziyaret kayıt sistemi)
   - Platform organizasyon koltuğu (mevcut `GET api/platform/organization/seats/{userId}` ve `POST …/seats/lookup`; mevcut `IOrganizationSeatReader`) — salt okuma
   - MDM tüzel kişilik ülkesi (mevcut `GET api/legal-entities/{id}`; mevcut `ILegalEntityCountryReader`) — salt okuma
-  - Platform kiracı saat dilimi (`Tenant.Settings.Timezone` / `Tenant.DefaultTimezone`) — bugün kiracı kullanıcısının okuyabileceği uç yok; OD-2 A kararı: Platform'a tek salt-okur uç (Platform sahibinin XMC-001 izni verildi 2026-12-15 + integration-agent rotası)
+  - Platform kiracı saat dilimi (`Tenant.Settings.Timezone` / `Tenant.DefaultTimezone`) — bugün kiracı kullanıcısının okuyabileceği uç yok; OD-2 A kararı: Platform'a tek salt-okur uç `GET api/platform/tenant-security/time-zone` (Platform sahibinin XMC-001 izni verildi 2026-12-15; yer ve kapı OD-2b, 2026-12-16; Gateway değişmez)
   - MOD-0151 bölge ataması ve düğüm ülkesi (`TerritoryNode.CountryCode`) — kullanılmaz (OD-1 A kararı; bölge düğümü halkası OD-1 B ile reddedildi)
 ---
 
@@ -35,8 +35,8 @@ dependencies:
 
 > **⛔ TASLAK — KOD YETKİSİ YOKTUR (`runtime_code_allowed: false`).**
 > Bu paket bir planlama + hazırlık belgesidir. `ready-for-dev` geçişi ve kod izni AYRI sahip kararıdır. Açık sorular
-> OD-1…OD-12 karara bağlandı (2026-12-15, CT önerileri aynen); sırada E-0 ölçümü, OD-2 A için Platform sahibinin XMC-001
-> izni, CT-APR-02 bağımsız inceleme, sonra CT-APR-01 onay satırı. `@orchestrator` bu paketle kod yazamaz.
+> OD-1…OD-12 karara bağlandı (2026-12-15, CT önerileri aynen); Platform XMC-001 izni verildi; 2026-12-16'da OD-2b (uç
+> yeri ve kapısı) karara bağlandı ve OD-9 değişti (GMG kiracı saat dilimi değiştirilmez). Sırada E-0 ölçümü, CT-APR-02 bağımsız inceleme, sonra CT-APR-01 onay satırı. `@orchestrator` bu paketle kod yazamaz.
 >
 > **Ne getirir (dört dilim):** CRM'in "bugün" sorusunu tek bir soyutlamaya (`ICrmBusinessClock`) bağlar. Ziyaret
 > planlama, çalışma alanı, rapor, yürütme, QR, kanıt istisnası ve hedef durumu "bugün"ü UTC'den değil temsilcinin
@@ -60,7 +60,7 @@ dependencies:
 | Aynı komut tam adla (`--name "CRM Business Clock (Tenant and Country Time Zone)"`) | çıkış 0, aynı satır | 2ddfd66aa, 2026-12-15 |
 | Önceki kullanım | `git log --all -S "MOD-0155-FU11"` boş; kimlik hiçbir dalda paket adı değil | 2ddfd66aa |
 | `verify_module_id.py . --discover "crm business clock tenant time zone"` | çıkış 3 ("inceleme gerekli"); bulgular: blueprint 0 · sor 0 · registry 0 · paket 0 · **gateway 1** (`'crm' → servis port(lar)ı 5061`) · görev 0; 627 ref; rapor-sha256 `630b3987…` | 2ddfd66aa, 2026-12-15 |
-| Gateway bulgusunun kararı | **Çakışma değil — üretici-tüketici ilişkisi.** Eşleşme CRM'in kendi rotalarıdır (`/api/crm/...` → CRM Service 5061); FU11 yeni CRM rotası açmaz (OD-2 A'nın Platform rotası ayrı integration-agent görevidir), mevcut `/api/crm/visit-workspace/{everything}`, `/api/crm/visit-report/{everything}` ve ziyaret planlama rotalarındaki yanıtlara eklemeli alan koyar (§15). Başka bir servisin "iş saati" ya da "saat dilimi" yeteneği bulunmadı | ocelot.json okuması, 2026-12-15 |
+| Gateway bulgusunun kararı | **Çakışma değil — üretici-tüketici ilişkisi.** Eşleşme CRM'in kendi rotalarıdır (`/api/crm/...` → CRM Service 5061); FU11 yeni CRM rotası açmaz (OD-2b ucu mevcut `/api/platform/tenant-security/{everything}` rotasından geçer, Gateway değişmez — 2026-12-16), mevcut `/api/crm/visit-workspace/{everything}`, `/api/crm/visit-report/{everything}` ve ziyaret planlama rotalarındaki yanıtlara eklemeli alan koyar (§15). Başka bir servisin "iş saati" ya da "saat dilimi" yeteneği bulunmadı | ocelot.json okuması, 2026-12-15 |
 | Mükerrer | CRM'de saat dilimi yalnız bir yerde var: `CountryTimeZones` (ön sipariş belgesinin saatlerini satıcı şirketin ülkesinde basar — `PreOrderDocuments.cs:125`). Platform'da kiracı saat dilimi ve `IWorkingHoursProvider` var ama kendi içinde (Görev / Zaman Girişi); CRM onları okumuyor. Açık paket ya da görev yok | `git grep`, 2026-12-15 |
 
 **Ev kararı.** "Bugün"ü kullanan bütün kurallar MOD-0155'in kayıt sisteminde: planlı ziyaret (FU01), rapor ve çalışma
@@ -111,8 +111,8 @@ bölge hazırlığı (`TerritoryReadinessHandlers.cs:402`, MOD-0151), bilgi ve i
 `ClaimV2Support.cs:315`, MOD-0162). FU11'in saati onların takip işlerinde tüketilir; FU11 bu dosyalara dokunmaz.
 
 **Kapsam dışı (genel):** Platform kodu — tek istisna OD-2 A kararının salt-okur kiracı saat dilimi ucu (Platform
-sahibinin XMC-001 izni ve integration-agent rotası ile; izin verildi 2026-12-15); MDM kodu; Gateway / `ocelot.json` (CRM rotası
-değişmez; OD-2 A'nın Platform rotası integration-agent görevidir, §15); çalışma takvimi
+sahibinin XMC-001 izniyle, verildi 2026-12-15; yer ve kapı OD-2b); MDM kodu; Gateway kodu ve `ocelot.json` (hiçbiri
+değişmez; OD-2b ucu mevcut tenant-security rotasından geçer, §15); çalışma takvimi
 (MOD-0362 — saat dilimi alanı yok, gün türünü verir, FU11 onu değiştirmez); zaman damgaları (`CreatedAt`, `ExecutedAt`,
 `StartedAt`, bildirim kuyruğu tıkları) — bunlar UTC anıdır ve UTC kalır (§4.1 C sınıfı); `.antigravity/**`,
 `_Layout.cshtml`, Archive, başka domain'ler.
@@ -332,7 +332,7 @@ Yeni alan, koleksiyon ya da indeks yok (OD-3 A kararı, 2026-12-15). Reddedilen 
 - `services/Diten.CrmService/src/Diten.CrmService.Application/Features/VisitReport/VisitReportDeadline.cs` (bölge alan imzalar; eski imzalar kaldırılır — derleme kırılan çağıranlar DL-2 / DL-3'te taşınır, DL-1 dalında geçici köprü YOK: DL-1 tek başına birleşmez, §Teslim dilimleri).
 - `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/DependencyInjection.cs` (tek kayıt satırı).
 - OD-2 A kararıyla: Platform okuma ucu için CRM tarafında yeni `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/VisitEvidence/PlatformTenantTimeZoneReader.cs` (koltuk okuyucusunun taşıma profiliyle: 3 sn, bir tekrar, `Authorization` / `X-Tenant-Id` iletilir).
-- OD-2 A — Platform tarafı (Platform sahibinin XMC-001 izni verildi, 2026-12-15): tek salt-okur uç + testi; Platform manifest değişmez. Dosya yolları ve uç kapısı izin cevabıyla bu bölüme yazılır; Ocelot rotası integration-agent görevidir (§15).
+- OD-2 A / OD-2b — Platform tarafı (Platform sahibinin XMC-001 izni verildi, 2026-12-15; yer ve kapı 2026-12-16): `services/Diten.Platform/src/Diten.Platform.API/Controllers/Platform/TenantSecuritySettingsController.cs`'e tek eylem `GET api/platform/tenant-security/time-zone`. Kapı: sınıfın `[Authorize]`'ı; eyleme `[HasPermission]` KONMAZ (her kiracı kullanıcısı kendi kiracısının saat dilimini okur; yeni izin anahtarı yok). Kiracı yoldan değil, çözülmüş kiracı bağlamından alınır (sınıfın mevcut deseni); `tenant-security` yolu Platform `TenantResolutionMiddleware.cs:328` ve Gateway `TenantResolutionMiddleware.cs:479` listelerinde zaten kiracı kapsamlıdır, `platform_admin` reddedilir. Yanıt `{ timeZone }` = `Settings.Timezone` doluysa o, değilse `DefaultTimezone`, o da boşsa `"UTC"` (Platform'un kendi sırası, `WorkingHoursProvider.cs:346-359`); kimlik kayıtlı haliyle döner, çözümü CRM yapar. Test: `services/Diten.Platform/tests/Diten.Platform.Application.Tests/` altında yeni `Tenancy/TenantTimeZoneEndpointTests.cs` (kendi kiracısı, ayar boşken varsayılan, ikisi de boşken UTC, kimliksiz 401, platform yöneticisi reddi). Platform manifest, mevcut eylemler ve Gateway değişmez.
 - Testler: yeni `services/Diten.CrmService/tests/Diten.CrmService.Application.Tests/BusinessClock/` (`CrmBusinessClockTests.cs`, `ReportDeadlineTests.cs`, `BusinessClockGuardTests.cs`).
 
 **DL-2 — planlama ve çalışma alanı** (§4.1 A1–A14)
@@ -368,13 +368,13 @@ Yeni alan, koleksiyon ya da indeks yok (OD-3 A kararı, 2026-12-15). Reddedilen 
 - Bu dalda yeni yazılan mobil not: `execution/domains/commercial-suite/work-packs/mobile/2026-12-15-business-clock/MOBILE-NOTE-MOD-0155-FU11-business-clock.md`.
 - Web testleri `frontend/Diten.Web.Tests/` altında (§17.2).
 
-**Hiçbir dilimde:** MDM, Auth, Gateway kodu. Platform kodu yalnız OD-2 A'nın tek salt-okur ucu (XMC-001 izniyle, DL-1);
-Gateway rotası integration-agent görevidir (§15).
+**Hiçbir dilimde:** MDM, Auth, Gateway kodu. Platform kodu yalnız OD-2 A / OD-2b'nin tek salt-okur eylemi
+(XMC-001 izniyle, DL-1). Gateway değişmez (§15).
 
 ## 6. Protected Paths
 
-- `.antigravity/**` (kullanıcı onayı); `gateway/Diten.ApiGateway/**/ocelot.json` (yalnız integration-agent; OD-2 A'nın Platform
-  rotası onun görevidir, §15).
+- `.antigravity/**` (kullanıcı onayı); `gateway/Diten.ApiGateway/**` (değişmez; OD-2b ucu mevcut
+  `/api/platform/tenant-security/{everything}` rotasından geçer, §15).
 - `services/Diten.Platform/**` — OD-2 A için XMC-001 sahibi izni gelmeden dokunulmaz; izin gelirse yalnız tek okuma ucu
   (+ testi) ve Platform manifest değişmez.
 - `services/Diten.MdmService/**`, `services/Diten.AuthService/**` — değişmez.
@@ -510,9 +510,10 @@ Karar: CRM tarafında Gateway değişikliği **gereksiz**. FU11 yeni CRM ucu aç
 (`ocelot.json:3458-3466`) rotalarından ve ziyaret planlama rotasından geçer. Koltuk okuması mevcut
 `/api/platform/organization/seats/{userId}` ve `/seats/lookup` rotalarını kullanır (`ocelot.json:244`, `:276`).
 
-**OD-2 A kararıyla (2026-12-15):** Platform'da `/api/platform/...` için toplu rota yok; yeni kiracı saat dilimi ucu için
-ayrı Ocelot rotası gerekir → integration-agent görevi (henüz açılmadı; Platform sahibinin XMC-001 izninden sonra). Bu
-paket `ocelot.json`'a dokunmaz.
+**OD-2b kararıyla (2026-12-16):** uç `GET api/platform/tenant-security/time-zone`; mevcut `/api/platform/tenant-security/{everything}` rotası (`ocelot.json:301-315`,
+GET dahil) ve iki kiracı ara katmanı listesi onu zaten taşır. Gateway görevi YOKTUR; bu paket `ocelot.json`'a ve Gateway
+koduna dokunmaz. Reddedilen seçenek: ayrı `api/platform/tenant-context/time-zone` yolu (iki ara katman listesine birer
+satır + yeni Ocelot rotası).
 
 ## 16. Acceptance Criteria
 
@@ -621,9 +622,11 @@ Her test sabit `TimeProvider` (T₁ / T₂) kullanır (emsal `PricingClock`, `Pr
 **E-0 (DL-1'den önce, salt okuma, CT ya da kiracı yöneticisi; yalnız sayılar, kişisel veri yok):** GMG'de (a) AZ
 temsilcilerinden birincil koltuğu olan ve koltuk tüzel kişiliğinin MDM ülkesi `AZ` olanların sayısı / toplam; (b)
 temsilci ve yönetici rollerinde `mdm.legal-entities.read` ve `platform.organization-seats.read` durumu; (c) Platform'da
-GMG kiracısının `Settings.Timezone` / `DefaultTimezone` değeri (OD-9); (d) — ölçülmez (bölge düğümü doluluğu yalnız
+GMG kiracısının `Settings.Timezone` / `DefaultTimezone` değeri (yalnız okunur; OD-9 2026-12-16: değiştirilmez); (d) — ölçülmez (bölge düğümü doluluğu yalnız
 reddedilen OD-1 B için gerekiyordu); (e) canlı ana makinenin işletim sistemi (saat dilimi kimliği biçimi). (a) tam
-değilse eksik temsilciler 2. halkaya (kiracı saat dilimi, OD-9) düşer; sonuç sahibe raporlanır, gerekirse sahip OD-1 /
+değilse eksik temsilciler 2. halkaya (GMG kiracı saat dilimi — AZ için yanlış gün) düşer; OD-9 değişikliğiyle
+AZ'nin tek doğru yolu 1. halkadır, bu yüzden (a) dağıtım kapısıdır: eksik AZ temsilcisinin birincil koltuğu AZ
+tüzel kişiliğine bağlanır (§18); sonuç sahibe raporlanır, gerekirse sahip OD-1 /
 OD-2'yi yeniden açar.
 
 **E4 (dağıtımdan sonra, sahip ya da CT; ayrı tarayıcı sekmesi; Bakü saatiyle 00:00–04:00 arası):**
@@ -647,7 +650,7 @@ OD-2'yi yeniden açar.
 - [x] Sayfa yardım metni (UXH-001): yeni sayfa yok (Page Help bölümü).
 - [x] Açık sorular OD-1…OD-12 sahip cevabı (2026-12-15, CT önerileri aynen: «kararlar önerilerin gibi»).
 - [x] Karar kaydı `docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md` (K-FC-4'ün öne alınması dahil).
-- [x] OD-2 A (karar): Platform sahibinin XMC-001 izni VERİLDİ (Beste, 2026-12-15; karar kaydı "OD-2 — Platform sahibinin XMC-001 izni verildi"). Açık: uç kapısının kesinleşmesi ve integration-agent rota görevi.
+- [x] OD-2 A (karar): Platform sahibinin XMC-001 izni VERİLDİ (Beste, 2026-12-15; karar kaydı "OD-2 — Platform sahibinin XMC-001 izni verildi"). Uç yeri ve kapısı OD-2b (2026-12-16): tenant-security altında, yalnız `[Authorize]`; Gateway görevi yok.
 - [ ] E-0 sayıları sahibe raporlandı.
 - [ ] CT-APR-02 bağımsız inceleme (yazandan ayrı oturum).
 - [ ] CT-APR-01 onay satırı.
@@ -657,7 +660,7 @@ OD-2'yi yeniden açar.
 
 | Bağımlılık | Sahip | Ne zaman |
 |---|---|---|
-| GMG kiracı saat dilimi = `Asia/Baku` (Windows ana makinede `Azerbaijan Standard Time`) (OD-9) | Platform operatörü, mevcut Platform › Kiracılar düzenleme formu; betik yok | OD-2 A kararıyla gerekli; DL-1 dağıtımından önce |
+| Her AZ temsilcisinin birincil koltuğu AZ tüzel kişiliğinde (E-0 (a); OD-9 değişikliği, 2026-12-16 — GMG kiracı saat dilimi değiştirilmez) | kiracı yöneticisi (canlı) | DL-1 dağıtımından önce; eksik kalan temsilci GMG kiracı saat dilimine düşer |
 | Temsilci / yönetici rollerinde `mdm.legal-entities.read`, yöneticide `platform.organization-seats.read` (E-0'a göre) | kiracı yöneticisi (canlı) | FU11 dağıtımından önce; yoksa zincir düşer |
 | Mobil notun iletilmesi | Beste | FU11 dağıtımından önce |
 | iOS kaynağı (bu depoda yok) | mobil ekip | etki analizi mobil ekibindir |
@@ -694,8 +697,9 @@ OD-2'yi yeniden açar.
 - **Sahip kararları (2026-12-15).** CT, OD-1…OD-12'yi önerileriyle sordu; sahip (Beste, kule sohbeti 780dee5f · CT ·
   CRM): «kararlar önerilerin gibi». Kayıt: `docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md`. Aynı kayıt K-FC-4'ün
   ("UTC bugün Faz G'de değişir", `crm-mobile-faz-c-owner-decisions-01.md:35`) MOD-0155 kısmının öne alındığını yazar
-  (sahibin aynı günkü isteği: «tamam bunu hazırla»). Açık kalan yalnız yürütmedir: OD-2 A için Platform XMC-001 izni ve
-  integration-agent rotası, OD-9 operatör ayarı, E-0 raporu.
+  (sahibin aynı günkü isteği: «tamam bunu hazırla»). Platform XMC-001 izni verildi (2026-12-15). 2026-12-16: OD-2b (uç
+  tenant-security altında, yalnız `[Authorize]`, Gateway görevi yok) ve OD-9 değişikliği (GMG kiracı saat dilimi
+  değiştirilmez; AZ 1. halkadan). Açık kalan yalnız yürütmedir: E-0 raporu.
 - **Plan hizalaması.** Plan satırı bu oturumda verilmedi (plan dosyası depoda değil): teslim dilimlerinde
   `plan kimliği yok` / `plan satırı yok` yazıldı; değer uydurulmadı. Mobil Backend İş Planı'nda konu "Faz G" ve mobil
   notunda "A05-4" adıyla geçiyor (`MOBILE-NOTE-W6-pre-order.md:19`); bu FU yalnız MOD-0155 kısmını öne alır.
@@ -760,20 +764,21 @@ temsilcinin saatine göre olduğu ileride anlatılabilir; OD-7 A ile ekranda eti
 Sahip kararı alındı (Beste, 2026-12-15, kule sohbeti 780dee5f · CT · CRM). CT'nin sorusu: «MOD-0155-FU11'deki 12 kararı
 (OD-1…OD-12) tablodaki önerilerle kabul ediyor musunuz, yoksa değiştirmek istediğiniz var mı?» Cevap: «kararlar önerilerin
 gibi». Her OD CT önerisiyle aynen karara bağlandı; kayıt `docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md`
-(K-FC-4'ün öne alınması dahil). Açık kalan yalnız yürütmedir: OD-2 A için Platform sahibinin XMC-001 izni ve
-integration-agent rota görevi, OD-9 operatör ayarı (§18).
+(K-FC-4'ün öne alınması dahil). Platform izni verildi (2026-12-15); OD-2b ve OD-9
+değişikliği 2026-12-16 (aşağıdaki iki satır). Açık kalan yalnız yürütmedir: E-0 (§18).
 
 | Kimlik | Konu | Seçenekler | Karar (2026-12-15) | Pakette |
 |---|---|---|---|---|
 | OD-1 | Bölge çözüm sırası | A: temsilcinin tüzel kişilik ülkesi → kiracı bölgesi → UTC. B (paket yazarı): bölge düğümü ülkesi → tüzel kişilik ülkesi → kiracı → UTC. C: yalnız kiracı bölgesi → UTC | **KARAR 2026-12-15: A** | §3.2, AC-1, AC-2 |
-| OD-2 | Kiracı bölgesinin okuma sözleşmesi (Platform'da kiracı kullanıcısının okuyabileceği uç yok) | A: Platform'a tek salt-okur uç (token'daki kiracının `timeZone`'u; XMC-001 sahibi izni + integration-agent rotası). B: 2. halka şimdilik yok (zincir: ülke → UTC); Platform ucu takip işi | **KARAR 2026-12-15: A** — Platform sahibinin XMC-001 izni ve integration-agent rotası bekleniyor (§18) | §3.2, §5, §7, §14, §15 |
+| OD-2 | Kiracı bölgesinin okuma sözleşmesi (Platform'da kiracı kullanıcısının okuyabileceği uç yok) | A: Platform'a tek salt-okur uç (token'daki kiracının `timeZone`'u; XMC-001 sahibi izni). B: 2. halka şimdilik yok (zincir: ülke → UTC); Platform ucu takip işi | **KARAR 2026-12-15: A** — Platform sahibinin XMC-001 izni verildi (2026-12-15) | §3.2, §5, §7, §14, §15 |
+| OD-2b | Ucun yeri ve kapısı | A: yeni `api/platform/tenant-context/time-zone` (iki ara katman listesi + Ocelot rotası, integration-agent). B: `GET api/platform/tenant-security/time-zone` (mevcut rota ve listeler, Gateway değişmez) | **KARAR 2026-12-16: B** (Beste, Platform sahibi); kapı yalnız `[Authorize]`, yeni anahtar yok | §5, §6, §15 |
 | OD-3 | Token'sız arka plan taraması | A: tarama yalnız token istemeyen halkaları kullanır (OD-1 B ise bölge düğümü; değilse UTC) — e-posta en çok ofset kadar geç, erken değil. B: ziyarete yazılırken `BusinessTimeZone` anlık görüntüsü (eklemeli alan, şema; HIGH risk). C: CRM'e servis kimliği (bugün yok) | **KARAR 2026-12-15: A** — OD-1 A ile tarama UTC'de | §3.2, §4.3, AC-20 |
 | OD-4 | Başkasının takvimine bakan yönetici | A: ziyaret başına kurallar ziyaretin kaynağının bölgesiyle, liste penceresi çağıranın bölgesiyle; koltuk okuma anahtarı yoksa zincir düşer. B: her şey çağıranın bölgesiyle | **KARAR 2026-12-15: A** | §3.2, AC-19 |
 | OD-5 | Platform / MDM sorulamazsa | A: zincir düşer, okuma da yazma da 5xx vermez, günlüğe yazılır. B: okuma düşer, yazma kuralı 503 verir (sınırda yanlış kabul / ret riski yerine ret) | **KARAR 2026-12-15: A** (okuma ve yazma; ekranda hata yok, günlüğe yazılır) | §3.2, §8, AC-3 |
 | OD-6 | Teslim kilidi ve yaz saati; dağıtım etkisi | A: yerel duvar saati (kilit her zaman yerel 00:00). B: yerel gece yarısı + 48 gerçek saat. Alt soru: AZ'de kilidin 4 saat erkene kayması ve dağıtım anında açık pencerelerin kısalması kabul mü, dağıtım saati | **KARAR 2026-12-15: A**; AZ kilidinin 4 saat erkene kayması kabul; dağıtım Bakü 04:00 sonrası | §3.3, AC-6, AC-17 |
 | OD-7 | Yanıt alan adları ve kapsamı; ekranda bölge etiketi | A: `today` + `timeZone`, üç okuma ucu, etiket yok. B: Platform emsali `localToday` + `timeZoneId`. Alt: yeniden planlama seçenekleri ve planlı ziyaret ayrıntısı da taşısın mı; etiket (7 dil) | **KARAR 2026-12-15: A** (yalnız üç uç; etiket yok) | §3.4, §11.4, AC-22 |
 | OD-8 | Önbellek ve gecikme | A: yalnız istek kapsamlı; p95 artışı ölçülür, eşik çalışma alanı takviminde +300 ms. B: istekler arası bellek önbelleği (kiracı + kaynak, ≤ 15 dk) | **KARAR 2026-12-15: A** (eşik +300 ms) | §3.1, §8 |
-| OD-9 | GMG kiracı ayarı `Asia/Baku` (yalnız OD-2 A ile anlamlı) | kim: Platform operatörü; nereden: Platform › Kiracılar düzenleme formu (`create.js:559` mevcut değeri yükler, `UpdateTenantCommandHandler.cs:82-85` iki alanı da yazar); betikle veri yaması YOK | **KARAR 2026-12-15: Platform operatörü, mevcut Kiracılar formu** (GMG = `Asia/Baku`; Windows ana makinede `Azerbaijan Standard Time`; betik yok) — henüz yapılmadı | §18 |
+| OD-9 | GMG kiracı ayarı `Asia/Baku` (yalnız OD-2 A ile anlamlı) | kim: Platform operatörü; nereden: Platform › Kiracılar düzenleme formu (`create.js:559` mevcut değeri yükler, `UpdateTenantCommandHandler.cs:82-85` iki alanı da yazar); betikle veri yaması YOK | ~~KARAR 2026-12-15: GMG = `Asia/Baku`~~ → **DEĞİŞTİ 2026-12-16 (Beste): GMG kiracı saat dilimi değiştirilmez.** Gerekçe: GMG Türkiye merkezli kiracıdır; kiracı ayarı Platform'da bütün GMG kullanıcılarının görev, zaman çizelgesi ve iş takvimi saatini belirler (`WorkingHoursProvider.cs:67`, `:97`). AZ kullanıcısı saatini AZ tüzel kişiliğinden alır (1. halka); E-0 (a) dağıtım kapısıdır | §17.3, §18 |
 | OD-10 | Web "bugün"ü | A: çalışma alanı (zorunlu — sunucu kuralıyla çakışır) + planlama ayrıntısı sunucu `today`'ine geçer. B: yalnız çalışma alanı | **KARAR 2026-12-15: A** | §11, AC-24, AC-25 |
 | OD-11 | Başka modüllerin "bugün"ü (ön sipariş, fiyat, bölge hazırlığı, içerik) | A: FU11 dokunmaz, takip işleri saati tüketir. B: FU11 kapsamına alınır (XMC-001 her modül için) | **KARAR 2026-12-15: A** | §2, §4.2, §20 |
 | OD-12 | FU09 ile sıra (`visit_confirm_past_day`, rapor listesi gün süzgeci) | A: hangisi ikinci birleşirse o saati kullanır (FU11 önce ise FU09 paketi güncellenir; FU09 önce ise FU11 iki noktayı ekler). B: FU09 FU11'i bekler | **KARAR 2026-12-15: A** | §7 |
@@ -821,10 +826,9 @@ UTC imzalarını kaldırdığı için tek başına derlenmez; DL-2 tek başına 
 
 - **Yapıldı (2026-12-15):** OD-1…OD-12 sahip cevabı (CT önerileri aynen) ve karar kaydı `docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md`
   (K-FC-4'ün öne alınması dahil).
-- **Sıradaki adım:** E-0 ölçümü (salt okuma, §17.3; sonuç sahibe raporlanır) + OD-2 A için Platform sahibinden XMC-001
-  izni isteği (uç kapısı dahil; izinden sonra integration-agent rota görevi) → CT-APR-02 bağımsız inceleme (yazandan
-  ayrı oturum) → CT-APR-01 onay satırı → `ready-for-dev` sahip kararı. OD-9 (GMG kiracı saat dilimi, Platform operatörü)
-  DL-1 dağıtımından önce.
+- **Sıradaki adım:** E-0 ölçümü (salt okuma, §17.3; sonuç sahibe raporlanır) → CT-APR-02 bağımsız inceleme (yazandan ayrı oturum; E-0 ile paralel)
+  → CT-APR-01 onay satırı → `ready-for-dev` sahip kararı. Platform izni verildi; uç yeri ve kapısı OD-2b; Gateway görevi
+  yok; GMG kiracı saat dilimi değiştirilmez (OD-9, 2026-12-16) — AZ temsilcilerinin koltuk bağı DL-1'den önce tamamlanır.
 - **Mobil ekibe:** "Mobil notu" bölümü / ayrı not dosyası; 6. maddenin cevabı istenir (iletim sahibin kararı; FU11
   dağıtımından önce).
 - **Dağıtım:** dört dilim birlikte; Bakü 04:00 sonrası (OD-6 A).

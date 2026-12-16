@@ -93,3 +93,21 @@ Kapsam: paketin OD-2 A kararındaki tek salt-okur Platform ucu (token'daki kirac
 integration-agent'ın açacağı Gateway rotası. Platform'da bunun dışında bir değişiklik yapılmaz. Kod, paket onaylanıp
 `ready-for-dev` olduktan sonra yazılır. Uç kapısı (mevcut bir okuma anahtarı mı, yalnız `[Authorize]` mı) inceleme
 sırasında paket metninde kesinleşir.
+
+## OD-2b ve OD-9 değişikliği (2026-12-16)
+
+CT'nin soruları (kule sohbeti 780dee5f · CT · CRM): «Platform'a gelecek tek salt-okunur uç nereye konulsun? Yeni yol
+(`api/platform/tenant-context/time-zone`, iki ara katman listesine birer satır ve Ocelot rotası) mı, mevcut tenant-security
+grubu (Gateway değişmez) mu?» ve «OD-9 (GMG kiracısının saat dilimini Asia/Baku yapmak) şimdi mi yapılsın? Bu ayar
+Platform'da bütün GMG kullanıcılarının görev, zaman çizelgesi ve iş takvimi saatlerini de belirliyor.»
+
+Beste'nin (Platform sahibi) cevapları:
+
+1. **OD-2b:** «tenant-security altına». Uç `GET api/platform/tenant-security/time-zone`; kapı yalnız sınıfın
+   `[Authorize]`'ı, yeni izin anahtarı yok. Gateway ve `ocelot.json` değişmez; integration-agent görevi kalkar. OD-2'deki
+   XMC-001 izninin kapsamı (tek salt-okur uç) aynıdır.
+2. **OD-9 değişti:** «bu yapılamaz GMG tr de bir kiracı AZ ise onun tüzel kişiliği AZ GMGnin ayarını bozmamalı». GMG
+   kiracı saat dilimi değiştirilmez. AZ kullanıcıları saati AZ tüzel kişiliğinden alır (çözüm zincirinin 1. halkası);
+   koltuk bağı eksik AZ temsilcisi GMG kiracı saat dilimine düşer. Bu yüzden E-0 (a) (AZ temsilcilerinin birincil
+   koltuğu AZ tüzel kişiliğinde mi) dağıtım kapısıdır.
+
