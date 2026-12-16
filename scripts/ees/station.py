@@ -26,20 +26,24 @@ Entries: a line that a line feed ends; fields are separated by the middle dot; `
   2. the code of its LAST `kule: · atama` entry is exactly this station's code;
   3. the file holds no `takım:` entry at all (one means hand-over: a person asks for that, the keeper does not);
   4. no `kapandı`, `durdurma istendi` or `durduruldu` entry after the last assignment;
-  5. the last assignment and the `kule: · brif` entries after it hold exactly ONE of the four work-type phrases;
-  6. state_dir/started.tsv holds no start of the module (after its last --retry row);
+  5. after the last assignment exactly ONE `kule: · brif · <time> · kimlik · <MOD-nnnn ...> · ...` entry of this
+     module, and exactly ONE of its later fields equals a work-type value (WORK_TYPES; exact, case kept);
+  6. state_dir/started.tsv holds no start of the module (a reserved `başlatılıyor` row counts; a `yeniden` or
+     `başlatılamadı` row takes back the rows before it);
   7. the first number of `sysctl -n vm.loadavg` is below load_limit (when it cannot be measured: no start);
   8. fewer than max_active sessions the keeper started are still alive.
 At most one start per round, the oldest assignment first. From the record only the checked module id and one of the
 four work-type words reach the command; no free text of the record ever does. A file whose last line has no line
-feed is not read further: the team is not started and the line says so.
+feed, or a file that begins with a byte-order mark, is not read further: the team is not started and the line says so.
+A round goes on when the sync exits 0, 3 or 5 (5: another instance is syncing; the record is read as it is).
 
-state_dir holds started.tsv (module, work type, time, pid; a `yeniden` row is a --retry), <MOD-nnnn>.log (what the
+state_dir holds started.tsv (module, work type, time, pid; the row is reserved with `başlatılıyor` before the start
+and nothing starts when it cannot be written; a `yeniden` row is a --retry), <MOD-nnnn>.log (what the
 session prints), sync.log (what the last sync printed), station.lock (pid of the running instance) and, put there by
 a person, `stop`: watch ends at the next look, run-once and watch start nothing while it is there.
 
-Exit codes: 0 done (started or not) · 2 settings or usage error · 3 sync failed (nothing started) · 5 another
-instance is running. Output is short Turkish; it names no person and prints no full path (the home folder is ~).
+Exit codes: 0 done (started or not) · 2 settings, usage or file system error (one line, no traceback) · 3 sync
+failed (nothing started) · 5 another instance is running. Output is short Turkish; it names no person and prints no full path (the home folder is ~).
 
 Known limits: a pid in started.tsv that the system gave to another process later counts as a live session (the
 error stops starts, it never starts twice); a sync that does not end in 600 seconds is stopped by the keeper.
@@ -74,17 +78,22 @@ WHEN = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}")
 STAMP = "%Y-%m-%d %H:%M:%S"
 STAMP_SHAPE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}")
 PID = re.compile(r"[0-9]{1,10}")
-WORK_TYPES = (("sıfırdan modül", "sıfırdan"), ("yarım modül", "yarım"), ("modüle ek", "ek"),
-              ("küçük düzeltme", "küçük"))
-WORK_WORDS = tuple(word for _, word in WORK_TYPES)
+# a field of the identity brief entry, compared exactly (case kept, only the blanks at its ends dropped) -> work type
+WORK_TYPES = {"sıfırdan modül": "sıfırdan", "sıfırdan iş": "sıfırdan", "yarım modül": "yarım", "yarım iş": "yarım",
+              "ek iş": "ek", "modüle ek": "ek", "küçük düzeltme": "küçük", "küçük iş": "küçük"}
+WORK_WORDS = ("sıfırdan", "yarım", "ek", "küçük")
+BOM = "﻿"
 ENDED = ("kapandı", "durdurma istendi", "durduruldu")
 TEAM_PREFIXES = ("takım:", "takim:")                    # `TAKIM:` lowered is `takim:`
 PLACEHOLDER = re.compile(r"\{(mod|kind|name|prompt)\}")
 KEYS = frozenset({"code", "repo", "start", "max_active", "load_limit", "state_dir", "sync"})
 DEFAULT_STATE = "~/.local/state/ees-station"
-RETRY = "yeniden"
+RETRY = "yeniden"                 # kind column of a --retry row
+STARTING = "başlatılıyor"         # pid column of the row reserved BEFORE a start
+FAILED = "başlatılamadı"          # pid column after a start that did not run: the module is a candidate again
 SILENT_MINUTES = 30
 SYNC_OK = (0, 3)
+SYNC_SKIPPED = 5                  # the sync tool says another instance is syncing: the round goes on with the record as it is
 SYNC_TIMEOUT = 600
 MAX_TEXT = 4 * 1024 * 1024
 MAX_SETTINGS = 1024 * 1024
@@ -269,6 +278,8 @@ def judge(module, text, code):
     """Rules 1 to 5 for one team record; module comes from the checked file name."""
     if text is None:
         return Lane(module, "ret", "kayıt dosyası okunamadı")
+    if text.startswith(BOM):
+        return Lane(module, "ret", "dosya BOM ile başlıyor")
     if text and not text.endswith("\n"):
         return Lane(module, "ret", "kaydın son satırı bitmemiş (satır sonu yok)")
     rows = entries(text)
@@ -291,12 +302,31 @@ def judge(module, text, code):
     for _, later in rows[last + 1:]:                                                           # rule 4
         if len(later) >= 2 and later[1].lower() in ENDED:
             return Lane(module, "ret", f"son atamadan sonra '{later[1].lower()}' girdisi var")
-    texts = [line.lower()] + [row.lower() for row, later in rows[last + 1:]
-                              if len(later) >= 2 and later[0] == "kule:" and later[1] == "brif"]
-    found = {word for phrase, word in WORK_TYPES if any(phrase in piece for piece in texts)}  # rule 5
-    if len(found) != 1:
-        return Lane(module, "ret", "iş türü okunamadı" + (" (birden çok)" if found else ""))
-    return Lane(module, "aday", when=fields[2], kind=found.pop())
+    kind, why = work_type(module, rows[last + 1:])                                             # rule 5
+    if kind is None:
+        return Lane(module, "ret", f"iş türü okunamadı: {why}")
+    return Lane(module, "aday", when=fields[2], kind=kind)
+
+
+def work_type(module, later_rows):
+    """(word, None) or (None, reason). The ONE `kule: · brif · <time> · kimlik · <module ...> · ...` entry after the
+    last assignment is read: its fourth field is exactly `kimlik`, its fifth starts with the module id followed by a
+    space or the end of the field; exactly one of its later fields equals one of the WORK_TYPES values. No other
+    text of the record is looked at for a work type."""
+    own = re.compile(re.escape(module) + r"(?: |$)")
+    identities = [fields for _, fields in later_rows
+                  if len(fields) >= 5 and fields[0] == "kule:" and fields[1] == "brif" and fields[3] == "kimlik"
+                  and own.match(fields[4])]
+    if not identities:
+        return None, "kimlik girdisi yok"
+    if len(identities) > 1:
+        return None, "birden çok kimlik girdisi"
+    found = [WORK_TYPES[field] for field in identities[0][5:] if field in WORK_TYPES]
+    if not found:
+        return None, "kimlik girdisinde iş türü yok"
+    if len(found) > 1:
+        return None, "kimlik girdisinde birden çok iş türü"
+    return found[0], None
 
 
 def read_lanes(record, code):
@@ -349,10 +379,11 @@ def read_started(state_dir):
 
 
 def started_modules(rows):
-    """module -> (kind, time) of its start; a `yeniden` row takes back the starts before it (rule 6)."""
+    """module -> (kind, time) of its start (rule 6). A row reserved before the start (`başlatılıyor`) counts as a
+    start; a `yeniden` row (--retry) and a `başlatılamadı` row (the command did not run) take back the rows before."""
     started = {}
-    for module, kind, when, _ in rows:
-        if kind == RETRY:
+    for module, kind, when, pid in rows:
+        if kind == RETRY or pid == FAILED:
             started.pop(module, None)
         else:
             started[module] = (kind, when)
@@ -535,20 +566,39 @@ def command_for(start, module, kind):
 
 
 def launch(settings, module, kind):
+    """The row is reserved BEFORE the start: when started.tsv cannot be written nothing starts (a start that could
+    not be recorded would be started again next round). A start that did not run adds a `başlatılamadı` row: the
+    module is a candidate again once the command is fixed. Earlier rows are never removed."""
     argv = command_for(settings.start, module, kind)
+    stamp = datetime.now().strftime(STAMP)
+    try:
+        append_row(settings.state_dir, (module, kind, stamp, STARTING))
+    except OSError:
+        raise SettingsError("durum dosyası (started.tsv) yazılamadı: hiçbir şey başlatılmadı") from None
+
+    def failed(reason):
+        try:
+            append_row(settings.state_dir, (module, kind, stamp, FAILED))
+        except OSError:      # the reserved row stays: the module is not started again (the safe side)
+            reason += "; başlatılamadı satırı yazılamadı, modül yeniden denenmez (--retry)"
+        return LaunchError(reason)
+
     try:
         log = os.open(str(settings.state_dir / f"{module}.log"),
                       os.O_WRONLY | os.O_CREAT | os.O_APPEND | O_NOFOLLOW, 0o600)
     except OSError:
-        raise LaunchError("oturum günlüğü açılamadı") from None
+        raise failed("oturum günlüğü açılamadı") from None
     try:
         process = subprocess.Popen(argv, cwd=str(settings.repo), shell=False, start_new_session=True,
                                    stdin=subprocess.DEVNULL, stdout=log, stderr=log, close_fds=True)
     except OSError as error:
-        raise LaunchError(f"başlatma komutu çalışmadı ({type(error).__name__})") from None
+        raise failed(f"başlatma komutu çalışmadı ({type(error).__name__})") from None
     finally:
         os.close(log)
-    append_row(settings.state_dir, (module, kind, datetime.now().strftime(STAMP), str(process.pid)))
+    try:
+        append_row(settings.state_dir, (module, kind, stamp, str(process.pid)))
+    except OSError:
+        raise SettingsError(f"{module} başlatıldı (pid {process.pid}) ama pid durum dosyasına yazılamadı: kişi baksın") from None
     return process.pid
 
 
@@ -587,7 +637,10 @@ def one_round(settings, record, load, may_start=True):
     if stop_file(settings).exists():
         return Round(notes=["durdurma dosyası var: bu turda eşitleme ve başlatma yok"])
     code, why = run_sync(settings, record)
-    if code not in SYNC_OK:
+    notes = []
+    if code == SYNC_SKIPPED:
+        notes.append("eşitleme atlandı (başka örnek eşitliyor): karar kayıttaki hâliyle sürer")
+    elif code not in SYNC_OK:
         reason = why if code is None else f"çıkış {code}"
         return Round(SYNC_FAILED, notes=[f"eşitleme başarısız ({reason}): bu turda başlatılmadı"])
     require_record(record)
@@ -597,10 +650,10 @@ def one_round(settings, record, load, may_start=True):
     decision = decide(lanes, started_modules(rows), measured, settings.load_limit, live_sessions(rows),
                       settings.max_active, None if may_start else "bu izlemenin başlatma sınırı doldu")
     if decision.chosen is None:
-        return Round(lines=decision.text())
+        return Round(lines=decision.text(), notes=notes)
     module, kind = decision.chosen.label, decision.chosen.kind
     pid = launch(settings, module, kind)
-    return Round(lines=decision.text(), notes=[f"başlatıldı · {module} · iş türü {kind} · pid {pid}"],
+    return Round(lines=decision.text(), notes=notes + [f"başlatıldı · {module} · iş türü {kind} · pid {pid}"],
                  started=module)
 
 
@@ -712,18 +765,25 @@ def cmd_status(settings, record, out):
     except SettingsError:
         record = None
         say(out, "kayıt · okunamadı: takım girdileri ölçülmedi")
-    rows = read_started(settings.state_dir)
+    latest = {}                       # one line per module: its last row tells where it stands
+    for row in read_started(settings.state_dir):
+        latest.pop(row[0], None)
+        latest[row[0]] = row
     now = datetime.now()
     any_start = False
-    for module, kind, when, pid in rows:
+    for module, kind, when, pid in latest.values():
         when_shown = when if STAMP_SHAPE.fullmatch(when) else "?"
         if kind == RETRY:
             say(out, f"yeniden deneme · {module} · {when_shown}")
             continue
+        if pid == FAILED:
+            say(out, f"başlatılamadı · {module} · {when_shown} · yeniden aday")
+            continue
         any_start = True
         wrote = team_wrote(record, module)
+        process = "pid yazılmadı (başlatma yarım kaldı)" if pid == STARTING else ("yaşıyor" if alive(pid) else "bitti")
         line = (f"başlatılan · {module} · {kind if kind in WORK_WORDS else '?'} · {when_shown}"
-                f" · süreç: {'yaşıyor' if alive(pid) else 'bitti'}"
+                f" · süreç: {process}"
                 f" · takım girdisi: {'var' if wrote else ('okunamadı' if wrote is None else 'yok')}")
         try:
             silent = now - datetime.strptime(when, STAMP) >= timedelta(minutes=SILENT_MINUTES)
@@ -809,6 +869,13 @@ def main(argv=None, out=None):
         holder = f" (pid {error.args[0]})" if error.args and error.args[0] else ""
         say(out, f"MEŞGUL · başka bir bekçi örneği çalışıyor{holder}: bu örnek çıkıyor")
         return BUSY
+    except OSError as error:          # one Turkish line, no traceback, no full path
+        where = f" · {shown_path(str(error.filename))}" if getattr(error, "filename", None) else ""
+        say(out, f"DOSYA · dosya sistemi hatası ({type(error).__name__}){where}: iş yarıda kaldı, başlatma yok")
+        return SETTINGS
+    except Exception as error:        # noqa: BLE001 - no command ever prints a traceback
+        say(out, f"HATA · beklenmeyen hata ({type(error).__name__}): iş yarıda kaldı")
+        return SETTINGS
 
 
 if __name__ == "__main__":
