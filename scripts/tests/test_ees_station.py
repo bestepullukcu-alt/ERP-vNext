@@ -934,17 +934,24 @@ class Setup(unittest.TestCase):
         return path
 
     def stub_clone_layout(self):
-        """A copy of the setup script in a temporary repository layout whose record_sync.py only runs `git clone`
-        of the records branch: the whole setup runs in a tree that has no record_sync.py yet."""
+        """A copy of the setup script in a temporary repository layout whose record_sync.py behaves as the tool's
+        clone does on the points the setup relies on: a folder with anything but `.git` is refused; the repository is
+        made first and only then the records branch fetched, so a failed clone leaves only `.git`; nothing deleted."""
         layout = self.base / "layout"
         (layout / "scripts" / "ees").mkdir(parents=True)
         shutil.copy2(str(SETUP), str(layout / "scripts" / "ees" / "station_setup.sh"))
         (layout / "scripts" / "ees" / "record_sync.py").write_text(
-            "import subprocess, sys\n"
+            "import os, subprocess, sys\n"
             "args = sys.argv[1:]\n"
             "assert args[0] == 'clone'\n"
             "remote, record = args[args.index('--remote') + 1], args[args.index('--record') + 1]\n"
-            "sys.exit(subprocess.run(['git', 'clone', '-q', '-b', 'records', remote, record]).returncode)\n",
+            "os.makedirs(record, exist_ok=True)\n"
+            "if set(os.listdir(record)) - {'.git'}:\n"
+            "    sys.exit(2)\n"
+            "git = lambda *a: subprocess.run(['git', '-C', record, *a]).returncode\n"
+            "if git('init', '-q') or git('fetch', '-q', remote, 'refs/heads/records:refs/remotes/origin/records'):\n"
+            "    sys.exit(3)\n"
+            "sys.exit(git('checkout', '-q', '-B', 'records', 'refs/remotes/origin/records'))\n",
             encoding="utf-8")
         self.script = layout / "scripts" / "ees" / "station_setup.sh"
         return layout
@@ -957,9 +964,14 @@ class Setup(unittest.TestCase):
     def mode(self, path):
         return stat.S_IMODE(os.lstat(str(path)).st_mode)
 
-    def remote_with_records_branch(self):
-        remote = self.base / "remote.git"
+    def empty_remote(self, name="remote.git"):
+        remote = self.base / name
         subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True, env=self.env, timeout=60)
+        return remote
+
+    def remote_with_records_branch(self, remote=None):
+        """A records branch pushed by hand: for the stub layout only (the real tool refuses this tree)."""
+        remote = remote or self.empty_remote()
         work = self.base / "work"
         subprocess.run(["git", "init", "-q", str(work)], check=True, env=self.env, timeout=60)
         (work / "ct.md").write_text("kule: · sohbet açılışı · 2026-12-01 09:00 · deneme\n", encoding="utf-8")
@@ -969,11 +981,10 @@ class Setup(unittest.TestCase):
             subprocess.run(["git", "-C", str(work)] + args, check=True, env=self.env, timeout=60)
         return remote
 
-    def remote_by_record_sync_init(self):
+    def remote_by_record_sync_init(self, remote=None):
         """The owner's first computer, the tool's own way: a record folder (ct.md, lanes/plan.md) sent with
-        `record_sync.py init` to an empty bare repository, so the remote follows the tool's tree rules."""
-        remote = self.base / "owner-remote.git"
-        subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True, env=self.env, timeout=60)
+        `record_sync.py init` to a bare repository, so the remote follows the tool's tree rules."""
+        remote = remote or self.empty_remote("owner-remote.git")
         owner = self.base / "owner-record"
         (owner / "lanes").mkdir(parents=True)
         (owner / "ct.md").write_text("kule: · sohbet açılışı · 2026-12-01 09:00 · deneme\n", encoding="utf-8")
@@ -992,10 +1003,11 @@ class Setup(unittest.TestCase):
             self.assertEqual(self.snapshot(), {}, code)
 
     def test_existing_paths_station_json_or_records_stops_and_changes_nothing(self):
-        for name, make in (("paths", lambda p: p.write_text("~/kayit\n", encoding="utf-8")),
-                           ("station.json", lambda p: p.write_text("{}\n", encoding="utf-8")),
-                           ("records", lambda p: p.mkdir()),
-                           ("records", lambda p: os.symlink(str(self.base / "hicbir-yer"), str(p)))):
+        for name, make, leftover_line in (
+                ("paths", lambda p: p.write_text("~/kayit\n", encoding="utf-8"), False),
+                ("station.json", lambda p: p.write_text("{}\n", encoding="utf-8"), False),
+                ("records", lambda p: p.mkdir(), True),                       # empty: no .git, not a leftover clone
+                ("records", lambda p: os.symlink(str(self.base / "hicbir-yer"), str(p)), True)):
             self.ees.mkdir(parents=True, exist_ok=True)
             for leftover in list(self.ees.iterdir()):
                 (leftover.unlink() if leftover.is_symlink() or leftover.is_file() else leftover.rmdir())
@@ -1004,27 +1016,86 @@ class Setup(unittest.TestCase):
             result = self.setup("G-06", self.base / "remote.git")
             self.assertNotEqual(result.returncode, 0, (name, result.stdout))
             self.assertIn(f"bu bilgisayarda düzen kurulu görünüyor (~/.config/ees/{name} var)", result.stdout)
-            self.assertIn(LEFTOVER, result.stdout)
+            self.assertEqual(LEFTOVER in result.stdout, leftover_line, (name, result.stdout))
             self.assertEqual(self.snapshot(), before, name)
+
+    def leftover_clone(self, extra=None, git_link=False, records_link=False, settings=False):
+        """<home>/.config/ees/records as a first clone that did not finish may leave it, with one thing changed."""
+        self.ees.mkdir(parents=True)
+        target = self.base / "elsewhere-records" if records_link else self.ees / "records"
+        target.mkdir(parents=True)
+        if git_link:
+            (self.base / "elsewhere-git").mkdir()
+            os.symlink(str(self.base / "elsewhere-git"), str(target / ".git"))
+        else:
+            (target / ".git").mkdir()
+        if extra:
+            (target / extra).write_text("x\n", encoding="utf-8")
+        if records_link:
+            os.symlink(str(target), str(self.ees / "records"))
+        if settings:
+            (self.ees / "station.json").write_text("{}\n", encoding="utf-8")
+
+    def assert_stops_untouched(self, expected):
+        before = self.snapshot()
+        result = self.setup("G-06", self.base / "remote.git")
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn(expected, result.stdout)
+        self.assertNotIn("yeniden deneniyor", result.stdout)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_leftover_with_another_entry_beside_git_stops(self):
+        self.leftover_clone(extra="ct.md")
+        self.assert_stops_untouched(LEFTOVER)
+
+    def test_leftover_whose_git_is_a_link_stops(self):
+        self.leftover_clone(git_link=True)
+        self.assert_stops_untouched(LEFTOVER)
+
+    def test_records_that_is_a_link_to_a_git_only_folder_stops(self):
+        self.leftover_clone(records_link=True)
+        self.assert_stops_untouched(LEFTOVER)
+
+    def test_git_only_records_with_station_json_present_stops(self):
+        self.leftover_clone(settings=True)
+        self.assert_stops_untouched("(~/.config/ees/station.json var)")
 
     def test_failed_clone_writes_no_paths_and_deletes_nothing(self):
         # runs in every tree: here the clone fails because the remote is missing (or record_sync.py is not there yet)
         result = self.setup("G-06", self.base / "olmayan-uzak.git")
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn("kayıt deposu kopyalanamadı", result.stdout)
-        self.assertIn(LEFTOVER, result.stdout)
+        self.assertIn("Anahtar/erişim düzelince aynı komutu yeniden çalıştırın.", result.stdout)
+        self.assertNotIn(LEFTOVER, result.stdout)
         self.assertFalse(os.path.lexists(str(self.ees / "paths")))
         self.assertFalse(os.path.lexists(str(self.ees / "station.json")))
         self.assertEqual(self.mode(self.ees), 0o700)
         self.assertEqual(self.mode(self.ees / "private"), 0o700)
-        records = self.ees / "records"
-        if os.path.lexists(str(records)):
-            # record_sync.py's clone leaves at most `.git` behind (it deletes nothing); the setup does not run over it
-            self.assertLessEqual({path.name for path in records.iterdir()}, {".git"})
-            again = self.setup("G-06", self.base / "olmayan-uzak.git")
-            self.assertNotEqual(again.returncode, 0, again.stdout)
-            self.assertIn("/.config/ees/records var)", again.stdout)
-            self.assertIn(LEFTOVER, again.stdout)
+
+    def assert_first_clone_fails_then_same_command_succeeds(self, fix_remote):
+        remote = self.empty_remote("late-remote.git")            # no records branch yet
+        first = self.setup("G-06", remote)
+        self.assertNotEqual(first.returncode, 0, first.stdout)
+        self.assertIn("Anahtar/erişim düzelince aynı komutu yeniden çalıştırın.", first.stdout)
+        self.assertFalse(os.path.lexists(str(self.ees / "paths")))
+        self.assertFalse(os.path.lexists(str(self.ees / "station.json")))
+        self.assertEqual({path.name for path in (self.ees / "records").iterdir()}, {".git"})
+        fix_remote(remote)                                        # the owner sends the record
+        second = self.setup("G-06", remote)
+        self.assertEqual(second.returncode, 0, second.stdout)
+        self.assertIn("3/7 · yarım kalmış kopya bulundu (yalnız .git): yeniden deneniyor", second.stdout)
+        self.assertTrue((self.ees / "paths").is_file())
+        self.assertTrue((self.ees / "station.json").is_file())
+        self.assertTrue((self.ees / "records" / "ct.md").is_file())
+
+    def test_stub_clone_leftover_is_retried_by_the_same_command(self):
+        self.stub_clone_layout()
+        self.assert_first_clone_fails_then_same_command_succeeds(self.remote_with_records_branch)
+
+    @unittest.skipUnless(RECORD_SYNC.exists(), "scripts/ees/record_sync.py bu ağaçta yok (başka işçinin işi): "
+                                               "gerçek kopyalama adımı birleştirme kopyasında koşar")
+    def test_real_clone_leftover_is_retried_by_the_same_command(self):
+        self.assert_first_clone_fails_then_same_command_succeeds(self.remote_by_record_sync_init)
 
     def test_existing_folder_keeps_its_mode(self):
         self.ees.mkdir(parents=True)

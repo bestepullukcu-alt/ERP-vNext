@@ -6,7 +6,10 @@
 # In order, one Turkish line per step: checks the code; finds the Claude command line tool (--claude, else
 # `command -v claude`, else <home>/.local/bin/claude) and screen (/usr/bin/screen, else `command -v screen`), each an
 # absolute path to an executable regular file (or a link to one); a --claude that is not such a file stops the setup
-# before anything is written; stops when <home>/.config/ees/paths, station.json or records is already there; makes
+# before anything is written; stops when <home>/.config/ees/paths or station.json is already there, and when records
+# is there unless it is the leftover of a first clone that did not finish: a real folder (no link) that holds
+# nothing but a real `.git` folder (no link) while paths and station.json are missing; then the same clone is tried
+# again (the sync tool decides about the address; its refusal is passed on as it is); makes
 # <home>/.config/ees and its private/ (mode 700; an existing folder keeps its mode) and <home>/EES-exchange when
 # missing; clones the record with scripts/ees/record_sync.py; ONLY when the clone succeeded writes the three-line
 # paths file, then <home>/.config/ees/station.json (mode 600) with code, repo, state_dir, record and, when both tools
@@ -93,12 +96,30 @@ say "2/7 · araçlar: claude ${claude:-bulunamadı} · screen ${screen:-bulunama
 
 # 3. already set up? (a link counts, an empty folder counts)
 ees="$home/.config/ees"
-for name in paths station.json records; do
+for name in paths station.json; do
   if [ -e "$ees/$name" ] || [ -L "$ees/$name" ]; then
-    stop "bu bilgisayarda düzen kurulu görünüyor ($shown_home/.config/ees/$name var): hiçbir şeye dokunulmadı. $LEFTOVER"
+    stop "bu bilgisayarda düzen kurulu görünüyor ($shown_home/.config/ees/$name var): hiçbir şeye dokunulmadı."
   fi
 done
-say "3/7 · düzen kurulu değil: kuruluyor"
+records="$ees/records"
+if [ -e "$records" ] || [ -L "$records" ]; then
+  # only the leftover of a first clone that did not finish is taken up again: a real folder holding a real .git only
+  leftover_only=0
+  if [ -d "$records" ] && [ ! -L "$records" ] && [ -d "$records/.git" ] && [ ! -L "$records/.git" ]; then
+    shopt -s dotglob nullglob
+    entries=("$records"/*)
+    shopt -u dotglob nullglob
+    if [ "${#entries[@]}" -eq 1 ] && [ "${entries[0]}" = "$records/.git" ]; then
+      leftover_only=1
+    fi
+  fi
+  if [ "$leftover_only" -ne 1 ]; then
+    stop "bu bilgisayarda düzen kurulu görünüyor ($shown_home/.config/ees/records var): hiçbir şeye dokunulmadı. $LEFTOVER"
+  fi
+  say "3/7 · yarım kalmış kopya bulundu (yalnız .git): yeniden deneniyor"
+else
+  say "3/7 · düzen kurulu değil: kuruluyor"
+fi
 
 # 4. folders: the ones made here are 700; an existing folder keeps its mode
 if [ ! -d "$home/.config" ]; then
@@ -119,7 +140,7 @@ say "4/7 · $shown_home/.config/ees, private ve $shown_home/EES-exchange hazır"
 python3 -B "$repo/scripts/ees/record_sync.py" clone --remote "$remote" --record "$ees/records"
 status=$?
 if [ "$status" -ne 0 ]; then
-  stop "kayıt deposu kopyalanamadı (record_sync.py çıkış $status): paths ve station.json yazılmadı. $LEFTOVER"
+  stop "kayıt deposu kopyalanamadı (record_sync.py çıkış $status): paths ve station.json yazılmadı, hiçbir şey silinmedi. Anahtar/erişim düzelince aynı komutu yeniden çalıştırın."
 fi
 say "5/7 · kayıt deposu $shown_home/.config/ees/records klasörüne kopyalandı"
 
