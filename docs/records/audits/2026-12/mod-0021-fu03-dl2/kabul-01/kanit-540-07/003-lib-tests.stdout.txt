@@ -1,0 +1,99 @@
+  Geri yüklenecek projeler belirleniyor...
+  Geri yükleme için tüm projeler güncel.
+  Diten.BuildingBlocks.CentralAudit.Abstractions -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/bin/Debug/net8.0/Diten.BuildingBlocks.CentralAudit.Abstractions.dll
+  Diten.BuildingBlocks.CentralAudit.Core -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/bin/Debug/net8.0/Diten.BuildingBlocks.CentralAudit.Core.dll
+  Diten.BuildingBlocks.CentralAudit -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/bin/Debug/net8.0/Diten.BuildingBlocks.CentralAudit.dll
+  Diten.BuildingBlocks.CentralAudit.Tests -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/bin/Debug/net8.0/Diten.BuildingBlocks.CentralAudit.Tests.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/bin/Debug/net8.0/Diten.BuildingBlocks.CentralAudit.Tests.dll (.NETCoreApp,Version=v8.0) için test çalıştırması
+VSTest sürümü 17.11.1 (arm64)
+
+Test yürütmesi başlatılıyor, lütfen bekleyin...
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.22)
+[xUnit.net 00:00:00.07]   Discovering: Diten.BuildingBlocks.CentralAudit.Tests
+[xUnit.net 00:00:00.12]   Discovered:  Diten.BuildingBlocks.CentralAudit.Tests
+[xUnit.net 00:00:00.12]   Starting:    Diten.BuildingBlocks.CentralAudit.Tests
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCoreAssemblyTests.Outbox_store_interface_members_are_exactly_the_v1_set [25 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditDispatcherTests.The_platform_enum_mirror_matches_AuditEnums_cs [27 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCoreAssemblyTests.Core_assembly_does_not_reference_MediatR [6 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditTransactionAmbientTests.Outside_a_marked_command_the_static_enlistment_writes_nothing [51 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.RequireEnlistmentTests.A_success_that_enlisted_nothing_leaves_no_record [85 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.RequireEnlistmentTests.A_command_declared_outside_a_transaction_is_recorded_after_it_succeeds [2 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.A_post_command_write_that_fails_does_not_fail_the_command_and_is_logged_with_tenant_and_event_id [90 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.RequireEnlistmentTests.An_enlisted_success_is_recorded_once [8 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditOutboxInitializerTests.The_startup_step_is_registered_with_the_dispatcher_off_and_ensures_the_outbox_once [62 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCommandRunnerTests.Runner_restores_ambient_when_the_body_throws [49 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditOutboxInitializerTests.With_require_enlistment_a_startup_failure_refuses_to_start [4 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditOutboxInitializerTests.Without_require_enlistment_a_startup_failure_is_logged_and_the_host_starts [8 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCommandRunnerTests.Runner_body_enlisting_in_a_transaction_writes_the_row_in_that_transaction [26 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCommandRunnerTests.Runner_and_behavior_write_identical_rows_for_the_same_declaration [15 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCommandRunnerTests.Behavior_takes_only_the_runner_and_has_no_recorder_dependency [4 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCommandRunnerTests.AddCentralAuditCore_registers_no_pipeline_behavior [5 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditDispatcherTests.Platform_down_or_failing_the_row_stays_with_a_backed_off_retry_and_is_delivered_later(failure: 0) [252 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditDispatcherTests.Platform_down_or_failing_the_row_stays_with_a_backed_off_retry_and_is_delivered_later(failure: Unauthorized) [4 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditDispatcherTests.Platform_down_or_failing_the_row_stays_with_a_backed_off_retry_and_is_delivered_later(failure: InternalServerError) [6 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.A_row_its_command_never_confirmed_is_released_after_the_orphan_window_never_dropped [119 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditDispatcherTests.Platform_down_or_failing_the_row_stays_with_a_backed_off_retry_and_is_delivered_later(failure: BadGateway) [1 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.An_unmarked_command_leaves_nothing [2 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditDispatcherTests.Platform_accepts_the_row_is_marked_delivered_and_the_request_has_the_append_shape [2 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditDispatcherTests.Backoff_grows_and_is_capped [1 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.A_failed_marked_command_leaves_nothing(ending: Throws) [3 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCatalogLeakTests.Failure_reason_and_read_request_type_outside_the_catalog_never_reach_the_record(reason: "hasta-ahmet-yilmaz") [304 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.A_failed_marked_command_leaves_nothing(ending: AnswersFailure) [26 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.Enlisted_in_a_committed_transaction_the_event_is_written_there_once_and_confirmed_when_the_command_succeeds [2 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.A_command_that_fails_after_one_of_its_transactions_committed_leaves_an_abandoned_row_that_is_never_sent [5 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.Enlisted_in_a_transaction_that_aborts_the_event_is_gone_with_it [5 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditDispatcherTests.Without_address_or_key_commands_run_events_accumulate_nothing_is_sent_and_it_is_said_out_loud [43 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditDispatcherTests.Platform_refuses_the_row_stays_as_rejected_and_is_logged_as_an_error [2 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditDispatcherTests.The_finance_category_is_18 [< 1 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.A_succeeded_marked_command_leaves_exactly_one_event_with_the_callers_scope_and_its_declaration [6 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.Two_transactions_of_one_command_leave_one_event [1 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditDispatcherTests.An_undeclared_category_never_reaches_platform_and_stays_as_rejected [1 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.Without_a_resolved_scope_the_command_still_runs_and_the_missing_record_is_logged_as_an_error [1 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.The_request_body_is_not_copied_into_the_event_or_the_platform_payload [16 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.A_nested_marked_command_enlists_its_own_event_and_the_outer_one_is_written_after [2 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditBehaviorTests.The_event_is_filed_under_the_callers_tenant_not_a_tenant_named_in_the_request [1 ms]
+CENTRAL_AUDIT_TEST_MONGO_START port=52521 pid=96348
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: DeclaresNoChangeAndEnlists, viaMediatr: False) [432 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: DeclaresNoChangeInATransaction, viaMediatr: True) [108 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: OutboxWriteFailsInTheTransaction, viaMediatr: True) [137 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: DeclaresNoChangeWithoutATransaction, viaMediatr: True) [110 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: LibraryCodeIsExemptFromTheCatalog, viaMediatr: False) [115 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: SucceedsWithoutATransaction, viaMediatr: False) [175 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: OutboxWriteFailsInTheTransaction, viaMediatr: False) [100 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: LibraryCodeIsExemptFromTheCatalog, viaMediatr: True) [105 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: DeclaresNoChangeAndEnlists, viaMediatr: True) [129 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: DeclaresNoChangeWithoutATransaction, viaMediatr: False) [92 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: DeclaresNoChangeInATransaction, viaMediatr: False) [112 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: RegulatedAndOutsideTransaction, viaMediatr: False) [94 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: SucceedsWithoutATransaction, viaMediatr: True) [117 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: RegulatedAndOutsideTransaction, viaMediatr: True) [124 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Failed_row_is_sent_with_platform_outcome_2_and_denied_with_3 [14 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Unregulated_command_that_fails_leaves_nothing_as_today(ending: TransactionCommitsThenFails) [7 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Unregulated_command_that_fails_leaves_nothing_as_today(ending: Throws) [2 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Unregulated_command_that_fails_leaves_nothing_as_today(ending: TransactionAbortsThenFails) [1 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Unregulated_command_that_fails_leaves_nothing_as_today(ending: AnswersFailure) [1 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Classifier_exception_abandons_the_event_and_reaches_the_caller [8 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Write_event_name_reaches_the_platform_payload [6 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Regulated_validation_envelope_is_not_recorded_when_the_declaration_classifies_it_so [5 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Denied_is_written_only_when_the_body_reports_it [4 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Regulated_declaration_with_unknown_category_refuses_before_the_body [5 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Regulated_command_that_throws_leaves_one_failed_row_outside_the_aborted_transaction [184 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Failure_class_type_lives_in_abstractions [1 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Failure_reason_never_carries_exception_message_or_stack [4 ms]
+CENTRAL_AUDIT_TEST_MONGO_STOP port=52521 pid=96348
+[xUnit.net 00:00:06.73]   Finished:    Diten.BuildingBlocks.CentralAudit.Tests
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Regulated_marker_requires_a_failure_classifier [< 1 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Event_name_not_in_the_service_catalog_is_refused(case: 1) [1 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Event_name_not_in_the_service_catalog_is_refused(case: 2) [< 1 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Runner_without_mediatr_classifies_failures_through_the_declaration [5 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRollingDeployTests.Refusal_row_is_written_with_PendingV2_status [6 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRollingDeployTests.Due_query_uses_the_status_next_attempt_index [523 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRollingDeployTests.Enlisted_v2_row_is_confirmed_to_PendingV2_never_Pending [167 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRollingDeployTests.Orphaned_v2_row_is_released_to_PendingV2_unconfirmed [129 ms]
+  Başarılı Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRollingDeployTests.Backlog_counts_PendingV2_and_takes_the_oldest_of_both [190 ms]
+
+Test Çalıştırması Başarılı.
+Toplam test sayısı: 76
+     Geçti: 76
+ Toplam süre: 7,7751 Saniye

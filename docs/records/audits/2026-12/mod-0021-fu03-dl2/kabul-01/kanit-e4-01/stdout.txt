@@ -1,0 +1,7 @@
+001-identity: geçti
+002-platform-health: geçti
+003-outbox-mongod: geçti
+004-host-run: geçti
+005-query-audit-events-s8: KALDI
+006-query-audit-outbox: geçti
+{"results": [["001-identity", true], ["002-platform-health", true], ["003-outbox-mongod", true], ["004-host-run", true], ["005-query-audit-events-s8", false], ["006-query-audit-outbox", true]], "correlation_id": "d0e8e6e9-696e-44f1-ba3e-a750e249cdfe"}

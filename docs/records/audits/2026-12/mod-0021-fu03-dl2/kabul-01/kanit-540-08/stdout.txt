@@ -1,0 +1,7 @@
+main worktree HEAD: efc5640209938b109fb54f74665ae5f9c4077378
+branch frontend diff vs main (files):        0
+main exit 1
+Başarısız! - Başarısız:    24, Başarılı:    54, Atlanan:     0, Toplam:    78, Süre: 34 s - Diten.Web.Tests.dll (net8.0)
+branch exit 1
+Başarısız! - Başarısız:    24, Başarılı:    54, Atlanan:     0, Toplam:    78, Süre: 59 s - Diten.Web.Tests.dll (net8.0)
+same failing tests on main and branch

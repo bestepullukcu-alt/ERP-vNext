@@ -184,6 +184,44 @@ public sealed class CentralAuditAppendMongoTests : IAsyncLifetime
         Assert.Equal(AuditOutcome.Succeeded, Assert.Single(await ReadAsync(TenantA, confirmed.CorrelationId)).Outcome);
     }
 
+    /// <summary>
+    /// MOD-0021-FU03 DL-2 (AC-41, refusal cases) — a Failed / Denied refusal row sent twice with the same event id, one after
+    /// the other or at the same moment, is ONE central record (AuditService: EventId → idempotency key; the unique
+    /// ux_audit_outbox_idempotency_key). The read case (Operation = Read) comes with DL-4.
+    /// </summary>
+    [Theory]
+    [InlineData(CentralAuditFailureClass.FailedOutcome, false)]
+    [InlineData(CentralAuditFailureClass.FailedOutcome, true)]
+    [InlineData(CentralAuditFailureClass.DeniedOutcome, false)]
+    [InlineData(CentralAuditFailureClass.DeniedOutcome, true)]
+    public async Task Same_event_id_sent_twice_leaves_one_central_record(string outcome, bool concurrently)
+    {
+        var record = Event(TenantA, Guid.NewGuid());
+        record.Outcome = outcome;
+        record.FailureReason = "widget-not-found";
+        record.Status = CentralAuditOutboxStatus.PendingV2;
+
+        CentralAuditDeliveryResult[] results;
+        if (concurrently)
+        {
+            results = await Task.WhenAll(
+                Client().SendAsync(record, CancellationToken.None),
+                Client().SendAsync(record, CancellationToken.None));
+        }
+        else
+        {
+            results = [await Client().SendAsync(record, CancellationToken.None), await Client().SendAsync(record, CancellationToken.None)];
+        }
+
+        Assert.All(results, r => Assert.Equal(CentralAuditDeliveryOutcome.Accepted, r.Outcome));
+        await ProcessOutboxAsync();
+
+        var filed = Assert.Single(await ReadAsync(TenantA, record.CorrelationId));
+        Assert.Equal(outcome == CentralAuditFailureClass.FailedOutcome ? AuditOutcome.Failed : AuditOutcome.Denied, filed.Outcome);
+        Assert.Equal(record.Id.ToString(), filed.Metadata["eventId"]?.ToString());
+        Assert.Equal("widget-not-found", filed.Metadata["failureReason"]?.ToString());
+    }
+
     [Fact]
     public async Task A_wrong_key_is_refused_and_files_nothing()
     {

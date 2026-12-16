@@ -108,31 +108,50 @@ public sealed class MongoCentralAuditOutboxStore : ICentralAuditOutboxStore
             Builders<CentralAuditOutboxRecord>.Update.Set(x => x.EntityId, entityId),
             cancellationToken: ct);
 
-    public Task ConfirmAsync(Guid id, CancellationToken ct) => MoveAsync(id, CentralAuditOutboxStatus.Pending, ct);
+    // MOD-0021-FU03 DL-2 (§8): every transition stays inside its version — V1 AwaitingCommand → Pending, V2
+    // AwaitingCommandV2 → PendingV2. Exact status filters: no path moves a V2 row to a V1 status.
+    public async Task ConfirmAsync(Guid id, CancellationToken ct)
+    {
+        await MoveAsync(id, CentralAuditOutboxStatus.AwaitingCommand, CentralAuditOutboxStatus.Pending, ct);
+        await MoveAsync(id, CentralAuditOutboxStatus.AwaitingCommandV2, CentralAuditOutboxStatus.PendingV2, ct);
+    }
 
-    public Task AbandonAsync(Guid id, CancellationToken ct) => MoveAsync(id, CentralAuditOutboxStatus.Abandoned, ct);
-
-    private Task MoveAsync(Guid id, CentralAuditOutboxStatus to, CancellationToken ct) =>
+    public Task AbandonAsync(Guid id, CancellationToken ct) =>
         _collection.UpdateOneAsync(
-            x => x.Id == id && x.Status == CentralAuditOutboxStatus.AwaitingCommand,
+            x => x.Id == id && (x.Status == CentralAuditOutboxStatus.AwaitingCommand || x.Status == CentralAuditOutboxStatus.AwaitingCommandV2),
+            Builders<CentralAuditOutboxRecord>.Update.Set(x => x.Status, CentralAuditOutboxStatus.Abandoned),
+            cancellationToken: ct);
+
+    private Task MoveAsync(Guid id, CentralAuditOutboxStatus from, CentralAuditOutboxStatus to, CancellationToken ct) =>
+        _collection.UpdateOneAsync(
+            x => x.Id == id && x.Status == from,
             Builders<CentralAuditOutboxRecord>.Update.Set(x => x.Status, to),
             cancellationToken: ct);
 
-    public async Task<long> ReleaseOrphansAsync(DateTime createdBeforeUtc, CancellationToken ct)
+    public async Task<long> ReleaseOrphansAsync(DateTime createdBeforeUtc, CancellationToken ct) =>
+        await ReleaseAsync(CentralAuditOutboxStatus.AwaitingCommand, CentralAuditOutboxStatus.Pending, createdBeforeUtc, ct)
+        + await ReleaseAsync(CentralAuditOutboxStatus.AwaitingCommandV2, CentralAuditOutboxStatus.PendingV2, createdBeforeUtc, ct);
+
+    private async Task<long> ReleaseAsync(CentralAuditOutboxStatus from, CentralAuditOutboxStatus to, DateTime createdBeforeUtc, CancellationToken ct)
     {
         var result = await _collection.UpdateManyAsync(
-            x => x.Status == CentralAuditOutboxStatus.AwaitingCommand && x.CreatedAtUtc < createdBeforeUtc,
+            x => x.Status == from && x.CreatedAtUtc < createdBeforeUtc,
             Builders<CentralAuditOutboxRecord>.Update
-                .Set(x => x.Status, CentralAuditOutboxStatus.Pending)
+                .Set(x => x.Status, to)
                 .Set(x => x.ConfirmedByCommand, false)
                 .Set(x => x.LastError, "Released by the dispatcher: the command never confirmed this row (its transaction committed)."),
             cancellationToken: ct);
         return result.ModifiedCount;
     }
 
+    /// <summary>The deliverable statuses of this version (V1 <c>Pending</c> and V2 <c>PendingV2</c>).</summary>
+    private static readonly CentralAuditOutboxStatus[] Deliverable = [CentralAuditOutboxStatus.Pending, CentralAuditOutboxStatus.PendingV2];
+
+    // Same index as before (ix_central_audit_outbox_status_next_attempt): Status IN {Pending, PendingV2} + NextAttemptAtUtc.
     public async Task<IReadOnlyList<CentralAuditOutboxRecord>> GetDueAsync(DateTime nowUtc, int batchSize, CancellationToken ct) =>
         await _collection
-            .Find(x => x.Status == CentralAuditOutboxStatus.Pending && x.NextAttemptAtUtc <= nowUtc)
+            .Find(Builders<CentralAuditOutboxRecord>.Filter.In(x => x.Status, Deliverable)
+                  & Builders<CentralAuditOutboxRecord>.Filter.Lte(x => x.NextAttemptAtUtc, nowUtc))
             .SortBy(x => x.NextAttemptAtUtc)
             .Limit(batchSize)
             .ToListAsync(ct);
@@ -167,11 +186,14 @@ public sealed class MongoCentralAuditOutboxStore : ICentralAuditOutboxStore
 
     public async Task<CentralAuditBacklog> GetBacklogAsync(CancellationToken ct)
     {
-        var pending = await _collection.CountDocumentsAsync(x => x.Status == CentralAuditOutboxStatus.Pending, cancellationToken: ct);
+        // MOD-0021-FU03 DL-2 (AC-27): waiting = Pending + PendingV2, the oldest of both — a waiting V2 row degrades health
+        // with today's threshold (CentralAuditHealthCheck unchanged, its input changes).
+        var waiting = Builders<CentralAuditOutboxRecord>.Filter.In(x => x.Status, Deliverable);
+        var pending = await _collection.CountDocumentsAsync(waiting, cancellationToken: ct);
         var rejected = await _collection.CountDocumentsAsync(x => x.Status == CentralAuditOutboxStatus.Rejected, cancellationToken: ct);
         var oldest = pending == 0
             ? null
-            : await _collection.Find(x => x.Status == CentralAuditOutboxStatus.Pending)
+            : await _collection.Find(waiting)
                 .SortBy(x => x.CreatedAtUtc)
                 .Project(x => (DateTime?)x.CreatedAtUtc)
                 .FirstOrDefaultAsync(ct);
