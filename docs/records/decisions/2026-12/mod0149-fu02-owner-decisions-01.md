@@ -153,3 +153,18 @@ Auth'ta bunun dışında hiçbir şey değişmez. Kod, paket onaylanıp `ready-f
 
 **Sonuç:** OD-11'in izin koşulu karşılandı; DL-2 artık izin beklemez, yalnız paketin `ready-for-dev` kararını bekler.
 F-4'teki erken çıkış kuralı yürürlükte kalır ama izin geldiği için öncelikli yol DL-1…DL-4'ün birlikte çıkmasıdır.
+
+## OD-11b — Auth test dosyası için izin isteniyor (tur 3 F-1, 2026-12-16)
+
+Tur 3 bağımsız incelemesi (`docs/records/reviews/MOD-0149-FU02/2026-12-16-deff1de7.md`, F-1) paketin Auth test projesine
+yeni bir dosya eklediğini ve bunun OD-11 izninin dışında kaldığını buldu:
+`services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Authorization/AccountContactReadAllPermissionSeedTests.cs`
+(S-18: iki anahtar açık-hibe listesinde ve hiçbir varsayılan rol şablonunda değil). CT'nin sorusu: «Auth sahibinin iznini
+test dosyasını da kapsayacak şekilde genişletmek için sorulsun mu, yoksa test paketten çıkarılsın mı?» Sahibin (Beste)
+cevabı: «İzni genişlet».
+
+Auth sahibine iletilecek soru: «CRM'nin, iki izin satırını ölçen tek bir yeni test dosyasını Auth test projesine
+eklemesine izin veriyor musunuz? Dosya yalnız test; üretim kodu değişmez. Emsal: `DoctorInsightsPermissionSeedTests.cs`,
+`KnowledgePermissionSeedTests.cs`.»
+
+**Durum:** cevap bekleniyor. Cevap gelince bu bölüme eklenir; paket o zamana kadar `ready-for-dev` olmaz.

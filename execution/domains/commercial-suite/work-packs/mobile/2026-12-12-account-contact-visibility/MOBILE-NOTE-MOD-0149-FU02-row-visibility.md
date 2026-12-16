@@ -25,6 +25,9 @@ source: MOD-0149-FU02 paketinin "Mobil notu" bölümü (`execution/domains/comme
 > kısıtıyla birlikte çıkmasıdır, erken çıkış yalnız yedek yoldur. `companyScope` liste başınadır: müşteri ve kişi
 > listesi ayrı değer taşıyabilir (5. madde, tur 2 F-4).
 >
+> **Güncelleme (2026-12-16, tur 3):** müşteri ya da kişi read-all'undan yalnız birini taşıyan kullanıcı, Platform / MDM
+> sorulamadığında iki listede de 503 alır (6. madde, tur 3 F-4).
+>
 > Atıflar salt okunur mobil kaynak kopyasından (`DitenMultiApp-master`). iOS kaynağı kopyada yok.
 
 ## Sizden istenenler (özet)
@@ -72,7 +75,8 @@ source: MOD-0149-FU02 paketinin "Mobil notu" bölümü (`execution/domains/comme
    değerine göre seçin. read-all (DL-2) müşteri ve kişi kısıtıyla birlikte çıkar (öncelikli yol); ayrı ve sonra çıkarsa
    (erken çıkış yedek yolu, tur 1 F-4) aradaki sürümde `companyScope` hep `none`'dır. Alan yoksa (eski sunucu) bugünkü
    gibi davranın.
-6. **503 `crm_visibility_company_unavailable`.** Yalnız read-all sahiplerinde, Platform / MDM sorulamadığında; "tekrar
+6. **503 `crm_visibility_company_unavailable`.** Yalnız read-all sahiplerinde (müşteri ya da kişi read-all'undan
+   herhangi biri; bu kullanıcıda müşteri ve kişi listesinin ikisinde de — tur 3 F-4), Platform / MDM sorulamadığında; "tekrar
    deneyin" gösterin. Temsilci bu kodu almaz.
 7. **Yeni müşteri.** Bölge ataması gelmeden oluşturulan müşteri oluşturana görünmez (OD-7): oluşturmadan sonra ayrıntıya
    gitmeyin; "oluşturuldu, bölgeye atanınca listede görünür" deyin.
