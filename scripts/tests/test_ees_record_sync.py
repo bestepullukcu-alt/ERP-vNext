@@ -1612,6 +1612,21 @@ class InterruptedMergeTests(LocalWriterCase):
     def test_cut_between_the_index_and_the_branch(self):
         self.cut_and_finish(lambda: self.cut_at_git("update-ref"))
 
+    def test_cut_then_the_remote_moved_on_before_the_next_sync(self):
+        self.b_gets_a_reordered_file()
+        self.cut_at_git("read-tree")
+        with self.assertRaises(Cut):
+            self.sync_in(self.b)
+        self.unhook()
+        self.a.append("ct.md", "- A sonra")
+        self.assertEqual(self.a.run("sync")[0], 0)
+        self.b.git("fetch", "-q", "origin")                  # a fetch came in between: the note's commit is older
+        code, text = self.sync_in(self.b)
+        self.assertEqual(code, 0, text)
+        self.assertFalse(self.pending(self.b).exists())
+        self.assert_once(self.b.read("ct.md"), "- A1", "- B1", "- A sonra")
+        self.assert_once(self.world.remote_file("lanes/mod-0001.md"), "- A lane", "- B lane")
+
     def test_a_pending_note_that_does_not_fit_is_for_a_person(self):
         self.pending(self.a).write_text("bozuk\n", encoding="utf-8")
         code, text = self.sync_in(self.a)
@@ -1623,6 +1638,127 @@ class InterruptedMergeTests(LocalWriterCase):
         code, text = self.sync_in(self.a)                    # HEAD already at the merged commit: dropped
         self.assertEqual(code, 0, text)
         self.assertFalse(self.pending(self.a).exists())
+
+
+class PendingNoteTests(LocalWriterCase):
+    """S16: a merge note finishes only a fast-forward to the remote's history or the merge the tool would make."""
+
+    def a_with_local_commit_and_newer_remote(self):
+        self.b.append("ct.md", "- B uzak")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.a.append("ct.md", "- A yerel")
+        self.a.git("add", "--", "ct.md")
+        self.a.git("commit", "-q", "-m", "gönderilmemiş yerel kayıt")
+        self.a.git("fetch", "-q", "origin")
+
+    def state(self, station):
+        return (snapshot(station.folder, skip_git=True), station.head(), (station.folder / ".git" / "index").read_bytes(),
+                station.git("rev-parse", "refs/remotes/origin/records"), self.world.remote_head(),
+                self.pending(station).read_bytes())
+
+    def test_a_note_that_is_no_fast_forward_and_no_true_merge_changes_nothing(self):
+        self.a_with_local_commit_and_newer_remote()
+        here = self.a.head()
+        remote = self.a.git("rev-parse", "refs/remotes/origin/records").strip()
+        tree = self.a.git("rev-parse", "HEAD^{tree}").strip()
+        stranger = self.a.git("commit-tree", tree, "-p", "HEAD~1", "-m", "uzakta olmayan").strip()
+        stranger_merge = self.a.git("merge-tree", "--write-tree", here, stranger).split("\n")[0].strip()
+        notes = {
+            "a yerel kayıt → uzak kayıt": remote,
+            "b geri sarma": self.a.git("rev-parse", "HEAD~1").strip(),
+            "c tek ebeveynli sahte çocuk": self.a.git("commit-tree", tree, "-p", "HEAD", "-m", "sahte").strip(),
+            "d ağacı farklı iki ebeveynli": self.a.git("commit-tree", tree, "-p", "HEAD", "-p", remote,
+                                                       "-m", "sahte birleşim").strip(),
+            "e ikinci ebeveyn uzakta yok": self.a.git("commit-tree", stranger_merge, "-p", "HEAD", "-p", stranger,
+                                                      "-m", "sahte birleşim").strip(),
+        }
+        for name, new in notes.items():
+            with self.subTest(note=name):
+                self.pending(self.a).write_text(f"{here}\n{new}\n", encoding="utf-8")
+                before = self.state(self.a)
+                code, text = self.sync_in(self.a)
+                self.assertEqual(code, 4, text)
+                self.assertIn("yarım kalmış eşitleme kaydı bu depoyla tutmuyor", text)
+                self.assertEqual(self.state(self.a), before)
+        self.pending(self.a).unlink()
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)
+        self.assert_once(self.world.remote_file("ct.md"), "- A yerel", "- B uzak")
+
+    def test_b_a_finished_note_reports_the_lines_the_remote_changed(self):
+        text = self.a.read("ct.md").replace("- ilk satır", "- ilk satır değişti")
+        self.a.write("ct.md", text)
+        self.assertEqual(self.a.run("sync")[0], 0)
+        real = self.tool.git
+
+        def wrapped(folder, *args, **kwargs):
+            if args and args[0] == "read-tree":
+                raise Cut()
+            return real(folder, *args, **kwargs)
+        self.hook("git", wrapped)
+        with self.assertRaises(Cut):
+            self.sync_in(self.b)
+        self.unhook()
+        code, text = self.sync_in(self.b)
+        self.assertEqual(code, 0, text)
+        self.assertIn("uyarı · uzaktan 1 satır silindi/değişti", text)
+        self.assertEqual(self.b.read("ct.md"), self.a.read("ct.md"))
+
+    def test_c_a_new_path_meeting_a_local_case_or_unicode_twin_is_refused(self):
+        for remote_name, local_name in (("lanes/Buyuk.md", "lanes/buyuk.md"),
+                                        ("lanes/çay.md", "lanes/çay.md")):
+            with self.subTest(remote=ascii(remote_name)):
+                self.b.write(remote_name, "- B yazdı\n")
+                self.assertEqual(self.b.run("sync")[0], 0)
+                head = self.a.head()
+
+                def plant():
+                    (self.a.folder / local_name).write_text("- A yerelde\n", encoding="utf-8")
+                self.after_merge_is_computed(plant)
+                code, text = self.sync_in(self.a)
+                self.unhook()
+                self.assertEqual(code, 2, text)
+                self.assertIn("yalnız harf ya da Unicode biçimi farkıyla", text)
+                self.assertEqual((self.a.folder / local_name).read_text(encoding="utf-8"), "- A yerelde\n")
+                self.assertNotIn(remote_name.split("/")[1], os.listdir(self.a.folder / "lanes"))
+                self.assertEqual(self.a.head(), head)
+                self.assertFalse(self.pending(self.a).exists())
+                os.replace(self.a.folder / local_name, self.world.base / f"kenara-{len(remote_name)}.md")
+
+    def test_d_a_failed_write_ends_2_with_one_line_and_the_note_stays(self):
+        import errno
+        self.b_gets_a_reordered_file()
+        real = self.tool.write_all
+        calls = []
+
+        def write(fd, data):
+            calls.append(len(data))
+            if len(calls) == 2:                      # the first write is the note itself
+                raise OSError(errno.ENOSPC, "disk dolu")
+            return real(fd, data)
+        self.hook("write_all", write)
+        code, text = self.sync_in(self.b)
+        self.unhook()
+        self.assertEqual(code, 2, text)
+        self.assertEqual(text.strip().splitlines()[0], self.tool.WRITE_FAILED)
+        self.assertNotIn("Traceback", text)
+        old = self.pending(self.b).read_text(encoding="utf-8").split()[0]
+        self.assertEqual(self.b.head(), old)                 # the branch did not move to the merge
+        self.assertEqual([name for name in os.listdir(self.b.folder / ".git") if name.startswith("ees-sync-new")], [])
+        code, text = self.sync_in(self.b)
+        self.assertEqual(code, 0, text)
+        self.assert_once(self.b.read("ct.md"), "- A1", "- B1")
+        self.assert_once(self.b.read("lanes/mod-0001.md"), "- A lane", "- B lane")
+
+    def test_e_status_says_whether_a_merge_note_was_left(self):
+        code, text = self.a.run("status")
+        self.assertEqual(code, 0, text)
+        self.assertIn("yarım kalmış birleştirme notu: hayır", text)
+        here = self.a.head()
+        self.pending(self.a).write_text(f"{here}\n{here}\n", encoding="utf-8")
+        code, text = self.a.run("status")
+        self.assertEqual(code, 0, text)
+        self.assertIn("yarım kalmış birleştirme notu: evet", text)
 
 
 class LocalWriterRaceTests(SyncCase):

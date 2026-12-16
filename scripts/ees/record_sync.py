@@ -48,7 +48,8 @@ watch   sync in a bounded loop, in this process (no recursion; its children are 
         cleanly (the file is left for the person to remove); so does --max-minutes (a fraction is allowed, at least
         0.01). It stops at the first refusal (2) or conflict (4); a waiting round (3) does not stop it.
 status  branch, ahead / behind against the last known remote state (no network), last successful sync, files
-        waiting, lock state. No name, e-mail, remote address or full path is printed (the home folder as ~).
+        waiting, lock state, and on a second line whether a merge note was left (yarım kalmış birleştirme notu:
+        evet / hayır). No name, e-mail, remote address or full path is printed (the home folder as ~).
 
 TREE CHECK. The same rules hold for what comes from the remote (before every merge, and in clone before any file
 is written) and for what this computer would send. Any of them refuses with exit 2; nothing is merged or sent, no
@@ -80,16 +81,24 @@ never run in the record folder (clone's first checkout into an empty folder is t
      yazılıyordu", which does not stop watch;
   3. `.git/ees-merge-pending` (0600, created exclusively) gets the old HEAD and M;
   4. every changed path, reached without following a link (an open folder for each part, O_NOFOLLOW, a regular
-     file with one name; a missing folder is made): a file that begins with N is left; when N continues H, only
+     file with one name; a missing folder is made; a name in a folder on the way that differs from the path's
+     part only in case or Unicode form refuses, exit 2, nothing written there): a file that begins with N is left; when N continues H, only
      the rest of N is appended, in one O_APPEND write (a line feed first when lines added here end without one);
      otherwise N plus the lines added here but not recorded yet is written to a file in .git, what came to the old
      file meanwhile is added, the file is put in place with os.replace (keeping the old mode), and what is still
      written into the old file is carried to the end of the new one until nothing came for 300 ms (at most 3 s);
      a file M adds is created exclusively (made here meanwhile: handled as a file whose H is empty);
   5. `git read-tree M` (the index only) and `git update-ref refs/heads/records M <old HEAD>`, then the pending
-     file goes. A sync that finds the pending file finishes it first: HEAD at M drops it, HEAD at the old commit
-     redoes steps 4-5 (a file that already begins with N, or that already holds the appended rest, is left),
-     anything else is exit 4 for a person; a pending file that is not two full object ids is exit 2.
+     file goes. A record file that cannot be written (disk full, no permission) ends with exit 2 and one line: a
+     part may have been written, a person looks; the note stays and nothing repairs that part.
+  6. a sync that finds the pending file deals with it first: HEAD at M drops it; HEAD at the old commit finishes
+     steps 4-5 ONLY when the note is (a) a fast-forward: the old commit is an ancestor of M and M is the remote's
+     tracking commit or one of its ancestors, or (b) a merge: M has exactly two parents, the old commit first, the
+     second the remote's tracking commit or an ancestor of it, and M's tree is that merge computed again (same
+     merge-tree, same .gitattributes check). Checked before any file is touched; anything else is exit 4 and
+     nothing changes, the note stays: a note cannot wind the branch back, drop a local commit that was not sent or
+     bring in a commit the remote never had. A finished note reports the lines the remote removed or changed like
+     any merge. A pending file that is not two full object ids is exit 2.
   git older than 2.38 (no merge-tree --write-tree) is refused before anything is done.
 REPOSITORY SETTINGS, written by init and clone and restored at the start of every sync: core.symlinks=false,
 core.protectHFS=true, core.protectNTFS=true, remote.origin.tagOpt=--no-tags, remote.origin.fetch limited to
@@ -142,7 +151,10 @@ the same name coming from the remote is refused. MERGE: a writer that opened a r
 and writes into it more than 300 ms after the last byte the tool carried over loses that write (a `>>` opens, writes
 and closes in far less); on Windows a file that is open cannot be replaced (os.replace fails: exit 2, the pending
 file stays) and nothing there was measured; a resumed append is recognised by finding the appended rest after H,
-so a line written here with exactly the same bytes would count as that rest.
+so a line written here with exactly the same bytes would count as that rest; a write that failed half way (disk
+full) may leave a part of a line, and the next sync, which finishes the note, appends the whole rest after it (the
+part stays: a person removes it); a twin name is looked for in the folder listing, so a twin made after that look
+and before the write is not seen.
 """
 import sys
 
@@ -801,12 +813,24 @@ DRAIN_LIMIT = 3.0           # ... and never longer than this
 WRITING = "BEKLİYOR · kayıt o sırada yazılıyordu; sonraki eşitlemede"
 CONFLICT_LINE = "ÇAKIŞMA · birleştirme yapılamadı; hiçbir dosya değişmedi, hiçbir şey gönderilmedi"
 UNSAFE_LINE = "RET · birleştirilecek yolda bağ, sert bağ ya da düzenli olmayan dosya var; dışarı yazılmadı, gönderilmedi"
+TWIN_LINE = ("RET · birleştirilecek yol yerelde yalnız harf ya da Unicode biçimi farkıyla aynı adlı bir şeyle "
+             "karşılaştı; o yola yazılmadı, gönderilmedi")
+WRITE_FAILED = ("RET · kayıt dosyasına yazılamadı (disk dolu ya da izin yok); yarım parça kalmış olabilir, kişi bakar; "
+                "yarım kalma notu yerinde, hiçbir şey gönderilmedi")
 PENDING_BROKEN = "ÇAKIŞMA · yarım kalmış eşitleme kaydı bu depoyla tutmuyor; hiçbir dosya değişmedi"
 _temporary = [0]
 
 
 def unsafe():
     return Stop(REFUSED, UNSAFE_LINE, "neden: bağ izlenmez, kaydın dışına yazılmaz; kişi bakar")
+
+
+def refuse_twins(names, part):
+    """S16 C: a name in this folder equal to `part` under case folding and Unicode NFC but written otherwise (on a
+    file system that ignores case or normalisation it would be the same file): refused, nothing is written there."""
+    key = fold(part)
+    if any(name != part and fold(name) == key for name in names):
+        raise Stop(REFUSED, TWIN_LINE, "neden: iki ad aynı dosyaya düşebilir; kişi adlardan birini seçer")
 
 
 class Parent:
@@ -850,6 +874,7 @@ def open_parent(folder, path, create):
     if not AT_FOLDER:
         current = str(folder)
         for part in parts[:-1]:
+            refuse_twins(os.listdir(current), part)
             current = os.path.join(current, part)
             try:
                 info = os.lstat(current)
@@ -860,10 +885,12 @@ def open_parent(folder, path, create):
                 info = os.lstat(current)
             if not real_folder(info):
                 raise unsafe()
+        refuse_twins(os.listdir(current), parts[-1])
         return Parent(None, current), parts[-1]
     fd = os.open(str(folder), os.O_RDONLY | DIRECTORY)
     try:
         for part in parts[:-1]:
+            refuse_twins(os.listdir(fd), part)
             try:
                 following = os.open(part, os.O_RDONLY | DIRECTORY | NOFOLLOW, dir_fd=fd)
             except FileNotFoundError:
@@ -881,6 +908,7 @@ def open_parent(folder, path, create):
             fd = following
             if not stat.S_ISDIR(os.fstat(fd).st_mode):
                 raise unsafe()
+        refuse_twins(os.listdir(fd), parts[-1])
         return Parent(fd, None), parts[-1]
     except BaseException:
         os.close(fd)
@@ -1096,17 +1124,52 @@ def finish_merge(folder, old, new):
 def apply_merge(folder, old, new, plan, resume=False):
     if not resume:
         write_pending(folder, old, new)
-    for path, recorded, merged in plan:
-        update_file(folder, path, recorded, merged, resume)
+    try:
+        for path, recorded, merged in plan:
+            update_file(folder, path, recorded, merged, resume)
+    except OSError:
+        # S16 D: no repair of a part written before the error; the note stays for the next sync or a person
+        raise Stop(REFUSED, WRITE_FAILED)
     finish_merge(folder, old, new)
+
+
+def is_ancestor(folder, first, second):
+    """True when first is second or one of its ancestors."""
+    return git(folder, "merge-base", "--is-ancestor", first, second, check=False).code == 0
+
+
+def parents(folder, commit_id):
+    found = git(folder, "rev-list", "--parents", "-n", "1", commit_id, check=False)
+    words = found.out.split()
+    return words[1:] if found.code == 0 and words and words[0] == commit_id else None
+
+
+def note_fits(folder, old, new):
+    """S16 A: the note may only finish what this tool would have made from the old commit and the remote's
+    history: a fast-forward to the remote (or an ancestor of it), or the merge of the old commit with the remote
+    (or an ancestor of it) whose tree is that merge computed again. Nothing that drops a local commit, winds the
+    branch back or brings a commit the remote never had."""
+    if not has_ref(folder, REMOTE_REF) or not has_ref(folder, new):
+        return False
+    if is_ancestor(folder, old, new) and is_ancestor(folder, new, REMOTE_REF):
+        return True
+    found = parents(folder, new)
+    if found is None or len(found) != 2 or found[0] != old or not is_ancestor(folder, found[1], REMOTE_REF):
+        return False
+    try:
+        tree = merge_tree(folder, old, found[1])
+    except Stop:
+        return False
+    return tree == git(folder, "rev-parse", "--verify", f"{new}^{{tree}}").out.strip()
 
 
 def finish_pending(folder):
     """D: a merge that was cut off is finished before anything else (HEAD still at the old commit), or its note is
-    dropped (HEAD already at the merged one); anything else is for a person (exit 4)."""
+    dropped (HEAD already at the merged one); a note that does not fit (S16 A) is for a person (exit 4), checked
+    before any file is touched. Returns the lines the finished merge removed or changed (S16 B)."""
     path = pending_path(folder)
     if not os.path.lexists(path):
-        return
+        return 0
     text = read_text(path)
     ids = text.split("\n") if text else []
     if len(ids) != 3 or ids[2] or not all(OID.fullmatch(value) for value in ids[:2]):
@@ -1116,14 +1179,15 @@ def finish_pending(folder):
     now = head(folder)
     if now == new:
         os.unlink(path)
-        return
-    if now != old or not has_ref(folder, new):
-        raise Stop(CONFLICT, PENDING_BROKEN, "neden: kişi bakar")
+        return 0
+    if now != old or not note_fits(folder, old, new):
+        raise Stop(CONFLICT, PENDING_BROKEN, "neden: not ne ileri sarma ne de uzakla birleştirme; kişi bakar")
     check_incoming(folder, new, where="yarım kalmış birleştirmede", what="tamamlanmadı")
     plan = plan_update(folder, old, new)
     if plan is None:
         raise Stop(OFFLINE, WRITING)
     apply_merge(folder, old, new, plan, resume=True)
+    return deleted_lines(folder, f"{old}..{new}")
 
 
 def refresh_local(folder, station):
@@ -1132,22 +1196,28 @@ def refresh_local(folder, station):
         commit(folder, station)
 
 
-def merged_commit(folder, station, before):
-    """The commit the branch moves to: the remote's when it only adds to ours, else a merge commit made without
-    the working tree (`merge-tree --write-tree`, union from .gitattributes, then `commit-tree`)."""
-    if git(folder, "merge-base", "--is-ancestor", before, REMOTE_REF, check=False).code == 0:
-        return git(folder, "rev-parse", "--verify", f"{REMOTE_REF}^{{commit}}").out.strip()
+def merge_tree(folder, ours, theirs):
+    """The merged tree of two commits, computed without the working tree (union from the checked .gitattributes)."""
     attributes = folder / ".gitattributes"
     if attributes.is_symlink() or not attributes.is_file() or attributes.read_bytes() != ATTRIBUTES_TEXT.encode():
         raise Stop(REFUSED, f"RET · kayıt klasöründe {ATTRIBUTES}: 1 yol; birleştirilmedi, hiçbir şey gönderilmedi")
-    done = git(folder, "merge-tree", "--write-tree", before, REMOTE_REF, check=False)
+    done = git(folder, "merge-tree", "--write-tree", ours, theirs, check=False)
     if done.code == 1:
         raise Stop(CONFLICT, CONFLICT_LINE,
                    "neden: aynı yer iki bilgisayarda farklı değişmiş ya da birleşmeyen bir dosya; kişi çözer")
     tree = done.out.split("\n", 1)[0].strip()
     if done.code != 0 or not OID.fullmatch(tree):
         raise Stop(REFUSED, "RET · git adımı başarısız (merge-tree)")
+    return tree
+
+
+def merged_commit(folder, station, before):
+    """The commit the branch moves to: the remote's when it only adds to ours, else a merge commit made without
+    the working tree (`merge-tree --write-tree`, union from .gitattributes, then `commit-tree`)."""
+    if git(folder, "merge-base", "--is-ancestor", before, REMOTE_REF, check=False).code == 0:
+        return git(folder, "rev-parse", "--verify", f"{REMOTE_REF}^{{commit}}").out.strip()
     theirs = git(folder, "rev-parse", "--verify", f"{REMOTE_REF}^{{commit}}").out.strip()
+    tree = merge_tree(folder, before, theirs)
     return git(folder, "commit-tree", tree, "-p", before, "-p", theirs, "-m", MERGE_MESSAGE,
                station=station).out.strip()
 
@@ -1295,6 +1365,10 @@ def push(folder):
                timeout=NETWORK_TIMEOUT, check=False, network=True).code == 0
 
 
+def incoming_note(count):
+    return f"uyarı · uzaktan {count} satır silindi/değişti (kayıt yalnız sona ekler; engellenmedi)"
+
+
 def send(folder, station, notes, scan=None):
     """Steps 3-5 with at most PUSH_ATTEMPTS attempts. Returns (code, result line)."""
     incoming = [0]
@@ -1324,8 +1398,7 @@ def send(folder, station, notes, scan=None):
                          "kayıt yerelde duruyor, sonraki eşitlemede gider")
     finally:
         if incoming[0]:
-            notes.append(f"uyarı · uzaktan {incoming[0]} satır silindi/değişti (kayıt yalnız sona ekler; "
-                         "engellenmedi)")
+            notes.append(incoming_note(incoming[0]))
 
 
 # ------------------------------------------------------------------------------------------------------ commands
@@ -1377,7 +1450,9 @@ def cmd_init(folder, args, notes):
             raise Stop(CONFLICT, "ÇAKIŞMA · yarım kalmış bir birleştirme var; kişi çözer")
         ensure_repo_settings(folder, remote)
         if head_exists(folder):
-            finish_pending(folder)
+            resumed = finish_pending(folder)
+            if resumed:
+                notes.append(incoming_note(resumed))
         attributes_changed = ensure_attributes(folder)
         paths, foreign, skipped = check_local(folder)
         if not head_exists(folder):
@@ -1504,7 +1579,9 @@ def sync_once(folder, args, notes):
         raise Stop(CONFLICT, "ÇAKIŞMA · yarım kalmış bir birleştirme var; kişi çözer")
     station = station_code(args)
     ensure_repo_settings(folder)
-    finish_pending(folder)                      # before anything is recorded: HEAD must still be where it was cut
+    resumed = finish_pending(folder)            # before anything is recorded: HEAD must still be where it was cut
+    if resumed:
+        notes.append(incoming_note(resumed))
     paths, foreign, skipped = check_local(folder)
     if stage(folder, paths):
         commit(folder, station)
@@ -1584,7 +1661,8 @@ def cmd_status(folder):
             foreign += 1
     lock = lock_state(git_dir(folder) / LOCK_NAME)
     raise Stop(OK, f"DURUM · dal {branch} · uzak {remote} · {difference} · son eşitleme {last} · "
-                   f"bekleyen {waiting} dosya (izinsiz {foreign}) · kilit {lock} · klasör {shown(folder)}")
+                   f"bekleyen {waiting} dosya (izinsiz {foreign}) · kilit {lock} · klasör {shown(folder)}",
+               f"yarım kalmış birleştirme notu: {'evet' if os.path.lexists(pending_path(folder)) else 'hayır'}")
 
 
 class Parser(argparse.ArgumentParser):
