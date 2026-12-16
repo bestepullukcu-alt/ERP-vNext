@@ -17,7 +17,9 @@
  *   target(seconds, culture, L)           "45 sn" / "1,5 dk"
  *   slideBar(elapsed, target)             { pct, over }
  *   marks(execution) / toggleFlag / setInterest / setObjection   the per-product marks
- *   captureBody(state)                    the §2.2 body (kind, productTimings, slideTimings, marks, note, personalNotes, coVisitorUserIds)
+ *   isProductCard(slide)                  WP-VW-W3-FIX-2 — kind 'product': a product without approved content (one card)
+ *   captureBody(state)                    the §2.2 body (kind, productTimings, slideTimings, marks, note, personalNotes, coVisitorUserIds);
+ *                                         a product card sends no slide time
  *   signatureCard(device, policy, marks, execution)        show the doctor-signature card?
  *   signatureContext(marks)               sample when any product asked for a sample, else approval
  *   pin(state, event)                     the PIN machine (effects: locked | panel; never finish)
@@ -185,9 +187,14 @@
     const markCount = m => (m ? (m.interest ? 1 : 0) + m.flags.length : 0);
 
     // ── the capture body (§2.2, fixed) ───────────────────────────────────────────────────────────────────────
+    /** WP-VW-W3-FIX-2 — a product card (a product without approved content) is not a content step. */
+    const isProductCard = slide => !!slide && slide.kind === 'product';
+
     /**
      * state = { kind, slides, timers, marks, note, personalNotes: { productId: text }, coVisitorUserIds: [] }.
      * Products and slides are the deck's (the plan's); seconds are capped at 86 400; empty notes are not sent.
+     * WP-VW-W3-FIX-2 — a product card sends NO slide time (it is no step); its time counts in productTimings, and its
+     * marks / own note go like any product's.
      */
     const captureBody = state => {
         const s = state || {};
@@ -198,7 +205,8 @@
         return {
             kind: KINDS.indexOf(s.kind) >= 0 ? s.kind : 'in_person',
             productTimings: products.map(p => ({ productId: p, seconds: Math.min(MAX_SECONDS, t.products[p] || 0) })),
-            slideTimings: slides.map(x => ({ productId: x.productId, stepId: x.stepId, seconds: Math.min(MAX_SECONDS, t.slides[slideKey(x.productId, x.stepId)] || 0) })),
+            slideTimings: slides.filter(x => !isProductCard(x))
+                .map(x => ({ productId: x.productId, stepId: x.stepId, seconds: Math.min(MAX_SECONDS, t.slides[slideKey(x.productId, x.stepId)] || 0) })),
             marks: products
                 .filter(p => markCount(all[p]) > 0)
                 .map(p => ({
@@ -345,7 +353,7 @@
         deviceOf, deck, productOrder, step, skipProduct, swipeStep,
         slideKey, timers, tick, slideSeconds, productSeconds, totalSeconds, clock, sinceStart, target, slideBar,
         emptyMark, marks, setInterest, toggleFlag, setObjection, markCount,
-        captureBody, signatureCard, signatureContext,
+        isProductCard, captureBody, signatureCard, signatureContext,
         digest, pinInitial, pin,
         summaryRows, briefLines, errorText, fmt
     };

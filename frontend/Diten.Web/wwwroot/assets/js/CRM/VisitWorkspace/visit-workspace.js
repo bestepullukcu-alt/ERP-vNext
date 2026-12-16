@@ -466,7 +466,11 @@
                 const promo = C.isPromo(c, i);
                 const minutes = C.stepMinutes(c);
                 const steps = (c.steps || []).length;
-                const parts = [c.stageName ? F.bidi(c.stageName) : '', steps ? esc(fmt(L.ContentSteps || '{0}', steps)) : '', minutes != null ? esc(fmt(L.AboutMinutes || '{0}', minutes)) : ''].filter(Boolean);
+                // WP-VW-W3-FIX-2 — a product without steps says so (warning tone), its frozen reason as the hint
+                const reason = C.noContentReason(c);
+                const noContent = steps ? '' : '<span class="vw-no-content" title="' + esc(L['ContentReason_' + reason] || '') + '"><i class="bx bx-info-circle"></i> '
+                    + esc(L.NoPresentationContent || '') + '</span>';
+                const parts = [c.stageName ? F.bidi(c.stageName) : '', steps ? esc(fmt(L.ContentSteps || '{0}', steps)) : noContent, minutes != null ? esc(fmt(L.AboutMinutes || '{0}', minutes)) : ''].filter(Boolean);
                 return '<div class="vw-prod"><span class="vw-prod-no">' + (i + 1) + '</span><div class="flex-grow-1" style="min-width:0">'
                     + '<div class="d-flex gap-1 align-items-center flex-wrap"><span class="vw-prod-name">' + F.bidi(C.productLabel(c)) + '</span>'
                     + '<span class="vw-role ' + (promo ? 'vw-role-promo' : 'vw-role-reminder') + '">' + esc(L[promo ? 'RolePromo' : 'RoleReminder'] || '') + '</span></div>'
@@ -1188,7 +1192,7 @@
     // read, the product search, the reference labels). Only a DRAFT week is edited; an approved / past week is read-only
     // with the reopen hint. A doctor dropped on a day / time, or a draft card moved there, is a day pin (+ start time on
     // the 15-minute grid) through the EXISTING session update.
-    const plan = { sessionId: null, week: null, session: null, accounts: [], accountId: null, accountCounts: {}, quick: 'due', rows: {}, counts: {}, specLabels: {}, picked: [], results: [] };
+    const plan = { sessionId: null, week: null, session: null, accounts: [], accountId: null, accountCounts: {}, quick: 'due', rows: {}, counts: {}, specLabels: {}, picked: [], results: [], journeys: {} };
     const planCall = (method, path, body) => call(method, path, body, planBase);
     const QUICK = ['due', 'never', 'all'];
     const QUICK_KEY = { due: 'QuickDue', never: 'QuickNever', all: 'QuickAll' };
@@ -1430,7 +1434,30 @@
         productTimer = setTimeout(() => planCall('GET', '/products?search=' + encodeURIComponent(q) + '&pageSize=20').then(r => {
             plan.results = r.ok && r.body && Array.isArray(r.body.options) ? r.body.options : [];
             renderProducts();
+            readProductContent(plan.results);
         }), 250);
+    }
+
+    /** WP-VW-W3-FIX-2 (§NE 5) — ONE read for the shown products: how many published content journeys each has. A sign
+     *  only (0 → "no presentation content", several → "several journeys"); a failed read shows no badge and blocks nothing. */
+    function readProductContent(results) {
+        const ids = (results || []).map(p => p.productId).filter(id => id && !(id in plan.journeys)).slice(0, 50);
+        if (!ids.length) { return; }
+        const asked = plan.results;
+        planCall('GET', '/product-content?productIds=' + encodeURIComponent(ids.join(','))).then(r => {
+            const rows = r.ok && r.body ? (Array.isArray(r.body) ? r.body : r.body.data || r.body.Data || []) : [];
+            if (!Array.isArray(rows)) { return; }
+            rows.forEach(x => { if (x && x.productId) { plan.journeys[x.productId] = x.publishedJourneyCount; } });
+            if (plan.results === asked) { renderProducts(); }
+        });
+    }
+
+    function journeyBadge(productId) {
+        const kind = C.journeyBadge(plan.journeys[productId]);
+        if (!kind) { return ''; }
+        return kind === 'none'
+            ? ' <span class="vw-content-badge vw-content-badge-none" title="' + esc(L.NoPresentationContentHint || '') + '">' + esc(L.NoPresentationContent || '') + '</span>'
+            : ' <span class="vw-content-badge vw-content-badge-several">' + esc(L.SeveralJourneys || '') + '</span>';
     }
 
     function renderProducts() {
@@ -1441,7 +1468,7 @@
                 + '<button type="button" class="btn btn-sm btn-icon btn-text-secondary vw-prod-remove" data-pid="' + esc(p.productId) + '" aria-label="' + esc(L.RemoveProduct || '') + '"><i class="bx bx-x"></i></button></span></li>').join('')
             : '<li class="text-muted small">' + esc(L.NoProductPicked || '') + '</li>';
         el('vw-prod-results').innerHTML = plan.results.map(p => '<button type="button" class="list-group-item list-group-item-action vw-prod-add" data-pid="' + esc(p.productId) + '"'
-            + (plan.picked.some(x => x.productId === p.productId) ? ' disabled' : '') + '>' + F.bidi(C.productLabel(p)) + '</button>').join('');
+            + (plan.picked.some(x => x.productId === p.productId) ? ' disabled' : '') + '>' + F.bidi(C.productLabel(p)) + journeyBadge(p.productId) + '</button>').join('');
         el('vw-prod-apply').disabled = !plan.picked.length;
     }
 

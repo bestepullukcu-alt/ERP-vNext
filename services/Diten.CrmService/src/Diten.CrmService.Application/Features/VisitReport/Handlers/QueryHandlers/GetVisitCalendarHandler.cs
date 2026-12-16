@@ -229,6 +229,7 @@ public sealed class GetVisitCalendarHandler : IRequestHandler<GetVisitCalendarQu
                     .ToList(),
                 ProductName: string.IsNullOrWhiteSpace(i.ProductName)
                     ? productNames.GetValueOrDefault(i.ProductId)
-                    : i.ProductName.Trim()))
+                    : i.ProductName.Trim(),
+                Warnings: (i.Warnings ?? new List<string>()).ToList())) // WP-VW-W3-FIX-2 — the frozen reason
             .ToList();
 }

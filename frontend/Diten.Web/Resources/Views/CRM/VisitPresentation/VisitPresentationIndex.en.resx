@@ -114,4 +114,8 @@
   <data name="Err_visit_execution_concurrency_conflict" xml:space="preserve"><value>The visit changed on another screen. Reload the page.</value></data>
   <data name="Err_resource_not_caller" xml:space="preserve"><value>Only the visit's own rep can record it.</value></data>
   <data name="SummaryLineNoAccount" xml:space="preserve"><value>{0} · {1}–{2}</value></data>
+  <data name="ProductInfo" xml:space="preserve"><value>Product information</value></data>
+  <data name="NoApprovedContent" xml:space="preserve"><value>No approved presentation content · verbal presentation</value></data>
+  <data name="NoContentReason_no_approved_content" xml:space="preserve"><value>No content has been published for this product.</value></data>
+  <data name="NoContentReason_ambiguous_journey" xml:space="preserve"><value>This product has more than one content journey; marketing must choose one.</value></data>
 </root>
