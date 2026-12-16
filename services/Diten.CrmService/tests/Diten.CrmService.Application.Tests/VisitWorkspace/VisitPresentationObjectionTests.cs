@@ -200,6 +200,90 @@ public sealed class VisitPresentationObjectionTests
             (await Read(w, "rep-1").Handle(new GetVisitPresentationQuery(empty.Id, "tr"), default)).Data!.Warnings);
     }
 
+    // ── 4 · WP-VW-W3-FIX-2 — a product without content is a product card, never skipped ─────────────────────
+
+    [Fact]
+    public async Task Fix2_a_product_without_content_is_ONE_product_card_in_its_own_place_with_its_reason()
+    {
+        var w = new World();
+        var (path, _) = w.Path(ProductA, steps: 2, published: true);
+        var plan = w.Plan("rep-1", PlannedVisitTargetType.Contact, (path, StrategyProductLineRoles.Promo, 2));
+        var neo = Guid.NewGuid();
+        var ambiguous = Guid.NewGuid();
+        var bare = Guid.NewGuid();
+        // the order decides the place: the card of Order 1 comes before the content slides of Order 2
+        plan.ContentItems.Add(NoContent(neo, "TUTUKON-NEO", "TUTUKON NEO", StrategyProductLineRoles.Promo, 1, "no_approved_content"));
+        plan.ContentItems.Add(NoContent(ambiguous, "ALFA", null, StrategyProductLineRoles.NonPromo, 3, "journey_audience_mismatch", "ambiguous_journey"));
+        plan.ContentItems.Add(NoContent(bare, "BETA", "Beta", StrategyProductLineRoles.NonPromo, 4));
+
+        var dto = (await Read(w, "rep-1").Handle(new GetVisitPresentationQuery(plan.Id, "tr"), default)).Data!;
+
+        Assert.Equal(new[] { neo, ProductA, ProductA, ambiguous, bare }, dto.Slides.Select(s => s.ProductId));
+        Assert.Equal(new[] { 0, 1, 2, 3, 4 }, dto.Slides.Select(s => s.Index));
+        Assert.Equal(new[] { "product", "content", "content", "product", "product" }, dto.Slides.Select(s => s.Kind));
+
+        // the card claims nothing: the product name, its role and the reason — no bullet, reference, image, note or answer
+        var card = dto.Slides[0];
+        Assert.Equal(("TUTUKON NEO", StrategyProductLineRoles.Promo, VisitPresentationSlideKinds.Product), (card.Title, card.Role, card.Kind));
+        Assert.Equal((Guid.Empty, Guid.Empty), (card.StepId, card.ContentId));
+        Assert.Null(card.Subtitle);
+        Assert.Empty(card.Bullets);
+        Assert.Empty(card.References);
+        Assert.Empty(card.Objections);
+        Assert.Equal(("none", (string?)null), (card.Asset.Kind, card.Asset.Url));
+        Assert.Equal(((string?)null, (string?)null, (int?)null, (string?)null),
+            (card.Presentation.KeyMessage, card.Presentation.TalkTrack, card.Presentation.TargetSeconds, card.Presentation.Transition));
+        Assert.Equal("no_approved_content", card.NoContentReason);
+
+        // the reason: the item's first no_approved_content / ambiguous_journey, else no_approved_content; the name else the code
+        Assert.Equal(("ALFA", "ambiguous_journey", StrategyProductLineRoles.NonPromo), (dto.Slides[3].Title, dto.Slides[3].NoContentReason, dto.Slides[3].Role));
+        Assert.Equal(("Beta", "no_approved_content"), (dto.Slides[4].Title, dto.Slides[4].NoContentReason));
+
+        // a content slide is unchanged: kind content, no reason
+        Assert.All(dto.Slides.Where(s => s.ProductId == ProductA), s => Assert.Equal(("content", (string?)null), (s.Kind, s.NoContentReason)));
+        Assert.Equal(path.Steps.Select(s => s.StepId), dto.Slides.Where(s => s.ProductId == ProductA).Select(s => s.StepId));
+
+        Assert.Contains(VisitPresentationWarnings.NoSteps, dto.Warnings);
+        Assert.Contains(VisitPresentationWarnings.AssetNotAvailable, dto.Warnings);
+        Assert.DoesNotContain(VisitPresentationWarnings.NoContent, dto.Warnings);
+    }
+
+    [Fact]
+    public async Task Fix2_only_products_without_content_are_only_cards_and_never_no_content()
+    {
+        var w = new World();
+        var neo = Guid.NewGuid();
+        var other = Guid.NewGuid();
+        var doctor = w.Plan("rep-1", PlannedVisitTargetType.Contact);
+        doctor.ContentItems.Add(NoContent(neo, "TUTUKON-NEO", "TUTUKON NEO", StrategyProductLineRoles.Promo, 1, "no_approved_content"));
+        doctor.ContentItems.Add(NoContent(other, "ALFA", "Alfa", StrategyProductLineRoles.NonPromo, 2, "ambiguous_journey"));
+
+        var dto = (await Read(w, "rep-1").Handle(new GetVisitPresentationQuery(doctor.Id, "tr"), default)).Data!;
+        Assert.Equal(new[] { neo, other }, dto.Slides.Select(s => s.ProductId));
+        Assert.All(dto.Slides, s => Assert.Equal(VisitPresentationSlideKinds.Product, s.Kind));
+        Assert.Equal(new[] { "no_approved_content", "ambiguous_journey" }, dto.Slides.Select(s => s.NoContentReason));
+        Assert.Equal(new[] { VisitPresentationWarnings.NoSteps }, dto.Warnings); // no no_content, no asset warning (no content slide)
+
+        // a pharmacy visit: the same rule — one card per product without content
+        var pharmacy = w.Plan("rep-1", PlannedVisitTargetType.Pharmacy);
+        pharmacy.ContentItems.Add(NoContent(neo, "TUTUKON-NEO", "TUTUKON NEO", StrategyProductLineRoles.Promo, 1, "no_approved_content"));
+        var p = (await Read(w, "rep-1").Handle(new GetVisitPresentationQuery(pharmacy.Id, "tr"), default)).Data!;
+        Assert.Equal(VisitPresentationSlideKinds.Product, Assert.Single(p.Slides).Kind);
+
+        // no item at all stays no_content
+        var empty = w.Plan("rep-1", PlannedVisitTargetType.Contact);
+        var none = (await Read(w, "rep-1").Handle(new GetVisitPresentationQuery(empty.Id, "tr"), default)).Data!;
+        Assert.Empty(none.Slides);
+        Assert.Equal(new[] { VisitPresentationWarnings.NoContent }, none.Warnings);
+    }
+
+    private static PlannedVisitContentItem NoContent(Guid product, string code, string? name, string role, int order, params string[] warnings)
+        => new()
+        {
+            ProductId = product, ProductCode = code, ProductName = name, Role = role, Order = order,
+            Source = PlannedVisitContentItemSources.RepPick, Warnings = warnings.ToList()
+        };
+
     // ── helpers ──────────────────────────────────────────────────────────────────────────────────────────────
 
     private static UpdateKnowledgePathStepHandler UpdateHandler(World w)

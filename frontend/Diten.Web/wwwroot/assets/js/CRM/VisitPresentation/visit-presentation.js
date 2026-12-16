@@ -206,6 +206,15 @@
         if (box) {
             if (!slide) {
                 box.innerHTML = '<div class="vp-empty">' + esc(L.NoSlides || '') + '</div>';
+            } else if (C.isProductCard(slide)) {
+                // WP-VW-W3-FIX-2 (E4a) — a product without approved content: its name, its role and a plain "product
+                // information" area. No claim, bullet, reference or image placeholder — nothing unapproved on the doctor screen.
+                box.innerHTML = '<div class="vp-product-card">'
+                    + '<div class="vp-product-name">' + esc(productName(slide) || slide.title || '') + '</div>'
+                    + '<span class="vp-role-badge ' + (slide.role === 'promo' ? 'vp-role-promo' : 'vp-role-reminder') + '">'
+                    + esc(slide.role === 'promo' ? L.RolePromo || '' : L.RoleReminder || '') + '</span>'
+                    + '<div class="vp-product-info">' + esc(L.ProductInfo || '') + '</div>'
+                    + '</div>';
             } else {
                 const kicker = productName(slide) + (slide.role === 'promo' ? '' : ' · ' + (L.RoleReminder || ''));
                 const image = slide.asset && slide.asset.kind === 'image' && slide.asset.url
@@ -277,8 +286,26 @@
         if (state.tab === 'note') { fillPeople(); }
     }
 
+    /** WP-VW-W3-FIX-2 (E4b) — the rep's side of a product card: "no approved content · tell it", the reason, the brief
+     *  and the rep's own note. No talk track and no target time (a card is no content step). */
+    function productCardNotes(slide, product) {
+        const reasonKey = 'NoContentReason_' + (slide.noContentReason === 'ambiguous_journey' ? 'ambiguous_journey' : 'no_approved_content');
+        const brief = slide.firstOfProduct ? C.briefLines(state.brief, L, dateOf) : [];
+        let html = '<div class="vp-warn vp-card-note"><i class="bx bx-info-circle"></i><span><strong class="d-block">' + esc(L.NoApprovedContent || '') + '</strong>'
+            + esc(L[reasonKey] || '') + '</span></div>';
+        if (brief.length) {
+            html += '<div class="vp-brief"><span class="vp-cap">' + esc(L.ForThisDoctor || '') + '</span>'
+                + brief.map(x => '<span class="vp-brief-line"><i class="bx bx-chevron-right vp-flip"></i>' + esc(x) + '</span>').join('') + '</div>';
+        }
+        html += '<div class="vp-block"><label class="vp-cap vp-own-cap" for="vp-own-note"><i class="bx bx-lock-alt"></i> ' + esc(fmt(L.MyNote || '{0}', product)) + '</label>'
+            + '<textarea class="vp-own" id="vp-own-note" rows="2" data-field="personal" data-product="' + esc(slide.productId) + '" placeholder="' + esc(L.MyNotePlaceholder || '') + '"'
+            + (perms.record ? '' : ' disabled') + '>' + esc(state.personalNotes[slide.productId] || '') + '</textarea></div>';
+        return html;
+    }
+
     function notesTab(slide, product) {
         if (!slide) { return '<div class="vp-muted">' + esc(L.NoSlides || '') + '</div>'; }
+        if (C.isProductCard(slide)) { return productCardNotes(slide, product); }
         const notes = slide.presentation || {};
         const elapsed = C.slideSeconds(state.timers, slide);
         const target = C.target(notes.targetSeconds, culture, L);

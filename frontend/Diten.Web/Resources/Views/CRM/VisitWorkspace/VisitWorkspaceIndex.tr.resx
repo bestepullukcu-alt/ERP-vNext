@@ -336,4 +336,9 @@
   <data name="StartErr_visit_qr_wrong_account" xml:space="preserve"><value>Bu QR kodu başka bir kuruma ait.</value></data>
   <data name="StartErr_visit_qr_revoked" xml:space="preserve"><value>Bu QR kodu yenilenmiş ya da iptal edilmiş. Kurumun güncel kodunu okutun.</value></data>
   <data name="StartErr_visit_qr_signing_unavailable" xml:space="preserve"><value>QR kodu şu an doğrulanamıyor. Biraz sonra yeniden deneyin.</value></data>
+  <data name="NoPresentationContent" xml:space="preserve"><value>Sunum içeriği yok</value></data>
+  <data name="NoPresentationContentHint" xml:space="preserve"><value>Bu ürünün yayımlanmış sunum içeriği yok; ziyarette ürün kartı olarak gelir.</value></data>
+  <data name="SeveralJourneys" xml:space="preserve"><value>Birden fazla içerik yolculuğu</value></data>
+  <data name="ContentReason_no_approved_content" xml:space="preserve"><value>Bu ürün için yayımlanmış içerik yok.</value></data>
+  <data name="ContentReason_ambiguous_journey" xml:space="preserve"><value>Bu ürün için birden fazla içerik yolculuğu var; pazarlama birini seçmeli.</value></data>
 </root>

@@ -336,4 +336,9 @@
   <data name="StartErr_visit_qr_wrong_account" xml:space="preserve"><value>Этот QR-код принадлежит другому учреждению.</value></data>
   <data name="StartErr_visit_qr_revoked" xml:space="preserve"><value>Этот QR-код заменён или отозван. Отсканируйте текущий код учреждения.</value></data>
   <data name="StartErr_visit_qr_signing_unavailable" xml:space="preserve"><value>Сейчас не удаётся проверить QR-код. Повторите чуть позже.</value></data>
+  <data name="NoPresentationContent" xml:space="preserve"><value>Нет контента презентации</value></data>
+  <data name="NoPresentationContentHint" xml:space="preserve"><value>У этого продукта нет опубликованного контента презентации; в визите он показывается карточкой продукта.</value></data>
+  <data name="SeveralJourneys" xml:space="preserve"><value>Несколько маршрутов контента</value></data>
+  <data name="ContentReason_no_approved_content" xml:space="preserve"><value>Для этого продукта нет опубликованного контента.</value></data>
+  <data name="ContentReason_ambiguous_journey" xml:space="preserve"><value>У этого продукта несколько маршрутов контента; маркетинг должен выбрать один.</value></data>
 </root>
