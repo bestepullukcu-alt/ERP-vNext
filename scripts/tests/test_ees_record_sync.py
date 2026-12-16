@@ -806,6 +806,10 @@ class HostileRemoteTests(SyncCase):
         self.x.put("lanes/.gitattributes", "*.md -merge\n")
         self.assert_refused("nokta ile başlayan ad")
 
+    def test_ds_store_from_the_remote_is_refused(self):
+        self.x.put("lanes/.DS_Store", "\x00\x00\x00\x01Bud1")
+        self.assert_refused("nokta ile başlayan ad")
+
     def test_case_twin_is_refused(self):
         self.x.put("lanes/MOD-0001.md", "# büyük harfli eş\n")
         self.assert_refused("harf/Unicode eşi ad")
@@ -1020,6 +1024,29 @@ class LocalShapeTests(SyncCase):
     def test_a_hidden_file_in_an_allowed_folder_is_refused(self):
         self.a.write("lanes/.gizli", "x\n")
         self.assert_local_refused("nokta ile başlayan ad")
+
+    def test_regular_ds_store_files_are_skipped_locally_and_never_sent(self):
+        (self.a.folder / "lanes" / ".DS_Store").write_bytes(b"\x00\x00\x00\x01Bud1")
+        (self.a.folder / ".DS_Store").write_bytes(b"\x00\x00\x00\x01Bud1")
+        self.a.append("ct.md", "- Finder açıkken")
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 0, text)
+        self.assertIn("not · 2 işletim sistemi dosyası atlandı", text)
+        self.assertNotIn(".DS_Store", text)
+        self.assertIn("- Finder açıkken", self.world.remote_file("ct.md"))
+        self.assertEqual([name for name in self.world.remote_names() if ".DS_Store" in name], [])
+        self.assertNotIn(".DS_Store", self.a.git("ls-files"))
+
+    def test_a_ds_store_that_is_a_link_or_a_folder_is_refused(self):
+        target = self.world.base / "dis-hedef"
+        target.write_text("dış\n", encoding="utf-8")
+        os.symlink(target, self.a.folder / "lanes" / ".DS_Store")
+        self.a.append("ct.md", "- yanında")
+        self.assert_local_refused("dosya kipi ya da türü")
+        os.remove(self.a.folder / "lanes" / ".DS_Store")
+        (self.a.folder / "lanes" / ".DS_Store").mkdir()
+        self.assert_local_refused("dosya kipi ya da türü")
+        self.assertEqual([name for name in self.world.remote_names() if ".DS_Store" in name], [])
 
     def test_a_changed_gitattributes_is_refused(self):
         self.a.write(".gitattributes", ATTRIBUTES + "*.md -diff\n")
