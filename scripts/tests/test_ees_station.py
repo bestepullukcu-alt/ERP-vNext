@@ -969,6 +969,21 @@ class Setup(unittest.TestCase):
             subprocess.run(["git", "-C", str(work)] + args, check=True, env=self.env, timeout=60)
         return remote
 
+    def remote_by_record_sync_init(self):
+        """The owner's first computer, the tool's own way: a record folder (ct.md, lanes/plan.md) sent with
+        `record_sync.py init` to an empty bare repository, so the remote follows the tool's tree rules."""
+        remote = self.base / "owner-remote.git"
+        subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True, env=self.env, timeout=60)
+        owner = self.base / "owner-record"
+        (owner / "lanes").mkdir(parents=True)
+        (owner / "ct.md").write_text("kule: · sohbet açılışı · 2026-12-01 09:00 · deneme\n", encoding="utf-8")
+        (owner / "lanes" / "plan.md").write_text("plan: · durum · 2026-12-01 09:10 · plan açıldı\n", encoding="utf-8")
+        sent = subprocess.run([sys.executable, "-B", str(RECORD_SYNC), "init", "--remote", str(remote),
+                               "--record", str(owner), "--station", "G-01"], stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, env=self.env, timeout=120)
+        self.assertEqual(sent.returncode, 0, sent.stdout)
+        return remote
+
     def test_bad_code_is_refused_and_nothing_is_made(self):
         for code in ("g-06", "G-06x", "G6", "ABCD-01", "G-06\n"):
             result = self.setup(code, self.base / "remote.git")
@@ -1002,6 +1017,14 @@ class Setup(unittest.TestCase):
         self.assertFalse(os.path.lexists(str(self.ees / "station.json")))
         self.assertEqual(self.mode(self.ees), 0o700)
         self.assertEqual(self.mode(self.ees / "private"), 0o700)
+        records = self.ees / "records"
+        if os.path.lexists(str(records)):
+            # record_sync.py's clone leaves at most `.git` behind (it deletes nothing); the setup does not run over it
+            self.assertLessEqual({path.name for path in records.iterdir()}, {".git"})
+            again = self.setup("G-06", self.base / "olmayan-uzak.git")
+            self.assertNotEqual(again.returncode, 0, again.stdout)
+            self.assertIn("/.config/ees/records var)", again.stdout)
+            self.assertIn(LEFTOVER, again.stdout)
 
     def test_existing_folder_keeps_its_mode(self):
         self.ees.mkdir(parents=True)
@@ -1099,7 +1122,7 @@ class Setup(unittest.TestCase):
                                                "gerçek kopyalama adımı birleştirme kopyasında koşar")
     def test_happy_path_with_real_record_sync_writes_the_start(self):
         claude = self.fake_claude()
-        self.assert_start_written(self.setup("G-06", self.remote_with_records_branch(), "--claude", str(claude)),
+        self.assert_start_written(self.setup("G-06", self.remote_by_record_sync_init(), "--claude", str(claude)),
                                   REPO_ROOT, claude)
 
 
