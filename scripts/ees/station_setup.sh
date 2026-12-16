@@ -10,8 +10,8 @@
 # is there unless it is the leftover of a first clone that did not finish: a real folder (no link) that holds
 # nothing but a real `.git` folder (no link) while paths and station.json are missing; then the same clone is tried
 # again (the sync tool decides about the address; its refusal is passed on as it is); makes
-# <home>/.config/ees and its private/ (mode 700; an existing folder keeps its mode) and <home>/EES-exchange when
-# missing; clones the record with scripts/ees/record_sync.py; ONLY when the clone succeeded writes the three-line
+# <home>/.config/ees, its private/ and <home>/EES-exchange when missing (mode 700; an existing folder keeps its
+# mode; .config or .config/ees as a link stops the setup); clones the record with scripts/ees/record_sync.py; ONLY when the clone succeeded writes the three-line
 # paths file, then <home>/.config/ees/station.json (mode 600) with code, repo, state_dir, record and, when both tools
 # were found, `start`: screen -D -m -S {name} <claude> -n {name} --remote-control {name} --permission-mode default
 # {prompt} (measured on the team's Mac: the starting process lives as long as the session). When a tool is missing
@@ -36,13 +36,14 @@ code=$1
 remote=$2
 shift 2
 home=${HOME:-}
+home_given=0
 claude_given=""
 claude_option=0
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --home)
       [ "$#" -ge 2 ] && [ -n "$2" ] || stop "$USAGE" 2
-      home=$2; shift 2 ;;
+      home=$2; home_given=1; shift 2 ;;
     --claude)
       [ "$#" -ge 2 ] || stop "$USAGE" 2
       claude_given=$2; claude_option=1; shift 2 ;;
@@ -57,7 +58,17 @@ esac
 
 here=$(dirname "$0")
 repo=$(cd "$here/../.." && pwd -P) || stop "kod deposu klasörü bulunamadı" 2
-if [ "$home" = "${HOME:-}" ]; then shown_home="~"; else shown_home="<--home>"; fi
+# without --home every path under the home folder is printed with ~; with --home (a rehearsal) as <--home>/... and
+# runnable paths stay absolute
+if [ "$home_given" -eq 1 ]; then shown_home="<--home>"; else shown_home="~"; fi
+shown_path() {
+  if [ "$home_given" -eq 0 ]; then
+    case "$1" in
+      "$home"/*) printf '~/%s' "${1#"$home"/}"; return ;;
+    esac
+  fi
+  printf '%s' "$1"
+}
 
 # 1. code
 code_shape='^[A-Z]{1,3}-[0-9]{2,4}$'
@@ -92,10 +103,17 @@ missing=""
 if [ -z "$screen" ]; then
   if [ -n "$missing" ]; then missing="$missing ve screen"; else missing="screen"; fi
 fi
-say "2/7 · araçlar: claude ${claude:-bulunamadı} · screen ${screen:-bulunamadı}"
+if [ -n "$claude" ]; then claude_shown=$(shown_path "$claude"); else claude_shown="bulunamadı"; fi
+say "2/7 · araçlar: claude $claude_shown · screen ${screen:-bulunamadı}"
 
-# 3. already set up? (a link counts, an empty folder counts)
+# 3. already set up? (a link counts, an empty folder counts); .config and .config/ees are never followed as links
 ees="$home/.config/ees"
+if [ -L "$home/.config" ]; then
+  stop "$shown_home/.config sembolik bağ: hiçbir şey yazılmadı"
+fi
+if [ -L "$ees" ]; then
+  stop "$shown_home/.config/ees sembolik bağ: hiçbir şey yazılmadı"
+fi
 for name in paths station.json; do
   if [ -e "$ees/$name" ] || [ -L "$ees/$name" ]; then
     stop "bu bilgisayarda düzen kurulu görünüyor ($shown_home/.config/ees/$name var): hiçbir şeye dokunulmadı."
@@ -132,7 +150,7 @@ if [ ! -d "$ees/private" ]; then
   mkdir -m 700 "$ees/private" || stop "$shown_home/.config/ees/private kurulamadı"
 fi
 if [ ! -e "$home/EES-exchange" ]; then
-  mkdir "$home/EES-exchange" || stop "$shown_home/EES-exchange kurulamadı"
+  mkdir -m 700 "$home/EES-exchange" || stop "$shown_home/EES-exchange kurulamadı"
 fi
 say "4/7 · $shown_home/.config/ees, private ve $shown_home/EES-exchange hazır"
 
@@ -140,7 +158,7 @@ say "4/7 · $shown_home/.config/ees, private ve $shown_home/EES-exchange hazır"
 python3 -B "$repo/scripts/ees/record_sync.py" clone --remote "$remote" --record "$ees/records"
 status=$?
 if [ "$status" -ne 0 ]; then
-  stop "kayıt deposu kopyalanamadı (record_sync.py çıkış $status): paths ve station.json yazılmadı, hiçbir şey silinmedi. Anahtar/erişim düzelince aynı komutu yeniden çalıştırın."
+  stop "kayıt deposu kopyalanamadı (record_sync.py çıkış $status): paths ve station.json yazılmadı, hiçbir şey silinmedi. Erişim sorunuysa düzelince aynı komutu yeniden çalıştırın; adres değiştiyse ya da klasör doluysa kalan klasörü başka bir ada siz taşıyın."
 fi
 say "5/7 · kayıt deposu $shown_home/.config/ees/records klasörüne kopyalandı"
 
@@ -165,22 +183,20 @@ if [ -z "$missing" ]; then fields="code, repo, state_dir, record, start"; else f
 say "6/7 · paths (3 satır) ve $shown_home/.config/ees/station.json ($fields; kip 600) yazıldı"
 
 # 7. what the person does next
-config=$(printf '%q' "$ees/station.json")
+if [ "$home_given" -eq 1 ]; then config=$(printf '%q' "$ees/station.json"); else config="~/.config/ees/station.json"; fi
 if command -v caffeinate >/dev/null 2>&1; then awake="caffeinate -i "; else awake=""; fi
 STOP_LINE="Durdurmak için: $shown_home/.local/state/ees-station/stop dosyasını oluşturun (bekçi sonraki bakışta çıkar)."
 TRUST="Kayıt deposuna yazabilen herkes bu istasyonda iş başlattırabilir: depoya yazma iznini yalnız sahibin ve istasyonun hesabına verin."
+if [ -n "$claude" ]; then claude_line=$(shown_path "$claude"); else claude_line="claude"; fi
 say "7/7 · kurulum bitti"
+say "Bir kez yapın: kod deposu klasöründe $claude_line --remote-control kurulum-denemesi komutunu çalıştırın; klasöre güven ve uzaktan kumanda sorularına evet deyin, /exit ile çıkın (bu yapılmadan bekçinin açtığı oturum görünmeden takılır)."
+say "Bekçiyi başlatmak için kod deposu klasöründe: ${awake}python3 -B scripts/ees/station.py watch --config $config"
+say "$STOP_LINE"
+say "Oturumlar elle izin kipinde açılır: sorular ve izin istekleri size (telefonunuzdaki ya da öbür bilgisayarınızdaki Claude) gelir; siz cevaplamadan iş ilerlemez."
+say "$TRUST"
 if [ -z "$missing" ]; then
-  say "Bir kez yapın: kod deposu klasöründe $claude komutunu çalıştırın, klasöre güven sorusuna evet deyin, /exit ile çıkın (güvenilmeyen klasörde oturum açılmaz)."
-  say "Bekçiyi başlatmak için kod deposu klasöründe: ${awake}python3 -B scripts/ees/station.py watch --config $config"
-  say "$STOP_LINE"
-  say "Oturumlar elle izin kipinde açılır: sorular ve izin istekleri size (telefonunuzdaki ya da öbür bilgisayarınızdaki Claude) gelir; siz cevaplamadan iş ilerlemez."
-  say "$TRUST"
   say "Başlatma komutu ayarlandı: bekçi, bu istasyonun koduna atanmış işi görünce bir oturum açar."
 else
-  say "Bekçiyi başlatmak için kod deposu klasöründe: ${awake}python3 -B scripts/ees/station.py watch --config $config"
-  say "$STOP_LINE"
-  say "$TRUST"
   say "$missing bulunamadı: bekçi hiçbir şey başlatmaz"
 fi
 exit 0
