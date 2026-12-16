@@ -98,8 +98,9 @@ clearing such an old guard at the same moment are not ordered; on Windows the li
 lines are counted), and a program that reads from its working folder on its own (not through an argument) is not
 caught; a scan that times out is ended with its process group (POSIX), a process that left that group survives; a
 git call that times out is ended alone (its own children, such as ssh, are not followed: git is not put in a group
-of its own, so it can still ask the terminal). The local check refuses a hidden file in an allowed folder, so a
-`.DS_Store` that Finder leaves in lanes/ stops sync until it is removed.
+of its own, so it can still ask the terminal). The local check refuses a hidden file in an allowed folder, with one
+exception (S9): a regular file named exactly `.DS_Store` (what Finder leaves) is skipped there and never sent;
+the same name coming from the remote is refused.
 """
 import sys
 
@@ -130,6 +131,10 @@ ATTRIBUTE_LINES = ("*.md merge=union", "carry/* merge=union", "requests/* merge=
 ATTRIBUTES_TEXT = "".join(line + "\n" for line in ATTRIBUTE_LINES)
 FILE_MODE = "100644"
 STOP_FILE = ".ees-sync-stop"
+# S9: what the operating system leaves behind in this computer's folder. Only a REGULAR file of exactly this name is
+# skipped locally (not a problem, not staged, never sent); a folder or a link by that name stays a problem, and in an
+# incoming tree the name is refused like every other hidden file. No other name is added here.
+LOCAL_JUNK = frozenset({".DS_Store"})
 LOCK_NAME = "ees-sync.lock"
 LAST_NAME = "ees-sync-last"
 IDENTITY_NAME = "ees-kayit-{}"
@@ -440,9 +445,11 @@ def check_incoming(folder, ref, base=None, where="gelen kayıtta", what="birleş
 
 
 def walk_local(folder):
-    """{path: mode} of everything in the record folder but .git and the stop file, without following a link:
-    a regular file is 100644, a link (to a file or a folder) 120000, anything else `other`."""
+    """({path: mode}, skipped) of everything in the record folder but .git, the stop file and the regular files
+    named in LOCAL_JUNK (counted in `skipped`), without following a link: a regular file is 100644, a link (to a
+    file or a folder) 120000, anything else `other` (a folder named in LOCAL_JUNK too, not walked into)."""
     files = {}
+    skipped = 0
     for parent, dirs, names in os.walk(folder, followlinks=False):
         relative = os.path.relpath(parent, folder)
         prefix = "" if relative == "." else relative.replace(os.sep, "/") + "/"
@@ -452,6 +459,9 @@ def walk_local(folder):
             if os.path.islink(os.path.join(parent, name)):
                 files[prefix + name] = "120000"
                 dirs.remove(name)
+            elif name in LOCAL_JUNK:             # a folder by that name is no leftover
+                files[prefix + name] = "other"
+                dirs.remove(name)
         for name in names:
             path = prefix + name
             if sys.platform == "darwin":         # git on macOS precomposes names (core.precomposeUnicode)
@@ -459,14 +469,17 @@ def walk_local(folder):
             if path == STOP_FILE:
                 continue
             info = os.lstat(os.path.join(parent, name))
+            if name in LOCAL_JUNK and stat.S_ISREG(info.st_mode):
+                skipped += 1
+                continue
             files[path] = FILE_MODE if stat.S_ISREG(info.st_mode) else (
                 "120000" if stat.S_ISLNK(info.st_mode) else "other")
-    return files
+    return files, skipped
 
 
 def check_local(folder):
-    """S1 on the record folder: returns (paths to stage, izinsiz count) or refuses with exit 2."""
-    files = walk_local(folder)
+    """S1 on the record folder: returns (paths to stage, izinsiz count, skipped OS files) or refuses with exit 2."""
+    files, skipped = walk_local(folder)
     target = folder / ".gitattributes"
     attributes_ok = files.get(".gitattributes") == FILE_MODE and target.read_bytes() == ATTRIBUTES_TEXT.encode()
     head_paths = [path for path in tree_files(folder, "HEAD")] if head_exists(folder) else []
@@ -477,7 +490,7 @@ def check_local(folder):
                             "gönderilmedi", "neden: kayıt yalnız eklenir; bağ, gizli dosya, harf eşi ad ve silme "
                                             "eşitlenmez; kişi düzeltir")
     stage_paths = [path for path, mode in files.items() if allowed(path)]
-    return stage_paths, sum(1 for path in files if not allowed(path))
+    return stage_paths, sum(1 for path in files if not allowed(path)), skipped
 
 
 def staged_paths(folder):
@@ -840,8 +853,10 @@ def send(folder, station, notes, scan=None):
 
 
 # ------------------------------------------------------------------------------------------------------ commands
-def notes_for(foreign, removed):
+def notes_for(foreign, removed, skipped=0):
     notes = []
+    if skipped:
+        notes.append(f"not · {skipped} işletim sistemi dosyası atlandı")
     if foreign:
         notes.append(f"uyarı · {foreign} izinsiz dosya eklenmedi (yalnız ct.md, lanes/, inboxes/, carry/, "
                      "requests/, .gitattributes eşitlenir)")
@@ -886,9 +901,9 @@ def cmd_init(folder, args, notes):
             raise Stop(CONFLICT, "ÇAKIŞMA · yarım kalmış bir birleştirme var; kişi çözer")
         ensure_repo_settings(folder, remote)
         attributes_changed = ensure_attributes(folder)
-        paths, foreign = check_local(folder)
+        paths, foreign, skipped = check_local(folder)
         if not head_exists(folder):
-            notes.extend(notes_for(foreign, 0))
+            notes.extend(notes_for(foreign, 0, skipped))
             if not stage(folder, paths):
                 raise Stop(REFUSED, "RET · ilk kayıt için dosya yok; hiçbir şey gönderilmedi")
             commit(folder, station, " · ilk kayıt")
@@ -952,10 +967,10 @@ def sync_once(folder, args, notes):
         raise Stop(CONFLICT, "ÇAKIŞMA · yarım kalmış bir birleştirme var; kişi çözer")
     station = station_code(args)
     ensure_repo_settings(folder)
-    paths, foreign = check_local(folder)
+    paths, foreign, skipped = check_local(folder)
     if stage(folder, paths):
         commit(folder, station)
-    notes.extend(notes_for(foreign, removed_here(folder)))
+    notes.extend(notes_for(foreign, removed_here(folder), skipped))
     code, line = send(folder, station, notes, scan=args.scan)
     raise Stop(code, line)
 
