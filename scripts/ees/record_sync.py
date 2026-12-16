@@ -14,7 +14,7 @@ which keeps the lines of both sides.
     python3 scripts/ees/record_sync.py status [--record ...] [--paths ...]
 
 init    the FIRST computer. A remote that already holds `records` is refused ("use clone"), unless this very
-        repository already shares its history (init run again). A folder that is no repository yet: `git init`,
+        repository already shares its history: init may be run again on its own copy. A folder that is no repository yet: `git init`,
         branch `records`, `.gitattributes` with the union lines, a first commit of the allowed paths, `origin`,
         then (with --scan, the scan first) `git push -u origin HEAD:records`. A folder that already is a repository
         only gets what it lacks; no history is rewritten, an `origin` pointing elsewhere is not changed (refused).
@@ -25,15 +25,19 @@ sync    (1) stages ONLY ct.md, lanes/, inboxes/, carry/, requests/ and .gitattri
         any other changed or untracked file is left alone and only counted ("N izinsiz dosya"), never named;
         (2) one commit when something is staged (`kayıt: <station> · <date time>`); (3) `git fetch origin`,
         `git merge --no-edit origin/records`; a merge that still fails is aborted (`git merge --abort`), exit 4,
-        nothing is sent; (4) with --scan the command runs in the record folder before anything is sent; an exit
-        other than 0 or a warning count above 0 sends nothing, exit 2; (5) `git push origin HEAD:records`; a push
-        refused because the other computer was first repeats steps 3-5, at most 3 attempts in all; (6) no network:
-        the commit stays local, exit 3. Lines removed or changed (not appended) are not blocked; sync reports them,
+        nothing is sent; a remote `records` from another root (no common history) is not merged at all: exit 2,
+        nothing sent, no file changed; (4) with --scan the command runs in the record folder before anything is sent; an exit
+        other than 0, a warning count above 0 or a timeout sends nothing, exit 2; (5) `git push origin HEAD:records`;
+        when a push fails, git's text is not read: `git fetch origin` probes the remote; reachable means refused
+        (the other computer was first, a lock on the remote) and steps 3-5 repeat, at most 3 pushes in all, then
+        exit 3 "uzak ulaşılabilir ama gönderme 3 kez reddedildi"; (6) a fetch that fails: the commit stays local,
+        exit 3 "uzak depo yok ya da ağ yok". Lines removed or changed (not appended) are not blocked; sync reports them,
         on this side ("N satır silindi/değişti") and in what came from the remote ("uzaktan N satır silindi/değişti").
 watch   sync in a bounded loop, in this process (no recursion; its children are git and the --scan command, which
         runs before every send as in sync). One instance per record folder: the lock .git/ees-sync.lock holds the
         pid; a lock whose pid is dead is taken over. A file `.ees-sync-stop` in the record folder ends the loop
-        cleanly (the file is left for the person to remove). It stops at the first refusal (2) or conflict (4).
+        cleanly (the file is left for the person to remove); so does --max-minutes (a fraction is allowed, at least
+        0.01). It stops at the first refusal (2) or conflict (4).
 status  branch, ahead / behind against the last known remote state (no network), last successful sync, files
         waiting, lock state. No name, e-mail, remote address or full path is printed (the home folder as ~).
 
@@ -50,7 +54,9 @@ Exit codes: 0 done · 2 refused (settings, branch, scan, usage) · 3 remote not 
 
 Known limits: the lock's pid is checked for life, not for identity (a reused pid keeps a stale lock until it ends);
 on Windows the life check goes through the Win32 API and was not measured there; the scan sees only what the
-command prints (`N uyarı` and `::warning` lines are counted).
+command prints (`N uyarı` and `::warning` lines are counted); a scan that times out is ended with its process group
+(POSIX), a process that left that group survives; a git call that times out is ended alone (its own children, such
+as ssh, are not followed: git is not put in a group of its own, so it can still ask the terminal).
 """
 import sys
 
@@ -61,6 +67,7 @@ import datetime      # noqa: E402
 import os            # noqa: E402
 import re            # noqa: E402
 import shlex         # noqa: E402
+import signal        # noqa: E402
 import stat          # noqa: E402
 import subprocess    # noqa: E402
 import time          # noqa: E402
@@ -478,6 +485,10 @@ def merge(folder, station):
     if git(folder, "merge-base", "--is-ancestor", REMOTE_REF, "HEAD", check=False).code == 0:
         return 0
     before = head(folder)
+    if before and git(folder, "merge-base", "HEAD", REMOTE_REF, check=False).code != 0:
+        # the remote's records come from another root: not merged at all (no unrelated-history merge), not sent
+        raise Stop(REFUSED, "RET · uzaktaki records başka bir kökten geliyor; birleştirilmedi, hiçbir şey "
+                            "gönderilmedi", "neden: origin başka bir kayda bakıyor olabilir; kişi bakar")
     done = git(folder, "merge", "--no-edit", "-q", REMOTE_REF, station=station, check=False)
     if done.code != 0:
         if merge_in_progress(folder):
@@ -485,6 +496,21 @@ def merge(folder, station):
         raise Stop(CONFLICT, "ÇAKIŞMA · birleştirme yapılamadı; geri alındı, hiçbir şey gönderilmedi",
                    "neden: aynı yer iki bilgisayarda farklı değişmiş ya da birleşmeyen bir dosya; kişi çözer")
     return deleted_lines(folder, f"{before}..HEAD") if before else 0
+
+
+def end_scan(process):
+    """Ends the scan command this tool started, with the process group it leads (POSIX), and reaps it."""
+    try:
+        if os.name != "nt":
+            os.killpg(process.pid, signal.SIGKILL)
+        else:
+            process.kill()
+    except OSError:
+        process.kill()
+    try:
+        process.communicate(timeout=10)
+    except subprocess.TimeoutExpired:
+        pass
 
 
 def run_scan(folder, command):
@@ -497,30 +523,29 @@ def run_scan(folder, command):
     env = base_env()
     env.setdefault("PYTHONIOENCODING", "utf-8")
     try:
-        done = subprocess.run(argv, cwd=str(folder), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                              stderr=subprocess.STDOUT, env=env, timeout=SCAN_TIMEOUT)
-    except subprocess.TimeoutExpired:
-        raise Stop(REFUSED, "RET · tarama zaman aşımına uğradı; gönderilmedi, kayıt yerelde duruyor")
+        # its own process group (POSIX), so that a timeout ends the command and whatever it started, nothing else
+        process = subprocess.Popen(argv, cwd=str(folder), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, env=env, start_new_session=os.name != "nt")
     except OSError:
         raise Stop(REFUSED, "RET · tarama komutu çalıştırılamadı; gönderilmedi, kayıt yerelde duruyor")
-    text = done.stdout.decode("utf-8", "replace")
+    try:
+        output, _ = process.communicate(timeout=SCAN_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        end_scan(process)
+        raise Stop(REFUSED, "RET · tarama zaman aşımına uğradı; gönderilmedi, kayıt yerelde duruyor")
+    text = output.decode("utf-8", "replace")
     annotations = sum(1 for line in text.splitlines() if line.startswith("::warning"))
     counted = max([int(found) for found in SCAN_COUNT.findall(text)] or [0])
     warnings = max(annotations, counted)
-    if done.returncode != 0 or warnings > 0:
+    if process.returncode != 0 or warnings > 0:
         raise Stop(REFUSED, "RET · tarama geçmedi; hiçbir şey gönderilmedi, kayıt yerelde duruyor",
-                   f"neden: tarama çıkışı {done.returncode}, {warnings} uyarı (ayrıntı: komutu kayıt klasöründe koşun)")
+                   f"neden: tarama çıkışı {process.returncode}, {warnings} uyarı (ayrıntı: komutu kayıt klasöründe koşun)")
 
 
 def push(folder, upstream=False):
-    """'sent', 'race' (the other computer was first) or 'offline'."""
+    """True when sent. Why a push failed is not read from git's text: the caller probes the remote with fetch."""
     args = ["push", "--porcelain"] + (["-u"] if upstream else []) + [REMOTE, f"HEAD:{BRANCH}"]
-    done = git(folder, *args, timeout=NETWORK_TIMEOUT, check=False)
-    if done.code == 0:
-        return "sent"
-    if done.code is not None and "[rejected]" in done.out + done.err:
-        return "race"
-    return "offline"
+    return git(folder, *args, timeout=NETWORK_TIMEOUT, check=False).code == 0
 
 
 def send(folder, station, notes, scan=None, upstream=False):
@@ -532,10 +557,13 @@ def send(folder, station, notes, scan=None, upstream=False):
             notes.append(f"uyarı · uzaktan {incoming[0]} satır silindi/değişti (kayıt yalnız sona ekler; "
                          "engellenmedi)")
 
+    offline = (OFFLINE, "BEKLİYOR · uzak depo yok ya da ağ yok; kayıt yerelde duruyor, sonraki eşitlemede gider")
     try:
         for _ in range(PUSH_ATTEMPTS):
+            # before the first attempt and after every failed push: a fetch that works says the remote is
+            # reachable, so the failure was a refusal (the other computer first, a lock on the remote): try again
             if not fetch(folder):
-                return OFFLINE, "BEKLİYOR · uzak depoya ulaşılamadı; kayıt yerelde duruyor, sonraki eşitlemede gider"
+                return offline
             incoming[0] += merge(folder, station)
             if not upstream and has_ref(folder, REMOTE_REF) and head_exists(folder) and \
                     head(folder) == git(folder, "rev-parse", REMOTE_REF).out.strip():
@@ -543,13 +571,12 @@ def send(folder, station, notes, scan=None, upstream=False):
                 return OK, "TAMAM · eşit; gönderilecek kayıt yok"
             if scan is not None:
                 run_scan(folder, scan)
-            result = push(folder, upstream)
-            if result == "sent":
+            if push(folder, upstream):
                 write_last(folder)
                 return OK, "TAMAM · kayıt eşitlendi ve gönderildi"
-            if result == "offline":
-                return OFFLINE, "BEKLİYOR · gönderilemedi (uzak depo yok ya da ağ yok); kayıt yerelde duruyor"
-        return OFFLINE, (f"BEKLİYOR · gönderme {PUSH_ATTEMPTS} kez reddedildi (öteki bilgisayar da gönderiyor); "
+        if not fetch(folder):
+            return offline
+        return OFFLINE, (f"BEKLİYOR · uzak ulaşılabilir ama gönderme {PUSH_ATTEMPTS} kez reddedildi; "
                          "kayıt yerelde duruyor, sonraki eşitlemede gider")
     finally:
         note_incoming()
@@ -664,9 +691,9 @@ def cmd_sync(folder, args, notes):
 
 
 def cmd_watch(folder, args, out):
-    if not 1 <= args.interval <= 3600 or not 1 <= args.max_minutes <= 1440 or \
+    if not 1 <= args.interval <= 3600 or not 0.01 <= args.max_minutes <= 1440 or \
             (args.max_rounds is not None and not 1 <= args.max_rounds <= 100000):
-        raise Stop(REFUSED, "KULLANIM · --interval 1-3600 sn, --max-minutes 1-1440, --max-rounds 1-100000")
+        raise Stop(REFUSED, "KULLANIM · --interval 1-3600 sn, --max-minutes 0.01-1440, --max-rounds 1-100000")
     require_repository(folder)
     require_records_branch(folder)
     lock = take_lock(folder)
@@ -747,14 +774,16 @@ def build_parser():
                            "5 başka örnek çalışıyor.")
     sub = parser.add_subparsers(dest="command", required=True, parser_class=Parser)
     init = sub.add_parser("init", parents=[common, station, scan],
-                          help="ilk bilgisayar: kayıt klasörünü depo yapar ya da eksiklerini tamamlar")
+                          help="ilk bilgisayar: kayıt klasörünü depo yapar ya da eksiklerini tamamlar; "
+                               "aynı geçmişi paylaşan kendi kopyasında yeniden koşulabilir")
     init.add_argument("--remote", required=True, help="uzak deponun adresi")
     clone = sub.add_parser("clone", parents=[common], help="ikinci bilgisayar: uzak kaydı boş klasöre alır")
     clone.add_argument("--remote", required=True, help="uzak deponun adresi")
     sub.add_parser("sync", parents=[common, station, scan], help="kaydet, birleştir, tara, gönder")
     watch = sub.add_parser("watch", parents=[common, station, scan], help="sınırlı döngüde sync")
     watch.add_argument("--interval", type=int, default=20, help="turlar arası saniye (varsayılan 20)")
-    watch.add_argument("--max-minutes", type=int, default=600, help="en uzun süre, dakika (varsayılan 600)")
+    watch.add_argument("--max-minutes", type=float, default=600,
+                       help="en uzun süre, dakika; kesirli olabilir (varsayılan 600, en az 0.01)")
     watch.add_argument("--max-rounds", type=int, default=None, help="en çok tur")
     sub.add_parser("status", parents=[common], help="dal, uzakla fark, son eşitleme, bekleyen, kilit")
     return parser

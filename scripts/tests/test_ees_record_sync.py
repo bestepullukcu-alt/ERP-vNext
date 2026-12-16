@@ -6,6 +6,8 @@ as a child process with HOME pointed at that world, so the real ~/.config/ees/ i
 Secret-shaped values are assembled at run time so that this file itself carries none.
 """
 import collections
+import importlib.util
+import io
 import os
 import shlex
 import subprocess
@@ -13,6 +15,7 @@ import sys
 import tempfile
 import time
 import unittest
+import unittest.mock
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parents[1]
@@ -103,10 +106,12 @@ START = {"ct.md": "# kule kaydı\n- ilk satır\n", "lanes/mod-0001.md": "# takı
          "inboxes/g-01.md": "# gelen\n", "carry/not-1.txt": "taşıma\n"}
 
 
-def snapshot(folder):
+def snapshot(folder, skip_git=False):
     """Every file, folder and link under folder with its bytes and modification time."""
     seen = {}
     for parent, dirs, files in os.walk(folder, followlinks=False):
+        if skip_git and os.path.samefile(parent, folder) and ".git" in dirs:
+            dirs.remove(".git")
         for name in dirs + files:
             full = os.path.join(parent, name)
             info = os.lstat(full)
@@ -256,6 +261,7 @@ class SyncTests(SyncCase):
         code, text = self.a.run("sync", "--scan", self.scan_script(body))
         self.assertEqual(code, 3, text)
         self.assertEqual(counter.read_text(), "3")
+        self.assertNotIn("ağ yok", text)
         self.assertNotIn("- A hiç gidemez", self.world.remote_file("ct.md"))
         self.assertEqual(self.a.git("status", "--porcelain"), "")       # the commit waits locally
 
@@ -591,6 +597,126 @@ class FixRoundTests(SyncCase):
         code, text = self.a.run("watch", "--interval", "1", "--max-rounds", "1", "--scan", clean)
         self.assertEqual(code, 0, text)
         self.assertIn("- izlenen ama taranan", self.world.remote_file("ct.md"))
+
+
+def alive(pid):
+    try:
+        os.kill(pid, 0)          # signal 0: a question only
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+@unittest.skipIf(os.name == "nt", "the hook is a POSIX shell script")
+class SecondRoundTests(SyncCase):
+    def reject_pushes(self, accepted_after):
+        """A pre-receive hook on the bare remote that refuses the first `accepted_after` pushes."""
+        counter = self.world.base / "kanca-sayac"
+        hook = self.world.remote / "hooks" / "pre-receive"
+        hook.write_text(f"#!/bin/sh\nc={shlex.quote(str(counter))}\nn=0\n[ -f \"$c\" ] && n=$(cat \"$c\")\n"
+                        "echo $((n + 1)) > \"$c\"\n"
+                        f"[ \"$n\" -ge {accepted_after} ] && exit 0\necho kanca-ret >&2\nexit 1\n", encoding="utf-8")
+        hook.chmod(0o755)
+        return counter
+
+    def test_a_push_refused_once_by_the_remote_is_retried_and_sent(self):
+        counter = self.reject_pushes(1)
+        self.a.append("ct.md", "- kancadan geçen")
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 0, text)
+        self.assertEqual(counter.read_text().strip(), "2")
+        self.assertIn("- kancadan geçen", self.world.remote_file("ct.md"))
+
+    def test_a_remote_that_refuses_every_push_gets_three_attempts_then_exit_3_without_saying_no_network(self):
+        counter = self.reject_pushes(99)
+        before = self.world.remote_head()
+        self.a.append("ct.md", "- hep reddedilen")
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 3, text)
+        self.assertEqual(counter.read_text().strip(), "3")
+        self.assertIn("uzak ulaşılabilir ama gönderme 3 kez reddedildi", text)
+        self.assertNotIn("ağ yok", text)
+        self.assertEqual(self.world.remote_head(), before)
+        self.assertEqual(self.a.git("status", "--porcelain"), "")
+        self.assertIn("- hep reddedilen", self.a.git("show", "HEAD:ct.md"))
+
+    def test_an_unallowed_file_staged_by_hand_stops_sync_and_watch_and_enters_no_commit(self):
+        self.a.write("gizli.txt", "gizli\n")
+        self.a.git("add", "--", "gizli.txt")
+        self.a.append("ct.md", "- yanında satır")
+        before = self.a.head()
+        remote_before = self.world.remote_head()
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 2, text)
+        self.assertIn("sahnede 1 izinsiz dosya", text)
+        code, text = self.a.run("watch", "--interval", "1", "--max-rounds", "3")
+        self.assertEqual(code, 2, text)
+        self.assertIn("tur 1 · RET · sahnede 1 izinsiz dosya", text)
+        self.assertNotIn("tur 2", text)
+        self.assertEqual(self.a.head(), before)
+        self.assertNotIn("gizli.txt", self.a.git("ls-tree", "-r", "--name-only", "HEAD").split())
+        self.assertEqual(self.world.remote_head(), remote_before)
+        self.assertNotIn("gizli.txt", self.world.remote_names())
+
+    def test_a_remote_records_from_another_root_is_not_merged_nor_sent_and_files_stay(self):
+        stranger = self.world.station("x", {"ct.md": "# yabancı kayıt\n"})
+        foreign = self.world.base / "yabanci.git"
+        self.world.git(None, "init", "-q", "--bare", str(foreign))
+        self.assertEqual(stranger.run("init", "--remote", str(foreign))[0], 0)
+        foreign_head = self.world.git(None, "--git-dir", str(foreign), "rev-parse", "records").strip()
+        self.a.git("remote", "set-url", "origin", str(foreign))
+        self.a.append("ct.md", "- A satırı")
+        before = snapshot(self.a.folder, skip_git=True)
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 2, text)
+        self.assertIn("başka bir kökten", text)
+        self.assertEqual(snapshot(self.a.folder, skip_git=True), before)
+        self.assertEqual(self.world.git(None, "--git-dir", str(foreign), "rev-parse", "records").strip(), foreign_head)
+        self.assertEqual(self.a.git("rev-parse", "--verify", "--quiet", "MERGE_HEAD", check=False), "")
+        self.assertEqual(self.a.git("rev-list", "--count", "--merges", "HEAD").strip(), "0")
+
+    def test_watch_ends_cleanly_when_max_minutes_runs_out(self):
+        started = time.monotonic()
+        code, text = self.a.run("watch", "--interval", "1", "--max-minutes", "0.03")
+        self.assertEqual(code, 0, text)
+        self.assertIn("süre doldu; izleme bitti", text)
+        self.assertIn("tur 1 · ", text)
+        self.assertLess(time.monotonic() - started, 60)
+        self.assertFalse((self.a.folder / ".git" / "ees-sync.lock").exists())
+        code, text = self.a.run("watch", "--max-minutes", "0.001")
+        self.assertEqual(code, 2, text)
+
+    def test_a_scan_that_times_out_sends_nothing_exit_2_and_leaves_no_process(self):
+        spec = importlib.util.spec_from_file_location("ees_record_sync_under_test", TOOL)
+        tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tool)
+        pids = self.world.base / "tarama-pid"
+        scan = self.scan_script(
+            "import os, subprocess, sys, time\n"
+            "child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(40)'])\n"
+            f"open({str(pids)!r}, 'w').write('%d %d' % (os.getpid(), child.pid))\n"
+            "time.sleep(15)\n"
+            "print('added-lines-scan: 0 uyarı, 0 not')\n")
+        before = self.world.remote_head()
+        self.a.append("ct.md", "- taraması uzun süren")
+        out = io.StringIO()
+        started = time.monotonic()
+        with unittest.mock.patch.dict(os.environ, self.world.env, clear=True), \
+                unittest.mock.patch.object(tool, "SCAN_TIMEOUT", 3):
+            code = tool.main(["sync", "--paths", str(self.a.paths), "--scan", scan], out)
+        self.assertEqual(code, 2, out.getvalue())
+        self.assertIn("tarama zaman aşımına uğradı", out.getvalue())
+        self.assertLess(time.monotonic() - started, 10)      # the command and its child were ended, not waited for
+        self.assertEqual(self.world.remote_head(), before)
+        self.assertTrue(pids.exists())
+        started_pids = [int(value) for value in pids.read_text().split()]
+        for _ in range(50):
+            if not any(alive(pid) for pid in started_pids):
+                break
+            time.sleep(0.1)
+        self.assertFalse(any(alive(pid) for pid in started_pids), started_pids)
 
 
 if __name__ == "__main__":
