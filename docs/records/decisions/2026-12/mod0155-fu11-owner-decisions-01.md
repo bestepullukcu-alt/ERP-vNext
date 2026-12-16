@@ -111,3 +111,14 @@ Beste'nin (Platform sahibi) cevapları:
    koltuk bağı eksik AZ temsilcisi GMG kiracı saat dilimine düşer. Bu yüzden E-0 (a) (AZ temsilcilerinin birincil
    koltuğu AZ tüzel kişiliğinde mi) dağıtım kapısıdır.
 
+## OD-6b — yerel gece yarısı bütün ülkeler için (2026-12-16; inceleme 300b7b55 F-4)
+
+CT'nin sorusu (kule sohbeti 780dee5f · CT · CRM): «TR temsilcilerinde rapor kilidinin yerel gece yarısına çekilmesini
+(bugünkünden 3 saat erken) kabul edip pakete böyle yazayım mı?» Beste'nin cevabı: «sadece tr için değil uz ua by ge tm kz
+es polonya hepsi için olması gerek».
+
+Karar: yerel gece yarısı kuralı (OD-1 A, OD-6 A) temsilcisi olan bütün ülkeler için geçerlidir; kilidin ülkenin UTC farkı
+kadar erken düşmesi (TR ve BY 3, AZ ve GE 4, UZ, TM ve KZ 5, UA 2/3, ES ve PL 1/2 saat) kabul edildi. Bu ülkelerin hepsi
+`CountryTimeZones` tablosunda zaten var; yeni kod gerekmez. Sonuçlar: E-0 (a) her ülke için ölçülür ve her ülke için dağıtım
+kapısıdır; dağıtım penceresi Bakü 04:00 sonrası yerine 00:00–19:00 UTC'dir.
+

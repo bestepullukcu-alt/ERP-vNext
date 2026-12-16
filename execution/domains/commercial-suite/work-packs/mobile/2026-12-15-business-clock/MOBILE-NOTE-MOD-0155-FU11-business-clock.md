@@ -21,7 +21,8 @@ source: MOD-0155-FU11 paketinin "Mobil notu" bölümü (`execution/domains/comme
 1. **Tarih biçimi değişmez.** Ziyaret tarihleri (`plannedDate`, hafta başları) `yyyy-MM-dd` metin olarak kalır; siz de
    `yyyy-MM-dd` göndermeye devam edin.
 2. **"Bugün" artık temsilcinin saat dilimidir.** Sunucu "bugün"ü temsilcinin şirketinin ülkesinden (AZ → Bakü) hesaplar
-   (ülke bulunamazsa kiracının saat dilimine, o da yoksa UTC'ye düşer). Bakü'de gece 00:00–04:00 arasında bugünkü "dün" hataları
+   (ülke bulunamazsa kiracının saat dilimine, o da yoksa UTC'ye düşer). Bu yalnız AZ için değil, temsilcisi olan her ülke
+   için geçerlidir (TR, BY, GE, UA, UZ, TM, KZ, ES, PL …). Bakü'de gece 00:00–04:00 arasında bugünkü "dün" hataları
    biter: o saatte bugünün ziyareti başlatılabilir, plansız ziyaret bugüne eklenebilir, dünün ziyareti "kaçırıldı" görünür.
 3. **Sunucunun "bugün"ünü kullanın.** Çalışma alanı takvimi (`GET api/crm/visit-workspace/calendar`), ziyaret takvimi
    (`GET api/crm/visit-report/calendar`) ve plan ayrıntısı (`GET api/crm/visit-plan/sessions/{id}`) yanıtına iki eklemeli
@@ -29,7 +30,8 @@ source: MOD-0155-FU11 paketinin "Mobil notu" bölümü (`execution/domains/comme
    plansız ziyaret tarihi ve "geçmiş gün" kararları için cihaz tarihini değil `today`'i kullanın. Alan yoksa (eski sunucu)
    bugünkü gibi davranın. Alan adları kesindir (sahip kararı, 2026-12-15).
 4. **`reportDeadline` biçimi aynı, değeri erken.** Hâlâ UTC anı (`…Z`). Artık planlanan günün **yerel** gece yarısından
-   hesaplanır: Bakü'de 16 Aralık ziyaretinin süresi `2026-12-18T19:59:59Z`'dir (eskiden `2026-12-18T23:59:59Z`). Geri sayımı
+   hesaplanır: Bakü'de 16 Aralık ziyaretinin süresi `2026-12-18T19:59:59Z`'dir (eskiden `2026-12-18T23:59:59Z`); İstanbul'da
+   `2026-12-18T20:59:59Z`, Taşkent'te `2026-12-18T18:59:59Z`. Geri sayımı
    bu alandan yapın; kendi hesabınızı yapmayın.
 5. **Hata kodları aynı.** `visit_not_today`, `visit_not_yet_due`, `visit_cancel_past_day`, `unplanned_visit_today_only`,
    `visit_report_deadline_passed`, `week_in_past` aynen; yalnız açıldıkları an yerel güne göredir.
