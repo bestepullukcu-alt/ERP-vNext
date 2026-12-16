@@ -1,5 +1,5 @@
 ---
-status: kayıt — OD-1…OD-12 CT önerileriyle karara bağlandı (2026-12-15); K-FC-4 ("UTC bugün" Faz G'de değişir) öne alındı (2026-12-15); OD-2 için Platform sahibinin XMC-001 izni ve integration-agent rota görevi bekleniyor; bu belge yeni karar vermez, alınmış kararları kayda geçirir
+status: kayıt — OD-1…OD-12 CT önerileriyle karara bağlandı (2026-12-15); K-FC-4 ("UTC bugün" Faz G'de değişir) öne alındı (2026-12-15); OD-2 için Platform sahibinin XMC-001 izni verildi (2026-12-15), integration-agent görevi OD-2b ile kalktı (2026-12-16); OD-6b ve OD-9 değişikliği 2026-12-16 (aşağıdaki bölümler); bu belge yeni karar vermez, alınmış kararları kayda geçirir
 decided: 2026-12-15
 module: MOD-0155
 work_package: MOD-0155-FU11 (CRM Business Clock (Tenant and Country Time Zone)) — taslak paket `execution/domains/commercial-suite/module-packs/MOD-0155-FU11-crm-business-clock.md`
@@ -44,14 +44,14 @@ yazılı kurallar artık sahip kararıdır.
 | Kimlik | Konu | Seçilen | Sonuç | Pakette |
 |---|---|---|---|---|
 | OD-1 | Saat dilimi çözüm sırası | **A** — temsilcinin tüzel kişilik ülkesi (koltuk → tüzel kişilik → MDM ülkesi) → kiracı saat dilimi → UTC | Bölge düğümü halkası (B) yok; koltuğu ya da ülkesi bulunmayan temsilci kiracı saat dilimine, o da yoksa UTC'ye düşer | §3.2, AC-1, AC-2 |
-| OD-2 | Kiracı saat diliminin okuma sözleşmesi | **A** — Platform'a tek salt-okur uç (token'daki kiracının saat dilimi; yol parametresinde kiracı kimliği yok) | Platform kodu ve Gateway rotası gerekir: Platform sahibinin XMC-001 izni + integration-agent rota görevi (aşağıda açık); paket riski HIGH | §3.2, §5, §7, §14, §15 |
+| OD-2 | Kiracı saat diliminin okuma sözleşmesi | **A** — Platform'a tek salt-okur uç (token'daki kiracının saat dilimi; yol parametresinde kiracı kimliği yok) | Platform kodu ve Gateway rotası gerekir: Platform sahibinin XMC-001 izni + integration-agent rota görevi (aşağıda açık); paket riski HIGH | §3.2, §5, §7, §14, §15 — **geçersiz kısım, bkz. 2026-12-16 bölümü** |
 | OD-3 | Token'sız arka plan (gecikme e-postası) taraması | **A** — tarama yalnız token istemeyen halkaları kullanır; OD-1 A ile bu UTC'dir | Bakü temsilcisinin gecikme e-postası en çok ofset kadar (4 saat) geç gider, asla erken değil; şema değişmez | §3.2, §4.3, AC-20 |
 | OD-4 | Başkasının takvimine bakan yönetici | **A** — ziyaret başına kurallar ziyaretin kaynağının (temsilcinin) bölgesiyle, liste penceresi çağıranın bölgesiyle | Yöneticide koltuk okuma anahtarı yoksa zincir düşer (kiracı / UTC); 5xx yok | §3.2, AC-19 |
 | OD-5 | Platform / MDM sorulamazsa | **A** — zincir bir sonraki halkaya düşer; okuma da yazma da bu yüzden hata vermez | Ekranda hata yok; geri düşüş `crm.business_clock.fallback` uyarısıyla günlüğe yazılır | §3.2, §8, AC-3 |
 | OD-6 | Rapor teslim kilidi, yaz saati, dağıtım | **A** — yerel duvar saati (kilit her zaman yerel 00:00) | AZ'de kilit bugünkünden 4 saat erken düşer, dağıtım anında açık pencereler kısalır (kabul); dağıtım Bakü 04:00 sonrası | §3.3, AC-6, AC-17 |
 | OD-7 | Yanıt alan adları ve kapsamı; ekranda bölge etiketi | **A** — `today` + `timeZone`, üç okuma ucu, etiket yok | Yeniden planlama seçenekleri ve planlı ziyaret ayrıntısı alan taşımaz; yeni kullanıcı metni yok | §3.4, §11.4, AC-22, AC-27 |
 | OD-8 | Önbellek ve gecikme | **A** — yalnız istek kapsamlı önbellek; p95 artışı ölçülür | Eşik: çalışma alanı takviminde +300 ms; istekler arası önbellek yok | §3.1, §8 |
-| OD-9 | GMG kiracı saat dilimi ayarı | **Platform operatörü, mevcut Platform › Kiracılar düzenleme formuyla**; betikle veri yaması yok | GMG = `Asia/Baku` (Windows ana makinede `Azerbaijan Standard Time`); yürütme maddesi (aşağıda) | §18 |
+| OD-9 | GMG kiracı saat dilimi ayarı | **Platform operatörü, mevcut Platform › Kiracılar düzenleme formuyla**; betikle veri yaması yok | GMG = `Asia/Baku` (Windows ana makinede `Azerbaijan Standard Time`); yürütme maddesi (aşağıda) | §18 — **geçersiz kısım, bkz. 2026-12-16 bölümü** |
 | OD-10 | Web "bugün"ü | **A** — çalışma alanı ve planlama ayrıntısı sunucunun `today`'ine geçer | `visit-workspace.js` ile `weeks.js` / `doctor-panel.js` / `details.js` DL-4'te | §11, AC-24, AC-25 |
 | OD-11 | Başka modüllerin "bugün"ü (ön sipariş, fiyat, bölge hazırlığı, içerik) | **A** — FU11 onlara dokunmaz | Her biri saati kendi takip işinde tüketir (XMC-001 gerekmez) | §2, §4.2, §20 |
 | OD-12 | MOD-0155-FU09 ile sıra | **A** — hangisi ikinci birleşirse saati o kullanır | FU11 önce birleşirse FU09 paketi güncellenir; FU09 önce birleşirse FU11 iki noktayı ekler | §7 |
@@ -72,9 +72,9 @@ yazılı kurallar artık sahip kararıdır.
 
 | Madde | Sahip | Durum |
 |---|---|---|
-| OD-2 A — Platform'a tek salt-okur kiracı saat dilimi ucu için Platform sahibinin XMC-001 izni (uç kapısı: mevcut bir okuma anahtarı mı, yalnız `[Authorize]` mı — izin cevabıyla kesinleşir) | Platform sahibi; isteği CT iletir | **İzin henüz verilmedi.** İzin gelmeden Platform koduna dokunulmaz (paket §6) |
-| OD-2 A — yeni Platform ucu için Ocelot rotası | integration-agent | **Görev henüz açılmadı**; XMC-001 izninden sonra. Paket `ocelot.json`'a dokunmaz (§15) |
-| OD-9 — GMG kiracısının saat dilimini Platform › Kiracılar düzenleme formundan `Asia/Baku` (Windows ana makinede `Azerbaijan Standard Time`) olarak ayarlamak | Platform operatörü | Yapılmadı; DL-1 dağıtımından önce. Betikle veri yaması yok |
+| OD-2 A — Platform'a tek salt-okur kiracı saat dilimi ucu için Platform sahibinin XMC-001 izni (uç kapısı: mevcut bir okuma anahtarı mı, yalnız `[Authorize]` mı — izin cevabıyla kesinleşir) | Platform sahibi; isteği CT iletir | **İzin henüz verilmedi.** İzin gelmeden Platform koduna dokunulmaz (paket §6) — **kapandı / geçersiz (2026-12-16): izin verildi; rota görevi OD-2b ile kalktı; OD-9 değişti — GMG ayarı yapılmaz** |
+| OD-2 A — yeni Platform ucu için Ocelot rotası | integration-agent | **Görev henüz açılmadı**; XMC-001 izninden sonra. Paket `ocelot.json`'a dokunmaz (§15) — **kapandı / geçersiz (2026-12-16): izin verildi; rota görevi OD-2b ile kalktı; OD-9 değişti — GMG ayarı yapılmaz** |
+| OD-9 — GMG kiracısının saat dilimini Platform › Kiracılar düzenleme formundan `Asia/Baku` (Windows ana makinede `Azerbaijan Standard Time`) olarak ayarlamak | Platform operatörü | Yapılmadı; DL-1 dağıtımından önce. Betikle veri yaması yok — **kapandı / geçersiz (2026-12-16): izin verildi; rota görevi OD-2b ile kalktı; OD-9 değişti — GMG ayarı yapılmaz** |
 | E-0 — salt-okur canlı ölçüm (paket §17.3: koltuk / MDM ülkesi doluluğu, rol anahtarları, GMG kiracı saat dilimi değeri, ana makine işletim sistemi) | CT ya da kiracı yöneticisi | **Henüz raporlanmadı**; sonuç sahibe raporlanır |
 
 ## Paket
