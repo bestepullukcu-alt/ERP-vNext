@@ -14,32 +14,71 @@ which keeps the lines of both sides.
     python3 scripts/ees/record_sync.py status [--record ...] [--paths ...]
 
 init    the FIRST computer. A remote that already holds `records` is refused ("use clone"), unless this very
-        repository already shares its history: init may be run again on its own copy. A folder that is no repository yet: `git init`,
-        branch `records`, `.gitattributes` with the union lines, a first commit of the allowed paths, `origin`,
-        then (with --scan, the scan first) `git push -u origin HEAD:records`. A folder that already is a repository
-        only gets what it lacks; no history is rewritten, an `origin` pointing elsewhere is not changed (refused).
+        repository already shares its history: init may be run again on its own copy. A folder that is no
+        repository yet: `git init`, branch `records`, the repository settings below, `.gitattributes` with exactly
+        the tool's union lines, a first commit of the allowed paths, `origin`, then (with --scan, the scan first)
+        the push. A folder that already is a repository only gets what it lacks; no history is rewritten, an
+        `origin` pointing elsewhere is not changed (refused).
 clone   the SECOND computer. The record folder must be missing (its parent existing) or empty; a folder with
-        anything in it is refused and nothing in it is touched. Only the remote branch `records` is taken, then the
-        empty folders lanes/, inboxes/, carry/, requests/ are made (git carries no empty folder).
-sync    (1) stages ONLY ct.md, lanes/, inboxes/, carry/, requests/ and .gitattributes, each by its explicit path;
-        any other changed or untracked file is left alone and only counted ("N izinsiz dosya"), never named;
-        (2) one commit when something is staged (`kayıt: <station> · <date time>`); (3) `git fetch origin`,
-        `git merge --no-edit origin/records`; a merge that still fails is aborted (`git merge --abort`), exit 4,
-        nothing is sent; a remote `records` from another root (no common history) is not merged at all: exit 2,
-        nothing sent, no file changed; (4) with --scan the command runs in the record folder before anything is sent; an exit
-        other than 0, a warning count above 0 or a timeout sends nothing, exit 2; (5) `git push origin HEAD:records`;
-        when a push fails, git's text is not read: `git fetch origin` probes the remote; reachable means refused
-        (the other computer was first, a lock on the remote) and steps 3-5 repeat, at most 3 pushes in all, then
-        exit 3 "uzak ulaşılabilir ama gönderme 3 kez reddedildi"; (6) a fetch that fails: the commit stays local,
-        exit 3 "uzak depo yok ya da ağ yok". Lines removed or changed (not appended) are not blocked; sync reports them,
+        anything in it is refused and nothing in it is touched (one exception: a folder holding only the `.git` of
+        an earlier clone of the same address that never got its files may be taken up again). The repository and
+        its settings are made first, only refs/heads/records is fetched, the incoming tree is checked (below), and
+        only then are the files written, then the empty folders lanes/, inboxes/, carry/, requests/ (git carries no
+        empty folder). A refused tree leaves only `.git` in the folder: the tool deletes nothing.
+sync    (1) checks the record folder (below) and stages ONLY the regular files under ct.md, lanes/, inboxes/,
+        carry/, requests/ and .gitattributes, each by its explicit path (as 100644); any other file is left alone
+        and only counted ("N izinsiz dosya"), never named; (2) one commit when something is staged
+        (`kayıt: <station> · <date time>`); (3) fetch of refs/heads/records only, the incoming tree is checked, then
+        `git merge --no-edit refs/remotes/origin/records`; a merge that still fails is aborted (`git merge --abort`),
+        exit 4, nothing is sent; a remote `records` from another root (no common history) is not merged at all;
+        (4) with --scan the command is checked, then run in the record folder before anything is sent; an exit
+        other than 0, a warning count above 0 or a timeout sends nothing, exit 2; (5) push to refs/heads/records;
+        when a push fails, git's text is not read: a fetch probes the remote; reachable means refused (the other
+        computer was first, a lock on the remote) and steps 3-5 repeat, at most 3 pushes in all, then exit 3
+        "uzak ulaşılabilir ama gönderme 3 kez reddedildi"; (6) a fetch that fails: the commit stays local, exit 3
+        "uzak depo yok ya da ağ yok". Lines removed or changed (not appended) are not blocked; sync reports them,
         on this side ("N satır silindi/değişti") and in what came from the remote ("uzaktan N satır silindi/değişti").
 watch   sync in a bounded loop, in this process (no recursion; its children are git and the --scan command, which
-        runs before every send as in sync). One instance per record folder: the lock .git/ees-sync.lock holds the
-        pid; a lock whose pid is dead is taken over. A file `.ees-sync-stop` in the record folder ends the loop
+        is checked and runs before every send as in sync). One instance per record folder: the lock
+        .git/ees-sync.lock holds the pid; a lock whose pid is dead is taken over by exactly one process (the one
+        that holds the takeover guard and renames the old lock away). A file `.ees-sync-stop` in the record folder ends the loop
         cleanly (the file is left for the person to remove); so does --max-minutes (a fraction is allowed, at least
         0.01). It stops at the first refusal (2) or conflict (4).
 status  branch, ahead / behind against the last known remote state (no network), last successful sync, files
         waiting, lock state. No name, e-mail, remote address or full path is printed (the home folder as ~).
+
+TREE CHECK. The same rules hold for what comes from the remote (before every merge, and in clone before any file
+is written) and for what this computer would send. Any of them refuses with exit 2; nothing is merged or sent, no
+record file changes; the message names the first kind of problem and its count, never a file name:
+  a. a path outside the allowed list (allowed(): the one function the local staging uses too; locally such a
+     file is not a problem, it is only counted and never staged);
+  b. a mode other than 100644 (a link 120000, a submodule 160000, an executable 100755); locally: a link, a
+     folder replaced by a link, anything but a regular file;
+  c. a path part that starts with `.` (only the root `.gitattributes` is allowed; `.gitignore`, `.gitmodules`,
+     `lanes/.gitattributes`, `..`, `.git` are not);
+  d. two paths equal under case folding and Unicode NFC (within the tree, or against a differently written path
+     of the local HEAD);
+  e. a file of the common ancestor that the incoming tree lacks (a record file deleted or renamed); locally: a
+     file of HEAD that is missing (the record is only added to); a first clone has no ancestor, so it cannot
+     see a deletion that happened before it;
+  f. a root `.gitattributes` whose bytes are not exactly the tool's.
+REPOSITORY SETTINGS, written by init and clone and restored at the start of every sync: core.symlinks=false,
+core.protectHFS=true, core.protectNTFS=true, remote.origin.tagOpt=--no-tags, remote.origin.fetch limited to
+refs/heads/records. Every git call carries a fixed prefix that switches off what a person's global setting could
+add (signing, following tags, submodules, the ext:: transport, links, hooks, global ignore and attribute files,
+fsmonitor); the global setting itself stays in force (the credential helper lives there). Refs are always written in
+full (refs/heads/records, refs/remotes/origin/records): a tag named `records` or `origin/records` changes nothing.
+Line counts use `git diff --text --no-textconv --no-ext-diff -U0` (the old side of every hunk), which no attribute
+can hide; `--numstat` is not used, it prints "-" for a file git calls binary even with --text.
+SCAN COMMAND, checked before every run: the program is an absolute path or a bare name found on the absolute
+entries of PATH, and its real path is outside the record folder; every further argument (and the value of
+--name=value) is refused when it is relative and names something that exists in the record folder, or absolute and
+inside it; -m and -c (also inside a cluster of short flags) are refused. The scan runs with the program's absolute path.
+
+TRUST BOUNDARY. Anyone who can write to the remote can add lines to any record file: the tool keeps the SHAPE of
+the tree (no file outside the list, no link, no hidden file, no deletion, the tool's attributes) and cannot tell who
+wrote a line. Remaining risk: a line removed or changed while its file stays is only reported, not refused, on
+purpose: a legitimate append to a file whose last line had no line feed also shows as one changed line.
 
 The record folder is --record, or else the first non-empty line of the --paths file (default ~/.config/ees/paths);
 nothing is guessed when it is missing (exit 2). The folder must be the top of its own repository. Every command
@@ -49,14 +88,18 @@ makes (merge commits included) has the author and committer ees-kayit-<station c
 whatever git is set to: no person's identity enters the record. Every git call and the scan have a timeout.
 sync and init take the same lock as watch, so a manual sync while watch runs ends 5.
 
-Exit codes: 0 done · 2 refused (settings, branch, scan, usage) · 3 remote not reachable (the record waits locally)
-· 4 merge conflict · 5 another instance is running.
+Exit codes: 0 done · 2 refused (settings, branch, tree check, scan, usage) · 3 remote not reachable (the record
+waits locally) · 4 merge conflict · 5 another instance is running.
 
 Known limits: the lock's pid is checked for life, not for identity (a reused pid keeps a stale lock until it ends);
-on Windows the life check goes through the Win32 API and was not measured there; the scan sees only what the
-command prints (`N uyarı` and `::warning` lines are counted); a scan that times out is ended with its process group
-(POSIX), a process that left that group survives; a git call that times out is ended alone (its own children, such
-as ssh, are not followed: git is not put in a group of its own, so it can still ask the terminal).
+a takeover guard left by a process that died during the takeover blocks takeovers for a minute, and two processes
+clearing such an old guard at the same moment are not ordered; on Windows the life check goes through the Win32 API, os.devnull stands in for
+/dev/null, and nothing was measured there; the scan sees only what the command prints (`N uyarı` and `::warning`
+lines are counted), and a program that reads from its working folder on its own (not through an argument) is not
+caught; a scan that times out is ended with its process group (POSIX), a process that left that group survives; a
+git call that times out is ended alone (its own children, such as ssh, are not followed: git is not put in a group
+of its own, so it can still ask the terminal). The local check refuses a hidden file in an allowed folder, so a
+`.DS_Store` that Finder leaves in lanes/ stops sync until it is removed.
 """
 import sys
 
@@ -67,25 +110,32 @@ import datetime      # noqa: E402
 import os            # noqa: E402
 import re            # noqa: E402
 import shlex         # noqa: E402
+import shutil        # noqa: E402
 import signal        # noqa: E402
 import stat          # noqa: E402
 import subprocess    # noqa: E402
 import time          # noqa: E402
+import unicodedata   # noqa: E402
 from pathlib import Path   # noqa: E402
 
 BRANCH = "records"
+BRANCH_REF = "refs/heads/records"
 REMOTE = "origin"
-REMOTE_REF = "origin/records"
+REMOTE_REF = "refs/remotes/origin/records"
+FETCH_SPEC = f"+{BRANCH_REF}:{REMOTE_REF}"
+PUSH_SPEC = f"HEAD:{BRANCH_REF}"
 ALLOWED_FILES = ("ct.md", ".gitattributes")
 ALLOWED_DIRS = ("lanes/", "inboxes/", "carry/", "requests/")
 ATTRIBUTE_LINES = ("*.md merge=union", "carry/* merge=union", "requests/* merge=union")
+ATTRIBUTES_TEXT = "".join(line + "\n" for line in ATTRIBUTE_LINES)
+FILE_MODE = "100644"
 STOP_FILE = ".ees-sync-stop"
 LOCK_NAME = "ees-sync.lock"
 LAST_NAME = "ees-sync-last"
 IDENTITY_NAME = "ees-kayit-{}"
 IDENTITY_EMAIL = "ees-kayit@invalid"
 LOCAL_TIMEOUT = 60          # seconds, any git call that stays on this computer
-NETWORK_TIMEOUT = 120       # ls-remote, fetch, clone and push
+NETWORK_TIMEOUT = 120       # ls-remote, fetch and push
 SCAN_TIMEOUT = 600
 PUSH_ATTEMPTS = 3
 STALE_UNREADABLE_LOCK = 60  # seconds: a lock without a readable pid is taken over only after this
@@ -95,6 +145,19 @@ SCAN_COUNT = re.compile(r"(\d+) uyar(?:ı|\\u0131)")
 SCRUBBED_ENV = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_COMMON_DIR",
                 "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE", "GIT_PREFIX", "GIT_AUTHOR_NAME",
                 "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "EMAIL")
+# before every git call: what a person's global setting could add is switched off (S4)
+SAFETY = []
+for _key, _value in (("commit.gpgSign", "false"), ("tag.gpgSign", "false"), ("push.followTags", "false"),
+                     ("push.recurseSubmodules", "no"), ("submodule.recurse", "false"), ("protocol.ext.allow", "never"),
+                     ("core.symlinks", "false"), ("core.hooksPath", os.devnull), ("core.excludesFile", os.devnull),
+                     ("core.attributesFile", os.devnull), ("core.fsmonitor", "false")):
+    SAFETY += ["-c", f"{_key}={_value}"]
+# written by init and clone, restored at the start of every sync (S2)
+REPO_SETTINGS = (("core.symlinks", "false"), ("core.protectHFS", "true"), ("core.protectNTFS", "true"),
+                 ("remote.origin.tagOpt", "--no-tags"), ("remote.origin.fetch", FETCH_SPEC))
+KINDS = ("izinsiz yol", "dosya kipi ya da türü", "nokta ile başlayan ad", "harf/Unicode eşi ad",
+         "silinmiş kayıt dosyası", ".gitattributes içeriği")
+OUTSIDE, MODE, DOTTED, TWIN, DELETED, ATTRIBUTES = KINDS
 
 OK, REFUSED, OFFLINE, CONFLICT, BUSY = 0, 2, 3, 4, 5
 
@@ -136,11 +199,11 @@ def identity_args(station):
     return args
 
 
-def git(folder, *args, timeout=LOCAL_TIMEOUT, check=True, station=None, raw=False):
-    command = ["git"] + (identity_args(station) if station is not None else []) + ["-C", str(folder), *args]
+def git(folder, *args, timeout=LOCAL_TIMEOUT, check=True, station=None, raw=False, data=None):
+    command = ["git", *SAFETY] + (identity_args(station) if station is not None else []) + ["-C", str(folder), *args]
     try:
-        done = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                              env=git_env(), timeout=timeout)
+        done = subprocess.run(command, input=data, stdin=None if data is not None else subprocess.DEVNULL,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=git_env(), timeout=timeout)
     except FileNotFoundError:
         raise Stop(REFUSED, "RET · git bulunamadı")
     except subprocess.TimeoutExpired:
@@ -249,14 +312,14 @@ def require_repository(folder):
 
 
 def require_records_branch(folder):
-    found = git(folder, "symbolic-ref", "--quiet", "--short", "HEAD", check=False)
+    found = git(folder, "symbolic-ref", "--quiet", "HEAD", check=False)
     name = found.out.strip()
     if found.code != 0 or not name:
         raise Stop(REFUSED, "RET · geçerli dal yok (HEAD ayrık); kayıt yalnız `records` dalında tutulur")
-    if name != BRANCH:
+    if name != BRANCH_REF:
         raise Stop(REFUSED, "RET · geçerli dal `records` değil; kayıt yalnız o dalda tutulur, hiçbir şey "
                             "değiştirilmedi")
-    return name
+    return BRANCH
 
 
 def git_dir(folder):
@@ -272,15 +335,165 @@ def head_exists(folder):
 
 
 def head(folder):
-    return git(folder, "rev-parse", "HEAD").out.strip() if head_exists(folder) else None
+    return git(folder, "rev-parse", "--verify", "HEAD^{commit}").out.strip() if head_exists(folder) else None
 
 
 def merge_in_progress(folder):
     return has_ref(folder, "MERGE_HEAD")
 
 
+def config_values(folder, key):
+    found = git(folder, "config", "--local", "--get-all", key, check=False)
+    return found.out.splitlines() if found.code == 0 else []
+
+
+def ensure_repo_settings(folder, remote=None):
+    """S2: the repository settings, written when one is missing or different; `origin` only when it has none."""
+    for key, value in REPO_SETTINGS:
+        if config_values(folder, key) != [value]:
+            git(folder, "config", "--local", "--replace-all", key, value)
+    if remote is not None and not config_values(folder, "remote.origin.url"):
+        git(folder, "config", "--local", "remote.origin.url", remote)
+    for key, value in (("branch.records.remote", REMOTE), ("branch.records.merge", BRANCH_REF)):
+        if config_values(folder, key) != [value]:
+            git(folder, "config", "--local", "--replace-all", key, value)
+
+
+def origin_url(folder):
+    values = config_values(folder, "remote.origin.url")
+    return values[0] if values else None
+
+
+# ------------------------------------------------------------------------------------------------------ tree check
 def allowed(path):
+    """The one list of allowed paths: the local staging and the check of an incoming tree both ask this."""
     return path in ALLOWED_FILES or path.startswith(ALLOWED_DIRS)
+
+
+def dotted(path):
+    """A path part that starts with `.` (`..` and `.git` included); only the root `.gitattributes` is allowed."""
+    return path != ".gitattributes" and any(part.startswith(".") or not part for part in path.split("/"))
+
+
+def fold(path):
+    return unicodedata.normalize("NFC", path).casefold()
+
+
+def first_problem(files, attributes_ok, head_paths=(), base_paths=(), outside_is_problem=True):
+    """files: {path: mode}. The first kind (in the order a-f) with its count, or None."""
+    counts = dict.fromkeys(KINDS, 0)
+    seen = {}
+    for path, mode in files.items():
+        if not allowed(path):
+            if outside_is_problem:
+                counts[OUTSIDE] += 1
+            continue
+        if mode != FILE_MODE:
+            counts[MODE] += 1
+        if dotted(path) or any("\udc80" <= ch <= "\udcff" for ch in path):     # a name that is not UTF-8
+            counts[DOTTED] += 1
+        key = fold(path)
+        if key in seen and seen[key] != path:
+            counts[TWIN] += 1
+        seen.setdefault(key, path)
+    for path in head_paths:
+        key = fold(path)
+        if key in seen and seen[key] != path:
+            counts[TWIN] += 1
+    counts[DELETED] = sum(1 for path in base_paths if path not in files)
+    if not attributes_ok:
+        counts[ATTRIBUTES] += 1
+    for kind in KINDS:
+        if counts[kind]:
+            return kind, counts[kind]
+    return None
+
+
+def tree_files(folder, ref):
+    """{path: (mode, object id)} of every entry of a commit's tree, links and submodules included."""
+    found = git(folder, "ls-tree", "-r", "-z", "--full-tree", ref, raw=True)
+    entries = {}
+    for item in found.out.split(b"\0"):
+        if not item:
+            continue
+        meta, _, name = item.partition(b"\t")
+        parts = meta.split()
+        entries[name.decode("utf-8", "surrogateescape")] = (parts[0].decode("ascii", "replace"),
+                                                            parts[2].decode("ascii", "replace"))
+    return entries
+
+
+def check_incoming(folder, ref, base=None, where="gelen kayıtta", what="birleştirilmedi"):
+    """S1 on a commit that came from the remote (or that would be sent): refuses with exit 2."""
+    files = tree_files(folder, ref)
+    attributes = files.get(".gitattributes")
+    attributes_ok = False
+    if attributes and attributes[0] == FILE_MODE:
+        blob = git(folder, "cat-file", "blob", attributes[1], raw=True).out
+        attributes_ok = blob == ATTRIBUTES_TEXT.encode("utf-8")
+    head_paths = list(tree_files(folder, "HEAD")) if head_exists(folder) else []
+    base_paths = list(tree_files(folder, base)) if base else []
+    problem = first_problem({path: mode for path, (mode, _) in files.items()}, attributes_ok, head_paths, base_paths)
+    if problem:
+        raise Stop(REFUSED, f"RET · {where} {problem[0]}: {problem[1]} yol; {what}, hiçbir şey gönderilmedi",
+                   "neden: kayıt biçimine uymayan bir şey var (bağ, gizli dosya, izinsiz yol, silme); kişi bakar")
+
+
+def walk_local(folder):
+    """{path: mode} of everything in the record folder but .git and the stop file, without following a link:
+    a regular file is 100644, a link (to a file or a folder) 120000, anything else `other`."""
+    files = {}
+    for parent, dirs, names in os.walk(folder, followlinks=False):
+        relative = os.path.relpath(parent, folder)
+        prefix = "" if relative == "." else relative.replace(os.sep, "/") + "/"
+        if not prefix and ".git" in dirs:
+            dirs.remove(".git")
+        for name in list(dirs):
+            if os.path.islink(os.path.join(parent, name)):
+                files[prefix + name] = "120000"
+                dirs.remove(name)
+        for name in names:
+            path = prefix + name
+            if sys.platform == "darwin":         # git on macOS precomposes names (core.precomposeUnicode)
+                path = unicodedata.normalize("NFC", path)
+            if path == STOP_FILE:
+                continue
+            info = os.lstat(os.path.join(parent, name))
+            files[path] = FILE_MODE if stat.S_ISREG(info.st_mode) else (
+                "120000" if stat.S_ISLNK(info.st_mode) else "other")
+    return files
+
+
+def check_local(folder):
+    """S1 on the record folder: returns (paths to stage, izinsiz count) or refuses with exit 2."""
+    files = walk_local(folder)
+    target = folder / ".gitattributes"
+    attributes_ok = files.get(".gitattributes") == FILE_MODE and target.read_bytes() == ATTRIBUTES_TEXT.encode()
+    head_paths = [path for path in tree_files(folder, "HEAD")] if head_exists(folder) else []
+    problem = first_problem(files, attributes_ok, head_paths, [p for p in head_paths if allowed(p)],
+                            outside_is_problem=False)
+    if problem:
+        raise Stop(REFUSED, f"RET · kayıt klasöründe {problem[0]}: {problem[1]} yol; kayda alınmadı, hiçbir şey "
+                            "gönderilmedi", "neden: kayıt yalnız eklenir; bağ, gizli dosya, harf eşi ad ve silme "
+                                            "eşitlenmez; kişi düzeltir")
+    stage_paths = [path for path, mode in files.items() if allowed(path)]
+    return stage_paths, sum(1 for path in files if not allowed(path))
+
+
+def staged_paths(folder):
+    found = git(folder, "diff", "--cached", "--name-only", "-z", "--no-renames", raw=True)
+    return [os.fsdecode(item) for item in found.out.split(b"\0") if item]
+
+
+def stage(folder, paths):
+    """Stages the given allowed paths by explicit path, as 100644, ignore rules notwithstanding."""
+    for start in range(0, len(paths), 200):
+        git(folder, "add", "-f", "--chmod=-x", "--", *paths[start:start + 200])
+    staged = staged_paths(folder)
+    outside = [path for path in staged if not allowed(path)]
+    if outside:
+        raise Stop(REFUSED, f"RET · sahnede {len(outside)} izinsiz dosya var; kayda alınmadı, kişi sahneden çıkarır")
+    return bool(staged)
 
 
 def changed_entries(folder):
@@ -292,63 +505,33 @@ def changed_entries(folder):
     return entries
 
 
-def staged_paths(folder):
-    found = git(folder, "diff", "--cached", "--name-only", "-z", "--no-renames", raw=True)
-    return [os.fsdecode(item) for item in found.out.split(b"\0") if item]
-
-
-def stage(folder, only=None):
-    """Stages the allowed paths that changed, each by its explicit path. Returns (izinsiz count, staged?)."""
-    to_add, foreign = [], 0
-    for state, path in changed_entries(folder):
-        if path == STOP_FILE:
-            continue
-        if not allowed(path):
-            foreign += 1
-            continue
-        if only is not None and path not in only:
-            continue
-        if state == "??" or state[1] != " ":      # untracked, or changed in the working tree
-            to_add.append(path)
-    for start in range(0, len(to_add), 200):
-        git(folder, "add", "--", *to_add[start:start + 200])
-    staged = staged_paths(folder)
-    outside = [path for path in staged if not allowed(path)]
-    if outside:
-        raise Stop(REFUSED, f"RET · sahnede {len(outside)} izinsiz dosya var; kayda alınmadı, kişi sahneden çıkarır")
-    return foreign, bool(staged)
-
-
 def commit(folder, station, suffix=""):
     message = f"kayıt: {station} · {datetime.datetime.now().strftime('%Y-%m-%d %H:%M')}{suffix}"
     git(folder, "commit", "-q", "-m", message, station=station)
 
 
 def ensure_attributes(folder):
-    """Appends the union lines that .gitattributes lacks; True when the file changed."""
+    """Writes the tool's exact .gitattributes when it differs; True when the file changed."""
     target = folder / ".gitattributes"
     if target.is_symlink() or (target.exists() and not target.is_file()):
         raise Stop(REFUSED, "RET · .gitattributes düzenli bir dosya değil; dokunulmadı")
-    text = target.read_text(encoding="utf-8") if target.exists() else ""
-    present = {line.strip() for line in text.splitlines()}
-    missing = [line for line in ATTRIBUTE_LINES if line not in present]
-    if not missing:
+    if target.exists() and target.read_bytes() == ATTRIBUTES_TEXT.encode("utf-8"):
         return False
-    if text and not text.endswith("\n"):
-        text += "\n"
-    target.write_text(text + "".join(line + "\n" for line in missing), encoding="utf-8")
+    target.write_bytes(ATTRIBUTES_TEXT.encode("utf-8"))
     return True
 
 
+HUNK = re.compile(rb"^@@ -\d+(?:,(\d+))? \+\d+(?:,\d+)? @@", re.MULTILINE)
+
+
 def deleted_lines(folder, revisions):
-    """Lines removed or changed in `git diff <revisions>` (append-only is expected)."""
-    found = git(folder, "diff", "--numstat", "--no-renames", revisions, check=False)
-    total = 0
-    for line in found.out.splitlines():
-        parts = line.split("\t")
-        if len(parts) >= 3 and parts[1].isdigit():
-            total += int(parts[1])
-    return total
+    """Lines removed or changed in `git diff <revisions>`; no attribute or driver can hide them (S5). Counted from
+    the old side of every hunk of a zero-context patch: `--numstat` prints "-" for a file git calls binary even with
+    --text (measured with git 2.50), the patch does not. A content line cannot imitate a hunk header (it starts with
+    + - space or backslash)."""
+    found = git(folder, "diff", "--text", "--no-textconv", "--no-ext-diff", "--no-renames", "--no-color", "-U0",
+                revisions, check=False, raw=True)
+    return sum(int(count) if count else 1 for count in HUNK.findall(found.out))
 
 
 def removed_here(folder):
@@ -423,32 +606,55 @@ class Lock:
         self.path = git_dir(folder) / LOCK_NAME
         self.held = False
 
+    def create(self):
+        try:
+            fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+        except FileExistsError:
+            return False
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(f"{os.getpid()}\n")
+        self.held = True
+        return True
+
     def acquire(self):
-        for _ in range(3):
-            try:
-                fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
-            except FileExistsError:
-                if lock_state(self.path) != "bayat":
-                    return False
-                aside = self.path.with_name(f"{LOCK_NAME}.{os.getpid()}.bayat")
-                try:
-                    os.replace(self.path, aside)
-                except FileNotFoundError:
-                    continue
-                if lock_state(aside) == "çalışıyor":   # a fresh lock was moved by mistake: put it back
-                    try:
-                        os.link(aside, self.path)
-                    except OSError:
-                        pass
-                    os.unlink(aside)
-                    return False
-                os.unlink(aside)
-                continue
-            with os.fdopen(fd, "w", encoding="utf-8") as handle:
-                handle.write(f"{os.getpid()}\n")
-            self.held = True
+        """One winner, also over a stale lock (S7). A takeover first creates the guard `ees-sync.lock.devir` with
+        O_EXCL: only its holder may move a lock, and only after it has seen, while holding the guard, that the
+        lock is still stale; it moves the lock with an atomic os.rename to a name of its own and creates the new
+        one with O_EXCL. Every other process counts as `another instance` (exit 5). Without the guard a process
+        that judged the OLD lock stale could rename the NEW lock of the winner away (two winners: measured)."""
+        if self.create():
             return True
-        return False
+        state = lock_state(self.path)
+        if state == "yok":                       # released in between: an ordinary O_EXCL attempt again
+            return self.create()
+        if state != "bayat":
+            return False
+        guard = self.path.with_name(f"{LOCK_NAME}.devir")
+        try:
+            os.close(os.open(guard, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644))
+        except FileExistsError:
+            try:      # a guard left by a process that died in its few milliseconds of work is cleared after a minute
+                if time.time() - os.lstat(guard).st_mtime > STALE_UNREADABLE_LOCK:
+                    os.unlink(guard)
+            except OSError:
+                pass
+            return False
+        try:
+            state = lock_state(self.path)
+            if state != "bayat":
+                return self.create() if state == "yok" else False
+            aside = self.path.with_name(f"{LOCK_NAME}.{os.getpid()}.{time.time_ns()}.bayat")
+            try:
+                os.rename(self.path, aside)
+            except OSError:
+                return False
+            os.unlink(aside)
+            return self.create()
+        finally:
+            try:
+                os.unlink(guard)
+            except OSError:
+                pass
 
     def release(self):
         if self.held and lock_pid(self.path) == os.getpid():
@@ -467,28 +673,40 @@ def take_lock(folder):
 
 
 # ------------------------------------------------------------------------------------------------------ network
-def fetch(folder):
-    return git(folder, "fetch", "--quiet", REMOTE, timeout=NETWORK_TIMEOUT, check=False).code == 0
-
-
-def remote_has_records(folder, remote):
-    done = git(folder, "ls-remote", "--heads", remote, BRANCH, timeout=NETWORK_TIMEOUT, check=False)
+def records_on_remote(folder, remote):
+    """True / False, or None when the remote cannot be reached."""
+    done = git(folder, "ls-remote", "--heads", remote, BRANCH_REF, timeout=NETWORK_TIMEOUT, check=False)
     if done.code != 0:
-        raise Stop(OFFLINE, "BEKLİYOR · uzak depoya ulaşılamadı; hiçbir şey değiştirilmedi")
-    return any(line.split("\t")[-1].strip() == f"refs/heads/{BRANCH}" for line in done.out.splitlines())
+        return None
+    return any(line.split("\t")[-1].strip() == BRANCH_REF for line in done.out.splitlines())
+
+
+def fetch(folder):
+    """'ok', 'missing' (the remote is reachable and has no records yet) or 'offline'."""
+    done = git(folder, "fetch", "--quiet", "--no-tags", REMOTE, FETCH_SPEC, timeout=NETWORK_TIMEOUT, check=False)
+    if done.code == 0:
+        return "ok"
+    if records_on_remote(folder, REMOTE) is False:
+        return "missing"
+    return "offline"
 
 
 def merge(folder, station):
-    """Merges origin/records; returns the lines the incoming change removed or changed."""
+    """Checks the incoming tree, then merges it; returns the lines the incoming change removed or changed."""
     if not has_ref(folder, REMOTE_REF):
         return 0
+    before = head(folder)
+    base = None
+    if before:
+        found = git(folder, "merge-base", "HEAD", REMOTE_REF, check=False)
+        if found.code != 0:
+            # the remote's records come from another root: not merged at all (no unrelated-history merge), not sent
+            raise Stop(REFUSED, "RET · uzaktaki records başka bir kökten geliyor; birleştirilmedi, hiçbir şey "
+                                "gönderilmedi", "neden: origin başka bir kayda bakıyor olabilir; kişi bakar")
+        base = found.out.strip()
+    check_incoming(folder, REMOTE_REF, base)
     if git(folder, "merge-base", "--is-ancestor", REMOTE_REF, "HEAD", check=False).code == 0:
         return 0
-    before = head(folder)
-    if before and git(folder, "merge-base", "HEAD", REMOTE_REF, check=False).code != 0:
-        # the remote's records come from another root: not merged at all (no unrelated-history merge), not sent
-        raise Stop(REFUSED, "RET · uzaktaki records başka bir kökten geliyor; birleştirilmedi, hiçbir şey "
-                            "gönderilmedi", "neden: origin başka bir kayda bakıyor olabilir; kişi bakar")
     done = git(folder, "merge", "--no-edit", "-q", REMOTE_REF, station=station, check=False)
     if done.code != 0:
         if merge_in_progress(folder):
@@ -496,6 +714,52 @@ def merge(folder, station):
         raise Stop(CONFLICT, "ÇAKIŞMA · birleştirme yapılamadı; geri alındı, hiçbir şey gönderilmedi",
                    "neden: aynı yer iki bilgisayarda farklı değişmiş ya da birleşmeyen bir dosya; kişi çözer")
     return deleted_lines(folder, f"{before}..HEAD") if before else 0
+
+
+SCAN_PATH_REFUSED = "RET · tarama komutunda kayıt klasörü içi ya da göreli yol: mutlak yol verin; gönderilmedi"
+
+
+def inside(folder, path):
+    real, top = os.path.realpath(path), os.path.realpath(folder)
+    return os.path.normcase(real) == os.path.normcase(top) or \
+        os.path.normcase(real).startswith(os.path.normcase(top) + os.sep)
+
+
+def checked_scan(folder, command):
+    """S6: the scan command as it may run, with its program as an absolute path; refuses with exit 2."""
+    try:
+        argv = shlex.split(command, posix=os.name != "nt")
+    except ValueError:
+        raise Stop(REFUSED, "AYAR · tarama komutu okunamadı; gönderilmedi")
+    if not argv:
+        raise Stop(REFUSED, "AYAR · tarama komutu boş; gönderilmedi")
+    program = argv[0]
+    if not os.path.isabs(program):
+        if os.sep in program or (os.altsep and os.altsep in program):
+            raise Stop(REFUSED, SCAN_PATH_REFUSED)
+        search = os.pathsep.join(entry for entry in os.environ.get("PATH", "").split(os.pathsep)
+                                 if os.path.isabs(entry))
+        program = shutil.which(program, path=search)
+        if program is None:
+            raise Stop(REFUSED, "RET · tarama programı bulunamadı; gönderilmedi")
+    if inside(folder, program):
+        raise Stop(REFUSED, SCAN_PATH_REFUSED)
+    for argument in argv[1:]:
+        if argument.startswith("-") and not argument.startswith("--") and \
+                any(flag in argument[1:] for flag in "mc"):
+            raise Stop(REFUSED, SCAN_PATH_REFUSED)
+        values = [argument]
+        if argument.startswith("--") and "=" in argument:
+            values.append(argument.split("=", 1)[1])
+        for value in values:
+            if not value:
+                continue
+            if os.path.isabs(value):
+                if inside(folder, value):
+                    raise Stop(REFUSED, SCAN_PATH_REFUSED)
+            elif os.path.lexists(os.path.join(folder, value)):
+                raise Stop(REFUSED, SCAN_PATH_REFUSED)
+    return [program, *argv[1:]]
 
 
 def end_scan(process):
@@ -514,12 +778,7 @@ def end_scan(process):
 
 
 def run_scan(folder, command):
-    try:
-        argv = shlex.split(command, posix=os.name != "nt")
-    except ValueError:
-        raise Stop(REFUSED, "AYAR · tarama komutu okunamadı; gönderilmedi")
-    if not argv:
-        raise Stop(REFUSED, "AYAR · tarama komutu boş; gönderilmedi")
+    argv = checked_scan(folder, command)
     env = base_env()
     env.setdefault("PYTHONIOENCODING", "utf-8")
     try:
@@ -542,44 +801,42 @@ def run_scan(folder, command):
                    f"neden: tarama çıkışı {process.returncode}, {warnings} uyarı (ayrıntı: komutu kayıt klasöründe koşun)")
 
 
-def push(folder, upstream=False):
+def push(folder):
     """True when sent. Why a push failed is not read from git's text: the caller probes the remote with fetch."""
-    args = ["push", "--porcelain"] + (["-u"] if upstream else []) + [REMOTE, f"HEAD:{BRANCH}"]
-    return git(folder, *args, timeout=NETWORK_TIMEOUT, check=False).code == 0
+    return git(folder, "push", "--porcelain", "--no-follow-tags", REMOTE, PUSH_SPEC,
+               timeout=NETWORK_TIMEOUT, check=False).code == 0
 
 
-def send(folder, station, notes, scan=None, upstream=False):
+def send(folder, station, notes, scan=None):
     """Steps 3-5 with at most PUSH_ATTEMPTS attempts. Returns (code, result line)."""
     incoming = [0]
-
-    def note_incoming():
-        if incoming[0]:
-            notes.append(f"uyarı · uzaktan {incoming[0]} satır silindi/değişti (kayıt yalnız sona ekler; "
-                         "engellenmedi)")
-
     offline = (OFFLINE, "BEKLİYOR · uzak depo yok ya da ağ yok; kayıt yerelde duruyor, sonraki eşitlemede gider")
     try:
         for _ in range(PUSH_ATTEMPTS):
             # before the first attempt and after every failed push: a fetch that works says the remote is
             # reachable, so the failure was a refusal (the other computer first, a lock on the remote): try again
-            if not fetch(folder):
+            state = fetch(folder)
+            if state == "offline":
                 return offline
-            incoming[0] += merge(folder, station)
-            if not upstream and has_ref(folder, REMOTE_REF) and head_exists(folder) and \
-                    head(folder) == git(folder, "rev-parse", REMOTE_REF).out.strip():
-                write_last(folder)
-                return OK, "TAMAM · eşit; gönderilecek kayıt yok"
+            if state == "ok":
+                incoming[0] += merge(folder, station)
+                if head_exists(folder) and head(folder) == git(folder, "rev-parse", REMOTE_REF).out.strip():
+                    write_last(folder)
+                    return OK, "TAMAM · eşit; gönderilecek kayıt yok"
+            check_incoming(folder, "HEAD", where="gönderilecek kayıtta", what="gönderilmedi")   # same rules outgoing
             if scan is not None:
                 run_scan(folder, scan)
-            if push(folder, upstream):
+            if push(folder):
                 write_last(folder)
                 return OK, "TAMAM · kayıt eşitlendi ve gönderildi"
-        if not fetch(folder):
+        if fetch(folder) == "offline":
             return offline
         return OFFLINE, (f"BEKLİYOR · uzak ulaşılabilir ama gönderme {PUSH_ATTEMPTS} kez reddedildi; "
                          "kayıt yerelde duruyor, sonraki eşitlemede gider")
     finally:
-        note_incoming()
+        if incoming[0]:
+            notes.append(f"uyarı · uzaktan {incoming[0]} satır silindi/değişti (kayıt yalnız sona ekler; "
+                         "engellenmedi)")
 
 
 # ------------------------------------------------------------------------------------------------------ commands
@@ -594,47 +851,51 @@ def notes_for(foreign, removed):
 
 
 USE_CLONE = "RET · uzakta kayıt var: bu bilgisayarda `clone` kullanın; hiçbir şey değiştirilmedi"
+UNREACHABLE = "BEKLİYOR · uzak depoya ulaşılamadı; hiçbir şey değiştirilmedi"
 
 
 def cmd_init(folder, args, notes):
     remote = remote_address(args)
     station = station_code(args)
     repository = is_repository(folder)
+    url = None
     if repository:
         require_records_branch(folder)
-        url = git(folder, "remote", "get-url", REMOTE, check=False)
-        if url.code == 0 and url.out.strip() != remote:
+        url = origin_url(folder)
+        if url is not None and url != remote:
             raise Stop(REFUSED, "RET · origin başka bir adrese bakıyor; değiştirilmedi")
-        has_origin = url.code == 0
-    if remote_has_records(folder, remote):
-        # only init run again on the repository that already shares the remote's history may go on
-        if not repository or not has_origin or not head_exists(folder):
+    present = records_on_remote(folder, remote)
+    if present is None:
+        raise Stop(OFFLINE, UNREACHABLE)
+    if present:
+        # only init run again on its own copy, which already shares the remote's history, may go on
+        if not repository or url is None or not head_exists(folder):
             raise Stop(REFUSED, USE_CLONE)
-        if not fetch(folder):
-            raise Stop(OFFLINE, "BEKLİYOR · uzak depoya ulaşılamadı; hiçbir şey değiştirilmedi")
-        if git(folder, "merge-base", "HEAD", REMOTE_REF, check=False).code != 0:
+        state = fetch(folder)
+        if state == "offline":
+            raise Stop(OFFLINE, UNREACHABLE)
+        if state != "ok" or git(folder, "merge-base", "HEAD", REMOTE_REF, check=False).code != 0:
             raise Stop(REFUSED, USE_CLONE)
     if not repository:
         git(folder, "init", "-q")
-        git(folder, "symbolic-ref", "HEAD", f"refs/heads/{BRANCH}")
+        git(folder, "symbolic-ref", "HEAD", BRANCH_REF)
     require_records_branch(folder)
     lock = take_lock(folder)
     try:
         if merge_in_progress(folder):
             raise Stop(CONFLICT, "ÇAKIŞMA · yarım kalmış bir birleştirme var; kişi çözer")
+        ensure_repo_settings(folder, remote)
         attributes_changed = ensure_attributes(folder)
+        paths, foreign = check_local(folder)
         if not head_exists(folder):
-            foreign, staged = stage(folder)
             notes.extend(notes_for(foreign, 0))
-            if not staged:
+            if not stage(folder, paths):
                 raise Stop(REFUSED, "RET · ilk kayıt için dosya yok; hiçbir şey gönderilmedi")
             commit(folder, station, " · ilk kayıt")
         elif attributes_changed:
-            stage(folder, only={".gitattributes"})
+            stage(folder, [".gitattributes"])
             commit(folder, station, " · .gitattributes")
-        if git(folder, "remote", "get-url", REMOTE, check=False).code != 0:
-            git(folder, "remote", "add", REMOTE, remote)
-        code, line = send(folder, station, notes, scan=args.scan, upstream=True)
+        code, line = send(folder, station, notes, scan=args.scan)
         if code == OK:
             line = ("TAMAM · kayıt deposu kuruldu (dal records) ve gönderildi" if not repository
                     else "TAMAM · kayıt deposu zaten vardı; eksikler tamamlandı, geçmiş korunarak gönderildi")
@@ -647,19 +908,37 @@ def cmd_clone(folder, args):
     remote = remote_address(args)
     if folder.is_symlink() or (os.path.lexists(folder) and not folder.is_dir()):
         raise Stop(REFUSED, "RET · kayıt klasörünün yerinde klasör olmayan bir şey var; dokunulmadı")
+    resume = False
     if folder.is_dir():
-        if any(True for _ in os.scandir(folder)):
+        names = os.listdir(folder)
+        if names == [".git"] and is_repository(folder) and not head_exists(folder) and origin_url(folder) == remote:
+            resume = True        # an earlier clone of the same address that never got its files
+        elif names:
             raise Stop(REFUSED, "RET · kayıt klasörü dolu; clone yalnız boş ya da olmayan klasöre alır, hiçbir "
                                 "dosyaya dokunulmadı")
     elif not folder.parent.is_dir():
         raise Stop(REFUSED, "AYAR · kayıt klasörünün üst klasörü yok; tahmin edilmez")
-    done = git(folder.parent, "clone", "--quiet", "--branch", BRANCH, "--single-branch", "--no-tags", "--", remote,
-               str(folder), timeout=NETWORK_TIMEOUT, check=False)
-    if done.code != 0:
-        if done.code is not None and "not found in upstream" in done.err:
-            raise Stop(REFUSED, "RET · uzakta `records` dalı yok; önce ilk bilgisayarda `init`")
-        raise Stop(OFFLINE, "BEKLİYOR · uzak depoya ulaşılamadı; kayıt alınmadı")
-    require_records_branch(folder)
+    else:
+        folder.mkdir()
+    if not resume:
+        git(folder, "init", "-q")
+        git(folder, "symbolic-ref", "HEAD", BRANCH_REF)
+    ensure_repo_settings(folder, remote)
+    state = fetch(folder)
+    if state == "offline":
+        raise Stop(OFFLINE, "BEKLİYOR · uzak depoya ulaşılamadı; klasörde yalnız .git var, `clone` yeniden "
+                            "koşulabilir")
+    if state == "missing" or not has_ref(folder, REMOTE_REF):
+        raise Stop(REFUSED, "RET · uzakta `records` dalı yok; önce ilk bilgisayarda `init`; klasörde yalnız .git "
+                            "kaldı (araç silmez)")
+    try:
+        check_incoming(folder, REMOTE_REF, what="dosyalar açılmadı")
+    except Stop as refused:
+        raise Stop(REFUSED, refused.lines[0],
+                   "neden: klasörde yalnız .git kaldı (araç silmez); uzak düzelince `clone` yeniden koşulabilir")
+    tip = git(folder, "rev-parse", "--verify", f"{REMOTE_REF}^{{commit}}").out.strip()
+    git(folder, "update-ref", BRANCH_REF, tip, "")      # creates the branch; refuses when it already exists
+    git(folder, "checkout", "-q", "HEAD", "--", ".")
     for name in ALLOWED_DIRS:
         (folder / name.rstrip("/")).mkdir(exist_ok=True)
     write_last(folder)
@@ -672,8 +951,9 @@ def sync_once(folder, args, notes):
     if merge_in_progress(folder):
         raise Stop(CONFLICT, "ÇAKIŞMA · yarım kalmış bir birleştirme var; kişi çözer")
     station = station_code(args)
-    foreign, staged = stage(folder)
-    if staged:
+    ensure_repo_settings(folder)
+    paths, foreign = check_local(folder)
+    if stage(folder, paths):
         commit(folder, station)
     notes.extend(notes_for(foreign, removed_here(folder)))
     code, line = send(folder, station, notes, scan=args.scan)
@@ -738,7 +1018,7 @@ def cmd_status(folder):
     else:
         counts = git(folder, "rev-list", "--left-right", "--count", f"HEAD...{REMOTE_REF}").out.split()
         difference = f"ileride {counts[0]}, geride {counts[1]} (son bilinen uzak durumu; ağa çıkılmadı)"
-    remote = "var" if git(folder, "remote", "get-url", REMOTE, check=False).code == 0 else "yok"
+    remote = "var" if origin_url(folder) else "yok"
     last = read_text(git_dir(folder) / LAST_NAME)
     last = last.strip() if last and re.match(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}\s*$", last) else "hiç"
     waiting, foreign = 0, 0
@@ -768,7 +1048,8 @@ def build_parser():
     station = argparse.ArgumentParser(add_help=False)
     station.add_argument("--station", help="bilgisayar kodu (yoksa EES_STATION, o da yoksa ?)")
     scan = argparse.ArgumentParser(add_help=False)
-    scan.add_argument("--scan", help="göndermeden önce kayıt klasöründe çalışan tarama komutu")
+    scan.add_argument("--scan", help="göndermeden önce kayıt klasöründe çalışan tarama komutu; program ve yollar "
+                                     "mutlak, kayıt klasörünün dışında")
     parser = Parser(description="EES kayıt eşitleme: kayıt klasörü özel bir git deposunun `records` dalı",
                     epilog="Çıkış: 0 tamam · 2 reddedildi · 3 uzak yok (yerelde bekliyor) · 4 çakışma · "
                            "5 başka örnek çalışıyor.")
