@@ -114,4 +114,8 @@
   <data name="Err_visit_execution_concurrency_conflict" xml:space="preserve"><value>Визит изменён на другом экране. Обновите страницу.</value></data>
   <data name="Err_resource_not_caller" xml:space="preserve"><value>Записывать визит может только его представитель.</value></data>
   <data name="SummaryLineNoAccount" xml:space="preserve"><value>{0} · {1}–{2}</value></data>
+  <data name="ProductInfo" xml:space="preserve"><value>Информация о продукте</value></data>
+  <data name="NoApprovedContent" xml:space="preserve"><value>Нет утверждённого контента презентации · устный рассказ</value></data>
+  <data name="NoContentReason_no_approved_content" xml:space="preserve"><value>Для этого продукта нет опубликованного контента.</value></data>
+  <data name="NoContentReason_ambiguous_journey" xml:space="preserve"><value>У этого продукта несколько маршрутов контента; маркетинг должен выбрать один.</value></data>
 </root>

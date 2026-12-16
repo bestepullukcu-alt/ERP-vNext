@@ -114,4 +114,8 @@
   <data name="Err_visit_execution_concurrency_conflict" xml:space="preserve"><value>La visite a changé sur un autre écran. Rechargez la page.</value></data>
   <data name="Err_resource_not_caller" xml:space="preserve"><value>Seul le délégué de la visite peut l'enregistrer.</value></data>
   <data name="SummaryLineNoAccount" xml:space="preserve"><value>{0} · {1}–{2}</value></data>
+  <data name="ProductInfo" xml:space="preserve"><value>Informations produit</value></data>
+  <data name="NoApprovedContent" xml:space="preserve"><value>Aucun contenu de présentation approuvé · présentation orale</value></data>
+  <data name="NoContentReason_no_approved_content" xml:space="preserve"><value>Aucun contenu n'a été publié pour ce produit.</value></data>
+  <data name="NoContentReason_ambiguous_journey" xml:space="preserve"><value>Ce produit a plusieurs parcours de contenu ; le marketing doit en choisir un.</value></data>
 </root>
