@@ -336,4 +336,9 @@
   <data name="StartErr_visit_qr_wrong_account" xml:space="preserve"><value>此二维码属于另一机构。</value></data>
   <data name="StartErr_visit_qr_revoked" xml:space="preserve"><value>此二维码已被替换或撤销。请扫描机构当前的二维码。</value></data>
   <data name="StartErr_visit_qr_signing_unavailable" xml:space="preserve"><value>暂时无法验证二维码，请稍后重试。</value></data>
+  <data name="NoPresentationContent" xml:space="preserve"><value>无演示内容</value></data>
+  <data name="NoPresentationContentHint" xml:space="preserve"><value>该产品没有已发布的演示内容；拜访中将以产品卡片显示。</value></data>
+  <data name="SeveralJourneys" xml:space="preserve"><value>多个内容旅程</value></data>
+  <data name="ContentReason_no_approved_content" xml:space="preserve"><value>该产品没有已发布的内容。</value></data>
+  <data name="ContentReason_ambiguous_journey" xml:space="preserve"><value>该产品有多个内容旅程；需由市场部选择其一。</value></data>
 </root>

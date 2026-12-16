@@ -1309,6 +1309,21 @@
   <data name="Perm.Entity.SANDOPPLANSSIGNOFF" xml:space="preserve">
     <value>Согласования плана S&amp;OP</value>
   </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFDEMANDPLANNING" xml:space="preserve">
+    <value>Согласования плана S&amp;OP (планирование спроса)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFSUPPLYPLANNING" xml:space="preserve">
+    <value>Согласования плана S&amp;OP (планирование поставок)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFFINANCE" xml:space="preserve">
+    <value>Согласования плана S&amp;OP (финансы)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFOPERATIONS" xml:space="preserve">
+    <value>Согласования плана S&amp;OP (операции)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFEXECUTIVE" xml:space="preserve">
+    <value>Согласования плана S&amp;OP (руководство)</value>
+  </data>
   <data name="Perm.Entity.SANDOPPLANSSNAPSHOT" xml:space="preserve">
     <value>Снимки плана S&amp;OP</value>
   </data>

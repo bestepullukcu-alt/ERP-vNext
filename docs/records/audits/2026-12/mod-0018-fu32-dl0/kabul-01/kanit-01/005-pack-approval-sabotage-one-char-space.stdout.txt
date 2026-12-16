@@ -1,0 +1,4 @@
+dangling commit 383e7a5b317c4c7d56077b315e873a0e7a6a81bf
+PACK-APPROVAL v1 — execution/domains/platform-shared-services/module-packs/MOD-0018-FU32-warehouse-crm-barcode-count-recall-role-grants.md @ 383e7a5b317c4c7d56077b315e873a0e7a6a81bf
+sonuç: paket onaydan sonra değişti (2 satır) — yeniden onay gerekli
+çıkış: 1

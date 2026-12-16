@@ -321,6 +321,12 @@ public sealed class VisitPlanningController : Controller
     // global-product-options pattern), READ only. pageSize is clamped to the MDM cap of 100; MDM owns its own read key on
     // the gateway. Never an empty silent list: a refusal / outage answers { disabled: true, reason } and the picker says
     // the catalogue cannot be read (the doctor's stored products stay as they are).
+    // WP-VW-W3-FIX-2 (§NE 5) — the published content journeys per product for the "apply products" dialog's sign; the
+    // CRM read (crm.visit-plan.read, at most 50 products) through the Gateway's existing visit-plan route.
+    [HttpGet("api/product-content")]
+    public Task<IActionResult> ProductContent(CancellationToken ct)
+        => ProxyAsync(HttpMethod.Get, $"/api/crm/visit-plan/product-content{Request.QueryString}", null, ReadPermission, ct);
+
     [HttpGet("api/products")]
     public async Task<IActionResult> Products(CancellationToken ct)
     {

@@ -1,0 +1,9 @@
+services/Diten.ProcurementService/src/Diten.ProcurementService.Persistence/DependencyInjection.cs(39,9): warning CS0618: 'MongoClientSettings.GuidRepresentation' is obsolete: 'Configure serializers instead.' [services/Diten.ProcurementService/src/Diten.ProcurementService.Persistence/Diten.ProcurementService.Persistence.csproj]
+
+Build succeeded.
+
+services/Diten.ProcurementService/src/Diten.ProcurementService.Persistence/DependencyInjection.cs(39,9): warning CS0618: 'MongoClientSettings.GuidRepresentation' is obsolete: 'Configure serializers instead.' [services/Diten.ProcurementService/src/Diten.ProcurementService.Persistence/Diten.ProcurementService.Persistence.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.50

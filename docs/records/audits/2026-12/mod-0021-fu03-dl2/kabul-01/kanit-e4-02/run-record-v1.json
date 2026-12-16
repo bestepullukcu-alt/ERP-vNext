@@ -1,0 +1,47 @@
+{
+ "argv": [
+  "python3",
+  "-B",
+  "/private/tmp/claude-501/s/922903420803/scratchpad/fu03-dl2-e4host/query_e4.py",
+  "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-e4-02"
+ ],
+ "artifacts": [
+  {
+   "bytes": 467,
+   "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-e4-02/001-audit-events-by-event-id.stdout.txt",
+   "sha256": "510a7b122500ce8514b504cbe54c01e6a89470a843e4342e09cbe4248d4dcf71"
+  },
+  {
+   "bytes": 69,
+   "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-e4-02/002-count-all-test-records.stdout.txt",
+   "sha256": "2ddc7bec685b7283d5fe691180d592f3b65fe8d82c9987320f865e748fef50e1"
+  },
+  {
+   "bytes": 278,
+   "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-e4-02/003-audit-outbox.stdout.txt",
+   "sha256": "e7e76d0b0510eafaca67b7be5657bfeee1e87b5897c7986c68f13319be8973b0"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-e4-02/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 249,
+   "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-e4-02/stdout.txt",
+   "sha256": "ded3b15fc3164c28650837df4162d5d97ca35a1f6796da93d57e2b5fb8f9861a"
+  }
+ ],
+ "commit": "fa40d801b36b959dcda53e9c71231bd231cea48a",
+ "cwd": ".",
+ "exit": 1,
+ "finished_utc": "2026-12-14T14:07:29Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-e4-02",
+ "started_utc": "2026-12-14T14:07:27Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf"
+ },
+ "tree": "751db7f4a7c6f6b4c09475d89c041fee7329b2b7"
+}

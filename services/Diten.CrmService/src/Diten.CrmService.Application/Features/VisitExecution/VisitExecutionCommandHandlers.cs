@@ -403,7 +403,8 @@ public sealed class VisitExecutionCaptureHandler :
                 }
             }
 
-            VisitExecutionRules.ApplyCapture(execution, capture, coIds);
+            // WP-VW-W3-FIX-2 (§NE 4) — an older client's product-card slide time is accepted above and never stored
+            VisitExecutionRules.ApplyCapture(execution, VisitExecutionRules.DropProductCardSlides(plan, capture), coIds);
         }
 
         if (finish)

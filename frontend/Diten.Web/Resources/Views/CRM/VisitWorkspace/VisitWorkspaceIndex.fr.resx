@@ -336,4 +336,9 @@
   <data name="StartErr_visit_qr_wrong_account" xml:space="preserve"><value>Ce code QR appartient à un autre établissement.</value></data>
   <data name="StartErr_visit_qr_revoked" xml:space="preserve"><value>Ce code QR a été remplacé ou révoqué. Scannez le code actuel de l’établissement.</value></data>
   <data name="StartErr_visit_qr_signing_unavailable" xml:space="preserve"><value>Le code QR ne peut pas être vérifié pour le moment. Réessayez dans un instant.</value></data>
+  <data name="NoPresentationContent" xml:space="preserve"><value>Aucun contenu de présentation</value></data>
+  <data name="NoPresentationContentHint" xml:space="preserve"><value>Ce produit n'a aucun contenu de présentation publié ; il apparaît comme fiche produit pendant la visite.</value></data>
+  <data name="SeveralJourneys" xml:space="preserve"><value>Plusieurs parcours de contenu</value></data>
+  <data name="ContentReason_no_approved_content" xml:space="preserve"><value>Aucun contenu n'a été publié pour ce produit.</value></data>
+  <data name="ContentReason_ambiguous_journey" xml:space="preserve"><value>Ce produit a plusieurs parcours de contenu ; le marketing doit en choisir un.</value></data>
 </root>

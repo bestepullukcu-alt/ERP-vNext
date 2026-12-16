@@ -15,9 +15,10 @@ info:
     `itemKind` hangisi olduğunu söyler (kimlikler UUID'dir, çakışmaz). Kalemler kiracı geneli ana veridir: kalem
     satırlarına tüzel kişi süzmesi uygulanmaz; ürün satırlarının kapsamı aynen kalır. Yanıt enum'ları AÇIKTIR:
     tüketici bilinmeyen değeri hata saymaz (kural `x-notes` içinde). v1.0'ın dondurulmuş kopyası ve Prism taklidinin
-    kullandığı dosya `product-master-bundle.v1.0.openapi.yaml`'dır; bu dosya v1.1 taslağıdır.
-  version: 1.1.0-draft.17
-  x-status: "FROZEN v1.0 (`product-master-bundle.v1.0.openapi.yaml`; v1.0 Prism taklidi bunu kullanır) · DRAFT v1.1 (bu dosya) — v1.0 parçaları dondurulmuş ve değişmez; bu dosyadaki bilinçli istisnalar changelog'un draft.4 satırında sayılıdır. v1.1 eklemeleri stok ekibinin 2026-10-07 kabulüne göre yazıldı (plan §4a); Control Tower dondurana kadar DRAFT kalır ve değişebilir. Tüketiciler v1.1'e Prism taklidiyle karşı geliştirebilir; canlı bağ dondurmadan sonra kurulur."
+    kullandığı dosya `product-master-bundle.v1.0.openapi.yaml`'dır. Bu dosya v1.1'dir: 1.1.0 FROZEN (2026-12-09, sahip kararı);
+    bayt bayt aynı dondurulmuş kopyası `product-master-bundle.v1.1.0.openapi.yaml`'dır.
+  version: 1.1.0
+  x-status: FROZEN
   x-frozen-baseline: 1.0.0
   x-owner: MOD-0290
   x-decisions: [DEC-INV-17, 18]
@@ -32,7 +33,7 @@ info:
     - "Sözleşme kapsamı: `/stockable-items`, `/items/{itemId}` ve `/skus/bulk-read` bu sözleşmenin (v1.1) parçasıdır, MDM'in iç uçları değildir; stoğun hareket formundaki ürün seçicisi `/stockable-items`'ı kullanır (W-UI-01 feragati kalkar)."
     - "`itemKind` (draft.9 / draft.10): MDM v1.1 sunucusu `ProductRef`, `SkuRef`, `SkuProductLink`, arama ve toplu okuma satırlarında `itemKind`'ı HER ZAMAN yazar (toplu okuma satırına `itemId` + `itemKind` draft.10'da eklendi); toplu okumada tekrarlanan kimlik ilk geçtiği yerde bir kez cevaplanır; alan v1.0 uyumu için şemada zorunlu değildir. Tüketici `itemKind` yoksa GlobalProduct sayar."
     - "v1.0 türü ve boş ürün (draft.9): v1.0 `ProductRef.lotControlled` / `serialControlled` boolean'dır. Emekli olmayan SKU'su olmayan Global Üründe v1.1 sunucusu bu iki alanı null döndürür (şüphede evet kuralının 'SKU yok' durumu). SKU'su olmayan üründe stok hareketi yapılamaz (stok ekibi, 2026-10-09). Bu, v1.0 türüne karşı bilinçli bir istisnadır."
-    - "Hata kodları (draft.9, açık liste): `UNKNOWN_ITEM` / `UNKNOWN_SKU` (404); `INVALID_UUID` / `INVALID_PARAMETER` / `BATCH_LIMIT_EXCEEDED` / `TENANT_CONTEXT_REQUIRED` (400); `REQUEST_TOO_LARGE` (413, draft.13); `PRODUCT_MASTER_UNAVAILABLE`, `LEGAL_ENTITY_SCOPE_PROVIDER_UNAVAILABLE`, `PRODUCT_LEGAL_ENTITY_SCOPE_ROLLOUT_INVALID` (503). Liste büyüyebilir. Tüketici bilinmeyen 4xx'i ret, bilinmeyen 5xx'i 'cevap yok' sayar (kapalı başarısız)."
+    - "Hata kodları (draft.9, açık liste): `UNKNOWN_ITEM` / `UNKNOWN_SKU` (404); `INVALID_UUID` / `INVALID_PARAMETER` / `BATCH_LIMIT_EXCEEDED` / `TENANT_CONTEXT_REQUIRED` (400); `REQUEST_TOO_LARGE` (413, draft.13); `PRODUCT_MASTER_UNAVAILABLE`, `LEGAL_ENTITY_SCOPE_PROVIDER_UNAVAILABLE`, `PRODUCT_LEGAL_ENTITY_SCOPE_ROLLOUT_INVALID` (503); `LEGAL_ENTITY_SCOPE_FORBIDDEN` (403, 1.1.0). Liste büyüyebilir. Kimlik doğrulama 401'i, izin 403'ü ve kiracı 400'ü bu listenin dışındadır: `Error` değil `application/problem+json` döner, kod alanı yoktur (1.1.0; `Unauthorized`, `Forbidden`, `TenantContextMissing`). Bu 401 / 403 / 400 gövdeleri MDM'in kendisinindir (MDM'e doğrudan çağrı); API Gateway (5000) isteği daha önce kendi problem+json cevabıyla kesebilir — `type` alanı yoktur, ör. 403 `Forbidden Actor` / `Forbidden Host/Path Combination`, 400 `Missing Tenant` (gateway TenantResolutionMiddleware.cs:89, :189, :234; gövde :554-570); bu sözleşme gateway cevaplarını tanımlamaz. `platform_admin`'in izinsiz geçmesi MDM'e doğrudan çağrının davranışıdır; gateway kiracı uçlarında `tenant_user` dışı belirteci 403 `Forbidden Actor` ile önce keser (:189, :234). Tüketici bilinmeyen 4xx'i ret, bilinmeyen 5xx'i 'cevap yok' sayar (kapalı başarısız)."
     - "Kalemsiz birim denetimi (X-04): malzeme kaleminin birimi ve çevrimleri `getSkuUom(skuId = itemId)` ile okunur (kalem kendi SKU'sudur). Global Ürünün kendi birimi yoktur; birim ve çevrim GSKU düzeyindedir. Satır yalnız `itemId` + birim taşıyorsa (RFx, BOM bileşeni) ve kayıt bir kalemse aynı çağrı kullanılır. `validateRefs`'e birim denetimi v1.2'de değerlendirilecek."
     - "Tek durum listesi (2026-10-09, stok ekibi R-10): yayımlanan durumlar `Draft`, `Active`, `Deactivated`, `Retired`; v1.0 `Archived` hiç yayımlanmaz. İç durum eşlemesi `LifecycleStatus` açıklamasındadır. `Deactivated` yalnız malzeme kaleminde vardır ve geri alınabilir: yeniden etkinleştirme onayıyla `Active` olur (onay beklerken `Deactivated` yayımlanır). Global Ürün, GSKU, LSKU ve Bitmiş Üründe `Deactivated` yoktur; bu kayıtlar `Active`'ten yalnız `Retired`'a geçer. `Retired` geri alınmaz."
     - "Etkinleştirme kuralı (2026-10-09, stok ekibi R-04): `Active` bir kayıtta, seviyesinde uygulanan lot / seri bayrağı null olmaz. `lotControlled`: Item, Gsku, Lsku (GSKU'dan) ve FinishedGood'da `Active` iken dolu. `serialControlled`: Item'da false (uygulanmaz), Lsku ve FinishedGood'da `Active` iken dolu, Gsku'da her zaman null (seri takibi LSKU / Bitmiş Ürün düzeyinde karar verilir). Bayrak eksik kayıt onaylanmaz (kalem etkinleştirmesi S2, ürün kimlik onayı S3b uygular). Taslakta null olabilir."
@@ -46,7 +47,7 @@ info:
     - "İstek başlığı boyutu (v1.1): MDM 64 KB'a kadar istek başlığını kabul eder. Gelen kimlik belirteçleri ~35 KB'tır; ASP.NET Core Kestrel'in varsayılan toplam başlık sınırı (32 KB) yetmez. Ölçüldü 2026-10-07 (bu dal): MDM `Program.cs` ve ağ geçidi `Program.cs` `MaxRequestHeadersTotalSize = 64 * 1024` taşıyor (commit 9dfe859f2). Sınır sözleşmenin parçasıdır: düşürülmesi bu sözleşmeyi kırar; S4 dilimi bunu ~35 KB belirteçli bir HTTP testiyle ölçer."
     - "Prism ile büyük başlık: Node'un varsayılan başlık sınırı küçüktür; taklidi `NODE_OPTIONS=--max-http-header-size=65536 npx @stoplight/prism-cli mock <dosya>` ile çalıştırın (DOĞRULANMADI)."
     - "Sözdizimi: v1.0 alanları OpenAPI 3.0 tarzı `nullable: true` taşır ve değiştirilmez; v1.1'de eklenen alanlar 3.1 sözdizimini (`type: [x, 'null']`, `anyOf: [$ref, {type: 'null'}]`) kullanır. Anlam aynıdır."
-    - "Örnekler (draft.11, stok ekibinin isteği): her işlem adlı örnekler (`examples`) taşır ve İLK örnek tam v1.1 biçimindedir; Prism başlıksız istekte ilk örneği döndürür, yani bu dosyanın taklidi v1.1 cevabı verir. v1.0 dosyasındaki örnek değerleri değiştirilmeden `v1.0-mock` adıyla SON sıradadır. v1.0 Prism taklidi bu dosyayı değil dondurulmuş v1.0 dosyasını kullanır (x-status). Belli bir örnek için Prism'e `Prefer: example=<ad>` başlığı gönderilir (ör. `example=gsku`)."
+    - "Örnekler (draft.11, stok ekibinin isteği): her işlem adlı örnekler (`examples`) taşır ve İLK örnek tam v1.1 biçimindedir; Prism başlıksız istekte ilk örneği döndürür, yani bu dosyanın taklidi v1.1 cevabı verir. v1.0 dosyasındaki örnek değerleri değiştirilmeden `v1.0-mock` adıyla SON sıradadır. v1.0 Prism taklidi bu dosyayı değil dondurulmuş v1.0 dosyasını kullanır (`info.description`). Belli bir örnek için Prism'e `Prefer: example=<ad>` başlığı gönderilir (ör. `example=gsku`)."
     - "v1.1'de OLMAYAN (sonra): kalem GTIN'i; LSKU satış kutusu GTIN'i (alan var: null; LSKU GTIN'i `identifiers[]`'ta; kalıcılığı stok ekibinin yazılı kabulüne bağlı (AK-11)); GSKU seri takibi; koli / palet GTIN'i ve ambalaj hiyerarşisi (MOD-0178 Yerleştirme / Toplama / Paketleme, P9); tehlike sınıfı, CoA zorunlu mu, girişte varsayılan karantina (MOD-0175 Karantina / Bloke Stok)."
     - "Açık maddeler ve CT kararları (2026-10-07): execution/domains/master-data-management/module-packs/MOD-0290-FU04-item-material-master.md §25.1."
   x-changelog:
@@ -101,6 +102,9 @@ info:
     - date: "2026-12-02"
       version: 1.1.0-draft.17
       note: "MOD-0290-FU07 DL-1 (ürün tanımlayıcıları, K-13) — YALNIZ EKLEME: `GET /identifiers/{gtin}` (`resolveGtin`, GTIN → kayıt + düzey; 8 / 12 / 13 / 14 hane, soldan sıfırla 14'e), `GET /gs1-company-prefixes` (`listGs1CompanyPrefixes`, etkin GS1 şirket önekleri, SSCC için), SkuRef'e isteğe bağlı `identifiers[]` (etkin ve emekli GTIN'ler; kayıtta tanımlayıcı yoksa alan yanıta yazılmaz), yeni şemalar `SkuIdentifier`, `GtinResolution`, `Gs1CompanyPrefixList` ve yanıt `UnknownGtin`. Metin düzeltmesi (§16): LSKU `gtin` null; LSKU GTIN'i `identifiers[]`'ta; kalıcılığı stok ekibinin yazılı kabulüne bağlı (AK-11). v1.0 parçaları ve var olan işlemlerin örnekleri değişmedi; `gtin` alanının anlamı aynı (FinishedGood'da satış kutusu; LSKU ve Item'da null)."
+    - date: "2026-12-09"
+      version: 1.1.0
+      note: "1.1.0 freeze (2026-12-09, owner decision): 401/403 and tenant-missing 400 declared from measured code, on all ten operations. 401 (`Unauthorized`): no or invalid JWT — JwtBearer (MdmService Program.cs:412-426, no events) leaves an empty 401 with `WWW-Authenticate: Bearer` (`Bearer error=\"invalid_token\"` for a malformed token); `UseStatusCodePages` (Program.cs:653) with `AddProblemDetails` (Program.cs:430) writes an ASP.NET Core ProblemDetails body `{type, title, status, traceId}`, `application/problem+json; charset=utf-8`. 403 (`Forbidden`): a valid token without `mdm.product-master.read` (ProductMasterController.cs:25, :28; PermissionPolicyProvider.cs:22-26; PermissionAuthorizationHandler.cs:9-22) — the same ProblemDetails, no `WWW-Authenticate`. 403 (`ForbiddenOrScopeForbidden`, every operation except getMaterialItem and listGs1CompanyPrefixes): also the contract `Error` with `LEGAL_ENTITY_SCOPE_FORBIDDEN` (ProductLegalEntityScopeCandidateFacade.cs:163-165, ProductMasterReader.cs:67-75, ResolveGtinHandler.cs:29-31, ProductMasterContract.cs:396-406; test ProductMasterS4HttpTests.cs:846-860), now in the x-notes code list. 400 (`TenantContextMissing`; on operations that already had a 400 it is the `application/problem+json` member of that 400): TenantResolutionMiddleware.cs:21-55, :108-125 — `{title, status, detail, traceId}`, `application/problem+json`, no code field, `title` `Missing Tenant` or `Tenant mismatch`; neither the contract `Error` nor the MDM `Response` envelope. The middleware runs before authorization (Program.cs:654-656): a request with neither token nor resolvable tenant gets this 400, not 401. Measured over HTTP on 2026-12-09 through the Api.Tests host (Program.cs, Test environment), ten routes x nine cases. Freeze pattern of v1.0 (c9bedba8a; copy 82882490d): `version` fixed, `x-status: FROZEN`, and the frozen copy is the working file byte for byte (`product-master-bundle.v1.1.0.openapi.yaml`). Other text: x-status DRAFT text removed (the deliberate v1.0 exceptions stay listed in the draft.4 and draft.9 lines); info.description and one x-notes pointer follow. No path, operation, schema of an existing answer or example changed; added only schemas `AuthProblemDetails`, `TenantProblemDetails` and responses `Unauthorized`, `Forbidden`, `ForbiddenOrScopeForbidden`, `TenantContextMissing`. Blind-review description fixes (same freeze, no new version): resolveGtin is the exception to the scope-before-read rule (ResolveGtinHandler.cs:26-31: unknown GTIN 404, known LSKU / Finished Good GTIN 403 on a scope refusal); an invalid or expired token without a resolvable tenant is 400 `Missing Tenant`, not 401 (TenantResolutionMiddleware.cs:45-51, :57-59); these bodies are MDM's own, the API Gateway (5000) may answer earlier with its own problem+json without `type` (gateway TenantResolutionMiddleware.cs:89, :189, :234), and `platform_admin` passing without the permission is MDM-direct behaviour."
 servers:
   - url: /api/product-master
 security:
@@ -167,6 +171,8 @@ paths:
                     serialControlled: false
                     contractVersion: v1
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenOrScopeForbidden' }
         '404': { $ref: '#/components/responses/UnknownItem' }
   /skus/{skuId}:
     get:
@@ -294,6 +300,8 @@ paths:
                     marketCode: TR
                     contractVersion: v1
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenOrScopeForbidden' }
         '404': { $ref: '#/components/responses/UnknownSku' }
   /skus/{skuId}/product:
     get:
@@ -342,6 +350,8 @@ paths:
                     itemId: b1f2c3d4-0000-0000-0000-000000000001
                     contractVersion: v1
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenOrScopeForbidden' }
         '404': { $ref: '#/components/responses/UnknownSku' }
   /skus/{skuId}/uom:
     get:
@@ -394,6 +404,8 @@ paths:
                       - { fromUom: PALLET, toUom: BOX, numerator: "100", denominator: "1" }
                     contractVersion: v1
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenOrScopeForbidden' }
         '404': { $ref: '#/components/responses/UnknownSku' }
   /items/{itemId}:
     get:
@@ -429,6 +441,8 @@ paths:
                     stockable: true
                     contractVersion: v1.1
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/UnknownItem' }
   /stockable-items:
     get:
@@ -468,6 +482,8 @@ paths:
                     totalCount: 2
                     contractVersion: v1.1
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenOrScopeForbidden' }
   /skus/bulk-read:
     post:
       operationId: bulkReadSkus
@@ -503,6 +519,8 @@ paths:
                     notFound: [b1f2c3d4-0000-0000-0000-000000000001, 00000000-0000-0000-0000-000000000000]
                     contractVersion: v1.1
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenOrScopeForbidden' }
         '413': { $ref: '#/components/responses/RequestTooLarge' }
   /validate:
     post:
@@ -566,6 +584,8 @@ paths:
                       - { skuId: 00000000-0000-0000-0000-000000000000, skuLevel: Gsku, exists: false }
                     contractVersion: v1
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenOrScopeForbidden' }
         '413': { $ref: '#/components/responses/RequestTooLarge' }
   /identifiers/{gtin}:
     get:
@@ -595,8 +615,12 @@ paths:
                     targetLifecycleStatus: Active
                     contractVersion: v1.1
         '400':
-          description: "GTIN 8 / 12 / 13 / 14 hane değil ya da kontrol hanesi yanlış"
-          content: { application/json: { schema: { $ref: '#/components/schemas/Error' }, example: { error: { code: GTIN_INVALID, message: "geçersiz GTIN", correlationId: req-7 }, contractVersion: v1.1 } } }
+          description: "GTIN 8 / 12 / 13 / 14 hane değil ya da kontrol hanesi yanlış (`application/json`, `Error`); 1.1.0: kiracı çözülemedi (`application/problem+json`, `TenantContextMissing` ile aynı)"
+          content:
+            application/json: { schema: { $ref: '#/components/schemas/Error' }, example: { error: { code: GTIN_INVALID, message: "geçersiz GTIN", correlationId: req-7 }, contractVersion: v1.1 } }
+            application/problem+json: { schema: { $ref: '#/components/schemas/TenantProblemDetails' }, example: { title: Missing Tenant, status: 400, detail: "'X-Tenant-Id' header or JWT tenant_id claim is required.", traceId: "0HNQLT0FMQ869" } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenOrScopeForbidden' }
         '404': { $ref: '#/components/responses/UnknownGtin' }
   /gs1-company-prefixes:
     get:
@@ -616,6 +640,9 @@ paths:
                     items:
                       - { prefix: "868001234", validFrom: "2026-12-01T00:00:00+00:00" }
                     contractVersion: v1.1
+        '400': { $ref: '#/components/responses/TenantContextMissing' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
 components:
   securitySchemes:
     bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
@@ -904,6 +931,24 @@ components:
             details: { type: object, additionalProperties: true }
             correlationId: { type: string }
         contractVersion: { type: string }
+    AuthProblemDetails:
+      type: object
+      description: "1.1.0 — 401 / 403 gövdesi: ASP.NET Core ProblemDetails; JwtBearer gövdesiz bıraktığı için `UseStatusCodePages` (MdmService Program.cs:653) ve `AddProblemDetails` (Program.cs:430) yazar. Sözleşmenin `Error`'u değildir, `contractVersion` ve kod alanı taşımaz. 401: `type` https://tools.ietf.org/html/rfc9110#section-15.5.2, `title` Unauthorized; 403: `type` https://tools.ietf.org/html/rfc9110#section-15.5.4, `title` Forbidden. `traceId` opaktır (W3C izleme kimliği, 00-…-…-00)."
+      required: [type, title, status, traceId]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        traceId: { type: string }
+    TenantProblemDetails:
+      type: object
+      description: "1.1.0 — kiracı 400'ünün gövdesi: MDM kiracı ara katmanı yazar (TenantResolutionMiddleware.cs:108-125). Sözleşmenin `Error`'u da MDM `Response` zarfı da değildir; kod alanı yoktur, ayırt edici `title`'dır. `traceId` `HttpContext.TraceIdentifier`'dır (opak; 401 / 403'tekinden başka biçim)."
+      required: [title, status, detail, traceId]
+      properties:
+        title: { type: string, enum: [Missing Tenant, Tenant mismatch] }
+        status: { type: integer }
+        detail: { type: string }
+        traceId: { type: string }
   responses:
     UnknownItem:
       description: Item bulunamadı
@@ -918,7 +963,7 @@ components:
       description: "v1.1 (draft.13) — istek gövdesi 64 KB'tan büyük (`/skus/bulk-read`, `/validate`). Gövde okunmaz, istek reddedilir; kimlik listesi parçalanarak gönderilir."
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' }, example: { error: { code: REQUEST_TOO_LARGE, message: "istek gövdesi çok büyük", details: { maxBytes: 65536 }, correlationId: req-5 }, contractVersion: v1.1 } } }
     BadRequest:
-      description: "v1.1 — geçersiz istek: sınır dışı sayfa boyutu, uzun `q`, bilinmeyen enum değeri, geçersiz UUID, boş ya da 200'den uzun liste, geçersiz doğrulama satırı"
+      description: "v1.1 — geçersiz istek: sınır dışı sayfa boyutu, uzun `q`, bilinmeyen enum değeri, geçersiz UUID, boş ya da 200'den uzun liste, geçersiz doğrulama satırı (`application/json`, `Error`). 1.1.0: kiracı çözülemedi (`application/problem+json`) — `TenantContextMissing` ile aynı; tüketici iki 400'ü Content-Type'tan ayırır."
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
@@ -931,3 +976,47 @@ components:
               value: { error: { code: INVALID_PARAMETER, message: "pageSize en çok 100", details: { parameter: pageSize, maximum: 100 }, correlationId: req-5 }, contractVersion: v1.1 }
             invalid-ref:
               value: { error: { code: INVALID_REF, message: "geçersiz doğrulama satırı", details: { index: 0, reason: "skuId skuLevel olmadan" }, correlationId: req-6 }, contractVersion: v1.1 }
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/TenantProblemDetails' }
+          examples:
+            missing-tenant:
+              value: { title: Missing Tenant, status: 400, detail: "'X-Tenant-Id' header or JWT tenant_id claim is required.", traceId: "0HNQLT0FMQ869" }
+            tenant-mismatch:
+              value: { title: Tenant mismatch, status: 400, detail: "JWT tenant and X-Tenant-Id must match.", traceId: "0HNQLT0FMQ877" }
+    Unauthorized:
+      description: "1.1.0 — JWT yok ya da geçersiz (imza, süre, issuer / audience: MdmService Program.cs:412-426). JwtBearer meydan okuması gövdesiz 401 bırakır; gövdeyi `UseStatusCodePages` (Program.cs:653) ve `AddProblemDetails` (Program.cs:430) yazar: ProblemDetails, sözleşmenin `Error`'u değil; kablo `Content-Type: application/problem+json; charset=utf-8`; `contractVersion` yok. Kiracı ara katmanı yetkilendirmeden ÖNCE çalışır (Program.cs:654-656) ve doğrulanmamış belirtecin taleplerini görmez (TenantResolutionMiddleware.cs:57-59): belirteç yok, geçersiz ya da süresi geçmişse 401 YALNIZ çözülebilen kiracı (geçerli GUID `X-Tenant-Id`) varken döner; yoksa cevap `TenantContextMissing` 400 `Missing Tenant`'tır (TenantResolutionMiddleware.cs:45-51; belirteçsiz ve bozuk belirteçle ölçüldü, süresi geçmiş belirteç kodla aynı yoldan). Ölçüldü 2026-12-09; on işlemde aynı."
+      headers:
+        WWW-Authenticate:
+          required: true
+          description: "Belirteç yoksa `Bearer`; bozuk belirteçte `Bearer error=\"invalid_token\"` (ölçülen iki değer). Diğer RFC 6750 parametreleri (ör. süresi geçmiş belirteçte `error_description`) ölçülmedi."
+          schema: { type: string }
+          example: Bearer
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/AuthProblemDetails' }
+          example: { type: "https://tools.ietf.org/html/rfc9110#section-15.5.2", title: Unauthorized, status: 401, traceId: "00-7118f6391655e002b1974d622554fcc0-4de050ac5c457fae-00" }
+    Forbidden:
+      description: "1.1.0 — belirteç geçerli ama `mdm.product-master.read` izni yok (ProductMasterController.cs:25, :28; PermissionPolicyProvider.cs:22-26; PermissionAuthorizationHandler.cs:9-22 — MDM'e doğrudan çağrıda `actor_type: platform_admin` izinsiz geçer; gateway kiracı uçlarında bu belirteci 403 `Forbidden Actor` ile önce keser, gateway TenantResolutionMiddleware.cs:189, :234). JwtBearer yasaklaması gövdesiz 403 bırakır; gövdeyi `UseStatusCodePages` ve `AddProblemDetails` yazar (Program.cs:653, :430). `WWW-Authenticate` yok, `contractVersion` yok; kablo `Content-Type: application/problem+json; charset=utf-8`. Ölçüldü 2026-12-09."
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/AuthProblemDetails' }
+          example: { type: "https://tools.ietf.org/html/rfc9110#section-15.5.4", title: Forbidden, status: 403, traceId: "00-4c5cb9149ca8ee57b3251b136e7c1d3a-2dcff9448011e17c-00" }
+    ForbiddenOrScopeForbidden:
+      description: "1.1.0 — iki ayrı 403, Content-Type'tan ayrılır. (1) `application/problem+json`: izin yok, `Forbidden` ile aynı. (2) `application/json`: izin var ama tüzel kişi kapsam sağlayıcısı çağıranı reddetti — sözleşmenin `Error`'u, kod `LEGAL_ENTITY_SCOPE_FORBIDDEN` (ProductLegalEntityScopeCandidateFacade.cs:163-165; ProductMasterReader.cs:67-75; ResolveGtinHandler.cs:29-31; gövde ProductMasterContract.cs:396-406; test ProductMasterS4HttpTests.cs:846-860). Kapsam bir ürün kaydına bakılmadan önce bir kez çözülür; ret kimlikten bağımsız aynı cevaptır (resolveGtin hariç). Yalnız malzeme kalemine bakan istek kapsamı çözmez. resolveGtin hariç: önce GTIN satırını ve hedefini okur, kapsamı sonra çözer (ResolveGtinHandler.cs:26-31) — bilinmeyen GTIN kapsama bakılmadan 404 `UNKNOWN_GTIN` alır, hedefi kalem olan GTIN kapsama hiç bakmaz, hedefi LSKU / Bitmiş Ürün olan bilinen GTIN kapsam reddinde 403 alır; yani resolveGtin'de bu 403 GTIN'in var olduğunu gösterir. `getMaterialItem` ve `listGs1CompanyPrefixes` kapsama hiç bakmaz: onlarda yalnız (1) vardır (`Forbidden`)."
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/AuthProblemDetails' }
+          example: { type: "https://tools.ietf.org/html/rfc9110#section-15.5.4", title: Forbidden, status: 403, traceId: "00-4c5cb9149ca8ee57b3251b136e7c1d3a-2dcff9448011e17c-00" }
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { error: { code: LEGAL_ENTITY_SCOPE_FORBIDDEN, message: "The product master could not answer.", details: {}, correlationId: req-9 }, contractVersion: v1.1 }
+    TenantContextMissing:
+      description: "1.1.0 — kiracı çözülemedi. MDM kiracı ara katmanı yazar (TenantResolutionMiddleware.cs:21-55), yetkilendirmeden ve işlemden ÖNCE (Program.cs:654-656): kiracısız istek, belirteç yok, geçersiz ya da süresi geçmiş olsa da 401 değil bu 400'ü alır (doğrulanmamış belirtecin talebi okunmaz, :57-59). Gövde `TenantProblemDetails` (TenantResolutionMiddleware.cs:108-125); kablo `Content-Type: application/problem+json` (charset yok). `Missing Tenant`: geçerli `tenant_id` talebi yok VE `X-Tenant-Id` yok, boş ya da GUID değil (:45-51, :93-101). `Tenant mismatch`: iki `tenant_id` ya da iki `tenantId` talebi, `tenant_id` ≠ `tenantId`, ya da talep ≠ başlık (:29-34, :38-43, :57-85). Ölçüldü 2026-12-09; on işlemde aynı. Kendi 400'ü olan işlemlerde bu cevap o 400'ün `application/problem+json` üyesidir (`BadRequest`, `resolveGtin`)."
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/TenantProblemDetails' }
+          examples:
+            missing-tenant:
+              value: { title: Missing Tenant, status: 400, detail: "'X-Tenant-Id' header or JWT tenant_id claim is required.", traceId: "0HNQLT0FMQ869" }
+            tenant-mismatch:
+              value: { title: Tenant mismatch, status: 400, detail: "JWT tenant and X-Tenant-Id must match.", traceId: "0HNQLT0FMQ877" }

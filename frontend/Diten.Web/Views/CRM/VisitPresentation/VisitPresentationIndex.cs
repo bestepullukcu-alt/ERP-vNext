@@ -27,7 +27,9 @@ public sealed class VisitPresentationIndex
         "Err_visit_execution_finished", "Err_visit_execution_not_finished", "Err_visit_signature_exists",
         "Err_visit_report_deadline_passed", "Err_visit_capture_invalid", "Err_visit_co_visitor_invalid",
         "Err_visit_evidence_store_unavailable", "Err_visit_already_reported", "Err_visit_execution_not_found",
-        "Err_visit_execution_concurrency_conflict", "Err_resource_not_caller"
+        "Err_visit_execution_concurrency_conflict", "Err_resource_not_caller",
+        // WP-VW-W3-FIX-2 — the product card (a product without approved content)
+        "ProductInfo", "NoApprovedContent", "NoContentReason_no_approved_content", "NoContentReason_ambiguous_journey"
     ];
 
     /// <summary>The strings the view itself writes.</summary>
