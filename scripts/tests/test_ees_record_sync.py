@@ -41,24 +41,25 @@ class World:
         self.git(None, "init", "-q", "--bare", str(self.remote))
         self.git(None, "--git-dir", str(self.remote), "symbolic-ref", "HEAD", "refs/heads/records")
 
-    def git(self, folder, *args, check=True):
+    def git(self, folder, *args, check=True, data=None):
         command = ["git", "-c", "user.name=test", "-c", "user.email=test@invalid"]
         if folder is not None:
             command += ["-C", str(folder)]
-        done = subprocess.run(command + list(args), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                              stderr=subprocess.PIPE, env=self.env, timeout=GIT_TIMEOUT)
+        done = subprocess.run(command + list(args), input=data, stdin=None if data is not None else subprocess.DEVNULL,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=self.env, timeout=GIT_TIMEOUT)
         if check and done.returncode != 0:
             raise AssertionError(f"git {args[0]} failed: {done.stderr.decode('utf-8', 'replace')}")
         return done.stdout.decode("utf-8", "replace")
 
     def remote_file(self, name):
-        return self.git(None, "--git-dir", str(self.remote), "show", f"records:{name}", check=False)
+        return self.git(None, "--git-dir", str(self.remote), "show", f"refs/heads/records:{name}", check=False)
 
     def remote_names(self):
-        return self.git(None, "--git-dir", str(self.remote), "ls-tree", "-r", "--name-only", "records").split()
+        return self.git(None, "--git-dir", str(self.remote), "ls-tree", "-r", "--name-only",
+                        "refs/heads/records").split()
 
     def remote_head(self):
-        return self.git(None, "--git-dir", str(self.remote), "rev-parse", "records").strip()
+        return self.git(None, "--git-dir", str(self.remote), "rev-parse", "refs/heads/records").strip()
 
     def station(self, name, files=None):
         return Station(self, name, files or {})
@@ -303,7 +304,7 @@ class SyncTests(SyncCase):
 
     def test_real_added_lines_scan_blocks_a_secret_shaped_line_and_passes_a_clean_one(self):
         scan = (f"{shlex.quote(sys.executable)} -B {shlex.quote(str(SCANNER))} "
-                "--base origin/records --head HEAD")
+                "--base refs/remotes/origin/records --head HEAD")
         token = "gh" + "p_" + "Ab1" * 12
         self.a.append("ct.md", f"- anahtar {token}")
         code, text = self.a.run("sync", "--scan", scan)
@@ -531,7 +532,7 @@ class CloneTests(SyncCase):
         c = self.world.station("c")
         code, text = c.run("clone", "--remote", str(empty))
         self.assertEqual(code, 2, text)
-        self.assertFalse((c.folder / ".git").exists())
+        self.assertEqual(os.listdir(c.folder), [".git"])          # the tool deletes nothing
 
 
 class FixRoundTests(SyncCase):
@@ -717,6 +718,326 @@ class SecondRoundTests(SyncCase):
                 break
             time.sleep(0.1)
         self.assertFalse(any(alive(pid) for pid in started_pids), started_pids)
+
+
+ATTRIBUTES = "*.md merge=union\ncarry/* merge=union\nrequests/* merge=union\n"
+
+
+class Hostile:
+    """X: a raw git copy of the remote that writes any tree it likes (with plumbing, so modes, links and names the
+    file system could not hold are possible) and pushes it. Its targets are always inside the test's folder."""
+
+    def __init__(self, world):
+        self.world = world
+        self.folder = world.base / "x-dusman"
+        world.git(None, "clone", "-q", "--no-checkout", "--branch", "records", str(world.remote), str(self.folder))
+        world.git(self.folder, "read-tree", "HEAD")
+
+    def put(self, path, content, mode="100644"):
+        blob = self.world.git(self.folder, "hash-object", "-w", "--stdin", data=content.encode("utf-8")).strip()
+        self.put_raw(path, blob, mode)
+
+    def put_raw(self, path, object_id, mode):
+        self.world.git(self.folder, "update-index", "-z", "--index-info",
+                       data=f"{mode} {object_id}\t{path}\0".encode("utf-8"))
+
+    def remove(self, path):
+        self.world.git(self.folder, "update-index", "--force-remove", "--", path)
+
+    def push(self):
+        tree = self.world.git(self.folder, "write-tree").strip()
+        commit = self.world.git(self.folder, "commit-tree", tree, "-p", "HEAD", "-m", "dusman").strip()
+        self.world.git(self.folder, "push", "-q", "origin", f"{commit}:refs/heads/records")
+
+
+@unittest.skipIf(os.name == "nt", "links and the hook are POSIX")
+class HostileRemoteTests(SyncCase):
+    """T1: what X pushes never makes B write outside its record folder, lose a line, or merge; clone neither."""
+
+    def setUp(self):
+        super().setUp()
+        self.dis = self.world.base / "dis"
+        self.dis.mkdir()
+        (self.dis / "hedef.md").write_text("dış dosya\n", encoding="utf-8")
+        self.x = Hostile(self.world)
+
+    def assert_refused(self, kind, clone_refused=True):
+        self.x.push()
+        before_head = self.b.head()
+        before_files = snapshot(self.b.folder, skip_git=True)
+        outside = snapshot(self.dis)
+        remote_before = self.world.remote_head()
+        for attempt in (1, 2):                      # the next sync refuses too: nothing heals by itself
+            code, text = self.b.run("sync")
+            self.assertEqual(code, 2, (attempt, text))
+            self.assertIn(f"gelen kayıtta {kind}", text)
+            self.assertEqual(self.b.head(), before_head)
+            self.assertEqual(snapshot(self.b.folder, skip_git=True), before_files)
+            self.assertEqual(snapshot(self.dis), outside)
+            self.assertEqual(self.world.remote_head(), remote_before)
+        c = self.world.station("c-klon")
+        code, text = c.run("clone", "--remote", str(self.world.remote))
+        if clone_refused:
+            self.assertEqual(code, 2, text)
+            self.assertIn("dosyalar açılmadı", text)
+            self.assertEqual(os.listdir(c.folder), [".git"])
+        else:                      # a deletion has no common ancestor to be seen against on a first clone
+            self.assertEqual(code, 0, text)
+        self.assertEqual(snapshot(self.dis), outside)
+
+    def test_link_to_a_file_outside_is_refused(self):
+        self.x.put("lanes/mod-0002.md", str(self.dis / "hedef.md"), "120000")
+        self.assert_refused("dosya kipi ya da türü")
+
+    def test_folder_replaced_by_a_link_outside_is_refused(self):
+        self.x.remove("inboxes/g-01.md")
+        self.x.put("inboxes", str(self.dis), "120000")
+        self.assert_refused("izinsiz yol")
+
+    def test_path_outside_the_list_is_refused(self):
+        self.x.put("scripts/x.py", "print('uzaktan')\n")
+        self.assert_refused("izinsiz yol")
+
+    def test_gitignore_is_refused(self):
+        self.x.put(".gitignore", "lanes/\n")
+        self.assert_refused("izinsiz yol")
+
+    def test_nested_gitattributes_is_refused(self):
+        self.x.put("lanes/.gitattributes", "*.md -merge\n")
+        self.assert_refused("nokta ile başlayan ad")
+
+    def test_case_twin_is_refused(self):
+        self.x.put("lanes/MOD-0001.md", "# büyük harfli eş\n")
+        self.assert_refused("harf/Unicode eşi ad")
+
+    def test_unicode_twin_is_refused(self):
+        self.x.put("lanes/\u00e7.md", "- birleşik\n")
+        self.x.put("lanes/c\u0327.md", "- ayrışık\n")
+        self.assert_refused("harf/Unicode eşi ad")
+
+    def test_executable_mode_is_refused(self):
+        self.x.put("lanes/calis.md", "#!/bin/sh\n", "100755")
+        self.assert_refused("dosya kipi ya da türü")
+
+    def test_submodule_is_refused(self):
+        self.x.put_raw("lanes/alt", self.world.remote_head(), "160000")
+        self.assert_refused("dosya kipi ya da türü")
+
+    def test_deleted_record_file_is_refused(self):
+        self.x.remove("lanes/mod-0001.md")
+        self.assert_refused("silinmiş kayıt dosyası", clone_refused=False)
+
+    def test_gitattributes_with_minus_diff_is_refused(self):
+        self.x.put(".gitattributes", ATTRIBUTES + "*.md -diff\n")
+        self.assert_refused(".gitattributes içeriği")
+
+
+class RefNameTests(SyncCase):
+    """T2: refs are written in full; a tag named records or origin/records changes nothing."""
+
+    def test_a_remote_tag_named_records_does_not_block_the_push(self):
+        self.world.git(None, "--git-dir", str(self.world.remote), "tag", "records", "refs/heads/records")
+        self.a.append("ct.md", "- etiket varken")
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 0, text)
+        self.assertIn("- etiket varken", self.world.remote_file("ct.md"))
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.assertIn("- etiket varken", self.b.read("ct.md"))
+
+    def test_a_local_tag_named_origin_records_is_neither_merged_nor_sent(self):
+        foreign_ct = START["ct.md"] + "- yabancı dal satırı\n"
+        blob = self.world.git(self.a.folder, "hash-object", "-w", "--stdin", data=foreign_ct.encode("utf-8")).strip()
+        rows = []
+        for row in self.a.git("ls-tree", "HEAD").splitlines():
+            meta, name = row.split("\t", 1)
+            rows.append(f"100644 blob {blob}\t{name}" if name == "ct.md" else row)
+        tree = self.world.git(self.a.folder, "mktree", data=("\n".join(rows) + "\n").encode("utf-8")).strip()
+        other = self.a.git("commit-tree", tree, "-p", "HEAD", "-m", "baska dal").strip()
+        self.a.git("tag", "origin/records", other)
+        self.b.append("ct.md", "- B satırı")             # the remote moves on, so that A really merges
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.a.append("ct.md", "- A kendi satırı")
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 0, text)
+        self.assertIn("- A kendi satırı", self.world.remote_file("ct.md"))
+        self.assertNotIn("yabancı dal satırı", self.world.remote_file("ct.md"))
+        self.assertNotIn("yabancı dal satırı", self.a.read("ct.md"))
+        self.assertIn("- B satırı", self.a.read("ct.md"))
+
+
+class GlobalSettingTests(SyncCase):
+    """T3: signing, tag following, a global ignore file and global hooks of the person do not come through."""
+
+    def test_signing_tags_ignore_file_and_hooks_of_the_global_setting_are_switched_off(self):
+        marks = self.world.base / "isaretler"
+        marks.mkdir()
+        gpg = self.world.base / "sahte-gpg.sh"
+        gpg.write_text(f"#!/bin/sh\necho imza > {shlex.quote(str(marks / 'gpg'))}\nexit 1\n", encoding="utf-8")
+        gpg.chmod(0o755)
+        hooks = self.world.base / "kancalar"
+        hooks.mkdir()
+        for name in ("pre-commit", "commit-msg", "post-commit", "pre-push", "post-merge"):
+            (hooks / name).write_text(f"#!/bin/sh\necho {name} > {shlex.quote(str(marks / name))}\n",
+                                      encoding="utf-8")
+            (hooks / name).chmod(0o755)
+        excludes = self.world.base / "dislama"
+        excludes.write_text("carry/\n", encoding="utf-8")
+        self.b.append("ct.md", "- B önce")              # so that A makes a merge commit too
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.a.git("tag", "-a", "v-yerel", "-m", "yerel etiket")
+        self.world.gitconfig.write_text(
+            f"[commit]\n\tgpgSign = true\n[gpg]\n\tprogram = {gpg}\n[push]\n\tfollowTags = true\n"
+            f"[core]\n\texcludesFile = {excludes}\n\thooksPath = {hooks}\n", encoding="utf-8")
+        self.a.write("carry/yeni.txt", "taşınan\n")
+        self.a.append("ct.md", "- A sonra")
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 0, text)
+        self.assertEqual(os.listdir(marks), [])
+        self.assertIn("carry/yeni.txt", self.world.remote_names())
+        self.assertEqual(self.world.git(None, "--git-dir", str(self.world.remote), "tag", "-l"), "")
+        commits = self.world.git(None, "--git-dir", str(self.world.remote), "rev-list", "refs/heads/records").split()
+        self.assertGreater(len(commits), 2)
+        for commit in commits:
+            body = self.world.git(None, "--git-dir", str(self.world.remote), "cat-file", "commit", commit)
+            self.assertNotIn("gpgsig", body)
+
+
+class LineCountTests(SyncCase):
+    """T4: lines are counted as text even in a file git would call binary."""
+
+    def test_a_line_removed_from_a_binary_looking_file_is_counted(self):
+        (self.a.folder / "carry" / "ikili.bin").write_bytes(b"\x00ikili\nsatir 2\n")
+        self.assertEqual(self.a.run("sync")[0], 0)
+        (self.a.folder / "carry" / "ikili.bin").write_bytes(b"\x00ikili\n")
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 0, text)
+        self.assertIn("uyarı · 1 satır silindi/değişti", text)
+
+
+class ScanCommandTests(SyncCase):
+    """T5: the scan command can run nothing that lies in the record folder."""
+
+    def test_relative_or_inside_paths_and_dash_m_are_refused_and_nothing_runs(self):
+        mark = self.world.base / "tarama-calisti"
+        body = f"open({str(mark)!r}, 'a').write('x')\nprint('added-lines-scan: 0 uyarı, 0 not')\n"
+        self.a.write("tara.py", body)
+        (self.a.folder / "tara.py").chmod(0o755)
+        python = shlex.quote(sys.executable)
+        before = self.world.remote_head()
+        self.a.append("ct.md", "- taranacak")
+        for command in (f"{python} -B tara.py", f"{python} -B {shlex.quote(str(self.a.folder / 'tara.py'))}",
+                        f"{python} -m tara", f"{python} -Bm tara", "./tara.py",
+                        f"{python} -B {shlex.quote(str(self.world.base / 'yok.py'))} --dosya=tara.py"):
+            code, text = self.a.run("sync", "--scan", command)
+            self.assertEqual(code, 2, (command, text))
+            self.assertIn("tarama komutunda kayıt klasörü içi ya da göreli yol", text)
+            self.assertFalse(mark.exists(), command)
+            self.assertEqual(self.world.remote_head(), before)
+        outside = self.world.base / "dis-tara.py"
+        outside.write_text(body, encoding="utf-8")
+        code, text = self.a.run("sync", "--scan", f"{python} -B {shlex.quote(str(outside))} "
+                                                  "--base refs/remotes/origin/records --head HEAD")
+        self.assertEqual(code, 0, text)
+        self.assertTrue(mark.exists())
+        self.assertIn("- taranacak", self.world.remote_file("ct.md"))
+
+
+LOCK_WORKER = r"""
+import importlib.util, os, sys, time
+spec = importlib.util.spec_from_file_location("ees_record_sync_lock", sys.argv[1])
+tool = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(tool)
+lock = tool.Lock(sys.argv[2])
+for _ in range(2000):
+    if os.path.exists(sys.argv[3]):
+        break
+    time.sleep(0.005)
+won = lock.acquire()
+print("won" if won else "busy", flush=True)
+if won:
+    time.sleep(1.5)
+    lock.release()
+"""
+
+
+class LockRaceTests(SyncCase):
+    """T6: eight processes on one stale lock: exactly one takes it."""
+
+    def test_eight_concurrent_takeovers_of_a_stale_lock_have_exactly_one_winner(self):
+        dead = subprocess.Popen([sys.executable, "-c", "pass"])
+        dead.wait(timeout=30)
+        lock = self.a.folder / ".git" / "ees-sync.lock"
+        go = self.world.base / "basla"
+        for round_number in range(10):
+            lock.write_text(f"{dead.pid}\n", encoding="utf-8")
+            if go.exists():
+                go.unlink()
+            workers = [subprocess.Popen([sys.executable, "-B", "-c", LOCK_WORKER, str(TOOL), str(self.a.folder),
+                                         str(go)], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                        stderr=subprocess.STDOUT, env=self.world.env) for _ in range(8)]
+            try:
+                time.sleep(1.5)                          # every worker has loaded the tool and waits
+                go.write_text("", encoding="utf-8")
+                results = [worker.communicate(timeout=60)[0].decode("utf-8", "replace").strip()
+                           for worker in workers]
+            finally:
+                for worker in workers:
+                    if worker.poll() is None:
+                        worker.kill()                    # only the children this test started
+                        worker.communicate()
+            self.assertEqual(results.count("won"), 1, (round_number, results))
+            self.assertEqual(results.count("busy"), 7, (round_number, results))
+            self.assertFalse(lock.exists())
+            self.assertEqual([name for name in os.listdir(lock.parent) if name.startswith("ees-sync.lock.")], [])
+
+
+@unittest.skipIf(os.name == "nt", "links are POSIX")
+class LocalShapeTests(SyncCase):
+    """T7: a link, a hidden file or a deleted record file in this computer's folder is not sent."""
+
+    def assert_local_refused(self, kind):
+        before_head = self.a.head()
+        remote_before = self.world.remote_head()
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 2, text)
+        self.assertIn(f"kayıt klasöründe {kind}", text)
+        self.assertEqual(self.a.head(), before_head)
+        self.assertEqual(self.world.remote_head(), remote_before)
+
+    def test_a_link_in_an_allowed_folder_is_refused(self):
+        target = self.world.base / "dis-hedef.md"
+        target.write_text("dış\n", encoding="utf-8")
+        os.symlink(target, self.a.folder / "lanes" / "bag.md")
+        self.a.append("ct.md", "- yanında")
+        self.assert_local_refused("dosya kipi ya da türü")
+        self.assertNotIn("lanes/bag.md", self.world.remote_names())
+
+    def test_a_deleted_record_file_is_refused(self):
+        os.remove(self.a.folder / "lanes" / "mod-0001.md")
+        self.assert_local_refused("silinmiş kayıt dosyası")
+        self.assertIn("lanes/mod-0001.md", self.world.remote_names())
+
+    def test_a_hidden_file_in_an_allowed_folder_is_refused(self):
+        self.a.write("lanes/.gizli", "x\n")
+        self.assert_local_refused("nokta ile başlayan ad")
+
+    def test_a_changed_gitattributes_is_refused(self):
+        self.a.write(".gitattributes", ATTRIBUTES + "*.md -diff\n")
+        self.assert_local_refused(".gitattributes içeriği")
+
+
+class CloneResumeTests(SyncCase):
+    def test_a_clone_that_found_no_network_can_be_run_again(self):
+        hidden = self.world.base / "uzak-gizli.git"
+        os.rename(self.world.remote, hidden)
+        c = self.world.station("c")
+        code, text = c.run("clone", "--remote", str(self.world.remote))
+        self.assertEqual(code, 3, text)
+        self.assertEqual(os.listdir(c.folder), [".git"])
+        os.rename(hidden, self.world.remote)
+        code, text = c.run("clone", "--remote", str(self.world.remote))
+        self.assertEqual(code, 0, text)
+        self.assertEqual(c.read("ct.md"), START["ct.md"])
 
 
 if __name__ == "__main__":
