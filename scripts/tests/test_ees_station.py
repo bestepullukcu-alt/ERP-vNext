@@ -702,7 +702,7 @@ class Status(Base):
         third = next(line for line in lines if "MOD-0025" in line)
         self.assertNotIn("kişi baksın", third)
         fourth = next(line for line in lines if "MOD-0026" in line)
-        self.assertIn("pid yazılmadı (başlatma yarım kaldı)", fourth)
+        self.assertEqual(fourth, "MOD-0026 · başlatılıyor · sonucu bilinmiyor: kişi bakmalı")
         fifth = next(line for line in lines if "MOD-0027" in line)
         self.assertTrue(fifth.startswith("başlatılamadı · MOD-0027"), fifth)
         self.assertIn("kod · G-06", result.stdout)
@@ -803,6 +803,134 @@ class SyncLog(Base):
         self.assertIn("çıkış 4 · uyarı 1", status.stdout)
 
 
+class WarningsAnyCase(Base):
+    def test_lower_case_warning_of_the_sync_tool_is_counted(self):
+        self.st.sync_exit(0, "uyarı · uzaktan 2 satır silindi/değişti (kayıt yalnız sona ekler; engellenmedi)")
+        result = self.st.run("run-once")
+        self.assertIn("eşitleme uyarı verdi (1 satır): sync.log", result.stdout)
+        self.assertNotIn("uzaktan 2 satır", result.stdout)
+        self.assertIn("çıkış 0 · uyarı 1", self.st.run("status", load=None).stdout)
+
+    def test_each_case_form_counts_and_lookalikes_do_not(self):
+        counted = ["uyarı · a", "Uyarı · b", "UYARI · c", "ret · d", "Ret: e", "RET", "uyarı"]
+        not_counted = ["retry · f", "uyarılar · g", "  uyarı · girintili", "bilgi · uyarı yok", "returned"]
+        self.st.sync_exit(0, *(counted + not_counted))
+        result = self.st.run("run-once")
+        self.assertIn(f"eşitleme uyarı verdi ({len(counted)} satır): sync.log", result.stdout)
+
+    @unittest.skipUnless(RECORD_SYNC.exists(), "scripts/ees/record_sync.py bu ağaçta yok (başka işçinin işi): "
+                                               "gerçek araçla uyarı sayımı birleştirme kopyasında koşar")
+    def test_real_sync_tool_warning_after_a_remote_line_removal_is_counted(self):
+        env = self.st.env()
+        tool = [sys.executable, "-B", str(RECORD_SYNC)]
+
+        def run(*args):
+            done = subprocess.run(tool + list(args), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                  env=env, timeout=120)
+            return done
+
+        remote = self.st.base / "remote.git"
+        subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True, env=env, timeout=60)
+        owner = self.st.base / "owner"
+        (owner / "lanes").mkdir(parents=True)
+        (owner / "ct.md").write_text("kule: · a · 2026-12-01 09:00 · bir\nkule: · a · 2026-12-01 09:01 · iki\n",
+                                     encoding="utf-8")
+        (owner / "lanes" / "plan.md").write_text("plan: · durum · 2026-12-01 09:10 · plan\n", encoding="utf-8")
+        sent = run("init", "--remote", str(remote), "--record", str(owner), "--station", "G-01")
+        self.assertEqual(sent.returncode, 0, sent.stdout)
+        here = self.st.base / "station-record"
+        cloned = run("clone", "--remote", str(remote), "--record", str(here))
+        self.assertEqual(cloned.returncode, 0, cloned.stdout)
+        (owner / "ct.md").write_text("kule: · a · 2026-12-01 09:00 · bir\n", encoding="utf-8")    # a line removed
+        pushed = run("sync", "--record", str(owner), "--station", "G-01")
+        self.assertEqual(pushed.returncode, 0, pushed.stdout)
+        self.st.record = here
+        self.st.settings["sync"] = tool + ["sync", "--record", str(here), "--station", CODE]
+        self.st.save()
+        result = self.st.run("run-once")
+        self.assertIn("eşitleme uyarı verdi (", result.stdout)
+        status = self.st.run("status", load=None).stdout
+        self.assertRegex(status, r"uyarı [1-9][0-9]*")
+        self.assertIn("uzaktan", (self.st.state / "sync.log").read_text(encoding="utf-8"))
+
+
+class UnknownOutcome(Base):
+    def test_start_with_unknown_outcome_counts_as_active_until_retry(self):
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        self.st.state.mkdir(parents=True)
+        (self.st.state / "started.tsv").write_text("MOD-0099\tek\t2026-12-10 08:00:00\tbaşlatılıyor\n",
+                                                   encoding="utf-8")
+        blocked = self.st.run("run-once")
+        self.assertIn("MOD-0023 · başlatılmaz: etkin oturum sınırı dolu (1/1)", blocked.stdout)
+        self.assertEqual(list(self.st.out.glob("launch-*.json")), [])
+        status = self.st.run("status", load=None).stdout
+        self.assertIn("MOD-0099 · başlatılıyor · sonucu bilinmiyor: kişi bakmalı", status.splitlines())
+        settled = self.st.run("run-once", "--retry", "MOD-0099")       # the person's word settles it
+        self.assertEqual(settled.returncode, 0, settled.stdout)
+        self.assertIn("başlatıldı · MOD-0023", settled.stdout)
+        self.assertEqual(self.st.rows()[0], ["MOD-0099", "ek", "2026-12-10 08:00:00", "başlatılıyor"])
+
+    def test_pid_that_cannot_be_written_after_start_exits_2_and_blocks_further_starts(self):
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        self.st.lane("0024", atama(module="MOD-0024", when="2026-12-11 09:00"),
+                     kimlik("ek iş", module="MOD-0024", when="2026-12-11 09:01"))
+        real = station.append_row
+
+        def no_pid_row(state_dir, fields):
+            if fields[3] in (station.STARTING, station.FAILED, "-"):
+                return real(state_dir, fields)
+            raise OSError(28, "yer yok", str(state_dir / "started.tsv"))
+
+        out = io.StringIO()
+        with unittest.mock.patch.object(station, "append_row", side_effect=no_pid_row):
+            code = station.main(["run-once", "--config", str(self.st.config), "--record", str(self.st.record),
+                                 "--load", "1"], out)
+        self.assertEqual(code, 2, out.getvalue())
+        self.assertRegex(out.getvalue(), r"MOD-0023 başlatıldı \(pid [0-9]+\) ama pid durum dosyasına yazılamadı: "
+                                         r"kişi baksın")
+        self.assertEqual(len(self.st.launches()), 1)
+        self.assertEqual([row[3] for row in self.st.rows()], ["başlatılıyor"])
+        after = self.st.run("run-once")
+        self.assertIn("MOD-0024 · başlatılmaz: etkin oturum sınırı dolu (1/1)", after.stdout)
+        self.assertEqual(len(self.st.launches()), 1)
+
+
+RUN_WITH_SHORT_TIMEOUT = (
+    "import importlib.util, sys\n"
+    "spec = importlib.util.spec_from_file_location('ees_station_run', sys.argv[1])\n"
+    "module = importlib.util.module_from_spec(spec)\n"
+    "spec.loader.exec_module(module)\n"
+    "module.SYNC_TIMEOUT = 1\n"
+    "sys.exit(module.main(sys.argv[2:]))\n")
+
+
+class SyncTimeout(Base):
+    def test_sync_over_the_time_limit_is_stopped_and_nothing_starts(self):
+        pid_file = self.st.base / "sync.pid"
+        self.st.settings["sync"] = [sys.executable, "-c",
+                                    "import os, pathlib, sys, time; pathlib.Path(sys.argv[1]).write_text(str(os.getpid()));"
+                                    " time.sleep(12)", str(pid_file)]
+        self.st.save()
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        bystander = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        try:
+            started = time.monotonic()
+            result = subprocess.run([sys.executable, "-B", "-c", RUN_WITH_SHORT_TIMEOUT, str(TOOL), "run-once",
+                                     "--config", str(self.st.config), "--record", str(self.st.record), "--load", "1"],
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=self.st.env(),
+                                    timeout=10)                       # never waits for the 12-second sync
+            self.assertLess(time.monotonic() - started, 10)
+            self.assertEqual(result.returncode, 3, result.stdout)
+            self.assertIn("eşitleme başarısız (eşitleme zaman aşımına uğradı): bu turda başlatılmadı", result.stdout)
+            self.assertEqual(self.st.starts(), [])
+            sync_pid = int(pid_file.read_text(encoding="utf-8"))
+            self.assertFalse(station.alive(str(sync_pid)), "eşitleme süreci durdurulmadı")
+            self.assertIsNone(bystander.poll(), "başka süreç durduruldu")
+        finally:
+            bystander.terminate()                 # only this test's own child, by its handle
+            bystander.wait(timeout=30)
+
+
 class DefaultSyncScans(Base):
     def settings(self, **extra):
         data = {key: value for key, value in self.st.settings.items() if key != "sync"}
@@ -895,6 +1023,8 @@ class StopFile(Base):
 
 LEFTOVER = ("Kurulum hiçbir şeyi silmez; yarım kalmış bir kurulumdan kalan klasörü başka bir ada siz taşıyın, "
             "sonra yeniden çalıştırın.")
+CLONE_FAILED = ("Erişim sorunuysa düzelince aynı komutu yeniden çalıştırın; adres değiştiyse ya da klasör doluysa "
+                "kalan klasörü başka bir ada siz taşıyın.")
 TRUST = ("Kayıt deposuna yazabilen herkes bu istasyonda iş başlattırabilir: depoya yazma iznini yalnız sahibin ve "
          "istasyonun hesabına verin.")
 
@@ -922,8 +1052,9 @@ class Setup(unittest.TestCase):
         self.screen = "/usr/bin/screen" if os.access("/usr/bin/screen", os.X_OK) else shutil.which("screen",
                                                                                                     path=self.path)
 
-    def setup(self, code, remote, *extra):
-        return subprocess.run(["bash", str(self.script), code, str(remote), "--home", str(self.home), *extra],
+    def setup(self, code, remote, *extra, home_option=True):
+        home = ["--home", str(self.home)] if home_option else []      # without it the script uses HOME (temporary)
+        return subprocess.run(["bash", str(self.script), code, str(remote), *home, *extra],
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=self.env, timeout=120)
 
     def fake_claude(self, path=None, mode=0o755):
@@ -1015,7 +1146,7 @@ class Setup(unittest.TestCase):
             before = self.snapshot()
             result = self.setup("G-06", self.base / "remote.git")
             self.assertNotEqual(result.returncode, 0, (name, result.stdout))
-            self.assertIn(f"bu bilgisayarda düzen kurulu görünüyor (~/.config/ees/{name} var)", result.stdout)
+            self.assertIn(f"bu bilgisayarda düzen kurulu görünüyor (<--home>/.config/ees/{name} var)", result.stdout)
             self.assertEqual(LEFTOVER in result.stdout, leftover_line, (name, result.stdout))
             self.assertEqual(self.snapshot(), before, name)
 
@@ -1058,14 +1189,14 @@ class Setup(unittest.TestCase):
 
     def test_git_only_records_with_station_json_present_stops(self):
         self.leftover_clone(settings=True)
-        self.assert_stops_untouched("(~/.config/ees/station.json var)")
+        self.assert_stops_untouched("(<--home>/.config/ees/station.json var)")
 
     def test_failed_clone_writes_no_paths_and_deletes_nothing(self):
         # runs in every tree: here the clone fails because the remote is missing (or record_sync.py is not there yet)
         result = self.setup("G-06", self.base / "olmayan-uzak.git")
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn("kayıt deposu kopyalanamadı", result.stdout)
-        self.assertIn("Anahtar/erişim düzelince aynı komutu yeniden çalıştırın.", result.stdout)
+        self.assertIn(CLONE_FAILED, result.stdout)
         self.assertNotIn(LEFTOVER, result.stdout)
         self.assertFalse(os.path.lexists(str(self.ees / "paths")))
         self.assertFalse(os.path.lexists(str(self.ees / "station.json")))
@@ -1076,7 +1207,7 @@ class Setup(unittest.TestCase):
         remote = self.empty_remote("late-remote.git")            # no records branch yet
         first = self.setup("G-06", remote)
         self.assertNotEqual(first.returncode, 0, first.stdout)
-        self.assertIn("Anahtar/erişim düzelince aynı komutu yeniden çalıştırın.", first.stdout)
+        self.assertIn(CLONE_FAILED, first.stdout)
         self.assertFalse(os.path.lexists(str(self.ees / "paths")))
         self.assertFalse(os.path.lexists(str(self.ees / "station.json")))
         self.assertEqual({path.name for path in (self.ees / "records").iterdir()}, {".git"})
@@ -1147,22 +1278,27 @@ class Setup(unittest.TestCase):
         self.assertEqual({key: settings[key] for key in base if key in settings}, base)
         return settings, result.stdout.strip().splitlines()
 
+    def closing_lines(self, claude_shown, config_shown, home_shown):
+        awake = "caffeinate -i " if shutil.which("caffeinate", path=self.path) else ""
+        return [
+            f"Bir kez yapın: kod deposu klasöründe {claude_shown} --remote-control kurulum-denemesi komutunu "
+            "çalıştırın; klasöre güven ve uzaktan kumanda sorularına evet deyin, /exit ile çıkın (bu yapılmadan "
+            "bekçinin açtığı oturum görünmeden takılır).",
+            f"Bekçiyi başlatmak için kod deposu klasöründe: {awake}python3 -B scripts/ees/station.py watch "
+            f"--config {config_shown}",
+            f"Durdurmak için: {home_shown}/.local/state/ees-station/stop dosyasını oluşturun (bekçi sonraki bakışta "
+            "çıkar).",
+            "Oturumlar elle izin kipinde açılır: sorular ve izin istekleri size (telefonunuzdaki ya da öbür "
+            "bilgisayarınızdaki Claude) gelir; siz cevaplamadan iş ilerlemez.",
+            TRUST]
+
     def assert_start_written(self, result, repo, claude):
         settings, lines = self.assert_set_up(result, repo)
         self.assertEqual(settings["start"], [self.screen, "-D", "-m", "-S", "{name}", str(claude), "-n", "{name}",
                                              "--remote-control", "{name}", "--permission-mode", "default", "{prompt}"])
         self.assertEqual(len(settings["start"]), 13)
         config = str(self.ees / "station.json")      # a temporary path with no character printf %q would escape
-        awake = "caffeinate -i " if shutil.which("caffeinate", path=self.path) else ""
-        self.assertEqual(lines[-6:], [
-            f"Bir kez yapın: kod deposu klasöründe {claude} komutunu çalıştırın, klasöre güven sorusuna evet deyin, "
-            "/exit ile çıkın (güvenilmeyen klasörde oturum açılmaz).",
-            f"Bekçiyi başlatmak için kod deposu klasöründe: {awake}python3 -B scripts/ees/station.py watch "
-            f"--config {config}",
-            "Durdurmak için: ~/.local/state/ees-station/stop dosyasını oluşturun (bekçi sonraki bakışta çıkar).",
-            "Oturumlar elle izin kipinde açılır: sorular ve izin istekleri size (telefonunuzdaki ya da öbür "
-            "bilgisayarınızdaki Claude) gelir; siz cevaplamadan iş ilerlemez.",
-            TRUST,
+        self.assertEqual(lines[-6:], self.closing_lines(str(claude), config, "<--home>") + [
             "Başlatma komutu ayarlandı: bekçi, bu istasyonun koduna atanmış işi görünce bir oturum açar."])
         check = self.check_with(self.ees / "station.json")
         self.assertEqual(check.returncode, 0, check.stdout)
@@ -1183,11 +1319,48 @@ class Setup(unittest.TestCase):
         layout = self.stub_clone_layout()
         settings, lines = self.assert_set_up(self.setup("G-06", self.remote_with_records_branch()), layout)
         self.assertNotIn("start", settings)
-        self.assertEqual(lines[-1], "Claude komut satırı aracı (claude) bulunamadı: bekçi hiçbir şey başlatmaz")
-        self.assertIn(TRUST, lines)
+        # even without the tool the one-time trust step and the manual permission mode are said (claude by name)
+        self.assertEqual(lines[-6:], self.closing_lines("claude", str(self.ees / "station.json"), "<--home>") + [
+            "Claude komut satırı aracı (claude) bulunamadı: bekçi hiçbir şey başlatmaz"])
         check = self.check_with(self.ees / "station.json")
         self.assertEqual(check.returncode, 2, check.stdout)
         self.assertIn("start yok", check.stdout)
+
+    def test_config_or_ees_folder_as_a_link_stops_and_nothing_changes(self):
+        target = self.base / "link-target"
+        target.mkdir()
+        (target / "icerik.txt").write_text("x\n", encoding="utf-8")
+        for link, made in ((self.home / ".config", None), (self.ees, self.home / ".config")):
+            for path in list(self.home.iterdir()):
+                (path.unlink() if path.is_symlink() else shutil.rmtree(str(path)))
+            if made:
+                made.mkdir()
+            os.symlink(str(target), str(link))
+            before, target_before = self.snapshot(), sorted(os.listdir(str(target)))
+            result = self.setup("G-06", self.base / "remote.git")
+            self.assertNotEqual(result.returncode, 0, result.stdout)
+            self.assertIn("sembolik bağ: hiçbir şey yazılmadı", result.stdout)
+            self.assertEqual(self.snapshot(), before, str(link))
+            self.assertEqual(sorted(os.listdir(str(target))), target_before)
+
+    def test_exchange_folder_is_made_700(self):
+        self.setup("G-06", self.base / "olmayan-uzak.git")
+        self.assertEqual(self.mode(self.home / "EES-exchange"), 0o700)
+
+    def test_without_home_option_output_writes_the_home_folder_as_tilde(self):
+        self.stub_clone_layout()
+        local = self.fake_claude(self.home / ".local" / "bin" / "claude")
+        result = self.setup("G-06", self.remote_with_records_branch(), home_option=False)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        for full in (str(self.home), str(self.home.resolve())):
+            self.assertNotIn(full, result.stdout)
+        lines = result.stdout.strip().splitlines()
+        self.assertIn(f"2/7 · araçlar: claude ~/.local/bin/claude · screen {self.screen}", lines)
+        self.assertEqual(lines[-6:], self.closing_lines("~/.local/bin/claude", "~/.config/ees/station.json", "~") + [
+            "Başlatma komutu ayarlandı: bekçi, bu istasyonun koduna atanmış işi görünce bir oturum açar."])
+        settings = json.loads((self.ees / "station.json").read_text(encoding="utf-8"))
+        self.assertEqual(settings["start"][5], str(local))                 # what is written stays absolute
+        self.assertEqual(settings["record"], str(self.ees / "records"))
 
     @unittest.skipUnless(RECORD_SYNC.exists(), "scripts/ees/record_sync.py bu ağaçta yok (başka işçinin işi): "
                                                "gerçek kopyalama adımı birleştirme kopyasında koşar")

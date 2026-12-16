@@ -35,7 +35,8 @@ Entries: a line that a line feed ends; fields are separated by the middle dot; `
   6. state_dir/started.tsv holds no start of the module (a reserved `başlatılıyor` row counts; a `yeniden` or
      `başlatılamadı` row takes back the rows before it);
   7. the first number of `sysctl -n vm.loadavg` is below load_limit (when it cannot be measured: no start);
-  8. fewer than max_active sessions the keeper started are still alive.
+  8. fewer than max_active sessions the keeper started are still alive (a start whose last row is still
+     `başlatılıyor` counts as active: its outcome is unknown until a person settles it with --retry).
 At most one start per round, the oldest assignment first. From the record only the checked module id and one of the
 four work-type words reach the command; no free text of the record ever does. A file whose last line has no line
 feed, or a file that begins with a byte-order mark, is not read further: the team is not started and the line says so.
@@ -116,7 +117,9 @@ O_NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
 O_NONBLOCK = getattr(os, "O_NONBLOCK", 0)
 O_DIRECTORY = getattr(os, "O_DIRECTORY", 0)
 SYNC_LOG_LIMIT = 1024 * 1024      # sync.log over this moves to sync.log.1 (the older one is replaced)
-WARNING_STARTS = ("UYARI", "RET")  # a sync output line that starts so is counted, never copied to the output
+# a sync output line that starts with one of these words (written out in each case form: no case folding, so the
+# Turkish dotted and dotless i cannot slip) is counted, never copied to the output
+WARNING_LINE = re.compile(r"(?:UYARI|Uyarı|uyarı|RET|Ret|ret)(?=$|[\s·:])")
 NOT_REGULAR = "dosya sembolik bağ (ya da olağan dosya değil)"
 
 
@@ -508,7 +511,17 @@ def alive(pid_text):
 
 
 def live_sessions(rows):
-    return sorted({pid for _, kind, _, pid in rows if kind != RETRY and alive(pid)})
+    """What counts against max_active (rule 8): every live pid the keeper started, and every module whose last row
+    is still `başlatılıyor` (the outcome of that start is unknown: counted as active, the closed side, until a
+    person settles it with --retry)."""
+    last = {}
+    for module, kind, _, pid in rows:
+        if kind == RETRY or pid == FAILED:
+            last.pop(module, None)
+        else:
+            last[module] = pid
+    unknown = {f"{module}?" for module, pid in last.items() if pid == STARTING}
+    return sorted({pid for _, kind, _, pid in rows if kind != RETRY and alive(pid)} | unknown)
 
 
 def append_row(state_dir, fields):
@@ -774,7 +787,7 @@ def run_sync(settings, record):
     finally:
         os.close(turn)
     warnings = sum(1 for line in output.decode("utf-8", "replace").split("\n")
-                   if line.startswith(WARNING_STARTS))
+                   if WARNING_LINE.match(line))
     when = datetime.now().strftime(STAMP)
     code_text = str(code) if code is not None else "yok"
     append_sync_log(settings.state_dir, f"== {when} · çıkış {code_text}", output)
@@ -942,8 +955,11 @@ def cmd_status(settings, record, out):
             say(out, f"başlatılamadı · {module} · {when_shown} · yeniden aday")
             continue
         any_start = True
+        if pid == STARTING:     # counted as active until a person settles it with --retry
+            say(out, f"{module} · başlatılıyor · sonucu bilinmiyor: kişi bakmalı")
+            continue
         wrote = team_wrote(record, module)
-        process = "pid yazılmadı (başlatma yarım kaldı)" if pid == STARTING else ("yaşıyor" if alive(pid) else "bitti")
+        process = "yaşıyor" if alive(pid) else "bitti"
         line = (f"başlatılan · {module} · {kind if kind in WORK_WORDS else '?'} · {when_shown}"
                 f" · süreç: {process}"
                 f" · takım girdisi: {'var' if wrote else ('okunamadı' if wrote is None else 'yok')}")
