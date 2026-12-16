@@ -286,4 +286,7 @@
   <data name="Form_extended_release_tablet" xml:space="preserve"><value>قرص ممتد الإطلاق</value></data>
   <data name="Form_modified_release_capsule" xml:space="preserve"><value>كبسولة معدلة الإطلاق</value></data>
   <data name="Form_ampoule" xml:space="preserve"><value>أمبولة</value></data>
+  <data name="ExtraTag" xml:space="preserve"><value>منتج إضافي</value></data>
+  <data name="AddUnplannedSearch" xml:space="preserve"><value>ابحث عن منتج (حرفان على الأقل)</value></data>
+  <data name="AddUnplannedNoMatch" xml:space="preserve"><value>لا يوجد منتج مطابق.</value></data>
 </root>

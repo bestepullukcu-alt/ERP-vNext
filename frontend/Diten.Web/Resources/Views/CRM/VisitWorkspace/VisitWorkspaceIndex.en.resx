@@ -341,4 +341,35 @@
   <data name="SeveralJourneys" xml:space="preserve"><value>More than one content journey</value></data>
   <data name="ContentReason_no_approved_content" xml:space="preserve"><value>No content has been published for this product.</value></data>
   <data name="ContentReason_ambiguous_journey" xml:space="preserve"><value>This product has more than one content journey; marketing must choose one.</value></data>
+  <data name="XpSearch" xml:space="preserve"><value>Search products (at least 2 letters)</value></data>
+  <data name="XpNone" xml:space="preserve"><value>No product chosen.</value></data>
+  <data name="XpExtra" xml:space="preserve"><value>extra</value></data>
+  <data name="XpRole" xml:space="preserve"><value>Role</value></data>
+  <data name="XpRemove" xml:space="preserve"><value>Remove product</value></data>
+  <data name="XpLocked" xml:space="preserve"><value>Plan product · cannot be changed</value></data>
+  <data name="XpLockedExtra" xml:space="preserve"><value>Visit in progress · products can only be added</value></data>
+  <data name="XpMax" xml:space="preserve"><value>At most {0} extra products can be added.</value></data>
+  <data name="XpDuplicate" xml:space="preserve"><value>This product is already in the list.</value></data>
+  <data name="XpNoMatches" xml:space="preserve"><value>No matching product.</value></data>
+  <data name="XpSearchFailed" xml:space="preserve"><value>Products could not be read; try again later.</value></data>
+  <data name="XpNoContent" xml:space="preserve"><value>no presentation content</value></data>
+  <data name="XpSeveralJourneys" xml:space="preserve"><value>several content journeys</value></data>
+  <data name="Err_planned_visit_extra_products_draft" xml:space="preserve"><value>Products of a visit in a draft week are managed with "Apply products".</value></data>
+  <data name="Err_planned_visit_extra_products_closed" xml:space="preserve"><value>The products of this visit can no longer be changed.</value></data>
+  <data name="Err_planned_visit_extra_products_locked_in_progress" xml:space="preserve"><value>The visit is in progress: an added product cannot be removed and its role or order cannot change.</value></data>
+  <data name="Err_planned_visit_extra_products_in_plan" xml:space="preserve"><value>This product is already in the visit's plan.</value></data>
+  <data name="Err_planned_visit_extra_products_too_many" xml:space="preserve"><value>At most 5 extra products can be added to a visit.</value></data>
+  <data name="Err_planned_visit_extra_products_duplicate" xml:space="preserve"><value>The same product cannot be added twice.</value></data>
+  <data name="Err_planned_visit_concurrency_conflict" xml:space="preserve"><value>The visit changed in the meantime; reload the page and try again.</value></data>
+  <data name="Err_planned_visit_products_too_many" xml:space="preserve"><value>At most 5 products can be added to an unplanned visit.</value></data>
+  <data name="NoInstitution" xml:space="preserve"><value>No institution information</value></data>
+  <data name="UnpAccountPick" xml:space="preserve"><value>Choose an institution</value></data>
+  <data name="UnpAccountNone" xml:space="preserve"><value>The doctor has no institution on record; the visit opens without one.</value></data>
+  <data name="XpHintFull" xml:space="preserve"><value>Plan products are locked. You can add extra products, remove them and change their role.</value></data>
+  <data name="XpHintAppend" xml:space="preserve"><value>The visit is in progress: only new products can be added; added products cannot be removed.</value></data>
+  <data name="XpSaved" xml:space="preserve"><value>Products saved.</value></data>
+  <data name="UnpAccountLabel" xml:space="preserve"><value>Institution</value></data>
+  <data name="UnpProductsLabel" xml:space="preserve"><value>Products (optional)</value></data>
+  <data name="EditProducts" xml:space="preserve"><value>Edit products</value></data>
+  <data name="XpEditTitle" xml:space="preserve"><value>Products of the visit</value></data>
 </root>
