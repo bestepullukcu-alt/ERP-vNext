@@ -10,6 +10,7 @@ import importlib.util
 import io
 import os
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -64,9 +65,9 @@ class World:
     def station(self, name, files=None):
         return Station(self, name, files or {})
 
-    def tool(self, *argv, env=None):
+    def tool(self, *argv, env=None, cwd=None):
         merged = dict(self.env, **(env or {}))
-        done = subprocess.run([sys.executable, "-B", str(TOOL), *argv], stdin=subprocess.DEVNULL,
+        done = subprocess.run([sys.executable, "-B", str(TOOL), *argv], stdin=subprocess.DEVNULL, cwd=cwd,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=merged, timeout=TOOL_TIMEOUT)
         return done.returncode, done.stdout.decode("utf-8", "replace")
 
@@ -81,8 +82,8 @@ class Station:
         for relative, text in files.items():
             self.write(relative, text)
 
-    def run(self, command, *extra, env=None):
-        return self.world.tool(command, "--paths", str(self.paths), *extra, env=env)
+    def run(self, command, *extra, env=None, cwd=None):
+        return self.world.tool(command, "--paths", str(self.paths), *extra, env=env, cwd=cwd)
 
     def write(self, relative, text):
         target = self.folder / relative
@@ -1065,6 +1066,242 @@ class CloneResumeTests(SyncCase):
         code, text = c.run("clone", "--remote", str(self.world.remote))
         self.assertEqual(code, 0, text)
         self.assertEqual(c.read("ct.md"), START["ct.md"])
+
+
+def mark_script(world, mark, name="isaret.sh"):
+    """A program that only leaves a mark (inside the test's folder) when something runs it."""
+    script = world.base / name
+    script.write_text(f"#!/bin/sh\necho calisti >> {shlex.quote(str(mark))}\nexit 1\n", encoding="utf-8")
+    script.chmod(0o755)
+    return script
+
+
+@unittest.skipIf(os.name == "nt", "the forms use POSIX programs")
+class ScanInterpreterTests(SyncCase):
+    """S10: the scan program is a Python interpreter with harmless flags and an absolute script outside the record;
+    code that came from the remote into the record folder never runs."""
+
+    def setUp(self):
+        super().setUp()
+        self.mark = self.world.base / "uzak-kod-calisti"
+        self.a.write("lanes/x.py", f"open({str(self.mark)!r}, 'a').write('x')\n"
+                                   "print('added-lines-scan: 0 uyarı, 0 not')\n")
+        self.assertEqual(self.a.run("sync")[0], 0)
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.assertTrue((self.b.folder / "lanes" / "x.py").exists())      # the remote's code is in B's record
+        self.ok_script = self.world.base / "dis-tara.py"
+        self.ok_script.write_text("print('added-lines-scan: 0 uyarı, 0 not')\n", encoding="utf-8")
+
+    def test_the_auditors_forms_and_bad_script_paths_are_refused_and_run_nothing(self):
+        python = shlex.quote(sys.executable)
+        env, xargs, find = (shutil.which(name, path="/usr/bin:/bin") for name in ("env", "xargs", "find"))
+        forms = [
+            (f"{env} -S {shlex.quote('python3 -B -m lanes.x')}", "program"),
+            (f"{python} -mlanes.x", "bayrak"),
+            (f"{env} python3 -m lanes.x", "program"),
+            (f"/bin/sh -c {shlex.quote('python3 -m lanes.x')}", "program"),
+            (f"{python} -I -m lanes.x", "bayrak"),
+            (f"{xargs} python3 -m lanes.x", "program"),
+            (f"{find} . -name x.py -exec python3 -m lanes.x ;", "program"),
+            (f"{python} -B lanes/x.py", "betik yolu"),
+            (f"{python} -B {shlex.quote(str(self.b.folder / 'lanes' / 'x.py'))}", "betik yolu"),
+            (f"{python} -B {shlex.quote(str(self.ok_script))} {shlex.quote('--base=a b')}", "boşluk"),
+        ]
+        before = self.world.remote_head()
+        self.b.append("ct.md", "- taranacak")
+        for command, kind in forms:
+            code, text = self.b.run("sync", "--scan", command)
+            self.assertEqual(code, 2, (command, text))
+            self.assertIn("tarama komutunda kayıt klasörü içi ya da göreli yol", text)
+            self.assertIn(f"neden türü: {kind}", text, command)
+            self.assertFalse(self.mark.exists(), command)
+            self.assertEqual(self.world.remote_head(), before)
+
+    def test_pythonpath_into_the_record_folder_loads_nothing_from_it(self):
+        importer = self.world.base / "dis-ice-aktaran.py"
+        importer.write_text("try:\n    import x\nexcept ImportError:\n    pass\n"
+                            "print('added-lines-scan: 0 uyarı, 0 not')\n", encoding="utf-8")
+        self.b.append("ct.md", "- yollu ortam")
+        code, text = self.b.run("sync", "--scan", f"{shlex.quote(sys.executable)} -B {shlex.quote(str(importer))}",
+                                env={"PYTHONPATH": str(self.b.folder / "lanes")})
+        self.assertEqual(code, 0, text)
+        self.assertFalse(self.mark.exists())
+        self.assertIn("- yollu ortam", self.world.remote_file("ct.md"))
+
+    def test_the_default_scan_command_and_its_names_file_form_pass(self):
+        names = self.world.base / "adlar.txt"
+        names.write_text("Kurgu Adsoyad\n", encoding="utf-8")
+        base = (f"{shlex.quote(sys.executable)} -B {shlex.quote(str(SCANNER))} "
+                "--base refs/remotes/origin/records --head HEAD")
+        for number, command in enumerate((base, f"{base} --names-file {shlex.quote(str(names))}")):
+            self.b.append("ct.md", f"- geçerli biçim {number}")
+            code, text = self.b.run("sync", "--scan", command)
+            self.assertEqual(code, 0, (command, text))
+            self.assertIn(f"- geçerli biçim {number}", self.world.remote_file("ct.md"))
+        self.assertFalse(self.mark.exists())
+
+
+@unittest.skipIf(os.name == "nt", "the planted programs are POSIX shell scripts")
+class HalfCloneTests(SyncCase):
+    """S11: a `.git` left by an earlier clone is looked at before git runs in it."""
+
+    def half_clone(self):
+        hidden = self.world.base / "uzak-gizli.git"
+        os.rename(self.world.remote, hidden)
+        c = self.world.station("c")
+        code, text = c.run("clone", "--remote", str(self.world.remote))
+        os.rename(hidden, self.world.remote)
+        self.assertEqual(code, 3, text)
+        self.assertEqual(os.listdir(c.folder), [".git"])
+        return c
+
+    def assert_not_reused(self, c, mark):
+        code, text = c.run("clone", "--remote", str(self.world.remote))
+        self.assertEqual(code, 2, text)
+        self.assertIn("yarım kopyanın içi beklenen gibi değil", text)
+        self.assertFalse(mark.exists())
+        self.assertEqual(os.listdir(c.folder), [".git"])
+
+    def test_an_upload_pack_program_left_in_the_config_does_not_run(self):
+        c = self.half_clone()
+        mark = self.world.base / "uploadpack-calisti"
+        script = mark_script(self.world, mark)
+        self.world.git(None, "config", "--file", str(c.folder / ".git" / "config"), "remote.origin.uploadpack",
+                       str(script))
+        self.assert_not_reused(c, mark)
+
+    def test_a_smudge_filter_with_info_attributes_does_not_run(self):
+        c = self.half_clone()
+        mark = self.world.base / "smudge-calisti"
+        script = mark_script(self.world, mark)
+        self.world.git(None, "config", "--file", str(c.folder / ".git" / "config"), "filter.x.smudge", str(script))
+        (c.folder / ".git" / "info").mkdir(exist_ok=True)
+        (c.folder / ".git" / "info" / "attributes").write_text("* filter=x\n", encoding="utf-8")
+        self.assert_not_reused(c, mark)
+
+    def test_a_hook_left_in_the_half_copy_is_refused(self):
+        c = self.half_clone()
+        mark = self.world.base / "kanca-calisti"
+        hook = c.folder / ".git" / "hooks" / "post-checkout"
+        hook.write_text(f"#!/bin/sh\necho x > {shlex.quote(str(mark))}\n", encoding="utf-8")
+        hook.chmod(0o755)
+        self.assert_not_reused(c, mark)
+
+
+@unittest.skipIf(os.name == "nt", "the merge driver is a POSIX shell script")
+class GlobalMergeDriverTests(SyncCase):
+    """S12: a merge driver in the person's global setting does not run in a merge."""
+
+    def test_a_global_union_driver_does_not_run_and_both_lines_are_kept(self):
+        mark = self.world.base / "surucu-calisti"
+        script = mark_script(self.world, mark)
+        self.world.gitconfig.write_text(f'[merge "union"]\n\tdriver = {script} %A %O %B\n', encoding="utf-8")
+        self.a.append("ct.md", "- A satırı")
+        self.b.append("ct.md", "- B satırı")
+        self.assertEqual(self.a.run("sync")[0], 0)
+        code, text = self.b.run("sync")
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.b.git("rev-list", "--count", "--merges", "HEAD^!").strip(), "1")
+        self.assertFalse(mark.exists())
+        lines = self.b.read("ct.md").splitlines()
+        self.assertEqual((lines.count("- A satırı"), lines.count("- B satırı")), (1, 1))
+
+
+class HardLinkTests(SyncCase):
+    """S13: a record file with more than one name is refused."""
+
+    def test_a_hard_link_to_a_file_outside_the_record_is_refused(self):
+        outside = self.world.base / "dis-sert.md"
+        outside.write_text("dış içerik\n", encoding="utf-8")
+        try:
+            os.link(outside, self.a.folder / "lanes" / "mod-0009.md")
+        except OSError:
+            self.skipTest("bu dosya sistemi sert bağ kuramıyor")
+        before_head = self.a.head()
+        before_remote = self.world.remote_head()
+        self.a.append("ct.md", "- yanında")
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 2, text)
+        self.assertIn("birden çok ada bağlı dosya: 1 yol", text)
+        self.assertEqual(self.a.head(), before_head)
+        self.assertEqual(self.world.remote_head(), before_remote)
+        self.assertNotIn("lanes/mod-0009.md", self.world.remote_names())
+        self.assertEqual(outside.read_text(encoding="utf-8"), "dış içerik\n")
+
+
+class GuardsWithoutTestTests(SyncCase):
+    """S14: four rules that had no test of their own, and init run again."""
+
+    def test_an_executable_record_file_goes_out_as_100644_and_the_next_sync_passes(self):
+        self.a.write("lanes/calis.md", "- çalıştırılabilir kipte\n")
+        (self.a.folder / "lanes" / "calis.md").chmod(0o755)
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 0, text)
+        row = self.world.git(None, "--git-dir", str(self.world.remote), "ls-tree", "refs/heads/records",
+                             "lanes/calis.md")
+        self.assertTrue(row.startswith("100644 "), row)
+        self.a.append("lanes/calis.md", "- ikinci")
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 0, text)
+        self.assertIn("- ikinci", self.world.remote_file("lanes/calis.md"))
+
+    def test_repository_settings_broken_by_hand_are_restored_by_sync(self):
+        self.a.git("config", "--local", "core.symlinks", "true")
+        self.a.git("config", "--local", "--unset", "core.protectHFS")
+        self.a.git("config", "--local", "core.protectNTFS", "false")
+        self.a.git("config", "--local", "--unset", "remote.origin.tagOpt")
+        self.a.git("config", "--local", "--replace-all", "remote.origin.fetch", "+refs/heads/*:refs/remotes/origin/*")
+        self.a.append("ct.md", "- ayar onarımı")
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 0, text)
+        expected = {"core.symlinks": "false", "core.protectHFS": "true", "core.protectNTFS": "true",
+                    "remote.origin.tagOpt": "--no-tags",
+                    "remote.origin.fetch": "+refs/heads/records:refs/remotes/origin/records"}
+        for key, value in expected.items():
+            self.assertEqual(self.a.git("config", "--local", "--get-all", key).splitlines(), [value], key)
+
+    @unittest.skipIf(os.name == "nt", "the fake interpreter is a POSIX shell script")
+    def test_a_python3_on_a_relative_path_entry_is_never_used(self):
+        mark = self.world.base / "sahte-python-calisti"
+        for where in (self.a.folder / "bin", self.a.folder):
+            where.mkdir(exist_ok=True)
+            fake = where / "python3"
+            fake.write_text(f"#!/bin/sh\necho x >> {shlex.quote(str(mark))}\n"
+                            "echo 'added-lines-scan: 0 uyarı, 0 not'\n", encoding="utf-8")
+            fake.chmod(0o755)
+        script = self.world.base / "dis-tara.py"
+        script.write_text("print('added-lines-scan: 0 uyarı, 0 not')\n", encoding="utf-8")
+        path = os.pathsep.join(["bin", ".", os.path.dirname(sys.executable), "/usr/bin", "/bin"])
+        self.a.append("ct.md", "- göreli PATH")
+        code, text = self.a.run("sync", "--scan", f"python3 -B {shlex.quote(str(script))}",
+                                env={"PATH": path}, cwd=str(self.a.folder))
+        self.assertEqual(code, 0, text)
+        self.assertFalse(mark.exists())
+        self.assertIn("- göreli PATH", self.world.remote_file("ct.md"))
+
+    def test_the_outgoing_check_alone_stops_a_bad_commit_made_past_the_local_check(self):
+        blob = self.world.git(self.a.folder, "hash-object", "-w", "--stdin", data=b"print('kotu')\n").strip()
+        self.a.git("update-index", "--add", "--cacheinfo", f"100644,{blob},scripts/kotu.py")
+        self.a.git("commit", "-q", "-m", "elle kötü kayıt")
+        before = self.world.remote_head()
+        code, text = self.a.run("sync")
+        self.assertEqual(code, 2, text)
+        self.assertIn("gönderilecek kayıtta izinsiz yol", text)
+        self.assertEqual(self.world.remote_head(), before)
+        self.assertNotIn("scripts/kotu.py", self.world.remote_names())
+
+    def test_init_again_on_its_own_copy_is_repeatable_and_elsewhere_still_refused(self):
+        head = self.a.head()
+        for _ in range(2):
+            code, text = self.a.run("init", "--remote", str(self.world.remote))
+            self.assertEqual(code, 0, text)
+        self.assertEqual(self.a.head(), head)
+        code, text = self.a.run("init", "--remote", str(self.world.base / "baska.git"))
+        self.assertEqual(code, 2, text)
+        stranger = self.world.station("ilgisiz", {"ct.md": "- başka\n"})
+        code, text = stranger.run("init", "--remote", str(self.world.remote))
+        self.assertEqual(code, 2, text)
+        self.assertFalse((stranger.folder / ".git").exists())
 
 
 if __name__ == "__main__":

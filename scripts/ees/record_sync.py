@@ -21,7 +21,10 @@ init    the FIRST computer. A remote that already holds `records` is refused ("u
         `origin` pointing elsewhere is not changed (refused).
 clone   the SECOND computer. The record folder must be missing (its parent existing) or empty; a folder with
         anything in it is refused and nothing in it is touched (one exception: a folder holding only the `.git` of
-        an earlier clone of the same address that never got its files may be taken up again). The repository and
+        an earlier clone of the same address that never got its files may be taken up again, but only after that
+        `.git` was looked at without running git in it: a real folder, a config holding only the keys git init and
+        this tool write and the same address, no info/attributes, alternates, config.worktree or commondir, no hook
+        but the .sample files, a regular HEAD; otherwise exit 2 "yarım kopyanın içi beklenen gibi değil (N fark)"). The repository and
         its settings are made first, only refs/heads/records is fetched, the incoming tree is checked (below), and
         only then are the files written, then the empty folders lanes/, inboxes/, carry/, requests/ (git carries no
         empty folder). A refused tree leaves only `.git` in the folder: the tool deletes nothing.
@@ -62,18 +65,29 @@ record file changes; the message names the first kind of problem and its count, 
      file of HEAD that is missing (the record is only added to); a first clone has no ancestor, so it cannot
      see a deletion that happened before it;
   f. a root `.gitattributes` whose bytes are not exactly the tool's.
+  Locally also: a file of an allowed path with more than one name (a hard link, st_nlink > 1) is refused
+  ("birden çok ada bağlı dosya"): it would write into, or read from, a file outside the record.
 REPOSITORY SETTINGS, written by init and clone and restored at the start of every sync: core.symlinks=false,
 core.protectHFS=true, core.protectNTFS=true, remote.origin.tagOpt=--no-tags, remote.origin.fetch limited to
 refs/heads/records. Every git call carries a fixed prefix that switches off what a person's global setting could
 add (signing, following tags, submodules, the ext:: transport, links, hooks, global ignore and attribute files,
-fsmonitor); the global setting itself stays in force (the credential helper lives there). Refs are always written in
+fsmonitor). A git call that stays on this computer runs without the person's global and system settings at all
+(GIT_CONFIG_GLOBAL is the null device, GIT_CONFIG_NOSYSTEM=1; a merge driver, filter or external diff there would
+run); only the network calls (fetch, push, the remote probe) keep the global setting, for the credential helper
+and ssh, under the same prefix. Settings injected through the environment (GIT_CONFIG_COUNT, GIT_CONFIG_KEY_n,
+GIT_CONFIG_VALUE_n, GIT_CONFIG_PARAMETERS) are removed for every call. Refs are always written in
 full (refs/heads/records, refs/remotes/origin/records): a tag named `records` or `origin/records` changes nothing.
 Line counts use `git diff --text --no-textconv --no-ext-diff -U0` (the old side of every hunk), which no attribute
 can hide; `--numstat` is not used, it prints "-" for a file git calls binary even with --text.
 SCAN COMMAND, checked before every run: the program is an absolute path or a bare name found on the absolute
-entries of PATH, and its real path is outside the record folder; every further argument (and the value of
---name=value) is refused when it is relative and names something that exists in the record folder, or absolute and
-inside it; -m and -c (also inside a cluster of short flags) are refused. The scan runs with the program's absolute path.
+entries of PATH, its real path is outside the record folder and its file name is python, python3 or python3.N
+(no env, sh, xargs, find ...); before the script only the flags -B -I -E -s -u (alone or together, -BI); the first
+argument that is no flag is the script: an absolute path of an existing regular file outside the record folder; no
+argument holds a blank, a tab or a line feed; every further argument (and the value of --name=value) is refused
+when it is relative and names something that exists in the record folder, or absolute and inside it; -m and -c
+(also inside a cluster of short flags) are refused. The scan runs with the program's absolute path and without any
+environment variable whose name starts with PYTHON. A refusal names its kind (program, bayrak, betik yolu, boşluk,
+kayıt klasörü içi, göreli yol).
 
 TRUST BOUNDARY. Anyone who can write to the remote can add lines to any record file: the tool keeps the SHAPE of
 the tree (no file outside the list, no link, no hidden file, no deletion, the tool's attributes) and cannot tell who
@@ -185,12 +199,21 @@ class Result:
 
 # ------------------------------------------------------------------------------------------------------ processes
 def base_env():
-    return {key: value for key, value in os.environ.items() if key not in SCRUBBED_ENV}
+    """The environment without what would redirect git or inject settings (GIT_CONFIG_COUNT / KEY_n / VALUE_n,
+    GIT_CONFIG_PARAMETERS)."""
+    return {key: value for key, value in os.environ.items()
+            if key not in SCRUBBED_ENV and key not in ("GIT_CONFIG_COUNT", "GIT_CONFIG_PARAMETERS")
+            and not key.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_"))}
 
 
-def git_env():
+def git_env(network=False):
+    """S12: a git call that stays on this computer runs without the person's global and system settings (a merge
+    driver, a filter, an external diff there would run); only a network call (fetch, push, the remote probe)
+    keeps them, for the credential helper and ssh, and the safety prefix still holds there."""
     env = base_env()
     env.update(LC_ALL="C", LANGUAGE="C", GIT_TERMINAL_PROMPT="0", GIT_LITERAL_PATHSPECS="1", GIT_MERGE_AUTOEDIT="no")
+    if not network:
+        env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
     return env
 
 
@@ -204,11 +227,11 @@ def identity_args(station):
     return args
 
 
-def git(folder, *args, timeout=LOCAL_TIMEOUT, check=True, station=None, raw=False, data=None):
+def git(folder, *args, timeout=LOCAL_TIMEOUT, check=True, station=None, raw=False, data=None, network=False):
     command = ["git", *SAFETY] + (identity_args(station) if station is not None else []) + ["-C", str(folder), *args]
     try:
         done = subprocess.run(command, input=data, stdin=None if data is not None else subprocess.DEVNULL,
-                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=git_env(), timeout=timeout)
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=git_env(network), timeout=timeout)
     except FileNotFoundError:
         raise Stop(REFUSED, "RET · git bulunamadı")
     except subprocess.TimeoutExpired:
@@ -450,6 +473,7 @@ def walk_local(folder):
     file or a folder) 120000, anything else `other` (a folder named in LOCAL_JUNK too, not walked into)."""
     files = {}
     skipped = 0
+    linked = set()
     for parent, dirs, names in os.walk(folder, followlinks=False):
         relative = os.path.relpath(parent, folder)
         prefix = "" if relative == "." else relative.replace(os.sep, "/") + "/"
@@ -474,12 +498,18 @@ def walk_local(folder):
                 continue
             files[path] = FILE_MODE if stat.S_ISREG(info.st_mode) else (
                 "120000" if stat.S_ISLNK(info.st_mode) else "other")
-    return files, skipped
+            if stat.S_ISREG(info.st_mode) and info.st_nlink > 1:
+                linked.add(path)
+    return files, skipped, linked
 
 
 def check_local(folder):
     """S1 on the record folder: returns (paths to stage, izinsiz count, skipped OS files) or refuses with exit 2."""
-    files, skipped = walk_local(folder)
+    files, skipped, linked = walk_local(folder)
+    linked = [path for path in linked if allowed(path)]
+    if linked:      # S13: a hard link writes into a file outside the record (or reads it into the record)
+        raise Stop(REFUSED, f"RET · kayıt klasöründe birden çok ada bağlı dosya: {len(linked)} yol; kayda alınmadı, "
+                            "hiçbir şey gönderilmedi", "neden: sert bağlı dosya kaydın dışına da yazar; kişi kopyalar")
     target = folder / ".gitattributes"
     attributes_ok = files.get(".gitattributes") == FILE_MODE and target.read_bytes() == ATTRIBUTES_TEXT.encode()
     head_paths = [path for path in tree_files(folder, "HEAD")] if head_exists(folder) else []
@@ -526,8 +556,9 @@ def commit(folder, station, suffix=""):
 def ensure_attributes(folder):
     """Writes the tool's exact .gitattributes when it differs; True when the file changed."""
     target = folder / ".gitattributes"
-    if target.is_symlink() or (target.exists() and not target.is_file()):
-        raise Stop(REFUSED, "RET · .gitattributes düzenli bir dosya değil; dokunulmadı")
+    if target.is_symlink() or (target.exists() and not target.is_file()) or \
+            (target.exists() and os.lstat(target).st_nlink > 1):
+        raise Stop(REFUSED, "RET · .gitattributes düzenli, tek adlı bir dosya değil; dokunulmadı")
     if target.exists() and target.read_bytes() == ATTRIBUTES_TEXT.encode("utf-8"):
         return False
     target.write_bytes(ATTRIBUTES_TEXT.encode("utf-8"))
@@ -688,7 +719,8 @@ def take_lock(folder):
 # ------------------------------------------------------------------------------------------------------ network
 def records_on_remote(folder, remote):
     """True / False, or None when the remote cannot be reached."""
-    done = git(folder, "ls-remote", "--heads", remote, BRANCH_REF, timeout=NETWORK_TIMEOUT, check=False)
+    done = git(folder, "ls-remote", "--heads", remote, BRANCH_REF, timeout=NETWORK_TIMEOUT, check=False,
+               network=True)
     if done.code != 0:
         return None
     return any(line.split("\t")[-1].strip() == BRANCH_REF for line in done.out.splitlines())
@@ -696,7 +728,8 @@ def records_on_remote(folder, remote):
 
 def fetch(folder):
     """'ok', 'missing' (the remote is reachable and has no records yet) or 'offline'."""
-    done = git(folder, "fetch", "--quiet", "--no-tags", REMOTE, FETCH_SPEC, timeout=NETWORK_TIMEOUT, check=False)
+    done = git(folder, "fetch", "--quiet", "--no-tags", REMOTE, FETCH_SPEC, timeout=NETWORK_TIMEOUT, check=False,
+               network=True)
     if done.code == 0:
         return "ok"
     if records_on_remote(folder, REMOTE) is False:
@@ -730,6 +763,13 @@ def merge(folder, station):
 
 
 SCAN_PATH_REFUSED = "RET · tarama komutunda kayıt klasörü içi ya da göreli yol: mutlak yol verin; gönderilmedi"
+PYTHON_NAME = re.compile(r"python(?:3(?:\.\d+)?)?" + (r"(?:\.exe)?" if os.name == "nt" else ""))
+PYTHON_FLAGS = frozenset("BIEsu")         # the only interpreter flags before the script
+BLANKS = (" ", "\t", "\n", "\r", "\v", "\f")
+
+
+def scan_refused(kind):
+    return Stop(REFUSED, SCAN_PATH_REFUSED, f"neden türü: {kind}")
 
 
 def inside(folder, path):
@@ -739,7 +779,10 @@ def inside(folder, path):
 
 
 def checked_scan(folder, command):
-    """S6: the scan command as it may run, with its program as an absolute path; refuses with exit 2."""
+    """S6 + S10: the scan command as it may run, with its program as an absolute path; refuses with exit 2.
+    The program is a Python interpreter (python, python3, python3.N), followed only by the flags -B -I -E -s -u,
+    then the script: an absolute path of an existing regular file outside the record folder. No argument holds a
+    blank. Every argument is then held to the S6 rules."""
     try:
         argv = shlex.split(command, posix=os.name != "nt")
     except ValueError:
@@ -749,18 +792,31 @@ def checked_scan(folder, command):
     program = argv[0]
     if not os.path.isabs(program):
         if os.sep in program or (os.altsep and os.altsep in program):
-            raise Stop(REFUSED, SCAN_PATH_REFUSED)
+            raise scan_refused("program")
         search = os.pathsep.join(entry for entry in os.environ.get("PATH", "").split(os.pathsep)
                                  if os.path.isabs(entry))
         program = shutil.which(program, path=search)
         if program is None:
-            raise Stop(REFUSED, "RET · tarama programı bulunamadı; gönderilmedi")
-    if inside(folder, program):
-        raise Stop(REFUSED, SCAN_PATH_REFUSED)
+            raise scan_refused("program")
+    if inside(folder, program) or not PYTHON_NAME.fullmatch(os.path.basename(os.path.realpath(program))):
+        raise scan_refused("program")
+    position = 1
+    while position < len(argv) and argv[position].startswith("-"):
+        flags = argv[position][1:]
+        if not flags or not set(flags) <= PYTHON_FLAGS:      # -, --x, -m, -c, -X, -W, -S, -i, -mlanes.x ...
+            raise scan_refused("bayrak")
+        position += 1
+    if position >= len(argv):
+        raise scan_refused("betik yolu")
+    script = argv[position]
+    if not os.path.isabs(script) or not os.path.isfile(script) or inside(folder, script):
+        raise scan_refused("betik yolu")
+    if any(blank in argument for argument in argv for blank in BLANKS):
+        raise scan_refused("boşluk")
     for argument in argv[1:]:
         if argument.startswith("-") and not argument.startswith("--") and \
                 any(flag in argument[1:] for flag in "mc"):
-            raise Stop(REFUSED, SCAN_PATH_REFUSED)
+            raise scan_refused("bayrak")
         values = [argument]
         if argument.startswith("--") and "=" in argument:
             values.append(argument.split("=", 1)[1])
@@ -769,9 +825,9 @@ def checked_scan(folder, command):
                 continue
             if os.path.isabs(value):
                 if inside(folder, value):
-                    raise Stop(REFUSED, SCAN_PATH_REFUSED)
+                    raise scan_refused("kayıt klasörü içi")
             elif os.path.lexists(os.path.join(folder, value)):
-                raise Stop(REFUSED, SCAN_PATH_REFUSED)
+                raise scan_refused("göreli yol")
     return [program, *argv[1:]]
 
 
@@ -792,8 +848,8 @@ def end_scan(process):
 
 def run_scan(folder, command):
     argv = checked_scan(folder, command)
-    env = base_env()
-    env.setdefault("PYTHONIOENCODING", "utf-8")
+    # S10e: nothing of the environment may point the interpreter at a module of the record folder
+    env = {key: value for key, value in base_env().items() if not key.upper().startswith("PYTHON")}
     try:
         # its own process group (POSIX), so that a timeout ends the command and whatever it started, nothing else
         process = subprocess.Popen(argv, cwd=str(folder), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -817,7 +873,7 @@ def run_scan(folder, command):
 def push(folder):
     """True when sent. Why a push failed is not read from git's text: the caller probes the remote with fetch."""
     return git(folder, "push", "--porcelain", "--no-follow-tags", REMOTE, PUSH_SPEC,
-               timeout=NETWORK_TIMEOUT, check=False).code == 0
+               timeout=NETWORK_TIMEOUT, check=False, network=True).code == 0
 
 
 def send(folder, station, notes, scan=None):
@@ -919,6 +975,59 @@ def cmd_init(folder, args, notes):
         lock.release()
 
 
+# what `git init` and this tool write into a repository's config; a half copy holding anything else is not reused
+HALF_CLONE_KEYS = frozenset({
+    "core.repositoryformatversion", "core.filemode", "core.bare", "core.logallrefupdates", "core.ignorecase",
+    "core.precomposeunicode", "core.symlinks", "core.protecthfs", "core.protectntfs", "remote.origin.url",
+    "remote.origin.fetch", "remote.origin.tagopt", "branch.records.remote", "branch.records.merge"})
+HALF_CLONE_ABSENT = ("info/attributes", "objects/info/alternates", "objects/info/http-alternates", "config.worktree",
+                     "commondir")
+
+
+def half_clone_differences(folder, remote):
+    """S11: how far the `.git` an earlier clone left behind differs from what git init and this tool write. Nothing
+    is run in that repository: its config is read as a plain file (`git config --file ... --list -z`, no includes,
+    from the file system root), the rest is looked at with lstat."""
+    top = folder / ".git"
+    if top.is_symlink() or not top.is_dir():
+        return 1
+    differences = 0
+    config = top / "config"
+    if config.is_symlink() or not config.is_file():
+        differences += 1
+    else:
+        listed = git(Path(folder.anchor or os.sep), "config", "--file", str(config), "--list", "-z", raw=True,
+                     check=False)
+        if listed.code != 0:
+            differences += 1
+        urls = []
+        for item in listed.out.split(b"\0"):
+            if not item:
+                continue
+            key, _, value = item.decode("utf-8", "replace").partition("\n")
+            if key.lower() == "remote.origin.url":
+                urls.append(value)
+            if key.lower() not in HALF_CLONE_KEYS:
+                differences += 1
+        if urls != [remote]:
+            differences += 1
+    for relative in HALF_CLONE_ABSENT:
+        if os.path.lexists(top / relative):
+            differences += 1
+    hooks = top / "hooks"
+    if os.path.lexists(hooks):
+        if hooks.is_symlink() or not hooks.is_dir():
+            differences += 1
+        else:
+            for entry in os.scandir(hooks):
+                if not entry.name.endswith(".sample") or not entry.is_file(follow_symlinks=False):
+                    differences += 1
+    head_file = top / "HEAD"
+    if head_file.is_symlink() or not head_file.is_file():
+        differences += 1
+    return differences
+
+
 def cmd_clone(folder, args):
     remote = remote_address(args)
     if folder.is_symlink() or (os.path.lexists(folder) and not folder.is_dir()):
@@ -926,8 +1035,14 @@ def cmd_clone(folder, args):
     resume = False
     if folder.is_dir():
         names = os.listdir(folder)
+        if names == [".git"]:
+            # an earlier clone that never got its files: looked at BEFORE any git command runs in it
+            differences = half_clone_differences(folder, remote)
+            if differences:
+                raise Stop(REFUSED, f"RET · yarım kopyanın içi beklenen gibi değil ({differences} fark); hiçbir şey "
+                                    "çalıştırılmadı, hiçbir şey silinmedi", "neden: kişi klasöre bakar")
         if names == [".git"] and is_repository(folder) and not head_exists(folder) and origin_url(folder) == remote:
-            resume = True        # an earlier clone of the same address that never got its files
+            resume = True
         elif names:
             raise Stop(REFUSED, "RET · kayıt klasörü dolu; clone yalnız boş ya da olmayan klasöre alır, hiçbir "
                                 "dosyaya dokunulmadı")
