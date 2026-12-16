@@ -1304,5 +1304,369 @@ class GuardsWithoutTestTests(SyncCase):
         self.assertFalse((stranger.folder / ".git").exists())
 
 
+class Cut(Exception):
+    """Stands for a process that is killed at one step of the merge."""
+
+
+def load_tool():
+    spec = importlib.util.spec_from_file_location("ees_record_sync_s15", TOOL)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class LocalWriterCase(SyncCase):
+    """S15: the tool runs in this process, so that a step can be interrupted or a writer put between two steps.
+    HOME and the global git setting point at the test's world (the real ones are never read)."""
+
+    def setUp(self):
+        super().setUp()
+        self.tool = load_tool()
+        patcher = unittest.mock.patch.dict(os.environ, {"HOME": str(self.world.home), "GIT_CONFIG_NOSYSTEM": "1",
+                                                        "GIT_CONFIG_GLOBAL": str(self.world.gitconfig)})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.hooks = []
+        self.addCleanup(self.unhook)
+
+    def sync_in(self, station, *extra, command="sync"):
+        out = io.StringIO()
+        code = self.tool.main([command, "--paths", str(station.paths), *extra], out=out)
+        return code, out.getvalue()
+
+    def hook(self, name, replacement):
+        patcher = unittest.mock.patch.object(self.tool, name, replacement)
+        patcher.start()
+        self.hooks.append(patcher)
+
+    def unhook(self):
+        while self.hooks:
+            self.hooks.pop().stop()
+
+    def after_merge_is_computed(self, action):
+        real = self.tool.merged_commit
+
+        def hooked(*args):
+            made = real(*args)
+            action()
+            return made
+        self.hook("merged_commit", hooked)
+
+    def assert_once(self, text, *lines):
+        rows = text.splitlines()
+        for line in lines:
+            self.assertEqual(rows.count(line), 1, (line, rows))
+
+    def pending(self, station):
+        return station.folder / ".git" / "ees-merge-pending"
+
+    def b_gets_a_reordered_file(self):
+        """B's ct.md has B1; the remote puts A1 before it: B's merge cannot append there, it replaces; in
+        lanes/mod-0001.md both added at the end: B's merge appends."""
+        self.b.append("ct.md", "- B1")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.a.append("ct.md", "- A1")
+        self.a.append("lanes/mod-0001.md", "- A lane")
+        self.assertEqual(self.a.run("sync")[0], 0)
+        self.b.append("lanes/mod-0001.md", "- B lane")
+
+
+class LocalWriterTests(LocalWriterCase):
+    def test_i_a_line_added_after_the_local_commit_stays_and_only_an_append_is_used(self):
+        self.b.append("ct.md", "- B1")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.a.append("ct.md", "- A1")
+        self.after_merge_is_computed(lambda: self.a.append("ct.md", "- A geç"))
+
+        def no_swap(*args):
+            raise AssertionError("an append must not replace the file")
+        self.hook("swap_in", no_swap)
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)                      # both sides appended to ct.md: union, no conflict
+        self.assertEqual(self.a.read("ct.md"), "# kule kaydı\n- ilk satır\n- A1\n- A geç\n- B1\n")
+        self.assertEqual(self.a.git("rev-list", "--count", "--merges", "HEAD^!").strip(), "1")
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)
+        self.assert_once(self.world.remote_file("ct.md"), "- A1", "- A geç", "- B1")
+
+    def test_i_a_line_written_between_the_tools_read_and_its_append_stays(self):
+        self.b.append("ct.md", "- B1")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.a.append("ct.md", "- A1")
+        real = self.tool.read_from
+        reads = []
+
+        def read(fd, offset):
+            data = real(fd, offset)
+            if offset == 0:
+                reads.append(offset)
+                if len(reads) == 2:                    # the second whole read is the one right before the write
+                    self.a.append("ct.md", "- okuma ile yazma arası")
+            return data
+        self.hook("read_from", read)
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)
+        self.assertEqual(len(reads), 2)
+        self.assertEqual(self.a.read("ct.md"),
+                         "# kule kaydı\n- ilk satır\n- A1\n- okuma ile yazma arası\n- B1\n")
+
+    def test_ii_a_replaced_file_keeps_what_an_old_handle_and_a_new_writer_wrote(self):
+        self.b_gets_a_reordered_file()
+        real = self.tool.swap_in
+        swaps = []
+
+        def swap(source, parent, name):
+            swaps.append(name)
+            old = open(self.b.folder / name, "a", encoding="utf-8")       # a writer that opened the old file
+            old.write("- eski tutamaç önce\n")
+            old.flush()
+            real(source, parent, name)
+            self.b.append(name, "- yeni dosyaya")
+            old.write("- eski tutamaç sonra\n")
+            old.close()
+        self.hook("swap_in", swap)
+        code, text = self.sync_in(self.b)
+        self.assertEqual(code, 0, text)
+        self.assertEqual(swaps, ["ct.md"])
+        self.assert_once(self.b.read("ct.md"), "- A1", "- B1", "- eski tutamaç önce", "- eski tutamaç sonra",
+                         "- yeni dosyaya")
+        self.assertTrue(self.b.read("ct.md").startswith("# kule kaydı\n- ilk satır\n- A1\n- B1\n"))
+        self.assert_once(self.b.read("lanes/mod-0001.md"), "- A lane", "- B lane")
+        self.assertFalse(self.pending(self.b).exists())
+        self.assertEqual([name for name in os.listdir(self.b.folder / ".git") if name.startswith("ees-sync-new")], [])
+        code, text = self.sync_in(self.b)
+        self.assertEqual(code, 0, text)
+        self.assert_once(self.world.remote_file("ct.md"), "- A1", "- B1", "- eski tutamaç önce",
+                         "- eski tutamaç sonra", "- yeni dosyaya")
+
+    def edit_first_line(self, times):
+        count = [0]
+
+        def edit():
+            if count[0] < times:
+                count[0] += 1
+                text = self.a.read("ct.md").split("\n", 1)
+                self.a.write("ct.md", f"# kule kaydı düzeltme {count[0]}\n{text[1]}")
+        self.after_merge_is_computed(edit)
+        return count
+
+    def test_iii_an_edit_in_between_changes_no_file_then_the_merge_is_retried(self):
+        self.b.append("ct.md", "- B1")
+        self.b.append("lanes/mod-0001.md", "- B lane")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.a.append("ct.md", "- A1")
+        count = self.edit_first_line(1)
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)
+        self.assertEqual(count[0], 1)
+        self.assertTrue(self.a.read("ct.md").startswith("# kule kaydı düzeltme 1\n"))
+        self.assert_once(self.a.read("ct.md"), "- A1", "- B1")
+        self.assert_once(self.a.read("lanes/mod-0001.md"), "- B lane")
+
+    def test_iii_an_edit_that_never_ends_gives_exit_3_and_no_file_from_the_merge(self):
+        self.b.append("ct.md", "- B1")
+        self.b.append("lanes/mod-0001.md", "- B lane")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        lane = self.a.read("lanes/mod-0001.md")
+        remote = self.world.remote_head()
+        self.edit_first_line(100)
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 3, text)
+        self.assertIn("BEKLİYOR · kayıt o sırada yazılıyordu", text)
+        self.assertEqual(self.a.read("lanes/mod-0001.md"), lane)             # the remote's line did not come in
+        self.assertNotIn("- B1", self.a.read("ct.md"))
+        self.assertFalse(self.pending(self.a).exists())
+        self.assertEqual(self.world.remote_head(), remote)
+        code, text = self.sync_in(self.a, "--interval", "1", "--max-rounds", "2", command="watch")
+        self.assertEqual(code, 0, text)                                       # watch goes on after a 3
+        self.assertEqual(text.count("BEKLİYOR · kayıt o sırada yazılıyordu"), 2, text)
+
+    def test_iv_a_new_file_from_the_remote_is_created_and_a_same_name_local_file_keeps_its_line(self):
+        self.b.write("lanes/yeni/mod-0100.md", "# yeni\n- B yazdı\n")
+        self.b.write("lanes/mod-0101.md", "# ikinci\n- B yazdı\n")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.after_merge_is_computed(lambda: self.a.write("lanes/mod-0101.md", "- A yerelde\n"))
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.a.read("lanes/yeni/mod-0100.md"), "# yeni\n- B yazdı\n")
+        self.assert_once(self.a.read("lanes/mod-0101.md"), "- A yerelde", "# ikinci", "- B yazdı")
+        self.assertEqual(self.sync_in(self.a)[0], 0)
+        self.assert_once(self.world.remote_file("lanes/mod-0101.md"), "- A yerelde", "# ikinci", "- B yazdı")
+
+    @unittest.skipIf(os.name == "nt", "links are POSIX")
+    def test_v_a_link_on_the_way_is_refused_and_nothing_is_written_outside(self):
+        outside = self.world.base / "dis"
+        outside.mkdir()
+        (outside / "hedef.md").write_text("dış\n", encoding="utf-8")
+        self.b.write("lanes/alt/x.md", "- B alt\n")
+        self.b.append("lanes/mod-0001.md", "- B lane")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        for plant in ("folder", "file"):
+            with self.subTest(plant=plant):
+                head = self.a.head()
+                target = self.a.folder / "lanes" / "mod-0001.md"
+                if plant == "file":         # the same bytes outside: the merge would find H there
+                    (outside / "hedef.md").write_bytes(target.read_bytes())
+
+                def link():
+                    if plant == "folder":
+                        os.symlink(outside, self.a.folder / "lanes" / "alt")
+                    else:
+                        target.unlink()
+                        os.symlink(outside / "hedef.md", target)
+                self.after_merge_is_computed(link)
+                before = (outside / "hedef.md").read_bytes()
+                code, text = self.sync_in(self.a)
+                self.assertEqual(code, 2, text)
+                self.assertIn("bağ, sert bağ ya da düzenli olmayan dosya", text)
+                self.assertEqual(sorted(os.listdir(outside)), ["hedef.md"])
+                self.assertEqual((outside / "hedef.md").read_bytes(), before)
+                self.assertEqual(self.a.head(), head)
+                self.assertFalse(self.pending(self.a).exists())
+                for name in ("alt", "mod-0001.md"):
+                    if (self.a.folder / "lanes" / name).is_symlink():
+                        (self.a.folder / "lanes" / name).unlink()
+                self.a.write("lanes/mod-0001.md", "# takım\n- açıldı\n")
+                self.unhook()
+
+    def test_no_step_of_the_tool_puts_a_record_file_back(self):
+        import ast
+        tree = ast.parse(TOOL.read_text(encoding="utf-8"))
+        found = []
+        for function in ast.walk(tree):
+            if not isinstance(function, ast.FunctionDef):
+                continue
+            for node in ast.walk(function):
+                if isinstance(node, ast.Call) and getattr(node.func, "id", None) == "git" and len(node.args) > 1:
+                    words = [arg.value for arg in node.args[1:] if isinstance(arg, ast.Constant)]
+                    if words and words[0] in ("merge", "reset", "stash", "checkout", "restore", "switch") and \
+                            not (words[0] == "checkout" and function.name == "cmd_clone"):
+                        found.append((function.name, words[0]))
+                if isinstance(node, ast.Constant) and node.value in ("--abort", "--hard"):
+                    found.append((function.name, node.value))
+        self.assertEqual(found, [])
+
+    @unittest.skipIf(os.name == "nt", "the fake git is a POSIX shell script")
+    def test_git_older_than_2_38_is_refused_before_anything_is_done(self):
+        real = shutil.which("git", path=self.world.env["PATH"])
+        folder = self.world.base / "eski-git"
+        folder.mkdir()
+        fake = folder / "git"
+        fake.write_text(f'#!/bin/sh\nif [ "$1" = "--version" ]; then echo "git version 2.37.9"; exit 0; fi\n'
+                        f'exec {shlex.quote(real)} "$@"\n', encoding="utf-8")
+        fake.chmod(0o755)
+        self.a.append("ct.md", "- eski git")
+        head, remote = self.a.head(), self.world.remote_head()
+        code, text = self.a.run("sync", env={"PATH": f"{folder}{os.pathsep}{self.world.env['PATH']}"})
+        self.assertEqual(code, 2, text)
+        self.assertIn("git 2.38 ya da yenisi gerekir", text)
+        self.assertEqual((self.a.head(), self.world.remote_head()), (head, remote))
+        self.assertEqual(self.a.run("sync")[0], 0)
+
+
+class InterruptedMergeTests(LocalWriterCase):
+    """D: the merge cut at three points; the next sync finishes it, no line lost or doubled."""
+
+    def cut_and_finish(self, install):
+        self.b_gets_a_reordered_file()
+        install()
+        with self.assertRaises(Cut):
+            self.sync_in(self.b)
+        self.unhook()
+        self.assertTrue(self.pending(self.b).exists())
+        self.b.append("ct.md", "- B kesildikten sonra")
+        self.b.append("lanes/mod-0001.md", "- B lane sonra")
+        code, text = self.sync_in(self.b)
+        self.assertEqual(code, 0, text)
+        self.assertFalse(self.pending(self.b).exists())
+        for where in (self.b.read("ct.md"), self.world.remote_file("ct.md")):
+            self.assert_once(where, "- A1", "- B1", "- B kesildikten sonra")
+        for where in (self.b.read("lanes/mod-0001.md"), self.world.remote_file("lanes/mod-0001.md")):
+            self.assert_once(where, "- A lane", "- B lane", "- B lane sonra")
+        self.assertEqual(self.b.git("status", "--porcelain").strip(), "")
+
+    def test_cut_in_the_middle_of_the_files(self):
+        real = self.tool.update_file
+        calls = []
+
+        def update(*args):
+            calls.append(args[1])
+            if len(calls) == 2:
+                raise Cut()
+            return real(*args)
+        self.cut_and_finish(lambda: self.hook("update_file", update))
+        self.assertEqual(calls[:2], ["ct.md", "lanes/mod-0001.md"])
+
+    def cut_at_git(self, word):
+        real = self.tool.git
+
+        def wrapped(folder, *args, **kwargs):
+            if args and args[0] == word and (word != "update-ref" or self.tool.BRANCH_REF in args):
+                raise Cut()
+            return real(folder, *args, **kwargs)
+        self.hook("git", wrapped)
+
+    def test_cut_after_the_files_before_the_index(self):
+        self.cut_and_finish(lambda: self.cut_at_git("read-tree"))
+
+    def test_cut_between_the_index_and_the_branch(self):
+        self.cut_and_finish(lambda: self.cut_at_git("update-ref"))
+
+    def test_a_pending_note_that_does_not_fit_is_for_a_person(self):
+        self.pending(self.a).write_text("bozuk\n", encoding="utf-8")
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 2, text)
+        self.pending(self.a).write_text("a" * 40 + "\n" + "b" * 40 + "\n", encoding="utf-8")
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 4, text)
+        self.pending(self.a).write_text(f"{'a' * 40}\n{self.a.head()}\n", encoding="utf-8")
+        code, text = self.sync_in(self.a)                    # HEAD already at the merged commit: dropped
+        self.assertEqual(code, 0, text)
+        self.assertFalse(self.pending(self.a).exists())
+
+
+class LocalWriterRaceTests(SyncCase):
+    """S15 F: two chats append to the same file without a lock while both computers sync (about 6 s)."""
+
+    def test_two_writers_and_two_sync_loops_lose_and_double_no_line(self):
+        import threading
+        stop = threading.Event()
+        written = {}
+        codes = []
+
+        def writer(side, station, gap):
+            n = 0
+            while not stop.is_set() and n < 20000:
+                station.append("lanes/mod-0001.md", f"- yarış {side}-{n:05d}")
+                n += 1
+                time.sleep(gap)
+            written[side] = n
+
+        def syncer(station):
+            for _ in range(200):
+                if stop.is_set():
+                    break
+                codes.append(station.run("sync")[0])
+        threads = [threading.Thread(target=writer, args=("A", self.a, 0.02)),
+                   threading.Thread(target=writer, args=("B", self.b, 0.005)),
+                   threading.Thread(target=syncer, args=(self.a,)), threading.Thread(target=syncer, args=(self.b,))]
+        for thread in threads:
+            thread.start()
+        time.sleep(6)
+        stop.set()
+        for thread in threads:
+            thread.join(timeout=TOOL_TIMEOUT)
+        for _ in range(3):
+            for station in (self.a, self.b):
+                codes.append(station.run("sync")[0])
+        self.assertEqual([code for code in codes if code not in (0, 3)], [], codes)
+        for station in (self.a, self.b):
+            rows = collections.Counter(station.read("lanes/mod-0001.md").splitlines())
+            for side in ("A", "B"):
+                expected = [f"- yarış {side}-{n:05d}" for n in range(written[side])]
+                self.assertEqual([row for row in expected if rows[row] != 1], [], (station.folder, side))
+        self.assertEqual(self.a.read("lanes/mod-0001.md"), self.b.read("lanes/mod-0001.md"))
+
+
 if __name__ == "__main__":
     unittest.main()
