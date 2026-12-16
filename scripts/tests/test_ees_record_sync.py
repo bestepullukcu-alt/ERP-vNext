@@ -103,6 +103,18 @@ START = {"ct.md": "# kule kaydı\n- ilk satır\n", "lanes/mod-0001.md": "# takı
          "inboxes/g-01.md": "# gelen\n", "carry/not-1.txt": "taşıma\n"}
 
 
+def snapshot(folder):
+    """Every file, folder and link under folder with its bytes and modification time."""
+    seen = {}
+    for parent, dirs, files in os.walk(folder, followlinks=False):
+        for name in dirs + files:
+            full = os.path.join(parent, name)
+            info = os.lstat(full)
+            content = Path(full).read_bytes() if os.path.isfile(full) and not os.path.islink(full) else None
+            seen[os.path.relpath(full, folder)] = (content, info.st_mtime_ns)
+    return seen
+
+
 class SyncCase(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -112,7 +124,7 @@ class SyncCase(unittest.TestCase):
         code, text = self.a.run("init", "--remote", str(self.world.remote), "--station", "A-1")
         self.assertEqual(code, 0, text)
         self.b = self.world.station("b")
-        code, text = self.b.run("init", "--remote", str(self.world.remote), "--station", "B-1")
+        code, text = self.b.run("clone", "--remote", str(self.world.remote))
         self.assertEqual(code, 0, text)
 
     def scan_script(self, body):
@@ -127,14 +139,34 @@ class InitTests(SyncCase):
         attributes = self.a.read(".gitattributes").splitlines()
         self.assertIn("*.md merge=union", attributes)
         self.assertIn("carry/* merge=union", attributes)
+        self.assertIn("requests/* merge=union", attributes)
         branches = self.world.git(None, "--git-dir", str(self.world.remote), "branch", "--format=%(refname:short)")
         self.assertEqual(branches.split(), ["records"])
         self.assertEqual(self.world.remote_file("ct.md"), START["ct.md"])
 
-    def test_init_on_the_second_station_takes_the_remote_record(self):
-        self.assertEqual(self.b.read("ct.md"), START["ct.md"])
-        self.assertEqual(self.b.read("lanes/mod-0001.md"), START["lanes/mod-0001.md"])
-        self.assertEqual(self.b.git("symbolic-ref", "--short", "HEAD").strip(), "records")
+    def test_init_is_refused_when_the_remote_already_holds_records_and_touches_nothing(self):
+        for files in ({}, {"ct.md": "# başka kayıt\n", "lanes/x.md": "- x\n"}):
+            c = self.world.station(f"c{len(files)}", files)
+            before = snapshot(c.folder)
+            code, text = c.run("init", "--remote", str(self.world.remote))
+            self.assertEqual(code, 2, text)
+            self.assertIn("clone", text)
+            self.assertEqual(snapshot(c.folder), before)
+        self.assertEqual(self.world.remote_file("ct.md"), START["ct.md"])
+
+    def test_init_with_scan_warning_sends_nothing_and_keeps_the_local_commit(self):
+        c = self.world.station("c", {"ct.md": "- ilk\n"})
+        remote = self.world.base / "c-uzak.git"
+        self.world.git(None, "init", "-q", "--bare", str(remote))
+        scan = self.scan_script("print('added-lines-scan: 1 uyarı, 0 not')\n")
+        code, text = c.run("init", "--remote", str(remote), "--scan", scan)
+        self.assertEqual(code, 2, text)
+        self.assertEqual(self.world.git(None, "--git-dir", str(remote), "branch", "--list"), "")
+        self.assertEqual(c.git("show", "HEAD:ct.md"), "- ilk\n")
+        clean = self.scan_script("print('added-lines-scan: 0 uyarı, 0 not')\n")
+        code, text = c.run("init", "--remote", str(remote), "--scan", clean)
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.world.git(None, "--git-dir", str(remote), "show", "records:ct.md"), "- ilk\n")
 
     def test_init_keeps_an_existing_repository_and_its_history(self):
         c = self.world.station("c", {"ct.md": "# eski kayıt\n- 1\n"})
@@ -229,7 +261,7 @@ class SyncTests(SyncCase):
 
     def test_unallowed_file_is_not_committed_nor_sent_and_only_counted(self):
         self.a.write("notlar-gizli.txt", "kişisel not\n")
-        self.a.write("requests/istek-1.md", "# istek\n")
+        self.a.write("ozel/istek-1.md", "# istek\n")
         self.a.append("lanes/mod-0001.md", "- takım satırı")
         code, text = self.a.run("sync")
         self.assertEqual(code, 0, text)
@@ -238,7 +270,7 @@ class SyncTests(SyncCase):
         self.assertNotIn("istek-1", text)
         names = self.world.remote_names()
         self.assertNotIn("notlar-gizli.txt", names)
-        self.assertNotIn("requests/istek-1.md", names)
+        self.assertNotIn("ozel/istek-1.md", names)
         self.assertIn("- takım satırı", self.world.remote_file("lanes/mod-0001.md"))
         self.assertIn("?? notlar-gizli.txt", self.a.git("status", "--porcelain", "--untracked-files=all"))
 
@@ -323,7 +355,7 @@ class SyncTests(SyncCase):
         self.assertEqual(code, 0, text)
         subject = self.a.git("log", "-1", "--format=%s", "--no-merges").strip()
         self.assertTrue(subject.startswith("kayıt: G-02 · "), subject)
-        self.assertEqual(self.a.git("log", "-1", "--format=%an <%ae>").strip(), "ees-kayit <ees-kayit@invalid>")
+        self.assertEqual(self.a.git("log", "-1", "--format=%an <%ae>").strip(), "ees-kayit-G-02 <ees-kayit@invalid>")
         self.a.append("ct.md", "- kodsuz")
         self.assertEqual(self.a.run("sync")[0], 0)
         self.assertTrue(self.a.git("log", "-1", "--format=%s").startswith("kayıt: ? · "))
@@ -332,20 +364,23 @@ class SyncTests(SyncCase):
 
 
 class RefusalTests(SyncCase):
-    def test_main_or_master_branch_is_refused_by_every_command(self):
-        for name in ("main", "master"):
+    def test_any_branch_but_records_or_a_detached_head_is_refused_by_every_command(self):
+        for name in ("main", "master", "kayit-diger", "ayrik"):
             m = self.world.station(f"m-{name}", {"ct.md": "- x\n"})
             m.git("init", "-q")
             m.git("symbolic-ref", "HEAD", f"refs/heads/{name}")
             m.git("add", "--", "ct.md")
             m.git("commit", "-q", "-m", "x")
             m.git("remote", "add", "origin", str(self.world.remote))
+            if name == "ayrik":
+                m.git("checkout", "-q", "--detach")
             before = m.head()
             m.append("ct.md", "- y")
             for argv in (("sync",), ("status",), ("watch", "--max-rounds", "1", "--interval", "1"),
                          ("init", "--remote", str(self.world.remote))):
                 code, text = m.run(*argv)
                 self.assertEqual(code, 2, (name, argv, text))
+                self.assertIn("RET · ", text)
             self.assertEqual(m.head(), before)
             self.assertFalse((m.folder / ".gitattributes").exists())
         self.assertEqual(self.world.remote_file("ct.md"), START["ct.md"])
@@ -454,6 +489,108 @@ class StatusTests(SyncCase):
         self.assertEqual(code, 0, text)
         self.assertIn("klasör ~/kayitlar", text)
         self.assertNotIn(str(self.world.base), text)
+
+
+class CloneTests(SyncCase):
+    def test_clone_into_an_empty_folder_takes_only_records_and_makes_the_empty_folders(self):
+        self.assertEqual(self.b.read("ct.md"), START["ct.md"])
+        self.assertEqual(self.b.read("lanes/mod-0001.md"), START["lanes/mod-0001.md"])
+        self.assertEqual(self.b.git("symbolic-ref", "--short", "HEAD").strip(), "records")
+        self.assertEqual(self.b.git("branch", "-r", "--format=%(refname:short)").split(), ["origin/records"])
+        for name in ("lanes", "inboxes", "carry", "requests"):
+            self.assertTrue((self.b.folder / name).is_dir(), name)
+        self.assertEqual(self.b.git("status", "--porcelain"), "")
+
+    def test_clone_into_a_missing_folder_sees_the_lines_of_a(self):
+        self.a.append("ct.md", "- A yazdı")
+        self.assertEqual(self.a.run("sync")[0], 0)
+        target = self.world.base / "d" / "yeni-kayit"
+        (self.world.base / "d").mkdir()
+        code, text = self.world.tool("clone", "--remote", str(self.world.remote), "--record", str(target))
+        self.assertEqual(code, 0, text)
+        self.assertIn("- A yazdı\n", (target / "ct.md").read_text(encoding="utf-8"))
+        self.assertTrue((target / "requests").is_dir())
+
+    def test_clone_into_a_full_folder_is_refused_and_every_byte_stays(self):
+        c = self.world.station("c", {"ct.md": "# kendi kaydım\n", "notlar.txt": "not\n"})
+        before = snapshot(c.folder)
+        code, text = c.run("clone", "--remote", str(self.world.remote))
+        self.assertEqual(code, 2, text)
+        self.assertEqual(snapshot(c.folder), before)
+        self.assertFalse((c.folder / ".git").exists())
+
+    def test_clone_from_a_remote_without_records_is_refused(self):
+        empty = self.world.base / "bos-uzak.git"
+        self.world.git(None, "init", "-q", "--bare", str(empty))
+        c = self.world.station("c")
+        code, text = c.run("clone", "--remote", str(empty))
+        self.assertEqual(code, 2, text)
+        self.assertFalse((c.folder / ".git").exists())
+
+
+class FixRoundTests(SyncCase):
+    def test_requests_folder_is_synced_and_appends_on_both_are_kept(self):
+        self.a.write("requests/istek-1.md", "# istek\n")
+        self.a.write("requests/istek-2.txt", "ortak\n")
+        self.assertEqual(self.a.run("sync")[0], 0)
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.a.append("requests/istek-2.txt", "A")
+        self.b.append("requests/istek-2.txt", "B")
+        self.assertEqual(self.a.run("sync")[0], 0)
+        code, text = self.b.run("sync")
+        self.assertEqual(code, 0, text)
+        self.assertEqual(sorted(self.b.read("requests/istek-2.txt").splitlines()), ["A", "B", "ortak"])
+        self.assertIn("requests/istek-1.md", self.world.remote_names())
+
+    def test_commits_and_merge_commits_carry_the_tool_identity_even_when_git_has_a_person(self):
+        self.world.gitconfig.write_text(
+            "[user]\n\tname = Ornek Kullanici\n\temail = ornek.kullanici@example.test\n"
+            "[author]\n\tname = Ornek Yazar\n\temail = ornek.yazar@example.test\n"
+            "[committer]\n\tname = Ornek Isleyen\n\temail = ornek.isleyen@example.test\n", encoding="utf-8")
+        person = {"GIT_AUTHOR_NAME": "Ornek Ortam", "GIT_COMMITTER_EMAIL": "ornek.ortam@example.test"}
+        self.a.append("ct.md", "- A")
+        self.assertEqual(self.a.run("sync", "--station", "A-1", env=person)[0], 0)
+        self.b.append("ct.md", "- B")
+        code, text = self.b.run("sync", env=person)
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.b.git("rev-list", "--count", "--merges", "HEAD^!").strip(), "1")
+        fmt = "--format=%an <%ae> | %cn <%ce>"
+        self.assertEqual(self.b.git("log", "-1", fmt, "HEAD").strip(),
+                         "ees-kayit-x <ees-kayit@invalid> | ees-kayit-x <ees-kayit@invalid>")
+        self.assertEqual(self.b.git("log", "-1", fmt, "HEAD^1").strip(),
+                         "ees-kayit-x <ees-kayit@invalid> | ees-kayit-x <ees-kayit@invalid>")
+        self.assertEqual(self.b.git("log", "-1", fmt, "HEAD^2").strip(),
+                         "ees-kayit-A-1 <ees-kayit@invalid> | ees-kayit-A-1 <ees-kayit@invalid>")
+        every = self.world.git(None, "--git-dir", str(self.world.remote), "log", "records", "--format=%an%ae%cn%ce")
+        self.assertNotIn("Ornek", every)
+        self.assertNotIn("example.test", every)
+
+    def test_lines_removed_or_changed_by_the_remote_are_reported_on_arrival(self):
+        self.a.write("ct.md", "# kule kaydı DEĞİŞTİ\n")
+        self.assertEqual(self.a.run("sync")[0], 0)
+        code, text = self.b.run("sync")
+        self.assertEqual(code, 0, text)
+        self.assertIn("uzaktan 2 satır silindi/değişti", text)
+        self.assertEqual(self.b.read("ct.md"), "# kule kaydı DEĞİŞTİ\n")
+        self.a.append("ct.md", "- yalnız ekleme")
+        self.assertEqual(self.a.run("sync")[0], 0)
+        code, text = self.b.run("sync")
+        self.assertEqual(code, 0, text)
+        self.assertNotIn("silindi", text)
+
+    def test_watch_runs_the_scan_before_every_send_and_stops_on_a_warning(self):
+        before = self.world.remote_head()
+        self.a.append("ct.md", "- izlenen ama taranan")
+        scan = self.scan_script("print('added-lines-scan: 1 uyarı, 0 not')\n")
+        code, text = self.a.run("watch", "--interval", "1", "--max-rounds", "3", "--scan", scan)
+        self.assertEqual(code, 2, text)
+        self.assertIn("tur 1 · RET · tarama geçmedi", text)
+        self.assertNotIn("tur 2", text)
+        self.assertEqual(self.world.remote_head(), before)
+        clean = self.scan_script("print('added-lines-scan: 0 uyarı, 0 not')\n")
+        code, text = self.a.run("watch", "--interval", "1", "--max-rounds", "1", "--scan", clean)
+        self.assertEqual(code, 0, text)
+        self.assertIn("- izlenen ama taranan", self.world.remote_file("ct.md"))
 
 
 if __name__ == "__main__":
