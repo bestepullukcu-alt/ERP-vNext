@@ -1,15 +1,17 @@
-"""Tests of the EES work station keeper (scripts/ees/station.py).
+"""Tests of the EES work station keeper (scripts/ees/station.py) and its setup script (scripts/ees/station_setup.sh).
 
 Every test builds its own fictional station in a temporary folder: settings, record, repository folder, state folder
 and a home folder of its own (HOME points there). No real `claude` runs: the start command is a small Python script
-that writes its argv and working folder to a file. The sync is a `python -c` stand-in, never record_sync.py. No
-network. Names and addresses that could look personal are assembled at run time so this file carries none.
+that writes its argv, working folder, session and standard input to a file. The sync is a `python -c` stand-in, never
+record_sync.py. No network: the setup test clones from a local bare repository. Names and addresses that could look
+personal are assembled at run time so this file carries none.
 """
 import hashlib
 import importlib.util
 import io
 import json
 import os
+import stat
 import subprocess
 import sys
 import tempfile
@@ -20,19 +22,26 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 TOOL = Path(__file__).resolve().parents[1] / "ees" / "station.py"
+SETUP = Path(__file__).resolve().parents[1] / "ees" / "station_setup.sh"
+RECORD_SYNC = Path(__file__).resolve().parents[1] / "ees" / "record_sync.py"
+REPO_ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("ees_station", TOOL)
 station = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(station)
 
 CODE = "G-06"
 FAKE_START = (
-    "import json, os, sys\n"
+    "import json, os, stat, sys\n"
     "out = os.path.join(sys.argv[1], 'launch-%d.json' % os.getpid())\n"
+    "mine, null = os.fstat(0), os.stat(os.devnull)\n"
+    "facts = {'argv': sys.argv[1:], 'cwd': os.getcwd(), 'pid': os.getpid(), 'sid': os.getsid(0),\n"
+    "         'pgrp': os.getpgrp(), 'stdin_null': stat.S_ISCHR(mine.st_mode) and mine.st_rdev == null.st_rdev}\n"
     "with open(out + '.tmp', 'w', encoding='utf-8') as handle:\n"
-    "    json.dump({'argv': sys.argv[1:], 'cwd': os.getcwd()}, handle)\n"
+    "    json.dump(facts, handle)\n"
     "os.replace(out + '.tmp', out)\n"
 )
-SYNC = "import pathlib, sys; pathlib.Path(sys.argv[1]).write_text('x'); sys.exit(int(sys.argv[2]))"
+SYNC = ("import pathlib, sys; pathlib.Path(sys.argv[1]).write_text('x'); print('SYNC-CIKTISI-7f3a');"
+        " sys.exit(int(sys.argv[2]))")
 
 
 def prompt(module, kind):
@@ -46,6 +55,11 @@ def atama(code=CODE, module="MOD-0023", when="2026-12-10 09:00", rest="sahibin s
 
 def brif(text, when="2026-12-10 09:05"):
     return f"kule: · brif · {when} · {text}"
+
+
+def kimlik(kind="ek iş", module="MOD-0023", when="2026-12-10 09:05", name="Örnek Modül", rest=()):
+    head = f"{module} {name}" if name else module
+    return " · ".join([f"kule: · brif · {when} · kimlik · {head}", kind, *rest])
 
 
 def wait_for(condition, seconds=15.0):
@@ -124,7 +138,8 @@ class Station:
         return [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines() if line]
 
     def starts(self):
-        return [row for row in self.rows() if row[1] != "yeniden"]
+        """Modules the keeper counts as started (rule 6), in the order of their last row."""
+        return list(station.started_modules([tuple(row + [""] * (4 - len(row)))[:4] for row in self.rows()]))
 
     def launches(self, expected=1):
         wait_for(lambda: len(list(self.out.glob("launch-*.json"))) >= expected)
@@ -150,12 +165,18 @@ class Base(unittest.TestCase):
         self.assertIn(f"{module} · başlatılmaz: {reason}", result.stdout)
         self.assertEqual(list(self.st.out.glob("launch-*.json")), [])
 
+    def assertClean(self, text):
+        """One-line messages only: no traceback, no full path."""
+        self.assertNotIn("Traceback", text)
+        for path in (str(self.st.base), str(Path(self.st.base).resolve()), str(Path.home())):
+            self.assertNotIn(path, text)
+
 
 class HappyPath(Base):
     def test_assigned_team_starts_fake_command_in_repo_with_placeholders_filled(self):
         self.st.settings["start"] = self.st.settings["start"] + ["x-{mod}-{kind}", "{unknown}"]
         self.st.save()
-        self.st.lane("0023", atama(), brif("iş türü: modüle ek"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
         result = self.st.run("run-once")
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("MOD-0023 · başlatılır · iş türü ek", result.stdout)
@@ -166,95 +187,166 @@ class HappyPath(Base):
         self.assertEqual(launches[0]["argv"], [str(self.st.out), "MOD-0023", "ek", "DTN-EES-AT-MOD-0023",
                                                prompt("MOD-0023", "ek"), "x-MOD-0023-ek", "{unknown}"])
         self.assertEqual(Path(launches[0]["cwd"]).resolve(), self.st.repo.resolve())
-        rows = self.st.starts()
-        self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0][:2], ["MOD-0023", "ek"])
-        self.assertRegex(rows[0][3], r"^[0-9]+$")
+        rows = self.st.rows()
+        self.assertEqual([row[3] for row in rows][0], "başlatılıyor")      # reserved before the start
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[1][:2], ["MOD-0023", "ek"])
+        self.assertRegex(rows[1][3], r"^[0-9]+$")
         self.assertTrue((self.st.state / "MOD-0023.log").exists())
 
-    def test_each_of_the_four_work_types_is_read(self):
-        for phrase, word in (("sıfırdan modül", "sıfırdan"), ("yarım modül", "yarım"), ("modüle ek", "ek"),
-                             ("Küçük düzeltme", "küçük")):
-            text = atama(rest=f"sahibin sözüyle, {phrase}") + "\n"
-            lane = station.judge("MOD-0023", text, CODE)
-            self.assertEqual((lane.state, lane.kind), ("aday", word), phrase)
-            in_brief = station.judge("MOD-0023", atama() + "\n" + brif(f"iş türü: {phrase}") + "\n", CODE)
-            self.assertEqual((in_brief.state, in_brief.kind), ("aday", word), phrase)
+    def test_started_process_has_its_own_session_and_no_stdin(self):
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        self.assertEqual(self.st.run("run-once").returncode, 0)
+        launched = self.st.launches()[0]
+        # the keeper ran in this test's session; the session it starts leads its own session and group
+        self.assertNotEqual(launched["sid"], os.getsid(0))
+        self.assertEqual(launched["sid"], launched["pid"])
+        self.assertEqual(launched["pgrp"], launched["pid"])
+        self.assertTrue(launched["stdin_null"])
+
+    def test_each_work_type_value_is_read_exactly(self):
+        for value, word in (("sıfırdan modül", "sıfırdan"), ("sıfırdan iş", "sıfırdan"), ("yarım modül", "yarım"),
+                            ("yarım iş", "yarım"), ("ek iş", "ek"), ("modüle ek", "ek"),
+                            ("küçük düzeltme", "küçük"), ("küçük iş", "küçük")):
+            lane = station.judge("MOD-0023", atama() + "\n" + kimlik(value) + "\n", CODE)
+            self.assertEqual((lane.state, lane.kind), ("aday", word), value)
+        for value in ("Ek iş", "ek iş yapılacak", "ek", "küçük düzeltme gerekli", "EK İŞ"):
+            lane = station.judge("MOD-0023", atama() + "\n" + kimlik(value) + "\n", CODE)
+            self.assertEqual((lane.state, lane.reason), ("ret", "iş türü okunamadı: kimlik girdisinde iş türü yok"),
+                             value)
+
+    def test_identity_entries_of_the_real_record_shape_are_read(self):
+        lane = station.judge("MOD-0288", atama(module="MOD-0288") + "\n"
+                             + "kule: · brif · 2026-12-07 15:10 · kimlik · MOD-0288 Organization, Person & Position"
+                               " Directory · ek iş\n", CODE)
+        self.assertEqual((lane.state, lane.kind), ("aday", "ek"))
+        lane = station.judge("MOD-0251", atama(module="MOD-0251") + "\n"
+                             + "kule: · brif · 2026-12-07 15:10 · kimlik · MOD-0251 Core HR / Employee Master · yarım"
+                               " modül · eski paket sözleşme sayılmaz, yerini kısa paket alır\n", CODE)
+        self.assertEqual((lane.state, lane.kind), ("aday", "yarım"))
+        lane = station.judge("MOD-0023", atama() + "\n" + kimlik("küçük iş", name="") + "\n", CODE)
+        self.assertEqual((lane.state, lane.kind), ("aday", "küçük"))
 
     def test_last_line_without_line_feed_is_not_read(self):
-        path = self.st.lane("0023", atama(), brif("modüle ek"))
+        path = self.st.lane("0023", atama(), kimlik("ek iş"))
         path.write_text(path.read_text(encoding="utf-8").rstrip("\n"), encoding="utf-8")
         self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "kaydın son satırı bitmemiş")
+
+    def test_record_starting_with_bom_is_named_not_taken_for_unassigned(self):
+        path = self.st.lane("0023", atama(), kimlik("ek iş"))
+        path.write_bytes(b"\xef\xbb\xbf" + path.read_bytes())
+        result = self.st.run("run-once")
+        self.assertNotStarted(result, "MOD-0023", "dosya BOM ile başlıyor")
+        self.assertNotIn("ataması olmayan", result.stdout)
 
 
 class EachRuleBlocks(Base):
     """Rule by rule: when one does not hold, nothing starts."""
 
     def test_rule2_assigned_to_another_code_not_started(self):
-        self.st.lane("0023", atama(code="G-07"), brif("modüle ek"))
+        self.st.lane("0023", atama(code="G-07"), kimlik("ek iş"))
         result = self.st.run("run-once")
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertEqual(self.st.starts(), [])
         self.assertIn("başka koda atanmış: 1", result.stdout)
         self.assertNotIn("MOD-0023 · başlatılır", result.stdout)
 
+    def test_rule2_code_must_be_equal_not_a_prefix(self):
+        self.st.lane("0023", atama(code="G-060"), kimlik("ek iş"))
+        result = self.st.run("run-once")
+        self.assertEqual(self.st.starts(), [], result.stdout)
+        self.assertIn("başka koda atanmış: 1", result.stdout)
+
     def test_rule2_last_assignment_moved_to_another_code_not_started(self):
-        self.st.lane("0023", atama(), brif("modüle ek"), atama(code="G-07", when="2026-12-11 09:00"))
+        self.st.lane("0023", atama(), kimlik("ek iş"), atama(code="G-07", when="2026-12-11 09:00"))
         result = self.st.run("run-once")
         self.assertEqual(self.st.starts(), [], result.stdout)
         self.assertIn("başka koda atanmış: 1", result.stdout)
 
     def test_rule3_team_entry_present_is_handover_not_started(self):
-        self.st.lane("0023", atama(), brif("modüle ek"),
+        self.st.lane("0023", atama(), kimlik("ek iş"),
                      "takım: · durum · 2026-12-10 10:00 · sohbet açıldı, G-02 yazıyor (sahip: hayır), ek iş")
         self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "kayıtta takım girdisi var")
 
+    def test_rule3_team_entry_before_a_reassignment_still_blocks(self):
+        self.st.lane("0023", atama(code="G-02", when="2026-12-01 09:00"),
+                     "takım: · durum · 2026-12-01 10:00 · sohbet açıldı, G-02 yazıyor",
+                     atama(when="2026-12-10 09:00"), kimlik("ek iş"))
+        self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "kayıtta takım girdisi var")
+
     def test_rule4_closed_after_assignment_not_started(self):
-        self.st.lane("0023", atama(), brif("modüle ek"), "kule: · kapandı · 2026-12-11 09:00 · kapandı")
+        self.st.lane("0023", atama(), kimlik("ek iş"), "kule: · kapandı · 2026-12-11 09:00 · kapandı")
         self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "son atamadan sonra 'kapandı' girdisi var")
 
     def test_rule4_stop_requested_after_assignment_not_started(self):
-        self.st.lane("0023", atama(), brif("modüle ek"), "kule: · durdurma istendi · 2026-12-11 09:00 · sahip")
+        self.st.lane("0023", atama(), kimlik("ek iş"), "kule: · durdurma istendi · 2026-12-11 09:00 · sahip")
         self.assertNotStarted(self.st.run("run-once"), "MOD-0023",
                               "son atamadan sonra 'durdurma istendi' girdisi var")
 
     def test_rule4_stopped_by_a_person_after_assignment_not_started(self):
-        self.st.lane("0023", atama(), brif("modüle ek"), "G-02 · durduruldu · 2026-12-11 09:00 · bekle")
+        self.st.lane("0023", atama(), kimlik("ek iş"), "G-02 · durduruldu · 2026-12-11 09:00 · bekle")
         self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "son atamadan sonra 'durduruldu' girdisi var")
 
     def test_rule4_closed_before_a_new_assignment_does_not_block(self):
         self.st.lane("0023", atama(), "kule: · kapandı · 2026-12-11 09:00 · eski",
-                     atama(when="2026-12-12 09:00"), brif("küçük düzeltme", when="2026-12-12 09:01"))
+                     atama(when="2026-12-12 09:00"), kimlik("küçük düzeltme", when="2026-12-12 09:01"))
         result = self.st.run("run-once")
         self.assertIn("MOD-0023 · başlatılır · iş türü küçük", result.stdout)
 
-    def test_rule5_work_type_missing_not_started(self):
-        self.st.lane("0023", atama(), brif("ilk iş karşılaştırma tablosu"))
-        self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "iş türü okunamadı")
+    def test_rule5_identity_entry_missing_not_started(self):
+        self.st.lane("0023", atama(rest="sahibin sözüyle, sıfırdan modül"), brif("iş türü: modüle ek"))
+        self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "iş türü okunamadı: kimlik girdisi yok")
+
+    def test_rule5_work_type_only_from_the_identity_entry(self):
+        # the same value in a brief entry that is not `kimlik` is no work type
+        self.st.lane("0023", atama(), brif("not · MOD-0023 Örnek · ek iş"), brif("ek iş"))
+        self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "iş türü okunamadı: kimlik girdisi yok")
+
+    def test_rule5_identity_entry_of_another_module_is_not_read(self):
+        self.st.lane("0023", atama(), kimlik("ek iş", module="MOD-0024"), kimlik("ek iş", module="MOD-00231"))
+        self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "iş türü okunamadı: kimlik girdisi yok")
+
+    def test_rule5_identity_entry_without_work_type_not_started(self):
+        self.st.lane("0023", atama(), kimlik("ilk iş karşılaştırma tablosu"))
+        self.assertNotStarted(self.st.run("run-once"), "MOD-0023",
+                              "iş türü okunamadı: kimlik girdisinde iş türü yok")
 
     def test_rule5_two_work_types_not_started(self):
-        self.st.lane("0023", atama(), brif("modüle ek"), brif("küçük düzeltme", when="2026-12-10 09:06"))
-        self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "iş türü okunamadı (birden çok)")
+        self.st.lane("0023", atama(), kimlik("ek iş", rest=("küçük düzeltme",)))
+        self.assertNotStarted(self.st.run("run-once"), "MOD-0023",
+                              "iş türü okunamadı: kimlik girdisinde birden çok iş türü")
 
-    def test_rule5_work_type_before_last_assignment_is_not_read(self):
-        self.st.lane("0023", atama(), brif("modüle ek"), atama(when="2026-12-11 09:00"))
-        self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "iş türü okunamadı")
+    def test_rule5_two_identity_entries_not_started(self):
+        self.st.lane("0023", atama(), kimlik("ek iş"), kimlik("ek iş", when="2026-12-10 09:06"))
+        self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "iş türü okunamadı: birden çok kimlik girdisi")
+
+    def test_rule5_identity_entry_before_last_assignment_is_not_read(self):
+        self.st.lane("0023", atama(), kimlik("ek iş"), atama(when="2026-12-11 09:00"))
+        self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "iş türü okunamadı: kimlik girdisi yok")
 
     def test_rule6_already_started_not_started_again_until_retry(self):
-        self.st.lane("0023", atama(), brif("modüle ek"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
         self.st.state.mkdir(parents=True)
         (self.st.state / "started.tsv").write_text("MOD-0023\tek\t2026-12-10 09:10:00\t999999\n", encoding="utf-8")
         result = self.st.run("run-once")
         self.assertIn("MOD-0023 · başlatılmaz: daha önce başlatıldı", result.stdout)
-        self.assertEqual(len(self.st.starts()), 1)
         self.assertEqual(list(self.st.out.glob("launch-*.json")), [])
         again = self.st.run("run-once", "--retry", "MOD-0023")
         self.assertEqual(again.returncode, 0, again.stdout)
         self.assertIn("başlatıldı · MOD-0023", again.stdout)
         self.assertEqual(len(self.st.launches()), 1)
 
+    def test_rule6_reserved_row_counts_as_started(self):
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        self.st.state.mkdir(parents=True)
+        (self.st.state / "started.tsv").write_text("MOD-0023\tek\t2026-12-10 09:10:00\tbaşlatılıyor\n",
+                                                   encoding="utf-8")
+        result = self.st.run("run-once")
+        self.assertIn("MOD-0023 · başlatılmaz: daha önce başlatıldı", result.stdout)
+        self.assertEqual(list(self.st.out.glob("launch-*.json")), [])
+
     def test_rule6_retry_refused_while_previous_session_lives(self):
-        self.st.lane("0023", atama(), brif("modüle ek"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
         self.st.state.mkdir(parents=True)
         (self.st.state / "started.tsv").write_text(f"MOD-0023\tek\t2026-12-10 09:10:00\t{os.getpid()}\n",
                                                    encoding="utf-8")
@@ -264,11 +356,17 @@ class EachRuleBlocks(Base):
         self.assertFalse(self.st.synced.exists())
 
     def test_rule7_high_load_not_started(self):
-        self.st.lane("0023", atama(), brif("modüle ek"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
         self.assertNotStarted(self.st.run("run-once", load="12.5"), "MOD-0023", "yük 12.50, eşik 12")
 
+    def test_rule7_load_equal_to_limit_blocks_just_below_starts(self):
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        self.assertNotStarted(self.st.run("run-once", load="12"), "MOD-0023", "yük 12.00, eşik 12")
+        below = self.st.run("run-once", load="11.99")
+        self.assertIn("başlatıldı · MOD-0023", below.stdout)
+
     def test_rule7_load_not_measured_not_started(self):
-        self.st.lane("0023", atama(), brif("modüle ek"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
         out = io.StringIO()
         with unittest.mock.patch.object(station, "measure_load", return_value=None):
             code = station.main(["check", "--config", str(self.st.config), "--record", str(self.st.record)], out)
@@ -276,19 +374,19 @@ class EachRuleBlocks(Base):
         self.assertIn("MOD-0023 · başlatılmaz: yük ölçülemedi", out.getvalue())
 
     def test_rule8_active_session_limit_full_not_started(self):
-        self.st.lane("0023", atama(), brif("modüle ek"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
         self.st.state.mkdir(parents=True)
         # this test's own process stands for a session the keeper started earlier and that still lives
         (self.st.state / "started.tsv").write_text(f"MOD-0099\tek\t2026-12-10 08:00:00\t{os.getpid()}\n",
                                                    encoding="utf-8")
         result = self.st.run("run-once")
         self.assertIn("MOD-0023 · başlatılmaz: etkin oturum sınırı dolu (1/1)", result.stdout)
-        self.assertEqual([row[0] for row in self.st.starts()], ["MOD-0099"])
+        self.assertEqual(self.st.starts(), ["MOD-0099"])
 
     def test_rule8_ended_session_does_not_count(self):
         ended = subprocess.Popen([sys.executable, "-c", "pass"])
         ended.wait(timeout=30)
-        self.st.lane("0023", atama(), brif("modüle ek"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
         self.st.state.mkdir(parents=True)
         (self.st.state / "started.tsv").write_text(f"MOD-0099\tek\t2026-12-10 08:00:00\t{ended.pid}\n",
                                                    encoding="utf-8")
@@ -296,15 +394,26 @@ class EachRuleBlocks(Base):
         self.assertIn("başlatıldı · MOD-0023", result.stdout)
 
     def test_rule1_file_name_and_assignment_module_mismatch_not_started(self):
-        self.st.lane("0023", atama(module="MOD-0024"), brif("modüle ek"))
+        self.st.lane("0023", atama(module="MOD-0024"), kimlik("ek iş"))
         self.assertNotStarted(self.st.run("run-once"), "MOD-0023",
                               "dosya adındaki modül ile atamadaki modül uyuşmuyor")
+
+    def test_assignment_with_bad_time_not_started(self):
+        for when in ("9:00", "2026-13-40 25:61", "2026-12-16T09:00"):
+            self.st.lane("0023", atama(when=when), kimlik("ek iş"))
+            self.assertNotStarted(self.st.run("run-once"), "MOD-0023", "son atamanın zamanı okunamadı")
+
+    def test_short_assignment_line_is_named_not_a_crash(self):
+        self.st.lane("0023", "kule: · atama · 2026-12-10 09:00", kimlik("ek iş"))
+        result = self.st.run("run-once")
+        self.assertNotStarted(result, "MOD-0023", "son atama satırı okunamadı")
+        self.assertClean(result.stdout)
 
 
 class ModuleIds(Base):
     def test_malformed_module_ids_are_refused(self):
-        self.st.lane("12", atama(module="MOD-12"), brif("modüle ek"), name="mod-12.md")
-        self.st.lane("0023", atama(module="MOD-0023; x"), brif("modüle ek"))
+        self.st.lane("12", atama(module="MOD-12"), kimlik("ek iş", module="MOD-12"), name="mod-12.md")
+        self.st.lane("0023", atama(module="MOD-0023; x"), kimlik("ek iş"))
         result = self.st.run("run-once")
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("dosya mod-12.md · başlatılmaz: dosya adı lanes/mod-<4 hane>.md biçiminde değil", result.stdout)
@@ -315,12 +424,20 @@ class ModuleIds(Base):
             self.assertEqual(refused.returncode, 2, refused.stdout)
         self.assertEqual(self.st.rows(), [])
 
+    def test_command_for_refuses_unchecked_module_or_work_type(self):
+        start = ["x", "{mod}", "{kind}"]
+        self.assertEqual(station.command_for(start, "MOD-0023", "küçük"), ["x", "MOD-0023", "küçük"])
+        for module, kind in (("MOD-12", "ek"), ("MOD-0023; x", "ek"), ("MOD-0023\n", "ek"), ("MOD-0023", "ek iş"),
+                             ("MOD-0023", "sürüm"), ("MOD-0023", "$(id)")):
+            with self.assertRaises(station.LaunchError, msg=(module, kind)):
+                station.command_for(start, module, kind)
+
     def test_free_text_of_the_record_never_reaches_the_command(self):
         self.st.lane("0023",
                      atama(rest="sahibin sözüyle; ad: $(whoami) `id`"),
-                     brif('iş türü: modüle ek · "; rm -rf ~ # $(touch pwned) ${HOME} {prompt} {mod}'),
+                     brif('serbest · "; rm -rf ~ # $(touch pwned) ${HOME} {prompt} {mod}'),
                      "devamı yeni satırda: \"; rm -rf ~ # $(touch pwned2)",
-                     brif("belge · {name} · sürüm 1", when="2026-12-10 09:07"))
+                     kimlik("ek iş", name="Ad $(whoami) `id` {name}", rest=("\"; rm -rf ~ #", "${HOME}")))
         result = self.st.run("run-once")
         self.assertEqual(result.returncode, 0, result.stdout)
         launches = self.st.launches()
@@ -328,18 +445,68 @@ class ModuleIds(Base):
         self.assertEqual(launches[0]["argv"], [str(self.st.out), "MOD-0023", "ek", "DTN-EES-AT-MOD-0023",
                                                prompt("MOD-0023", "ek")])
         joined = "\n".join(launches[0]["argv"])
-        for piece in ("rm -rf", "$(", "`id`", "pwned", "${HOME}", "devamı", "whoami", "sürüm"):
+        for piece in ("rm -rf", "$(", "`id`", "pwned", "${HOME}", "devamı", "whoami", "Ad "):
             self.assertNotIn(piece, joined)
         self.assertNotIn("\n", "".join(launches[0]["argv"]))
         self.assertFalse((self.st.repo / "pwned").exists())
         self.assertNotIn("rm -rf", result.stdout)
 
 
+class StateFile(Base):
+    def test_state_file_not_writable_starts_nothing_and_exits_2(self):
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        self.st.state.mkdir(parents=True)
+        tsv = self.st.state / "started.tsv"
+        tsv.write_text("", encoding="utf-8")
+        tsv.chmod(stat.S_IRUSR)
+        self.addCleanup(tsv.chmod, stat.S_IRUSR | stat.S_IWUSR)
+        for _ in range(2):          # the next round does not start it either
+            result = self.st.run("run-once")
+            self.assertEqual(result.returncode, 2, result.stdout)
+            self.assertIn("durum dosyası (started.tsv) yazılamadı: hiçbir şey başlatılmadı", result.stdout)
+            self.assertClean(result.stdout)
+        time.sleep(0.5)
+        self.assertEqual(list(self.st.out.glob("launch-*.json")), [])
+
+    def test_unexpected_file_system_error_is_one_line_without_path(self):
+        out = io.StringIO()
+        hidden = str(Path.home() / "gizli-klasor" / "dosya")
+        with unittest.mock.patch.object(station, "cmd_check", side_effect=PermissionError(13, "izin yok", hidden)):
+            code = station.main(["check", "--config", str(self.st.config), "--record", str(self.st.record)], out)
+        self.assertEqual(code, 2)
+        lines = out.getvalue().splitlines()
+        self.assertEqual(len(lines), 1, lines)
+        self.assertIn("PermissionError", lines[0])
+        self.assertIn("~/gizli-klasor/dosya", lines[0])
+        self.assertNotIn(str(Path.home()) + "/", lines[0])
+        with unittest.mock.patch.object(station, "cmd_check", side_effect=OSError(5, "g/ç", "/opt/baska/yer")):
+            station.main(["check", "--config", str(self.st.config), "--record", str(self.st.record)], out)
+        self.assertIn("…/yer", out.getvalue())
+        self.assertNotIn("/opt/baska", out.getvalue())
+
+    def test_start_command_that_cannot_run_exits_2_and_module_stays_candidate(self):
+        good = list(self.st.settings["start"])
+        self.st.settings["start"] = [str(self.st.base / "olmayan-komut"), "{mod}"]
+        self.st.save()
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        result = self.st.run("run-once")
+        self.assertEqual(result.returncode, 2, result.stdout)
+        self.assertIn("BAŞLATMA · başlatma komutu çalışmadı (FileNotFoundError)", result.stdout)
+        self.assertClean(result.stdout)
+        self.assertEqual([row[3] for row in self.st.rows()], ["başlatılıyor", "başlatılamadı"])
+        self.assertEqual(self.st.starts(), [])
+        self.st.settings["start"] = good
+        self.st.save()
+        fixed = self.st.run("run-once")
+        self.assertIn("başlatıldı · MOD-0023", fixed.stdout)
+        self.assertEqual(len(self.st.launches()), 1)
+
+
 class SettingsAndSync(Base):
     def test_missing_start_exits_2_and_nothing_runs(self):
         del self.st.settings["start"]
         self.st.save()
-        self.st.lane("0023", atama(), brif("modüle ek"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
         result = self.st.run("run-once")
         self.assertEqual(result.returncode, 2, result.stdout)
         self.assertIn("AYAR · start yok", result.stdout)
@@ -362,7 +529,7 @@ class SettingsAndSync(Base):
         self.assertFalse(self.st.synced.exists())
 
     def test_record_folder_from_paths_file_first_line(self):
-        self.st.lane("0023", atama(), brif("modüle ek"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
         paths = self.st.base / "paths"
         paths.write_text(f"{self.st.record}\n{self.st.base / 'private'}\n{self.st.base / 'exchange'}\n",
                          encoding="utf-8")
@@ -373,25 +540,40 @@ class SettingsAndSync(Base):
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("MOD-0023 · başlatılır", result.stdout)
 
-    def test_sync_exit_4_starts_nothing_and_exits_3(self):
-        self.st.sync_exit(4)
-        self.st.lane("0023", atama(), brif("modüle ek"))
-        result = self.st.run("run-once")
-        self.assertEqual(result.returncode, 3, result.stdout)
-        self.assertIn("eşitleme başarısız (çıkış 4)", result.stdout)
+    def test_sync_exit_4_or_2_starts_nothing_and_exits_3(self):
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        for code in (4, 2):
+            self.st.sync_exit(code)
+            result = self.st.run("run-once")
+            self.assertEqual(result.returncode, 3, result.stdout)
+            self.assertIn(f"eşitleme başarısız (çıkış {code})", result.stdout)
+            self.assertEqual(self.st.starts(), [])
         self.assertTrue(self.st.synced.exists())
-        self.assertEqual(self.st.starts(), [])
 
     def test_sync_exit_3_goes_on(self):
         self.st.sync_exit(3)
-        self.st.lane("0023", atama(), brif("modüle ek"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
         result = self.st.run("run-once")
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("başlatıldı · MOD-0023", result.stdout)
 
+    def test_sync_exit_5_is_skipped_and_the_round_goes_on(self):
+        self.st.sync_exit(5)
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        result = self.st.run("run-once")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("eşitleme atlandı (başka örnek eşitliyor)", result.stdout)
+        self.assertIn("başlatıldı · MOD-0023", result.stdout)
+
+    def test_sync_output_goes_to_sync_log_not_to_the_screen(self):
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        result = self.st.run("run-once")
+        self.assertNotIn("SYNC-CIKTISI-7f3a", result.stdout)
+        self.assertIn("SYNC-CIKTISI-7f3a", (self.st.state / "sync.log").read_text(encoding="utf-8"))
+
     def test_check_neither_syncs_nor_starts_nor_writes(self):
-        self.st.lane("0023", atama(), brif("modüle ek"))
-        self.st.lane("0024", atama(code="G-07", module="MOD-0024"), brif("modüle ek"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        self.st.lane("0024", atama(code="G-07", module="MOD-0024"), kimlik("ek iş", module="MOD-0024"))
         result = self.st.run("check")
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("MOD-0023 · başlatılır · iş türü ek", result.stdout)
@@ -401,8 +583,9 @@ class SettingsAndSync(Base):
         self.assertEqual(list(self.st.out.glob("launch-*.json")), [])
 
     def test_record_bytes_unchanged_by_keeper(self):
-        self.st.lane("0023", atama(), brif("modüle ek"))
-        self.st.lane("0024", atama(module="MOD-0024", when="2026-12-11 09:00"), brif("küçük düzeltme"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        self.st.lane("0024", atama(module="MOD-0024", when="2026-12-11 09:00"),
+                     kimlik("küçük düzeltme", module="MOD-0024", when="2026-12-11 09:01"))
         before = self.st.digest()
         for args in (("check",), ("run-once",), ("status",), ("run-once",)):
             self.st.run(*args)
@@ -414,14 +597,15 @@ class Rounds(Base):
     def test_one_start_per_round_oldest_assignment_first(self):
         self.st.settings["max_active"] = 5
         self.st.save()
-        self.st.lane("0023", atama(when="2026-12-12 09:00"), brif("modüle ek", when="2026-12-12 09:01"))
-        self.st.lane("0024", atama(module="MOD-0024", when="2026-12-10 09:00"), brif("küçük düzeltme"))
+        self.st.lane("0023", atama(when="2026-12-12 09:00"), kimlik("ek iş", when="2026-12-12 09:01"))
+        self.st.lane("0024", atama(module="MOD-0024", when="2026-12-10 09:00"),
+                     kimlik("küçük düzeltme", module="MOD-0024"))
         first = self.st.run("run-once")
         self.assertIn("MOD-0023 · başlatılmaz: bu turda en eski atama önce (MOD-0024)", first.stdout)
-        self.assertEqual([row[0] for row in self.st.starts()], ["MOD-0024"])
+        self.assertEqual(self.st.starts(), ["MOD-0024"])
         second = self.st.run("run-once")
         self.assertIn("başlatıldı · MOD-0023", second.stdout)
-        self.assertEqual([row[0] for row in self.st.starts()], ["MOD-0024", "MOD-0023"])
+        self.assertEqual(self.st.starts(), ["MOD-0024", "MOD-0023"])
         self.assertEqual(len(self.st.launches(expected=2)), 2)
 
     def test_watch_max_rounds_ends(self):
@@ -433,16 +617,17 @@ class Rounds(Base):
     def test_watch_max_starts_stops_starting_but_loop_goes_on(self):
         self.st.settings["max_active"] = 5
         self.st.save()
-        self.st.lane("0023", atama(), brif("modüle ek"))
-        self.st.lane("0024", atama(module="MOD-0024", when="2026-12-11 09:00"), brif("küçük düzeltme"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
+        self.st.lane("0024", atama(module="MOD-0024", when="2026-12-11 09:00"),
+                     kimlik("küçük düzeltme", module="MOD-0024", when="2026-12-11 09:01"))
         result = self.st.run("watch", "--interval", "1", "--max-rounds", "3", "--max-starts", "1")
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("izleme bitti · 3 tur · 1 başlatma · tur sınırı", result.stdout)
         self.assertIn("MOD-0024 · başlatılmaz: bu izlemenin başlatma sınırı doldu", result.stdout)
-        self.assertEqual([row[0] for row in self.st.starts()], ["MOD-0023"])
+        self.assertEqual(self.st.starts(), ["MOD-0023"])
 
     def test_stop_file_present_watch_and_run_once_start_nothing(self):
-        self.st.lane("0023", atama(), brif("modüle ek"))
+        self.st.lane("0023", atama(), kimlik("ek iş"))
         self.st.state.mkdir(parents=True)
         (self.st.state / "stop").write_text("", encoding="utf-8")
         result = self.st.run("watch", "--interval", "1", "--max-rounds", "3")
@@ -490,8 +675,8 @@ class Status(Base):
     def test_status_shows_silent_start_and_leaks_no_name_or_path(self):
         person = "Ay" + "şe Ör" + "nek"
         address = "ayse.ornek" + "@" + "firma-ornek.test"
-        self.st.lane("0023", atama(rest=f"sahibin sözüyle; {person} {address}"), brif("modüle ek"))
-        self.st.lane("0024", atama(module="MOD-0024"), brif("küçük düzeltme"),
+        self.st.lane("0023", atama(rest=f"sahibin sözüyle; {person} {address}"), kimlik("ek iş"))
+        self.st.lane("0024", atama(module="MOD-0024"), kimlik("küçük düzeltme", module="MOD-0024"),
                      f"takım: · durum · 2026-12-10 10:00 · sohbet açıldı, {person} yazıyor")
         ended = subprocess.Popen([sys.executable, "-c", "pass"])
         ended.wait(timeout=30)
@@ -499,22 +684,113 @@ class Status(Base):
         fresh = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         self.st.state.mkdir(parents=True)
         (self.st.state / "started.tsv").write_text(
-            f"MOD-0023\tek\t{old}\t{ended.pid}\nMOD-0024\tküçük\t{old}\t{os.getpid()}\n"
-            f"MOD-0025\tek\t{fresh}\t{ended.pid}\n", encoding="utf-8")
+            f"MOD-0023\tek\t{old}\tbaşlatılıyor\nMOD-0023\tek\t{old}\t{ended.pid}\n"
+            f"MOD-0024\tküçük\t{old}\t{os.getpid()}\n"
+            f"MOD-0025\tek\t{fresh}\t{ended.pid}\nMOD-0026\tek\t{old}\tbaşlatılıyor\n"
+            f"MOD-0027\tek\t{old}\tbaşlatılıyor\nMOD-0027\tek\t{old}\tbaşlatılamadı\n", encoding="utf-8")
         result = self.st.run("status", load=None)
         self.assertEqual(result.returncode, 0, result.stdout)
         lines = result.stdout.splitlines()
-        first = next(line for line in lines if "MOD-0023" in line)
-        self.assertIn("süreç: bitti", first)
-        self.assertIn("takım girdisi: yok · başlatıldı ama kayda yazmadı: kişi baksın", first)
+        first = [line for line in lines if "MOD-0023" in line]
+        self.assertEqual(len(first), 1, first)
+        self.assertIn("süreç: bitti", first[0])
+        self.assertIn("takım girdisi: yok · başlatıldı ama kayda yazmadı: kişi baksın", first[0])
         second = next(line for line in lines if "MOD-0024" in line)
         self.assertIn("süreç: yaşıyor · takım girdisi: var", second)
         third = next(line for line in lines if "MOD-0025" in line)
         self.assertNotIn("kişi baksın", third)
+        fourth = next(line for line in lines if "MOD-0026" in line)
+        self.assertIn("pid yazılmadı (başlatma yarım kaldı)", fourth)
+        fifth = next(line for line in lines if "MOD-0027" in line)
+        self.assertTrue(fifth.startswith("başlatılamadı · MOD-0027"), fifth)
         self.assertIn("kod · G-06", result.stdout)
         self.assertIn("durum klasörü · ~/state/ees-station", result.stdout)
-        for leak in (person, address, "@", str(self.st.base), str(Path(self.st.base).resolve()), str(Path.home())):
+        for leak in (person, address, "@"):
             self.assertNotIn(leak, result.stdout)
+        self.assertClean(result.stdout)
+
+
+class Setup(unittest.TestCase):
+    """scripts/ees/station_setup.sh in a temporary --home; the clone comes from a local bare repository."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="ees-setup-")
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        self.home = self.base / "home"
+        self.home.mkdir()
+        self.env = dict(os.environ, HOME=str(self.home), PYTHONDONTWRITEBYTECODE="1", GIT_CONFIG_NOSYSTEM="1",
+                        GIT_TERMINAL_PROMPT="0")
+
+    def setup(self, code, remote):
+        return subprocess.run(["bash", str(SETUP), code, str(remote), "--home", str(self.home)],
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=self.env, timeout=120)
+
+    def snapshot(self):
+        return {str(path.relative_to(self.home)): (path.is_dir(), path.read_bytes() if path.is_file() else None)
+                for path in sorted(self.home.rglob("*"))}
+
+    def remote_with_records_branch(self):
+        remote = self.base / "remote.git"
+        subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True, env=self.env, timeout=60)
+        work = self.base / "work"
+        subprocess.run(["git", "init", "-q", str(work)], check=True, env=self.env, timeout=60)
+        (work / "ct.md").write_text("kule: · sohbet açılışı · 2026-12-01 09:00 · deneme\n", encoding="utf-8")
+        who = ["-c", "user.name=EES deneme", "-c", "user.email=" + "deneme" + "@" + "ornek.invalid"]
+        for args in (["add", "--", "ct.md"], who + ["commit", "-q", "-m", "kayıt"],
+                     ["push", "-q", str(remote), "HEAD:refs/heads/records"]):
+            subprocess.run(["git", "-C", str(work)] + args, check=True, env=self.env, timeout=60)
+        return remote
+
+    def test_bad_code_is_refused_and_nothing_is_made(self):
+        for code in ("g-06", "G-06x", "G6", "ABCD-01", "G-06\n"):
+            result = self.setup(code, self.base / "remote.git")
+            self.assertNotEqual(result.returncode, 0, (code, result.stdout))
+            self.assertIn("DUR · istasyon kodu biçimi", result.stdout)
+            self.assertEqual(self.snapshot(), {}, code)
+
+    def test_existing_paths_file_stops_and_changes_nothing(self):
+        ees = self.home / ".config" / "ees"
+        ees.mkdir(parents=True)
+        (ees / "paths").write_text("~/kayit\n~/ozel\n~/degisim\n", encoding="utf-8")
+        before = self.snapshot()
+        result = self.setup("G-06", self.base / "remote.git")
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("bu bilgisayarda düzen kurulu görünüyor", result.stdout)
+        self.assertEqual(self.snapshot(), before)
+
+    @unittest.skipUnless(RECORD_SYNC.exists(), "scripts/ees/record_sync.py bu ağaçta yok (başka işçinin işi): "
+                                               "kurulumun kopyalama adımı birleştirme kopyasında koşar")
+    def test_happy_path_sets_up_paths_record_and_settings_without_start(self):
+        remote = self.remote_with_records_branch()
+        result = self.setup("G-06", remote)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        ees = self.home / ".config" / "ees"
+        self.assertEqual((ees / "paths").read_text(encoding="utf-8"),
+                         "~/.config/ees/records\n~/.config/ees/private\n~/EES-exchange\n")
+        self.assertTrue((ees / "private").is_dir())
+        self.assertTrue((self.home / "EES-exchange").is_dir())
+        self.assertTrue((ees / "records").is_dir())
+        settings = json.loads((ees / "station.json").read_text(encoding="utf-8"))
+        self.assertEqual(settings, {"code": "G-06", "repo": str(REPO_ROOT.resolve()),
+                                    "state_dir": str(self.home / ".local" / "state" / "ees-station")})
+        self.assertNotIn("start", settings)
+        self.assertEqual(result.stdout.strip().splitlines()[-1],
+                         "Başlatma komutu henüz ayarlı değil: bekçi hiçbir şey başlatmaz")
+        check = subprocess.run([sys.executable, "-B", str(TOOL), "check", "--config", str(ees / "station.json"),
+                                "--record", str(ees / "records")], stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, text=True, env=self.env, timeout=60)
+        self.assertEqual(check.returncode, 2, check.stdout)
+        self.assertIn("start yok", check.stdout)
+
+    @unittest.skipUnless(RECORD_SYNC.exists(), "scripts/ees/record_sync.py bu ağaçta yok (başka işçinin işi): "
+                                               "kurulumun kopyalama adımı birleştirme kopyasında koşar")
+    def test_missing_remote_stops_with_nonzero_exit_and_deletes_nothing(self):
+        result = self.setup("G-06", self.base / "olmayan-uzak.git")
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("kayıt deposu kopyalanamadı", result.stdout)
+        self.assertTrue((self.home / ".config" / "ees" / "paths").exists())
+        self.assertFalse((self.home / ".config" / "ees" / "station.json").exists())
 
 
 if __name__ == "__main__":
