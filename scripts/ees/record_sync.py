@@ -75,19 +75,23 @@ never run in the record folder (clone's first checkout into an empty folder is t
      `git merge-tree --write-tree` (union from the checked .gitattributes) and `git commit-tree` with both parents,
      the tool's identity and the message `git merge` wrote before; a conflict there is exit 4, no file changed;
   2. for EVERY path that differs between HEAD and M, before anything is written: the local file must begin with
-     its content in HEAD (H) or already with its content in M (N); one that does not (someone edited it in
-     between) means no file changes in this round: what is local is recorded again and the merge recomputed, at
+     its content in HEAD (H); one that does not (someone edited it in between) means no file changes in this
+     round: what is local is recorded again and the merge recomputed, at
      most 3 merges per sync (MERGE_ATTEMPTS, shared by all push attempts), then exit 3 "BEKLİYOR · kayıt o sırada
      yazılıyordu", which does not stop watch;
   3. `.git/ees-merge-pending` (0600, created exclusively) gets the old HEAD and M;
   4. every changed path, reached without following a link (an open folder for each part, O_NOFOLLOW, a regular
      file with one name; a missing folder is made; a name in a folder on the way that differs from the path's
-     part only in case or Unicode form refuses, exit 2, nothing written there): a file that begins with N is left; when N continues H, only
-     the rest of N is appended, in one O_APPEND write (a line feed first when lines added here end without one);
-     otherwise N plus the lines added here but not recorded yet is written to a file in .git, what came to the old
+     part only in case or Unicode form refuses, exit 2, nothing written there): when N (the content in M) continues H,
+     only the rest of N is appended, in one O_APPEND write (a line feed first when lines added here end without
+     one); otherwise (a line the remote removed or changed, a cut-off tail included: S17 F1) N plus the lines
+     added here but not recorded yet is written to a file in .git, what came to the old
      file meanwhile is added, the file is put in place with os.replace (keeping the old mode), and what is still
      written into the old file is carried to the end of the new one until nothing came for 300 ms (at most 3 s);
-     a file M adds is created exclusively (made here meanwhile: handled as a file whose H is empty);
+     a file M adds is created exclusively (made here meanwhile: handled as a file whose H is empty); a file
+     edited after step 2 (no longer beginning with H) gets the three-way union of its own bytes, H and N
+     (`git merge-file --union`, no line of either side dropped) put in place the same way (S17 F2); content git
+     cannot merge line by line is exit 4 naming the file, the note stays;
   5. `git read-tree M` (the index only) and `git update-ref refs/heads/records M <old HEAD>`, then the pending
      file goes. A record file that cannot be written (disk full, no permission) ends with exit 2 and one line: a
      part may have been written, a person looks; the note stays and nothing repairs that part.
@@ -97,8 +101,12 @@ never run in the record folder (clone's first checkout into an empty folder is t
      second the remote's tracking commit or an ancestor of it, and M's tree is that merge computed again (same
      merge-tree, same .gitattributes check). Checked before any file is touched; anything else is exit 4 and
      nothing changes, the note stays: a note cannot wind the branch back, drop a local commit that was not sent or
-     bring in a commit the remote never had. A finished note reports the lines the remote removed or changed like
-     any merge. A pending file that is not two full object ids is exit 2.
+     bring in a commit the remote never had. When the note is finished, a file counts as done only where that is
+     unambiguous: the rest of N found after H (append), or the file beginning with N while not with H
+     (replacement); a file edited meanwhile gets the union of step 4, so an edit never blocks the note for good
+     (no endless exit 3). A finished note reports the lines the remote removed or changed like any merge; the
+     lines removed or changed by every local commit a sync makes (a refresh during the merge included) are
+     counted into one warning (S17 F3). A pending file that is not two full object ids is exit 2.
   git older than 2.38 (no merge-tree --write-tree) is refused before anything is done.
 REPOSITORY SETTINGS, written by init and clone and restored at the start of every sync: core.symlinks=false,
 core.protectHFS=true, core.protectNTFS=true, remote.origin.tagOpt=--no-tags, remote.origin.fetch limited to
@@ -980,9 +988,10 @@ def blob(folder, object_id):
     return git(folder, "cat-file", "blob", object_id, raw=True).out if object_id else b""
 
 
-def plan_update(folder, old, new):
+def plan_update(folder, old, new, resume=False):
     """C1, for every changed path before anything is written: [(path, H, N)], or None when a local file does not
-    begin with its content in `old` (someone edited it in between): then no file is changed in this round."""
+    begin with its content in `old` (someone edited it in between): then no file is changed in this round. When a
+    note is resumed nothing is refused here: an edited file gets the three-way union in update_file (S17 F2)."""
     plan = []
     for path, old_id, new_id in changed_paths(folder, old, new):
         recorded, merged = blob(folder, old_id), blob(folder, new_id)
@@ -995,7 +1004,7 @@ def plan_update(folder, old, new):
                         local = read_from(fd, 0)
                     finally:
                         os.close(fd)
-                    if not (local.startswith(merged) or local.startswith(recorded)):
+                    if not resume and not local.startswith(recorded):
                         return None
             finally:
                 parent.close()
@@ -1008,17 +1017,17 @@ def swap_in(source, parent, name):
     parent.replace(source, name)
 
 
-def replace_file(folder, parent, name, fd, local, recorded, merged):
-    """C4: the merged content plus what was added here and is not recorded yet, put in place atomically; what is
-    written to the old file before and after the swap goes to the end of the new one."""
+def replace_file(folder, parent, name, fd, content, copied):
+    """C4: `content` (the merged content plus what was added here and is not recorded yet) put in place atomically;
+    what is written to the old file after its first `copied` bytes, before and after the swap, goes to the end of
+    the new one."""
     mode = stat.S_IMODE(os.fstat(fd).st_mode)
     _temporary[0] += 1
     temporary = git_dir(folder) / f"ees-sync-new-{os.getpid()}-{_temporary[0]}"
     out = os.open(temporary, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_APPEND | NOFOLLOW | BINARY, 0o600)
     swapped = False
     try:
-        write_all(out, merged + local[len(recorded):])
-        copied = len(local)
+        write_all(out, content)
         for _ in range(COPY_ROUNDS):
             more = read_from(fd, copied)
             if not more:
@@ -1055,9 +1064,41 @@ def replace_file(folder, parent, name, fd, local, recorded, merged):
                 pass
 
 
+def union_of(folder, path, local, recorded, merged):
+    """S17 F2: the three-way union of one file (this computer's bytes, its recorded content, the merged content),
+    computed by `git merge-file --union` on copies in .git: no line of either side is dropped."""
+    _temporary[0] += 1
+    stem = git_dir(folder) / f"ees-sync-3-{os.getpid()}-{_temporary[0]}"
+    names = []
+    try:
+        for suffix, data in (("yerel", local), ("kayitli", recorded), ("birlesik", merged)):
+            target = f"{stem}-{suffix}"
+            fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | NOFOLLOW | BINARY, 0o600)
+            names.append(target)
+            try:
+                write_all(fd, data)
+            finally:
+                os.close(fd)
+        done = git(folder, "merge-file", "--union", "-p", *names, raw=True, check=False)
+    finally:
+        for target in names:
+            try:
+                os.unlink(target)
+            except OSError:
+                pass
+    if done.code != 0:
+        raise Stop(CONFLICT, f"ÇAKIŞMA · {path} birleştirilemedi (birleşmeyen içerik); yarım kalma notu yerinde, "
+                             "hiçbir şey gönderilmedi",
+                   "neden: dosya elle düzenlenmiş ve satır satır birleşmiyor; kişi dosyayı düzeltip yeniden eşitler")
+    return done.out
+
+
 def update_file(folder, path, recorded, merged, resume):
-    """C2-C5 for one path. A file that no longer begins with its recorded content (nor with the merged one) leaves
-    the rest to the next round: the pending note stays and that round goes on from here."""
+    """C2-C5 for one path. In an ordinary round the local file begins with its recorded content (H): the rest of the
+    merged content (N) is appended when N continues H, otherwise N plus what was added here replaces the file (so
+    a line the remote removed is removed here too, S17 F1). Only when a note is resumed may a file count as done
+    (the appended rest found after H, or the file beginning with N when N does not continue H). A file edited in
+    between (not by appending) gets the three-way union of its three versions (S17 F2)."""
     parent, name = open_parent(folder, path, create=True)
     try:
         fd = open_record(parent, name)
@@ -1076,11 +1117,11 @@ def update_file(folder, path, recorded, merged, resume):
                 return
         try:
             local = read_from(fd, 0)
-            if local.startswith(merged):
-                return
-            if not local.startswith(recorded):
-                raise Stop(OFFLINE, WRITING)
-            if merged.startswith(recorded):
+            appending = merged.startswith(recorded)
+            if local.startswith(recorded):
+                if not appending:
+                    replace_file(folder, parent, name, fd, merged + local[len(recorded):], len(local))
+                    return
                 added = merged[len(recorded):]
                 if resume and local.find(added, len(recorded)) >= 0:
                     return                   # appended before the interruption
@@ -1090,8 +1131,10 @@ def update_file(folder, path, recorded, merged, resume):
                     if read_from(fd, size - 1)[:1] != b"\n":
                         data = b"\n" + added
                 write_all(fd, data)
+            elif resume and not appending and local.startswith(merged):
+                return                       # replaced before the interruption
             else:
-                replace_file(folder, parent, name, fd, local, recorded, merged)
+                replace_file(folder, parent, name, fd, union_of(folder, path, local, recorded, merged), len(local))
         finally:
             os.close(fd)
     finally:
@@ -1183,17 +1226,19 @@ def finish_pending(folder):
     if now != old or not note_fits(folder, old, new):
         raise Stop(CONFLICT, PENDING_BROKEN, "neden: not ne ileri sarma ne de uzakla birleştirme; kişi bakar")
     check_incoming(folder, new, where="yarım kalmış birleştirmede", what="tamamlanmadı")
-    plan = plan_update(folder, old, new)
-    if plan is None:
-        raise Stop(OFFLINE, WRITING)
+    plan = plan_update(folder, old, new, resume=True)
     apply_merge(folder, old, new, plan, resume=True)
     return deleted_lines(folder, f"{old}..{new}")
 
 
 def refresh_local(folder, station):
+    """Records what was written in between; returns the lines that commit removed or changed (S17 F3)."""
+    before = head(folder)
     paths, _, _ = check_local(folder)
-    if stage(folder, paths):
-        commit(folder, station)
+    if not stage(folder, paths):
+        return 0
+    commit(folder, station)
+    return deleted_lines(folder, f"{before}..HEAD") if before else 0
 
 
 def merge_tree(folder, ours, theirs):
@@ -1222,9 +1267,10 @@ def merged_commit(folder, station, before):
                station=station).out.strip()
 
 
-def merge(folder, station, attempts):
+def merge(folder, station, counts):
     """Checks the incoming tree, then merges it into the files one by one; returns the lines the incoming change
-    removed or changed. attempts: [merges computed in this sync], shared by all push attempts (E)."""
+    removed or changed. counts["attempts"]: merges computed in this sync, shared by all push attempts (E);
+    counts["local"]: lines removed or changed by this sync's own local commits (S17 F3)."""
     if not has_ref(folder, REMOTE_REF):
         return 0
     while True:
@@ -1243,10 +1289,10 @@ def merge(folder, station, attempts):
         plan = plan_update(folder, before, new)
         if plan is not None:
             break
-        attempts[0] += 1
-        if attempts[0] >= MERGE_ATTEMPTS:
+        counts["attempts"] += 1
+        if counts["attempts"] >= MERGE_ATTEMPTS:
             raise Stop(OFFLINE, WRITING)
-        refresh_local(folder, station)          # what was written in between is recorded, then merged again
+        counts["local"] += refresh_local(folder, station)   # what was written in between, recorded and counted
     apply_merge(folder, before, new, plan)
     return deleted_lines(folder, f"{before}..{new}")
 
@@ -1369,10 +1415,15 @@ def incoming_note(count):
     return f"uyarı · uzaktan {count} satır silindi/değişti (kayıt yalnız sona ekler; engellenmedi)"
 
 
-def send(folder, station, notes, scan=None):
+def local_note(count):
+    return f"uyarı · {count} satır silindi/değişti (kayıt yalnız sona ekler; engellenmedi)"
+
+
+def send(folder, station, notes, scan=None, counts=None):
     """Steps 3-5 with at most PUSH_ATTEMPTS attempts. Returns (code, result line)."""
     incoming = [0]
-    attempts = [0]
+    counts = counts if counts is not None else {"local": 0}
+    counts.setdefault("attempts", 0)
     offline = (OFFLINE, "BEKLİYOR · uzak depo yok ya da ağ yok; kayıt yerelde duruyor, sonraki eşitlemede gider")
     try:
         for _ in range(PUSH_ATTEMPTS):
@@ -1382,7 +1433,7 @@ def send(folder, station, notes, scan=None):
             if state == "offline":
                 return offline
             if state == "ok":
-                incoming[0] += merge(folder, station, attempts)
+                incoming[0] += merge(folder, station, counts)
                 if head_exists(folder) and head(folder) == git(folder, "rev-parse", REMOTE_REF).out.strip():
                     write_last(folder)
                     return OK, "TAMAM · eşit; gönderilecek kayıt yok"
@@ -1399,6 +1450,8 @@ def send(folder, station, notes, scan=None):
     finally:
         if incoming[0]:
             notes.append(incoming_note(incoming[0]))
+        if counts["local"]:
+            notes.append(local_note(counts["local"]))
 
 
 # ------------------------------------------------------------------------------------------------------ commands
@@ -1410,7 +1463,7 @@ def notes_for(foreign, removed, skipped=0):
         notes.append(f"uyarı · {foreign} izinsiz dosya eklenmedi (yalnız ct.md, lanes/, inboxes/, carry/, "
                      "requests/, .gitattributes eşitlenir)")
     if removed:
-        notes.append(f"uyarı · {removed} satır silindi/değişti (kayıt yalnız sona ekler; engellenmedi)")
+        notes.append(local_note(removed))
     return notes
 
 
@@ -1585,8 +1638,10 @@ def sync_once(folder, args, notes):
     paths, foreign, skipped = check_local(folder)
     if stage(folder, paths):
         commit(folder, station)
-    notes.extend(notes_for(foreign, removed_here(folder), skipped))
-    code, line = send(folder, station, notes, scan=args.scan)
+    notes.extend(notes_for(foreign, 0, skipped))
+    # S17 F3: the local count goes on with every commit this sync makes later (a refresh during the merge)
+    counts = {"local": removed_here(folder), "attempts": 0}
+    code, line = send(folder, station, notes, scan=args.scan, counts=counts)
     raise Stop(code, line)
 
 

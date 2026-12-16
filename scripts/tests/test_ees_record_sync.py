@@ -1761,6 +1761,237 @@ class PendingNoteTests(LocalWriterCase):
         self.assertIn("yarım kalmış birleştirme notu: evet", text)
 
 
+class BlindReviewTests(LocalWriterCase):
+    """S17: what the blind review found (F1-F3) and the rules that had no deterministic test (F4)."""
+
+    def before_the_files(self, action):
+        """action runs after the note is written, before the first record file is touched."""
+        real = self.tool.write_pending
+
+        def hooked(*args):
+            real(*args)
+            action()
+        self.hook("write_pending", hooked)
+
+    def after_file(self, path, action):
+        real = self.tool.update_file
+
+        def hooked(folder, current, *args):
+            real(folder, current, *args)
+            if current == path:
+                action()
+        self.hook("update_file", hooked)
+
+    def cut_at_read_tree(self):
+        real = self.tool.git
+
+        def wrapped(folder, *args, **kwargs):
+            if args and args[0] == "read-tree":
+                raise Cut()
+            return real(folder, *args, **kwargs)
+        self.hook("git", wrapped)
+
+    def edit_first_line(self, station, path, word):
+        text = station.read(path).split("\n", 1)
+        station.write(path, f"{text[0]} {word}\n{text[1]}")
+
+    def a_and_b_append_to_ct(self):
+        """ct.md: A's merge appends (A1 recorded, B1 comes); lanes/mod-0001.md: only B added."""
+        self.b.append("ct.md", "- B1")
+        self.b.append("lanes/mod-0001.md", "- B lane")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.a.append("ct.md", "- A1")
+
+    # F1 -------------------------------------------------------------------------------------------------------
+    def test_f1_a_line_the_remote_removed_at_the_end_is_removed_here_and_not_sent_back(self):
+        self.b.write("ct.md", "# kule kaydı\n")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)
+        self.assertIn("uyarı · uzaktan 1 satır silindi/değişti", text)
+        self.assertEqual(self.a.read("ct.md"), "# kule kaydı\n")
+        self.assertEqual(self.a.git("status", "--porcelain").strip(), "")
+        self.a.append("ct.md", "- A sonra")
+        self.assertEqual(self.sync_in(self.a)[0], 0)
+        self.assertEqual(self.world.remote_file("ct.md"), "# kule kaydı\n- A sonra\n")
+
+    # F2 -------------------------------------------------------------------------------------------------------
+    def test_f2_an_edit_after_an_appended_file_is_merged_line_by_line(self):
+        self.a_and_b_append_to_ct()
+
+        def edit():
+            self.edit_first_line(self.a, "lanes/mod-0001.md", "DÜZELTİLDİ")
+            self.a.append("lanes/mod-0001.md", "- A yeni")
+        self.after_file("ct.md", edit)
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)
+        self.assertFalse(self.pending(self.a).exists())
+        self.assertEqual(self.a.read("ct.md"), "# kule kaydı\n- ilk satır\n- A1\n- B1\n")
+        lane = self.a.read("lanes/mod-0001.md")
+        self.assertTrue(lane.startswith("# takım DÜZELTİLDİ\n"), lane)
+        self.assert_once(lane, "- açıldı", "- A yeni", "- B lane")
+        self.unhook()
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)
+        self.assertIn("satır silindi/değişti", text)                     # the edit is reported
+        self.assert_once(self.world.remote_file("lanes/mod-0001.md"), "# takım DÜZELTİLDİ", "- A yeni", "- B lane")
+
+    def test_f2_an_edit_after_a_replaced_file_is_merged_line_by_line(self):
+        self.b_gets_a_reordered_file()                     # B: ct.md replaced, then lanes/mod-0001.md appended
+
+        def edit():
+            self.edit_first_line(self.b, "lanes/mod-0001.md", "DÜZELTİLDİ")
+            self.b.append("lanes/mod-0001.md", "- B yeni")
+        self.after_file("ct.md", edit)
+        code, text = self.sync_in(self.b)
+        self.assertEqual(code, 0, text)
+        self.assertFalse(self.pending(self.b).exists())
+        self.assert_once(self.b.read("ct.md"), "- A1", "- B1")
+        lane = self.b.read("lanes/mod-0001.md")
+        self.assertTrue(lane.startswith("# takım DÜZELTİLDİ\n"), lane)
+        self.assert_once(lane, "- açıldı", "- A lane", "- B lane", "- B yeni")
+
+    def test_f2_the_edited_file_itself_being_replaced_keeps_every_line_once(self):
+        self.b_gets_a_reordered_file()
+
+        def edit():
+            self.edit_first_line(self.b, "ct.md", "düzeltildi")
+            self.b.append("ct.md", "- B yeni")
+        self.before_the_files(edit)
+        code, text = self.sync_in(self.b)
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.b.read("ct.md"), "# kule kaydı düzeltildi\n- ilk satır\n- A1\n- B1\n- B yeni\n")
+
+    def test_f2_a_valid_note_and_an_edit_with_a_new_line_finish_in_one_sync(self):
+        self.b.append("ct.md", "- UZAK-SATIR")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.a.git("fetch", "-q", "origin")
+        here = self.a.head()
+        remote = self.a.git("rev-parse", "refs/remotes/origin/records").strip()
+        self.pending(self.a).write_text(f"{here}\n{remote}\n", encoding="utf-8")
+        self.edit_first_line(self.a, "ct.md", "DÜZELTME")
+        self.a.append("ct.md", "- A-YENI-SATIR")
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)
+        self.assertIn("satır silindi/değişti", text)
+        self.assertFalse(self.pending(self.a).exists())
+        for where in (self.a.read("ct.md"), self.world.remote_file("ct.md")):
+            self.assert_once(where, "# kule kaydı DÜZELTME", "- UZAK-SATIR", "- A-YENI-SATIR", "- ilk satır")
+
+    def test_f2_a_resumed_replacement_edited_afterwards_keeps_every_line_once(self):
+        self.b_gets_a_reordered_file()
+        real = self.tool.update_file
+        calls = []
+
+        def update(*args):
+            calls.append(args[1])
+            if len(calls) == 2:
+                raise Cut()
+            return real(*args)
+        self.hook("update_file", update)
+        with self.assertRaises(Cut):
+            self.sync_in(self.b)
+        self.unhook()
+        self.edit_first_line(self.b, "ct.md", "düzeltildi")
+        self.b.append("ct.md", "- B yeni")
+        code, text = self.sync_in(self.b)
+        self.assertEqual(code, 0, text)
+        self.assert_once(self.b.read("ct.md"), "# kule kaydı düzeltildi", "- A1", "- B1", "- B yeni")
+        self.assert_once(self.b.read("lanes/mod-0001.md"), "- A lane", "- B lane")
+
+    # F3 -------------------------------------------------------------------------------------------------------
+    def test_f3_an_edit_recorded_during_the_merge_is_reported(self):
+        self.a_and_b_append_to_ct()
+        done = []
+
+        def edit():
+            if not done:
+                done.append(1)
+                self.edit_first_line(self.a, "ct.md", "arada")
+        self.after_merge_is_computed(edit)
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)
+        self.assertIn("uyarı · 1 satır silindi/değişti", text)
+        self.assertTrue(self.world.remote_file("ct.md").startswith("# kule kaydı arada\n"))
+
+    # F4 -------------------------------------------------------------------------------------------------------
+    def test_f4_a_resumed_append_found_after_unrecorded_lines_is_not_written_twice(self):
+        self.a_and_b_append_to_ct()
+        self.after_merge_is_computed(lambda: self.a.append("ct.md", "- A geç"))
+        self.cut_at_read_tree()
+        with self.assertRaises(Cut):
+            self.sync_in(self.a)
+        self.unhook()
+        self.assertEqual(self.a.read("ct.md"), "# kule kaydı\n- ilk satır\n- A1\n- A geç\n- B1\n")
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.a.read("ct.md"), "# kule kaydı\n- ilk satır\n- A1\n- A geç\n- B1\n")
+
+    def test_f4_lines_added_here_without_a_line_feed_get_one_before_the_append(self):
+        self.a_and_b_append_to_ct()
+
+        def half():
+            with open(self.a.folder / "ct.md", "a", encoding="utf-8") as handle:
+                handle.write("- yarım")
+        self.after_merge_is_computed(half)
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.a.read("ct.md"), "# kule kaydı\n- ilk satır\n- A1\n- yarım\n- B1\n")
+
+    def test_f4_a_record_file_that_got_a_second_name_in_between_is_refused(self):
+        self.a_and_b_append_to_ct()
+        outside = self.world.base / "dis-ikinci-ad.md"
+
+        def link():
+            try:
+                os.link(self.a.folder / "ct.md", outside)
+            except OSError:
+                self.skipTest("bu dosya sistemi sert bağ kuramıyor")
+        self.after_merge_is_computed(link)
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 2, text)
+        self.assertIn("bağ, sert bağ ya da düzenli olmayan dosya", text)
+        self.assertNotIn("- B1", outside.read_text(encoding="utf-8"))
+        self.assertFalse(self.pending(self.a).exists())
+
+    @unittest.skipIf(os.name == "nt", "POSIX file modes")
+    def test_f4_a_replaced_file_keeps_its_mode(self):
+        self.b_gets_a_reordered_file()
+        (self.b.folder / "ct.md").chmod(0o640)
+        code, text = self.sync_in(self.b)
+        self.assertEqual(code, 0, text)
+        self.assertEqual(stat_mode(self.b.folder / "ct.md"), 0o640)
+
+    def test_f4_a_replaced_file_keeps_lines_added_here_and_not_recorded(self):
+        self.b_gets_a_reordered_file()
+        self.after_merge_is_computed(lambda: self.b.append("ct.md", "- B kayıtsız"))
+        code, text = self.sync_in(self.b)
+        self.assertEqual(code, 0, text)
+        self.assertEqual(self.b.read("ct.md"), "# kule kaydı\n- ilk satır\n- A1\n- B1\n- B kayıtsız\n")
+
+    def test_f4_a_branch_moved_in_between_is_not_overwritten(self):
+        self.a_and_b_append_to_ct()
+        real = self.tool.git
+        moved = []
+
+        def wrapped(folder, *args, **kwargs):
+            if args and args[0] == "update-ref" and self.tool.BRANCH_REF in args and not moved:
+                tree = self.a.git("rev-parse", "HEAD^{tree}").strip()
+                elsewhere = self.a.git("commit-tree", tree, "-p", "HEAD", "-m", "başka yer").strip()
+                self.a.git("update-ref", "refs/heads/records", elsewhere)
+                moved.append(elsewhere)
+            return real(folder, *args, **kwargs)
+        self.hook("git", wrapped)
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 2, text)
+        self.assertEqual(self.a.head(), moved[0])
+        self.assertTrue(self.pending(self.a).exists())
+
+
+def stat_mode(path):
+    return os.stat(path).st_mode & 0o777
+
+
 class LocalWriterRaceTests(SyncCase):
     """S15 F: two chats append to the same file without a lock while both computers sync (about 6 s)."""
 
