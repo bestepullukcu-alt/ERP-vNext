@@ -12,6 +12,7 @@ import io
 import json
 import os
 import shlex
+import shutil
 import stat
 import subprocess
 import sys
@@ -908,12 +909,45 @@ class Setup(unittest.TestCase):
         self.home = self.base / "home"
         self.home.mkdir()
         self.ees = self.home / ".config" / "ees"
-        self.env = dict(os.environ, HOME=str(self.home), PYTHONDONTWRITEBYTECODE="1", GIT_CONFIG_NOSYSTEM="1",
-                        GIT_TERMINAL_PROMPT="0")
+        # a narrow PATH: python3 of this test and the system folders; no claude can be found by accident
+        tools = self.base / "tools"
+        tools.mkdir()
+        os.symlink(sys.executable, str(tools / "python3"))
+        self.path = os.pathsep.join([str(tools), "/usr/bin", "/bin", "/usr/sbin", "/sbin"])
+        if shutil.which("claude", path=self.path):
+            self.skipTest("bu bilgisayarın sistem klasörlerinde claude var: dar PATH kurulamadı")
+        self.env = dict(os.environ, HOME=str(self.home), PATH=self.path, PYTHONDONTWRITEBYTECODE="1",
+                        GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0")
+        self.script = SETUP
+        self.screen = "/usr/bin/screen" if os.access("/usr/bin/screen", os.X_OK) else shutil.which("screen",
+                                                                                                    path=self.path)
 
-    def setup(self, code, remote):
-        return subprocess.run(["bash", str(SETUP), code, str(remote), "--home", str(self.home)],
+    def setup(self, code, remote, *extra):
+        return subprocess.run(["bash", str(self.script), code, str(remote), "--home", str(self.home), *extra],
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=self.env, timeout=120)
+
+    def fake_claude(self, path=None, mode=0o755):
+        path = Path(path or self.base / "fake-bin" / "claude")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")      # never run: the setup only checks it
+        path.chmod(mode)
+        return path
+
+    def stub_clone_layout(self):
+        """A copy of the setup script in a temporary repository layout whose record_sync.py only runs `git clone`
+        of the records branch: the whole setup runs in a tree that has no record_sync.py yet."""
+        layout = self.base / "layout"
+        (layout / "scripts" / "ees").mkdir(parents=True)
+        shutil.copy2(str(SETUP), str(layout / "scripts" / "ees" / "station_setup.sh"))
+        (layout / "scripts" / "ees" / "record_sync.py").write_text(
+            "import subprocess, sys\n"
+            "args = sys.argv[1:]\n"
+            "assert args[0] == 'clone'\n"
+            "remote, record = args[args.index('--remote') + 1], args[args.index('--record') + 1]\n"
+            "sys.exit(subprocess.run(['git', 'clone', '-q', '-b', 'records', remote, record]).returncode)\n",
+            encoding="utf-8")
+        self.script = layout / "scripts" / "ees" / "station_setup.sh"
+        return layout
 
     def snapshot(self):
         return {str(path.relative_to(self.home)): (path.is_dir(), stat.S_IMODE(os.lstat(str(path)).st_mode),
@@ -976,11 +1010,35 @@ class Setup(unittest.TestCase):
         self.assertEqual(self.mode(self.ees), 0o755)
         self.assertEqual(self.mode(self.ees / "private"), 0o700)
 
-    @unittest.skipUnless(RECORD_SYNC.exists(), "scripts/ees/record_sync.py bu ağaçta yok (başka işçinin işi): "
-                                               "kurulumun kopyalama adımı birleştirme kopyasında koşar")
-    def test_happy_path_sets_up_paths_record_and_settings_without_start(self):
-        remote = self.remote_with_records_branch()
-        result = self.setup("G-06", remote)
+    def discovery_line(self, result):
+        return next(line for line in result.stdout.splitlines() if line.startswith("2/7 · araçlar:"))
+
+    def test_bad_claude_option_stops_before_anything_is_written(self):
+        not_executable = self.fake_claude(self.base / "plain" / "claude", mode=0o644)
+        folder = self.base / "a-folder"
+        folder.mkdir()
+        for value in ("claude", "bin/claude", str(self.base / "olmayan" / "claude"), str(not_executable), str(folder)):
+            result = self.setup("G-06", self.base / "remote.git", "--claude", value)
+            self.assertNotEqual(result.returncode, 0, (value, result.stdout))
+            self.assertIn("Claude komut satırı aracı bulunamadı: --claude mutlak ve çalıştırılabilir bir dosya olmalı",
+                          result.stdout)
+            self.assertEqual(self.snapshot(), {}, value)
+
+    def test_tools_found_in_order_claude_option_path_then_home_local_bin(self):
+        given = self.fake_claude()
+        line = self.discovery_line(self.setup("G-06", self.base / "remote.git", "--claude", str(given)))
+        self.assertEqual(line, f"2/7 · araçlar: claude {given} · screen {self.screen}")
+        line = self.discovery_line(self.setup("G-06", self.base / "remote.git"))
+        self.assertEqual(line, f"2/7 · araçlar: claude bulunamadı · screen {self.screen}")
+        local = self.fake_claude(self.home / ".local" / "bin" / "claude")
+        line = self.discovery_line(self.setup("G-06", self.base / "remote.git"))
+        self.assertEqual(line, f"2/7 · araçlar: claude {local} · screen {self.screen}")
+
+    def check_with(self, settings_path):
+        return subprocess.run([sys.executable, "-B", str(TOOL), "check", "--config", str(settings_path), "--load", "1"],
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=self.env, timeout=60)
+
+    def assert_set_up(self, result, repo):
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertEqual((self.ees / "paths").read_text(encoding="utf-8"),
                          "~/.config/ees/records\n~/.config/ees/private\n~/EES-exchange\n")
@@ -990,18 +1048,59 @@ class Setup(unittest.TestCase):
         self.assertTrue((self.home / "EES-exchange").is_dir())
         self.assertTrue((self.ees / "records").is_dir())
         settings = json.loads((self.ees / "station.json").read_text(encoding="utf-8"))
-        self.assertEqual(settings, {"code": "G-06", "repo": str(REPO_ROOT.resolve()),
-                                    "state_dir": str(self.home / ".local" / "state" / "ees-station"),
-                                    "record": str(self.ees / "records")})
-        lines = result.stdout.strip().splitlines()
-        self.assertEqual(lines[-1], "Başlatma komutu henüz ayarlı değil: bekçi hiçbir şey başlatmaz")
+        base = {"code": "G-06", "repo": str(Path(repo).resolve()),
+                "state_dir": str(self.home / ".local" / "state" / "ees-station"), "record": str(self.ees / "records")}
+        self.assertEqual({key: settings[key] for key in base if key in settings}, base)
+        return settings, result.stdout.strip().splitlines()
+
+    def assert_start_written(self, result, repo, claude):
+        settings, lines = self.assert_set_up(result, repo)
+        self.assertEqual(settings["start"], [self.screen, "-D", "-m", "-S", "{name}", str(claude), "-n", "{name}",
+                                             "--remote-control", "{name}", "--permission-mode", "default", "{prompt}"])
+        self.assertEqual(len(settings["start"]), 13)
+        config = str(self.ees / "station.json")      # a temporary path with no character printf %q would escape
+        awake = "caffeinate -i " if shutil.which("caffeinate", path=self.path) else ""
+        self.assertEqual(lines[-6:], [
+            f"Bir kez yapın: kod deposu klasöründe {claude} komutunu çalıştırın, klasöre güven sorusuna evet deyin, "
+            "/exit ile çıkın (güvenilmeyen klasörde oturum açılmaz).",
+            f"Bekçiyi başlatmak için kod deposu klasöründe: {awake}python3 -B scripts/ees/station.py watch "
+            f"--config {config}",
+            "Durdurmak için: ~/.local/state/ees-station/stop dosyasını oluşturun (bekçi sonraki bakışta çıkar).",
+            "Oturumlar elle izin kipinde açılır: sorular ve izin istekleri size (telefonunuzdaki ya da öbür "
+            "bilgisayarınızdaki Claude) gelir; siz cevaplamadan iş ilerlemez.",
+            TRUST,
+            "Başlatma komutu ayarlandı: bekçi, bu istasyonun koduna atanmış işi görünce bir oturum açar."])
+        check = self.check_with(self.ees / "station.json")
+        self.assertEqual(check.returncode, 0, check.stdout)
+        self.assertNotIn("start yok", check.stdout)
+
+    def test_stub_clone_claude_option_writes_the_thirteen_part_start(self):
+        layout = self.stub_clone_layout()
+        claude = self.fake_claude()
+        self.assert_start_written(self.setup("G-06", self.remote_with_records_branch(), "--claude", str(claude)),
+                                  layout, claude)
+
+    def test_stub_clone_claude_in_home_local_bin_is_written(self):
+        layout = self.stub_clone_layout()
+        local = self.fake_claude(self.home / ".local" / "bin" / "claude")
+        self.assert_start_written(self.setup("G-06", self.remote_with_records_branch()), layout, local)
+
+    def test_stub_clone_without_claude_writes_no_start_and_says_what_is_missing(self):
+        layout = self.stub_clone_layout()
+        settings, lines = self.assert_set_up(self.setup("G-06", self.remote_with_records_branch()), layout)
+        self.assertNotIn("start", settings)
+        self.assertEqual(lines[-1], "Claude komut satırı aracı (claude) bulunamadı: bekçi hiçbir şey başlatmaz")
         self.assertIn(TRUST, lines)
-        self.assertTrue(any("station.py watch --config" in line and ".config/ees/station.json" in line
-                            for line in lines), lines)
-        check = subprocess.run([sys.executable, "-B", str(TOOL), "check", "--config", str(self.ees / "station.json")],
-                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=self.env, timeout=60)
+        check = self.check_with(self.ees / "station.json")
         self.assertEqual(check.returncode, 2, check.stdout)
         self.assertIn("start yok", check.stdout)
+
+    @unittest.skipUnless(RECORD_SYNC.exists(), "scripts/ees/record_sync.py bu ağaçta yok (başka işçinin işi): "
+                                               "gerçek kopyalama adımı birleştirme kopyasında koşar")
+    def test_happy_path_with_real_record_sync_writes_the_start(self):
+        claude = self.fake_claude()
+        self.assert_start_written(self.setup("G-06", self.remote_with_records_branch(), "--claude", str(claude)),
+                                  REPO_ROOT, claude)
 
 
 if __name__ == "__main__":
