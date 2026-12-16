@@ -1899,6 +1899,25 @@ class BlindReviewTests(LocalWriterCase):
         self.assert_once(self.b.read("ct.md"), "# kule kaydı düzeltildi", "- A1", "- B1", "- B yeni")
         self.assert_once(self.b.read("lanes/mod-0001.md"), "- A lane", "- B lane")
 
+    def test_s19_a_resumed_append_in_an_edited_file_with_lines_around_it_is_not_written_twice(self):
+        """The remote line X was appended before the cut; then U before it (unrecorded), V after it and an edit of
+        the first line: the resumed note finds X and leaves the file as it is."""
+        self.b.append("ct.md", "- UZAK-SATIR")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.after_merge_is_computed(lambda: self.a.append("ct.md", "- kayıtsız"))
+        self.cut_at_read_tree()
+        with self.assertRaises(Cut):
+            self.sync_in(self.a)
+        self.unhook()
+        self.assertEqual(self.a.read("ct.md"), "# kule kaydı\n- ilk satır\n- kayıtsız\n- UZAK-SATIR\n")
+        self.a.append("ct.md", "- sonra")
+        self.edit_first_line(self.a, "ct.md", "DÜZELTME")
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 0, text)
+        self.assertIn("satır silindi/değişti", text)
+        for where in (self.a.read("ct.md"), self.world.remote_file("ct.md")):
+            self.assertEqual(where, "# kule kaydı DÜZELTME\n- ilk satır\n- kayıtsız\n- UZAK-SATIR\n- sonra\n")
+
     # F3 -------------------------------------------------------------------------------------------------------
     def test_f3_an_edit_recorded_during_the_merge_is_reported(self):
         self.a_and_b_append_to_ct()

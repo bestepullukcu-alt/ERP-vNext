@@ -103,7 +103,8 @@ never run in the record folder (clone's first checkout into an empty folder is t
      merge-tree, same .gitattributes check). Checked before any file is touched; anything else is exit 4 and
      nothing changes, the note stays: a note cannot wind the branch back, drop a local commit that was not sent or
      bring in a commit the remote never had. When the note is finished, a file counts as done only where that is
-     unambiguous: the rest of N found after H (append), or the file beginning with N while not with H
+     unambiguous: the rest of N found after H (append; S19: found anywhere in a file edited since, so it is
+     neither written nor merged again), or the file beginning with N while not with H
      (replacement); a file edited meanwhile gets the union of step 4, so an edit never blocks the note for good
      (no endless exit 3). A finished note reports the lines the remote removed or changed like any merge; the
      lines removed or changed by every local commit a sync makes (a refresh during the merge included) are
@@ -1149,6 +1150,8 @@ def update_file(folder, path, recorded, merged, resume):
                 write_all(fd, data)
             elif resume and not appending and local.startswith(merged):
                 return                       # replaced before the interruption
+            elif resume and appending and local.find(merged[len(recorded):]) >= 0:
+                return                       # S19: appended before the interruption, edited since: not again
             else:
                 replace_file(folder, parent, name, fd, union_of(folder, path, local, recorded, merged), len(local))
         finally:
