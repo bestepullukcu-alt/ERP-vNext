@@ -1,0 +1,73 @@
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/bin/Debug/net8.0/Diten.InventoryService.Tests.dll (.NETCoreApp,Version=v8.0) için test çalıştırması
+VSTest sürümü 17.11.1 (arm64)
+
+Test yürütmesi başlatılıyor, lütfen bekleyin...
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+[xUnit.net 00:00:00.82]     Diten.InventoryService.Tests.CentralAudit.CentralAuditInventoryDeliveryTests.A_failed_command_whose_transaction_committed_leaves_an_abandoned_row_that_is_never_sent [FAIL]
+[xUnit.net 00:00:00.82]     Diten.InventoryService.Tests.CentralAudit.CentralAuditInventoryDeliveryTests.An_orphan_row_is_released_and_delivered_as_unconfirmed_never_as_succeeded [FAIL]
+[xUnit.net 00:00:00.82]     Diten.InventoryService.Tests.CentralAudit.CentralAuditInventoryDeliveryTests.Platform_failing_keeps_the_row_and_a_later_success_marks_it_delivered [FAIL]
+  Başarısız Diten.InventoryService.Tests.CentralAudit.CentralAuditInventoryDeliveryTests.A_failed_command_whose_transaction_committed_leaves_an_abandoned_row_that_is_never_sent [1 ms]
+  Hata İletisi:
+   Class fixture type 'Diten.InventoryService.Tests.CentralAudit.CentralAuditInventoryDeliveryTests+ConfiguredFactory' threw in its constructor
+---- System.TypeInitializationException : The type initializer for 'Diten.InventoryService.Tests.TestInfrastructure.InventoryApiFactory' threw an exception.
+-------- System.InvalidOperationException : No mongod binary for the Inventory suite's own replica set: set INVENTORY_TEST_MONGO (own replica set, not port 27017) or DITEN_TEST_MONGOD (path to mongod), or install MongoDB in C:\Program Files\MongoDB\Server\9.0\bin.
+  Yığın İzleme:
+  
+----- Inner Stack Trace -----
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+----- Inner Stack Trace -----
+   at Diten.InventoryService.Tests.TestInfrastructure.TestMongo.StartOwn() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestMongo.cs:line 62
+   at Diten.InventoryService.Tests.TestInfrastructure.TestMongo.Resolve(String configured, Func`1 startOwn) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestMongo.cs:line 37
+   at Diten.InventoryService.Tests.TestInfrastructure.TestMongo.<>c.<.cctor>b__9_0() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestMongo.cs:line 25
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Diten.InventoryService.Tests.TestInfrastructure.TestMongo.get_ConnectionString() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestMongo.cs:line 30
+   at Diten.InventoryService.Tests.TestInfrastructure.TestSettings.get_MongoConnectionString() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestSettings.cs:line 27
+   at Diten.InventoryService.Tests.TestInfrastructure.TestSettings.Apply() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestSettings.cs:line 41
+   at Diten.InventoryService.Tests.TestInfrastructure.InventoryApiFactory..cctor() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/InventoryApiFactory.cs:line 40
+  Başarısız Diten.InventoryService.Tests.CentralAudit.CentralAuditInventoryDeliveryTests.An_orphan_row_is_released_and_delivered_as_unconfirmed_never_as_succeeded [1 ms]
+  Hata İletisi:
+   Class fixture type 'Diten.InventoryService.Tests.CentralAudit.CentralAuditInventoryDeliveryTests+ConfiguredFactory' threw in its constructor
+---- System.TypeInitializationException : The type initializer for 'Diten.InventoryService.Tests.TestInfrastructure.InventoryApiFactory' threw an exception.
+-------- System.InvalidOperationException : No mongod binary for the Inventory suite's own replica set: set INVENTORY_TEST_MONGO (own replica set, not port 27017) or DITEN_TEST_MONGOD (path to mongod), or install MongoDB in C:\Program Files\MongoDB\Server\9.0\bin.
+  Yığın İzleme:
+  
+----- Inner Stack Trace -----
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+----- Inner Stack Trace -----
+   at Diten.InventoryService.Tests.TestInfrastructure.TestMongo.StartOwn() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestMongo.cs:line 62
+   at Diten.InventoryService.Tests.TestInfrastructure.TestMongo.Resolve(String configured, Func`1 startOwn) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestMongo.cs:line 37
+   at Diten.InventoryService.Tests.TestInfrastructure.TestMongo.<>c.<.cctor>b__9_0() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestMongo.cs:line 25
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Diten.InventoryService.Tests.TestInfrastructure.TestMongo.get_ConnectionString() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestMongo.cs:line 30
+   at Diten.InventoryService.Tests.TestInfrastructure.TestSettings.get_MongoConnectionString() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestSettings.cs:line 27
+   at Diten.InventoryService.Tests.TestInfrastructure.TestSettings.Apply() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestSettings.cs:line 41
+   at Diten.InventoryService.Tests.TestInfrastructure.InventoryApiFactory..cctor() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/InventoryApiFactory.cs:line 40
+  Başarısız Diten.InventoryService.Tests.CentralAudit.CentralAuditInventoryDeliveryTests.Platform_failing_keeps_the_row_and_a_later_success_marks_it_delivered [1 ms]
+  Hata İletisi:
+   Class fixture type 'Diten.InventoryService.Tests.CentralAudit.CentralAuditInventoryDeliveryTests+ConfiguredFactory' threw in its constructor
+---- System.TypeInitializationException : The type initializer for 'Diten.InventoryService.Tests.TestInfrastructure.InventoryApiFactory' threw an exception.
+-------- System.InvalidOperationException : No mongod binary for the Inventory suite's own replica set: set INVENTORY_TEST_MONGO (own replica set, not port 27017) or DITEN_TEST_MONGOD (path to mongod), or install MongoDB in C:\Program Files\MongoDB\Server\9.0\bin.
+  Yığın İzleme:
+  
+----- Inner Stack Trace -----
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+----- Inner Stack Trace -----
+   at Diten.InventoryService.Tests.TestInfrastructure.TestMongo.StartOwn() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestMongo.cs:line 62
+   at Diten.InventoryService.Tests.TestInfrastructure.TestMongo.Resolve(String configured, Func`1 startOwn) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestMongo.cs:line 37
+   at Diten.InventoryService.Tests.TestInfrastructure.TestMongo.<>c.<.cctor>b__9_0() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestMongo.cs:line 25
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Diten.InventoryService.Tests.TestInfrastructure.TestMongo.get_ConnectionString() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestMongo.cs:line 30
+   at Diten.InventoryService.Tests.TestInfrastructure.TestSettings.get_MongoConnectionString() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestSettings.cs:line 27
+   at Diten.InventoryService.Tests.TestInfrastructure.TestSettings.Apply() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/TestSettings.cs:line 41
+   at Diten.InventoryService.Tests.TestInfrastructure.InventoryApiFactory..cctor() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/InventoryApiFactory.cs:line 40
+
+Başarısız! - Başarısız:     3, Başarılı:     0, Atlanan:     0, Toplam:     3, Süre: 5 ms - Diten.InventoryService.Tests.dll (net8.0)
