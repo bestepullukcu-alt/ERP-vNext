@@ -90,7 +90,8 @@ never run in the record folder (clone's first checkout into an empty folder is t
      written into the old file is carried to the end of the new one until nothing came for 300 ms (at most 3 s);
      a file M adds is created exclusively (made here meanwhile: handled as a file whose H is empty); a file
      edited after step 2 (no longer beginning with H) gets the three-way union of its own bytes, H and N
-     (`git merge-file --union`, no line of either side dropped) put in place the same way (S17 F2); content git
+     (`git merge-file --union` reading open descriptors /dev/fd/N of nameless copies, never a name; refused
+     where /dev/fd does not exist), no line of either side dropped) put in place the same way (S17 F2); content git
      cannot merge line by line is exit 4 naming the file, the note stays;
   5. `git read-tree M` (the index only) and `git update-ref refs/heads/records M <old HEAD>`, then the pending
      file goes. A record file that cannot be written (disk full, no permission) ends with exit 2 and one line: a
@@ -162,7 +163,8 @@ file stays) and nothing there was measured; a resumed append is recognised by fi
 so a line written here with exactly the same bytes would count as that rest; a write that failed half way (disk
 full) may leave a part of a line, and the next sync, which finishes the note, appends the whole rest after it (the
 part stays: a person removes it); a twin name is looked for in the folder listing, so a twin made after that look
-and before the write is not seen.
+and before the write is not seen; the line-by-line merge of a file edited during a merge needs /dev/fd (macOS,
+Linux): on Windows that case is refused (exit 2, the note stays) and nothing there was measured.
 """
 import sys
 
@@ -276,11 +278,12 @@ def identity_args(station):
     return args
 
 
-def git(folder, *args, timeout=LOCAL_TIMEOUT, check=True, station=None, raw=False, data=None, network=False):
+def git(folder, *args, timeout=LOCAL_TIMEOUT, check=True, station=None, raw=False, data=None, network=False, fds=()):
     command = ["git", *SAFETY] + (identity_args(station) if station is not None else []) + ["-C", str(folder), *args]
     try:
         done = subprocess.run(command, input=data, stdin=None if data is not None else subprocess.DEVNULL,
-                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=git_env(network), timeout=timeout)
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=git_env(network), timeout=timeout,
+                              pass_fds=tuple(fds))
     except FileNotFoundError:
         raise Stop(REFUSED, "RET · git bulunamadı")
     except subprocess.TimeoutExpired:
@@ -935,6 +938,8 @@ def open_record(parent, name):
         fd = parent.open(name, os.O_RDWR | os.O_APPEND | NOFOLLOW | getattr(os, "O_NONBLOCK", 0) | BINARY)
     except FileNotFoundError:
         return None
+    except PermissionError:          # S18 N3: no write permission (a 444 file): not a link, the file is not writable
+        raise Stop(REFUSED, WRITE_FAILED)
     except OSError:
         raise unsafe()
     info = os.fstat(fd)
@@ -1066,23 +1071,34 @@ def replace_file(folder, parent, name, fd, content, copied):
 
 def union_of(folder, path, local, recorded, merged):
     """S17 F2: the three-way union of one file (this computer's bytes, its recorded content, the merged content),
-    computed by `git merge-file --union` on copies in .git: no line of either side is dropped."""
+    computed by `git merge-file --union`: no line of either side is dropped. S18: git gets the three versions as
+    open descriptors (/dev/fd/N), never by a name: each copy is created in .git (O_EXCL, no link followed),
+    written, wound back to its start and its name removed at once, so a name changed afterwards (a link put in
+    its place) cannot change what git reads. Where /dev/fd does not exist (Windows) this path is refused."""
+    if not os.path.isdir(os.path.join(os.sep, "dev", "fd")):
+        raise Stop(REFUSED, f"RET · {path} elle düzenlenmiş; bu sistemde dosya içi birleştirme yapılamıyor (/dev/fd "
+                            "yok); yarım kalma notu yerinde, hiçbir şey gönderilmedi",
+                   "neden: kişi düzenlemeyi geri alır ya da dosyayı elle birleştirir")
     _temporary[0] += 1
     stem = git_dir(folder) / f"ees-sync-3-{os.getpid()}-{_temporary[0]}"
-    names = []
+    fds = []
+    names = [f"{stem}-{suffix}" for suffix in ("yerel", "kayitli", "birlesik")]
     try:
-        for suffix, data in (("yerel", local), ("kayitli", recorded), ("birlesik", merged)):
-            target = f"{stem}-{suffix}"
-            fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | NOFOLLOW | BINARY, 0o600)
-            names.append(target)
+        for target, data in zip(names, (local, recorded, merged)):
+            fd = os.open(target, os.O_RDWR | os.O_CREAT | os.O_EXCL | NOFOLLOW | BINARY, 0o600)
+            fds.append(fd)
             try:
                 write_all(fd, data)
+                os.lseek(fd, 0, os.SEEK_SET)      # /dev/fd/N shares this offset on macOS
             finally:
-                os.close(fd)
-        done = git(folder, "merge-file", "--union", "-p", *names, raw=True, check=False)
+                os.unlink(target)                  # nameless from here on: nothing can be put in its place
+        done = git(folder, "merge-file", "--union", "-p", *[f"/dev/fd/{fd}" for fd in fds], raw=True, check=False,
+                   fds=fds)
     finally:
-        for target in names:
-            try:
+        for fd in fds:
+            os.close(fd)
+        for target in names:                       # whatever was put at a reserved name meanwhile (a link) goes;
+            try:                                   # unlink removes the name itself, it never follows a link
                 os.unlink(target)
             except OSError:
                 pass

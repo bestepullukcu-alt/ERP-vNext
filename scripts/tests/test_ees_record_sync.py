@@ -1988,6 +1988,83 @@ class BlindReviewTests(LocalWriterCase):
         self.assertTrue(self.pending(self.a).exists())
 
 
+@unittest.skipIf(os.name == "nt", "links and /dev/fd are POSIX")
+class MergeCopyTests(LocalWriterCase):
+    """S18 N1: the three copies merge-file reads cannot be swapped for a link after they were written; N3."""
+
+    def swap_copy_for_link(self, suffix, outside):
+        """Before git merge-file runs: every name in .git ending in -<suffix>, or any argument naming one, becomes
+        a link to a file outside the record (what an attacker could do between the write and git's read)."""
+        real = self.tool.git
+        swapped = []
+
+        def wrapped(folder, *args, **kwargs):
+            if args and args[0] == "merge-file":
+                top = self.a.folder / ".git"
+                candidates = {Path(arg) for arg in args[1:] if arg.startswith(str(top))}
+                candidates |= {top / name for name in os.listdir(top) if name.startswith("ees-sync-3-")}
+                # the name the tool reserved, as a watcher would plant it after the tool removed its own
+                candidates.add(top / f"ees-sync-3-{os.getpid()}-{self.tool._temporary[0]}-{suffix}")
+                for target in candidates:
+                    if target.name.endswith("-" + suffix):
+                        if os.path.lexists(target):
+                            target.unlink()
+                        os.symlink(outside, target)
+                        swapped.append(target)
+            return real(folder, *args, **kwargs)
+        self.hook("git", wrapped)
+        return swapped
+
+    def check_copy(self, suffix):
+        outside = self.world.base / "gizli.txt"
+        outside.write_text("GIZLI-ANAHTAR-123\n", encoding="utf-8")
+        self.b.append("ct.md", "- UZAK-SATIR")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.a.git("fetch", "-q", "origin")
+        here, remote = self.a.head(), self.a.git("rev-parse", "refs/remotes/origin/records").strip()
+        self.pending(self.a).write_text(f"{here}\n{remote}\n", encoding="utf-8")
+        text = self.a.read("ct.md")
+        self.a.write("ct.md", text.replace("- ilk satır", "- ilk satır DÜZELTME"))
+        self.swap_copy_for_link(suffix, outside)
+        code, out = self.sync_in(self.a)
+        self.assertEqual(code, 0, out)
+        for where in (self.a.read("ct.md"), self.world.remote_file("ct.md")):
+            self.assertNotIn("GIZLI-ANAHTAR", where)
+            self.assert_once(where, "- ilk satır DÜZELTME", "- UZAK-SATIR")
+        self.assertEqual(outside.read_text(encoding="utf-8"), "GIZLI-ANAHTAR-123\n")
+        self.assertEqual([name for name in os.listdir(self.a.folder / ".git") if name.startswith("ees-sync-3-")], [])
+
+    def test_n1_the_local_copy_swapped_for_a_link_changes_nothing(self):
+        self.check_copy("yerel")
+
+    def test_n1_the_recorded_copy_swapped_for_a_link_changes_nothing(self):
+        self.check_copy("kayitli")
+
+    def test_n1_the_merged_copy_swapped_for_a_link_changes_nothing(self):
+        self.check_copy("birlesik")
+
+    def test_n1_git_reads_exactly_the_three_versions_given(self):
+        merged = self.tool.union_of(self.a.folder, "ct.md", b"l1-DUZ\nl2\nl3\nYENI\n", b"l1\nl2\nl3\n",
+                                    b"l1\nl2\nl3\nUZAK\n")
+        self.assertEqual(merged, b"l1-DUZ\nl2\nl3\nYENI\nUZAK\n")
+        self.assertEqual([name for name in os.listdir(self.a.folder / ".git") if name.startswith("ees-sync-3-")], [])
+
+    @unittest.skipIf(hasattr(os, "geteuid") and os.geteuid() == 0, "root writes a 444 file anyway")
+    def test_n3_a_record_file_without_write_permission_says_it_cannot_be_written(self):
+        self.b.append("ct.md", "- B1")
+        self.assertEqual(self.b.run("sync")[0], 0)
+        self.a.append("ct.md", "- A1")
+        self.after_merge_is_computed(lambda: (self.a.folder / "ct.md").chmod(0o444))
+        self.addCleanup((self.a.folder / "ct.md").chmod, 0o644)
+        before = self.a.read("ct.md")
+        code, text = self.sync_in(self.a)
+        self.assertEqual(code, 2, text)
+        self.assertEqual(text.strip().splitlines()[0], self.tool.WRITE_FAILED)
+        self.assertNotIn("bağ, sert bağ", text)
+        self.assertEqual(self.a.read("ct.md"), before)
+        self.assertFalse(self.pending(self.a).exists())
+
+
 def stat_mode(path):
     return os.stat(path).st_mode & 0o777
 
