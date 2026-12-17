@@ -78,7 +78,9 @@ alınır.
         derleme hatası yok, Failed yok, NotExecuted 0, adı verilen her test Passed, zorunlu sınıflar koştu ve geçti.
         arch (yalnız AuditTrailStandardTests): TRX okundu, derleme hatası yok, en az bir test koştu; Failed kümesi
         known_failures ile sınıflanır (kayıtlı kırmızılar var), yeşil sayılması known_failures çıkış 0'a bağlıdır.
-        Her dotnet test koşusunda (taban, her sabotaj, son) günlükte ya da TRX'te Mongo açılış iletisi görülürse çıkış 2
+        Her dotnet test koşusunda (taban, her sabotaj, son, tam süit) günlükte ya da TRX'in çıktı öğelerinde (Message,
+        StackTrace, StdOut, StdErr, DebugTrace, Text — testName öznitelikleri değil; inceleme B-1) Mongo açılış iletisi
+        görülürse çıkış 2
         (F-2, F-10 a: OWNED_TEST_MONGO_ — yeni bağımsız fikstürün OWNED_TEST_MONGO_STANDALONE_UNAVAILABLE'ı dahil — ve
         MdmHttpHost.cs'in "set DITEN_TEST_MONGOD or install MongoDB", "throwaway mongod", "Refusing to run" dizgeleri;
         kendi mongod'u açılmadıysa hiçbir sonuç ölçüm sayılmaz). v1.3: FU01 HTTP testinin hostunda MDM-0220-DL1
@@ -146,6 +148,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
@@ -153,8 +156,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 SCRIPT = "execution/domains/master-data-management/work-packs/scripts/mdm_0220_fu01_dl1_accept.py"
-PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-0220-FU01-DL1-v1.3.md"
-TALIMAT = "MDM-0220-FU01-DL1-P v1.3"
+PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-0220-FU01-DL1-v1.4.md"
+TALIMAT = "MDM-0220-FU01-DL1-P v1.4 (v1.5 = yer tutucuları doldurulmuş dağıtım sürümü)"
 EVIDENCE_PREFIX = "docs/records/audits/2026-12/mdm-0220-fu01-dl1/"
 RUN_PREFIX = EVIDENCE_PREFIX + "accept-run-"     # v1.3: işçinin yazabildiği kanıt dizinleri (keşif raporu korunur)
 DISCOVERY_REPORT = EVIDENCE_PREFIX + "DISCOVERY-mod0220-fu01.txt"
@@ -652,6 +655,29 @@ def parse_trx(path: Path) -> dict | None:
     return {"tests": results, "counters": counters}
 
 
+# İnceleme B-1 (v1.3 kör inceleme): açılış belirteçleri TRX'in HAM metninde değil, yalnız çıktı öğelerinin metninde
+# aranır. Süzgeçsiz app süitindeki Passed MdmOwnedMongoGuardTests theory'lerinin testName öznitelikleri
+# OWNED_TEST_MONGO_UNAVAILABLE / _INVALID taşır (MdmOwnedMongoGuardTests.cs:151-158; accept-run-2/full-app.trx ham metinde
+# 20 eşleşme) — ham tarama her TAM SÜİT koşusunu çıkış 2'ye düşürürdü. Okunamayan TRX ham metinle taranır (fail-closed).
+TRX_OUTPUT_TAGS = ("Message", "StackTrace", "StdOut", "StdErr", "DebugTrace", "Text")
+
+
+def trx_output_text(path: Path) -> str:
+    if not path.is_file():
+        return ""
+    try:
+        return "\n".join((e.text or "") for e in ET.parse(str(path)).iter()
+                         if e.tag.rsplit("}", 1)[-1] in TRX_OUTPUT_TAGS)
+    except (ET.ParseError, OSError):
+        return path.read_text(encoding="utf-8", errors="replace")   # unreadable TRX: raw text (fail-closed)
+
+
+def start_marker_hit(log_text: str, trx: Path) -> str | None:
+    """run_dotnet'in tek tarama kuralı (--self-check B-1 kanıtı aynı işlevi ölçer)."""
+    trx_text = trx_output_text(trx)
+    return next((m for m in MONGO_START_MARKERS if m in log_text or m in trx_text), None)
+
+
 def outcome_of(results: list, name: str) -> str:
     outs = [r["sonuç"] for r in results if short_name(r["ad"]) == name]
     if not outs:
@@ -671,8 +697,7 @@ def run_dotnet(label: str, argv_tail: list, trx_name: str) -> dict:
     code = run_child(f"dotnet test ({label})", argv, child_env(), log, DOTNET_TIMEOUT, DOTNET_GRACE)
     parsed = parse_trx(trx)
     text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
-    trx_text = trx.read_text(encoding="utf-8", errors="replace") if trx.is_file() else ""
-    hit = next((m for m in MONGO_START_MARKERS if m in text or m in trx_text), None)
+    hit = start_marker_hit(text, trx)  # B-1: günlük aynen; TRX'te yalnız çıktı öğeleri (testName taranmaz)
     if hit is not None:
         raise Stop(2, f"DURUR — {label}: Mongo testleri kendi mongod'unu açamadı ({hit!r} · {rel(log.name)})")
     results = parsed["tests"] if parsed else []
@@ -1555,6 +1580,29 @@ def self_check(rev: str | None) -> int:
             problems.append(f"{ac}: sabotaj yok")
     if set(FULL_MIN_TOTAL) != set(FULL_PROJECTS) or set(FULL_MUST) != set(FULL_PROJECTS):
         problems.append("TAM SÜİT sabitleri iki projeyi kapsamıyor")
+    # İnceleme B-1 sabotaj kanıtı: run_dotnet'in tarama işlevi (start_marker_hit) iki TRX'i ayırmalı — (1) testName'i
+    # belirteç taşıyan Passed sonuç → eşleşme YOK; (2) Message'ı belirteç taşıyan Failed sonuç → eşleşme VAR.
+    ns = "http://microsoft.com/schemas/VisualStudio/TeamTest/2010"
+    trx_cases = (
+        ("passed-testName", None,
+         f'<?xml version="1.0" encoding="utf-8"?><TestRun xmlns="{ns}"><Results><UnitTestResult testName='
+         '"MdmOwnedMongoGuardTests.Guard(expected: &quot;OWNED_TEST_MONGO_UNAVAILABLE&quot;)" outcome="Passed">'
+         '</UnitTestResult></Results></TestRun>'),
+        ("failed-Message", OWNED_MONGO,
+         f'<?xml version="1.0" encoding="utf-8"?><TestRun xmlns="{ns}"><Results><UnitTestResult testName='
+         '"LegalEntityShortCodeLockMongoTests.X" outcome="Failed"><Output><ErrorInfo><Message>'
+         'OWNED_TEST_MONGO_UNAVAILABLE: the test mongod did not start</Message></ErrorInfo></Output>'
+         '</UnitTestResult></Results></TestRun>'),
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, want, body in trx_cases:
+            path = Path(tmp) / f"{name}.trx"
+            path.write_text(body, encoding="utf-8")
+            got = start_marker_hit("", path)
+            ok = got == want
+            print(f"B-1 TRX vakası {name}: eşleşme {got!r} · beklenen {want!r} · {'TAMAM' if ok else 'SORUN'}")
+            if not ok:
+                problems.append(f"B-1: TRX taraması '{name}' vakasını ayırmıyor (eşleşme {got!r}, beklenen {want!r})")
     print(f"öz-denetim: {len(SABOTAGES)} sabotaj, {len(markers)} işaret, {len(TESTS)} adlı test, süzgeç "
           f"{len(STATIC_TERMS)} sabit terim · sabotajlı AC'ler {', '.join(sorted(with_sabotage, key=lambda a: int(a[3:])))}")
     if rev:
