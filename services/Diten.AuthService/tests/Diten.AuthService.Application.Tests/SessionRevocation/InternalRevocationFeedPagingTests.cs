@@ -3,7 +3,9 @@ using System.Text.Json;
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Domain.Entities;
+using Diten.AuthService.Persistence.Repositories;
 using Microsoft.Extensions.DependencyInjection;
+using MongoDB.Driver;
 
 namespace Diten.AuthService.Application.Tests.SessionRevocation;
 
@@ -113,6 +115,54 @@ public sealed class InternalRevocationFeedPagingTests
         var (items, _) = await ReadAllAsync("all=true");
 
         AssertOrderedOnce(items, ids, account.Id);
+    }
+
+    /// <summary>
+    /// The page order must carry <c>Id</c> itself, not borrow it from an index: the production store over a scratch
+    /// database with NO index on <c>tokenRevocations</c>, equal-time records inserted in DESCENDING Id order (so the
+    /// natural order disagrees with the Id order). Paged with the cursor, every record comes once, in ascending Id order.
+    /// (With the (CreatedAtUtc, Id) index in place a sort without Id still comes back in Id order; this is where it does not.)
+    /// </summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task The_store_pages_equal_time_records_in_id_order_even_without_the_index(bool since)
+    {
+        var scratchName = "dl1-feed-order-" + Guid.NewGuid().ToString("N")[..12];
+        var scratch = _host.Database.Client.GetDatabase(scratchName);
+        try
+        {
+            var store = new TokenRevocationRepository(scratch);
+            var at = DateTime.UtcNow.AddDays(3000);
+            var records = Enumerable.Range(0, Count)
+                .Select(_ => TokenRevocation.Create(Guid.NewGuid(), Guid.NewGuid(), null, "admin-revoked", at, "dl1-test", SessionRevocationReasons.Recorded))
+                .OrderByDescending(r => r.Id.ToString("N"), StringComparer.Ordinal)
+                .ToArray();
+            foreach (var record in records)
+            {
+                await store.CreateAsync(record, CancellationToken.None);
+            }
+
+            var createdAt = records[0].CreatedAtUtc;
+            Assert.All(records, r => Assert.Equal(createdAt, r.CreatedAtUtc));
+
+            var read = new List<Guid>();
+            TokenRevocationCursor? after = null;
+            for (var pages = 0; ; pages++)
+            {
+                Assert.True(pages < 500, "the store never reached its last page");
+                var page = await store.ReadFeedPageAsync(since ? createdAt : null, at.AddDays(-1), after, Limit, CancellationToken.None);
+                read.AddRange(page.Select(r => r.Id));
+                if (page.Count < Limit) break;
+                after = new TokenRevocationCursor(page[^1].CreatedAtUtc, page[^1].Id);
+            }
+
+            Assert.Equal(records.Select(r => r.Id).OrderBy(id => id.ToString("N"), StringComparer.Ordinal).ToArray(), read.ToArray());
+        }
+        finally
+        {
+            await _host.Database.Client.DropDatabaseAsync(scratchName);
+        }
     }
 
     [Theory]
