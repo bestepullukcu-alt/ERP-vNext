@@ -18,6 +18,10 @@ consumer_module: [MOD-0141, MOD-0145]
 
 # MOD-0018-FU33 — Procurement Approval Role and Explicit Grants
 
+> **Sürüm: rev 1.1 (2026-12-17). Onaysız.** İlk sürümün (sha256 `7e10b51a…`, commit `6973440c6`) bağımsız incelemesindeki
+> beş bulguyu kapatır (`docs/records/reviews/MOD-0018-FU33/2026-12-17-7e10b51a.md`; kapanış tablosu "Revizyon notu — rev 1.1").
+> Bu sürümün de CT-APR-02 incelemesi, «onayla» sözü ve CT-APR-01 satırı yoktur.
+>
 > **ONAY YOK, KOD İZNİ YOK.** Künyeye `ready-for-dev` yazıldı. Nedeni: onay aracına göre `status: draft` künyeli sürüme yazılan onay
 > satırı kodu yetkilendirmez (S-49, `DRAFT_WARNING`, `scripts/pack_approval.py:1580`, `:1610`). Onaydan sonra künye değişirse sha256
 > değişir ve onay düşer. Bu sürüm hiçbir kodu yetkilendirmez. Kod için dördü de gerekir:
@@ -124,8 +128,8 @@ göz, `REQUISITION_SELF_APPROVAL_FORBIDDEN`). Bu paket o kuralı değiştirmez.
 |---|---|---|
 | `ExplicitGrantOnlyPermissions.ProcurementRequisitionsApprove` = `"procurement.requisitions.approve"` (yeni `const`; ad CT önerisi) | Auth `Domain/Authorization/ExplicitGrantOnlyPermissions.cs` | DL-1; gerekçe yorumu Authorization Convention'da |
 | `ExplicitGrantOnlyPermissions.ProcurementSourcingEvaluate` = `"procurement.sourcing.evaluate"` (yeni `const`) | aynı dosya | DL-1 |
-| `ProcurementRequisitionPoEntitlementGrantProfile` (yeni, saf statik; K-3 (a)) | Auth `Application/Common/Services` | DL-2; `ModuleCode = "procurement-requisition-po"` (V-1), rol `ProcurementManager`, denetim öneki `fu33-rp`, kaynak `fu33-procurement-requisition-po-sync` |
-| `ProcurementSourcingEntitlementGrantProfile` (yeni, saf statik; K-3 (a)) | Auth `Application/Common/Services` | DL-2; `ModuleCode = "procurement-sourcing"` (V-1), rol `ProcurementManager`, denetim öneki `fu33-src`, kaynak `fu33-procurement-sourcing-sync` |
+| `ProcurementRequisitionPoEntitlementGrantProfile` (yeni, saf statik; K-3 (a)) | Auth `Application/Common/Services` | DL-2; `ModuleCode = "procurement-requisition-po"` (V-1), anahtar öneki `procurement.` (K-7 CT önerisi (c); kaynaklar `requisitions` ve `purchase-orders`), rol `ProcurementManager`, denetim öneki `fu33-rp`, kaynak `fu33-procurement-requisition-po-sync` |
+| `ProcurementSourcingEntitlementGrantProfile` (yeni, saf statik; K-3 (a)) | Auth `Application/Common/Services` | DL-2; `ModuleCode = "procurement-sourcing"` (V-1), anahtar öneki `procurement.` (K-7 CT önerisi (c); kaynak `sourcing`), rol `ProcurementManager`, denetim öneki `fu33-src`, kaynak `fu33-procurement-sourcing-sync` |
 | Sistem rolü `ProcurementManager` (kiracı başına, çalışma anında) | Mongo `roles` | Yalnız hak verme yolunda yaratılır (`CreateSystemRoleIfMissingAsync`, `IRoleRepository.cs:19`) |
 | `RolePermission` satırları (`GrantSource = Module`) | Mongo `rolePermissions` | Kaynak modül kodu profil kodudur; açık atamanın `Manual` satırları bu paketin yazdığı satır değildir |
 | Denetim satırları | Mongo `authAuditLogs` + Platform merkezi günlük (en iyi çaba) | Audited Events |
@@ -167,8 +171,20 @@ Kök: `services/Diten.AuthService/` ve DL-2 için `frontend/Diten.Web/`. Dilim d
 
 **DL-2 — Auth üretim kodu (K-3 (a) ile):**
 
+**Sabitlenen rol düzeneği sözleşmesi (rev 1.1, F-1).** Bu paketteki her "FU32 sözleşmesi", "FU32 Repo Scope DL-3" ve "FU34 düzeneği"
+atfı şu iki sürümün metnidir:
+- MOD-0018-FU32 **rev 5.2**, sha256 `d53a023e3db6c9312c4468519cc4e10e6a1ec9e92e2f72132c939dc91c521117`, commit `7d0b6505f` (onaysız);
+  sözleşme Repo Scope DL-3, `RoleGrantProfile` (modül kodu, anahtar öneki, bilinen küme, roller, denetim öneki, denetim kaynağı adı; FU32 `:397`);
+- MOD-0018-FU34 **rev 1.1**, sha256 `67d12298e5ca3c806c3c77d74aff3eee4b9e9a8a7b29a8e61c56e87538c6b21e`, commit `c42d90f9d` (onaysız);
+  FU32 rev 5.2'yi sabitler (FU34 `:85-89`) ve "profil dosyası başına bir modül kodu, bir rol" der (FU34 `:89`).
+
+DL-2 kodu ancak sabitlenen sürüm ya da aynı sözleşmeyi taşıyan onaylı sonraki sürüm main'deyken başlar. Sonraki sürüm sözleşmeyi
+değiştirirse bu paket dar revizyonla yeniden sabitlenir. İki profilin bu sözleşmeye oturuşu açık karar K-7'dir (Implementation Notes
+"K-7 ölçümü"); K-7 DL-2'den önce FU32 / FU34 sahibine sorulur.
+
 - `services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/ProcurementRequisitionPoEntitlementGrantProfile.cs` — **yeni**;
-  bir `RoleGrantProfile` örneği (sözleşme FU32 Repo Scope DL-3; FU34 K-1).
+  bir `RoleGrantProfile` örneği (sözleşme: yukarıda sabitlenen FU32 rev 5.2 Repo Scope DL-3; FU34 rev 1.1 K-1). Anahtar öneki
+  `procurement.` (K-7 CT önerisi (c)); bu önek altında iki kaynak vardır: `requisitions` ve `purchase-orders`.
   - Bilinen küme, `procurement-requisition-po` manifestinin main'de bildirdiği anahtarların tamamıdır (DL-2 başında ölçülür; AC-19).
     İki ExplicitGrantOnly anahtarı da bu kümededir, çünkü beyan denetimi süzgeçten önce koşar (`EntitlementPermissionSyncService.cs:244-248`,
     süzgeç `:349-351`).
@@ -176,7 +192,7 @@ Kök: `services/Diten.AuthService/` ve DL-2 için `frontend/Diten.Web/`. Dilim d
   - `DisplayName = "Procurement Manager"`; `Description` = Authorization Convention "Açıklamalar" en değeri.
   - Auth, Procurement projesine başvurmaz; anahtarlar metin sabitidir.
 - `services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/ProcurementSourcingEntitlementGrantProfile.cs` — **yeni**;
-  aynı biçim, `procurement-sourcing`.
+  aynı biçim, `procurement-sourcing`; anahtar öneki `procurement.` (K-7 CT önerisi (c)), kaynak `sourcing`.
 - `services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs` — yalnız paylaşılan
   dağıtım yerleri; FU31 dalının koşulu ve çağrısı yerinde kalır. Yerler:
   - `GrantModuleAsync` (`:156-182`), `GrantModuleWithKeysAsync` (`:184-336`), `GrantPermissionsToRolesAsync` (`:338-435`),
@@ -187,7 +203,8 @@ Kök: `services/Diten.AuthService/` ve DL-2 için `frontend/Diten.Web/`. Dilim d
 
   FU32 DL-3 ya da FU34 DL-1 bu yerlere önce girdiyse yalnız profil listesine iki örnek eklenir. Süzgeç (`:349-351`) değişmez ve profil
   dağıtımından önce kalır.
-- `RoleGrantProfile.cs` / `RoleGrantProfileSync.cs` bu paketin dosyası değildir; main'de olmaları DL-2 kapısıdır (Dependencies).
+- `RoleGrantProfile.cs` / `RoleGrantProfileSync.cs` bu paketin dosyası değildir; sabitlenen FU32 rev 5.2 / FU34 rev 1.1 sözleşmesiyle
+  ya da aynı sözleşmeyi taşıyan onaylı sonraki sürümle main'de olmaları DL-2 kapısıdır (Dependencies).
 
 **DL-2 — testler:**
 
@@ -234,9 +251,10 @@ Kök: `services/Diten.AuthService/` ve DL-2 için `frontend/Diten.Web/`. Dilim d
 | Rol kodu | DL-2 | **Var:** `ProcurementManager` (12-17 satır 10). MOD-0141 `:487` ve MOD-0145 `:427` "rolün koddaki adı Ali'den teyit edilir" maddesini açık tutuyor; Satın Alma paketlerine yansıtmak Beste'nin işidir (Follow-up) |
 | `procurement-requisition-po` manifesti iki anahtarı ve K-2 kümesini bildirir (MOD-0141 DL-8 / DL-10) | DL-2 | **Yok.** `RequisitionPurchaseOrdersManifestProvider.cs` main'de yok, yalnız hat dalında (`aa3ea53d3`; `ModuleCode` `:18`). O dalda `requisitions.approve` yok, `purchase-orders.approve` sayfa eylemi olarak var (`:130`) |
 | `procurement-sourcing` manifesti `evaluate`'i bildirir (MOD-0145 DL-7) | DL-2 | **Yok.** `SourcingManifestProvider.cs` yalnız hat dalında (`ModuleCode` `:17`); `evaluate` yok |
-| `RoleGrantProfile` düzeneği main'de (K-3 (a)) | DL-2 | **Yok.** FU34 rev (sha256 `1390b741`) onaysız, K-1 açık; FU32 rev 5 onaysız |
+| `RoleGrantProfile` düzeneği main'de (K-3 (a)), sabitlenen sözleşmeyle: FU32 rev 5.2 (sha256 `d53a023e3db6c9312c4468519cc4e10e6a1ec9e92e2f72132c939dc91c521117`, commit `7d0b6505f`) ve FU34 rev 1.1 (sha256 `67d12298e5ca3c806c3c77d74aff3eee4b9e9a8a7b29a8e61c56e87538c6b21e`, commit `c42d90f9d`) — ya da aynı sözleşmeyi taşıyan onaylı sonraki sürüm | DL-2 | **Yok.** Düzenek kodda yok. İki sürüm de onaysız (ölçüm: dosya sha256'ları bu dalda yukarıdaki değerler; son commit'ler `7d0b6505f`, `c42d90f9d`). FU34 K-1 açık. Rev 1.1 öncesi atıf (FU34 ilk sürüm `1390b741`, sha'sız "FU32 rev 5") geçersizdir (F-1) |
+| K-7: iki profilin sabitlenen sözleşmeye oturuşu (FU32 / FU34 sahibinin cevabı) | DL-2 | **Yok.** Soru DL-2'den önce sorulur (Açık kararlar) |
 | MOD-0141 DL-9 (`close`, `cancel` uçları) | DL-2 (K-2 kümesi) | **Yok:** `PurchaseOrdersController.cs`'de `close` / `cancel` `[HasPermission]` yok. Küme yalnız bildirilen anahtarla kesişir; eksik anahtar hata değildir |
-| l10n-agent'ın beş dil metni | DL-2 | Yazılmadı |
+| l10n-agent'ın beş dil metni, bu paketin tablosuna revizyonla girmiş ve o sürüm onaylı (F-4, revizyon yolu) | DL-2 | Yazılmadı |
 | Platform → Auth katalog eşitlemesi ortamda çalışıyor (Q354) | Canlı kabul (AC-20) | Ortam ayarı; ölçülmedi |
 
 **Satın Alma hattına bildirim (Ready-for-dev; XMC-001).** İki şey bildirilir:
@@ -246,6 +264,12 @@ Kök: `services/Diten.AuthService/` ve DL-2 için `frontend/Diten.Web/`. Dilim d
 
 Bugün iki Satın Alma paketinde `ExplicitGrantOnlyPermissions` ya da dağıtım sırası maddesi yoktur (`MOD-0141` ve `MOD-0145` metninde
 `ExplicitGrantOnly` → 0). Bunu pakete yazmak Beste'nin işidir (Follow-up).
+
+**Bildirimin kaydı (rev 1.1, F-3).** Bildirim yalnız Ready-for-dev listesinde kalmaz; iki kayıt DL-1 kapısıdır ("Açık kararlar" ilk
+tablosu): (1) bildirimin CT · Destek üzerinden Satın Alma hattına gittiğini gösteren kayıt (tarih, kayıt yolu); (2) Satın Alma hattının
+(Beste) bildirimi aldığını yazdığı kayıt (tarih, kayıt yolu). FU33 onay beklerken Satın Alma'nın manifest sürümleri ilerleyebilir; bu
+yüzden bildirim paket onayını beklemeden gönderilebilir. Onay kartı bildirimin durumunu bilgi satırı olarak gösterir (Ready-for-dev).
+Ölçüm 2026-12-17: `git grep -c ExplicitGrantOnly` iki Satın Alma paketinde → eşleşme yok (çıkış 1).
 
 ## Runtime Constraints
 
@@ -273,8 +297,9 @@ Okuma kesin değilse hiçbir şey yazılmaz.
 
 **İki profil, tek rol.** İki modül aynı rolü besler. Her profil yalnız kendi `SourceModuleCode` satırlarını ekler ve siler. Rol, ilk profil
 yaratır; ikincisi var olan `IsSystem` rolü kullanır (`CreateSystemRoleIfMissingAsync` tekrar güvenlidir). Bir modülün hakkı düşünce
-yalnız onun satırları silinir; rol durur. Düzeneğin bunu bugünkü sözleşmesiyle taşıyıp taşımadığı DL-2 başında ölçülür. Taşımıyorsa
-DL-2 durur ve sahibe sorulur (K-3).
+yalnız onun satırları silinir; rol durur. Sabitlenen sözleşme (FU32 rev 5.2, FU34 rev 1.1) iki profilin aynı rol adını paylaşmasını
+ne açıkça izin verir ne yasaklar; bu, DL-2'den **önce** FU32 / FU34 sahibine sorulan açık karar K-7'dir (rev 1.1, F-1; ölçüm Implementation
+Notes "K-7 ölçümü"). K-7'nin cevabı gelmeden DL-2 başlamaz; hiçbir seçenek uymazsa K-3 (b) sorulur.
 
 **Açık atama satırları.** Kiracı yöneticisinin role eklediği iki anahtar `GrantSource = Manual` satırıdır (`AssignPermissionCommandHandler.cs:81-82`).
 Profil bu satırları ne ekler ne siler. Hak düşüşü ve yeniden eşitleme onları korur; genel geri alma yalnız `Module` satırlarını siler
@@ -385,11 +410,13 @@ sayfa eylemi olarak Admin'e gider (hat dalı manifesti `:130`); bu paket bunu de
 |---|---|---|
 | en | Procurement Manager | Approves, rejects, closes and cancels purchase orders. Purchase requisition approval and supplier bid scoring are added to this role only by explicit assignment. |
 | tr | Satın Alma Yöneticisi | Satın alma siparişlerini onaylar, reddeder, kapatır ve iptal eder. Satın alma talebi onayı ve tedarikçi teklifi puanlama izni bu role yalnız açık atamayla eklenir. |
-| fr, es, zh, ar, ru | **Açık madde:** l10n-agent DL-2 kodundan önce yazar; bu pakette çeviri yok | **Açık madde:** l10n-agent DL-2 kodundan önce yazar |
+| fr, es, zh, ar, ru | **Açık madde:** l10n-agent yazar; metin bu tabloya revizyonla girer. Bu sürümde çeviri yok | **Açık madde:** l10n-agent yazar; metin bu tabloya revizyonla girer |
 
-Beş dilin metni pakete ya revizyonla (dar inceleme) ya da l10n-agent'ın teslim kaydıyla DL-2 iş notuna girer; hangisi olduğu onay kartında
-yazılır. Eksik bir dil varsa dilim bitmemiştir (kiracı modülü, 7 dil). Açıklama K-1 ya da K-2'den farklı bir seçimle değişirse en ve tr
-de revizyonla değişir.
+**Beş dilin bağlanma yolu: revizyon yolu (rev 1.1, F-4).** l10n-agent fr, es, zh, ar ve ru ad ve açıklamasını yazar; metin bu tabloya
+paketin revizyonuyla girer ve revizyon dar inceleme (CT-APR-02) alır. Yedi dilin tamamı bu tabloda ve onaylı sürümde olmadan DL-2 başlamaz
+("Açık kararlar" DL-2 kapısı). l10n-agent teslim kaydının yalnız DL-2 iş notuna girmesi yolu kapalıdır: AC-18 ve guard testi yedi değeri
+onaylı paketten alır (emsal `WarehouseRoleNameL10nGuardTests.cs:21` yedi dil, `:26-32` onaylı paket tablosu). Eksik bir dil varsa dilim bitmemiştir (kiracı modülü, 7 dil).
+Açıklama K-1 ya da K-2'den farklı bir seçimle değişirse en ve tr de revizyonla değişir.
 
 **V-1 (CT varsayımı).** Modül kodları `procurement-requisition-po` ve `procurement-sourcing` hat dalındaki manifestlerden okundu
 (`aa3ea53d3`; MOD-0141 `:520`, MOD-0145 `:439` aynı değerleri anar); main'de değiller. DL-2 başında main'deki manifestten yeniden
@@ -430,14 +457,21 @@ maddeleri (AC-8, AC-9, AC-10, AC-19, AC-21, AC-22) onay aracını, dal farkını
 
   Sonuç: Admin iki onay anahtarını almaz, kardeşleri alır; Viewer yalnız `read`'leri alır. Sabotaj (AC-4): `EntitlementPermissionSyncService.cs:349-351`
   süzgeci kaldırılınca Admin vakası kırmızı.
-- [ ] AC-5 (zorunlu) — Açık atama:
-  - (i) `AssignPermissionCommandHandler` iki anahtarı bir kiracı rolüne verir: 204, `GrantSource = Manual` satırı, aktör kişi, tam bir
+- [ ] AC-5 (zorunlu) — Açık atama. **Fikstür (rev 1.1, F-2 (a)):** kiracının `Admin` rolü. `Admin`, `RevokeModuleAsync`'ın genel yolunun
+  gezdiği iki rolden biridir (`TargetRoleNames` = Admin, Viewer, `EntitlementPermissionSyncService.cs:96-97`; döngü `:468-476`). Aynı
+  `Admin` rolünde ayrıca `procurement-requisition-po` kaynaklı bir `Module` satırı (`procurement.requisitions.read`) vardır.
+  - (i) `AssignPermissionCommandHandler` iki anahtarı `Admin` rolüne verir: 204, `GrantSource = Manual` satırı, aktör kişi, tam bir
     `role_permission_granted`;
   - (ii) aynı atama ikinci kez 409 döner ve yeni denetim satırı yazılmaz;
-  - (iii) modül geri alma (`RevokeModuleAsync`) ve yeniden eşitleme Manual satırı silmez.
+  - (iii) `RevokeModuleAsync(tenant, "procurement-requisition-po", …)` (DL-1'de bu kod genel yoldan gider: PPM, depo profili ve ürün
+    profili değildir, `:441-466`) `Module` satırını siler, iki Manual satırı silmez; ardından yeniden eşitleme de Manual satırları silmez.
 
-  Sabotaj (AC-5): işleyiciye ExplicitGrantOnly reddi eklenince (i) kırmızı; `RevokeModuleAsync` `GrantSource` süzgeci olmadan silecek biçime
-  getirilince (iii) kırmızı.
+  Sabotaj (AC-5): işleyiciye ExplicitGrantOnly reddi eklenince (i) kırmızı. `RevokeModuleAsync`'ta silme süzgecinin **tamamı** kaldırılır
+  (`:486-488`'deki `.Where(rp => rp.GrantSource == GrantSource.Module && string.Equals(rp.SourceModuleCode, code, …))` silinir; `toRemove`
+  gezilen rolün bütün satırları olur). Kırmızının nedeni koddadır: döngü `Admin`'i gezer (`:468-476`, `:479`), `GetByRoleAsync` rolün bütün
+  satırlarını okur (`:481`), süzgeçsiz `toRemove` iki Manual satırı da içerir ve `RemoveByIdAsync` (`:493`) onları siler; (iii)'ün "Manual
+  satır kalır" doğrulaması kırmızıya döner. Yalnız `GrantSource` koşulunu kaldırmak yetmez: Manual satırın `SourceModuleCode`'u `null`'dır
+  (`RolePermission.ManualGrant`, `RolePermission.cs:49-50`), `:487-488`'deki `string.Equals(null, code)` yanlış döner ve satır yine kalır.
 - [ ] AC-6 (zorunlu) — Gerileme:
   - var olan ExplicitGrantOnly testleri değişmeden yeşil: `SupplierPortalExplicitGrantPermissionTests` (yalnız `:65` sayısı),
     `LeaveExplicitGrantPermissionTests`, `DoctorInsightsPermissionSeedTests`, `KnowledgePermissionSeedTests`, `DefaultRolePermissionTemplateTests`;
@@ -445,7 +479,13 @@ maddeleri (AC-8, AC-9, AC-10, AC-19, AC-21, AC-22) onay aracını, dal farkını
 
   Sabotaj (AC-6): var olan bir anahtar (`leave.sync-runs.read`) `Keys`'ten çıkarılınca `LeaveExplicitGrantPermissionTests` kırmızı.
 - [ ] AC-7 (zorunlu) — Kapalı yazıcı envanteri değişmez: DL-1 yeni yazıcı çağrısı eklemez. `ProductIdentityEntitlementReconciliationCommandContractTests`
-  değişmeden yeşil. Sabotaj (AC-7): `ExplicitGrantOnlyPermissions.cs`'e statik bir `AssignAsync` çağrısı eklenince envanter testi kırmızı.
+  değişmeden yeşil. **Sabotaj yok; bu madde gerileme kanıtıdır (rev 1.1, F-2 (b)).** Gerekçe: DL-1'in tek üretim dosyası
+  `ExplicitGrantOnlyPermissions.cs` Domain projesindedir. Envanterin taradığı kökler (`WriterRoots`,
+  `ProductIdentityEntitlementReconciliationCommandContractTests.cs:339-349`; Auth için `:341-342`) Application, Api ve Persistence'tır,
+  Domain değildir. Domain projesinin hiç `ProjectReference`'ı yoktur (`Diten.AuthService.Domain.csproj` → 0), yazıcı arayüzleri ise
+  Application'dadır (`IRolePermissionRepository.cs`, `IRoleRepository.cs:5`, `Application/Common/Interfaces/`). Bu yüzden Domain'deki bir
+  yazıcı çağrısı derlenmez; derlense bile taranmaz. DL-1'in dokunabileceği taranan bir üretim dosyası yoktur (AC-10 kapsamı); taranan bir
+  dosyada kurulacak sabotaj DL-1'in değil, envanterin kendi gücünü ölçer ve o güç AC-17 sabotajında zaten gösterilir.
 - [ ] AC-8 (zorunlu, süreç) — Dağıtım sırası, her ortam için (dev, test, canlı) teslim kaydında:
   - (i) DL-1 dağıtımından önce salt okunur ölçüm: katalogda iki anahtar var mı? Varsa hangi rollerde satırı var (`GrantSource`'la birlikte)?
   - (ii) DL-1 Auth sürümünün dağıtım zamanı, iki anahtardan birini bildiren ilk Procurement sürümünün dağıtım zamanından öncedir;
@@ -510,7 +550,7 @@ maddeleri (AC-8, AC-9, AC-10, AC-19, AC-21, AC-22) onay aracını, dal farkını
   Sabotaj (AC-17): profil yoluna ikinci bir `AssignAsync` çağrısı eklenince `ClosedWriterInventory_WhenAuthorityMutationCallChanges_RequiresPackCorrection` kırmızı.
 - [ ] AC-18 (zorunlu) — Yerelleştirme:
   - `RoleName_ProcurementManager` ve `RoleDescription_ProcurementManager` yedi `SharedResource.{lang}.resx` dosyasında, değerler bu paketin
-    tablosuyla eşit (beş dil l10n-agent metniyle);
+    tablosuyla eşit; yedi değer bu paketin onaylı sürümündeki tablodan gelir (beş dil l10n-agent metni, revizyon yolu, F-4);
   - üç köprü girişi taşır;
   - `ProcurementManagerRoleL10nGuardTests` rol adını profil dosyalarından okur.
 
@@ -586,13 +626,16 @@ Yeni sayfa yok, sayfa yardımı yok, tur gerekmez. Mevcut rol ekranlarına yaln�
 - [x] Acceptance Criteria kimlikli; ürün maddelerinde üretim kodu sabotajı.
 - [x] MOD-0358 sınırı yazıldı (limit ve yetki devri yok).
 - [ ] Bağımsız inceleme (CT-APR-02) ve `reviews.tsv` satırı; açık ENGEL yok.
-- [ ] Sahibin bu sürüme «onayla» sözü. V-1, V-2 ve fiziksel silme istisnası kartta ayrı satırdır.
+- [ ] Sahibin bu sürüme «onayla» sözü. V-1, V-2 ve fiziksel silme istisnası kartta ayrı satırdır. Kartta ayrıca bir **bilgi satırı**
+  vardır (rev 1.1, F-3): Satın Alma hattına bildirimin durumu — gönderildi mi, Satın Alma aldı mı (tarih ve kayıt yolu; yoksa
+  "gönderilmedi" / "alınmadı"). Bilgi satırıdır; «onayla» sözünü koşula bağlamaz, DL-1 kapısı ise iki kaydı ister.
 - [ ] CT-APR-01 onay satırı (yüksek risk; paketi yazmamış onaylayıcı).
 - [ ] K-4 kararı (DL-1'i engeller).
 - [ ] K-1, K-2, K-3 kararları (DL-2'yi engeller).
+- [ ] K-7: FU32 / FU34 sahibinin iki profilin sabitlenen sözleşmeye oturuşuna cevabı (DL-2'yi engeller; DL-2'den önce sorulur).
 - [ ] K-5: kayıt satırı için ayrı söz; söz gelirse satır ayrı commit'le yazılır.
-- [ ] l10n-agent beş dilin adını ve açıklamasını yazdı (DL-2).
-- [ ] Satın Alma hattına (CT · Destek üzerinden) dağıtım sırası ve kapalı küme bildirimi (Dependencies).
+- [ ] l10n-agent beş dilin adını ve açıklamasını yazdı ve metin bu paketin tablosuna revizyonla, dar incelemeyle girdi (DL-2; F-4 revizyon yolu).
+- [ ] Satın Alma hattına (CT · Destek üzerinden) dağıtım sırası ve kapalı küme bildirimi: gönderildi kaydı ve Satın Alma'nın aldı kaydı (Dependencies; DL-1 kapısı, F-3).
 - [ ] MOD-0358 sahibine bilgi (XMC-001).
 
 ## Implementation Notes
@@ -623,14 +666,43 @@ Satın Alma modülünün **bütün** bildirilen anahtarlarını bilmelidir. Sat�
 Satın Alma modülleri hâlâ dilim alıyor (MOD-0141 DL-8…DL-10, MOD-0145 DL-7); bu bedel FU34'teki tek modüllük durumdan büyüktür. K-3 (b)
 bu bedeli kaldırır, ama yeni kod getirir.
 
+**K-7 ölçümü: iki profil sabitlenen sözleşmeye oturuyor mu (rev 1.1, F-1).** Sözleşme: FU32 rev 5.2 `:397` — `RoleGrantProfile`
+alanları modül kodu, **tek** anahtar öneki, bilinen küme, roller, denetim öneki, denetim kaynağı adı; FU34 rev 1.1 `:89` — "profil dosyası
+başına bir modül kodu, bir rol". İki soru ayrı ölçüldü:
+1. **Önek.** `procurement-requisition-po` iki kaynağı kapsar: `procurement.requisitions.*` ve `procurement.purchase-orders.*` (hat dalı
+   `aa3ea53d3`, `RequisitionPurchaseOrdersManifestProvider.cs:34`, `:86`). Önek "kaynak öneki" okunursa (`procurement.requisitions.`)
+   profil iki önek ister ve sözleşmeye **uymaz**. Önek "alan ad alanı" okunursa (`procurement.`) tek önek yeter ve **uyar**. Emsal kod
+   ikinci okunuşu taşır: FU32 profil biçimini FU31'e bağlar (FU32 `:921`); FU31'de `PermissionPrefix = "warehouse."`
+   (`PutawayPickingPackingEntitlementGrantProfile.cs:19`) birçok kaynağı kapsar (`:22-42`) ve kaynak, önekten sonraki parçadır (`:174`).
+   FU32'nin kendi sayım modülü de dört kaynak taşır (`cycle-count.counts`, `.variances`, `.settings`, `.evidence`;
+   `CycleCountPermissions.cs:12-57`). Katalog anahtarı `{module}.{resource}.{action}` biçimindedir (`Permission.cs:52`, `:58`):
+   `procurement.purchase-orders.approve` için kaynak `purchase-orders`'tır. **Önek değerleri (CT önerisi):** `procurement-requisition-po`
+   → `procurement.`; `procurement-sourcing` → `procurement.`. İki profil aynı öneki paylaşır; tanıma yalnız modül koduyladır (FU32 `:419`),
+   önek yönlendirme yapmaz. Bu bir CT okumasıdır; sözleşme metni önekin anlamını yazmaz. (a) okunuşunda değerler
+   `procurement.requisitions.` + `procurement.purchase-orders.` ve `procurement.sourcing.` olur.
+2. **İki profil, tek rol.** FU33'ün her profil dosyası bir modül kodu ve bir rol taşır; FU34 `:89` harfiyen sağlanır. Ama sözleşme iki
+   profilin **aynı rol adını** paylaşmasını ne izin ne yasak olarak yazar (FU32 rev 5.2 ve FU34 rev 1.1 metninde bunu düzenleyen madde
+   yok; `git grep -n -i -E "iki profil|aynı rol|tek rol"` eşleşmeleri ya ayrı rollere ya başka işe aittir, ör. FU34 AC-19 `:451`
+   "iki modülün hakkı olan kiracıda iki rol"). Kopyalanan FU31 adımları kaynağa göre çalışır: plan yalnız kendi
+   `SourceModuleCode` satırlarını siler (`EntitlementPermissionSyncService.cs:1200`, `IsSourceGrant` `:1540-1542`), rolde başka kaynaktan
+   gelen satırı olduğu gibi bırakır (`:1208`), hak düşüşü yalnız kaynak satırlarını siler (`RevokeSourceGrantsAsync` `:1133-1141`). Bu
+   yüzden satır düzeyinde çakışma beklenmez (çıkarım; düzenek kodda yok). **Uyup uymadığı ölçülemez**, çünkü sözleşme üç noktayı yazmaz:
+   (i) rolü hangi profil yaratır ve `role_created` hangi denetim önekiyle yazılır (ilk koşan); (ii) saklanan `DisplayName` / `Description`
+   ilk yaratanınkidir, iki profil aynı dizeyi taşımalıdır; (iii) ad çakışmasında her profil kendi `role_provisioning_skipped` satırını
+   yazar, iki modülü olan kiracıda iki satır olur (FU31'in "recorded once" kuralı `:1145` tek profil içindir).
+3. **(b) bölme ölçümü.** `procurement-requisition-po`'yu önek başına iki profile bölmek aynı modül kodunu iki profile verir. İkisi aynı
+   `SourceModuleCode` ile yazar; `:1200` süzgeci profile değil kaynak koduna baktığı için biri ötekinin satırlarını "fazla" sayıp siler.
+
+Sonuç: (1) CT okumasıyla uyar, (2) sözleşmenin sustuğu yerdir. İkisi birlikte K-7 olarak DL-2'den önce FU32 / FU34 sahibine sorulur.
+
 **Plan hizalaması.** Plan satırı verilmedi: iki dilim `plan kimliği yok` / `plan satırı yok`. Paket yeni plan MVP'si ya da yetenek kimliği
 getirmez; MOD-0141 ve MOD-0145'in Auth eşlemesidir.
 
 **Ölçülemeyenler (bu sürüm):**
 - Ortamlarda Auth katalogunda iki anahtarın bugün olup olmadığı ve SuperAdmin satırı (AC-8 (i) ölçer).
 - İki modül koduyla hakkı olan kiracı sayısı (AC-22).
-- `RoleGrantProfile` düzeneğinin iki profili tek role bağlamayı bugünkü sözleşmesiyle taşıyıp taşımadığı. Düzenek kodda yok; sözleşme
-  metninde "profil başına bir modül kodu, bir rol" yazar.
+- `RoleGrantProfile` düzeneğinin iki profili tek role bağlamayı çalışırken nasıl taşıdığı. Düzenek kodda yok; sözleşme metni ve emsal
+  kod ölçüldü ("K-7 ölçümü"); davranışın kendisi ancak düzenek main'e girince ölçülür.
 - Satın Alma manifestlerinin main'e ne zaman gireceği ve hangi anahtarları sayfa eylemi, hangilerini `ApiPermissions` olarak bildireceği.
 - CI'nin bir Procurement PR'ında Auth testlerini koşup koşmadığı (AC-19 (ii) sürüklenmesinin hangi PR'da kızaracağı).
 
@@ -657,8 +729,8 @@ getirmez; MOD-0141 ve MOD-0145'in Auth eşlemesidir.
 
 **Bu paket yeni yazma komutu eklemez ve mevcut bir yazma komutunu değiştirmez.**
 - DL-1 statik bir listeyi değiştirir; kendisi kayıt üretmez.
-- İki anahtarın açık ataması mevcut `AssignPermissionCommand` yoludur. O yol zaten `role_permission_granted` yazar (`AssignPermissionCommandHandler.cs:93-94`,
-  `RoleAuditEvents.cs:21`); bu paket onu değiştirmez.
+- İki anahtarın açık ataması mevcut `AssignPermissionCommand` yoludur. O yol zaten `role_permission_granted` yazar
+  (`AssignPermissionCommandHandler.cs:94-95`, `RecordAsync` çağrısı, rev 1.1 F-5; `RoleAuditEvents.cs:21`); bu paket onu değiştirmez.
 - DL-2'nin yazması hak eşitlemesinin sistem yolundadır ve FU31 / FU32 / FU34 yöntemiyle denetlenir:
   - `role_created` (`RoleAuditEvents.cs:18`);
   - `role_permission_granted` (`:21`);
@@ -700,8 +772,8 @@ dilim taşır. Kanıt seviyesi E4'tür: kalıcılık, RBAC / kiracı, denetim ve
 
 | Dilim | Engelleyen açık karar / bağımlılık |
 |---|---|
-| DL-1 | Kod kapısı (AC-9); K-4. Dağıtım kapısı: Procurement manifest sürümünden önce, her ortamda (AC-8) |
-| DL-2 | Kod kapısı; DL-1 main'de; K-1, K-2, K-3; iki manifest main'de ve iki anahtarı bildiriyor (AC-19); K-3 (a) ise `RoleGrantProfile` düzeneği main'de (FU34 DL-1 ya da FU32 DL-3); l10n-agent beş dil metni |
+| DL-1 | Kod kapısı (AC-9); K-4; Satın Alma bildirim kaydı (rev 1.1, F-3): bildirimin CT · Destek üzerinden Satın Alma hattına gittiğini ve Satın Alma hattının (Beste) aldığını gösteren iki kayıt (tarih ve kayıt yolu), DL-1 kodundan önce teslim kaydında. Dağıtım kapısı: Procurement manifest sürümünden önce, her ortamda (AC-8) |
+| DL-2 | Kod kapısı; DL-1 main'de; K-1, K-2, K-3, K-7; iki manifest main'de ve iki anahtarı bildiriyor (AC-19); K-3 (a) ise `RoleGrantProfile` düzeneği main'de (FU34 DL-1 ya da FU32 DL-3): sabitlenen sürüm — FU32 rev 5.2 (sha256 `d53a023e3db6c9312c4468519cc4e10e6a1ec9e92e2f72132c939dc91c521117`, commit `7d0b6505f`) ve FU34 rev 1.1 (sha256 `67d12298e5ca3c806c3c77d74aff3eee4b9e9a8a7b29a8e61c56e87538c6b21e`, commit `c42d90f9d`) — ya da aynı sözleşmeyi taşıyan onaylı sonraki sürüm main'de; yedi dil paket tablosunda, onaylı sürümde (F-4; l10n-agent beş dil metni) |
 
 **Kararlar:**
 
@@ -713,9 +785,29 @@ dilim taşır. Kanıt seviyesi E4'tür: kalıcılık, RBAC / kiracı, denetim ve
 | K-4 | "Kod, Satın Alma izinleri Auth'a bildirdikten sonra" cümlesinin okunuşu | (a) DL-1: anahtarları tanımlayan Satın Alma paketleri onaylı (bugün sağlanıyor); DL-2: iki manifest main'de · (b) iki dilim de manifesti bekler | **(a):** (b) DL-1'i manifestten sonraya iter. Bu, yön kaydı 01 madde 3'ün "Auth önce" kuralını bozar ve SuperAdmin satırını kalıcı yapar | MOD-0018 sahibi | DL-1 |
 | K-5 | Kayıt satırı (registry) `MOD-0018-FU33` | (a) satır açılır (FU32 `module-id-registry.md:96` biçimi, durum `draft`) · (b) şimdilik açılmaz | **(a)**, ayrı commit, bu paketin onayından bağımsız; kimlik ön kontrolü satırsız da geçer (çıkış 0) | MOD-0018 sahibi; yazan CT · Auth | Hiçbiri (kod); kayıt düzeni |
 | K-6 | `procurement.purchase-orders.approve` (ve `close`, `cancel`) da yalnız açık atamayla mı? | (a) Hayır; FU33 yalnız iki anahtar. Satın Alma'ya bilgi verilir · (b) Evet; ayrı söz ve revizyon | **(a):** sahibin sözü iki anahtarı kapsar. Hat dalı manifesti sipariş onayını sayfa eylemi olarak bildiriyor (`:130`), yani bugünkü kural onu Admin'e verir. Bu bir tutarlılık sorusudur ve Satın Alma'nın görüşünü ister | MOD-0018 sahibi; görüş Beste | Hiçbiri ((b) seçilirse revizyon) |
+| K-7 | İki profil sabitlenen rol düzeneği sözleşmesine (FU32 rev 5.2, FU34 rev 1.1) nasıl oturur: iki kaynaklı `procurement-requisition-po` profilinin öneki ve iki profilin tek role (`ProcurementManager`) yazması (rev 1.1, F-1) | (a) Sözleşme genişlemesi: FU32 / FU34 revizyonu profil başına iki (ya da daha çok) anahtar önekine ve birden çok profilin aynı rol adını paylaşmasına açıkça izin verir · (b) İki ayrı profil, aynı rol: `procurement-requisition-po` önek başına iki profile bölünür (`procurement.requisitions.`, `procurement.purchase-orders.`) · (c) Başka yol: tek önek `procurement.` (alan ad alanı; FU31 `warehouse.`, FU32 `cycle-count.` emsali), sözleşme metni değişmez; FU32 / FU34 sahibi "iki profil, tek rol"ü ve üç noktayı (rol yaratımı ve `role_created`, saklanan ad / açıklama, profil başına `role_provisioning_skipped`) yazılı teyit eder | **(c):** sözleşme revizyonu istemez; önek okunuşu sözleşmenin bağlandığı FU31 profil biçimiyle aynıdır; satır planı kaynağa göre olduğu için iki profil birbirinin satırını silmez (Implementation Notes "K-7 ölçümü"). (b) aynı modül kodunu iki profile verir ve iki profil birbirinin satırını siler. (c) teyidi gelmezse (a) sorulur; o da olmazsa K-3 (b) | FU32 / FU34 sahibi (iki paketin künyesi `owner: auth-owner`); soran CT · Auth | DL-2 (DL-2'den önce sorulur) |
 
 **CT varsayımları («onayla» ile kesinleşir):**
 
 - V-1: modül kodları (Authorization Convention).
 - V-2: `target: 2026-12-31` yalnız DL-1 için.
 - V-3: rol adı "Satın Alma Yöneticisi"; kayıtlardaki yazımla aynıdır (R-1, 12-17 satır 10) ve depo rollerinin büyük harf düzenine uyar.
+
+## Revizyon notu — rev 1.1 (2026-12-17)
+
+Girdi: ilk sürüm (sha256 `7e10b51aa6817f2b290ac2193ff2996ce0d50be21fe465a8ca06eea928bb099c`, commit `6973440c6`) ve onun bağımsız
+incelemesi `docs/records/reviews/MOD-0018-FU33/2026-12-17-7e10b51a.md` (sonuç KOŞULLU; 2 ORTA, 3 DÜŞÜK). Kod tabanı main `b33340d11`
+ile aynıdır; atıflar `git grep -n` / `sed -n` ile yeniden ölçüldü. Bu sürüm onaysızdır ve hiçbir kodu yetkilendirmez.
+
+| Bulgu | Önem | Kapanış | Satırlar (bu sürüm) |
+|---|---|---|---|
+| F-1 | ORTA | Rol düzeneği FU32 rev 5.2 (`d53a023e…`, `7d0b6505f`) ve FU34 rev 1.1 (`67d12298…`, `c42d90f9d`) olarak sabitlendi. Kapı: "sabitlenen sürüm ya da aynı sözleşmeyi taşıyan onaylı sonraki sürüm main'de". Önek ve "iki profil, tek rol" ölçüldü: önek, `procurement.` okunuşuyla uyar (CT okuması); "iki profil, tek rol" konusunda sözleşme susar. İkisi, DL-2'den önce FU32 / FU34 sahibine sorulan yeni açık karar K-7 oldu (CT önerisi (c)). İki profilin önek değerleri yazıldı | Owned Objects :131-132; Repo Scope DL-2 :174-187, :195, :206-207; Dependencies :254-255; Runtime Constraints :300-302; Implementation Notes "K-7 ölçümü" :669-696; Ready-for-dev :635; DL-2 kapısı :776; K-7 :788 |
+| F-2 | ORTA | (a) AC-5 fikstürü Manual satırı `Admin` rolüne koyar. Sabotaj silme süzgecinin tamamını kaldırır; kırmızının nedeni koddan gösterildi (`EntitlementPermissionSyncService.cs:468-476`, `:479-481`, `:486-489`, `:493`; `RolePermission.cs:49-50`). (b) AC-7 "sabotaj yok, gerileme kanıtı" olarak gerekçelendi: DL-1'in tek üretim dosyası Domain'dedir; envanter kökleri Domain'i taramaz (`:339-349`); Domain'in `ProjectReference`'ı yoktur, yazıcı arayüzleri Application'dadır | AC-5 :460-474; AC-7 :481-488 |
+| F-3 | DÜŞÜK | Satın Alma bildiriminin gittiğini ve Satın Alma'nın aldığını gösteren iki kayıt DL-1 kapısı oldu; onay kartına bilgi satırı eklendi | Dependencies "Bildirimin kaydı" :268-272; Ready-for-dev :629-631, :638; DL-1 kapısı :775 |
+| F-4 | DÜŞÜK | Beş dilin bağlanma yolu "revizyon yolu" seçildi: metin paket tablosuna revizyonla girer ve dar inceleme alır. DL-2 kapısı: "yedi dil paket tablosunda, onaylı sürümde". Beş dilin metni yazılmadı; l10n-agent açık madde olarak kalır | Dependencies :257; Authorization Convention :413, :415-420; AC-18 :553; Ready-for-dev :637; DL-2 kapısı :776 |
+| F-5 | DÜŞÜK | Atıf `AssignPermissionCommandHandler.cs:94-95` olarak düzeltildi (`RecordAsync` çağrısı `:94`'te başlar) | Audited Events :732-733 |
+
+**Değişmeyenler:** künye (frontmatter), dilim kimlikleri DL-1 / DL-2, K-1…K-6'nın seçenekleri ve CT önerileri. Eklenen tek karar K-7'dir.
+
+**Bu sürümde ölçülemeyenler:** düzenek çalışırken iki profilin tek rolü nasıl paylaştığı (düzenek kodda yok); FU32 / FU34 sahibinin K-7
+cevabı; Satın Alma bildiriminin gönderilip alındığı (kayıt yok); beş dilin metni (l10n-agent).
