@@ -1,6 +1,7 @@
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.DTOs;
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Application.Features.Users.Commands;
 using Diten.AuthService.Application.Features.Users.Services;
 using MediatR;
@@ -35,6 +36,8 @@ public sealed class AdminResetPasswordCommandHandler : IRequestHandler<AdminRese
     private readonly IPasswordHasher _passwordHasher;
     private readonly IRefreshTokenRepository _refreshTokens;
     private readonly ICurrentUserAccessor _currentUser;
+    private readonly ISessionAccessAuditWriter _sessionAudit;
+    private readonly ISessionRevocationWriter _sessionRevocations;
     private readonly ILogger<AdminResetPasswordCommandHandler> _logger;
 
     public AdminResetPasswordCommandHandler(
@@ -48,8 +51,12 @@ public sealed class AdminResetPasswordCommandHandler : IRequestHandler<AdminRese
         ILogger<AdminResetPasswordCommandHandler> logger,
         IPasswordHasher passwordHasher,
         IRefreshTokenRepository refreshTokens,
-        ICurrentUserAccessor currentUser)
+        ICurrentUserAccessor currentUser,
+        ISessionAccessAuditWriter sessionAudit,
+        ISessionRevocationWriter sessionRevocations)
     {
+        _sessionAudit = sessionAudit;
+        _sessionRevocations = sessionRevocations;
         _passwordHasher = passwordHasher;
         _refreshTokens = refreshTokens;
         _currentUser = currentUser;
@@ -83,40 +90,73 @@ public sealed class AdminResetPasswordCommandHandler : IRequestHandler<AdminRese
             return Response<InviteLinkResult>.Fail("User invitation is still pending — use Resend instead.", [new ResponseError(UserErrorCodes.PasswordSetupPending)], 409);
         }
 
+        // MOD-0360-FU02 DL-1 (AC-13, R4-2) — the attempt row (this handler's own field, K2: before any write; unwritable →
+        // 503, nothing changes) and the opening "admin-reset" record come before the reset's first conditional write; the
+        // reset closes the run right after it ends the keys (AdminPasswordReset).
+        var attemptId = Guid.NewGuid();
+        SessionRevocationRun revocation;
+        try
+        {
+            await _sessionAudit.WriteAttemptOnceAsync(
+                SessionRevocationAuditEvents.UserAttempt(attemptId, tenantId, _currentUser.UserId, user.Id,
+                    SessionRevocationReasons.AdminReset, SessionRevocationCommands.AdminResetPassword), ct);
+            revocation = await _sessionRevocations.OpenAsync(new SessionRevocationStart(
+                attemptId, tenantId, _currentUser.UserId, SessionRevocationReasons.AdminReset,
+                SessionRevocationCommands.AdminResetPassword, [user.Id]), ct);
+        }
+        catch (Exception exception) when (exception is SessionAccessAuditUnavailableException or SessionRevocationUnavailableException)
+        {
+            _logger.LogWarning(exception, "Admin reset refused before any write: the revocation could not be recorded. UserId={UserId}", user.Id);
+            return SessionRevocationRefusals.NothingChanged<InviteLinkResult>();
+        }
+
         string? setupUrl = null;
         var setupToken = _tokenService.GenerateRefreshToken();
 
         // BL-529 — the old password and every open session end here, the link is written with them (one conditional write).
-        var outcome = await AdminPasswordReset.ResetAsync(
-            user,
-            tenantId,
-            AdminResetVia.UsersScreen,
-            (_, c) => AdminPasswordReset.UnusableHashAsync(_passwordHasher, _tokenService, c),
-            u =>
-            {
-                u.SetPasswordResetToken(_refreshTokenHasher.Hash(setupToken), DateTime.UtcNow.Add(InvitationTokenLifetime));
-                u.RequirePasswordChange(null); // force change until the link is redeemed
-            },
-            c => _userRepository.GetByIdAndTenantAsync(request.UserId, tenantId, c),
-            async (u, c) =>
-            {
-                setupUrl = _invitationEmailService.BuildTenantSetPasswordUrl(u.Email, setupToken);
-                try
+        AdminPasswordReset.Outcome outcome;
+        try
+        {
+            outcome = await AdminPasswordReset.ResetAsync(
+                user,
+                tenantId,
+                AdminResetVia.UsersScreen,
+                (_, c) => AdminPasswordReset.UnusableHashAsync(_passwordHasher, _tokenService, c),
+                u =>
                 {
-                    // BL-454 — a reset of an account in use: its own words, stated here rather than guessed from the record.
-                    await _invitationEmailService.SendTenantUserPasswordResetAsync(u.Email, setupToken, c);
-                    return true;
-                }
-                catch when (_environment.IsDevelopment())
+                    u.SetPasswordResetToken(_refreshTokenHasher.Hash(setupToken), DateTime.UtcNow.Add(InvitationTokenLifetime));
+                    u.RequirePasswordChange(null); // force change until the link is redeemed
+                },
+                c => _userRepository.GetByIdAndTenantAsync(request.UserId, tenantId, c),
+                async (u, c) =>
                 {
-                    // Dev without SMTP: swallow and rely on the logged link below.
-                    return false;
-                }
-            },
-            _userRepository,
-            _refreshTokens,
-            _audit,
-            ct);
+                    setupUrl = _invitationEmailService.BuildTenantSetPasswordUrl(u.Email, setupToken);
+                    try
+                    {
+                        // BL-454 — a reset of an account in use: its own words, stated here rather than guessed from the record.
+                        await _invitationEmailService.SendTenantUserPasswordResetAsync(u.Email, setupToken, c);
+                        return true;
+                    }
+                    catch when (_environment.IsDevelopment())
+                    {
+                        // Dev without SMTP: swallow and rely on the logged link below.
+                        return false;
+                    }
+                },
+                _userRepository,
+                _refreshTokens,
+                _audit,
+                ct,
+                new AdminResetSessionRevocation(_sessionRevocations, revocation));
+        }
+        catch (SessionRevocationUnavailableException exception)
+        {
+            // A step after the reset's write fell (key revocation, closing record, second scan, outcome row): the opening
+            // record stays (safe side: the user signs in again); what the reset wrote stands (pack §13). Any other failure
+            // (the e-mail, the account write) behaves as before.
+            _logger.LogWarning(exception, "Admin reset did not complete after the opening revocation record. UserId={UserId}", user.Id);
+            return SessionRevocationRefusals.Incomplete<InviteLinkResult>();
+        }
 
         if (outcome.Conflict)
         {

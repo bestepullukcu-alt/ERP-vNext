@@ -2,7 +2,9 @@ using Diten.AuthService.Api.Controllers.Common;
 using Diten.AuthService.Api.Export;
 using Diten.AuthService.Api.Models;
 using Diten.AuthService.Application.Common;
+using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.DTOs;
+using Diten.AuthService.Application.Features.SessionRevocation.Queries;
 using Diten.AuthService.Application.Features.Users.Commands;
 using Diten.AuthService.Application.Features.Users.Models;
 using Diten.AuthService.Application.Features.Users.Services;
@@ -127,6 +129,19 @@ public sealed class UsersController : CustomBaseController
     public async Task<IActionResult> GetById(Guid id, CancellationToken ct)
     {
         var result = await _mediator.Send(new GetUserByIdQuery(id), ct);
+        return CreateActionResultInstance(result);
+    }
+
+    /// <summary>
+    /// MOD-0360-FU02 DL-1 (AC-35) — the user's session access history (trail <c>auth-oturum-erisim-gecmisi</c>): every
+    /// attempt to end the user's sessions, oldest first, an attempt with no outcome shown as <c>Unresolved</c>. Another
+    /// tenant's user answers the same 404 as one that does not exist; the read itself is recorded centrally (503 if not).
+    /// </summary>
+    [HttpGet("{id:guid}/access-history")]
+    [HasPermission("auth.users.read")]
+    public async Task<IActionResult> GetAccessHistory(Guid id, [FromServices] ITenantContext tenantContext, CancellationToken ct)
+    {
+        var result = await _mediator.Send(new GetUserAccessHistoryQuery(tenantContext.TenantId, id), ct);
         return CreateActionResultInstance(result);
     }
 

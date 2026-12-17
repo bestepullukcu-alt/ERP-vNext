@@ -1,3 +1,4 @@
+using Diten.AuthService.Application.Features.SessionRevocation;
 using System.Text.Json;
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
@@ -455,7 +456,8 @@ public sealed class AccountKindTests
         => new(repo, TenantContextFor(TenantA), new AccountKindWriter(UserAuditForTests.Over(audit)), NullLogger<SetAccountKindCommandHandler>.Instance);
 
     private static UpdateUserCommandHandler UpdateHandler(IUserRepository repo, CapturingAudit audit)
-        => new(repo, new NoRolesRepository(), TenantContextFor(TenantA), new AccountKindWriter(UserAuditForTests.Over(audit)), UserAuditForTests.None(), new RecordingUserQuotaClient(), new AnotherActor(), new NoRevokes(), RecoveryGuardForTests.Permits(), NullLogger<UpdateUserCommandHandler>.Instance);
+        => new(repo, new NoRolesRepository(), TenantContextFor(TenantA), new AccountKindWriter(UserAuditForTests.Over(audit)), UserAuditForTests.None(), new RecordingUserQuotaClient(), new AnotherActor(), new NoRevokes(), RecoveryGuardForTests.Permits(), NullLogger<UpdateUserCommandHandler>.Instance,
+            new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(new EndedSessionsForTests()));
 
     private sealed class AnotherActor : ICurrentUserAccessor { public Guid? UserId { get; } = Guid.NewGuid(); }
 
