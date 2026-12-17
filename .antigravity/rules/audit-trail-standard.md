@@ -100,7 +100,7 @@ Her denetim kaydı şu alanların **hepsini** taşır:
 |---|---|---|
 | 1 | Kim — kullanıcı kimliği | `ActorId` + `ActorType` |
 | 2 | Kim — o andaki adı (kullanıcı sonradan silinse / adı değişse de okunur) | `ActorDisplayNameMasked`, `ActorEmailMasked` |
-| 3 | Servis çağrısıysa servis kimliği | `ActorType = System` + `SourceService` |
+| 3 | Servis çağrısıysa servis kimliği | Servis kimlik jetonuyla çağrı: `ActorType = Service` + `SourceService`; kişisiz iş (zamanlanmış iş, olay tüketicisi, başlangıç): `ActorType = System` (`AuditEnums.cs`, `AuditActorTypeResolver.cs`) |
 | 4 | Hangi kiracı | `TenantId` / `TargetTenantId` (platform geneli ise `IsPlatformGlobal`) |
 | 5 | Hangi nesne | `EntityType` + `EntityId` |
 | 6 | Hangi eylem | `Operation` + `RequestType` |
