@@ -88,7 +88,8 @@ public sealed class PlannedVisitWriteGuards
                 var link = await _links.GetByIdAsync(tenantId, targetId, cancellationToken);
                 return link is not null
                     ? Ok(new ResolvedTarget(link.AccountId, link.ContactId, targetId))
-                    : Fail("The target account-contact link was not found.", PlannedVisitErrorCodes.TargetNotFound);
+                    // WP-VW-W4-FIX-e (Acceptance 3) — a link outside the caller's tenant (or none) is 404, never a hint.
+                    : Fail("The target account-contact link was not found.", PlannedVisitErrorCodes.TargetNotFound, 404);
             }
 
             default:
@@ -134,6 +135,6 @@ public sealed class PlannedVisitWriteGuards
 
     private static TargetResult Ok(ResolvedTarget target) => new(null, target);
 
-    private static TargetResult Fail(string message, string code)
-        => new(new PlannedVisitValidation.Failure(message, code), null);
+    private static TargetResult Fail(string message, string code, int statusCode = 400)
+        => new(new PlannedVisitValidation.Failure(message, code, statusCode), null);
 }

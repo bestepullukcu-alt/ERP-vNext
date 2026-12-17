@@ -30,6 +30,10 @@ public sealed class VisitPresentationController : Controller
     public const string PlannedVisitRead = "crm.planned-visit.read";
     public const string PeopleLookup = "platform.meetings.create";
 
+    /// <summary>WP-VW-W4-FIX-e — "+ add product": the extra-products command and the product search keys.</summary>
+    public const string PlannedVisitManage = "crm.planned-visit.manage";
+    public const string VisitPlanRead = "crm.visit-plan.read";
+
     private static readonly string[] PageRead = [VisitReportRead, VisitExecutionRead];
 
     /// <summary>The signature png (≤ 10 MB) plus the multipart envelope.</summary>
@@ -60,6 +64,7 @@ public sealed class VisitPresentationController : Controller
             CanRecord = HasAll(VisitExecutionRecord),
             CanReadVisit = HasAll(PlannedVisitRead),
             CanPickPeople = HasAll(PeopleLookup),
+            CanAddProducts = HasAll(PlannedVisitManage, VisitPlanRead),
             PlannedVisitId = plannedVisitId,
             Summary = string.Equals(phase, "summary", StringComparison.OrdinalIgnoreCase)
         });

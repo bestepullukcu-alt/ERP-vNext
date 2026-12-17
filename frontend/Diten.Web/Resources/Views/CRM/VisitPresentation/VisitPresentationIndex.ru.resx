@@ -118,4 +118,29 @@
   <data name="NoApprovedContent" xml:space="preserve"><value>Нет утверждённого контента презентации · устный рассказ</value></data>
   <data name="NoContentReason_no_approved_content" xml:space="preserve"><value>Для этого продукта нет опубликованного контента.</value></data>
   <data name="NoContentReason_ambiguous_journey" xml:space="preserve"><value>У этого продукта несколько маршрутов контента; маркетинг должен выбрать один.</value></data>
+  <data name="XpSearch" xml:space="preserve"><value>Поиск продукта (не менее 2 букв)</value></data>
+  <data name="XpNone" xml:space="preserve"><value>Продукт не выбран.</value></data>
+  <data name="XpExtra" xml:space="preserve"><value>доп.</value></data>
+  <data name="XpRole" xml:space="preserve"><value>Роль</value></data>
+  <data name="XpRemove" xml:space="preserve"><value>Убрать продукт</value></data>
+  <data name="XpLocked" xml:space="preserve"><value>Продукт плана · изменить нельзя</value></data>
+  <data name="XpLockedExtra" xml:space="preserve"><value>Визит идёт · можно только добавлять</value></data>
+  <data name="XpMax" xml:space="preserve"><value>Можно добавить не более {0} доп. продуктов.</value></data>
+  <data name="XpDuplicate" xml:space="preserve"><value>Этот продукт уже в списке.</value></data>
+  <data name="XpNoMatches" xml:space="preserve"><value>Подходящих продуктов нет.</value></data>
+  <data name="XpSearchFailed" xml:space="preserve"><value>Не удалось загрузить продукты; повторите позже.</value></data>
+  <data name="XpNoContent" xml:space="preserve"><value>нет контента для показа</value></data>
+  <data name="XpSeveralJourneys" xml:space="preserve"><value>несколько маршрутов контента</value></data>
+  <data name="Err_planned_visit_extra_products_draft" xml:space="preserve"><value>Продукты визита черновой недели задаются через «Применить продукты».</value></data>
+  <data name="Err_planned_visit_extra_products_closed" xml:space="preserve"><value>Продукты этого визита больше нельзя изменить.</value></data>
+  <data name="Err_planned_visit_extra_products_locked_in_progress" xml:space="preserve"><value>Визит идёт: добавленный продукт нельзя убрать, а его роль и порядок — изменить.</value></data>
+  <data name="Err_planned_visit_extra_products_in_plan" xml:space="preserve"><value>Этот продукт уже есть в плане визита.</value></data>
+  <data name="Err_planned_visit_extra_products_too_many" xml:space="preserve"><value>К визиту можно добавить не более 5 доп. продуктов.</value></data>
+  <data name="Err_planned_visit_extra_products_duplicate" xml:space="preserve"><value>Один и тот же продукт нельзя добавить дважды.</value></data>
+  <data name="Err_planned_visit_concurrency_conflict" xml:space="preserve"><value>Визит тем временем изменился; обновите страницу и повторите.</value></data>
+  <data name="AddProduct" xml:space="preserve"><value>Добавить продукт</value></data>
+  <data name="AddProductTitle" xml:space="preserve"><value>Добавить продукт в визит</value></data>
+  <data name="AddProductHint" xml:space="preserve"><value>Добавленный продукт встаёт в конец списка и не продвигает маршрут контента. Во время визита его нельзя убрать.</value></data>
+  <data name="AddProductSave" xml:space="preserve"><value>Добавить</value></data>
+  <data name="ProductsAdded" xml:space="preserve"><value>Продукт добавлен.</value></data>
 </root>

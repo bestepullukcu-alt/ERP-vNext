@@ -163,7 +163,9 @@ public static class VisitReportV2Rules
             .Select(g => new VisitReportPresentedStep { StepId = g.Key, Seconds = g.Sum(t => t.Seconds) })
             .ToList();
         var item = (plan.ContentItems ?? new List<PlannedVisitContentItem>()).FirstOrDefault(i => i.ProductId == section.ProductId);
-        section.Unplanned = item is null;
+        // WP-VW-W4-FIX-e (§NE 3, §0.2) — an EXTRA item (rep-extra) is told but is no plan line: it never moves a journey.
+        section.Extra = item is not null && item.IsExtra();
+        section.Unplanned = item is null || section.Extra;
         section.MatchedPlan = item is null || section.PresentedSteps.Count == 0
             ? (item is null ? false : null)
             : section.PresentedSteps.All(s => item.Steps.Any(p => p.StepId == s.StepId));

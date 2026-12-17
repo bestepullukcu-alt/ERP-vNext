@@ -38,7 +38,11 @@ public sealed class VisitWorkspaceIndex
         // WP-VW-W3E (W3E-WEB-a) — the QR scan at the visit start (S1–S8), the web device line (S7), the QR start refusals
         "QrMode_optional", "QrMode_required", "QrIdle", "QrNoCode", "QrScan", "QrOk", "QrOkParent", "QrOkSelf", "QrRescan", "QrWrong", "QrWrongUnknown", "QrInvalid", "QrUnverifiable", "QrScannedUnchecked", "QrNoPermTitle", "QrNoPerm1", "QrNoPerm2", "QrNoPerm3", "QrRetry", "QrNoCamera", "QrNoCodeOpt", "QrSkip", "QrBack", "QrNoCodeReq", "QrAskException", "QrNoPrinted", "QrSkipped", "E3Missing_qr", "StartErr_visit_qr_required", "StartErr_visit_qr_invalid", "StartErr_visit_qr_wrong_account", "StartErr_visit_qr_revoked", "StartErr_visit_qr_signing_unavailable",
         // WP-VW-W3-FIX-2 — a planned product without presentation content (detail panel) and the "apply products" signs
-        "NoPresentationContent", "NoPresentationContentHint", "SeveralJourneys", "ContentReason_no_approved_content", "ContentReason_ambiguous_journey"
+        "NoPresentationContent", "NoPresentationContentHint", "SeveralJourneys", "ContentReason_no_approved_content", "ContentReason_ambiguous_journey",
+        // WP-VW-W4-FIX-e — the unplanned visit's institution + products, "edit products", the extra-product refusals
+        "NoInstitution", "UnpAccountPick", "UnpAccountNone", "XpHintFull", "XpHintAppend", "XpSaved", "Err_planned_visit_products_too_many",
+        "XpSearch", "XpNone", "XpExtra", "XpRole", "XpRemove", "XpLocked", "XpLockedExtra", "XpMax", "XpDuplicate", "XpNoMatches", "XpSearchFailed", "XpNoContent", "XpSeveralJourneys",
+        "Err_planned_visit_extra_products_draft", "Err_planned_visit_extra_products_closed", "Err_planned_visit_extra_products_locked_in_progress", "Err_planned_visit_extra_products_in_plan", "Err_planned_visit_extra_products_too_many", "Err_planned_visit_extra_products_duplicate", "Err_planned_visit_concurrency_conflict"
     ];
 
     /// <summary>The strings the view itself writes (headings, buttons, labels).</summary>
@@ -56,6 +60,8 @@ public sealed class VisitWorkspaceIndex
         // WP-VW-W3 (WEB-a) — the E3 dialog
         "E3Title", "E3Photo", "E3Upload", "E3Webcam", "E3Shutter", "E3PhotoTaken", "E3Retake", "E3Kvkk", "E3LocationTime", "E3Location", "E3Retry", "E3StartLabel", "E3StartValue", "E3Cancel", "E3Begin",
         // WP-VW-W3E (W3E-WEB-a) — the QR section / camera and the web device line the view writes itself
-        "QrCap", "QrFrame", "QrCancel", "QrFullTitle", "DeviceUnverified"
+        "QrCap", "QrFrame", "QrCancel", "QrFullTitle", "DeviceUnverified",
+        // WP-VW-W4-FIX-e
+        "UnpAccountLabel", "UnpProductsLabel", "EditProducts", "XpEditTitle"
     ];
 }

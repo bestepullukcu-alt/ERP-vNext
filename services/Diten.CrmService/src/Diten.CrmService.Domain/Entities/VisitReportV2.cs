@@ -81,6 +81,10 @@ public sealed class VisitReportProductSection
 
     /// <summary>Server: a suggestion KEY (<c>commitment:{code}</c> | <c>stage:{next adoption stage}</c>); Web words it.</summary>
     public string? NextMessageSuggestion { get; set; }
+
+    /// <summary>WP-VW-W4-FIX-e (§NE 3, additive, last) — server: the section's product is an EXTRA item of the visit
+    /// (<c>rep-extra</c>): told, but never moves a journey (<see cref="Unplanned"/> is true for it too). Web labels it.</summary>
+    public bool Extra { get; set; }
 }
 
 public sealed class VisitReportPresentedStep

@@ -26,6 +26,8 @@
  *   summaryRows(slides, state, labels)    the E4c product rows (time, share, interest + flag tags)
  *   briefLines(brief, L, format)          "For this doctor" (decision 7)
  *   errorText(errors, L)                  an API refusal in the user's language
+ *   canAddProduct(visit, execution)       WP-VW-W4-FIX-e — "+ add product": a stored, non-draft visit whose execution runs
+ *   indexAfterAdd(before, after, cur, added)   after the re-read: the first slide of the first added product, else the same slide
  */
 (function (root, factory) {
     const api = factory();
@@ -223,6 +225,26 @@
         };
     };
 
+    // ── WP-VW-W4-FIX-e — extra products during the visit (§0.7: in progress → add only) ─────────────────────
+    /** "+ add product": an approved or unplanned visit (never a draft week, cancelled or archived) while its execution runs. */
+    const canAddProduct = (visit, execution) => {
+        const v = visit || null;
+        if (!v || !execution || execution.status !== 'started') { return false; }
+        if (v.isDraft === true || v.isCancelled === true || v.isArchived === true) { return false; }
+        return String(v.planStatus || '').toLowerCase() !== 'draft';
+    };
+
+    /** After the re-read the rep moves to the first slide of the first added product; else stays on the same slide. */
+    const indexAfterAdd = (before, after, cur, added) => {
+        const list = after || [];
+        const ids = added || [];
+        const first = list.findIndex(s => ids.indexOf(s.productId) >= 0);
+        if (first >= 0) { return first; }
+        const was = (before || [])[cur];
+        const same = was ? list.findIndex(s => s.productId === was.productId && s.stepId === was.stepId) : -1;
+        return same >= 0 ? same : step(cur, 0, list.length);
+    };
+
     // ── the signature ────────────────────────────────────────────────────────────────────────────────────────
     const anySample = all => Object.keys(all || {}).some(p => (all[p].flags || []).indexOf('sample_request') >= 0);
 
@@ -355,6 +377,7 @@
         emptyMark, marks, setInterest, toggleFlag, setObjection, markCount,
         isProductCard, captureBody, signatureCard, signatureContext,
         digest, pinInitial, pin,
-        summaryRows, briefLines, errorText, fmt
+        summaryRows, briefLines, errorText, fmt,
+        canAddProduct, indexAfterAdd
     };
 });

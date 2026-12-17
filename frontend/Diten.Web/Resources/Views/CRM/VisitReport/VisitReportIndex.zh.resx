@@ -286,4 +286,7 @@
   <data name="Form_extended_release_tablet" xml:space="preserve"><value>缓释片</value></data>
   <data name="Form_modified_release_capsule" xml:space="preserve"><value>调释胶囊</value></data>
   <data name="Form_ampoule" xml:space="preserve"><value>安瓿</value></data>
+  <data name="ExtraTag" xml:space="preserve"><value>额外产品</value></data>
+  <data name="AddUnplannedSearch" xml:space="preserve"><value>搜索产品（至少 2 个字符）</value></data>
+  <data name="AddUnplannedNoMatch" xml:space="preserve"><value>没有匹配的产品。</value></data>
 </root>

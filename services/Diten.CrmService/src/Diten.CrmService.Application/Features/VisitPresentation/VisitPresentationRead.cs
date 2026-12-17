@@ -38,7 +38,10 @@ public sealed record VisitPresentationSlideDto(
     // product WITHOUT a frozen step is one "product card" (no claim, bullet, reference, image or note), and the card says
     // why (no_approved_content | ambiguous_journey); null on a content slide.
     string Kind = VisitPresentationSlideKinds.Content,
-    string? NoContentReason = null);
+    string? NoContentReason = null,
+    // WP-VW-W4-FIX-e (additive, LAST) — where the slide's product came from (the item's source; an older item reads
+    // play): rep-extra = an extra product, labelled on its tab and never a journey move.
+    string? Source = null);
 
 /// <summary>WP-VW-W3-FIX-2 — what a slide is: a content step, or the card of a product without approved content.</summary>
 public static class VisitPresentationSlideKinds
@@ -235,7 +238,8 @@ public sealed class GetVisitPresentationHandler : IRequestHandler<GetVisitPresen
                         notes?.KeyMessage, notes?.TalkTrack,
                         notes?.TargetSeconds ?? (minutes is { } m && m > 0 ? m * 60 : null),
                         notes?.Transition),
-                    objections));
+                    objections,
+                    Source: item.EffectiveSource()));
             }
         }
 
@@ -263,7 +267,7 @@ public sealed class GetVisitPresentationHandler : IRequestHandler<GetVisitPresen
             index, item.ProductId, item.ProductCode, item.ProductName, role, Guid.Empty, Guid.Empty, title, null,
             Array.Empty<string>(), Array.Empty<string>(), new VisitPresentationAssetDto("none", null),
             new VisitPresentationNotesDto(null, null, null, null), Array.Empty<VisitPresentationObjectionDto>(),
-            VisitPresentationSlideKinds.Product, reason);
+            VisitPresentationSlideKinds.Product, reason, item.EffectiveSource());
     }
 
     private async Task<IReadOnlyList<VisitObjectionCategoryDto>> CategoriesAsync(
