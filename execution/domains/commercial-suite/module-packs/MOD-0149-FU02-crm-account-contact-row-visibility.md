@@ -22,7 +22,7 @@ risk: "HIGH — (1) güvenlik ve kiracı içi satır görünürlüğü: bugün a
 owner: module-pack-author
 branch: feature/crm/mod-0149-fu02-account-contact-row-visibility
 started: 2026-12-12
-target: TBD (OD-1…OD-14 karara bağlandı 2026-12-15; tur 1 ve tur 2 bulguları işlendi, §19 · OD-11 Auth sahibinin XMC-001 izni verildi 2026-12-15 — öncelikli yol DL-1…DL-4'ün birlikte çıkışı, tur 1 F-4 erken çıkış kuralı yedek olarak yürürlükte · sırada CT-APR-02 bağımsız incelemenin kapanışı + CT-APR-01 onay satırı + ready-for-dev sahip kararı; dağıtım MOD-0168-FU01 seçicilerinden sonra — OD-12)
+target: TBD (OD-1…OD-14 karara bağlandı 2026-12-15; tur 1 ve tur 2 bulguları işlendi, §19 · OD-11 Auth sahibinin XMC-001 izni verildi 2026-12-15 — öncelikli yol DL-1…DL-4'ün birlikte çıkışı, tur 1 F-4 erken çıkış kuralı yedek olarak yürürlükte · OD-11b Auth test dosyası izni verildi 2026-12-17 · sırada CT-APR-02 bağımsız incelemenin kapanışı (tur 4) + CT-APR-01 onay satırı + ready-for-dev sahip kararı; dağıtım MOD-0168-FU01 seçicilerinden sonra — OD-12)
 form_field_count: 0
 decision_ids: [K-VIS-1, K-VIS-2, K-VIS-3, K-VIS-4, K-VIS-5, K-VIS-6, K-VIS-7]
 predecessor: MOD-0149 (Account kayıt sistemi, 360, hiyerarşi) · MOD-0150 FU01/FU03/FU04/FU06 (kişi, kurum-kişi bağı, kurum ilişkisi, içe / dışa aktarım) · MOD-0151 (bölge ataması ve kurum kapsaması) · WP-VW-W4 (DoctorInsightsVisibility, TeamScopeResolver)
@@ -44,7 +44,7 @@ dependencies:
 > Bu paket bir planlama + hazırlık belgesidir. `ready-for-dev` geçişi ve kod izni AYRI sahip kararıdır. Açık sorular
 > OD-1…OD-14 karara bağlandı (2026-12-15); CT-APR-02 bağımsız incelemenin tur 1, tur 2 ve tur 3 bulguları (üçü de
 > KOŞULLU) bu sürümde işlendi (§19 "Tur 1 işlenişi", "Tur 2 işlenişi", "Tur 3 işlenişi"); tur 3 F-1 için Auth sahibinin
-> test dosyası izni (OD-11b) bekleniyor; sırada incelemenin kapanışı, sonra CT-APR-01 onay satırı
+> test dosyası izni (OD-11b) verildi (2026-12-17); sırada incelemenin kapanışı (tur 4), sonra CT-APR-01 onay satırı
 > (yüksek risk: onaylayan paketi yazmamış ve `high: evet` olan biri). `@orchestrator` bu paketle kod yazamaz.
 >
 > **Dağıtım (OD-11 izni verildi, 2026-12-15):** Auth sahibi XMC-001 iznini verdi (karar kaydı, "OD-11 — Auth sahibinin
@@ -270,7 +270,7 @@ bağımlı değildir (AC-38, S-37).
 
 - **Auth (XMC-001, OD-11 — Auth sahibinin izni verildi 2026-12-15; karar kaydı "OD-11 — Auth sahibinin XMC-001 izni
   verildi (2026-12-15)"; izin kapsamı yalnız bu iki katalog satırı ve iki sabittir, Auth'ta başka hiçbir şey değişmez — tek istisna
-  isteği §5'teki Auth test dosyasıdır, OD-11b, izin bekleniyor;
+  isteği §5'teki Auth test dosyasıdır, OD-11b, izin verildi 2026-12-17;
   kod paket `ready-for-dev` olduktan sonra):** `services/Diten.AuthService/src/Diten.AuthService.Persistence/Seed/DataSeeder.cs`'e iki
   katalog satırı, mevcut `crm.account.read` (`:521`) ve `crm.contact.read` (`:533`) satırlarının yanına, aynı modül
   kodlarıyla (`crm-account`, `crm-contact`), İngilizce açıklama ve "explicit grant only; never granted automatically"
@@ -470,8 +470,8 @@ değerleri sayar ve veri sahibine normal düzenleme / içe aktarma ile düzeltil
   `services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/ExplicitGrantOnlyPermissions.cs` — OD-11 izni
   verildi (2026-12-15, karar kaydı "OD-11 — Auth sahibinin XMC-001 izni verildi (2026-12-15)"); izin yalnız iki katalog
   satırını ve iki sabiti kapsar, Auth'ta bu iki dosyanın dışında hiçbir şey değişmez. Auth test projesindeki yeni test
-  dosyası (§5 Testler) için ayrı izin isteniyor: OD-11b (tur 3 F-1, sahip kararı 2026-12-16; Auth sahibinin cevabı
-  bekleniyor). İzin gelmeden bu dosya yazılmaz ve paket `ready-for-dev` olmaz.
+  dosyası (§5 Testler) için ayrı izin OD-11b ile verildi (tur 3 F-1; sahip kararı 2026-12-16, Auth sahibinin izni
+  2026-12-17, karar kaydı "OD-11b"); izin yalnız bu tek test dosyasını kapsar, üretim kodu değişmez.
 - `services/Diten.Platform/src/Diten.Platform.Application/Features/Crm/SelfRegistration/CrmManifestProvider.cs` (iki eylem).
 - Yeni `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/Account/MdmCompanyCountryReader.cs` ve
   `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/DependencyInjection.cs`'te HttpClient kaydı (ön sipariş
@@ -496,7 +496,7 @@ değerleri sayar ve veri sahibine normal düzenleme / içe aktarma ile düzeltil
 
 **Testler:** yeni `services/Diten.CrmService/tests/Diten.CrmService.Application.Tests/AccountVisibility/` (dosyalar §17.1);
 `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Authorization/AccountContactReadAllPermissionSeedTests.cs`
-(emsal `DoctorInsightsPermissionSeedTests.cs`; Auth'a dokunduğu için OD-11b izni gerekir — tur 3 F-1, izin bekleniyor); Platform manifest testi; `frontend/Diten.Web.Tests/` altında iki Web testi.
+(emsal `DoctorInsightsPermissionSeedTests.cs`; Auth'a dokunduğu için OD-11b izni gerekir — tur 3 F-1, izin verildi 2026-12-17); Platform manifest testi; `frontend/Diten.Web.Tests/` altında iki Web testi.
 
 ## 6. Protected Paths
 
@@ -861,7 +861,8 @@ olduğu ve `VisibilityNoTerritory` şeridinin göründüğü doğrulanır (fail-
 - [x] Tur 1 (CT-APR-02, 3967ccd4, KOŞULLU) bulguları F-1…F-10 işlendi; F-2 ve F-4 sahip kararı (2026-12-15) — §19 "Tur 1 işlenişi".
 - [x] Tur 2 (CT-APR-02, 43de9039, KOŞULLU) bulguları F-1…F-5 işlendi — §19 "Tur 2 işlenişi (2026-12-15)".
 - [x] Tur 3 (CT-APR-02, deff1de7, KOŞULLU) bulguları F-2…F-4 işlendi; F-1 sahip kararı (izin genişletilsin) — §19 "Tur 3 işlenişi (2026-12-16)".
-- [ ] OD-11b: Auth sahibinin test dosyası izni (tur 3 F-1) — bekleniyor.
+- [x] OD-11b: Auth sahibinin test dosyası izni (tur 3 F-1) — **verildi 2026-12-17** (karar kaydı, "OD-11b").
+- [ ] CT-APR-02 tur 4 bağımsız inceleme (tur 3 kaydı `2026-12-16-deff1de7.md`; F-1 OD-11b ile, F-2…F-4 tur 3 işlenişiyle).
 - [x] OD-11: Auth sahibinin XMC-001 izni (DL-2 için) **verildi 2026-12-15** — karar kaydı `docs/records/decisions/2026-12/mod0149-fu02-owner-decisions-01.md`, bölüm "OD-11 — Auth sahibinin XMC-001 izni verildi (2026-12-15)"; kapsam yalnız `DataSeeder.cs`'te iki katalog satırı ve `ExplicitGrantOnlyPermissions.cs`'te iki sabit (§3.4). DL-2 artık izin beklemez, yalnız `ready-for-dev` kararını bekler; öncelikli yol dört dilimin birlikte çıkışı, tur 1 F-4 erken çıkış kuralı yedek olarak yürürlükte ("Teslim dilimleri").
 - [ ] CT-APR-02 bağımsız inceleme (yazandan ayrı oturum).
 - [ ] CT-APR-01 onay satırı (yüksek risk).
@@ -940,7 +941,7 @@ olduğu ve `VisibilityNoTerritory` şeridinin göründüğü doğrulanır (fail-
 
   | Bulgu | Kapanış yeri |
   |---|---|
-  | F-1 (orta) — Auth test dosyası OD-11 izninin dışında | Sahip kararı (Beste, 2026-12-16): izin genişletilsin. OD-11b satırı (OD tablosu), §3.4, §5 Testler, §6, §18 (açık madde). Auth sahibinin cevabı gelene kadar paket `ready-for-dev` olmaz; cevap karar kaydına yazılır |
+  | F-1 (orta) — Auth test dosyası OD-11 izninin dışında | Sahip kararı (Beste, 2026-12-16): izin genişletilsin. OD-11b satırı (OD tablosu), §3.4, §5 Testler, §6, §18 (açık madde). Auth sahibinin izni 2026-12-17'de geldi (karar kaydı "OD-11b"); F-1'in kapanış önerisinin ilk yolu karşılandı, test dosyası §5'te kalır |
   | F-2 (düşük) — hibe sırası uygulanamıyor | §3.4 "Dağıtım sırası" maddesi (Auth + Platform → hibeler → CRM) ve hibe cümlesi; §14 RBAC notu; §18 dış bağımlılık tablosu (yeni Auth / Platform dağıtım satırı ve hibe satırının zamanı) |
   | F-3 (düşük) — S-12 DL-1 aralığında | "Teslim dilimleri" DL-1 satırı S-1…S-11, S-13…S-17; DL-2 satırına S-12; erken çıkış paragrafına S-12 ve S-14 cümlesi; S-12 satırında "DL-2 sürümünde kapanır" |
   | F-4 (düşük) — tek read-all anahtarında arıza yanıtı | CT varsayılanı: "read-all sahibi" iki anahtardan herhangi birini taşıyandır ve arızada iki listede de 503 alır. §3.1 `ScopeAsync`; AC-22 "Tek anahtar" cümlesi; S-12'ye `Single_read_all_key_unavailable_is_503_on_both_lists`; Mobil notu 6 ve mobil not "Güncelleme (2026-12-16, tur 3)" bandı |
@@ -1018,7 +1019,7 @@ OD-1 ve OD-2 sahip kararıyla B seçeneğindedir; OD-3…OD-14 sahip kararıyla 
 | OD-9 | Başarım eşiği | p95 ≤ 1,5 sn, `COLLSCAN` yok | §4.3, AC-10 |
 | OD-10 | Şablon / dışa aktarım kurum sayfası | kapsama girer | §2, AC-29 |
 | OD-11 | Auth XMC-001 izni — **İZİN VERİLDİ (Auth sahibi, 2026-12-15)** | kapsam: iki katalog satırı + iki sabit, Auth'ta başka değişiklik yok; DL-2 artık izin beklemez; öncelikli yol DL-1…DL-4 birlikte; tur 1 F-4 erken çıkış kuralı (DL-1, DL-3, DL-4 DL-2'siz) yedek olarak yürürlükte | §3.4, §5, §6, §7, §14, §18, Teslim dilimleri |
-| OD-11b | Auth test dosyası (`AccountContactReadAllPermissionSeedTests.cs`) için XMC-001 izni — **İSTENİYOR (Beste kararı 2026-12-16: izin genişletilsin; Auth sahibinin cevabı bekleniyor)** | tek yeni test dosyası, üretim kodu değil; S-18'in açık-hibe ve varsayılan rol yarısını ölçer; emsal `DoctorInsightsPermissionSeedTests.cs`, `KnowledgePermissionSeedTests.cs`; izin gelmeden `ready-for-dev` yok | §3.4, §5, §6, S-18, §18 |
+| OD-11b | Auth test dosyası (`AccountContactReadAllPermissionSeedTests.cs`) için XMC-001 izni — **VERİLDİ 2026-12-17** (Beste kararı 2026-12-16: izin genişletilsin; Auth sahibinin izni Beste üzerinden 2026-12-17) | tek yeni test dosyası, üretim kodu değil; S-18'in açık-hibe ve varsayılan rol yarısını ölçer; emsal `DoctorInsightsPermissionSeedTests.cs`, `KnowledgePermissionSeedTests.cs` | §3.4, §5, §6, S-18, §18 |
 | OD-12 | Dağıtım sırası (MOD-0168-FU01 seçicileri) | FU02 sonra ya da aynı sürüm | §7, Mobil notu |
 | OD-13 | read-all sahibinde MDM okuma izni yok | 503; betik uyarır | §3.5, AC-22 |
 | OD-14 | Ayrı yazma görünürlüğü | yok; yazma okumayı izler | §3.3 |
@@ -1110,8 +1111,8 @@ hepsi aynı sürümde kapanır.
 ## Handoff
 
 - **Sıradaki adım:** OD-1…OD-14 karara bağlandı (2026-12-15); CT-APR-02 tur 1 (KOŞULLU) bulguları F-1…F-10 işlendi, F-2
-  ve F-4 sahip kararıyla (2026-12-15); tur 2 (43de9039, KOŞULLU) bulguları F-1…F-5 işlendi (§19) → CT-APR-02
-  incelemesinin kapanışı (yazandan ayrı oturum) → CT-APR-01 onay satırı (yüksek risk) → `ready-for-dev` sahip kararı.
+  ve F-4 sahip kararıyla (2026-12-15); tur 2 (43de9039, KOŞULLU) bulguları F-1…F-5 işlendi (§19); tur 3 (deff1de7, KOŞULLU) F-2…F-4 işlendi, F-1 OD-11b
+  izniyle (2026-12-17) kapandı → CT-APR-02 tur 4 ile incelemenin kapanışı (yazandan ayrı oturum) → CT-APR-01 onay satırı (yüksek risk) → `ready-for-dev` sahip kararı.
   OD-11: Auth sahibinin XMC-001 izni verildi (2026-12-15, karar kaydı "OD-11 — Auth sahibinin XMC-001 izni verildi
   (2026-12-15)"; kapsam yalnız iki katalog satırı + iki sabit). Öncelikli yol DL-1…DL-4'ün birlikte çıkışıdır; F-4 erken
   çıkış kuralı yedek olarak yürürlükte ("Teslim dilimleri").

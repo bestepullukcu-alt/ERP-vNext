@@ -168,3 +168,14 @@ eklemesine izin veriyor musunuz? Dosya yalnız test; üretim kodu değişmez. Em
 `KnowledgePermissionSeedTests.cs`.»
 
 **Durum:** cevap bekleniyor. Cevap gelince bu bölüme eklenir; paket o zamana kadar `ready-for-dev` olmaz.
+
+**Cevap (2026-12-17, kule sohbeti 780dee5f · CT · CRM).** Soru Beste üzerinden Auth sahibine iletildi; Beste'nin
+aktardığı cevap: «auth izin verdi». Sonuç:
+
+1. CRM, Auth test projesine yalnız
+   `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Authorization/AccountContactReadAllPermissionSeedTests.cs`
+   dosyasını ekleyebilir; dosya yalnız testtir, Auth üretim kodunda OD-11 kapsamı (iki katalog satırı, iki sabit) dışında
+   hiçbir şey değişmez.
+2. Tur 3 F-1 bu izinle kapanır (kapanış önerisinin ilk yolu); S-18 ve §5 Testler aynen kalır.
+3. Paket `ready-for-dev` için artık yalnız CT-APR-02 tur 4 kapanışını, CT-APR-01 onay satırını ve sahibin `ready-for-dev`
+   kararını bekler.
