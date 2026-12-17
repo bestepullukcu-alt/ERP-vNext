@@ -122,3 +122,7 @@ kadar erken düşmesi (TR ve BY 3, AZ ve GE 4, UZ, TM ve KZ 5, UA 2/3, ES ve PL 
 `CountryTimeZones` tablosunda zaten var; yeni kod gerekmez. Sonuçlar: E-0 (a) her ülke için ölçülür ve her ülke için dağıtım
 kapısıdır; dağıtım penceresi Bakü 04:00 sonrası yerine 00:00–19:00 UTC'dir.
 
+> Not (CT, 2026-12-17, paket inceleme tur 3 F-23): 00:00–19:00 UTC, §19 tablo değerleriyle hesaplanmış penceredir. Paketteki
+> kural 00:00 – (24 − E-0 (e)'de canlı ana makinede ölçülen en büyük ülke farkı) UTC'dir; ölçüm tablodan farklı çıkarsa
+> (ör. KZ +6) pencere kısalır ve sahibe sorulur. Sahibin kararı değişmedi.
+

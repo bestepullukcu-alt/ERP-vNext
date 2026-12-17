@@ -17,7 +17,7 @@ risk: "HIGH — OD-2 A kararıyla (2026-12-15) Platform'a kiracı kapsamlı yeni
 owner: module-pack-author
 branch: feature/crm/mod-0155-fu11-crm-business-clock
 started: 2026-12-15
-target: TBD (OD-1…OD-12 karara bağlandı 2026-12-15 · OD-2b ve OD-9 değişikliği 2026-12-16 · sırada E-0 ölçümü + CT-APR-02 bağımsız inceleme + CT-APR-01 onay satırı + ready-for-dev sahip kararı; dağıtım dört dilim birlikte, 00:00 – (24 − E-0 (e)'de ölçülen en büyük fark) UTC; tablo değerleriyle 00:00–19:00 — OD-6b, tur 3 F-17)
+target: TBD (OD-1…OD-12 karara bağlandı 2026-12-15 · OD-2b, OD-6b ve OD-9 değişikliği 2026-12-16 · sırada E-0 ölçümü + CT-APR-02 bağımsız inceleme + CT-APR-01 onay satırı + ready-for-dev sahip kararı; dağıtım dört dilim birlikte, 00:00 – (24 − E-0 (e)'de ölçülen en büyük fark) UTC; tablo değerleriyle 00:00–19:00 — OD-6b, tur 3 F-17)
 form_field_count: 0
 decision_ids: [K-FC-4, OD-1, OD-2, OD-3, OD-4, OD-5, OD-6, OD-7, OD-8, OD-9, OD-10, OD-11, OD-12, OD-2b, OD-6b]
 decision_record: docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md (OD-1…OD-12 KARAR 2026-12-15; K-FC-4 öne alındı; OD-2b, OD-6b ve OD-9 değişikliği 2026-12-16)
@@ -37,7 +37,7 @@ dependencies:
 > Bu paket bir planlama + hazırlık belgesidir. `ready-for-dev` geçişi ve kod izni AYRI sahip kararıdır. Açık sorular
 > OD-1…OD-12 karara bağlandı (2026-12-15, CT önerileri aynen); Platform XMC-001 izni verildi; 2026-12-16'da OD-2b (uç
 > yeri ve kapısı) ve OD-6b (yerel gece yarısı bütün ülkeler için) karara bağlandı, OD-9 değişti (GMG kiracı saat dilimi
-> değiştirilmez). Tur 1 bağımsız incelemesinin (300b7b55, UYGUN DEĞİL) 16 bulgusu tur 2'de işlendi; tur 2 incelemesinin (38084c43, KOŞULLU) 8 bulgusu tur 3'te işlendi (§19). Sırada E-0 ölçümü, CT-APR-02 bağımsız inceleme, sonra CT-APR-01 onay satırı. `@orchestrator` bu paketle kod yazamaz.
+> değiştirilmez). Tur 1 bağımsız incelemesinin (300b7b55, UYGUN DEĞİL) 16 bulgusu tur 2'de işlendi; tur 2 incelemesinin (38084c43, KOŞULLU) 8 bulgusu tur 3'te işlendi (§19). Tur 3 incelemesinin (d1f65cb7, KOŞULLU; 0 engel, 0 orta) 5 düşük bulgusu tur 4'te işlendi (§19). Sırada E-0 ölçümü, CT-APR-02 bağımsız inceleme, sonra CT-APR-01 onay satırı. `@orchestrator` bu paketle kod yazamaz.
 >
 > **Ne getirir (dört dilim):** CRM'in "bugün" sorusunu tek bir soyutlamaya (`ICrmBusinessClock`) bağlar. Ziyaret
 > planlama, çalışma alanı, rapor, yürütme, QR, kanıt istisnası ve hedef durumu "bugün"ü UTC'den değil temsilcinin
@@ -149,14 +149,27 @@ Yeni dosya `services/Diten.CrmService/src/Diten.CrmService.Application/Common/Cr
 - `sealed class CrmBusinessClock : ICrmBusinessClock` — istek kapsamlı (`AddScoped`); istekler arası önbellek YOK (OD-8).
   İstek içinde üç düzey saklar (tur 2 F-7): (tenantId, resourceId) → bölge; (tenantId, legalEntityId) → MDM ülkesi
   (tüzel kişilik başına bir MDM çağrısı, temsilci başına değil); tenantId → kiracı saat dilimi (istek başına en çok bir
-  Platform çağrısı). MDM okuyucusu değişmez (§6); saat ona 3 sn'lik iptal belirteci verir (koltuk okuyucusunun profili),
-  okuyucunun kendi 10 sn sınırı yerine. **Zaman aşımı yakalanır (tur 3 F-7):** okuyucu kendi belirteci düşünce
-  `OperationCanceledException`'ı yeniden fırlatır (`PreOrderClients.cs:168`); saat her dış okumayı
-  `CancellationTokenSource.CreateLinkedTokenSource(çağıranınki)` + `CancelAfter(bütçe)` ile çağırır ve
+  Platform çağrısı). MDM okuyucusu değişmez (§6). **Zaman aşımı yakalanır (tur 3 F-7):** okuyucu kendi belirteci düşünce
+  `OperationCanceledException`'ı yeniden fırlatır (`PreOrderClients.cs:168`); saat her MDM okumasını
+  `CancellationTokenSource.CreateLinkedTokenSource(çağıranınki)` + `CancelAfter(okuma bütçesi)` ile çağırır ve
   `catch (OperationCanceledException) when (!çağıranınBelirteci.IsCancellationRequested)` ile halkayı "sorulamadı" sayar
-  (OD-5). Çağıran isteği iptal ettiyse istisna yayılır (istek zaten bitmiştir). Aynı kural koltuk ve kiracı saat dilimi
-  okumaları için de geçerlidir. **İstek başına MDM bütçesi:** tüzel kişilik okumaları sırayla, istek başına toplam 5 sn;
-  bütçe dolunca okunmamış tüzel kişilikler "sorulamadı" sayılır ve o temsilciler 2. halkaya düşer.
+  (OD-5). Çağıran isteği iptal ettiyse istisna yayılır, "sorulamadı" sayılmaz (istek zaten bitmiştir).
+  **Bütçeler (tur 4 F-21):**
+  - **MDM:** her okumanın bütçesi = min(3 sn, istek MDM bütçesinin kalanı); istek MDM bütçesi toplam 5 sn. Tüzel kişilik
+    okumaları sırayla yapılır; kalan bütçe 0 olunca okunmamış tüzel kişilikler sorulmadan "sorulamadı" sayılır ve o
+    temsilciler 2. halkaya düşer. Böylece 3 tüzel kişilikte toplam süre 5 sn'yi aşmaz (3 + 2 + 0).
+  - **Koltuk:** saat koltuk okuyucusuna **ek bütçe sarmaz**, yalnız çağıranın belirtecini verir. Okuyucu her HTTP çağrısına
+    (tek temsilci `GetAsync` ya da 100'lük `LookupAsync` partisi) kendi 3 sn bütçesini, tekrar dahil, verir ve kendi zaman
+    aşımında fırlatmaz, o partinin kimliklerini boş döner (`PlatformOrganizationSeatReader.cs:27`, `:74-78`, `:100-135`).
+    Saat bütün kimliklerle `LookupAsync`'i **bir kez** çağırır; boş dönen temsilci "sorulamadı" sayılır. Dış bir bütçe
+    sarılsaydı tamamlanmış partilerin sonucu da kaybolurdu.
+  - **Kiracı saat dilimi:** yeni Platform istemcisi (§6) koltuk okuyucusunun profiliyle yazılır: kendi 3 sn bütçesi, tek
+    tekrar, kendi zaman aşımında fırlatmaz. Saat ona da ek bütçe sarmaz.
+  - Koltuk ve kiracı istemcisinden yine de bir istisna gelirse (çağıran iptali dışında) aynı `catch … when` süzgeci
+    halkayı "sorulamadı" sayar.
+  - **Saat kaynağı:** bütçeler gerçek zamanla ölçülür (`CancelAfter`); iş anı (`Now`) enjekte `TimeProvider`'dandır. Bütçe
+    süreleri iç `CrmBusinessClockBudgets` kaydıyla yapıcıdan verilir (varsayılan MDM okuması 3 sn, istek MDM toplamı 5 sn);
+    testler milisaniyelik bütçe ve iptal edilene kadar bekleyen sahte okuyucu kullanır, yarış yoktur (§17).
 - `CountryTimeZones`'a eklemeli `TryForCountry(string? countryCode, out TimeZoneInfo zone, out string ianaId)` — tablo
   dışındaki ülke ya da yüklenemeyen bölge `false` döner (bugünkü `ForCountry` aynen kalır; ön sipariş belgesi onu
   kullanır, `PreOrderDocuments.cs:125`). Ayrım şart: bugün tablo dışı ülke sessizce UTC'ye döner
@@ -266,14 +279,23 @@ Yeni test `services/Diten.CrmService/tests/Diten.CrmService.Application.Tests/Bu
   (an'dan gün kurmak) · `DateOnly.FromDayNumber(` · `DateTime.Today` · `DateTime.Now` · `DateTimeOffset.Now` · an'ı gün
   metnine çevirmek (tur 3 F-3): alıcısı `GetUtcNow()`, `UtcNow`, `.UtcDateTime`, `.LocalDateTime`, `now` / `Now` ya da adı
   `At` ile biten bir alan (an alanı adlandırması: `ExecutedAt`, `CreatedAt`) olan `.ToString("yyyy-MM-dd"` /
-  `.ToString(…DateFormat` — düzenli ifade
-  `(GetUtcNow\(\)|UtcNow|UtcDateTime|LocalDateTime|\b[nN]ow|\w+At)\??\.ToString\(\s*("yyyy-MM-dd"|\w*DateFormat)`. CT ölçümü
-  (606e6df47): kapsam köklerindeki 27 `ToString("yyyy-MM-dd")` ve `DateFormat` biçimlemesinin alıcısı `DateOnly`'dir; bu
-  desene takılan tek satır A34'tür (`VisitExecutionQueryHandlers.cs:168`), A34 taşınınca sıfır.
+  `.ToString(…DateFormat` — düzenli ifade (tur 4 F-20: nullable alanın `.Value`'su da)
+  `(GetUtcNow\(\)|UtcNow|UtcDateTime|LocalDateTime|\b[nN]ow|\w+At)(\??\.Value)?\??\.ToString\(\s*("yyyy-MM-dd"|\w*DateFormat)`;
+  metin içi biçim (tur 4 F-20), aynı alıcı listesiyle:
+  `\{\s*[\w.]*(GetUtcNow\(\)|UtcNow|UtcDateTime|LocalDateTime|\b[nN]ow|\w+At)(\??\.Value)?\s*:\s*yyyy-MM-dd`.
+  Ölçüm (606e6df47; tur 3 inceleme ölçümüyle düzeltildi, tur 4 F-20): kapsam köklerinde 36 gün biçimlemesi var, 27'si tam
+  `ToString("yyyy-MM-dd")` (A34 dahil); iki desene takılan tek satır A34'tür (`VisitExecutionQueryHandlers.cs:168`), A34
+  taşınınca sıfır.
+- **Bilinen sınır (tur 4 F-20):** tarama satır tabanlıdır, türü izlemez. Bir anı yerel değişkene alıp ondan gün metni
+  kurmak (`var t = _clock.GetUtcNow(); t.ToString("yyyy-MM-dd")`) yakalanmaz. Bu kaçış kod incelemesine bırakılır ve
+  E2 raporunda "taramanın görmediği" olarak yazılır; S-7'de satırı yoktur.
 - `UtcCalendarDay.Of(...)`'un argümanı **biçimle** sabitlenir, adla değil (tur 3 F-3): yalnız son üyesi `StartDate` ya da
   `EndDate` olan üye erişimi (`period.StartDate`, `p?.EndDate`) — düzenli ifade
   `UtcCalendarDay\.Of\(\s*[\w.?]+\.(StartDate|EndDate)\s*\)`; başka her argüman — `GetUtcNow()`, `now`, `dto`, `at`, herhangi bir
-  yerel değişken — kırmızıdır. Girdi yorumu `UtcCalendarDay.FromInput(string)` ile yapılır (argümanı metin; an alamaz).
+  yerel değişken — kırmızıdır. Girdi yorumu `UtcCalendarDay.FromInput(string)` ile yapılır. Argümanı istekten gelen
+  metindir; argümanında `.ToString(` ya da `$"` geçen her çağrı kırmızıdır (tur 4 F-20: bir anı metne çevirip vermek,
+  ör. `UtcCalendarDay.FromInput(_clock.GetUtcNow().ToString("o"))`, anın UTC gününü verir ve kaçıştır) — düzenli ifade
+  `UtcCalendarDay\.FromInput\([^;]*(\.ToString\(|\$")`.
 - İzin: yalnız `Application/Common/CrmBusinessClock.cs` (saatin kendisi ve `UtcCalendarDay`).
 - Saklı gün dönüşümleri (§4.1 B sınıfı) `UtcCalendarDay.Of(...)`'a taşınır; böylece desen listesi dosya / satır izni
   taşımaz (kırılgan izin listesi yok).
@@ -444,7 +466,7 @@ Yeni alan, koleksiyon ya da indeks yok (OD-3 A kararı, 2026-12-15). Reddedilen 
 | `RepTerritoryCoverage.CurrentAssignmentsAsync` (`RepTerritoryCoverage.cs:16`) + `TerritoryNode.CountryCode` (`TerritoryNode.cs:24`) | kullanılmaz (OD-1 A kararı; bölge düğümü halkası OD-1 B ile reddedildi) | var (main); FU11 okumaz |
 | Enjekte `TimeProvider` | sabit saatli testler | var (handler'ların çoğunda); `UpdatePlannedVisitHandler` ve `PlannedVisit` komutlarının bir kısmı `DateTimeOffset.UtcNow` kullanıyor — yalnız iş günü noktası (A11) saate taşınır |
 | CRM merkezi denetim iletici (`crm-merkezi-iletim`, yol b — `tests/architecture/audit-ledger/Diten.CrmService.md:18`) | dokunulan komutların denetimi (değişmez) | var |
-| MOD-0155-FU09 (draft; tur 5 dalı `docs/crm/mod0155-fu09-pack-02` OD-12 A'yı aynı kuralla yazar) | `visit_confirm_past_day` (K-FC-4) ve rapor listesi `from` / `to` günü — ikisi de "bugün" / gün kuralı | **main'de kod yok**. Sıra OD-12 A: hangisi ikinci birleşirse saati o kullanır. **FU09 önce birleşirse** (tur 2 F-6) FU11 envantere iki satır ekler — A35 `ConfirmPlannedVisitHandler` gün kuralı (DL-2; AC-13'e satır: T₁'de Bakü temsilcisinin 15 Aralık planı 409 `visit_confirm_past_day`, 16 Aralık planı 200; S-13'e satır) ve A36 rapor listesi `from` / `to` günü (DL-3; kimin bölgesi (tur 3 F-6): `from` / `to` varsayılanı §3.4 kuralıyla — `resourceId` verildiyse o temsilcinin, yoksa çağıranın bölgesi; her satırın `executedAt` günü **satırın kaynağının** (temsilcinin) bölgesiyle — FU09'un "temsilcinin bölgesi" ifadesi (FU09 :392, :825) bu satır kuralıdır, temsilcinin kendi listesinde ikisi aynıdır; A35 ziyaret başına kuraldır, ziyaretin kaynağının bölgesi; AC-16'ya satır: `ExecutedAt = 2026-12-15T21:00Z` olan rapor Bakü temsilcisinde `from=2026-12-16` ile içeride; S-16'ya satır). FU11 önce birleşirse bu iki noktayı FU09 bağlar |
+| MOD-0155-FU09 (draft; tur 5 dalı `docs/crm/mod0155-fu09-pack-02` OD-12 A'yı aynı kuralla yazar) | `visit_confirm_past_day` (K-FC-4) ve rapor listesi `from` / `to` günü — ikisi de "bugün" / gün kuralı | **main'de kod yok**. Sıra OD-12 A: hangisi ikinci birleşirse saati o kullanır. **FU09 önce birleşirse** (tur 2 F-6) FU11 envantere iki satır ekler — A35 `ConfirmPlannedVisitHandler` gün kuralı (DL-2; AC-13'e satır: T₁'de Bakü temsilcisinin 15 Aralık planı 409 `visit_confirm_past_day`, 16 Aralık planı 200; S-13'e satır) ve A36 rapor listesi `from` / `to` günü (DL-3; kimin bölgesi (tur 3 F-6): `from` / `to` verilmezse liste FU09'daki gibi tam döner, FU11 varsayılan pencere eklemez (tur 4 F-24; FU09:824-825); verilen sınır her satırın `executedAt` gününe uygulanır ve o gün **satırın kaynağının** (temsilcinin) bölgesiyle — FU09'un "temsilcinin bölgesi" ifadesi (FU09 :392, :825) bu satır kuralıdır, temsilcinin kendi listesinde ikisi aynıdır; A35 ziyaret başına kuraldır, ziyaretin kaynağının bölgesi; AC-16'ya satır: `ExecutedAt = 2026-12-15T21:00Z` olan rapor Bakü temsilcisinde `from=2026-12-16` ile içeride; S-16'ya satır). FU11 önce birleşirse bu iki noktayı FU09 bağlar |
 | MOD-0155-FU08 (kod dalı `feature/crm/mod-0155-fu08-workcenter-visit-provider`) | `VisitWorkItems` klasörü `VisitReportDeadline.For(DateOnly)` imzasını ve UTC [bugün−2, bugün] penceresini kullanır (FU08 paketi :237, :286-287, :652) | **FU08 önce birleşirse** (K-FC-16 bunu öngörür) FU11 o çağrıyı yeni imzaya ve pencereyi kaynağın bölgesine taşır, A37 olarak envantere ve DL-3'e ekler; `VisitWorkItems` koruma taramasına kendiliğinden girer (§3.5). FU11 önce birleşirse FU08 aynı işi yapar (tur 2 F-6) |
 | MOD-0155-FU10 (draft) | ortak dosyalar `SubmitVisitReportHandler.cs`, `VisitPlanningModels.cs`, `details.js` | davranış çakışması yok (FU10 alan siler, FU11 gün hesabını değiştirir); kendi sırası FU08 → MOD-0162-FU06 → FU09 → FU10 (K-FU10-7). FU11 bu sıradan bağımsızdır; ikinci birleşen metin çakışmasını çözer (tur 2 F-6) |
 
@@ -455,10 +477,11 @@ Yeni alan, koleksiyon ya da indeks yok (OD-3 A kararı, 2026-12-15). Reddedilen 
   portu çağrılmaz.
 - **Kiracı.** Saat her çağrıda `tenantId` alır; önbellek anahtarı (tenantId, resourceId); kiracılar arası bölge
   sızmaz (AC-5). Sabit ya da varsayılan kiracı yok; GMG'nin kimliği depoya yazılmaz.
-- **Gecikme (tur 2 F-7).** Bir istekte dış çağrılar: koltuk okuması (tek temsilci `GetAsync`, çok temsilci `LookupAsync`
-  100'erli; parti başına toplam 3 sn, tekrar dahil — `PlatformOrganizationSeatReader.cs:16`, `:27`, `:103-106`), farklı
-  tüzel kişilik başına bir MDM okuması (3 sn; istek başına toplam 5 sn) ve 2. halkaya düşen varsa bir Platform kiracı saat
-  dilimi okuması (toplam 3 sn, tekrar dahil — koltuk okuyucusunun profili). Koltuk okuması zaman aşımına düşerse MDM hiç
+- **Gecikme (tur 2 F-7, tur 4 F-21).** Bir istekte dış çağrılar: koltuk okuması (tek temsilci `GetAsync`, çok temsilci
+  tek `LookupAsync` çağrısı, okuyucu içinde 100'erli HTTP partileri; HTTP çağrısı başına 3 sn, tekrar dahil — okuyucunun
+  kendi bütçesi, saat ek bütçe sarmaz, §3.1), farklı tüzel kişilik başına bir MDM okuması (okuma başına min(3 sn, kalan);
+  istek başına toplam 5 sn) ve 2. halkaya düşen varsa bir Platform kiracı saat dilimi okuması (toplam 3 sn, tekrar dahil —
+  koltuk okuyucusunun profili). Koltuk okuması zaman aşımına düşerse MDM hiç
   çağrılmaz. En kötü durum (tur 3 F-7 düzeltmesi): tek temsilcide koltuk 3 + MDM 3 + kiracı 3 ≈ **9 sn**; çok temsilcide
   koltuk partisi başına 3 + MDM 5 + kiracı 3 sn. Her zaman aşımı bir sonraki halkaya düşer (OD-5). Kanıt: yerel 97c5'te çalışma alanı takvimi p95
   artışı ölçülür ve E2 raporuna yazılır; eşik +300 ms (OD-8 A).
@@ -578,9 +601,9 @@ temsilci; "UTC temsilcisi" = zinciri UTC'ye düşen temsilci.
 **DL-1 — saat, zincir, teslim kuralı, koruma**
 - [ ] AC-1 (zorunlu) — Bakü temsilcisi için `ZoneForAsync` → `IanaId = "Asia/Baku"`, `Source = country`; T₁'de `TodayForAsync` → `2026-12-16`; UTC temsilcisi için `2026-12-15` (S-1).
 - [ ] AC-2 (zorunlu) — Zincir sırası (OD-1 A: tüzel kişilik ülkesi → kiracı saat dilimi → UTC): (a) koltuk yok, (b) koltukta tüzel kişilik yok, (c) MDM ülkesi tablo dışı (`XX`), (d) MDM ülkesi boş, (e) bölge kimliği ana makinede yüklenemez → her biri bir sonraki halkaya geçer; son halka UTC ve `Source = utc`; her durum ayrı test satırı (S-2).
-- [ ] AC-3 (zorunlu) — OD-5 A: Platform koltuk okuması "sorulamadı" ya da MDM 403 / 5xx / zaman aşımı → zincir devam eder, saat istisna fırlatmaz, okuma ucu 200 döner, yazma kuralı düşülen bölgeyle çalışır (503 yok) ve `crm.business_clock.fallback` uyarısı günlüğe bir kez yazılır ; ayrıca gerçek `MdmLegalEntityCountryReader`, 3 sn'den uzun bekleyen sahte HTTP işleyicisiyle: okuma 200, temsilci 2. halkaya düşer, istisna yok (tur 3 F-7); 3 tüzel kişilik ve her biri 3 sn bekleyen okuyucuyla istek 5 sn bütçesini aşmaz, bütçe dolunca kalan tüzel kişilik 2. halkaya düşer (S-3).
+- [ ] AC-3 (zorunlu) — OD-5 A: Platform koltuk okuması "sorulamadı" ya da MDM 403 / 5xx / zaman aşımı → zincir devam eder, saat istisna fırlatmaz, okuma ucu 200 döner, yazma kuralı düşülen bölgeyle çalışır (503 yok) ve `crm.business_clock.fallback` uyarısı günlüğe bir kez yazılır ; ayrıca gerçek `MdmLegalEntityCountryReader`, iptal edilene kadar bekleyen sahte HTTP işleyicisiyle ve milisaniyelik bütçeyle (`CrmBusinessClockBudgets`, §3.1; bekleme bütçeden açıkça uzun, yarış yok): okuma 200, temsilci 2. halkaya düşer, istisna yok (tur 3 F-7); 3 tüzel kişilik ve iptal edilene kadar bekleyen okuyucuyla MDM'de geçen toplam süre istek bütçesini aşmaz (okuma başına min(okuma bütçesi, kalan)), bütçe dolunca kalan tüzel kişilik sorulmadan 2. halkaya düşer; çağıran belirteci iptal edilince `OperationCanceledException` yayılır ve "sorulamadı" sayılmaz (tur 4 F-21) (S-3).
 - [ ] AC-4 (zorunlu) — Windows kimliği (`Azerbaijan Standard Time`) ve IANA kimliği (`Asia/Baku`) aynı bölgeye çözülür; yanıttaki `timeZone` her ikisinde de `Asia/Baku`'dur; UTC için `"UTC"` (S-4).
-- [ ] AC-5 (zorunlu) — İstek kapsamlı önbellek ve kiracı: aynı istekte aynı temsilcinin 50 satırı için koltuk okuyucusu 1, MDM okuyucusu 1 kez çağrılır; 150 farklı temsilci için `LookupAsync` 2 kez (100'erli) çağrılır; 150 temsilcinin koltukları 2 tüzel kişiliğe bağlıysa MDM okuyucusu 2 kez, 2. halkaya düşen temsilciler için Platform kiracı saat dilimi okuyucusu istekte 1 kez çağrılır (tur 2 F-7); iki ayrı istek önbelleği paylaşmaz; A kiracısındaki çözüm B kiracısının aynı `resourceId`'sine dönmez (S-5).
+- [ ] AC-5 (zorunlu) — İstek kapsamlı önbellek ve kiracı: aynı istekte aynı temsilcinin 50 satırı için koltuk okuyucusu 1, MDM okuyucusu 1 kez çağrılır; 150 farklı temsilci için koltuk okuyucusunun `LookupAsync`'i 150 kimlikle 1 kez çağrılır ve gerçek okuyucu + sahte HTTP işleyicisi satırında Platform'a 2 HTTP çağrısı gider (100 + 50; sayaç HTTP çağrısıdır, tur 4 F-21); bir parti zaman aşımına düşerse yalnız o partinin temsilcileri 2. halkaya düşer, diğer partinin sonucu korunur; 150 temsilcinin koltukları 2 tüzel kişiliğe bağlıysa MDM okuyucusu 2 kez, 2. halkaya düşen temsilciler için Platform kiracı saat dilimi okuyucusu istekte 1 kez çağrılır (tur 2 F-7); iki ayrı istek önbelleği paylaşmaz; A kiracısındaki çözüm B kiracısının aynı `resourceId`'sine dönmez (S-5).
 - [ ] AC-6 (zorunlu) — OD-6 A (yerel duvar saati): `DeadlineFor` §3.3 tablosunun üç satırını tam verir (UTC, Bakü, Paris yaz saati sonu — Paris kilidi `2026-10-25T23:00:00Z`, geçen saatle hesaplanan `2026-10-25T22:00:00Z` DEĞİL); ileri sarılan bir bölgede yerel gece yarısı geçersizse kilit bir sonraki geçerli andır (test bölgesi uygulayıcı seçer, adı testte yazılı) (S-6).
 - [ ] AC-7 (zorunlu) — Koruma testi (§3.5) üretim kaynağını tarar ve yeşildir; §17.1'deki sabotajların her biri onu kırmızı yapar (S-7).
 - [ ] AC-8 (zorunlu) — UTC gerilemesi: bütün kiracı / temsilciler UTC'ye düştüğünde mevcut CRM testleri (`VisitPlanning/*`, `VisitWorkspace/*`, `VisitReport/*`, `VisitExecution/*`, `VisitEvidence/*`, `VisitNotifications/*`) iddiaları değişmeden yeşildir; `reportDeadline` değerleri bugünküyle bayt bayt aynıdır (S-8).
@@ -625,17 +648,19 @@ Yeni test dosyaları `services/Diten.CrmService/tests/Diten.CrmService.Applicati
 `BusinessClockGuardTests.cs`, `PlanningBusinessDayTests.cs`, `WorkspaceBusinessDayTests.cs`,
 `PlannedVisitBusinessDayTests.cs`, `ReportBusinessDayTests.cs`, `ExecutionBusinessDayTests.cs`,
 `EvidenceBusinessDayTests.cs`, `OverdueSweepBusinessDayTests.cs`, `BusinessClockContractTests.cs` (HTTP; JSON anahtarları).
-Her test sabit `TimeProvider` (T₁ / T₂) kullanır (emsal `PricingClock`, `PricingTestWorld.cs:198`).
+Her test iş anı için sabit `TimeProvider` (T₁ / T₂) kullanır (emsal `PricingClock`, `PricingTestWorld.cs:198`). Bütçe
+testleri (AC-3, AC-5) ayrıca milisaniyelik `CrmBusinessClockBudgets` ve iptal edilene kadar bekleyen sahte okuyucu ya da
+HTTP işleyicisi kullanır; bütçe gerçek zamanla düşer (§3.1, tur 4 F-21).
 
 | # | Sabotaj (üretim kodunda) | Yakalayan |
 |---|---|---|
 | S-1 | Saatin `TodayForAsync`'inde `now.UtcDateTime`'ın gününü döndürmek | `CrmBusinessClockTests.Baku_rep_today_is_local` (AC-1) |
 | S-2 | Tablo dışı ülkeyi `ForCountry` ile UTC'ye çevirip zinciri kesmek ya da bir halkayı atlamak | `CrmBusinessClockTests.Chain_falls_through_each_missing_ring` (beş satır) (AC-2) |
-| S-3 | Okuyucu "sorulamadı" dediğinde istisna fırlatmak ya da 503 dönmek; saatin kendi bütçesiyle düşen `OperationCanceledException`'ı yakalamamak; istek başına MDM bütçesini kaldırmak (tur 3) | `CrmBusinessClockTests.Unavailable_falls_back_never_throws` + `BusinessClockContractTests.Read_is_200_when_platform_down` + `CrmBusinessClockTests.Real_mdm_reader_timeout_falls_back` + `.Mdm_budget_per_request` (AC-3) |
+| S-3 | Okuyucu "sorulamadı" dediğinde istisna fırlatmak ya da 503 dönmek; saatin kendi bütçesiyle düşen `OperationCanceledException`'ı yakalamamak; istek başına MDM bütçesini kaldırmak (tur 3); okuma bütçesini kalan bütçeyle sınırlamamak; süzgeci kaldırıp çağıran iptalini de "sorulamadı" saymak; koltuk okumasını dış bütçeyle sarmak (tur 4) | `CrmBusinessClockTests.Unavailable_falls_back_never_throws` + `BusinessClockContractTests.Read_is_200_when_platform_down` + `CrmBusinessClockTests.Real_mdm_reader_timeout_falls_back` + `.Mdm_budget_per_request` + `.Mdm_read_budget_capped_by_remaining` + `.Caller_cancel_propagates` (AC-3) + `.Seat_batch_timeout_keeps_other_batch` (AC-5) |
 | S-4 | Windows kimliğini IANA'ya çevirmeden yanıta yazmak | `CrmBusinessClockTests.Windows_and_iana_ids_answer_iana` (AC-4) |
 | S-5 | Önbelleği tekil (singleton) yapmak, anahtardan kiracıyı çıkarmak, çok temsilcide tek tek okumak ya da MDM / kiracı saat dilimi okumasını temsilci başına yapmak | `CrmBusinessClockTests.Request_cache_and_tenant_key` (çağrı sayaçları) (AC-5) |
 | S-6 | Teslim süresini UTC gece yarısından hesaplamak ya da yaz saatinde geçen saati kullanmak (OD-6 A) | `ReportDeadlineTests` — üç bölge + geçersiz yerel an satırı (AC-6) |
-| S-7 | Kapsam içi bir handler'a `DateOnly.FromDateTime(_clock.GetUtcNow().UtcDateTime)` geri koymak; `UtcCalendarDay.Of(_clock.GetUtcNow())` yazmak; taramadan bir klasörü çıkarmak; ayrıca her kaçış ayrı satır (tur 2 F-3): `_clock.GetUtcNow().Date`, `now.Date`, `.UtcDateTime.ToString("yyyy-MM-dd")`, `new DateOnly(now.Year, now.Month, now.Day)`, `var at = _clock.GetUtcNow(); UtcCalendarDay.Of(at)`, `var dto = _clock.GetUtcNow(); UtcCalendarDay.Of(dto)` (tur 3), `_clock.GetUtcNow().ToString("yyyy-MM-dd")` (tur 3), `report.ExecutedAt.ToString("yyyy-MM-dd")` (tur 3), `DateOnly.FromDayNumber(…)` (tur 3), yeni bir `Features/Visit*` klasörüne UTC gün türetmesi | `BusinessClockGuardTests.No_utc_business_day_in_visit_features` + `Guard_scans_every_visit_folder` (dizinden okunan kök listesi ve her kökte en az bir `.cs`) + `Guard_catches_each_escape` (kaçış başına satır) (AC-7) |
+| S-7 | Kapsam içi bir handler'a `DateOnly.FromDateTime(_clock.GetUtcNow().UtcDateTime)` geri koymak; `UtcCalendarDay.Of(_clock.GetUtcNow())` yazmak; taramadan bir klasörü çıkarmak; ayrıca her kaçış ayrı satır (tur 2 F-3): `_clock.GetUtcNow().Date`, `now.Date`, `.UtcDateTime.ToString("yyyy-MM-dd")`, `new DateOnly(now.Year, now.Month, now.Day)`, `var at = _clock.GetUtcNow(); UtcCalendarDay.Of(at)`, `var dto = _clock.GetUtcNow(); UtcCalendarDay.Of(dto)` (tur 3), `_clock.GetUtcNow().ToString("yyyy-MM-dd")` (tur 3), `report.ExecutedAt.ToString("yyyy-MM-dd")` (tur 3), `DateOnly.FromDayNumber(…)` (tur 3), `report.ExecutedAt.Value.ToString("yyyy-MM-dd")` (tur 4), `$"{now:yyyy-MM-dd}"` (tur 4), `UtcCalendarDay.FromInput(_clock.GetUtcNow().ToString("o"))` (tur 4), yeni bir `Features/Visit*` klasörüne UTC gün türetmesi; yerel değişken kaçışı satırsızdır, bilinen sınır (§3.5) | `BusinessClockGuardTests.No_utc_business_day_in_visit_features` + `Guard_scans_every_visit_folder` (dizinden okunan kök listesi ve her kökte en az bir `.cs`) + `Guard_catches_each_escape` (kaçış başına satır) (AC-7) |
 | S-8 | UTC bölgesinde teslim / durum hesabını bugünkünden farklı yapmak | mevcut `VisitReport` / `VisitWorkspace` testleri + `ReportDeadlineTests.Utc_zone_is_byte_identical` (AC-8) |
 | S-9 | Oturum ayrıntısında ya da listesinde hafta durumunu UTC'den ya da çağıranın bölgesinden hesaplamak | `PlanningBusinessDayTests.Week_status_by_owner_local_day` (AC-9) |
 | S-10 | Hafta açmada UTC günü kullanmak | `PlanningBusinessDayTests.Reopen_past_week_by_local_day` (AC-10) |
@@ -687,7 +712,7 @@ temsilci için koltuğun tüzel kişiliğinin MDM ülkesi ile temsilcinin çalı
 olmayan ve tüzel kişiliğinin MDM ülkesi boş olan temsilcileri ülke başına sayar; (b)
 temsilci ve yönetici rollerinde `mdm.legal-entities.read` ve `platform.organization-seats.read` durumu; (c) Platform'da
 GMG kiracısının `Settings.Timezone` / `DefaultTimezone` değeri (yalnız okunur; OD-9 2026-12-16: değiştirilmez); (d) — ölçülmez (bölge düğümü doluluğu yalnız
-reddedilen OD-1 B için gerekiyordu); (e) canlı ana makinenin işletim sistemi (saat dilimi kimliği biçimi) **ve** (tur 3 F-17) (a)'da temsilcisi bulunan her ülkenin tablo bölgesinin CRM ana makinesinde 2026-12-16 için UTC farkı (Linux kapsayıcıda `TZ=<iana> date +%z`, Windows'ta `[TimeZoneInfo]::FindSystemTimeZoneById('<iana>').GetUtcOffset([datetime]'2026-12-16')`); değerler §19 ülke tablosuyla karşılaştırılır (bu makinede Windows .NET 8.0.33 `Asia/Almaty` için +6 veriyor, IANA 2026f +5). **Kapı ölçütü (tur 2 F-5, tur 3 F-5):** her ülke için (a)'da
+reddedilen OD-1 B için gerekiyordu); (e) canlı ana makinenin işletim sistemi (saat dilimi kimliği biçimi) **ve** (tur 3 F-17) (a)'da temsilcisi bulunan her ülkenin tablo bölgesinin CRM ana makinesinde 2026-12-16 için UTC farkı (tur 4 F-22: ölçüm servisin çalıştığı yerde — kapsayıcıdaysa kapsayıcının içinde — yapılır. Linux: `TZ=<iana> date -d '2026-12-16 12:00 UTC' +%z`; yalnız `date +%z` ölçüm anının farkını verir, kullanılmaz. Windows: PowerShell 7 (`pwsh`, .NET 8) ile `[TimeZoneInfo]::FindSystemTimeZoneById('<iana>').GetUtcOffset([DateTimeOffset]'2026-12-16T12:00:00Z')`; Windows PowerShell 5.1 (.NET Framework) IANA kimliğini çözmez ve "kimlik bulunamadı" hatası verir, kullanılmaz); değerler §19 ülke tablosuyla karşılaştırılır (bu makinede Windows .NET 8.0.33 `Asia/Almaty` için +6 veriyor, IANA 2026f +5). **Kapı ölçütü (tur 2 F-5, tur 3 F-5):** her ülke için (a)'da
 eksik = 0 VE uyuşmayan = 0 VE (b)'de temsilci rolünde `mdm.legal-entities.read` var (anahtar yoksa MDM okuyucusu boş döner —
 `PreOrderClients.cs:296-299` — ve temsilci 2. halkaya düşer). (a) bir ülkede tam
 değilse eksik temsilciler 2. halkaya (GMG kiracı saat dilimi) düşer — kiracı saati o ülkeninkiyle aynı değilse yanlış gün;
@@ -730,7 +755,7 @@ OD-2'yi yeniden açar.
 
 | Bağımlılık | Sahip | Ne zaman |
 |---|---|---|
-| Her AZ temsilcisinin birincil koltuğu AZ tüzel kişiliğinde (E-0 (a); OD-9 değişikliği, 2026-12-16 — GMG kiracı saat dilimi değiştirilmez) | kiracı yöneticisi (canlı) | DL-1 dağıtımından önce; eksik kalan temsilci GMG kiracı saat dilimine düşer |
+| Temsilcisi olan **her ülkede** (TR, AZ, GE, BY, UA, UZ, TM, KZ, ES, PL …) her temsilcinin birincil koltuğu kendi ülkesinin tüzel kişiliğinde (E-0 (a); OD-6b ve OD-9 değişikliği, 2026-12-16 — GMG kiracı saat dilimi değiştirilmez; tur 4 F-23) | kiracı yöneticisi (canlı) | DL-1 dağıtımından önce; eksik ya da uyuşmayan temsilci GMG kiracı saat dilimine düşer |
 | Temsilci / yönetici rollerinde `mdm.legal-entities.read`, yöneticide `platform.organization-seats.read` (E-0'a göre) | kiracı yöneticisi (canlı) | FU11 dağıtımından önce; yoksa zincir düşer |
 | Mobil notun iletilmesi | Beste | FU11 dağıtımından önce |
 | iOS kaynağı (bu depoda yok) | mobil ekip | etki analizi mobil ekibindir |
@@ -780,6 +805,15 @@ OD-2'yi yeniden açar.
   | F-17 ORTA | E-0 (e) ana makinede ülke farklarını ölçer; dağıtım penceresi 24 − ölçülen en büyük fark; KZ +6 çıkarsa sahibe sorulur |
   | F-18 DÜŞÜK | §21 "sekiz komut" |
   | F-19 DÜŞÜK | OD-6b karar kaydına, frontmatter'a, §19 sahip paragrafına, OD giriş cümlesine ve mobil not üst bilgisine işlendi |
+- **Tur 4 işlenişi (2026-12-17; inceleme `docs/records/reviews/MOD-0155-FU11/2026-12-17-d1f65cb7.md`, KOŞULLU; 0 engel, 0 orta, 5 düşük):**
+
+  | Bulgu | İşleniş |
+  |---|---|
+  | F-20 DÜŞÜK | `.Value` ve metin içi biçim (`{now:yyyy-MM-dd}`) desenleri; `FromInput` argümanında `.ToString(` / `$"` kırmızı; yerel değişken kaçışı §3.5'te bilinen sınır; sayı 36 biçimleme (27'si tam `ToString("yyyy-MM-dd")`); S-7'ye üç satır |
+  | F-21 DÜŞÜK | MDM okuma bütçesi min(3 sn, kalan), istek toplamı 5 sn; koltuk ve kiracı istemcisine ek bütçe sarılmaz (okuyucunun HTTP çağrısı başına kendi 3 sn'si); bütçe gerçek zaman, süreler `CrmBusinessClockBudgets` ile; AC-3 iptal edilene kadar bekleyen okuyucu + çağıran iptali satırı; AC-5 sayacı HTTP çağrısı ve parti zaman aşımı satırı; S-3 genişledi |
+  | F-22 DÜŞÜK | E-0 (e): Linux `date -d '2026-12-16 12:00 UTC' +%z`, Windows PowerShell 7 / .NET 8; 5.1 kullanılmaz; ölçüm servisin çalıştığı yerde |
+  | F-23 DÜŞÜK | §19 girdi yorumu `FromInput`; OD-6b satırı ve karar kaydında pencere kuralı; §18 ve Handoff her ülke; künyeye OD-6b |
+  | F-24 DÜŞÜK | A36'daki `from` / `to` varsayılanı kaldırıldı; verilmezse liste tam döner (FU09:824-825) |
 
 - **Neden rapor kilidi yerelden.** "Planlanan günün sonu + 48 saat" kuralı (K-FC ve W1 kararları) bir iş günü kuralıdır;
   UTC gece yarısı Bakü'de 04:00'tür. Sonuç: kilit her ülkede bugünkünden ülkenin UTC farkı kadar erken düşer. Sahip bunu
@@ -814,7 +848,7 @@ OD-2'yi yeniden açar.
   ilkeye geliyor; alan adları OD-7 A ile `today` / `timeZone`.
 - **Girdi yorumu değişmez.** `PlannedVisitValidation.cs:43` ve `VisitReportValidation.cs:41` yalnız `yyyy-MM-dd` dışındaki
   ofsetli girdiyi UTC gününe çevirir; Web ve mobil `yyyy-MM-dd` gönderir (mobil notu madde 1). FU11 bu yolu
-  `UtcCalendarDay.Of`'a taşır, davranışını değiştirmez.
+  `UtcCalendarDay.FromInput`'a taşır (tur 3 F-3; tur 4 F-23 metin düzeltmesi), davranışını değiştirmez.
 - **Doğrulanmayanlar.** (1) Canlı ana makinenin işletim sistemi ve saat dilimi kimliği biçimi (depoda Dockerfile yok);
   (2) GMG temsilcilerinin koltuk ve MDM ülkesi doluluğu; (3) bölge düğümlerinin `CountryCode` doluluğu; (4) mobilin
   "bugün"ü nasıl hesapladığı (kaynak depoda değil) — hepsi E-0 ya da mobil ekip sorusudur.
@@ -903,7 +937,7 @@ değişikliği ile OD-6b 2026-12-16 (aşağıdaki üç satır: OD-2b, OD-6b, OD-
 | OD-4 | Başkasının takvimine bakan yönetici | A: ziyaret başına kurallar ziyaretin kaynağının bölgesiyle, liste penceresi çağıranın bölgesiyle; koltuk okuma anahtarı yoksa zincir düşer. B: her şey çağıranın bölgesiyle | **KARAR 2026-12-15: A** | §3.2, AC-19 |
 | OD-5 | Platform / MDM sorulamazsa | A: zincir düşer, okuma da yazma da 5xx vermez, günlüğe yazılır. B: okuma düşer, yazma kuralı 503 verir (sınırda yanlış kabul / ret riski yerine ret) | **KARAR 2026-12-15: A** (okuma ve yazma; ekranda hata yok, günlüğe yazılır) | §3.2, §8, AC-3 |
 | OD-6 | Teslim kilidi ve yaz saati; dağıtım etkisi | A: yerel duvar saati (kilit her zaman yerel 00:00). B: yerel gece yarısı + 48 gerçek saat. Alt soru: AZ'de kilidin 4 saat erkene kayması ve dağıtım anında açık pencerelerin kısalması kabul mü, dağıtım saati | **KARAR 2026-12-15: A**; AZ kilidinin 4 saat erkene kayması kabul; dağıtım Bakü 04:00 sonrası (dağıtım saati OD-6b ile genişledi) | §3.3, AC-6, AC-17 |
-| OD-6b | Yerel gece yarısının kapsamı (inceleme 2026-12-16 F-4) | A: temsilcisi olan bütün ülkeler (TR 3, UZ / TM / KZ 5 saat …). B: yalnız AZ | **KARAR 2026-12-16: A** (Beste: «sadece tr için değil uz ua by ge tm kz es polonya hepsi için olması gerek»); dağıtım 00:00–19:00 UTC | risk, §3.3, §17.3, §19, Mobil notu |
+| OD-6b | Yerel gece yarısının kapsamı (inceleme 2026-12-16 F-4) | A: temsilcisi olan bütün ülkeler (TR 3, UZ / TM / KZ 5 saat …). B: yalnız AZ | **KARAR 2026-12-16: A** (Beste: «sadece tr için değil uz ua by ge tm kz es polonya hepsi için olması gerek»); dağıtım 00:00 – (24 − E-0 (e)'de ölçülen en büyük fark) UTC; tablo değerleriyle 00:00–19:00 (tur 4 F-23) | risk, §3.3, §17.3, §19, Mobil notu |
 | OD-7 | Yanıt alan adları ve kapsamı; ekranda bölge etiketi | A: `today` + `timeZone`, üç okuma ucu, etiket yok. B: Platform emsali `localToday` + `timeZoneId`. Alt: yeniden planlama seçenekleri ve planlı ziyaret ayrıntısı da taşısın mı; etiket (7 dil) | **KARAR 2026-12-15: A** (yalnız üç uç; etiket yok) | §3.4, §11.4, AC-22 |
 | OD-8 | Önbellek ve gecikme | A: yalnız istek kapsamlı; p95 artışı ölçülür, eşik çalışma alanı takviminde +300 ms. B: istekler arası bellek önbelleği (kiracı + kaynak, ≤ 15 dk) | **KARAR 2026-12-15: A** (eşik +300 ms) | §3.1, §8 |
 | OD-9 | GMG kiracı ayarı `Asia/Baku` (yalnız OD-2 A ile anlamlı) | kim: Platform operatörü; nereden: Platform › Kiracılar düzenleme formu (`create.js:559` mevcut değeri yükler, `UpdateTenantCommandHandler.cs:82-85` iki alanı da yazar); betikle veri yaması YOK | ~~KARAR 2026-12-15: GMG = `Asia/Baku`~~ → **DEĞİŞTİ 2026-12-16 (Beste): GMG kiracı saat dilimi değiştirilmez.** Gerekçe: GMG Türkiye merkezli kiracıdır; kiracı ayarı Platform'da bütün GMG kullanıcılarının görev, zaman çizelgesi ve iş takvimi saatini belirler (`WorkingHoursProvider.cs:67`, `:97`). AZ kullanıcısı saatini AZ tüzel kişiliğinden alır (1. halka); E-0 (a) dağıtım kapısıdır | §17.3, §18 |
@@ -958,9 +992,10 @@ UTC imzalarını kaldırdığı için tek başına derlenmez; DL-2 tek başına 
 
 - **Yapıldı (2026-12-15):** OD-1…OD-12 sahip cevabı (CT önerileri aynen) ve karar kaydı `docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md`
   (K-FC-4'ün öne alınması dahil).
-- **Sıradaki adım:** CT-APR-02 tur 3 bağımsız inceleme (yazandan ayrı oturum) ve E-0 ölçümü (salt okuma, §17.3; ülke farkları dahil; sonuç sahibe raporlanır; ikisi paralel)
+- **Sıradaki adım:** CT-APR-02 tur 4 bağımsız inceleme (yazandan ayrı oturum; tur 3 kaydı `2026-12-17-d1f65cb7.md`, KOŞULLU) ve E-0 ölçümü (salt okuma, §17.3; ülke farkları dahil; sonuç sahibe raporlanır; ikisi paralel)
   → CT-APR-01 onay satırı → `ready-for-dev` sahip kararı. Platform izni verildi; uç yeri ve kapısı OD-2b; Gateway görevi
-  yok; GMG kiracı saat dilimi değiştirilmez (OD-9, 2026-12-16) — AZ temsilcilerinin koltuk bağı DL-1'den önce tamamlanır.
+  yok; GMG kiracı saat dilimi değiştirilmez (OD-9, 2026-12-16) — temsilcisi olan her ülkede temsilcilerin koltuk bağı
+  DL-1'den önce tamamlanır (OD-6b; tur 4 F-23).
 - **Mobil ekibe:** "Mobil notu" bölümü / ayrı not dosyası; 6. maddenin cevabı istenir (iletim sahibin kararı; FU11
   dağıtımından önce).
 - **Dağıtım:** dört dilim birlikte; 00:00 – (24 − E-0 (e)'de ölçülen en büyük fark) UTC; tablo değerleriyle 00:00–19:00 (OD-6b, tur 3 F-17).
