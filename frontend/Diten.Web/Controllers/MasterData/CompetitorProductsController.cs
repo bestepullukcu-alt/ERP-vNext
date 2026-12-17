@@ -105,8 +105,66 @@ public sealed class CompetitorProductsController : Controller
 
     // ---------------- MDM: records ----------------
 
+    /// <summary>
+    /// WP-MDM-COMP-UI §NE 3 — the list as it is asked: the Golden Compact table's contract call (start / length / search /
+    /// orderBy / orderDir + the filters) or an old page call, passed through unchanged. MDM answers the envelope the table
+    /// reads ({ items, total, filteredTotal }), so nothing is re-shaped here.
+    /// </summary>
     [HttpGet("api/records")]
     public Task<IActionResult> List(CancellationToken ct) => ProxyAsync(HttpMethod.Get, $"{MdmBase}{Request.QueryString}", null, ct, Read);
+
+    /// <summary>
+    /// WP-MDM-COMP-UI §NE 3 — THE FILE IS THE SCREEN: every matching row as CSV / XLSX, written by MDM in the reader's
+    /// language (GET api/mdm/competitor-products/export, the existing gateway route). The read key, no new key; the file
+    /// is passed as bytes and never kept by a browser or a shared cache.
+    /// </summary>
+    [HttpGet("api/records/export")]
+    public async Task<IActionResult> Export(CancellationToken ct)
+    {
+        if (!HasAll(Read)) return Forbidden();
+        var response = await SendGatewayAsync(HttpMethod.Get, $"{MdmBase}/export?{BuildExportQuery(Request.Query)}", null, ct);
+        if (response is null || !response.IsSuccessStatusCode) return await ToProxyResultAsync(response, ct);
+        var content = await response.Content.ReadAsByteArrayAsync(ct);
+        var contentType = response.Content.Headers.ContentType?.ToString() ?? "application/octet-stream";
+        var fileName = response.Content.Headers.ContentDisposition?.FileNameStar
+                       ?? response.Content.Headers.ContentDisposition?.FileName?.Trim('"')
+                       ?? "competitor-products";
+        Response.Headers.CacheControl = "no-store";
+        return File(content, contentType, fileName);
+    }
+
+    /// <summary>
+    /// The screen's columns are composite (the name carries the other names, the form its strength + ATC, the countries
+    /// their priced count); the file writes each part as its own column, so a visible screen column asks for its parts.
+    /// </summary>
+    internal static readonly IReadOnlyDictionary<string, string[]> ExportColumnParts = new Dictionary<string, string[]>(StringComparer.Ordinal)
+    {
+        ["name"] = ["name", "aliases"],
+        ["formCode"] = ["formCode", "strength", "atcCode"],
+        ["countryPrices"] = ["countryPrices", "pricedCount"]
+    };
+
+    /// <summary>The export's query: the list's own filters / search / order, the format and the columns. Never start / length.</summary>
+    internal static string BuildExportQuery(IQueryCollection query)
+    {
+        var parts = new List<string>();
+        foreach (var key in new[] { "format", "columns", "search", "orderBy", "orderDir", "productId", "company", "ingredient", "market", "reimbursement", "status", "includeProposed" })
+        {
+            foreach (var raw in query[key])
+            {
+                var value = raw?.Trim() ?? string.Empty;
+                if (key == "columns")
+                {
+                    value = string.Join(",", value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                        .SelectMany(c => ExportColumnParts.TryGetValue(c, out var expanded) ? expanded : [c]).Distinct(StringComparer.Ordinal));
+                }
+
+                if (value.Length > 0) parts.Add($"{key}={Uri.EscapeDataString(value)}");
+            }
+        }
+
+        return string.Join("&", parts);
+    }
 
     [HttpGet("api/records/{id:guid}")]
     public Task<IActionResult> Get(Guid id, CancellationToken ct) => ProxyAsync(HttpMethod.Get, $"{MdmBase}/{id}", null, ct, Read);
@@ -171,8 +229,24 @@ public sealed class CompetitorProductsController : Controller
     [HttpGet("api/usage")]
     public Task<IActionResult> Usage(CancellationToken ct) => ProxyAsync(HttpMethod.Get, $"/api/crm/visit-report/v2/competitor-usage{Request.QueryString}", null, ct, UsageRead);
 
+    /// <summary>
+    /// WP-MDM-COMP-UI §NE 3 / §NE 5 — the co-workers' names: the Platform lookup answers a search OR at most 10 ids, never
+    /// the directory. The page asks by id; a call with neither is refused HERE (400) and never reaches the Platform.
+    /// </summary>
     [HttpGet("api/people")]
-    public Task<IActionResult> People(CancellationToken ct) => ProxyAsync(HttpMethod.Get, "/api/v1/meetings/lookups/attendees", null, ct, PeopleLookup);
+    public Task<IActionResult> People([FromQuery] string? search, [FromQuery] string? ids, CancellationToken ct)
+    {
+        if (!HasAll(PeopleLookup)) return Task.FromResult<IActionResult>(Forbidden());
+        if (string.IsNullOrWhiteSpace(search) && string.IsNullOrWhiteSpace(ids))
+        {
+            return Task.FromResult<IActionResult>(BadRequest(new { errors = new[] { "people_lookup_query_required", "Ask by search or by ids." } }));
+        }
+
+        var query = new List<string>();
+        if (!string.IsNullOrWhiteSpace(search)) query.Add("search=" + Uri.EscapeDataString(search.Trim()));
+        if (!string.IsNullOrWhiteSpace(ids)) query.Add("ids=" + Uri.EscapeDataString(ids.Trim()));
+        return ProxyAsync(HttpMethod.Get, "/api/v1/meetings/lookups/attendees?" + string.Join("&", query), null, ct, PeopleLookup);
+    }
 
     [HttpGet("api/reference-data/{setCode}/values")]
     public async Task<IActionResult> ReferenceValues(string setCode, CancellationToken ct)

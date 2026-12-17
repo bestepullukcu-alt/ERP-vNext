@@ -1,7 +1,9 @@
 /**
  * WP-VW-W4 (W4-WEB-c) — the MDM competitor products pages (mockup "W4 Rakip Urunler" R1–R7 + DESIGN-GAP G1–G6), one
  * script for the separate pages, chosen by #cp-root data-mode:
- *   records / proposals   R1 — the two tabs (filters, the table, the reps' proposals with similar records + their decision state)
+ *   proposals             R1 — the "Proposals" tab's card list (the reps' proposals with similar records + their decision
+ *                         state). WP-MDM-COMP-UI: the records list is the Golden Compact table (index.js) and the tabs are the
+ *                         shared tab card; this script draws only the proposals pane and writes its pending count on the tab.
  *   create / edit         R2 — identity, competition (our products, indications from the CRM), the country table (+ history, new
  *                         period), the rep's card preview; 409 → "Yenile"
  *   complete              R4 — the same form filled from a proposal; it saves the DECISION ("Kararı kaydet" / "Onaya gönder")
@@ -23,7 +25,7 @@
     const L = window.CompetitorL10n || {};
     const base = root.getAttribute('data-api-base') || '';
     const pageBase = root.getAttribute('data-base') || '/MasterDataManagement/CompetitorProducts';
-    const mode = root.getAttribute('data-mode') || 'records';
+    const mode = root.getAttribute('data-mode') || 'proposals';
     const recordId = root.getAttribute('data-id') || '';
     const proposalId = root.getAttribute('data-proposal-id') || '';
     const actor = root.getAttribute('data-actor') || '';
@@ -40,7 +42,7 @@
     const go = url => { window.location.href = url; };
 
     const state = {
-        loading: true, list: null, filters: { productId: '', company: '', ingredient: '', market: '', reimbursement: '', status: '', q: '' }, page: 1,
+        loading: true,
         proposals: null, record: null, proposal: null, products: [], forms: null, markets: null, reimbursement: [], people: {}, usage: null,
         indications: {}, form: null, original: null, version: null, conflict: false, errors: {}, histOpen: {}, preview: 'TR', addOpen: false,
         merge: { step: 1, q: '', candidates: [], targetId: null, target: null, moveMarketCodes: [], ack: false }, modal: null, dirty: false, busy: false
@@ -94,7 +96,8 @@
         if (regionNames) { try { const n = regionNames.of(c); if (n && n !== c) { return n; } } catch (e) { /* not a region */ } }
         return (m && m.name) || c || '';
     };
-    const who = id => (id ? state.people[id] || (L.UserShort ? fmt(L.UserShort, String(id).slice(0, 8)) : String(id).slice(0, 8)) : '—');
+    // WP-MDM-COMP-UI §NE 5 — the names come from loadPeople (asked by id, 10 an ask); an unknown id reads as UserShort.
+    const who = id => C.personName(id, state.people, L);
     const statusLabel = s => L['Status_' + s] || s || '';
     const statusChip = s => '<span class="badge bg-label-' + C.statusTone(s) + '">' + esc(statusLabel(s)) + '</span>';
     const reimbLabel = c => { const hit = state.reimbursement.find(x => x.code === c); return hit ? hit.label : (c || '—'); };
@@ -117,10 +120,13 @@
         jobs.push(api('GET', '/reference-data/mdm-reimbursement-status/values').then(r => {
             state.reimbursement = r.ok ? C.referenceOptions(r.data, lang) : []; // F-3: { code, label, attributes.label_<lang> }
         }));
-        if (perms.people) {
-            jobs.push(api('GET', '/people').then(r => { ((r.ok && r.data && r.data.people) || []).forEach(p => { state.people[p.userId] = p.displayName || p.userId; }); }));
-        }
         await Promise.all(jobs);
+    }
+
+    // §NE 5 — every person the loaded data names (createdBy, proposedBy, a change's by, …), asked by id; known ids never again.
+    async function loadPeople() {
+        if (!perms.people) { return; }
+        await C.loadPeople(C.peopleIdsIn([state.record, state.proposal, state.proposals, state.merge.candidates, state.merge.target]), state.people, path => api('GET', path));
     }
 
     // F-2 — the selector answers at most 100 a page: read every page (totalCount), so each product is findable and named.
@@ -167,8 +173,7 @@
     // ── load per page ────────────────────────────────────────────────────────────────────────────────────────
     async function load() {
         await loadLookups();
-        if (mode === 'records') { await loadList(); }
-        else if (mode === 'proposals') { await loadProposals(); }
+        if (mode === 'proposals') { await loadProposals(); }
         else if (mode === 'create') { await loadFormLookups(); state.form = emptyForm(); state.original = null; }
         else if (mode === 'edit') { await loadFormLookups(); await loadRecord(); }
         else if (mode === 'complete') { await loadFormLookups(); await loadProposal(); fillFromProposal(); await loadUsage([proposalId]); }
@@ -177,29 +182,33 @@
         else if (mode === 'proposal-merge') { await loadProposal(); await searchCandidates(); await loadUsage([proposalId]); if (state.merge.targetId) { await loadTarget(); } }
         else if (mode === 'proposal') { await loadProposal(); await loadUsage([proposalId]); }
         if (state.form) { await loadIndications(state.form.competesWithGlobalProductIds); }
+        await loadPeople();
         state.loading = false;
         render();
-    }
-
-    async function loadList() {
-        if (perms.manage && state.proposals === null) {
-            const p = await api('GET', '/proposals');
-            state.proposals = p.ok ? items(p.data) : [];
-        }
-        const f = state.filters;
-        const q = ['page=' + state.page, 'pageSize=25'];
-        Object.keys(f).forEach(k => { if (f[k]) { q.push(encodeURIComponent(k === 'productId' ? 'productId' : k) + '=' + encodeURIComponent(f[k])); } });
-        const r = await api('GET', '/records?' + q.join('&'));
-        if (!r.ok) { alertBox(errText(r)); state.list = { items: [], total: 0, page: 1, pageSize: 25 }; return; }
-        state.list = r.data || { items: [], total: 0 };
-        await loadUsage(items(state.list).map(x => x.id));
     }
 
     async function loadProposals() {
         const p = await api('GET', '/proposals');
         if (!p.ok) { alertBox(errText(p)); }
         state.proposals = p.ok ? items(p.data) : [];
+        tabCount();
         await loadUsage(state.proposals.map(x => x.proposal.id));
+        await loadPeople();
+    }
+
+    // The pending proposals (every one not applied) on the shared tab card's "Proposals" tab — the K-TABS badge.
+    function tabCount() {
+        const tab = document.getElementById(root.getAttribute('data-count-tab') || '');
+        if (!tab) { return; }
+        const pending = (state.proposals || []).filter(p => !p.decision || p.decision.status !== 'applied').length;
+        let badge = tab.querySelector ? tab.querySelector('.wcn-tab-count') : null;
+        if (!pending) { if (badge && badge.remove) { badge.remove(); } return; }
+        if (!badge && document.createElement) {
+            badge = document.createElement('span');
+            badge.className = 'badge rounded-pill bg-danger wcn-tab-count position-absolute top-0 start-100 translate-middle';
+            if (tab.appendChild) { tab.appendChild(badge); }
+        }
+        if (badge) { badge.textContent = String(pending); }
     }
 
     async function loadRecord() {
@@ -207,6 +216,7 @@
         if (!r.ok || !r.data) { alertBox(errText(r)); return; }
         state.record = r.data;
         state.version = r.data.version;
+        await loadPeople();
         if (mode === 'edit') {
             state.form = formOf(r.data);
             state.original = formOf(r.data);
@@ -217,6 +227,7 @@
         const r = await api('GET', '/proposals/' + encodeURIComponent(proposalId));
         if (!r.ok || !r.data) { alertBox(errText(r)); return; }
         state.proposal = r.data;
+        await loadPeople();
     }
 
     const emptyForm = () => ({ name: '', company: '', aliases: [], activeIngredients: [], formCode: '', strength: '', atcCode: '', competesWithGlobalProductIds: [], indicationNodeIds: [], countryPrices: [] });
@@ -241,7 +252,7 @@
     function render(focus) {
         if (state.loading) { return; }
         let html = '';
-        if (mode === 'records' || mode === 'proposals') { html = listHtml(); }
+        if (mode === 'proposals') { html = proposalsHtml(); }
         else if (mode === 'create' || mode === 'edit' || mode === 'complete') { html = formHtml(); }
         else if (mode === 'details') { html = detailsHtml(); }
         else if (mode === 'merge' || mode === 'proposal-merge') { html = mergeHtml(); }
@@ -258,7 +269,7 @@
     // F-1 — a re-draw replaces the DOM; the field that had the focus is found again by its data attributes and refocused.
     function focusKeyOf(n) {
         if (!n || !n.getAttribute || (root.contains && !root.contains(n))) { return null; }
-        const names = ['data-form', 'data-local', 'data-filter', 'data-tag'];
+        const names = ['data-form', 'data-local', 'data-tag'];
         for (let i = 0; i < names.length; i++) { const v = n.getAttribute(names[i]); if (v) { return '[' + names[i] + '="' + v + '"]'; } }
         const row = n.getAttribute('data-row');
         if (row !== null && row !== undefined && row !== '') { return '[data-row="' + row + '"][data-k="' + n.getAttribute('data-k') + '"]'; }
@@ -288,79 +299,6 @@
     const crumb = parts => '<div class="cp-crumb">' + parts.map((p, i) => (p.href ? '<a href="' + esc(p.href) + '">' + esc(p.text) + '</a>' : '<span>' + esc(p.text) + '</span>') + (i < parts.length - 1 ? ' / ' : '')).join('') + '</div>';
     const card = (title, inner, extra, head) => '<section class="card cp-card' + (extra ? ' ' + extra : '') + '">' + (title ? '<div class="card-header cp-card-h"><h5 class="mb-0">' + esc(title) + '</h5>' + (head || '') + '</div>' : '') + '<div class="card-body">' + inner + '</div></section>';
     const readOnlyChip = () => (perms.manage ? '' : '<span class="badge bg-label-secondary cp-ro"><i class="bx bx-lock-alt"></i>' + esc(L.ReadOnly || '') + '</span>');
-
-    // ── R1 list ──────────────────────────────────────────────────────────────────────────────────────────────
-    function listHtml() {
-        const pending = (state.proposals || []).filter(p => !p.decision || p.decision.status !== 'applied').length;
-        const head = '<div class="cp-head"><h4 class="cp-title">' + '<span class="cp-muted">' + esc(L.Crumb || '') + ' /</span> ' + esc(L.Title || '') + ' ' + readOnlyChip() + '</h4>'
-            + (perms.manage ? '<a class="btn btn-primary" href="' + esc(pageBase + '/Create') + '" data-act="new"><i class="bx bx-plus"></i>' + esc(L.NewButton || '') + '</a>' : '') + '</div>';
-        const tabs = '<div class="cp-tabs" role="tablist"><a role="tab" class="cp-tab' + (mode === 'records' ? ' active' : '') + '" href="' + esc(pageBase) + '"><i class="bx bx-target-lock"></i>' + esc(L.TabRecords || '') + '</a>'
-            + (perms.manage ? '<a role="tab" class="cp-tab' + (mode === 'proposals' ? ' active' : '') + '" href="' + esc(pageBase + '?tab=proposals') + '"><i class="bx bx-message-square-add"></i>' + esc(L.TabProposals || '')
-                + '<span class="cp-count">' + pending + '</span></a>' : '') + '</div>';
-        return head + tabs + (mode === 'proposals' ? proposalsHtml() : recordsHtml());
-    }
-
-    function recordsHtml() {
-        const f = state.filters;
-        const sel = (k, label, opts) => '<label class="cp-field"><span>' + esc(label) + '</span><select class="form-select" data-filter="' + k + '"><option value="">' + esc(L.AllOption || '') + '</option>'
-            + opts.map(o => '<option value="' + esc(o.v) + '"' + (f[k] === o.v ? ' selected' : '') + '>' + esc(o.t) + '</option>').join('') + '</select></label>';
-        const txt = (k, label) => '<label class="cp-field"><span>' + esc(label) + '</span><input class="form-control" data-filter="' + k + '" value="' + esc(f[k]) + '"></label>';
-        const marketsSeen = [];
-        items(state.list).forEach(r => (r.countryPrices || []).forEach(c => { if (marketsSeen.indexOf(c.marketCode) < 0) { marketsSeen.push(c.marketCode); } }));
-        if (f.market && marketsSeen.indexOf(f.market) < 0) { marketsSeen.push(f.market); }
-        const filters = '<div class="cp-filters">'
-            + (perms.products ? sel('productId', L.FilterOurs || '', state.products.map(p => ({ v: p.id, t: p.globalProductName || p.canonicalCode }))) : '')
-            + txt('company', L.FilterCompany || '') + txt('ingredient', L.FilterIngredient || '')
-            + sel('market', L.FilterCountry || '', marketsSeen.map(c => ({ v: c, t: countryName(c) + ' (' + c + ')' })))
-            + sel('reimbursement', L.FilterReimbursement || '', state.reimbursement.map(x => ({ v: x.code, t: x.label })))
-            + sel('status', L.FilterStatus || '', [{ v: 'active', t: statusLabel('active') }, { v: 'inactive', t: statusLabel('inactive') }]) + '</div>'
-            + '<div class="cp-toolbar"><div class="cp-search"><i class="bx bx-search"></i><input class="form-control" data-filter="q" placeholder="' + esc(L.SearchPlaceholder || '') + '" value="' + esc(f.q) + '"></div>'
-            + '<button type="button" class="btn btn-label-secondary" data-act="export"><i class="bx bx-export"></i>' + esc(L.ExportButton || '') + '</button></div>';
-        const rows = items(state.list);
-        const anyFilter = Object.keys(f).some(k => f[k]);
-        let table;
-        if (!rows.length && !anyFilter) {
-            table = '<div class="cp-empty"><span class="cp-empty-ic"><i class="bx bx-target-lock"></i></span><h5>' + esc(L.EmptyTitle || '') + '</h5><p>' + esc(L.EmptyText || '') + '</p>'
-                + (perms.manage ? '<a class="btn btn-primary" href="' + esc(pageBase + '/Create') + '"><i class="bx bx-plus"></i>' + esc(L.NewButton || '') + '</a>' : '') + '</div>';
-        } else if (!rows.length) {
-            table = '<div class="cp-noresult">' + esc(L.NoResults || '') + '</div>';
-        } else {
-            table = '<div class="table-responsive"><table class="table cp-table"><thead><tr>' + ['ColName', 'ColCompany', 'ColIngredient', 'ColForm', 'ColOurs', 'ColCountries', 'ColUsage', 'ColStatus', 'ColLast', 'ColActions']
-                .map(k => '<th>' + esc(L[k] || '') + '</th>').join('') + '</tr></thead><tbody>' + rows.map(rowHtml).join('') + '</tbody></table></div>';
-        }
-        const list = state.list || {};
-        const from = rows.length ? ((list.page || 1) - 1) * (list.pageSize || 25) + 1 : 0;
-        const to = from ? from + rows.length - 1 : 0;
-        const pages = Math.max(1, Math.ceil((list.total || 0) / (list.pageSize || 25)));
-        const footer = '<div class="cp-footer"><span>' + esc(fmt(L.FooterText || '{0}–{1} / {2}', from, to, list.total || 0)) + '</span><div class="cp-pager">'
-            + '<button type="button" class="btn btn-sm btn-label-secondary" data-act="page" data-page="' + Math.max(1, state.page - 1) + '"' + (state.page <= 1 ? ' disabled' : '') + ' aria-label="' + esc(L.PrevPage || '') + '"><i class="bx bx-chevrons-left cp-flip"></i></button>'
-            + '<span class="cp-page">' + state.page + ' / ' + pages + '</span>'
-            + '<button type="button" class="btn btn-sm btn-label-secondary" data-act="page" data-page="' + Math.min(pages, state.page + 1) + '"' + (state.page >= pages ? ' disabled' : '') + ' aria-label="' + esc(L.NextPage || '') + '"><i class="bx bx-chevrons-right cp-flip"></i></button></div></div>';
-        return card(L.FiltersTitle || '', filters + table + footer, 'cp-list');
-    }
-
-    function usageCell(id) {
-        if (!perms.usage) { return '<span class="cp-muted" title="' + esc(L.UsageNoAccess || '') + '">—</span>'; }
-        const u = C.usageOf(state.usage, id);
-        return esc(C.countText(u ? u.reportCount : 0));
-    }
-
-    function rowHtml(r) {
-        const priced = (r.countryPrices || []).filter(c => c.boxPrice !== null && c.boxPrice !== undefined).length;
-        const last = (r.changeLog || [])[0];
-        const actions = C.recordActions(r, perms);
-        return '<tr><td><div class="cp-namecell"><span class="cp-avatar">' + esc(initials(r.name)) + '</span><div><a class="cp-name" href="' + esc(pageBase + '/' + r.id) + '">' + esc(r.name) + '</a>'
-            + ((r.aliases || []).length ? '<div class="cp-small cp-muted">' + esc(L.Aka || '') + ' ' + esc(r.aliases.join(', ')) + '</div>' : '') + '</div></div></td>'
-            + '<td>' + esc(r.company) + '</td><td>' + esc((r.activeIngredients || []).join(' + ')) + '</td>'
-            + '<td>' + esc(formLabel(r.formCode)) + ' <strong>' + esc(r.strength || '') + '</strong></td>'
-            + '<td>' + (r.competesWithGlobalProductIds || []).map(id => '<span class="badge bg-label-primary cp-chip">' + esc(productName(id)) + '</span>').join(' ') + '</td>'
-            + '<td><div class="cp-ctry">' + (r.countryPrices || []).map(c => '<span class="cp-cc' + (c.boxPrice === null || c.boxPrice === undefined ? ' unpriced' : '') + '" title="' + esc(countryName(c.marketCode)) + '">' + esc(c.marketCode) + '</span>').join('') + '</div>'
-            + '<div class="cp-small cp-muted">' + esc(fmt(L.PricedText || '{0}/{1}', priced, (r.countryPrices || []).length)) + '</div></td>'
-            + '<td class="cp-strong">' + usageCell(r.id) + '</td><td>' + statusChip(r.status) + '</td>'
-            + '<td><div>' + esc(who(r.updatedBy || r.createdBy)) + '</div><div class="cp-small cp-muted">' + esc(date(last ? last.at : (r.updatedAt || r.createdAt))) + '</div></td>'
-            + '<td class="cp-acts"><a class="btn btn-icon btn-sm btn-text-secondary" href="' + esc(pageBase + '/' + r.id) + '" title="' + esc(L.ViewDetails || '') + '"><i class="bx bx-show"></i></a>'
-            + (actions.indexOf('edit') > -1 ? '<a class="btn btn-icon btn-sm btn-text-secondary" href="' + esc(pageBase + '/' + r.id + '/Edit') + '" title="' + esc(L.EditButton || '') + '"><i class="bx bx-edit"></i></a>' : '') + '</td></tr>';
-    }
 
     // ── R1 proposals ─────────────────────────────────────────────────────────────────────────────────────────
     function proposalsHtml() {
@@ -467,7 +405,7 @@
 
     function companyOptions() {
         const seen = {};
-        return items(state.list).concat(state.record ? [state.record] : []).map(r => r.company).filter(c => c && !seen[c] && (seen[c] = true)).map(c => '<option value="' + esc(c) + '"></option>').join('');
+        return (state.record ? [state.record] : []).map(r => r.company).filter(c => c && !seen[c] && (seen[c] = true)).map(c => '<option value="' + esc(c) + '"></option>').join('');
     }
 
     function indicationChips(f) {
@@ -636,6 +574,7 @@
         const r = await api('GET', '/merge-candidates?sourceId=' + encodeURIComponent(id) + (state.merge.q ? '&q=' + encodeURIComponent(state.merge.q) : ''));
         state.merge.candidates = r.ok ? items(r.data) : [];
         if (!r.ok) { alertBox(errText(r)); }
+        await loadPeople();
         if (!state.merge.q && src) { state.merge.q = src.name; }
         if (mode === 'proposal-merge' && state.proposal && state.proposal.decision && state.proposal.decision.action === 'merge' && !state.merge.targetId) {
             state.merge.targetId = state.proposal.decision.targetId;
@@ -898,30 +837,6 @@
         render();
     }
 
-    let filterTimer = null;
-    function setFilter(k, v, immediate) {
-        state.filters[k] = v;
-        state.page = 1;
-        if (filterTimer) { clearTimeout(filterTimer); }
-        const run = async () => { await loadList(); render(); };
-        if (immediate) { run(); } else { filterTimer = setTimeout(run, 350); }
-    }
-
-    function exportCsv() {
-        const rows = items(state.list);
-        const head = ['ColName', 'ColCompany', 'ColIngredient', 'ColForm', 'ColOurs', 'ColCountries', 'ColStatus'].map(k => L[k] || k);
-        const lines = [head].concat(rows.map(r => [r.name, r.company, (r.activeIngredients || []).join(' + '), [formLabel(r.formCode), r.strength].filter(Boolean).join(' '),
-            (r.competesWithGlobalProductIds || []).map(productName).join(' | '), (r.countryPrices || []).map(c => c.marketCode).join(' '), statusLabel(r.status)]));
-        const csv = lines.map(l => l.map(x => '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"').join(';')).join('\r\n');
-        try {
-            const a = document.createElement('a');
-            a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent('﻿' + csv);
-            a.download = 'competitor-products.csv';
-            a.click();
-        } catch (e) { /* no DOM download in the smoke */ }
-        state.lastExport = csv;
-    }
-
     const leave = url => { if (state.dirty) { state.modal = { kind: 'leave', url: url }; render(); } else { go(url); } };
     const backUrl = () => (mode === 'complete' || mode === 'proposal-merge' ? pageBase + '/Proposals/' + proposalId : mode === 'edit' || mode === 'merge' ? pageBase + '/' + recordId : pageBase);
 
@@ -931,8 +846,6 @@
         const act = t.getAttribute('data-act');
         const f = state.form;
         switch (act) {
-            case 'export': exportCsv(); break;
-            case 'page': state.page = parseInt(t.getAttribute('data-page'), 10) || 1; await loadList(); render(); break;
             case 'cancel': leave(backUrl()); break;
             case 'save': await saveRecord(); break;
             case 'refresh': state.conflict = false; state.errors = {}; await loadRecord(); render(); break;
@@ -1001,8 +914,6 @@
         if (local === 'product-q') { state.productQ = t.value; const box = el('cp-prod-results'); if (box && state.form) { box.innerHTML = productResults(state.form); } return; }
         if (local === 'market-code') { state.marketCode = t.value; return; }
         if (local === 'merge-q') { state.merge.q = t.value; return; }
-        const filter = t.getAttribute('data-filter');
-        if (filter && t.tagName !== 'SELECT') { setFilter(filter, t.value, false); return; }
         const k = t.getAttribute('data-form');
         if (k && state.form) { state.form[k] = t.value; state.dirty = true; refreshParts(); return; }
         const row = t.getAttribute('data-row');
@@ -1012,8 +923,6 @@
     root.addEventListener('change', async e => {
         const t = e.target;
         if (!t || !t.getAttribute) { return; }
-        const filter = t.getAttribute('data-filter');
-        if (filter) { setFilter(filter, t.value, true); return; }
         const local = t.getAttribute('data-local');
         if (local === 'preview') { state.preview = t.value; render(); return; }
         if (local === 'market-q' || local === 'product-q') { return; } // typed searches update their list on input (F-1)

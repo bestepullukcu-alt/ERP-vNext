@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Diten.MdmService.Application.Features.Approvals;
 using Diten.MdmService.Domain.Entities;
 
@@ -109,7 +110,18 @@ public sealed record CompetitorProductDto(
         UsageCount: 0, UsageAvailable: false);
 }
 
-public sealed record CompetitorListDto(IReadOnlyList<CompetitorProductDto> Items, int Total, int Page, int PageSize);
+/// <summary>
+/// A page of the list. LEGACY call: <c>Total</c> = the filtered count and NO <c>filteredTotal</c> (unchanged bytes).
+/// WP-MDM-COMP-UI contract call: <c>Total</c> = the tenant's list before the status filter (proposals left out),
+/// <c>FilteredTotal</c> = after every filter and the search; it is appended LAST so no existing field moves.
+/// </summary>
+public sealed record CompetitorListDto(
+    IReadOnlyList<CompetitorProductDto> Items, int Total, int Page, int PageSize,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? FilteredTotal = null);
+
+/// <summary>WP-MDM-COMP-UI §NE 2 — the export's rows (at most the cap + 1), how many matched, and our products' names.</summary>
+public sealed record CompetitorExportDto(
+    IReadOnlyList<CompetitorProductDto> Items, int Matched, IReadOnlyDictionary<Guid, string> ProductNames);
 
 /// <summary>The report's short-list row (lookup): an active record (or the caller's own proposal) + the market card.</summary>
 public sealed record CompetitorLookupDto(

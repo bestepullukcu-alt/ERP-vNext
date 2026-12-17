@@ -21,6 +21,9 @@
  *   productMatches(products, q, ids, max) (W4-FIX-a F-2) "our products" picker: every loaded product is findable by name / code
  *   preparedOf(decision) / appliedOf(decision)   (W4-FIX-a F-7) who prepared the decision and when ≠ who applied it and when
  *   priceChange(value)                    (W4-FIX-c G-11) a change-log country row "186.3 TRY · reimbursed · 2026-07-01" → its parts
+ *   peopleIdsIn(value) / loadPeople(ids, cache, ask) / personName(id, cache, L)   (WP-MDM-COMP-UI §NE 5) co-workers' names
+ *                                         asked BY ID, at most 10 an ask (the Platform people lookup); never a search-less ask
+ *   countryOptions(markets, displayName)  (WP-MDM-COMP-UI §0/7) the Country filter: the `market` set, never the rows on screen
  *   errorText(errors, L) · fmt(template, …)
  */
 (function (root, factory) {
@@ -328,6 +331,74 @@
         return m ? { price: Number(m[1]), currency: m[2], reimbursementCode: m[3] ? m[3].trim() : null, validFrom: m[4] || null } : null;
     };
 
+    // ── people (WP-MDM-COMP-UI §NE 5) ─────────────────────────────────────────────────────────────────────────
+    /*
+     * The Platform people lookup answers EITHER a search (≥ 2 letters) OR at most 10 ids — it never hands out the directory,
+     * so a search-less ask is refused (400) and the page would show ids. The pages therefore collect the person ids they
+     * show (every `by` / `…By` field), ask only the ones not yet known, 10 an ask, and keep each answer. An id the lookup
+     * could not name (403 without the key, 503 directory down, not found) is remembered as null: it reads as UserShort and
+     * is never asked again on the next draw.
+     */
+    const PEOPLE_BATCH = 10;
+    const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const peopleIdsIn = value => {
+        const out = [];
+        const seen = new Set();
+        const walk = (v, depth) => {
+            if (!v || typeof v !== 'object' || depth > 6 || seen.has(v)) { return; }
+            seen.add(v);
+            if (Array.isArray(v)) { v.forEach(x => walk(x, depth + 1)); return; }
+            Object.keys(v).forEach(k => {
+                const x = v[k];
+                if ((k === 'by' || /By$/.test(k)) && typeof x === 'string') { if (GUID.test(x) && out.indexOf(x.toLowerCase()) < 0) { out.push(x.toLowerCase()); } }
+                else { walk(x, depth + 1); }
+            });
+        };
+        walk(value, 0);
+        return out;
+    };
+    /** `ask(path)` → Promise<{ ok, status, data }> (the page's own same-origin call). Resolves with the asks made. */
+    const loadPeople = async (ids, cache, ask) => {
+        const want = [];
+        (ids || []).forEach(id => {
+            const k = String(id || '').toLowerCase();
+            if (GUID.test(k) && !Object.prototype.hasOwnProperty.call(cache, k) && want.indexOf(k) < 0) { want.push(k); }
+        });
+        const asks = [];
+        for (let i = 0; i < want.length; i += PEOPLE_BATCH) { asks.push(want.slice(i, i + PEOPLE_BATCH)); }
+        await Promise.all(asks.map(batch => Promise.resolve(ask('/people?ids=' + encodeURIComponent(batch.join(','))))
+            .catch(() => null)
+            .then(r => {
+                batch.forEach(id => { cache[id] = null; });
+                const people = (r && r.ok && r.data && (r.data.people || r.data.People)) || [];
+                people.forEach(p => {
+                    const id = String((p && (p.userId || p.UserId)) || '').toLowerCase();
+                    const name = p && (p.displayName || p.DisplayName);
+                    if (id && name) { cache[id] = name; }
+                });
+            })));
+        return asks.length;
+    };
+    const personName = (id, cache, L) => {
+        if (!id) { return '—'; }
+        const name = cache && cache[String(id).toLowerCase()];
+        if (name) { return name; }
+        const short = String(id).slice(0, 8);
+        return L && L.UserShort ? fmt(L.UserShort, short) : short;
+    };
+
+    // ── the Country filter (WP-MDM-COMP-UI §0/7) ─────────────────────────────────────────────────────────────
+    /** The `market` set's options (an unpriced list too): the name in the reader's language + the code, by name. */
+    const countryOptions = (markets, displayName) => (markets || [])
+        .filter(m => m && m.code)
+        .map(m => {
+            let name = null;
+            if (displayName) { try { name = displayName(m.code); } catch (e) { name = null; } }
+            if (!name || name === m.code) { name = m.name || m.label || m.code; }
+            return { value: m.code, text: name === m.code ? m.code : name + ' (' + m.code + ')' };
+        })
+        .sort((a, b) => a.text.localeCompare(b.text));
+
     // ── words ─────────────────────────────────────────────────────────────────────────────────────────────────
     const errorText = (errors, L) => {
         const l = L || {};
@@ -349,6 +420,7 @@
         recordActions, statusTone, isOwn, decisionState, decisionActions, sodNote, rejectReason, reviewBody,
         canAddMarket, addMarket, pricePeriod, addTag, tags, validate, writeBody, decisionBody,
         mergeCanAdvance, mergeSubmitEnabled, mergeBody, mergeDiffRows, mergeMarketRows,
-        usageOf, countText, similarityTone, errorText, fmt, referenceOptions, productMatches, preparedOf, appliedOf, priceChange
+        usageOf, countText, similarityTone, errorText, fmt, referenceOptions, productMatches, preparedOf, appliedOf, priceChange,
+        PEOPLE_BATCH, peopleIdsIn, loadPeople, personName, countryOptions
     };
 }));

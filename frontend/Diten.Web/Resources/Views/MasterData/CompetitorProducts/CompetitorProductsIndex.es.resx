@@ -325,4 +325,6 @@
   <data name="Form_extended_release_tablet" xml:space="preserve"><value>comprimido de liberación prolongada</value></data>
   <data name="Form_modified_release_capsule" xml:space="preserve"><value>cápsula de liberación modificada</value></data>
   <data name="Form_ampoule" xml:space="preserve"><value>ampolla</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Los competidores de nuestros productos: precios por país, reembolso y propuestas de los delegados.</value></data>
+  <data name="ColPricedCountries" xml:space="preserve"><value>Países con precio</value></data>
 </root>

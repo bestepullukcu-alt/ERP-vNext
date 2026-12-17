@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <!-- WP-MDM-COMP-UI (§NE 2): the competitor products export's headers and values — the SAME words the screen shows
+       (frontend Resources/Views/MasterData/CompetitorProducts/CompetitorProductsIndex.*.resx), 7 tenant languages; a guard
+       test holds them equal. -->
+  <data name="Title" xml:space="preserve"><value>منتجات المنافسين</value></data>
+  <data name="ColName" xml:space="preserve"><value>المنتج المنافس</value></data>
+  <data name="FieldAliases" xml:space="preserve"><value>أسماء أخرى</value></data>
+  <data name="ColCompany" xml:space="preserve"><value>الشركة</value></data>
+  <data name="ColIngredient" xml:space="preserve"><value>المادة الفعالة</value></data>
+  <data name="FieldForm" xml:space="preserve"><value>الشكل</value></data>
+  <data name="FieldStrength" xml:space="preserve"><value>القوة / الجرعة</value></data>
+  <data name="FieldAtc" xml:space="preserve"><value>رمز ATC</value></data>
+  <data name="ColOurs" xml:space="preserve"><value>منتجاتنا</value></data>
+  <data name="ColCountries" xml:space="preserve"><value>الدول</value></data>
+  <data name="ColPricedCountries" xml:space="preserve"><value>الدول المسعّرة</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>الحالة</value></data>
+  <data name="ColLast" xml:space="preserve"><value>آخر تغيير</value></data>
+  <data name="UnknownProduct" xml:space="preserve"><value>منتج بلا اسم</value></data>
+  <data name="Status_proposed" xml:space="preserve"><value>مقترح</value></data>
+  <data name="Status_active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Status_inactive" xml:space="preserve"><value>غير نشط</value></data>
+  <data name="Status_merged" xml:space="preserve"><value>مدموج</value></data>
+  <data name="Status_rejected" xml:space="preserve"><value>مرفوض</value></data>
+  <data name="Form_ampoule" xml:space="preserve"><value>أمبولة</value></data>
+  <data name="Form_capsule" xml:space="preserve"><value>كبسولة</value></data>
+  <data name="Form_cream" xml:space="preserve"><value>كريم</value></data>
+  <data name="Form_drops" xml:space="preserve"><value>قطرات</value></data>
+  <data name="Form_extended_release_tablet" xml:space="preserve"><value>قرص ممتد الإطلاق</value></data>
+  <data name="Form_film_coated_tablet" xml:space="preserve"><value>قرص مغلف</value></data>
+  <data name="Form_inhaler" xml:space="preserve"><value>بخاخ استنشاق</value></data>
+  <data name="Form_injection" xml:space="preserve"><value>حقن</value></data>
+  <data name="Form_modified_release_capsule" xml:space="preserve"><value>كبسولة معدلة الإطلاق</value></data>
+  <data name="Form_modified_release_tablet" xml:space="preserve"><value>قرص معدل الإطلاق</value></data>
+  <data name="Form_ointment" xml:space="preserve"><value>مرهم</value></data>
+  <data name="Form_other" xml:space="preserve"><value>شكل آخر</value></data>
+  <data name="Form_patch" xml:space="preserve"><value>لصقة</value></data>
+  <data name="Form_syrup" xml:space="preserve"><value>شراب</value></data>
+  <data name="Form_tablet" xml:space="preserve"><value>قرص</value></data>
+</root>

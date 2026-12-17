@@ -9,9 +9,13 @@
 }
 
 @*
-    WP-VW-W4 (W4-WEB-c) — MDM competitor products · Index (mockup "W4 Rakip Urunler" + DESIGN-GAP-W4-competitor G1–G6). The page
-    is drawn by competitor-pages.js from the shell's data-mode. UAS-001: without mdm.competitor-products.read NOTHING but
-    the access notice — no skeleton, no redirect.
+    WP-VW-W4 (W4-WEB-c) — MDM competitor products · Index. WP-MDM-COMP-UI (§NE 4): the Golden Compact LIST STANDARD
+    (frontend-datatable-template.md; the references are the Golden Compact list and MDM Brands). Order: the list header
+    (title + description; "read only" without the manage key) → the shared tab card (K-TABS) "Records" · "Proposals" →
+    the panes. Records: the inline filter + the server-mode table (index.js; MDM pages, searches, sorts and filters; the
+    file is MDM's server export). Proposals (manage only): the reps' proposals as cards, drawn by competitor-pages.js,
+    which also writes the pending count on the tab. ?tab=proposals opens that tab. UAS-001: without
+    mdm.competitor-products.read NOTHING but the access notice — no skeleton, no redirect.
 *@
 @if (!Model.CanRead)
 {
@@ -19,14 +23,89 @@
     return;
 }
 
-<partial name="~/Views/MasterData/CompetitorProducts/_Shell.cshtml" model="Model" />
+@{
+    var proposalsActive = Model.CanManage && Model.Mode == "proposals";
+    var tabs = new List<Diten.Web.Models.Tabs.TabCardItem>
+    {
+        new() { Key = "records", Id = "cp-tab-records", Icon = "bx-target-lock", Text = Localizer["TabRecords"].Value, Active = !proposalsActive, Controls = "cp-pane-records" }
+    };
+    if (Model.CanManage)
+    {
+        tabs.Add(new() { Key = "proposals", Id = "cp-tab-proposals", Icon = "bx-message-square-add", Text = Localizer["TabProposals"].Value, Active = proposalsActive, Controls = "cp-pane-proposals" });
+    }
+
+    var tabCard = new Diten.Web.Models.Tabs.TabCardViewModel { AriaLabel = Localizer["PageTitle"].Value, Tabs = tabs };
+    // The proposals pane is the shared shell in its "proposals" mode — the same keys as the page.
+    var proposalsShell = new Diten.Web.Models.MasterData.CompetitorProductsPageViewModel
+    {
+        CanRead = Model.CanRead,
+        CanManage = Model.CanManage,
+        CanReadProducts = Model.CanReadProducts,
+        CanReadForms = Model.CanReadForms,
+        CanReadIndications = Model.CanReadIndications,
+        CanReadUsage = Model.CanReadUsage,
+        CanReadPeople = Model.CanReadPeople,
+        Mode = "proposals",
+        Actor = Model.Actor
+    };
+}
+
+<div class="mb-3" id="cp-list"
+     data-api-base="/MasterDataManagement/CompetitorProducts/api"
+     data-base="/MasterDataManagement/CompetitorProducts"
+     data-can-manage="@Model.CanManage.ToString().ToLowerInvariant()"
+     data-can-read-products="@Model.CanReadProducts.ToString().ToLowerInvariant()"
+     data-can-read-usage="@Model.CanReadUsage.ToString().ToLowerInvariant()"
+     data-can-read-people="@Model.CanReadPeople.ToString().ToLowerInvariant()">
+    <h5 class="mb-0">
+        @Localizer["PageTitle"]
+        @if (!Model.CanManage)
+        {
+            <span class="badge bg-label-secondary ms-2 align-middle"><i class="bx bx-lock-alt me-1"></i>@Localizer["ReadOnly"]</span>
+        }
+    </h5>
+    <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
+</div>
+
+@* K-TABS — the shared tab card (Views/Shared/Components/Tabs/_TabCard.cshtml); the selected tab is not part of Save View *@
+<partial name="~/Views/Shared/Components/Tabs/_TabCard.cshtml" model="tabCard" />
+
+<div class="tab-content p-0">
+    <div class="tab-pane fade@(proposalsActive ? "" : " show active")" id="cp-pane-records" role="tabpanel" aria-labelledby="cp-tab-records">
+        @* ① Inline Filter partial *@
+        @* Contract marker: <partial name="_Filter" /> *@
+        <partial name="~/Views/MasterData/CompetitorProducts/_Filter.cshtml" model="Model" />
+
+        @* Contract markers are rendered by _DataTable.cshtml: the shared <partial name="_TableSkeleton" /> (which carries id="skeleton-loader"), <table id="dt-competitorproducts" data-dt-standard="v2"> *@
+        <div class="alert alert-danger d-none" id="cp-list-alert" role="alert"></div>
+        <partial name="~/Views/MasterData/CompetitorProducts/_DataTable.cshtml" />
+
+        @* The row's quick view: contract marker id="offcanvasDetailsPreview" (rendered by the partial). *@
+        <partial name="~/Views/MasterData/CompetitorProducts/_DetailsQuickView.cshtml" />
+    </div>
+
+    @if (Model.CanManage)
+    {
+        <div class="tab-pane fade@(proposalsActive ? " show active" : "")" id="cp-pane-proposals" role="tabpanel" aria-labelledby="cp-tab-proposals">
+            <partial name="~/Views/MasterData/CompetitorProducts/_Shell.cshtml" model="proposalsShell" />
+        </div>
+    }
+</div>
 
 @section Styles {
     <link rel="stylesheet" href="~/assets/js/MasterData/CompetitorProducts/competitor-products.css" asp-append-version="true" />
 }
 
 @section Scripts {
+    @* Contract marker: <partial name="_IndexL10n" /> *@
+    <partial name="~/Views/MasterData/CompetitorProducts/_IndexL10n.cshtml" />
+    <script src="~/assets/js/MasterData/CompetitorProducts/index.l10n.js" asp-append-version="true"></script>
     <partial name="~/Views/MasterData/CompetitorProducts/_L10n.cshtml" />
     <script src="~/assets/js/MasterData/CompetitorProducts/competitor-core.js" asp-append-version="true"></script>
-    <script src="~/assets/js/MasterData/CompetitorProducts/competitor-pages.js" asp-append-version="true"></script>
+    <script src="~/assets/js/diten-tabs.js" asp-append-version="true"></script>
+    <script src="~/assets/js/MasterData/CompetitorProducts/index.js" asp-append-version="true"></script>
+    @if (Model.CanManage)
+    {
+        <script src="~/assets/js/MasterData/CompetitorProducts/competitor-pages.js" asp-append-version="true"></script>
+    }
 }

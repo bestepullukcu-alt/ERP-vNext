@@ -29,12 +29,6 @@
 .cp-ro { display: inline-flex; gap: 4px; align-items: center; }
 .cp-btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .cp-btns .btn, .cp-head .btn { display: inline-flex; gap: 6px; align-items: center; }
-.cp-tabs { display: flex; gap: 8px; margin-block-end: 20px; flex-wrap: wrap; }
-.cp-tab { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 20px; border-radius: 6px; color: var(--cp-head); text-decoration: none; }
-.cp-tab:hover { background: var(--cp-hover); color: var(--cp-head); }
-.cp-tab.active { background: var(--cp-p); color: #fff; box-shadow: 0 2px 4px rgba(105, 108, 255, .4); }
-.cp-count { min-width: 22px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--cp-da); color: #fff; font-size: 12px; font-weight: 600; display: inline-grid; place-items: center; }
-.cp-tab.active .cp-count { background: #fff; color: var(--cp-p); }
 
 /* ── cards, fields ── */
 .cp-card { box-shadow: var(--cp-shadow); margin-block-end: 24px; }
@@ -81,10 +75,7 @@
 .cp-ok { background: var(--cp-okl); color: var(--cp-ok); }
 .cp-banner a { color: inherit; text-decoration: underline; }
 
-/* ── list ── */
-.cp-filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px 20px; margin-block-end: 16px; }
-.cp-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; border-block-start: 1px solid var(--cp-border); }
-.cp-toolbar .btn { display: inline-flex; gap: 6px; align-items: center; }
+/* ── shared parts (WP-MDM-COMP-UI: the records list is the Golden Compact table; its list-only rules are gone) ── */
 .cp-search { position: relative; flex: 0 1 300px; min-width: 200px; }
 .cp-search i { position: absolute; inset-inline-start: 12px; top: 10px; font-size: 18px; color: var(--cp-muted); }
 .cp-search .form-control { padding-inline-start: 38px; }
@@ -96,24 +87,14 @@
 .cp-table { margin: 0; font-size: 14px; }
 .cp-table th { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .2px; color: var(--cp-head); white-space: nowrap; }
 .cp-table td { vertical-align: middle; }
-.cp-namecell { display: flex; align-items: center; gap: 12px; min-width: 200px; }
 .cp-avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--cp-pl); color: var(--cp-p); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
 .cp-avatar.lg { width: 48px; height: 48px; border-radius: 8px; font-size: 17px; }
-.cp-name { font-weight: 500; color: var(--cp-head); font-size: 15px; text-decoration: none; }
-.cp-name:hover { color: var(--cp-p); }
-.cp-ctry { display: flex; gap: 4px; flex-wrap: wrap; }
 .cp-cc { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; background: var(--cp-inl); color: var(--cp-in); border: 1px solid transparent; margin-inline-end: 4px; }
-.cp-cc.unpriced { background: transparent; color: var(--cp-muted); border: 1px dashed var(--cp-border); }
-.cp-acts { white-space: nowrap; }
-.cp-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block-start: 16px; font-size: 14px; color: var(--cp-muted); }
-.cp-pager { display: flex; gap: 6px; align-items: center; }
 .cp-empty { padding: 64px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
 .cp-empty p { max-width: 480px; margin: 0 0 10px; }
 .cp-empty h5 { margin: 0; color: var(--cp-head); }
 .cp-empty.cp-empty-sm { padding: 40px 24px; }
 .cp-empty-sm i { font-size: 36px; }
-.cp-empty-ic { width: 64px; height: 64px; border-radius: 50%; background: var(--cp-pl); color: var(--cp-p); display: grid; place-items: center; font-size: 32px; margin-block-end: 6px; }
-.cp-noresult { padding: 40px 24px; text-align: center; color: var(--cp-muted); }
 
 /* ── proposals ── */
 .cp-prop { padding-block: 18px; border-block-start: 1px solid var(--cp-border); display: flex; flex-direction: column; gap: 14px; }

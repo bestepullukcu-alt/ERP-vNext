@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <!-- WP-MDM-COMP-UI (§NE 2): the competitor products export's headers and values — the SAME words the screen shows
+       (frontend Resources/Views/MasterData/CompetitorProducts/CompetitorProductsIndex.*.resx), 7 tenant languages; a guard
+       test holds them equal. -->
+  <data name="Title" xml:space="preserve"><value>Productos competidores</value></data>
+  <data name="ColName" xml:space="preserve"><value>Producto competidor</value></data>
+  <data name="FieldAliases" xml:space="preserve"><value>Otros nombres</value></data>
+  <data name="ColCompany" xml:space="preserve"><value>Empresa</value></data>
+  <data name="ColIngredient" xml:space="preserve"><value>Principio activo</value></data>
+  <data name="FieldForm" xml:space="preserve"><value>Forma</value></data>
+  <data name="FieldStrength" xml:space="preserve"><value>Concentración / dosis</value></data>
+  <data name="FieldAtc" xml:space="preserve"><value>Código ATC</value></data>
+  <data name="ColOurs" xml:space="preserve"><value>Nuestros productos</value></data>
+  <data name="ColCountries" xml:space="preserve"><value>Países</value></data>
+  <data name="ColPricedCountries" xml:space="preserve"><value>Países con precio</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Estado</value></data>
+  <data name="ColLast" xml:space="preserve"><value>Último cambio</value></data>
+  <data name="UnknownProduct" xml:space="preserve"><value>Producto sin nombre</value></data>
+  <data name="Status_proposed" xml:space="preserve"><value>Propuesto</value></data>
+  <data name="Status_active" xml:space="preserve"><value>Activo</value></data>
+  <data name="Status_inactive" xml:space="preserve"><value>Inactivo</value></data>
+  <data name="Status_merged" xml:space="preserve"><value>Fusionado</value></data>
+  <data name="Status_rejected" xml:space="preserve"><value>Rechazado</value></data>
+  <data name="Form_ampoule" xml:space="preserve"><value>ampolla</value></data>
+  <data name="Form_capsule" xml:space="preserve"><value>cápsula</value></data>
+  <data name="Form_cream" xml:space="preserve"><value>crema</value></data>
+  <data name="Form_drops" xml:space="preserve"><value>gotas</value></data>
+  <data name="Form_extended_release_tablet" xml:space="preserve"><value>comprimido de liberación prolongada</value></data>
+  <data name="Form_film_coated_tablet" xml:space="preserve"><value>comprimido recubierto</value></data>
+  <data name="Form_inhaler" xml:space="preserve"><value>inhalador</value></data>
+  <data name="Form_injection" xml:space="preserve"><value>inyectable</value></data>
+  <data name="Form_modified_release_capsule" xml:space="preserve"><value>cápsula de liberación modificada</value></data>
+  <data name="Form_modified_release_tablet" xml:space="preserve"><value>comprimido de liberación modificada</value></data>
+  <data name="Form_ointment" xml:space="preserve"><value>pomada</value></data>
+  <data name="Form_other" xml:space="preserve"><value>otra forma</value></data>
+  <data name="Form_patch" xml:space="preserve"><value>parche</value></data>
+  <data name="Form_syrup" xml:space="preserve"><value>jarabe</value></data>
+  <data name="Form_tablet" xml:space="preserve"><value>comprimido</value></data>
+</root>

@@ -325,4 +325,6 @@
   <data name="Form_extended_release_tablet" xml:space="preserve"><value>extended-release tablet</value></data>
   <data name="Form_modified_release_capsule" xml:space="preserve"><value>modified-release capsule</value></data>
   <data name="Form_ampoule" xml:space="preserve"><value>ampoule</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>The competitors of our products: their country prices, reimbursement and the reps' proposals.</value></data>
+  <data name="ColPricedCountries" xml:space="preserve"><value>Priced countries</value></data>
 </root>
