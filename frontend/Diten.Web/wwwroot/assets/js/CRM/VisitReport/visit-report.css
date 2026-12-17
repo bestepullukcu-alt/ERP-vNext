@@ -196,3 +196,6 @@
     .vr-short { display: inline; }
 }
 .vr-dashed-p { border-color: var(--vr-pt); color: var(--vr-pt); }
+/* WP-VW-W4-FIX-e — the searchable "+ unplanned product presented" */
+.vr-add-product { display: grid; gap: 6px; margin-top: 12px; }
+.vr-add-results { max-height: 260px; overflow: auto; }

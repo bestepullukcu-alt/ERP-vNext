@@ -23,6 +23,7 @@
         SANDOP_PLAN_STATE_CONFLICT: 'ErrSandopPlanStateConflict',
         SANDOP_SIGN_OFF_STATE_CONFLICT: 'ErrSandopSignOffStateConflict',
         SIGN_OFF_ALREADY_RECORDED: 'ErrSignOffAlreadyRecorded',
+        SIGN_OFF_SAME_ACTOR: 'ErrSignOffSameActor',
         IDEMPOTENCY_KEY_REUSED: 'ErrIdempotencyKeyReused',
         INVALID_DEMAND_REFERENCE: 'ErrInvalidDemandReference',
         INVALID_SNAPSHOT_REFERENCE: 'ErrInvalidSnapshotReference',
@@ -374,6 +375,14 @@
     const intents = { capture: null, signOff: null };   // { key, blocked } per opened offcanvas
     const pending = { capture: false, signOff: false };
 
+    const dropRole = (role) => {
+        const select = document.getElementById('signOffRole');
+        if (!select) return false;
+        Array.from(select.options).filter((option) => option.value !== '' && option.value === role).forEach((option) => option.remove());
+        select.value = '';
+        return Array.from(select.options).some((option) => option.value !== '');
+    };
+
     const send = async (kind, path, body, alertId, submitId, successKey) => {
         const intent = intents[kind];
         if (!intent || pending[kind]) { if (pending[kind]) window.showToast?.(t('RequestPending'), 'warning'); return; }
@@ -396,11 +405,14 @@
             if (response.status === 404) { intents[kind] = null; renderSafeNotFound(failure); return; }
             // Denied action: close it and take the button away, with the localized denial (pack §23.8).
             if (response.status === 403) {
+                // DL-4 (pack §27.10): a sign-off 403 is the refusal of the chosen role — that role leaves the choice and the
+                // form stays open for the roles left; with none left the action closes like any other denial.
+                if (kind === 'signOff' && dropRole(JSON.parse(body).role)) { showAlert(alertId, t('ErrSignOffRoleForbidden')); return; }
                 intents[kind] = null;
                 offcanvas(kind === 'capture' ? 'offcanvasCapture' : 'offcanvasSignOff')?.hide();
                 const button = document.getElementById(kind === 'capture' ? 'btnCaptureSnapshot' : 'btnRecordSignOff');
                 if (button) button.hidden = true;
-                showAlert('workspaceAlert', failure);
+                showAlert('workspaceAlert', kind === 'signOff' ? t('ErrSignOffRoleForbidden') : failure);
                 return;
             }
             if (failure.code === 'IDEMPOTENCY_KEY_REUSED') intent.blocked = true;

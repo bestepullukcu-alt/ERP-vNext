@@ -13,12 +13,15 @@ public static class ServiceIdentityTokenAudiencePolicy
     public const string TrustedReferenceDataConsumer = "TRUSTED_REFERENCE_DATA_CONSUMER";
     // MOD-0033-FU03 DL-1: the first audience whose receiver is MDM (one audience = one receiver).
     public const string TrustedMdmReferenceConsumer = "TRUSTED_MDM_REFERENCE_CONSUMER";
+    // MOD-0033-FU04 DL-1 (decisions 02 K-1, 03 K-2): the audience whose receiver is Procurement; only Diten.SupplyChain.
+    public const string TrustedSupplierEligibilityConsumer = "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER";
 
     public static bool IsAllowedAudience(string audience) =>
         string.Equals(audience, TrustedAuditSourceIngest, StringComparison.Ordinal)
         || string.Equals(audience, TrustedWorkflowConsumer, StringComparison.Ordinal)
         || string.Equals(audience, TrustedReferenceDataConsumer, StringComparison.Ordinal)
-        || string.Equals(audience, TrustedMdmReferenceConsumer, StringComparison.Ordinal);
+        || string.Equals(audience, TrustedMdmReferenceConsumer, StringComparison.Ordinal)
+        || string.Equals(audience, TrustedSupplierEligibilityConsumer, StringComparison.Ordinal);
 
     /// <summary>
     /// The closed, exact pair table: no wildcard, prefix, case folding or configuration-driven extension. Adding a
@@ -30,7 +33,8 @@ public static class ServiceIdentityTokenAudiencePolicy
         || IsPair(serviceName, audience, MdmServiceName, TrustedReferenceDataConsumer)
         || IsPair(serviceName, audience, ManufacturingServiceName, TrustedMdmReferenceConsumer)
         || IsPair(serviceName, audience, SupplyChainServiceName, TrustedMdmReferenceConsumer)
-        || IsPair(serviceName, audience, GoalServiceName, TrustedMdmReferenceConsumer);
+        || IsPair(serviceName, audience, GoalServiceName, TrustedMdmReferenceConsumer)
+        || IsPair(serviceName, audience, SupplyChainServiceName, TrustedSupplierEligibilityConsumer);
 
     public static bool TryResolveIdentityAudience(string? persistedAudience, out string audience)
     {

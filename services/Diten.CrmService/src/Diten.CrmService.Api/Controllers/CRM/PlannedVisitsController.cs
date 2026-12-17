@@ -1,5 +1,6 @@
 using Diten.CrmService.Api.Models.CRM;
 using Diten.CrmService.Application.Features.PlannedVisit.Commands;
+using Diten.CrmService.Application.Features.PlannedVisit.ExtraProducts;
 using Diten.CrmService.Application.Features.PlannedVisit.Queries;
 using Diten.CrmService.Infrastructure.Authorization;
 using MediatR;
@@ -68,8 +69,25 @@ public sealed class PlannedVisitsController : CustomBaseController
                 request.BusinessUnit, request.TerritoryNodeId, request.TerritoryModelId, request.CampaignId,
                 request.ContentEngagementJourneyId, request.ContentEngagementJourneyStageId,
                 request.PlanStatus, request.Source, request.ContentSource,
-                request.StrategyTemplateId, request.SegmentId, request.Unplanned == true),
+                request.StrategyTemplateId, request.SegmentId, request.Unplanned == true,
+                Products(request.Products)),
             cancellationToken));
+
+    /// <summary>
+    /// WP-VW-W4-FIX-e (§NE 2) — the visit's EXTRA products (the whole extra list; the plan products are never changed).
+    /// Before the visit starts the list is replaced; in progress it only grows at its end; a draft-week visit or a closed
+    /// one is 409. The response is the visit's new version and its whole product list.
+    /// </summary>
+    [HttpPut("api/crm/planned-visits/{plannedVisitId:guid}/extra-products")]
+    [HasPermission(Perms.Manage)]
+    public async Task<IActionResult> UpdateExtraProducts(
+        Guid plannedVisitId, [FromBody] UpdatePlannedVisitExtraProductsRequest request, CancellationToken cancellationToken)
+        => CreateActionResultInstance(await _mediator.Send(
+            new UpdatePlannedVisitExtraProductsCommand(plannedVisitId, Products(request.Products), request.ExpectedVersion),
+            cancellationToken));
+
+    private static IReadOnlyList<PlannedVisitProductInput>? Products(IEnumerable<PlannedVisitProductRequest?>? products)
+        => products?.Select(p => new PlannedVisitProductInput(p?.ProductId ?? Guid.Empty, p?.Role)).ToList();
 
     [HttpPut("api/crm/planned-visits/{plannedVisitId:guid}")]
     [HasPermission(Perms.Manage)]

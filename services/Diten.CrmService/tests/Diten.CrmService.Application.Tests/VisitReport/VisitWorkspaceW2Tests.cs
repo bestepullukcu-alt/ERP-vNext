@@ -389,6 +389,31 @@ public sealed class VisitWorkspaceW2Tests
     }
 
     [Fact]
+    public async Task Fix2_a_draft_visit_item_without_content_carries_its_warning_in_the_calendar()
+    {
+        // WP-VW-W3-FIX-2 (Acceptance 4) — the draft preview path (GetWorkspaceCalendarHandler) passes the item's warnings.
+        var product = Guid.NewGuid();
+        var draft = Slot("2026-10-20", 1, isFixed: false) with
+        {
+            ContentItems = new[]
+            {
+                Diten.CrmService.Application.Features.VisitContentSequence.VisitContentItem.WithoutContent(
+                    product, "TUTUKON-NEO", "promo", PlannedVisitContentItemSources.RepPick, "ambiguous_journey")
+            }
+        };
+        var preview = new FixedPreview(PreviewWith(
+            weeks: new[] { ("2026-10-19", PlanningWeekDisplayStatus.Draft) }, scheduled: new[] { draft }, unscheduledInWeek: 0));
+
+        var res = await Calendar(RepCaller(), preview).Handle(new GetWorkspaceCalendarQuery("2026-10-19", "2026-10-25"), default);
+        Assert.True(res.IsSuccessful, string.Join(",", res.Errors ?? []));
+
+        var item = Assert.Single(Assert.Single(res.Data!.Visits, v => v.WorkStatus == VisitWorkspaceLimits.DraftWorkStatus).PlannedContent);
+        Assert.Equal(product, item.ProductId);
+        Assert.Empty(item.Steps);
+        Assert.Equal(new[] { "ambiguous_journey" }, item.Warnings);
+    }
+
+    [Fact]
     public async Task A6_written_visits_and_the_draft_week_preview_together_with_week_states_unplaced_and_holiday()
     {
         // week 1 (12 Oct) approved — a written visit with a submitted report; week 2 (19 Oct) draft — two preview visits.
