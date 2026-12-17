@@ -210,7 +210,46 @@ Web testleri Node / xUnit olur; bu makinede vitest koşmuyor.
 10. Taslak haftadaki ziyarette "Ürünleri düzenle" ve sunumda "+ Ürün ekle" görünmez; "Ürün uygula" bugünkü gibi.
 11. Arapça (RTL) ve telefon genişliğinde pencere, düzenleyici, kumanda ve rapor denetimi taşmaz.
 
-## Mobil notu (CT, paket kabulünden sonra)
+### E4 sonucu — 1. tur (CT + kullanıcı, yerel filo, dal `wp/vw-w4-fix-e` · `6ed3533d1`, 2026-12-17)
+
+**9 / 11 geçti; 2 adım sonraki tura kaldı (kullanıcı kararı 2026-12-17); 4 düzeltme açıldı.**
+
+| Adım | Sonuç | Kanıt |
+|---|---|---|
+| 1 | ✓ | Doktor seçilince tek kurum otomatik geldi; NEO'da "sunum içeriği yok" rozeti; roller seçilebildi; `POST …/unplanned` 201. |
+| 2 | ✓ | Kurum adı dolu; iki ürün "ekstra" etiketli, doğru rollerde; bir ürün çıkarıldı, bir ürün eklendi; `PUT …/extra-products` 200. |
+| 3 | ✓ | Onaylı haftadaki ziyarette plan ürünü kilitli ("Plan ürünü · değiştirilemez"); ekstra ürün eklendi; PUT 200. |
+| 4 | ✓ | Sunumda önce plan ürünü, sonra ekstra; "+ Ürün ekle" ile eklenen ürün sona geldi (5/5); önceki ürünün süresi kaldığı yerden sürdü; işaret → bitir; özette üç ürün ve işaret. |
+| 5 | ✓ | Devam eden ziyarette mevcut ürünlerin hepsi kilitli, yalnız ekleme açık. |
+| 6 | ◐ **sonraki tur** | Raporda ekstra ürün adımı "ekstra ürün" etiketli. Rapor **gönderilmedi**; yalnız plan ürününün yolculuğunun ilerlediği canlıda ölçülmedi. |
+| 7 | ✓ | Ürünsüz sunumda boş durum, "+ Ürün ekle", "Ziyareti bitir"; "İleri" / "Ürün atla" yok. |
+| 8 | ✓ | Genel adımında "+ Plan dışı ürün sunuldu"; aranabilir; eklenen ürün yeni adım açtı. |
+| 9 | ✗ **sonraki tur** | Yerel veride kurum bağlantısı olmayan aktif doktor yok (hepsi bağlı). Test doktoru oluşturulmadı. |
+| 10 | ✓ | Taslak haftada "Ürünleri düzenle" gizli (panelde yalnız "Planı aç"); Planla modunda "Ürün uygula" bugünkü gibi. |
+| 11 | ✓ | `ar` + 375 px: `dir=rtl`, belge genişliği = ekran; panel ve ürün penceresi sığıyor. |
+
+Turda yerelde oluşan veri: 2 plan dışı ziyaret (biri ürünlü, biri ürünsüz); 2 ziyaret bitirildi, raporları gönderilmedi.
+
+**E4 düzeltmeleri (sonraki kod turu, W4-FIX-e2):**
+
+| No | Bulgu | Kök | Beklenen |
+|---|---|---|---|
+| D-1 | Plan dışı ziyaret penceresinde doktor seçildikten sonra arama sonuç listesi açık kalıyor; "Kurum" ve "Ürünler" alanları eklenince "Ekle" ekranın altına itiliyor. | `visit-workspace.js` seçim tıklaması (`[data-contact]` → `chooseDoctor`): liste yalnız `active` işaretleniyor, kapanmıyor. | Seçimden sonra liste kapanır; seçilen doktor tek satır olarak görünür ve "Değiştir" ile arama yeniden açılır. Eczane seçimi de aynı. |
+| D-2 | Ürünsüz sunumda "Bu ziyarette sunulacak onaylı içerik yok." iki kez görünüyor. | `visit-presentation.js:288` (kumanda üstü) ve `:332` (Notlar sekmesi, `!slide`) aynı `NoSlides` metnini basıyor. | Metin bir kez (kumanda üstünde) görünür; Notlar sekmesi yalnız not alanını gösterir. Test 9'a eklenir. |
+| D-3 | Ziyaret özetinde süre "00:38 dk" (dakika:saniye yanında "dk"). | `visit-presentation.js:507` `fmt(L.MinutesClock, C.clock(seconds))`; `MinutesClock` = "{0} dk" (W3-WEB-b, `13a264a81`'den beri; bu paketten önce de vardı). | Süre birimiyle doğru yazılır ("38 sn", "1 dk 05 sn" ya da yalnız "00:38"); 7 dilde. Bu paketin hatası değil, ama aynı ekranda görüldüğü için bu turda düzeltilir. |
+| D-4 | Arapça görünümde içerik aşaması adı ("Farkındalık") Türkçe kalıyor. | Ad `plannedContent[].stageName`: kiracının içerik yolculuğu verisi (MOD-0162 yolculuk aşaması başlığı), resx değil. | **Bu paketin kapsamı dışında (XMC-001).** Aşama başlığının çok dilli tutulması içerik modülünde ayrı iş; sahibin kararı gerekir. W4-FIX-e2'de yapılmaz. |
+
+**Sonraki tura kalanlar:**
+- Adım 6, kullanıcı izniyle yerel rapor gönderimi: TUTUKON yolculuğu ilerlemeli; ALMIBA ve ANREST ilerlememeli.
+- Adım 9 için kurum bağlantısı olmayan bir test doktoru gerekiyor. Yerelde oluşturmak kullanıcı izniyle yapılır.
+- D-1…D-3 kodundan sonra adım 1, 4 ve 7 yeniden denenir.
+- Açık karar (sapma 6): Web ekstra ürün PUT'unda `expectedVersion` göndermiyor. Mobil notu "her zaman gönderin" diyor.
+
+## Mobil notu
+
+Yazıldı (2026-12-17): [MOBILE-NOTE-2026-12-17-unplanned-visit-extra-products](mobile/2026-12-17-visit-extra-products/MOBILE-NOTE-2026-12-17-unplanned-visit-extra-products.md). Aşağıdaki özet paketin ilk hâlidir; bağlayıcı olan nottur.
+
+### Mobil notu taslağı (CT, paket kabulünden sonra)
 - `POST api/crm/planned-visits` plan dışı gövdesinde isteğe bağlı `products: [{ productId, role? }]` (en çok 5; `role` = `promo` / `non-promo`). Doktor hedefinde kurum bağlantısı varsa `targetType: "account-contact-link"` önerilir; yoksa `contact`.
 - Yeni uç `PUT api/crm/planned-visits/{id}/extra-products` (onaylı ya da plan dışı ziyaret): başlamamışken ekstra listeyi tam değiştirir, devam ederken yalnız sona ekler; ardından sunum yeniden okunur.
 - Ürün kaynağında yeni değer `rep-extra`; rapor okumasında ek alan `extra`. Ekstra ürün yolculuğu ilerletmez.
