@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-MDM-FU08-DL1 — tek koşuluk kabul kanıtı (MOD-0290-FU08 §17 DL-1: AC-1…AC-16, AC-20…AC-23; talimat MDM-FU08-DL1-P v1.0,
-kart S-83, kule betiği). Paket sha256 910a0f92… (approvals.tsv:128, ilk onay); sahip kararı 2026-12-17 (01) madde 13.
+MDM-FU08-DL1 — tek koşuluk kabul kanıtı (MOD-0290-FU08 §17 DL-1: AC-1…AC-16, AC-20…AC-23; talimat MDM-FU08-DL1-P v1.1,
+kart S-83, kule betiği; v1.1 = kör inceleme KOŞULLU düzeltmeleri B1, TRX, D3, D4, D5, D10). Paket sha256 910a0f92… (approvals.tsv:128, ilk onay); sahip kararı 2026-12-17 (01) madde 13.
 
 Kule yazar; işçi DEĞİŞTİRMEZ, KOPYALAMAZ, yerine başka betik koşmaz. Tek koşu, run_record altında, temiz ağaçta (aynı
 dizin iki kez verilir; --base talimatın Expected HEAD'idir = bu betiği taşıyan kule commit'i):
@@ -39,7 +39,8 @@ Sıra (her dotnet komutundan önce yük kapısı: 1 dakikalık yük > 12 → 60 
 alınır, bekleme sırasında ağaç sabotajlı kalmaz.
   0  diff-scope.json · static.json · mongod-before.txt
         KAPSAM: --base HEAD'in atası, HEAD'den farklı, taban..HEAD'de birleştirme yok; `git diff --no-renames` ile değişen
-        her yol İzinli (NEW_FILES 'A', MODIFIED_FILES 'M', EVIDENCE_PREFIX altı 'A'); izinli her dosya farkta (eksik yok);
+        her yol İzinli (18 NEW_FILES 'A', 4 MODIFIED_FILES 'M' — Infrastructure.csproj kule eki dahil, EVIDENCE_PREFIX
+        altı 'A'); izinli her dosya farkta (eksik yok);
         silinen yol yok; services/Diten.MdmService/tests altında yalnız beş yeni test dosyası; PROTECTED_UNCHANGED (AC-10
         listesi, CompositionRootGuardTests.cs, MdmHttpHost.cs, guard testleri, ocelot.json, keşif raporu dahil) değişmedi;
         sabotaj planı farkta; betiğin blob'u tabanda ve HEAD'de aynı; talimat tabanda var; paket tabanda ve HEAD'de sha256
@@ -58,7 +59,8 @@ alınır, bekleme sırasında ağaç sabotajlı kalmaz.
         "DURUR — sabotaj planı" ya da "DURUR — çapa yok".
   2  tests-<app|api|arch|gw>.trx/.log · tests-summary.json — taban. Yeşil: dotnet çıkış 0, TRX okundu, derleme hatası yok,
         Failed yok, NotExecuted 0, toplam > 0, o projenin adı verilen her testi Passed, zorunlu sınıflar koştu ve geçti.
-        OWNED_TEST_MONGO_* ya da MdmHttpHost mongod iletisi (HOST_MONGO_MARKERS) → çıkış 2. Taban yeşil değilse sabotaj
+        OWNED_TEST_MONGO_*, MdmHttpHost mongod iletisi ya da FU08_GATE_NOT_OPEN (STOP_MARKERS; günlükte aynen, TRX'te
+        YALNIZ çıktı öğelerinde — testName taranmaz) → çıkış 2. Taban yeşil değilse sabotaj
         koşmaz: çıkış 1.
   3  sabotage-<S>-<app|api>.trx/.log · sabotage-summary.json — talimat Sabotajlar S1…S25 birebir (tanım, proje, beklenen
         kırmızı); düzenleme PLAN'dan. Her (sabotaj, proje): `git status` yalnız --out-dir; çapa tam bir kez; yük kapısı;
@@ -90,12 +92,20 @@ arama yanıtı verilmez". Bu yüzden InternalLegalEntitiesController aynı sın�
 kapalıyken 503 LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING'i ölçer ve kule sabotajı S25 özniteliği kaldırır. Ürün iç uçları
 kapıya girmez (tüzel kişiyi yalnız kimlik + etkinlik için okur, onay değeri döndürmez — G.1 satır 12–15 sınıfı).
 
+v1.1 düzeltmeleri (kör inceleme KOŞULLU, 1 engel): B1 — şema Infrastructure'da ama JwtBearer / JwtValidationDefaults
+yalnız Api.csproj'da; Infrastructure.csproj kule ekiyle İzinli (MODIFIED_FILES), STATİK yalnız izinli eklemeleri kabul
+eder (csproj_check). TRX — belirteç taraması FU01 B-1 emsaliyle yalnız TRX çıktı öğelerinde (trx_output_text,
+start_marker_hits; --self-check iki TRX kanıtı ve accept-run-2 full-app.trx). D3 — S23 en az bir düzenlemede
+HandleResponse() kaldırır (must_old). D4 — iki Api test sınıfı [Collection(MdmHttpCollection.Name)] (STATİK). D5 —
+P-12: kapı 60 sn içinde açılmazsa test FU08_GATE_NOT_OPEN ile düşer → çıkış 2 (H24 hariç).
+
 Çıkış kodları:
     0  KABUL KANITI YEŞİL — DL-1 AC'leri geçti, KAPSAM / STATİK / KNOWN_FAILURES / TAM_SÜİT kapıları tuttu
     1  KIRMIZI — ölçülen bir beklenti tutmadı (taban / son koşu yeşil değil, bir sabotaj tutmadı, ENABLED kipi, tam süit,
        known_failures, KAPSAM, STATİK) — adıyla yazılır
     2  DURUR — ölçülemedi: sabotaj planı yok / geçersiz, çapa yok (tam bir kez değil), geri alma doğrulanamadı, --out-dir
-       dışında değişiklik, OWNED_TEST_MONGO_* ya da MdmHttpHost mongod iletisi, dotnet / openssl başlatılamadı, zaman
+       dışında değişiklik, OWNED_TEST_MONGO_*, MdmHttpHost mongod iletisi ya da FU08_GATE_NOT_OPEN, dotnet / openssl
+       başlatılamadı, zaman
        aşımı, sinyal, beklenmeyen hata
     4  BEKLER — 1 dakikalık yük 15 dakika boyunca 12 üstünde
     5  kullanım ya da ortam eksik (--base, --out-dir, dotnet, mongod, openssl, DITEN_TEST_MONGOD farklı değerde)
@@ -134,6 +144,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
@@ -141,8 +152,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 SCRIPT = "execution/domains/master-data-management/work-packs/scripts/mdm_fu08_dl1_accept.py"
-PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-FU08-DL1-v1.0.md"
-TALIMAT = "MDM-FU08-DL1-P v1.0"
+PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-FU08-DL1-v1.1.md"
+TALIMAT = "MDM-FU08-DL1-P v1.1"
 PACK = "execution/domains/master-data-management/module-packs/MOD-0290-FU08-product-master-service-consumer-access.md"
 PACK_SHA256 = "910a0f921328cdc22467f5e43c0051bc88221e16ca855720eb8774a09f05c491"   # ilk onay, approvals.tsv:128
 APPROVALS = "execution/approvals/approvals.tsv"
@@ -168,6 +179,18 @@ HOST_MONGO_MARKERS = (
     "MdmHttpHost has not been started.",
     "set DITEN_TEST_MONGOD or install MongoDB.",
 )
+# v1.1 (talimat P-12, inceleme D5): FU08 HTTP testi kendi hostunun MDM-0220-DL1 hazırlık kapısı açılmadan istek göndermez;
+# kapı 60 sn içinde açılmazsa bu belirteçle düşer — FU08 davranışı ölçülmedi demektir (H24 kapıyı bilerek kapalı tutar,
+# bu kuralın dışındadır). Görülürse koşu ölçüm değildir → çıkış 2.
+GATE_NOT_OPEN = "FU08_GATE_NOT_OPEN"
+STOP_MARKERS = HOST_MONGO_MARKERS + (GATE_NOT_OPEN,)
+# v1.1 (inceleme TRX bulgusu; MDM-0220-FU01-DL1 B-1 emsali, mdm_0220_fu01_dl1_accept.py trx_output_text /
+# start_marker_hit): belirteçler TRX'in HAM metninde değil yalnız çıktı öğelerinin metninde aranır. Süzgeçsiz app
+# süitindeki Passed MdmOwnedMongoGuardTests theory'lerinin testName öznitelikleri OWNED_TEST_MONGO_UNAVAILABLE / _INVALID
+# taşır (TRX_PROOF_FILE ham metinde 20 eşleşme) — ham tarama her TAM SÜİT koşusunu çıkış 2'ye düşürürdü. Okunamayan TRX ham
+# metinle taranır (fail-closed). Günlük (log) taraması değişmedi.
+TRX_OUTPUT_TAGS = ("Message", "StackTrace", "StdOut", "StdErr", "DebugTrace", "Text")
+TRX_PROOF_FILE = "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/full-app.trx"
 MAX_ANCHOR_LINES = 40
 MAX_EDITS = 4
 
@@ -198,6 +221,17 @@ FEATURE = f"{INTERNAL}/TrustedReferenceConsumerControllerFeatureProvider.cs"
 PROGRAM = f"{API}/Program.cs"
 INFRA_DI = f"{INFRA}/DependencyInjection.cs"
 APPSETTINGS = f"{API}/appsettings.json"
+# v1.1 kule eki (inceleme B1; paket §5'te yok — paket notu açık kayıt): şema Infrastructure'da, ama JwtBearer /
+# IdentityModel ve JwtValidationDefaults (Diten.BuildingBlocks.Security.Secrets) yalnız Api.csproj'da (:12, :13, :17).
+# İzinli tek değişiklik aşağıdaki satırların eklenmesidir (en çok bir <ItemGroup> sarmalı); silinen satır yok. İlk ikisi
+# zorunlu; üçüncüsü yalnız sürüm birleştirmesi gerekirse (Api ile aynı sürüm).
+INFRA_CSPROJ = f"{INFRA}/Diten.MdmService.Infrastructure.csproj"
+CSPROJ_REQUIRED_ADDS = (
+    '<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.11" />',
+    '<ProjectReference Include="..\\..\\..\\Diten.Building.Blocks\\Diten.BuildingBlocks.Security.Secrets\\'
+    'Diten.BuildingBlocks.Security.Secrets.csproj" />',
+)
+CSPROJ_OPTIONAL_ADDS = ('<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.16.0" />',)
 HTTP_T = f"{API_T}/TrustedReferenceConsumerHttpTests.cs"
 COMP_T = f"{API_T}/TrustedReferenceConsumerCompositionTests.cs"
 TOKEN_T = f"{APP_T}/Authorization/TrustedReferenceConsumerTokenContractTests.cs"
@@ -210,7 +244,7 @@ NEW_SRC = (AUTHN, OPTIONS, ALLOWLIST, REQUIREMENT, HANDLER, SCOPE_SVC, SELECTOR,
            FEATURE, REFUSAL)
 NEW_TESTS = (HTTP_T, COMP_T, TOKEN_T, ALLOW_T, HANDLER_T)
 NEW_FILES = NEW_SRC + NEW_TESTS
-MODIFIED_FILES = (PROGRAM, INFRA_DI, APPSETTINGS)
+MODIFIED_FILES = (PROGRAM, INFRA_DI, APPSETTINGS, INFRA_CSPROJ)
 ALLOWED_FILES = NEW_FILES + MODIFIED_FILES
 ALLOWED_PREFIXES = (EVIDENCE_PREFIX,)
 # paket AC-10 (git diff boş) + §5 "değişmez" ve korunan yollar; fark tabanı --base
@@ -349,6 +383,7 @@ class SabDef:
     min_edits: int = 1
     extra_classes: tuple = ()    # sınıf kuralında ek izinli var olan sınıf (kule tanımı)
     source: str = "paket"        # "paket" = §18 satırı; "kule" = paketin yazılmasından sonra gelen kural için kule sabotajı
+    must_old: str = ""           # boş değilse en az bir düzenlemenin `old` metni bunu içerir (kule tanımı, plan ön denetimi)
 
 
 # talimat Sabotajlar S1…S25 (paket §18 sabotaj tablosu, satır 477–500)
@@ -387,8 +422,10 @@ SAB_DEFS = (
                   "çıkarmasın", (PROGRAM, FEATURE), ("api",), ("C2",), ("AC-20",)),
     SabDef("S22", "(22) Bir iç denetleyici kurucusuna yalnız açıkken kayıtlı bir hizmet (ör. "
                   "`TrustedReferenceConsumerAllowlist`) ekle", (INT_PM, INT_LE), ("app",), ("R1",), ("AC-22",)),
-    SabDef("S23", "(23) Şemada `IncludeErrorDetails = true` ya da `OnChallenge`'dan `HandleResponse()`'u kaldır",
-           (AUTHN,), ("api",), ("H22",), ("AC-23",)),
+    SabDef("S23", "(23) Şemada `IncludeErrorDetails = true` ya da `OnChallenge`'dan `HandleResponse()`'u kaldır — kule "
+                  "(inceleme D3): `HandleResponse()`'u kaldır (gerekirse `IncludeErrorDetails = true` ile birlikte); yalnız "
+                  "`IncludeErrorDetails = true` H22'yi kırmızı yapmaz, çünkü HandleResponse() varsayılan meydan okumayı bastırır",
+           (AUTHN,), ("api",), ("H22",), ("AC-23",), must_old="HandleResponse()"),
     SabDef("S24", "(24) Yetki işleyicisi ret işaretini yazmasın", (HANDLER,), ("api",), ("H23",), ("AC-23",)),
     SabDef("S25", "(kule) InternalLegalEntitiesController'dan sınıf düzeyi "
                   "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))] özniteliğini kaldır — MDM-0220-DL1 hazırlık "
@@ -418,7 +455,8 @@ AUTHN_MUST = ("MapInboundClaims = false", "IncludeErrorDetails = false", "JwtVal
               "OnChallenge", "OnForbidden", "OnTokenValidated", "HandleResponse()")
 MIDDLEWARE_MUST_NOT = ('"X-Tenant-Id"', "TenantContext", "SetTenant(", '"Authorization"', "Headers.Authorization")
 INTERNAL_MUST_NOT = ("HasPermission",)
-GATE_ATTRIBUTE = "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]"   # LegalEntitiesController.cs:15 ile aynı
+GATE_ATTRIBUTE = "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]"
+COLLECTION_ATTRIBUTE = "[Collection(MdmHttpCollection.Name)]"   # MdmHttpHost.cs:442-445 (inceleme D4)   # LegalEntitiesController.cs:15 ile aynı
 NEW_MEDIATR = re.compile(r"\bIRequest(?:Handler)?\s*<|\bINotification(?:Handler)?\b|:\s*IRequest\b")
 PIPELINE_ORDER = ("app.UseAuthentication();", "TrustedReferenceConsumerAuthenticationMiddleware",
                   "app.UseTenantResolution();", "app.UseAuthorization();")
@@ -641,6 +679,25 @@ def class_rows(results: list, cls: str) -> list:
     return [r for r in results if short_name(r["ad"]).split(".")[0] == cls]
 
 
+def trx_output_text(path: Path) -> str:
+    """TRX'te yalnız çıktı öğelerinin metni (TRX_OUTPUT_TAGS); okunamayan TRX → ham metin (fail-closed)."""
+    if not path.is_file():
+        return ""
+    try:
+        return "\n".join((e.text or "") for e in ET.parse(str(path)).iter()
+                         if e.tag.rsplit("}", 1)[-1] in TRX_OUTPUT_TAGS)
+    except (ET.ParseError, OSError):
+        return path.read_text(encoding="utf-8", errors="replace")
+
+
+def start_marker_hits(log_text: str, trx: Path) -> list:
+    """run_dotnet'in tek tarama kuralı (--self-check TRX kanıtı aynı işlevi ölçer): günlük aynen, TRX'te yalnız çıktı öğeleri
+    (testName taranmaz)."""
+    trx_text = trx_output_text(trx)
+    return sorted(set(OWNED_MONGO.findall(log_text) + OWNED_MONGO.findall(trx_text))
+                  | {m for m in STOP_MARKERS if m in log_text or m in trx_text})
+
+
 def run_dotnet(label: str, argv_tail: list, trx_name: str, env_extra: dict | None = None,
                stop_on_mongo: bool = True) -> dict:
     """dotnet test <argv_tail> --logger trx → summary (no project-specific checks)."""
@@ -657,11 +714,10 @@ def run_dotnet(label: str, argv_tail: list, trx_name: str, env_extra: dict | Non
     code = run_child(f"dotnet test ({label})", argv, child_env(env_extra), log, DOTNET_TIMEOUT, CHILD_GRACE)
     parsed = parse_trx(trx)
     text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
-    trx_text = trx.read_text(encoding="utf-8", errors="replace") if trx.is_file() else ""
-    mongo = sorted(set(OWNED_MONGO.findall(text) + OWNED_MONGO.findall(trx_text))
-                   | {m for m in HOST_MONGO_MARKERS if m in text or m in trx_text})
+    mongo = start_marker_hits(text, trx)
     if mongo and stop_on_mongo:
-        raise Stop(2, f"DURUR — {label}: kendi mongod'u yok ({', '.join(mongo)} · {rel(log.name)}); kırmızı mongod'dan")
+        raise Stop(2, f"DURUR — {label}: koşu ölçüm değil ({', '.join(mongo)} · {rel(log.name)}); kendi mongod'u yok ya "
+                      f"da hazırlık kapısı açılmadı ({GATE_NOT_OPEN})")
     results = parsed["tests"] if parsed else []
     failed = sorted({short_name(r["ad"]) for r in results if r["sonuç"] not in ("Passed", "NotExecuted")})
     summary = {
@@ -792,6 +848,8 @@ def plan_problem(raw, tracked=None) -> str | None:
                 return f"{d.key}: çapa {MAX_ANCHOR_LINES} satırdan uzun"
             if not tracked(e["path"]):
                 return f"{d.key}: {e['path']} HEAD'de izlenen dosya değil"
+        if d.must_old and not any(d.must_old in e["old"] for e in edits):
+            return f"{d.key}: en az bir düzenlemenin eski metni {d.must_old!r} içermeli (kule tanımı)"
     return None
 
 
@@ -1055,7 +1113,7 @@ def full_suite_step() -> None:
             s = full_project(p)
             out["projeler"][p] = s
             if not s["yeşil"] and s["owned_test_mongo"]:
-                raise Stop(2, f"DURUR — kendi mongod'u yok (tam süit {p}: {', '.join(s['owned_test_mongo'])})")
+                raise Stop(2, f"DURUR — koşu ölçüm değil (tam süit {p}: {', '.join(s['owned_test_mongo'])})")
             if s.get("trx"):
                 name = f"known-failures-full-{p}.txt"
                 argv = [sys.executable, "scripts/known_failures.py", "check", s["trx"], "--suite", SUITES[p]]
@@ -1171,9 +1229,36 @@ def read_head(path: str) -> str:
     return p.read_text(encoding="utf-8", errors="replace") if p.is_file() else ""
 
 
+def csproj_check(base: str | None) -> dict:
+    """B1: Infrastructure.csproj farkı — silinen satır yok; eklenenler yalnız izinli başvurular ve en çok bir <ItemGroup>
+    sarmalı; iki zorunlu başvuru eklenmiş."""
+    if not base:
+        return {"geçti": False, "not": "taban yok"}
+    diff = git("diff", "--no-renames", "-U0", base, "HEAD", "--", INFRA_CSPROJ)
+    removed = [l[1:].strip() for l in diff.splitlines() if l.startswith("-") and not l.startswith("---")]
+    added = [l[1:].strip() for l in diff.splitlines() if l.startswith("+") and not l.startswith("+++")]
+    added = [l for l in added if l]
+    allowed = set(CSPROJ_REQUIRED_ADDS) | set(CSPROJ_OPTIONAL_ADDS)
+    wrappers = {"<ItemGroup>": added.count("<ItemGroup>"), "</ItemGroup>": added.count("</ItemGroup>")}
+    other = [l for l in added if l not in allowed and l not in wrappers]
+    missing = [l for l in CSPROJ_REQUIRED_ADDS if l not in added]
+    dup = [l for l in allowed if added.count(l) > 1]
+    ok = (not removed and not other and not missing and not dup and wrappers["<ItemGroup>"] <= 1
+          and wrappers["<ItemGroup>"] == wrappers["</ItemGroup>"])
+    return {"silinen": removed, "eklenen": added, "izinsiz_eklenen": other, "eksik_zorunlu": missing, "yinelenen": dup,
+            "itemgroup_sarmalı": wrappers, "geçti": ok}
+
+
 def static_step() -> None:
     src = f"{MDM}/src"
     checks = {}
+    checks["Infrastructure.csproj yalnız izinli başvurular eklendi (inceleme B1, kule eki)"] = csproj_check(
+        (STATE.get("scope") or {}).get("taban"))
+    for path in (HTTP_T, COMP_T):
+        checks[f"{path.rsplit('/', 1)[-1]}: [Collection(MdmHttpCollection.Name)] (inceleme D4)"] = {
+            "geçti": COLLECTION_ATTRIBUTE in read_head(path)}
+    checks[f"{HTTP_T.rsplit('/', 1)[-1]}: {GATE_NOT_OPEN} belirteci (talimat P-12)"] = {
+        "geçti": f'"{GATE_NOT_OPEN}' in read_head(HTTP_T)}
     for needle in QUOTED_IN_SRC:
         n = grep_count(f'"{needle}"', src)
         checks[f"src: {needle}"] = {"aranan": f'"{needle}"', "satır": n, "geçti": n > 0}
@@ -1458,6 +1543,49 @@ def pack_sabotage_names(text: str) -> dict:
     return out
 
 
+def trx_scan_proof() -> list:
+    """TRX bulgusu sabotaj kanıtı: start_marker_hits iki TRX'i ayırmalı — (1) testName'i belirteç taşıyan Passed sonuç →
+    eşleşme YOK; (2) Message'ı belirteç taşıyan Failed sonuç → eşleşme VAR; (3) Message'da FU08_GATE_NOT_OPEN → VAR;
+    (4) okunamayan TRX ham metinle taranır → VAR. Ayrıca TRX_PROOF_FILE (accept-run-2 full-app.trx) eşleşme vermez."""
+    problems = []
+    ns = "http://microsoft.com/schemas/VisualStudio/TeamTest/2010"
+    head = f'<?xml version="1.0" encoding="utf-8"?><TestRun xmlns="{ns}"><Results>'
+    cases = (
+        ("passed-testName", [],
+         head + '<UnitTestResult testName="MdmOwnedMongoGuardTests.Guard(expected: &quot;OWNED_TEST_MONGO_UNAVAILABLE'
+                '&quot;)" outcome="Passed"></UnitTestResult></Results></TestRun>'),
+        ("failed-Message", ["OWNED_TEST_MONGO_UNAVAILABLE"],
+         head + '<UnitTestResult testName="TrustedReferenceConsumerHttpTests.X" outcome="Failed"><Output><ErrorInfo>'
+                '<Message>OWNED_TEST_MONGO_UNAVAILABLE: the test mongod did not start</Message></ErrorInfo></Output>'
+                '</UnitTestResult></Results></TestRun>'),
+        ("failed-gate", [GATE_NOT_OPEN],
+         head + '<UnitTestResult testName="TrustedReferenceConsumerHttpTests.Y" outcome="Failed"><Output><ErrorInfo>'
+                f'<Message>{GATE_NOT_OPEN}: the backfill gate did not open in 60 s</Message></ErrorInfo></Output>'
+                '</UnitTestResult></Results></TestRun>'),
+        ("unparsable-raw", ["OWNED_TEST_MONGO_INVALID"], head + '<UnitTestResult testName="OWNED_TEST_MONGO_INVALID"'),
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, want, body in cases:
+            path = Path(tmp) / f"{name}.trx"
+            path.write_text(body, encoding="utf-8")
+            got = start_marker_hits("", path)
+            ok = got == want
+            print(f"TRX vakası {name}: eşleşme {got} · beklenen {want} · {'TAMAM' if ok else 'SORUN'}")
+            if not ok:
+                problems.append(f"TRX taraması '{name}' vakasını ayırmıyor (eşleşme {got}, beklenen {want})")
+    proof = ROOT / TRX_PROOF_FILE
+    if proof.is_file():
+        raw = len(OWNED_MONGO.findall(proof.read_text(encoding="utf-8", errors="replace")))
+        got = start_marker_hits("", proof)
+        print(f"TRX kanıtı {TRX_PROOF_FILE}: ham metinde {raw} OWNED_TEST_MONGO_ eşleşmesi · çıktı öğelerinde {got or 'yok'}"
+              f" · {'TAMAM' if not got else 'SORUN'}")
+        if got:
+            problems.append(f"{TRX_PROOF_FILE} çıktı öğelerinde belirteç: {got}")
+    else:
+        print(f"TRX kanıtı {TRX_PROOF_FILE}: dosya yok (bilgi)")
+    return problems
+
+
 def self_check(rev: str | None) -> int:
     """dotnet'siz iç tutarlılık (kule ölçümü; kabul kanıtı değildir). REV verilirse sabotaj planı ve çapalar o commit'teki
     dosyalarda aranır (bilgi: kod yazılmadan plan ve çapalar bulunmaz)."""
@@ -1504,8 +1632,11 @@ def self_check(rev: str | None) -> int:
     gaps = filter_gaps()
     if gaps:
         problems.append("süzgeç şu sınıfları seçmiyor: " + ", ".join(gaps))
-    if len(NEW_FILES) != 18 or len(set(ALLOWED_FILES)) != len(ALLOWED_FILES):
-        problems.append(f"izinli dosya kümesi beklenen 18 + 3 değil ({len(NEW_FILES)} + {len(MODIFIED_FILES)})")
+    if len(NEW_FILES) != 18 or len(MODIFIED_FILES) != 4 or len(set(ALLOWED_FILES)) != len(ALLOWED_FILES):
+        problems.append(f"izinli dosya kümesi beklenen 18 + 4 değil ({len(NEW_FILES)} + {len(MODIFIED_FILES)})")
+    if not all(s in CSPROJ_REQUIRED_ADDS[1] for s in ("Diten.BuildingBlocks.Security.Secrets.csproj", "..\\..\\..\\")):
+        problems.append("csproj ProjectReference yolu Api.csproj:17 ile aynı göreli biçimde değil")
+    problems += trx_scan_proof()
     if set(PROTECTED_UNCHANGED) & set(ALLOWED_FILES):
         problems.append("korunan ve izinli kümeler kesişiyor")
     dl1 = [f"AC-{n}" for n in list(range(1, 17)) + [20, 21, 22, 23]]
@@ -1634,14 +1765,15 @@ def main() -> int:
     kf_measured = all(kf.get(p, {}).get("çıkış") is not None for p in SUITES)
     gates = {
         "KAPSAM": {"ölçüt": "--base (Expected HEAD) HEAD'in atası, HEAD'den farklı, arada birleştirme yok; --base..HEAD "
-                            "(--no-renames) yalnız paket §5 yolları (18 yeni A, 3 değişen M, kanıt dizini A), eksik yok, "
+                            "(--no-renames) yalnız paket §5 yolları + kule eki Infrastructure.csproj (18 yeni A, 4 değişen M, kanıt dizini A), eksik yok, "
                             "silinen yok, tests altında yalnız beş yeni dosya; korunan dosyalar (AC-10 altısı, "
                             "CompositionRootGuardTests, MdmHttpHost, guard testleri, ocelot.json, keşif raporu) değişmedi; "
                             "sabotaj planı farkta; betik blob'u taban ve HEAD'de aynı; talimat tabanda; paket 910a0f92… "
                             "taban ve HEAD'de; approvals.tsv satırı ve sahip kararı madde 13 tabanda",
                    "sonuç": verdict_of(scope is not None, bool(scope and scope["geçti"])),
                    "kanıt": [{"artefakt": rel("diff-scope.json"), "satır": "geçti"}]},
-        "STATİK": {"ölçüt": "ad sözleşmesi, ilkeler, kodlar, günlük adları ve iç rota önekleri src'de; şema ayarları; iç yol "
+        "STATİK": {"ölçüt": "Infrastructure.csproj yalnız izinli başvurular; HTTP test sınıfları MdmHttpCollection'da; "
+                            "FU08_GATE_NOT_OPEN belirteci; ad sözleşmesi, ilkeler, kodlar, günlük adları ve iç rota önekleri src'de; şema ayarları; iç yol "
                             "adımı kiracı / Authorization okumaz; iç denetleyicide HasPermission yok; hat sırası; özellik "
                             "sağlayıcısı; appsettings Enabled=false; yeni MediatR tipi yok",
                    "sonuç": verdict_of(static is not None, bool(static and static["geçti"])),
