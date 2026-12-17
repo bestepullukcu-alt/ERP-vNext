@@ -1,0 +1,1335 @@
+{
+ "wp": "MDM-FU08-DL1",
+ "betik": "execution/domains/master-data-management/work-packs/scripts/mdm_fu08_dl1_accept.py",
+ "betik_sha256": "03445a1e4ed77af2514325eecaceff2b78fec8fbcc5b15652743d00983282019",
+ "talimat": "execution/domains/master-data-management/work-packs/prompts/MDM-FU08-DL1-v1.1.md",
+ "talimat_sürümü": "MDM-FU08-DL1-P v1.1",
+ "base": "758d1c5d327e51f3663b44d1309b4044e73b7c6b",
+ "head": "28abcee0cd1fd7b09eb888d7170d1c6e2cbbbcab",
+ "betik_sha256_ölçütü": "talimat kabul adımı: betik_sha256 = talimattaki ACCEPT_SHA256",
+ "paket": "execution/domains/master-data-management/module-packs/MOD-0290-FU08-product-master-service-consumer-access.md",
+ "paket_sha256_beklenen": "910a0f921328cdc22467f5e43c0051bc88221e16ca855720eb8774a09f05c491",
+ "out_dir": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1",
+ "çıkış": 2,
+ "sonuç": "DURUR — sabotaj planı: docs/records/audits/2026-12/mdm-fu08-dl1/sabotage-plan.json HEAD'de izlenen dosya değil",
+ "yük": [],
+ "adımlar": {
+  "kapsam": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/diff-scope.json",
+  "statik": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/static.json",
+  "sabotaj_planı": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/anchors.json",
+  "taban": null,
+  "sabotaj": null,
+  "son": null,
+  "known_failures": null,
+  "enabled": null,
+  "tam_süit": null,
+  "mongod": {
+   "önce": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/mongod-before.txt",
+   "sonra": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/mongod-after.txt"
+  }
+ },
+ "git_status_out_dir_dışı_sonda": [],
+ "ac": {
+  "AC-1": {
+   "ölçüt": "Preparation kiracıda validate ve bulk-read 200, cevap kullanıcı ucuyla bayt düzeyinde aynı (correlationId hariç)",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Preparation_tenant_validate_and_bulk_read_answer_like_the_user_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Preparation_tenant_validate_and_bulk_read_answer_like_the_user_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    }
+   ]
+  },
+  "AC-2": {
+   "ölçüt": "stockable-items İstemci 3 ile 200, İstemci 1 / 2 ile 403 SERVICE_CONSUMER_NOT_ALLOWED; S2 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Only_client_three_reads_stockable_items",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_closed_endpoint_group_is_forbidden_for_an_allowed_client",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Only_client_three_reads_stockable_items",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_closed_endpoint_group_is_forbidden_for_an_allowed_client",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S2].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S2-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.A_service_outside_the_allowlist_is_forbidden, TrustedReferenceConsumerHttpTests.A_closed_endpoint_group_is_forbidden_for_an_allowed_client"
+    }
+   ]
+  },
+  "AC-3": {
+   "ölçüt": "lookup-validation İstemci 1 / 2 ile etkin için 200, bilinmeyen / pasif / başka kiracı 404, İstemci 3 ile 403; kule eki (MDM-0220-DL1 kapısı): kapı kapalıyken 503 LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING; S25 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Lookup_validation_answers_clients_one_and_two_and_forbids_client_three",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Internal_lookup_validation_answers_503_pending_while_the_backfill_gate_is_closed",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Lookup_validation_answers_clients_one_and_two_and_forbids_client_three",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Internal_lookup_validation_answers_503_pending_while_the_backfill_gate_is_closed",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S25].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S25-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.Internal_lookup_validation_answers_503_pending_while_the_backfill_gate_is_closed"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/static.json",
+     "satır": "InternalLegalEntitiesController.cs: hazırlık kapısı özniteliği (MDM-0220-DL1), InternalProductMasterController.cs: hazırlık kapısı yok (ürün okuması, karar 05 'diğer uçlar etkilenmez')"
+    }
+   ]
+  },
+  "AC-4": {
+   "ölçüt": "§13'teki her jeton kusuru 401 SERVICE_TOKEN_INVALID, sorgu çalışmaz; S1, S11, S12, S13, S18, S19 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Every_token_defect_is_401_service_token_invalid_and_runs_no_query",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_for_another_audience_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_with_an_extra_permission_claim_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_living_longer_than_300_seconds_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_whose_actor_is_not_service_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_previous_key_token_is_refused_after_its_window",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_from_another_issuer_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_shaped_like_the_auth_issuer_output_is_accepted",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Every_token_defect_is_401_service_token_invalid_and_runs_no_query",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_for_another_audience_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_with_an_extra_permission_claim_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_living_longer_than_300_seconds_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_whose_actor_is_not_service_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_previous_key_token_is_refused_after_its_window",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_from_another_issuer_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_shaped_like_the_auth_issuer_output_is_accepted",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S1, S11, S12, S13, S18, S19].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S1-app.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerTokenContractTests.A_token_for_another_audience_is_refused"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S11-app.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerTokenContractTests.A_token_with_an_extra_permission_claim_is_refused"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S12-app.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerTokenContractTests.A_token_living_longer_than_300_seconds_is_refused"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S13-app.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerTokenContractTests.A_token_whose_actor_is_not_service_is_refused"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S18-app.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerTokenContractTests.A_previous_key_token_is_refused_after_its_window"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S19-app.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerTokenContractTests.A_token_from_another_issuer_is_refused"
+    }
+   ]
+  },
+  "AC-5": {
+   "ölçüt": "izin listesi dışı servis ve doğru ad + yanlış sub 403 SERVICE_CONSUMER_NOT_ALLOWED; izin listesi K-7 ile birebir, sub sabitleri yeniden hesaplanır; S2, S3 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_service_outside_the_allowlist_is_forbidden",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.The_right_service_name_with_the_wrong_sub_is_forbidden",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerAllowlistTests.The_allowlist_is_exactly_the_k7_table",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerAllowlistTests.The_sub_constants_are_recomputed_from_the_client_codes",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_service_outside_the_allowlist_is_forbidden",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.The_right_service_name_with_the_wrong_sub_is_forbidden",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerAllowlistTests.The_allowlist_is_exactly_the_k7_table",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerAllowlistTests.The_sub_constants_are_recomputed_from_the_client_codes",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S2, S3].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S2-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.A_service_outside_the_allowlist_is_forbidden, TrustedReferenceConsumerHttpTests.A_closed_endpoint_group_is_forbidden_for_an_allowed_client"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S3-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.The_right_service_name_with_the_wrong_sub_is_forbidden"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/static.json",
+     "satır": "src: Diten.GOAL, src: Diten.Manufacturing, src: Diten.MdmService.TrustedReferenceConsumer, src: Diten.SupplyChain, src: MdmTrustedReferenceConsumer, src: TRUSTED_MDM_REFERENCE_CONSUMER, src: svc-goal, src: svc-manufacturing, src: svc-supplychain"
+    }
+   ]
+  },
+  "AC-6": {
+   "ölçüt": "A jetonu + X-Tenant-Id B → 400 Tenant mismatch, B verisi yok; başlıksız istek jetonun kiracısı; işleyici kiracı eşitliği; S4, S5 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_token_for_tenant_A_with_header_B_is_a_tenant_mismatch",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_token_without_a_tenant_header_reads_its_own_tenant",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerAuthorizationHandlerTests.A_token_tenant_other_than_the_context_tenant_fails",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_token_for_tenant_A_with_header_B_is_a_tenant_mismatch",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_token_without_a_tenant_header_reads_its_own_tenant",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerAuthorizationHandlerTests.A_token_tenant_other_than_the_context_tenant_fails",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S4, S5].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S4-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.A_token_for_tenant_A_with_header_B_is_a_tenant_mismatch"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S5-app.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerAuthorizationHandlerTests.A_token_tenant_other_than_the_context_tenant_fails"
+    }
+   ]
+  },
+  "AC-7": {
+   "ölçüt": "başka kiracının ve var olmayan tüzel kişi aynı 404; başlık yok / bozuk / çift 400; S8 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Another_tenants_legal_entity_in_the_header_is_not_found",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_missing_malformed_or_double_legal_entity_header_is_400",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Another_tenants_legal_entity_in_the_header_is_not_found",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_missing_malformed_or_double_legal_entity_header_is_400",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S8].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S8-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.Another_tenants_legal_entity_in_the_header_is_not_found"
+    }
+   ]
+  },
+  "AC-8": {
+   "ölçüt": "Enforced kiracıda kalem dışı ürün okumaları 403 LEGAL_ENTITY_SCOPE_FORBIDDEN, yalnız kalem okumaları kullanıcı yoluyla aynı, Platform çağrı sayısı 0; S9 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.An_enforced_tenant_refuses_product_reads_like_the_user_path",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.An_enforced_tenant_answers_item_only_reads_like_the_user_path",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.An_enforced_tenant_refuses_product_reads_like_the_user_path",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.An_enforced_tenant_answers_item_only_reads_like_the_user_path",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S9].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S9-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.An_enforced_tenant_refuses_product_reads_like_the_user_path"
+    }
+   ]
+  },
+  "AC-9": {
+   "ölçüt": "kullanıcı jetonu dört iç uçta 401; servis jetonu kullanıcı uçlarında 401; işleyici kullanıcı kimliğini reddeder; S6, S7 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_user_token_is_refused_on_every_internal_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_service_token_is_refused_on_the_user_endpoints",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerAuthorizationHandlerTests.A_user_identity_is_refused_by_the_handler",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_user_token_is_refused_on_every_internal_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_service_token_is_refused_on_the_user_endpoints",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerAuthorizationHandlerTests.A_user_identity_is_refused_by_the_handler",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S6, S7].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S6-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.A_user_token_is_refused_on_every_internal_endpoint"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S7-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.A_service_token_is_refused_on_the_user_endpoints"
+    }
+   ]
+  },
+  "AC-10": {
+   "ölçüt": "kullanıcı yolu değişmez: altı dosyanın farkı boş; ProductMasterS4HttpTests, LegalEntitiesControllerPermissionTests, TrustedLegalEntityScopeDelegatedTokenForwardingTests değişmeden yeşil — varsayılan (Enabled=false) koşuda ve ENABLED kipinde; başlık iki kipte yok sayılır; S10 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.User_path_ignores_the_legal_entity_header_when_enabled",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.User_path_ignores_the_legal_entity_header_when_enabled",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "sınıf": "ProductMasterS4HttpTests",
+     "satır": "zorunlu_sınıflar.ProductMasterS4HttpTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "sınıf": "LegalEntitiesControllerPermissionTests",
+     "satır": "zorunlu_sınıflar.LegalEntitiesControllerPermissionTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "sınıf": "TrustedLegalEntityScopeDelegatedTokenForwardingTests",
+     "satır": "zorunlu_sınıflar.TrustedLegalEntityScopeDelegatedTokenForwardingTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "sınıf": "ProductMasterS4HttpTests",
+     "satır": "zorunlu_sınıflar.ProductMasterS4HttpTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "sınıf": "LegalEntitiesControllerPermissionTests",
+     "satır": "zorunlu_sınıflar.LegalEntitiesControllerPermissionTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "sınıf": "TrustedLegalEntityScopeDelegatedTokenForwardingTests",
+     "satır": "zorunlu_sınıflar.TrustedLegalEntityScopeDelegatedTokenForwardingTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S10].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S10-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.User_path_ignores_the_legal_entity_header_when_enabled"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/diff-scope.json",
+     "satır": "ac10_dosyaları_farksız"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/enabled-summary.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "AC-11": {
+   "ölçüt": "Enabled=false iken dört iç rota 404, başlıksız 400 Missing Tenant; Enabled=true + eksik / özel / < 2048 bit anahtar açılışı adlı hatayla durdurur; S14 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Disabled_internal_routes_are_not_found",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.An_enabled_start_with_a_missing_private_or_short_key_stops_by_name",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Disabled_internal_routes_are_not_found",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.An_enabled_start_with_a_missing_private_or_short_key_stops_by_name",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S14].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S14-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.Disabled_internal_routes_are_not_found"
+    }
+   ]
+  },
+  "AC-12": {
+   "ölçüt": "iç ürün uçlarında 64 KB üstü 413 RequestTooLarge, bozuk gövde sözleşmenin 400'ü — kullanıcı ucuyla aynı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Internal_product_endpoints_answer_413_and_400_like_the_user_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Internal_product_endpoints_answer_413_and_400_like_the_user_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    }
+   ]
+  },
+  "AC-13": {
+   "ölçüt": "JwtClockSkewGuardTests, TenantContradictionSiteGuardTests (değişmeden), Mod0290Fu04ProductMasterRouteCoverageTests yeşil; MDM test takımı yeşil (TAM SÜİT)",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-arch.trx",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-arch.trx",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-gw.trx",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-gw.trx",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/full-suite-summary.json",
+     "satır": "geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/diff-scope.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "AC-14": {
+   "ölçüt": "cshtml, JS, resx, manifest, izin anahtarı değişikliği yok (KAPSAM); yeni MediatR tipi yok (STATİK)",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/static.json",
+     "satır": "src eklenen satırlarda yeni MediatR tipi yok (AC-14, K-11)"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/diff-scope.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "AC-15": {
+   "ölçüt": "her durum sınıfı (2xx, 400, 401, 403, 404, 413, 500) tam bir mdm.trusted-consumer.request satırı; jeton ve gövde 0 kez; S15 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Every_status_class_writes_one_request_log_line",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.The_request_log_line_holds_no_token_or_body",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Every_status_class_writes_one_request_log_line",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.The_request_log_line_holds_no_token_or_body",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S15].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S15-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.The_request_log_line_holds_no_token_or_body"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/static.json",
+     "satır": "iç yol adımı okumaz: \"Authorization\", iç yol adımı okumaz: \"X-Tenant-Id\", iç yol adımı okumaz: Headers.Authorization, iç yol adımı okumaz: SetTenant(, iç yol adımı okumaz: TenantContext, src: Diten.MdmService.TrustedReferenceConsumer, src: mdm.trusted-consumer.request"
+    }
+   ]
+  },
+  "AC-16": {
+   "ölçüt": "S1…S25 her biri adlı testte kırmızı, sınıf kuralı tuttu, geri alınca bayt eşit ve son koşu yeşil; sonda git status yalnız --out-dir",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "hepsi_tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/summary.json",
+     "satır": "git_status_out_dir_dışı_sonda"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Preparation_tenant_validate_and_bulk_read_answer_like_the_user_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Only_client_three_reads_stockable_items",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_closed_endpoint_group_is_forbidden_for_an_allowed_client",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Lookup_validation_answers_clients_one_and_two_and_forbids_client_three",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Every_token_defect_is_401_service_token_invalid_and_runs_no_query",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_service_outside_the_allowlist_is_forbidden",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.The_right_service_name_with_the_wrong_sub_is_forbidden",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_token_for_tenant_A_with_header_B_is_a_tenant_mismatch",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_token_without_a_tenant_header_reads_its_own_tenant",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Another_tenants_legal_entity_in_the_header_is_not_found",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_missing_malformed_or_double_legal_entity_header_is_400",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.An_enforced_tenant_refuses_product_reads_like_the_user_path",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.An_enforced_tenant_answers_item_only_reads_like_the_user_path",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_user_token_is_refused_on_every_internal_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_service_token_is_refused_on_the_user_endpoints",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.User_path_ignores_the_legal_entity_header_when_enabled",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Disabled_internal_routes_are_not_found",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Internal_product_endpoints_answer_413_and_400_like_the_user_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Every_status_class_writes_one_request_log_line",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.The_request_log_line_holds_no_token_or_body",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_platform_admin_user_token_is_refused_on_every_internal_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Challenges_carry_no_error_description",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Refusal_reasons_reach_the_body_and_the_log_line",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Internal_lookup_validation_answers_503_pending_while_the_backfill_gate_is_closed",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.Nothing_new_is_registered_when_disabled",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.Internal_controllers_are_not_in_the_feature_when_disabled",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.An_enabled_host_has_both_internal_controllers_and_four_routes",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.Each_internal_policy_names_only_the_service_scheme_and_requirement",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.An_enabled_start_with_a_missing_private_or_short_key_stops_by_name",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_for_another_audience_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_with_an_extra_permission_claim_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_living_longer_than_300_seconds_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_whose_actor_is_not_service_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_previous_key_token_is_refused_after_its_window",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_from_another_issuer_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_shaped_like_the_auth_issuer_output_is_accepted",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerAllowlistTests.The_allowlist_is_exactly_the_k7_table",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerAllowlistTests.The_sub_constants_are_recomputed_from_the_client_codes",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerAuthorizationHandlerTests.A_token_tenant_other_than_the_context_tenant_fails",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "TrustedReferenceConsumerAuthorizationHandlerTests.A_user_identity_is_refused_by_the_handler",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "CompositionRootGuardTests.EveryControllerConstructorParameter_IsResolvableFromTheProductionContainer",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "CompositionRootGuardTests.EveryOptionalDitenDependency_IsRegisteredInTheProductionContainer",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Preparation_tenant_validate_and_bulk_read_answer_like_the_user_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Only_client_three_reads_stockable_items",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_closed_endpoint_group_is_forbidden_for_an_allowed_client",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Lookup_validation_answers_clients_one_and_two_and_forbids_client_three",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Every_token_defect_is_401_service_token_invalid_and_runs_no_query",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_service_outside_the_allowlist_is_forbidden",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.The_right_service_name_with_the_wrong_sub_is_forbidden",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_token_for_tenant_A_with_header_B_is_a_tenant_mismatch",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_token_without_a_tenant_header_reads_its_own_tenant",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Another_tenants_legal_entity_in_the_header_is_not_found",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_missing_malformed_or_double_legal_entity_header_is_400",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.An_enforced_tenant_refuses_product_reads_like_the_user_path",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.An_enforced_tenant_answers_item_only_reads_like_the_user_path",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_user_token_is_refused_on_every_internal_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_service_token_is_refused_on_the_user_endpoints",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.User_path_ignores_the_legal_entity_header_when_enabled",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Disabled_internal_routes_are_not_found",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Internal_product_endpoints_answer_413_and_400_like_the_user_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Every_status_class_writes_one_request_log_line",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.The_request_log_line_holds_no_token_or_body",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_platform_admin_user_token_is_refused_on_every_internal_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Challenges_carry_no_error_description",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Refusal_reasons_reach_the_body_and_the_log_line",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Internal_lookup_validation_answers_503_pending_while_the_backfill_gate_is_closed",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.Nothing_new_is_registered_when_disabled",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.Internal_controllers_are_not_in_the_feature_when_disabled",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.An_enabled_host_has_both_internal_controllers_and_four_routes",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.Each_internal_policy_names_only_the_service_scheme_and_requirement",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.An_enabled_start_with_a_missing_private_or_short_key_stops_by_name",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_for_another_audience_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_with_an_extra_permission_claim_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_living_longer_than_300_seconds_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_whose_actor_is_not_service_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_previous_key_token_is_refused_after_its_window",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_from_another_issuer_is_refused",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerTokenContractTests.A_token_shaped_like_the_auth_issuer_output_is_accepted",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerAllowlistTests.The_allowlist_is_exactly_the_k7_table",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerAllowlistTests.The_sub_constants_are_recomputed_from_the_client_codes",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerAuthorizationHandlerTests.A_token_tenant_other_than_the_context_tenant_fails",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "TrustedReferenceConsumerAuthorizationHandlerTests.A_user_identity_is_refused_by_the_handler",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "CompositionRootGuardTests.EveryControllerConstructorParameter_IsResolvableFromTheProductionContainer",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "CompositionRootGuardTests.EveryOptionalDitenDependency_IsRegisteredInTheProductionContainer",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    }
+   ],
+   "kule_okuması": "betiğin 'geçti'si yeterli değil: kule anchors.json ve sabotage-summary.json'daki her düzenlemeyi kule_tanımı ile yan yana okur; tanımı gerçekleştirmeyen düzenleme AC-16'yı kaldırır"
+  },
+  "AC-20": {
+   "ölçüt": "Enabled=false DI'da yeni tip yok, seçici Platform istemcisine çözülür, şema bilinmez, iki denetleyici özellikte yok, sağlayıcı listede, iç rota yok; Enabled=true'da iki denetleyici ve dört rota; S20, S21 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.Nothing_new_is_registered_when_disabled",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.Internal_controllers_are_not_in_the_feature_when_disabled",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.An_enabled_host_has_both_internal_controllers_and_four_routes",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.Nothing_new_is_registered_when_disabled",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.Internal_controllers_are_not_in_the_feature_when_disabled",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.An_enabled_host_has_both_internal_controllers_and_four_routes",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S20, S21].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S20-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerCompositionTests.Nothing_new_is_registered_when_disabled"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S21-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerCompositionTests.Internal_controllers_are_not_in_the_feature_when_disabled"
+    }
+   ]
+  },
+  "AC-21": {
+   "ölçüt": "üç ilke çözülür, şemalar tam [MdmTrustedReferenceConsumer], gereksinimler Deny + TrustedReferenceConsumerRequirement, PermissionRequirement yok; platform_admin jetonu 401; S16, S17 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.Each_internal_policy_names_only_the_service_scheme_and_requirement",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_platform_admin_user_token_is_refused_on_every_internal_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerCompositionTests.Each_internal_policy_names_only_the_service_scheme_and_requirement",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.A_platform_admin_user_token_is_refused_on_every_internal_endpoint",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S16, S17].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S16-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerCompositionTests.Each_internal_policy_names_only_the_service_scheme_and_requirement"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S17-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.A_platform_admin_user_token_is_refused_on_every_internal_endpoint"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/static.json",
+     "satır": "src: Permission: önekli iç ilke yok"
+    }
+   ]
+  },
+  "AC-22": {
+   "ölçüt": "CompositionRootGuardTests değişmeden ve Enabled=false varsayılanıyla yeşil; S22 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "CompositionRootGuardTests.EveryControllerConstructorParameter_IsResolvableFromTheProductionContainer",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "test": "CompositionRootGuardTests.EveryOptionalDitenDependency_IsRegisteredInTheProductionContainer",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "CompositionRootGuardTests.EveryControllerConstructorParameter_IsResolvableFromTheProductionContainer",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "test": "CompositionRootGuardTests.EveryOptionalDitenDependency_IsRegisteredInTheProductionContainer",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-app.trx",
+     "sınıf": "CompositionRootGuardTests",
+     "satır": "zorunlu_sınıflar.CompositionRootGuardTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-app.trx",
+     "sınıf": "CompositionRootGuardTests",
+     "satır": "zorunlu_sınıflar.CompositionRootGuardTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S22].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S22-app.trx",
+     "test": "outcome=Failed: CompositionRootGuardTests.EveryControllerConstructorParameter_IsResolvableFromTheProductionContainer"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/diff-scope.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "AC-23": {
+   "ölçüt": "WWW-Authenticate tam 'Bearer' / 'Bearer error=\"invalid_token\"', error_description / error_uri yok, gövde yalnız code + correlationId; ret nedenleri gövdede ve günlükte; S23, S24 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Challenges_carry_no_error_description",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Refusal_reasons_reach_the_body_and_the_log_line",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Challenges_carry_no_error_description",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-api.trx",
+     "test": "TrustedReferenceConsumerHttpTests.Refusal_reasons_reach_the_body_and_the_log_line",
+     "özet": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-summary.json",
+     "satır": "sabotajlar[S23, S24].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S23-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.Challenges_carry_no_error_description"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/sabotage-S24-api.trx",
+     "test": "outcome=Failed: TrustedReferenceConsumerHttpTests.Refusal_reasons_reach_the_body_and_the_log_line"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/static.json",
+     "satır": "şema: HandleResponse(), şema: IncludeErrorDetails = false, şema: JwtValidationDefaults.ClockSkew, şema: MapInboundClaims = false, şema: OnChallenge, şema: OnForbidden, şema: OnTokenValidated"
+    }
+   ]
+  }
+ },
+ "dl2_dışı": [
+  "AC-17",
+  "AC-18",
+  "AC-19"
+ ],
+ "kapılar": {
+  "KAPSAM": {
+   "ölçüt": "--base (Expected HEAD) HEAD'in atası, HEAD'den farklı, arada birleştirme yok; --base..HEAD (--no-renames) yalnız paket §5 yolları + kule eki Infrastructure.csproj (18 yeni A, 4 değişen M, kanıt dizini A), eksik yok, silinen yok, tests altında yalnız beş yeni dosya; korunan dosyalar (AC-10 altısı, CompositionRootGuardTests, MdmHttpHost, guard testleri, ocelot.json, keşif raporu) değişmedi; sabotaj planı farkta; betik blob'u taban ve HEAD'de aynı; talimat tabanda; paket 910a0f92… taban ve HEAD'de; approvals.tsv satırı ve sahip kararı madde 13 tabanda",
+   "sonuç": "kaldı",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/diff-scope.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "STATİK": {
+   "ölçüt": "Infrastructure.csproj yalnız izinli başvurular; HTTP test sınıfları MdmHttpCollection'da; FU08_GATE_NOT_OPEN belirteci; ad sözleşmesi, ilkeler, kodlar, günlük adları ve iç rota önekleri src'de; şema ayarları; iç yol adımı kiracı / Authorization okumaz; iç denetleyicide HasPermission yok; hat sırası; özellik sağlayıcısı; appsettings Enabled=false; yeni MediatR tipi yok",
+   "sonuç": "kaldı",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/static.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "KNOWN_FAILURES": {
+   "ölçüt": "known_failures check mdm-app / mdm-api çıkış 0 (son TRX)",
+   "sonuç": "ölçülmedi",
+   "kanıt": []
+  },
+  "TAM_SÜİT": {
+   "ölçüt": "Platform API Release derlemesi çıkış 0; iki MdmService test projesi süzgeçsiz -c Release: çıkış 0, toplam ≥ 3114 / 1274, Failed 0, atlamalar yalnız ALLOWED_SKIPS; known_failures check 0",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1/full-suite-summary.json",
+     "satır": "geçti"
+    }
+   ]
+  }
+ },
+ "kapsam_dışı": "DL-2 (Auth FU03 DL-2 istemci beyanları, pilot ortam, gerçek jeton, geri dönüş provası) ve canlı sıra §23 adım 2–7 bu koşunun ve işçinin işi değildir",
+ "sınır": "Kayıt yalnız bu koşuda bu sonuçların alındığını gösterir; sabotaj düzenlemelerinin kule tanımını gerçekleştirdiğini ya da testin ölçütü ölçtüğünü kanıtlamaz (bağımsız inceleme anchors.json'u okur)."
+}
