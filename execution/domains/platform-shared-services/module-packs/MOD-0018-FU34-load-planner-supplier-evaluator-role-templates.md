@@ -18,7 +18,10 @@ consumer_module: [MOD-0185, MOD-0147]
 
 # MOD-0018-FU34 — Load Planner and Supplier Evaluator Role Templates
 
-> **ONAY YOK — KOD İZNİ YOK.** Künye `ready-for-dev` yazıldı, çünkü onay aracı `status: draft` künyeli sürüme yazılan onay
+> **Rev 1.1 — ONAY YOK — KOD İZNİ YOK.** Rev 1.1, ilk sürümün (sha256 `1390b741…`, commit `13e8e5b72`) bağımsız incelemesinin
+> (`docs/records/reviews/MOD-0018-FU34/2026-12-17-1390b741.md`, KOŞULLU) beş bulgusunu kapatır (revizyon notu rev 1.1). İlk sürüm hiç
+> onaylanmadı; rev 1.1 de onaysızdır ve yeni bir dar bağımsız kontrol (CT-APR-02) ister.
+> Künye `ready-for-dev` yazıldı, çünkü onay aracı `status: draft` künyeli sürüme yazılan onay
 > satırının kodu yetkilendirmediğini söyler (S-49, `DRAFT_WARNING` `scripts/pack_approval.py:1580`, `:1610`); onaydan sonra künye değişirse
 > sha256 değişir ve onay düşer. Bu sürüm hiçbir kodu yetkilendirmez. Kod için dördü de gerekir:
 > 1. bağımsız inceleme (CT-APR-02; yazandan ayrı, ipucusuz, salt okunur oturum) ve `execution/approvals/reviews.tsv` satırı, açık ENGEL yok;
@@ -52,7 +55,10 @@ consumer_module: [MOD-0185, MOD-0147]
 > **Ölçüm tabanı.** Çalışma ağacı HEAD `afc45e445` (dal `chore/ct/auth-ct-01`); main `b33340d11`. `git diff --stat b33340d11 HEAD --
 > services frontend gateway .github scripts` → boş: kod main ile aynıdır. Satır atıfları (ek yok) HEAD `afc45e445`'tendir; her
 > dosya `git grep` / `sed -n` ile açılıp ölçüldü. Yokluk iddiaları (`RoleGrantProfile`, `LoadPlanner`, `SupplierEvaluator`) servis ve
-> ön yüz ağacının tamamında `git grep -n -w` ile ölçüldü → 0 eşleşme.
+> ön yüz ağacının tamamında `git grep -n -w` ile ölçüldü → 0 eşleşme. **Rev 1.1:** çalışma ağacı HEAD `27eea69e0`;
+> `git diff --stat b33340d11 HEAD -- services frontend gateway scripts` → boş. Rev 1.1'in eklediği ve düzelttiği kod atıfları bu
+> HEAD'de `git grep -n` / `sed -n` ile yeniden ölçüldü; inceleme kaydındaki `:282-290`, `:299-320` ve `:301-303` atıfları HEAD'de
+> sırasıyla `:276-286`, `:291-313` ve `:291-293`'tür (aşağıda ölçülen satırlar kullanıldı).
 >
 > **`target: 2026-12-31`** yalnız DL-1 içindir ve CT önerisidir (K-6). DL-2'nin tarihi MOD-0147 DL-3'ün main'e girişine, DL-3'ün tarihi
 > DL-1'e ve MOD-0018-FU32 DL-1'e bağlıdır. `branch` alanı paket metninin dalıdır; kod dalı dilimde açılır (öneri
@@ -74,9 +80,13 @@ verir. Hak düşünce bu satırlar silinir, rol durur. Aynı adlı sistem dış�
 Admin ve Viewer bugünkü genel kuralla aynı anahtarları alır (Admin bildirilenlerin tamamı, Viewer `read` eylemliler eksi
 `ViewerAutoGrantExcludedPermissions`; K-2).
 
-**Yöntem (K-1, CT önerisi (b)).** MOD-0018-FU32 rev 5 aynı işi sayım ve geri çağırma rolleri için "ayrı kopya düzenek" olarak
+**Yöntem (K-1, CT önerisi (b)).** MOD-0018-FU32 aynı işi sayım ve geri çağırma rolleri için "ayrı kopya düzenek" olarak
 tasarladı (`RoleGrantProfile` + `RoleGrantProfileSync`, FU32 Repo Scope DL-3; K-14 (b), FU32 kayıt 19 karar 21); bu düzenek bugün kodda
-yok. Bu paket o sözleşmeyi aynen kullanır: iki şablon, düzeneğin iki **örneğidir** (profil dosyası başına bir modül kodu, bir rol).
+yok. **Sabitlenen sözleşme (rev 1.1, F-1):** FU32 **rev 5.2**, sha256
+`d53a023e3db6c9312c4468519cc4e10e6a1ec9e92e2f72132c939dc91c521117`, commit `7d0b6505f`; onaysız (rev 4.2 onayı onu kapsamaz), son dar
+kontrolü UYGUN (`docs/records/reviews/MOD-0018-FU32/2026-12-17-d53a023e.md`), sahibe onay kartı gitti. Bu paketteki her "FU32 sözleşmesi"
+ve "FU32 Repo Scope DL-3" atfı bu sürümün metnidir; FU32'nin sonraki bir sürümü DL-3 sözleşmesini değiştirirse bu paket dar revizyonla
+yeniden sabitlenir. Bu paket o sözleşmeyi aynen kullanır: iki şablon, düzeneğin iki **örneğidir** (profil dosyası başına bir modül kodu, bir rol).
 K-1 (b) seçilirse düzeneği DL-1 yazar ve FU32 DL-3 yalnız kendi profillerini ekler; K-1 (a) seçilirse DL-1 FU32 DL-3'ün main'e girmesini
 bekler. FU31 kodu ve dosyaları her iki seçenekte de değişmez.
 
@@ -140,16 +150,39 @@ Kök: `services/Diten.AuthService/`. Dilim dışında hiçbir dosya değişmez (
   Auth SupplyChain projesine başvurmaz; anahtarlar metin sabitidir.
 - `services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/RoleGrantProfile.cs` ve
   `services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/RoleGrantProfileSync.cs` — **yalnız K-1 (b) seçilirse
-  ve FU32 DL-3 main'de değilse yeni**; içerik FU32 paketinin Repo Scope DL-3 metnidir (adlar, `BuildPlan` saf işlevi,
-  `RoleGrantProfileSyncPoint` test kancası, yerel kesin + merkezi en iyi çaba denetim, silmeden önce kayıt, tamamlama ve onarım, Viewer
-  daraltma adımı yok, FU31 yöntem ve türlerine başvuru yok). Bu paket o sözleşmeye alan ya da davranış eklemez. K-1 (a) seçilirse bu iki
-  dosya DL-1'in kapsamı değildir ve DL-1 FU32 DL-3'ün main'e girmesini bekler.
+  ve FU32 DL-3 main'de değilse yeni**; içerik FU32 paketinin Repo Scope DL-3 metnidir, **sabitlenen sürüm FU32 rev 5.2, sha256
+  `d53a023e3db6c9312c4468519cc4e10e6a1ec9e92e2f72132c939dc91c521117`, commit `7d0b6505f`** (FU32 paketi satır 385-475: adlar, `BuildPlan`
+  saf işlevi, `RoleGrantProfileSyncPoint` test kancası, yerel kesin + merkezi en iyi çaba denetim, silmeden önce kayıt, tamamlama ve
+  onarım, Viewer daraltma adımı yok, FU31 yöntem ve türlerine başvuru yok; eşitleme servisinin kopyaya çağrıları envanterin saydığı
+  fiille başlar, `ProvisionPlanAsync` / `Revoke…Async`; alıcı bağlaması "Alıcının bağlanması" paragrafı, FU32 satır 463-475). Bu paket o
+  sözleşmeye alan ya da davranış eklemez. K-1 (a) seçilirse bu iki dosya DL-1'in kapsamı değildir ve DL-1 FU32 DL-3'ün main'e girmesini bekler.
 - `services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs` — **yalnız
   paylaşılan dağıtım yerleri; FU31 dalının koşulu ve çağrısı yerinde kalır:** `GrantModuleAsync` (`:156-182`; FU31 dalı `:170-177`),
-  `GrantModuleWithKeysAsync` (`:184-336`; FU31 dalı `:209-216`, beyan denetimi `:244-248`), `GrantPermissionsToRolesAsync`
+  `GrantModuleWithKeysAsync` (`:184-334`; FU31 dalı `:209-216`), `GrantPermissionsToRolesAsync`
   (`:338-435`; FU31 dalı `:358-364`), `RevokeModuleAsync` (`:437-496`; FU31 dalı `:447-451`), `ReconciliationRoleNames` (`:99-117`)
   bir ad (`LoadPlanner`), `IsCompositeSpecialModule` (`:1017-1022`) yeni modül kodu, `SyncTenantModulesAsync`'ın geri alma hatası tutma
   koşulu (`:543`; FU31 koşulu aynen içinde kalır). FU32 DL-3 bu yerlere önce girdiyse yalnız profil listesine bir örnek eklenir.
+  **`GrantModuleWithKeysAsync` içindeki dört denetim yeri (rev 1.1, F-2; HEAD `27eea69e0`'da ölçüldü).** Profil (modül koduyla tanınan,
+  `AppliesTo`) dördüne de FU31'in `isWarehouseProfile` girişinin yanına "ya da" ile girer; FU31 girişi yerinde ve aynı kalır:
+  1. **Boş ve yinelenen tanımlayıcı denetimi** `:224-230` (koşul `:224-226`, ret `:228-229` "rejects blank or duplicate permission
+     descriptors"): beyanda boş öğe (`normalizedKeys.Count != suppliedKeys.Count`) ya da büyük-küçük harf duyarsız yinelenen öğe
+     (`keySet.Count != normalizedKeys.Count`) varsa ret.
+  2. **Beyan denetimi** `:244-248`: beyan boş değilse profilin küme kuralı beyanı **gönderildiği yazımla** (Ordinal) doğrular; bilinen
+     kümenin dışındaki, büyük harfli ya da joker anahtar adıyla ret (FU31 `ValidateDeclaredPermissionSet`
+     `PutawayPickingPackingEntitlementGrantProfile.cs:129-147` emsali). Kopya yol aynı işlevi katalog satırlarının yazımıyla ikinci kez
+     çağırır (FU31 karşılığı `EntitlementPermissionSyncService.cs:1072`, FU32 sözleşmesi "tanımlayıcı ve katalog denetimi").
+  3. **Katalogda özel profil tanıması** `:262-265` (`catalogContainsSpecialProfile`; FU31 girişi `:264-265`): profil kodu ve etkin modül
+     katalogunda (`:251-257`: silinmemiş, `Module` normalize edilmiş haliyle profil koduna eşit) profilin `supplychain.` önekli bir
+     anahtarı varsa profil "katalogda var" sayılır. Bu tanıma olmadan boş beyan `:276-286`'da reddedilmez, `GrantModuleAsync` genel
+     yoluna düşer (`:284`) ve katalogdaki anahtarlar beyansız verilir.
+  4. **Beyan ile etkin modül katalogu eşitliği** `:291-313` (koşul `:291-293`, eşitlik `:308`, ret `:310-311` "requires the complete
+     active module descriptor set"): beyan kümesi (`keySet`, büyük-küçük harf duyarsız) etkin modül katalogunun anahtar kümesine iki
+     yönde de eşit olmalıdır.
+  **"Eksik anahtar" kuralı (dört yerin birlikte sonucu; FU31 ile aynı).** Bilinen kümenin bir anahtarı (ör. `supplychain.loads.transition`):
+  **beyanda yok ve katalogda da yoksa** → hata yok, rol kesişimi (kalan anahtarlar) alır, anahtar ikisine birden gelince sonraki eşitleme
+  ekler; **beyanda var ama etkin katalogda yoksa** → 4. yer reddeder; **katalogda var ama beyanda yoksa** → 4. yer yine reddeder.
+  Beyan tamamen boşsa: etkin katalogda profilin anahtarı varken 3. yer ve `:278-281` reddeder; etkin katalogda modülün hiç anahtarı
+  yokken boş beyan genel yola düşer, `GrantPermissionsToRolesAsync` boş kümede çıkar (`:353-356`) ve yazma olmaz (hata da olmaz).
   **Değişmeyen:** FU31 depo bölümü (`:1024-1589`), `WarehouseSyncPoint`, `WarehouseTestHook`, ürün profilleri yolu
   (`ReconcileSpecialProfilesAsync` `:675`, `ResolveDedicatedRolesAsync` `:891`), yapıcı imzası (`:130-146`) ve DI kaydı
   (`Application/DependencyInjection.cs:29`).
@@ -168,7 +201,13 @@ Kök: `services/Diten.AuthService/`. Dilim dışında hiçbir dosya değişmez (
   **yeni**; gerçek Mongo, emsal `PutawayPickingPackingPermissionOnboardingMongoTests.cs` (kendi mongod'u, `diten_auth_fu34_itest`; AC-9).
 - `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Operational/ProductIdentityEntitlementReconciliationCommandContractTests.cs`
   — kapalı yazıcı envanteri: yeni dosyaların yazıcı satırları ayrı bir sabitte, gerekçe yorumuyla (emsal
-  `PackCorrectionFu31DepotWriterCalls` `:426`; test `:121`, kökler `:339`); sayı kod anında ölçülür (AC-11).
+  `PackCorrectionFu31DepotWriterCalls` `:426`; test `:121`, kökler `:339`); sayı kod anında ölçülür (AC-11). **Alıcı bağlaması (rev 1.1,
+  F-1; FU32 rev 5.2 satır 463-475 sözleşmesi):** K-1 (b)'de DL-1 bu dosyada `:262`'deki bildirim desenine somut tür adı
+  `RoleGrantProfileSync`'i, gerekçe yorumuyla, ekler (emsal: somut `UserRepository` adıyla bağlanır, yorum `:255-257`); K-1 (a)'da bu
+  ekleme FU32 DL-3'ündür ve DL-1 yalnız kendi satırlarını ekler. Eşitleme servisi kopyayı bildirilmiş bir alan ya da parametre
+  (`RoleGrantProfileSync _x`) üzerinden çağırır; `var x = new RoleGrantProfileSync(…)` yereli `:274` desenine girmez (tür adı
+  `Repository` / `Service` / `Writer` ile bitmez), statik çağrı da bağlanmaz: ikisi de `UNCLASSIFIED` olur ve test `:133-134`'te
+  kırmızı verir.
 
 **DL-1 — Web (rol adı ve açıklaması):**
 
@@ -224,7 +263,8 @@ Kök: `services/Diten.AuthService/`. Dilim dışında hiçbir dosya değişmez (
 |---|---|---|
 | Paket onayı (CT-APR-02, «onayla», CT-APR-01) | Hepsi | Yok |
 | YY-7 sırası: Auth'taki mevcut iki işten sonra | DL-1 | **[Çıkarım]** iki iş `AUTH-0360FU02-DL1` (DISPATCHED) ve `AUTH-FU32-DL1`'dir (Auth CT-QUEUE); kayıt adlandırmaz, CT · Auth kuyruğu belirler |
-| K-1 (a) seçilirse FU32 DL-3 main'de | DL-1 | Yok; FU32 rev 5 onaysız, DL-3 kapıları açık (FU32 K-3 (2), K-3 (3), K-4, K-20) |
+| K-1 (a) seçilirse FU32 DL-3 main'de | DL-1 | Yok; FU32 rev 5.2 (sha256 `d53a023e…`, commit `7d0b6505f`) onaysız, son dar kontrolü UYGUN, sahibe onay kartı gitti; DL-3 kapıları açık (FU32 K-3 (2), K-3 (3), K-4, K-20) |
+| K-1 (b) seçilirse sabitlenen FU32 sözleşmesi onaylı (rev 1.1, F-1) | DL-1 | Yok: FU32 rev 5.2 (sha256 `d53a023e3db6c9312c4468519cc4e10e6a1ec9e92e2f72132c939dc91c521117`) onaysız; DL-1 kapısı onu ister ("Açık kararlar") |
 | K-1 (b) seçilirse FU32'nin dar revizyonu (DL-3'ün iki dosyası "yeni" değil "var") | DL-1 ile aynı dalga | Yazılmadı (Follow-up) |
 | MOD-0185 manifesti üç anahtarı bildirir | DL-1 | **Var** (`RoutingLoadPlanningManifestProvider.cs:32`, `:39`, `:40`) |
 | MOD-0147 DL-3: `SupplierPerformanceManifestProvider`, `ModuleCode` `supplier-performance-risk`, üç anahtar `ApiPermissions` (EN-1, EN-3) main'de | DL-2 | **Yok**: `git grep -n "supplier-performance" -- services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api/ModuleRegistration` → 0; guard girdisi duruyor (`EnforcedPermissionDeclarationGuardTests.cs:33-34`) |
@@ -245,8 +285,9 @@ anahtar bildirilirse o kiracının o modül eşitlemesi reddedilir ve hata tutul
 bayat geçiş (`RevokeStaleModulesAsync` `:614-661`) geri alır. Okuma kesin değilse hiçbir şey yazılmaz.
 
 **Profil sırası (FU32 kopya düzeneği; FU31 depo yolunun adımları, Viewer daraltma adımı hariç).** Katalog → tanımlayıcı denetimi
-(bilinen kümenin boş olmayan alt kümesi; bilinmeyen, büyük harfli ya da joker anahtar adıyla ret, Ordinal; eksik anahtar hata değil, rol
-kesişimi alır) → katalog tanımı denetimi (`Scope = Tenant`, `Module = profil kodu`, kaynak ve eylem anahtardan; V-1) → Admin (beyanın
+(boş ya da yinelenen öğe ret; bilinen kümenin boş olmayan alt kümesi; bilinmeyen, büyük harfli ya da joker anahtar adıyla ret, Ordinal;
+beyan etkin modül katalogunun anahtar kümesine eşit; beyanda ve katalogda birlikte eksik anahtar hata değil, rol kesişimi alır — Repo
+Scope DL-1 "dört denetim yeri" ve "Eksik anahtar" kuralı) → katalog tanımı denetimi (`Scope = Tenant`, `Module = profil kodu`, kaynak ve eylem anahtardan; V-1) → Admin (beyanın
 tamamı) ve Viewer (`read` eylemliler eksi `ViewerAutoGrantExcludedPermissions`) → sistem rolü (şablon ∩ beyan; aynı adlı sistem dışı rol
 atlanır, `role_provisioning_skipped` bir kez) → denetim tamamlama. Rol yalnız verme yolunda yaratılır; geri alma rol yaratmaz.
 
@@ -267,6 +308,15 @@ kendiliğinden atanmadığı için ilk etki yöneticinin atamasından sonradır.
 istisnası; FU32 K-11 (b) kapsamı). Bu paket istisnayı iki yeni profilin yolu için ister: «onayla» sözü bunu kapsar; kart ayrı satır gösterir.
 
 **FU31 dokunuş sınırı.** FU31 dosyaları ve depo bölümü bayt bayt aynı kalır (AC-12).
+
+**V-3 — paylaşılan satırlar (CT okuması, rev 1.1, F-4; FU32 rev 5.2 V-3 karşılığı, FU32 satır 430-440).** FU34, FU31'in yazdığı üç
+paylaşılan satıra giriş ekler: `ReconciliationRoleNames` (FU31'in yorumu ve üç adı `:113-116`; `LoadPlanner`, DL-2'de `SupplierEvaluator`
+bunların ardına), `SyncTenantModulesAsync`'ın geri alma hatası tutma koşulu (`:541-543`; FU31 yorumu ve `AppliesTo` yüklemi `:543`, FU34
+profili "ya da" ile eklenir) ve `IsCompositeSpecialModule` (FU31 `AppliesTo` dalı `:1022`; FU34 modül kodu "ya da" ile eklenir). Bu
+eklemeler **FU31 dokunuşu sayılmaz**: FU31'in satırı, koşulu ve çağrısı yerinde ve aynı kalır; satırlar FU31 depo bölümünün
+(`:1024-1589`) dışındaki paylaşılan dağıtım satırlarıdır. Bu bir CT okumasıdır; onay kartında bilgi satırı olarak gösterilir ve bu
+sürüme verilecek «onayla» sözü V-3'ü de kapsar. Sahip "bu da FU31 dokunuşudur" derse FU34 bu üç yere dokunmadan kendi dağıtımını kurmak
+zorundadır ve Repo Scope DL-1 / DL-2 revizyonla değişir. Ölçüm AC-12 (i).
 
 ## Layout & Shell Contract
 
@@ -290,7 +340,7 @@ hardcoded değildir; profil dizesi (en) yalnız rol yaratılırken saklanan değ
 | Kural | Nerede | Sonuç |
 |---|---|---|
 | Profil yalnız modül koduyla tanınır (`routing-load-planning`, `supplier-performance-risk`; normalize, büyük-küçük harf duyarsız), önekle değil | Profil `AppliesTo` | Başka SupplyChain modülü (ör. `carrier-management`, `shipment-tracking-pod`) genel döngüde kalır |
-| Beyan bilinen kümenin boş olmayan alt kümesi | Tanımlayıcı denetimi | Bilinmeyen anahtar adıyla ret; boş beyan ret; eksik anahtar kabul |
+| Beyan bilinen kümenin boş olmayan alt kümesi, boş ya da yinelenen öğesiz ve etkin modül katalogunun anahtar kümesine eşit | Dört denetim yeri (`:224-230`, `:244-248`, `:262-265`, `:291-313`; Repo Scope DL-1) | Bilinmeyen / büyük harfli / joker anahtar adıyla ret; boş ya da yinelenen öğe ret; katalogda profil anahtarı varken boş beyan ret; beyan ≠ etkin katalog ret; beyanda ve katalogda birlikte eksik anahtar kabul |
 | Katalog tanımı: silinmemiş, `Scope = Tenant`, `Module` = profil kodu, kaynak ve eylem anahtardan (V-1) | Katalog denetimi | Uyumsuz tanım ret |
 | Rol şablonu yalnız modülün kendi anahtarları (YY-2) | Profil sabiti + AC-2 | Başka modül anahtarı profil dosyasında yok |
 | Rol adı Ordinal (`LoadPlanner`, `SupplierEvaluator`); `IsSystem = false` aynı adlı rol atlanır | Rol çözümü | Sistem dışı role yazılmaz |
@@ -302,8 +352,12 @@ hardcoded değildir; profil dizesi (en) yalnız rol yaratılırken saklanan değ
 - **Mükerrer:** aynı olay ikinci kez (yeni EventId) → yeni satır, yeni rol, yeni denetim satırı yok (deterministik kimlik). Eşzamanlı
   iki koşu → benzersiz dizin `(RoleId, PermissionId, TenantId)` ikinci eklemeyi `DuplicateRolePermissionException` ile yutar; denetim
   satırı tekildir.
-- **Eksik:** katalogda `supplychain.loads.transition` yok → hata yok, `LoadPlanner` iki anahtar alır; anahtar gelince sonraki eşitleme
-  üçüncüyü ekler. Boş beyan → ret.
+- **Eksik (rev 1.1, F-2; kod `:291-313`):** `supplychain.loads.transition` **beyanda da etkin katalogda da yok** → hata yok, `LoadPlanner`
+  iki anahtar alır; anahtar ikisine birden gelince sonraki eşitleme üçüncüyü ekler. Anahtar **beyanda var, etkin katalogda yok** (ör.
+  Platform → Auth katalog eşitlemesi o anahtarda durdu, Q354) → eşitlik `:308` reddeder ("requires the complete active module
+  descriptor set", `:310-311`); o modül için hiçbir yazma yok, hata tutulur, olay tamamlanmaz ve yeniden denenir; katalog tamamlanınca
+  geçer. Anahtar **katalogda var, beyanda yok** → aynı ret. Boş beyan, etkin katalogda profil anahtarı varken → ret (`:276-282`, tanıma
+  `:262-265`); etkin katalogda modülün hiç anahtarı yokken → hata ve yazma yok (genel yol, boş küme `:353-356`).
 - **Bilinmeyen anahtar:** `supplychain.loads.delete` ya da `SUPPLYCHAIN.LOADS.READ` beyanı → ret; o modül için hiçbir yazma yok; hata
   tutulur ve tüketici olayı tamamlamaz (yeniden denenir). Bu kapalı kural bilinçlidir (Dependencies "bildirim").
 - **Yetkisiz:** yeni uç yok; yol sistem yoludur. Rol kullanıcıya atanmadıkça kimse yeni izin almaz; `userRoles`'a yazma yoktur (AC-9, AC-11).
@@ -345,10 +399,20 @@ hardcoded değildir; profil dizesi (en) yalnız rol yaratılırken saklanan değ
 Beş dilin metni pakete revizyonla girer (dar inceleme) ya da l10n-agent'ın teslim kaydıyla DL'nin iş notuna; hangisi olduğu onay
 kartında yazılır. Eksik bir dil varsa dilim bitmemiştir (kiracı modülü 7 dil).
 
-**V-1 (CT varsayımı, «onayla» ile kesinleşir).** Katalog tanımında kaynak, `supplychain.` öneki ile son nokta arasındaki kısımdır (`loads`,
-`supplier-performance`), eylem son noktadan sonrasıdır; FU31'in aynı kuralı (`PutawayPickingPackingEntitlementGrantProfile.cs:163-185`).
-Platform'un bu iki modül için yazdığı `Resource` değeri ölçülmedi; DL-1 kodu katalog fikstürü yerine ilk önce dev katalogunda okur ve
-farklıysa durur, sahibe sorar.
+**V-1 (CT varsayımı, «onayla» ile kesinleşir; rev 1.1, F-5 ile dört alana genişledi).** Profilin katalog tanımı denetimi FU31'in aynı
+kuralıdır (`ValidatePermissionDefinitions`, `PutawayPickingPackingEntitlementGrantProfile.cs:163-185`; alan denetimi `:176-182`) ve her
+beyan edilen anahtarın katalog satırında dört alanı **Ordinal** ister:
+- `Module` = profil kodu, birebir (`routing-load-planning`, `supplier-performance-risk`; `:178`). Etkin modül katalogu süzgeci
+  büyük-küçük harf duyarsızdır (`EntitlementPermissionSyncService.cs:251-257`), tanım denetimi değildir: `Routing-Load-Planning` yazılmış
+  bir satır süzgeçten geçer, tanım denetiminde reddedilir. Platform `moduleCode`'u yalnız kırparak gönderir, küçültmez
+  (`services/Diten.Platform/src/Diten.Platform.Infrastructure/Services/CatalogPermissionSyncService.cs:69`).
+- `Scope` = `Tenant` (`:177`); Platform `scope`'u da yalnız kırparak gönderir (`CatalogPermissionSyncService.cs:70`).
+- `Resource` = `supplychain.` öneki ile son nokta arasındaki kısım (`loads`, `supplier-performance`) ve `Action` = son noktadan sonrası
+  (`:179-180`).
+
+Platform'un bu iki modül için Auth katalogunda yazdığı `Module`, `Scope`, `Resource` ve `Action` değerleri ölçülmedi (dev ve canlı veri).
+**Kural: DL-1 kodu (DL-2 kendi modülü için) katalog fikstüründen önce dev katalogunda bu dört alanı okur; biri farklıysa durur ve
+sahibe sorar** (fikstür okunan değere uydurulmaz). Okunan değerler teslim kaydına yazılır.
 
 **V-2 (CT varsayımı).** Türkçe adlar kayıttaki gibi küçük harfle ("Yük planlama", "Tedarikçi değerlendirme") yazıldı; mevcut depo rol adları
 her kelimesi büyük harflidir ("Depo Operatörü", `SharedResource.tr.resx:573`). Sahip büyük harf isterse yalnız iki tr değeri değişir
@@ -369,15 +433,15 @@ kümeler yalnız Authorization Convention tablolarından gelir. Süreç maddeler
 - [ ] AC-1 (zorunlu) — DL-1 küme: `routing-load-planning` üç anahtarı bildirir, katalogda üçü varken `GrantModuleWithKeysAsync` koşar → kiracıda `IsSystem = true` `LoadPlanner` yaratılır ve tam olarak üç anahtarı `GrantSource = Module`, `SourceModuleCode = routing-load-planning` ile alır; Admin 3, Viewer 1 (`supplychain.loads.read`), kiracının öteki rolleri değişmez. Sabotaj: profilin rol şablonundan `supplychain.loads.transition` çıkarılınca kırmızı.
 - [ ] AC-2 (zorunlu) — YY-2 kapsam: (i) katalogda `supplychain.carriers.read`, `supplychain.shipments.read`, `procurement.suppliers.read`, `mdm.legal-entities.read`, `auth.users.lookup` varken ve kiracı bu modüllerin hakkını da tutarken `LoadPlanner` bunların hiçbirini almaz; (ii) profil dosyasında `supplychain.loads.` dışında anahtar yok; (iii) sürüklenme: test `LoadPermissions.cs`'in metnindeki `"supplychain.loads.*"` sabitlerini okur (proje başvurusu yok) ve profilin bilinen kümesine eşit olduğunu doğrular. Sabotaj: şablona `supplychain.carriers.read` eklenince (i) ve (ii) kırmızı; profilde `supplychain.loads.create` yazımı değiştirilince (iii) kırmızı.
 - [ ] AC-3 (zorunlu) — Modül koduyla tanıma: `carrier-management` (`supplychain.carriers.*`) ya da `shipment-tracking-pod` (`supplychain.shipments.*`) hakkı verilir → `LoadPlanner` yaratılmaz, o modüller genel döngüde aynen kalır. Sabotaj: `AppliesTo` `supplychain.` önekine bakacak biçimde değiştirilince kırmızı.
-- [ ] AC-4 (zorunlu) — Beyan kuralı: (i) bilinmeyen anahtar (`supplychain.loads.delete`), büyük harfli yazım ve `supplychain.loads.*` adıyla reddedilir, o modül için hiçbir satır yazılmaz; (ii) boş beyan reddedilir; (iii) `transition` eksik beyan kabul edilir, rol iki anahtar alır, anahtar gelince sonraki eşitleme üçüncüyü ekler. Sabotaj: bilinmeyen anahtar denetimi kaldırılınca (i) kırmızı.
+- [ ] AC-4 (zorunlu; rev 1.1, F-2) — Beyan kuralı, **denetim yeri başına bir test ve bir sabotaj** (FU31 AC-7 emsali). Her ret vakasında o modül için `LoadPlanner`, Admin ve Viewer'a sıfır yazma ve sıfır rol yaratımı iddia edilir. Fikstürlerin katalog satırları, hedeflenen denetimden başka hiçbir denetimin reddetmeyeceği biçimde kurulur: `Module = routing-load-planning`, `Scope = Tenant`, `Resource` / `Action` anahtardan (V-1), silinmemiş. (i) **Boş ve yinelenen öğe** (`:224-230`): etkin katalog üç anahtar; beyan üç anahtar + aynı yazımla yinelenen `supplychain.loads.read`, ayrı vakada üç anahtar + boşluk öğesi → ret "blank or duplicate". Sabotaj: profil `:224-226` koşulundan çıkarılınca kırmızı — beyan kümesi (`keySet`) üç anahtara iner, katalogla eşittir (`:308` geçer), küme kuralı tekrarı görmez, yazma olur. (ii) **Katalogda profil anahtarı varken boş beyan** (`:262-265` tanıma + `:276-282` ret): etkin katalog üç anahtar, beyan boş → ret "empty active module descriptor set". Karşı vaka: etkin katalogda modülün hiç anahtarı yokken boş beyan → hata yok, yazma yok. Sabotaj: profil `:262-265` tanımasından çıkarılınca kırmızı — boş beyan `:284`'te `GrantModuleAsync`'e düşer, çözücü katalogdaki üç anahtarı bulur ve `LoadPlanner` beyansız yaratılır. (iii) **Beyan ≠ etkin katalog** (`:291-313`): vaka A etkin katalog `read` + `create` (transition satırı yok), beyan üç anahtar; vaka B etkin katalog üç anahtar, beyan `read` + `create` → ikisi de ret "complete active module descriptor set". Kabul vakası: etkin katalog ve beyan ikisi de `read` + `create` → `LoadPlanner` iki anahtar; sonra katalog ve beyan üç anahtar → sonraki eşitleme üçüncüyü ekler. Sabotaj: profil `:291-293` koşulundan çıkarılınca A ve B kırmızı — `modulePermissions` (`:315-317`) iki anahtarlık kesişime iner, küme kuralı bilinen alt kümeyi kabul eder ve iki anahtar yazılır. (iv) **Bilinmeyen, büyük harfli ve joker anahtar** (`:244-248` + kopya yolun ikinci çağrısı): etkin katalog üç anahtar + `supplychain.loads.delete` (ve ayrı vakada + `supplychain.loads.*`), beyan katalogla aynı → eşitlik geçer, küme kuralı reddeder; büyük harf vakası: etkin katalog üç anahtar, beyan `SUPPLYCHAIN.LOADS.READ` + `create` + `transition` → eşitlik (büyük-küçük harf duyarsız) geçer, yalnız Ordinal küme kuralı reddeder. Sabotaj: profilin küme denetim **işlevi** bilinmeyeni kabul edince üç vaka kırmızı. **Yeşil kalan sabotaj (kanıt sayılmaz):** yalnız `:244-248`'deki çağrıyı kaldırmak `delete` ve joker vakalarını kızartmaz, çünkü kopya yol aynı işlevi katalog satırlarının yazımıyla ikinci kez çağırır (FU31 karşılığı `EntitlementPermissionSyncService.cs:1072`); bu sabotaj yalnız büyük harf vakasını kızartır (kopya yol katalogdaki küçük yazımı görür). Teslim kaydı iki sonucu da gösterir. (v) **Katalog tanımı** (V-1): beyan ve etkin katalog üç anahtar, bir satırın `Module` değeri `Routing-Load-Planning` (süzgeç `:251-257` geçer) ya da `Scope` değeri `PlatformAdmin` → ret. Sabotaj: tanım denetiminden `Module` Ordinal eşitliği ya da `Scope = Tenant` şartı çıkarılınca ilgili vaka kırmızı.
 - [ ] AC-5 (zorunlu) — Ad çakışması: kiracıda `IsSystem = false` `LoadPlanner` varken eşitleme iki kez koşar → o role hiçbir satır yazılmaz, adı / açıklaması / izin kümesi aynen kalır, tam bir `role_provisioning_skipped` satırı (deterministik kimlik); eşitleme hata vermez, Admin / Viewer planı uygulanır. Sabotaj: rol çözümünden `IsSystem` denetimi kaldırılınca kırmızı.
-- [ ] AC-6 (zorunlu) — Geri alma: (i) `Revoke` olayı ve (ii) bayat geçiş (`routing-load-planning` kesin listede yok) → `LoadPlanner`, Admin, Viewer'daki `Module` + `routing-load-planning` satırları silinir, rol durur; aynı anahtarın `Manual` satırı kalır; (iii) hak geri gelince tablo aynen geri gelir. Sabotaj: `RevokeModuleAsync` dağıtımındaki profil dalı kaldırılınca (i) kırmızı; `ReconciliationRoleNames`'ten `LoadPlanner` çıkarılınca (ii) kırmızı.
+- [ ] AC-6 (zorunlu) — Geri alma: (i) `Revoke` olayı ve (ii) bayat geçiş (`routing-load-planning` kesin listede yok) → `LoadPlanner`, Admin, Viewer'daki `Module` + `routing-load-planning` satırları silinir, rol durur; aynı anahtarın `Manual` satırı kalır; (iii) hak geri gelince tablo aynen geri gelir. Sabotaj: `RevokeModuleAsync` dağıtımındaki profil dalı kaldırılınca (i) kırmızı. **(ii) için ayrı fikstür (rev 1.1, F-3):** `Module` + `routing-load-planning` satırlarını **yalnız `LoadPlanner`** taşır — kiracıda Admin ve Viewer rolleri vardır ama bu modülden `Module` satırları yoktur (satırlar fikstürde doğrudan tohumlanır; FU31 testi `World`/`Seed` deseni); ardından `SyncTenantModulesWithKeysAsync` `routing-load-planning`'i içermeyen kesin listeyle koşar → `LoadPlanner`'ın `Module` satırları silinir. Sabotaj: `ReconciliationRoleNames`'ten `LoadPlanner` çıkarılınca kırmızı. Kırmızının nedeni (kod): `RevokeStaleModulesAsync` yalnız `ReconciliationRoleNames`'teki rolleri gezer (`:622`) ve bayat kodu yalnız o rollerin satırlarından çıkarır (`:631-636`); başka hiçbir rol bu kodu taşımadığı için `RevokeModuleAsync` (`:642`) hiç çağrılmaz ve satırlar kalır. İlk sürümün fikstüründe (Admin ve Viewer de aynı kodun satırlarını taşır) bu sabotaj yeşil kalırdı: bayat kod listenin ilk rolü Admin'de (`:101`) bulunur, `RevokeModuleAsync` çağrılır ve profil dalı `LoadPlanner` satırlarını da siler. (Alternatif, FU31 emsali `EntitlementPermissionSyncServiceTests.cs:2741-2742`: `ReconciliationRoleNames` girişi ve `RevokeModuleAsync` profil dalı birlikte bozulur; bu paket tek sabotajlı fikstür yolunu seçer.)
 - [ ] AC-7 (zorunlu) — Denetim: rol yaratımında bir `role_created`, her eklemeden sonra bir `role_permission_granted`, her silmeden önce bir `role_permission_revoked`; kimlikler `fu34-lp` önekli deterministik, `source = fu34-routing-load-planning-sync`; her yeni yerel satır için sahte iletici tam bir kez; tekrar koşuda yeni satır ve iletim yok; yerel yazım hatasında silme yapılmaz ve hata tutulur. Sabotaj: kimlik her çağrıda yeni `Guid` yapılınca tekrar koşuda ikinci satır oluşur ve kırmızı; silme "önce silme" sırasına çevrilince çökme kancası testinde kayıtsız silme kalır ve kırmızı.
 - [ ] AC-8 (zorunlu) — Kiracı yalıtımı (gerçek Mongo): A kiracısının eşitlemesi B'de aynı adlı rolü ve satırları yaratmaz, silmez, değiştirmez; A'nın bütün yeni satırlarının `TenantId`'si A'dır. Sabotaj: `RolePermission.ModuleGrant(…, tenantId, …)` kiracısı `PlatformSystemTenant.Id` yapılınca kırmızı.
 - [ ] AC-9 (zorunlu) — Gerçek Mongo (`RoutingLoadPlanningPermissionOnboardingMongoTests`, `diten_auth_fu34_itest`, kendi mongod'u, 27017 yasak; sahte ya da bellek içi depo bu maddeyi kapatmaz, test atlanmaz): AC-1 sayıları, tekrar oynatma, AC-5, AC-6 geri al / geri yükle, AC-8 ve sıfır otomatik `userRoles` satırı. Sabotaj: profil dağıtımdan çıkarılınca gerçek Mongo'da `LoadPlanner` yaratılmaz ve kırmızı.
-- [ ] AC-10 (zorunlu) — Olay yolu: `EntitlementSyncConsumer` `TenantEntitlementAddedV1` (`routing-load-planning`) ve kesin okuma → AC-1 sonucu; kesin olmayan okuma → hiçbir yazma yok ve olay tamamlanmaz. Tüketici kodu değişmez. Sabotaj: `GrantModuleWithKeysAsync`'teki profil dalı kaldırılınca kırmızı.
-- [ ] AC-11 (zorunlu) — Kapalı yazıcı envanteri: (i) yeni dosyaların yazıcı satırları (`AssignAsync`, `TryRemoveByIdAsync`, `CreateSystemRoleIfMissingAsync`) ayrı bir sabitte, gerekçe yorumuyla; (ii) yeni dosyalarda `UserRole` / `IUserRoleRepository` yazıcısı yok; (iii) `EntitlementPermissionSyncService.cs` satırları değiştiyse kod anında ölçülen sayıyla güncellendi. Sabotaj: profil yoluna ikinci bir `AssignAsync` çağrısı eklenince `ClosedWriterInventory_WhenAuthorityMutationCallChanges_RequiresPackCorrection` kırmızı.
-- [ ] AC-12 (zorunlu) — Gerileme ve donuk dosyalar: (i) FU31 dosyaları ve depo bölümü bayt bayt aynı (dosya ve yöntem başına sha256, teslim kaydında); (ii) `DefaultRolePermissionTemplate.cs` farksız; Görüntüleyici listeleri 44 / 2 öğe (`:120-175`, `:184-190`); (iii) FU31, FU20 / FU22 / BL-592 profil testleri, `DefaultRolePermissionTemplateTests`, `EntitlementSyncConsumerTests` değişmeden yeşil; FU32 testleri main'deyse değişmeden yeşil. Sabotaj: `SelectForRole` Viewer dalından `ViewerAutoGrantExcludedPermissions` dışlaması kaldırılınca FU31 testi kırmızı.
+- [ ] AC-10 (zorunlu) — Olay yolu: `EntitlementSyncConsumer` `TenantEntitlementAddedV1` (`routing-load-planning`) ve kesin okuma → AC-1 sonucu; kesin olmayan okuma → hiçbir yazma yok ve olay tamamlanmaz. Tüketici kodu değişmez. **Sabotaj (rev 1.1, F-3):** `GrantPermissionsToRolesAsync` dağıtımındaki profil dalı (FU31 karşılığı `:358-364`) kaldırılınca kırmızı — modül genel döngüye düşer (`:402-434`), yalnız Admin ve Viewer satır alır, `LoadPlanner` yaratılmaz. İkinci sabotaj (kesin olmayan okuma vakası): tüketicinin kesin okuma kapısı (`EntitlementSyncConsumer.cs:103-107`) kaldırılınca olay tamamlanır (`CompleteClaimAsync` `:178`) ve "olay tamamlanmaz" iddiası kırmızı. İlk sürümün sabotajı (`GrantModuleWithKeysAsync`'teki profil dalı) yeşil kalırdı: bu profilde Viewer daraltma adımı yoktur, oradaki giriş yalnız doğrular (Repo Scope DL-1 dört denetim yeri); rol yalnız `GrantPermissionsToRolesAsync` dağıtımında yaratılır (tüketici `:165-166` → `GrantModuleWithKeysAsync` → `:333` → dağıtım).
+- [ ] AC-11 (zorunlu) — Kapalı yazıcı envanteri: (i) yeni dosyaların yazıcı satırları (`AssignAsync`, `TryRemoveByIdAsync`, `CreateSystemRoleIfMissingAsync`) ayrı bir sabitte, gerekçe yorumuyla; (ii) yeni dosyalarda `UserRole` / `IUserRoleRepository` yazıcısı yok; (iii) `EntitlementPermissionSyncService.cs` satırları değiştiyse kod anında ölçülen sayıyla güncellendi; (iv) **alıcı bağlaması (rev 1.1, F-1; FU32 rev 5.2 sha256 `d53a023e…`, FU32 satır 463-475):** K-1 (b)'de `ProductIdentityEntitlementReconciliationCommandContractTests.cs:262`'deki bildirim desenine somut tür adı `RoleGrantProfileSync` gerekçe yorumuyla eklenir (K-1 (a)'da FU32 DL-3 ekler); eşitleme servisi kopyayı bildirilmiş alan ya da parametre üzerinden çağırır; yerel `new` (`:274` desenine girmez) ve statik çağrı yoktur; (v) **fiil satırı:** eşitleme servisinin kopyaya çağrıları envanterin fiil listesinde (`:293`) sayılan bir fiille başlar ve satırları `EntitlementPermissionSyncService.cs|RoleGrantProfileSync|<alan>.ProvisionPlanAsync|<sayı>` (ve geri alma için `…|<alan>.Revoke…Async|<sayı>`) biçiminde ayrı sabitte durur; sayı kod anında ölçülür. Sabotaj: profil yoluna ikinci bir `AssignAsync` çağrısı eklenince `ClosedWriterInventory_WhenAuthorityMutationCallChanges_RequiresPackCorrection` kırmızı; `:262`'ye eklenen `RoleGrantProfileSync` adı geri alınınca (ya da çağrı yerel `var x = new RoleGrantProfileSync(…)` üzerinden yapılınca) satır `UNCLASSIFIED` olur ve aynı test `:133-134`'te kırmızı.
+- [ ] AC-12 (zorunlu) — Gerileme ve donuk dosyalar: (i) FU31 dosyaları ve depo bölümü (`:1024-1589`) bayt bayt aynı (dosya ve yöntem başına sha256, teslim kaydında); **ayrıca (rev 1.1, F-4) depo bölümü dışındaki üç paylaşılan satırda FU31 girişi yerinde ve aynıdır, yalnız FU34 girişi eklenmiştir** — `ReconciliationRoleNames` (FU31 yorumu ve üç adı `:113-116`), `SyncTenantModulesAsync`'ın geri alma hatası tutma koşulu (FU31 yorumu `:541-542`, `PutawayPickingPackingEntitlementGrantProfile.AppliesTo` yüklemi `:543`) ve `IsCompositeSpecialModule` (FU31 `AppliesTo` dalı `:1022`); ölçüm `git diff -U0 <taban>...HEAD -- EntitlementPermissionSyncService.cs` çıktısıdır: bu üç yerdeki her `-` satırının FU31 ifadesi (yorum, `PutawayPickingPackingEntitlementGrantProfile.…` adı ya da yüklemi) `+` tarafında aynen bulunur, yani FU31 ifadesi silinmez ya da değişmez, yalnız yanına FU34 girişi eklenir; çıktı teslim kaydında; bu eklemeler FU31 dokunuşu sayılmaz (onay kartı bilgi satırı, Ready-for-dev); (ii) `DefaultRolePermissionTemplate.cs` farksız; Görüntüleyici listeleri 44 / 2 öğe (`:120-175`, `:184-190`); (iii) FU31, FU20 / FU22 / BL-592 profil testleri, `DefaultRolePermissionTemplateTests`, `EntitlementSyncConsumerTests` değişmeden yeşil; FU32 testleri main'deyse değişmeden yeşil. Sabotaj: `SelectForRole` Viewer dalından `ViewerAutoGrantExcludedPermissions` dışlaması kaldırılınca FU31 testi kırmızı.
 - [ ] AC-13 (zorunlu) — Yerelleştirme (DL-1): `RoleName_LoadPlanner` ve `RoleDescription_LoadPlanner` yedi `SharedResource.{lang}.resx` dosyasında, değerler bu paketin tablolarıyla (beş dil l10n-agent metniyle) eşit; üç köprü `LoadPlanner` girişini taşır; `RoleTemplateFu34L10nGuardTests` rol kümesini profil dosyalarından okur. Sabotaj: bir dilden `RoleName_LoadPlanner` silinince ya da bir köprüden giriş çıkarılınca kırmızı.
 - [ ] AC-14 (zorunlu) — Kod kapısı: kod bu paket sürümünün CT-APR-02 incelemesi ve CT-APR-01 onay satırı main'e girdikten sonra yazılır; teslim kaydı `python3 scripts/pack_approval.py check <paket>` çıktısını (çıkış 0) ve paket sha256'sını taşır. Sabotaj: paketin bir boşlukla değiştirilmiş kopyasında `check` çıkış 0 vermez; ret çıktısı kayda yazılır.
 - [ ] AC-15 (zorunlu) — Kapsam sınırı: dilim başına `git diff --name-only <taban>...HEAD` yalnız Repo Scope'taki o dilimin dosyalarını gösterir; `services/Diten.SupplyChainService`, `services/Diten.Platform`, `gateway/`, `DefaultRolePermissionTemplate.cs` ve FU31 dosyaları listede yok. Sabotaj (süreç): listeye bir SupplyChain dosyası eklenmiş dalda ölçüm farkı gösterir ve kabul durur.
@@ -394,7 +458,7 @@ kümeler yalnız Authorization Convention tablolarından gelir. Süreç maddeler
 
 | Alan | Gerekli kanıt |
 |---|---|
-| Profil birim | Küme eşitliği, modül koduyla tanıma, beyan kuralı, katalog tanımı, kaynak sürüklenme denetimi (AC-1…AC-4, AC-17) |
+| Profil birim | Küme eşitliği, modül koduyla tanıma, beyan kuralı (denetim yeri başına bir vaka ve bir sabotaj, AC-4 (i)…(v)), katalog tanımı, kaynak sürüklenme denetimi (AC-1…AC-4, AC-17) |
 | Düzenek birim | Plan işlevi, ad çakışması, geri alma, deterministik kimlikler, çökme kancası, yerel yazım hatası (AC-5…AC-7, AC-19) |
 | Tüketici | `Grant` olayı, kesin olmayan okuma (AC-10) |
 | Gerçek Mongo | `diten_auth_fu34_itest`, kendi mongod'u, 27017 yasak; tekrar vakaları yeni EventId'li ikinci olaydır (AC-8, AC-9, AC-19) |
@@ -430,11 +494,12 @@ Yeni sayfa yok, sayfa yardımı yok, tur gerekmez. Mevcut rol ekranlarına yaln�
 - [x] Validation Rules, Failure Path (mükerrer, eksik, yetkisiz, eşzamanlılık), Authorization Convention, Gateway kararı.
 - [x] Audited Events: yeni yazma komutu yok; eşitlemenin denetim satırları yazılı.
 - [x] Acceptance Criteria kimlikli; ürün maddelerinde üretim kodu sabotajı.
-- [ ] Bağımsız inceleme (CT-APR-02) ve `reviews.tsv` satırı; açık ENGEL yok.
-- [ ] Sahibin bu sürüme «onayla» sözü (V-1, V-2 ve fiziksel silme istisnası kartta ayrı satır).
+- [x] İlk sürüm (sha256 `1390b741…`) için CT-APR-02 bağımsız inceleme yapıldı: `docs/records/reviews/MOD-0018-FU34/2026-12-17-1390b741.md`, KOŞULLU (3 ORTA, 2 DÜŞÜK); rev 1.1 beşini kapatır (revizyon notu rev 1.1).
+- [ ] Rev 1.1 için dar bağımsız kontrol (CT-APR-02) ve `reviews.tsv` satırı; açık ENGEL yok.
+- [ ] Sahibin bu sürüme «onayla» sözü (V-1, V-2, V-3 ve fiziksel silme istisnası kartta ayrı satır). **Kart bilgi satırı V-3 (rev 1.1, F-4):** "FU34, FU31'in üç paylaşılan satırına giriş ekler (`EntitlementPermissionSyncService.cs:113-116`, `:541-543`, `:1022`); bu bir FU31 dokunuşu sayılmaz" (Runtime Constraints V-3; ölçüm AC-12 (i)).
 - [ ] CT-APR-01 onay satırı (yüksek risk; paketi yazmamış onaylayıcı).
 - [ ] K-5: kayıt satırı için ayrı söz; söz gelirse satır ayrı commit'le yazılır.
-- [ ] K-1 kararı (DL-1'i engeller); K-1 (b) ise FU32'nin dar revizyonu sahibe sunuldu.
+- [ ] K-1 kararı (DL-1'i engeller); K-1 (b) ise FU32'nin dar revizyonu sahibe sunuldu ve sabitlenen FU32 sürümü (rev 5.2, sha256 `d53a023e3db6c9312c4468519cc4e10e6a1ec9e92e2f72132c939dc91c521117`, ya da onun DL-3 sözleşmesini aynen taşıyan onaylı sonraki sürüm) onaylıdır (DL-1 kapısı).
 - [ ] l10n-agent beş dilin adını ve açıklamasını yazdı (DL-1 için `LoadPlanner`, DL-2 için `SupplierEvaluator`).
 - [ ] MOD-0185 ve MOD-0147 merkezine (CT · Destek üzerinden) kapalı anahtar kümesi bildirimi (Dependencies).
 - [ ] Ekran yok, tur yok, sayfa yardımı yok (UXH-001).
@@ -477,7 +542,8 @@ kişisel verisi taşımaz (FU31 / FU32 dışlamalarının ölçütü); yük geç
 kimliği getirmez; MOD-0185 ve MOD-0147'nin Auth eşlemesidir.
 
 **Ölçülemeyenler (bu sürüm).** Canlı ve test ortamlarında iki modülün hakkını tutan kiracı sayısı; Platform'un iki modül için Auth
-katalogunda yazdığı `Resource` değeri (V-1); FU32 DL-3'ün ne zaman main'e gireceği; CI'nin bir SupplyChain PR'ında Auth testlerini koşup
+katalogunda yazdığı `Module`, `Scope`, `Resource` ve `Action` değerleri (V-1, rev 1.1); FU32 DL-3'ün ne zaman main'e gireceği ve FU32
+rev 5.2'nin onaylanıp onaylanmayacağı (K-1 (b) DL-1 kapısı); FU34 sabotaj hükümleri kod okumasıyla verildi, test koşulmadı; CI'nin bir SupplyChain PR'ında Auth testlerini koşup
 koşmadığı (AC-2 (iii) sürüklenme denetiminin hangi PR'da kızaracağı).
 
 ## Follow-up Items
@@ -530,7 +596,7 @@ kararlar" ilk tablosundadır.
 
 | Dilim | Engelleyen açık karar / bağımlılık |
 |---|---|
-| DL-1 | Kod kapısı (AC-14); K-1; YY-7 sırası (Auth'taki mevcut iki işten sonra); l10n-agent beş dil metni; K-1 (a) ise FU32 DL-3 main'de |
+| DL-1 | Kod kapısı (AC-14); K-1; YY-7 sırası (Auth'taki mevcut iki işten sonra); l10n-agent beş dil metni; K-1 (a) ise FU32 DL-3 main'de; K-1 (b) seçilirse, sabitlenen FU32 sürümü (ya da onun DL-3 sözleşmesini aynen taşıyan onaylı sonraki sürüm) onaylıdır — sabitlenen sürüm: FU32 rev 5.2, sha256 `d53a023e3db6c9312c4468519cc4e10e6a1ec9e92e2f72132c939dc91c521117`, commit `7d0b6505f` (rev 1.1, F-1) |
 | DL-2 | Kod kapısı; DL-1 main'de; MOD-0147 DL-3 main'de (AC-18); K-3; l10n-agent beş dil metni |
 | DL-3 | Kod kapısı; DL-1 main'de; FU32 DL-1 main'de; K-4. Salt okunur sayım (AC-22) K-4'ü beklemez |
 
@@ -544,3 +610,27 @@ kararlar" ilk tablosundadır.
 | K-4 | Var olan kiracılar | (a) doğal yol: sonraki kesin hak olayı · (b) önce ortam başına salt okunur sayım, sayı sıfır değilse FU32 koşucusuna iki profil dalı (kendi kipleri) · (c) FU34'e ait ayrı koşucu | **(b):** en az kod ((c) koşucunun iskeletini yeniden yazar); erişim kaybı yok, bu yüzden sayım sıfırsa o ortamda Apply koşmaz | MOD-0018 sahibi | DL-3 (kod kısmı) |
 | K-5 | Kayıt satırı (registry) `MOD-0018-FU34` | (a) satır açılır (FU32 `module-id-registry.md:96` biçimi, durum `draft`) · (b) şimdilik açılmaz | **(a)**, ayrı commit, bu paketin onayından bağımsız; kimlik ön kontrolü satırsız da geçer (çıkış 0) | MOD-0018 sahibi; yazan CT · Auth | Hiçbiri (kod); kayıt düzeni |
 | K-6 | Hedef tarih | (a) DL-1 2026-12-31 · (b) başka tarih | **(a)**, yalnız DL-1; DL-2 ve DL-3 bağımlılığa göre | MOD-0018 sahibi | Onay öncesi |
+
+## Revizyon notu — rev 1.1 (2026-12-17)
+
+Girdi: ilk sürüm (sha256 `1390b7410da204e00c72d6ea0a79f55bd57f851a3247f337230659f1914b99ea`, commit `13e8e5b72`, 546 satır `wc -l`) ve onun
+bağımsız incelemesi `docs/records/reviews/MOD-0018-FU34/2026-12-17-1390b741.md` (KOŞULLU; 3 ORTA, 2 DÜŞÜK). Kod HEAD `27eea69e0`'da
+main `b33340d11` ile aynıdır (`git diff --stat b33340d11 HEAD -- services frontend gateway scripts` → boş); yeni ve düzeltilen atıflar
+orada `git grep -n` / `sed -n` ile ölçüldü. Değişmeyenler: künye, dilim kimlikleri (DL-1, DL-2, DL-3), K-1…K-6'nın seçenekleri ve CT
+önerileri. Bu sürüm de onaysızdır ve hiçbir kodu yetkilendirmez.
+
+| Bulgu | Önem | Kapanış | Yer |
+|---|---|---|---|
+| F-1 — FU32 sözleşmesi sabitlenmemiş ve eski sürüm | ORTA | FU32 rev 5.2 (sha256 `d53a023e…`, commit `7d0b6505f`, onaysız, son dar kontrolü UYGUN) sözleşme olarak sabitlendi; DL-1 kapısına "K-1 (b) seçilirse, sabitlenen FU32 sürümü (ya da onun DL-3 sözleşmesini aynen taşıyan onaylı sonraki sürüm) onaylıdır" şartı; AC-11'e bağlama deseni (`:262` somut tür adı + gerekçe yorumu, çağrı alan ya da parametre üzerinden, yerel `new` / statik çağrı `UNCLASSIFIED`) ve `ProvisionPlanAsync` fiil satırı | Module Summary "Yöntem"; Repo Scope DL-1 (`RoleGrantProfile*.cs` maddesi, yazıcı envanteri maddesi); Dependencies (iki satır); AC-11 (iv), (v); Ready-for-dev K-1 satırı; Açık kararlar DL-1 kapısı |
+| F-2 — `GrantModuleWithKeysAsync` denetim yerleri ve "eksik anahtar" anlamı | ORTA | Dört denetim yeri adıyla ve HEAD satırıyla (`:224-230`, `:244-248`, `:262-265`, `:291-313`); "eksik anahtar" kuralı açık (beyanda ve katalogda yok → hata yok; beyanda var, katalogda yok → ret; katalogda var, beyanda yok → ret; boş beyan iki durum); AC-4 denetim yeri başına (i)…(v), her biri katalog fikstürüyle ve kırmızının kod nedeniyle; yeşil kalan sabotaj (yalnız `:244-248` çağrısını kaldırmak; kopya yol ikinci kez doğrular, FU31 `:1072`) kanıt olmaktan çıkarıldı, sabotaj küme denetim işlevine taşındı (FU31 AC-7 (iv) emsali); Failure Path "Eksik" kodla uyumlu | Repo Scope DL-1; Runtime Constraints "Profil sırası"; Validation Rules satır 2; Failure Path "Eksik"; AC-4; Test Expectations "Profil birim" |
+| F-3 — uygulanmayan iki sabotaj | ORTA | AC-6 (ii): `Module` + `routing-load-planning` satırlarını yalnız `LoadPlanner`'ın taşıdığı fikstür; kırmızının nedeni `:622`, `:631-636`, `:642`; AC-10: sabotaj `GrantPermissionsToRolesAsync` dağıtımına (FU31 karşılığı `:358-364`) ve tüketicinin kesin okuma kapısına (`EntitlementSyncConsumer.cs:103-107`, tamamlama `:178`) taşındı; ilk sürümün sabotajlarının neden yeşil kaldığı yazıldı | AC-6; AC-10 |
+| F-4 — FU32 V-3 karşılığı yok | DÜŞÜK | FU34 V-3 (CT okuması): üç paylaşılan satıra giriş (`:113-116`, `:541-543`, `:1022`) FU31 dokunuşu sayılmaz; onay kartı bilgi satırı; AC-12 (i) bu üç yeri `git diff -U0` ile ölçer | Runtime Constraints V-3; AC-12 (i); Ready-for-dev «onayla» satırı |
+| F-5 — V-1 yalnız `Resource` ve `Action` | DÜŞÜK | V-1 dört alana genişledi: `Module` (Ordinal, `PutawayPickingPackingEntitlementGrantProfile.cs:178`; süzgeç `:251-257` duyarsız), `Scope = Tenant` (`:177`), `Resource`, `Action` (`:179-180`); Platform `moduleCode` ve `scope`'u yalnız kırpar (`CatalogPermissionSyncService.cs:69-70`); kural "dev katalogunda oku, farklıysa dur ve sor"; AC-4 (v) iki alanın vakası | Authorization Convention V-1; AC-4 (v); Implementation Notes "Ölçülemeyenler" |
+
+**Sayılar.** Bulgu 5/5 kapandı (3 ORTA, 2 DÜŞÜK). Değişen AC: 5 (AC-4, AC-6, AC-10, AC-11, AC-12); AC sayısı 23 (yeni AC yok); açık karar
+sayısı 6 (K-1…K-6, değişmedi); yeni CT varsayımı 1 (V-3). İnceleme kaydının üç kod atfı HEAD'de kaymıştı: `:282-290` → `:276-286`,
+`:299-320` → `:291-313`, `:301-303` → `:291-293`; paket ölçülen satırları kullanır.
+
+**Ölçülemeyenler.** Testler koşulmadı; AC-4, AC-6 (ii) ve AC-10 sabotaj hükümleri kod okumasıyla verildi. Kopya yolun beyanı ikinci kez
+katalog yazımıyla doğruladığı FU31 `:1071-1073` ve FU32 rev 5.2 sözleşmesinden (kopya `ReconcileWarehouseProfileAsync` `:1063-1103`'ü
+taşır) çıkarımdır; düzenek kodda yoktur. İki modülün Auth katalogundaki `Module`, `Scope`, `Resource`, `Action` değerleri ölçülmedi (V-1).
