@@ -128,7 +128,8 @@ public sealed class ProductIdentityEntitlementReconciliationCommandContractTests
             .GroupBy(row => row, StringComparer.Ordinal).Select(group => group.Key + "|" + group.Count())
             .Order(StringComparer.Ordinal).ToArray();
         var expected = (FrozenWriterCalls + "\n" + OwnerCorrection20261014WriterCalls + "\n" + OwnerCorrection20261014B1WriterCalls + "\n" + OwnerCorrection20261014TenantAdminWriterCalls + "\n" + OwnerCorrection20261015AdminBootstrapWriterCalls + "\n" + OwnerCorrection20261020Q358CleanupWriterCalls + "\n" + ApprovedOperationalWriterCalls + "\n" + ApprovedBookkeepingWriterCalls
-            + "\n" + ApprovedDeclaredServiceClientWriterCalls + "\n" + PackCorrectionFu31DepotWriterCalls + "\n" + OwnerCorrection20261114SupplierBindingWriterCalls).Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            + "\n" + ApprovedDeclaredServiceClientWriterCalls + "\n" + PackCorrectionFu31DepotWriterCalls + "\n" + OwnerCorrection20261114SupplierBindingWriterCalls
+            + "\n" + OwnerCorrection20261216SessionRevocationWriterCalls).Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .Order(StringComparer.Ordinal).ToArray();
         var unclassified = actual.Where(row => row.Contains("|UNCLASSIFIED|", StringComparison.Ordinal)).ToArray();
         Assert.True(unclassified.Length == 0, "UNCLASSIFIED writer calls (bind their receiver or fix the call):\n" + string.Join('\n', unclassified));
@@ -476,7 +477,7 @@ public sealed class ProductIdentityEntitlementReconciliationCommandContractTests
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Auth/Handlers/CommandHandlers/RegisterCommandHandler.cs|IUserRoleRepository|_userRoleRepository.AssignAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Auth/Handlers/CommandHandlers/VerifyMfaCommandHandler.cs|IRefreshTokenRepository|_refreshTokenRepository.CreateAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Auth/Handlers/CommandHandlers/VerifyMfaCommandHandler.cs|IUserRepository|_userRepository.RecordLoginOutcomeAsync|1
-    services/Diten.AuthService/src/Diten.AuthService.Application/Features/Auth/Services/IssuedSessionGuard.cs|IRefreshTokenRepository|refreshTokens.RevokeIfLiveAsync|1
+    services/Diten.AuthService/src/Diten.AuthService.Application/Features/Auth/Services/IssuedSessionGuard.cs|IRefreshTokenRepository|refreshTokens.RevokeIfLiveAsync|2
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Permissions/Handlers/CreatePermissionCommandHandler.cs|IPermissionRepository|_permissionRepository.CreateAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Permissions/Handlers/DeletePermissionCommandHandler.cs|IPermissionRepository|_permissionRepository.DeleteAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Roles/Handlers/CommandHandlers/AssignPermissionCommandHandler.cs|IRoleAssignmentVersionService|_versionService.IncrementAsync|1
@@ -485,7 +486,6 @@ public sealed class ProductIdentityEntitlementReconciliationCommandContractTests
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Roles/Handlers/CommandHandlers/CreateRoleCommandHandler.cs|IRoleRepository|_roleRepository.CreateAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Roles/Handlers/CommandHandlers/DeleteRoleCommandHandler.cs|IRoleAssignmentVersionService|_versionService.IncrementAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Roles/Handlers/CommandHandlers/DeleteRoleCommandHandler.cs|IRoleRepository|_roleRepository.DeleteAsync|1
-    services/Diten.AuthService/src/Diten.AuthService.Application/Features/Roles/Handlers/CommandHandlers/RevokePermissionCommandHandler.cs|IRefreshTokenRepository|_refreshTokenRepository.RevokeAllByUserAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Roles/Handlers/CommandHandlers/RevokePermissionCommandHandler.cs|IRoleAssignmentVersionService|_versionService.IncrementAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Roles/Handlers/CommandHandlers/RevokePermissionCommandHandler.cs|IRolePermissionRepository|_rolePermissionRepository.RevokeAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Roles/Handlers/CommandHandlers/UpdateRoleCommandHandler.cs|IRoleAssignmentVersionService|_versionService.IncrementAsync|1
@@ -501,19 +501,17 @@ public sealed class ProductIdentityEntitlementReconciliationCommandContractTests
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/DeleteUserCommandHandler.cs|IUserRepository|_userRepository.SoftDeleteAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/ResendUserInvitationCommandHandler.cs|AdminPasswordReset|AdminPasswordReset.ResetAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/ResendUserInvitationCommandHandler.cs|IUserRepository|_userRepository.TryWriteChangesAsync|1
-    services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/RevokeRoleCommandHandler.cs|IRefreshTokenRepository|_refreshTokenRepository.RevokeAllByUserAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/RevokeRoleCommandHandler.cs|IRoleAssignmentVersionService|_versionService.IncrementAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/RevokeRoleCommandHandler.cs|IUserRoleRepository|_userRoleRepository.RevokeAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/SetAccountKindCommandHandler.cs|AccountKindWriter|_kindWriter.RecordAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/SetAccountKindCommandHandler.cs|IUserRepository|_userRepository.TryWriteChangesAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/SetTenantPasswordCommandHandler.cs|IRefreshTokenRepository|_refreshTokenRepository.RevokeLiveSessionsAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/SetTenantPasswordCommandHandler.cs|IUserRepository|_userRepository.TryWriteChangesAsync|1
-    services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/SetUserActiveStatusCommandHandler.cs|IRefreshTokenRepository|_refreshTokenRepository.RevokeAllByUserAsync|1
+    services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/SetUserActiveStatusCommandHandler.cs|IRefreshTokenRepository|_refreshTokenRepository.RevokeLiveSessionsAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/SetUserActiveStatusCommandHandler.cs|IUserQuotaClient|_quota.TryConsumeUserSeatAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/SetUserActiveStatusCommandHandler.cs|IUserRepository|_userRepository.TryWriteChangesAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/UpdateMyPreferencesCommandHandler.cs|IUserRepository|users.TryWriteChangesAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/UpdateUserCommandHandler.cs|AccountKindWriter|_kindWriter.RecordAsync|1
-    services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/UpdateUserCommandHandler.cs|IRefreshTokenRepository|_refreshTokens.RevokeAllByUserAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/UpdateUserCommandHandler.cs|IUserQuotaClient|_quota.TryConsumeUserSeatAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/UpdateUserCommandHandler.cs|IUserRepository|_userRepository.TryWriteChangesAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/Users/Services/AdminPasswordReset.cs|IRefreshTokenRepository|refreshTokens.RevokeLiveSessionsAsync|1
@@ -716,6 +714,34 @@ public sealed class ProductIdentityEntitlementReconciliationCommandContractTests
     services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/SupplierActorBindingRepository.cs|SupplierActorBinding|_bindings.ReplaceOneAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/SupplierActorBindingRepository.cs|User|_users.InsertOneAsync|1
     """;
+    // Owner correction 2026-12-16 (MOD-0360-FU02 DL-1, AUTH-0360FU02-DL1; record
+    // docs/records/decisions/2026-12/mod0360-fu02-owner-decisions-02.md — the two guard lists of this test corrected by hand,
+    // row by row; not a regeneration) — tenant session revocation, each write counted at its call site:
+    //   ADDED — IssuedSessionGuard refreshTokens.UpdateAsync ×1: a refresh refused by a revocation record rewrites the rotated
+    //     key's reason to the record's (a stale tab, not a theft: AC-43), through the tenant-filtered store.
+    //   ADDED — SessionRevocationWriter _revocations.CreateAsync ×1: the opening and closing user-level TokenRevocation records
+    //     (one call site, both phases).
+    //   ADDED — SessionRevocationWriter _refreshTokens.RevokeLiveSessionsAsync ×2: the live keys ended with the reason, and the
+    //     second key scan after the closing record.
+    //   ADDED — SessionAccessAuditWriter _rows.InsertOneAsync ×1: the write-once attempt / outcome rows of the new trail
+    //     (auth-oturum-erisim-gecmisi, path c); no update or delete member exists.
+    //   ADDED — TokenRevocationRepository _revocations.InsertOneAsync ×1: the record store (insert only; expiry by its TTL index).
+    //   CHANGED in FrozenWriterCalls (before → after):
+    //     IssuedSessionGuard refreshTokens.RevokeIfLiveAsync 1 → 2 (the tenant guard ends the key it refuses, as the platform
+    //       overload does);
+    //     SetUserActiveStatusCommandHandler _refreshTokenRepository.RevokeAllByUserAsync 1 → RevokeLiveSessionsAsync 1 (an
+    //       account already off: its keys ended WITH the reason "deactivated"; a real switch goes through the writer);
+    //     RevokePermissionCommandHandler _refreshTokenRepository.RevokeAllByUserAsync 1 → removed (per holder, through the writer);
+    //     RevokeRoleCommandHandler _refreshTokenRepository.RevokeAllByUserAsync 1 → removed (through the writer, "role-revoked");
+    //     UpdateUserCommandHandler _refreshTokens.RevokeAllByUserAsync 1 → removed (the switch-off through the writer).
+    //   What they never do: no Mongo transaction (sequential write, SQ-22); no role, permission or account is written by them.
+    private const string OwnerCorrection20261216SessionRevocationWriterCalls = """
+    services/Diten.AuthService/src/Diten.AuthService.Application/Features/Auth/Services/IssuedSessionGuard.cs|IRefreshTokenRepository|refreshTokens.UpdateAsync|1
+    services/Diten.AuthService/src/Diten.AuthService.Application/Features/SessionRevocation/Services/SessionRevocationWriter.cs|IRefreshTokenRepository|_refreshTokens.RevokeLiveSessionsAsync|2
+    services/Diten.AuthService/src/Diten.AuthService.Application/Features/SessionRevocation/Services/SessionRevocationWriter.cs|ITokenRevocationRepository|_revocations.CreateAsync|1
+    services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/SessionAccessAuditWriter.cs|SessionAccessAuditRow|_rows.InsertOneAsync|1
+    services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/TokenRevocationRepository.cs|TokenRevocation|_revocations.InsertOneAsync|1
+    """;
     private const string ApprovedDeclaredServiceClientWriterCalls = """
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/ServiceIdentityTokens/Registry/ServiceClientRegistryReconciler.cs|IServiceClientIdentityRepository|identities.CreateIfAbsentAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/ServiceIdentityTokens/Registry/ServiceClientRegistryReconciler.cs|IServiceClientTenantGrantRepository|grants.CreateIfAbsentAsync|1
@@ -740,7 +766,10 @@ public sealed class ProductIdentityEntitlementReconciliationCommandContractTests
         // e-sign repositories — SupplierAccessAuditWriter (as itself and as ISupplierAccessAuditWriter),
         // ISupplierAccessAuditReader, ISupplierActorBindingRepository. Nothing else in AddPersistence changed.
         // Before: C0687A38…9C03 (WP-AUTH-ADMIN-BOOTSTRAP-01 v1.1, below).
-        Assert.Equal("71EA2713D9AD0EBA0C3DBA45ADD0084BE05D27353257E5AA6EEB58EE8005ED9D", EntitlementReconciliationPlan.Hash(normal));
+        // owner correction 2026-12-16, MOD-0360-FU02 DL-1 (record docs/records/decisions/2026-12/mod0360-fu02-owner-decisions-02.md):
+        // three registrations added after the supplier block — ITokenRevocationRepository, ISessionAccessAuditWriter,
+        // ISessionAccessAuditReader (scoped). Nothing else in AddPersistence changed. Before: 71EA2713…ED9D (MOD-0360-FU01, above).
+        Assert.Equal("E2D11E65D7118066D1B715D7823C2D37F26A27D0D1D0F0CB0FD145E1CD77E28A", EntitlementReconciliationPlan.Hash(normal));
         var operational = File.ReadAllText(Path.Combine(root.FullName, "services/Diten.AuthService/src/Diten.AuthService.Api/Operational/EntitlementReconciliationOperationalMode.cs"));
         Assert.Contains("AddEntitlementReconciliationPersistence(configuration)", operational);
         foreach (var forbidden in new[] { "AddPersistence(", "EnsureIndexes", "DataSeeder", "AddHostedService", "AddMassTransit", "GrantModule", "UpsertSystemRole", "WebApplication.CreateBuilder" })

@@ -58,7 +58,10 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // CT kararı 2026-10-05 (görev talebi → takeover birleştirmesi): IssueServiceIdentityTokenCommand (İ5) — WP-GP-AUDIT-TRAIL-01 D3.
         // K2Debt 8 → 11: CT decision 2026-10-14 (WP-MVP1-AUDIT1, CT-DECISIONS.md) — the three MOD-0022 e-sign re-authentication
         // commands on the existing best-effort recorder until the write-once pattern (FU-0022-AUD-02).
-        ["Diten.AuthService"] = new(Debt: 18, Exceptions: 1, K2Debt: 11),
+        // Debt 18 → 17, K2Debt 11 → 8: CT decision SQ-7 (MOD-0360-FU02 DL-1, 2026-12-16, CT-DECISIONS.md) — trail
+        // auth-oturum-erisim-gecmisi (path c): RevokePermissionCommand leaves the known debt; DeleteUserCommand,
+        // AdminResetPasswordCommand and RevokeRoleCommand leave the K2 debt (SetUserActiveStatus / UpdateUser stay: FU-K).
+        ["Diten.AuthService"] = new(Debt: 17, Exceptions: 1, K2Debt: 8),
         // Main sync (2026-10-11): the Crm ledger shrank to 169 on main (the CT line never touched it).
         // measured 2026-11-09 (SYNC S0, merged code): main 169 − CRM-ACC-EDIT's Create / UpdateAccountCommand (audited
         // since 2026-10-21, out of the list) = 167; CRM-AUD-KN-01's 34 Knowledge commands were never in the list.
@@ -116,6 +119,11 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // commands write their attempt row ahead of the business write (create-if-absent), the outcome row in the SAME Mongo
         // transaction (K2 fail-closed), no update/delete member, read on the binding's own history endpoint. Path c.
         ("Diten.AuthService", "auth-tedarikci-erisim-gecmisi", "c", "ISupplierAccessAuditWriter.WriteAttemptOnceAsync"),
+        // CT decision SQ-7 (2026-12-16, MOD-0360-FU02 DL-1, CT-DECISIONS.md) — tenant session revocation: six commands write
+        // their attempt row through their own ISessionAccessAuditWriter field before any business write (unwritable → 503,
+        // nothing changes), the outcome row after the sequential flow; no update/delete member; read on
+        // GET api/users/{id}/access-history (auth.users.read) with a meta-audit row (undeliverable → 503). Path c.
+        ("Diten.AuthService", "auth-oturum-erisim-gecmisi", "c", "ISessionAccessAuditWriter.WriteAttemptOnceAsync"),
         ("Diten.MdmService", "mdm-merkezi-iletim", "b", "IAuditableCommand+IAuditMetadataProvider"),
         ("Diten.MdmService", "mdm-kisaltma-gecmisi", "c", "IProductAbbreviationHistoryRepository.AppendIfAbsentAsync"),
         // MOD-0220 §22.3.1 C (MDM-0220-DL1; approval-path decision Karar 3, 2026-11-19): the legacy approval backfill's receipt,
