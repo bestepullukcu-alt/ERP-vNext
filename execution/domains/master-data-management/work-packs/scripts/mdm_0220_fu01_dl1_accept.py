@@ -157,7 +157,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[5]
 SCRIPT = "execution/domains/master-data-management/work-packs/scripts/mdm_0220_fu01_dl1_accept.py"
 PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-0220-FU01-DL1-v1.4.md"
-TALIMAT = "MDM-0220-FU01-DL1-P v1.4 (v1.5 = yer tutucuları doldurulmuş dağıtım sürümü)"
+TALIMAT = "MDM-0220-FU01-DL1-P v1.4"  # dağıtılan doldurulmuş talimat v1.5 bu alanı aynen "P v1.4" taşır
 EVIDENCE_PREFIX = "docs/records/audits/2026-12/mdm-0220-fu01-dl1/"
 RUN_PREFIX = EVIDENCE_PREFIX + "accept-run-"     # v1.3: işçinin yazabildiği kanıt dizinleri (keşif raporu korunur)
 DISCOVERY_REPORT = EVIDENCE_PREFIX + "DISCOVERY-mod0220-fu01.txt"
