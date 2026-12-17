@@ -1,0 +1,15 @@
+{
+ "records_for_event": 1,
+ "test_records_total": "1",
+ "outcome": 2,
+ "failureReason": "e4-sample-failure",
+ "outbox": [
+  {
+   "_id": "719e39d7-ff8a-4fae-ab80-f49e5dd01d2d",
+   "Status": 3,
+   "Attempts": 0,
+   "LastError": null
+  }
+ ],
+ "verdict": "ge\u00e7ti"
+}

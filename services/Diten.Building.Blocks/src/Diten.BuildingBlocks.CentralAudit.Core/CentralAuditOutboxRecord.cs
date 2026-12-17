@@ -66,6 +66,27 @@ public sealed class CentralAuditOutboxRecord
 
     public DateTime CreatedAtUtc { get; set; }
 
+    /// <summary>
+    /// MOD-0021-FU03 DL-2 — null (or <c>Succeeded</c>) = today's meaning; <c>Failed</c> / <c>Denied</c>
+    /// (<see cref="CentralAuditFailureClass"/>) only on a refusal row, which is always a V2 row.
+    /// </summary>
+    public string? Outcome { get; set; }
+
+    /// <summary>MOD-0021-FU03 DL-2 — a bounded reason code (<c>^[A-Za-z0-9_.-]{1,64}$</c>); never a message or a stack.</summary>
+    public string? FailureReason { get; set; }
+
+    /// <summary>MOD-0021-FU03 DL-2 — the declaration's catalogued event name (<see cref="ICentralAuditEventName"/>); set = V2 row.</summary>
+    public string? EventName { get; set; }
+
+    /// <summary>
+    /// MOD-0021-FU03 DL-2 (§8 rolling deployment) — a row with a meaning an earlier version cannot send correctly (a refusal,
+    /// an event name). It is written only with the V2 statuses, which no earlier version's filter selects.
+    /// </summary>
+    internal bool IsV2() =>
+        (Outcome is not null && !string.Equals(Outcome, SucceededOutcome, StringComparison.Ordinal)) || EventName is not null;
+
+    internal const string SucceededOutcome = "Succeeded";
+
     internal CentralAuditOutboxRecord Copy() => (CentralAuditOutboxRecord)MemberwiseClone();
 }
 
@@ -94,5 +115,17 @@ public enum CentralAuditOutboxStatus
     /// not found" — or before a later step fails). A failed command has no central record, so the row is never delivered;
     /// it stays as local evidence next to the module's own history.
     /// </summary>
-    Abandoned = 4
+    Abandoned = 4,
+
+    /// <summary>
+    /// MOD-0021-FU03 DL-2 — <see cref="Pending"/> for a V2 row (a refusal, an event name). Only this version's dispatcher
+    /// reads it: a rolled-back earlier version filters on <see cref="Pending"/> and never sends it with today's meaning.
+    /// </summary>
+    PendingV2 = 5,
+
+    /// <summary>
+    /// MOD-0021-FU03 DL-2 — <see cref="AwaitingCommand"/> for a V2 row written in the command's transaction: confirmation and
+    /// the orphan release move it to <see cref="PendingV2"/> (never <see cref="Pending"/>), a failure to <see cref="Abandoned"/>.
+    /// </summary>
+    AwaitingCommandV2 = 6
 }

@@ -40,6 +40,8 @@ public static class CentralAuditCoreServiceCollectionExtensions
         services.AddScoped<ICentralAuditOutboxStore, MongoCentralAuditOutboxStore>();
         services.AddScoped<CentralAuditRecorder>();
         services.AddScoped<ICentralAuditTransaction>(sp => sp.GetRequiredService<CentralAuditRecorder>());
+        // DL-2: the service registers its ICentralAuditEventCatalog (none registered = every set empty).
+        services.AddScoped<CentralAuditEventCatalogGuard>();
         services.AddScoped<ICentralAuditCommandRunner, CentralAuditCommandRunner>();
 
         services.AddHttpClient(PlatformCentralAuditClient.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(15));

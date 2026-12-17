@@ -286,4 +286,7 @@
   <data name="Form_extended_release_tablet" xml:space="preserve"><value>uzatılmış salımlı tablet</value></data>
   <data name="Form_modified_release_capsule" xml:space="preserve"><value>değiştirilmiş salımlı kapsül</value></data>
   <data name="Form_ampoule" xml:space="preserve"><value>ampul</value></data>
+  <data name="ExtraTag" xml:space="preserve"><value>ekstra ürün</value></data>
+  <data name="AddUnplannedSearch" xml:space="preserve"><value>Ürün ara (en az 2 harf)</value></data>
+  <data name="AddUnplannedNoMatch" xml:space="preserve"><value>Eşleşen ürün yok.</value></data>
 </root>

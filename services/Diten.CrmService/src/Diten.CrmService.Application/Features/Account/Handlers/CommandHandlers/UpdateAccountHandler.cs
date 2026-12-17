@@ -14,7 +14,7 @@ namespace Diten.CrmService.Application.Features.Account.Handlers.CommandHandlers
 /// (<c>RemoveLogo</c> removes it); only the fields the command carries change — the code, the parent, the external
 /// references, the attributes, the creation stamp stay as stored.
 /// </summary>
-public sealed class UpdateAccountHandler : IRequestHandler<UpdateAccountCommand, Response<bool>>
+public sealed class UpdateAccountHandler : IRequestHandler<UpdateAccountCommand, Response<AccountUpdateResult>>
 {
     private readonly ITenantContext _tenant;
     private readonly IAccountRepository _accounts;
@@ -33,22 +33,22 @@ public sealed class UpdateAccountHandler : IRequestHandler<UpdateAccountCommand,
         _audit = audit;
     }
 
-    public async Task<Response<bool>> Handle(UpdateAccountCommand request, CancellationToken cancellationToken)
+    public async Task<Response<AccountUpdateResult>> Handle(UpdateAccountCommand request, CancellationToken cancellationToken)
     {
         if (_tenant.TenantId is not { } tenantId)
         {
-            return AccountErrors.Fail<bool>("Tenant context is required.", AccountErrors.TenantRequired, 400);
+            return AccountErrors.Fail<AccountUpdateResult>("Tenant context is required.", AccountErrors.TenantRequired, 400);
         }
 
         if (request.ExpectedVersion is not { } expectedVersion)
         {
-            return AccountErrors.Fail<bool>("expectedVersion (the version you read) is required.", AccountErrors.ExpectedVersionRequired, 400);
+            return AccountErrors.Fail<AccountUpdateResult>("expectedVersion (the version you read) is required.", AccountErrors.ExpectedVersionRequired, 400);
         }
 
         var account = await _accounts.GetByIdAsync(tenantId, request.Id, cancellationToken);
         if (account is null || account.TenantId != tenantId || account.IsDeleted)
         {
-            return AccountErrors.Fail<bool>("Account not found.", AccountErrors.NotFound, 404);
+            return AccountErrors.Fail<AccountUpdateResult>("Account not found.", AccountErrors.NotFound, 404);
         }
 
         if (account.Version != expectedVersion)
@@ -60,7 +60,7 @@ public sealed class UpdateAccountHandler : IRequestHandler<UpdateAccountCommand,
             _referenceValidator, request.AccountType, request.Status, request.AccountCategory, cancellationToken);
         if (referenceErrors.Count != 0)
         {
-            return AccountErrors.Fail<bool>(referenceErrors, 400);
+            return AccountErrors.Fail<AccountUpdateResult>(referenceErrors, 400);
         }
 
         account.AccountName = request.AccountName.Trim();
@@ -95,10 +95,12 @@ public sealed class UpdateAccountHandler : IRequestHandler<UpdateAccountCommand,
         }
 
         await _audit.PublishAsync(AccountAuditEvents.Update, tenantId, account.Id, account.AccountCode, cancellationToken);
-        return Response<bool>.Success(true);
+        // MOD-0149-FU01 DL-1 (K-FC-14): the version read only AFTER the conditional write landed — the store advanced it to
+        // expectedVersion + 1 (a lost race never reaches here: the store restores it and the edit is 409 above).
+        return Response<AccountUpdateResult>.Success(new AccountUpdateResult(account.Id, account.Version));
     }
 
-    private static Response<bool> VersionConflict()
-        => AccountErrors.Fail<bool>("The account was changed by someone else; reload it and apply your change again.",
+    private static Response<AccountUpdateResult> VersionConflict()
+        => AccountErrors.Fail<AccountUpdateResult>("The account was changed by someone else; reload it and apply your change again.",
             AccountErrors.VersionConflict, 409);
 }

@@ -57,6 +57,24 @@ public sealed class CreatePlannedVisitRequest
 
     /// <summary>WP-VW-W2 — true: an unplanned visit, today only (Source = unplanned).</summary>
     public bool? Unplanned { get; set; }
+
+    /// <summary>WP-VW-W4-FIX-e (§NE 1, additive) — an unplanned visit's optional products (at most 5).</summary>
+    public List<PlannedVisitProductRequest>? Products { get; set; }
+}
+
+/// <summary>WP-VW-W4-FIX-e — one product of a visit's product list: the MDM Global Product id and its role
+/// (<c>promo</c> / <c>non-promo</c>; none = the default).</summary>
+public sealed class PlannedVisitProductRequest
+{
+    public Guid ProductId { get; set; }
+    public string? Role { get; set; }
+}
+
+/// <summary>WP-VW-W4-FIX-e (§NE 2) — the visit's WHOLE extra product list (the plan products are never in it).</summary>
+public sealed class UpdatePlannedVisitExtraProductsRequest
+{
+    public List<PlannedVisitProductRequest>? Products { get; set; }
+    public int? ExpectedVersion { get; set; }
 }
 
 /// <summary>An edit. <c>VisitCode</c> and <c>PlanStatus</c> are absent: the code is never renamed, and the lifecycle
