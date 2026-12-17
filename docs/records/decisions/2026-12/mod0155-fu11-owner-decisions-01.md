@@ -3,7 +3,7 @@ status: kayıt — OD-1…OD-12 CT önerileriyle karara bağlandı (2026-12-15);
 decided: 2026-12-15
 module: MOD-0155
 work_package: MOD-0155-FU11 (CRM Business Clock (Tenant and Country Time Zone)) — taslak paket `execution/domains/commercial-suite/module-packs/MOD-0155-FU11-crm-business-clock.md`
-decision_ids: OD-1…OD-12 (KARAR 2026-12-15, CT önerisi aynen); K-FC-4 öne alındı (2026-12-15)
+decision_ids: OD-1…OD-12 (KARAR 2026-12-15, CT önerisi aynen); K-FC-4 öne alındı (2026-12-15); OD-2b, OD-6b, OD-9 değişikliği (2026-12-16)
 parent_record: `docs/records/decisions/2026-12/crm-mobile-faz-c-owner-decisions-01.md` (K-FC-4, satır 35)
 ---
 
@@ -48,7 +48,7 @@ yazılı kurallar artık sahip kararıdır.
 | OD-3 | Token'sız arka plan (gecikme e-postası) taraması | **A** — tarama yalnız token istemeyen halkaları kullanır; OD-1 A ile bu UTC'dir | Bakü temsilcisinin gecikme e-postası en çok ofset kadar (4 saat) geç gider, asla erken değil; şema değişmez | §3.2, §4.3, AC-20 |
 | OD-4 | Başkasının takvimine bakan yönetici | **A** — ziyaret başına kurallar ziyaretin kaynağının (temsilcinin) bölgesiyle, liste penceresi çağıranın bölgesiyle | Yöneticide koltuk okuma anahtarı yoksa zincir düşer (kiracı / UTC); 5xx yok | §3.2, AC-19 |
 | OD-5 | Platform / MDM sorulamazsa | **A** — zincir bir sonraki halkaya düşer; okuma da yazma da bu yüzden hata vermez | Ekranda hata yok; geri düşüş `crm.business_clock.fallback` uyarısıyla günlüğe yazılır | §3.2, §8, AC-3 |
-| OD-6 | Rapor teslim kilidi, yaz saati, dağıtım | **A** — yerel duvar saati (kilit her zaman yerel 00:00) | AZ'de kilit bugünkünden 4 saat erken düşer, dağıtım anında açık pencereler kısalır (kabul); dağıtım Bakü 04:00 sonrası | §3.3, AC-6, AC-17 |
+| OD-6 | Rapor teslim kilidi, yaz saati, dağıtım | **A** — yerel duvar saati (kilit her zaman yerel 00:00) | AZ'de kilit bugünkünden 4 saat erken düşer, dağıtım anında açık pencereler kısalır (kabul); dağıtım Bakü 04:00 sonrası — **dağıtım saati için bkz. OD-6b (2026-12-16)** | §3.3, AC-6, AC-17 |
 | OD-7 | Yanıt alan adları ve kapsamı; ekranda bölge etiketi | **A** — `today` + `timeZone`, üç okuma ucu, etiket yok | Yeniden planlama seçenekleri ve planlı ziyaret ayrıntısı alan taşımaz; yeni kullanıcı metni yok | §3.4, §11.4, AC-22, AC-27 |
 | OD-8 | Önbellek ve gecikme | **A** — yalnız istek kapsamlı önbellek; p95 artışı ölçülür | Eşik: çalışma alanı takviminde +300 ms; istekler arası önbellek yok | §3.1, §8 |
 | OD-9 | GMG kiracı saat dilimi ayarı | **Platform operatörü, mevcut Platform › Kiracılar düzenleme formuyla**; betikle veri yaması yok | GMG = `Asia/Baku` (Windows ana makinede `Azerbaijan Standard Time`); yürütme maddesi (aşağıda) | §18 — **geçersiz kısım, bkz. 2026-12-16 bölümü** |

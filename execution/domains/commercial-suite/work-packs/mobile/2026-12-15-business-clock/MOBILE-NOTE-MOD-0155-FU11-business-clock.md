@@ -1,6 +1,6 @@
 ---
 status: taslak — mobil ekibe HENÜZ İLETİLMEDİ
-updated: 2026-12-15 (OD-1…OD-12 sahip kararından sonra yeniden üretildi)
+updated: 2026-12-16 (OD-6b: yerel gece yarısı bütün ülkeler için; paketin Mobil notu bölümünden yeniden üretildi)
 audience: mobil ekip (Cihan) — Android, iOS
 source: MOD-0155-FU11 paketinin "Mobil notu" bölümü (`execution/domains/commercial-suite/module-packs/MOD-0155-FU11-crm-business-clock.md`, dal docs/crm/mod0155-fu11-pack-01)
 ---
@@ -14,7 +14,8 @@ source: MOD-0155-FU11 paketinin "Mobil notu" bölümü (`execution/domains/comme
 > **Neden:** AZ saha açılışında (kiracı GMG, Bakü UTC+4) sunucu "bugün"ü UTC'den hesaplıyor; Bakü'de gece 00:00–04:00
 > arasında bir önceki günde sanıyor (ziyaret başlatma, plansız ziyaret, "kaçırıldı" durumu, rapor süresi, hafta durumu).
 > Sahip bu konuyu "Faz G"den öne aldı (2026-12-15). Açık sorular (alan adları dahil) sahip tarafından karara bağlandı
-> (2026-12-15, `docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md`); paket değişirse not yeniden üretilir.
+> (2026-12-15, `docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md`); 2026-12-16'da sahip kuralı bütün GMG
+> ülkelerine genişletti (OD-6b: TR, AZ, BY, GE, UZ, TM, KZ, UA, ES, PL — her temsilci kendi ülkesinin yerel günüyle). Paket değişirse not yeniden üretilir.
 
 ## Maddeler
 
