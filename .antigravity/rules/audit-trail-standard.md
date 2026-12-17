@@ -147,19 +147,25 @@ tamamlanır ve eksik kayıt yalnız uygulama günlüğünde bir uyarı satırıd
 | olay sınıfı | kabul edilen | durum |
 |---|---|---|
 | Kişisel verinin toplu dışa aktarımı | Kayıt yoksa işlem yok (fail-closed) | **uygulanıyor** |
-| Kimlik, rol/izin, kiracı durumu, GxP kaydı (belge, imza, sapma, eğitim, kalite olayı), KVKK özel nitelikli veri | **Kayıt yoksa işlem yok (fail-closed) — sahip kararı 2026-10-02 (K2).** Kayıt ile iş verisi BİRLİKTE yazılır (aynı işlem ya da işlem-içi outbox); kayıt yazılamıyorsa komut başarısız olur ve kullanıcı "şu an yapılamadı" cevabını alır. "En iyi çaba" bu sınıfta kabul edilmez. **Bu sınıftaki her YENİ komut böyle doğar**; pakette yazma hatası davranışı açıkça yazılır ve testi vardır. Mevcut komutların bu davranışa geçirilmesi borçtur: defterde `## K2 borcu` bölümünde izlenir (sayısı testte sabit) ve ayrı iş paketleriyle kapatılır (bugün bu sınıfın hiçbir yolu fail-closed değil). **Bugün hiçbir yol bunu teslim etmiyor — uyulabilir yol §4.4.** | karar verildi · teslim eden yol YOK (§4.4) |
+| Kimlik, rol/izin, kiracı durumu, GxP kaydı (belge, imza, sapma, eğitim, kalite olayı), KVKK özel nitelikli veri. **Inventory recall + karantina** komutları GxP kalite olayıdır (sahip kararı, Ali 2026-12-17) | **Kayıt yoksa işlem yok (fail-closed) — sahip kararı 2026-10-02 (K2).** Kayıt ile iş verisi BİRLİKTE yazılır (aynı işlem ya da işlem-içi outbox); kayıt yazılamıyorsa komut başarısız olur ve kullanıcı "şu an yapılamadı" cevabını alır. "En iyi çaba" bu sınıfta kabul edilmez. **Bu sınıftaki her YENİ komut böyle doğar**; pakette yazma hatası davranışı açıkça yazılır ve testi vardır. Mevcut komutların bu davranışa geçirilmesi borçtur: defterde `## K2 borcu` bölümünde izlenir (sayısı testte sabit) ve ayrı iş paketleriyle kapatılır (bugün K2 sınıfında `ICentralAuditRegulated` kullanan komut yok). **Mekanizma var: ortak iletici işlem-içi outbox ve `ICentralAuditRegulated` ile (§4.4); K2 sınıfı komut onu henüz tam kullanmıyor.** | karar verildi · mekanizma var, tam kullanan K2 komutu YOK (§4.4) |
 | Diğer iş kayıtları ve yapılandırma | En iyi çaba, **ama sessiz değil**: düşmeyen kayıt uyarı olarak loglanır ve sayılabilir olur | ⚠ **AÇIK — yol `b` bunu sağlamıyor.** Anahtar / adres boşken iletim atlanıyor ve MDM'de bu `LogDebug`: kayıt düşmüyor, uyarı da yok. Yol `a` sağlıyor (uyarı logu). Düzeltme üretim kodu ister; bu standart yalnız adını koyar. |
 
 **4.4 · K2'nin uyulabilir yolu — bugün ne yapılır**
 
-Karar net: kimlik / yetki / kiracı durumu / GxP / KVKK-özel sınıfında kayıt yazılamazsa işlem durur. Ölçüm de net:
-**bugün hiçbir yol bunu sağlamıyor.**
+Karar net: kimlik / yetki / kiracı durumu / GxP / KVKK-özel sınıfında kayıt yazılamazsa işlem durur. Ölçüm (2026-12-17):
+**mekanizma Platform dışında var, ama K2 sınıfı hiçbir komut onu tam kullanmıyor.** Ortak iletici
+(`Diten.BuildingBlocks.CentralAudit`, `RequireEnlistment = true`) kaydı iş verisiyle aynı Mongo işlemine yazar; kayıt
+yazılamazsa işlem geri alınır (Inventory, SupplyChain, Procurement). FU03 DL-2 ile `ICentralAuditRegulated` komutu kayda
+alınmadan başarı dönmez ve reddi `Failed` / `Denied` olarak yazar. Bu servislerden K2 sınıfı sayılan yalnız Inventory recall +
+karantina komutlarıdır (Ali 2026-12-17; 47 komut, kategori bugün `MasterData`); bunlar `ICentralAuditRegulated`'a henüz geçmedi
+(Inventory hattında ayrı iş; o güne kadar K2 borcu). `ICentralAuditRegulated` uygulayan üretim komutu yok; Platform ve Auth'taki
+K2 sınıfı komutlar bu yolda değil.
 
 | yol | neden sağlamıyor |
 |---|---|
 | `a` `AuditBehavior` | Kayıt handler'dan **sonra** kuyruğa yazılır; hata komutu durdurmaz. Durduran dal `CriticalCategories`'tir ve **boş kalmalıdır**: işlem bütünlüğü yokken doldurmak, iş verisi yazılmış bir komutu "başarısız" gösterir (`AuditBehaviorOptions.cs` uyarısı). |
 | işlem içi (`ITransactionOwnedAuditCommand`) | Tasarım olarak doğru yol — kayıt iş verisiyle aynı işlemde. Ama `aday`: dev'de bu yoldan teslim edilmiş tek kayıt yok (K1), ve `AuditBehavior` yalnız 17 adlık sabit bir listeyi kabul ediyor. |
-| `b` iletim | En iyi çaba; anahtar boşken hiç denenmiyor. |
+| `b` iletim (Platform dışı) | Ortak iletici `RequireEnlistment = true` ile kaydı iş işlemine yazar (fail-closed kayıt, merkeze sonra iletilir); K2 sınıfı komut için `ICentralAuditRegulated` gerekir — bugün uygulayan komut yok. `RequireEnlistment` kapalı serviste (CRM) en iyi çaba. |
 
 Bu yüzden K2 sınıfı bir komut için kural şudur:
 
@@ -181,7 +187,7 @@ bir kapı yoktur: K2 sınıfı komut ya kapalı-başarısızdır, ya K2 borcunda
 | yol | ne | ne zaman | komutta ne görünür |
 |---|---|---|---|
 | **a** | Platform içi: komut `IAuditableCommand` + `IAuditMetadataProvider` taşır; `AuditBehavior` yazar | Komut `Diten.Platform` içindeyse — **başka seçenek aranmaz** (K2 sınıfı ise §4.4) | komut türünün taban listesinde iki arayüz |
-| **b** | Başka servisten merkezi günlüğe iletim: işaret + pipeline davranışı + `POST /api/internal/audit/append` | Yalnız iletici **gerçekten merkezi günlüğe yazıyorsa**. Bugün: MDM (tüzel kişi komutları) ve Auth (kullanıcı olayları). Diğer servisler için aşağıdaki K4 kararı | işaret, ya da handler'ın çağırdığı yazma üyesi |
+| **b** | Başka servisten merkezi günlüğe iletim: işaret + pipeline davranışı + `POST /api/internal/audit/append` | Yalnız iletici **gerçekten merkezi günlüğe yazıyorsa**. Bugün: MDM (tüzel kişi komutları), Auth (kullanıcı olayları) ve ortak ileticiyle CRM, Inventory, Procurement, SupplyChain. Diğer servisler için aşağıdaki K4 kararı | işaret, ya da handler'ın çağırdığı yazma üyesi |
 | **c** | **Eşdeğer iz:** modülün kendi değişmez, kullanıcıya gösterilen geçmişi | Yalnız aşağıdaki **beş koşulun hepsi** sağlanıyorsa ve Control Tower izi kabul etmişse | handler'ın çağırdığı yazma üyesi (`Tip.Metot`) |
 
 **Yazıcı izinde kanıt bir ÇAĞRIDIR.** Defterdeki belirteç `Tip.Metot` biçimindedir ve handler o yazma üyesini
@@ -190,10 +196,14 @@ yazmayan handler da anar.
 
 **K4 — KARAR (Control Tower, 2026-10-02): ortak iletici.** Denetim izi olmayan on serviste (CRM, HumanCapital, HCM,
 EnterpriseStrategy, PPM, Procurement, TalentEcosystem, DevEnablement, ManagementGovernance, PVG) hedef tek bir ortak
-iletici ve işaret arayüzüdür; `Diten.Building.Blocks` içinde durur ve ayrı bir iş paketiyle gelir.
+iletici ve işaret arayüzüdür; `Diten.Building.Blocks` içinde durur. **Geldi:** BL-501 (2026-10-14,
+`Diten.BuildingBlocks.CentralAudit`), MOD-0021-FU03 DL-1/DL-2 ile genişledi. Bağlı servisler: CRM, Procurement (bu
+listedeki on servisten) ve Inventory, SupplyChain.
 
 - Servis başına MDM kalıbını **kopyalamak YASAKTIR** (yedi ayrı davranış, yedi ayrı kusur).
-- O paket gelene kadar bu on serviste **yeni yazma komutu = engelli, Control Tower'a yaz.** Geçici kopya yok,
+- Ortak ileticiyi pipeline'ına bağlamamış serviste **yeni yazma komutu = engelli, Control Tower'a yaz.** Bugün bu
+  listeden bağlanmamış sekiz servis: HumanCapital, HCM, EnterpriseStrategy, PPM, TalentEcosystem, DevEnablement,
+  ManagementGovernance, PVG (sahip kararı, Ali 2026-12-17). Geçici kopya yok,
   borç satırı yok, "şimdilik kendi günlüğümüze yazalım" yok.
 - Mimari testi işareti ve pipeline davranışını `Diten.Building.Blocks` içinde tanımlıysa da tanır; davranışın
   **kaydı** ise servisin kendisinde aranır — paylaşılan bir davranışı pipeline'ına eklemeyen servis hiçbir şey yazmaz.
