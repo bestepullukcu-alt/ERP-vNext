@@ -16,8 +16,13 @@ parent_module: MOD-0033
 consumers: MOD-0024-FU02 (Diten.Platform, DL-6 şirket adı okuyucusu) / alıcı Diten.MdmService (MDM iç bağlantı işi)
 ---
 
-# MOD-0033-FU05 — Platform Legal Entity Name MDM Reference Client (rev 1)
+# MOD-0033-FU05 — Platform Legal Entity Name MDM Reference Client (rev 1.1)
 
+> **Sürüm: rev 1.1 (2026-12-17) — onaysız.** rev 1 (sha256 `ea28cef4…`, commit `9717f5923`) üzerindeki bağımsız incelemenin
+> (`docs/records/reviews/MOD-0033-FU05/2026-12-17-ea28cef4.md`, sonuç KOŞULLU) beş bulgusunu kapatır; kapanış tablosu en sonda
+> ("Revizyon notu — rev 1.1"). Künye, tek dilim ve K-1…K-4'ün CT önerileri değişmedi. Bu sürüm de onaysızdır; rev 1 üzerindeki
+> inceleme bu sürümü kapsamaz, yeni sha256 üzerinde yeniden inceleme gerekir.
+>
 > **ONAY YOK — KOD İZNİ YOK.** Künyeye `ready-for-dev` yazıldı, çünkü onay aracı `status: draft` künyeli sürüme yazılan
 > onay satırını kod izni saymaz (S-49; FU04 rev 3.2 notu). Bu sürüm hiçbir kodu yetkilendirmez. Kod için hepsi gerekir:
 > 1. bağımsız inceleme (CT-APR-02; yazandan ayrı, ipucusuz, salt okunur) ve `execution/approvals/reviews.tsv` satırı;
@@ -31,9 +36,10 @@ consumers: MOD-0024-FU02 (Diten.Platform, DL-6 şirket adı okuyucusu) / alıcı
 >
 > **Dayanak (aktarılan).** 2026-12-17'de CT · Destek, Ali'ye (Auth sahibi) şu soruyu sordu: "G1 (Ek A) Platform mevcut MDM
 > okuyucu listesine yalnız tüzel kişi adı için eklenir (Auth sahibi sözü — Ali)". Cevap: «Üçü de önerin gibi». Bu söz yön
-> verir; **paket onayı değildir**. Sözün depoda karar kaydı yok (`git grep -n "Üçü de önerin gibi" -- docs execution` →
-> bu dalda (HEAD `27eea69e0`; `origin/main`'de değil) yalnız onay dosyasının 172. satırı, başka bir paketin, MOD-0018-FU27'nin satırı; 12-17 karar kaydı
-> `ct-owner-decisions-2026-12-17-01.md` (`eb0224d3e`) G1'i içermiyor). Kayıt K-5'tir.
+> verir; **paket onayı değildir**. Sözün karar kaydı **karar kaydı 01**'dir:
+> `docs/records/decisions/2026-12/mod-0033-fu05-decisions-01.md` (bu paketle aynı commit, `9717f5923`). Kayıt soruyu ve cevabı
+> aynen, aktaranı (CT · Destek), kapsamı ("yalnız tüzel kişi adı için") ve bu sınırın MDM izin listesinde uygulanacağını
+> (karar 3) yazar; onay satırı değildir. K-5 bu kayıtla kapandı (rev 1.1, F-4).
 >
 > **İhtiyacın kaynağı (ölçüldü, `d024b600d`).** MOD-0024-FU02 r15 karar 2 (a): Platform şirket adını MDM'den kendi hizmet
 > kimliğiyle okur, kullanıcıya ek yetki gerekmez (`MOD-0024-FU02-task-request-screen.md:188`). Aynı satır: "**Auth sahibinin
@@ -47,14 +53,18 @@ consumers: MOD-0024-FU02 (Diten.Platform, DL-6 şirket adı okuyucusu) / alıcı
 > **DCP-002 kanıtı.** Paket yazarı 2026-12-17'de koştu:
 > `python3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0033-FU05 --name "Platform Legal Entity Name MDM Reference Client" --parent MOD-0033`
 > → `OK  MOD-0033-FU05: proven against Blueprint/registry.` (çıkış 0). Keşif:
-> `--discover "platform legal entity name mdm service identity"` → çıkış 3 ("inceleme gerekli"), `rapor-sha256
-> 055ef28d05e063aefaa8c1a1d06797af91905cb2228592605f8a22c237d20a3e`, HEAD `27eea69e0`. Bulguların okunuşu: `sor` MOD-0220
+> `--discover "platform legal entity name mdm service identity"` → çıkış 3 ("inceleme gerekli"). Rapor depodadır:
+> `docs/records/audits/2026-12/mod-0033-fu05/DISCOVERY.txt` (1181 satır). Raporun son satırı `rapor-sha256:
+> de85f3316056f901d4b00454c04cb3c3ade232f274b53c35d00d002bc9788022`; kendi HEAD satırı (13. satır) `depo HEAD
+> c42d90f9dcc5a620515dde4b4a26a7e5ce5de956` (bu dalın atası). rev 1'deki `055ef28d…` / `27eea69e0` değerleri depoda olmayan
+> önceki bir koşunundu; kanıt depodaki rapordur (rev 1.1, F-4). Bulguların okunuşu: `sor` MOD-0220
 > (tüzel kişi kaydının sahibi) = **üretici** (MDM tüzel kişi verisi), mükerrer değil; `sor` MOD-0289 = sözcük eşleşmesi
 > (banka); registry MOD-0018-FU21/FU22, MOD-0290-FU03, MOD-0220-FU01, MOD-0362-FU03 = tüzel kişi kapsamı ya da kısa kod
 > işleri, hizmet kimliği eşleşmesi değil; paketler MDM-027, CAND-CAP-0008-FU03 aynı neden; gateway `legal-entities`/`mdm` →
 > 5059 = alıcı servis; görevler Q363…Q486, TRM-14 = MVP-6 tüzel kişi ve kısa kod işleri. Hiçbiri `Diten.Platform` ×
-> `TRUSTED_MDM_REFERENCE_CONSUMER` eşleşmesini yapmıyor. Aracın kendi `EKSİK` satırları: itilmemiş dallar ve commit
-> edilmemiş işler görülmedi. Kayıtta `MOD-0033-FU05` satırı yok (`grep -n "MOD-0033-FU05" execution/registries/module-id-registry.md` → 0; K-1).
+> `TRUSTED_MDM_REFERENCE_CONSUMER` eşleşmesini yapmıyor. Aracın kendi `EKSİK` satırları (raporun 59-62. satırları, dört):
+> bu makinede olmayan ya da son fetch'ten sonra itilen dallar, commit edilmemiş ya da başka makinedeki işler, kayıtlı olmayan
+> görev kaynakları görülmedi; paketlerin iş kapsamı okunmadı (dosya adından eşleşti). Kayıtta `MOD-0033-FU05` satırı yok (`grep -n "MOD-0033-FU05" execution/registries/module-id-registry.md` → 0; K-1).
 >
 > **Golden Reference kararı.** Slim de Compact da değil. Yalnız arka uç güvenlik politikası; sayfa, DataTable, form, rota
 > yok. `shell: none`, `golden_reference: none`, `form_field_count: 0`, liste olmadığı için `data_mode` yok (FU03, FU04 gibi).
@@ -63,6 +73,8 @@ consumers: MOD-0024-FU02 (Diten.Platform, DL-6 şirket adı okuyucusu) / alıcı
 > (`git rev-list --left-right --count HEAD...origin/main` → `23 0`). `git diff --stat b33340d11 HEAD -- services/Diten.AuthService
 > services/Diten.Platform services/Diten.MdmService` → boş: buradaki her kod atfı main ile aynıdır. Her `dosya:satır` numaralı
 > okuma ya da `grep -n` ile okundu. Hiçbir şey derlenmedi, koşulmadı. **(aktarılan)** işaretli metin ölçülmedi.
+> **rev 1.1 tabanı:** HEAD `0ac72915c`, `origin/main` `b33340d11` (`34 0`); aynı `git diff --stat` yine boş. rev 1.1'de eklenen
+> her kod atfı bu HEAD'de `git grep -n` ya da numaralı okumayla ölçüldü.
 
 ## Module Summary
 
@@ -284,13 +296,16 @@ kodunda hata ya da Platform sürecinin ele geçirilmesi (kimlik bilgisi çalınm
 | T-3 | Jeton başka alıcıya sunulur (Platform'un kendisi, Satın Alma) | Platform: tam hedef kitle + `service_name = Diten.MDM` (`TrustedServiceTokenValidationExtensions.cs:17-30`, `:224-225`, `:309`, `:331-332`) → iki kez düşer. Satın Alma alıcısı yalnız `TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER` kabul edecek (FU04 §2) | Bir hedef kitle = bir alıcı; FU05 yeni hedef kitle açmaz | — (var olan) |
 | T-4 | Platform başka bir hedef kitle alır (denetim, iş akışı, referans verisi, tedarikçi uygunluğu) ve Platform'un kendi alıcılarına ya da Satın Alma'ya gider | Tablo Platform'a hiçbir çift vermiyor | Kapalı tablo + işleyici eşitlik denetimi + imzalayıcı + kayıt + işletim denetimi (AC-1, AC-2, AC-7, AC-8) | Auth (bu paket) |
 | T-5 | Büyük/küçük harf ya da önek oyunu (`diten.platform`, `Diten.PlatformService`) | Ordinal tam eşleşme (`:57-59`) | AC-3, sabotajlı | Auth (bu paket) |
-| T-6 | **Kiracılar arası sızma:** Platform bütün kiracılara hizmet eder; birçok kiracı için izni olan Platform, A kiracısına hizmet ederken B için jeton isteyebilir. Auth bunu ayırt edemez: B için izin varsa B jetonu verir | Bugün izin yok | (1) İzin sayısı en azda tutulur: kiracı başına liste, yalnız pilot kiracı (K-3); (2) Platform istemcisi kiracıyı yalnız `ITenantContext`'ten alır ve kiracı parametresi kaldırılınca kırmızıya dönen test (MOD-0024-FU02 ölçüt 36, `:162`); (3) MDM jetonun kiracısını yetkili sayar, başka kiracının kimliği "bulunamadı" (ölçüt (c)) | DL-6 (Platform), MDM işi, Auth sahibi (K-3) |
-| T-7 | **Kimlik bilgisi çalınması:** Platform en yetkili servistir | Sır yalnız Platform'un sır deposunda; jeton 300 s; döndürme FU02 Bölüm E (Development'ta işletim koşucusu, İA-1) | Patlama yarıçapı = MDM izin listesinin Platform'a verdiği uç grupları × izinli kiracılar. T-1 (a) ve T-6 (1) bu yarıçapı "yalnız ad, yalnız izinli kiracılar"a indirir. Ham sır repoya, günlüğe ve rapora girmez | Ortam sahibi, MDM işi |
-| T-8 | **Platform içinde kapsam kayması:** başka bir Platform özelliği (örn. kısa kod okuyucusu, `MdmLegalEntityShortCodeReader.cs`) aynı `svc-platform` kimliğini MDM'nin başka verisi için kullanmak ister | Auth hangi Platform özelliğinin çağırdığını göremez (jeton istemci başına) | MDM izin listesinde yeni uç grubu = MDM paket revizyonu + MDM sahibi onayı; Platform'da ikinci kullanım = o özelliğin paketinde onay. Bu paket "G1 = yalnız tüzel kişi adı" sözünü kayda geçirir (K-5) | MDM sahibi, Platform paket sahipleri |
+| T-6 | **Kiracılar arası sızma:** Platform bütün kiracılara hizmet eder; birçok kiracı için izni olan Platform, A kiracısına hizmet ederken B için jeton isteyebilir. Auth bunu ayırt edemez: B için izin varsa B jetonu verir | Bugün izin yok | (1) İzin sayısı en azda tutulur: kiracı başına liste, yalnız pilot kiracı (K-3); (2) Platform istemcisi kiracıyı yalnız `ITenantContext`'ten alır ve kiracı parametresi kaldırılınca kırmızıya dönen test (MOD-0024-FU02 ölçüt 36, `:162`); (3) MDM jetonun kiracısını yetkili sayar, başka kiracının kimliği "bulunamadı" (ölçüt (c)); (4) **DL-6'nın jeton önbelleği ve ad önbelleği kiracı anahtarlıdır:** jeton önbelleğinin anahtarı en az `(tenant_id, audience)`, ad önbelleğinin anahtarı en az `(tenant_id, tüzel kişi kimliği)`; A kiracısı için alınmış jeton ya da okunmuş ad B kiracısının isteğine asla dönmez. Bu, DL-6'nın kabul ölçütü olarak beklenir (anahtardan kiracı çıkarılınca kırmızıya dönen test); bu paket yazmaz (XMC-001) | DL-6 (Platform), MDM işi, Auth sahibi (K-3) |
+| T-7 | **Kimlik bilgisi çalınması:** Platform en yetkili servistir | Sır yalnız Platform'un sır deposunda; jeton 300 s; döndürme FU02 Bölüm E (Development'ta işletim koşucusu, İA-1) | Patlama yarıçapı = MDM izin listesinin Platform'a verdiği uç grupları × izinli kiracılar. T-1 (a) ve T-6 (1) bu yarıçapı "yalnız ad, yalnız izinli kiracılar"a indirir. Ham sır repoya, günlüğe ve rapora girmez. Döndürme Development dışında yok (Ölçülemeyenler); canlıdan önceki yolu K-2'ye bağlıdır (T-7b) | Ortam sahibi, MDM işi |
+| T-7b | **İptal (acil kapatma) yok:** kimlik bilgisi çalınır ya da kötüye kullanılırsa `svc-platform`'u hemen kapatacak bir Auth yolu bulunmalı | **Bugün Auth'ta iptal yolu yok (ölçüldü):** `git grep -n "IsRevoked =" -- services/Diten.AuthService/src services/Diten.AuthService/tools` → 0 sonuç; `git grep -n "IsEnabled = false" -- …` (aynı yollar) → 0 sonuç; `Set(x => x.IsRevoked` / `Set(x => x.IsEnabled` → 0 sonuç. Kod iptal edilmiş kimliği ve kapatılmış izni **okur** ve onurlandırır (`IssueServiceIdentityTokenHandler.cs:57`; `ServiceClientTenantGrantRepository.cs:22`; uzlaştırıcı onları olduğu gibi bırakır, `ServiceClientRegistryReconciler.cs:14-18`, `:240-247`) ama onları **yazan** kod yok: uzlaştırıcı yalnız ekler, bildirgeyi silmek hiçbir şeyi değiştirmez (`:17`); işletim koşucusu yalnız okur ya da döndürür ve yalnız Development'ta çalışır (İA-1 tablosu). Doğrudan Mongo yazımı onaylı bir yol değildir (Protected Paths) | **Acil kapatmanın iki yolu, sahipleriyle:** (1) **Auth sahibi:** DL-1 çiftini geri alan değişiklik + Auth'un yeniden dağıtımı. Aynı anda o ortamın `svc-platform` bildirgesi Auth yapılandırmasından çıkarılır (ortam sahibi; canlıda yayın Beste'dedir), yoksa kayıt doğrulayıcısı açılışı durdurur (`ServiceClientRegistryValidator.cs:43-44`). Sonuç: işleyici yeni jeton vermez (`IssueServiceIdentityTokenHandler.cs:77`); kalıcı kimlik ve izinler Mongo'da kalır, bu yüzden çift yeniden açılmadan önce kimlik bilgisi döndürülmelidir. (2) **MDM sahibi:** Platform'u MDM izin listesinden çıkarmak (ad uç grubunda Platform ✔ → —); jeton verilmeye devam eder ama MDM her uçta 403 döner. Bu yolun kod mu yapılandırma mı olduğu MDM iç bağlantı işinin paketinde belirlenir (Ölçülemeyenler). **İki yolda da** önceden verilmiş jetonlar süreleri dolana dek (≤ 300 s, `ServiceIdentityTokenIssuer.cs:14`) geçerlidir; MDM tasarımında `jti` tekrar önbelleği yok (FU08 K-12). **Canlıdan önce:** Development dışında iptal ve döndürme yolu ayrı bir Auth işiyle kurulmuş ve sınanmış olmalıdır; K-2'nin canlı kolu buna bağlıdır (Açık kararlar altındaki not). FU05 bu yolu eklemez (Runtime Constraints: "iptal eden … kod eklenmez") | Auth sahibi (yol 1, canlı öncesi Auth işi), ortam sahibi (bildirge), MDM sahibi (yol 2) |
+| T-8 | **Platform içinde kapsam kayması:** başka bir Platform özelliği (örn. kısa kod okuyucusu, `MdmLegalEntityShortCodeReader.cs`) aynı `svc-platform` kimliğini MDM'nin başka verisi için kullanmak ister | Auth hangi Platform özelliğinin çağırdığını göremez (jeton istemci başına) | MDM izin listesinde yeni uç grubu = MDM paket revizyonu + MDM sahibi onayı; Platform'da ikinci kullanım = o özelliğin paketinde onay. "G1 = yalnız tüzel kişi adı" sözü karar kaydı 01'dedir (`docs/records/decisions/2026-12/mod-0033-fu05-decisions-01.md`; K-5 kapandı) | MDM sahibi, Platform paket sahipleri |
 | T-9 | Yanlış birleştirilmiş politika (paralel dal, "MDM × her şey" ya da joker geri gelir) | Tablo tam, kapalı | Bir seferde bir değişiklik kuralı (Dependencies) + birleşme tabanına göre tam küme testi (AC-1, AC-9) | Auth (bu paket) |
 | T-10 | Bildirge hatası (yanlış hedef kitle, yanlış hizmet adı) | Doğrulayıcı açılışı durdurur, yalnız giriş sırası ve alan adı yazılır, değer yazılmaz (`ServiceClientRegistryValidator.cs:79-81`) | AC-7 | Auth (var olan) |
 
-Kalan risk (kabul edilmesi gereken, sahibin bilgisine): T-1 ve T-6'nın kapanışı Auth dışındadır. Bu paket onaylansa da,
+Kalan risk (kabul edilmesi gereken, sahibin bilgisine): T-1 ve T-6'nın kapanışı Auth dışındadır. T-7b: bugün acil kapatma
+yalnız yeniden dağıtım (Auth) ya da MDM izin listesi değişikliğiyle olur, anında değildir; Development dışında iptal ve döndürme
+yolu yoktur. Bu paket onaylansa da,
 MDM iç bağlantı işi ölçüt (a)–(c) ile main'e girmeden ve DL-6 ölçüt 36 ile kabul edilmeden İA-1 hiçbir ortamda
 koşulmamalıdır (K-2 önerisi).
 
@@ -324,17 +339,53 @@ Oluşturma yolu FU02 F.1 kayıt defteridir.
 2. Ortam sahibi üreteci koşar: ham sır sahibe özel dosyaya, özet + sürüm ekrana. Ham sır repoya, sohbete, rapora girmez.
 3. Ortam sahibi Auth yapılandırmasına **git dışında** (ortam değişkeni ya da sır deposu; repodaki `appsettings*.json` değil) bir
    giriş ekler: `ClientCode = svc-platform`, `ServiceName = Diten.Platform`, `AllowedAudience = TRUSTED_MDM_REFERENCE_CONSUMER`,
-   özet, sürüm, `Tenants = [K-3 kiracıları]`. CT girişin metnini özetsiz hazırlar.
+   özet, sürüm, `Tenants = [K-3 kiracıları]`. CT girişin metnini özetsiz hazırlar. **Şartlar (rev 1.1, F-2):**
+   - **Boş bir sıra numarası.** Giriş, o ortamın hiçbir yapılandırma kaynağında kullanılmayan bir dizi sırasına yazılır
+     (ör. `ServiceClientRegistry__Clients__1__ClientCode`, `…__Clients__1__Tenants__0`). Yerel Development'ta `Clients__0__`
+     doludur: `DevTrustBootstrapCommand.cs:265-277` aynı bölüme `diten-mdm-workflow` girişini (`:24`; `Diten.MDM` /
+     `TRUSTED_WORKFLOW_CONSUMER`, `:27-28`) dizinin ilk öğesi olarak `appsettings.Development.local.json`'a (`:23`) yazar.
+     Ortam sahibi, girişi yazmadan önce o ortamda dolu sıra numaralarını sayar.
+   - **Kiracı listesi tam yazılır.** `Tenants__0__` … `Tenants__n-1__` K-3 listesinin her kiracısı için, aynı kaynakta ve
+     aynı sıra numarasının altında yazılır; o sıra numarasının altında başka kaynaktan gelen öğe kalmaz.
+   - **Gerekçe (ölçüldü):** .NET yapılandırması dizileri sıra numarasıyla, anahtar anahtar birleştirir ve sonraki kaynak
+     öncekini ezer; ortam değişkenleri ve komut satırı yerel ayar dosyasının önüne geçer (`services/Diten.AuthService/src/Diten.AuthService.Api/Program.cs:29-32`
+     notu: "user secrets, environment variables and the command line still win"). Kayıt bölümü sıra numaralarını
+     `GetChildren()` ile okur (`ServiceClientRegistryStartup.cs:54`, `:61`, `:72`), bu yüzden boşluklu sıra (yalnız `1`)
+     ayrı bir giriş olarak okunur. `Clients__0__` ile yazılan giriş yerel MDM girişinin alanlarını ezer (MDM girişi kaybolur)
+     ve dosyadaki fazla `Tenants` öğeleri sessizce `svc-platform`'a geçer: istenmeyen kiracı izni (T-6).
 4. Ham sır yalnız Platform'un sır deposuna kurulur (anahtar adları DL-6'nındır; bu paket yazmaz).
 5. Auth yeniden başlatılır.
 6. CT'nin salt okur kontrolleri (kanıt, ölçüt değil): açılış bildirimleri kimliği ve her kiracı iznini yalnız istemci koduyla
-   gösterir; çıktıda özet, sır ya da jeton metni yok; `authAuditLogs`'ta iki olay türü `svc-platform` için var; Development'ta
+   gösterir; **girişten sonraki ilk açılışta "granted service client svc-platform for tenant …" bildirimlerinin sayısı K-3
+   listesindeki kiracı sayısına tam eşittir ve kiracı kümesi K-3 listesiyle aynıdır** (`ServiceClientRegistryReconciler.cs:234-235`;
+   fazla bildirim, sıra numarası çakışmasının ya da yanlış kiracı listesinin işaretidir: Auth durdurulur, ortam sahibine
+   bildirilir; eksik bildirim, önceden var olan bir iznin işaretidir ve `read-grant` ile ayrıca ölçülür); aynı açılışta
+   `diten-mdm-workflow` gibi var olan girişler için "differs from configuration" uyarısı (`:237-238`) yoktur; çıktıda özet, sır
+   ya da jeton metni yok; `authAuditLogs`'ta iki olay türü `svc-platform` için var ve `auth.service_client.tenant_granted`
+   satırlarının sayısı da K-3 listesine eşittir; Development'ta
    ortam sahibinin koştuğu `read-identity` ve `read-grant` "completed" döner. Gerçek jeton isteği (izinli kiracı + MDM hedef
    kitlesi → 200; izinsiz kiracı ve `TRUSTED_REFERENCE_DATA_CONSUMER` → 403) ham sırrı gerektirir; ortam sahibi ya da DL-6
    istemcisi koşar, CT yalnız denetim satırlarını okur.
 
 **Hangi ortamlar:** K-2. Kayıt yolu her ortamda çalışır; işletim koşucusu yalnız Development'ta (ölçüldü). Development
-dışında kimlik bilgisi döndürmenin yolu bu ölçümde bulunamadı (Ölçülemeyenler).
+dışında kimlik bilgisi döndürmenin yolu bu ölçümde bulunamadı; iptal yolu hiçbir ortamda yok (T-7b; Ölçülemeyenler). Bu
+yüzden K-2'nin canlı kolu, canlıdan önce kurulmuş ve sınanmış bir iptal ve döndürme yoluna bağlıdır (Açık kararlar altındaki
+not).
+
+## Ölçülemeyenler
+
+Bu paketin ölçümüyle doğrulanamayan, ya da ölçülüp "yok" çıkan, sahibin bilgisine giden noktalar. Hiçbiri DL-1'i engellemez;
+hepsi İA-1'den (canlı için canlıdan) önce kapanmalıdır.
+
+| # | Ne | Neden ölçülemedi / ne ölçüldü | Kim taşır |
+|---|---|---|---|
+| Ö-1 | Development dışında kimlik bilgisi döndürme yolu | İşletim koşucusu yalnız Development'ta çalışır (`DevelopmentServiceClientOperationalProvisioningEligibility.cs:24-48`); uzlaştırıcı var olan kimliği değiştirmez (`ServiceClientRegistryReconciler.cs:14-18`). Başka yol bulunamadı | Auth sahibi (Follow-up 5; K-2 notu) |
+| Ö-2 | İptal yolu (kimliği iptal etme, izni kapatma) | Hiçbir ortamda yok: `IsRevoked =`, `IsEnabled = false`, `Set(x => x.IsRevoked` / `IsEnabled` git grep → 0 (T-7b). Acil kapatma yalnız T-7b'deki iki yolla | Auth sahibi (Follow-up 5; K-2 notu) |
+| Ö-3 | MDM izin listesinden Platform'u çıkarmanın biçimi ve süresi (T-7b yol 2) | MDM iç bağlantı işinin paketi bu dalda yok; FU08 deseninde liste MDM paketinin tablosudur (`MOD-0290-FU08-…md:116-124`), kod mu yapılandırma mı olduğu o pakette belirlenir | MDM sahibi |
+| Ö-4 | Hedef ortamların Auth yapılandırma kaynaklarında hangi `Clients` sıra numaralarının dolu olduğu (İA-1 adım 3) | CT yalnız yerel Development'ı görür (`Clients__0__` dolu, ölçüldü); öteki ortamları ortam sahibi İA-1 sırasında sayar | Ortam sahibi |
+| Ö-5 | DL-6'nın jeton ve ad önbelleklerinin kiracı anahtarlı olması (T-6 (4)) | DL-6 kodu ve tasarımı yok; MOD-0024-FU02 bu dalda yok | Platform (MOD-0024-FU02 DL-6) |
+| Ö-6 | AC sabotajlarının gerçekten kırmızıya döndüğü | Sabotajlar yalnız kod okunarak kuruldu; hiçbiri koşulmadı (Implementation Notes "Koşulmayan") | DL-1 işçisi; teslim kaydı |
+| Ö-7 | MOD-0262-FU01'in `TRUSTED_DOCUMENT_REPOSITORY_CONSUMER`'ı Auth hedef kitle listesine DL-1'den önce ekleyip eklemeyeceği | Bugün Auth listesinde yok (`ServiceIdentityTokenAudiencePolicy.cs:19-24`); Platform alıcısı tanımlı (`TrustedServiceTokenValidationExtensions.cs:30`). AC-2 tabana bağlı yazıldığı için iki sıra da ölçülebilir | Auth sahibi (Dependencies kuralı) |
 
 ## Layout & Shell Contract
 
@@ -408,8 +459,8 @@ Satır numaraları bugünkü tabandır (DL-1 düzenlemesinden sonra kayabilir; k
 main ile birleşme tabanı; hiçbir ölçüt sabit çift ya da hedef kitle sayısı varsaymaz. Bütün maddeler DL-1'indir.
 
 - [ ] AC-1 (zorunlu) — **Çift tablosu tam, tabana göre:** politikanın doğru kümesi `ServiceIdentityTokenAudiencePolicyTests`'te literal yazılmış beklenen kümeye tam eşittir; beklenen kümenin tabana göre farkı tam bir giriş ekler, (`Diten.Platform`, `TRUSTED_MDM_REFERENCE_CONSUMER`), hiçbirini silmez; hedef kitle listesinin farkı +0 −0'dır. Matris tabandaki her hizmet adını ve hedef kitleyi, artı `Diten.Platform`'u kapsar (`KnownServices`'e eklenir). `PlatformServiceName` sabiti literal `"Diten.Platform"`'a eşittir. Sabotaj: (i) yeni satır kaldırılınca kırmızı; (ii) `PlatformServiceName` değeri `"Diten.PlatformService"` yapılınca kırmızı.
-- [ ] AC-2 (zorunlu) — **Platform başka hedef kitle alamaz:** politika düzeyinde `Diten.Platform` × denetim, iş akışı, referans verisi, tedarikçi uygunluğu → false; işleyici düzeyinde (a) `svc-platform` bu dördünü, her biri için etkin yanlış amaçlı izin satırı varken, isteyince 403 audience-not-permitted ve ret denetim satırı; (b) `AllowedAudience = TRUSTED_WORKFLOW_CONSUMER` olan kalıcı bir `Diten.Platform` kimliği, MDM hedef kitlesi için etkin izinle `TRUSTED_MDM_REFERENCE_CONSUMER` isteyince 403; (c) `Diten.MDM` hâlâ `TRUSTED_MDM_REFERENCE_CONSUMER` alamaz. Sabotaj: (i) tabloya `IsPair(…, PlatformServiceName, X)` eklenince, X = dört hedef kitlenin her biri için ayrı koşu, (a) kırmızı; (ii) işleyicideki kimlik–istek eşitlik denetimi (`IssueServiceIdentityTokenHandler.cs:78`) kaldırılınca (b) kırmızı.
-- [ ] AC-3 (zorunlu) — **Büyük/küçük harf ve önek biçimleri reddedilir:** `diten.platform`, `DITEN.PLATFORM`, `Diten.platform`, `Diten.Platform `, ` Diten.Platform`, `Diten.Platform\t`, `Diten.PlatformService`, `Diten.Platform.API`, `Diten.Plat`, `Diten.` × `TRUSTED_MDM_REFERENCE_CONSUMER` politika düzeyinde false; `Diten.Platform` × hedef kitlenin küçük harf, boşluklu ve virgüllü biçimleri false; `diten.platform` ve `Diten.PlatformService` hizmet adlı bildirge açılışı durdurur; `diten.platform` hizmet adlı kalıcı kimlik etkin izinle 403 alır. Sabotaj: (i) `IsPair`'daki karşılaştırma (`ServiceIdentityTokenAudiencePolicy.cs:58`) `OrdinalIgnoreCase` yapılınca büyük/küçük harf satırları kırmızı; (ii) aynı satır `serviceName.StartsWith(allowedService, StringComparison.Ordinal)` yapılınca önek satırları kırmızı.
+- [ ] AC-2 (zorunlu) — **Platform başka hedef kitle alamaz.** "Başka hedef kitle" = **tabandaki her hedef kitle, artı Diten.Platform'un tek çifti dışındakiler**: tabandaki `IsAllowedAudience` listesinin her üyesi, `TRUSTED_MDM_REFERENCE_CONSUMER` hariç. Bugün dördü: denetim, iş akışı, referans verisi, tedarikçi uygunluğu (`ServiceIdentityTokenAudiencePolicy.cs:19-24`). Liste sabit yazılmaz, testte tabandaki listeden türetilir; MOD-0262-FU01 ya da başka bir paket DL-1'den önce bir hedef kitle eklerse (örn. alıcısı Platform olan `TRUSTED_DOCUMENT_REPOSITORY_CONSUMER`, `TrustedServiceTokenValidationExtensions.cs:30`) o da kapsanır. Her X ("başka hedef kitle") için: politika düzeyinde `Diten.Platform` × X → false; işleyici düzeyinde (a) `svc-platform` (`AllowedAudience = TRUSTED_MDM_REFERENCE_CONSUMER`) X'i, X için etkin yanlış amaçlı izin satırı varken, isteyince 403 audience-not-permitted ve ret denetim satırı; (b) `AllowedAudience = TRUSTED_WORKFLOW_CONSUMER` olan kalıcı bir `Diten.Platform` kimliği, MDM hedef kitlesi için etkin izinle `TRUSTED_MDM_REFERENCE_CONSUMER` isteyince 403; (c) `Diten.MDM` hâlâ `TRUSTED_MDM_REFERENCE_CONSUMER` alamaz; (d) `AllowedAudience = X` olan kalıcı bir `Diten.Platform` kimliği, X için etkin izinle X isteyince 403 audience-not-permitted (Failure Path 2. satır). **(a) iki katmanla korunur:** çift tablosu (`IssueServiceIdentityTokenHandler.cs:77`) ve kimlik–istek eşitlik denetimi (`:78`, kimliğin hedef kitlesi MDM'dir, istek X'tir); tek katmanı bozan sabotaj (a)'yı kırmızıya çeviremez, bu yüzden (a) birleşik sabotajla ölçülür. Sabotaj: (i) tabloya `IsPair(…, PlatformServiceName, X)` eklenince, X başına ayrı koşu, politika düzeyi satırı ve (d) kırmızı; (ii) `:78` eşitlik denetimi kaldırılınca (b) kırmızı; (iii) (i) ve (ii) birlikte uygulanınca, X başına ayrı koşu, (a) kırmızı.
+- [ ] AC-3 (zorunlu) — **Büyük/küçük harf ve önek biçimleri reddedilir:** `diten.platform`, `DITEN.PLATFORM`, `Diten.platform`, `Diten.Platform `, ` Diten.Platform`, `Diten.Platform\t`, `Diten.PlatformService`, `Diten.Platform.API`, `Diten.Plat`, `Diten.` × `TRUSTED_MDM_REFERENCE_CONSUMER` politika düzeyinde false; `Diten.Platform` × hedef kitlenin küçük harf (`trusted_mdm_reference_consumer`), karışık harf (`Trusted_Mdm_Reference_Consumer`), sonda boşluklu (`TRUSTED_MDM_REFERENCE_CONSUMER `), başta boşluklu (` TRUSTED_MDM_REFERENCE_CONSUMER`) ve virgüllü (`TRUSTED_MDM_REFERENCE_CONSUMER,TRUSTED_WORKFLOW_CONSUMER`) biçimleri politika düzeyinde false; `diten.platform` ve `Diten.PlatformService` hizmet adlı bildirge açılışı durdurur; `diten.platform` hizmet adlı kalıcı kimlik etkin izinle 403 alır. Sabotaj: (i) `IsPair`'daki hizmet adı karşılaştırması (`ServiceIdentityTokenAudiencePolicy.cs:58`) `OrdinalIgnoreCase` yapılınca hizmet adı büyük/küçük harf satırları kırmızı; (ii) aynı satır `serviceName.StartsWith(allowedService, StringComparison.Ordinal)` yapılınca hizmet adı önek satırları kırmızı; (iii) `IsPair`'daki hedef kitle karşılaştırması (`:59`) `OrdinalIgnoreCase` yapılınca hedef kitlenin küçük ve karışık harf satırları kırmızı; (iv) aynı satır `audience.StartsWith(allowedAudience, StringComparison.Ordinal)` yapılınca sonda boşluklu ve virgüllü hedef kitle satırları kırmızı. Başta boşluklu biçim yalnız ordinal tam eşitlikle korunur; ayrı sabotajı yoktur.
 - [ ] AC-4 (zorunlu) — **Veriş:** kayıtlı `svc-platform` kimliği (`Diten.Platform`, `AllowedAudience = TRUSTED_MDM_REFERENCE_CONSUMER`), etkin kimlik bilgisi ve A kiracısı için etkin izinle 200 ve tek RS256 jeton alır: `aud = TRUSTED_MDM_REFERENCE_CONSUMER`, `service_name = Diten.Platform`, `tenant_id = A`, `sub = ServiceClientIdentityIds.FromClientCode("svc-platform")`, `iat == nbf`, `exp − nbf = 300`, tam on claim. Sabotaj: yeni satır kaldırılınca kırmızı.
 - [ ] AC-5 (zorunlu) — **Kiracılar arası:** yalnız A için izinle B isteği 403 (kayıtlı istisna, 404 değil), jeton yok, sonuç tenant-grant-missing ile ret denetim satırı; gerçek Mongo izin testi `svc-platform` için A/B yalıtımını gösterir. Sabotaj: izin deposundaki kiracı süzgeci (`ServiceClientTenantGrantRepository.cs:19`) kaldırılınca kırmızı.
 - [ ] AC-6 (zorunlu) — **Eksik hedef kitle değeri:** boş `AllowedAudience`'lı kalıcı `Diten.Platform` kimliği, MDM hedef kitlesi için etkin izinle 403 alır; `AllowedAudience`'sız `svc-platform` bildirgesi açılışı durdurur. Sabotaj: boş değer geri dönüşü (`ServiceIdentityTokenAudiencePolicy.cs:43`) `TrustedMdmReferenceConsumer`'a çözülecek biçime getirilince kırmızı.
@@ -433,8 +484,8 @@ main ile birleşme tabanı; hiçbir ölçüt sabit çift ya da hedef kitle sayı
 | AC | Test (dosya) | Tür | Sabotaj (üretim kodu) |
 |---|---|---|---|
 | AC-1 | `ServiceIdentityTokenAudiencePolicyTests`: matris + tam küme + sabit literal; küme farkı teslim kaydında | birim + süreç | S-1 yeni satır kaldır; S-2 sabit değeri değiştir |
-| AC-2 | `ServiceIdentityTokenAudiencePolicyTests`, `ServiceIdentityTokenHandlerTests` (yanlış amaçlı izinler, yanlış amaçlı kimlik) | birim | S-3a…d dört ayrı fazla Platform satırı; S-4 `:78` eşitlik kaldır |
-| AC-3 | `ServiceIdentityTokenAudiencePolicyTests`, `ServiceClientRegistryValidationTests`, `ServiceIdentityTokenHandlerTests` | birim | S-5 `:58` `OrdinalIgnoreCase`; S-6 `:58` `StartsWith` |
+| AC-2 | `ServiceIdentityTokenAudiencePolicyTests` (X listesi tabandaki `IsAllowedAudience` listesinden türetilir), `ServiceIdentityTokenHandlerTests` ((a) yanlış amaçlı izinler, (b) yanlış amaçlı kimlik, (d) `AllowedAudience = X` kimliği) | birim | S-3 X başına fazla Platform satırı → politika satırı ve (d) kırmızı; S-4 `:78` eşitlik kaldır → (b) kırmızı; S-15 S-3 + S-4 birlikte, X başına → (a) kırmızı ((a) iki katmanla korunur) |
+| AC-3 | `ServiceIdentityTokenAudiencePolicyTests`, `ServiceClientRegistryValidationTests`, `ServiceIdentityTokenHandlerTests` | birim | S-5 `:58` `OrdinalIgnoreCase`; S-6 `:58` `StartsWith`; S-16 `:59` `OrdinalIgnoreCase`; S-17 `:59` `StartsWith` |
 | AC-4 | `ServiceIdentityTokenIssueTests`, `ServiceIdentityTokenSecurityContractTests` | birim / güvenlik sözleşmesi | S-1 |
 | AC-5 | `ServiceIdentityTokenMongoTests` (A/B), `ServiceIdentityTokenHandlerTests` (ret denetimi) | gerçek Mongo / birim | S-7 kiracı süzgeci kaldır (`ServiceClientTenantGrantRepository.cs:19`) |
 | AC-6 | `ServiceIdentityTokenHandlerTests`, `ServiceClientRegistryValidationTests` | birim | S-8 `:43` geri dönüş |
@@ -443,7 +494,7 @@ main ile birleşme tabanı; hiçbir ölçüt sabit çift ya da hedef kitle sayı
 | AC-9 | FU02/FU03/FU04 paketleri; tam küme testi; AuthService paketlerinin tamamı + Release derleme; Platform `TrustedServiceTokenValidationTests` değiştirilmeden | regresyon | S-12 taban çifti sil; S-13 sır denetim metadatasına |
 | AC-10 | `ServiceIdentityTokenAuditMongoTests` (`svc-platform` vakası), `ServiceIdentityTokenHandlerTests` (denetim yazılamaz) | gerçek Mongo / birim | S-14 `:94-98` denetim sonucu yok sayılır |
 
-On dört sabotaj koşusu (S-3 dört koşudur; toplam 17 koşu). Gerçek Mongo testleri testin kendi dinamik `127.0.0.1` kopya
+On yedi sabotaj (S-1…S-17). S-3 ve S-15 X başına birer koşudur: bugün tabanda X dört olduğundan dörder koşu, toplam 23 koşu; DL-1'den önce tabana bir hedef kitle girerse (Ö-7) S-3 ve S-15 birer koşu artar (25). Teslim kaydı X listesini tabandan yazar. Gerçek Mongo testleri testin kendi dinamik `127.0.0.1` kopya
 kümesini ve sabit test veritabanını kullanır, 27017'deki uygulama veritabanını asla (FU02 E.5). Sayılar tabanla karşılaştırılan
 gerçek koşu sayılarıdır (FU04 kaydı: ServiceIdentityTokens 390 → 489, Registry 172 → 183, Application 3381 → 3480; bu sayılar
 yeni taban değildir, yalnız büyüklük fikri verir); bilinen eski kırmızılar adıyla yazılır. Sabotajında kırmızıya dönmeyen
@@ -460,7 +511,7 @@ test koruma değildir.
 - [x] İşletim adımı İA-1 kodda ölçüldü (oluşturma = kayıt defteri; işletim koşucusu yalnız okuma/döndürme, yalnız Development).
 - [x] Kimlik ön kontrolü `OK` (çıkış 0).
 - [ ] K-1 kayıt satırı main'de, onay satırından önce.
-- [ ] K-5 karar kaydı (G1 sözü).
+- [x] K-5 karar kaydı (G1 sözü) — kapandı: kayıt 01 (`docs/records/decisions/2026-12/mod-0033-fu05-decisions-01.md`, `9717f5923`).
 - [ ] Bağımsız inceleme (CT-APR-02) ve security-agent incelemesi bu sha256 üzerinde; açık ENGEL yok (K-4).
 - [ ] Sahibin «onayla» sözü ve CT-APR-01 satırı main'de.
 - [ ] Politika dosyasında başka paketin dalı açık değil (Dependencies kuralı).
@@ -480,7 +531,7 @@ DL-6'dan sonraya bırakılması.
 |---|---|---|
 | FU04 DL-1 kod commit'i | `1c8d19cd2`: 10 dosya, +754 −9, 13 sabotaj | **ölçüldü** (`git show --stat`) |
 | FU04 DL-1 süresi | ölçülmedi | — |
-| **FU05 DL-1** | **~4 sa (3–6)**: sabit + bir satır (< 0,5 sa); matris ve dokuz test dosyasında `svc-platform` vakaları (FU04 ile aynı biçim); 17 sabotaj koşusu; Auth paketlerinin tamamı, gerçek Mongo, Release derleme (sabit maliyet); başka paket önce birleşirse yeniden tabanlama (+0,5–1 sa) | tahmin, FU04 boyutundan |
+| **FU05 DL-1** | **~4 sa (3–6)**: sabit + bir satır (< 0,5 sa); matris ve dokuz test dosyasında `svc-platform` vakaları (FU04 ile aynı biçim); 23 sabotaj koşusu (rev 1.1: S-15…S-17 eklendi); Auth paketlerinin tamamı, gerçek Mongo, Release derleme (sabit maliyet); başka paket önce birleşirse yeniden tabanlama (+0,5–1 sa) | tahmin, FU04 boyutundan |
 | İA-1 (yerel Development) | **~1 sa** sahip + CT | tahmin |
 | Sayılmayan | MDM iç bağlantı işi; DL-6; güvenlik incelemeleri; ortam başına İA-1 | — |
 
@@ -505,7 +556,10 @@ sonra main'den kesilir. `branch` alanı paket metninin dalıdır.
    `ServiceClientRegistryStartup.cs:13-16`). Canlıdan önce ayrı Auth paketi ve kendi güvenlik incelemesiyle karar verilir (K-3).
 4. Platform'un öteki MDM okumaları (kısa kod okuyucusu `MdmLegalEntityShortCodeReader.cs`, MOD-0040-FU02 DL-9 arka plan
    çağıranları) bu kimliği kendiliğinden kullanamaz; her biri MDM izin listesinde ayrı satır ve kendi paket onayıdır (T-8).
-5. Development dışında kimlik bilgisi döndürme yolu (Ölçülemeyenler) — Auth sahibine soru olarak taşınır.
+5. **Development dışında iptal ve döndürme yolu** (Ölçülemeyenler Ö-1, Ö-2; T-7b) — ayrı Auth işi, kendi paketi ve güvenlik
+   incelemesiyle; Auth sahibine soru olarak taşınır. K-2'nin canlı kolu bu işin kabulüne bağlıdır (Açık kararlar altındaki not).
+6. **DL-6 önbelleklerinin kiracı anahtarı** (T-6 (4), Ö-5) — MOD-0024-FU02 DL-6'nın kabul ölçütü olarak CT, Platform
+   kulesine bildirir; bu paket yazmaz (XMC-001).
 
 ## Audited Events
 
@@ -536,7 +590,7 @@ kabul etmez. İA-1 dilim değildir (depo değişikliği yok); K-2'ye bağlıdır
 
 1. FU05 paketi (bu sürüm).
 2. Bağımsız inceleme (CT-APR-02) **ve** security-agent güvenlik incelemesi (tehdit modeli) — ikisi de bu sha256 üzerinde.
-3. K-1 kayıt satırı ve K-5 karar kaydı main'de; sahibin «onayla» sözü; CT-APR-01 satırı main'de.
+3. K-1 kayıt satırı main'de (K-5 kapandı: karar kaydı 01, bu paketle aynı commit); sahibin «onayla» sözü; CT-APR-01 satırı main'de.
 4. İstem (prompt) → kapı → işçi (DL-1) → security-agent kod incelemesi (TK-3) → kabul → birleştirme (sahip).
 5. Sonra: MDM iç bağlantı işi (MDM sahibi, Runtime Constraints (a)–(c)) → MOD-0024-FU02 DL-6.
 6. En son: İA-1, K-2'deki ortamlarda.
@@ -553,4 +607,27 @@ Bugün MDM'de bu jetonu kabul eden iç uç yoktur; eşleşme o zamana dek etkisi
 | K-2 | `svc-platform` istemci kodu ve hangi ortamlara girer | kod: `svc-platform` · başka; ortam: yalnız yerel Development · Development + canlı | Kod `svc-platform`, her ortamda aynı (MDM `sub`'ı koddan türetir, FU08 `:278`; kod değişirse `sub` değişir — servisler arası sözleşme). Ortam: **yalnız yerel Development**, MDM iç bağlantı işi ve DL-6 orada çalıştıktan sonra; MOD-0024-FU02 karar 3 deneme yalnız yerelde ve yapay veriyle der (`mod0024-fu02-owner-decisions-2026-12-17-01.md:33-36`). Canlı: MOD-0024-FU02 canlı kapısı (ölçüt 45, iki kayıt) geçtikten sonra, ayrı sözle; yayın Beste'dedir | Auth sahibi + MDM sahibi (kod); ortam sahibi (ortam) | İA-1 |
 | K-3 | Platform için kiracı izni modeli | kiracı başına liste (FU02 F.1) · bütün kiracılar (yeni Auth işi) | Şimdi kiracı başına liste, yalnız yerel pilot kiracı(lar); "bütün kiracılar" FU05'e girmez, canlıdan önce ayrı Auth paketi + güvenlik incelemesi (Follow-up 3; T-6) | Auth sahibi | İA-1 (canlı için: canlıdan önce) |
 | K-4 | Güvenlik incelemesini kim yapar | security-agent alt ajanı · Codex (yalnız inceleme) · ikisi | **security-agent** alt ajanı, yazandan ve bağımsız inceleyiciden ayrı, ipucusuz, salt okunur: (1) paket onayından önce tehdit modeli, (2) kod kabulünden önce DL-1 farkı ve sabotaj kaydı (TK-3); kayıt `docs/records/reviews/MOD-0033-FU05/`. Codex isteğe bağlı ikinci göz | Auth sahibi | paket onayı / kod kabulü |
-| K-5 | G1 sözünün karar kaydı («Üçü de önerin gibi», aktarılan) | kayıt · yok | CT · Auth `docs/records/decisions/2026-12/` altına kayıt yazar: soru metni aynen, cevap, aktaran (CT · Destek), "yalnız tüzel kişi adı için" kapsamı ve bunun MDM izin listesiyle uygulanacağı; onay değildir | CT · Auth (yazar); sahip (söz) | onay satırı |
+| K-5 | G1 sözünün karar kaydı («Üçü de önerin gibi», aktarılan) | kayıt · yok | **Kapandı: kayıt 01** — `docs/records/decisions/2026-12/mod-0033-fu05-decisions-01.md` (`9717f5923`): soru metni aynen, cevap, aktaran (CT · Destek), "yalnız tüzel kişi adı için" kapsamı ve bunun MDM izin listesiyle uygulanacağı (karar 3); onay değildir | CT · Auth (yazdı); sahip (söz) | — (kapandı) |
+
+**K-2 notu (rev 1.1, F-3; K-2'nin CT önerisi değişmedi).** K-2'nin canlı kolu ("Development + canlı") için ek ön koşul:
+Development dışında çalışan, sınanmış bir **iptal** (kimliği iptal etme, izni kapatma) ve **kimlik bilgisi döndürme** yolu,
+ayrı bir Auth işiyle kurulmuş olmalıdır (T-7b; Ölçülemeyenler Ö-1, Ö-2; Follow-up 5). O yol yokken canlıda tek acil kapatma
+T-7b'deki iki yoldur (yeniden dağıtım ya da MDM izin listesi değişikliği). Yerel Development kolu bu nottan etkilenmez.
+
+## Revizyon notu — rev 1.1 (2026-12-17)
+
+rev 1 (sha256 `ea28cef4…`, commit `9717f5923`) üzerindeki bağımsız inceleme
+`docs/records/reviews/MOD-0033-FU05/2026-12-17-ea28cef4.md` (KOŞULLU) bulgularının kapanışı. Her iddia rev 1.1 tabanında
+(HEAD `0ac72915c`) `git grep -n` ya da numaralı okumayla ölçüldü; hiçbir şey derlenmedi, koşulmadı. Künye, tek dilim (DL-1)
+ve K-1…K-4'ün CT önerileri değişmedi. Paket onaysızdır.
+
+| Bulgu | Önem | Ne değişti | Nerede |
+|---|---|---|---|
+| F-1 | ORTA | AC-2 sabotajı (i) politika satırlarına ve yeni (d) vakasına (`AllowedAudience = X` olan `Diten.Platform` kimliği; Failure Path 2. satır) bağlandı. (a)'nın iki katmanla korunduğu (`IssueServiceIdentityTokenHandler.cs:77` çift tablosu + `:78` eşitlik) açıkça yazıldı; (a) (iii) = (i)+(ii) birleşik sabotajıyla (S-15, X başına) ölçülür. Test Expectations AC-2 satırı ve sabotaj sayısı (17 sabotaj, bugün 23 koşu) düzeltildi | Acceptance Criteria AC-2; Test Expectations (AC-2 satırı, sayım paragrafı); Implementation Notes tahmini |
+| F-2 | ORTA | İA-1 adım 3: boş sıra numarası şartı (`Clients__1__` örneği; yerel Development'ta `Clients__0__` `diten-mdm-workflow` girişince dolu, `DevTrustBootstrapCommand.cs:265-277`), kiracı listesinin tam yazılması, gerekçe (`Program.cs:29-32` birleşme ve öncelik; `ServiceClientRegistryStartup.cs:54`, `:61`, `:72` `GetChildren()`). Adım 6: ilk açılıştaki `svc-platform` izin bildirimi sayısı ve kiracı kümesi K-3 listesine tam eşit; `tenant_granted` denetim satırı sayısı da | İA-1 adım 3 ve 6 |
+| F-3 | ORTA | T-7b iptal satırı eklendi: bugün iptal yolu yok (`IsRevoked =` → 0, `IsEnabled = false` → 0, `Set(x => x.IsRevoked` / `IsEnabled` → 0); iki acil kapatma yolu sahipleriyle (Auth sahibi: DL-1 geri alma + bildirgeyi çıkarma + yeniden dağıtım; MDM sahibi: izin listesinden çıkarma); ≤ 300 s kalan jeton penceresi. Canlı öncesi iptal ve döndürme yolu K-2'ye bağlandı (K-2 notu, Follow-up 5). T-6'ya (4) DL-6 jeton ve ad önbelleğinin kiracı anahtarlı olması şartı. "Ölçülemeyenler" bölümü (Ö-1…Ö-7) eklendi; İA-1 "Hangi ortamlar" ve Follow-up 5 ona atıf yapar | Tehdit modeli (T-6, T-7, T-7b, kalan risk); İA-1 "Hangi ortamlar"; Ölçülemeyenler; Follow-up 5–6; Açık kararlar altındaki K-2 notu |
+| F-4 | DÜŞÜK | Başlık notundaki "karar kaydı yok" metni karar kaydı 01'e (`docs/records/decisions/2026-12/mod-0033-fu05-decisions-01.md`) bağlandı; K-5 "kapandı: kayıt 01"; hazır listesindeki K-5 maddesi işaretlendi; T-8 ve Sıra 3 buna göre. DCP-002 kanıtı depodaki `DISCOVERY.txt` ile eşitlendi: rapor-sha256 `de85f331…`, raporun HEAD satırı `c42d90f9d…`, dört `EKSİK` satırı | Başlık notu (Dayanak, DCP-002 kanıtı); Tehdit modeli T-8; Ready-for-dev Checklist; Sıra 3; Açık kararlar K-5 |
+| F-5 | DÜŞÜK | AC-2 "tabandaki her hedef kitle, artı Diten.Platform'un tek çifti dışındakiler" olarak, tabandaki `IsAllowedAudience` listesinden türetilen X ile yazıldı; MOD-0262-FU01'in `TRUSTED_DOCUMENT_REPOSITORY_CONSUMER`'ı önce eklemesi kapsandı (Ö-7). AC-3'e `:59` için `OrdinalIgnoreCase` sabotajı (S-16) ve hedef kitle biçimleri adıyla eklendi; ayrıca `:59` `StartsWith` sabotajı (S-17) sonda boşluklu ve virgüllü biçimler için | Acceptance Criteria AC-2, AC-3; Test Expectations AC-3 satırı |
+
+Değişmeyen: künye (frontmatter), Teslim dilimleri (DL-1 tek dilim), K-1…K-4'ün CT önerileri, AC-1 ve AC-4…AC-10, Runtime
+Constraints, Repo Scope, Protected Paths.
