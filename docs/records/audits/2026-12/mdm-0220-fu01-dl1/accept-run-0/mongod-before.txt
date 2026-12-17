@@ -1,0 +1,9 @@
+ 1181 Mon Nov 30 09:37:11 2026     /opt/homebrew/opt/mongodb-community@7.0/bin/mongod --config /opt/homebrew/etc/mongod.conf
+ 9263 Thu Dec 17 13:59:47 2026     /opt/homebrew/bin/mongod --dbpath /var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/pygxjhag.oe0 --port 64025 --bind_ip 127.0.0.1 --tlsMode disabled
+11474 Thu Dec 17 14:00:29 2026     /opt/homebrew/bin/mongod --dbpath /var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/14cn3fj0.n33 --port 64266 --bind_ip 127.0.0.1 --tlsMode disabled
+11643 Thu Dec 17 14:00:33 2026     /opt/homebrew/bin/mongod --dbpath /var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/1j3b2a45.0rt --port 64296 --bind_ip 127.0.0.1 --tlsMode disabled
+11866 Thu Dec 17 14:00:37 2026     /opt/homebrew/bin/mongod --dbpath /var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/gorzmhxj.iud --port 64330 --bind_ip 127.0.0.1 --tlsMode disabled
+12020 Thu Dec 17 14:00:39 2026     /opt/homebrew/bin/mongod --dbpath /var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/bxpaprdw.a4u --port 64343 --bind_ip 127.0.0.1 --tlsMode disabled
+12166 Thu Dec 17 14:00:42 2026     /opt/homebrew/bin/mongod --dbpath /var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/q0gom4tw.x2r --port 64362 --bind_ip 127.0.0.1 --tlsMode disabled
+21637 Thu Dec 10 13:21:23 2026     /opt/homebrew/bin/mongod --dbpath /var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/diten-platform-mongo-rs-0ff82c92ca79458c8615b2c5bfaf80ca/data --port 58277 --bind_ip 127.0.0.1 --replSet rs0 --nounixsocket --logpath /var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/diten-platform-mongo-rs-0ff82c92ca79458c8615b2c5bfaf80ca/mongod.log
+60143 Wed Dec 16 09:39:48 2026     /opt/homebrew/bin/mongod --dbpath /var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/diten-platform-owned-mongo-ec5f9f9a401644beb9734bebee25fb5f/data --port 54602 --bind_ip 127.0.0.1 --replSet rs0 --logpath /var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/diten-platform-owned-mongo-ec5f9f9a401644beb9734bebee25fb5f/mongod.log --nounixsocket

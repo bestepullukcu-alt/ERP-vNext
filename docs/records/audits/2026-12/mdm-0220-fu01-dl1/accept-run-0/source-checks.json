@@ -1,0 +1,67 @@
+{
+ "denetimler": {
+  "K1_AC17_bütün_belge_değiştirme_yok": {
+   "ölçüm": {
+    "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/ActivateLegalEntityHandler.cs": {
+     "UpdateAsync(": 1,
+     "TransitionOperationalStatusAsync(": 0
+    },
+    "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/SuspendLegalEntityHandler.cs": {
+     "UpdateAsync(": 1,
+     "TransitionOperationalStatusAsync(": 0
+    },
+    "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/ArchiveLegalEntityHandler.cs": {
+     "UpdateAsync(": 1,
+     "TransitionOperationalStatusAsync(": 0
+    }
+   },
+   "geçti": false
+  },
+  "K2_anahtar_tek_özellik": {
+   "Enabled_geçen_dosyalar": {},
+   "LockActive_seçenekte": false,
+   "geçti": false
+  },
+  "K3_dl1_çakışma": {
+   "depo_ApprovalStatus_taban": 0,
+   "depo_ApprovalStatus_head": 0,
+   "rezervasyon_ApprovalStatus_head": null,
+   "modeller_silinen_ApprovalStatus_lookup_satırları": [],
+   "dl1_silinen_satırlar": {
+    "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs": [],
+    "services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs": []
+   },
+   "program_sırası": {
+    "dl1_kapı_çağrısı": 1,
+    "fu01_çağrısı": 0,
+    "swagger_var": true,
+    "kapı < fu01 < UseSwagger": false,
+    "arada_bakım_koşulu": false,
+    "fu01_sonra": false
+   },
+   "geçti": false
+  },
+  "K4_yazıcı_listesi": {
+   "taban": [
+    "services/Diten.MdmService/src/Diten.MdmService.Domain/Entities/LegalEntity.cs",
+    "services/Diten.MdmService/src/Diten.MdmService.Persistence/Configurations/LegalEntityOperationalStatusMigration.cs",
+    "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+    "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityRepository.cs"
+   ],
+   "head": [
+    "services/Diten.MdmService/src/Diten.MdmService.Domain/Entities/LegalEntity.cs",
+    "services/Diten.MdmService/src/Diten.MdmService.Persistence/Configurations/LegalEntityOperationalStatusMigration.cs",
+    "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+    "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityRepository.cs"
+   ],
+   "yeni": [],
+   "geçti": true
+  },
+  "K5_anahtar_varsayılan_kapalı": {
+   "appsettings_false": false,
+   "true_yazan": [],
+   "geçti": false
+  }
+ },
+ "geçti": false
+}

@@ -1,0 +1,87 @@
+{
+ "sabit_terimler": [
+  "FullyQualifiedName~.LegalEntity",
+  "FullyQualifiedName~.LegalEntitiesControllerPermissionTests.",
+  "FullyQualifiedName~.MdmDocumentClassMapsTests.",
+  "FullyQualifiedName~.MdmDocumentClassMapsIsolationTests.",
+  "FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests."
+ ],
+ "dl1_dosyaları": [
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillAuditTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateObservabilityTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillHostControlTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillHttpKit.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityCreateApprovedHttpTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityLookupConsumerReadFormTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityLookupValidationHttpTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillGateRetryDelayTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillMongoControlTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillNoMaintenanceModeTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillOneTimeTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillReceiptTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTestKit.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityLookupApprovalStatusTests.cs"
+ ],
+ "dl1_sınıfları": [
+  "LegalEntityApprovalBackfillAuditTests",
+  "LegalEntityApprovalBackfillGateObservabilityTests",
+  "LegalEntityApprovalBackfillGateRetryDelayTests",
+  "LegalEntityApprovalBackfillHostControlTests",
+  "LegalEntityApprovalBackfillMongoControlTests",
+  "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+  "LegalEntityApprovalBackfillOneTimeTests",
+  "LegalEntityApprovalBackfillReceiptTests",
+  "LegalEntityApprovalBackfillStartupTests",
+  "LegalEntityApprovalBackfillTransferTests",
+  "LegalEntityCreateApprovedHttpTests",
+  "LegalEntityCreateApprovedTests",
+  "LegalEntityLookupApprovalStatusTests",
+  "LegalEntityLookupConsumerReadFormTests",
+  "LegalEntityLookupValidationHttpTests"
+ ],
+ "eklenen_terimler": [],
+ "süzgeç": "FullyQualifiedName~.LegalEntity|FullyQualifiedName~.LegalEntitiesControllerPermissionTests.|FullyQualifiedName~.MdmDocumentClassMapsTests.|FullyQualifiedName~.MdmDocumentClassMapsIsolationTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.",
+ "arch_süzgeci": "FullyQualifiedName~.AuditTrailStandardTests.",
+ "zorunlu_sınıflar": {
+  "app": [
+   "LegalEntityShortCodeRuleTests",
+   "LegalEntityShortCodeLockMongoTests",
+   "LegalEntityShortCodeBackfillTests",
+   "LegalEntityShortCodeEligibilityContractTests",
+   "LegalEntityShortCodeAuditTests",
+   "LegalEntityCommandTests",
+   "LegalEntityEditableCasMongoTests",
+   "LegalEntityUpdateContractTests",
+   "LegalEntityReferenceValidationTests",
+   "LegalEntityMongoRoundTripTests",
+   "MdmDocumentClassMapsTests",
+   "LegalEntitiesControllerPermissionTests",
+   "ProductLegalEntityScopeWriteAdmissionContractTests",
+   "LegalEntityApprovalBackfillGateRetryDelayTests",
+   "LegalEntityApprovalBackfillMongoControlTests",
+   "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+   "LegalEntityApprovalBackfillOneTimeTests",
+   "LegalEntityApprovalBackfillReceiptTests",
+   "LegalEntityApprovalBackfillTransferTests",
+   "LegalEntityCreateApprovedTests",
+   "LegalEntityLookupApprovalStatusTests"
+  ],
+  "api": [
+   "LegalEntityShortCodeLockHttpTests",
+   "LegalEntityApprovalBackfillAuditTests",
+   "LegalEntityApprovalBackfillGateObservabilityTests",
+   "LegalEntityApprovalBackfillHostControlTests",
+   "LegalEntityApprovalBackfillStartupTests",
+   "LegalEntityCreateApprovedHttpTests",
+   "LegalEntityLookupConsumerReadFormTests",
+   "LegalEntityLookupValidationHttpTests"
+  ],
+  "arch": [
+   "AuditTrailStandardTests"
+  ]
+ }
+}
