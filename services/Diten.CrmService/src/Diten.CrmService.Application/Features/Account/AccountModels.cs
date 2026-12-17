@@ -87,6 +87,10 @@ public sealed record AccountHierarchyNodeDto(
 /// with the supplied or default SourceSystem; never kept as an Account master string field.</summary>
 public sealed record ExternalReferenceInput(string ExternalId, string? SourceSystem, string? SourceEntity, string? DisplayName);
 
+/// <summary>MOD-0149-FU01 DL-1 (K-FC-14) — a successful <c>PUT api/crm/accounts/{id}</c>: the record's id and its version AFTER
+/// the write (<c>expectedVersion + 1</c>), the caller's next <c>expectedVersion</c> — no re-read needed.</summary>
+public sealed record AccountUpdateResult(Guid AccountId, int Version);
+
 /// <summary>MOD-0149 §30 U-1 — CRM-ACCOUNT-LOOKUP 1.0 §2.2. The validation fields ONLY: no address, responsible person,
 /// external reference, attribute or logo. Built by <see cref="AccountLookupContract.ToValidation"/>.</summary>
 public sealed record AccountLookupValidationDto(

@@ -7,9 +7,8 @@ shell: tenant
 golden_reference: none
 entity_base: EntityBase
 status: ready-for-dev
-status_note: "r5 (2026-12-15) READY-FOR-DEV — approval pending. Yazar: module-pack-author (CT · Auth adına; yazan hesap GMG-ERP, K3); onaylayan: Beste (bestepullukcu-alt, K2) — paketi yazmamış onaylayıcı, SQ-21 sahip kararı 2026-12-15; sahip: Ali (GMG-ERP). Onay satırı (CT-APR-01, onaylayan Beste) gelene kadar kod yetkisi yok. Bu sürüm onaylanacak sürümdür; bundan sonra metin değişmez. İnceleme turları: r1 (F-1…F-22) Bölüm 0.5, r2 (R2-1…R2-9) Bölüm 0.6, r3 (R3-1, R3-2) ve bütün kararlar Bölüm 0.7, r4 dar kontrolü (R4-1…R4-5) Bölüm 0.8. Açık soru yok. Kalan kapılar: CT-APR-01 onay satırı ve SQ-7'nin `CT-DECISIONS.md` defter satırı. Registry satırı ayrı adımdır."
-approval_status: pending
-revision: "r5 (2026-12-15) — r4 dar kontrolü (KOŞULLU; 0 kritik, 0 engelleyici, 0 orta, 5 düşük) işlendi: R4-1 AC-34 vektör (2) sıra koşulları; R4-2 SQ-6 kapılarında ve yönetici sıfırlamasında açılış kayıtları iş yazımından önce, yeniden deneme yolu koda göre (`RevokePermissionCommandHandler.cs:65-66` erken 204); R4-3 IP / UA boşaltması mevcut iptal üyelerinde, kiracı satırlarıyla sınırlı (DL-4 Repo Scope); R4-4 AC-47 DL-3'e taşındı; R4-5 `RefreshToken.ClientAddressSource`. Bilgi notları: sahte saat ≥ 1 ms ilerletilir, TTL yoklaması ≤ 120 sn, MFA meydan okumasındaki kısa ömürlü IP kopyası. Status ready-for-dev. Yeni AC yok. r4 (2026-12-15) — r3 son bakışı (KOŞULLU; 0 kritik, 0 engelleyici, 1 orta, 1 düşük) işlendi: R3-1 AC-34 dört vektör + sahte saat, her sabotaj bir vektöre bağlı; R3-2 parola nedenleri korumada yok sayılır, öteki nedenlerde 5 sn içindeki giriş 401 + Web metni (AC-46, AC-47); AC-6 kayıt düzeyi alan denetimi. CT teknik kararları (2026-12-15): SQ-1, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19, 20, 22, 23, 26, 27, 28 kapandı. Sahip kararları (Ali, 2026-12-15): SQ-2 (AZ/GMG 15 dk), SQ-6 (rol / izin geri alma ve yönetici sıfırlaması da düşürür → AC-13 zorunlu), SQ-14 (cihaz etiketi + maskeli IP + tarihler, saklama oturum ömrü kadar → AC-48), SQ-16 (yönetici uçları ayrı, yalnız elle verilen izinle → AC-32), SQ-17 (kendi-oturum uçları [Authorize], adlı istisna → AC-49), SQ-21 (sahip Ali, onaylayan Beste), SQ-24 (K2 aynen, davet kabulü dahil 503), SQ-25 (iptal kaydı 24 saat sonra TTL ile silinir, adlı istisna → AC-50), XMC-001 (Gateway, Web Account / Profil). SQ-23 kararıyla AC-42 zorunlu. Yeni ölçütler AC-46…AC-50. r3 (2026-12-15) — r2 bağımsız incelemesi (KOŞULLU; 0 kritik, 0 engelleyici, 2 orta, 7 düşük) işlendi: R2-1 oturum düzeyi iptal ile yenileme yarışı (AC-43), R2-2 iç akış imleci ve tam yüklemenin bütünlüğü (AC-44, AC-45), R2-3 kapanış kaydı + ikinci anahtar taraması (AC-34), R2-4 AC-36 sınır vektörü, R2-5 DL-3 kapısı 'DL-1 main'de', R2-6 SQ-2 / SQ-15 / SQ-28, R2-7 koşullu bağlantı yazımı (AC-18), R2-8 kullanım kapısının K2 arızası (AC-22), R2-9 olgu düzeltmesi. Var olan AC kimlikleri korundu, yeni ölçütler AC-43…AC-45. r2 (2026-12-15) — r1 bağımsız incelemesi (KOŞULLU; 0 kritik, 2 engelleyici, 10 orta, 10 düşük) işlendi: F-1 iptal nedeni ayrımı (AC-33), F-2 iptal kayıtlarının kayıpsız okunması (AC-37), F-3 yarış (AC-34), F-4 sıralı yazım (SQ-22), F-5…F-10, F-11 dört konu (SQ-23…SQ-26), F-12 dilimler yeniden kuruldu (DL-1 Auth çekirdeği, DL-2 Gateway, DL-3 şifremi unuttum, DL-4 oturumlarım), F-13…F-22. AC kimlikleri korundu, yeni ölçütler AC-33…AC-42. r1 (2026-12-15) — ilk taslak. Ölçüm tabanı HEAD 20d732b1b, salt okunur kod okuması, test koşulmadı."
+status_note: "r6 (2026-12-16) READY-FOR-DEV. Künye düzeltmesi (`approval_status` kaldırıldı) ve beş dar gövde düzeltmesi (defter, deneme satırının yeri, AC-46 nedenleri, DL-1 Repo Scope, AC-9 arıza vektörü; revision r6). Onay satırı künyesi ready-for-dev olan sürüme yazılır (S-49, emsal MOD-0021-FU03); r5'in onay satırı (72080455) bu sürümü kapsamaz, yeni onay satırı gerekir. Yazar: module-pack-author (CT · Auth adına; yazan hesap GMG-ERP, K3); onaylayan: Beste (bestepullukcu-alt, K2) — paketi yazmamış onaylayıcı, SQ-21 sahip kararı 2026-12-15; sahip: Ali (GMG-ERP). Onay satırı (CT-APR-01, onaylayan Beste) gelene kadar kod yetkisi yok. Bu sürüm onaylanacak sürümdür. İnceleme turları: r1 (F-1…F-22) Bölüm 0.5, r2 (R2-1…R2-9) Bölüm 0.6, r3 (R3-1, R3-2) ve bütün kararlar Bölüm 0.7, r4 dar kontrolü (R4-1…R4-5) Bölüm 0.8. Açık soru yok. Kalan kapılar: CT-APR-01 onay satırı ve SQ-7'nin `CT-DECISIONS.md` defter satırı. Registry satırı ayrı adımdır."
+revision: "r6 (2026-12-16) — DL-1 iş paketi prompt'unun bağımsız incelemesi (KOŞULLU) paket düzeyinde beş bulgu verdi; CT teknik kararlarıyla işlendi (CT · Auth, 2026-12-16): (a) defter: `SetUserActiveStatusCommand` ve `UpdateUserCommand` K2 borcunda kalır (etkinleştirme ve profil yolları DL-1'den sonra da yol b; mimari test K2 borcunda denetlenen komuta izin verir), `PinnedCounts` paket sonunda K2Debt 8, Debt 15, DL-1 sonunda K2Debt 8, Debt 17; yeni takip maddesi (Bölüm 20, 21); (b) deneme satırı işleyicide: değişen altı işleyici deneme satırını kendi `ISessionAccessAuditWriter` alanıyla yazar, `SessionRevocationWriter` kalan sıralı akışı yürütür; yazıcı `WriteOnceAsync`'in önce-yaz desenini kendi satır tipiyle izler (Bölüm 10, 21); (c) AC-46: `password-changed` kayıt nedeni değildir, koruma `password-reset` ve `admin-reset`'i yok sayar, iki neden (Bölüm 0.7, 5, 13, 16, 17, 19); (d) DL-1 Repo Scope'a iki `DependencyInjection.cs`, `AdminResetPasswordCommandHandler.cs` ve sözleşme testi dosyası; korunan araç için imza uyumu (Bölüm 5); (e) AC-9 testi anahtar iptali arızası vektörünü içerir (Bölüm 17). Yeni AC yok; AC kimlikleri aynı. r5 (2026-12-15) — r4 dar kontrolü (KOŞULLU; 0 kritik, 0 engelleyici, 0 orta, 5 düşük) işlendi: R4-1 AC-34 vektör (2) sıra koşulları; R4-2 SQ-6 kapılarında ve yönetici sıfırlamasında açılış kayıtları iş yazımından önce, yeniden deneme yolu koda göre (`RevokePermissionCommandHandler.cs:65-66` erken 204); R4-3 IP / UA boşaltması mevcut iptal üyelerinde, kiracı satırlarıyla sınırlı (DL-4 Repo Scope); R4-4 AC-47 DL-3'e taşındı; R4-5 `RefreshToken.ClientAddressSource`. Bilgi notları: sahte saat ≥ 1 ms ilerletilir, TTL yoklaması ≤ 120 sn, MFA meydan okumasındaki kısa ömürlü IP kopyası. Status ready-for-dev. Yeni AC yok. r4 (2026-12-15) — r3 son bakışı (KOŞULLU; 0 kritik, 0 engelleyici, 1 orta, 1 düşük) işlendi: R3-1 AC-34 dört vektör + sahte saat, her sabotaj bir vektöre bağlı; R3-2 parola nedenleri korumada yok sayılır, öteki nedenlerde 5 sn içindeki giriş 401 + Web metni (AC-46, AC-47); AC-6 kayıt düzeyi alan denetimi. CT teknik kararları (2026-12-15): SQ-1, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19, 20, 22, 23, 26, 27, 28 kapandı. Sahip kararları (Ali, 2026-12-15): SQ-2 (AZ/GMG 15 dk), SQ-6 (rol / izin geri alma ve yönetici sıfırlaması da düşürür → AC-13 zorunlu), SQ-14 (cihaz etiketi + maskeli IP + tarihler, saklama oturum ömrü kadar → AC-48), SQ-16 (yönetici uçları ayrı, yalnız elle verilen izinle → AC-32), SQ-17 (kendi-oturum uçları [Authorize], adlı istisna → AC-49), SQ-21 (sahip Ali, onaylayan Beste), SQ-24 (K2 aynen, davet kabulü dahil 503), SQ-25 (iptal kaydı 24 saat sonra TTL ile silinir, adlı istisna → AC-50), XMC-001 (Gateway, Web Account / Profil). SQ-23 kararıyla AC-42 zorunlu. Yeni ölçütler AC-46…AC-50. r3 (2026-12-15) — r2 bağımsız incelemesi (KOŞULLU; 0 kritik, 0 engelleyici, 2 orta, 7 düşük) işlendi: R2-1 oturum düzeyi iptal ile yenileme yarışı (AC-43), R2-2 iç akış imleci ve tam yüklemenin bütünlüğü (AC-44, AC-45), R2-3 kapanış kaydı + ikinci anahtar taraması (AC-34), R2-4 AC-36 sınır vektörü, R2-5 DL-3 kapısı 'DL-1 main'de', R2-6 SQ-2 / SQ-15 / SQ-28, R2-7 koşullu bağlantı yazımı (AC-18), R2-8 kullanım kapısının K2 arızası (AC-22), R2-9 olgu düzeltmesi. Var olan AC kimlikleri korundu, yeni ölçütler AC-43…AC-45. r2 (2026-12-15) — r1 bağımsız incelemesi (KOŞULLU; 0 kritik, 2 engelleyici, 10 orta, 10 düşük) işlendi: F-1 iptal nedeni ayrımı (AC-33), F-2 iptal kayıtlarının kayıpsız okunması (AC-37), F-3 yarış (AC-34), F-4 sıralı yazım (SQ-22), F-5…F-10, F-11 dört konu (SQ-23…SQ-26), F-12 dilimler yeniden kuruldu (DL-1 Auth çekirdeği, DL-2 Gateway, DL-3 şifremi unuttum, DL-4 oturumlarım), F-13…F-22. AC kimlikleri korundu, yeni ölçütler AC-33…AC-42. r1 (2026-12-15) — ilk taslak. Ölçüm tabanı HEAD 20d732b1b, salt okunur kod okuması, test koşulmadı."
 owner: Ali (GMG-ERP) — MOD-0360 / Auth sahibi (SQ-21 sahip kararı 2026-12-15)
 author: module-pack-author (CT · Auth adına taslak); yazan hesap GMG-ERP
 approver: Beste (bestepullukcu-alt) — SQ-21 sahip kararı 2026-12-15; yüksek risk, yazan hesaptan (GMG-ERP) ayrı kişi, onaylayıcı listesinde `high: evet` (`execution/approvals/approvers.tsv:4`)
@@ -24,10 +23,10 @@ parent: MOD-0360
 
 # MOD-0360-FU02 — Tenant User Session Revocation and Password Recovery
 
-> **r5 (2026-12-15) READY-FOR-DEV — onay bekliyor.** Onay satırı (CT-APR-01, onaylayan Beste) gelene kadar kod yetkisi yoktur.
+> **r6 (2026-12-16) READY-FOR-DEV — onay bekliyor.** Onay satırı (CT-APR-01, onaylayan Beste) bu sürümün sha256'sına yazılır; r5'in onayı (72080455) bu sürümü kapsamaz.
 > Kod yalnız onay satırı ve Bölüm 22'deki dilim kapıları açıldıktan sonra yazılır. Bu sürüm onaylanacak sürümdür.
 > r1 incelemesinin kapanışı Bölüm 0.5'te, r2 incelemesinin kapanışı Bölüm 0.6'da, r3 son bakışının kapanışı ve kararlar Bölüm 0.7'de,
-> r4 dar kontrolünün kapanışı Bölüm 0.8'dedir.
+> r4 dar kontrolünün kapanışı Bölüm 0.8'dedir, r6 düzeltmelerinin listesi künyedeki revision alanındadır.
 >
 > **Kimlik kapısı (DCP-002, 2026-12-15):** `python3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0360-FU02
 > --parent MOD-0360 --name "Tenant User Session Revocation and Password Recovery"` → `OK  MOD-0360-FU02: proven against
@@ -146,7 +145,7 @@ Kaynak: r3 (sha256 `9edcc30e…`) son bakış, sonuç KOŞULLU (0 kritik, 0 enge
 | R3-n | nasıl kapandı | yer |
 |---|---|---|
 | R3-1 (orta) | AC-34 dört vektöre yeniden yazıldı: (1) okuma açılış kaydından önce, kapatma akışı kullanıcı yazımından önce bekletilir → yalnız kayıt denetimi yakalar; (2) açılış kaydı sahte saatle işleyici başlangıcından 6 sn önce, kullanıcı yazımı korumadan önce → yalnız aktiflik denetimi yakalar; (3) açılış kaydı 6 sn önce, koruma kullanıcı yazımından önce → yalnız kapanış kaydı erişim jetonunu düşürür; (4) kullanıcı yazımsız kayıt, açılış 6 sn önce, yeni anahtar anahtar iptali ile kapanış kaydı arasında → yalnız ikinci tarama yakalar. Her sabotaj tek bir vektörü kırmızıya çevirir | AC-34, Bölüm 17 |
-| R3-2 (düşük) | Koruma `password-reset`, `password-changed`, `admin-reset` nedenli kayıtları yok sayar; o yarışı parola karması denetimi kapatır (`IssuedSessionGuard.cs:24-28`). Sıfırlama ya da davet kabulünden hemen sonraki giriş reddedilmez. Öteki nedenler için 5 sn içindeki giriş 401 `AUTH_SESSION_ENDED`; Web giriş sayfası 7 dilde yeni `Auth.Error.SessionEndedRetry` metnini gösterir | Bölüm 5 DL-1, Bölüm 13, Bölüm 19, AC-46, AC-47 |
+| R3-2 (düşük) | Koruma `password-reset`, `password-changed`, `admin-reset` nedenli kayıtları yok sayar; o yarışı parola karması denetimi kapatır (`IssuedSessionGuard.cs:24-28`). Sıfırlama ya da davet kabulünden hemen sonraki giriş reddedilmez. Öteki nedenler için 5 sn içindeki giriş 401 `AUTH_SESSION_ENDED`; Web giriş sayfası 7 dilde yeni `Auth.Error.SessionEndedRetry` metnini gösterir (r6: `password-changed` kayıt nedeni değildir, AC-46) | Bölüm 5 DL-1, Bölüm 13, Bölüm 19, AC-46, AC-47 |
 | Bilgi 1 | Koruma yenilemeyi reddettiğinde döndürülen eski anahtarın `rotated` nedeni kaydın nedeniyle yeniden yazılır; o anahtarın yeniden sunulması hırsızlık dalına düşmez | Bölüm 5 DL-1, AC-43 |
 | Bilgi 2 | AC-6 alan denetimi kayıt düzeyinde; zarf ayrıca `nextAfter` taşır | AC-6, Bölüm 17 |
 
@@ -334,8 +333,9 @@ Yollar dilim başında yeniden ölçülür; burada adı geçmeyen dosyaya dokunu
 - Değişir: `.../Application/Common/SessionRevocationReasons.cs` (yeni nedenler, "hırsızlık değil" kümesi),
   `.../Features/Auth/Handlers/CommandHandlers/RefreshTokenCommandHandler.cs` (`:68-79` dalı küme üzerinden),
   `.../Features/Auth/Services/IssuedSessionGuard.cs` (aktiflik + kullanıcı ya da oturum düzeyi iptal kaydı denetimi, koşul
-  `NotBeforeUtc ≥ işleyici başlangıcı − 5 sn`; parola nedenleri `password-reset`, `password-changed`, `admin-reset` yok sayılır,
-  onları parola karması denetimi kapsar; yenileme reddinde döndürülen eski anahtarın nedeni kaydın nedeniyle yeniden yazılır;
+  `NotBeforeUtc ≥ işleyici başlangıcı − 5 sn`; kayıt nedenlerinden parola nedenleri `password-reset` ve `admin-reset` yok sayılır,
+  onları parola karması denetimi kapsar — `password-changed` `TokenRevocation.Reason` kümesinde yoktur, kendi parola değişimi kayıt
+  yazmaz (SQ-6), yalnız yenileme anahtarlarında geçer (`SessionRevocationReasons.cs:14`; r6); yenileme reddinde döndürülen eski anahtarın nedeni kaydın nedeniyle yeniden yazılır;
   ret `AUTH_SESSION_ENDED` kodlu; kiracı çağıranları için yeni aşırı yükleme,
   platform çağıranları `PlatformLoginCommandHandler.cs:171`, `PlatformAuthController.cs:495` değişmez),
   `ForcedChangeTenantPasswordCommandHandler.cs` (korumayı çağırır)
@@ -350,6 +350,13 @@ Yollar dilim başında yeniden ölçülür; burada adı geçmeyen dosyaya dokunu
   `:114` `admin-reset` iptalinden sonra;
   yalnız çağıran isterse — `AdminResetPasswordCommandHandler.cs:90` ister, `ResendUserInvitationCommandHandler.cs:133` istemez,
   davetlinin oturumu yoktur)
+- Değişir (r6): `.../Features/Users/Handlers/CommandHandlers/AdminResetPasswordCommandHandler.cs` — deneme satırı işleyicinin kendi
+  `ISessionAccessAuditWriter` alanıyla, iş yazımından önce yazılır (mimari test yazıcı izini komutun kendi işleyicisinde arar; Bölüm 10, 21)
+- Değişir (r6): `services/Diten.AuthService/src/Diten.AuthService.Application/DependencyInjection.cs` ve
+  `.../Infrastructure/DependencyInjection.cs` — yeni hizmetlerin ve saatin kayıtları
+- Korunan araç (r6): `services/Diten.AuthService/tools/Diten.AuthService.FirstPlatformAdministrator/` `TokenService` kurucusunu ve
+  `AdminPasswordReset`'i kullanır; DL-1 bu iki tipin mevcut genel imzalarını kaynak düzeyinde uyumlu tutar (isteğe bağlı parametre ya
+  da ek aşırı yükleme), araca dokunmaz
 - Değişir: `.../Application/Common/Interfaces/IRefreshTokenRepository.cs`,
   `.../Persistence/Repositories/RefreshTokenRepository.cs` (DL-1'de değişiklik yok — kapılar var olan `RevokeLiveSessionsAsync`'i
   kullanır; ekleme ve mevcut iptal üyelerinin IP / UA boşaltması DL-4'te, R4-3);
@@ -358,6 +365,9 @@ Yollar dilim başında yeniden ölçülür; burada adı geçmeyen dosyaya dokunu
 - Okunur (değişmez): `UserRepository.cs` (`TryWriteChangesAsync` `:218`, `SoftDeleteAsync` `:328-333`) — SQ-22 kararı sıralı
   yazımdır, Mongo işlemi yoktur
 - Testler: `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/SessionRevocation/` (yeni)
+- Test (r6, yalnız sahibin elle düzeltme kararıyla): `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Operational/ProductIdentityEntitlementReconciliationCommandContractTests.cs`
+  — kapalı yazıcı envanteri ve `AddPersistence` parmak izi yeni yazıcı / depo kayıtlarıyla değişir; satır satır gerekçeli elle
+  düzeltme, yeniden üretim yok (emsal FU01 S-8 / S-9, `docs/records/decisions/2026-11/dc03-supplier-user-binding-owner-decisions-01.md:92-95`)
 - Defter: `tests/architecture/audit-ledger/Diten.AuthService.md`, `tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs`,
   `tests/architecture/audit-ledger/CT-DECISIONS.md`
 
@@ -487,7 +497,7 @@ services/Diten.AuthService/src/Diten.AuthService.Application/Features/SessionRev
 │       ├── GetTokenRevocationsHandler.cs
 │       └── GetUserAccessHistoryHandler.cs
 ├── Services/
-│   └── SessionRevocationWriter.cs          (sıralı yazım: deneme satırı → açılış kaydı → [iş yazımı çağıranda] → anahtar iptali → kapanış kaydı → ikinci tarama → sonuç)
+│   └── SessionRevocationWriter.cs          (deneme satırını yazmaz — işleyici kendi `ISessionAccessAuditWriter` alanıyla yazar, kimliğini verir; sıralı yazım: açılış kaydı → [iş yazımı çağıranda] → anahtar iptali → kapanış kaydı → ikinci tarama → sonuç satırı)
 └── SessionRevocationModels.cs
 
 services/Diten.AuthService/src/Diten.AuthService.Application/Features/PasswordRecovery/
@@ -600,7 +610,8 @@ frontend/Diten.Web/wwwroot/assets/js/Profile/
   kayıtları iş yazımından önce yazılmıştır (eski erişim jetonları Gateway'de düşer) ve kalan anahtarlar yalnız daraltılmış izinle
   jeton üretir; rol geri almada aynı durum; yönetici sıfırlamasında kalan anahtarı parola parmak izi reddeder
   (`RefreshTokenCommandHandler.cs:126`).
-- **Kayıttan sonraki 5 sn içinde giriş (R3-2):** parola nedenlerinde (`password-reset`, `password-changed`, `admin-reset`) etkisiz;
+- **Kayıttan sonraki 5 sn içinde giriş (R3-2):** parola nedenli kayıtlarda (`password-reset`, `admin-reset`; `password-changed` kayıt
+  nedeni değildir, r6) etkisiz;
   öteki nedenlerde 401 `AUTH_SESSION_ENDED`, kullanıcı birkaç saniye sonra yeniden girer (AC-46).
 
 **DL-2**
@@ -722,7 +733,7 @@ Karar: **Ocelot rota değişikliği gereksiz; Gateway kod değişikliği gerekli
 - [ ] AC-44 (zorunlu) — [DL-1] İç akış, aynı `CreatedAtUtc` değerini paylaşan kayıtlar dahil `limit`'in en az üç katı kayıtta, `since` ve `all=true` için `after` imleciyle sayfa sayfa okunduğunda her kaydı tam bir kez ve `(CreatedAtUtc, Id)` artan sırada döner; son sayfada `nextAfter` boştur; bozuk imleç 400 alır.
 - [ ] AC-45 (zorunlu) — [DL-2] Gateway yoklayıcısı, örtüşme penceresinde `limit`'ten çok kayıt varken her artımlı yoklamada son sayfaya kadar okur ve bir sonraki yoklamaya kadar bütün kayıtları kümeye alır; tam yükleme son sayfadan önce hata alırsa küme önceki hâliyle kalır, kısmi küme hiçbir istekte kullanılmaz ve uyarı günlüğü yazılır.
 
-- [ ] AC-46 (zorunlu) — [DL-1] Koruma `password-reset`, `password-changed` ve `admin-reset` nedenli kayıtları yok sayar: böyle bir kullanıcı düzeyi kayıttan sahte saatle 1 sn sonra yeni parolayla başlayan giriş (davet kabulünden sonraki ilk giriş dahil) 200 alır ve canlı anahtar bırakır; aynı kayıtla yarışan ve eski parola karmasını okumuş giriş 401 alır ve anahtarı iptal edilir; `user-revoked-all` ya da `admin-revoked` nedenli kullanıcı düzeyi kayıttan 1 sn sonra başlayan giriş 401 ve `errorCodes` içinde `AUTH_SESSION_ENDED` alır, 6 sn sonra başlayan giriş 200 alır.
+- [ ] AC-46 (zorunlu) — [DL-1] Koruma `password-reset` ve `admin-reset` nedenli kayıtları yok sayar (`password-changed` `TokenRevocation.Reason` kümesinde yoktur; kendi parola değişimi kayıt yazmaz, SQ-6; yalnız yenileme anahtarlarında geçer): böyle bir kullanıcı düzeyi kayıttan sahte saatle 1 sn sonra yeni parolayla başlayan giriş (davet kabulünden sonraki ilk giriş dahil) 200 alır ve canlı anahtar bırakır; aynı kayıtla yarışan ve eski parola karmasını okumuş giriş 401 alır ve anahtarı iptal edilir; `user-revoked-all` ya da `admin-revoked` nedenli kullanıcı düzeyi kayıttan 1 sn sonra başlayan giriş 401 ve `errorCodes` içinde `AUTH_SESSION_ENDED` alır, 6 sn sonra başlayan giriş 200 alır.
 - [ ] AC-47 (zorunlu) — [DL-3] Web giriş sayfası, giriş 401 `AUTH_SESSION_ENDED` ile reddedildiğinde en, tr, fr, es, zh, ar, ru dillerinde `Auth.Error.SessionEndedRetry` metnini ("Oturumlarınız az önce kapatıldı. Birkaç saniye sonra yeniden giriş yapın.") gösterir ve parola hatası metnini göstermez; RESX parite testi geçer.
 - [ ] AC-48 (zorunlu) — [DL-4] Oturumun IP'si ve cihaz bilgisi o oturumun `refreshTokens` satırlarında durur (tek kopya MFA meydan okumasıdır ve bitişinden 1 sa sonra TTL ile silinir); kiracı oturumu herhangi bir nedenle sonlandığında (çıkış, tek ya da toplu kapatma, kapatma, silme, sıfırlama, kendi parola değişimi, rol / izin geri alma, yeniden sunum dalı) o oturumun döndürülmüşler dahil bütün satırlarında `CreatedByIp`, `RevokedByIp` ve `UserAgent` aynı iptal yazımında boşaltılır; sonlanmamış satır `ExpiresAt` anında TTL indeksiyle silinmeye uygundur ve testte yoklamayla en çok 120 sn içinde yoktur; platform hesabı satırları değişmez; denetim satırına tam IP yazılmaz.
 
@@ -741,7 +752,7 @@ Karar: **Ocelot rota değişikliği gereksiz; Gateway kod değişikliği gerekli
 | AC-6 | `SessionRevocation/InternalRevocationFeedHttpTests` (alan denetimi kayıt düzeyinde; zarfta yalnız `nextAfter`) | HTTP | anahtar denetimi kaldırılır / kayda `reason` eklenir / `since` sınırı `>` yapılır |
 | AC-7 | Gateway `RevocationBootstrapTests` | arka plan hizmeti + sahte Auth | başlangıç tam yüklemesi atlanır |
 | AC-8 | Gateway `RevocationFeedOutageTests` | sahte Auth (hata, zaman aşımı) | hata durumunda küme boşaltılır / uyarı yazılmaz |
-| AC-9 | `SessionRevocation/RefreshRefusedAfterDeactivationTests` | işleyici | `RefreshTokenCommandHandler.cs:121` denetimi kaldırılır |
+| AC-9 | `SessionRevocation/RefreshRefusedAfterDeactivationTests` (r6: "anahtar iptali düştü" arıza vektörü dahil — kullanıcı pasif, anahtar canlı kalmış; DL-1'den sonra kapatma anahtarları nedenle iptal ettiği için yenileme normalde `RefreshTokenCommandHandler.cs:68-79`'da reddedilir, `:121` yalnız bu arıza vakasında tek bekçidir, Bölüm 13) | işleyici + arıza enjeksiyonu | `RefreshTokenCommandHandler.cs:121` denetimi kaldırılır → "anahtar iptali düştü" vakası kırmızı |
 | AC-10 | `SessionRevocation/RevocationAuditFailClosedTests` + `ExistingUserEventsUnchangedTests` + `AuditTrailStandardTests` | arıza enjeksiyonu + mimari | yazıcı hatası yutulur / deneme satırı iş yazımından sonraya alınır / `UserAuditEvents.Deactivated` yeniden adlandırılır |
 | AC-11 | Gateway `UnauthenticatedRequestUnchangedTests` | ara katman | denetim kimlik doğrulama koşulsuz çalışır |
 | AC-12 | Gateway `RevocationLookupBudgetTests` (N = 1 000 000) | mikro ölçüm, kırmızı koşu kayıtlı | küme yerine liste taraması; kırmızı vermezse ölçüt bekçi sayılmaz, N büyütülür |
@@ -777,7 +788,7 @@ Karar: **Ocelot rota değişikliği gereksiz; Gateway kod değişikliği gerekli
 | AC-42 | `Sessions/LogoutWritesSessionRevocationTests` (SQ-23) | HTTP + Gateway kümesi | çıkışta kayıt yazılmaz |
 | AC-43 | `SessionRevocation/SessionRevokeRefreshRaceTests` (test kancası `TryRotateAsync` ile `CreateAsync` arasında; kontrol vakası öteki oturum; eski anahtarın yeniden sunumu) | işleyici + gerçek Mongo | korumadan oturum düzeyi kayıt denetimi **ve** ikinci anahtar taraması kaldırılır → yeni anahtar canlı kalır, kırmızı; yalnız biri kaldırılınca hangi vakanın kırmızı olduğu kayda geçer / eski anahtarın nedeni yeniden yazılmaz → yeniden sunum öteki oturumu kapatır, kırmızı |
 | AC-44 | `SessionRevocation/InternalRevocationFeedPagingTests` (3 × limit + eşit `CreatedAtUtc`) | HTTP + gerçek Mongo | `after` yok sayılır → ilk sayfa tekrar eder, kırmızı / sıralamadan `Id` çıkarılır → eşit zamanlı kayıt atlanır ya da tekrarlanır, kırmızı |
-| AC-46 | `SessionRevocation/PasswordReasonGuardTests` (DL-4 nedenleri yazıcı doğrudan sürülerek; sahte saat; üç neden × giriş, davet kabulü sonrası giriş, 1 sn / 6 sn) | işleyici + HTTP | parola nedenleri yok sayılmaz → sıfırlama sonrası giriş vakası kırmızı / parola karması denetimi kaldırılır → yarışan eski karmalı giriş vakası kırmızı / kayıt denetimi kaldırılır → `user-revoked-all` 1 sn vakası kırmızı / ret kodu yazılmaz → kod vakası kırmızı |
+| AC-46 | `SessionRevocation/PasswordReasonGuardTests` (DL-4 nedenleri yazıcı doğrudan sürülerek; sahte saat; iki neden × giriş, davet kabulü sonrası giriş, 1 sn / 6 sn) | işleyici + HTTP | parola nedenleri yok sayılmaz → sıfırlama sonrası giriş vakası kırmızı / parola karması denetimi kaldırılır → yarışan eski karmalı giriş vakası kırmızı / kayıt denetimi kaldırılır → `user-revoked-all` 1 sn vakası kırmızı / ret kodu yazılmaz → kod vakası kırmızı |
 | AC-47 | Web `LoginSessionEndedRetryMessageTests` + RESX parite (7 dil) | Web | eşleme genel `Auth.Error.SessionEnded`'e geri döner (`AuthGateway.cs:39`) → belirli anahtar vakası kırmızı / bir dilden anahtar silinir → parite kırmızı |
 | AC-48 | `Sessions/SessionPersonalDataRetentionTests` (her sonlanma nedeni; döndürülmüş satırlar; platform satırı kontrol vakası; TTL yoklaması ≤ 120 sn) | işleyici + gerçek Mongo | iptal yazımında `CreatedByIp` boşaltılmaz → kırmızı / döndürmede yeni satır IP taşır ama oturum sonunda yalnız son satır boşaltılır → eski satır vakası kırmızı / TTL indeksi kaldırılır → süre vakası kırmızı |
 | AC-49 | `Sessions/OwnSessionOwnershipHttpTests` (aynı kiracı başka kullanıcı, başka kiracı, var olmayan kimlik) | HTTP + gerçek Mongo | sorgudan `UserId` filtresi kaldırılır → başka kullanıcı vakası kırmızı / `TenantId` filtresi kaldırılır → başka kiracı vakası kırmızı / ret gövdesi ayrışır → bayt eşitliği vakası kırmızı |
@@ -850,7 +861,7 @@ Karar: **Ocelot rota değişikliği gereksiz; Gateway kod değişikliği gerekli
   iptali ya da ikinci tarama sonlandırır. Yenilemede erişim jetonu `TryRotateAsync`'ten önce üretilir (`RefreshTokenCommandHandler.cs:219-232`,
   `:238`); döndürme ancak anahtar iptalinden önce başarır, bu yüzden yeni anahtar ya ikinci taramadan önce yazılır (tarama yakalar)
   ya da sonra yazılır ve koruma kapanış kaydını görür (`NotBeforeUtc` işleyici başlangıcından büyüktür; 5 sn pay Auth örnekleri arası
-  saat kayması için). Parola nedenleri (`password-reset`, `password-changed`, `admin-reset`) korumada yok sayılır: o yarışı parola
+  saat kayması için). Parola nedenli kayıtlar (`password-reset`, `admin-reset`; `password-changed` kayıt nedeni değildir, r6) korumada yok sayılır: o yarışı parola
   karması denetimi kapatır (`IssuedSessionGuard.cs:24-28`); böylece sıfırlama ya da davet kabulünden hemen sonraki giriş reddedilmez
   (R3-2). Bedeli: öteki nedenlerin kaydından sonraki 5 sn içinde başlayan giriş bir kez 401 `AUTH_SESSION_ENDED` alır (AC-46; Web
   metni AC-47). Koruma bir yenilemeyi reddederse döndürülen eski anahtarın `rotated` nedeni kaydın nedeniyle yeniden yazılır; o
@@ -885,6 +896,9 @@ Karar: **Ocelot rota değişikliği gereksiz; Gateway kod değişikliği gerekli
   eşitlemesi), `InternalPermissionsController.cs:211` (izin kataloğundan silme). MOD-0018 / yetkilendirme sahiplerine sorulur.
 - **FU-I — `ClientAddressResolver`'ın bütün Auth IP okumalarına yayılması** (yalnız DL-4 oturum kaydı bu paketin; denetim satırları ve
   platform yolları ayrı iş).
+- **FU-K — etkinleştirme ve profil düzenleme yollarının K2 (önce-yaz) olması** (r6): `SetUserActiveStatusCommand`'ın etkinleştirme
+  yolu ve `UpdateUserCommand`'ın profil / hesap türü / etkinleştirme yolları DL-1'den sonra da yol b yazar; iki komut bu iş bitene
+  kadar `## K2 borcu`'nda kalır (Bölüm 21). Sahibi: Auth sahibi. Tarih: TBD.
 
 ## 21. Audited Events
 
@@ -895,12 +909,24 @@ Servisin bugünkü durumu (`tests/architecture/audit-ledger/Diten.AuthService.md
 `SetTenantPasswordCommand`, `LogoutCommand`, `RevokePermissionCommand` `## Bilinen borç`'ta.
 
 Bu paketin bütün yazma komutları **K2 sınıfıdır** (kimlik / oturum). **Yol:** `c` — yeni iz (öneri adı `auth-oturum-erisim-gecmisi`),
-yazıcı `ISessionAccessAuditWriter` (önce-yaz, `IAuthAuditService.WriteOnceAsync` üzerine; `authAuditLogs`'a `EntityType` + `EntityId`),
+yazıcı `ISessionAccessAuditWriter` (önce-yaz; `IAuthAuditService.WriteOnceAsync`'in önce-yaz desenini izler — FU01 gibi kendi satır
+tipiyle, o üyenin imzası varlık alanlarını taşımaz, `SupplierAccessAuditWriter.cs`; `authAuditLogs`'a `EntityType` + `EntityId`),
 okuyucu `ISessionAccessAuditReader` + okuma ucu `GET /api/users/{id}/access-history` (AC-35), meta-denetim `IPlatformAuditForwarder` —
 FU01 K-W5 deseni, AUD-001 §4.4 Auth yolu (önce-yaz; işlem gerektirmez, SQ-22). Kuralın §5.c beş koşulu DL-1'de tek tek kanıtlanır.
-**Engel:** Control Tower defter kararı DL-1 kodundan önce (AUD-001 §4.4). Defter etkisi (SQ-7, SQ-6, SQ-23 kararları): üç kapatma komutu,
-`AdminResetPasswordCommand` ve `RevokeRoleCommand` K2 borcundan; `SetTenantPasswordCommand`, `LogoutCommand` ve `RevokePermissionCommand`
-bilinen borçtan çıkar (listeler yalnız küçülür; `PinnedCounts` K2Debt 11 → 6, Debt 18 → 15).
+**Deneme satırının yeri (r6):** mimari test metin denetimidir; yazıcı izini komutun kendi işleyicisinin metninde, belirteç üyesine o
+arayüz tipiyle tanımlanmış bir alan üzerinden yapılan çağrıda arar (`AuditTrailMeasurement.cs:277-279`, `:375-408`). Bu yüzden DL-1'in
+değişen altı işleyicisi (`SetUserActiveStatusCommandHandler`, `UpdateUserCommandHandler`, `DeleteUserCommandHandler`,
+`RevokeRoleCommandHandler`, `RevokePermissionCommandHandler`, `AdminResetPasswordCommandHandler`) deneme satırını `ISessionAccessAuditWriter`
+tipli kendi alanı üzerinden, iş yazımından önce kendisi yazar; `SessionRevocationWriter` deneme satırını yazmaz, işleyicinin yazdığı
+denemenin kimliğini alır ve sıralı akışın kalanını (açılış kaydı → [iş yazımı çağıranda] → anahtar iptali → kapanış kaydı → ikinci
+tarama → sonuç satırı) yürütür.
+**Engel:** Control Tower defter kararı DL-1 kodundan önce (AUD-001 §4.4). Defter etkisi (SQ-7, SQ-6, SQ-23 kararları; r6): K2 borcundan
+`DeleteUserCommand`, `AdminResetPasswordCommand` ve `RevokeRoleCommand` (3) çıkar; bilinen borçtan `SetTenantPasswordCommand` (DL-3),
+`LogoutCommand` (DL-4) ve `RevokePermissionCommand` (DL-1) çıkar. `SetUserActiveStatusCommand` ve `UpdateUserCommand` `## K2 borcu`'nda
+kalır: yalnız aktif → pasif geçişleri önce-yaz olur, etkinleştirme (`SetUserActiveStatusCommandHandler.cs:97-101`, `:122-127`) ve profil /
+hesap türü / etkinleştirme yolları (`UpdateUserCommandHandler.cs:122-140`) DL-1'den sonra da yol b yazar; mimari test K2 borcunda
+denetlenen komuta izin verir (`AuditTrailStandardTests.cs:633-659`), bilinen borç ise denetlenen komutun çıkmasını zorunlu tutar (`:247` vd.)
+— takip FU-K. Listeler yalnız küçülür; `PinnedCounts` paketin tamamında K2Debt 11 → 8, Debt 18 → 15; DL-1 sonunda K2Debt 8, Debt 17.
 
 **Mevcut olaylar korunur (F-9):** `user_deactivated`, `user_activated`, `user_updated`, `user_deleted` (`UserAuditEvents.cs:19-24`) adları
 ve yol b yazımı değişmez; yeni iz yalnız ek olay yazar. İki kayıt yolunun birlikte yaşaması SQ-7 kararıyla kabul (audit-owner Ali).
@@ -908,8 +934,8 @@ Aynı ilke `role_removed` (`UserAuditEvents.RoleRemoved`) ve `RoleAuditEvents.Pe
 
 | Komut | Olay adı | Nesne (tür) | Yol | Önceki/sonraki ya da değişen alanlar | İstisna sınıfı + gerekçe |
 |---|---|---|---|---|---|
-| SetUserActiveStatusCommand (değişen, DL-1) | mevcut `user_deactivated` / `user_activated` (yol b, değişmez) + kapatmada `auth.user.sessions-revoked` | User + TokenRevocation | c | Önce/sonra: IsActive; sonlanan anahtar sayısı; `NotBeforeUtc` | — |
-| UpdateUserCommand (değişen, DL-1; yalnız aktif → pasif) | mevcut `user_updated` (yol b) + `auth.user.sessions-revoked` | User + TokenRevocation | c | Önce/sonra: IsActive; sonlanan anahtar sayısı | — |
+| SetUserActiveStatusCommand (değişen, DL-1) | mevcut `user_deactivated` / `user_activated` (yol b, değişmez) + kapatmada `auth.user.sessions-revoked` | User + TokenRevocation | c | Önce/sonra: IsActive; sonlanan anahtar sayısı; `NotBeforeUtc` | — (r6: kapatma dışı yollar b, K2 borcunda kalır — FU-K) |
+| UpdateUserCommand (değişen, DL-1; yalnız aktif → pasif) | mevcut `user_updated` (yol b) + `auth.user.sessions-revoked` | User + TokenRevocation | c | Önce/sonra: IsActive; sonlanan anahtar sayısı | — (r6: kapatma dışı yollar b, K2 borcunda kalır — FU-K) |
 | DeleteUserCommand (değişen, DL-1) | mevcut `user_deleted` (yol b) + `auth.user.sessions-revoked` | User + TokenRevocation | c | Önce: durum; sonlanan anahtar sayısı | — |
 | RevokeRoleCommand (değişen, DL-1, SQ-6) | mevcut `UserAuditEvents.RoleRemoved` (değişmez) + `auth.user.sessions-revoked` | UserRole + TokenRevocation | c | RoleId; sonlanan anahtar sayısı | — |
 | RevokePermissionCommand (değişen, DL-1, SQ-6) | mevcut `RoleAuditEvents.PermissionRevoked` (değişmez) + her sahip için `auth.user.sessions-revoked` | RolePermission + TokenRevocation | c | RoleId, PermissionId; etkilenen sahip sayısı; sonlanan anahtar sayısı | — |
