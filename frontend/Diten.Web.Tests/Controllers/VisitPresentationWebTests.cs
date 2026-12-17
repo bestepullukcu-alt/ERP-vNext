@@ -482,6 +482,78 @@ public sealed class VisitPresentationWebTests
         Assert.Contains("(Context.Items[\"NavActivePath\"] as string) ?? Context.Request.Path.Value", menu);
     }
 
+    // ═══ 8 · WP-VW-W3-FIX-2 — a product without content is a product card ═════════════════════════════════════
+
+    [Fact]
+    public void A8_a_product_card_sends_no_slide_time_its_product_time_marks_and_note_go_and_it_has_a_summary_row()
+    {
+        // Acceptance 6 — the production captureBody in Node (no fallback: the Node run is required for this rule)
+        var node = RunNode(Core() + """
+            const slides = C.deck({ slides: [
+              { index: 0, productId: 'N', stepId: '00000000-0000-0000-0000-000000000000', kind: 'product', noContentReason: 'no_approved_content', productName: 'TUTUKON NEO', title: 'TUTUKON NEO', role: 'promo' },
+              { index: 1, productId: 'A', stepId: 's1', kind: 'content', productName: 'Tutukon', role: 'non-promo' },
+              { index: 2, productId: 'A', stepId: 's2', productName: 'Tutukon', role: 'non-promo' } ] }); // an older read: no kind = content
+            const t = C.timers(null);
+            C.tick(t, slides[0], true, 30); C.tick(t, slides[1], true, 10);
+            const marks = {};
+            C.setInterest(marks, 'N', 'interested');
+            C.setObjection(marks, 'N', 'price');
+            const body = C.captureBody({ kind: 'in_person', slides, timers: t, marks, personalNotes: { N: ' sözlü ' } });
+            const rows = C.summaryRows(slides, { timers: t, marks }, {});
+            process.stdout.write(JSON.stringify({ body, rows,
+              card: [C.isProductCard(slides[0]), C.isProductCard(slides[1]), C.isProductCard(slides[2]), C.isProductCard(null)] }));
+            """);
+        Assert.NotNull(node);
+        var r = JsonDocument.Parse(node!).RootElement;
+        var body = r.GetProperty("body");
+
+        Assert.Equal("[{\"productId\":\"A\",\"stepId\":\"s1\",\"seconds\":10},{\"productId\":\"A\",\"stepId\":\"s2\",\"seconds\":0}]",
+            body.GetProperty("slideTimings").GetRawText());                    // no slide time for the card
+        Assert.Equal("[{\"productId\":\"N\",\"seconds\":30},{\"productId\":\"A\",\"seconds\":10}]",
+            body.GetProperty("productTimings").GetRawText());                  // its product time counts
+        var mark = body.GetProperty("marks")[0];
+        Assert.Equal(("N", "interested", "price"), (mark.GetProperty("productId").GetString(), mark.GetProperty("interest").GetString(), mark.GetProperty("objectionCategory").GetString()));
+        Assert.Equal("[{\"productId\":\"N\",\"text\":\"sözlü\"}]", body.GetProperty("personalNotes").GetRawText());
+        Assert.Equal(new[] { true, false, false, false }, r.GetProperty("card").EnumerateArray().Select(x => x.GetBoolean()));
+        var row = r.GetProperty("rows")[0];                                    // E4c: the card's product is a summary row
+        Assert.Equal(("N", "TUTUKON NEO", 30), (row.GetProperty("productId").GetString(), row.GetProperty("name").GetString(), row.GetProperty("seconds").GetInt32()));
+    }
+
+    [Fact]
+    public void A8_the_page_draws_the_card_without_a_claim_tells_the_rep_why_and_captures_no_slide_time_for_it()
+    {
+        var smoke = Smoke("productCard");
+        Assert.NotNull(smoke);                                                  // the Node run is required for this rule
+        var r = smoke!.Value;
+        var doc = r.GetProperty("doc").GetString()!;
+        Assert.Contains("vp-product-card", doc);                               // E4a: name, role, a plain information area
+        Assert.Contains("TUTUKON NEO", doc);
+        Assert.Contains("Tanıtım", doc);
+        Assert.Contains("Ürün bilgisi", doc);
+        foreach (var never in new[] { "vp-bullets", "vp-img", "onaylı içerik görseli", "Bu ürün için yayımlanmış içerik yok", "Onaylı sunum içeriği yok" })
+        {
+            Assert.DoesNotContain(never, doc);                                 // no claim, image placeholder or rep note on the doctor screen
+        }
+        Assert.Contains("1 / 2", doc);                                         // the card is a slide in the deck (not NoSlides)
+
+        var rep = r.GetProperty("rep").GetString()!;                           // E4b: the note and the reason; no talk track / target
+        Assert.Contains("Onaylı sunum içeriği yok · sözlü anlatım", rep);
+        Assert.Contains("Bu ürün için yayımlanmış içerik yok.", rep);
+        Assert.DoesNotContain("vp-slide-timer", rep);
+        Assert.Contains("data-field=\"personal\"", rep);                       // the own note works like any product's
+        Assert.Contains("Son ziyaret:", rep);
+
+        Assert.Contains("Gece idrarı", r.GetProperty("docAfterNext").GetString());
+        foreach (var name in new[] { "captureBody", "finishBody" })
+        {
+            var body = r.GetProperty(name);
+            Assert.DoesNotContain(body.GetProperty("slideTimings").EnumerateArray(), s => s.GetProperty("stepId").GetString() == "00000000-0000-0000-0000-000000000000");
+            Assert.Contains(body.GetProperty("productTimings").EnumerateArray(), p => p.GetProperty("productId").GetString() == "cccccccc-0000-0000-0000-00000000000c" && p.GetProperty("seconds").GetInt32() == 2);
+            var mark = Assert.Single(body.GetProperty("marks").EnumerateArray());
+            Assert.Equal(("interested", "price"), (mark.GetProperty("interest").GetString(), mark.GetProperty("objectionCategory").GetString()));
+        }
+    }
+
     private static JsonElement? Smoke(string scenario)
     {
         var smoke = Path.Combine(Path.GetDirectoryName(WebRoot())!, "Diten.Web.Tests", "Js", "visit-presentation-smoke.js").Replace("\\", "/");

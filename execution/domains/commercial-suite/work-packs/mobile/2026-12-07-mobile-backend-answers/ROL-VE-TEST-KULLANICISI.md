@@ -30,6 +30,8 @@
 | Müşteri | `crm.account.read` | Müşteri listesi ve ayrıntısı | MOD-0149 |
 | | `crm.contact.read` | Kişi (doktor) | MOD-0150 |
 | | `crm.account-contact.read` | Müşteri ↔ kişi bağı | MOD-0150 |
+| | `crm.contact.create` | Yeni kişi (hekim) ekleme — **karar K-CC-1 (2026-12-10)**. Onay adımı yok; eklenen kayıt hemen geçerli. Mükerrer denetimi yalnız dış sistem kimliğiyle (aynı hekimi iki temsilci iki kez ekleyebilir) | MOD-0150 |
+| | `crm.account-contact.manage` | Hekimi kuruma bağlama — **karar K-CC-1 (2026-12-10)**. Not: aynı anahtar kiracıdaki her kurumda bağı düzenlemeyi, silmeyi ve toplu bağ içe aktarmayı da açar (`AccountContactController.cs:44-59`, `ImportExportController.cs:159-170`); bölgeyle sınırlı değil | MOD-0150 |
 | | `crm.account.update` | Müşteri düzenleme (B-3, sürüm kontrolü) | CRM-ACC-EDIT |
 | Doküman | `crm.knowledge.read` | Katalog; DOC-2 uçları gelince dosya indirme | DOC-2 |
 | Ön sipariş | `commercial.pre-orders.read` | Kendi ve ekibinin siparişleri | W6 |

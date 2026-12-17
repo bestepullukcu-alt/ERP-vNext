@@ -55,5 +55,16 @@ public sealed class SopWorkflowSignoffsManifestProvider : IModuleManifestProvide
                     ])
             ],
             Icon: "bx-check-double",
-            IsBaseline: false);
+            IsBaseline: false,
+            // DL-4 (pack §27.3, S-D1; AC-SG02): the five role keys are API permissions, not pages or buttons — the role is chosen in
+            // the sign-off form, and each key alone opens recordSandopSignOff for its own role. Declared here so the catalog can grant
+            // them (an undeclared key can be held by no role). .sign-off.record stays the RECORD_SIGN_OFF action key (all five roles).
+            ApiPermissions:
+            [
+                new ModuleManifestPermission(SandopPermissions.SignOffDemandPlanning, "Record an S&OP sign-off as Demand Planning", "Tenant"),
+                new ModuleManifestPermission(SandopPermissions.SignOffSupplyPlanning, "Record an S&OP sign-off as Supply Planning", "Tenant"),
+                new ModuleManifestPermission(SandopPermissions.SignOffFinance, "Record an S&OP sign-off as Finance", "Tenant"),
+                new ModuleManifestPermission(SandopPermissions.SignOffOperations, "Record an S&OP sign-off as Operations", "Tenant"),
+                new ModuleManifestPermission(SandopPermissions.SignOffExecutive, "Record an S&OP sign-off as Executive", "Tenant")
+            ]);
 }

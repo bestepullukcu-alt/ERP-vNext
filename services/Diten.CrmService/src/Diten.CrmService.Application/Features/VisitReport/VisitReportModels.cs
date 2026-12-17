@@ -136,7 +136,13 @@ public sealed record VisitCalendarPlannedContentDto(
     string? StageName,
     IReadOnlyList<VisitCalendarPlannedStepDto> Steps,
     // WP-VW-W1 (additive) — the product's name: the snapshot frozen at approval (4G), else one bulk MDM read (fail-open).
-    string? ProductName = null);
+    string? ProductName = null,
+    // WP-VW-W3-FIX-2 (additive, last) — the item's frozen warnings: a product without content says why
+    // (no_approved_content | ambiguous_journey …). Null only from an older writer.
+    IReadOnlyList<string>? Warnings = null,
+    // WP-VW-W4-FIX-e (additive, last) — the item's source (play · rep-pick · last-visit · portfolio · rep-extra; an older
+    // item reads play): the workspace locks the plan items and edits only the extras (§0.3).
+    string? Source = null);
 
 /// <summary>One step of a planned product. WP-VW-W3 (BE-a, additive) — the step's planned minutes (the path step's
 /// estimate frozen on the plan) and the knowledge content it shows.</summary>

@@ -180,6 +180,26 @@ public sealed class SandopPlansPageTests
         Assert.Contains("const tooLong = value('signOffComment').length > 2000;", _details);
     }
 
+    // MOD-0190 DL-4 (pack §27.10): a sign-off 403 is the role refusal — that role leaves the choice and the form stays open
+    // with the role text; with no role left the action closes with the same text. SIGN_OFF_SAME_ACTOR has its own text.
+    [Fact]
+    public void A_sign_off_role_refusal_drops_that_role_and_says_so()
+    {
+        Assert.Contains("if (kind === 'signOff' && dropRole(JSON.parse(body).role)) { showAlert(alertId, t('ErrSignOffRoleForbidden')); return; }", _details);
+        Assert.Contains("showAlert('workspaceAlert', kind === 'signOff' ? t('ErrSignOffRoleForbidden') : failure);", _details);
+        Assert.Contains("SIGN_OFF_SAME_ACTOR: 'ErrSignOffSameActor',", _details);
+        Assert.Contains("@Localizer[\"SignOffCurrentSnapshotNote\"]", Read("frontend/Diten.Web/Views/SupplyChain/SandopPlans/_SignOffOffcanvas.cshtml"));
+        foreach (var language in new[] { "en", "tr", "fr", "es", "zh", "ar", "ru" })
+        {
+            var resx = Resx(language);
+            foreach (var key in new[] { "ErrSignOffRoleForbidden", "ErrSignOffSameActor", "SignOffCurrentSnapshotNote" })
+            {
+                Assert.False(string.IsNullOrWhiteSpace(resx.GetValueOrDefault(key)), $"{language}/{key}");
+                if (language != "en") Assert.NotEqual(Resx("en")[key], resx[key]);
+            }
+        }
+    }
+
     private static Dictionary<string, string> Resx(string language) =>
         XDocument.Load(Path.Combine(Root(), $"frontend/Diten.Web/Resources/Views/SupplyChain/SandopPlans/SandopPlansIndex.{language}.resx"))
             .Root!.Elements("data").ToDictionary(d => (string)d.Attribute("name")!, d => (string?)d.Element("value") ?? string.Empty, StringComparer.Ordinal);

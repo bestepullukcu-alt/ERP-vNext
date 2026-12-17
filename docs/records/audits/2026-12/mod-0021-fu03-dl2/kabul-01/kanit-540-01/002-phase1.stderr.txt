@@ -1,0 +1,30 @@
+.....................................................................................................................................................................................................................................................sssssss................./Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/case.py:550: ResourceWarning: unclosed file <_io.BufferedReader name=6>
+  method()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............................................................................................................................................................................................................................................................................................................/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:789: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py'>
+  lines.append(f"araç: .antigravity/scripts/verify_module_id.py sha256 {_sha256_bytes(open(script, 'rb').read())} · depo HEAD {head}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:789: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py'>
+  lines.append(f"araç: .antigravity/scripts/verify_module_id.py sha256 {_sha256_bytes(open(script, 'rb').read())} · depo HEAD {head}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:789: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py'>
+  lines.append(f"araç: .antigravity/scripts/verify_module_id.py sha256 {_sha256_bytes(open(script, 'rb').read())} · depo HEAD {head}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................./Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:297: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/tmp34x26wav/execution/portfolio/blueprint-master-plan-reconciliation.md' mode='r' encoding='utf-8'>
+  if not (os.path.exists(recon) and cid in open(recon, encoding="utf-8").read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:297: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/tmpv62owd6e/execution/portfolio/blueprint-master-plan-reconciliation.md' mode='r' encoding='utf-8'>
+  if not (os.path.exists(recon) and cid in open(recon, encoding="utf-8").read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:297: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/tmpp8lzdkcd/execution/portfolio/blueprint-master-plan-reconciliation.md' mode='r' encoding='utf-8'>
+  if not (os.path.exists(recon) and cid in open(recon, encoding="utf-8").read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:297: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/tmpc7x32q1y/execution/portfolio/blueprint-master-plan-reconciliation.md' mode='r' encoding='utf-8'>
+  if not (os.path.exists(recon) and cid in open(recon, encoding="utf-8").read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................
+----------------------------------------------------------------------
+Ran 619 tests in 617.743s
+
+OK (skipped=7)
+[xUnit.net 00:00:03.38]     TenantArchitecture.ArchitectureTests.MongoTestDatabaseGuardTests.NoTestCreatesItsOwnDatabasePerRun [FAIL]
