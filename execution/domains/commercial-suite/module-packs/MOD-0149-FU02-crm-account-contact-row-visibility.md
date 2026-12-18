@@ -16,8 +16,9 @@ screens:
   - module: Contacts
     data_mode: server
 entity_base: n/a (yeni entity yok; `Account`, `Contact`, `AccountContactLink` aynen — EntityBase)
-status: draft
-runtime_code_allowed: false
+status: ready-for-dev
+status_note: "ready-for-dev (2026-12-18, sahip kararı Beste, CT oturumunda sohbetle: «koda hazır») — yalnız künye ve başlık uyarısı değişti (S-49). Gövde (§1 ve sonrası) 570e200f ile bayt bayt aynı; o sürümün bağımsız incelemesi UYGUN (docs/records/reviews/MOD-0149-FU02/2026-12-18-570e200f.md; 1 düşük bulgu kod istemine taşınır). Kod izni için bu sürümün kısa bağımsız kontrolü (CT-APR-02, tur 6) ve onay satırı (CT-APR-01, onaylayan GMG-ERP) gerekir."
+runtime_code_allowed: true
 risk: "HIGH — (1) güvenlik ve kiracı içi satır görünürlüğü: bugün açık olan 43 K kurum / 129 K kişi listesi daralır, yanlış kural ya veri sızdırır ya da kullanıcıyı kör eder; (2) yeni izin anahtarları ve AuthService'te açık-hibe listesi (XMC-001, OD-11 — Auth sahibinin izni verildi 2026-12-15); (3) Mongo sorgu şekli ve yeni indeks (43 K satırlık sunucu tarafı tablo); (4) Platform ve MDM'ye çağıranın token'ıyla iki okuma, fail-closed 503; (5) mobil uygulamaların ve CRM içi / dışı Web seçicilerinin davranışı değişir (§11.2, Mobil notu). CT-APR-01: izin + güvenlik + kiracı + şema = yüksek risk."
 owner: module-pack-author
 branch: feature/crm/mod-0149-fu02-account-contact-row-visibility
@@ -40,12 +41,10 @@ dependencies:
 
 # MOD-0149-FU02 — CRM hesap ve kişi satır görünürlüğü
 
-> **⛔ TASLAK — KOD YETKİSİ YOKTUR (`runtime_code_allowed: false`).**
-> Bu paket bir planlama + hazırlık belgesidir. `ready-for-dev` geçişi ve kod izni AYRI sahip kararıdır. Açık sorular
-> OD-1…OD-14 karara bağlandı (2026-12-15); CT-APR-02 bağımsız incelemenin tur 1, tur 2, tur 3 ve tur 4 bulguları
-> (dördü de KOŞULLU) bu sürümde işlendi (§19 "Tur 1 işlenişi" … "Tur 4 işlenişi"); tur 3 F-1 için Auth sahibinin
-> test dosyası izni (OD-11b) verildi (2026-12-17); sırada incelemenin kapanışı (tur 5), sonra CT-APR-01 onay satırı
-> (yüksek risk: onaylayan paketi yazmamış ve `high: evet` olan biri). `@orchestrator` bu paketle kod yazamaz.
+> **ready-for-dev (künye, 2026-12-18; gövde 570e200f ile aynı).** Bu sürüm tek başına kod izni vermez: kısa bağımsız
+> kontrol (CT-APR-02, tur 6) ve onay satırı (CT-APR-01, yüksek risk: onaylayan paketi yazmamış ve `high: evet` olan
+> biri — GMG-ERP) alınmadan hiçbir dilim başlamaz. Bağımsız incelemenin tur 1…tur 4 bulguları işlendi (§19), tur 5
+> (570e200f) UYGUN.
 >
 > **Dağıtım (OD-11 izni verildi, 2026-12-15):** Auth sahibi XMC-001 iznini verdi (karar kaydı, "OD-11 — Auth sahibinin
 > XMC-001 izni verildi (2026-12-15)"; kapsam yalnız iki katalog satırı ve iki sabit, §3.4). Öncelikli yol DL-1…DL-4'ün
