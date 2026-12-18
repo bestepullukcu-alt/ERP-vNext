@@ -132,15 +132,24 @@ public sealed class UsersController : CustomBaseController
         return CreateActionResultInstance(result);
     }
 
+    private const string AccessHistoryActorType = "tenant_user";
+
     /// <summary>
     /// MOD-0360-FU02 DL-1 (AC-35) — the user's session access history (trail <c>auth-oturum-erisim-gecmisi</c>): every
     /// attempt to end the user's sessions, oldest first, an attempt with no outcome shown as <c>Unresolved</c>. Another
     /// tenant's user answers the same 404 as one that does not exist; the read itself is recorded centrally (503 if not).
+    /// Pack §14: a tenant user only — any other actor type (or none) is 403 whatever permissions the token carries, and
+    /// nothing is read or recorded.
     /// </summary>
     [HttpGet("{id:guid}/access-history")]
     [HasPermission("auth.users.read")]
     public async Task<IActionResult> GetAccessHistory(Guid id, [FromServices] ITenantContext tenantContext, CancellationToken ct)
     {
+        if (!string.Equals(User.FindFirst("actor_type")?.Value, AccessHistoryActorType, StringComparison.Ordinal))
+        {
+            return CreateActionResultInstance(Response<NoContent>.Fail("Only a tenant user can read the access history.", 403));
+        }
+
         var result = await _mediator.Send(new GetUserAccessHistoryQuery(tenantContext.TenantId, id), ct);
         return CreateActionResultInstance(result);
     }

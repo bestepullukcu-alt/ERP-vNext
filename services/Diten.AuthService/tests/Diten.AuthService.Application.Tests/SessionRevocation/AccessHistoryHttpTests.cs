@@ -1,5 +1,13 @@
+using System.IdentityModel.Tokens.Jwt;
 using System.Net;
+using System.Security.Claims;
+using System.Text;
 using System.Text.Json;
+using Diten.AuthService.Application.Common.Interfaces;
+using Diten.AuthService.Infrastructure.Settings;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 using Xunit.Abstractions;
 
 namespace Diten.AuthService.Application.Tests.SessionRevocation;
@@ -111,6 +119,77 @@ public sealed class AccessHistoryHttpTests
         _host.Platform.Down = false;
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         Assert.DoesNotContain("sessions-revoked", await response.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+    }
+
+    /// <summary>The access-history meta-audit rows the fake Platform edge received for the user.</summary>
+    private int MetaAudits(Guid userId) => _host.Platform.Calls.Count(call =>
+        call.Body.ToString().Contains("auth.user.access-history-read", StringComparison.Ordinal)
+        && call.Body.ToString().Contains(userId.ToString(), StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>
+    /// Pack §14 — the read is a tenant user's: a platform administrator whose token carries <c>auth.users.read</c> (the
+    /// production platform token, actor_type <c>platform_admin</c>, for the same tenant) is 403; no row is read and no
+    /// meta-audit row is written.
+    /// </summary>
+    [Fact]
+    public async Task A_platform_admin_with_the_read_permission_is_403_and_nothing_is_read_or_recorded()
+    {
+        var tenant = Guid.NewGuid();
+        var (target, _) = await HistoryAsync(tenant);
+        var platformAccount = await _host.SeedAsync(tenant, platform: true);
+        string token;
+        using (var scope = _host.Factory.Services.CreateScope())
+        {
+            token = scope.ServiceProvider.GetRequiredService<ITokenService>().GeneratePlatformAccessToken(
+                platformAccount.Id, platformAccount.Email, "Dl", "One", tenant, "platform_admin", ["dl1-platform"],
+                [SessionRevocationTestHost.UsersRead]);
+        }
+
+        var metaBefore = MetaAudits(target.Id);
+        using var platform = _host.Client(token, tenant);
+
+        using var response = await platform.GetAsync(Url(target.Id));
+
+        var text = await response.Content.ReadAsStringAsync();
+        _output.WriteLine($"platform_admin read: {(int)response.StatusCode}; meta-audit rows before/after {metaBefore}/{MetaAudits(target.Id)}");
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        Assert.DoesNotContain("sessions-revoked", text, StringComparison.Ordinal);
+        Assert.Equal(metaBefore, MetaAudits(target.Id));
+    }
+
+    /// <summary>A token with <c>auth.users.read</c> and no <c>actor_type</c> claim at all (otherwise the production tenant
+    /// token's claims, signed with the service's own key) is 403 too; nothing is read or recorded.</summary>
+    [Fact]
+    public async Task A_caller_without_an_actor_type_claim_is_403_and_nothing_is_read_or_recorded()
+    {
+        var tenant = Guid.NewGuid();
+        var (target, _) = await HistoryAsync(tenant);
+        var caller = await _host.SeedAsync(tenant);
+        var settings = _host.Factory.Services.GetRequiredService<IOptions<JwtSettings>>().Value;
+        var token = new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(
+            issuer: settings.Issuer,
+            audience: settings.Audience,
+            claims:
+            [
+                new Claim(JwtRegisteredClaimNames.Sub, caller.Id.ToString()),
+                new Claim(JwtRegisteredClaimNames.Email, caller.Email),
+                new Claim("tenant_id", tenant.ToString()),
+                new Claim("pwd_change_required", "false"),
+                new Claim(ClaimTypes.Role, "dl1-admin"),
+                new Claim("permission", SessionRevocationTestHost.UsersRead)
+            ],
+            expires: DateTime.UtcNow.AddMinutes(30),
+            signingCredentials: new SigningCredentials(new SymmetricSecurityKey(Encoding.UTF8.GetBytes(settings.Secret)), SecurityAlgorithms.HmacSha256)));
+        var metaBefore = MetaAudits(target.Id);
+        using var client = _host.Client(token, tenant);
+
+        using var response = await client.GetAsync(Url(target.Id));
+
+        var text = await response.Content.ReadAsStringAsync();
+        _output.WriteLine($"no actor_type read: {(int)response.StatusCode}; meta-audit rows before/after {metaBefore}/{MetaAudits(target.Id)}");
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        Assert.DoesNotContain("sessions-revoked", text, StringComparison.Ordinal);
+        Assert.Equal(metaBefore, MetaAudits(target.Id));
     }
 
     /// <summary>The body without what differs per request (correlation, trace).</summary>
