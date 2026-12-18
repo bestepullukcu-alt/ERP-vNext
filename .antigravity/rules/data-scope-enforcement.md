@@ -134,7 +134,7 @@ Dört davranış ezberlenir:
   paylaşsa da §3'e tabidir.
 
   ⚠ BU BİR LİSTE EKRANI DEĞİLDİR. Kişi dizini, çalışan listesi, rapor ya da dışa aktarma bu istisnaya giremez;
-  bunlar §3'e tabidir. ⚠ İstisna hukuki görünürlük kararının yerine geçmez (MOD-0024-FU02 karar 3 açık).
+  bunlar §3'e tabidir. ⚠ İstisna hukuki görünürlük kararının yerine geçmez (MOD-0024-FU02 karar 3: hukuk görüşü bekleniyor).
 
 Hangi istisnanın geçerli olduğu modül paketinde bir cümleyle yazılır; yazılmamışsa kural uygulanır. Ölçüldü
 (2026-09-23): Kullanıcılar listesi (`GetAllUsersQueryHandler` → `GetAllByTenantAsync`) yalnız `TenantId` ile
