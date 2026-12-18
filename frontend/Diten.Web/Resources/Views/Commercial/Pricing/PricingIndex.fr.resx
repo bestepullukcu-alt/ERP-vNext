@@ -916,4 +916,16 @@
   <data name="ColCreated" xml:space="preserve">
     <value>Création</value>
   </data>
+  <data name="CurrencyPlaceholder" xml:space="preserve">
+    <value>Choisissez une devise</value>
+  </data>
+  <data name="CurrencyNotInList" xml:space="preserve">
+    <value>Absente de la liste publiée des devises — choisissez une autre devise</value>
+  </data>
+  <data name="CurrencyListUnavailable" xml:space="preserve">
+    <value>La liste des devises ne peut pas être chargée ; ce formulaire ne peut pas être enregistré. Réessayez plus tard.</value>
+  </data>
+  <data name="CurrencySameAsFrom" xml:space="preserve">
+    <value>La devise cible doit être différente de la devise source.</value>
+  </data>
 </root>

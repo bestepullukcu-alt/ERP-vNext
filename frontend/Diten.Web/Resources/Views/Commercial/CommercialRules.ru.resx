@@ -277,4 +277,7 @@
   <data name="Rule.pricing_stale_version" xml:space="preserve">
     <value>Кто-то изменил это тем временем. Обновите и повторите.</value>
   </data>
+  <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
+    <value>Список валют сейчас недоступен. Ничего не сохранено; повторите попытку позже.</value>
+  </data>
 </root>

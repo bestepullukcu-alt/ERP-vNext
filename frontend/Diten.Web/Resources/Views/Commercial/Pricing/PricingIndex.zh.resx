@@ -916,4 +916,16 @@
   <data name="ColCreated" xml:space="preserve">
     <value>创建</value>
   </data>
+  <data name="CurrencyPlaceholder" xml:space="preserve">
+    <value>选择货币</value>
+  </data>
+  <data name="CurrencyNotInList" xml:space="preserve">
+    <value>不在已发布的货币列表中——请选择其他货币</value>
+  </data>
+  <data name="CurrencyListUnavailable" xml:space="preserve">
+    <value>无法加载货币列表，因此无法保存此表单。请稍后重试。</value>
+  </data>
+  <data name="CurrencySameAsFrom" xml:space="preserve">
+    <value>目标货币必须与源货币不同。</value>
+  </data>
 </root>
