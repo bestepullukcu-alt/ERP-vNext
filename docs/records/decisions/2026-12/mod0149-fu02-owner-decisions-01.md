@@ -1,9 +1,9 @@
 ---
-status: kayıt — K-VIS-1…K-VIS-7 karara bağlandı (2026-12-12); OD-1 ve OD-2 karara bağlandı (2026-12-15); OD-3…OD-14 CT önerileriyle karara bağlandı (2026-12-15); tur 1 bulguları F-2 ve F-4 karara bağlandı (2026-12-15, CT önerisi aynen); OD-11 için Auth sahibinin XMC-001 izni bekleniyor
+status: kayıt — K-VIS-1…K-VIS-7 karara bağlandı (2026-12-12); OD-1 ve OD-2 karara bağlandı (2026-12-15); OD-3…OD-14 CT önerileriyle karara bağlandı (2026-12-15); tur 1 bulguları F-2 ve F-4 karara bağlandı (2026-12-15, CT önerisi aynen); OD-11 Auth sahibinin XMC-001 izni verildi (2026-12-15); OD-11b Auth test dosyası izni verildi (2026-12-17)
 opened: 2026-12-12
 module: MOD-0149
 work_package: MOD-0149-FU02 (CRM Account and Contact Row Visibility) — taslak paket `execution/domains/commercial-suite/module-packs/MOD-0149-FU02-crm-account-contact-row-visibility.md`
-decision_ids: K-VIS-1…K-VIS-7 (KARAR 2026-12-12); OD-1, OD-2 (KARAR 2026-12-15); OD-3…OD-14 (KARAR 2026-12-15, CT önerisi aynen); tur 1 F-2, F-4 (KARAR 2026-12-15, CT önerisi aynen)
+decision_ids: K-VIS-1…K-VIS-7 (KARAR 2026-12-12); OD-1, OD-2 (KARAR 2026-12-15); OD-3…OD-14 (KARAR 2026-12-15, CT önerisi aynen); tur 1 F-2, F-4 (KARAR 2026-12-15, CT önerisi aynen); OD-11 (İZİN 2026-12-15, Auth sahibi); OD-11b (İZİN 2026-12-17, Auth sahibi)
 parent_record: yok (canlı bulgudan doğan yeni iş; Faz C kararlarına bağlı değil)
 ---
 
@@ -154,7 +154,7 @@ Auth'ta bunun dışında hiçbir şey değişmez. Kod, paket onaylanıp `ready-f
 **Sonuç:** OD-11'in izin koşulu karşılandı; DL-2 artık izin beklemez, yalnız paketin `ready-for-dev` kararını bekler.
 F-4'teki erken çıkış kuralı yürürlükte kalır ama izin geldiği için öncelikli yol DL-1…DL-4'ün birlikte çıkmasıdır.
 
-## OD-11b — Auth test dosyası için izin isteniyor (tur 3 F-1, 2026-12-16)
+## OD-11b — Auth test dosyası izni (tur 3 F-1; istendi 2026-12-16, verildi 2026-12-17)
 
 Tur 3 bağımsız incelemesi (`docs/records/reviews/MOD-0149-FU02/2026-12-16-deff1de7.md`, F-1) paketin Auth test projesine
 yeni bir dosya eklediğini ve bunun OD-11 izninin dışında kaldığını buldu:
@@ -167,7 +167,7 @@ Auth sahibine iletilecek soru: «CRM'nin, iki izin satırını ölçen tek bir y
 eklemesine izin veriyor musunuz? Dosya yalnız test; üretim kodu değişmez. Emsal: `DoctorInsightsPermissionSeedTests.cs`,
 `KnowledgePermissionSeedTests.cs`.»
 
-**Durum:** cevap bekleniyor. Cevap gelince bu bölüme eklenir; paket o zamana kadar `ready-for-dev` olmaz.
+**Durum (2026-12-16, o günkü):** cevap bekleniyordu; paket o zamana kadar `ready-for-dev` olmazdı. Cevap 2026-12-17'de geldi (aşağıda; tur 4 F-4 ile güncellendi).
 
 **Cevap (2026-12-17, kule sohbeti 780dee5f · CT · CRM).** Soru Beste üzerinden Auth sahibine iletildi; Beste'nin
 aktardığı cevap: «auth izin verdi». Sonuç:

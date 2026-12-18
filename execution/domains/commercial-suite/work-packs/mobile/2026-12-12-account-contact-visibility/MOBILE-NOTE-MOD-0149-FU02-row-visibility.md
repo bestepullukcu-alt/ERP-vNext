@@ -1,6 +1,6 @@
 ---
 status: taslak — mobil ekibe HENÜZ İLETİLMEDİ
-updated: 2026-12-15
+updated: 2026-12-16
 audience: mobil ekip (Cihan) — Android, KMP shared, MyPossibility, iOS
 source: MOD-0149-FU02 paketinin "Mobil notu" bölümü (`execution/domains/commercial-suite/module-packs/MOD-0149-FU02-crm-account-contact-row-visibility.md`, dal docs/crm/mod0149-fu02-pack-01)
 ---
