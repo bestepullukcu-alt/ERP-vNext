@@ -10,7 +10,7 @@ registered WP, pack approval or Root code GO. Model/effort inherited; actual val
 | Worker branch / worktree | TBD |
 | Single writer / reservation | TBD — must be measured before dispatch |
 | Worker model / effort and actual measurement | TBD / unknown-unmeasured |
-| Final candidate review / HIGH approval / prompt gate | Prior version formal result KOŞULLU as reported by Root; revised bytes not reviewed; no approval/gate 0 claimed |
+| Final candidate reviews / HIGH pack approval / prompt gate | Formal UYGUN: docs/records/reviews/MOD-0231/2026-12-21-b5a0eec6-formal-02.md; independent HIGH UYGUN: docs/records/reviews/MOD-0231/2026-12-21-b5a0eec6-high-03.md. Version-bound human pack approval and prompt/dispatch gates absent; no code GO |
 | Separate Root code GO | Absent |
 
 Canonical pack target: `execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md`.
