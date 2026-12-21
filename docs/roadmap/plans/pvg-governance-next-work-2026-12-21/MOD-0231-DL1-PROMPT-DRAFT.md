@@ -10,14 +10,16 @@ registered WP, pack approval or Root code GO. Model/effort inherited; actual val
 | Worker branch / worktree | TBD |
 | Single writer / reservation | TBD — must be measured before dispatch |
 | Worker model / effort and actual measurement | TBD / unknown-unmeasured |
-| Final pack review / HIGH approval / prompt gate | Not performed; no row or exit 0 claimed |
+| Final candidate review / HIGH approval / prompt gate | Prior version formal result KOŞULLU as reported by Root; revised bytes not reviewed; no approval/gate 0 claimed |
 | Separate Root code GO | Absent |
 
 Canonical pack target: `execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md`.
-Candidate exact SHA-256: `87d91089855ee1d1dbf38c89143d752198950cb3f06cf387accfd799c8d0203c`; source base is
-`0c0e06095aee6e5f64bccfefda1b55fa502d4946`, base SHA-256
-`451391a0e1792bed6614ca342ba330c84fa75615129b7372e205bcf5dab6ed37`.
-M104-OWN/GAP/GATE proposal acceptance is pinned in SOURCE-PINS.json; it is not this candidate's formal approval.
+Candidate exact SHA-256: `b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c`; source base is
+`db64dde64ec7f7a0f4681fa1ea0c61a32adaa751`, base SHA-256
+`87d91089855ee1d1dbf38c89143d752198950cb3f06cf387accfd799c8d0203c`.
+M104-OWN/GAP/GATE proposal acceptance is the committed decision record cited in PACK.md at
+`db64dde64ec7f7a0f4681fa1ea0c61a32adaa751`, SHA-256
+`ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518`; it is not this candidate's formal approval.
 Kapsanan dilim: only the existing Signal Minimum Scope contract/test preparation boundary under MOD-0231 Case
 Processing. The candidate's pack-local DL-1/DL-2/DL-3 proposals partition this same scope: first mapping,
 then only necessary metadata contracts, then production-contract boundary tests. The first deliverable here is
@@ -71,7 +73,13 @@ Propose explicit per-path negative checks for missing/denied permission, field p
 upstream handoff and correlation; PHI/PII/free text absence and cross-tenant invisibility must exercise production
 types. Guards supplied by fixtures are not accepted operational adapters. Plan compiling scratch red/original green
 checks for each changed protection; no test/build/sabotage was run here. Bind later results to final source hashes.
-No new AC semantics or evidence-completeness/clinical behavior is set by this plan.
+For prohibited surfaces, distinguish MOD-0231 additions/bindings from the existing MOD-0230-owned API/Gateway/Mongo
+exceptions. Plan source-pinned change-set/composition inspection (source files, project inputs/references and
+registration/route/config/persistence bindings reaching CaseProcessing), plus separate scratch refusal controls
+for a forbidden MOD-0231 surface/file and a forbidden composition binding. Retain the original baseline with
+legitimate MOD-0230 infrastructure as positive control. Application type-name scanning alone cannot prove this.
+Any checker or source/project write beyond the same four paths requires a separate exact-path proposal; no code,
+fixture or check is written now. No new AC semantics or evidence-completeness/clinical behavior is set by this plan.
 
 ## STOP
 

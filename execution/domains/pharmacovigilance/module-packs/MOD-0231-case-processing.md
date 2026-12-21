@@ -60,12 +60,16 @@ Ali accepted M104-OWN, M104-GAP and M104-GATE as proposed in
 (SHA-256 `90e1530ce4d23444c401283c76f79d02ccdac440892eba4388c68d112a9d9074`).
 The accepted proposals are business/preparation policy, not version-bound pack approval.
 
-Planned acceptance record (to be committed separately by CT): `docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md`.
-It is not asserted to exist at `0c0e06095aee6e5f64bccfefda1b55fa502d4946`; CT must measure and supply its new
-commit/ref and exact bytes before formal review. The local acceptance source is pinned separately in SOURCE-PINS.json.
+Acceptance record: `docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md`
+@`db64dde64ec7f7a0f4681fa1ea0c61a32adaa751`,
+SHA-256 `ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518`.
+This committed record accepts the proposals and their limits; it is not a version-bound pack approval or code GO.
 
-The 2026-10-20 AT pack-owner role recorded in
-`docs/records/decisions/2026-10/pvg-plan-2026-10-19-owner-decisions-01.md` is retained.
+The 2026-10-20 AT pack-owner role is retained from the explicit owner decision in
+`docs/records/audits/2026-10/pvg-m1-01-discovery-01/RECORD.md:59`
+@`db64dde64ec7f7a0f4681fa1ea0c61a32adaa751`,
+SHA-256 `0f4f62405a0b4a0b84d6aca4645c7858612b32fe09b70f4486f2b7e4750da911`.
+That source records AT as a role label for MOD-0231/MOD-0232 pack ownership; it does not identify a person.
 M104-OWN additionally assigns MOD-0231 technical/delivery accountability to the **AT role**; it does not identify a
 person, GitHub account or clinical approver. QPPV retains clinical/business policy authority; QPPV and QA persons
 and delegates remain TBD. These person mappings do not block bounded non-operational metadata preparation;
@@ -605,8 +609,26 @@ Expected for the next non-operational build/test scaffold work package:
 - Command/query contract-shape tests with no client-supplied `TenantId`.
 - Fail-closed tests for permission, masking, audit intent, workflow transition, evidence link, correlation, and
   regulated error/result shapes.
-- Tests proving no API host, controller, Program.cs, appsettings, Gateway, frontend, persistence, repository,
-  Mongo/DbContext, seed, job, archive/void/export/delete/bulk-delete, partner integration, or AI surface exists.
+- Scope the prohibited-surface proof to surfaces introduced by, or composed/bound to, MOD-0231 Case Processing:
+  no API host, controller, Program.cs, appsettings, Gateway, frontend, persistence, repository, Mongo/DbContext,
+  seed, job, archive/void/export/delete/bulk-delete, partner integration or AI surface may be added or connected
+  for this slice. This is not an assertion that the shared PvgService has none: preserve the separately authorized
+  MOD-0230 API/Gateway/Mongo build/test infrastructure and its ownership, without reusing its exception for MOD-0231.
+- Planned evidence combines the production-contract type checks with a read-only, source-pinned review of the
+  MOD-0231 change set and composition: inspect its added/changed source files, project references and compile inputs,
+  and any registration, endpoint, route, configuration or persistence binding reaching CaseProcessing. Compare with
+  the pinned baseline so an existing MOD-0230-owned surface is not flagged solely because it is in the same service;
+  a new MOD-0231 binding into that surface remains prohibited. Record each inspected path/symbol and its owner.
+  Existing Runtime_infrastructure_contracts_are_absent scans only the Application assembly's type names; it cannot
+  alone prove file/composition absence, registration safety or service-wide absence. No such proof is claimed here.
+- Future source/composition negative-evidence plan: in isolated scratch source fixtures, separately introduce a
+  MOD-0231 prohibited surface/file and a MOD-0231 composition/reference/registration binding to prohibited existing
+  infrastructure; each must make the relevant source/composition check refuse. The unchanged baseline, including
+  legitimate MOD-0230 infrastructure, must remain the positive control. Bind each refusal and restored positive to
+  exact source hashes and inspected boundary; use compiling RED/original GREEN where a compiled guard is measured.
+  No fixture, guard, check, build or test has been implemented or run by this planning revision. If a checker or
+  source/project edit requires a path outside the accepted four-path ceiling, stop for a separate exact-path proposal;
+  this evidence plan adds no write authority and weakens none of the prohibited-surface rules.
 
 Future operational implementation test expectations must include:
 
