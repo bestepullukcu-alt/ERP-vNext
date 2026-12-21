@@ -15,7 +15,7 @@ status: draft
 owner: module-pack-author
 branch: feature/crm/mod-0149-fu03-account-contact-proposals
 started: 2026-12-21
-target: TBD (sahip kararı K-DCR-1'deki istenen tarih 2026-12-22; ENGEL açık kararlar OD-1, OD-2, OD-3 ve A-6 kapanmadan kod başlamaz)
+target: TBD (sahip kararı K-DCR-1'deki istenen tarih 2026-12-22; OD-1/2/3 ve A-6 yönü 2026-12-21 sahip kararıyla kapandı; A-6 uygulayıcı Ali cevabını, OD-1 E-0 ölçümünü bekler)
 form_field_count: 3
 risk: "HIGH — (1) yetki: temsilcinin doğrudan yazamadığı ana kayda onaylanan öneri sistem eliyle yazılır; onaylayanın yanlış çözülmesi yetkisiz kişiye karar verdirir; (2) Platform'a yeni okuma (onaylayan zinciri, XMC-001) ve Auth kataloğuna yeni anahtarlar (XMC-001); (3) iş akışı olay yolunda çağıran token'ı yok — ana kayda yazım ve referans doğrulaması bağlamsız çalışmalı; (4) kişisel veri (hekim adı, telefon, e-posta) bekleyen öneride saklanır; (5) mobil sözleşme yeni."
 decision_ids: [K-DCR-1]
@@ -582,7 +582,7 @@ verilir; bu paket `ocelot.json`'a dokunmaz. Platform onaylayan okuması bugünk�
 
 ## 18. Ready-for-dev Checklist
 
-- [ ] OD-1, OD-2, OD-3 ve A-6 sahiplerince karara bağlandı (ENGEL).
+- [x] OD-1, OD-2, OD-3 karara bağlandı; A-6 yönü kapandı (sahip kararı crm-dcr-od-01, 2026-12-21). Kalan: A-6 uygulayıcı (Ali), OD-1 için E-0 canlı ölçümü.
 - [ ] OD-5: Auth sahibinin katalog satırları için XMC-001 izni yazılı.
 - [ ] E-0 ölçümü sahibe raporlandı.
 - [ ] Web ekranı için mockup sorusu soruldu ve cevabı yazıldı (OD-7).
@@ -670,9 +670,9 @@ listesinden okunur (OD-9).
 
 | # | Soru | CT önerisi | Kim | ENGEL mi | Bekletilen dilim |
 |---|---|---|---|---|---|
-| OD-1 | Bölge yöneticisi ve ülke yöneticisi pozisyonu nasıl tanınır? Pozisyonda tür alanı yok (`Position.cs:5-27`) | (c) tür aranmaz: temsilcinin koltuğundan yukarı, aynı tüzel kişilikteki ilk dolu yönetici koltuğu = bölge yöneticisi; tüzel kişiliğin kök organizasyon biriminin yönetici pozisyonu = ülke yöneticisi. Seçenekler: (a) pozisyon kodu soneki (`TerritoryPositionPolicy.cs:18-27`) — RCS-001 otomatik `POS` koduyla bozulur; (b) Platform pozisyonuna rol türü alanı — MOD-0288 değişikliği | commercial-suite sahibi (E-0 ölçümüyle) | **ENGEL** | DL-2 |
-| OD-2 | Üç basamaklı onaylayan okuması nerede ve kim yazar? | Platform'da yeni `seats/{userId}/proposal-approvers` okuması; Platform bizim ekibin, MOD-0288 alanı olduğu için XMC-001 sorusu | commercial-suite sahibi + Platform (MOD-0288) sahibi | **ENGEL** | DL-2 |
-| OD-3 | Önerinin görünen kodu olsun mu? | Evet, OTOMATİK `DCR`, ortak servisten; RCS-001 §3 satırı `.antigravity` onayı ister | commercial-suite sahibi + kullanıcı (`.antigravity`) | **ENGEL** | DL-1 |
+| OD-1 | Bölge yöneticisi ve ülke yöneticisi pozisyonu nasıl tanınır? Pozisyonda tür alanı yok (`Position.cs:5-27`) | (c) tür aranmaz: temsilcinin koltuğundan yukarı, aynı tüzel kişilikteki ilk dolu yönetici koltuğu = bölge yöneticisi; tüzel kişiliğin kök organizasyon biriminin yönetici pozisyonu = ülke yöneticisi. Seçenekler: (a) pozisyon kodu soneki (`TerritoryPositionPolicy.cs:18-27`) — RCS-001 otomatik `POS` koduyla bozulur; (b) Platform pozisyonuna rol türü alanı — MOD-0288 değişikliği | commercial-suite sahibi (E-0 ölçümüyle) | kapandı — sahip kararı crm-dcr-od-01 (2026-12-21): CT önerisi kabul — E-0 canlı salt-okuma ölçümü kod öncesi yine yapılır | DL-2 |
+| OD-2 | Üç basamaklı onaylayan okuması nerede ve kim yazar? | Platform'da yeni `seats/{userId}/proposal-approvers` okuması; Platform bizim ekibin, MOD-0288 alanı olduğu için XMC-001 sorusu | commercial-suite sahibi + Platform (MOD-0288) sahibi | kapandı — sahip kararı crm-dcr-od-01 (2026-12-21): CT önerisi kabul | DL-2 |
+| OD-3 | Önerinin görünen kodu olsun mu? | Evet, OTOMATİK `DCR`, ortak servisten; RCS-001 §3 satırı `.antigravity` onayı ister | commercial-suite sahibi + kullanıcı (`.antigravity`) | kapandı — sahip kararı crm-dcr-od-01 (2026-12-21): CT önerisi kabul (`.antigravity` RCS-001 §3 satırı dahil; kod dilimiyle yazılır) | DL-1 |
 | OD-4 | Son basamak hangi rol: `Admin` mı `TenantAdmin` mı? Canlıda ikisi de var | `Admin` (A-1 ifadesi) | commercial-suite sahibi | hayır | DL-2 |
 | OD-5 | Auth kataloğuna dört satır (XMC-001) | MOD-0149-FU02'deki katalog izni kalıbı | Auth sahibi | hayır (yazılı izin ready-for-dev'den önce) | DL-1 |
 | OD-6 | Aynı pozisyonda birden çok sahip: hepsi aday, ilk karar kazanır mı? | Evet (ön sipariş kuralı) | commercial-suite sahibi | hayır | DL-2 |
@@ -680,7 +680,7 @@ listesinden okunur (OD-9).
 | OD-8 | Mükerrer anahtarları ve eşik (§3.6) | §3.6 tablosu | commercial-suite sahibi | hayır | DL-4 |
 | OD-9 | Mobil anlık bildirim | Şimdilik yok; mobil listeyi okur | commercial-suite sahibi + mobil ekip | hayır | DL-3 |
 | OD-10 | Önerilebilen alan listesi (§4.2) | §4.2 tablosu | commercial-suite sahibi | hayır | DL-1 |
-| A-6 | Work Center görevi ve görev kartından öneriye gidiş Work Center tarafında yeni parça ister mi; isterse kim yapar ("biz mi yapalım, Work Center sahibi mi")? Ölçüm: kartın görünmesi için yeni parça gerekmiyor (yedek çözücü); satır içi onay olay yolundan gelir ve çağıran token'ı taşımaz | Work Center bu nesne türü için kartta yalnız "Aç" göstersin; kabul edilmezse §3.5 yedek yolu | commercial-suite sahibi + Work Center sahibi (soru gönderilecek) | **ENGEL** | DL-2 |
+| A-6 | Work Center görevi ve görev kartından öneriye gidiş Work Center tarafında yeni parça ister mi; isterse kim yapar ("biz mi yapalım, Work Center sahibi mi")? Ölçüm: kartın görünmesi için yeni parça gerekmiyor (yedek çözücü); satır içi onay olay yolundan gelir ve çağıran token'ı taşımaz | Work Center bu nesne türü için kartta yalnız "Aç" göstersin; kabul edilmezse §3.5 yedek yolu | commercial-suite sahibi + Work Center sahibi (soru gönderilecek) | yön kapandı — sahip kararı crm-dcr-od-01 (2026-12-21): kartta yalnız "Aç", karar CRM panelinde; Work Center tarafını kimin yapacağı Ali cevabını bekler (DL-2), kabul edilmezse yedek yol | DL-2 |
 
 ## Teslim dilimleri
 
@@ -698,7 +698,7 @@ karar ucunu ya da (A-6 yedeğinde) satır içi kararı kullanır. AC-33 her dili
 
 ## Handoff
 
-- Paket `draft`. Sıradaki adım: A-6 sorusu Work Center sahibine gönderilir; OD-1, OD-2, OD-3 sahibe sorulur; E-0 canlı
+- Paket `draft`. OD-1, OD-2, OD-3 ve A-6 yönü sahip kararı crm-dcr-od-01 (2026-12-21) ile kapandı. Sıradaki adım: A-6 uygulayıcı sorusu Work Center sahibine (Ali) gider; E-0 canlı
   ölçümü (salt okuma) yapılır; sonra CT-APR-02 bağımsız inceleme ve CT-APR-01 onay satırı.
 - Hazırlıkta Golden Reference slim dosya seti şablon alındı (Web yalnız DL-5); backend düzeni Golden Reference ile aynı.
 - Bu paket kod, commit, push ya da dağıtım izni değildir.
