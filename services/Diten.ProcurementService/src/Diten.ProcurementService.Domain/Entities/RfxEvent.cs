@@ -55,6 +55,24 @@ public sealed class AwardDecision
 }
 
 /// <summary>
+/// MOD-0145 DL-6 (pack §4 "RfxAwarded kaydı", §7): the RfxAwarded event, written once by the server in the award write and
+/// embedded in the RFx document — an append-only record, not a publication (the service has no event bus yet; precedent
+/// <c>GoodsReceivedEventRecord</c>, ASSUMPTION-GRN-EVENT). Payload = the award answer's fields + the winning bid's score when
+/// it has one. Internal data: no response carries it and the contract has no schema for it (Revizyon 3, F-4).
+/// </summary>
+public sealed class RfxAwardedEventRecord
+{
+    public string RfxId { get; set; } = string.Empty;
+    public string AwardedBidId { get; set; } = string.Empty;
+    public string AwardedSupplierId { get; set; } = string.Empty;
+    public string? Rationale { get; set; }
+    public DateTimeOffset DecidedAt { get; set; }
+
+    /// <summary>The winning bid's <c>evaluationScore</c> at award time (Decimal string); null when it was never scored.</summary>
+    public string? EvaluationScore { get; set; }
+}
+
+/// <summary>
 /// RFx (RFQ/RFP/RFI) SoR entity (MOD-0145). Tenant-owned; her sorgu TenantId + LegalEntityId + IsDeleted=false ile
 /// filtrelenir (multi-tenancy.md). Soft-delete zorunlu; hard delete YOK. Supplier (0140) ve ürün/UoM (0290) CONSUME
 /// edilir — bu modül onların kimliğini yaratmaz. Stok TUTMAZ (shadow stock yasak).
@@ -79,6 +97,9 @@ public sealed class RfxEvent : EntityBase
 
     /// <summary>Award kararı (Awarded durumunda set; embedded 1-1).</summary>
     public AwardDecision? Award { get; set; }
+
+    /// <summary>MOD-0145 DL-6: the RfxAwarded records to publish when an event bus is wired — embedded, append-only (one per award).</summary>
+    public List<RfxAwardedEventRecord> EmittedEvents { get; set; } = new();
 
     // ── Dış besleme (DEC-INV-19) ────────────────────────────────────────────────
     public string? SourceSystem { get; set; }

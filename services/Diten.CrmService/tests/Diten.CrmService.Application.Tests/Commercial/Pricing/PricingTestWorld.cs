@@ -3,6 +3,7 @@ using System.Reflection;
 using Diten.CrmService.Application;
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
+using Diten.CrmService.Application.Common.ReferenceValidation;
 using Diten.CrmService.Application.Features.Commercial.Pricing;
 using Diten.CrmService.Application.Features.ContentComposition.Claims;
 using Diten.CrmService.Application.Features.Knowledge.Path.Review;
@@ -49,6 +50,7 @@ internal sealed class PricingWorld : IDisposable
     public readonly CapturedCentralAudit Audit = new();
     public readonly SwitchActor Actor = new(Marketing);
     public readonly CountingUserNames Names = new();
+    public readonly FakeCurrencies Currencies = new();
     public readonly TenantContext TenantContext = TenantFactory.Tenant(Tenant);
     private readonly ServiceProvider _provider;
 
@@ -86,6 +88,7 @@ internal sealed class PricingWorld : IDisposable
         services.AddSingleton<IPricingChangeLogRepository>(Log);
         services.AddSingleton<IPricingSkuDirectory>(Skus);
         services.AddSingleton<IPricingLegalEntityDirectory>(LegalEntities);
+        services.AddSingleton<IReferenceDataValidator>(Currencies);       // PL-CUR — the BRD currency set
         services.AddSingleton<IPriceListFileParser, PriceListFileParser>();
         services.AddSingleton<IClaimWorkflowClient>(Workflow);
         services.AddSingleton<IWorkflowDecisionClient>(Decisions);
@@ -249,6 +252,30 @@ internal sealed class FakeSkus : IPricingSkuDirectory
 
     public Task<IReadOnlyDictionary<string, PricingSku>?> FindByGtinsAsync(IReadOnlyCollection<string> gtins, CancellationToken cancellationToken)
         => Task.FromResult<IReadOnlyDictionary<string, PricingSku>?>(Down ? null : gtins.Where(ByGtin.ContainsKey).Distinct().ToDictionary(g => g, g => ByGtin[g]));
+}
+
+/// <summary>PL-CUR — the published BRD set <c>currency-minor-units</c> as the CRM reads it (<see cref="IReferenceDataValidator"/>): a
+/// code is Valid when published (case-insensitive, like the Gateway reader), else InvalidValue; <see cref="Missing"/> answers
+/// SetMissing (unpublished / unreadable). Every question is recorded.</summary>
+internal sealed class FakeCurrencies : IReferenceDataValidator
+{
+    public HashSet<string> Published { get; } = new(StringComparer.OrdinalIgnoreCase) { "TRY", "USD", "EUR", "AED", "KGS", "UZS", "KZT", "AZN", "JPY", "KWD" };
+
+    public bool Missing { get; set; }
+
+    public List<(string SetCode, string Value)> Asked { get; } = [];
+
+    public Task<ReferenceValidationResult> ValidateAsync(string setCode, string value, CancellationToken cancellationToken)
+    {
+        lock (Asked)
+        {
+            Asked.Add((setCode, value));
+        }
+
+        var status = setCode != "currency-minor-units" || Missing ? ReferenceValidationStatus.SetMissing
+            : Published.Contains(value) ? ReferenceValidationStatus.Valid : ReferenceValidationStatus.InvalidValue;
+        return Task.FromResult(new ReferenceValidationResult(status, setCode, value));
+    }
 }
 
 internal sealed class FakeLegalEntities : IPricingLegalEntityDirectory

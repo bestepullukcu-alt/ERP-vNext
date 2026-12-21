@@ -90,7 +90,13 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // procurement-merkezi-iletim; Create/Update/Delete/BulkDelete Supplier left the debt (35 → 31). SubmitOnboardingCase stays (DL-4).
         // MOD-0143 DL-6 (2026-12-03; pack §21, Y-2 + R-5 / Q-3): RunThreeWayMatchCommand audited through procurement-merkezi-iletim,
         // in the match transaction — left the debt (27 → 26).
-        ["Diten.ProcurementService"] = new(Debt: 24, Exceptions: 0),
+        // MOD-0144 DL-6 (2026-12-09; pack §21, R-5): Create/Update/Activate/TerminateContractCommand (and the new Submit/Withdraw)
+        // audited through procurement-merkezi-iletim, in the contract's write transaction — left the debt (24 → 20).
+        // MOD-0145 DL-6 (2026-12-10; pack §21, R-5): AwardRfxEventCommand (and the new RecordBidEvaluationCommand) audited through
+        // procurement-merkezi-iletim, in the RFx repository's write transaction — left the debt (20 → 19).
+        // MOD-0143 DL-7 (2026-12-04; pack §21, R-5): CaptureInvoiceCommand and ResolveMatchExceptionCommand audited through
+        // procurement-merkezi-iletim — left the debt (merged with main 2026-12-21: 19 → 17).
+        ["Diten.ProcurementService"] = new(Debt: 17, Exceptions: 0),
         ["Diten.SafetyStockService"] = new(Debt: 0, Exceptions: 0),
         // measured 2026-10-21 — WP-A1 (MVP-6, E-2 / BL-501): all 17 write commands audited through supplychain-merkezi-iletim
         // (shared forwarder, written in the command's own transaction), no debt, no exception. CT decision: CT-DECISIONS.md.
@@ -114,6 +120,9 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         ("Diten.AuthService", "auth-tedarikci-erisim-gecmisi", "c", "ISupplierAccessAuditWriter.WriteAttemptOnceAsync"),
         ("Diten.MdmService", "mdm-merkezi-iletim", "b", "IAuditableCommand+IAuditMetadataProvider"),
         ("Diten.MdmService", "mdm-kisaltma-gecmisi", "c", "IProductAbbreviationHistoryRepository.AppendIfAbsentAsync"),
+        // MOD-0220 §22.3.1 C (MDM-0220-DL1; approval-path decision Karar 3, 2026-11-19): the legacy approval backfill's receipt,
+        // written in the SAME Mongo transaction as the row, insert only.
+        ("Diten.MdmService", "mdm-sirket-onay-aktarim-makbuzu", "c", "ILegalEntityApprovalStatusBackfillStore.TransferAsync"),
         // CT kararı 2026-10-07 (WP-MDM-SETTLE-CAP-01): niyet durum değişikliğiyle aynı yazımda / işlemde, Platform'a iletilir.
         ("Diten.MdmService", "mdm-guvenilir-kaynak-niyeti", "b",
             "IProductLegalEntityScopePolicyRepository.CreateAsync"
@@ -949,6 +958,28 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         Assert.Equal(["AddCentralAudit"], entries);
         Assert.True(CSharpSourceScanner.ContainsIdentifier("builder.Services.AddCentralAudit<InventoryCentralAuditScope>(builder.Configuration);", entries[0]));
         Assert.False(CSharpSourceScanner.ContainsIdentifier("builder.Services.AddApplication();", entries[0]));
+    }
+
+    /// <summary>
+    /// MOD-0021-FU03 DL-1, AC-38 (K-10) — a service WITHOUT MediatR records a marked command by calling the shared core,
+    /// <c>ICentralAuditCommandRunner.RunAsync</c>, from its handler. That call is a path b writer trail: the ledger token
+    /// names a write member the Building.Blocks pool declares, and a handler holding a runner-typed variable that calls it
+    /// is credited. In-memory fixture (the ledger is not touched, AC-24).
+    /// </summary>
+    [Fact]
+    public void RunnerCall_InSourceTypeFixture_CountsAsWriterTrail()
+    {
+        const string token = "ICentralAuditCommandRunner.RunAsync";
+        var runner = new SourceType(
+            "services/Diten.Building.Blocks/src/X/ICentralAuditCommandRunner.cs", "interface", "ICentralAuditCommandRunner", "X", false, [],
+            "Task<T> RunAsync<T>(ICentralAuditDeclaration declaration, string requestType, Func<CancellationToken, Task<T>> body, Func<T, CentralAuditEnding> classify, CancellationToken cancellationToken = default);");
+        var handler = new SourceType(
+            "services/Diten.SampleService/src/X/RecordCaseIntakeHandler.cs", "class", "RecordCaseIntakeHandler", "X", false, [],
+            "public sealed class RecordCaseIntakeHandler(ICentralAuditCommandRunner runner, ICaseRepository cases) { public Task<CaseView> HandleAsync(RecordCaseIntake command, CancellationToken ct) => runner.RunAsync<CaseView>(command, nameof(RecordCaseIntake), token => cases.SaveAsync(command, token), view => CentralAuditEnding.Succeeded(view.Id), ct); }");
+        var pool = new List<SourceType> { runner, handler };
+
+        Assert.True(AuditTrailMeasurement.WriteMemberExists(token, pool));
+        Assert.True(AuditTrailMeasurement.CallsWriteMember(handler.Body, token, pool));
     }
 
     private static string Report(string headline, List<string> failures) =>

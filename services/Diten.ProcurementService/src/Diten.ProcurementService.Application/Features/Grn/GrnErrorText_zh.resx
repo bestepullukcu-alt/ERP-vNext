@@ -60,4 +60,16 @@
   <data name="Grn.Error.GRN_POSTING_ATTEMPTS_EXHAUSTED" xml:space="preserve">
     <value>此收货单已达到最大过账尝试次数。</value>
   </data>
+  <data name="Grn.Error.PO_NOT_RECEIVABLE" xml:space="preserve">
+    <value>该采购订单不可收货。只有已批准或部分收货的订单才能收货。</value>
+  </data>
+  <data name="Grn.Error.PO_LINE_MISMATCH" xml:space="preserve">
+    <value>某一行与采购订单的行不匹配。请选择订单行；物料、SKU 和单位必须与订单行一致。</value>
+  </data>
+  <data name="Grn.Error.PO_QUANTITY_EXCEEDED" xml:space="preserve">
+    <value>数量超过订单行剩余待收数量。请减少数量；更正需通过冲销完成。</value>
+  </data>
+  <data name="Grn.Error.CONFLICT" xml:space="preserve">
+    <value>该采购订单的收货记录同时发生了变更。请重试。</value>
+  </data>
 </root>

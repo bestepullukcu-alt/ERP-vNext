@@ -136,7 +136,7 @@ public sealed class PurchaseOrderBackendTests
         var validator = new CreatePurchaseOrderValidator();
 
         Assert.False(validator.Validate(NewCreate(supplierId: "")).IsValid);   // missing supplier
-        Assert.False(validator.Validate(NewCreate(currency: "")).IsValid);     // missing currency
+        // DL-6 (R-4, pack §8 Revizyon 3 F-1): the currency rule left the validator — the handler answers 422 (CreatePurchaseOrderDl6Tests)
         Assert.False(validator.Validate(NewCreate(lines: new List<PoLineInput>())).IsValid); // empty lines
         Assert.False(validator.Validate(NewCreate(lines: new List<PoLineInput> { new(Item1, null, "1.0e3", "BOX", "1") })).IsValid); // float qty
         Assert.False(validator.Validate(NewCreate(lines: new List<PoLineInput> { new(Item1, null, "1", "BOX", "-1") })).IsValid);    // negative price
@@ -227,7 +227,7 @@ public sealed class PurchaseOrderBackendTests
         Assert.Equal(approvedCode, ok.Data!.RequisitionId);
     }
 
-    // ── APPROVE: draft→approved (+ workflowInstanceId); repeat → 409 ─────────────────────────────
+    // ── APPROVE: draft→approved (DL-7, R-3: no fake workflowInstanceId); repeat → 409 ───────────────────
     [Fact]
     public async Task Approve_moves_draft_to_approved_then_409_on_repeat()
     {
@@ -238,7 +238,7 @@ public sealed class PurchaseOrderBackendTests
         var approved = await f.Approve().Handle(new ApprovePurchaseOrderCommand(code, null), default);
         Assert.True(approved.IsSuccessful);
         Assert.Equal(PoStatus.Approved, approved.Data!.Status);
-        Assert.False(string.IsNullOrWhiteSpace(approved.Data.WorkflowInstanceId)); // MOD-0023 seam assigned
+        Assert.Null(approved.Data.WorkflowInstanceId); // DL-7 (sahip kararı R-3): no fake WF- id
 
         // Approving an already-Approved PO (no idempotency key) → 409 INVALID_STATE.
         var again = await f.Approve().Handle(new ApprovePurchaseOrderCommand(code, null), default);

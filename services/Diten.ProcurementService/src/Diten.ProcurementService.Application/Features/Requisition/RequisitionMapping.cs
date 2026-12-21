@@ -13,5 +13,10 @@ internal static class RequisitionMapping
         e.Justification,
         e.WorkflowInstanceId,
         e.Version,
-        RequisitionContract.Version);
+        RequisitionContract.Version,
+        e.SubmittedBy,
+        e.SubmittedAt,
+        e.DecidedBy,
+        e.DecidedAt,
+        e.DecisionReason);
 }

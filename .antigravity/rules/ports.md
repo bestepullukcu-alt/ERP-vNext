@@ -26,6 +26,7 @@ Yeni servis açarken “rastgele port” seçilmez. Diten ERP vNext vizyonuna sa
 | **Diten.HcmService.Api** | `5060` | Core HR / employment records. |
 | **Diten.HumanCapitalService.Api** | `5063` | HCM readiness — applicant intake, onboarding, competency/development. |
 | **Diten.TalentEcosystemService.Api** | `5064` | TEP — talent ecosystem / association & career readiness. (band 5064'e genişletildi — CT kararı 2026-09-14). |
+| **Diten.SafetyStockService.Api** | `5069` | MOD-0191 Safety Stock (geçici ayrı servis; sahip kararı CCC-5, 2026-12-07). |
 | **Diten.FinanceTreasuryService.Api** | `5071` | Finance & Treasury — ödemeler, AP, AR, nakit pozisyonu (planlı — kod yok; D10/3). ⚠ Bandın **son portu**. |
 
 > **Kural:** Frontend (5001) hiçbir zaman doğrudan servis portlarına istek atamaz. Frontend'in yapacağı tüm API çağrıları Gateway (5000) üzerinden geçmek ZORUNDADIR.

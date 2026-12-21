@@ -1,0 +1,78 @@
+test_connection_string_never_printed (test_mdm_legal_entity_approval_backfill_count.CountScriptLiveTests) ... FAIL
+test_dry_run_on_ac_t6_seed (test_mdm_legal_entity_approval_backfill_count.CountScriptLiveTests) ... FAIL
+test_known_tenant_filter_gives_a_nonzero_count (test_mdm_legal_entity_approval_backfill_count.CountScriptLiveTests) ... FAIL
+test_owned_mongod_answers_ping (test_mdm_legal_entity_approval_backfill_count.CountScriptLiveTests) ... ok
+test_tenantless_row_exits_4 (test_mdm_legal_entity_approval_backfill_count.CountScriptLiveTests) ... FAIL
+test_verify_after_transfer_and_with_late_rows (test_mdm_legal_entity_approval_backfill_count.CountScriptLiveTests) ... FAIL
+test_verify_before_the_runner_exits_3 (test_mdm_legal_entity_approval_backfill_count.CountScriptLiveTests) ... FAIL
+test_client_opened_with_standard_uuid_representation (test_mdm_legal_entity_approval_backfill_count.CountScriptStaticTests) ... FAIL
+test_filters_equal_the_pack_rule (test_mdm_legal_entity_approval_backfill_count.CountScriptStaticTests) ... ok
+test_no_apply_and_connection_only_from_environment (test_mdm_legal_entity_approval_backfill_count.CountScriptStaticTests) ... ok
+test_only_read_calls_on_mongo_objects (test_mdm_legal_entity_approval_backfill_count.CountScriptStaticTests) ... ok
+
+======================================================================
+FAIL: test_connection_string_never_printed (test_mdm_legal_entity_approval_backfill_count.CountScriptLiveTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/scripts/tests/test_mdm_legal_entity_approval_backfill_count.py", line 421, in test_connection_string_never_printed
+    self.assertEqual(0, code, stderr)
+AssertionError: 0 != 2 : HATA: bağlantı ya da sorgu hatası (ValueError)
+
+
+======================================================================
+FAIL: test_dry_run_on_ac_t6_seed (test_mdm_legal_entity_approval_backfill_count.CountScriptLiveTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/scripts/tests/test_mdm_legal_entity_approval_backfill_count.py", line 325, in test_dry_run_on_ac_t6_seed
+    self.assertEqual(0, code, stderr)
+AssertionError: 0 != 2 : HATA: bağlantı ya da sorgu hatası (ValueError)
+
+
+======================================================================
+FAIL: test_known_tenant_filter_gives_a_nonzero_count (test_mdm_legal_entity_approval_backfill_count.CountScriptLiveTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/scripts/tests/test_mdm_legal_entity_approval_backfill_count.py", line 356, in test_known_tenant_filter_gives_a_nonzero_count
+    self.assertEqual(0, code, stderr)
+AssertionError: 0 != 2 : HATA: bağlantı ya da sorgu hatası (ValueError)
+
+
+======================================================================
+FAIL: test_tenantless_row_exits_4 (test_mdm_legal_entity_approval_backfill_count.CountScriptLiveTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/scripts/tests/test_mdm_legal_entity_approval_backfill_count.py", line 399, in test_tenantless_row_exits_4
+    self.assertEqual(4, code, stderr)
+AssertionError: 4 != 2 : HATA: bağlantı ya da sorgu hatası (ValueError)
+
+
+======================================================================
+FAIL: test_verify_after_transfer_and_with_late_rows (test_mdm_legal_entity_approval_backfill_count.CountScriptLiveTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/scripts/tests/test_mdm_legal_entity_approval_backfill_count.py", line 373, in test_verify_after_transfer_and_with_late_rows
+    self.assertEqual(0, code, stderr)
+AssertionError: 0 != 2 : HATA: bağlantı ya da sorgu hatası (ValueError)
+
+
+======================================================================
+FAIL: test_verify_before_the_runner_exits_3 (test_mdm_legal_entity_approval_backfill_count.CountScriptLiveTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/scripts/tests/test_mdm_legal_entity_approval_backfill_count.py", line 407, in test_verify_before_the_runner_exits_3
+    self.assertEqual(3, code, stderr)
+AssertionError: 3 != 2 : HATA: bağlantı ya da sorgu hatası (ValueError)
+
+
+======================================================================
+FAIL: test_client_opened_with_standard_uuid_representation (test_mdm_legal_entity_approval_backfill_count.CountScriptStaticTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/scripts/tests/test_mdm_legal_entity_approval_backfill_count.py", line 136, in test_client_opened_with_standard_uuid_representation
+    self.assertIn("uuidRepresentation", keywords)
+AssertionError: 'uuidRepresentation' not found in {}
+
+----------------------------------------------------------------------
+Ran 11 tests in 12.797s
+
+FAILED (failures=7)

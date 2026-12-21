@@ -20,6 +20,8 @@ public sealed class SafetyStockMongoContext
         Receipts = db.GetCollection<PolicyCommandReceiptDocument>("mod0191_policy_receipts");
         ManualQuantities = db.GetCollection<ManualQuantityDocument>("mod0191_manual_quantities");
         ManualQuantityReceipts = db.GetCollection<ManualQuantityReceiptDocument>("mod0191_manual_quantity_receipts");
+        Migrations = db.GetCollection<SafetyStockMigrationDocument>("safety_stock_migrations");
+        MigrationHolds = db.GetCollection<ManualQuantityMigrationHoldDocument>("manual_quantity_migration_holds");
     }
 
     public IMongoClient Client { get; }
@@ -29,4 +31,6 @@ public sealed class SafetyStockMongoContext
     public IMongoCollection<PolicyCommandReceiptDocument> Receipts { get; }
     public IMongoCollection<ManualQuantityDocument> ManualQuantities { get; }
     public IMongoCollection<ManualQuantityReceiptDocument> ManualQuantityReceipts { get; }
+    public IMongoCollection<SafetyStockMigrationDocument> Migrations { get; }
+    public IMongoCollection<ManualQuantityMigrationHoldDocument> MigrationHolds { get; }
 }

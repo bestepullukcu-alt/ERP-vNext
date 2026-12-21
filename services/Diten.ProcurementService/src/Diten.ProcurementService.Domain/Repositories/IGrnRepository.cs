@@ -89,6 +89,60 @@ public interface IGrnRepository
     /// <c>PostingState = CompensationBlocked</c> + lease empty or expired → <c>ManuallyResolved</c>. Transaction + central-audit row.
     /// </summary>
     Task<bool> ResolveCompensationAsync(Guid id, int expectedVersion, DateTimeOffset now, string resolvedBy, string note, CancellationToken cancellationToken = default);
+
+    // ── MOD-0142 DL-6 (sipariş bağı; §8 (c), (e)) ───────────────────────────────────────────────────────────────────
+    // Default bodies keep the hand-written test doubles compiling; the Mongo repository is the only implementation.
+
+    /// <summary>
+    /// §8 (e) — the version of the purchase order's receipt guard (<c>grn_po_receipt_guards</c>; tenant + company + <c>poId</c>),
+    /// or null when the order has no guard yet (its first receipt). Read ONCE, outside the guarded transaction.
+    /// </summary>
+    Task<int?> GetReceiptGuardVersionAsync(string poId, CancellationToken cancellationToken = default)
+        => throw new NotSupportedException("Receipt guard: Mongo repository only.");
+
+    /// <summary>
+    /// §8 (e) (X-1, H-6) — the Draft of a receipt against a purchase order, in ONE Mongo transaction with the guard write
+    /// (version-conditional update, or the first insert) and the order's <c>Version</c> + 1 (conditional on the version
+    /// read for rule (a); status unchanged). The transaction files NO central-audit row. The guard or the order not taking
+    /// the write, a duplicate guard key or a <c>WriteConflict</c> left after the driver's retries →
+    /// <see cref="GrnReceiptGuardConflictException"/>; the key index refusing the Draft →
+    /// <see cref="GrnIdempotencyKeyConflictException"/> (the FU01 path, unchanged).
+    /// </summary>
+    Task<GoodsReceipt> CreateDraftWithReceiptGuardAsync(GoodsReceipt entity, GrnReceiptGuardWrite guard, CancellationToken cancellationToken = default)
+        => throw new NotSupportedException("Receipt guard: Mongo repository only.");
+
+    /// <summary>
+    /// §8 (c) — the lease holder's FINAL write (as <see cref="SaveClaimedAsync"/> with <c>enlistCentralAudit: true</c>) and the
+    /// purchase order's <c>Status</c> / <c>Version</c> + 1 / <c>UpdatedAt</c> in the SAME transaction; the order write is
+    /// conditional on tenant + company + live + the version read. The order not taking the write (or a <c>WriteConflict</c>
+    /// left after the driver's retries) → <see cref="GrnPurchaseOrderWriteConflictException"/>, nothing written. False → the
+    /// GRN write did not apply (lease / version), nothing written.
+    /// </summary>
+    Task<bool> SaveClaimedWithPurchaseOrderAsync(
+        GoodsReceipt entity, int expectedVersion, string claimToken, GrnPurchaseOrderStatusWrite purchaseOrder, CancellationToken cancellationToken = default)
+        => throw new NotSupportedException("Purchase order status write: Mongo repository only.");
+}
+
+/// <summary>MOD-0142 DL-6 §8 (e): the guard version read (null = no guard yet) and the order version read for rule (a).</summary>
+public sealed record GrnReceiptGuardWrite(string PoId, int? ExpectedGuardVersion, Guid PurchaseOrderId, int ExpectedPurchaseOrderVersion);
+
+/// <summary>MOD-0142 DL-6 §8 (c): the order to write, the version it was read at and the status the receipts give it.</summary>
+public sealed record GrnPurchaseOrderStatusWrite(Guid PurchaseOrderId, int ExpectedVersion, PoStatus Status);
+
+/// <summary>MOD-0142 DL-6 §8 (e): the receipt guard (or the order's version) changed between the read and the write — 409 <c>CONFLICT</c>.</summary>
+public sealed class GrnReceiptGuardConflictException : Exception
+{
+    public GrnReceiptGuardConflictException(Exception? inner = null) : base("The purchase order's receipts changed at the same time.", inner)
+    {
+    }
+}
+
+/// <summary>MOD-0142 DL-6 §8 (c): the purchase order changed between the read and the completion's write.</summary>
+public sealed class GrnPurchaseOrderWriteConflictException : Exception
+{
+    public GrnPurchaseOrderWriteConflictException(Exception? inner = null) : base("The purchase order changed while the receipt was completed.", inner)
+    {
+    }
 }
 
 /// <summary>The unique <c>Idempotency-Key</c> index refused a new Draft (§8.2 step 2 (ix)).</summary>

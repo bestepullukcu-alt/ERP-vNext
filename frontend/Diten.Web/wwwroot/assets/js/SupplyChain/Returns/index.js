@@ -81,7 +81,6 @@ const ReturnsList = (function () {
         RETURN_UOM_MISMATCH: 'ErrReturnUomMismatch',
         DUPLICATE_RETURN_LINE: 'ErrDuplicateReturnLine',
         SHIPMENT_NOT_RETURNABLE: 'ErrShipmentNotReturnable',
-        CORRELATION_ROOT_MISMATCH: 'ErrCorrelationRootMismatch',
         IDEMPOTENCY_KEY_REUSED: 'ErrIdempotencyKeyReused',
         RETURN_SOURCE_CHANGED: 'ErrReturnSourceChanged',
         RETURN_SHIPMENT_ROOT_INVALID: 'ErrReturnShipmentRootInvalid',
@@ -767,6 +766,11 @@ const ReturnsList = (function () {
         if (!permissions.canCreate) return;
         const form = document.getElementById('formReturn');
         form?.reset();
+        // CT-T2 (DL-6 live tour 01): reset() returns a select to its first option, since the fill marks the choice with
+        // option.selected and not the selected attribute. The panel opens on the page's company, read now and not at fill
+        // time, because adoptCompany can move the scope without a reload. A scope the list does not hold keeps the reset.
+        const company = document.getElementById('formLegalEntity');
+        if (company && legalEntities.some((item) => item.id === legalEntityScope)) company.value = legalEntityScope;
         const list = evidenceList();
         if (list) list.replaceChildren();
         hideAlert('formReturnAlert');
@@ -873,7 +877,7 @@ const ReturnsList = (function () {
         const bodyText = buildCreateBody();
         if (!createIntent) createIntent = { key: uuid(), bodyText: null, blocked: false, blockedFailure: null };
         if (createIntent.blocked) {
-            // 409 IDEMPOTENCY_KEY_REUSED / CORRELATION_ROOT_MISMATCH: this form's intent is spent; a new form is a new one.
+            // 409 IDEMPOTENCY_KEY_REUSED: this form's intent is spent; a new form is a new one.
             showAlert('formReturnAlert', createIntent.blockedFailure);
             return;
         }
@@ -921,7 +925,7 @@ const ReturnsList = (function () {
             reloadList();
             return;
         }
-        if (failure.code === 'IDEMPOTENCY_KEY_REUSED' || failure.code === 'CORRELATION_ROOT_MISMATCH') {
+        if (failure.code === 'IDEMPOTENCY_KEY_REUSED') {
             // Stop; no automatic new key. A new user intent (an edited payload) is required.
             intent.blocked = true;
             intent.blockedFailure = failure;
@@ -1223,7 +1227,7 @@ const ReturnsList = (function () {
             reloadList();
             return;
         }
-        if (failure.code === 'IDEMPOTENCY_KEY_REUSED' || failure.code === 'CORRELATION_ROOT_MISMATCH') {
+        if (failure.code === 'IDEMPOTENCY_KEY_REUSED') {
             intent.blocked = true;
             intent.blockedFailure = failure;
         }

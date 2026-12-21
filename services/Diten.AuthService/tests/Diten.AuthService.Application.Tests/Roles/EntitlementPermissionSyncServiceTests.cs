@@ -3017,8 +3017,33 @@ public sealed class PutawayPickingPackingEntitlementSyncTests
         await w.Service().GrantModuleAsync(w.TenantA, "other-module", "t");
         Assert.Contains(Outbound, w.Keys(w.TenantA, "Admin"));
         Assert.Equal(["othermod.things.read"], w.Keys(w.TenantA, "Viewer"));
-        Assert.Equal([Outbound], DefaultRolePermissionTemplate.ViewerAutoGrantExcludedPermissions.ToArray());
+        // MOD-0018-FU32 DL-0: one key → two (record 16 decision 18).
+        Assert.Equal(["crm.account-ship-to.read", Outbound],
+            DefaultRolePermissionTemplate.ViewerAutoGrantExcludedPermissions.OrderBy(k => k, StringComparer.Ordinal).ToArray());
         Assert.Null(w.Role(w.TenantA, "WarehouseSupervisor"));
+    }
+
+    // MOD-0018-FU32 DL-0 AC-30 (ii) (K-7 (a)) — "crm" in the exact list: Admin gets the ship-to read as Module + crm, the
+    // Viewer never gets it and keeps the other crm.*.read keys. Sabotage S2: the key out of
+    // ViewerAutoGrantExcludedPermissions (still in EntitlementOnlyViewerPermissions) → the Viewer gets it → red.
+    [Theory]
+    [InlineData("GrantModuleWithKeysAsync")]
+    [InlineData("SyncTenantModulesWithKeysAsync")]
+    public async Task FU32_DL0_AC30_ii_crm_entitlement_sync_never_gives_the_ship_to_read_to_the_Viewer(string path)
+    {
+        const string shipTo = "crm.account-ship-to.read";
+        string[] crmKeys = [shipTo, "crm.account.read", "crm.contact.read", "crm.account.create"];
+        var w = new WarehouseWorld(crmKeys.Select(k => WarehouseWorld.Warehouse(k, module: "crm")));
+        if (path == "GrantModuleWithKeysAsync") await w.Service().GrantModuleWithKeysAsync(w.TenantA, "CRM", crmKeys, "t");
+        else await w.Service().SyncTenantModulesWithKeysAsync(w.TenantA, [new EntitledModulePermissionKeys("CRM", crmKeys)], "t");
+
+        Assert.Equal(["crm.account.read", "crm.contact.read"], w.Keys(w.TenantA, "Viewer"));
+        Assert.DoesNotContain(shipTo, w.Keys(w.TenantA, "Viewer"));
+        Assert.Equal(crmKeys.Order(StringComparer.Ordinal), w.Keys(w.TenantA, "Admin"));
+        var adminShipTo = Assert.Single(w.RowsOf(w.TenantA, "Admin"), g => w.KeyOf(g.PermissionId) == shipTo);
+        Assert.Equal(GrantSource.Module, adminShipTo.GrantSource);
+        Assert.Equal("crm", adminShipTo.SourceModuleCode);
+        Assert.Empty(w.Grants.Rows.Where(g => g.TenantId == w.TenantB));
     }
 
     // AC-25 (sync half) — only S1 declared: no error, roles take the intersection.

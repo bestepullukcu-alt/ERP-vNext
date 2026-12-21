@@ -9,7 +9,10 @@ namespace Diten.ProcurementService.Api.Tests.RequisitionPo;
 /// </summary>
 public sealed class RequisitionPoContract120Tests : ContractAdditiveTestsBase
 {
-    protected override string ContractRelativePath => "docs/analysis/contracts/requisition-po.openapi.yaml";
+    // Since MOD-0141 DL-6 / DL-7 the live contract is 1.3.0 (measured by RequisitionPoContract130Tests against this same file);
+    // the DL-5 checks stay on what DL-5 froze.
+    protected override string ContractRelativePath =>
+        "services/Diten.ProcurementService/tests/Diten.ProcurementService.Api.Tests/RequisitionPo/Contract/Fixtures/requisition-po-v1.2.0.openapi.yaml";
     protected override string FixtureRelativePath =>
         "services/Diten.ProcurementService/tests/Diten.ProcurementService.Api.Tests/RequisitionPo/Contract/Fixtures/requisition-po-v1.1.0.openapi.yaml";
     protected override string FixtureSha256 => "475af8f5d7a6ff027f7f8daf1187144aa5fba72e5cd3de5b7cc5c7eb3b7e8ece";

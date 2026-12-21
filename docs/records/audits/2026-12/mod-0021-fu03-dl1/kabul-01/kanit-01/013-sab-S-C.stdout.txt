@@ -1,0 +1,29 @@
+{
+ "id": "S-C",
+ "file": "tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs",
+ "named_test": "RunnerCall_InSourceTypeFixture_CountsAsWriterTrail",
+ "anchor_count": 1,
+ "restored_sha_ok": true,
+ "red": {
+  "total": 1,
+  "executed": 1,
+  "passed": 0,
+  "failed": 1,
+  "notExecuted": 0,
+  "not_passed": [
+   "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.RunnerCall_InSourceTypeFixture_CountsAsWriterTrail"
+  ],
+  "rc": 1
+ },
+ "named_not_passed": true,
+ "green_after": {
+  "total": 1,
+  "executed": 1,
+  "passed": 1,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean": true
+}

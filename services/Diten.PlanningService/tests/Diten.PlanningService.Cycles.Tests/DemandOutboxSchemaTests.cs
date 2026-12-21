@@ -61,14 +61,19 @@ public sealed partial class PublishedRevisionMongoIntegrationTests
         Assert.Equal(snapshot.Manifest.Checksum, invalidatedPayload.RootElement
             .GetProperty("integritySummary").GetProperty("digest").GetString());
         var invalidation = invalidatedPayload.RootElement.GetProperty("invalidation");
-        Assert.Equal("MissingDuplicateOrCorruptContent",
+        // AC-D32 (K-9): the event uses the API impactCode vocabulary.
+        Assert.Equal("ContentIntegrity",
             invalidation.GetProperty("reasonCategory").GetString());
         Assert.Equal(actor.ToString("D"), invalidation.GetProperty("actorId").GetString());
         var audit = await context.ManualDraftPublicationAudit.Find(x =>
             x.TenantId == draft.TenantId && x.LegalEntityId == draft.LegalEntityId &&
             x.RevisionId == draft.Id && x.NewState == DemandRevisionState.Invalidated)
             .SingleAsync();
-        Assert.Equal(audit.BusinessImpact, invalidation.GetProperty("businessImpact").GetString());
+        // AC-D33 (Q-7): business impact stays on the record, never on the event.
+        Assert.Equal("Verified material MRP impact in test evidence", audit.BusinessImpact);
+        Assert.False(invalidation.TryGetProperty("businessImpact", out _));
+        Assert.Equal("verified-mrp-impact-fixture",
+            invalidation.GetProperty("evidenceReference").GetString());
 
         var missingScope = JsonNode.Parse(publishedMessage.Payload)!.AsObject();
         missingScope.Remove("scopeSummary");
@@ -76,9 +81,16 @@ public sealed partial class PublishedRevisionMongoIntegrationTests
         var unexpectedRows = JsonNode.Parse(publishedMessage.Payload)!.AsObject();
         unexpectedRows["rows"] = new JsonArray();
         AssertRejected(unexpectedRows, schema.RootElement);
-        var missingImpact = JsonNode.Parse(invalidatedMessage.Payload)!.AsObject();
-        missingImpact["invalidation"]!.AsObject().Remove("businessImpact");
-        AssertRejected(missingImpact, schema.RootElement);
+        var withImpact = JsonNode.Parse(invalidatedMessage.Payload)!.AsObject();
+        withImpact["invalidation"]!.AsObject()["businessImpact"] = "must not travel";
+        AssertRejected(withImpact, schema.RootElement);
+        foreach (var legacyName in new[] { "CalendarUnitOrQuantity", "SourceOrMethod",
+                     "MissingDuplicateOrCorruptContent" })
+        {
+            var legacy = JsonNode.Parse(invalidatedMessage.Payload)!.AsObject();
+            legacy["invalidation"]!.AsObject()["reasonCategory"] = legacyName;
+            AssertRejected(legacy, schema.RootElement);
+        }
         var wrongState = JsonNode.Parse(invalidatedMessage.Payload)!.AsObject();
         wrongState["newState"] = "Published";
         AssertRejected(wrongState, schema.RootElement);
@@ -101,6 +113,68 @@ public sealed partial class PublishedRevisionMongoIntegrationTests
         Assert.Equal(0, await context.ManualDraftPublicationAudit.CountDocumentsAsync(x =>
             x.TenantId == draft.TenantId && x.LegalEntityId == draft.LegalEntityId &&
             x.RevisionId == draft.Id && x.NewState == DemandRevisionState.Invalidated));
+    }
+
+    // AC-D32: schema reasonCategory set = API impactCode set = server enum.
+    [Fact]
+    public void EventSchema_ReasonCategoryVocabulary_EqualsApiImpactCodes()
+    {
+        using var schema = EventSchema();
+        var invalidation = schema.RootElement.GetProperty("properties")
+            .GetProperty("invalidation");
+        var eventSet = invalidation.GetProperty("properties").GetProperty("reasonCategory")
+            .GetProperty("enum").EnumerateArray().Select(x => x.GetString()!).ToArray();
+        Assert.False(invalidation.GetProperty("properties").TryGetProperty("businessImpact", out _));
+        Assert.DoesNotContain(invalidation.GetProperty("required").EnumerateArray(),
+            x => x.GetString() == "businessImpact");
+        var openApi = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory,
+            "demand-v2.openapi.yaml"));
+        var apiSets = openApi.Where(line => line.TrimStart().StartsWith("impactCode:",
+                StringComparison.Ordinal))
+            .Select(line => line[(line.IndexOf('[') + 1)..line.IndexOf(']')]
+                .Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+            .ToArray();
+        Assert.Equal(2, apiSets.Length);
+        // ForecastDeviation is a server-side refusal code, never a material category.
+        var serverSet = Enum.GetNames<InvalidationImpactCode>()
+            .Where(x => x != nameof(InvalidationImpactCode.ForecastDeviation)).ToArray();
+        foreach (var apiSet in apiSets)
+        {
+            Assert.Equal(serverSet.Order(StringComparer.Ordinal), apiSet.Order(StringComparer.Ordinal));
+            Assert.Equal(apiSet.Order(StringComparer.Ordinal), eventSet.Order(StringComparer.Ordinal));
+        }
+    }
+
+    // AC-D32 / AC-D33: every impact code reaches the event under its API name; the
+    // record keeps the verified business impact, the event does not carry it (S-6).
+    [ManualDraftMongoFact]
+    public async Task Outbox_Invalidated_UsesApiVocabularyAndKeepsImpactOnRecordOnly()
+    {
+        using var schema = EventSchema();
+        foreach (var code in Enum.GetValues<InvalidationImpactCode>()
+                     .Where(x => x != InvalidationImpactCode.ForecastDeviation))
+        {
+            var (draft, drafts, published, context) = await PublishedFixture(secondSeries: false);
+            Assert.Equal(InvalidationOutcome.Invalidated, (await Invalidate(
+                Invalidator(draft, drafts, published, context), draft, code: code)).Outcome);
+            var message = await context.Outbox.Find(x =>
+                x.TenantId == draft.TenantId && x.LegalEntityId == draft.LegalEntityId &&
+                x.RevisionId == draft.Id && x.EventType == "demand.revision.invalidated.v2")
+                .SingleAsync();
+            using var payload = JsonDocument.Parse(message.Payload);
+            AssertDraftSchema(payload.RootElement, schema.RootElement);
+            var invalidation = payload.RootElement.GetProperty("invalidation");
+            Assert.Equal(code.ToString(), invalidation.GetProperty("reasonCategory").GetString());
+            Assert.False(invalidation.TryGetProperty("businessImpact", out _));
+            Assert.DoesNotContain("Verified material MRP impact", message.Payload,
+                StringComparison.Ordinal);
+            var record = await context.ManualDraftPublicationAudit.Find(x =>
+                x.TenantId == draft.TenantId && x.LegalEntityId == draft.LegalEntityId &&
+                x.RevisionId == draft.Id && x.NewState == DemandRevisionState.Invalidated)
+                .SingleAsync();
+            Assert.Equal("Verified material MRP impact in test evidence", record.BusinessImpact);
+            Assert.Equal(code.ToString(), record.ImpactCode);
+        }
     }
 
     private static void AssertRejected(JsonObject node, JsonElement schema)

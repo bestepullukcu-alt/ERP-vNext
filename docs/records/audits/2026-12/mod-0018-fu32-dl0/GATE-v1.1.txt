@@ -1,0 +1,13 @@
+PQG RAPORU v1
+prompt-sha256: eb152e3021014b07618e8dbaeecd99dc65303cf0d46d229168c69f3f6f989d55
+kip: DAĞITIM DENETİMİ
+wp: AUTH-FU32-DL0 · prompt PSS-AUTH-FU32-DL0-P v1.1 · risk HIGH · sınıf ürün
+kaynak-paketi-sha256: ea6fea905555fc6ff723b137882f7b3ab6e41835fa721981a8f8c6cde731fef2 · 18 dosya
+BİLGİ sözleşme: 3 alıntı Expected HEAD'de birebir denetlendi
+BİLGİ dilim: DL-0 · paketin 7 diliminden
+BİLGİ dağıtım kapısı (S-5): bu sürümün dalda ya da main'deki incelemesi geçerli (execution/domains/platform-shared-services/module-packs/MOD-0018-FU32-warehouse-crm-barcode-count-recall-role-grants.md)
+BİLGİ kuyruk: DAĞITILABİLİR AUTH-FU32-DL0: READY
+BİLGİ YÜRÜRLÜK: yerel origin/main fa6b5d5175efa9bd3ef92c8d2b03fb5b69dc0895 — kayıtlı
+sonuç: geçti
+çıkış: 0
+rapor-sha256: 80de220ce3c1c224e4f2751967f08d267b47d6d95da59377ae5e7c44f6a5f450

@@ -1,6 +1,8 @@
 /* WP-VW-W4 (W4-WEB-a) - DOM smoke of visit-report.js in Node: a fake document, a stub fetch and controlled timers.
    Run by VisitReportWebTests with the CRM script folder as argv[2], the scenario as argv[3] and the page language as argv[4] (tr)
-   (doctor | amend | unlock | incomplete | noind); prints one JSON object.
+   (doctor | amend | unlock | incomplete | noind | noproducts | extra); prints one JSON object.
+   noproducts / extra (WP-VW-W4-FIX-e): a visit with no product step — "+ unplanned product presented" under General,
+   searchable; a section the server marks `extra` — the "extra product" tag.
    noind (W4-FIX-b, F-5): the product has NO approved indication rows and the server's pre-fill flag says
    potentialAsked=false — the B card shows the note only (no "no patients" button, no star), the preview is "—". */
 const dir = process.argv[2];
@@ -83,6 +85,11 @@ if (scenario === 'noind') {
   prefill.body.productSections[0].potentialAsked = false;
   prefill.body.productSections[0].potential = null;
 }
+if (scenario === 'noproducts') {
+  prefill.body.productSections = [];
+  prefill.indicationRows = []; prefill.potentials = []; prefill.competitors = [];
+}
+if (scenario === 'extra') { Object.assign(prefill.body.productSections[0], { unplanned: true, extra: true }); }
 const visit = { targetDisplayName: 'Dr. Ayşe Kaya', contactDisplayName: 'Dr. Ayşe Kaya', accountDisplayName: 'Hacettepe', plannedDate: '2026-10-15', reportDeadline: '2026-10-17T12:00:00Z',
   contentItems: [{ productId: A, productCode: 'UROF', productName: 'Ürofleks', role: 'promo', steps: [{ stepId: 's1', title: 'Gece idrarı mesajı' }] }] };
 const calls = [];
@@ -128,7 +135,8 @@ global.window.VisitReportL10n = {
   FixTitle: 'Gerekçeli düzeltme', ServerMissing: 'Sunucu {0} eksik buldu', Field_nextMessage: 'sonraki mesaj', Field_adverseEvent: 'advers olay sorusu',
   Field_amendReason: 'düzeltme gerekçesi', Field_potentialExceedsTotal: 'toplamı aşıyor', SuggestStage: 'Sonraki aşama: {0}', Suggestion: 'Öneri: {0}',
   Suggest_commitment_will_try: 'Nasıl gitti? Deneme hastalarını sor', AmendmentsTitle: 'Düzeltmeler', Opp_grow: 'Büyüt', Opp_opportunity: 'Fırsat',
-  Class_high: 'Çok', Class_medium: 'Orta', ShowHistory: 'Profil geçmişi', OnRecord: 'kayıtta', ActionFailed: 'İşlem başarısız', SameButton: 'Aynısı', MissingToast: '{0} eksik: {1}'
+  Class_high: 'Çok', Class_medium: 'Orta', ShowHistory: 'Profil geçmişi', OnRecord: 'kayıtta', ActionFailed: 'İşlem başarısız', SameButton: 'Aynısı', MissingToast: '{0} eksik: {1}',
+  ExtraTag: 'ekstra ürün', AddUnplannedSearch: 'Ürün ara (en az 2 harf)', AddUnplannedNoMatch: 'Eşleşen ürün yok.'
 };
 require(dir + '/VisitReport/visit-report.js');
 
@@ -156,6 +164,28 @@ const missingChip = () => el('vr-chips').innerHTML;
   out.steps = el('vr-steps').innerHTML;
   out.general = html();
   out.title = el('vr-sub').textContent;
+
+  if (scenario === 'extra') {                        // WP-VW-W4-FIX-e — the server's extra section: its tag
+    step(1);
+    out.product = html();
+    process.stdout.write(JSON.stringify(out));
+    return;
+  }
+  if (scenario === 'noproducts') {                   // WP-VW-W4-FIX-e — no product step: the searchable control under General
+    input({ 'data-local': 'addSearch' }, { value: 'tutu' });
+    flush();
+    await settle();
+    out.searchCalls = calls.filter(c => c.url.startsWith('/api/products?search=')).map(c => c.url);
+    out.results = el('vr-add-results').innerHTML;
+    click({ 'data-act': 'add-product', 'data-id': B });
+    await settle();
+    out.afterAdd = html();
+    out.stepsAfter = el('vr-steps').innerHTML;
+    step(0);
+    out.generalAfter = html();
+    process.stdout.write(JSON.stringify(out));
+    return;
+  }
 
   if (scenario === 'amend' || scenario === 'unlock') {
     out.banner = el('vr-banner').innerHTML;

@@ -301,6 +301,311 @@ public sealed class HttpWorkItemBridgeTests
         Assert.Equal("caller-token", seen.Headers.Authorization?.Parameter);
     }
 
+    // ── (f) THE READER'S LANGUAGE TRAVELS, AND NOTHING ELSE DOES ──────────────
+
+    /// <summary>
+    /// MOD-0155-FU08 — some labels a module returns come from reference data the tenant edits (a visit's
+    /// cancellation reason in CRM), which no resx file can translate. Only the module can answer in the reader's
+    /// language, and the token carries no language, so the bridge forwards the reader's <c>Accept-Language</c> —
+    /// on the READ path and the WRITE path alike, because both are this one gateway — unchanged.
+    /// </summary>
+    [Fact]
+    public async Task The_readers_accept_language_reaches_the_module_unchanged_on_read_and_write()
+    {
+        const string language = "tr-TR,tr;q=0.9,en;q=0.8";
+        var seen = new List<HttpRequestMessage>();
+        var gateway = Gateway(
+            (request, _) =>
+            {
+                seen.Add(request);
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            },
+            new Dictionary<string, string> { ["Accept-Language"] = language });
+
+        await new HttpWorkItemProvider(
+                OptionsRow([("approve", "alpha.approve")]), gateway, FakePermissions.All, NullLogger<HttpWorkItemProvider>.Instance)
+            .GetWorkItemsAsync(Actor(), CancellationToken.None);
+        await new HttpWorkItemActionDispatcher(
+                OptionsRow([("approve", "alpha.approve")]),
+                gateway,
+                Options.Create(new WorkAggregationResilienceOptions { ProviderTimeout = TimeSpan.FromSeconds(30) }),
+                NullLogger<HttpWorkItemActionDispatcher>.Instance)
+            .DispatchAsync(DispatchRequest("approve"), CancellationToken.None);
+
+        Assert.Equal(2, seen.Count);
+        // NonValidated: the raw value as written, not the typed collection's re-rendering of it ("tr; q=0.9").
+        Assert.All(seen, request =>
+            Assert.Equal(language, request.Headers.NonValidated["Accept-Language"].ToString()));
+    }
+
+    /// <summary>
+    /// No inbound header → none outbound. The bridge does not invent a language; the module's own default is the
+    /// honest answer when the reader stated none.
+    /// </summary>
+    [Fact]
+    public async Task No_accept_language_is_invented_when_the_reader_sent_none()
+    {
+        HttpRequestMessage? seen = null;
+        var provider = Provider((request, _) =>
+        {
+            seen = request;
+            return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+        }, ("approve", "alpha.approve"));
+
+        await provider.GetWorkItemsAsync(Actor(), CancellationToken.None);
+
+        Assert.NotNull(seen);
+        Assert.False(seen!.Headers.Contains("Accept-Language"));
+    }
+
+    /// <summary>
+    /// A value that is not a quality-weighted language list, or is far longer than any browser sends, is not a
+    /// reader's preference: it is dropped whole, never trimmed into something the reader did not send.
+    /// </summary>
+    [Theory]
+    [InlineData("tr-TR, (not a token)")]
+    [InlineData("en;q=not-a-number")]
+    [InlineData(",,,")]
+    [InlineData("too-long")]
+    public async Task A_malformed_or_oversized_accept_language_is_not_forwarded(string inbound)
+    {
+        if (inbound == "too-long")
+        {
+            inbound = string.Join(",", Enumerable.Repeat("en-GB;q=0.5", 30)); // 30 × 11 + 29 = 359 > 256
+            Assert.True(inbound.Length > RemoteWorkItemGateway.MaxAcceptLanguageLength);
+        }
+
+        HttpRequestMessage? seen = null;
+        var gateway = Gateway(
+            (request, _) =>
+            {
+                seen = request;
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            },
+            new Dictionary<string, string> { ["Accept-Language"] = inbound });
+
+        await new HttpWorkItemProvider(
+                OptionsRow([("approve", "alpha.approve")]), gateway, FakePermissions.All, NullLogger<HttpWorkItemProvider>.Instance)
+            .GetWorkItemsAsync(Actor(), CancellationToken.None);
+
+        Assert.NotNull(seen);
+        Assert.False(seen!.Headers.Contains("Accept-Language"));
+    }
+
+    /// <summary>
+    /// Forwarding ONE named header must not turn into forwarding headers: a cookie or an internal key on the
+    /// reader's request stays on Platform's side of the wire even while the language crosses it.
+    /// </summary>
+    [Fact]
+    public async Task Other_inbound_headers_such_as_cookies_are_still_not_forwarded()
+    {
+        HttpRequestMessage? seen = null;
+        var gateway = Gateway(
+            (request, _) =>
+            {
+                seen = request;
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            },
+            new Dictionary<string, string>
+            {
+                ["Accept-Language"] = "fr",
+                ["Cookie"] = "session=secret",
+                ["X-Api-Key"] = "internal-key"
+            });
+
+        await new HttpWorkItemProvider(
+                OptionsRow([("approve", "alpha.approve")]), gateway, FakePermissions.All, NullLogger<HttpWorkItemProvider>.Instance)
+            .GetWorkItemsAsync(Actor(), CancellationToken.None);
+
+        Assert.NotNull(seen);
+        // Non-vacuity: the language did cross, so the request was built from the same inbound headers.
+        Assert.Equal("fr", Assert.Single(seen!.Headers.GetValues("Accept-Language")));
+        Assert.False(seen.Headers.Contains("Cookie"));
+        Assert.False(seen.Headers.Contains("X-Api-Key"));
+    }
+
+    // ── (g) A ROW'S REQUIRED PERMISSION: NOT ENTITLED → NOT ASKED, NOT FAILED ──
+
+    private const string VisitsRead = "crm.visits.read";
+
+    private static RemoteWorkItemProviderOptions GatedRow(string? requiredPermission)
+    {
+        var row = OptionsRow([("approve", "alpha.approve")]);
+        row.RequiredPermission = requiredPermission;
+        return row;
+    }
+
+    /// <summary>
+    /// MOD-0155-FU08 — a reader without the row's permission must not be asked about at all. Before this field
+    /// the module's 403 became an ERROR source and that reader's board carried a permanent "unavailable" strip.
+    /// The reader's ACTION grants DO hold the key here, on purpose: the check must read the claims, not
+    /// <c>WorkItemActor.GrantedPermissions</c>, which is built from the controller's fixed action list.
+    /// </summary>
+    [Fact]
+    public async Task A_reader_without_the_rows_permission_is_not_asked_about_and_no_source_fails()
+    {
+        var calls = 0;
+        var board = await Board(
+            (_, _) =>
+            {
+                calls++;
+                return Task.FromResult(Json(HttpStatusCode.Forbidden, """{"isSuccessful":false,"statusCode":403}"""));
+            },
+            TimeSpan.FromSeconds(30),
+            row: GatedRow(VisitsRead),
+            permissions: new FakePermissions(),
+            actionGrants: new HashSet<string> { VisitsRead });
+
+        Assert.Equal(0, calls);
+        Assert.Empty(board.UnavailableSources);
+        Assert.DoesNotContain(board.Items, item => item.Source.ProviderCode == "alpha");
+        // Non-vacuity: the same board WITH the claim calls the module and draws its item — the next test.
+    }
+
+    /// <summary>
+    /// A reader who holds the key in their CLAIMS is asked — even though the controller's fixed action-grant set
+    /// does not contain it, which is exactly the trap <c>actor.Has</c> would fall into.
+    /// </summary>
+    [Fact]
+    public async Task A_reader_holding_the_rows_permission_in_their_claims_is_asked()
+    {
+        var calls = 0;
+        var board = await Board(
+            (_, _) =>
+            {
+                calls++;
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            },
+            TimeSpan.FromSeconds(30),
+            row: GatedRow(VisitsRead),
+            permissions: new FakePermissions(VisitsRead),
+            actionGrants: new HashSet<string>());
+
+        Assert.Equal(1, calls);
+        Assert.Empty(board.UnavailableSources);
+        Assert.Contains(board.Items, item => item.Source.ProviderCode == "alpha");
+    }
+
+    /// <summary>An empty field is today's behaviour: the module is asked whatever the reader holds.</summary>
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task A_row_without_a_required_permission_is_asked_as_before(string? requiredPermission)
+    {
+        var calls = 0;
+        await Board(
+            (_, _) =>
+            {
+                calls++;
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            },
+            TimeSpan.FromSeconds(30),
+            row: GatedRow(requiredPermission),
+            permissions: new FakePermissions(),
+            actionGrants: new HashSet<string>());
+
+        Assert.Equal(1, calls);
+    }
+
+    /// <summary>
+    /// A malformed key would hide the module from EVERY reader with no error anywhere, so it stops the service at
+    /// startup (PKS-001: lowercase, dot-separated, ≥ 3 kebab segments).
+    /// </summary>
+    [Theory]
+    [InlineData("Crm.Visits.Read", false)]
+    [InlineData("crm.visits", false)]
+    [InlineData("crm.visit_outcome.read", false)]
+    [InlineData("crm..read", false)]
+    [InlineData("crm.visits.read", true)]
+    [InlineData("crm.visit-outcomes.read", true)]
+    [InlineData(null, true)]
+    [InlineData("", true)]
+    public void A_malformed_required_permission_is_refused_at_startup(string? requiredPermission, bool valid)
+    {
+        var errors = GatedRow(requiredPermission).Validate(0);
+
+        if (valid)
+        {
+            Assert.Empty(errors);
+        }
+        else
+        {
+            Assert.Contains(errors, error => error.Contains("'RequiredPermission'", StringComparison.Ordinal));
+        }
+    }
+
+    /// <summary>
+    /// The (row, gateway, logger) constructor exists only for callers outside Platform that build the provider by
+    /// reflection (MDM's contract test). With no permission context to ask, a GATED row is fail-closed: no call,
+    /// no failed source.
+    /// </summary>
+    [Fact]
+    public async Task The_legacy_constructor_does_not_call_a_gated_row()
+    {
+        var calls = 0;
+        var provider = new HttpWorkItemProvider(
+            GatedRow(VisitsRead),
+            Gateway((_, _) =>
+            {
+                calls++;
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            }),
+            NullLogger<HttpWorkItemProvider>.Instance);
+
+        var items = await provider.GetWorkItemsAsync(Actor(new HashSet<string> { VisitsRead }), CancellationToken.None);
+
+        Assert.Equal(0, calls);
+        Assert.Empty(items);
+    }
+
+    /// <summary>The same legacy constructor on an UNGATED row behaves exactly as before: the module is asked.</summary>
+    [Fact]
+    public async Task The_legacy_constructor_calls_an_ungated_row_as_before()
+    {
+        var calls = 0;
+        var provider = new HttpWorkItemProvider(
+            GatedRow(null),
+            Gateway((_, _) =>
+            {
+                calls++;
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            }),
+            NullLogger<HttpWorkItemProvider>.Instance);
+
+        var items = await provider.GetWorkItemsAsync(Actor(), CancellationToken.None);
+
+        Assert.Equal(1, calls);
+        Assert.Single(items);
+    }
+
+    /// <summary>
+    /// DI must build the provider with the FULL constructor. Measured, not read off the registration: a gated row
+    /// whose reader holds the key is CALLED through the container — which the legacy constructor (no permission
+    /// context, fail-closed) would never do.
+    /// </summary>
+    [Fact]
+    public async Task The_container_builds_the_provider_with_the_permission_context()
+    {
+        var calls = 0;
+        var row = Row("alpha", "http://alpha.local", ("approve", "alpha.approve"));
+        row["RequiredPermission"] = VisitsRead;
+
+        using var scope = Container(
+            rows: [row],
+            handler: (_, _) =>
+            {
+                calls++;
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            },
+            permissions: new FakePermissions(VisitsRead));
+
+        var provider = Assert.Single(scope.ServiceProvider.GetServices<IWorkItemProvider>());
+        await provider.GetWorkItemsAsync(Actor(), CancellationToken.None);
+
+        Assert.Equal(1, calls);
+    }
+
     // ── The bridge decides permission and dispatchability, not the module ─────
 
     /// <summary>
@@ -446,7 +751,8 @@ public sealed class HttpWorkItemBridgeTests
     private static IServiceScope Container(
         Dictionary<string, string?>[] rows,
         Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> handler,
-        string? bearer = null)
+        string? bearer = null,
+        IActorPermissionContext? permissions = null)
     {
         var settings = new Dictionary<string, string?>();
         for (var i = 0; i < rows.Length; i++)
@@ -463,6 +769,7 @@ public sealed class HttpWorkItemBridgeTests
         services.AddLogging();
         services.AddSingleton<ITenantContext>(new FakeTenantContext(Tenant));
         services.AddSingleton<IHttpContextAccessor>(new FakeHttpContextAccessor(bearer));
+        services.AddSingleton<IActorPermissionContext>(permissions ?? FakePermissions.All);
         services.Configure<WorkAggregationResilienceOptions>(_ => { });
 
         services.AddRemoteWorkItemProviders(configuration);
@@ -481,6 +788,7 @@ public sealed class HttpWorkItemBridgeTests
         => new(
             OptionsRow(actions),
             Gateway(handler),
+            FakePermissions.All,
             NullLogger<HttpWorkItemProvider>.Instance);
 
     private static HttpWorkItemActionDispatcher Dispatcher(
@@ -510,8 +818,12 @@ public sealed class HttpWorkItemBridgeTests
     }
 
     private static RemoteWorkItemGateway Gateway(
-        Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> handler)
-        => new(new StubClientFactory(handler), new FakeHttpContextAccessor(null), new FakeTenantContext(Tenant));
+        Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> handler,
+        IReadOnlyDictionary<string, string>? inboundHeaders = null)
+        => new(
+            new StubClientFactory(handler),
+            new FakeHttpContextAccessor(null, inboundHeaders),
+            new FakeTenantContext(Tenant));
 
     /// <summary>
     /// The board as the READER gets it: the real aggregation handler over one healthy in-process provider and one
@@ -520,14 +832,18 @@ public sealed class HttpWorkItemBridgeTests
     /// </summary>
     private static async Task<WorkItemBoardDto> Board(
         Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> remote,
-        TimeSpan budget)
+        TimeSpan budget,
+        RemoteWorkItemProviderOptions? row = null,
+        IActorPermissionContext? permissions = null,
+        IReadOnlySet<string>? actionGrants = null)
     {
         var handler = new GetMyWorkItemsHandler(
             [
                 new HealthyProvider("local", ProjectionFor("local-1")),
                 new HttpWorkItemProvider(
-                    OptionsRow([("approve", "alpha.approve")]),
+                    row ?? OptionsRow([("approve", "alpha.approve")]),
                     Gateway(remote),
+                    permissions ?? FakePermissions.All,
                     NullLogger<HttpWorkItemProvider>.Instance)
             ],
             new FakeCurrentUser(Me),
@@ -535,7 +851,8 @@ public sealed class HttpWorkItemBridgeTests
             NullLogger<GetMyWorkItemsHandler>.Instance);
 
         var response = await handler.Handle(
-            new GetMyWorkItemsQuery(IsPlatformActor: true, new HashSet<string>(), "corr"),
+            new GetMyWorkItemsQuery(
+                IsPlatformActor: actionGrants is null, actionGrants ?? new HashSet<string>(), "corr"),
             CancellationToken.None);
 
         Assert.True(response.IsSuccessful);
@@ -672,18 +989,24 @@ public sealed class HttpWorkItemBridgeTests
             => new(new StubHandler(reply)) { Timeout = Timeout.InfiniteTimeSpan };
     }
 
-    private sealed class FakeHttpContextAccessor(string? bearer) : IHttpContextAccessor
+    private sealed class FakeHttpContextAccessor(
+        string? bearer, IReadOnlyDictionary<string, string>? headers = null) : IHttpContextAccessor
     {
-        private readonly DefaultHttpContext _context = Build(bearer);
+        private readonly DefaultHttpContext _context = Build(bearer, headers);
 
         public HttpContext? HttpContext { get => _context; set => throw new NotSupportedException(); }
 
-        private static DefaultHttpContext Build(string? bearer)
+        private static DefaultHttpContext Build(string? bearer, IReadOnlyDictionary<string, string>? headers)
         {
             var context = new DefaultHttpContext();
             if (!string.IsNullOrWhiteSpace(bearer))
             {
                 context.Request.Headers.Authorization = bearer;
+            }
+
+            foreach (var (name, value) in headers ?? new Dictionary<string, string>())
+            {
+                context.Request.Headers[name] = value;
             }
 
             return context;
@@ -708,6 +1031,19 @@ public sealed class HttpWorkItemBridgeTests
         public string? DisplayName => "Me";
         public string ActorName => Email!;
         public bool IsAuthenticated => true;
+    }
+
+    /// <summary>The reader's CLAIMS, as <see cref="IActorPermissionContext"/> answers them.</summary>
+    private sealed class FakePermissions(params string[] held) : IActorPermissionContext
+    {
+        public static readonly FakePermissions All = new() { _all = true };
+
+        private bool _all;
+
+        public bool IsPlatformActor => false;
+
+        public bool Has(string? permissionKey)
+            => string.IsNullOrWhiteSpace(permissionKey) || _all || held.Contains(permissionKey);
     }
 
     private sealed class UnreachableException() : Exception("unreachable");

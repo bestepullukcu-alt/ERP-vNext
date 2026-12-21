@@ -73,4 +73,14 @@
   <data name="RecordNotFoundMessage" xml:space="preserve"><value>Возможно, запись удалена или относится к другой компании. Вернитесь к списку и откройте запись оттуда.</value></data>
   <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Не удалось загрузить запись</value></data>
   <data name="RecordLoadFailedMessage" xml:space="preserve"><value>Сервис ответил не так, как ожидалось. Обновите страницу через некоторое время; если проблема не исчезнет, обратитесь к администратору.</value></data>
+  <data name="ErrorPoNotReceivable" xml:space="preserve"><value>Заказ закрыт для приёмки. Принимать можно только по утверждённому или частично полученному заказу; проверьте код заказа.</value></data>
+  <data name="ErrorPoLineMismatch" xml:space="preserve"><value>Строка не совпадает со строкой заказа. Выберите строку заказа в каждой строке; товар, SKU и единица должны совпадать со строкой заказа.</value></data>
+  <data name="ErrorPoQuantityExceeded" xml:space="preserve"><value>Количество превышает остаток к приёмке по строке заказа. Уменьшите количество до остатка; ошибочная приёмка исправляется сторнированием.</value></data>
+  <data name="PoLinePickerPlaceholder" xml:space="preserve"><value>Выберите строку заказа</value></data>
+  <data name="PoLinePickerOrdered" xml:space="preserve"><value>Заказано</value></data>
+  <data name="PoLinePickerRemaining" xml:space="preserve"><value>Остаток</value></data>
+  <data name="PoLinePickerCompleted" xml:space="preserve"><value>Выполнена</value></data>
+  <data name="PoLinePickerNotFound" xml:space="preserve"><value>Заказ с таким кодом в этой компании не найден. Проверьте код заказа.</value></data>
+  <data name="PoLinePickerNotReceivable" xml:space="preserve"><value>Этот заказ закрыт для приёмки (открыты только утверждённые или частично полученные заказы). Проверьте код или статус заказа.</value></data>
+  <data name="PoLinePickerLoadFailed" xml:space="preserve"><value>Не удалось загрузить строки заказа. Повторите попытку чуть позже; если проблема сохраняется, обратитесь к администратору.</value></data>
 </root>

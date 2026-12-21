@@ -8,7 +8,7 @@
   commit `d1902163f`). Üç bulgu da **DL-5'e** aittir — bu WP'de uygulanmaz (Bölüm 8).
 - **Sahip kararı:** `docs/records/decisions/2026-11/ct-owner-decisions-2026-11-27.md` §1 (Beste, 2026-11-27): r7 kabul; F-1…F-3 DL-5 iş
   paketinin giriş koşulu. Paket karar kayıtları 01…04 (K1, K2, S-1…S-14, S-8, O-R5-1, O-R5-2).
-- **Dilim:** DL-2 (paket §22). **Kanıt seviyesi:** E4. **Durum:** taslak — başlama kapısı kapalı (Bölüm 1).
+- **Dilim:** DL-2 (paket §22). **Kanıt seviyesi:** E4. **Durum:** hazır — başlama kapıları G-1…G-4 kapandı (CT ölçümü 2026-12-04, Bölüm 1 güncellemesi); kod sırası CT kuyruğunda (MOD-0186 DL-6'dan sonra).
 - **Dil:** bu dilimde ekran yok (DL-6 / DL-7). Yeni kullanıcı metni çıkarsa 7 dil şarttır.
 
 Bu belge kod, commit ya da dağıtım izni değildir.
@@ -16,6 +16,8 @@ Bu belge kod, commit ya da dağıtım izni değildir.
 ## 1. Başlama kapısı
 
 Ölçüm: `origin/main` `85e3b1eec` (2026-11-27).
+
+**Güncelleme 2026-12-04 (CT, `origin/main` `600d5ec27`):** G-1 kapalı — paket r7 main'de (LF sha256 `588c451e…`), inceleme dosyası `docs/records/reviews/MOD-0191/2026-11-25-588c451e.md`, `reviews.tsv` satırı ve `ct-owner-decisions-2026-11-27.md` main'de. G-2 kapalı — `approvals.tsv:116`, `approve`, HIGH, yazan `bestepullukcu-alt`, onaylayan `GMG-ERP`, 2026-11-27. G-3 — ajan dilim başında `python3 scripts/pack_approval.py check` ile yeniden ölçer; "onaylı — HIGH" değilse durur. G-4 kapalı — DL-1 koşullu kabulü (`ct-owner-decisions-2026-12-03-11.md` PP-1; kayıt `docs/records/acceptance-reports/2026-12/mvp4-mod0191-dl1-01/CT-DISPOSITION.md`, CT dalında). Dal: `origin/main`'den kısa dal (P-5 / AA-12), CT açar; öneri `feature/scp/mod-0191-dl2-activation-migration`.
 
 | # | Kapı | Bugün | Kim |
 |---|---|---|---|

@@ -24,8 +24,9 @@ namespace Diten.ProcurementService.Api.Controllers;
 /// server-resolved (TenantResolutionMiddleware); payload'da YOK. Yanıtlar Response&lt;T&gt; zarfı içinde contract
 /// alanlarını korur. Her aksiyon [HasPermission("procurement.contracts.&lt;action&gt;" / "procurement.clauses.&lt;action&gt;")]
 /// ile korunur (pack §14, UAS-001). Supplier (MOD-0140) + award/rfx (MOD-0145) CONSUME edilir (fail-closed → 404
-/// UNKNOWN_REFERENCE); doküman BINARY saklanmaz (yalnız evidenceRef → MOD-0029/0031). Approval MOD-0023
-/// (workflowInstanceId activate'te).
+/// UNKNOWN_REFERENCE); doküman BINARY saklanmaz (yalnız evidenceRef → MOD-0029/0031). MOD-0144 DL-6: POST
+/// /{contractId}/submit (Draft → InReview) ve /{contractId}/withdraw (InReview → Draft; W-5), ikisi de
+/// procurement.contracts.update; etkinleştirme workflowInstanceId yazmaz (V-8) — MOD-0023 bağı takip işidir.
 /// </summary>
 [Authorize]
 [ApiController]
@@ -161,6 +162,30 @@ public sealed class ContractsController : CustomBaseController
         return CreateActionResultInstance(response);
     }
 
+    /// <summary>
+    /// submitContract — MOD-0144 DL-6 (P-4; pack §14 procurement.contracts.update): Draft → InReview. Gövde yok;
+    /// Idempotency-Key zorunlu (handler: eksik / boş → 422). Sıra 403 → 404 → tekrar → 409 → 422.
+    /// </summary>
+    [HttpPost("{contractId}/submit")]
+    [HasPermission("procurement.contracts.update")]
+    public async Task<IActionResult> Submit(string contractId, CancellationToken cancellationToken)
+    {
+        var response = await _mediator.Send(new SubmitContractCommand(contractId, ReadHeader(IdempotencyKeyHeader)), cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
+    /// withdrawContract — MOD-0144 DL-6 (sahip kararı W-5; yol CT önerisi; pack §14 procurement.contracts.update):
+    /// InReview → Draft. Gövde yok; Idempotency-Key zorunlu (handler: eksik / boş → 422). Sıra 403 → 404 → tekrar → 409 → 422.
+    /// </summary>
+    [HttpPost("{contractId}/withdraw")]
+    [HasPermission("procurement.contracts.update")]
+    public async Task<IActionResult> Withdraw(string contractId, CancellationToken cancellationToken)
+    {
+        var response = await _mediator.Send(new WithdrawContractCommand(contractId, ReadHeader(IdempotencyKeyHeader)), cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
     /// <summary>updateContract — pack §14 procurement.contracts.update (ASSUMPTION-0144-01 additive; yalnız Draft; aksi 409).</summary>
     [HttpPatch("{contractId}")]
     [HasPermission("procurement.contracts.update")]
@@ -180,7 +205,8 @@ public sealed class ContractsController : CustomBaseController
         return CreateActionResultInstance(response);
     }
 
-    /// <summary>terminateContract — pack §14 procurement.contracts.update altında (ASSUMPTION-0144-02 additive; Active→Terminated; aksi 409).</summary>
+    /// <summary>terminateContract — pack §14 procurement.contracts.update altında (ASSUMPTION-0144-02 additive; saklanan Active →
+    /// Terminated, görünen Expired dahil — DL-6, W-5; aksi 409).</summary>
     [HttpPost("{contractId}/terminate")]
     [HasPermission("procurement.contracts.update")]
     public async Task<IActionResult> Terminate(string contractId, CancellationToken cancellationToken)

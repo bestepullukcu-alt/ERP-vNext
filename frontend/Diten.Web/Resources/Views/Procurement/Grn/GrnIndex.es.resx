@@ -73,4 +73,14 @@
   <data name="RecordNotFoundMessage" xml:space="preserve"><value>Es posible que se haya eliminado o que pertenezca a otra empresa. Vuelva a la lista y abra el registro desde allí.</value></data>
   <data name="RecordLoadFailedTitle" xml:space="preserve"><value>No se pudo cargar el registro</value></data>
   <data name="RecordLoadFailedMessage" xml:space="preserve"><value>El servicio no respondió como se esperaba. Actualice la página en unos instantes; si el problema continúa, póngase en contacto con su administrador.</value></data>
+  <data name="ErrorPoNotReceivable" xml:space="preserve"><value>El pedido no está abierto a la recepción. Solo se puede recibir un pedido aprobado o recibido parcialmente; compruebe el código del pedido.</value></data>
+  <data name="ErrorPoLineMismatch" xml:space="preserve"><value>Una línea no coincide con ninguna línea del pedido. Elija la línea del pedido en cada fila; el artículo, el SKU y la unidad deben ser los de esa línea.</value></data>
+  <data name="ErrorPoQuantityExceeded" xml:space="preserve"><value>La cantidad supera lo pendiente de recibir en la línea del pedido. Reduzca la cantidad a lo pendiente; una recepción errónea se corrige con una reversión.</value></data>
+  <data name="PoLinePickerPlaceholder" xml:space="preserve"><value>Elija una línea del pedido</value></data>
+  <data name="PoLinePickerOrdered" xml:space="preserve"><value>Pedido</value></data>
+  <data name="PoLinePickerRemaining" xml:space="preserve"><value>Pendiente</value></data>
+  <data name="PoLinePickerCompleted" xml:space="preserve"><value>Completada</value></data>
+  <data name="PoLinePickerNotFound" xml:space="preserve"><value>No se encontró ningún pedido con este código en esta empresa. Compruebe el código del pedido.</value></data>
+  <data name="PoLinePickerNotReceivable" xml:space="preserve"><value>Este pedido no está abierto a la recepción (solo lo están los pedidos aprobados o recibidos parcialmente). Compruebe el código o el estado del pedido.</value></data>
+  <data name="PoLinePickerLoadFailed" xml:space="preserve"><value>No se pudieron cargar las líneas del pedido. Inténtelo de nuevo en un momento; si el problema continúa, contacte con su administrador.</value></data>
 </root>

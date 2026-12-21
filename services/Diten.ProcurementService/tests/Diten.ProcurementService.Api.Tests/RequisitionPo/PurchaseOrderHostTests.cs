@@ -37,6 +37,10 @@ public sealed class PurchaseOrderHostTests(ProcurementMongoReplicaSet mongo) : P
             new HostCall("/api/purchase-orders", NewBody(await SeedSupplierAsync()), HttpStatusCode.Created, Next("po-key"))),
         new("POST", "api/purchase-orders/{poId}/approve", "procurement.purchase-orders.approve", async () =>
             new HostCall($"/api/purchase-orders/{(await SeedAsync()).PoId}/approve", null, HttpStatusCode.OK)),
+        // MOD-0141 DL-6: no If-Match in the matrix (HostCall has none) → the permitted call stops at the handler's 422, past the
+        // 403 the matrix measures. The 200 path is PurchaseOrderDl6HostTests'.
+        new("PATCH", "api/purchase-orders/{poId}", "procurement.purchase-orders.update", async () =>
+            new HostCall($"/api/purchase-orders/{(await SeedAsync()).PoId}", new { currency = "TRY", lines = new[] { new { itemId = "ITEM-1", quantity = "2", uomId = "EA", unitPrice = "10" } } }, HttpStatusCode.UnprocessableEntity)),
         new("DELETE", "api/purchase-orders/{poId}", "procurement.purchase-orders.delete", async () =>
             new HostCall($"/api/purchase-orders/{(await SeedAsync()).PoId}", null, HttpStatusCode.OK)),
         new("DELETE", "api/purchase-orders/bulk", "procurement.purchase-orders.bulk-delete", async () =>

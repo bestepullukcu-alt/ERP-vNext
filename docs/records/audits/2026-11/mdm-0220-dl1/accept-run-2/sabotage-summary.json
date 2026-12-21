@@ -1,0 +1,4396 @@
+{
+ "kaynak": "execution/domains/master-data-management/work-packs/prompts/MDM-0220-DL1-v1.8.md Sabotajlar (S1a…S6, T6a…T6f, T7a…T7h, T8a…T13b, T14a…T14g) · paket execution/domains/master-data-management/module-packs/MOD-0220-legal-entity-foundation.md §22.4",
+ "süzgeç": "FullyQualifiedName~.LegalEntityLookupApprovalStatusTests.|FullyQualifiedName~.LegalEntityReferenceValidationTests.|FullyQualifiedName~.LegalEntitiesControllerPermissionTests.|FullyQualifiedName~.LegalEntityLookupValidationHttpTests.|FullyQualifiedName~.LegalEntityLookupConsumerReadFormTests.|FullyQualifiedName~.LegalEntityApprovalBackfillTransferTests.|FullyQualifiedName~.LegalEntityApprovalBackfillNoMaintenanceModeTests.|FullyQualifiedName~.LegalEntityApprovalBackfillOneTimeTests.|FullyQualifiedName~.LegalEntityApprovalBackfillReceiptTests.|FullyQualifiedName~.LegalEntityCreateApprovedTests.|FullyQualifiedName~.LegalEntityApprovalBackfillStartupTests.|FullyQualifiedName~.LegalEntityApprovalBackfillAuditTests.|FullyQualifiedName~.LegalEntityCreateApprovedHttpTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.|FullyQualifiedName~.AuditTrailStandardTests.|FullyQualifiedName~.LegalEntityApprovalBackfillMongoControlTests.|FullyQualifiedName~.LegalEntityApprovalBackfillHostControlTests.|FullyQualifiedName~.Bl598IndexReadinessTests.|FullyQualifiedName~.LegalEntityApprovalBackfillGateRetryDelayTests.|FullyQualifiedName~.LegalEntityApprovalBackfillGateObservabilityTests.",
+ "py": "-m unittest discover -v -s scripts/tests -p test_mdm_legal_entity_approval_backfill_count.py",
+ "ölçüt": "adı verilen testler en az Failed kümesinde; toplam = taban toplamı; proje ve ek denetim testleri Passed; sınıf kuralı: fazladan kırmızı yalnız adı verilen testlerin sınıflarında ya da bu WP'nin yeni sınıflarında (var olan ya da denetim sınıfında adı verilmeyen kırmızı = tutmadı); derleme hatası ve OWNED_TEST_MONGO_* kırmızı sayılmaz",
+ "ölçülen": 39,
+ "tanımlı": 39,
+ "hepsi_tuttu": true,
+ "sabotajlar": [
+  {
+   "sabotaj": "S1a",
+   "tanım": "ValidateLegalEntityReferenceHandler.cs:20 — koşula `|| entity.ApprovalStatus != LegalEntityApprovalStatus.Approved`",
+   "ac": [
+    "AC-T2"
+   ],
+   "beklenen": [
+    "LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case",
+    "LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable",
+    "LegalEntityReferenceValidationTests.Active_same_tenant_legal_entity_is_referenceable",
+    "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+    "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http"
+   ],
+   "beklenen_satırlar": {
+    "LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case": [
+     "DRAFT",
+     "SUBMITTED",
+     "REJECTED"
+    ],
+    "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http": [
+     "DRAFT",
+     "SUBMITTED",
+     "REJECTED"
+    ]
+   },
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs",
+       "çapa_türü": "blok",
+       "çapa_satırı": 20,
+       "çapa": "        if (entity is null || entity.OperationalStatus != LegalEntityOperationalStatus.Active)",
+       "değişiklik": {
+        "eski": "LegalEntityOperationalStatus.Active)",
+        "yeni": "LegalEntityOperationalStatus.Active || entity.ApprovalStatus != LegalEntityApprovalStatus.Approved)"
+       }
+      }
+     ],
+     "yük_1dk": 3.94,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs": {
+       "önce_sha256": "6bbee405aa0e90417bf2c20493af3ff2db140d0ceb66caac027554d50387d88f",
+       "sabotajlı_sha256": "bd2c0e7a5b15f8f1cf8fabb27cd94e699654a1b694143329c50c0d6d70facf34"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S1a-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S1a-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 85,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case",
+      "LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable",
+      "LegalEntityReferenceValidationTests.Active_same_tenant_legal_entity_is_referenceable"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft",
+      "LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case",
+      "LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable",
+      "LegalEntityReferenceValidationTests.Active_same_tenant_legal_entity_is_referenceable"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityReferenceValidationTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    },
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs",
+       "çapa_türü": "blok",
+       "çapa_satırı": 20,
+       "çapa": "        if (entity is null || entity.OperationalStatus != LegalEntityOperationalStatus.Active)",
+       "değişiklik": {
+        "eski": "LegalEntityOperationalStatus.Active)",
+        "yeni": "LegalEntityOperationalStatus.Active || entity.ApprovalStatus != LegalEntityApprovalStatus.Approved)"
+       }
+      }
+     ],
+     "yük_1dk": 7.0,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs": {
+       "önce_sha256": "6bbee405aa0e90417bf2c20493af3ff2db140d0ceb66caac027554d50387d88f",
+       "sabotajlı_sha256": "bd2c0e7a5b15f8f1cf8fabb27cd94e699654a1b694143329c50c0d6d70facf34"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S1a-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S1a-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 54,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http"
+     ],
+     "görülen_testler": [
+      "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "S1b",
+   "tanım": "ValidateLegalEntityReferenceHandler.cs:20 — `entity is null || (OperationalStatus != Active && ApprovalStatus != Approved)`",
+   "ac": [
+    "AC-T2"
+   ],
+   "beklenen": [
+    "LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved",
+    "LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs",
+       "çapa_türü": "blok",
+       "çapa_satırı": 20,
+       "çapa": "        if (entity is null || entity.OperationalStatus != LegalEntityOperationalStatus.Active)",
+       "değişiklik": {
+        "eski": "entity is null || entity.OperationalStatus != LegalEntityOperationalStatus.Active",
+        "yeni": "entity is null || (entity.OperationalStatus != LegalEntityOperationalStatus.Active && entity.ApprovalStatus != LegalEntityApprovalStatus.Approved)"
+       }
+      }
+     ],
+     "yük_1dk": 5.14,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs": {
+       "önce_sha256": "6bbee405aa0e90417bf2c20493af3ff2db140d0ceb66caac027554d50387d88f",
+       "sabotajlı_sha256": "9ea311ae901cc067aa6d7a4c13389919d51ffcc67c73fe91a07ef35faf378b2c"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S1b-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S1b-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 86,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved"
+     ],
+     "görülen_testler": [
+      "LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityLookupApprovalStatusTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    },
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs",
+       "çapa_türü": "blok",
+       "çapa_satırı": 20,
+       "çapa": "        if (entity is null || entity.OperationalStatus != LegalEntityOperationalStatus.Active)",
+       "değişiklik": {
+        "eski": "entity is null || entity.OperationalStatus != LegalEntityOperationalStatus.Active",
+        "yeni": "entity is null || (entity.OperationalStatus != LegalEntityOperationalStatus.Active && entity.ApprovalStatus != LegalEntityApprovalStatus.Approved)"
+       }
+      }
+     ],
+     "yük_1dk": 6.5,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs": {
+       "önce_sha256": "6bbee405aa0e90417bf2c20493af3ff2db140d0ceb66caac027554d50387d88f",
+       "sabotajlı_sha256": "9ea311ae901cc067aa6d7a4c13389919d51ffcc67c73fe91a07ef35faf378b2c"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S1b-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S1b-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 57,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved"
+     ],
+     "görülen_testler": [
+      "LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "S2",
+   "tanım": "LegalEntityModels.cs — ApprovalStatus üyesi ve eşlemesi çıkarıldı (yalnız Api)",
+   "ac": [
+    "AC-T3"
+   ],
+   "beklenen": [
+    "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties",
+    "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+    "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+    "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+    "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+       "çapa_türü": "blok",
+       "çapa_satırı": 108,
+       "çapa": "    bool Referenceable,\n    string ApprovalStatus);",
+       "değişiklik": {
+        "eski": ",\n    string ApprovalStatus);",
+        "yeni": ");"
+       }
+      },
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+       "çapa_türü": "blok",
+       "çapa_satırı": 250,
+       "çapa": "            e.IsReferenceable,\n            e.ApprovalStatus.ToString().ToUpperInvariant());",
+       "değişiklik": {
+        "eski": ",\n            e.ApprovalStatus.ToString().ToUpperInvariant());",
+        "yeni": ");"
+       }
+      }
+     ],
+     "yük_1dk": 4.91,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": {
+       "önce_sha256": "c42f514d65f59da53419c847059bf30df8090a503518bbd2ffd54c44b154b535",
+       "sabotajlı_sha256": "3ed63f21623d0356203e6f668d5e5716c7071d8be79b9a6ce9548757535288c1"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S2-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S2-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 39,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+      "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+      "LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+      "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+      "LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved",
+      "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "S3",
+   "tanım": "LegalEntityModels.cs — üyeye `[property: JsonPropertyName(\"approvalState\")]`",
+   "ac": [
+    "AC-T3"
+   ],
+   "beklenen": [
+    "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties",
+    "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+    "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+    "LegalEntityLookupApprovalStatusTests.Contract_example_deserializes_unchanged",
+    "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+    "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+       "çapa_türü": "blok",
+       "çapa_satırı": 108,
+       "çapa": "    bool Referenceable,\n    string ApprovalStatus);",
+       "değişiklik": {
+        "eski": "    string ApprovalStatus);",
+        "yeni": "    [property: System.Text.Json.Serialization.JsonPropertyName(\"approvalState\")] string ApprovalStatus);"
+       }
+      }
+     ],
+     "yük_1dk": 3.9,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": {
+       "önce_sha256": "c42f514d65f59da53419c847059bf30df8090a503518bbd2ffd54c44b154b535",
+       "sabotajlı_sha256": "990508ab1ac33db25808801d5ca6eb8b5440f405b11fa9ec7af72a6299d9c5df"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S3-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S3-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 89,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityLookupApprovalStatusTests.Contract_example_deserializes_unchanged"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_serves_a_transferred_tenant",
+      "LegalEntityLookupApprovalStatusTests.Contract_example_deserializes_unchanged"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_serves_a_transferred_tenant"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityLookupApprovalStatusTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    },
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+       "çapa_türü": "blok",
+       "çapa_satırı": 108,
+       "çapa": "    bool Referenceable,\n    string ApprovalStatus);",
+       "değişiklik": {
+        "eski": "    string ApprovalStatus);",
+        "yeni": "    [property: System.Text.Json.Serialization.JsonPropertyName(\"approvalState\")] string ApprovalStatus);"
+       }
+      }
+     ],
+     "yük_1dk": 6.35,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": {
+       "önce_sha256": "c42f514d65f59da53419c847059bf30df8090a503518bbd2ffd54c44b154b535",
+       "sabotajlı_sha256": "990508ab1ac33db25808801d5ca6eb8b5440f405b11fa9ec7af72a6299d9c5df"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S3-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S3-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 39,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+      "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+      "LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+      "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+      "LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved",
+      "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "S4",
+   "tanım": "LegalEntityModels.cs — ApprovalStatus eşlemesinde ToUpperInvariant kaldırıldı",
+   "ac": [
+    "AC-T1"
+   ],
+   "beklenen": [
+    "LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case",
+    "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+       "çapa_türü": "blok",
+       "çapa_satırı": 250,
+       "çapa": "            e.IsReferenceable,\n            e.ApprovalStatus.ToString().ToUpperInvariant());",
+       "değişiklik": {
+        "eski": "e.ApprovalStatus.ToString().ToUpperInvariant());",
+        "yeni": "e.ApprovalStatus.ToString());"
+       }
+      }
+     ],
+     "yük_1dk": 2.88,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": {
+       "önce_sha256": "c42f514d65f59da53419c847059bf30df8090a503518bbd2ffd54c44b154b535",
+       "sabotajlı_sha256": "125ee86f0c8daaf65600662327b649471cb3ecc4528e4c2ef56623a582f46118"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S4-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S4-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 71,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_serves_a_transferred_tenant",
+      "LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft",
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row",
+      "LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends",
+      "LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case",
+      "LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_serves_a_transferred_tenant",
+      "LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft",
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row",
+      "LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends",
+      "LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityLookupApprovalStatusTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    },
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+       "çapa_türü": "blok",
+       "çapa_satırı": 250,
+       "çapa": "            e.IsReferenceable,\n            e.ApprovalStatus.ToString().ToUpperInvariant());",
+       "değişiklik": {
+        "eski": "e.ApprovalStatus.ToString().ToUpperInvariant());",
+        "yeni": "e.ApprovalStatus.ToString());"
+       }
+      }
+     ],
+     "yük_1dk": 6.29,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": {
+       "önce_sha256": "c42f514d65f59da53419c847059bf30df8090a503518bbd2ffd54c44b154b535",
+       "sabotajlı_sha256": "125ee86f0c8daaf65600662327b649471cb3ecc4528e4c2ef56623a582f46118"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S4-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S4-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 39,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+      "LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+      "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+      "LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+      "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "S5",
+   "tanım": "LegalEntityModels.cs — `string Code` → `string EntityCode` (konumsal; eşleme aynı; yalnız Api)",
+   "ac": [
+    "AC-T3",
+    "AC-T4"
+   ],
+   "beklenen": [
+    "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+    "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+    "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties",
+    "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+       "çapa_türü": "blok",
+       "çapa_satırı": 102,
+       "çapa": "public sealed record LegalEntityLookupDto(\n    Guid LegalEntityId,\n    string Code,",
+       "değişiklik": {
+        "eski": "    string Code,\n",
+        "yeni": "    string EntityCode,\n"
+       }
+      }
+     ],
+     "yük_1dk": 5.02,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": {
+       "önce_sha256": "c42f514d65f59da53419c847059bf30df8090a503518bbd2ffd54c44b154b535",
+       "sabotajlı_sha256": "4e441cebb0eff265ccbf6dae69ef74f916ad541c59e64394394c578a5520a6de"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S5-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S5-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 54,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+      "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties"
+     ],
+     "görülen_testler": [
+      "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+      "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "S6",
+   "tanım": "LegalEntityModels.cs — `bool Referenceable` → `string Referenceable`, eşleme `e.IsReferenceable ? \"true\" : \"false\"` (yalnız Api)",
+   "ac": [
+    "AC-T3",
+    "AC-T4"
+   ],
+   "beklenen": [
+    "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+    "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+    "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties",
+    "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+       "çapa_türü": "blok",
+       "çapa_satırı": 108,
+       "çapa": "    bool Referenceable,\n    string ApprovalStatus);",
+       "değişiklik": {
+        "eski": "bool Referenceable,",
+        "yeni": "string Referenceable,"
+       }
+      },
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+       "çapa_türü": "blok",
+       "çapa_satırı": 250,
+       "çapa": "            e.IsReferenceable,\n            e.ApprovalStatus.ToString().ToUpperInvariant());",
+       "değişiklik": {
+        "eski": "e.IsReferenceable,",
+        "yeni": "e.IsReferenceable ? \"true\" : \"false\","
+       }
+      }
+     ],
+     "yük_1dk": 6.01,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": {
+       "önce_sha256": "c42f514d65f59da53419c847059bf30df8090a503518bbd2ffd54c44b154b535",
+       "sabotajlı_sha256": "6701f2f8fb7ea2a7915f8960d792edf0b0e90e623da5ce890ceb2196e2986c21"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S6-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-S6-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 53,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+      "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties"
+     ],
+     "görülen_testler": [
+      "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+      "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T6a",
+   "tanım": "AC-T6 (a) — uygunluk süzgecinin yok-alan dalı `$exists: false` yerine `Eq(ApprovalStatus, Draft)`",
+   "ac": [
+    "AC-T6"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+   ],
+   "beklenen_satırlar": {
+    "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row": [
+     "R01",
+     "R02",
+     "R03",
+     "R04"
+    ]
+   },
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 55,
+       "çapa": "Builders<LegalEntity>.Filter.Exists(x => x.ApprovalStatus, false),",
+       "değişiklik": {
+        "eski": "Exists(x => x.ApprovalStatus, false)",
+        "yeni": "Eq(x => x.ApprovalStatus, LegalEntityApprovalStatus.Draft)"
+       }
+      }
+     ],
+     "yük_1dk": 4.83,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": {
+       "önce_sha256": "c53a467c34a1234d32bd70b61f08cb9347e022eccf55bb4b300de01a428d1601",
+       "sabotajlı_sha256": "2155846cda4a300997d63a1b77386695c185500bccdaa1c632f46be299618ce7"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T6a-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T6a-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 78,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_check_counts_an_unmarked_tenant_as_a_failed_attempt",
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent",
+      "LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts",
+      "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+      "LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on",
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+      "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+      "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker",
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_check_counts_an_unmarked_tenant_as_a_failed_attempt",
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent",
+      "LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts",
+      "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+      "LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on",
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+      "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+      "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillTransferTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T6b",
+   "tanım": "AC-T6 (b) — uygunluk süzgecinin `Draft` dalı kaldırıldı (Or'un iki kolu da yok-alan)",
+   "ac": [
+    "AC-T6"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+   ],
+   "beklenen_satırlar": {
+    "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row": [
+     "R05",
+     "R06"
+    ]
+   },
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 56,
+       "çapa": "Builders<LegalEntity>.Filter.Eq(x => x.ApprovalStatus, LegalEntityApprovalStatus.Draft)));",
+       "değişiklik": {
+        "eski": "Eq(x => x.ApprovalStatus, LegalEntityApprovalStatus.Draft)",
+        "yeni": "Exists(x => x.ApprovalStatus, false)"
+       }
+      }
+     ],
+     "yük_1dk": 7.07,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": {
+       "önce_sha256": "c53a467c34a1234d32bd70b61f08cb9347e022eccf55bb4b300de01a428d1601",
+       "sabotajlı_sha256": "2ccc9f40ab30d2ff40a6f84efcdf1797faf2f01b5bd8ffa985b6de675a0aa153"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T6b-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T6b-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 83,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts",
+      "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+      "LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on",
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+      "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+      "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker",
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts",
+      "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+      "LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on",
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+      "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+      "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillTransferTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T6c",
+   "tanım": "AC-T6 (c) — süzgeç `ApprovalStatus ≠ 3` olarak genişletildi",
+   "ac": [
+    "AC-T6"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+   ],
+   "beklenen_satırlar": {
+    "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row": [
+     "R07",
+     "R08"
+    ]
+   },
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 55,
+       "çapa": "Builders<LegalEntity>.Filter.Exists(x => x.ApprovalStatus, false),",
+       "değişiklik": {
+        "eski": "Exists(x => x.ApprovalStatus, false)",
+        "yeni": "Ne(x => x.ApprovalStatus, LegalEntityApprovalStatus.Approved)"
+       }
+      }
+     ],
+     "yük_1dk": 7.52,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": {
+       "önce_sha256": "c53a467c34a1234d32bd70b61f08cb9347e022eccf55bb4b300de01a428d1601",
+       "sabotajlı_sha256": "3d08b099aa507774cd7f4d3dbcf7bb7dfbb513573eaa56c486223abd1679d3ad"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T6c-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T6c-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 85,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+      "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+      "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker",
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+      "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+      "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillTransferTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T6d",
+   "tanım": "AC-T6 (d) — `IsDeleted == false` kaldırıldı",
+   "ac": [
+    "AC-T6"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+   ],
+   "beklenen_satırlar": {
+    "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row": [
+     "R09"
+    ]
+   },
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 53,
+       "çapa": "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false),",
+       "değişiklik": {
+        "eski": "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false),",
+        "yeni": "Builders<LegalEntity>.Filter.Empty,"
+       }
+      }
+     ],
+     "yük_1dk": 11.09,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": {
+       "önce_sha256": "c53a467c34a1234d32bd70b61f08cb9347e022eccf55bb4b300de01a428d1601",
+       "sabotajlı_sha256": "795617ece43029bd53e12f2317aa5a66c96e2c4979b0b56fc2ca33c93a926119"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T6d-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T6d-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 87,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+      "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+      "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker",
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+      "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+      "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillTransferTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T6e",
+   "tanım": "AC-T6 (e) — yazım süzgecinden kiracı koşulu kaldırıldı",
+   "ac": [
+    "AC-T6"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillTransferTests.Cross_tenant_command_before_the_run_is_not_applicable_and_changes_nothing"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 78,
+       "çapa": "var writeFilter = Builders<LegalEntity>.Filter.And(Builders<LegalEntity>.Filter.Eq(x => x.TenantId, tenantId), Builders<LegalEntity>.Filter.Eq(x => x.Id, legalEntityId), EligibleFilter());",
+       "değişiklik": {
+        "eski": "Builders<LegalEntity>.Filter.Eq(x => x.TenantId, tenantId), ",
+        "yeni": ""
+       }
+      }
+     ],
+     "yük_1dk": 10.37,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": {
+       "önce_sha256": "c53a467c34a1234d32bd70b61f08cb9347e022eccf55bb4b300de01a428d1601",
+       "sabotajlı_sha256": "c4816f2026cc54dbaa7fe06719e42307f73739f72a405a5aa301224859940c2c"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T6e-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T6e-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 90,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillTransferTests.Cross_tenant_command_before_the_run_is_not_applicable_and_changes_nothing"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillTransferTests.Cross_tenant_command_before_the_run_is_not_applicable_and_changes_nothing"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillTransferTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T6f",
+   "tanım": "AC-T6 (f) — `OperationalStatus ∈ {4, 5, 6}` koşulu geri eklendi (yerine geçilen kural)",
+   "ac": [
+    "AC-T6"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+   ],
+   "beklenen_satırlar": {
+    "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row": [
+     "R04",
+     "R06"
+    ]
+   },
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 53,
+       "çapa": "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false),",
+       "değişiklik": {
+        "eski": "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false),",
+        "yeni": "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false), Builders<LegalEntity>.Filter.In(x => x.OperationalStatus, new[] { LegalEntityOperationalStatus.Active, LegalEntityOperationalStatus.Suspended, LegalEntityOperationalStatus.Archived }),"
+       }
+      }
+     ],
+     "yük_1dk": 6.99,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": {
+       "önce_sha256": "c53a467c34a1234d32bd70b61f08cb9347e022eccf55bb4b300de01a428d1601",
+       "sabotajlı_sha256": "c25eb95c1d46221e852b89e824fca39079d3442ac046d3ac66f54594e8ca93d6"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T6f-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T6f-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 85,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+      "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+      "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker",
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+      "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+      "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillTransferTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T8a",
+   "tanım": "AC-T8 (a) — komuttan `IAuditSystemActor` kaldırıldı",
+   "ac": [
+    "AC-T8"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillAuditTests.Each_transfer_forwards_one_system_audit_record"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 17,
+       "çapa": "IAuditTenantProvider, IAuditSystemActor, IAuditFailureRepeatFilter",
+       "değişiklik": {
+        "eski": "IAuditSystemActor, ",
+        "yeni": ""
+       }
+      }
+     ],
+     "yük_1dk": 10.27,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs": {
+       "önce_sha256": "5bf7091bff5384b16f6f5a5c6494dab0a7309a772a52829292705bd93d16eae9",
+       "sabotajlı_sha256": "254d08a382f374f7f0f309d49870c6573dbbae9e7c64c4a1392be7e8d8bddee4"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T8a-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T8a-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 57,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillAuditTests.Each_transfer_forwards_one_system_audit_record"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillAuditTests.Each_transfer_forwards_one_system_audit_record"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillAuditTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T8b",
+   "tanım": "AC-T8 (b) — `ShouldAuditFailure` uygulanamaz kod için de true",
+   "ac": [
+    "AC-T8"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillAuditTests.Not_applicable_call_forwards_nothing"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 32,
+       "çapa": "public bool ShouldAuditFailure(string? refusalCode) => !string.Equals(refusalCode, \"LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE\", StringComparison.Ordinal);",
+       "değişiklik": {
+        "eski": "!string.Equals(refusalCode, \"LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE\", StringComparison.Ordinal)",
+        "yeni": "true"
+       }
+      }
+     ],
+     "yük_1dk": 5.84,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs": {
+       "önce_sha256": "5bf7091bff5384b16f6f5a5c6494dab0a7309a772a52829292705bd93d16eae9",
+       "sabotajlı_sha256": "ea08c8024f1f68f6f704bbb78a92957052904b30e545d0f0e218ff85b972d861"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T8b-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T8b-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 57,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillAuditTests.Not_applicable_call_forwards_nothing"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillAuditTests.Not_applicable_call_forwards_nothing"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillAuditTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T9a",
+   "tanım": "AC-T9 (a) — sayım betiğine bir `update_one` çağrısı eklendi (hiç yürümeyen dal; yalnız durağan test)",
+   "ac": [
+    "AC-T9"
+   ],
+   "beklenen": [
+    "CountScriptStaticTests.test_only_read_calls_on_mongo_objects"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "py": {
+     "proje": "scripts/tests/test_mdm_legal_entity_approval_backfill_count.py",
+     "değişiklikler": [
+      {
+       "dosya": "scripts/data-load/mdm_legal_entity_approval_backfill_count.py",
+       "çapa_türü": "satır",
+       "çapa_satırı": 193,
+       "çapa": "client = pymongo.MongoClient(uri, uuidRepresentation=\"standard\")",
+       "değişiklik": {
+        "eski": "client = pymongo.MongoClient(uri, uuidRepresentation=\"standard\")",
+        "yeni": "client = pymongo.MongoClient(uri, uuidRepresentation=\"standard\"); _ = None if True else client.none.none.update_one({}, {\"$set\": {\"x\": 1}})"
+       }
+      }
+     ],
+     "yük_1dk": 5.22,
+     "dosyalar": {
+      "scripts/data-load/mdm_legal_entity_approval_backfill_count.py": {
+       "önce_sha256": "a1a3086f75b7ae6f9be7433c03705cf1f9aa6d208ebfe97555acca5bc5662ffc",
+       "sabotajlı_sha256": "7b9d7cce03a56c1937428fc23c05bee62e1d229dd5900c42b8b43c5f445579ce"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "scripts/data-load/mdm_legal_entity_approval_backfill_count.py": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": null,
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T9a-py.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 10,
+     "toplam": 11,
+     "taban_toplamı": 11,
+     "beklenen_testler": [
+      "CountScriptStaticTests.test_only_read_calls_on_mongo_objects"
+     ],
+     "görülen_testler": [
+      "CountScriptStaticTests.test_only_read_calls_on_mongo_objects"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "CountScriptStaticTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "CountScriptLiveTests.test_owned_mongod_answers_ping",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T9b",
+   "tanım": "AC-T9 (b) — `--tenant` değeri UUID yerine metin olarak geçirildi",
+   "ac": [
+    "AC-T9"
+   ],
+   "beklenen": [
+    "CountScriptLiveTests.test_known_tenant_filter_gives_a_nonzero_count"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "py": {
+     "proje": "scripts/tests/test_mdm_legal_entity_approval_backfill_count.py",
+     "değişiklikler": [
+      {
+       "dosya": "scripts/data-load/mdm_legal_entity_approval_backfill_count.py",
+       "çapa_türü": "satır",
+       "çapa_satırı": 179,
+       "çapa": "tenant = uuid.UUID(args.tenant) if args.tenant else None",
+       "değişiklik": {
+        "eski": "uuid.UUID(args.tenant)",
+        "yeni": "str(uuid.UUID(args.tenant))"
+       }
+      }
+     ],
+     "yük_1dk": 6.05,
+     "dosyalar": {
+      "scripts/data-load/mdm_legal_entity_approval_backfill_count.py": {
+       "önce_sha256": "a1a3086f75b7ae6f9be7433c03705cf1f9aa6d208ebfe97555acca5bc5662ffc",
+       "sabotajlı_sha256": "9cafc9631c7c48f06f55c2720d4a16c26d314d19a3298c06f1bc8c365450db3f"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "scripts/data-load/mdm_legal_entity_approval_backfill_count.py": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": null,
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T9b-py.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 10,
+     "toplam": 11,
+     "taban_toplamı": 11,
+     "beklenen_testler": [
+      "CountScriptLiveTests.test_known_tenant_filter_gives_a_nonzero_count"
+     ],
+     "görülen_testler": [
+      "CountScriptLiveTests.test_known_tenant_filter_gives_a_nonzero_count"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "CountScriptLiveTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "CountScriptLiveTests.test_owned_mongod_answers_ping",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T9c",
+   "tanım": "AC-T9 (c) — `uuidRepresentation` kaldırıldı (pymongo 4 UNSPECIFIED temsilde uuid.UUID süzgecini kodlayamaz → betik çıkış 2; bilinen kiracı süzgeci testi C6 çıkış 0 ve sayı 1 beklediği için yine kırmızı; durağan C3 de kırmızı)",
+   "ac": [
+    "AC-T9"
+   ],
+   "beklenen": [
+    "CountScriptLiveTests.test_known_tenant_filter_gives_a_nonzero_count",
+    "CountScriptStaticTests.test_client_opened_with_standard_uuid_representation"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "py": {
+     "proje": "scripts/tests/test_mdm_legal_entity_approval_backfill_count.py",
+     "değişiklikler": [
+      {
+       "dosya": "scripts/data-load/mdm_legal_entity_approval_backfill_count.py",
+       "çapa_türü": "satır",
+       "çapa_satırı": 193,
+       "çapa": "client = pymongo.MongoClient(uri, uuidRepresentation=\"standard\")",
+       "değişiklik": {
+        "eski": ", uuidRepresentation=\"standard\")",
+        "yeni": ")"
+       }
+      }
+     ],
+     "yük_1dk": 6.37,
+     "dosyalar": {
+      "scripts/data-load/mdm_legal_entity_approval_backfill_count.py": {
+       "önce_sha256": "a1a3086f75b7ae6f9be7433c03705cf1f9aa6d208ebfe97555acca5bc5662ffc",
+       "sabotajlı_sha256": "aa02b94c86e5942c4e2f4d516bc6b81969865bd981f188ce63c14628b4e9a9e1"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "scripts/data-load/mdm_legal_entity_approval_backfill_count.py": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": null,
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T9c-py.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 4,
+     "toplam": 11,
+     "taban_toplamı": 11,
+     "beklenen_testler": [
+      "CountScriptLiveTests.test_known_tenant_filter_gives_a_nonzero_count",
+      "CountScriptStaticTests.test_client_opened_with_standard_uuid_representation"
+     ],
+     "görülen_testler": [
+      "CountScriptLiveTests.test_connection_string_never_printed",
+      "CountScriptLiveTests.test_dry_run_on_ac_t6_seed",
+      "CountScriptLiveTests.test_known_tenant_filter_gives_a_nonzero_count",
+      "CountScriptLiveTests.test_tenantless_row_exits_4",
+      "CountScriptLiveTests.test_verify_after_transfer_and_with_late_rows",
+      "CountScriptLiveTests.test_verify_before_the_runner_exits_3",
+      "CountScriptStaticTests.test_client_opened_with_standard_uuid_representation"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "CountScriptLiveTests.test_connection_string_never_printed",
+      "CountScriptLiveTests.test_dry_run_on_ac_t6_seed",
+      "CountScriptLiveTests.test_tenantless_row_exits_4",
+      "CountScriptLiveTests.test_verify_after_transfer_and_with_late_rows",
+      "CountScriptLiveTests.test_verify_before_the_runner_exits_3"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "CountScriptLiveTests.test_owned_mongod_answers_ping",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T11a",
+   "tanım": "AC-T11 (a) — çalıştırıcı tamamlanma işaretini yok sayar",
+   "ac": [
+    "AC-T11"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 56,
+       "çapa": "if (await store.MarkerExistsAsync(tenantId, cancellationToken))",
+       "değişiklik": {
+        "eski": "store.MarkerExistsAsync(tenantId, cancellationToken))",
+        "yeni": "store.MarkerExistsAsync(tenantId, cancellationToken) && tenantId == Guid.Empty)"
+       }
+      }
+     ],
+     "yük_1dk": 5.77,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs": {
+       "önce_sha256": "84924453bae6db9be0673df1187b93af002a670eb0c41fec9d245a41b7172c24",
+       "sabotajlı_sha256": "cd4c98d421f4ca5f23aec96002adbf7547b94798a7f59a6f8fc4b33b15af0643"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T11a-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T11a-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 90,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillOneTimeTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T11b",
+   "tanım": "AC-T11 (b) — makbuz `_id` yeniden `t:id`",
+   "ac": [
+    "AC-T11"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 80,
+       "çapa": "var receiptId = $\"{tenantId:D}:{legalEntityId:D}:{Guid.NewGuid():D}\";",
+       "değişiklik": {
+        "eski": ":{Guid.NewGuid():D}\";",
+        "yeni": "\";"
+       }
+      }
+     ],
+     "yük_1dk": 8.52,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": {
+       "önce_sha256": "c53a467c34a1234d32bd70b61f08cb9347e022eccf55bb4b300de01a428d1601",
+       "sabotajlı_sha256": "51babaf07aac67cc97e43895f22b7f3101a228043ee646f7e0646faff632a04b"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T11b-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T11b-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 89,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on",
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillOneTimeTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T12",
+   "tanım": "AC-T12 — `Apply` yeniden `ParseEnum(r.ApprovalStatus, LegalEntityApprovalStatus.Draft)`",
+   "ac": [
+    "AC-T12"
+   ],
+   "beklenen": [
+    "LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends",
+    "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved"
+   ],
+   "beklenen_satırlar": {
+    "LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends": [
+     "omitted",
+     "null",
+     "DRAFT",
+     "Rejected",
+     "7"
+    ],
+    "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved": [
+     "omitted",
+     "null",
+     "DRAFT",
+     "Rejected",
+     "7"
+    ]
+   },
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 155,
+       "çapa": "entity.ApprovalStatus = LegalEntityApprovalStatus.Approved;",
+       "değişiklik": {
+        "eski": "LegalEntityApprovalStatus.Approved;",
+        "yeni": "ParseEnum(r.ApprovalStatus, LegalEntityApprovalStatus.Draft);"
+       }
+      }
+     ],
+     "yük_1dk": 7.74,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": {
+       "önce_sha256": "c42f514d65f59da53419c847059bf30df8090a503518bbd2ffd54c44b154b535",
+       "sabotajlı_sha256": "24026e19d1134cd80c8cd15e3f8d9977df798c497ac2d38882ae91a92440a818"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T12-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T12-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 86,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends"
+     ],
+     "görülen_testler": [
+      "LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityCreateApprovedTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    },
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 155,
+       "çapa": "entity.ApprovalStatus = LegalEntityApprovalStatus.Approved;",
+       "değişiklik": {
+        "eski": "LegalEntityApprovalStatus.Approved;",
+        "yeni": "ParseEnum(r.ApprovalStatus, LegalEntityApprovalStatus.Draft);"
+       }
+      }
+     ],
+     "yük_1dk": 8.67,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": {
+       "önce_sha256": "c42f514d65f59da53419c847059bf30df8090a503518bbd2ffd54c44b154b535",
+       "sabotajlı_sha256": "24026e19d1134cd80c8cd15e3f8d9977df798c497ac2d38882ae91a92440a818"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T12-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T12-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 53,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved"
+     ],
+     "görülen_testler": [
+      "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityCreateApprovedHttpTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T13a",
+   "tanım": "AC-T13 (a) — işlem içindeki makbuz eklemesi kaldırıldı",
+   "ac": [
+    "AC-T13"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 101,
+       "çapa": "await InsertReceiptAsync(session, receipt, cancellationToken);",
+       "değişiklik": {
+        "eski": "await InsertReceiptAsync(session, receipt, cancellationToken);",
+        "yeni": "await Task.CompletedTask;"
+       }
+      }
+     ],
+     "yük_1dk": 5.48,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": {
+       "önce_sha256": "c53a467c34a1234d32bd70b61f08cb9347e022eccf55bb4b300de01a428d1601",
+       "sabotajlı_sha256": "95d5a59ecc8926e6bf88ffdaf6f2c0be16b728e646d1fb9bf198465e28c211dc"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T13a-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T13a-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 77,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts",
+      "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+      "LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on",
+      "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+      "LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker",
+      "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+      "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker",
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts",
+      "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+      "LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on",
+      "LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker",
+      "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+      "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker",
+      "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillReceiptTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T13b",
+   "tanım": "AC-T13 (b) — makbuz işlemin dışında, beklenmeden yazılır (satır işlemle kesinleşir, makbuz hatası onu geri almaz)",
+   "ac": [
+    "AC-T13"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 101,
+       "çapa": "await InsertReceiptAsync(session, receipt, cancellationToken);",
+       "değişiklik": {
+        "eski": "await InsertReceiptAsync(session, receipt, cancellationToken);",
+        "yeni": "_ = InsertReceiptAsync(null, receipt, cancellationToken);"
+       }
+      }
+     ],
+     "yük_1dk": 5.54,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": {
+       "önce_sha256": "c53a467c34a1234d32bd70b61f08cb9347e022eccf55bb4b300de01a428d1601",
+       "sabotajlı_sha256": "1d213713c16247447bac8f40001b137a48e4592308342798ae36d389a9164d18"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T13b-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T13b-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 89,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+      "LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillReceiptTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T7a",
+   "tanım": "AC-T7 (a) — kapı süzgeci özniteliği LegalEntitiesController'dan kaldırıldı → (b) 200 DRAFT",
+   "ac": [
+    "AC-T7"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails"
+   ],
+   "beklenen_satırlar": {
+    "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails": [
+     "G01",
+     "G02",
+     "G03",
+     "G04"
+    ]
+   },
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 15,
+       "çapa": "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]",
+       "değişiklik": {
+        "eski": "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]",
+        "yeni": "// sabotaj T7a: kapı süzgeci özniteliği kaldırıldı"
+       }
+      }
+     ],
+     "yük_1dk": 6.42,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs": {
+       "önce_sha256": "d441aa0e7ae531a81cd7bba65063f000599efd53dc4e4ea02f6e37718bf3d38e",
+       "sabotajlı_sha256": "d08458b1f478a97f77e360d12c2f69061dcc3e9f190e656eab1643d278b3f3bc"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7a-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7a-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 39,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+      "LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate",
+      "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+      "LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillStartupTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T7b",
+   "tanım": "AC-T7 (b) — süzgeç GET dışındaki istekleri geçirir → (b)'nin create'i satır ekler, suspend'i yazar",
+   "ac": [
+    "AC-T7"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails"
+   ],
+   "beklenen_satırlar": {
+    "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails": [
+     "G05",
+     "G08"
+    ]
+   },
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGateFilter.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 27,
+       "çapa": "if (!_gate.IsOpen)",
+       "değişiklik": {
+        "eski": "!_gate.IsOpen",
+        "yeni": "!_gate.IsOpen && Microsoft.AspNetCore.Http.HttpMethods.IsGet(context.HttpContext.Request.Method)"
+       }
+      }
+     ],
+     "yük_1dk": 4.57,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGateFilter.cs": {
+       "önce_sha256": "a7408ee0b6e8bbbf80d519bdee5b0ec04d9773f07d77278901bcdc2e3288dcca",
+       "sabotajlı_sha256": "d6b7b7f355b07099fc74ee32e2f733772b8cbeb651f2b73c5a73c8721a8227e8"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGateFilter.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7b-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7b-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 52,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillStartupTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T7c",
+   "tanım": "AC-T7 (c) — kapı, ilk deneme sonucundan bağımsız olarak deneme bitince açılır (başarısız deneme 1 de açar) → (b) 200 DRAFT",
+   "ac": [
+    "AC-T7"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails"
+   ],
+   "beklenen_satırlar": {
+    "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails": [
+     "G04"
+    ]
+   },
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 121,
+       "çapa": "_logger.LogError(\"Legal entity approval backfill attempt {Attempt} failed ({ErrorType}); next attempt in {NextDelaySeconds} s; the Legal Entity endpoints answer 503 LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING.\", attempt, exception.GetType().Name, RetryDelay(attempt).TotalSeconds);",
+       "değişiklik": {
+        "eski": "_logger.LogError(\"",
+        "yeni": "if (attempt == 1) Open(attempt); _logger.LogError(\""
+       }
+      }
+     ],
+     "yük_1dk": 4.64,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": {
+       "önce_sha256": "8286114c2452631752f7d3f7aeb8367bd36254f4410b378e4145b3db303f63e5",
+       "sabotajlı_sha256": "6ead98ae25cbe7f6b67152a7e4bfe363ff20cd43ad8c727f735deb1ef8f130f2"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7c-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7c-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 41,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+      "LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate",
+      "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+      "LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillStartupTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T7d",
+   "tanım": "AC-T7 (d) — StartAsync denemenin istisnasını yeniden fırlatır (rev 2026-11-19 fail-closed): deneme 1'in istisnası yakalanmaz, StartAsync `await first` ile onu dışarı verir → host kurulamaz",
+   "ac": [
+    "AC-T7"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails",
+    "LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending",
+    "Bl598IndexReadinessTests.Bl598_Fix2_The_store_built_by_the_container_logs_a_failed_preparation",
+    "Bl598IndexReadinessTests.Bl598_With_Mongo_away_the_S4_read_and_a_policy_write_answer_a_coded_503_not_a_500"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 118,
+       "çapa": "catch (Exception exception) when (!stopping.IsCancellationRequested)",
+       "değişiklik": {
+        "eski": "when (!stopping.IsCancellationRequested)",
+        "yeni": "when (!stopping.IsCancellationRequested && attempt > 1)"
+       }
+      }
+     ],
+     "yük_1dk": 4.42,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": {
+       "önce_sha256": "8286114c2452631752f7d3f7aeb8367bd36254f4410b378e4145b3db303f63e5",
+       "sabotajlı_sha256": "45929dae692b4bffaf9f61cd9860c506db76014adc43209616114e123b311369"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7d-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7d-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 37,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "Bl598IndexReadinessTests.Bl598_Fix2_The_store_built_by_the_container_logs_a_failed_preparation",
+      "Bl598IndexReadinessTests.Bl598_With_Mongo_away_the_S4_read_and_a_policy_write_answer_a_coded_503_not_a_500",
+      "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending"
+     ],
+     "görülen_testler": [
+      "Bl598IndexReadinessTests.Bl598_Fix2_The_store_built_by_the_container_logs_a_failed_preparation",
+      "Bl598IndexReadinessTests.Bl598_With_Mongo_away_the_S4_read_and_a_policy_write_answer_a_coded_503_not_a_500",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Mongo_away_logs_carry_no_port_and_no_exception_text",
+      "LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate",
+      "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Mongo_away_logs_carry_no_port_and_no_exception_text",
+      "LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "Bl598IndexReadinessTests",
+       "LegalEntityApprovalBackfillStartupTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T7e",
+   "tanım": "AC-T7 (e) — yeniden deneme kaldırıldı (tek deneme) → (b)'nin son adımı ve (d) 503'te kalır",
+   "ac": [
+    "AC-T7"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+    "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 157,
+       "çapa": "for (var attempt = 2; !opened && !stopping.IsCancellationRequested; attempt++)",
+       "değişiklik": {
+        "eski": "!stopping.IsCancellationRequested; attempt++",
+        "yeni": "!stopping.IsCancellationRequested && attempt <= 1; attempt++"
+       }
+      }
+     ],
+     "yük_1dk": 3.44,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": {
+       "önce_sha256": "8286114c2452631752f7d3f7aeb8367bd36254f4410b378e4145b3db303f63e5",
+       "sabotajlı_sha256": "16678f66010be7c088b7d3e9ece9d15f8f97ff5a502a3f11175a9d0bed649ee0"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7e-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7e-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 53,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillStartupTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T7f",
+   "tanım": "AC-T7 (f) — kapı Program.cs'ten başlatılmaz (AddHostedService kaydının MdmHttpHost.cs'teki etkisi: barındırılan servis kaldırılır, kapı hiç başlamaz) → (a) 503",
+   "ac": [
+    "AC-T7"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 629,
+       "çapa": "await app.Services.GetRequiredService<LegalEntityApprovalBackfillGate>().StartAsync(apiStartupExecutionMode.RunStartupMaintenance, app.Lifetime.ApplicationStopping);",
+       "değişiklik": {
+        "eski": "await app.Services.GetRequiredService<LegalEntityApprovalBackfillGate>().StartAsync(apiStartupExecutionMode.RunStartupMaintenance, app.Lifetime.ApplicationStopping);",
+        "yeni": "await Task.CompletedTask;"
+       }
+      }
+     ],
+     "yük_1dk": 4.94,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs": {
+       "önce_sha256": "6269ddff8f9a404dec865080a28b5964cd23f92f5cefd846eaa9f0ac70436ec0",
+       "sabotajlı_sha256": "793dd4bb609a933dda1d62826c163a783ceddd738471e4086354eedf1299babd"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7f-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7f-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 34,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Mongo_away_logs_carry_no_port_and_no_exception_text",
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+      "LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+      "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Mongo_away_logs_carry_no_port_and_no_exception_text",
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+      "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+      "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+      "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties",
+      "LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillStartupTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T7g",
+   "tanım": "AC-T7 (g) — kapı `UseAuthentication` önünde bir ara katmana taşındı (öznitelik kaldırıldı) → (b)'nin 401 / 403 durumları 503",
+   "ac": [
+    "AC-T7"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 15,
+       "çapa": "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]",
+       "değişiklik": {
+        "eski": "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]",
+        "yeni": "// sabotaj T7g: kapı süzgeci özniteliği ara katmana taşındı"
+       }
+      },
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 644,
+       "çapa": "app.UseAuthentication();",
+       "değişiklik": {
+        "eski": "app.UseAuthentication();",
+        "yeni": "app.Use(async (context, next) => { if (context.Request.Path.StartsWithSegments(\"/api/legal-entities\") && !context.Request.Path.StartsWithSegments(\"/api/legal-entities/lookups\") && !context.RequestServices.GetRequiredService<LegalEntityApprovalBackfillGate>().IsOpen) { context.Response.StatusCode = 503; return; } await next(); }); app.UseAuthentication();"
+       }
+      }
+     ],
+     "yük_1dk": 8.49,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs": {
+       "önce_sha256": "d441aa0e7ae531a81cd7bba65063f000599efd53dc4e4ea02f6e37718bf3d38e",
+       "sabotajlı_sha256": "24379e1fdbd47393b88412427b980dbac6c340cf04141949dbaedd901769ea8e"
+      },
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs": {
+       "önce_sha256": "6269ddff8f9a404dec865080a28b5964cd23f92f5cefd846eaa9f0ac70436ec0",
+       "sabotajlı_sha256": "5a0fb3bad614e8480b7cc92ff9d6cfad63076e41e6a37bfcd49b9a09cf4403dc"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs": 0,
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7g-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7g-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 40,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+      "LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate",
+      "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+      "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails",
+      "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending",
+      "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillStartupTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T7h",
+   "tanım": "AC-T7 (h) — kapı StartWait dolunca açılır → (e) komut bloklanmışken 200 DRAFT",
+   "ac": [
+    "AC-T7"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 88,
+       "çapa": "_logger.LogWarning(\"Legal entity approval backfill attempt 1 still running after {StartWaitSeconds} s; the start goes on with the Legal Entity endpoints answering 503 LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING.\", StartWait.TotalSeconds);",
+       "değişiklik": {
+        "eski": "_logger.LogWarning(\"Legal entity approval backfill attempt 1 still running",
+        "yeni": "Open(1); _logger.LogWarning(\"Legal entity approval backfill attempt 1 still running"
+       }
+      }
+     ],
+     "yük_1dk": 9.8,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": {
+       "önce_sha256": "8286114c2452631752f7d3f7aeb8367bd36254f4410b378e4145b3db303f63e5",
+       "sabotajlı_sha256": "59d7a9f008fa9b86f61986233ad8af0c037de3e016ebbcfcc2ae5bca95967ddd"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7h-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7h-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 57,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillStartupTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T14a",
+   "tanım": "AC-T14 (a) — üst sınır kaldırıldı → n = 7 için 320 sn",
+   "ac": [
+    "AC-T14"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s"
+   ],
+   "beklenen_satırlar": {
+    "LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s": [
+     "N7",
+     "N8",
+     "N50"
+    ]
+   },
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 59,
+       "çapa": "var seconds = Math.Min(MaxRetryDelaySeconds, FirstRetryDelaySeconds * Math.Pow(2, Math.Min(consecutiveFailures - 1, 16)));",
+       "değişiklik": {
+        "eski": "Math.Min(MaxRetryDelaySeconds, FirstRetryDelaySeconds * Math.Pow(2, Math.Min(consecutiveFailures - 1, 16)))",
+        "yeni": "FirstRetryDelaySeconds * Math.Pow(2, Math.Min(consecutiveFailures - 1, 16))"
+       }
+      }
+     ],
+     "yük_1dk": 5.57,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": {
+       "önce_sha256": "8286114c2452631752f7d3f7aeb8367bd36254f4410b378e4145b3db303f63e5",
+       "sabotajlı_sha256": "908f9c91ecfeaf19841af7e707173bce3769192d31da655c5f50d36d0e083bca"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14a-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14a-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 88,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillGateRetryDelayTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T14b",
+   "tanım": "AC-T14 (b) — ikiye katlama sabitle değişti → n = 2 için 5 sn",
+   "ac": [
+    "AC-T14"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s"
+   ],
+   "beklenen_satırlar": {
+    "LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s": [
+     "N2"
+    ]
+   },
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 59,
+       "çapa": "var seconds = Math.Min(MaxRetryDelaySeconds, FirstRetryDelaySeconds * Math.Pow(2, Math.Min(consecutiveFailures - 1, 16)));",
+       "değişiklik": {
+        "eski": "Math.Pow(2, Math.Min(consecutiveFailures - 1, 16))",
+        "yeni": "1"
+       }
+      }
+     ],
+     "yük_1dk": 9.28,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": {
+       "önce_sha256": "8286114c2452631752f7d3f7aeb8367bd36254f4410b378e4145b3db303f63e5",
+       "sabotajlı_sha256": "79d1578ee81efeac02f3c53cc1f6474ba6451bbb2eebf4c042875432f1941119"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14b-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14b-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 83,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillGateRetryDelayTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {},
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T14c1",
+   "tanım": "AC-T14 (c) — kapıda `LogError(exception, …)`",
+   "ac": [
+    "AC-T14"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 121,
+       "çapa": "_logger.LogError(\"Legal entity approval backfill attempt {Attempt} failed ({ErrorType}); next attempt in {NextDelaySeconds} s; the Legal Entity endpoints answer 503 LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING.\", attempt, exception.GetType().Name, RetryDelay(attempt).TotalSeconds);",
+       "değişiklik": {
+        "eski": "_logger.LogError(\"",
+        "yeni": "_logger.LogError(exception, \""
+       }
+      }
+     ],
+     "yük_1dk": 8.42,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": {
+       "önce_sha256": "8286114c2452631752f7d3f7aeb8367bd36254f4410b378e4145b3db303f63e5",
+       "sabotajlı_sha256": "bcf204901bcbb196ef7d690df20f61263bd4deb12d6e71298952609d24ef0b29"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14c1-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14c1-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 56,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Mongo_away_logs_carry_no_port_and_no_exception_text"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Mongo_away_logs_carry_no_port_and_no_exception_text"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillGateObservabilityTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T14c2",
+   "tanım": "AC-T14 (c) — depoda `LogWarning(exception, …)` kaldı",
+   "ac": [
+    "AC-T14"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 122,
+       "çapa": "_logger?.LogWarning(\"mdm.legal_entity.approval_backfill.transfer_failed: the row and its receipt were not written ({ErrorType}).\", exception.GetType().Name);",
+       "değişiklik": {
+        "eski": "_logger?.LogWarning(\"",
+        "yeni": "_logger?.LogWarning(exception, \""
+       }
+      }
+     ],
+     "yük_1dk": 6.76,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": {
+       "önce_sha256": "c53a467c34a1234d32bd70b61f08cb9347e022eccf55bb4b300de01a428d1601",
+       "sabotajlı_sha256": "7651455947fa7a78e1abd84b1e3b7fa74219fcb7d89b76a7646e3cb8bf406391"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14c2-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14c2-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 57,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillGateObservabilityTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T14d",
+   "tanım": "AC-T14 (d) — istisna iletisi günlük satırına yazıldı",
+   "ac": [
+    "AC-T14"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 121,
+       "çapa": "_logger.LogError(\"Legal entity approval backfill attempt {Attempt} failed ({ErrorType}); next attempt in {NextDelaySeconds} s; the Legal Entity endpoints answer 503 LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING.\", attempt, exception.GetType().Name, RetryDelay(attempt).TotalSeconds);",
+       "değişiklik": {
+        "eski": "exception.GetType().Name, RetryDelay",
+        "yeni": "exception.GetType().Name + \": \" + exception.Message, RetryDelay"
+       }
+      }
+     ],
+     "yük_1dk": 6.06,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": {
+       "önce_sha256": "8286114c2452631752f7d3f7aeb8367bd36254f4410b378e4145b3db303f63e5",
+       "sabotajlı_sha256": "9cdb30bbe4a71d8a8b20a82c838b55cf432ed427941cffda53e35c6139567a53"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14d-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14d-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 55,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Mongo_away_logs_carry_no_port_and_no_exception_text"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+      "LegalEntityApprovalBackfillGateObservabilityTests.Mongo_away_logs_carry_no_port_and_no_exception_text"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillGateObservabilityTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T14e",
+   "tanım": "AC-T14 (e) — başarısız deneme sayacı artırılmaz",
+   "ac": [
+    "AC-T14"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "api": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 179,
+       "çapa": "_attemptFailed.Add(1, new KeyValuePair<string, object?>(\"error\", errorType));",
+       "değişiklik": {
+        "eski": "_attemptFailed.Add(1, new KeyValuePair<string, object?>(\"error\", errorType));",
+        "yeni": "_ = errorType;"
+       }
+      }
+     ],
+     "yük_1dk": 4.18,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": {
+       "önce_sha256": "8286114c2452631752f7d3f7aeb8367bd36254f4410b378e4145b3db303f63e5",
+       "sabotajlı_sha256": "ec7786475c64239fdecb4faf15efb4ec837cd945a354e1ce8f93a35567e413ae"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14e-api.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14e-api.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 57,
+     "toplam": 58,
+     "taban_toplamı": 58,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillGateObservabilityTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T14f",
+   "tanım": "AC-T14 (f) — bakımsız kipte kapı salt-okunur denetim olmadan açılır → (e)'nin ilk durumu 200 DRAFT",
+   "ac": [
+    "AC-T14"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent",
+    "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_check_counts_an_unmarked_tenant_as_a_failed_attempt"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 106,
+       "çapa": "var done = _runStartupMaintenance ? await RunBackfillAttemptAsync(stopping) : await CheckTransferDoneAsync(stopping);",
+       "değişiklik": {
+        "eski": "await CheckTransferDoneAsync(stopping)",
+        "yeni": "true"
+       }
+      }
+     ],
+     "yük_1dk": 2.86,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": {
+       "önce_sha256": "8286114c2452631752f7d3f7aeb8367bd36254f4410b378e4145b3db303f63e5",
+       "sabotajlı_sha256": "ee9619bda37be309d68b1078af6ffd78560f585c9225852b35e739f1d955517f"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14f-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14f-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 89,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_check_counts_an_unmarked_tenant_as_a_failed_attempt",
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_check_counts_an_unmarked_tenant_as_a_failed_attempt",
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.Standalone_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "sabotaj": "T14g",
+   "tanım": "AC-T14 (g) — salt-okunur denetim yerine RunAsync → (e)'de öğe yazılır",
+   "ac": [
+    "AC-T14"
+   ],
+   "beklenen": [
+    "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent"
+   ],
+   "beklenen_satırlar": {},
+   "projeler": {
+    "app": {
+     "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+     "değişiklikler": [
+      {
+       "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+       "çapa_türü": "satır",
+       "çapa_satırı": 106,
+       "çapa": "var done = _runStartupMaintenance ? await RunBackfillAttemptAsync(stopping) : await CheckTransferDoneAsync(stopping);",
+       "değişiklik": {
+        "eski": "await CheckTransferDoneAsync(stopping)",
+        "yeni": "await RunBackfillAttemptAsync(stopping)"
+       }
+      }
+     ],
+     "yük_1dk": 4.31,
+     "dosyalar": {
+      "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": {
+       "önce_sha256": "8286114c2452631752f7d3f7aeb8367bd36254f4410b378e4145b3db303f63e5",
+       "sabotajlı_sha256": "950935f5554fb0f1f71b77a5df0e1566bc4d5c9c8f15823cf8752480421ec51f"
+      }
+     },
+     "geri_alma": {
+      "bayt_eşit": true,
+      "git_diff_exit_code": {
+       "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": 0
+      },
+      "git_status_out_dir_dışı": []
+     },
+     "trx": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14g-app.trx",
+     "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T14g-app.log",
+     "çıkış": 1,
+     "derleme_hatası": false,
+     "trx_okundu": true,
+     "geçen": 89,
+     "toplam": 91,
+     "taban_toplamı": 91,
+     "beklenen_testler": [
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent"
+     ],
+     "görülen_testler": [
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_check_counts_an_unmarked_tenant_as_a_failed_attempt",
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent"
+     ],
+     "eksik": [],
+     "eksik_satırlar": [],
+     "fazladan_kırmızı": [
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_check_counts_an_unmarked_tenant_as_a_failed_attempt"
+     ],
+     "sınıf_kuralı": {
+      "adı_verilen_sınıflar": [
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests"
+      ],
+      "izinli_ek_sınıflar": [
+       "CountScriptLiveTests",
+       "CountScriptStaticTests",
+       "LegalEntityApprovalBackfillAuditTests",
+       "LegalEntityApprovalBackfillGateObservabilityTests",
+       "LegalEntityApprovalBackfillGateRetryDelayTests",
+       "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+       "LegalEntityApprovalBackfillOneTimeTests",
+       "LegalEntityApprovalBackfillReceiptTests",
+       "LegalEntityApprovalBackfillStartupTests",
+       "LegalEntityApprovalBackfillTransferTests",
+       "LegalEntityCreateApprovedHttpTests",
+       "LegalEntityCreateApprovedTests",
+       "LegalEntityLookupApprovalStatusTests",
+       "LegalEntityLookupConsumerReadFormTests",
+       "LegalEntityLookupValidationHttpTests"
+      ],
+      "sınıf_dışı_kırmızı": []
+     },
+     "ek_denetim_testleri": {
+      "LegalEntityApprovalBackfillNoMaintenanceModeTests.Standalone_mongod_answers_ping": "Passed"
+     },
+     "denetim_testi": {
+      "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+      "sonuç": "Passed",
+      "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"
+     },
+     "tuttu": true
+    }
+   },
+   "tuttu": true
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+pack sha256 at HEAD: b9612b355daa83d78192bc73206ed6fc0c430663e40cdb5538a16dd386a0e7a6
+PACK-APPROVAL v1 — execution/domains/platform-shared-services/module-packs/MOD-0033-FU04-trusted-supplier-eligibility-consumer-audience.md @ HEAD
+hesaplanan risk: HIGH
+  - ilk onay — paketin onaylı bir önceki sürümü yok
+inceleme (CT-APR-02): gerekli — onaylı önceki sürüm yok (ilk onay ya da iptal sonrası)
+  - bu sürüm için 1 inceleme: claude KOŞULLU
+insan adımı: satırı ekleyen bestepullukcu-alt, merge eden gmg-erp (0794ef62377a) — git'ten türetildi; PR #494: açan bestepullukcu-alt, merge eden gmg-erp (GitHub)
+sonuç: onaylı — HIGH · onaylayan GMG-ERP · 2026-12-07
+çıkış: 0
