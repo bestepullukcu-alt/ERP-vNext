@@ -10,21 +10,27 @@ status: ready-for-dev
 owner: auth-owner
 branch: chore/ct/auth-ct-01
 started: 2026-12-21
-target: "DL-1 onay satırı main'e girdikten sonra ölçülür; DL-2…DL-6 kendi kapılarına bağlı"
+target: "DL-1 onay satırı main'e girdikten sonra ölçülür; DL-2…DL-5 kendi kapılarına bağlı"
 form_field_count: 0
 parent: MOD-0018
-consumer_module: [MOD-0290, MOD-0178, MOD-0181, MOD-0177, MOD-0141, MOD-0145, MOD-0185]
+consumer_module: [MOD-0290, MOD-0178, MOD-0181, MOD-0177, MOD-0141, MOD-0145]
 ---
 
 # MOD-0018-FU35 — MDM Product Read Keys for Viewer and Operational Role Templates
 
-> **Rev 1.0 — ONAY YOK — KOD İZNİ YOK.** Bu ilk sürüm onaysızdır ve hiçbir kodu yetkilendirmez. Künye `ready-for-dev` yazıldı,
+> **Rev 1.1 — ONAY YOK — KOD İZNİ YOK.** Rev 1.1, ilk sürümün (rev 1.0, sha256 `40a479ac…`, commit `bc5690062`) bağımsız incelemesinin
+> (`docs/records/reviews/MOD-0018-FU35/2026-12-21-40a479ac.md`, KOŞULLU) sekiz bulgusunu CT kararlarıyla kapatır (revizyon notu rev 1.1).
+> Rev 1.0 hiç onaylanmadı; rev 1.1 de onaysızdır, hiçbir kodu yetkilendirmez ve yeni sha256'sı üzerinde dar bir bağımsız kontrol (CT-APR-02)
+> ister. Künye `ready-for-dev` yazıldı,
 > çünkü onay aracı `status: draft` künyeli sürüme yazılan onay satırının kodu yetkilendirmediğini söyler (S-49, `DRAFT_WARNING`
 > `scripts/pack_approval.py`); onaydan sonra künye değişirse sha256 değişir ve onay düşer. Kod için dördü de gerekir:
 > 1. bağımsız inceleme (CT-APR-02; yazandan ayrı, ipucusuz, salt okunur oturum) ve `execution/approvals/reviews.tsv` satırı, açık ENGEL yok;
 > 2. sahibin (MOD-0018 sahibi) bu sürüme «onayla» sözü;
 > 3. bu sürümün sha256'sına bağlı CT-APR-01 onay satırı (`execution/approvals/approvals.tsv`; yüksek risk: yetki, kiracı verisi);
 > 4. dilimin kendi kapısı ("Açık kararlar" ilk tablosu).
+>
+> **Kapsam değişikliği (rev 1.1, F-7).** `LoadPlanner` satırı (rev 1.0'ın FU35-12 / DL-6'sı) kapsamdan çıktı ve sahibe açık soru oldu (K-4);
+> dilimi yoktur ve gönderilemez. Sahip "evet" derse sonraki revizyonla yeni dilim olur.
 >
 > **Kayıt satırı (registry) ayrı sözdür.** `execution/registries/module-id-registry.md`'de `MOD-0018-FU35` satırı yoktur
 > (`grep -c "MOD-0018-FU35" execution/registries/module-id-registry.md` → 0, HEAD `55b2faeab`). Satır bu paketin onayıyla açılmaz; açık
@@ -59,7 +65,7 @@ consumer_module: [MOD-0290, MOD-0178, MOD-0181, MOD-0177, MOD-0141, MOD-0145, MO
 | Parça | Ne | Düzenek | Dilim |
 |---|---|---|---|
 | K-16 (MOD-0290-FU07) | `mdm.product-identifiers.read` `EntitlementOnlyViewerPermissions`'a girer: yeni kiracının varsayılan Viewer'ı onu **modül hakkı olmadan** almaz; hakkı olan kiracının Viewer'ı MDM bildirince alır | Mevcut liste (`DefaultRolePermissionTemplate.cs:120-175`, bugün 44 öğe) | DL-1 |
-| BL-592 kalıcı çözümü | `mdm.product-master.read` (sağlayıcı `product-item-sku-master`) operasyonel sistem rollerine, **iki hak** (ürün modülü + rolün modülü) kesin okumada varken | MOD-0018-FU32 DL-1'in `CrossModuleRoleGrantRules` tablosu (FU32 rev 5.2 :163-165, tablo :1031-1047); bu paket yalnız **satır** ekler | DL-2…DL-6 |
+| BL-592 kalıcı çözümü | `mdm.product-master.read` (sağlayıcı `product-item-sku-master`) operasyonel sistem rollerine, **iki hak** (ürün modülü + rolün modülü) kesin okumada varken | MOD-0018-FU32 DL-1'in `CrossModuleRoleGrantRules` tablosu (FU32 rev 5.2 :163-165, tablo :1031-1047); bu paket yalnız **satır** ekler | DL-2…DL-5 |
 
 **Bugün (main, ölçüldü).** `mdm.items.read` ve `mdm.product-master.read` `EntitlementOnlyViewerPermissions`'tadır (`DefaultRolePermissionTemplate.cs:166-167`).
 Yalnız ürün modülünün hak eşitlemesiyle Admin'e ve Viewer'a gider: ürün eşitlemesi Admin'e bildirilenlerin tamamını, Viewer'a `read`
@@ -69,7 +75,7 @@ eylemlileri verir (`EntitlementPermissionSyncService.cs:663-673`, ürün profili
 commit `ca654fa79`, main'in atası). Başka modülün rolüne bir `mdm.*` anahtarı veren hiçbir düzenek main'de yoktur; BL-592 CT kararı
 "MDM anahtarları Auth'a tohumla girmez; yol manifest → Platform kataloğu → Auth `/internal/permissions/sync`"
 (`docs/roadmap/backlog/product-backlog.md:9204`). BL-592'nin açık önerisi "stok servisinin çağıranı olan kullanıcı rolleri" (`:9193`) bu
-paketin DL-2…DL-6'sıdır.
+paketin DL-2…DL-5'sıdır.
 
 **Kim çağırır (en az yetki girdisi, main).** Inventory ürün ana verisini **çağıranın tokenıyla** çağırır: `IProductMasterClient`
 (`services/Diten.InventoryService/src/Diten.InventoryService.Infrastructure/DependencyInjection.cs:54-59`; Gateway üzerinden,
@@ -81,7 +87,7 @@ başkaları (`git grep -l IProductMasterClient` 18 dosya). Procurement çağırm
 "product-master\|ProductMaster"` `services/Diten.SupplyChainService/src` → 0). Manufacturing BOM doğrulayıcısı varsayılan `Permissive`'tir
 (`Diten.ManufacturingService.Infrastructure/DependencyInjection.cs:31`; `Api/appsettings.json:28`); HTTP çağrısı yok.
 
-**Kullanıcı.** Ürün modülü ve depo / sayım / geri çağırma / satın alma / yük planlama modülü açık kiracıda, ilgili sistem rolünü tutan
+**Kullanıcı.** Ürün modülü ve depo / sayım / geri çağırma / satın alma modülü açık kiracıda, ilgili sistem rolünü tutan
 kişi ürün ana verisini okuyan ekranlarda 403 almaz. Rol kimseye kendiliğinden atanmaz; satır yalnız rolün iznidir.
 
 ## Ownership and Boundaries
@@ -89,7 +95,7 @@ kişi ürün ana verisini okuyan ekranlarda 403 almaz. Rol kimseye kendiliğinde
 **Kapsam içi (MOD-0018 sahibi yazar ve kabul eder):**
 
 - DL-1: `EntitlementOnlyViewerPermissions`'a tek anahtar ve testleri.
-- DL-2…DL-6: FU32'nin çapraz kural tablosuna `mdm.product-master.read` satırları (Authorization Convention "FU35 satırları") ve testleri.
+- DL-2…DL-5: FU32'nin çapraz kural tablosuna `mdm.product-master.read` satırları (Authorization Convention "FU35 satırları") ve testleri.
 - Var olan kiracılar: FU32 DL-1 koşucusunun ortam başına yeniden koşusu (kod değil; teslim kaydı).
 
 **Kapsam dışı (değişmez):**
@@ -107,7 +113,7 @@ kişi ürün ana verisini okuyan ekranlarda 403 almaz. Rol kimseye kendiliğinde
 | Nesne | Yer | Not |
 |---|---|---|
 | `EntitlementOnlyViewerPermissions` öğesi `mdm.product-identifiers.read` | Auth `Domain/Authorization/DefaultRolePermissionTemplate.cs` | DL-1; liste 44 → 45 |
-| `CrossModuleRoleGrantRules` satırları FU35-1…FU35-12 | Auth `Application/Common/Services/CrossModuleRoleGrantRules.cs` (FU32 DL-1'in yeni dosyası; bugün kodda yok) | DL-2…DL-6; tek anahtar `mdm.product-master.read`, sağlayıcı `product-item-sku-master` |
+| `CrossModuleRoleGrantRules` satırları FU35-1…FU35-11b | Auth `Application/Common/Services/CrossModuleRoleGrantRules.cs` (FU32 DL-1'in yeni dosyası; bugün kodda yok) | DL-2…DL-5; tek anahtar `mdm.product-master.read`, sağlayıcı `product-item-sku-master` |
 | `RolePermission` satırları (`GrantSource = Module`, `SourceModuleCode = product-item-sku-master`) | Mongo `rolePermissions` | FU32 çapraz geçişi yazar; rol yaratılmaz |
 | Denetim satırları | Mongo `authAuditLogs` + Platform merkezi günlük (en iyi çaba) | FU32 çapraz geçişinin `fu32-x-` kimlikleri (FU32 rev 5.2 :248, AC-7 :1177); yeni önek yok |
 
@@ -121,7 +127,9 @@ Yeni varlık ya da alan yok. Kullanılan alanlar: `Permission` (`Key`, `Module`,
 
 ## Repo Scope
 
-Kök: `services/Diten.AuthService/`. Dilim dışında hiçbir dosya değişmez (AC-24).
+Kök: `services/Diten.AuthService/`. Dilim dışında hiçbir dosya değişmez (AC-24). **Teslim kaydı kuralı (rev 1.1, F-4):** dilimin teslim
+kaydı (`docs/records/**`) kapsam ölçümüne girmez; AC-6 ve AC-24'ün ölçümü `git diff --name-only <taban>...HEAD -- . ':(exclude)docs/records'`
+komutudur ve kayıt dosyası bu dışlamayla aynı dalda durabilir.
 
 **DL-1 — K-16 (FU32'den bağımsız):**
 
@@ -155,9 +163,9 @@ Kök: `services/Diten.AuthService/`. Dilim dışında hiçbir dosya değişmez (
 
 **DL-5 — satın alma rolü (FU33 DL-2 main'de olunca):** `CrossModuleRoleGrantRules.cs` FU35-11a / FU35-11b; iki FU35 test dosyasında vakalar.
 
-**DL-6 — yük planlama rolü (FU34 DL-1 main'de olunca):** `CrossModuleRoleGrantRules.cs` FU35-12; iki FU35 test dosyasında vakalar.
+**DL-6 — yok (rev 1.1, F-7).** `LoadPlanner` satırı K-4'te açık sorudur; dilim, dosya ve test yoktur.
 
-**Var olan kiracılar (DL-2…DL-6, kod değil):** FU32 DL-1 koşucusu (`Fu32ExistingTenantGrantRunner`, ayar `Fu32ExistingTenantGrants:Mode`;
+**Var olan kiracılar (DL-2…DL-5, kod değil):** FU32 DL-1 koşucusu (`Fu32ExistingTenantGrantRunner`, ayar `Fu32ExistingTenantGrants:Mode`;
 FU32 rev 5.2 :710-732) dilimin Auth sürümü ortamda çalışınca ortam başına önce DryRun, sayım sıfır değilse Apply ile yeniden koşar. Koşu ve
 sayım teslim kaydındadır (`docs/records/...`, yer `docs-organization` ile).
 
@@ -192,15 +200,16 @@ sayım teslim kaydındadır (`docs/records/...`, yer `docs-organization` ile).
 |---|---|---|
 | Paket onayı (CT-APR-02, «onayla», CT-APR-01) | Hepsi | Yok |
 | MOD-0290-FU07 K-16 sahip izni (XMC-001) | DL-1 | **Var** (`docs/records/decisions/2026-11/mdm-fu07-auth-viewer-xmc001-owner-decision-01.md`, main) |
-| MDM FU07 DL-2 manifesti `mdm.product-identifiers.read`'i bildirir | DL-1'in **etkisi** (kod değil) | Yok: anahtar yalnız sabit (`ProductIdentifiersModels.cs:25-27`, main), manifestte yok; FU07 sırası "önce K-16'lı Auth canlıda, sonra DL-2 manifesti" (FU07 pack :104, :174, §23) |
-| MOD-0290-FU06 DL-1: manifest `mdm.product-master.read`'i bildirir | DL-2…DL-6 | **Var** (`ProductItemSkuMasterManifestProvider.cs:52`, `:121`; `ca654fa79`); ortamlarda yayın durumu ölçülmedi |
-| FU32 DL-1 main'de (`CrossModuleRoleGrantRules`, çapraz geçiş, `RevokeModuleAsync` genişlemesi, koşucu) | DL-2…DL-6 | Yok. FU32 rev 5.2 (sha256 `d53a023e…`) onay satırı CT dalında (`approvals.tsv:173`), birleşme bekliyor |
+| MDM FU07 DL-2 manifesti `mdm.product-identifiers.read`'i bildirir | DL-1'in **etkisi** (kod değil) ve AC-9 (ii) | Yok: anahtar yalnız sabit (`ProductIdentifiersModels.cs:25-27`, main), manifestte yok. FU07 kapısı (FU07 pack :104, :174, :352) bu pakette şöyle okunur (rev 1.1, F-1): "dağıtılmış ve doğrulanmış" = pilot ve canlı Auth yapısında DL-1 commit'inin bulunduğu sürüm ya da imaj kaydıyla gösterilir (AC-9 (i)); anlamlı Viewer ölçümü pilotta, FU07 DL-2 manifesti pilota girdikten sonra ve canlı manifestten önce yapılır (AC-9 (ii)). FU07 metni MDM'nindir ve değişmez; bu okuma AC-8 bildirimiyle MDM kulesine gider |
+| MOD-0290-FU06 DL-1: manifest `mdm.product-master.read`'i bildirir | DL-2…DL-5 | **Var** (`ProductItemSkuMasterManifestProvider.cs:52`, `:121`; `ca654fa79`); ortamlarda yayın durumu ölçülmedi |
+| FU32 DL-1 main'de (`CrossModuleRoleGrantRules`, çapraz geçiş, `RevokeModuleAsync` genişlemesi, koşucu) | DL-2…DL-5 | Yok. FU32 rev 5.2 (sha256 `d53a023e…`) onay satırı CT dalında (`approvals.tsv:173`), birleşme bekliyor |
 | FU32 DL-3 main'de (sayım rolleri) | DL-3 | Yok (FU32 DL-3 kapıları açık) |
 | FU32 DL-4 main'de (geri çağırma rolleri) | DL-4 | Yok |
 | FU33 DL-2 main'de (`ProcurementManager`) | DL-5 | Yok. FU33 rev 1.1 (sha256 `8c42a907…`) onay satırı CT dalında (`approvals.tsv:176`) |
-| FU34 DL-1 main'de (`LoadPlanner`) | DL-6 | Yok. FU34 rev 1.1 (sha256 `67d12298…`) onay satırı CT dalında (`approvals.tsv:174`) |
-| Platform → Auth katalog eşitlemesi ortamda çalışıyor (Q354) | Canlı kabul (AC-9, AC-19) | Ortam ayarı; ölçülmedi |
-| Platform güvenilir kapsam listesinde FU07 anahtarları | FU07'nin Enforced kiracıda çalışması (bu paketin kodu değil) | Yok; K-2 |
+| FU34 DL-1 main'de (`LoadPlanner`) | Yalnız K-4 = evet olursa (sonraki revizyon) | Yok. FU34 rev 1.1 (sha256 `67d12298…`) onay satırı CT dalında (`approvals.tsv:174`) |
+| Platform → Auth katalog eşitlemesi ortamda çalışıyor (Q354) | Pilot / canlı kabul (AC-9 (ii), AC-19) | Ortam ayarı; ölçülmedi |
+| Pilot test kiracısı (AC-9 (ii)) | DL-1 pilot ölçümü | Gerekirse **pilot ortam sahibi** yaratır, yalnız onun sözüyle; adı ve sözü teslim kaydında. Canlıda kiracı yaratılmaz |
+| Platform güvenilir kapsam listesinde FU07 anahtarları | FU07'nin Enforced kiracıda çalışması (bu paketin kodu değil) | Yok; K-2 (bilgi — bu paketin kapsamını etkilemez) |
 
 ## Runtime Constraints
 
@@ -234,7 +243,7 @@ sayım teslim kaydındadır (`docs/records/...`, yer `docs-organization` ile).
    (Platform'da 0 eşleşme). Liste ekranında sonuç sessizdir: kapsam alınamayınca FG / LSKU satırları gizlenir (`ProductIdentifiersModels.cs:272-279`,
    `:290-293`). **Bu bir FU07 / Platform bulgusudur, bu paketin kodu değildir:** üç anahtar (38 → 41) ve ortam çifti gerekir; K-2.
 
-**Çapraz satır yöntemi (DL-2…DL-6; FU32 rev 5.2 sözleşmesi).** Satır yalnız sağlayıcı (`product-item-sku-master`) **ve** tüketici modül
+**Çapraz satır yöntemi (DL-2…DL-5; FU32 rev 5.2 sözleşmesi).** Satır yalnız sağlayıcı (`product-item-sku-master`) **ve** tüketici modül
 kesin okumada varken, rol `IsSystem = true` iken ve anahtar sağlayıcının etkin kataloğunda iken durur; rol yaratılmaz; Viewer'a hiçbir şey
 verilmez (FU32 :163-165, Validation Rules :964-966, :971). Eksik satır eklenir; kuralın artık tutmadığı satır önce kayıtla silinir. Tetikleyiciler
 FU32 DL-1'indir: iki toplu eşitlemenin sonu ve tüketicinin `Grant` dalı (FU32 :303-312), koşucu (FU32 :710-732).
@@ -258,7 +267,7 @@ revizyonu, bu paket FU32 kodunu değiştirmez).
 "birleşim": kurallardan biri tuttukça satır kalır. FU32 plan işlevinin bunu yapıp yapmadığı kod yazılmadan ölçülemez; DL-5 başında ölçülür,
 yapmıyorsa DL-5 durur ve sorar (AC-22).
 
-**Var olan kiracılar.** DL-1 yazmaz (yukarıda 3 (c)). DL-2…DL-6: satır, iki hakkı zaten tutan kiracıda sonraki kesin hak olayında ya da
+**Var olan kiracılar.** DL-1 yazmaz (yukarıda 3 (c)). DL-2…DL-5: satır, iki hakkı zaten tutan kiracıda sonraki kesin hak olayında ya da
 toplu eşitlemede gelir; beklemeden ulaşmak için FU32 koşucusu yeniden koşar (Repo Scope). Koşucunun Apply'ı yalnız çapraz geçişi çağırır
 (FU32 :725-730); FU32 metni koşucunun yazdığı satırları "C-1…C-13'ten main'de olanlar" diye adlandırır (FU32 :731-732). **CT okuması:**
 koşucu tablonun plan işlevini çağırdığı için (FU32 :722-723) FU35 satırlarını da uygular; FU32 satırları için ikinci Apply sıfır yazmadır.
@@ -266,8 +275,10 @@ Kod satırları C-n kimlikleriyle süzüyorsa DL-2 durur ve sorar (AC-17). Eriş
 
 **Token bayatlığı.** Yeni satır kullanıcı tokenına sonraki tokenda girer (en çok 120 dakika; FU32 K-10 (a) emsali).
 
-**Fiziksel silme.** Çapraz satırların silinmesi FU32'nin onaylı istisnasıdır (FU32 :648-655, her silmeden önce denetim satırı). Bu paket
-istisnayı yalnız kendi satırları için kullanır, genişletmez; «onayla» sözü bunu kapsar.
+**Fiziksel silme (rev 1.1, F-6).** FU32'nin fiziksel silme istisnası adla sınırlıdır ("C-1…C-13'ün hepsi", "İstisna yalnız bu yollar
+içindir", FU32 :648-651). FU35 satırları bu istisnaya kendiliğinden girmez; genişletme açık karar **K-7**'dir ve DL-2'den önce sahibin sözünü
+ister. «Onayla» sözü K-7'yi kapsamaz. K-7 (a) seçilirse FU35 satırları FU32'nin aynı kuralıyla silinir (önce `IRoleAuditRecorder` satırı,
+sonra fiziksel silme); seçilmezse DL-2…DL-5 başlamaz.
 
 **Kiracı yalıtımı.** Bütün okuma ve yazmalar çağrının `tenantId`'siyle (FU32 :643-646); bu paket uç açmaz.
 
@@ -332,12 +343,16 @@ yedi dil işi yoktur; bir dilim görünen metin eklemek zorunda kalırsa durur v
 | FU35-8 | `recall-readiness` | `RecallStockOperator` | stok | FU32 DL-4 (:1133) | Evet | DL-4 |
 | FU35-9 | `recall-readiness` | `RecallCustomerService` | stok (V-4) | FU32 DL-4 (:1134) | Evet | DL-4 |
 | FU35-10 | `recall-readiness` | `RecallQualitySystemAdmin` | stok (V-4) | FU32 DL-4 (:1135) | Evet | DL-4 |
-| FU35-11a | `procurement-requisition-po` | `ProcurementManager` | satın alma | FU33 DL-2 (FU33 :131) | **Hayır** (Permissive tohum) — K-4 | DL-5 |
-| FU35-11b | `procurement-sourcing` | `ProcurementManager` | satın alma | FU33 DL-2 (FU33 :132) | **Hayır** — K-4 | DL-5 |
-| FU35-12 | `routing-load-planning` | `LoadPlanner` | sevkiyat | FU34 DL-1 | **Hayır** (SupplyChain 0 eşleşme) — K-4 | DL-6 |
+| FU35-11a | `procurement-requisition-po` | `ProcurementManager` | satın alma | FU33 DL-2 (FU33 :131) | **Hayır** (Permissive tohum; en az yetki notu aşağıda) | DL-5 |
+| FU35-11b | `procurement-sourcing` | `ProcurementManager` | satın alma | FU33 DL-2 (FU33 :132) | **Hayır** (aynı) | DL-5 |
 | (yok) | — | reçete / BOM rolü | reçete | Rol yok (`docs/records/analysis/roles/2026-10-09-canli-rol-onerisi.md:173` R8 "modül henüz yok"; `BomController.cs:21` var) | Manufacturing `Permissive` | K-3 |
 
-**Satır almayan roller:** `RecallManagementViewer` (FU32 :1056 "C kuralı almaz", kayıt 02 madde 4; V-4); Admin ve Viewer (çapraz kural onlara
+**Satın alma ve en az yetki (rev 1.1, F-7).** `ProcurementManager` kapsamda kalır, çünkü sahip "satın alma"yı adıyla söyledi. Ölçüm (main):
+Procurement bugün ürün ana verisini çağırmaz, doğrulayıcı `Permissive`'tir (`Diten.ProcurementService.Persistence/DependencyInjection.cs:70-72`).
+Satır salt okumadır ve iki hak şartıyla sınırlıdır; Procurement çağırmaya başladığı gün rol hazırdır.
+
+**Satır almayan roller:** `LoadPlanner` (rev 1.0'ın FU35-12'si; K-4 açık soru, CT önerisi "şimdilik hayır"); `RecallManagementViewer` (FU32
+:1056 "C kuralı almaz", kayıt 02 madde 4; V-4); Admin ve Viewer (çapraz kural onlara
 satır vermez; ürün hakkıyla bugünkü yoldan alırlar); FU07 `mdm.product-identifiers.read` hiçbir operasyonel role verilmez (K-6).
 
 **Kapsam sınırı:** satırlar kiracı rolüne, `Scope = Tenant` anahtardır; yeni anahtar yaratılmaz (`permission-key-standard`).
@@ -347,9 +362,9 @@ satır vermez; ürün hakkıyla bugünkü yoldan alırlar); FU07 `mdm.product-id
 - **V-1.** DL-1'in `DefaultRolePermissionTemplateTests.cs` `:291-340`, `:370`, `:444` güncellemeleri beklenen değer güncellemesidir
   (FU32 rev 4.2'nin `:338`, `:368` emsali); FU31 ya da FU32 dokunuşu sayılmaz.
 - **V-2.** FU32'nin `CrossModuleRoleGrantRules.cs` dosyasına satır eklemek FU32 düzeneğini değiştirmez; FU32 "tek yöntem" ilkesidir (FU32 :161-165).
-  Sahip "bu FU32 dokunuşudur" derse DL-2…DL-6 FU32'nin dar revizyonunu bekler.
-- **V-3.** FU34 YY-2 (:95-96, "rol yalnız modülünün anahtarlarını taşır; ötekileri yönetici elle atar") **şablon** (profil) kuralıdır; FU35-12 profil
-  dosyasına girmez, ayrı düzenekle gelir. 2026-12-21 sözü yalnız `mdm.product-master.read` için bu kuralın dar istisnasıdır.
+  Sahip "bu FU32 dokunuşudur" derse DL-2…DL-5 FU32'nin dar revizyonunu bekler.
+- **V-3.** FU35 satırları FU33 / FU34 profil dosyalarına girmez (FU34 YY-2 :95-96 **şablon** kuralıdır). Rev 1.1 ile `LoadPlanner` satırı
+  kapsam dışıdır (K-4); YY-2 ile çatışma sahip "evet" demedikçe doğmaz.
 - **V-4.** "Stok" ailesi sayım ve geri çağırma rollerini kapsar (ikisi de Inventory modülü, ikisi de ürün ana verisini çağıranın tokenıyla
   okur); `RecallManagementViewer` FU32'nin kendi kararıyla dışarıda kalır.
 
@@ -368,6 +383,10 @@ Gerekmez. Yeni uç yok. Canlı kabul var olan rotaları kullanır: ürün ana ve
 Ürün davranışı maddelerinin sabotajı **üretim kodunda** yapılır ve teslim kaydında "boz, kırmızı, geri koy, yeşil" biçiminde gösterilir;
 testler üretim kodunu çağırır (`DefaultRolePermissionTemplate`, `EntitlementPermissionSyncService`, `CrossModuleRoleGrantRules`,
 `EntitlementSyncConsumer`, FU32 koşucusu). Beklenen kümeler yalnız Authorization Convention tablosundan gelir. Süreç maddeleri "Sabotaj (süreç)" yazar.
+**Ulaşılabilirlik kuralı (rev 1.1, F-2 yeniden denetimi).** Her sabotaj, testin gerçekten geçtiği kod yolundadır. DL-2…DL-5 sabotajlarından bugün
+kodda olmayan FU32 / FU33 düzeneğine düşenler (AC-12, AC-13, AC-15, AC-16, AC-17, AC-20 / AC-21 kopya kaynak şartı, AC-22) **dilim başında
+ölçülür:** hedef satır kodda adıyla bulunur ve testin o satırdan geçtiği bir kez gösterilir (ör. kırılma noktası ya da geçici günlük, teslim
+kaydında); bulunamazsa ya da yol geçilmiyorsa dilim durur ve sorar.
 
 **DL-1**
 
@@ -379,23 +398,32 @@ testler üretim kodunu çağırır (`DefaultRolePermissionTemplate`, `Entitlemen
   eklenince kırmızı (ikincisi AC-3'ü de kızartır).
 - [ ] AC-3 (zorunlu) — Hakla verme: ürün modülü `mdm.product-identifiers.read`, `.assign`, `.retire`, `mdm.gs1-company-prefixes.manage`'i
   temel ve yaşam döngüsü anahtarlarıyla birlikte bildirir, katalog aynı → `GrantModuleWithKeysAsync` reddetmez; Admin dördünü, Viewer yalnız
-  `.read`'i alır; üç adanmış ürün rolü dördünden hiçbirini almaz. Sabotaj: `SelectForRole` Viewer dalına (`EntitlementPermissionSyncService.cs:667-671`)
-  ya da ürün profili Viewer planına (`:759-769`) `!EntitlementOnlyViewerPermissions.Contains` eklenince Viewer `.read`'i almaz → kırmızı.
-- [ ] AC-4 (zorunlu) — Kapalı küme yokluğu ve bildirilmemiş anahtar: (i) (iii)'deki beyan `ValidateExactDeclaredPermissionSet`'ten geçer;
+  `.read`'i alır; üç adanmış ürün rolü dördünden hiçbirini almaz. Sabotaj (rev 1.1, F-2): ürün profili Viewer planına
+  (`EntitlementPermissionSyncService.cs:759-769`) `!EntitlementOnlyViewerPermissions.Contains` eklenince Viewer `.read`'i almaz → kırmızı. Not:
+  bu sabotaj `mdm.items.read`, `mdm.product-master.read` ve listedeki öteki okuma anahtarlarını da Viewer'dan düşürür; iddia yalnız
+  `mdm.product-identifiers.read` için yazılır, öteki kırmızılar beklenen yan etkidir. `SelectForRole` (`:667-671`) sabotajı burada geçersizdir:
+  ürün modülü `GrantPermissionsToRolesAsync`'te `:371-374` ile `ReconcileSpecialProfilesAsync`'e gider (`:389-399`), genel döngüye (`:402-410`) ulaşmaz.
+- [ ] AC-4 (zorunlu) — Kapalı küme yokluğu ve bildirilmemiş anahtar: (i) AC-3'teki dört anahtarlı beyan `ValidateExactDeclaredPermissionSet`'ten geçer (rev 1.1, F-5);
   (ii) anahtar katalogda ve beyanda yok → kimse almaz, eşitleme reddedilmez, öteki anahtarlar bugünkü gibi (emsal `:2042`). Sabotaj:
   `ProductIdentityLifecycleEntitlementGrantProfile.cs:335-338` bilinmeyen birleşimine `mdm.product-identifiers.` öneki eklenince (i) kırmızı.
 - [ ] AC-5 (zorunlu) — Hakkı olmayan kiracı: `SyncTenantModulesAsync` ürün modülü olmadan (yalnız başka bir modülle) koşar → anahtarın satırı
   yok (emsal `:2121`). Sabotaj: `ModulePermissionResolver.cs:99-103` modül süzgecinden `p.Module` eşitliği kaldırılınca kırmızı.
-- [ ] AC-6 (zorunlu) — Yazma yok: DL-1 eşitleme, koşucu ya da tohum yolu eklemez; var olan rollere satır yazılmaz (`git diff` DL-1'de yalnız
-  Repo Scope DL-1'in üç dosyası; AC-24). Sabotaj (süreç): `DataSeeder`'a anahtar ekleyen bir dal farkta görünür ve kabul durur.
+- [ ] AC-6 (zorunlu) — Yazma yok: DL-1 eşitleme, koşucu ya da tohum yolu eklemez; var olan rollere satır yazılmaz (`git diff --name-only <taban>...HEAD -- .
+  ':(exclude)docs/records'` DL-1'de yalnız Repo Scope DL-1'in üç dosyası; teslim kaydı dışlanır, rev 1.1 F-4; AC-24). Sabotaj (süreç): `DataSeeder`'a anahtar ekleyen bir dal farkta görünür ve kabul durur.
 - [ ] AC-7 (zorunlu) — Gerileme: FU31, FU32 DL-0, BL-592 ve ürün profili testleri (V-1'in üç beklenen değeri dışında) değişmeden yeşil;
-  tam AuthService takımı taban karşılaştırmasıyla. Sabotaj: `SelectForRole` Viewer dalından `ViewerAutoGrantExcludedPermissions` dışlaması
-  kaldırılınca FU31 testi kırmızı (takımın hâlâ ürün kodunu ölçtüğünün kanıtı).
+  tam AuthService takımı taban karşılaştırmasıyla. Sabotaj: `SelectForRole` Viewer dalından (`EntitlementPermissionSyncService.cs:667-671`)
+  `ViewerAutoGrantExcludedPermissions` dışlaması kaldırılınca `FU32_DL0_AC30_ii_crm_entitlement_sync_never_gives_the_ship_to_read_to_the_Viewer`
+  (`EntitlementPermissionSyncServiceTests.cs:3032`) kırmızı: `crm` özel profil değildir, genel döngüden (`:402-434`) `SelectForRole`'e ulaşır
+  (rev 1.1: rev 1.0'daki "FU31 testi" ulaşılan yolu adlandırmıyordu).
 - [ ] AC-8 (zorunlu, süreç) — FU07 bağlantısı: teslim kaydı DL-1 commit'ini ve FU07 K-16 / AC-19 metnini (FU07 pack :104, :352) adlandırır; CT · Destek
   üzerinden MDM kulesine "K-16 Auth'ta bitti, canlı yayın bekleniyor" bildirimi gider. Sabotaj (süreç): bildirim kaydı yoksa kabul durur.
-- [ ] AC-9 (zorunlu, E4 canlı) — DL-1'li Auth sürümü pilot ve canlıda çalışır ve ölçülür (FU07 sırası adım 3): o ortamda yeni yaratılan bir
-  test kiracısının Viewer'ı (ürün hakkı yok) anahtarı tutmaz; ölçüm FU07 DL-2 manifestinden **önce** teslim kaydındadır. Sabotaj: — (E4 gözlem;
-  ürün sabotajları AC-1…AC-5).
+- [ ] AC-9 (zorunlu, E4; rev 1.1, F-1) — (i) **Dağıtım kanıtı:** pilot ve canlıda çalışan Auth yapısının DL-1 commit'ini içerdiği sürüm ya da
+  imaj kaydıyla gösterilir (yapı kimliği, commit, tarih ve ölçeni adlandıran satır); bu kayıt FU07 DL-2 manifestinin pilota girmesinden önce
+  teslim kaydındadır. (ii) **Anlamlı Viewer ölçümü yalnız pilotta:** FU07 DL-2 manifesti pilota girdikten sonra ve canlı manifestten önce,
+  Gateway 5000 üzerinden: ürün modülü hakkı olan bir pilot kiracının Viewer'ı `mdm.product-identifiers.read`'i tutar; hakkı olmayan ve anahtar
+  pilot kataloğuna girdikten sonra yaratılmış bir kiracının Viewer'ı tutmaz. Böyle bir kiracı yoksa **pilot ortam sahibi** onu yalnız kendi
+  sözüyle yaratır (ad ve söz teslim kaydında). **Canlıda kiracı yaratılmaz;** canlıda yalnız (i) yapılır. Sabotaj: — (E4 gözlem; (ii)
+  yanlışlanabilir: DL-1'siz bir yapıda hakkı olmayan yeni kiracının Viewer'ı anahtarı tutar; ürün sabotajları AC-1…AC-5).
 
 **DL-2**
 
@@ -414,11 +442,12 @@ testler üretim kodunu çağırır (`DefaultRolePermissionTemplate`, `Entitlemen
   → üç satır kalır, yeni denetim satırı yok. Sabotaj: `IsSourceGrant` (`:1540-1542`) `SourceModuleCode` şartını yok sayınca kırmızı.
 - [ ] AC-15 (zorunlu) — Gerçek Mongo (`Fu35ProductMasterReadCrossGrantMongoTests`, `diten_auth_fu35_itest`, kendi mongod'u, 27017 yasak; sahte depo bu
   maddeyi kapatmaz, test atlanmaz): AC-11 sayıları, tekrar oynatma (yeni EventId), AC-13 (i) geri al / geri yükle, kiracı yalıtımı (A'nın eşitlemesi
-  B'nin aynı adlı rollerine dokunmaz, A'nın satırlarının `TenantId`'si A), aynı adlı sistem dışı rol, sıfır `userRoles`. Sabotaj:
-  `RolePermission.ModuleGrant(…)` kiracısı `PlatformSystemTenant.Id` yapılınca yalıtım vakası kırmızı.
+  B'nin aynı adlı rollerine dokunmaz, A'nın satırlarının `TenantId`'si A), aynı adlı sistem dışı rol, sıfır `userRoles`. Sabotaj
+  (dilim başında ölçülür): FU32 çapraz geçişinin yazdığı satırın kiracısı (satırı kuran çağrı; FU31 emsali `RolePermission.ModuleGrant(…)`)
+  `PlatformSystemTenant.Id` yapılınca yalıtım vakası kırmızı.
 - [ ] AC-16 (zorunlu) — Denetim: her ekleme sonrası bir `role_permission_granted` (`RoleAuditEvents.cs:21`), her silmeden önce bir
-  `role_permission_revoked` (`:22`); kimlik FU32'nin `fu32-x-` önekli deterministik kimliği; tekrar koşuda yeni satır yok. Sabotaj: kimlik her
-  çağrıda yeni `Guid` yapılınca tekrar vakası kırmızı.
+  `role_permission_revoked` (`:22`); kimlik FU32'nin `fu32-x-` önekli deterministik kimliği; tekrar koşuda yeni satır yok. Sabotaj (dilim başında
+  ölçülür): FU32 çapraz geçişinin denetim kimliği her çağrıda yeni `Guid` yapılınca tekrar vakası kırmızı.
 - [ ] AC-17 (zorunlu) — Var olan kiracılar: FU32 koşucusunun DryRun planı iki hakkı tutan kiracıda üç FU35 satırını içerir; Apply DryRun planıyla
   aynı satırları yazar; ikinci Apply sıfır yazma; koşucu kodu değişmez. Sabotaj: koşucunun planı kural tablosu yerine sabit bir C-satır
   listesinden okuyacak biçimde değiştirilince FU35 satırları planda olmaz → kırmızı.
@@ -430,23 +459,28 @@ testler üretim kodunu çağırır (`DefaultRolePermissionTemplate`, `Entitlemen
   varlığı ölçülür (yoksa tur "ortam ayarı" diye durur). Yalnız `WarehouseOperator` atanmış kullanıcı ürün ana verisini okuyan bir depo akışında
   (uç DL-2 iş notunda ölçülür; ör. yerleştirme adayları) 403 almaz; rol kaldırılınca aynı akış ürün okumasında 403 alır. Sabotaj: — (E4 gözlem).
 
-**DL-3 … DL-6**
+**DL-3 … DL-5**
 
 - [ ] AC-20 (zorunlu) — DL-3 (FU32 DL-3 main'de; kapı AC-10 biçiminde): `cycle-counting` ve ürün modülü varken üç sayım rolü FU35-4…6 satırını alır;
   AC-12, AC-13 (sağlayıcı ve tüketici dalı), AC-15, AC-16, AC-18 karşılıkları. Sabotaj: FU35-5 çıkarılınca `CycleCountSupervisor` vakası kırmızı.
+  **AC-14 karşılığı (rev 1.1, F-3):** FU35 satırları varken sayım profil eşitlemesi (FU32 kopya düzeneği `RoleGrantProfileSync`) iki kez koşar →
+  FU35 satırları kalır, yeni denetim satırı yok. Sabotaj: `RoleGrantProfileSync`'in silme planındaki kaynak şartı (`SourceModuleCode` = profil
+  kodu; FU32 sözleşmesi "Module + profil kodu satırları", FU32 :694-695) yok sayılınca kırmızı. Kod bugün yoktur: şartın yeri dilim başında
+  ölçülür.
 - [ ] AC-21 (zorunlu) — DL-4 (FU32 DL-4 main'de): dört geri çağırma rolü FU35-7…10 satırını alır; `RecallManagementViewer` hiçbir FU35 satırı almaz;
   aynı karşılıklar. Başta ölçüm: geri çağırma uçlarından hangisinin `IProductMasterClient` çağırdığı ve hangi rol anahtarıyla korunduğu teslim
   kaydına yazılır; bir rol hiçbir ürün okuyan uca ulaşmıyorsa dilim durur ve sorar (daraltma sahibin sözüdür). Sabotaj: tabloya
-  `RecallManagementViewer` satırı eklenince kırmızı.
+  `RecallManagementViewer` satırı eklenince kırmızı. **AC-14 karşılığı (rev 1.1, F-3):** geri çağırma profil eşitlemesi
+  (`RoleGrantProfileSync`) için AC-20'deki vaka ve sabotajın aynısı; şartın yeri dilim başında ölçülür.
 - [ ] AC-22 (zorunlu) — DL-5 (FU33 DL-2 main'de): iki satır tek `RolePermission` satırı üretir; yalnız `procurement-requisition-po` ya da yalnız
   `procurement-sourcing` hakkı olan kiracıda da rol anahtarı alır; biri düşünce satır kalır, ikisi de düşünce önce kayıtla silinir. FU32 plan
   işlevi birleşimi yapmıyorsa (başta ölçülür) dilim durur ve sorar. Sabotaj: FU35-11b çıkarılınca "yalnız sourcing" vakası kırmızı.
-- [ ] AC-23 (zorunlu) — DL-6 (FU34 DL-1 main'de): `routing-load-planning` ve ürün modülü varken `LoadPlanner` FU35-12 satırını alır; FU34'ün testleri
-  (AC-1 küme, AC-2 kapsam) değişmeden yeşil; FU34 profil dosyası farksız. Sabotaj: FU35-12'nin tüketici kodu `carrier-management` yapılınca kırmızı.
+- AC-23 — rev 1.1'de kaldırıldı (F-7): `LoadPlanner` satırı K-4'e taşındı; dilim ve kabul maddesi yok. Numara yeniden kullanılmaz.
 
 **Hepsi**
 
-- [ ] AC-24 (zorunlu, süreç) — Kapsam: dilim başına `git diff --name-only <taban>...HEAD` yalnız Repo Scope'taki o dilimin dosyalarını gösterir;
+- [ ] AC-24 (zorunlu, süreç) — Kapsam: dilim başına `git diff --name-only <taban>...HEAD -- . ':(exclude)docs/records'` (teslim kaydı
+  dışlanır, rev 1.1 F-4) yalnız Repo Scope'taki o dilimin dosyalarını gösterir;
   `services/Diten.Platform`, `services/Diten.MdmService`, `gateway/`, FU31 / FU33 / FU34 profil dosyaları ve `ProductIdentityLifecycleEntitlementGrantProfile.cs`
   listede yok; `CrossModuleRoleGrantRules.cs` farkı yalnız FU35 satırlarıdır. Sabotaj (süreç): listeye bir Platform dosyası eklenmiş dalda
   ölçüm farkı gösterir ve kabul durur.
@@ -462,11 +496,11 @@ testler üretim kodunu çağırır (`DefaultRolePermissionTemplate`, `Entitlemen
 |---|---|
 | Şablon birim (DL-1) | Varsayılan Viewer / Admin, kesin liste, sayı (AC-1, AC-2) |
 | Eşitleme birim (DL-1) | Hakla verme, kapalı küme yokluğu, bildirilmemiş, hakkı olmayan kiracı (AC-3…AC-5) |
-| Çapraz satır birim (DL-2…DL-6) | Tablo eşitliği, iki hak, geri alma iki dal + bayat, FU31 çatışmazlığı, denetim, koşucu planı, birleşim (DL-5) (AC-11…AC-14, AC-16, AC-17, AC-20…AC-23) |
+| Çapraz satır birim (DL-2…DL-5) | Tablo eşitliği, iki hak, geri alma iki dal + bayat, FU31 ve kopya düzenek çatışmazlığı, denetim, koşucu planı, birleşim (DL-5) (AC-11…AC-14, AC-16, AC-17, AC-20…AC-22) |
 | Gerçek Mongo | `diten_auth_fu35_itest`, kendi mongod'u, 27017 yasak; tekrar vakaları yeni EventId'li ikinci olaydır (AC-15) |
-| Gerileme | FU31, FU32, FU34, BL-592, envanter testleri (AC-7, AC-18, AC-23) |
+| Gerileme | FU31, FU32, BL-592, envanter testleri (AC-7, AC-18) |
 | Süreç | `pack_approval.py check`; dilim başına `git diff --name-only`; dilim kapı ölçümü (AC-10, AC-24, AC-25) |
-| Canlı | Gateway 5000; DL-1 yeni kiracı Viewer ölçümü FU07 DL-2'den önce; DL-2 rol akışı (AC-9, AC-19) |
+| Pilot / canlı | DL-1: pilot ve canlı yapı kanıtı, Viewer ölçümü yalnız pilotta ve FU07 pilot manifestinden sonra (AC-9); DL-2 rol akışı Gateway 5000 (AC-19) |
 | Derleme / takımlar | Odaklı Auth testleri, tam AuthService takımı, Auth API Release derlemesi; gerçek sayılar ve önceden bilinen kırmızılar taban karşılaştırmasıyla |
 
 **Kaynak istek eşlemesi:**
@@ -474,7 +508,7 @@ testler üretim kodunu çağırır (`DefaultRolePermissionTemplate`, `Entitlemen
 | Kaynak | İstek | Bu paketteki karşılığı |
 |---|---|---|
 | MOD-0290-FU07 K-16, AC-19; sahip izni 2026-11-10 | `mdm.product-identifiers.read` Viewer'a yalnız hakla | DL-1, AC-1…AC-9 |
-| Karar kaydı 01 (2026-12-21) | `mdm.product-master.read` stok, satın alma, reçete, sevkiyat rollerine | DL-2…DL-6, K-3 (reçete), K-4 |
+| Karar kaydı 01 (2026-12-21) | `mdm.product-master.read` stok, satın alma, reçete, sevkiyat rollerine | DL-2…DL-5, K-3 (reçete), K-4 (`LoadPlanner`) |
 | BL-592 CT kararı (`product-backlog.md:9204`) | Tohum yok; manifest → katalog → eşitleme | YAPMA; çapraz satır yalnız katalogdaki anahtarı verir |
 
 Kural üretim koduyla ölçülür; her sabotaj üretim kodunu bozar, test sahtesini değil.
@@ -486,14 +520,17 @@ Yeni sayfa yok, sayfa yardımı yok, tur gerekmez.
 ## Ready-for-dev Checklist
 
 - [x] Golden Reference kararı yazıldı (`none`; gerekçe künye notunda).
-- [x] Frontmatter zorunlu alanları dolu; `parent: MOD-0018`, `consumer_module` yedi modül.
+- [x] Frontmatter zorunlu alanları dolu; `parent: MOD-0018`, `consumer_module` altı modül (rev 1.1: MOD-0185 K-4 ile çıktı).
 - [x] Kimlik ön kontrolü 2026-12-21 (çıkış 0; künye notu); keşif bulguları sınıflandırıldı.
 - [x] Layout & Shell Contract: `.cshtml` sayfası yok, yazılacak `Layout` satırı yok.
 - [x] Validation Rules, Failure Path (mükerrer, eksik, yetkisiz, eşzamanlılık), Authorization Convention, Gateway kararı.
 - [x] Audited Events: yeni yazma komutu yok; çapraz satırların denetimi FU32'nindir.
 - [x] Acceptance Criteria kimlikli; ürün maddelerinde üretim kodu sabotajı.
-- [ ] CT-APR-02 bağımsız inceleme ve `reviews.tsv` satırı; açık ENGEL yok.
-- [ ] Sahibin bu sürüme «onayla» sözü (V-1…V-4 ve fiziksel silme istisnasının kullanımı kartta ayrı satır).
+- [x] Rev 1.0 (sha256 `40a479ac…`) için CT-APR-02 bağımsız inceleme: `docs/records/reviews/MOD-0018-FU35/2026-12-21-40a479ac.md`, KOŞULLU
+  (2 ORTA, 6 DÜŞÜK); rev 1.1 sekizini kapatır (revizyon notu rev 1.1).
+- [ ] Rev 1.1'in yeni sha256'sı üzerinde dar bağımsız kontrol (CT-APR-02) ve `reviews.tsv` satırı; açık ENGEL yok.
+- [ ] Sahibin bu sürüme «onayla» sözü (V-1…V-4 kartta ayrı satır).
+- [ ] K-7: fiziksel silme istisnasının FU35 satırlarına genişletilmesi için ayrı söz (DL-2'den önce).
 - [ ] CT-APR-01 onay satırı (yüksek risk; paketi yazmamış onaylayıcı).
 - [ ] K-1: kayıt satırı için ayrı söz; söz gelirse satır onay satırından önce ayrı commit'le yazılır.
 - [ ] K-2 sonucu MDM kulesine (CT · Destek üzerinden) iletildi (FU07 bulgusu; bu paketin kod kapısı değil).
@@ -511,16 +548,16 @@ FU35 yalnız (a) bir listeye bir anahtar ve (b) FU32 tablosuna satır ekler: tek
 |---|---|---|
 | blueprint MOD-0049 'Master Data Management (MDM)' | ad benzerliği | Mükerrer değil: MDM şemsiyesi; bu paket Auth eşlemesidir |
 | blueprint MOD-0290 'Product / Item / SKU Master'; sor (SoR sahibi MOD-0290) | üretici | `mdm.product-master.read` ve `mdm.product-identifiers.read`'in sahibi; bu paket anahtar tanımlamaz |
-| registry MOD-0290-FU06 (ready-for-dev) | üretici | Anahtarı manifestte bildiren iş (DL-1 kabul, `MDM-FU06-DL1` ACCEPTED); DL-2…DL-6'nın girdisi |
+| registry MOD-0290-FU06 (ready-for-dev) | üretici | Anahtarı manifestte bildiren iş (DL-1 kabul, `MDM-FU06-DL1` ACCEPTED); DL-2…DL-5'nın girdisi |
 | registry MOD-0290-FU08 (ready-for-dev) | tüketici (servis kimliği) | Servisler arası okuma; kullanıcı rolü değil, bu paketle çakışmaz |
-| registry MOD-0018-FU34 (draft) | kardeş rol şablonu | `LoadPlanner`'ın sahibi; DL-6 onun DL-1'ini bekler; FU34 dosyası değişmez |
+| registry MOD-0018-FU34 (draft) | kardeş rol şablonu | `LoadPlanner`'ın sahibi; rev 1.1'de `LoadPlanner` satırı K-4 açık sorusudur, dilim yok; FU34 dosyası değişmez |
 | registry MOD-0049, MOD-0290 | ad benzerliği / ebeveyn | Yukarıdaki gibi |
 | paket MOD-0290, FU01, FU06, FU08 | üretici / ad | Yukarıdaki gibi; FU01 marka sınırı, ilgisiz |
 | paket MOD-0018-FU34 | kardeş | Yukarıdaki gibi |
 | paket MOD-0167-FU04, MOD-0029-FU02, MDM-007/025/042/045/049 | ad benzerliği ("product", "template") | İlgisiz; mükerrer değil |
 | gateway `mdm`, `product-master` (5059), `roles` (5056) | var olan rotalar | Rota istenmez |
 | görev Q327 | ilgisiz | CLAUDE.md port satırı |
-| görev Q354 | ön koşul | Platform iç anahtarı yoksa katalog eşitlemesi durur; canlı turlar (AC-9, AC-19) önce katalogu ölçer |
+| görev Q354 | ön koşul | Platform iç anahtarı yoksa katalog eşitlemesi durur; pilot / canlı turlar (AC-9 (ii), AC-19) önce katalogu ölçer |
 | görev Q477 | ilgili, değişmez | Varsayılan roller `mdm.legal-entities.read`'i tutar; bu paket o anahtara dokunmaz (AC-1 iddiası onu korur) |
 | görev TRM-10, TRM-13 | ilgisiz | MDM modül yerleşim kararları |
 | görev MDM-FU06-DL1 [ACCEPTED] | üretici | FU06 DL-1 kabul edildi; DL-2'nin girdisi |
@@ -535,7 +572,8 @@ canlı etkisi). Geri çağırma uçlarının rol anahtarı eşlemesi (AC-21 baş
 ## Follow-up Items
 
 - K-2 (a) ise: FU07 / Platform işi — `FirstConsumerPermissions`'a üç anahtar, `MaxAllowedPairs` 38 → 41, ortam çiftleri, gerçek doğrulayıcı testi
-  (BL-592 Platform deseni); sahibi K-2 belirler.
+  (BL-592 Platform deseni); sahibi MOD-0290-FU07 / MDM sahibi ve Platform sahibi (K-2, bilgi).
+- K-4 = evet olursa: `LoadPlanner` satırı için dar revizyon (yeni dilim, kapı FU34 DL-1 main'de; FU34 YY-2 ile ilişki kartta).
 - K-3: reçete / BOM rolü bir üretim rol paketinde adlandırılınca bu paketin dar revizyonu (yeni dilim, yeni satır).
 - K-6: FU07 §14 `ProductDataSteward` sütunu (`mdm.product-identifiers.read/.assign/.retire`) ürün profili `DedicatedRoles` değişikliği ister; FU07 AK-6
   ölçümünde ayrıca sorulur.
@@ -549,7 +587,7 @@ Platform'a en iyi çaba yazılır (FU31 / FU32 yöntemi).
 
 **Bu paket yeni yazma komutu eklemez ve mevcut bir yazma komutunu değiştirmez.** DL-1 hiçbir şey yazmaz (yalnız bir listeye öğe); yeni kiracı
 sağlamasındaki `default_role_provisioned` olayı (`DefaultRoleProvisioningRule.cs:23`) aynen kalır, yalnız izin sayısı bir eksik olabilir.
-DL-2…DL-6 satırları FU32 çapraz geçişinin denetimiyle yazılır ve silinir: `role_permission_granted` (`RoleAuditEvents.cs:21`),
+DL-2…DL-5 satırları FU32 çapraz geçişinin denetimiyle yazılır ve silinir: `role_permission_granted` (`RoleAuditEvents.cs:21`),
 `role_permission_revoked` (`:22`, silmeden önce); kimlikler FU32'nin `fu32-x-` önekli deterministik kimlikleri; yeni olay adı ya da önek yok.
 
 | Komut | Olay adı | Nesne (tür) | Yol | Önceki/sonraki ya da değişen alanlar | İstisna sınıfı + gerekçe |
@@ -564,22 +602,24 @@ DL-2…DL-6 satırları FU32 çapraz geçişinin denetimiyle yazılır ve silini
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-1 | çekirdek dilim — K-16: mdm.product-identifiers.read EntitlementOnlyViewerPermissions'a (44 → 45), şablon ve eşitleme testleri, FU07 sırasıyla canlı ölçüm; FU32'yi beklemez; AC-1…AC-9 | Module Summary, Owned Objects, Repo Scope, Dependencies, Runtime Constraints, Validation Rules, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events | E4 | plan kimliği yok | plan satırı yok |
+| DL-1 | çekirdek dilim — K-16: mdm.product-identifiers.read EntitlementOnlyViewerPermissions'a (44 → 45), şablon ve eşitleme testleri; pilot ve canlı yapı kanıtı, Viewer ölçümü yalnız pilotta FU07 pilot manifestinden sonra; FU32'yi beklemez; AC-1…AC-9 | Module Summary, Owned Objects, Repo Scope, Dependencies, Runtime Constraints, Validation Rules, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events | E4 | plan kimliği yok | plan satırı yok |
 | DL-2 | DL-1'den bağımsız — depo ve giden sevkiyat: FU35-1…3 (WarehouseSupervisor, ShippingPlanner, WarehouseOperator); kapı FU32 DL-1 main'de; var olan kiracılar FU32 koşucusuyla; AC-10…AC-19 | Owned Objects, Repo Scope, Dependencies, Runtime Constraints, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events | E4 | plan kimliği yok | plan satırı yok |
 | DL-3 | DL-1'den bağımsız — sayım: FU35-4…6; kapı FU32 DL-3 main'de ve DL-2 main'de; AC-20 | Repo Scope, Dependencies, Authorization Convention, Acceptance Criteria | E4 | plan kimliği yok | plan satırı yok |
 | DL-4 | DL-1'den bağımsız — geri çağırma: FU35-7…10 (RecallManagementViewer hariç); kapı FU32 DL-4 main'de ve DL-2 main'de; AC-21 | Repo Scope, Dependencies, Authorization Convention, Acceptance Criteria | E4 | plan kimliği yok | plan satırı yok |
-| DL-5 | DL-1'den bağımsız — satın alma: FU35-11a / 11b (ProcurementManager, birleşim); kapı FU33 DL-2 main'de ve DL-2 main'de; K-4; AC-22 | Repo Scope, Dependencies, Runtime Constraints, Authorization Convention, Acceptance Criteria | E4 | plan kimliği yok | plan satırı yok |
-| DL-6 | DL-1'den bağımsız — yük planlama: FU35-12 (LoadPlanner); kapı FU34 DL-1 main'de ve DL-2 main'de; K-4; AC-23 | Repo Scope, Dependencies, Authorization Convention, Acceptance Criteria | E4 | plan kimliği yok | plan satırı yok |
+| DL-5 | DL-1'den bağımsız — satın alma: FU35-11a / 11b (ProcurementManager, birleşim); kapı FU33 DL-2 main'de ve DL-2 main'de; K-7; AC-22 | Repo Scope, Dependencies, Runtime Constraints, Authorization Convention, Acceptance Criteria | E4 | plan kimliği yok | plan satırı yok |
 
-DL-1 bu paketin çekirdek dilimidir; öteki dilimler başka bir düzeneğe (FU32 tablosu) dayandığı için DL-1'den bağımsızdır. Paket tek «onayla» sözü
+DL-1 bu paketin çekirdek dilimidir; öteki dilimler başka bir düzeneğe (FU32 tablosu) dayandığı için DL-1'den bağımsızdır. Rev 1.0'ın DL-6'sı
+(`LoadPlanner`) rev 1.1'de kaldırıldı (F-7, K-4); bu tabloda yoktur ve gönderilemez. Paket tek «onayla» sözü
 ve tek CT-APR-01 satırıyla onaylanır; dilim başına onay yoktur. Her ürün iş notu `Kapsanan dilim:` satırıyla tek dilim taşır.
 
 ## Sıra
 
 1. Paket onayı (CT-APR-02 → «onayla» → K-1 kaydı, sonra CT-APR-01).
-2. DL-1 hemen (FU32'yi beklemez) → Auth yayını pilot ve canlıda → AC-9 ölçümü → FU07 DL-2 manifesti (MDM kulesinin işi).
-3. FU32 DL-1 main'e girince DL-2; ortam başına koşucu DryRun / Apply.
-4. DL-3, DL-4, DL-5, DL-6 her biri kendi rolü main'e girince ve DL-2'den sonra (tablo satırları DL-2'nin test iskeletini kullanır); aralarında sıra yok.
+2. DL-1 hemen (FU32'yi beklemez) → Auth yayını pilot ve canlıda → AC-9 (i) yapı kanıtı (pilot ve canlı) → FU07 DL-2 manifesti pilotta (MDM
+   kulesinin işi) → AC-9 (ii) Viewer ölçümü pilotta → FU07 DL-2 manifesti canlıda. Canlıda kiracı yaratılmaz.
+3. K-7 sözü ve FU32 DL-1 main'e girince DL-2; ortam başına koşucu DryRun / Apply.
+4. DL-3, DL-4, DL-5 her biri kendi rolü main'e girince ve DL-2'den sonra (tablo satırları DL-2'nin test iskeletini kullanır); aralarında sıra yok.
+   `LoadPlanner` yalnız K-4 = evet olursa, sonraki revizyonla.
 5. K-3 (reçete) bir üretim rol paketi rolü adlandırınca dar revizyon.
 
 ## Açık kararlar
@@ -589,19 +629,45 @@ ve tek CT-APR-01 satırıyla onaylanır; dilim başına onay yoktur. Her ürün 
 | Dilim | Engelleyen açık karar / bağımlılık |
 |---|---|
 | DL-1 | Kod kapısı (AC-25); K-5 (yalnız kabul için) |
-| DL-2 | Kod kapısı; FU32 DL-1 main'de (AC-10); K-5 (yalnız kabul için) |
-| DL-3 | Kod kapısı; DL-2 main'de; FU32 DL-3 main'de |
-| DL-4 | Kod kapısı; DL-2 main'de; FU32 DL-4 main'de; AC-21 başlangıç ölçümü |
-| DL-5 | Kod kapısı; DL-2 main'de; FU33 DL-2 main'de; K-4; AC-22 başlangıç ölçümü |
-| DL-6 | Kod kapısı; DL-2 main'de; FU34 DL-1 main'de; K-4 |
+| DL-2 | Kod kapısı; FU32 DL-1 main'de (AC-10); K-7; K-5 (yalnız kabul için) |
+| DL-3 | Kod kapısı; DL-2 main'de; FU32 DL-3 main'de; K-7 |
+| DL-4 | Kod kapısı; DL-2 main'de; FU32 DL-4 main'de; K-7; AC-21 başlangıç ölçümü |
+| DL-5 | Kod kapısı; DL-2 main'de; FU33 DL-2 main'de; K-7; AC-22 başlangıç ölçümü |
 
 **Kararlar:**
 
 | # | Konu | Seçenekler | CT önerisi (karar değil) | Sahip | Ne zamandan önce |
 |---|---|---|---|---|---|
 | K-1 | Kayıt satırı (registry) `MOD-0018-FU35` | (a) satır açılır (FU32 / FU33 / FU34 satırları `module-id-registry.md:96-98` biçimi, durum `draft`) · (b) şimdilik açılmaz | **(a)**, ayrı commit, onay satırından önce (FU33 K-5 / MOD-0033-FU05 K-1 emsali); kimlik ön kontrolü satırsız da geçer | MOD-0018 sahibi; yazan CT · Auth | CT-APR-01 onay satırı |
-| K-2 | FU07 tanımlayıcı uçları için Platform güvenilir kapsam listesi | (a) bu pakette değil; ölçüm MDM kulesine bulgu olarak gider, Platform değişikliği (üç anahtar, 38 → 41, ortam çiftleri) ayrı XMC-001 işi · (b) bu pakete Platform dilimi eklenir · (c) hiçbir şey | **(a):** K-16 Platform istemez (Runtime Constraints 4); eksik FU07'nin Enforced kiracıdaki kapısıdır ve FU07 DL-1 main'de zaten bu durumda | MOD-0018 sahibi (Platform listesi sahibi); bilgi MDM kulesi | FU07 DL-2 canlı yayını |
+| K-2 | FU07 tanımlayıcı uçları için Platform güvenilir kapsam listesi | (a) bu pakette değil; ölçüm MDM kulesine bulgu olarak gider, Platform değişikliği (üç anahtar, 38 → 41, ortam çiftleri) ayrı XMC-001 işi · (b) bu pakete Platform dilimi eklenir · (c) hiçbir şey | **(a):** K-16 Platform istemez (Runtime Constraints 4); eksik FU07'nin Enforced kiracıdaki kapısıdır ve FU07 DL-1 main'de zaten bu durumda. **Bilgi — bu paketin kapsamını etkilemez** (rev 1.1, F-8) | MOD-0290-FU07 / MDM sahibi ve Platform sahibi | FU07 DL-2 canlı yayını |
 | K-3 | Reçete / BOM rolü satırı | (a) bir üretim rol paketi rolü adlandırınca bu paketin dar revizyonu yeni dilimle satırı ekler, yazan CT · Auth · (b) şimdi TBD rolle satır ayrılır · (c) üretim rol paketi kendi Auth işinde yazar | **(a):** rol yok, kural rolsüz yazılamaz; tek yöntem korunur | MOD-0018 sahibi; bilgi üretim modülü sahibi | Üretim rol paketinin onayı |
-| K-4 | Servisi bugün ürün ana verisini çağırmayan rollerin satırı (`ProcurementManager`, `LoadPlanner`) ve aile eşlemesi (sayım ve geri çağırma "stok"; `RecallManagementViewer` hariç) | (a) şimdi yaz (sözün dört ailesi; salt okuma, iki hak şartı) · (b) yalnız servisi çağıran rollere; öbürleri servis çağırınca | **(a):** anahtar salt okumadır ve iki hakla sınırlıdır; servis çağırmaya başladığı gün rol hazırdır. Ölçüm bilgisi: Procurement `Permissive` (`DependencyInjection.cs:70-72`), SupplyChain 0 çağrı | MOD-0018 sahibi | DL-5 / DL-6 kodu |
-| K-5 | Her dilimin kod kabulünden önce security-agent incelemesi | (a) DL-1 ve DL-2 için evet · (b) her dilim için · (c) hayır | **(a):** DL-1 Viewer sınırını, DL-2 yeni düzeneğin ilk ürün sağlayıcısını değiştirir; DL-3…DL-6 aynı düzenekte satırdır | MOD-0018 sahibi | DL-1 ve DL-2 kabulü |
+| K-4 | `LoadPlanner` (`routing-load-planning`) `mdm.product-master.read` satırı alır mı? (rev 1.1, F-7: sahibe açık soru; `ProcurementManager` kapsamda kalır, sahip "satın alma"yı adıyla söyledi — ölçüm: Procurement bugün `Permissive`, çağrı yok, `DependencyInjection.cs:70-72`) | (a) hayır, şimdilik · (b) evet: sonraki revizyonla yeni dilim (kapı FU34 DL-1 main'de) | **(a):** FU34 YY-2 (:95-96) şablonun yalnız modülün anahtarlarını taşımasını ister; SupplyChain ürün ana verisini çağırmaz (`services/Diten.SupplyChainService/src`'de 0 eşleşme); sevkiyat ailesini `ShippingPlanner` (FU35-2) zaten karşılar. Bu pakette `LoadPlanner` dilimi yoktur | MOD-0018 sahibi | Yalnız (b) seçilirse: o revizyonun onayı |
+| K-5 | Her dilimin kod kabulünden önce security-agent incelemesi | (a) DL-1 ve DL-2 için evet · (b) her dilim için · (c) hayır | **(a):** DL-1 Viewer sınırını, DL-2 yeni düzeneğin ilk ürün sağlayıcısını değiştirir; DL-3…DL-5 aynı düzenekte satırdır | MOD-0018 sahibi | DL-1 ve DL-2 kabulü |
 | K-6 | `mdm.product-identifiers.read` operasyonel rollere (ve FU07 §14 `ProductDataSteward` sütunu) | (a) şimdi değil · (b) yalnız `ProductDataSteward` (ürün profili `DedicatedRoles`, ayrı FU) · (c) ikisi | **(a):** söz yalnız `mdm.product-master.read` içindi; Steward sütunu FU07 AK-6 ölçümünde ayrıca sorulur | MOD-0018 sahibi; bilgi MDM kulesi | FU07 DL-2 istemi |
+| K-7 | FU32'nin fiziksel silme istisnası (FU32 :648-651, "C-1…C-13'ün hepsi", "İstisna yalnız bu yollar içindir") FU35 satırlarına genişler mi? (rev 1.1, F-6) | (a) evet: FU35-1…FU35-11b aynı kuralla (silmeden önce `IRoleAuditRecorder` satırı, sonra fiziksel silme) · (b) hayır: FU35 satırları için soft delete ya da başka yol (FU32 düzeneğinin değişmesi gerekir) | **(a):** aynı kural tablosunun satırları, aynı düzenek, aynı denetim; ayrı bir silme yolu ikinci kopya olurdu | Auth sahibi (MOD-0018 sahibi) | DL-2 (ve DL-3…DL-5) kodu |
+
+## Revizyon notu — rev 1.1 (2026-12-21)
+
+Girdi: rev 1.0 (sha256 `40a479ac57e6798820f379d20314927c2a6fb52678ba9f51b8ea0b1c57c6e821`, commit `bc5690062`, 607 satır) ve bağımsız incelemesi
+`docs/records/reviews/MOD-0018-FU35/2026-12-21-40a479ac.md` (KOŞULLU; 2 ORTA, 6 DÜŞÜK; `reviews.tsv` satırı `d33c498b7`). Her bulgu CT'nin bulgu
+başına kararıyla kapatıldı. Yük penceresi: derleme ve test koşulmadı; yeni atıflar (`EntitlementPermissionSyncService.cs:338-412`,
+`EntitlementPermissionSyncServiceTests.cs:3032`, FU32 :648-651 ve :690-695) bu yazımda `sed -n` / `grep -n` ile ölçüldü. Karar kaydı ve
+keşif değişmedi. **Rev 1.1 onaysızdır; yeni sha256'sı üzerinde dar bir bağımsız kontrol (CT-APR-02) gerekir.**
+
+| Bulgu | Önem | CT kararı → değişiklik | Satır (rev 1.1) |
+|---|---|---|---|
+| F-1 — AC-9 yanlışlanamaz; canlı kiracı yaratımı adsız | ORTA | AC-9 iki parçaya ayrıldı: (i) pilot ve canlı Auth yapısında DL-1 commit'inin sürüm / imaj kaydı, ölçeni adlandırır; (ii) anlamlı Viewer ölçümü yalnız pilotta, FU07 DL-2 manifesti pilota girdikten sonra ve canlı manifestten önce; canlıda kiracı yaratılmaz, pilot test kiracısını pilot ortam sahibi yalnız kendi sözüyle yaratır. FU07 kapısının bu paketteki okuması Dependencies'e, Sıra adım 2'ye ve DL-1 dilim satırına yazıldı | 203, 211, 420-426, 503, 605, 618-619 |
+| F-2 — AC-3'ün ilk sabotajına ulaşılmaz | ORTA | `SelectForRole` seçeneği çıkarıldı; yalnız ürün profili Viewer planı (`:759-769`) kaldı, `mdm.items.read` ve öteki okumaları da düşürdüğü notuyla; neden (`:371-374` → `:389-399`, genel döngü `:402-410`'a ulaşılmaz) yazıldı. Bütün AC sabotajları yeniden denetlendi; değişenler: AC-7 (ulaşılan test adlandırıldı), AC-15 ve AC-16 ("dilim başında ölçülür"), genel ulaşılabilirlik kuralı | 386-390, 399-405, 413-417, 443-450 |
+| F-3 — AC-20 / AC-21'de AC-14 karşılığı yok | DÜŞÜK | İki maddeye `RoleGrantProfileSync` çatışmazlığı eklendi; sabotaj kopyanın silme planındaki kaynak şartı (FU32 :694-695), yeri dilim başında ölçülür | 464-474 |
+| F-4 — teslim kaydı kapsam ölçümünü kızartır | DÜŞÜK | Seçilen yol: teslim kaydı yolu (`docs/records/**`) ölçümden açıkça dışlanır; ölçüm komutu `':(exclude)docs/records'` ile; Repo Scope, AC-6 ve AC-24 aynı kuralı kullanır | 130-132, 411-412, 482-483 |
+| F-5 — AC-4 (i) yanlış atıf | DÜŞÜK | "AC-3'teki dört anahtarlı beyan" | 406 |
+| F-6 — fiziksel silme istisnası K satırsız genişliyor | DÜŞÜK | K-7 eklendi (sahip Auth sahibi; CT önerisi (a): aynı kural satırları, aynı düzenek, aynı denetim; DL-2'den önce); Runtime Constraints "Fiziksel silme" yeniden yazıldı; DL-2…DL-5 kapılarına ve Ready-for-dev'e K-7 | 278-281, 533, 620, 632-635, 647 |
+| F-7 — K-4 en az yetkiye aykırı; FU35-12 YY-2 ile çelişiyor | DÜŞÜK | `ProcurementManager` kapsamda kalır (sahip "satın alma"yı adıyla söyledi; ölçüm: Procurement `Permissive`, çağrı yok). `LoadPlanner` sahibe açık soru (K-4, CT önerisi: şimdilik hayır — FU34 YY-2, SupplyChain'de çağıran yok, `ShippingPlanner` FU35-2 sevkiyatı karşılar). DL-6, FU35-12 ve AC-23 kaldırıldı (dilim tablosunda yok, gönderilemez); `consumer_module`'den MOD-0185 çıktı | 16, 32-33, 166, 209, 350-355, 366-367, 478, 523, 576, 611-612, 622, 644 |
+| F-8 — K-2 sahibi doğrulanmamış | DÜŞÜK | Sahip "MOD-0290-FU07 / MDM sahibi ve Platform sahibi"; "bilgi — bu paketin kapsamını etkilemez" işareti | 212, 575, 642 |
+
+**Sayılar.** Bulgu 8/8 kapandı (2 ORTA, 6 DÜŞÜK). Dilim 6 → 5 (DL-6 kaldırıldı). AC: 26 numara korunur, AC-23 kaldırıldı (25 etkin); değişen AC:
+AC-3, AC-4, AC-6, AC-7, AC-9, AC-15, AC-16, AC-20, AC-21, AC-24. Açık karar 6 → 7 (K-7 yeni; K-2 sahibi ve K-4 konusu değişti).
+
+**Ölçülemeyenler.** Testler koşulmadı; sabotaj hükümleri kod okumasıyla verildi. FU32 DL-1 / DL-3 / DL-4 ve FU33 DL-2 kodu yoktur: AC-12,
+AC-13, AC-15, AC-16, AC-17, AC-20 / AC-21 kopya kaynak şartı ve AC-22'nin hedef satırları dilim başında ölçülür. Pilot ortam sahibinin kim
+olduğu ve pilotta uygun kiracı bulunup bulunmadığı ölçülmedi.
