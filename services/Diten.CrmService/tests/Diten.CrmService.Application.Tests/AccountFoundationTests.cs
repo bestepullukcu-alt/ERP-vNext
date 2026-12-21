@@ -88,7 +88,7 @@ public sealed class AccountFoundationTests
         var owned = new Account { TenantId = TenantB, AccountCode = "ACC-1", AccountName = "OtherTenant" };
         accounts.Items.Add(owned);
 
-        var handler = new GetAccountByIdHandler(Tenant(TenantA), accounts, new FakeExternalRefRepo(), new FakeAttrRepo());
+        var handler = new GetAccountByIdHandler(Tenant(TenantA), accounts, new FakeExternalRefRepo(), new FakeAttrRepo(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var response = await handler.Handle(new GetAccountByIdQuery(owned.Id), default);
 
         Assert.False(response.IsSuccessful);
@@ -162,7 +162,7 @@ public sealed class AccountFoundationTests
         Assert.True(acc.IsDeleted);
         Assert.NotNull(acc.DeletedAt);
 
-        var read = new GetAccountByIdHandler(Tenant(TenantA), accounts, new FakeExternalRefRepo(), new FakeAttrRepo());
+        var read = new GetAccountByIdHandler(Tenant(TenantA), accounts, new FakeExternalRefRepo(), new FakeAttrRepo(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var readResponse = await read.Handle(new GetAccountByIdQuery(acc.Id), default);
         Assert.False(readResponse.IsSuccessful);
         Assert.Equal(404, readResponse.StatusCode);

@@ -132,7 +132,7 @@ public sealed class AccountContactLinkTests
     {
         var f = new Fixture(TenantA);
         await f.Link(TenantA).Handle(Cmd(f.Account.Id, f.Contact.Id, primary: true), default);
-        var h = new ListContactsForAccountHandler(Tenant(TenantA), f.Accounts, f.Contacts, f.Links);
+        var h = new ListContactsForAccountHandler(Tenant(TenantA), f.Accounts, f.Contacts, f.Links, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var r = await h.Handle(new ListContactsForAccountQuery(f.Account.Id), default);
         Assert.True(r.IsSuccessful);
         Assert.Single(r.Data!);
@@ -145,7 +145,7 @@ public sealed class AccountContactLinkTests
     {
         var f = new Fixture(TenantA);
         await f.Link(TenantA).Handle(Cmd(f.Account.Id, f.Contact.Id), default);
-        var h = new ListAccountsForContactHandler(Tenant(TenantA), f.Accounts, f.Contacts, f.Links);
+        var h = new ListAccountsForContactHandler(Tenant(TenantA), f.Accounts, f.Contacts, f.Links, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var r = await h.Handle(new ListAccountsForContactQuery(f.Contact.Id), default);
         Assert.True(r.IsSuccessful);
         Assert.Single(r.Data!);
@@ -163,7 +163,7 @@ public sealed class AccountContactLinkTests
         Assert.True(dr.IsSuccessful);
         Assert.True(f.Links.Items[0].IsDeleted);
 
-        var h = new ListContactsForAccountHandler(Tenant(TenantA), f.Accounts, f.Contacts, f.Links);
+        var h = new ListContactsForAccountHandler(Tenant(TenantA), f.Accounts, f.Contacts, f.Links, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var r = await h.Handle(new ListContactsForAccountQuery(f.Account.Id), default);
         Assert.Empty(r.Data!);
     }
@@ -174,7 +174,7 @@ public sealed class AccountContactLinkTests
         var f = new Fixture(TenantA);
         await f.Link(TenantA).Handle(Cmd(f.Account.Id, f.Contact.Id), default);
         var linkId = f.Links.Items[0].Id;
-        var h = new GetAccountContactLinkByIdHandler(Tenant(TenantB), f.Links);
+        var h = new GetAccountContactLinkByIdHandler(Tenant(TenantB), f.Links, f.Accounts, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var r = await h.Handle(new GetAccountContactLinkByIdQuery(f.Account.Id, linkId), default);
         Assert.Equal(404, r.StatusCode);
     }

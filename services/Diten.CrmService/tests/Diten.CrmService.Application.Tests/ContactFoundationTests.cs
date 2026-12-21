@@ -147,7 +147,7 @@ public sealed class ContactFoundationTests
         Assert.True(c.IsDeleted);
         Assert.NotNull(c.DeletedAt);
 
-        var read = await new GetContactByIdHandler(Tenant(TenantA), contacts, new FakeContactRefRepo()).Handle(new GetContactByIdQuery(c.Id), default);
+        var read = await new GetContactByIdHandler(Tenant(TenantA), contacts, new FakeContactRefRepo(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance).Handle(new GetContactByIdQuery(c.Id), default);
         Assert.False(read.IsSuccessful);
         Assert.Equal(404, read.StatusCode);
     }
@@ -159,7 +159,7 @@ public sealed class ContactFoundationTests
         var owned = new Contact { TenantId = TenantB, FirstName = "Other", LastName = "Tenant", DisplayName = "Other Tenant", ContactType = "doctor", Status = "active" };
         contacts.Items.Add(owned);
 
-        var response = await new GetContactByIdHandler(Tenant(TenantA), contacts, new FakeContactRefRepo()).Handle(new GetContactByIdQuery(owned.Id), default);
+        var response = await new GetContactByIdHandler(Tenant(TenantA), contacts, new FakeContactRefRepo(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance).Handle(new GetContactByIdQuery(owned.Id), default);
         Assert.False(response.IsSuccessful);
         Assert.Equal(404, response.StatusCode);
     }
@@ -173,7 +173,7 @@ public sealed class ContactFoundationTests
 
         var response = await new ListContactsHandler(
                 Tenant(TenantA), contacts, new FakeLinkRepo(),
-                new Territory.FakeAccountTerritoryAssignmentRepo(), new Territory.FakeTerritoryModelRepo())
+                new Territory.FakeAccountTerritoryAssignmentRepo(), new Territory.FakeTerritoryModelRepo(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance)
             .Handle(new ListContactsQuery(null, 1, 25), default);
         Assert.True(response.IsSuccessful);
         Assert.Single(response.Data!.Items);
@@ -185,7 +185,7 @@ public sealed class ContactFoundationTests
         => new(Tenant(tenant), contacts, new FakeContactRefRepo(), new FakeLinkRepo(), new FakeAccountRepo(),
             reader ?? new NullContactConsentPreferenceReader(),
             new Territory.FakeAccountTerritoryAssignmentRepo(), new Territory.FakeTerritoryModelRepo(),
-            NullLogger<GetContactOverviewHandler>.Instance);
+            NullLogger<GetContactOverviewHandler>.Instance, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
 
     [Fact]
     public async Task Overview_Has_Empty_LinkedAccounts_In_FU01()

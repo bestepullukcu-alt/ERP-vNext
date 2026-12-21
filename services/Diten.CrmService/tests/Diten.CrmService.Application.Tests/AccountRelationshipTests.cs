@@ -166,7 +166,7 @@ public sealed class AccountRelationshipTests
     {
         var f = new Fixture(TenantA);
         await f.Create(TenantA).Handle(Cmd(f.A.Id, f.B.Id, "served-by"), default);
-        var h = new ListRelationshipsForAccountHandler(Tenant(TenantA), f.Accounts, f.Rels, f.Metadata);
+        var h = new ListRelationshipsForAccountHandler(Tenant(TenantA), f.Accounts, f.Rels, f.Metadata, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var r = await h.Handle(new ListRelationshipsForAccountQuery(f.A.Id), default);
         var row = Assert.Single(r.Data!);
         Assert.Equal("direct", row.DisplayDirection);
@@ -179,7 +179,7 @@ public sealed class AccountRelationshipTests
     {
         var f = new Fixture(TenantA);
         await f.Create(TenantA).Handle(Cmd(f.A.Id, f.B.Id, "served-by"), default);
-        var h = new ListRelationshipsForAccountHandler(Tenant(TenantA), f.Accounts, f.Rels, f.Metadata);
+        var h = new ListRelationshipsForAccountHandler(Tenant(TenantA), f.Accounts, f.Rels, f.Metadata, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var r = await h.Handle(new ListRelationshipsForAccountQuery(f.B.Id), default);
         var row = Assert.Single(r.Data!);
         Assert.Equal("inverse", row.DisplayDirection);
@@ -196,7 +196,7 @@ public sealed class AccountRelationshipTests
         var del = new DeleteAccountRelationshipHandler(Tenant(TenantA), f.Rels, new NoopAudit());
         await del.Handle(new DeleteAccountRelationshipCommand(f.A.Id, id), default);
         Assert.True(f.Rels.Items[0].IsDeleted);
-        var h = new ListRelationshipsForAccountHandler(Tenant(TenantA), f.Accounts, f.Rels, f.Metadata);
+        var h = new ListRelationshipsForAccountHandler(Tenant(TenantA), f.Accounts, f.Rels, f.Metadata, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var r = await h.Handle(new ListRelationshipsForAccountQuery(f.A.Id), default);
         Assert.Empty(r.Data!);
     }
@@ -207,7 +207,7 @@ public sealed class AccountRelationshipTests
         var f = new Fixture(TenantA);
         await f.Create(TenantA).Handle(Cmd(f.A.Id, f.B.Id), default);
         var id = f.Rels.Items[0].Id;
-        var h = new GetAccountRelationshipByIdHandler(Tenant(TenantB), f.Rels);
+        var h = new GetAccountRelationshipByIdHandler(Tenant(TenantB), f.Rels, f.Accounts, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var r = await h.Handle(new GetAccountRelationshipByIdQuery(f.A.Id, id), default);
         Assert.Equal(404, r.StatusCode);
     }
