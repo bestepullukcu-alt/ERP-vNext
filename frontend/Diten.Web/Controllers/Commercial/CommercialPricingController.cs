@@ -539,6 +539,52 @@ public sealed class CommercialPricingController : CrmGatewayProxy
         return Ok(new { data = new { available = items is not null, items = items?.Select(c => new Option(c.Id, c.Name, c.CountryCode)) ?? [] } });
     }
 
+    /// <summary>PL-CUR — the keys that may read the currency list: the price list and FX rate pages (read, the forms, the import).</summary>
+    public static readonly IReadOnlyList<string> CurrencyKeys = [ListsRead, ListsCreate, ListsUpdate, ListsImport, FxRead, FxCreate, FxUpdate];
+
+    /// <summary>The Platform's tenant-readable currency list: the published Business Reference Data set <c>currency-minor-units</c>
+    /// (ISO 4217) — the same read the legal entity screen uses (<c>/api/lookups/reference/currencies</c>, LoginOnly).</summary>
+    public const string CurrenciesPath = "/api/lookups/reference/currencies";
+
+    /// <summary>
+    /// PL-CUR — the currencies of the price list / FX rate forms and filters (value = the ISO code, text = its name). The list
+    /// is the Platform's; nothing is added or kept here. Unreadable (network, a refusal, no published code) → <c>available =
+    /// false</c> with no items: the page locks the field and never falls back to free text.
+    /// </summary>
+    [HttpGet("api/lookups/currencies")]
+    public async Task<IActionResult> Currencies(CancellationToken ct)
+    {
+        if (!HasAny(CurrencyKeys.ToArray())) return Denied();
+        using var response = await SendGatewayAsync(HttpMethod.Get, CurrenciesPath, null, ct);
+        var items = response is { IsSuccessStatusCode: true } ? CurrenciesOf(await response.Content.ReadAsStringAsync(ct)) : null;
+        return Ok(new { data = new { available = items is { Count: > 0 }, items = (IEnumerable<Option>?)items ?? [] } });
+    }
+
+    /// <summary>Static, so MVC never treats it as an action: the ISO codes (three capital letters, each once, by code) of the
+    /// Platform answer (<c>{ data: [ { code, name } ] }</c> or a bare array); null when it is not such an answer.</summary>
+    public static IReadOnlyList<Option>? CurrenciesOf(string json)
+    {
+        try
+        {
+            var root = JsonNode.Parse(json);
+            var array = root as JsonArray ?? (root is JsonObject o ? o["data"] as JsonArray ?? (o["data"] as JsonObject)?["items"] as JsonArray : null);
+            if (array is null) return null;
+            static string? S(JsonNode? n) => n is JsonValue v && v.TryGetValue<string>(out var s) ? s?.Trim() : null;
+            return array.OfType<JsonObject>()
+                .Select(x => (Code: (S(x["code"]) ?? S(x["value"]) ?? string.Empty).ToUpperInvariant(), Name: S(x["name"])))
+                .Where(x => x.Code.Length == 3 && x.Code.All(c => c is >= 'A' and <= 'Z'))
+                .GroupBy(x => x.Code, StringComparer.Ordinal)
+                .Select(g => g.First())
+                .OrderBy(x => x.Code, StringComparer.Ordinal)
+                .Select(x => new Option(x.Code, string.IsNullOrWhiteSpace(x.Name) ? x.Code : x.Name!, null))
+                .ToList();
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
     /// <summary>The products: product-master v1.1 <c>searchStockableItems?status=Active</c> (a Retired SKU is never offered; the
     /// CRM refuses it anyway) — product SKUs only.</summary>
     [HttpGet("api/lookups/skus")]

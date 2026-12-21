@@ -297,7 +297,9 @@ process.stdout.write(JSON.stringify(out));")!;
         foreach (var id in new[] { "pr-step-1", "pr-step-2", "pr-step-3", "pr-counts", "pr-diff-counts", "pr-convert", "pr-col-gtin" }) Assert.Contains("id=\"" + id + "\"", view);
         Assert.Contains("id=\"pr-col-gtin\" disabled", view);                                               // GTIN matching is off …
         Assert.Contains("@Localizer[\"GtinOffNote\"]", view);                                                // … and said in words
-        Assert.Contains("id=\"pr-currency\" maxlength=\"3\" required", view);                               // AC-LIST-4: the currency is required
+        // AC-LIST-4: the currency is required — PL-CUR: chosen from the published list (a select), never typed
+        Assert.Contains("<label class=\"form-label\" for=\"pr-currency\">@Localizer[\"CurrencyLabel\"] <span class=\"text-danger\">*</span></label>", view);
+        Assert.Contains("<select class=\"form-select\" id=\"pr-currency\"", view);
         if (RunNode("process.stdout.write('ok')") is null) return;
         var node = RunNode(Core() + @"
 const words = { Imp_matched: 'm{0}', Imp_unmatched: 'u{0}', Imp_retired: 'r{0}', Imp_duplicate: 'd{0}', Imp_invalidPrice: 'i{0}' };
@@ -569,6 +571,168 @@ process.stdout.write(JSON.stringify({ s: s, none: none, done: done }));")!;
         }
     }
 
+    // ═══ 9 · PL-CUR — the currency is chosen from the published Business Reference Data list ══════════════════════
+
+    private const string PlatformCurrencies =
+        "{\"isSuccessful\":true,\"data\":[{\"code\":\"USD\",\"name\":\"US Dollar\",\"value\":\"USD\"},{\"code\":\"TRY\",\"name\":\"Turkish Lira\",\"value\":\"TRY\"},"
+        + "{\"code\":\"uzs\",\"name\":\"Uzbekistani Som\",\"value\":\"UZS\"},{\"code\":\"TRY\",\"name\":\"again\",\"value\":\"TRY\"},{\"code\":\"X1\",\"name\":\"bad\",\"value\":\"X1\"}]}";
+
+    [Fact]
+    public async Task D17_the_currency_proxy_reads_the_platform_brd_list_with_a_page_key_and_never_without_one()
+    {
+        // every key of the price list and FX rate pages opens it, each alone …
+        foreach (var key in CommercialPricingController.CurrencyKeys)
+        {
+            var (gw, c) = Arrange([key], answer: PlatformCurrencies);
+            var result = await c.Currencies(CancellationToken.None);
+            Assert.Equal(200, Status(result));
+            Assert.Equal(("GET", "/api/lookups/reference/currencies"), (gw.Calls.Single().Method, gw.Calls.Single().Path));
+            var data = WebJson(((ObjectResult)result).Value).GetProperty("data");
+            Assert.True(data.GetProperty("available").GetBoolean());
+            Assert.Equal(new[] { "TRY|Turkish Lira", "USD|US Dollar", "UZS|Uzbekistani Som" },          // ISO codes once, by code, upper case
+                data.GetProperty("items").EnumerateArray().Select(i => i.GetProperty("id").GetString() + "|" + i.GetProperty("text").GetString()));
+        }
+
+        Assert.Equal(new[] { ListsRead, "commercial.price-lists.create", "commercial.price-lists.update", "commercial.price-lists.import", FxRead,
+            "commercial.fx-rates.create", "commercial.fx-rates.update" }.Order(), CommercialPricingController.CurrencyKeys.Order());
+
+        // … no page key: refused HERE, the Platform is never asked
+        var (none, refused) = Arrange([RulesRead, "commercial.pricing-rules.create"], answer: PlatformCurrencies);
+        Assert.Equal(403, Status(await refused.Currencies(CancellationToken.None)));
+        Assert.Empty(none.Calls);
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.ServiceUnavailable, "{\"errors\":[\"currency_set_unavailable\"]}")]
+    [InlineData(HttpStatusCode.Forbidden, "{}")]
+    [InlineData(HttpStatusCode.OK, "not json")]
+    [InlineData(HttpStatusCode.OK, "{\"data\":[]}")]
+    [InlineData(HttpStatusCode.OK, "{\"data\":{}}")]
+    public async Task D18_an_unreadable_or_empty_currency_list_is_said_unavailable_with_no_items(HttpStatusCode status, string answer)
+    {
+        var (_, c) = Arrange([ListsRead], answer: answer, status: status);
+        var data = WebJson(((ObjectResult)await c.Currencies(CancellationToken.None)).Value).GetProperty("data");
+        Assert.False(data.GetProperty("available").GetBoolean());
+        Assert.Empty(data.GetProperty("items").EnumerateArray());
+    }
+
+    [Fact]
+    public void D19_the_currency_route_is_the_gateway_s_and_the_four_fields_are_published_list_pickers_not_free_text()
+    {
+        var ocelot = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repo(), "gateway", "Diten.ApiGateway", "ocelot.json"))).RootElement.GetProperty("Routes").EnumerateArray()
+            .Select(r => (Path: r.GetProperty("UpstreamPathTemplate").GetString()!, Methods: r.TryGetProperty("UpstreamHttpMethod", out var m) ? m.EnumerateArray().Select(x => x.GetString()!.ToUpperInvariant()).ToList() : []));
+        Assert.Contains(ocelot, r => r.Methods.Contains("GET") && Regex.IsMatch(CommercialPricingController.CurrenciesPath,
+            "^" + Regex.Replace(Regex.Escape(r.Path), @"\\\{[^}]+\}", "[^?]+") + "$", RegexOptions.IgnoreCase));
+
+        foreach (var (file, id) in new[] { ("PriceLists/_Form.cshtml", "pr-currency"), ("PriceLists/Import.cshtml", "pr-currency"), ("FxRates/_Form.cshtml", "pr-fromcur"), ("FxRates/_Form.cshtml", "pr-tocur") })
+        {
+            var view = View(file);
+            Assert.Contains("<select class=\"form-select\" id=\"" + id + "\" data-placeholder=\"@Localizer[\"CurrencyPlaceholder\"]\">", view);
+            Assert.DoesNotMatch("<input[^>]*id=\"" + id + "\"", view);
+        }
+
+        // one filler for the four fields; the filters come from the same list, not from the rows a page happened to show
+        Assert.Contains("PU.fillCurrencies(byId('pr-currency'), null)", Js("PriceLists/form.js"));
+        Assert.Contains("PU.fillCurrencies(byId('pr-currency'), list.currency)", Js("PriceLists/form.js"));
+        Assert.Contains("PU.fillCurrencies(byId('pr-currency'), null)", Js("PriceLists/import.js"));
+        Assert.Contains("PU.fillCurrencies(byId('pr-fromcur'), rate.fromCurrency)", Js("FxRates/form.js"));
+        Assert.Contains("PU.fillCurrencies(byId('pr-tocur'), rate.toCurrency)", Js("FxRates/form.js"));
+        Assert.Contains("fillSelect(byId('filterCurrency'), PU.currencyOptions(await PU.loadCurrencies())", Js("PriceLists/index.js"));
+        Assert.Contains("fillSelect(byId('filterFromCurrency'), currencies", Js("FxRates/index.js"));
+        Assert.Contains("fillSelect(byId('filterToCurrency'), currencies", Js("FxRates/index.js"));
+        Assert.DoesNotContain("seen.currency", Js("PriceLists/index.js"));
+        Assert.DoesNotContain("seen.from", Js("FxRates/index.js"));
+        Assert.Single(Regex.Matches(string.Concat(new[] { "Pricing", "PriceLists", "FxRates" }.SelectMany(d => Directory.GetFiles(Path.Combine(JsRoot(), d), "*.js")).Select(File.ReadAllText)),
+            "'/lookups/currencies'"));
+        // the FX form says the one-currency pair before the CRM does (its rule is unchanged)
+        Assert.Contains("if (body.fromCurrency === body.toCurrency) { checkPair(); alertBox(L().CurrencySameAsFrom); return; }", Js("FxRates/form.js"));
+    }
+
+    /// <summary>A proxy answer as MVC writes it (camelCase).</summary>
+    private static JsonElement WebJson(object? value) => JsonDocument.Parse(JsonSerializer.Serialize(value, new JsonSerializerOptions(JsonSerializerDefaults.Web))).RootElement;
+
+    /// <summary>The shared filler on node (pricing-ui.js as shipped): <paramref name="answer"/> is what the proxy request gives.</summary>
+    private static JsonElement? FillCurrencies(string answer, string selected)
+    {
+        if (RunNode("process.stdout.write('ok')") is null) return null;
+        var node = RunNode(Core() + @"
+globalThis.L10n = { CurrencyNotInList: 'NOT-IN-LIST', CurrencyListUnavailable: 'LIST-DOWN', CurrencyPlaceholder: 'PICK' };
+let asked = 0;
+const answer = " + answer + @";
+globalThis.PreOrdersUi.request = async (m, u) => { asked++; globalThis.lastUrl = m + ' ' + u; if (answer === 'throw') throw new Error('net'); return answer; };
+const classes = () => { const s = new Set(); return { add: (...c) => c.forEach((x) => s.add(x)), remove: (...c) => c.forEach((x) => s.delete(x)), toggle: (c, on) => (on ? s.add(c) : s.delete(c)), has: (c) => s.has(c), all: () => [...s] }; };
+const node = (id) => ({ id: id, innerHTML: '', disabled: false, textContent: '', className: '', attrs: {}, classList: classes(), listeners: {},
+    setAttribute(k, v) { this.attrs[k] = String(v); }, getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }, removeAttribute(k) { delete this.attrs[k]; },
+    addEventListener(t, f) { (this.listeners[t] = this.listeners[t] || []).push(f); }, closest() { return null; },
+    insertAdjacentElement(where, n) { this.parentNode.kids.push(n); } });
+globalThis.document.createElement = () => node('');
+const parent = { kids: [], querySelector(sel) { const m = /data-for=""([^""]+)""/.exec(sel); return this.kids.find((k) => k.attrs['data-for'] === m[1]) || null; } };
+const el = node('pr-currency'); el.parentNode = parent;
+(async () => {
+    const ok = await PU.fillCurrencies(el, " + JsonSerializer.Serialize(selected) + @");
+    const html = el.innerHTML, disabled = el.disabled;
+    const note = parent.kids[0] || { textContent: '', classList: classes() };
+    const noteText = note.textContent, tone = note.classList.all();
+    const again = await PU.fillCurrencies(el, null);
+    const options = PU.currencyOptions(await PU.loadCurrencies());
+    process.stdout.write(JSON.stringify({ ok: ok, again: again, asked: asked, url: globalThis.lastUrl, html: html, disabled: disabled, note: noteText,
+        tone: tone, options: options,
+        missing: PU.currencyMissing({ selectedOptions: [{ getAttribute: (k) => (k === 'data-missing' ? '1' : null) }] }),
+        known: PU.currencyMissing({ selectedOptions: [{ getAttribute: () => null }] }) }));
+})();");
+        return JsonDocument.Parse(node!).RootElement;
+    }
+
+    private const string ListAnswer = "{ ok: true, status: 200, body: { data: { available: true, items: [{ id: 'TRY', text: 'Turkish Lira' }, { id: 'UZS', text: 'Uzbekistani Som' }] } } }";
+
+    [Fact]
+    public void D20_the_filler_offers_code_and_name_keeps_a_saved_code_the_list_lacks_and_reads_the_list_once()
+    {
+        var known = FillCurrencies(ListAnswer, "try");
+        if (known is not { } k) return;                                                  // no node here: said in the report as not measured
+        Assert.True(k.GetProperty("ok").GetBoolean());
+        Assert.Equal(1, k.GetProperty("asked").GetInt32());                                // one read per page
+        Assert.Equal("GET /Commercial/Pricing/api/lookups/currencies", k.GetProperty("url").GetString());
+        Assert.False(k.GetProperty("disabled").GetBoolean());
+        Assert.Contains("<option value=\"UZS\">UZS — Uzbekistani Som</option>", k.GetProperty("html").GetString());
+        Assert.Contains("<option value=\"TRY\" selected>TRY — Turkish Lira</option>", k.GetProperty("html").GetString());     // "try" normalized
+        Assert.DoesNotContain("data-missing", k.GetProperty("html").GetString());
+        Assert.Equal(new[] { "TRY|TRY — Turkish Lira", "UZS|UZS — Uzbekistani Som" },
+            k.GetProperty("options").EnumerateArray().Select(o => o.GetProperty("value").GetString() + "|" + o.GetProperty("text").GetString()));
+        Assert.True(k.GetProperty("missing").GetBoolean());
+        Assert.False(k.GetProperty("known").GetBoolean());
+
+        // a saved code the published list no longer offers stays selected, marked; the value is not changed silently
+        var missing = FillCurrencies(ListAnswer, "xau")!.Value;
+        Assert.True(missing.GetProperty("ok").GetBoolean());
+        Assert.Contains("<option value=\"XAU\" data-missing=\"1\" selected>XAU — NOT-IN-LIST</option>", missing.GetProperty("html").GetString());
+        Assert.DoesNotContain(" selected>TRY", missing.GetProperty("html").GetString());
+        Assert.Equal("NOT-IN-LIST", missing.GetProperty("note").GetString());
+        Assert.Contains("text-warning", missing.GetProperty("tone").EnumerateArray().Select(x => x.GetString()));
+    }
+
+    [Theory]
+    [InlineData("{ ok: false, status: 503, body: null }")]
+    [InlineData("{ ok: true, status: 200, body: { data: { available: false, items: [] } } }")]
+    [InlineData("{ ok: true, status: 200, body: { data: { available: true, items: [] } } }")]
+    [InlineData("'throw'")]
+    public void D21_an_unreadable_list_locks_the_field_with_its_message_and_answers_false_never_free_text(string answer)
+    {
+        if (FillCurrencies(answer, "TRY") is not { } r) return;
+        Assert.False(r.GetProperty("ok").GetBoolean());
+        Assert.False(r.GetProperty("again").GetBoolean());
+        Assert.True(r.GetProperty("disabled").GetBoolean());
+        Assert.Equal("LIST-DOWN", r.GetProperty("note").GetString());
+        Assert.Contains("text-danger", r.GetProperty("tone").EnumerateArray().Select(x => x.GetString()));
+        Assert.Equal("<option value=\"TRY\" selected>TRY</option>", r.GetProperty("html").GetString());          // the saved code shown, nothing to pick
+        Assert.Empty(r.GetProperty("options").EnumerateArray());
+
+        // the three forms lock their save on that answer
+        Assert.Contains("if (!currencyReady) byId('pr-save').disabled = true;", Js("PriceLists/form.js"));
+        Assert.Contains("if (!currencyReady) byId('pr-upload').disabled = true;", Js("PriceLists/import.js"));
+        Assert.Contains("if (!currencyReady) byId('pr-save').disabled = true;", Js("FxRates/form.js"));
+    }
+
     // ── helpers ─────────────────────────────────────────────────────────────────────────────────────────────────
 
     private static JsonElement Json(object? value) => JsonDocument.Parse(JsonSerializer.Serialize(value)).RootElement;
@@ -582,9 +746,9 @@ process.stdout.write(JSON.stringify({ s: s, none: none, done: done }));")!;
         _ => null
     };
 
-    private static (FakeGateway Gateway, CommercialPricingController Controller) Arrange(string[] permissions, string? answer = null, string? body = null)
+    private static (FakeGateway Gateway, CommercialPricingController Controller) Arrange(string[] permissions, string? answer = null, string? body = null, HttpStatusCode status = HttpStatusCode.OK)
     {
-        var gateway = new FakeGateway(answer ?? "{\"data\":{}}");
+        var gateway = new FakeGateway(answer ?? "{\"data\":{}}", status);
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?> { ["GatewayUrl"] = GatewayUrl }).Build();
         var controller = new CommercialPricingController(new HttpClient(gateway), configuration, NullLogger<CommercialPricingController>.Instance);
         var claims = new List<Claim> { new("tenantId", TenantId.ToString()), new("sub", Me) };
@@ -619,7 +783,7 @@ process.stdout.write(JSON.stringify({ s: s, none: none, done: done }));")!;
         }
     }
 
-    private sealed class FakeGateway(string answer) : HttpMessageHandler
+    private sealed class FakeGateway(string answer, HttpStatusCode status = HttpStatusCode.OK) : HttpMessageHandler
     {
         public List<(string Method, string Path, string Body)> Calls { get; } = [];
 
@@ -632,7 +796,7 @@ process.stdout.write(JSON.stringify({ s: s, none: none, done: done }));")!;
                 Calls.Add((request.Method.Method, uri[GatewayUrl.Length..], body));
             }
 
-            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(answer, Encoding.UTF8, "application/json") };
+            return new HttpResponseMessage(status) { Content = new StringContent(answer, Encoding.UTF8, "application/json") };
         }
     }
 
