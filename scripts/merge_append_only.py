@@ -27,9 +27,15 @@ import tempfile
 
 
 def _lines(text: str) -> list[str]:
-    """Rows split on \\n only — the same way pack_approval.py reads them (CRLF folded, a final newline is no row)."""
-    rows = text.replace("\r\n", "\n").split("\n")
+    """Rows split on \\n only — the same way pack_approval.py reads them. Each row keeps its own bytes: a CRLF row keeps
+    its \\r (MDM-FU08 finding 2026-12-21: folding CRLF here rewrote 8 main rows of reviews.tsv). A final newline is no row."""
+    rows = text.split("\n")
     return rows[:-1] if rows and rows[-1] == "" else rows
+
+
+def _key(row: str) -> str:
+    """The row compared without its line-ending \\r; the row written is always the original."""
+    return row[:-1] if row.endswith("\r") else row
 
 
 def _read(path: str) -> list[str]:
@@ -53,11 +59,12 @@ def merge(base: list[str], ours: list[str], theirs: list[str], main: list[str] |
     otherwise our side is the first parent and stays the prefix. A row both sides added identically appears once.
     """
     n = len(base)
-    if ours[:n] != base or theirs[:n] != base:
+    keys = lambda rows: [_key(r) for r in rows]
+    if keys(ours[:n]) != keys(base) or keys(theirs[:n]) != keys(base):
         return None
     first, second = (theirs, ours) if main is not None and theirs == main else (ours, theirs)
-    added = set(first[n:])
-    return first + [row for row in second[n:] if row not in added]
+    added = set(keys(first[n:]))
+    return first + [row for row in second[n:] if _key(row) not in added]
 
 
 def _write(path: str, rows: list[str]) -> None:
@@ -98,6 +105,17 @@ def self_test() -> int:
     check("silinen eski satır reddedilir", merge(base, ["h"], base + ["m1"], None), None)
     # No main available: theirs then ours.
     check("main yoksa bizim taraf önek", merge(base, base + ["o1"], base + ["t1"], None), base + ["o1", "t1"])
+    # MDM-FU08 finding 2026-12-21: a CRLF row keeps its \r (sabotage: fold CRLF in _lines and these turn wrong).
+    check("CRLF satır \\r'sini korur", _lines("a\r\nb\n"), ["a\r", "b"])
+    crlf = ["h", "r1\r"]
+    check("main'in CRLF satırları bayt olarak kalır", merge(crlf, crlf + ["o1"], crlf + ["m1\r"], crlf + ["m1\r"]),
+          crlf + ["m1\r", "o1"])
+    # Comparison ignores the line-ending \r only; main's bytes win when one side lost a \r.
+    check("yalnız CR farkı ret değil, main baytı kalır", merge(crlf, ["h", "r1", "o1"], crlf + ["m1"], crlf + ["m1"]),
+          crlf + ["m1", "o1"])
+    check("CR dışı fark yine ret", merge(crlf, ["h", "r1 ", "o1"], crlf + ["m1"], None), None)
+    check("aynı satır CR farkıyla bir kez", merge(crlf, crlf + ["m1\r", "o1"], crlf + ["m1\r"], crlf + ["m1\r"]),
+          crlf + ["m1\r", "o1"])
 
     # End to end through git: a real conflict resolved by the driver, rows in the expected order.
     with tempfile.TemporaryDirectory() as tmp:
@@ -124,6 +142,28 @@ def self_test() -> int:
         g("checkout", "-q", "ct")
         g("merge", "-q", "--no-edit", "main")
         check("git ile uçtan uca", _read(os.path.join(tmp, "rows.tsv")), ["h", "r1", "m1", "o1"])
+
+        # The 2026-12-21 case end to end: main has CRLF rows, our branch appends an LF row; after the merge main's file
+        # is a byte prefix of ours and our row follows with its own bytes.
+        g("config", "core.autocrlf", "false")
+        rows = os.path.join(tmp, "rows.tsv")
+
+        def put(data: bytes) -> None:
+            with open(rows, "wb") as f:
+                f.write(data)
+        g("checkout", "-q", "main")
+        put(b"h\nr1\nm1\nm2\r\nm3\r\n")
+        g("commit", "-q", "-am", "main crlf")
+        g("update-ref", "refs/remotes/origin/main", "main")
+        main_bytes = b"h\nr1\nm1\nm2\r\nm3\r\n"
+        g("checkout", "-q", "ct")
+        put(b"h\nr1\nm1\no1\no2\n")
+        g("commit", "-q", "-am", "ours 2")
+        g("merge", "-q", "--no-edit", "main")
+        with open(rows, "rb") as f:
+            got = f.read()
+        check("git ile CRLF: main bayt öneki", got.startswith(main_bytes), True)
+        check("git ile CRLF: tam sonuç", got, main_bytes + b"o1\no2\n")
 
     print(f"merge_append_only self-test: {cases}/{cases} geçti")
     return 0
