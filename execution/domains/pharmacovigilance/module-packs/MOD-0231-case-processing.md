@@ -9,7 +9,7 @@ entity_base: EntityBase
 status: ready-for-dev
 build_gate: open
 operational_runtime_gate: closed
-owner: TBD
+owner: AT
 branch: feature/pvg/mod-0231-build-test-governance
 started: 2026-08-04
 target: TBD
@@ -51,6 +51,51 @@ Blueprint / DCP-004 context:
 | Upstream dependency | MOD-0230 Case Intake & Triage |
 | Downstream consumer | MOD-0234 Signal Management |
 | Regulated-data posture | PHI/PII-sensitive, audit-grade, workflow/evidence-gated |
+
+## Accepted ownership and preparation policy — 2026-12-21
+
+Ali accepted M104-OWN, M104-GAP and M104-GATE as proposed in
+`docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-04-CASE-PROCESSING.md`
+@`0c0e06095aee6e5f64bccfefda1b55fa502d4946`
+(SHA-256 `90e1530ce4d23444c401283c76f79d02ccdac440892eba4388c68d112a9d9074`).
+The accepted proposals are business/preparation policy, not version-bound pack approval.
+
+Planned acceptance record (to be committed separately by CT): `docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md`.
+It is not asserted to exist at `0c0e06095aee6e5f64bccfefda1b55fa502d4946`; CT must measure and supply its new
+commit/ref and exact bytes before formal review. The local acceptance source is pinned separately in SOURCE-PINS.json.
+
+The 2026-10-20 AT pack-owner role recorded in
+`docs/records/decisions/2026-10/pvg-plan-2026-10-19-owner-decisions-01.md` is retained.
+M104-OWN additionally assigns MOD-0231 technical/delivery accountability to the **AT role**; it does not identify a
+person, GitHub account or clinical approver. QPPV retains clinical/business policy authority; QPPV and QA persons
+and delegates remain TBD. These person mappings do not block bounded non-operational metadata preparation;
+clinical semantics and operational acceptance remain unresolved.
+
+M104-GAP selects field mapping before any new type: compare existing CaseProcessing models/results with the
+planned Case Processing Trace, Evidence Pack Requirement and Signal Handoff Summary requirements. If existing
+metadata covers a requirement, reuse it and do not create its proposed type. Absence of a separately named type is
+not evidence of missing behavior. The accepted first preparation scope proposes only the following future paths
+(three conditional metadata types and one production-contract boundary test):
+
+- `services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingTraceMetadata.cs`
+- `services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingEvidenceRequirement.cs`
+- `services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgSignalMinimumHandoffSummary.cs`
+- `services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/PvgCaseProcessingHandoffBoundaryTests.cs`
+
+These are a planning ceiling, not a present write allowlist, new acceptance criteria, or proof that three new types
+are needed. AT first proposes an explicit requirement-to-existing-field mapping, reuse/new-type decision and exact
+residual shape for review with the MOD-0234 consumer owner. New fields must not assign clinical semantics, reproduce
+PHI/PII/free text, issue audit/evidence authority, or imply queued/accepted downstream delivery from ready metadata.
+If existing source files, project files or any other paths would need edits, stop for a separate exact-path proposal;
+this note does not expand the accepted four-path preparation scope.
+
+M104-GATE retains separate independent review, first HIGH version-bound pack approval, registered work-package,
+prompt and dispatch gates before future class-library contract/test work. A later Root code GO is also required.
+No registered WP, READY row, reviewer/tool selection, approval row or passed gate is created by this note.
+The status/build gate still describe only the existing non-operational local/dev/CI class-library boundary;
+`operational_runtime_gate: closed` is unchanged. The existing 16 fields, permissions, Owned Objects, Acceptance
+Criteria, PHI/PII rules, dependency ownership and prohibited surfaces remain unchanged. No source code, runtime,
+persistence, API, UI, job, catalog, AI, grant or new operational handoff is authorized.
 
 ## Ownership and Boundaries
 
@@ -612,7 +657,34 @@ Future operational implementation test expectations must include:
 - [ ] Gateway route decision approved and assigned to integration-agent if needed.
 - [ ] Test expectations are concrete enough for implementation.
 
+## Teslim dilimleri
+
+| dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
+|---|---|---|---|---|---|
+| DL-1 | Non-operational core metadata mapping proposal | Accepted ownership and preparation policy — 2026-12-21, Owned Objects, Entity Fields, Dependencies | Static source field mapping and reviewed reuse/residual-shape recommendation; no delivered core or E5 claim | plan kimliği yok | plan satırı yok |
+| DL-2 | Conditional minimum metadata contracts proposal, depends on DL-1 mapping | Accepted ownership and preparation policy — 2026-12-21, Repo Scope, Runtime Constraints | DL-1 mapping decision then separately gated non-operational production-type build/contract evidence; not measured | plan kimliği yok | plan satırı yok |
+| DL-3 | Boundary contract-test proposal, depends on DL-1 mapping | Accepted ownership and preparation policy — 2026-12-21, Test Expectations, Failure Path to Verify | Separately gated production-contract tests, each changed guard scratch RED/original GREEN with final-source pins; not measured | plan kimliği yok | plan satırı yok |
+
+These are proposed pack-local delivery-slice labels for partitioning the accepted M104 preparation scope; no MOD,
+FU, registered WP, queue or READY identity is created. No slice is accepted, delivered or dispatchable by this table.
+DL-1 is the core of this specifically bounded non-operational preparation: mapping existing contracts and safe
+metadata. It does not authorize persistent data, operational identity/authorization/audit delivery, or a working
+runtime record; the pack's more specific non-operational boundary remains controlling. The existing code is not
+claimed to have delivered this proposed core. DL-2 reuses existing types when mapping covers the requirement and
+creates none unnecessarily; DL-3 can follow DL-1 directly when no new type is needed, otherwise tests the separately
+gated DL-2 types. The combined future write ceiling remains only the accepted three conditional metadata paths and
+one boundary-test path, not a separate expanded allowlist per slice. Every source/project/shared-file need outside
+that ceiling requires a separate proposal. Future WPs must name the subset they cover; this is not a whole-pack WP.
+
 ## Implementation Notes
+
+- Delivery-slice table preparation (2026-12-21): no prior MOD-0231 DL IDs were found in the canonical pack,
+  accepted M104 source or the PVG-M1-04 queue row at `0c0e06095aee6e5f64bccfefda1b55fa502d4946`.
+  DL-1/DL-2/DL-3 above are package-local planning proposals only. The accepted source is
+  `docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-04-CASE-PROCESSING.md`, sections 2–4;
+  it is not a supplied capability-plan row and provides no capability identifier/MVP row for this table.
+  Therefore `plan kimliği yok` / `plan satırı yok` are explicit missing-plan values, not invented plan assignments.
+  Root's external-candidate syntax check is advisory and cannot supply any formal approval or dispatch authority.
 
 - This pack is intentionally limited to the local/dev/CI build/test gate.
 - DCP-004 is `approved`; this pack can be used to start a separate non-operational class-library scaffold work
