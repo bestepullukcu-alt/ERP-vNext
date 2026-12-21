@@ -16,10 +16,27 @@ internal static class CompetitorAudit
         => new(AuditCategory.MasterData, operation, entityType, SourceModule);
 }
 
+/// <summary>
+/// The list. LEGACY (no parameter, or <c>page</c> / <c>pageSize</c>): answered exactly as before. WP-MDM-COMP-UI — a
+/// <c>start</c> or <c>length</c> makes it a CONTRACT call of the shared server-mode list (start / length / search / orderBy /
+/// orderDir; <see cref="CompetitorListContract"/>).
+/// </summary>
 public sealed record ListCompetitorProductsQuery(
     Guid? ProductId = null, string? Company = null, string? Ingredient = null, string? Market = null, string? Reimbursement = null,
-    string? Status = null, string? Q = null, string? IncludeProposed = null, int? Page = null, int? PageSize = null)
-    : IRequest<Response<CompetitorListDto>>;
+    string? Status = null, string? Q = null, string? IncludeProposed = null, int? Page = null, int? PageSize = null,
+    int? Start = null, int? Length = null, string? Search = null, string? OrderBy = null, string? OrderDir = null)
+    : IRequest<Response<CompetitorListDto>>
+{
+    public bool IsContract => Start is not null || Length is not null;
+}
+
+/// <summary>
+/// WP-MDM-COMP-UI §NE 2 — the list's export: the SAME filters, search and order as a contract call of
+/// <see cref="ListCompetitorProductsQuery"/> (and the same 400), every matching row up to <paramref name="RowCap"/> + 1 (one
+/// more than the cap, so the caller can tell "more than allowed"), with the names of our products the rows compete with.
+/// Never bound from a list request: the list cannot be turned into an unpaged read by adding a parameter.
+/// </summary>
+public sealed record ExportCompetitorProductsQuery(ListCompetitorProductsQuery Filter, int RowCap) : IRequest<Response<CompetitorExportDto>>;
 
 public sealed record GetCompetitorProductQuery(Guid Id) : IRequest<Response<CompetitorProductDto>>;
 
@@ -112,7 +129,9 @@ public sealed class CompetitorProductHandlers :
     public CompetitorProductHandlers(CompetitorProductService service) => _service = service;
 
     public Task<Response<CompetitorListDto>> Handle(ListCompetitorProductsQuery r, CancellationToken ct)
-        => _service.ListAsync(r.ProductId, r.Company, r.Ingredient, r.Market, r.Reimbursement, r.Status, r.Q, r.IncludeProposed, r.Page, r.PageSize, ct);
+        => r.IsContract
+            ? _service.ListPageAsync(r, ct)
+            : _service.ListAsync(r.ProductId, r.Company, r.Ingredient, r.Market, r.Reimbursement, r.Status, r.Q, r.IncludeProposed, r.Page, r.PageSize, ct);
 
     public Task<Response<CompetitorProductDto>> Handle(GetCompetitorProductQuery r, CancellationToken ct) => _service.GetAsync(r.Id, ct);
 
@@ -150,4 +169,36 @@ public sealed class CompetitorProductHandlers :
 
     public Task<Response<CompetitorDecisionDto>> Handle(ReviewCompetitorDecisionCommand r, CancellationToken ct)
         => _service.ReviewDecisionAsync(r.ProposalId, r.Request, ct);
+}
+
+/// <summary>
+/// WP-MDM-COMP-UI §NE 2 — the export's rows (<see cref="CompetitorProductService.ExportRowsAsync"/>) and the names of our
+/// products they compete with (the caller's tenant only — the Global Product repository is tenant-scoped; an id it cannot
+/// name stays unnamed and is written as "could not be resolved", never as the id).
+/// </summary>
+public sealed class CompetitorExportHandler : IRequestHandler<ExportCompetitorProductsQuery, Response<CompetitorExportDto>>
+{
+    private readonly CompetitorProductService _service;
+    private readonly Domain.Repositories.IGlobalProductRepository _globalProducts;
+
+    public CompetitorExportHandler(CompetitorProductService service, Domain.Repositories.IGlobalProductRepository globalProducts)
+    {
+        _service = service;
+        _globalProducts = globalProducts;
+    }
+
+    public async Task<Response<CompetitorExportDto>> Handle(ExportCompetitorProductsQuery request, CancellationToken ct)
+    {
+        var rows = await _service.ExportRowsAsync(request.Filter, request.RowCap, ct);
+        if (!rows.IsSuccessful || rows.Data is null || rows.Data.Matched > request.RowCap)
+        {
+            return rows;
+        }
+
+        var ids = rows.Data.Items.SelectMany(r => r.CompetesWithGlobalProductIds).Distinct().ToList();
+        var names = ids.Count == 0
+            ? new Dictionary<Guid, string>()
+            : (await _globalProducts.GetByIdsAsync(ids, ct)).GroupBy(p => p.Id).ToDictionary(g => g.Key, g => g.First().GlobalProductName);
+        return Response<CompetitorExportDto>.Success(rows.Data with { ProductNames = names });
+    }
 }

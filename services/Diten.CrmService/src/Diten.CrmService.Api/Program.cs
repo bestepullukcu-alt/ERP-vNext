@@ -43,7 +43,9 @@ if (!builder.Environment.IsProduction() && !string.IsNullOrWhiteSpace(devUrls))
 // grant, so a broadly-granted admin's token + its chunked access_token cookie can exceed 32 KB and the request
 // fails with HTTP 431 (seen on /CRM/Accounts server-side DataTable Ajax). Every other service and the gateway
 // already set this; CrmService used a bare UseKestrel() and was the only one still on the 32 KB default.
-builder.WebHost.UseKestrel(options => options.Limits.MaxRequestHeadersTotalSize = 64 * 1024);
+// 2026-12-18: raised again to 128 KB — a broadly-granted admin's cookies hit 431 on /CRM/Accounts at 64 KB (the same
+// request without cookies gets 401). Interim only; the durable fix is a token without one claim per permission.
+builder.WebHost.UseKestrel(options => options.Limits.MaxRequestHeadersTotalSize = 128 * 1024);
 builder.WebHost.UseIIS();
 builder.WebHost.UseIISIntegration();
 
