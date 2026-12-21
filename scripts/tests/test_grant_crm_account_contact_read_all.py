@@ -19,7 +19,7 @@ import re
 import sys
 import unittest
 import uuid
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 
 SCRIPTS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -99,6 +99,20 @@ class DryRunIsTheDefault(unittest.TestCase):
         self.assertIn("DRY-RUN", text)
         self.assertIn(grant.ACCOUNT_READ_ALL, text)
         self.assertIn(grant.CONTACT_READ_ALL, text)
+
+    def test_the_command_line_without_apply_writes_nothing(self):
+        # the CLI itself (not only run()): no --apply flag ⇒ dry-run; --apply ⇒ written
+        store = FakeStore(["Marketing"], ALL, held=[("Marketing", grant.MDM_READ)])
+        real = grant.MongoStore
+        grant.MongoStore = lambda *_: store
+        try:
+            with redirect_stdout(StringIO()):
+                self.assertEqual(0, grant.main(["--tenant", str(uuid.uuid4()), "--role", "Marketing"]))
+                self.assertEqual([], store.inserted)
+                self.assertEqual(0, grant.main(["--tenant", str(uuid.uuid4()), "--role", "Marketing", "--apply"]))
+        finally:
+            grant.MongoStore = real
+        self.assertEqual(2, len(store.inserted))
 
     def test_apply_writes_the_missing_keys_with_the_marker_then_nothing(self):
         store = FakeStore(["Marketing"], ALL, held=[("Marketing", grant.MDM_READ), ("Marketing", grant.ACCOUNT_READ_ALL)])
