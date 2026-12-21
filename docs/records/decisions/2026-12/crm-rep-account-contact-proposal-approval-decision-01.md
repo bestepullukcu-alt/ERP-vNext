@@ -66,13 +66,20 @@ Rol Yönetimi ekranından güncellendi (A05-3.1 ile aynı yol).
 - Keşfin kör noktaları (aracın kendi raporu): bu makinede olmayan dallar, commit edilmemiş işler, kayıtlı olmayan görev
   kaynakları ve paketlerin iş kapsamı okunmadı.
 
+## Sahip cevapları (2026-12-21)
+
+Açık soruların beşi sahip tarafından 2026-12-21'de cevaplandı; bu cevaplar takip paketinin kapsamına girer.
+
+| # | Soru | Karar (sahip, 2026-12-21) |
+|---|---|---|
+| A-1 | Öneriyi kim onaylar? | Temsilcinin **kendi şirketindeki bölge yöneticisi (area manager)**; pozisyondan bulunur. Şirkette bölge yöneticisi yoksa o şirketin **ülke yöneticisi (head of country)**; o da yoksa kiracının **Admin**'i. Birden çok bölgesi olan temsilci için kuralın ayrıntısı pakette ölçülerek yazılır. |
+| A-2 | Ret olunca ne olur? | Temsilciye **bildirim gider**; ret **nedeni zorunludur**. Temsilcinin öneriyi düzeltip yeniden göndermesi pakette tanımlanır. |
+| A-3 | Mükerrer denetimi yapılır mı? | **Evet**, onaydan önce: var olan kayıt ve bekleyen başka öneri aranır. Hangi alanlarla aranacağı ve onaylayana benzer kayıtların nasıl gösterileceği pakette yazılır. |
+| A-4 | Temsilci neyi önerebilir? | **Yeni kayıt ve var olan kayıtta değişiklik** (müşteri, kişi, müşteri–kişi bağı). Alan listesi pakette yazılır. |
+| A-5 | K-CC-1 dönemindeki kayıtlar geriye dönük incelenecek mi? | **Hayır.** |
+
 ## Açık sorular
 
 | # | Soru | Sahibi |
 |---|---|---|
-| A-1 | "Bölge yöneticisi" tam olarak kim: MOD-0151'deki bölge (territory) yöneticisi mi, Platform pozisyonu / hiyerarşideki üst mü? Bir temsilcinin birden çok bölgesi varsa görev kime gider? Yönetici yoksa (boş pozisyon) ne olur? | commercial-suite sahibi (TBD) |
-| A-2 | Ret olunca ne olur: temsilciye bildirim gider mi, ret nedeni zorunlu mu, temsilci öneriyi düzeltip yeniden gönderebilir mi? | commercial-suite sahibi (TBD) |
-| A-3 | Onaydan önce mükerrer denetimi: aynı hekim / kurum için var olan kayıt ya da bekleyen başka öneri aranır mı, hangi alanlarla (ad + soyad + uzmanlık + kurum)? Onaylayana benzer kayıtlar gösterilir mi? | commercial-suite sahibi (TBD) |
-| A-4 | Temsilci hangi alanları önerebilir: yalnız yeni kayıt mı, var olan kayıtta değişiklik de mi; müşteri, kişi ve bağ için alan listesi hangisi? | commercial-suite sahibi (TBD) |
-| A-5 | K-CC-1 döneminde (2026-12-10 … 2026-12-18) temsilcilerin doğrudan eklediği ya da düzenlediği kayıtlar geriye dönük incelenecek mi? | commercial-suite sahibi (TBD) |
-| A-6 | Work Center görevi ve görev kaynağı (görev kartından öneriye gidiş) Work Center / iş akışı tarafında yeni bir parça istiyorsa o parça Work Center sahibinin alanındadır (XMC-001); hangi parçanın kimde olacağı paket taslağında yazılır | commercial-suite sahibi + Work Center sahibi (TBD) |
+| A-6 | Work Center görevi ve görev kaynağı (görev kartından öneriye gidiş) Work Center / iş akışı tarafında yeni bir parça istiyorsa o parça Work Center sahibinin alanındadır (XMC-001); hangi parçanın kimde olacağı Work Center sahibine sorulur ve paket taslağında yazılır | commercial-suite sahibi + Work Center sahibi (soru gönderilecek) |
