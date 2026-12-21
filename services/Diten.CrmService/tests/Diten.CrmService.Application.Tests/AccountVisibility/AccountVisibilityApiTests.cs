@@ -140,6 +140,101 @@ public sealed class AccountVisibilityApiTests : IClassFixture<AccountVisibilityA
         Assert.Equal(HttpStatusCode.NotFound, (await Get($"/api/crm/accounts/{hidden.Id}", Token("service-caller", "crm.account.read"))).StatusCode);
     }
 
+    // ───────────────────────────── S-39 ─────────────────────────────
+
+    private const string AccountKey = "crm.account.read-all";
+    private const string ContactKey = "crm.contact.read-all";
+
+    private static readonly string[] Projections =
+    {
+        "accounts/{id}/contacts", "accounts/{id}/related-contacts", "accounts/{id}/contacts/{linkId}", "contacts/{id}/accounts",
+        "contacts/{id}/linked-accounts", "accounts/{id}/relationships", "accounts/{id}/related-accounts",
+        "accounts/{id}/relationships/{relationshipId}",
+    };
+
+    public static TheoryData<string, bool> AllRoutes()
+    {
+        var data = new TheoryData<string, bool>();
+        foreach (var route in Projections.Append("accounts/related").Append("contacts/search"))
+        {
+            data.Add(route, true);
+            data.Add(route, false);
+        }
+
+        return data;
+    }
+
+    [Theory] // S-39 · AC-22 — both keys, could not ask: every projection, accounts/related and contacts/search are 503 for
+             // an existing and a missing path id alike (the scope comes before the path record).
+    [MemberData(nameof(AllRoutes))]
+    public async Task Company_unavailable_projection_and_search_is_503(string route, bool existing)
+        => await Assert503(route, existing, AccountKey, ContactKey);
+
+    public static TheoryData<string, string, bool> SingleKeyRoutes()
+    {
+        var data = new TheoryData<string, string, bool>();
+        // only the contact key: the projections and accounts/related (tur 4 F-3)
+        foreach (var route in Projections.Append("accounts/related"))
+        {
+            data.Add(ContactKey, route, true);
+            data.Add(ContactKey, route, false);
+        }
+
+        // only the account key: contacts/search (tur 4 F-3) and the five contact-side projections (CT's mandatory addition)
+        data.Add(AccountKey, "contacts/search", true);
+        data.Add(AccountKey, "contacts/search", false);
+        foreach (var route in new[]
+                 {
+                     "contacts/{id}/accounts", "contacts/{id}/linked-accounts", "accounts/{id}/contacts",
+                     "accounts/{id}/related-contacts", "accounts/{id}/contacts/{linkId}"
+                 })
+        {
+            data.Add(AccountKey, route, true);
+            data.Add(AccountKey, route, false);
+        }
+
+        return data;
+    }
+
+    [Theory] // S-39 (tur 4 F-3) + mandatory addition · AC-22 — ONE read-all key, could not ask ⇒ 503 on the other list's
+             // routes too, never 200 / 404 / the territory part alone.
+    [MemberData(nameof(SingleKeyRoutes))]
+    public async Task Single_read_all_key_unavailable_projection_and_search_is_503(string key, string route, bool existing)
+        => await Assert503(route, existing, key);
+
+    private async Task Assert503(string route, bool existing, params string[] keys)
+    {
+        var mine = _w.Account("A Şişli", _w.Sisli);
+        var other = _w.Account("A2 Şişli", _w.Sisli);
+        var seen = _w.Contact("Dr Seen");
+        var link = _w.Link(mine, seen);
+        var rel = _w.Relate(mine, other);
+        _w.AssignRep(_w.Sisli); // a territory the 503 must NOT fall back to
+        _w.Companies.Answer = Features.Account.Visibility.CompanyCountries.Unavailable;
+        var token = Token(VisibilityWorld.Rep, keys.Concat(new[]
+        {
+            "crm.account.read", "crm.contact.read", "crm.account-contact.read", "crm.account-relationship.read"
+        }).ToArray());
+
+        var account = existing ? mine.Id : Guid.NewGuid();
+        var contact = existing ? seen.Id : Guid.NewGuid();
+        var url = "/api/crm/" + route
+            .Replace("accounts/{id}", "accounts/" + account)
+            .Replace("contacts/{id}", "contacts/" + contact)
+            .Replace("{linkId}", (existing ? link.Id : Guid.NewGuid()).ToString())
+            .Replace("{relationshipId}", (existing ? rel.Id : Guid.NewGuid()).ToString())
+            .Replace("accounts/related", "accounts/related?accountIds=" + account)
+            .Replace("contacts/search", "contacts/search?search=Dr&limit=10");
+
+        var response = await Get(url, token);
+
+        Assert.True(response.StatusCode == HttpStatusCode.ServiceUnavailable, $"{url} → {(int)response.StatusCode}");
+        using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal(JsonValueKind.Null, doc.RootElement.GetProperty("data").ValueKind);
+        Assert.Contains(doc.RootElement.GetProperty("errors").EnumerateArray().Select(e => e.GetString()),
+            e => e == Features.Account.Visibility.AccountVisibilityErrors.CompanyUnavailable);
+    }
+
     private async Task<HttpResponseMessage> Get(string url, string token)
     {
         using var client = _factory.CreateClient();
@@ -241,6 +336,7 @@ public sealed class AccountVisibilityApiFactory : WebApplicationFactory<Program>
             services.AddScoped<IAccountExternalReferenceRepository>(_ => new NoAccountRefs());
             services.AddScoped<IAccountAttributeValueRepository>(_ => new NoAttributes());
             services.AddScoped<IContactExternalReferenceRepository>(_ => new NoContactRefs());
+            services.AddScoped<Features.Account.Visibility.ICompanyCountryReader>(_ => World.Companies);
         });
     }
 

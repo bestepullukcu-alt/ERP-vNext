@@ -87,6 +87,109 @@ public sealed class ContactVisibilityTests
         Assert.DoesNotContain(null, w.Contacts.Scopes);
     }
 
+    [Fact] // S-25 · AC-23 — each read-all key widens ONLY its own list.
+    public async Task Each_read_all_key_widens_its_own_list()
+    {
+        var w = new VisibilityWorld();
+        var baku = w.Account("Baku", country: "AZ");
+        var drBaku = w.Contact("Dr Baku");
+        w.Link(baku, drBaku);
+        w.Companies.Resolve("AZ");
+
+        var accountKey = w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.AccountReadAll);
+        Assert.Equal(new[] { baku.Id }, (await w.AccountList(accountKey)).Data!.Items.Select(i => i.Id));
+        Assert.Empty((await w.ContactList(w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.AccountReadAll))).Data!.Items);
+        Assert.Equal(404, (await w.ContactDetail(w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.AccountReadAll), drBaku.Id)).StatusCode);
+
+        var contactKey = w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.ContactReadAll);
+        Assert.Equal(new[] { drBaku.Id }, (await w.ContactList(contactKey)).Data!.Items.Select(i => i.Id));
+        Assert.Empty((await w.AccountList(w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.ContactReadAll))).Data!.Items);
+        Assert.Equal(404, (await w.AccountDetail(w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.ContactReadAll), baku.Id)).StatusCode);
+    }
+
+    [Fact] // S-34 · AC-23 (OD-2 contact branch)
+    public async Task Contact_of_unrecognized_country_account_is_visible_to_contact_read_all()
+    {
+        var w = new VisibilityWorld();
+        var unrecognized = w.Account("Somewhere", country: "Azerbaijan");
+        var uz = w.Account("Tashkent", country: "UZ");
+        var drSomewhere = w.Contact("Dr Somewhere");
+        var drTashkent = w.Contact("Dr Tashkent");
+        w.Link(unrecognized, drSomewhere);
+        w.Link(uz, drTashkent);
+        w.Companies.Resolve("AZ");
+        var v = w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.ContactReadAll);
+
+        Assert.Equal(new[] { drSomewhere.Id }, (await w.ContactList(v)).Data!.Items.Select(i => i.Id));
+        Assert.Equal(200, (await w.ContactDetail(w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.ContactReadAll), drSomewhere.Id)).StatusCode);
+        Assert.Equal(404, (await w.ContactDetail(w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.ContactReadAll), drTashkent.Id)).StatusCode);
+    }
+
+    [Fact] // S-35 · AC-21 (tur 1 F-2) — tenant-wide contact read: no row filter, orphans included.
+    public async Task Tenant_wide_contact_list_includes_orphans()
+    {
+        var w = new VisibilityWorld();
+        var a = w.Account("Anywhere", country: "UZ");
+        var linked = w.Contact("Dr Linked");
+        var orphan = w.Contact("Dr Orphan");
+        w.Link(a, linked);
+        w.Companies.Answer = CompanyCountries.NoCompany;
+
+        var list = (await w.ContactList(w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.ContactReadAll))).Data!;
+
+        Assert.Equal(new[] { linked.Id, orphan.Id }.OrderBy(x => x), list.Items.Select(i => i.Id).OrderBy(x => x));
+        Assert.Equal(2, list.UnfilteredTotal);
+        Assert.Equal(CompanyScopes.TenantWide, list.Visibility!.CompanyScope);
+        Assert.Null(w.Contacts.Scopes.Single()); // the unfiltered overload: no $in of active-linked ids
+        Assert.Equal(200, (await w.ContactDetail(w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.ContactReadAll), orphan.Id)).StatusCode);
+    }
+
+    [Fact] // S-35 (tur 2 F-2) — the search path: orphans for tenant-wide only, never for resolved or a rep.
+    public async Task Tenant_wide_contact_search_includes_orphans()
+    {
+        var w = new VisibilityWorld();
+        var baku = w.Account("Baku", w.Sisli, country: "AZ");
+        var linked = w.Contact("Dr Linked");
+        var orphan = w.Contact("Dr Orphan");
+        w.Link(baku, linked);
+        w.AssignRep(w.Sisli);
+
+        w.Companies.Answer = CompanyCountries.NoCompany;
+        Assert.Contains(orphan.Id, (await w.ContactSearch(w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.ContactReadAll), "Dr")).Data!.Select(r => r.Id));
+
+        w.Companies.Resolve("AZ");
+        var resolved = (await w.ContactSearch(w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.ContactReadAll), "Dr")).Data!.Select(r => r.Id).ToList();
+        Assert.Contains(linked.Id, resolved);
+        Assert.DoesNotContain(orphan.Id, resolved);
+
+        Assert.DoesNotContain(orphan.Id, (await w.ContactSearch(w.Visibility(), "Dr")).Data!.Select(r => r.Id));
+    }
+
+    public static TheoryData<string, string, string, string> PerListRows => new()
+    {
+        // key, company answer, account list scope, contact list scope
+        { AccountVisibilityPermissions.AccountReadAll, "resolved", CompanyScopes.Resolved, CompanyScopes.None },
+        { AccountVisibilityPermissions.AccountReadAll, "no-company", CompanyScopes.TenantWide, CompanyScopes.None },
+        { AccountVisibilityPermissions.ContactReadAll, "resolved", CompanyScopes.None, CompanyScopes.Resolved },
+    };
+
+    [Theory] // S-40 · AC-23 — the company scope is per list.
+    [MemberData(nameof(PerListRows))]
+    public async Task Company_scope_is_per_list(string key, string answer, string accountScope, string contactScope)
+    {
+        var w = new VisibilityWorld();
+        w.Account("Baku", country: "AZ");
+        if (answer == "resolved") w.Companies.Resolve("AZ"); else w.Companies.Answer = CompanyCountries.NoCompany;
+
+        var accounts = (await w.AccountList(w.Visibility(VisibilityWorld.Rep, key))).Data!.Visibility!;
+        var contacts = (await w.ContactList(w.Visibility(VisibilityWorld.Rep, key))).Data!.Visibility!;
+
+        Assert.Equal(accountScope, accounts.CompanyScope);
+        Assert.Equal(contactScope, contacts.CompanyScope);
+        Assert.Equal(accountScope == CompanyScopes.Resolved ? new[] { "AZ" } : Array.Empty<string>(), accounts.Countries);
+        Assert.Equal(contactScope == CompanyScopes.Resolved ? new[] { "AZ" } : Array.Empty<string>(), contacts.Countries);
+    }
+
     [Fact] // S-10 contact half · AC-5, AC-6
     public async Task Unassigned_or_anonymous_caller_sees_no_contact()
     {

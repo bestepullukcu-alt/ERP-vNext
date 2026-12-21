@@ -117,6 +117,31 @@ public sealed class AccountListVisibilityTests
         Assert.Equal(404, (await w.AccountDetail(w.Visibility(me: null), a.Id)).StatusCode);
     }
 
+    [Fact] // S-14 · AC-5, AC-22 — no read-all key ⇒ Platform / MDM are never asked; a holder asks once per request.
+    public async Task Rep_path_never_calls_platform_or_mdm()
+    {
+        var w = new VisibilityWorld();
+        var mine = w.Account("A Şişli", w.Sisli);
+        var seen = w.Contact("Dr Seen");
+        w.Link(mine, seen);
+        w.AssignRep(w.Sisli);
+
+        var rep = w.Visibility();
+        await w.AccountList(rep);
+        await w.AccountDetail(rep, mine.Id);
+        await w.ContactList(rep);
+        await w.ContactDetail(rep, seen.Id);
+        await w.ContactsForAccount(rep, mine.Id);
+        Assert.Equal(0, w.Companies.Calls);
+
+        w.Companies.Resolve("TR");
+        var holder = w.Visibility(VisibilityWorld.Rep, AccountVisibilityPermissions.AccountReadAll, AccountVisibilityPermissions.ContactReadAll);
+        await holder.ScopeAsync(VisibilityWorld.Tenant, default);
+        await holder.ScopeAsync(VisibilityWorld.Tenant, default);
+        Assert.Equal(1, w.Companies.Calls); // both keys, one request ⇒ one read
+        Assert.Equal(new[] { Guid.Parse(VisibilityWorld.Rep) }, w.Companies.Callers);
+    }
+
     [Fact] // S-17 · AC-14 — my-accounts keeps K-5 (an unassigned rep gets the tenant), the list does not.
     public async Task My_accounts_K5_unchanged()
     {

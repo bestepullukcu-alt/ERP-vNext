@@ -131,6 +131,7 @@ public sealed class AccountVisibility : IAccountVisibility
     private readonly ITerritoryModelRepository _models;
     private readonly IAccountContactLinkRepository _links;
     private readonly IAccountRepository _accounts;
+    private readonly ICompanyCountryReader _companies;
     private readonly TimeProvider _clock;
     private VisibilityOutcome? _cached;
     private Guid _cachedTenant;
@@ -143,6 +144,7 @@ public sealed class AccountVisibility : IAccountVisibility
         ITerritoryModelRepository models,
         IAccountContactLinkRepository links,
         IAccountRepository accounts,
+        ICompanyCountryReader companies,
         TimeProvider? clock = null)
     {
         _caller = caller;
@@ -152,6 +154,7 @@ public sealed class AccountVisibility : IAccountVisibility
         _models = models;
         _links = links;
         _accounts = accounts;
+        _companies = companies;
         _clock = clock ?? TimeProvider.System;
     }
 
@@ -170,6 +173,52 @@ public sealed class AccountVisibility : IAccountVisibility
 
     private async Task<VisibilityOutcome> ComputeAsync(Guid tenantId, CancellationToken ct)
     {
+        // §3.1 company part — ONLY for a read-all holder (one read for both keys; the rep path never asks Platform / MDM,
+        // S-14). Each key writes only its own list's scope (tur 2 F-4). "Could not ask" is 503 for BOTH lists of the caller
+        // (tur 3 F-4), never the territory part alone, never tenant-wide (S-12). A read-all holder without a usable
+        // identity cannot be asked about a seat ⇒ the same 503.
+        var holdsAccountKey = _caller.HasPermission(AccountVisibilityPermissions.AccountReadAll);
+        var holdsContactKey = _caller.HasPermission(AccountVisibilityPermissions.ContactReadAll);
+        var accountCompany = CompanyScopes.None;
+        var contactCompany = CompanyScopes.None;
+        IReadOnlyList<string> countries = Array.Empty<string>();
+        if (holdsAccountKey || holdsContactKey)
+        {
+            if (!Guid.TryParse(_caller.CallerResourceId, out var callerId) || callerId == Guid.Empty)
+            {
+                return VisibilityOutcome.CompanyUnavailable;
+            }
+
+            var company = await _companies.ReadAsync(callerId, ct);
+            string held;
+            switch (company.Outcome)
+            {
+                case CompanyCountryOutcome.Resolved:
+                    held = CompanyScopes.Resolved;
+                    countries = company.Countries
+                        .Select(CountryCodes.Normalize)
+                        .Where(c => c is not null)
+                        .Select(c => c!)
+                        .Distinct(StringComparer.Ordinal)
+                        .OrderBy(c => c, StringComparer.Ordinal)
+                        .ToList();
+                    if (countries.Count == 0)
+                    {
+                        held = CompanyScopes.TenantWide; // OD-1: no valid country ⇒ no company record
+                    }
+
+                    break;
+                case CompanyCountryOutcome.NoCompany:
+                    held = CompanyScopes.TenantWide; // OD-1 (owner decision 2026-12-15)
+                    break;
+                default:
+                    return VisibilityOutcome.CompanyUnavailable;
+            }
+
+            accountCompany = holdsAccountKey ? held : CompanyScopes.None;
+            contactCompany = holdsContactKey ? held : CompanyScopes.None;
+        }
+
         var now = _clock.GetUtcNow();
         IReadOnlySet<Guid> territory = new HashSet<Guid>();
         var status = VisibilityTerritoryStatuses.Unassigned;
@@ -185,9 +234,11 @@ public sealed class AccountVisibility : IAccountVisibility
             }
         }
 
-        // DL-1: the company part (crm.account.read-all / crm.contact.read-all, §3.5) arrives with DL-2.
         return new VisibilityOutcome(new AccountRowScope(
-            territory, Array.Empty<string>(), Array.Empty<string>(), status, CompanyScopes.None, CompanyScopes.None));
+            territory,
+            accountCompany == CompanyScopes.Resolved ? countries : Array.Empty<string>(),
+            contactCompany == CompanyScopes.Resolved ? countries : Array.Empty<string>(),
+            status, accountCompany, contactCompany));
     }
 
     public Task<bool> CanSeeAccountAsync(Guid tenantId, AccountRowScope scope, DomainAccount account, CancellationToken ct)

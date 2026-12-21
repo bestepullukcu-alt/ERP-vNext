@@ -48,6 +48,7 @@ internal sealed class VisibilityWorld
     public InMemoryAccountContactLinks Links { get; } = new();
     public VisibilityContacts Contacts { get; } = new();
     public VisibilityRelationships Relationships { get; } = new();
+    public CountingCompanyReader Companies { get; } = new();
     public Guid ModelId { get; } = Guid.NewGuid();
     public Guid Istanbul { get; } = Guid.NewGuid();
     public Guid Sisli { get; } = Guid.NewGuid();
@@ -143,7 +144,12 @@ internal sealed class VisibilityWorld
     /// <summary>The REAL resolver for a caller (<paramref name="me"/> null = no identity).</summary>
     public AccountVisibility Visibility(string? me = Rep, params string[] permissions)
         => new(new TestCallerScope(me, permissions), new TeamScopeResolver(ResourceAssignments, Models, Nodes), Nodes,
-            AccountAssignments, Models, Links, Accounts);
+            AccountAssignments, Models, Links, Accounts, Companies);
+
+    /// <summary>The REAL resolver with another company-country port (e.g. the real MDM reader over fakes).</summary>
+    public AccountVisibility VisibilityWith(ICompanyCountryReader companies, string? me = Rep, params string[] permissions)
+        => new(new TestCallerScope(me, permissions), new TeamScopeResolver(ResourceAssignments, Models, Nodes), Nodes,
+            AccountAssignments, Models, Links, Accounts, companies);
 
     public static TenantContext Ctx(Guid? tenant = null) => TenantFactory.Tenant(tenant ?? Tenant);
 
@@ -196,6 +202,24 @@ internal sealed class VisibilityWorld
     public Task<Response<RelatedAccountsBulkDto>> RelatedBulk(IAccountVisibility v, params Guid[] ids)
         => new ListRelatedAccountsBulkQueryHandler(Ctx(), Accounts, Relationships, new FakeMetadataReader(), v)
             .Handle(new ListRelatedAccountsBulkQuery(string.Join(',', ids)), default);
+}
+
+/// <summary>The company-country port as a counting double (S-14: the rep path must leave <see cref="Calls"/> at 0). Its
+/// default answer is <see cref="CompanyCountries.Unavailable"/>, so an unexpected call shows as a 503.</summary>
+public sealed class CountingCompanyReader : ICompanyCountryReader
+{
+    public CompanyCountries Answer { get; set; } = CompanyCountries.Unavailable;
+    public int Calls { get; private set; }
+    public List<Guid> Callers { get; } = new();
+
+    public void Resolve(params string[] countries) => Answer = new CompanyCountries(CompanyCountryOutcome.Resolved, countries);
+
+    public Task<CompanyCountries> ReadAsync(Guid callerId, CancellationToken ct)
+    {
+        Calls++;
+        Callers.Add(callerId);
+        return Task.FromResult(Answer);
+    }
 }
 
 /// <summary>The in-memory account store: tenant + soft delete like production; the row filter applied as in Mongo.</summary>
