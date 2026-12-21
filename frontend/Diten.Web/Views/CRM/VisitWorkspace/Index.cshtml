@@ -31,7 +31,9 @@
      data-can-execute="@Model.CanExecute.ToString().ToLowerInvariant()"
      data-presentation-url="/CRM/VisitPresentation"
      data-report-url="/CRM/VisitReport"
-     data-planning-api-base="/CRM/VisitPlanning/api">
+     data-planning-api-base="/CRM/VisitPlanning/api"
+     data-can-read-contact-accounts="@Model.CanReadContactAccounts.ToString().ToLowerInvariant()"
+     data-can-edit-products="@Model.CanEditProducts.ToString().ToLowerInvariant()">
 
     @* ── WP-VW-W2 (WEB-c) — the page head (mockup): the title; the period chip + the subtitle; under it, on the left,
        Plan / Execute and the unplanned visit (both modes). No week strip. ── *@
@@ -147,7 +149,7 @@
         </div>
         <div class="vw-alert" id="vw-detail-band"></div>
         <section class="d-flex flex-column gap-2">
-            <div class="d-flex justify-content-between align-items-baseline gap-2"><span class="vw-section-title">@Localizer["WhatToPresent"]</span><span class="small text-muted" id="vw-detail-frequency"></span></div>
+            <div class="d-flex justify-content-between align-items-baseline gap-2"><span class="vw-section-title">@Localizer["WhatToPresent"]</span><span class="d-flex gap-2 align-items-baseline"><span class="small text-muted" id="vw-detail-frequency"></span><button type="button" class="btn btn-sm btn-outline-primary d-none" id="vw-detail-edit-products"><i class="bx bx-edit"></i> @Localizer["EditProducts"]</button></span></div>
             <div class="d-grid gap-2" id="vw-detail-content"></div>
             <div class="vw-estimate d-none" id="vw-detail-estimate"></div>
         </section>
@@ -368,6 +370,17 @@
                     <input type="search" class="form-control" id="vw-unp-search" placeholder="@Localizer["DoctorSearch"]" autocomplete="off" />
                     <div class="list-group mt-1" id="vw-unp-results"></div>
                 </div>
+                @* WP-VW-W4-FIX-e (§NE 4) — the doctor's institution (one link: automatic; several: required) and the optional
+                   products (search + chips + role, at most 5). Drawn by visit-workspace.js once a doctor is chosen. *@
+                <div class="d-none" id="vw-unp-account-box">
+                    <label class="form-label" for="vw-unp-account">@Localizer["UnpAccountLabel"] <span class="text-danger d-none" id="vw-unp-account-req">*</span></label>
+                    <select class="form-select" id="vw-unp-account"></select>
+                </div>
+                <div class="small text-muted d-none" id="vw-unp-account-none"></div>
+                <div class="d-none" id="vw-unp-products-box">
+                    <span class="form-label d-block">@Localizer["UnpProductsLabel"]</span>
+                    <div id="vw-unp-products"></div>
+                </div>
                 <div>
                     <label class="form-label" for="vw-unp-time">@Localizer["TimeLabel"] (<span id="vw-unp-day"></span>)</label>
                     <input type="time" class="form-control" id="vw-unp-time" step="900" />
@@ -377,6 +390,30 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">@Localizer["CancelButton"]</button>
                 <button type="button" class="btn btn-primary" id="vw-unp-save" disabled>@Localizer["AddButton"]</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* ── WP-VW-W4-FIX-e (§NE 5) — the visit's products: plan products locked, extras editable (in progress: add only) ── *@
+<div class="modal fade" id="vw-xp-modal" tabindex="-1" aria-labelledby="vw-xp-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title" id="vw-xp-title">@Localizer["XpEditTitle"]</h5>
+                    <div class="small text-muted" id="vw-xp-target"></div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["CloseButton"]"></button>
+            </div>
+            <div class="modal-body d-grid gap-2">
+                <p class="small text-muted mb-0" id="vw-xp-hint"></p>
+                <div id="vw-xp-picker"></div>
+                <div class="alert alert-danger d-none mb-0" id="vw-xp-error" role="alert"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">@Localizer["CancelButton"]</button>
+                <button type="button" class="btn btn-primary" id="vw-xp-save" disabled>@Localizer["SaveButton"]</button>
             </div>
         </div>
     </div>
@@ -396,5 +433,8 @@
     <script src="~/assets/js/CRM/VisitWorkspace/workspace-core.js" asp-append-version="true"></script>
     @* WP-VW-W2 (WEB-b) — the Targets rules shared with the Visit Planning page (one module, no copy). *@
     <script src="~/assets/js/CRM/VisitPlanning/targets-core.js" asp-append-version="true"></script>
+    @* WP-VW-W4-FIX-e — the extra-product rules and the ONE picker (shared with the Visit Presentation). *@
+    <script src="~/assets/js/CRM/VisitWorkspace/extra-products-core.js" asp-append-version="true"></script>
+    <script src="~/assets/js/CRM/VisitWorkspace/extra-products.js" asp-append-version="true"></script>
     <script src="~/assets/js/CRM/VisitWorkspace/visit-workspace.js" asp-append-version="true"></script>
 }

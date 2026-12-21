@@ -277,4 +277,7 @@
   <data name="Rule.pricing_stale_version" xml:space="preserve">
     <value>Bu arada başka biri değiştirdi. Yenileyip tekrar deneyin.</value>
   </data>
+  <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
+    <value>Para birimi listesi şu an okunamıyor. Hiçbir şey kaydedilmedi; biraz sonra tekrar deneyin.</value>
+  </data>
 </root>

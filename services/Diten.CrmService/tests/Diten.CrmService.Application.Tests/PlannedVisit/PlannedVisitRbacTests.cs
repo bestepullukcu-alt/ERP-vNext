@@ -38,6 +38,8 @@ public sealed class PlannedVisitRbacTests
         { nameof(PlannedVisitsController.Cancel), "POST", Base + "/{plannedVisitId:guid}/cancel", Perms.Manage },
         { nameof(PlannedVisitsController.Archive), "POST", Base + "/{plannedVisitId:guid}/archive", Perms.Manage },
         { nameof(PlannedVisitsController.Confirm), "POST", Base + "/{plannedVisitId:guid}/confirm", Perms.Confirm },
+        // WP-VW-W4-FIX-e (§NE 2) — the rep's extra products on an existing visit: the visit's manage key.
+        { nameof(PlannedVisitsController.UpdateExtraProducts), "PUT", Base + "/{plannedVisitId:guid}/extra-products", Perms.Manage },
     };
 
     [Theory]

@@ -114,4 +114,33 @@
   <data name="Err_visit_execution_concurrency_conflict" xml:space="preserve"><value>Ziyaret başka bir ekranda değişti. Sayfayı yenileyin.</value></data>
   <data name="Err_resource_not_caller" xml:space="preserve"><value>Ziyareti yalnız kendi temsilcisi kaydedebilir.</value></data>
   <data name="SummaryLineNoAccount" xml:space="preserve"><value>{0} · {1}–{2}</value></data>
+  <data name="ProductInfo" xml:space="preserve"><value>Ürün bilgisi</value></data>
+  <data name="NoApprovedContent" xml:space="preserve"><value>Onaylı sunum içeriği yok · sözlü anlatım</value></data>
+  <data name="NoContentReason_no_approved_content" xml:space="preserve"><value>Bu ürün için yayımlanmış içerik yok.</value></data>
+  <data name="NoContentReason_ambiguous_journey" xml:space="preserve"><value>Bu ürün için birden fazla içerik yolculuğu var; pazarlama birini seçmeli.</value></data>
+  <data name="XpSearch" xml:space="preserve"><value>Ürün ara (en az 2 harf)</value></data>
+  <data name="XpNone" xml:space="preserve"><value>Ürün seçilmedi.</value></data>
+  <data name="XpExtra" xml:space="preserve"><value>ekstra</value></data>
+  <data name="XpRole" xml:space="preserve"><value>Rol</value></data>
+  <data name="XpRemove" xml:space="preserve"><value>Ürünü çıkar</value></data>
+  <data name="XpLocked" xml:space="preserve"><value>Plan ürünü · değiştirilemez</value></data>
+  <data name="XpLockedExtra" xml:space="preserve"><value>Ziyaret sürüyor · yalnız ürün eklenebilir</value></data>
+  <data name="XpMax" xml:space="preserve"><value>En çok {0} ekstra ürün eklenebilir.</value></data>
+  <data name="XpDuplicate" xml:space="preserve"><value>Bu ürün zaten listede.</value></data>
+  <data name="XpNoMatches" xml:space="preserve"><value>Eşleşen ürün yok.</value></data>
+  <data name="XpSearchFailed" xml:space="preserve"><value>Ürünler okunamadı; daha sonra yeniden deneyin.</value></data>
+  <data name="XpNoContent" xml:space="preserve"><value>sunum içeriği yok</value></data>
+  <data name="XpSeveralJourneys" xml:space="preserve"><value>birden çok içerik yolculuğu</value></data>
+  <data name="Err_planned_visit_extra_products_draft" xml:space="preserve"><value>Taslak haftadaki ziyaretin ürünleri "Ürün uygula" ile yönetilir.</value></data>
+  <data name="Err_planned_visit_extra_products_closed" xml:space="preserve"><value>Bu ziyaretin ürünleri artık değiştirilemez.</value></data>
+  <data name="Err_planned_visit_extra_products_locked_in_progress" xml:space="preserve"><value>Ziyaret sürüyor: eklenen ürün çıkarılamaz, rolü ve sırası değiştirilemez.</value></data>
+  <data name="Err_planned_visit_extra_products_in_plan" xml:space="preserve"><value>Bu ürün zaten ziyaretin planında.</value></data>
+  <data name="Err_planned_visit_extra_products_too_many" xml:space="preserve"><value>Ziyarete en çok 5 ekstra ürün eklenebilir.</value></data>
+  <data name="Err_planned_visit_extra_products_duplicate" xml:space="preserve"><value>Aynı ürün iki kez eklenemez.</value></data>
+  <data name="Err_planned_visit_concurrency_conflict" xml:space="preserve"><value>Ziyaret bu arada değişti; sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="AddProduct" xml:space="preserve"><value>Ürün ekle</value></data>
+  <data name="AddProductTitle" xml:space="preserve"><value>Ziyarete ürün ekle</value></data>
+  <data name="AddProductHint" xml:space="preserve"><value>Eklenen ürün listenin sonuna gelir ve içerik yolculuğunu ilerletmez. Ziyaret sürerken çıkarılamaz.</value></data>
+  <data name="AddProductSave" xml:space="preserve"><value>Ekle</value></data>
+  <data name="ProductsAdded" xml:space="preserve"><value>Ürün eklendi.</value></data>
 </root>

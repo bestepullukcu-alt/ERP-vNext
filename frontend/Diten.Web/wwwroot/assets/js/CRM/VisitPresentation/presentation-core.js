@@ -17,13 +17,17 @@
  *   target(seconds, culture, L)           "45 sn" / "1,5 dk"
  *   slideBar(elapsed, target)             { pct, over }
  *   marks(execution) / toggleFlag / setInterest / setObjection   the per-product marks
- *   captureBody(state)                    the §2.2 body (kind, productTimings, slideTimings, marks, note, personalNotes, coVisitorUserIds)
+ *   isProductCard(slide)                  WP-VW-W3-FIX-2 — kind 'product': a product without approved content (one card)
+ *   captureBody(state)                    the §2.2 body (kind, productTimings, slideTimings, marks, note, personalNotes, coVisitorUserIds);
+ *                                         a product card sends no slide time
  *   signatureCard(device, policy, marks, execution)        show the doctor-signature card?
  *   signatureContext(marks)               sample when any product asked for a sample, else approval
  *   pin(state, event)                     the PIN machine (effects: locked | panel; never finish)
  *   summaryRows(slides, state, labels)    the E4c product rows (time, share, interest + flag tags)
  *   briefLines(brief, L, format)          "For this doctor" (decision 7)
  *   errorText(errors, L)                  an API refusal in the user's language
+ *   canAddProduct(visit, execution)       WP-VW-W4-FIX-e — "+ add product": a stored, non-draft visit whose execution runs
+ *   indexAfterAdd(before, after, cur, added)   after the re-read: the first slide of the first added product, else the same slide
  */
 (function (root, factory) {
     const api = factory();
@@ -185,9 +189,14 @@
     const markCount = m => (m ? (m.interest ? 1 : 0) + m.flags.length : 0);
 
     // ── the capture body (§2.2, fixed) ───────────────────────────────────────────────────────────────────────
+    /** WP-VW-W3-FIX-2 — a product card (a product without approved content) is not a content step. */
+    const isProductCard = slide => !!slide && slide.kind === 'product';
+
     /**
      * state = { kind, slides, timers, marks, note, personalNotes: { productId: text }, coVisitorUserIds: [] }.
      * Products and slides are the deck's (the plan's); seconds are capped at 86 400; empty notes are not sent.
+     * WP-VW-W3-FIX-2 — a product card sends NO slide time (it is no step); its time counts in productTimings, and its
+     * marks / own note go like any product's.
      */
     const captureBody = state => {
         const s = state || {};
@@ -198,7 +207,8 @@
         return {
             kind: KINDS.indexOf(s.kind) >= 0 ? s.kind : 'in_person',
             productTimings: products.map(p => ({ productId: p, seconds: Math.min(MAX_SECONDS, t.products[p] || 0) })),
-            slideTimings: slides.map(x => ({ productId: x.productId, stepId: x.stepId, seconds: Math.min(MAX_SECONDS, t.slides[slideKey(x.productId, x.stepId)] || 0) })),
+            slideTimings: slides.filter(x => !isProductCard(x))
+                .map(x => ({ productId: x.productId, stepId: x.stepId, seconds: Math.min(MAX_SECONDS, t.slides[slideKey(x.productId, x.stepId)] || 0) })),
             marks: products
                 .filter(p => markCount(all[p]) > 0)
                 .map(p => ({
@@ -213,6 +223,26 @@
                 .map(p => ({ productId: p, text: String(s.personalNotes[p]).trim() })),
             coVisitorUserIds: (s.coVisitorUserIds || []).slice(0, MAX_CO_VISITORS)
         };
+    };
+
+    // ── WP-VW-W4-FIX-e — extra products during the visit (§0.7: in progress → add only) ─────────────────────
+    /** "+ add product": an approved or unplanned visit (never a draft week, cancelled or archived) while its execution runs. */
+    const canAddProduct = (visit, execution) => {
+        const v = visit || null;
+        if (!v || !execution || execution.status !== 'started') { return false; }
+        if (v.isDraft === true || v.isCancelled === true || v.isArchived === true) { return false; }
+        return String(v.planStatus || '').toLowerCase() !== 'draft';
+    };
+
+    /** After the re-read the rep moves to the first slide of the first added product; else stays on the same slide. */
+    const indexAfterAdd = (before, after, cur, added) => {
+        const list = after || [];
+        const ids = added || [];
+        const first = list.findIndex(s => ids.indexOf(s.productId) >= 0);
+        if (first >= 0) { return first; }
+        const was = (before || [])[cur];
+        const same = was ? list.findIndex(s => s.productId === was.productId && s.stepId === was.stepId) : -1;
+        return same >= 0 ? same : step(cur, 0, list.length);
     };
 
     // ── the signature ────────────────────────────────────────────────────────────────────────────────────────
@@ -345,8 +375,9 @@
         deviceOf, deck, productOrder, step, skipProduct, swipeStep,
         slideKey, timers, tick, slideSeconds, productSeconds, totalSeconds, clock, sinceStart, target, slideBar,
         emptyMark, marks, setInterest, toggleFlag, setObjection, markCount,
-        captureBody, signatureCard, signatureContext,
+        isProductCard, captureBody, signatureCard, signatureContext,
         digest, pinInitial, pin,
-        summaryRows, briefLines, errorText, fmt
+        summaryRows, briefLines, errorText, fmt,
+        canAddProduct, indexAfterAdd
     };
 });

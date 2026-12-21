@@ -1,0 +1,3 @@
+db.audit_events.countDocuments({ EntityType: "Fu03Dl2E4Sample" })
+
+1

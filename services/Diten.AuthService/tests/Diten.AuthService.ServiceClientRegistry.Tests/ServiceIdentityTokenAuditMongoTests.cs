@@ -119,6 +119,50 @@ public sealed class ServiceIdentityTokenAuditMongoTests(OwnedMongo mongo)
         }
     }
 
+    // MOD-0033-FU04 DL-1 AC-3 / AC-10: the new audience leaves the same kind of rows in the real audit collection —
+    // issued rows per tenant, a coded refusal for a tenant without a grant and for a wrong audience — and nothing secret.
+    [Fact]
+    public async Task Supplier_eligibility_client_issued_and_denied_rows_carry_its_code_and_audience_and_nothing_secret()
+    {
+        const string eligibility = "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER";
+        const string reference = "TRUSTED_MDM_REFERENCE_CONSUMER";
+        var (code, identity) = await SeedIdentityAsync(
+            "svc-supplychain-supplier-eligibility-" + Guid.NewGuid().ToString("N")[..12], "Diten.SupplyChain", eligibility);
+        var tenantA = Guid.NewGuid();
+        var tenantB = Guid.NewGuid();
+        await SeedGrantAsync(identity, tenantA, eligibility);
+        // Wrong-purpose row: an MDM-reference grant does not let the new identity obtain that audience.
+        await SeedGrantAsync(identity, tenantA, reference);
+        var issuer = new DistinctIssuer();
+        var handler = Handler(issuer, new FixedClock(new DateTimeOffset(2026, 12, 14, 8, 0, 0, TimeSpan.Zero)));
+
+        for (var i = 0; i < 3; i++)
+            Assert.True((await handler.Handle(new IssueServiceIdentityTokenCommand(code, Secret, tenantA, eligibility), CancellationToken.None)).IsSuccessful);
+        Assert.Equal(403, (await handler.Handle(new IssueServiceIdentityTokenCommand(code, Secret, tenantB, eligibility), CancellationToken.None)).StatusCode);
+        Assert.Equal(403, (await handler.Handle(new IssueServiceIdentityTokenCommand(code, Secret, tenantA, reference), CancellationToken.None)).StatusCode);
+
+        var rows = await RowsForAsync(code);
+        Assert.Equal(3, rows.Count);
+        var issued = Assert.Single(rows, row => row.EventName == ServiceIdentityTokenAudit.IssuedEvent);
+        Assert.Equal(tenantA, issued.TenantId);
+        Assert.Contains($"\"audience\":\"{eligibility}\"", issued.Metadata, StringComparison.Ordinal);
+        Assert.Single(rows, row => row.TenantId == tenantB
+            && row.Metadata.Contains($"\"result\":\"{ServiceIdentityTokenAudit.Results.TenantGrantMissing}\"", StringComparison.Ordinal));
+        Assert.Single(rows, row => row.TenantId == tenantA && row.EventName == ServiceIdentityTokenAudit.DeniedEvent
+            && row.Metadata.Contains($"\"result\":\"{ServiceIdentityTokenAudit.Results.AudienceNotPermitted}\"", StringComparison.Ordinal));
+
+        var stored = (await Audits.Find(Builders<AuthAuditLog>.Filter.In(x => x.Id, rows.Select(r => r.Id))).ToListAsync())
+            .Select(row => row.ToBsonDocument().ToJson()).ToList();
+        var hash = identity.ActiveCredentialHash;
+        Assert.Equal(3, stored.Count);
+        foreach (var json in stored)
+        {
+            Assert.DoesNotContain(Secret, json, StringComparison.Ordinal);
+            Assert.DoesNotContain(hash, json, StringComparison.Ordinal);
+            Assert.All(issuer.Issued, token => Assert.DoesNotContain(token, json, StringComparison.Ordinal));
+        }
+    }
+
     private IssueServiceIdentityTokenHandler Handler(IServiceIdentityTokenIssuer issuer, TimeProvider clock) => new(
         new ServiceClientIdentityRepository(mongo.Database),
         new ServiceClientTenantGrantRepository(mongo.Database),

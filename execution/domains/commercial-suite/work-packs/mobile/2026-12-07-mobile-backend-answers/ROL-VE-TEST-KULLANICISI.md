@@ -1,5 +1,7 @@
 # Saha temsilcisi rolü ve canlı test kullanıcısı (A05-3.1, A20-8) — 2026-12-07
 
+> **Düzeltme (2026-12-21):** `crm.contact.create`, `crm.account-contact.manage` ve `crm.account.update` §1'den §2'ye taşındı. Kaynak: K-DCR-1 (`docs/records/decisions/2026-12/crm-rep-account-contact-proposal-approval-decision-01.md`) — 17 Aralık toplantı kararı; CRM sahibi üç anahtarı canlıdaki `CrmUser` rolünden 18 Aralık'ta kaldırdı. K-CC-1 (2026-12-10) geri alındı. Mobil: öneri akışı gelene kadar temsilciye müşteri / kişi ekleme ve düzenleme düğmeleri gösterilmez.
+
 > **Kimden:** CRM (CT). **Kime:** mobil ekip (Android ve iOS) ve canlı kiracının yöneticisi.
 >
 > **Kaynak:** "Mobil Backend Beklentileri" rev 16 §3.15 (A05-3.1, A20-8); sahip kararları 2026-12-07 (A20-6a, A20-6b, W5).
@@ -30,7 +32,6 @@
 | Müşteri | `crm.account.read` | Müşteri listesi ve ayrıntısı | MOD-0149 |
 | | `crm.contact.read` | Kişi (doktor) | MOD-0150 |
 | | `crm.account-contact.read` | Müşteri ↔ kişi bağı | MOD-0150 |
-| | `crm.account.update` | Müşteri düzenleme (B-3, sürüm kontrolü) | CRM-ACC-EDIT |
 | Doküman | `crm.knowledge.read` | Katalog; DOC-2 uçları gelince dosya indirme | DOC-2 |
 | Ön sipariş | `commercial.pre-orders.read` | Kendi ve ekibinin siparişleri | W6 |
 | | `commercial.pre-orders.create` | Taslak oluştur, güncelle, kopyala | W6 |
@@ -55,6 +56,7 @@
 | `crm.territory.read` | Kampanya okuma uçları `crm.campaign.read` yerine bu yedek anahtarla korunuyor (`CampaignPermissions.cs:22`); temsilciye verilirse kampanyalar doğrudan okunur — temsilci kampanya görmez kapısı (MOD-0155-FU10). Ziyaret sıklık politikası okuma uçları da (`api/crm/visit-frequency-policies`, `/resolve`, `/{policyId}`, `/{policyId}/analysis`) aynı yedekle korunur ve politikanın `CampaignId` / `SegmentId`'sini döndürür; `/resolve` `campaignId` / `segmentId` sorgusu alır (`VisitFrequencyPoliciesController.cs:20-23`, `:43-96`; MOD-0155-FU10 inceleme F-3). Asıl düzeltme MOD-0165-FU-RBAC |
 | `crm.visit-content.preview` | `POST api/crm/visit-content/preview` yanıtı strateji şablonu kimliğini (`StrategyTemplateId`) döndürüyor; temsilci oyun / şablon görmez kapısı (MOD-0155-FU10 K-FU10-8). Anahtar bir gün temsilciye verilecekse önce alan yanıttan çıkarılır |
 | `crm.visit-performance.read-team` | Henüz yok (P-1 ile gelecek); yalnız ekip yöneticisine verilecek |
+| `crm.contact.create`, `crm.account-contact.manage`, `crm.account.update` | K-DCR-1 (2026-12-17/18): öneri bölge yöneticisi onayına gider; doğrudan ekleme/düzenleme yok |
 
 ## 3. Canlı test kullanıcısı (A20-8)
 

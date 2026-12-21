@@ -92,7 +92,9 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // in the match transaction — left the debt (27 → 26).
         // MOD-0144 DL-6 (2026-12-09; pack §21, R-5): Create/Update/Activate/TerminateContractCommand (and the new Submit/Withdraw)
         // audited through procurement-merkezi-iletim, in the contract's write transaction — left the debt (24 → 20).
-        ["Diten.ProcurementService"] = new(Debt: 20, Exceptions: 0),
+        // MOD-0145 DL-6 (2026-12-10; pack §21, R-5): AwardRfxEventCommand (and the new RecordBidEvaluationCommand) audited through
+        // procurement-merkezi-iletim, in the RFx repository's write transaction — left the debt (20 → 19).
+        ["Diten.ProcurementService"] = new(Debt: 19, Exceptions: 0),
         ["Diten.SafetyStockService"] = new(Debt: 0, Exceptions: 0),
         // measured 2026-10-21 — WP-A1 (MVP-6, E-2 / BL-501): all 17 write commands audited through supplychain-merkezi-iletim
         // (shared forwarder, written in the command's own transaction), no debt, no exception. CT decision: CT-DECISIONS.md.
@@ -954,6 +956,28 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         Assert.Equal(["AddCentralAudit"], entries);
         Assert.True(CSharpSourceScanner.ContainsIdentifier("builder.Services.AddCentralAudit<InventoryCentralAuditScope>(builder.Configuration);", entries[0]));
         Assert.False(CSharpSourceScanner.ContainsIdentifier("builder.Services.AddApplication();", entries[0]));
+    }
+
+    /// <summary>
+    /// MOD-0021-FU03 DL-1, AC-38 (K-10) — a service WITHOUT MediatR records a marked command by calling the shared core,
+    /// <c>ICentralAuditCommandRunner.RunAsync</c>, from its handler. That call is a path b writer trail: the ledger token
+    /// names a write member the Building.Blocks pool declares, and a handler holding a runner-typed variable that calls it
+    /// is credited. In-memory fixture (the ledger is not touched, AC-24).
+    /// </summary>
+    [Fact]
+    public void RunnerCall_InSourceTypeFixture_CountsAsWriterTrail()
+    {
+        const string token = "ICentralAuditCommandRunner.RunAsync";
+        var runner = new SourceType(
+            "services/Diten.Building.Blocks/src/X/ICentralAuditCommandRunner.cs", "interface", "ICentralAuditCommandRunner", "X", false, [],
+            "Task<T> RunAsync<T>(ICentralAuditDeclaration declaration, string requestType, Func<CancellationToken, Task<T>> body, Func<T, CentralAuditEnding> classify, CancellationToken cancellationToken = default);");
+        var handler = new SourceType(
+            "services/Diten.SampleService/src/X/RecordCaseIntakeHandler.cs", "class", "RecordCaseIntakeHandler", "X", false, [],
+            "public sealed class RecordCaseIntakeHandler(ICentralAuditCommandRunner runner, ICaseRepository cases) { public Task<CaseView> HandleAsync(RecordCaseIntake command, CancellationToken ct) => runner.RunAsync<CaseView>(command, nameof(RecordCaseIntake), token => cases.SaveAsync(command, token), view => CentralAuditEnding.Succeeded(view.Id), ct); }");
+        var pool = new List<SourceType> { runner, handler };
+
+        Assert.True(AuditTrailMeasurement.WriteMemberExists(token, pool));
+        Assert.True(AuditTrailMeasurement.CallsWriteMember(handler.Body, token, pool));
     }
 
     private static string Report(string headline, List<string> failures) =>
