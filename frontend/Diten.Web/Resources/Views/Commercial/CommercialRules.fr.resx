@@ -277,4 +277,7 @@
   <data name="Rule.pricing_stale_version" xml:space="preserve">
     <value>Quelqu'un d'autre l'a modifié entre-temps. Rechargez et réessayez.</value>
   </data>
+  <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
+    <value>La liste des devises est momentanément illisible. Rien n'a été enregistré ; réessayez plus tard.</value>
+  </data>
 </root>

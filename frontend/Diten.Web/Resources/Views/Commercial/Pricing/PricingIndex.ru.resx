@@ -916,4 +916,16 @@
   <data name="ColCreated" xml:space="preserve">
     <value>Создание</value>
   </data>
+  <data name="CurrencyPlaceholder" xml:space="preserve">
+    <value>Выберите валюту</value>
+  </data>
+  <data name="CurrencyNotInList" xml:space="preserve">
+    <value>Нет в опубликованном списке валют — выберите другую валюту</value>
+  </data>
+  <data name="CurrencyListUnavailable" xml:space="preserve">
+    <value>Не удалось загрузить список валют, поэтому форму нельзя сохранить. Повторите попытку позже.</value>
+  </data>
+  <data name="CurrencySameAsFrom" xml:space="preserve">
+    <value>Целевая валюта должна отличаться от исходной.</value>
+  </data>
 </root>
