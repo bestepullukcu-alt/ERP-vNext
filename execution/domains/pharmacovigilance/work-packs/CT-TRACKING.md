@@ -6,6 +6,8 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
+- **Belge:** PVG-M1-05 MedDRA D1–D4, PVG-M1-04 Case Processing/Signal Minimum Scope ve PVG-M1-03 tam7 operasyonel onay taslağı hazır; her biri ayrı bağımsız son kontrol UYGUN. Geçmiş AT paket rolü/OD-5 kararları korundu; yeni teknik roller, import/QA-QPPV aktivasyon ve sözleşme/issuer soruları Ali’nin yanıtını bekliyor (0 gün). Taslaklar `docs/roadmap/plans/pvg-owner-decisions-2026-12-21/`; kayıt `docs/records/audits/2026-12/pvg-owner-drafts-07/REPORT.md`. Hiçbir öneri uygulanmış onay değil; yeni READY/kod/gate yok. Bu tur yeni kod0/repo belge7; push/PR/ZIP yok.
+
 - **Karar:** Güncel main `25dc6b7e5` üzerinde FU03 DL-1 ve DL-2 kabul kayıtları var; DL-2 accepted/WP Done/E4. Ali’nin 21 Aralık yönlendirmesiyle bu bağımlılıkların tamamını bekleyerek durulmadı: CT/main PVG READY0 ölçülünce MOD-0230 DL-5 istem taslağı hazırlandı, dağıtılmadı. Kod için exact scope/normal kapılar ve Ali açık PVG izni ayrıca gerekir; FU03 DL-3/4/5/6, imza, korelasyon/değer/QPPV koşulları açık. Kayıt: `docs/records/audits/2026-12/pvg-dl5-worker-prompt-draft-06/REPORT.md`. Taslak işi tamamlandı; yeni ürün kodu yok.
 
 - **Belge:** Ali’nin kullanıcı tarafından iletilen dar izniyle iki UTC alanı için bir sayfalık iç kaynak notu hazırlandı ve CT kaynaklardan doğruladı. Not: `docs/reference/modules/tenant/pharmacovigilance/iki-utc-alani.md`. Kapsam/teslim: `docs/records/decisions/2026-12/pvg-utc-source-note-scope-2026-12-08.md`. Bu tur ürün kodu0/belge3; yeni test veya canlı ölçüm yok. Ekranda yeni davranış yok; push/PR yapılmadı.
