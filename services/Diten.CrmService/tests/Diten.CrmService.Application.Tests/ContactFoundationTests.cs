@@ -127,7 +127,7 @@ public sealed class ContactFoundationTests
         var c = new Contact { TenantId = TenantA, FirstName = "A", LastName = "B", DisplayName = "A B", ContactType = "doctor", Status = "active" };
         contacts.Items.Add(c);
 
-        var handler = new UpdateContactHandler(Tenant(TenantA), contacts, Valid(), new NoopAudit());
+        var handler = new UpdateContactHandler(Tenant(TenantA), contacts, Valid(), new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var response = await handler.Handle(new UpdateContactCommand(c.Id, "Ali", "Veli", null, "pharmacist", "inactive", null, null, null, null, null, null), default);
 
         Assert.True(response.IsSuccessful);
@@ -142,7 +142,7 @@ public sealed class ContactFoundationTests
         var c = new Contact { TenantId = TenantA, FirstName = "Del", LastName = "Me", DisplayName = "Del Me", ContactType = "doctor", Status = "active" };
         contacts.Items.Add(c);
 
-        var del = await new DeleteContactHandler(Tenant(TenantA), contacts, new NoopAudit()).Handle(new DeleteContactCommand(c.Id), default);
+        var del = await new DeleteContactHandler(Tenant(TenantA), contacts, new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance).Handle(new DeleteContactCommand(c.Id), default);
         Assert.True(del.IsSuccessful);
         Assert.True(c.IsDeleted);
         Assert.NotNull(c.DeletedAt);

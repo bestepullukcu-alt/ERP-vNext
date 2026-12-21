@@ -105,7 +105,7 @@ public sealed class AccountFoundationTests
         accounts.Items.Add(b);
         accounts.CycleAnswer = true; // simulate b is a descendant of a
 
-        var handler = new LinkParentAccountHandler(Tenant(TenantA), accounts, new NoopAudit());
+        var handler = new LinkParentAccountHandler(Tenant(TenantA), accounts, new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var response = await handler.Handle(new LinkParentAccountCommand(a.Id, b.Id), default);
 
         Assert.False(response.IsSuccessful);
@@ -156,7 +156,7 @@ public sealed class AccountFoundationTests
         var acc = new Account { TenantId = TenantA, AccountCode = "ACC-D", AccountName = "ToDelete" };
         accounts.Items.Add(acc);
 
-        var delete = new DeleteAccountHandler(Tenant(TenantA), accounts, new NoopAudit());
+        var delete = new DeleteAccountHandler(Tenant(TenantA), accounts, new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var deleteResponse = await delete.Handle(new DeleteAccountCommand(acc.Id), default);
         Assert.True(deleteResponse.IsSuccessful);
         Assert.True(acc.IsDeleted);

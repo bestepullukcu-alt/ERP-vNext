@@ -1,6 +1,7 @@
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Common.ReferenceValidation;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Application.Features.Contact.Commands;
 using Diten.CrmService.Domain.Repositories;
 using MediatR;
@@ -13,17 +14,20 @@ public sealed class UpdateContactHandler : IRequestHandler<UpdateContactCommand,
     private readonly IContactRepository _contacts;
     private readonly IReferenceDataValidator _referenceValidator;
     private readonly IContactAuditPublisher _audit;
+    private readonly IAccountVisibility _visibility;
 
     public UpdateContactHandler(
         ITenantContext tenant,
         IContactRepository contacts,
         IReferenceDataValidator referenceValidator,
-        IContactAuditPublisher audit)
+        IContactAuditPublisher audit,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
         _contacts = contacts;
         _referenceValidator = referenceValidator;
         _audit = audit;
+        _visibility = visibility;
     }
 
     public async Task<Response<bool>> Handle(UpdateContactCommand request, CancellationToken cancellationToken)
@@ -33,8 +37,14 @@ public sealed class UpdateContactHandler : IRequestHandler<UpdateContactCommand,
             return Response<bool>.Fail("Tenant context is required.", 400);
         }
 
+        // MOD-0149-FU02 §3.3 — the scope before the record; an invisible contact answers like a missing one.
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<bool>();
+        }
+
         var contact = await _contacts.GetByIdAsync(tenantId, request.Id, cancellationToken);
-        if (contact is null)
+        if (contact is null || !await _visibility.CanSeeContactAsync(tenantId, scope, contact.Id, cancellationToken))
         {
             return Response<bool>.Fail("Contact not found.", 404);
         }

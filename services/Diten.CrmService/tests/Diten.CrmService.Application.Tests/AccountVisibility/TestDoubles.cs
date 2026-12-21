@@ -29,6 +29,9 @@ public sealed class AllSeeingAccountVisibility : IAccountVisibility
     public Task<IReadOnlySet<Guid>> ContactIdsAsync(Guid tenantId, AccountRowScope scope, CancellationToken ct)
         => throw new InvalidOperationException("Tenant-wide: no contact-id set.");
 
+    public Task<IReadOnlySet<Guid>> AccountIdsAsync(Guid tenantId, AccountRowScope scope, CancellationToken ct)
+        => throw new InvalidOperationException("Tenant-wide: no account-id set.");
+
     public Task<bool> CanSeeContactAsync(Guid tenantId, AccountRowScope scope, Guid contactId, CancellationToken ct)
         => Task.FromResult(true);
 }

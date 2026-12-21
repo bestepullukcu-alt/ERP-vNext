@@ -313,12 +313,21 @@ internal sealed class VisibilityAccounts : IAccountRepository
     public Task<bool> WouldCreateCycleAsync(Guid tenantId, Guid accountId, Guid candidateParentId, CancellationToken ct)
         => Task.FromResult(false);
 
-    public Task InsertAsync(AccountEntity account, CancellationToken ct) { Items.Add(account); return Task.CompletedTask; }
+    public Task InsertAsync(AccountEntity account, CancellationToken ct) { Writes++; Items.Add(account); return Task.CompletedTask; }
 
-    public Task UpdateAsync(AccountEntity account, CancellationToken ct) => Task.CompletedTask;
+    /// <summary>Every write the handlers made (update, conditional replace, insert) — a refused write leaves it unchanged.</summary>
+    public int Writes { get; private set; }
+
+    public Task UpdateAsync(AccountEntity account, CancellationToken ct) { Writes++; return Task.CompletedTask; }
 
     public Task<bool> ReplaceIfVersionAsync(AccountEntity account, int expectedVersion, CancellationToken ct)
-        => Task.FromResult(true);
+    {
+        // like production: the store advances the version on the conditional write
+        if (account.Version != expectedVersion) return Task.FromResult(false);
+        Writes++;
+        account.Version = expectedVersion + 1;
+        return Task.FromResult(true);
+    }
 }
 
 /// <summary>The in-memory contact store; the scoped overload records the id set it was given (null ⇒ tenant-wide).</summary>
@@ -370,9 +379,11 @@ internal sealed class VisibilityContacts : IContactRepository
     public Task<IReadOnlyList<Contact>> ListAllAsync(Guid tenantId, CancellationToken ct)
         => Task.FromResult<IReadOnlyList<Contact>>(Live(tenantId).ToList());
 
-    public Task InsertAsync(Contact contact, CancellationToken ct) { Items.Add(contact); return Task.CompletedTask; }
+    public int Writes { get; private set; }
 
-    public Task UpdateAsync(Contact contact, CancellationToken ct) => Task.CompletedTask;
+    public Task InsertAsync(Contact contact, CancellationToken ct) { Writes++; Items.Add(contact); return Task.CompletedTask; }
+
+    public Task UpdateAsync(Contact contact, CancellationToken ct) { Writes++; return Task.CompletedTask; }
 }
 
 internal sealed class VisibilityRelationships : IAccountRelationshipRepository
@@ -391,9 +402,11 @@ internal sealed class VisibilityRelationships : IAccountRelationshipRepository
     public Task<IReadOnlyList<DomainRel>> ListByAccountAsync(Guid t, Guid a, CancellationToken ct)
         => Task.FromResult<IReadOnlyList<DomainRel>>(Live(t).Where(r => r.SourceAccountId == a || r.TargetAccountId == a).ToList());
 
-    public Task InsertAsync(DomainRel r, CancellationToken ct) { Items.Add(r); return Task.CompletedTask; }
+    public int Writes { get; private set; }
 
-    public Task UpdateAsync(DomainRel r, CancellationToken ct) => Task.CompletedTask;
+    public Task InsertAsync(DomainRel r, CancellationToken ct) { Writes++; Items.Add(r); return Task.CompletedTask; }
+
+    public Task UpdateAsync(DomainRel r, CancellationToken ct) { Writes++; return Task.CompletedTask; }
 }
 
 internal sealed class NoAccountRefs : IAccountExternalReferenceRepository

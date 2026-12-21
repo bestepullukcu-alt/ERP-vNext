@@ -111,6 +111,11 @@ public interface IAccountVisibility
     /// tenant-wide contact scope (that list carries no row filter).</summary>
     Task<IReadOnlySet<Guid>> ContactIdsAsync(Guid tenantId, AccountRowScope scope, CancellationToken ct);
 
+    /// <summary>The visible (non-deleted) accounts of the account rule as an id set — the exports' filter (§3.2): the
+    /// territory ids plus, for a resolved account read-all, the company-country / unrecognized-country ids (the same
+    /// branches as the list's row filter). Never called for a tenant-wide account scope.</summary>
+    Task<IReadOnlySet<Guid>> AccountIdsAsync(Guid tenantId, AccountRowScope scope, CancellationToken ct);
+
     /// <summary>May the caller see this contact? Tenant-wide: yes (orphans included); otherwise one of its ACTIVE links is
     /// to an account of the contact rule's set (an orphan is never visible — OD-3).</summary>
     Task<bool> CanSeeContactAsync(Guid tenantId, AccountRowScope scope, Guid contactId, CancellationToken ct);
@@ -257,6 +262,36 @@ public sealed class AccountVisibility : IAccountVisibility
             .Where(a => a.TenantId == tenantId && !a.IsDeleted && scope.SeesAccount(a))
             .Select(a => a.Id)
             .ToHashSet();
+    }
+
+    public async Task<IReadOnlySet<Guid>> AccountIdsAsync(Guid tenantId, AccountRowScope scope, CancellationToken ct)
+    {
+        if (scope.AccountTenantWide)
+        {
+            throw new InvalidOperationException("A tenant-wide account scope has no account-id set; the export carries no row filter.");
+        }
+
+        if (scope.IsEmptyForAccounts)
+        {
+            return new HashSet<Guid>();
+        }
+
+        var ids = new HashSet<Guid>();
+        if (scope.AccountResolved)
+        {
+            ids.UnionWith(await _accounts.ListIdsByCountryVariantsAsync(
+                tenantId, CountryCodes.StoredVariants(scope.AccountCountries), includeUnrecognized: true, ct));
+        }
+
+        if (scope.TerritoryAccountIds.Count > 0)
+        {
+            // the territory ids, minus deleted ones (the list's ActiveTenant does the same)
+            ids.UnionWith((await _accounts.ListByIdsAsync(tenantId, scope.TerritoryAccountIds.ToList(), ct))
+                .Where(a => a.TenantId == tenantId && !a.IsDeleted)
+                .Select(a => a.Id));
+        }
+
+        return ids;
     }
 
     public async Task<IReadOnlySet<Guid>> ContactIdsAsync(Guid tenantId, AccountRowScope scope, CancellationToken ct)

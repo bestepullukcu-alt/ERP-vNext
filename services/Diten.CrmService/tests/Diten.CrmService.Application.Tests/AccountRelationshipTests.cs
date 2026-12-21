@@ -41,7 +41,7 @@ public sealed class AccountRelationshipTests
         }
 
         public CreateAccountRelationshipHandler Create(Guid tenant) =>
-            new(Tenant(tenant), Accounts, Rels, Validator, Metadata, new NoopAudit());
+            new(Tenant(tenant), Accounts, Rels, Validator, Metadata, new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
     }
 
     private static CreateAccountRelationshipCommand Cmd(Guid src, Guid tgt, string type = "refers-to", string status = "active") =>
@@ -193,7 +193,7 @@ public sealed class AccountRelationshipTests
         var f = new Fixture(TenantA);
         await f.Create(TenantA).Handle(Cmd(f.A.Id, f.B.Id), default);
         var id = f.Rels.Items[0].Id;
-        var del = new DeleteAccountRelationshipHandler(Tenant(TenantA), f.Rels, new NoopAudit());
+        var del = new DeleteAccountRelationshipHandler(Tenant(TenantA), f.Rels, new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         await del.Handle(new DeleteAccountRelationshipCommand(f.A.Id, id), default);
         Assert.True(f.Rels.Items[0].IsDeleted);
         var h = new ListRelationshipsForAccountHandler(Tenant(TenantA), f.Accounts, f.Rels, f.Metadata, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
@@ -220,7 +220,7 @@ public sealed class AccountRelationshipTests
         var relId = f.Rels.Items[0].Id;
 
         // End the relationship (historical lifecycle): Status=ended + ValidTo, NOT deleted.
-        var upd = new UpdateAccountRelationshipHandler(Tenant(TenantA), f.Rels, f.Validator, f.Metadata, new NoopAudit());
+        var upd = new UpdateAccountRelationshipHandler(Tenant(TenantA), f.Rels, f.Validator, f.Metadata, new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var er = await upd.Handle(new UpdateAccountRelationshipCommand(f.A.Id, relId, "refers-to", "ended", null, DateTimeOffset.UtcNow, "affiliation changed"), default);
         Assert.True(er.IsSuccessful);
         Assert.Equal("ended", f.Rels.Items[0].Status);

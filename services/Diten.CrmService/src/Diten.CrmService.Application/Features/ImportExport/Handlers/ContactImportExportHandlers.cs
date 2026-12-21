@@ -1,6 +1,7 @@
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Common.ReferenceValidation;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Application.Features.Contact;
 using Diten.CrmService.Domain.Repositories;
 using MediatR;
@@ -177,10 +178,13 @@ public sealed class ExportContactsHandler : IRequestHandler<ExportContactsQuery,
     private readonly ITenantContext _tenant;
     private readonly IContactRepository _contacts;
     private readonly IContactAuditPublisher _audit;
+    private readonly IAccountVisibility _visibility;
 
-    public ExportContactsHandler(ITenantContext tenant, IContactRepository contacts, IContactAuditPublisher audit)
+    public ExportContactsHandler(ITenantContext tenant, IContactRepository contacts, IContactAuditPublisher audit,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _contacts = contacts;
         _audit = audit;
     }
@@ -192,7 +196,13 @@ public sealed class ExportContactsHandler : IRequestHandler<ExportContactsQuery,
             return Response<string>.Fail("Tenant context is required.", 400);
         }
 
-        var contacts = await _contacts.ListAllAsync(tenantId, cancellationToken);
+        // MOD-0149-FU02 §3.2 / AC-29 — the scope BEFORE any read (could not ask ⇒ 503, no file); then visible rows only.
+        if (await ExportVisibility.ForAsync(_visibility, tenantId, accounts: false, contacts: true, cancellationToken) is not { } visible)
+        {
+            return AccountVisibilityErrors.Unavailable<string>();
+        }
+
+        var contacts = (await _contacts.ListAllAsync(tenantId, cancellationToken)).Where(c => visible.SeesContact(c.Id)).ToList();
         var header = ImportTemplates.ContactHeader;
         var rows = contacts.Select(c => (IReadOnlyList<object?>)new object?[]
         {
