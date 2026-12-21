@@ -44,6 +44,7 @@ public sealed class AccountVisibilityExportTests
 
         var links = await b.LinksCsv(v);
         Assert.Contains(b.CA.Id.ToString(), links);
+        Assert.Contains(b.Both.Id.ToString(), links); // its A link leaves, its U link does not (next line)
         Assert.DoesNotContain(b.CU.Id.ToString(), links);
         Assert.DoesNotContain(b.U.Id.ToString(), links);
 
@@ -164,6 +165,9 @@ public sealed class AccountVisibilityExportTests
         public Domain.Entities.Account U { get; }
         public Domain.Entities.Contact CA { get; }
         public Domain.Entities.Contact CU { get; }
+
+        /// <summary>Visible through A, also linked to the invisible U: the U link must never leave (S-31 links half).</summary>
+        public Domain.Entities.Contact Both { get; }
         public Domain.Entities.AccountRelationship RelA { get; }
 
         public Bench()
@@ -176,6 +180,9 @@ public sealed class AccountVisibilityExportTests
             W.Contact("Dr Orphan");
             W.Link(A, CA);
             W.Link(U, CU);
+            Both = W.Contact("Dr Both");
+            W.Link(A, Both);
+            W.Link(U, Both);
             RelA = W.Relate(A, A2);
             W.Relate(U, A);
         }
