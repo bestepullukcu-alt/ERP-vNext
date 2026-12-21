@@ -1,0 +1,11 @@
+# Kural: docs-path HTTP URI bakım hazırlığı — 2026-12-21
+
+WP-0230-DOCSPATH-URI-01; kaynak HEAD 633881dea87cd8613ebc2bbbaa73176a62603872. Kullanıcının tek ortak guard dosyası için verdiği XMC onayı c4beb95232d17cdd396f2f1562b76201d0142158 kaydındadır. Bu hazırlık kod tamamlandı, dağıtıldı veya kabul edildi demek değildir.
+
+Keşif kararı 1: parent — Tek BULGU, aynı READY bakım satırının kendisidir; mevcut ortak DocsPathGuardTests korumasında tek dosyalık düzeltme yapılır. Yeni modül, FU, kimlik veya ürün paketi açılmaz. Tam v2 rapor 695 ref kimliğini içerir; üretici rapor özeti 25b633bcf7145a9506c4e796586f0ef51587878069a087906e7976a89b816e95, üreticinin check-report sonucu geçerlidir. Uzakta son fetch sonrası veya başka bilgisayardaki iş görülmedi; paketlerin iş kapsamı keşifte okunmadı.
+
+İlk keşif araç çıktısı kesildiğinden kaynak HEAD/ref değişmeden yalnız bir kez yeniden koşuldu; stdout dosyaya yönlendirilmedi. İkinci tam çıktı LF olarak korundu. İlk normal isteğe bağlı ct_queue require, sistem Python ortamında Blueprint okunamadı diyerek DUR döndü; başarılı sayılmadı. Kurulu bundled Python openpyxl 3.1.5 içerir; zorunlu normal prompt kapısı bununla yürütülecek. Araç/kural/registry/profil değiştirilmedi ve kapı atlanmadı.
+
+İlk yeni worker checkout core.autocrlf=true nedeniyle mühürlü girdiyi CRLF'ye çevirdi; baseline-01 authority SHA assertion'ında başarısız oldu, URI kırmızı kanıtı sayılmadı. Temiz yeni worktree yalnız checkout komutunda core.autocrlf=false, core.eol=lf ile yeniden açıldı; ortak Git ayarı ve hiçbir pin değişmedi. BASELINE-02.json gerçek NoCodeFilePointsIntoDocsOutsideTheFiveFolders testinde iki özgün SAP URL'si için beklenen offender assertion'ını kaydeder: 1 test, 1 başarısız, dotnet exit 1; CT runner doğrulaması true. Bu düzeltme öncesi beklenen RED'dir.
+
+CT kanıt betiği ct_guard_evidence.py sha256 ddc6f5e7cd0e43aa03cd0c28761755b92369b728a46338b30f6daf56a1a78047; sonuçları TRX'ten ve gerçek assertion mesajından denetler, derleme/restore/başka hata RED yerine geçmez. Model/effort istenen inherited, fiilî unknown/unmeasured. Kod işi ayrı işçiye, normal HIGH prompt kapısı 0 ve CT CODE GO sonrasında verilir; bağımsız inceleme ve aynı PR568 güncellemesi beklenir. Main/PR merge yetkisi yoktur.
