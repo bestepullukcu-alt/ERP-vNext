@@ -1,5 +1,5 @@
 ---
-id: MOD-0024-WC2
+id: MOD-0024-FU01
 name: Work Center read contract
 parent: MOD-0024
 parent_name: Task & Checklist Engine
@@ -22,7 +22,7 @@ target: TBD
 measured_at: origin/main 25dc6b7e5 (2026-12-21)
 ---
 
-# MOD-0024-WC2 — Work Center okuma sözleşmesi
+# MOD-0024-FU01 — Work Center okuma sözleşmesi
 
 > **Taslak (draft).** Bu paket kod izni vermez. Hiçbir `.cs`, `.js`, `.cshtml`, `.resx` dosyası bu taslakla
 > değişmez. Kod için: Açık kararlar bölümündeki ENGEL satırları kapanır, bağımsız inceleme (CT-APR-02) yapılır,
@@ -45,12 +45,12 @@ measured_at: origin/main 25dc6b7e5 (2026-12-21)
 
 | Kontrol | Sonuç | Kanıt |
 |---|---|---|
-| `py -3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0024-WC2 --name "Work Center read contract"` | çıkış 0, `OK  MOD-0024-WC2: proven against Blueprint/registry.` | 25dc6b7e5, 2026-12-21 |
+| `py -3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0024-FU01 --name "Work Center read contract"` | çıkış 0, `OK  MOD-0024-FU01: proven against Blueprint/registry.` | 25dc6b7e5, 2026-12-21 |
 | `py -3 .antigravity/scripts/verify_module_id.py . --discover "Work Center read"` | özet: blueprint 0 · sor 0 · registry 0 · paket 0 · **gateway 1** · görev 0 · BİLGİ 1 | 25dc6b7e5, 2026-12-21 |
 | Gateway bulgusu (`'work' → servis port(lar)ı 5057`) | **Çakışma değil.** 5057 Platform'dur (`AGENTS.md` §3); `/api/v1/work-items/{everything}` ve `/api/v1/work/calendar` bu modülün kendi rotalarıdır (`gateway/Diten.ApiGateway/ocelot.json:2055-2063`) | ocelot.json okuması |
 | BİLGİ (`CAND-CAP-0006` eski takma ad) | Çakışma değil; Blueprint 8.7 onu MOD-0024'e kattı (kayıt satırı `CAND-CAP-0006`) | `execution/registries/module-id-registry.md` |
 | Mükerrer | Sunucu tarafı sekme / sayfalama / özet / sağlayıcılar arası tekil okuma için açık paket, görev ya da kod yok | `git grep`, 2026-12-21 |
-| **Ad çakışması (ENGEL adayı, OQ-0)** | DCP-004 §8'de **"WC-2" başka bir dilimin adıdır**: çalışma zamanı / takvim dikişi (SLA). Kodda da öyle geçer: `IWorkingTimeCalculator.cs:4`, `DependencyInjection.cs:514`, `TaskWorkItemProvider.cs:252`. Bu paketin kimliği `MOD-0024-WC2` olarak verildi; okuyucu "WC-2"yi SLA dikişiyle karıştırabilir. Alternatifler ölçüldü: `--check-id MOD-0024-FU01` ve `--check-id MOD-0024-WC6` ikisi de çıkış 0 | `execution/portfolio/delivery-capability-packs/DCP-004-work-aggregation-task-center.md` §8 |
+| **Kimlik adı (OQ-0, çözüldü 2026-12-21)** | İlk taslakta verilen `MOD-0024-WC2`, DCP-004 §8'deki "WC-2" diliminin (çalışma zamanı / takvim dikişi, SLA; kodda `IWorkingTimeCalculator.cs:4`, `DependencyInjection.cs:514`, `TaskWorkItemProvider.cs:252`) adıyla çakışıyordu. Sahip kararıyla kimlik `MOD-0024-FU01` oldu; `--check-id` çıkış 0 | `execution/portfolio/delivery-capability-packs/DCP-004-work-aggregation-task-center.md` §8 |
 
 **Ev kararı.** Work Center (Görev Merkezi) MOD-0024'ün çalışma alanıdır ve ayrı SoR değildir (Blueprint 8.7). Bu iş
 WC1'in projeksiyonunu ve WC1B'nin ekran bağlantısını **tüketir**, yeni kayıt sahibi olmaz. Ayrı alt paket, çünkü yeni
@@ -358,7 +358,7 @@ Kod izni verildiğinde (yalnız bu yollar):
 | Ortak denetim (MOD-0021) | main'de | bu paket yazma komutu eklemez; okuma denetimi sınıfına girmez (§21) |
 | Gateway catch-all `GET /api/v1/work-items/{everything}` | main'de | `ocelot.json:2055-2063` |
 
-Önkoşul engeli yok; ENGEL olan yalnız karar satırlarıdır (OQ-0, OQ-1, OQ-2, OQ-3, OQ-10).
+Önkoşul engeli yok; ENGEL olan yalnız karar satırlarıdır (OQ-1, OQ-2, OQ-3, OQ-10).
 
 ## 8. Runtime Constraints
 
@@ -573,7 +573,7 @@ Her sabotaj ayrı koşturulur, kırmızı çıktı kayda geçer, sabotaj geri al
 - [x] Acceptance criteria test edilebilir (§16)
 - [x] Test expectations + sabotaj tablosu (§17)
 - [x] Audited Events (§21)
-- [ ] OQ-0 kimlik adı kararı
+- [x] OQ-0 kimlik adı kararı (2026-12-21: `MOD-0024-FU01`)
 - [ ] OQ-1, OQ-2 Work Center sahibinin cevabı (onay ve toplantı sağlayıcıları; XMC-001)
 - [ ] OQ-3 başkalarının pozisyonunun görünürlüğü kararı
 - [ ] OQ-10 onaylayan (paketi yazmamış, `high: evet`)
@@ -593,14 +593,14 @@ Her sabotaj ayrı koşturulur, kırmızı çıktı kayda geçer, sabotaj geri al
 
 ### 19.2 Kararlar (CT önerisi; taslak)
 
-- **K-WC2-1 Geriye uyum:** mevcut uçlar şekil değiştirmez; yeni alt kaynaklar aynı v1 ailesinde. Gerekçe §15.
-- **K-WC2-2 Tek kural, sunucuda:** sınıflandırıcı tek yerde; ekranın kopyası geçiş adımına kadar yaşar ve eşitlik
+- **K-FU01-1 Geriye uyum:** mevcut uçlar şekil değiştirmez; yeni alt kaynaklar aynı v1 ailesinde. Gerekçe §15.
+- **K-FU01-2 Tek kural, sunucuda:** sınıflandırıcı tek yerde; ekranın kopyası geçiş adımına kadar yaşar ve eşitlik
   tablosu iki kopyanın ayrışmasını yakalar.
-- **K-WC2-3 Bellekte keyset sayfalama:** sağlayıcı sayfalaması 4 sağlayıcıda 4 ayrı değişiklik olurdu; bugünkü toplayıcı
+- **K-FU01-3 Bellekte keyset sayfalama:** sağlayıcı sayfalaması 4 sağlayıcıda 4 ayrı değişiklik olurdu; bugünkü toplayıcı
   zaten bütün listeyi topluyor.
-- **K-WC2-4 Tekil okuma için en dar kural:** onay ve toplantıda pano ∧ modül kesişimi; tekil okuma hiçbir zaman ne
+- **K-FU01-4 Tekil okuma için en dar kural:** onay ve toplantıda pano ∧ modül kesişimi; tekil okuma hiçbir zaman ne
   panonun ne de modülün kendi kuralının gösterdiğinden fazlasını göstermez.
-- **K-WC2-5 Ad kalır, rol eklenir:** ad kaldırmak ekranı bozardı; rol isteyen tüketici adı kendi katmanında düşürür.
+- **K-FU01-5 Ad kalır, rol eklenir:** ad kaldırmak ekranı bozardı; rol isteyen tüketici adı kendi katmanında düşürür.
 
 ### 19.3 Ön değerlendirmeyle karşılaştırma (ölçülen farklar)
 
@@ -613,7 +613,7 @@ Her sabotaj ayrı koşturulur, kırmızı çıktı kayda geçer, sabotaj geri al
 | F-5 | Özet sayılar ekranda sayılır | Doğru; ama rozet ertelenmiş kalemi saymaz (`app.js:760-762`) — sunucu özeti bunu taşımalı |
 | F-6 | Onay kaleminin tekil okuma kuralı | MOD-0023'ün kendi tekil onay okuması yok; kendi listesi `platform.workflow.instances.view` ister (`WorkflowDefinitionsController.cs:143-149`), Work Center ise aynı kalemi anahtarsız gösterir → OQ-1 |
 | F-7 | Satır atıfları | Küçük kaymalar: `tabFor` 231-246, `segmentFor` 247-251, `Summary` 581-582 (25dc6b7e5) |
-| F-8 | Kimlik "MOD-0024-FU?? (aday)" | Verilen `MOD-0024-WC2`, DCP-004'teki WC-2 (çalışma zamanı dikişi) adıyla çakışır → OQ-0 |
+| F-8 | Kimlik "MOD-0024-FU?? (aday)" | `MOD-0024-FU01` verildi (ilk taslaktaki `MOD-0024-WC2`, DCP-004'teki WC-2 çalışma zamanı dikişiyle çakışıyordu) → OQ-0 çözüldü |
 
 Kodda bulunan, bu paketin düzeltmediği eski yorumlar (bilgi): `GetMyWorkItemsQuery.cs:11` "Permission:
 platform.work-aggregation.inbox.view" der, uç ise `[LoginOnly]`; `WorkAggregationModels.cs:229-230` "Platform has no
@@ -661,7 +661,7 @@ Yeni sayfa yok → yardım metni yok. Tur yok (Görev Merkezi turu bu pakette de
 
 | Kimlik | Konu | CT önerisi | Karar veren (rol) | Durum |
 |---|---|---|---|---|
-| OQ-0 | Kimlik adı: `MOD-0024-WC2`, DCP-004'teki "WC-2" (çalışma zamanı / SLA dikişi) ile çakışır | onaydan önce `MOD-0024-FU01` (ya da `MOD-0024-WC6`) olarak yeniden adlandırmak; ikisi de `--check-id` çıkış 0 | paket sahibi + Work Center sahibi | **ENGEL — onaydan önce** |
+| OQ-0 | Kimlik adı: ilk taslaktaki `MOD-0024-WC2`, DCP-004'teki "WC-2" (çalışma zamanı / SLA dikişi) ile çakışıyordu | `MOD-0024-FU01` | paket sahibi | **Çözüldü — sahip kararı 2026-12-21** |
 | OQ-1 | Onay kalemi tekil okuması: anahtar | pano eşitliği (anahtar yok) ya da `platform.workflow.instances.view`; aday kuralı her iki seçenekte de geçerli | Work Center sahibi (onay sağlayıcısı için sorulmak istedi) | **ENGEL — DL-3 onay kolu** |
 | OQ-2 | Toplantı daveti tekil okuması: `platform.meetings.read` şartı + `MeetingWorkItemProvider.cs` dosyasına dokunma izni (XMC-001) | modülün kuralı (anahtar + `CanView`) ∧ pano | Work Center sahibi | **ENGEL — DL-3 toplantı kolu** |
 | OQ-3 | Başka kişilerin pozisyonu: koltuk okuması başkası için `platform.organization-seats.read` ister (`OrganizationSeats.cs:31-35`); projeksiyon bunu anahtarsız gösterir | kalemde zaten görünen adın yanında rol gösterilir (addan az bilgi); yalnız kalemdeki kişiler için, koltuk listesi açılmaz | Work Center sahibi + MOD-0288 sahibi | **ENGEL — DL-4** |
