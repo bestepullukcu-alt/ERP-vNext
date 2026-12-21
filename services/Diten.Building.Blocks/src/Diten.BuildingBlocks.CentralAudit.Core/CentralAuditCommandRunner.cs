@@ -18,8 +18,13 @@ namespace Diten.BuildingBlocks.CentralAudit;
 /// outside the aborted transaction; NotRecorded → nothing.</item>
 /// <item>A regulated command that succeeds without enlisting → <see cref="CentralAuditNotEnlistedException"/> (+ a Failed /
 /// not-enlisted row); "no change" declared without an open transaction → the same exception, no row; no change declared AND
-/// enlisted → <c>CentralAuditDeclarationInvalid</c>.</item>
-/// <item><c>classify</c> or <c>ClassifyFailure</c> throwing abandons the event and the exception reaches the caller unchanged.</item>
+/// enlisted → <c>CentralAuditDeclarationInvalid</c> (+ a Failed / not-enlisted row outside the transaction: DL-3, CT decision 1).</item>
+/// <item><c>classify</c> or <c>ClassifyFailure</c> throwing abandons the event and the exception reaches the caller unchanged —
+/// except when the body itself threw: then the BODY's exception reaches the caller unchanged and the classifier's is only logged
+/// (its type, never its message; DL-2 low finding, closed in DL-3).</item>
+/// <item>DL-3 — changed-field names on the ending (<see cref="CentralAuditEnding.ChangedFields"/>, the outside-transaction path)
+/// are checked against the entity type's catalog before the row is written; a name outside it fails the command
+/// (<see cref="ArgumentException"/>), no record.</item>
 /// </list>
 /// Refusal messages carry the fixed code and the request type only — no tenant, no id, no value.
 /// </summary>
@@ -95,7 +100,21 @@ public sealed class CentralAuditCommandRunner : ICentralAuditCommandRunner
         if (failure is not null)
         {
             await _recorder.AbandonAsync(pending);
-            await RecordFailureAsync(declaration, pending, response: null, failure.SourceException);
+            try
+            {
+                await RecordFailureAsync(declaration, pending, response: null, failure.SourceException);
+            }
+            catch (Exception classifierFailure)
+            {
+                // The body's exception is the command's result: a classifier that throws must not replace it. Its type only —
+                // never its message (it may carry what the classifier read).
+                _logger.LogError(
+                    "Central audit: ClassifyFailure of {RequestType} threw {ExceptionType} while classifying the body's exception; no refusal row, the body's exception reaches the caller. EventId={EventId}",
+                    requestType,
+                    classifierFailure.GetType().Name,
+                    pending.Record.Id);
+            }
+
             failure.Throw();
         }
 
@@ -118,6 +137,19 @@ public sealed class CentralAuditCommandRunner : ICentralAuditCommandRunner
             return result;
         }
 
+        if (ending.ChangedFields is { Names.Count: > 0 } endingNames)
+        {
+            try
+            {
+                _recorder.EnsureCatalogued(pending, endingNames);
+            }
+            catch
+            {
+                await _recorder.AbandonAsync(pending);
+                throw;
+            }
+        }
+
         if (pending.Regulated)
         {
             await EnsureEnlistedAsync(pending, requestType);
@@ -129,7 +161,7 @@ public sealed class CentralAuditCommandRunner : ICentralAuditCommandRunner
             }
         }
 
-        await _recorder.CompleteAsync(pending, ending.EntityId, cancellationToken);
+        await _recorder.CompleteAsync(pending, ending.EntityId, ending.ChangedFields, cancellationToken);
         return result;
     }
 
@@ -160,6 +192,12 @@ public sealed class CentralAuditCommandRunner : ICentralAuditCommandRunner
         if (pending.Enlisted && pending.NoChangeDeclared)
         {
             await _recorder.AbandonAsync(pending);
+            // DL-3, CT decision 1 (ct-karar-01): the enlisted transaction may have committed business data — a Failed row,
+            // outside any transaction, new event id, V2 status, the library's reason code (catalog-exempt), no names.
+            await _recorder.RecordRefusalAsync(
+                pending,
+                CentralAuditFailureClass.FailedOutcome,
+                _catalog.RecordableReason(CentralAuditNotEnlistedException.Code));
             _logger.LogError(
                 "Central audit: {RequestType} both declared no change and enlisted its event; its success is not returned ({Code}). EventId={EventId}",
                 requestType,

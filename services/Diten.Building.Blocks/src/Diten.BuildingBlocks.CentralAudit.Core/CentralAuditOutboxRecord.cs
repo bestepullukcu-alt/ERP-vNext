@@ -79,15 +79,30 @@ public sealed class CentralAuditOutboxRecord
     public string? EventName { get; set; }
 
     /// <summary>
+    /// MOD-0021-FU03 DL-3 (G-d) — the NAMES of the fields the command changed, never their values: at most 100, each
+    /// catalogued for <see cref="EntityType"/> (<see cref="ICentralAuditFieldCatalog"/>), unique, ordinal-sorted (also after a
+    /// multi-transaction command's names are merged). Null = no names (today's row); set = V2 row.
+    /// </summary>
+    public List<string>? ChangedFields { get; set; }
+
+    /// <summary>
     /// MOD-0021-FU03 DL-2 (§8 rolling deployment) — a row with a meaning an earlier version cannot send correctly (a refusal,
-    /// an event name). It is written only with the V2 statuses, which no earlier version's filter selects.
+    /// an event name, DL-3 changed-field names). It is written only with the V2 statuses, which no earlier version's filter
+    /// selects.
     /// </summary>
     internal bool IsV2() =>
-        (Outcome is not null && !string.Equals(Outcome, SucceededOutcome, StringComparison.Ordinal)) || EventName is not null;
+        (Outcome is not null && !string.Equals(Outcome, SucceededOutcome, StringComparison.Ordinal))
+        || EventName is not null
+        || ChangedFields is not null;
 
     internal const string SucceededOutcome = "Succeeded";
 
-    internal CentralAuditOutboxRecord Copy() => (CentralAuditOutboxRecord)MemberwiseClone();
+    internal CentralAuditOutboxRecord Copy()
+    {
+        var copy = (CentralAuditOutboxRecord)MemberwiseClone();
+        copy.ChangedFields = ChangedFields is null ? null : [.. ChangedFields];
+        return copy;
+    }
 }
 
 public enum CentralAuditOutboxStatus
