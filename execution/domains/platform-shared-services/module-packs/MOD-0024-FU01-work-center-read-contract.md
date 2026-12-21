@@ -15,7 +15,7 @@ form_field_count: 0
 status: draft
 risk: "HIGH — okuma uçlarının yetki kuralı değişir: yeni tekil okuma ucunda izin anahtarı gövdede, kaynağa göre karar verilir (LoginOnlyEndpointGuardTests'e adlı istisna); başka kişilerin pozisyon bilgisi projeksiyona girer. CT-APR-01: izin + güvenlik + kiracı = yüksek risk."
 owner: platform-team
-reviewer: Work Center sahibi (aynı zamanda Auth sahibi) — inceleme; onay paketi yazmamış ve onaylayıcı listesinde `high: evet` olan biri (TBD)
+reviewer: Work Center sahibi (aynı zamanda Auth sahibi) — inceleme; onaylayan `GMG-ERP` (K3, `approvers.tsv` `high: evet`; paketi yazmadı — sahip kararı 2026-12-21)
 branch: feature/pss/mod0024-wc2-work-center-read-contract
 started: 2026-12-21
 target: TBD
@@ -358,7 +358,7 @@ Kod izni verildiğinde (yalnız bu yollar):
 | Ortak denetim (MOD-0021) | main'de | bu paket yazma komutu eklemez; okuma denetimi sınıfına girmez (§21) |
 | Gateway catch-all `GET /api/v1/work-items/{everything}` | main'de | `ocelot.json:2055-2063` |
 
-Önkoşul engeli yok; ENGEL olan yalnız karar satırlarıdır (OQ-1, OQ-2, OQ-3, OQ-10).
+Önkoşul engeli yok; ENGEL olan yalnız karar satırlarıdır (OQ-1, OQ-2, OQ-3).
 
 ## 8. Runtime Constraints
 
@@ -576,7 +576,7 @@ Her sabotaj ayrı koşturulur, kırmızı çıktı kayda geçer, sabotaj geri al
 - [x] OQ-0 kimlik adı kararı (2026-12-21: `MOD-0024-FU01`)
 - [ ] OQ-1, OQ-2 Work Center sahibinin cevabı (onay ve toplantı sağlayıcıları; XMC-001)
 - [ ] OQ-3 başkalarının pozisyonunun görünürlüğü kararı
-- [ ] OQ-10 onaylayan (paketi yazmamış, `high: evet`)
+- [x] OQ-10 onaylayan: `GMG-ERP` (K3), sahip kararı 2026-12-21
 - [ ] Bağımsız inceleme (CT-APR-02) UYGUN; onay satırı (CT-APR-01)
 - [x] Sayfa yardımı: yeni sayfa yok → UXH-001 metni gerekmez; tur yok
 
@@ -671,7 +671,7 @@ Yeni sayfa yok → yardım metni yok. Tur yok (Görev Merkezi turu bu pakette de
 | OQ-7 | Takvim penceresi 42 gün; daha uzun pencere isteği | bu pakette değişmez; ayrı karar | Work Center sahibi | açık |
 | OQ-8 | Ekranın sunucu sekmesine geçişinin zamanı | bu paket kapandıktan sonra ayrı onay | Work Center sahibi | açık |
 | OQ-9 | DCP-004 sağlayıcı katılım notuna isteğe bağlı iki alanın eklenmesi (uzak modüller için) | DL-4 ile aynı dalda belge satırı | paket sahibi | açık |
-| OQ-10 | Onaylayan kişi (paketi yazmamış, `high: evet`) | TBD | paket sahibi | **ENGEL — onay** |
+| OQ-10 | Onaylayan kişi (paketi yazmamış, `high: evet`) | `GMG-ERP` (K3) | paket sahibi | **Çözüldü — sahip kararı 2026-12-21** |
 | OQ-11 | Sayfa/özet için başarım eşiği (her istek bütün sağlayıcıları çağırır) | p95 bugünkü `mine` ile aynı ±%10; ölçüm DL-1 kanıtında | paket sahibi | TBD |
 | OQ-12 | Kurgu verili deneme kiracısı ve tohum | bu paket yalnız test fikstürü kullanır; tohum ayrı iş | paket sahibi | TBD |
 
