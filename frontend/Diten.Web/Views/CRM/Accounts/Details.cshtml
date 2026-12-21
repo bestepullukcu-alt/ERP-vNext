@@ -82,7 +82,7 @@
                                     }
                                     else
                                     {
-                                        <span class="badge bg-label-info">@account.AccountType</span>
+                                        <span class="badge bg-label-info">@Model.AccountTypeLabel(account.AccountType)</span>
                                     }
                                 </div>
                             </div>
@@ -208,8 +208,8 @@
                                     <tr>
                                         <td>@child.AccountCode</td>
                                         <td><a href="/CRM/Accounts/Details/@child.Id">@child.AccountName</a></td>
-                                        <td>@child.AccountType</td>
-                                        <td>@child.Status</td>
+                                        <td>@Model.AccountTypeLabel(child.AccountType)</td>
+                                        <td>@Model.AccountStatusLabel(child.Status)</td>
                                     </tr>
                                 }
                             </tbody>
@@ -249,7 +249,7 @@
                                     }
                                     else
                                     {
-                                        <span class="badge bg-label-primary">@account.Status</span>
+                                        <span class="badge bg-label-primary">@Model.AccountStatusLabel(account.Status)</span>
                                     }
                                 </div>
                             </div>
