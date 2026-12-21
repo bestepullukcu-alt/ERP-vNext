@@ -1382,6 +1382,71 @@ public sealed class ContentEngagementJourneyRuntimeTests
             (await reader.ResolvePublishedJourneysForProductAsync(product, null, null, null, default)).Select(j => j.JourneyId));
     }
 
+    /// <summary>WP-VW-W3-FIX-2 (Acceptance 5) — <c>GET api/crm/visit-plan/product-content</c> on the PRODUCTION handler and
+    /// reader: the published journeys per product (0 / 1 / 2), the caller's tenant only, at most 50 products.</summary>
+    [Fact]
+    public async Task Fix2_product_content_counts_each_products_published_journeys_in_the_callers_tenant_only()
+    {
+        var fx = new Fixture(TenantA);
+        var none = Guid.NewGuid();
+        var one = Guid.NewGuid();
+        var two = Guid.NewGuid();
+        await TellProduct(fx, one, "J1");
+        await TellProduct(fx, two, "J2A");
+        await TellProduct(fx, two, "J2B");
+        var draftOnly = await fx.SeedJourney(fx.SeedSubject(), "JD"); // a draft journey never counts
+        Assert.NotEqual(Guid.Empty, draftOnly);
+
+        // another tenant's published journey tells "none" — in the SAME store; it is never counted for tenant A
+        var other = new Fixture(TenantB);
+        await TellProduct(other, none, "JB");
+        fx.Journeys.Items.AddRange(other.Journeys.Items);
+        fx.Subjects.Items.AddRange(other.Subjects.Items);
+        fx.Paths.Items.AddRange(other.Paths.Items);
+
+        Diten.CrmService.Application.Features.VisitPlanning.ProductContent.GetVisitPlanProductContentHandler Handler(Guid tenant)
+            => new(Tenant(tenant), new ContentEngagementJourneyReader(Tenant(tenant), fx.Journeys, fx.Paths, fx.Subjects));
+        Diten.CrmService.Application.Features.VisitPlanning.ProductContent.GetVisitPlanProductContentQuery Query(string? ids) => new(ids);
+
+        var res = await Handler(TenantA).Handle(Query($"{none},{one}, {two},{one}"), default);
+        Assert.Equal(200, res.StatusCode);
+        Assert.Equal(new[] { (none, 0), (one, 1), (two, 2) }, res.Data!.Select(r => (r.ProductId, r.PublishedJourneyCount)));
+
+        // the same store read as tenant B: its own journey counts (the isolation above is the reader's, not a missing row)
+        var b = await Handler(TenantB).Handle(Query(none.ToString()), default);
+        Assert.Equal(1, Assert.Single(b.Data!).PublishedJourneyCount);
+
+        // at most 50 products; a non-GUID is 400; nothing asked → an empty answer
+        var fifty = string.Join(",", Enumerable.Range(0, 50).Select(_ => Guid.NewGuid()));
+        Assert.Equal(200, (await Handler(TenantA).Handle(Query(fifty), default)).StatusCode);
+        var fiftyOne = await Handler(TenantA).Handle(Query(fifty + "," + Guid.NewGuid()), default);
+        Assert.Equal(400, fiftyOne.StatusCode);
+        Assert.Contains(Diten.CrmService.Application.Features.VisitPlanning.ProductContent.VisitPlanProductContentErrors.TooMany, fiftyOne.Errors!);
+        var notGuid = await Handler(TenantA).Handle(Query("abc"), default);
+        Assert.Equal(400, notGuid.StatusCode);
+        Assert.Contains(Diten.CrmService.Application.Features.VisitPlanning.ProductContent.VisitPlanProductContentErrors.Invalid, notGuid.Errors!);
+        Assert.Empty((await Handler(TenantA).Handle(Query(null), default)).Data!);
+
+        // no tenant → 400 (never a default tenant)
+        var noTenant = new Diten.CrmService.Application.Features.VisitPlanning.ProductContent.GetVisitPlanProductContentHandler(
+            new TenantContext(), fx.Reader());
+        Assert.Equal(400, (await noTenant.Handle(Query(one.ToString()), default)).StatusCode);
+    }
+
+    private static async Task TellProduct(Fixture fx, Guid product, string code)
+    {
+        var subject = fx.SeedSubject();
+        fx.Subjects.Items.Single(x => x.Id == subject).ExternalReferences.Add(new KnowledgeExternalReference
+        {
+            SourceSystem = "global-product", ExternalId = product.ToString(), IsPrimary = true
+        });
+        var path = fx.SeedPath(subject);
+        var journey = await fx.SeedJourney(subject, code);
+        await fx.AddSimpleStage(journey, 10, path.Id);
+        var published = await fx.PublishJourney().Handle(new PublishContentEngagementJourneyCommand(journey), default);
+        Assert.True(published.IsSuccessful, string.Join("; ", published.Errors ?? new List<string>()));
+    }
+
     // ---------------- fakes ----------------
 
     private sealed class FakeJourneyRepo : IContentEngagementJourneyRepository

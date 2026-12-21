@@ -248,7 +248,9 @@ window.PreOrdersUi = {
   data: (r) => r && r.body ? r.body.data : null, toast() {}, errorText() { return 'err'; }, esc: (s) => String(s ?? ''), bidi: (s) => String(s ?? '')
 };
 window.PricingCore = { itemInput: () => ({ input: {} }) };
-window.PricingUi = { api: '/Commercial/Pricing/api', fillCompanies: async (sel, selected) => { sel.value = selected || ''; }, skuPicker() {} };
+window.PricingUi = { api: '/Commercial/Pricing/api', fillCompanies: async (sel, selected) => { sel.value = selected || ''; }, skuPicker() {},
+  // PL-CUR — the published currency list is readable here (the filler itself is measured in PricingWebTests D20–D21)
+  fillCurrencies: async (sel, selected) => { if (selected) sel.value = selected; return true; }, currencyMissing: () => false };
 require('" + P("PriceLists/form.js") + @"');
 (async () => {
   await ready();

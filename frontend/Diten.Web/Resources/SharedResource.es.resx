@@ -1310,6 +1310,21 @@
   <data name="Perm.Entity.SANDOPPLANSSIGNOFF" xml:space="preserve">
     <value>Aprobaciones del plan S&amp;OP</value>
   </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFDEMANDPLANNING" xml:space="preserve">
+    <value>Aprobaciones del plan S&amp;OP (planificación de la demanda)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFSUPPLYPLANNING" xml:space="preserve">
+    <value>Aprobaciones del plan S&amp;OP (planificación del suministro)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFFINANCE" xml:space="preserve">
+    <value>Aprobaciones del plan S&amp;OP (finanzas)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFOPERATIONS" xml:space="preserve">
+    <value>Aprobaciones del plan S&amp;OP (operaciones)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFEXECUTIVE" xml:space="preserve">
+    <value>Aprobaciones del plan S&amp;OP (dirección ejecutiva)</value>
+  </data>
   <data name="Perm.Entity.SANDOPPLANSSNAPSHOT" xml:space="preserve">
     <value>Instantáneas del plan S&amp;OP</value>
   </data>

@@ -5,6 +5,8 @@
     ICentralAuditDeclaration. Copying the forwarder into a service is forbidden (K4); the architecture test refuses it.
     Versions follow the services that reference it (MediatR 12.3.0, MongoDB.Driver 2.27.0 — measured 2026-10-14 in
     Inventory, Procurement, SupplyChain, Manufacturing, MDM).
+    MOD-0021-FU03 DL-1: this project is now the thin MediatR adapter (CentralAuditBehavior + AddCentralAudit); everything
+    else lives in Diten.BuildingBlocks.CentralAudit.Core (same namespace), which consumers reach through this reference.
   -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -14,18 +16,13 @@
 
   <ItemGroup>
     <PackageReference Include="MediatR" Version="12.3.0" />
-    <PackageReference Include="MongoDB.Driver" Version="2.27.0" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
-    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="8.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="8.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.2" />
-    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Diten.BuildingBlocks.CentralAudit.Abstractions\Diten.BuildingBlocks.CentralAudit.Abstractions.csproj" />
+    <ProjectReference Include="..\Diten.BuildingBlocks.CentralAudit.Core\Diten.BuildingBlocks.CentralAudit.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

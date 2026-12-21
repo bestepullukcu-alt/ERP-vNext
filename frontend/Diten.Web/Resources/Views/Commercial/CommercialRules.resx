@@ -277,4 +277,7 @@
   <data name="Rule.pricing_stale_version" xml:space="preserve">
     <value>Someone else changed this in the meantime. Reload and try again.</value>
   </data>
+  <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
+    <value>The currency list cannot be read right now. Nothing was saved; try again later.</value>
+  </data>
 </root>

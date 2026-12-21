@@ -1,6 +1,7 @@
 using Diten.BuildingBlocks.CentralAudit;
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
+using Diten.CrmService.Application.Common.ReferenceValidation;
 using Diten.CrmService.Domain.Entities.Commercial;
 using Diten.CrmService.Domain.Repositories.Commercial;
 using MediatR;
@@ -114,11 +115,13 @@ public sealed class FxRateHandlers :
     private readonly IFxRateRepository _rates;
     private readonly IPricingLegalEntityDirectory _legalEntities;
     private readonly PricingChangeLogWriter _log;
+    private readonly IReferenceDataValidator _references;
     private readonly IUserDisplayNameResolver? _names;
 
     public FxRateHandlers(ITenantContext tenant, IActorContext actor, IFxRateRepository rates, IPricingLegalEntityDirectory legalEntities,
-        PricingChangeLogWriter log, IUserDisplayNameResolver? names = null)
+        PricingChangeLogWriter log, IReferenceDataValidator references, IUserDisplayNameResolver? names = null)
     {
+        _references = references;
         _names = names;
         _tenant = tenant;
         _actor = actor;
@@ -137,6 +140,12 @@ public sealed class FxRateHandlers :
         if (FxRateValidator.Check(request.Input, create: true) is { } problem)
         {
             return PricingCommon.Fail<FxRateDto>(problem.Code, problem.Message, 400);
+        }
+
+        // PL-CUR — both currencies of the pair are published BRD codes (after the shape check, before anything is written)
+        if (await PricingCurrencyReference.CheckAsync(_references, [request.Input.FromCurrency, request.Input.ToCurrency], ct) is { } currency)
+        {
+            return PricingCommon.Fail<FxRateDto>(currency.Code, currency.Message, currency.Status);
         }
 
         if (await LegalEntityProblemAsync<FxRateDto>(request.Input.LegalEntityId!.Value, ct) is { } refused)
@@ -204,6 +213,16 @@ public sealed class FxRateHandlers :
             {
                 return PricingCommon.Fail<FxRateImportResultDto>(problem.Code, $"Row {i + 1}: {problem.Message}", 400);
             }
+        }
+
+        // PL-CUR — every currency of the file is a published BRD code (each distinct code asked once; nothing written on a refusal)
+        if (await PricingCurrencyReference.CheckAsync(_references, rows.SelectMany(r => new[] { r.FromCurrency, r.ToCurrency }), ct) is { } currency)
+        {
+            // the codes are asked in the order they first appear, so the first refused code names the first refused row
+            var row = rows.ToList().FindIndex(r => PricingCommon.NormalizeCurrency(r.FromCurrency) == currency.Value
+                || PricingCommon.NormalizeCurrency(r.ToCurrency) == currency.Value);
+            return PricingCommon.Fail<FxRateImportResultDto>(currency.Code,
+                currency.Status == 400 ? $"Row {row + 1}: {currency.Message}" : currency.Message, currency.Status);
         }
 
         foreach (var legalEntityId in rows.Select(r => r.LegalEntityId!.Value).Distinct())

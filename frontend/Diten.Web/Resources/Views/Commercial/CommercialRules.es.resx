@@ -277,4 +277,7 @@
   <data name="Rule.pricing_stale_version" xml:space="preserve">
     <value>Otra persona lo cambió mientras tanto. Recargue e inténtelo de nuevo.</value>
   </data>
+  <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
+    <value>No se puede leer la lista de monedas en este momento. No se guardó nada; inténtelo más tarde.</value>
+  </data>
 </root>

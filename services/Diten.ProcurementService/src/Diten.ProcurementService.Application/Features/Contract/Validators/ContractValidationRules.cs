@@ -1,4 +1,5 @@
 using System.Globalization;
+using Diten.ProcurementService.Domain.Entities;
 
 namespace Diten.ProcurementService.Application.Features.Contract.Validators;
 
@@ -29,4 +30,20 @@ internal static class ContractValidationRules
                && TryParseDate(effectiveTo, out var to)
                && to >= from;
     }
+
+    /// <summary>
+    /// MOD-0144 DL-6 (sahip kararı M-4): para birimi zorunlu — yok, boş metin ya da yalnız boşluk değil. HANDLER yardımcısıdır:
+    /// pipeline doğrulayıcısına yazılmaz (doğrulayıcı hatası 400 döner; kural 422 ister — pack §8 Revizyon 3).
+    /// </summary>
+    public static bool HasCurrency(string? currency) => !string.IsNullOrWhiteSpace(currency);
+
+    /// <summary>
+    /// MOD-0144 DL-6 (düzeltme planı D-02; sahip kararı J-4): sözleşme yalnız durumu <c>Awarded</c> olan ve ödülü
+    /// (<c>Award.AwardedSupplierId</c> — kazanan teklifin tedarikçi kodu) <paramref name="supplierId"/>'ye giden RFx'e
+    /// bağlanır. Draft / Published / Evaluating / Cancelled / Closed (ödülden sonra kapanmış olsa da) → false. Kesin eşitlik.
+    /// </summary>
+    public static bool IsAwardedTo(RfxEvent rfx, string supplierId)
+        => rfx.Status == RfxStatus.Awarded
+           && rfx.Award is not null
+           && string.Equals(rfx.Award.AwardedSupplierId, supplierId, StringComparison.Ordinal);
 }

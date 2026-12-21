@@ -23,6 +23,7 @@ internal static class SourcingMapping
         b.SupplierId,
         b.Lines.Select(l => new BidLineDto(l.ItemId, l.UnitPrice, l.LeadTimeDays)).ToList(),
         b.EvaluationScore,
+        b.Version,
         SourcingContract.Version);
 
     public static AwardDecisionDto ToAwardDto(string rfxId, AwardDecision a) => new(

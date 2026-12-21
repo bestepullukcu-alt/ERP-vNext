@@ -37,7 +37,8 @@
         phase: 'loading', prefill: null, body: null, ctx: null, version: 0, reportId: null, status: null, submittedAt: null,
         amendments: [], visit: null, execution: null, presentation: null, names: {}, gskus: {}, reimbursement: [], insight: null,
         step: 0, mode: 'edit', reason: '', sent: false, saving: false, savedAt: null, dirty: false, timer: null,
-        serverMissing: null, proposal: {}, history: false, addProduct: '', productOptions: []
+        serverMissing: null, proposal: {}, history: false, productOptions: [],
+        addSearch: '', addResults: [], addSearched: false, addTimer: null, addAsked: 0 // WP-VW-W4-FIX-e — the searchable picker
     };
 
     // ── the API ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -256,7 +257,7 @@
             const n = counts[s.key] || 0;
             const on = i === cur, done = i < cur && !n;
             const sub = s.key === 'summary' ? (total ? fmt(L.StepMissing || '{0}', total) : (L.StepReady || '')) : n ? fmt(L.StepMissing || '{0}', n)
-                : i < cur ? (L.StepDone || '') : s.productId ? (s.unplanned ? (L.UnplannedTag || '') : (L.StepProduct || '')) : '';
+                : i < cur ? (L.StepDone || '') : s.productId ? (s.extra ? (L.ExtraTag || '') : s.unplanned ? (L.UnplannedTag || '') : (L.StepProduct || '')) : '';
             return '<button type="button" role="tab" class="vr-step' + (on ? ' active' : '') + (n ? ' has-missing' : '') + '" aria-selected="' + on + '" data-act="step" data-step="' + i + '">'
                 + '<span class="vr-step-no' + (done ? ' done' : '') + '">' + (done ? '✓' : (i + 1)) + '</span><span class="vr-step-text"><span class="vr-step-l">' + esc(stepTitle(s))
                 + '</span><span class="vr-step-s">' + esc(sub) + '</span></span></button>';
@@ -332,7 +333,9 @@
             + '<div class="vr-field">' + fieldLabel(L.JointVisit || '') + '<span class="vr-plain"><i class="bx bx-group"></i>' + esc(coText) + '</span></div>'
             + '<div class="vr-field">' + fieldLabel(L.MetPerson || '', true) + '<label class="vr-check"><input type="checkbox" data-act="met"' + (g.metContactId ? ' checked' : '') + '>' + esc(doctor) + '</label></div>'
             + '</div><label class="vr-field">' + fieldLabel(L.GeneralNote || '', false, state.noteFromPresentation ? fromTag(L.FromPresentation || '') : '')
-            + '<textarea class="form-control" rows="3" maxlength="' + C.MAX_GENERAL_NOTE + '" data-path="general.generalNote">' + esc(g.generalNote || '') + '</textarea></label>');
+            + '<textarea class="form-control" rows="3" maxlength="' + C.MAX_GENERAL_NOTE + '" data-path="general.generalNote">' + esc(g.generalNote || '') + '</textarea></label>')
+            // WP-VW-W4-FIX-e (§0.1) — a visit without a product step: "+ unplanned product presented" under General
+            + (C.addProductAt({ key: 'general' }, state.body.productSections) ? addProductHtml() : '');
     }
 
     const clock = iso => { const d = new Date(iso); return isNaN(d.getTime()) ? '' : String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
@@ -346,21 +349,50 @@
         const mini = ['a', 'b', 'c'].map(k => '<span class="vr-mini ' + (counts[k] ? 'vr-da' : 'vr-ok') + '"><i class="bx ' + (counts[k] ? 'bx-error-circle' : 'bx-check-circle') + '"></i>'
             + k.toUpperCase() + (counts[k] ? ' · ' + counts[k] : '') + '</span>').join('');
         const role = roleOf(productId);
+        // WP-VW-W4-FIX-e — an extra product (added by the rep; it does not advance the journey) says so
+        const tag = C.sectionTag(s);
         return card('<span class="vr-pname">' + esc(nameOf(productId)) + '</span>' + (role ? '<span class="vr-role">' + esc(role) + '</span>' : '')
-                + (s.unplanned ? '<span class="vr-tag vr-wa">' + esc(L.UnplannedTag || '') + '</span>' : '') + '<span class="vr-grow"></span>' + mini, 'vr-phead')
+                + (tag === 'extra' ? '<span class="vr-tag vr-in vr-extra">' + esc(L.ExtraTag || '') + '</span>'
+                    : tag === 'unplanned' ? '<span class="vr-tag vr-wa">' + esc(L.UnplannedTag || '') + '</span>' : '') + '<span class="vr-grow"></span>' + mini, 'vr-phead')
             + '<div class="vr-phone-only vr-swipe"><i class="bx bx-chevrons-left"></i>' + esc(L.SwipeHint || '') + '<i class="bx bx-chevrons-right"></i></div>'
             + '<div class="vr-groups">'
             + groupA(s, i, chip(counts.a)) + groupB(s, i, chip(counts.b)) + groupC(s, i, chip(counts.c)) + '</div>'
-            + (i === state.body.productSections.length - 1 ? addProductHtml() : '');
+            + (C.addProductAt({ productId: productId }, state.body.productSections) ? addProductHtml() : '');
     }
 
-    /** Under the LAST product (the mockup): "unplanned product presented" — a Global Product not in the plan opens a new step. */
+    /** Under the LAST product (the mockup), or under General when there is no product step: "unplanned product presented" —
+     *  WP-VW-W4-FIX-e (§0.12) a SEARCH (the MDM selector's `search`; the first 100 products were all a select could list)
+     *  and its results; a result opens a new step. */
     function addProductHtml() {
-        const extra = (state.productOptions || []).filter(o => !state.body.productSections.some(s => s.productId === o.id));
-        if (!perms.products || !editable() || !extra.length) { return ''; }
-        return '<div class="vr-inline"><select class="form-select vr-w-auto" id="vr-add-product" data-local="addProduct">' + extra.map(o => '<option value="' + esc(o.id) + '"'
-            + (state.addProduct === o.id ? ' selected' : '') + '>' + esc(o.globalProductName || o.canonicalCode) + '</option>').join('') + '</select><button type="button" class="vr-dashed vr-dashed-p" data-act="add-product"><i class="bx bx-plus"></i>'
-            + esc(L.AddUnplanned || '') + '</button></div>';
+        if (!perms.products || !editable()) { return ''; }
+        return '<div class="vr-add-product"><span class="vr-label"><i class="bx bx-plus"></i> ' + esc(L.AddUnplanned || '') + '</span>'
+            + '<input type="search" class="form-control" id="vr-add-search" data-local="addSearch" autocomplete="off" maxlength="100" placeholder="'
+            + esc(L.AddUnplannedSearch || '') + '" aria-label="' + esc(L.AddUnplannedSearch || '') + '" value="' + esc(state.addSearch || '') + '">'
+            + '<div class="list-group vr-add-results" id="vr-add-results">' + addResultsHtml() + '</div></div>';
+    }
+
+    function addResultsHtml() {
+        const rows = (state.addResults || []).filter(o => o && o.id && !state.body.productSections.some(s => s.productId === o.id));
+        if (state.addSearched && !rows.length) { return '<div class="vr-small vr-muted p-2">' + esc(L.AddUnplannedNoMatch || '') + '</div>'; }
+        return rows.map(o => '<button type="button" class="list-group-item list-group-item-action" data-act="add-product" data-id="' + esc(o.id) + '">'
+            + '<i class="bx bx-plus"></i> ' + esc(o.globalProductName || o.canonicalCode || '') + '</button>').join('');
+    }
+
+    /** The search (debounced; at least 2 letters): only the result list is redrawn, the box keeps its focus. */
+    function searchAddProducts() {
+        const q = String(state.addSearch || '').trim();
+        if (state.addTimer) { clearTimeout(state.addTimer); state.addTimer = null; }
+        const draw = () => { const box = el('vr-add-results'); if (box) { box.innerHTML = addResultsHtml(); } };
+        if (q.length < 2) { state.addResults = []; state.addSearched = false; draw(); return; }
+        const asked = ++state.addAsked;
+        state.addTimer = setTimeout(async () => {
+            state.addTimer = null;
+            const r = await api('GET', '/products?search=' + encodeURIComponent(q) + '&pageSize=20&pageNumber=1');
+            if (asked !== state.addAsked) { return; } // a newer search is on its way
+            state.addResults = r.ok ? items(r.data) : [];
+            state.addSearched = true;
+            draw();
+        }, 250);
     }
 
     function roleOf(productId) {
@@ -896,7 +928,7 @@
                 break;
             }
             case 'history': state.history = !state.history; render(); break;
-            case 'add-product': addProduct(); break;
+            case 'add-product': addProduct(t.getAttribute('data-id')); break;
             case 'unlock': state.mode = 'unlocked'; render(); break;
             case 'fix': state.mode = 'fix'; state.step = stepList().length - 1; render(); break;
             case 'view-report': state.sent = false; render(); break;
@@ -907,9 +939,12 @@
         return stored ? (stored.indicationRows || []).map(r => ({ indicationNodeId: r.indicationNodeId, profileNodeId: r.profileNodeId || null, monthlyPatients: r.monthlyPatients })) : [];
     }
 
-    async function addProduct() {
-        const id = state.addProduct || ((el('vr-add-product') || {}).value);
+    async function addProduct(id) {
         if (!id || state.body.productSections.some(s => s.productId === id)) { return; }
+        // the chosen search row becomes a known product (its name / code for the step and the GSKU read)
+        const row = (state.addResults || []).find(o => o.id === id);
+        if (row && !(state.productOptions || []).some(o => o.id === id)) { state.productOptions = (state.productOptions || []).concat([row]); }
+        state.addSearch = ''; state.addResults = []; state.addSearched = false;
         state.body.productSections.push(C.emptySection(id, true));
         names();
         if (perms.gskus) { await loadGskus(id); }
@@ -929,6 +964,7 @@
         const t = e.target;
         if (!t || !t.getAttribute) { return; }
         if (t.getAttribute('data-reason')) { state.reason = t.value; renderLight(); return; }
+        if (t.getAttribute('data-local') === 'addSearch') { state.addSearch = t.value; searchAddProducts(); return; } // WP-VW-W4-FIX-e
         if (t.getAttribute('data-local') === 'prop') {
             const i = parseInt(t.getAttribute('data-p'), 10);
             state.proposal[i] = state.proposal[i] || { open: true, name: '', company: '', hits: [] };
@@ -944,7 +980,7 @@
     root.addEventListener('change', e => {
         const t = e.target;
         if (!t || !t.getAttribute) { return; }
-        if (t.getAttribute('data-local') === 'addProduct') { state.addProduct = t.value; return; }
+        if (t.getAttribute('data-local') === 'addSearch') { return; } // WP-VW-W4-FIX-e — the search box is no body field
         if (t.getAttribute('data-local') === 'prop') {
             const i = parseInt(t.getAttribute('data-p'), 10);
             if (t.getAttribute('data-k') === 'name') { searchProposal(i); }
