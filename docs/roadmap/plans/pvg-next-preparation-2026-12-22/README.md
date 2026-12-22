@@ -8,3 +8,5 @@ Bu dizin ileriye dönük hazırlıkları toplar. Uygulama istemi, READY, paket o
 Tüketici approval/CaseGuard kaynağı ve token/lifecycle dönüşümü karar gerektirir. Sıfır yeni tip hâlâ öneridir. MedDRA plan hücreleri koşmuş test/PASS/coverage değildir; typed-shape önerisi test veya mutant uygulamaz. Kişi TBD'leri hazırlıkta doldurulmaz.
 
 Tarihli kayıtlar: [ilk hazırlık](../../../records/audits/2026-12/pvg-next-preparation-13/REPORT.md), [baseline ve katalog](../../../records/audits/2026-12/pvg-next-preparation-14/REPORT.md), [tüketici ve test imzası hazırlığı](../../../records/audits/2026-12/pvg-next-preparation-15/REPORT.md).
+
+Sonraki dar taslaklar: [MOD-0231 koşullu üretici çıktı sınırı](../pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md), [MOD-0232 ilk19 context / tek dosya](../pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md). İkisi ayrı belge kontrolünde UYGUN/açık0; NONDISPATCH. [Kapanış ve kaynak sınırları](../../../records/audits/2026-12/pvg-next-preparation-17/REPORT.md).

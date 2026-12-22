@@ -1,94 +1,64 @@
-# MOD-0231 Signal Minimum Scope — future work request candidate
+# MOD-0231 Case Processing — conditional DL-3 producer output-boundary preparation
 
-> 2026-12-22: Bu adayın sonraki teknik hazırlığı [MOD-0231 hazırlık sonucu](../pvg-next-preparation-2026-12-22/MOD-0231-DL1-PREPARATION.md) içinde tamamlandı ve bağımsız belge kontrolü UYGUN geçti. Bu bağlantı normal READY/istem, paket onayı veya kod GO değildir; aşağıdaki tarihsel adayın sınırları korunur.
+**NONDISPATCH / PREPARATION CANDIDATE — 2026-12-22.** This full replacement retains the historical DL1 filename so existing links continue to resolve. The former first-deliverable mapping request is completed as static preparation, linked below; the single forward recommendation is now a narrowly bounded **conditional DL-3 producer-only metadata/output-boundary test brief**. It is not selected implementation, a READY prompt, a registered WP, human pack approval or Root code GO.
 
-**NON-DISPATCH / CANDIDATE — 2026-12-21.** Artifact status is preparation only. This is not a real READY prompt,
-registered WP, pack approval or Root code GO. Model/effort inherited; actual values unknown/unmeasured.
+Source S=`6c60d1648c8fee4038f39bff1b5288fa46702d97`; source is not ExpectedHEAD. Requested profile inherited Codex; actual model/effort unknown/unmeasured. Root's document-only HAZIRLIK GO covers the external draft, SOURCE-PINS.json and REPORT.md; no product/test/checker/scratch/runtime or Git mutation is authorized to this author.
 
-| Normal dispatch binding | Value |
+| Normal dispatch binding | Current value |
 |---|---|
-| Registered WP ID / queue row | TBD — do not invent |
-| Exact ExpectedHEAD / clean worker tree | TBD — source pin below is not ExpectedHEAD |
-| Worker branch / worktree | TBD |
-| Single writer / reservation | TBD — must be measured before dispatch |
-| Worker model / effort and actual measurement | TBD / unknown-unmeasured |
-| Final candidate reviews / HIGH pack approval / prompt gate | Formal UYGUN: docs/records/reviews/MOD-0231/2026-12-21-b5a0eec6-formal-02.md; independent HIGH UYGUN: docs/records/reviews/MOD-0231/2026-12-21-b5a0eec6-high-03.md. Version-bound human pack approval and prompt/dispatch gates absent; no code GO |
+| Registered WP / queue row / plan capability identity / MVP row | TBD; none assigned by this draft; pack-local DL-3 is not an identity |
+| Exact ExpectedHEAD and clean worker tree | TBD; S is a source pin only |
+| Worker branch/worktree and measured single writer/reservation | TBD |
+| Selected/measured worker model and effort | TBD; inherited Codex, actual unknown/unmeasured |
+| Version-bound human pack approval | Absent; status/build metadata and formal/HIGH review are distinct |
+| Normal reviewed prompt and registered dispatch gate 0 | Not performed / absent |
 | Separate Root code GO | Absent |
 
-Canonical pack target: `execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md`.
-Candidate exact SHA-256: `b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c`; source base is
-`db64dde64ec7f7a0f4681fa1ea0c61a32adaa751`, base SHA-256
-`87d91089855ee1d1dbf38c89143d752198950cb3f06cf387accfd799c8d0203c`.
-M104-OWN/GAP/GATE proposal acceptance is the committed decision record cited in PACK.md at
-`db64dde64ec7f7a0f4681fa1ea0c61a32adaa751`, SHA-256
-`ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518`; it is not this candidate's formal approval.
-Kapsanan dilim: only the existing Signal Minimum Scope contract/test preparation boundary under MOD-0231 Case
-Processing. The candidate's pack-local DL-1/DL-2/DL-3 proposals partition this same scope: first mapping,
-then only necessary metadata contracts, then production-contract boundary tests. The first deliverable here is
-DL-1 field-mapping preparation only; this prompt does not dispatch all slices. A future contract/test worker needs
-its separately selected subset of DL-2/DL-3, exact normal prompt and all gates. No FU or registered WP is assigned;
-plan capability identifier and MVP row were not supplied (`plan kimliği yok` / `plan satırı yok`).
+Canonical pack: `execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md`, Git-raw SHA256 `b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c` at S. Frontmatter: status ready-for-dev, build_gate open, operational_runtime_gate closed, owner AT; approval_status absent. These apply only to the existing non-operational class-library boundary. The pack's M104-OWN/GAP/GATE proposal acceptance does not supply version-bound human approval, consumer agreement or execution authority. Persons/accounts/QPPV/QA/delegates remain TBD.
 
-## First deliverable: field mapping, no code now
+## Source history and completed static preparation
 
-Read the pinned 5 Domain and 12 Application files, two existing tests and test csproj. Do not scaffold these again.
-For each planned requirement (Case Processing Trace, Evidence Pack Requirement, Signal Handoff Summary), produce
-one table with required metadata, existing path/symbol/field, producer/consumer, sensitivity, authority, source pin,
-missing information and concrete reuse/new-type recommendation. Separate source facts from proposals.
+The prior 2026-12-21 candidate requested DL-1 mapping, then only justified DL-2 contracts, then DL-3 tests. Its source is preserved in Git at S under this same filename; no file move or new identity is proposed. The 2026-12-22 [field mapping](../pvg-next-preparation-2026-12-22/MOD-0231-FIELD-MAPPING.md) and [DL-1 preparation](../pvg-next-preparation-2026-12-22/MOD-0231-DL1-PREPARATION.md) contain the completed static mapping and wider future test plan. Completed static preparation is not delivered core, owner approval, implementation or passed tests.
 
-Starting evidence (not a coverage conclusion): PvgCaseProcessingSuccessMetadata has Operation, RequiredPermission,
-ActorKind, HasCorrelation; PvgCaseProcessingResult has Outcome/ReasonCodes/Metadata; CaseProcessingMetadataSummary
-has CaseProcessingId/Status/LifecycleState/HasAssessment/IsSignalMinimumReady. SafetyCaseMaster retains internal UTC,
-assessment and upstream reference; its internal fields are not an approved exposed summary. EvidenceCompletenessDecision
-is an allow/deny decision and Mod0230HandoffReference.EvidenceLinkReferenceIds are references; neither is an evidence
-requirement catalog or evidence-pack assembly proof. SignalMinimumAssessment.SignalHandoffSummary is PHI-class free
-text; do not reuse it as safe handoff metadata. Current ready metadata proves no queued/accepted downstream handoff.
+Read the existing [boundary baseline](../pvg-next-preparation-2026-12-22/MOD-0231-BOUNDARY-BASELINE.md), [next decisions](../pvg-next-preparation-2026-12-22/MOD-0231-NEXT-DECISIONS.md) and [consumer reuse comparison](../pvg-next-preparation-2026-12-22/MOD-0231-CONSUMER-REUSE.md). Their unresolved decisions remain open. Do not repeat the 16-field mapping as the next deliverable or create the three conditional metadata types merely because names were proposed.
 
-Concretely recommend reuse for case reference/status/lifecycle/readiness and operation/result metadata wherever
-requirements match. For unresolved trace UTC/reference, evidence requirement identity/missing-pending-denied semantics,
-and bounded downstream handoff fields, document the exact unmet requirement first. Recommend only the minimum of
-these conditional new types justified by that mapping; recommend zero if all are covered. Do not invent clinical
-values, evidence completeness policy, audit issuance, workflow acceptance or operational consumer agreement.
-AT technical/delivery role and consumer owner review the recommendation; QPPV resolves clinical policy separately.
-TBD person names do not stop this non-operational preparation.
+## One conditional future batch; no present write allowlist
 
-## Conditional future scope ceiling — no current write permission
+Only proposed future file:
+`services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/PvgCaseProcessingHandoffBoundaryTests.cs`.
 
-- `services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingTraceMetadata.cs`
-- `services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingEvidenceRequirement.cs`
-- `services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgSignalMinimumHandoffSummary.cs`
-- `services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/PvgCaseProcessingHandoffBoundaryTests.cs`
+This is a proposed new test file; it does not exist at S. Keep zero new production types. Do not create PvgCaseProcessingTraceMetadata, PvgCaseProcessingEvidenceRequirement or PvgSignalMinimumHandoffSummary. DL-3 can follow DL-1 without DL-2 only after the required reuse decisions and normal gates. AT technical/delivery and MOD-0234 consumer review of M104-GAP's zero-type recommendation remains pending; this conditional draft does not silently resolve it. Pure producer characterization can be prepared while consumer policy remains open; actual implementation still needs its explicitly selected exact scope.
 
-The first three paths are conditional, not three mandatory new types. Proposed symbols match their filenames:
-PvgCaseProcessingTraceMetadata (safe operation/reason/UTC/reference only), PvgCaseProcessingEvidenceRequirement
-(metadata requirement only), PvgSignalMinimumHandoffSummary (safe case/lifecycle/readiness only).
-The fourth is a conditional test consuming actual production contracts; no duplicate implementation in tests.
-If reuse still needs a test, propose only that fourth path and its exact assertions; no empty new types.
-If mapping requires any existing file/csproj/shared-contract edit, stop and propose its precise scope to CT. Do not
-silently add it. This request itself implements none of these files.
+Use the real PvgCaseProcessingApplicationService, actual Domain assessment/reference and actual Application results. The existing test csproj references Application and Domain; no csproj, dependency, shared helper, production file or host changes are included. If evaluated compile inputs or implementation needs require another path, STOP and propose exact path/body/owner first. The author's static reading is not an evaluated MSBuild closure.
 
-## Future validation plan after real gates
+### Proposed assertions for that later batch
 
-Map all 16 assessment fields against the existing pack; preserve v0.1 upstream reference and server-only tenant/
-correlation authority. Reuse existing tests as regression inputs, distinguishing what each actually forces.
-Propose explicit per-path negative checks for missing/denied permission, field policy, workflow, evidence,
-upstream handoff and correlation; PHI/PII/free text absence and cross-tenant invisibility must exercise production
-types. Guards supplied by fixtures are not accepted operational adapters. Plan compiling scratch red/original green
-checks for each changed protection; no test/build/sabotage was run here. Bind later results to final source hashes.
-For prohibited surfaces, distinguish MOD-0231 additions/bindings from the existing MOD-0230-owned API/Gateway/Mongo
-exceptions. Plan source-pinned change-set/composition inspection (source files, project inputs/references and
-registration/route/config/persistence bindings reaching CaseProcessing), plus separate scratch refusal controls
-for a forbidden MOD-0231 surface/file and a forbidden composition binding. Retain the original baseline with
-legitimate MOD-0230 infrastructure as positive control. Application type-name scanning alone cannot prove this.
-Any checker or source/project write beyond the same four paths requires a separate exact-path proposal; no code,
-fixture or check is written now. No new AC semantics or evidence-completeness/clinical behavior is set by this plan.
+1. On one isolated service instance, perform a locally valid accept, update assessment, and mark ready, with synthetic allowed decision fixtures, valid correlation and a controlled synthetic actor-kind label. These fixture choices are not clinical vocabulary, evidence completeness decisions, granted permissions or operational adapters. Inspect actual mutation results plus both GetByIdMetadata and ListMetadata after each stage. Assert success and the same generated CaseProcessingId. Expected local stage tuples are HandoffAccepted/IntakeAccepted/false/false; AssessmentUpdated/AssessmentPending/true/false; SignalMinimumReady/SignalMinimumReady/true/true (Status/LifecycleState/HasAssessment/IsSignalMinimumReady). Do not assert a specific random ID or wall-clock value.
+2. Assert exact public instance property sets on actual production types and exact JSON object member sets from actual returned objects with a specified local System.Text.Json default serialization policy. Summary: CaseProcessingId, Status, LifecycleState, HasAssessment, IsSignalMinimumReady. Mutation wrapper: Result, CaseProcessingId. Query wrapper: Result, Items. Result: Outcome, ReasonCodes, Metadata, Succeeded (including this computed property). Success metadata: Operation, RequiredPermission, ActorKind, HasCorrelation. Check nested objects and collection items, not only top-level text. Do not use string/enum naming choices as an HTTP contract or introduce custom serializer settings that hide properties.
+3. Compare the actual fixed service-produced operation/permission values for accept, update, ready, get and list against the existing source constants and return sites. Accepted results have empty reasons; HasCorrelation is the existing boolean after validation, not a raw correlation ID or trace receipt. The actor-kind assertion is limited to the controlled fixture label. Do not copy production projection logic into a replacement test implementation.
+4. Use a distinct nonempty synthetic sentinel in each of the assessment's 15 string fields, including regulated-safety strings and nullable text fields. This covers all 16 fields together with a nondefault nullable ProcessingDueAtUtc value checked by exclusion/property shape. Mark each sentinel's input location explicitly; include unique tenant, ActorId, syntactically valid raw correlation and upstream string/evidence-reference sentinels as separate input sources. Verify none of those private source values appears anywhere in actual successful output JSON; parsed string-value traversal avoids JSON escaping false confidence. Exact property sets separately exclude Assessment, HandoffReference, TenantId, ActorId, CorrelationId, CreatedAtUtc, UpdatedAtUtc, ProcessingDueAtUtc and raw upstream/evidence properties. Do not claim arbitrary field-policy sanitization from selected sentinel absence.
+5. Ready remains only the local minimum-state projection: assert SignalMinimumReady status/lifecycle, never HandoffToSignalQueued or HandoffToSignalAccepted. HasAssessment means nonnull presence. Neither ready, Succeeded nor a fixed permission-key value issues consumer approval, evidence or audit authority. No consumer create call, adapter or approval boolean is synthesized.
 
-## STOP
+No first-batch assertion may demand that arbitrary ActorKind or arbitrary public reason-factory strings are PHI-free. The service copies ActorKind (ApplicationService:156-160); ValidateCommon checks nonempty actor strings (Validator:78); Result.SafeReasons:30-35 trims/distincts rather than sanitizes. Tainted arbitrary values can survive these shapes. Document that known limitation; do not invent a passing safety assertion, accept unsafe values as policy, or fix production/validator paths through this test-only proposal. The first batch restricts its claim to the producer projection under its stated input provenance.
 
-No API/host/controller/Program, Gateway, frontend/settings, Mongo/persistence/repository, seed/grant/catalog, jobs,
-AI, integration, audit append, permissive adapter, export/archive/void/delete/bulk-delete. No other pack/domain,
-rule, queue, approvals or reviews edits. MOD-0232 coded terms and MOD-0234 hypothesis/evaluation remain theirs;
-MOD-0031 evidence, MOD-0021 audit, MOD-0023 workflow and MOD-0019 field policy remain external authorities.
-No runtime, E5 or actual handoff success claim. No install, build/test, git write, GitHub/Drive or external message
-in this candidate task. Later implementation requires a separately completed normal prompt with exact bindings,
-reviewed final pack/HIGH approval, measured prompt/registered dispatch gate 0 and separate Root code GO.
+## Proof boundary and deferred work
+
+The future batch could establish exact local output shapes, sentinel exclusion for specified private input fields, and correct existing local lifecycle/presence projection against production types. No such test has been written or run here. It cannot establish clinical correctness, approved safe-value provenance, audit issuance, evidence catalog/item completeness, UTC authority, MOD-0230 operational v1 handoff, consumer compatibility/approval, delivery, JWT/HTTP status or operational use.
+
+The consumer's CaseReferenceToken, LifecycleReferenceToken, IsApprovedForSignalUse and separate CaseGuard remain distinct decisions in CONSUMER-REUSE. Current ID/state/readiness/Accepted is not an approved mapping into them. Requirement identity/type/version, missing-item vs unavailable-port vs denied vs pending semantics, event UTC/reference provenance and MOD-0019 exposure policy remain TBD. EvidencePending enum presence does not define a pending decision producer. No fabricated pending/approval/issuer/clinical values.
+
+The broad per-public-method missing/denied guard matrix, tenant negative matrix, upstream-invalid matrix, checker/source/composition refusals and scratch RED/original GREEN plans in prior preparation are **deferred from this first batch**, not completed or removed from wider pack requirements. A future implementation prompt must specify evidence for each actually changed protection. Any compiled scratch mutation requires separately authorized exact paths/copy/scope, compiling intended assertion RED, restored original GREEN and final-source/hash/raw-result binding. No scratch write or run is authorized now; compile/setup failure is inconclusive. Test-file-only scope does not authorize production mutation elsewhere.
+
+Preserve the positive baseline: the existing BE-01 singleton registration at Api/PvgServiceApiHost.cs:111 is a documented composition-only health-host exception; legitimate MOD-0230 host/intake routes, Gateway family, opt-in Mongo intake store and closed registration stay visible and unchanged. No API project reference or host startup is needed by this proposed class-library batch. Application assembly-name scanning alone cannot prove source/composition absence. A separate checker or new source/composition witness requires its own exact-path/body/owner proposal; no blanket service exception or false registration-absence claim.
+
+## Discovery, approvals and STOP
+
+Root's committed normal discovery is `docs/records/audits/2026-12/pvg-next-preparation-17/discovery/`: MOD-0231.txt, INTEGRITY.json and DISPOSITION.md. The producer exit is 3, report check exit 0, with 696 refs retained. Report integrity does not pass a normal dispatch gate. Existing Blueprint/registry Case Processing identity and existing PVG-M1-01/PVG-M1-04 parents are reused. Historical owner-TBD headers across refs do not override current AT role; unrelated hr-case-management fuzzy gateway match is HCM, not a PVG route. No new MOD/FU/WP/AC, approval row or READY status is assigned.
+
+Kısmi inceleme: author read discovery lines 1-48 plus integrity/disposition; it did not independently audit all 696 ref semantics, open Blueprint XLSX, repeat discover/check-report or inspect every pack scope. Discovery cannot see unfetched/later-pushed, other-machine, dirty or unregistered work. Source pins describe Git bytes, not runtime evidence or ExpectedHEAD.
+
+Before implementation: independent preparation review, version-bound human pack approval, accepted exact reuse/selected scope, registered WP/queue, measured clean single-writer branch/worktree and ExpectedHEAD, selected/measured profile, normal reviewed prompt/registered dispatch gate 0 and separate Root code GO. All remain open where absent; no gate is inferred from Auth status or elapsed time.
+
+External ownership: MOD-0230 intake; MOD-0232 coded terms; MOD-0234 hypothesis/evaluation/consumer acceptance; MOD-0031 evidence; MOD-0021 audit; MOD-0023 workflow; MOD-0019 field policy; QPPV clinical rules. AT remains a role, persons/accounts and QA/QPPV/delegates TBD. Normal owner/semantic approvals are not filled by this draft.
+
+STOP: no API/host/controller/Program, Gateway, frontend/settings, Mongo/persistence/repository, seed/grant/catalog, jobs, AI/integration, audit append, permissive adapter, export/archive/void/delete/bulk-delete; no other module/domain/pack/rule/queue/approval/ledger changes. No build/test/checker/scratch/restore/install/runtime, clinical or licensed data, E5/delivery claim, Git mutation, push, PR or merge in this preparation. Root performs any later document integration and separate review.
