@@ -30,6 +30,17 @@ const AccountsList = (function () {
     // Country-scope + territory-node options come from MOD-0151 Territory Management (distinct across the tenant),
     // not just from the accounts on this page. Loaded once in setupFilters; falls back to row-derived values if empty.
     let territoryLookups = { countryScopes: [], nodes: [] };
+    // CRM-ACC-LBL — code → label (UI language) maps for the account-type (col 4) and status (col 6) cells, built from the
+    // same /lookups answer that fills the filter chips. Empty until it arrives (or when it fails): cells show the code.
+    const referenceLabels = { accountType: new Map(), status: new Map() };
+    const labelOf = (map, code) => {
+        const key = normalizeString(code);
+        return (key && map.get(key)) || code;
+    };
+    const toLabelMap = (items) => new Map((Array.isArray(items) ? items : [])
+        .filter((item) => item?.value)
+        .map((item) => [String(item.value), item.text || String(item.value)]));
+    const escapeHtml = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     let L = window.L10n || {};
 
     const syncL10n = () => {
@@ -347,6 +358,8 @@ const AccountsList = (function () {
             });
             if (!res.ok) return;
             const data = await res.json();
+            referenceLabels.status = toLabelMap(data?.statuses);
+            referenceLabels.accountType = toLabelMap(data?.accountTypes);
             appendOptions(statusSelect, Array.isArray(data?.statuses) ? data.statuses : []);
             appendOptions(accountTypeSelect, Array.isArray(data?.accountTypes) ? data.accountTypes : []);
         } catch (error) {
@@ -426,6 +439,8 @@ const AccountsList = (function () {
 
     const setupFilters = async (api) => {
         await loadLookupOptions();
+        // CRM-ACC-LBL — re-render the rows already drawn so their type/status cells show the labels (no new request).
+        try { api.rows().invalidate('data'); } catch (e) { }
         await loadTerritoryLookups();
         populateCountryScopeOptions(api);
         populateTerritoryOptions(api, []);
@@ -683,14 +698,19 @@ const AccountsList = (function () {
                         }
                     },
                     {
+                        // CRM-ACC-LBL — the label in the UI language is shown; search/sort/filter values stay the code.
                         targets: 4,
-                        render: (data) => data ? `<span class="badge bg-label-info">${data}</span>` : ''
+                        render: (data, type) =>
+                            type === 'display' && data
+                                ? `<span class="badge bg-label-info">${escapeHtml(labelOf(referenceLabels.accountType, data))}</span>`
+                                : (data ?? '')
                     },
                     {
+                        // CRM-ACC-LBL — label shown; the badge tone still comes from the code (statusBadgeClass).
                         targets: 6,
                         render: (data, type) =>
                             type === 'display' && data
-                                ? `<span class="badge ${statusBadgeClass(data)}">${data}</span>`
+                                ? `<span class="badge ${statusBadgeClass(data)}">${escapeHtml(labelOf(referenceLabels.status, data))}</span>`
                                 : (data ?? '')
                     },
                     {

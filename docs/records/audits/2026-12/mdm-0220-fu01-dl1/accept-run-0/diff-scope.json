@@ -1,0 +1,108 @@
+{
+ "head": "007dc0f385be7956ae427b3b2753902de2537ca9",
+ "taban": "4a5c49a5782ee2424741c608ffc245534655018f",
+ "base_argümanı": "4a5c49a5782ee2424741c608ffc245534655018f",
+ "taban_kuralı": "--base = talimatın Expected HEAD'i (F-1); HEAD'in atası ve HEAD'den farklı; aralık doğrusal (birleştirme yok, her src commit'i işçinin); MDM-0220-DL1 kodu (hazırlık kapısı dahil) tabanın içinde",
+ "commitler": [
+  "007dc0f385be7956ae427b3b2753902de2537ca9 4a5c49a5782ee2424741c608ffc245534655018f | fix(mdm): MDM-0220-FU01-DL1 closure B-2 — TALIMAT exactly 'MDM-0220-FU01-DL1-P v1.4' (prompt checks talimat_sürümü 3x); self-check TAMAM"
+ ],
+ "birleştirme_commitleri": [],
+ "src_commitleri": [],
+ "değişen_yollar": [
+  "execution/domains/master-data-management/work-packs/scripts/mdm_0220_fu01_dl1_accept.py"
+ ],
+ "izinli_dosyalar": [
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityShortCodeLockBackfillRunner.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/appsettings.Development.json",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/appsettings.json",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/ActivateLegalEntityCommand.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/CreateLegalEntityCommand.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/LockLegalEntityShortCodeCommand.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/UpdateLegalEntityCommand.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/ActivateLegalEntityHandler.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/ArchiveLegalEntityHandler.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/CreateLegalEntityHandler.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/LockLegalEntityShortCodeHandler.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/SuspendLegalEntityHandler.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/UpdateLegalEntityHandler.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/GetLegalEntityByIdHandler.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityShortCodeLockOptions.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Domain/Entities/LegalEntityShortCodeReservation.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Domain/Repositories/ILegalEntityRepository.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Domain/ValueObjects/LegalEntityShortCodeRule.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Configurations/MdmDocumentClassMaps.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityRepository.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityShortCodeReservations.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityShortCodeLockHttpTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/InMemoryLegalEntityRepository.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityShortCodeAuditTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityShortCodeBackfillTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityShortCodeEligibilityContractTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityShortCodeLockMongoTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityShortCodeRuleTests.cs"
+ ],
+ "izinli_önek": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-<n>/",
+ "dl1_kapı_özniteliği": {
+  "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs",
+  "metin": "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]",
+  "taban": 1,
+  "head": 1
+ },
+ "izinli_dışı": [
+  "execution/domains/master-data-management/work-packs/scripts/mdm_0220_fu01_dl1_accept.py"
+ ],
+ "src_silinen": [],
+ "tests_değişen": [],
+ "tests_eklenen": [],
+ "eksik_yeni_dosyalar": [
+  "services/Diten.MdmService/src/Diten.MdmService.Domain/Entities/LegalEntityShortCodeReservation.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Domain/ValueObjects/LegalEntityShortCodeRule.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/LockLegalEntityShortCodeCommand.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/LockLegalEntityShortCodeHandler.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityShortCodeLockOptions.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityShortCodeReservations.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityShortCodeLockBackfillRunner.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityShortCodeRuleTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityShortCodeLockMongoTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityShortCodeBackfillTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityShortCodeEligibilityContractTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityShortCodeAuditTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityShortCodeLockHttpTests.cs"
+ ],
+ "betik_blob": {
+  "taban": "17e3e5e3d8c37379043a652f3c18b2b37f955503",
+  "head": "a35739330bcaca752157f1e111bac045862d015b"
+ },
+ "paket_sha256_head": "4688fe91d56a9997909cac0f9fe7fe6cdd7f2269d003de462129f5b8d0f5bb05",
+ "dl1_dosyaları_tabanda": {
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs": true,
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/BackfillLegacyLegalEntityApprovalStatusHandler.cs": true,
+  "services/Diten.MdmService/src/Diten.MdmService.Domain/Repositories/ILegalEntityApprovalStatusBackfillStore.cs": true,
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": true,
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs": true,
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": true,
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGateFilter.cs": true
+ },
+ "dl1_değişen": [],
+ "denetimler": {
+  "taban_head_atası": true,
+  "taban_head_farklı": true,
+  "birleştirme_commit_yok": true,
+  "src_commit_yalnız_işçi_dalında": false,
+  "dl1_tabanda": true,
+  "dl1_dosyaları_değişmedi": true,
+  "dl1_kapı_özniteliği_tabanda_ve_headde": true,
+  "izinli_dışı_yok": false,
+  "src_silinen_yok": true,
+  "tests_değişen_yalnız_inmemory": true,
+  "tests_eklenen_yalnız_altı_dosya": true,
+  "yeni_dosyalar_var": false,
+  "betik_blob_taban_head_aynı": false,
+  "paket_sha256": true,
+  "paket_onay_satırı": true
+ },
+ "geçti": false
+}

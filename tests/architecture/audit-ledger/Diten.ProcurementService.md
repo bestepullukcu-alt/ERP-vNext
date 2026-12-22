@@ -35,6 +35,10 @@ Bu dosyada yalnız **bildirim** durur; bir komutun denetlenip denetlenmediği bu
 
 > **Kaynak bulma komutları** — yeni `RecordBidEvaluationCommand` (`Update` · `Bid`) ve davranışı değişen `AwardRfxEventCommand` (`LifecycleTransition` · `RfxEvent`; sahip kararı R-5) aynı izle işaretlidir (`SourcingCentralAudit`: kategori `MasterData`, kaynak modül `procurement-sourcing` — paket §21). Olay, iş verisiyle aynı Mongo işleminde yazılır (`RfxRepository.RecordBidEvaluationAsync`: önce teklif, ilk puanda sonra RFx durumu, sonra kayıt; `RfxRepository.AwardAsync`: ödül + gömülü `RfxAwarded` kaydı, yalnız sürüm koşullu yazım bir kayıt değiştirdiyse); ret (403 / 404 / 409 / 422), yarışı kaybeden yazım ve aynı `Idempotency-Key` ile tekrar satır bırakmaz. Puan değeri, gerekçe metni ve fiyatlar kayda yazılmaz. `AwardRfxEventCommand` satırı "Bilinen borç"tan çıkarıldı (20 → 19); `CreateRfxEventCommand`, `PublishRfxEventCommand`, `SubmitBidCommand`, `DeleteRfxEventCommand`, `BulkDeleteRfxEventCommand` borçta kalır (DL-6 kapsamı dışında; `CreateRfxEvent` ve `SubmitBid` için sahip kararı V-9).
 
+Ölçüm notları (2026-12-04, MOD-0143 DL-7):
+
+> **Fatura yakalama ve istisna çözümü** — `CaptureInvoiceCommand` (olay `Create` · `Invoice`) ve `ResolveMatchExceptionCommand` (olay `LifecycleTransition` · `MatchException`) aynı izle işaretlidir (`InvoiceMatchCentralAudit`: kategori `MasterData`, kaynak modül `procurement-invoice-match`; paket §21, sahip kararları R-5 ve D-03). Yakalamada olay, faturanın eklenmesiyle aynı Mongo işleminde yazılır (`InvoiceMatchRepository.CreateCapturedAsync` → `CentralAuditTransaction.EnlistAsync`); çözmede istisna, fatura ve olay tek işlemdedir (`InvoiceMatchRepository.SaveResolutionAsync`). Ret (403 — görev ayrılığı dahil, 404, 409, 422) ve aynı `Idempotency-Key` ile tekrar satır bırakmaz; kayıtta not, tutar, fiyat ve anahtar değeri yoktur. İki satır "Bilinen borç"tan çıkarıldı (26 → 24). Silme komutları (`DeleteInvoiceCommand`, `BulkDeleteInvoiceCommand`) borçta kalır (paket §21).
+
 ## İstisnalar
 
 | komut | sınıf | gerekçe |
@@ -54,7 +58,6 @@ Bu liste **yalnız küçülür**. Satır eklemek yasaktır; denetlenen ya da sil
 - BulkDeletePurchaseOrderCommand
 - BulkDeleteRequisitionCommand
 - BulkDeleteRfxEventCommand
-- CaptureInvoiceCommand
 - CreateClauseCommand
 - CreatePurchaseOrderCommand
 - CreateRequisitionCommand
@@ -65,6 +68,5 @@ Bu liste **yalnız küçülür**. Satır eklemek yasaktır; denetlenen ya da sil
 - DeleteRequisitionCommand
 - DeleteRfxEventCommand
 - PublishRfxEventCommand
-- ResolveMatchExceptionCommand
 - SubmitBidCommand
 - SubmitOnboardingCaseCommand
