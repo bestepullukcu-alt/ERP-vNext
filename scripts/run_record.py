@@ -14,9 +14,24 @@ run     Before the run the working tree has no change at all: `git status --porc
         Afterwards HEAD is the same commit and the only changes in the working tree are under <out>. The record
         <out>/run-record-v1.json names the commit, its tree, the argv, the raw exit code, UTC start and end, every file
         under <out> (path, SHA-256, size) and this tool's SHA-256. Exit 0: the record was written — the command's own
-        exit code is IN the record and is never merged with a classification; 2: refused, no record written. The
-        runner never stages or commits; the run's raw output may hold private data and goes through the usual
-        review before anything is committed or published.
+        exit code is IN the record and is never merged with a classification; 2: refused, no record written; 3: the
+        record was written, but a binary file under <out> holds the home folder or the machine name (named on an
+        İKİLİ DOSYA line; it is not changed and is not to be committed as it is). The runner never stages or
+        commits; the run's raw output may hold other private data and goes through the usual review before anything
+        is committed or published.
+mask    WHILE writing, before any file is hashed, every text file under <out> (stdout.txt, stderr.txt and whatever the
+        command wrote there; UTF-8 or UTF-16, with or without a byte-order mark) and the record's argv lose the home
+        folder and the machine name: the home folder becomes <ev>, the machine name <makine>. The values come from
+        this machine (Path.home() and its resolved form; socket.gethostname(), socket.getfqdn(), platform.node(), each
+        also as its short name; on macOS also scutil's LocalHostName, <it>.local and ComputerName) — never guessed,
+        never configured, and there is no switch that turns the mask off.
+        The home folder is matched in its spellings with the same user name, case ignored: /Users/<n>, /home/<n>,
+        C:\\Users\\<n>, C:/Users/<n>, \\\\?\\C:\\Users\\<n>, Git Bash /c/Users/<n>, Cygwin /cygdrive/c/Users/<n>, WSL
+        /mnt/c/Users/<n>, with a file:// or file://localhost prefix, JSON-escaped (C:\\\\Users\\\\<n>) and URL-encoded
+        (%2FUsers%2F<n>, C%3A%5CUsers%5C<n>). The user name alone is NOT masked (too wide). A line is never added or
+        removed. The record's hash is the hash of the masked file; the summary line says how many places in how
+        many files were masked. A machine name shorter than 3 characters, 'localhost' and a loopback address are not
+        masked; a host name that is an address is masked whole, never by its first label.
 verify  The record's own form (scripts/acceptance_record.py reads it with verify_record()).
 
 Limits: the record shows that the files under <out> were written during that run, in a fresh directory, on that code
@@ -33,11 +48,14 @@ import datetime
 import hashlib
 import json
 import os
+import platform
 import posixpath
 import re
+import socket
 import stat
 import subprocess
 import sys
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,6 +121,186 @@ def utc_now() -> str:
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+# -- the mask: the home folder and the machine name leave every file the runner records, before it is hashed
+HOME_MARK, HOST_MARK = "<ev>", "<makine>"
+_SEP = r"(?:[\\/]|%2F|%5C)+"                     # one or more / or \ (a JSON-escaped \\ too), or their URL encoding
+_COLON = r"(?::|%3A)"
+# what may stand right before a matched /Users/<n> (or /home/<n>, or the literal home folder) and goes with it: it is
+# matched backwards from the match only, never tried at every position of a large file
+_HOME_PREFIX = re.compile(
+    r"(?:file:(?://(?:localhost)?)?)?"                                          # file:///…, file://localhost/…
+    r"(?:(?:\\|%5C){2,4}(?:\?|\.|%3F)(?:\\|%5C){1,2})?"                         # \\?\ and \\.\ (JSON-escaped too)
+    r"(?:" + _SEP + r"mnt" + _SEP + r"[a-z]"                                    # WSL /mnt/c
+    r"|" + _SEP + r"cygdrive" + _SEP + r"[a-z]"                                 # Cygwin /cygdrive/c
+    r"|/?[a-z]" + _COLON +                                                      # C: and file:///C:
+    r"|/[a-z])?\Z", re.IGNORECASE)                                              # Git Bash /c
+_PREFIX_REACH = 64
+_NAME_END = r"(?![a-z0-9_\-]|\.[a-z0-9])"        # /Users/<n>/… and /Users/<n>. — never /Users/<n>x, another user
+# a name is a whole word; an address is never a piece of a longer dotted number (10.<address>.1)
+_HOST_EDGE_L, _HOST_EDGE_R = r"(?<![a-z0-9_\-])(?<!\d\.)", r"(?![a-z0-9_\-])(?!\.\d)"
+_BOMS = ((b"\xef\xbb\xbf", "utf-8"), (b"\xff\xfe", "utf-16-le"), (b"\xfe\xff", "utf-16-be"))
+
+
+def _alternatives(values) -> str:
+    return "|".join(re.escape(v) for v in sorted(set(v for v in values if v), key=lambda v: (-len(v), v)))
+
+
+def host_names(raw) -> list[str]:
+    """The machine names to mask: each as given and as its short name. A host name that is an address (a machine
+    whose host name is its IP) is masked whole, never by its first label. Left out: 'localhost', a loopback address,
+    a reverse-lookup name and a name shorter than 3 characters (a 2-letter name would rewrite ordinary words)."""
+    names = set()
+    for value in raw:
+        value = (value or "").strip().rstrip(".")
+        low = value.lower()
+        address = bool(re.fullmatch(r"[0-9.]+", low) or (":" in low and re.fullmatch(r"[0-9a-f.:%]+", low)))
+        for v in ((value,) if address else (value, value.split(".")[0])):
+            lv = v.lower()
+            if (len(v) < 3 or "\n" in v or "\r" in v or lv.startswith("localhost") or lv.endswith(".arpa")
+                    or lv.startswith("127.") or lv in ("::1", "0.0.0.0", "::") or (not address and lv.isdigit())):
+                continue
+            names.add(v)
+    return sorted(names)
+
+
+def mac_host_names() -> list[str]:
+    """macOS keeps the machine's own names apart from the network host name (which may be an address): LocalHostName
+    (also as <name>.local) and ComputerName. Elsewhere: none."""
+    if sys.platform != "darwin":
+        return []
+    found = []
+    for key in ("LocalHostName", "ComputerName", "HostName"):
+        try:
+            done = subprocess.run(["scutil", "--get", key], capture_output=True, timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            continue
+        value = done.stdout.decode("utf-8", errors="replace").strip() if done.returncode == 0 else ""
+        if value:
+            found.append(value)
+            if key == "LocalHostName":
+                found.append(value + ".local")
+    return found
+
+
+class Masker:
+    """Replaces the home folder (its path spellings with the same user name) by HOME_MARK and the machine name by
+    HOST_MARK. Never adds or removes a line: neither the values nor the marks hold a line break."""
+
+    def __init__(self, homes, hosts):
+        literals, names = set(), set()
+        for home in homes:
+            home = str(home or "").rstrip("\\/")
+            if not home or "\n" in home or "\r" in home:
+                continue
+            if len(home) > 3:
+                literals.add(home)
+            name = re.split(r"[\\/]", home)[-1]
+            if name and not name.endswith(":"):
+                names.add(name)
+        forms = set()
+        for n in names:
+            forms |= {n, urllib.parse.quote(n, safe=""), json.dumps(n)[1:-1], n.encode("utf-8").decode("latin-1")}
+        parts = []
+        if literals:
+            parts.append(r"(?:" + _alternatives(literals) + ")" + _NAME_END)
+        if forms:
+            parts.append(_SEP + r"(?:users|home)" + _SEP + r"(?:" + _alternatives(forms) + ")" + _NAME_END)
+        hosts = {f for h in hosts if h and "\n" not in h and "\r" not in h for f in (h, json.dumps(h)[1:-1])}
+        self.home_re = re.compile("|".join(parts), re.IGNORECASE) if parts else None
+        self.host_re = (re.compile(_HOST_EDGE_L + "(?:" + _alternatives(hosts) + ")" + _HOST_EDGE_R, re.IGNORECASE)
+                        if hosts else None)
+        self.ready = bool(names and self.home_re)
+
+    def _home(self, s: str) -> tuple[str, int]:
+        pieces, last, n = [], 0, 0
+        for m in self.home_re.finditer(s):
+            # the longest prefix that ends right at the match (search is leftmost; the prefix may be empty)
+            start = _HOME_PREFIX.search(s, max(last, m.start() - _PREFIX_REACH), m.start()).start()
+            pieces += [s[last:start], HOME_MARK]
+            last, n = m.end(), n + 1
+        return ("".join(pieces) + s[last:], n) if n else (s, 0)
+
+    def text(self, s: str) -> tuple[str, int]:
+        n = 0
+        if self.home_re:
+            s, k = self._home(s)
+            n += k
+        if self.host_re:
+            s, k = self.host_re.subn(HOST_MARK, s)
+            n += k
+        return s, n
+
+    def found_in_bytes(self, data: bytes) -> bool:
+        """A binary file is never changed; this says whether its bytes hold a value (UTF-8/ASCII or UTF-16, both orders,
+        both alignments)."""
+        views = [data.decode("latin-1")]
+        for codec in ("utf-16-le", "utf-16-be"):
+            for off in (0, 1):
+                chunk = data[off:]
+                views.append(chunk[:len(chunk) // 2 * 2].decode(codec, errors="replace"))
+        return any(r.search(v) for v in views for r in (self.home_re, self.host_re) if r)
+
+
+def machine_masker() -> Masker:
+    """The values come from this machine; a home folder that cannot be read refuses the run (no record without a mask)."""
+    try:
+        home = Path.home()
+    except (RuntimeError, KeyError, OSError) as e:
+        raise Refused(f"ev klasörü okunamadı ({type(e).__name__}) — maske kurulamadı, koşu yapılmadı")
+    homes = {str(home)}
+    try:
+        homes.add(str(home.resolve()))
+    except (OSError, RuntimeError):
+        pass
+    raw = []
+    for read in (socket.gethostname, socket.getfqdn, platform.node):
+        try:
+            raw.append(read())
+        except OSError:
+            pass
+    masker = Masker(homes, host_names(raw + mac_host_names()))
+    if not masker.ready:
+        raise Refused("ev klasörünün kullanıcı adı okunamadı — maske kurulamadı, koşu yapılmadı")
+    return masker
+
+
+def text_kind(data: bytes) -> tuple[bytes, str] | None:
+    """(byte-order mark, codec) of a text file, or None for a binary one: UTF-8, UTF-16 with a mark, UTF-16 without a
+    mark when its zero bytes say so; a decoded NUL character means binary (a UTF-32 file read as UTF-16, an image)."""
+    found = None
+    for bom, codec in _BOMS:
+        if data.startswith(bom):
+            found = (bom, codec)
+            break
+    if found is None and len(data) >= 2 and b"\x00" in data:
+        sample = data[:4096]
+        odd, even = sample[1::2], sample[0::2]
+        if odd.count(0) >= 0.9 * len(odd) and even.count(0) <= 0.1 * len(even):
+            found = (b"", "utf-16-le")
+        elif even.count(0) >= 0.9 * len(even) and odd.count(0) <= 0.1 * len(odd):
+            found = (b"", "utf-16-be")
+    found = found or (b"", "utf-8")
+    try:
+        text = data[len(found[0]):].decode(found[1])
+    except UnicodeDecodeError:
+        return None
+    return None if "\x00" in text else found
+
+
+def mask_file(path: Path, masker: Masker) -> tuple[int, bool]:
+    """(places masked, binary file holding a value). A text file is rewritten in its own encoding and mark."""
+    data = path.read_bytes()
+    kind = text_kind(data)
+    if kind is None:
+        return 0, masker.found_in_bytes(data)
+    bom, codec = kind
+    new, n = masker.text(data[len(bom):].decode(codec))
+    if n:
+        with open(path, "wb") as fh:
+            fh.write(bom + new.encode(codec))
+    return n, False
+
+
 def run(out: str, argv: list[str]) -> tuple[int, list[str]]:
     bad = out_dir_problem(out)
     if bad:
@@ -124,6 +322,7 @@ def run(out: str, argv: list[str]) -> tuple[int, list[str]]:
     commit = git("rev-parse", "HEAD").strip()
     tree = git("rev-parse", "HEAD^{tree}").strip()
     tool_sha = sha256_file(ROOT / TOOL_PATH)
+    masker = machine_masker()                   # before the command: no mask, no run
     (ROOT / out).mkdir(parents=True)
     started = utc_now()
     with open(ROOT / out / "stdout.txt", "wb") as so, open(ROOT / out / "stderr.txt", "wb") as se:
@@ -132,32 +331,54 @@ def run(out: str, argv: list[str]) -> tuple[int, list[str]]:
         except OSError as e:
             raise Refused(f"komut başlatılamadı: {type(e).__name__}")
     finished = utc_now()
-    if git("rev-parse", "HEAD").strip() != commit:
-        raise Refused("koşu sırasında HEAD değişti — kayıt yazılmadı")
-    outside = [p for p in status_paths() if not (p == out or p.startswith(out + "/"))]
-    if outside:
-        raise Refused(f"koşu {out} dışında değişiklik bıraktı ({outside[0][:80]}) — kayıt yazılmadı")
-    artifacts = []
+    # the mask comes first — before any refusal below, so a refused run leaves no raw value under <out> either — and
+    # before any hash: the record's hash is the hash of the masked file
+    files, odd, masked_files, masked_places, binary_hits = [], None, 0, 0, []
     for dirpath, dirnames, filenames in os.walk(ROOT / out):
         for name in sorted(dirnames + filenames):
             full = Path(dirpath) / name
             mode = os.lstat(full).st_mode       # Codex: a FIFO opened for hashing hangs — the kind is checked first
             if not (stat.S_ISREG(mode) or stat.S_ISDIR(mode)):
-                raise Refused(f"çıktıda normal dosya olmayan bir girdi var ({full.relative_to(ROOT).as_posix()}: "
-                              f"{'sembolik bağ' if stat.S_ISLNK(mode) else 'boru, soket ya da aygıt'}) — kayıt yazılmadı")
-        for name in sorted(filenames):
-            full = Path(dirpath) / name
-            rel = full.relative_to(ROOT).as_posix()
-            artifacts.append({"path": rel, "sha256": sha256_file(full), "bytes": os.lstat(full).st_size})
+                odd = odd or (full, mode)
+            elif stat.S_ISREG(mode) and name in filenames:
+                files.append(full)
+    for full in files:
+        n, binary_hit = mask_file(full, masker)
+        masked_files, masked_places = masked_files + bool(n), masked_places + n
+        if binary_hit:
+            binary_hits.append(full.relative_to(ROOT).as_posix())
+    if git("rev-parse", "HEAD").strip() != commit:
+        raise Refused("koşu sırasında HEAD değişti — kayıt yazılmadı")
+    outside = [p for p in status_paths() if not (p == out or p.startswith(out + "/"))]
+    if outside:
+        raise Refused(f"koşu {out} dışında değişiklik bıraktı ({outside[0][:80]}) — kayıt yazılmadı")
+    if odd:
+        full, mode = odd
+        raise Refused(f"çıktıda normal dosya olmayan bir girdi var ({full.relative_to(ROOT).as_posix()}: "
+                      f"{'sembolik bağ' if stat.S_ISLNK(mode) else 'boru, soket ya da aygıt'}) — kayıt yazılmadı")
+    artifacts = [{"path": full.relative_to(ROOT).as_posix(), "sha256": sha256_file(full), "bytes": os.lstat(full).st_size}
+                 for full in files]
     artifacts.sort(key=lambda a: a["path"])
-    record = {"format": FORMAT, "commit": commit, "tree": tree, "argv": argv, "cwd": ".", "exit": exit_code,
+    shown_argv = []
+    for a in argv:
+        a, n = masker.text(a)
+        shown_argv.append(a)
+        masked_places += n
+    if shown_argv != argv:
+        masked_files += 1                       # the record itself
+    record = {"format": FORMAT, "commit": commit, "tree": tree, "argv": shown_argv, "cwd": ".", "exit": exit_code,
               "started_utc": started, "finished_utc": finished, "out": out, "artifacts": artifacts,
               "tool": {"path": TOOL_PATH, "sha256": tool_sha}}
     with open(ROOT / out / RECORD_NAME, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(record, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
-    return 0, [f"KOŞU KAYDI {out}/{RECORD_NAME} · commit {commit[:12]} · komutun çıkışı {exit_code} · {len(artifacts)} artefakt",
-               "SINIR kayıt yalnız bu koşunun bu kod durumunda ürettiği dosyaları gösterir; komutun ölçütü ölçtüğünü ya da elle "
-               "yeniden yazılmış bir kaydın özgünlüğünü kanıtlamaz. Hiçbir şey stage ya da commit edilmedi."]
+    lines = [f"KOŞU KAYDI {out}/{RECORD_NAME} · commit {commit[:12]} · komutun çıkışı {exit_code} · {len(artifacts)} artefakt"
+             f" · maske: {masked_places} yer, {masked_files} dosyada ({HOME_MARK}, {HOST_MARK})"
+             + (f" · ikili dosya uyarısı: {len(binary_hits)}" if binary_hits else "")]
+    lines += [f"İKİLİ DOSYA {p}: ev klasörü ya da makine adı baytları var — maskelenmedi; bu hâliyle commit edilmez"
+              for p in binary_hits]
+    lines.append("SINIR kayıt yalnız bu koşunun bu kod durumunda ürettiği dosyaları gösterir; komutun ölçütü ölçtüğünü ya da elle "
+                 "yeniden yazılmış bir kaydın özgünlüğünü kanıtlamaz. Hiçbir şey stage ya da commit edilmedi.")
+    return (3 if binary_hits else 0), lines
 
 
 def _no_duplicates(pairs):
