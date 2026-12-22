@@ -1,0 +1,55 @@
+{
+  "review_kind": "independent preparation document review; not formal pack review",
+  "reviewer": "/root/pvg_mod0231_prep_review_13",
+  "author": "/root/pvg_mod0231_preparation_13",
+  "requested_model": "inherited",
+  "requested_effort": "inherited",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "source_commit": "2aa0168a2cf0cf49820f58d85aba442e4d5f749b",
+  "result": "UYGUN",
+  "finding_count": 0,
+  "findings": [],
+  "inputs": [
+    {
+      "path": "author/FIELD-MAPPING.md",
+      "bytes": 24450,
+      "sha256": "22fbe359cd52f3e7e197211ad2544c1fd0234d417141a5ca9877ebeda7afece5"
+    },
+    {
+      "path": "author/SOURCE-PINS.json",
+      "bytes": 19695,
+      "sha256": "b82d9d464e6a396b396481d0e711fc07736ab6c597008aa4c418ba70fd2ecf95"
+    },
+    {
+      "path": "author/DL1-PREPARATION.md",
+      "bytes": 12298,
+      "sha256": "bc1fd2a71796c61ed289201b7775b3825137518a3c95b7d476f8fcc2fa79a3a1"
+    },
+    {
+      "path": "author/REPORT.md",
+      "bytes": 5547,
+      "sha256": "1a6caacdf5539829140c4898ede3b910b7c55db5df4934ed89ab77a4a9ddd091"
+    }
+  ],
+  "source_pin_records_checked": 34,
+  "source_pin_mismatches": 0,
+  "existing_production_files_read": {
+    "Domain": 5,
+    "Application": 12
+  },
+  "executed_tests": false,
+  "executed_build": false,
+  "executed_mutations": false,
+  "normal_gate_or_code_go": false,
+  "formal_pack_review": false,
+  "approval_or_review_row_created": false,
+  "limits": [
+    "Static source/document review only",
+    "No discovery or CLI gates rerun",
+    "No 695-ref independent inventory",
+    "No runtime, full composition absence, clinical/license/consumer/enabler acceptance proof",
+    "No initial Git status baseline; no baseline-equality claim",
+    "Only two authorized external review artifacts written"
+  ]
+}
