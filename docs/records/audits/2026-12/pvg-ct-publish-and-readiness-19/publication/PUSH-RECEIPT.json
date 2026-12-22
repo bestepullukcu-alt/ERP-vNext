@@ -1,0 +1,26 @@
+{
+  "at_utc": "2026-12-22T20:54:57.346472+00:00",
+  "mode": "push",
+  "pr": 568,
+  "pr_head": "c67e2236ce2d7b7ec358aa054668587367a8278f",
+  "draft": false,
+  "state": "open",
+  "merged": false,
+  "local_head": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a",
+  "head": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a",
+  "target": "origin:refs/heads/chore/ct/pvg-ct-01",
+  "force": false,
+  "before": {
+    "refs/heads/chore/ct/pvg-ct-01": "c67e2236ce2d7b7ec358aa054668587367a8278f",
+    "refs/heads/main": "9b106218ba07e772fb16e1fa325435f31a4da1ab"
+  },
+  "after": {
+    "refs/heads/chore/ct/pvg-ct-01": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a",
+    "refs/heads/main": "9b106218ba07e772fb16e1fa325435f31a4da1ab"
+  },
+  "report_sha256": "c9babaecd638b38d9d8f0ae8e7427b5d7a760f30f981925e6905c35d8b6f884d",
+  "clean": true,
+  "main_push_or_merge_issued": false,
+  "ready_preserved": true,
+  "body_sha256": "072cc97c2d0114a5f3801b752dde087fa2211d93dfcaf882715957fac8991dd4"
+}
