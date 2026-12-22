@@ -76,6 +76,21 @@ public interface IInvoiceMatchRepository
     /// </summary>
     Task<bool> SaveMatchAsync(Invoice invoice, int expectedVersion, MatchException? newException, string? resolvedBy, DateTimeOffset resolvedAt,
         CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// MOD-0143 DL-7 (R-5) — the capture write, in ONE Mongo transaction: the invoice is inserted under the caller's tenant + company,
+    /// then the running marked command's central-audit row is enlisted (entity = the invoice). A failing step writes neither.
+    /// </summary>
+    Task<Invoice> CreateCapturedAsync(Invoice entity, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// MOD-0143 DL-7 (R-5) — the resolution write, in ONE Mongo transaction: the exception is replaced only while its version is
+    /// <paramref name="exceptionExpectedVersion"/>, then the invoice only while its version is <paramref name="invoiceExpectedVersion"/>,
+    /// then the running marked command's central-audit row is enlisted (entity = the exception). A step that does not take (version
+    /// conflict, a failed write) rolls all of them back → false (handler 409 <c>INVALID_STATE</c>).
+    /// </summary>
+    Task<bool> SaveResolutionAsync(MatchException exception, int exceptionExpectedVersion, Invoice invoice, int invoiceExpectedVersion,
+        CancellationToken cancellationToken = default);
 }
 
 /// <summary>

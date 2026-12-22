@@ -94,7 +94,9 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // audited through procurement-merkezi-iletim, in the contract's write transaction — left the debt (24 → 20).
         // MOD-0145 DL-6 (2026-12-10; pack §21, R-5): AwardRfxEventCommand (and the new RecordBidEvaluationCommand) audited through
         // procurement-merkezi-iletim, in the RFx repository's write transaction — left the debt (20 → 19).
-        ["Diten.ProcurementService"] = new(Debt: 19, Exceptions: 0),
+        // MOD-0143 DL-7 (2026-12-04; pack §21, R-5): CaptureInvoiceCommand and ResolveMatchExceptionCommand audited through
+        // procurement-merkezi-iletim — left the debt (merged with main 2026-12-21: 19 → 17).
+        ["Diten.ProcurementService"] = new(Debt: 17, Exceptions: 0),
         ["Diten.SafetyStockService"] = new(Debt: 0, Exceptions: 0),
         // measured 2026-10-21 — WP-A1 (MVP-6, E-2 / BL-501): all 17 write commands audited through supplychain-merkezi-iletim
         // (shared forwarder, written in the command's own transaction), no debt, no exception. CT decision: CT-DECISIONS.md.
