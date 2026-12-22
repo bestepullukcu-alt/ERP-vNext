@@ -10,3 +10,5 @@ Tüketici approval/CaseGuard kaynağı ve token/lifecycle dönüşümü karar ge
 Tarihli kayıtlar: [ilk hazırlık](../../../records/audits/2026-12/pvg-next-preparation-13/REPORT.md), [baseline ve katalog](../../../records/audits/2026-12/pvg-next-preparation-14/REPORT.md), [tüketici ve test imzası hazırlığı](../../../records/audits/2026-12/pvg-next-preparation-15/REPORT.md).
 
 Sonraki dar taslaklar: [MOD-0231 koşullu üretici çıktı sınırı](../pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md), [MOD-0232 ilk19 context / tek dosya](../pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md). İkisi ayrı belge kontrolünde UYGUN/açık0; NONDISPATCH. [Kapanış ve kaynak sınırları](../../../records/audits/2026-12/pvg-next-preparation-17/REPORT.md).
+
+Yeni kaynak karşılaştırmaları: [MOD-0231 evidence retrieval / completeness ayrımı](MOD-0231-EVIDENCE-SOURCE-COMPARISON.md), [MOD-0232 kabul edilmiş D3 / sürüm bağı kanıtı](MOD-0232-VERSION-BINDING-EVIDENCE.md). Ayrı son belge kontrolleri UYGUN/açık0; kod veya operasyon izni değildir. [Exact c67 yayını ve kapanış](../../../records/audits/2026-12/pvg-ct-publish-and-next-18/REPORT.md).
