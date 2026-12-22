@@ -240,6 +240,11 @@ public sealed class AccountsController : Controller
         // — the core Account Details page still renders.
         await PopulateRelatedProjectionsAsync(id, overview);
 
+        // CRM-ACC-LBL — account type / status are shown as labels in the UI language (same source as /lookups);
+        // an unavailable set leaves the maps empty and the page shows the codes, as before.
+        overview.AccountTypeLabels = ReferenceOptionLabels.ToMap(await LoadReferenceOptionsAsync(AccountTypeSetCode));
+        overview.AccountStatusLabels = ReferenceOptionLabels.ToMap(await LoadReferenceOptionsAsync(AccountStatusSetCode));
+
         // WP-VW-W3E (W3E-WEB-a) — the institution QR card: drawn with crm.visit-qr.read (or .manage), buttons with .manage.
         overview.VisitQrManage = PermissionClaims.HasPermission(User, VisitQrCodesController.Manage);
         overview.VisitQrRead = overview.VisitQrManage || PermissionClaims.HasPermission(User, VisitQrCodesController.Read);
@@ -576,14 +581,8 @@ public sealed class AccountsController : Controller
             if (items is null)
                 return [];
 
-            return items
-                .Where(x => x.IsActive && !string.IsNullOrWhiteSpace(x.Value))
-                .OrderBy(x => x.SortOrder)
-                .ThenBy(x => x.Text ?? x.Value, StringComparer.OrdinalIgnoreCase)
-                .Select(x => new ReferenceOptionViewModel(
-                    x.Value!,
-                    string.IsNullOrWhiteSpace(x.Text) ? x.Value! : x.Text!))
-                .ToList();
+            // CRM-ACC-LBL — the text is the label in the UI language (label_<lang>, else the label), sorted by it.
+            return ReferenceOptionLabels.ToOptions(items, System.Globalization.CultureInfo.CurrentUICulture);
         }
         catch (Exception ex)
         {

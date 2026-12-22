@@ -1,8 +1,9 @@
 page	check	instance	count	reason	fu	owner
 CRM/Accounts	CI-3	Compact _Form.cshtml matches Details.cshtml section/card map	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
-CRM/Accounts	CI-3	Data mode declared (data_mode in the module pack, data-dt-data-mode on the <table>)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/Accounts	CI-3	Shaped placeholder: shared _TableSkeleton partial	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/Accounts	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-4	developer-enablement
+CRM/Accounts	CI-3	Server mode: export declared server-side (BL-452	-	sahip kararı taban-crm-acc-labels (2026-12-21): bu PR'dan önce de vardı (verify_datatable_page önce/sonra aynı); PR yalnız etiket gösterimi; sunucu tarafı dışa aktarma ucu ve süzgeç ayrı iş	FU-14	commercial-suite
+CRM/Accounts	CI-3	Server mode: no client-side filter hook	-	sahip kararı taban-crm-acc-labels (2026-12-21): bu PR'dan önce de vardı (verify_datatable_page önce/sonra aynı); PR yalnız etiket gösterimi; sunucu tarafı dışa aktarma ucu ve süzgeç ayrı iş	FU-14	commercial-suite
 CRM/Accounts	CI-4	wwwroot/assets/js/CRM/Accounts/index.js	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/Accounts	CI-6	Views/CRM/Accounts/Details.cshtml	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/Accounts	CI-6	Views/CRM/Accounts/_Form.cshtml	4	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
