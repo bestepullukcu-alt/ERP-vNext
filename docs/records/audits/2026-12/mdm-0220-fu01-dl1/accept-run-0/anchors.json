@@ -1,0 +1,128 @@
+{
+ "ölçülen": 20,
+ "tamam": false,
+ "bulunan_işaretler": {},
+ "bilinmeyen_işaretler": [],
+ "sabotajlar": [
+  {
+   "sabotaj": "S01",
+   "tanım": "(1) güncelleme işleyicisinden kilit denetimini kaldır — UpdateLegalEntityHandler, işaretli LOCKED satırı silinir",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S01, işaret FU01-S01 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S02",
+   "tanım": "(2) P'den Suspended / Archived'i çıkar — kural dosyasındaki durum kümesi yalnız Active",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S02, işaret FU01-S02 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S03",
+   "tanım": "(3) etkinleştirmede rezervasyonu işlem dışına, ayrı yazıma taşı — etkinleştirme yolundaki rezervasyon çağrısına oturum yerine null",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S03, işaret FU01-S03 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S04",
+   "tanım": "(4) CreateLegalEntityHandler'dan rezervasyon ön denetimini kaldır — işaretli RESERVED satırı silinir",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S04, işaret FU01-S04 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S05",
+   "tanım": "(5) rezervasyon kod dizininden TenantId'yi çıkar",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S05, işaret FU01-S05 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S06",
+   "tanım": "(6) etkinleştirme filtresinden okunan sürümü çıkar — etkinleştirmenin kullandığı ortak durum geçişi filtresinin sürüm terimi",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S06, işaret FU01-S06 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S07",
+   "tanım": "(7) geri doldurma filtresinden yumuşak silinmişleri çıkar — aday okumasına IsDeleted == false",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S07, işaret FU01-S07 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S08",
+   "tanım": "(8) Ö-3'ün ikinci yarısını (P doğruysa kilitli) kaldır — kural dosyasındaki işaretli satır silinir",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S08, işaret FU01-S08 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S09",
+   "tanım": "(9) depoda dizin hazırlık denetimini kaldır — işaretli Ready satırı silinir",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S09, işaret FU01-S09 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S10",
+   "tanım": "(10) anahtar denetimini kaldır — LockActive hep true",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S10, işaret FU01-S10 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S11",
+   "tanım": "(11) kalıbı ^[A-Za-z]{2,5} yap",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S11, işaret FU01-S11 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S12A",
+   "tanım": "(12) etkinleştirme komutunu IAuditDetailsProvider'dan çıkar",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S12A, işaret FU01-S12A src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S12B",
+   "tanım": "(12) oluşturma komutunu IAuditDetailsProvider'dan çıkar",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S12B, işaret FU01-S12B src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S12C",
+   "tanım": "(12) güncelleme komutunu IAuditDetailsProvider'dan çıkar",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S12C, işaret FU01-S12C src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S13",
+   "tanım": "(13) geri doldurmada rezervasyonu MediatR'sız doğrudan yaz — koşucu işleyiciyi hattı atlayarak çağırır",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S13, işaret FU01-S13 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S15",
+   "tanım": "(15) askıya alma / arşivi bütün belge değiştirmeye (RepositoryBase.UpdateAsync) geri döndür",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S15, işaret FU01-S15 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S16",
+   "tanım": "(16) ayrışma denetimini kaldır, karşılaştırmayı yalnız rezervasyon koduna göre yap",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S16, işaret FU01-S16 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S16B",
+   "tanım": "(16b) etkinleştirme ön okumasında şirketin farklı kodlu rezervasyonunu yok say",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S16B, işaret FU01-S16B src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S17",
+   "tanım": "(17) işlem içi çarpmada işlem dışı sahip okumasını kaldır (çarpmayı hep RESERVED say)",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S17, işaret FU01-S17 src altında 0 kez (tam 1 olmalı)"
+  },
+  {
+   "sabotaj": "S18",
+   "tanım": "(18) geri doldurmada çakışan şirkette atlamak yerine hata fırlat",
+   "çapa": "YOK",
+   "neden": "DURUR — çapa yok: sabotaj S18, işaret FU01-S18 src altında 0 kez (tam 1 olmalı)"
+  }
+ ]
+}
