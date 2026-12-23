@@ -1,7 +1,9 @@
 /* WP-VW-W4 (W4-WEB-c) - DOM smoke of competitor-pages.js in Node: a fake document, a stub fetch and controlled timers.
    Run by CompetitorProductsWebTests with the script folder as argv[2] and the scenario as argv[3]; prints one JSON object.
-   Scenarios: list | readonly | empty | proposals | complete | template | pmerge | merge | edit | conflict | preparer | approver | details | create
+   Scenarios: proposals | complete | template | pmerge | merge | edit | conflict | preparer | approver | details | create
               | focus | picker | applied (W4-FIX-a F-1 / F-2 / F-7)
+   WP-MDM-COMP-UI — the records list left this script (index.js, competitor-index-smoke.js); the people are GUIDs and the
+   /api/people fake answers like the proxy: by ids (≤ 10) or a search, and 400 for a call with neither.
    W4-FIX-a F-3 — the fakes answer EXACTLY what the Web proxies answer: a MOD-0048 set is { items: [{ code, label, isActive,
    sortOrder, attributes: { label_<lang> } }] } (Platform BusinessReferenceDataPublishedValuesModel via CrmReferenceSetReader),
    and the product selector is a page of ≤ 100 with totalCount (177 products, TUTUKON beyond the first 100). */
@@ -19,11 +21,11 @@ let bodyWrites = 0;
 { const b = el('cp-body'); let v = ''; Object.defineProperty(b, 'innerHTML', { get: () => v, set: x => { bodyWrites++; v = x; } }); }
 const listeners = {};
 const root = el('cp-root');
-const modeOf = { list: 'records', readonly: 'records', empty: 'records', proposals: 'proposals', complete: 'complete', template: 'complete', pmerge: 'proposal-merge', merge: 'merge',
+const modeOf = { proposals: 'proposals', complete: 'complete', template: 'complete', pmerge: 'proposal-merge', merge: 'merge',
   edit: 'edit', conflict: 'edit', preparer: 'proposal', approver: 'proposal', details: 'details', create: 'create', focus: 'create', picker: 'create', applied: 'proposal' };
 const R1 = 'rrrrrrrr-0000-0000-0000-000000000001', R2 = 'rrrrrrrr-0000-0000-0000-000000000002', P1 = 'pppppppp-0000-0000-0000-000000000001', P2 = 'pppppppp-0000-0000-0000-000000000002';
 const TUTU = 'aaaaaaaa-0000-0000-0000-00000000000a', UROF = 'aaaaaaaa-0000-0000-0000-00000000000b', IND = 'iiiiiiii-0000-0000-0000-000000000001';
-const ME = 'u-marketing', OTHER = 'u-salesops';
+const ME = 'e1e1e1e1-0000-4000-8000-000000000001', OTHER = 'e1e1e1e1-0000-4000-8000-000000000002', REP = 'e1e1e1e1-0000-4000-8000-000000000003';
 const PRODUCTS = [];
 for (let i = 0; i < 177; i++) { PRODUCTS.push({ id: 'gp-' + String(i).padStart(4, '0'), canonicalCode: 'GP' + String(i).padStart(3, '0'), globalProductName: 'Ürün ' + String(i).padStart(3, '0') }); }
 PRODUCTS[5] = { id: UROF, canonicalCode: 'UROF', globalProductName: 'ÜROFLEKS' };
@@ -31,12 +33,14 @@ PRODUCTS[150] = { id: TUTU, canonicalCode: 'TUTU', globalProductName: 'TUTUKON' 
 Object.assign(root.attrs, {
   'data-mode': modeOf[scenario], 'data-api-base': '/api', 'data-base': '/cp', 'data-id': ['merge', 'edit', 'conflict', 'details'].includes(scenario) ? R2 : '',
   'data-proposal-id': ['complete', 'template', 'pmerge', 'preparer', 'approver', 'applied'].includes(scenario) ? P1 : '',
-  'data-actor': scenario === 'approver' ? OTHER : ME, 'data-can-manage': scenario === 'readonly' ? 'false' : 'true', 'data-can-read-products': 'true',
+  'data-actor': scenario === 'approver' ? OTHER : ME, 'data-can-manage': 'true', 'data-count-tab': scenario === 'proposals' ? 'cp-tab-proposals' : '', 'data-can-read-products': 'true',
   'data-can-read-forms': 'true', 'data-can-read-indications': 'true', 'data-can-read-usage': 'true', 'data-can-read-people': 'true'
 });
 root.addEventListener = (ev, fn) => { listeners[ev] = fn; };
 el('cp-alert').classList.add('d-none'); el('cp-modal').classList.add('d-none'); // the shell's initial classes
-global.document = { documentElement: { lang: 'tr', dir: 'ltr' }, getElementById: el, createElement: () => ({ click() {} }), activeElement: null };
+global.document = { documentElement: { lang: 'tr', dir: 'ltr' }, getElementById: el, createElement: (tag) => Object.assign(mk(tag), { click() {} }), activeElement: null };
+// the shared tab card's "Proposals" button (K-TABS): the page writes the pending count as its .wcn-tab-count badge
+{ const tab = el('cp-tab-proposals'); tab.children = []; tab.querySelector = () => tab.children.find(c => /wcn-tab-count/.test(c.className || '')) || null; tab.appendChild = c => { tab.children.push(c); }; }
 const focused = [];
 root.querySelector = sel => {
   const parts = (sel.match(/\[[^\]]+\]/g) || []).map(x => x.slice(1, -1));
@@ -60,11 +64,11 @@ const record = (id, name, extra) => Object.assign({
     { at: '2026-10-01T09:00:00Z', by: OTHER, field: 'countryPrices.AZ', oldValue: null, newValue: 'moved from Koroneks' }], // W4-FIX-c G-11: MDM Describe() / merge text
   createdBy: ME, createdAt: '2026-09-01T00:00:00Z', updatedBy: OTHER, updatedAt: '2026-10-08T09:00:00Z', version: 3
 }, extra || {});
-const koronex = record(R1, 'Koronex 100', { aliases: ['Koroneks'], mergedFrom: [{ sourceId: 'x', sourceName: 'Koroneks', proposedBy: 'u-rep', mergedAt: '2026-10-01T00:00:00Z' }] });
+const koronex = record(R1, 'Koronex 100', { aliases: ['Koroneks'], mergedFrom: [{ sourceId: 'x', sourceName: 'Koroneks', proposedBy: REP, mergedAt: '2026-10-01T00:00:00Z' }] });
 const tamsulin = record(R2, 'Tamsulin', { company: 'Atlas Generik', activeIngredients: ['tamsulosin'], formCode: 'modified-release-capsule', strength: '0,4 mg', competesWithGlobalProductIds: [UROF],
   countryPrices: [{ marketCode: 'TR', boxPrice: 186.3, currencyCode: 'TRY', reimbursementStatusCode: 'reimbursed', validFrom: '2026-07-01T00:00:00Z', source: null }] });
 const proposal = (id, name, decision) => ({ proposal: record(id, name, { status: 'proposed', company: 'Atlas', countryPrices: [{ marketCode: 'AZ', boxPrice: 9.8, currencyCode: 'AZN', reimbursementStatusCode: 'unknown', validFrom: '2026-10-01T00:00:00Z' }],
-  countryPriceHistory: [], proposedBy: 'u-rep', proposedAt: '2026-10-06T00:00:00Z', proposedForProductId: UROF }), similar: [{ id: R2, name: 'Tamsulin', company: 'Atlas Generik', status: 'active', score: 100, likelySame: true }], decision });
+  countryPriceHistory: [], proposedBy: REP, proposedAt: '2026-10-06T00:00:00Z', proposedForProductId: UROF }), similar: [{ id: R2, name: 'Tamsulin', company: 'Atlas Generik', status: 'active', score: 100, likelySame: true }], decision });
 const draft = { id: 'd1', proposalId: P2, action: 'merge', targetId: R2, moveMarketCodes: [], status: 'draft', createdBy: ME, updatedBy: ME, version: 1, reviewRounds: [], decisions: [], abilities: { canEdit: true, canSubmit: true, canWithdraw: false, canDecide: false } };
 const inReview = { id: 'd0', proposalId: P1, action: 'reject', reason: 'Türkiye pazarında yok', status: 'in_review', createdBy: ME, updatedBy: ME, submittedBy: ME, submittedAt: '2026-10-15T10:00:00Z', version: 2,
   reviewRounds: [{ roundNo: 1, submittedBy: ME, submittedAt: '2026-10-15T10:00:00Z', outcome: null, closedAt: null }], decisions: [],
@@ -79,7 +83,6 @@ const proposals = [proposal(P1, 'Prostavit', null), proposal(P2, 'Tamsulin', dra
 
 const calls = [];
 const toasts = [];
-let records = scenario === 'empty' ? [] : [koronex, tamsulin];
 let putConflict = scenario === 'conflict';
 global.fetch = (url, o) => {
   const method = (o && o.method) || 'GET';
@@ -99,12 +102,16 @@ global.fetch = (url, o) => {
   else if (path === '/api/reference-data/market/values') data = { setCode: 'market', versionNumber: 1, publishedAt: '2026-10-01T00:00:00Z', items: [
     { code: 'TR', label: 'Türkiye', isActive: true, sortOrder: 1, attributes: null }, { code: 'AE', label: 'UAE', isActive: true, sortOrder: 2, attributes: null },
     { code: 'AZ', label: 'Azerbaijan', isActive: true, sortOrder: 3, attributes: null }] };
-  else if (path === '/api/people') data = { people: [{ userId: ME, displayName: 'Elif Kaya' }, { userId: OTHER, displayName: 'Zeynep Koç' }, { userId: 'u-rep', displayName: 'Murat Demir' }] };
+  else if (path === '/api/people') {
+    const NAMES = { [ME]: 'Elif Kaya', [OTHER]: 'Zeynep Koç', [REP]: 'Murat Demir' };
+    const ids = (q.get('ids') || '').split(',').filter(Boolean);
+    if ((!ids.length && !q.get('search')) || ids.length > 10) { status = 400; errors = ['people_lookup_query_required']; }
+    else data = { people: ids.filter(id => NAMES[id]).map(id => ({ userId: id, displayName: NAMES[id] })) };
+  }
   else if (path === '/api/forms') data = { dosageForms: ['tablet', 'modified-release-tablet', 'modified-release-capsule'] };
   else if (path.startsWith('/api/indications/')) data = { productId: TUTU, items: [{ indicationNodeId: IND, indicationName: 'Kronik stabil angina' }], reason: null };
   else if (path === '/api/usage') data = { months: 3, items: [{ competitorProductId: R1, doctorCount: '38', reportCount: '61', byProduct: [{ productId: TUTU, count: '61' }], byCountry: [{ country: 'TR', count: '41' }, { country: 'AZ', count: '<5' }] },
     { competitorProductId: R2, doctorCount: '<5', reportCount: '<5', byProduct: [], byCountry: [] }, { competitorProductId: P1, doctorCount: '<5', reportCount: '4', byProduct: [], byCountry: [] }] };
-  else if (path === '/api/records' && method === 'GET') data = { items: records, total: records.length, page: 1, pageSize: 25 };
   else if (path === '/api/records' && method === 'POST') { status = 201; data = 'nnnnnnnn-0000-0000-0000-000000000001'; }
   else if (path === '/api/records/' + R2 && method === 'GET') data = tamsulin;
   else if (path === '/api/records/' + R1 && method === 'GET') data = koronex;
@@ -158,14 +165,9 @@ const req = (m, suffix) => calls.filter(c => c.method === m && c.url.split('?')[
   await settle();
   const out = { scenario, page: html() };
   try {
-    if (scenario === 'list' || scenario === 'readonly' || scenario === 'empty') {
-      if (scenario === 'list') {
-        await change({ 'data-filter': 'productId' }, { tagName: 'SELECT', value: TUTU });
-        out.filterCall = calls.filter(c => c.url.startsWith('/api/records?')).pop().url;
-        await click({ 'data-act': 'export' });
-      }
-      out.calls = calls.map(c => c.method + ' ' + c.url);
-    } else if (scenario === 'proposals') {
+    if (scenario === 'proposals') {
+      const badge = el('cp-tab-proposals').children[0] || {};
+      out.tabBadge = { className: badge.className || '', text: badge.textContent || '' };
       await click({ 'data-act': 'reject-open', 'data-id': P1 });
       out.modal = modal();
       await click({ 'data-act': 'decision-send', 'data-kind': 'reject' });
@@ -340,6 +342,7 @@ const req = (m, suffix) => calls.filter(c => c.method === m && c.url.split('?')[
       out.expApplied = dt('2026-10-14T11:04:00Z');
     }
     out.toasts = toasts.map(t => t.m);
+    out.peopleCalls = calls.filter(c => c.url.split('?')[0] === '/api/people').map(c => c.url);
     out.final = html();
   } catch (e) { out.crash = String(e && e.stack || e); }
   process.stdout.write(JSON.stringify(out));

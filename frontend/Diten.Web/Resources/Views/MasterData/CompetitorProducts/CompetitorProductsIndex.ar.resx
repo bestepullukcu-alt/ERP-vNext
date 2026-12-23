@@ -325,4 +325,6 @@
   <data name="Form_extended_release_tablet" xml:space="preserve"><value>قرص ممتد الإطلاق</value></data>
   <data name="Form_modified_release_capsule" xml:space="preserve"><value>كبسولة معدلة الإطلاق</value></data>
   <data name="Form_ampoule" xml:space="preserve"><value>أمبولة</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>منافسو منتجاتنا: أسعار الدول وحالة التعويض ومقترحات المندوبين.</value></data>
+  <data name="ColPricedCountries" xml:space="preserve"><value>الدول المسعّرة</value></data>
 </root>

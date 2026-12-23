@@ -86,7 +86,7 @@
             <td></td>
             <td><a href="/CRM/Accounts/Details/${esc(row.relatedAccountId)}" title="${esc(L.ViewAccount)}">${esc(row.relatedAccountName || '-')}</a></td>
             <td>${dash(row.relatedAccountCode)}</td>
-            <td>${dash(row.relatedAccountType)}</td>
+            <td data-order="${esc(row.relatedAccountType)}">${dash(row.relatedAccountTypeLabel || row.relatedAccountType)}</td>
             <td>${label}</td>
             <td>${direction}</td>
             <td data-order="${esc(row.status)}">${status}</td>
