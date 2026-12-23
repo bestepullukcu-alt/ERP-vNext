@@ -50,7 +50,8 @@ public sealed class AccountVisibilityExportTests
 
         var relationships = await b.RelationshipsCsv(v);
         Assert.Contains(b.A2.Id.ToString(), relationships);
-        Assert.DoesNotContain(b.U.Id.ToString(), relationships); // U → A: one side invisible ⇒ no row
+        Assert.DoesNotContain(b.U.Id.ToString(), relationships); // U → A: the source is invisible ⇒ no row
+        Assert.DoesNotContain(b.U2.Id.ToString(), relationships); // A → U2: the target is invisible ⇒ no row
     }
 
     [Fact] // S-31 · AC-29 — the unassigned rep: header rows only.
@@ -163,6 +164,9 @@ public sealed class AccountVisibilityExportTests
         public Domain.Entities.Account A { get; }
         public Domain.Entities.Account A2 { get; }
         public Domain.Entities.Account U { get; }
+
+        /// <summary>Invisible, and only ever the TARGET of a relationship (S-31 relationships half, the other direction).</summary>
+        public Domain.Entities.Account U2 { get; }
         public Domain.Entities.Contact CA { get; }
         public Domain.Entities.Contact CU { get; }
 
@@ -175,6 +179,7 @@ public sealed class AccountVisibilityExportTests
             A = W.Account("A Şişli", W.Sisli);
             A2 = W.Account("A2 Şişli", W.Sisli);
             U = W.Account("U Ankara", W.Ankara);
+            U2 = W.Account("U2 Ankara", W.Ankara);
             CA = W.Contact("Dr Visible");
             CU = W.Contact("Dr Invisible");
             W.Contact("Dr Orphan");
@@ -185,6 +190,7 @@ public sealed class AccountVisibilityExportTests
             W.Link(U, Both);
             RelA = W.Relate(A, A2);
             W.Relate(U, A);
+            W.Relate(A, U2);
         }
 
         public AccountVisibility Visibility(params string[] permissions) => W.Visibility(VisibilityWorld.Rep, permissions);

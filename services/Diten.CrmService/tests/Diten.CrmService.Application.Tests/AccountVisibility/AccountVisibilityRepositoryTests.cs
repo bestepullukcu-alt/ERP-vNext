@@ -84,6 +84,14 @@ public sealed class AccountVisibilityRepositoryTests : IClassFixture<AccountLook
         Assert.Contains("IXSCAN", plan);
     }
 
+    [Fact] // §4.3 · DL-2 — the country branch has its own index (the plan above is also met by any other tenant index).
+    public async Task The_company_country_index_exists_on_tenant_and_country()
+    {
+        var indexes = await (await _mongo.Database.GetCollection<BsonDocument>("accounts").Indexes.ListAsync()).ToListAsync();
+        var country = Assert.Single(indexes, i => i["name"] == "ix_accounts_tenant_country");
+        Assert.Equal(new BsonDocument { { "TenantId", 1 }, { "CountryRef", 1 } }, country["key"].AsBsonDocument);
+    }
+
     [Fact] // S-5 · AC-1, AC-10
     public async Task Totals_and_paging_are_scoped()
     {
