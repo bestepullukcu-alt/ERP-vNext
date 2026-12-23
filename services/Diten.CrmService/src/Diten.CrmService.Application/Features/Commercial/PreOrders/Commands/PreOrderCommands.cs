@@ -8,7 +8,10 @@ namespace Diten.CrmService.Application.Features.Commercial.PreOrders.Commands;
 // WP-VW-W6 W6-BE-a — MOD-0168 §3 commands. EVERY one is audited (F8-b: ICentralAuditDeclaration; §20.3 AÇIK-6, §21). Never in the record: the link
 // token (plain or hash), the signature image, e-mail addresses.
 
-public sealed record CreatePreOrderCommand(PreOrderInput Input) : IRequest<Response<PreOrderDto>>, ICentralAuditDeclaration
+/// <summary><paramref name="Idempotency"/> (MOD-0168-FU01): the retry key the order is stored with; the key's value is never in
+/// the central record.</summary>
+public sealed record CreatePreOrderCommand(PreOrderInput Input, PreOrderIdempotencyStamp? Idempotency = null)
+    : IRequest<Response<PreOrderDto>>, ICentralAuditDeclaration
 {
     public CentralAuditMetadata CentralAudit => CrmCentralAudit.Create(PreOrderAudit.PreOrderEntity);
     public Guid? CentralAuditEntityId(object? response) => CrmCentralAudit.IdFrom<PreOrderDto>(response, dto => dto.Id);
@@ -51,7 +54,7 @@ public sealed record CancelPreOrderCommand(Guid Id, PreOrderCancelInput Input) :
     public Guid? CentralAuditEntityId(object? response) => Id;
 }
 
-public sealed record CopyPreOrderCommand(Guid Id) : IRequest<Response<PreOrderDto>>, ICentralAuditDeclaration
+public sealed record CopyPreOrderCommand(Guid Id, string? IdempotencyKey = null) : IRequest<Response<PreOrderDto>>, ICentralAuditDeclaration
 {
     public CentralAuditMetadata CentralAudit => CrmCentralAudit.Create(PreOrderAudit.PreOrderEntity);
     public Guid? CentralAuditEntityId(object? response) => CrmCentralAudit.IdFrom<PreOrderDto>(response, dto => dto.Id);

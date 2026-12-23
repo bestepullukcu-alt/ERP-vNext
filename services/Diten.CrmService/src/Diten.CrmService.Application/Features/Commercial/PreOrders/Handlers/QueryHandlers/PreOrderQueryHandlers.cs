@@ -14,6 +14,7 @@ namespace Diten.CrmService.Application.Features.Commercial.PreOrders.Handlers.Qu
 public sealed class PreOrderQueryHandlers :
     IRequestHandler<GetPreOrderListQuery, Response<PreOrderPageDto>>,
     IRequestHandler<GetPreOrderByIdQuery, Response<PreOrderDto>>,
+    IRequestHandler<FindPreOrderIdempotentReplayQuery, Response<PreOrderDto>>,
     IRequestHandler<GetPreOrderContextQuery, Response<PreOrderContextDto>>,
     IRequestHandler<PreviewPreOrderQuery, Response<PreOrderPreviewDto>>,
     IRequestHandler<GetPharmacyOrderHistoryQuery, Response<PreOrderPharmacyHistoryDto>>,
@@ -113,6 +114,24 @@ public sealed class PreOrderQueryHandlers :
 
         order = await _approval.ReconcileAsync(order, visibility, ct);
         return Response<PreOrderDto>.Success(_c.Dto(order, visibility));
+    }
+
+    public async Task<Response<PreOrderDto>> Handle(FindPreOrderIdempotentReplayQuery request, CancellationToken ct)
+    {
+        if (_c.Tenant.TenantId is not { } tenantId)
+        {
+            return PreOrderResults.Invalid<PreOrderDto>("Tenant context is required.");
+        }
+
+        if (_c.CallerId is not { } me
+            || await _c.Orders.FindByIdempotencyKeyAsync(tenantId, me, request.Endpoint, request.Key, ct) is not { Idempotency: { } stored } order)
+        {
+            return PreOrderResults.NotFound<PreOrderDto>();
+        }
+
+        return PreOrderIdempotencyKeys.SameRequest(stored.Fingerprint, request.Fingerprint)
+            ? Response<PreOrderDto>.Success(_c.Dto(order, await _c.VisibilityAsync(tenantId, ct)), 201)
+            : PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.IdempotencyKeyReused, "This Idempotency-Key was already used for another request.", 422);
     }
 
     public async Task<Response<PreOrderContextDto>> Handle(GetPreOrderContextQuery request, CancellationToken ct)

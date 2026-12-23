@@ -10,6 +10,10 @@ public sealed record GetPreOrderListQuery(
     string? Status, DateOnly? From, DateOnly? To, Guid? RepUserId, Guid? PharmacyAccountId, Guid? DepotAccountId, Guid? SkuId,
     Guid? LegalEntityId, string? CountryCode, bool AwaitingMe, string? Search, int? Page, int? PageSize) : IRequest<Response<PreOrderPageDto>>;
 
+/// <summary>MOD-0168-FU01 (K-FC-10, K-PO-5) — the order the caller already made with this key on this endpoint: 201 with its
+/// state NOW, 422 when the key was used for another request, 404 when the key is new. A read: the central audit records nothing.</summary>
+public sealed record FindPreOrderIdempotentReplayQuery(string Endpoint, string Key, string Fingerprint) : IRequest<Response<PreOrderDto>>;
+
 public sealed record GetPreOrderByIdQuery(Guid Id) : IRequest<Response<PreOrderDto>>;
 
 /// <summary>Screen A's strip (seller, country, currencies, price mode) + the approver preview.</summary>

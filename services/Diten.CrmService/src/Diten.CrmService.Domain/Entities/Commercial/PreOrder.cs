@@ -50,8 +50,35 @@ public sealed class PreOrder : EntityBase
     /// <summary>Append-only (DESIGN-GAP §3) — a change request does not remove a row.</summary>
     public List<PreOrderEvent> Events { get; set; } = new();
 
+    /// <summary>MOD-0168-FU01 (K-FC-10) — the retry key the order was created / copied with; null without an
+    /// <c>Idempotency-Key</c> header. Written with the order's one insert, never changed, never in a DTO.</summary>
+    public PreOrderIdempotency? Idempotency { get; set; }
+
     public string? CreatedBy { get; set; }
     public string? UpdatedBy { get; set; }
+}
+
+/// <summary>MOD-0168-FU01 §4.3 — one key per tenant + user + endpoint (the unique index
+/// <c>ux_commercial_pre_orders_tenant_idempotency</c>); the key lives as long as the order.</summary>
+public sealed class PreOrderIdempotency
+{
+    /// <summary>The header's value as it came (case kept).</summary>
+    public string Key { get; set; } = string.Empty;
+
+    /// <summary><see cref="PreOrderIdempotencyEndpoints"/>.</summary>
+    public string Endpoint { get; set; } = string.Empty;
+
+    /// <summary>The caller (= <c>Rep.UserId</c>).</summary>
+    public Guid UserId { get; set; }
+
+    /// <summary><c>v1:</c> + SHA-256 (hex) of the request.</summary>
+    public string Fingerprint { get; set; } = string.Empty;
+}
+
+public static class PreOrderIdempotencyEndpoints
+{
+    public const string Create = "create";
+    public const string Copy = "copy";
 }
 
 /// <summary>The selling legal entity (MDM) as it was when the draft was opened.</summary>

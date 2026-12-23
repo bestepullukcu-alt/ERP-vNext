@@ -17,9 +17,16 @@ namespace Diten.CrmService.Api.Controllers.Commercial;
 public sealed class PreOrdersController : CustomBaseController
 {
     private const string Base = "api/commercial/pre-orders";
+    private const string IdempotencyKeyHeader = "Idempotency-Key";
+    private const string IdempotencyReplayedHeader = "Idempotency-Replayed";
     private readonly IMediator _mediator;
+    private readonly PreOrderIdempotencyGate _idempotency;
 
-    public PreOrdersController(IMediator mediator) => _mediator = mediator;
+    public PreOrdersController(IMediator mediator)
+    {
+        _mediator = mediator;
+        _idempotency = new PreOrderIdempotencyGate(mediator);
+    }
 
     [HttpGet(Base)]
     [HasPermission(PreOrderPermissions.Read)]
@@ -30,10 +37,12 @@ public sealed class PreOrdersController : CustomBaseController
         => CreateActionResultInstance(await _mediator.Send(new GetPreOrderListQuery(status, from, to, repUserId, pharmacyAccountId, depotAccountId, skuId,
             legalEntityId, countryCode, awaitingMe, search, page, pageSize), ct));
 
+    /// <summary>MOD-0168-FU01 — an optional <c>Idempotency-Key</c> header makes a retry safe: the same key and body answer the
+    /// first order (201 + <c>Idempotency-Replayed: true</c>).</summary>
     [HttpPost(Base)]
     [HasPermission(PreOrderPermissions.Create)]
     public async Task<IActionResult> Create([FromBody] PreOrderInput input, CancellationToken ct)
-        => CreateActionResultInstance(await _mediator.Send(new CreatePreOrderCommand(input), ct));
+        => Idempotent(await _idempotency.CreateAsync(IdempotencyKey(), input, ct));
 
     [HttpGet(Base + "/context")]
     [HasPermission(PreOrderPermissions.Create)]
@@ -118,7 +127,20 @@ public sealed class PreOrdersController : CustomBaseController
     [HttpPost(Base + "/{id:guid}/copy")]
     [HasPermission(PreOrderPermissions.Create)]
     public async Task<IActionResult> Copy(Guid id, CancellationToken ct)
-        => CreateActionResultInstance(await _mediator.Send(new CopyPreOrderCommand(id), ct));
+        => Idempotent(await _idempotency.CopyAsync(IdempotencyKey(), id, ct));
+
+    /// <summary>Null = the header was not sent; an empty header is a (malformed) key.</summary>
+    private string? IdempotencyKey() => Request.Headers.TryGetValue(IdempotencyKeyHeader, out var value) ? value.ToString() : null;
+
+    private IActionResult Idempotent(PreOrderIdempotentResult result)
+    {
+        if (result.Replayed)
+        {
+            Response.Headers[IdempotencyReplayedHeader] = "true";
+        }
+
+        return CreateActionResultInstance(result.Response);
+    }
 
     [HttpPost(Base + "/{id:guid}/retry-transmission")]
     [HasPermission(PreOrderPermissions.RetryTransmission)]

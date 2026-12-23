@@ -225,7 +225,20 @@ public sealed class PreOrderCommandHandlers :
         order.Code = $"{seller.Prefix}-ORD-{await _sequences.NextAsync(tenantId, seller.Prefix, ct):000000}";
         // B0a (MOD-0168 §21): the first lines / depot stay in the history even after a later update replaces them
         PreOrderStateMachine.Append(order, PreOrderEventTypes.Created, _c.CallerText, _c.Now, PreOrderChanges.CreatedPayload(order));
-        await _c.Orders.InsertAsync(order, ct);
+        if (request.Idempotency is { } stamp)
+        {
+            order.Idempotency = new Domain.Entities.Commercial.PreOrderIdempotency
+            {
+                Key = stamp.Key, Endpoint = stamp.Endpoint, UserId = order.Rep.UserId, Fingerprint = stamp.Fingerprint
+            };
+        }
+
+        if (!await _c.Orders.InsertAsync(order, ct))
+        {
+            return PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.IdempotencyInProgress,
+                "Another request with the same Idempotency-Key is being processed; send it again.", 409);
+        }
+
         return Response<PreOrderDto>.Success(_c.Dto(order, await _c.VisibilityAsync(tenantId, ct)), 201);
     }
 
@@ -682,7 +695,8 @@ public sealed class PreOrderCommandHandlers :
             input = input with { Lines = input.Lines!.Select(l => l with { DiscountPct = null }).ToList() };
         }
 
-        var created = await Handle(new CreatePreOrderCommand(input), ct);
+        // the retry key goes into the copy's one insert (a key added by the save below would let a twin insert first)
+        var created = await Handle(new CreatePreOrderCommand(input, request.IdempotencyKey is { } key ? PreOrderIdempotencyStamp.ForCopy(key, source.Id) : null), ct);
         if (!created.IsSuccessful || created.Data is not { } dto)
         {
             return created;
