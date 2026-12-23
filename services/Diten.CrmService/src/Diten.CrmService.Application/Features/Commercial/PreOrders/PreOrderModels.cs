@@ -43,7 +43,8 @@ public sealed record PreOrderSettingsInput(
 // ── DTOs ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 /// <summary>What the caller may do now (the screen enables its buttons from it; the server checks again).</summary>
-public sealed record PreOrderAbilities(bool Edit, bool Submit, bool Decide, bool Cancel, bool Copy, bool RecordDepotResponse, bool RetryTransmission);
+public sealed record PreOrderAbilities(bool Edit, bool Submit, bool Decide, bool Cancel, bool Copy, bool RecordDepotResponse, bool RetryTransmission,
+    bool Withdraw);
 
 public sealed record PreOrderDto(
     Guid Id, string Code, string Status, string Fulfilment, string PriceMode, PreOrderSeller Seller, string CountryCode, string LocalCurrencyCode,

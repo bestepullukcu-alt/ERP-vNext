@@ -42,6 +42,13 @@ public sealed record SubmitPreOrderCommand(Guid Id, PreOrderVersionInput Input) 
     public Guid? CentralAuditEntityId(object? response) => Id;
 }
 
+/// <summary>MOD-0168-FU01 (K-FC-11) — the rep takes the own waiting order back to draft.</summary>
+public sealed record WithdrawPreOrderCommand(Guid Id, PreOrderVersionInput? Input) : IRequest<Response<PreOrderDto>>, ICentralAuditDeclaration
+{
+    public CentralAuditMetadata CentralAudit => CrmCentralAudit.Lifecycle(PreOrderAudit.PreOrderEntity);
+    public Guid? CentralAuditEntityId(object? response) => Id;
+}
+
 public sealed record DecidePreOrderCommand(Guid Id, PreOrderDecisionInput Input) : IRequest<Response<PreOrderDto>>, ICentralAuditDeclaration
 {
     public CentralAuditMetadata CentralAudit => CrmCentralAudit.Lifecycle(PreOrderAudit.PreOrderEntity);

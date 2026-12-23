@@ -146,6 +146,7 @@ public sealed class PreOrderCommandHandlers :
     IRequestHandler<DiscardPreOrderCommand, Response<PreOrderDto>>,
     IRequestHandler<CapturePreOrderSignatureCommand, Response<PreOrderDto>>,
     IRequestHandler<SubmitPreOrderCommand, Response<PreOrderDto>>,
+    IRequestHandler<WithdrawPreOrderCommand, Response<PreOrderDto>>,
     IRequestHandler<DecidePreOrderCommand, Response<PreOrderDto>>,
     IRequestHandler<CancelPreOrderCommand, Response<PreOrderDto>>,
     IRequestHandler<CopyPreOrderCommand, Response<PreOrderDto>>,
@@ -606,6 +607,40 @@ public sealed class PreOrderCommandHandlers :
     }
 
     // ── after the decision ───────────────────────────────────────────────────────────────────────────────────────
+
+    /// <summary>MOD-0168-FU01 §4.4: only the owner, only while the order waits; the workflow task and the order itself are the
+    /// approval service's (one place, like a decision). No mail goes out (K-PO-3).</summary>
+    public async Task<Response<PreOrderDto>> Handle(WithdrawPreOrderCommand request, CancellationToken ct)
+    {
+        if (_c.Tenant.TenantId is not { } tenantId)
+        {
+            return PreOrderResults.Invalid<PreOrderDto>("Tenant context is required.");
+        }
+
+        var (order, visibility) = await _c.LoadVisibleAsync(tenantId, request.Id, ct);
+        if (order is null)
+        {
+            return PreOrderResults.NotFound<PreOrderDto>();
+        }
+
+        if (!visibility.IsOwner(order))
+        {
+            return PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.NotOwner, "Only the rep who opened the order withdraws it.", 403);
+        }
+
+        if (!PreOrderStateMachine.CanTransition(order.Status, PreOrderStateMachine.Actions.Withdraw))
+        {
+            return PreOrderResults.Transition<PreOrderDto>(order.Status, "withdrawn");
+        }
+
+        if (request.Input?.ExpectedVersion is { } expected && expected != order.Version)
+        {
+            return PreOrderResults.Stale<PreOrderDto>();
+        }
+
+        var (withdrawn, refusal) = await _approval.WithdrawAsync(order, ct);
+        return withdrawn is null ? refusal! : Response<PreOrderDto>.Success(_c.Dto(withdrawn, visibility));
+    }
 
     public async Task<Response<PreOrderDto>> Handle(CancelPreOrderCommand request, CancellationToken ct)
     {

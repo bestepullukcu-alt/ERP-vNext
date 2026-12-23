@@ -44,6 +44,9 @@ public static class PreOrderErrors
     public const string WorkflowUnavailable = "pre_order_workflow_unavailable";
     public const string WorkflowTemplateMissing = "pre_order_workflow_template_missing";
     public const string StoreUnavailable = "pre_order_store_unavailable";
+    // MOD-0168-FU01 §4.4 — the withdrawal: the workflow refuses this caller (403) / this task now (409)
+    public const string WithdrawForbidden = "pre_order_withdraw_forbidden";
+    public const string WithdrawNotPossible = "pre_order_withdraw_not_possible";
     // MOD-0168-FU01 §4.3 — the retry key (400 / 422 / 409)
     public const string IdempotencyKeyInvalid = "pre_order_idempotency_key_invalid";
     public const string IdempotencyKeyReused = "pre_order_idempotency_key_reused";

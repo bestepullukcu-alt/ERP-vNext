@@ -114,6 +114,12 @@ public sealed class PreOrdersController : CustomBaseController
     public async Task<IActionResult> Submit(Guid id, [FromBody] PreOrderVersionInput? input, CancellationToken ct)
         => CreateActionResultInstance(await _mediator.Send(new SubmitPreOrderCommand(id, input ?? new PreOrderVersionInput()), ct));
 
+    /// <summary>MOD-0168-FU01 — the rep takes the own waiting order back to draft (the key of the submission, K-FC-11).</summary>
+    [HttpPost(Base + "/{id:guid}/withdraw")]
+    [HasPermission(PreOrderPermissions.Submit)]
+    public async Task<IActionResult> Withdraw(Guid id, [FromBody] PreOrderVersionInput? input, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new WithdrawPreOrderCommand(id, input), ct));
+
     [HttpPost(Base + "/{id:guid}/decision")]
     [HasPermission(PreOrderPermissions.Approve)]
     public async Task<IActionResult> Decide(Guid id, [FromBody] PreOrderDecisionInput input, CancellationToken ct)
