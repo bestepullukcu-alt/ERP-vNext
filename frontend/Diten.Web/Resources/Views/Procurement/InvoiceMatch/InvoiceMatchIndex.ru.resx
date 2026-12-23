@@ -89,6 +89,8 @@
   <data name="ErrorInvalidState" xml:space="preserve"><value>Это действие недоступно в текущем статусе счёта.</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>Счёт или исключение не найдены.</value></data>
   <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Для этого поставщика операции в данной компании закрыты. Проверьте его статус в карточке поставщика.</value></data>
+  <data name="ErrorSelfResolutionForbidden" xml:space="preserve"><value>Вы зарегистрировали этот счёт, поэтому не можете урегулировать его исключение. Это должен сделать другой уполномоченный пользователь (разделение обязанностей).</value></data>
+  <data name="ErrorPoNotInvoiceable" xml:space="preserve"><value>Заказ на закупку не утверждён, закрыт или отменён. По нему нельзя зарегистрировать или сопоставить счёт; его исключение можно только отклонить.</value></data>
   <data name="RecordNotFoundTitle" xml:space="preserve"><value>Счёт не найден</value></data>
   <data name="RecordNotFoundMessage" xml:space="preserve"><value>Возможно, запись удалена или относится к другой компании. Вернитесь к списку и откройте запись оттуда.</value></data>
   <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Не удалось загрузить запись</value></data>

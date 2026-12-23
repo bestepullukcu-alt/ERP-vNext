@@ -10,6 +10,14 @@ public sealed class BusinessReferenceDataCatalogLoadWorker : BackgroundService
     private readonly ILogger<BusinessReferenceDataCatalogLoadWorker> _logger;
     private readonly BusinessReferenceDataCatalogLoadOptions _options;
 
+    // The codes BusinessReferenceDataCatalogLoaderService.LoadFromFileAsync throws for a verified catalog; those files are
+    // loaded by their own provisioning (VerifiedGskuOperationalProvisioning / VerifiedMarketOperationalProvisioning).
+    private static readonly HashSet<string> VerifiedCatalogCodes = new(StringComparer.Ordinal)
+    {
+        "VERIFIED_GSKU_CATALOG_CONTRACT_REQUIRED",
+        "VERIFIED_MARKET_CATALOG_CONTRACT_REQUIRED"
+    };
+
     public BusinessReferenceDataCatalogLoadWorker(
         IServiceScopeFactory scopeFactory,
         IOptions<BusinessReferenceDataCatalogLoadOptions> options,
@@ -64,9 +72,32 @@ public sealed class BusinessReferenceDataCatalogLoadWorker : BackgroundService
             var actorId = string.IsNullOrWhiteSpace(_options.ActorId) ? "business-reference-data-seed-loader" : _options.ActorId.Trim();
             var totalBlockedConflicts = 0;
 
+            var failedFiles = 0;
+
             foreach (var catalogFile in catalogFiles)
             {
-                var summary = await loader.LoadFromFileAsync(catalogFile, tenantId, actorId, _options.RequiredSetCodes, stoppingToken);
+                // One file must not stop the others: before this, the first file that threw (the verified GSKU catalog,
+                // which this generic loader refuses by design) ended the loop, so every catalog after it in name order
+                // (market, treasury: payment-method, currency-minor-units) was never loaded.
+                BusinessReferenceDataCatalogLoadSummary summary;
+                try
+                {
+                    summary = await loader.LoadFromFileAsync(catalogFile, tenantId, actorId, _options.RequiredSetCodes, stoppingToken);
+                }
+                catch (InvalidOperationException ex) when (VerifiedCatalogCodes.Contains(ex.Message))
+                {
+                    _logger.LogInformation(
+                        "BusinessReferenceData catalog load skipped a verified catalog; its own provisioning loads it. file={File}, reason={Reason}",
+                        Path.GetFileName(catalogFile),
+                        ex.Message);
+                    continue;
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    failedFiles++;
+                    _logger.LogError(ex, "BusinessReferenceData catalog load failed for one file; continuing with the next. file={File}", Path.GetFileName(catalogFile));
+                    continue;
+                }
 
                 _logger.LogInformation(
                     "BusinessReferenceData catalog load completed. file={File}, sets_processed={SetsProcessed}, sets_inserted={SetsInserted}, sets_updated={SetsUpdated}, sets_loaded={SetsLoaded}, sets_already_loaded={SetsAlreadyLoaded}, values_inserted={ValuesInserted}, values_updated={ValuesUpdated}, values_unchanged={ValuesUnchanged}, blocked_conflicts={BlockedConflictsCount}",
@@ -98,6 +129,11 @@ public sealed class BusinessReferenceDataCatalogLoadWorker : BackgroundService
                 }
 
                 totalBlockedConflicts += summary.BlockedConflicts.Count;
+            }
+
+            if (failedFiles > 0)
+            {
+                _logger.LogError("BusinessReferenceData catalog load finished with {FailedFiles} failed file(s) of {TotalFiles}.", failedFiles, catalogFiles.Count);
             }
 
             if (totalBlockedConflicts > 0 && _options.FailOnBlockedConflicts)

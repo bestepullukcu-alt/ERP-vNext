@@ -119,6 +119,12 @@ AC_ID = re.compile(r"^AC-([1-9][0-9]*)$")
 # belong to DL-1") is not a criterion and is read past.
 AC_LIKE_START = re.compile(r"^[*_`>\s]*AC-\d")
 AC_LIKE_ANYWHERE = re.compile(r"\bAC-\d+\s*\((?:zorunlu|isteğe bağlı)\)")
+# MDM-FU08-DL1 (owner «Evet, araç düzelsin», relayed by CT Destek 2026-12-21): a list line indented by at least two spaces
+# directly below an AC item (no blank line between; only indented lines in between) is a sub-point of that criterion. It is
+# refused like any other stray item when it names an AC id, carries a checkbox, or stands before the first AC item or after
+# a blank line or an unindented line.
+AC_SUB_INDENT = re.compile(r"^ {2,}\S")
+AC_SUB_ITEM = re.compile(r"^(?:[-*+]|\d+[.)])\s+(?!\[[ xX]\])")
 DRAFT_MARK = "<<DOLDUR"   # CT-FIX-03 (U3): a field the draft left for a person; any left is an ENGEL
 FENCE = re.compile(r"^(`{3,}|~{3,})")
 
@@ -943,11 +949,13 @@ def parse_pack(text: str, module: str) -> tuple[dict[int, tuple[bool, str]], lis
     end = next((i for i in after if re.match(r"^#{1,2}\s", lines[i])), len(lines))
     criteria: dict[int, tuple[bool, str]] = {}
     other = []
+    under_item = False   # MDM-FU08-DL1: True while the lines directly below an AC item continue it (no blank line between)
     for i in after:
         if i >= end:
             break
         s = lines[i].strip()
         if not s:
+            under_item = False
             continue
         m = AC_ITEM.match(s)
         if m:
@@ -955,9 +963,16 @@ def parse_pack(text: str, module: str) -> tuple[dict[int, tuple[bool, str]], lis
             if n in criteria:
                 bad.append(f"paket: AC-{n} iki kez var")
             criteria[n] = (m.group(2) == "zorunlu", m.group(3))
+            under_item = True
+        elif (under_item and AC_SUB_INDENT.match(lines[i]) and AC_SUB_ITEM.match(s)
+              and not re.search(r"\bAC-\d", s)):
+            continue     # an indented sub-point of the AC item above is part of that criterion, not a new item
         elif (re.match(r"^([-*+]|\d+[.)])\s", s) or AC_LIKE_START.match(s) or AC_LIKE_ANYWHERE.search(s)
               or (s.startswith("|") and re.search(r"\bAC-\d", s))):
             other.append(s[:60])
+            under_item = False
+        elif not AC_SUB_INDENT.match(lines[i]):
+            under_item = False
     if not criteria:
         return {}, bad, True
     if other:
@@ -1885,6 +1900,12 @@ def self_test() -> int:
     r = pp(pack(intro + good_ac, heading="## 16. Acceptance Criteria"))
     cases.append(("AUTH-FU04-DL1: a prose sentence naming AC ids in the section is not an item; AC-1..4 read, no problem",
                   r is not None and not r[1] and not r[2] and sorted(r[0]) == [1, 2, 3, 4]))
+    # MDM-FU08-DL1: indented sub-points (and an indented prose line) directly below an AC item belong to that item
+    sub_ac = ("- [ ] AC-1 (zorunlu) — liste açılır:\n  - birinci alt madde → 403;\n  - ikinci alt madde;\n"
+              "  1. üçüncü alt madde\n  Kod kullanıcı yoluyla aynıdır.\n- [ ] AC-2 (zorunlu) — yetkisiz kullanıcı 403 alır\n")
+    r = pp(pack(sub_ac, heading="## 17. Acceptance Criteria"))
+    cases.append(("MDM-FU08-DL1: indented sub-points directly below an AC item are part of it; AC-1..2 read, no problem",
+                  r is not None and not r[1] and not r[2] and sorted(r[0]) == [1, 2]))
     r = pp(pack("- [ ] liste açılır\n- [ ] yetkisiz kullanıcı 403 alır\n", heading="## 16. Acceptance Criteria"))
     cases.append(("AUDIT-FU-01: a numbered section without identities -> old format (not measurable), not '0 headings'",
                   r is not None and r[2] and not r[0] and not r[1]))
@@ -1906,6 +1927,11 @@ def self_test() -> int:
             ("a criterion hidden in a prose sentence", pack(good_ac + "Ayrıca AC-5 (zorunlu) — gizli ölçüt.\n"), "MOD-0151", "uymayan madde"),
             ("a table row naming an AC", pack(good_ac + "| AC-5 | gizli ölçüt |\n"), "MOD-0151", "uymayan madde"),
             ("a dash item without the checkbox", pack(good_ac + "- AC-5 (zorunlu) — kutusuz\n"), "MOD-0151", "uymayan madde"),
+            ("an indented sub-point naming an AC id", pack("- [ ] AC-1 (zorunlu) — x\n  - AC-99 gizli ölçüt\n"), "MOD-0151", "uymayan madde"),
+            ("an indented checkbox under an AC item", pack("- [ ] AC-1 (zorunlu) — x\n  - [ ] gizli madde\n"), "MOD-0151", "uymayan madde"),
+            ("an indented point after a blank line", pack("- [ ] AC-1 (zorunlu) — x\n\n  - kopuk alt madde\n"), "MOD-0151", "uymayan madde"),
+            ("an indented point before the first AC item", pack("  - ilk AC'den önce\n- [ ] AC-1 (zorunlu) — x\n"), "MOD-0151", "uymayan madde"),
+            ("an indented point after an unindented line", pack("- [ ] AC-1 (zorunlu) — x\nDüz cümle.\n  - kopuk alt madde\n"), "MOD-0151", "uymayan madde"),
             ("AC-0", pack(good_ac + "- [ ] AC-0 (zorunlu) — sıfır\n"), "MOD-0151", "uymayan madde"),
             ("an empty criterion", pack(good_ac + "- [ ] AC-5 (zorunlu) — \n"), "MOD-0151", "uymayan madde"),
             ("a repeated AC-2", pack(good_ac + "- [ ] AC-2 (zorunlu) — tekrar\n"), "MOD-0151", "iki kez"),
