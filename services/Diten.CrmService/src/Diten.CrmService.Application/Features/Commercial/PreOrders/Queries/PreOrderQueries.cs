@@ -28,7 +28,8 @@ public sealed record GetPreOrderDepotPickerQuery(Guid? PharmacyAccountId = null,
 /// <summary>The same MOD-0156 evaluation as the submission, nothing written.</summary>
 public sealed record PreviewPreOrderQuery(PreOrderPreviewInput Input) : IRequest<Response<PreOrderPreviewDto>>;
 
-/// <summary>Screen C: the pharmacy's orders of the last six months (the approver of the order, or read-all).</summary>
+/// <summary>Screen C: the pharmacy's orders of the last six months, for anyone who sees the order: all of them for its approver
+/// and read-all, else the rows the order list would show the caller (MOD-0168-FU01, K-FC-9).</summary>
 public sealed record GetPharmacyOrderHistoryQuery(Guid PreOrderId) : IRequest<Response<PreOrderPharmacyHistoryDto>>;
 
 public sealed record GetPreOrderSettingsQuery : IRequest<Response<PreOrderSettingsDto>>;

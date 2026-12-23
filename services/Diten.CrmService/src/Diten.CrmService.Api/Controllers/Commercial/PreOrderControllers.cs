@@ -142,7 +142,8 @@ public sealed class PreOrdersController : CustomBaseController
             : CreateActionResultInstance(response);
     }
 
-    /// <summary>Screen C: the pharmacy's last six months (the handler admits the order's approver or read-all).</summary>
+    /// <summary>Screen C: the pharmacy's last six months — whoever sees the order (404 otherwise); a caller who is
+    /// neither its approver nor read-all gets the rows of their own order list (the handler filters).</summary>
     [HttpGet(Base + "/{id:guid}/pharmacy-history")]
     [HasPermission(PreOrderPermissions.Read)]
     public async Task<IActionResult> PharmacyHistory(Guid id, CancellationToken ct)

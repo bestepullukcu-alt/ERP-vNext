@@ -70,13 +70,7 @@ public sealed class PreOrderQueryHandlers :
         IReadOnlyCollection<Guid>? reps = null;
         if (!visibility.All)
         {
-            var scope = (visibility.TeamReps ?? new HashSet<string>()).Select(r => Guid.TryParse(r, out var g) ? g : Guid.Empty)
-                .Where(g => g != Guid.Empty).ToHashSet();
-            if (visibility.CallerId is { } me)
-            {
-                scope.Add(me);
-            }
-
+            var scope = RepScope(visibility);
             reps = q.RepUserId is { } rep ? (scope.Contains(rep) ? new[] { rep } : Array.Empty<Guid>()) : scope;
         }
         else if (q.RepUserId is { } rep)
@@ -89,6 +83,19 @@ public sealed class PreOrderQueryHandlers :
         return (new PreOrderFilter(statuses, from, to, reps, visibility.All || q.RepUserId is not null ? null : visibility.CallerId, q.PharmacyAccountId,
             q.DepotAccountId, q.SkuId, q.LegalEntityId, q.CountryCode?.Trim().ToUpperInvariant(), q.AwaitingMe ? visibility.CallerId ?? Guid.Empty : null,
             PreOrderResults.Clean(q.Search)), null);
+    }
+
+    /// <summary>The caller's reps as ids: their team and themselves (the list and the pharmacy history share it).</summary>
+    private static HashSet<Guid> RepScope(PreOrderVisibility visibility)
+    {
+        var scope = (visibility.TeamReps ?? new HashSet<string>()).Select(r => Guid.TryParse(r, out var g) ? g : Guid.Empty)
+            .Where(g => g != Guid.Empty).ToHashSet();
+        if (visibility.CallerId is { } me)
+        {
+            scope.Add(me);
+        }
+
+        return scope;
     }
 
     public async Task<Response<PreOrderDto>> Handle(GetPreOrderByIdQuery request, CancellationToken ct)
@@ -194,13 +201,17 @@ public sealed class PreOrderQueryHandlers :
         }
 
         var (order, visibility) = await _c.LoadVisibleAsync(tenantId, request.PreOrderId, ct);
-        if (order is null || (!visibility.All && !visibility.IsApprover(order)))
+        if (order is null)
         {
             return PreOrderResults.NotFound<PreOrderPharmacyHistoryDto>();
         }
 
+        // MOD-0168-FU01 (K-FC-9, K-PO-7): read-all and the order's approver read every order of the pharmacy; anyone else who sees
+        // the order reads the rows the order LIST would show them (own + team, or approver) — in the query, before the row limit
+        var everyRow = visibility.All || visibility.IsApprover(order);
         var from = _c.Now.AddMonths(-PreOrderLimits.PharmacyHistoryMonths);
-        var (items, _) = await _c.Orders.ListAsync(tenantId, new PreOrderFilter(CreatedFrom: from, PharmacyAccountId: order.Pharmacy.AccountId), 0,
+        var (items, _) = await _c.Orders.ListAsync(tenantId, new PreOrderFilter(CreatedFrom: from, PharmacyAccountId: order.Pharmacy.AccountId,
+            RepUserIds: everyRow ? null : RepScope(visibility), OrApproverUserId: everyRow ? null : visibility.CallerId), 0,
             PreOrderLimits.PharmacyHistoryMax, ct);
         // submitted orders only (a draft / a discarded draft is not history); W6-FIX-e G-18 — the order under decision is not
         // its own history, so it is left out of the rows AND the months (other pending orders stay with their status)
