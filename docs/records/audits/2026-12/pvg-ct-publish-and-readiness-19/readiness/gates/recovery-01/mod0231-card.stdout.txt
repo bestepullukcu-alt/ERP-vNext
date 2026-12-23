@@ -1,0 +1,54 @@
+# Onay kartı (CT-APR-01)
+
+- paket: `execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md`
+- paket SHA-256: `b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c`
+- id: MOD-0231
+- name: Case Processing
+- status: ready-for-dev
+- owner: AT
+- domain: pharmacovigilance
+- service: Diten.PvgService
+
+## 🔴 Risk (hesaplanan): HIGH
+- ilk onay — paketin onaylı bir önceki sürümü yok
+
+## Repo Scope
+Authorized by this build/test gate:
+- `execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md`
+- Future non-operational class-library contracts and tests under `services/Diten.PvgService/**` for MOD-0231
+  Signal Minimum Scope only, after a separate work package. This may define contracts, domain models, validators,
+  fail-closed ports, and tests; it must not create an API host, runtime listener, persistence adapter, repository
+  implementation, database collection, appsettings, Gateway route, frontend file, seed, job, partner integration,
+  AI behavior, archive/void/export/delete/bulk-delete surface, or operational endpoint.
+Still blocked until separate approval:
+- Operational PVG runtime service behavior - `Diten.PvgService` is named in frontmatter only for local
+  non-operational build/test class-library work.
+- PVG frontend paths - planned tenant MVC surface under
+  `frontend/Diten.Web/Views/Pharmacovigilance/CaseProcessing/**`.
+- PVG gateway route paths - TBD and integration-agent-owned.
+- Operational PVG tests - TBD after operational service/frontend boundaries are approved. Non-operational
+  class-library tests may be added only under a separate MOD-0231 scaffold work package.
+
+## Açık kararlar
+- build_gate: open
+- target: TBD
+- and delegates remain TBD. These person mappings do not block bounded non-operational metadata preparation;
+- - PVG gateway route paths - TBD and integration-agent-owned.
+- - Operational PVG tests - TBD after operational service/frontend boundaries are approved. Non-operational
+- | MOD-0018 RBAC / permissions | canonical permission keys, seed/grant ownership, actor context, tenant authorization context, optional data-scope shape | actor 
+- | MOD-0019 masking / row-field security | field sensitivity vocabulary, masking/omit/deny behavior, row-scope and field-scope evaluation, unavailable-policy beh
+- | MOD-0021 AuditEvent v1 | append/event shape, safe metadata envelope, redaction rules, critical audit failure policy, correlation propagation | audited operati
+- | MOD-0023 Workflow/Inbox v1 | lifecycle transition gate, inbox handoff API/event, assignment semantics, fail-closed behavior | minimum lifecycle states, routab
+- | MOD-0031 Evidence-Link | object reference shape, link/query API, evidence requirement/completeness rule, evidence-pack boundary | evidence required for proces
+- | Blueprint MOD-0040 / TRACE-BUNDLE | canonical/external ID semantics, `X-Correlation-Id`, trace stitching, regulated error model | case ID policy, external sou
+- | MOD-0234 | Signal MVP intake contract | exact Signal Handoff Summary shape and downstream acceptance criteria | OPEN / BLOCKER |
+- | CaseProcessingPriority | Yes | Controlled priority option set and SLA linkage TBD | TBD | workflow/SLA policy | regulated-safety; unknown priority policy fail
+- | CaseValidityStatus | Yes | Proposed validity state set | TBD | MOD-0023 / CASE-LIFECYCLE | regulated-safety; invalid state fails closed |
+- | CaseValidityReason | No | Max length, redaction, and reason-code policy TBD | TBD | MOD-0019 / MOD-0021 | PHI; raw text prohibited in logs/traces/metrics/audi
+- | ProcessingOwnerQueue | Yes | Proposed queue/route target list | TBD | MOD-0023 | confidential; visibility must be permission-filtered |
+- | ProcessingDueAtUtc | No | UTC value; SLA source policy TBD | TBD | workflow/SLA policy | regulated-safety; server-side UTC normalization required |
+- | ProductExposureAssessment | Yes | Proposed bounded assessment values/text policy TBD | TBD | product/PVG policy | regulated-safety; full causality remains out
+- | SeriousnessConfirmed | Yes | Proposed boolean/status behavior and reconciliation with MOD-0230 seriousness | TBD | MOD-0230 contract | regulated-safety; no si
+- | EventAssessmentSummary | Yes | Max length, redaction, and audit policy TBD | TBD | MOD-0019 / MOD-0021 | PHI; raw free text prohibited in logs/traces/metrics/
+
+card_sha256: 84ab114b2553796afad4d4314359b3ea6b6e1dba172fe81c2fb507520063cd05

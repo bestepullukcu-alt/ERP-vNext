@@ -1,4 +1,4 @@
-# PVG — teknik hazırlıklar, 22 Aralık 2026
+# PVG — teknik hazırlıklar, 22–23 Aralık 2026
 
 Bu dizin ileriye dönük hazırlıkları toplar. Uygulama istemi, READY, paket onayı veya kod GO değildir; operasyonel kapılar kapalıdır.
 
@@ -12,3 +12,5 @@ Tarihli kayıtlar: [ilk hazırlık](../../../records/audits/2026-12/pvg-next-pre
 Sonraki dar taslaklar: [MOD-0231 koşullu üretici çıktı sınırı](../pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md), [MOD-0232 ilk19 context / tek dosya](../pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md). İkisi ayrı belge kontrolünde UYGUN/açık0; NONDISPATCH. [Kapanış ve kaynak sınırları](../../../records/audits/2026-12/pvg-next-preparation-17/REPORT.md).
 
 Yeni kaynak karşılaştırmaları: [MOD-0231 evidence retrieval / completeness ayrımı](MOD-0231-EVIDENCE-SOURCE-COMPARISON.md), [MOD-0232 kabul edilmiş D3 / sürüm bağı kanıtı](MOD-0232-VERSION-BINDING-EVIDENCE.md). Ayrı son belge kontrolleri UYGUN/açık0; kod veya operasyon izni değildir. [Exact c67 yayını ve kapanış](../../../records/audits/2026-12/pvg-ct-publish-and-next-18/REPORT.md).
+
+Uygulamaya geçiş notları: [MOD-0231 producer-only readiness](MOD-0231-DISPATCH-READINESS.md), [MOD-0232 ilk19/T2 readiness](MOD-0232-DISPATCH-READINESS.md). Son bağımsız belge kontrolü UYGUN/açık0; normal approval check1 teknik tarihçe/gh lookup engelidir, require04 sonuçsuz durduruldu/require05 çalıştırılmadı. Kod/dispatch izni değildir. [057 yayını,40/40CI ve ölçüm sınırları](../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/REPORT.md).
