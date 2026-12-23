@@ -15,7 +15,7 @@ status: draft
 owner: module-pack-author
 branch: feature/crm/mod-0149-fu03-account-contact-proposals
 started: 2026-12-21
-target: TBD (sahip kararı K-DCR-1'deki istenen tarih 2026-12-22; OD-1/2/3 ve A-6 yönü 2026-12-21 sahip kararıyla kapandı; A-6 uygulayıcı Ali cevabını, OD-1 E-0 ölçümünü bekler)
+target: TBD (sahip kararı K-DCR-1'deki istenen tarih 2026-12-22; OD-1/2/3 ve A-6 yönü 2026-12-21 sahip kararıyla kapandı; A-6 2026-12-23'te Work Center sahibinin cevabıyla kapandı; OD-1 E-0 ölçümünü bekler)
 form_field_count: 3
 risk: "HIGH — (1) yetki: temsilcinin doğrudan yazamadığı ana kayda onaylanan öneri sistem eliyle yazılır; onaylayanın yanlış çözülmesi yetkisiz kişiye karar verdirir; (2) Platform'a yeni okuma (onaylayan zinciri, XMC-001) ve Auth kataloğuna yeni anahtarlar (XMC-001); (3) iş akışı olay yolunda çağıran token'ı yok — ana kayda yazım ve referans doğrulaması bağlamsız çalışmalı; (4) kişisel veri (hekim adı, telefon, e-posta) bekleyen öneride saklanır; (5) mobil sözleşme yeni."
 decision_ids: [K-DCR-1]
@@ -30,14 +30,14 @@ dependencies:
   - Platform bildirimleri (iç gönderim; yeni üç olay kodu, CRM manifesti)
   - Platform ortak kayıt kodu servisi MOD-0040-FU02 (öneri kodu, OD-3)
   - Diten.AuthService izin kataloğu (yeni dört anahtar, XMC-001 — OD-5)
-  - Work Center (görev kartı; yeni parça gerekip gerekmediği A-6)
+  - Work Center (görev kartı; genel "karar kaynağında" kuralı §3.4.1, A-6 — XMC-001 izni 2026-12-23)
 ---
 
 # MOD-0149-FU03 — Temsilcinin müşteri ve kişi önerisi, bölge yöneticisi onayı
 
 > **TASLAK (draft).** Bu paket kod, commit, push, PR ya da dağıtım izni değildir. Kod yalnız paket `ready-for-dev`
 > olduktan sonra yazılır: bağımsız inceleme (CT-APR-02, yazandan ayrı oturum), onay satırı (CT-APR-01; yüksek risk,
-> paketi yazmamış biri) ve sahip kararı gerekir. ENGEL açık kararlar (OD-1, OD-2, OD-3, A-6) kapanmadan hiçbir dilim
+> paketi yazmamış biri) ve sahip kararı gerekir. ENGEL açık kararlar (OD-1 E-0 ölçümü, OD-11) kapanmadan hiçbir dilim
 > başlamaz.
 >
 > **Ne getirir:** Temsilci müşteri (kurum), kişi (hekim) ve müşteri–kişi bağı için yeni kayıt ya da var olan kayıtta
@@ -114,8 +114,8 @@ Admin'i); veri sorumlusu (tümünü okuma, isteğe bağlı).
 - Müşteri hiyerarşisi (üst kurum), logo / fotoğraf, dış referans, müşteri ilişkisi (`AccountRelationship`), kişi
   durumu ve silme önerisi — kapsam dışı; temsilci bunları önermez (§4.2).
 - Web'de temsilcinin öneri oluşturması — takip işi (§20); bu pakette öneri mobil ya da API ile açılır.
-- Work Center ekranında yeni parça (satır içi eylemi gizleme vb.) — Work Center sahibinin alanı (A-6, XMC-001).
-- MOD-0023 iş akışı motorunda değişiklik — yok; var olan çalışma anı aday listesi kullanılır.
+- Work Center'da §3.4.1'deki genel kural dışında değişiklik; Work Center'a CRM'e özel kod (nesne türü adı dahil) girmez (A-6).
+- MOD-0023 iş akışı motorunda §3.4.1'deki isteğe bağlı başlatma alanı dışında değişiklik — yok; var olan çalışma anı aday listesi kullanılır.
 - Mobil uygulama kodu — mobil ekibin işi; bu paket sözleşmeyi verir.
 
 **Sınır kuralları.**
@@ -209,6 +209,25 @@ Sıra (temsilcinin **birincil koltuğundan**; `LineManagerResolver.cs:51-57` ilk
   yeni tür eklenir) ve okuma sırasında uzlaştırma (`PreOrderApprovalService.cs:300-357` kalıbı; 120 sn'den eski açık tur).
   İkisi de **tek uygulama noktasına** gider (§3.5).
 
+#### 3.4.1 Kartta yalnız "Aç" — genel kural (A-6)
+
+Work Center sahibinin koşulları (2026-12-23): kural genel olur, Work Center'a CRM'e özel kod girmez; karttan onay ve ret
+sunucuda da kapalıdır; CRM ekranındaki karar aynı onay görevini kapatır. Kodu bu paket yazar; paketi ve kodu Work Center
+sahibi onaylar.
+
+- **Bildirim:** iş akışını başlatan modül kararın yerini söyler. `StartWorkflowInstanceRequest`'e sona eklenen isteğe bağlı
+  alan `DecisionSurface` (`inline` | `source`; boş = `inline`, bugünkü davranış) `WorkflowInstance` üzerinde saklanır.
+  `source` için `DisplayContext.DeepLinkUrl` zorunludur (yoksa 400): açılacak yeri olmayan kart karar verilemez kalırdı.
+- **Kart:** `source` olan görev `ActionDepth = deeplink` ile ve eylemsiz yansıtılır. Değer sözleşmede zaten vardır
+  (`WorkAggregationModels.cs:141-142`); Web kartı bu değerde kaynağı açan düğmeyi çizer
+  (`WorkCenterNext/app.js:4961-4982`). Mobil Work Center'ın bu değeri nasıl çizdiği ölçülmedi.
+- **Sunucu:** `WorkflowApprovalWorkItemActionDispatcher` `source` olan görevde dört eylemin (`approve`, `reject`,
+  `requestInfo`, `delegate`) hepsini MediatR'dan önce 409 `WORK_ITEM_DECISION_AT_SOURCE` ile reddeder; görev değişmez.
+  Örnek okunamazsa eylem yine reddedilir (kapalı kalır).
+- **Aynı görev:** CRM paneli kararı onaylayanın kendi token'ıyla MOD-0023'ün var olan onay / ret ucuna gönderir; ikinci
+  görev açılmaz, Work Center'daki görev bu kararla kapanır.
+- **Var olan akışlar:** alanı göndermeyen her başlatma bugünkü gibi satır içi kalır.
+
 ### 3.5 Karar ve ana kayda uygulama
 
 - **Karar:** `approve` | `reject`. Ret nedeni zorunlu (400 `proposal_rejection_reason_required`; A-2). Temsilci kendi
@@ -230,11 +249,11 @@ Sıra (temsilcinin **birincil koltuğundan**; `LineManagerResolver.cs:51-57` ilk
   (`PreOrderTransmissionHostedService.cs:82-84`). Token sorunu karar kanalına göre çözülür:
   - **CRM ekranından / mobil karar ucundan** (onaylayanın token'ı var): önce kuru denetim (doğrulama + mükerrer + hedef
     sürümü), sonra MOD-0023 kararı, sonra uygulama — hepsi aynı istekte.
-  - **Work Center satır içi kararından** (olay yolu, token yok): **A-6 (ENGEL)**. CT önerisi: Work Center bu nesne türü için
-    kartta yalnız "Aç" gösterir, karar CRM inceleme panelinde verilir (onaylayan mükerrer listesini görmeden onaylayamaz —
-    A-3). Work Center sahibi bunu kabul etmezse yedek: olay yolunda uygulayıcı kiracı kapsamı açar, BRD denetimini **atlar**
-    (değerler gönderimde temsilcinin token'ıyla doğrulandı), CRM içi denetimleri (sürüm, mükerrer, bağ tekilliği) yapar;
-    BRD'de o arada emekliye ayrılan değer riski sahibe yazılı bildirilir.
+  - **Work Center kartından karar verilmez** (§3.4.1, A-6). Olay yolu (token yok) yalnız tamamlayıcıdır: CRM panelinde
+    başlayan karar MOD-0023'e yazılıp CRM uygulaması yarıda kaldıysa sonucu bitirir. Bu yolda uygulayıcı kiracı kapsamı
+    açar, BRD denetimini **atlar** (değerler kararın kuru denetiminde doğrulandı), CRM içi denetimleri (sürüm, mükerrer,
+    bağ tekilliği) yapar.
+  - **Panel dışından gelen onay** (aday, MOD-0023 ucunu doğrudan çağırırsa) mükerrer listesini atlar: **OD-11**.
 
 ### 3.6 Mükerrer denetimi (A-3)
 
@@ -364,6 +383,7 @@ için MOD-0023 görev anahtarları (onay / ret) taşıması gerekir.
 - `services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/CRM/AccountContactProposalController.cs` (yeni)
 - `services/Diten.CrmService/tests/**` (yeni testler)
 - Platform (OD-2 ve OD-5 izinleriyle): `services/Diten.Platform/src/Diten.Platform.Application/Features/OrganizationSeats/**` (onaylayan okuması), `services/Diten.Platform/src/Diten.Platform.API/Controllers/Platform/OrganizationSeatsController.cs`, `services/Diten.Platform/src/Diten.Platform.Application/Features/Crm/SelfRegistration/CrmManifestProvider.cs` (sayfa, eylemler, üç bildirim olayı ve şablonları); OD-3 evetse `RecordCodeTypeCatalog.cs` ve güvenilir tüketici bağı.
+- Work Center / MOD-0023 (A-6 izniyle, yalnız §3.4.1): `services/Diten.Platform/src/Diten.Platform.Application/Features/WorkAggregation/Providers/WorkflowApprovalWorkItemActionDispatcher.cs`, `.../WorkAggregation/Services/WorkItemProjectionService.cs`, `.../WorkAggregation/Dispatch/WorkItemActionDispatchModels.cs`, `.../Workflow/WorkflowModels.cs`, `.../Workflow/Validators/StartWorkflowInstanceValidator.cs`, `.../Workflow/Handlers/CommandHandlers/StartWorkflowInstanceHandler.cs`, `services/Diten.Platform/src/Diten.Platform.Domain/Entities/Workflow/WorkflowInstance.cs`, `services/Diten.Platform/tests/Diten.Platform.Application.Tests/**` (yeni testler).
 - Auth (OD-5 izniyle): `services/Diten.AuthService/src/Diten.AuthService.Persistence/Seed/DataSeeder.cs` dört satır.
 - Web (DL-5): `frontend/Diten.Web/Views/CRM/AccountContactProposals/**`, `frontend/Diten.Web/wwwroot/assets/js/CRM/AccountContactProposals/**`, ilgili denetleyici ve 7 dil kaynak dosyaları.
 - Ağ geçidi: `gateway/Diten.ApiGateway/ocelot.json` yalnız `integration-agent` görevi olarak (§15).
@@ -374,7 +394,7 @@ için MOD-0023 görev anahtarları (onay / ret) taşıması gerekir.
 - `gateway/Diten.ApiGateway/ocelot.json` — yalnız `integration-agent`.
 - Ofis yazma uçları ve handler'ları: `AccountController.cs`, `ContactController.cs`, `AccountContactController.cs` ve
   MOD-0149 / MOD-0150 komut handler'ları — davranış değişmez (yalnız çağrılır).
-- Work Center ve MOD-0023 kodu (`Features/WorkAggregation/**`, `Features/Workflow/**`) — A-6 kapanmadan dokunulmaz.
+- Work Center ve MOD-0023 kodu (`Features/WorkAggregation/**`, `Features/Workflow/**`) — §5'te adı geçen dosyalar ve §3.4.1 kapsamı dışında dokunulmaz.
 - MDM, HCM ve öteki domain servisleri.
 
 ## 7. Dependencies
@@ -475,7 +495,8 @@ wwwroot/assets/js/CRM/AccountContactProposals/  index.js · index.l10n.js
 | Hedef o arada değişti | `apply_failed` / `proposal_target_changed`; bildirim |
 | Onaylanan yeni kurum o arada mükerrer oldu | `apply_failed` / hedef komutun kodu |
 | Geri çekilen öneriye karar | 409 `proposal_not_pending` |
-| Olay yolunda sonuç (A-6 yedeği) | uygulayıcı kiracı kapsamıyla uygular; token yokluğu 401 / 503'e dönüşmez |
+| Work Center eylem ucuna onay / ret / bilgi iste / devret | 409 `WORK_ITEM_DECISION_AT_SOURCE`; görev ve öneri değişmez |
+| Olay yolunda sonuç (yarıda kalan karar) | uygulayıcı kiracı kapsamıyla uygular; token yokluğu 401 / 503'e dönüşmez |
 
 ## 14. Authorization Convention
 
@@ -526,6 +547,11 @@ verilir; bu paket `ocelot.json`'a dokunmaz. Platform onaylayan okuması bugünk�
 - [ ] AC-31 (zorunlu) — `verify_datatable_page.py` Web listesi için sapma vermez.
 - [ ] AC-32 (zorunlu) — Mobil sözleşmedeki her hata kodu CRM zarfının `errors` dizisinde makine kodu olarak döner (MOD-0149-FU01 biçimi).
 - [ ] AC-33 (isteğe bağlı) — Ofis yazma uçlarının (`crm.account.create` vb.) davranışı değişmez; var olan testleri yeşil kalır.
+- [ ] AC-34 (zorunlu) — `DecisionSurface = source` ile başlayan görev kartta `actionDepth = deeplink`, eylemsiz ve bağlantılı görünür; alanı göndermeyen başlatmada kart bugünkü eylemleriyle aynı kalır.
+- [ ] AC-35 (zorunlu) — `source` görevine Work Center eylem ucundan gelen dört eylemin her biri 409 `WORK_ITEM_DECISION_AT_SOURCE` döner; onay görevi ve öneri değişmez; örnek okunamazsa da reddedilir.
+- [ ] AC-36 (zorunlu) — `source` + boş `DeepLinkUrl` başlatması 400 döner, örnek yazılmaz.
+- [ ] AC-37 (zorunlu) — CRM panelindeki onay ve ret aynı MOD-0023 görevini kapatır; ikinci görev oluşmaz.
+- [ ] AC-38 (zorunlu) — Work Center ve MOD-0023 üretim kodunda `crm.account-contact-proposal` ya da başka bir CRM nesne türü adı geçmez.
 
 ## 17. Test Expectations
 
@@ -563,6 +589,12 @@ verilir; bu paket `ocelot.json`'a dokunmaz. Platform onaylayan okuması bugünk�
 | S-28 | `_DataTable.cshtml`'den `data-dt-standard="v2"`'yi silmek | `verify_datatable_page.py` | AC-31 |
 | S-29 | Bir hatada makine kodunu zarfa koymamak | `Every_error_carries_machine_code` | AC-32 |
 | S-30 | Ofis `POST api/crm/contacts` izin anahtarını değiştirmek | var olan `ContactController` izin testleri | AC-33 |
+| S-31 | Yansıtmada `source` dalını kaldırmak | `Source_decision_card_has_only_open` | AC-34 |
+| S-32 | Göndericideki `source` reddini kaldırmak | `Card_actions_are_refused_for_source_decision` (dört eylem ayrı satır) | AC-35 |
+| S-33 | Örnek okunamayınca eylemi geçirmek | `Unreadable_instance_refuses_card_action` | AC-35 |
+| S-34 | Bağlantı zorunluluğunu kaldırmak | `Source_decision_requires_deep_link` | AC-36 |
+| S-35 | Karar ucunda MOD-0023 çağrısını atlamak | `Panel_decision_closes_the_same_task` | AC-37 |
+| S-36 | Kurala CRM nesne türü adı yazmak | `Work_center_rule_names_no_crm_object_type` | AC-38 |
 
 ### 17.2 Diğer testler
 
@@ -582,8 +614,10 @@ verilir; bu paket `ocelot.json`'a dokunmaz. Platform onaylayan okuması bugünk�
 
 ## 18. Ready-for-dev Checklist
 
-- [x] OD-1, OD-2, OD-3 karara bağlandı; A-6 yönü kapandı (sahip kararı crm-dcr-od-01, 2026-12-21). Kalan: A-6 uygulayıcı (Ali), OD-1 için E-0 canlı ölçümü.
-- [ ] OD-5: Auth sahibinin katalog satırları için XMC-001 izni yazılı.
+- [x] OD-1, OD-2, OD-3 karara bağlandı; A-6 kapandı (yön: sahip kararı crm-dcr-od-01, 2026-12-21; uygulayıcı: Work Center sahibinin cevabı, 2026-12-23). Kalan: OD-1 için E-0 canlı ölçümü.
+- [ ] OD-5: Auth sahibinin katalog satırları için XMC-001 izni yazılı. Koşullu cevap alındı (2026-12-23): satırların adı ve kapsamı §3.10'da yazılıdır; izin, Auth sahibinin paketi onaylamasıyla geçerli olur.
+- [ ] OD-11 karara bağlandı.
+- [ ] Work Center sahibi paketi onayladı (§3.4.1).
 - [ ] E-0 ölçümü sahibe raporlandı.
 - [ ] Web ekranı için mockup sorusu soruldu ve cevabı yazıldı (OD-7).
 - [ ] CT-APR-02 bağımsız inceleme UYGUN; CT-APR-01 onay satırı (yüksek risk, yazandan farklı onaylayan).
@@ -605,7 +639,7 @@ verilir; bu paket `ocelot.json`'a dokunmaz. Platform onaylayan okuması bugünk�
 - **Plan.** Plan satırı bu pakete verilmedi (plan dosyası depoda değil): dilim tablosunda `plan kimliği yok` /
   `plan satırı yok`.
 - **Kaynak karar:** `docs/records/decisions/2026-12/crm-rep-account-contact-proposal-approval-decision-01.md` (K-DCR-1,
-  sahip cevapları A-1…A-5, açık soru A-6).
+  sahip cevapları A-1…A-5, A-6 cevabı 2026-12-23).
 
 ## 20. Follow-up Items
 
@@ -680,25 +714,26 @@ listesinden okunur (OD-9).
 | OD-8 | Mükerrer anahtarları ve eşik (§3.6) | §3.6 tablosu | commercial-suite sahibi | hayır | DL-4 |
 | OD-9 | Mobil anlık bildirim | Şimdilik yok; mobil listeyi okur | commercial-suite sahibi + mobil ekip | hayır | DL-3 |
 | OD-10 | Önerilebilen alan listesi (§4.2) | §4.2 tablosu | commercial-suite sahibi | hayır | DL-1 |
-| A-6 | Work Center görevi ve görev kartından öneriye gidiş Work Center tarafında yeni parça ister mi; isterse kim yapar ("biz mi yapalım, Work Center sahibi mi")? Ölçüm: kartın görünmesi için yeni parça gerekmiyor (yedek çözücü); satır içi onay olay yolundan gelir ve çağıran token'ı taşımaz | Work Center bu nesne türü için kartta yalnız "Aç" göstersin; kabul edilmezse §3.5 yedek yolu | commercial-suite sahibi + Work Center sahibi (soru gönderilecek) | yön kapandı — sahip kararı crm-dcr-od-01 (2026-12-21): kartta yalnız "Aç", karar CRM panelinde; Work Center tarafını kimin yapacağı Ali cevabını bekler (DL-2), kabul edilmezse yedek yol | DL-2 |
+| OD-11 | Aday, CRM paneli yerine MOD-0023 onay ucunu doğrudan çağırırsa ne olsun? (kart kapalı, uç açık; mükerrer listesi görülmemiş olur) | Öneri uygulanmaz: `apply_failed` / `proposal_decided_outside_panel`, karar verene ve temsilciye bildirim; temsilci yeniden gönderir | commercial-suite sahibi | evet | DL-2 |
+| A-6 | Kart nasıl davranır, Work Center tarafını kim yapar? | Kartta yalnız "Aç" | commercial-suite sahibi + Work Center sahibi | **kapandı** — yön: crm-dcr-od-01 (2026-12-21); uygulayıcı: kodu commercial-suite yazar, paketi ve kodu Work Center sahibi onaylar (2026-12-23, koşullar §3.4.1) | DL-2 |
 
 ## Teslim dilimleri
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
 | DL-1 | Çekirdek öneri kaydı — aç, oku, geri çek, izinler, kiracı, denetim, kayıt kodu (AC-1…AC-9, AC-28, AC-32; S-1…S-6, S-18, S-20) | Öneri kaydı, Durumlar, Uçlar, İzinler, Kayıt kodu (RCS-001), Entity Fields, Validation Rules, Authorization Convention, Gateway / API Routing Decision, Audited Events (Denetlenen Olaylar), Mobil sözleşme (mobil ekip), Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-2 | Onaylayan çözümü, MOD-0023 turu, Work Center görevi ve karar — DL-1'e dayanır (AC-10…AC-18; S-7…S-11) | Onaylayan çözümü (A-1), İş akışı turu ve Work Center görevi, Karar ve ana kayda uygulama, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-2 | Onaylayan çözümü, MOD-0023 turu, Work Center görevi ve karar — DL-1'e dayanır (AC-10…AC-18, AC-34…AC-38; S-7…S-11, S-31…S-36) | Onaylayan çözümü (A-1), İş akışı turu ve Work Center görevi, Karar ve ana kayda uygulama, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-3 | Ana kayda uygulama ve bildirim — DL-2'ye dayanır (AC-19…AC-24; S-12…S-14, S-19) | Karar ve ana kayda uygulama, Bildirim, Runtime Constraints, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-4 | Mükerrer denetimi — DL-1'e dayanır (AC-25…AC-27; S-15…S-17) | Mükerrer denetimi (A-3), Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-5 | Web listesi ve inceleme paneli, 7 dil, sayfa yardımı — DL-2'ye dayanır (AC-29…AC-31) | Frontend File Contract, Layout & Shell Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
 
 Dağıtım kuralı: DL-1…DL-4 canlıya **birlikte** çıkar (DL-1 tek başına onaylayansız öneri biriktirir). Mobil "Öner"
-düğmeleri ancak DL-1…DL-4 canlıdayken açılır. DL-5 ayrı çıkabilir; o zamana kadar onaylayan Work Center kartından mobil
-karar ucunu ya da (A-6 yedeğinde) satır içi kararı kullanır. AC-33 her dilimde yeşil kalır.
+düğmeleri ancak DL-1…DL-4 canlıdayken açılır. DL-5 Web'de karar panelini getirir; kart yalnız "Aç" verdiği için
+onaylayan Web kullanıyorsa DL-5 de aynı dağıtımda çıkar. DL-5 olmadan karar yalnız mobil karar ucundan verilebilir. AC-33 her dilimde yeşil kalır.
 
 ## Handoff
 
-- Paket `draft`. OD-1, OD-2, OD-3 ve A-6 yönü sahip kararı crm-dcr-od-01 (2026-12-21) ile kapandı. Sıradaki adım: A-6 uygulayıcı sorusu Work Center sahibine (Ali) gider; E-0 canlı
-  ölçümü (salt okuma) yapılır; sonra CT-APR-02 bağımsız inceleme ve CT-APR-01 onay satırı.
+- Paket `draft`. OD-1, OD-2, OD-3 ve A-6 kapandı. Sıradaki adım: E-0 canlı ölçümü (salt okuma) ve OD-11 kararı; sonra
+  CT-APR-02 bağımsız inceleme ve CT-APR-01 onay satırı (Work Center ve Auth sahibinin onayı dahil).
 - Hazırlıkta Golden Reference slim dosya seti şablon alındı (Web yalnız DL-5); backend düzeni Golden Reference ile aynı.
 - Bu paket kod, commit, push ya da dağıtım izni değildir.
