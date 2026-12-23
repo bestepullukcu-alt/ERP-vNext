@@ -93,3 +93,8 @@ Cevap Beste üzerinden aktarıldı.
   Center sahibi onaylar.
 - **Auth'a dört yeni izin satırı.** Koşullu izin: satırların adı ve kapsamı pakette yazılır; Auth sahibi paketi onaylayınca
   satırlar da onaylanmış olur. Paket onayından önce Auth kodu değişmez.
+
+## OD-11 — panel dışından verilen onay (sahip, 2026-12-23)
+
+Yönetici CRM ekranını atlayıp onayı doğrudan iş akışı ucuna gönderirse mükerrer uyarısını görmemiş olur. **Karar:** öneri
+uygulanmaz; yöneticiye ve temsilciye bildirim gider; temsilci yeniden gönderir.
