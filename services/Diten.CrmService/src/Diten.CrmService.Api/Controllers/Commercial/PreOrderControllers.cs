@@ -1,3 +1,4 @@
+using System.Globalization;
 using Diten.CrmService.Application.Features.Commercial.PreOrders;
 using Diten.CrmService.Application.Features.Commercial.PreOrders.Commands;
 using Diten.CrmService.Application.Features.Commercial.PreOrders.Queries;
@@ -38,6 +39,27 @@ public sealed class PreOrdersController : CustomBaseController
     [HasPermission(PreOrderPermissions.Create)]
     public async Task<IActionResult> Context(CancellationToken ct)
         => CreateActionResultInstance(await _mediator.Send(new GetPreOrderContextQuery(), ct));
+
+    /// <summary>MOD-0168-FU01 — the caller's pharmacies (their territory; <c>unassigned</c> = every pharmacy).</summary>
+    [HttpGet(Base + "/pickers/pharmacies")]
+    [HasPermission(PreOrderPermissions.Create)]
+    public async Task<IActionResult> PharmacyPicker([FromQuery] string? search, [FromQuery] string? page, [FromQuery] string? pageSize, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetPreOrderPharmacyPickerQuery(search, PickerNumber(page), PickerNumber(pageSize)), ct));
+
+    /// <summary>MOD-0168-FU01 — the pharmacy's linked depots (<c>linked</c>), else every depot (<c>type</c>).</summary>
+    [HttpGet(Base + "/pickers/depots")]
+    [HasPermission(PreOrderPermissions.Create)]
+    public async Task<IActionResult> DepotPicker([FromQuery] string? pharmacyAccountId, [FromQuery] string? search, [FromQuery] string? page,
+        [FromQuery] string? pageSize, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetPreOrderDepotPickerQuery(
+            string.IsNullOrWhiteSpace(pharmacyAccountId) ? null : Guid.TryParse(pharmacyAccountId, out var pharmacy) ? pharmacy : Guid.Empty,
+            search, PickerNumber(page), PickerNumber(pageSize)), ct));
+
+    /// <summary>A value that is not a number reaches the handler as 0, so it is refused with the picker's own code (not the
+    /// framework's 400).</summary>
+    private static int? PickerNumber(string? value)
+        => string.IsNullOrWhiteSpace(value) ? null
+            : int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var number) ? number : 0;
 
     [HttpPost(Base + "/preview")]
     [HasPermission(PreOrderPermissions.Create)]

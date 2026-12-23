@@ -15,6 +15,16 @@ public sealed record GetPreOrderByIdQuery(Guid Id) : IRequest<Response<PreOrderD
 /// <summary>Screen A's strip (seller, country, currencies, price mode) + the approver preview.</summary>
 public sealed record GetPreOrderContextQuery : IRequest<Response<PreOrderContextDto>>;
 
+/// <summary>MOD-0168-FU01 (K-FC-8) — the pharmacies of the caller's current territory; without a current assignment every
+/// pharmacy of the tenant, marked <c>unassigned</c> (K-PO-2). A screen filter, not a gate: the creation rules decide.</summary>
+public sealed record GetPreOrderPharmacyPickerQuery(string? Search = null, int? Page = null, int? PageSize = null)
+    : IRequest<Response<PreOrderPharmacyPickerDto>>;
+
+/// <summary>MOD-0168-FU01 (K-PO-1) — the pharmacy's linked depots; without a link (or without a pharmacy) every depot of the
+/// tenant, marked <c>type</c>.</summary>
+public sealed record GetPreOrderDepotPickerQuery(Guid? PharmacyAccountId = null, string? Search = null, int? Page = null, int? PageSize = null)
+    : IRequest<Response<PreOrderDepotPickerDto>>;
+
 /// <summary>The same MOD-0156 evaluation as the submission, nothing written.</summary>
 public sealed record PreviewPreOrderQuery(PreOrderPreviewInput Input) : IRequest<Response<PreOrderPreviewDto>>;
 

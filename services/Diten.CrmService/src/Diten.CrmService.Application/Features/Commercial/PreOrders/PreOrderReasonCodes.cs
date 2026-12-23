@@ -44,6 +44,8 @@ public static class PreOrderErrors
     public const string WorkflowUnavailable = "pre_order_workflow_unavailable";
     public const string WorkflowTemplateMissing = "pre_order_workflow_template_missing";
     public const string StoreUnavailable = "pre_order_store_unavailable";
+    /// <summary>MOD-0168-FU01 §12 — a picker's <c>page</c> / <c>pageSize</c> outside its limits (refused, never clamped).</summary>
+    public const string PickerQueryInvalid = "pre_order_picker_query_invalid";
 }
 
 public static class PreOrderLimits
@@ -54,6 +56,7 @@ public static class PreOrderLimits
     public const int SignerNameMax = 200;
     public const long SignatureMaxBytes = 10L * 1024 * 1024;
     public const int PageSizeMax = 100;
+    public const int PickerPageSizeDefault = 25;
     public const int ExportMax = 5000;
     public const int PharmacyHistoryMonths = 6;
     public const int PharmacyHistoryMax = 200;

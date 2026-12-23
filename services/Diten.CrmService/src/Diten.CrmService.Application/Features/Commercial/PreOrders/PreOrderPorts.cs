@@ -106,6 +106,10 @@ public static class PreOrderAccountTypes
     public const string Pharmacy = "pharmacy";
     public static readonly IReadOnlyList<string> Depot = new[] { "distributor", "wholesaler" };
 
+    /// <summary>MOD-0168-FU01 K-PO-1 — "the pharmacy's depot": an active MOD-0150 relationship of this type, from the
+    /// pharmacy (source) to the depot (target). The type is directional.</summary>
+    public const string ServedByRelationship = "served-by";
+
     public static bool IsPharmacy(string? type) => string.Equals(type?.Trim(), Pharmacy, StringComparison.OrdinalIgnoreCase);
 
     public static bool IsDepot(string? type) => Depot.Contains(type?.Trim() ?? string.Empty, StringComparer.OrdinalIgnoreCase);

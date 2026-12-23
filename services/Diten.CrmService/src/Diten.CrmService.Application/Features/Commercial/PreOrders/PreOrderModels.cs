@@ -70,6 +70,27 @@ public sealed record PreOrderContextDto(
     Guid LegalEntityId, string LegalEntityCode, string LegalEntityName, string? CompanyPrefix, string CountryCode, string LocalCurrencyCode,
     string PriceMode, string? Currency, PriceListRef? PriceList, string Tier, string ApprovalMode, PreOrderApproverPreview Approver);
 
+// MOD-0168-FU01 §4.1 — the two pickers of the order form.
+
+public static class PreOrderDepotPickerSources
+{
+    /// <summary>The pharmacy's own depots (active <c>served-by</c> links).</summary>
+    public const string Linked = "linked";
+    /// <summary>No link: every depot of the tenant.</summary>
+    public const string Type = "type";
+}
+
+public sealed record PreOrderPharmacyPickerItemDto(Guid AccountId, string Name, string AccountCode, string? CityRef, string? DistrictRef);
+
+/// <summary><see cref="TerritoryStatus"/>: <c>assigned</c> | <c>unassigned</c> (the "my accounts" words, K-5).</summary>
+public sealed record PreOrderPharmacyPickerDto(string TerritoryStatus, IReadOnlyList<PreOrderPharmacyPickerItemDto> Items, long TotalCount, int Page,
+    int PageSize);
+
+public sealed record PreOrderDepotPickerItemDto(Guid AccountId, string Name, string AccountCode, string AccountType, string? CityRef);
+
+/// <summary><see cref="Source"/>: <see cref="PreOrderDepotPickerSources"/>.</summary>
+public sealed record PreOrderDepotPickerDto(string Source, IReadOnlyList<PreOrderDepotPickerItemDto> Items, long TotalCount, int Page, int PageSize);
+
 public sealed record PreOrderFindingDto(string Code, string Severity, IReadOnlyDictionary<string, string?> Params);
 
 public sealed record PreOrderPreviewLineDto(
