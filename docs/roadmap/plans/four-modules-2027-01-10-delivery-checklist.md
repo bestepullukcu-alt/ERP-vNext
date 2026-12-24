@@ -29,6 +29,7 @@ Bunlar eksikse ekranlar çalışsa bile insanlar kullanamaz.
 | ✓ | İş | Kim | Bitti sayılması için |
 |---|---|---|---|
 | ☐ | Hesap, çalışan kaydına bağlanıyor | Kimlik tarafı (kabul etti, 2026-12-24; günü bekleniyor) | Yeni çalışanın hesabında kendi kaydı görünüyor |
+| ☐ | İlk olarak İK yetkililerinin hesapları bağlandı | Kimlik tarafı + İK | İK, izin hakkı girebiliyor (bağsız hesap giremez) |
 | ☐ | Çalışan rolü bağ kurulunca kendiliğinden geliyor, iş bitince geri alınıyor | Kimlik tarafı | Elle rol verilmeden izin isteyebiliyor; yalnız hesabı olan isteyemiyor |
 | ☐ | Şirket dışı kullanıcı İznim menüsünü görmüyor | CT | Tedarikçi hesabıyla denendi |
 | ☐ | İK, yönetici ve çalışan rolleri ayrı ayrı denendi | CT | Yetkisiz kullanıcı menüden de adresten de giremiyor |
@@ -107,7 +108,7 @@ Tek hikâye, gerçek ekranlarda, baştan sona:
 | Modül | Hemen sonra ya da ileride |
 |---|---|
 | Çalışan | Evrak, adres, acil durum kişisi, ücret, işten çıkış, zimmet, toplu aktarma |
-| İzin | Saatlik izin, erken dönüş, İK'nın çalışan adına girişi, onayı aktarma, şirket izin takvimi; toplu izin (öneri, karar bekliyor) |
+| İzin | Saatlik izin, erken dönüş, İK'nın çalışan adına girişi, onayı aktarma, şirket izin takvimi; toplu izin |
 | Toplantı | Meet / Teams ile kendiliğinden bağlantı, dış katılımcı kaydı, e-imza (öneri; prototipten sonra kesinleşir) |
 | Hepsi | Excel ve PDF dışa aktarma (Çalışan ve İzin için karar; ötekiler ayrıca kararlaştırılır) |
 

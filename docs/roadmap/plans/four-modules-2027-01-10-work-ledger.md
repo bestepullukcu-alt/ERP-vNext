@@ -150,7 +150,17 @@ Kabul kapsam kararıdır; kod, başka modül ya da paket onayı değildir.
 20. İlk sürümde İK yetkilisi bütün şirketleri görür, şirkete göre süzer; şirkete göre daraltma sonra. (Aynı kabul.)
 21. İK için bakiyeler İznim ve Bütün talepler'in yanındaki sekmededir; "Kalan" sütunu öndedir (sahip denemesi, 2026-12-24).
 
-Yıllık izinden düşen toplu izin: CT önerisi "hemen sonra"; ayrıca kararlaştırılmadı.
+Paket revizyon 11 soruları (sahip «Hepsini kabul ediyorum», 2026-12-24):
+
+22. Türler, Haklar ve bakiyeler, Ayarlar ekranları Blueprint'te yok; yazılı istisnayla yapılır, değişiklik talebi hazırlanır
+    (gönderilmesi ayrıca sorulur).
+23. Görev Merkezi kartında da ret nedeni hazır listeden seçilir (Ö-8 ile aynı değişiklik; başka modül, izni ayrıca). O zamana
+    kadar neden izin ayrıntı sayfasında seçilir.
+24. Takvim sonradan değişince gün iadesi listenin sonunda; süre yetmezse 10 Ocak'tan hemen sonra.
+25. Hesabı çalışan kaydına bağlı olmayan İK yetkilisi izin hakkı giremez. Bu yüzden ilk bağlanacak hesaplar İK'nınkilerdir.
+26. Eski "Time, Attendance & Leave" menüsü gizlenir, silinmez.
+27. Yıllık izinden düşen toplu izin 10 Ocak'tan hemen sonra.
+28. Şirkete göre onaycı şimdi yalnız İzin'de; Zaman Çizelgesi'ne dokunulmaz, sonra ortaklaştırılır.
 
 ## Toplantı: "Meeting Creation Catalogue" nerede (2026-12-24)
 
@@ -202,7 +212,7 @@ Sahibin evinde bir Windows bilgisayarı var; sahibin söylediğine göre i9-1390
 |---|---|---|---|
 | Windows bilgisayarının özellikleri ve hazırlığı: eski kayıtlarda işlemci/bellek bilgisi bulunamadı, bilgisayarda ölçülecek | 2026-12-24 akşamı, o bilgisayar açılınca | işlemci, bellek, boş disk, kurulu araçlar ve bir derleme + test süresi bu deftere yazıldı | açık |
 | İzin: takvimdeki şirket kapanışı ve telafi günü (MOD-0362 istisnaları) prototipte yok | prototip sahibe gösterilmeden | ikisi de örnekle deneniyor, gün sayısı doğru | bitti: prototip 2, tarayıcıda denendi |
-| İzin: yıllık izinden düşen toplu izin hiçbir modülde yok; takvimdeki kapanış bakiyeden düşmez | rakip taraması bitince | kapsam kararı sahipten alındı | açık |
+| İzin: yıllık izinden düşen toplu izin hiçbir modülde yok; takvimdeki kapanış bakiyeden düşmez | rakip taraması bitince | kapsam kararı sahipten alındı | karar verildi: hemen sonra (İzin kararı 27) |
 | İzin: takvim istisnaları birleşmiyor, yalnız en dar kapsamlı olan geçerli (MOD-0362-FU03, bilerek); birim istisnası şirket kapanışını gizler | İzin paketi yazılırken | pakette uyarı var; takvim değişecekse ayrı izin istendi | açık |
 | İzin: takvim sonradan değişince İzin'e haber gitmiyor; onaylı izinlerin yeniden sayımı pakette bulunamadı | İzin paketi yazılırken | pakette davranış ve kabul maddesi var | açık |
 | İzin: yarım gün seçimi formda göze çarpmıyor (alan adı "Gün", çok günlük izinde kapalı); sahip bulamadı | prototip yeniden gösterilmeden | tam gün / yarım gün seçimi formda baştan görünür | bitti: prototip 2, tarayıcıda denendi |
