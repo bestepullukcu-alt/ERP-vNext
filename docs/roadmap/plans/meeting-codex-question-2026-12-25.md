@@ -13,7 +13,7 @@ Depo: /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mg-ct-02
 Hedef: 10 Ocak 2027'de gerçek kullanıcılar kullanacak. Çok şirketli, farklı saat dilimli bir kurum; 7 dil.
 
 ÖNCE BUNLARI AÇMA, kendi görüşünü yazana kadar bekle:
-docs/records/audits/2026-12/mod-0357-*, docs/roadmap/plans/meeting-prototype-v1,
+docs/records/audits/2026-12/mod-0357-*, docs/roadmap/plans/meeting-prototype-v2,
 execution/domains/management-governance/work-packs/meetings/JANUARY-2027-SCOPE-DRAFT.md
 
 1. BÖLÜM: Kendi cevabın. Her soruda: cevabın, bir örnek, neden, tersinin zararı, Outlook/Teams, Google Takvim, SAP,

@@ -28,6 +28,6 @@ details>summary{padding:.25rem 0}#fkisi>div{max-width:100%}[data-eksik]{backgrou
 @media(max-width:991px){.hf{grid-template-columns:1fr}}
 @media(max-width:575px){.tkg{min-height:4rem;padding:.1rem}.tkc{padding:.1rem;font-size:.6875rem;text-align:center;text-overflow:clip}}'''
 g = oku(burasi + 'toplanti.govde.html')
-hedef = burasi + 'toplanti-prototip-v1.html'
+hedef = burasi + 'toplanti-prototip-v2.html'
 open(hedef, 'w', encoding='utf-8').write('<!doctype html><html lang="tr" class="light-style" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toplantılar · örnek prototip</title><style>' + css + '</style></head><body>' + g + '</body></html>')
 print(hedef, os.path.getsize(hedef))
