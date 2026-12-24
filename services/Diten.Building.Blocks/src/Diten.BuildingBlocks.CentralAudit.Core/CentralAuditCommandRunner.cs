@@ -137,7 +137,21 @@ public sealed class CentralAuditCommandRunner : ICentralAuditCommandRunner
             return result;
         }
 
-        if (ending.ChangedFields is { Names.Count: > 0 } endingNames)
+        if (pending.Regulated)
+        {
+            await EnsureEnlistedAsync(pending, requestType);
+            if (!pending.Enlisted)
+            {
+                // Declared "no change" inside an open transaction: nothing to record, the command succeeds.
+                await _recorder.AbandonAsync(pending);
+                return result;
+            }
+        }
+
+        // DL-3 — AFTER the enlistment checks (their not-enlisted / CT decision 1 rows are never skipped), and only on the
+        // outside-transaction path: an enlisted event's committed row is never abandoned for its ending's names (they are not
+        // recorded for it; the recorder logs an error).
+        if (!pending.Enlisted && ending.ChangedFields is { Names.Count: > 0 } endingNames)
         {
             try
             {
@@ -147,17 +161,6 @@ public sealed class CentralAuditCommandRunner : ICentralAuditCommandRunner
             {
                 await _recorder.AbandonAsync(pending);
                 throw;
-            }
-        }
-
-        if (pending.Regulated)
-        {
-            await EnsureEnlistedAsync(pending, requestType);
-            if (!pending.Enlisted)
-            {
-                // Declared "no change" inside an open transaction: nothing to record, the command succeeds.
-                await _recorder.AbandonAsync(pending);
-                return result;
             }
         }
 

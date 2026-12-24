@@ -125,6 +125,73 @@ public sealed class CentralAuditChangedFieldsTests(CentralAuditTestMongo mongo)
         Assert.False(row.WrittenInCommandTransaction);
     }
 
+    public enum EndingNameCase
+    {
+        /// <summary>Enlisted in a committed transaction; the ending names a field outside the catalog.</summary>
+        EnlistedAndCommitted,
+
+        /// <summary>Regulated, never enlisted (wrote outside a transaction); the ending names a field outside the catalog.</summary>
+        RegulatedNotEnlisted
+    }
+
+    /// <summary>
+    /// The ending's names are checked only AFTER the enlistment checks and only on the outside-transaction path: an enlisted,
+    /// committed event keeps its record (never Abandoned, the ending's names not on it); a regulated command that never enlisted
+    /// still leaves its Failed / not-enlisted row (§8).
+    /// </summary>
+    [Theory]
+    [InlineData(EndingNameCase.EnlistedAndCommitted)]
+    [InlineData(EndingNameCase.RegulatedNotEnlisted)]
+    public async Task Enlisted_command_with_an_uncatalogued_ending_name_keeps_its_committed_record(EndingNameCase @case)
+    {
+        var database = await Widgets.SeedAsync(mongo);
+        using var host = new FieldsHost(database);
+
+        Task<Guid> Act() => host.RunAsync(
+            new RegulatedFieldsWidgetDeclaration(),
+            async ct =>
+            {
+                if (@case == EndingNameCase.EnlistedAndCommitted)
+                {
+                    await Widgets.InTransactionAsync(database, async s =>
+                    {
+                        await Widgets.BumpAsync(database, s, ct);
+                        await CentralAuditTransaction.EnlistAsync(s, Widgets.EntityId, ct);
+                    }, ct);
+                }
+                else
+                {
+                    await database.GetCollection<BsonDocument>(Widgets.Collection).UpdateOneAsync(
+                        new BsonDocument("_id", Widgets.Id), new BsonDocument("$inc", new BsonDocument("version", 1)), cancellationToken: ct);
+                }
+
+                return Widgets.EntityId;
+            },
+            id => CentralAuditEnding.Succeeded(id, new CentralAuditChangedFields(["SecretNote"])));
+
+        if (@case == EndingNameCase.EnlistedAndCommitted)
+        {
+            Assert.Equal(Widgets.EntityId, await Act());
+            var row = Assert.Single(await MongoOutbox.RowsAsync(database));
+            Assert.NotEqual(CentralAuditOutboxStatus.Abandoned, row.Status);
+            Assert.Contains(row.Status, new[] { CentralAuditOutboxStatus.Pending, CentralAuditOutboxStatus.PendingV2 });
+            Assert.True(row.WrittenInCommandTransaction);
+            Assert.DoesNotContain("SecretNote", row.ChangedFields ?? []);
+            Assert.Contains(host.Logs.Entries, e => e.Level == LogLevel.Error && e.Message.Contains("ending names are not recorded", StringComparison.Ordinal));
+        }
+        else
+        {
+            await Assert.ThrowsAsync<CentralAuditNotEnlistedException>(Act);
+            var row = Assert.Single(await MongoOutbox.RowsAsync(database));
+            Assert.Equal(CentralAuditFailureClass.FailedOutcome, row.Outcome);
+            Assert.Equal(CentralAuditNotEnlistedException.Code, row.FailureReason);
+            Assert.Equal(CentralAuditOutboxStatus.PendingV2, row.Status);
+            Assert.Null(row.ChangedFields);
+        }
+
+        Assert.Equal(1, await Widgets.CommittedWritesAsync(database));
+    }
+
     [Theory]
     [InlineData("Ahmet Yilmaz")]
     [InlineData("Narrative=...")]
