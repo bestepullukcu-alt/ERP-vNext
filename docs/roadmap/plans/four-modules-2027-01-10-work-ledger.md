@@ -139,6 +139,10 @@ Kabul kapsam kararıdır; kod, başka modül ya da paket onayı değildir.
 19. Üstünde kimse olmayanın iznini onaylayan pozisyon şirkete göre seçilir; grubun ayrıca yedek pozisyonu vardır. Sıra:
     yönetici → üst yönetici → şirketin pozisyonu → grup yedeği; hiçbiri yoksa gönderme durur, kendiliğinden onay yok.
     (Sahip «Kabul ediyorum», 2026-12-24; 2. maddeyi genişletir.)
+    Karşılaştırma onaydan SONRA yapıldı (2026-12-24): ERPNext'te bölüm bir şirkete aittir, önce çalışanın onaycısı sonra
+    bölümün ilk onaycısı (sayfa okundu); SAP'de tüzel kişiliğe göre ayrı onaycı (yalnız arama özeti; PDF okunamadı);
+    Microsoft'ta iş akışı koşullarında "Company" alanı var, onaycı yoksa ne olduğu sayfada yok; Oracle'da bu iki konu
+    bulunamadı. Grup yedeğinin birebir karşılığı hiçbirinde bulunmadı: bu bizim tasarımımızdır.
 20. İlk sürümde İK yetkilisi bütün şirketleri görür, şirkete göre süzer; şirkete göre daraltma sonra. (Aynı kabul.)
 21. İK için bakiyeler İznim ve Bütün talepler'in yanındaki sekmededir; "Kalan" sütunu öndedir (sahip denemesi, 2026-12-24).
 
