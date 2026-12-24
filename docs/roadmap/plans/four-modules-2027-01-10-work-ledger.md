@@ -44,5 +44,5 @@ yeniden yapılmaz**.
 - **Sahip isteği:** Liste tablosundaki dışa ve içe aktarma herkese açık olmaz; ayrı yetkiyle görünür. Sahip, dışa aktarmanın şimdilik yapılmamasına da açık; ileride tek bir merkezi aktarma modülü düşünülüyor.
 - **Ölçülen (kod okundu, çalıştırılmadı):** Ortak tablo `toolbar.exportPermitted: false` ile Yazdır, CSV, Excel, PDF ve Kopyala girdilerini kaldırır; seçenek verilmezse izin var sayılır. Bu yüzden yeni listelerde seçenek açıkça verilir ve sunucu da aynı yetkiyi denetler.
 - **Çalışan:** `mod0251.employee.export` anahtarı var; HCM servisinde dışa aktarma ucu bulunmadı; bugünkü liste ekranı yalnız süzgeç düğmelerini çiziyor.
-- **CT önerisi (karar değil):** Çalışan ve İzin listelerinde 10 Ocak sürümünde dışa aktarma kapalı.
-- **Açık karar:** İçe aktarma. Yürürlükteki kural (BL-441, sahip kararı 2026-09-24) listeye içe aktarma düğmesi koymaz, işi merkezi modüle bırakır. Sahibin 2026-12-24 sözü sayfa içinde eklenebileceği yönünde; netleşmeden kural değişmez.
+- **Karar (sahip, 2026-12-24):** Çalışan ve İzin listelerinde 10 Ocak sürümünde dışa aktarma kapalı; açılırsa ayrı yetkiyle, ekranda ve sunucuda denetlenir.
+- **Karar (sahip, 2026-12-24):** İçe aktarma sayfaya konmaz, ileride merkezi modülde yapılır; BL-441 (2026-09-24) aynen geçerli, kural değişmez. İlk çalışanlar tek tek girilir.
