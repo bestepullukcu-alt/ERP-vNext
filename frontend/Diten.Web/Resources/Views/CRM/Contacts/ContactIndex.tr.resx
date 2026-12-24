@@ -175,4 +175,6 @@
   <data name="Weekday_friday" xml:space="preserve"><value>Cuma</value></data>
   <data name="Weekday_saturday" xml:space="preserve"><value>Cumartesi</value></data>
   <data name="Weekday_sunday" xml:space="preserve"><value>Pazar</value></data>
+  <data name="VisibilityNoTerritory" xml:space="preserve"><value>Güncel bölge atamanız olmadığı için kayıt gösterilmiyor. Yöneticinizden size bölge atamasını isteyin.</value></data>
+  <data name="VisibilityTenantWide" xml:space="preserve"><value>Şirket kapsamınız belirlenemedi (birincil görev yeriniz yok, görev yerinizde şirket yok, şirketiniz ana veride yok ya da şirket grubunuzda geçerli ülke yok); bu yüzden kiracının tüm kayıtları gösteriliyor. Yöneticinizden görev yeri ve şirket bilgilerinizi tamamlamasını isteyin.</value></data>
 </root>

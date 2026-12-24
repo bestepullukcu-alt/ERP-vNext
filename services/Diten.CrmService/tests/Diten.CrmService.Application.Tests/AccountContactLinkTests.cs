@@ -40,7 +40,7 @@ public sealed class AccountContactLinkTests
         }
 
         public LinkContactToAccountHandler Link(Guid tenant) =>
-            new(Tenant(tenant), Accounts, Contacts, Links, new FakeValidator(RoleStatus), new NoopAudit());
+            new(Tenant(tenant), Accounts, Contacts, Links, new FakeValidator(RoleStatus), new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
     }
 
     private static LinkContactToAccountCommand Cmd(Guid accountId, Guid contactId, string role = "decision-maker", bool primary = false) =>
@@ -132,7 +132,7 @@ public sealed class AccountContactLinkTests
     {
         var f = new Fixture(TenantA);
         await f.Link(TenantA).Handle(Cmd(f.Account.Id, f.Contact.Id, primary: true), default);
-        var h = new ListContactsForAccountHandler(Tenant(TenantA), f.Accounts, f.Contacts, f.Links);
+        var h = new ListContactsForAccountHandler(Tenant(TenantA), f.Accounts, f.Contacts, f.Links, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var r = await h.Handle(new ListContactsForAccountQuery(f.Account.Id), default);
         Assert.True(r.IsSuccessful);
         Assert.Single(r.Data!);
@@ -145,7 +145,7 @@ public sealed class AccountContactLinkTests
     {
         var f = new Fixture(TenantA);
         await f.Link(TenantA).Handle(Cmd(f.Account.Id, f.Contact.Id), default);
-        var h = new ListAccountsForContactHandler(Tenant(TenantA), f.Accounts, f.Contacts, f.Links);
+        var h = new ListAccountsForContactHandler(Tenant(TenantA), f.Accounts, f.Contacts, f.Links, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var r = await h.Handle(new ListAccountsForContactQuery(f.Contact.Id), default);
         Assert.True(r.IsSuccessful);
         Assert.Single(r.Data!);
@@ -158,12 +158,12 @@ public sealed class AccountContactLinkTests
         var f = new Fixture(TenantA);
         await f.Link(TenantA).Handle(Cmd(f.Account.Id, f.Contact.Id), default);
         var linkId = f.Links.Items[0].Id;
-        var del = new DeleteAccountContactLinkHandler(Tenant(TenantA), f.Links, new NoopAudit());
+        var del = new DeleteAccountContactLinkHandler(Tenant(TenantA), f.Links, new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var dr = await del.Handle(new DeleteAccountContactLinkCommand(f.Account.Id, linkId), default);
         Assert.True(dr.IsSuccessful);
         Assert.True(f.Links.Items[0].IsDeleted);
 
-        var h = new ListContactsForAccountHandler(Tenant(TenantA), f.Accounts, f.Contacts, f.Links);
+        var h = new ListContactsForAccountHandler(Tenant(TenantA), f.Accounts, f.Contacts, f.Links, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var r = await h.Handle(new ListContactsForAccountQuery(f.Account.Id), default);
         Assert.Empty(r.Data!);
     }
@@ -174,7 +174,7 @@ public sealed class AccountContactLinkTests
         var f = new Fixture(TenantA);
         await f.Link(TenantA).Handle(Cmd(f.Account.Id, f.Contact.Id), default);
         var linkId = f.Links.Items[0].Id;
-        var h = new GetAccountContactLinkByIdHandler(Tenant(TenantB), f.Links);
+        var h = new GetAccountContactLinkByIdHandler(Tenant(TenantB), f.Links, f.Accounts, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var r = await h.Handle(new GetAccountContactLinkByIdQuery(f.Account.Id, linkId), default);
         Assert.Equal(404, r.StatusCode);
     }
@@ -187,7 +187,7 @@ public sealed class AccountContactLinkTests
         var linkId = f.Links.Items[0].Id;
 
         // End the link (historical lifecycle): Status=ended + ValidTo, NOT deleted.
-        var upd = new UpdateAccountContactLinkHandler(Tenant(TenantA), f.Links, new FakeValidator(ReferenceValidationStatus.Valid), new NoopAudit());
+        var upd = new UpdateAccountContactLinkHandler(Tenant(TenantA), f.Links, new FakeValidator(ReferenceValidationStatus.Valid), new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var er = await upd.Handle(new UpdateAccountContactLinkCommand(f.Account.Id, linkId, "doctor", false, null, DateTimeOffset.UtcNow, "moved hospital", "ended"), default);
         Assert.True(er.IsSuccessful);
         Assert.Equal("ended", f.Links.Items[0].Status);
@@ -217,7 +217,7 @@ public sealed class AccountContactLinkTests
         f.Contacts.Items.Add(contact2);
         await f.Link(TenantA).Handle(Cmd(f.Account.Id, f.Contact.Id, role: "doctor", primary: true), default);
         var linkId = f.Links.Items[0].Id;
-        var upd = new UpdateAccountContactLinkHandler(Tenant(TenantA), f.Links, new FakeValidator(ReferenceValidationStatus.Valid), new NoopAudit());
+        var upd = new UpdateAccountContactLinkHandler(Tenant(TenantA), f.Links, new FakeValidator(ReferenceValidationStatus.Valid), new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         await upd.Handle(new UpdateAccountContactLinkCommand(f.Account.Id, linkId, "doctor", true, null, DateTimeOffset.UtcNow, null, "ended"), default);
 
         // New primary for the same account+role now allowed (the old primary is ended).
@@ -274,7 +274,7 @@ public sealed class AccountContactLinkTests
         await f.Link(TenantA).Handle(LinkWithReportsTo(f.Account.Id, f.Contact.Id, b.Id, role: "doctor"), default);
         // Now try to make B report to A → cycle.
         var bLinkId = f.Links.Items.Single(l => l.ContactId == b.Id).Id;
-        var upd = new UpdateAccountContactLinkHandler(Tenant(TenantA), f.Links, new FakeValidator(ReferenceValidationStatus.Valid), new NoopAudit());
+        var upd = new UpdateAccountContactLinkHandler(Tenant(TenantA), f.Links, new FakeValidator(ReferenceValidationStatus.Valid), new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var r = await upd.Handle(new UpdateAccountContactLinkCommand(f.Account.Id, bLinkId, "decision-maker", false, null, null, "n", null, null, f.Contact.Id), default);
         Assert.Equal(400, r.StatusCode);
     }

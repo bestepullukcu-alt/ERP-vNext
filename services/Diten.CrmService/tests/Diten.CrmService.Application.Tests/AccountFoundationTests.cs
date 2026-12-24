@@ -88,7 +88,7 @@ public sealed class AccountFoundationTests
         var owned = new Account { TenantId = TenantB, AccountCode = "ACC-1", AccountName = "OtherTenant" };
         accounts.Items.Add(owned);
 
-        var handler = new GetAccountByIdHandler(Tenant(TenantA), accounts, new FakeExternalRefRepo(), new FakeAttrRepo());
+        var handler = new GetAccountByIdHandler(Tenant(TenantA), accounts, new FakeExternalRefRepo(), new FakeAttrRepo(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var response = await handler.Handle(new GetAccountByIdQuery(owned.Id), default);
 
         Assert.False(response.IsSuccessful);
@@ -105,7 +105,7 @@ public sealed class AccountFoundationTests
         accounts.Items.Add(b);
         accounts.CycleAnswer = true; // simulate b is a descendant of a
 
-        var handler = new LinkParentAccountHandler(Tenant(TenantA), accounts, new NoopAudit());
+        var handler = new LinkParentAccountHandler(Tenant(TenantA), accounts, new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var response = await handler.Handle(new LinkParentAccountCommand(a.Id, b.Id), default);
 
         Assert.False(response.IsSuccessful);
@@ -156,13 +156,13 @@ public sealed class AccountFoundationTests
         var acc = new Account { TenantId = TenantA, AccountCode = "ACC-D", AccountName = "ToDelete" };
         accounts.Items.Add(acc);
 
-        var delete = new DeleteAccountHandler(Tenant(TenantA), accounts, new NoopAudit());
+        var delete = new DeleteAccountHandler(Tenant(TenantA), accounts, new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var deleteResponse = await delete.Handle(new DeleteAccountCommand(acc.Id), default);
         Assert.True(deleteResponse.IsSuccessful);
         Assert.True(acc.IsDeleted);
         Assert.NotNull(acc.DeletedAt);
 
-        var read = new GetAccountByIdHandler(Tenant(TenantA), accounts, new FakeExternalRefRepo(), new FakeAttrRepo());
+        var read = new GetAccountByIdHandler(Tenant(TenantA), accounts, new FakeExternalRefRepo(), new FakeAttrRepo(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var readResponse = await read.Handle(new GetAccountByIdQuery(acc.Id), default);
         Assert.False(readResponse.IsSuccessful);
         Assert.Equal(404, readResponse.StatusCode);

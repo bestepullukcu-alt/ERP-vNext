@@ -238,6 +238,8 @@ public sealed class Fu01ApiFactory : WebApplicationFactory<Program>
         builder.ConfigureTestServices(services =>
         {
             services.AddScoped<IAccountRepository>(_ => Accounts);
+            // MOD-0149-FU02 §17.2 — this suite's subject is the version, not the row visibility.
+            services.AddScoped<Diten.CrmService.Application.Features.Account.Visibility.IAccountVisibility>(_ => Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
             services.AddSingleton<IReferenceDataValidator>(_referenceData);
             services.AddSingleton<IReferenceMetadataReader>(_referenceData);
             services.AddSingleton<IReferenceDataCatalogReader>(_referenceData);

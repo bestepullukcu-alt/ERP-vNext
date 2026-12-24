@@ -1620,6 +1620,11 @@ public static class DependencyInjection
             accounts.Indexes.CreateOne(new CreateIndexModel<Account>(
                 Builders<Account>.IndexKeys.Ascending(a => a.TenantId).Ascending(a => a.ParentAccountId),
                 new CreateIndexOptions { Name = "ix_accounts_tenant_parent" }));
+            // MOD-0149-FU02 §4.3: the company-country branch of the row visibility (CountryRef $in, the unrecognized
+            // $not-regex branch and the contact read-all id projection) as an index scan.
+            accounts.Indexes.CreateOne(new CreateIndexModel<Account>(
+                Builders<Account>.IndexKeys.Ascending(a => a.TenantId).Ascending(a => a.CountryRef),
+                new CreateIndexOptions { Name = "ix_accounts_tenant_country" }));
 
             var externalRefs = database.GetCollection<AccountExternalReference>("account_external_references");
             externalRefs.Indexes.CreateOne(new CreateIndexModel<AccountExternalReference>(
