@@ -101,6 +101,12 @@ yeniden yapılmaz**.
 - Backlog: BL-670…BL-677. Prototip 7'nin kaynağı kalıcı olarak `docs/roadmap/plans/employee-prototype-v7/` içinde.
 - **Çalışan paketinden önce okunur:** BL-071. Çalışan ile kullanıcı hesabını bağlayan alan bugün yok; kayıt, kararın ilk gerçek çalışan girilmeden verilmesini istiyor. Bu yüzden hesap bağı kapsamdan kolayca çıkarılamaz.
 
+## Çalışan paketi kararları (MOD-0251, sürüm 6)
+
+| Tarih | Karar | Sahibin sözü |
+|---|---|---|
+| 2026-12-24 | A-13: doğum tarihi, kişisel e-posta ve cep telefonu ayrı izinle korunur; bu sürümde alan şifrelemesi ve okuma izi yok. Şartlar: gerçek veriden önce disk şifrelemesi doğrulanır; ücret, kimlik ve sağlık verisi gelmeden ek şifreleme zorunlu | «Ayrı izin yeterli» |
+
 ## Kapanış temizliği (sahip isteği, 2026-12-24)
 
 Modül ana dala girip sahip kabul etmeden "bitti" denmez; bu liste kapanmadan da iş kapanmış sayılmaz. Her satır silinmeden önce içine bakılır; başkasının dosyası ya da kaydedilmemiş iş varsa silinmez, sorulur.

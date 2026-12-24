@@ -261,7 +261,7 @@ Hazır: ortak denetim ileticisi `Diten.BuildingBlocks.CentralAudit` (örnek `Inv
    okunamazsa istek `PendingApproval` kalır ve arka plan işi yeniden dener; taslağa döndürülmez.
 7. **Gün.** Tarihler gün olarak tutulur; "bugün" kiracı saat dilimiyle bulunur (K16).
 8. **Kişisel veri.** Günlüğe, denetime, hata gövdesine, adres satırına ve onay motoruna kişisel veri yazılmaz. Saklama, hassas okuma ve
-   okuma izi kuralları A-13'tedir; karar verilmeden DL-1 başlamaz.
+   okuma izi kuralları A-13'tedir (karar verildi, 2026-12-24).
 9. **Dışa aktarma kapalı.** Sunucuda uç yoktur; tabloda `exportPermitted: false` açıkça verilir. İçe aktarma yoktur.
 10. **Dil ve yetkisiz ekran.** Yedi dil (en, tr, fr, es, zh, ar, ru); yetkisiz kullanıcıya kabuğun içinde tek açıklama
     (`_AccessDenied`), iskelet ve yönlendirme yok (UAS-001).
@@ -750,7 +750,7 @@ F-5 (onaysız yazılmış liste ve profil kodu): kod DL-2 kapsamına alınır ve
 
 | No | Ne zaman gerekir | Karar | Öneri |
 |---|---|---|---|
-| A-13 | **DL-1 öncesi** | Doğum tarihi, kişisel e-posta ve telefon nasıl korunur (ayrıntı aşağıda) | Alan şifrelemesi, okuma reddi ve okuma izi bu sürümde istenmez; BL-673 verileri gelmeden üçü de zorunlu olur |
+| A-13 | **DL-1 öncesi** | Doğum tarihi, kişisel e-posta ve telefon nasıl korunur (ayrıntı aşağıda) | **KARAR (sahip, 2026-12-24): ayrı izin yeterli.** Alan şifrelemesi, okuma reddi ve okuma izi bu sürümde yok; BL-673 verileri gelmeden üçü de zorunlu olur; gerçek veriden önce disk şifrelemesi doğrulanır |
 | A-8 | DL-1 öncesi | Merkezi denetim kategorisi | Var olan `MasterData`; yeni kategori açılmaz |
 | A-4 | DL-2–3 öncesi | İK rolleri bütün şirketleri görür mü; üç yeni izin anahtarı | Evet, yalnız açıkça verilen izinle. `cancel-any-draft` da kalsın: sahibi ayrılmış taslak aynı kişinin yeni girişini kilitler (X1); yükü tek izin denetimidir |
 | A-6 | DL-2–3 öncesi | Taslaklar listede görünür mü | Evet, prototipteki gibi; düzenleme yalnız sahibindedir |
@@ -788,7 +788,8 @@ F-5 (onaysız yazılmış liste ve profil kodu): kod DL-2 kapsamına alınır ve
 
 - [x] Front matter, layout, dosya düzeni, doğrulama, hata yolları, yetki, Gateway, denetim ve dilim bölümleri yazıldı
 - [x] Kimlik ön kontrolü çıkış 0 (2026-12-24)
-- [ ] A-8 ve A-13 kararlı (DL-1 için); A-4, A-6, A-10 kararlı (DL-2 ve DL-3 için)
+- [x] A-13 kararlı (sahip, 2026-12-24)
+- [ ] A-8 kararlı (DL-1 için); A-4, A-6, A-10 kararlı (DL-2 ve DL-3 için)
 - [ ] A-1, A-2, A-5, A-12, A-14, A-15 kararlı (başka modül işleri için); A-3 DL-6'dan, A-16 DL-7'den önce
 - [ ] Gerçek çalışan verisinden önce canlı veritabanı ve yedek diskinin şifreli olduğu doğrulandı (bugün ölçülmedi)
 - [ ] Patch denetim satırındaki AUD-001 §3 sapması sahibince kabul edildi (A-8 ile birlikte sorulur)
@@ -840,7 +841,7 @@ Metinleri `a1a6526d4` sürümündedir.
 |---|---|
 | K-2 olay adları; dışa olaylar | İlk sürümde tüketici yok |
 | K-3 kendi özetini okuma, K-4 zamanlanmış eşitleme kimliği | DL-9 önerisinde yanıtlandı (A-12): oturum sahibi kuralı; servis belirteci |
-| Taslak içeriğinin şifreli ya da karartılmış saklanması; MOD-0314 gelene dek hassas okumanın reddi; hassas okumanın denetlenmesi | Üçü de A-13'te sahip kararına bağlandı; karar verilmeden DL-1 başlamaz |
+| Taslak içeriğinin şifreli ya da karartılmış saklanması; MOD-0314 gelene dek hassas okumanın reddi; hassas okumanın denetlenmesi | A-13 sahip kararıyla bu sürümde alınmadı (2026-12-24) |
 | K-5 `seniorityDate`, `ftePercent`; K-6 çalışma yeri | İlki "ilk işe giriş tarihi" oldu; ötekiler kapsamda yok (BL-674) |
 | K-8 onay zinciri kaynağı | Bu modül için süreç K9 ve K13 yanıtladı (istihdam kaydı); izin onayının kaynağı İzin paketinin işidir |
 | K-9 gün sınırı | Süreç K16 yanıtladı: kiracı saat dilimi |
