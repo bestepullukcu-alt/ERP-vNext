@@ -1,0 +1,1403 @@
+# Zaman Çizelgesi (MOD-0280-FU01): 10 Ocak paket eki
+
+> **TASLAK, onaysız, bağımsız incelenmedi.** Bu dosya module pack değildir; kod, commit ya da dağıtım izni vermez.
+> Yürürlükteki paket değişmedi: `execution/domains/human-capital-management/module-packs/MOD-0280-FU01-time-entry-weekly-timesheet.md`,
+> sha256 `6e95726df08bd98d274a2cf3a69b058018d349ae1f64660c0939afc9d3631472`. Satır numaraları bu sürümündür.
+
+| Bilgi | Değer |
+|---|---|
+| Tarih | 2026-12-25 |
+| Dayanak | `JANUARY-2027-SCOPE-DRAFT.md` (aynı klasör), sürüm 3, sha256 `40e25f3ab8d1d0e5fc4248a9e01d5f5be4ad5f82c3d7191fe091b08755a6bb6e`; incelemesi UYGUN: `docs/records/reviews/MOD-0280-FU01/2026-12-25-january-scope-draft-v3.md` |
+| Ekim bulguları | `docs/records/reviews/MOD-0280-FU01/2026-10-22-17f29160.md` ve `…-ct-karsilastirma-01.md` |
+| Nasıl hazırlandı | Paket ve kod okundu. Eski metinler betikle alındı. Servis, test ve tarayıcı çalıştırılmadı; canlıya bakılmadı |
+| Dil | Pakete girecek metin İngilizcedir (paketin dili); açıklamalar Türkçedir |
+
+## 1. Kısa cevap
+
+- **Ne eklenir:** on küçük iş (K0–K9), üç teslim diliminde: **DL-8** (K0–K3, inmez), **DL-9** (K9, K7, K8, K6, K4), **DL-10** (K5, yardım).
+- **Ne düzelir:** Ekim incelemesinin dokuz bulgusunun (F-1…F-9) paket metni. F-1’in testi (T-49) ayrı kalır, sayaç açılmadan önce yazılır.
+- **Ne eklenmez:** yeni uç, izin anahtarı, tablo, port numarası ya da ağ geçidi satırı yoktur.
+- **Süre:** kod 26,5–28,5 saat, kurulum ve deneme 6 saat, **toplam 32,5–34,5**.
+- **Sahipten beklenen:** yedi karar (J-1…J-7). Metin öneri yönünde yazıldı, **hiçbiri verilmiş sayılmaz**. 10 Ocak kodunu 5 ve 7 etkiler.
+
+## 2. Sıra: paket ne zaman değişir
+
+1. Sahip yedi kararı verir. Tersine dönen kararda §5’teki cümleler değişir.
+2. Bu ek bağımsız incelenir; bulgular burada düzeltilir.
+3. §4’teki bloklar pakete işlenir. Her “Eski” metin paketin o günkü hâlinde bir kez bulunmalıdır; bulunmazsa durulur.
+4. Yeni paket bağımsız incelenir ve **kendi sha256’sıyla** onay satırı alır. Ürün kodu yoluna dokunduğu için yüksek risklidir; onaylayan, paketi yazmamış biridir.
+5. DL-8 dağıtılır, kabul edilir; sonra DL-9 ve DL-10.
+
+DL-6’nın (ekip toplamları) onayı paketin eski hâlinindir (`120caffe…`). Yeni sürümde o da yeniden inceleme ve onay ister.
+
+## 3. Dilimler ve saat
+
+| Sıra | İş | Dilim | Saat | Kabul | Test |
+|---|---|---|---|---|---|
+| 1 | K0 Kayıt ve hafta yükleme sırasında yazılan kaybolmasın | DL-8 | 1–1,5 | K0-1…K0-7 | T-39 |
+| 2 | K1 Onaylayan ne onayladığını görsün | DL-8 | 6,5–7,5 | K1-1…K1-8 | T-40 |
+| 3 | K2 Eksik gün ve geçersiz süre | DL-8 | 4 | K2-1…K2-6 | T-41 |
+| 4 | K3 Biten görevler listede | DL-8 | 3 | K3-1…K3-4 | T-42 |
+| 5 | K9 “8.30” tahmin edilmez | DL-9 | 0,5–1 | K9-1…K9-2 | T-48 |
+| 6 | K7 Kategori yoksa doğru neden | DL-9 | 1 | K7-1 | T-46 |
+| 7 | K8 İlk tıklama çalışsın | DL-9 | 2 | K8-1 | T-47 |
+| 8 | K6 Plan ve elle satır tek satır | DL-9 | 1 | K6-1 | T-45 |
+| 9 | K4 Telefonda not ve tatil adı | DL-9 | 3 | K4-1…K4-2 | T-43 |
+| 10 | K5 Yazılı yardım | DL-10 | 4,5 | K5-1…K5-3 | T-44 |
+| | **Kod toplamı** | | **26,5–28,5** | | |
+| | Kurulum ve deneme (E-32, §19.5) | kod yok | 6 | on adım | on deneme satırı |
+| | **Toplam** | | **32,5–34,5** | | |
+
+Dilim başına: DL-8 14,5–16, DL-9 7,5–8, DL-10 4,5 saat. Saatler ajan süresidir, kaba tahmindir. Paket ekinin yazımı ve incelemesi (3–6 saat) ayrıdır.
+Süre yetmezse iniş sırası: K5, K4, K6, K8, K7, K9. K0–K3 inmez; yetişmezse çizelge 10 Ocak’ta gösterilmez.
+
+**Kapsam, dosyalar, tasarım, ön koşul ve bitti tanımı** E-17’de; **kabul** E-27’de; **test ve bozma** E-29’da; **rol tablosu** E-23’te;
+**kurulum, geri alma ve kanıt haritası** E-32’dedir.
+
+## 4. Paket değişiklikleri: eski ve yeni
+
+“Satır” paketin bugünkü satırıdır. “Eklenir” yazan blokta eski cümle değişmez; yeni metin gösterilen satırın hemen altına girer.
+
+| Blok | Satır | Ne | Konu |
+|---|---|---|---|
+| E-01 | 45 | Eklenir | Yeni ekin duyurusu |
+| E-02 | 109 | Değişir | Ekim karşılaştırmasının tek satırlık isteği: Blueprint adı |
+| E-03 | 111 | Değişir | F-6 |
+| E-04 | 608 | Değişir | F-6 |
+| E-05 | 1287 | Değişir | F-6 |
+| E-06 | 1464 | Değişir | F-6 |
+| E-07 | 1464 | Değişir | F-6 |
+| E-08 | 133 | Değişir | F-2 |
+| E-09 | 881–882 | Değişir | F-2 (T3 ile gelen dokuzuncu koleksiyon da sayılır) |
+| E-10 | 173 | Değişir | F-4 |
+| E-11 | 186 | Değişir | K3 |
+| E-12 | 189 | Değişir | F-3 |
+| E-13 | 643 | Değişir | F-3 |
+| E-14 | 200 | Değişir | F-4 |
+| E-15 | 202 | Değişir | F-4 |
+| E-16 | 203 | Değişir | F-4 |
+| E-17 | 575 | Eklenir | K0–K9: kapsam, dosya listesi, sıra (§5.5 yeni) |
+| E-18 | 714 | Eklenir | §11: K0–K4 ekran sözleşmesi |
+| E-19 | 732 | Değişir | K7: yeni neden kodu |
+| E-20 | 735 | Değişir | K0, K2, K9; karar 5 |
+| E-21 | 788 | Eklenir | §13: yeni hata yolları |
+| E-22 | 823 | Değişir | F-8 (bugünkü ekran) |
+| E-23 | 850 | Eklenir | F-8: rol tablosu (§14.1 yeni) |
+| E-24 | 903–904 | Değişir | F-1 |
+| E-25 | 1101–1102 | Değişir | F-1 |
+| E-26 | 766 | Değişir | F-1 |
+| E-27 | 1007 | Eklenir | K0–K9 kabul maddeleri (§16) |
+| E-28 | 1019–1020 | Değişir | Bozma testi şartı yeni dilimlere de uygulanır |
+| E-29 | 1062 | Eklenir | T-39…T-49 ve bozma testleri (§17) |
+| E-30 | 1083 | Eklenir | §18 kabul satırları |
+| E-31 | 872 | Değişir | F-9 |
+| E-32 | 1158 | Eklenir | F-8 ve F-9: kurulum, geri alma, kanıt haritası (§19.5–§19.7 yeni) |
+| E-33 | 1183 | Eklenir | F-7 ve sonraya kalanlar (§20) |
+| E-34 | 1321 | Değişir | K9 |
+| E-35 | 1342 | Değişir | F-5 |
+| E-36 | 1358 | Değişir | F-5 |
+| E-37 | 1360–1363 | Değişir | Üç işin kuralı koşullu olur; F-1 ve karar 6 |
+| E-38 | 1387 | Eklenir | Yedi karar (§21.5 yeni) |
+| E-39 | 1427 | Eklenir | §23 dilim satırları |
+| E-40 | 1429 | Değişir | DL eşlemesi |
+| E-41 | 1450 | Eklenir | §25 açık sorular |
+| E-42 | 1474 | Eklenir | Yeni sapmalar (§26) |
+| E-43 | 1490 | Değişir | DL-6'nın eskiyen durumu; karar 7 |
+| E-44 | 1491 | Eklenir | §27 dilim satırları |
+
+### E-01 — satır 45: Yeni ekin duyurusu
+
+Şu satırın altına (değişmez):
+
+```text
+> version's independent review and its own approval row (CT-APR-01/02). DL-1…DL-5 are unchanged.
+```
+
+Eklenir:
+
+```text
+>
+> **2026-12-25 addition — January 2027 scope (DL-8, DL-9, DL-10; §5.5).** Ten small slices (K0–K9) that make the
+> delivered timesheet safe to use from 2027-01-10. They bring no new collection, endpoint, permission key, gateway
+> route or plan capability. Their code waits for this version's independent review and its own approval row
+> (CT-APR-01/02). DL-1…DL-5 stay as delivered; the text of DL-6 is unchanged. Sentences that rest on an owner decision
+> carry a mark **J-1…J-7** (§21.5).
+```
+
+### E-02 — satır 109: Ekim karşılaştırmasının tek satırlık isteği: Blueprint adı
+
+Eski:
+
+```text
+| Meeting, attendee response, minutes attendance | **MOD-0357** |
+```
+
+Yeni:
+
+```text
+| Meeting, attendee response, minutes attendance | **MOD-0357** (Blueprint name: Management Review & Cadence; product name: Meetings / Toplantılar) |
+```
+
+### E-03 — satır 111: F-6
+
+Eski:
+
+```text
+**Working Calendar** (registry `CAND-CAP-0010`) + `IWorkingHoursProvider`
+```
+
+Yeni:
+
+```text
+**MOD-0362 Working Calendar & Public Holidays** (former ids: §26 C-4) + `IWorkingHoursProvider`
+```
+
+### E-04 — satır 608: F-6
+
+Eski:
+
+```text
+| Working Calendar (`CAND-CAP-0010`) | holidays read-only |
+```
+
+Yeni:
+
+```text
+| MOD-0362 Working Calendar & Public Holidays | holidays read-only |
+```
+
+### E-05 — satır 1287: F-6
+
+Eski:
+
+```text
+registry's `CAND-CAP-0010`; stale `CAND-CAP-0008` file name noted for CT (§26 C-4)
+```
+
+Yeni:
+
+```text
+`MOD-0362` is the canonical id; `CAND-CAP-0010` and the earlier `CAND-CAP-0008` are history (§26 C-4)
+```
+
+### E-06 — satır 1464: F-6
+
+Eski:
+
+```text
+Registry: working calendar = `CAND-CAP-0010`; `CAND-CAP-0008` = deprecated alias of MOD-0354
+```
+
+Yeni:
+
+```text
+Registry: working calendar = `MOD-0362`; `CAND-CAP-0010` = its deprecated alias; `CAND-CAP-0008` = deprecated alias of MOD-0354, although the calendar pack once carried that id too
+```
+
+### E-07 — satır 1464: F-6
+
+Eski:
+
+```text
+this pack uses `CAND-CAP-0010`. **Note for CT:**
+```
+
+Yeni:
+
+```text
+this pack uses `MOD-0362` (until 2026-12-25 it said `CAND-CAP-0010`). **Note for CT (closed):**
+```
+
+### E-08 — satır 133: F-2
+
+Eski:
+
+```text
+- Every record keyed by **TenantId + UserId**. No Employee id
+```
+
+Yeni:
+
+```text
+- Every record carries **TenantId**. **Person records** (`TimerSegment`, `TimeEntry`, `TimesheetWeek`,
+  `TimeSuggestion`) also carry **UserId**. **Tenant records** (`WorkCategory`, `TimeEntrySettings`,
+  `LegalEntityTimeSetting`, `TaskTimeTotal`, `TimeEntryNotificationMark`) carry no `UserId` as owner. No Employee id
+```
+
+### E-09 — satır 881–882: F-2 (T3 ile gelen dokuzuncu koleksiyon da sayılır)
+
+Eski:
+
+```text
+- [ ] All eight collections carry the `time_entry_` prefix; every document has `TenantId` + `UserId`; no document
+      carries an Employee id.
+```
+
+Yeni:
+
+```text
+- [ ] All nine collections carry the `time_entry_` prefix; every document has `TenantId`; every person record also has
+      `UserId` (the two lists are in §2.4); no document carries an Employee id.
+```
+
+### E-10 — satır 173: F-4
+
+Eski:
+
+```text
+`GetWorkCategoryList`, `GetWorkCategoryById`, `GetTimeEntrySettings`.
+```
+
+Yeni:
+
+```text
+`GetWorkCategoryList`, `GetWorkCategoryById`, `GetTimeEntrySettings`, `GetTimeEntryTaskOptions` (the "+ Task row" picker, at most 50).
+```
+
+### E-11 — satır 186: K3
+
+Eski:
+
+```text
+latest invalidating transition. **T4a adds one method**
+```
+
+Yeni:
+
+```text
+latest invalidating transition. **K3 (§5.5) adds one read:** tasks assigned to the person and completed inside the edit window, each passed through the same read rule. **T4a adds one method**
+```
+
+### E-12 — satır 189: F-3
+
+Eski:
+
+```text
+starts the instance, idempotency key `timesheet-week:{tenant}:{weekId}:{revision}`; cancels it
+```
+
+Yeni:
+
+```text
+starts the instance, idempotency key `timesheet-week:{tenant}:{weekId}:{revision}:{submission}` (a revision can be submitted, withdrawn and submitted again; the submission number is claimed on the week first, any instance left from the previous attempt is retired, then the new one starts); cancels it
+```
+
+### E-13 — satır 643: F-3
+
+Eski:
+
+```text
+`timesheet-week:{tenant}:{weekId}:{revision}`; finalization keyed
+```
+
+Yeni:
+
+```text
+`timesheet-week:{tenant}:{weekId}:{revision}:{submission}`; finalization keyed
+```
+
+### E-14 — satır 200: F-4
+
+Eski:
+
+```text
+`DELETE /weeks/{weekKey}/corrections/draft` ·
+```
+
+Yeni:
+
+```text
+`DELETE /weeks/{weekKey}/corrections/draft` · `GET /task-options` (`time-entry.timesheets.update`) ·
+```
+
+### E-15 — satır 202: F-4
+
+Eski:
+
+```text
+`POST /admin/weeks/{weekId}/reopen` ·
+```
+
+Yeni:
+
+```text
+`POST /admin/weeks/reopen` (body: `UserId`, `WeekKey`, `ExpectedVersion`, `Reason` — a week never saved has no id yet) ·
+```
+
+### E-16 — satır 203: F-4
+
+Eski:
+
+```text
+`GET /categories` · `GET /categories/{id}` ·
+```
+
+Yeni:
+
+```text
+`GET /categories` (active only) · `GET /categories/manage` (active and retired, `time-entry.categories.manage`) · `GET /categories/{id}` ·
+```
+
+### E-17 — satır 575: K0–K9: kapsam, dosya listesi, sıra (§5.5 yeni)
+
+Şu satırın altına (değişmez):
+
+```text
+§27 row.
+```
+
+Eklenir:
+
+```text
+
+### 5.5 January 2027 scope — K0–K9 (DL-8, DL-9, DL-10)
+
+Short paths: `TE` = `services/Diten.Platform/src/Diten.Platform.Application/Features/TimeEntry`; `J` =
+`frontend/Diten.Web/wwwroot/assets/js/TimeEntry`; `V` = `frontend/Diten.Web/Views/TimeEntry`; `R` =
+`frontend/Diten.Web/Resources/Views/TimeEntry`; `ST` =
+`services/Diten.Platform/tests/Diten.Platform.Application.Tests/TimeEntry`; `WT` = `frontend/Diten.Web/tests`.
+
+| Slice | DL | What changes | Files (nothing else) | Tests |
+|---|---|---|---|---|
+| **K0** no typed time is lost while a save or a week load is in flight | DL-8 | Save: the request carries the values at the click; the answer updates the version and does not rebuild the grid when something was typed meanwhile. Submit, attended, not attended and fill from plan: duration input locked until the answer. Every week load: durations, notes and row adding locked until the answer; of two overlapping loads the last requested week opens | `J/index.js`, `J/core.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `WT/time-entry-page.test.js` |
+| **K1** the approver sees what they approve | DL-8 | Category name, open note, day target, holiday name, correction reason, day-by-day view on a phone, dates next to the week key, days below target in the confirm box | `TE/TimeEntryModels.cs`, `TE/Handlers/QueryHandlers/GetApprovalWeekHandler.cs`, `V/Approvals/Details.cshtml`, `V/Approvals/_IndexL10n.cshtml`, `J/Approvals/details.js`, `J/Approvals/index.js`, `J/core.js`, `R/Approvals/ApprovalsIndex.{7}.resx`, `backbone-custom.css` (`.time-entry-*` only) | `ST/TimesheetApprovalHttpMongoTests.cs`, `WT/time-entry-t2b-admin.test.js` |
+| **K2** missing days are named, an unreadable duration is kept (J-5) | DL-8 | Submit box lists empty, short and not-yet-reached working days; the week can still be submitted. An unreadable duration stays in the cell and stops every write | `J/core.js`, `J/index.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `WT/time-entry-core.test.js`, `WT/time-entry-page.test.js` |
+| **K3** tasks finished in the last four weeks can be picked | DL-8 | Second group "Finished in the last 4 weeks" under the open tasks | `TE/TimeEntryPorts.cs`, `TE/Adapters/TaskGatewayAdapter.cs`, `TE/Handlers/QueryHandlers/GetTimeEntryTaskOptionsHandler.cs`, `TE/TimeEntryModels.cs`, `J/index.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `ST/TimeEntryT2aReadHttpMongoTests.cs` |
+| **K4** note and holiday name on the phone | DL-9 | Note and "Note" button under the row; holiday name or "Half day" in the day header; "Half day" also in the desktop grid | `J/index.js`, `backbone-custom.css` (`.time-entry-*` only), `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `WT/time-entry-page.test.js` |
+| **K5** written page help | DL-10 | Help text for five pages: `MYTIMESHEET`, `TIMEAPPROVALS`, `TIMEAPPROVALDETAIL`, `TIMECATEGORIES`, `TIMESETTINGS`; the approval detail page declares its own help code | `frontend/Diten.Web/Resources/PageHelpResource.{7}.resx`, `frontend/Diten.Web/Services/Help/PageHelpCatalog.cs`, `V/Approvals/Details.cshtml`, `docs/roadmap/backlog/page-help-ledger.md` | `WT/page-help-ledger.test.js`, `WT/page-help-rule-contract.test.js` |
+| **K6** plan row and manual row are one row | DL-9 | "Task row" goes to the existing plan row of the same task and says so; the server rule is unchanged | `J/index.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `WT/time-entry-page.test.js` |
+| **K7** the right reason when the meeting category is not installed | DL-9 | New reason code `TIME_SUGGESTION_CATEGORY_MISSING` | `TE/TimeEntryModels.cs`, `TE/Handlers/CommandHandlers/AcceptTimeSuggestionHandler.cs`, `J/core.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `ST/TimeSuggestionHttpMongoTests.cs`, `WT/time-entry-reason-code-bridge.test.js` |
+| **K8** "Save draft" works on the first click | DL-9 | The button opens while typing; the footer buttons are updated, not redrawn | `J/index.js` | `WT/time-entry-page.test.js` |
+| **K9** `8.30` is not guessed | DL-9 | Two digits after a point or comma: only 00, 25, 50, 75 are read (U5) | `J/core.js`, `J/index.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `WT/time-entry-core.test.js`, `WT/time-entry-page.test.js` |
+
+**Order.** K0 → K1 → K2 → K3 → K9 → K7 → K8 → K6 → K4 → K5. K2, K8 and K6 follow K0 because they edit the same file.
+If time runs out, slices are dropped in this order: K5, K4, K6, K8, K7, K9. K0–K3 are never dropped: without them the
+timesheet is not shown on 10 January. A half-finished slice does not ship.
+
+**Design rules.**
+
+- K1 additive answer: `ApprovalWeekDto.Categories` = code, `LabelText`, `LabelResourceKey` of every category used in the
+  week or in its changes, retired ones included. Label order on screen: `LabelText` → translation of the key → code.
+  The rule moves from `J/index.js` to `J/core.js` and both pages use it. The browser does not call `GET /categories`
+  there: that needs `timesheets.read`, which an approver may not have. Notes are printed with `textContent`.
+- K1/K4 half day: the calendar sends no name for a half day, so the screen says "Half day" only.
+- K2 day list is one plain-text sentence (no HTML body in the confirm box); only days with a target count. A duration
+  that parses but is too small (`5dk`) keeps today's behaviour.
+- K3 additive field on `TimeEntryTaskOptionDto` tells open from finished. The window starts on the Monday four weeks
+  before the current week, in the tenant zone. Cancelled or handed-over tasks appear only if time was recorded on them
+  in the window. The Task Center code is read, not changed.
+- The pages accept an answer without the new K1/K3 fields (an older Platform): code instead of name, one task group.
+- No new endpoint, port number, permission key, collection, index or `ocelot.json` line. New text in 7 languages.
+
+**Not touched:** `Features/WorkingHours/**`, `Features/Tasks/**`, `Features/Meetings/**`, `Features/Workflow/**`,
+AuthService, `_Layout.cshtml`, `WT/global-confirm-text-is-text.test.js`.
+
+**Preconditions.** (1) This version reviewed and its approval row in main. (2) The owner's answers J-1…J-7 written into
+§21.5. (3) For DL-10: turn taken on the shared help files (Meetings and Leave write to them too).
+
+**Done condition.** Every criterion in §16 "January 2027" green through T-39…T-48; every sabotage named there executed,
+its red output recorded, then reverted and green; Platform and Web build PASS; RESX parity ×7; a try-out in a real
+browser **and** on a real phone for K0, K1, K4 and K8 (these behaviours were read from the code, not yet seen).
+
+```
+
+### E-18 — satır 714: §11: K0–K4 ekran sözleşmesi
+
+Şu satırın altına (değişmez):
+
+```text
+  it (§17 declares the expected skip).
+```
+
+Eklenir:
+
+```text
+  *January 2027 (§5.5):* while a save, submit, suggestion answer, plan fill or week load runs, the page says what it
+  waits for and never drops typed time (K0). The submit box names the empty, short and not-yet-reached days with
+  "Back to the week" and "Submit anyway" (K2, J-5). An unreadable duration stays marked in its cell across redraw, day
+  change and phone/desktop view (K2). Phone day view: note and holiday name (K4). Task picker: open tasks first, then
+  "Finished in the last 4 weeks" (K3).
+- **Approval detail, January 2027 (K1)** — category name instead of code (also in the changes list), note as open text,
+  day-target row, holiday name or "Half day", correction reason, and below 768 px a day-by-day view with the same facts.
+  The confirm box counts the days below target and does not block. Known limit: the bulk approval and the Task Center
+  card still show neither rows nor missing days (§20).
+```
+
+### E-19 — satır 732: K7: yeni neden kodu
+
+Eski:
+
+```text
+task readable by the person; category active | handler via gateway | `TIME_ENTRY_TARGET_INVALID` / `TIME_ENTRY_CATEGORY_INACTIVE` |
+```
+
+Yeni:
+
+```text
+task readable by the person; category active | handler via gateway | `TIME_ENTRY_TARGET_INVALID` / `TIME_ENTRY_CATEGORY_INACTIVE` |
+| accept a meeting suggestion (K7) | the tenant has the recommended "internal meeting" category; if it exists but is retired → `TIME_ENTRY_CATEGORY_INACTIVE` as today; an unreadable task keeps `TIME_ENTRY_TARGET_INVALID` | handler; the suggestion stays open | `TIME_SUGGESTION_CATEGORY_MISSING` |
+```
+
+### E-20 — satır 735: K0, K2, K9; karar 5
+
+Eski:
+
+```text
+`TIMESHEET_EMPTY_WEEK` / `TIME_ENTRY_DAY_IMPLAUSIBLE` / `TIMESHEET_NO_APPROVER` |
+```
+
+Yeni:
+
+```text
+`TIMESHEET_EMPTY_WEEK` / `TIME_ENTRY_DAY_IMPLAUSIBLE` / `TIMESHEET_NO_APPROVER` |
+| submit, missing days (K2, **J-5**) | working days that are empty, below target or still to come are named; **a warning only**, the person may submit | none (page) | — |
+| duration text (K2, K9) | unreadable text, or two digits after a point or comma other than 00/25/50/75, is kept in the cell; save, submit, attended, not attended and plan fill do not start | none (page; the server still checks `DurationMinutes`) | — |
+| any page action while another is in flight (K0) | no second request; typed time is kept (save) or input is locked (submit, suggestion answers, plan fill, week load) | none (page; `expectedVersion` still guards the server) | — |
+```
+
+### E-21 — satır 788: §13: yeni hata yolları
+
+Şu satırın altına (değişmez):
+
+```text
+  metadata; approver reads a draft → 404 (D11).
+```
+
+Eklenir:
+
+```text
+- **Typing while a save is in flight (K0)** → the typed value stays, the page says it is not saved yet, the next save
+  writes it with the new version; never "Saved" alone.
+- **Typing while a week loads (K0)**, also after the browser's back/forward → input is locked and says why; a failed
+  load opens the input again on the old week.
+- **Unreadable duration in one cell, another cell changed, save or submit pressed (K2)** → no request; text, mark and
+  the other value stay.
+- **`8.30` typed (K9)** → not read as 8:15; the cell stays invalid and the page proposes `8:30` or `8,5`.
+- **"Attended" pressed before the categories are installed (K7)** → `TIME_SUGGESTION_CATEGORY_MISSING`, nothing
+  written, the suggestion stays and can be accepted after the install.
+- **Tenant country empty** → the working calendar is not asked, weekends and holidays count as working days and the
+  missing-day list is wrong; prevented by setup step 2 (§19.5), not by code.
+```
+
+### E-22 — satır 823: F-8 (bugünkü ekran)
+
+Eski:
+
+```text
+  time-entry.settings.manage        time-admin pool, legal-entity timer switch
+```
+
+Yeni:
+
+```text
+  time-entry.settings.manage        time-admin pool, legal-entity timer switch, weekly reminder switch
+```
+
+### E-23 — satır 850: F-8: rol tablosu (§14.1 yeni)
+
+Şu satırın altına (değişmez):
+
+```text
+`timeentry.week.reminder`, `timeentry.meeting.minutesconflict`.
+```
+
+Eklenir:
+
+```text
+
+### 14.1 Roles to set up (F-8; measured in the code 2026-12-25, live roles not read)
+
+Roles add up; one person may hold several.
+
+| Role | Own keys | Extra keys for the lists on its pages |
+|---|---|---|
+| Employee | `time-entry.timesheets.read`, `time-entry.timesheets.update` | none |
+| Approver (managers and pool members) | Employee + `time-entry.approvals.read` + `platform.workflow.tasks.approve`, `platform.workflow.tasks.reject` | none |
+| Time admin (at least two people) | `time-entry.settings.manage`, `time-entry.weeks.reopen` | `platform.positions.read` (pool position), `mdm.legal-entities.read` (company list) |
+| Category admin | `time-entry.categories.manage` | none |
+
+- Without the two list keys the Settings page opens with a warning: no position can be picked, companies have no names.
+- An approver without the two `platform.workflow.tasks.*` keys sees the week but cannot decide; submit does not check
+  this. The two keys also apply to other workflow approvals, so they go only to people who really decide.
+- A pool member needs the Approver role, not Time admin. Nobody approves or reopens their own week.
+- **Granted by the system:** when the module is opened for a tenant, `Admin` gets all six `time-entry.*` keys of T1–T3
+  and `Viewer` gets `timesheets.read` and `approvals.read`. They cannot be revoked by hand (409): take the person out of
+  the role instead. The workflow keys and the two list keys do not come with the module.
+```
+
+### E-24 — satır 903–904: F-1
+
+Eski:
+
+```text
+- [ ] Exactly one morning notification per auto-closed person-day (idempotent); none when jobs are off (the banner
+      replaces it).
+```
+
+Yeni:
+
+```text
+- [ ] When the **midnight job** closes the timer, exactly one morning notification goes out for that person-day
+      (idempotent). When a **page read** closes it first, no e-mail is sent, also not by a later job run: the person is
+      looking at the page and the banner tells them. None when jobs are off.
+```
+
+### E-25 — satır 1101–1102: F-1
+
+Eski:
+
+```text
+the day after, one notification ("your timer ran
+  until midnight — check yesterday").
+```
+
+Yeni:
+
+```text
+the day after, one notification ("your timer ran
+  until midnight — check yesterday") if the job closed it, or the banner if a page read closed it first (D3).
+```
+
+### E-26 — satır 766: F-1
+
+Eski:
+
+```text
+  local midnight with `LocalMidnight`; the next morning's first page load shows the one-time banner.
+```
+
+Yeni:
+
+```text
+  local midnight with `LocalMidnight`; the next morning's first page load shows the one-time banner.
+- **Page read after midnight, then the midnight job** → the read closes the segment, the job finds nothing running and
+  sends no e-mail (D3; T-49).
+```
+
+### E-27 — satır 1007: K0–K9 kabul maddeleri (§16)
+
+Şu satırın altına (değişmez):
+
+```text
+      `PageHelpResource` files and the help ledger gains no row (T-36).
+```
+
+Eklenir:
+
+```text
+
+### January 2027 — K0–K9 (§5.5; DL-8, DL-9, DL-10)
+
+**K0 — nothing typed is lost (T-39)**
+- [ ] K0-1 A value typed into another cell while a save is in flight stays; "Saved" does not stand alone; the second save
+      writes it.
+- [ ] K0-2 The same cell typed again keeps the last value; focus and caret do not move.
+- [ ] K0-3 Two quick clicks on "Save draft" send one request.
+- [ ] K0-4 While a submit, attended, not attended or plan fill runs no duration can be typed; the submitted week holds
+      exactly the values on screen.
+- [ ] K0-5 The second save goes with the new version and is not refused as a conflict.
+- [ ] K0-6 While a week loads (previous, this week, next, back/forward, reload) durations, notes and row adding are
+      locked and the reason is visible; the new week opens the input. Of two overlapping loads the last requested wins.
+- [ ] K0-7 A failed save keeps everything typed; a failed load opens the input again with the old week's rows.
+
+**K1 — the approver sees what they approve (T-40)**
+- [ ] K1-1 The category name shows for a typed name, a recommended category (translation key only) and a retired one; a
+      recommended name follows the language.
+- [ ] K1-2 A person with only `time-entry.approvals.read` sees the category name.
+- [ ] K1-3 The note is readable without hovering; HTML in it does not run.
+- [ ] K1-4 The target row is empty on a holiday and half on a half day; 1 January shows its name, a half day shows "Half
+      day" only.
+- [ ] K1-5 A correction shows its reason and the changed rows together.
+- [ ] K1-6 At 375 px rows, notes and targets are visible and the page does not scroll sideways.
+- [ ] K1-7 Another tenant's week answers 404 (unchanged).
+- [ ] K1-8 The confirm box counts the days below target, in plain text, and does not block the approval.
+
+**K2 — missing days and unreadable durations (T-41; J-5)**
+- [ ] K2-1 On Friday 2027-01-08 with Thursday and Friday empty, both are named and the week can still be submitted.
+- [ ] K2-2 Submitted on Wednesday 2027-01-06, the two remaining days are named as "not here yet".
+- [ ] K2-3 Weekends and full holidays are not named; a half day counts with half the target.
+- [ ] K2-4 The count includes values on screen that are not saved yet.
+- [ ] K2-5 With "abc" in one cell and another cell changed, "Save draft" sends nothing; "abc", its mark and the other
+      value stay. The same for submit, attended, not attended and plan fill.
+- [ ] K2-6 A redraw, day change or phone/desktop change keeps the text and the mark; after the fix the save goes through.
+
+**K3 — finished tasks (T-42)**
+- [ ] K3-1 A task finished on 2027-01-05 is in the list on 2027-01-08 and can be saved.
+- [ ] K3-2 Finished on the first Monday of the window: in the list; one day earlier: not (tenant-local day). A task
+      finished before the window but with time recorded in it stays, as today.
+- [ ] K3-3 A task the person can no longer read is not in the list.
+- [ ] K3-4 At the limit of 50 open tasks come first; a finished task left out is found by search and the list says "type
+      to search". Each task appears once.
+
+**K4 — phone (T-43)**
+- [ ] K4-1 At 375 px a note can be written, saved and seen again after a reload; focus returns to its button.
+- [ ] K4-2 1 January shows its name, a half day shows "Half day" (also in the desktop grid); the Arabic layout holds.
+
+**K5 — written help (T-44)**
+- [ ] K5-1 "?" opens **its own** help on all five pages (the approval detail does not open the list's help).
+- [ ] K5-2 All 7 languages are filled; no button that does not exist is described.
+- [ ] K5-3 The text says: how to type a duration (`8:30` or `8,5`, not `8.30`); "Withdraw" for a forgotten day and
+      "Request correction" after approval; an approved week stays valid until its correction is approved; a wrong
+      "attended" keeps at least 15 minutes; a week fully on leave need not be submitted; if the approver left, withdraw
+      and submit again; hours on a holiday are not an overtime calculation; the pool needs someone besides the top manager.
+
+**K6 — one row per task (T-45)**
+- [ ] K6-1 Adding a task that already has a plan row goes to that row, says so and the save succeeds; timer and meeting
+      rows stay separate.
+
+**K7 — right reason (T-46)**
+- [ ] K7-1 Without the category "attended" answers `TIME_SUGGESTION_CATEGORY_MISSING`; the suggestion stays and is accepted
+      after the install. A retired category keeps today's answer.
+
+**K8 — first click (T-47)**
+- [ ] K8-1 Typing a duration and pressing "Save draft" straight away sends one request on one click; the same for submit.
+
+**K9 — no guessing (T-48)**
+- [ ] K9-1 `8.30`, `1.30`, `2.30`, `8.45` (also with a comma) and `8.30sa` are refused; `8.80` is refused with the
+      general text, without proposing "8:80". `1,25`, `8.50`, `8.75`, `8.00`, `8.3`, `1,5`, `8:30`, `90dk` are read.
+- [ ] K9-2 The refused text stays as an unreadable duration (K2); the meeting-duration correction field follows the same rule.
+```
+
+### E-28 — satır 1019–1020: Bozma testi şartı yeni dilimlere de uygulanır
+
+Eski:
+
+```text
+recorded in the WP report. For DL-6
+(T-28…T-38) this is a done condition:
+```
+
+Yeni:
+
+```text
+recorded in the WP report. For DL-6
+(T-28…T-38) and for DL-8…DL-10 (T-39…T-48) this is a done condition:
+```
+
+### E-29 — satır 1062: T-39…T-49 ve bozma testleri (§17)
+
+Şu satırın altına (değişmez; başı gösterildi):
+
+```text
+| T-38 | T4a / pull failure | Fixture (every asserted cell ≥ 3 people), week W: **category C** — P2, P3, P4 in-force approved 60 min each; **task K** …
+```
+
+Eklenir:
+
+```text
+| T-39 | K0 | `time-entry-page.test.js`, save and week answers held back by a hand-released promise: K0-1…K0-7 | each alone → red: rebuild the week after every save; drop the double-click check; drop the submit lock; send the old version; drop the load lock; lock only the buttons and forget back/forward; keep the lock after a failed load |
+| T-40 | K1 | HTTP + Mongo: three category kinds, caller with only `approvals.read`, correction reason, other tenant 404. Web: name order, note as text, target row, 375 px day view, confirm sentence | ignore the translation key; drop retired categories; put the note back into `title`; drop the correction reason; remove the phone day view; remove the target row; remove the tenant bound → the 404 test red |
+| T-41 | K2 | Pure day calculation in `time-entry-core.test.js`; invalid cell across save, submit, suggestion, plan fill, redraw, day change in `time-entry-page.test.js` | count the weekend; skip days still to come; drop the invalid text from the state; remove the check from save only, then from submit only |
+| T-42 | K3 | HTTP + Mongo. **Existing assertion changes on purpose:** `TimeEntryT2aReadHttpMongoTests.cs:267` `Assert.DoesNotContain(ownDone, ids)` splits into "inside the window: listed" and "outside: not listed" | drop the date bound; drop the read check; put finished before open; stop removing duplicates |
+| T-43 | K4 | Page test at phone width: note written, saved, re-read; holiday name and "Half day" | remove the note from the day view; print "Holiday" instead of the name |
+| T-44 | K5 | Help ledger and rule-contract tests; the detail page renders help code `TIMEAPPROVALDETAIL` | delete one step in one language; add text without removing the ledger row; drop the detail page's help code |
+| T-45 | K6 | Plan row + "Task row" for the same task → one row, save succeeds | look at manual rows only |
+| T-46 | K7 | HTTP + Mongo: no category → new code, suggestion open; install → accepted. Existing expectations for an **unreadable task** stay | put the old code back; delete the `core.js` mapping |
+| T-47 | K8 | Type and click in one go → one request; the button is the same element before and after. Plus a try-out in a real browser | open the button only on leaving the cell; redraw the footer buttons |
+| T-48 | K9 | Table of spellings in `time-entry-core.test.js` (existing cases unchanged), cell behaviour in `time-entry-page.test.js` | remove the rule → 8:15 comes back; refuse every two-digit spelling |
+| T-49 | D3 (F-1) | **Before the timer is switched on anywhere; not part of DL-8…DL-10:** timer left running, page read at 00:10, then the midnight job → segment closed once at 00:00, no e-mail, banner shown | let the read send the e-mail → red; let the job send for a segment a read closed → red |
+```
+
+### E-30 — satır 1083: §18 kabul satırları
+
+Şu satırın altına (değişmez):
+
+```text
+      recorded in the acceptance evidence; none stayed green (§5.4 done condition).
+```
+
+Eklenir:
+
+```text
+- [ ] **DL-8…DL-10 acceptance:** every sabotage in §17 T-39…T-48 executed, red output recorded, none stayed green (§5.5
+      done condition).
+- [ ] **Go-live:** the ten setup steps and the trial of §19.5 passed; the legal answers of §22 written down.
+```
+
+### E-31 — satır 872: F-9
+
+Eski:
+
+```text
+## 16. Acceptance Criteria (per decision; each maps to a test in §17)
+```
+
+Yeni:
+
+```text
+## 16. Acceptance Criteria (per decision; each maps to a test in §17)
+
+The boxes below are not an acceptance record. What is proven for each criterion, and what is not, is in §19.7; the
+acceptance commit of each slice is in §27.
+```
+
+### E-32 — satır 1158: F-8 ve F-9: kurulum, geri alma, kanıt haritası (§19.5–§19.7 yeni)
+
+Şu satırın altına (değişmez):
+
+```text
+new plan capability and no follow-up pack is opened.
+```
+
+Eklenir:
+
+```text
+
+DL-8…DL-10 (added 2026-12-25) are small corrections of delivered screens. They bring no new plan MVP and no new plan
+capability, so they stay in this pack (module-pack-standard §16); their rows say `plan kimliği yok` / `plan satırı yok`.
+
+### 19.5 Go-live setup (F-8; no code)
+
+Done by hand, in this order. Each live change needs the owner's own permission; this pack does not give it. Live roles,
+settings and data were not read. Estimate: 6 hours if organisation and calendar data are ready.
+
+| # | Who | What | How to see it is right |
+|---|---|---|---|
+| 1 | System operator | Deploy **Platform first, then Web** (BL-484); open the module for the tenant | My Timesheet, Timesheet Approvals, Work Categories and Time Entry Settings are in the menu of those with the key |
+| 2 | Platform admin | On the tenant's edit page set **country** and **time zone** (empty zone = UTC) | at 00:30 "today" is the right day. One time zone per tenant (§20) |
+| 3 | Platform admin (`platform.working-calendar.manage` and the activate key; a tenant role cannot hold them) | Load and activate the country's **2026 and 2027** working calendars | 1 January shows its name; weekends have no target. A weekend with 8:00 means country or calendar is missing |
+| 4 | Organisation admin | Set every position's parent position and everyone's **primary** assignment | the manager-link check below |
+| 5 | Organisation admin | Create the pool position; assign at least one person **other than the top manager** | the top manager can submit |
+| 6 | Tenant admin | Give the roles of §14.1; look at who is in `Admin` and `Viewer` | an employee sees only their own page |
+| 7 | Category admin | Work Categories → "Install recommended"; keep "Internal meeting" active | the category list is filled |
+| 8 | Time admin | Settings → pick the pool position. Weekly reminder and the timer of every company stay **off** (J-6) | the choice is still there after a reload |
+| 9 | System operator | Turn on the decision sweep job (§21.3); e-mail sending on (`Smtp:Enabled` is off in the base file) | trial step 7 |
+| 10 | One employee, one manager | The trial below, on a computer and on a real phone | every row passes |
+
+The daily target is 8 hours for every tenant and no screen changes it. If the company's day differs, target row and
+missing-day warning are wrong: ask before go-live; it would be separate work.
+
+**Manager-link check.** (1) Every first user has exactly one primary assignment. (2) Their position's parent is filled and
+right. (3) List people without a parent (the top manager): their week goes to the pool. (4) Every approver found has the
+Approver role; submit does not check it. (5) If the manager changes after a submit, the week stays with the former one:
+withdraw and submit again.
+
+**Jobs.** Before `BackgroundJobs:Enabled` is turned on, read the live `EnabledJobs` list: names already there start too.
+Retrying a failed e-mail is `Diten.Platform.MOD-0027.EmailDispatchJob`; without it a failed e-mail is not tried again.
+
+**Trial.** In a separate tenant with made-up data. If that is not possible, write down which week is the trial: an
+approved week cannot be deleted.
+
+| # | Done | Expected |
+|---|---|---|
+| 1 | Employee adds a task row and a category row, durations and notes, saves | same values after a reload |
+| 2 | Leaves one day empty and submits | the day is named; "Submit anyway" works |
+| 3 | Reads the approver's name in the banner | the person found in the manager-link check |
+| 4 | Manager looks at e-mail and list | both arrive; not in anyone else's list |
+| 5 | Employee withdraws, corrects, submits again | back in the list; **no** second "submitted" e-mail the same day (N4) |
+| 6 | Manager opens it on a phone and returns it with a reason | rows, notes, targets visible; the employee reads the reason in the banner and the e-mail |
+| 7 | Employee submits again; manager approves **in the Task Center**; nobody opens a timesheet page | within 15 minutes the approval e-mail arrives and the task shows the time |
+| 8 | Employee requests a correction, changes, submits; manager approves | reason and changed rows visible; the new revision is in force |
+| 9 | Top manager submits | it goes to the pool member |
+| 10 | Someone without the key opens the address | "no permission", no page skeleton |
+
+E-mails come in the person's language, then the tenant's, then English (N7).
+
+**Legal.** §22 stays a go-live condition. Without the answers only made-up data may be used.
+
+### 19.6 Rollback (January 2027)
+
+Written from the code and the design; not rehearsed.
+
+- **Order.** Deploy Platform first, then Web. Roll back **Web first, then Platform**.
+- **One slice.** Each slice is its own commit set and is reverted alone, latest first (K0, K2, K3, K4, K6,
+  K8 and K9 share `index.js`; K9 stands on K2, so K2 is not reverted while K9 stays). No slice has a data migration, new collection, index, endpoint or permission key.
+- **K0, K2, K4, K6, K8, K9** — page only. Reverting brings the old behaviour back; reverting K0 also brings back the silent
+  loss, so if K0 cannot stay the timesheet is taken out of use, not run without it.
+- **K1, K3** — additive answer fields. An old Web ignores them (K3 without the heading: finished tasks appear among the
+  others); a new Web on an old Platform shows the category code and one group (§5.5). Time saved on a finished task stays
+  valid: the save accepted it before K3 too. The K3 test change is reverted with it.
+- **K7** — an old Web shows its general error text for the new code.
+- **K5** — texts, help codes, ledger rows and the ledger ceiling go back together.
+- **Setup.** Sweep job off → decisions are applied when someone opens the week or the approvals page. Categories are
+  deactivated, not deleted. Roles are taken back except the keys `Admin` and `Viewer` get from the system. **Submitted and
+  approved weeks are never deleted**; a wrong one is corrected through "Request correction".
+
+### 19.7 Evidence map (F-9; written 2026-12-25)
+
+What each §16 group rests on. The named tests were found in the repository; **they were not run for this revision**.
+"Not measured" means no evidence was found for that part. The boxes of §16 stay empty until CT runs the tests on the
+release commit. Slice acceptance commits: §27.
+
+| Group | Evidence found | Not measured |
+|---|---|---|
+| Governance | both identity preflights exit 0, 2026-09-29 (top of this pack); HcmService / HumanCapitalService untouched by time-entry commits (October comparison, F-9) | "exactly the enumerated edits" of §5.1; the other untouched paths |
+| D1 | `Outside_Adapters_the_module_names_no_other_modules_repository_entity_or_collection`; nine `time_entry_*` collection names and the `UserId` fields read in the code 2026-12-25 | no test for the prefix or for "no Employee id" |
+| D2 | `Starting_a_task_on_the_wire_starts_the_holders_timer_on_it`, `The_same_transition_observed_twice_starts_one_segment`, `Timer_controls_never_write_a_task_transition_and_never_change_the_lifecycle`, `Starting_another_target_switches_and_the_switch_can_be_undone_from_now`, `Every_write_that_ends_the_holders_run_stops_the_timer`, `Twenty_parallel_starts_leave_exactly_one_running_segment`, `With_time_tracking_on_the_timer_state_is_the_readers_own` | — |
+| D3 | `A_timer_left_running_is_closed_at_local_midnight_by_the_first_read_with_the_jobs_off`, `The_midnight_job_closes_at_midnight_and_sends_exactly_one_notification`, `Minutes_outside_the_working_window_are_counted`, `Timer_time_is_summed_per_day_and_target_and_rounded_to_15_with_an_8_minute_floor` | page read first, then the job (T-49) |
+| D4 | `Approval_clears_the_weeks_segment_instants_keeps_every_row_and_duration_and_audits_it_once`; the "not a statutory record" line, §19.3 row 8 | — |
+| D5 | `A_20_minute_row_is_400_TIME_ENTRY_STEP_INVALID`, `A_future_day_is_400_TIME_ENTRY_FUTURE_DATE`, `A_day_above_960_minutes_is_400_TIME_ENTRY_DAY_IMPLAUSIBLE_and_nothing_is_written`, `Four_weeks_back_is_editable_five_weeks_back_is_409_until_a_time_admin_reopens_it_with_a_reason`, `An_empty_week_cannot_be_submitted`, `Withdraw_after_the_approver_decided_is_409_and_the_decision_is_taken_on_board`, `A_correction_needs_a_reason_keeps_the_original_in_force_until_approved_then_supersedes_it`, `Every_state_change_is_audited_through_the_pipeline_and_a_quiet_read_audits_nothing` | — |
+| D6 | `Submit_starts_a_MOD_0023_instance_keyed_by_week_revision_and_submission_routed_to_the_line_manager`, `A_vacant_manager_seat_walks_up_to_the_next_level`, `No_chain_falls_back_to_the_time_admin_pool_and_an_empty_pool_refuses_the_submit`, `Rejecting_a_timesheet_without_a_comment_is_refused_by_MOD_0023_and_with_one_returns_the_week` | no test named for "no edit endpoint for the approver" |
+| D7 | `Approval_locks_the_week_and_the_next_read_sets_the_task_total_to_the_approved_sum`, `A_replayed_finalization_writes_the_same_total_not_a_doubled_one`, `The_source_returns_approved_and_submitted_minutes_separately`, `The_work_report_effort_and_its_export_read_the_approved_total` | result of the `SpentHours` preflight query; no test for "only the finalizer writes" |
+| D8 | `Only_accepted_ended_uncancelled_meetings_are_suggested_and_reading_writes_nothing`, `Minutes_saying_absent_withdraw_an_unaccepted_suggestion`, `An_accepted_row_the_minutes_contradict_is_flagged_to_the_person_and_a_correction_is_picked_up` | the "confirmed by minutes" badge on screen |
+| D9 | `Fill_in_returns_ghost_values_and_writes_nothing`, `A_cell_the_timer_already_covers_gets_no_ghost_value`, `An_accepted_ghost_row_is_saved_with_source_plan` | — |
+| D10 | `Categories_are_created_deactivated_not_deleted_and_a_duplicate_code_is_409`, `Leave_and_absence_cannot_be_categories`, `The_recommended_set_installs_by_resource_key_and_a_second_install_changes_nothing` | recommended labels on screen in 7 languages |
+| D11 | `Nobody_reads_anyone_elses_timer_and_another_tenant_sees_nothing`, `A_draft_never_reaches_the_approver_not_even_a_withdrawn_one_that_still_names_them`, `A_week_routed_to_someone_else_is_404_for_another_approver` | the two report keys: DL-6 and DL-7 are not delivered |
+| D12 | `With_no_switch_row_the_timer_is_off_task_start_still_works_and_manual_entry_still_works`, `No_switch_row_means_off_and_switching_on_requires_a_reason` | the chip when the switch is off |
+| D13 | `The_day_target_is_the_tenant_target_a_half_day_holiday_is_half_of_it_and_a_weekend_is_zero` | `TaskCalendarGuardTests` not run |
+| T4a | none: DL-6 is not delivered (J-7) | all eleven criteria |
+| January 2027 | none: not coded | all of K0–K9 |
+| l10n | counted 2026-12-25: the four TimeEntry resource sets have one key set each in 7 languages (185, 57, 35, 39 keys); the five `Nav.*` keys are in all 7 `SharedResource` files; the two named mock-timer keys are not found under `Resources` or the scripts | — |
+| §19.3 | ten rows measured 2026-09-30 | the three after-deploy counts of §19.3 (7 events, 49 templates, one index) have no recorded result |
+| §18 | the eight ticked lines date from 2026-09-29 | the line "per slice, before its code" has no record; DL-6, DL-8…DL-10 and go-live are open |
+```
+
+### E-33 — satır 1183: F-7 ve sonraya kalanlar (§20)
+
+Şu satırın altına (değişmez):
+
+```text
+  tenant-configurable floor (v1 constant 3), membership by historical assignment instead of today's (§5.4 rule 3).
+```
+
+Eklenir:
+
+```text
+
+**Open backlog lines of this module (F-7; ledger read 2026-12-25):**
+
+| Line | State | What is left |
+|---|---|---|
+| BL-479 | partly closed | the ledger still asks for an index for approved weeks without totals. The code already has `ix_time_entry_weeks_tenant_totals_outstanding` and a test for it; CT checks and closes the line |
+| BL-483 | partly closed | items (3)–(6), T1a leftovers |
+| BL-484 | partly closed | per-row reads; **deploy order Platform first, then Web** (§19.5 step 1) |
+| BL-486 | open | items (3)–(4), T2b leftovers |
+| BL-488 | partly closed | items (2)–(3): shortened text of a retried e-mail; e-mails sent inside the request |
+| BL-489 | open | event names have no translation in any module |
+
+**Right after January (each needs a revision of this pack before its code):**
+
+- **Before 2027-02-08** (the week 4–10 January locks that day): a returned week stays open until approved, and a "Reopen
+  week" screen for the time admin (J-4).
+- Leave on the timesheet (J-1) and the mark for hours on a leave day (J-2). Needs Leave live and an addition to both packs.
+- Setting a wrong meeting or timer row to zero with a reason (J-3).
+- Approval list and Task Center card: target and "missing day" mark. Until then a bulk or card approval can pass a short
+  week unnoticed.
+- "Goes to" line in the submit box; two-tab conflict keeps the typed values; a change of the note alone in the changes list;
+  note lost when its duration is cleared; time on a handed-over or cancelled task (owner question).
+- Meeting accept interrupted half-way leaves an accepted suggestion without a row (3 h); a withdraw can leave the approval
+  open (4 h). Both rare; found in the December report (B8, B11).
+- Daily target other than 8 hours: there is no screen for it; asked before go-live (§19.5).
+```
+
+### E-34 — satır 1321: K9
+
+Eski:
+
+```text
+keyboard entry (`1:30`, `1,5`, `1.5`, `90dk`, snap to 15)
+```
+
+Yeni:
+
+```text
+keyboard entry (`1:30`, `1,5`, `1.5`, `90dk`, snap to 15; after a point or comma **two** digits are read only as 00, 25, 50 or 75 — `8.30` is refused with "write 8:30 or 8,5", never read as 8:15; K9)
+```
+
+### E-35 — satır 1342: F-5
+
+Eski:
+
+```text
+Locale = the tenant's (existing resolver). |
+```
+
+Yeni:
+
+```text
+Locale = the person's preferred language → the tenant's → English. |
+```
+
+### E-36 — satır 1358: F-5
+
+Eski:
+
+```text
+- Locale = the tenant's; per-person language is not in T3.
+```
+
+Yeni:
+
+```text
+- Locale: the person's preferred language, then the tenant's, then English (`TimeEntryNotifier` passes it per recipient).
+  Corrected 2026-12-25; the earlier sentence "the tenant's" was behind the code.
+```
+
+### E-37 — satır 1360–1363: Üç işin kuralı koşullu olur; F-1 ve karar 6
+
+Eski:
+
+```text
+**Go-live: three job flags must be on (CT acceptance round 1, M4).** Nothing below is sent — and approvals are applied
+only when someone opens a week — unless each environment turns on, in `BackgroundJobs:EnabledJobs` (with
+`BackgroundJobs:Enabled` and `RegisterStandardJobs` true): `Diten.Platform.MOD-0280.TimerMidnightCloseJob`,
+`Diten.Platform.MOD-0280.TimesheetDecisionSweepJob`, `Diten.Platform.MOD-0280.TimesheetReminderJob`.
+```
+
+Yeni:
+
+```text
+**Go-live: which job must be on, and when (changed 2026-12-25; follows from J-6, waits for the owner).** A job runs only
+with `BackgroundJobs:Enabled`, `RegisterStandardJobs` and its own name in `BackgroundJobs:EnabledJobs`.
+`Diten.Platform.MOD-0280.TimesheetDecisionSweepJob`: **always on**; without it a decision made in the Task Center is
+applied, and its e-mail sent, only when someone opens the week or the approvals page.
+`Diten.Platform.MOD-0280.TimerMidnightCloseJob`: on **before** the timer is switched on for any legal entity, and after
+T-49 is green; with every switch off it has nothing to do. `Diten.Platform.MOD-0280.TimesheetReminderJob`: on **before**
+the tenant's weekly reminder switch; with the switch off it sends nothing.
+```
+
+### E-38 — satır 1387: Yedi karar (§21.5 yeni)
+
+Şu satırın altına (değişmez):
+
+```text
+default — the floor is ours, from the Swiss/KVKK stance of D11.
+```
+
+Eklenir:
+
+```text
+
+### 21.5 January 2027 decisions (owner, pending)
+
+**None of these is decided yet.** The right column is Control Tower's recommendation of 2026-12-25; the text of
+DL-8…DL-10 follows it. Before approval each row gets the owner's answer and its date.
+
+| # | Question | Written here as (recommendation, **owner decision pending**) | Reaches the January code? |
+|---|---|---|---|
+| J-1 | When does a leave day show on the timesheet? | Right after January, once Leave is live | No |
+| J-2 | May time be written on a leave day? | Yes; the person is warned and the approver sees a mark | No (goes with J-1) |
+| J-3 | May a wrong meeting or timer row be set to zero? | Yes, with a mandatory reason, the old value stays as a trace. Right after January; until then the 15-minute minimum of §4.2 applies | No |
+| J-4 | How is a week past its window opened? | A returned week stays open until it is approved; any other is reopened by the time admin with a reason. In use **before 2027-02-08** | No |
+| J-5 | May a week with missing days be submitted? | Yes; empty, short and not-yet-reached days are named one by one | **Yes, K2** |
+| J-6 | Is the timer off on 10 January? | Yes, for every company; the weekly reminder is off too, so only the decision sweep job runs (§21.3) | No, a setting |
+| J-7 | Do all ten slices go into January while team totals wait? | Yes: DL-8, DL-9, DL-10 now, DL-6 after 10 January | **Yes, the slice list** |
+```
+
+### E-39 — satır 1427: §23 dilim satırları
+
+Şu satırın altına (değişmez; başı gösterildi):
+
+```text
+| T4b — per-person report (not scheduled) | per-person weekly report under `time-entry.person-reports.read`, every read logged via `IDataExportAuditWr …
+```
+
+Eklenir:
+
+```text
+| **K0–K3 — January core** (Platform + Web; §5.5) | no typed time lost; approver sees names, notes, targets, reason, also on a phone; missing days named; finished tasks in the picker | this version's review + approval row; J-5 and J-7 answered | leave on the grid, reopen screen, marks on the approval list, server-side block for missing days |
+| **K9, K7, K8, K6, K4 — January additions** (Platform + Web; §5.5) | `8.30` refused; right category reason; first click; one row per task; note and holiday name on the phone | DL-8 accepted (same files); J-7 answered | — |
+| **K5 — written help** (Web; §5.5) | help for five pages in 7 languages | the screens of DL-8 and of the shipped DL-9 slices finished; turn on the shared help files | page tour |
+```
+
+### E-40 — satır 1429: DL eşlemesi
+
+Eski:
+
+```text
+T4a = DL-6, T4b = DL-7. Her WP
+```
+
+Yeni:
+
+```text
+T4a = DL-6, T4b = DL-7, K0–K3 = DL-8, K9 + K7 + K8 + K6 + K4 = DL-9, K5 = DL-10. Her WP
+```
+
+### E-41 — satır 1450: §25 açık sorular
+
+Şu satırın altına (değişmez):
+
+```text
+one dedicated tenant role, "Ekip toplamı görüntüleyici" (§21.4). Nothing is open for DL-6.
+```
+
+Eklenir:
+
+```text
+
+**J-1…J-7 (January 2027, §21.5) wait for the owner.** The text of DL-8…DL-10 is written in the recommended direction; it
+is final only after the answers are recorded.
+```
+
+### E-42 — satır 1474: Yeni sapmalar (§26)
+
+Şu satırın altına (değişmez; başı gösterildi):
+
+```text
+| C-14 | D2 "no new field" | WC-1 needs `timeEntries` with `timeTracking` (`fixture-contract.js:200,318`) | T1 emits the already-declared block (§5.1 …
+```
+
+Eklenir:
+
+```text
+| C-15 | §5.2 file list; UXH-001 | K5 writes `PageHelpResource.{7}.resx`, `PageHelpCatalog.cs` and the help ledger, shared with other modules | added in §5.5; five ledger rows leave and the tenant ceiling goes down by five from its value on that day (246 on 2026-12-25); turn taken with Meetings and Leave | DL-10 only |
+| C-16 | §21.3 M4 "three job flags must be on" | in January one job is on, because the timer and the reminder are off | the rule is now conditional (§21.3); waits for the owner with J-6 | go-live only |
+| C-17 | `TimeEntryT2aReadHttpMongoTests.cs:267` protects "finished tasks are not offered" | K3 offers those finished inside the edit window | rule and test change together, split in two (T-42) | No |
+```
+
+### E-43 — satır 1490: DL-6'nın eskiyen durumu; karar 7
+
+Eski:
+
+```text
+yazıldı 2026-11-11; inceleme ve DL-6 onay satırı bekliyor |
+```
+
+Yeni:
+
+```text
+yazıldı 2026-11-11; önceki sürüm (`120caffe…`) incelendi (UYGUN) ve onay satırı aldı; onay sürüme bağlı olduğu için bu sürümde yeniden inceleme ve onay gerekir; 10 Ocak'tan sonraya bırakıldı (J-7, sahip kararı bekliyor) |
+```
+
+### E-44 — satır 1491: §27 dilim satırları
+
+Şu satırın altına (değişmez; başı gösterildi):
+
+```text
+| DL-7 | T4b — per-person weekly report (`time-entry.person-reports.read`, access-logged; DL-1'e dayanır) | Follow-up Items / Out of Scope, Delivery S …
+```
+
+Eklenir:
+
+```text
+| DL-8 | K0–K3 — January core: typed time never lost, approver sees names/notes/targets/reason also on a phone, missing days named, finished tasks in the picker (Platform + Web; DL-1, DL-3 ve DL-4'e dayanır; dosyalar, sıra ve bitti tanımı §5.5; T-39…T-42'deki her bozma testi koşulur ve kırmızı çıktısı kanıta yazılır) | January 2027 scope — K0–K9 (DL-8, DL-9, DL-10), Frontend File Contract, Validation Rules, Failure Path to Verify, Acceptance Criteria (per decision; each maps to a test in §17), Test Expectations, January 2027 decisions (owner, pending) | E4 | plan kimliği yok | plan satırı yok | yazıldı 2026-12-25; J-5 ve J-7 cevabı, inceleme ve onay satırı bekliyor |
+| DL-9 | K9, K7, K8, K6, K4 — January additions: `8.30` refused, right category reason, first click, one row per task, note and holiday name on the phone (Platform + Web; DL-8'e dayanır; her iş ayrı commit; süre yetmezse K4, K6, K8, K7, K9 sırasıyla iner; T-43, T-45…T-48 bozma testleri koşulur) | January 2027 scope — K0–K9 (DL-8, DL-9, DL-10), Frontend File Contract, Validation Rules, Failure Path to Verify, Acceptance Criteria (per decision; each maps to a test in §17), Test Expectations | E4 | plan kimliği yok | plan satırı yok | yazıldı 2026-12-25; J-7 cevabı, inceleme ve onay satırı bekliyor |
+| DL-10 | K5 — written help for five pages in 7 languages (Web; DL-8'e dayanır, ekranlar bitince yazılır; süre yetmezse ilk inen iştir; T-44 bozma testi koşulur) | January 2027 scope — K0–K9 (DL-8, DL-9, DL-10), Acceptance Criteria (per decision; each maps to a test in §17), Test Expectations | E4 | plan kimliği yok | plan satırı yok | yazıldı 2026-12-25; J-7 cevabı, ortak yardım dosyalarında sıra, inceleme ve onay satırı bekliyor |
+```
+
+## 5. Yedi karar: hepsi sahip kararı bekliyor
+
+Öneri E-38’de (§21.5) yazılıdır. Karar **tersine dönerse** aşağıdaki cümle değişir. “Bugünkü cümle” §4’teki yeni metnin parçasıdır.
+
+| Karar | Soru | Öneri yönü | Durum |
+|---|---|---|---|
+| J-1 | İzinli gün çizelgede ne zaman görünsün? | İzin canlıya çıkınca, hemen sonra | **sahip kararı bekliyor** |
+| J-2 | İzinli güne saat yazılabilsin mi? | Evet; kişi uyarılır, yönetici işareti görür | **sahip kararı bekliyor** |
+| J-3 | Yanlış toplantı ya da sayaç satırı sıfırlanabilsin mi? | Evet; neden zorunlu. Hemen sonra | **sahip kararı bekliyor** |
+| J-4 | Süresi geçen hafta nasıl açılsın? | Geri gönderilen açık kalır, ötekini yetkili açar. 8 Şubat’tan önce | **sahip kararı bekliyor** |
+| J-5 | Eksik hafta gönderilebilsin mi? | Evet; eksik günler tek tek yazılır | **sahip kararı bekliyor** |
+| J-6 | Sayaç 10 Ocak’ta kapalı mı? | Evet. Sonucu: üç arka plan işinden yalnız biri açılır; bu da onay ister | **sahip kararı bekliyor** |
+| J-7 | On işin hepsi girsin, ekip toplamları sonraya kalsın mı? | Evet | **sahip kararı bekliyor** |
+
+**J-1 tersine dönerse** — blok E-38
+
+Bugünkü cümle:
+
+```text
+Right after January, once Leave is live
+```
+
+Yerine:
+
+```text
+On 2027-01-10; Leave goes live the same day
+```
+
+Sonuç: §5.5’e izin dilimi (yaklaşık 10 saat), §20’den “Leave on the timesheet” satırı çıkar. İzin paketine de ek gerekir; o cümleler bugün yazılamaz, çünkü işin sahibi belli değil.
+
+**J-2 tersine dönerse** — blok E-38
+
+Bugünkü cümle:
+
+```text
+Yes; the person is warned and the approver sees a mark
+```
+
+Yerine:
+
+```text
+No; a duration on a leave day is refused, the leave is corrected first
+```
+
+Sonuç: §20’de “the mark for hours on a leave day (J-2)” yerine “the refusal of hours on a leave day (J-2)” yazılır.
+
+**J-3 tersine dönerse** — blok E-38
+
+Bugünkü cümle:
+
+```text
+Yes, with a mandatory reason, the old value stays as a trace. Right after January; until then the 15-minute minimum of §4.2 applies
+```
+
+Yerine:
+
+```text
+No; the 15-minute minimum of §4.2 stays
+```
+
+Sonuç: §20’den “Setting a wrong meeting or timer row to zero” satırı çıkar. K5’in “en az 15 dakika kalır” cümlesi iki hâlde de doğrudur.
+
+**J-4 tersine dönerse** — blok E-38
+
+Bugünkü cümle:
+
+```text
+A returned week stays open until it is approved; any other is reopened by the time admin with a reason. In use **before 2027-02-08**
+```
+
+Yerine:
+
+```text
+No change: a week past its window stays locked and only the existing endpoint reopens it
+```
+
+Sonuç: §20’den “Before 2027-02-08” satırı çıkar. Bedeli: geç gelen ret, ekrandan düzeltilemez.
+
+**J-5 tersine dönerse** — blok E-20
+
+Bugünkü cümle:
+
+```text
+working days that are empty, below target or still to come are named; **a warning only**, the person may submit | none (page) | — |
+```
+
+Yerine:
+
+```text
+a week with an empty or short working day is refused, a future day included | handler (provider target) | `TIMESHEET_DAYS_MISSING` |
+```
+
+Sonuç: Aşağıdaki öteki cümleler de değişir. Sunucu kodu ve testi eklenir; saati verilmedi. İzin görünmediği için izinli günü olan herkes takılır.
+
+**J-5 tersine dönerse** — blok E-27
+
+Bugünkü cümle:
+
+```text
+are named and the week can still be submitted.
+```
+
+Yerine:
+
+```text
+are named and the submit is refused with 409 `TIMESHEET_DAYS_MISSING`.
+```
+
+Sonuç: K2-1. K2’nin dosyalarına `SubmitTimesheetWeekHandler.cs`, `TimeEntryModels.cs` ve sunucu testi eklenir.
+
+**J-5 tersine dönerse** — blok E-18
+
+Bugünkü cümle:
+
+```text
+"Back to the week" and "Submit anyway" (K2, J-5)
+```
+
+Yerine:
+
+```text
+"Back to the week" only (K2, J-5)
+```
+
+Sonuç: §11.
+
+**J-5 tersine dönerse** — blok E-32
+
+Bugünkü cümle:
+
+```text
+the day is named; "Submit anyway" works
+```
+
+Yerine:
+
+```text
+the day is named and the submit is refused
+```
+
+Sonuç: §19.5 deneme, satır 2; denemeye devam etmek için gün doldurulur.
+
+**J-5 tersine dönerse** — blok E-17
+
+Bugünkü cümle:
+
+```text
+Submit box lists empty, short and not-yet-reached working days; the week can still be submitted.
+```
+
+Yerine:
+
+```text
+A week with an empty, short or not-yet-reached working day is refused by the server; the box names the days.
+```
+
+Sonuç: §5.5, K2 satırı.
+
+**J-5 tersine dönerse** — blok E-27
+
+Bugünkü cümle:
+
+```text
+the two remaining days are named as "not here yet".
+```
+
+Yerine:
+
+```text
+the two remaining days are named as "not here yet" and the submit is refused.
+```
+
+Sonuç: K2-2.
+
+**J-5 tersine dönerse** — blok E-38
+
+Bugünkü cümle:
+
+```text
+Yes; empty, short and not-yet-reached days are named one by one
+```
+
+Yerine:
+
+```text
+No; a week with an empty, short or not-yet-reached working day is refused
+```
+
+Sonuç: §21.5; K2 satırındaki öneri işareti de kalkar.
+
+**J-6 tersine dönerse** — blok E-38
+
+Bugünkü cümle:
+
+```text
+Yes, for every company; the weekly reminder is off too, so only the decision sweep job runs (§21.3)
+```
+
+Yerine:
+
+```text
+No; the timer is switched on for the companies named here, after the §22 answers and T-49; the sweep and midnight jobs run
+```
+
+Sonuç: T-49 ve F-1 10 Ocak’tan önceye alınır (saati verilmedi). İsviçre şirketinde §22’nin 1–3 ve 6. maddeleri cevaplanmadan açılmaz.
+
+**J-6 tersine dönerse** — blok E-32
+
+Bugünkü cümle:
+
+```text
+Weekly reminder and the timer of every company stay **off** (J-6)
+```
+
+Yerine:
+
+```text
+Weekly reminder stays **off**; the timer is switched on only for the companies named in J-6, with a reason
+```
+
+Sonuç: §19.5, 8. adım.
+
+**J-6 tersine dönerse** — blok E-32
+
+Bugünkü cümle:
+
+```text
+Turn on the decision sweep job (§21.3)
+```
+
+Yerine:
+
+```text
+Turn on the decision sweep job and the midnight job (§21.3)
+```
+
+Sonuç: §19.5, 9. adım.
+
+**J-6 tersine dönerse** — blok E-42
+
+Bugünkü cümle:
+
+```text
+in January one job is on, because the timer and the reminder are off
+```
+
+Yerine:
+
+```text
+in January two jobs are on, because only the reminder is off
+```
+
+Sonuç: §26, C-16.
+
+**J-7 tersine dönerse** — blok E-38
+
+Bugünkü cümle:
+
+```text
+Yes: DL-8, DL-9, DL-10 now, DL-6 after 10 January
+```
+
+Yerine:
+
+```text
+No: only DL-8 (K0–K3) goes into January
+```
+
+Sonuç: Kod 14,5–16 saate iner. Yarım kalanlar: telefonda not yok, “8.30” 8:15 olur, ilk tıklama kaybolabilir, plan ve elle satır çakışır, kategori mesajı yanlıştır.
+
+**J-7 tersine dönerse** — blok E-44
+
+Bugünkü cümle:
+
+```text
+yazıldı 2026-12-25; J-7 cevabı, inceleme ve onay satırı bekliyor |
+```
+
+Yerine:
+
+```text
+planlanmadı — 10 Ocak kapsamı dışında (J-7) |
+```
+
+Sonuç: DL-9 satırı; DL-10 satırının durumu da aynı olur. Yardım, uygulama dışında bir sayfalık yazıyla verilir.
+
+J-7’nin ikinci yarısı tersine dönerse (ekip toplamları öne alınırsa) E-43’teki “10 Ocak'tan sonraya bırakıldı (J-7, sahip kararı bekliyor)” parçası çıkar;
+DL-6 bu sürümün inceleme ve onayından sonra dağıtılır. Süresi bu ekte yoktur.
+
+### 5.1 Karar 3 ve 4 öneri yönünde çıkarsa: sonraki revizyonun cümleleri
+
+Bu cümleler **şimdi işlenmez**; kural koddan önce değişirse paket ile ekran çelişir. İşi yapacak revizyon hazır bulsun diye yazıldı.
+
+| Karar | Satır | Eski | Yeni |
+|---|---|---|---|
+| J-3 | 249 | multiple of 15, 15…960 (> 960 refused as implausible — A3) | multiple of 15, 15…960 (> 960 refused as implausible — A3); a `Meeting` or `Timer` row may also be 0 with a mandatory reason, the captured value is kept |
+| J-3 | 730 | \| `TimeEntry.DurationMinutes` \| multiple of 15, 15…960 \| validator \| | \| `TimeEntry.DurationMinutes` \| multiple of 15, 15…960; 0 only for a `Meeting` or `Timer` row with a reason \| validator \| |
+| J-4 | 325 | older unsubmitted weeks need a time-admin reopen with reason (A9) | older unsubmitted weeks need a time-admin reopen with reason (A9); a week returned by the approver stays open until it is approved |
+| J-4 | 734 | revision `Status == Draft` **and** (inside the edit window **or** reopened) | revision `Status == Draft` **and** (inside the edit window **or** reopened **or** returned by the approver and not approved since) |
+| J-4 | 916 | (current + 4 previous weeks) unless reopened with a reason (server-checked). | (current + 4 previous weeks) unless reopened with a reason or returned by the approver (server-checked). |
+
+Karar 4 ayrıca “Haftayı aç” ekranını §5.2’ye ekler. Karar 1 ve 2 İzin paketine de (`MOD-0280-FU02`) dokunur; cümleleri o iş sahiplenilince yazılır.
+
+## 6. Ekim bulguları nerede kapanıyor
+
+| Bulgu | Bloklar | İşlenince ne kalır |
+|---|---|---|
+| F-1 (ENGEL) sabah bildirimi | E-24, E-25, E-26, E-29 (T-49), E-37 | Metin kapanır; T-49 **yazılmadan sayaç açılmaz** |
+| F-2 kayıt anahtarları | E-08, E-09 | Kalmaz |
+| F-3 onay anahtarı | E-12, E-13 | Kalmaz |
+| F-4 uç listesi | E-10, E-14, E-15, E-16 | Kalmaz |
+| F-5 e-posta dili | E-35, E-36, E-32 | Kalmaz |
+| F-6 takvim kimliği | E-03…E-07 | Kalmaz |
+| F-7 açık borçlar | E-33 | Borçların kendisi açık; BL-479’un dizini kodda var, defteri CT kapatır |
+| F-8 kurulum ve roller | E-22, E-23, E-32, E-37 | Canlı roller ve ayarlar okunmadı |
+| F-9 kanıt ve kutular | E-31, E-32 (§19.7), E-30 | Testler yayın sürümünde koşulmalı; ölçülmeyenler haritada yazılı |
+
+“Kalmaz”, metnin pakete işlenip incelenmesinden sonrası içindir. Bugün paket değişmediği için bulgular açıktır.
+
+## 7. Kapsam taslağından farklar
+
+- K3 dosyalarına `TimeEntryPorts.cs` eklendi: yeni okuma, bağlantı arayüzüne (port) de yazılır.
+- F-9’da kutular işaretlenmedi, ayrı kanıt haritası yazıldı; Ekim karşılaştırmasının istediği budur.
+- F-2’de “sekiz” yerine “dokuz” koleksiyon yazıldı: bildirim işareti tablosu sonradan geldi.
+- Web, K1 ve K3’ün yeni alanları gelmese de çalışır kuralı eklendi; geri alma buna dayanır.
+- Üst bilgide (frontmatter) değişiklik yazılmadı. Kararlar verilince `decided_by` satırına J-1…J-7 ve tarihi eklenir.
+
+## 8. Açık kalanlar
+
+1. Sahibin yedi kararı ve prototipi görmesi.
+2. Bu ekin bağımsız incelemesi, sonra yeni paketin incelemesi ve onay satırı.
+3. K0, K1, K4 ve K8 davranışları koddan okundu; gerçek tarayıcı ve telefonda denenmeli.
+4. Şirketin günü 8 saat değilse hedef için ayrı iş gerekir.
+5. Hukuk cevapları (paket §22): gerçek çalışan verisi bunlardan önce girilmez.
+6. Geri alma adımları denenmedi.
