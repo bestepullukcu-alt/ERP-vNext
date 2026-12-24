@@ -27,7 +27,7 @@ yeniden yapılmaz**.
 | Zaman paketinin ilk inceleme kaydı (3 dosya, `17f29160`) | `hcm-time-ct-01` klasörü, **git'e hiç girmemiş** | **Hayır** | silinmez; CT okuyup kayda alınacak mı diye bakar |
 | İzin paketi, revizyon 10 | `origin/chore/ct/hcm-leave-ct-01` | Paket ve kayıtlar evet, aynı | dal yeniden kullanılmaz; kalan iki satır eski revizyon 09'un onay kaydı |
 | Çalışan ve İzin ölçümü | CT oturumu, dalı ana dalla aynı | Kod yok | sahip kararı bekliyor |
-| Çalışan ekran prototipi v1–v4 | `mg-ct-02` klasörü, `.tmp/prototip/` (git dışı, yalnız örnek) | Hayır; ürün kodu değil | sahip onaylayınca pakete girdi olur |
+| Çalışan ekran prototipi v1–v5 | `mg-ct-02` klasörü, `.tmp/prototip/` (git dışı, yalnız örnek) | Hayır; ürün kodu değil | sahip onaylayınca pakete girdi olur |
 | **Onay motoru: kısıtlı içerik + İK servis yolu (MOD-0023-FU06)** | deneme deposu `lane/mod-0023-restricted-content` @ `e604ddb08` | **Hayır; asıl depoda dalı da yok** | DL-1…DL-3 kodu var (41 dosya, +3397); Çalışan onayı bunu bekler; **yeniden yazılmaz, taşınır** |
 
 ## 3. Hatlar (öneri)
@@ -46,3 +46,9 @@ yeniden yapılmaz**.
 - **Çalışan:** `mod0251.employee.export` anahtarı var; HCM servisinde dışa aktarma ucu bulunmadı; bugünkü liste ekranı yalnız süzgeç düğmelerini çiziyor.
 - **Karar (sahip, 2026-12-24):** Çalışan ve İzin listelerinde 10 Ocak sürümünde dışa aktarma kapalı; açılırsa ayrı yetkiyle, ekranda ve sunucuda denetlenir.
 - **Karar (sahip, 2026-12-24):** İçe aktarma sayfaya konmaz, ileride merkezi modülde yapılır; BL-441 (2026-09-24) aynen geçerli, kural değişmez. İlk çalışanlar tek tek girilir.
+
+## Adım adım form (wizard) davranışı (yönetici isteği, sahip iletti, 2026-12-24)
+
+- Bütün adımlar baştan açılıp görülebilir; önceki adımın bitmesi beklenmez.
+- Zorunlu alanı eksik adımda etiketle sayı yazar; eksik varken onaya gönderilemez, taslak kaydedilebilir.
+- Çalışan ekranına uygulanır. Var olan ekranlar (örnek: Tüzel Kişi, `wizard.js` içinde `maxReachedStep` kilidi) başka modüldür; ayrı izin olmadan dokunulmaz.
