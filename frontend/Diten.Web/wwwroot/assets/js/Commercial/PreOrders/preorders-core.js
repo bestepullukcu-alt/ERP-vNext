@@ -43,6 +43,7 @@
         'approved': { icon: 'bx-check', tone: 'success' },
         'rejected': { icon: 'bx-x-circle', tone: 'danger' },
         'changes-requested': { icon: 'bx-revision', tone: 'warning' },
+        'withdrawn': { icon: 'bx-undo', tone: 'warning' },
         'transmission-attempted': { icon: 'bx-loader-circle', tone: 'secondary' },
         'transmitted': { icon: 'bx-send', tone: 'success' },
         'transmission-failed': { icon: 'bx-error', tone: 'danger' },
