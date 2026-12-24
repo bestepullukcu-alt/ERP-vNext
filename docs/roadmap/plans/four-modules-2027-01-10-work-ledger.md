@@ -138,7 +138,8 @@ Modül ana dala girip sahip kabul etmeden "bitti" denmez; bu liste kapanmadan da
 | Çalışan prototipinin bütün sürümleri | `mg-ct-02` klasörü, `.tmp/prototip/` | Çalışan kabul edilince | — |
 | Prototip 7 kaynağı | `docs/roadmap/plans/employee-prototype-v7/` | Çalışan kabul edilince | BL-670…BL-677 "Tasarım" satırları gerçek ekrana çevrilir; alan listesi kayıtların kendisinde yazılı kalır |
 | Prototipi gösteren geçici sunucu | bu sohbetin arka plan görevi | Prototip incelemesi bitince | — |
-| Diğer üç modülün olası prototipleri | aynı düzen | Kendi modülü kabul edilince | Bu tabloya satırı yazılır |
+| İzin prototipi | `mg-ct-02` klasörü, `.tmp/prototip/izin*`, `kur-izin.py` | İzin kabul edilince | — |
+| Toplantı ve Zaman Çizelgesi'nin olası prototipleri | aynı düzen | Kendi modülü kabul edilince | Bu tabloya satırı yazılır |
 | İşçi klasörleri ve dalları | bu defterin "nerede ne var" tablosu | Dal ana dala girince | Kaydedilmemiş ve gönderilmemiş iş denetlenir |
 | Bu defter | bu dosya | Dört modül bitince | Yaşayan maddeler backlog'a taşınır |
 
