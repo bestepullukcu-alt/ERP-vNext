@@ -205,7 +205,7 @@ Yeni sabitler var olanların yanına, yeni satırlar tablonun sonuna eklenir. Pa
 2. Bildirge **bütün kimlik servisi örneklerinin** ayarından çıkarılır ve kod geri alınır; ikisi aynı dağıtımda yapılır. Kod tek başına geri alınırsa kimlik servisi açılmaz.
 3. **Bildirgeyi çıkarmak tek başına hiçbir şeyi kapatmaz.** Uzlaştırma yalnız bildirilenleri gezer (`ServiceClientRegistryReconciler.cs:47-70`); belirteç ucu ise bildirgeye değil, kayıtlı kimliğe ve hakka bakar (`IssueServiceIdentityTokenHandler.cs:46-91`).
    Kod geri alınana dek eski sırrı bilen belirteç alabilir. Bu **ara dönem** uzayacaksa alıcı, istemcinin `sub` değerini kendi izin listesinden çıkarır; ham sır çağıranın deposundan silinir.
-4. Kod geri alınınca çift tabloda yoktur ve istek 403 alır. Daha önce verilmiş belirteç en çok 300 saniye (ve alıcının saat payı kadar) yaşar.
+4. Kod geri alınınca çift tabloda yoktur ve istek reddedilir (403 ya da 409); belirteç verilmez. Daha önce verilmiş belirteç en çok 300 saniye (ve alıcının saat payı kadar) yaşar.
 5. **Hak açıkça kapatılır.** Bugün bunu yapan üretim kodu yok; elle Mongo yazımı yasaktır. Kapatma FU05'in C-1 işine bağlıdır. O gelene dek satırlar etkin kalır: çift ileride **yeniden eklenirse eski hak ve eski sır da yeniden geçer**. Bu yüzden yeniden eklemeden önce sır değiştirilir ve kiracı listesi tek tek gözden geçirilir.
 
 ## Follow-up Items

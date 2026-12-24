@@ -103,7 +103,7 @@ Başlatma sonucu ve belirsiz yanıt (H-2)
    | Yarım kalmış başlatma | 409 `WORKFLOW_START_NOT_COMPLETED`; kurtarma kapatınca 404 |
    | Yarım kalmış, yinelemede **"onaylayacak kimse yok" diye kapatılmış** başlatma | 409 `WORKFLOW_START_NOT_COMPLETED`, **kalıcı**; 404'e dönmez, beklemek sonuç vermez |
 
-   Son hâlde aynı anahtarla `start` hep 400 `WORKFLOW_NO_ELIGIBLE_APPROVER` verir; çağıran süresiz beklemez, bu retle ya da kendi süresiyle çıkar. Aynı ret **ilk** çağrıda gelirse hiçbir kayıt yazılmamıştır ve `start-result` 404 verir.
+   Son hâlde aynı anahtarla `start`, şablon sürümü ve izin değişmedikçe 400 `WORKFLOW_NO_ELIGIBLE_APPROVER` verir (yeni şablon sürümünde 409, izin alınmışsa 403); çağıran süresiz beklemez, bu retle ya da kendi süresiyle çıkar. Aynı ret **ilk** çağrıda gelirse hiçbir kayıt yazılmamıştır ve `start-result` 404 verir.
 3. Kısıtlı işin görevi **devredilmişse** de yanıt 200'dür. Yalnız "görevin bugünkü atama kaydı ilk atama kaydıdır" eşitliği gevşer. İlk kayıt, başlatma günlüğü, gönderen, istemci ve nesne denetimlerinin hepsi kalır. Bugünkü kayıt ilk kayıt değilse şunların **hepsi** aranır:
    - kayıt vardır ve aynı kiracının, işin ve görevindir;
    - `ResolverSource` değeri tam olarak `delegate_request`'tir;
