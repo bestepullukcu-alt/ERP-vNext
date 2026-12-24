@@ -7056,7 +7056,7 @@ görevleri iptal ediyor (`TaskApprovalService.cs:202`, `TaskReviewService.cs:231
 
 **Zaman çizelgesi taraması: 200 sınırında açlık, toplam işareti için indeks yok**
 
-DURUM: KISMEN KAPANDI 2026-10-01 — açlık kapalı: tarama onaylı-toplamsız haftaları ayrı sorguyla ve kendi payıyla okuyor (kod T1b'de girmişti; WP-TIMESHEET-HARDENING-01 testini ekledi: 205 eski bekleyen hafta, yeni onaylı haftanın toplamını aynı taramada engellemiyor). **Kalan:** `TotalsAppliedAtUtc` için indeks yok · SAHİP: CT (MOD-0280-FU01) · BULAN: T1a kabulü · KAYIT: 2026-09-29
+DURUM: KISMEN KAPANDI 2026-10-01 — açlık kapalı: tarama onaylı-toplamsız haftaları ayrı sorguyla ve kendi payıyla okuyor (kod T1b'de girmişti; WP-TIMESHEET-HARDENING-01 testini ekledi: 205 eski bekleyen hafta, yeni onaylı haftanın toplamını aynı taramada engellemiyor). İndeks de kodda var (2026-12-25'te okundu: `ix_time_entry_weeks_tenant_totals_outstanding`, `PlatformSchemaManifest.TimeEntry.cs`; canlıda kurulu olduğu ölçülmedi). **Kalan:** onay listesi düşmemiş toplamı yeniden denemiyor · SAHİP: CT (MOD-0280-FU01) · BULAN: T1a kabulü · KAYIT: 2026-09-29
 
 `ListNeedingFinalizationAsync` kiracı başına en eski 200 haftayı alıyor ve karar bekleyen bütün Submitted haftalar da bu listede: 200'den fazla eski bekleyen
 varsa onaylanmış ama toplamı düşmüş yeni hafta taranmıyor. `TotalsAppliedAtUtc` için indeks yok (onaylı dal her koşuda bütün onaylı haftaları okuyor); onay
