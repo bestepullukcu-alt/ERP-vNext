@@ -95,3 +95,8 @@ yeniden yapılmaz**.
 | Okul ve önceki iş geçmişi | Yeni modül açılmaz; MOD-0298 "HR profile enrichments" kapsamında, sonra |
 | Çalışana eşya verme ve geri alma (zimmet) | 10 Ocak'tan sonra ayrı aday olarak sahip kararına gelir; MOD kimliği uydurulmaz |
 | Şube / çalışma yeri | MOD-0241 Site Management klinik araştırma merkezi içindir, uymaz. Alan "Sonra"; sahibi belirlenince açılır |
+
+## Sonraya kalanlar
+
+- Backlog: BL-670…BL-677. Prototip 7'nin kaynağı kalıcı olarak `docs/roadmap/plans/employee-prototype-v7/` içinde.
+- **Çalışan paketinden önce okunur:** BL-071. Çalışan ile kullanıcı hesabını bağlayan alan bugün yok; kayıt, kararın ilk gerçek çalışan girilmeden verilmesini istiyor. Bu yüzden hesap bağı kapsamdan kolayca çıkarılamaz.

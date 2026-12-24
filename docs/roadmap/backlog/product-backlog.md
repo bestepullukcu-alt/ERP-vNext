@@ -10971,3 +10971,109 @@ kabule açacak uzlaştırma kuralı yok.
 **Yapım tetikleyicisi:** BL-584 (PRODUCT-MASTER v1.2) dondurulunca; Ali kuralı karara bağlar, MOD-0188 pack revizyonuyla uygulanır.
 **Yan etki (bilinen, kabul edildi):** o güne dek çakışan seride farklı birimli yeni satır kabul edilemez.
 **Kaynak:** `docs/records/decisions/2026-11/mod0188-history-unit-mode-owner-decisions-01.md` (D2, D3); PR #256.
+
+### BL-670
+
+**Çalışan: ev adresi ve acil durum kişisi**
+
+> **DURUM:** ERTELENDİ · **SAHİP:** CT (MOD-0251 turu) · KAYIT: 2026-12-24
+
+**Ne:** Çalışana bağlı ayrı kayıt olarak adres (ülke, il, ilçe, posta kodu, açık adres) ve acil durum kişisi (ad, yakınlık, telefon). Zorunlu değil; formda ve profilde birlikte gelir, ekransız arka uç yazılmaz.
+**Neden ertelendi:** 10 Ocak 2027 teslimi dört modülün temelini kapsar; bu bölüm temeli bekletmesin.
+**Yapım tetikleyicisi:** Dört modülün temeli ana dala girince ilk sırada.
+**Gelecek regresyon riski:** 🟢 yeni kayıt türü; var olan çalışan bozulmaz, alanı boş görünür.
+**İlgili modül:** MOD-0251 (Blueprint 8.8'de adres için ayrı modül bulunmadı)
+**Tasarım:** `docs/roadmap/plans/employee-prototype-v7/` (3. adım, İletişim sekmesi)
+
+### BL-671
+
+**Çalışan: ayrılış ve çıkış görüşmesi**
+
+> **DURUM:** ERTELENDİ · **SAHİP:** CT (MOD-0251 turu) · KAYIT: 2026-12-24
+
+**Ne:** Bildirim tarihi, son çalışma günü, neden, yeniden işe alınabilir mi; ikinci kişinin onayı; hesabın kapatılmasının istenmesi. Çıkış görüşmesi ve kalan iznin ödenmesi daha sonra.
+**Neden ertelendi:** 10 Ocak 2027 teslimi dört modülün temelini kapsar; bu bölüm temeli bekletmesin.
+**Yapım tetikleyicisi:** BL-670 ile aynı dalga; süreç belgesinin ayrılış bölümü onaylanınca.
+**Gelecek regresyon riski:** 🟡 ayrılan çalışanın pozisyonu, hesabı ve izni birlikte kapanmalı.
+**İlgili modül:** MOD-0305; ana kayda işlenmesi MOD-0251
+**Tasarım:** `docs/roadmap/plans/employee-prototype-v7/` (Ayrılış sekmesi)
+
+### BL-672
+
+**Çalışan: evrak ekleme ve görüntüleme**
+
+> **DURUM:** ERTELENDİ · **SAHİP:** CT (MOD-0251 turu) · KAYIT: 2026-12-24
+
+**Ne:** Belge türü, dosya, geçerlilik bitişi; profilden görüntüleme. Dosya ortak belge deposunda durur, çalışanda yalnız bağlantı tutulur (`EmployeeDocumentLink` tanımlı, kullanan uç yok). Elektronik imza ayrı iştir.
+**Neden ertelendi:** Çalışan ile ortak depo arasındaki bağ ve belge görme yetkisi hazır değil.
+**Yapım tetikleyicisi:** MOD-0313 paketi onaylanınca; hassas belge türleri BL-673'ün yetki kuralından sonra.
+**Gelecek regresyon riski:** 🟡 yetkisiz kişiye kişisel belge açılması.
+**İlgili modül:** MOD-0313, MOD-0262; imza MOD-0022
+**Tasarım:** `docs/roadmap/plans/employee-prototype-v7/` (6. adım, Evraklar sekmesi)
+
+### BL-673
+
+**Çalışan: kişisel ve hassas bilgiler**
+
+> **DURUM:** ERTELENDİ · **SAHİP:** CT (MOD-0251 turu) · KAYIT: 2026-12-24
+
+**Ne:** Hitap, cinsiyet, medeni hâl; kimlik, pasaport, çalışma izni; kan grubu, sağlık sigortası; ücret ve banka; bakmakla yükümlü olunanlar. Açık karar: çalışan IBAN'ının sahibi (Blueprint'te yazmıyor; MOD-0289 yalnız şirket ve tedarikçi hesabı). İK'ya sorulacak: güncel SGK bildirgesi alanları (ana/baba adı, meslek kodu).
+**Neden ertelendi:** Süreç belgesi K8 bu sürümde kimlik no, ücret ve sağlık tutulmasını istemiyor; ayrı yetki kuralı yok.
+**Yapım tetikleyicisi:** MOD-0314 yetki kuralı hazır olunca ve hangi alanın hangi amaçla tutulacağı onaylanınca.
+**Gelecek regresyon riski:** 🔴 kişisel veri; yetki kuralından önce açılırsa geri alınması zor sızıntı.
+**İlgili modül:** MOD-0314; çalışma izni takibi MOD-0318; ücret MOD-0316 / MOD-0279
+**Tasarım:** `docs/roadmap/plans/employee-prototype-v7/` (4. adım, Kişisel ve hassas sekmesi)
+
+### BL-674
+
+**Çalışan: eğitim, önceki işler ve ek iş bilgileri**
+
+> **DURUM:** ERTELENDİ · **SAHİP:** CT (MOD-0251 turu) · KAYIT: 2026-12-24
+
+**Ne:** Okul, önceki işler, kısa özgeçmiş; teklif tarihi, ihbar süresi, kademe, şube, vardiya, kart okuyucu numarası. Açık karar: şube / çalışma yeri kaydının sahibi (MOD-0241 klinik merkez içindir, uymaz).
+**Neden ertelendi:** İşe girişi ya da İzin'i bekletmiyor.
+**Yapım tetikleyicisi:** BL-670 ve BL-671 bitince; vardiya ve kart numarası MOD-0280 devam bölümüyle.
+**Gelecek regresyon riski:** 🟢 isteğe bağlı alanlar.
+**İlgili modül:** MOD-0298, MOD-0309, MOD-0280
+**Tasarım:** `docs/roadmap/plans/employee-prototype-v7/` (2. ve 5. adım)
+
+### BL-675
+
+**Zimmet: çalışana eşya verme ve geri alma**
+
+> **DURUM:** ERTELENDİ · **SAHİP:** CT (MOD-0251 turu) · KAYIT: 2026-12-24
+
+**Ne:** Bilgisayar, telefon gibi eşyanın çalışana verilmesi, geri alınması ve geçmişi; profilde yalnız görünür.
+**Neden ertelendi:** Blueprint 8.8'de MOD-0134 Fixed Assets ve MOD-0225 CMDB var, ama verme / geri alma işi hiçbirinde yazmıyor; sahibi belirsiz.
+**Yapım tetikleyicisi:** Sahip kararı: var olan modüle ek mi, yeni modül önerisi mi. Kimlik uydurulmaz, önce `verify_module_id.py`.
+**Gelecek regresyon riski:** 🟡 o güne dek düz yazı alanına girilirse sonra elle ayıklanır; geçici alan açılmaz.
+**İlgili modül:** karar bekliyor (aday: MOD-0225, MOD-0134; iade adımı MOD-0305)
+**Tasarım:** `docs/roadmap/plans/employee-prototype-v7/` (Zimmet sekmesi, yalnız açıklama)
+
+### BL-676
+
+**Adım adım form (wizard) davranışı bütün ekranlarda aynı olsun**
+
+> **DURUM:** ERTELENDİ · **SAHİP:** CT (MOD-0251 turu) · KAYIT: 2026-12-24
+
+**Ne:** Adımlar baştan serbest gezilir; zorunlu alanı eksik adımda dolan / toplam yazar; eksikken taslak açık, gönderme kapalı. Bugün dört ekran `bs-stepper`ı ayrı çiziyor; Tüzel Kişi ekranı `maxReachedStep` ile sonraki adımı kilitliyor, öbür üçünün kilidi ölçülmedi. Ortak zorunlu alan sayacı tek rozet çizer, adım başına rozeti yoktur.
+**Neden ertelendi:** İstek yöneticiden geldi; önce Çalışan'da denenecek. Öbür ekranlar başka modüllerin (XMC-001).
+**Yapım tetikleyicisi:** Yönetici Çalışan'daki davranışı onaylayınca.
+**Gelecek regresyon riski:** 🟡 dört ekranın gönderme kontrolleri yeniden denenmeli.
+**İlgili modül:** MOD-0286 (Wizard Pattern Governance)
+**Tasarım:** `docs/roadmap/plans/employee-prototype-v7/` (Yeni çalışan ekranı)
+
+### BL-677
+
+**Çalışan: onaylanmış iş bilgisinin değiştirilmesi**
+
+> **DURUM:** ERTELENDİ · **SAHİP:** CT (MOD-0251 turu) · KAYIT: 2026-12-24
+
+**Ne:** Birim, pozisyon, yönetici ya da sözleşme değişikliği; onaya gider, geçmişte görünür. İlk sürümde onaylanmış iş bilgisi ekrandan değişmez.
+**Neden ertelendi:** Süreç belgesinde ikinci sürüm; prototipte ekranı yok.
+**Yapım tetikleyicisi:** Süreç belgesinin değişiklik bölümü onaylanınca.
+**Gelecek regresyon riski:** 🔴 yanlış girilip onaylanan iş bilgisi o güne dek ekrandan düzeltilemez; kullanıma almadan önce geçici yol belirlenmeli.
+**İlgili modül:** MOD-0304; ana kayda işlenmesi MOD-0251
+**Tasarım:** `docs/roadmap/plans/employee-prototype-v7/` (ekranı yok, yalnız not)
+
+**İlgili kayıtlar (BL-670…BL-677):** BL-071 (hesap ve pozisyon bağı; ilk gerçek çalışan girilmeden önce karar ister) · BL-441 (içe aktarma) · BL-452 (dışa aktarma yetkisi).
