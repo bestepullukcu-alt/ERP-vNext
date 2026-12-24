@@ -28,14 +28,17 @@ form_field_count: 8               # largest form: Leave Type (§Entity Fields)
 
 # MOD-0280-FU02 — Leave & Absence Management
 
-> **Revision 12 (2026-12-24).** `ready-for-dev` means ready for review. **It is not an approval:** no code is written without the owner's
+> **Revision 13 (2026-12-24).** `ready-for-dev` means ready for review. **It is not an approval:** no code is written without the owner's
 > word "onayla" for this exact version and its approval row. The approval of revision 10 does not cover this text (CT-APR-01).
 >
 > **Why this revision.** The owner accepted 28 leave decisions on 2026-12-24
 > (`docs/roadmap/plans/four-modules-2027-01-10-work-ledger.md`, "İzin kararları"; cited below as **K-İ1…K-İ28**). They are a
 > scope decision, not approval of this pack. Two benchmarks and a prototype supplied the rest (§Implementation Notes).
 >
-> **Older revisions** (01–11) and the review findings they answered are in git and in `docs/records/reviews/MOD-0280-FU02/`;
+> **Revision 13 answers the independent review of revision 12** (`docs/records/reviews/MOD-0280-FU02/2026-12-24-25765d0f.md`, F-84…F-99);
+> what each finding changed is in §Implementation Notes. One owner decision is waiting: O-12.
+>
+> **Older revisions** (01–12) and the review findings they answered are in git and in `docs/records/reviews/MOD-0280-FU02/`;
 > their rules are kept here, their story is not. What was left behind on purpose is in §Not Carried Over.
 
 ## Module Summary
@@ -76,7 +79,7 @@ The entities of §Owned Objects; module code `leave`; permission namespace `leav
 | Employee, hire date, status, company | **MOD-0251** | its employment summary (its slice DL-9) through `ILeaveEmployeeGateway`; never writes |
 | Account ↔ person link | **MOD-0360** (MOD-0251 A-1, its prerequisite Ö-7) | only inside HcmService's `/me` read |
 | Person's display name | **MOD-0288** person reference | read when shown, never stored |
-| Company (legal entity) names and existence | **MDM** | `ILegalEntityReferenceValidator` on a settings write; the company list is read by the settings screen |
+| Company (legal entity) names and existence | **MDM** | `IWorkingCalendarLegalEntityValidator` on a settings write, because it tells "not valid" from "could not be checked"; the company list is read by the settings screen |
 | Seat, reporting line, position holders | **MOD-0288** position assignments | `ILeaveOrgGateway` and the shared `ILineManagerResolver` |
 | Approval workflow and decisions | **MOD-0023** | started, cancelled and read in process; this module has no approve endpoint |
 | Task Center card | **MOD-0024** | leave's own `IApprovalSourceResolver` in its own folder |
@@ -135,7 +138,7 @@ Nothing is hard-deleted: types are deactivated, requests cancelled, entitlements
 | `ILeaveEmployeeGateway` | The three employment-summary reads (§External Calls). Production registers the closed `UnavailableLeaveEmployeeGateway` until DL-4. `FakeEmployeeGateway` comes only from a test host or, in the `Development` environment only, from the setting `Leave:EmployeeGateway = Fake` |
 | `ILeaveOrgGateway` | Primary seat and position holders. Read **before** the calendar; a failed read stops the submit (§Runtime Constraints 3) |
 | `LeaveApproverResolver` | The four steps of §Runtime Constraints 12; never the person; none → refused |
-| `LeaveApprovalService` | Start, settle, decision read (§Approval Protocol). Shape of FU01 `TimesheetApprovalService`; FU01's `CancelAsync` and `RetireSubmissionAsync` are **not** reused, because they continue past an unsettled start |
+| `LeaveApprovalService` | Installs the approval definition, start, settle, decision read (§Approval Protocol). Shape of FU01 `TimesheetApprovalService`; FU01's `CancelAsync` and `RetireSubmissionAsync` are **not** reused, because they continue past an unsettled start |
 | `LeaveRequestWriter` | The one place a request changes state together with balances and the lock, in one `IPlatformTransactionExecutor` transaction |
 | `LeaveBalanceLedger` | The single writer of `LeaveBalance`; conditional on `Version` |
 | `LeaveDayCounter` | Day count over `IWorkingHoursProvider`, per calendar year |
@@ -166,7 +169,7 @@ endpoint. Measured 2026-12-24: no `api/v1/leave` route and no `Features/Leave` c
 
 | Field | Type | Required | Rule |
 |---|---|---|---|
-| `Code` | string | yes | `^[A-Z][A-Z0-9_]{1,31}$`, tenant-unique, never changes |
+| `Code` | string | yes | `^[A-Z][A-Z0-9_]{1,31}$`, tenant-unique, never changes; class under RCS-001 below |
 | `LabelText` | string | yes | at most 200 characters; one text shown in every language |
 | `Category` | enum | yes | `annual` · `excuse` · `unpaid` · `other`; `health` exists but is **locked** (no API, seed or screen can set it); fixed at creation |
 | `Unit` | enum | yes | `day` only; `hour` is reserved and refused (K-İ11). Fixed at creation |
@@ -175,9 +178,18 @@ endpoint. Measured 2026-12-24: no `api/v1/leave` route and no `Features/Leave` c
 | `MaxDaysPerRequest` | decimal(4,1) | no | 0.5–365, step 0.5; empty = no limit (K-İ9). Compared with the counted days |
 | `CarryOverLimitDays` | decimal(4,1) | no | 0–365, step 0.5, only when `ReducesBalance`; empty = everything carries over (K-İ10) |
 | `IsActive` | bool | system | changed by activate / deactivate, not in the form |
+| `HasEntitlements` | bool | system | set once by the first entitlement of the type (below) |
 
 No description, no "document required". Road leave (K-İ16) is an ordinary type HR creates: category `unpaid`, does not reduce the
 balance, `MaxDaysPerRequest = 4`. The system enforces the 4 per request; the yearly cap is a legal question (L-6).
+
+- **Record code class (RCS-001 §2, §5.6): İKİSİ DE.** Reason: few, permanent records whose code HR reads and chooses with a meaning, the same
+  case as the rule's own "Görev Türü" row. What the class asks and this version does not do is R-10: the shared code service issues only
+  automatic types today (`RecordCodeTypeCatalog`), so the system proposes no code. No reason is asked, because the code can never be changed. The
+  pattern has no hyphen, so a typed code can never equal an automatic one (§5.9).
+- **The lock of `ReducesBalance` holds against a race.** The first entitlement of a type writes `HasEntitlements = true` on the type in its own
+  transaction and raises its `Version`, on the condition that the type still is active and reduces the balance; a type update is conditional on the type's `Version`.
+  Both write the same document, so one of two simultaneous calls loses with 409 `LEAVE_CONCURRENCY_CONFLICT`.
 
 ### `LeaveSettings` and `LeaveCompanyApprover` (K-İ2, K-İ19)
 
@@ -219,7 +231,7 @@ days are approved. Entitled 5 + carried 5 with taken 8: entitled may go down to 
 
 | Field | Rule |
 |---|---|
-| `EmployeeId`, `RequesterUserId` | resolved on the server from `/me`, never from the body |
+| `EmployeeId`, `PersonId`, `RequesterUserId` | resolved on the server from `/me`, never from the body. `PersonId` is only the id with which the name is read when shown |
 | `LeaveTypeId`, `TypeSnapshot` | the type, and its code, category, unit, reduces-balance and requires-approval at submit; later type changes do not touch the request |
 | `StartDate`, `EndDate`, `HalfDayPart` | start ≤ end, at most 366 days; half day `morning` · `afternoon` only when start = end, otherwise `none` |
 | `DayCount`, `YearAllocations` | computed by `LeaveDayCounter`; a request over 31 December is split into both years |
@@ -229,7 +241,7 @@ days are approved. Entitled 5 + carried 5 with taken 8: entitled may go down to 
 | `WorkflowStartState` | `NotNeeded` · `Unconfirmed` · `Started` · `NeedsReconciliation` · `Closed`. Every step out of `Pending` sets `Closed` in the same transaction |
 | `PendingIntent` | `none` · `cancel` · `resubmit` · `cancel-by-hr`; stored before any MOD-0023 call (§Approval Protocol) |
 | `StartLeaseId`, `StartLeaseUntilUtc` | courtesy guard only; correctness does not depend on it |
-| `StartFacts` | every input of MOD-0023's start fingerprint: definition id, object type / id / ref, candidate approvers, reason code (none), comment-required (false), evidence-required (false), due-at (none) |
+| `StartFacts` | every input of MOD-0023's start fingerprint: definition id (§Approval Protocol 1), object type / id / ref, candidate approvers, reason code (none), comment-required (false), evidence-required (false), due-at (none) |
 | `SeatLegalEntityId`, `EmploymentLegalEntityId` | the company of the primary seat's unit, and the company in the employee record; both stored at submit and again at resubmit (§Runtime Constraints 12) |
 | `WorkflowInstanceId`, `ApproverResolution` | `line-manager` · `chain` · `company-position` · `group-fallback` |
 | `RejectReasonCode` | closed list below; `UNSPECIFIED` when MOD-0023 holds another code |
@@ -239,6 +251,9 @@ days are approved. Entitled 5 + carried 5 with taken 8: entitled may go down to 
 | `InformedUserIds` | managers told about a leave that needs no approval; also their read right |
 | `NotificationMarks` | one mark per (event, submission) |
 
+Every time field of this module is a UTC `DateTime`, as in `ApprovalTask.EscalationNextLookAtUtc`; no `DateTimeOffset` property is declared in the Domain or
+Infrastructure project. It can be compared in the database, and the shared list of `AuditDateTimeOffsetRegressionInventoryTests` stays untouched.
+
 ### Closed code lists
 
 | List | Values |
@@ -246,14 +261,15 @@ days are approved. Entitled 5 + carried 5 with taken 8: entitled may go down to 
 | `RejectReasonCode` (K-İ6, K-İ17) | `LEAVE_REJECT_TOO_LONG` (too long, ask for less) · `LEAVE_REJECT_TEAM_COVERAGE` (not enough people in the team) · `LEAVE_REJECT_BUSY_PERIOD` · `LEAVE_REJECT_OTHER_DATE` (date not suitable) · `LEAVE_REJECT_TALK_FIRST` (talk to your manager first) |
 | `CancelReason` (HR) | `ENTERED_IN_ERROR` · `NOT_TAKEN` · `HR_DECISION` |
 | Carry-over adjust reason | `RELEASE_AFTER_CARRY_OVER` · `ENTRY_ERROR` · `HR_DECISION` |
-| Unmatched reason | `NOT_FOUND` · `NOT_ACTIVE` · `CONTRACT_VERSION` · `TENANT_MISMATCH` · `OVERLAP` |
+| Unmatched reason | `NOT_FOUND` (MOD-0288 has no person with the row's `personId`) · `NOT_ACTIVE` (that person record is not active, the employment is) · `OVERLAP` (two active employees name the same person) · `INVALID_ROW` (a required field is empty or `status` is unknown) |
 | Bulk row result | `entered` · `skipped-already-entered` · `skipped-own-record` · `skipped-not-active` · `failed` |
 
 ### `LeaveEmployeeSnapshot`
 
-The summary fields of MOD-0251 DL-9 (`employeeId`, `personId`, `employeeNumber`, `status`, `hireDate`, `firstHireDate`,
+The summary fields of MOD-0251 DL-9 (`employeeId`, `personId`, `employeeNumber`, `status`, `asOf`, `activeAsOf`, `hireDate`, `firstHireDate`,
 `terminationDate`, `legalEntityId`, `employmentType`, `version`, `updatedAtUtc`) and `SyncedAtUtc`. No name, birth date, national id
-or contact data.
+or contact data. "Active" always means `activeAsOf`, never `status`: a hired person who has not started yet is not active. A start day passes without the
+record changing, so the sync reads the whole list once a day and uses `updatedSince` only in between.
 
 ## Repo Scope
 
@@ -265,6 +281,9 @@ Only after approval and consent. `src/` is `services/Diten.Platform/src/`.
   `src/Diten.Platform.Infrastructure/Persistence/Schema/PlatformSchemaManifest.Leave.cs`,
   `src/Diten.Platform.Infrastructure/Services/LeaveLinks.cs`, `src/Diten.Platform.API/Controllers/LeaveController.cs`,
   `services/Diten.Platform/tests/Diten.Platform.Application.Tests/Leave/**`.
+- **One shared test, lines added only (DL-5, DL-16):** `services/Diten.Platform/tests/Diten.Platform.BackgroundJobs.Tests/BackgroundJobContractsTests.cs` compares the
+  whole list of scheduled jobs; each new job id is one new line. `AuditDateTimeOffsetRegressionInventoryTests.cs` is **not** in scope: a new entry there
+  would also change its fixed count and fingerprint, and the time-field rule of §LeaveRequest makes it unnecessary.
 - **New path:** `src/Diten.Platform.Infrastructure/Services/Leave/**` — the HTTP client of the employment summary and its
   service-token source (DL-4, DL-16).
 - **One changed line in another module's file (DL-11, K-İ26):** `src/Diten.Platform.Application/Features/HumanCapital/SelfRegistration/HumanCapitalManifestProvider.cs`,
@@ -273,7 +292,9 @@ Only after approval and consent. `src/` is `services/Diten.Platform/src/`.
   deployment; page, address, keys and data stay. No protected file is needed.
 - **What the approval word asks for (XMC-001).** The consent of 2026-10-30 names the old slices DL-1, DL-2, DL-3, DL-4, DL-6 and DL-7. The
   owner's "onayla" for this version also asks consent in `Diten.Platform` for: every slice DL-1…DL-9 and DL-16…DL-19 with the paths above, the
-  new path, and the one changed line. The approval text must say so; without it P-1 stays open.
+  new path, the added lines in the shared test, and the one changed line; **and for P-6**, the small calendar change of §Dependencies
+  (MOD-0362 and the Working Hours files), which another author writes before DL-3. The approval text must name each; what it does not name stays open.
+  P-5 (MOD-0024) is asked separately, after O-12.
 - **Shared registration files, lines added only** (a trailing comma on the last item and a `using` line count as additions):
   `PlatformCollections.cs`, `SchemaProfile.cs`, `PlatformSchemaManifest.cs`, both `DependencyInjection.cs`,
   `PlatformRecurringJobRegistrar.cs`, `NotificationTemplateSeed.cs`.
@@ -281,7 +302,8 @@ Only after approval and consent. `src/` is `services/Diten.Platform/src/`.
   `Resources/Views/Leave/**` (7 languages), `frontend/Diten.Web/tests/leave-*.test.js`,
   `frontend/Diten.Web.Tests/Controllers/Leave*Tests.cs`; and, keys added only, `Services/Help/PageHelpCatalog.cs`,
   `Resources/PageHelpResource.{7 languages}.resx`, `Resources/SharedResource.{7 languages}.resx` (`Nav.Module.LEAVE`,
-  `Nav.Page.*` and `Help.*` of §Layout & Shell Contract's page codes, and the notification event names).
+  `Nav.Page.*` and `Help.*` of §Layout & Shell Contract's page codes, the row names of the role screen under `Perm.Entity.`, and the notification
+  event names).
 - **Records:** this pack, the FU02 line of the HCM domain-config, this module's row in
   `execution/registries/module-implementation-status.md`.
 - **Gateway pair:** a separate integration-agent task.
@@ -301,23 +323,25 @@ Only after approval and consent. `src/` is `services/Diten.Platform/src/`.
 | # | What is missing (measured 2026-12-24 in this branch) | Who | Size | Slices that wait |
 |---|---|---|---|---|
 | P-1 | XMC-001 consent for the new slices, the new path and the one changed line of §Repo Scope; the 2026-10-30 consent names the old slices only | owner | asked with the approval word, not separately | every slice that writes in `Diten.Platform` |
-| P-2 | Employment summary: no endpoint exists. `/me`, by id, and the **list** read. The list is optional in MOD-0251 DL-9 but required here: bulk entry, the missing list, the employee picker and HR's name search need it | MOD-0251 DL-9 | its pack says 3–5 h | DL-4 (first two), DL-16 (list) |
+| P-2 | Employment summary: no endpoint exists. `/me`, by id, and the **list** read. The list is optional in MOD-0251 DL-9 but required here: bulk entry, the missing list, the employee picker and HR's name search need it. **To be settled before that contract is frozen:** the list is required, it can be read without `updatedSince`, and each row carries `activeAsOf` | MOD-0251 DL-9 | its pack says 3–5 h, but DL-9 is the last link of a chain: it waits for that pack's DL-6 and DL-8 (and through them its earlier slices), Ö-7 and the Ö-3 addition | DL-4 (first two), DL-16 (list) |
 | P-3 | Account ↔ person link: no person field on a user | MOD-0360 (MOD-0251 Ö-7) | its pack says 3.5–5.5 h; the identity side accepted the work. **HR's accounts are linked first** (K-İ25) | DL-4 acceptance; without it every `/me` is 404 and no HR user can act |
 | P-4 | Service token Platform → HcmService: the pair is not in `ServiceIdentityTokenAudiencePolicy`; HcmService has no service-token reader for it. A separate audience for this read | MOD-0018 (Ö-3 addition), MOD-0251 DL-9 | 0.5–1 h | DL-4, DL-16 |
-| P-5 | Closed reject reason on the Task Center card: today every card offers reject and "request info" with free text (`WorkItemProjectionService.BuildActionableActions`) | MOD-0024 (same change as MOD-0251's Ö-8, for `leave-request` too) | 0.5–1 h on top of Ö-8; accepted (K-İ23), MOD-0024's consent is asked separately | nothing; until then the reason is chosen only on the leave detail page |
-| P-6 | `WorkingDay` does not say **why** a day does not count (company closure or public holiday) nor that a make-up day counts; `HolidayName` is empty on half days | MOD-0362 / Working Hours, two added read fields | about 1 h | nothing; only the reason text stays general until then |
+| P-5 | The Task Center card of a leave approval. Measured: every open approval offers reject and "request info" with required free text, and an optional note on approve and delegate (`WorkItemProjectionService.BuildActionableActions`). The text can hold health information and stays in MOD-0023. Leave cannot close this from its own files: the resolver has no answer about actions, and the dispatcher knows only the task id. Two steps, §Task Center card | MOD-0024; **not** the same change as MOD-0251's Ö-8, which covers only `restrictedContent` types and brings no reason list; leave does not use that kind of definition | step 1: 1–2 h · step 2: 2.5–4 h | **owner's decision is waiting (O-12)**. With route A, step 1 is needed for DL-16, the last slice before real use; with route B nothing waits |
+| P-6 | `WorkingDay` does not say that a half holiday falls on a day that does not count anyway: the engine looks at holidays before weekends and answers "working, half day" (`WorkingCalendarResolveEngine`, `WorkingHoursProvider.ResolveDayKindAsync`). It also does not say **why** a day does not count, nor that a make-up day counts; `HolidayName` is empty on half days | MOD-0362 for `Features/WorkingCalendar/Provider/WorkingCalendarContracts.cs` and `WorkingCalendarResolveEngine.cs`; the Working Hours seam (MOD-0024's calendar engine) for `Features/WorkingHours/IWorkingHoursProvider.cs` and `WorkingHoursProvider.cs`; their tests. Optional fields at the end of two records: `HalfDayOnNonWorkingDay` (true when the day, without its half-day entry, is a weekend or a full holiday or closure) and the reason. No existing answer, rule or API changes | 1–2 h | **DL-3** |
 | P-7 | Gateway pair (§Gateway / API Routing Decision) | integration-agent | 0.5 h | DL-10 and every screen's end-to-end proof |
 
 ### Data and rights that must be ready before the first real use
 
 1. The tenant has the module `leave` assigned; HR users hold the HR keys, at least **two** of them (K-İ12), with accounts linked to
-   their person records (K-İ25). An HR user sees every company
+   their person records (K-İ25), and MDM's `mdm.legal-entities.read`: without it neither the company list nor a company setting works. An HR user sees every company
    only because the tenant-wide HR key was given explicitly (K-İ20, as MOD-0251 A-4).
 2. Position assignments with reporting lines are entered in MOD-0288 (BL-071). Each company's approver position
    and the group's fallback are chosen and have a holder; best a fallback with two holders, because nobody approves the own leave.
 3. MOD-0362 has the calendars of the years people ask for (2027; also 2028 for a leave over 31 December 2027).
 4. Approvers hold `platform.workflow.tasks.approve` and `.reject` and `leave.approvals.read`. Nothing checks this at submit.
 5. HR has created the leave types and entered the entitlements.
+6. Operations have switched on the two jobs under `EnabledJobs` (every job is off by default) and set the service identity of P-4. Without the sync
+   job HR's lists stay empty; without the sweep a decision is applied only when somebody opens the request.
 
 ### Expected contract with the identity side (not built here)
 
@@ -329,6 +353,18 @@ The identity side accepted this work (owner, 2026-12-24). It is not built here; 
   `leave.approvals.read`. It never carries an HR key.
 - Without a link, `/me` answers 404: this module shows its "account not linked" panel and offers no request.
 - External contractors do not get the role at first.
+
+### Task Center card (P-5; the owner has not decided yet, O-12)
+
+K-İ23 stands: in the end the card offers the closed list. What is open is the time until then.
+
+| | Route A (recommended) | Route B |
+|---|---|---|
+| Until step 2 | P-5 step 1: the card of a leave approval offers "Approve" and the link to the detail page; reject and "request info" are not offered, approve and delegate have no note. Reject is done on the detail page | nothing changes in MOD-0024; the owner accepts the risk in writing: a manager may type health information into the card, and it stays in MOD-0023 |
+| Files | `Features/WorkAggregation/Services/IApprovalSourceResolver.cs` (which actions an object type allows, default "all"), `WorkItemProjectionService.cs`, `Providers/WorkflowApprovalWorkItemActionDispatcher.cs` (the server refuses the same), two test files in `WorkAggregation/`. The answer goes by object type, not by the resolver's data: a failing resolver would otherwise bring all buttons back | none |
+| Later, step 2 (both routes) | the closed list in the card: `WorkAggregationModels.cs`, the projection and the dispatcher, `WorkCenterNext/app.js` and `fixture-contract.js`, the seven `WorkCenterNextIndex` resx files, tests | the same |
+
+In both routes MOD-0023's own endpoints and its task page still take a comment. Leave never sends, copies or shows one.
 
 ### Existing pieces this pack relies on (read in code 2026-12-24)
 
@@ -346,11 +382,12 @@ Every call this module makes or receives, with who is asking and what happens wh
 | `GET /api/v1/hcm/employees/me/employment-summary?asOf=` (HcmService, via Gateway) | the user's own JWT, forwarded; no permission key on that endpoint | 404 → `LEAVE_EMPLOYEE_NOT_LINKED`; anything else or 3 s → 503 `LEAVE_EMPLOYEE_SERVICE_UNAVAILABLE`; one retry on a transient answer | read only | no (P-2, P-3) |
 | `GET /api/internal/hcm/employees/{id}/employment-summary?asOf=` (direct, not in the Gateway) | service token of `Diten.Platform`; **this module** has already checked the HR key and the caller's own `/me` | 404 → `LEAVE_EMPLOYEE_NOT_FOUND`; else 503 as above | read only | no (P-2, P-4) |
 | `GET /api/internal/hcm/employment-summaries?updatedSince=` | service token; runs without a user | run ends with an error code; the old snapshot stays | page by page, each row idempotent on (`employeeId`, `version`) | no (P-2, P-4) |
-| `IWorkingHoursProvider` (MOD-0362, in process) | system read, tenant from the server context | never throws; it **counts an unknown day as working** and flags it, and answers an **empty** list for more than 366 days. Both are refused here (§Runtime Constraints 3) | read only | yes |
+| `IWorkingHoursProvider` (MOD-0362, in process) | system read, tenant from the server context | never throws; it **counts an unknown day as working** and flags it, and answers an **empty** list for more than 366 days. Both are refused here (§Runtime Constraints 3) | read only | yes; P-6 adds two read fields |
 | Positions with unit and company, seats, line manager, holders (MOD-0288, in process; HR needs no `platform.positions.read`) | system read | exception → 503 `LEAVE_ORGANISATION_UNAVAILABLE`, nothing written | read only | yes |
-| Company check on a settings write (`ILegalEntityReferenceValidator` → MDM `lookup-validation`) | the HR user's JWT, forwarded | not referenceable → `LEAVE_COMPANY_INVALID`; not reachable → 503 `LEAVE_COMPANY_CHECK_UNAVAILABLE`, nothing written | read only | yes |
-| `GET /api/legal-entities/lookup` (settings screen and company filters, browser → Gateway) | the HR user's JWT with that endpoint's own right | the screen says the companies could not be read; stored rows stay | read only | yes (FU01's settings use it) |
+| Company check on a settings write (`IWorkingCalendarLegalEntityValidator` → Gateway → MDM `lookup-validation`; used as it is). `ILegalEntityReferenceValidator` is not used: it answers the same 404 for every failure | the HR user's JWT, forwarded; MDM asks `mdm.legal-entities.read` | not found or not active → `LEAVE_COMPANY_INVALID`; right missing (403), outage or 3 s → 503 `LEAVE_COMPANY_CHECK_UNAVAILABLE`, nothing written | read only | yes |
+| `GET /api/legal-entities/lookup` (settings screen and company filters, browser → Gateway) | the HR user's JWT; `mdm.legal-entities.read` | the screen says the companies could not be read; stored rows stay | read only | yes (FU01's settings use it) |
 | Person names (MOD-0288, in process) | system read | the list shows the employee number | read only | yes |
+| Approval definition: find, create, publish (MOD-0023, in process, before the submit transaction) | the employee's request; the commands check no key; pattern FU01 `EnsureTemplateAsync` | 503 `LEAVE_APPROVAL_DEFINITION_UNAVAILABLE`, nothing written | created but not published → the next submit publishes it; two at once → one definition | yes |
 | Approval start (MOD-0023, in process) | the **employee** as starter; the command itself checks no permission key, this module checks `leave.requests.create` | request stays `Unconfirmed`, days held | §Approval Protocol | yes |
 | Approval cancel, half-start close (MOD-0023, in process) | the employee, or the HR officer who cancels. Measured: `CancelAsync` has no starter condition; a repeat of the same key by **another** actor is refused | re-read decides | §Approval Protocol | yes |
 | Approve / reject (`POST …/workflow/tasks/{id}/approve` and `/reject`, browser → Gateway) | the approver's JWT with MOD-0023's keys and being a candidate; the starter is refused | the page shows MOD-0023's answer and reads again | decision is read later (finalize) | yes |
@@ -365,6 +402,8 @@ Every call this module makes or receives, with who is asking and what happens wh
 2. "Today" and every day boundary are in the tenant's time zone, from `WorkingHoursResult`.
 3. **Day count (MOD-0362).**
    - Weekends, public holidays and company closures do not count; a make-up working day counts; a half holiday counts 0.5.
+   - **A half holiday on a day that does not count anyway counts 0** — a weekend day, or a day another entry closes fully. The provider answers such a
+     day as a working half day; P-6 adds the field that tells it apart. Example: a half holiday on Saturday 15 May 2027.
    - **Exceptions are never merged.** The calendar picks one override: the organisation unit's, else the company's, else the
      tenant's. If a unit has its own override, the company's closure does not apply to it. This module only reads the answer.
    - A half-day request counts 0.5. On a half holiday the working half is the morning: a morning request counts 0.5, an
@@ -422,6 +461,12 @@ Every call this module makes or receives, with who is asking and what happens wh
 
 The link between a request and its MOD-0023 approval. File names refer to `Features/Workflow` and `Features/TimeEntry`.
 
+**0. The approval definition.** Leave installs its own, as FU01 does: template code `leave-approval`, object type `leave-request`, one stage with one
+approval step and `assignment.mode = candidates`; no comment required on approve or reject, no evidence, no due time, no escalation rule. The submit
+finds or creates and publishes it after every check has passed and **before** its transaction opens, because `StartFacts` needs the definition id.
+If it cannot be created or published: 503 `LEAVE_APPROVAL_DEFINITION_UNAVAILABLE`, nothing written. The preview installs nothing; a type that needs no
+approval never asks for it. An existing published definition is used as it is.
+
 **1. Submit.** One transaction writes the request (`SubmissionKey` unique) with its `StartFacts`, every affected balance row and the
 employee lock. If the commit answer is lost: 503 `LEAVE_SUBMIT_OUTCOME_UNKNOWN`; the browser repeats with the same key and gets one request
 and one reservation. The key is looked up inside the caller's own requests after the same access checks; the same key with other
@@ -465,6 +510,15 @@ block a replay. `GetActiveByInstanceIdAsync` must not be used in step c, because
 **5. Finalize** (`Pending` + `Started`; sweep job and every read of the request — employee, approver, HR): `Completed`/`Approved` →
 `Approved`; `Rejected` → `Rejected`, reject code stored, days released; `Cancelled`/`TimedOut` → the stored intent decides:
 `cancel` or `cancel-by-hr` → `Cancelled`, otherwise `Withdrawn`; days released once. Only the instance of the current key is read.
+
+**5a. Information requested.** Leave offers no "request info". It can still arrive, from the card (until P-5) or from MOD-0023's own page; the task is then
+`WaitingEvidence`. The request stays `Pending` and `Started` with its days held. Reads add `approvalInfoRequested = true` from the open task (one read
+for the whole list, `ListByInstanceIdsAsync`); nothing is stored and MOD-0023's comment is not shown. The employee talks to the approver, or
+cancels, or cancels and asks again. The approver can still approve or reject **on the detail page**: MOD-0023 accepts a decision in this state
+(`WorkflowTaskTransitionSupport.IsDecidable`), only the card shows "Approve" disabled.
+
+**5b. Deciding on the detail page.** `GET /requests/{id}` gives the id of the open approval task only to a person who may decide it. The page calls
+MOD-0023's endpoint with that id, a key made once per click, and the reason code: `LEAVE_APPROVED`, or one of the reject list. It never sends a comment.
 
 **6. Re-check** (`Pending` + `Unconfirmed` or `NeedsReconciliation`; same places, and HR's `POST …/recheck`). It only reads MOD-0023.
 
@@ -525,8 +579,18 @@ that needs no approval is `Approved` at submit with `WorkflowStartState = NotNee
 
 - **Tab row (K-İ21).** Order: "My leave", "Approvals", "All requests", "Leave entitlements and balances". One shared partial draws it on
   `/Leave` and `/Leave/Entitlements`. A tab is drawn only when the caller holds its key (`leave.approvals.read`,
-  `leave.admin-requests.read`, `leave.entitlements.read`); with one tab left the row is not drawn. Types and Settings are not in this row.
-- Menu names come from `Nav.Module.LEAVE` and `Nav.Page.{code}` in 7 languages, under the existing `Nav.Domain.HUMANCAPITAL`.
+  `leave.admin-requests.read`, `leave.entitlements.read`); with one tab left the row is not drawn. Types and Settings are not in this row. Each screen
+  slice adds its own tab, so no tab leads to a page that does not exist yet.
+- **When a page enters the manifest.** With the slice that brings its first key, hidden from the menu (`IsNavigationVisible: false`, FU01's way), and
+  its own screen slice makes it visible: `LEAVETYPES` DL-1 → DL-14, `LEAVEENTITLEMENTS` DL-2 → DL-15, `MYLEAVE` DL-3 → DL-11, `LEAVESETTINGS` DL-19 → DL-14.
+  `LEAVEDETAIL` comes with DL-3 and stays hidden for good. A key without a page (`leave.types.read`, `leave.sync-runs.read`) is declared under
+  `ApiPermissions`.
+- **Texts that arrive in the same change, in 7 languages,** because shared tests ask for them at once: `Nav.Module.LEAVE` (DL-1); the page's
+  `Help.{code}.Purpose` (`page-help-ledger.test.js` reads hidden pages too; its ledger takes no new row); and the role screen's row name of each new key,
+  `Perm.Entity.` + `TYPES` (DL-1), `ENTITLEMENTS` (DL-2), `REQUESTS` (DL-3), `ADMINREQUESTS` (the first slice with such a key, DL-7), `SYNCRUNS` (DL-16)
+  (`role-assignments-label-ledger.test.js`; `APPROVALS`, `SETTINGS` and every verb are there already). `Nav.Page.{PageCode}` and the other help texts come with
+  the screen. Keys are constants the manifest names directly, because these tests read the source text.
+- Menu names come from `Nav.Module.LEAVE` and `Nav.Page.{PageCode}` in 7 languages, under the existing `Nav.Domain.HUMANCAPITAL`.
 - An approver or HR user also holds `leave.requests.read`, which by itself opens only the own rows.
 
 ### Page Help (UXH-001)
@@ -542,7 +606,7 @@ Keys `Help.{code}.Purpose`, `.Audience`, `.Step{n}`, `.Step{n}Title`, `.Immediat
 | `LEAVETYPES` | define leave types and their rules | HR | 1 Create a type · 2 Set balance, approval and limits · 3 Deactivate instead of delete | yes | `LEAVEENTITLEMENTS`, `LEAVESETTINGS` |
 | `LEAVESETTINGS` | choose who approves for people with nobody above them | HR | 1 Choose a position for each company · 2 Choose the group's fallback · 3 Check who holds them today | yes — for new requests only | `LEAVETYPES` |
 
-Step 5 of `LEAVEENTITLEMENTS` is added with DL-18, "return days" in step 6 of `MYLEAVE` with DL-17.
+The carry-over view and step 5 of `LEAVEENTITLEMENTS` are added with DL-18, "return days" in step 6 of `MYLEAVE` with DL-17.
 
 ## Backend File Convention
 
@@ -586,7 +650,7 @@ components come from the project's own standards (Golden Reference Slim, DataTab
   the start); a live summary from `POST /requests/preview` — counted days, days that do not count with their reason, "before → after"
   per year, the approver and which step found them (manager, manager above, company position, group fallback), "back-dated" label, and the
   reason why sending is not possible; the number of required fields still empty next to the send button. Row actions: cancel, send
-  again. State labels "approval not confirmed" and "being checked".
+  again. State labels "approval not confirmed", "being checked" and "your approver asked for information — talk to them" (DL-12).
 - **Leave**, tab "Approvals" — "waiting for me" and "decided by me"; a row opens the detail.
 - **LEAVEDETAIL** — dates, days, status, sent and decided on, approver, reject reason, cancellation, returned days. An approver also sees the
   person and the remaining days, and has approve and reject with a required reason from the closed list and **no free text**.
@@ -594,7 +658,9 @@ components come from the project's own standards (Golden Reference Slim, DataTab
   confirmed", dates; a label when the company of the record and of the position differ. Actions: cancel with a reason, re-check. Second view
   "affected by a calendar change" with "return N days".
 
-All text from resx in 7 languages (en, tr, fr, es, zh, ar, ru).
+All text from resx in 7 languages (en, tr, fr, es, zh, ar, ru). The Task Center card takes finished text from the server, so its few words come from a
+small 7-language table in the leave module, chosen by the reader's `Accept-Language` (as the e-signature module does); dates and numbers need none.
+`LeaveController` in Web builds every Gateway path with `ProxyPath.TryBuild` (guard `ProxyPathArchitectureGuardTests`).
 
 ## Validation Rules
 
@@ -631,10 +697,11 @@ All text from resx in 7 languages (en, tr, fr, es, zh, ar, ru).
 | carry-over run | once per year, after 31 December | `LEAVE_CARRY_OVER_ALREADY_RUN` / `LEAVE_CARRY_OVER_TOO_EARLY` |
 | carry-over adjust | reason from the list; limit; remaining; floor | `LEAVE_CARRY_OVER_REASON_REQUIRED` / `LEAVE_CARRY_OVER_REASON_INVALID` / `LEAVE_CARRY_OVER_LIMIT_EXCEEDED` / `LEAVE_CARRY_OVER_BELOW_REMAINING` |
 | every write | `expectedVersion` | `LEAVE_CONCURRENCY_CONFLICT` |
-| service not reachable | nothing written | `LEAVE_EMPLOYEE_SERVICE_UNAVAILABLE` / `LEAVE_ORGANISATION_UNAVAILABLE` |
+| service not reachable, or the approval definition cannot be installed | nothing written | `LEAVE_EMPLOYEE_SERVICE_UNAVAILABLE` / `LEAVE_ORGANISATION_UNAVAILABLE` / `LEAVE_APPROVAL_DEFINITION_UNAVAILABLE` |
 | commit answer unknown | submit: repeat with the same key; other writes: read again | `LEAVE_SUBMIT_OUTCOME_UNKNOWN` / `LEAVE_WRITE_OUTCOME_UNKNOWN` |
 
-A malformed field answers 400, an unknown id 404, a rule or state conflict 409, a dependency 503.
+A malformed field answers 400, an unknown id 404, a rule or state conflict 409, a dependency 503. Each code of this table is a constant that appears
+with the slice that first produces it, and is measured there (AC-119).
 
 ## Failure Path to Verify
 
@@ -653,7 +720,11 @@ A malformed field answers 400, an unknown id 404, a rule or state conflict 409, 
 - **HR acts on the own record** → 409, nothing written; in bulk the own row is skipped and named.
 - **Bulk entry stops halfway** → entered rows stay, the repeat skips them.
 - **Return pressed twice**, or the calendar changed back meanwhile → the server counts again; the second press finds nothing to return.
-- **Employee service down** → writes 503, lists still load. **Employment ends before the last day** → `LEAVE_EMPLOYEE_NOT_ACTIVE`.
+- **Employee service down** → writes 503, lists still load. **Employment starts after the first day** → `LEAVE_EMPLOYEE_NOT_ACTIVE`.
+  Known limit: MOD-0251 DL-9 always sends an empty `terminationDate`, so a leave after a planned last day is **not** refused in this version; HR cancels it.
+- **HR changes "reduces balance" while the first entitlement of the type is entered** → one of the two is refused.
+- **The approver asks for information** → days stay held, the employee sees it, the approver can still decide.
+- **HR has no right to read companies, or MDM is down** → the setting is not saved and the answer says that it could not be checked.
 - **Nobody above the person** → the company's position; not chosen, vacant, archived, or held only by the person → the group's fallback; that
   too without another person → `LEAVE_NO_APPROVER`. Never approved automatically.
 - **The approver setting changes, or the employee changes company, while a request is pending** → its approvers stay.
@@ -781,7 +852,7 @@ it becomes complete, and earlier slices show their own part. AC-1…AC-60 keep t
 - [ ] AC-3 (zorunlu) — [DL-8] An employee sees only own requests and balance; an approver only requests they may decide or decided; HR with `leave.admin-requests.read` every request of the tenant.
 - [ ] AC-4 (zorunlu) — [DL-1] `health` cannot be set through the API or a seed: 400 `LEAVE_TYPE_CATEGORY_LOCKED`.
 - [ ] AC-5 (zorunlu) — [DL-9] The request API accepts no free text and no document; card title, subtitle and labels, e-mail, notification payload and the business part of audit events carry only the fields of §Runtime Constraints 6 and never a person's name.
-- [ ] AC-6 (zorunlu) — [DL-3] Weekends and public holidays do not count, a half holiday counts 0.5; a half-day request is accepted only for one day.
+- [ ] AC-6 (zorunlu) — [DL-3] Weekends and public holidays do not count, a half holiday on a working day counts 0.5; a half-day request is accepted only for one day.
 - [ ] AC-7 (zorunlu) — [DL-3] A pending request holds its days; remaining = entitled + opening + carried over − reserved − taken − carried out; more than remaining → 409 `LEAVE_BALANCE_INSUFFICIENT`; two submits at once never make it negative.
 - [ ] AC-8 (zorunlu) — [DL-3] An overlapping pending or approved request of the same person → 409 `LEAVE_REQUEST_OVERLAP`.
 - [ ] AC-9 (zorunlu) — [DL-5] Approval runs through MOD-0023; the approver is found in the order of §Runtime Constraints 12, never the person; nobody → 409 `LEAVE_NO_APPROVER` and nothing written; a type that needs approval is never approved automatically.
@@ -790,7 +861,7 @@ it becomes complete, and earlier slices show their own part. AC-1…AC-60 keep t
 - [ ] AC-12 (zorunlu) — [DL-3] A request keeps its type snapshot; later changes of the type or the entitlement do not change an approved or past request.
 - [ ] AC-13 (zorunlu) — [DL-18] Remaining days up to the type's limit move to the next year once per year, all of them when the limit is empty; an adjust needs a reason from the list (`LEAVE_CARRY_OVER_REASON_REQUIRED` / `LEAVE_CARRY_OVER_REASON_INVALID`).
 - [ ] AC-14 (zorunlu) — [DL-3] Employee service unreachable → submit and entitlement writes 503 `LEAVE_EMPLOYEE_SERVICE_UNAVAILABLE`, nothing written; reads work as §Runtime Constraints 4 says.
-- [ ] AC-15 (zorunlu) — [DL-4] The adapter is tested against the frozen contract version on both sides; an unknown contract version is refused.
+- [ ] AC-15 (zorunlu) — [DL-4] The adapter is tested against a stored example of MOD-0251 DL-9's answer with exactly its fields; an answer without `employeeId`, `personId`, `status`, `activeAsOf` or `legalEntityId`, or with an unknown `status`, → 503 `LEAVE_EMPLOYEE_SERVICE_UNAVAILABLE`, nothing written. The producer's test is MOD-0251's.
 - [ ] AC-16 (zorunlu) — [DL-16] Every sync run writes a `LeaveSyncRun` with its counts, visible to `leave.sync-runs.read`.
 - [ ] AC-17 (zorunlu) — [DL-1] A test reads this pack's command list from the module's code and fails when a write command has no business event of §Audited Events; it runs in every later slice; each slice shows its own events written exactly once with the listed fields.
 - [ ] AC-18 (zorunlu) — [DL-15] `verify_datatable_page.py` passes for `LeaveTypes`, `LeaveEntitlements` and `Leave` with the pack's `data_mode`; every `.cshtml` writes the layout explicitly.
@@ -838,7 +909,7 @@ it becomes complete, and earlier slices show their own part. AC-1…AC-60 keep t
 - [ ] AC-60 (zorunlu) — [DL-1] A type's category cannot be changed (400 `LEAVE_TYPE_CATEGORY_LOCKED`); an unknown commit on another write → 503 `LEAVE_WRITE_OUTCOME_UNKNOWN`; another tenant's type id → 404 `LEAVE_TYPE_NOT_FOUND`.
 - [ ] AC-61 (zorunlu) — [DL-1] A type stores `Unit = day`; `hour` or a changed unit → 400 `LEAVE_TYPE_UNIT_UNSUPPORTED`.
 - [ ] AC-62 (zorunlu) — [DL-1] `MaxDaysPerRequest` accepts empty, 0.5 and 365 and refuses 0, 0.3 and 365.5 with `LEAVE_TYPE_MAX_DAYS_INVALID`; an unpaid type cannot reduce the balance.
-- [ ] AC-63 (zorunlu) — [DL-1] Every key a leave endpoint names is declared in the leave manifest with a page or action, in the same change; a test compares both lists and goes red when one is missing.
+- [ ] AC-63 (zorunlu) — [DL-1] Every key a leave endpoint names declared in the leave manifest with a page, an action or under `ApiPermissions`, in the same change; a test compares both lists and goes red when one is missing.
 - [ ] AC-64 (zorunlu) — [DL-2] `ReducesBalance` of a type with an entitlement cannot change: 409 `LEAVE_TYPE_REDUCES_BALANCE_LOCKED`; without one it can.
 - [ ] AC-65 (zorunlu) — [DL-2] The opening carry-over adds to the remaining days; above the type's limit → `LEAVE_OPENING_OVER_LIMIT`; with a row of the previous year → `LEAVE_OPENING_NOT_ALLOWED`.
 - [ ] AC-66 (zorunlu) — [DL-2] Bulk entry for a list with a new, an already entered, an inactive and the caller's own employee enters only the first and names the reason of each other; existing values stay; a repeat enters nothing twice; 201 people → `LEAVE_BULK_SIZE_INVALID`.
@@ -860,11 +931,11 @@ it becomes complete, and earlier slices show their own part. AC-1…AC-60 keep t
 - [ ] AC-82 (zorunlu) — [DL-5] A chosen position of another company works; its holders see only the requests they may decide.
 - [ ] AC-83 (zorunlu) — [DL-5] A pending request keeps its approvers after the setting changes or the employee moves to another company; the next request follows the new setting and company.
 - [ ] AC-84 (zorunlu) — [DL-5] Employee record and seat name different companies → approver and calendar follow the seat, both companies are stored, the request is not stopped.
-- [ ] AC-85 (zorunlu) — [DL-5] The approver's card shows type, dates, days and the remaining days after this request, and no name in title, subtitle or labels; a reader who may not decide gets no remaining days.
+- [ ] AC-85 (zorunlu) — [DL-5] The approver's card shows type, dates, days and the remaining days after this request, and no name in title, subtitle or labels, in the reader's language; a reader who may not decide gets no remaining days.
 - [ ] AC-86 (zorunlu) — [DL-5] A reject with a listed code stores it and shows it to the employee; any other code is stored as `UNSPECIFIED`; MOD-0023's comment is never copied.
 - [ ] AC-87 (zorunlu) — [DL-8] HR's cancel of a pending request sends no start; an open task is cancelled under HR's own key, a half start is closed; with no instance nothing is released, the intent `cancel-by-hr` waits, is not replaced by the employee's later action and completes on a later closed re-read.
 - [ ] AC-88 (zorunlu) — [DL-8] HR cannot cancel or re-check the own request (`LEAVE_OWN_RECORD_FORBIDDEN`); two HR users at once → one change, one current-state answer.
-- [ ] AC-89 (zorunlu) — [DL-9] Each event reaches exactly the recipients of §Notifications, once per submission; a request whose start was never confirmed sends nobody a cancellation; a failing mail service does not change the leave.
+- [ ] AC-89 (zorunlu) — [DL-9] Each event except `leave.request.daysreturned` (AC-105) reaches exactly the recipients of §Notifications, once per submission; a request whose start was never confirmed sends nobody a cancellation; a failing mail service does not change the leave.
 - [ ] AC-90 (zorunlu) — [DL-9] A leave without approval tells the line manager without a name; the manager opens the detail and sees the name; another manager gets 404; without a manager nothing is sent and the leave stands.
 - [ ] AC-91 (zorunlu) — [DL-11] "My leave" shows a card per type for the chosen year and the list; the new-request form shows the half-day choice at once, the live summary, the approver with the step that found them and the number of empty required fields; each blocking rule has its own sentence, "Nobody can approve this. Contact HR." for `LEAVE_NO_APPROVER`.
 - [ ] AC-92 (zorunlu) — [DL-11] A user whose account is not linked sees that in words and no form; a second click on "Send" while sending does nothing.
@@ -885,10 +956,21 @@ it becomes complete, and earlier slices show their own part. AC-1…AC-60 keep t
 - [ ] AC-107 (zorunlu) — [DL-18] A row whose next year already has an opening carry-over is skipped and counted in the run's result.
 - [ ] AC-108 (zorunlu) — [DL-8] An HR user with every HR key but no linked account is refused with 409 `LEAVE_OWN_RECORD_UNVERIFIED` on HR cancel and re-check, and nothing changes; after the link the same act works; lists, types and settings work without a link.
 - [ ] AC-109 (zorunlu) — [DL-11] After a Platform start the old page "Time, Attendance & Leave" is in no tenant's menu, while its address, keys and data are unchanged; "Leave" is in the menu for a user with `leave.requests.read`.
+- [ ] AC-110 (zorunlu) — [DL-3] A half holiday counts 0 on a Saturday, on a day of the person's own weekend and on a day another entry closes fully, and 0.5 on a working day; a half-day request on such a Saturday → `LEAVE_NO_WORKING_DAY`; sabotage evidence: without the P-6 field the Saturday counts 0.5.
+- [ ] AC-111 (zorunlu) — [DL-5] The first submit of a tenant installs and publishes one definition as §Approval Protocol 0 says and the next ones reuse it; two first submits at once leave one definition; if it cannot be installed → 503 `LEAVE_APPROVAL_DEFINITION_UNAVAILABLE`, no request and no held day; the preview installs nothing.
+- [ ] AC-112 (zorunlu) — [DL-5] After "request info" the request stays `Pending` with its days held, the answers to the employee and the approver say `approvalInfoRequested` without MOD-0023's comment, and an approve or a reject by the approver through MOD-0023's endpoint is accepted and applied once.
+- [ ] AC-113 (zorunlu) — [DL-12] In that state the employee reads in the list and on the detail page that the approver asked for information, and can cancel; the approver decides on the detail page.
+- [ ] AC-114 (zorunlu) — [DL-19] An HR user without `mdm.legal-entities.read`, and an unreachable MDM, both → 503 `LEAVE_COMPANY_CHECK_UNAVAILABLE`, nothing written; an unknown or inactive company → `LEAVE_COMPANY_INVALID`.
+- [ ] AC-115 (zorunlu) — [DL-1] The module name, the purpose text of every page in the manifest and the role screen's row name of every key exist in 7 languages in the change that adds them; a page without its screen is not in the menu; `page-help-ledger.test.js`, `role-assignments-label-ledger.test.js` and `NavManifestL10nGuardTests` stay green without a new row in a ledger or an exception list. It runs in every later slice.
+- [ ] AC-116 (zorunlu) — [DL-5] What DL-3 shows with a pending request written by the test is shown again through the API with a type that needs approval: the days are held, an overlap is refused, too many days are refused.
+- [ ] AC-117 (zorunlu) — [DL-2] The first entitlement of a type and a change of its `ReducesBalance` at the same time: exactly one succeeds, the other → 409 `LEAVE_CONCURRENCY_CONFLICT` or `LEAVE_TYPE_REDUCES_BALANCE_LOCKED` / `LEAVE_ENTITLEMENT_TYPE_INVALID`; no entitlement of a type that does not reduce the balance exists.
+- [ ] AC-118 (zorunlu) — [DL-16] AC-67, AC-90, AC-95, AC-98 and AC-100 are shown again with the synchronised employees instead of test data; a hired person who has not started is not in the missing list before the start day and is in it on that day without a change of the record.
+- [ ] AC-119 (zorunlu) — [DL-1] A test reads the reason codes of refused answers from the module's code and fails for one that is not in its copy of §Validation Rules or that no other leave test names; it runs in every later slice, and each slice shows its own codes with the HTTP status of §Validation Rules.
+- [ ] AC-120 (zorunlu) — [DL-16] The card leads to the detail page with one click. Only if the owner chooses route A (O-12): the card of a leave approval has no reject, no "request info" and no note, the server refuses both actions for it, and other approvals keep theirs. With route B the owner's written acceptance of the risk is shown instead.
 
 ## Test Expectations
 
-- **Unit:** validators; day counter (weekend, holiday, half holiday, closure, make-up day, unresolved, 31 December); ledger; approver order with every branch of
+- **Unit:** validators; day counter (weekend, holiday, half holiday, half holiday on a weekend, closure, make-up day, unresolved, 31 December); ledger; approver order with every branch of
   AC-78…AC-84; own-record guard; status × command table.
 - **Integration (Mongo):** tenant isolation, unique indexes, two submits at once, injected failures after the first balance write and at the commit, settle and
   re-check races of §Approval Protocol, bulk and run stopped halfway.
@@ -898,7 +980,10 @@ it becomes complete, and earlier slices show their own part. AC-1…AC-60 keep t
   in Turkish and in Arabic (right to left).
 - **Sabotage evidence** for the guards named in the criteria: each red with the guard removed, green with it.
 - **Build** of Platform, Web and Gateway; `scripts/known_failures.py` on the closing run.
-- Until DL-4 every evidence runs on the fake employee data and says so; it is not evidence of real use.
+- Until DL-4 every evidence runs on the fake employee data and says so; it is not evidence of real use. The **lists** (names, search by name or number, missing
+  list, hire date) run on it until DL-16, which shows them again (AC-118).
+- **Balances in DL-2 and pending requests in DL-3** cannot be made through the API yet (AC-7, AC-8, AC-27): the tests write them with the module's own
+  `LeaveBalanceLedger` and `LeaveRequestWriter`, never straight into the database. DL-5 repeats the pending ones through the API (AC-116).
 
 ## Teslim dilimleri
 
@@ -933,32 +1018,33 @@ origin/main and, in `Diten.Platform`, P-1.
 | Slice | Waits for | Agent hours | Why that much | Criteria |
 |---|---|---|---|---|
 | DL-0 | nothing; code `5bdf42fa4` and a green run (`docs/records/audits/2026-10/hcm-leave-dl0-green-01`) exist. An acceptance record was not found | 0 | done | AC-58 |
-| DL-1 | P-1 | 2–3 | about 25 files; first use of schema, manifest, audit and tests | AC-1, AC-4, AC-17, AC-21, AC-28, AC-60, AC-61, AC-62, AC-63 |
-| DL-2 | DL-1 | 2–3.5 | about 25 files; ledger, floor, bulk result. The employee list comes from the fake until DL-16; in production it is empty until then | AC-27, AC-59, AC-64, AC-65, AC-66, AC-67, AC-68 |
-| DL-3 | DL-2 | 2.5–4 | about 25 files; transaction and race tests cost the time | AC-2, AC-6, AC-7, AC-8, AC-12, AC-14, AC-23, AC-25, AC-33, AC-69, AC-70, AC-71, AC-72, AC-73, AC-74, AC-75 |
-| DL-19 | DL-1 | 1–2 | about 16 files; two small records, one read with names | AC-76, AC-77 |
-| DL-5 | DL-3, DL-19 | 2.5–4 | about 18 files; FU01 pattern, but the company step is new | AC-9, AC-10, AC-41, AC-78, AC-79, AC-80, AC-81, AC-82, AC-83, AC-84, AC-85, AC-86 |
+| DL-1 | P-1 | 2.5–3.5 | about 25 files; first use of schema, manifest, audit and tests; the first texts in 7 languages | AC-1, AC-4, AC-17, AC-21, AC-28, AC-60, AC-61, AC-62, AC-63, AC-115, AC-119 |
+| DL-2 | DL-1 | 2–4 | about 25 files; ledger, floor, bulk result, one race test. The employee list comes from the fake until DL-16; in production it is empty until then | AC-27, AC-59, AC-64, AC-65, AC-66, AC-67, AC-68, AC-117 |
+| DL-3 | DL-2, **P-6** | 2.5–4 | about 25 files; transaction and race tests cost the time | AC-2, AC-6, AC-7, AC-8, AC-12, AC-14, AC-23, AC-25, AC-33, AC-69, AC-70, AC-71, AC-72, AC-73, AC-74, AC-75, AC-110 |
+| DL-19 | DL-1 | 1–2 | about 16 files; two small records, one read with names | AC-76, AC-77, AC-114 |
+| DL-5 | DL-3, DL-19 | 3–4.5 | about 20 files; FU01 pattern, but the company step is new and the definition is installed first | AC-9, AC-10, AC-41, AC-78, AC-79, AC-80, AC-81, AC-82, AC-83, AC-84, AC-85, AC-86, AC-111, AC-112, AC-116 |
 | DL-6 | DL-5 | 2.5–4 | about 12 files; ten race and interruption tests | AC-24, AC-34, AC-37, AC-39, AC-40, AC-42, AC-43, AC-44, AC-48, AC-54, AC-56 |
 | DL-7 | DL-6 | 2–3 | about 10 files; job and race tests | AC-45, AC-46, AC-47, AC-49, AC-50, AC-51, AC-52, AC-53 |
 | DL-8 | DL-7 | 1.5–2.5 | about 12 files; reuses DL-6 | AC-3, AC-11, AC-29, AC-35, AC-36, AC-38, AC-87, AC-88, AC-108 |
-| DL-9 | DL-8 | 1.5–2.5 | about 12 files and 49 templates | AC-5, AC-89, AC-90 |
+| DL-9 | DL-8 | 1.5–2.5 | about 12 files and 49 templates; names from test persons until DL-4 | AC-5, AC-89, AC-90 |
 | DL-10 | DL-1, P-7 | 0.5–1 | one route pair and a real call | AC-22, AC-32 |
 | DL-11 | DL-6, DL-10 | 2–3.5 | about 20 files with 7 languages; the form is the largest screen part. Also hides the old menu entry (one line) | AC-91, AC-92, AC-109 |
-| DL-12 | DL-7, DL-11 | 1.5–2.5 | about 14 files | AC-93, AC-94 |
-| DL-13 | DL-8, DL-11 | 1.5–2.5 | about 12 files | AC-95 |
+| DL-12 | DL-7, DL-11 | 1.5–2.5 | about 14 files | AC-93, AC-94, AC-113 |
+| DL-13 | DL-8, DL-11 | 1.5–2.5 | about 12 files; names and search on test data until DL-16 | AC-95 |
 | DL-14 | DL-10, DL-19 | 2–3.5 | two pages, about 28 files with 7 languages | AC-96, AC-97 |
-| DL-15 | DL-2, DL-11 | 2–3.5 | about 18 files; closes the screen checks | AC-18, AC-19, AC-20, AC-31, AC-98, AC-99, AC-100 |
+| DL-15 | DL-2, DL-12, DL-13, DL-14 | 2–3.5 | about 18 files; closes the checks of all five pages, so every other screen comes first; names and lists on test data until DL-16 | AC-18, AC-19, AC-20, AC-31, AC-98, AC-99, AC-100 |
 | DL-4 | P-2 (first two reads), P-3, P-4; DL-5 | 1.5–2.5 | about 12 files; first outgoing service token of Platform | AC-15, AC-101, AC-102 |
-| DL-16 | P-2 (list), P-4; DL-4, DL-13, DL-15 | 1.5–2.5 | about 14 files | AC-16, AC-30, AC-103, AC-104 |
-| DL-17 | DL-13 | 1.5–2.5 | about 14 files with the screen part | AC-105, AC-106 |
+| DL-16 | P-2 (list), P-4; DL-4, DL-9, DL-13, DL-15; with route A of O-12 also P-5 step 1 | 2–3 | about 14 files; repeats five results with real data | AC-16, AC-30, AC-103, AC-104, AC-118, AC-120 |
+| DL-17 | DL-9, DL-13 | 1.5–2.5 | about 14 files with the screen part | AC-105, AC-106 |
 | DL-18 | DL-15 | 2–3 | about 16 files; interruption tests | AC-13, AC-26, AC-55, AC-57, AC-107 |
 
-- **Total: 33.5–55.5 agent hours; without DL-17 and DL-18 30–50.** What waits for nothing but this pack's approval and P-1: DL-1, DL-2, DL-3, DL-19,
-  DL-5, DL-6, DL-7, DL-8, DL-9.
+- **Total: 35–57.5 agent hours; without DL-17 and DL-18 31.5–52.** Not in it, because another module writes them: P-5 and P-6. What waits for nothing but
+  this pack's approval and P-1: DL-1, DL-2, DL-19. With P-6 also DL-3, DL-5, DL-6, DL-7, DL-8, DL-9.
 - **Basis.** Not measured for leave. In git, FU01's four main deliveries (44–102 files, 2,400–7,500 lines each, 2026-09-29/30) landed 2–4 hours after
   the previous commit, and their correction rounds took 0.5–3 hours more. Leave slices are about a quarter to a half of that size. Included: writing,
   build, own tests, one correction round. Not included: independent review, owner answers, merge, waiting for another module.
-- **Real use on 10 January** needs DL-4 and DL-16, so P-2, P-3 and P-4 decide the date. Without them the module can be shown only on made-up employee data.
+- **Real use on 10 January** needs DL-4 and DL-16, so P-2, P-3 and P-4 decide the date. P-2 is not 3–5 hours away: MOD-0251 DL-9 comes last in that pack, after
+  its DL-1…DL-8 and their own prerequisites. Until then the module can be shown only on made-up employee data.
 - **Order of the last two.** DL-17 is the last slice of the 10 January work; if time is short it comes right after (K-İ24). DL-18 is first needed in
   January 2028 and is not part of the 10 January work.
 - The two old work-package drafts for DL-1 and DL-2 (`work-packs/hcm-leave/`) follow revision 10 and must be rewritten before use.
@@ -971,12 +1057,21 @@ origin/main and, in `Diten.Platform`, P-1.
 - [x] Lookup decision (§13.1): no `/api/lookups/{key}`; closed lists are module enums; types from this module; companies from MDM; positions from MOD-0288
 - [x] Page help per page code (UXH-001); data mode per DataTable
 - [ ] Independent review of this version and a new approval row (CT-APR-01, CT-APR-02)
-- [ ] P-1: XMC-001 consent, given with the approval word (§Repo Scope)
-- [x] The owner's decisions for all slices are in (K-İ1…K-İ28); what is left in §Open Questions stops no slice
+- [ ] P-1 and P-6: XMC-001 consent, given with the approval word (§Repo Scope)
+- [x] The owner's decisions for all slices are in (K-İ1…K-İ28); of what is left in §Open Questions only O-12 stops a slice (DL-16)
 - [ ] Registry, domain-config and queue rows of the new slices
 
 ## Implementation Notes
 
+- **Revision 13 (2026-12-24), review findings.** Each was checked in code first; all sixteen hold.
+  F-84 half holiday on a weekend → P-6, DL-3, AC-110. F-85 approval definition → §Approval Protocol 0, AC-111. F-86 company check → the calendar's
+  three-way validator, AC-114. F-87 card → P-5 rewritten in two steps, O-12. F-88 information requested → §Approval Protocol 5a, AC-112, AC-113. F-89 texts and
+  hidden pages → §Layout & Shell Contract, AC-115. F-90 shared tests → one is in scope; the other needs more than added lines, so the module avoids
+  touching it. F-91, F-94 test data → §Test Expectations, AC-116, AC-118. F-92 → DL-15 waits for the other screens. F-93 → `CONTRACT_VERSION` removed, AC-15,
+  P-2. F-95 → `HasEntitlements`, AC-117. F-96 → `activeAsOf`, known limit in §Failure Path to Verify. F-97 → P-2, §Slice Notes. F-98 → RCS-001 class, R-10. F-99 → AC-119.
+- **Found by the author in the same pass:** the role screen's row names (`role-assignments-label-ledger.test.js`); the optional note on approve and delegate;
+  a failing resolver that would bring closed buttons back; `TENANT_MISMATCH`, which no answer can produce; a start day that passes without a record change; the
+  language of the card; switching on the jobs; the approval task id for the detail page; DL-17 waiting for DL-9.
 - **Revision 12 (2026-12-24)** works in K-İ22…K-İ28 and checks the "today" claims of DL-1, DL-2, DL-3 and DL-19 in code again. Corrected: revision 11 said a
   `leave.*` key sent before the manifest becomes a platform-admin key; the code gives that scope only to `platform.*` and `reference-data`.
 - **The group's fallback (K-İ19)** is our own design. A comparison made after the acceptance found companies as a condition in other products, but no exact
@@ -1003,7 +1098,7 @@ origin/main and, in `Diten.Platform`, P-1.
 | Open questions on the account link, the service identity, the day boundary | answered: MOD-0360; service token; tenant time zone |
 | `Escalated` start recovery through MOD-0023's own sweep job | not needed for correctness; off by default there |
 | Prototype: person switcher, "try this" notes, holiday list on the settings page | test aids; the calendar has its own pages in MOD-0362 |
-| Prototype: buttons in the Task Center with a reason list | comes with P-5 (K-İ23); until then the detail page does it |
+| Prototype: buttons in the Task Center with a reason list | comes with P-5 step 2 (K-İ23); until then the detail page does it (O-12) |
 
 ## Follow-up Items
 
@@ -1026,13 +1121,13 @@ origin/main and, in `Diten.Platform`, P-1.
 
 ### For the owner
 
-No open question stops a slice. Answered on 2026-12-24 and worked in: K-İ22…K-İ28 (revision 11's O-1…O-8 and O-10).
+**O-12 waits for the owner's decision**; it stops only DL-16, the last slice before real use. Answered on 2026-12-24 and worked in: K-İ22…K-İ28 (revision 11's O-1…O-8 and O-10).
 
 | # | Question | Recommendation | Needed before |
 |---|---|---|---|
 | O-9 | Monitoring of the employee sync has no screen | support reads it through the endpoint; a screen only if it is missed | — |
 | O-11 | Send the Blueprint change request? The draft `hcm-leave-mcr-draft-01.md` must first get the Settings page, the new name "Leave entitlements and balances" and the tab order (CT's work, not a slice) | send it when corrected | — |
-| O-12 | MOD-0024's consent for the closed reject list on the Task Center card (P-5) | ask it together with MOD-0251's Ö-8 | P-5 |
+| O-12 | **Waiting for the owner.** The Task Center card until the closed list is there (§Task Center card). K-İ23 rested on "the same change as Ö-8"; the code does not bear that out. Route A: close reject, "request info" and the notes on the leave card. Route B: accept the risk in writing. Either way MOD-0024's consent is asked for what is built | route A | DL-16 |
 
 ### For Legal and HR
 
@@ -1061,3 +1156,4 @@ No open question stops a slice. Answered on 2026-12-24 and worked in: K-İ22…K
 | R-7 | a change goes to the owning module's pack first | DL-0's enrolment was proposed here | `hcm-leave-xmc001-authservice-consent-01.md` |
 | R-8 | AUD-001: a refused command is recorded | a validator refusal is not, because validation runs before audit | Platform's pipeline order |
 | R-9 | PKS-001 §4: one owner row per namespace | `leave.*` has none yet | requested 2026-10-31 |
+| R-10 | RCS-001 §2 and §6: an İKİSİ DE code is proposed by the shared service, and the rule's §3 table has a row for it | `LeaveType.Code` is typed by HR without a proposal; no row in §3 yet (a protected file) | §Entity Fields; the owner accepts it with the approval word, the row is a separate change |
