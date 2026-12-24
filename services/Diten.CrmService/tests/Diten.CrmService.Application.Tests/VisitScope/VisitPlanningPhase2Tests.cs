@@ -306,7 +306,7 @@ public sealed class VisitPlanningPhase2Tests
         var provinceAccount = t.Account("İl Klinik", t.Istanbul);
         t.Account("Ankara Klinik", t.Ankara);
 
-        var handler = new GetAccountListHandler(TenantCtx(), t.Accounts, t.AccountAssignments, t.Models, t.Nodes, new InMemoryAccountContactLinks(), new InMemoryContacts());
+        var handler = new GetAccountListHandler(TenantCtx(), t.Accounts, t.AccountAssignments, t.Models, t.Nodes, new InMemoryAccountContactLinks(), new InMemoryContacts(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var page = await handler.Handle(new GetAccountListQuery(null, 1, 25, TerritoryNodeId: t.Istanbul.ToString()), default);
 
         Assert.Equal(

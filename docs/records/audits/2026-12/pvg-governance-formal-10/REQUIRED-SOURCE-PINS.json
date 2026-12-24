@@ -1,0 +1,23 @@
+[
+  {
+    "id": "R4",
+    "path": "execution/portfolio/delivery-capability-packs/DCP-004-open-decision-records-2026-08-09.md",
+    "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+    "sha256": "22eadb2399c802469aa782f95c74fc99fe9f60bd09ba37aeb019162c8f7499af",
+    "bytes": 14785
+  },
+  {
+    "id": "R5",
+    "path": "docs/records/audits/2026-10/pvg-m1-01-discovery-01/RECORD.md",
+    "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+    "sha256": "0f4f62405a0b4a0b84d6aca4645c7858612b32fe09b70f4486f2b7e4750da911",
+    "bytes": 7226
+  },
+  {
+    "id": "R10",
+    "path": "docs/reference/blueprint/System Capability & Implementation Blueprint - master 8.8.xlsx",
+    "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+    "sha256": "edbcb725848f7fe5ee3f143eee3285fd798d9204b4a013c27f704d69fc1a5939",
+    "bytes": 2352411
+  }
+]

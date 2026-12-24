@@ -19,6 +19,17 @@ public interface IContactRepository
         Guid tenantId, string? search, int page, int pageSize, string? sortBy, string? sortDir,
         IReadOnlyCollection<string>? statuses, IReadOnlyCollection<string>? contactTypes, CancellationToken cancellationToken);
 
+    /// <summary>MOD-0149-FU02 (§4.3) — the same list plus the caller's ROW VISIBILITY as a contact-id scope
+    /// (<c>_id $in</c>, ANDed onto the tenant filter). Null = no row filter (the contact read-all key with a tenant-wide
+    /// company scope: today's query); an EMPTY set = no visible contact, answered without a query (zero rows,
+    /// <c>UnfilteredTotal = 0</c>). <c>UnfilteredTotal</c> is the scoped count (tenant + scope; search and chips ignored).
+    /// The default refuses: only the Mongo repository answers it.</summary>
+    Task<(IReadOnlyList<Contact> Items, long Total, long UnfilteredTotal)> ListAsync(
+        Guid tenantId, string? search, int page, int pageSize, string? sortBy, string? sortDir,
+        IReadOnlyCollection<string>? statuses, IReadOnlyCollection<string>? contactTypes,
+        IReadOnlyCollection<Guid>? contactIdScope, CancellationToken cancellationToken)
+        => throw new NotSupportedException("This repository does not support the contact row filter.");
+
     /// <summary>WP-VP-2B (R2) — the ids of the tenant's SOFT-DELETED contacts (a link to one is not an active contact).
     /// The default answers "none" for alternate implementations; production reads the ids only.</summary>
     Task<IReadOnlyCollection<Guid>> ListDeletedIdsAsync(Guid tenantId, CancellationToken cancellationToken)

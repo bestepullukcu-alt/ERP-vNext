@@ -1,0 +1,28 @@
+{
+  "name": "mod0231-require",
+  "source_commit": "a556c652c9c96920897f42ac528d4206d4aa371f",
+  "status": "ROOT-STOPPED-INCOMPLETE",
+  "actual_exit": null,
+  "gate_verdict": null,
+  "argv_plan": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "scripts/ct_queue.py",
+    "require",
+    "PVG-M1-04",
+    "--queue",
+    "pvg",
+    "--in-force"
+  ],
+  "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "started_at_utc": null,
+  "ended_at_utc": null,
+  "stdout": null,
+  "stderr": null,
+  "reason": "Root prerequisite fail-fast plan change; first require started but final outputs/exit were not captured",
+  "before": null,
+  "after": null,
+  "capture_limit": "require-specific before/start/after and stdout/stderr completion were held in helper memory, lost on Root stop; initial/final source context is separate; no reconstructed times/snapshots"
+}

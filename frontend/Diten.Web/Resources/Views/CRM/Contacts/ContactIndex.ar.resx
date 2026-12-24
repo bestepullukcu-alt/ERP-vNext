@@ -175,4 +175,6 @@
   <data name="Weekday_friday" xml:space="preserve"><value>الجمعة</value></data>
   <data name="Weekday_saturday" xml:space="preserve"><value>السبت</value></data>
   <data name="Weekday_sunday" xml:space="preserve"><value>الأحد</value></data>
+  <data name="VisibilityNoTerritory" xml:space="preserve"><value>ليس لديك تعيين منطقة حالي، لذلك لا تُعرض أي سجلات. اطلب من مديرك أن يعيّن لك منطقة.</value></data>
+  <data name="VisibilityTenantWide" xml:space="preserve"><value>تعذّر تحديد نطاق شركتك (ليس لديك منصب أساسي، أو منصبك غير مرتبط بأي شركة، أو شركتك غير موجودة في البيانات الرئيسية، أو مجموعة شركاتك ليس لها بلد صالح)، لذلك تُعرض جميع سجلات المستأجر. اطلب من المسؤول لديك استكمال بيانات منصبك وشركتك.</value></data>
 </root>

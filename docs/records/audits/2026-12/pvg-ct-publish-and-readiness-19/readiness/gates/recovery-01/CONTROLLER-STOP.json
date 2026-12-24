@@ -1,0 +1,22 @@
+{
+  "recorded_at_utc": "2026-12-23T09:16:47.065349+00:00",
+  "root_plan_change": "fail fast after prerequisite/history GitHub lookup missing; stop own unfinished read-only measurement, no second require",
+  "session_id": 96571,
+  "controller_action": "write_stdin Ctrl-C",
+  "controller_response": {
+    "chunk_id": "f0241d",
+    "wall_time_seconds": 0.0089944,
+    "exit_code": 1,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "target_gate_actual_exit": null,
+  "target_gate_result": "unknown; stdout/stderr completion not captured; not timeout or gate1",
+  "post_stop_process_check": {
+    "method": "elevated read-only Win32_Process CIM matching own helper path or python ct_queue.py",
+    "actual_exit": 0,
+    "matching_python_processes": 0,
+    "only_result": "query pwsh process28684; no helper/ct_queue python",
+    "stop_process_used": false
+  }
+}

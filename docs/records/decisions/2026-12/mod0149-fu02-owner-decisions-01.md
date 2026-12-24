@@ -1,9 +1,9 @@
 ---
-status: kayıt — K-VIS-1…K-VIS-7 karara bağlandı (2026-12-12); OD-1 ve OD-2 karara bağlandı (2026-12-15); OD-3…OD-14 CT önerileriyle karara bağlandı (2026-12-15); tur 1 bulguları F-2 ve F-4 karara bağlandı (2026-12-15, CT önerisi aynen); OD-11 Auth sahibinin XMC-001 izni verildi (2026-12-15); OD-11b Auth test dosyası izni verildi (2026-12-17)
+status: kayıt — K-VIS-1…K-VIS-7 karara bağlandı (2026-12-12); OD-1 ve OD-2 karara bağlandı (2026-12-15); OD-3…OD-14 CT önerileriyle karara bağlandı (2026-12-15); tur 1 bulguları F-2 ve F-4 karara bağlandı (2026-12-15, CT önerisi aynen); OD-11 Auth sahibinin XMC-001 izni verildi (2026-12-15); OD-11b Auth test dosyası izni verildi (2026-12-17); OD-11c üç mevcut Auth test dosyası izni verildi (2026-12-23)
 opened: 2026-12-12
 module: MOD-0149
 work_package: MOD-0149-FU02 (CRM Account and Contact Row Visibility) — taslak paket `execution/domains/commercial-suite/module-packs/MOD-0149-FU02-crm-account-contact-row-visibility.md`
-decision_ids: K-VIS-1…K-VIS-7 (KARAR 2026-12-12); OD-1, OD-2 (KARAR 2026-12-15); OD-3…OD-14 (KARAR 2026-12-15, CT önerisi aynen); tur 1 F-2, F-4 (KARAR 2026-12-15, CT önerisi aynen); OD-11 (İZİN 2026-12-15, Auth sahibi); OD-11b (İZİN 2026-12-17, Auth sahibi)
+decision_ids: K-VIS-1…K-VIS-7 (KARAR 2026-12-12); OD-1, OD-2 (KARAR 2026-12-15); OD-3…OD-14 (KARAR 2026-12-15, CT önerisi aynen); tur 1 F-2, F-4 (KARAR 2026-12-15, CT önerisi aynen); OD-11 (İZİN 2026-12-15, Auth sahibi); OD-11b (İZİN 2026-12-17, Auth sahibi); OD-11c (İZİN 2026-12-23, Auth sahibi)
 parent_record: yok (canlı bulgudan doğan yeni iş; Faz C kararlarına bağlı değil)
 ---
 
@@ -179,3 +179,15 @@ aktardığı cevap: «auth izin verdi». Sonuç:
 2. Tur 3 F-1 bu izinle kapanır (kapanış önerisinin ilk yolu); S-18 ve §5 Testler aynen kalır.
 3. Paket `ready-for-dev` için artık yalnız CT-APR-02 tur 4 kapanışını, CT-APR-01 onay satırını ve sahibin `ready-for-dev`
    kararını bekler.
+
+## OD-11c — üç mevcut Auth test dosyası izni (2026-12-23)
+
+CT incelemesi, OD-11'in iki izin satırının üç mevcut Auth testinin beklentisini değiştirdiğini ölçtü; OD-11 ve OD-11b bu
+dosyaları kapsamıyordu. Soru Beste üzerinden Auth sahibine iletildi. Beste'nin aktardığı cevap: «Evet, güncelleyebilirsiniz.
+Yalnız bu üç test dosyası ve iki onaylı izin satırının sonucu olan değişiklikler; üretim kodu yok.»
+
+Kapsam (`services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/` altında):
+
+1. `Authorization/permission-scope-baseline.csv` — iki satır, kiracı kapsamı;
+2. `Roles/SupplierPortalExplicitGrantPermissionTests.cs` — sayı 15 → 17;
+3. `Users/AccountKindTests.cs` — sayı 15 → 17, iki anahtar adıyla ölçülür.

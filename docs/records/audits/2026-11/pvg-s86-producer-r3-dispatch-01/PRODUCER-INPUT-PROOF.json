@@ -1,0 +1,273 @@
+{
+  "utc": "2026-11-26T11:01:37.293989+00:00",
+  "kind": "final P3 source-only negative input and operator interface binding; no actual RED",
+  "verdict": "UYGUN for exact source/input interface, not execution or RED meaning",
+  "reviewer": "/root/pvg_s86_r2_review",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "P": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+  "producer_sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+  "producer_blob": "3d936bcdcdba2d77734c34345201a8387eec6f01",
+  "candidate": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R3-01\\measure-native.ps1",
+    "sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+    "bytes": 104692
+  },
+  "M": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+  "M_tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+  "M2": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+  "manifest": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R3-20261126-01\\MANIFEST.json",
+    "sha256": "3f5e6ccf4aa8adc462491a8db3befa3f9fe8580f47aae084cce350e70e59be02",
+    "bytes": 3514
+  },
+  "four_actual_input_pins": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R3-20261126-01\\missing.json",
+      "sha256": "1f4e9f0d8a9f27b3a757aabad980e5230ac8cbb203a438ae60df176492e2f39b",
+      "bytes": 20,
+      "case": "missing",
+      "expected_exit": 11,
+      "expected_assertion": "MISSING_CRITICAL_OBSERVATION",
+      "not_executed": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R3-20261126-01\\pid.json",
+      "sha256": "0c0402a92ce9167abe3c09c5b8f2d6852fa68a3e6869bc53d43cea27bf7d22a5",
+      "bytes": 2479,
+      "case": "pid",
+      "expected_exit": 12,
+      "expected_assertion": "LISTENER_OWNER_MISMATCH",
+      "not_executed": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R3-20261126-01\\gateway.json",
+      "sha256": "8ab121f78b771587d96fa59daab9cc0bf0b6693f67e30f400f9cae7181f09423",
+      "bytes": 191,
+      "case": "gateway",
+      "expected_exit": 13,
+      "expected_assertion": "GATEWAY_TWO_401_EQUAL_BYTES",
+      "not_executed": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R3-20261126-01\\options.json",
+      "sha256": "f266c2f2628ff291067961728ea13088904306107fac795461cd30b2f07b0d27",
+      "bytes": 246,
+      "case": "options",
+      "expected_exit": 14,
+      "expected_assertion": "OPTIONS_MEMBERS_VALUES_ORDER",
+      "not_executed": true
+    }
+  ],
+  "pid_baseline_candidate_differences": [
+    {
+      "path": ".listeners[0].owner",
+      "a": 15000,
+      "b": 15001
+    }
+  ],
+  "pid_R2_to_R3_path_only_rebinding": [
+    {
+      "path": ".baseline.cimArgs[1]",
+      "a": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-m\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll",
+      "b": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll"
+    },
+    {
+      "path": ".baseline.dll",
+      "a": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-m\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll",
+      "b": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll"
+    },
+    {
+      "path": ".candidate.cimArgs[1]",
+      "a": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-m\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll",
+      "b": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll"
+    },
+    {
+      "path": ".candidate.dll",
+      "a": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-m\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll",
+      "b": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll"
+    },
+    {
+      "path": ".identity.argv[0]",
+      "a": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-m\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll",
+      "b": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll"
+    },
+    {
+      "path": ".identity.cwd",
+      "a": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-m\\ERP-vNext-git",
+      "b": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git"
+    }
+  ],
+  "unchanged_other_R2_inputs": {
+    "missing": true,
+    "gateway": true,
+    "options": true
+  },
+  "gateway_decoded_body_sha256": "4fdb4d8e77d1511d18cc892e2ebc8f0e7466b427357464c7d787ee356ba4e9aa",
+  "gateway_decoded_body": "{\"error\":\"synthetic-negative\"}",
+  "options_decoded_object": {
+    "reportTypes": [
+      "Literature",
+      "Other",
+      "Solicited",
+      "Study",
+      "Spontaneous"
+    ],
+    "productRoles": [
+      "Concomitant",
+      "Suspect"
+    ],
+    "unknownCountry": "unknown"
+  },
+  "historical_manifest": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\MANIFEST.json",
+    "sha256": "75633a23d90c15c89ac7c01bab60e84acb36b95fa750e2bc3d91aa387eb7119c",
+    "bytes": 4492
+  },
+  "historical_all_file_pins": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\run-record-v1.json",
+      "sha256": "de987a75a9b5281a43dd052a42b410106bff99ee6b973a57f4ec6fb88d4bb87b",
+      "bytes": 923,
+      "run": "DL8-01",
+      "original_path": "docs/records/audits/2026-11/pvg-dl8-live-02/run-01/run-record-v1.json",
+      "original_ref": "2a1185fd5f64e8131e025911b194a3c85f85e18c"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "run": "DL8-01",
+      "original_path": "docs/records/audits/2026-11/pvg-dl8-live-02/run-01/stderr.txt",
+      "original_ref": "2a1185fd5f64e8131e025911b194a3c85f85e18c"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\stdout.txt",
+      "sha256": "236b6b7f70eddaaac7fae5c677557ffcb1df31433c3278b0f047f71f94003fb4",
+      "bytes": 3693,
+      "run": "DL8-01",
+      "original_path": "docs/records/audits/2026-11/pvg-dl8-live-02/run-01/stdout.txt",
+      "original_ref": "2a1185fd5f64e8131e025911b194a3c85f85e18c"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\run-record-v1.json",
+      "sha256": "35a87c87c05fe997d2c36a92a6f0bd6e1194404a647ffd313055b6db8d722f70",
+      "bytes": 927,
+      "run": "DL4D-01",
+      "original_path": "docs/records/audits/2026-11/pvg-dl4d-live-02/run-01/run-record-v1.json",
+      "original_ref": "dc74fe66cca0673d9b3bd6aaaf165a2de9adfdd0"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "run": "DL4D-01",
+      "original_path": "docs/records/audits/2026-11/pvg-dl4d-live-02/run-01/stderr.txt",
+      "original_ref": "dc74fe66cca0673d9b3bd6aaaf165a2de9adfdd0"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\stdout.txt",
+      "sha256": "65d200d71a15460c8022e2b39211f4fb6d6fc06fb10e9c35d0b9163c55bb0c16",
+      "bytes": 7365,
+      "run": "DL4D-01",
+      "original_path": "docs/records/audits/2026-11/pvg-dl4d-live-02/run-01/stdout.txt",
+      "original_ref": "dc74fe66cca0673d9b3bd6aaaf165a2de9adfdd0"
+    }
+  ],
+  "historical_actual_records_and_artifact_binding": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\run-record-v1.json",
+      "sha256": "de987a75a9b5281a43dd052a42b410106bff99ee6b973a57f4ec6fb88d4bb87b",
+      "bytes": 923,
+      "run": "DL8-01",
+      "format": "run-record-v1",
+      "source_commit": "2398a90760bebbaeec8ae61fc19015c2eb9f0612",
+      "source_tree": "29161331602025f3367cbb949ff2d5a576e058b4",
+      "exit": 0,
+      "runner": {
+        "path": "scripts/run_record.py",
+        "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf"
+      },
+      "artifacts_verified_against_record": [
+        {
+          "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\stdout.txt",
+          "sha256": "236b6b7f70eddaaac7fae5c677557ffcb1df31433c3278b0f047f71f94003fb4",
+          "bytes": 3693
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\run-record-v1.json",
+      "sha256": "35a87c87c05fe997d2c36a92a6f0bd6e1194404a647ffd313055b6db8d722f70",
+      "bytes": 927,
+      "run": "DL4D-01",
+      "format": "run-record-v1",
+      "source_commit": "2a1185fd5f64e8131e025911b194a3c85f85e18c",
+      "source_tree": "a1112ae03076730874a8d76d6d4ba0075ef87b63",
+      "exit": 0,
+      "runner": {
+        "path": "scripts/run_record.py",
+        "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf"
+      },
+      "artifacts_verified_against_record": [
+        {
+          "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\stdout.txt",
+          "sha256": "65d200d71a15460c8022e2b39211f4fb6d6fc06fb10e9c35d0b9163c55bb0c16",
+          "bytes": 7365
+        }
+      ]
+    }
+  ],
+  "operator": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\run_r3_phase0.py",
+    "sha256": "d803a60c1b95c42eb799c05c8caf45faf3af073b085ca65f9283218170c8a386",
+    "bytes": 7692,
+    "lines": 99,
+    "reviewed_entire_source": true,
+    "executed_by_reviewer": false,
+    "requires_exact_P_H_CLI": true,
+    "future_exact_P_H": [
+      "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+      "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965"
+    ],
+    "child_env_preflight": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R2-CHILD-ENV-PREFLIGHT.json",
+      "sha256": "3ec2f524fd5e8d293d5751ad56f78d5b9041dfa794e3d18932e72f4e5fcf4d58",
+      "bytes": 3433
+    },
+    "receipt_is_read_only_by_operator": true,
+    "first_target_mismatch_stops_after_capture": true
+  },
+  "fresh_state_at_read": {
+    "receipt_directory": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R3-20261126-01",
+    "receipt_entries": 0,
+    "private_parent": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01",
+    "private_entries": 0,
+    "observation_directory": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R3-20261126-01",
+    "observation_directory_exists": false
+  },
+  "source_call_paths": {
+    "common_checks": "1767 Check-Inputs ->1768 Check-Sources, then Evaluate/Red branch1774",
+    "historical": "1623 Run-Red ->1627 immutablehash ->1543 Inspect-Record ->1555 artifact bytes ->1559 actual/expected commit/tree ->1560 SOURCE_FRESHNESS; completed Check-Observation1583 not reached on stale source",
+    "missing": "1589..1591 shape-valid samples ->Required1260..1262 missing1d",
+    "pid": "667..683 baselineCheckListener639..666, onlyowner difference ->candidate mismatch12",
+    "gateway": "1594..1598 valid equal500 inline Base64 ->1281..1282 expected401 pair",
+    "options": "1600..1606 200/object ->1284..1297 valid schema then exact order14",
+    "native_precondition": "only Collect1704..1706 and completed Check-Observation1443; no RED target path executes it",
+    "receipt": "1783 target-only catch ->1787 actual producer receipt,1799 rawexit; driver captures not generates"
+  },
+  "actual_R3_RED_executed": false,
+  "old_R2_RED_reused": false,
+  "native_SDK_or_runtime_executed_by_reviewer": false,
+  "repo_Git_source_ref_mutations": false
+}

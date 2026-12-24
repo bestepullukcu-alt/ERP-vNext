@@ -1,0 +1,24 @@
+PROMPT İNCELEME KAYDI v1
+wp: WP-0230-DL12-SDK-ACQUIRE-02
+prompt: WP-0230-DL12-SDK-ACQUIRE-02 v2.1
+prompt-sha256: e772578fbc7e9a779b8076415126bf9529c13192b4c747b6b464c86ab29d2547
+kaynak-paketi-sha256: 4c883bb62798193556983ca09a9701ed1a8df35b65a042c33c02ca948e3aa173
+yazar: /root/sdk_pinned_document_transport_author_01
+inceleyen: /root/sdk02_transport_dialogue_review_01
+kontrol sözleşme: tamam — docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md:36 ve docs/guides/operations/control-tower-sop.md:1214-1226 actual kapsam değişimini ayrı karara bağlar. Tek-Python/PowerShell-.NET routine HOW yorumu aynı WHAT/A2/slot/caps/noSDK/no-global altında dar teknik refactor olarak değerlendirildi; B2 için waiver değildir.
+kontrol dosyalar: tamam — scripts/prompt_gate.py:1161-1173 formülüyle current74 blob/digest yeniden eşleşti; AGENTS.md §4 protected yolları kapalı tutar. Full SUP13/START13/PAYLOAD13 ve original07 literal-only eşliği, Source05exact9 ve originalA1 gövdeleri mevcut/pinli; runtime/SDK ölçümü yapılmadı.
+kontrol ct-onayı: tamam — docs/guides/operations/control-tower-sop.md:1331-1359 ve execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv kaynakları exact bağımsız review/kapı ayrımını gerektirir. Current annex WP02 PLANNED/futureREADY; normal registered0/DoR/review commit/GO02/actual tool acceptance hâlâ gelecektir; bu satır bunların verildiği iddiası değildir.
+kontrol kabul: tamam — execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md:2699 AC45 açık kalır. Source05 üç unconditional guard tekrar okundu; V/F2OPEN/0pair/0stage korunuyor. Candidate statik profil SDK/compiler/runtime/ürün kabulü değildir.
+kontrol durma: açık — docs/guides/operations/control-tower-sop.md:1226 ve AGENTS.md scope'u büyütmez; START13:292-297,318,327-329 possible-live Python için actual close olmadan own deadline'ı iptal edip owner exit'e gidebiliyor. B2 hard960 lifecycle koşulunu karşılamıyor; UNKNOWN_STOP fiziksel kapanış kanıtı değildir.
+kontrol risk: açık — .antigravity/rules/configuration-safety.md:7-8 fail-fast ve docs/guides/operations/control-tower-sop.md:1331-1359 açık engel kapısı korunur. Proxy snapshots atomik/per-request proof değil; actual identity/API/timing/security acceptance çalıştırılmadı. O1 nonblocking deferral açık, B2 kapanmadı.
+bulgu: engelleyici · açık · B2 START13:4-5,255-258,270,292-297,318,325-329 kill/wait/start hatasında actual owned-Python exit olmadan possible-live kaydı+CTS Dispose+owner exit mümkün. Aynı sabit izin/süre altında enforceable own-handle kapanış yolu gösterilmeli; metadata etiketi/waiver veya genericPID/CIM/Job/helper genişlemesi çözüm değildir.
+bulgu: diğer · açık · O1 PAYLOAD13:745,807-808 selected_tasks unknown_required proof öncesi require'da kaybolabilir. Root literal-only scope gerekçesiyle nonblocking deferred; ret/A2preserve/no-retry korunuyor. Sanitizeli tanı ileride izinli somut kaynak kapsamında eklenebilir; kapanmış sayılmaz.
+bulgu: engelleyici · kapandı · Önceki Python-bootstrap özgül B1 mekanizması START13:2-5,254-258 ve tek owned Python ile dış owner'a taşındı; Python importları outer kontrolü durdurmuyor. Bu kaynak düzeltmesi B2 açıkken toplam hard960 kapanışını veya actual runtime ölçümünü kanıtlamaz.
+bulgu: engelleyici · kapandı · Önceki proxy case-normalization grubu SUP13:127-137 ile DNS/checker öncesi canonical lowercase key zorunluluğu getirerek reddediliyor; actual urllib/request.py:771-775 ile kabul edilen map seçimi eşleşiyor. Aday fonksiyon/registry/DNS çalıştırılmadı.
+bulgu: diğer · kapandı · Önceki originalA1 packet-gap current annex historical-attempt-01 iki full body ve actual raw girdileriyle giderildi;262B/SHA d10d041f...ad1445 ve679569B/SHA311465b4...bc708 source pins ile exact. Bu tarihsel STOP, current13 edinim veya host remeasurement değildir.
+kritik-açık: 0
+engelleyici-açık: 1
+sonuç: UYGUN DEĞİL — source-only DIALOGUE HIGH review; DoR/normal0/GO/launch/acquisition/SDK/runtime/acceptance yetkisi değildir.
+model-istenen: inherited
+model-kullanılan: unknown/unmeasured
+inceleme-sınırı: exact REQUEST02/currentZIP ve izinli own01 context; archive/hash/JSON/XML/AST/text only; no source/selector/guard/SDK/DNS/network/identity/Git/gate execution. Kontrol durma/risk açık; normal gate geçişi iddia edilmez.

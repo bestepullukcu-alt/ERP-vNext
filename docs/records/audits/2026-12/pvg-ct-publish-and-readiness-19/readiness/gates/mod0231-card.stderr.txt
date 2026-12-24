@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\epenc\.codex\worktrees\pvg-ct-handoff\ERP-vNext-git\scripts\pack_approval.py", line 4671, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "C:\Users\epenc\.codex\worktrees\pvg-ct-handoff\ERP-vNext-git\scripts\pack_approval.py", line 4652, in main
+    print(text)
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\encodings\cp1254.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f534' in position 344: character maps to <undefined>

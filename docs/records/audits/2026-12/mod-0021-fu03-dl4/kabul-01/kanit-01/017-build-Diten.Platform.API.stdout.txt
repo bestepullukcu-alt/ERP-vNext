@@ -1,0 +1,15 @@
+services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-6vhm-j9h7-f9gh güvenlik açığı var [services/Diten.Platform/src/Diten.Platform.API/Diten.Platform.API.csproj]
+services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-gpwp-5797-mjff güvenlik açığı var [services/Diten.Platform/src/Diten.Platform.API/Diten.Platform.API.csproj]
+services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-6vhm-j9h7-f9gh güvenlik açığı var
+services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-gpwp-5797-mjff güvenlik açığı var
+
+Build succeeded.
+
+services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-6vhm-j9h7-f9gh güvenlik açığı var [services/Diten.Platform/src/Diten.Platform.API/Diten.Platform.API.csproj]
+services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-gpwp-5797-mjff güvenlik açığı var [services/Diten.Platform/src/Diten.Platform.API/Diten.Platform.API.csproj]
+services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-6vhm-j9h7-f9gh güvenlik açığı var
+services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-gpwp-5797-mjff güvenlik açığı var
+    4 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.90

@@ -42,6 +42,7 @@ crm.account.hierarchy.manage,0
 crm.account.import,0
 crm.account.overview.read,0
 crm.account.read,0
+crm.account.read-all,0
 crm.account.update,0
 crm.contact.consent.read,0
 crm.contact.create,0
@@ -51,6 +52,7 @@ crm.contact.import,0
 crm.contact.overview.read,0
 crm.contact.preference.read,0
 crm.contact.read,0
+crm.contact.read-all,0
 crm.contact.update,0
 # WP-SCMM-05-S1(a), 4231dd9d (2026-09-07) — 11 SCMM knowledge keys, stated Tenant (0): moduleOverride "crm-knowledge"
 # is not in DefaultRolePermissionTemplate.PlatformAdminModules {platform, reference-data}; CRM is a tenant-shell domain.

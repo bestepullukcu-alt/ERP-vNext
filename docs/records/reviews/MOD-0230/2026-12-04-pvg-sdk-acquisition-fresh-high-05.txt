@@ -1,0 +1,21 @@
+PROMPT İNCELEME KAYDI v1
+wp: WP-0230-DL12-SDK-ACQUIRE-01
+prompt: WP-0230-DL12-SDK-ACQUIRE-01 v1.4
+prompt-sha256: 0ec9893edeabeefda70d90ba278199f1fc955c4e899dc4e8aa6d10407e1dadd1
+kaynak-paketi-sha256: 4c883bb62798193556983ca09a9701ed1a8df35b65a042c33c02ca948e3aa173
+yazar: PVG CT Root paketleme; /root/pvg_sdk_acquire_operator_01 Python; /root/sdk_pinned_document_transport_author_01 transport11
+inceleyen: /root/pvg_sdk_acquisition_high_05 — bağımsız Codex inceleyici
+istenen-model-effort: inherited
+fiili-model-effort: unknown/unmeasured
+kontrol sözleşme: tamam — AGENTS.md ve docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md kapsam/sonraki faz ayrımı ile karşılaştırıldı; güncel proposal42/44 ve owner13 tam external-annex gövdeleri host orchestration çıkarımını destekliyor. Kaydedilmiş07 kaynak stdin yürütümü açıkça tanımlı; yeni helper dosyası yok; platform kabulü verilmedi.
+kontrol dosyalar: tamam — scripts/prompt_gate.py:1161-1173 canonical reçetesi veri olarak okunarak 74 gerçek Git blobu ve kaynak digest yeniden hesaplandı; dokuz zorunlu annex pini, tüm iç SHA256/member manifestleri, freeze05/archive9, tam07/11 ve iki literal AST farkı doğrulandı. Bu dosya denetimi canlı repo veya SDK eşlik ölçümü değildir.
+kontrol ct-onayı: tamam — scripts/prompt_gate.py:1039-1054,1375-1394 ve scripts/ct_queue.py:688-711 kaynaklarıyla statik karşılaştırma tamamlandı: güncel external CT destek satırı PLANNED, READY task row gelecek hedef; normal kayıtlı exact HIGH check0 ve ayrı Root acquisition-only GO halen zorunlu. Burada kapı, DoR, READY geçişi veya GO icra edilmedi.
+kontrol kabul: tamam — execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md AC-45/DL-12 sınırı ve docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md sonraki fazları koruyor. Sonuç yalnız aday edinim kaynağının teknik incelemesidir; Source05 üç runtime ret koruması, V/F2 açık, geçerli çift0, AC45 kapanışı yok.
+kontrol durma: tamam — scripts/prompt_gate.py:1176-1230 ve docs/guides/operations/control-tower-sop.md:1217-1226 ile STOP sözleşmesi karşılaştırıldı; host pin/GO/byte/time/pipe hatası STOP, no-retry ve creator-owned kill; Python required-unknown, URL/hash/ZIP/eşlik/koruma belirsizliği STOP. Close görülmeden başarı yok; bekleyen host read veya kill başarısızlığı tamamlanma sayılmaz.
+kontrol risk: tamam — .antigravity/rules/status-reporting-and-evidence.md ve .antigravity/rules/configuration-safety.md ayrımlarıyla rapor sınırları karşılaştırıldı. Tam kaynak okunmuş/AST-parse edilmiştir; prepared code/selector/SDK/gate/test/network yürütülmemiştir. Prospective compiler alanları, 15 DEFERRED girdi, ortam ve OS loader sonucu runtime ölçümü olarak kabul edilmedi.
+kritik-açık: 0
+engelleyici-açık: 0
+diğer-açık: 0
+sonuç: UYGUN — yalnız exact adayın bağımsız kaynak/prompt teknik incelemesi
+kayıt-durumu: teknik inceleme tamamlandı; normal committed check sonucu yok; dispatch/READY/Root GO/SDK veya runtime izni yok
+inceleme-girdisi: yalnız kayıtlı REQUEST-05 ve SHA256 368beada6e565717b64fdc835077111e15eca5efc7e753ec57218b16112bb661 current review05 ZIP

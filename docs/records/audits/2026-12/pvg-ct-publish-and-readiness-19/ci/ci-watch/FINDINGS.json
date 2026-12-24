@@ -1,0 +1,77 @@
+{
+  "observed_at_utc": "2026-12-23T09:05:45.542424+00:00", "observed_at_asia_baku": "2026-12-23T13:05:45.542424+04:00",
+  "pr": 568,
+  "head": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a",
+  "pr_head": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a",
+  "local_metadata_head": "a556c652c9c96920897f42ac528d4206d4aa371f",
+  "conclusion": "all-40-success",
+  "total": 40,
+  "completed_success": 40,
+  "pending": 0,
+  "queued": 0,
+  "failure": 0,
+  "cancelled": 0,
+  "draft": false,
+  "open": true,
+  "merged": false,
+  "pvg_check_count": 5,
+  "pvg_checks": [
+    {
+      "id": 158028477936,
+      "name": "service-tests (pvg-meddra-coding)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51167492629/job/158028477936",
+      "started_at": "2026-12-22T20:56:52Z",
+      "completed_at": "2026-12-22T20:57:25Z",
+      "head_sha": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a"
+    },
+    {
+      "id": 158028477886,
+      "name": "service-tests (pvg-signal-management)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51167492629/job/158028477886",
+      "started_at": "2026-12-22T20:56:57Z",
+      "completed_at": "2026-12-22T20:57:41Z",
+      "head_sha": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a"
+    },
+    {
+      "id": 158028477712,
+      "name": "service-tests (pvg-regpv-base)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51167492629/job/158028477712",
+      "started_at": "2026-12-22T20:56:43Z",
+      "completed_at": "2026-12-22T20:57:17Z",
+      "head_sha": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a"
+    },
+    {
+      "id": 158028477590,
+      "name": "service-tests (pvg-case-processing)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51167492629/job/158028477590",
+      "started_at": "2026-12-22T20:56:52Z",
+      "completed_at": "2026-12-22T20:57:26Z",
+      "head_sha": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a"
+    },
+    {
+      "id": 158028477533,
+      "name": "service-tests (pvg-api)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51167492629/job/158028477533",
+      "started_at": "2026-12-22T20:55:13Z",
+      "completed_at": "2026-12-22T20:56:44Z",
+      "head_sha": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a"
+    }
+  ],
+  "evidence": "ci-current-recovery01.json",
+  "evidence_sha256": "16e63b097dfc4582f58ad07701f78a5466f7316ae27751c31d8988352cbfe22f",
+  "mutation_issued": false,
+  "rerun_issued": false,
+  "incident_analysis_required": false,
+  "limitation": "Exact-head check-run snapshot only; no merge authorization or product acceptance claim."
+}
+
