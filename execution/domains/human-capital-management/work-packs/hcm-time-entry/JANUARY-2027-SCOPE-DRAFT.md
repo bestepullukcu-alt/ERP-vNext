@@ -6,11 +6,11 @@
 
 | Bilgi | Değer |
 |---|---|
-| Sürüm | 2 (2026-12-25). Bağımsız incelemenin altı bulgusu işlendi (§12) |
-| İnceleme | Sürüm 1 için KOŞULLU: `docs/records/reviews/MOD-0280-FU01/2026-12-25-january-scope-draft.md`. **Sürüm 2 henüz incelenmedi** |
+| Sürüm | 3 (2026-12-25). İki incelemenin bulguları (§12, §13) ve Ekim incelemesinin F-1…F-9’u (§14) işlendi |
+| İnceleme | Sürüm 1 KOŞULLU: `docs/records/reviews/MOD-0280-FU01/2026-12-25-january-scope-draft.md`. Sürüm 2 KOŞULLU: aynı klasörde `2026-12-25-january-scope-draft-v2.md`. **Sürüm 3 henüz incelenmedi** |
 | Dayanak | `docs/records/audits/2026-12/mod-0280-fu01-benchmark-01/REPORT.md` (`Rapor`) |
-| Prototip | Kaynak `.tmp/prototip/cizelge.govde.html`; kalıcı yer `docs/roadmap/plans/timesheet-prototype-v1/` (oradaki kopya sürüm 1’indir, yenilenmeli). Sahip henüz görmedi; değişiklik isterse bu taslak da değişir |
-| Okunan kod | HEAD `dc62ba182`; `services` ve `frontend` raporun okuduğu hâlle aynı |
+| Prototip | Kaynak `.tmp/prototip/cizelge.govde.html`; kalıcı yer `docs/roadmap/plans/timesheet-prototype-v1/` (oradaki kopya sürüm 2’nindir; bu sürümde kaynak değişti, kopya yenilenmeli). Sahip henüz görmedi; değişiklik isterse bu taslak da değişir |
+| Okunan kod | HEAD `657ad9c80`; `services` ve `frontend`, sürüm 2’nin okuduğu `dc62ba182` ile aynı |
 | Nasıl ölçüldü | Kod okundu; yalnız süre okuma işlevi (`J/core.js` `parseDuration`) `node` ile çağrıldı. Ekran, servis ve test çalıştırılmadı; canlıya bakılmadı |
 | Saatler | Kaba tahmin: kod, test, 7 dil ve inceleme dahil ajan saati |
 
@@ -32,14 +32,14 @@ Zaman Çizelgesi bugün çalışır hâlde yazılı. 10 Ocak için on küçük i
 | Sonradan bulunan ekler (dilim dilim §3’te) | 5,5–7,5 |
 | Kurulum ve deneme (§6) | 6 |
 | **Toplam** | **32,5–34,5** |
-| Paket eki yazma ve bağımsız inceleme | 2–4, ayrıca |
+| Paket eki yazma ve bağımsız inceleme (Ekim’den kalan maddeler dahil, §14) | 3–6, ayrıca |
 
-İnceleyen 32–34 dedi. Yarım saatlik fark, onun önerdiği ve kapsama alınan onay kutusu cümlesidir (K1, kabul 8).
+İlk inceleyen 32–34 dedi. Yarım saatlik fark, onun önerdiği ve kapsama alınan onay kutusu cümlesidir (K1, kabul 8).
 
 **En küçük hâl:** K0, K1, K2 ve K3, 14,5–16 saat; kurulum ve deneme bunun üstüne gelir. İnceleyen aynı paketi 14–15,5 buldu.
 
 **Kapsam dışı:** izin gösterimi, eski haftayı açma, toplantı satırını sıfırlama, iki sekme çakışmasında yazılanı koruma, onay listesinde
-hedef ve "eksik gün" işareti, ekip toplamları (DL-6), sayaç. Bunlar "Hemen sonra"dır; prototipte o etiketle görünür (§9).
+hedef ve "eksik gün" işareti, gönderme kutusunda "Gideceği kişi" satırı, ekip toplamları (DL-6), sayaç. Bunlar "Hemen sonra"dır; prototipte o etiketle görünür (§9).
 
 **Sahibin bilmesi gereken kalan risk:** toplu onay ve Görev Merkezi kartı, satırları ve eksik günü göstermeden onaylatır.
 
@@ -61,7 +61,7 @@ hedef ve "eksik gün" işareti, ekip toplamları (DL-6), sayaç. Bunlar "Hemen s
 
 | Sıra | Dilim | Saat | Bağ |
 |---|---|---|---|
-| 1 | K0 Kayıt sürerken yazılan süre kaybolmasın | 1–1,5 | Yok. İlk iş |
+| 1 | K0 Kayıt sürerken ve hafta yüklenirken yazılan süre kaybolmasın | 1–1,5 | Yok. İlk iş |
 | 2 | K1 Onaylayanın göreceği hafta | 6,5–7,5 | Yok |
 | 3 | K2 Eksik gün uyarısı ve geçersiz süre | 4 | Karar 5; K0 ile aynı dosya |
 | 4 | K3 Biten görevler listede | 3 | Yok |
@@ -84,17 +84,22 @@ Test üretim kodunu çalıştırır. Aşağıdaki sabotaj uygulanınca ilgili te
 
 ## 4. Dilimler
 
-### K0: Kayıt sürerken yazılan süre kaybolmasın (inmez, ilk iş)
+### K0: Kayıt sürerken ve hafta yüklenirken yazılan süre kaybolmasın (inmez, ilk iş)
 
 - **Bugün (kodda okundu, denenmedi):** "Taslağı kaydet" isteği gittikten sonra yanıt gelmeden başka hücreye yazılan süre silinir ve ekranda
   "Kaydedildi" yazar. Kayıttan sonra hafta sunucudan yeniden okunup satırlar baştan kurulur (`J/index.js:314-322` → `:270` → `:226-269`);
   yalnız süresiz satırlar korunur (`:251`, `:257`). Kayıt sürerken ne giriş ne düğme kilitlenir. Aynı yol gönderme (`:330`), "Katıldım" (`:380`), "Katılmadım" (`:390`) ve plandan
   doldurmada (`:460-495`) da vardır. Mevcut testlerde bunu ölçen yok.
-- **Kapsam, iki kural:**
+  **Aynı kayıp hafta değiştirirken de var:** kaydedilecek bir şey yokken "Sonraki"ye basılır, yanıt gelmeden süre yazılırsa yeni hafta gelince
+  yazı sorulmadan silinir. "Kaydedilmemiş değişiklik var mı?" sorusu yalnız tıklama anında sorulur (`goToWeek`, `J/index.js:275`; tarayıcının
+  geri/ileri düğmesi `:283`); `load` girişi kilitlemez ve yanıtta satırları baştan kurar (`:226-269`).
+- **Kapsam, üç kural:**
   1. **Kayıt:** istek, basıldığı andaki süreleri taşır. Yanıt gelince ekran yeniden kurulmaz; yeni sürüm numarası alınır (yanıtta zaten var,
      `TE/TimeEntryModels.cs:468-473`), arada yazılan "kaydedilmedi" olarak durur ve kişiye söylenir. Arada yazılmadıysa bugünkü yenileme sürer.
   2. **Gönder, "Katıldım", "Katılmadım", plandan doldur:** basıldığı andan yanıta kadar süre girişi kilitlidir; hafta durumu değiştiği için.
-- Kayıt sürerken düğme "Kaydediliyor…" yazar ve kapalıdır; ikinci tıklama ikinci istek göndermez. Haftadan ya da sayfadan çıkış bekletilir.
+  3. **Hafta yükleme:** her `load` çağrısı (Önceki, Bu hafta, Sonraki, tarayıcının geri/ileri düğmesi, yeniden yükleme) yanıta kadar süre
+     girişini, notu ve satır eklemeyi kilitler. Yükleme başarısızsa kilit kalkar, eski hafta durur. İki istek üst üste binerse son istenen hafta açılır.
+- Kilitliyken ekranda nedeni yazar ("Hafta yükleniyor… Bitene kadar süre yazılamaz."). Kayıt sürerken düğme "Kaydediliyor…" yazar ve kapalıdır; ikinci tıklama ikinci istek göndermez. Haftadan ya da sayfadan çıkış bekletilir.
   Kayıt başarısızsa yazılanların hepsi durur.
 - **Kapsam dışı:** başka sekmede değişen hafta (hemen sonra).
 - **Dosyalar:** `J/index.js`, `J/core.js` (gönderilen ile ekrandaki farkı bulan saf kural), `V/_IndexL10n.cshtml`, `R/TimeEntryIndex` 7 dil.
@@ -104,10 +109,15 @@ Test üretim kodunu çalıştırır. Aşağıdaki sabotaj uygulanınca ilgili te
   3. Hızlı iki tıklamada bir istek gider.
   4. Gönderme sürerken hücreye yazılamaz; gönderilen haftada ekranda görülen süreler vardır.
   5. İkinci kayıt yeni sürüm numarasıyla gider, çakışma hatası almaz.
-- **Testler:** `WT/time-entry-page.test.js`; kayıt yanıtını elle bitirilen bir bekletmeyle geciktirir.
+  6. Hafta yanıtı geciktirilmişken süre hücresine yazılamaz ve nedeni görünür; yeni hafta gelince giriş açılır. Geri/ileri düğmesinde de aynıdır.
+  7. Hafta yüklenemezse giriş yeniden açılır; önceki haftanın satırları ekranda kalır.
+- **Testler:** `WT/time-entry-page.test.js`; kayıt ve hafta yanıtını elle bitirilen bir bekletmeyle geciktirir.
 - **Sabotaj (her biri ayrı kırmızı):** yanıttan sonra haftayı koşulsuz yeniden kur; ikinci tıklama denetimini kaldır; göndermedeki kilidi
-  kaldır; eski sürüm numarasını kullan.
-- **Saat:** 1–1,5.
+  kaldır; eski sürüm numarasını kullan; hafta yüklemedeki kilidi kaldır; kilidi yalnız düğmelerden kaldırıp geri/ileri yolunda unut; başarısız
+  yüklemede kilidi bırak.
+- **Prototipte:** "Durum" → "Kayıt ve yükleme yavaş". Kaydetme, gönderme, hafta değiştirme, "Katıldım", "Katılmadım" ve plan alma denenir;
+  "Bugünkü ekran"da aynı adımlar kaybı gösterir.
+- **Saat:** 1–1,5 (ikinci inceleyen, üçüncü kuralın bu saate sığdığını söyledi).
 
 ### K1: Onaylayan ne onayladığını görsün
 
@@ -262,7 +272,7 @@ Test üretim kodunu çalıştırır. Aşağıdaki sabotaj uygulanınca ilgili te
   hiç yazmaz ve paketin yazımlarını bozmaz.
 - **Değişmeyen:** `1,5`, `8.3` gibi tek basamaklılar, `8:30`, `90dk`. `8.50` 8:30 olarak okunur ve hücrede öyle görünür.
 - **Dosyalar:** `J/core.js`, `J/index.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex` 7 dil. Aynı işlev toplantı süresini düzeltme alanında da kullanılır (`J/index.js:1373`).
-- **Kabul:** yukarıdaki dört yazım ve `8.30sa` reddedilir; `1,25`, `8.50`, `8.75`, `8.00` geçer; mevcut testler değişmeden yeşildir.
+- **Kabul:** yukarıdaki dört yazım ve `8.30sa` reddedilir; `8.80` de reddedilir ve genel metni gösterir ("8:80" önerilmez); `1,25`, `8.50`, `8.75`, `8.00` geçer; mevcut testler değişmeden yeşildir.
 - **Testler:** `WT/time-entry-core.test.js`, `WT/time-entry-page.test.js`. **Sabotaj:** kuralı kaldır (8:15 geri gelir); bütün iki basamaklıları reddet.
 - **Saat:** 0,5–1.
 
@@ -273,7 +283,9 @@ Test üretim kodunu çalıştırır. Aşağıdaki sabotaj uygulanınca ilgili te
 | `SaveInProgress` | Kaydediliyor… | K0 |
 | `SubmitInProgress` | Gönderiliyor… Bitene kadar süre yazılamaz. | K0 |
 | `SavedButNewer` | Kaydedildi. Kayıt sürerken yazdıklarınız duruyor ama daha kaydedilmedi; yeniden kaydedin. | K0 |
-| `BusyTryAgain` | Kayıt sürüyor; bitince yeniden deneyin. | K0 |
+| `BusyTryAgain` / `BusyLoading` | Kayıt sürüyor; bitince yeniden deneyin. / Hafta yükleniyor; bitince yeniden deneyin. | K0 |
+| `WeekLoading` | Hafta yükleniyor… Bitene kadar süre yazılamaz. | K0 |
+| `SaveLocked` | Kaydediliyor… Bitene kadar süre yazılamaz. | K0 |
 | `ApproveBelowTarget` | Hedefin altında gün var: {günler}. | K1 |
 | `HalfDay` | Yarım gün | K1, K4 |
 | `ApprovalCorrectionReason` | Düzeltmenin nedeni: {neden} | K1 |
@@ -282,20 +294,113 @@ Test üretim kodunu çalıştırır. Aşağıdaki sabotaj uygulanınca ilgili te
 | `SubmitAnyway`, `BackToWeek` | Yine de gönder, Haftaya dön | K2 |
 | `SubmitMissingBody` | Şu günlerde hedefin altındasınız: {günler}. İzinli ya da başka bir nedenle boşsa yine de gönderebilirsiniz. | K2 |
 | `InvalidCellStops` | {gün} gününde anlaşılamayan süre var: “{yazı}”. Düzeltmeden kaydedilemez ve gönderilemez. | K2 |
-| `AmbiguousDuration` | “{yazı}” iki türlü okunabilir. {saat} ya da {ondalık} yazın. | K9 |
+| `AmbiguousDuration` | “{yazı}” iki türlü okunabilir. {saat} ya da {ondalık} yazın. (dakika 60’tan küçükse) | K9 |
+| `AmbiguousDurationGeneric` | “{yazı}” iki türlü okunabilir. Saati 8:30 ya da 8,5 gibi yazın. (`8.80` gibi, saat:dakika karşılığı yoksa) | K9 |
 | `PickerFinished` | Son 4 haftada biten | K3 |
 | `RowAlreadyThere` | Bu iş için satır zaten var; oraya geçildi. | K6 |
 | `ErrSuggestionCategoryMissing` | “İç toplantı” kategorisi kurulmamış. Toplantı eklenemedi; yetkili kişiye haber verin. | K7 |
 
 ## 6. Kurulum ve deneme (6 saat, kod yok)
 
-1. "Önerilenleri kur" ile kategoriler kurulur; "İç toplantı" açık kalır.
-2. Zaman yöneticisi havuzu seçilir. Pozisyonda **genel müdürden başka** biri olmalıdır; tek kişi genel müdürse haftasını gönderemez.
-3. `time-entry.*` yetkileri rollere elle verilir. Kararı veren kişide `platform.workflow.tasks.approve` ve `…reject` de olmalıdır.
-   Eski hafta açma yetkisi en az iki kişide olur; kimse kendi haftasını açamaz.
-4. Onay sonucunu işleyen `Diten.Platform.MOD-0280.TimesheetDecisionSweepJob` açılır. Hatırlatma ve gece yarısı işleri kapalı kalır.
-5. Haftalık hatırlatma ve bütün şirketlerde sayaç kapalı bırakılır.
-6. Bir çalışan ve bir yöneticiyle bilgisayarda ve gerçek telefonda deneme: giriş, not, gönderme, geri çekme, ret, düzeltme, onay.
+Bu bölüm elle izlenir. Her adımda kim yapar, nerede yapar ve ne görmesi gerekir yazılıdır. İzinler koddan ölçüldü; **canlıdaki roller, ayarlar
+ve veriler okunmadı**. 6 saat, organizasyon ve takvim verisi hazırsa yeterlidir. Pozisyonlar, yönetici bağları ya da takvim eksikse süre artar;
+eksik önceden bilinmediği için saat verilmedi. Bu yüzden 3, 4 ve 5. adımlara önce bakılır.
+
+### 6.1 Roller
+
+Dört rol birbirine eklenir; bir kişide birden çok rol olabilir. Son sütun o sayfadaki seçim listelerinin (lookup) istediği izindir.
+
+| Rol | Kendi izinleri | Listeler için ek izin |
+|---|---|---|
+| **Çalışan** | `time-entry.timesheets.read`, `time-entry.timesheets.update` | Yok. Görev listesi `timesheets.update`, kategori listesi `timesheets.read` ile gelir |
+| **Onaylayan** (yöneticiler ve havuzdakiler) | Çalışan + `time-entry.approvals.read` + `platform.workflow.tasks.approve`, `platform.workflow.tasks.reject` | Yok |
+| **Zaman yetkilisi** (en az iki kişi) | `time-entry.settings.manage`, `time-entry.weeks.reopen` | `platform.positions.read` (havuz pozisyonu listesi) ve `mdm.legal-entities.read` (şirket listesi) |
+| **Kategori yetkilisi** | `time-entry.categories.manage` | Yok |
+
+Kanıt: `services/Diten.Platform/src/Diten.Platform.API/Controllers/TimeEntryController.cs:43-215`; listeler
+`frontend/Diten.Web/Controllers/TimeEntryController.cs:199-205` üzerinden `PositionsController.cs:20-21` ve `LegalEntitiesController.cs:34-35`.
+
+- Zaman yetkilisinde iki liste izni yoksa Ayarlar sayfası açılır ama uyarı verir: pozisyon seçilemez, şirket adları gelmez (`J/Settings/index.js:282-306`).
+- Onaylayanda iki `platform.workflow.tasks.*` izni yoksa haftayı görür, karar veremez. Bu izinler başka iş akışı onaylarında da geçerlidir;
+  yalnız gerçekten onay verenlere verilir. Kiracı yöneticisi bugünkü koda göre bunları role ekleyebilir (`SeedOwnedTenantScopeKeys.cs:64-65`); canlıda denenmedi.
+- Havuzdaki kişi zaman yetkilisi değildir; ona **Onaylayan** rolü gerekir. Kimse kendi haftasını onaylayamaz ve açamaz.
+- `weeks.reopen` için bugün ekran yoktur, yalnız uç vardır. "Haftayı aç" ekranı 8 Şubat'tan önce çıkar.
+
+**Kendiliğinden verilen izinler.** Modül kiracıya açılınca `Admin` rolü modülün **altı** izninin hepsini, `Viewer` rolü iki okuma iznini
+(`timesheets.read`, `approvals.read`) alır (`EntitlementPermissionSyncService.cs:660-674`). Yani her `Admin` ayarları ve eski hafta açmayı da alır.
+Bu izinler elle kaldırılamaz, sistem 409 verir (`RevokePermissionCommandHandler.cs:60-61`). Bunları istemediğiniz kişiyi `Admin` rolünden çıkarmak gerekir.
+İki `platform.workflow.tasks.*` izni ve iki liste izni bu modülle **gelmez**.
+
+### 6.2 Adımlar
+
+| No | Kim | Ne yapılır | Doğru olduğu nasıl anlaşılır |
+|---|---|---|---|
+| 1 | Sistem sorumlusu | Önce Platform, sonra Web yayınlanır (BL-484). Modül kiracıya açılır | Menüde Zaman Çizelgem, Zaman Çizelgesi Onayları, İş Kategorileri ve Zaman Kaydı Ayarları izni olana görünür |
+| 2 | Platform yöneticisi | "Kiracılar" düzenleme sayfasında **ülke** ve **saat dilimi** girilir. Boş bırakılan saat dilimi UTC olur | 00:30'da "bugün" doğru gündür. Türkiye ve İsviçre aynı kiracıdaysa tek saat dilimi geçerlidir (paket §20) |
+| 3 | Takvim yetkilisi (`platform.working-calendar.manage`, `…activate`) | "Çalışma Takvimleri"nde ülkenin **2026 ve 2027** takvimleri yüklenir ve etkinleştirilir | Çizelgede 1 Ocak "Yılbaşı" yazar, hafta sonunun hedefi boştur. Hafta sonu 8:00 hedef yazıyorsa ülke ya da takvim eksiktir |
+| 4 | Organizasyon yetkilisi (`platform.positions.*`, `platform.position-assignments.*`) | "Pozisyonlar"da her pozisyonun bağlı olduğu üst pozisyon, "Pozisyon Atamaları"nda herkesin **asıl** görevi girilir | 6.3'teki denetim |
+| 5 | Aynı kişi | Yedek onaylayan pozisyonu açılır; **genel müdürden başka** en az bir kişi atanır | Tek kişi genel müdürse kendi haftasını gönderemez |
+| 6 | Kiracı yöneticisi | 6.1'deki roller verilir; `Admin` ve `Viewer` rollerinde kimler olduğuna bakılır | Çalışan yalnız kendi sayfasını görür |
+| 7 | Kategori yetkilisi | İş Kategorileri → "Önerilenleri kur". "İç toplantı" açık kalır | Çizelgede kategori listesi dolar |
+| 8 | Zaman yetkilisi | Zaman Kaydı Ayarları → havuz pozisyonu seçilir. Haftalık hatırlatma ve bütün şirketlerde sayaç **kapalı** kalır | "Havuz kaydedildi." yazar, yeniden açınca seçim durur |
+| 9 | Sistem sorumlusu | 6.4'teki arka plan işi ayarı yapılır; e-posta gönderimi açıktır (`Smtp:Enabled` ana ayarda kapalıdır) | 6.5'teki deneme |
+| 10 | Bir çalışan ve bir yönetici | 6.5'teki uçtan uca deneme, bilgisayarda ve gerçek telefonda | Bütün satırlar geçer |
+
+- **Ülke boşsa** takvim hiç sorulmaz: hafta sonu ve tatil iş günü sayılır (`Features/WorkingHours/WorkingHoursProvider.cs:195-200` ve `ResolveDayKindAsync`), K2 yanlış yere "boş gün" der.
+- **Günlük hedef 8 saattir ve değiştirecek ekran yoktur.** Kodda yalnız varsayılanı var (`Domain/Entities/Tenant.cs:66`), yazan yer bulunmadı. Şirketin
+  günü 8 saat değilse K2 uyarısı ve hedef satırı yanlış olur; canlıdan önce sahibe sorulur, gerekiyorsa ayrı iştir.
+
+### 6.3 Yönetici bağı denetimi
+
+Gönderilen haftayı kimin alacağı şu sırayla bulunur (`TE/Services/ApproverResolver.cs`): kişinin asıl pozisyonunun üstündeki kişi; orası boşsa bir
+üst; en üste kadar kimse yoksa havuz; havuz da boşsa hafta **gönderilemez**.
+
+1. Pozisyon Atamaları listesinden ilk kullanacak herkesin **bir** asıl görevi olduğuna bakın.
+2. Her birinin pozisyonunu açın; üst pozisyon dolu ve doğru mu? Pozisyon ayrıntısı yönetici zincirini gösterir (izni `platform.organization.read-manager-chain`).
+3. Üstü olmayan kişileri (genel müdür) yazın; bunlar havuza düşer.
+4. Bulunan her onaylayanda Onaylayan rolü var mı? Yoksa hafta ona gider ama karar veremez. **Sistem bunu gönderirken denetlemez.**
+5. Hafta gönderildikten sonra yönetici değişirse hafta eski kişide kalır; geri çekip yeniden göndermek gerekir.
+
+### 6.4 Üç arka plan işi
+
+Paket §21.3 "Go-live: three job flags must be on" diyor. Bu taslak 10 Ocak için **birini** açar. Bu bir sapmadır (§8, 13. satır) ve sahibin onayını ister.
+
+| İş (`Diten.Platform.MOD-0280.` ile başlar) | Ne yapar | 10 Ocak | Neden |
+|---|---|---|---|
+| `TimesheetDecisionSweepJob`, 15 dakikada bir | Görev Merkezi'nde verilen kararı haftaya işler | **Açık, gerekli** | Kapalıysa karar kaybolmaz ama biri haftayı ya da onay listesini açana kadar bekler. Göreve işlenen süre ve "onaylandı / geri gönderildi" e-postası da o ana kadar gecikir |
+| `TimerMidnightCloseJob`, 15 dakikada bir | Unutulan sayacı gece yarısında kapatır, sabah e-posta atar | Kapalı kalabilir | Bütün şirketlerde sayaç kapalıysa yapacağı iş yoktur. **Sayaç açılmadan önce** açılır ve F-1 (§14) çözülür |
+| `TimesheetReminderJob`, saat başı | Pazartesi 09:00'dan sonra eksik haftayı hatırlatır | Kapalı kalabilir | "Haftalık hatırlatma" kapalıyken e-posta atmaz. İzin görünmeden açılırsa izindeki kişiye de gider. Ayar açık, iş kapalıysa Ayarlar sayfası uyarır |
+
+**Bir işin çalışması için üç anahtar birlikte açık olmalı:** `BackgroundJobs:Enabled`, `BackgroundJobs:RegisterStandardJobs` ve
+`BackgroundJobs:EnabledJobs` içinde işin kendi adı. Ana ayar dosyasında birincisi **kapalı**, ikincisi açık, üçüncüsü boş
+(`services/Diten.Platform/src/Diten.Platform.API/appsettings.json:53-63`).
+
+`Enabled` bütün Platform'un ortak anahtarıdır. Başka modülün işini kendiliğinden başlatmaz, çünkü her iş kendi adını da ister
+(`PlatformRecurringJobRegistrar.cs`). Ama canlı ayarda önceden adı yazılmış işler o anda çalışmaya başlar. Bu yüzden açmadan önce canlıdaki
+`EnabledJobs` listesi okunur; yalnız istenen adlar kalır. Canlı ayar bu taslakta okunmadı.
+
+**E-posta tekrarı ayrı bir iştir:** e-posta ilk kez işlemin içinde gönderilir. Başarısız olursa yeniden denemeyi `Diten.Platform.MOD-0027.EmailDispatchJob`
+yapar; o kapalıysa e-posta bir daha denenmez (`QueueEmailNotificationHandler.cs:94,374-376`). Açılması önerilir, bildirim modülünün kararıdır.
+
+### 6.5 İlk gönderim ve onay denemesi
+
+Deneme kaydı uydurma verili ayrı bir kiracıda yapılır. Yapılamıyorsa hangi haftanın deneme olduğu yazılır; onaylı hafta silinemez.
+
+| No | Yapılan | Beklenen |
+|---|---|---|
+| 1 | Çalışan görev ve kategori satırı ekler, süre ve not yazar, kaydeder | "Kaydedildi"; sayfa yenilenince aynı süre ve not |
+| 2 | Bir gün boş bırakıp gönderir | Boş gün adıyla yazılır; "Yine de gönder" çalışır |
+| 3 | Bantta onaylayanın adına bakar | 6.3'te bulunan kişi |
+| 4 | Yönetici e-postasına ve listesine bakar | E-posta ve satır gelir; başka kişinin listesinde yoktur |
+| 5 | Çalışan geri çeker, düzeltir, yeniden gönderir | Hafta taslak olur, sonra yeniden listeye gelir. Aynı gün ikinci "gönderildi" e-postası **gelmez**; kural budur |
+| 6 | Yönetici telefonda açar, nedenle geri gönderir | Satır, not ve hedef görünür; çalışan nedeni bantta ve e-postada okur |
+| 7 | Çalışan yeniden gönderir, yönetici **Görev Merkezi'nden** onaylar; kimse çizelge sayfalarını açmaz | En geç 15 dakika içinde onay e-postası gelir ve süre göreve işlenir. Gelmezse 6.4 çalışmıyordur |
+| 8 | Çalışan "Düzeltme iste" der, değiştirir, gönderir; yönetici onaylar | Onay ekranında neden ve değişen satır; yeni sürüm geçerli olur |
+| 9 | Genel müdür haftasını gönderir | Havuzdaki kişiye gider |
+| 10 | İzni olmayan biri sayfanın adresini yazar | "Yetkiniz yok"; sayfa iskeleti görünmez |
+
+**E-posta dili:** kişinin tercih ettiği dil, yoksa kiracının dili, o da yoksa İngilizcedir (`TE/Services/TimeEntryNotifier.cs:270`). Paket "kiracının dili"
+diyor; o cümle eskidir (F-5). E-postayı denerken beklenen dil budur.
 
 **Canlı kullanımdan önce hukuk (paket §22, kod işi değil, saat verilmedi):** bunlar başlamaya engel değil, canlıya engeldir. Cevaplar yazılı olmalı.
 
@@ -306,7 +411,7 @@ Test üretim kodunu çalıştırır. Aşağıdaki sabotaj uygulanınca ilgili te
 
 Cevap 10 Ocak'a yetişmezse uydurma verili gösterim yapılabilir; gerçek çalışan verisi girilmez.
 
-Canlı rol, ayar ve arka plan işi değişikliği sahibin ayrı izniyle yapılır.
+Canlı rol, ayar ve arka plan işi değişikliği sahibin ayrı izniyle yapılır; bu taslak o izni vermez.
 
 ## 7. Gereken izinler
 
@@ -316,7 +421,8 @@ Canlı rol, ayar ve arka plan işi değişikliği sahibin ayrı izniyle yapılı
 | Hukuk cevapları (§6) | Paket §22 canlıdan önce istiyor | Sahip ve hukuk danışmanı |
 | `PageHelpResource` (7 dil), `PageHelpCatalog.cs`, `page-help-ledger.md` | K5; paketin §5 kapsamında yok. Toplantı ve İzin işleri de aynı dosyalara ve sayaca yazıyor, sıra gerekir | Kule / sahip |
 | `backbone-custom.css` | Ortak dosya; yalnız `.time-entry-*` kuralları | Kule |
-| Canlı ayarlar | §6 | Sahip |
+| Canlı ayarlar, roller, ülke, saat dilimi, takvim | §6 | Sahip |
+| 10 Ocak’ta üç arka plan işinden yalnız birini açmak | Paketten sapma, §6.4 ve §8 | Sahip |
 
 Başka modülün kodu, `ocelot.json`, `_Layout.cshtml` ve `.antigravity/**` değişmez.
 
@@ -336,12 +442,20 @@ Başka modülün kodu, `ocelot.json`, `_Layout.cshtml` ve `.antigravity/**` değ
 | 10 | §5 yardım dosyalarını saymıyor | K5 onlara yazar | Kapsama eklenir, izin §7 |
 | 11 | §21.2 U5 ondalık yazımı kabul ediyor, iki basamaklıyı ayırmıyor | K9 `8.30` gibi yazımları reddeder | U5'e bir cümle eklenir |
 | 12 | Kayıt sırasında yazma, geçersiz hücre ve telefonda onay için kural yok; onay verisinde kategori adı alanları yok | K0, K1, K2 | §3, §12 ve §16'ya madde eklenir |
+| 13 | §21.3: canlıda **üç** arka plan işi açık olmalı | 10 Ocak'ta yalnız karar işleyen iş açık; sayaç ve hatırlatma kapalı olduğu için öteki ikisi kapalı (§6.4) | Kural koşullu yazılır: karar işi her zaman; gece yarısı işi sayaçtan, hatırlatma işi hatırlatma ayarından **önce** açılır |
+| 14 | §14 `time-entry.*` ve karar izinlerini sayıyor; hangi role verileceği ve liste izinleri yok | §6.1 dört rolü ve ek izinleri yazar | §14'e rol tablosu eklenir (F-8) |
+| 15 | §16 D3, §3.3, §3.4, §8, §21.3 N7 ve başka yerlerde kodun gerisinde kalan cümleler | Kod doğru, metin eski | §14'teki tabloya göre paket metni düzeltilir |
 
 ## 9. Bu taslakta bulunan yeni durumlar
 
 | Durum | Bugün | Ne zaman |
 |---|---|---|
 | Kayıt sürerken yazılan süre siliniyor, "Kaydedildi" yazıyor | Sessiz veri kaybı | 10 Ocak, K0, inmez |
+| Hafta yüklenirken yazılan süre siliniyor | Sorulmadan kaybolur | 10 Ocak, K0, inmez |
+| Kiracının ülkesi boşsa hafta sonu da iş günü sayılıyor | Söylenmiyor | 10 Ocak, kurulum adımı 2 |
+| Günlük hedef 8 saat, değiştirecek ekran yok | Şirketin günü farklıysa hedef yanlış | 10 Ocak'tan önce sahibe sorulur; gerekirse ayrı iş |
+| Onaylayanın karar yetkisi yoksa hafta yine ona gidiyor | Gönderirken denetlenmiyor | 10 Ocak, kurulum denetimi 6.3 |
+| Gönderme kutusunda "Gideceği kişi" satırı | Yok; kişi ancak gönderdikten sonra bantta görür | Hemen sonra |
 | "8.30" 8:15 kaydediliyor | Yalnız yuvarlama notu | 10 Ocak, K9 |
 | Önerilen kategorinin yalnız çeviri anahtarı var | Onaylayan kod görür | 10 Ocak, K1 |
 | Arifenin adı sunucudan gelmiyor | Yalnız yarım gün bilgisi | 10 Ocak "Yarım gün"; ad ayrı iş |
@@ -358,7 +472,6 @@ Başka modülün kodu, `ocelot.json`, `_Layout.cshtml` ve `.antigravity/**` değ
 | Devredilen ve iptal edilen görev listede yok | Önceki sahibi saatini yazamaz | Hemen sonra, sahibe sorulur |
 | Kategori açıklaması ve "İş sayılır" | Kategori sayfası dışında görünmüyor; hesabı etkilemiyor | Açıklama hemen sonra; "İş sayılır" DL-6 |
 | Onay listesi ve Görev Merkezi kartı eksik haftayı göstermiyor | Toplu onayda fark edilmez | Hemen sonra |
-
 | Düzeltmede yalnız not değiştiyse | "Değişenler" yazmaz, yalnız dakikaya bakar (`TE/Services/ApprovalWeekFacts.cs`) | Hemen sonra |
 | Rapor B8: toplantı kabulü yarıda kesilirse öneri "kabul" olur, satırı oluşmaz | Nadir | Hemen sonra, 3 saat |
 | Rapor B11: geri çekmede onay açık kalabilir | Nadir | Hemen sonra, 4 saat |
@@ -387,10 +500,12 @@ Prototipteki "Alan listesi" aynı bilgiyi alan alan gösterir.
 ## 11. Açık kalanlar
 
 1. Sahibin prototipi görmesi ve yedi karar.
-2. Telefonda onay sayfası, ilk tıklama, kayıt sürerken yazma ve onay ayrıntısında açılan yardım gerçek tarayıcıda denenmeli; hepsi koddan okundu.
-3. Canlıdaki roller, ayarlar ve arka plan işleri bilinmiyor.
-4. Sürüm 2'nin bağımsız incelemesi.
-5. Hukuk cevapları (§6).
+2. Telefonda onay sayfası, ilk tıklama, kayıt sürerken ve hafta yüklenirken yazma ve onay ayrıntısında açılan yardım gerçek tarayıcıda denenmeli; hepsi koddan okundu.
+3. Canlıdaki roller, ayarlar, ülke, saat dilimi, takvim, yönetici bağları ve arka plan işleri okunmadı.
+4. Şirketin günlük çalışma süresi 8 saat mi? Değilse hedef için ayrı iş gerekir (§6.2).
+5. Sürüm 3'ün bağımsız incelemesi.
+6. Hukuk cevapları (§6).
+7. Paketin §14'te açık görünen maddeleri.
 
 ## 12. Bağımsız incelemenin bulguları ve cevabı (sürüm 1)
 
@@ -404,3 +519,46 @@ Prototipteki "Alan listesi" aynı bilgiyi alan alan gösterir.
 | B6 izin ve dosya listesi eksik | Doğru | K2, K3, K5, K6, K7 dosyaları, §5, §7 ve §8 tamamlandı; günler tek cümlede |
 | Saat, sabotaj, K3 başlığı, hukuk, B8 ve B11 | Doğru | §1, §3, §4, §6, §7, §9 |
 | Prototipte K1 etiketli iki fazlalık | Doğru | Onay kutusu cümlesi K1'e alındı (+0,5). Listede "toplam / hedef" "Hemen sonra" oldu |
+
+## 13. Kapanış incelemesinin bulguları ve cevabı (sürüm 2)
+
+| Bulgu | Kodda doğru mu? | Sonuç |
+|---|---|---|
+| Y1 üç arka plan işi | Doğru; üç anahtar gerekiyor | §6.4 ve §8 satır 13. Bir düzeltme: ana anahtar başka modülün işini kendiliğinden açmaz, her iş kendi adını ister; canlı liste yine de önce okunur |
+| Y2 rol dağılımı ve kendiliğinden verilen izinler | Doğru | §6.1; liste izinleri de ölçüldü |
+| Y3 hafta yüklenirken yazılan silinir | Doğru | K0'ın üçüncü kuralı; prototipte denenir |
+| Y4 kopya bilgisi, §9 tablosu, `8.80` metni | Doğru | Başlık, §9 ve §5 düzeldi |
+| Kurulum sırası | Doğru; ikisi eksikti | §6.2. Ek ölçüm: ülke boşsa takvim hiç sorulmaz; günlük hedefi değiştiren ekran yok |
+| Prototipte "Gideceği kişi" taslakta yok | Doğru | §1 ve §9'a "Hemen sonra" olarak yazıldı |
+| Prototipte üç kilit denenemiyor | Doğru | "Katıldım", "Katılmadım" ve plan alma "Kayıt ve yükleme yavaş" durumunda kilitlenir. Alınan plan artık üründeki gibi hemen kaydedilir |
+
+## 14. Ekim incelemesi (17f29160): F-1…F-9 bugün ne durumda?
+
+Kaynak: `docs/records/reviews/MOD-0280-FU01/2026-10-22-17f29160.md` ve `2026-10-22-17f29160-ct-karsilastirma-01.md`. Bugünkü paket (`6e95726d…`) ve kod okunarak
+karşılaştırıldı. 11 Kasım'daki UYGUN sonucu yalnız DL-6'yı kapsar, bu maddeleri kapatmaz.
+
+| Madde | Bugün | Ölçülen | 10 Ocak'ı etkiler mi? |
+|---|---|---|---|
+| F-1 sabah bildirimi | **Açık** | Paket §16 D3 hâlâ "tam bir bildirim" diyor. Gece yarısından sonra sayfa işten önce açılırsa sayaç `Notify: false` ile kapanır, bildirim hiç gitmez (`TE/Services/TimerReadModel.cs:62`). Testler iki yolu ayrı ölçüyor, bu sırayı ölçmüyor | **Koşullu:** sayaç kapalıysa hayır. Sayaç açılmadan önce kapanmalı |
+| F-2 kayıt anahtarları | **Açık** | Paket §2.4 ve §16 D1 her kayıtta `UserId` istiyor; kategori, ayar ve görev toplamı kiracı kaydıdır, `UserId` taşımaz | Hayır, metin |
+| F-3 onay anahtarı | **Açık** | Paket §3.3 ve §8 `…:{revision}` yazıyor; kod gönderim sayısını da ekliyor (`TE/Services/TimesheetApprovalService.cs:143-149`). Doğrusu kod | Hayır, metin |
+| F-4 uç listesi | **Açık** | Paket §3.4 `POST /admin/weeks/{weekId}/reopen` diyor; kod `POST admin/weeks/reopen` ve gövdede kişi ile hafta istiyor (`TimeEntryController.cs:142`). `task-options` ve `categories/manage` listede yok | Hayır. "Haftayı aç" ekranından (8 Şubat) önce düzelmeli |
+| F-5 e-posta dili | **Açık** | Paket N7 "kiracının dili" diyor; kod kişinin dilini kullanıyor | **Evet, kurulum bilgisi.** §6.5'te doğrusu yazıldı; paket cümlesi açık |
+| F-6 takvimin kimliği | **Kısmen kapandı** | C-4 notu MOD-0362'ye geçişi anıyor; bağımlılık tabloları hâlâ `CAND-CAP-0010` diyor | Hayır, metin |
+| F-7 açık borçlara bağ | **Açık** | Paket §20 hiçbir BL numarası vermiyor. Defterde BL-479, 483, 484 ve 488 kısmen kapalı; 486 ve 489 açık | Kod olarak hayır. BL-484'ün yayın sırası §6.2'de |
+| F-8 kurulum sırası ve roller | **Açık** (pakette) | Pakette tek sıra ve rol tablosu yok | **Evet.** İçeriği §6'da yazıldı; pakete taşınınca kapanır |
+| F-9 kanıt ve kabul kutuları | **Kısmen kapandı** | §27'de dilimlerin kabul commit'leri var (DL-1 için ölçülemedi); kabul kutuları hâlâ boş | Hayır, ama paket yeniden onaylanırken sorulur |
+
+**Özet:** dokuz maddenin hiçbiri tam kapanmadı; yedisi açık, ikisi kısmen kapalı. 10 Ocak'ı F-5 ve F-8 doğrudan, F-1 yalnız sayaç açılırsa etkiler.
+
+**Paket revizyonuna yazılacak iş (kod değil; F-1'in testi ayrıca):**
+
+1. F-1: §16 D3 daraltılır: "bildirim, sayacı arka plan işi kapatırsa gider; sayfa önce kapatırsa yalnız ekranda görünür". Sayaç açılacaksa "önce sayfa, sonra iş"
+   sırasını ölçen test eklenir. Bu test 10 Ocak saatlerinde **yoktur**.
+2. F-2: kişi kayıtları ile kiracı kayıtlarının anahtarı ayrı yazılır.
+3. F-3 ve F-4: anahtar ve uç listesi koda göre düzeltilir.
+4. F-5: dil sırası kişi → kiracı → İngilizce olarak yazılır.
+5. F-6: `CAND-CAP-0008`, `CAND-CAP-0010` ve MOD-0362 ilişkisi §26'da tek satırda yazılır.
+6. F-7: §20'ye açık BL maddelerinin numaraları eklenir.
+7. F-8: §6.1–§6.5 pakete taşınır.
+8. F-9: her kabul kutusunun yanına kanıtı ya da "ölçülmedi" yazılır.
