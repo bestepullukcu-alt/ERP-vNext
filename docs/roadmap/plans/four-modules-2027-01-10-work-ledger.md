@@ -1,0 +1,39 @@
+# Dört modül · 10 Ocak 2027 — iş yeri defteri
+
+> **Durum: TASLAK — öneri, onay değil.** Kod, paket, kuyruk ya da dağıtım izni vermez. Tutan: CT · Toplantılar ve
+> Zaman Çizelgesi. Ölçüm: 2026-12-24, `origin/main` `86cec0052`. Hiçbir şey çalıştırılmadı; dallar git ile ölçüldü.
+
+Kapsam (sahip, 2026-12-24): Toplantılar (MOD-0357), Zaman Çizelgesi (MOD-0280-FU01), Çalışan (MOD-0251) ve
+İzin (MOD-0280-FU02) 10 Ocak 2027'ye kadar biter. Paralel çalışılabilir; ayrı klasörde yapılan iş **unutulmaz,
+yeniden yapılmaz**.
+
+## 1. Kurallar (öneri)
+
+1. **En çok iki kod hattı**, her hattın tek kalıcı klasörü ve tek dalı olur. Yeni iş için yeni klasör açılmaz.
+2. Aynı dosyaya iki hat yazmaz. Ortak dosya gerekirse iş sıraya girer.
+3. İş başlamadan bu defterin 2. bölümü okunur ve `git worktree list` ile `git for-each-ref --no-merged origin/main`
+   koşulur. Aynı konuda dal varsa iş oradan sürer.
+4. Bir iş, ana dala girmeden "bitti" sayılmaz. Defterde "kod yazıldı" ile "ana dalda" ayrı yazılır.
+5. Hat, önceki işi incelenip birleştirilmeden sonraki işe geçmez. Birleştirme sahibin sözüyle yapılır.
+6. Defteri yalnız bu CT yazar; satır, işin başında açılır ve ana dala giren commit yazılınca kapanır.
+
+## 2. Bugün nerede ne var (ölçüldü)
+
+| Konu | Yer | Ana dalda mı | Yapılacak |
+|---|---|---|---|
+| Toplantılar S28 iş metinleri ve kabul betiği | `chore/ct/mg-ct-02` | Hayır | inceleme bulguları kapanır |
+| Toplantılar S28 yarım kodu | Windows makinesi | Hayır | **kullanılmaz** (sahip kararı) |
+| Zaman paketi dilim tablosu | `chore/ct/hcm-time-ct-01` | Evet, aynı içerik (`a7364beb7`) | dal yeniden kullanılmaz |
+| Zaman paketinin ilk inceleme kaydı (3 dosya, `17f29160`) | `hcm-time-ct-01` klasörü, **git'e hiç girmemiş** | **Hayır** | silinmez; CT okuyup kayda alınacak mı diye bakar |
+| İzin paketi, revizyon 10 | `origin/chore/ct/hcm-leave-ct-01` | Paket ve kayıtlar evet, aynı | dal yeniden kullanılmaz; kalan iki satır eski revizyon 09'un onay kaydı |
+| Çalışan ve İzin ölçümü | CT oturumu, dalı ana dalla aynı | Kod yok | sahip kararı bekliyor |
+| **Onay motoru: kısıtlı içerik + İK servis yolu (MOD-0023-FU06)** | deneme deposu `lane/mod-0023-restricted-content` @ `e604ddb08` | **Hayır; asıl depoda dalı da yok** | DL-1…DL-3 kodu var (41 dosya, +3397); Çalışan onayı bunu bekler; **yeniden yazılmaz, taşınır** |
+
+## 3. Hatlar (öneri)
+
+| Hat | Sıra |
+|---|---|
+| A | Toplantılar güvenlik (S28) → tutanak kusurları → oluşturma ekranı → Zaman Çizelgesi kolaylıkları → yardım metinleri |
+| B | Onay motoru ekinin taşınması → Çalışan giriş sayfaları → onay ve aktif → İzin → çizelgede izin günü |
+
+İzin'in tür, hak ve talep dilimleri sahte çalışan verisiyle önceden yazılabilir (paket DL-1…DL-3).

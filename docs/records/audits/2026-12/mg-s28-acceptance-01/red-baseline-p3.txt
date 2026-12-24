@@ -1,0 +1,35 @@
+GECTI korunan yollar degismedi
+KIRMIZI MeetingWriteAccess.cs
+KIRMIZI MeetingSystemOrigin.cs
+KIRMIZI CreateMeetingHandler MeetingWriteAccess kullaniyor
+KIRMIZI UpdateMeetingHandler MeetingWriteAccess kullaniyor
+KIRMIZI CancelMeetingHandler MeetingWriteAccess kullaniyor
+KIRMIZI ReassignMeetingOrganizerHandler MeetingWriteAccess kullaniyor
+KIRMIZI AddMeetingAttendeesHandler MeetingWriteAccess kullaniyor
+KIRMIZI RemoveMeetingAttendeeHandler MeetingWriteAccess kullaniyor
+KIRMIZI AddAgendaItemHandler MeetingWriteAccess kullaniyor
+KIRMIZI UpdateAgendaItemHandler MeetingWriteAccess kullaniyor
+KIRMIZI DeleteAgendaItemHandler MeetingWriteAccess kullaniyor
+KIRMIZI ReorderAgendaHandler MeetingWriteAccess kullaniyor
+KIRMIZI SaveMinutesDraftHandler MeetingWriteAccess kullaniyor
+KIRMIZI PublishMinutesHandler MeetingWriteAccess kullaniyor
+KIRMIZI CorrectPublishedMinutesHandler MeetingWriteAccess kullaniyor
+KIRMIZI ScheduleFollowUpMeetingHandler MeetingWriteAccess kullaniyor
+KIRMIZI CreateTaskFromMeetingHandler MeetingWriteAccess kullaniyor
+KIRMIZI LinkExistingTaskHandler MeetingWriteAccess kullaniyor
+KIRMIZI isaretleyici tek dosyada - []
+KIRMIZI chain_broken uyarisi
+KIRMIZI DI kaydi
+KIRMIZI sinif duzeyi koruma testi
+KIRMIZI neden kodu MEETING_CREATE_CONFLICT - sabit ya da kopru yok
+KIRMIZI neden kodu MEETING_CREATOR_CANNOT_VIEW - sabit ya da kopru yok
+KIRMIZI neden kodu MEETING_FOLLOW_UP_CONFLICT - sabit ya da kopru yok
+KIRMIZI resx ErrorCreateConflict 7 dil - eksik ya da Ingilizce kopya: en,tr,fr,es,zh,ar,ru
+KIRMIZI resx ErrorCreatorCannotView 7 dil - eksik ya da Ingilizce kopya: en,tr,fr,es,zh,ar,ru
+KIRMIZI resx ErrorFollowUpConflict 7 dil - eksik ya da Ingilizce kopya: en,tr,fr,es,zh,ar,ru
+KIRMIZI RequireCreatorCanView tek dosyada geciliyor - []
+KIRMIZI HTTP test konagi
+KIRMIZI tekil dizin
+KIRMIZI IAgendaItemRepository.TryCreateAsync
+KIRMIZI PreAcceptedUserId tek dosyada geciliyor - []
+sonuc: 1 gecti, 33 kirmizi
