@@ -265,8 +265,8 @@ Gece sonu durumu (25 Aralık; hepsi okuma ve belge işi, ürün kodu değişmedi
 |---|---|---|
 | Çalışan | Paket sürüm 6 (`c6cfa1f8`) incelemesi UYGUN. İş metinleri: DL-1 v0.4 UYGUN (v0.5 küçük düzeltme yazılıyor), DL-2 ve DL-3 v0.2 kapanış incelemesinde, DL-4 v0.1 yazılıyor | Beste'nin onayı ve sahibin yeni «onayla»sı. PR 576 birleştirmesi kodun şartı değildir (S-115); ayrıca sorulur |
 | İzin | Paket rev 15 (`adb7ff27`) incelemesi UYGUN; F-105 ve F-106 kapandı; 35–58 saat | Tek karar (O-12: kartta yalnız «Onayla» kalsın mı), rev 16 ve kısa inceleme, «onayla» |
-| Toplantı | İki karşılaştırma, Google Meet raporu, prototip v2, kapsam taslağı sürüm 6 (sürüm 5'ten küçük farkı ayrıca incelenmedi). S28 iş metinleri v0.3 incelemede | 16 karar, tür kuralı, pakete ek, «onayla»; S28 ayrı «onayla» |
-| Zaman Çizelgesi | Ocak taslağı sürüm 2 ve prototip v1 hazır (32,5–34,5 saat; en az 14,5–16, kurulum hariç). Kayıt sürerken yazılan sürenin silinmesi (K0) ilk ve ertelenmez iş. Sürüm 2 kapanış incelemesinde | 7 karar, pakete ek, «onayla» |
+| Toplantı | İki karşılaştırma, Google Meet raporu, prototip v2, kapsam taslağı sürüm 6 (sürüm 5'ten küçük farkı ayrıca incelenmedi). S28 iş metinleri UYGUN: P1 v0.3, P2–P4 v0.4. Dağıtımda başlıkla birlikte P1'in yük kuralına şu cümle eklenir: "Yük düşmediği için yineleme yapılamıyorsa test 'doğrulanmadı' yazılır, commit atılmaz ve CT'ye bildirilir." Başlık değişince dört inceleme kaydı yenilenir | 16 karar, tür kuralı, pakete ek, «onayla»; S28 ayrı «onayla» |
+| Zaman Çizelgesi | Ocak taslağı sürüm 3 UYGUN, prototip v1 tarayıcıda denendi (kurulumla 32,5–34,5 saat; en az 14,5–16, kurulum hariç; paket eki ayrıca 3–6). Kayıt sürerken yazılan sürenin silinmesi (K0) ilk ve ertelenmez iş. | 7 karar, şirketin günlük çalışma süresi, pakete ek, «onayla» |
 | Ön koşullar (başka modüller) | Yedi taslak `four-modules-prereq-drafts/` altında; güvenlik incelemesi KOŞULLU, izin metinleri UYGUN DEĞİL; düzeltiliyor | Düzeltilmeden sahibe gösterilmez. Ö-3 ve Ö-4 ayrı paket ister |
 
 Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82 (inceleyen 53–86,5); iniş sırası taslakta.
