@@ -48,7 +48,7 @@ Ortak kök [öneri]: `/api/internal/v1/organization-directory`. Yalnız dizin ki
 - `match` isteğe bağlıdır: `contains` (varsayılan, bugünkü davranış) ya da `exact` (adın **tamamı** eşit; harf farkı yine sayılmaz).
 - `after` isteğe bağlıdır: önceki yanıtın `nextAfter` değeri. Sıra kişi kimliğidir, bu yüzden sayfa kaymaz. Son sayfada `hasMore` yanlış, `nextAfter` boştur.
 - **Atama yanıtı** yalnız iptal edilmemiş **ana** atamaları verir: `fromDate` günü geçerli olanlar **ve** sonra başlayacaklar. Bu yüzden tek gün (`onDate`) sorulmaz.
-- Pozisyon ve birim yanıtında `changeInProgress` alanı vardır (4c) [öneri]. Sunucu **önce işareti, sonra kaydı** okur.
+- Pozisyon ve birim yanıtında `changeInProgress` alanı **4a'dan başlayarak her zaman vardır**; 4c gelene dek `false` döner, 4c gerçek değeri verir [öneri]. Alan yoksa İK servisi yanıtı bozuk sayar ve onayı bekletir. Sunucu **önce işareti, sonra kaydı** okur.
 - İstenen ama bulunmayan kimlik yanıtta yoktur; başka kiracınınki de aynı şekilde görünmez.
 
 **Yaygın ad isteği takmasın.** Rehberde 101 "Ayşe Yılmaz" olsa ve sayfa bulunmasa istek hiç gönderilemezdi. İK servisi `exact` ile arar ve `hasMore` bitene kadar sayfaları okur.
