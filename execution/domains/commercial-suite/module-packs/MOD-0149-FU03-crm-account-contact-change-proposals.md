@@ -486,9 +486,9 @@ Auth sahibi izni — **OD-5**) ve Platform CRM manifesti (`CrmManifestProvider.c
 (`platform.workflow.instances.start`, temsilci rolünde zaten var — `ROL-VE-TEST-KULLANICISI.md` §1); onaylayanın karar
 için MOD-0023 görev anahtarları (onay / ret) taşıması gerekir. Geri çekme anahtarı §3.4.2'dedir.
 
-### 3.11 Kişisel verinin ömrü (sahip kararı, 2026-12-24)
+### 3.11 Kişisel verinin ömrü
 
-- Son duruma geçen öneride (`applied`, `apply_failed`, `rejected`, `withdrawn`, `closed`) alan değerleri **90 gün** sonra
+- Sahip kararı 2026-12-24 (OD-16). Son duruma geçen öneride (`applied`, `apply_failed`, `rejected`, `withdrawn`, `closed`) alan değerleri **90 gün** sonra
   silinir: `Values`, `Changes[].before/after`, `Link` serbest metinleri, `Note`, `DuplicateHits` ve hedefin adı. `not_sent`
   önerinin değerleri hemen silinir. `RedactedAt` yazılır.
 - Kalan: kod, tür, durum, tarihler, hedef kimliği, değişen alanların **adları**, temsilci, karar veren, karar ve ret nedeni.
@@ -989,7 +989,7 @@ listesinden okunur (OD-9). `applyFailureCode` ve `closed` nedenleri ayrıntıda 
 |---|---|---|---|---|---|
 | DL-1 | Çekirdek öneri kaydı — doğrulama, kayıt, okuma, izinler, kiracı, denetim, kayıt kodu; tur başlatma ve onaylayan çözümü arayüz arkasında, testte sahtesiyle; tek başına canlıya çıkmaz (AC-2…AC-7, AC-9, AC-28, AC-32, AC-33, AC-60, AC-62; S-1…S-6, S-18, S-22, S-29, S-30, S-63, S-65, S-67) | Öneri kaydı, Durumlar, Uçlar, İzinler, Kayıt kodu (RCS-001), Entity Fields, Validation Rules, Authorization Convention, Gateway / API Routing Decision, Audited Events (Denetlenen Olaylar), Mobil sözleşme (mobil ekip), Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-2 | Onaylayan çözümü, MOD-0023 turu, Work Center görevi, ret ve geri çekme — DL-1'e dayanır (AC-1, AC-8, AC-10…AC-17, AC-34…AC-38, AC-48, AC-49, AC-50, AC-53, AC-57, AC-59, AC-61; S-7…S-10, S-20, S-21, S-23, S-24, S-31…S-36, S-47, S-48, S-50…S-52, S-55, S-60, S-62, S-64, S-66) | Onaylayan çözümü (A-1), İş akışı turu ve Work Center görevi, Karar ve ana kayda uygulama, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-3 | Onay, ana kayda uygulama, kurtarma, bildirim ve kişisel verinin silinmesi — DL-2'ye dayanır (AC-18…AC-24, AC-39…AC-47, AC-51, AC-52, AC-54, AC-56; S-11…S-14, S-19, S-25, S-37…S-46, S-49, S-53, S-54, S-56, S-59) | Karar ve ana kayda uygulama, Bildirim, Kişisel verinin ömrü (sahip kararı, 2026-12-24), Runtime Constraints, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-3 | Onay, ana kayda uygulama, kurtarma, bildirim ve kişisel verinin silinmesi — DL-2'ye dayanır (AC-18…AC-24, AC-39…AC-47, AC-51, AC-52, AC-54, AC-56; S-11…S-14, S-19, S-25, S-37…S-46, S-49, S-53, S-54, S-56, S-59) | Karar ve ana kayda uygulama, Bildirim, Kişisel verinin ömrü, Runtime Constraints, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-4 | Mükerrer denetimi — DL-2 ve DL-3'e dayanır (AC-25…AC-27, AC-55, AC-58; S-15…S-17, S-57, S-58, S-61) | Mükerrer denetimi (A-3), Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-5 | Web listesi ve inceleme paneli, 7 dil, sayfa yardımı — DL-3'e dayanır (AC-29…AC-31; S-26…S-28) | Frontend File Contract, Layout & Shell Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
 
