@@ -7,6 +7,8 @@ Kapsam (sahip, 2026-12-24): Toplantılar (MOD-0357), Zaman Çizelgesi (MOD-0280-
 İzin (MOD-0280-FU02) 10 Ocak 2027'ye kadar biter. Paralel çalışılabilir; ayrı klasörde yapılan iş **unutulmaz,
 yeniden yapılmaz**.
 
+Teslim listesi (veri, yetki, deneme, canlı, hukuk): `four-modules-2027-01-10-delivery-checklist.md`.
+
 ## 1. Kurallar (öneri)
 
 1. **En çok iki kod hattı**, her hattın tek kalıcı klasörü ve tek dalı olur. Yeni iş için yeni klasör açılmaz.
@@ -204,8 +206,8 @@ Sahibin evinde bir Windows bilgisayarı var; sahibin söylediğine göre i9-1390
 | İzin: takvim istisnaları birleşmiyor, yalnız en dar kapsamlı olan geçerli (MOD-0362-FU03, bilerek); birim istisnası şirket kapanışını gizler | İzin paketi yazılırken | pakette uyarı var; takvim değişecekse ayrı izin istendi | açık |
 | İzin: takvim sonradan değişince İzin'e haber gitmiyor; onaylı izinlerin yeniden sayımı pakette bulunamadı | İzin paketi yazılırken | pakette davranış ve kabul maddesi var | açık |
 | İzin: yarım gün seçimi formda göze çarpmıyor (alan adı "Gün", çok günlük izinde kapalı); sahip bulamadı | prototip yeniden gösterilmeden | tam gün / yarım gün seçimi formda baştan görünür | bitti: prototip 2, tarayıcıda denendi |
-| İzin: saatlik izin pakette, prototipte ve ilk taramada yok (sahip sordu, 2026-12-24) | rakip taraması bitince | kapsam ve zaman kararı sahipten alındı | açık |
-| İzin prototip 2'nin sahibe soruları: tek İK yetkilisinin hakkını kim girer; onaysız izinde yöneticiye haber ve ad; onaydan sonra gün artarsa ne olur; yol izninde yıllık tavan (İK/hukuk); hak girilmiş türün kilitlenmesi | İzin paketi yazılmadan | beşinin de kararı burada yazılı | açık |
+| İzin: saatlik izin pakette, prototipte ve ilk taramada yok (sahip sordu, 2026-12-24) | rakip taraması bitince | kapsam ve zaman kararı sahipten alındı | karar verildi: hemen sonra (İzin kararı 11) |
+| İzin prototip 2'nin sahibe soruları: tek İK yetkilisinin hakkını kim girer; onaysız izinde yöneticiye haber ve ad; onaydan sonra gün artarsa ne olur; yol izninde yıllık tavan (İK/hukuk); hak girilmiş türün kilitlenmesi | İzin paketi yazılmadan | beşinin de kararı burada yazılı | karar verildi (İzin kararları 12–16); yol izninin yıllık sınırı hukuka sorulacak |
 
 ## Kendiliğinden gelen Çalışan rolü (sahip isteği 2026-12-24; ayrıntı CT önerisi, sahip onayı bekliyor)
 
