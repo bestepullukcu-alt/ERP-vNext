@@ -6,7 +6,8 @@
 
 | Bilgi | Değer |
 |---|---|
-| Sürüm | 3 (2026-12-25). Google Meet'in en küçük hâli (OC-10a) A'ya alındı, OC-14a B'nin başına indi. Sürüm 2: iki yeni rapor ve üç katman |
+| Sürüm | 4 (2026-12-25). Bağımsız incelemenin on iki bulgusu işlendi (§13): OC-14a A'ya döndü, OC-19 B'nin başına indi, OC-11a eklendi. Sürüm 3: OC-10a. Sürüm 2: üç katman |
+| İnceleme | `docs/records/reviews/MOD-0357/2026-12-25-january-scope-draft.md`, sürüm 3 için KOŞULLU. **Sürüm 4 henüz incelenmedi** |
 | Okunan kod | HEAD `57c14db0644088a9f19da7e7a84d83594527a1b2`; `services` ve `frontend` ilk raporun ölçtüğü `e41ae110e` ile aynı |
 | Nasıl ölçüldü | Yalnız kod okundu. Ekran, servis ve test çalıştırılmadı; canlı bakılmadı |
 | Kimlikler | `OC-nn` geçici etikettir. Kalıcı S numarası (S29 ve sonrası) taslak pakete işlenirken verilir |
@@ -28,24 +29,39 @@
 
 10 Ocak'a 16 gün var ve üç modül daha yazılıyor. Bu yüzden kapsam üçe bölündü.
 
-| Katman | Ne demek | İş | Saat |
-|---|---|---|---|
-| **A. Kesin çıkış** | 10 Ocak'ta mutlaka var. Tek başına kullanılır ve gösterilir | 12 dilim | **38–59** |
-| **B. Yetişirse** | A bitince, tablodaki sırayla. Yarım kalan dilim çıkmaz | 14 dilim | 44–70 |
-| **C. Hemen sonra** | 10 Ocak'tan sonra, sırayla | §4.3 | ayrı |
+| Katman | Ne demek | İş | Saat, bu taslak | Saat, inceleyen |
+|---|---|---|---|---|
+| **A. Kesin çıkış** | 10 Ocak'ta mutlaka var. Tek başına kullanılır ve gösterilir | 13 dilim | **42–67** | **45,5–72,5** |
+| **B. Yetişirse** | A bitince, tablodaki sırayla. Yarım kalan dilim çıkmaz | 14 dilim | 44–69 | 44–70 |
+| **C. Hemen sonra** | 10 Ocak'tan sonra, sırayla | §4.3 | ayrı | ayrı |
+| Paket işi | A'nın dokuz yeni diliminin pakete yazılması, bağımsız inceleme, düzeltme, onaya hazırlık. A'dan **önce** gelir | — | 6–12, ayrıca | saat vermedi, "sayılmamış" dedi |
+
+**Pay yok.** İki tahminin de üst ucu 60 saati aşıyor. Süre yetmezse ne ineceği §4.1'de sıralıdır.
 
 **A ile kullanıcı ne yapar?** Toplantı açar; herkese şirket saatiyle doğru davet gider. Sonradan eklediği kişiye de davet
-gider. Davetli ayrıntı sayfasında yanıt verir. Saat değişince herkese yeniden sorulur. İptal edilen toplantı aynı bilgilerle
-yeniden açılabilir. Formdaki düğme Google Meet'i açar; "Yer"e yapıştırılan bağlantıya ayrıntı sayfasından tıklanır. Toplantı
-başlayınca tutanak yazılır; "Yayımla" ekrandakini alır. Değiştirme ve iptal yalnız düzenleyende ve yetkilidedir; başkası
-düğmeyi görmez. Yayımlanmış tutanaktaki yanlış karar ekrandan **düzeltilemez** (OC-14a, B'nin ilk işi).
+gider. Davetli ayrıntı sayfasında yanıt verir. Saat değişince herkese yeniden sorulur. Devam toplantısı
+öncekinin katılımcılarıyla açılır. Formdaki düğme Google Meet'i açar; "Yer"e yapıştırılan bağlantıya ayrıntı sayfasından tıklanır. Toplantı
+başlayınca tutanak yazılır; "Yayımla" ekrandakini alır, boş tutanak yayımlanmaz; yanlış karar düzeltilir. Değiştirme ve iptal
+yalnız düzenleyende ve yetkilidedir; başkası düğmeyi ne ayrıntıda ne listede görür.
+
+**A'da kalan bilinen sınırlar:** iptal edilen toplantı birebir aynı bilgilerle yeniden açılamaz; sistem bunu söyler, kişi başlığı
+ya da saati değiştirir (OC-19, B'nin ilk işi). Devam toplantısını açan ama düzenlemeyen kişi sonradan başka kişi ekleyemez;
+düzenleyen ekler. İptal postasında neden yazmaz. Rapordaki "Katılım oranı" aslında yanıt oranıdır. Postada "Yer" süzülmeden
+gider; posta programı sahte bir adresi de tıklanır yapabilir (bugün de böyle).
 
 **A'nın gösterim sırası:** (1) toplantı aç, Meet bağlantısını yapıştır, ayrıntıda tıkla; (2) postada saati göster; (3) kişi ekle; (4) davetli olarak yanıtla; (5) saati
 değiştir, yanıtların "Yanıt bekliyor" olduğunu göster; (6) katılımcı olarak İptal'in görünmediğini göster; (7) kaydetmeden
-yayımla.
+yayımla; (8) kararı düzelt.
 
-**Kod dışı şartlar:** "Genel toplantı" dahil 4–6 türün elle girilmesi; türlerde "zorunlu yoklama", "kalite kaydı" ve "e-imza"
-kutularının **işaretlenmemesi** (S14 ve S16 gelene dek etkisizdir); pozisyonu olmayan kullanıcıların tamamlanması; kiracı saat
+**A'nın başlama şartları (biri eksikse A başlamaz):**
+
+1. **Tür kuralı:** sahip, 4–6 toplantı türünün elle girilebileceğini onaylar (soru 1). Tür yoksa toplantı açılamaz
+   (`CH/MeetingCommandHandlers.cs:108-113`). Cevap "hayır" olursa A'nın hiçbiri canlıda kullanılamaz ve plan yeniden yapılır.
+2. **Paket:** A'nın yeni dilimleri pakete yazılmış, bağımsız incelenmiş ve sahip onaylamış olmalı. S28 zaten onaylıdır.
+3. **İzin:** rol ekranı dosyalarına yazma izni (§10, 3. satır).
+
+**Canlıdan önce, kod dışı:** "Genel toplantı" dahil 4–6 türün girilmesi; türlerde "zorunlu yoklama", "kalite kaydı" ve "e-imza"
+kutularının **işaretlenmemesi** (S14 ve S16 gelene dek etkisizdir); Outlook ve Gmail denemesini yapacak kişinin belli olması; pozisyonu olmayan kullanıcıların tamamlanması; kiracı saat
 diliminin doğru girilmesi; posta ayarının canlıda denenmesi. Canlıda kaç tür olduğu ölçülmedi.
 
 Prototipte "Parça" etiketi yok; "10 Ocak'ta var", "10 Ocak'tan hemen sonra" ve "daha ileride" var. Prototipin birinci etiketi
@@ -128,17 +144,18 @@ Hepsi kod okunarak doğrulandı; hiçbiri ekranda denenmedi.
 |---|---|---|
 | Sonradan eklenen katılımcıya davet gitmiyor | `AddMeetingAttendeesHandler` satırı yazar ve döner; posta çağrısı yok (`CH/MeetingCommandHandlers.cs:475-502`) | OC-04 (A) |
 | Davet postasında saat UTC | `StartAt.ToString("yyyy-MM-dd HH:mm")`; çevrim yok (`Mailer:304-305`). Form UTC gönderir (`J/form.js:156-157`) | OC-03 (A) |
-| Yayımlanan tutanak düzeltilemiyor | Alanlar kilitli (`J/minutes-editor.js:48, 102-108, 138-152`); pencere yalnız neden sorar (`:317-340`). Sunucu değişik içeriği kabul eder (`CH/MinutesCommandHandlers.cs:436-459`) | OC-14a (B) |
+| Yayımlanan tutanak düzeltilemiyor | Alanlar kilitli (`J/minutes-editor.js:48, 102-108, 138-152`); pencere yalnız neden sorar (`:317-340`). Sunucu değişik içeriği kabul eder (`CH/MinutesCommandHandlers.cs:436-459`). **Düğme yanıltıyor:** aynı içerik yeni sürüm olur, ekran "düzeltildi" der | OC-14a (A) |
+| Boş tutanak yayımlanabiliyor, toplantı geri dönüşsüz "Tamamlandı" oluyor | Boş taslak kaydedilir (`CH/MinutesCommandHandlers.cs:140-184`); yayım yalnız taslak var mı diye bakar (`:262-267`). Bugün iki tıkla olur: boş kaydet, yayımla | OC-13 (A) |
 | "Yayımla" kaydedilmemişi almıyor | Yalnız sürüm numarası gider; taslak yoksa düğme sessiz kalır (`J/minutes-editor.js:303-307`) | OC-13 (A) |
-| Yetkisize Düzenle ve İptal görünüyor | Düğme yalnız toplantının durumuna bakar (`J/form.js:267-278`; `V/Details.cshtml:12, 33-43`) | OC-02 (A) |
-| **İptal edilen ya da saati değişen toplantı aynı bilgilerle yeniden açılamıyor.** "Kaydedildi" denir, eski kayıt açılır, davet gitmez | Anahtar beş değerden üretilir (`P/Services/MeetingIdempotencyKeyResolver.cs:9-26`); arama iptale bakmaz (`Repo:150-164`); anahtar güncellemede yenilenmez (`CH/MeetingCommandHandlers.cs:263-268`); eski kayıt bulununca davet yok (`:151-200`) | OC-19 (A) |
+| Yetkisize Düzenle ve İptal görünüyor | Ayrıntıda düğme yalnız toplantının durumuna bakar (`J/form.js:267-278`; `V/Details.cshtml:12, 33-43`); listede hiçbir şeye bakmaz (`J/index.js:271-274`) | OC-02 (A) |
+| **İptal edilen ya da saati değişen toplantı aynı bilgilerle yeniden açılamıyor.** "Kaydedildi" denir, eski kaydın sayfası açılır, davet gitmez. İptal edilmişse sayfada rozeti ve nedeni görünür (`J/form.js:235-241`); saati değişmişse hiçbir işaret yok | Anahtar beş değerden üretilir (`P/Services/MeetingIdempotencyKeyResolver.cs:9-26`); arama iptale bakmaz (`Repo:150-164`); anahtar güncellemede yenilenmez (`CH/MeetingCommandHandlers.cs:263-268`); eski kayıt bulununca davet yok (`:151-200`) | uyarı OC-04 (A), çözüm OC-19 (B) |
 | Bitmiş toplantıya yanıt verilebiliyor | Yalnız durum denetlenir, bitiş saati denetlenmez (`CH/MeetingCommandHandlers.cs:593-634`) | OC-02 (A) |
 | Yer değişince iki yerde iki yanıt | Takvim dosyası her değişiklikte herkese "yanıt bekliyor" yazar (`P/Services/MeetingIcsBuilder.cs:95-102`); sistemde yanıt durur | OC-06 (A) |
 | Outlook'tan saat önerilebilir, sistem bilmez | Takvim dosyasında karşı öneriyi kapatan satır yok (`P/Services/MeetingIcsBuilder.cs:52-80`). **Outlook davranışı denenmedi** | OC-03 (A) |
 | Davet edilemeyen kişi oluştururken sessizce atlanıyor | `CH/MeetingCommandHandlers.cs:178-181` | OC-04 (A) |
 | Düzeltmede karar silinirse görev bağı yanlış karara kayar | Kararlar sıraya göre eşlenir (`CH/MinutesCommandHandlers.cs:30-40`) | OC-14a engeller, OC-14b çözer |
 | İki kişi düzeltirse ikincisi ilkini sessizce geçer | İstek beklenen sürümü taşımıyor (`P/MeetingModels.cs:416-419`) | OC-14b (B) |
-| Devam toplantısı yalnız düzenleyenle açılıyor, başlığa sabit "(devam)" ekleniyor | `J/follow-up-dialog.js:85-95`; `CH/MeetingFollowUpCommandHandlers.cs:79-90` | OC-11 (B) |
+| Devam toplantısı yalnız düzenleyenle açılıyor, başlığa sabit "(devam)" ekleniyor | `J/follow-up-dialog.js:85-95`; `CH/MeetingFollowUpCommandHandlers.cs:79-90` | kişiler OC-11a (A), başlık ve yer OC-11 (B) |
 | "Katılım oranı" gerçekte yanıt oranı | `QH/MeetingReportQueryHandlers.cs:75, 85` | adı OC-18 (B), hesabı OC-17 (C) |
 
 ---
@@ -149,36 +166,53 @@ Her dilim yalnız üstündekilere dayanır.
 
 ### 4.1 Katman A: kesin çıkış
 
-| Sıra | Dilim | Konu | Saat | Dayandığı |
-|---|---|---|---|---|
-| 1 | S28-P1 | Yazma erişimi (onaylı, aynen) | 4–6 | — |
-| 2 | S28-P2 | Oluşturan kuralı ve tekrar gönderim (onaylı, aynen) | 4–6 | S28-P1 |
-| 3 | S28-P3 | Devam toplantısı güvenliği (onaylı, aynen) | 3–5 | S28-P2 |
-| 4 | S28-P4 | Rapor maskesi ve HTTP matrisi (onaylı, aynen) | 3–5 | S28-P3 |
-| 5 | OC-03 | Postada doğru saat; takvim dosyasında uyarı ve öneri kapatma | 3–4 | — |
-| 6 | OC-01 | Değiştirme hakkı (sunucu), yeni yetki, yetenek alanı | 4–7 | S28-P4 |
-| 7 | OC-02 | Ayrıntı sayfası: hakka göre düğme, yanıt çubuğu | 3–6 | OC-01 |
-| 8 | OC-10a | "Google Meet'i aç" düğmesi; "Yer"deki bağlantı ayrıntıda tıklanır | 2–3 | OC-02 (aynı dosyalar) |
-| 9 | OC-04 | Davet doğru kişiye: sonradan eklenen, atlanan, bitmiş toplantı | 4–6 | S28-P4 |
-| 10 | OC-19 | Aynı bilgilerle yeniden açma | 2–3 | S28-P4 |
-| 11 | OC-06 | Saat değişince yeniden sorma | 3–4 | OC-02, OC-03, OC-04 |
-| 12 | OC-13 | Yayımla kaydeder; başlamamış engeli | 3–4 | S28-P4 |
-| | **Toplam** | | **38–59** | |
+| Sıra | Dilim | Konu | Saat, bu taslak | Saat, inceleyen | Dayandığı |
+|---|---|---|---|---|---|
+| 1 | S28-P1 | Yazma erişimi (onaylı, aynen) | 4–6 | 4–6 | — |
+| 2 | S28-P2 | Oluşturan kuralı ve tekrar gönderim (onaylı, aynen) | 4–6 | 4–6 | S28-P1 |
+| 3 | S28-P3 | Devam toplantısı güvenliği (onaylı, aynen) | 3–5 | 3–5 | S28-P2 |
+| 4 | S28-P4 | Rapor maskesi ve HTTP matrisi (onaylı, aynen) | 3–5 | 3–5 | S28-P3 |
+| 5 | OC-03 | Postada doğru saat; takvim dosyasında uyarı ve öneri kapatma | 3–5 | 4–6 | — (paralel gidebilir) |
+| 6 | OC-01 | Değiştirme hakkı (sunucu), yeni yetki, yetenek alanı | 5–7 | 5–8 | S28-P4; §10 izin 3 |
+| 7 | OC-02 | Ayrıntı ve listede hakka göre düğme; yanıt çubuğu | 4–7 | 4–7 | OC-01 |
+| 8 | OC-10a | "Google Meet'i aç" düğmesi; "Yer"deki bağlantı ayrıntıda tıklanır | 2–3 | 2–4 | OC-02 |
+| 9 | OC-04 | Davet doğru kişiye; bitmiş toplantı; eski kayıt uyarısı | 5–7 | 6,5–8,5 | OC-02 |
+| 10 | OC-11a | Devam toplantısı öncekinin kişileriyle açılır | 1–2 | 1–2 * | OC-01, S28-P3 |
+| 11 | OC-06 | Saat değişince yeniden sorma | 3–5 | 4–6 | OC-02, OC-03, OC-04 |
+| 12 | OC-13 | Yayımla kaydeder; boş ve başlamamış engeli | 3–5 | 3–5 | OC-01 (`J/api.js`) |
+| 13 | OC-14a | Yayımlı tutanağı düzeltme (küçük hâli) | 2–4 | 2–4 * | OC-13 |
+| | **Toplam** | | **42–67** | **45,5–72,5** | |
 
-Üst sınır 60 saattir; **boşluk en çok 1 saattir.** Sahip Google Meet'i açıkça istediği için OC-10a A'dadır; onunla toplam
-40–63 oluyordu, bu yüzden **OC-14a B'nin ilk sırasına indi.** İnmesinin bedeli: yayımlanan yanlış karar 10 Ocak'ta ekrandan
-düzeltilemez; kişi yayımlamadan önce kontrol etmelidir. Onun yerine OC-19 inseydi toplam tam 60 olurdu, ama o hata sessizdir:
-sistem "kaydedildi" der ve davet gitmez. Bir dilim tahminini aşarsa sıradaki aday yine OC-19'dur. S28, OC-01, OC-03, OC-04 ve
-OC-10a inmez.
+`*` İnceleyen bu iki işe saat vermedi; bu taslağın saati yazıldı. OC-04'ün inceleyen sütunu, onun 6–8 saatine uyarı için verdiği
+yarım saatin eklenmiş hâlidir. Paket işi (6–12) ve elle posta denemeleri bu toplamda **yoktur**.
+
+**A tek sıra yürür.** S28'den sonra bu işler aynı dosyalara yazar: `CH/MeetingCommandHandlers.cs` (OC-01, 02, 04, 06), `J/form.js`
+(OC-02, 10a, 04, 06), `P/MeetingModels.cs` (OC-01, 02, 04, 13), `J/api.js` (OC-01, 02, 13), dil dosyaları (hepsi). Paralel
+gidebilecek tek iş OC-03'tür: S28 iş emirlerinde `Mailer` ve `MeetingIcsBuilder.cs` geçmiyor.
+
+**Süre yetmezse iniş sırası** (her satır bir öncekine eklenir):
+
+| Sıra | İnen | Saat (taslak / inceleyen, üst uç) | Kalan üst uç | Kullanıcı ne yaşar |
+|---|---|---|---|---|
+| 1 | OC-06 | 5 / 6 | 62 / 66,5 | Saat değişince eski "Katılacağım" durur; düzenleyen yeniden sormalıdır |
+| 2 | OC-02'nin yanıt çubuğu (düğmeler kalır) | 3 / 3 | 59 / 63,5 | Davetli ayrıntıda yanıt veremez; takvim görünümünden ya da Görev Merkezi'nden verir |
+| 3 | OC-11a | 2 / 2 | 57 / 61,5 | Devam toplantısı kişisiz açılır; açan düzenleyen değilse kişileri düzenleyen ekler |
+| 4 | OC-13'ün "kaydeder" ve "başlamamış" parçası; boş tutanak engeli (1 saat) OC-14a'ya geçer | 4 / 4 | 53 / 57,5 | Kaydetmeden yayımlayan son yazdığını kaybeder, sonra düzeltir; yarınki toplantı yanlışlıkla "Tamamlandı" olabilir |
+| 5, en son | OC-10a (sahibin isteği) | 3 / 4 | 50 / 53,5 | Bağlantı "Yer"e yapıştırılır ve postayla gider, ama ayrıntıda tıklanmaz; Meet'i kendisi açar |
+
+İnen iş, B'de OC-19'dan sonraya eklenir; OC-10 ve OC-07 yine OC-06'yı bekler.
+
+**İnmeyenler:** S28 ve OC-01 (güvenlik), OC-02'nin düğme parçası (inerse sistem reddedeceği düğmeyi gösterir), OC-04 (davet
+gitmemesi), OC-14a (yanıltan düğme, kalıcı yanlış kayıt), OC-03 (davette saat Türkiye'ye göre üç saat yanlış okunur).
 
 ### 4.2 Katman B: yetişirse, bu sırayla
 
 | Sıra | Dilim | Konu | Saat | Dayandığı | 10 Ocak'ta yoksa kullanıcı ne yaşar |
 |---|---|---|---|---|---|
-| 1 | OC-14a | Yayımlı tutanağı düzeltme (küçük hâli) | 2–4 | OC-13 | Yayımlanan yanlış kararı ekrandan düzeltemez |
+| 1 | OC-19 | Aynı bilgilerle yeniden açma | 3–4 | A (OC-04'ün uyarısı) | İptal ettiği toplantıyı birebir aynı bilgilerle açamaz; uyarıyı görür, başlığı ya da saati değiştirir |
 | 2 | S25-A | Denetim zemini | 5–7 | A; Q23, Q28 | Fark etmez; ama OC-10, OC-07 ve S25-B başlayamaz |
 | 3 | OC-10 | Ayrı bağlantı alanı, sunucuda adres denetimi, posta ve takvim dosyası | 4–7 | S25-A, OC-06, OC-10a | Bağlantı "Yer"i doldurur: oda ile bağlantı aynı kutuya yazılır; yanlış adres kaydedilirken uyarı çıkmaz |
-| 4 | OC-11 | Devam toplantısına kişi, yer, açıklama | 2–3 | S28-P4 | Devam toplantısında kişileri yeniden ekler |
+| 4 | OC-11 | Devam toplantısında kişi seçimi, yer, açıklama ve başlık | 1–2 | OC-11a | Herkes çağrılır, pencerede kişi çıkarılamaz; yer ve açıklama elle yazılır |
 | 5 | OC-09 | Kısa form ve süre | 3–4 | OC-04 | Bitiş saatini elle yazar |
 | 6 | S14 | Dürüst tür işaretleri (onaylı, aynen) | 3–5 | — | İşaretlenen "e-imza" çalışıyor sanılır; bu yüzden kutular boş bırakılmalı |
 | 7 | OC-18 | Ekran sözleri, yardım, "Yanıt oranı" adı | 2–4 | — | "Düzenleyen" ile "Organizatör" karışır; rapordaki oran yanlış anlaşılır |
@@ -189,7 +223,10 @@ OC-10a inmez.
 | 12 | OC-14b | Düzeltmede karar silme, sıralama ve sürüm denetimi | 3–4 | OC-14a | Düzeltmede karar silemez; iki kişi aynı anda düzeltirse sonuncu geçer |
 | 13 | OC-07 | Posta metni: eski saat, iptal nedeni, iptal eden | 4–6 | S25-A, OC-06; §10 izin 1 | İptal postasında nedeni göremez; sayfayı açar |
 | 14 | OC-12 | Ayrıntıda gündemi düzenle ve sırala | 2–4 | OC-02 | Yazım hatasında maddeyi silip yeniden ekler |
-| | **Toplam** | | **44–70** | | |
+| | **Toplam** | | **44–69** | | |
+
+İnceleyen B'den yalnız OC-19'a saat verdi: 3–5; onunla B 44–70 olur. OC-11a A'dan inerse OC-11 ile birleşir (2–3 saat)
+ve OC-19'dan hemen sonraya çıkar.
 
 S25-B ile S25-C ve S17-A ile S17-B çift hâlinde çıkar. Çiftin yalnız sunucu yarısı bitmişse yayına alınmaz.
 
@@ -229,7 +266,8 @@ bilgisi; kişi–gün tablosu; S24 tür listesi yüklemesi.
 4. **Kiracı:** başka kiracının toplantısı her uçta 404. Göremeyen kişi de 404 alır (S28).
 5. **Kanıt:** her dilimde bir korumanın kaldırılıp testin kırmızı olduğu gösterilir. Kural, üretim koduyla ölçülür.
 6. **Veri:** yeni alanlar boş bırakılabilir; geriye dönük doldurma yoktur.
-7. **Yardım:** ekranı değiştiren dilim o ekranın yardım metnini de günceller.
+7. **Yardım:** toplantı sayfalarının yedisinin de yardım metni yok (`docs/roadmap/backlog/page-help-ledger.md:134-140`); metni
+   getiren S13 C'dedir. A'da "yardım" yalnız alanın altındaki cümledir. S13'ten sonra ekranı değiştiren dilim metni de günceller.
 8. **Denetim:** aşağıdaki §5.1.
 
 ### 5.1 Denetim zemini (S25-A) A katmanından çıkar mı?
@@ -245,7 +283,7 @@ yeni türde veri yazılmıyor. S28 bunu üç komut için kullandı.
 | OC-03, OC-04 | Hayır, yalnız posta | Yok |
 | OC-13, OC-14a, OC-14b, S17-A | Tutanak komutları; `Paket` Q14 ile bilinen borçta kalır | Yok |
 | OC-19 | Aynı türde satır yazar; yalnız iç anahtar farklı | Yok (üç şart sağlanır; `CreateMeeting` S25-A'da geçer) |
-| OC-11 | Hayır; bugünkü istek alanları doldurulur | Yok |
+| OC-11a, OC-11 | Hayır; bugünkü istek alanları doldurulur | Yok |
 | **OC-06** | **Evet:** güncelleme komutu yanıt satırlarını da yazar | **Kural bağı.** Üçüncü şart tartışmalıdır: yanıt değeri bugün de yazılıyor, ama başka komutla |
 | OC-10a | Hayır; sunucu hiç değişmez | Yok |
 | **OC-10** | **Evet:** yeni alan | **Var** |
@@ -253,7 +291,7 @@ yeni türde veri yazılmıyor. S28 bunu üç komut için kullandı.
 | **S25-B** | **Evet:** gündem satırları | **Var** |
 
 **Gereken tek onay:** OC-06 için R1-D12'ye bir erteleme cümlesi: "`UpdateMeetingCommand` denetim yoluna S25-A bitince geçer."
-Onay verilmezse OC-06 S25-A'nın arkasına, B'ye iner ve A 35–55 saat olur; saat değişince eski "evet" kalır. AUD-001 borç
+Onay verilmezse OC-06 S25-A'nın arkasına, B'ye iner ve A 39–62 saat olur (inceleyenle 41,5–66,5); saat değişince eski "evet" kalır. AUD-001 borç
 listesinin büyümesini yasaklar; `UpdateMeetingCommand` zaten listededir, liste büyümez.
 
 ### 5.2 Q23 ve Q28: sahibe iki kısa soru
@@ -289,7 +327,8 @@ ortak bir dosyaya bir satır eklenir; o dosya bu modülün değildir.
   `execution/domains/management-governance/work-packs/meetings/prompts/MG-MEET-S28-P1-v0.2.md` … `P4-v0.2.md`. Bu taslak
   onlara satır eklemez.
 - **Kodlar:** `MEETING_CREATE_CONFLICT`, `MEETING_CREATOR_CANNOT_VIEW`, `MEETING_FOLLOW_UP_CONFLICT`.
-- **Teslim:** dört iş tek dal ve tek PR'dır (P1 v0.2). A'nın S28'e dayanan dilimleri P4'ün bitmesini bekler; OC-03 beklemez.
+- **Teslim:** dört iş tek dal ve tek PR'dır (P1 v0.2). A'nın öteki dilimleri P4'ün bitmesini bekler ve sırayla yürür; yalnız OC-03
+  beklemez.
 - **Saat:** 14–22. Paket yalnız "4 prompt" der; saat bu taslağın tahminidir.
 
 ### OC-03: Postada doğru saat; takvim dosyasında uyarı ve öneri kapatma (karar 7'nin 10 Ocak kısmı)
@@ -303,7 +342,8 @@ ortak bir dosyaya bir satır eklenir; o dosya bu modülün değildir.
   (`X-MICROSOFT-DISALLOW-COUNTER:TRUE`) eklenir.
 - **Kapsam dışı:** kişinin kendi dilimi; özet posta; Google Takvim'in öneri düğmesi (kapatma ayarı bulunamadı).
 - **Dosyalar:** `Mailer` (`BuildVariables` ve yapıcı), `P/Services/MeetingIcsBuilder.cs`, yeni
-  `P/Services/MeetingMailTimeFormatter.cs`. `IWorkingHoursProvider` yalnız okunur.
+  `P/Services/MeetingMailTimeFormatter.cs`; `Mailer`'ı elle kuran iki test (`MeetingInviteMailerNeverThrowsTests.cs`,
+  `MeetingSeriesSweepEndToEndMongoTests.cs`). `IWorkingHoursProvider` yalnız okunur.
 - **Kural:** dilim çözülemezse saat UTC yazılır ve yanında "UTC" görünür. Dilim okuması hata verirse posta yine gider (K12).
 - **Kod ve metin:** yeni yok.
 - **Kabul:**
@@ -314,7 +354,7 @@ ortak bir dosyaya bir satır eklenir; o dosya bu modülün değildir.
   5. **Elle deneme şart:** klasik ve yeni Outlook'ta "yeni saat öner" görünmüyor. Görünüyorsa satır çıkarılır ve bilinen sınır
      olarak yazılır. Satırın çalıştığına dair elimizde yalnız arama özeti var (`Rapor 2` K16).
   6. Sabotaj: çevrim kaldırılınca 1. madde kırmızı.
-- **Saat:** 3–4.
+- **Saat:** 3–5; inceleyen 4–6.
 
 ### OC-01: Değiştirme hakkı, yeni yetki ve yetenek alanı (karar 1, karar bekliyor)
 
@@ -326,10 +366,12 @@ ortak bir dosyaya bir satır eklenir; o dosya bu modülün değildir.
 - **Kapsam dışı:** tutanak yazma ve yayımlama (ayrı izinlidir; sekreter yazabilir), görev açma ve bağlama, devam toplantısı.
 - **Dosyalar:** S28'in yazacağı `P/Services/MeetingWriteAccess.cs`; `P/MeetingModels.cs`;
   `P/SelfRegistration/MeetingManifestProvider.cs`; `CH/MeetingCommandHandlers.cs`; `CH/AgendaItemCommandHandlers.cs`;
-  `QH/MeetingQueryHandlers.cs`; `J/api.js`; rol ekranı metni; resx.
+  `QH/MeetingQueryHandlers.cs`; `J/api.js`; resx. **Başka modülün dosyaları** (§10 izin 3):
+  `frontend/Diten.Web/Views/Governance/RoleAssignments/_IndexL10n.cshtml` ("series-manage" satırı `:286` örnektir) ve
+  `RoleAssignmentsIndex` resx (7 dil). `role-assignments-label-ledger.test.js` her yeni yetki fiilini 7 dilde arar; atlanırsa kırmızı.
 - **Sıra:** görme (404), yönetme (403 `MEETING_MANAGE_NOT_ALLOWED`), durum (409), alan (400). Göremeyen her durumda 404; gören ama
   yönetemeyen her durumda 403.
-- **Metin:** `errorManageNotAllowed`; yeni yetkinin adı.
+- **Metin:** `errorManageNotAllowed`; `ActionVerb_ManageAll`.
 - **Kabul:**
   1. 9 komutun her birinde `update` sahibi katılımcı ve `read-all` + `update` sahibi 403 alır; veritabanı değişmez.
   2. Düzenleyen ve `manage-all` + `read-all` + `update` sahibi başarılı olur; `manage-all` tek başına uçtan 403 alır.
@@ -337,19 +379,23 @@ ortak bir dosyaya bir satır eklenir; o dosya bu modülün değildir.
   4. S28-8'in katılımcı ve `read-all` satırları bu 9 komut için yeni beklentiye geçer; değişen testler adıyla yazılır.
   5. Seri üretimi etkilenmez (S28'in sistem işaretiyle çalışır).
   6. Sabotaj: `UpdateMeetingHandler`'dan yönetme denetimi kaldırılınca 1. madde kırmızı.
-- **Saat:** 4–7 (1–2'si yeni anahtar).
+- **Saat:** 5–7 (1–2'si yeni anahtar); inceleyen 5–8.
 
-### OC-02: Ayrıntı sayfası: hakka göre düğme ve yanıt çubuğu
+### OC-02: Ayrıntı ve listede hakka göre düğme; yanıt çubuğu
 
 - **Bugün:** §3. Düzenle sayfası yalnız `update` anahtarına bakıyor (`V/Edit.cshtml:11`). Yanıt ucu var (`API:148-150`) ve takvim
   görünümü kullanıyor (`J/calendar.js:301-322`); ayrıntı yalnız rozet gösteriyor (`J/form.js:290`). Postadaki bağlantı ayrıntıya
   gittiği için davetli orada yanıt veremiyor.
 - **Kapsam:** yönetemeyene Düzenle, İptal, Düzenleyeni değiştir, katılımcı ve gündem düğmeleri çizilmez; düzenle adresini açan
   yönetemeyen kişi form yerine erişim yok bildirimi görür (UAS-001, yönlendirme yok). Davetliye "Katılacağım" ve "Katılamayacağım"
-  çubuğu; toplantı bitene dek değiştirilebilir. Bitmiş toplantıda yanıt kapanır.
-- **Kapsam dışı:** listedeki düzenle düğmesi (OC-16; basan kişi bildirim görür); "belki"; ret notu.
-- **Dosyalar:** `J/form.js`, `V/Details.cshtml`, `V/Edit.cshtml`, `CH/MeetingCommandHandlers.cs` (yanıtla),
-  `QH/MeetingQueryHandlers.cs`, `P/MeetingModels.cs` (`MyInvitationResponse`), `P/Providers/MeetingWorkItemProvider.cs`
+  çubuğu; toplantı bitene dek değiştirilebilir. Bitmiş toplantıda yanıt kapanır. **Listede** "Düzenle" yalnız `CanManage`
+  doğruysa çizilir (`Paket` §24.6: kullanılamayan düğme çizilmez). Değer, listenin zaten bildiği düzenleyenden ve anahtarlardan
+  çıkar; satır başına sorgu gerekmez.
+- **Kapsam dışı:** listeye yeni sütun ve süzgeç (OC-16); "belki"; ret notu.
+- **Liste kuralı (BL-440):** `J/index.js`'e dokunulduğu için `verify_datatable_page.py` farkları numarayla sahibe sorulur; izinsiz
+  düzeltilmez.
+- **Dosyalar:** `J/form.js`, `J/index.js`, `V/Details.cshtml`, `V/Edit.cshtml`, `CH/MeetingCommandHandlers.cs` (yanıtla),
+  `QH/MeetingQueryHandlers.cs`, `P/MeetingModels.cs` (`MyInvitationResponse`; `MeetingListItemDto.CanManage`), `P/Providers/MeetingWorkItemProvider.cs`
   (bugün aynı günün bitmiş toplantısı da kart çıkarıyor, `:81`), `J/api.js`, resx.
 - **Kod:** 409 `MEETING_RESPONSE_CLOSED`. Sıra: davet satırı 404, iptal ya da tamamlandı 409, bitmiş 409, geçersiz değer 400.
 - **Metin:** `responseQuestion`, `responseAccept`, `responseDecline`, `responsePending`, `responseSaved`, `errorResponseClosed`.
@@ -359,8 +405,9 @@ ortak bir dosyaya bir satır eklenir; o dosya bu modülün değildir.
   3. Yanıt verilince rozet yenilemeden değişir; aynı yanıt tekrarı 200.
   4. Bitmiş toplantıda çubuk ve Görev Merkezi kartı yok; uç 409 döner, satır değişmez.
   5. Katılımcı olmayan yetkilide ve düzenleyende çubuk yok.
-  6. Sabotaj: `CanManage` denetimi kaldırılınca 1., bitiş denetimi kaldırılınca 4. madde kırmızı.
-- **Saat:** 3–6.
+  6. Listede katılımcının satırında "Düzenle" DOM'da yok, düzenleyeninkinde var; `CanManage` ayrıntıdakiyle aynı.
+  7. Sabotaj: `CanManage` denetimi kaldırılınca 1. ve 6., bitiş denetimi kaldırılınca 4. madde kırmızı.
+- **Saat:** 4–7 (2–3'ü yanıt çubuğu); inceleyen de 4–7.
 
 ### OC-10a: "Google Meet'i aç" ve tıklanır "Yer" (karar 9'un en küçük hâli, karar bekliyor)
 
@@ -378,10 +425,11 @@ ortak bir dosyaya bir satır eklenir; o dosya bu modülün değildir.
   Ayrıntıda "Yer" içindeki ilk izinli adres tıklanır; kalan yazı ("Oda 3, …") düz durur.
 - **Kapsam dışı:** yeni alan, sunucu denetimi, "Toplantıya katıl" düğmesi, posta ve takvim dosyası, seri formu, Google'a istek.
 - **Dosyalar:** `V/_Form.cshtml`, `V/Details.cshtml`, `J/form.js`, yeni `J/online-link.js` (adres kuralı tek yerde),
-  `MeetingsIndex` resx (7 dil), yardım metni, `frontend/Diten.Web/tests` altında bir test. Sunucu, `ocelot.json` ve başka modül yok.
+  `MeetingsIndex` resx (7 dil), `frontend/Diten.Web/tests` altında bir test. Sunucu, `ocelot.json` ve başka modül yok.
 - **Güvenlik kuralı:** adres tarayıcının `URL` ayrıştırıcısıyla okunur. Yalnız `https`; kullanıcı adı, parola ve özel port yok;
   sunucu adı listeyle tam ya da gerçek alt alan olarak eşleşir (OC-10'daki liste). Meet'te toplantı kodu aranır; ana sayfa ve
-  `/new` bağlantı olmaz. Bağlantı `textContent` ile yazılır, `innerHTML` kullanılmaz; `target="_blank"` ve
+  `/new` bağlantı olmaz. Teams ve Zoom'da da toplantı yolu aranır (yollar kodlamadan önce resmî sayfadan doğrulanır).
+  `https://` olmadan yapıştırılan ama izinli sunucuyla başlayıp toplantı kodu taşıyan adres, başına `https://` eklenerek tıklanır. Bağlantı `textContent` ile yazılır, `innerHTML` kullanılmaz; `target="_blank"` ve
   `rel="noopener noreferrer"`. Görünen yazı adresin kendisidir. Uymayan her şey bugünkü gibi düz yazı kalır, kayıt engellenmez.
 - **Kod:** yeni yok. **Metin:** `openMeet`, `openMeetHelp` (§8).
 - **Kabul:**
@@ -391,15 +439,19 @@ ortak bir dosyaya bir satır eklenir; o dosya bu modülün değildir.
      `<img onerror=…>` düz yazı kalır.
   4. İptal edilmiş ve tamamlanmış toplantıda adres düz yazıdır.
   5. Arapça ekranda adres soldan sağa okunur; iki metin 7 dilde vardır.
-  6. Sabotaj: izinli liste kaldırılınca 3. madde kırmızı.
+  6. `meet.google.com/abc-defg-hij` (başında `https://` yok) `https://` ile açılır. Meet'in "kopyala"sının verdiği biçim **elle
+     denenir**.
+  7. Sabotaj: izinli liste kaldırılınca 3. madde kırmızı.
 - **S25-A gerekir mi? Hayır.** Komutların yazdığı değişmez; R1-D12 tetiklenmez. **Paket kuralı değişir mi? Hayır.** §4 "Yer"i
   "yer ya da bağlantı" diye tanımlıyor (`Paket` 242). §24.2 Google Meet bütünleştirmesini kapsam dışı sayıyor (`Paket` 1343);
-  sabit bir bağlantı bütünleştirme değildir, ama bu bir yorumdur. Yeni dilim olarak pakete yazılıp onaylanması yine gerekir.
+  sabit bir bağlantı bütünleştirme değildir, ama bu bir yorumdur; onayı §9'un 14. satırında istenir.
+- **Bilinen sınır:** koruma yalnız ayrıntı sayfasındadır. Postada "Yer" süzülmeden, HTML kaçışlı gider; posta programı sahte bir
+  adresi de tıklanır yapabilir. Bugün de böyledir; OC-10'un sunucu denetimi yeni alan için kapatır, "Yer" için kapatmaz.
 - **OC-06 ile ilişki:** bağlantı sonradan eklenirse posta gider; OC-06 çıkmazsa takvim dosyası herkese yeniden sorar.
 - **OC-10'a geçişte israf:** en çok yarım saat (düğmenin yeri ve yardım cümlesi). Adres kuralı ve tıklanır gösterim kalır, çünkü
   "Yer"e yazılmış eski bağlantılar taşınmaz. OC-10 bu yüzden 5–8'den 4–7 saate indi.
 - **Not:** Q28'de C seçilirse "Yer"in değeri denetim günlüğüne yazılır; o güne dek "Yer"e konan Meet adresi de yazılmış olur.
-- **Saat:** 2–3.
+- **Saat:** 2–3; inceleyen 2–4.
 
 ### OC-04: Davet doğru kişiye gitsin (karar 3, karar bekliyor)
 
@@ -407,16 +459,25 @@ ortak bir dosyaya bir satır eklenir; o dosya bu modülün değildir.
   Katılımcı arama `create` anahtarı istiyor (`API:255-256`), ekleme `update` (`API:87-88`). Geçmiş toplantı için de davet gidiyor
   (`:198-200`).
 - **Kapsam:** yalnız **yeni eklenen** kişilere davet gider. Oluşturma ve ekleme, atlananları adıyla söyler. Arama ucu `create` ya da
-  `update` sahibine açılır (iki öznitelik VE anlamına gelir, `API:206-215`; "ya da" ayrıca yazılır). **Bitmiş** toplantıya
+  `update` sahibine **hazır** `[HasAnyPermission]` ile açılır
+  (`services/Diten.Platform/src/Diten.Platform.API/Security/HasAnyPermissionAttribute.cs:16`); elle denetim yazılmaz. Bu, kişi
+  aramasını yeni bir gruba açar; onayı §9'un 16. satırındadır. **Bitmiş** toplantıya
   (`EndAt < şimdi`) davet, değişiklik ve ekleme postası gitmez; form uyarır. Süren toplantının daveti gider.
 - **Değişiklikte:** eski ve yeni bitişin **ikisi de** geçmişteyse posta gitmez; biri gelecekteyse gider.
+- **Eski kayıt uyarısı:** oluşturma cevabı eski bir kaydı döndürürse (kayıt planlı değilse ya da başlangıç, bitiş, başlık veya tür
+  gönderilenden farklıysa) form "kaydedildi" demez. "Bu bilgilerle eski bir toplantı var, davet gitmedi" uyarısını ve "Eski
+  toplantıyı aç" düğmesini gösterir; yazılanlar formda kalır. Aynı kaydın çift tıklaması uyarı vermez.
+  **Sunucu değişmez (kodda ölçüldü):** cevap `lifecycle`, `startAt`, `endAt`, `title` ve `meetingTypeId` alanlarını bugün de
+  taşıyor (`CH/MeetingCommandHandlers.cs:28-59, 202-203`); S28'den sonra da görebilen kişiye aynı cevap 200 ile döner (`Paket`
+  4365-4367). Göremeyen kişi 409 `MEETING_CREATE_CONFLICT` alır. **Sınır:** devam toplantısı penceresi yalnız kimlik ve sayı
+  alır; orada iptal edilmiş kayıt S28'in 409 mesajıyla söylenir.
 - **Kapsam dışı:** iptal postası bugünkü gibi hep gider (`Paket` K7); yeniden gönderme düğmesi; seri üretimi.
 - **Dosyalar:** `CH/MeetingCommandHandlers.cs`, `P/MeetingModels.cs`, `API`, `V/_Form.cshtml`, `J/form.js`, resx, el ile kurulan
   testler.
 - **Kural:** posta hatası eklemeyi geri almaz. Zaten katılımcı olan atlanır ve ikinci davet almaz. Kendini ekleyene posta gitmez
   (`Mailer:131-135`). Zamanı sunucu saati belirler.
 - **Kod:** yeni yok. Cevapta `InviteDelivery.Reason = "PAST_MEETING"`. **Metin:** `attendeesAddedInvited`, `attendeesSkipped`,
-  `inviteMailFailed`, `pastDateWarning`, `pastDateSavedNoInvite`.
+  `inviteMailFailed`, `pastDateWarning`, `pastDateSavedNoInvite`, `staleMeetingFound`, `openExistingMeeting`.
 - **Kabul:**
   1. İki yeni kişi eklenince tam iki davet; eskilere posta yok; aynı istek tekrar gelince posta artmaz.
   2. Uygun olmayan kişi atlanır, diğeri eklenir; ekran adını ve nedenini söyler (ekleme ve oluşturma).
@@ -426,8 +487,111 @@ ortak bir dosyaya bir satır eklenir; o dosya bu modülün değildir.
   6. Eşzamanlı iki ekleme aynı kişi için bir satır ve bir davet bırakır; kaybeden 500 değil "zaten katılımcı" alır (tekil dizin:
      `PlatformSchemaManifest.Meetings.cs:101`).
   7. Yalnız `update` anahtarı olan kişi katılımcı arayabilir.
-  8. Sabotaj: posta çağrısı kaldırılınca 1., bitiş denetimi kaldırılınca 4. madde kırmızı.
-- **Saat:** 4–6.
+  8. İptal edilen toplantı aynı bilgilerle yeniden kaydedilince uyarı çıkar, sayfa değişmez, form dolu kalır; Pazartesi'den
+     Cuma'ya alınmış toplantının eski saatinde de aynı. Çift tıklamada uyarı yok.
+  9. Sabotaj: posta çağrısı kaldırılınca 1., bitiş denetimi kaldırılınca 4., kayıt karşılaştırması kaldırılınca 8. madde kırmızı.
+- **Saat:** 5–7; inceleyen 6–8, uyarı için ayrıca yarım saat.
+
+### OC-11a: Devam toplantısı öncekinin kişileriyle açılır
+
+- **Neden A'da:** OC-01'den sonra yalnız katılımcı olan kişi (sekreter) kişi ekleyemez. Devam toplantısını açarsa toplantıda yalnız
+  düzenleyen ve kendisi kalır (`J/follow-up-dialog.js:91-93`; `Paket` 1213). Sorunu A büyütüyor.
+- **Bakılan yollar:** (a) açana kişi ekleme hakkı vermek; karar 1'i deler, seçilmedi. (b) Sunucunun kişileri kopyalaması; S28-P3'ün
+  yazdığı işleyiciyi değiştirir, seçilmedi. (c) **Pencerenin kaynak toplantının kişilerini göndermesi; seçildi.** Kaynak kayıt
+  pencerede zaten var (`J/form.js:481-482`), sunucu alanı bugün de kabul ediyor
+  (`CH/MeetingFollowUpCommandHandlers.cs:81-90`) ve aynı kişiyi iki kez yazmıyor (`CH/MeetingCommandHandlers.cs:172`).
+- **Kapsam:** pencere kaynağın bütün katılımcılarını `attendeeUserIds` ile gönderir ve bunu bir cümleyle söyler. Uygun olmayan
+  kişiyi sunucu atlar. Açan, S28-P3 kuralıyla "Katılacak" yazılır.
+- **Kapsam dışı:** pencerede kişi seçmek ya da çıkarmak, yer, açıklama, başlık eki (OC-11).
+- **Dosyalar:** `J/follow-up-dialog.js`, resx, `frontend/Diten.Web/tests/meetings-follow-up.test.js`. **Kod:** yeni yok.
+  **Metin:** `followUpAttendeesCarried`.
+- **Kabul:** (1) beş kişilik toplantının devamını katılımcı açar; beş kişi de katılımcıdır, açan dışındakilere davet gider;
+  (2) pasif kişi atlanır, toplantı yine açılır; (3) cümle 7 dildedir; (4) sabotaj: liste boş gönderilince 1. madde kırmızı.
+- **Bilinen sınır:** açan kişi sonradan başka birini ekleyemez ve kimseyi çıkaramaz; düzenleyen yapar.
+- **Saat:** 1–2 (bu taslağın tahmini; inceleyen saat vermedi).
+
+### OC-06: Saat değişince yeniden sorma (karar 2, karar bekliyor)
+
+- **Bugün:** değişiklik postası gidiyor, yanıtlar duruyor (`CH/MeetingCommandHandlers.cs:259-280`). Takvim dosyası ise her
+  değişiklikte "yanıt bekliyor" yazıyor.
+- **Kapsam (iki yerde tek kural):**
+
+| Ne değişti | Sistemdeki yanıt | Takvim dosyası | Posta |
+|---|---|---|---|
+| Başlangıç ya da bitiş | Düzenleyen dışındakiler "Yanıt bekliyor" | herkese yeniden sorar: `NEEDS-ACTION`, `RSVP=TRUE` | gider |
+| Yalnız yer | kalır | yanıt vermiş kişide **kayıtlı yanıt** ve `RSVP=FALSE`; vermemişte `NEEDS-ACTION` ve `RSVP=TRUE` | gider |
+| Yalnız başlık, açıklama ya da tür | kalır | — | gitmez (bugünkü gibi) |
+
+- **`RSVP`:** kod bugün her durumda `TRUE` yazıyor ve bunu paket sözleşmesi diye anlatıyor (`P/Services/MeetingIcsBuilder.cs:95-102`).
+  Testler yalnız davet ve iptali sabitliyor (`MeetingIcsBuilderTests.cs:80-89, 101-113`); ikisi de `TRUE` kalır (§9, 15. satır).
+- **Kapsam dışı:** eski posta ya da eski sayfadan yeni saate verilen yanıtı ayırt etmek (C); başlık değişince haber (C).
+- **Dosyalar:** `CH/MeetingCommandHandlers.cs` (güncelle), `Repo` ve arayüzü (oturumlu toplu sıfırlama, yazılacak),
+  `P/Services/MeetingIcsBuilder.cs`, `Mailer`, `J/form.js`, resx.
+- **Kural:** toplantı ve yanıtlar tek işlemde yazılır (yayımlamanın bugün kullandığı işlem altyapısı); posta sonra gider.
+  Değişikliği başka yetkili yaptıysa onun kendi yanıtı da sıfırlanmaz. Form kaç kişiye yeniden sorulacağını söyler.
+- **Kod:** yeni yok. **Metin:** `responsesWillReset`.
+- **Kabul:**
+  1. Saat değişince iki "Katılacak" ve bir "Katılmayacak" satırı "Yanıt bekliyor" olur, Görev Merkezi'nde yeniden görünür;
+     düzenleyeninki değişmez.
+  2. Yalnız yer değişince yanıtlar kalır; dosyada kabul eden kişi `PARTSTAT=ACCEPTED` ve `RSVP=FALSE` taşır.
+  3. Sürüm çakışmasında (409) hiçbir yanıt sıfırlanmaz, posta gitmez.
+  4. **Elle deneme şart:** yer değişikliğinde Outlook ve Gmail yeniden sormuyor. Sıra numarası arttığı için yine de sorabilirler;
+     sonuç rapora yazılır.
+  5. Sabotaj: sıfırlama kaldırılınca 1., yanıtı taşıma kaldırılınca 2. madde kırmızı.
+- **Denetim:** §5.1'deki erteleme onayı gerekir. **Saat:** 3–5; inceleyen 4–6.
+
+### OC-13: Yayımla kaydeder; boş ve başlamamış engeli (karar 13, karar bekliyor)
+
+- **Bugün:** §3. Yayında başlangıç denetimi yok (`CH/MinutesCommandHandlers.cs:245-277`); yayım toplantıyı tamamlandı yapıyor
+  (`:341-343`). Yayımlanacak taslak yoksa 400 dönüyor ama hata kodu boş (`:263-267`).
+- **Kapsam:** "Yayımla" önce ekrandakini kaydeder, sonra kaydın verdiği sürümü yayımlar. Başlangıcı gelmemiş toplantıda yayım
+  reddedilir; **taslak yazmak serbesttir.**
+- **Boş tutanak kuralı (sunucuda):** karar ve yoklama **birlikte** boşsa yayım 400 `MEETING_MINUTES_EMPTY` döner. Düzeltme ucu da aynı
+  kurala uyar. Yalnız yoklaması ya da yalnız kararı olan tutanak yayımlanır. Ekran da boşken ne taslak ne yayım isteği gönderir;
+  "Taslağı kaydet" için de geçerlidir. Var olan taslağı boşaltıp yayımlamak isteyen uyarı alır, kayıtlı taslak değişmez.
+- **Metinsiz karar:** karar vereni seçili ama metni boş satır bugün sessizce düşüyor (`J/minutes-editor.js:286-288`); artık kayıt
+  durur ve satır gösterilir. Tamamen boş satır sessizce düşmeye devam eder.
+- **Kapsam dışı:** kaydedilmemiş değişiklik rozeti, "seçilmeyenlere Katıldı yaz" (C); zorunlu yoklama (S16).
+- **Dosyalar:** `CH/MinutesCommandHandlers.cs` (saat `TimeProvider`'dan), `P/MeetingModels.cs`, `J/minutes-editor.js`,
+  `J/api.js`, resx; `MeetingReadVersionRaceMongoTests.cs`. Bu test toplantıyı üç gün sonraya kuruyor (`:99-100`) **ve** boş taslak
+  yayımlıyor (`:104-115`); iki yeni kural da onu kırar. Yalnız ortak kurulum yardımcıları değişir, ölçtüğü yarış kuralları kalır.
+- **Kod:** 409 `MEETING_MINUTES_NOT_STARTED`; 400 `MEETING_MINUTES_EMPTY` (bugünkü boş kodun yerine). Sıra: 404, iptal 409,
+  başlamamış 409, taslak yok 400, yayımlanmış 409, boş 400, sürüm 409.
+- **Metin:** `errorMinutesNotStarted`, `errorMinutesEmpty`, `errorDecisionTextMissing`.
+- **Kabul:**
+  1. Kaydetmeden yazılan karar yayımlanan sürümde vardır; hiç taslak yokken de, ekranda karar ya da yoklama varsa çalışır.
+  2. Kayıt olur, yayım 409 alırsa taslak kalır ve kullanıcı nedeni görür. Kayıt 409 alırsa yayım isteği gitmez.
+  3. Başlangıçtan bir dakika önce 409, başlangıç anında 200; reddedilen toplantı "Planlandı" kalır.
+  4. Yazma hakkı olmayan yayımcı kayıtlı taslağı yayımlar; kayıt isteği gitmez.
+  5. Boş ekranda "Yayımla" hiçbir istek göndermez ve uyarır. Uca doğrudan gelen boş taslak yayımı 400 alır; toplantı "Planlandı"
+     kalır, düzenleme ve iptal çalışır. Yalnız yoklamalı tutanak yayımlanır.
+  6. Karar vereni seçili, metni boş satır kaydı durdurur.
+  7. Sabotaj: başlangıç denetimi kaldırılınca 3., sunucudaki boşluk denetimi kaldırılınca 5. madde kırmızı.
+- **Yan etki:** gözden geçirme toplantısı isteyen görev, toplantı başlamadan açılamaz; beklenen davranıştır.
+- **Saat:** 3–5; inceleyen de 3–5.
+
+### OC-14a: Yayımlı tutanağı düzeltme (küçük hâli)
+
+- **Kapsam:** "Düzelt" düğmesi alanları açar: karar metni, karar veren ve yoklama değişir; **sona** yeni karar eklenir. Neden
+  zorunludur. Var olan karar silinemez ve sırası değişmez; böylece görev bağı kaymaz. Sunucuda
+  yeni iş yoktur; boş tutanak kuralı OC-13'le gelir.
+- **Neden A'da:** bugün düğme aynı içeriği yeni sürüm yapıp "düzeltildi" diyor (`J/minutes-editor.js:317-347`); kişi düzelttiğini
+  sanır. Bu dilim olmadan A yanıltıcı kalır.
+- **Kapsam dışı:** karar silme, sıralama ve sürüm denetimi (OC-14b).
+- **Dosyalar:** `J/minutes-editor.js` ve dili, `V/MinutesEditor/*`, resx.
+- **Kural:** boş bırakılan karar metni kaydı durdurur (bugün boş karar istekten sessizce düşüyor, `J/minutes-editor.js:286-288`).
+  Koruma ekrandadır; doğrudan uca istek atan için kural OC-14b ile gelir.
+- **Kod:** yeni yok. **Metin:** `correctMode`, `correctCancel`, `correctDecisionRequired`,
+  `correctNothingChanged`.
+- **Kabul:**
+  1. Metni değişen karar sürüm 2'de yeni metinle; sürüm 1 bayt bayt aynı; karara bağlı görev aynı kararda.
+  2. Düzeltme kipinde silme düğmesi yok; boş metinle, nedensiz ya da **hiçbir şey değişmeden** istek gitmez;
+     değişmeyen içerik yeni sürüm yaratmaz.
+  3. Vazgeçince ekran yayımlı sürüme döner. Yayım hakkı olmayan kişide düğme yok.
+  4. Sabotaj: boş metin ya da değişiklik denetimi kaldırılınca 2. madde kırmızı.
+- **Saat:** 2–4.
+
+### Katman B
 
 ### OC-19: Aynı bilgilerle yeniden açma
 
@@ -461,74 +625,8 @@ ortak bir dosyaya bir satır eklenir; o dosya bu modülün değildir.
   5. Seri üretimi iptal edilmiş tekrarı yeniden açmaz. S28-8'in devam toplantısı satırları değişmeden yeşil.
   6. Sabotaj: geçerlilik denetimi kaldırılınca 1., tekil dizine dayanan yol kaldırılınca 3. madde kırmızı.
 - **Bilinen sınır:** toplantı iptal edildikten sonra gelen gecikmiş tekrar istek yeni toplantı açar; nadirdir ve görünürdür.
-- **Saat:** 2–3.
-
-### OC-06: Saat değişince yeniden sorma (karar 2, karar bekliyor)
-
-- **Bugün:** değişiklik postası gidiyor, yanıtlar duruyor (`CH/MeetingCommandHandlers.cs:259-280`). Takvim dosyası ise her
-  değişiklikte "yanıt bekliyor" yazıyor.
-- **Kapsam (iki yerde tek kural):**
-
-| Ne değişti | Sistemdeki yanıt | Takvim dosyası | Posta |
-|---|---|---|---|
-| Başlangıç ya da bitiş | Düzenleyen dışındakiler "Yanıt bekliyor" | herkese yeniden sorar | gider |
-| Yalnız yer | kalır | kişinin **kayıtlı yanıtını** taşır, yeniden sormaz | gider |
-| Yalnız başlık, açıklama ya da tür | kalır | — | gitmez (bugünkü gibi) |
-
-- **Kapsam dışı:** eski posta ya da eski sayfadan yeni saate verilen yanıtı ayırt etmek (C); başlık değişince haber (C).
-- **Dosyalar:** `CH/MeetingCommandHandlers.cs` (güncelle), `Repo` ve arayüzü (oturumlu toplu sıfırlama, yazılacak),
-  `P/Services/MeetingIcsBuilder.cs`, `Mailer`, `J/form.js`, resx.
-- **Kural:** toplantı ve yanıtlar tek işlemde yazılır (yayımlamanın bugün kullandığı işlem altyapısı); posta sonra gider.
-  Değişikliği başka yetkili yaptıysa onun kendi yanıtı da sıfırlanmaz. Form kaç kişiye yeniden sorulacağını söyler.
-- **Kod:** yeni yok. **Metin:** `responsesWillReset`.
-- **Kabul:**
-  1. Saat değişince iki "Katılacak" ve bir "Katılmayacak" satırı "Yanıt bekliyor" olur, Görev Merkezi'nde yeniden görünür;
-     düzenleyeninki değişmez.
-  2. Yalnız yer değişince yanıtlar kalır; dosyada kabul eden kişi `PARTSTAT=ACCEPTED` taşır.
-  3. Sürüm çakışmasında (409) hiçbir yanıt sıfırlanmaz, posta gitmez.
-  4. **Elle deneme şart:** yer değişikliğinde Outlook ve Gmail yeniden sormuyor. Sıra numarası arttığı için yine de sorabilirler;
-     sonuç rapora yazılır.
-  5. Sabotaj: sıfırlama kaldırılınca 1., yanıtı taşıma kaldırılınca 2. madde kırmızı.
-- **Denetim:** §5.1'deki erteleme onayı gerekir. **Saat:** 3–4.
-
-### OC-13: Yayımla kaydeder; başlamamış engeli (karar 13, karar bekliyor)
-
-- **Bugün:** §3. Yayında başlangıç denetimi yok (`CH/MinutesCommandHandlers.cs:245-277`); yayım toplantıyı tamamlandı yapıyor
-  (`:341-343`). Yayımlanacak taslak yoksa 400 dönüyor ama hata kodu boş (`:263-267`).
-- **Kapsam:** "Yayımla" önce ekrandakini kaydeder, sonra kaydın verdiği sürümü yayımlar. Başlangıcı gelmemiş toplantıda yayım
-  reddedilir; **taslak yazmak serbesttir.**
-- **Kapsam dışı:** kaydedilmemiş değişiklik rozeti, "seçilmeyenlere Katıldı yaz" (C); zorunlu yoklama (S16).
-- **Dosyalar:** `CH/MinutesCommandHandlers.cs` (saat `TimeProvider`'dan), `P/MeetingModels.cs`, `J/minutes-editor.js`,
-  `J/api.js`, resx.
-- **Kod:** 409 `MEETING_MINUTES_NOT_STARTED`; 400 `MEETING_MINUTES_EMPTY` (bugünkü boş kodun yerine). Sıra: 404, iptal 409,
-  başlamamış 409, taslak yok 400, yayımlanmış 409, sürüm 409.
-- **Metin:** `errorMinutesNotStarted`, `errorMinutesEmpty`.
-- **Kabul:**
-  1. Kaydetmeden yazılan karar yayımlanan sürümde vardır; hiç taslak yokken de çalışır.
-  2. Kayıt olur, yayım 409 alırsa taslak kalır ve kullanıcı nedeni görür. Kayıt 409 alırsa yayım isteği gitmez.
-  3. Başlangıçtan bir dakika önce 409, başlangıç anında 200; reddedilen toplantı "Planlandı" kalır.
-  4. Yazma hakkı olmayan yayımcı kayıtlı taslağı yayımlar; kayıt isteği gitmez.
-  5. Sabotaj: başlangıç denetimi kaldırılınca 3. madde kırmızı.
-- **Yan etki:** gözden geçirme toplantısı isteyen görev, toplantı başlamadan açılamaz; beklenen davranıştır.
-- **Saat:** 3–4.
-
-### Katman B
-
-### OC-14a: Yayımlı tutanağı düzeltme (küçük hâli)
-
-- **Kapsam:** "Düzelt" düğmesi alanları açar: karar metni, karar veren ve yoklama değişir; **sona** yeni karar eklenir. Neden
-  zorunludur. Var olan karar silinemez ve sırası değişmez; böylece görev bağı kaymaz. Sunucu değişmez.
-- **Kapsam dışı:** karar silme, sıralama ve sürüm denetimi (OC-14b).
-- **Dosyalar:** `J/minutes-editor.js` ve dili, `V/MinutesEditor/*`, resx.
-- **Kural:** boş bırakılan karar metni kaydı durdurur (bugün boş karar istekten sessizce düşüyor, `J/minutes-editor.js:286-288`).
-  Koruma ekrandadır; doğrudan uca istek atan için kural OC-14b ile gelir.
-- **Kod:** yeni yok. **Metin:** `correctMode`, `correctCancel`, `correctDecisionRequired`.
-- **Kabul:**
-  1. Metni değişen karar sürüm 2'de yeni metinle; sürüm 1 bayt bayt aynı; karara bağlı görev aynı kararda.
-  2. Düzeltme kipinde silme düğmesi yok; boş metinle istek gitmez; nedensiz istek gitmez.
-  3. Vazgeçince ekran yayımlı sürüme döner. Yayım hakkı olmayan kişide düğme yok.
-  4. Sabotaj: boş metin denetimi kaldırılınca 2. madde kırmızı.
-- **Saat:** 2–4.
+- **A'daki hâli:** OC-04'ün uyarısı. OC-19 gelince uyarı yalnız çok nadir durumda kalır; kod silinmez.
+- **Saat:** 3–4; inceleyen 3–5 (gerçek Mongo yarış testi ve onaylı S28-10 testlerinin değişmesi).
 
 ### S25-A: Denetim zemini (S25'in 1. parçası)
 
@@ -576,9 +674,9 @@ ortak bir dosyaya bir satır eklenir; o dosya bu modülün değildir.
 - **Denetim:** oluştur ve güncelle S25-A'dan sonra yol `a`'da; adresin değeri yazılmaz, yalnız "değişti". **Saat:** 4–7.
   `Meet raporu` 8–12 demişti; fark, OC-10a'da yapılan iş ve yedi dilde posta şablonunun OC-07'ye bırakılmasıdır.
 
-### OC-11: Devam toplantısına kişi, yer ve açıklama
+### OC-11: Devam toplantısında kişi seçimi, yer, açıklama ve başlık
 
-- **Bugün:** §3. Sunucu bu alanları zaten kabul ediyor (`CH/MeetingFollowUpCommandHandlers.cs:81-90`); pencere boş gönderiyor
+- **OC-11a'dan sonra kalan:** kişiler taşınır ama pencerede görünmez. Sunucu bu alanları zaten kabul ediyor (`CH/MeetingFollowUpCommandHandlers.cs:81-90`); pencere boş gönderiyor
   (`J/follow-up-dialog.js:90-93`).
 - **Kapsam:** pencere kaynağın kişilerini, yerini ve açıklamasını dolu gösterir; kullanıcı değiştirebilir. Başlık, dile uygun ekle
   dolu gelir ve hep gönderilir; sunucunun Türkçe eki devreye girmez. Açık işlerin hepsi bugünkü gibi taşınır.
@@ -588,7 +686,7 @@ ortak bir dosyaya bir satır eklenir; o dosya bu modülün değildir.
 - **Kabul:** (1) beş kişilik toplantının devamı beş kişiyle açılır ve düzenleyen dışındaki dördüne davet gider; (2) çıkarılan
   kişiye davet gitmez; (3) İngilizce kullanıcıda başlık "(devam)" taşımaz; (4) aynı anahtarla ikinci istek aynı toplantıyı döner;
   (5) sabotaj: kişi listesi boş gönderilince 1. madde kırmızı.
-- **Saat:** 2–3.
+- **Saat:** 1–2.
 
 ### OC-09: Kısa form ve süre
 
@@ -754,13 +852,13 @@ başka saat yoksa ve işaretli önerilir. Ortak saat yoksa en az çakışanı s�
 ### OC-16: Liste sütunları ve süzgeçleri
 
 - **Bugün:** durum, yanıt ve tutanak süzgeci yok (`J/index.js:67-79`; `V/_Filter.cshtml:12-51`); satırda yer, yanıt ve tutanak
-  durumu yok (`P/MeetingModels.cs:203-219`). Düzenle düğmesi herkese çiziliyor (`J/index.js:271-274`).
-- **Kapsam:** "yanıtım", tutanak durumu, süre, yer ya da çevrimiçi rozeti; durum, yanıtım ve tutanak süzgeçleri; düğmeler hakka
-  göre. Süzgeç takvim görünümünde de aynı çalışır (tek kural `matchesFilters`).
+  durumu yok (`P/MeetingModels.cs:203-219`). Düzenle düğmesi OC-02'de çözüldü.
+- **Kapsam:** "yanıtım", tutanak durumu, süre, yer ya da çevrimiçi rozeti; durum, yanıtım ve tutanak süzgeçleri.
+  Süzgeç takvim görünümünde de aynı çalışır (tek kural `matchesFilters`).
 - **Kapsam dışı:** sunucu taraflı sayfalama; toplu işlem.
 - **Dosyalar:** `P/MeetingModels.cs`, `QH/MeetingQueryHandlers.cs`, `J/index.js`, `J/calendar.js`, `V/_Filter.cshtml`,
   `V/_DataTable.cshtml`, resx. **Kod:** yeni yok. **Metin:** `colMyResponse`, `colMinutes`, `filterStatus`, `minutesNone`.
-- **Kabul:** (1) aynı süzgeç liste ve takvimde aynı toplantıları verir; (2) yönetemeyenin satırında düzenle yok; (3) 200 satırda
+- **Kabul:** (1) aynı süzgeç liste ve takvimde aynı toplantıları verir; (2) OC-02'nin liste düğmesi testi yeşil kalır; (3) 200 satırda
   sorgu sayısı satır başına artmaz; (4) liste standardı denetimindeki sapmalar sahibe listelenir, izinsiz düzeltilmez;
   (5) sabotaj: süzgeç kuralı takvimden çıkarılınca 1. madde kırmızı.
 - **Saat:** 4–6.
@@ -800,7 +898,7 @@ başka saat yoksa ve işaretli önerilir. Ortak saat yoksa en az çakışanı s�
 
 | Paket dilimi | Katman | İlişki |
 |---|---|---|
-| S28 | A | **Aynen**, ilk sırada. Üstüne OC-01 (katılımcı ve `read-all` satırları) ve OC-19 (iptal edilmiş kaydın tekrarı) gelir |
+| S28 | A | **Aynen**, ilk sırada. Üstüne OC-01 (katılımcı ve `read-all` satırları) ve B'de OC-19 (iptal edilmiş kaydın tekrarı) gelir |
 | S14 | B | **Aynen** |
 | S25 | B | **Bölündü** (A, B, C). Kapsam aynı; tür değişince davranışı karar 12'ye uyar |
 | S17 | B | **Bölündü** (A, B). Kapsam aynı |
@@ -808,8 +906,8 @@ başka saat yoksa ve işaretli önerilir. Ortak saat yoksa en az çakışanı s�
 | S15 | C | Aynen; ardından tek toplantıda gizlilik (karar 6) yeni ek. `UpdateMeeting`'in yol `a` geçişi S25-A'da yapılmış olur |
 | S13, S26, S27, S18–S23 | C | Aynen. S22'nin süre hesabı OC-09'un süre alanını kullanır |
 | S24 | daha ileride | Aynen |
-| OC-01, 02, 03, 04, 06, 10a, 13, 19 | A | **Yeni**; paket revizyonu ve onay ister |
-| OC-07, 09, 10, 11, 12, 14a, 14b, 18 | B | **Yeni** |
+| OC-01, 02, 03, 04, 06, 10a, 11a, 13, 14a | A | **Yeni**; paket revizyonu ve onay ister |
+| OC-07, 09, 10, 11, 12, 14b, 18, 19 | B | **Yeni** |
 | OC-15, 16, 17, 20, 21, 22 | C | **Yeni** |
 
 İlk sürümdeki OC-05 artık OC-02'nin, OC-08 artık OC-04'ün içindedir.
@@ -824,7 +922,7 @@ olmayan düğme ve sütun adları kendi diliminde 7 dilde yazılır.
 | errorManageNotAllowed | Bu toplantıyı yalnız düzenleyen ya da yetkili yönetici değiştirebilir. | Only the organizer or an authorized manager can change this meeting. | Seul l'organisateur ou un responsable autorisé peut modifier cette réunion. | Solo el organizador o un responsable autorizado puede cambiar esta reunión. |
 | errorResponseClosed | Toplantı bitti; yanıt değiştirilemez. | The meeting has ended; responses are closed. | La réunion est terminée ; les réponses sont closes. | La reunión ha terminado; las respuestas están cerradas. |
 | errorMinutesNotStarted | Toplantı başlamadan tutanak yayımlanamaz. Taslak kaydedildi. | Minutes cannot be published before the meeting starts. The draft is saved. | Le compte rendu ne peut pas être publié avant le début. Le brouillon est enregistré. | El acta no puede publicarse antes del inicio. El borrador está guardado. |
-| errorMinutesEmpty | Yayımlanacak tutanak yok. | There are no minutes to publish. | Aucun compte rendu à publier. | No hay acta para publicar. |
+| errorMinutesEmpty | Tutanak boş: en az bir karar ya da yoklama girin. | The minutes are empty: enter at least one decision or attendance mark. | Le compte rendu est vide : saisissez au moins une décision ou une présence. | El acta está vacía: indique al menos una decisión o una asistencia. |
 | errorDecisionReferenceInvalid | Karar eşleşmedi. Sayfayı yenileyip tekrar deneyin. | A decision did not match. Reload and try again. | Une décision ne correspond pas. Rechargez et réessayez. | Una decisión no coincide. Recargue e inténtelo de nuevo. |
 | errorOnlineUrlInvalid | Bağlantı https ile başlamalı ve Google Meet, Teams ya da Zoom adresi olmalı. | The link must start with https and be a Google Meet, Teams or Zoom address. | Le lien doit commencer par https et être une adresse Google Meet, Teams ou Zoom. | El enlace debe empezar por https y ser una dirección de Google Meet, Teams o Zoom. |
 | pastDateWarning | Bu toplantı bitmiş görünüyor. Kaydedilir ama kimseye davet gitmez. | This meeting has already ended. It is saved but no invitation is sent. | Cette réunion est déjà terminée. Elle est enregistrée sans invitation. | Esta reunión ya terminó. Se guarda sin enviar invitación. |
@@ -836,13 +934,19 @@ olmayan düğme ve sütun adları kendi diliminde 7 dilde yazılır.
 | responseDecline | Katılamayacağım | I cannot attend | Je ne peux pas participer | No podré asistir |
 | openMeet | Google Meet'i aç | Open Google Meet | Ouvrir Google Meet | Abrir Google Meet |
 | openMeetHelp | Meet'te ileri bir tarih için toplantı oluşturun, bağlantıyı kopyalayıp Yer kutusuna yapıştırın. | In Meet, create a meeting for later, then copy the link and paste it into Location. | Dans Meet, créez une réunion pour plus tard, puis copiez le lien et collez-le dans Lieu. | En Meet, cree una reunión para más tarde, copie el enlace y péguelo en Ubicación. |
+| staleMeetingFound | Bu bilgilerle eski bir toplantı var, davet gitmedi. Yeni toplantı için başlığı ya da saati değiştirin. | An earlier meeting with these details exists; no invitation was sent. Change the title or time to create a new one. | Une réunion antérieure avec ces informations existe ; aucune invitation envoyée. Modifiez le titre ou l'horaire pour en créer une nouvelle. | Ya existe una reunión anterior con estos datos; no se envió invitación. Cambie el título o la hora para crear una nueva. |
+| openExistingMeeting | Eski toplantıyı aç | Open the earlier meeting | Ouvrir la réunion antérieure | Abrir la reunión anterior |
+| followUpAttendeesCarried | Bu toplantının katılımcıları devam toplantısına da davet edilir. | This meeting's attendees are also invited to the follow-up. | Les participants de cette réunion sont aussi invités à la réunion de suivi. | Los asistentes de esta reunión también son invitados a la de seguimiento. |
+| errorDecisionTextMissing | Karar vereni seçili ama metni boş bir karar var. Metni yazın ya da satırı silin. | A decision has a decider but no text. Write the text or remove the row. | Une décision a un décideur mais pas de texte. Saisissez le texte ou supprimez la ligne. | Una decisión tiene responsable pero no texto. Escriba el texto o elimine la fila. |
+| correctNothingChanged | Hiçbir şey değişmedi; yeni sürüm oluşturulmadı. | Nothing changed; no new version was created. | Aucun changement ; aucune nouvelle version créée. | No hubo cambios; no se creó una nueva versión. |
+| ActionVerb_ManageAll | Tümünü yönet | Manage all | Tout gérer | Gestionar todo |
 
 | Anahtar | zh | ar | ru |
 |---|---|---|---|
 | errorManageNotAllowed | 只有组织者或获授权的管理者可以更改此会议。 | لا يمكن تغيير هذا الاجتماع إلا للمنظم أو لمدير مخوّل. | Изменить совещание может только организатор или уполномоченный руководитель. |
 | errorResponseClosed | 会议已结束，无法再更改回复。 | انتهى الاجتماع؛ لم يعد بالإمكان تغيير الرد. | Совещание завершено; ответ изменить нельзя. |
 | errorMinutesNotStarted | 会议开始前不能发布纪要。草稿已保存。 | لا يمكن نشر المحضر قبل بدء الاجتماع. حُفظت المسودة. | Протокол нельзя опубликовать до начала совещания. Черновик сохранён. |
-| errorMinutesEmpty | 没有可发布的纪要。 | لا يوجد محضر للنشر. | Нет протокола для публикации. |
+| errorMinutesEmpty | 纪要为空：请至少填写一项决定或出席情况。 | المحضر فارغ: أدخل قرارًا واحدًا أو حضورًا واحدًا على الأقل. | Протокол пуст: укажите хотя бы одно решение или отметку о присутствии. |
 | errorDecisionReferenceInvalid | 决定不匹配。请刷新后重试。 | لم يتطابق أحد القرارات. أعد التحميل وحاول مجددًا. | Решение не найдено. Обновите страницу и повторите. |
 | errorOnlineUrlInvalid | 链接必须以 https 开头，并且是 Google Meet、Teams 或 Zoom 地址。 | يجب أن يبدأ الرابط بـ https وأن يكون عنوان Google Meet أو Teams أو Zoom. | Ссылка должна начинаться с https и вести на Google Meet, Teams или Zoom. |
 | pastDateWarning | 该会议已结束。会保存，但不发送邀请。 | انتهى هذا الاجتماع بالفعل. سيُحفظ دون إرسال دعوة. | Это совещание уже завершилось. Оно сохранится без приглашений. |
@@ -854,6 +958,12 @@ olmayan düğme ve sütun adları kendi diliminde 7 dilde yazılır.
 | responseDecline | 我无法参加 | لا أستطيع الحضور | Я не смогу участвовать |
 | openMeet | 打开 Google Meet | فتح Google Meet | Открыть Google Meet |
 | openMeetHelp | 在 Meet 中创建稍后使用的会议，然后复制链接并粘贴到“地点”。 | أنشئ في Meet اجتماعًا لوقت لاحق، ثم انسخ الرابط والصقه في خانة الموقع. | Создайте в Meet встречу на будущее, скопируйте ссылку и вставьте её в поле «Место». |
+| staleMeetingFound | 已存在使用这些信息的旧会议，未发送邀请。如需新会议，请更改标题或时间。 | يوجد اجتماع سابق بهذه البيانات ولم تُرسل أي دعوة. غيّر العنوان أو الوقت لإنشاء اجتماع جديد. | Уже есть прежнее совещание с этими данными; приглашения не отправлены. Чтобы создать новое, измените название или время. |
+| openExistingMeeting | 打开旧会议 | فتح الاجتماع السابق | Открыть прежнее совещание |
+| followUpAttendeesCarried | 本次会议的参与者也会被邀请参加后续会议。 | يُدعى المشاركون في هذا الاجتماع إلى اجتماع المتابعة أيضًا. | Участники этого совещания также приглашаются на следующее. |
+| errorDecisionTextMissing | 有一项决定已选择决策人但没有内容。请填写内容或删除该行。 | يوجد قرار له متخذ قرار دون نص. اكتب النص أو احذف السطر. | У решения указан ответственный, но нет текста. Введите текст или удалите строку. |
+| correctNothingChanged | 没有任何更改；未创建新版本。 | لم يتغير شيء؛ لم يُنشأ إصدار جديد. | Ничего не изменено; новая версия не создана. |
+| ActionVerb_ManageAll | 管理全部 | إدارة الكل | Управлять всеми |
 
 `errorMinutesNotStarted` metnindeki "Taslak kaydedildi" yalnız kayıt gerçekten olduysa gösterilir.
 
@@ -868,16 +978,19 @@ Hiçbiri kendiliğinden çözülmüş sayılmaz. Paket revizyonu ve sahip onayı
 | 1 | R1-D15 ve S28-8: gören ve anahtarı olan katılımcı ve `read-all` sahibi değiştirebilir (`Paket` 1375, 4176) | Karar 1: değiştiremez | A | R1-D15'e "yönetme" kuralı; S28-8 beklentileri |
 | 2 | R1-D11: yeni yetki anahtarı yok (`Paket` 1371) | Karar 1: bir yeni anahtar | A | R1-D11 ve §14 |
 | 3 | R1-D12: yazdığı değişen komut aynı dilimde denetim yoluna geçer | OC-06 bunu S25-A'ya erteler | A | Bir erteleme cümlesi (§5.1) |
-| 4 | S28-10: tekrar gönderimde aynı cevap, kayıt iptal edilmiş olsa da | OC-19: iptal edilmiş ya da değişmiş kayıt yerine yenisi açılır | A | S28-10'un o cümlesi |
+| 4 | S28-10: tekrar gönderimde aynı cevap, kayıt iptal edilmiş olsa da | OC-19: iptal edilmiş ya da değişmiş kayıt yerine yenisi açılır | B | S28-10'un o cümlesi |
 | 5 | S5 / K5: yanıt planlı toplantıda hep verilir, saat değişince kalır | OC-02 bitişte kapatır, OC-06 sıfırlar | A | K5 metni |
-| 6 | S6 / K4: yayımda başlangıç kuralı yok | Karar 13 | A | §13'e yeni ret satırı |
+| 6 | S6 / K4: yayımda başlangıç ve boşluk kuralı yok | Karar 13; OC-13 boş tutanağı reddeder | A | §13'e yeni ret satırı |
 | 7 | §24.7 sırası: S28, S13, S14, S25, S15, S16, S17 | S13, S15 ve S16 10 Ocak sonrasına kayar | hepsi | Sıra onayı |
-| 8 | Yönetici kararı §5.7: tür listesi yüklenmeden önce beş yazılım işi biter | Karar 4: A'da 4–6 tür elle girilir, beşi de henüz yok | A | Kuralın elle girilen türleri kapsamadığının teyidi (soru 3) |
+| 8 | Yönetici kararı §5.7: "five software items before the list loads" (`Paket` 1292) | Karar 4: A'da 4–6 tür elle girilir, beşi de henüz yok. Metin listenin yüklenmesinden söz ediyor, elle girişi anmıyor | A | **A'nın başlama şartı:** kuralın elle girilen türleri kapsamadığının teyidi (soru 1) |
 | 9 | S25-1: tür değişince form önce sorar | Karar 12: sormaz | B | S25-1 metni |
 | 10 | §24.2: posta metni kapsam dışı; §4: `Location` yer ya da bağlantıdır | OC-07, OC-10 | B | §24.2 ve §4 |
 | 11 | §25: `UpdateMeeting` yol `a`'ya S15'te geçer; `CancelMeeting` borçta kalır | S25-A ve OC-07 öne alır | B | §25 satırları |
 | 12 | §24.2 ve §16 K5: tutanak e-postası yok; "belki" ve saat önerme yok | Karar 8, 14 | C | Yeni kapsam onayı |
 | 13 | §23.3: oran yanıt ya da yoklamadan türetilir (`Paket` 878) | OC-17: yalnız yoklamadan | C | §23.3 |
+| 14 | §24.2: Google Meet bütünleştirmesi kapsam dışı (`Paket` 1343) | OC-10a: Meet'i açan sabit bağlantı ve tıklanır "Yer" | A | §24.2'ye "sabit bağlantı bütünleştirme sayılmaz" cümlesi |
+| 15 | Kodun yorumu: `RSVP=TRUE` her zaman, "pack's own contract" (`P/Services/MeetingIcsBuilder.cs:95-97`). Pakette böyle bir kural bulunamadı; yalnız bugünkü satırı anlatan 3768 var | OC-06: yalnız yer değişince yanıt vermiş kişide `FALSE` | A | Kuralın pakete yazılması |
+| 16 | Kişi arama ucu yalnız `create` ister (`API:253-257`) | OC-04: `update` sahibi de arar | A | Kişi rehberine erişimin genişlemesine onay |
 
 **Prototiple farklar:** prototip geçmişi başlangıca göre ölçüyor, karar 3 bitişe göre. Yetkili saati değiştirince prototip
 düzenleyenin yanıtını da sıfırlıyor, bu taslak koruyor. Başlamamış tutanakta prototip yalnız uyarıyor, karar 13 engelliyor.
@@ -891,14 +1004,15 @@ Prototip "O gün izinli" yazıyor, karar 15 "Müsait değil" diyor.
 |---|---|---|---|---|---|
 | 1 | Ortak posta şablonları (`Seed`), bildirim modülü | Eski saat, iptal nedeni | OC-07 | B | Toplantı şablonlarına yazma izni |
 | 2 | Ortak kütüphane `CentralAuditPlatformValues.cs` | Denetim başlığı | S25-A | B | Bir satır (Q23) |
-| 3 | Yetki (MOD-0018) | `manage-all`'ın hangi rollerde olacağı; istenirse Admin'in de elle alması | OC-01 | A | Rol ataması; ikinci istek için bir satır kod |
+| 3 | Yetki (MOD-0018), rol ekranı: `frontend/Diten.Web/Views/Governance/RoleAssignments/_IndexL10n.cshtml` ve `RoleAssignmentsIndex` resx (7 dil) | Yeni `manage-all` yetkisinin adı; hangi rollerde olacağı | OC-01 | A | **Yazma izni:** sözlüğe bir satır, 7 dilde birer metin. Ayrıca rol ataması; Admin'in de elle alması istenirse bir satır kod |
 | 4 | Görev takvimi ve çalışma saatleri | Başkasının uygunluğu | OC-20 | C | Yeni, yalnız durum dönen okuma |
 | 5 | Çalışma saatleri (`IWorkingHoursProvider`) | Kiracı saat dilimi | OC-03 | A | Değişiklik yok, yalnız okuma |
 | 6 | Görevler (MOD-0024) | İş sahibini görme kuralı | OC-15 | C | Değişiklik yok, yalnız okuma |
 | 7 | Canlı ortam | Özet posta için arka plan işleri (BL-536) | C | C | Ayar kararı |
 | 8 | Google ya da Microsoft yönetici hesabı | Bağlantı üretimi | C | C | Yöneticinin tek seferlik kurulumu |
 
-**A katmanı başka modülün koduna yazmaz.** `ocelot.json` değişmez.
+**A katmanı başka modülde yalnız 3. satırdaki rol ekranı sözlüğüne yazar;** izin gelmeden OC-01 bitmez. Başka modülün servis koduna
+yazmaz. `ocelot.json` değişmez.
 
 ---
 
@@ -919,7 +1033,7 @@ Dilimin katmanı §4'tedir. "Etiket": 1 = 10 Ocak'ta var, 2 = hemen sonra, 3 = d
 | Çevrimiçi bağlantı | 1 | Form | Ayrıntı, liste rozeti, posta, takvim dosyası | OC-10 | Ayrı alan B'de; A'da "Yer"e yazılır. Prototipteki kendiliğinden üretim C'de. Görev Merkezi davet kartında yok |
 | Gündem satırı | 1 | Form, ayrıntı | Form, ayrıntı, tutanak | S25-C, OC-12, S17-B | Postada yok (sonra) |
 | Açıklama | 1 | Form | Ayrıntı | bugün var | Postada yok (sonra) |
-| Önceki toplantı | 1 | Form, devam penceresi | Ayrıntı | OC-11 | — |
+| Önceki toplantı | 1 | Form, devam penceresi | Ayrıntı | OC-11a, OC-11 | A'da kişiler taşınır; yer ve açıklama B'de |
 | Taşınacak açık işler | 1 | — | Gündem, bağlı işler | bugün var | Hepsi taşınır; seçim C'de |
 | Geçmiş tarih uyarısı | 1 | — | Form, kayıt bildirimi | OC-04 | — |
 | Kime haber gidecek özeti | 1 | — | Form | OC-06, OC-09 | — |
@@ -974,19 +1088,44 @@ düzenleyene ve yöneticiye gösteriyor.
 
 | No | Soru | Öneri |
 |---|---|---|
-| 1 | A katmanı (38–59 saat) 10 Ocak için yeterli mi? Google Meet "Yer" kutusu üzerinden çalışır; karşılığında yayımlanmış tutanağı düzeltme (OC-14a) sonraya kalır | Yeterli. Ayrı bağlantı alanı S25-A ile birlikte 9–14 saat daha ister ve A 60'ı aşar |
-| 2 | "Tüm toplantıları yönet" yetkisi kimde olsun; şirket yöneticisi rolü kendiliğinden alsın mı? | Alsın; başkasına elle verilsin. "Hepsini gör" ile birlikte verilir |
-| 3 | "Önce beş iş" kuralı elle girilen 4–6 türü de kapsıyor mu? | Kapsamasın; gizlilik ya da zorunlu yoklama isteyen tür girilmesin |
-| 4 | Şirket e-postası Google'da mı, Microsoft'ta mı? | A ve B beklemez; sistemin bağlantı üretmesi bunu bekler |
-| 5 | Q23 ve Q28 (§5.2) | Q23 evet, Q28 seçenek C. Yalnız B bekler |
+| 1 | **Başlama şartı.** Canlıya 4–6 toplantı türünü elle girebilir miyiz? "Önce beş iş biter" kuralı yalnız hazır tür listesinin yüklenmesi için miydi? | Evet, girelim. Gizlilik ya da zorunlu yoklama isteyen tür girilmez. Cevap gelmeden A başlamaz |
+| 2 | Süre yetmezse işler §4.1'deki sırayla insin mi? İlk inen: saat değişince yeniden sorma. En son inen: Google Meet düğmesi | Evet. Güvenlik, davetin gitmesi ve tutanak düzeltme inmez |
+| 3 | "Tüm toplantıları yönet" yetkisi kimde olsun; şirket yöneticisi rolü kendiliğinden alsın mı? | Alsın; başkasına elle verilsin. "Hepsini gör" ile birlikte verilir |
+| 4 | Saat değişikliğinin denetim günlüğüne yazılması 10 Ocak'tan sonraya kalabilir mi? | Evet; bugün de yazılmıyor. "Hayır" denirse yeniden sorma (OC-06) A'dan iner |
+| 5 | Şirket e-postası Google'da mı, Microsoft'ta mı; davet denemesini kim yapar? | İki kişi, biri Outlook'ta biri Gmail'de. Sistemin Meet bağlantısı üretmesi de bu cevabı bekler |
+
+**B başlarken sorulacak:** Q23 ve Q28 (§5.2). Öneri: Q23 evet, Q28 seçenek C. A beklemez. §9'daki paket cümleleri de tek onayda,
+paket revizyonuyla birlikte sunulur.
 
 **Önerisiyle ilerlenenler:** ilk sürümdeki A1 (sekreter tutanak yazabilir) ve A4 (posta şirket saatiyle gider) taslağa işlendi. A2,
 karar 1'in içine girdi. A3 (gerçek katılım oranı) OC-17 ile C'dedir. A5 (taslak tutanağı bugün toplantıyı gören herkes görüyor,
 `QH/MeetingQueryHandlers.cs:361-383`) C'ye bırakıldı; öneri yazma ve yayımlama hakkı olanlarla sınırlamak, 1–2 saat.
 
 **Rapor 1 ve 2'den ayrılan yerler:** iki rapor da kısa form, gündem ve madde notunu 10 Ocak'a koyuyordu; 60 saat sınırı yüzünden
-B'dedir. Çıkarılan #38, #39 ve #40 C'dedir. Rapor 1 toplamı 76–119 saatti; A ile B birlikte 82–129 saattir.
+B'dedir. Çıkarılan #38, #39 ve #40 C'dedir. Rapor 1 toplamı 76–119 saatti; A ile B birlikte 86–136 saattir (paket işi hariç).
 
 **Doğrulanmayanlar:** hiçbir hata ekranda denenmedi. Outlook'un öneri kapatma satırına ve yer değişikliğine tepkisi denenmedi.
 Canlıdaki tür sayısı, posta ayarı, arka plan işleri ve kiracı saat dilimi ölçülmedi. Dış ürün bilgileri iki rapordan alındı, yeniden
 açılmadı. Saatler ölçüm değildir. Çeviriler ana dil denetiminden geçmedi.
+
+---
+
+## 13. Bağımsız incelemenin bulguları ve cevabı
+
+Her bulgu kodda yeniden okundu; hiçbiri ekranda denenmedi.
+
+| Bulgu | Sonuç | Yapılan ya da farkı |
+|---|---|---|
+| B-01 boş tutanak | **Doğru** | OC-13'e sunucu ve ekran kuralı, sabotaj. Ek ölçüm: bugün de iki tıkla oluyor (boş kaydet, yayımla); OC-13 bunu tek tıka indirecekti. Kural düzeltme ucuna da kondu |
+| B-02 yanıltan "Düzeltme" | **Doğru** | OC-14a A'ya döndü; değişmeyen içerik gönderilmez |
+| B-03 listede "Düzenle" | **Doğru** | OC-02'ye alındı. Küçük fark: "bugün düğme çalışıyor" yalnız `update` anahtarı olan için doğru; olmayan bugün de erişim yok sayfası görür (`V/Edit.cshtml:11`) |
+| B-04 yarım devam toplantısı | **Doğru** | En küçük çözüm OC-11a; yalnız ekran değişir. Kalan sınır §1'de |
+| B-05 başka modülün dosyası | **Doğru** | §10 düzeltildi. Ek ölçüm: rol ekranının testi eksik adı zaten kırmızı yapar |
+| B-06 aynı dosyalar | **Doğru** | "A tek sıra yürür" yazıldı; bağ sütunu düzeltildi |
+| B-07 saatler | **Kısmen katılıyorum** | "Pay yok", paket işi ayrı satır ve iniş sırası yazıldı. OC-03, OC-01, OC-10a, OC-04, OC-06 ve OC-19 üst uçlarında inceleyen 1–1,5 saat yüksek; ikisi de tahmin olduğundan yan yana duruyor |
+| B-08 tür kuralı | **Doğru, bir farkla** | Başlama şartı oldu. İnceleyen kuralın aslını bulamadı; özeti `Paket` 1292'de ve "before the list loads" diyor. Metin elle girişi yasaklamıyor, ama kural bağlayıcı olduğu için teyit isteniyor |
+| B-09 eksik çelişkiler | **Üçü doğru, biri kısmen** | §9'a 14, 15, 16. satırlar; liste sapması B-03'le kalktı. `RSVP` için fark: testler yalnız davet ve iptali sabitliyor, pakette yazılı kural bulunamadı; onay yine isteniyor |
+| B-10 hazır öznitelik | **Doğru** | OC-04'te adıyla yazıldı |
+| B-11 yardım metni | **Doğru** | §5 madde 7 ve OC-10a düzeltildi |
+| B-12 bozulan test | **Doğru, daha geniş** | Aynı test boş taslak da yayımlıyor; B-01 kuralı da onu kırar. İkisi OC-13'ün dosya listesinde |
+| OC-19 "tam sessiz değil" | **Doğru, bir farkla** | §3 düzeltildi. İptal rozeti görünür; saati değişmiş kayıtta işaret yoktur. İkisini de OC-04'ün uyarısı kapatır |
