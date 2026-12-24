@@ -337,7 +337,7 @@ Bu izinler elle kaldırılamaz, sistem 409 verir (`RevokePermissionCommandHandle
 |---|---|---|---|
 | 1 | Sistem sorumlusu | Önce Platform, sonra Web yayınlanır (BL-484). Modül kiracıya açılır | Menüde Zaman Çizelgem, Zaman Çizelgesi Onayları, İş Kategorileri ve Zaman Kaydı Ayarları izni olana görünür |
 | 2 | Platform yöneticisi | "Kiracılar" düzenleme sayfasında **ülke** ve **saat dilimi** girilir. Boş bırakılan saat dilimi UTC olur | 00:30'da "bugün" doğru gündür. Türkiye ve İsviçre aynı kiracıdaysa tek saat dilimi geçerlidir (paket §20) |
-| 3 | Takvim yetkilisi (`platform.working-calendar.manage`, `…activate`) | "Çalışma Takvimleri"nde ülkenin **2026 ve 2027** takvimleri yüklenir ve etkinleştirilir | Çizelgede 1 Ocak "Yılbaşı" yazar, hafta sonunun hedefi boştur. Hafta sonu 8:00 hedef yazıyorsa ülke ya da takvim eksiktir |
+| 3 | Platform yöneticisi (`platform.working-calendar.manage`, `…activate`; bu izinler kiracı rolüne verilemez) | "Çalışma Takvimleri"nde ülkenin **2026 ve 2027** takvimleri yüklenir ve etkinleştirilir | Çizelgede 1 Ocak "Yılbaşı" yazar, hafta sonunun hedefi boştur. Hafta sonu 8:00 hedef yazıyorsa ülke ya da takvim eksiktir |
 | 4 | Organizasyon yetkilisi (`platform.positions.*`, `platform.position-assignments.*`) | "Pozisyonlar"da her pozisyonun bağlı olduğu üst pozisyon, "Pozisyon Atamaları"nda herkesin **asıl** görevi girilir | 6.3'teki denetim |
 | 5 | Aynı kişi | Yedek onaylayan pozisyonu açılır; **genel müdürden başka** en az bir kişi atanır | Tek kişi genel müdürse kendi haftasını gönderemez |
 | 6 | Kiracı yöneticisi | 6.1'deki roller verilir; `Admin` ve `Viewer` rollerinde kimler olduğuna bakılır | Çalışan yalnız kendi sayfasını görür |
@@ -547,9 +547,9 @@ karşılaştırıldı. 11 Kasım'daki UYGUN sonucu yalnız DL-6'yı kapsar, bu m
 | F-6 takvimin kimliği | **Kısmen kapandı** | C-4 notu MOD-0362'ye geçişi anıyor; bağımlılık tabloları hâlâ `CAND-CAP-0010` diyor | Hayır, metin |
 | F-7 açık borçlara bağ | **Açık** | Paket §20 hiçbir BL numarası vermiyor. Defterde BL-479, 483, 484 ve 488 kısmen kapalı; 486 ve 489 açık | Kod olarak hayır. BL-484'ün yayın sırası §6.2'de |
 | F-8 kurulum sırası ve roller | **Açık** (pakette) | Pakette tek sıra ve rol tablosu yok | **Evet.** İçeriği §6'da yazıldı; pakete taşınınca kapanır |
-| F-9 kanıt ve kabul kutuları | **Kısmen kapandı** | §27'de dilimlerin kabul commit'leri var (DL-1 için ölçülemedi); kabul kutuları hâlâ boş | Hayır, ama paket yeniden onaylanırken sorulur |
+| F-9 kanıt ve kabul kutuları | **Açık** | §27'deki kabul commit'leri Ekim'de incelenen pakette de vardı; kabul kutuları hâlâ boş | Hayır, ama paket yeniden onaylanırken sorulur |
 
-**Özet:** dokuz maddenin hiçbiri tam kapanmadı; yedisi açık, ikisi kısmen kapalı. 10 Ocak'ı F-5 ve F-8 doğrudan, F-1 yalnız sayaç açılırsa etkiler.
+**Özet:** dokuz maddenin hiçbiri tam kapanmadı; sekizi açık, biri (F-6) kısmen kapalı. 10 Ocak'ı F-5 ve F-8 doğrudan, F-1 yalnız sayaç açılırsa etkiler.
 
 **Paket revizyonuna yazılacak iş (kod değil; F-1'in testi ayrıca):**
 
