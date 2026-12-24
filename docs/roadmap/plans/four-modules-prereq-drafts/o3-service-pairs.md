@@ -1,6 +1,7 @@
 # Ö-3: İK servisinin kimliği ve onaylayıcı soruları
 
 > **TASLAK, onay değil.** Paket değildir; kod, dağıtım ya da kimlik ayırma izni vermez. Hazırlık tarihi: 2026-12-25.
+> **Pakete girecek tam metin:** `o3-pack-addendum-mod-0033.md` (çiftler) ve `o3-pack-addendum-mod-0018.md` (onaylayıcı soruları). Fark varsa onlar geçerlidir.
 > İkinci sürüm: bağımsız inceleme işlendi. Kod ve belgeler okundu, hiçbir şey çalıştırılmadı. Saatler ajan süresidir ve tahmindir. **[öneri]** yazan adlar kesin değildir.
 
 ## Kısa cevap
@@ -27,10 +28,10 @@ Bunun için kimlik servisinin İK servisini tanıması gerekir; bugün tanımıy
 | Belirli izni taşıyanları listeleyen uç | Yok. `internal/roles/authorize` yalnız "bu kişide bu rol var mı" der |
 | Yakın emsal | `InternalUsersController`: `X-Internal-Api-Key`, `tenantId` zorunlu, en çok 500 kimlik |
 
-**MOD-0033-FU05 ile çakışma.** FU05, `Diten.Platform` → MDM çiftini ekler. Paketi `chore/auth/mod0033-fu05-mod0018-fu33-approval` dalında; ana dalda değil, kodu yazılmamış.
+**MOD-0033-FU05 ile çakışma.** FU05, `Diten.Platform` → MDM çiftini ekler. Paketi ve **onay satırı** `chore/auth/mod0033-fu05-mod0018-fu33-approval` dalında; ana dalda değil, kodu yazılmamış.
 
 - Aynı üretim dosyası ve aynı testler değişir. FU05'in kendi kuralı: bu dosyada bir seferde bir değişiklik.
-- FU05 "Platform başka kitle alamaz" diye ölçer (AC-2). Bizim Platform → HCM çiftimiz bu ölçümü değiştirir; iki pakette de yazılmalı.
+- FU05 "Platform başka kitle alamaz" diye ölçer (AC-2). Bizim Platform → HCM çiftimiz (4) önce girerse bu onaylı metin değişmek zorunda kalır; bu yüzden 4. çift FU05'ten sonra girer. İlk üç çift FU05'i bozmaz.
 - Öneri: önce hangisi hazırsa o girer, öteki ana daldan yeniden başlar. `Diten.Platform` adı bir kez tanımlanır.
 - Aynı dosyayı MOD-0262-FU01, MOD-0012-FU01, MOD-0040-FU02 (DL-9), MOD-0126 ve MOD-0290-FU08 da anıyor.
 
@@ -69,8 +70,8 @@ Bunun için kimlik servisinin İK servisini tanıması gerekir; bugün tanımıy
 | Anahtar yok ya da yanlış | 401 |
 | `tenantId` boş, liste boş ya da 10'dan çok | 400 |
 | Kullanıcı yok, pasif ya da başka kiracıda | `permission-check` 404 |
-| İzin anahtarı katalogda yok | 422; "kimse yok" denmez, yazım hatası gizlenmesin |
-| 500'den çok kişi | 422; liste sessizce kesilmez |
+| İzin anahtarı katalogda yok | 422 `PERMISSION_KEY_UNKNOWN`; "kimse yok" denmez, yazım hatası gizlenmesin |
+| 500'den çok kişi | 422 `PERMISSION_HOLDERS_TOO_MANY`; liste sessizce kesilmez |
 
 Adaylık için dört izin birlikte sorulur: `mod0251.employee.approve`, `mod0251.employee.read-tenant-wide`, `platform.workflow.tasks.approve`, `platform.workflow.tasks.reject`.
 
@@ -160,5 +161,5 @@ Var olan iç uçlar da böyledir; bu iş onu düzeltmez. Karşılık: uç Gatewa
 ## Açık sorular
 
 1. İki paket mi, tek paket mi? **Öneri:** iki ek; sahipleri farklı, A tek başına DL-3'ü açar.
-2. FU05 önce mi girsin? **Öneri:** önce hazır olan; 28 Aralık'ta ikisi de hazırsa 1. çift önce, çünkü DL-3 onu bekliyor.
+2. FU05 önce mi girsin? **Öneri:** ilk üç çift önce, çünkü DL-3 1. çifti bekliyor; 4. çift FU05'ten sonra.
 3. Aday listesinde tedarikçi hesapları elensin mi? **Öneri:** evet. Kodda hesap türü var (`AccountKind.Supplier`), ama bu soru için kural yazılı değil.

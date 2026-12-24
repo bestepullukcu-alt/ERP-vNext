@@ -2,7 +2,7 @@
 
 > **TASLAK, onay değil.** Taşıma, gönderme ya da kod izni vermez. Hazırlık tarihi: 2026-12-25.
 > Deneme deposu yalnız okundu. Dosya kimlikleri karşılaştırıldı; **derleme ve test koşulmadı**. Saatler ajan süresidir ve tahmindir.
-> İkinci sürüm: bağımsız inceleme işlendi.
+> İkinci sürüm: bağımsız inceleme işlendi. **Paketin yeni sürüm metni:** `o1-fu06-new-version-draft.md`; A-17 metninde ve saatte fark varsa o geçerlidir (12,5–20: devredilmiş işte başlatma sonucu +0,5–1).
 
 ## Kısa cevap
 
