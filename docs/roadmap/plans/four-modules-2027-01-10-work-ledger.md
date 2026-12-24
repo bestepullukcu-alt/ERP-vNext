@@ -157,6 +157,16 @@ Sahibin evinde bir Windows bilgisayarı var; sahibin söylediğine göre i9-1390
 | İzin: takvim istisnaları birleşmiyor, yalnız en dar kapsamlı olan geçerli (MOD-0362-FU03, bilerek); birim istisnası şirket kapanışını gizler | İzin paketi yazılırken | pakette uyarı var; takvim değişecekse ayrı izin istendi | açık |
 | İzin: takvim sonradan değişince İzin'e haber gitmiyor; onaylı izinlerin yeniden sayımı pakette bulunamadı | İzin paketi yazılırken | pakette davranış ve kabul maddesi var | açık |
 
+## Kendiliğinden gelen Çalışan rolü (sahip isteği 2026-12-24; ayrıntı CT önerisi, sahip onayı bekliyor)
+
+- **Sahibin isteği:** yeni kişi eklenince izin isteme yetkisi elle verilmeden gelsin; şirket dışı kullanıcıya gelmesin.
+- **Ölçülen (kod okundu, çalıştırılmadı):** kullanıcıda `AccountKind` var: `Unknown`, `Human`, `Service`, `Supplier`. Kullanıcı ekleme formunda ilk üçü seçiliyor; boş bırakılırsa `Unknown`. `Human` "çalışan" demek değil. `Supplier` hesabına rol atanamıyor (MOD-0360-FU01). Hazır "Çalışan" rolü yok.
+- **Öneri:** ölçüt hesap türü değil, hesabın çalışan kaydına bağlı ve çalışanın etkin olması. Bağ kurulunca hazır Çalışan rolü verilir, çalışma bitince geri alınır; elle verilen rollere dokunulmaz. Bağı olmayana İznim menüsü çizilmez.
+- **Rol yalnız kişinin kendi işini açar:** izninde istek, görme, iptal; ayrıca yalnız kendisine düşen onayları okuma. İK yetkileri elle verilir. Zaman Çizelgesi ve Toplantı temel yetkileri aynı role eklenebilir (ayrıca kararlaştırılır).
+- **Benzer ürünler:** Oracle kişi türüne göre kendiliğinden rol verir, ayrılınca geri alabilir; Microsoft pozisyona bağlı otomatik rol kuralı sunar; ERPNext'te çalışan rolü için hesabın çalışan kaydına bağlı olması gerekir (forum kaydı); SAP çalışan ile dış kullanıcıyı ayrı türde tutar.
+- **Bağımlılık:** hesap–kişi bağı (Ö-7, MOD-0360), rol atama (MOD-0018), BL-008, BL-071. Başka modüllere dokunur: sahibin ayrı izni gerekir (XMC-001).
+- **Açık:** dışarıdan çalışan (danışman, taşeron) çalışan kaydına alınırsa rolü alsın mı.
+
 ## Kapanış temizliği (sahip isteği, 2026-12-24)
 
 Modül ana dala girip sahip kabul etmeden "bitti" denmez; bu liste kapanmadan da iş kapanmış sayılmaz. Her satır silinmeden önce içine bakılır; başkasının dosyası ya da kaydedilmemiş iş varsa silinmez, sorulur.
