@@ -29,9 +29,9 @@
 ### Ö-9: çalışan menüsü
 - **Karar:** menü "görme" yerine "arama" iznine baksın mı? Örnek: yalnız "görme" izni olan Can menüyü artık görmez; listeyi zaten açamıyordu.
 - **Yer:** Platform modül kaydı, `HcmEmployeeMasterManifestProvider.cs` ve yeni testi. Yeni sayfa eklenmez, dört yetki satırı eklenir.
-- **Risk:** orta. Ö-6'dan sonra yapılır.
+- **Risk:** orta. Onaylama ve hassas bilgiyi görme izinleri yeni kiracının yöneticisine kendiliğinden gider; Ö-6'nın "bütün şirketleri gör" izni olmadan bir şey açmaz. Bu yüzden Ö-6'dan sonra yapılır.
 - **Seçenek:** (a) bu işte, 1–1,5 saat, önerimiz · (b) ayrı iş · (c) bırak; yetkiler ekrandan verilemez.
-- **Söz:** «Ö-9: evet. Menü artık "arama" iznine bakar; yalnız "görme" izni olan kişi menüyü görmez. Yalnız DL-2 satırları; sonrakiler ayrıca sorulur.»
+- **Söz:** «Ö-9: evet. Menü artık "arama" iznine bakar; yalnız "görme" izni olan kişi menüyü görmez. Yalnız dört yetki satırı eklenir; sonrakiler ayrıca sorulur.»
 
 ### Ö-1a: yazılmış işin yedeği
 - **Karar:** onay motorunun, görüldüğü kadarıyla yalnız bu bilgisayarda duran işi GitHub'a yedeklensin mi? Örnek: disk bozulursa üç dilim kod kaybolur.
@@ -43,8 +43,9 @@
 ### Ö-1b: iki belgenin alınması
 - **Karar:** o işin paketi ve karar belgesi ana deponun yeni bir dalına alınsın mı? Örnek: Ayşe'nin ret gerekçesinin gizli kalma kuralı orada yazılı.
 - **Yer:** MOD-0023; `MOD-0023-FU06-restricted-content.md` ve karar kaydı.
-- **Kapsamaz:** 39 kod dosyasını. Onlar paketin yeni sürümü incelenip siz «onayla» deyince taşınır.
-- **Söz:** «Ö-1b: evet. Paket ve karar belgesi yeni dala alınsın.»
+- **Risk:** düşük; yalnız belge, yalnız bu bilgisayardaki dal. 39 kod dosyası kapsamda değil: paketin yeni sürümüne «onayla» deyince taşınır.
+- **Seçenek:** (a) al, önerimiz · (b) ayrı iş · (c) bırak; yeni sürüm yazılamaz, kod taşınamaz.
+- **Söz:** «Ö-1b: evet. Paket ve karar belgesi yeni dala alınsın; yalnız yerel, GitHub'a gönderilmesin.»
 
 ### Ö-1c: FU06 numarası
 - **Karar:** iki işe verilmiş FU06 numarası hangisinde kalsın? Önerimiz gizli içerik: kodu ve testleri bu adla yazılmış; öteki yalnız metin.
@@ -72,7 +73,7 @@
 - **Yer:** O-12 ile aynı beş dosya, yeni başlık çözücüsü ve 7 dilde başlık. Kartta kişi adı görünmez.
 - **Risk:** orta. Ret, onay sayfasında yapılır. Önce belge eki ve onun «onayla» sözü.
 - **Seçenek:** (a) kapat, 1,5–3 saat, önerimiz · (b) ayrı iş · (c) bırak.
-- **Söz:** «Ö-8: evet. Yalnız işe giriş kartında ret, bilgi iste ve not kapansın. Onayla ve notsuz Devret kalsın.»
+- **Söz:** «Ö-8: evet. Yalnız işe giriş kartında ret, bilgi iste ve not kapansın; Onayla ve notsuz Devret kalsın. Başlık kişi adı içermeden 7 dilde yazılsın.»
 
 ### E-5a: kayıtlı görünüm aranan adı saklamasın (ilk gerçek çalışandan önce)
 - **Karar:** ortak listeye "aramayı saklama" seçeneği eklensin mi? Bugün "Ayşe" arayıp görünümü kaydeden uzmanın kaydında ad kalıyor.
@@ -81,15 +82,10 @@
 - **Seçenek:** (a) bu işte, 1–1,5 saat, önerimiz · (b) ayrı iş · (c) bırak; ad kayıtta kalır.
 - **Söz:** «E-5a: evet. Ortak listeye isteğe bağlı "aramayı saklama" seçeneği ve testleri; yalnız Çalışan listesi kullansın.»
 
-### E-5b: aynı işin kural satırı
-- **Karar:** liste kuralına bu istisna yazılsın mı? Kural bugün "arama da saklanır" diyor.
-- **Örnek:** yazılmazsa sonraki işçi Çalışan sayfasını hatalı sanıp seçeneği kaldırabilir.
-- **Yer:** `.antigravity/rules/frontend-datatable-template.md`, tek cümle.
-- **Söz:** «E-5b: evet. Liste kuralına yalnız bu istisna cümlesi eklensin.»
-
 ## C. Sözü olmayan işler
 
 | İş | Ne zaman sorulur |
 |---|---|
 | Ö-1'in kodu, Ö-2, Ö-3, Ö-4, Ö-10 | Paketi ya da eki yazılıp incelenince tek tek «onayla». Ö-2'nin kural satırı ayrıca |
+| E-5b, aynı seçeneğin kural metni (`.antigravity`, beş dosya) | Metni hazırlanınca sorulur |
 | Ö-7, hesap–kişi bağı | Kod sözü istenmez; `o7-account-person-link.md` içindeki mesajı kimlik modülü sorumlusuna iletmeniz yeter |

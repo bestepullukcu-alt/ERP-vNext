@@ -1,18 +1,50 @@
 # Ö-7: hesap ile kişinin bağı
 
-> **TASLAK, onay değil.** Kod izni vermez. Hazırlık tarihi: 2026-12-25. Kod ve belgeler okundu, hiçbir şey çalıştırılmadı.
+> **TASLAK, onay değil.** Kod izni vermez. İkinci sürüm: kapanış incelemesi işlendi. Hazırlık tarihi: 2026-12-25. Kod ve belgeler okundu, hiçbir şey çalıştırılmadı.
 > Bu işi **kimlik tarafı** yapar (2026-12-24'te üstlendi). Bu dosya bizim beklediğimiz sözleşmedir; onlar değiştirebilir. **[öneri]** yazan adlar kesin değildir.
 
 ## Kimlik tarafına gönderilecek mesaj (kopyalayın)
 
-> Merhaba. Kullanıcı hesabı ile kişi bağı (Ö-7) sizde. Çalışan ve İzin modülleri bunu bekliyor. Beklediğimiz sözleşme: `docs/roadmap/plans/four-modules-prereq-drafts/o7-account-person-link.md`.
-> Kısaca beş uç: bağsız hesap arama, bağlama, bağı geri alma, hesaptan kişiyi okuma (toplu), kişiden hesabı okuma (toplu).
-> Dört cevap rica ediyoruz:
-> 1. Sözleşme böyle uygun mu? Değilse hangi satır değişsin?
-> 2. Hangi dalda çalışıyorsunuz, hangi gün ana dala girer?
-> 3. Uçlar iç anahtarla mı, servis belirteciyle mi açılacak?
-> 4. Bizim iki küçük işimiz (servis kimliği Ö-3, üç izin Ö-6) aynı dosyalara dokunuyor. Hangisi önce girsin?
-> Not: ilk bağlanacak hesaplar İK yetkililerininki olacak; onlar bağlanmadan kimse izin hakkı giremiyor.
+```text
+Merhaba,
+
+Kullanıcı hesabı ile kişi bağını siz üstlenmiştiniz. Çalışan ve İzin modülleri bunu bekliyor.
+Neden: Ayşe hesabıyla girip izin isteyince sistem "bu hesap hangi kişi?" diye soracak. Bugün kullanıcı kaydında kişi alanı yok.
+
+İstediğimiz: kullanıcı kaydına PersonId alanı ve kimlik servisinde, Gateway'e açılmayan beş iç uç (adlar öneridir):
+
+1. Bağsız hesap ara
+   POST /internal/users/person-links/search-unlinked
+   { tenantId, query, take (en çok 50) } -> { items: [{ userId, displayName, email }], hasMore }
+   query en az 2 harf; boş ya da kısa ise 400. Kapalı, tedarikçi, servis ve platform hesapları gelmez.
+2. Bağla
+   POST /internal/users/person-links/link
+   { tenantId, operationKey, userId, personId, requestedByUserId } -> { userId, personId, changedByThisKey }
+3. Bağı geri al
+   POST /internal/users/person-links/unlink
+   { tenantId, operationKey, linkOperationKey, userId, personId, requestedByUserId } -> aynı yanıt
+   Yalnız linkOperationKey ile kurulmuş ve hâlâ aynı olan bağı çözer; değilse changedByThisKey: false.
+4. Hesaptan kişiye, toplu
+   POST /internal/users/person-links/persons-by-users
+   { tenantId, userIds (en çok 500) } -> { items: [{ userId, personId }] }
+5. Kişiden hesaba, toplu
+   POST /internal/users/person-links/users-by-persons
+   { tenantId, personIds (en çok 500) } -> { items: [{ personId, userId, isActive }] }
+
+Kurallar:
+- Bir hesabın en çok bir kişisi, bir kişinin en çok bir hesabı olur; veri tabanında tekil dizinle korunur.
+- Aynı operationKey ikinci kez hiçbir şeyi değiştirmez, ilk yanıtı döndürür. Aynı anahtar farklı içerikle 409.
+- Hesap ya da kişi başkasına bağlıysa 409. Hesap yok ya da başka kiracıdaysa 404. Okunamıyorsa 503, boş liste değil.
+- 4 ve 5'te bağı olmayan ya da başka kiracıdaki kimlik yanıtta yer almaz.
+- Hesap silinince bağ boşalır, kişi yeniden bağlanabilir. Hesap kapatılınca bağ kalır.
+- Bağ hiçbir rol ya da izin vermez. Bağlama ve geri alma denetim kaydına yazılır; ad ve e-posta yazılmaz.
+- Erişim: bugünkü internal/users uçlarının iç anahtarı yeter; yazma için servis belirteci isterseniz o da olur.
+
+Sıra: aynı servise bizden iki küçük iş girecek (üç yeni çalışan izni ve İK servisinin kimliği). Hedefimiz 30 Aralık. Sizin işiniz onlardan sonra girerse çakışma olmaz.
+Tarih: 4 Ocak 2027'de ana dalda olması gerekiyor. İlk bağlanacak hesaplar İK yetkililerininki; onlar bağlanmadan kimse izin hakkı giremiyor.
+
+Bu işi 4 Ocak'a yetiştirebilir misiniz?
+```
 
 ## Ne ve neden
 
@@ -46,18 +78,19 @@ Kök [öneri]: `/internal/users/person-links`. Gateway'e açılmaz. Kimlik biçi
 
 - **İki yönde tek:** bir hesabın en çok bir kişisi, bir kişinin en çok bir hesabı olur. Veri tabanında tekil dizinle korunur (kiracı + kişi; yalnız dolu ve silinmemiş kayıtlar). Yalnız kodla bakmak yetmez.
 - **Kim aranır:** etkin, bağsız, insan hesapları. Tedarikçi, servis ve platform hesapları listelenmez ve bağlanamaz. Türü boş (`Unknown`) hesap **listelenir**: kullanıcı ekleme formu türü boş bırakabiliyor.
-- E-posta yalnız 1. uçta döner; seçilince formdaki iş e-postasını doldurur (AC-49). Aranan metin günlüğe yazılmaz.
+- **Arama adres listesine dönüşmez:** boşluklar atıldıktan sonra en az 2 harf; boş ya da kısa sorgu 400. Sayfa yoktur, en çok 50 satır döner.
+- E-posta yalnız 1. uçta döner; seçilince formdaki iş e-postasını doldurur (AC-49). Bütün uçlarda günlüğe yalnız **adet** yazılır; aranan metin ve kimlik listesi yazılmaz.
 - **İşlem anahtarı** (Ö-4b ile aynı): kayıt işlem türünü, hesabı, kişiyi ve ilk yanıtı tutar. Aynı anahtar ikinci kez hiçbir şeyi değiştirmez, ilk yanıtı verir. Farklı içerikle 409.
 - Çift zaten bağlıysa ve başka anahtar geldiyse 200, `changedByThisKey: false`. Çalışan modülü böyle bir bağı geri almaz.
 - **Geri alma** yalnız `linkOperationKey` ile kurulmuş, hâlâ aynı olan çifti çözer. Arada başka biri bağı değiştirdiyse hiçbir şeyi çözmez: 200, `changedByThisKey: false`.
 - 4 ve 5: bağı olmayan, bilinmeyen ya da başka kiracıdaki kimlik yanıtta **yoktur**. Uç "yok" ile "yabancı"yı ayırmaz. Kapalı hesabın bağı da döner; 5'te `isActive` bunu söyler.
-- **Silinen hesabın** bağı boşalır, kişi yeniden bağlanabilir. Kapatılan (pasif) hesabın bağı kalır.
+- **Silinen hesabın** bağı silme ile aynı işlemde boşalır, kişi yeniden bağlanabilir; boşalma da denetime yazılır. Kapatılan (pasif) hesabın bağı kalır.
 - Kişinin rehberde olduğunu bu servis denetlemez; onu çağıran (İK servisi) bilir. Kimlik servisi rehbere bağlanmaz.
 
 | Durum | Yanıt |
 |---|---|
 | Kimlik bilgisi yok ya da yanlış | 401; servis belirtecinde yanlış ad ya da kitle 403 |
-| Boş kiracı, boş liste, sınır aşımı | 400 |
+| Boş kiracı, boş liste, sınır aşımı, 2 harften kısa arama | 400 |
 | Hesap yok, silinmiş ya da başka kiracıda | 404 |
 | Hesap kapalı ya da uygun türde değil | 409 `ACCOUNT_NOT_LINKABLE` [öneri] |
 | Hesap başka kişiye bağlı | 409 `USER_ALREADY_LINKED` [öneri] |
@@ -70,6 +103,7 @@ Süre ve yineleme `o3-service-pairs.md` içindeki ortak tablodadır. İK servisi
 ## Dosyalar (`services/Diten.AuthService/`, kimlik tarafı kesinleştirir)
 
 `User` varlığına `PersonId`; kullanıcı deposu; tekil dizin; işlem anahtarı koleksiyonu; iki komut, üç sorgu ve işleyicileri; iç denetleyici; denetim olayları; testler.
+Silme yolu da değişir: `DeleteUserCommandHandler.cs` bugün bağı bilmiyor.
 Eski kayıtların doldurulması gerekmez: alan boş başlar.
 
 ## Kiracı ve yetki
@@ -83,7 +117,7 @@ Eski kayıtların doldurulması gerekmez: alan boş başlar.
 | Komut | Olay [öneri] |
 |---|---|
 | Bağla | `auth.user.person-linked` |
-| Geri al | `auth.user.person-unlinked` |
+| Geri al; hesap silinince boşalma | `auth.user.person-unlinked` |
 
 ## Kabul maddeleri (öneri)
 
@@ -95,6 +129,8 @@ Eski kayıtların doldurulması gerekmez: alan boş başlar.
 6. 500 kimlik tek çağrıda okunur; 501 kimlik 400 alır; bağsız kimlik yanıtta yoktur.
 7. Bağ kurulunca kullanıcının rolleri, izinleri ve belirteci değişmez.
 8. Denetim satırı yazılamadığında ne olacağı seçilen yola göre yazılıdır ve ölçülür; satırda ad ve e-posta yoktur.
+9. Boş, yalnız boşluk ve tek harfli arama 400 alır; hiçbir hesap dönmez.
+10. Bağlı hesap silinince bağ boşalır ve aynı kişi yeni hesaba bağlanır. Hesap yalnız kapatılınca bağ kalır ve kişi başka hesaba bağlanamaz.
 
 ## Test ve sabotaj
 
@@ -106,11 +142,14 @@ Eski kayıtların doldurulması gerekmez: alan boş başlar.
 | Hesap türü ya da etkinlik süzgeci kaldırılır | 4 |
 | Kiracı süzgeci kaldırılır (beş uçta ayrı ayrı) | 5 |
 | Bağ kurulunca rol verilir | 7 |
+| En az 2 harf kuralı kaldırılır | 9 |
+| Silme yolu bağı boşaltmaz | 10 |
 
 ## Saat ve sıra
 
 3,5–5,5 saat (Çalışan paketinin tahmini). Toplu okumalar bunun üstüne +0,5 [öneri]: **4–6**. Süre kimlik tarafınındır; onlar doğrular.
-Ö-3, Ö-6 ve Ö-7 aynı servisin aynı dosyalarına dokunur, **aynı anda yazılmaz**. Öneri: Ö-6, Ö-3'ün 1. çifti, Ö-7, Ö-3'ün kalanı; çünkü Çalışan DL-2 ve DL-3 ilk ikisini bekliyor.
+Ö-3, Ö-6 ve Ö-7 aynı servisin aynı dosyalarına dokunur, **aynı anda yazılmaz**. Sıra: Ö-6, **Ö-3'ün tamamı**, sonra Ö-7. Ö-3 bölünürse Çalışan DL-4 ve DL-5 kimlik tarafını bekler.
+Tarih: Ö-7 en geç **4 Ocak 2027**'de ana dalda olmalı; olmazsa Çalışan DL-8, DL-9 ve gerçek izin kullanımı 10 Ocak'a yetişmez.
 
 ## Kapsam dışı: "Çalışan" rolü
 

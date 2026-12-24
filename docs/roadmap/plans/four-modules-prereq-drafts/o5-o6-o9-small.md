@@ -1,6 +1,6 @@
 # Ö-5, Ö-6, Ö-9 ve E-5: dört küçük iş
 
-> **TASLAK, onay değil.** Kod izni vermez. Hazırlık tarihi: 2026-12-25. İkinci sürüm: bağımsız inceleme ve Çalışan DL-2/DL-3 incelemelerinin iki bulgusu işlendi.
+> **TASLAK, onay değil.** Kod izni vermez. Hazırlık tarihi: 2026-12-25. Üçüncü sürüm: iki bağımsız inceleme ve Çalışan DL-2/DL-3 incelemelerinin iki bulgusu işlendi.
 > Kod ve belgeler okundu, hiçbir şey çalıştırılmadı. Saatler ajan süresidir ve tahmindir. **[öneri]** yazan adlar kesin değildir.
 
 ## Paket mi, izin mi?
@@ -67,11 +67,11 @@ Takvim de böyle davrandığı için sıra değişmez. Gerçek kullanımdan önc
 | `mod0251.employee.cancel-any-draft` | Başkasının taslağını nedenle iptal |
 | `mod0251.employee.link-account` | Çalışana hesap bağlama |
 
-**Ölçülen tehlike.** `DataSeeder.cs` içinde iki dağıtım listesi var: `Mod0251AdminGrantKeys` (14 anahtar) ve `Mod0251ViewerGrantKeys` (3).
+**Ölçülen tehlike.** `DataSeeder.cs` içinde üç dağıtım listesi var: `Mod0251AdminGrantKeys` (14 anahtar), `Mod0251ViewerGrantKeys` (3) ve `Mod0251PlatformIntegrationGrantKeys` (2, Admin'e).
 Servis her açılışta bu listeleri varsayılan kiracının Admin ve Viewer rolüne **doğrudan** yazar (`AssignModuleGrantsAsync`) ve "yalnız elle verilir" listesine **bakmaz**.
 Yeni bir anahtar alışkanlıkla oraya eklenirse yönetici bütün çalışanları kendiliğinden görür.
 
-**Kural.** Üç anahtar yalnız iki yere girer: katalog satırları (kiracı kapsamı) ve `ExplicitGrantOnlyPermissions`. **İki dağıtım listesine, hazır role ve şablona girmez.**
+**Kural.** Üç anahtar yalnız iki yere girer: katalog satırları (kiracı kapsamı) ve `ExplicitGrantOnlyPermissions`. **Hiçbir dağıtım listesine, hazır role ve şablona girmez.**
 
 **Dosyalar** (kök `services/Diten.AuthService/`, aksi yazılmadıkça)
 
@@ -91,6 +91,7 @@ Yeni bir anahtar alışkanlıkla oraya eklenirse yönetici bütün çalışanlar
 |---|---|
 | Üç anahtardan biri `Mod0251AdminGrantKeys` listesine eklenir (üçü için ayrı) | 2 |
 | Biri `Mod0251ViewerGrantKeys` listesine eklenir | 2 |
+| Biri `Mod0251PlatformIntegrationGrantKeys` listesine eklenir | 2 |
 | Biri `ExplicitGrantOnlyPermissions`'tan çıkarılır | 3 |
 | Bir dilden sözcük silinir | 5 |
 
@@ -143,24 +144,36 @@ Yeni kodun 7 dilde yardım metni yoksa test kırılır. Paket de liste ve profil
 Kaydı yalnız kendisi görür; ama çalışan adı, Çalışan modülünün dışında bir yerde kalır; onu sonradan silen bir kural görülmedi.
 
 **Ölçülen durum.** Ortak liste dosyası `frontend/Diten.Web/wwwroot/assets/js/diten-datatable.js`: `captureView` arama metnini alır, `createSavedViewStore.save` onu `visibility: 'private'` ile yazar.
-Kapatan bir seçenek yok. Bu bir hata değil, yazılı standarttır: `.antigravity/rules/frontend-datatable-template.md:189` "savedView içine kaydedilenler: filters + **search** + …" der.
+Kapatan bir seçenek yok. Bu bir hata değil, yazılı standarttır. Kural **beş** `.antigravity` dosyasında duruyor (ölçüldü):
 
-**Sahibi.** Liste standardı **MOD-0286**'nındır; kendi paketi dosyayı "shared factory, XMC-001" diye anıyor. Dosyayı 68 sayfa betiği `createList` ile kullanıyor.
+| Dosya | Ne diyor | Ne gerekir |
+|---|---|---|
+| `rules/frontend-datatable-template.md:189` | Kaydedilenler arasında arama var | İstisna cümlesi (asıl yer) |
+| `rules/frontend-js-standard.md:67` | Kayıt en az "filters + search + …" **içermelidir** | İstisnaya gönderme |
+| `workflows/quality-gate-datatable.md:41, :47` | Kabul listesi aramanın kaydını ve geri gelişini sorar | İki satıra istisna; yoksa Çalışan listesi kendi kabulünden kalır |
+| `workflows/migrate-datatable-v2.md:39` | Kapsamda arama var | İstisnaya gönderme |
+| `agents/orchestrator.md:31` | Açılışta arama **geri uygulanmalıdır** | İstisnaya gönderme; ardından üretilmiş kopyalar eşitleyici betikle yenilenir |
+
+Sayfa denetleyicisi `verify_datatable_page.py` yalnız sıfırlamada boş aramayı ölçüyor; değişiklik gerektiren bir satır görülmedi.
+
+**Sahibi.** Standart **MOD-0286**'nındır (paketinde UIC-24). Dosyanın kendisi ortak bileşendir: XMC-001 §2 gereği her zaman sorulur ve liste fabrikası planı (BL-440) CT'dedir. 68 sayfa betiği `createList` kullanıyor.
 Emsal: `createList({ root })` seçeneği 2026-11-14'te sahip kararıyla, paket eki olmadan eklendi (`crm-sync-s1b-uic-01.md` §5).
 
 **Sözleşme** [öneri]. `createList({ savedView: { …, persistSearch: false } })`. Yazılmazsa `true`: öteki sayfalarda hiçbir şey değişmez.
 `false` ise arama metni kaydedilmez, kayıttan okunmaz ve "değişti mi" hesabına girmez. Yoksa kaydettikten sonra düğme açık kalırdı. Süzgeç, sütun ve sıralama eskisi gibi saklanır.
 
-**Dosyalar.** `diten-datatable.js`; `frontend/Diten.Web/tests/list-factory-state.test.js` ve `list-factory-wiring.test.js`; kural dosyasında 189. satıra tek cümlelik istisna. Çalışan sayfasının bir satırı DL-2'nin kendi dosyasındadır.
+**Dosyalar.** `diten-datatable.js`; `frontend/Diten.Web/tests/list-factory-state.test.js` ve `list-factory-wiring.test.js`; yukarıdaki beş kural dosyası. Çalışan sayfasının bir satırı DL-2'nin kendi dosyasındadır.
 
 **Kabul.** (1) Seçenek kapalıyken kaydedilen istekte aranan ad yoktur. (2) Eski kayıtta ad varsa sayfa onu aramaya yazmaz. (3) Yalnız arama yapılınca "Görünümü kaydet" düğmesi çıkmaz.
 (4) Seçeneği yazmayan sayfada istek gövdesi bugünküyle aynıdır. (5) Çalışan listesinde seçenek yazılıdır.
 
 **Sabotaj.** Seçenek kaydederken yok sayılır: 1 kırılır. Okurken yok sayılır: 2 kırılır. Varsayılan `false` yapılır: 4 kırılır. Çalışan sayfasından satır silinir: 5 kırılır.
 
-**İzin.** İki ayrı söz gerekir: ortak dosya için başka modül izni (XMC-001) ve `.antigravity` kural satırı için onay. MOD-0286'nın incelemesi gerekir. Çalışan sürüm 6 bu işi anmaz; izin kaydı onun yerine geçer, emsaldeki gibi.
+**İstisna cümlesi** [öneri]: "İstisna: aranan metin kişi adı olabilen listede sayfa `savedView.persistSearch: false` yazar; arama kaydedilmez ve geri yüklenmez. Bu istisna sahip izniyle kullanılır."
 
-**Saat:** 1–1,5. **Zaman:** DL-2'yi bekletmez; **ilk gerçek çalışan kaydından önce** biter. O güne kadar DL-2 raporu bunu açık risk diye yazar. Aynı seçeneği İzin'in İK listesi de kullanabilir; o ayrı iştir.
+**İzin.** İki ayrı söz gerekir: ortak dosya için başka modül izni (E-5a, metni hazır) ve beş kural dosyası için `.antigravity` onayı (E-5b, tam metni hazırlanınca sorulur). MOD-0286'nın incelemesi gerekir. Çalışan sürüm 6 bu işi anmaz; izin kaydı onun yerine geçer, emsaldeki gibi.
+
+**Saat:** 1,5–2 (kod 1–1,5; kural metinleri 0,5). **Zaman:** DL-2'yi bekletmez; **ilk gerçek çalışan kaydından önce** biter. O güne kadar DL-2 raporu bunu açık risk diye yazar. Aynı seçeneği İzin'in İK listesi de kullanabilir; o ayrı iştir.
 
 ---
 
@@ -172,7 +185,7 @@ Emsal: `createList({ root })` seçeneği 2026-11-14'te sahip kararıyla, paket e
 
 ## Sahibe düşen onay
 
-Dört ayrı izin metni `owner-permissions-xmc001.md` dosyasındadır. Ö-5, Ö-6 ve Ö-9 ancak Çalışan sürüm 6 da onaylanınca koda döner.
+Ö-5, Ö-6, Ö-9 ve E-5a'nın izin metinleri `owner-permissions-xmc001.md` dosyasındadır; E-5b'ninki henüz yok. Ö-5, Ö-6 ve Ö-9 ancak Çalışan sürüm 6 da onaylanınca koda döner.
 
 ## Açık sorular
 

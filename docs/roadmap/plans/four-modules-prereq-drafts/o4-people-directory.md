@@ -1,7 +1,7 @@
 # Ö-4: Kişi rehberini İK servisine açma
 
 > **TASLAK, onay değil.** Tek ek paket önerisidir (4a, 4b, 4c üç dilim). Kod izni vermez. Hazırlık tarihi: 2026-12-25.
-> İkinci sürüm: bağımsız inceleme (`docs/records/reviews/four-modules/2026-12-25-prereq-drafts-review.md`) ve Çalışan DL-3 incelemesinin G-4 bulgusu işlendi.
+> Üçüncü sürüm: iki bağımsız inceleme (`docs/records/reviews/four-modules/2026-12-25-prereq-drafts-review.md` ve `…-v2.md`) ve Çalışan DL-3 incelemesinin G-4 bulgusu işlendi.
 > Kod ve belgeler okundu, hiçbir şey çalıştırılmadı. Saatler ajan süresidir ve tahmindir. **[öneri]** yazan adlar kesin değildir.
 
 ## Kısa cevap
@@ -48,11 +48,18 @@ Ortak kök [öneri]: `/api/internal/v1/organization-directory`. Yalnız dizin ki
 - `match` isteğe bağlıdır: `contains` (varsayılan, bugünkü davranış) ya da `exact` (adın **tamamı** eşit; harf farkı yine sayılmaz).
 - `after` isteğe bağlıdır: önceki yanıtın `nextAfter` değeri. Sıra kişi kimliğidir, bu yüzden sayfa kaymaz. Son sayfada `hasMore` yanlış, `nextAfter` boştur.
 - **Atama yanıtı** yalnız iptal edilmemiş **ana** atamaları verir: `fromDate` günü geçerli olanlar **ve** sonra başlayacaklar. Bu yüzden tek gün (`onDate`) sorulmaz.
-- Pozisyon ve birim yanıtında `changeInProgress` alanı vardır (4c) [öneri].
+- Pozisyon ve birim yanıtında `changeInProgress` alanı vardır (4c) [öneri]. Sunucu **önce işareti, sonra kaydı** okur.
 - İstenen ama bulunmayan kimlik yanıtta yoktur; başka kiracınınki de aynı şekilde görünmez.
 
 **Yaygın ad isteği takmasın.** Rehberde 101 "Ayşe Yılmaz" olsa ve sayfa bulunmasa istek hiç gönderilemezdi. İK servisi `exact` ile arar ve `hasMore` bitene kadar sayfaları okur.
-Üst sınır 10 sayfadır (1000 kişi) [öneri]. Sınır aşılırsa ya da bir sayfa okunamazsa sonuç "denetlenemedi"dir; "benzer yok" sayılmaz. **Kullanıcıya "atla" düğmesi verilmez** (K14).
+Üst sınır 10 sayfadır (1000 kişi) [öneri] ve İK servisinin ayarıdır. Hiçbir durumda "benzer yok" sayılmaz; **kullanıcıya "atla" düğmesi verilmez** (K14). İki durum ayrı söylenir:
+
+| Durum | Ne olur | Kullanıcı ne görür |
+|---|---|---|
+| Bir sayfa okunamadı ya da ekranda toplam 10 saniye doldu (geçici) | Yeniden denenir; karar anında istek "Onay bekliyor" kalır | "Benzer kişi denetimi şu an yapılamadı. Taslağınız kayıtlı, biraz sonra yeniden deneyin." |
+| 1000 kişi okundu, daha var (kalıcı) `PERSON_SEARCH_LIMIT_EXCEEDED` [öneri] | **Yeniden denenmez**, işletime bildirilir. İşletim ayarı yükseltir, kullanıcı denetimi yeniler. Karar anında çıkarsa istek beklemez, bu nedenle taslağa döner | "Rehberde bu adla 1000'den çok kayıt var, denetim tamamlanamadı. Taslağınız kayıtlı. Destek ekibine bildirildi; sınır yükseltilince yeniden denetleyin." |
+
+**Bilinen sınır:** sayfalar okunurken eklenen kişi atlanabilir. Karar anında arama yinelendiği için kabul edilir.
 
 **Neden `userId`, neden yalnız "dolu mu" değil?** Kural K9: pozisyonda başkasının elle ataması varsa pozisyon doludur; atanan hesabın e-postası Ayşe'nin iş e-postasıyla aynıysa boş sayılır.
 Rehber e-postayı bilmez, bu yüzden "dolu mu" sorusunu tek başına yanıtlayamaz. En az veri hesabın kimliğidir: ad, e-posta ve kişi kimliği dönmez.
@@ -92,19 +99,24 @@ Kural: **iki taraf da önce niyetini yazar, sonra ötekine bakar.** Böylece en 
 
 | Adım | Platform | İK servisi |
 |---|---|---|
-| 1 | "Değişiklik sürüyor" işaretini yazar (tekil: kiracı + kayıt; işlem kimliği, süre sonu) | İsteği "karar işletiliyor" yapar |
+| 1 | "Değişiklik sürüyor" işaretini yazar (tekil: kiracı + kayıt; işlem kimliği, 30 saniyelik süre sonu) | İsteği "karar işletiliyor" yapar; bu niyetin süresi yoktur |
 | 2 | Kaydı okur; korunan alan değişiyorsa `GET /api/internal/hcm/directory-usage` ile sorar | Pozisyonu ve birimi 4a ile okur |
-| 3 | Kullanan yoksa değişikliği yazar ve işareti **aynı işlemde** siler | `changeInProgress` doğruysa bekler, yeniden dener; kapalıysa kural reddi |
+| 3 | Kullanan yoksa **aynı işlemde** kendi işaretini siler ve değişikliği yazar; silinen işaret sayısı 1 değilse işlem geri alınır, 409 | `changeInProgress` doğruysa bekler, yeniden dener; kapalıysa kural reddi |
 | 4 | Kullanan varsa ya da yanıt yoksa yalnız işareti siler, 409 ya da 503 döner | Açıksa kesinleştirir |
 
-- Yazma, işaret hâlâ kendisininse ve süresi dolmamışsa geçer; yoksa 409. Çöken işlem kaydı sonsuza dek kilitlemez.
+- **Okuma sırası.** İşaret kayıttan **önce** okunur. Ters sırada İK servisi pozisyonu "açık" okur, Platform o anda silip işaretini kaldırır, İK "işaret yok" der ve Ayşe silinmiş pozisyona girer.
+  Kullanım yanıtında da sıra vardır: **önce istekler, sonra istihdamlar**. Yoksa tam o anda istihdama dönüşen istek ikisinde de görünmez.
+- Bu okumalar birincil sunucudan, işaret ve niyet yazmaları çoğunluk onayıyla yapılır (`OrganizationUnitRepository` bugün birincilden okuyor).
+- **Süresi dolan işaret, silinene dek "sürüyor" sayılır.** Yoksa süre tam yazma sırasında dolarsa İK "yok" sanar. Platform'un son adımı süreye değil, kendi işaretinin hâlâ durmasına bakar.
+- **Süre 30 saniyedir:** belirteç alma ve kullanım sorusu (3'er saniye) ile kaydın kendisine bol bol yeter; çöken işlemden sonra kullanıcıyı uzun bekletmez. Süre veri tabanı saatiyle ölçülür.
+- **Temizlik:** aynı kayda gelen sonraki değişiklik süresi dolmuş işareti devralır; kimse gelmezse veri tabanının süre dizini siler (yaklaşık bir dakikada bir). İK en geç bununla açılır.
 - İşaret ayrı koleksiyondadır. Pozisyon yazımı bütün belgeyi değiştirdiği için kaydın içine konan işaret ezilirdi.
 - Altı işleyici de işareti **kaydı okumadan önce** alır; yalnız ad değişse bile. İK servisine ise yalnız korunan alan değişiyorsa sorulur.
-- Süre 3 saniyedir; yanıt gelmezse değişiklik reddedilir.
+- Kullanım sorusu 3 saniye bekler; yanıt gelmezse değişiklik reddedilir.
 - Kiracının çalışan modülü hakkı **hiç yoksa ya da kaldırıldıysa** sorulmaz, değişiklik geçer. Hak **geçici askıdaysa** çalışanlar durduğu için koruma sürer [öneri]; hak okunamazsa 503.
 
-**İK tarafından istenen iki şey** (Çalışan DL-5 ve DL-6 metnine girmeli; bugün yok): kullanım sorgusu açık istihdamların yanında **kararı işletilen istekleri** de sayar;
-İK servisi niyetini yazdıktan **sonra** pozisyonu okur ve `changeInProgress` görürse bekler.
+**İK tarafından istenen üç şey** (Çalışan DL-5 ve DL-6 metnine girmeli; bugün yok): (1) kullanım sorgusu **kararı işletilen istekleri** de sayar, önce onları okur;
+(2) İK servisi niyetini yazdıktan **sonra** pozisyonu ve birimi okur, `changeInProgress` görürse bekler; (3) son adımdaki kural denetimi dizini **yeniden okur**, eski yanıtı kullanmaz.
 
 **Korunan yollar:** iki denetleyicinin `PUT`, `archive` ve `DELETE` uçları. `PUT {id}/reporting-lines` aynı işleyiciye gider ama durum, tarih ve şirketi depodan okur, değiştirmez;
 bu yüzden İK servisine sorulmaz, adı testte yazılıdır.
@@ -117,7 +129,7 @@ bu yüzden İK servisine sorulmaz, adı testte yazılıdır.
 | Kişi yok ya da başka kiracıda | 404 |
 | Biçimsiz istek, boş ad, 100'den çok kimlik, bilinmeyen `match`, bozuk `after` | 400 |
 | Aynı anahtar, farklı işlem, kişi ya da ad | 409 `DIRECTORY_OPERATION_KEY_REUSED` [öneri] |
-| Kullanılan pozisyon ya da birim | 409 `DIRECTORY_ITEM_IN_USE` [öneri] ve çalışan sayısı |
+| Kullanılan pozisyon ya da birim | 409 `DIRECTORY_ITEM_IN_USE` [öneri] ve sayı: "1 çalışan ya da süren işe giriş kullanıyor" |
 | Aynı kayıtta başka değişiklik sürüyor | 409 `DIRECTORY_CHANGE_IN_PROGRESS` [öneri] |
 | İK servisine sorulamadı | 503 `DIRECTORY_USAGE_UNAVAILABLE` [öneri] |
 | Veri tabanı okunamadı | 503; boş liste dönmez |
@@ -129,10 +141,11 @@ Süre ve yineleme: `o3-service-pairs.md` içindeki ortak tablo.
 - **4a:** `src/Diten.Platform.API/Security/TrustedServiceTokenValidationExtensions.cs`; yeni iç denetleyici; `Features/TenantOrganization/Queries` ve işleyicileri; dört depo okuması.
   Ad eşlemesi için: `PersonReference`'a sadeleştirilmiş ad alanı, `PlatformSchemaManifest.Organization.cs` içinde dizini (kiracı + sade ad + kimlik) ve **eski kayıtları dolduran**, yinelenebilir bir kerelik iş.
 - **4b:** `IPersonReferenceRepository.cs`, `PersonReferenceRepository.cs`, üç komut ve işleyicisi, işlem anahtarı koleksiyonu ve tekil dizini (kiracı + anahtar).
-- **4c:** `UpdatePosition`, `ArchivePosition`, `DeletePosition`, `UpdateOrganizationUnit`, `ArchiveOrganizationUnit`, `DeleteOrganizationUnit` işleyicileri; işaret koleksiyonu ve tekil dizini;
+- **4c:** `UpdatePosition`, `ArchivePosition`, `DeletePosition`, `UpdateOrganizationUnit`, `ArchiveOrganizationUnit`, `DeleteOrganizationUnit` işleyicileri; işaret koleksiyonu, tekil dizini ve süre dizini;
+  `PositionRepository.cs` ve `OrganizationUnitRepository.cs` (pozisyon yazımı bugün işlem içinde değil);
   **yeni giden istemci**: kimlik servisinden belirteç alma (örnek: MDM'deki `AuthProductIdentityWorkflowServiceIdentityProvider.cs`), adres ve süre ayarı, ayar eksikse değişikliği reddetme;
   `ITenantModuleAccessService` okuması; organizasyon ekranlarının 7 dilde iki mesajı.
-- Var olan kişi ve pozisyon uçlarının davranışı **değişmez**; ana paketin MOD-0007 eki bunu istiyor. 4c'nin reddi bilinen tek istisnadır.
+- Var olan kişi ve pozisyon uçlarının davranışı **değişmez**; ana paketin MOD-0007 eki bunu istiyor. Bilinen iki istisna 4c'dendir: kullanılan kaydın reddi ve aynı kaydı aynı anda değiştiren iki kişiden birinin 409 alması.
 
 ## Kiracı ve yetki
 
@@ -160,9 +173,11 @@ Süre ve yineleme: `o3-service-pairs.md` içindeki ortak tablo.
 **4c.** (16) Tablodaki on bir yolun her biri ayrı ayrı reddedilir ve sayı döner. (17) Modül hakkı olmayan kiracıda İK servisine çağrı gitmez, değişiklik geçer; askıdaki kiracıda çağrı gider.
 (18) İK servisi 3 saniyede yanıt vermezse 503; kayıt değişmez, işaret kalmaz. (19) Yalnız adı değişen pozisyon kaydedilir ve İK servisine çağrı **yapılmaz** (çağrı sayacıyla).
 (20) Yarış: Platform kullanım yanıtını beklerken İK aynı pozisyona işe girişi işletir. İki sırada da ikisi birden geçmez.
-(21) Değişiklik yarıda çöker: işaretin süresi dolunca kayıt yeniden değiştirilebilir; süresi dolan işlem geç uyanırsa yazamaz.
+(21) Değişiklik yarıda çöker: işaret 30 saniye sonra devralınabilir ya da silinir, kayıt yeniden değiştirilebilir. İşareti alınmış eski işlem geç uyanırsa yazamaz.
+(22) Süresi dolmuş ama silinmemiş işaret varken `changeInProgress` doğrudur. (23) Okuma tam işaret ile kayıt arasında durdurulur, Platform o anda siler: İK pozisyonu kapalı görür, işe giriş geçmez.
 
-İK tarafında (DL-3): 101 aynı adlı kişinin hepsi aday olur, karar verilince gönderim açılır.
+İK tarafında (DL-3): 101 aynı adlı kişinin hepsi aday olur, karar verilince gönderim açılır. 1000 kişi geçer; **1001 kişide** gönderim kapalıdır, kalıcı durumun iletisi görünür, arka planda yineleme olmaz;
+sınır yükseltilince aynı taslak denetimden geçer.
 
 ## Test ve sabotaj
 
@@ -181,7 +196,11 @@ Süre ve yineleme: `o3-service-pairs.md` içindeki ortak tablo.
 | On bir korunan yolun her biri sırayla çıkarılır (11 ayrı bozma) | 16, yalnız o yolun testi |
 | "Yanıt yok" durumunda geçiş verilir | 18 |
 | İşaret hiç yazılmaz · işaret kullanım sorusundan sonra yazılır · `changeInProgress` hep yanlış döner | 20 |
-| Yazarken işaretin sahibi ve süresi denetlenmez | 21 |
+| Son adım silinen işaret sayısına bakmaz | 21 |
+| Süresi dolan işaret "yok" sayılır | 22 |
+| 4a'da önce kayıt, sonra işaret okunur | 23 |
+| Kullanım yanıtında önce istihdam, sonra istek okunur | 20'nin İK yarısı |
+| 1001 kişide sınır yok sayılır · kalıcı durum geçici gibi yinelenir | DL-3'teki 1001 kişi testi |
 | İK istemcisi ikinci sayfayı okumaz | DL-3'teki 101 kişi testi |
 
 20'nin İK yarısı (niyetten sonra okuma) HCM'de ölçülür; Çalışan DL-5 metnine de yazılır.
