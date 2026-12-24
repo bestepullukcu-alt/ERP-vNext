@@ -1,0 +1,3 @@
+# Özgün R2 keşif raporunun biçim sınırı
+
+Root, üreticinin discovery-report.txt:48 satırındaki sondaki bir boşluğu korur. Özgün report_hash sözleşmesi UTF8/LF baytlarını kapsar; trim footer'ı bozar. Normal diff --cached --check'in bu tek ham çıktı biçim bulgusu açıkça kaydedilir; diff-check0 iddia edilmez. Kaynak script/config/attribute/hook/imza değişmez; normal commit, --no-verify yoktur. Diğer staged metinlerin normal whitespace kontrolü0 olmalıdır. Bu somut raw-format kabulü ürün, test, bağımsız HIGH/PQG/STOP kapısı yerine geçmez. R1 RAW-REPORT-FORMAT-01 aynı üretici biçimini önceki kaynakla açıklamıştır.

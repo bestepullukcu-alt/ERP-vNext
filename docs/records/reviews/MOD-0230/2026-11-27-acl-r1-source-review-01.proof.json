@@ -1,0 +1,162 @@
+{
+  "schema": "ACL-R1-independent-source-review/1",
+  "utc": "2026-11-27T11:59:06.022174+00:00",
+  "verdict": "UYGUN",
+  "verdict_scope": "SOURCE_ONLY",
+  "reviewer": "codex",
+  "session": "/root/pvg_acl_r1_source_review",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "runtime_executed": false,
+  "source_mutated": false,
+  "baseline": "a08c2bd49a822c931379eea43a0de62b6e5d1371",
+  "branch": "feature/pvg/mod-0230-acl-restore-r1",
+  "start_end_head_equal": true,
+  "end_head": "a08c2bd49a822c931379eea43a0de62b6e5d1371",
+  "status": " M services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs\n",
+  "staged": "",
+  "candidate": {
+    "raw_sha256": "f590221d8b31b158dfb5399575091bcd8474d71e9677faaf9681c1f7ff20e8cb",
+    "raw_bytes": 138594,
+    "git_lf_sha256": "0560f843e94ebb1a8062bd932c397c5d6b51e8eb9594fa0f9d39f78b0ced257b",
+    "git_lf_bytes": 135624,
+    "baseline_blob_sha256": "816eb80ade69d4823570cdb0574fa082ba906ee5bb8b868e6b559677dd856e83",
+    "diff_sha256": "d85539fc338e63efaaa268bade616f638d68da18407de2c83d427e55d082499d",
+    "raw_frozen_disk_equal": true,
+    "start_end_raw_nondrift": true,
+    "actual_frozen_diff_equal": true,
+    "diff_check_exit": 0
+  },
+  "scope": {
+    "baseline_prefix_lines": "1-1884",
+    "candidate_prefix_lines": "1-1884",
+    "baseline_suffix_lines": "1913-EOF",
+    "candidate_suffix_lines": "2040-EOF",
+    "canonical_prefix_equal": true,
+    "canonical_suffix_equal": true,
+    "raw_CRLF_baseline_projection_prefix_equal": true,
+    "raw_CRLF_baseline_projection_suffix_equal": true,
+    "full_named_method": "1850-2066",
+    "one_shared_assertion_block": "1997-2015",
+    "actual_pair_first": true,
+    "raw_acl_assertion": 2008,
+    "control_flags_assertion": "2012-2015",
+    "actual_reread_statement": 1909,
+    "actual_reread_descriptor": 1911,
+    "four_vectors": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "vector_OS_write": false
+  },
+  "findings": [],
+  "limitations": [
+    "Source-only; normal target/full/8 negatives/Unix/producer/live not verified",
+    "Preserved finally can mask earlier try error; intended finally RED is not proof of earlier try PASS",
+    "Actual PDB/stack behavior requires runtime GREEN",
+    "Bounded current-active contract read, not full historical pack/v3 formal re-review",
+    "Ignored build outputs not inventoried by source status"
+  ],
+  "env": {
+    "exact_21_names_count_and_KEY_values_asserted": true,
+    "credential_VALUEs_logged": false,
+    "child_copy_only_removal": true,
+    "global_mutation": false
+  },
+  "contract_pins": {
+    "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md": {
+      "raw_sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "lf_sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9"
+    },
+    "execution/domains/pharmacovigilance/domain-config.md": {
+      "raw_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "lf_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a"
+    },
+    "docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md": {
+      "raw_sha256": "73e7478aa074d299ef77643e777c828162592b130f0a7e3160256fa38aeb06f7",
+      "lf_sha256": "73e7478aa074d299ef77643e777c828162592b130f0a7e3160256fa38aeb06f7"
+    },
+    "docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/SOURCES.json": {
+      "raw_sha256": "74493aa84fc86976b4b612cc47b88a76f18dc857100189a6dbfea7f7c9c3a205",
+      "lf_sha256": "74493aa84fc86976b4b612cc47b88a76f18dc857100189a6dbfea7f7c9c3a205"
+    },
+    "docs/records/decisions/2026-11/pvg-mod0230-acl-source-transition-owner-approval-01.md": {
+      "raw_sha256": "3af4cf4d6ddde6d24c731aaaae19d31d2e5d1f191609f000c4f7b34fa328fb27",
+      "lf_sha256": "3af4cf4d6ddde6d24c731aaaae19d31d2e5d1f191609f000c4f7b34fa328fb27"
+    },
+    "docs/records/decisions/2026-11/pvg-mod0230-rev23-codex-review-selection-01.md": {
+      "raw_sha256": "9a2fd1c132ec3287ae0472ed969c59e38115be93769aecafc49877abddf015b9",
+      "lf_sha256": "9a2fd1c132ec3287ae0472ed969c59e38115be93769aecafc49877abddf015b9"
+    },
+    "docs/records/audits/2026-11/pvg-acl-prep-win-r1-dispatch-01/DOR.md": {
+      "raw_sha256": "6355e9285516182cc338c54c2c93e7677effae8598b35d060f6284823d0c8469",
+      "lf_sha256": "6355e9285516182cc338c54c2c93e7677effae8598b35d060f6284823d0c8469"
+    },
+    "docs/records/audits/2026-11/pvg-acl-prep-win-r1-dispatch-01/DISPATCH.md": {
+      "raw_sha256": "430bb2b5fca602575ff8f78f245db33ae9f212848df08864d5cef15822279dcd",
+      "lf_sha256": "430bb2b5fca602575ff8f78f245db33ae9f212848df08864d5cef15822279dcd"
+    },
+    "docs/records/audits/2026-11/pvg-acl-prep-win-r1-dispatch-01/DISPATCH-RAW.json": {
+      "raw_sha256": "230383c1a09ac055edb36b2afbd4ef9d9fec0ab63a0ceada27d0ada035918ff6",
+      "lf_sha256": "230383c1a09ac055edb36b2afbd4ef9d9fec0ab63a0ceada27d0ada035918ff6"
+    },
+    "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-PREP-WIN-R1-v1.0.md": {
+      "raw_sha256": "0fb0f5823a979275a72e89033511529f9820d20654dc7b80070466067f7a0af5",
+      "lf_sha256": "0fb0f5823a979275a72e89033511529f9820d20654dc7b80070466067f7a0af5"
+    }
+  },
+  "related_unchanged_pins": {
+    "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs": {
+      "raw_sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+      "git_lf_sha256": "6981496b72735be360ed41e45771faae9a3c99f41ba10c49bcfe37a499d6eea7",
+      "unchanged_vs_baseline": true
+    },
+    "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs": {
+      "raw_sha256": "763b3305f1207d7228e099437babc87bafb8140d43956b46b6aaf8933bba068a",
+      "git_lf_sha256": "f1dd99c82066961d4d16b59740e6e0f3a9b8b46cf880db61a44f0b9d1a925ac0",
+      "unchanged_vs_baseline": true
+    },
+    "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj": {
+      "raw_sha256": "278406f96cb884227448f0f04b57acc86839823b73e10050ced69ef9e74bf666",
+      "git_lf_sha256": "09842861bc5bd092e5fdae93c5848e2e23561e990076f73bc4ae50cfdc4e6a8b",
+      "unchanged_vs_baseline": true
+    },
+    "scripts/known_failures.py": {
+      "raw_sha256": "a445175cdf995d928b176760d8ffa75b57d08f3d74de49741c8ca43cb24acf78",
+      "git_lf_sha256": "55abd9ac2f6e7dc2ccc2ec8890c68b26d25878d33d906e44b6aac1bc8e9a0771",
+      "unchanged_vs_baseline": true
+    },
+    "tests/known-failures.tsv": {
+      "raw_sha256": "d921ea1f9dd1241661cadd364f6461dfb4bb05580e693e29783235e9fc1bf0f4",
+      "git_lf_sha256": "5a1a02ea3cdad99c0b22af4b6c8e4d759ff68888a6e27ae422062f1b9b16a70b",
+      "unchanged_vs_baseline": true
+    },
+    "tests/known-failures-items.json": {
+      "raw_sha256": "7d3b08428aa4cccd10ab00cca3fb0453604fd9184bf0ba8129d83aed369acf21",
+      "git_lf_sha256": "989a917cd54977d4c245c98006d42dad85585c329763085bbe0de50f81694e0d",
+      "unchanged_vs_baseline": true
+    }
+  },
+  "reference": {
+    "archive_sha256": "439bac5d4e6dae4ca1758ae6da8521c59e2724663dcb567d68a1792c36e93ee5",
+    "entry_sha256": "bf959e19588431f95eb0f35ae08fcabd4d6a1383124812338d0d288164b24c1d",
+    "unique_displaynames": 456,
+    "unique_Mongo_subset": 35,
+    "new_candidate_result": false
+  },
+  "report_sha256": "5a49ffdfc775618ef62ec8df1c67387297d316cb4e4cd76e09b86b9c7eec139c"
+}

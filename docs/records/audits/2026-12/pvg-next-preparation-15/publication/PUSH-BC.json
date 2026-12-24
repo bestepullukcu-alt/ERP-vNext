@@ -1,0 +1,20 @@
+{
+  "at_utc": "2026-12-22T12:43:35.130594+00:00",
+  "pr": 568,
+  "head": "bc265624e9b554fe3e6169cee5a8269a6d1c5a34",
+  "draft": true,
+  "merged": false,
+  "target": "origin:refs/heads/chore/ct/pvg-ct-01",
+  "force": false,
+  "before": {
+    "refs/heads/chore/ct/pvg-ct-01": "ea15183620cb41f5bb8ece94a60f52aba42d7b37",
+    "refs/heads/main": "9b106218ba07e772fb16e1fa325435f31a4da1ab"
+  },
+  "after": {
+    "refs/heads/chore/ct/pvg-ct-01": "bc265624e9b554fe3e6169cee5a8269a6d1c5a34",
+    "refs/heads/main": "9b106218ba07e772fb16e1fa325435f31a4da1ab"
+  },
+  "security_report_sha256": "b1f30656e640bc36b3436b3cbd9fdd875c7a37113bfebba5a3380d0a4052eb88",
+  "clean": true,
+  "main_push_or_pr_merge_issued": false
+}

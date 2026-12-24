@@ -1,0 +1,55 @@
+{
+  "schema": "pvg-mod0232-cell-catalog-independent-review-v1",
+  "reviewer": "/root/pvg_mod0232_catalog_review_14",
+  "author": "/root/pvg_mod0232_catalog_prep_14",
+  "requested_profile": "inherited",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "source_commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+  "verdict": "KOŞULLU",
+  "open_findings": 1,
+  "high_or_critical_findings": 0,
+  "formal_pack_review_or_approval": false,
+  "pin_verification": {
+    "frozen_files_matched": 4,
+    "source_commit_path_blob_matched": 33,
+    "source_lf_bytes_sha256_blob_oid_lines_matched": 33,
+    "mismatches": 0,
+    "discovery_semantic_hashes_matched": 2
+  },
+  "planned_rows_not_test_PASS_or_coverage": {
+    "total": 81,
+    "P0": 53,
+    "P1": 28,
+    "existing_foreign_missing_assertion_strengthening": [40, 44, 45],
+    "conditional_culture_rows": [50, 51, 52, 53]
+  },
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "ORTA",
+      "status": "open",
+      "file": "../author/CASE-CATALOG.md",
+      "exact_lines": [23, 27, 80, 81, 82, 83, 84, 85, 86, 87],
+      "related_claim": "../author/REPORT.md:9",
+      "title": "Mixed-tenant caller/target directions and per-owner snapshot sets are not explicit",
+      "evidence": "Rows48/49 and52/53 have identical call/operand text without caller or target IDs; list rows46/47/50/51 identify expected IDs but omit callers. U-her-owner(...,{a,b}) can be read against the common U exact-owner-list definition as expecting the union for each owner.",
+      "sources": [
+        "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/InMemoryMeddraCodingApplicationService.cs:10,118-142@282b5805f4f7132b912debafb2e443b56ab208c7",
+        "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-TEST-MATRIX.md:71-75@282b5805f4f7132b912debafb2e443b56ab208c7",
+        "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingInMemoryServiceTests.cs:235-252@282b5805f4f7132b912debafb2e443b56ab208c7"
+      ],
+      "impact": "The planned eight cells can accidentally be implemented as duplicate foreign calls or assert an incorrect per-owner union, weakening the claimed minimal executable catalog.",
+      "narrow_fix": "Keep eight rows:46/50 List(A)->{a};47/51 List(B)->{b};48/52 Get(A,b)->NotFound;49/53 Get(B,a)->NotFound. Bind exact A/B tenant literals to captured create IDs a/b for each comparator pair. Define M snapshot separately: global count2, A owner Get(a)/List only a, B owner Get(b)/List only b, all allowed/nonempty, union{a,b}, same before/after instance. Preserve culture condition, scope and counts; refresh changed output pins in a separate revision."
+    }
+  ],
+  "limits": [
+    "Static document/source/assert comparison only; no product/test/checker/fixture execution, build, restore, install, scratch or mutation.",
+    "No Blueprint XLSX reinspection or new discover/preflight/check-report/normal gate; all695 discovery ref lines were not independently semantically interpreted.",
+    "No public claim beyond count, IDs, status and HasProposedTerm; private bytes, persistence, audit atomicity, actual security, clinical and licence acceptance remain unmeasured.",
+    "Culture witness platform prerequisite is unmeasured; future test-only permission does not authorize production mutations.",
+    "No new formal pack review, ledger update, approval, READY, WP identity, ExpectedHEAD or Root code GO."
+  ],
+  "outputs": ["REPORT.md", "FINDINGS.json"],
+  "output_hashes": "Delivered separately to Root; excluded here to avoid circularity."
+}

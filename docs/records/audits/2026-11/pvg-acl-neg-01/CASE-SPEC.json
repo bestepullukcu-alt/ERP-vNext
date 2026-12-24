@@ -1,0 +1,307 @@
+{
+  "WP": "WP-0230-DL12-ACL-NEG-01",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "status": "FROZEN_CASE_DATA_ONLY; no mutation/build/run; external actual G/case matrix and HIGH/gate/GO required",
+  "product_F": {
+    "state": "AUTHOR_LOCAL_COMMIT_INDEPENDENT_VERIFICATION_PENDING",
+    "WP": "WP-0230-DL12-PREP-WIN-R1",
+    "branch": "feature/pvg/mod-0230-acl-restore-r1",
+    "starting_HEAD": "a08c2bd49a822c931379eea43a0de62b6e5d1371",
+    "final_HEAD": "c97efc9b3683f90dfa09650f9be875deb9b26cfc",
+    "parent": "a08c2bd49a822c931379eea43a0de62b6e5d1371",
+    "tree": "88fb49d2a5b1d43ff39d2f9eeb7c36b8b8a91791",
+    "single_changed_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+    "test_blob": "e3e9f4b08dd6f6e7397ce55e14a454ef5121a93d",
+    "source_raw_sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+    "source_LF_sha256": "c0c390562b18cf759ac3141e6fa873743f2db20abeeac373f4801f31fe366c65",
+    "normal_commit_actual_exit": 0,
+    "clean_status": "",
+    "staged_empty": true,
+    "target1_full456_Mongo35_test0_known0": true,
+    "author_eight_mutants_executed": false,
+    "independent_verification": "pending",
+    "Done_Accepted_verified_integrated_claim": false,
+    "push_PR_main_merge_worktree_cleanup": false
+  },
+  "execution_G": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+  "case_count": 8,
+  "common_green_full_TRX": {
+    "sha256": "6360adbfcdc42a86839575e741a7e5c27663319e7f70e8026b03b6990ce8d19b",
+    "actual_F_source": {
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+      "raw_sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+      "LF_sha256": "c0c390562b18cf759ac3141e6fa873743f2db20abeeac373f4801f31fe366c65"
+    },
+    "F_G_effective_input_equivalence": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+  },
+  "cases": [
+    {
+      "case": "NEG01",
+      "state": "DRAFT_SPEC_ONLY_NOT_APPLIED_OR_COMPILED",
+      "source": {
+        "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+        "raw_sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+        "LF_sha256": "6981496b72735be360ed41e45771faae9a3c99f41ba10c49bcfe37a499d6eea7"
+      },
+      "original_LF": "        if (!isWindows)\n        {\n            arguments.Add(\"--nounixsocket\");\n        }",
+      "replacement_candidate_LF": "        {\n            arguments.Add(\"--nounixsocket\");\n        }",
+      "original_occurrence_count_in_actual_F": 1,
+      "original_start_line_F": 216,
+      "original_snippet_sha256_LF": "4a63cc73e32d3a1fae1285b57010838972c602c17ddf25d1325cf2931a76314c",
+      "replacement_snippet_sha256_LF": "f8bdd8c242eb4cf6ca27cbef3d1faf4a5557ce7444a020278bb25bc47215bc37",
+      "named_target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "exact_LF": "        Assert.DoesNotContain(\"--nounixsocket\", windowsArguments);",
+        "line_F": 207,
+        "identity": "Windows flag absence assertion",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      },
+      "scope_constraints": "One conditional removal only; Unix presence/all isolation arguments retained; pure no Mongo launch.",
+      "scratch_worktree": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "scratch_branch": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "private_output": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "named_result_requirement": "RED freshcompile0/test1/one Failed/0Skipped/same TRX known1; exactG restore freshcompile0/test0/one Passed/0Skipped/same TRX known0",
+      "fixture_expectation": "none; pure harness argument/guard test; Mongo0"
+    },
+    {
+      "case": "NEG02",
+      "state": "DRAFT_SPEC_ONLY_NOT_APPLIED_OR_COMPILED",
+      "source": {
+        "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+        "raw_sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+        "LF_sha256": "6981496b72735be360ed41e45771faae9a3c99f41ba10c49bcfe37a499d6eea7"
+      },
+      "original_LF": "            arguments.Add(\"--nounixsocket\");",
+      "replacement_candidate_LF": "",
+      "original_occurrence_count_in_actual_F": 1,
+      "original_start_line_F": 218,
+      "original_snippet_sha256_LF": "71749b54d77368a1ab234093ece92e7b10c9b19dfcd2c090a7f27482d8af1fcf",
+      "replacement_snippet_sha256_LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "named_target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "exact_LF": "        Assert.Contains(\"--nounixsocket\", unixArguments);",
+        "line_F": 208,
+        "identity": "Unix flag presence assertion on Windows argument constructor",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      },
+      "scope_constraints": "Windows absence still passes; no Unix runtime claim; retain conditional/other arguments.",
+      "scratch_worktree": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "scratch_branch": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "private_output": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "named_result_requirement": "RED freshcompile0/test1/one Failed/0Skipped/same TRX known1; exactG restore freshcompile0/test0/one Passed/0Skipped/same TRX known0",
+      "fixture_expectation": "none; pure harness argument/guard test; Mongo0"
+    },
+    {
+      "case": "NEG03",
+      "state": "DRAFT_SPEC_ONLY_NOT_APPLIED_OR_COMPILED",
+      "source": {
+        "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+        "raw_sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+        "LF_sha256": "6981496b72735be360ed41e45771faae9a3c99f41ba10c49bcfe37a499d6eea7"
+      },
+      "original_LF": "        if (!Path.IsPathFullyQualified(configuredPath) || !fileExists(configuredPath))\n        {\n            throw new InvalidOperationException(\n                BinaryVariable + \" names no installed mongod (an absolute path to an existing file is required).\");\n        }\n",
+      "replacement_candidate_LF": "",
+      "original_occurrence_count_in_actual_F": 1,
+      "original_start_line_F": 51,
+      "original_snippet_sha256_LF": "787704a39aa634ad0eb347d8e1edc086be86346551ab9684831edd12d67c1b80",
+      "replacement_snippet_sha256_LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "named_target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "exact_LF": "        Assert.Throws<InvalidOperationException>(() => PvgMongoTestHarness.ResolveBinary(\"mongod\", _ => true));",
+        "line_F": 243,
+        "identity": "first relative-path Throws refusal assertion",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      },
+      "scope_constraints": "ONLY second fullyqualified/existence guard removed. First null/whitespace guard and all ports unchanged; earlier null/whitespace assertions pass. Missing path246 is subsequent, not a second measured RED.",
+      "scratch_worktree": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "scratch_branch": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "private_output": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "named_result_requirement": "RED freshcompile0/test1/one Failed/0Skipped/same TRX known1; exactG restore freshcompile0/test0/one Passed/0Skipped/same TRX known0",
+      "fixture_expectation": "none; pure harness argument/guard test; Mongo0"
+    },
+    {
+      "case": "NEG04",
+      "state": "DRAFT_SPEC_ONLY_NOT_APPLIED_OR_COMPILED",
+      "source": {
+        "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+        "raw_sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+        "LF_sha256": "6981496b72735be360ed41e45771faae9a3c99f41ba10c49bcfe37a499d6eea7"
+      },
+      "original_LF": "        if (requestedPort == ForbiddenPort)\n        {\n            throw new InvalidOperationException(\"Port 27017 is the development mongod; the PVG Mongo tests never use it.\");\n        }\n",
+      "replacement_candidate_LF": "",
+      "original_occurrence_count_in_actual_F": 1,
+      "original_start_line_F": 62,
+      "original_snippet_sha256_LF": "83ff4c40a665c31b6267001224d6596b2f7f8baf20a52d6dfa86565990d3b643",
+      "replacement_snippet_sha256_LF": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "named_target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "exact_LF": "        Assert.Throws<InvalidOperationException>(() => PvgMongoTestHarness.ResolveAddressPort(\"mongodb://127.0.0.1:27017\"));",
+        "line_F": 233,
+        "identity": "first explicit27017 Throws refusal assertion",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      },
+      "scope_constraints": "Retain range/address parsing. Pure ResolveAddressPort only; never connect/start/listen27017. Later default/direct assertions not independently measured.",
+      "scratch_worktree": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "scratch_branch": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "private_output": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "named_result_requirement": "RED freshcompile0/test1/one Failed/0Skipped/same TRX known1; exactG restore freshcompile0/test0/one Passed/0Skipped/same TRX known0",
+      "fixture_expectation": "none; pure harness argument/guard test; Mongo0"
+    },
+    {
+      "case": "NEG05",
+      "state": "DRAFT_SPEC_ONLY_NOT_APPLIED_OR_COMPILED",
+      "source": {
+        "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "raw_sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+        "LF_sha256": "c0c390562b18cf759ac3141e6fa873743f2db20abeeac373f4801f31fe366c65"
+      },
+      "original_LF": "                    directory.SetAccessControl(acl);",
+      "replacement_candidate_LF": "                    _ = acl;",
+      "original_occurrence_count_in_actual_F": 1,
+      "original_start_line_F": 1899,
+      "original_snippet_sha256_LF": "37678d0d70006b2182745e922a565396875d1e17846c7f57959d593e8f95b708",
+      "replacement_snippet_sha256_LF": "60d2754d0808aac9f8e1892b735ca2db26dd65aa35f2f8487b6af591a0b8dcae",
+      "named_target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "exact_LF": "                    Assert.Throws<UnauthorizedAccessException>(() => Directory.EnumerateFileSystemEntries(locked).ToArray());",
+        "line_F": 1900,
+        "identity": "real directory denial prerequisite fails because deny not applied",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      },
+      "scope_constraints": "Only skip physical deny application; keep Access snapshot/restore/scanner/fourvectors/reaccess/cleanup. Finally must not mask intended Throws failure; scanner assertion not reached.",
+      "scratch_worktree": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "scratch_branch": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "private_output": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "named_result_requirement": "RED freshcompile0/test1/one Failed/0Skipped/same TRX known1; exactG restore freshcompile0/test0/one Passed/0Skipped/same TRX known0",
+      "fixture_expectation": "actual own pvg-dl3b create/delete/finalAbsent; Mongo0"
+    },
+    {
+      "case": "NEG06",
+      "state": "DRAFT_SPEC_ONLY_NOT_APPLIED_OR_COMPILED",
+      "source": {
+        "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "raw_sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+        "LF_sha256": "c0c390562b18cf759ac3141e6fa873743f2db20abeeac373f4801f31fe366c65"
+      },
+      "original_LF": "            IgnoreInaccessible = false,",
+      "replacement_candidate_LF": "            IgnoreInaccessible = true,",
+      "original_occurrence_count_in_actual_F": 1,
+      "original_start_line_F": 2296,
+      "original_snippet_sha256_LF": "509e2654cc7746667357d776719a64d2e22e6ba8a1601bac0901234fd64e75b0",
+      "replacement_snippet_sha256_LF": "f8183f344bbf905e035c184abc077a923caa0195d8c49d4fdd133bc02b7059b9",
+      "named_target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "exact_LF": "                    var denied = Assert.Throws<UnauthorizedAccessException>(() => PvgConfigurationScanner.Scan(fixture.Root));",
+        "line_F": 1901,
+        "identity": "exact scanner denial assertion after genuine directory denial",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      },
+      "scope_constraints": "Physical deny and directory UnauthorizedAccessException stay real. One WalkOptions value only, no scanner mock/early return/test changes; before/after positives/restore unchanged.",
+      "scratch_worktree": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "scratch_branch": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "private_output": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "named_result_requirement": "RED freshcompile0/test1/one Failed/0Skipped/same TRX known1; exactG restore freshcompile0/test0/one Passed/0Skipped/same TRX known0",
+      "fixture_expectation": "actual own pvg-dl3b create/delete/finalAbsent; Mongo0"
+    },
+    {
+      "case": "NEG07",
+      "state": "DRAFT_SPEC_ONLY_NOT_APPLIED_OR_COMPILED",
+      "source": {
+        "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "raw_sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+        "LF_sha256": "c0c390562b18cf759ac3141e6fa873743f2db20abeeac373f4801f31fe366c65"
+      },
+      "original_LF": "                    var actualAfter = new System.Security.AccessControl.RawSecurityDescriptor(reread, 0);",
+      "replacement_candidate_LF": "                    var actualAfter = new System.Security.AccessControl.RawSecurityDescriptor(reread, 0);\n                    actualAfter.DiscretionaryAcl!.InsertAce(0, new System.Security.AccessControl.CommonAce(System.Security.AccessControl.AceFlags.None, System.Security.AccessControl.AceQualifier.AccessAllowed, (int)System.Security.AccessControl.FileSystemRights.ListDirectory, sid, false, null));",
+      "original_occurrence_count_in_actual_F": 1,
+      "original_start_line_F": 1911,
+      "original_snippet_sha256_LF": "5283c3252d4ee1a43d3bfc874ad0645a872ec77ba7f419a444cc784276b2bb2f",
+      "replacement_snippet_sha256_LF": "32211a41af485df90dbf94efc720fd212d9336ebfec380716089e85609d5ad61",
+      "named_target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "exact_LF": "                                Assert.Equal(beforeAcl, afterAcl);",
+        "line_F": 2007,
+        "identity": "same physical full ordered RawAcl byte equality on actual pair",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      },
+      "scope_constraints": "One new in-memory explicit Allow ListDirectory ACE in actualAfter DACL; existing currentSID variable, actual reread provenance, no OS ACL write or synthetic-pair change. DACL nonnull is required to reach intended assertion; null/setup exception STOP. Original snapshot/controlflags untouched. This introduces a foreign ACE relative to snapshot, not a new patient/data grant.",
+      "scratch_worktree": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "scratch_branch": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "private_output": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "named_result_requirement": "RED freshcompile0/test1/one Failed/0Skipped/same TRX known1; exactG restore freshcompile0/test0/one Passed/0Skipped/same TRX known0",
+      "fixture_expectation": "actual own pvg-dl3b create/delete/finalAbsent; Mongo0"
+    },
+    {
+      "case": "NEG08",
+      "state": "DRAFT_SPEC_ONLY_NOT_APPLIED_OR_COMPILED",
+      "source": {
+        "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "raw_sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+        "LF_sha256": "c0c390562b18cf759ac3141e6fa873743f2db20abeeac373f4801f31fe366c65"
+      },
+      "original_LF": "                    var actualAfter = new System.Security.AccessControl.RawSecurityDescriptor(reread, 0);",
+      "replacement_candidate_LF": "                    System.Buffers.Binary.BinaryPrimitives.WriteUInt16LittleEndian(reread.AsSpan(2, 2), (ushort)(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(reread.AsSpan(2, 2)) ^ (ushort)System.Security.AccessControl.ControlFlags.DiscretionaryAclProtected));\n                    var actualAfter = new System.Security.AccessControl.RawSecurityDescriptor(reread, 0);",
+      "original_occurrence_count_in_actual_F": 1,
+      "original_start_line_F": 1911,
+      "original_snippet_sha256_LF": "5283c3252d4ee1a43d3bfc874ad0645a872ec77ba7f419a444cc784276b2bb2f",
+      "replacement_snippet_sha256_LF": "b242f94d57b7e8c9083c4e3ff2c43f2a9133b7a01c98b9f72429c76475f1984a",
+      "named_target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "exact_LF": "                            Assert.True(\n                                (before.ControlFlags & ~autoInherited) == (after.ControlFlags & ~autoInherited) &&\n                                (!before.ControlFlags.HasFlag(autoInherited) || after.ControlFlags.HasFlag(autoInherited)),\n                                \"PVG_ACL_CONTROL_FLAGS_DIRECTION\");",
+        "line_F": 2010,
+        "identity": "same physical ControlFlags TrueException/marker on real pair",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      },
+      "scope_constraints": "One Protected-bit XOR of genuine reread binary before actualAfter construction. All other bytes/bits includingAI and DACL unchanged; original snapshot unchanged; vectors rebuilt from original untouched. ActualpairIndex0 cannot be caught by expected-last-vector filter. No OS ACL/sourcepath/PDB spoof.",
+      "scratch_worktree": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "scratch_branch": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "private_output": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build",
+      "named_result_requirement": "RED freshcompile0/test1/one Failed/0Skipped/same TRX known1; exactG restore freshcompile0/test0/one Passed/0Skipped/same TRX known0",
+      "fixture_expectation": "actual own pvg-dl3b create/delete/finalAbsent; Mongo0"
+    }
+  ],
+  "F_compiled_context_reference_only": {
+    "pdbSHA": "5bcb1ca6e6b95aff251b70d7078d9ca5ad250a7069042642bbef8423d55964c4",
+    "kind": "Read-only candidate02 compiled PE/PDB/source association; no assembly load/test",
+    "associatedPdbIdMatches": true,
+    "methodToken": "0x060000b9",
+    "portablePdbId": "8bafc520fd9be64982502efeaeb69c0d212f3ad9",
+    "uniqueControlAssertion": [
+      {
+        "nextPointHidden": false,
+        "sourceEnd": 2013,
+        "ILStart": 1849,
+        "algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+        "sourceSpan": "                            Assert.True(\n                                (before.ControlFlags & ~autoInherited) == (after.ControlFlags & ~autoInherited) &&\n                                (!before.ControlFlags.HasFlag(autoInherited) || after.ControlFlags.HasFlag(autoInherited)),\n                                \"PVG_ACL_CONTROL_FLAGS_DIRECTION\");",
+        "sourceStart": 2010,
+        "documentSHA": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+        "document": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-win-r1\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\PvgServiceApiHostTests.cs",
+        "ILEnd": 1950
+      }
+    ],
+    "codeViewGUID": "20c5af8b-9bfd-49e6-8250-2efeaeb69c0d",
+    "dllSHA": "2ee23ec1680963caa97237b23d893c92fcbf4f40f1bc6401cc7621070f7ce89c",
+    "sourceRAW": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+    "utc": "2026-11-27T12:13:27.8978645Z",
+    "MVID": "3425c2dd-82e4-40f3-83fa-781a8cf29f3f"
+  },
+  "source02_review": "SOURCE ONLY UYGUN; no current negative result",
+  "independent_green_evidence_review": {
+    "verdict": "UYGUN for AUTHOR F normal GREEN only; Root read/adopted",
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-R1-NORMAL-GREEN-INDEPENDENT-REVIEW-01.md",
+    "sha256": "060965f29c40b01872698865e425485f0fd64892e73af6bd880c529aa9792818",
+    "proof_sha256": "02f90e85e9a3d1e7bbc1a5895e82a0d44726eb3f5b226fbcde9983b4f85d8edd",
+    "is_negative_or_E2_closure": false
+  },
+  "no_mutation_or_build_performed": true,
+  "draft_origin_sha256": "b88bddc1917b1a0ffc1944f21da184abadd6ec8ad3e5592f6bf106a5e292b1b7"
+}

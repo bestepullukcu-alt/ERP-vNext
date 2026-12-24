@@ -1,0 +1,24 @@
+{
+  "utc": "2026-11-27T21:55:09.376792+00:00",
+  "argv": [
+    "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+    "-B",
+    "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\CANONICAL-DISCOVERY-TOOL\\.antigravity\\scripts\\verify_module_id.py",
+    ".",
+    "--check-report",
+    "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-CHECK-05.report.txt"
+  ],
+  "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "actual_exit": 0,
+  "stdout": "RAPOR GEÇERLİ: sonuç: geçti\r\n",
+  "stderr": "",
+  "stdout_sha256": "4f4c37bf1f4da20a9e4677e9142d523e340011bb9334660d4be362d2d6dce635",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "report_sha256": "c3b73e00bd1746b0d48d36bc1aa7375cc85e0eeef58bae16f123b76f0c99c8a2",
+  "footer_sha256": "f9f69f8fc12b9e753e2c69e647292dc7b70ae3b0d3cf82ca303502d492257639",
+  "normalization_only": "CRLF to LF; no other byte changes",
+  "canonical_tool_git_lf_sha256": "72d27f77dcf4aa6c40cf6bd6c44808fe79b15c9911f4cae835da637e0763368f",
+  "gate_actual_exit": 0,
+  "gate_capture_sha256": "4a7b0e38e76ddf1ec664ecc3c59ffc32519ccd05eff62d7b7e3e77c465dbdab6",
+  "interpretation": "Report integrity0 is distinct from gate05 actual0. Both measured; no Root preparation/measurement GO inferred."
+}

@@ -1,0 +1,196 @@
+{
+  "path": "execution/approvals/approvals.tsv",
+  "refs": {
+    "MB": "de4e93f3b39cae02cfb2f1d9056a54d36c1c9b33",
+    "BC": "bc265624e9b554fe3e6169cee5a8269a6d1c5a34",
+    "B": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+    "H2": "1127ffc348273436095c7e73b6e6a38de5c0408c"
+  },
+  "three_ledger_prefix_preflight": {
+    "approvals.tsv": {
+      "main_bytes": 115912,
+      "H2_bytes": 116889,
+      "main_CRLF": 7,
+      "H2_CRLF": 0,
+      "exact_raw_prefix": false,
+      "LFnormalized_logical_prefix": true
+    },
+    "reviews.tsv": {
+      "main_bytes": 246642,
+      "H2_bytes": 249689,
+      "main_CRLF": 8,
+      "H2_CRLF": 8,
+      "exact_raw_prefix": true,
+      "LFnormalized_logical_prefix": true
+    },
+    "append-only-exceptions.tsv": {
+      "main_bytes": 783,
+      "H2_bytes": 783,
+      "main_CRLF": 0,
+      "H2_CRLF": 0,
+      "exact_raw_prefix": true,
+      "LFnormalized_logical_prefix": true
+    }
+  },
+  "inputs": {
+    "MB": {
+      "sha256": "8bf0aef010dfe8e234ece1686659da50569b18438e3031e1072bfffcd2f34476",
+      "bytes": 115912,
+      "CRLF": 7,
+      "LF": 173,
+      "rows_including_header": 173,
+      "LFnormalized_sha256": "ddaacdf9c7d77aef8b77980c55b453de6f9c01da16b66ebc76f1899e8d49e8f3",
+      "git_blob": "8b3124a965812afcf6d5691a59256e95fb130033"
+    },
+    "BC": {
+      "sha256": "1e0e377e755c0c4c94f7fe69733f45303d2738048569eeb2c73cadc8311d2b58",
+      "bytes": 116889,
+      "CRLF": 0,
+      "LF": 174,
+      "rows_including_header": 174,
+      "LFnormalized_sha256": "1e0e377e755c0c4c94f7fe69733f45303d2738048569eeb2c73cadc8311d2b58",
+      "git_blob": "815a825334bfd65275788d7326740cc7316c8e52"
+    },
+    "B": {
+      "sha256": "8bf0aef010dfe8e234ece1686659da50569b18438e3031e1072bfffcd2f34476",
+      "bytes": 115912,
+      "CRLF": 7,
+      "LF": 173,
+      "rows_including_header": 173,
+      "LFnormalized_sha256": "ddaacdf9c7d77aef8b77980c55b453de6f9c01da16b66ebc76f1899e8d49e8f3",
+      "git_blob": "8b3124a965812afcf6d5691a59256e95fb130033"
+    },
+    "H2": {
+      "sha256": "1e0e377e755c0c4c94f7fe69733f45303d2738048569eeb2c73cadc8311d2b58",
+      "bytes": 116889,
+      "CRLF": 0,
+      "LF": 174,
+      "rows_including_header": 174,
+      "LFnormalized_sha256": "1e0e377e755c0c4c94f7fe69733f45303d2738048569eeb2c73cadc8311d2b58",
+      "git_blob": "815a825334bfd65275788d7326740cc7316c8e52"
+    }
+  },
+  "candidate": {
+    "sha256": "8716dc734826faec606047abb5a2b6ed191ea11f44704445ce9cbea6efec9d90",
+    "bytes": 116896,
+    "CRLF": 7,
+    "LF": 174,
+    "rows_including_header": 174,
+    "LFnormalized_sha256": "1e0e377e755c0c4c94f7fe69733f45303d2738048569eeb2c73cadc8311d2b58"
+  },
+  "proofs": {
+    "main_exact_raw_prefix": true,
+    "LFnormalized_equals_H2": true,
+    "normalized_row_order_equals_H2": true,
+    "normalized_multiset_equals_H2": true,
+    "suffix_exact_existing_BC_rows": true,
+    "main_rows_exact_order": true,
+    "no_new_semantic_rows": true
+  },
+  "changed_rows": [
+    {
+      "row_1based": 153,
+      "H2_bytes": 713,
+      "candidate_bytes": 714,
+      "only_restored_CR": true
+    },
+    {
+      "row_1based": 158,
+      "H2_bytes": 789,
+      "candidate_bytes": 790,
+      "only_restored_CR": true
+    },
+    {
+      "row_1based": 159,
+      "H2_bytes": 775,
+      "candidate_bytes": 776,
+      "only_restored_CR": true
+    },
+    {
+      "row_1based": 160,
+      "H2_bytes": 628,
+      "candidate_bytes": 629,
+      "only_restored_CR": true
+    },
+    {
+      "row_1based": 161,
+      "H2_bytes": 667,
+      "candidate_bytes": 668,
+      "only_restored_CR": true
+    },
+    {
+      "row_1based": 163,
+      "H2_bytes": 605,
+      "candidate_bytes": 606,
+      "only_restored_CR": true
+    },
+    {
+      "row_1based": 172,
+      "H2_bytes": 1205,
+      "candidate_bytes": 1206,
+      "only_restored_CR": true
+    }
+  ],
+  "suffix_rows": 1,
+  "suffix_sha256": "79bcc606b055d8ac8239a690d9afa0c35d595d9af81116089099cb6c6cb94aab",
+  "driver": {
+    "command": [
+      "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\scripts\\merge_append_only.py",
+      "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-next-preparation-publish-20261222-15\\ledger-repair\\approvals\\MB.approvals.tsv",
+      "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-next-preparation-publish-20261222-15\\ledger-repair\\approvals\\approvals.tsv",
+      "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-next-preparation-publish-20261222-15\\ledger-repair\\approvals\\B.approvals.tsv",
+      "execution/approvals/approvals.tsv"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "source_sha256": "a53d119644e70f4f32a5297c5a097773f46b718a5302c983e428f149ce962c04",
+    "worktree_equals_main_after_LF_normalization": true
+  },
+  "clean_filter_measurement": {
+    "raw": {
+      "command": [
+        "git",
+        "hash-object",
+        "--no-filters",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-next-preparation-publish-20261222-15\\ledger-repair\\approvals\\approvals.tsv"
+      ],
+      "exit": 0,
+      "stdout": "6ccf43422df4f71c27fa0fb723087c6e3dafa66f",
+      "stderr": ""
+    },
+    "default_clean": {
+      "command": [
+        "git",
+        "hash-object",
+        "--path=execution/approvals/approvals.tsv",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-next-preparation-publish-20261222-15\\ledger-repair\\approvals\\approvals.tsv"
+      ],
+      "exit": 0,
+      "stdout": "815a825334bfd65275788d7326740cc7316c8e52",
+      "stderr": ""
+    },
+    "single_command_autocrlf_false": {
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "hash-object",
+        "--path=execution/approvals/approvals.tsv",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-next-preparation-publish-20261222-15\\ledger-repair\\approvals\\approvals.tsv"
+      ],
+      "exit": 0,
+      "stdout": "6ccf43422df4f71c27fa0fb723087c6e3dafa66f",
+      "stderr": ""
+    }
+  },
+  "candidate_freeze_snapshots_equal": true,
+  "causation_limit": "First stripping command unmeasured. MB/main contain original CRLF, BC already has no CRLF; no attribution solely to latest merge/driver.",
+  "history": "No repeated gate run: ../history-before.json actual H0 exit 1 records approvals row 153 and reviews row 519. Final normal H3 gate remains Root responsibility.",
+  "review_profile": {
+    "intended": "inherited Codex",
+    "actual_model": "unknown/unmeasured",
+    "actual_effort": "unknown/unmeasured"
+  }
+}

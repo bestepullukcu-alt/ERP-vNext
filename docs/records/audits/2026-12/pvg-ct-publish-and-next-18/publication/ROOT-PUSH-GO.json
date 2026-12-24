@@ -1,0 +1,13 @@
+{
+  "head": "c67e2236ce2d7b7ec358aa054668587367a8278f",
+  "main": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+  "target": "origin:refs/heads/chore/ct/pvg-ct-01",
+  "push_go": true,
+  "force": false,
+  "pr": 568,
+  "ready_required": true,
+  "merge_authorized": false,
+  "report_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-ct-publish-and-next-20261222-18/security/REPORT.md",
+  "report_sha256": "bef28a85ad923cf747ebc07f562db0b8ed694bd6eb6da192a71c5bac88c9576c",
+  "root_disposition": "Root read the complete exact-head report and reviewed the newly copied artifact paths/contents. Sixteen same-user local worktree-provenance paths and four unchanged Git attribution occurrences are within the user's explicit c67 publication scope; these warnings remain recorded, not hidden. No new actionable credential blocker is present. The full-byte delta, uncapped textual patch and verified H3/archive chain supplement normal scanner caps. Old helper UNRESOLVED/clock/external-receiver limits remain; no helper PASS, K08 seal, universal privacy/secret clearance, clinical or CI acceptance. User explicitly requested this exact normal own-branch push and Ready preservation; no new PR/main merge or body/state mutation is authorized."
+}

@@ -1,0 +1,88 @@
+{
+  "utc": "2026-11-26T11:24:23.662996+00:00",
+  "reviewer": "/root/pvg_s86_r2_review",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "kind": "failure review addendum; bind completed Root verify and post-native records, not a rerun",
+  "pins": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R3-RUNTIME-01-VERIFY.capture.json",
+      "sha256": "4880588afe88f557edb7f681e4af83f9178670edd5a388e9c8212bce55765f99",
+      "bytes": 679
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R3-RUNTIME-01-VERIFY.stdout",
+      "sha256": "0c5c2bfb4bde19138af0bc8e35f8b243e777854124501e05b12561910ad1f053",
+      "bytes": 69
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R3-RUNTIME-01-VERIFY.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R3-RUNTIME-01-POST-PROCESSES.json",
+      "sha256": "48aefc12f5ad9eafc07d9accc5015dd94f17399382d5a4168f9aa47da61db61a",
+      "bytes": 540
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R3-RUNTIME-01-FAILURE-REVIEW.md",
+      "sha256": "df4ad4569de1a61c3fb2208d6fc7b87f90d1aa6edad3bbafde3b028ed1d10114",
+      "bytes": 10182
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R3-RUNTIME-01-FAILURE-REVIEW.proof.json",
+      "sha256": "709282c29b8c4ba2231c7859db011bbe8105423974b3a506c99fa7e43f7feebe",
+      "bytes": 54328
+    }
+  ],
+  "actual_verify_capture": {
+    "started_utc": "2026-11-26T11:20:03.872857+00:00",
+    "finished_utc": "2026-11-26T11:20:04.182050+00:00",
+    "argv": [
+      "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+      "-B",
+      "scripts/run_record.py",
+      "verify",
+      "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r3-20261126-01/run-record-v1.json"
+    ],
+    "exit_code": 0,
+    "recorded_child_exit": 15,
+    "meaning": "record form/source/artifacts verification only; failure15 is not GREEN",
+    "stdout_sha256": "0c5c2bfb4bde19138af0bc8e35f8b243e777854124501e05b12561910ad1f053",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "actual_verify_stdout": "KOŞU KAYDI biçimi geçerli · commit 22d30cc75b75 · çıkış 15\n",
+  "post_native": {
+    "utc": "2026-11-26T11:20:31.7145526+00:00",
+    "source": "actual native post-failure observation; no kill or stop",
+    "recorded_pids": [
+      11200,
+      12464,
+      13104,
+      19164,
+      20400,
+      24588,
+      26952,
+      29656,
+      29820,
+      30132,
+      30952,
+      31232,
+      33092,
+      36184,
+      36788
+    ],
+    "currently_matching_pids": [],
+    "assigned_listeners": [],
+    "cim_query_succeeded": true,
+    "tcp_query_succeeded": true,
+    "recorded_child_exit": 15,
+    "cleanup_success_claimed_from_index_only": false
+  },
+  "all15PIDs_match_failed_attempt_plus_runner_collector": true,
+  "prior_pending_Root_verify_and_post_snapshot_now_bound": true,
+  "record_child_exit15_preserved": true,
+  "GREEN_or_acceptance": false,
+  "no_reviewer_verify_native_Git_producer_runtime_execution_or_mutation": true
+}

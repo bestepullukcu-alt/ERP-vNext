@@ -1,0 +1,1059 @@
+{
+  "utc": "2026-11-26T11:19:40.915098+00:00",
+  "reviewer": "/root/pvg_s86_r2_review",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "verdict": "FAILED/NO GREEN; HIGH producer dependency-set comparator defect, R3 native/SDK scope measured successfully only",
+  "record_pin": {
+    "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\run-r3-20261126-01\\run-record-v1.json",
+    "sha256": "604d6bc329357822617677836eda05fd646f3a4c00ad92003e1e5db232798399",
+    "bytes": 2578
+  },
+  "capture_pin": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R3-RUNTIME-01.capture.json",
+    "sha256": "a29a4cb272a9e0d8c7c7f8e8936c362fac31c989b5a6caa49a2671b86a3c1f0d",
+    "bytes": 2534
+  },
+  "capture": {
+    "started_utc": "2026-11-26T11:15:35.542926+00:00",
+    "finished_utc": "2026-11-26T11:16:35.503860+00:00",
+    "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+    "argv": [
+      "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-B",
+      "scripts/run_record.py",
+      "run",
+      "--out",
+      "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r3-20261126-01",
+      "--",
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+      "-NoProfile",
+      "-NonInteractive",
+      "-File",
+      "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\scripts\\measure-native.ps1",
+      "-Mode",
+      "Collect",
+      "-SourceRoot",
+      "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "-ProducerRoot",
+      "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+      "-ProducerCommit",
+      "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+      "-ProducerSha256",
+      "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+      "-OutRelative",
+      "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r3-20261126-01",
+      "-PrivateParent",
+      "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01",
+      "-ReferenceTrx",
+      "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\CI-IMPACT\\pvg-api.trx",
+      "-PackageCache",
+      "C:\\Users\\epenc\\.nuget\\packages",
+      "-ReceiptDirectory",
+      "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R3-20261126-01"
+    ],
+    "P": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+    "producer_sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+    "M": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+    "tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+    "runner_pid": 12464,
+    "exit_code": 0,
+    "operator_error": null,
+    "stdout_sha256": "dd1826d2cc9061c4531b3e99b12dc8ee06854915cae5cf3f164f54f9fafc0137",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run_record_exists": true,
+    "attempt_index_exists": true,
+    "GREEN_or_acceptance_claimed": false
+  },
+  "record": {
+    "argv": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+      "-NoProfile",
+      "-NonInteractive",
+      "-File",
+      "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\scripts\\measure-native.ps1",
+      "-Mode",
+      "Collect",
+      "-SourceRoot",
+      "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "-ProducerRoot",
+      "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+      "-ProducerCommit",
+      "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+      "-ProducerSha256",
+      "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+      "-OutRelative",
+      "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r3-20261126-01",
+      "-PrivateParent",
+      "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01",
+      "-ReferenceTrx",
+      "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\CI-IMPACT\\pvg-api.trx",
+      "-PackageCache",
+      "C:\\Users\\epenc\\.nuget\\packages",
+      "-ReceiptDirectory",
+      "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R3-20261126-01"
+    ],
+    "artifacts": [
+      {
+        "bytes": 66348,
+        "path": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r3-20261126-01/attempt-index.json",
+        "sha256": "d4f85ba5c2891444e1c50ca1d00d63eefc9feea335fdcfb811adc7ce7281737c"
+      },
+      {
+        "bytes": 42,
+        "path": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r3-20261126-01/stderr.txt",
+        "sha256": "fcca0f3bc359fac33d0aa72342cefbca40f6033e65f84e5e220e33b0fc8a031a"
+      },
+      {
+        "bytes": 0,
+        "path": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r3-20261126-01/stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+    "cwd": ".",
+    "exit": 15,
+    "finished_utc": "2026-11-26T11:16:35Z",
+    "format": "run-record-v1",
+    "out": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r3-20261126-01",
+    "started_utc": "2026-11-26T11:15:36Z",
+    "tool": {
+      "path": "scripts/run_record.py",
+      "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf"
+    },
+    "tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5"
+  },
+  "record_artifact_byte_bindings": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\run-r3-20261126-01\\attempt-index.json",
+      "sha256": "d4f85ba5c2891444e1c50ca1d00d63eefc9feea335fdcfb811adc7ce7281737c",
+      "bytes": 66348
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\run-r3-20261126-01\\stderr.txt",
+      "sha256": "fcca0f3bc359fac33d0aa72342cefbca40f6033e65f84e5e220e33b0fc8a031a",
+      "bytes": 42
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\run-r3-20261126-01\\stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "raw_private_stream_and_HTTP_file_pins": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\native_folders.out",
+      "sha256": "367845e9a82bd10fe9bf286a822a6c0c3030434df558b4d0b0d4265bb310128c",
+      "bytes": 1871
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\native_folders.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\sdk.out",
+      "sha256": "f2b6fa0c5e7ae5edd939389eef1878aad8f9f436f76375b72f3fc2f2cd5e1d84",
+      "bytes": 9
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\sdk.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\restore_api.out",
+      "sha256": "f560359e30f6ebbec40f5f0c68924a8f3d8612f8e800631ca32c3ae030c94e5c",
+      "bytes": 1371
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\restore_api.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\build_api.out",
+      "sha256": "f44c6b2447a9befab879cb0e3153fcbd5549bf68fbe4c3fb67c073df673b5041",
+      "bytes": 1613
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\build_api.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\restore_gw.out",
+      "sha256": "8d1da3875709e1417b2cbe62e89df737652fed7d5e3ede18083afc3f8a720e59",
+      "bytes": 398
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\restore_gw.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\build_gw.out",
+      "sha256": "773296993b06c49fd0d2b051b12bf2f022b9a4c514e919e92f66567760654d31",
+      "bytes": 660
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\build_gw.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\restore_tests.out",
+      "sha256": "5f62dd0cc5ee624319956140eb5e0f7e2bd367e0ac219a10bf3d305cb8907a71",
+      "bytes": 267
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\restore_tests.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\build_tests.out",
+      "sha256": "a1f2209e60fe3d381b6bfc2a5fa2cf549101035213d0dfbfd28aa5b48bd841df",
+      "bytes": 1817
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\build_tests.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\1a.http",
+      "sha256": "72f6951dafc3ab868e41bcc3fae460a267418fbbdad36fe3d3bfe09215e30bbb",
+      "bytes": 124
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\1b.http",
+      "sha256": "e7d94c86f65bb6786511bd4d7f8d433c4f503e10a1843f0b41128af4425b0ad5",
+      "bytes": 124
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\api_dev.out",
+      "sha256": "eba9ecb1ecb7a6c376f6316276fb4fef4c83bc5590e4f968e304de3b03345b86",
+      "bytes": 277
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\api_dev.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\1d.http",
+      "sha256": "53d1253c587bd48347c82461c8532e6551225f6fcd61996f2e8368b4be50457b",
+      "bytes": 313
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\api_noAdapters.out",
+      "sha256": "eba9ecb1ecb7a6c376f6316276fb4fef4c83bc5590e4f968e304de3b03345b86",
+      "bytes": 277
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\api_noAdapters.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\3d.http",
+      "sha256": "e7d94c86f65bb6786511bd4d7f8d433c4f503e10a1843f0b41128af4425b0ad5",
+      "bytes": 124
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\api_padded.out",
+      "sha256": "8b9c0bb4b64bfee4227eebe7ad5ab04d585caf363e0a11d5127cb9af512f672a",
+      "bytes": 277
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\api_padded.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\api_2a.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\api_2a.err",
+      "sha256": "af4ef74bece7ca934fd67c18dc36436caabf77f3ceeccdd23355c7a925c50b7b",
+      "bytes": 1337
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\api_2b.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\api_2b.err",
+      "sha256": "98dd062e581a08519b33990c8f52e47c4569a87a8380c2552abf3a68488cb67d",
+      "bytes": 1237
+    }
+  ],
+  "attempt_pin": {
+    "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\run-r3-20261126-01\\attempt-index.json",
+    "sha256": "d4f85ba5c2891444e1c50ca1d00d63eefc9feea335fdcfb811adc7ce7281737c",
+    "bytes": 66348
+  },
+  "producer_current_raw": {
+    "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\scripts\\measure-native.ps1",
+    "sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+    "bytes": 104692
+  },
+  "source_runner_current_raw": {
+    "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\scripts\\run_record.py",
+    "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+    "bytes": 20173
+  },
+  "P": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+  "H": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+  "M": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+  "tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+  "first_error": {
+    "code": 15,
+    "assertion": "DEPENDENCY_CODE_SET",
+    "stage": "refusal:2b"
+  },
+  "cleanup_error": null,
+  "final_listeners": [],
+  "native_actual": {
+    "pointer_bits": 64,
+    "environment": {
+      "PROGRAMFILES(X86)": "C:\\Program Files (x86)",
+      "PROGRAMFILES": "C:\\Program Files",
+      "PROGRAMDATA": "C:\\ProgramData",
+      "ALLUSERSPROFILE": "C:\\ProgramData",
+      "TEMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+      "TMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+      "USERPROFILE": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+      "DOTNET_CLI_HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+      "HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+      "LOCALAPPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Local",
+      "APPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Roaming"
+    },
+    "native_results": [
+      {
+        "name": "local",
+        "guid": "F1B32785-6FBA-4FCF-9D55-7B8E7F157091",
+        "flags": 0,
+        "token": null,
+        "HRESULT": "00000000",
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Local"
+      },
+      {
+        "name": "roaming",
+        "guid": "3EB685DB-65F9-4CF6-A03A-E3EF65729F3D",
+        "flags": 0,
+        "token": null,
+        "HRESULT": "00000000",
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Roaming"
+      }
+    ]
+  },
+  "native_process": {
+    "pid": 29820,
+    "parent": 26952,
+    "started": "2026-11-26T11:15:41.1893192Z",
+    "image": "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "cwd": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+    "argv": [
+      "-I",
+      "-B",
+      "-c",
+      "import ctypes, json, os, struct, uuid\nshell = ctypes.WinDLL('shell32', use_last_error=True)\nole = ctypes.WinDLL('ole32')\nquery = shell.SHGetKnownFolderPath\nquery.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)]\nquery.restype = ctypes.c_long\nole.CoTaskMemFree.argtypes = [ctypes.c_void_p]\nole.CoTaskMemFree.restype = None\nrows = []\nfor name, guid in [('local', 'F1B32785-6FBA-4FCF-9D55-7B8E7F157091'), ('roaming', '3EB685DB-65F9-4CF6-A03A-E3EF65729F3D')]:\n    value = (ctypes.c_ubyte * 16).from_buffer_copy(uuid.UUID(guid).bytes_le)\n    pointer = ctypes.c_void_p()\n    try:\n        hr = query(ctypes.byref(value), 0, None, ctypes.byref(pointer))\n        path = ctypes.wstring_at(pointer) if hr == 0 and pointer.value else None\n        rows.append({'name': name, 'guid': guid, 'flags': 0, 'token': None, 'HRESULT': format(hr & 0xffffffff, '08X'), 'path': path})\n    finally:\n        if pointer.value:\n            ole.CoTaskMemFree(pointer)\nnames = ['PROGRAMFILES(X86)', 'PROGRAMFILES', 'PROGRAMDATA', 'ALLUSERSPROFILE', 'TEMP', 'TMP', 'USERPROFILE', 'DOTNET_CLI_HOME', 'HOME', 'LOCALAPPDATA', 'APPDATA']\nprint(json.dumps({'pointer_bits': struct.calcsize('P') * 8, 'environment': {name: os.environ.get(name) for name in names}, 'native_results': rows}))"
+    ],
+    "environment": {
+      "PROGRAMFILES(X86)": "C:\\Program Files (x86)",
+      "PROGRAMFILES": "C:\\Program Files",
+      "PROGRAMDATA": "C:\\ProgramData",
+      "ALLUSERSPROFILE": "C:\\ProgramData",
+      "TEMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+      "TMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+      "USERPROFILE": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+      "DOTNET_CLI_HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+      "HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+      "LOCALAPPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Local",
+      "APPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Roaming"
+    },
+    "finished": "2026-11-26T11:15:41.3146122Z",
+    "exit": 0
+  },
+  "sdk_actual_steps": {
+    "sdk": {
+      "pid": 29656,
+      "parent": 26952,
+      "started": "2026-11-26T11:15:41.6771822Z",
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "argv": [
+        "--version"
+      ],
+      "environment": {
+        "PROGRAMFILES(X86)": "C:\\Program Files (x86)",
+        "PROGRAMFILES": "C:\\Program Files",
+        "PROGRAMDATA": "C:\\ProgramData",
+        "ALLUSERSPROFILE": "C:\\ProgramData",
+        "TEMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "TMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "USERPROFILE": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "DOTNET_CLI_HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "LOCALAPPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Local",
+        "APPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Roaming"
+      },
+      "finished": "2026-11-26T11:15:41.9187224Z",
+      "exit": 0
+    },
+    "restore_api": {
+      "pid": 33092,
+      "parent": 26952,
+      "started": "2026-11-26T11:15:42.9610929Z",
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "argv": [
+        "restore",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/Diten.PvgService.Api.csproj",
+        "--configfile",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\NuGet.Config",
+        "--source",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\empty-feed",
+        "-p:RestoreAdditionalProjectSources=",
+        "-p:RestoreFallbackFolders=",
+        "--packages",
+        "C:\\Users\\epenc\\.nuget\\packages",
+        "--disable-parallel",
+        "-p:NuGetAudit=false"
+      ],
+      "environment": {
+        "PROGRAMFILES(X86)": "C:\\Program Files (x86)",
+        "PROGRAMFILES": "C:\\Program Files",
+        "PROGRAMDATA": "C:\\ProgramData",
+        "ALLUSERSPROFILE": "C:\\ProgramData",
+        "TEMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "TMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "USERPROFILE": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "DOTNET_CLI_HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "LOCALAPPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Local",
+        "APPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Roaming"
+      },
+      "finished": "2026-11-26T11:15:46.0676732Z",
+      "exit": 0
+    },
+    "build_api": {
+      "pid": 30952,
+      "parent": 26952,
+      "started": "2026-11-26T11:15:46.1970996Z",
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "argv": [
+        "build",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/Diten.PvgService.Api.csproj",
+        "--no-restore",
+        "--disable-build-servers",
+        "-c",
+        "Debug",
+        "-p:UseSharedCompilation=false",
+        "--nologo"
+      ],
+      "environment": {
+        "PROGRAMFILES(X86)": "C:\\Program Files (x86)",
+        "PROGRAMFILES": "C:\\Program Files",
+        "PROGRAMDATA": "C:\\ProgramData",
+        "ALLUSERSPROFILE": "C:\\ProgramData",
+        "TEMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "TMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "USERPROFILE": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "DOTNET_CLI_HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "LOCALAPPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Local",
+        "APPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Roaming"
+      },
+      "finished": "2026-11-26T11:16:02.6696441Z",
+      "exit": 0
+    },
+    "restore_gw": {
+      "pid": 13104,
+      "parent": 26952,
+      "started": "2026-11-26T11:16:02.7609804Z",
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "argv": [
+        "restore",
+        "gateway/Diten.ApiGateway/Diten.ApiGateway.csproj",
+        "--configfile",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\NuGet.Config",
+        "--source",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\empty-feed",
+        "-p:RestoreAdditionalProjectSources=",
+        "-p:RestoreFallbackFolders=",
+        "--packages",
+        "C:\\Users\\epenc\\.nuget\\packages",
+        "--disable-parallel",
+        "-p:NuGetAudit=false"
+      ],
+      "environment": {
+        "PROGRAMFILES(X86)": "C:\\Program Files (x86)",
+        "PROGRAMFILES": "C:\\Program Files",
+        "PROGRAMDATA": "C:\\ProgramData",
+        "ALLUSERSPROFILE": "C:\\ProgramData",
+        "TEMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "TMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "USERPROFILE": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "DOTNET_CLI_HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "LOCALAPPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Local",
+        "APPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Roaming"
+      },
+      "finished": "2026-11-26T11:16:05.3128558Z",
+      "exit": 0
+    },
+    "build_gw": {
+      "pid": 20400,
+      "parent": 26952,
+      "started": "2026-11-26T11:16:05.4026735Z",
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "argv": [
+        "build",
+        "gateway/Diten.ApiGateway/Diten.ApiGateway.csproj",
+        "--no-restore",
+        "--disable-build-servers",
+        "-c",
+        "Debug",
+        "-p:UseSharedCompilation=false",
+        "--nologo"
+      ],
+      "environment": {
+        "PROGRAMFILES(X86)": "C:\\Program Files (x86)",
+        "PROGRAMFILES": "C:\\Program Files",
+        "PROGRAMDATA": "C:\\ProgramData",
+        "ALLUSERSPROFILE": "C:\\ProgramData",
+        "TEMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "TMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "USERPROFILE": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "DOTNET_CLI_HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "LOCALAPPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Local",
+        "APPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Roaming"
+      },
+      "finished": "2026-11-26T11:16:13.3032222Z",
+      "exit": 0
+    },
+    "restore_tests": {
+      "pid": 30132,
+      "parent": 26952,
+      "started": "2026-11-26T11:16:13.3825542Z",
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "argv": [
+        "restore",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "--configfile",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\NuGet.Config",
+        "--source",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\empty-feed",
+        "-p:RestoreAdditionalProjectSources=",
+        "-p:RestoreFallbackFolders=",
+        "--packages",
+        "C:\\Users\\epenc\\.nuget\\packages",
+        "--disable-parallel",
+        "-p:NuGetAudit=false"
+      ],
+      "environment": {
+        "PROGRAMFILES(X86)": "C:\\Program Files (x86)",
+        "PROGRAMFILES": "C:\\Program Files",
+        "PROGRAMDATA": "C:\\ProgramData",
+        "ALLUSERSPROFILE": "C:\\ProgramData",
+        "TEMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "TMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "USERPROFILE": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "DOTNET_CLI_HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "LOCALAPPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Local",
+        "APPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Roaming"
+      },
+      "finished": "2026-11-26T11:16:16.1203087Z",
+      "exit": 0
+    },
+    "build_tests": {
+      "pid": 19164,
+      "parent": 26952,
+      "started": "2026-11-26T11:16:16.3291407Z",
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "argv": [
+        "build",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "--no-restore",
+        "--disable-build-servers",
+        "-c",
+        "Debug",
+        "-p:UseSharedCompilation=false",
+        "--nologo"
+      ],
+      "environment": {
+        "PROGRAMFILES(X86)": "C:\\Program Files (x86)",
+        "PROGRAMFILES": "C:\\Program Files",
+        "PROGRAMDATA": "C:\\ProgramData",
+        "ALLUSERSPROFILE": "C:\\ProgramData",
+        "TEMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "TMP": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "USERPROFILE": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "DOTNET_CLI_HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "HOME": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+        "LOCALAPPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Local",
+        "APPDATA": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\AppData\\Roaming"
+      },
+      "finished": "2026-11-26T11:16:24.8643073Z",
+      "exit": 0
+    }
+  },
+  "actual_DLL_pins": [
+    {
+      "role": "api",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll",
+      "sha256": "72195ed9660a943b9eacd6ab8c570222db3903328852033b914352c6c5688d81",
+      "bytes": 110080
+    },
+    {
+      "role": "gw",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\gateway\\Diten.ApiGateway\\bin\\Debug\\net8.0\\Diten.ApiGateway.dll",
+      "sha256": "94ce1bf2bf0e0562eed0b305038b1ed2aaa13866ecfd1fbcc047b083868b75c6",
+      "bytes": 56832
+    },
+    {
+      "role": "tests",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\bin\\Debug\\net8.0\\Diten.PvgService.Api.Tests.dll",
+      "sha256": "ee2ec46eae436ae8617a953af713d17783322af79a19446ed8adbe7d39a37e9c",
+      "bytes": 635904
+    }
+  ],
+  "process_identity_summary": {
+    "native_folders": {
+      "pid": 29820,
+      "parent": 26952,
+      "started": "2026-11-26T11:15:41.1893192Z",
+      "finished": "2026-11-26T11:15:41.3146122Z",
+      "exit": 0,
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01",
+      "normalStop": null
+    },
+    "sdk": {
+      "pid": 29656,
+      "parent": 26952,
+      "started": "2026-11-26T11:15:41.6771822Z",
+      "finished": "2026-11-26T11:15:41.9187224Z",
+      "exit": 0,
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "normalStop": null
+    },
+    "restore_api": {
+      "pid": 33092,
+      "parent": 26952,
+      "started": "2026-11-26T11:15:42.9610929Z",
+      "finished": "2026-11-26T11:15:46.0676732Z",
+      "exit": 0,
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "normalStop": null
+    },
+    "build_api": {
+      "pid": 30952,
+      "parent": 26952,
+      "started": "2026-11-26T11:15:46.1970996Z",
+      "finished": "2026-11-26T11:16:02.6696441Z",
+      "exit": 0,
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "normalStop": null
+    },
+    "restore_gw": {
+      "pid": 13104,
+      "parent": 26952,
+      "started": "2026-11-26T11:16:02.7609804Z",
+      "finished": "2026-11-26T11:16:05.3128558Z",
+      "exit": 0,
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "normalStop": null
+    },
+    "build_gw": {
+      "pid": 20400,
+      "parent": 26952,
+      "started": "2026-11-26T11:16:05.4026735Z",
+      "finished": "2026-11-26T11:16:13.3032222Z",
+      "exit": 0,
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "normalStop": null
+    },
+    "restore_tests": {
+      "pid": 30132,
+      "parent": 26952,
+      "started": "2026-11-26T11:16:13.3825542Z",
+      "finished": "2026-11-26T11:16:16.1203087Z",
+      "exit": 0,
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "normalStop": null
+    },
+    "build_tests": {
+      "pid": 19164,
+      "parent": 26952,
+      "started": "2026-11-26T11:16:16.3291407Z",
+      "finished": "2026-11-26T11:16:24.8643073Z",
+      "exit": 0,
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "normalStop": null
+    },
+    "api_dev": {
+      "pid": 36788,
+      "parent": 26952,
+      "started": "2026-11-26T11:16:25.2706051Z",
+      "finished": "2026-11-26T11:16:28.1830461Z",
+      "exit": -1,
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "normalStop": {
+        "tag": "api_dev",
+        "kind": "pre-stop",
+        "requested": "2026-11-26T11:16:27.8938285Z",
+        "proof": {
+          "port": 5011,
+          "sampled": "2026-11-26T11:16:28.1671977Z",
+          "pid": 36788,
+          "started": "2026-11-26T11:16:25.2706051Z",
+          "cimPid": 36788,
+          "cimParent": 26952,
+          "cimStarted": "2026-11-26T11:16:25.2706050Z",
+          "cimImage": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+          "cimArgs": [
+            "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+            "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll"
+          ],
+          "dll": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll",
+          "listeners": [
+            {
+              "protocol": "TCP",
+              "port": 5011,
+              "address": "127.0.0.1",
+              "owner": 36788
+            }
+          ]
+        },
+        "stopCalled": "2026-11-26T11:16:28.1810014Z"
+      }
+    },
+    "api_noAdapters": {
+      "pid": 11200,
+      "parent": 26952,
+      "started": "2026-11-26T11:16:28.8292262Z",
+      "finished": "2026-11-26T11:16:30.7283380Z",
+      "exit": -1,
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "normalStop": {
+        "tag": "api_noAdapters",
+        "kind": "pre-stop",
+        "requested": "2026-11-26T11:16:30.4291204Z",
+        "proof": {
+          "port": 5011,
+          "sampled": "2026-11-26T11:16:30.7240172Z",
+          "pid": 11200,
+          "started": "2026-11-26T11:16:28.8292262Z",
+          "cimPid": 11200,
+          "cimParent": 26952,
+          "cimStarted": "2026-11-26T11:16:28.8292260Z",
+          "cimImage": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+          "cimArgs": [
+            "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+            "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll"
+          ],
+          "dll": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll",
+          "listeners": [
+            {
+              "protocol": "TCP",
+              "port": 5011,
+              "address": "127.0.0.1",
+              "owner": 11200
+            }
+          ]
+        },
+        "stopCalled": "2026-11-26T11:16:30.7276110Z"
+      }
+    },
+    "api_padded": {
+      "pid": 24588,
+      "parent": 26952,
+      "started": "2026-11-26T11:16:31.2792908Z",
+      "finished": "2026-11-26T11:16:33.0586981Z",
+      "exit": -1,
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "normalStop": {
+        "tag": "api_padded",
+        "kind": "pre-stop",
+        "requested": "2026-11-26T11:16:32.7924748Z",
+        "proof": {
+          "port": 5011,
+          "sampled": "2026-11-26T11:16:33.0525125Z",
+          "pid": 24588,
+          "started": "2026-11-26T11:16:31.2792908Z",
+          "cimPid": 24588,
+          "cimParent": 26952,
+          "cimStarted": "2026-11-26T11:16:31.2792900Z",
+          "cimImage": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+          "cimArgs": [
+            "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+            "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll"
+          ],
+          "dll": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll",
+          "listeners": [
+            {
+              "protocol": "TCP",
+              "port": 5011,
+              "address": "127.0.0.1",
+              "owner": 24588
+            }
+          ]
+        },
+        "stopCalled": "2026-11-26T11:16:33.0579422Z"
+      }
+    },
+    "api_2a": {
+      "pid": 31232,
+      "parent": 26952,
+      "started": "2026-11-26T11:16:33.6780906Z",
+      "finished": "2026-11-26T11:16:33.8967211Z",
+      "exit": -532462766,
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "normalStop": null
+    },
+    "api_2b": {
+      "pid": 36184,
+      "parent": 26952,
+      "started": "2026-11-26T11:16:34.6942441Z",
+      "finished": "2026-11-26T11:16:34.8590244Z",
+      "exit": -532462766,
+      "image": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+      "normalStop": null
+    }
+  },
+  "safe_health_HTTP_observations": [
+    {
+      "sample": "1a",
+      "status": 200,
+      "body_safe_health_projection": {
+        "status": "live",
+        "mode": "local-dev-ci-build-test",
+        "operationalRuntimeAuthorized": false,
+        "nonProductionAdaptersEnabled": false
+      }
+    },
+    {
+      "sample": "1b",
+      "status": 200,
+      "body_safe_health_projection": {
+        "status": "ready",
+        "mode": "local-dev-ci-build-test",
+        "operationalRuntimeAuthorized": false,
+        "nonProductionAdaptersEnabled": true
+      }
+    },
+    {
+      "sample": "1d",
+      "status": 503,
+      "body_safe_health_projection": {
+        "status": "not-ready",
+        "mode": "local-dev-ci-build-test",
+        "operationalRuntimeAuthorized": false,
+        "nonProductionAdaptersEnabled": false,
+        "missingDependencyCodes": [
+          "PVG_DEPENDENCY_FIELD_SECURITY",
+          "PVG_DEPENDENCY_WORKFLOW_GATE",
+          "PVG_DEPENDENCY_EVIDENCE_LINK",
+          "PVG_DEPENDENCY_PERMISSION_GATE",
+          "PVG_DEPENDENCY_INTAKE_STORE"
+        ]
+      }
+    },
+    {
+      "sample": "3d",
+      "status": 200,
+      "body_safe_health_projection": {
+        "status": "ready",
+        "mode": "local-dev-ci-build-test",
+        "operationalRuntimeAuthorized": false,
+        "nonProductionAdaptersEnabled": true
+      }
+    }
+  ],
+  "actual_refusal_samples": {
+    "2a": {
+      "process": "api_2a",
+      "portScans": 2,
+      "finished": "2026-11-26T11:16:34.1426856Z",
+      "tcpScans": [
+        {
+          "sequence": 1,
+          "process": "api_2a",
+          "pid": 31232,
+          "childStarted": "2026-11-26T11:16:33.6780906Z",
+          "ports": [
+            5000,
+            5011
+          ],
+          "owner": 31232,
+          "started": "2026-11-26T11:16:33.6836290Z",
+          "finished": "2026-11-26T11:16:33.8655449Z",
+          "success": true,
+          "rows": [],
+          "classification": "alive"
+        },
+        {
+          "sequence": 2,
+          "process": "api_2a",
+          "pid": 31232,
+          "childStarted": "2026-11-26T11:16:33.6780906Z",
+          "ports": [
+            5000,
+            5011
+          ],
+          "owner": 31232,
+          "started": "2026-11-26T11:16:33.9667441Z",
+          "finished": "2026-11-26T11:16:34.1239649Z",
+          "success": true,
+          "rows": [],
+          "classification": "after-exit"
+        }
+      ]
+    },
+    "2b": {
+      "process": "api_2b",
+      "portScans": 1,
+      "finished": "2026-11-26T11:16:34.8955171Z",
+      "tcpScans": [
+        {
+          "sequence": 1,
+          "process": "api_2b",
+          "pid": 36184,
+          "childStarted": "2026-11-26T11:16:34.6942441Z",
+          "ports": [
+            5000,
+            5011
+          ],
+          "owner": 36184,
+          "started": "2026-11-26T11:16:34.6980520Z",
+          "finished": "2026-11-26T11:16:34.8642185Z",
+          "success": true,
+          "rows": [],
+          "classification": "straddled-exit"
+        }
+      ]
+    }
+  },
+  "dependency_2b_safe_projection": {
+    "stdout": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\api_2b.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stderr": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01\\s86-run-r3-20261126-01\\api_2b.err",
+      "sha256": "98dd062e581a08519b33990c8f52e47c4569a87a8380c2552abf3a68488cb67d",
+      "bytes": 1237
+    },
+    "all_bytes_read": true,
+    "line_count": 6,
+    "expected_prefix_matches": true,
+    "actual_safe_codes_in_M_registration_order": [
+      "PVG_DEPENDENCY_FIELD_SECURITY",
+      "PVG_DEPENDENCY_WORKFLOW_GATE",
+      "PVG_DEPENDENCY_EVIDENCE_LINK",
+      "PVG_DEPENDENCY_PERMISSION_GATE",
+      "PVG_DEPENDENCY_INTAKE_STORE"
+    ],
+    "expected_fixed_sorted_codes": [
+      "PVG_DEPENDENCY_EVIDENCE_LINK",
+      "PVG_DEPENDENCY_FIELD_SECURITY",
+      "PVG_DEPENDENCY_INTAKE_STORE",
+      "PVG_DEPENDENCY_PERMISSION_GATE",
+      "PVG_DEPENDENCY_WORKFLOW_GATE"
+    ],
+    "sorted_actual_equals_fixed_expected": true,
+    "sorted_actual_equals_local_raw_order": false,
+    "only_safe_code_characters_in_exception_tail": true,
+    "no_type_name_in_exception_body": true
+  },
+  "finding": {
+    "id": "R3-RUNTIME-F1",
+    "severity": "HIGH",
+    "source_lines": [
+      963,
+      964
+    ],
+    "case_insensitive_identifier_collision": [
+      "$codes",
+      "$Codes"
+    ],
+    "actual_failure": "local parsed raw list shadows fixed script expected list; compare sorted actual to local raw order causes rejection of correct M registration order",
+    "fail_open_source_inference": "any sorted safe but wrong subset can self-compare equal at this predicate; not executed",
+    "minimum_correction": "distinct parsed/expected identifiers and unambiguous fixed expected list; retain exact count/membership and type/disclosure checks; no product/log reordering",
+    "previous_static_review_missed_this_existing_function_semantic_defect": true
+  },
+  "normative_source_pins": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\PvgServiceApiHost.cs",
+      "sha256": "7c62a54337b30759ee9cba2cb83b4c5f46897223c378b0eb3b230fef6afae4b4",
+      "bytes": 16375
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\execution\\domains\\pharmacovigilance\\work-packs\\scripts\\dl3_host_smoke.sh",
+      "sha256": "a7c90e106d2742951482d3907850881277a94285155b0cbbf363b7991bc31194",
+      "bytes": 28019
+    }
+  ],
+  "source_line_refs": {
+    "M_dependency_definition": [
+      31,
+      38
+    ],
+    "M_dependency_exception": [
+      250,
+      264
+    ],
+    "Bash_fixed_set": 57,
+    "Bash_sort_and_fixed_comparison": [
+      298,
+      302
+    ],
+    "P_fixed_expected": 73,
+    "P_local_collision": [
+      963,
+      964
+    ],
+    "first_error_and_attempt_preservation": [
+      1715,
+      1760
+    ]
+  },
+  "subsequent_lanes_not_measured": [
+    "remaining DL3 refusals after2b",
+    "filtered tests/TRX",
+    "known_failures raw or sanitized",
+    "Gateway/DL8 HTTP",
+    "Options E4"
+  ],
+  "test_TRX_and_evidence_index_absent": true,
+  "author_or_reviewer_producer_verify_SDK_Git_native_execution": false,
+  "Root_post_exit_live_PID_ports_and_actual_runner_verify_pending_separate_witness": true,
+  "no_source_or_ref_mutations_no_retry": true
+}
