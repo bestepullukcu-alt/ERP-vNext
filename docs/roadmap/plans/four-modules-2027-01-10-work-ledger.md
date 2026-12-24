@@ -113,6 +113,31 @@ yeniden yapılmaz**.
 
 Bu kararlar kod yazma ya da başka modüle dokunma (XMC-001) izni değildir.
 
+## İzin kararları (MOD-0280-FU02; sahip «Hepsini kabul ediyorum», 2026-12-24)
+
+Kabul kapsam kararıdır; kod, başka modül ya da paket onayı değildir.
+
+1. Geçen yıldan kalan izin ayrı "Açılış devri" alanına girilir.
+2. Yöneticisi olmayanın iznini, ayarlarda seçilen İK pozisyonu onaylar.
+3. İK'nın çalışan adına izin girmesi 10 Ocak'tan hemen sonra.
+4. İK bekleyen ve başlamamış izni de neden seçerek iptal edebilir.
+5. Geçmişe dönük izin en çok 30 gün geriye; "Geçmişe dönük" etiketi.
+6. Çalışan ret nedenini görür (hazır liste).
+7. Onaylayan kalan günü görür, iptalde haber alır.
+8. Sonradan tatil ilan edilirse İK etkilenen izinleri listeden görür, günü "iade et" ile geri verir; sayıyı sistem hesaplar.
+9. Her izin türüne "tek talepte en çok gün" yazılabilir; boşsa sınır yok.
+10. Devir sınırı boşsa kalan günlerin hepsi devreder.
+11. 10 Ocak'ta tam ve yarım gün; saatlik izin hemen sonra. İzin türünün birimi (gün/saat) alanı şimdiden vardır, yalnız "gün" seçilir.
+12. İK yetkilisi kendi hakkına ve kendi iznine İK işlemi yapamaz; başka bir İK yetkilisi yapar (en az iki yetkili).
+13. Onay gerektirmeyen izinde yöneticiye haber gider ve kişinin adını görür.
+14. Onaydan sonra takvim değişip düşecek gün artarsa bakiyeden kendiliğinden düşülmez; İK uyarılır.
+15. Hak girilmiş türde "bakiyeden düşer" değiştirilemez.
+16. Yol izni tek talepte en çok 4 gün; yıllık sınır hukuka sorulur.
+17. Ret nedenlerine "Süre uzun, daha kısa isteyin" eklenir. Yönetici ve İK talebin gününü değiştiremez.
+18. İzinden erken dönüş (kalan günlerin iadesi) 10 Ocak'tan hemen sonra.
+
+Yıllık izinden düşen toplu izin: CT önerisi "hemen sonra"; ayrıca kararlaştırılmadı.
+
 ## Paralel çalışma sırası (sahip isteği, 2026-12-24)
 
 > §3 "Hatlar" önerisinin yerine geçer. Öneridir; kod, dağıtım ya da başka modüle dokunma izni vermez. Her kod işi kendi paketinin «onayla» sözünü, başka modül işleri ayrıca XMC-001 iznini bekler. Aynı anda en çok iki kod hattı.
