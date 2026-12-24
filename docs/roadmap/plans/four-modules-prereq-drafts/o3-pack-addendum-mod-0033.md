@@ -2,14 +2,16 @@
 
 > **TASLAK, onay değil.** Paket değildir; kod, kimlik ayırma, sır ya da dağıtım izni vermez. Hazırlık tarihi: 2026-12-25.
 > Kod ve belgeler okundu (`origin/main` `b321fb4b6`); derleme ve test koşulmadı. Saatler ajan süresidir ve tahmindir. **[öneri]** yazan adlar «onayla» ile kesinleşir.
+> İkinci sürüm: bağımsız incelemenin K-6 ve K-7 bulguları işlendi (`docs/records/reviews/four-modules/2026-12-25-critical-pack-drafts-review.md`).
 
 ## Kısa cevap
 
 - **Ne:** kimlik servisi, İK servisine üç, Platform'a bir "şu alıcıya gidebilir" hakkı verir. Kod olarak tek dosyada dört satır, üç ad ve testler.
 - **Nereye:** MOD-0033 altında **yeni ek paket** (**ID: ayrılacak**). Onaylı paketlerin hiçbirine dokunulmaz.
 - **Dördüncü çift MOD-0033-FU05'ten sonra girer.** Önce girerse FU05'in onaylı metni değişir ve onayı düşer. İlk üç çift FU05'i bozmaz.
+- **FU05'in kodu en geç 4 Ocak akşamı girmeli.** Bugün yazılmamış ve takvimde kendi satırı yok. Gecikirse yol "FU05 ve dördüncü çift" bölümündedir.
 - **Beşinci çift (İzin) bu metinde yok.** B2'de gerekmez; hazır metni sonda, ayrı işaretlidir.
-- **Saat:** 2,5–4. İlk çift tek başına 1,5–2.
+- **Saat:** 3–5. İlk çift tek başına 1,5–2,5.
 
 **Örnek.** İK uzmanı forma "Ayşe" yazar. Uzmanın rehber izni yoktur; soruyu İK servisi kendi adıyla sorar. Kimlik servisi bugün İK servisini tanımadığı için belirteç vermez.
 
@@ -165,6 +167,7 @@ Gerekmez. `ocelot.json` değişmez; belirteç ucu dışarı açılmaz.
 ## Acceptance Criteria
 
 Her ölçüt dilimin **kendi** çiftleri için koşar; "taban", dilim dalının ana dalla birleşme tabanıdır.
+DL-1 ile DL-2 tek commit olursa AC-2 ve AC-3 dilim başına ölçülemez. O zaman birleşik ölçülür (bir yeni kitle; `Diten.HCM` yalnız üç kitlesini alır) ve kabul kaydına "birleşik ölçüldü" yazılır; DL-1'e özgü iş akışı ve MDM reddi ölçülmüş **sayılmaz**.
 
 - [ ] AC-1 (zorunlu) — [DL-1, DL-2, DL-3] Politikanın doğru kümesi, testte tek tek yazılmış beklenen kümeye tam eşittir; tabana göre fark yalnız dilimin çiftleridir, silinen çift yoktur. `KnownServices` listesine `Diten.HCM` ve `Diten.Platform` eklenir. Sabotaj: yeni satır silinir; ayrıca servis adı `"Diten.HcmService"` yapılır.
 - [ ] AC-2 (zorunlu) — [DL-1, DL-2, DL-3] Kitle listesinin tabana göre farkı DL-1'de bir, DL-2'de sıfır, DL-3'te bir yeni kitledir. Sabotaj: listeye fazladan bir kitle eklenir.
@@ -196,13 +199,20 @@ Yeni sabitler var olanların yanına, yeni satırlar tablonun sonuna eklenir. Pa
 **İşletim adımı (kod değil, ayrı izin).** Ortam başına dört istemci: `service-trust-chain-runbook.md` "Auth — declare the client" adımıyla kod, servis adı, kitle, özet, sürüm ve kiracı listesi yazılır; ham sır yalnız çağıran servisin sır deposunda durur.
 Önce kod dağıtılır, sonra bildirge eklenir. Alıcı uç hazır değilken bildirge eklenmez.
 
-**Geri alma.** Önce çağıran servis kapatılır, sonra istemci bildirgesi ayardan çıkarılır, en son kod geri alınır. Sıra bozulursa kimlik servisi açılmaz. Veritabanındaki kimlik ve hak satırları kalır ama çift tabloda olmadığı için belirteç üretmez. Şema ve veri değişikliği yoktur.
+**Geri alma.** Şema ve veri değişikliği yoktur.
+
+1. Çağıran servis kapatılır.
+2. Bildirge **bütün kimlik servisi örneklerinin** ayarından çıkarılır ve kod geri alınır; ikisi aynı dağıtımda yapılır. Kod tek başına geri alınırsa kimlik servisi açılmaz.
+3. **Bildirgeyi çıkarmak tek başına hiçbir şeyi kapatmaz.** Uzlaştırma yalnız bildirilenleri gezer (`ServiceClientRegistryReconciler.cs:47-70`); belirteç ucu ise bildirgeye değil, kayıtlı kimliğe ve hakka bakar (`IssueServiceIdentityTokenHandler.cs:46-91`).
+   Kod geri alınana dek eski sırrı bilen belirteç alabilir. Bu **ara dönem** uzayacaksa alıcı, istemcinin `sub` değerini kendi izin listesinden çıkarır; ham sır çağıranın deposundan silinir.
+4. Kod geri alınınca çift tabloda yoktur ve istek 403 alır. Daha önce verilmiş belirteç en çok 300 saniye (ve alıcının saat payı kadar) yaşar.
+5. **Hak açıkça kapatılır.** Bugün bunu yapan üretim kodu yok; elle Mongo yazımı yasaktır. Kapatma FU05'in C-1 işine bağlıdır. O gelene dek satırlar etkin kalır: çift ileride **yeniden eklenirse eski hak ve eski sır da yeniden geçer**. Bu yüzden yeniden eklemeden önce sır değiştirilir ve kiracı listesi tek tek gözden geçirilir.
 
 ## Follow-up Items
 
 - İzin için Platform → İK özet çifti: ayrı sürüm ve ayrı onay.
 - Anında iptal yolu ve veriş başına iz: FU05'in canlı öncesi şartları.
-- Kapanan kiracının hakkını kapatma.
+- Kapanan kiracının hakkını kapatma ve geri almada hakkı açıkça kapatma (FU05 C-1).
 
 ## Audited Events
 
@@ -276,17 +286,46 @@ Sahip B ya da A'yı seçerse ya da İzin kodu 11 Ocak'tan sonra başlarken gerek
 
 ---
 
+## FU05 ve dördüncü çift: 25 Aralık ölçümü
+
+| Soru | Bulunan |
+|---|---|
+| Kim yazıyor | Kimlik tarafı. Künyede sahip `auth-owner`, dal `chore/ct/auth-ct-01` |
+| Onayı | Sürüm 1.2'nin inceleme ve onay satırları var. 24 Aralık'ta `chore/auth/batch-2026-12-24-approvals` dalında toplanıp gönderilmiş (`fdd05e118`); notta "human step pending" yazıyor. **Ana dalda değil** |
+| Kodu | Yok: yerel ve uzak dal uçlarının hiçbirinde çift tablosunda `Diten.Platform` görülmedi |
+| Eksik adım | Onay ve kayıt satırlarının ana dala girmesi, iş metni, başlatma sözü, kod, güvenlik kod incelemesi, birleştirme |
+| Takvimde yeri | Yok; yalnız sırası anılıyor |
+
+**4 Ocak akşamına gelmezse**
+
+- **Çalışan DL-6:** dördüncü çift onun da yazılı ön koşuludur (MOD-0251 satır 806) ve DL-6 takvimde 4–5 Ocak'tadır. Yani gecikme yalnız Ö-4c'yi değil, **çalışanı aktif eden dilimin kabulünü** de tutar. Aktifleştirme kodunun kendisi bu çifti kullanmaz; kullanan, kullanım sorgusudur [çıkarım].
+- **Ö-4c:** sahte sunucuyla yazılabilir ama kabul edilemez. 6 Ocak'taki payı 2,55 saattir.
+- **İlk aktif çalışan bekler:** plan "Ö-4c, ilk aktif çalışandan önce biter" diyor. Onaylanan kayıt işe başlama günü kendiliğinden aktif olur; bu yüzden gerçek kişi **onaya gönderilmez**, taslakta kalır. Örnek: Ayşe'nin pozisyonunu biri siler, koruma olmadığı için kimse uyarı almaz.
+
+**Yapabileceğimiz yol, sırayla**
+
+| Yol | Bedel | Ne zaman |
+|---|---|---|
+| **1. Kimlik tarafı yazar (öneri)** | Bize 0; FU05'in kendi tahmini 3–6 saat. İlk üç çift 30 Aralık'ta girince dosya boşalır | 30 Aralık – 4 Ocak |
+| **2. Kod hattı FU05'i onaylı metniyle yazar (yedek, öneri)** | 3–6 + dördüncü çift 1–1,5 saat; metin ve onay değişmez. Kimlik sahibinin sözü ve onay satırının ana dalda olması gerekir | 31 Aralık akşamı FU05'in kod dalı yoksa; 2 Ocak'ta başlar |
+| 3. Dördüncü çift önce, FU05'e yeni sürüm (2.3) | Kod 1–1,5 saat; ama FU05 yeniden inceleme, güvenlik incelemesi ve «onayla» ister, ilk onay boşa gider | Yalnız 2 de olmazsa; en geç 4 Ocak sabahı |
+
+2. yol 3.'den iyidir: onaylı metni bozmaz. **Bugün istenebilecek tek şey** toplu onay dalının ana dala alınmasıdır; üç yolun ikisi ona bağlı.
+
+---
+
 ## Saat
 
 | Parça | Saat |
 |---|---|
-| DL-1, rehber çifti | 1,5–2 |
+| DL-1, rehber çifti | 1,5–2,5 |
 | DL-2, iş akışı ve MDM çiftleri | 0,5–1 |
-| DL-3, Platform kullanım çifti | 0,5–1 |
-| **Toplam** | **2,5–4** |
+| DL-3, Platform kullanım çifti | 1–1,5 |
+| **Toplam** | **3–5** |
 | Beşinci çift (ayrı) | +0,5–1 |
 
-MOD-0018 ekiyle (3,5–5) birlikte 6–9; plandaki sayı değişmez. İnceleme, güvenlik incelemesi ve birleştirme bekleme süreleri dahil değildir.
+**Neden arttı (2,5–4 idi):** FU05 aynı işi **tek** çift için 3–6 saat yazıyor; bunun çoğu dokuz test dosyası ve tek tek sabotaj koşusudur. Bizim üç dilimimiz aynı dosyaları yeniden ölçer, DL-3 de ayrı bir günde baştan koşar. Kod küçük olduğu için üst uç FU05'inkinden düşük kaldı.
+MOD-0018 ekiyle (4–6) birlikte **7–11**; plan 6–9 yazıyor. Ortası 1,5 saat, %30 payla yaklaşık 2 plan saati artar; plan sayısı güncellenmeli. İnceleme, güvenlik incelemesi ve birleştirme bekleme süreleri dahil değildir.
 
 ## Bekleyen iş
 
@@ -300,16 +339,17 @@ MOD-0018 ekiyle (3,5–5) birlikte 6–9; plandaki sayı değişmez. İnceleme, 
 
 1. Bu metne **29 Aralık sabahı** «onayla». Öncesinde: kimlik ayırma, kayıt satırı, bağımsız inceleme ve güvenlik incelemesi.
 2. Sıra: "İlk üç çift FU05'i beklemesin; dördüncü çift FU05'ten sonra girsin." (öneri: evet) Plandaki "Ö-3'ün çifti FU05'ten önce girsin" sözü yalnız ilk üç çift için doğrudur.
-3. FU05'in kodu en geç 5 Ocak akşamına dek girsin: Ö-4c takvimde 6 Ocak'tadır. Girmezse Ö-4c bekler ya da FU05'e 2.3'teki yeni sürüm ve onay gerekir.
-   Takvim dört çifti 30 Aralık'ta bitmiş sayıyor; dördüncüsü (0,5–1 saat) bu sıraya göre FU05'in arkasına kayar.
+3. "FU05'in kodu en geç **4 Ocak akşamı** ana dala girsin; 31 Aralık akşamına dek başlamazsa kod hattı onaylı metniyle yazsın." (öneri: evet) Bunun için FU05'in onay ve kayıt satırları da ana dala alınmalı.
+   Takvim dört çifti 30 Aralık'ta bitmiş sayıyor (satır 437); o gün yalnız üçü biter, dördüncüsü (1–1,5 saat) FU05'in arkasına kayar.
 
 ## Doğrulanmayanlar
 
 - Hiçbir test koşulmadı. İki yeni kitle adını alıcı ekipler henüz onaylamadı.
-- FU05'in başka bir makinede yazılıyor olup olmadığı bilinmiyor.
+- FU05'in başka bir makinede yazılıyor olup olmadığı bilinmiyor; uzak dallar son çekilen hâliyle okundu, ağdan yenilenmedi.
+- Çalışan DL-6'nın gerçek çift olmadan sınama belirteciyle ne kadarının kabul edilebileceği ölçülmedi.
 - Yerel kurulum aracı yalnız MDM istemcisini tanır; İK istemcilerinin yerelde elle bildirilmesi gerekir. Süresi ölçülmedi.
 
 ## Açık sorular
 
-1. DL-1 ile DL-2 tek commit olsun mu? **Öneri:** evet, onay aynı gün gelirse; tablo bir kez açılır, dokuz test bir kez ölçülür.
+1. DL-1 ile DL-2 tek commit olsun mu? **Öneri:** evet, onay aynı gün gelirse; tablo bir kez açılır, dokuz test bir kez ölçülür. Bedeli: AC-2 ve AC-3 birleşik ölçülür.
 2. MOD-0033'ü kim onaylar? **Öneri:** FU03 ve FU04 gibi kimlik servisi sahibi.

@@ -2,6 +2,7 @@
 
 > **TASLAK, onay değil.** Paket değildir; kod, kimlik ayırma, izin tohumu ya da dağıtım izni vermez. Hazırlık tarihi: 2026-12-25.
 > Kod okundu (`origin/main` `b321fb4b6`); derleme ve test koşulmadı. Saatler ajan süresidir ve tahmindir. **[öneri]** yazan adlar «onayla» ile kesinleşir.
+> İkinci sürüm: bağımsız incelemenin K-9 ve K-10 bulguları işlendi (`docs/records/reviews/four-modules/2026-12-25-critical-pack-drafts-review.md`).
 
 ## Kısa cevap
 
@@ -9,7 +10,7 @@
 - **Nereye:** MOD-0018 altında **yeni ek paket** (**ID: ayrılacak**). Ana paket değişmez.
 - **Yeni izin anahtarı, rol, tohum ve veri değişikliği yok.** Kimsenin yetkisi artmaz.
 - İki 422 ayrı kod taşır: "çok fazla kişi" ile "böyle bir izin yok" karışmaz.
-- **Saat:** 3,5–5. İzin'in beşinci çifti bu eki **etkilemez**.
+- **Saat:** 4–6. İzin'in beşinci çifti bu eki **etkilemez**.
 
 **Örnek.** Ayşe'nin işe girişini kim onaylayabilir? Mehmet'in izni dün alındı; onay ona gitmemeli. Onay anında Mehmet'in elindeki eski belirteç de sonucu değiştirmemeli.
 
@@ -136,6 +137,8 @@ Repo Scope'ta sayılmayan her yol. Adıyla: `DataSeeder.cs`, `ExplicitGrantOnlyP
 - Günlükte yalnız kiracı, anahtar sayısı, sonuç durumu ve kişi **adedi** vardır. Kişi kimliği, ad ve e-posta yazılmaz.
 - **Bilinen sınır:** iç anahtar bütün servislerde aynıdır ve kiracıyı çağıran yazar. Anahtarı ele geçiren, herhangi bir kiracının onaylayıcı listesini alabilir. Var olan iç uçlar da böyledir; bu paket onu düzeltmez.
   Karşılık: uç Gateway'e açılmaz, yanıt yalnız kimlik taşır, toplu döküm için anahtar ve kiracı bilinmelidir.
+- **Bilinen sınır, PPM izinleri:** kiracının modül hakkı okunamazsa ortak çözücü PPM izinlerini **sessizce** eler (`TenantEffectivePermissionResolver.cs:45-48`; hak listesi eksik ya da çift ise `:55-58`). O anda bir PPM izni sorulursa yanıt "bilinmiyor" değil, "kimse taşımıyor" olur; girişte de böyledir.
+  İK'nın sorduğu dört izin PPM izni değildir ve etkilenmez. PPM izniyle soran ilk modülden önce çözücü bu hâli ayrı bildirmelidir; o güne dek çağıran bu yanıtı kesin "yok" saymaz.
 
 ## Layout & Shell Contract
 
@@ -184,7 +187,7 @@ Rota eklenmez. `ocelot.json` bugün `/internal` yolu taşımaz ve öyle kalır.
 - [ ] AC-10 (zorunlu) — [DL-1] İç anahtar yoksa ya da yanlışsa 401 döner ve veritabanı okunmaz; 11 anahtar, boş liste ve boş kiracı 400 döner. Sabotaj: iç anahtar denetimi kaldırılır.
 - [ ] AC-11 (zorunlu) — [DL-1] Başarılı ve reddedilen çağrıların günlüğünde kişi kimliği, ad ve e-posta yoktur. Sabotaj: liste günlüğe yazılır.
 - [ ] AC-12 (zorunlu) — [DL-1] Veritabanı yanıtsızken yanıt 5xx'tir; boş liste ya da `holdsAll: false` değildir. Sabotaj: hata yakalanıp boş liste dönülür.
-- [ ] AC-13 (zorunlu) — [DL-1] Var olan `internal/users` ve `internal/roles` testleri değişmeden yeşildir; Gateway'de `/internal` rotası yoktur.
+- [ ] AC-13 (zorunlu) — [DL-1] Var olan `internal/users` ve `internal/roles` testleri değişmeden yeşildir; HTTP düzeyinde `internal/users/contacts` bugünkü yanıtı verir. Gateway'in rota dosyasında üst yolu `/internal` ile başlayan ya da alt yolu bu iki uca giden rota yoktur. Sabotaj, ayrı ayrı: yeni denetleyiciye aynı yöntem ve yolla (`GET contacts`) ikinci bir uç eklenir, var olan uç yanıt veremez; rota denetimine verilen **kopyaya** `/internal/{everything}` eklenir (`ocelot.json`'un kendisi değişmez).
 
 ## Test Expectations
 
@@ -206,6 +209,7 @@ Okuyucu önce rol–izin satırlarını kiracı ve izin kimliğiyle, sonra atama
 
 - İç anahtarın servis başına ayrılması ya da servis belirtecine geçiş (bütün `internal/*` uçları için, ayrı iş).
 - `GetPermissionsByRolesAsync`'in kiracı süzgecini sorguya alması.
+- Ortak çözücünün "modül hakkı okunamadı" hâlini ayrı bildirmesi (PPM izinleri; bütün çağıranları etkiler, ayrı iş).
 
 ## Audited Events
 
@@ -239,11 +243,12 @@ Yazma komutu yoktur; iki sorgu da salt okunurdur. Denetim defterine satır eklen
 | Parça | Saat |
 |---|---|
 | Uçlar, sorgular, okuyucu | 1,5–2 |
-| HTTP ve Mongo testleri, girişle eşitlik | 1,5–2 |
-| Sabotaj turu ve rapor | 0,5–1 |
-| **Toplam** | **3,5–5** |
+| HTTP ve Mongo testleri, girişle eşitlik | 1,5–2,5 |
+| Sabotaj turu ve rapor | 1–1,5 |
+| **Toplam** | **4–6** |
 
-MOD-0033 ekiyle (2,5–4) birlikte 6–9; plandaki sayı değişmez.
+**Neden arttı (3,5–5 idi):** on üç ölçütün sabotajları tek tek koşulur (yalnız AC-2 ve AC-4 birlikte sekiz koşudur), dört ölçüt gerçek Mongo ister, girişle eşitlik iki yolu aynı veriyle kurar.
+MOD-0033 ekiyle (3–5) birlikte **7–11**; plan 6–9 yazıyor, güncellenmeli.
 
 ## Bekleyen iş
 

@@ -28,11 +28,11 @@ Bunun için kimlik servisinin İK servisini tanıması gerekir; bugün tanımıy
 | Belirli izni taşıyanları listeleyen uç | Yok. `internal/roles/authorize` yalnız "bu kişide bu rol var mı" der |
 | Yakın emsal | `InternalUsersController`: `X-Internal-Api-Key`, `tenantId` zorunlu, en çok 500 kimlik |
 
-**MOD-0033-FU05 ile çakışma.** FU05, `Diten.Platform` → MDM çiftini ekler. Paketi ve **onay satırı** `chore/auth/mod0033-fu05-mod0018-fu33-approval` dalında; ana dalda değil, kodu yazılmamış.
+**MOD-0033-FU05 ile çakışma.** FU05, `Diten.Platform` → MDM çiftini ekler. Paketi ve **onay satırı** kimlik tarafının dalında (24 Aralık'tan beri `chore/auth/batch-2026-12-24-approvals`); ana dalda değil, kodu yazılmamış. Gecikirse izlenecek yol: `o3-pack-addendum-mod-0033.md`, "FU05 ve dördüncü çift".
 
 - Aynı üretim dosyası ve aynı testler değişir. FU05'in kendi kuralı: bu dosyada bir seferde bir değişiklik.
 - FU05 "Platform başka kitle alamaz" diye ölçer (AC-2). Bizim Platform → HCM çiftimiz (4) önce girerse bu onaylı metin değişmek zorunda kalır; bu yüzden 4. çift FU05'ten sonra girer. İlk üç çift FU05'i bozmaz.
-- Öneri: önce hangisi hazırsa o girer, öteki ana daldan yeniden başlar. `Diten.Platform` adı bir kez tanımlanır.
+- `Diten.Platform` adı bir kez tanımlanır: FU05 ekler, 4. çift onu kullanır.
 - Aynı dosyayı MOD-0262-FU01, MOD-0012-FU01, MOD-0040-FU02 (DL-9), MOD-0126 ve MOD-0290-FU08 da anıyor.
 
 ## Sözleşme
@@ -136,9 +136,9 @@ Var olan iç uçlar da böyledir; bu iş onu düzeltmez. Karşılık: uç Gatewa
 
 | Parça | Saat |
 |---|---|
-| Dizin çifti (1) | 1,5–2 |
-| Öteki üç çift ve B | 4,5–7 |
-| **Ö-3 toplamı** | **6–9** (Çalışan paketiyle aynı) |
+| Dizin çifti (1) | 1,5–2,5 |
+| Öteki üç çift ve B | 5,5–8,5 |
+| **Ö-3 toplamı** | **7–11** (Çalışan paketi 6–9 yazıyor; neden iki ek metnin "Saat" bölümünde) |
 | İzin için 5. çift | +0,5–1 |
 
 1. çift ve 2–4 aynı anda onaylanırsa tablo bir kez açılır; ayrı ayrı girerse her seferinde aynı 9 test yeniden ölçülür.
