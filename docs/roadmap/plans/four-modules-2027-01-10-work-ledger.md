@@ -32,6 +32,8 @@ yeniden yapılmaz**.
 
 ## 3. Hatlar (öneri)
 
+> Güncel sıra: "Paralel çalışma sırası" bölümü.
+
 | Hat | Sıra |
 |---|---|
 | A | Toplantılar güvenlik (S28) → tutanak kusurları → oluşturma ekranı → Zaman Çizelgesi kolaylıkları → yardım metinleri |
@@ -109,6 +111,23 @@ yeniden yapılmaz**.
 | 2026-12-24 | A-4 İK bütün şirketleri yalnız açıkça verilen izinle görür · A-6 taslaklar listede, düzenleyen yalnız sahibi · A-10 değer listeleri ilk sürümde sabit · A-1 hesap–kişi bağı MOD-0360'ta, sonradan bağlamada ikinci onay yok · A-15 "Sistem kullanıcısı" formda kalır · A-2 onay, FU06 DL-4 ve DL-5 bitmeden açılmaz · A-5 `EMP`, grup öneki, numara ilk gönderimde · A-14 Admin kendiliğinden onaylayıcı olmaz · A-12 İzin için okuma dilimi (DL-9) yapılır · A-8 denetimde `MasterData`, Patch satırında değişen alan adı yazılmaz | «Hepsini kabul ediyorum» |
 
 Bu kararlar kod yazma ya da başka modüle dokunma (XMC-001) izni değildir.
+
+## Paralel çalışma sırası (sahip isteği, 2026-12-24)
+
+> §3 "Hatlar" önerisinin yerine geçer. Öneridir; kod, dağıtım ya da başka modüle dokunma izni vermez. Her kod işi kendi paketinin «onayla» sözünü, başka modül işleri ayrıca XMC-001 iznini bekler. Aynı anda en çok iki kod hattı.
+
+| Sıra | Masa (sahip + CT, kod yok) | Kod hattı 1 | Kod hattı 2 |
+|---|---|---|---|
+| 1 | İzin: tarama, iş kuralları, prototip | Çalışan DL-1 | Onay motoru eki (Ö-1): taşıma, sonra DL-4 ve DL-5 |
+| 2 | İzin: paket düzeltmesi ve inceleme | Çalışan DL-2, DL-3 | Kimlik servisi işleri (Ö-3, Ö-6, Ö-7), sonra dizin ve küçük işler |
+| 3 | Toplantı: oluşturma ekranı ve tutanak kusurları, prototip | Çalışan DL-4…DL-9 | İzin'in çalışan bilgisi beklemeyen dilimleri |
+| 4 | Zaman Çizelgesi: kullanım kolaylığı, yardım metni | İzin'in kalan dilimleri | Toplantı ekranı, Zaman Çizelgesi, çizelgede izin günü |
+| 5 | Dört modülün birlikte denenmesi, sunum hazırlığı | düzeltmeler | düzeltmeler |
+
+- **Toplantı güvenlik düzeltmesi (S28)** hazır iş olarak bekler: hatlardan biri inceleme ya da karar beklerken araya girer. Önce inceleme bulguları kapanır ve ayrı «onayla» istenir.
+- İki hat aynı servisin aynı dosyalarına yazmaz. Platform'a dokunan işler (Ö-1, İzin, Toplantı) aynı anda iki hatta yürümez, ya da dosya listeleri önce karşılaştırılır.
+- Hat işi bitirince önce inceleme ve kayıt, sonra sıradaki iş.
+- Takvim günü yazılmadı: Çalışan DL-1'in gerçek süresi ölçülünce yazılır.
 
 ## Kapanış temizliği (sahip isteği, 2026-12-24)
 
