@@ -98,3 +98,14 @@ Cevap Beste üzerinden aktarıldı.
 
 Yönetici CRM ekranını atlayıp onayı doğrudan iş akışı ucuna gönderirse mükerrer uyarısını görmemiş olur. **Karar:** öneri
 uygulanmaz; yöneticiye ve temsilciye bildirim gider; temsilci yeniden gönderir.
+
+## İnceleme turu 1 sonrası sahip kararları (2026-12-24)
+
+CT önerileri sahip tarafından aynen kabul edildi:
+
+- **OD-14 — geri çekme yetkisi.** Ön siparişteki yol izlenir: temsilciye `platform.workflow.tasks.cancel`, "yalnız kendi
+  başlattığını iptal eder" kuralı gelince verilir; daha önce verilmez.
+- **OD-15 — benzer kayıt uyarısı.** Temsilci yalnız "benzer kayıt olabilir" uyarısını görür; sayı ve ayrıntı yalnız
+  onaylayana gösterilir.
+- **OD-16 — kişisel verinin ömrü.** Sonuçlanan önerideki değerler 90 gün sonra silinir. Görev kartında ve bildirimde
+  hekimin yalnız adı geçer.
