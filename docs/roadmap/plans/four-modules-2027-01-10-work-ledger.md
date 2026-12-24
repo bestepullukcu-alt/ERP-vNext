@@ -246,3 +246,15 @@ Modül ana dala girip sahip kabul etmeden "bitti" denmez; bu liste kapanmadan da
 | Bu defter | bu dosya | Dört modül bitince | Yaşayan maddeler backlog'a taşınır |
 
 **Kalkmaz:** inceleme, karar ve kabul kayıtları (`docs/records/`), module pack'ler, backlog. EES'e verilecek takılma dosyası teslim edilip tartışılana dek durur.
+
+## Gece çalışması (24→25 Aralık 2026)
+
+Sahip: «boş kalma, gerekli işlemleri yap, benden cevap ve onay bekleme»; Toplantı kararlarını sabah verecek. Bu söz paket
+«onayla»sı, push, PR, merge ya da başka modül izni sayılmaz.
+
+- İzin paketi rev 12 bağımsız incelemesi KOŞULLU (16 bulgu); düzeltme sürüyor, sonra yeniden inceleme.
+- İzin kararı 23'ün süresi yanlış dayanağa bağlıydı (Ö-8 kapsamıyor). Karar 14 bekliyor: liste gelene dek karttan ret kapalı mı?
+- Toplantı: 13 karar bekliyor; Ocak kapsamı taslağı ayrı dosyaya yazılıyor. Yürürlükteki MOD-0357 paketi onayı düşmesin diye
+  değiştirilmiyor.
+- Çalışan DL-1 iş metni rev 6'ya göre yenilenecek ve incelenecek; kod Beste'nin ve sahibin onayını bekler.
+- Zaman Çizelgesi taraması sırada. Windows hazırlığı: `windows-machine-setup-2026-12-25.md`.
