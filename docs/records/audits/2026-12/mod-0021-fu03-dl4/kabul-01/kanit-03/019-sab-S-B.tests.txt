@@ -1,0 +1,1 @@
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditReadRecordTests.Read_row_is_written_with_PendingV2_status
