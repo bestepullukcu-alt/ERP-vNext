@@ -1,76 +1,100 @@
 # Dört modül: izinler, ön koşullar ve gün gün iş sırası (10 Ocak 2027)
 
-> **Sürüm 3, 2026-12-25. Öneri; onay değil.** Kod, başka modüle dokunma, push, birleştirme ya da canlıya çıkış izni vermez.
+> **Sürüm 4, 2026-12-25. Öneri; onay değil.** Kod, başka modüle dokunma, push, birleştirme ya da canlıya çıkış izni vermez.
 > Kod ve belgeler okundu; servis, test ve ekran çalıştırılmadı. **Bütün saatler tahmindir.** Ölçülen yerde "ölçüldü" yazar.
 > Kısaltma: Ç = Çalışan (MOD-0251), İ = İzin (MOD-0280-FU02), T = Toplantı (MOD-0357), Z = Zaman Çizelgesi (MOD-0280-FU01), Ö ve P = ön koşul.
-> Sürüm 2'nin bağımsız incelemesi KOŞULLU çıktı; üç düzeltmesi işlendi. Bu sürüm incelenmedi. Değişenler §8'de.
+> Sürüm 3'ün bağımsız incelemesi KOŞULLU çıktı; bulguları işlendi. Ayrıca Çalışan sürüm 7 ekinin saatleri girdi. Bu sürüm incelenmedi. Değişenler §8'de.
 
 ## Kısa cevap
 
-| | **A: hepsi** | **B: önerilen** | **C: son çare** |
-|---|---|---|---|
-| Çalışan | Tam, hesap bağı ve Görev Merkezi kartıyla | Taslak, onay, numara, işe başlama günü aktifleşme | Yalnız taslak |
-| İzin | Gerçek kullanım | İsteme ve onay, **deneme verisiyle**; İK'nın üç ekranı yer kalırsa | B ile aynı |
-| Toplantı | A katmanının tamamı | A katmanının tamamı | S28, "inmez" işler ve Google Meet düğmesi |
-| Zaman Çizelgesi | K0–K9 | K0–K3 | K0–K3 |
-| Plan saati | 283,20 | **235,10** | 148,90 |
-| Kod biter, 12 saatlik günle | 9 Oca | **6 Oca** | 3 Oca |
-| 6 Ocak'a yetişme hissi (tahmin) | Düşük | Orta | Yüksek |
+| | **A: hepsi** | **B: önerilen** | **B2: İzin kodu sonra** | **C: son çare** |
+|---|---|---|---|---|
+| Çalışan | Tam, hesap bağı ve Görev Merkezi kartıyla | Taslak, onay, numara, işe başlama günü aktifleşme | B ile aynı | Yalnız taslak |
+| İzin | Gerçek kullanım | İsteme ve onay, **deneme verisiyle** | Kod yok: paketi onaylı, sunumda **prototip** | B ile aynı |
+| Toplantı | A katmanının tamamı | A katmanı, OC-06 hariç | A katmanının tamamı | S28, "inmez" işler ve Google Meet düğmesi |
+| Zaman Çizelgesi | K0–K9 | K0–K3 | K0–K9 | K0–K3 |
+| **10 Ocak'ta veremediği** | Saatlik izin, çizelgede izinli gün, Meet üretimi, çalışanları toplu yükleme | Gerçek izin; hesap bağı; saat değişince yeniden sorma; çizelgede yardım, telefonda not, doğru "8.30" | **İzin'in hiçbir ekranı**; hesap bağı | İşe giriş onayı, numara, aktif çalışan; gerçek izin; Toplantı'nın beş işi; çizelgede B'nin eksikleri |
+| Plan saati | 290,40 | **238,30** | 216,40 | 148,90 |
+| Kod biter, 12 saatlik günle | 9 Oca | **6 Oca** | 6 Oca | 3 Oca |
+| 240 saatten kalan pay | Yok (50,40 saat fazla) | **1,70** | 23,60 | 91,10 |
+| 6 Ocak'a yetişme hissi (tahmin) | Düşük | Düşük–orta | Orta | Yüksek |
 
-- **Öneri: B'ye söz verilsin.** Hat B'yi bitirince durmaz; A'nın kalan 48,10 saati sırada hazırdır.
-- **Pay az:** 27 Aralık – 6 Ocak arasında iki hatta 240 saat var; B'den sonra 4,90 saat kalır.
-- **İlk engel kod değil, onaydır.** Bütün onaylar iki gün kayarsa B 8 Ocak'a kayar. En ağır tek onay FU06'nındır: arkasında 76,90 saatlik iş bekler (§3.4).
-- **Yan yana yazma ölçüldü:** Platform'da yan yana 41,10 saat var; aynı satıra yazan çift yok (§3.5).
-- **B küçüldü.** Kişi rehberi işinin (Ö-4) incelemesi saati büyüttü. İzin'in İK ekranları (DL-13, 14, 15) içeride kalsaydı B 244,90 saat olur, 240'ı aşar ve 7 Ocak'ta biterdi.
-  Bu üç ekran, yer kalırsa ilk yapılacak iştir.
+A'nın eksikleri ötekilerde de eksiktir. Tam liste §3.1'dedir.
+
+- **Sürüm 3'teki B artık 6 Ocak'a sığmıyor.** Çalışan DL-4, 5 ve 6 toplam 4–7 saat büyüdü (sürüm 7 eki). O kapsam 242,30 saat olur, 240'ı aşar ve 7 Ocak'ta biter.
+- **Ne insin, önerimiz: OC-06.** Toplantı taslağının kendi iniş sırasında ilk iştir (4,00 saat). Bedeli: toplantının saati değişince verilmiş yanıtlar sıfırlanmaz; düzenleyen eski "katılacağım"a
+  güvenmemelidir. Yer kalırsa ilk yapılacak iş budur, sonra İzin'in üç İK ekranı.
+- **Bu hâliyle pay yok denecek kadar az:** iki hatta 240 saat var, B'den sonra 1,70 saat kalır. Tek bir günlük onay gecikmesi B'yi 7 Ocak'a, iki gün 8 Ocak'a kaydırır.
+- **B2 bugün bilinsin.** B'de İzin'e giden 37,15 saat 10 Ocak'ta kimsenin işini görmez, yalnız gösterimdir. O iş inince OC-06 ve K4–K9 sığar, 23,60 saat pay kalır (§3.9).
+  Bu pay yavaş giden işi kısmen karşılar; geciken FU06 ya da sürüm 7 onayını **karşılamaz**.
+- **Hangisi:** dört modülün de çalışır görünmesi isteniyorsa B. Ölçü gerçek kullanımsa B2 daha çok iş verir. Önerimiz B ile başlamak, 28 Aralık akşamı ölçü 12'nin altındaysa B2'ye geçmektir.
+- **En ağır tek onay FU06'nındır:** arkasında 84,10 saatlik iş bekler ve **artık bir gün bile gecikmeye yer yok** (§3.4).
+- **Yan yana yazma:** Platform'da yan yana 36,70 saat var; **listelerde** aynı satıra yazan çift yok. Bu bir kod ölçümü değildir (§3.5).
+- Hat B'yi bitirince durmaz; A'nın kalan 52,10 saati sırada hazırdır.
 - 10 Ocak Pazar. 7 Ocak birleştirme, 8 Ocak Cuma canlıya çıkış, 9–10 Ocak veri girişi ve deneme.
 
 ## Sahibin sözleri
 
-Uzun izin metinleri `four-modules-prereq-drafts/owner-permissions-xmc001.md` dosyasındadır. Kapanış incelemesi KOŞULLU: **dört küçük düzeltmeden sonra**
-sahibe gösterilebilir (`2026-12-25-prereq-drafts-review-v2.md` §5).
-Aşağıda kısaltılmıştır; sahip oradaki sözü kopyalar. Toplu yanıt yoktur, her söz ayrı verilir.
+Uzun izin metinleri `four-modules-prereq-drafts/owner-permissions-xmc001.md` dosyasındadır; sahip oradaki sözü kopyalar. Kapanış incelemesindeki eksikler düzeltildi;
+düzeltilmiş metin ayrıca incelenmedi. Aşağıda **her satır tek sözdür**; toplu yanıt yoktur.
 
-### 26 Aralık: gerçekten en az olanlar
+### 26 Aralık: en az altı söz
+
+Sürüm 3'ün yedi satırı aslında on dört sözdü. Bunların altısı olmadan 27 Aralık sabahı iki hat başlayamaz; sekizi sonraya alındı.
 
 | No | Söz | Gelmezse |
 |---|---|---|
 | 1 | **Kim yazar, kim onaylar?** Onay satırını yazan ile onaylayan iki ayrı kişi olmalı; araç aynı kişiyi reddeder | **Hiçbir modülün onayı yazılamaz** |
-| 2 | Çalışan paketi sürüm 6: «onayla» | Ç DL-1, Ö-5, Ö-6 ve Ö-9 27 Aralık'ta başlamaz; en uzun zincir kayar |
-| 3 | Üç küçük izin, ayrı ayrı: «Ö-5: evet.» (kiracının saat dilimini okuyan iç uç) · «Ö-6: evet.» (üç izin kataloğa girer, hiçbir role kendiliğinden verilmez) · «Ö-9: evet.» (menü artık "arama" iznine bakar; yalnız "görme" izni olan menüyü görmez) | Ç DL-2 beklemeye girer |
-| 4 | Toplantı: "4–6 tür elle girilebilsin" ve S28 iş metinlerine «onayla» | S28 başlamaz |
-| 5 | «O-12: evet. Yalnız **izin** kartında ret, bilgi iste, devret ve not kapansın. Tek yönetici yoksa talep onu bekler.» | İzin sürüm 16 yazılamaz; 28 Aralık'ta İzin başlamaz |
-| 6 | Onay motoru, üç ayrı söz: «Ö-1a: evet.» (deneme dalı `e604ddb08` yedeklensin; önce sır, e-posta ve kişi adı taraması; **depo herkese açık**) · «Ö-1b: evet.» (iki belge yeni dala alınsın) · «Ö-1c: evet.» (FU06 numarası gizli içerikte kalsın) | FU06'nın yeni sürümü 29 Aralık'a yetişmez; bir günden uzun gecikme B'yi kaydırır (§3.4) |
-| 7 | "Gece ve hafta sonu kod yazılabilsin; Windows kurulsun; CT dalı GitHub'a gönderilsin" | 12 saatlik iki hat kurulamaz |
-
-Aynı gün sahip, `o7-account-person-link.md` içindeki mesajı, incelemenin Y-7 bulgusu düzeltildikten sonra, kimlik sorumlusuna iletir ve Ö-7'nin gününü sorar. Bu bir onay değildir; yalnız A'yı etkiler.
+| 2 | Çalışan paketi sürüm 6: «onayla» | Ç DL-1, Ö-5, Ö-6 ve Ö-9 başlamaz; en uzun zincir kayar |
+| 3 | «Ö-6: evet.» Üç izin kataloğa girer, hiçbir role kendiliğinden verilmez | İkinci hattın ilk işi yok; Ö-9 ve Ç DL-2 bekler |
+| 4 | "Gece ve hafta sonu kod yazılabilsin." 27 Aralık Pazar'dır | 27 Aralık boş geçer |
+| 5 | "Windows kurulsun." | 12 saatlik iki hat kurulamaz |
+| 6 | "CT dalı GitHub'a gönderilsin." Windows işi oradan alır; **depo herkese açık** | Aynı |
 
 ### 27–29 Aralık'ta gerekenler
 
 | En geç | Söz | Gelmezse |
 |---|---|---|
-| 27 Aralık | "B'ye söz veriyorum, yer kalırsa A'ya devam." | Kapsam kesinleşmez; ilk iki günün işi aynıdır |
-| 27 Aralık | Toplantı kararları öneri gibi olsun (1, 2, 3, 4, 7, 9 ve 13) | Paket eki 30 Aralık'a yetişmez |
-| 27 Aralık | "**Saat değişikliğinin denetim yazısı sonraya kalabilir.**" (öneri: evet) | "Hayır" denirse OC-06 (saat değişince yeniden sorma) iner |
-| 27 Aralık | "**'Tüm toplantıları yönet' yetkisini şirket yöneticisi alsın**; başkasına elle verilsin." (öneri: evet) | OC-01'in rol ataması belirsiz kalır |
-| 28 Aralık sabahı | İzin sürüm 16: «onayla» (kısa inceleme bitince; ortak dosya izinleri aynı sözün içinde) | Hat boş kaldığında yazılacak İzin işi olmaz |
-| 28 Aralık | Zaman Çizelgesi: eksik hafta uyarıyla gönderilebilsin (5); kapsam B'de K0–K3, yer kalırsa hepsi (7) | Paket eki yazılamaz |
-| **29 Aralık sabahı** | **Ö-1** (FU06 yeni sürümü) ve **Ö-3** (iki ek: MOD-0033 ve MOD-0018): «onayla». Ö-3'ün çifti MOD-0033-FU05'ten önce girsin (öneri: evet) | Ö-1 taşıması ve Ö-3 başlamaz |
+| 27 Aralık sabahı | «Ö-9: evet.» Menü artık "arama" iznine bakar; yalnız "görme" izni olan menüyü görmez | Ç DL-2 bekler |
+| 27 Aralık sabahı | «Ö-5: evet.» Kiracının saat dilimini okuyan iç uç | Ç DL-3'ün kabulü bekler |
+| 27 Aralık sabahı | Toplantı S28 iş metinleri: «onayla» | İkinci hat öğleden sonra boş kalır |
+| 27 Aralık sabahı | «Ö-1b: evet.» İki belge yeni dala alınsın; yalnız yerel | FU06'nın yeni sürümü yazılamaz; B 7 Ocak'a kayar |
+| 27 Aralık sabahı | «Ö-1c: evet.» FU06 numarası gizli içerikte kalsın | Aynı |
+| 27 Aralık | «O-12: evet. Yalnız **izin** kartında ret, bilgi iste, devret ve not kapansın. Tek yönetici yoksa talep onu bekler.» | İzin sürüm 16 yazılamaz; İzin başlamaz |
+| 27 Aralık | "B'ye söz veriyorum; OC-06 insin, yer kalırsa ilk o yapılsın." | Kapsam kesinleşmez; ilk üç günün işi aynıdır |
+| 27 Aralık | Toplantı: "4–6 tür elle girilebilsin." | Toplantı'nın OC işleri başlamaz |
+| 27 Aralık | Toplantı kararları 1, 2, 3, 4, 7, 9 ve 13 öneri gibi olsun (yedi ayrı söz) | Paket eki 30 Aralık'a yetişmez |
+| 27 Aralık | "'Tüm toplantıları yönet' yetkisini şirket yöneticisi alsın; başkasına elle verilsin." (öneri: evet) | OC-01'in rol ataması belirsiz kalır |
+| 28 Aralık sabahı | İzin sürüm 16: «onayla» (kısa inceleme bitince; ortak dosya izinleri aynı sözün içinde) | İkinci hat boş kaldığında yazılacak iş olmaz |
+| 28 Aralık | Zaman Çizelgesi kararı 5: eksik hafta uyarıyla gönderilebilsin | Paket eki yazılamaz |
+| 28 Aralık | Zaman Çizelgesi kararı 7: B'de K0–K3, yer kalırsa hepsi | Aynı |
+| **29 Aralık sabahı** | **Ö-1**, FU06 yeni sürümü: «onayla» | Ö-1 taşıması başlamaz; B her gün için bir gün kayar |
+| **29 Aralık sabahı** | **Ö-3**, MOD-0033 eki: «onayla». Ö-3'ün çifti MOD-0033-FU05'ten önce girsin (öneri: evet) | Ö-3 başlamaz |
+| **29 Aralık sabahı** | **Ö-3**, MOD-0018 eki: «onayla» | Aynı |
+| 29 Aralık | **"MOD-0290-FU08 30 Aralık sabahına kadar ana dala alınsın."** Birleştirmeyi ikinci kişi yapar | Ö-10 aynı ucu ikinci kez yazar: B 239,95 saat olur ve 7 Ocak'ta biter |
+
+**Acele etmeyen söz:** «Ö-1a: evet.» Onay motorunun işi bugün, görüldüğü kadarıyla, yalnız bu bilgisayarda; yedek önemlidir. Ama 16 commit herkese açılır ve sır, e-posta, kişi adı taraması
+önce yapılır. FU06'nın metni bu sözü beklemez. Kod Windows'ta taşınacaksa en geç 29 Aralık sabahı gerekir; gelmezse taşıma bu bilgisayarda yapılır.
+
+Sahip 27 Aralık'ta `o7-account-person-link.md` içindeki mesajı kimlik sorumlusuna iletir. Mesaj iki yanıt ister: 28 Aralık'a kadar bağlama uçları nasıl açılacak, 4 Ocak'a yetişir mi.
+Bu bir onay değildir; yalnız A'yı etkiler.
 
 ### Sonra gerekenler
 
 | En geç | Söz | Gelmezse |
 |---|---|---|
-| 30 Aralık sabahı | Ö-4, Ö-10 ve Toplantı eki: «onayla». Yanında rol ekranı sözlüğü ve Zaman Çizelgesi'ndeki bir test için dosya izni | OC işleri ve kişi rehberi başlamaz |
+| 30 Aralık sabahı | Üç ayrı «onayla»: Ö-4, Ö-10, Toplantı eki. İki dosya izni: rol ekranı sözlüğü ve Zaman Çizelgesi'ndeki bir test | OC işleri ve kişi rehberi başlamaz |
 | 31 Aralık sabahı | Ö-2: paket ekine «onayla» ve `.antigravity` kural tablosuna `EMP` satırı (iki ayrı onay) | Ç DL-4 durur |
-| 2 Ocak sabahı | Zaman Çizelgesi eki: «onayla». Çalışan için onay şablonu dosyası izni | K0–K3 ve Ç DL-4 durur |
-| 2 Ocak sabahı | «E-5a: evet.» ve «E-5b: evet.» (kayıtlı görünüm aranan çalışan adını saklamasın; ortak liste dosyası ve `.antigravity` kural satırı) | İlk gerçek çalışandan önce bitmesi gereken 1–1,5 saatlik iş kalır |
+| **2 Ocak sabahı** (hedef 31 Aralık) | **Çalışan paketi sürüm 7: «onayla».** Sürüm 6'dan ayrı bir onaydır | Ç DL-4, 5 ve 6 başlamaz; her gün B'yi bir gün kaydırır (§3.7) |
+| 2 Ocak sabahı | «DL-4 izni: evet.» (iş metninde Ö-1e) Onay motoruna bir işe giriş şablonu ve bir İK girdisi eklensin; canlı ayar ayrıca sorulur | Ç DL-4 kabul edilemez |
+| 2 Ocak sabahı | Zaman Çizelgesi eki: «onayla» | K0–K3 durur |
+| 2 Ocak sabahı | «E-5a: evet.» Kayıtlı görünüm aranan çalışan adını saklamasın. Kural metni (E-5b) hazırlanınca ayrıca sorulur | İlk gerçek çalışandan önce bitmesi gereken 1–1,5 saatlik iş kalır |
 | 4 Ocak | A-3: yanlış onaylanan çalışan nasıl düzeltilir (öneri: ikinci kişinin onayıyla hatalı kaydı kapatma) | Ç düzeltme işi başlamaz |
-| 5 Ocak | Arayüz istisnası: iki satır | Çalışan ekranları ana dala giremez |
+| 5 Ocak | Arayüz istisnası: iki satır, iki ayrı izin | Çalışan ekranları ana dala giremez |
 | 7–8 Ocak | Birleştirme (onaylayan yine ikinci kişi) ve canlıya çıkış; canlı ölçümü, yedek; **canlıda mükerrer gündem satırı sayımı** (S28-P3 ve P4'ün dağıtım kapısı; kod yazmayı bekletmez) | Canlıya çıkılmaz |
 
-**Yalnız A için, en geç 4 Ocak:** kimlik tarafından Ö-7'nin teslimi (§3.6); Ö-8 ile P-5 kartının paket ekine «onayla»;
-Çalışan kartında "Onayla" kalsın mı (A-16).
+**OC-06 yapılacaksa (A ya da yer kalırsa), önce:** "Saat değişikliğinin denetim yazısı sonraya kalabilir." (öneri: evet).
+**Yalnız A için, en geç 4 Ocak:** kimlik tarafından Ö-7'nin teslimi (§3.6); Ö-8 ile P-5 kartının paket ekine «onayla»; Çalışan kartında "Onayla" kalsın mı (A-16).
 
 Onay satırının CT dalında durması yeter; koda başlamak için ana dala girmesi gerekmez (S-115: `POLICY-BRANCH-START.md`, `prompt_gate.py`).
 Tek istisna İzin paketidir: kendi metni satırı ana dalda ister. Hazır düzeltme sürüm 16 metnindedir (`leave-o12-ready-text-2026-12-25.md`, "O parçası").
@@ -85,7 +109,7 @@ Bir dosya birden çok işte geçiyorsa izin ilk satırda bir kez istenir. "Kod h
 
 | Paket | Bugünkü sürüm onaylı mı | Eksik adım |
 |---|---|---|
-| Çalışan, sürüm 6 `c6cfa1f8` | **Hayır** (onaylı olan sürüm 5) | «onayla». İnceleme UYGUN |
+| Çalışan, sürüm 6 `c6cfa1f8` | **Hayır** (onaylı olan sürüm 5) | «onayla». İnceleme UYGUN. Ardından **sürüm 7**: ek taslağı hazır, inceleme ve ayrı «onayla» gerekir; yalnız DL-4, 5 ve 6 bekler |
 | İzin, sürüm 15 `adb7ff27` | **Hayır** (onaylı olan sürüm 10). İnceleme UYGUN | O-12 kararı ve "Devret" kararı; ikisi yeni sürüm (16) açar; F-107…F-109 ve "onay satırı ana dalda olsun" cümlesi orada düzelir; kısa inceleme; «onayla» |
 | Toplantı `ee542bf9` | **Evet**; S28'i kapsar | OC işleri pakette yok. Ocak taslağı sürüm 6 `d54101c5` henüz incelenmedi (sürüm 5: KOŞULLU; bulguları sürüm 6'da işlendi). Paket eki, inceleme, «onayla» |
 | Zaman Çizelgesi `6e95726d` | **Hayır** (onaylı olan `120caffe`) | K0–K9 için paket eki (3–6 saat), inceleme, «onayla». Ocak taslağı sürüm 3 (`40e25f3a`) incelemesi UYGUN. |
@@ -94,7 +118,7 @@ Bir dosya birden çok işte geçiyorsa izin ilk satırda bir kez istenir. "Kod h
 
 | No | Ne | Modül | Neden (örnek) | Bekleyen iş | Saat | Kim yazar | Paketi ve onayı | Eksik adım |
 |---|---|---|---|---|---|---|---|---|
-| Ö-1 | Onay motorunda gizli içerik kuralı, İK servis yolu | MOD-0023-FU06 | İşe giriş gerekçesi ortak onay geçmişine yazılmasın | Ç DL-4; taşıma parçasını Ö-4a da bekler | 12–19 (taşıma 2–4, A-17 2–3, DL-4 ve DL-5 8–12) | Kod hattı | 🟠 Yalnız deneme deposunda; durumu `ready-for-dev`, **onay satırı bulunmadı** | Sıra: dalı gönderme izni ve numara sözü → iki belge alınır → A-17 ile yeni sürüm → inceleme → «onayla» → **ancak o zaman** 39 kod dosyası taşınır (`o1-transfer-list.md`) |
+| Ö-1 | Onay motorunda gizli içerik kuralı, İK servis yolu | MOD-0023-FU06 | İşe giriş gerekçesi ortak onay geçmişine yazılmasın | Ç DL-4; taşıma parçasını Ö-4a da bekler | 12–19 (taşıma 2–4, A-17 2–3, DL-4 ve DL-5 8–12) | Kod hattı | 🟠 Yalnız deneme deposunda; durumu `ready-for-dev`, **onay satırı bulunmadı** | Sıra: numara sözü → iki belge alınır → A-17 ile yeni sürüm → inceleme → «onayla» → **ancak o zaman** 39 kod dosyası taşınır (`o1-transfer-list.md`) |
 | Ö-2 | `EMP` çalışan numarası | MOD-0040-FU02 | Ayşe'nin numarası ortak servisten gelir | Ç DL-4 | 1,5–2,5 | Kod hattı | 🟠 Var, onaylı; `EMP` yok. Ek metni hazır (`o2-o10-addenda.md`) | **İki ayrı onay:** paket ekine «onayla»; `.antigravity` kural tablosuna bir satır |
 | Ö-3a | Servis kimliği: dört servis–alıcı çifti; İzin için Platform → HCM eki | Çalışan paketi MOD-0018 diyor; çift tablosunu **MOD-0033** paketleri (FU03, FU04) yönetiyor | İK servisi "Ayşe rehberde var mı?" diye sorabilsin | Ç DL-3 (dizin çifti), DL-4…6, DL-9; İ DL-4, DL-16 | Ö-3b ile 6–9; İzin eki 0,5–1 | Kod hattı ya da kimlik tarafı | 🔴 **PAKET YOK**: her yeni çift ayrı onay ister. Taslak metin hazır (`o3-service-pairs.md`) | MOD-0033 eki: kimlik ayrılır, inceleme, «onayla»; MOD-0033-FU05 ile sıra |
 | Ö-3b | Onaylayıcı adayları; "bu kişi şu izinleri taşıyor mu" | MOD-0018 | Onay, izni alınmış kişiye gitmesin | Ç DL-4, DL-5 | Ö-3a satırında | aynı | 🔴 **PAKET YOK**: aynı taslakta | MOD-0018 eki: ayrı kimlik, inceleme, «onayla» |
@@ -109,7 +133,7 @@ Bir dosya birden çok işte geçiyorsa izin ilk satırda bir kez istenir. "Kod h
 | P-5 | Görev Merkezi'nde izin kartı (O-12, A yolu) | MOD-0024 (WC1) | Yönetici karta "hasta" yazıp sağlık bilgisi bırakmasın; talep başka bölüme devredilmesin | İ DL-4 (yalnız A) | 1–2 | Kod hattı | 🟠 Ö-8 ile aynı paket | **Yalnız O-12 "Evet" ya da "Devret kapansın" çıkarsa:** MOD-0024'ün beş dosyasına yazma izni; önce WC1 paketine ve DCP-004'e yazılır. Ö-8 ile **tek seferde** istenir |
 | Ö-9 | Çalışan sayfalarının menü ve izin listesi | Platform, modül kaydı | Yeni sayfalar menüde ve rol ekranında görünsün | Ç DL-2 | 1–1,5 | Kod hattı | 🟡 Ayrı paket gerekmez; Ö-6'dan sonra yazılır | Çalışan paketine «onayla» **ve** ayrı «Ö-9» sözü |
 | Ö-10 | Şirket denetimini servis kimliğiyle okuma | **MOD-0290-FU08** (MOD-0220 verinin sahibi) | Karar anında Ayşe'nin şirketi hâlâ açık mı | Ç DL-5 | 0,5–1,5; FU08 ana dala girmezse 1,5–3 | Kod hattı | 🟠 Uç FU08 dalında hazır, ana dalda değil; listesinde İK yok | FU08 ana dala girer; FU08'e ek, inceleme, «onayla». Ö-3'ün MDM çiftini bekler |
-| E-5 | Kayıtlı görünüm aranan adı saklamasın | MOD-0286 (liste standardı) | "Ayşe" arayıp görünümü kaydeden uzmanın kaydında ad kalmasın | Hiçbiri; ilk gerçek çalışan kaydından önce biter | 1–1,5 | Kod hattı | 🟡 Ayrı paket gerekmez | «E-5a» ve «E-5b» sözleri |
+| E-5 | Kayıtlı görünüm aranan adı saklamasın | MOD-0286 (liste standardı) | "Ayşe" arayıp görünümü kaydeden uzmanın kaydında ad kalmasın | Hiçbiri; ilk gerçek çalışan kaydından önce biter | 1–1,5 | Kod hattı | 🟡 Ayrı paket gerekmez | «E-5a» sözü; kural metni (E-5b) hazırlanınca ayrıca sorulur |
 | P-7 | İzin için ağ geçidi rotası (`ocelot.json`) | Ağ geçidi | Tarayıcı İzin servisine ulaşsın | İ DL-10 ve ekranlar | 0,5 | Yalnız `integration-agent` | Ayrı paket gerekmez; İzin paketinde yazılı | İzin «onayla»sı ve ayrı görev |
 
 ### 1.3 Başka modülün dosyasına yapılacak küçük değişiklikler
@@ -118,7 +142,7 @@ Bunlar ayrı paket istemez; saatleri ilgili işin içindedir ve kod hattı yazar
 
 | Dosya | Sahibi | Neden (örnek) | Bekleyen iş | Eksik adım |
 |---|---|---|---|---|
-| `WorkflowTemplateCatalog.cs` ve güvenilir başlatma listesi | MOD-0023 | "İşe giriş onayı" şablonu tanımlansın | Ç DL-4 | Başka modül izni; Ö-1 ile aynı anda istenir |
+| `product-identity-templates.json` ve `TrustedWorkflowStartAuthorization` ayarı (geliştirme ayar dosyası; canlı değeri ayrı iştir) | MOD-0023 | "İşe giriş onayı" şablonu tanımlansın | Ç DL-4 | «DL-4 izni» sözü; en geç 2 Ocak sabahı |
 | `tests/ui-compliance-baseline.tsv`, iki satır | MOD-0286 | Adım adım form standart listeden farklı | Ç DL-2, DL-3 | Sahibin iki ayrı izni; birleştirmeden önce |
 | İzin'in Platform'daki kendi klasörleri; ortak kayıt dosyalarına ek satır; `Services/Leave/**`; `BackgroundJobContractsTests.cs` | Platform | İzin, Platform servisinin içinde yaşar | İ'nin sunucu dilimleri | 30 Ekim izni yalnız eski dilimleri kapsar; İzin «onayla»sında adıyla yenilenir (P-1) |
 | `HumanCapitalManifestProvider.cs`, bir satır | Eski İnsan Kaynakları modülü | Eski "Time, Attendance & Leave" menüsü gizlensin | İ DL-11 | Aynı «onayla» içinde (P-1) |
@@ -145,22 +169,23 @@ Bunlar ayrı paket istemez; saatleri ilgili işin içindedir ve kod hattı yazar
   Ötekilerde inceleme düzeltmesi kısmen iki kez sayılıyor olabilir; bilerek temkinli bırakıldı.
 - **Hız oranı** = gerçekten geçen hat saati ÷ plan saati. İnceleme, git geçmişindeki benzer işlerden 0,6–1,0 aralığını çıkardı; doğrudan bir ölçüm yok.
 - **İzinlerin geldiği gün:** Çalışan, S28, Ö-5, Ö-6, Ö-9 27 Aralık; İzin 28 Aralık; Ö-1 ve Ö-3
-  29 Aralık; Ö-4, Ö-10 ve Toplantı 30 Aralık; Ö-2 31 Aralık; Zaman 2 Ocak; Ö-7 4 Ocak.
-- **Çakışma:** aynı servis alanına aynı anda tek hat yazar; Platform içinde ayrı klasörler yan yana yazılabilir. Gerçek ortak dosyası olan işler yan yana konmaz (§3.5). Başka alandaki iş ertesi gün kullanılır.
-  Platform'a hiç yan yana yazılamazsa B 10 Ocak'a kayar.
+  29 Aralık; Ö-4, Ö-10 ve Toplantı 30 Aralık; Ö-2 31 Aralık; Çalışan sürüm 7 ve Zaman 2 Ocak; Ö-7 4 Ocak.
+- **Çakışma:** aynı servis alanına aynı anda tek hat yazar; Platform içinde ayrı klasörler yan yana yazılabilir. Gerçek ortak dosyası olan işler yan yana konmaz (§3.5). Başka alandaki iş ertesi gün kullanılır; tek istisna
+  aynı hatta arka arkaya yazılan Ö-3 MDM çifti ile Ö-10'dur (30 Aralık).
+  Platform'a hiç yan yana yazılamazsa B 9 Ocak'a kayar.
 - **Üçüncü hat yok:** işletim kartı en çok iki işçiye izin veriyor.
 - Ç DL-3 sahte sunucuyla yazılır, kabulü gerçek uçları bekler; paket buna açıkça izin veriyor. Yazım ve kabul CT'ce %80–%20 bölündü.
-- **Saatlere girmeyenler:** paket yazımı (Toplantı eki 6–12, Zaman eki 3–6 saat; ötekiler tahmin edilmedi), MOD-0290-FU08'in ana dala alınması, Ö-7 ve Çalışan rolü (kimlik tarafı), Zaman Çizelgesi
+- **Saatlere girmeyenler:** paket yazımı (Toplantı eki 6–12, Zaman eki 3–6 saat; Çalışan sürüm 7'nin yazımı ve ötekiler tahmin edilmedi), İzin deneme verisinin yüklenmesi (1,5–3 saat, §3.8), MOD-0290-FU08'in ana dala alınması, Ö-7 ve Çalışan rolü (kimlik tarafı), Zaman Çizelgesi
   kurulumu ve denemesi (6 saat), elle posta denemesi, makine yükü yüzünden tekrarlanan testler, birleştirme, canlıya çıkış.
 
 | Grup | A paket saati | A plan saati | B paket saati | B plan saati | C paket saati | C plan saati |
 |---|---|---|---|---|---|---|
-| Çalışan | 45–68,5 | 73,80 | 37,5–56,5 | 61,10 | 17,5–26,5 | 28,60 |
+| Çalışan | 49–75,5 | 81,00 | 41,5–63,5 | 68,30 | 17,5–26,5 | 28,60 |
 | Ön koşul | 42–66 | 70,40 | 39,5–61 | 65,50 | 13–20 | 21,55 |
 | İzin | 31,5–52,5 | 54,75 | 21–35 | 36,50 | 21–35 | 36,50 |
-| Toplantı | 43,5–70 | 56,75 | 43,5–70 | 56,75 | 37–57 | 47,00 |
+| Toplantı | 43,5–70 | 56,75 | 40,5–65 | 52,75 | 37–57 | 47,00 |
 | Zaman | 26,5–28,5 | 27,50 | 14,5–16 | 15,25 | 14,5–16 | 15,25 |
-| **Toplam** | 188,5–285,5 | **283,20** | 156–238,5 | **235,10** | 103–154,5 | **148,90** |
+| **Toplam** | 192,5–292,5 | **290,40** | 157–240,5 | **238,30** | 103–154,5 | **148,90** |
 
 Paket saati = belgelerdeki alt–üst uç. Toplantı taslağını inceleyenin sayısı 3,5–4,5 saat daha yüksektir (47–74,5).
 
@@ -168,37 +193,38 @@ Paket saati = belgelerdeki alt–üst uç. Toplantı taslağını inceleyenin sa
 
 | Hız oranı | Günde 8 saat | Günde 10 saat | Günde 12 saat |
 |---|---|---|---|
-| 1 | A 15 Oca · **B 11 Oca** · C 6 Oca | A 11 Oca · **B 8 Oca** · C 4 Oca | A 9 Oca · **B 6 Oca** · C 3 Oca |
-| 0,8 | A 11 Oca · **B 8 Oca** · C 4 Oca | A 9 Oca · **B 6 Oca** · C 3 Oca | A 7 Oca · **B 5 Oca** · C 3 Oca |
-| 0,6 | A 8 Oca · **B 5 Oca** · C 3 Oca | A 6 Oca · **B 4 Oca** · C 2 Oca | A 6 Oca · **B 4 Oca** · C 2 Oca |
+| 1 | A 15 Oca · **B 11 Oca** · C 6 Oca | A 12 Oca · **B 8 Oca** · C 4 Oca | A 9 Oca · **B 6 Oca** · C 3 Oca |
+| 0,8 | A 12 Oca · **B 8 Oca** · C 4 Oca | A 9 Oca · **B 6 Oca** · C 3 Oca | A 7 Oca · **B 5 Oca** · C 3 Oca |
+| 0,6 | A 8 Oca · **B 6 Oca** · C 3 Oca | A 7 Oca · **B 5 Oca** · C 2 Oca | A 6 Oca · **B 4 Oca** · C 2 Oca |
 
-Her hücrede sıra o hıza göre yeniden kuruldu; sıra sabit kalırsa bir gün geç bitebilir. B'nin son kod günü 6 Ocak'tır; günde 10 saatte oran en çok 0,8, günde 8 saatte en çok 0,6 olmalıdır. Tabloda 1 = plan saati aynen tutar.
+Her hücrede sıra o hıza göre yeniden kuruldu; sıra sabit kalırsa bir gün geç bitebilir. B'nin son kod günü 6 Ocak'tır: B'nin 6 Ocak ya da öncesini gösterdiği hücreler tutar. Tabloda 1 = plan saati aynen tutar.
 
 ## 3. A ve B: tek sıra
 
-İki senaryo aynı sırayı izler. **+** işaretli işler yalnız A'dadır; B'nin işi varken onlara geçilmez, hat boş kalırsa yapılır. İzin'in başka modül beklemeyen
+İki senaryo aynı sırayı izler. **+** işaretli işler yalnız A'dadır (OC-06 dahil); B'nin işi varken onlara geçilmez, hat boş kalırsa yapılır. İzin'in başka modül beklemeyen
 dilimleri de boş kalan hatta öne alınır. ✓ = o gün biter. Oran 1,0, günde 12 saat:
 
 | Gün | Hat 1 | Hat 2 | Günün saati | Biriken |
 |---|---|---|---|---|
-| 27 Ara Paz | Ç DL-1✓, Ö-5 | Ö-6✓, Ö-9✓, T S28-P1✓, T S28-P2 | 24,00 | 24,00 |
-| 28 Ara Pzt | Ö-5✓, Ç DL-2✓, Ç DL-3 yazım | T S28-P2✓, T S28-P3✓, T S28-P4✓, İ DL-1 | 24,00 | 48,00 |
-| 29 Ara Sal | Ç DL-3 yazım✓, Ö-3 dizin çifti✓, Ö-3 kalan | İ DL-1✓, Ö-1 taşıma✓, Ö-1 kalan | 24,00 | 72,00 |
-| 30 Ara Çar | Ö-3 kalan✓, Ö-3 İzin çifti✓, T OC-01✓, Ö-10✓, T OC-02 | Ö-1 kalan✓, Ö-4a | 24,00 | 96,00 |
-| 31 Ara Per | T OC-02✓, T OC-10a✓, T OC-03✓, T OC-04 | Ö-4a✓, Ö-2✓, Ö-4b | 24,00 | 120,00 |
-| 1 Oca Cum | — | — | 0,00 | 120,00 |
-| 2 Oca Cmt | T OC-04✓, Ç DL-3 kabul✓, Ç DL-4 | Ö-4b✓, Z K0–K3 | 24,00 | 144,00 |
-| 3 Oca Paz | Ç DL-4✓, Ç DL-5 | Z K0–K3✓, İ DL-2✓, İ DL-3 | 24,00 | 168,00 |
-| 4 Oca Pzt | Ç DL-5✓, Ç DL-6 | İ DL-3✓, İ DL-19✓, İ DL-5✓, T OC-11a✓, T OC-06 | 24,00 | 192,00 |
-| 5 Oca Sal | Ç DL-6✓, Ç düzeltme (A-3)✓, P-7 rota✓, T OC-13✓, T OC-14a✓, E-5 liste araması | T OC-06✓, İ DL-6✓, İ DL-7✓, İ DL-8 | 24,00 | 216,00 |
-| 6 Oca Çar | E-5 liste araması✓, İ DL-10✓, İ DL-11✓, İ DL-12✓, **+** İ DL-14 | İ DL-8✓, Ö-4c✓, **+** Ç DL-8 | 24,00 | 240,00 |
-| 7 Oca Per | **+** İ DL-14✓, **+** İ DL-13✓, **+** İ DL-15✓, **+** Ç DL-9✓, **+** P-5 kart | **+** Ç DL-8✓, **+** Z K4–K9 | 24,00 | 264,00 |
-| 8 Oca Cum | **+** P-5 kart✓, **+** İ DL-9✓, **+** Ö-8✓ | **+** Z K4–K9✓ | 12,35 | 276,35 |
-| 9 Oca Cmt | **+** İ DL-4✓, **+** İ DL-16✓ | **+** Ç DL-7✓ | 6,85 | 283,20 |
+| 27 Ara Paz | Ç DL-1✓ | Ö-6✓, Ö-9✓, Ö-5✓, T S28-P1✓, T S28-P2 | 23,70 | 23,70 |
+| 28 Ara Pzt | Ç DL-2✓, Ç DL-3 yazım | T S28-P2✓, T S28-P3✓, T S28-P4✓, İ DL-1 | 24,00 | 47,70 |
+| 29 Ara Sal | Ç DL-3 yazım✓, Ö-1 taşıma✓, Ö-1 kalan | İ DL-1✓, Ö-3 dizin çifti✓, Ö-3 kalan | 24,00 | 71,70 |
+| 30 Ara Çar | Ö-1 kalan✓, Ö-4a | Ö-3 kalan✓, Ö-3 İzin çifti✓, Ö-10✓, T OC-01✓, T OC-02 | 24,00 | 95,70 |
+| 31 Ara Per | Ö-4a✓, Ö-2✓, Ö-4b | T OC-02✓, İ DL-2✓, T OC-03✓, İ DL-3 | 24,00 | 119,70 |
+| 1 Oca Cum | — | — | 0,00 | 119,70 |
+| 2 Oca Cmt | Ö-4b✓, Ç DL-3 kabul✓, Ç DL-4 | İ DL-3✓, T OC-10a✓, İ DL-19✓, T OC-04 | 24,00 | 143,70 |
+| 3 Oca Paz | Ç DL-4✓, Ç DL-5 | T OC-04✓, İ DL-5✓, Z K0–K3 | 24,00 | 167,70 |
+| 4 Oca Pzt | Ç DL-5✓, Ç DL-6 | Z K0–K3✓, İ DL-6 | 24,00 | 191,70 |
+| 5 Oca Sal | Ç DL-6✓, Ç düzeltme (A-3)✓, İ DL-7✓, İ DL-8 | İ DL-6✓, T OC-11a✓, P-7 rota✓, T OC-13✓, T OC-14a | 24,00 | 215,70 |
+| 6 Oca Çar | İ DL-8✓, İ DL-10✓, İ DL-11✓, İ DL-12✓, E-5 liste araması✓, **+** T OC-06 | T OC-14a✓, Ö-4c✓, **+** İ DL-14 | 24,00 | 239,70 |
+| 7 Oca Per | **+** T OC-06✓, **+** Ç DL-8✓, **+** Ç DL-9 | **+** İ DL-14✓, **+** İ DL-13✓, **+** İ DL-15✓, **+** Z K4–K9 | 24,00 | 263,70 |
+| 8 Oca Cum | **+** Ç DL-9✓, **+** P-5 kart✓, **+** İ DL-9✓, **+** Ö-8✓ | **+** Z K4–K9✓ | 19,85 | 283,55 |
+| 9 Oca Cmt | **+** İ DL-4✓, **+** İ DL-16✓ | **+** Ç DL-7✓ | 6,85 | 290,40 |
 
 - **B 6 Ocak'ta biter.** A 9 Ocak'ta biter; bu, birleştirme ve canlıya çıkış gününü geçer. Oran 0,8 olursa B 5 Oca, A 7 Oca.
-- **B'yi uzatan zincir:** Ç DL-1 → … → DL-6 → A-3 düzeltmesi → Ö-4c: 70,55 plan saati. İki hatta asıl sınır zincir değil, toplam ajan saatidir.
-- **A'nın zinciri** 78,65 plan saatidir:
+- **B'yi uzatan zincir:** Ç DL-1 → … → DL-6 → A-3 düzeltmesi → Ö-4c: 77,75 plan saati. İki hatta asıl sınır zincir değil, toplam ajan saatidir.
+- **Sıra bozulmamalı:** denediğimiz 120 sıranın yalnız 56'sı 6 Ocak'ta bitiyor; ötekiler 7 Ocak ya da sonrasına kalıyor.
+- **A'nın zinciri** 85,85 plan saatidir:
 
 | İş | Biriken plan saati |
 |---|---|
@@ -206,50 +232,122 @@ dilimleri de boş kalan hatta öne alınır. ✓ = o gün biter. Oran 1,0, günd
 | Ç DL-2 | 19,50 |
 | Ç DL-3 yazım | 26,80 |
 | Ç DL-3 kabul | 28,60 |
-| Ç DL-4 | 39,65 |
-| Ç DL-5 | 51,35 |
-| Ç DL-6 | 57,85 |
-| Ç düzeltme (A-3) | 61,10 |
-| Ç DL-8 | 67,60 |
-| Ç DL-9 | 72,80 |
-| İ DL-4 | 75,40 |
-| İ DL-16 | 78,65 |
+| Ç DL-4 | 42,25 |
+| Ç DL-5 | 57,55 |
+| Ç DL-6 | 65,05 |
+| Ç düzeltme (A-3) | 68,30 |
+| Ç DL-8 | 74,80 |
+| Ç DL-9 | 80,00 |
+| İ DL-4 | 82,60 |
+| İ DL-16 | 85,85 |
 
 ### 3.1 B: önerilen
 
-| | Kullanıcı ne yapabilir | Ne yapamaz |
-|---|---|---|
-| Çalışan | İK kaydı taslak olarak girer, benzer kişi uyarısını görür, onaya gönderir. Başka bir yetkili onay sayfasında onaylar. Numara verilir; çalışan işe başlama günü aktif olur | Onayı Görev Merkezi kartından veremez. Çalışanın hesabı kendi kaydına bağlanmaz |
-| İzin | Deneme ortamında izin isteme ve onay baştan sona gösterilir | **Kimse gerçek izin isteyemez.** İK'nın bütün talepler, izin türleri ve hak–bakiye ekranları yer kalırsa yapılır. İzinler bugünkü yolla tutulur; açılışta İK kalan günleri girer |
-| Toplantı | Toplantı açar, doğru saatle davet gider; davetli yanıtlar; saat değişince yeniden sorulur; tutanak yayımlanır ve düzeltilir. Yalnız düzenleyen ve yetkili değiştirir | Meet bağlantısını sistem üretmez; iptal postasında neden yazmaz |
-| Zaman Çizelgesi | Haftasını girer, kayıt sürerken yazdığı süre kaybolmaz; eksik günü görür, gönderir; onaylayan ne onayladığını görür | Yazılı yardım ve telefonda not yok; "8.30" bugünkü gibi 8:15 okunur; "Kaydet" ilk tıklamada çalışmayabilir; izinli gün çizelgede görünmez |
+| | 10 Ocak'ta kullanıcı ne yapabilir |
+|---|---|
+| Çalışan | İK kaydı taslak olarak girer, benzer kişi uyarısını görür, onaya gönderir. Başka bir yetkili onay sayfasında onaylar. Numara verilir; çalışan işe başlama günü aktif olur |
+| İzin | **Yalnız deneme ortamında,** uydurma çalışanlarla: izin isteme, geri çekme, yönetici onayı ve reddi. Gösterim, verinin önceden elle yüklenmesine bağlıdır (§3.8) |
+| Toplantı | Toplantı açar, doğru saatle davet gider; davetli yanıtlar ve yanıtını değiştirir; tutanak yayımlanır ve düzeltilir. Yalnız düzenleyen ve yetkili değiştirir |
+| Zaman Çizelgesi | Haftasını girer, kayıt sürerken yazdığı süre kaybolmaz; eksik günü görür, gönderir; onaylayan ne onayladığını görür |
 
-**Koşullar:** (1) iki hat gerçekten günde 12 saat çalışır; (2) 26 Aralık sözleri o gün, eklerin onayı yukarıdaki günlerde gelir; MOD-0290-FU08 en geç 30 Aralık sabahı ana daldadır; (3) hız oranı en çok 1,0;
-(4) Windows ölçülmüş ve çalışır; (5) ilk gerçek çalışan kaydından önce E-5, ilk aktif çalışandan önce Ö-4c biter; (6) ikinci kişi 7 Ocak'ta hazırdır.
+#### 10 Ocak'ta kullanıcı neyi yapamaz
+
+"**Bugün de böyle**" = canlıdaki ürün bugün de yapmıyor, bu plan düzeltmiyor. "**Eklenmiyor**" = yeni ya da genişletilen modülde bu planla gelmeyen parça. Son sütun: A'nın hepsi biterse var mı?
+
+**Çalışan**
+
+| Yapamaz | Hangisi | A'da |
+|---|---|---|
+| **Çalışanları toplu yükleyemez.** Herkes tek tek girilir ve her birini ikinci kişi onaylar; 9–10 Ocak veri girişinin yükü budur | Eklenmiyor | Yok |
+| Listeyi dışa aktaramaz | Eklenmiyor | Yok |
+| Onaylanmış kaydı değiştiremez: pozisyon, birim, sözleşme, iletişim bilgisi. Yanlış kayıt ikinci kişinin onayıyla kapatılır (A-3); yanlış ad ya da doğum tarihi bununla düzelmez | Eklenmiyor | Yok |
+| İşten ayrılışı ve "işe başlamadı"yı işleyemez | Eklenmiyor | Yok |
+| Evrak, kimlik no, sağlık, ücret, banka, ev adresi, acil durum kişisi, zimmet, eğitim, kademe ve vardiya giremez | Eklenmiyor | Yok |
+| Onayı Görev Merkezi kartından veremez; onay sayfasını açar | Eklenmiyor | **Var** (DL-7) |
+| Çalışanın hesabını kaydına bağlayamaz; çalışan kendi kaydını okuyamaz | Eklenmiyor | **Var** (DL-8, DL-9; Ö-7'ye bağlı) |
+| Bekleyen onay için hatırlatma ve toplu "bekleyen işler" sayfası bulamaz; taslağı iptal edilene haber gitmez | Eklenmiyor | Yok |
+| Yönetici kendi ekibini göremez; İK yetkisi tek şirkete daraltılamaz | Eklenmiyor | Yok |
+| Çalışan türü, sözleşme ve çalışma biçimi listelerine değer ekleyemez | Eklenmiyor | Yok |
+
+**İzin**
+
+| Yapamaz | Hangisi | A'da |
+|---|---|---|
+| **Hiç kimse gerçek izin isteyemez.** Canlıda çalışan kaynağı kapalıdır, hak girişi de reddedilir. İzinler bugünkü yolla tutulur | Eklenmiyor | **Var** (DL-4, DL-16) |
+| İK bütün talepleri göremez, ekrandan iptal edemez | Eklenmiyor | **Var** (DL-13) |
+| İzin türü ve **onaylayan ayarı** ekrandan girilemez | Eklenmiyor | **Var** (DL-14) |
+| Hak ve bakiye ekrandan girilemez | Eklenmiyor | **Var** (DL-15) |
+| E-posta haberi gitmez: onaylayan ve isteyen sayfaya bakar | Eklenmiyor | **Var** (DL-9) |
+| Görev Merkezi'ndeki izin kartında yalnız "Onayla" kalması sağlanmaz; bu yüzden gerçek kişiyle denenmez | Eklenmiyor | **Var** (P-5) |
+| Saatlik izin, toplu izin, çalışan adına İK girişi, erken dönüşte gün iadesi, yokken onayı devretme, "kim izinde" takvimi, bakiye hareket listesi | Eklenmiyor | Yok |
+| Takvim sonradan değişince gün iadesi; yıl sonu devri | Eklenmiyor | Yok |
+| Hastalık izni, rapor ve belge | Eklenmiyor (bilerek dışarıda) | Yok |
+
+Gerçek açılışta (10 Ocak değil) İK kalan günleri açılış bakiyesi olarak girer.
+
+**Toplantı**
+
+| Yapamaz | Hangisi | A'da |
+|---|---|---|
+| **Saat değişince yanıtları yeniden sordurmaz:** kişinin takvimi yeniden sorar, sistemde eski "katılacağım" durur | Bugün de böyle | **Var** (OC-06) |
+| İptal ettiği toplantıyı aynı bilgilerle yeniden açamaz; başlığı ya da saati değiştirir | Bugün de böyle; sistem artık söyler | Yok |
+| **Tek bir toplantıyı ya da türü gizli yapamaz; İK birebir görüşmesi açılmamalı.** Taslak tutanağı toplantıyı gören herkes görür | Bugün de böyle | Yok |
+| Kişinin dolu olup olmadığını göremez, ortak boş saat bulamaz, başka saat öneremez | Bugün de böyle | Yok |
+| Değişiklik ya da iptal postası gitmezse ekrandan öğrenemez | Bugün de böyle | Yok |
+| İptal postasında nedeni, değişiklik postasında eski saati göremez | Bugün de böyle | Yok |
+| Meet bağlantısını sisteme ürettiremez; bağlantı "Yer" kutusuna yapıştırılır, ayrı alanı yok | Bugün de böyle | Yok |
+| Yazılı sayfa yardımı bulamaz | Bugün de böyle | Yok |
+| Süre seçemez (bitiş saatini yazar); gündemi formda yazamaz, davet gündemsiz gider | Bugün de böyle | Yok |
+| Tutanakta madde notu yazamaz; düzeltmede karar silemez; iki kişi aynı anda düzeltirse sonuncu geçer | Not: bugün de böyle. Düzeltme: eklenmiyor | Yok |
+| Hatırlatma, "tutanak yayımlandı" ve "davetli reddetti" haberi alamaz; ret notu yazamaz | Bugün de böyle | Yok |
+| Zorunlu yoklama, kalite kaydı ve e-imza kutuları iş görmez; işaretlenmemelidir | Bugün de böyle | Yok |
+| Listede tutanağı eksik toplantıyı süzemez; raporda ad ve gerçek katılım oranı göremez | Bugün de böyle | Yok |
+| Dış katılımcı, çağrılmadan gelen, ek dosya ve "yapılmadı" sonucu giremez; toplu devir yapamaz | Bugün de böyle | Yok |
+
+**Zaman Çizelgesi**
+
+| Yapamaz | Hangisi | A'da |
+|---|---|---|
+| **Plandan gelen göreve elle satır eklerse bütün kayıt reddedilir** | Bugün de böyle | **Var** (K6) |
+| Kategori yoksa doğru mesajı göremez | Bugün de böyle | **Var** (K7) |
+| Yazılı yardım bulamaz; telefonda not yazamaz, tatil adını göremez | Bugün de böyle | **Var** (K5, K4) |
+| "8.30" yazınca 8:30 olmaz, 8:15 okunur; "Kaydet" ilk tıklamada çalışmayabilir | Bugün de böyle | **Var** (K9, K8) |
+| **Süresi geçmiş hafta geri gönderilirse düzeltemez;** hafta açma ekranı yok. 8 Şubat'tan önce çıkmalı | Bugün de böyle | Yok |
+| İzinli günü çizelgede göremez; o gün eksik görünür | Bugün de böyle | Yok |
+| Toplu onayda ve Görev Merkezi kartında satırları ve eksik günü göremez; onay listesinde hedef yok | Bugün de böyle | Yok |
+| Ekip toplamlarını göremez; göndermeden önce haftanın kime gideceğini göremez | Bugün de böyle | Yok |
+| Yanlış toplantı satırını sıfırlayamaz (en az 15 dakika kalır); iki sekme açıkken kaydedilemeyen süreyi koruyamaz | Bugün de böyle | Yok |
+| Günlük 8 saat hedefini değiştiremez | Bugün de böyle | Yok |
+| Sayacı ve haftalık hatırlatmayı kullanamaz; öneri kapalı tutmaktır | Ayarla kapalı | Yok |
+
+**Koşullar:** (1) iki hat gerçekten günde 12 saat çalışır; (2) 26 ve 27 Aralık sözleri o günlerde, eklerin onayı yukarıdaki günlerde gelir; MOD-0290-FU08 en geç 30 Aralık sabahı ana daldadır; (3) hız oranı en çok 1,0;
+(4) Windows ölçülmüş ve çalışır; (5) ilk gerçek çalışan kaydından önce E-5, ilk aktif çalışandan önce Ö-4c biter; (6) ikinci kişi 7 Ocak'ta hazırdır; (7) Çalışan sürüm 7 en geç
+2 Ocak sabahı onaylıdır; (8) İzin gösterilecekse deneme verisi 7–9 Ocak'ta yüklenir (§3.8).
 
 **Riskler:**
 
 | Risk | Etkisi | Önlem |
 |---|---|---|
 | Bütün onaylar gecikir | 1, 2, 3 gün gecikme: 7 Oca, 8 Oca, 9 Oca | Metinler 26–28 Aralık'ta yazılır ve incelenir |
-| İşler üst uçta çıkar | 284 saat gerekir, 240 var; sığmaz | §4'teki karar noktası |
+| İşler üst uçta çıkar | 288 saat gerekir, 240 var; sığmaz | §4'teki karar noktası |
 | Üç servisli işler (Ç DL-4, DL-5, Ö-1) yavaş gider | Emsal az; oran burada yükselebilir | 30 Aralık ölçümünde Ö-1 ayrı bakılır |
-| FU06 onayı gecikir | 31 Aralık'ta gelirse B 7 Oca, 2 Ocak'ta gelirse 8 Oca | §3.4 |
-| MOD-0290-FU08 ana dala girmez | B 236,75 saate çıkar, yine 6 Oca; ama aynı uç iki yerde yazılmış olur | Önce FU08 birleştirilir |
-| İki hat aynı anda Platform'a yazar | Çakışan çift yok (§3.5); yine de tek hatta düşerse 10 Oca | Her iş metnine §3.5'teki dosya kuralı yazılır |
+| FU06 onayı gecikir | 30 Aralık'ta gelirse B 7 Oca, 31 Aralık'ta 8 Oca, 2 Ocak'ta 9 Oca | §3.4 |
+| Çalışan sürüm 7 onayı gecikir | 3 Ocak'ta gelirse B 7 Oca, 4 Ocak'ta 8 Oca | Metin sürüm 6 onaylanınca yazılır; hedef 31 Aralık (§3.7) |
+| MOD-0290-FU08 ana dala girmez | B 239,95 saate çıkar ve 7 Ocak'ta biter; aynı uç iki yerde yazılmış olur | Önce FU08 birleştirilir |
+| İki hat aynı anda Platform'a yazar | Listelerde çakışan çift yok (§3.5); gerçek kod çakışırsa ve iş tek hatta düşerse 9 Oca | Her iş başlarken gerçek dosya listesi karşılaştırılır; her iş metnine §3.5'teki dosya kuralı yazılır |
 | Bilgisayar yetmez | Testler tekrarlanır | Windows ölçülmeden 12 saat varsayılmaz |
 
-**Yer daralırsa iniş sırası:** İzin DL-13, 14 ve 15 (9,80 saat) zaten B'nin dışında. Sonra Toplantı taslağının kendi sırası: saat değişince yeniden sorma (OC-06), yanıt çubuğu,
-devam toplantısının kişileri, "Yayımla önce kaydeder", "başlamamış" denetimi; Google Meet düğmesi en son. Bu da yetmezse İzin'in bütün işleri iner (37,15 saat);
-işe giriş akışını bırakmadan **önce** bu seçenek sahibe sunulur. K0–K3, S28 ve "inmez" işler hiç inmez.
+**Yer daralırsa ilk seçenek B2'dir:** İzin'in kodu iner, işe giriş akışı kalır. Sahip İzin'in inmesini istemezse Toplantı taslağının kendi sırası uygulanır: OC-06 zaten indi; sonra yanıt çubuğu,
+devam toplantısının kişileri, "Yayımla önce kaydeder", "başlamamış" denetimi; Google Meet düğmesi en son. K0–K3, S28 ve "inmez" işler hiç inmez.
 
 DL-15 beş İzin sayfasının son denetimlerini de taşır; yapılana kadar İzin ekranları bitmiş sayılmaz. Sahibe bugün söylenir.
+Yer açılırsa sıra: OC-06, sonra DL-14 (tür ve onaylayan girişini ekrana taşır), DL-13, DL-15.
 
 ### 3.2 A: hepsi
 
 **B'ye ek olarak:** çalışan kendi hesabıyla gerçek izin ister; yönetici e-posta alır; İK listeleri gerçek çalışanla dolar; işe giriş onayı Görev Merkezi'nde görünür;
-Zaman Çizelgesi'nde yardım ve telefon düzeltmeleri tamamlanır.
-**Yine olmaz:** saatlik izin, izinli günün çizelgede görünmesi, Meet bağlantısını sistemin üretmesi, takvim sonradan değişince izin günlerinin iadesi (İ DL-17).
+toplantının saati değişince herkese yeniden sorulur; Zaman Çizelgesi'nde yardım ve telefon düzeltmeleri tamamlanır.
+**Yine olmaz** (tam liste §3.1): saatlik izin, izinli günün çizelgede görünmesi, Meet bağlantısını sistemin üretmesi, takvim sonradan değişince izin günlerinin iadesi (İ DL-17).
 
 **B'ye ek koşullar:** hız oranı **en çok 0,8**; Ö-7 en geç 4 Ocak'ta; Ö-8 ve P-5 onaylı; İzin'in yetkisi rollere elle verilmiş; İzin'in hukuk soruları (L-1…L-9)
 için İK'nın bugünkü davranışı kabul etmesi. Pay yoktur: oran 0,8'de bile kod 7 Ocak'ta biter.
@@ -261,7 +359,7 @@ Zaman Çizelgesi K0–K3 ile kullanılır; İzin deneme verisiyle gösterilir.
 **Yapamaz:** çalışanı onaylayamaz, numara veremez, aktif edemez; gerçek izin isteyemez. Toplantı'da saat değişince yanıtlar sıfırlanmaz; ayrıntı sayfasında yanıt
 çubuğu yoktur, verilen yanıt değiştirilemez; devam toplantısı kişisiz açılır; yayımlamadan önce elle kaydetmek gerekir; başlamamış toplantı yanlışlıkla yayımlanabilir.
 **Google Meet düğmesi C'de vardır.** Toplantı taslağının iniş sırasına uyuldu: ilk beş iş iner, sahibin istediği düğme en son iner.
-**Koşullar:** 26 Aralık sözleri; Ö-1'in taşıma parçası ve Ö-3'ün dizin çifti 29, Ö-4a ve Toplantı 30 Aralık'ta, Zaman 2 Ocak'ta onaylı. 148,90 plan saati:
+**Koşullar:** 26 ve 27 Aralık sözleri; Ö-1'in taşıma parçası ve Ö-3'ün dizin çifti 29, Ö-4a ve Toplantı 30 Aralık'ta, Zaman 2 Ocak'ta onaylı. 148,90 plan saati:
 
 | Gün | Hat 1 | Hat 2 | Günün saati | Biriken |
 |---|---|---|---|---|
@@ -269,7 +367,7 @@ Zaman Çizelgesi K0–K3 ile kullanılır; İzin deneme verisiyle gösterilir.
 | 28 Ara Pzt | T S28-P3✓, T S28-P4✓, Ö-9✓, Ö-5✓, İ DL-3 | Ö-6✓, İ DL-1✓, İ DL-2✓ | 21,30 | 45,30 |
 | 29 Ara Sal | İ DL-3✓, İ DL-19✓, İ DL-5✓, Ö-3 dizin çifti✓, Ç DL-3 yazım | Ç DL-2✓, Ö-1 taşıma✓, İ DL-6 | 24,00 | 69,30 |
 | 30 Ara Çar | Ç DL-3 yazım✓, Ö-4a | İ DL-6✓, T OC-01✓, T OC-02 | 24,00 | 93,30 |
-| 31 Ara Per | Ö-4a✓, P-7 rota✓, İ DL-7✓, İ DL-8✓ | T OC-02✓, T OC-10a✓, T OC-03✓, T OC-04 | 20,75 | 114,05 |
+| 31 Ara Per | Ö-4a✓, P-7 rota✓, İ DL-7✓, İ DL-8✓ | T OC-02✓, T OC-03✓, T OC-10a✓, T OC-04 | 20,75 | 114,05 |
 | 1 Oca Cum | — | — | 0,00 | 114,05 |
 | 2 Oca Cmt | Z K0–K3 | T OC-04✓, İ DL-10✓, İ DL-11✓, T OC-11a✓, T OC-13✓, T OC-14a | 24,00 | 138,05 |
 | 3 Oca Paz | Z K0–K3✓, Ç DL-3 kabul✓ | T OC-14a✓, İ DL-12✓, E-5 liste araması✓ | 10,85 | 148,90 |
@@ -281,20 +379,22 @@ C sahibin istediği işe giriş akışını vermez; yalnız §4'teki sınır aş
 
 ### 3.4 FU06 onaylanmadan kod taşınamaz: B'ye etkisi
 
-Deneme deposundaki 39 kod dosyası, FU06 paketinin yeni sürümü incelenip onaylanmadan alınmaz. Arkasında 76,90 plan saati bekler: Ö-1, Ö-4, Ç DL-3'ün kabulü, DL-4, DL-5, DL-6
+Deneme deposundaki 39 kod dosyası, FU06 paketinin yeni sürümü incelenip onaylanmadan alınmaz. Arkasında 84,10 plan saati bekler: Ö-1, Ö-4, Ç DL-3'ün kabulü, DL-4, DL-5, DL-6
 ve A-3 düzeltmesi. Bekleyen süre öteki işlerle doldurularak hesaplandı:
 
 | FU06 yeni sürümü ne zaman onaylanır | B biter | C biter |
 |---|---|---|
 | 29 Aralık sabahı (plan) | 6 Oca | 3 Oca |
-| 30 Aralık | 6 Oca | 3 Oca |
-| 31 Aralık | 7 Oca | 3 Oca |
-| 2 Ocak | 8 Oca | 3 Oca |
-| 3 Ocak | 9 Oca | 4 Oca |
-| 4 Ocak | 10 Oca | 5 Oca |
+| 30 Aralık sabahı | 7 Oca | 3 Oca |
+| 31 Aralık sabahı | 8 Oca | 3 Oca |
+| 2 Ocak sabahı | 9 Oca | 3 Oca |
+| 3 Ocak sabahı | 10 Oca | 4 Oca |
+| 4 Ocak sabahı | 11 Oca | 5 Oca |
 
-**Bir gün gecikme emilir, ikinci gün B'yi 6 Ocak'tan çıkarır.** Bu yüzden FU06 metni 27 Aralık'ta yazılır, 28 Aralık'ta incelenir. 31 Aralık sabahı hâlâ onay yoksa
-iş indirmek tarihi geri getirmez; geciken kısım uzun zincirdir. O zaman sahibe iki yol sunulur: C, ya da birleştirme gününü kaydırmak.
+**Eşik 29 Aralık sabahıdır; emilecek gün kalmadı.** Sürüm 3'te bir gün gecikme emiliyordu; Çalışan'ın büyüyen dilimleri o payı bitirdi. Tablonun günleri iki hat, 12 saat ve oran 1,0 içindir;
+oran 0,8 ise B zaten 5 Ocak'ta biter ve bir günlük pay geri gelir.
+FU06 metni 27 Aralık'ta yazılır, 28 Aralık'ta incelenir. **30 Aralık sabahı gelirse birleştirme 8 Ocak'a, 31 Aralık sabahı gelirse 9 Ocak'a kayar;** canlıya çıkış da aynı kadar kayar.
+İş indirmek bu günü geri getirmez, geciken kısım uzun zincirdir. B2 de bunu geri getirmez. O zaman sahibe iki yol sunulur: C, ya da birleştirme gününü kaydırmak.
 
 ### 3.5 Platform'da yan yana yazılan işler: dosya ölçümü
 
@@ -306,9 +406,9 @@ Dosya listeleri paketlerden, taslaklardan ve S28 iş metinlerinden (v0.3) çıka
 |---|---|---|
 | Ö-6 ↔ T OC-01 | Rol ekranı `_IndexL10n.cshtml` ve `RoleAssignmentsIndex` 7 dil | 27 ve 30 Aralık. **Ö-6 kayarsa OC-01'den önce biter** |
 | Ö-1 ↔ Ö-4a ↔ Ö-4b | `TrustedServiceTokenValidationExtensions.cs` | Tek hatta, arka arkaya |
-| Ö-1 ↔ Ç DL-4 | `WorkflowTemplateCatalog.cs`, güvenilir başlatma listesi | Ç DL-4 Ö-1'i bekler |
+| Ö-1 ↔ Ç DL-4 | `product-identity-templates.json`, `TrustedWorkflowStartAuthorization` ayarı | Ç DL-4 Ö-1'i bekler |
 | Ö-9 ↔ Ç DL-2 ve sonrası | `HcmEmployeeMasterManifestProvider.cs` | Ö-9 önce |
-| Ç DL-2 ↔ Z K5 (A) | `page-help-ledger.md` başlığındaki sayı | 28 Aralık ve 6–7 Ocak |
+| Ç DL-2 ↔ Z K5 (A) | `page-help-ledger.md` başlığındaki sayı | 28 Aralık ve 7–8 Ocak |
 | T OC-01, 02, 04, 06, 10a, 13 | `MeetingCommandHandlers.cs`, `form.js`, `MeetingModels.cs`, `api.js`, toplantı dil dosyaları | Toplantı tek sıra yürür |
 
 Plan dışından iki çakışma: `wms-ct-01` dalı servis belirteci dosyasını, MOD-0018-FU33 izin sayısını (Ö-6 ile 15 → 18, FU33 de girerse 20) değiştiriyor. Sonra giren düzeltir.
@@ -326,33 +426,27 @@ Plan dışından iki çakışma: `wms-ct-01` dalı servis belirteci dosyasını,
 | `AuditTrailStandardTests.cs` sayıları | Çalışan kendi satırını; Ö-4b yeni istisna gerekirse Platform satırını |
 | `BackgroundJobContractsTests.cs`; `MeetingManifestProviderTests.cs` (10 → 11) | Yalnız İzin DL-5 ve DL-16; yalnız OC-01 |
 
-**B'de yan yana düşen işler** (toplam Platform içi 41,10 saat; 1 saatten kısa ve ortak dosyasız olanlar yazılmadı):
+**B'de yan yana düşen işler** (toplam Platform içi 36,70 saat; 1 saatten kısa ve ortak dosyasız olanlar yazılmadı):
 
 | Yan yana yazılan | Gün | Saat | Ortak dosya |
 |---|---|---|---|
 | T OC-01 ↔ Ö-1 kalan | 30 Ara | 6,00 | yok |
-| T OC-02 ↔ Ö-4a | 30 Ara, 31 Ara | 5,50 | yok |
-| T OC-04 ↔ Z K0–K3 | 2 Oca | 3,90 | yok |
+| T OC-02 ↔ Ö-4a | 30 Ara, 31 Ara | 4,15 | yok |
 | Ö-4c ↔ İ DL-11 | 6 Oca | 3,60 | yok |
-| T OC-04 ↔ Ö-4b | 31 Ara, 2 Oca | 3,35 | yok |
+| Ö-4b ↔ İ DL-3 | 31 Ara, 2 Oca | 3,55 | bağımlılık kaydı, veritabanı kaydı; yalnız ek satır |
+| Ö-4a ↔ İ DL-2 | 31 Ara | 3,00 | bağımlılık kaydı, veritabanı kaydı; yalnız ek satır |
+| T OC-13 ↔ İ DL-7 | 5 Oca | 2,75 | yok |
 | Ö-4c ↔ İ DL-12 | 6 Oca | 2,60 | yok |
-| T OC-03 ↔ Ö-4b | 31 Ara | 2,50 | yok |
-| T OC-13 ↔ İ DL-6 | 5 Oca | 2,45 | yok |
-| T OC-14a ↔ İ DL-7 | 5 Oca | 1,70 | yok |
-| T S28-P2 ↔ Ö-5 | 27 Ara, 28 Ara | 1,65 | yok |
-| T OC-13 ↔ İ DL-7 | 5 Oca | 1,55 | yok |
-| T OC-03 ↔ Ö-2 | 31 Ara | 1,50 | yok |
-| T OC-10a ↔ Ö-4a | 31 Ara | 1,40 | yok |
-| T OC-14a ↔ İ DL-8 | 5 Oca | 1,30 | yok |
-| T OC-10a ↔ Ö-2 | 31 Ara | 1,10 | yok |
+| T OC-14a ↔ İ DL-8 | 5 Oca, 6 Oca | 2,50 | yok |
+| T OC-03 ↔ Ö-4b | 31 Ara | 2,30 | yok |
+| T OC-03 ↔ Ö-2 | 31 Ara | 1,70 | yok |
+| T OC-02 ↔ Ö-1 kalan | 30 Ara | 1,35 | yok |
 | Ö-4c ↔ İ DL-10 | 6 Oca | 1,00 | yok |
-| Ç DL-5 ↔ İ DL-3 | 3 Oca, 4 Oca | 4,55 | ortak dil ve yardım; yalnız ek satır |
-| Ç DL-3 yazım ↔ İ DL-1 | 28 Ara, 29 Ara | 3,90 | ortak dil ve yardım; yalnız ek satır |
-| Ç DL-5 ↔ İ DL-2 | 3 Oca | 2,40 | ortak dil ve yardım; yalnız ek satır |
-| Ç DL-4 ↔ İ DL-2 | 3 Oca | 1,50 | ortak dil ve yardım; yalnız ek satır |
+| Ö-4c ↔ İ DL-8 | 6 Oca | 0,10 | bağımlılık kaydı; yalnız ek satır |
+| Ç DL-3 yazım ↔ İ DL-1 | 28 Ara, 29 Ara | 3,20 | ortak dil ve yardım; yalnız ek satır |
 
-**Sonuç:** çakışma yüzünden yer değiştiren iş ve kayan gün yok. B'nin sırası yeni saatler ve onay günleri yüzünden değişti; İzin'in üç ekranı dışarı çıkınca bitiş yine 6 Ocak.
-**Kural:** her iş ortak dil dosyasında kendi anahtar öbeğinin yanına ekler, dosyanın sonuna değil; kabulden önce öteki hattın son hâlini alır ve ilgili testi yeniden koşar.
+**Sonuç:** **listelerde** çakışma yok; bu yüzden yer değiştiren iş ve kayan gün yok. Ö-4 ve Ö-10 eklerinin son dosya listesi henüz onaylı değil.
+**Kural:** her iş başlarken gerçek dosya listesi öteki hattınkiyle karşılaştırılır. Her iş ortak dil dosyasında kendi anahtar öbeğinin yanına ekler, dosyanın sonuna değil; kabulden önce öteki hattın son hâlini alır ve ilgili testi yeniden koşar.
 
 ### 3.6 Ö-7: hesap ile kişinin bağı
 
@@ -361,7 +455,7 @@ Plan dışından iki çakışma: `wms-ct-01` dalı servis belirteci dosyasını,
 - **4 Ocak hedefi tutar, payı azdır.** Ö-7 4–6 saattir, %30 payla 6,50. Kimlik tarafı 31 Aralık'ta başlarsa aynı gün, en geç 2 Ocak'ta bitebilir. 1 Ocak ve hafta sonu
   çalışmazsa 31 Aralık'ta başlayıp 4 Ocak'ta bitirmesi gerekir.
 - **Şartı:** kimlik tarafının paketi 30 Aralık'a kadar yazılmış, incelenmiş ve onaylanmış olmalı. Gün sözü henüz yok.
-- **B ve C hiç etkilenmez.** Yalnız A'da Ç DL-8, Ç DL-9, İ DL-4 ve İ DL-16 bekler. Ç DL-8 plana göre 6 Ocak'ta başladığı için gerçek sınır bir gün öncesinin akşamıdır (hız oranı 1,0; hat daha hızlıysa
+- **B ve C hiç etkilenmez.** Yalnız A'da Ç DL-8, Ç DL-9, İ DL-4 ve İ DL-16 bekler. Ç DL-8 plana göre 7 Ocak'ta başladığı için gerçek sınır bir gün öncesinin akşamıdır (hız oranı 1,0; hat daha hızlıysa
   4 Ocak hedefi gerekir):
 
 | Ö-7 teslimi | A biter |
@@ -374,30 +468,85 @@ Plan dışından iki çakışma: `wms-ct-01` dalı servis belirteci dosyasını,
 
 - **Ö-7 gelmeden ilerleyebilenler:** Ç DL-8'in yazımı (sahte sunucuyla), Ç DL-9'un numarayla okuma ve liste uçları, İ DL-4'ün yazımı (paketteki deneme kaynağıyla), İ DL-9, Z K4–K9,
   Ö-8 ve P-5. Bunların Ö-7'ye bağlı kabul maddeleri gerçek uçla ölçülmeden bitmiş sayılmaz. Bu ayrım bizim önerimizdir; tablo onu saymaz.
-- **Düzeltilecek belge:** `o7-account-person-link.md` "Ö-7, sonra Ö-3'ün kalanı" diyor; bu sıra geçersizdir.
-- **Erken karar:** bağlama uçları servis belirteciyle açılacaksa Ö-3'e bir çift daha girer (+0,5–1 saat). Bu, 29 Aralık'tan önce belli olmalı; yoksa Ö-3 yeniden açılır.
+- `o7-account-person-link.md` aynı sırayı yazıyor: Ö-6, Ö-3'ün tamamı, sonra Ö-7.
+- **Erken karar:** bağlama uçları servis belirteciyle açılacaksa Ö-3'e bir çift daha girer (+0,5–1 saat). Mesaj bu seçimi
+  28 Aralık'a kadar istiyor; sonra gelirse Ö-3 yeniden açılır.
+
+### 3.7 Çalışan sürüm 7: ayrı onay ve etkisi
+
+Ç DL-4'ün iş metni incelemesi (H-1) pakette bir çelişki buldu: servis gönderim ortasında durursa Ayşe'nin isteği **numarasız** onaya gidebilir. Ek metni hazır:
+`work-packs/hcm-employee/PACK-REV7-ADDENDUM-DRAFT.md`. Bağımsız incelemesi sürüyor.
+
+- **DL-1, DL-2 ve DL-3 sürüm 6 ile yazılır;** beklemez. DL-4, DL-5 ve DL-6 sürüm 7'nin ayrı «onayla» sözünü bekler.
+- **Saat:** DL-4 8,5–12,5 (7–10 idi), DL-5 9–14,5 (7–11 idi), DL-6 4,5–7 (4–6 idi). Toplam +4–7 saat; %30 payla B'ye yaklaşık 7,2 plan saati. Yazım ve inceleme bu saatte yoktur.
+- **Sıra:** sürüm 6 onaylanınca 27–28 Aralık'ta yazılır, 29–30 Aralık'ta incelenir, 31 Aralık'ta sahibe sunulur. Ç DL-4 2 Ocak'ta başlar.
+
+| Sürüm 7 ne zaman onaylanır | B biter |
+|---|---|
+| 2 Ocak sabahı ya da daha önce (plan) | 6 Oca |
+| 3 Ocak | 7 Oca |
+| 4 Ocak | 8 Oca |
+| 5 Ocak | 9 Oca |
+
+### 3.8 İzin deneme verisi: kim yükler, kaç saat
+
+B'de İK'nın üç ekranı olmadığı için veri, ekrandan değil doğrudan uçlardan yüklenir. Canlıda hak girişi 503 ile reddedilir; bu iş **yalnız deneme ortamında** yapılır.
+
+| Ne | Kim | Saat (tahmin) |
+|---|---|---|
+| Yükleme betiği: 2–3 izin türü, onaylayan ayarı ve yedeği, uydurma çalışanların hakları | CT | 1–2 |
+| Ortam: sahte çalışan kaynağı ayarı, modülün açılması, 2027 takvimi, pozisyon bağları, deneme hesapları ve rolleri; yükleme ve bir istek–onay turu | CT | 0,5–1 |
+| **Toplam** | CT; sahip yalnız gösterimi izler | **1,5–3** |
+
+- **Ne zaman:** İ DL-12 bitince, 7–9 Ocak. Sahte çalışanlar uydurmadır; gerçek ad girilmez. En az iki deneme İK hesabı gerekir, çünkü kimse kendi hakkını giremez.
+- **B saatine girmez,** Zaman Çizelgesi kurulumu gibi kod dışı iştir. Kod hattına verilirse B 240,55 saat olur ve 240'ı aşar. Yüklenmezse İzin gösterilemez.
+- **Saatin dayanağı yok:** pakette tahmin bulunmadı; sayı bizimdir. DL-14 yapılırsa tür ve onaylayan ekrandan girilir.
+
+### 3.9 B2: İzin kodu 11 Ocak sonrasına kalır
+
+İzin'in yalnız paketi (sürüm 16) onaylanır; sunumda prototip gösterilir ve prototip olduğu söylenir. İzin'in dilimleri 11 Ocak'ta, onaylı paketle başlar.
+
+- **Saat ve gün:** 216,40 plan saati, 6 Oca (12 saat, oran 1,0). Pay 23,60 saat. OC-06 ve K4–K9 içindedir.
+- **Payın sınırı:** son iş Ö-4c uzun zincirin ucundadır ve 6 Ocak'ta, 12 saatin 9,45'inde biter. Zincirin kendi payı yalnız 2,55 saattir. Bütün onaylar bir gün kayarsa 7 Oca, iki gün kayarsa 8 Oca.
+  Günde 11 saatle de 6 Ocak'ta biter; B aynı durumda 7 Ocak'a kayar.
+- **Kaybedilen:** izin isteme ve onayın çalışır gösterimi. Gerçek izin B'de de yoktu; kullanıcı 10 Ocak'ta bundan başka bir şey kaybetmez.
+
+**Ö-1…Ö-10'dan hangileri gerekmez?**
+
+| Ön koşul | B2'de |
+|---|---|
+| Ö-1, Ö-2, Ö-4, Ö-5, Ö-6, Ö-9, Ö-10 | **Gerekir;** hepsi Çalışan içindir |
+| Ö-3 | Dört çift gerekir. **Yalnız beşinci çift gerekmez** (İzin'in çalışan özeti, 0,5–1 saat) |
+| Ö-7, Ö-8 | Gerekmez; B'de de gerekmiyordu, yalnız A içindir. İzin 11 Ocak'tan sonra gerçek kullanıma açılacaksa Ö-7 yine beklenir |
+| P-5, P-7 ve İzin deneme verisi | Gerekmez |
+| E-5 | Gerekir |
+
+**Sözler:** O-12 ve İzin sürüm 16 «onayla» yine istenir, ama 27–28 Aralık yerine 8 Ocak'a kadar yeter. Zaman Çizelgesi kararı 7 "K0–K9" olur ve ekin onayı yine 2 Ocak'tır. Yukarıdaki "saat değişikliğinin
+denetim yazısı" sorusu yanıtlanmalıdır, çünkü OC-06 içeridedir.
+**Geçiş bedeli:** 28 Aralık akşamı geçilirse İzin'e yalnız birkaç dakika harcanmıştır; 30 Aralık akşamı geçilirse DL-1 (3,90 saat) ve beşinci çift (0,95 saat) 11 Ocak'a hazır bekler.
 
 ## 4. Karar noktaları
 
 **Ölçü:** hız oranı = başlatmadan kabule geçen hat saati ÷ plan saati. Onay bekleme ve kapalı bilgisayar ayrı yazılır, orana girmez.
+B'nin sıfıra yakın payı yüzünden 12'nin altındaki her ölçü bir işin inmesi demektir; ilk seçenek B2'dir.
 **Tek sayı:** `günlük saat ÷ hız oranı`. Gereken = kalan plan saati ÷ (iki hat × 10 gün):
 
 | Tek sayı | Karar | Hesap |
 |---|---|---|
-| 15 ve üstü | A açık kalır | 283,20 saat, son işler sırayla beklediği için 12 saat ve 0,8 oran gerekir |
-| 12 ve üstü | **B**; pay varsa İ DL-13, 14, 15 | 235,10 saat → 11,8 |
-| 11–12 | **B, iniş sırasıyla** | Toplantı'nın inebilen beş işi inince 11,3 |
-| 11'in altı | **C hazırlığı.** Önce sahibe sorulur: İzin tümüyle insin, işe giriş akışı kalsın mı? | İzin'siz B 197,95 saat → 9,9 |
-| 9,9 altı | **C** | 148,90 saat → 7,4 |
+| 15 ve üstü | A açık kalır | 290,40 saat, son işler sırayla beklediği için 12 saat ve 0,8 oran gerekir |
+| 12 ve üstü | **B**; pay varsa OC-06, sonra İ DL-14, 13, 15 | 238,30 saat → 11,9 |
+| 11–12 | **B2**; sahip İzin'i tutmak isterse Toplantı'nın dört işi iner | B2 günde 11 saatle 6 Ocak'ta biter (sıralama hesabı). 216,40 saat → 10,8, ama zincir yüzünden 11 gerekir |
+| 11'in altı | **C hazırlığı.** Önce sahibe sorulur: B2 kalsın, birleştirme 8 Ocak'a kaysın mı? | B2 günde 10,5 saatle 7 Ocak'ta biter |
+| 10,5'in altı | **C** | 148,90 saat → 7,4 |
 
-Sınıra yakınsa 30 Aralık'ta yeniden ölçülür. Örnek: günde 10 saat ve oran 0,85 → 11,8: B, iniş sırasıyla.
+Sınıra yakınsa 30 Aralık'ta yeniden ölçülür. Örnek: günde 10 saat ve oran 0,85 → 11,8: B2.
 Plan saatleri: Ç DL-1 11,70; S28-P1 ve P2 5,00'er; Ö-1 taşıma 3,90.
 
 | Ne zaman | Ölçülecek sayılar | Karar |
 |---|---|---|
-| **28 Aralık akşamı** | Ç DL-1, S28-P1 ve S28-P2'nin oranı; hat başına gerçekten çalışılan saat (iki günde en az 24 beklenir); iş başına kabul koşusu ve yük yüzünden tekrar sayısı; Windows'ta bir derleme ve test süresi | Yukarıdaki tablo; 11'in altındaysa C'ye geçiş hazırlanır |
-| **29 Aralık öğlen** | Ç DL-1 kabul edildi mi; FU06 ve Ö-3'ün iki eki onaylı mı; öteki eklerin incelemesi bitti mi; kimlik tarafı Ö-7 için gün verdi mi | Ç DL-1 kabul edilmediyse **C**. Ö-7 günü 4 Ocak'tan sonraysa ya da yoksa A kapanır |
-| **30 Aralık akşamı** (kesin karar) | Kabul edilen işlerin plan saati toplamı (planda 96,00, başlamış işler dahil); bütün işlerin oranı; Ö-1, Ö-3 ve Ö-4 onaylı mı | Üçü onaylıysa yukarıdaki tablo uygulanır. Biri 31 Aralık sabahına da yetişmeyecekse **C**. A, ancak tek sayı en az 15 ve Ö-7 günü 4 Ocak ya da öncesiyse sürer |
+| **28 Aralık akşamı** | Ç DL-1, S28-P1 ve S28-P2'nin oranı; hat başına gerçekten çalışılan saat (iki günde en az 24 beklenir); iş başına kabul koşusu ve yük yüzünden tekrar sayısı; Windows'ta bir derleme ve test süresi | Yukarıdaki tablo; 12'nin altındaysa B2 sahibe sorulur, 11'in altındaysa C'ye geçiş hazırlanır |
+| **29 Aralık öğlen** | Ç DL-1 kabul edildi mi; FU06 ve Ö-3'ün iki eki onaylı mı; öteki eklerin incelemesi bitti mi; kimlik tarafı Ö-7 için gün verdi mi; FU08'in birleştirme günü | Ç DL-1 kabul edilmediyse **C**. FU06 sabah onaylanmadıysa birleştirmenin 8 Ocak'a kayacağı sahibe aynı gün söylenir. Ö-7 günü 4 Ocak'tan sonraysa ya da yoksa A kapanır |
+| **30 Aralık akşamı** (kesin karar) | Kabul edilen işlerin plan saati toplamı (planda 95,70, başlamış işler dahil); bütün işlerin oranı; Ö-1, Ö-3 ve Ö-4 onaylı mı | Üçü onaylıysa yukarıdaki tablo uygulanır. FU06 31 Aralık sabahı gelirse B ancak birleştirme 9 Ocak'a kaydırılırsa sürer. Biri 31 Aralık sabahına da yetişmeyecekse **C**. A, ancak tek sayı en az 15 ve Ö-7 günü 4 Ocak ya da öncesiyse sürer |
 
 **Planda 28 Aralık akşamı bitmiş olanlar:** Ç DL-1, Ç DL-2, Ö-5, Ö-6, Ö-9, T S28-P1, T S28-P2, T S28-P3, T S28-P4.
 **30 Aralık akşamı:** Ç DL-1, Ç DL-2, Ç DL-3 yazım, Ö-1 taşıma, Ö-1 kalan, Ö-3 dizin çifti, Ö-3 kalan, Ö-3 İzin çifti, Ö-5, Ö-6, Ö-9, Ö-10, İ DL-1, T S28-P1, T S28-P2, T S28-P3, T S28-P4, T OC-01.
@@ -414,47 +563,48 @@ görüş "yapılmasın" dedi. Yalnız 10 Ocak'ta gerçek izin istemek şart olur
 
 Belge işidir; ürün kodu ve push yoktur. Sıra, bekletme gücüne göredir:
 
-1. **FU06'nın A-17'li yeni sürümü ve incelemesi**; ardından Ö-3, Ö-4, Ö-10, Ö-2 ekleri. Taslaklar inceleme sonrası düzeltildi (`four-modules-prereq-drafts/`); Ö-4 ve izin metninin açık bulguları kapanmalı. Ö-3 ve Ö-4'ün
+1. **FU06'nın A-17'li yeni sürümü ve incelemesi**; ardından Ö-3, Ö-4, Ö-10, Ö-2 ekleri ve Çalışan sürüm 7 ekinin incelemesi. Taslaklar inceleme sonrası düzeltildi (`four-modules-prereq-drafts/`); Ö-4 ve izin metninin açık bulguları kapanmalı. Ö-3 ve Ö-4'ün
    kimlikleri ayrılacak. MOD-0290-FU08'in ana dala giriş günü sorulur.
 2. İzin sürüm 16: hazır metnin O-12'ye göre iki hâli (O, A ve D parçaları) kontrol edilir; söz gelince aynı gün işlenir.
 3. Toplantı taslağı sürüm 6'nın kısa incelemesi ve paket eki; S28 iş metinlerindeki açık bulgular. Zaman Çizelgesi taslağı sürüm 3 UYGUN; paket eki yazılır.
-4. İş metinleri: Ç DL-1 v0.4 hazır (inceleme UYGUN); Ç DL-2 ve DL-3 v0.2'nin incelemesi; İ DL-1 ve DL-2.
+4. İş metinleri: Ç DL-1 v0.5 ve DL-2 v0.3 UYGUN; Ç DL-4 v0.1 KOŞULLU, bulguları sürüm 7 eki ve DL-4 v0.2'de kapanıyor; Ç DL-3'ün incelemesi; İ DL-1 ve DL-2.
 5. A'nın kalan işleri için iş metinleri; B erken biterse hat beklemesin.
 6. §3.5'teki dosya kuralının iş metinlerine yazılması.
 7. Kimlik tarafına üç soru: Ö-7'nin günü ve sözleşmesi, Ö-3'ü kim yazar, Ö-3 ile Ö-6'nın sırası.
-8. Canlıya çıkış, yedek ve geri dönüş adımları; veri giriş listeleri.
+8. Canlıya çıkış, yedek ve geri dönüş adımları; veri giriş listeleri; İzin deneme verisinin betiği (§3.8).
 
 ## 7. Doğrulanmayanlar
 
 - Hız oranı bu iş için ölçülmedi; ilk ölçü 28 Aralık'tadır. "Düşük, orta, yüksek" sözleri tahmine dayanır, gözlem değildir.
 - Windows, canlı veritabanı, birleştirme isteği 576 ve kimlik tarafının teslim günü ölçülmedi.
-- Ön koşul taslaklarının kapanış incelemesi: Ö-1, Ö-2, Ö-3, Ö-5, Ö-6, Ö-8, Ö-9 ve Ö-10 UYGUN; Ö-4, Ö-7, E-5 ve izin metni KOŞULLU. Bu bir onay değildir. Ö-4c'nin saati üst uca yakın çıkabilir.
+- Ön koşul taslaklarının kapanış incelemesi: Ö-1, Ö-2, Ö-3, Ö-5, Ö-6, Ö-8, Ö-9 ve Ö-10 UYGUN; Ö-4, Ö-7, E-5 ve izin metni KOŞULLU; düzeltildiler, yeniden incelenmediler. Bu bir onay değildir. Ö-4c'nin saati üst uca yakın çıkabilir.
 - Dosya çakışması yalnız belgelerdeki listelerden ölçüldü; Ö-4 ve OC işlerinin bağımlılık kaydına satır ekleyip eklemeyeceği yazılı değil.
+- Çalışan sürüm 7 ekinin incelemesi bitmedi; saatleri değişebilir. İzin deneme verisinin saati bizim tahminimizdir.
+- "Neyi yapamaz" tabloları paketlerden ve Ocak taslaklarından yazıldı; canlı ekranda denenmedi.
 - MOD-0290-FU08'in ana dala ne zaman gireceği bilinmiyor.
 - "Paket yok" sonucu paket adları, durumları ve metin aramalarına dayanır; her paket baştan sona okunmadı.
 - Toplantı taslağı sürüm 6'nın sürüm 5'ten farkı ayrıca incelenmedi; saatleri ondan alındı.
 
-## 8. Sürüm 2'den farkı
+## 8. Sürüm 3'ten farkı
 
-| Konu | Sürüm 2 | Sürüm 3 |
+| Konu | Sürüm 3 | Sürüm 4 |
 |---|---|---|
-| Plan saati A / B / C | 269,60 / 230,10 / 152,50 | 283,20 / 235,10 / 148,90 |
+| Plan saati A / B / C | 283,20 / 235,10 / 148,90 | 290,40 / 238,30 / 148,90 |
 | Bitiş A / B / C (12 saat, oran 1,0) | 9 / 6 / 3 Ocak | 9 Oca / 6 Oca / 3 Oca |
-| İzin DL-13, 14, 15 | B'nin içinde | B'nin dışında, yer kalırsa ilk iş |
-| Toplantı'nın iki sorusu | Yoktu | 27 Aralık sözlerinde |
-| C eşiği | 12'nin altı | Basamaklı; C hazırlığı 11'in altında |
-| C'de Meet düğmesi | İnmişti | Duruyor; Toplantı'nın iniş sırasına uyuldu |
-| Ö-7 sırası | Yazılmamıştı | Ö-3'ten sonra; §3.6 |
-| Söz listesi | Dokuz söz 26 Aralık'ta, sekiz onay 29 Aralık'ta | Yedi satır 26 Aralık'ta; kalanı güne bölündü |
-| Platform'da yan yana yazma | Ölçülmemişti | §3.5 |
-| FU06 onayı | Etkisi yoktu | §3.4 |
-
-**Saati değişenler:** Ö-1 12–19; Ö-2 1,5–2,5; Ö-4 14–20,5 (4a 4,5–6,5; 4b 3,5–5,5; 4c 6–8,5); Ö-5 ve Ö-9 1–1,5'er; Ö-6 1,5–2,5; Ö-7 4–6 (kimlik tarafı); Ö-8 ile P-5 birlikte 2,5–5; Ö-10 0,5–1,5 (FU08 ana dala girerse); Zaman K0–K3 14,5–16 (veri kaybını önleyen K0 eklendi),
-K4–K9 12–12,5; yeni E-5 1–1,5. Ö-1, Ö-4, Ö-5 ve Ö-9'un sayıları bu sürüm yazılırken biten bağımsız incelemeden sonraki taslaklardan gelir; görevde verilen 11,5–18 ve 10–14,5'in yerini aldı.
+| B'nin payı | 4,90 saat | 1,70 saat |
+| OC-06, saat değişince yeniden sorma | B'nin içinde | B'nin dışında, yer kalırsa ilk iş |
+| Çalışan DL-4, 5, 6 | 18–27 saat, sürüm 6 | 22–34 saat, sürüm 7 ve ayrı onay (§3.7) |
+| FU06 onayı | Bir gün gecikme emiliyordu | Emilmiyor (§3.4) |
+| 26 Aralık sözleri | Yedi satırda on dört söz | Altı söz; sekizi sonraya alındı |
+| FU08'i ana dala alma sözü | Yoktu | 29 Aralık listesinde |
+| "Neyi yapamaz" | Dört satır | Modül modül tam tablo (§3.1) |
+| İzin deneme verisi | Yazılmamıştı | CT, 1,5–3 saat (§3.8) |
+| B2: İzin kodu 11 Ocak sonrası | Yoktu | 216,40 saat, 6 Oca, pay 23,60 (§3.9) |
 
 ## Dayanak
 
-`docs/records/reviews/four-modules/2026-12-25-schedule-review-v2.md` ve `2026-12-25-schedule-review.md` · `MOD-0251-core-hr-employee-master.md` · `MOD-0280-FU02-leave-absence-management.md` sürüm 15 ·
+`docs/records/reviews/four-modules/2026-12-25-schedule-review-v3.md` ve önceki ikisi · `docs/records/reviews/MOD-0251/2026-12-25-HCM-EMP-DL4-v0.1-prompt.md` ·
+`work-packs/hcm-employee/PACK-REV7-ADDENDUM-DRAFT.md` (incelenmemiş taslak) · `MOD-0251-core-hr-employee-master.md` · `MOD-0280-FU02-leave-absence-management.md` sürüm 15 ·
 `leave-o12-ready-text-2026-12-25.md` · `four-modules-prereq-drafts/` ve incelemeleri `2026-12-25-prereq-drafts-review.md`, `…-v2.md` · Toplantı `JANUARY-2027-SCOPE-DRAFT.md` sürüm 6 · Zaman Çizelgesi `JANUARY-2027-SCOPE-DRAFT.md` sürüm 3 (`40e25f3a`) · S28 iş metinleri `MG-MEET-S28-P1…P4` (v0.3 dosya listeleri, v0.4) ·
 `four-modules-2027-01-10-work-ledger.md` · `control-tower-operating-card.md` (S-99, S-115, S-117) · `execution/approvals/` · `cross-module-change-consent.md` ·
 deneme deposu `lane/mod-0023-restricted-content` @ `e604ddb08` (yalnız okundu). Toplamlar Python ile hesaplandı.
