@@ -43,7 +43,9 @@ Kurallar:
 Sıra: aynı servise bizden iki küçük iş girecek (üç yeni çalışan izni ve İK servisinin kimliği). Hedefimiz 30 Aralık. Sizin işiniz onlardan sonra girerse çakışma olmaz.
 Tarih: 4 Ocak 2027'de ana dalda olması gerekiyor. İlk bağlanacak hesaplar İK yetkililerininki; onlar bağlanmadan kimse izin hakkı giremiyor.
 
-Bu işi 4 Ocak'a yetiştirebilir misiniz?
+Bir de bağlı olduğumuz işiniz var: MOD-0033-FU05 (şirket adını okuyan servis kimliği). Onayı 18 Aralık'ta yazıldı; kodunu göremedik. Onun da 4 Ocak 2027'de ana dalda olması gerekiyor; ilk gerçek çalışan ondan önce aktif olamıyor.
+
+Bu iki işi 4 Ocak'a yetiştirebilir misiniz?
 ```
 
 ## Ne ve neden
