@@ -1,7 +1,7 @@
 # Ö-3: İK servisinin kimliği ve onaylayıcı soruları
 
 > **TASLAK, onay değil.** Paket değildir; kod, dağıtım ya da kimlik ayırma izni vermez. Hazırlık tarihi: 2026-12-25.
-> Kod ve belgeler okundu, hiçbir şey çalıştırılmadı. Saatler ajan süresidir ve tahmindir. **[öneri]** yazan adlar kesin değildir.
+> İkinci sürüm: bağımsız inceleme işlendi. Kod ve belgeler okundu, hiçbir şey çalıştırılmadı. Saatler ajan süresidir ve tahmindir. **[öneri]** yazan adlar kesin değildir.
 
 ## Kısa cevap
 
@@ -74,11 +74,28 @@ Bunun için kimlik servisinin İK servisini tanıması gerekir; bugün tanımıy
 
 Adaylık için dört izin birlikte sorulur: `mod0251.employee.approve`, `mod0251.employee.read-tenant-wide`, `platform.workflow.tasks.approve`, `platform.workflow.tasks.reject`.
 
+**Bilinen sınır.** İç anahtar bütün servislerde aynıdır ve kiracıyı çağıran yazar. Anahtarı ele geçiren herhangi bir kiracıda "kim onaylayabilir" listesini alabilir.
+Var olan iç uçlar da böyledir; bu iş onu düzeltmez. Karşılık: uç Gateway'e açılmaz ve her çağrıda kiracı, sonuç ve **adet** günlüğe yazılır; kimlik listesi yazılmaz.
+
+### C. Bütün uçlar için süre ve "yanıt yok" kuralı
+
+Ö-4, Ö-5, Ö-7 ve Ö-10 da bu tabloya uyar. Emsal: İzin paketi 3 saniye ve tek yineleme yazar.
+
+| Çağrı | Süre | Anında yineleme | Yanıt yoksa |
+|---|---|---|---|
+| Okuma, kullanıcı ekranda beklerken (Ö-4a arama, Ö-5, Ö-7 arama) | 3 sn | 1 | Ekran "şu an denetlenemedi" der; "benzer yok" ya da "bugün şu gün" demez |
+| Okuma, karar anında (Ö-3 B, Ö-4a, Ö-5, Ö-10) | 3 sn | 1 | İstek "Onay bekliyor" kalır, arka plan yeniden dener (Çalışan AC-56) |
+| Yazma (Ö-4b, Ö-7 bağ) | 3 sn | Yok; arka plan **aynı anahtarla** yineler | İşlem sürüyor sayılır; sonuç bilinmeden telafi yapılmaz |
+| Kullanım sorusu (Ö-4c, Platform → HCM) | 3 sn | Yok | 503, dizin değişmez |
+
+400, 401 ve 403 yinelenmez; işletime bildirilir. Hiçbiri "yok" ya da "temiz" diye okunmaz. Sayfalı aramada süre sayfa başınadır.
+
 ## Dosyalar
 
 - **A:** `services/Diten.AuthService/src/Diten.AuthService.Application/Features/ServiceIdentityTokens/ServiceIdentityTokenAudiencePolicy.cs` ve FU05'in saydığı 9 test dosyası.
 - **B:** `…/Diten.AuthService.Api/Controllers/InternalUsersController.cs`, `Application` altında iki yeni sorgu ve işleyicisi, HTTP ve Mongo testleri.
-  Var olan depolar yeter gibi görünüyor: `IPermissionRepository`, `IRolePermissionRepository`, `IUserRoleRepository.GetUserIdsByRoleAsync`.
+  Etkin izin var olan `ITenantEffectivePermissionResolver` / `TenantEffectivePermissionResolver` ile hesaplanır; depolar (`IPermissionRepository`, `IRolePermissionRepository`,
+  `IUserRoleRepository.GetUserIdsByRoleAsync`) yalnız ona girdi verir. Rolleri ve izinleri elle birleştiren ikinci bir kural yazılmaz.
 - **İşletim:** istemci bildirgesi ve kiracı listesi (`docs/guides/operations/service-trust-chain-runbook.md`). Sır depoya yazılmaz.
 - Alıcı taraf bu işte **değil**: Platform dizini Ö-4a'da, MDM Ö-10'da, onay motoru Ö-1'de, HCM Çalışan DL-6'da.
 
@@ -87,7 +104,7 @@ Adaylık için dört izin birlikte sorulur: `mod0251.employee.approve`, `mod0251
 - Her belirteç tek kiracıya bağlıdır; istemcinin o kiracı için kayıtlı hakkı olmalıdır.
 - Alıcı hem kitleye hem servis adına bakar. Onay motorunun belirteci rehberde geçmez.
 - B uçlarında kiracı gövdeden gelir; bu yüzden uçlar Gateway'e açılmaz ve kullanıcı belirteciyle çalışmaz.
-- İzin hesabı girişte belirtece yazılan kuralla aynı olmalıdır; ikinci bir kural yazılmaz.
+- İzin hesabı girişte belirtece yazılan kuralla aynıdır: aynı çözücü sınıf çağrılır.
 - Yazma komutu yoktur. Belirteç verilişini kimlik servisi bugün denetler.
 
 ## Kabul maddeleri (öneri)
@@ -99,7 +116,8 @@ Adaylık için dört izin birlikte sorulur: `mod0251.employee.approve`, `mod0251
 5. Dört iznin üçünü taşıyan ve pasif olan kullanıcılar aday listesinde yoktur.
 6. İzni alınan kullanıcı hemen sonraki soruda "hayır" yanıtını alır; eski belirteci sonucu değiştirmez.
 7. Başka kiracının kullanıcısı listede çıkmaz; tek kişi sorusu 404 döner.
-8. Katalogda olmayan anahtar 422, anahtarsız çağrı 401 döner.
+8. Katalogda olmayan izin 422, iç anahtarsız çağrı 401 döner.
+9. Rolünde izin yazan ama ortak çözücünün elediği kullanıcı aday değildir (çözücü bugün yalnız PPM izinlerini eliyor; ölçüm öyle bir izinle yapılır).
 
 ## Test ve sabotaj
 
@@ -110,6 +128,8 @@ Adaylık için dört izin birlikte sorulur: `mod0251.employee.approve`, `mod0251
 | "Bütün izinler" yerine "herhangi biri" | Madde 5 |
 | Kiracı süzgeci kaldırılır | Madde 7 |
 | Etkin kullanıcı denetimi kaldırılır | Madde 5 |
+| Bilinmeyen izinde boş liste döner · iç anahtar denetimi kaldırılır | Madde 8 |
+| Ortak çözücü yerine rol izinleri doğrudan okunur | Madde 9 |
 
 ## Saat
 
@@ -118,13 +138,14 @@ Adaylık için dört izin birlikte sorulur: `mod0251.employee.approve`, `mod0251
 | Dizin çifti (1) | 1,5–2 |
 | Öteki üç çift ve B | 4,5–7 |
 | **Ö-3 toplamı** | **6–9** (Çalışan paketiyle aynı) |
-| İzin için 5. çift | 0,5–1 |
+| İzin için 5. çift | +0,5–1 |
 
 1. çift ve 2–4 aynı anda onaylanırsa tablo bir kez açılır; ayrı ayrı girerse her seferinde aynı 9 test yeniden ölçülür.
 
 ## Bekleyen iş
 
 Çalışan DL-3 (1. çift), DL-4, DL-5, DL-6, DL-9; İzin DL-4 ve DL-16.
+Ö-7 (hesap–kişi bağı) aynı servisin aynı dosyalarına dokunur ve kimlik tarafındadır; aynı anda yazılmaz (`o7-account-person-link.md`).
 
 ## Kimlik ve keşif
 

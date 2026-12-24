@@ -2,6 +2,7 @@
 
 > **TASLAK, onay değil.** Taşıma, gönderme ya da kod izni vermez. Hazırlık tarihi: 2026-12-25.
 > Deneme deposu yalnız okundu. Dosya kimlikleri karşılaştırıldı; **derleme ve test koşulmadı**. Saatler ajan süresidir ve tahmindir.
+> İkinci sürüm: bağımsız inceleme işlendi.
 
 ## Kısa cevap
 
@@ -52,19 +53,23 @@ Kök `P/` = `services/Diten.Platform/src/`, `T/` = `services/Diten.Platform/test
 
 | Dal | Ortak dosya | Ne olur |
 |---|---|---|
-| `origin/chore/ct/wms-ct-01` ve `origin/feature/sce/` altında `mod-0186-rtest-01-…`, `mod-0192-dl4a-calc-core`, `mod-0173-…`, `mod-0178-fu02-…` | `TrustedServiceTokenValidationExtensions.cs` | **Gerçek çakışma.** `wms-ct-01` aynı servis adı denetimini değiştiriyor (MOD-0012-FU01 kasa kitlesi); ötekilerin değişikliği okunmadı. Sonra giren elle birleştirir |
+| `origin/chore/ct/wms-ct-01` ve `origin/feature/sce/` altında `mod-0186-rtest-01-…`, `mod-0192-dl4a-calc-core`, `mod-0173-…`, `mod-0178-fu02-…` | `TrustedServiceTokenValidationExtensions.cs` | **Tek gerçek çakışma.** Dosya beş dalda birebir aynı (`ae76c14f67e0`): aynı servis adı denetimini değiştiriyor (MOD-0012-FU01 kasa kitlesi). Sonra giren elle birleştirir |
+| `origin/feature/pss/mod-0023-fu01-global-object-transition-gate-support` (son commit 2026-08-07) | `WorkflowModels.cs` | Eski dal; sahibi söylerse bakılır |
 | `feature/pss/wf-s17-dl2-r2-wip` | `WorkflowModels.cs` ve iki test | Eski çalışma dalı; sahibi söylerse bakılır |
 | `fix/workflow-approval-security`, `codex/ppm-portfolio-first-delivery` | `WorkflowModels.cs` | Aynı |
 | MOD-0023-FU05 (onaylı, kodu yazılmamış) | Aynı motor dosyaları | Ö-1 sürerken başlamamalı |
 
 ## Taşıma yolu
 
-1. Sahip izniyle dal GitHub'a gönderilir (yedek).
+1. **Tarama, sonra yedek.** Dal gönderilince uzakta olmayan **16 commit** herkese açık depoya çıkar (yerel bilgiye göre). Sır, e-posta ve kişi adı taraması bu 16 commit'in tamamında yapılır.
+   Ön tarama (2026-12-25): özel anahtar yok; e-posta yalnız bir `example.test`. İki test sabiti `secret` adını taşıyor, gözle bakılmalı. **Kişi adı taranmadı.**
+   Gönderilen kesin commit `e604ddb08`'dir; sahibin sözünde de o yazar.
 2. Yeni dal **bugünkü ana daldan** açılır. Önce yalnız **iki belge** alınır: paket ve karar kaydı.
 3. Pakete A-17 metni eklenir, incelenir, sahip «onayla» der. Onaylı paket olmadan kod alınmaz (`AGENTS.md` Çekirdek 7).
 4. **39 kod ve test dosyası** `ce376a66f..e604ddb08` farkından tek commit'le alınır; mesajda kaynak yazılır, başka değişiklik eklenmez.
 5. Dosya kimlikleri kaynakla karşılaştırılır (39/39 aynı). Platform, MDM ve kimlik servisi testleri koşar.
 6. A-17, DL-4 ve DL-5 ayrı commit'lerde yazılır.
+7. **Geri alma.** 39 dosya tek commit olduğu için geri alınabilir. Kısıtlı bir şablon **kurulduktan sonra** geri alma güvenli değildir: eski kod işareti tanımaz ve metni kabul eder. Önce o şablonun yeni işleri durdurulur.
 
 **Uyarı:** kısıtlı bir şablon DL-5 bitmeden kullanıma açılmaz. O güne kadar şablon "gizli" görünür ama motor metni hâlâ kabul eder.
 
@@ -76,13 +81,14 @@ Kök `P/` = `services/Diten.Platform/src/`, `T/` = `services/Diten.Platform/test
 > 1. İstemcinin hiçbir girdisinde alan dolu değilse bugünkü denetim bugünkü yerinde kalır; MDM için sıra ve yanıtlar değişmez.
 > 2. İstemcinin dolu girdisi varsa denetim, istek gövdesi okunup **tam eşleşen** girdi bulunduktan sonra yapılır. Eşleşme bugünkü beş alana bakar.
 > 3. Eşleşen girdi yoksa yanıt `WORKFLOW_TRUSTED_START_FORBIDDEN`, izin yoksa 403 `WORKFLOW_DELEGATED_USER_FORBIDDEN` olur. İkisinde de kayıt oluşmaz.
-> 4. Alan yalnız kısıtlı şablonda geçerlidir. Dolu girdi kısıtlı olmayan şablona giderse başlatma reddedilir.
+> 4. Alan yalnız kısıtlı şablonda geçerlidir. Şablonu `WorkflowInstanceStartCoordinator` okur; denetim orada, kayıt oluşmadan yapılır. Dolu girdi kısıtlı olmayan şablona giderse başlatma reddedilir.
 > 5. Boşluk, joker ya da denetim karakteri taşıyan izin adı servisi açılışta durdurur (`WORKFLOW_TRUSTED_START_AUTHORIZATION_CONFIGURATION_INVALID`).
 > 6. Bu izin genel başlatma ucunda hiçbir şey açmaz. Güvenilir iptal değişmez: başlatan olmak yeter.
 
 **Neden paket yazıldığından biraz büyük:** kod bugün izne gövdeyi **okumadan önce** bakıyor. O anda hangi onay türü istendiği bilinmiyor. Bu yüzden yalnız alan eklemek yetmez, denetimin yeri de değişir.
 
-**Ek dosyalar** (41 dosyanın dışında): `Configuration/TrustedWorkflowStartAuthorizationOptions.cs`, `ITrustedWorkflowStartAuthorizationPolicy` ve `StartTrustedWorkflowInstanceHandler.cs`.
+**Ek dosyalar** (41 dosyanın dışında): `Configuration/TrustedWorkflowStartAuthorizationOptions.cs`, `ITrustedWorkflowStartAuthorizationPolicy.cs`, `StartTrustedWorkflowInstanceCommand.cs` (bugün gönderenin izinlerini taşımıyor),
+`StartTrustedWorkflowInstanceHandler.cs`, `WorkflowInstanceStartCoordinator.cs` ve arayüzü `IWorkflowInstanceStartCoordinator.cs`. Arayüz değişirse `ItemActivationTrustedStartAuthorizationTests.cs` de uzlaştırılır.
 
 ## Kiracı ve yetki
 
@@ -90,7 +96,7 @@ Servis belirtecinin kiracısı ile gönderen kullanıcının kiracısı aynı ol
 
 ## Kabul maddeleri (A-17 için eklenecek; numara pakette verilir)
 
-1. Yalnız `mod0251.employee.submit` taşıyan kullanıcıyla İK girdisi başlar; izin alınınca 403.
+1. Yalnız `mod0251.employee.submit` taşıyan kullanıcıyla İK girdisi başlar. İzni alınan kullanıcı **yeni belirteçle** 403 alır; denetim belirtece baktığı için eski belirteç süresi dolana dek geçer.
 2. Aynı kullanıcı genel başlatma ucunda 403 alır.
 3. Yalnız `platform.workflow.instances.start` taşıyan kullanıcı İK girdisini başlatamaz.
 4. MDM girdisi için bütün eski testler değişmeden geçer; izinsiz kullanıcıya bozuk gövdede de 403 döner.
@@ -105,7 +111,7 @@ Taşıma için: 39/39 kod ve test dosyasının kimliği aynı; FU06'nın 13 madd
 | Dolu alan yok sayılır, eski izin aranır | 1 ve 3 |
 | İki izinden biri yeterli sayılır | 3 |
 | Denetim eşleşmeden önce, istemcinin herhangi bir girdisine bakar | Başka türün girdisiyle yapılan deneme |
-| Kısıtlı şablon denetimi kaldırılır | 5 |
+| Koordinatördeki kısıtlı şablon denetimi kaldırılır | 5 (koordinatörün kendi testi) |
 
 ## Kimlik çakışması
 
@@ -128,9 +134,9 @@ Düzeltilecek yerler: o karar kaydına ek not, `MOD-0168-FU01-pre-order-mobile-h
 | Parça | Çalışan paketi ve plan | Bu taslak |
 |---|---|---|
 | Taşıma ve yeşil koşu | 2–4 | 2–4 |
-| A-17 | 1 | 1,5–2 |
+| A-17 | 1 | 2–3 |
 | DL-4 ve DL-5 | 8–12 | 8–12 |
-| **Toplam** | **11–17** | **11,5–18** |
+| **Toplam** | **11–17** | **12–19** |
 
 ## Bekleyen iş
 
@@ -138,7 +144,8 @@ Taşıma: Ö-4a ve Ö-4b. Bütünü: Çalışan DL-4.
 
 ## Sahibe düşen onay
 
-1. Deneme dalının GitHub'a gönderilmesi. 2. İki belgenin ana depoya alınması. 3. FU06 numarasının gizli içerikte kalması. 4. A-17'li yeni sürüme «onayla»; kod bundan sonra taşınır.
+Dört **ayrı** söz (`owner-permissions-xmc001.md`): (a) deneme dalını yedekleme, (b) iki belgeyi yeni dala alma, (c) FU06 numarası, (d) iptal kuralına yeni numara ve o ekibin belgeleri.
+Sonra A-17'li yeni sürüme «onayla»; kod ancak ondan sonra taşınır.
 
 Deneme dalındaki bir commit notu (`7ed4bdd80`, 2026-12-10) sahip onayından söz ediyor. Ama ne bu depoda ne o dalda onay **satırı** var; onay varsayılmaz.
 **Takvime etkisi:** plan taşımayı 29–30 Aralık'a koyuyor. FU06'nın yeni sürümü o güne kadar onaylanmazsa taşıma da, onu bekleyen Ö-4a ve Çalışan DL-3 de kayar.

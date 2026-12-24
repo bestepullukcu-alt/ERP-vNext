@@ -1,6 +1,7 @@
 # Ö-4: Kişi rehberini İK servisine açma
 
 > **TASLAK, onay değil.** Tek ek paket önerisidir (4a, 4b, 4c üç dilim). Kod izni vermez. Hazırlık tarihi: 2026-12-25.
+> İkinci sürüm: bağımsız inceleme (`docs/records/reviews/four-modules/2026-12-25-prereq-drafts-review.md`) ve Çalışan DL-3 incelemesinin G-4 bulgusu işlendi.
 > Kod ve belgeler okundu, hiçbir şey çalıştırılmadı. Saatler ajan süresidir ve tahmindir. **[öneri]** yazan adlar kesin değildir.
 
 ## Kısa cevap
@@ -25,6 +26,9 @@
 | Türkçe harf | Büyük-küçük harf farkını geçer, **"Ayse" ile "Ayşe"yi eşlemez** |
 | Kişi alanları | Ad, kod, durum, profil işareti. Doğum tarihi ve e-posta **yok** |
 | Servis kimliği | Platform alıcıları bugün yalnız `Diten.MDM` adını kabul eder |
+| Giden servis çağrısı | Platform başka servise servis belirteciyle çağrı **yapmıyor**; belirteç alan istemci yalnız MDM'de var |
+| Pozisyon yazma | Bütün belgeyi değiştirir (`ReplaceOneAsync`) ve sürüme bakmaz; aynı anda iki kayıt birbirini ezebilir |
+| Elle atama | `PositionAssignment`: `UserId`, `AssignmentType`, `IsCancelled`, tarihler |
 
 ## Sözleşme
 
@@ -34,22 +38,37 @@ Ortak kök [öneri]: `/api/internal/v1/organization-directory`. Yalnız dizin ki
 
 | Uç | İstek | Yanıt |
 |---|---|---|
-| `POST /persons/search` | `{ query, includeInactive: false, take ≤ 100 }` | `{ items: [{ id, displayName, status }], hasMore }` |
+| `POST /persons/search` | `{ query, includeInactive: false, take ≤ 100, match: "contains", after: null }` | `{ items: [{ id, displayName, status }], hasMore, nextAfter }` |
 | `POST /positions/read` | `{ ids ≤ 100 }` | Birim, durum, başlangıç, bitiş, arşiv |
 | `POST /organization-units/read` | `{ ids ≤ 100 }` | Şirket, durum, başlangıç, bitiş, arşiv |
-| `POST /position-assignments/read` | `{ positionIds ≤ 100, onDate }` | Pozisyon, atama türü, başlangıç, bitiş |
+| `POST /position-assignments/read` | `{ positionIds ≤ 100, fromDate }` | `{ items: [{ positionId, userId, effectiveFrom, effectiveTo }] }` |
 
 - Ad gövdede gider; adres satırına ve günlüğe yazılmaz.
-- Arama Türkçe harf ve büyük-küçük harf farkını geçer. `hasMore: true` ise İK servisi "benzer yok" diyemez.
+- Aramada harf farkı sayılmaz: ı, İ, I, i bir; ş-s, ğ-g, ü-u, ö-o, ç-c. Büyük-küçük harf ve art arda boşluk da sayılmaz.
+- `match` isteğe bağlıdır: `contains` (varsayılan, bugünkü davranış) ya da `exact` (adın **tamamı** eşit; harf farkı yine sayılmaz).
+- `after` isteğe bağlıdır: önceki yanıtın `nextAfter` değeri. Sıra kişi kimliğidir, bu yüzden sayfa kaymaz. Son sayfada `hasMore` yanlış, `nextAfter` boştur.
+- **Atama yanıtı** yalnız iptal edilmemiş **ana** atamaları verir: `fromDate` günü geçerli olanlar **ve** sonra başlayacaklar. Bu yüzden tek gün (`onDate`) sorulmaz.
+- Pozisyon ve birim yanıtında `changeInProgress` alanı vardır (4c) [öneri].
 - İstenen ama bulunmayan kimlik yanıtta yoktur; başka kiracınınki de aynı şekilde görünmez.
+
+**Yaygın ad isteği takmasın.** Rehberde 101 "Ayşe Yılmaz" olsa ve sayfa bulunmasa istek hiç gönderilemezdi. İK servisi `exact` ile arar ve `hasMore` bitene kadar sayfaları okur.
+Üst sınır 10 sayfadır (1000 kişi) [öneri]. Sınır aşılırsa ya da bir sayfa okunamazsa sonuç "denetlenemedi"dir; "benzer yok" sayılmaz. **Kullanıcıya "atla" düğmesi verilmez** (K14).
+
+**Neden `userId`, neden yalnız "dolu mu" değil?** Kural K9: pozisyonda başkasının elle ataması varsa pozisyon doludur; atanan hesabın e-postası Ayşe'nin iş e-postasıyla aynıysa boş sayılır.
+Rehber e-postayı bilmez, bu yüzden "dolu mu" sorusunu tek başına yanıtlayamaz. En az veri hesabın kimliğidir: ad, e-posta ve kişi kimliği dönmez.
+İK servisi e-postayı var olan `internal/users/contacts` ucundan alır. O uç kapalı hesabı döndürmez; e-posta gelmezse pozisyon **dolu** sayılır.
+
+**Çalışan DL-3 metniyle fark.** `HCM-EMP-DL3-v0.2.md` `{ query, includeInactive, take }` gönderir ve `{ items, hasMore }` okur. Yeni alanlar isteğe bağlı olduğu için o istek geçerli kalır.
+Ama 100 sınırını aşmak için DL-3'ün "Dizin araması" maddesine **bir satır** gerekir: `match: "exact"` gönder, `nextAfter` ile sonuna kadar oku.
+Öteki üç okuma karar anı içindir (Çalışan DL-5); DL-3'te form bunları kullanıcının izniyle okur.
 
 ### 4b. Kişi yazma
 
 | Uç | İstek | Ne yapar |
 |---|---|---|
-| `POST /persons` | `{ operationKey, displayName }` | Etkin kişi açar |
-| `POST /persons/{id}/activate` | `{ operationKey }` | Pasif kişiyi etkinleştirir |
-| `POST /persons/{id}/deactivate` | `{ operationKey }` | Etkin kişiyi pasifleştirir |
+| `POST /persons` | `{ operationKey, displayName, requestedByUserId }` | Etkin kişi açar |
+| `POST /persons/{id}/activate` | `{ operationKey, requestedByUserId }` | Pasif kişiyi etkinleştirir |
+| `POST /persons/{id}/deactivate` | `{ operationKey, requestedByUserId }` | Etkin kişiyi pasifleştirir |
 
 Yanıt 200: `{ personId, previousStatus, currentStatus, changedByThisKey }`.
 
@@ -57,18 +76,38 @@ Yanıt 200: `{ personId, previousStatus, currentStatus, changedByThisKey }`.
 Örnek: bağlantı koptu, İK servisi aynı isteği yineledi; ikinci bir Ayşe açılmaz.
 Anahtarın kaydı, kişi değişikliği ve denetim satırı aynı işlemde yazılır.
 
-### 4c. Kullanım koruması
+- Kayıt şunları tutar: kiracı, anahtar, **işlem türü**, **kişi kimliği**, içerik özeti, ilk yanıt. Aynı anahtar başka işlemle, başka kişiyle ya da başka adla gelirse 409.
+- Kişi zaten istenen durumdaysa 200 ve `changedByThisKey: false`. Telafi buna dayanır: İK servisi yalnız kendi açtığını geri kapatır.
+- `Deprecated` ya da `Deleted` durumundaki kişi etkinleştirilmez: 409 `PERSON_NOT_ACTIVATABLE` [öneri].
 
-Platform, değişiklikten önce İK servisine sorar: `GET /api/internal/hcm/directory-usage` (Çalışan DL-6 yazar).
+### 4c. Kullanım koruması
 
 | Kayıt | Açık istihdam varsa reddedilen |
 |---|---|
 | Pozisyon | Arşiv, silme, durumu "açık" dışına alma, bitiş yazma, başlangıcı istihdamdan sonraya alma, birim değiştirme |
 | Birim | Arşiv, silme, durum değiştirme, bitiş yazma, şirket değiştirme |
 
-- Kiracının çalışan modülü hakkı yoksa İK servisine sorulmaz, değişiklik geçer.
-- Hak var ama İK servisi yanıt vermiyorsa değişiklik **reddedilir**.
-- Korunan yollar: iki denetleyicinin `PUT`, `archive` ve `DELETE` uçları.
+**Yarış.** Can pozisyonu silerken İK Ayşe'yi aynı pozisyona alabilir. "Önce sor, sonra yaz" yetmez: yanıt "kimse yok" iken Ayşe araya girer.
+Kural: **iki taraf da önce niyetini yazar, sonra ötekine bakar.** Böylece en az biri ötekini görür.
+
+| Adım | Platform | İK servisi |
+|---|---|---|
+| 1 | "Değişiklik sürüyor" işaretini yazar (tekil: kiracı + kayıt; işlem kimliği, süre sonu) | İsteği "karar işletiliyor" yapar |
+| 2 | Kaydı okur; korunan alan değişiyorsa `GET /api/internal/hcm/directory-usage` ile sorar | Pozisyonu ve birimi 4a ile okur |
+| 3 | Kullanan yoksa değişikliği yazar ve işareti **aynı işlemde** siler | `changeInProgress` doğruysa bekler, yeniden dener; kapalıysa kural reddi |
+| 4 | Kullanan varsa ya da yanıt yoksa yalnız işareti siler, 409 ya da 503 döner | Açıksa kesinleştirir |
+
+- Yazma, işaret hâlâ kendisininse ve süresi dolmamışsa geçer; yoksa 409. Çöken işlem kaydı sonsuza dek kilitlemez.
+- İşaret ayrı koleksiyondadır. Pozisyon yazımı bütün belgeyi değiştirdiği için kaydın içine konan işaret ezilirdi.
+- Altı işleyici de işareti **kaydı okumadan önce** alır; yalnız ad değişse bile. İK servisine ise yalnız korunan alan değişiyorsa sorulur.
+- Süre 3 saniyedir; yanıt gelmezse değişiklik reddedilir.
+- Kiracının çalışan modülü hakkı **hiç yoksa ya da kaldırıldıysa** sorulmaz, değişiklik geçer. Hak **geçici askıdaysa** çalışanlar durduğu için koruma sürer [öneri]; hak okunamazsa 503.
+
+**İK tarafından istenen iki şey** (Çalışan DL-5 ve DL-6 metnine girmeli; bugün yok): kullanım sorgusu açık istihdamların yanında **kararı işletilen istekleri** de sayar;
+İK servisi niyetini yazdıktan **sonra** pozisyonu okur ve `changeInProgress` görürse bekler.
+
+**Korunan yollar:** iki denetleyicinin `PUT`, `archive` ve `DELETE` uçları. `PUT {id}/reporting-lines` aynı işleyiciye gider ama durum, tarih ve şirketi depodan okur, değiştirmez;
+bu yüzden İK servisine sorulmaz, adı testte yazılıdır.
 
 ### Hatalar
 
@@ -76,17 +115,22 @@ Platform, değişiklikten önce İK servisine sorar: `GET /api/internal/hcm/dire
 |---|---|
 | Belirteç yok, geçersiz, yanlış kitle ya da yanlış servis adı | 401 ya da 403 (var olan alıcı kuralı) |
 | Kişi yok ya da başka kiracıda | 404 |
-| Biçimsiz istek, boş ad, 100'den çok kimlik | 400 |
-| Aynı anahtar, farklı içerik | 409 `DIRECTORY_OPERATION_KEY_REUSED` [öneri] |
+| Biçimsiz istek, boş ad, 100'den çok kimlik, bilinmeyen `match`, bozuk `after` | 400 |
+| Aynı anahtar, farklı işlem, kişi ya da ad | 409 `DIRECTORY_OPERATION_KEY_REUSED` [öneri] |
 | Kullanılan pozisyon ya da birim | 409 `DIRECTORY_ITEM_IN_USE` [öneri] ve çalışan sayısı |
+| Aynı kayıtta başka değişiklik sürüyor | 409 `DIRECTORY_CHANGE_IN_PROGRESS` [öneri] |
 | İK servisine sorulamadı | 503 `DIRECTORY_USAGE_UNAVAILABLE` [öneri] |
 | Veri tabanı okunamadı | 503; boş liste dönmez |
+
+Süre ve yineleme: `o3-service-pairs.md` içindeki ortak tablo.
 
 ## Dosyalar (kök `services/Diten.Platform/`)
 
 - **4a:** `src/Diten.Platform.API/Security/TrustedServiceTokenValidationExtensions.cs`; yeni iç denetleyici; `Features/TenantOrganization/Queries` ve işleyicileri; dört depo okuması.
-- **4b:** `IPersonReferenceRepository.cs`, `PersonReferenceRepository.cs`, üç komut ve işleyicisi, işlem anahtarı koleksiyonu, `PlatformSchemaManifest.Organization.cs` (tekil dizin: kiracı + anahtar).
-- **4c:** `UpdatePosition`, `ArchivePosition`, `DeletePosition`, `UpdateOrganizationUnit`, `ArchiveOrganizationUnit`, `DeleteOrganizationUnit` işleyicileri; İK istemcisi;
+  Ad eşlemesi için: `PersonReference`'a sadeleştirilmiş ad alanı, `PlatformSchemaManifest.Organization.cs` içinde dizini (kiracı + sade ad + kimlik) ve **eski kayıtları dolduran**, yinelenebilir bir kerelik iş.
+- **4b:** `IPersonReferenceRepository.cs`, `PersonReferenceRepository.cs`, üç komut ve işleyicisi, işlem anahtarı koleksiyonu ve tekil dizini (kiracı + anahtar).
+- **4c:** `UpdatePosition`, `ArchivePosition`, `DeletePosition`, `UpdateOrganizationUnit`, `ArchiveOrganizationUnit`, `DeleteOrganizationUnit` işleyicileri; işaret koleksiyonu ve tekil dizini;
+  **yeni giden istemci**: kimlik servisinden belirteç alma (örnek: MDM'deki `AuthProductIdentityWorkflowServiceIdentityProvider.cs`), adres ve süre ayarı, ayar eksikse değişikliği reddetme;
   `ITenantModuleAccessService` okuması; organizasyon ekranlarının 7 dilde iki mesajı.
 - Var olan kişi ve pozisyon uçlarının davranışı **değişmez**; ana paketin MOD-0007 eki bunu istiyor. 4c'nin reddi bilinen tek istisnadır.
 
@@ -105,38 +149,57 @@ Platform, değişiklikten önce İK servisine sorar: `GET /api/internal/hcm/dire
 ## Kabul maddeleri (öneri)
 
 **4a.** (1) Kullanıcı belirteci, iş akışı belirteci ve `Diten.MDM` reddedilir. (2) Pasif kişi varsayılan aramada yoktur. (3) "ışık özgür" araması "IŞIK ÖZGÜR"ü, "ayse" araması "Ayşe"yi bulur (Çalışan AC-21 birincisini ister).
-(4) 101 eşleşmede `hasMore` doğrudur. (5) Başka kiracının kişisi, pozisyonu ve birimi görünmez.
+(4) Aynı adda 101 kişi varken ilk sayfada `hasMore` doğrudur; `nextAfter` ile 101'inin hepsi **birer kez** okunur. (5) Başka kiracının kişisi, pozisyonu, birimi ve ataması görünmez.
+(6) `exact` "Ayşe Yılmaz" araması "AYSE YILMAZ"ı bulur, "Ayşe Yılmazer"i bulmaz. (7) Gelecek ay başlayacak ana atama döner; iptal edilen, biten ve ikincil atama dönmez.
+(8) Atama yanıtında ad, e-posta ve kişi kimliği yoktur. (9) Eski kayıtlar doldurma işinden sonra da bulunur.
 
-**4b.** (6) Aynı anahtarla eşzamanlı iki açma isteği tek kişi üretir. (7) Aç, başkası pasifleştirsin, aç isteği yinelensin: kişi pasif kalır, ilk yanıt döner.
-(8) Aynı anahtar farklı adla 409. (9) Denetim satırı yazılamazsa kişi de yazılmaz.
+**4b.** (10) Aynı anahtarla eşzamanlı iki açma isteği tek kişi üretir. (11) Aç, başkası pasifleştirsin, aç isteği yinelensin: kişi pasif kalır, ilk yanıt döner.
+(12) Aynı anahtar farklı adla, başka işlemle ya da başka kişiyle 409. (13) Denetim satırı ya da anahtar kaydı yazılamazsa kişi de yazılmaz.
+(14) Zaten etkin kişide `changedByThisKey` yanlıştır. (15) `Deprecated` ve `Deleted` kişi etkinleştirilemez.
 
-**4c.** (10) Tablodaki on bir yolun her biri ayrı ayrı reddedilir ve sayı döner. (11) Modül hakkı olmayan kiracıda İK servisine çağrı gitmez, değişiklik geçer.
-(12) İK servisi yanıt vermezse kayıt değişmez. (13) Yalnız adı değişen pozisyon kaydedilir.
+**4c.** (16) Tablodaki on bir yolun her biri ayrı ayrı reddedilir ve sayı döner. (17) Modül hakkı olmayan kiracıda İK servisine çağrı gitmez, değişiklik geçer; askıdaki kiracıda çağrı gider.
+(18) İK servisi 3 saniyede yanıt vermezse 503; kayıt değişmez, işaret kalmaz. (19) Yalnız adı değişen pozisyon kaydedilir ve İK servisine çağrı **yapılmaz** (çağrı sayacıyla).
+(20) Yarış: Platform kullanım yanıtını beklerken İK aynı pozisyona işe girişi işletir. İki sırada da ikisi birden geçmez.
+(21) Değişiklik yarıda çöker: işaretin süresi dolunca kayıt yeniden değiştirilebilir; süresi dolan işlem geç uyanırsa yazamaz.
+
+İK tarafında (DL-3): 101 aynı adlı kişinin hepsi aday olur, karar verilince gönderim açılır.
 
 ## Test ve sabotaj
 
 | Bozulan | Kırılması gereken |
 |---|---|
 | Servis adı denetimi kaldırılır | 1 |
-| Kiracı süzgeci kaldırılır | 5 |
-| İşlem anahtarı dizini kaldırılır | 6 |
-| Yinelemede ilk yanıt yerine bugünkü durum döner | 7 |
-| "Yanıt yok" durumunda geçiş verilir | 12 |
-| `DELETE` yolu korumadan çıkarılır | 10 |
+| Harf eşlemesi kaldırılır | 3, 6 |
+| `hasMore` hep yanlış döner · `after` yok sayılır | 4 |
+| `exact` "içinde geçer" gibi çalışır | 6 |
+| Kiracı süzgeci kaldırılır (dört okumanın her birinde) | 5 |
+| Atama yalnız `fromDate` gününe bakar · iptaller de döner | 7 |
+| İşlem anahtarı dizini kaldırılır | 10 |
+| Yinelemede ilk yanıt yerine bugünkü durum döner | 11 |
+| Anahtar karşılaştırmasından işlem türü ya da kişi çıkarılır | 12 |
+| Denetim satırı işlemin dışına alınır | 13 |
+| On bir korunan yolun her biri sırayla çıkarılır (11 ayrı bozma) | 16, yalnız o yolun testi |
+| "Yanıt yok" durumunda geçiş verilir | 18 |
+| İşaret hiç yazılmaz · işaret kullanım sorusundan sonra yazılır · `changeInProgress` hep yanlış döner | 20 |
+| Yazarken işaretin sahibi ve süresi denetlenmez | 21 |
+| İK istemcisi ikinci sayfayı okumaz | DL-3'teki 101 kişi testi |
+
+20'nin İK yarısı (niyetten sonra okuma) HCM'de ölçülür; Çalışan DL-5 metnine de yazılır.
 
 ## Saat
 
 | Dilim | Çalışan paketi | Bu taslak | Fark nedeni |
 |---|---|---|---|
-| 4a | 3–4 | 3,5–5 | Türkçe harf eşlemesi bugünkü aramada yok; ek ad alanı ve eski kayıtların doldurulması gerekebilir |
+| 4a | 3–4 | 4,5–6,5 | Harf eşlemesi, yeni ad alanı, dizin, eski kayıtların doldurulması; tam ad ve sayfalama +0,5 |
 | 4b | 3,5–5,5 | 3,5–5,5 | — |
-| 4c | 3–4 | 3–4 | 7 dilde iki mesajın bu tahminde olup olmadığı yazmıyor |
-| **Toplam** | **9,5–13,5** | **10–14,5** | |
+| 4c | 3–4 | 6–8,5 | Giden servis istemcisi yok; yarışı kapatan işaret; 11 yolun ayrı bozulması. İncelemenin 5–7'si işareti içermiyor |
+| **Toplam** | **9,5–13,5** | **14–20,5** | |
 
 ## Bekleyen iş
 
 4a: Çalışan DL-3 ve DL-5. 4b: DL-5 ve DL-6. 4c hiçbirini durdurmaz, DL-6'dan sonra yazılır ve **ilk gerçek çalışandan önce** biter.
-4a, Ö-3'ün dizin çiftini ve Ö-1'in taşınmasını bekler.
+4a, Ö-3'ün dizin çiftini ve Ö-1'in taşınmasını bekler. 4c, Ö-3'ün Platform → HCM çiftini de bekler.
+Hesap–kişi bağı bu işte değildir: `o7-account-person-link.md`.
 
 ## Kimlik ve keşif
 
@@ -153,3 +216,5 @@ Paket yazılıp incelendikten sonra tek «onayla». Paket üç dilimi de kapsar.
 
 1. `hr-future` dalındaki eski FU02 taslağı bırakılsın mı? **Öneri:** evet, bu paket yerini alır.
 2. Türkçe harf eşlemesi rehberde mi, İK servisinde mi yapılsın? **Öneri:** rehberde; İK servisi yalnız gelen satırları karşılaştırabilir, gelmeyeni göremez.
+3. Karar anında yönetici (K13) servis kimliğiyle hesaplanacak mı? Öyleyse pozisyon yanıtına `reportsToPositionId` eklenmeli. Çalışan DL-5 yazarına sorulmalı.
+4. Birimin başlangıcını ileri almak korunsun mu? Pozisyonda korunuyor, birimde iki belgede de yok. **Öneri:** evet; paket yazılırken karara bağlanır.

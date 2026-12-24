@@ -1,7 +1,7 @@
 # Ö-2 ve Ö-10: çalışan numarası ve şirket denetimi
 
 > **TASLAK, onay değil.** İki paket ekinin hazırlığıdır; kod izni vermez. Hazırlık tarihi: 2026-12-25.
-> Kod ve belgeler okundu, hiçbir şey çalıştırılmadı. Saatler ajan süresidir ve tahmindir.
+> İkinci sürüm: bağımsız inceleme işlendi. Kod ve belgeler okundu, hiçbir şey çalıştırılmadı. Saatler ajan süresidir ve tahmindir.
 
 ## Kısa cevap
 
@@ -33,7 +33,13 @@ Uç, üç kimlik başlığı ve yanıt aynı kalır (sözleşme 1.0.0, yalnız e
 | 403 `RECORD_CODE_FORBIDDEN` | Kimlik bilgisi `EMP` için izinli değil | Gönderme durur, işletime bildirilir |
 | 409 `GROUP_PREFIX_MISSING` / `GROUP_PREFIX_MISMATCH` | Kiracının grup öneki yok ya da belgelerdekiyle farklı | Taslak kalır, neden gösterilir |
 | 400 `IDEMPOTENCY_KEY_REUSED` | Aynı anahtar farklı içerikle | Hata; yeni anahtar üretilmez |
-| 429, 503 | Geçici | Aynı anahtarla yinelenir |
+| 401 | Kimlik başlıkları yok ya da yanlış | Gönderme durur, işletime bildirilir |
+| 403 `RECORD_CODE_TENANT_NOT_ACTIVE` | Kiracı etkin değil | Taslağa döner, neden gösterilir |
+| 422 | Kapsam ya da tür kuralı tutmuyor | Taslağa döner, neden gösterilir (Çalışan paketi böyle sayıyor) |
+| 413 | Gövde çok büyük | Yazılım hatası; işletime bildirilir |
+| 429, 503 (`AUDIT_RECORD_UNAVAILABLE` dahil) | Geçici | Aynı anahtarla yinelenir |
+
+**Sabitlenecek ad.** İK'nın `ConsumerService` değeri `DITENHCMSERVICE` [öneri]; var olan ikisinin kalıbı: `DITENMDMSERVICE`, `DITENFINANCETREASURYSERVICE`.
 
 **Katalog satırı:** `EMP`, "Çalışan", OTOMATİK, MOD-0251, yalnız `Group`, çağıran `Diten.HcmService`, izin `mod0251.employee.submit`.
 
@@ -91,27 +97,33 @@ O anda "Ayşe'nin şirketi hâlâ etkin mi?" sorusunu servis kendi adıyla sorma
 
 ## Ölçülen durum: iş büyük ölçüde yazılmış
 
-`feature/mdm/mdm-fu08-dl1-r1` dalında (son commit 2026-12-21, **ana dalda değil**) şu uç hazır:
+`feature/mdm/mdm-fu08-dl1-r1` dalında (son commit 2026-12-21, **ana dalda değil**; uzak kopyası **görülmedi**, yalnız bu bilgisayarda duruyor olabilir) şu uç hazır:
 `GET /api/internal/v1/legal-entities/{id}/lookup-validation`. MOD-0290-FU08'in ilk dilimi; kendi kabul koşusu kaydı da o dalda.
 
 - MDM bugün ana dalda tek kullanıcı şeması kabul ediyor; ikinci şemayı FU08 getiriyor.
 - FU08'in izin listesinde üretim, tedarik zinciri ve GOAL var. **İK yok.**
 - Aynı ucu MOD-0220 altında yeniden yazmak ikinci bir kapı açar. Bu yüzden ek, **FU08'e** yazılmalı; MOD-0220 verinin sahibi olarak anılır.
 
-## Sözleşme (FU08'deki hâli, değişmez)
+## Sözleşme (FU08'deki hâli; tek ek: 404 kodu)
 
 - İstek: servis belirteci; kitle `TRUSTED_MDM_REFERENCE_CONSUMER`, ad `Diten.HCM`.
 - 200: kullanıcı ucuyla aynı yanıt; şirket var ve etkin.
 
 | Yanıt | Anlamı | İK servisi ne yapar |
 |---|---|---|
-| 404 | Şirket yok, pasif ya da başka kiracıda; ayırt edilmez | Karar işletilmez, istek taslağa döner |
+| 404 **ve** MDM zarfında `LEGAL_ENTITY_NOT_REFERENCEABLE` kodu [öneri, yeni] | Şirket yok, pasif ya da başka kiracıda; ayırt edilmez | Karar işletilmez, istek nedeniyle taslağa döner |
+| Kodsuz ya da zarfsız 404; 400 | Alıcı kapalı ya da yol yok | **Bilinmiyor:** istek "Onay bekliyor" kalır, yeniden denenir, işletime bildirilir |
 | 401 `SERVICE_TOKEN_INVALID`, 403 `SERVICE_CONSUMER_NOT_ALLOWED` | Kimlik sorunu | İstek bekler, işletime bildirilir |
-| 503 (ör. `LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING`) ya da yanıt yok | Şu an bilinmiyor | İstek "Onay bekliyor" kalır, yeniden denenir |
+| 503 (ör. `LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING`), bozuk gövde ya da yanıt yok | Şu an bilinmiyor | İstek "Onay bekliyor" kalır, yeniden denenir |
+
+**Neden kod gerekiyor?** Alıcı kapalıyken de 404 gelir (FU08 AC-11: rota yok). Bugün işleyici yalnız "Legal Entity is not referenceable." metnini yazar, kod yazmaz.
+İK servisi ikisini karıştırırsa MDM bakımdayken Ayşe'nin onayı boşuna taslağa döner. Kural: **yalnız kodu gören "şirket yok" der; her belirsizlik beklemedir.**
+Kod **yalnız iç uçta**, zarfın `errors` listesine ikinci satır olarak eklenir. Kullanıcı ucu değişmez: `LegalEntityLookupApprovalStatusTests` orada tek hata satırı bekliyor. Süre 3 saniye (`o3-service-pairs.md` tablosu).
 
 ## Dosyalar
 
 - `TrustedReferenceConsumerAllowlist.cs` (FU08 dalında): İK satırı, yalnız `LegalEntityReference` grubu. Satır, İK istemci kodundan türetilen sabit kimliği taşır; kod adı **Ö-3'te baştan sabitlenmeli**.
+- FU08'in iç denetleyicisi: 404 yanıtına kod. Ortak işleyici (`ValidateLegalEntityReferenceHandler`) değişmez.
 - İzin listesi ve HTTP testleri; FU08 paketinin K-7 tablosu ve ad sözleşmesi.
 - MOD-0033-FU05 aynı tabloya Platform'u ekletecek: iki ek yan yana satırdır, sırayla girer.
 
@@ -125,9 +137,12 @@ Kiracı yalnız belirteçten gelir. İK servisi ürün uçlarına erişemez. Yaz
 2. İK belirteci FU08'in üç ürün ucunda 403 alır.
 3. `Diten.HCM` adı doğru, istemci kimliği yanlış belirteç 403 alır.
 4. Kullanıcı belirteci iç uçta, servis belirteci kullanıcı ucunda 401 alır.
-5. Var olan üç istemcinin sonuçları değişmez.
+5. Var olan üç istemcinin durum kodu ve bugünkü hata metni değişmez; listede bir satır fazla görürler.
+6. MDM alıcısı kapalıyken (başlıklı 404, başlıksız 400) onay kararı bekler; alıcı açılınca bir kez işletilir. Bu madde Çalışan DL-5'te ölçülür.
+7. Pasif şirketin 404'ü kodu taşır; rota olmayan 404 taşımaz.
 
 **Sabotaj.** İK satırına ürün grubu eklenir: 2 kırılır. İstemci kimliği denetimi kaldırılır: 3 kırılır. Kiracı süzgeci kaldırılır: 1 kırılır.
+İK istemcisi çıplak 404'ü "şirket yok" sayar: 6 kırılır. İç uçtan kod silinir: 7 kırılır.
 
 **Saat:** FU08 ana daldaysa 0,5–1,5. FU08 girmezse pakette yazan 1,5–3 geçerli kalır, ama o zaman aynı kapı iki kez yazılmış olur. **Bekleyen:** Çalışan DL-5. **Beklediği:** Ö-3'ün MDM çifti, FU08'in birleşmesi ve açılması.
 
@@ -146,5 +161,5 @@ Kiracı yalnız belirteçten gelir. İK servisi ürün uçlarına erişemez. Yaz
 ## Açık sorular
 
 1. Ö-10 MOD-0290-FU08'e mi yazılsın? **Öneri:** evet; Çalışan paketindeki "MOD-0220" satırı bir sonraki sürümde düzeltilir.
-2. FU08 dalı ne zaman ana dala girecek? Bilinmiyor; o ekibe sorulmalı.
+2. FU08 dalı ne zaman ana dala girecek ve yedeği var mı? Bilinmiyor; o ekibe sorulmalı.
 3. Deneme kiracısının grup öneki ayarlı mı? Ölçülmedi; Çalışan DL-4'ün denemesinden önce bakılmalı.
