@@ -147,6 +147,16 @@ Sahibin evinde bir Windows bilgisayarı var; sahibin söylediğine göre i9-1390
 - Windows'taki eski yarım S28 kodu **silinmez ve kullanılmaz**; yeni iş ayrı klasör ve daldan başlar.
 - Uzun iş sırasında bilgisayar uykuya geçmemeli, uygulama açık kalmalı.
 
+## Unutulmayacaklar (sahip isteği, 2026-12-24)
+
+| İş | Ne zaman | Bitti sayılması için | Durum |
+|---|---|---|---|
+| Windows bilgisayarının özellikleri ve hazırlığı: eski kayıtlarda işlemci/bellek bilgisi bulunamadı, bilgisayarda ölçülecek | 2026-12-24 akşamı, o bilgisayar açılınca | işlemci, bellek, boş disk, kurulu araçlar ve bir derleme + test süresi bu deftere yazıldı | açık |
+| İzin: takvimdeki şirket kapanışı ve telafi günü (MOD-0362 istisnaları) prototipte yok | prototip sahibe gösterilmeden | ikisi de örnekle deneniyor, gün sayısı doğru | açık |
+| İzin: yıllık izinden düşen toplu izin hiçbir modülde yok; takvimdeki kapanış bakiyeden düşmez | rakip taraması bitince | kapsam kararı sahipten alındı | açık |
+| İzin: takvim istisnaları birleşmiyor, yalnız en dar kapsamlı olan geçerli (MOD-0362-FU03, bilerek); birim istisnası şirket kapanışını gizler | İzin paketi yazılırken | pakette uyarı var; takvim değişecekse ayrı izin istendi | açık |
+| İzin: takvim sonradan değişince İzin'e haber gitmiyor; onaylı izinlerin yeniden sayımı pakette bulunamadı | İzin paketi yazılırken | pakette davranış ve kabul maddesi var | açık |
+
 ## Kapanış temizliği (sahip isteği, 2026-12-24)
 
 Modül ana dala girip sahip kabul etmeden "bitti" denmez; bu liste kapanmadan da iş kapanmış sayılmaz. Her satır silinmeden önce içine bakılır; başkasının dosyası ya da kaydedilmemiş iş varsa silinmez, sorulur.
