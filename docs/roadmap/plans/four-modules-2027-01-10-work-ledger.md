@@ -27,7 +27,7 @@ yeniden yapılmaz**.
 | Zaman paketinin ilk inceleme kaydı (3 dosya, `17f29160`) | `hcm-time-ct-01` klasörü, **git'e hiç girmemiş** | **Hayır** | silinmez; CT okuyup kayda alınacak mı diye bakar |
 | İzin paketi, revizyon 10 | `origin/chore/ct/hcm-leave-ct-01` | Paket ve kayıtlar evet, aynı | dal yeniden kullanılmaz; kalan iki satır eski revizyon 09'un onay kaydı |
 | Çalışan ve İzin ölçümü | CT oturumu, dalı ana dalla aynı | Kod yok | sahip kararı bekliyor |
-| Çalışan ekran prototipi v1–v6 | `mg-ct-02` klasörü, `.tmp/prototip/` (git dışı, yalnız örnek) | Hayır; ürün kodu değil | sahip onaylayınca pakete girdi olur |
+| Çalışan ekran prototipi v1–v7 | `mg-ct-02` klasörü, `.tmp/prototip/` (git dışı, yalnız örnek) | Hayır; ürün kodu değil | sahip onaylayınca pakete girdi olur |
 | **Onay motoru: kısıtlı içerik + İK servis yolu (MOD-0023-FU06)** | deneme deposu `lane/mod-0023-restricted-content` @ `e604ddb08` | **Hayır; asıl depoda dalı da yok** | DL-1…DL-3 kodu var (41 dosya, +3397); Çalışan onayı bunu bekler; **yeniden yazılmaz, taşınır** |
 
 ## 3. Hatlar (öneri)
@@ -53,3 +53,18 @@ yeniden yapılmaz**.
 - Sayaç, ortak `required-fields-tracker.js` ile aynı mantıkta dolanı sayar ("Zorunlu Alan: 3 / 10"); ikinci bir sayaç yazılmaz. Ortak sayaç formun tamamı için tek rozet çizer; adım başına rozet onda yoktur, kodda ek iş olarak ele alınır.
 - Zorunlu alanı eksik adımda etiketle dolan / toplam sayısı yazar; eksik varken onaya gönderilemez, taslak kaydedilebilir.
 - Çalışan ekranına uygulanır. Var olan ekranlar (örnek: Tüzel Kişi, `wizard.js` içinde `maxReachedStep` kilidi) başka modüldür; ayrı izin olmadan dokunulmaz.
+
+## Çalışan: evrak, adres, zimmet nerede durur (CT önerisi, 2026-12-24; pakette karara bağlanır)
+
+| Konu | Bugün (kod okundu, çalıştırılmadı) | Öneri |
+|---|---|---|
+| Evrak | Platform'da dosya deposu var (`IContentStorageGateway`, MOD-0262-FU01). HCM'de `EmployeeDocumentLink` tanımlı, onu kullanan uç yok. İK belge ekranı MOD-0313 yer tutucu | Dosya ortak depoda, çalışanda yalnız bağ. 10 Ocak'ta yok. E-imza (MOD-0022) ayrı iş |
+| Adres, acil durum kişisi | Çalışan modelinde alan yok; `Domain` klasörlerinde ortak adres varlığı dosya adıyla bulunmadı | Çalışan modülünde, çalışana bağlı ayrı kayıt (tür, geçerlilik). Ortak adres rehberi şimdi kurulmaz; ekransız arka uç yazılmaz |
+| Zimmet | Varlık modülleri Blueprint'te (MOD-0134 Fixed Assets, MOD-0225 CMDB / Asset Management); servislerin `src` klasörlerinde adında "Asset" geçen dosya yok | Çalışan formuna yazılmaz; varlık modülü gelince profilde yalnız görünür |
+
+## Prototipin sınırı (sahip, 2026-12-24)
+
+- Prototip içerik ve davranış kaynağıdır: hangi alan, hangi adım, ne zorunlu, kim görür, ne zaman uyarır, kullanıcıya görünen metnin anlamı.
+- Düğme sınıfı, HTML, renk ve yerleşim ayrıntısı prototipten kopyalanmaz; yazan ajan sistemin Golden Reference ve arayüz kurallarına göre kurar.
+- Açıkça yazılacak davranışlar: adımlar serbest gezilir, ortak zorunlu alan sayacı kullanılır, eksikken taslak açık ve onaya gönderme kapalı, geri çevirme gerekçesi onay sayfasında.
+- Adım adım form Golden Compact kalıbında olmadığı için bu fark pakette açıkça karara bağlanır.
