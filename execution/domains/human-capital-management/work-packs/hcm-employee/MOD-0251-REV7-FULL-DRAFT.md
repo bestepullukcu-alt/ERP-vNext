@@ -1,5 +1,5 @@
 > **TASLAK KOPYA, onaylı paket değildir.** MOD-0251 sürüm 7'nin tam metnidir; bağımsız inceleme ve sahibin «onayla» sözü bekler. Bu dosyayla kod yazılmaz, dağıtım yapılmaz. Yürürlükteki paket dosyası sürüm 6'dır: `execution/domains/human-capital-management/module-packs/MOD-0251-core-hr-employee-master.md`.
-> Bu üç satır pakete alınırken silinir; kalan metnin sha256'sı: `db3a1d135f4126d63669a00a8759f6ddb4e23a3236df1aadfc04b082e801b5f0`. Paket dosyasına ancak DL-3 kabul edildikten sonra yazılır. Kaynak: `PACK-REV7-ADDENDUM-DRAFT.md`; M-5 (10 Ocak sonrası) bu metinde yoktur.
+> Bu üç satır pakete alınırken silinir; kalan metnin sha256'sı: `7df3bde9239b7add245c53c2d38fb8439e601c4ce9377b89e4b8823cc32583f0`. Paket dosyasına ancak DL-3 kabul edildikten sonra yazılır. Kaynak: `PACK-REV7-ADDENDUM-DRAFT.md`; M-5 (10 Ocak sonrası) bu metinde yoktur.
 
 ---
 id: MOD-0251
@@ -21,7 +21,7 @@ form_field_count: 18
 # MOD-0251 - Core HR / Employee Master
 
 > Revision 7, önceki metin: Revision 6, git `6c7d37971` (sha256 `c6cfa1f8…`); ondan önceki: git `a1a6526d4`. Yalnız DL-4, DL-5 ve DL-6 değişir: numara motordan önce yazılır (AC-31); işletme niyeti dizinden önce yazılır,
-> son adımda dizin yeniden okunur, `ApplyStage` her sonda boşalır (AC-82); kullanım sorgusu kararı işletilen istekleri de sayar (AC-45). Üç dilimin tahmini 18–27 saatten 22,25–34,25 saate çıkar. DL-1, DL-2 ve DL-3 sürüm 6 ile yazılır ve kabul edilir.
+> son adımda dizin yeniden okunur, `ApplyStage` her sonda boşalır (AC-82); uzayan bekleme nedeniyle uyarılır (AC-82); kullanım sorgusu kararı işletilen istekleri de sayar (AC-45). Üç dilimin tahmini 18–27 saatten 22,5–34,75 saate çıkar. DL-1, DL-2 ve DL-3 sürüm 6 ile yazılır ve kabul edilir.
 > `ready-for-dev` incelemeye hazır demektir; sahibin bu sürüme «onayla» sözü ve onay satırı olmadan kod yazılmaz. Önceki revizyonlardan taşınmayanlar
 > "Taşınmayanlar ve nedeni" tablosundadır.
 
@@ -147,7 +147,7 @@ değiştirme izi, taslakta oluşturan ile değiştiren yoktur; sınıfı DL-1 ek
 | `LinkedEmployeeId`, `LinkedPersonId`, `IsOpen` | Guid?, bool | "Aynı kişi" kararı; kişinin tek açık isteği tekil dizinle korunur |
 | `SimilarPersonDecision`, `SeenCandidateKeys` | enum?, liste | `SamePerson` / `DifferentPerson`; görülen adayların kimlikleri |
 | `DecisionIntents` | liste | Onay sayfasından verilen karar, motora gitmeden önce: gönderim no, aktör, karar, gerekçe, zaman. Tek başına karar sayılmaz |
-| `ApplyStage` | enum? | Onayın işletilme adımı: `Checking` (niyet; denetimden önce yazılır), `PersonRequested`, `AccountRequested`, `Compensating`. Yalnız kararı işletilen istekte doludur; işletme nasıl biterse bitsin **aynı yazmada boşaltılır** |
+| `ApplyStage` | enum? | Onayın işletilme adımı: `Checking` (niyet; denetimden önce yazılır), `PersonRequested`, `AccountRequested`, `Compensating`. Yalnız kararı işletilen istekte doludur; işletme nasıl biterse bitsin **aynı yazmada boşaltılır**. Onunla birlikte `ApplyStartedAtUtc` (niyetin anı) ve `ApplyWaitReasonCode` (beklemenin nedeni, yalnız kod) yazılır ve boşalır |
 | `AppliedPersonId`, `AppliedPersonPriorState`, `PersonChangedByDecision` | Guid?, enum?, bool? | Bu onayın kullandığı kişi; önceki durumu (`NotInDirectory`, `Inactive`, `Active`); kişiyi bu onayın açıp açmadığı ya da etkinleştirip etkinleştirmediği |
 | `AccountLinkedByDecision`, `ReturnReasonCode` | bool?, kod? | Hesap bağını bu onayın kurup kurmadığı (DL-8); telafi başlarken yazılan dönüş nedeni |
 | `ReservedEmployeeNumber` | metin? | Gönderimde ayrılır ve **motor çağrılmadan önce** yazılır (yalnız o `SubmissionNo` ve `Submitting` iken); yeni gönderim niyeti boşaltır, aynı anahtar aynı numarayı geri verir; boşken `PendingApproval` yazılmaz; onaya dek kullanıcıya gösterilmez |
@@ -230,7 +230,7 @@ neden şimdi, risk, seçenekler, öneri* ile sahibe sorulur. Süreler yazan ajan
 | Ö-1 | MOD-0023-FU06, onay motoru | FU06'nın paketi, karar kaydı ve DL-1…DL-3 kodu (41 dosya) yalnız `ERP-vNext-deneme-0359` deposunda, dal `lane/mod-0023-restricted-content` @ `e604ddb08`. Bu dosyalar ortak ata `ce376a66f`'den beri ana dalda değişmedi. DL-4 ve DL-5 (19 madde) hiçbir dalda bulunmadı | Paket ve onayı ile DL-1…DL-3 **taşınır, yeniden yazılmaz**; DL-4 (kısıtlı başlatma, güvenilir iptal, kurtarma) ve DL-5 (görev eylemlerinde serbest metin reddi) yazılır; izin denetimi değişikliği (A-17, seçenek 1 kabul edildi) de buradadır ve FU06 paketine **yeni sürüm** ve onay ister | DL-4 | 11–17 saat |
 | Ö-2 | MOD-0040-FU02, kayıt kodu | `POST /api/internal/record-codes/allocate` var; kapalı listelerde İK servisi ve çalışan türü yok (`TrustedRecordCodeCredentialAuthenticator.cs`, `TransactionOwnedAuditSourceServices.cs`) | Tür `EMP`, grup öneki, İK çağıran bağı, istenen izin `mod0251.employee.submit`; kural dosyası §3 satırı (A-5) | DL-4 | 1–2 saat |
 | Ö-3 | MOD-0018, kimlik servisi | Kapalı servis–kitle tablosunda İK yok (`ServiceIdentityTokenAudiencePolicy.IsAllowedPair`); belirli izinleri taşıyan kullanıcıları listeleyen uç görülmedi. Etkin kullanıcının e-postası hazır (`internal/users/contacts`). Kimlik servisi istemci başına **tek** kitle verir | Dört çift, dört ayrı istemci ("Servis kitleleri", aşağıda); önce dizin çifti; onaylayıcı adayları; "bu kullanıcı şu izinleri taşıyor mu" | DL-3 (dizin çifti), DL-4, DL-5, DL-6 | 6–9 saat |
-| Ö-4a | MOD-0288, sistem okuması | Uçlar yalnız kullanıcı izniyle okur. Kişi araması `platform.person.search` ister; bu anahtar tohumda ve bildirimlerde yoktur, kendiliğinden platform kapsamıyla açılır ve kiracı rolüne **verilemez** | **Kişi arama** (ad; pasifler isteğe bağlı), pozisyon, birim ve elle atamayı servis kimliğiyle okuma; yalnız dizin kitlesi ve `Diten.HCM` adı | DL-3 (kişi arama), DL-5 | 3–4 saat |
+| Ö-4a | MOD-0288, sistem okuması | Uçlar yalnız kullanıcı izniyle okur. Kişi araması `platform.person.search` ister; bu anahtar tohumda ve bildirimlerde yoktur, kendiliğinden platform kapsamıyla açılır ve kiracı rolüne **verilemez** | **Kişi arama** (ad; pasifler isteğe bağlı), pozisyon, birim ve elle atamayı servis kimliğiyle okuma; pozisyon ve birim yanıtında `changeInProgress` ilk günden bulunur (Ö-4c gelene dek `false`); yalnız dizin kitlesi ve `Diten.HCM` adı | DL-3 (kişi arama), DL-5 | 3–4 saat |
 | Ö-4b | MOD-0288, kişi yazma | `PersonsController` yalnız okur, arar, doğrular; arama durum verilmezse pasifleri de döndürür | Sistem adına kişi açma, etkinleştirme, pasifleştirme; yalnız dizin kitlesi ve `Diten.HCM` adı; pasifler varsayılan aramada gizli. **İşlem anahtarı:** aynı anahtar ikinci kez hiçbir şeyi değiştirmez, arada başka işlem olsa bile ilk sonucu döndürür (kişi, önceki durum, bu anahtar değiştirdi mi) | DL-5, DL-6 | 3,5–5,5 saat |
 | Ö-4c | MOD-0288, kullanım koruması (X17) | Koruma yok | Aşağıdaki "Dizin koruması"; DL-6'nın sorgusunu çağırır, bu yüzden **DL-6'dan sonra** yazılır; kabulü kendi paketinde, her yol için ret ve HCM'siz kiracıda geçiş | Hiçbirini; gerçek çalışan girilmeden önce biter | 3–4 saat |
 | Ö-5 | Platform kiracı ayarı | Saat dilimi `WorkingHoursProvider` içinde çözülüyor; servisler arası uç yok | Okuma ucu, aynı çözüm sırasıyla (ayar, varsayılan, UTC) | DL-3 (kabul), DL-4, DL-5, DL-6 | 0,5–1 saat |
@@ -547,7 +547,7 @@ Kullanıcı uçlarının hepsi, `/me` dışında, tablodaki işlev izninin yanı
 | `POST /drafts/{id}/withdraw`, `GET /drafts/{id}/approval`, `POST /drafts/{id}/decision` | Geri çekme; onay sayfası | Yeni |
 | `POST /{id}/employment/cancel`, `POST /{id}/account-link` | Başlamamış istihdam iptali (`change_status`); hesap bağı (`link-account`) | Yeni |
 | `GET /drafts/{id}/account-options`, `GET /{id}/account-options` | Bağsız hesap arama: formda `create_draft`, profilde `link-account` (DL-8) | Yeni |
-| `GET /api/internal/hcm/directory-usage` (kök dışı) | Pozisyon ve birim için X17 sorusu; açık istihdamlar **ve kararı işletilen istekler** (`ApplyStage` dolu); önce istekler, sonra istihdamlar, ikisi de birincil sunucudan okunur; aynı istek iki kez sayılmaz; servis kimliği ister | Yeni; Gateway'e eklenmez |
+| `GET /api/internal/hcm/directory-usage` (kök dışı) | Pozisyon ve birim için X17 sorusu; açık istihdamlar **ve kararı işletilen istekler** (`ApplyStage` dolu); önce istekler, sonra istihdamlar, ikisi de birincil sunucudan okunur; aynı istek iki kez sayılmaz; en erken başlangıca sayılan isteğin `PlannedStartDate` değeri de girer; servis kimliği ister | Yeni; Gateway'e eklenmez |
 | `GET /me/employment-summary` | Oturum sahibinin özeti (DL-9) | Yeni |
 | `GET /api/internal/hcm/employees/{id}/employment-summary`, `GET /api/internal/hcm/employment-summaries` (kök dışı) | İzin'in servis okumaları (DL-9) | Yeni; Gateway'e eklenmez |
 
@@ -634,7 +634,7 @@ Kullanıcı uçlarının hepsi, `/me` dışında, tablodaki işlev izninin yanı
 - [ ] AC-79 (zorunlu) — [DL-1] Verildi: sahip alanı olmayan, aynı yineleme özetini taşıyan iki eski biçimli taslak ve bir eski çalışan. Yapıldı: servis başlatılır, eski taslak okunur, sonra aynı özetle iki yeni taslak açılır. Beklenen: dizinler kurulur, servis çökmez; eski taslak herkese 404'tür ve değişmez; yeni taslak bir tanedir.
 - [ ] AC-80 (zorunlu) — [DL-5] Verildi: ayrı koşularda, `Withdrawing` durumunda ve motorda onaylanmış istek; `PendingApproval` durumunda ve motorda kararsız kapanmış istek; süreç sahibinin iptal ettiği, motorda sonradan karar verilen istek. Yapıldı: kararı okuyan iş koşar. Beklenen: ilkinde karar bir kez işletilir, sahibine "karar verildi" yazar; ikincisinde istek nedeniyle taslağa döner; üçüncüsünde istek iptal kalır, geçmişe "yok sayıldı" yazılır, kişi ve çalışan oluşmaz.
 - [ ] AC-81 (zorunlu) — [DL-5] Verildi: AC-68'in kiracısı, saati ve tarih değerleri. Yapıldı: istek aynı değerlerle gönderilir; ayrı koşuda aynı değerleri taşıyan istek onaylanır. Beklenen: gönderimde ve karar anında her değer AC-68'deki sonucu alır; karar anında geçmeyen istek nedeniyle taslağa döner, çalışan oluşmaz.
-- [ ] AC-82 (zorunlu) — [DL-5] Verildi: onaylanmış istek; ayrı koşularda pozisyon yanıtında `changeInProgress` doğru; niyetten hemen sonra pozisyon silinmiş; kişi açıldıktan sonra, son adımdan önce pozisyon kapanmış; yanıtta `changeInProgress` alanı yok; dış iş gerekmiyor ve HCM başlangıçtan sonra duruyor. Yapıldı: karar işletilir. Beklenen: ilkinde istek bekler, taslağa dönmez, işaret kalkınca bir kez işletilir; ikinci ve üçüncüde çalışan oluşmaz, istek nedeniyle taslağa döner, üçüncüde açılan kişi telafiyle pasif olur; dördüncüde istek bekler ve uyarı çıkar; beşincide tek çalışan oluşur, işletmenin başladığını yazan denetim satırı birdir. Ret kararında `ApplyStage` boş kalır. Dizin okuması her koşuda niyetten sonradır.
+- [ ] AC-82 (zorunlu) — [DL-5] Verildi: onaylanmış istek; ayrı koşularda pozisyon yanıtında `changeInProgress` doğru; niyetten hemen sonra pozisyon silinmiş; kişi açıldıktan sonra, son adımdan önce pozisyon kapanmış; yanıtta `changeInProgress` alanı yok; dış iş gerekmiyor ve HCM başlangıçtan sonra duruyor; benzer kişi araması üst sınırı aşıyor. Yapıldı: karar işletilir. Beklenen: ilkinde istek bekler, taslağa dönmez, işaret kalkınca bir kez işletilir; ikinci ve üçüncüde çalışan oluşmaz, istek nedeniyle taslağa döner, üçüncüde açılan kişi telafiyle pasif olur; dördüncüde istek bekler ve uyarı çıkar; beşincide tek çalışan oluşur, işletmenin başladığını yazan denetim satırı birdir; altıncıda çalışan oluşmaz, istek bekler, uyarı nedeni "arama sınırı aşıldı" gösterir ve kişi verisi taşımaz, sınır yükseltilince istek bir kez işletilir. Biten her koşuda ve ret kararında `ApplyStage` boştur. Dizin okuması her koşuda niyetten sonradır.
 
 ## Test Expectations
 
@@ -663,7 +663,7 @@ Kullanıcı uçlarının hepsi, `/me` dışında, tablodaki işlev izninin yanı
 | Kendi açtığı kişi | `AppliedPersonId` dışlamasını kaldır | AC-73 |
 | Geç pasifleştirme | Onayda süren dış iş denetimini atla | AC-74 |
 | Takılı istek | Motorda açık görev denetimini atla | AC-70 |
-| Niyetten sonra okuma | Dizini `Checking` yazılmadan önce oku; ayrıca `changeInProgress`'i yok say; ayrıca alan yokken "yanlış" say; ayrıca dış işi olmayan onayda ikinci başlangıç satırını yaz; ayrıca son adımda eski yanıtı kullan | AC-82 |
+| Niyetten sonra okuma | Dizini `Checking` yazılmadan önce oku; ayrıca `changeInProgress`'i yok say; ayrıca alan yokken "yanlış" say; ayrıca dış işi olmayan onayda ikinci başlangıç satırını yaz; ayrıca son adımda eski yanıtı kullan; ayrıca uyarıdan bekleme nedenini çıkar | AC-82 |
 | Özet alanları | Yanıta `DateOfBirth` ekle | AC-58 |
 | Kullanım sorgusu ve kilit | Önce istihdamı, sonra isteği oku; ayrıca istekleri hiç sayma; ayrıca `ApplyStage` boşaltmasını kesinleştirmede, kural reddinde ve telafide ayrı ayrı kaldır | AC-45 |
 | Uç izinleri | Bir uçtan `[HasPermission]` kaldır | AC-9 |
@@ -808,7 +808,7 @@ Her madde tam bir dilime bağlıdır; aynı dilim maddenin başında köşeli ay
 - **Yeni:** `Approval.cshtml`, `approval.js`, dil dosyaları; `DecideEmployeeDraftCommand`, `BeginEmployeeDraftDecisionCommand`,
   `ApplyEmployeeDraftDecisionCommand`, `GetEmployeeDraftApprovalQuery`; kararı okuyan arka plan işi; kişi açma istemcisi; dizin ve şirket istemcilerinin servis kimliği yolu; kiracı kilidi.
 - **Kapsam dışı:** motorun kendi ekranları, "bilgi iste", devir düğmesi.
-- **Ajan:** `backend-architect`, `frontend-ui-ux`, `l10n-agent`; inceleme `security-agent`. **Tahmin:** 9,25–14,75 saat (yaklaşık 42 dosya;
+- **Ajan:** `backend-architect`, `frontend-ui-ux`, `l10n-agent`; inceleme `security-agent`. **Tahmin:** 9,5–15,25 saat (yaklaşık 42 dosya;
   üç servisle telafi, dört yarış ve beş yarıda kalma senaryosu).
 
 ### DL-6 — Aktifleşme ve başlamadan iptal
@@ -1014,7 +1014,8 @@ işlem tablosu bu yol için "kullanıcı izni yok" yazar ve hiçbir maddesi bu d
 - [ ] Süreç belgesindeki farklar süreç sahibine iletildi
 - [ ] `execution/domains/human-capital-management/domain-config.md` ("yalnız P2 dilimi onaylı" cümlesi) bu pakete göre güncellendi
 - [ ] `module-id-registry.md` ve `module-implementation-status.md` satırları Control Tower'ca denetlendi (MOD-0251'in kendi satırı aramada çıkmadı)
-- [ ] Ara inceleme 01 bulguları kapandı (`docs/records/audits/2026-12/mod-0251-rev6-prereview-01/`); resmî bağımsız inceleme (`docs/records/reviews/MOD-0251/2026-12-24-dd8bca8e.md`, UYGUN DEĞİL) F-28…F-36 düzeltmeleriyle yinelendi; F-38…F-46 son incelemede kapandı (`2026-12-24-568b0947.md`, UYGUN); onun F-47 ve F-48'i ile dağıtım öncesi düzeltmeler bu sürümdedir ve yeniden bakılacak; status `approved` ya da `ready-for-dev`
+- [ ] Ara inceleme 01 bulguları kapandı (`docs/records/audits/2026-12/mod-0251-rev6-prereview-01/`); resmî bağımsız inceleme (`docs/records/reviews/MOD-0251/2026-12-24-dd8bca8e.md`, UYGUN DEĞİL) F-28…F-36 düzeltmeleriyle yinelendi; F-38…F-46 son incelemede kapandı (`2026-12-24-568b0947.md`, UYGUN); onun F-47 ve F-48'i ile dağıtım öncesi düzeltmeler sürüm 6'nın son kaydında kapandı (`2026-12-24-c6cfa1f8.md`, UYGUN); o kaydın F-49'u DL-1 birleştirme isteğinden önce kapanır; status `approved` ya da `ready-for-dev`
+- [ ] Sürüm 7'nin bağımsız incelemesi (`2026-12-25-MOD-0251-REV7-FULL-DRAFT.md`, KOŞULLU, F-50…F-54) düzeltilmiş metinle yinelendi; «onayla» o metnin özetiyle alındı
 
 ## Implementation Notes
 
@@ -1031,7 +1032,7 @@ işlem tablosu bu yol için "kullanıcı izni yok" yazar ve hiçbir maddesi bu d
 | CancelEmployeeDraft, geç iş varken | `UnconfirmedSubmissionNo` (önceden yazılı); taslak `Draft` kalır | Motor iptali | Aynı komutun tek işlemi: `Cancelled` | Yineleme işi kapanmış bulur ve sürer | Yalnız `cancelled`: öncesinde HCM durumu değişmez | AC-31, AC-71 |
 | CancelEmployeeDraft, süreç sahibi | Gerekmez | Yok, motoru yalnız okur | Aynı komutun tek işlemi | Yineleme aynı sonucu bulur | `cancelled` | AC-24, AC-70 |
 | Decide | `DecisionIntents` satırı | Motorda onay ya da ret, onaylayanın JWT'siyle | Begin ve Apply | Karar motordan okunur; niyet yalnız gerekçeyi taşır, aktör ve karar aynıysa kullanılır | `decision-requested` | AC-72 |
-| Apply (onay) | `BeginEmployeeDraftDecisionCommand`: `ApplyStage`, `AppliedPersonPriorState` | Kişi aç ya da etkinleştir; (DL-8) bağla; telafide çöz ve pasifleştir | `ApplyEmployeeDraftDecisionCommand` | "Onayın işletilme sırası", aşağıda | `decision-apply-started`, `decision-applied` | AC-40, AC-55, AC-73, AC-75 |
+| Apply (onay) | `ApplyStage` = `Checking` (ilerleme işareti, ortak uygulama servisi yazar); sonra `BeginEmployeeDraftDecisionCommand`: `ApplyStage`, `AppliedPersonPriorState` | Kişi aç ya da etkinleştir; (DL-8) bağla; telafide çöz ve pasifleştir | `ApplyEmployeeDraftDecisionCommand` | "Onayın işletilme sırası", aşağıda | `decision-apply-started`, `decision-applied` | AC-40, AC-55, AC-73, AC-75, AC-82 |
 | CancelPendingEmployment | İstihdam `Cancelled` ve `EmployeeExternalOperation` (`PersonDeactivate`), aynı işlemde | Dizinde pasifleştir | `FinalizeEmploymentCancellationCommand` | "Başlamadan iptal ve hesap bağı", aşağıda | `employment.cancelled`, `cancellation-finalized` | AC-43, AC-74 |
 | LinkEmployeeAccount | `EmployeeExternalOperation` (`AccountLink`) | Hesap bağını yaz | `FinalizeEmployeeAccountLinkCommand` | Aynı bölüm | `account-link-requested`, `account-link-finalized` | AC-51, AC-75 |
 
@@ -1068,7 +1069,7 @@ işlem tablosu bu yol için "kullanıcı izni yok" yazar ve hiçbir maddesi bu d
   1. *Niyet:* motordaki karar onaysa, durum `PendingApproval` ya da `Withdrawing` ise ve `ApplyStage` boşsa `ApplyStage` = `Checking` yazılır; aynı yazmada önceki gönderimden kalan
      `AppliedPersonPriorState`, `PersonChangedByDecision`, `AccountLinkedByDecision` ve `ReturnReasonCode` boşaltılır (`AppliedPersonId` kalır). İlerleme işaretidir: geçmiş ve denetim satırı bırakmaz.
      Ret kararı niyet yazmaz. Dizin ancak **bundan sonra** okunur. Pozisyon ya da birim yanıtında `changeInProgress` doğruysa bu kural reddi değildir: niyet durur, istek bekler, arka plan işi
-     yeniden dener. Alan yanıtta **yoksa** yanıt bozuktur, "değişiklik yok" sayılmaz; istek yine bekler ve sağlık denetimi uyarır.
+     yeniden dener. Alan yanıtta **yoksa** yanıt bozuktur, "değişiklik yok" sayılmaz; istek yine bekler ve sağlık denetimi uyarır. **Uzayan bekleme:** karar işletilirken istek hangi nedenle beklerse beklesin nedeni `ApplyWaitReasonCode` alanına yazılır; bekleme 30 dakikayı [öneri] geçince sağlık denetimi istek kimliği ve neden koduyla uyarır, kişi verisi yazmaz. Arama sınırı (`PERSON_SEARCH_LIMIT_EXCEEDED` [öneri]) ve eksik alan süre beklemeden uyarılır.
      *Başlangıç* (`BeginEmployeeDraftDecisionCommand`, kiracı kilidi altında): yeniden denetim; kişinin süren dış işi varsa önce o bitirilir, bitirilemiyorsa istek bekler. Kural tutmuyorsa hiçbir
      dış yazma yapılmadan taslağa dönülür, aynı yazmada `ApplyStage` boşaltılır. Tutuyorsa kişinin önceki durumu yazılır ve `ApplyStage` ilk dış işin adımı olur. **Dış iş yoksa** (kişi zaten etkin,
      hesap bağı istenmemiş) `Checking` kalır; başlangıcın yapıldığı `AppliedPersonPriorState` doluluğundan anlaşılır. Yinelemede denetim yinelenir, `DeclareNoChange` ile ikinci denetim satırı yazılmaz.

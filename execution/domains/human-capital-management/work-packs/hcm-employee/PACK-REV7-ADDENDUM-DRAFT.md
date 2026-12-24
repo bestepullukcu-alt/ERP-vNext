@@ -1,7 +1,7 @@
 # MOD-0251 sürüm 7 eki
 
 > **TASLAK, onay değil.** Paket sürüm 6 (sha256 `c6cfa1f8…`) bu dosyayla değişmez ve sahibin onayını beklemeyi sürdürür. Hazırlık tarihi: 2026-12-25.
-> İkinci hâl: bağımsız incelemenin (`docs/records/reviews/MOD-0251/2026-12-25-PACK-REV7-ADDENDUM-DRAFT.md`) R-1…R-5 bulguları işlendi.
+> İkinci hâl: bağımsız incelemenin (`docs/records/reviews/MOD-0251/2026-12-25-PACK-REV7-ADDENDUM-DRAFT.md`) R-1…R-5 bulguları işlendi. Üçüncü hâl: tam metin incelemesinin F-50…F-54 bulguları işlendi (M-7).
 > Sürüm 7 bu metinle yazılır, bağımsız incelenir ve ayrıca «onayla» ister; ne zaman yazılacağı "Sıra" bölümündedir. Satır numaraları `c6cfa1f8` sürümünündür.
 > Kod ve belgeler okundu, hiçbir şey çalıştırılmadı. Saatler ajan süresidir ve tahmindir. **[öneri]** yazan adlar kesin değildir.
 
@@ -9,8 +9,8 @@
 
 - **Neyi durdurur:** yalnız DL-4, DL-5 ve DL-6'nın dağıtımını. DL-1, DL-2 ve DL-3 sürüm 6 ile yazılabilir.
 - **Neden:** (1) sistem gönderim ortasında durursa Ayşe'nin isteği **numarasız** onaya gidebilir. (2) Ayşe'nin işe girişi onaylanırken pozisyonu silinebilir.
-- **Yeni ekran, izin, uç, modül ya da silme yoktur.** Bir işletme adımı (`Checking`), bir kabul maddesi (AC-82) ve iki dizin eklenir.
-- **Ek süre:** 10 Ocak'tan önce 4,25–7,25 saat; sonraya bırakılan M-5 0,25–0,75 saat.
+- **Yeni ekran, izin, uç, modül ya da silme yoktur.** Bir işletme adımı (`Checking`), iki ilerleme alanı (`ApplyStartedAtUtc`, `ApplyWaitReasonCode`), bir kabul maddesi (AC-82) ve iki dizin eklenir.
+- **Ek süre:** 10 Ocak'tan önce 4,5–7,75 saat; sonraya bırakılan M-5 0,25–0,75 saat.
 
 | Madde | Konu | Dayanak | Paket değişir mi |
 |---|---|---|---|
@@ -19,6 +19,7 @@
 | H-2, H-3, H-4 | Belirsiz başlatma, 100 aday, yineleme zamanı | DL-4 incelemesi | **Hayır**; aşağıda nedeni |
 | M-3, M-4 | Önce niyet, sonra dizin okuma; `changeInProgress`; son adımda yeniden okuma | `o4-people-directory.md`, 4c | Evet |
 | M-6 | Kullanım sorgusu kararı işletilen istekleri de sayar | `o4-people-directory.md`, 4c | Evet |
+| M-7 | Uzayan beklemenin nedeni ve uyarısı; dört küçük düzeltme | Tam metin incelemesi F-50…F-54 | Evet |
 | M-5 | Karar anında 1000'den çok aynı adlı kişi | `o4-people-directory.md`, 4a | **10 Ocak sonrası**; sürüm 7'ye girmez |
 
 ## Sıra: paket dosyası ne zaman değişir
@@ -28,7 +29,7 @@ Onay satırı paketin tam özetine bağlıdır. Paket dosyası erken değişirse
 1. Bu ek **ayrı dosya kalır**. Paket, sürüm 6 (`c6cfa1f8…`), **DL-3 inmeden değişmez**; hazırlık ve inceleme bu dosyada yapılır.
 2. DL-1, DL-2 ve DL-3 sürüm 6 ile dağıtılır **ve kabul edilir**.
 3. Sürüm 7'nin tam metni **şimdiden ayrı bir dalda** yazılır, incelenir ve o metnin özetiyle «onayla» istenir; bunlar DL-3'ü beklemez. DL-3'ün kabulünü yalnız paket dosyasının **çalışılan dala alınması** bekler. DL-4 ancak bundan sonra dağıtılır.
-   M-5 gelene dek bilinen bedel: kişi açıldıktan sonra arama sınırı aşılırsa istek bekler; pozisyon kilitli, kişi etkin ama çalışansız kalır. Uzayan bekleme uyarısı nedeni (sınır aşıldı) göstermelidir.
+   M-5 gelene dek bilinen bedel: kişi açıldıktan sonra arama sınırı aşılırsa istek bekler; pozisyon kilitli, kişi etkin ama çalışansız kalır. Uyarı nedeni (sınır aşıldı) süre beklemeden gösterir: kural M-3b'de, ölçümü AC-82'nin altıncı koşusundadır.
 
 ## M-1. Numara motor çağrılmadan önce kaydedilir (DL-4)
 
@@ -166,7 +167,7 @@ Eski:
 Yeni:
 
 ```text
-| `ApplyStage` | enum? | Onayın işletilme adımı: `Checking` (niyet; denetimden önce yazılır), `PersonRequested`, `AccountRequested`, `Compensating`. Yalnız kararı işletilen istekte doludur; işletme nasıl biterse bitsin **aynı yazmada boşaltılır** |
+| `ApplyStage` | enum? | Onayın işletilme adımı: `Checking` (niyet; denetimden önce yazılır), `PersonRequested`, `AccountRequested`, `Compensating`. Yalnız kararı işletilen istekte doludur; işletme nasıl biterse bitsin **aynı yazmada boşaltılır**. Onunla birlikte `ApplyStartedAtUtc` (niyetin anı) ve `ApplyWaitReasonCode` (beklemenin nedeni, yalnız kod) yazılır ve boşalır |
 ```
 
 **M-3b** — satır 1058–1059
@@ -184,7 +185,7 @@ Yeni:
   1. *Niyet:* motordaki karar onaysa, durum `PendingApproval` ya da `Withdrawing` ise ve `ApplyStage` boşsa `ApplyStage` = `Checking` yazılır; aynı yazmada önceki gönderimden kalan
      `AppliedPersonPriorState`, `PersonChangedByDecision`, `AccountLinkedByDecision` ve `ReturnReasonCode` boşaltılır (`AppliedPersonId` kalır). İlerleme işaretidir: geçmiş ve denetim satırı bırakmaz.
      Ret kararı niyet yazmaz. Dizin ancak **bundan sonra** okunur. Pozisyon ya da birim yanıtında `changeInProgress` doğruysa bu kural reddi değildir: niyet durur, istek bekler, arka plan işi
-     yeniden dener. Alan yanıtta **yoksa** yanıt bozuktur, "değişiklik yok" sayılmaz; istek yine bekler ve sağlık denetimi uyarır.
+     yeniden dener. Alan yanıtta **yoksa** yanıt bozuktur, "değişiklik yok" sayılmaz; istek yine bekler ve sağlık denetimi uyarır. **Uzayan bekleme:** karar işletilirken istek hangi nedenle beklerse beklesin nedeni `ApplyWaitReasonCode` alanına yazılır; bekleme 30 dakikayı [öneri] geçince sağlık denetimi istek kimliği ve neden koduyla uyarır, kişi verisi yazmaz. Arama sınırı (`PERSON_SEARCH_LIMIT_EXCEEDED` [öneri]) ve eksik alan süre beklemeden uyarılır.
      *Başlangıç* (`BeginEmployeeDraftDecisionCommand`, kiracı kilidi altında): yeniden denetim; kişinin süren dış işi varsa önce o bitirilir, bitirilemiyorsa istek bekler. Kural tutmuyorsa hiçbir
      dış yazma yapılmadan taslağa dönülür, aynı yazmada `ApplyStage` boşaltılır. Tutuyorsa kişinin önceki durumu yazılır ve `ApplyStage` ilk dış işin adımı olur. **Dış iş yoksa** (kişi zaten etkin,
      hesap bağı istenmemiş) `Checking` kalır; başlangıcın yapıldığı `AppliedPersonPriorState` doluluğundan anlaşılır. Yinelemede denetim yinelenir, `DeclareNoChange` ile ikinci denetim satırı yazılmaz.
@@ -209,7 +210,7 @@ Yeni:
 Yeni:
 
 ```text
-- [ ] AC-82 (zorunlu) — [DL-5] Verildi: onaylanmış istek; ayrı koşularda pozisyon yanıtında `changeInProgress` doğru; niyetten hemen sonra pozisyon silinmiş; kişi açıldıktan sonra, son adımdan önce pozisyon kapanmış; yanıtta `changeInProgress` alanı yok; dış iş gerekmiyor ve HCM başlangıçtan sonra duruyor. Yapıldı: karar işletilir. Beklenen: ilkinde istek bekler, taslağa dönmez, işaret kalkınca bir kez işletilir; ikinci ve üçüncüde çalışan oluşmaz, istek nedeniyle taslağa döner, üçüncüde açılan kişi telafiyle pasif olur; dördüncüde istek bekler ve uyarı çıkar; beşincide tek çalışan oluşur, işletmenin başladığını yazan denetim satırı birdir. Ret kararında `ApplyStage` boş kalır. Dizin okuması her koşuda niyetten sonradır.
+- [ ] AC-82 (zorunlu) — [DL-5] Verildi: onaylanmış istek; ayrı koşularda pozisyon yanıtında `changeInProgress` doğru; niyetten hemen sonra pozisyon silinmiş; kişi açıldıktan sonra, son adımdan önce pozisyon kapanmış; yanıtta `changeInProgress` alanı yok; dış iş gerekmiyor ve HCM başlangıçtan sonra duruyor; benzer kişi araması üst sınırı aşıyor. Yapıldı: karar işletilir. Beklenen: ilkinde istek bekler, taslağa dönmez, işaret kalkınca bir kez işletilir; ikinci ve üçüncüde çalışan oluşmaz, istek nedeniyle taslağa döner, üçüncüde açılan kişi telafiyle pasif olur; dördüncüde istek bekler ve uyarı çıkar; beşincide tek çalışan oluşur, işletmenin başladığını yazan denetim satırı birdir; altıncıda çalışan oluşmaz, istek bekler, uyarı nedeni "arama sınırı aşıldı" gösterir ve kişi verisi taşımaz, sınır yükseltilince istek bir kez işletilir. Biten her koşuda ve ret kararında `ApplyStage` boştur. Dizin okuması her koşuda niyetten sonradır.
 ```
 
 **M-3e** — satır 657'den sonra eklenir (o satır: `| Takılı istek | Motorda açık görev denetimini atla | AC-70 |…`)
@@ -217,16 +218,16 @@ Yeni:
 Yeni:
 
 ```text
-| Niyetten sonra okuma | Dizini `Checking` yazılmadan önce oku; ayrıca `changeInProgress`'i yok say; ayrıca alan yokken "yanlış" say; ayrıca dış işi olmayan onayda ikinci başlangıç satırını yaz; ayrıca son adımda eski yanıtı kullan | AC-82 |
+| Niyetten sonra okuma | Dizini `Checking` yazılmadan önce oku; ayrıca `changeInProgress`'i yok say; ayrıca alan yokken "yanlış" say; ayrıca dış işi olmayan onayda ikinci başlangıç satırını yaz; ayrıca son adımda eski yanıtı kullan; ayrıca uyarıdan bekleme nedenini çıkar | AC-82 |
 ```
 
 **Etki.** AC: AC-82 (yeni); AC-38, AC-40, AC-54, AC-56, AC-73 yeniden koşulur. Test: sahte dizin istek sırasını saklar; okuma niyetten önceyse kırmızı. Sabotaj: M-3e satırı.
 Ek saat: 1,75–3.
 
 **Kabul edilen sınır.** Niyetin süresi yoktur: İK bir yanıtı beklerken o pozisyon ve birim değiştirilemez, "süren işe giriş kullanıyor" yazar. Kilitlenme olmaz: Platform kullanımı görünce
-kendi işaretini siler, İK devam eder. Uzayan beklemede sağlık denetimi uyarır; yanıt gelince istek biter ve kilit kalkar (AC-45'in kilit koşuları).
+kendi işaretini siler, İK devam eder. Uzayan beklemede sağlık denetimi nedeniyle uyarır (M-3b, F-50); yanıt gelince istek biter ve kilit kalkar (AC-45'in kilit koşuları).
 
-**Ö-4a paketine koşul.** `changeInProgress` alanı pozisyon ve birim yanıtında **ilk günden** bulunur; Ö-4c yazılana dek değeri `false`'tur. Yoksa her onay bekler.
+**Ö-4a paketine koşul.** `changeInProgress` alanı pozisyon ve birim yanıtında **ilk günden** bulunur; Ö-4c yazılana dek değeri `false`'tur. Yoksa her onay bekler. Pakette Ö-4a satırına yazılır (M-7a).
 
 ## M-4. Son adımda dizin yeniden okunur, işletme adımı boşaltılır (DL-5)
 
@@ -279,7 +280,7 @@ Eski:
 Yeni:
 
 ```text
-| `GET /api/internal/hcm/directory-usage` (kök dışı) | Pozisyon ve birim için X17 sorusu; açık istihdamlar **ve kararı işletilen istekler** (`ApplyStage` dolu); önce istekler, sonra istihdamlar, ikisi de birincil sunucudan okunur; aynı istek iki kez sayılmaz; servis kimliği ister | Yeni; Gateway'e eklenmez |
+| `GET /api/internal/hcm/directory-usage` (kök dışı) | Pozisyon ve birim için X17 sorusu; açık istihdamlar **ve kararı işletilen istekler** (`ApplyStage` dolu); önce istekler, sonra istihdamlar, ikisi de birincil sunucudan okunur; aynı istek iki kez sayılmaz; en erken başlangıca sayılan isteğin `PlannedStartDate` değeri de girer; servis kimliği ister | Yeni; Gateway'e eklenmez |
 ```
 
 **M-6b** — satır 594
@@ -336,6 +337,66 @@ Yeni:
 **Etki.** AC: AC-45 (metin). Test: okuma iki sorgunun arasında durdurulur, o anda karar kesinleşir, sayı bir kalır; süresiz kilit için üç son ayrı ayrı ölçülür. Sabotaj: M-6e satırı. Ek saat: 0,5–1.
 Ö-4c'nin kendi işareti ve testleri rehberin paketindedir, buraya yazılmaz.
 
+## M-7. Tam metin incelemesi: F-50…F-54
+
+Dayanak: `docs/records/reviews/MOD-0251/2026-12-25-MOD-0251-REV7-FULL-DRAFT.md`. F-50…F-53'ün metinleri incelemeden birebir alındı. Bir kısmı yukarıdaki maddelerin "Yeni" metnine girdi:
+
+| Bulgu | Ne kapanır | Nerede |
+|---|---|---|
+| F-50 | Uzayan beklemenin kuralı, nedeni ve ölçümü | M-3a, M-3b, M-3d (altıncı koşu), M-3e |
+| F-51 | Ö-4a yanıtında `changeInProgress` ilk günden bulunur | M-7a |
+| F-52 | En erken başlangıca sayılan istek de girer | M-6a |
+| F-53 | Apply satırında önce `Checking`; AC-82 | M-7b |
+| F-54 | Sürüm 6 ve sürüm 7 incelemeleri ayrı satırda | M-7c |
+
+**Örnek.** Ayşe'nin onayı işletilirken rehber yanıt vermezse istek bekler. 30 dakika [öneri] sonra uyarı hangi isteğin **neden** beklediğini söyler, Ayşe'nin adını yazmaz.
+
+**M-7a** — satır 227
+
+Eski:
+
+```text
+| Ö-4a | MOD-0288, sistem okuması | Uçlar yalnız kullanıcı izniyle okur. Kişi araması `platform.person.search` ister; bu anahtar tohumda ve bildirimlerde yoktur, kendiliğinden platform kapsamıyla açılır ve kiracı rolüne **verilemez** | **Kişi arama** (ad; pasifler isteğe bağlı), pozisyon, birim ve elle atamayı servis kimliğiyle okuma; yalnız dizin kitlesi ve `Diten.HCM` adı | DL-3 (kişi arama), DL-5 | 3–4 saat |
+```
+
+Yeni:
+
+```text
+| Ö-4a | MOD-0288, sistem okuması | Uçlar yalnız kullanıcı izniyle okur. Kişi araması `platform.person.search` ister; bu anahtar tohumda ve bildirimlerde yoktur, kendiliğinden platform kapsamıyla açılır ve kiracı rolüne **verilemez** | **Kişi arama** (ad; pasifler isteğe bağlı), pozisyon, birim ve elle atamayı servis kimliğiyle okuma; pozisyon ve birim yanıtında `changeInProgress` ilk günden bulunur (Ö-4c gelene dek `false`); yalnız dizin kitlesi ve `Diten.HCM` adı | DL-3 (kişi arama), DL-5 | 3–4 saat |
+```
+
+**M-7b** — satır 1024
+
+Eski:
+
+```text
+| Apply (onay) | `BeginEmployeeDraftDecisionCommand`: `ApplyStage`, `AppliedPersonPriorState` | Kişi aç ya da etkinleştir; (DL-8) bağla; telafide çöz ve pasifleştir | `ApplyEmployeeDraftDecisionCommand` | "Onayın işletilme sırası", aşağıda | `decision-apply-started`, `decision-applied` | AC-40, AC-55, AC-73, AC-75 |
+```
+
+Yeni:
+
+```text
+| Apply (onay) | `ApplyStage` = `Checking` (ilerleme işareti, ortak uygulama servisi yazar); sonra `BeginEmployeeDraftDecisionCommand`: `ApplyStage`, `AppliedPersonPriorState` | Kişi aç ya da etkinleştir; (DL-8) bağla; telafide çöz ve pasifleştir | `ApplyEmployeeDraftDecisionCommand` | "Onayın işletilme sırası", aşağıda | `decision-apply-started`, `decision-applied` | AC-40, AC-55, AC-73, AC-75, AC-82 |
+```
+
+**M-7c** — satır 1007
+
+Eski:
+
+```text
+- [ ] Ara inceleme 01 bulguları kapandı (`docs/records/audits/2026-12/mod-0251-rev6-prereview-01/`); resmî bağımsız inceleme (`docs/records/reviews/MOD-0251/2026-12-24-dd8bca8e.md`, UYGUN DEĞİL) F-28…F-36 düzeltmeleriyle yinelendi; F-38…F-46 son incelemede kapandı (`2026-12-24-568b0947.md`, UYGUN); onun F-47 ve F-48'i ile dağıtım öncesi düzeltmeler bu sürümdedir ve yeniden bakılacak; status `approved` ya da `ready-for-dev`
+```
+
+Yeni:
+
+```text
+- [ ] Ara inceleme 01 bulguları kapandı (`docs/records/audits/2026-12/mod-0251-rev6-prereview-01/`); resmî bağımsız inceleme (`docs/records/reviews/MOD-0251/2026-12-24-dd8bca8e.md`, UYGUN DEĞİL) F-28…F-36 düzeltmeleriyle yinelendi; F-38…F-46 son incelemede kapandı (`2026-12-24-568b0947.md`, UYGUN); onun F-47 ve F-48'i ile dağıtım öncesi düzeltmeler sürüm 6'nın son kaydında kapandı (`2026-12-24-c6cfa1f8.md`, UYGUN); o kaydın F-49'u DL-1 birleştirme isteğinden önce kapanır; status `approved` ya da `ready-for-dev`
+- [ ] Sürüm 7'nin bağımsız incelemesi (`2026-12-25-MOD-0251-REV7-FULL-DRAFT.md`, KOŞULLU, F-50…F-54) düzeltilmiş metinle yinelendi; «onayla» o metnin özetiyle alındı
+```
+
+**Etki.** AC: AC-82 (altıncı koşu); yeni madde numarası yoktur. Test: arama sınırı ve eksik alan hemen, öteki nedenler süre dolunca uyarır; uyarıda kişi verisi yoktur; Platform, sayılan isteğin başlangıcını alır.
+Sabotaj: uyarıdan nedeni çıkar (M-3e). Ek saat: DL-5'e 0,25–0,5; M-7a, M-7b ve M-7c 0.
+
 ## Dilim tablosu ve tahminler
 
 **T-1** — satır 709
@@ -377,7 +438,7 @@ Eski:
 Yeni:
 
 ```text
-- **Ajan:** `backend-architect`, `frontend-ui-ux`, `l10n-agent`; inceleme `security-agent`. **Tahmin:** 9,25–14,75 saat (yaklaşık 42 dosya;
+- **Ajan:** `backend-architect`, `frontend-ui-ux`, `l10n-agent`; inceleme `security-agent`. **Tahmin:** 9,5–15,25 saat (yaklaşık 42 dosya;
 ```
 
 **T-4** — satır 811
@@ -433,7 +494,7 @@ Yeni:
 | Arama sınırı | Sınıra ulaşmayı "benzer yok" say; ayrıca kalıcı durumu geçici gibi yinele; ayrıca kişi açıldıktan sonra telafisiz taslağa dön | AC-83 |
 ```
 
-**Etki.** AC: AC-83 (yeni; dilim tablosunda DL-5'e eklenir), AC-55 ve AC-56 yeniden koşulur. Form tarafı (DL-3) paket değişikliği istemez: `HCM-EMP-DL3-v0.3` içindedir. Test: sahte dizin 1001 kişi verir, ilk ve son adımda ayrı ayrı. Ek saat: 0,25–0,75.
+**Etki.** AC: AC-83 (yeni; dilim tablosunda DL-5'e eklenir); AC-82'nin altıncı koşusu "istek bekler"den "nedeniyle taslağa döner"e değişir ya da AC-83'e taşınır, M-3b'deki arama sınırı uyarısı da aynı yazımda uyarlanır; AC-55 ve AC-56 yeniden koşulur. Form tarafı (DL-3) paket değişikliği istemez: `HCM-EMP-DL3-v0.3` içindedir. Test: sahte dizin 1001 kişi verir, ilk ve son adımda ayrı ayrı. Ek saat: 0,25–0,75.
 
 ## Saat
 
@@ -449,27 +510,28 @@ Hesap betikle yapıldı (`python3`; alt ve üst sınırlar ayrı toplandı). Sü
 | M-3 önce niyet, sonra dizin; işaret (R-2, R-5 dahil) | DL-5 | 1,75–3 |
 | M-4 son adımda yeniden okuma, adımın boşaltılması (R-1 dahil) | DL-5 | 0,5–0,75 |
 | M-6 kullanım yanıtında kararı işletilen istekler | DL-6 | 0,5–1 |
-| **10 Ocak öncesi, toplam ek** | | **4,25–7,25** |
+| M-7 uzayan beklemenin nedeni ve uyarısı (F-50) | DL-5 | 0,25–0,5 |
+| **10 Ocak öncesi, toplam ek** | | **4,5–7,75** |
 
 | Dilim | Sürüm 6 | Ek | Sürüm 7 |
 |---|---|---|---|
 | DL-4 | 7–10 | 1,5–2,5 | 8,5–12,5 |
-| DL-5 | 7–11 | 2,25–3,75 | 9,25–14,75 |
+| DL-5 | 7–11 | 2,5–4,25 | 9,5–15,25 |
 | DL-6 | 4–6 | 0,5–1 | 4,5–7 |
-| **Üçü** | 18–27 | 4,25–7,25 | **22,25–34,25** |
+| **Üçü** | 18–27 | 4,5–7,75 | **22,5–34,75** |
 
 | 10 Ocak sonrası | Dilim | Ek saat |
 |---|---|---|
 | M-5 karar anında 1000 kişi sınırı (R-3 dahil) | DL-5 | **0,25–0,75** |
 
-İkisi birlikte: 4,5–8 saat.
+İkisi birlikte: 4,75–8,5 saat.
 
 ## Bu ekte olmayanlar
 
 - **Ö-3'ün sahibi** (paket MOD-0018 der, taslak servis çiftlerini MOD-0033'e verir) ve **Ö tablosundaki saatler**: davranışı değiştirmez; ön koşul paketleri yazılınca tek seferde düzeltilir.
 - **Ortak ata**: paket `ce376a66f` der, Ö-1 taslağı bunun ortak ata olmadığını ölçtü (`93cd3489c`). Aynı düzeltmeye girer.
 - **Karar anında yönetici (K13):** o4 taslağının 3. açık sorusu (`reportsToPositionId`) DL-5 iş metni yazılırken yanıtlanır.
-- Ekran örneği gerekmez: yeni ekran ve alan yoktur; bir yeni neden metni (100 aday) yedi dilde yazılır; ikincisi M-5 ile gelir.
+- Ekran örneği gerekmez: yeni ekran ve form alanı yoktur (iki ilerleme alanı ekranda görünmez); bir yeni neden metni (100 aday) yedi dilde yazılır; ikincisi M-5 ile gelir.
 
 ## Uygulanınca denetlenecek
 
