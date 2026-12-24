@@ -1,0 +1,8 @@
+hedef: execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md @ 580a13f88a6a4ac273aed1d3701ab1dab157a5a58d20ba4b09a383bef2882473
+Araç: Codex; fiilî model: verilemiyor; fiilî effort: verilemiyor; oturum/ajan: /root/pvg_rev23_formal_codex_35.
+ZIP: 7306124 bayt; SHA256 d9cb5d936759f35547b39eb9e9f14a4838d5560d8d38113e429a895e64ed07e1 doğrulandı. MANIFEST.sha256 içindeki 198 benzersiz dosyanın tamamı ve arşiv kapsamı doğrulandı; hedef, domain, PLAN ve SOURCES verilen hashlerle eşleşti.
+Dar insan onayı, tek Windows metodu sınırı, ayrı üretici pin görevi ve kapalı operasyonel yetki birbirinden ayrılmıştır. Yeni M′/P′, Windows sonuçları ve Unix CI henüz gerçekleşmiş başarı sayılmamıştır.
+F-1 | ORTA | MOD-0230-case-intake-triage.md:59,67–74,2687; sözleşme AI bitinin 1→0 geçişini reddediyor, ancak sekiz negatif arasında bu yönü sınayan vaka yok; AI bitini iki yönde maskeleyen hatalı karşılaştırma, mevcut ACE ve protected-bit negatiflerini yine reddedebilir ve bütün planı karşılayabilir; yeni istisnanın yönlülüğü için ayırt edici negatif kanıt eksiktir | açık | K5 | 2026-11-27
+F-2 | ORTA | scripts/known_failures.py:619–635 ve SOURCES.json/current_v4_TRX_policy; üretim sınıflandırıcısının doğrudan girdisi tests/known-failures-items.json ZIP'te bulunmuyor; araç sınıflandırmadan önce bu girdiyi ve bütün kayıtların tutarlılığını denetlediğinden planın zorunlu 0/1 çıkışlarına ulaşılabilirliği mevcut inceleme girdileriyle tamamen değerlendirilemiyor; gerekli kaynak girdisi eksiktir | açık | K5 | 2026-11-27
+İnceleme yalnız ZIP içeriğiyle yapıldı. Repo, ağ, Git, build/test/restore/runtime kullanılmadı; dosya değiştirilmedi. Tarihsel incelemelerin ve CT yorumlarının sonuçları esas alınmadı.
+sonuç: KOŞULLU

@@ -325,4 +325,6 @@
   <data name="Form_extended_release_tablet" xml:space="preserve"><value>缓释片</value></data>
   <data name="Form_modified_release_capsule" xml:space="preserve"><value>调释胶囊</value></data>
   <data name="Form_ampoule" xml:space="preserve"><value>安瓿</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>我们产品的竞争对手：各国价格、报销状态和代表的提议。</value></data>
+  <data name="ColPricedCountries" xml:space="preserve"><value>有价格的国家</value></data>
 </root>

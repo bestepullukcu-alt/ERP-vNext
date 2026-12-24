@@ -1,0 +1,423 @@
+{
+  "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+  "source_is_expected_head": false,
+  "requested_profile": "inherited Codex; no override",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "byte_basis": "git show S:path bytes; no worktree newline substitution",
+  "scope": "Direct sources for bounded read-only evidence retrieval comparison. Hashing a whole blob does not claim a whole-file semantic audit.",
+  "sources": [
+    {
+      "key": "PACK",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+      "git_raw_sha256": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+      "bytes": 55834,
+      "logical_lines": 760,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            104
+          ],
+          [
+            225,
+            280
+          ],
+          [
+            685,
+            700
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "56b18369accf471aee6841c6c457edc0ffb69b53"
+    },
+    {
+      "key": "DOMAIN",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "git_raw_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "bytes": 51000,
+      "logical_lines": 409,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            352,
+            380
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "d79d1431cda448137997c61a88072e83953d266e"
+    },
+    {
+      "key": "EPACK",
+      "path": "execution/domains/platform-shared-services/module-packs/MOD-0031-evidence-linking-service.md",
+      "git_raw_sha256": "8028a61c6b136bca41a0b2e6c9b53b1052248f6041a575942a3cd71ac0e5a9e8",
+      "bytes": 7120,
+      "logical_lines": 117,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            117
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "fd56b0e3ea32320d5418676b801047a00fa0be68"
+    },
+    {
+      "key": "EDOMAIN",
+      "path": "execution/domains/platform-shared-services/domain-config.md",
+      "git_raw_sha256": "455c89525469967bc15a739efe0fe3f5a2e2ce6c730fda1e5e8db990b27eccba",
+      "bytes": 6425,
+      "logical_lines": 70,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            55
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "76ddebf50414ccc27982ff850d97c2c6f0c3c50d"
+    },
+    {
+      "key": "GUARD",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingGuardContext.cs",
+      "git_raw_sha256": "4ce5c8f27727c5cc87e527d7f41a43cf24da274e2d2cac63c48349e1844dab83",
+      "bytes": 1116,
+      "logical_lines": 23,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            23
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "61b9ba1aa57fb34b335719187f73cc2ed861c6fe"
+    },
+    {
+      "key": "VALIDATOR",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidator.cs",
+      "git_raw_sha256": "f7a1620b3884132bd9b91b12abf0db8fa12e6d6835fad2f25671cc6153d830c2",
+      "bytes": 9047,
+      "logical_lines": 179,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            179
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "db36cc62703f74d49447d03ad95a60ddb938b84d"
+    },
+    {
+      "key": "SERVICE",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingApplicationService.cs",
+      "git_raw_sha256": "db57f5427c00d51c860c5c0b6ec614b41e2e5bdbc4478708e83fe3920d37a358",
+      "bytes": 6724,
+      "logical_lines": 163,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            163
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "3ccebce3d4584afa1d6114224da01872189766d6"
+    },
+    {
+      "key": "HANDOFF",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/Mod0230HandoffReference.cs",
+      "git_raw_sha256": "b8cd96eee16354c38c4d873493ec2cb75126f16c498105f54b62ff891f18a622",
+      "bytes": 304,
+      "logical_lines": 9,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            9
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "7690ce2d1454530c0c7a1c490b4efe320c91e7d4"
+    },
+    {
+      "key": "LIFECYCLE",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SignalMinimumLifecycleState.cs",
+      "git_raw_sha256": "485d62738f9089c108fed46d4ddc5733d8a9c1781703ca4edbe24c15780c11af",
+      "bytes": 370,
+      "logical_lines": 16,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            16
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "0b0614188141a03bf61d2d8794694b03fbc23036"
+    },
+    {
+      "key": "ENTITY",
+      "path": "services/Diten.Platform/src/Diten.Platform.Domain/Entities/EvidenceLinking/EvidenceLink.cs",
+      "git_raw_sha256": "11990b15f1536025379bb3aaf06caebb43c6bfefd64942716bf1b9c968ccfbd7",
+      "bytes": 5051,
+      "logical_lines": 120,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            120
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "e571f06ba3d38f10d6d0054556fc6441e4b330b3"
+    },
+    {
+      "key": "MODELS",
+      "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/EvidenceLinking/EvidenceLinkingModels.cs",
+      "git_raw_sha256": "30ab68162516bf9ec95495c72015a53297a725a781101df73cc3cdb37a6191e2",
+      "bytes": 6973,
+      "logical_lines": 161,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            161
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "7883d71e61b4d04239ad4bfa31b5058914a98203"
+    },
+    {
+      "key": "REQUESTS",
+      "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/EvidenceLinking/EvidenceLinkingRequests.cs",
+      "git_raw_sha256": "1d4e9c09c667a2d50ecc4ce138d6b9139505ae52a4b12f9af2f069b18fbdc664",
+      "bytes": 2252,
+      "logical_lines": 45,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            45
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "a9e8a7765048a1cfe2026713945ae69f5628507a"
+    },
+    {
+      "key": "HANDLERS",
+      "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/EvidenceLinking/EvidenceLinkingHandlers.cs",
+      "git_raw_sha256": "eacda436297516f10f4a79d261f5f6353a3c7eb7b79f169c6b280ca7e97910f1",
+      "bytes": 36162,
+      "logical_lines": 769,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            47
+          ],
+          [
+            245,
+            264
+          ],
+          [
+            452,
+            646
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "57eb44ac242c413ba54c24922e9da6d6ba992829"
+    },
+    {
+      "key": "STATE",
+      "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/EvidenceLinking/Services/EvidenceDocumentStateResolver.cs",
+      "git_raw_sha256": "ab99e6e9d6dc9e2edb0cab9ba6e205b10d49cd4cb3ff2519697d50a4e4c52d65",
+      "bytes": 9136,
+      "logical_lines": 190,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            190
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "34466d55840cc0469648c35182466ce68f07bf44"
+    },
+    {
+      "key": "ACCESS",
+      "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/EvidenceLinking/Services/EvidenceDocumentAccessGate.cs",
+      "git_raw_sha256": "a7ebd724114a8210f46553a1f2b5f3e37d085ddb0dc92fd9456f4ce06d2e4eed",
+      "bytes": 2137,
+      "logical_lines": 42,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            42
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "29d39d84f44c22181419e4485c8f3bcc77cf3913"
+    },
+    {
+      "key": "CONTROLLER",
+      "path": "services/Diten.Platform/src/Diten.Platform.API/Controllers/EvidenceLinksController.cs",
+      "git_raw_sha256": "078f56cb4a9b2fa45e22fd34a70e7b44e1508a007f1f0e8c0ea9afd7d59a6364",
+      "bytes": 5153,
+      "logical_lines": 103,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            103
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "3f0f6c6c07f3a1eba3dd9af5ff86a97c818b3ee9"
+    },
+    {
+      "key": "REPO",
+      "path": "services/Diten.Platform/src/Diten.Platform.Infrastructure/Persistence/Repositories/EvidenceLinkRepository.cs",
+      "git_raw_sha256": "faaf994eb31630cf57abf57a697aa1d048c6f6d4b51fcdc3c8d03dd28103b771",
+      "bytes": 5524,
+      "logical_lines": 130,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            130
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "11fd3072fb3500d50d314730045b5afde76ca0ff"
+    },
+    {
+      "key": "BASE",
+      "path": "services/Diten.Platform.Common/src/Diten.Platform.Common/Persistence/Repositories.cs",
+      "git_raw_sha256": "9d35765f0be11430c12cbbe3d44989bf3def743f8da0cca348146d59972795d2",
+      "bytes": 4135,
+      "logical_lines": 110,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            110
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "44cca9716edac09b27dfb3b42e3e9abe689b6cfe"
+    },
+    {
+      "key": "SCHEMA",
+      "path": "services/Diten.Platform/src/Diten.Platform.Infrastructure/Persistence/Schema/PlatformSchemaManifest.EvidenceLinking.cs",
+      "git_raw_sha256": "a6d90af0f0493253d18b390347e8e38ea341e5451802e779f780c028ec24db26",
+      "bytes": 2461,
+      "logical_lines": 44,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            44
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "472bfd84fb41c3b4e1d422c4219010dc3e6287ea"
+    },
+    {
+      "key": "DISCOVERY",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/discovery/MOD-0231.txt",
+      "git_raw_sha256": "625c3e7182c712e2ec884f70456b43ce799814bc1c479b01c5815a9a8abeb915",
+      "bytes": 76954,
+      "logical_lines": 740,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            55
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "e412f55693e411d90fa1f172047155064263ca2a"
+    },
+    {
+      "key": "INTEGRITY",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/discovery/INTEGRITY.json",
+      "git_raw_sha256": "e46384d6274cc25d9bf32807d677af1ba07da49cf28826a64d99625c9776b18f",
+      "bytes": 903,
+      "logical_lines": 24,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            24
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "fa448e0910f836ab6da869ef3a381d1bdc81baee"
+    },
+    {
+      "key": "DISPOSITION",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/discovery/DISPOSITION.md",
+      "git_raw_sha256": "dc7c30d9b0a831384296490aa0ef9371cf954405fbe456ff95bec66f93003299",
+      "bytes": 3625,
+      "logical_lines": 17,
+      "read_extent": {
+        "kind": "selected-logical-lines",
+        "ranges": [
+          [
+            1,
+            17
+          ]
+        ]
+      },
+      "source_commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "git_blob": "98c6274ee8d311fb1a112115ca9456a6db8faad7"
+    }
+  ]
+}

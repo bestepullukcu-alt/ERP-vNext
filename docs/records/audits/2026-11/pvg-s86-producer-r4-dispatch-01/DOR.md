@@ -1,0 +1,9 @@
+# WP-0230-S86-PRODUCER-01-R4 — dependency-code exactset DoR
+
+26 Kasım2026 Asia/Baku. ProfileB/DEV; testing-agent; HIGH (denetim/uyum/yetki/kiracı/gateway); istenen inherited/high, fiilî unknown. Tek mevcut PS1, aynı kullanıcı onaylı v3; exactR4 decided yöntem kararı pvg-mod0230-s86-producer-r4-method-scope-01.md. CT ayrı reviewer'ın tam yöntem MD/proof'unu ve gerçek kaynak failure'ını okuyup benimsedi; yeni insan onayı gerekmiyor.
+
+BaşlangıçP3 f3e5422b1e7741bc0d61329c6eed108b7ba2a737/raw9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965/blob3d936bcdcdba2d77734c34345201a8387eec6f01. Check-Refusal963–964 localcodes/scriptCodes casefold çakışması: gerçek doğru5üye order'ı yanlış reddedildi, child15/refusal2b. Yalnız distinctobserved ad ve açık script-scope expected bağı; global73/CheckHealth1032/diğerfonksiyonlar ve tüm7+5+4/W1W2/v3 değişmez. Tam üyelik/count/type/secret/prefix/first-error/cleanup gevşetilmez. Özgün/R1/R2/R3 REWORK ve kaynak raporları korunur; yeniR4 original+R3'e bağımlıdır.
+
+Writer R4branch/ExpectedHEAD metadata hazırlığıyla kesinleşecek; yeni keşif ve bütünBULGU kararları, exactsourcepack, bağımsızHIGHprompt/review-check ve gerçek normalregisteredgate0+CTGO henüz yok. READY dağıtım değildir. Yazar tek PS1/Parser/kapsam/tamstaged/birnormalcommit; producer/SDK/native/RED/HTTP yok. Önce immutable WIP ve bağımsız tam kaynak incelemesi, sonra kesinP. Rootkod yazmaz.
+
+M3 appmanaged C:/Users/epenc/.codex/worktrees/pvg-s86-verify-r4/ERP-vNext-git; aynıM22d/tree4065, runner37bd Git-LF, önce/sonbayt+clean ölçümü M3-RUNNER-CANONICAL-BYTES.json. Bu yalnız hazırlıktır, native/SDK/runtime değil. M1/M2 başarısızout/private korunur. YeniM3 PIDfixture6yolrebinding/diğerinputbyteeşliği, yeniP altıactualRED ve bağımsızanlam, yeni runtime talimatı/freshpreflight/tekactualCollect gerekir. Eski6kabul ve parentIN_PROGRESS; operasyon/yayın/push/PR/mainmerge kapalıdır.

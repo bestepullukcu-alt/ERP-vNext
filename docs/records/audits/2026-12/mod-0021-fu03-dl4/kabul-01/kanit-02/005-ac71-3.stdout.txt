@@ -1,0 +1,12 @@
+{
+ "total": 1,
+ "executed": 1,
+ "passed": 1,
+ "failed": 0,
+ "notExecuted": 0,
+ "not_passed": [],
+ "rc": 0,
+ "must_pass": {
+  "AC71_ii_a_batch_committed_before_transaction_B_is_completed_with_the_same_keys_and_one_reservation_set": true
+ }
+}

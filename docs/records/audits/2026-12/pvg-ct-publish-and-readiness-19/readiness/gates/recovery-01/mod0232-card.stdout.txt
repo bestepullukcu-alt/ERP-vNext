@@ -1,0 +1,53 @@
+# Onay kartı (CT-APR-01)
+
+- paket: `execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md`
+- paket SHA-256: `63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3`
+- id: MOD-0232
+- name: MedDRA Coding
+- status: ready-for-dev
+- owner: AT
+- domain: pharmacovigilance
+- service: Diten.PvgService
+
+## 🔴 Risk (hesaplanan): HIGH
+- ilk onay — paketin onaylı bir önceki sürümü yok
+
+## Repo Scope
+Authorized by the build/test gate:
+- `execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md`
+- `services/Diten.PvgService/**` - non-operational MOD-0232 class-library contracts/tests only, after a separate
+  work package. No API host, Program.cs, controllers, appsettings, persistence, Mongo, collections, seeds, jobs,
+  migrations, dictionary import, dictionary redistribution, static MedDRA data, cache/search index, partner
+  integration, AI, export, delete, or bulk-delete.
+Future operational/runtime scope, still blocked until the operational runtime gate is approved:
+- PVG runtime service behavior under `Diten.PvgService`; frontmatter names the class-library build/test boundary
+  only and does not authorize an API host, port listener, appsettings, persistence, or runtime endpoint.
+- PVG frontend paths - planned tenant MVC surface under
+  `frontend/Diten.Web/Views/Pharmacovigilance/MeddraCoding/**`.
+- PVG gateway route paths - future API remains Gateway-owned, TBD, and not authorized by this build/test artifact.
+- PVG tests - allowed only for non-operational class-library build/test contracts in this gate.
+- MedDRA dictionary import/storage/search paths - TBD and additionally blocked by CODESET and source/license policy.
+
+## Açık kararlar
+- build_gate: open
+- target: TBD
+- permissions are not authorized by this build/test artifact. They must be finalized after open decisions close.
+- - PVG gateway route paths - future API remains Gateway-owned, TBD, and not authorized by this build/test artifact.
+- - MedDRA dictionary import/storage/search paths - TBD and additionally blocked by CODESET and source/license policy.
+- | DCP-004 | PVG Urgent W-3 Development Block | Approved; build/test gate open for MOD-0232 only by this pack; operational runtime remains closed |
+- | MedDRA source/license/versioning/import policy | business/legal/governance decision | BLOCKER - source, license, allowed storage/use, import validation, relea
+- | MOD-0231 | case-processing source term reference, lifecycle state allowed for coding, same-tenant case context, source-term sensitivity metadata | exact sourc
+- | CODESET | codeset identity, dictionary version model, validation API/contract, allowed code-reference shape, version immutability rules | concrete MedDRA code
+- | MedDRA source governance | source/provider, license, release/version, import validation, storage/search/redistribution policy, update cadence | whether dictio
+- | MOD-0018 RBAC / permissions | canonical permission keys, seed/grant ownership, actor context, tenant authorization context, optional data-scope shape | actor 
+- | MOD-0019 masking / row-field security | field sensitivity vocabulary, masking/omit/deny behavior, row-scope and field-scope evaluation, unavailable-policy beh
+- | MOD-0021 AuditEvent v1 | append/event shape, safe metadata envelope, redaction rules, critical audit failure policy, correlation propagation | audited operati
+- | MOD-0023 Workflow/Inbox v1 | coding assignment, review, approval, return, hold, inbox handoff, transition failure behavior | coding workflow states and whethe
+- | MOD-0031 Evidence-Link | object reference shape, link/query API, evidence requirement/completeness rule, evidence-pack boundary | evidence required for assign
+- | Blueprint MOD-0040 / TRACE-BUNDLE | canonical/external ID semantics, `X-Correlation-Id`, trace stitching, regulated error model | coding work item ID policy, 
+- | MOD-0234 | downstream coded-term consumption, signal-ready coding summary, diff/export payload | bounded coded-term handoff shape and consumer acceptance crit
+- | sourceTermCandidateId | Yes | Existing same-tenant MOD-0231 source term candidate required | TBD | MOD-0231 contract | PHI / regulated-safety; missing source 
+- | meddraDictionaryVersionId | Yes | Approved active or explicitly allowed historical MedDRA dictionary version | TBD | CODESET + MedDRA governance | licensed-di
+- | meddraLltCode | Yes | Selected LLT code must exist in selected dictionary version | TBD | CODESET validation | licensed-dictionary; invalid or version-mismatc
+
+card_sha256: 92386cd2b996bafc753ad9b6734415d0b9ae31210b32616a4f21376d7fad78bb

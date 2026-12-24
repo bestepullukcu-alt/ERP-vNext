@@ -1,0 +1,11 @@
+PQG RAPORU v1
+prompt-sha256: be64d305b5ace360849d8e58d1fc52542c9b1a641df29b8b136a4da4bbe5ceab
+kip: DAĞITIM DENETİMİ
+wp: WP-0230-DOCSPATH-URI-01 · prompt PVG-WP-0230-DOCSPATH-URI-01-P v1.1 · risk HIGH · sınıf yönetişim
+kaynak-paketi-sha256: 5bbfd45bdf210c839d29d3c6f70a7f9fb8e4b858454217e4907108aaaf6c86b8 · 18 dosya
+BİLGİ sözleşme: 2 alıntı Expected HEAD'de birebir denetlendi
+BİLGİ kuyruk: DAĞITILABİLİR WP-0230-DOCSPATH-URI-01: READY
+BİLGİ YÜRÜRLÜK: yerel origin/main de4e93f3b39cae02cfb2f1d9056a54d36c1c9b33 — kayıtlı
+sonuç: geçti
+çıkış: 0
+rapor-sha256: 0ae66328b99a87efb0b040deb3da97ef642911eee11e5e09f19b04faf1e93d3c

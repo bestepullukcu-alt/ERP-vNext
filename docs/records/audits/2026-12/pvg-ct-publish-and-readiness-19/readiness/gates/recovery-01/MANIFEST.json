@@ -1,0 +1,145 @@
+{
+  "source_commit": "a556c652c9c96920897f42ac528d4206d4aa371f",
+  "plan": "six normal read-only commands initially authorized; Root narrowed plan after prerequisite failure",
+  "actual_execution": "four recovery commands completed; first require Root-stopped incomplete; second require not run; no prompt draft",
+  "commands": [
+    {
+      "name": "mod0231-card",
+      "actual_exit": 0,
+      "status": "COMPLETED",
+      "record": "mod0231-card.json"
+    },
+    {
+      "name": "mod0231-check",
+      "actual_exit": 1,
+      "status": "COMPLETED",
+      "record": "mod0231-check.json"
+    },
+    {
+      "name": "mod0231-require",
+      "actual_exit": null,
+      "status": "ROOT-STOPPED-INCOMPLETE",
+      "record": "mod0231-require.json"
+    },
+    {
+      "name": "mod0232-card",
+      "actual_exit": 0,
+      "status": "COMPLETED",
+      "record": "mod0232-card.json"
+    },
+    {
+      "name": "mod0232-check",
+      "actual_exit": 1,
+      "status": "COMPLETED",
+      "record": "mod0232-check.json"
+    },
+    {
+      "name": "mod0232-require",
+      "actual_exit": null,
+      "status": "NOT-RUN",
+      "record": "mod0232-require.json"
+    }
+  ],
+  "files": [
+    {
+      "path": "CONTROLLER-STOP.json",
+      "sha256": "60b063f8f8bcff6aa12b2f650a05eb14bc60e89e2c4e4a65863885d658fa0897",
+      "bytes": 888
+    },
+    {
+      "path": "FINAL-SNAPSHOT.json",
+      "sha256": "2491e65a9e4544508aecec27fd2bcb2a908f0721480c084319f5bf38aa72def2",
+      "bytes": 426
+    },
+    {
+      "path": "finalize_capture.py",
+      "sha256": "887d4a9e4922b306aba62084324c7d40db2366fc3ceecb02e72f35281a49d9cf",
+      "bytes": 3403
+    },
+    {
+      "path": "INITIAL-SNAPSHOT.json",
+      "sha256": "a7d72005ee96ac3f7b7e019039c94ec9baa5ad05eec80f5e2c51f846594b66c4",
+      "bytes": 426
+    },
+    {
+      "path": "measure_normal_gates.py",
+      "sha256": "75db48dea6b0e3f4af72a433b1892145697b95942feba4e60cf8d9ab467b4730",
+      "bytes": 4263
+    },
+    {
+      "path": "mod0231-card.json",
+      "sha256": "270f6e11d24ba33df24c6aba6eb5aa71f5ad498d65d5a0b94ea34c94ceed8aa8",
+      "bytes": 2042
+    },
+    {
+      "path": "mod0231-card.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "mod0231-card.stdout.txt",
+      "sha256": "7e39fc73053a94ce966c615f2c8a7a4e3c88da7a24f6720255e471e718aab4be",
+      "bytes": 4486
+    },
+    {
+      "path": "mod0231-check.json",
+      "sha256": "527d65181d34a2ae7d38a5a988054fa584648b6628811779a5f98ac1213c06c2",
+      "bytes": 2047
+    },
+    {
+      "path": "mod0231-check.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "mod0231-check.stdout.txt",
+      "sha256": "12adc78ba453ded85c6cabcb4cd2c31ad9935aad28a0d824100c7162992bdfb8",
+      "bytes": 16887
+    },
+    {
+      "path": "mod0231-require.json",
+      "sha256": "a01dc006c5a76bf55edc5c2857fd29e260472290f28aa15154b8cce7e1faa664",
+      "bytes": 907
+    },
+    {
+      "path": "mod0232-card.json",
+      "sha256": "b405b6efa231fdb5c5a5aac3ce6365ac922560777ed2d0259ed6f4565463c412",
+      "bytes": 2040
+    },
+    {
+      "path": "mod0232-card.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "mod0232-card.stdout.txt",
+      "sha256": "5b2accfbccbadec72dc84d22730ab5c805bb2cc99bc32ce61a68d8ea98f53665",
+      "bytes": 4657
+    },
+    {
+      "path": "mod0232-check.json",
+      "sha256": "ea514ff71c778bb266448c970701b7c4122d3d763ba0c08b282d78ada894afa2",
+      "bytes": 2045
+    },
+    {
+      "path": "mod0232-check.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "mod0232-check.stdout.txt",
+      "sha256": "abf3cf98955c7cfd583f5b416080a36d04958851ab28a36b2fbaaaae63b4f011",
+      "bytes": 16885
+    },
+    {
+      "path": "mod0232-require.json",
+      "sha256": "322bc097e70a556650b782ff23a993f677673dc33eaabbfc63dfc6ae909c1490",
+      "bytes": 588
+    },
+    {
+      "path": "write_readiness.py",
+      "sha256": "1aab14afc4e218fb598c0c84a233245ddd9abbb8956b414a18bf2312f819370c",
+      "bytes": 20438
+    }
+  ]
+}

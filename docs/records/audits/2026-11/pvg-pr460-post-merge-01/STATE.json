@@ -1,0 +1,178 @@
+{
+  "kind": "ct-post-merge-record-v1",
+  "merge": {
+    "recorded_utc": "2026-11-25T07:51:09.420511+00:00",
+    "PR": 460,
+    "state": "MERGED",
+    "M": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+    "H": "b5639b2569ce44ecb836a3a941e4bb56803ad11e",
+    "parents": [
+      "84052c60ee4a697a30c76cc99cd5593c3d671df1",
+      "b5639b2569ce44ecb836a3a941e4bb56803ad11e"
+    ],
+    "merger": "GMG-ERP",
+    "merger_person": "K3",
+    "author": "ElikPenco",
+    "author_person": "K5",
+    "different_HIGH_human_verified": true,
+    "merge_commit_not_squash": true,
+    "raw_Git_SHA1_verified": true,
+    "source_tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+    "tree_differs_from_H": true,
+    "H_in_main": true,
+    "local_CT_fast_forwarded_to_main": true,
+    "main_write_or_push": false,
+    "root_clean": true
+  },
+  "strict_main_pack": {
+    "argv": [
+      "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+      "-B",
+      "scripts/pack_approval.py",
+      "check",
+      "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "--ref",
+      "origin/main"
+    ],
+    "main": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+    "started_utc": "2026-11-25T07:51:46.789304+00:00",
+    "finished_utc": "2026-11-25T07:55:01.228869+00:00",
+    "exit": 0,
+    "deferred_used": false,
+    "gh_path": "C:/Users/epenc/AppData/Local/Temp/pvg-ct-gh/bin\\gh.EXE",
+    "stdout_sha256": "3674117467b2fa0f75afa652f60c1a97c07f38af39db3972cb95208304d38082",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "main_global_CI": {
+    "recorded_utc": "2026-11-25T08:03:05.914920+00:00",
+    "main": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+    "actual_merge_main_not_prior_PR_head": true,
+    "workflows": {
+      "MAIN-PHASE1": {
+        "run": 45568063318,
+        "job": 139047637870,
+        "event": "push",
+        "branch": "main",
+        "attempt": 1,
+        "checkout": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+        "head_sha": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+        "conclusion": "success",
+        "log_sha256": "48206bf2a111169131ff87b06107b642a2227bf035a5a3308068f8b858df0b1a",
+        "suites": {
+          "tenancy": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "total": 3,
+            "console": "Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 390 ms - TenantArchitecture.TenancyTests.dll (net8.0)"
+          },
+          "architecture": {
+            "passed": 231,
+            "failed": 0,
+            "skipped": 0,
+            "total": 231,
+            "console": "Passed!  - Failed:     0, Passed:   231, Skipped:     0, Total:   231, Duration: 16 s - TenantArchitecture.ArchitectureTests.dll (net8.0)"
+          },
+          "web": {
+            "passed": 4585,
+            "failed": 0,
+            "skipped": 0,
+            "total": 4585,
+            "console": "Passed!  - Failed:     0, Passed:  4585, Skipped:     0, Total:  4585, Duration: 3 m 17 s - Diten.Web.Tests.dll (net8.0)"
+          }
+        },
+        "no_TRX_uploaded": true
+      },
+      "MAIN-WEBJS": {
+        "run": 45568063319,
+        "job": 139047637995,
+        "event": "push",
+        "branch": "main",
+        "attempt": 1,
+        "checkout": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+        "head_sha": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+        "conclusion": "success",
+        "log_sha256": "b6faf72760552973b2b88fdae7dbbb706eb3c46012f93b5cedbbea37397699bb",
+        "passed": 5577,
+        "failed": 0,
+        "skipped": 0,
+        "JUnit_sha256": "24d965b39faa61a48a53be87c3b46372fcba236e956ef7508feed870c4f61f5f",
+        "artifact_id": 15001725313,
+        "ZIP_sha256": "e82705218df563ddd3848897645a2b289a294703d7816468f51b556e2dd506fd",
+        "API_and_upload_digest_match": true
+      }
+    }
+  },
+  "worker_cleanup": {
+    "managed_archived": [
+      "pvg-dl12-registry",
+      "pvg-r22-shared",
+      "pvg-r22-views"
+    ],
+    "unmanaged_removed": {
+      "workers": [
+        {
+          "root": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-dl12-prep-win-r2\\ERP-vNext-git",
+          "HEAD": "67005d85137f61ffe8c24eabb46bcd2cf15b9d87",
+          "branch_retained": "feature/pvg/mod-0230-dl12-be",
+          "argv": [
+            "git",
+            "worktree",
+            "remove",
+            "C:\\Users\\epenc\\.codex\\worktrees\\pvg-dl12-prep-win-r2\\ERP-vNext-git"
+          ],
+          "started_utc": "2026-11-25T07:58:51.877443+00:00",
+          "finished_utc": "2026-11-25T07:59:00.156304+00:00",
+          "exit": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "force_used": false,
+          "main": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+          "all_commits_in_main": true,
+          "no_personal_WIP": true,
+          "managed": false
+        },
+        {
+          "root": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-dl12-prep-web\\ERP-vNext-git",
+          "HEAD": "fbcb33533daacb9ae5b3b215736ad14d2b466c11",
+          "branch_retained": "feature/pvg/mod-0230-dl12-fe",
+          "argv": [
+            "git",
+            "worktree",
+            "remove",
+            "C:\\Users\\epenc\\.codex\\worktrees\\pvg-dl12-prep-web\\ERP-vNext-git"
+          ],
+          "started_utc": "2026-11-25T07:59:00.461176+00:00",
+          "finished_utc": "2026-11-25T07:59:11.771760+00:00",
+          "exit": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "force_used": false,
+          "main": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+          "all_commits_in_main": true,
+          "no_personal_WIP": true,
+          "managed": false
+        }
+      ],
+      "old_dirty_win_preserved": true,
+      "root_CT_preserved": true
+    },
+    "old_Windows_WIP_preserved": true,
+    "preflight_sha256": "6f047a501130c1f741c56e95263c046d1f0fcfbe1a30334c3253ded7856a0a04",
+    "independent_post_cleanup_report_sha256": "5a45ff42c932e6973148e241419d03224810de6406dce068efeb9ddea64cf4b9"
+  },
+  "raw_external_evidence_directory": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01",
+  "new_product_code": false,
+  "new_push_or_PR": false,
+  "parent_E2_proposal": "docs/records/audits/2026-11/pvg-dl12-parent-e2-integration-01/REPORT.md",
+  "parent_queue_state": "IN_PROGRESS",
+  "parent_closure_published": false,
+  "full_queue_validation": {
+    "exit": 1,
+    "errors": 6,
+    "source": "PARENT-QUEUE-VALIDATE.capture.json",
+    "stdout_sha256": "57070ddaf9b06b0d616515372fb999cec9119f833b3d96e121ce42616803245e",
+    "old_records_unchanged": true,
+    "governance_issue": "S-86 current-version evidence rebind required"
+  }
+}

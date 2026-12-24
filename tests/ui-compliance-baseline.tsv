@@ -1,8 +1,9 @@
 page	check	instance	count	reason	fu	owner
 CRM/Accounts	CI-3	Compact _Form.cshtml matches Details.cshtml section/card map	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
-CRM/Accounts	CI-3	Data mode declared (data_mode in the module pack, data-dt-data-mode on the <table>)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/Accounts	CI-3	Shaped placeholder: shared _TableSkeleton partial	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/Accounts	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-4	developer-enablement
+CRM/Accounts	CI-3	Server mode: export declared server-side (BL-452	-	sahip kararı taban-crm-acc-labels (2026-12-21): bu PR'dan önce de vardı (verify_datatable_page önce/sonra aynı); PR yalnız etiket gösterimi; sunucu tarafı dışa aktarma ucu ve süzgeç ayrı iş	FU-14	commercial-suite
+CRM/Accounts	CI-3	Server mode: no client-side filter hook	-	sahip kararı taban-crm-acc-labels (2026-12-21): bu PR'dan önce de vardı (verify_datatable_page önce/sonra aynı); PR yalnız etiket gösterimi; sunucu tarafı dışa aktarma ucu ve süzgeç ayrı iş	FU-14	commercial-suite
 CRM/Accounts	CI-4	wwwroot/assets/js/CRM/Accounts/index.js	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/Accounts	CI-6	Views/CRM/Accounts/Details.cshtml	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/Accounts	CI-6	Views/CRM/Accounts/_Form.cshtml	4	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
@@ -639,6 +640,9 @@ MasterData/Brands	CI-3	Server mode: export declared server-side (BL-452	-	sahip 
 MasterData/Brands	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	master-data-management
 MasterData/Brands	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-4	developer-enablement
 MasterData/Brands	CI-10	wwwroot/assets/js/MasterData/Brands/index.js	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	master-data-management
+MasterData/CompetitorProducts	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı taban-mdm-comp-ui (2026-12-21): Markalar sayfasıyla aynı kabul; sayfa MVC aynı-köken ara kapısını kullanır (iş paketi --api-profile proxy), CI profili MasterData için direct-gateway	FU-14	master-data-management
+MasterData/CompetitorProducts	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı taban-mdm-comp-ui (2026-12-21): Markalar sayfasıyla aynı kabul; ortak personalizationClient borcu, diğer liste sayfalarıyla aynı FU-4 satırı	FU-4	developer-enablement
+MasterData/CompetitorProducts	CI-10	wwwroot/assets/js/MasterData/CompetitorProducts/index.js	1	sahip kararı taban-mdm-comp-ui (2026-12-21): Markalar sayfasıyla aynı kabul; tabloda onay kutusu sütunu yok, Ad sütunu sürüklenebilsin diye colReorder ':gt(0)' (frontend-js-standard istisnası)	FU-14	master-data-management
 MasterData/LegalEntities	CI-2	Views/MasterData/LegalEntities/Details.cshtml	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	master-data-management
 MasterData/LegalEntities	CI-3	index.l10n.js exists	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	master-data-management
 MasterData/LegalEntities	CI-6	Views/MasterData/LegalEntities/Wizard.cshtml	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	master-data-management

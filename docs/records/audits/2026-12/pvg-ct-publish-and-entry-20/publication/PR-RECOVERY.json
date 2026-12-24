@@ -1,0 +1,18 @@
+{
+  "at_utc": "2026-12-23T10:05:14.357007+00:00",
+  "mode": "state",
+  "pr": 568,
+  "pr_head": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+  "draft": false,
+  "state": "open",
+  "merged": false,
+  "local_head": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+  "head": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+  "remote": {
+    "refs/heads/chore/ct/pvg-ct-01": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+    "refs/heads/main": "86cec005202583977e711a194f2238f40d7190b7"
+  },
+  "mergeable": true,
+  "mergeable_state": "blocked",
+  "body_sha256": "072cc97c2d0114a5f3801b752dde087fa2211d93dfcaf882715957fac8991dd4"
+}

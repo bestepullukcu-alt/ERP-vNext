@@ -28,7 +28,44 @@ public static class CompetitorErrors
     public const string ReferenceDataUnavailable = "reference_data_unavailable";
     public const string ConcurrencyConflict = "concurrency_conflict";
 
+    /// <summary>WP-MDM-COMP-UI — a list contract call (or an export) the list cannot honour: start, length, orderBy, orderDir.</summary>
+    public const string ListQueryInvalid = "competitor_list_query_invalid";
+
     public static Response<T> Fail<T>(string code, string message, int status) => Response<T>.Fail(new[] { code, message }, status);
+}
+
+/// <summary>
+/// WP-MDM-COMP-UI §NE 1 — the shared server-mode list contract of <c>GET api/mdm/competitor-products</c> (a call with
+/// <c>start</c> or <c>length</c>): <c>length</c> 1…<see cref="MaxLength"/>, <c>start</c> ≥ 0, <c>orderBy</c> one of
+/// <see cref="SortableFields"/>, <c>orderDir</c> <c>asc</c> | <c>desc</c> — anything else is a 400, never a silent default.
+/// </summary>
+public static class CompetitorListContract
+{
+    public const int MaxLength = 500;
+
+    public static readonly IReadOnlyList<string> SortableFields = ["name", "company", "status", "updatedAt"];
+
+    public static string? Invalid(ListCompetitorProductsQuery query)
+    {
+        if (query.Length is { } length && (length < 1 || length > MaxLength))
+        {
+            return $"length must be between 1 and {MaxLength}.";
+        }
+
+        if (query.Start is < 0)
+        {
+            return "start must not be negative.";
+        }
+
+        if (query.OrderBy is { Length: > 0 } orderBy && !SortableFields.Contains(orderBy, StringComparer.Ordinal))
+        {
+            return $"orderBy '{orderBy}' is not a sortable competitor field.";
+        }
+
+        return query.OrderDir is { Length: > 0 } orderDir && orderDir is not ("asc" or "desc")
+            ? $"orderDir '{orderDir}' must be asc or desc."
+            : null;
+    }
 }
 
 public static class CompetitorLimits

@@ -1,0 +1,138 @@
+{
+  "measured_utc": "2026-11-25T09:51:10.766983+00:00",
+  "requested_model_effort": "GPT-6.2-astra/high",
+  "observed_model_effort": null,
+  "source_CT": "db0fe44a996397a34cdebeaa52a362f1d3fe8ec2",
+  "immutable_runtime": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+  "current_origin_main": "82af5c24ac0bf373b5f88963bff1218934d40e5f",
+  "actual_authoring_precedent": {
+    "id": "WP-0230-DL12-REGISTRY-01",
+    "capture": "docs/records/audits/2026-11/pvg-dl12-registry-01/dispatch-gate-v1.2.capture.json",
+    "normal_exit": 0,
+    "historical_only": true
+  },
+  "queue": {
+    "id": "pvg",
+    "strict": "yes",
+    "owner": "PVG Control Tower",
+    "counts": {
+      "INSPECTION_REQUIRED": 4,
+      "INSPECTED": 1,
+      "DISCOVERED": 10,
+      "INTEGRATED": 19,
+      "SUPERSEDED": 1,
+      "ACCEPTED": 6,
+      "REWORK": 2,
+      "IN_PROGRESS": 1
+    },
+    "accepted_ids": [
+      "WP-0230-DL8",
+      "WP-0230-DL3A",
+      "WP-0230-DL3B",
+      "WP-0230-DL3C",
+      "WP-0230-DL3D",
+      "WP-0230-DL4D"
+    ],
+    "full_validate_first_artifact_sha256": "57070ddaf9b06b0d616515372fb999cec9119f833b3d96e121ce42616803245e",
+    "first_errors": 6
+  },
+  "source_pins": {
+    "execution/delivery/ct-queue-registry.tsv": {
+      "blob": "1197c18e8855df29b957cef4dfa440f76adc5913",
+      "sha256": "d18b3edacd60e025216da3699e07b5162a753f0e5e1acbec32f9afa399a66247",
+      "D_M_origin_equal": true
+    },
+    "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv": {
+      "blob": "2fbf73739be4dfa23aba5ebd73fd7292cd5b8767",
+      "sha256": "efe7f2c7d3391b01e5f04f607235932b50715dceb7bd4c73b538bf9ddd8f2469",
+      "D_M_origin_equal": true
+    },
+    "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md": {
+      "blob": "08208c2977d18e0845da810dc6920c22098b49b7",
+      "sha256": "d20813b2a4290bc299d29c4c72fbb7c64c095908294213b820533e6fafeafd0b",
+      "D_M_origin_equal": true
+    },
+    "execution/domains/pharmacovigilance/domain-config.md": {
+      "blob": "0916005cdc7bac35b0031f452cae5190fa26567c",
+      "sha256": "0aa1706ebd4fd1d434b7b9fec78e8c8043c7340076f3d935544dd4853d5f2298",
+      "D_M_origin_equal": true
+    },
+    "docs/guides/operations/control-tower-operating-card.md": {
+      "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "D_M_origin_equal": true
+    },
+    "docs/guides/operations/control-tower-sop.md": {
+      "blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+      "sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+      "D_M_origin_equal": true
+    },
+    "scripts/ct_queue.py": {
+      "blob": "4c6bcf5e3bb7bb4554942a0ec6ae6903ac093236",
+      "sha256": "ac0e3d683025a82c1b2ffaf732aa5231637b4df29ffd214bf20c4d7a33ad38c2",
+      "D_M_origin_equal": true
+    },
+    "scripts/prompt_gate.py": {
+      "blob": "67805ae389d9b4f1391357fa68714439305bf56e",
+      "sha256": "1179bb3692094d8a8b344ac574dc318efd6f4444b047d6c849570db90f28886f",
+      "D_M_origin_equal": true
+    },
+    "scripts/acceptance_record.py": {
+      "blob": "008790317e59fa6f91a962452db69433cb0c708b",
+      "sha256": "733a5fd5088faa068b427e3d5258f960a2b6f17c3077d19b87a0a60de1e59eb7",
+      "D_M_origin_equal": true
+    },
+    "scripts/run_record.py": {
+      "blob": "0b352b3f912e3310b6ecc607caeee258a4c2c79f",
+      "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+      "D_M_origin_equal": true
+    },
+    "docs/records/decisions/2026-11/pvg-mod0230-extra-scope-approval-01.md": {
+      "blob": "7112788df879269f6ceae0e057a9f3eb0d32faf7",
+      "sha256": "a9a1ec5dece8855baffec75ab2265de49599e139c5f8307c4d2690760eddb345",
+      "D_M_origin_equal": true
+    },
+    "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-REGISTRY-01-v1.2.md": {
+      "blob": "cd0d75d51be07c1668f27f9655316deb1c7e5770",
+      "sha256": "91579bd5efa030488c0d219cd60242440d1fb4ad08e59ca2e241f3d12f2c6938",
+      "D_M_origin_equal": true
+    },
+    "docs/records/audits/2026-11/pvg-dl12-registry-01/dispatch-gate-v1.2.capture.json": {
+      "blob": "6e38c1fca19d009015b49c861852ce9a80247724",
+      "sha256": "58dd81ad9aa571a25eb35e3461d0f8449daa9cc29f76b6603a39fec8c41c4829",
+      "D_M_origin_equal": true
+    },
+    "docs/records/audits/2026-11/pvg-dl12-registry-01/dispatch-gate-v1.2.txt": {
+      "blob": "8d0319d927170aab343d79e753c5e39ecc02de49",
+      "sha256": "3577b61cdaa6f23a233b639080043d99556f9d4f549d8a3901649e8f597d3c24",
+      "D_M_origin_equal": true
+    },
+    "docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md": {
+      "sha256": "b4a03299147b5d10124748823347ea420ed1540d3f5deb330a5b5603136db9be",
+      "blob": "11816b3be4f2bc984a13aebd47ea9f9e3c4195fb",
+      "at": "db0fe44a996397a34cdebeaa52a362f1d3fe8ec2"
+    }
+  },
+  "current_main_delta_from_M": [
+    "docs/records/audits/2026-11/treasury-wp0289-dl1-dispatch-01/KABUL-WP-0289-DL1-2026-11-23.md",
+    "docs/records/decisions/2026-11/treasury-intake-owner-decisions-07.md",
+    "docs/records/reviews/DCP-011/2026-11-23-f53716ef.md",
+    "docs/roadmap/plans/erp-finance-legal-module-intake-01/CT-QUEUE.tsv",
+    "execution/approvals/approvals.tsv",
+    "execution/approvals/reviews.tsv",
+    "execution/portfolio/delivery-capability-packs/DCP-011-finance-treasury-intake.md"
+  ],
+  "current_main_MOD0230_ledger_rows_unchanged": {
+    "docs/roadmap/plans/erp-finance-legal-module-intake-01/CT-QUEUE.tsv": 0,
+    "execution/approvals/approvals.tsv": 16,
+    "execution/approvals/reviews.tsv": 26
+  },
+  "new_commands_executed": {
+    "require": false,
+    "prompt_gate": false,
+    "fresh_validate": false,
+    "runtime_or_tests": false
+  },
+  "current_dispatch_authorized": false,
+  "next_governance_preparation_supported": true
+}

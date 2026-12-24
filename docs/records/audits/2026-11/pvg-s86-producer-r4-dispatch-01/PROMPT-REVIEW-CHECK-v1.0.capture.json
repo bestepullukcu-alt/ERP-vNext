@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-26T11:55:13.502917+00:00",
+  "finished_utc": "2026-11-26T11:55:17.578136+00:00",
+  "argv": [
+    "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+    "-B",
+    "scripts/prompt_gate.py",
+    "review-check",
+    "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-S86-PRODUCER-01-R4-v1.0.md",
+    "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PROMPT-REVIEW-v1.0.md"
+  ],
+  "exit_code": 0,
+  "prompt_sha256": "0546289312fc94e09682226d20ebe8e0c6241cd780c561a9984ee157024997d5",
+  "review_sha256": "83179c7345059e1441bf91a7e805fecd2621cbe0c913f8b6ce4b2601cbb088af",
+  "stdout_sha256": "bde6291c8bc3eec45b3abfa1e2d859ba110f1e416e91f7b9deedefc3211ddf6c",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "meaning": "formal record component check only; NOT normal gate or dispatch permission"
+}

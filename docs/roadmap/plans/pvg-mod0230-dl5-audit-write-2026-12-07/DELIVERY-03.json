@@ -1,0 +1,120 @@
+{
+  "kind": "DRAFT-03 dondurulmuş belge teslimi",
+  "date": "2026-12-07",
+  "status": "draft/frozen",
+  "contractApproved": false,
+  "fu03Supplied": false,
+  "fu03Claim": "user-relayed MOD-0021 owner Ali; preparation/review in progress; neither ownership nor review independently authenticated",
+  "fu03MainPackFolderPresence": false,
+  "limits": "Preparation only; no source edits, Git writes, SDK/build/test, runtime acceptance or formal independent review. FU03 approval plus separate user product authorization required.",
+  "worker": {
+    "requestedModel": "gpt-6.2-astra",
+    "requestedEffort": "high",
+    "actualModel": "unknown/unmeasured",
+    "actualEffort": "unknown/unmeasured"
+  },
+  "sourceControl": {
+    "sourceRoot": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git",
+    "measuredBranch": "chore/ct/pvg-ct-01",
+    "measuredCT": "b5633e52e2a9357996c29b1a2cf7fef52c1f79e2",
+    "measuredOriginMain": "108e6137e0315a15df46b3d09c05a277bda29a22",
+    "ownerBaseline": "abfc43f0f57e91a9eb0cd6083eb89a52196b174d",
+    "worktreeClean": true,
+    "readOnlyGitStatusUsed": true,
+    "fu03SearchScope": "git ls-tree -r origin/main -- execution/domains/platform-shared-services/module-packs; no MOD-0021-FU03 path found"
+  },
+  "unchangedAcrossTheThreeRefs": [
+    {
+      "path": "services/Diten.Platform/src/Diten.Platform.Domain/Enums/AuditEnums.cs",
+      "blob": "fc4fa8d7c889897b1c3cd7645af5c66b408d08b1"
+    },
+    {
+      "path": "services/Diten.Platform/src/Diten.Platform.Application/Contracts/Audit/AuditAppendRequest.cs",
+      "blob": "787d51e4230051e7f3f3f98606552c17710d8922"
+    },
+    {
+      "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/Audit/AuditService.cs",
+      "blob": "69c1be90516f8b5c02135e28dcb318a5caab9ca9"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditRecorder.cs",
+      "blob": "dbef118958a3ad87bb88b6866b6ae62743dee5a0"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditOutboxRecord.cs",
+      "blob": "d7d487a4df330038f353ede3d38c8f2217f547f1"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/PlatformCentralAuditClient.cs",
+      "blob": "136c2d5f9b9e5c62e3233d0b83930e5791d3beee"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditBehavior.cs",
+      "blob": "7c1a4da83f5033ca9122d3a02686cd37f84fad21"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditPlatformValues.cs",
+      "blob": "645c4d876adaef71b1b4a43fa3249f38097d31d2"
+    },
+    {
+      "path": ".antigravity/rules/audit-trail-standard.md",
+      "blob": "c540a53b478b628bd8d53f3751c36cc334d59230"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoIntakeDraftStore.cs",
+      "blob": "3360fe5d43edfef4d482fd729d0dbc0e9306d631"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "blob": "311177b4ca4522be0480650b09dee117e210e622"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgAuditIntent.cs",
+      "blob": "114a2226cec12d9b988ebeabe80ae923de9a8911"
+    }
+  ],
+  "ctOnlyDocumentPins": [
+    {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "ctBlob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "ctBlob": "41e5cade0a910c1c1830e499d9105bfd4068d301"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-TRACKING.md",
+      "ctBlob": "c4c75283dde3825161aa5559d8b86c2b74548c8e"
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-mod0230-dl5-audit-write-2026-12-07/DRAFT-02.md",
+      "ctBlob": "e5c9ea9f5dd6377940cf045758e10bd7d8bfbe8f"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-normal-sdk-reset-2026-12-07-01/RECORD.md",
+      "ctBlob": "f9f15007eb91d0ad50dd03f3a3df77e77d1bae5e"
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-mod0230-dl5-audit-write-2026-12-07/proof.json",
+      "ctBlob": "bdc50232ae7e9d8c8e88df983cf365c7a6129976"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "ctBlob": "d79d1431cda448137997c61a88072e83953d266e"
+    }
+  ],
+  "environment": "Read Root's dated normal-SDK RECORD.md; no re-run.",
+  "frozenDraft": {
+    "file": "DRAFT-03.md",
+    "bytes": 13979,
+    "sha256": "ad2c896a94d18f88edc71deaf8026467a31589b6bbe5392b4b076ffddfca0d88"
+  }
+}

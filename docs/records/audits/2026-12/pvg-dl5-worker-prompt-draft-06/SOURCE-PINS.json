@@ -1,0 +1,970 @@
+{
+  "status": "DRAFT_NON_DISPATCHED",
+  "date": "2026-12-21",
+  "source_repository": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git",
+  "main_commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+  "ct_commit": "2c3086df263f88b80d704d2a9dc1b602b7db1484",
+  "dl1_merge_commit": "efc5640209938b109fb54f74665ae5f9c4077378",
+  "source_read_method": "git show <full-commit>:<path>; binary bytes hashed without checkout or normalization",
+  "model_effort": {
+    "requested": "inherited",
+    "actual_model": "unknown",
+    "actual_effort": "unknown",
+    "measured": false
+  },
+  "external_assertions": [
+    {
+      "source": "Root task measurement",
+      "claim": "READY=0 PLANNED=0 at CT HEAD and main; no queue command re-run by author"
+    },
+    {
+      "source": "Root/user instruction",
+      "claim": "Ali PVG code permission pending; no dispatch/code/push/PR/ZIP"
+    }
+  ],
+  "limitations": [
+    "No runtime/build/test/install or prompt gate executed",
+    "No contract signature, READY row, approval or implementation created",
+    "DL2 source and acceptance observed on main; DL3/4/5/6 not claimed delivered",
+    "All line references are UTF-8 decoded 1-based lines; full files pinned"
+  ],
+  "draft": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-dl5-worker-prompt-draft-20261221-06\\author\\revision-01\\DRAFT-PROMPT.md",
+    "sha256": "af40933823ef85aab0833c4e08c0c3961e72a94c77b10ba2926f37ff24415f50",
+    "bytes": 16341,
+    "utf8_lines": 82
+  },
+  "sources": [
+    {
+      "id": "A",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "AGENTS.md",
+      "blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+      "sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+      "bytes": 21989,
+      "encoding": "UTF-8",
+      "utf8_lines": 310,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          20,
+          35
+        ],
+        [
+          152,
+          173
+        ]
+      ]
+    },
+    {
+      "id": "C",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "bytes": 101350,
+      "encoding": "UTF-8",
+      "utf8_lines": 932,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          145,
+          185
+        ],
+        [
+          500,
+          510
+        ],
+        [
+          567,
+          591
+        ]
+      ]
+    },
+    {
+      "id": "RULE:git-safety",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": ".antigravity/rules/git-safety.md",
+      "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "bytes": 5001,
+      "encoding": "UTF-8",
+      "utf8_lines": 87,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          87
+        ]
+      ]
+    },
+    {
+      "id": "RULE:docs-organization",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": ".antigravity/rules/docs-organization.md",
+      "blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "bytes": 8891,
+      "encoding": "UTF-8",
+      "utf8_lines": 159,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          159
+        ]
+      ]
+    },
+    {
+      "id": "RULE:audit-trail-standard",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": ".antigravity/rules/audit-trail-standard.md",
+      "blob": "b8a494350d87be912d7e23ee6cef88442b81fe11",
+      "sha256": "2395f5f88949513a7b7975e3b32b93c7734c75e6097fe10f2a1663f710325a56",
+      "bytes": 33398,
+      "encoding": "UTF-8",
+      "utf8_lines": 373,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          373
+        ]
+      ]
+    },
+    {
+      "id": "RULE:multi-tenancy",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+      "sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+      "bytes": 4760,
+      "encoding": "UTF-8",
+      "utf8_lines": 65,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          65
+        ]
+      ]
+    },
+    {
+      "id": "RULE:security-jwt",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": ".antigravity/rules/security-jwt.md",
+      "blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+      "sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+      "bytes": 2882,
+      "encoding": "UTF-8",
+      "utf8_lines": 55,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          55
+        ]
+      ]
+    },
+    {
+      "id": "RULE:code-style",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": ".antigravity/rules/code-style.md",
+      "blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+      "sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+      "bytes": 7831,
+      "encoding": "UTF-8",
+      "utf8_lines": 238,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          238
+        ]
+      ]
+    },
+    {
+      "id": "RULE:cross-module-change-consent",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+      "sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+      "bytes": 4057,
+      "encoding": "UTF-8",
+      "utf8_lines": 68,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          68
+        ]
+      ]
+    },
+    {
+      "id": "P",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "blob": "08208c2977d18e0845da810dc6920c22098b49b7",
+      "sha256": "d20813b2a4290bc299d29c4c72fbb7c64c095908294213b820533e6fafeafd0b",
+      "bytes": 500087,
+      "encoding": "UTF-8",
+      "utf8_lines": 3463,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          39
+        ],
+        [
+          2420,
+          2453
+        ],
+        [
+          2540,
+          2547
+        ],
+        [
+          2568,
+          2568
+        ],
+        [
+          3261,
+          3274
+        ]
+      ]
+    },
+    {
+      "id": "PC",
+      "commit": "2c3086df263f88b80d704d2a9dc1b602b7db1484",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "bytes": 526854,
+      "encoding": "UTF-8",
+      "utf8_lines": 3583,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          70
+        ]
+      ]
+    },
+    {
+      "id": "DOMAIN",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "blob": "0916005cdc7bac35b0031f452cae5190fa26567c",
+      "sha256": "0aa1706ebd4fd1d434b7b9fec78e8c8043c7340076f3d935544dd4853d5f2298",
+      "bytes": 31093,
+      "encoding": "UTF-8",
+      "utf8_lines": 328,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          328
+        ]
+      ]
+    },
+    {
+      "id": "F",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "execution/domains/platform-shared-services/module-packs/MOD-0021-FU03-central-audit-forwarder-extensions.md",
+      "blob": "22ed3926ba6d336f1c3f12e9ae91a50aeb77ce44",
+      "sha256": "bac14a08e4f271cf7740e53c422c8d683a0a1451a19587961a135b322fbd54e6",
+      "bytes": 123350,
+      "encoding": "UTF-8",
+      "utf8_lines": 881,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          574,
+          590
+        ],
+        [
+          626,
+          665
+        ],
+        [
+          856,
+          877
+        ]
+      ]
+    },
+    {
+      "id": "PLAN",
+      "commit": "2c3086df263f88b80d704d2a9dc1b602b7db1484",
+      "path": "docs/roadmap/plans/pvg-mod0230-audit-event-v1-2026-12-08/DRAFT-02.md",
+      "blob": "c1b9b0ea00216048e6c9fa4e5e53401ed72d8977",
+      "sha256": "a9916993e640fafa78292e4bb789e7c7f25c5ff5dae37459a661e03a31470f9e",
+      "bytes": 24987,
+      "encoding": "UTF-8",
+      "utf8_lines": 88,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          86
+        ]
+      ]
+    },
+    {
+      "id": "FIELDS",
+      "commit": "2c3086df263f88b80d704d2a9dc1b602b7db1484",
+      "path": "docs/roadmap/plans/pvg-mod0230-audit-event-v1-2026-12-08/FIELD-LIST-02.md",
+      "blob": "a60c685f1b6221e8729acd0e297e2fc42f2e96dc",
+      "sha256": "cfc9b7fd916ab6a4f12510bf790e04984505a5cc28dae10c54ff4dd21dc916f0",
+      "bytes": 11709,
+      "encoding": "UTF-8",
+      "utf8_lines": 53,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "DL1:ICentralAuditCommandRunner",
+      "commit": "efc5640209938b109fb54f74665ae5f9c4077378",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/ICentralAuditCommandRunner.cs",
+      "blob": "2319324d508a1cc04e680896c99f6d2359fb0f76",
+      "sha256": "2756ff621c9e81ed010c3cc4e66b3a25b6cea7f260f5e95aa76292507d0c80f1",
+      "bytes": 1735,
+      "encoding": "UTF-8",
+      "utf8_lines": 29,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "MAIN:ICentralAuditCommandRunner",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/ICentralAuditCommandRunner.cs",
+      "blob": "2319324d508a1cc04e680896c99f6d2359fb0f76",
+      "sha256": "2756ff621c9e81ed010c3cc4e66b3a25b6cea7f260f5e95aa76292507d0c80f1",
+      "bytes": 1735,
+      "encoding": "UTF-8",
+      "utf8_lines": 29,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "DL1:CentralAuditCommandRunner",
+      "commit": "efc5640209938b109fb54f74665ae5f9c4077378",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCommandRunner.cs",
+      "blob": "f7b68fb662bfb9ee3dd435893d4c89c8f4a31e8b",
+      "sha256": "7d33e40879169d9638754a8c0256ede2099bf55f961f1c2d854ec02fae9a81e5",
+      "bytes": 2269,
+      "encoding": "UTF-8",
+      "utf8_lines": 70,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          70
+        ]
+      ]
+    },
+    {
+      "id": "MAIN:CentralAuditCommandRunner",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCommandRunner.cs",
+      "blob": "9b9e16421d6434d00fb9754083942f80318d591a",
+      "sha256": "289ed12d4c57e97d76077d8a054323af37f0e7d1b2da5c1f87be01c5867fe17c",
+      "bytes": 9250,
+      "encoding": "UTF-8",
+      "utf8_lines": 217,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          217
+        ]
+      ]
+    },
+    {
+      "id": "DL1:CentralAuditEnding",
+      "commit": "efc5640209938b109fb54f74665ae5f9c4077378",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditEnding.cs",
+      "blob": "c267a95aa31cabf2b1fe41a297a7179030613377",
+      "sha256": "7bd39fb069725dfddaaf13265088e02c576f3aec71a2d6697299d6586de4a0f8",
+      "bytes": 1140,
+      "encoding": "UTF-8",
+      "utf8_lines": 27,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "MAIN:CentralAuditEnding",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditEnding.cs",
+      "blob": "c267a95aa31cabf2b1fe41a297a7179030613377",
+      "sha256": "7bd39fb069725dfddaaf13265088e02c576f3aec71a2d6697299d6586de4a0f8",
+      "bytes": 1140,
+      "encoding": "UTF-8",
+      "utf8_lines": 27,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "DL1:ICentralAuditScope",
+      "commit": "efc5640209938b109fb54f74665ae5f9c4077378",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/ICentralAuditScope.cs",
+      "blob": "9228466153fb8f2b4b822dfed1fb533703eb3e9d",
+      "sha256": "3dd122b1a8f50985a45bbfa890c79a073027f100629bfb0af9733bac629e9b99",
+      "bytes": 1833,
+      "encoding": "UTF-8",
+      "utf8_lines": 42,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "MAIN:ICentralAuditScope",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/ICentralAuditScope.cs",
+      "blob": "9228466153fb8f2b4b822dfed1fb533703eb3e9d",
+      "sha256": "3dd122b1a8f50985a45bbfa890c79a073027f100629bfb0af9733bac629e9b99",
+      "bytes": 1833,
+      "encoding": "UTF-8",
+      "utf8_lines": 42,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "DL1:CentralAuditRecorder",
+      "commit": "efc5640209938b109fb54f74665ae5f9c4077378",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditRecorder.cs",
+      "blob": "dbef118958a3ad87bb88b6866b6ae62743dee5a0",
+      "sha256": "79b9a441b399d1cdf47371da89dab7f223d1b7e9587535b0a35dc0ea1f71eeb6",
+      "bytes": 10500,
+      "encoding": "UTF-8",
+      "utf8_lines": 236,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          236
+        ]
+      ]
+    },
+    {
+      "id": "MAIN:CentralAuditRecorder",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditRecorder.cs",
+      "blob": "45d8d4753349c5d2571ef93856cecc2e0f737ddb",
+      "sha256": "fe7507f8bf17edebf9fc6f4bd96c2a40cf8d905605b993aa22a0159484088ed8",
+      "bytes": 14551,
+      "encoding": "UTF-8",
+      "utf8_lines": 311,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          311
+        ]
+      ]
+    },
+    {
+      "id": "DL1:CentralAuditCoreServiceCollectionExtensions",
+      "commit": "efc5640209938b109fb54f74665ae5f9c4077378",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCoreServiceCollectionExtensions.cs",
+      "blob": "15f2db04ac317da94a85e9472e6a30b0d6e59daf",
+      "sha256": "a38a264ea3837c44042b05821ac0d48f86cc745aed79e02599b22759cbff99bc",
+      "bytes": 3440,
+      "encoding": "UTF-8",
+      "utf8_lines": 58,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "MAIN:CentralAuditCoreServiceCollectionExtensions",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCoreServiceCollectionExtensions.cs",
+      "blob": "27831e0e9154d02ac30fbfbbf909af77bf8ce958",
+      "sha256": "c005b0d10673fcbbab13615117af043f833b1e0d1fde65002e2c4a35d93c35ec",
+      "bytes": 3607,
+      "encoding": "UTF-8",
+      "utf8_lines": 60,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "K1",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "docs/records/audits/2026-12/mod-0021-fu03-dl1/kabul-01/KABUL.md",
+      "blob": "b881fe5636432ef870275a54347871b6fb2b273f",
+      "sha256": "209d7f803f0a4665ad276d599ac917ef0fd72b1007d75232a0051849dcd1a1b1",
+      "bytes": 4112,
+      "encoding": "UTF-8",
+      "utf8_lines": 59,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          59
+        ]
+      ]
+    },
+    {
+      "id": "K2",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/KABUL.md",
+      "blob": "3599a8f890c7ff6999473098915228ed49c0f840",
+      "sha256": "5cd6c402c1e7bae8dc465ab14295145b0994b1f79794d285f0c1fad0f2368f3f",
+      "bytes": 6908,
+      "encoding": "UTF-8",
+      "utf8_lines": 81,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          81
+        ]
+      ]
+    },
+    {
+      "id": "ABS:ICentralAuditDeclaration",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditDeclaration.cs",
+      "blob": "4ee094d980876bddd84216ffce816929b875f669",
+      "sha256": "c99c1c468fbec6ac64457f3121266d7721748a23d5e37e6f57a7852206cbcae1",
+      "bytes": 2410,
+      "encoding": "UTF-8",
+      "utf8_lines": 40,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "ABS:ICentralAuditEventCatalog",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditEventCatalog.cs",
+      "blob": "3b2a92e9fd75fe6d2bca9628a8606ff6b002f55b",
+      "sha256": "44c86df5d1b3bd21fff2b99561a2a0f254304c4316647cc259f045497672fa78",
+      "bytes": 1081,
+      "encoding": "UTF-8",
+      "utf8_lines": 22,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "ABS:ICentralAuditRegulated",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditRegulated.cs",
+      "blob": "c9dbd63a5c3d4f46ffd97d74c2a69688ad125dc6",
+      "sha256": "bd39704149d10af0202e65a8627a6cf193aad72ed446d7ff363437c94afa21ea",
+      "bytes": 1863,
+      "encoding": "UTF-8",
+      "utf8_lines": 26,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "PVG:PvgIntakeDraftApplicationService",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+      "bytes": 36596,
+      "encoding": "UTF-8",
+      "utf8_lines": 875,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          875
+        ]
+      ]
+    },
+    {
+      "id": "PVG:PvgAuditIntent",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgAuditIntent.cs",
+      "blob": "114a2226cec12d9b988ebeabe80ae923de9a8911",
+      "sha256": "cf9a0ae7dd91d2e9625c19faf0e5a1b6a810ff88c4a8660c183b43400ba9a664",
+      "bytes": 354,
+      "encoding": "UTF-8",
+      "utf8_lines": 12,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "PVG:PvgActorContext",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgActorContext.cs",
+      "blob": "78748d95246b7e08814522b0d7a58aedaf2376c2",
+      "sha256": "fac4c4a968f3950047cc627d52d4b37ac5261ba1b0edf45b692abca660cd36bb",
+      "bytes": 123,
+      "encoding": "UTF-8",
+      "utf8_lines": 3,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "PVG:PvgServerTenantContext",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgServerTenantContext.cs",
+      "blob": "a44a67211069584686624842668dd32885b7d00a",
+      "sha256": "92e7b79653ee3f00a62eb5f82955158addd57e26f35e0baf1845ba09d79a7f84",
+      "bytes": 113,
+      "encoding": "UTF-8",
+      "utf8_lines": 3,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "PVG:PvgCorrelationContext",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgCorrelationContext.cs",
+      "blob": "4d77e3ab3fef18814bdbcebfcc6f58081affe9be",
+      "sha256": "5638949df7666f22ea544179fe89cebcd629057b6e915e76ad487c32fa10e8a0",
+      "bytes": 117,
+      "encoding": "UTF-8",
+      "utf8_lines": 3,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "PVG:CreateIntakeDraftCommand",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/CreateIntakeDraftCommand.cs",
+      "blob": "a36f052914ad3ea3f63619c268a4eca66ea11f5a",
+      "sha256": "e3be7202b7d8ff18bbe58bf0058094a4c25de00f2501fa75e800874ee39f2c2c",
+      "bytes": 260,
+      "encoding": "UTF-8",
+      "utf8_lines": 7,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "PVG:UpdateIntakeDraftCommand",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/UpdateIntakeDraftCommand.cs",
+      "blob": "1f44621abfd2d5426cc01e04ec6ca4f198db59ac",
+      "sha256": "c232dd15a51bf986e151bac5902dfd72f9bb71c995f8630d219e121359075f1a",
+      "bytes": 320,
+      "encoding": "UTF-8",
+      "utf8_lines": 9,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "PVG:TriageIntakeDraftCommand",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/TriageIntakeDraftCommand.cs",
+      "blob": "a338cd32c899d12e94460a7ed1cf5b1778a4cec8",
+      "sha256": "c88d298fd49232b82e9270990ef961205f823b3948da7160479760776621dc33",
+      "bytes": 320,
+      "encoding": "UTF-8",
+      "utf8_lines": 9,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "PVG:RouteIntakeDraftCommand",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/RouteIntakeDraftCommand.cs",
+      "blob": "406794555d753c74ff12f8aac24f5d3c5a252ded",
+      "sha256": "b752f74de8072d8837a6ae0c492a25ebeab5f5bb0f4bbbf624db793596581bb1",
+      "bytes": 318,
+      "encoding": "UTF-8",
+      "utf8_lines": 9,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "ENDPOINT",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718",
+      "sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+      "bytes": 25799,
+      "encoding": "UTF-8",
+      "utf8_lines": 694,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          25,
+          33
+        ],
+        [
+          620,
+          675
+        ]
+      ]
+    },
+    {
+      "id": "HOST",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "blob": "311177b4ca4522be0480650b09dee117e210e622",
+      "sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+      "bytes": 16006,
+      "encoding": "UTF-8",
+      "utf8_lines": 369,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          369
+        ]
+      ]
+    },
+    {
+      "id": "STORE",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoIntakeDraftStore.cs",
+      "blob": "3360fe5d43edfef4d482fd729d0dbc0e9306d631",
+      "sha256": "3ef6fbc45a34d963b2d6c01247c0b4a292c4abac73a9a787b3cb71244238e3a0",
+      "bytes": 11199,
+      "encoding": "UTF-8",
+      "utf8_lines": 273,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          26,
+          115
+        ],
+        [
+          206,
+          230
+        ]
+      ]
+    },
+    {
+      "id": "APP-PROJ",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/Diten.PvgService.Application.csproj",
+      "blob": "f60a5b50892d23f4140adb0ddbd14a80a3092155",
+      "sha256": "eaab895a70eaf6f80d520440b364821b198ab2bc88e707f0d2c254d478d715f9",
+      "bytes": 326,
+      "encoding": "UTF-8",
+      "utf8_lines": 10,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "PERSIST-PROJ",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/Diten.PvgService.Persistence.csproj",
+      "blob": "c6e8feee4de47f7f33932edbda0e495874d35915",
+      "sha256": "dc25a8a3cdcd4ba9050c14c77104194586ea850aee361e4df15326117e82ca47",
+      "bytes": 1173,
+      "encoding": "UTF-8",
+      "utf8_lines": 20,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "API-PROJ",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/Diten.PvgService.Api.csproj",
+      "blob": "84a034132062570363a934d1e93402714af67459",
+      "sha256": "afc878f0a4d3c4594c774a49871ce69f6442de8eb20f3bdcaaa2a4629fbc8f19",
+      "bytes": 1159,
+      "encoding": "UTF-8",
+      "utf8_lines": 17,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "TEST-PROJ:Api",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+      "blob": "01029719fa0d0c503fec725fbbc905077737b26e",
+      "sha256": "09842861bc5bd092e5fdae93c5848e2e23561e990076f73bc4ae50cfdc4e6a8b",
+      "bytes": 1164,
+      "encoding": "UTF-8",
+      "utf8_lines": 23,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          23
+        ]
+      ]
+    },
+    {
+      "id": "TEST-PROJ:RegPvBase",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/Diten.PvgService.RegPvBase.Tests.csproj",
+      "blob": "4f729dea79900ef5d382ae1c458af3609c7c232a",
+      "sha256": "a43df55abea8db80871abcae06e0d9144dfdfdb9191149578ded0498aa404003",
+      "bytes": 998,
+      "encoding": "UTF-8",
+      "utf8_lines": 21,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "LEDGER",
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "path": "tests/architecture/audit-ledger/Diten.PvgService.md",
+      "blob": "31eef33f2bf126dace8cb1d36d7aff04777d11b4",
+      "sha256": "1d85d60012bd7fbab6be30bc479d4eb962490554c0c70db48b976922933fd9e9",
+      "bytes": 1483,
+      "encoding": "UTF-8",
+      "utf8_lines": 43,
+      "line_count_definition": "decoded UTF-8-sig splitlines(); 1-based references",
+      "referenced_lines": [
+        [
+          1,
+          43
+        ]
+      ]
+    }
+  ],
+  "revision": {
+    "number": "01",
+    "predecessor_draft_sha256": "89ebc6228e44b59cad15e5625db695e40cdfc079046867128bdf0ef909e43750",
+    "predecessor_manifest_sha256": "4bf964ddf1fe611fb3f873973b34e4c264b7fac8849b7e1e532a054c1fd0129c",
+    "changed_draft_lines": [
+      37,
+      72,
+      77
+    ],
+    "reason": "Independent review: missing FU03 DL-5 non-GUID entity mapping dependency; distinct from MOD-0230 DL-5 audit consumption"
+  },
+  "negative_evidence": [
+    {
+      "commit": "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+      "method": "read-only git grep of tracked source content",
+      "command": [
+        "git",
+        "grep",
+        "-n",
+        "-e",
+        "CentralAuditEntityKey",
+        "-e",
+        "ParsePrefixedGuid",
+        "25dc6b7e54d7736e09ca6fa9a2c7038e43f01fbd",
+        "--",
+        "services/Diten.Building.Blocks/src"
+      ],
+      "repository": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git",
+      "scope": "services/Diten.Building.Blocks/src",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "matches": 0,
+      "interpretation": "Neither symbol appears in tracked Building.Blocks/src sources at this main commit; not a claim about other repositories or future delivery",
+      "new_product_source_pin": false
+    }
+  ]
+}

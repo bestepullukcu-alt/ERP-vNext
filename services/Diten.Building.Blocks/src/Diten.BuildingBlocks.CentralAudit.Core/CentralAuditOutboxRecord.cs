@@ -87,13 +87,14 @@ public sealed class CentralAuditOutboxRecord
 
     /// <summary>
     /// MOD-0021-FU03 DL-2 (§8 rolling deployment) — a row with a meaning an earlier version cannot send correctly (a refusal,
-    /// an event name, DL-3 changed-field names). It is written only with the V2 statuses, which no earlier version's filter
-    /// selects.
+    /// an event name, DL-3 changed-field names; DL-4: a read). It is written only with the V2 statuses, which no earlier
+    /// version's filter selects.
     /// </summary>
     internal bool IsV2() =>
         (Outcome is not null && !string.Equals(Outcome, SucceededOutcome, StringComparison.Ordinal))
         || EventName is not null
-        || ChangedFields is not null;
+        || ChangedFields is not null
+        || string.Equals(Operation, CentralAuditPlatformValues.ReadOperation, StringComparison.Ordinal);
 
     internal const string SucceededOutcome = "Succeeded";
 
