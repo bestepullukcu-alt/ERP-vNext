@@ -11,3 +11,4 @@
 | 3 | 2026-12-24 | Ürün sahibi pakette ne olduğunu ancak kod yazılınca görüyor | Paket metin olarak onaya geliyor; ekran gösterilmiyor | Paketten önce tıklanabilir ekran örneği denendi | Deneniyor | |
 | 4 | 2026-12-21 | Var olan Çalışan paketi resmî kontrolde "onaylı", ama iş süreciyle uyumlu değil | Paket 29 Ekim'den, süreç 27 Kasım'dan | Paket sürece göre yenilenecek | Sahip kararı bekliyor | |
 | 5 | 2026-12-21 | Çalışan modülünün yolu üç gün karar bekledi | Soru başka bir sohbette kaldı | Soru bu sohbette yeniden soruldu | Sahip kararı bekliyor | |
+| 6 | 2026-12-24 | Çalışan formunda sistem kullanıcısı seçilemiyor; ürün sahibi prototipe bakınca fark etti | Kullanıcı–kişi bağı süreç sürüm 1'de kapsam dışı bırakılmış; oysa İzin bu bağ olmadan çalışmaz | Prototip v2'ye eklendi; sürece alınması sahip kararı | Sahip kararı bekliyor | |
