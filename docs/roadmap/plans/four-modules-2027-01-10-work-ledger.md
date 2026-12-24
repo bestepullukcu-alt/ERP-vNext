@@ -26,7 +26,7 @@ Teslim listesi (veri, yetki, deneme, canlı, hukuk): `four-modules-2027-01-10-de
 | Toplantılar S28 iş metinleri ve kabul betiği | `chore/ct/mg-ct-02` | Hayır | inceleme bulguları kapanır |
 | Toplantılar S28 yarım kodu | Windows makinesi | Hayır | **kullanılmaz** (sahip kararı) |
 | Zaman paketi dilim tablosu | `chore/ct/hcm-time-ct-01` | Evet, aynı içerik (`a7364beb7`) | dal yeniden kullanılmaz |
-| Zaman paketinin ilk inceleme kaydı (3 dosya, `17f29160`) | `hcm-time-ct-01` klasörü, **git'e hiç girmemiş** | **Hayır** | silinmez; CT okuyup kayda alınacak mı diye bakar |
+| Zaman paketinin ilk inceleme kaydı (3 dosya, `17f29160`) | `hcm-time-ct-01` klasörü, **git'e hiç girmemiş** | Hayır; aynı içerik CT dalında | 2026-12-25'te CT dalına birebir kopyalandı ve commit edildi. Asılları CT dalı ana dala girene dek silinmez |
 | İzin paketi, revizyon 10 | `origin/chore/ct/hcm-leave-ct-01` | Paket ve kayıtlar evet, aynı | dal yeniden kullanılmaz; kalan iki satır eski revizyon 09'un onay kaydı |
 | Çalışan ve İzin ölçümü | CT oturumu, dalı ana dalla aynı | Kod yok | sahip kararı bekliyor |
 | Çalışan ekran prototipi v1–v7 | `mg-ct-02` klasörü, `.tmp/prototip/` (git dışı, yalnız örnek) | Hayır; ürün kodu değil | sahip onaylayınca pakete girdi olur |
