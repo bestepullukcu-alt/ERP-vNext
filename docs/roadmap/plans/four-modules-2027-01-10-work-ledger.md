@@ -143,6 +143,8 @@ Kabul kapsam kararıdır; kod, başka modül ya da paket onayı değildir.
     bölümün ilk onaycısı (sayfa okundu); SAP'de tüzel kişiliğe göre ayrı onaycı (yalnız arama özeti; PDF okunamadı);
     Microsoft'ta iş akışı koşullarında "Company" alanı var, onaycı yoksa ne olduğu sayfada yok; Oracle'da bu iki konu
     bulunamadı. Grup yedeğinin birebir karşılığı hiçbirinde bulunmadı: bu bizim tasarımımızdır.
+    Kodda ölçüldü: pozisyon bir birime, birim bir şirkete bağlıdır (ikisi de zorunlu); pozisyonun şirketi buradan bulunur.
+    Pozisyon başka şirketteki bir pozisyona rapor edebilir. Çalışanın şirketi birincil pozisyonundan gelir.
 20. İlk sürümde İK yetkilisi bütün şirketleri görür, şirkete göre süzer; şirkete göre daraltma sonra. (Aynı kabul.)
 21. İK için bakiyeler İznim ve Bütün talepler'in yanındaki sekmededir; "Kalan" sütunu öndedir (sahip denemesi, 2026-12-24).
 
