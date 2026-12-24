@@ -25,7 +25,7 @@ main{overflow-wrap:break-word}main .btn,dialog .btn{white-space:normal}.badge{wh
 .hnot{display:block;font-size:.75rem;line-height:1.25;max-width:9rem;margin:.2rem auto 0;text-align:start;overflow-wrap:anywhere}
 .time-entry-day-item{flex-wrap:wrap}.time-entry-day-item-label{flex:1 1 9rem}.tnot{flex:1 1 100%}
 .time-entry-picker{flex-wrap:wrap}.time-entry-picker-select{min-inline-size:0;max-width:100%}
-.ismenu{position:relative}.ismenu>div{position:absolute;right:0;z-index:20;width:15rem;max-width:80vw;background:var(--bs-paper-bg,#fff);border:1px solid var(--bs-border-color);border-radius:.375rem;padding:.35rem}
+.ismenu{position:relative}.ismenu>div{position:absolute;right:0;z-index:20;width:15rem;max-width:80vw;background:var(--bs-paper-bg,#fff);border:1px solid var(--bs-border-color);border-radius:.375rem;padding:.35rem}@media (max-width:767.98px){.ismenu{position:static!important}.ismenu>div{left:1rem!important;right:1rem!important;max-width:calc(100vw - 2rem)}}
 .ismenu>div button{display:block;width:100%;text-align:start;border:0;background:none;color:inherit;padding:.4rem .6rem}
 .ismenu>summary{list-style:none}.ismenu>summary::-webkit-details-marker{display:none}
 .bant{border-radius:.375rem;padding:.6rem .8rem;margin-bottom:.5rem}
