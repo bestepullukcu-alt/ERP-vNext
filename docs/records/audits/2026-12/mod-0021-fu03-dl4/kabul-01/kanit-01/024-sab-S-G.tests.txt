@@ -1,0 +1,2 @@
+Failed	Diten.Web.Tests.Governance.WarehouseRoleNameL10nGuardTests.Platform_audit_log_resx_only_adds_the_skip_label(lang: "en", expected: "Role setup skipped (name in use)")
+Passed	Diten.Web.Tests.Governance.WarehouseRoleNameL10nGuardTests.Platform_audit_log_resx_only_adds_the_skip_label(lang: "tr", expected: "Rol kurulumu atlandı (ad kullanımda)")
