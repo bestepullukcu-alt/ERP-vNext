@@ -100,3 +100,18 @@ yeniden yapılmaz**.
 
 - Backlog: BL-670…BL-677. Prototip 7'nin kaynağı kalıcı olarak `docs/roadmap/plans/employee-prototype-v7/` içinde.
 - **Çalışan paketinden önce okunur:** BL-071. Çalışan ile kullanıcı hesabını bağlayan alan bugün yok; kayıt, kararın ilk gerçek çalışan girilmeden verilmesini istiyor. Bu yüzden hesap bağı kapsamdan kolayca çıkarılamaz.
+
+## Kapanış temizliği (sahip isteği, 2026-12-24)
+
+Modül ana dala girip sahip kabul etmeden "bitti" denmez; bu liste kapanmadan da iş kapanmış sayılmaz. Her satır silinmeden önce içine bakılır; başkasının dosyası ya da kaydedilmemiş iş varsa silinmez, sorulur.
+
+| Ne | Nerede | Ne zaman kalkar | Kalkmadan önce |
+|---|---|---|---|
+| Çalışan prototipinin bütün sürümleri | `mg-ct-02` klasörü, `.tmp/prototip/` | Çalışan kabul edilince | — |
+| Prototip 7 kaynağı | `docs/roadmap/plans/employee-prototype-v7/` | Çalışan kabul edilince | BL-670…BL-677 "Tasarım" satırları gerçek ekrana çevrilir; alan listesi kayıtların kendisinde yazılı kalır |
+| Prototipi gösteren geçici sunucu | bu sohbetin arka plan görevi | Prototip incelemesi bitince | — |
+| Diğer üç modülün olası prototipleri | aynı düzen | Kendi modülü kabul edilince | Bu tabloya satırı yazılır |
+| İşçi klasörleri ve dalları | bu defterin "nerede ne var" tablosu | Dal ana dala girince | Kaydedilmemiş ve gönderilmemiş iş denetlenir |
+| Bu defter | bu dosya | Dört modül bitince | Yaşayan maddeler backlog'a taşınır |
+
+**Kalkmaz:** inceleme, karar ve kabul kayıtları (`docs/records/`), module pack'ler, backlog. EES'e verilecek takılma dosyası teslim edilip tartışılana dek durur.
