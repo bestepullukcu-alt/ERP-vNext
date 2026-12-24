@@ -28,7 +28,7 @@ Bunlar eksikse ekranlar çalışsa bile insanlar kullanamaz.
 
 | ✓ | İş | Kim | Bitti sayılması için |
 |---|---|---|---|
-| ☐ | Hesap, çalışan kaydına bağlanıyor | Kimlik tarafı (devri önerildi, kabul bekleniyor) | Yeni çalışanın hesabında kendi kaydı görünüyor |
+| ☐ | Hesap, çalışan kaydına bağlanıyor | Kimlik tarafı (kabul etti, 2026-12-24; günü bekleniyor) | Yeni çalışanın hesabında kendi kaydı görünüyor |
 | ☐ | Çalışan rolü bağ kurulunca kendiliğinden geliyor, iş bitince geri alınıyor | Kimlik tarafı | Elle rol verilmeden izin isteyebiliyor; yalnız hesabı olan isteyemiyor |
 | ☐ | Şirket dışı kullanıcı İznim menüsünü görmüyor | CT | Tedarikçi hesabıyla denendi |
 | ☐ | İK, yönetici ve çalışan rolleri ayrı ayrı denendi | CT | Yetkisiz kullanıcı menüden de adresten de giremiyor |

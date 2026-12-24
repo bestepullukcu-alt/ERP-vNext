@@ -219,6 +219,7 @@ Sahibin evinde bir Windows bilgisayarı var; sahibin söylediğine göre i9-1390
 - **Bağımlılık:** hesap–kişi bağı (Ö-7, MOD-0360), rol atama (MOD-0018), BL-008, BL-071. Başka modüllere dokunur: sahibin ayrı izni gerekir (XMC-001).
 - **Açık:** dışarıdan çalışan (danışman, taşeron) çalışan kaydına alınırsa rolü alsın mı.
 - **Yapacak kişi (sahip önerisi, 2026-12-24):** kullanıcı tarafında AI hesaplarını hazırlayan ekip üyesi; hesap–kişi bağı (Ö-7) ve Çalışan rolü ona devredilir. Karşı taraf kabul edene kadar iş **bizde açık** sayılır. Bizde kalan: Çalışan modülünün bu uçları çağırması (DL-8, DL-9). Ö-3 ve Ö-6 da kimlik servisinin aynı dosyalarına dokunur; sıra birlikte kararlaştırılır.
+- **Devir kabul edildi (sahip aktarımı, 2026-12-24):** Ö-7 hesap–kişi bağı ve Çalışan rolü kimlik tarafında yapılır; bizde yeniden yazılmaz. Bitiş günü, dalı ve sözleşme cevabı henüz yok. Kimlik servisinin aynı dosyalarına dokunan Ö-3 ve Ö-6 onunla aynı anda yazılmaz; sıra onunla kararlaştırılır.
 
 ## Kapanış temizliği (sahip isteği, 2026-12-24)
 
