@@ -130,6 +130,23 @@ Bu kararlar kod yazma ya da başka modüle dokunma (XMC-001) izni değildir.
 - Hat işi bitirince önce inceleme ve kayıt, sonra sıradaki iş.
 - Takvim günü yazılmadı: Çalışan DL-1'in gerçek süresi ölçülünce yazılır.
 
+### İki bilgisayar (sahip isteği, 2026-12-24)
+
+Sahibin evinde bir Windows bilgisayarı var; sahibin söylediğine göre i9-13900, 32 GB bellek, RTX 4070 (ölçülmedi). Uzun süren kod işleri orada, Remote Control ile yönetilerek yürüyecek.
+
+| Bilgisayar | İş |
+|---|---|
+| Mac (8 GB) | Bu CT sohbeti, prototipler, paketler, incelemeler, kayıtlar |
+| Windows (32 GB) | Kod hattı 1 ve 2: yazma, derleme, test, yerel servisler |
+
+- **Hat sayısı ikide kalır.** İlk iki parça sorunsuz bitip bellek ve test süresi ölçülünce, dosyaları çakışmayan üçüncü hat (Toplantı) sahibe önerilir. Asıl sınır yalnız bellek değil: işler birbirini bekliyor ve aynı dosyalara dokunuyor.
+- **Geçiş sırası:** (1) hazırlık denetimi: depo, .NET, Node, MongoDB, boş disk; (2) hiçbir şey değiştirmeden bir servisin derlenmesi ve testi, süresi yazılır; (3) ancak ondan sonra kod.
+- **Taşıma yolu GitHub'dır.** Paket ve bu defter bugün yalnız Mac'teki `chore/ct/mg-ct-02` dalında; Windows'un görmesi için dalın gönderilmesi gerekir ve bu ayrıca sahibin sözünü ister. Dosya elle taşınmaz, aynı dala iki bilgisayardan yazılmaz.
+- Onay motoru eki (Ö-1) yalnız Mac'teki deneme deposunda; Windows'ta taşınacaksa önce onun da GitHub'a gönderilmesi gerekir (ayrı izin).
+- Parola, anahtar ve yerel ayar dosyalarını o bilgisayara yalnız sahip koyar; sohbete ya da depoya yazılmaz.
+- Windows'taki eski yarım S28 kodu **silinmez ve kullanılmaz**; yeni iş ayrı klasör ve daldan başlar.
+- Uzun iş sırasında bilgisayar uykuya geçmemeli, uygulama açık kalmalı.
+
 ## Kapanış temizliği (sahip isteği, 2026-12-24)
 
 Modül ana dala girip sahip kabul etmeden "bitti" denmez; bu liste kapanmadan da iş kapanmış sayılmaz. Her satır silinmeden önce içine bakılır; başkasının dosyası ya da kaydedilmemiş iş varsa silinmez, sorulur.
