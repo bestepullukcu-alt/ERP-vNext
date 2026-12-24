@@ -156,6 +156,8 @@ Sahibin evinde bir Windows bilgisayarı var; sahibin söylediğine göre i9-1390
 | İzin: yıllık izinden düşen toplu izin hiçbir modülde yok; takvimdeki kapanış bakiyeden düşmez | rakip taraması bitince | kapsam kararı sahipten alındı | açık |
 | İzin: takvim istisnaları birleşmiyor, yalnız en dar kapsamlı olan geçerli (MOD-0362-FU03, bilerek); birim istisnası şirket kapanışını gizler | İzin paketi yazılırken | pakette uyarı var; takvim değişecekse ayrı izin istendi | açık |
 | İzin: takvim sonradan değişince İzin'e haber gitmiyor; onaylı izinlerin yeniden sayımı pakette bulunamadı | İzin paketi yazılırken | pakette davranış ve kabul maddesi var | açık |
+| İzin: yarım gün seçimi formda göze çarpmıyor (alan adı "Gün", çok günlük izinde kapalı); sahip bulamadı | prototip yeniden gösterilmeden | tam gün / yarım gün seçimi formda baştan görünür | açık |
+| İzin: saatlik izin pakette, prototipte ve ilk taramada yok (sahip sordu, 2026-12-24) | rakip taraması bitince | kapsam ve zaman kararı sahipten alındı | açık |
 
 ## Kendiliğinden gelen Çalışan rolü (sahip isteği 2026-12-24; ayrıntı CT önerisi, sahip onayı bekliyor)
 
