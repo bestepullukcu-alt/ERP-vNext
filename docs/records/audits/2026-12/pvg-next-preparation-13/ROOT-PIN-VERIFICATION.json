@@ -1,0 +1,472 @@
+{
+  "measured_at_utc": "2026-12-22T11:43:48.026833+00:00",
+  "scope": "document source pins only; no test/build/runtime",
+  "modules": {
+    "mod0231": {
+      "source_commit": "2aa0168a2cf0cf49820f58d85aba442e4d5f749b",
+      "source_count": 34,
+      "mismatches": 0,
+      "checked": [
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingApplicationService.cs",
+          "blob": "3ccebce3d4584afa1d6114224da01872189766d6",
+          "sha256": "db57f5427c00d51c860c5c0b6ec614b41e2e5bdbc4478708e83fe3920d37a358",
+          "bytes": 6724
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingCommands.cs",
+          "blob": "aa1e79a4fe8b5dc015af4ffeb46dad047234853b",
+          "sha256": "6bdb6491ee29acd1d9facaec2e84f65a1af5e1a1d09d4d8f9c59f4784dfd4ab6",
+          "bytes": 1049
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingContexts.cs",
+          "blob": "bba51f1a44e06d6eec71e23e9449ad65a71c82a5",
+          "sha256": "cf41755b5dea89c14e89f7fccb6bbf8cef16ad06714f8ace4ec9cb055a023a09",
+          "bytes": 529
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingGuardContext.cs",
+          "blob": "61b9ba1aa57fb34b335719187f73cc2ed861c6fe",
+          "sha256": "4ce5c8f27727c5cc87e527d7f41a43cf24da274e2d2cac63c48349e1844dab83",
+          "bytes": 1116
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingMutationResult.cs",
+          "blob": "1e83d208543d0f6e9d0c905e4e8e6990e92576e3",
+          "sha256": "6fc611ad0218fc68dfbb324e5b81cdf169907d1ce0794d6245fe154c6b8d61d5",
+          "bytes": 177
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingQueries.cs",
+          "blob": "e2683a1c1210a8e90bf7d649a87041272a4cafc2",
+          "sha256": "db6fd517b778df88fd7f4ac68df296416fded34ccc7d1a8a8c5bd223a0b6a8c1",
+          "bytes": 972
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingQueryResult.cs",
+          "blob": "8b0900e6e5376d8f3b2f758a0706209c4cc3eff6",
+          "sha256": "25131b1f8defba132b138a375e19a37ed1e65f7c07b73e8c76f22a5d53e04d95",
+          "bytes": 200
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingReasonCodes.cs",
+          "blob": "e572174d846f7cde39fa0f51644ddb4ef61c9edb",
+          "sha256": "5704e0c711c4589e8ae802292a5268b9dec7b6a9481277dd81e7eda812a082ad",
+          "bytes": 1729
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingResult.cs",
+          "blob": "5870fcac2b541cfcec6709dc6e3a719d4ecf76e8",
+          "sha256": "b713298f16e36d883043f8a45467e1627d6b5c844a865bb40f214b0e3aa78f96",
+          "bytes": 1488
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidationFailure.cs",
+          "blob": "d8f0c1dab3db5424154f391f3a63399cc4d6d381",
+          "sha256": "4f262d1b5f56ce6aa8b2cb7783dc83fb906ed52eab8f31dbf870d6151774f3d4",
+          "bytes": 147
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidationResult.cs",
+          "blob": "a02a919beda34e49aa4427c3219e8525e38ab6d4",
+          "sha256": "48d993a9f2e70c27497f68b3c871671daa4af127d7f19f497a995643bc7dd339",
+          "bytes": 302
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidator.cs",
+          "blob": "db36cc62703f74d49447d03ad95a60ddb938b84d",
+          "sha256": "f7a1620b3884132bd9b91b12abf0db8fa12e6d6835fad2f25671cc6153d830c2",
+          "bytes": 9047
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/Mod0230HandoffReference.cs",
+          "blob": "7690ce2d1454530c0c7a1c490b4efe320c91e7d4",
+          "sha256": "b8cd96eee16354c38c4d873493ec2cb75126f16c498105f54b62ff891f18a622",
+          "bytes": 304
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SafetyCaseMaster.cs",
+          "blob": "0c946212ab860b0b76ebef52cb4d661f9cba0a7f",
+          "sha256": "da293f59c5adf819c122ffe4b284657d6fc321e104b60c35c91314185d0cdbdc",
+          "bytes": 1538
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SafetyCaseMasterStatus.cs",
+          "blob": "5d7336ef0cf60c9397b21d379e241e4fdc5ecc58",
+          "sha256": "079710bcc53ad18b24c0228ec68bfb86f8f70ec8ff7e2fb5c4066c7c1d79ad49",
+          "bytes": 313
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SignalMinimumAssessment.cs",
+          "blob": "1058f8c09bee994f8b7b79c0d361d8e0088df97e",
+          "sha256": "c2668f6644a5d7966057d47aa40650c94992a58ad16047083e81e62c896bdd69",
+          "bytes": 655
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SignalMinimumLifecycleState.cs",
+          "blob": "0b0614188141a03bf61d2d8794694b03fbc23036",
+          "sha256": "485d62738f9089c108fed46d4ddc5733d8a9c1781703ca4edbe24c15780c11af",
+          "bytes": 370
+        },
+        {
+          "path": "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/PvgCaseProcessingContractTests.cs",
+          "blob": "d72dc474826bfdc449621360cc072c512d6dfb16",
+          "sha256": "56c121c753a6b5bb5bd76c1ab8ddf2f417aa7988781e5b6fd774108bb2407da0",
+          "bytes": 13653
+        },
+        {
+          "path": "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/PvgCaseProcessingApplicationServiceTests.cs",
+          "blob": "9e63329ccc0727cd6fd1b3de14c58c2dfee08741",
+          "sha256": "8cc7c5bd7a0aa381d964f2c480a2e53a6f1d0c79452b30247e4409651b29e321",
+          "bytes": 16150
+        },
+        {
+          "path": "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/Diten.PvgService.CaseProcessing.Tests.csproj",
+          "blob": "3437d5fa4a201c27dc863e1b38eb921adfed3956",
+          "sha256": "059802162e78f1ce10fc946bbb92bd52988c8558139610c0f622ddddcf19fdde",
+          "bytes": 886
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/Diten.PvgService.Application.csproj",
+          "blob": "f60a5b50892d23f4140adb0ddbd14a80a3092155",
+          "sha256": "eaab895a70eaf6f80d520440b364821b198ab2bc88e707f0d2c254d478d715f9",
+          "bytes": 326
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/Diten.PvgService.Domain.csproj",
+          "blob": "bfa77a1116215ad2f90d990da1d5f2c903aa263b",
+          "sha256": "dfb15367c50f9bc35fca38db93c7eec37fe6b791cd0ebfa5c578c423ff1805fa",
+          "bytes": 204
+        },
+        {
+          "path": "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+          "blob": "56b18369accf471aee6841c6c457edc0ffb69b53",
+          "sha256": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+          "bytes": 55834
+        },
+        {
+          "path": "execution/domains/pharmacovigilance/domain-config.md",
+          "blob": "d79d1431cda448137997c61a88072e83953d266e",
+          "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+          "bytes": 51000
+        },
+        {
+          "path": "docs/records/audits/2026-12/pvg-governance-formal-10/REPORT.md",
+          "blob": "60d2c8a8806d7970f9358dc2d3797d9e908176aa",
+          "sha256": "59b4230c950d6a3261a647f10bc30c6256f84c6f38e50dfa4b5f179bc915745b",
+          "bytes": 5932
+        },
+        {
+          "path": "docs/records/reviews/MOD-0231/2026-12-21-b5a0eec6-formal-02.md",
+          "blob": "81c51a164ad60b4eab98dc887eda167b807b15cc",
+          "sha256": "ab5ecc31c7a5adc1a476038a14dfb5225e7eae030e948c869aa2e664e38b8334",
+          "bytes": 2464
+        },
+        {
+          "path": "docs/records/reviews/MOD-0231/2026-12-21-b5a0eec6-high-03.md",
+          "blob": "2b3a7ae31a24290ec1dde5064564603ce0c5196e",
+          "sha256": "29bfcace92acf77e17536386f8ce3964a56491fbd307d4675f30832e2bf3c028",
+          "bytes": 2236
+        },
+        {
+          "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+          "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+          "sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+          "bytes": 3867
+        },
+        {
+          "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-04-CASE-PROCESSING.md",
+          "blob": "0164f88c83ef5d8065b2b9c998ef80e7b0e5cfa7",
+          "sha256": "90e1530ce4d23444c401283c76f79d02ccdac440892eba4388c68d112a9d9074",
+          "bytes": 10062
+        },
+        {
+          "path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+          "blob": "c05c4d70b40194e4cad9e10efb0de984bb0b9d38",
+          "sha256": "df93e55f25f97c56b93a96672760b0eedb12504c98d4f12dd171a05e4fa87f82",
+          "bytes": 7876
+        },
+        {
+          "path": "docs/records/audits/2026-12/pvg-next-preparation-13/discovery/MOD-0231.txt",
+          "blob": "4cc98ef0569dcd964f8b9cee949a6d98f39c7234",
+          "sha256": "cb09a9c94c80369dad6d202f57959a13245ac803715dfb30d32408dffefe3cf6",
+          "bytes": 76847
+        },
+        {
+          "path": "docs/records/audits/2026-12/pvg-next-preparation-13/discovery/DISPOSITION.md",
+          "blob": "560a5b9a14691bd282960ef51fcc660e3a343e31",
+          "sha256": "acff38b5bbac86137437f82f6766bd4c6c0bab53254eadc1296d8ec4a3f42d27",
+          "bytes": 5528
+        },
+        {
+          "path": "AGENTS.md",
+          "blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+          "sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+          "bytes": 21989
+        },
+        {
+          "path": ".agents/skills/control-tower/SKILL.md",
+          "blob": "76cc3d312a500fae72f0304e9a62c908508d0265",
+          "sha256": "f5985d8b36e05f9318a698a4994007cf1c78a68dd4fd79b7b3c14c1138e4e135",
+          "bytes": 8399
+        }
+      ],
+      "frozen_outputs": [
+        {
+          "name": "DL1-PREPARATION.md",
+          "bytes": 12298,
+          "sha256": "bc1fd2a71796c61ed289201b7775b3825137518a3c95b7d476f8fcc2fa79a3a1"
+        },
+        {
+          "name": "FIELD-MAPPING.md",
+          "bytes": 24450,
+          "sha256": "22fbe359cd52f3e7e197211ad2544c1fd0234d417141a5ca9877ebeda7afece5"
+        },
+        {
+          "name": "REPORT.md",
+          "bytes": 5547,
+          "sha256": "1a6caacdf5539829140c4898ede3b910b7c55db5df4934ed89ab77a4a9ddd091"
+        },
+        {
+          "name": "SOURCE-PINS.json",
+          "bytes": 19695,
+          "sha256": "b82d9d464e6a396b396481d0e711fc07736ab6c597008aa4c418ba70fd2ecf95"
+        }
+      ]
+    },
+    "mod0232": {
+      "source_commit": "2aa0168a2cf0cf49820f58d85aba442e4d5f749b",
+      "source_count": 34,
+      "mismatches": 0,
+      "checked": [
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/MeddraCodingApplicationContracts.cs",
+          "blob": "3171ed8e14c301990c73288aae4f1b9e41e709a9",
+          "sha256": "4c3c8b804ab6ccf81b3918bf5ba30204e432cda47d220fbf38dc5a78a0fd1ed0",
+          "bytes": 12998
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/InMemoryMeddraCodingApplicationService.cs",
+          "blob": "c3c6555cbe1ba4d1ec484c62afa9cd6b0865c090",
+          "sha256": "29da396dbcb77b1bfbc7387ea104dc8568982a00aa289abd72fe7b193156b88f",
+          "bytes": 5780
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/MeddraCoding/MeddraCodingDomainContracts.cs",
+          "blob": "0e60f534242d66b15201eb8f02d9458e2b86da1b",
+          "sha256": "fb57b1b76e1e200b0994c06fc704d99e5b2d728c3d5bfd835ce13196013d2186",
+          "bytes": 1674
+        },
+        {
+          "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingContractTests.cs",
+          "blob": "b4af687942f81bb43361d7477beee515f443f9e9",
+          "sha256": "deba5dd4118c6b2ba3d5f452f83c1aed5f1023e90766ca436e0238c2d45d7b4d",
+          "bytes": 15046
+        },
+        {
+          "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingInMemoryServiceTests.cs",
+          "blob": "4642bf378494bd84e50d6aa8d41e2573c3796f23",
+          "sha256": "f3324609c3536724ca4d7fbfcbd0db081d20e2062ddf175565e29b506c74d8b6",
+          "bytes": 19661
+        },
+        {
+          "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/Diten.PvgService.MeddraCoding.Tests.csproj",
+          "blob": "f83e216c2a1e222716e1786edc67dad5e9589455",
+          "sha256": "00689d64e1cf3fd684c2f8a376d5b8d7425bb088d326f44f0f843ea3229cdf34",
+          "bytes": 782
+        },
+        {
+          "path": "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+          "blob": "b6802eef35038df56970718f7c94444a235fb402",
+          "sha256": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+          "bytes": 52813
+        },
+        {
+          "path": "execution/domains/pharmacovigilance/domain-config.md",
+          "blob": "d79d1431cda448137997c61a88072e83953d266e",
+          "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+          "bytes": 51000
+        },
+        {
+          "path": "execution/portfolio/delivery-capability-packs/DCP-004-pvg-urgent-w3-development-block.md",
+          "blob": "b878c8acb64f76c1fd8d9e8d2d92c628560fea33",
+          "sha256": "ac1d72618b24224976f2c2bef8b5937752247f98dc5957b950fa683350267a43",
+          "bytes": 68277
+        },
+        {
+          "path": "execution/portfolio/delivery-capability-packs/DCP-004-open-decision-records-2026-08-09.md",
+          "blob": "543f384ad9367b8045e5ac8d813c5b9fe434705d",
+          "sha256": "22eadb2399c802469aa782f95c74fc99fe9f60bd09ba37aeb019162c8f7499af",
+          "bytes": 14785
+        },
+        {
+          "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-05-MEDDRA-DECISIONS.md",
+          "blob": "42497e08122c7cd379c84725ce49812a0211fe87",
+          "sha256": "9caa34576d8d6e4caf421e56aa83163aecc1062e748bea253b8f4cdd5a11dcb1",
+          "bytes": 13581
+        },
+        {
+          "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+          "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+          "sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+          "bytes": 3867
+        },
+        {
+          "path": "docs/records/reviews/MOD-0232/2026-12-21-63a574a4-formal-02.md",
+          "blob": "67301becd94f882dfce6c35177b6909d32b77825",
+          "sha256": "87348464dbe2ea64b1da958a6729a718aa774a4447351c1ecb93d7193ec39165",
+          "bytes": 2646
+        },
+        {
+          "path": "docs/records/reviews/MOD-0232/2026-12-21-63a574a4-high-03.md",
+          "blob": "776046778711dbc1ce1f3facd566d8c4e3fab4bb",
+          "sha256": "aefcbfb019dd98a5c2c26bd7910650ded258e35e41a55f211406df542b10d78c",
+          "bytes": 1738
+        },
+        {
+          "path": "docs/records/audits/2026-12/pvg-governance-formal-10/REPORT.md",
+          "blob": "60d2c8a8806d7970f9358dc2d3797d9e908176aa",
+          "sha256": "59b4230c950d6a3261a647f10bc30c6256f84c6f38e50dfa4b5f179bc915745b",
+          "bytes": 5932
+        },
+        {
+          "path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-CONTRACT-TEST-GAPS.md",
+          "blob": "c06afb34414bad31dd9fdc460d870fa507a2b4af",
+          "sha256": "3f4270ac2c89873f9390913def1facb26a296e52b1f9622208715e173f81ad0f",
+          "bytes": 14839
+        },
+        {
+          "path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-CONTRACT-TEST-SOURCE-PINS.json",
+          "blob": "9d4d7500dff250035a3b99015074bc5345270071",
+          "sha256": "7b6dc15b0dfbc7e3c25ab9b9ec05745104087696c3fdd8997691c636a47e8723",
+          "bytes": 13591
+        },
+        {
+          "path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+          "blob": "fb880a8ba27cf590ba729b2267a6e7a42fe3ed75",
+          "sha256": "84238d88ad7619aa93e4397c32a80aad1175e257f7c5cdf95451928b9e6ee25c",
+          "bytes": 7132
+        },
+        {
+          "path": "docs/records/audits/2026-12/pvg-next-preparation-13/discovery/MOD-0232.txt",
+          "blob": "57b5490332bf639541b318a597abd00615204979",
+          "sha256": "6e006c9cc2fa99bd4ea13f33b5e7e4ce88dfdaa7076fc718b8a7cd4216448ff5",
+          "bytes": 76775
+        },
+        {
+          "path": "docs/records/audits/2026-12/pvg-next-preparation-13/discovery/DISPOSITION.md",
+          "blob": "560a5b9a14691bd282960ef51fcc660e3a343e31",
+          "sha256": "acff38b5bbac86137437f82f6766bd4c6c0bab53254eadc1296d8ec4a3f42d27",
+          "bytes": 5528
+        },
+        {
+          "path": "docs/records/audits/2026-10/pvg-m1-01-discovery-01/RECORD.md",
+          "blob": "cb4b0f523337cef55463026fa2f068cb9a742ae2",
+          "sha256": "0f4f62405a0b4a0b84d6aca4645c7858612b32fe09b70f4486f2b7e4750da911",
+          "bytes": 7226
+        },
+        {
+          "path": "execution/approvals/reviews.tsv",
+          "blob": "39cccaa4c75436c644a0f75799a1c95cb56ab18e",
+          "sha256": "5f21a9cac7fefde1ebc1ae400b5b89e104bf1f6dbc7a408f8f28f4803298db56",
+          "bytes": 248541
+        },
+        {
+          "path": "AGENTS.md",
+          "blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+          "sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+          "bytes": 21989
+        },
+        {
+          "path": ".agents/skills/control-tower/SKILL.md",
+          "blob": "76cc3d312a500fae72f0304e9a62c908508d0265",
+          "sha256": "f5985d8b36e05f9318a698a4994007cf1c78a68dd4fd79b7b3c14c1138e4e135",
+          "bytes": 8399
+        },
+        {
+          "path": "docs/guides/operations/control-tower-operating-card.md",
+          "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+          "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+          "bytes": 101350
+        },
+        {
+          "path": ".antigravity/rules/git-safety.md",
+          "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+          "sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+          "bytes": 5001
+        },
+        {
+          "path": ".antigravity/rules/multi-tenancy.md",
+          "blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+          "sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+          "bytes": 4760
+        },
+        {
+          "path": ".antigravity/rules/security-jwt.md",
+          "blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+          "sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+          "bytes": 2882
+        },
+        {
+          "path": ".antigravity/rules/code-style.md",
+          "blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+          "sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+          "bytes": 7831
+        },
+        {
+          "path": ".antigravity/rules/docs-organization.md",
+          "blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+          "sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+          "bytes": 8891
+        },
+        {
+          "path": ".antigravity/rules/cross-module-change-consent.md",
+          "blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+          "sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+          "bytes": 4057
+        },
+        {
+          "path": ".antigravity/rules/status-reporting-and-evidence.md",
+          "blob": "463241d81c7776fbe9f788e72c890a104ea53abb",
+          "sha256": "fa39202f1aca2ee171dedfc363d6653bf1a1cdb651603b2a15355140e4afacdd",
+          "bytes": 19325
+        },
+        {
+          "path": ".antigravity/workflows/read-only-audit.md",
+          "blob": "34a5773d49879c5fb3590a2af5c8d10a81badc1e",
+          "sha256": "c2dd5917201613243b37f9031614436c0ece9a8822ab9de131386b5e6e066b2c",
+          "bytes": 4039
+        },
+        {
+          "path": ".antigravity/scripts/verify_module_id.py",
+          "blob": "2ca25964b0adae45e31738dd532d51eada03d2c8",
+          "sha256": "72d27f77dcf4aa6c40cf6bd6c44808fe79b15c9911f4cae835da637e0763368f",
+          "bytes": 55791
+        }
+      ],
+      "frozen_outputs": [
+        {
+          "name": "DL2-PREPARATION.md",
+          "bytes": 5459,
+          "sha256": "cc5ba6592356ccbe4da195a6961ff32ce1c8a1cb596ded2b42790e891d6e28cf"
+        },
+        {
+          "name": "REPORT.md",
+          "bytes": 2622,
+          "sha256": "c4151e51c2364839411faa525fe13d995768b7d83cc7ff04ec7422c0bf03e7fb"
+        },
+        {
+          "name": "SOURCE-PINS.json",
+          "bytes": 18488,
+          "sha256": "b65a956e60299a13e5a8e02bd6064f9aaf4f263975c090b70fb5687bf7f39def"
+        },
+        {
+          "name": "TEST-MATRIX.md",
+          "bytes": 17185,
+          "sha256": "6e3e1049ec4668747ef3b5b244302b4a6b8bdabae12040697ea7c85f02339d14"
+        }
+      ]
+    }
+  }
+}

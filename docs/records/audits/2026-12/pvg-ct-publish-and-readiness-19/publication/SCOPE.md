@@ -1,0 +1,5 @@
+# Publication evidence scope
+
+Exact057 user-requested push completed normally to the own CT branch; main unchanged and PR568 Ready/open/unmerged verified. ROOT-PUSH-GO.json records Root's explicit new29provenance/4attribution warning classification, not universal privacy/credential/helper clearance. SECURITY-REPORT/MANIFEST/FROZEN are unchanged selected copies; full22-file external security snapshot remains at C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-ct-publish-and-next-20261222-19/security with actual byte/hash verification and inherited186-row/139archive chain. Names in the frozen index refer to that external directory.
+
+PUSH-RECEIPT.pr_head is before-pushc67; its head and after refs are after-push057. Post-push GitHub API head057/Ready/unmerged was asserted by the helper. No body/state/merge mutation issued. The c67 CI40/40 snapshot is prior-head evidence only. New057 CI is followed separately, with no retry and no gate waiver. Subsequent readiness records stay local.

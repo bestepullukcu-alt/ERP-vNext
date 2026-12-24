@@ -175,4 +175,6 @@
   <data name="Weekday_friday" xml:space="preserve"><value>Friday</value></data>
   <data name="Weekday_saturday" xml:space="preserve"><value>Saturday</value></data>
   <data name="Weekday_sunday" xml:space="preserve"><value>Sunday</value></data>
+  <data name="VisibilityNoTerritory" xml:space="preserve"><value>You have no current territory assignment, so no records are shown. Ask your manager to assign you a territory.</value></data>
+  <data name="VisibilityTenantWide" xml:space="preserve"><value>Your company scope could not be determined (you have no primary position, your position has no company, your company is not in master data, or your company group has no valid country), so all records of the tenant are shown. Ask your administrator to complete your position and company data.</value></data>
 </root>

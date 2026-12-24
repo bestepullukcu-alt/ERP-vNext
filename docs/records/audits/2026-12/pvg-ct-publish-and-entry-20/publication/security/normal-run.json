@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "scripts/scan_added_lines.py",
+    "--repo",
+    "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+    "--base",
+    "86cec005202583977e711a194f2238f40d7190b7",
+    "--head",
+    "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+    "--summary",
+    "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-entry-20\\security\\normal-summary.md"
+  ],
+  "exit": 0,
+  "warning_only": true,
+  "output_bytes": 3479,
+  "output_sha256": "a037f52b056c1168283c325d3fb8ca6137262a171935ba4af4d99a5fcba7a8b4",
+  "summary_sha256": "38c706e9f4411a84b9013f21d2fc618dfd656213d1186b6117b7c61f3266abdb"
+}

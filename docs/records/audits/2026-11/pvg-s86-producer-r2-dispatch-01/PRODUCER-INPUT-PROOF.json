@@ -1,0 +1,110 @@
+{
+  "utc": "2026-11-26T09:16:33.239546+00:00",
+  "reviewer": "/root/pvg_s86_r2_review",
+  "P": "c77ddc0b14eacbdc6e97379d0bcea039aa7743a0",
+  "producer_sha256": "83ad4614ee4f99fb9d825aa833441fae4a33a9310f83622e862a0a936b226345",
+  "manifest_sha256": "33c4bb6768d41f983161300a939645738257d155cf6917fd957ee4f2b0abde81",
+  "cases": [
+    {
+      "case": "missing",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R2-20261126-01\\missing.json",
+      "sha256": "1f4e9f0d8a9f27b3a757aabad980e5230ac8cbb203a438ae60df176492e2f39b",
+      "bytes": 20,
+      "expected_exit_not_observed": 11,
+      "expected_assertion_not_observed": "MISSING_CRITICAL_OBSERVATION",
+      "checks": {
+        "manifest_hash_size_match": true,
+        "utf8_JSON_unique_keys": true,
+        "samples_is_object": true,
+        "required_1d_absent": true
+      },
+      "executed": false
+    },
+    {
+      "case": "pid",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R2-20261126-01\\pid.json",
+      "sha256": "0542487ae4d9af6a08d98ffbc76d3233d88d4460e6f19c2e6589034f4a405c48",
+      "bytes": 2473,
+      "expected_exit_not_observed": 12,
+      "expected_assertion_not_observed": "LISTENER_OWNER_MISMATCH",
+      "checks": {
+        "manifest_hash_size_match": true,
+        "utf8_JSON_unique_keys": true,
+        "only_one_owner_delta": true,
+        "positive_int_distinct_owners": true,
+        "identity_paths_match_final_constants": true
+      },
+      "executed": false
+    },
+    {
+      "case": "gateway",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R2-20261126-01\\gateway.json",
+      "sha256": "8ab121f78b771587d96fa59daab9cc0bf0b6693f67e30f400f9cae7181f09423",
+      "bytes": 191,
+      "expected_exit_not_observed": 13,
+      "expected_assertion_not_observed": "GATEWAY_TWO_401_EQUAL_BYTES",
+      "checks": {
+        "manifest_hash_size_match": true,
+        "utf8_JSON_unique_keys": true,
+        "both_numeric_500": true,
+        "valid_inline_base64_UTF8": true,
+        "equal_body_bytes": true,
+        "canonical_base64": true
+      },
+      "executed": false
+    },
+    {
+      "case": "options",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R2-20261126-01\\options.json",
+      "sha256": "f266c2f2628ff291067961728ea13088904306107fac795461cd30b2f07b0d27",
+      "bytes": 246,
+      "expected_exit_not_observed": 14,
+      "expected_assertion_not_observed": "OPTIONS_MEMBERS_VALUES_ORDER",
+      "checks": {
+        "manifest_hash_size_match": true,
+        "utf8_JSON_unique_keys": true,
+        "numeric_200": true,
+        "valid_inline_base64_UTF8_JSON": true,
+        "member_order": true,
+        "only_final_two_reportTypes_transposed": true,
+        "canonical_base64": true
+      },
+      "executed": false
+    }
+  ],
+  "source_interfaces": {
+    "Check-Listener": {
+      "SHA256": "19807f2d86ee8b924a57667c5b6ed4e789870a776d1dfe7700ad7450e2276d31",
+      "same_body_as_Pprime": true
+    },
+    "Check-PidNegative": {
+      "SHA256": "344140e30dbf04a3fe02ba9bfd18df1452ed8e1021491881123e66454f19a9d1",
+      "same_body_as_Pprime": true
+    },
+    "Body64": {
+      "SHA256": "bb9181a384c22679c9e026016b37c0ab7e3305f45397db44ed9b8d5546baa580",
+      "same_body_as_Pprime": true
+    },
+    "Check-Gateway": {
+      "SHA256": "24407708a422bf1d2302b166ce2e06d1c6d0b460aa219edb2c51e88a60e3cefe",
+      "same_body_as_Pprime": true
+    },
+    "Check-Options": {
+      "SHA256": "b53566e6eb3ca14bdca3e77fff289c6afb153915080580515bea9111ba495a96",
+      "same_body_as_Pprime": true
+    },
+    "Run-Negative": {
+      "SHA256": "8a320a4af3b15efbd70007b617b0ea52318f4ca2f82f0168c0582be0af08d984",
+      "same_body_as_Pprime": true
+    },
+    "Red-Expectation": {
+      "SHA256": "24680a07f09679aac559c81b7bf433d0480856e5b670669123310e7a9621ee99",
+      "same_body_as_Pprime": true
+    }
+  },
+  "receipt_directory": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R2-20261126-01",
+  "receipt_files": [],
+  "operation": "source and declarative JSON only; no production decision function called",
+  "measured_RED": 0,
+  "measured_GREEN": 0
+}

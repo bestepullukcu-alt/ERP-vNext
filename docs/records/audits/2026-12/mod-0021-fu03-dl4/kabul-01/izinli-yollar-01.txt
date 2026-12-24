@@ -1,0 +1,11 @@
+services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/
+services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/
+services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditReadRecordTests.cs
+services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditRefusalTests.cs
+services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditCatalogLeakTests.cs
+services/Diten.Platform/src/Diten.Platform.Domain/Enums/AuditEnums.cs
+services/Diten.Platform/tests/Diten.Platform.Application.Tests/Audit/AuditOutboxNewEnumMappingTests.cs
+services/Diten.Platform/tests/Diten.Platform.Application.Tests/Audit/CentralAuditAppendMongoTests.cs
+frontend/Diten.Web/Resources/Views/Platform/AuditLog/AuditLogIndex.en.resx
+frontend/Diten.Web/Resources/Views/Platform/AuditLog/AuditLogIndex.tr.resx
+frontend/Diten.Web.Tests/Governance/WarehouseRoleNameL10nGuardTests.cs

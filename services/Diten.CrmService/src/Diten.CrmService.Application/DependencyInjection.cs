@@ -147,6 +147,7 @@ public static class DependencyInjection
         services.AddScoped<Features.DoctorInsights.TeamScopeResolver>();
         services.AddScoped<Features.VisitEvidenceFlags.VisitEvidenceFlagScopeResolver>(); // WP-VW-W3E (BE-b)
         services.AddScoped<Features.DoctorInsights.DoctorInsightsVisibility>();
+        services.AddScoped<Features.Account.Visibility.IAccountVisibility, Features.Account.Visibility.AccountVisibility>(); // MOD-0149-FU02
         services.AddScoped<Features.DoctorInsights.ProductIndicationProfileReader>();
         services.AddScoped<Features.DoctorInsights.DoctorInsightsRecorder>();
         services.AddScoped<Features.DoctorInsights.IDoctorInsightsRecorder>(sp => sp.GetRequiredService<Features.DoctorInsights.DoctorInsightsRecorder>());

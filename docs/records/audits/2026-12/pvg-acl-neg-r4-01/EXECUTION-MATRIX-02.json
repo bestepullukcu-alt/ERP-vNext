@@ -1,0 +1,3032 @@
+{
+  "schema": "R4 G4 literal matrix metadata candidate02; incomplete controls; not dispatchable",
+  "utc": "2026-12-01T14:41:44.190945+00:00",
+  "requested_model_effort": "inherited",
+  "actual_model_effort": "unknown",
+  "state": "PLANNED",
+  "work_package": "WP-0230-DL12-ACL-NEG-01-R4",
+  "rework_of": "WP-0230-DL12-ACL-NEG-01-R3",
+  "product_F": "c97efc9b3683f90dfa09650f9be875deb9b26cfc",
+  "execution_G": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+  "G_tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+  "metadata_source_R": {
+    "origin_commit": "9a37e6d71c2e008752ef7cdc419339b53f7ac95c",
+    "scope": "Dated Root control snapshot; not a second normal source ref"
+  },
+  "queue_snapshot": {
+    "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+    "bytes": 22259,
+    "sha256": "139fa34017fd16b173a49abde7a2412998e10a834db42746eb6157fe63d41550",
+    "task_count": 55,
+    "row": "WP-0230-DL12-ACL-NEG-01-R4\tneden: kod — MOD-0230 AC45 dış normal listener hatasız targetCIM0 için aynıpoll tam kimlik ve kesintisiz retained providerPID korelasyonu; aynı sekiz RED/exact restore GREEN\tMOD-0230\tPLANNED\tPVG CT\tWP-0230-DL12-ACL-NEG-01,WP-0230-DL12-ACL-NEG-01-R1,WP-0230-DL12-ACL-NEG-01-R2,WP-0230-DL12-ACL-NEG-01-R3,WP-0230-DL12-PREP-WIN\t-\t2026-12-01\tdocs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-PREPARATION-PLANNED-01.md\tdocs/records/decisions/2026-12/pvg-mod0230-acl-neg-r4-method-reassessment-01.md@75257ae503a60b39b3a19e2c8134a0fac192045f"
+  },
+  "case_count": 8,
+  "case_order": "sequential one native writer",
+  "cases": [
+    {
+      "case": "NEG01",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git",
+      "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-01",
+      "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+      "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+      "recorded_input_scope_utc": {
+        "started": "2026-12-01T14:24:47.089383+00:00",
+        "finished": "2026-12-01T14:26:05.571863+00:00"
+      },
+      "recorded_clean_git": {
+        "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+        "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+        "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-01",
+        "status": "",
+        "ignored": "",
+        "untracked": "",
+        "unstaged": "",
+        "staged": "",
+        "index": {
+          "entries": 27163,
+          "stages_raw": {
+            "bytes": 3881852,
+            "sha256": "642295ca577ae8f8ac914db6260e2e67bd390345e578856aeac8112523996327"
+          },
+          "flags_raw": {
+            "bytes": 2578028,
+            "sha256": "8fcc6faac77c1e9dbe45704376b1586136992ee692a173be61a94040fbedb8b8"
+          },
+          "bypass_flags": []
+        }
+      },
+      "setup_receipt": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R4-G4-SCRATCH-01-SETUP.json",
+        "bytes": 784,
+        "sha256": "a8e731031d4f467a3d91c648dc204aa3643d8b1f077a42f82da1637be4272877",
+        "original_historical_setup_content": {
+          "utc": "2026-12-01T12:39:41.904039+00:00",
+          "case": "NEG01",
+          "managed_operation_id": "60a00103-9124-4096-86ed-6001e550b280",
+          "managed_stage_from_tool": "completed",
+          "managed_process_exit_exposed": false,
+          "actual_tool_root": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r4-g4-01\\ERP-vNext-git",
+          "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-01",
+          "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+          "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+          "git_switch_actual_exit": 0,
+          "git_stdout": "",
+          "git_stderr": "Switched to a new branch 'feature/pvg/mod-0230-acl-neg-r4-g4-01'\n",
+          "clean_including_ignored": true,
+          "status": "",
+          "source_or_runtime_started": false,
+          "old_failed_areas_touched": false,
+          "commit_push_PR": false
+        },
+        "resolved_provenance": {
+          "kind": "completed_operation",
+          "managed_stage_from_tool": "completed",
+          "managed_operation_id": "60a00103-9124-4096-86ed-6001e550b280",
+          "correction_receipt": null,
+          "managed_process_exit": null,
+          "managed_process_exit_exposed": false,
+          "git_switch_actual_exit": 0
+        }
+      },
+      "tracked_files": 27163,
+      "physical_files": 27164,
+      "physical_directories": 4681,
+      "recorded_full_RAW_map_equal_helper_except_git": true,
+      "effective_input_count": 546,
+      "declared_direct_count": 67,
+      "reader_project_roots": [
+        "services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/",
+        "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/",
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/"
+      ],
+      "reader_ancestor_snapshot": [
+        {
+          "ordinal": 1,
+          "directory": "C:/",
+          "attributes": 22,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 2,
+          "directory": "C:/Users",
+          "attributes": 17,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 3,
+          "directory": "C:/Users/epenc",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 4,
+          "directory": "C:/Users/epenc/.codex",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 5,
+          "directory": "C:/Users/epenc/.codex/worktrees",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 6,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 7,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 8,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 9,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services/Diten.Building.Blocks",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 10,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 11,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services/Diten.Building.Blocks/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 12,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 13,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services/Diten.PvgService",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 14,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services/Diten.PvgService/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 15,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Api",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 16,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Application",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 17,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Domain",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 18,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Infrastructure",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 19,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Persistence",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 20,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services/Diten.PvgService/tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 21,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-01/ERP-vNext-git/services/Diten.PvgService/tests/Diten.PvgService.Api.Tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        }
+      ],
+      "private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01",
+      "private_output_observation": {
+        "exists": false,
+        "scope": "file-only planned path"
+      },
+      "argv_and_environment_status": "Planned contract from unchanged R3 arguments; fresh tool/cache/profile evidence pending",
+      "child_env_delta": {
+        "DOTNET_ROOT": "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE": "true",
+        "NUGET_UPDATE_PACKAGE_LAST_ACCESS_TIME": "false",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+        "DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "MSBUILDNOINPROCNODE": "1",
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "NUGET_PACKAGES": "C:/Users/epenc/.nuget/packages",
+        "DITEN_TEST_MONGOD": "C:/Users/epenc/Documents/Codex/2026-09-29/https-github-com-bestepullukcu-alt-erp/work/ERP-vNext-main/.tools/mongodb/mongodb-win32-x86_64-windows-7.0.43/bin/mongod.exe",
+        "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+        "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+        "TEMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01/tmp",
+        "TMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01/tmp",
+        "DOTNET_CLI_HOME": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01/dotnet-home",
+        "NUGET_HTTP_CACHE_PATH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01/nuget-http-cache",
+        "NUGET_SCRATCH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01/nuget-scratch"
+      },
+      "restore_argv": [
+        "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+        "restore",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "--configfile",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01/NuGet.Config",
+        "--source",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01/empty-feed",
+        "-p:RestoreAdditionalProjectSources=",
+        "-p:RestoreFallbackFolders=",
+        "--packages",
+        "C:/Users/epenc/.nuget/packages",
+        "--disable-parallel",
+        "-p:NuGetAudit=false"
+      ],
+      "stages": {
+        "red": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+            "--logger",
+            "trx;LogFileName=acl-neg01-red.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01/results/red"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01/results/red/acl-neg01-red.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01/results/red/acl-neg01-red.trx"
+        },
+        "restore-green": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+            "--logger",
+            "trx;LogFileName=acl-neg01-restore-green.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01/results/restore-green"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01/results/restore-green/acl-neg01-restore-green.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg01/results/restore-green/acl-neg01-restore-green.trx"
+        }
+      },
+      "fixture_count_expectation": "0",
+      "Mongo_count_expectation": 0,
+      "expected_named_target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "exact_LF": "        Assert.DoesNotContain(\"--nounixsocket\", windowsArguments);",
+        "line_F": 207,
+        "identity": "Windows flag absence assertion",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      }
+    },
+    {
+      "case": "NEG02",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git",
+      "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-02",
+      "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+      "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+      "recorded_input_scope_utc": {
+        "started": "2026-12-01T14:26:05.772292+00:00",
+        "finished": "2026-12-01T14:26:46.920811+00:00"
+      },
+      "recorded_clean_git": {
+        "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+        "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+        "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-02",
+        "status": "",
+        "ignored": "",
+        "untracked": "",
+        "unstaged": "",
+        "staged": "",
+        "index": {
+          "entries": 27163,
+          "stages_raw": {
+            "bytes": 3881852,
+            "sha256": "642295ca577ae8f8ac914db6260e2e67bd390345e578856aeac8112523996327"
+          },
+          "flags_raw": {
+            "bytes": 2578028,
+            "sha256": "8fcc6faac77c1e9dbe45704376b1586136992ee692a173be61a94040fbedb8b8"
+          },
+          "bypass_flags": []
+        }
+      },
+      "setup_receipt": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R4-G4-SCRATCH-02-SETUP.json",
+        "bytes": 1005,
+        "sha256": "4c10a24bfb5b9aeb959256923460ec469699f2c92ccba310f2dc6634ff35949d",
+        "original_historical_setup_content": {
+          "utc": "2026-12-01T12:45:08.818326+00:00",
+          "case": "NEG02",
+          "managed_operation_id": null,
+          "managed_stage_from_tool": "registered attachment recovered; original operation result unavailable",
+          "managed_attachment_id": "01a2319e-c221-7e61-87a6-9261035176b5",
+          "managed_completion_evidence": "list_attachments tool 4008cf surrounding call; active attachment and exact root observed",
+          "managed_process_exit_exposed": false,
+          "actual_tool_root": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r4-g4-02\\ERP-vNext-git",
+          "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-02",
+          "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+          "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+          "git_switch_actual_exit": 0,
+          "git_stdout": "",
+          "git_stderr": "Switched to a new branch 'feature/pvg/mod-0230-acl-neg-r4-g4-02'\n",
+          "clean_including_ignored": true,
+          "status": "",
+          "source_or_runtime_started": false,
+          "old_failed_areas_touched": false,
+          "commit_push_PR": false
+        },
+        "resolved_provenance": {
+          "kind": "attachment_recovery",
+          "managed_stage_from_tool": "registered attachment recovered; original operation result unavailable",
+          "managed_operation_id_in_original_setup": null,
+          "managed_attachment_id": "01a2319e-c221-7e61-87a6-9261035176b5",
+          "attachment_observation_tool": "4008cf",
+          "known_pending_operation_id": null,
+          "original_operation_status": "Original create02 operation ID unavailable",
+          "original_reference_is_correct": true,
+          "resolved_evidence": "Active attachment observed in tool4008cf. Original create02 operation ID unavailable. No duplicate creation.",
+          "correction_receipt": {
+            "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R4-CURRENT-WORKTREE-PRESENCE-01.json",
+            "bytes": 6889,
+            "sha256": "48c094dd54dd6c103948834551423646b51036dd51a4a7fa4873cb313bdc57c3",
+            "scope": "Historical NEG02/NEG04 recovery provenance only; not current root readiness",
+            "receipt_recovery_correction": {
+              "NEG02": "Active attachment observed in tool4008cf. Original create02 operation ID unavailable. No duplicate creation.",
+              "NEG04": "Pending operation2e6ea614-4a8d-47c8-8c4d-dcc3a2a5f66d later status expired/unavailable; active attachment01a231a3-eead-7c00-a017-7fd8f824bd58 observed in toolfb952b, not4008cf. Setup02 generic provenance wording is corrected here; original preserved."
+            }
+          },
+          "managed_process_exit": null,
+          "managed_process_exit_exposed": false,
+          "git_switch_actual_exit": 0
+        }
+      },
+      "tracked_files": 27163,
+      "physical_files": 27164,
+      "physical_directories": 4681,
+      "recorded_full_RAW_map_equal_helper_except_git": true,
+      "effective_input_count": 546,
+      "declared_direct_count": 67,
+      "reader_project_roots": [
+        "services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/",
+        "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/",
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/"
+      ],
+      "reader_ancestor_snapshot": [
+        {
+          "ordinal": 1,
+          "directory": "C:/",
+          "attributes": 22,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 2,
+          "directory": "C:/Users",
+          "attributes": 17,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 3,
+          "directory": "C:/Users/epenc",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 4,
+          "directory": "C:/Users/epenc/.codex",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 5,
+          "directory": "C:/Users/epenc/.codex/worktrees",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 6,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 7,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 8,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 9,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services/Diten.Building.Blocks",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 10,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 11,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services/Diten.Building.Blocks/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 12,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 13,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services/Diten.PvgService",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 14,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services/Diten.PvgService/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 15,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Api",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 16,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Application",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 17,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Domain",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 18,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Infrastructure",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 19,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Persistence",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 20,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services/Diten.PvgService/tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 21,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-02/ERP-vNext-git/services/Diten.PvgService/tests/Diten.PvgService.Api.Tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        }
+      ],
+      "private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02",
+      "private_output_observation": {
+        "exists": false,
+        "scope": "file-only planned path"
+      },
+      "argv_and_environment_status": "Planned contract from unchanged R3 arguments; fresh tool/cache/profile evidence pending",
+      "child_env_delta": {
+        "DOTNET_ROOT": "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE": "true",
+        "NUGET_UPDATE_PACKAGE_LAST_ACCESS_TIME": "false",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+        "DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "MSBUILDNOINPROCNODE": "1",
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "NUGET_PACKAGES": "C:/Users/epenc/.nuget/packages",
+        "DITEN_TEST_MONGOD": "C:/Users/epenc/Documents/Codex/2026-09-29/https-github-com-bestepullukcu-alt-erp/work/ERP-vNext-main/.tools/mongodb/mongodb-win32-x86_64-windows-7.0.43/bin/mongod.exe",
+        "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+        "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+        "TEMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02/tmp",
+        "TMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02/tmp",
+        "DOTNET_CLI_HOME": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02/dotnet-home",
+        "NUGET_HTTP_CACHE_PATH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02/nuget-http-cache",
+        "NUGET_SCRATCH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02/nuget-scratch"
+      },
+      "restore_argv": [
+        "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+        "restore",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "--configfile",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02/NuGet.Config",
+        "--source",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02/empty-feed",
+        "-p:RestoreAdditionalProjectSources=",
+        "-p:RestoreFallbackFolders=",
+        "--packages",
+        "C:/Users/epenc/.nuget/packages",
+        "--disable-parallel",
+        "-p:NuGetAudit=false"
+      ],
+      "stages": {
+        "red": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+            "--logger",
+            "trx;LogFileName=acl-neg02-red.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02/results/red"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02/results/red/acl-neg02-red.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02/results/red/acl-neg02-red.trx"
+        },
+        "restore-green": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+            "--logger",
+            "trx;LogFileName=acl-neg02-restore-green.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02/results/restore-green"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02/results/restore-green/acl-neg02-restore-green.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg02/results/restore-green/acl-neg02-restore-green.trx"
+        }
+      },
+      "fixture_count_expectation": "0",
+      "Mongo_count_expectation": 0,
+      "expected_named_target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "exact_LF": "        Assert.Contains(\"--nounixsocket\", unixArguments);",
+        "line_F": 208,
+        "identity": "Unix flag presence assertion on Windows argument constructor",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      }
+    },
+    {
+      "case": "NEG03",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git",
+      "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-03",
+      "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+      "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+      "recorded_input_scope_utc": {
+        "started": "2026-12-01T14:26:47.166212+00:00",
+        "finished": "2026-12-01T14:27:28.335197+00:00"
+      },
+      "recorded_clean_git": {
+        "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+        "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+        "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-03",
+        "status": "",
+        "ignored": "",
+        "untracked": "",
+        "unstaged": "",
+        "staged": "",
+        "index": {
+          "entries": 27163,
+          "stages_raw": {
+            "bytes": 3881852,
+            "sha256": "642295ca577ae8f8ac914db6260e2e67bd390345e578856aeac8112523996327"
+          },
+          "flags_raw": {
+            "bytes": 2578028,
+            "sha256": "8fcc6faac77c1e9dbe45704376b1586136992ee692a173be61a94040fbedb8b8"
+          },
+          "bypass_flags": []
+        }
+      },
+      "setup_receipt": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R4-G4-SCRATCH-03-SETUP.json",
+        "bytes": 784,
+        "sha256": "c60e882f811e3a5b91665c81af21beed1f2b3fc538518ac1262d53beb676ff3c",
+        "original_historical_setup_content": {
+          "utc": "2026-12-01T12:45:24.266358+00:00",
+          "case": "NEG03",
+          "managed_operation_id": "8effe2d0-c410-4653-bc2a-e5398b4e9939",
+          "managed_stage_from_tool": "completed",
+          "managed_process_exit_exposed": false,
+          "actual_tool_root": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r4-g4-03\\ERP-vNext-git",
+          "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-03",
+          "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+          "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+          "git_switch_actual_exit": 0,
+          "git_stdout": "",
+          "git_stderr": "Switched to a new branch 'feature/pvg/mod-0230-acl-neg-r4-g4-03'\n",
+          "clean_including_ignored": true,
+          "status": "",
+          "source_or_runtime_started": false,
+          "old_failed_areas_touched": false,
+          "commit_push_PR": false
+        },
+        "resolved_provenance": {
+          "kind": "completed_operation",
+          "managed_stage_from_tool": "completed",
+          "managed_operation_id": "8effe2d0-c410-4653-bc2a-e5398b4e9939",
+          "correction_receipt": null,
+          "managed_process_exit": null,
+          "managed_process_exit_exposed": false,
+          "git_switch_actual_exit": 0
+        }
+      },
+      "tracked_files": 27163,
+      "physical_files": 27164,
+      "physical_directories": 4681,
+      "recorded_full_RAW_map_equal_helper_except_git": true,
+      "effective_input_count": 546,
+      "declared_direct_count": 67,
+      "reader_project_roots": [
+        "services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/",
+        "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/",
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/"
+      ],
+      "reader_ancestor_snapshot": [
+        {
+          "ordinal": 1,
+          "directory": "C:/",
+          "attributes": 22,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 2,
+          "directory": "C:/Users",
+          "attributes": 17,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 3,
+          "directory": "C:/Users/epenc",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 4,
+          "directory": "C:/Users/epenc/.codex",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 5,
+          "directory": "C:/Users/epenc/.codex/worktrees",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 6,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 7,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 8,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 9,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services/Diten.Building.Blocks",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 10,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 11,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services/Diten.Building.Blocks/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 12,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 13,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services/Diten.PvgService",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 14,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services/Diten.PvgService/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 15,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Api",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 16,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Application",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 17,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Domain",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 18,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Infrastructure",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 19,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Persistence",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 20,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services/Diten.PvgService/tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 21,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-03/ERP-vNext-git/services/Diten.PvgService/tests/Diten.PvgService.Api.Tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        }
+      ],
+      "private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03",
+      "private_output_observation": {
+        "exists": false,
+        "scope": "file-only planned path"
+      },
+      "argv_and_environment_status": "Planned contract from unchanged R3 arguments; fresh tool/cache/profile evidence pending",
+      "child_env_delta": {
+        "DOTNET_ROOT": "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE": "true",
+        "NUGET_UPDATE_PACKAGE_LAST_ACCESS_TIME": "false",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+        "DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "MSBUILDNOINPROCNODE": "1",
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "NUGET_PACKAGES": "C:/Users/epenc/.nuget/packages",
+        "DITEN_TEST_MONGOD": "C:/Users/epenc/Documents/Codex/2026-09-29/https-github-com-bestepullukcu-alt-erp/work/ERP-vNext-main/.tools/mongodb/mongodb-win32-x86_64-windows-7.0.43/bin/mongod.exe",
+        "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+        "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+        "TEMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03/tmp",
+        "TMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03/tmp",
+        "DOTNET_CLI_HOME": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03/dotnet-home",
+        "NUGET_HTTP_CACHE_PATH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03/nuget-http-cache",
+        "NUGET_SCRATCH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03/nuget-scratch"
+      },
+      "restore_argv": [
+        "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+        "restore",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "--configfile",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03/NuGet.Config",
+        "--source",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03/empty-feed",
+        "-p:RestoreAdditionalProjectSources=",
+        "-p:RestoreFallbackFolders=",
+        "--packages",
+        "C:/Users/epenc/.nuget/packages",
+        "--disable-parallel",
+        "-p:NuGetAudit=false"
+      ],
+      "stages": {
+        "red": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+            "--logger",
+            "trx;LogFileName=acl-neg03-red.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03/results/red"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03/results/red/acl-neg03-red.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03/results/red/acl-neg03-red.trx"
+        },
+        "restore-green": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+            "--logger",
+            "trx;LogFileName=acl-neg03-restore-green.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03/results/restore-green"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03/results/restore-green/acl-neg03-restore-green.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg03/results/restore-green/acl-neg03-restore-green.trx"
+        }
+      },
+      "fixture_count_expectation": "0",
+      "Mongo_count_expectation": 0,
+      "expected_named_target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "exact_LF": "        Assert.Throws<InvalidOperationException>(() => PvgMongoTestHarness.ResolveBinary(\"mongod\", _ => true));",
+        "line_F": 243,
+        "identity": "first relative-path Throws refusal assertion",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      }
+    },
+    {
+      "case": "NEG04",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git",
+      "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-04",
+      "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+      "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+      "recorded_input_scope_utc": {
+        "started": "2026-12-01T14:27:28.580387+00:00",
+        "finished": "2026-12-01T14:28:30.340714+00:00"
+      },
+      "recorded_clean_git": {
+        "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+        "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+        "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-04",
+        "status": "",
+        "ignored": "",
+        "untracked": "",
+        "unstaged": "",
+        "staged": "",
+        "index": {
+          "entries": 27163,
+          "stages_raw": {
+            "bytes": 3881852,
+            "sha256": "642295ca577ae8f8ac914db6260e2e67bd390345e578856aeac8112523996327"
+          },
+          "flags_raw": {
+            "bytes": 2578028,
+            "sha256": "8fcc6faac77c1e9dbe45704376b1586136992ee692a173be61a94040fbedb8b8"
+          },
+          "bypass_flags": []
+        }
+      },
+      "setup_receipt": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R4-G4-SCRATCH-04-SETUP.json",
+        "bytes": 1005,
+        "sha256": "478a874d1d062e48afbedb4808099dc1a58d632dabd28c24f8ee2026c8f49108",
+        "original_historical_setup_content": {
+          "utc": "2026-12-01T14:04:31.217518+00:00",
+          "case": "NEG04",
+          "managed_operation_id": null,
+          "managed_stage_from_tool": "registered attachment recovered; original operation result unavailable",
+          "managed_attachment_id": "01a231a3-eead-7c00-a017-7fd8f824bd58",
+          "managed_completion_evidence": "list_attachments tool 4008cf surrounding call; active attachment and exact root observed",
+          "managed_process_exit_exposed": false,
+          "actual_tool_root": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r4-g4-04\\ERP-vNext-git",
+          "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-04",
+          "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+          "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+          "git_switch_actual_exit": 0,
+          "git_stdout": "",
+          "git_stderr": "Switched to a new branch 'feature/pvg/mod-0230-acl-neg-r4-g4-04'\n",
+          "clean_including_ignored": true,
+          "status": "",
+          "source_or_runtime_started": false,
+          "old_failed_areas_touched": false,
+          "commit_push_PR": false
+        },
+        "resolved_provenance": {
+          "kind": "attachment_recovery",
+          "managed_stage_from_tool": "registered attachment recovered; original operation result unavailable",
+          "managed_operation_id_in_original_setup": null,
+          "managed_attachment_id": "01a231a3-eead-7c00-a017-7fd8f824bd58",
+          "attachment_observation_tool": "fb952b",
+          "known_pending_operation_id": "2e6ea614-4a8d-47c8-8c4d-dcc3a2a5f66d",
+          "original_operation_status": "Known pending operation later status expired/unavailable",
+          "original_reference_is_correct": false,
+          "resolved_evidence": "Pending operation2e6ea614-4a8d-47c8-8c4d-dcc3a2a5f66d later status expired/unavailable; active attachment01a231a3-eead-7c00-a017-7fd8f824bd58 observed in toolfb952b, not4008cf. Setup02 generic provenance wording is corrected here; original preserved.",
+          "correction_receipt": {
+            "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R4-CURRENT-WORKTREE-PRESENCE-01.json",
+            "bytes": 6889,
+            "sha256": "48c094dd54dd6c103948834551423646b51036dd51a4a7fa4873cb313bdc57c3",
+            "scope": "Historical NEG02/NEG04 recovery provenance only; not current root readiness",
+            "receipt_recovery_correction": {
+              "NEG02": "Active attachment observed in tool4008cf. Original create02 operation ID unavailable. No duplicate creation.",
+              "NEG04": "Pending operation2e6ea614-4a8d-47c8-8c4d-dcc3a2a5f66d later status expired/unavailable; active attachment01a231a3-eead-7c00-a017-7fd8f824bd58 observed in toolfb952b, not4008cf. Setup02 generic provenance wording is corrected here; original preserved."
+            }
+          },
+          "managed_process_exit": null,
+          "managed_process_exit_exposed": false,
+          "git_switch_actual_exit": 0
+        }
+      },
+      "tracked_files": 27163,
+      "physical_files": 27164,
+      "physical_directories": 4681,
+      "recorded_full_RAW_map_equal_helper_except_git": true,
+      "effective_input_count": 546,
+      "declared_direct_count": 67,
+      "reader_project_roots": [
+        "services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/",
+        "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/",
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/"
+      ],
+      "reader_ancestor_snapshot": [
+        {
+          "ordinal": 1,
+          "directory": "C:/",
+          "attributes": 22,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 2,
+          "directory": "C:/Users",
+          "attributes": 17,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 3,
+          "directory": "C:/Users/epenc",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 4,
+          "directory": "C:/Users/epenc/.codex",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 5,
+          "directory": "C:/Users/epenc/.codex/worktrees",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 6,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 7,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 8,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 9,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services/Diten.Building.Blocks",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 10,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 11,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services/Diten.Building.Blocks/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 12,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 13,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services/Diten.PvgService",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 14,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services/Diten.PvgService/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 15,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Api",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 16,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Application",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 17,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Domain",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 18,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Infrastructure",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 19,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Persistence",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 20,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services/Diten.PvgService/tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 21,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-04/ERP-vNext-git/services/Diten.PvgService/tests/Diten.PvgService.Api.Tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        }
+      ],
+      "private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04",
+      "private_output_observation": {
+        "exists": false,
+        "scope": "file-only planned path"
+      },
+      "argv_and_environment_status": "Planned contract from unchanged R3 arguments; fresh tool/cache/profile evidence pending",
+      "child_env_delta": {
+        "DOTNET_ROOT": "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE": "true",
+        "NUGET_UPDATE_PACKAGE_LAST_ACCESS_TIME": "false",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+        "DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "MSBUILDNOINPROCNODE": "1",
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "NUGET_PACKAGES": "C:/Users/epenc/.nuget/packages",
+        "DITEN_TEST_MONGOD": "C:/Users/epenc/Documents/Codex/2026-09-29/https-github-com-bestepullukcu-alt-erp/work/ERP-vNext-main/.tools/mongodb/mongodb-win32-x86_64-windows-7.0.43/bin/mongod.exe",
+        "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+        "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+        "TEMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04/tmp",
+        "TMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04/tmp",
+        "DOTNET_CLI_HOME": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04/dotnet-home",
+        "NUGET_HTTP_CACHE_PATH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04/nuget-http-cache",
+        "NUGET_SCRATCH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04/nuget-scratch"
+      },
+      "restore_argv": [
+        "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+        "restore",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "--configfile",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04/NuGet.Config",
+        "--source",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04/empty-feed",
+        "-p:RestoreAdditionalProjectSources=",
+        "-p:RestoreFallbackFolders=",
+        "--packages",
+        "C:/Users/epenc/.nuget/packages",
+        "--disable-parallel",
+        "-p:NuGetAudit=false"
+      ],
+      "stages": {
+        "red": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+            "--logger",
+            "trx;LogFileName=acl-neg04-red.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04/results/red"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04/results/red/acl-neg04-red.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04/results/red/acl-neg04-red.trx"
+        },
+        "restore-green": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+            "--logger",
+            "trx;LogFileName=acl-neg04-restore-green.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04/results/restore-green"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04/results/restore-green/acl-neg04-restore-green.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg04/results/restore-green/acl-neg04-restore-green.trx"
+        }
+      },
+      "fixture_count_expectation": "0",
+      "Mongo_count_expectation": 0,
+      "expected_named_target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "exact_LF": "        Assert.Throws<InvalidOperationException>(() => PvgMongoTestHarness.ResolveAddressPort(\"mongodb://127.0.0.1:27017\"));",
+        "line_F": 233,
+        "identity": "first explicit27017 Throws refusal assertion",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      }
+    },
+    {
+      "case": "NEG05",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git",
+      "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-05",
+      "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+      "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+      "recorded_input_scope_utc": {
+        "started": "2026-12-01T14:28:30.784194+00:00",
+        "finished": "2026-12-01T14:30:04.582091+00:00"
+      },
+      "recorded_clean_git": {
+        "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+        "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+        "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-05",
+        "status": "",
+        "ignored": "",
+        "untracked": "",
+        "unstaged": "",
+        "staged": "",
+        "index": {
+          "entries": 27163,
+          "stages_raw": {
+            "bytes": 3881852,
+            "sha256": "642295ca577ae8f8ac914db6260e2e67bd390345e578856aeac8112523996327"
+          },
+          "flags_raw": {
+            "bytes": 2578028,
+            "sha256": "8fcc6faac77c1e9dbe45704376b1586136992ee692a173be61a94040fbedb8b8"
+          },
+          "bypass_flags": []
+        }
+      },
+      "setup_receipt": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R4-G4-SCRATCH-05-SETUP.json",
+        "bytes": 784,
+        "sha256": "ca58b557321d51a0dee6cfdb19c3c71cb8786115c18d1bbb834fe5042260d02a",
+        "original_historical_setup_content": {
+          "utc": "2026-12-01T14:05:48.310704+00:00",
+          "case": "NEG05",
+          "managed_operation_id": "06058866-ff7f-4480-9541-e6f481e897ea",
+          "managed_stage_from_tool": "completed",
+          "managed_process_exit_exposed": false,
+          "actual_tool_root": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r4-g4-05\\ERP-vNext-git",
+          "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-05",
+          "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+          "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+          "git_switch_actual_exit": 0,
+          "git_stdout": "",
+          "git_stderr": "Switched to a new branch 'feature/pvg/mod-0230-acl-neg-r4-g4-05'\n",
+          "clean_including_ignored": true,
+          "status": "",
+          "source_or_runtime_started": false,
+          "old_failed_areas_touched": false,
+          "commit_push_PR": false
+        },
+        "resolved_provenance": {
+          "kind": "completed_operation",
+          "managed_stage_from_tool": "completed",
+          "managed_operation_id": "06058866-ff7f-4480-9541-e6f481e897ea",
+          "correction_receipt": null,
+          "managed_process_exit": null,
+          "managed_process_exit_exposed": false,
+          "git_switch_actual_exit": 0
+        }
+      },
+      "tracked_files": 27163,
+      "physical_files": 27164,
+      "physical_directories": 4681,
+      "recorded_full_RAW_map_equal_helper_except_git": true,
+      "effective_input_count": 546,
+      "declared_direct_count": 67,
+      "reader_project_roots": [
+        "services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/",
+        "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/",
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/"
+      ],
+      "reader_ancestor_snapshot": [
+        {
+          "ordinal": 1,
+          "directory": "C:/",
+          "attributes": 22,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 2,
+          "directory": "C:/Users",
+          "attributes": 17,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 3,
+          "directory": "C:/Users/epenc",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 4,
+          "directory": "C:/Users/epenc/.codex",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 5,
+          "directory": "C:/Users/epenc/.codex/worktrees",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 6,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 7,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 8,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 9,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services/Diten.Building.Blocks",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 10,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 11,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services/Diten.Building.Blocks/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 12,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 13,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services/Diten.PvgService",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 14,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services/Diten.PvgService/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 15,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Api",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 16,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Application",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 17,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Domain",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 18,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Infrastructure",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 19,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Persistence",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 20,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services/Diten.PvgService/tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 21,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-05/ERP-vNext-git/services/Diten.PvgService/tests/Diten.PvgService.Api.Tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        }
+      ],
+      "private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05",
+      "private_output_observation": {
+        "exists": false,
+        "scope": "file-only planned path"
+      },
+      "argv_and_environment_status": "Planned contract from unchanged R3 arguments; fresh tool/cache/profile evidence pending",
+      "child_env_delta": {
+        "DOTNET_ROOT": "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE": "true",
+        "NUGET_UPDATE_PACKAGE_LAST_ACCESS_TIME": "false",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+        "DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "MSBUILDNOINPROCNODE": "1",
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "NUGET_PACKAGES": "C:/Users/epenc/.nuget/packages",
+        "DITEN_TEST_MONGOD": "C:/Users/epenc/Documents/Codex/2026-09-29/https-github-com-bestepullukcu-alt-erp/work/ERP-vNext-main/.tools/mongodb/mongodb-win32-x86_64-windows-7.0.43/bin/mongod.exe",
+        "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+        "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+        "TEMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05/tmp",
+        "TMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05/tmp",
+        "DOTNET_CLI_HOME": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05/dotnet-home",
+        "NUGET_HTTP_CACHE_PATH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05/nuget-http-cache",
+        "NUGET_SCRATCH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05/nuget-scratch"
+      },
+      "restore_argv": [
+        "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+        "restore",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "--configfile",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05/NuGet.Config",
+        "--source",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05/empty-feed",
+        "-p:RestoreAdditionalProjectSources=",
+        "-p:RestoreFallbackFolders=",
+        "--packages",
+        "C:/Users/epenc/.nuget/packages",
+        "--disable-parallel",
+        "-p:NuGetAudit=false"
+      ],
+      "stages": {
+        "red": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+            "--logger",
+            "trx;LogFileName=acl-neg05-red.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05/results/red"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05/results/red/acl-neg05-red.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05/results/red/acl-neg05-red.trx"
+        },
+        "restore-green": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+            "--logger",
+            "trx;LogFileName=acl-neg05-restore-green.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05/results/restore-green"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05/results/restore-green/acl-neg05-restore-green.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg05/results/restore-green/acl-neg05-restore-green.trx"
+        }
+      },
+      "fixture_count_expectation": "actual own fixture positive create/delete/finalAbsent",
+      "Mongo_count_expectation": 0,
+      "expected_named_target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "exact_LF": "                    Assert.Throws<UnauthorizedAccessException>(() => Directory.EnumerateFileSystemEntries(locked).ToArray());",
+        "line_F": 1900,
+        "identity": "real directory denial prerequisite fails because deny not applied",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      }
+    },
+    {
+      "case": "NEG06",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git",
+      "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-06",
+      "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+      "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+      "recorded_input_scope_utc": {
+        "started": "2026-12-01T14:30:05.023340+00:00",
+        "finished": "2026-12-01T14:31:20.137047+00:00"
+      },
+      "recorded_clean_git": {
+        "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+        "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+        "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-06",
+        "status": "",
+        "ignored": "",
+        "untracked": "",
+        "unstaged": "",
+        "staged": "",
+        "index": {
+          "entries": 27163,
+          "stages_raw": {
+            "bytes": 3881852,
+            "sha256": "642295ca577ae8f8ac914db6260e2e67bd390345e578856aeac8112523996327"
+          },
+          "flags_raw": {
+            "bytes": 2578028,
+            "sha256": "8fcc6faac77c1e9dbe45704376b1586136992ee692a173be61a94040fbedb8b8"
+          },
+          "bypass_flags": []
+        }
+      },
+      "setup_receipt": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R4-G4-SCRATCH-06-SETUP.json",
+        "bytes": 784,
+        "sha256": "2fb6b3a10197c9651ecbb593acecea313a0f5532abe343aef58f4c0faadb11c9",
+        "original_historical_setup_content": {
+          "utc": "2026-12-01T14:06:53.697460+00:00",
+          "case": "NEG06",
+          "managed_operation_id": "2acbcef5-d680-436c-be89-456d29bee47b",
+          "managed_stage_from_tool": "completed",
+          "managed_process_exit_exposed": false,
+          "actual_tool_root": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r4-g4-06\\ERP-vNext-git",
+          "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-06",
+          "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+          "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+          "git_switch_actual_exit": 0,
+          "git_stdout": "",
+          "git_stderr": "Switched to a new branch 'feature/pvg/mod-0230-acl-neg-r4-g4-06'\n",
+          "clean_including_ignored": true,
+          "status": "",
+          "source_or_runtime_started": false,
+          "old_failed_areas_touched": false,
+          "commit_push_PR": false
+        },
+        "resolved_provenance": {
+          "kind": "completed_operation",
+          "managed_stage_from_tool": "completed",
+          "managed_operation_id": "2acbcef5-d680-436c-be89-456d29bee47b",
+          "correction_receipt": null,
+          "managed_process_exit": null,
+          "managed_process_exit_exposed": false,
+          "git_switch_actual_exit": 0
+        }
+      },
+      "tracked_files": 27163,
+      "physical_files": 27164,
+      "physical_directories": 4681,
+      "recorded_full_RAW_map_equal_helper_except_git": true,
+      "effective_input_count": 546,
+      "declared_direct_count": 67,
+      "reader_project_roots": [
+        "services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/",
+        "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/",
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/"
+      ],
+      "reader_ancestor_snapshot": [
+        {
+          "ordinal": 1,
+          "directory": "C:/",
+          "attributes": 22,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 2,
+          "directory": "C:/Users",
+          "attributes": 17,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 3,
+          "directory": "C:/Users/epenc",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 4,
+          "directory": "C:/Users/epenc/.codex",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 5,
+          "directory": "C:/Users/epenc/.codex/worktrees",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 6,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 7,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 8,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 9,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services/Diten.Building.Blocks",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 10,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 11,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services/Diten.Building.Blocks/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 12,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 13,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services/Diten.PvgService",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 14,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services/Diten.PvgService/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 15,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Api",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 16,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Application",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 17,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Domain",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 18,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Infrastructure",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 19,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Persistence",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 20,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services/Diten.PvgService/tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 21,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-06/ERP-vNext-git/services/Diten.PvgService/tests/Diten.PvgService.Api.Tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        }
+      ],
+      "private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06",
+      "private_output_observation": {
+        "exists": false,
+        "scope": "file-only planned path"
+      },
+      "argv_and_environment_status": "Planned contract from unchanged R3 arguments; fresh tool/cache/profile evidence pending",
+      "child_env_delta": {
+        "DOTNET_ROOT": "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE": "true",
+        "NUGET_UPDATE_PACKAGE_LAST_ACCESS_TIME": "false",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+        "DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "MSBUILDNOINPROCNODE": "1",
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "NUGET_PACKAGES": "C:/Users/epenc/.nuget/packages",
+        "DITEN_TEST_MONGOD": "C:/Users/epenc/Documents/Codex/2026-09-29/https-github-com-bestepullukcu-alt-erp/work/ERP-vNext-main/.tools/mongodb/mongodb-win32-x86_64-windows-7.0.43/bin/mongod.exe",
+        "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+        "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+        "TEMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06/tmp",
+        "TMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06/tmp",
+        "DOTNET_CLI_HOME": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06/dotnet-home",
+        "NUGET_HTTP_CACHE_PATH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06/nuget-http-cache",
+        "NUGET_SCRATCH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06/nuget-scratch"
+      },
+      "restore_argv": [
+        "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+        "restore",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "--configfile",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06/NuGet.Config",
+        "--source",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06/empty-feed",
+        "-p:RestoreAdditionalProjectSources=",
+        "-p:RestoreFallbackFolders=",
+        "--packages",
+        "C:/Users/epenc/.nuget/packages",
+        "--disable-parallel",
+        "-p:NuGetAudit=false"
+      ],
+      "stages": {
+        "red": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+            "--logger",
+            "trx;LogFileName=acl-neg06-red.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06/results/red"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06/results/red/acl-neg06-red.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06/results/red/acl-neg06-red.trx"
+        },
+        "restore-green": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+            "--logger",
+            "trx;LogFileName=acl-neg06-restore-green.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06/results/restore-green"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06/results/restore-green/acl-neg06-restore-green.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg06/results/restore-green/acl-neg06-restore-green.trx"
+        }
+      },
+      "fixture_count_expectation": "actual own fixture positive create/delete/finalAbsent",
+      "Mongo_count_expectation": 0,
+      "expected_named_target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "exact_LF": "                    var denied = Assert.Throws<UnauthorizedAccessException>(() => PvgConfigurationScanner.Scan(fixture.Root));",
+        "line_F": 1901,
+        "identity": "exact scanner denial assertion after genuine directory denial",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      }
+    },
+    {
+      "case": "NEG07",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git",
+      "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-07",
+      "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+      "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+      "recorded_input_scope_utc": {
+        "started": "2026-12-01T14:31:20.593506+00:00",
+        "finished": "2026-12-01T14:32:27.763174+00:00"
+      },
+      "recorded_clean_git": {
+        "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+        "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+        "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-07",
+        "status": "",
+        "ignored": "",
+        "untracked": "",
+        "unstaged": "",
+        "staged": "",
+        "index": {
+          "entries": 27163,
+          "stages_raw": {
+            "bytes": 3881852,
+            "sha256": "642295ca577ae8f8ac914db6260e2e67bd390345e578856aeac8112523996327"
+          },
+          "flags_raw": {
+            "bytes": 2578028,
+            "sha256": "8fcc6faac77c1e9dbe45704376b1586136992ee692a173be61a94040fbedb8b8"
+          },
+          "bypass_flags": []
+        }
+      },
+      "setup_receipt": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R4-G4-SCRATCH-07-SETUP.json",
+        "bytes": 784,
+        "sha256": "10bcaa9150115c7fbcc6f977c7e98f340415d35ab5c9a917e0e71760154ddddc",
+        "original_historical_setup_content": {
+          "utc": "2026-12-01T14:08:11.299034+00:00",
+          "case": "NEG07",
+          "managed_operation_id": "5c0afed4-0fb9-48f2-aea3-2f6f1515b330",
+          "managed_stage_from_tool": "completed",
+          "managed_process_exit_exposed": false,
+          "actual_tool_root": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r4-g4-07\\ERP-vNext-git",
+          "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-07",
+          "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+          "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+          "git_switch_actual_exit": 0,
+          "git_stdout": "",
+          "git_stderr": "Switched to a new branch 'feature/pvg/mod-0230-acl-neg-r4-g4-07'\n",
+          "clean_including_ignored": true,
+          "status": "",
+          "source_or_runtime_started": false,
+          "old_failed_areas_touched": false,
+          "commit_push_PR": false
+        },
+        "resolved_provenance": {
+          "kind": "completed_operation",
+          "managed_stage_from_tool": "completed",
+          "managed_operation_id": "5c0afed4-0fb9-48f2-aea3-2f6f1515b330",
+          "correction_receipt": null,
+          "managed_process_exit": null,
+          "managed_process_exit_exposed": false,
+          "git_switch_actual_exit": 0
+        }
+      },
+      "tracked_files": 27163,
+      "physical_files": 27164,
+      "physical_directories": 4681,
+      "recorded_full_RAW_map_equal_helper_except_git": true,
+      "effective_input_count": 546,
+      "declared_direct_count": 67,
+      "reader_project_roots": [
+        "services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/",
+        "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/",
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/"
+      ],
+      "reader_ancestor_snapshot": [
+        {
+          "ordinal": 1,
+          "directory": "C:/",
+          "attributes": 22,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 2,
+          "directory": "C:/Users",
+          "attributes": 17,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 3,
+          "directory": "C:/Users/epenc",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 4,
+          "directory": "C:/Users/epenc/.codex",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 5,
+          "directory": "C:/Users/epenc/.codex/worktrees",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 6,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 7,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 8,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 9,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services/Diten.Building.Blocks",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 10,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 11,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services/Diten.Building.Blocks/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 12,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 13,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services/Diten.PvgService",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 14,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services/Diten.PvgService/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 15,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Api",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 16,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Application",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 17,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Domain",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 18,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Infrastructure",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 19,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Persistence",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 20,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services/Diten.PvgService/tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 21,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-07/ERP-vNext-git/services/Diten.PvgService/tests/Diten.PvgService.Api.Tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        }
+      ],
+      "private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07",
+      "private_output_observation": {
+        "exists": false,
+        "scope": "file-only planned path"
+      },
+      "argv_and_environment_status": "Planned contract from unchanged R3 arguments; fresh tool/cache/profile evidence pending",
+      "child_env_delta": {
+        "DOTNET_ROOT": "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE": "true",
+        "NUGET_UPDATE_PACKAGE_LAST_ACCESS_TIME": "false",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+        "DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "MSBUILDNOINPROCNODE": "1",
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "NUGET_PACKAGES": "C:/Users/epenc/.nuget/packages",
+        "DITEN_TEST_MONGOD": "C:/Users/epenc/Documents/Codex/2026-09-29/https-github-com-bestepullukcu-alt-erp/work/ERP-vNext-main/.tools/mongodb/mongodb-win32-x86_64-windows-7.0.43/bin/mongod.exe",
+        "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+        "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+        "TEMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07/tmp",
+        "TMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07/tmp",
+        "DOTNET_CLI_HOME": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07/dotnet-home",
+        "NUGET_HTTP_CACHE_PATH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07/nuget-http-cache",
+        "NUGET_SCRATCH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07/nuget-scratch"
+      },
+      "restore_argv": [
+        "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+        "restore",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "--configfile",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07/NuGet.Config",
+        "--source",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07/empty-feed",
+        "-p:RestoreAdditionalProjectSources=",
+        "-p:RestoreFallbackFolders=",
+        "--packages",
+        "C:/Users/epenc/.nuget/packages",
+        "--disable-parallel",
+        "-p:NuGetAudit=false"
+      ],
+      "stages": {
+        "red": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+            "--logger",
+            "trx;LogFileName=acl-neg07-red.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07/results/red"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07/results/red/acl-neg07-red.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07/results/red/acl-neg07-red.trx"
+        },
+        "restore-green": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+            "--logger",
+            "trx;LogFileName=acl-neg07-restore-green.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07/results/restore-green"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07/results/restore-green/acl-neg07-restore-green.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg07/results/restore-green/acl-neg07-restore-green.trx"
+        }
+      },
+      "fixture_count_expectation": "actual own fixture positive create/delete/finalAbsent",
+      "Mongo_count_expectation": 0,
+      "expected_named_target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "exact_LF": "                                Assert.Equal(beforeAcl, afterAcl);",
+        "line_F": 2007,
+        "identity": "same physical full ordered RawAcl byte equality on actual pair",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      }
+    },
+    {
+      "case": "NEG08",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git",
+      "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-08",
+      "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+      "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+      "recorded_input_scope_utc": {
+        "started": "2026-12-01T14:32:27.983848+00:00",
+        "finished": "2026-12-01T14:33:08.533822+00:00"
+      },
+      "recorded_clean_git": {
+        "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+        "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+        "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-08",
+        "status": "",
+        "ignored": "",
+        "untracked": "",
+        "unstaged": "",
+        "staged": "",
+        "index": {
+          "entries": 27163,
+          "stages_raw": {
+            "bytes": 3881852,
+            "sha256": "642295ca577ae8f8ac914db6260e2e67bd390345e578856aeac8112523996327"
+          },
+          "flags_raw": {
+            "bytes": 2578028,
+            "sha256": "8fcc6faac77c1e9dbe45704376b1586136992ee692a173be61a94040fbedb8b8"
+          },
+          "bypass_flags": []
+        }
+      },
+      "setup_receipt": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R4-G4-SCRATCH-08-SETUP.json",
+        "bytes": 784,
+        "sha256": "7fb2e3f3a31072f3f67a6bf5b9f51f5748877e2fa67d9dbf7300713c110c743f",
+        "original_historical_setup_content": {
+          "utc": "2026-12-01T14:10:03.278903+00:00",
+          "case": "NEG08",
+          "managed_operation_id": "6ac05a28-a571-4541-ad10-d45451f5b5de",
+          "managed_stage_from_tool": "completed",
+          "managed_process_exit_exposed": false,
+          "actual_tool_root": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r4-g4-08\\ERP-vNext-git",
+          "branch": "feature/pvg/mod-0230-acl-neg-r4-g4-08",
+          "HEAD": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+          "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+          "git_switch_actual_exit": 0,
+          "git_stdout": "",
+          "git_stderr": "Switched to a new branch 'feature/pvg/mod-0230-acl-neg-r4-g4-08'\n",
+          "clean_including_ignored": true,
+          "status": "",
+          "source_or_runtime_started": false,
+          "old_failed_areas_touched": false,
+          "commit_push_PR": false
+        },
+        "resolved_provenance": {
+          "kind": "completed_operation",
+          "managed_stage_from_tool": "completed",
+          "managed_operation_id": "6ac05a28-a571-4541-ad10-d45451f5b5de",
+          "correction_receipt": null,
+          "managed_process_exit": null,
+          "managed_process_exit_exposed": false,
+          "git_switch_actual_exit": 0
+        }
+      },
+      "tracked_files": 27163,
+      "physical_files": 27164,
+      "physical_directories": 4681,
+      "recorded_full_RAW_map_equal_helper_except_git": true,
+      "effective_input_count": 546,
+      "declared_direct_count": 67,
+      "reader_project_roots": [
+        "services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/",
+        "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/",
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/"
+      ],
+      "reader_ancestor_snapshot": [
+        {
+          "ordinal": 1,
+          "directory": "C:/",
+          "attributes": 22,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 2,
+          "directory": "C:/Users",
+          "attributes": 17,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 3,
+          "directory": "C:/Users/epenc",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 4,
+          "directory": "C:/Users/epenc/.codex",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 5,
+          "directory": "C:/Users/epenc/.codex/worktrees",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 6,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 7,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 8,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 9,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services/Diten.Building.Blocks",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 10,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 11,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services/Diten.Building.Blocks/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 12,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 13,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services/Diten.PvgService",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 14,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services/Diten.PvgService/src",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 15,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Api",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 16,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Application",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 17,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Domain",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 18,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Infrastructure",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 19,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services/Diten.PvgService/src/Diten.PvgService.Persistence",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 20,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services/Diten.PvgService/tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        },
+        {
+          "ordinal": 21,
+          "directory": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r4-g4-08/ERP-vNext-git/services/Diten.PvgService/tests/Diten.PvgService.Api.Tests",
+          "attributes": 16,
+          "present_named_build_metadata": []
+        }
+      ],
+      "private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08",
+      "private_output_observation": {
+        "exists": false,
+        "scope": "file-only planned path"
+      },
+      "argv_and_environment_status": "Planned contract from unchanged R3 arguments; fresh tool/cache/profile evidence pending",
+      "child_env_delta": {
+        "DOTNET_ROOT": "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE": "true",
+        "NUGET_UPDATE_PACKAGE_LAST_ACCESS_TIME": "false",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+        "DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "MSBUILDNOINPROCNODE": "1",
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "NUGET_PACKAGES": "C:/Users/epenc/.nuget/packages",
+        "DITEN_TEST_MONGOD": "C:/Users/epenc/Documents/Codex/2026-09-29/https-github-com-bestepullukcu-alt-erp/work/ERP-vNext-main/.tools/mongodb/mongodb-win32-x86_64-windows-7.0.43/bin/mongod.exe",
+        "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+        "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+        "TEMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08/tmp",
+        "TMP": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08/tmp",
+        "DOTNET_CLI_HOME": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08/dotnet-home",
+        "NUGET_HTTP_CACHE_PATH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08/nuget-http-cache",
+        "NUGET_SCRATCH": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08/nuget-scratch"
+      },
+      "restore_argv": [
+        "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+        "restore",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "--configfile",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08/NuGet.Config",
+        "--source",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08/empty-feed",
+        "-p:RestoreAdditionalProjectSources=",
+        "-p:RestoreFallbackFolders=",
+        "--packages",
+        "C:/Users/epenc/.nuget/packages",
+        "--disable-parallel",
+        "-p:NuGetAudit=false"
+      ],
+      "stages": {
+        "red": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+            "--logger",
+            "trx;LogFileName=acl-neg08-red.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08/results/red"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08/results/red/acl-neg08-red.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08/results/red/acl-neg08-red.trx"
+        },
+        "restore-green": {
+          "build_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "build",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "--no-restore",
+            "--disable-build-servers",
+            "-c",
+            "Debug",
+            "-p:UseSharedCompilation=false",
+            "--nologo"
+          ],
+          "test_argv": [
+            "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+            "test",
+            "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+            "-c",
+            "Debug",
+            "--no-build",
+            "--no-restore",
+            "--disable-build-servers",
+            "--filter",
+            "FullyQualifiedName=Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+            "--logger",
+            "trx;LogFileName=acl-neg08-restore-green.trx",
+            "--results-directory",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08/results/restore-green"
+          ],
+          "classifier_argv": [
+            "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+            "-B",
+            "scripts/known_failures.py",
+            "check",
+            "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08/results/restore-green/acl-neg08-restore-green.trx",
+            "--suite",
+            "pvg-api"
+          ],
+          "actual_TRX_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4/neg08/results/restore-green/acl-neg08-restore-green.trx"
+        }
+      },
+      "fixture_count_expectation": "actual own fixture positive create/delete/finalAbsent",
+      "Mongo_count_expectation": 0,
+      "expected_named_target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+      "expected_assertion": {
+        "source_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "exact_LF": "                            Assert.True(\n                                (before.ControlFlags & ~autoInherited) == (after.ControlFlags & ~autoInherited) &&\n                                (!before.ControlFlags.HasFlag(autoInherited) || after.ControlFlags.HasFlag(autoInherited)),\n                                \"PVG_ACL_CONTROL_FLAGS_DIRECTION\");",
+        "line_F": 2010,
+        "identity": "same physical ControlFlags TrueException/marker on real pair",
+        "runtime_mutant_PDB_source_span": "REQUIRED: external actual execution/case binding measured before GO; runtime fields measured from each fresh build"
+      }
+    }
+  ],
+  "input_measurement": {
+    "manifest": {
+      "bytes": 48330155,
+      "sha256": "5f52f0edfc5623f708bbc0380eb00f7f03f759723b196f1347bb3ab2f3b9efea"
+    },
+    "proof": {
+      "bytes": 8486,
+      "sha256": "5e516b948f97ae4a11fa7e70f398502fbe1412a8990b108b8e9db7b0921caf73"
+    },
+    "outer_result": {
+      "bytes": 7286,
+      "sha256": "9a02fcea82d54b13e83662d28b3b0d906f220d24126541a9caf3ed3214999d5d"
+    },
+    "independent_result_review": {
+      "report": {
+        "bytes": 5445,
+        "sha256": "3e1675a87babda2d314a6e4199258fc9c40502bba6b8af2b456ab3bb7c9a476d"
+      },
+      "proof": {
+        "bytes": 41917,
+        "sha256": "25f399138ceb0abcae28656025664a58e3393fbaf28705394bc86f4e883a97ee"
+      },
+      "Root_adoption": "Root explicitly reported full UYGUN0/0/0 adoption; no independent verdict is issued by this builder"
+    }
+  },
+  "root_control_only_dated_helper_manifest": {
+    "bytes": 17503830,
+    "sha256": "e2b268040e29abccc6dd997d416691a7cbf01dacfd133db836805844ad0a9daa"
+  },
+  "reader_reconstruction_inputs": {
+    "normal_source": "docs/records/audits/2026-11/pvg-acl-neg-01/ACL-NEG-R4-REVIEW-CONTEXT-01.zip",
+    "member": "objects/d0be6e970dabac9f65077b0992a1bd6de36336fbb00d8adad2afa74f6c57687a",
+    "member_pin": {
+      "bytes": 17455819,
+      "sha256": "d0be6e970dabac9f65077b0992a1bd6de36336fbb00d8adad2afa74f6c57687a"
+    },
+    "helper_manifest_literal_pin": {
+      "bytes": 17503830,
+      "sha256": "e2b268040e29abccc6dd997d416691a7cbf01dacfd133db836805844ad0a9daa"
+    },
+    "scope": "normal d0be546 projection plus literal actual case/ancestor values; no 17.5MB helper annex"
+  },
+  "reader_expected_bytes": {
+    "bridge": {
+      "bytes": 2362290,
+      "sha256": "75d6428b87df06c1665352159e5b536f1f8c459ded5de4545f46f1582ace9c10"
+    },
+    "ancestors": {
+      "bytes": 41267,
+      "sha256": "5da5d57b378b183a3b2fda257f0684df13f3c32ed13c2673ecbef5230a051684"
+    }
+  },
+  "historical_R3_literal_matrix": {
+    "normal_source": "docs/records/audits/2026-11/pvg-acl-neg-01/ACL-NEG-R4-REVIEW-CONTEXT-01.zip",
+    "member": "objects/fcf0b5077ea00dcfc0fc573060b42c69660cb78e9907b55ee28d977cb016cfd4",
+    "bytes": 86791,
+    "sha256": "fcf0b5077ea00dcfc0fc573060b42c69660cb78e9907b55ee28d977cb016cfd4",
+    "scope": "Full original bytes and every nested historical field remain unchanged in carrier"
+  },
+  "case_spec": {
+    "normal_source": "docs/records/audits/2026-11/pvg-acl-neg-01/CASE-SPEC.json",
+    "blob": "2b3f97493f72e4dae8f2f3a1ecc41c4182445a6d",
+    "canonical": {
+      "bytes": 25474,
+      "sha256": "60f2102cec04189fad1bcd12de40e7148714c7dc19ca2fc100964eb1829e16aa"
+    }
+  },
+  "tool_pins": {
+    "portable_dotnet8": {
+      "path": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "bytes": 157480,
+      "sha256": "d20cc5cd62faf6a593a19149cb7b6ecd7d3ce7b06c19e6682767eb09e83ff6a2"
+    },
+    "native_pwsh": {
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+      "bytes": 301360,
+      "sha256": "2a6769a3330dc1084d0154bfde7d164ab750ca7f700f313f9d417c1be78b2233"
+    },
+    "DITEN_TEST_MONGOD": {
+      "path": "C:\\Users\\epenc\\Documents\\Codex\\2026-09-29\\https-github-com-bestepullukcu-alt-erp\\work\\ERP-vNext-main\\.tools\\mongodb\\mongodb-win32-x86_64-windows-7.0.43\\bin\\mongod.exe",
+      "bytes": 65378304,
+      "sha256": "4c77acf7b6dadc4222a00239bda820ad74e8ff7382e1069fd1e150a522ad5003"
+    }
+  },
+  "dated_file_only_environment": {
+    "receipt": {
+      "bytes": 1687783,
+      "sha256": "fb1a701d1f29270a4c95efa9ae9d829d9c6b8568a01d54b5212a8f685d8d93a3"
+    },
+    "started_utc": "2026-12-01T14:37:56.062519+00:00",
+    "finished_utc": "2026-12-01T14:38:08.844752+00:00",
+    "cache": {
+      "path": "C:\\Users\\epenc\\.nuget\\packages",
+      "files": 7578,
+      "bytes": 1325445325,
+      "directories": 5014,
+      "manifest_SHA256": "c53a8769a8212c1b97fcc1d36380a8e81e5577b36cb193be709a3fb1873a3ad8",
+      "matches_pinned_count_bytes_digest": true,
+      "stable_listing_size_mtime": true
+    },
+    "genuine_profiles": {
+      "USERPROFILE": "C:\\Users\\epenc",
+      "LOCALAPPDATA": "C:\\Users\\epenc\\AppData\\Local",
+      "APPDATA": "C:\\Users\\epenc\\AppData\\Roaming",
+      "SystemRoot": "C:\\WINDOWS",
+      "HOME": null
+    },
+    "Git_names_checked_without_logging_VALUEs": [
+      "GIT_CONFIG_COUNT",
+      "GIT_CONFIG_KEY_0",
+      "GIT_CONFIG_KEY_1",
+      "GIT_CONFIG_KEY_2",
+      "GIT_CONFIG_KEY_3",
+      "GIT_CONFIG_KEY_4",
+      "GIT_CONFIG_KEY_5",
+      "GIT_CONFIG_KEY_6",
+      "GIT_CONFIG_KEY_7",
+      "GIT_CONFIG_KEY_8",
+      "GIT_CONFIG_KEY_9",
+      "GIT_CONFIG_VALUE_0",
+      "GIT_CONFIG_VALUE_1",
+      "GIT_CONFIG_VALUE_2",
+      "GIT_CONFIG_VALUE_3",
+      "GIT_CONFIG_VALUE_4",
+      "GIT_CONFIG_VALUE_5",
+      "GIT_CONFIG_VALUE_6",
+      "GIT_CONFIG_VALUE_7",
+      "GIT_CONFIG_VALUE_8",
+      "GIT_CONFIG_VALUE_9",
+      "GIT_PAGER"
+    ],
+    "runtimeconfig": {
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.runtimeconfig.json",
+      "bytes": 790,
+      "sha256": "e19382339515417833c15ce346a6f5f3b4ec97257cb25f01769b466b8f61f556",
+      "matches_prior_declaration": true,
+      "runtimeOptions": {
+        "tfm": "net10.0",
+        "includedFrameworks": [
+          {
+            "name": "Microsoft.NETCore.App",
+            "version": "10.0.14"
+          },
+          {
+            "name": "Microsoft.WindowsDesktop.App",
+            "version": "10.0.14"
+          }
+        ],
+        "rollForwardOnNoCandidateFx": 1,
+        "configProperties": {
+          "System.Reflection.Metadata.MetadataUpdater.IsSupported": false,
+          "System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization": false,
+          "System.Runtime.TieredCompilation": true,
+          "System.Runtime.TieredCompilation.QuickJit": true,
+          "System.Runtime.TieredCompilation.QuickJitForLoops": true,
+          "System.Runtime.Loader.UseRidGraph": true,
+          "CSWINRT_USE_WINDOWS_UI_XAML_PROJECTIONS": false
+        }
+      },
+      "loaded_runtime_measured": false
+    },
+    "scope": "File-only dated snapshot. Old R3 matrix supplies unchanged tool pins only, never current case or runtime authority.",
+    "loaded_CLR_or_runtime_compatibility_measured": false
+  },
+  "future_phase_environment": "Repeat required phase checks; file-only snapshot is not future runtime compatibility or GO",
+  "version_argv_once_only": [
+    "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+    "--version"
+  ],
+  "offline_NuGet_Config_UTF8": "<configuration><packageSources><clear/></packageSources><fallbackPackageFolders><clear/></fallbackPackageFolders></configuration>",
+  "root_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4",
+  "root_private_output_file_observation": {
+    "utc": "2026-12-01T14:41:44.171003+00:00",
+    "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r4-g4",
+    "exists": false,
+    "scope": "file-only Path.exists; no creation or fresh environment claim"
+  },
+  "normal_source_count": null,
+  "normal_source_digest": null,
+  "normal_source_ordered_list": null,
+  "DoR_READY_commit": null,
+  "fresh_full_HIGH": null,
+  "registered_gate": null,
+  "source_preparation_GO": false,
+  "prepared_source_closure": null,
+  "Root_measurement_GO": false,
+  "SDK_test_source_mutation_performed_by_builder": false,
+  "limits": [
+    "Candidate metadata, not READY, source GO, runtime, or independent actual8 acceptance.",
+    "Actual CT input and file-only environment evidence are dated; loaded CLR/runtime compatibility and every future phase preflight remain separate.",
+    "The two reader outputs have no matrix_SHA256 field. Mechanical SOURCE02 reader closure must use exact pinned bodies and matrix binding without inventing this field.",
+    "Normal N/digest differs from declared67. SOURCE02 read_order_66, both loops and physical27163 require explicit mechanical alignment."
+  ],
+  "Git_child_sanitizer_reference": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/R2-CHILD-ENV-PREFLIGHT.json",
+  "Git_child_sanitizer_receipt_binding": {
+    "bytes": 3433,
+    "sha256": "3ec2f524fd5e8d293d5751ad56f78d5b9041dfa794e3d18932e72f4e5fcf4d58",
+    "authority": "The single canonical Git_child_sanitizer_reference resolves this exact original receipt. Python375 and PowerShell702 Binding.env_receipt_sha256 must use this same digest. Dated file-only Git names are not a replacement.",
+    "normal_storage": {
+      "normal_source": "docs/records/audits/2026-11/pvg-acl-neg-01/ACL-NEG-R2-G2-REVIEW-CONTEXT-01.zip",
+      "normal_source_pin": {
+        "bytes": 2889858,
+        "sha256": "acc1449d347ed58787a55331b2a1cf28fa49cc35c2b3857939ff1e913c7b415b"
+      },
+      "member": "objects/sha256/3ec2f524fd5e8d293d5751ad56f78d5b9041dfa794e3d18932e72f4e5fcf4d58",
+      "member_CRC32": "f8902902"
+    }
+  },
+  "future_external_binding_contract": {
+    "status": "pending external records; immutable matrix remains a dated PLANNED snapshot",
+    "normal_source_ordered_list": "Root records the actual normal producer ordered path/mode/type/blob list, N and digest externally against exact final prompt and this matrix. Declared67 is not N. Sorted digest and actual ordered selection are separate bindings.",
+    "DoR_READY_commit": "A later real Root READY DoR/queue record binds this immutable matrix and final prompt externally. No READY commit must be inserted into this matrix, and this snapshot does not become READY retroactively.",
+    "fresh_full_HIGH": "A later fresh-context full HIGH reviews the exact final prompt plus one actual G4 normal pack. Its original report/proof and Root adoption are external records; no future review hash is embedded here or self-referenced.",
+    "registered_gate": "Root records actual registered require_decision/PQG exit0 externally for the completed prompt/normal package after the required review. No gate result is granted here.",
+    "prepared_source_closure": "After a separately bound PREPARATION_GO, the actual three-program/three-data freeze, full SOURCE02 diff/AST/import/readers and independent source review/Root adoption are external phase records. Their later identities are not literal pre-GO placeholders or matrix self-hashes.",
+    "phase_decisions": "Separate actual preparation-only PREPARATION_GO and later measurement-only MEASUREMENT_GO use strict decided R4 frontmatter and external exact prompt/matrix/prepared-manifest identities. Current false GO fields state this snapshot's lack of permission, not an instruction to rewrite the frozen matrix.",
+    "normal_N_digest": "Remain null and pending until the real normal producer. Mechanical readers must bind both actual order and path/blob digest, with the measured N in both loops.",
+    "authority_limit": "This candidate is metadata only. No source compatibility, subject runtime, READY, formal HIGH or dispatch approval is issued."
+  }
+}

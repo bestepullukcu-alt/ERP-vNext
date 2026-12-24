@@ -1,6 +1,7 @@
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Features.Account.Queries;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Domain.Repositories;
 using MediatR;
 
@@ -12,13 +13,16 @@ public sealed class GetAccountByIdHandler : IRequestHandler<GetAccountByIdQuery,
     private readonly IAccountRepository _accounts;
     private readonly IAccountExternalReferenceRepository _externalRefs;
     private readonly IAccountAttributeValueRepository _attributes;
+    private readonly IAccountVisibility _visibility;
 
     public GetAccountByIdHandler(
         ITenantContext tenant,
         IAccountRepository accounts,
         IAccountExternalReferenceRepository externalRefs,
-        IAccountAttributeValueRepository attributes)
+        IAccountAttributeValueRepository attributes,
+        IAccountVisibility visibility)
     {
+        _visibility = visibility;
         _tenant = tenant;
         _accounts = accounts;
         _externalRefs = externalRefs;
@@ -32,8 +36,15 @@ public sealed class GetAccountByIdHandler : IRequestHandler<GetAccountByIdQuery,
             return Response<AccountDetailDto>.Fail("Tenant context is required.", 400);
         }
 
+        // MOD-0149-FU02 — the scope BEFORE the load (503 for an unanswerable read-all holder, whatever the id); an
+        // account outside it answers exactly like a missing one.
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<AccountDetailDto>();
+        }
+
         var account = await _accounts.GetByIdAsync(tenantId, request.Id, cancellationToken);
-        if (account is null)
+        if (account is null || !await _visibility.CanSeeAccountAsync(tenantId, scope, account, cancellationToken))
         {
             return Response<AccountDetailDto>.Fail("Account not found.", 404);
         }

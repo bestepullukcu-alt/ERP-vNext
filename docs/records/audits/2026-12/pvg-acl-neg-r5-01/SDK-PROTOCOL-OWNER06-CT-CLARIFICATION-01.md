@@ -1,0 +1,9 @@
+# Karar: onay06 fd0 “query” kısaltmasının kapsamı
+
+2026-12-05 Asia/Baku. Root'un b915e99bb onay kaydındaki caller fd0 “query” kısaltması, kullanıcının açıkça onayladığı kanonik SDK-ACQUISITION-02-PROTOCOL-SCOPE-DECISION-01.md @cd639729b A satırının “mode sorgusu, set/restore veya REPL eklenmez” sınırını ifade eder. Aynı kaydın bağladığı hedef karar daha belirgindir; kullanıcının onayı o üç farkadır. Bu kısaltma mevcut onaylı read-only borrowed-handle geçerlilik sorgusunu yeni yasak hâline getirmez. Önceki owner06/METHOD06 baytları korunur; bu düzeltici kayıt açık ilişkiyi kurar.
+
+SOURCE17 HOST mevcut `_get_osfhandle(0)` guard'ı yalnız ödünç descriptor'ın OS handle geçerliliğini kontrol eder. Önceki mode'u öğrenmez veya değiştirmez; stdin baytını okumaz, fd0'ı çoğaltmaz/kapatmaz/yönlendirmez. CRT9 mevcut API'sidir. İki scope incelemesi mevcut HOST211–214 occupied-handle kontrolünü okuyup bunun mode/console dalı bilgisi vermediğini kaydeder. Source18 yazarı bu guard'ı koruyacaktır; böylece sonradan _dup/_pipe tahsisinin boş0 konumuna düşmesi riski fark edilmeden açılmaz. Gerçek native adım bu hazırlıkta yürütülmez.
+
+Caller için fd0 mode-query amaçlı _setmode(0,...) çağrısı, eski mode'u sorgulama/restore, byte read/write, dup/close/redirect veya stdin REPL yasaktır. A istisnası yalnız pinli CPython FileIO init'in closefd=False borrowed0 dahili O_BINARY etkisidir. Handler/console/buffering istisnası yoktur. Yeni API, yeni stdin işlemi veya yeni insan kapsam kararı türetilmedi; izinli18/10/8 ve owner06'nın diğer koşulları aynıdır.
+
+Root bu somut anlam düzeltmesini teknik yazara iletti. Mevcut geçerlilik guard'ını sırf geniş “query” yorumu yüzünden silmek onaylı minimal değişikliğe hizmet etmez. Source18'e bu kaydın exactbyte/SHA bağı eklenir. SDK02PLANNED/58row/statüler aynı; A2/GO02absent. Kaynak/native/SDK/probe/gate/push/PR/main yok; CT metadata yerel commit'tir.

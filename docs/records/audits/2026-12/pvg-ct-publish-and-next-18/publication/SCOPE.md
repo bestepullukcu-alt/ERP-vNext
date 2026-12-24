@@ -1,0 +1,7 @@
+# Publication record scope
+
+Exact user-requested c67e2236ce2d7b7ec358aa054668587367a8278f was normally pushed to the own CT branch. PUSH-RECEIPT.json is Root's actual remote/API observation; PR568 remains Ready/open/unmerged and main unchanged. No PR body/state/merge or force/main write was issued.
+
+SECURITY-REPORT.md, SECURITY-MANIFEST.json and SECURITY-FROZEN-FILES.json are unchanged selected copies from the external security snapshot, not a relocation of all raw evidence. The complete21-file scan snapshot and transitive receipts remain at C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-ct-publish-and-next-20261222-18/security, verified by their frozen bytes/SHA256. Names in SECURITY-FROZEN-FILES.json refer to that original external directory. Root verified21 current frozen artifacts before publication;162 inherited artifact rows and139 unchanged archives were verified by the separate scanning agent. No old archive was reopened.
+
+Sixteen local provenance and four metadata attribution warnings were retained and explicitly adopted by Root within this exact authorized publication scope; prior helper UNRESOLVED/scanner caps/binary limits are not cleared. The normal scanner's warning-only exit0 is not a universal secret, privacy, helper or CI PASS. ROOT-PUSH-GO.json records Root's narrow decision. New preparation records remain local; this publication receipt does not authorize another merge or code work.

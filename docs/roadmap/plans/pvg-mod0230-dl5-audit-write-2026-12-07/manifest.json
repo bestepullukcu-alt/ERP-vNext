@@ -1,0 +1,17 @@
+{
+  "kind": "artifact manifest",
+  "algorithm": "SHA-256",
+  "scope": "DRAFT-01.md and proof.json; manifest excluded from self-hashing",
+  "files": [
+    {
+      "file": "DRAFT-01.md",
+      "bytes": 18320,
+      "sha256": "ce6f56399bb8137ad739e1160cd36c7cd934444caa39eb4e5ab70f0c240046f3"
+    },
+    {
+      "file": "proof.json",
+      "bytes": 11660,
+      "sha256": "6f8e7d13b474787a75c2d8bfe0f8a4230bf93ab9a028408251096d4e00ba0199"
+    }
+  ]
+}

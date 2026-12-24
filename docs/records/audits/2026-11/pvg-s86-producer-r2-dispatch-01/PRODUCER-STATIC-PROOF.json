@@ -1,0 +1,74 @@
+{
+  "utc": "2026-11-26T09:16:04.369547+00:00",
+  "reviewer": "/root/pvg_s86_r2_review",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "P": "c77ddc0b14eacbdc6e97379d0bcea039aa7743a0",
+  "parent": "75c43758063e6e3f3bed927006e93bdfe42d4844",
+  "tree": "bf8cd3747060acf1859c692187ecbbdc1301ce38",
+  "blob": "ff5be167b4ea94c8e0d73538082d5de92cab598e",
+  "path": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1",
+  "sha256": "83ad4614ee4f99fb9d825aa833441fae4a33a9310f83622e862a0a936b226345",
+  "bytes": 95007,
+  "LF": 1642,
+  "CR": 0,
+  "BOM": false,
+  "branch": "feature/pvg/mod-0230-s86-producer-r2",
+  "worker_HEAD": "c77ddc0b14eacbdc6e97379d0bcea039aa7743a0",
+  "status": "",
+  "staged_paths": [],
+  "changed_paths": [
+    "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1"
+  ],
+  "checks": {
+    "candidate_equals_exact_Git_blob": true,
+    "candidate_equals_author_final": true,
+    "candidate_equals_WIP02": true,
+    "candidate_equals_writer_disk": true,
+    "parse_report_same_SHA": true,
+    "parse_report_errors_zero": true,
+    "parse_report_script_not_executed": true
+  },
+  "author_parse_report_sha256": "232dd2b4d3f7ece1aa45f7bfbde178d68aa699659a514aac5ff646ba2e82667d",
+  "author_parse_PowerShell": "7.6.9",
+  "reviewer_parser_or_producer_executed": false,
+  "final_full_source_lines_read": [
+    [
+      1,
+      420
+    ],
+    [
+      421,
+      850
+    ],
+    [
+      851,
+      1260
+    ],
+    [
+      1261,
+      1642
+    ]
+  ],
+  "review_scope": "all original seven, five R2 bindings, v3 entire lifecycle; source-only final verdict, no measured RED/GREEN",
+  "source_verdict": "UYGUN - static source only",
+  "open_findings_detected": {
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "other": 0
+  },
+  "reports": {
+    "STATIC-REVIEW.md": {
+      "sha256": "03c7d31b2cf43c66e8da50bf0c3be950bbf1b3e5305efc48265c71955194bef7",
+      "bytes": 10557
+    },
+    "INPUT-CHECK.md": {
+      "sha256": "ad8ad4e17354584171f524a64963546a743387690c784e5118f7719b1ff04449",
+      "bytes": 3339
+    },
+    "INPUT-PROOF.json": {
+      "sha256": "c11efbb48964daef6a82d5cccae621ac19b30a52da5ec13262a059da6f3de133",
+      "bytes": 4917
+    }
+  }
+}

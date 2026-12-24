@@ -1,0 +1,8 @@
+E4: read returned data=yes
+E4: outbox row before dispatch: Id=4eea1991-9f51-49fe-ae35-11196d9e37e4 Status=PendingV2 Operation=Read Outcome=Succeeded EventName=fu03.dl4-e4.sample-read EntityType=Fu03Dl4E4Sample
+info: System.Net.Http.HttpClient.Diten.CentralAudit.LogicalHandler[100] Start processing HTTP request POST http://localhost:5057/api/internal/audit/append
+info: System.Net.Http.HttpClient.Diten.CentralAudit.ClientHandler[100] Sending HTTP request POST http://localhost:5057/api/internal/audit/append
+info: System.Net.Http.HttpClient.Diten.CentralAudit.ClientHandler[101] Received HTTP response headers after 71.1235ms - 202
+info: System.Net.Http.HttpClient.Diten.CentralAudit.LogicalHandler[101] End processing HTTP request after 81.9985ms - 202
+E4: dispatcher pass delivered=1
+E4: outbox row after dispatch: Id=4eea1991-9f51-49fe-ae35-11196d9e37e4 Status=Delivered Attempts=1 LastError=BsonNull

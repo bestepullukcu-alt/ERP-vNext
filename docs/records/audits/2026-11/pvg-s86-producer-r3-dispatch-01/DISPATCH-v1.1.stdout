@@ -1,0 +1,11 @@
+PQG RAPORU v1
+prompt-sha256: 2e465a49ecb7c47b99d54fb855ab2e65ffcd993b233827d9edab0af548ef333c
+kip: DAĞITIM DENETİMİ
+wp: WP-0230-S86-PRODUCER-01-R3 · prompt PVG-WP-0230-S86-PRODUCER-01-R3-P v1.1 · risk HIGH · sınıf yönetişim
+kaynak-paketi-sha256: 4ec97434051323a00b89136da1efa40d3010fcc671f7444844e9f49f6eef1f9d · 67 dosya
+BİLGİ sözleşme: 2 alıntı Expected HEAD'de birebir denetlendi
+BİLGİ kuyruk: DAĞITILABİLİR WP-0230-S86-PRODUCER-01-R3: READY
+BİLGİ YÜRÜRLÜK: yerel origin/main 85e3b1eeca0e04c8089604cb04f85c1227b2c7a8 — kayıtlı
+sonuç: geçti
+çıkış: 0
+rapor-sha256: 38fbe86b41099ab702df1f51a983e47c6f432b088bfad9a206bf2ad753e5fdf9

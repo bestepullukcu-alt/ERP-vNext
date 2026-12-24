@@ -1,0 +1,99 @@
+{
+  "recorded_at_utc": "2026-12-22T09:37:56.920472+00:00",
+  "pr": 568,
+  "verified_pr_head": "acee50ebbc90208a82eb6c303ef55a9d838ddad6",
+  "tested_merge_commit": "fa1a0575d9825bc66204444c5e8e8a184bc27c9d",
+  "guard_sha256": "e247020199034becd85baa1d86ac58cec3e814aadef9adca3c4259b351ea49b4",
+  "checks_success": 40,
+  "workflows_success": 7,
+  "pvg_success": 5,
+  "architecture": {
+    "failed": 0,
+    "passed": 261,
+    "skipped": 0,
+    "total": 261,
+    "start_line": 2893,
+    "end_line": 2900
+  },
+  "zip": "CI-VERIFIED-20261222-01.zip",
+  "zip_sha256": "1d5e6e2e02e4e115481fedae69e40d164f57165bdc55e5063d69bb03be7d77b4",
+  "zip_bytes": 117948,
+  "entries": 15,
+  "files": [
+    {
+      "path": "CI-SNAPSHOT-H1-11.json",
+      "bytes": 19401,
+      "sha256": "74ff09bfe5232dbabb935840ddeea5ddcfe47fbba19d99f671810520d6d38562"
+    },
+    {
+      "path": "PR-UPDATE-H1.json",
+      "bytes": 362,
+      "sha256": "722bae6820fa983f1ce2f1f5cbb85a9df3a40173f077feca592b780ac217eb29"
+    },
+    {
+      "path": "ROOT-PUSH-DECISION-H1.json",
+      "bytes": 920,
+      "sha256": "2e7c03612f613367b6da57a55c57902c3d5b535035ef377eadeb530e83c1f1bf"
+    },
+    {
+      "path": "WORKTREE-CLEANUP.json",
+      "bytes": 452,
+      "sha256": "d59e81744b752ada37b0f489fc01087ef7f5f4363568e0a85ca3bab5495fd057"
+    },
+    {
+      "path": "ci-h1/ARCHITECTURE.log",
+      "bytes": 1038,
+      "sha256": "9e9800f6e038205b3d47f4422685d7cc75f7359ca5cad547ec9926d6d66df6eb"
+    },
+    {
+      "path": "ci-h1/PHASE1-JOB.log",
+      "bytes": 692256,
+      "sha256": "47744f47ec8081e54da7107e18c81e0993e03f8a01b75d74d5b4ac7e885cff7d"
+    },
+    {
+      "path": "ci-h1/PHASE1-RECEIPT.json",
+      "bytes": 1281,
+      "sha256": "1c8e290e95602bce002be035d6b8c11be5c2abb09595b24ba64e8c5397e282b8"
+    },
+    {
+      "path": "ci-h1/TESTED-TREE-BINDING.json",
+      "bytes": 1195,
+      "sha256": "721eaf3cfded40d0e097e3dc5345992aea973992fd84ccfa38b98009959dac49"
+    },
+    {
+      "path": "ci-h1/tested-tree/DocsPathGuardTests.cs",
+      "bytes": 37538,
+      "sha256": "e247020199034becd85baa1d86ac58cec3e814aadef9adca3c4259b351ea49b4"
+    },
+    {
+      "path": "ci-h1/tested-tree/phase1-gates.yml",
+      "bytes": 2788,
+      "sha256": "c5e112e8416dd112401a71241306332173690a5c3cd53bed1bf5bfb0b75357fa"
+    },
+    {
+      "path": "ci-h1/tested-tree/run_phase1_gates.sh",
+      "bytes": 20807,
+      "sha256": "9a5886dae1494672597b12101d8b926e88ad7034c244cfeab0f50adaa436ddd1"
+    },
+    {
+      "path": "code-review/CI-ADDENDUM.md",
+      "bytes": 5365,
+      "sha256": "f50c9d9df1144843aec216476bf128059e0d8e7483cb7bc5ceb1a53c310eb1ae"
+    },
+    {
+      "path": "security/final-acee50eb/FROZEN-FILES.json",
+      "bytes": 2726,
+      "sha256": "16328eca31eade155c220f1cf40d7f770967bfec4d8b1485f5eb23501e4e4d32"
+    },
+    {
+      "path": "security/final-acee50eb/REPORT.md",
+      "bytes": 5882,
+      "sha256": "8468c22e10fc3673d1300372644befbf0b127e647759fa9153789a49041d76e9"
+    }
+  ],
+  "all_member_bytes_verified": true,
+  "raw_line_endings_preserved_inside_zip": true,
+  "source_code_changed_after_ci": false,
+  "automatic_ACCEPTED_or_module_done": false,
+  "next_metadata_revision_ci": "not preclaimed; normal PR CI must finish on final published head"
+}

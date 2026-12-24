@@ -94,7 +94,7 @@ public sealed class AccountActiveContactsTests
         w.Link(a, w.Contact("Dr 5"), deleted: true);
 
         var count = Assert.Single((await w.List(new GetAccountListQuery(null, 1, 25))).Data!.Items).ActiveContactCount;
-        var rows = (await new ListContactsForAccountHandler(TenantCtx(), w.Accounts, w.Contacts, w.Links)
+        var rows = (await new ListContactsForAccountHandler(TenantCtx(), w.Accounts, w.Contacts, w.Links, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance)
             .Handle(new ListContactsForAccountQuery(a), default)).Data!;
 
         Assert.Equal(rows.Count(r => !RelationshipLifecycle.IsClosed(r.Status)), count);
@@ -458,7 +458,7 @@ public sealed class AccountActiveContactsTests
             });
 
         public Task<Response<PagedResult<AccountListItemDto>>> List(GetAccountListQuery q)
-            => new GetAccountListHandler(TenantCtx(), Accounts, AccountAssignments, Models, Nodes, Links, Contacts).Handle(q, default);
+            => new GetAccountListHandler(TenantCtx(), Accounts, AccountAssignments, Models, Nodes, Links, Contacts, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance).Handle(q, default);
 
         public GetMyAccountsQueryHandler MyAccounts()
             => new(TenantCtx(), new TestCallerScope(Me), ResourceAssignments, Nodes, Models, AccountAssignments, Accounts, Links, Contacts);

@@ -1,0 +1,159 @@
+{
+  "purpose": "Historical source and file analysis only. No new native or runtime acquisition.",
+  "actor": "/root/pvg_acl_neg_r1_preparation_recovery_01",
+  "requested_model_effort": "gpt-6.2-astra/high",
+  "actual_model_effort": "unknown",
+  "sources": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\neg01\\observer-red\\events.jsonl",
+      "bytes": 123399,
+      "sha256": "c9b046a92ef8fb2df28aafd888e067f158b0df42db65fdf93cb13a90ce2f2284"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\neg01\\observer-red\\first-observer-error.json",
+      "bytes": 5776,
+      "sha256": "48f24d143e64f86188eb01bf7f92b1743124c9873bf436674799e24e9b919c50"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\neg01\\observer-red\\capture.json",
+      "bytes": 24825,
+      "sha256": "c66602b9dcac913bd7a4f9d712a0bd442ef66331d7406b16eaf34e8cd9097551"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\observe-case.ps1",
+      "bytes": 50957,
+      "sha256": "5ee3fcdcbc8ba82f579af93d0c7aec1eb7d32183c788b705531a874bbfbe06f3"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\run_matrix.py",
+      "bytes": 47909,
+      "sha256": "d97abd5d6cc67d153cf699b7c232e8298ffdfa520e23eab45555df4bc1c98bda"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\runtime-launch-01\\measurement-handoff-01.json",
+      "bytes": 13583,
+      "sha256": "39dde6a330a8b0b39e06510a94432e14232014c675996f3b848e07dd6a50301d"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\runtime-01\\FIRST-UNEXPECTED-STOP-CORE.json",
+      "bytes": 2325,
+      "sha256": "95375c10aeb47cf627e12427079afb538dfc665e0d4248b5895dbfd8b05f2283"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\runtime-launch-01\\finished.json",
+      "bytes": 1026,
+      "sha256": "005de9aee11a7457f745da3799e303f1fa042e7dbbb6798ecc99b4f320ec149b"
+    }
+  ],
+  "times_utc": {
+    "query_start": "2026-11-30T11:01:49.2281526Z",
+    "query_end": "2026-11-30T11:01:49.3295665Z",
+    "last_refresh_context": "2026-11-30T11:01:49.3572134Z",
+    "parent_context": "2026-11-30T11:01:49.5388035Z",
+    "new_child_identity_context": "2026-11-30T11:01:49.5407301Z",
+    "acquisition_context": "2026-11-30T11:01:49.5428113Z",
+    "first_error_record_time": "2026-11-30T11:01:49.5597456Z",
+    "primary_exit_observation": "2026-11-30T11:01:49.5922401Z"
+  },
+  "observed_interval_ms": {
+    "CIM_query": 101.4139,
+    "query_end_to_acquisition_context": 213.2448,
+    "last_refresh_to_parent_context": 181.5901,
+    "acquisition_context_to_first_error_record": 16.9343
+  },
+  "calculation": "Subtract the exact seven-decimal UTC clock readings as integer 100 ns ticks and divide by 10000. These are wall-clock intervals, not measured CPU or native-call times.",
+  "event_rows": [
+    {
+      "line": 32,
+      "kind": "identity-input",
+      "utc": null,
+      "context_utc": "2026-11-30T11:01:49.3517150Z",
+      "callsite": "owned-refresh"
+    },
+    {
+      "line": 33,
+      "kind": "identity-input",
+      "utc": null,
+      "context_utc": "2026-11-30T11:01:49.3541286Z",
+      "callsite": "owned-refresh"
+    },
+    {
+      "line": 34,
+      "kind": "identity-input",
+      "utc": null,
+      "context_utc": "2026-11-30T11:01:49.3557302Z",
+      "callsite": "owned-refresh"
+    },
+    {
+      "line": 35,
+      "kind": "identity-input",
+      "utc": null,
+      "context_utc": "2026-11-30T11:01:49.3572134Z",
+      "callsite": "owned-refresh"
+    },
+    {
+      "line": 36,
+      "kind": "identity-input",
+      "utc": null,
+      "context_utc": "2026-11-30T11:01:49.5388035Z",
+      "callsite": "same-snapshot-parent"
+    },
+    {
+      "line": 37,
+      "kind": "identity-input",
+      "utc": null,
+      "context_utc": "2026-11-30T11:01:49.5407301Z",
+      "callsite": "new-child"
+    },
+    {
+      "line": 38,
+      "kind": "first-observer-error",
+      "utc": "2026-11-30T11:01:49.5597456Z",
+      "context_utc": "2026-11-30T11:01:49.5428113Z",
+      "callsite": "new-child"
+    },
+    {
+      "line": 39,
+      "kind": "actual-test-exit",
+      "utc": "2026-11-30T11:01:49.5922401Z",
+      "context_utc": null,
+      "callsite": null
+    }
+  ],
+  "identity": {
+    "parent": 30316,
+    "cimCreationTicks": "639316333087277560",
+    "rawCimCreationUtc": "2026-11-30T11:01:48.7277560Z",
+    "identityPrecision": "Full CIM UTC ticks; native/CIM microsecond comparison recorded separately",
+    "pid": 21668,
+    "image": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r1-01\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\bin\\Debug\\net8.0\\testhost.exe",
+    "name": "testhost.exe",
+    "creationUtc": "2026-11-30T11:01:48.7277560Z"
+  },
+  "native_receipt": {
+    "handlePinned": false,
+    "identityKey": "21668|639316333087277560|C:\\USERS\\EPENC\\.CODEX\\WORKTREES\\PVG-ACL-NEG-R1-01\\ERP-VNEXT-GIT\\SERVICES\\DITEN.PVGSERVICE\\TESTS\\DITEN.PVGSERVICE.API.TESTS\\BIN\\DEBUG\\NET8.0\\TESTHOST.EXE|30316",
+    "disposed": false,
+    "fullyValidatedAlive": false,
+    "disposeOwner": "registry",
+    "processCreated": false,
+    "associationId": "86498d924e52409d8e4468db99362d9a",
+    "primaryBorrow": false,
+    "disposeAttempts": 0,
+    "disposalError": null,
+    "handleClosedAfterDisposal": null
+  },
+  "error": {
+    "fqid": "ArgumentException",
+    "exception": "System.Management.Automation.MethodInvocationException",
+    "line": 325,
+    "message": "Exception calling \"GetProcessById\" with \"1\" argument(s): \"Process with an Id of 21668 is not running.\""
+  },
+  "limits": {
+    "testhost_native_exit_utc": null,
+    "row_capture_instant_within_query": null,
+    "native_call_start_end": null,
+    "per_activity_cost": null,
+    "first_error_time_means": "Timestamp creating ErrorRecord DTO prior to disk flush; not native exit, API-return or flush-completion time."
+  }
+}

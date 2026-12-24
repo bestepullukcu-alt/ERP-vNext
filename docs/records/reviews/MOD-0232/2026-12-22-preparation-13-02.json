@@ -1,0 +1,71 @@
+{
+  "schema": "pvg-mod0232-dl2-preparation-review-v1",
+  "revision": "revision-01",
+  "verdict": "UYGUN",
+  "reviewer": "/root/pvg_mod0232_prep_review_13",
+  "author": "/root/pvg_mod0232_preparation_13",
+  "requested_profile": "inherited",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "source_commit": "2aa0168a2cf0cf49820f58d85aba442e4d5f749b",
+  "source_pins_unchanged": 34,
+  "raw_git_sha256_byte_rechecked": 34,
+  "open_finding_count": 0,
+  "findings": [],
+  "closed_findings": [
+    {
+      "id": "F-01",
+      "severity": "low",
+      "status": "closed",
+      "file": "author/revision-01/DL2-PREPARATION.md",
+      "line": 34,
+      "closure_evidence": "Kullanıcı hazırlığı yetkilendirdi; dış author dizinini Root CT bu görevde belirledi. Root kaynak kökeni düzeltmesiyle eşleşir."
+    }
+  ],
+  "inputs": [
+    {
+      "file": "TEST-MATRIX.md",
+      "bytes": 17185,
+      "sha256": "6e3e1049ec4668747ef3b5b244302b4a6b8bdabae12040697ea7c85f02339d14"
+    },
+    {
+      "file": "DL2-PREPARATION.md",
+      "bytes": 5511,
+      "sha256": "4cceb7965a53261e1e2ee81d8de9e21ae311c361cefa73ebc51c4d6512566e6d"
+    },
+    {
+      "file": "REPORT.md",
+      "bytes": 3426,
+      "sha256": "6bda880ea5d8466fc16e50db1416d3e25b94080f68cb55efd3e42fe656c6ddb1"
+    },
+    {
+      "file": "SOURCE-PINS.json",
+      "bytes": 18488,
+      "sha256": "e0cca226da3d0680ba2230074175b31318e246991f37345f87367baa6f2ff4f4"
+    }
+  ],
+  "original_frozen_inputs_preserved": true,
+  "original_conditional_review_preserved": true,
+  "execution_authorized": false,
+  "formal_high_replacement": false,
+  "not_run": [
+    "install",
+    "restore",
+    "build",
+    "test",
+    "test-discovery",
+    "coverage",
+    "scratch",
+    "mutation",
+    "culture-platform-precondition",
+    "discovery",
+    "identity-preflight",
+    "normal-gate",
+    "READY",
+    "pack-approval",
+    "runtime",
+    "API",
+    "persistence",
+    "clinical-license-validation"
+  ]
+}

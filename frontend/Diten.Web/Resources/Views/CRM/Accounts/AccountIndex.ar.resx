@@ -131,4 +131,6 @@
   <data name="Error.account_logo_invalid" xml:space="preserve"><value>يجب أن يكون الشعار صورة PNG أو JPG أو GIF أو WEBP أو SVG.</value></data>
   <data name="Error.account_logo_too_large" xml:space="preserve"><value>الشعار كبير جدًا (256 كيلوبايت كحد أقصى).</value></data>
   <data name="Error.account_logo_conflict" xml:space="preserve"><value>اختر إما شعارًا جديدًا أو إزالة الشعار، وليس كليهما.</value></data>
+  <data name="VisibilityNoTerritory" xml:space="preserve"><value>ليس لديك تعيين منطقة حالي، لذلك لا تُعرض أي سجلات. اطلب من مديرك أن يعيّن لك منطقة.</value></data>
+  <data name="VisibilityTenantWide" xml:space="preserve"><value>تعذّر تحديد نطاق شركتك (ليس لديك منصب أساسي، أو منصبك غير مرتبط بأي شركة، أو شركتك غير موجودة في البيانات الرئيسية، أو مجموعة شركاتك ليس لها بلد صالح)، لذلك تُعرض جميع سجلات المستأجر. اطلب من المسؤول لديك استكمال بيانات منصبك وشركتك.</value></data>
 </root>

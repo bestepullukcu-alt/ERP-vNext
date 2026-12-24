@@ -1,0 +1,9 @@
+# R4 erken staging — süreç sapması kaydı
+
+2026-11-26; yazar /root/pvg_s86_r2_writer; istenen inherited/high, fiilî unknown. Exact R4 v1.0 prompt DOĞRULA4: “CT WIPkapanışından sonra tek açıkPS1yoluyla stage”. Bu sıra şartını yanlış uyguladım: bağımsız tam WIP okuması ve CT WIP kapanışı henüz gelmeden tek izinli PS1 yolunu stage ettim. Bu, onaylı dosya/kod kapsamını genişletmeyen fakat gerçek bir temporal prosedür sapmasıdır. Commit'i bekletmek staging sırasındaki hatayı ortadan kaldırmaz.
+
+Gerçek stage çağrısı UTC saniyesi ayrıca kaydedilmedi. Alt/üst zaman tanıkları: gerçek Parser raporu2026-11-26T12:13:15.5727160Z'den sonra, tam staged blob okuma raporu2026-11-26T12:14:16.023250+00:00'dan önce. Gerçek işlem git add -- docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1; önce index boş ölçüldü. Tam staged pathset yalnız bu dosya; staged blob b1263ecddc4cbf136e8fe68c0ea1feff83c3266f/rawSHA2562ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba/104747B, entire disk ve immutable WIP ile eş. Unstaged diff boş ve staged diff-check0. Başlangıç/halen kod parent HEAD3e6926ce869d45e6ab35422f9ff62d114becb963. STAGED-WIP-01.json mevcut tanıktır; eski raporlar değiştirilmedi.
+
+Root, olayı gizlemek için index'i temizlememeyi; mevcut staged WIP kanıtını korumayı, bu kısa dış notu oluşturmayı ve sonraki index mutation/commit'i bekletmeyi istedi. Bu talimat uygulanıyor. Yalnız bu süreç notu yazıldı; staging geri alınmadı, başka index/ref/kod/metadata işlemi yapılmadı. Kod commit'i, producer/native/SDK/RED/Collect/Evaluate/runtime yürütülmedi. Kendi üretimime bağımsız kabul veya yeni insan onayı gerekçesi üretilmedi.
+
+Gelecekte bağımsız WIP kapanışı ve Root devamı gelirse aynı staged blob=disk=WIP bağı, HEAD ve tek pathset yeniden ölçülecek; önceki erken stage yokmuş gibi sunulmayacak. O zamana kadar STOP.

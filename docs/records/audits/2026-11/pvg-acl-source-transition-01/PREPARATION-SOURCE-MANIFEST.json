@@ -1,0 +1,188 @@
+{
+  "kind": "raw author/preparation audit archive, NOT the formal review ZIP",
+  "raw_archive": {
+    "path": "PREPARATION-RAW.zip",
+    "sha256": "439bac5d4e6dae4ca1758ae6da8521c59e2724663dcb567d68a1792c36e93ee5",
+    "bytes": 801953,
+    "entries": [
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/MANIFEST.json",
+        "sha256": "fb1b300315448e5c8ff92585e8cb845eebfbc0ceacf4af65829dda38fc5fc61b",
+        "bytes": 1533
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md",
+        "sha256": "11058b80f1b18760ba0c7fa08fb6ccb7d23a13d9da86fc02f1eb377b30ddf8ff",
+        "bytes": 36974
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/SOURCES.json",
+        "sha256": "17fd6625627e72e85fb04fd445ce8997b174a03d88f9f266c088bae833fdec41",
+        "bytes": 70595
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/execution/domains/pharmacovigilance/domain-config.md",
+        "sha256": "fbc8ba918e52bb42bfa810d577db953e68b2fd6b33dbe97f0466bf597aa35069",
+        "bytes": 45189
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+        "sha256": "dc9f8563644e74636301574fbda7f3570b6ab441d892aa9c8a4dad26e2c2708e",
+        "bytes": 518832
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/METADATA-DRAFT.patch",
+        "sha256": "0055264fbc0d96d70783570279bb11d1592577529036008ca78ff299a01172e2",
+        "bytes": 100645
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/READER-REPORT.md",
+        "sha256": "1e47ef2dcaeaf17a30cbfc92ed22d143e388b2188003e31d8ad1721fe4bdae24",
+        "bytes": 15415
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/SOURCE-MAP.json",
+        "sha256": "e27aa3901fc7e6267c430a917d4050c61a331de52a58ac27f81ca39628084b32",
+        "bytes": 47302
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/MANIFEST.json",
+        "sha256": "8504a6426ef2b9e7e23d12bf73b955777b5d4935446c2d9d24462c0cdc822d09",
+        "bytes": 2737
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/01-TO-02-DRAFT.patch",
+        "sha256": "98b7ed1ecc90de7d256dd6ec32bce1e3b1a8f803487524d932d3b8ac378e40f3",
+        "bytes": 60718
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/DRAFT/docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md",
+        "sha256": "4d6ffc35a8997a6c24a16af4a37c153dcd176e5c388aace71aa6f80c8ff57abb",
+        "bytes": 39013
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/DRAFT/docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/SOURCES.json",
+        "sha256": "26d564f9a3d2eb98c7f29c55ed2cb93e98be8eb3459dbddd224d09ea7d61d606",
+        "bytes": 72432
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/DRAFT/execution/domains/pharmacovigilance/domain-config.md",
+        "sha256": "89ff73f4142b49e5cc586405190ed2ac06f714a52cfee05d6f7373f553d08f55",
+        "bytes": 47228
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/DRAFT/execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+        "sha256": "8d58e38f17de67c249d74de0b9fde8d883101dec62e8c4f6101ebb6b32897d01",
+        "bytes": 521631
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/DRAFT-TO-PROMOTION.patch",
+        "sha256": "2efa09a4c4cc78d2942343b289f248d373f2f0727fa28900e1fb5708c355610d",
+        "bytes": 34648
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/PROMOTION-CANDIDATE/docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md",
+        "sha256": "8a610bbdb5d0e5da06b39dc630389f831f0114608316ae793518c70bfa02eb3b",
+        "bytes": 39284
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/PROMOTION-CANDIDATE/docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/SOURCES.json",
+        "sha256": "e345f4be781e4bc004f60083b69fd0033b71e1ead5094662acfbeb013701878f",
+        "bytes": 72934
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/PROMOTION-CANDIDATE/execution/domains/pharmacovigilance/domain-config.md",
+        "sha256": "97f04060ab3c59b28c8fdfd0737f2c890cf6df591fa1e66df2732da8e0228ae9",
+        "bytes": 47400
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/PROMOTION-CANDIDATE/execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+        "sha256": "580a13f88a6a4ac273aed1d3701ab1dab157a5a58d20ba4b09a383bef2882473",
+        "bytes": 521890
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/READER-REPORT.md",
+        "sha256": "d2805fdc11ff56b96ad5b3d26dfb548d14d0f0430a0f4d28ac8a5e19a73949b9",
+        "bytes": 7062
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/SOURCE-MAP.json",
+        "sha256": "ac38d803f03324c3612c5174e7baa7fe2d897f0c265909a0a169e268d000ac9a",
+        "bytes": 23841
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-DISPATCH-ROUTE-REVIEW.proof.json",
+        "sha256": "82e6c3b1ff30d0d2db7cdf60054a7818ab9309e21654014f58ee6415b489834c",
+        "bytes": 13043
+      },
+      {
+        "path": "ACL-WINDOWS-TEST-METHOD-PLAN-01.source-pins.json",
+        "sha256": "bf959e19588431f95eb0f35ae08fcabd4d6a1383124812338d0d288164b24c1d",
+        "bytes": 98762
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-01.proof.json",
+        "sha256": "6a06bc8885f6616c491ba260bcf02ef2081a449cd2fa8eb61888ab47cef4e228",
+        "bytes": 21314
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-02.proof.json",
+        "sha256": "da0dba54c4e84f8a17bf00a41fcc21ad152260e915cc5e1b8e01fbcf4067b8c1",
+        "bytes": 12331
+      }
+    ]
+  },
+  "standalone_copies": [
+    {
+      "external_original": "ACL-SOURCE-TRANSITION-DISPATCH-ROUTE-REVIEW.md",
+      "repository_copy": "ACL-SOURCE-TRANSITION-DISPATCH-ROUTE-REVIEW.md",
+      "sha256": "76fa0f16365885d207758ccfcba7b2aaca0d8e9a7898b36fc1424913c54235d9",
+      "bytes": 8244
+    },
+    {
+      "external_original": "ACL-WINDOWS-TEST-METHOD-PLAN-01.md",
+      "repository_copy": "ACL-WINDOWS-TEST-METHOD-PLAN-01.md",
+      "sha256": "ae76f0c6726cc9f6f20d46dd56cf69d6dc250387e1cb646888ffd41b6c86cc61",
+      "bytes": 9595
+    },
+    {
+      "external_original": "ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-01.md",
+      "repository_copy": "ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-01.md",
+      "sha256": "7c3d21a0478d197d74f824a66fffa8db54d130c9192db6d3495e890999fccdda",
+      "bytes": 7566
+    },
+    {
+      "external_original": "ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-02.md",
+      "repository_copy": "ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-02.md",
+      "sha256": "c712055498d1a545794febfcd55a2b6c890ba3311f0af40f2384ae161d63ae96",
+      "bytes": 6827
+    },
+    {
+      "external_original": "ACL-SOURCE-TRANSITION-PACK-01/READER-REPORT.md",
+      "repository_copy": "DRAFT-01-READER-REPORT.md",
+      "sha256": "1e47ef2dcaeaf17a30cbfc92ed22d143e388b2188003e31d8ad1721fe4bdae24",
+      "bytes": 15415
+    },
+    {
+      "external_original": "ACL-SOURCE-TRANSITION-PACK-02/READER-REPORT.md",
+      "repository_copy": "DRAFT-02-READER-REPORT.md",
+      "sha256": "d2805fdc11ff56b96ad5b3d26dfb548d14d0f0430a0f4d28ac8a5e19a73949b9",
+      "bytes": 7062
+    },
+    {
+      "external_original": "ACL-PREP-FETCH-01.json",
+      "repository_copy": "ACL-PREP-FETCH-01.json",
+      "sha256": "1941fd0730ab1fa9c0538e28a9b5fcddb6c21f50d59366e8c6f6cba9a3aa39d0",
+      "bytes": 390
+    },
+    {
+      "external_original": "ACL-EXISTING-MONGO-BYTES-01.json",
+      "repository_copy": "ACL-EXISTING-MONGO-BYTES-01.json",
+      "sha256": "26a640483aa96b1a9e551106c1721dcd0d23be1151045a4339a1072d736a2d1d",
+      "bytes": 448
+    }
+  ],
+  "source_inputs_root_commit": "11bbb833150bd7f46f92dc8e980a6411b669f1bd",
+  "canonical_four_metadata_unchanged_by_this_commit": true,
+  "formal_review_archive": false
+}

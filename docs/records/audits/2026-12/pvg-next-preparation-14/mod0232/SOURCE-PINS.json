@@ -1,0 +1,411 @@
+{
+  "schema": "pvg-mod0232-cell-catalog-preparation-v1",
+  "status": "proposal-NONDISPATCH-no-code-authority",
+  "source_root": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "source_commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+  "requested_profile": "inherited",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "planned_rows_not_tests_PASS_or_coverage": {
+    "total": 81,
+    "P0": 53,
+    "P1": 28,
+    "existing_call_assertion_strengthening": 3,
+    "conditional_culture_witness_rows": 4
+  },
+  "method": "read-only source/assert comparison, raw Git blob/disk hash and documentation tooling; no product/test/checker execution",
+  "sources": [
+    {
+      "ref": "AG",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "AGENTS.md",
+      "git_blob_oid": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+      "raw_sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+      "bytes": 21989,
+      "utf8_lines": 310,
+      "read_scope": "full contract",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "REF",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/AGENTS-REFERENCE.md",
+      "git_blob_oid": "1a87abcf28765134c6c588fd08bc87dd99b3aa70",
+      "raw_sha256": "3100b83faa63f166c84595c92243e41edc8a5f1a54941f1548c2f20e8014379b",
+      "bytes": 20714,
+      "utf8_lines": 236,
+      "read_scope": "relevant hierarchy/structure sections",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "MT",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "git_blob_oid": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+      "raw_sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+      "bytes": 4760,
+      "utf8_lines": 65,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "SEC",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/security-jwt.md",
+      "git_blob_oid": "8693b95babf4a9741f472878037e58fa7b9aa752",
+      "raw_sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+      "bytes": 2882,
+      "utf8_lines": 55,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "GIT",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/git-safety.md",
+      "git_blob_oid": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "raw_sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "bytes": 5001,
+      "utf8_lines": 87,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "STYLE",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/code-style.md",
+      "git_blob_oid": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+      "raw_sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+      "bytes": 7831,
+      "utf8_lines": 238,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "DOC",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/docs-organization.md",
+      "git_blob_oid": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "raw_sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "bytes": 8891,
+      "utf8_lines": 159,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "XMC",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "git_blob_oid": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+      "raw_sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+      "bytes": 4057,
+      "utf8_lines": 68,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "REP",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/status-reporting-and-evidence.md",
+      "git_blob_oid": "463241d81c7776fbe9f788e72c890a104ea53abb",
+      "raw_sha256": "fa39202f1aca2ee171dedfc363d6653bf1a1cdb651603b2a15355140e4afacdd",
+      "bytes": 19325,
+      "utf8_lines": 265,
+      "read_scope": "relevant reporting/evidence boundaries",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "RO",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/workflows/read-only-audit.md",
+      "git_blob_oid": "34a5773d49879c5fb3590a2af5c8d10a81badc1e",
+      "raw_sha256": "c2dd5917201613243b37f9031614436c0ece9a8822ab9de131386b5e6e066b2c",
+      "bytes": 4039,
+      "utf8_lines": 119,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "P",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+      "git_blob_oid": "b6802eef35038df56970718f7c94444a235fb402",
+      "raw_sha256": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+      "bytes": 52813,
+      "utf8_lines": 741,
+      "read_scope": "gate,Failure Path,Test Expectations,DL2 and governance sections",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "DC",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "git_blob_oid": "d79d1431cda448137997c61a88072e83953d266e",
+      "raw_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "bytes": 51000,
+      "utf8_lines": 409,
+      "read_scope": "ownership/runtime sections",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "CP",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "execution/portfolio/delivery-capability-packs/DCP-004-pvg-urgent-w3-development-block.md",
+      "git_blob_oid": "b878c8acb64f76c1fd8d9e8d2d92c628560fea33",
+      "raw_sha256": "ac1d72618b24224976f2c2bef8b5937752247f98dc5957b950fa683350267a43",
+      "bytes": 68277,
+      "utf8_lines": 629,
+      "read_scope": "build/runtime/member boundaries",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "A",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/MeddraCodingApplicationContracts.cs",
+      "git_blob_oid": "3171ed8e14c301990c73288aae4f1b9e41e709a9",
+      "raw_sha256": "4c3c8b804ab6ccf81b3918bf5ba30204e432cda47d220fbf38dc5a78a0fd1ed0",
+      "bytes": 12998,
+      "utf8_lines": 343,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "S",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/InMemoryMeddraCodingApplicationService.cs",
+      "git_blob_oid": "c3c6555cbe1ba4d1ec484c62afa9cd6b0865c090",
+      "raw_sha256": "29da396dbcb77b1bfbc7387ea104dc8568982a00aa289abd72fe7b193156b88f",
+      "bytes": 5780,
+      "utf8_lines": 156,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "D",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/MeddraCoding/MeddraCodingDomainContracts.cs",
+      "git_blob_oid": "0e60f534242d66b15201eb8f02d9458e2b86da1b",
+      "raw_sha256": "fb57b1b76e1e200b0994c06fc704d99e5b2d728c3d5bfd835ce13196013d2186",
+      "bytes": 1674,
+      "utf8_lines": 53,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "T1",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingContractTests.cs",
+      "git_blob_oid": "b4af687942f81bb43361d7477beee515f443f9e9",
+      "raw_sha256": "deba5dd4118c6b2ba3d5f452f83c1aed5f1023e90766ca436e0238c2d45d7b4d",
+      "bytes": 15046,
+      "utf8_lines": 397,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "T2",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingInMemoryServiceTests.cs",
+      "git_blob_oid": "4642bf378494bd84e50d6aa8d41e2573c3796f23",
+      "raw_sha256": "f3324609c3536724ca4d7fbfcbd0db081d20e2062ddf175565e29b506c74d8b6",
+      "bytes": 19661,
+      "utf8_lines": 430,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "TP",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/Diten.PvgService.MeddraCoding.Tests.csproj",
+      "git_blob_oid": "f83e216c2a1e222716e1786edc67dad5e9589455",
+      "raw_sha256": "00689d64e1cf3fd684c2f8a376d5b8d7425bb088d326f44f0f843ea3229cdf34",
+      "bytes": 782,
+      "utf8_lines": 19,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "MATRIX13",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-TEST-MATRIX.md",
+      "git_blob_oid": "acda278124db311df5d9b8a8c024fe43424972ed",
+      "raw_sha256": "6e3e1049ec4668747ef3b5b244302b4a6b8bdabae12040697ea7c85f02339d14",
+      "bytes": 17185,
+      "utf8_lines": 123,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "PREP13",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DL2-PREPARATION.md",
+      "git_blob_oid": "20651091c2be867274f9f83c762061baed62e571",
+      "raw_sha256": "4cceb7965a53261e1e2ee81d8de9e21ae311c361cefa73ebc51c4d6512566e6d",
+      "bytes": 5511,
+      "utf8_lines": 34,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "REV13A",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/reviews/MOD-0232/2026-12-22-preparation-13-01.md",
+      "git_blob_oid": "0950dbc374c57061c898262b439011c8c942d06c",
+      "raw_sha256": "ace7ba46991074adff7763bfb2e02bdbcd464a97d5bd59507b6ee8cb637d4323",
+      "bytes": 9417,
+      "utf8_lines": 58,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "REV13B",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/reviews/MOD-0232/2026-12-22-preparation-13-02.md",
+      "git_blob_oid": "94fa7958d52e8c61ec1d86b7c733b64e9fd06b95",
+      "raw_sha256": "2d0567764926b936af16a4272a02ac14768f9962a3508492b499228f31300f32",
+      "bytes": 4554,
+      "utf8_lines": 34,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "REV13BJ",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/reviews/MOD-0232/2026-12-22-preparation-13-02.json",
+      "git_blob_oid": "123be49c747e33bc7801c9f7cd8155f9e50a4b8f",
+      "raw_sha256": "07abf4dcab626685ee94d61f45248e59023e1cf588c0f707c061cdd26395a7a1",
+      "bytes": 1987,
+      "utf8_lines": 71,
+      "read_scope": "header/closure",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "CLOSE13",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-13/REPORT.md",
+      "git_blob_oid": "db76a6819cfa1cb29191cbd2164d86bdea0ef697",
+      "raw_sha256": "aa870935742c072391d3a1411368d70b5bc0a4eb68e5e2ec31836546c798245f",
+      "bytes": 7673,
+      "utf8_lines": 44,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "PINS13",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-13/mod0232/SOURCE-PINS.json",
+      "git_blob_oid": "d4b2e2a07e57b4285e48a88d391abe97781f599c",
+      "raw_sha256": "e0cca226da3d0680ba2230074175b31318e246991f37345f87367baa6f2ff4f4",
+      "bytes": 18488,
+      "utf8_lines": 434,
+      "read_scope": "header and source-key comparison",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "DISP13",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-13/discovery/DISPOSITION.md",
+      "git_blob_oid": "560a5b9a14691bd282960ef51fcc660e3a343e31",
+      "raw_sha256": "acff38b5bbac86137437f82f6766bd4c6c0bab53254eadc1296d8ec4a3f42d27",
+      "bytes": 5528,
+      "utf8_lines": 35,
+      "read_scope": "MOD0232 discovery/context",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "DISC13",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-13/discovery/MOD-0232.txt",
+      "git_blob_oid": "57b5490332bf639541b318a597abd00615204979",
+      "raw_sha256": "6e006c9cc2fa99bd4ea13f33b5e7e4ce88dfdaa7076fc718b8a7cd4216448ff5",
+      "bytes": 76775,
+      "utf8_lines": 738,
+      "read_scope": "header/source/findings/missing/tail; ref body not independently interpreted",
+      "working_tree_CRLF_to_LF_equal": true,
+      "report_semantic_sha256_recorded": "ab40033ba618400547e472eb076f01dc6e954d73f8c49f7fdc372c355dfe7cf9",
+      "report_semantic_sha256_computed": "ab40033ba618400547e472eb076f01dc6e954d73f8c49f7fdc372c355dfe7cf9",
+      "report_semantic_matches": true,
+      "report_semantic_scope": "all preceding LF lines + final LF, excluding rapor-sha256 line"
+    },
+    {
+      "ref": "M1",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-05-MEDDRA-DECISIONS.md",
+      "git_blob_oid": "42497e08122c7cd379c84725ce49812a0211fe87",
+      "raw_sha256": "9caa34576d8d6e4caf421e56aa83163aecc1062e748bea253b8f4cdd5a11dcb1",
+      "bytes": 13581,
+      "utf8_lines": 67,
+      "read_scope": "planning direction; no new external research",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "ACCEPT",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "git_blob_oid": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "raw_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "bytes": 3867,
+      "utf8_lines": 38,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "DISP14",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/discovery/DISPOSITION.md",
+      "git_blob_oid": "76a81e7b3c849396ccc57cfa379278b47b39dcb0",
+      "raw_sha256": "1726231edfff87f460f1c13901e027ad4a4c29d192ad0188b53173d514d85f96",
+      "bytes": 4605,
+      "utf8_lines": 27,
+      "read_scope": "full",
+      "working_tree_CRLF_to_LF_equal": true
+    },
+    {
+      "ref": "DISC14",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/discovery/MOD-0232.txt",
+      "git_blob_oid": "f1d037906d3af166f3754b69b5b54af055f1c7ce",
+      "raw_sha256": "bc5ac535b5fb624d112822977382817ecf7f3b0a42c384b7c4c9ff9370951f3a",
+      "bytes": 76775,
+      "utf8_lines": 738,
+      "read_scope": "header/source/findings/missing/tail; 695 ref lines not independently interpreted",
+      "working_tree_CRLF_to_LF_equal": true,
+      "report_semantic_sha256_recorded": "06c4d6043e5748afcba4b09eedf25128fa154e18d280ca942369043fbebe79e6",
+      "report_semantic_sha256_computed": "06c4d6043e5748afcba4b09eedf25128fa154e18d280ca942369043fbebe79e6",
+      "report_semantic_matches": true,
+      "report_semantic_scope": "all preceding LF lines + final LF, excluding rapor-sha256 line"
+    },
+    {
+      "ref": "PARSER",
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/scripts/verify_module_id.py",
+      "git_blob_oid": "2ca25964b0adae45e31738dd532d51eada03d2c8",
+      "raw_sha256": "72d27f77dcf4aa6c40cf6bd6c44808fe79b15c9911f4cae835da637e0763368f",
+      "bytes": 55791,
+      "utf8_lines": 1065,
+      "read_scope": "report hash/parse_report lines only; not executed",
+      "working_tree_CRLF_to_LF_equal": true
+    }
+  ],
+  "outputs": [
+    {
+      "path": "CASE-CATALOG.md",
+      "raw_sha256": "cda483dad0b10276c8393fc42d8d7fdfa805082396f1364abfabb012614d5cf9",
+      "bytes": 36026,
+      "utf8_lines": 127
+    },
+    {
+      "path": "PREPARATION-DOR.md",
+      "raw_sha256": "091872df65494a5a90915292c490d33a61d7a7a5502a8613e226aa9078827d0f",
+      "bytes": 5757,
+      "utf8_lines": 47
+    },
+    {
+      "path": "REPORT.md",
+      "raw_sha256": "ad7150121dbbd315b855b44deaa0f6ca38d49adfdaa8ea4e2057a7c374358bfb",
+      "bytes": 6238,
+      "utf8_lines": 40
+    }
+  ],
+  "self_hash": "excluded to avoid circularity; four final file hashes delivered separately"
+}

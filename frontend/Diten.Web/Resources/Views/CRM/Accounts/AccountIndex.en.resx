@@ -131,4 +131,6 @@
   <data name="Error.account_logo_invalid" xml:space="preserve"><value>The logo must be a PNG, JPG, GIF, WEBP or SVG image.</value></data>
   <data name="Error.account_logo_too_large" xml:space="preserve"><value>The logo is too large (256 KB at most).</value></data>
   <data name="Error.account_logo_conflict" xml:space="preserve"><value>Choose either a new logo or removing the logo, not both.</value></data>
+  <data name="VisibilityNoTerritory" xml:space="preserve"><value>You have no current territory assignment, so no records are shown. Ask your manager to assign you a territory.</value></data>
+  <data name="VisibilityTenantWide" xml:space="preserve"><value>Your company scope could not be determined (you have no primary position, your position has no company, your company is not in master data, or your company group has no valid country), so all records of the tenant are shown. Ask your administrator to complete your position and company data.</value></data>
 </root>

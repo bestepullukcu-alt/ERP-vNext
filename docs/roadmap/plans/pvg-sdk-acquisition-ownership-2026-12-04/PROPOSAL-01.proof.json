@@ -1,0 +1,309 @@
+{
+  "schema": "PVG-SDK02-EARLY-OWNERSHIP-METHOD-PROPOSAL-01",
+  "prepared_utc": "2026-12-04T11:49:43.624382+00:00",
+  "date_context": "2026-12-04 Asia/Baku",
+  "author": "/root/sdk_pinned_document_transport_author_01",
+  "requested_model_effort": "Codex inherited",
+  "actual_model_effort": "unknown/unmeasured",
+  "status": "SCOPE_PROPOSAL_ONLY_NEW_HOST_PERMISSION_PENDING_NO_CODE_NO_GO",
+  "Root_provided_current_CT_commit": "200a690922d9ec758575925e68fd8031744f0c72",
+  "Git_verified_by_author": false,
+  "proposal": {
+    "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-OWNERSHIP-METHOD-PROPOSAL-01.md",
+    "bytes": 19208,
+    "sha256": "9355f1098afb8824efe6ca4669ad00bbdad617e7862402ec4d18d36b254b66a2"
+  },
+  "input_pins": [
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-DIALOGUE-REVIEW-02.md",
+      "bytes": 19452,
+      "sha256": "0c89c4b4ab276c0dd60e8876cd5e40186b29fd8840dc7fa630ec2149f7441c1a"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-HIGH-REVIEW-02.md",
+      "bytes": 14990,
+      "sha256": "89cc0825ce5b86e5049d8f503f7f858fec1a80dc0bce8bce0d003ebead47aff6"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-HOST-API-AVAILABILITY-01.json",
+      "bytes": 2119,
+      "sha256": "f880029fcbf79ff3fac3fed7a4f82c70b54418b8393f954a4fe72683bf8e23b0"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-HOST-LENGTH-PROBE-01.json",
+      "bytes": 643,
+      "sha256": "95801e122ac6c573253188a42a4bd7e1818b37c69ded63c883f19145c4e7e673"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-ROOT-USER-BASELINE-01.json",
+      "bytes": 1620,
+      "sha256": "2ad58f33c6c7ed16269ad8a845db0c6c5eb9b53fc66c795dc6796d82e91a7dc3"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-DNS-RETRY-SCOPE-PROPOSAL-01.md",
+      "bytes": 16261,
+      "sha256": "883dc46d99012edc16158910dcc79f1f2eb9d9d598162bef54186761c18b5060"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-COMMAND-DRAFT-07.txt",
+      "bytes": 70779,
+      "sha256": "10093cb4ba3fb4064844b73242aab624812b6d498b672150d97b6cf64721b62d"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-RETRY-OWNER-APPROVAL-02.md",
+      "bytes": 2547,
+      "sha256": "711771a120100245d4daddb1c7f9b5719c97029336790f90d64f122f4e7c473a"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-SUPPORT-WP-PLANNED-02.md",
+      "bytes": 1974,
+      "sha256": "184c301e914e1692f171342c7a82774259351f79c6fc182ec70ff8d28bdf504e"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-SOURCE12-HIGH-HOLD-CT-01.md",
+      "bytes": 4648,
+      "sha256": "f4f0c9934001be6af504aa948cea5711e688d2a97f3d6f4b1d61bcde330cad05"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/docs/guides/operations/control-tower-sop.md",
+      "bytes": 125497,
+      "sha256": "63be068c6d68048ea36f4a35d5395e3349c8aeb739777e9f00b38518a2443839"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/.antigravity/rules/docs-organization.md",
+      "bytes": 9050,
+      "sha256": "c9d363f5eb7275e5c0ccf460abaa6d03fb16f862d6cbb7f4df9711bdbca0cacb"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/sdk-repair-8.0.428-01/ACQUISITION-RESULT-01.md",
+      "bytes": 262,
+      "sha256": "d10d041fb98253dfb131093ffbeb19e0e74046d1c3d66e912be046e2d9ad1445"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/sdk-repair-8.0.428-01/ACQUISITION-RESULT-01.proof.json",
+      "bytes": 679569,
+      "sha256": "311465b4b68bdb9ddd7182f1478a1451d9034ca10bddd56c3c1bd739812bc708"
+    }
+  ],
+  "immutable_source12_and13_pins": [
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-SUPERVISOR-12.py.txt",
+      "bytes": 21592,
+      "sha256": "e747250ac8c8b37a4959a950795a5878ab8fe9f4fa9188e020bbf9352780c5a4"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-START-12.ps1.txt",
+      "bytes": 21984,
+      "sha256": "b999797704e8b6dfcde8e973c01c434039830ca8da07ef5b2fa05895f96f77f6"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-PAYLOAD-12.py.txt",
+      "bytes": 70779,
+      "sha256": "af4e03d27bc633afa3e5aa259acac60802daba21a1c78630c0f419e57a9319be"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-TRANSPORT-PREPARATION-12.json",
+      "bytes": 30429,
+      "sha256": "f93241ae288bff5a91fd6a7752def3e2bf8e54d99e4a90f42df9456db8290746"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-SOURCE-NOTE-12.md",
+      "bytes": 8357,
+      "sha256": "082d52942805506ccbac5ce809a2d3ea29911a1555fedfafe1a6cfea3acc965d"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-SUPERVISOR-13.py.txt",
+      "bytes": 18844,
+      "sha256": "4504f21615e63300be8ffc095137d67dfdf5413a52ab8b1a97c76c77c0e9f156"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-START-13.ps1.txt",
+      "bytes": 24848,
+      "sha256": "30bbfbb18ed09611959acb090801b12b79964654523f91e6279c1b30c33565b6"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-PAYLOAD-13.py.txt",
+      "bytes": 70766,
+      "sha256": "4dc0a802f383f7a0511287944e6b8cc0a9d8a9aa5c852975d3b319b828452a47"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-TRANSPORT-PREPARATION-13.json",
+      "bytes": 78279,
+      "sha256": "3743efe7779071d46fc5479346d8cb5a85200a367de2cbc7dfee2f53c6ccb989"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-02-SOURCE-NOTE-13.md",
+      "bytes": 9223,
+      "sha256": "2ad03438a6dfffb0f5ec1163f7f8114c9270a3967fe82db6f53d104751825b7f"
+    }
+  ],
+  "read_scope": {
+    "both_review02_MD": "full, exact provided hashes verified",
+    "owner02_WP02_RootHOW_record": "full",
+    "host_API_length_user_baseline_JSON": "full data read, commands/functions described there not executed by author",
+    "source13": "previously authored/read full supervisor/START/NOTE, current byte pins remeasured; no execution",
+    "SOP": "12.1/19.4 text read, full-file hash only, not full new semantic audit",
+    "docs_organization": "prior rule reads reused, current file hash",
+    "source07": "immutable document hash only this turn; operational checker unchanged",
+    "A1": "two originals read/hash;119 current host paths not rehashed"
+  },
+  "early_method_assessment": {
+    "existing_noJob_scope_solution_shown": false,
+    "reason": "Pending Start and failed Kill/Wait can reach normal guard Dispose/owner exit without actual Python close; infinite wait violates960; UNKNOWN is not lifecycle responsibility",
+    "single_selected_proposal": "private unnamed noninheritable KILL_ON_JOB_CLOSE host Job, creation-time JOB_LIST plus exact stdio HANDLE_LIST, narrow host typed interop",
+    "new_owner_permission_required": true,
+    "new_permission_already_granted": false,
+    "extra_SDK_attempts_requested": 0,
+    "owner02_single_slot_unused": true,
+    "Source14_created": false,
+    "Root13_HOW_interpretation_not_a_Job_or_compiler_permission": true
+  },
+  "Root_provided_primary_references": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-updateprocthreadattribute",
+      "claim": "JOB_LIST child-at-creation association Win10+/Server2016+; HANDLE_LIST inheritable listed handles/bInheritHandles true/no pseudo"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information",
+      "claim": "KILL_ON_JOB_CLOSE last-handle-close policy, ExtendedLimitInformation structure"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects",
+      "claim": "private/nested Job and TerminateJobObject design, not current-host acceptance"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/add-type?view=powershell-7.5",
+      "claim": "default source compilation in-memory assembly, not actual7.6.9 no-incidental-IO evidence"
+    }
+  ],
+  "reference_provenance": "Root supplied primary-doc readings and reviewer clarification; author no web/network; remote byte/hash not available and not invented",
+  "new_native_API_allowlist": {
+    "DLL": "existing OS kernel32.dll only",
+    "APIs": [
+      "CreateJobObjectW",
+      "SetInformationJobObject (ExtendedLimitInformation/KILL_ON_JOB_CLOSE only)",
+      "GetHandleInformation",
+      "SetHandleInformation",
+      "CreatePipe (stdio only)",
+      "InitializeProcThreadAttributeList",
+      "UpdateProcThreadAttribute (JOB_LIST,HANDLE_LIST only)",
+      "DeleteProcThreadAttributeList",
+      "CreateProcessW (one pinned Python, atomic Job at birth)",
+      "WaitForSingleObject (finite own process handle)",
+      "GetExitCodeProcess",
+      "QueryInformationJobObject (ExtendedLimitInformation/BasicAccountingInformation only)",
+      "TerminateJobObject (own private Job)",
+      "CloseHandle (owned set only)"
+    ],
+    "managed_support": "Marshal allocation/free, SafeHandle/streams/hash/time/UTF8 only typed interop/stdio resources; no arbitrary native entrypoints",
+    "excluded": [
+      "DuplicateHandle",
+      "OpenProcess(PID)",
+      "OpenJobObject",
+      "AssignProcessToJobObject late fallback",
+      "Job PID-list enumeration",
+      "CIM/process-tree kill",
+      "breakaway",
+      "ResumeThread/suspended alternative",
+      "LogonUser/CreateProcessAsUser/token mutation",
+      "SDK/native subject/CLR harness/F2V/AC45 work"
+    ]
+  },
+  "new_host_compilation_permission": {
+    "selected_candidate": "existing PowerShell built-in Add-Type for full visible typed host interop, in-memory host assembly compilation/load",
+    "explicit_new_permission_not_hidden_as_no_compilation": true,
+    "not_SDK_project_harness_compile": true,
+    "new_tool_package_compiler_download": false,
+    "incidental_temp_cache_output_absence_proven": false,
+    "scratch_permission_requested": false,
+    "IO_rule": "STOP/TBD until actual implementation/reference/no-external-compiler/no-incidental-write proof; no invocation or silent A2/temp expansion",
+    "ReflectionEmit_note": "Root suggested compiler-free Reflection.Emit/DefinePInvokeMethod possibility; briefly assessed as unproven, not executed/selected or silently substituted, no second recommendation"
+  },
+  "resource_set": {
+    "Jobs": 1,
+    "Job_name": null,
+    "Job_owner_handle_inherited": false,
+    "Job_flags": "KILL_ON_JOB_CLOSE only",
+    "Python_processes": 1,
+    "stdio_pipe_pairs": 3,
+    "normal_native_handle_set_max": 9,
+    "child_HANDLE_LIST_count": 3,
+    "Job_in_child_HANDLE_LIST": false,
+    "environment": "CreateProcessW lpEnvironment=NULL, normal genuine chosen parent, no RunAs/token/env/global change",
+    "disk_write_scope": "only original A2 allowed paths; no new helper/script/temp/log/cache/output",
+    "source_documents": "future preexisting full frozen readable interop/supervisor/source07 documents, exact paths/bytes/hashes before GO, fully visible independent+automatic review; no hidden source or encoded/split bypass"
+  },
+  "critical_proof_obligations": [
+    "Job exists/configured/query-verified/noninheritable and deadline bound BEFORE first Python",
+    "Exact inherited3 stdio, no inherited/duplicated Job handle alias delaying last close",
+    "JOB_LIST native association at birth, no uncontained create-and-assign window",
+    "Pending CreateProcess/final Job-close/SafeHandle/marshalling lifetime relationship proven by exact source/primary semantics, not asserted complete here",
+    "Actual process exit/EOF/raw/preservation for positive result, Job policy action separate from observations",
+    "ActiveProcesses0 sample does not prove no pending creation or actual pipe EOF",
+    "Normal/abnormal owner exit must leave kernel lifecycle responsibility, no early guard disarm with unbound resource",
+    "Unsupported/nested-denied/unknown -> STOP without breakaway/fallback/retry"
+  ],
+  "open_TBD": {
+    "atomic_birth_and_close": "Actual OS support/nested compatibility/normal-user API acceptance/layout/lifetime proof unmeasured",
+    "compilation_IO": "Actual7.6.9 Add-Type/reference/emit/temp/cache/external-process behavior not established; default in-memory docs insufficient; compiler call blocked until evidence",
+    "25k_full_source": "future exact command<25000UTF16 and full sources available to actual platform review; no safety rejection workaround",
+    "method_measurement": "if needed exact separate source/resource/budget/gates/RootGO; no unspecified probe/observer or extra SDK/DNS/A2 attempt permission",
+    "execution_gates": "new owner method decision; authority/plan/WP02 method revision; full source;2independent technical reviews;normal gate/DoR;current baseline;immutable GO;actual tool safety acceptance"
+  },
+  "unchanged_limits": {
+    "checker_seconds": 900,
+    "operation_reserve_seconds": 840,
+    "outer_seconds_including_kernel_compiler_setup": 960,
+    "example_STOP_final_release_seconds": [
+      950,
+      955
+    ],
+    "poll_control_max_seconds": 45,
+    "actual_command_UTF16_exclusive_cap": 25000,
+    "metadata_bytes": 2097152,
+    "checksum_bytes": 131072,
+    "binary_bytes": 536870912,
+    "tree_bytes": 2147483648,
+    "entries": 50000,
+    "single_entry_bytes": 268435456,
+    "reports_combined_bytes": 16777216,
+    "raw_and_wire_each_bytes": 16777216,
+    "free_bytes_min": 4294967296,
+    "A2": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/sdk-repair-8.0.428-02",
+    "SDK_SHA512": "cce1dc5cfb2c5b73ddd9d3658f6009deb85be3a58dbec44a6dfe3910bb32b044ad2fc6bb28c77aded70c73270a204d207fe790dcb82ffca6c7b42c1335b51c21",
+    "new_SDK_retries": 0,
+    "source07_operational_logic": "literal-only unchanged",
+    "selector_O1": "OPEN nonblocking diagnostic debt, not silently fixed, no success/retry",
+    "HIGH02_O2": "Root historical prompt provenance correction only",
+    "F2V_AC45": "OPEN; host containment Job is not nativeSDK/CLR/birth/harness acceptance proof"
+  },
+  "owner_decisions": [
+    {
+      "id": "host_Job_native_typed_interop",
+      "short_name": "yalnız-host-Job-sahipliği",
+      "state": "OPEN not granted",
+      "scope": "one combined narrow private host Job/atomic association/listed own-native-API/verified-no-extra-IO visible host typed compilation-load permission; not extra SDK attempt",
+      "yes": "gated future method preparation only, technical proofs/gates/actual acceptance not waived, no current GO",
+      "no": "method HOLD/noJob remains, no14/Job/compiler/acquisition; unused owner02 slot preserved"
+    }
+  ],
+  "actual_actions": {
+    "host_metadata_read_hash_helpers": true,
+    "new_outputs": 2,
+    "source14_Job_interop_code_written": false,
+    "Job_native_API_creation_test": false,
+    "AddType_compiler_assembly_load": false,
+    "acquisition_or_method_test_process_created": false,
+    "DNS_HTTP_web_network_identity": false,
+    "A2_GO_gate_Git_mutation": false,
+    "new_agents_or_reviewer_contact": false
+  },
+  "preparation_error": "One oversized document-authoring shell command failed Windows206 before start; no output/API/slot. MD then written directly with apply_patch and proof by short metadata command. Not acquisition execution/transport evidence.",
+  "observations": {
+    "A2_exists_at_preparation": false,
+    "source12_source13_unchanged": true,
+    "A1_original_report_pins_unchanged": true,
+    "OldSDK_W_B_SRC": "no writes performed; not entire-tree rehash"
+  },
+  "destination": "future-plan type; exact2 E preparation files per Root; no repo/queue/approval/WP record written"
+}

@@ -1,0 +1,410 @@
+{
+  "at_utc": "2026-12-23T10:06:02.324407+00:00",
+  "mode": "ci-current",
+  "pr": 568,
+  "pr_head": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+  "draft": false,
+  "state": "open",
+  "merged": false,
+  "local_head": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+  "head": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+  "checks": [
+    {
+      "id": 158489368938,
+      "name": "service-tests (devenablement-api)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368938",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368914,
+      "name": "service-tests (mg-tests)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368914",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368891,
+      "name": "service-tests (pvg-regpv-base)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368891",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368821,
+      "name": "service-tests (bb-central-audit)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368821",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368819,
+      "name": "service-tests (platform-eventing)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368819",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368787,
+      "name": "service-tests (auth-scr)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368787",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368786,
+      "name": "service-tests (bb-email)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368786",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368740,
+      "name": "service-tests (pvg-meddra-coding)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368740",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368736,
+      "name": "service-tests (mdm-api)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368736",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368635,
+      "name": "service-tests (pvg-api)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368635",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368608,
+      "name": "service-tests (auth-app)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368608",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368594,
+      "name": "service-tests (pvg-case-processing)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368594",
+      "started_at": "2026-12-23T10:05:50Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368527,
+      "name": "service-tests (procurement-api)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368527",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368511,
+      "name": "added-lines-scan",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012530/job/158489368511",
+      "started_at": "2026-12-23T10:05:06Z",
+      "completed_at": "2026-12-23T10:05:28Z",
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368453,
+      "name": "service-tests (bb-secrets)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368453",
+      "started_at": "2026-12-23T10:05:47Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368433,
+      "name": "web-js-tests",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012478/job/158489368433",
+      "started_at": "2026-12-23T10:05:07Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368400,
+      "name": "service-tests (platform-bgjobs)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368400",
+      "started_at": "2026-12-23T10:05:41Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368342,
+      "name": "service-tests (platform-app)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368342",
+      "started_at": "2026-12-23T10:06:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368166,
+      "name": "service-tests (safety-stock-calculation)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368166",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368097,
+      "name": "service-tests (platform-composition-guard)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368097",
+      "started_at": "2026-12-23T10:05:39Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489368005,
+      "name": "service-tests (inventory-tests)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489368005",
+      "started_at": "2026-12-23T10:05:08Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367968,
+      "name": "service-tests (safety-stock-read)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367968",
+      "started_at": "2026-12-23T10:05:34Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367887,
+      "name": "service-tests (es-e2e)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367887",
+      "started_at": "2026-12-23T10:05:06Z",
+      "completed_at": "2026-12-23T10:05:42Z",
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367876,
+      "name": "service-tests (supplychain-tests)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367876",
+      "started_at": "2026-12-23T10:05:07Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367841,
+      "name": "service-tests (pvg-signal-management)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367841",
+      "started_at": "2026-12-23T10:05:06Z",
+      "completed_at": "2026-12-23T10:05:34Z",
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367834,
+      "name": "service-tests (mg-itest)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367834",
+      "started_at": "2026-12-23T10:05:08Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367820,
+      "name": "service-tests (manufacturing-tests)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367820",
+      "started_at": "2026-12-23T10:05:07Z",
+      "completed_at": "2026-12-23T10:05:55Z",
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367819,
+      "name": "service-tests (planning-tests)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367819",
+      "started_at": "2026-12-23T10:05:06Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367811,
+      "name": "service-tests (safety-stock-policy-state)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367811",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367796,
+      "name": "service-tests (gateway)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367796",
+      "started_at": "2026-12-23T10:05:09Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367741,
+      "name": "service-tests (mdm-app)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367741",
+      "started_at": "2026-12-23T10:05:35Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367736,
+      "name": "service-tests (hcm-app)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367736",
+      "started_at": "2026-12-23T10:05:08Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367730,
+      "name": "service-tests (crm-app)",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367730",
+      "started_at": "2026-12-23T10:05:08Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367712,
+      "name": "service-tests (es-app)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367712",
+      "started_at": "2026-12-23T10:05:08Z",
+      "completed_at": "2026-12-23T10:05:59Z",
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367617,
+      "name": "phase1",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012554/job/158489367617",
+      "started_at": "2026-12-23T10:05:15Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367466,
+      "name": "ui-compliance",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012426/job/158489367466",
+      "started_at": "2026-12-23T10:05:07Z",
+      "completed_at": "2026-12-23T10:05:29Z",
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367449,
+      "name": "ci-selection-shadow",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012477/job/158489367449",
+      "started_at": "2026-12-23T10:05:08Z",
+      "completed_at": "2026-12-23T10:05:33Z",
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367220,
+      "name": "append-only",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012399/job/158489367220",
+      "started_at": "2026-12-23T10:05:07Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    },
+    {
+      "id": 158489367164,
+      "name": "service-tests (auth-acceptance-host)",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/51305012443/job/158489367164",
+      "started_at": "2026-12-23T10:05:01Z",
+      "completed_at": null,
+      "head_sha": "3667f798901349286c30664d6a4ea8bf67ffc3dd"
+    }
+  ],
+  "total": 39,
+  "counts": {
+    "queued": 15,
+    "in_progress": 17,
+    "success": 7
+  },
+  "retry_issued": false
+}

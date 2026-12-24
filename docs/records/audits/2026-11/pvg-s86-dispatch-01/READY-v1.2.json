@@ -1,0 +1,32 @@
+{
+  "wp": "WP-0230-S86-PRODUCER-01",
+  "utc": "2026-11-25T10:34:37.442086+00:00",
+  "from": "PLANNED",
+  "to": "READY",
+  "ct_decision": "bounded governance producer DoR complete; actual require and HIGH prompt gate still required before dispatch",
+  "worker": "C:/Users/epenc/.codex/worktrees/pvg-s86-producer/ERP-vNext-git",
+  "branch": "feature/pvg/mod-0230-s86-producer",
+  "expected_head": "ad6e4db44ceb719a9e822d50d96ebb50ad89b619",
+  "dirty_baseline": "clean",
+  "allowed_paths": [
+    "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1"
+  ],
+  "profile": "B",
+  "lane": "DEV/PVG-S86-PRODUCER",
+  "risk": "HIGH",
+  "ports": [],
+  "test_scope": "PowerShell parse only; no producer execution, build, tests, HTTP or runtime",
+  "prompt_sha256": "32a2c9f8eaebf1cc43acd0bae25b1fc10c3df59f30f5b69753bf2fd36e653cc8",
+  "source_pack_sha256": "812e732864bad557d8ef0ab221a48f8f0a9caf8dcab73b02dcbce47e9c9a77fe",
+  "historical44_rows_unchanged": true,
+  "producer_written": false,
+  "dispatch_passed": false,
+  "event": "same READY state, canonical discovery and new worker metadata HEAD; v1.2 preparation",
+  "supersedes_preparation": "READY-v1.1.json (v1.1 normal gate failed1; preserved)",
+  "frozen_queue_sha256": "67be43539b525626ccaff67ffa10125bf639972f5dadcb4f8a30785c90481ef8",
+  "independent_review": "PROMPT-REVIEW-v1.2.md (UYGUN; critical0/blocking0)",
+  "review_check_exit": 0,
+  "require": "first actual0 historical; same queue bytes; new normal gate will evaluate its own current history",
+  "normal_prompt_check": "v1.1 actual1; v1.2 not started",
+  "component_preflight": "real production git/sources/contract/authority/governance_paths/risk/discovery all zero problems; full gate not claimed"
+}

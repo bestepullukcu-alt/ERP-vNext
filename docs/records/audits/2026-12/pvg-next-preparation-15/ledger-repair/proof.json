@@ -1,0 +1,191 @@
+{
+  "refs": {
+    "MB": "de4e93f3b39cae02cfb2f1d9056a54d36c1c9b33",
+    "BC": "bc265624e9b554fe3e6169cee5a8269a6d1c5a34",
+    "B": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+    "H": "6d9a119ed58020966b0c47117a6993bf1102b1b8"
+  },
+  "path": "execution/approvals/reviews.tsv",
+  "inputs": {
+    "MB": {
+      "sha256": "4905307cbfc80fa4c41ca54797710f3f06c3f1b057e97cfa932e84412965cdaf",
+      "bytes": 245502,
+      "CRLF": 8,
+      "LF": 549,
+      "rows_including_header": 549,
+      "data_rows_excluding_header": 548,
+      "LF_normalized_sha256": "4b47a7298d359fb495b1b54d9c0fdd05158773714f05be905094c5adf58391da",
+      "git_blob": "8d5bcaa11b4dd5ad46eaef80f347b1e0cd4e079e"
+    },
+    "BC": {
+      "sha256": "5f21a9cac7fefde1ebc1ae400b5b89e104bf1f6dbc7a408f8f28f4803298db56",
+      "bytes": 248541,
+      "CRLF": 0,
+      "LF": 556,
+      "rows_including_header": 556,
+      "data_rows_excluding_header": 555,
+      "LF_normalized_sha256": "5f21a9cac7fefde1ebc1ae400b5b89e104bf1f6dbc7a408f8f28f4803298db56",
+      "git_blob": "39cccaa4c75436c644a0f75799a1c95cb56ab18e"
+    },
+    "B": {
+      "sha256": "910fea05d1ffb6bf8cac4800f05d9100d534c97bf28db031199ef46beafa36ac",
+      "bytes": 246642,
+      "CRLF": 8,
+      "LF": 551,
+      "rows_including_header": 551,
+      "data_rows_excluding_header": 550,
+      "LF_normalized_sha256": "f63152347790977b31f31a96ad0380facb14d48d8d19210f1610cd25498601ff",
+      "git_blob": "90471fec38c5e5fabec26bd4cf40221804bd6034"
+    },
+    "H": {
+      "sha256": "fa93e82845388de45392cfad636b695f465247fecaf58362155116828e37517d",
+      "bytes": 249681,
+      "CRLF": 0,
+      "LF": 558,
+      "rows_including_header": 558,
+      "data_rows_excluding_header": 557,
+      "LF_normalized_sha256": "fa93e82845388de45392cfad636b695f465247fecaf58362155116828e37517d",
+      "git_blob": "ac4ae96e8321acaa18e1f16e356c3330694359c4"
+    }
+  },
+  "candidate": {
+    "sha256": "469b6bb45db6ebf624993cedd33be6faf1a085827ecc44f3b187914bebde3100",
+    "bytes": 249689,
+    "CRLF": 8,
+    "LF": 558,
+    "rows_including_header": 558,
+    "data_rows_excluding_header": 557,
+    "LF_normalized_sha256": "fa93e82845388de45392cfad636b695f465247fecaf58362155116828e37517d"
+  },
+  "driver": {
+    "command": [
+      "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\scripts\\merge_append_only.py",
+      "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-next-preparation-publish-20261222-15\\ledger-repair\\MB.reviews.tsv",
+      "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-next-preparation-publish-20261222-15\\ledger-repair\\reviews.tsv",
+      "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-next-preparation-publish-20261222-15\\ledger-repair\\B.reviews.tsv",
+      "execution/approvals/reviews.tsv"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "worktree_source_sha256": "a53d119644e70f4f32a5297c5a097773f46b718a5302c983e428f149ce962c04",
+    "main_source_blob": "8d9781bf90bdcb522662e6881df3d1c40960cd62",
+    "worktree_equals_main_after_LF_normalization": true
+  },
+  "proofs": {
+    "main_exact_raw_prefix": true,
+    "candidate_LFnormalized_equals_H": true,
+    "main_LFnormalized_prefix_of_H": true,
+    "H_main_raw_prefix": false,
+    "candidate_normalized_row_order_equals_H": true,
+    "candidate_normalized_multiset_equals_H": true,
+    "suffix_exact_existing_BC_rows": true,
+    "main_rows_exact_order": true,
+    "no_new_semantic_rows": true
+  },
+  "changed_rows": [
+    {
+      "row_1based": 519,
+      "H_bytes": 434,
+      "candidate_bytes": 435,
+      "only_restored_CR": true
+    },
+    {
+      "row_1based": 522,
+      "H_bytes": 404,
+      "candidate_bytes": 405,
+      "only_restored_CR": true
+    },
+    {
+      "row_1based": 523,
+      "H_bytes": 400,
+      "candidate_bytes": 401,
+      "only_restored_CR": true
+    },
+    {
+      "row_1based": 524,
+      "H_bytes": 400,
+      "candidate_bytes": 401,
+      "only_restored_CR": true
+    },
+    {
+      "row_1based": 525,
+      "H_bytes": 400,
+      "candidate_bytes": 401,
+      "only_restored_CR": true
+    },
+    {
+      "row_1based": 547,
+      "H_bytes": 398,
+      "candidate_bytes": 399,
+      "only_restored_CR": true
+    },
+    {
+      "row_1based": 548,
+      "H_bytes": 420,
+      "candidate_bytes": 421,
+      "only_restored_CR": true
+    },
+    {
+      "row_1based": 549,
+      "H_bytes": 420,
+      "candidate_bytes": 421,
+      "only_restored_CR": true
+    }
+  ],
+  "branch_suffix_rows": 7,
+  "suffix": {
+    "sha256": "919f9a2665c403ea0cd6f1142fcca97caecae96bb60501b14fd83e98f1465d78",
+    "bytes": 3047,
+    "CRLF": 0,
+    "LF": 7,
+    "LF_normalized_sha256": "919f9a2665c403ea0cd6f1142fcca97caecae96bb60501b14fd83e98f1465d78",
+    "rows_without_header": 7,
+    "contains_header": false
+  },
+  "clean_filter_measurement": {
+    "raw": {
+      "command": [
+        "git",
+        "hash-object",
+        "--no-filters",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-next-preparation-publish-20261222-15\\ledger-repair\\reviews.tsv"
+      ],
+      "exit": 0,
+      "stdout": "365dc5359e3c3cb0291ed6089822cc17d966b68b",
+      "stderr": ""
+    },
+    "default_clean": {
+      "command": [
+        "git",
+        "hash-object",
+        "--path=execution/approvals/reviews.tsv",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-next-preparation-publish-20261222-15\\ledger-repair\\reviews.tsv"
+      ],
+      "exit": 0,
+      "stdout": "ac4ae96e8321acaa18e1f16e356c3330694359c4",
+      "stderr": ""
+    },
+    "single_command_autocrlf_false": {
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "hash-object",
+        "--path=execution/approvals/reviews.tsv",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-next-preparation-publish-20261222-15\\ledger-repair\\reviews.tsv"
+      ],
+      "exit": 0,
+      "stdout": "365dc5359e3c3cb0291ed6089822cc17d966b68b",
+      "stderr": ""
+    }
+  },
+  "review_profile": {
+    "intended": "inherited Codex",
+    "actual_model": "unknown/unmeasured",
+    "actual_effort": "unknown/unmeasured"
+  },
+  "scope": "metadata merge utility only; no product/test/build/install/checker implementation",
+  "causation_limit": "MB has 8 CRLF, BC already has 0, B has 8, H has 0. The first stripping command was not measured. This difference must not be attributed solely to the latest merge or driver. Default clean currently maps candidate bytes to the exact H Git blob; single-command autocrlf=false preserves candidate bytes."
+}

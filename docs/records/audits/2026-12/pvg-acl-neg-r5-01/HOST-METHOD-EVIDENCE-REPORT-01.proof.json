@@ -1,0 +1,277 @@
+{
+  "schema": "PVG-SDK02-HOST-METHOD-EVIDENCE-01",
+  "utc": "2026-12-04T13:34:44.0226054Z",
+  "agent": "/root/sdk02_host_method_evidence_01",
+  "requestedModelEffort": "Codex HIGH/inherited",
+  "actualExactModelEffort": "unknown/unmeasured",
+  "rootProvidedCommit": "b009de4bff29316866ef70237bc8780acc561bdd",
+  "commitIndependentlyVerified": false,
+  "scope": "metadata and official primary-document/source preparation only",
+  "selectedMethod": "PowerShell built-in Add-Type plus typed kernel32 interop; no alternate backend",
+  "sdkSlotConsumed": false,
+  "addTypeInvoked": false,
+  "compilerOrEmittedCodeInvoked": false,
+  "nativeOrJobProbeInvoked": false,
+  "gitCommandsRun": false,
+  "repoWritesPerformed": false,
+  "outsideOwnEvidenceFolderWritesPerformed": false,
+  "wholeProcessNoWriteMeasured": false,
+  "pendingCreateProcessLastHandleRaceProven": false,
+  "sourceBinding": {
+    "installedClaimedCommit": "3a0b9fb386a321f664ab6dd6a39abaf2313c76bf",
+    "releaseTagCommit": "bf5fc434120666e5f1a8d1dfd6ecac7efc17a4be",
+    "addTypeTagAndCommitBytesEqual": true,
+    "binaryBuildEquivalenceProven": false
+  },
+  "network": {
+    "sandboxDocumentAttempts": 16,
+    "sandboxFailures": 16,
+    "escalatedPrimaryBodyCount": 22,
+    "sdkNetworkRequests": 0
+  },
+  "unresolved": [
+    "complete selected-path no-incidental-temp/cache/output proof across transitive dependencies",
+    "binary-to-source provenance beyond informational metadata",
+    "pending CreateProcess/last Job handle close interrupted-call outcome",
+    "exact source buffer/SafeHandle/raw-handle lifetime and close concurrency",
+    "actual parent nested Job/rights/ABI compatibility",
+    "actual exit/EOF/900-960s/25k/full-source gates"
+  ],
+  "artifacts": [
+    {
+      "file": "ADD-TYPE-7.5.article.txt",
+      "bytes": 24513,
+      "sha256": "1355226AF4FE126B9CB3BA16D44B094D76E3559F39C15C43403BA9762CE87BBE"
+    },
+    {
+      "file": "ADD-TYPE-7.5.html",
+      "bytes": 109598,
+      "sha256": "2117C652EA9C331E494C340774E69202BA0BC51010E62ED50FE6ABC05A5E4424"
+    },
+    {
+      "file": "AddType-installed-commit.cs.txt",
+      "bytes": 54149,
+      "sha256": "855F26DEB0945B26B580EFCBF335627D84639EC52CE9CA60A6B113D6E1096AEB"
+    },
+    {
+      "file": "AddType-v7.6.9.cs.txt",
+      "bytes": 54149,
+      "sha256": "855F26DEB0945B26B580EFCBF335627D84639EC52CE9CA60A6B113D6E1096AEB"
+    },
+    {
+      "file": "ASSIGN-JOB.article.txt",
+      "bytes": 6598,
+      "sha256": "DE3F3F6A1FB367FB2CB5398267F374DC766D30F34D87849FE747B6FCA66CA1CC"
+    },
+    {
+      "file": "ASSIGN-JOB.html",
+      "bytes": 58052,
+      "sha256": "49C6956CDFEB58A0A9B9EED18AB65596DDD335774E154ECEEBA542BA92813551"
+    },
+    {
+      "file": "AUTHORITY-INPUTS-01.json",
+      "bytes": 4100,
+      "sha256": "38E1F4B17279BE59CA83F0485ABC21F3C66E03DB6C7FF46DD11F8C15148020B5"
+    },
+    {
+      "file": "CLOSE-HANDLE.article.txt",
+      "bytes": 5170,
+      "sha256": "73E2BD7E0DF2D8B83AF93C1DE147D6208F0165178DE287ECEC99F535BB9AED5F"
+    },
+    {
+      "file": "CLOSE-HANDLE.html",
+      "bytes": 56078,
+      "sha256": "4A92CB9951639BD351ED1A97EB4C84F88FBC545D1D2653938BE0F86263D95D1A"
+    },
+    {
+      "file": "CREATE-JOB.article.txt",
+      "bytes": 4088,
+      "sha256": "7C1C4D6D8035FF10C806D5AF11B33FDBCC9D4A3D77F5DB8960BBBEB0898D6B74"
+    },
+    {
+      "file": "CREATE-JOB.html",
+      "bytes": 55474,
+      "sha256": "6B164831813527A96AE761E019B1B68E5A4988A92D2085F4F472511E660FF67D"
+    },
+    {
+      "file": "CREATE-PROCESS.article.txt",
+      "bytes": 18278,
+      "sha256": "52157F846998C3A66DE0186FD85AC92F0F735A9FC511BA30AE194C29B1C53FE6"
+    },
+    {
+      "file": "CREATE-PROCESS.html",
+      "bytes": 76644,
+      "sha256": "489E1F99A81AEC8422248EC073B4C93CD8746E99DDE001267ABDF25F345B8A7B"
+    },
+    {
+      "file": "DELETE-ATTRIBUTE.article.txt",
+      "bytes": 1470,
+      "sha256": "AC1BA6131E1C2C96059480890A5567BC94A17D7F8AB9AFE49BFEF5068ACD4848"
+    },
+    {
+      "file": "DELETE-ATTRIBUTE.html",
+      "bytes": 52145,
+      "sha256": "D3DB39E30DAF6405C60DDDFD49FA87014D12F0806C3A1BFE2955D35158F4FD59"
+    },
+    {
+      "file": "HOST-METADATA-01.json",
+      "bytes": 4436,
+      "sha256": "F16C49D022EAA4ACDB8E8A922260902CE4FE7A3E5B933F124BCD2B01DF3BB904"
+    },
+    {
+      "file": "HOST-REFERENCES-METADATA-01.json",
+      "bytes": 29911,
+      "sha256": "0753E541242287A42D1A6E54D2AA8F1CCD0E16F06C4863E658452ECBB6B5C94C"
+    },
+    {
+      "file": "INITIALIZE-ATTRIBUTE.article.txt",
+      "bytes": 3108,
+      "sha256": "7B1178567FCFEF285AF1E0C2F12AEC68B3DA6E6A6CEC32FACE4CAAC10D7B01BD"
+    },
+    {
+      "file": "INITIALIZE-ATTRIBUTE.html",
+      "bytes": 54728,
+      "sha256": "4391F4F7477B6CB3BF4ADAFE74BFC6510A3E6945765168FAAF141E486C7EF0D6"
+    },
+    {
+      "file": "JOB-LIMITS.article.txt",
+      "bytes": 12344,
+      "sha256": "E55D544943DDABBF5692039959CD271A8ED6047863DC4B7562D5ACBFB9FDE7AB"
+    },
+    {
+      "file": "JOB-LIMITS.html",
+      "bytes": 67929,
+      "sha256": "B32C5AA10EF693BD826AC21B10D393A021C39EC551FF9FF44BB38EF51E4B1874"
+    },
+    {
+      "file": "JOB-OBJECTS.article.txt",
+      "bytes": 9749,
+      "sha256": "7882082EB889F06989CE56E27850F82B51E6F700AE0C4F05BE7A9A91D37F467D"
+    },
+    {
+      "file": "JOB-OBJECTS.html",
+      "bytes": 61685,
+      "sha256": "D40D985C2217E5EF7CFFD51ED60BDB26BF3662D101661E8B8E4DBE30BAA276D6"
+    },
+    {
+      "file": "LOAD-FROM-STREAM.article.txt",
+      "bytes": 5385,
+      "sha256": "AA0FFC0278507293442CDFF19B4856F51DBC2B6E4DC999F8C34A6F50E4584794"
+    },
+    {
+      "file": "LOAD-FROM-STREAM.html",
+      "bytes": 67039,
+      "sha256": "857FBC390F0D005D97E74C97BEA366F0CBE1122E5350B7F4D129774BA8ADBE29"
+    },
+    {
+      "file": "METADATA-REFERENCE.article.txt",
+      "bytes": 5689,
+      "sha256": "A5D6DFE8461803B9B4CA397A46B457B62AE33E0820FD969672E66BC8C677D845"
+    },
+    {
+      "file": "METADATA-REFERENCE.html",
+      "bytes": 76094,
+      "sha256": "7DA70E805DFF76380FF95E62FBFB873CDFFC0124764F3B1F6A7059B70F813E0E"
+    },
+    {
+      "file": "NESTED-JOBS.article.txt",
+      "bytes": 6681,
+      "sha256": "F8C3EA13BE3401329981CE17F92072A5EB0F4DCB3AAD6FC464D6935A71FF4BD8"
+    },
+    {
+      "file": "NESTED-JOBS.html",
+      "bytes": 55006,
+      "sha256": "18FFBE92663F5959ED535A24A36CE60FBD9F7D2C5099EAD668FD9AB5989A6C57"
+    },
+    {
+      "file": "OBJECT-LIFECYCLE.article.txt",
+      "bytes": 4240,
+      "sha256": "F478B987A197CBC152CDC095BE5CBF52B1BA06435299C6D6C2E97248F9FC215B"
+    },
+    {
+      "file": "OBJECT-LIFECYCLE.html",
+      "bytes": 53155,
+      "sha256": "F2DE52D0712E13C25DAE751EFFBC44424FAB92F0E7353DA9C7BBEFE3BC736E2B"
+    },
+    {
+      "file": "PS-TAG-7.6.9.json",
+      "bytes": 345,
+      "sha256": "1033484BF4544CCE1A57C657D0CAAF1211C144C9A420174830241003E3F609CE"
+    },
+    {
+      "file": "PS-TAG-OBJECT-7.6.9.json",
+      "bytes": 732,
+      "sha256": "E92E3B4FC0567BDFA3D114D03A3F859A0FE059C3255BAC2AAC502CB5E8087691"
+    },
+    {
+      "file": "RANDOM-FILENAME.article.txt",
+      "bytes": 2541,
+      "sha256": "7494C81A39DCC0E0DCE35C5BBA39B0DA25433C5DD55AA590344128DE9977F843"
+    },
+    {
+      "file": "RANDOM-FILENAME.html",
+      "bytes": 59426,
+      "sha256": "E2712260BBC3D473FF56EC1F5E32530E3376E2B26F5AC3049E23B83BFCFD1F61"
+    },
+    {
+      "file": "REPORT-01.md",
+      "bytes": 11158,
+      "sha256": "F7D490605E2FC269FFA7A0ACFB53F52B7419D6E5C486AB1AC50988E87008C515"
+    },
+    {
+      "file": "SAFE-HANDLE.article.txt",
+      "bytes": 18591,
+      "sha256": "4719ED5546213F00E29F76C6653DAF739F30D2773E6EE6387ED764F04F7975AD"
+    },
+    {
+      "file": "SAFE-HANDLE.html",
+      "bytes": 101012,
+      "sha256": "7860D7EDF71B302CBDE485C61F595DD081760AAA5CE03033427221498E8A94B3"
+    },
+    {
+      "file": "SOURCES-MANIFEST-01.json",
+      "bytes": 4810,
+      "sha256": "D923B3D451721B7A55EE83F92BB11D6BD0C00E47F2FDE3D911D2E4A385B3F1DD"
+    },
+    {
+      "file": "SOURCES-MANIFEST-02.json",
+      "bytes": 8265,
+      "sha256": "FFF1A4D3494FE5600801A577B6BE01CE2BDC4FF39F0903FCB193815B3F472523"
+    },
+    {
+      "file": "SOURCES-MANIFEST-03.json",
+      "bytes": 2629,
+      "sha256": "765807FDC700E87A9B5208AC3CA1B5B6120DA2DBB666F0E75BFBF15F0AC8E341"
+    },
+    {
+      "file": "TERMINATE-JOB.article.txt",
+      "bytes": 2710,
+      "sha256": "9D6FCD2C89E67A003AFC31E0DF40F952D2CB56605D8BC06D25C7A193C872EB53"
+    },
+    {
+      "file": "TERMINATE-JOB.html",
+      "bytes": 53264,
+      "sha256": "4288232CB2DA8C6D530AF6C73970B745D1A7CB84DD8C070B5CA7258916286BBB"
+    },
+    {
+      "file": "UPDATE-ATTRIBUTE.article.txt",
+      "bytes": 25015,
+      "sha256": "91ECA346AEEE5520FAF7E5DE566C8B70DC969BCFCEDF34F443CB3DF0E414CF63"
+    },
+    {
+      "file": "UPDATE-ATTRIBUTE.html",
+      "bytes": 85400,
+      "sha256": "147D8073FCC047D0CB0E375A37E8E31FBD2EE39034396165EFDC01F74AFCC0DB"
+    },
+    {
+      "file": "WAIT-SINGLE.article.txt",
+      "bytes": 4778,
+      "sha256": "74F60455D7B6EB8352476369E4C14BA1FD3FFF3D5F51F54E915D19074C707205"
+    },
+    {
+      "file": "WAIT-SINGLE.html",
+      "bytes": 55993,
+      "sha256": "07CA9E0253EECD510271D0244275A065FEE2CD376C134CC301F84D320E27BDC5"
+    }
+  ]
+}

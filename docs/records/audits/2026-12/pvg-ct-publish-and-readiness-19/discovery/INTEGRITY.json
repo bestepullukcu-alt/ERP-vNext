@@ -1,0 +1,24 @@
+[
+  {
+    "module": "MOD-0231",
+    "producer_exit": 3,
+    "check_exit": 0,
+    "stdout": "RAPOR GEÇERLİ: sonuç: inceleme gerekli — her bulgu için karar ve gerekçe iş paketi kaydına yazılmalı\n",
+    "stderr": "",
+    "sha256": "be433f85046a73e3e59bdbf44226f6c60f0508d81ba8c8e00bad0e2e68656b6f",
+    "bytes": 76954,
+    "semantic_sha256": "6aaeed1c2cb8f97c421d331c2386ef210ac8c812be78c4fe480c02c527696b0e",
+    "refs": 696
+  },
+  {
+    "module": "MOD-0232",
+    "producer_exit": 3,
+    "check_exit": 0,
+    "stdout": "RAPOR GEÇERLİ: sonuç: inceleme gerekli — her bulgu için karar ve gerekçe iş paketi kaydına yazılmalı\n",
+    "stderr": "",
+    "sha256": "6a62d01f40e0fa23d51a3e17274ac2447059658afed56483a4437d9fdc8d6c94",
+    "bytes": 76882,
+    "semantic_sha256": "106658ededaae1c9a1f5a659b4aafba4db6a43d91022ab8470409801a7c38dc5",
+    "refs": 696
+  }
+]

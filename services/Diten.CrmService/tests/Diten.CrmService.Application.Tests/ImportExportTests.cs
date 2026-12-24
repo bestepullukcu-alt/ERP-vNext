@@ -107,7 +107,7 @@ public sealed class ImportExportTests
     {
         var contacts = new FakeContactRepo();
         contacts.Items.Add(new Contact { TenantId = TenantA, FirstName = "Ada", LastName = "Lovelace", DisplayName = "Ada Lovelace", ContactType = "doctor", Status = "active" });
-        var handler = new ExportContactsHandler(Tenant(TenantA), contacts, new NoopContactAudit());
+        var handler = new ExportContactsHandler(Tenant(TenantA), contacts, new NoopContactAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
 
         var res = await handler.Handle(new ExportContactsQuery(), default);
         var lines = res.Data!.Split('\n', StringSplitOptions.RemoveEmptyEntries);

@@ -1,0 +1,42 @@
+{
+  "asof": "2026-11-25T10:29:55.710995+00:00",
+  "review": "UYGUN",
+  "repo_source_ref": "2cf830b80758cbc8d9cceab71175d527b1910d38",
+  "actual_scope": "read-only static and artifact review; no discovery or validator rerun",
+  "checks": {
+    ".antigravity/scripts/verify_module_id.py": {
+      "git_sha256": "72d27f77dcf4aa6c40cf6bd6c44808fe79b15c9911f4cae835da637e0763368f",
+      "disk_checkout_sha256": "ae87a56615f581d6b648d31cfd636e97c0e8dba9f2b759d0ca1307b73482b51a",
+      "outside_identical": true,
+      "bytes": 55791,
+      "git_blob": "2ca25964b0adae45e31738dd532d51eada03d2c8"
+    },
+    "scripts/ct_queue.py": {
+      "git_sha256": "ac0e3d683025a82c1b2ffaf732aa5231637b4df29ffd214bf20c4d7a33ad38c2",
+      "disk_checkout_sha256": "c8b4c1172566a87591abea1084cf81f6974ce6ab8b7bea88c836b6ef6ae1a551",
+      "outside_identical": true,
+      "bytes": 149959,
+      "git_blob": "4c6bcf5e3bb7bb4554942a0ec6ae6903ac093236"
+    }
+  },
+  "shared_reader_functions": [
+    "kunye_fields",
+    "nul_paths",
+    "one_line"
+  ],
+  "old_PQG_exit": 1,
+  "old_PQG_stdout_sha256": "e85b530b31faa4f8055f46f5d016e23756b1e30d5e579465dd8c91fdfcc85228",
+  "root_canonical_discovery_exit": 3,
+  "canonical_stdout_sha256": "0ffe7f20199bab89872bfff068bc871d914c5db98898e233d2d3f806880bd548",
+  "canonical_report_footer": "rapor-sha256: 43472de6a5b9de340e38af889102cf660431d7ceaf9e7b21327d1e80137002f3",
+  "actual_findings_count": 36,
+  "immutable_guard": {
+    "scripts/prompt_gate.py": {
+      "blob": "67805ae389d9b4f1391357fa68714439305bf56e",
+      "sha256": "1179bb3692094d8a8b344ac574dc318efd6f4444b047d6c849570db90f28886f"
+    }
+  },
+  "v12_full_gate_observed": false,
+  "requested_model_effort": "GPT-6.2-astra/high",
+  "actual_model_effort": null
+}

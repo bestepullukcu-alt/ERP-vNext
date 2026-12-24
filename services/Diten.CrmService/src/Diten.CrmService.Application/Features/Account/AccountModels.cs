@@ -2,7 +2,14 @@ namespace Diten.CrmService.Application.Features.Account;
 
 // UnfilteredTotal is the tenant-wide count ignoring the search term (DataTables recordsTotal); Total is the filtered
 // count (recordsFiltered). UnfilteredTotal defaults to 0 for callers that do not populate it (server-side grids only).
-public sealed record PagedResult<T>(IReadOnlyList<T> Items, long Total, int Page, int PageSize, long UnfilteredTotal = 0);
+// MOD-0149-FU02 (§3.6, §4.4) — Visibility (additive, last): the caller's row scope on the account / contact list; under it
+// UnfilteredTotal is the SCOPED count (tenant + row visibility), never the tenant-wide one. Null for every other list.
+public sealed record PagedResult<T>(IReadOnlyList<T> Items, long Total, int Page, int PageSize, long UnfilteredTotal = 0,
+    ListVisibilityDto? Visibility = null);
+
+/// <summary>MOD-0149-FU02 §4.4 — <c>territoryStatus</c> (assigned | unassigned), <c>companyScope</c> (none | resolved |
+/// tenant_wide; per list) and <c>countries</c> (upper-case ISO-2, filled only when resolved).</summary>
+public sealed record ListVisibilityDto(string TerritoryStatus, string CompanyScope, IReadOnlyList<string> Countries);
 
 public sealed record AccountListItemDto(
     Guid Id,

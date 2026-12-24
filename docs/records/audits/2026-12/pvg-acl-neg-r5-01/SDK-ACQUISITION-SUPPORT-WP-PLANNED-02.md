@@ -1,0 +1,9 @@
+# Karar: SDK edinimi 02 — ayrı dar destek işi PLANNED
+
+2026-12-04 Asia/Baku. WP-0230-DL12-SDK-ACQUIRE-02, module MOD-0230/DL12/R5 destek; yeni MOD/pack değildir. Yetki SDK-RETRY-OWNER-APPROVAL-02.md ve exact PROPOSAL-01.md883dc46...5060. SOP19.4 maddi kaynak/ek deneme/araç bağlamı değişikliği için ayrı WP açılır. İlk WP01 REWORK ve kaynak/GO/raporlar değişmez; ana R5 IN_PROGRESS kalır. Döngüyü önlemek için depends_on=-; edinim predecessor completion değil Source05 frozen9 ve immutable pinler ister.
+
+Tek ilave slot, fresh sdk-repair-8.0.428-02; same official SDK8.0.428 win-x64 URL/SHA512, aynı900/960s ve bütün byte/disk/ZIP/closure/eşlik sınırları. Yalnız kaynak/prompt hazırlığı şimdi yapılabilir; exec/DNS/HTTP/A2/SDK launch yok. Mevcut resmi exec_command require_escalated ağ izin incelemesi ve aynı normal kullanıcı/genuine environment, tek fail-closed DNS preflight planın parçasıdır; env/proxy/DNS/cert/IP/global/admin değişimi veya görünmez kaynak yok.
+
+Kod işi HIGH araç edinimidir; Root implementasyon yazmaz. Ayrı implementer kısa okunabilir inline pinned Python stdlib supervisor ve mevcut source07'nin yalnız A2/NEW, GO02 ve doğru host açıklaması farklarını hazırlar. Tüm future source/payload pinleri gerçek baytlardan çıkarılır. Bağımsız full source/prompt review, normal registered gate0/DoR ve ayrı exact Root acquisition-only GO/tool acceptance olmadan indirme yok. --prepare, PLANNED→IN_PROGRESS kestirmesi veya eski WP/GO tekrar kullanımı yok. Çocuk ortamı genuine inheritance; governance childenv override'ları edinime taşınmaz.
+
+OldSDK/Source05/W/e00/B/A1/tarih salt okunur; Source05 üç guard ve V/F2/AC45 açık. SDK binary/assembly, build/native/test/runtime/ölçüm/kabul ve push/PR/main yetkisi yok. İlk DNS veya sonraki STOP tüketilmiş slot ve koruma gerektirir; otomatik retry yok. Kaynak hazırlığı tamamlanmadan READY/DoR/dispatch iddia edilmez.

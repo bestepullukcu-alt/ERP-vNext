@@ -430,7 +430,7 @@ public sealed class ContactWorkbookExportTests
         catalog = new FakeCatalog();
         accounts = new FakeAccountRepo();
         audit = new RecordingContactAudit();
-        return new BuildContactTemplateWorkbookHandler(Tenant(TenantA), catalog, accounts, audit);
+        return new BuildContactTemplateWorkbookHandler(Tenant(TenantA), catalog, accounts, audit, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
     }
 
     private static ExportContactsWorkbookHandler ExportHandler(
@@ -442,7 +442,7 @@ public sealed class ContactWorkbookExportTests
         links = new FakeLinkRepo();
         accounts = new FakeAccountRepo();
         audit = new RecordingContactAudit();
-        return new ExportContactsWorkbookHandler(Tenant(TenantA), contacts, refs, links, accounts, new FakeCatalog(), audit);
+        return new ExportContactsWorkbookHandler(Tenant(TenantA), contacts, refs, links, accounts, new FakeCatalog(), audit, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
     }
 
     private static DomainContact SeedContact(FakeContactRepo repo, string first, string last)
