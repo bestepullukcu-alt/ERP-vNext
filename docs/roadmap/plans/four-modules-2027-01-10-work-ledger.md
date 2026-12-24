@@ -138,6 +138,16 @@ Kabul kapsam kararıdır; kod, başka modül ya da paket onayı değildir.
 
 Yıllık izinden düşen toplu izin: CT önerisi "hemen sonra"; ayrıca kararlaştırılmadı.
 
+## Toplantı: "Meeting Creation Catalogue" nerede (2026-12-24)
+
+- Ham dosya sahibin gösterdiği iki klasörde bulunamadı (`ERP vNext Documents`, `EES-yonetici`; adında RELEASED geçenler
+  açılmadı, eski `.doc` dosyalarının içi okunmadı).
+- İçeriğinin özeti ve yönetici kararları depoda: `docs/roadmap/plans/post-closure-program-2026-10-12.md` §5.6–§5.7
+  (`826150ef4`) ve `docs/roadmap/plans/meetings-mod0357-work-list-2026-10-27.md`. Prototip için bu yeter.
+- 46 satırın kendisi yalnız katalog yüklenirken gerekir; o zaman sahipten istenir.
+- `Task_Type_Catalogue_v3.1.xlsx` içindeki `MeetingTypes` sayfasında 23 toplantı türü ve gündem şablonları var; bu
+  46 alt türlük liste DEĞİLDİR, gündem satırları için kaynaktır.
+
 ## Paralel çalışma sırası (sahip isteği, 2026-12-24)
 
 > §3 "Hatlar" önerisinin yerine geçer. Öneridir; kod, dağıtım ya da başka modüle dokunma izni vermez. Her kod işi kendi paketinin «onayla» sözünü, başka modül işleri ayrıca XMC-001 iznini bekler. Aynı anda en çok iki kod hattı.
