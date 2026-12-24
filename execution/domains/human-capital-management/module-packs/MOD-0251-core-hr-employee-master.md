@@ -196,14 +196,14 @@ neden şimdi, risk, seçenekler, öneri* ile sahibe sorulur. Süreler yazan ajan
 | Ö | Modül ve yer | Bugün | Gereken | Hangi dilimi bekletir | Tahmin |
 |---|---|---|---|---|---|
 | Ö-1 | MOD-0023-FU06, onay motoru | FU06'nın paketi, karar kaydı ve DL-1…DL-3 kodu (41 dosya) yalnız `ERP-vNext-deneme-0359` deposunda, dal `lane/mod-0023-restricted-content` @ `e604ddb08`. Bu dosyalar ortak ata `ce376a66f`'den beri ana dalda değişmedi. DL-4 ve DL-5 (19 madde) hiçbir dalda bulunmadı | Paket ve onayı ile DL-1…DL-3 **taşınır, yeniden yazılmaz**; DL-4 (kısıtlı başlatma, güvenilir iptal, kurtarma) ve DL-5 (görev eylemlerinde serbest metin reddi) yazılır | DL-4 | 10–16 saat |
-| Ö-2 | MOD-0040-FU02, kayıt kodu | `POST /api/internal/record-codes/allocate` var; kapalı listelerde İK servisi ve çalışan türü yok (`TrustedRecordCodeCredentialAuthenticator.cs`, `TransactionOwnedAuditSourceServices.cs`) | Tür (öneri `EMP`), grup öneki, İK çağıran bağı, istenen izin; kural dosyası §3 satırı (A-5) | DL-4 | 1–2 saat |
+| Ö-2 | MOD-0040-FU02, kayıt kodu | `POST /api/internal/record-codes/allocate` var; kapalı listelerde İK servisi ve çalışan türü yok (`TrustedRecordCodeCredentialAuthenticator.cs`, `TransactionOwnedAuditSourceServices.cs`) | Tür `EMP`, grup öneki, İK çağıran bağı, istenen izin; kural dosyası §3 satırı (A-5) | DL-4 | 1–2 saat |
 | Ö-3 | MOD-0018, kimlik servisi | Kapalı servis–kitle tablosunda İK yok (`ServiceIdentityTokenAudiencePolicy.IsAllowedPair`); belirli izinleri taşıyan kullanıcıları listeleyen uç görülmedi. Etkin kullanıcının e-postası hazır (`internal/users/contacts`) | Üç çift: HCM → Platform, HCM → MDM, Platform → HCM; onaylayıcı adayları; "bu kullanıcı şu izinleri taşıyor mu" | DL-4, DL-5, DL-6 | 5–8 saat |
 | Ö-4a | MOD-0288, sistem okuması | Uçlar yalnız kullanıcı izniyle okur | Pozisyon, birim ve elle atamayı servis kimliğiyle okuma | DL-5 | 2–3 saat |
 | Ö-4b | MOD-0288, kişi yazma | `PersonsController` yalnız okur, arar, doğrular; arama durum verilmezse pasifleri de döndürür | Sistem adına kişi açma, etkinleştirme, pasifleştirme (istek kimliğiyle tekrarsız); pasifler varsayılan aramada gizli | DL-5, DL-6 | 3–5 saat |
 | Ö-4c | MOD-0288, kullanım koruması (X17) | Koruma yok | Aşağıdaki "Dizin koruması"; DL-6'nın sorgusunu çağırır, bu yüzden **DL-6'dan sonra** yazılır; kabulü kendi paketinde, her yol için ret ve HCM'siz kiracıda geçiş | Hiçbirini; gerçek çalışan girilmeden önce biter | 3–4 saat |
 | Ö-5 | Platform kiracı ayarı | Saat dilimi `WorkingHoursProvider` içinde çözülüyor; servisler arası uç yok | Okuma ucu, aynı çözüm sırasıyla (ayar, varsayılan, UTC) | DL-5, DL-6 | 0,5–1 saat |
-| Ö-6 | MOD-0018, izinler | 14 anahtar ekili (`DataSeeder.cs:34-57`): Admin hepsini, Viewer `search`, `view`, `view_status_history` taşıyor | Üç öneri anahtarın eklenmesi ve `ExplicitGrantOnlyPermissions` listesine alınması | DL-2, DL-3, DL-8 | 1–2 saat |
-| Ö-7 | Hesap bağı (K-1), öneri MOD-0360 | Kullanıcı kaydında kişi alanı yok | İki yönde tekil Kullanıcı ↔ Kişi bağı; bağlama, çözme, bağı olmayan kullanıcıyı arama; denetim | DL-8, DL-9 | 3–5 saat |
+| Ö-6 | MOD-0018, izinler | 14 anahtar ekili (`DataSeeder.cs:34-57`): Admin hepsini, Viewer `search`, `view`, `view_status_history` taşıyor | Üç yeni anahtarın eklenmesi ve `ExplicitGrantOnlyPermissions` listesine alınması | DL-2, DL-3, DL-8 | 1–2 saat |
+| Ö-7 | Hesap bağı (K-1), MOD-0360 (A-1) | Kullanıcı kaydında kişi alanı yok | İki yönde tekil Kullanıcı ↔ Kişi bağı; bağlama, çözme, bağı olmayan kullanıcıyı arama; denetim | DL-8, DL-9 | 3–5 saat |
 | Ö-8 | MOD-0024, Görev Merkezi | Her onay satırına geri çevirme, "bilgi iste" ve not alanlı devir de üretiliyor (`WorkItemProjectionService.cs`, `BuildActionableActions`); başlığı sahibi modül çözüyor (`IApprovalSourceResolver`) | İşe giriş türü için çözücü (kişi adı döndürmez); kısıtlı türde (`restrictedContent`) geri çevirme ve "bilgi iste" üretilmez, devirde not alanı olmaz | DL-7 | 2–4 saat |
 | Ö-9 | Platform, modül kaydı | `HcmEmployeeMasterManifestProvider.cs`: tek sayfa, iki izin | Sayfa ve eylemlerin güncel listesi | DL-2 | 0,5–1 saat |
 | Ö-10 | MOD-0220, şirket denetimi | `lookup-validation` ucu `mdm.legal-entities.read` kullanıcı izni ister (`LegalEntitiesController.cs:50-51`); MDM tek JWT şeması kabul ediyor | Aynı denetimin servis kimliğiyle okunması | DL-5 | 1,5–3 saat |
@@ -249,7 +249,7 @@ Hazır: ortak denetim ileticisi `Diten.BuildingBlocks.CentralAudit` (örnek `Inv
 1. **Kiracı.** Kiracının tek kaynağı doğrulanmış JWT'dir; başlık yalnız JWT ile aynıysa kabul edilir, farklıysa 400 (BL-324). Her
    sorgu `TenantId` ile sınırlıdır; başka kiracının kaydı 404. Arka plan işi kiracıyı işlediği kayıttan alır.
 2. **Veri kapsamı (SEC-002).** Liste, profil, geçmiş ve taslak okuması kiracının **bütün** şirketlerini açar; bu yüzden ayrı
-   bir izin ister (öneri `mod0251.employee.read-tenant-wide`, A-4). İzin yoksa liste boş, tekil kayıt 404. Taslak açma, benzer kişi
+   bir izin ister (yeni anahtar `mod0251.employee.read-tenant-wide`, A-4). İzin yoksa liste boş, tekil kayıt 404. Taslak açma, benzer kişi
    araması ve onaylayıcı adayı olma da bu izni ister: üçü de başka çalışanların bilgisini gösterir. Birime göre daraltılmış görünüm yoktur.
 3. **Tek işlem.** Bir komutun iş kaydı, geçmiş satırı ve denetim giden kutusu aynı Mongo işlemindedir. Biri yazılamazsa hiçbiri
    yazılmaz ve kullanıcı denetimli bir hata alır.
@@ -392,7 +392,7 @@ Actor:      tenant_user; platform kullanıcısına ayrı kapı yok
 ```
 
 Var olan anahtarlar (`services/Diten.AuthService/src/Diten.AuthService.Persistence/Seed/DataSeeder.cs:34-50`) değişmez; alt çizgili
-yazım eski biçimdir, yeniden adlandırılmaz. **[öneri]** satırları var olan anahtar değildir; sahip kararıyla kesinleşir.
+yazım eski biçimdir, yeniden adlandırılmaz. **[yeni]** satırları bugün kodda yoktur; sahip 2026-12-24'te kabul etti (A-4), Ö-6 ile eklenir.
 
 | Anahtar | Bu sürümde ne açar |
 |---|---|
@@ -404,9 +404,9 @@ yazım eski biçimdir, yeniden adlandırılmaz. **[öneri]** satırları var ola
 | `mod0251.employee.submit` | Kendi taslağını gönderme ve geri çekme |
 | `mod0251.employee.approve` | Onay sayfası; aday olmak için aşağıdaki öteki üç izinle **birlikte** |
 | `mod0251.employee.change_status` | Başlamamış istihdamı iptal |
-| `mod0251.employee.read-tenant-wide` **[öneri]** | Bütün şirketlerin çalışanlarını okuma; liste, profil, geçmiş, taslak açma ve adaylık için öteki iznin yanında gerekir |
-| `mod0251.employee.cancel-any-draft` **[öneri]** | Başkasının taslağını nedenle iptal (İK süreç sahibi) |
-| `mod0251.employee.link-account` **[öneri]** | Profilden hesap bağlama |
+| `mod0251.employee.read-tenant-wide` **[yeni]** | Bütün şirketlerin çalışanlarını okuma; liste, profil, geçmiş, taslak açma ve adaylık için öteki iznin yanında gerekir |
+| `mod0251.employee.cancel-any-draft` **[yeni]** | Başkasının taslağını nedenle iptal (İK süreç sahibi) |
+| `mod0251.employee.link-account` **[yeni]** | Profilden hesap bağlama |
 | `mod0251.employee.edit_legal`, `.edit_employment`, `.attach_evidence`, `.export`; `mod0251.data_quality.view`, `.resolve` | Bu sürümde hiçbir şey açmaz; uç bağlanmaz |
 
 **Rol başına tam izin** (`e.` = `mod0251.employee.`; kiracı kendi rolüne verir, hazır rol açılmaz)
@@ -443,8 +443,8 @@ yazım eski biçimdir, yeniden adlandırılmaz. **[öneri]** satırları var ola
 | `POST /drafts/{id}/withdraw`, `GET /drafts/{id}/approval`, `POST /drafts/{id}/decision` | Geri çekme; onay sayfası | Yeni |
 | `POST /{id}/employment/cancel`, `POST /{id}/account-link` | Başlamamış istihdam iptali; hesap bağı | Yeni |
 | `GET /api/internal/hcm/directory-usage` (kök dışı) | Pozisyon ve birim için X17 sorusu; servis kimliği ister | Yeni; Gateway'e eklenmez |
-| `GET /me/employment-summary` | Oturum sahibinin özeti (DL-9) | Yalnız A-12 kabul edilirse |
-| `GET /api/internal/hcm/employees/{id}/employment-summary`, `GET /api/internal/hcm/employment-summaries` (kök dışı) | İzin'in servis okumaları (DL-9) | Yalnız A-12 kabul edilirse; Gateway'e eklenmez |
+| `GET /me/employment-summary` | Oturum sahibinin özeti (DL-9) | A-12 kabul edildi |
+| `GET /api/internal/hcm/employees/{id}/employment-summary`, `GET /api/internal/hcm/employment-summaries` (kök dışı) | İzin'in servis okumaları (DL-9) | A-12 kabul edildi; Gateway'e eklenmez |
 
 ## Acceptance Criteria
 
@@ -471,7 +471,7 @@ yazım eski biçimdir, yeniden adlandırılmaz. **[öneri]** satırları var ola
 - [ ] AC-21 (zorunlu) — [DL-3] Verildi: `IŞIK ÖZGÜR` adlı çalışan. Yapıldı: `ışık özgür` ve aynı doğum tarihi girilir; ayrıca farklı ad ve aynı iş e-postası girilir. Beklenen: ikisinde de aday çıkar; karar verilmeden gönderme kapalıdır.
 - [ ] AC-22 (zorunlu) — [DL-3] Verildi: aday listesi. Yapıldı: "Aynı kişi" seçilir. Beklenen: ad ve doğum tarihi kilitlenir; açık isteği ya da istihdamı olan aday seçilemez; yanıtta adayın doğum tarihi, e-postası ve telefonu yoktur.
 - [ ] AC-23 (zorunlu) — [DL-3] Verildi: seçili birim ve başlangıç tarihi. Yapıldı: pozisyon listesi açılır. Beklenen: yalnız o birimin boş ve açık pozisyonları vardır; seçince yönetici salt okunur dolar.
-- [ ] AC-24 (zorunlu) — [DL-3] Verildi: başkasının taslağı. Yapıldı: iptal istenir. Beklenen: öneri izni olmayan reddedilir; izni olan nedenle iptal eder; nedensiz iptal 400.
+- [ ] AC-24 (zorunlu) — [DL-3] Verildi: başkasının taslağı. Yapıldı: iptal istenir. Beklenen: `cancel-any-draft` izni olmayan reddedilir; izni olan nedenle iptal eder; nedensiz iptal 400.
 - [ ] AC-25 (zorunlu) — [DL-3] Verildi: yedi dil. Yapıldı: form ve liste açılır. Beklenen: eksik anahtar ve yazılı kalmış metin yok; Arapçada adım çizelgesi ve sayaç doğru yönde.
 - [ ] AC-26 (isteğe bağlı) — [DL-3] Verildi: eksik alanı olan adım. Yapıldı: form açılır. Beklenen: adım etiketinde dolan / toplam yazar; ortak sayacı kullanan öteki formların görünümü değişmez.
 - [ ] AC-27 (zorunlu) — [DL-4] Verildi: eksiksiz taslak ve iki aday. Yapıldı: iki kez hızlı gönderilir. Beklenen: tek onay işi, tek ayrılmış numara; istek kilitlenir, "Onay bekliyor" olur; gönderen ve kiracı geneli izni olmayan Admin adaylar arasında değildir.
@@ -498,7 +498,7 @@ yazım eski biçimdir, yeniden adlandırılmaz. **[öneri]** satırları var ola
 - [ ] AC-48 (zorunlu) — [DL-7] Verildi: iki aday. Yapıldı: biri karar verir ya da istek geri çekilir. Beklenen: satır ikisinden de kalkar.
 - [ ] AC-49 (zorunlu) — [DL-8] Verildi: formda seçilen hesap. Yapıldı: alan değişir ve istek onaylanır. Beklenen: ad ve iş e-postası dolar ve düzeltilebilir; onay sayfası "Bağlanacak" gösterir; onayla kullanıcı kişiye bağlanır; `Employee` belgesinde kullanıcı kimliği yoktur.
 - [ ] AC-50 (zorunlu) — [DL-8] Verildi: başka kişiye bağlı hesap. Yapıldı: seçilir ya da onay anında bağlanmış bulunur. Beklenen: listede çıkmaz; onay anındaysa istek taslağa döner, yarım çalışan oluşmaz.
-- [ ] AC-51 (zorunlu) — [DL-8] Verildi: hesabı olmayan aktif çalışan. Yapıldı: öneri izinli kullanıcı profilden hesap bağlar. Beklenen: bağ kurulur, liste "Bağlı" gösterir, denetim ve geçmiş satırı vardır; aynı hesap ikinci kişiye bağlanamaz.
+- [ ] AC-51 (zorunlu) — [DL-8] Verildi: hesabı olmayan aktif çalışan. Yapıldı: `link-account` izinli kullanıcı profilden hesap bağlar. Beklenen: bağ kurulur, liste "Bağlı" gösterir, denetim ve geçmiş satırı vardır; aynı hesap ikinci kişiye bağlanamaz.
 - [ ] AC-52 (zorunlu) — [DL-8] Verildi: hesabı bağlı ama iş e-postası farklı çalışan. Yapıldı: konusu kendisi olan isteği gönderir ya da onaylar. Beklenen: reddedilir; denetim e-postaya değil bağa dayanır.
 - [ ] AC-53 (zorunlu) — [DL-4] Verildi: motor işi kapattı, HCM kesinleştiremeden durdu; ayrı koşuda, iptalden hemen önce onay verildi. Yapıldı: arka plan işi koşar. Beklenen: ilkinde istek taslağa döner ve neden bir kez yazılıdır; ikincisinde karar işletilir, istek asılı kalmaz.
 - [ ] AC-54 (zorunlu) — [DL-5] Verildi: aynı yeni kişi için farklı pozisyonlu iki bekleyen istek. Yapıldı: ikisi eşzamanlı onaylanır. Beklenen: biri işletilir; öteki benzer kişi nedeniyle taslağa döner; iki çalışan ve iki etkin kişi kaydı oluşmaz. Eski (bağlı) bir kişi için ikinci açık istek, eşzamanlı denense de 409 alır.
@@ -557,7 +557,7 @@ yazım eski biçimdir, yeniden adlandırılmaz. **[öneri]** satırları var ola
 | DL-6 | Aktifleşme ve başlamadan iptal | Runtime Constraints, Failure Path to Verify; AC-41…AC-45 | E5 | plan kimliği yok | plan satırı yok |
 | DL-7 | Görev Merkezi satırı | Dependencies; AC-46…AC-48 | E5 | plan kimliği yok | plan satırı yok |
 | DL-8 | Kullanıcı hesabı bağı | Ownership and Boundaries, Dependencies; AC-49…AC-52 | E5 | plan kimliği yok | plan satırı yok |
-| DL-9 | **Öneri, A-12'ye bağlı:** Çalışan özeti okuma (İzin için) | Dependencies, Gateway / API Routing Decision; AC-58…AC-61 | E5 | plan kimliği yok | plan satırı yok |
+| DL-9 | Çalışan özeti okuma (İzin için) | Dependencies, Gateway / API Routing Decision; AC-58…AC-61 | E5 | plan kimliği yok | plan satırı yok |
 
 Sıra yukarıdaki gibidir. DL-1, DL-2 ve DL-3 onay motorunu beklemez ve her biri tek başına kabul edilir. DL-2 ile DL-3 aynı anda yazılmaz ya da
 ortak dosyalar (`EmployeesController.cs`, `CoreHrEmployeeMasterModels.cs`, `SharedResource`, `PageHelp*`) tek hatta kalır. DL-6, DL-7 ve
@@ -660,9 +660,9 @@ canlı kontrol ve merge bekleyişi dahil değildir. Her dilim kendi maddelerinin
 - **Kapsam dışı:** hesap açma ve kapatma, rol verme, bağı profilden kaldırma, dizindeki elle pozisyon atamasını değiştirme.
 - **Ajan:** `backend-architect`, `frontend-ui-ux`; inceleme `security-agent`. **Tahmin:** 2–4 saat (yaklaşık 18 dosya).
 
-### DL-9 — Çalışan özeti okuma (İzin için) — öneri
+### DL-9 — Çalışan özeti okuma (İzin için)
 
-**Sahip A-12'yi kabul etmeden yürütülmez.** Aktif çalışan, hesap bağı ve bu uçlar olmadan İzin (MOD-0280-FU02) gerçek kullanımda çalışmaz:
+Sahip kabul etti (A-12, 2026-12-24). Aktif çalışan, hesap bağı ve bu uçlar olmadan İzin (MOD-0280-FU02) gerçek kullanımda çalışmaz:
 talep gönderme ve hak girme üretimde 503 verir.
 
 - **Ön koşul:** DL-6, DL-8; Ö-7; Ö-3 eki (İzin için Platform → HCM kitlesi, 0,5–1 saat); sözleşmenin yeni sürümünün dondurulması.
@@ -751,16 +751,16 @@ F-5 (onaysız yazılmış liste ve profil kodu): kod DL-2 kapsamına alınır ve
 | No | Ne zaman gerekir | Karar | Öneri |
 |---|---|---|---|
 | A-13 | **DL-1 öncesi** | Doğum tarihi, kişisel e-posta ve telefon nasıl korunur (ayrıntı aşağıda) | **KARAR (sahip, 2026-12-24): ayrı izin yeterli.** Alan şifrelemesi, okuma reddi ve okuma izi bu sürümde yok; BL-673 verileri gelmeden üçü de zorunlu olur; gerçek veriden önce disk şifrelemesi doğrulanır |
-| A-8 | DL-1 öncesi | Merkezi denetim kategorisi | Var olan `MasterData`; yeni kategori açılmaz |
-| A-4 | DL-2–3 öncesi | İK rolleri bütün şirketleri görür mü; üç yeni izin anahtarı | Evet, yalnız açıkça verilen izinle. `cancel-any-draft` da kalsın: sahibi ayrılmış taslak aynı kişinin yeni girişini kilitler (X1); yükü tek izin denetimidir |
-| A-6 | DL-2–3 öncesi | Taslaklar listede görünür mü | Evet, prototipteki gibi; düzenleme yalnız sahibindedir |
-| A-10 | DL-2–3 öncesi | Çalışan türü, sözleşme türü ve çalışma biçimi listesi nerede durur (eski K-7) | İlk sürümde modülde sabit; kiracının ekleme yapması MOD-0048 ile sonra |
-| A-1 | Şimdi (başka modül işi) | Kullanıcı ↔ kişi bağını hangi modül tutar (eski K-1); sonradan bağlama ikinci onay ister mi | MOD-0360, kullanıcı kaydında `PersonId` (Blueprint bu bağı orada sayar). Bağ yetki vermediği için ikinci onay istenmez |
-| A-2 | Şimdi (başka modül işi) | Onay dilimi FU06 DL-4 ve DL-5 bitmeden çıkar mı | Hayır. Onlar olmadan gerekçe ve ad onay motorunun ortak geçmişine sızabilir |
-| A-5 | Şimdi (başka modül işi) | Çalışan kodunun üç harfi ve öneki; numara ne zaman alınır | `EMP`, şirketten bağımsız grup öneki (`{GRUP}-EMP-000042`; kural tablosunda çakışma görülmedi). Numara ilk gönderimde ayrılır, onayda görünür; iptal edilen istek sırada boşluk bırakır |
-| A-12 | Şimdi (başka modül işi) | İzin için okuma dilimi (DL-9) yapılacak mı, kaç uçla | Evet, defter İzin'i de 10 Ocak'a koyduğu için; önce iki uç, eşitleme ucu ardından |
-| A-14 | Şimdi (başka modül işi) | Kiracı yöneticisi (Admin) onaylayıcı adayı olabilir mi | Kendiliğinden hayır: adaylık kiracı geneli izni de ister. Kiracı bilerek verirse olur |
-| A-15 | Şimdi (başka modül işi) | "Sistem kullanıcısı" formda mı kalsın, yalnız profilden mi bağlansın | Formda kalır (bugünkü sahip isteği). Öteki seçeneğin kazancı: onaydaki bağlama ve geri alma adımı kalkar. Kaybı: hesap sonradan, ayrı adımla bağlanır; ad ve e-posta kendiliğinden dolmaz |
+| A-8 | DL-1 öncesi | Merkezi denetim kategorisi | **KARAR (sahip, 2026-12-24):** Var olan `MasterData`; yeni kategori açılmaz |
+| A-4 | DL-2–3 öncesi | İK rolleri bütün şirketleri görür mü; üç yeni izin anahtarı | **KARAR (sahip, 2026-12-24):** Evet, yalnız açıkça verilen izinle. `cancel-any-draft` da kalsın: sahibi ayrılmış taslak aynı kişinin yeni girişini kilitler (X1); yükü tek izin denetimidir |
+| A-6 | DL-2–3 öncesi | Taslaklar listede görünür mü | **KARAR (sahip, 2026-12-24):** Evet, prototipteki gibi; düzenleme yalnız sahibindedir |
+| A-10 | DL-2–3 öncesi | Çalışan türü, sözleşme türü ve çalışma biçimi listesi nerede durur (eski K-7) | **KARAR (sahip, 2026-12-24):** İlk sürümde modülde sabit; kiracının ekleme yapması MOD-0048 ile sonra |
+| A-1 | Şimdi (başka modül işi) | Kullanıcı ↔ kişi bağını hangi modül tutar (eski K-1); sonradan bağlama ikinci onay ister mi | **KARAR (sahip, 2026-12-24):** MOD-0360, kullanıcı kaydında `PersonId` (Blueprint bu bağı orada sayar). Bağ yetki vermediği için ikinci onay istenmez |
+| A-2 | Şimdi (başka modül işi) | Onay dilimi FU06 DL-4 ve DL-5 bitmeden çıkar mı | **KARAR (sahip, 2026-12-24):** Hayır. Onlar olmadan gerekçe ve ad onay motorunun ortak geçmişine sızabilir |
+| A-5 | Şimdi (başka modül işi) | Çalışan kodunun üç harfi ve öneki; numara ne zaman alınır | **KARAR (sahip, 2026-12-24):** `EMP`, şirketten bağımsız grup öneki (`{GRUP}-EMP-000042`; kural tablosunda çakışma görülmedi). Numara ilk gönderimde ayrılır, onayda görünür; iptal edilen istek sırada boşluk bırakır |
+| A-12 | Şimdi (başka modül işi) | İzin için okuma dilimi (DL-9) yapılacak mı, kaç uçla | **KARAR (sahip, 2026-12-24):** Evet, defter İzin'i de 10 Ocak'a koyduğu için; önce iki uç, eşitleme ucu ardından |
+| A-14 | Şimdi (başka modül işi) | Kiracı yöneticisi (Admin) onaylayıcı adayı olabilir mi | **KARAR (sahip, 2026-12-24):** Kendiliğinden hayır: adaylık kiracı geneli izni de ister. Kiracı bilerek verirse olur |
+| A-15 | Şimdi (başka modül işi) | "Sistem kullanıcısı" formda mı kalsın, yalnız profilden mi bağlansın | **KARAR (sahip, 2026-12-24):** Formda kalır (bugünkü sahip isteği). Öteki seçeneğin kazancı: onaydaki bağlama ve geri alma adımı kalkar. Kaybı: hesap sonradan, ayrı adımla bağlanır; ad ve e-posta kendiliğinden dolmaz |
 | A-16 | DL-7 öncesi | Görev Merkezi satırında "Onayla" kalsın mı | Kalır (prototip). Öteki seçenek yalnız "Aç ve incele": kazancı, herkesin özeti görerek onaylaması ve tek karar yolu; kaybı, bir tık fazlası |
 | A-3 | DL-6 öncesi | Yanlış onaylanmış, başlamış çalışan nasıl düzeltilir (BL-677 gelene dek) | Seçenek 1; aşağıda |
 | A-11 | Gerçek veriden önce | İptal edilmiş taslaktaki kişisel veri ne kadar saklanır | Süre hukukça belirlenir; o güne dek silinmez, yalnız geçmiş izni olan görür |
@@ -789,10 +789,10 @@ F-5 (onaysız yazılmış liste ve profil kodu): kod DL-2 kapsamına alınır ve
 - [x] Front matter, layout, dosya düzeni, doğrulama, hata yolları, yetki, Gateway, denetim ve dilim bölümleri yazıldı
 - [x] Kimlik ön kontrolü çıkış 0 (2026-12-24)
 - [x] A-13 kararlı (sahip, 2026-12-24)
-- [ ] A-8 kararlı (DL-1 için); A-4, A-6, A-10 kararlı (DL-2 ve DL-3 için)
-- [ ] A-1, A-2, A-5, A-12, A-14, A-15 kararlı (başka modül işleri için); A-3 DL-6'dan, A-16 DL-7'den önce
+- [x] A-8, A-4, A-6, A-10, A-1, A-2, A-5, A-12, A-14, A-15 kararlı (sahip, 2026-12-24)
+- [ ] A-3 kararı DL-6'dan, A-16 kararı DL-7'den önce
 - [ ] Gerçek çalışan verisinden önce canlı veritabanı ve yedek diskinin şifreli olduğu doğrulandı (bugün ölçülmedi)
-- [ ] Patch denetim satırındaki AUD-001 §3 sapması sahibince kabul edildi (A-8 ile birlikte sorulur)
+- [x] Patch denetim satırındaki AUD-001 §3 sapması paket sahibince kabul edildi (2026-12-24, A-8 ile)
 - [ ] Ö-1…Ö-10 için XMC-001 izinleri kayıtlı; Ö-1 taşıma yolu belli
 - [ ] `EMP` satırı kayıt kodu kuralına sahip onayıyla girdi
 - [ ] Süreç belgesindeki farklar süreç sahibine iletildi
@@ -840,7 +840,7 @@ Metinleri `a1a6526d4` sürümündedir.
 | Eski içerik | Neden taşınmadı |
 |---|---|
 | K-2 olay adları; dışa olaylar | İlk sürümde tüketici yok |
-| K-3 kendi özetini okuma, K-4 zamanlanmış eşitleme kimliği | DL-9 önerisinde yanıtlandı (A-12): oturum sahibi kuralı; servis belirteci |
+| K-3 kendi özetini okuma, K-4 zamanlanmış eşitleme kimliği | DL-9'da yanıtlandı (A-12): oturum sahibi kuralı; servis belirteci |
 | Taslak içeriğinin şifreli ya da karartılmış saklanması; MOD-0314 gelene dek hassas okumanın reddi; hassas okumanın denetlenmesi | A-13 sahip kararıyla bu sürümde alınmadı (2026-12-24) |
 | K-5 `seniorityDate`, `ftePercent`; K-6 çalışma yeri | İlki "ilk işe giriş tarihi" oldu; ötekiler kapsamda yok (BL-674) |
 | K-8 onay zinciri kaynağı | Bu modül için süreç K9 ve K13 yanıtladı (istihdam kaydı); izin onayının kaynağı İzin paketinin işidir |
