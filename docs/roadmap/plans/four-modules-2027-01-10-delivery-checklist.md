@@ -54,15 +54,21 @@ Bunlar eksikse ekranlar çalışsa bile insanlar kullanamaz.
 
 **Toplantı (MOD-0357)** — kapsam prototipten sonra sahipçe kesinleşir
 - ☐ Yazma güvenliği (S28)
-- ☐ Davet hataları: sonradan eklenene davet, postada doğru saat
-- ☐ Kısa oluşturma formu ve gündem
-- ☐ Tutanak: madde notu ve sonucu, düzeltme, yayımlama
-- ☐ Karardan görev açma, devam toplantısı
+- ☐ Davet hataları: sonradan eklenene davet, postada doğru saat, eski kayıt dönerse uyarı
+- ☐ Yalnız düzenleyen ve yetkili değiştirir; başkası düğmeyi görmez
+- ☐ Saat değişince yeniden sorma (süre yetmezse ilk inen)
+- ☐ "Google Meet'i aç" düğmesi; "Yer"deki bağlantı tıklanır
+- ☐ Tutanak: ekrandakini yayımlama, boş tutanağı reddetme, yanlış kararı düzeltme
+- ☐ Devam toplantısı önceki katılımcılarla açılır
+- ☐ 4–6 toplantı türü elle girildi; Outlook ve Gmail'de davet denendi
+- Yetişirse: kısa form ve gündem, madde notu, ayrı bağlantı alanı
 
 **Zaman Çizelgesi (MOD-0280-FU01)** — temel sayfalar önceden teslim edildi; yeniden denenecek
 - ☐ Haftalık giriş, sayaç, gönderme ve onay bugünkü sürümde denendi
 - ☐ Kullanım kolaylığı düzeltmeleri kararlaştırıldı ve yapıldı
-- ☐ İzinli gün çizelgede görünüyor
+- ☐ Kategoriler kuruldu, yedek onaylayan pozisyonu seçildi, yetkiler rollere verildi
+- ☐ Hatırlatma ve sayaç kapalı
+- İzinli günün çizelgede görünmesi: öneri İzin canlıya çıktıktan hemen sonra (sahip kararı bekliyor)
 
 ## 4. Teslim gününün denemesi
 
@@ -109,7 +115,7 @@ Tek hikâye, gerçek ekranlarda, baştan sona:
 |---|---|
 | Çalışan | Evrak, adres, acil durum kişisi, ücret, işten çıkış, zimmet, toplu aktarma |
 | İzin | Saatlik izin, erken dönüş, İK'nın çalışan adına girişi, onayı aktarma, şirket izin takvimi; toplu izin |
-| Toplantı | Meet / Teams ile kendiliğinden bağlantı, dış katılımcı kaydı, e-imza (öneri; prototipten sonra kesinleşir) |
+| Toplantı | Sistemin Meet / Teams bağlantısı üretmesi, karşı tarafın dolu saatleri, uygun saat bulma, başka saat önerme, dış katılımcı kaydı, e-imza (öneri; prototipten sonra kesinleşir) |
 | Hepsi | Excel ve PDF dışa aktarma (Çalışan ve İzin için karar; ötekiler ayrıca kararlaştırılır) |
 
 ## 9. Teslim paketi (yöneticiye verilecek)

@@ -258,3 +258,15 @@ Sahip: «boş kalma, gerekli işlemleri yap, benden cevap ve onay bekleme»; Top
   değiştirilmiyor.
 - Çalışan DL-1 iş metni rev 6'ya göre yenilenecek ve incelenecek; kod Beste'nin ve sahibin onayını bekler.
 - Zaman Çizelgesi taraması sırada. Windows hazırlığı: `windows-machine-setup-2026-12-25.md`.
+
+Gece sonu durumu (25 Aralık; hepsi okuma ve belge işi, ürün kodu değişmedi, push yok):
+
+| Modül | Durum | Bekleyen |
+|---|---|---|
+| Çalışan | Paket sürüm 6 (`c6cfa1f8`) incelemesi UYGUN. DL-1 iş metni v0.4; v0.3 incelemesi KOŞULLU UYGUN, v0.4 iki düşük bulguyu kapattı, ayrıca incelenmedi | Beste'nin onayı, sahibin yeni «onayla»sı, PR 576 birleştirme izni |
+| İzin | Paket rev 14 incelemesi UYGUN | Karttan ret kararı (O-12), F-105 ve F-106, kısa yeniden inceleme, «onayla» |
+| Toplantı | İki karşılaştırma, Google Meet raporu, prototip v2, kapsam taslağı sürüm 4 (sürüm 3 incelemesi KOŞULLU; sürüm 4 yeniden incelenmedi) | 16 karar, tür kuralı, paket revizyonu, «onayla» |
+| Zaman Çizelgesi | Tarama ve karşılaştırma bitti; öneri 27 saat, en az 10 saat | 7 karar, pakete ek, «onayla» |
+
+Toplantı ajan saati: A 42–67 (inceleyen 45,5–72,5), paket işi ayrıca 6–12; pay yok, iniş sırası taslağın §4.1'inde.
+İzin gününün çizelgede görünmesi bu defterde plandaydı; Zaman Çizelgesi raporu İzin canlıya çıktıktan sonrayı öneriyor (sahip kararı).
