@@ -695,9 +695,9 @@ Eklenir:
 
 ```text
 | T-39 | K0 | `time-entry-page.test.js`, save and week answers held back by a hand-released promise: K0-1…K0-7 | each alone → red: rebuild the week after every save; drop the double-click check; drop the submit lock; drop the lock of "attended"; drop the lock of "not attended"; drop the lock of plan fill; send the old version; drop the load lock; lock only the buttons and forget back/forward; let the answer that arrives last win when two loads overlap (the first request's answer is released last); keep the lock after a failed load; clear the typed values after a failed save |
-| T-40 | K1 | HTTP + Mongo: three category kinds, caller with only `approvals.read`, correction reason. **Tenant, 404 — three separate fixtures** (the handler asks three tenant-bound reads in a row, so one shared fixture stays 404 when a single bound is gone; same pattern as T-33, cross-tenant links written straight to Mongo): **week** — a tenant-B week whose instance id has an open approval task and an assignment snapshot in tenant A naming the caller; **approval task** — a tenant-A week and a tenant-A snapshot, but the approval task is tenant B's; **snapshot** — a tenant-A week and a tenant-A task, but the snapshot is tenant B's. All three → 404. **Tenant, category** — both tenants have category code `X` with different names → only tenant A's name is in the answer. Web: name order, note as text, target row, the day view is drawn with the same facts, confirm sentence. **Not measurable in the page test** (no CSS layout there): K1-6 is looked at on a real phone, the screenshot goes into the evidence | ignore the translation key; drop retired categories; put the note back into `title`; drop the correction reason; do not draw the day view; remove the target row; print the code in the changes list; make the confirm box block. Tenant: a test-only decorator drops exactly **one** bound per run — `ITimesheetWeekRepository.GetByIdAsync`, the approval-task `ListByInstanceIdsAsync`, the snapshot `ListByIdsAsync`, the category read — and turns only its own fixture red |
+| T-40 | K1 | HTTP + Mongo: three category kinds, caller with only `approvals.read`, correction reason. **Tenant, 404 — three separate fixtures** (the handler asks three tenant-bound reads in a row, so one shared fixture stays 404 when a single bound is gone; same pattern as T-33, cross-tenant links written straight to Mongo): **week** — a tenant-B week whose instance id has an open approval task and an assignment snapshot in tenant A naming the caller; **approval task** — a tenant-A week and a tenant-A snapshot, but the approval task is tenant B's; **snapshot** — a tenant-A week and a tenant-A task, but the snapshot is tenant B's. All three → 404. **Tenant, category** — two rows of the week, so the result does not depend on insert order: code `X` exists in both tenants with different names and **tenant B's record is inserted first** → only tenant A's name is in the answer; code `Y` exists **only in tenant B** and is used on a tenant-A row → no name in the answer, the page shows the code. Web: name order, note as text, target row, the day view is drawn with the same facts, confirm sentence. **Not measurable in the page test** (no CSS layout there): K1-6 is looked at on a real phone, the screenshot goes into the evidence | ignore the translation key; drop retired categories; put the note back into `title`; drop the correction reason; do not draw the day view; remove the target row; print the code in the changes list; make the confirm box block. Tenant: a test-only decorator drops exactly **one** bound per run — `ITimesheetWeekRepository.GetByIdAsync`, the approval-task `ListByInstanceIdsAsync`, the snapshot `ListByIdsAsync`, the category read — and turns only its own fixture red |
 | T-41 | K2 | Pure day calculation in `time-entry-core.test.js`; invalid cell across save, submit, suggestion, plan fill, redraw, day change in `time-entry-page.test.js` | count the weekend; skip days still to come; count only saved values (K2-4); drop the invalid text from the state; remove the check from one action at a time: save, submit, "attended", "not attended", plan fill (five runs) |
-| T-42 | K3 | HTTP + Mongo. **Existing assertion changes on purpose:** `TimeEntryT2aReadHttpMongoTests.cs:267` `Assert.DoesNotContain(ownDone, ids)` splits into "inside the window: listed" and "outside: not listed". Added to the fixture, all finished inside the window: a **tenant-B** task assigned to the same user id; a task assigned to **somebody else** that the caller created (so may read) and has no time on. Neither is offered. Page (`time-entry-page.test.js`): heading, order below the open tasks, "type to search" at 50 rows, one group without a heading for an answer lacking the new field | drop the date bound; drop the read check; drop the tenant bound of the finished-task read (test-only decorator) → the tenant-B task appears; drop its assignee bound → the other person's task appears; put finished before open; stop removing duplicates; page: do not draw the heading; do not print "type to search"; draw the heading when the field is missing |
+| T-42 | K3 | HTTP + Mongo. **Existing assertion changes on purpose:** `TimeEntryT2aReadHttpMongoTests.cs:267` `Assert.DoesNotContain(ownDone, ids)` splits into "inside the window: listed" and "outside: not listed". Added to the fixture, all finished inside the window: a **tenant-B** task assigned to the same user id; a task assigned to **somebody else** that the caller created (so may read) and has no time on. Neither is offered. A task of the caller finished inside the window whose read is refused by a test-only decorator of `ITaskReadAccessPolicy` (the real rule always lets the assignee read) is not offered either. Page (`time-entry-page.test.js`): heading, order below the open tasks, "type to search" at 50 rows, one group without a heading for an answer lacking the new field | drop the date bound; drop the read check in the new finished-task read → the refused task appears; drop it in the existing recorded-time read → `recentHidden` appears; drop the tenant bound of the finished-task read (test-only decorator) → the tenant-B task appears; drop its assignee bound → the other person's task appears; put finished before open; stop removing duplicates; page: do not draw the heading; do not print "type to search"; draw the heading when the field is missing |
 | T-43 | K4 | Page test of the drawn day view: note written, saved, re-read, focus back on the button; holiday name and "Half day", also in the desktop grid. **Not measurable there:** the 375 px and Arabic layout is looked at on a real phone, the screenshots go into the evidence | remove the note from the day view; print "Holiday" instead of the name |
 | T-44 | K5 | Help ledger and rule-contract tests; the detail page renders help code `TIMEAPPROVALDETAIL` | delete one step in one language; add text without removing the ledger row; drop the detail page's help code |
 | T-45 | K6 | Plan row + "Task row" for the same task → one row, save succeeds | look at manual rows only |
@@ -1117,6 +1117,115 @@ Yeni:
 | J-7 tersi | yalnız DL-8; +0,5–1 saat bir sayfalık yazı | 15,75–18 | 22,25–25 |
 
 Her satır yalnız o kararın tersini sayar. Birden çok karar dönerse farklar toplanır; J-7 de dönerse onun satırından başlanır.
+
+**Birden çok karar birlikte dönerse metin.** Önce J-7’nin değişiklikleri işlenir, sonra ötekiler. Aşağıdaki parçalarda tek kararlık metin
+değil, **buradaki metin geçerlidir**; ötekiler olduğu gibi işlenir. Bu yolla yedi kararın 128 birleşimi de betikle işlendi ve tablolar bozulmadı.
+Kararlar verilince sonuç yine baştan sona okunur.
+
+**J-5 + J-7.** J-5’in E-32’deki “page only” parçası işlenmez; yerine:
+
+E-32, önceki değişikliklerden sonraki metin:
+
+```text
+- **K0, K2** — page only.
+```
+
+Yerine:
+
+```text
+- **K2** — server and page: roll back Web first, then Platform. A new Web on an old Platform names the days but the week is
+  accepted; an old Web on a new Platform shows its general error text. Weeks already submitted are not touched.
+- **K0** — page only.
+```
+
+**J-6 + J-7.** J-6’nın E-17 (sıra cümlesi), E-28, E-29 (T-49 satırı), E-30 ve E-40 parçaları işlenmez; yerine aşağıdakiler. DL-11 satırındaki başlık da kısalır (E-44).
+
+E-17, önceki değişikliklerden sonraki metin:
+
+```text
+**Order.** K0 → K1 → K2 → K3. None is dropped:
+```
+
+Yerine:
+
+```text
+**Order.** K0 → K1 → K2 → K3; DL-11 before the timer is switched on. K0–K3 are not dropped:
+```
+
+E-28, önceki değişikliklerden sonraki metin:
+
+```text
+for DL-8 (T-39…T-42)
+```
+
+Yerine:
+
+```text
+for DL-8 and DL-11 (T-39…T-42, T-49…T-51)
+```
+
+E-29, önceki değişikliklerden sonraki metin:
+
+```text
+**Before the timer is switched on anywhere; not part of DL-8:**
+```
+
+Yerine:
+
+```text
+**DL-11, before the timer is switched on anywhere:**
+```
+
+E-30, önceki değişikliklerden sonraki metin:
+
+```text
+**DL-8 acceptance:** every sabotage in §17 T-39…T-42
+```
+
+Yerine:
+
+```text
+**DL-8 and DL-11 acceptance:** every sabotage in §17 T-39…T-42 and T-49…T-51
+```
+
+E-40, önceki değişikliklerden sonraki metin:
+
+```text
+K0–K3 = DL-8. Her WP
+```
+
+Yerine:
+
+```text
+K0–K3 = DL-8, T-49 + K10 + K11 = DL-11. Her WP
+```
+
+E-44, önceki değişikliklerden sonraki metin:
+
+```text
+January 2027 scope — K0–K9 (DL-8, DL-9, DL-10)
+```
+
+Yerine:
+
+```text
+January 2027 scope — K0–K3 (DL-8)
+```
+
+**J-1 + J-2.** E-33’te J-1 geçerlidir: izin satırı bütünüyle çıkar, J-2’nin E-33 parçası işlenmez. Saat yazmayı reddetme kuralı J-1’in izin dilimine girer:
+
+E-38, önceki değişikliklerden sonraki metin:
+
+```text
+the leave is corrected first | No (goes with J-1) |
+```
+
+Yerine:
+
+```text
+the leave is corrected first | **Yes, with J-1** |
+```
+
 Her kararın ters hâli pakete betikle tek başına işlendi: eski parçalar bir kez bulundu, tablolar bozulmadı, J-7’de K4–K9, DL-9 ve DL-10’dan söz eden cümle kalmadı.
 
 #### J-1 tersine dönerse
