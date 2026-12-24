@@ -9,10 +9,12 @@
 
 | Sahibin cevabı | Parçalar |
 |---|---|
-| Evet | A, sonra D |
-| Hayır | B |
-| "Metin kalsın ama devredilmesin" | B, sonra D |
-| "Ret kapansın ama devredilebilsin" | A |
+| Evet | O, A, sonra D |
+| Hayır | O, B |
+| "Metin kalsın ama devredilmesin" | O, B, sonra D |
+| "Ret kapansın ama devredilebilsin" | O, A |
+
+**O her cevapta işlenir;** O-12'ye bağlı değildir, yalnız onay satırının yerini düzeltir.
 
 D işlenmezse F-107 açık kalır: devralanın yetkisi, neyi göreceği ve bildirimi için kural ve kabul maddesi yazılmadan DL-5 başlamaz. O metin burada yok.
 
@@ -21,7 +23,7 @@ D işlenmezse F-107 açık kalır: devralanın yetkisi, neyi göreceği ve bildi
 - A ya da B alttan üste doğru uygulanır; öyle yapılınca satır numaraları kaymaz. D sonra, satır numarasıyla değil aranan satırla eklenir.
 - `{tarih}` ve `{yıl-ay}` karar günüyle doldurulur. K-İ29 (O-12) ve K-İ30 (devir), iş defterinin "İzin kararları" listesine 29. ve 30. madde olarak yazılınca geçerli
   adlardır.
-- A, B, A + D ve B + D bellekte uygulanıp ölçüldü: 20 dilim, 120 kabul maddesi, her madde tek dilimde, toplam 35–58 saat.
+- A, B, A + D ve B + D, O ile birlikte bellekte uygulanıp ölçüldü: 20 dilim, 120 kabul maddesi, her madde tek dilimde, toplam 35–58 saat.
 - İnceleme kaydı: `docs/records/reviews/MOD-0280-FU02/2026-12-25-adb7ff27.md` (F-107, F-108, F-109 burada karşılandı).
 
 ## Karşılaştırma
@@ -745,6 +747,32 @@ Eklenecek:
 ````text
 Also answered on {tarih}: "Delegate" on the leave card is closed (K-İ30).
 
+````
+
+## O parçası: onay satırı CT dalında yeter (her seçenekte)
+
+**Neden.** Paket onay satırını ana dalda istiyor. Geçerli kural S-115 (`execution/approvals/POLICY-BRANCH-START.md`, ana dalda) satırı CT dalında yeterli sayar;
+`scripts/prompt_gate.py` de dalı okur (`deferred=True`). Paket yetki sırasında üstte olduğu için cümle kalırsa İzin kodu gereksiz yere birleştirme bekler.
+Kaynak: `docs/records/reviews/four-modules/2026-12-25-schedule-review.md` §6.1.
+
+- **Değişmeyen:** bağımsız inceleme, sahibin "onayla" sözü, P-1 izni ve ana dala girişte ikinci kişi.
+- **Etkilenen kabul maddesi, dilim, saat:** yok. A, B ve D bu satırlara dokunmaz; O metinle aranır, sırası önemsizdir.
+
+**1. satır 1064–1065** (onay satırının yeri)
+
+Eski:
+
+````text
+The rows are in working order; the numbers are names. DL-4 keeps its number because MOD-0251 refers to it. Every slice needs this version's approval row on
+origin/main and, in `Diten.Platform`, P-1.
+````
+
+Yeni:
+
+````text
+The rows are in working order; the numbers are names. DL-4 keeps its number because MOD-0251 refers to it. Every slice needs this version's valid approval
+row in the Control Tower's branch, with the owner's word "onayla" in its note (S-115, `execution/approvals/POLICY-BRANCH-START.md`), and, in `Diten.Platform`, P-1.
+The row does not have to be on main before code starts; it reaches main with the module's pull request, where the second person is measured.
 ````
 
 ## İşledikten sonra
