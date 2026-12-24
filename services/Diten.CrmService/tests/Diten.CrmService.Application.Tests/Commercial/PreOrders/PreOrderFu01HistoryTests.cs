@@ -1,7 +1,11 @@
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Features.Commercial.PreOrders;
+using Diten.CrmService.Application.Features.Commercial.PreOrders.Commands;
 using Diten.CrmService.Application.Features.Commercial.PreOrders.Queries;
 using Diten.CrmService.Domain.Entities.Commercial;
+using Diten.CrmService.Domain.Repositories.Commercial;
+using Diten.CrmService.Persistence.Repositories.Commercial;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace Diten.CrmService.Application.Tests.Commercial.PreOrders;
@@ -118,5 +122,33 @@ public sealed class PreOrderFu01HistoryTests : PreOrderTestBase
         };
         W.Orders.Store.Add(order);
         return order.Id;
+    }
+}
+
+/// <summary>MOD-0168-FU01 AC-14 / AC-29 on the PRODUCTION order queries (a real mongod): the tenant filter of the history and of the
+/// withdrawal.</summary>
+public sealed class PreOrderFu01TenantMongoTests(PreOrderFu01Mongo mongo)
+    : PreOrderTestBase(s => s.AddSingleton<IPreOrderRepository>(new PreOrderRepository(mongo.Database))), IClassFixture<PreOrderFu01Mongo>
+{
+    [Fact]
+    public async Task X1_another_tenant_s_order_is_neither_opened_nor_withdrawn_nor_listed()
+    {
+        var orders = new PreOrderRepository(mongo.Database);
+        var foreign = new PreOrder
+        {
+            TenantId = PreOrderWorld.OtherTenant, Code = "MG-ORD-900001", Status = PreOrderStatuses.PendingApproval, SubmissionNo = 1, CreatedAt = W.Clock.Now,
+            Rep = new PreOrderRep { UserId = PreOrderWorld.Rep }, Pharmacy = new PreOrderParty { AccountId = PreOrderWorld.Pharmacy, Name = "Eczane B" }
+        };
+        await orders.InsertAsync(foreign, default);
+        var looked = await Pending();
+
+        var history = await W.Send(new GetPharmacyOrderHistoryQuery(foreign.Id), PreOrderWorld.Ops);
+        var withdrawal = await W.Send(new WithdrawPreOrderCommand(foreign.Id, null), PreOrderWorld.Rep);
+        var own = Ok(await W.Send(new GetPharmacyOrderHistoryQuery(looked.Id), PreOrderWorld.Ops));
+
+        Assert.Equal((404, 404), (history.StatusCode, withdrawal.StatusCode));
+        Assert.Empty(own.Items);
+        Assert.Equal(PreOrderStatuses.PendingApproval, (await orders.GetByIdAsync(PreOrderWorld.OtherTenant, foreign.Id, default))!.Status);
+        Assert.Empty(W.Workflow.Cancels);
     }
 }

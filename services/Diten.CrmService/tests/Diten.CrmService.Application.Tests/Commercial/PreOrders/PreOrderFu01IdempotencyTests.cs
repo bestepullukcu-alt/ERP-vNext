@@ -489,6 +489,20 @@ public sealed class PreOrderFu01IdempotencyMongoTests : PreOrderTestBase, IClass
         await Assert.ThrowsAnyAsync<MongoException>(() => _orders.InsertAsync(duplicateCode, default)); // another duplicate is not "in progress"
     }
 
+    [Fact]
+    public async Task R6_the_lookup_never_finds_another_tenant_s_user_s_or_endpoint_s_key()
+    {
+        PreOrder Order(string code, Guid tenant, Guid user, string endpoint) => new()
+        {
+            TenantId = tenant, Code = code + _key, Idempotency = new PreOrderIdempotency { Key = _key, Endpoint = endpoint, UserId = user, Fingerprint = "v1:abc" }
+        };
+        Assert.True(await _orders.InsertAsync(Order("A", PreOrderWorld.OtherTenant, PreOrderWorld.Rep, "create"), default));
+        Assert.True(await _orders.InsertAsync(Order("B", PreOrderWorld.Tenant, PreOrderWorld.OtherRep, "create"), default));
+        Assert.True(await _orders.InsertAsync(Order("C", PreOrderWorld.Tenant, PreOrderWorld.Rep, "copy"), default));
+
+        Assert.Null(await _orders.FindByIdempotencyKeyAsync(PreOrderWorld.Tenant, PreOrderWorld.Rep, "create", _key, default));
+    }
+
     private PreOrderIdempotencyGate Gate() => new(W.Get<IMediator>());
 
     /// <summary>One answer made the order (201); the other found it (201 replayed, same id) or is told to try again (409).</summary>
