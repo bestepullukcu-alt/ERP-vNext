@@ -196,7 +196,7 @@ neden şimdi, risk, seçenekler, öneri* ile sahibe sorulur. Süreler yazan ajan
 
 | Ö | Modül ve yer | Bugün | Gereken | Hangi dilimi bekletir | Tahmin |
 |---|---|---|---|---|---|
-| Ö-1 | MOD-0023-FU06, onay motoru | FU06'nın paketi, karar kaydı ve DL-1…DL-3 kodu (41 dosya) yalnız `ERP-vNext-deneme-0359` deposunda, dal `lane/mod-0023-restricted-content` @ `e604ddb08`. Bu dosyalar ortak ata `ce376a66f`'den beri ana dalda değişmedi. DL-4 ve DL-5 (19 madde) hiçbir dalda bulunmadı | Paket ve onayı ile DL-1…DL-3 **taşınır, yeniden yazılmaz**; DL-4 (kısıtlı başlatma, güvenilir iptal, kurtarma) ve DL-5 (görev eylemlerinde serbest metin reddi) yazılır; A-17'nin birinci seçeneği kabul edilirse izin denetimi değişikliği de buradadır ve FU06 paketine **yeni sürüm** ister | DL-4 | 11–17 saat |
+| Ö-1 | MOD-0023-FU06, onay motoru | FU06'nın paketi, karar kaydı ve DL-1…DL-3 kodu (41 dosya) yalnız `ERP-vNext-deneme-0359` deposunda, dal `lane/mod-0023-restricted-content` @ `e604ddb08`. Bu dosyalar ortak ata `ce376a66f`'den beri ana dalda değişmedi. DL-4 ve DL-5 (19 madde) hiçbir dalda bulunmadı | Paket ve onayı ile DL-1…DL-3 **taşınır, yeniden yazılmaz**; DL-4 (kısıtlı başlatma, güvenilir iptal, kurtarma) ve DL-5 (görev eylemlerinde serbest metin reddi) yazılır; izin denetimi değişikliği (A-17, seçenek 1 kabul edildi) de buradadır ve FU06 paketine **yeni sürüm** ve onay ister | DL-4 | 11–17 saat |
 | Ö-2 | MOD-0040-FU02, kayıt kodu | `POST /api/internal/record-codes/allocate` var; kapalı listelerde İK servisi ve çalışan türü yok (`TrustedRecordCodeCredentialAuthenticator.cs`, `TransactionOwnedAuditSourceServices.cs`) | Tür `EMP`, grup öneki, İK çağıran bağı, istenen izin `mod0251.employee.submit`; kural dosyası §3 satırı (A-5) | DL-4 | 1–2 saat |
 | Ö-3 | MOD-0018, kimlik servisi | Kapalı servis–kitle tablosunda İK yok (`ServiceIdentityTokenAudiencePolicy.IsAllowedPair`); belirli izinleri taşıyan kullanıcıları listeleyen uç görülmedi. Etkin kullanıcının e-postası hazır (`internal/users/contacts`). Kimlik servisi istemci başına **tek** kitle verir | Dört çift, dört ayrı istemci ("Servis kitleleri", aşağıda); önce dizin çifti; onaylayıcı adayları; "bu kullanıcı şu izinleri taşıyor mu" | DL-3 (dizin çifti), DL-4, DL-5, DL-6 | 6–9 saat |
 | Ö-4a | MOD-0288, sistem okuması | Uçlar yalnız kullanıcı izniyle okur. Kişi araması `platform.person.search` ister; bu anahtar tohumda ve bildirimlerde yoktur, kendiliğinden platform kapsamıyla açılır ve kiracı rolüne **verilemez** | **Kişi arama** (ad; pasifler isteğe bağlı), pozisyon, birim ve elle atamayı servis kimliğiyle okuma; yalnız dizin kitlesi ve `Diten.HCM` adı | DL-3 (kişi arama), DL-5 | 3–4 saat |
@@ -241,7 +241,7 @@ yolu açılırdı. Her çift kiracı başına servis hakkı da ister (`service-t
 | Kişi açma, etkinleştirme, pasifleştirme | MOD-0288 | Karar anı, iptal | Servis belirteci (dizin) | Hayır: Ö-3, Ö-4b |
 | Şirket denetimi | MOD-0220 | Form, gönderim | Kullanıcının JWT'si; `mdm.legal-entities.read` | Evet |
 | Şirket denetimi | MOD-0220 | Karar anı | Servis belirteci (MDM) | Hayır: Ö-3, Ö-10 |
-| Onay başlatma | MOD-0023 | Gönderme | Servis belirteci (iş akışı) + gönderenin JWT'si; izin **A-17** | Hayır: Ö-1, Ö-3 |
+| Onay başlatma | MOD-0023 | Gönderme | Servis belirteci (iş akışı) + gönderenin JWT'si; izin `mod0251.employee.submit` (A-17) | Hayır: Ö-1, Ö-3 |
 | Onay iptali | MOD-0023 | Geri çekme, geç iş | Servis belirteci (iş akışı) + başlatanın JWT'si; ayrı izin aranmaz, başlatan olmak yeter | Hayır: Ö-1, Ö-3 |
 | Başlatma sonucu, iptal ön denetimi, karar kanıtı | MOD-0023 | Kesinleştirme, arka plan | Servis belirteci (iş akışı) | Hayır: Ö-1, Ö-3 |
 | Onaylama, geri çevirme | MOD-0023 | Onay sayfası, Görev Merkezi | Onaylayanın JWT'si; `platform.workflow.tasks.approve` / `.reject` ve motorda aday olmak | Evet; metin reddi Ö-1 |
@@ -548,7 +548,7 @@ yazım eski biçimdir, yeniden adlandırılmaz. **[yeni]** satırları bugün ko
 - [ ] AC-61 (isteğe bağlı) — [DL-9] Verildi: `updatedSince` değeri. Yapıldı: İzin'in eşitleme işi servis kimliğiyle sayfa sayfa okur. Beklenen: değişen her çalışan bir kez döner; kullanıcı JWT'si reddedilir.
 - [ ] AC-62 (zorunlu) — [DL-2] Verildi: A'nın taslağı ve iptal edilmiş bir istek; `view` ve kiracı geneli taşıyan B. Yapıldı: özet ve geçmiş `view_sensitive` olmadan, sonra onunla istenir. Beklenen: ilkinde doğum tarihi, kişisel e-posta ve cep telefonu iki yanıtta da yoktur, ikincisinde vardır; `view_status_history` yoksa geçmiş 403; kiracı geneli yoksa 404.
 - [ ] AC-63 (zorunlu) — [DL-2] Verildi: `Views/HCM/Employees/*.cshtml` sayfaları. Yapıldı: taranır; `verify_datatable_page.py . --area HCM --module Employees --format gaps` ve `quality-gate-datatable` koşulur. Beklenen: her sayfada `Layout = "_LayoutTenantShell"` açıkça yazılıdır; iki kapı da açık sapma vermez; `Help.EMPLOYEEMASTER.*` anahtarları yedi dilde vardır. DL-3 ve DL-5 kendi yeni sayfaları için aynı ölçümü yineler.
-- [ ] AC-64 (zorunlu) — [DL-4] Verildi: Rol başına tam izin tablosundaki İK uzmanı. Yapıldı: gönderir; sonra `submit` izni alınıp yinelenir; ayrıca motorun genel başlatma ucunu çağırır. Beklenen: ilki "Onay bekliyor" olur; ikincisi 403; üçüncüsü reddedilir (A-17 birinci seçenek; ikinci seçenek seçilirse bu cümle değişir).
+- [ ] AC-64 (zorunlu) — [DL-4] Verildi: Rol başına tam izin tablosundaki İK uzmanı. Yapıldı: gönderir; sonra `submit` izni alınıp yinelenir; ayrıca motorun genel başlatma ucunu çağırır. Beklenen: ilki "Onay bekliyor" olur; ikincisi 403; üçüncüsü reddedilir (A-17).
 - [ ] AC-65 (zorunlu) — [DL-4] Verildi: grup öneki tanımsız kiracı. Yapıldı: gönderilir. Beklenen: istek beklemeden taslağa döner, neden sahibine yazılıdır, motorda iş açılmaz; önek tanımlanınca gönderim geçer.
 - [ ] AC-66 (zorunlu) — [DL-5] Verildi: `Diten.MDM`'in ve HCM'in iş akışı kitleli belirteçleri. Yapıldı: dizinde kişi arama, açma ve pasifleştirme çağrılır; HCM'in dizin belirteciyle de onay başlatılır. Beklenen: hepsi reddedilir, kayıt oluşmaz; yalnız `Diten.HCM` adlı dizin belirteci dizinde kabul edilir.
 
@@ -812,7 +812,7 @@ F-5 (onaysız yazılmış liste ve profil kodu): kod DL-2 kapsamına alınır ve
 | A-12 | Şimdi (başka modül işi) | İzin için okuma dilimi (DL-9) yapılacak mı, kaç uçla | **KARAR (sahip, 2026-12-24):** Evet, defter İzin'i de 10 Ocak'a koyduğu için; önce iki uç, eşitleme ucu ardından |
 | A-14 | Şimdi (başka modül işi) | Kiracı yöneticisi (Admin) onaylayıcı adayı olabilir mi | **KARAR (sahip, 2026-12-24):** Kendiliğinden hayır: adaylık kiracı geneli izni de ister. Kiracı bilerek verirse olur |
 | A-15 | Şimdi (başka modül işi) | "Sistem kullanıcısı" formda mı kalsın, yalnız profilden mi bağlansın | **KARAR (sahip, 2026-12-24):** Formda kalır (bugünkü sahip isteği). Öteki seçeneğin kazancı: onaydaki bağlama ve geri alma adımı kalkar. Kaybı: hesap sonradan, ayrı adımla bağlanır; ad ve e-posta kendiliğinden dolmaz |
-| A-17 | **Şimdi (Ö-1 için)** | İK uzmanı isteği göndersin diye ona motorun genel "onay başlat" izni mi verilsin, yoksa motor yalnız İK'nın gönderme iznine mi baksın | **Öneri: seçenek 1**, yalnız İK'nın gönderme izni; aşağıda |
+| A-17 | **Şimdi (Ö-1 için)** | İK uzmanı isteği göndersin diye ona motorun genel "onay başlat" izni mi verilsin, yoksa motor yalnız İK'nın gönderme iznine mi baksın | **KARAR (sahip, 2026-12-24):** seçenek 1, yalnız İK'nın gönderme izni; aşağıda |
 | A-16 | DL-7 öncesi | Görev Merkezi satırında "Onayla" kalsın mı | Kalır (prototip). Öteki seçenek yalnız "Aç ve incele": kazancı, herkesin özeti görerek onaylaması ve tek karar yolu; kaybı, bir tık fazlası |
 | A-3 | DL-6 öncesi | Yanlış onaylanmış, başlamış çalışan nasıl düzeltilir (BL-677 gelene dek) | Seçenek 1; aşağıda |
 | A-11 | Gerçek veriden önce | İptal edilmiş taslaktaki kişisel veri ne kadar saklanır | Süre hukukça belirlenir; o güne dek silinmez, yalnız geçmiş izni olan görür |
@@ -831,10 +831,10 @@ F-5 (onaysız yazılmış liste ve profil kodu): kod DL-2 kapsamına alınır ve
 (`TrustedWorkflowConsumerRequestExecutor.cs:293-299`; FU06 dalında aynı). FU06 paketi bunu değiştirmez: kapsamı servis adı listesi ve kısıtlı içeriktir,
 işlem tablosu bu yol için "kullanıcı izni yok" yazar ve hiçbir maddesi bu denetimi ölçmez.
 
-1. **Yalnız İK'nın gönderme izni (öneri).** İzin listesindeki girdiye istenen izin alanı eklenir; İK girdisi `mod0251.employee.submit` ister, alan boşsa
+1. **Yalnız İK'nın gönderme izni (kabul edildi).** İzin listesindeki girdiye istenen izin alanı eklenir; İK girdisi `mod0251.employee.submit` ister, alan boşsa
    bugünkü denetim sürer (MDM değişmez). Yalnız kısıtlı türde geçerlidir. FU06'nın onaylı kapsamını aşar: yeni sürümü ve MOD-0023 sahibinin onayı
    gerekir. Tahmin 1 saat, Ö-1'e eklendi.
-2. **Genel izni vermek.** Kod değişmez; İK uzmanı satırına `platform.workflow.instances.start` girer. Riski: bu izin kiracının **yayımlanmış her** onay
+2. **Genel izni vermek (seçilmedi).** Kod değişmez; İK uzmanı satırına `platform.workflow.instances.start` girer. Riski: bu izin kiracının **yayımlanmış her** onay
    tanımını, istenen nesne ve kimi tanımda istenen adaylarla başlatır. Kendi başlattığını onaylayamaz ve modüller yalnız kendi işini sayar; yani karar
    sızmaz, ama başkalarının önüne asılsız onay işi koyabilir (`SeedOwnedTenantScopeKeys.cs`).
 
@@ -853,7 +853,9 @@ işlem tablosu bu yol için "kullanıcı izni yok" yazar ve hiçbir maddesi bu d
 - [x] Kimlik ön kontrolü çıkış 0 (2026-12-24)
 - [x] A-13 kararlı (sahip, 2026-12-24)
 - [x] A-8, A-4, A-6, A-10, A-1, A-2, A-5, A-12, A-14, A-15 kararlı (sahip, 2026-12-24)
-- [ ] A-17 kararı DL-4'ten ve Ö-1'in FU06 DL-4'ünden, A-3 kararı DL-6'dan, A-16 kararı DL-7'den önce
+- [x] A-17 kararlı (sahip, 2026-12-24)
+- [ ] MOD-0023-FU06'nın yeni sürümü (A-17) incelendi ve onaylandı; Ö-1'in FU06 DL-4'ünden önce
+- [ ] A-3 kararı DL-6'dan, A-16 kararı DL-7'den önce
 - [ ] Gerçek çalışan verisinden önce canlı veritabanı ve yedek diskinin şifreli olduğu doğrulandı (bugün ölçülmedi)
 - [x] Patch denetim satırındaki AUD-001 §3 sapması paket sahibince kabul edildi (2026-12-24, A-8 ile)
 - [ ] Ö-1…Ö-10 için XMC-001 izinleri kayıtlı; Ö-1 taşıma yolu belli

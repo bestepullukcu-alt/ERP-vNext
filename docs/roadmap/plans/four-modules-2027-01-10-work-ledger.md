@@ -109,6 +109,7 @@ yeniden yapılmaz**.
 |---|---|---|
 | 2026-12-24 | A-13: doğum tarihi, kişisel e-posta ve cep telefonu ayrı izinle korunur; bu sürümde alan şifrelemesi ve okuma izi yok. Şartlar: gerçek veriden önce disk şifrelemesi doğrulanır; ücret, kimlik ve sağlık verisi gelmeden ek şifreleme zorunlu | «Ayrı izin yeterli» |
 | 2026-12-24 | A-4 İK bütün şirketleri yalnız açıkça verilen izinle görür · A-6 taslaklar listede, düzenleyen yalnız sahibi · A-10 değer listeleri ilk sürümde sabit · A-1 hesap–kişi bağı MOD-0360'ta, sonradan bağlamada ikinci onay yok · A-15 "Sistem kullanıcısı" formda kalır · A-2 onay, FU06 DL-4 ve DL-5 bitmeden açılmaz · A-5 `EMP`, grup öneki, numara ilk gönderimde · A-14 Admin kendiliğinden onaylayıcı olmaz · A-12 İzin için okuma dilimi (DL-9) yapılır · A-8 denetimde `MasterData`, Patch satırında değişen alan adı yazılmaz | «Hepsini kabul ediyorum» |
+| 2026-12-24 | A-17: onay motoru, çalışan kaydının gönderiminde genel başlatma iznine değil yalnız İK'nın gönderme iznine (`mod0251.employee.submit`) bakar; MOD-0023-FU06 paketi yeni sürüm ve ayrı onay ister | «Evet, yalnız İK izni» |
 
 Bu kararlar kod yazma ya da başka modüle dokunma (XMC-001) izni değildir.
 
