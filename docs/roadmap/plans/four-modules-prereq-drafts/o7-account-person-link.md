@@ -38,7 +38,7 @@ Kurallar:
 - 4 ve 5'te bağı olmayan ya da başka kiracıdaki kimlik yanıtta yer almaz.
 - Hesap silinince bağ boşalır, kişi yeniden bağlanabilir. Hesap kapatılınca bağ kalır.
 - Bağ hiçbir rol ya da izin vermez. Bağlama ve geri alma denetim kaydına yazılır; ad ve e-posta yazılmaz.
-- Erişim: bugünkü internal/users uçlarının iç anahtarı yeter; yazma için servis belirteci isterseniz o da olur.
+- Erişim: bugünkü internal/users uçlarının iç anahtarı yeter; yazma (2 ve 3) için servis belirteci öneriyoruz. Seçiminizi 28 Aralık'a kadar yazarsanız bizim tarafı ona göre hazırlarız.
 
 Sıra: aynı servise bizden iki küçük iş girecek (üç yeni çalışan izni ve İK servisinin kimliği). Hedefimiz 30 Aralık. Sizin işiniz onlardan sonra girerse çakışma olmaz.
 Tarih: 4 Ocak 2027'de ana dalda olması gerekiyor. İlk bağlanacak hesaplar İK yetkililerininki; onlar bağlanmadan kimse izin hakkı giremiyor.
