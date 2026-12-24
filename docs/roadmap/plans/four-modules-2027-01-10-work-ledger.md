@@ -119,7 +119,7 @@ Bu kararlar kod yazma ya da başka modüle dokunma (XMC-001) izni değildir.
 | Sıra | Masa (sahip + CT, kod yok) | Kod hattı 1 | Kod hattı 2 |
 |---|---|---|---|
 | 1 | İzin: tarama, iş kuralları, prototip | Çalışan DL-1 | Onay motoru eki (Ö-1): taşıma, sonra DL-4 ve DL-5 |
-| 2 | İzin: paket düzeltmesi ve inceleme | Çalışan DL-2, DL-3 | Kimlik servisi işleri (Ö-3, Ö-6, Ö-7), sonra dizin ve küçük işler |
+| 2 | İzin: paket düzeltmesi ve inceleme | Çalışan DL-2, sonra DL-3 (Ö-3'ün dizin çiftini ve Ö-4a'yı bekler) | Önce Ö-6, Ö-9, Ö-3 ve Ö-4a; sonra Ö-7 ve öbür küçük işler |
 | 3 | Toplantı: oluşturma ekranı ve tutanak kusurları, prototip | Çalışan DL-4…DL-9 | İzin'in çalışan bilgisi beklemeyen dilimleri |
 | 4 | Zaman Çizelgesi: kullanım kolaylığı, yardım metni | İzin'in kalan dilimleri | Toplantı ekranı, Zaman Çizelgesi, çizelgede izin günü |
 | 5 | Dört modülün birlikte denenmesi, sunum hazırlığı | düzeltmeler | düzeltmeler |
