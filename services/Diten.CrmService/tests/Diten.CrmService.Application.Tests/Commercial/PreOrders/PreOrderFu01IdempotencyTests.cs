@@ -368,31 +368,22 @@ public sealed class PreOrderFu01IdempotencyTests : PreOrderTestBase
     }
 }
 
-/// <summary>MOD-0168-FU01 — the real mongod of the retry-key tests: the lane's own (<c>CRM_TEST_MONGO_URI</c>, never
-/// 27017–27021) or, without it, a test-owned one. Never a silent skip (F-24).</summary>
+/// <summary>MOD-0168-FU01 — a test-owned mongod (its own free port and dbpath, never 27017–27021; never a silent skip, F-24) with
+/// one fixed-name database that carries the production indexes and class maps.</summary>
 public sealed class PreOrderFu01Mongo : IDisposable
 {
-    private readonly DisposableCrmMongod? _own;
+    private readonly DisposableCrmMongod _mongod = new();
 
     public PreOrderFu01Mongo()
     {
-        var given = Environment.GetEnvironmentVariable("CRM_TEST_MONGO_URI");
-        var usable = !string.IsNullOrWhiteSpace(given) && !Enumerable.Range(27017, 5).Any(p => given.Contains($":{p}", StringComparison.Ordinal));
-        _own = usable ? null : new DisposableCrmMongod();
-        Client = new MongoClient(usable ? given : _own!.ConnectionString);
         Diten.CrmService.Persistence.DependencyInjection.EnsureClassMapsForTests();
-        Database = Client.GetDatabase("MOD0168_FU01_" + Guid.NewGuid().ToString("N"));
+        Database = new MongoClient(_mongod.ConnectionString).GetDatabase("crm_pre_order_fu01_tests");
         typeof(Diten.CrmService.Persistence.DependencyInjection).GetMethod("TryEnsureIndexes", BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, [Database]);
     }
 
-    public MongoClient Client { get; }
     public IMongoDatabase Database { get; }
 
-    public void Dispose()
-    {
-        Client.DropDatabase(Database.DatabaseNamespace.DatabaseName);
-        _own?.Dispose();
-    }
+    public void Dispose() => _mongod.Dispose();
 }
 
 /// <summary>MOD-0168-FU01 DL-3 on a real mongod with the production indexes and class maps: AC-22, AC-38, AC-40, AC-45.</summary>
