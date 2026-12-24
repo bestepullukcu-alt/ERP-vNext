@@ -128,13 +128,14 @@ sınıfı DL-1 ekler. İş alanlarına `Version` adı verilmez.
 | `OwnerUserId` | Guid | Taslağı açan; JWT'den; değişmez |
 | `RequestStatus` | enum | `Draft`, `Submitting`, `PendingApproval`, `Withdrawing`, `Approved`, `Cancelled`; elle yazılmaz. `…ing` ara durumları ekranda "Onay bekliyor (işleniyor)" görünür |
 | `SubmissionNo` | int | Her gönderim niyetinde artar; onay işini ve yineleme anahtarını ayırır |
+| `UnconfirmedSubmissionNo` | int? | Taslağa dönülürken motordaki sonucu kesinleşmemiş gönderim; yeni gönderim ve iptal önce onu sorar |
 | `WorkflowInstanceId`, `ApprovalTaskId`, `SubmittedAtUtc`, `CandidateUserIds` | Guid?, Guid?, tarih?, liste | O anki gönderime ait; güvenilir iptal ilk ikisini ister |
 | `LegalEntityId`, `PlannedStartDate`, `WorkerType` | Guid?, gün?, kod? | Adım 1 |
 | `RequestedAccountUserId` | Guid? | Adım 1 "Sistem kullanıcısı"; yalnız istekte durur, `Employee`'ye geçmez |
 | `LegalFirstName`, `LegalMiddleName`, `LegalLastName`, `DateOfBirth`, `WorkEmail` | metin?, gün?, metin? | Adım 1 |
 | `OrganizationUnitId`, `PositionId`, `ContractType`, `ContractEndDate`, `WorkMode`, `ProbationEndDate`, `FirstHireDate` | Guid?, kod?, gün? | Adım 2 |
 | `PersonalEmail`, `MobilePhone` | metin? | Adım 3 |
-| `LinkedEmployeeId`, `LinkedPersonId` | Guid? | "Aynı kişi" kararı |
+| `LinkedEmployeeId`, `LinkedPersonId`, `IsOpen` | Guid?, bool | "Aynı kişi" kararı; kişinin tek açık isteği tekil dizinle korunur |
 | `SimilarPersonDecision`, `SeenCandidateKeys` | enum?, liste | `SamePerson` / `DifferentPerson`; görülen adayların kimlikleri |
 | `ReservedEmployeeNumber` | metin? | İlk gönderimde ayrılır; onaya dek kullanıcıya gösterilmez |
 | `CreateIdempotencyKeyHash` | metin | Hazır; çift tıklamayı tek kayda indirir, ham anahtar saklanmaz |
@@ -153,7 +154,8 @@ aktörü, `Changes` (alan, eski, yeni), `ReasonText?`, `ReasonCode?`, `WorkflowI
 merkezi denetime kopyalanmaz.
 
 **Dizinler (hepsi `TenantId` ile başlar):** tekil `EmployeeNumber`; tekil (`OwnerUserId`, `CreateIdempotencyKeyHash`); tekil
-kısmi (`EmployeeId`) ve (`PositionId`), `IsOpen = true` koşuluyla; arama için (`EmploymentStatus`, `StartDate`),
+kısmi (`EmployeeId`) ve (`PositionId`), `IsOpen = true` koşuluyla; istekte tekil kısmi (`LinkedPersonId`), alan doluyken ve istek açıkken
+(`IsOpen`: durum `Approved` ya da `Cancelled` değil); arama için (`EmploymentStatus`, `StartDate`),
 (`OrganizationUnitId`), (`RequestStatus`, `OwnerUserId`), (`DateOfBirth`), (`WorkEmail`).
 
 **Form alanı sayımı:** adım 1'de 9, adım 2'de 7 (yönetici salt okunur, sayılmaz), adım 3'te 2; toplam 18 → Compact.
@@ -172,7 +174,8 @@ Bu paketle yazılabilecek yollar:
   ortak dosyadır, eski çağıranların davranışı değişmez
 - Yalnız yeni anahtar ekleme: `frontend/Diten.Web/Resources/SharedResource.{7}.resx`, `PageHelpResource.{7}.resx`,
   `frontend/Diten.Web/Services/Help/PageHelpCatalog.cs`
-- `tests/architecture/audit-ledger/Diten.HcmService.md` (borç satırı yalnız azalır)
+- `tests/architecture/audit-ledger/Diten.HcmService.md` ve `tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs`
+  içindeki yalnız HCM satırı (borç yalnız azalır)
 
 Başka servisteki her dosya Ö tablosundaki işin **kendi** paketi ya da XMC-001 izniyle yazılır; bu paket o izni vermez.
 
@@ -208,6 +211,10 @@ neden şimdi, risk, seçenekler, öneri* ile sahibe sorulur. Süreler yazan ajan
 **Tahmin gerekçesi.** Ö-1: 19 madde altı yazım noktasına dokunur, sabotaj testi ister; taşımanın kendi yeşil koşusu vardır. Ö-3, Ö-10: yeni kitle ve
 iki tarafta ret testleri. Ö-4: üç ayrı iş, yeni bir yazma yolu. **Paralel gidemez:** Ö-3, Ö-6, Ö-7 (kimlik servisinin aynı dosyaları); Ö-1, Ö-2,
 Ö-4a…c, Ö-5, Ö-8, Ö-9'un ortak Platform dosyalarına (bağımlılık kaydı, katalog, izin) dokunan kısımları.
+**Başlama sırası.** DL-1 yanında, izinleri alınmış üç hat açılabilir: Platform (Ö-1; yanında Ö-5), kimlik (Ö-3, sonra Ö-6 ve Ö-7), MDM (Ö-10; kitle adı
+Ö-3 ile baştan sabitlenir). **Ö-4a ve Ö-4b, Ö-1 taşındıktan sonra başlar:** ikisi de servis belirteci kabulüne dokunur ve Ö-1
+`TrustedServiceTokenValidationExtensions.cs`'yi değiştirir. **Ortak dosya riski:** `AuditTrailStandardTests.cs` bütün servislerin borç sayısını tek yerde
+tutar; DL-1 HCM'i 8'den 0'a indirir, aynı anda başka hat sayı değiştirirse çakışır.
 
 **Servisler arası çağrılar** (HCM çağıran, aksi yazılmadıkça)
 
@@ -354,7 +361,7 @@ sunucuda uygulanır. Karar anında karar gününün tarihi kullanılır.
   onaylayıcıya gösterilir. Karardan sonra yeni aday çıkarsa karar yeniden istenir.
 - **Aday için dönen en az bilgi:** ad soyad, çalışan no, birim, durum ve eşleşme nedeni ("aynı e-posta", "aynı ad ve doğum tarihi"). Doğum tarihi,
   e-posta ve telefon dönmez. Kilitlenen doğum tarihi, kullanıcı aynı tarihi yazmadıysa ve `view_sensitive` yoksa "kayıtta var" diye gösterilir.
-- **Tek açık iş (K7):** kişinin aynı anda bir bekleyen ya da aktif istihdamı ve bir açık isteği olur.
+- **Tek açık iş (K7):** kişinin aynı anda bir bekleyen ya da aktif istihdamı ve bir açık isteği olur; ikisi de tekil dizinle korunur.
 - **Boş pozisyon (K9):** o tarihte ve sonrasında başka istihdam yoksa ve dizinde başkasının elle birincil ataması yoksa boştur. Elle atanan
   hesabın e-postası taslaktaki iş e-postasıyla aynıysa pozisyon boş sayılır ve bu onaylayıcıya yazılır.
 - **Yönetici (K13):** pozisyon zincirinde yukarı doğru ilk aktif çalışan; hesaplanır, saklanmaz.
@@ -391,7 +398,7 @@ yazım eski biçimdir, yeniden adlandırılmaz. **[öneri]** satırları var ola
 |---|---|
 | `mod0251.employee.search` | Liste |
 | `mod0251.employee.view` | Profil (Genel, İş ve sözleşme) |
-| `mod0251.employee.view_sensitive` | Profilde doğum tarihi ve İletişim sekmesi |
+| `mod0251.employee.view_sensitive` | Profilde doğum tarihi ve İletişim sekmesi (MOD-0314 gelene dek geçici kural, A-13) |
 | `mod0251.employee.view_status_history` | Geçmiş sekmesi (gerekçeler dahil); `view_sensitive` yoksa doğum tarihi ve iletişim değerleri gizlenir |
 | `mod0251.employee.create_draft` | Taslak açma, kendi taslağını düzenleme ve iptal, benzer kişi kararı |
 | `mod0251.employee.submit` | Kendi taslağını gönderme ve geri çekme |
@@ -436,7 +443,8 @@ yazım eski biçimdir, yeniden adlandırılmaz. **[öneri]** satırları var ola
 | `POST /drafts/{id}/withdraw`, `GET /drafts/{id}/approval`, `POST /drafts/{id}/decision` | Geri çekme; onay sayfası | Yeni |
 | `POST /{id}/employment/cancel`, `POST /{id}/account-link` | Başlamamış istihdam iptali; hesap bağı | Yeni |
 | `GET /api/internal/hcm/directory-usage` (kök dışı) | Pozisyon ve birim için X17 sorusu; servis kimliği ister | Yeni; Gateway'e eklenmez |
-| Çalışan özeti uçları | DL-9 | Yalnız A-12 kabul edilirse |
+| `GET /me/employment-summary` | Oturum sahibinin özeti (DL-9) | Yalnız A-12 kabul edilirse |
+| `GET /api/internal/hcm/employees/{id}/employment-summary`, `GET /api/internal/hcm/employment-summaries` (kök dışı) | İzin'in servis okumaları (DL-9) | Yalnız A-12 kabul edilirse; Gateway'e eklenmez |
 
 ## Acceptance Criteria
 
@@ -448,7 +456,7 @@ yazım eski biçimdir, yeniden adlandırılmaz. **[öneri]** satırları var ola
 - [ ] AC-6 (zorunlu) — [DL-1] Verildi: A'nın taslağı. Yapıldı: aynı kiracıdan, taslak açma izni olan B okumak ve düzenlemek ister. Beklenen: reddedilir, kayıt değişmez; A kendi taslağını doğum tarihiyle birlikte geri okur.
 - [ ] AC-7 (zorunlu) — [DL-1] Verildi: 31 gün önce açılmış taslak. Yapıldı: sahibi açar. Beklenen: taslak düzenlenebilir; süre dolumu yoktur.
 - [ ] AC-8 (zorunlu) — [DL-1] Verildi: her taslak değişikliği. Yapıldı: kaydedilir. Beklenen: geçmişe eski ve yeni değerle bir satır eklenir; geçmiş satırını değiştiren ya da silen kod yolu yoktur.
-- [ ] AC-9 (zorunlu) — [DL-1] Verildi: yayımlanan uç listesi. Yapıldı: taranır. Beklenen: her iş ucu izin ister; `workflow-decisions` ve deneme verisi uçları hiçbir ortamda yoktur; eski form adresi 404, listede yeni kayıt düğmesi yoktur.
+- [ ] AC-9 (zorunlu) — [DL-1] Verildi: yayımlanan uç listesi. Yapıldı: taranır. Beklenen: her iş ucu izin ister; tek istisna gerekçeli `[LoginOnly]` listesidir ve DL-9'a dek boştur; `workflow-decisions` ve deneme verisi uçları hiçbir ortamda yoktur; eski form adresi 404, listede yeni kayıt düğmesi yoktur.
 - [ ] AC-10 (zorunlu) — [DL-1] Verildi: 200 dönen ama "pasif", "bulunamadı" ya da bozuk gövdeli dış yanıt. Yapıldı: referans denetlenir. Beklenen: "geçerli" sayılmaz.
 - [ ] AC-11 (zorunlu) — [DL-2] Verildi: iki birimde iki çalışan; yalnız `search` ve `view` taşıyan kullanıcı. Yapıldı: liste ve profil istenir. Beklenen: liste boş, profil 404; kiracı geneli izin eklenince ikisi de görünür.
 - [ ] AC-12 (zorunlu) — [DL-2] Verildi: çalışanlar ve açık istekler. Yapıldı: hazır görünüm, süzgeç, arama, sıralama ve ikinci sayfa kullanılır. Beklenen: sonuç sunucudan, toplam sayı doğru; çalışan başına bir satır, açık istek başına bir satır.
@@ -470,7 +478,7 @@ yazım eski biçimdir, yeniden adlandırılmaz. **[öneri]** satırları var ola
 - [ ] AC-28 (zorunlu) — [DL-4] Verildi: tek onaylayıcı gönderenin kendisi; ayrıca iş e-postası gönderenin hesap e-postasıyla aynı taslak. Yapıldı: gönderilir. Beklenen: ikisi de gönderilmez, neden yazar.
 - [ ] AC-29 (zorunlu) — [DL-4] Verildi: şirkete ait olmayan birim, bitişi yazılmış pozisyon ve dolu pozisyon. Yapıldı: her biri gönderilir. Beklenen: 409 ve düzeltilecek alan; motorda iş açılmaz.
 - [ ] AC-30 (zorunlu) — [DL-4] Verildi: onay bekleyen istek. Yapıldı: sahibi nedenle geri çeker. Beklenen: istek taslak olur, motordaki iş kapanır, neden geçmiştedir; yeniden gönderim yeni iş açar ve aynı numarayı korur.
-- [ ] AC-31 (zorunlu) — [DL-4] Verildi: motor işi açtı, HCM kesinleştiremeden durdu. Yapıldı: önce düğmeyle, ayrı koşuda arka plan işiyle sürdürülür. Beklenen: bu arada taslak düzenlenemez; aynı iş bulunur, ikincisi açılmaz, istek "Onay bekliyor" olur; iş hiç açılmadıysa taslağa döner.
+- [ ] AC-31 (zorunlu) — [DL-4] Verildi: motor işi açtı, HCM kesinleştiremeden durdu. Yapıldı: önce düğmeyle, ayrı koşuda arka plan işiyle sürdürülür. Beklenen: bu arada taslak düzenlenemez; aynı iş bulunur, ikincisi açılmaz, istek "Onay bekliyor" olur. Motor 409 "tamamlanmadı" derken istek bekler, süre aşımında uyarı çıkar; 404'e dönünce taslak olur. Sonradan açılan iş, sahibi taslağı iptal edince motorda kapanır.
 - [ ] AC-32 (zorunlu) — [DL-4] Verildi: gönderilmiş istek. Yapıldı: motorun örnek, görev ve geçiş kayıtları okunur. Beklenen: ad, e-posta, doğum tarihi ve serbest metin yoktur.
 - [ ] AC-33 (zorunlu) — [DL-5] Verildi: aday onaylayıcı. Yapıldı: onay sayfası açılır. Beklenen: başlıkta çalışanın adı; durum, başlangıç, şirket, birim ve pozisyon, yönetici, sözleşme, iş e-postası, benzer kişi kararı, kaydı giren ve varsa "pozisyonda kendi elle ataması var" görünür (sistem kullanıcısı DL-8 ile gelir); "onaydan sonra iş bilgisi ekrandan değişmez" uyarısı vardır; izinsiz kullanıcı kabuk içinde 403 açıklaması görür.
 - [ ] AC-34 (zorunlu) — [DL-5] Verildi: başlangıcı gelecekte olan istek. Yapıldı: onaylanır. Beklenen: dizinde yalnız görünen adla kişi, numaralı çalışan ve "Başlangıcı bekliyor" istihdamı oluşur; onaydan önce dizinde kişi yoktur.
@@ -493,12 +501,12 @@ yazım eski biçimdir, yeniden adlandırılmaz. **[öneri]** satırları var ola
 - [ ] AC-51 (zorunlu) — [DL-8] Verildi: hesabı olmayan aktif çalışan. Yapıldı: öneri izinli kullanıcı profilden hesap bağlar. Beklenen: bağ kurulur, liste "Bağlı" gösterir, denetim ve geçmiş satırı vardır; aynı hesap ikinci kişiye bağlanamaz.
 - [ ] AC-52 (zorunlu) — [DL-8] Verildi: hesabı bağlı ama iş e-postası farklı çalışan. Yapıldı: konusu kendisi olan isteği gönderir ya da onaylar. Beklenen: reddedilir; denetim e-postaya değil bağa dayanır.
 - [ ] AC-53 (zorunlu) — [DL-4] Verildi: motor işi kapattı, HCM kesinleştiremeden durdu; ayrı koşuda, iptalden hemen önce onay verildi. Yapıldı: arka plan işi koşar. Beklenen: ilkinde istek taslağa döner ve neden bir kez yazılıdır; ikincisinde karar işletilir, istek asılı kalmaz.
-- [ ] AC-54 (zorunlu) — [DL-5] Verildi: aynı yeni kişi için farklı pozisyonlu iki bekleyen istek. Yapıldı: ikisi eşzamanlı onaylanır. Beklenen: biri işletilir; öteki benzer kişi nedeniyle taslağa döner; iki çalışan ve iki etkin kişi kaydı oluşmaz.
-- [ ] AC-55 (zorunlu) — [DL-5] Verildi: eskiden pasif olan kişi için onay. Yapıldı: kişi etkinleştikten sonra HCM işlemi kalıcı reddedilir. Beklenen: kişi yeniden pasif olur; önceden etkin olan kişiye dokunulmaz.
+- [ ] AC-54 (zorunlu) — [DL-5] Verildi: aynı yeni kişi için farklı pozisyonlu iki bekleyen istek. Yapıldı: ikisi eşzamanlı onaylanır. Beklenen: biri işletilir; öteki benzer kişi nedeniyle taslağa döner; iki çalışan ve iki etkin kişi kaydı oluşmaz. Eski (bağlı) bir kişi için ikinci açık istek, eşzamanlı denense de 409 alır.
+- [ ] AC-55 (zorunlu) — [DL-5] Verildi: eskiden pasif olan kişi için onay. Yapıldı: kişi etkinleştikten sonra HCM işlemi kalıcı reddedilir. Beklenen: kişi yeniden pasif olur; önceden etkin ya da açık istihdamı olan kişiye dokunulmaz. Ret yerine yazma çakışması verilirse telafi çalışmaz, işlem yinelenir ve bir kez işlenir.
 - [ ] AC-56 (zorunlu) — [DL-5] Verildi: Görev Merkezi'nden gelen karar ve kullanıcısı olmayan arka plan işi. Yapıldı: karar işletilir. Beklenen: şirket, dizin ve izin denetimi servis kimliğiyle yapılır; biri yanıt vermezse istek bekler, sonra bir kez işletilir.
 - [ ] AC-57 (zorunlu) — [DL-3] Verildi: dizin ya da şirket okuma izni olmayan İK kullanıcısı. Yapıldı: form açılır. Beklenen: eksik izin adıyla yazar; boş liste ya da sonsuz bekleme yoktur.
-- [ ] AC-58 (zorunlu) — [DL-9] Verildi: hesabı bağlı aktif çalışan, bağsız kullanıcı ve başka kiracı. Yapıldı: `/me` özeti `asOf` ile istenir. Beklenen: ilki yalnız sözleşmedeki alanları alır; ötekiler 404 alır; doğum tarihi, e-posta, telefon ve ad dönmez.
-- [ ] AC-59 (zorunlu) — [DL-9] Verildi: çalışan kimliği. Yapıldı: özet İzin'in servis kimliğiyle, sonra kullanıcı JWT'siyle istenir. Beklenen: ilki döner; ikincisi 403.
+- [ ] AC-58 (zorunlu) — [DL-9] Verildi: hesabı bağlı aktif çalışan, bağsız kullanıcı ve başka kiracı. Yapıldı: `/me` özeti `asOf` ile istenir. Beklenen: ilki yalnız sözleşmedeki alanları alır; ötekiler 404 alır; istekte verilen çalışan kimliği yok sayılır; doğum tarihi, e-posta, telefon ve ad dönmez.
+- [ ] AC-59 (zorunlu) — [DL-9] Verildi: çalışan kimliği. Yapıldı: özet İzin'in servis kimliğiyle, kullanıcı JWT'siyle ve Gateway üzerinden istenir. Beklenen: ilki döner; ikincisi reddedilir; Gateway'de yol yoktur (404).
 - [ ] AC-60 (zorunlu) — [DL-9] Verildi: gelecekte başlayacak, aktif ve iptal edilmiş istihdam. Yapıldı: başlangıçtan bir gün önce ve başlangıç günü `asOf` ile okunur. Beklenen: `activeAsOf` yalnız başlamış, iptal edilmemiş istihdamda `true`; işe giriş tarihi istihdam kaydından gelir.
 - [ ] AC-61 (isteğe bağlı) — [DL-9] Verildi: `updatedSince` değeri. Yapıldı: İzin'in eşitleme işi servis kimliğiyle sayfa sayfa okur. Beklenen: değişen her çalışan bir kez döner; kullanıcı JWT'si reddedilir.
 
@@ -521,6 +529,7 @@ yazım eski biçimdir, yeniden adlandırılmaz. **[öneri]** satırları var ola
 | Tekrarsızlık ve pozisyon tekilliği | Tekil dizini kaldır | AC-5, AC-38 |
 | Yarıda kalma | Niyet kaydını atla | AC-31, AC-53 |
 | Aynı kişi yarışı | Kiracı kilidini kaldır | AC-54 |
+| Telafi | Açık istihdam denetimini atla | AC-55 |
 | Özet alanları | Yanıta `DateOfBirth` ekle | AC-58 |
 | Uç izinleri | Bir uçtan `[HasPermission]` kaldır | AC-9 |
 | Dış yanıt | Her 2xx'i geçerli say | AC-10 |
@@ -605,7 +614,7 @@ canlı kontrol ve merge bekleyişi dahil değildir. Her dilim kendi maddelerinin
 ### DL-4 — Onaya gönderme ve geri çekme
 
 - **Ön koşul:** DL-3; Ö-1, Ö-2, Ö-3; A-2, A-5, A-14.
-- **Değişecek:** `SubmitEmployeeDraft*`; `Infrastructure/Workflow/GatewayWorkflowStartClient.cs` yerine güvenilir istemci (bugünkü kayıtlı
+- **Değişecek:** `SubmitEmployeeDraft*`; `CancelEmployeeDraftHandler` (geç açılan işi kapatma); `Infrastructure/Workflow/GatewayWorkflowStartClient.cs` yerine güvenilir istemci (bugünkü kayıtlı
   değil ve genel uca gidiyor).
 - **Yeni:** `WithdrawEmployeeDraftCommand`; aday ve kayıt kodu istemcileri; servis belirteci alımı; niyetleri kesinleştiren arka plan işi. FU06'nın
   kapsam dışı bıraktığı iki parça da buradadır ve MOD-0023 sahibinin XMC-001 iznini ister: `WorkflowTemplateCatalog.cs` içinde kısıtlı işe
@@ -613,7 +622,8 @@ canlı kontrol ve merge bekleyişi dahil değildir. Her dilim kendi maddelerinin
 - **Sabit neden kodları** (şablonda; kiracıya kapalı): `HIRE_APPROVED`, `HIRE_REJECTED`, `HIRE_WITHDRAWN` ve Görev Merkezi'nin gönderdiği
   `WORKCENTER_APPROVE`, `WORKCENTER_REJECT`, `WORKCENTER_DELEGATE`.
 - **Kapsam dışı:** karar işletme; hatırlatma ve süre aşımı.
-- **Ajan:** `backend-architect`; ortam ayarı adları için `integration-agent`; inceleme `security-agent`. **Tahmin:** 4–7 saat (yaklaşık 30 dosya).
+- **Ajan:** `backend-architect`; ortam ayarı adları için `integration-agent`; inceleme `security-agent`. **Tahmin:** 5–8 saat (yaklaşık 32 dosya;
+  motorun dört yanıtı ve geç açılan işin testleri).
 
 ### DL-5 — Onay sayfası ve kararın işletilmesi
 
@@ -656,19 +666,22 @@ canlı kontrol ve merge bekleyişi dahil değildir. Her dilim kendi maddelerinin
 talep gönderme ve hak girme üretimde 503 verir.
 
 - **Ön koşul:** DL-6, DL-8; Ö-7; Ö-3 eki (İzin için Platform → HCM kitlesi, 0,5–1 saat); sözleşmenin yeni sürümünün dondurulması.
-- **En az uçlar** (`/api/v1/hcm/employees` altında, yalnız okuma):
+- **En az uçlar** (yalnız okuma; servis uçları Gateway'in `{everything}` rotasına girmesin diye iç yoldadır):
 
 | Uç | Kim çağırır | Kimlik | İzin'de ne açar |
 |---|---|---|---|
-| `GET /me/employment-summary?asOf=` | Çalışanın oturumu | Kullanıcı JWT'si; kullanıcı → kişi → çalışan. Ayrı izin istemez, yalnız kendisi | Talep, bakiye |
-| `GET /{employeeId}/employment-summary?asOf=` | İzin modülü | Servis belirteci; kimin girebileceğini İzin kendi izniyle denetler | Hak girişi |
-| `GET /employment-summaries?updatedSince=` (isteğe bağlı) | İzin'in eşitleme işi | Servis belirteci | İK listeleri; yoksa İzin DL-4 tam kabul edilemez |
+| `GET /api/v1/hcm/employees/me/employment-summary?asOf=` | Çalışanın oturumu | Kullanıcı JWT'si; kullanıcı → kişi → çalışan. İzin anahtarı yok, yazılı istisna (aşağıda) | Talep, bakiye |
+| `GET /api/internal/hcm/employees/{employeeId}/employment-summary?asOf=` | İzin modülü | Servis belirteci; kimin girebileceğini İzin kendi izniyle denetler | Hak girişi |
+| `GET /api/internal/hcm/employment-summaries?updatedSince=` (isteğe bağlı) | İzin'in eşitleme işi | Servis belirteci | İK listeleri; yoksa İzin DL-4 tam kabul edilemez |
 
+- **`/me` izin istisnası:** `[LoginOnly("Oturum sahibinin kendi istihdam özeti; başka kişi adı verilemez.")]`. Emsal Platform'daki `LoginOnlyAttribute`:
+  yanıt yalnız çağıranın kendisini anlatır ve uç kişi, çalışan ya da kiracı parametresi almaz. Öznitelik ve kapalı listesini denetleyen test
+  HCM'e eklenir; listede tek uç vardır.
 - **Alanlar:** `employeeId`, `personId`, `employeeNumber`, `status`, `asOf`, `activeAsOf`, `hireDate`, `firstHireDate`, `terminationDate`, `legalEntityId`,
   `employmentType`, `version`, `updatedAtUtc`. Ad dönmez; İzin adı MOD-0288'den okur.
 - **Sözleşme v0.3'ten fark:** işe giriş tarihi ve durum `Employee`'den değil istihdamdan gelir; durum değerleri `pending`, `active`, `cancelled`'dır;
   `terminationDate` bu sürümde hep boştur; `seniorityDate` yerine `firstHireDate`; `employmentType` çalışma biçimidir; `ftePercent`, `workLocationId`,
-  olaylar ve `by-person` ucu yoktur; `mod0251.employee.view` tek başına yetmez.
+  olaylar ve `by-person` ucu yoktur; iki servis ucu iç yola taşındı; `mod0251.employee.view` tek başına yetmez.
 - **Kapsam dışı:** İzin tarafındaki bağdaştırıcı (İzin DL-4), olay yayını, izin onaylayanı. İzin onaylayanı dizindeki **elle** pozisyon atamasından
   bulur; atamalar ayrıca girilmelidir (BL-071).
 - **Ajan:** `backend-architect`; inceleme `security-agent`. **Tahmin:** 3–5 saat (yaklaşık 16 dosya).
@@ -681,7 +694,7 @@ eklenmez**. `SourceModule` değeri `HCM-EMPLOYEE-MASTER`'dır (modül kaydıyla 
 | Komut | Olay adı | Nesne (tür) | Yol | Önceki/sonraki ya da değişen alanlar | İstisna sınıfı + gerekçe |
 |---|---|---|---|---|---|
 | CreateEmployeeDraftCommand | hcm.employee-draft.created | EmployeeDraftSession | b | Alan değeri yok | — |
-| PatchEmployeeDraftCommand | hcm.employee-draft.updated | EmployeeDraftSession | b | Alan adı ve değeri yok (K10); ayrıntı kendi geçmişinde | — |
+| PatchEmployeeDraftCommand | hcm.employee-draft.updated | EmployeeDraftSession | b | Yalnız kayıt kimliği ve sürüm; alan adı ve değeri yok | Gerekçeli sapma (AUD-001 §3), aşağıda |
 | CancelEmployeeDraftCommand | hcm.employee-draft.cancelled | EmployeeDraftSession | b | Durum | — |
 | DecideSimilarPersonCommand | hcm.employee-draft.similar-person-decided | EmployeeDraftSession | b | Karar kodu | — |
 | SubmitEmployeeDraftCommand | hcm.employee-draft.submitted | EmployeeDraftSession | b | Durum, onay işi kimliği | — |
@@ -697,6 +710,9 @@ eklenmez**. `SourceModule` değeri `HCM-EMPLOYEE-MASTER`'dır (modül kaydıyla 
 - **Kapalı-başarısız:** bütün komutlar giden kutuya kendi işlemlerinde yazar; `ICentralAuditOutsideTransaction` kullanılmaz.
   `LinkEmployeeAccountCommand` K2 sınıfındadır (kimlik): `ICentralAuditRegulated`, `RequireEnlistment = true`; testi AC-2'nin bağ için
   tekrarıdır. Bağı yazan servis kendi kaydını ayrıca tutar.
+- **AUD-001 §3'ten gerekçeli sapma (`PatchEmployeeDraftCommand`):** §3 satır 10 değişiklikte önce/sonra ya da değişen alan adlarını ister; bu satır alan
+  adı yazmaz. *Gerekçe:* süreç K10 merkezi ize alan adı yazılmasını istemez; hangi alanın eski ve yeni değeri aynı işlemde yazılan
+  `EmployeeChangeHistory`'dedir (AC-8). Komut yine denetlenir; bu bir `İ` istisnası değildir. *Kabul edilmezse:* yalnız alan adları eklenir.
 - **Okuma izi:** bu sürümde okuma satırı yoktur (A-13).
 - **Reddedilenler:** komut içindeki retler `ClassifyFailure` ile `Denied` ya da `Failed` yazılır. `[HasPermission]` 403'ü bugün komuta
   ulaşmadığı için denetime düşmez; bu bilinen ortak sınırdır.
@@ -755,9 +771,9 @@ F-5 (onaysız yazılmış liste ve profil kodu): kod DL-2 kapsamına alınır ve
 
 | Eski kural | Öneri ve gerekçe | Kabul edilmezse |
 |---|---|---|
-| Taslak içeriği şifreli ya da karartılmış saklanır | Alan şifrelemesi yok: depoda ortak parça görülmedi ve şifreli alanda benzer kişi araması ek özet alanı ister. Koruma tipli alan, izne göre yanıt, kiracı sınırı ve kişisel verisiz günlüktür. Veritabanı diskinin şifreli olup olmadığı **ölçülmedi**; gerçek veriden önce bakılır | DL-1'e şifreleme ve arama özeti girer; tahmin yeniden yapılır |
-| MOD-0314 gelene dek hassas okuma reddedilir | Reddedilmez; `view_sensitive` ve kiracı geneli izin birlikte ister. Kimlik no, sağlık ve ücret zaten alınmaz | İletişim sekmesi ve doğum tarihi kapanır; taslak sahibi yalnız kendi girdiğini görür |
-| Hassas okuma denetlenir | Denetlenmez: AUD-001 §7 bunu özel nitelikli veri, ücret, disiplin ve sağlık için ister | `GetEmployeeQuery` için denetim satırı eklenir |
+| Taslak içeriği şifreli ya da karartılmış saklanır | Alan şifrelemesi yok: ortak **kod** görülmedi, şifreli alanda benzer kişi araması ek özet alanı ister. Tasarım emsali vardır: MOD-0289 (satır 906-926; AES-256-GCM, arama için anahtarlı özet) ve MOD-0012-FU01 (zarf şifreleme); şifreleme istenirse bunlardan yürünür. Koruma tipli alan, izne göre yanıt, kiracı sınırı ve kişisel verisiz günlüktür. Veritabanı diskinin şifreli olup olmadığı **ölçülmedi**; gerçek veriden önce doğrulanır | DL-1'e şifreleme ve arama özeti girer; tahmin yeniden yapılır |
+| MOD-0314 gelene dek hassas okuma reddedilir | Reddedilmez; `view_sensitive` ve kiracı geneli izin birlikte ister. Bu **geçici kuraldır**: maskeleme politikasının sahibi MOD-0314'tür (`domain-config.md`), gelince onun kuralı geçerli olur. Kimlik no, sağlık ve ücret zaten alınmaz | İletişim sekmesi ve doğum tarihi kapanır; taslak sahibi yalnız kendi girdiğini görür |
+| Hassas okuma denetlenir | Denetlenmez. AUD-001 §7 özel nitelikli veriyi ve "İK-gizli kayıt (ücret, disiplin, sağlık)"ı sayar; doğum tarihi ve iletişimi **saymaz**. Parantezin kapalı liste mi örnek mi olduğu kuralda yazmaz; öneri dar okumaya dayanır | `GetEmployeeQuery` için denetim satırı eklenir |
 
 **A-3 seçenekleri**
 
@@ -774,6 +790,8 @@ F-5 (onaysız yazılmış liste ve profil kodu): kod DL-2 kapsamına alınır ve
 - [x] Kimlik ön kontrolü çıkış 0 (2026-12-24)
 - [ ] A-8 ve A-13 kararlı (DL-1 için); A-4, A-6, A-10 kararlı (DL-2 ve DL-3 için)
 - [ ] A-1, A-2, A-5, A-12, A-14, A-15 kararlı (başka modül işleri için); A-3 DL-6'dan, A-16 DL-7'den önce
+- [ ] Gerçek çalışan verisinden önce canlı veritabanı ve yedek diskinin şifreli olduğu doğrulandı (bugün ölçülmedi)
+- [ ] Patch denetim satırındaki AUD-001 §3 sapması sahibince kabul edildi (A-8 ile birlikte sorulur)
 - [ ] Ö-1…Ö-10 için XMC-001 izinleri kayıtlı; Ö-1 taşıma yolu belli
 - [ ] `EMP` satırı kayıt kodu kuralına sahip onayıyla girdi
 - [ ] Süreç belgesindeki farklar süreç sahibine iletildi
@@ -788,17 +806,28 @@ F-5 (onaysız yazılmış liste ve profil kodu): kod DL-2 kapsamına alınır ve
 - **Karar nasıl gelir:** HCM kararı çeker, motor itmez. Onay sayfası karardan hemen sonra, arka plan işi düzenli aralıkla
   `terminal-decision-evidence` ucunu okur (MDM emsali). Olay tüketicisi bu sürümde gerekmez.
 - **Gönderme sırası:** (1) denetimler, sonra tek işlemde `SubmissionNo` + 1, adaylar ve `Submitting`; (2) numara ayırma ve motoru türetilmiş GUID ile
-  başlatma; (3) tek işlemde iki motor kimliği ve `PendingApproval`. Motor açıkça reddederse (4xx) taslağa döner. Yanıt belirsizse arka plan işi
-  `start-result` okur: iş varsa kesinleştirir, beş dakika sonra da yoksa taslağa döndürür. Sonradan çıkan işi sonraki gönderim güvenilir iptalle
-  kapatır; kararı K26 ile yok sayılır.
+  başlatma; (3) tek işlemde iki motor kimliği ve `PendingApproval`. Motor kuralla reddederse (409 dışı 4xx) taslağa döner. Yanıt belirsizse arka plan işi
+  `start-result` okur:
+  - *200, iş var:* kesinleştirir.
+  - *404, iş yok:* beş dakika boyunca yeniden sorar; hâlâ yoksa `UnconfirmedSubmissionNo` yazıp taslağa döndürür. Motorun yarıda bırakılmış
+    sayıp kapattığı başlatma da 404 döner.
+  - *409 `WORKFLOW_START_NOT_COMPLETED`:* `Submitting` kalır ve **beklenir**; motor yarım başlatmayı varsayılan 30, en az 15 dakikada kapatır
+    (`WorkflowStartRecoveryOptions.cs`) ve yanıt 404'e döner. HCM süresi (öneri 45 dakika, motorun ayarından uzun olmalı) aşılırsa sağlık
+    denetimi uyarır; kendiliğinden taslağa dönmez. Sahibi aynı düğmeyle aynı anahtarı yineler: motor ya tamamlar ya kesin ret verir. Motor
+    "onaylayacak kimse yok" diye kapattıysa 409 kalıcıdır; tek çıkış bu yinelemedir.
+  - *409 `WORKFLOW_START_RECOVERY_CONFLICT`:* "tutarsız" sayılır, durum değişmez.
+- **Geç açılan iş:** sahibinin sonraki gönderimi **ya da taslağı iptali** önce `UnconfirmedSubmissionNo` için `start-result` sorar; iş varsa güvenilir
+  iptalle kapatır, 409 ise bekletir. Motor iptali yalnız başlatanın JWT'siyle kabul eder; taslağı İK süreç sahibi iptal ederse iş motorda kalır,
+  sağlık denetimi uyarır, gelen karar K26 ile yok sayılır.
 - **Geri çekme sırası:** (1) neden ve `Withdrawing`; (2) iptal ön denetimi, sonra türetilmiş GUID ve `HIRE_WITHDRAWN` ile iptal; (3) `Draft`. Yarıda kalırsa
   karar kanıtı belirler: "kararsız kapandı" → taslak; karar verilmiş → karar işletilir; hâlâ açık → sahibi yeniden
   dener (iptal onun JWT'sini ister).
 - **Gerekçe:** önce HCM'de, karar niyetine (istek, gönderim no, aktör) bağlı saklanır; sonra motora yalnız sabit neden kodu gider. Ortak bir
   ekrandan gerekçesiz geri çevirme gelirse istek yine taslağa döner ve "gerekçe girilmedi" yazılır.
 - **Onayın işletilme sırası:** yeniden denetim → kişiyi aç ya da etkinleştir → (DL-8) hesabı bağla → tek Mongo işleminde çalışan, istihdam,
-  istek durumu, geçmiş ve giden kutu. Son adım kalıcı reddedilirse bağ çözülür; bu onayın açtığı ya da etkinleştirdiği kişi pasifleştirilir,
-  önceden etkin olana dokunulmaz.
+  istek durumu, geçmiş ve giden kutu. **Yazma çakışması ve geçici hata kalıcı ret değildir:** işlem baştan denetimle yinelenir, telafi çalışmaz.
+  Kalıcı ret yalnız kural sonucudur. O zaman bağ çözülür; kişi, ancak bu onay açtıysa ya da etkinleştirdiyse **ve** kiracı kilidi altında açık
+  istihdamı olmadığı görülürse pasifleştirilir. Telafi bitmeden istek taslağa dönmez, böylece aynı kişiye ikinci istek araya giremez.
 - **Bilinen sınırlar:** dizindeki elle pozisyon ataması bu kayıttan türetilmez, ikisi ayrışabilir (BL-071); şirket sonradan kapatılırsa çalışan
   kaydı değişmez; DL-8'e dek konu kişi denetimi e-posta eşleşmesine dayanır; motor "onaylandı" gösterirken kayıt "işletilmedi" olabilir,
   neden geçmiştedir.
