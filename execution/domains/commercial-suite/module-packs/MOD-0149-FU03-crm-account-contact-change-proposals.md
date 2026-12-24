@@ -27,7 +27,7 @@ dependencies:
   - MOD-0149-FU02 (satır görünürlüğü — temsilci yalnız gördüğü kayda değişiklik önerir; kodu 2026-12-24'te main'e girdi, `b321fb4b6`)
   - MOD-0023 (iş akışı örneği, onay görevi, karar; çalışma anı aday listesi `CandidatePrincipalIds`)
   - MOD-0288 / Platform organizasyon koltuğu (temsilcinin koltuğu, tüzel kişiliği, yönetici zinciri — yeni okuma OD-1, OD-2)
-  - Platform bildirimleri (iç gönderim; yeni üç olay kodu, CRM manifesti)
+  - Platform bildirimleri (iç gönderim; yeni dört olay kodu, CRM manifesti)
   - Platform ortak kayıt kodu servisi MOD-0040-FU02 (öneri kodu, OD-3)
   - Diten.AuthService izin kataloğu (yeni dört anahtar, XMC-001 — OD-5) ve rol kullanıcılarını okuyan iç uç (OD-12)
   - MOD-0023-FU06 (planlı; "yalnız kendi başlattığını iptal eder" kuralı — geri çekme hibesinin ön koşulu, §3.4.2)
