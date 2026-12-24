@@ -7,7 +7,7 @@ shell: tenant
 golden_reference: compact
 data_mode: server
 entity_base: EntityBase
-status: draft
+status: ready-for-dev
 owner: ali.tufanoglu
 branch: feature/hr/platform-backbone-hr-source-readiness-new
 started: 2026-06-17
@@ -17,7 +17,7 @@ form_field_count: 18
 
 # MOD-0251 - Core HR / Employee Master
 
-> Revision 6, önceki metin: git `a1a6526d4`. Taslaktır; bu metinle kod yazılmaz. Önceki revizyonlardan taşınmayanlar
+> Revision 6, önceki metin: git `a1a6526d4`. `ready-for-dev` incelemeye hazır demektir; sahibin bu sürüme «onayla» sözü ve onay satırı olmadan kod yazılmaz. Önceki revizyonlardan taşınmayanlar
 > "Taşınmayanlar ve nedeni" tablosundadır.
 
 ## Module Summary
@@ -815,7 +815,7 @@ F-5 (onaysız yazılmış liste ve profil kodu): kod DL-2 kapsamına alınır ve
 | A-17 | **Şimdi (Ö-1 için)** | İK uzmanı isteği göndersin diye ona motorun genel "onay başlat" izni mi verilsin, yoksa motor yalnız İK'nın gönderme iznine mi baksın | **KARAR (sahip, 2026-12-24):** seçenek 1, yalnız İK'nın gönderme izni; aşağıda |
 | A-16 | DL-7 öncesi | Görev Merkezi satırında "Onayla" kalsın mı | Kalır (prototip). Öteki seçenek yalnız "Aç ve incele": kazancı, herkesin özeti görerek onaylaması ve tek karar yolu; kaybı, bir tık fazlası |
 | A-3 | DL-6 öncesi | Yanlış onaylanmış, başlamış çalışan nasıl düzeltilir (BL-677 gelene dek) | Seçenek 1; aşağıda |
-| A-11 | Gerçek veriden önce | İptal edilmiş taslaktaki kişisel veri ne kadar saklanır | Süre hukukça belirlenir; o güne dek silinmez, yalnız geçmiş izni olan görür |
+| A-11 | Gerçek veriden önce | İptal edilmiş taslaktaki kişisel veri ne kadar saklanır | Süre hukukça belirlenir; o güne dek silinmez. İstek özeti `view` ve kiracı geneli izinle, doğum tarihi ve iletişim ayrıca `view_sensitive` ile, geçmiş ve nedenler `view_status_history` ile görünür |
 | A-7 | Sonra | Kişisel e-posta ve telefon profilden düzeltilsin mi | Evet: iki alan, tek komut, geçmişe yazılır. Karar gelene dek salt okunur ve dilimlerde yoktur |
 | A-9 | Sonra | Hatırlatma, süre aşımı, "bekleyen işler" sayfası ve K30 bildirimleri ilk sürüme girer mi (defterde sahip kararı yok) | Hayır. Karşılığı olmayan iki bildirim: **taslağı başkasınca iptal edilen sahibine haber** ve **başlamadan iptalde İK onaylayıcılarına haber**; ikisi de yalnız listede ve geçmişte görünür |
 
