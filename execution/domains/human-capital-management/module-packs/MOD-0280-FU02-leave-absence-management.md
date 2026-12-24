@@ -28,15 +28,16 @@ form_field_count: 8               # largest form: Leave Type (§Entity Fields)
 
 # MOD-0280-FU02 — Leave & Absence Management
 
-> **Revision 14 (2026-12-24).** `ready-for-dev` means ready for review. **It is not an approval:** no code is written without the owner's
+> **Revision 15 (2026-12-25).** `ready-for-dev` means ready for review. **It is not an approval:** no code is written without the owner's
 > word "onayla" for this exact version and its approval row. The approval of revision 10 does not cover this text (CT-APR-01).
 >
 > **Why this revision.** The owner accepted 28 leave decisions on 2026-12-24
 > (`docs/roadmap/plans/four-modules-2027-01-10-work-ledger.md`, "İzin kararları"; cited below as **K-İ1…K-İ28**). They are a
 > scope decision, not approval of this pack. Two benchmarks and a prototype supplied the rest (§Implementation Notes).
 >
-> **Revisions 13 and 14 answer the two independent reviews** of 2026-12-24 (`docs/records/reviews/MOD-0280-FU02/2026-12-24-25765d0f.md`, F-84…F-99,
-> and `…/2026-12-24-2ac5dc1e.md`, F-100…F-104); what each finding changed is in §Implementation Notes. What waits for the owner is in §Open Questions.
+> **Revisions 13, 14 and 15 answer the three independent reviews** in `docs/records/reviews/MOD-0280-FU02/`: `2026-12-24-25765d0f.md` (F-84…F-99),
+> `2026-12-24-2ac5dc1e.md` (F-100…F-104) and `2026-12-25-d26ba58d.md` (F-105, F-106); what each finding changed is in §Implementation Notes. What waits
+> for the owner is in §Open Questions.
 >
 > **Older revisions** (01–12) and the review findings they answered are in git and in `docs/records/reviews/MOD-0280-FU02/`;
 > their rules are kept here, their story is not. What was left behind on purpose is in §Not Carried Over.
@@ -145,7 +146,7 @@ type and with its own entry in the shared date inventory; it is never a `DateTim
 | `LeaveApprovalService` | Installs the approval definition, start, settle, decision read (§Approval Protocol). Shape of FU01 `TimesheetApprovalService`; FU01's `CancelAsync` and `RetireSubmissionAsync` are **not** reused, because they continue past an unsettled start |
 | `LeaveRequestWriter` | The one place a request changes state together with balances and the lock, in one `IPlatformTransactionExecutor` transaction |
 | `LeaveBalanceLedger` | The single writer of `LeaveBalance`; conditional on `Version` |
-| `ILeaveCalendarGateway` | One answer per day: counts 0, 0.5 or 1, with the calendar's reason code, or "not known". The only place that reads MOD-0362 (§Runtime Constraints 3) |
+| `ILeaveCalendarGateway` | One answer per day: counts 0, 0.5 or 1, with the calendar's reason code, or "not known". The only place that reads MOD-0362 and the tenant's country and time zone (§Runtime Constraints 2, 3); remembers its answers inside one request only |
 | `LeaveDayCounter` | Day count over `ILeaveCalendarGateway`, per calendar year |
 | `LeaveDecisionFinalizer` | Applies one MOD-0023 outcome once per (instance, outcome) |
 | `LeaveOwnRecordGuard` | Refuses an HR action on the caller's own record (K-İ12) |
@@ -396,7 +397,7 @@ MOD-0023's own endpoints and its task page still take a comment, whatever is cho
 
 ### Existing pieces this pack relies on (read in code 2026-12-24)
 
-`IPlatformTransactionExecutor`; `ILineManagerResolver`; `ITaskSeatDirectory`; `IPersonReferenceRepository`; `IWorkingCalendarProvider`; `GetWorkingCalendarByIdQuery`; `IWorkingHoursProvider` (time zone only);
+`IPlatformTransactionExecutor`; `ILineManagerResolver`; `ITaskSeatDirectory`; `IPersonReferenceRepository`; `IWorkingCalendarProvider`; `GetWorkingCalendarByIdQuery`; `ITenantRegistryRepository.GetByIdAsync` (read only);
 MOD-0023's start, cancel and `SupersedeWorkflowHalfStartCommand`; `IApprovalSourceResolver`; the notification dispatch FU01 uses; the
 AuthService explicit-grant set with leave's three keys (commit `5bdf42fa4`, on origin/main). MOD-0003 and MOD-0037 are not built;
 the interim is in ADR-005 addendum 1.
@@ -410,9 +411,9 @@ Every call this module makes or receives, with who is asking and what happens wh
 | `GET /api/v1/hcm/employees/me/employment-summary?asOf=` (HcmService, via Gateway) | the user's own JWT, forwarded; no permission key on that endpoint | 404 → `LEAVE_EMPLOYEE_NOT_LINKED`; anything else or 3 s → 503 `LEAVE_EMPLOYEE_SERVICE_UNAVAILABLE`; one retry on a transient answer | read only | no (P-2, P-3) |
 | `GET /api/internal/hcm/employees/{id}/employment-summary?asOf=` (direct, not in the Gateway) | service token of `Diten.Platform`; **this module** has already checked the HR key and the caller's own `/me` | 404 → `LEAVE_EMPLOYEE_NOT_FOUND`; else 503 as above | read only | no (P-2, P-4) |
 | `GET /api/internal/hcm/employment-summaries?updatedSince=` | service token; runs without a user | run ends with an error code; the old snapshot stays | page by page, each row idempotent on (`employeeId`, `version`) | no (P-2, P-4) |
-| `IWorkingCalendarProvider.IsWorkingDayAsync` (MOD-0362, in process), one call per day | system read, tenant from the server context; the query is sent in process, so no calendar key is asked of the user | never throws; an answer that is not `resolved` has no value → 409 `LEAVE_CALENDAR_UNRESOLVED` (§Runtime Constraints 3) | read only | yes |
+| `IWorkingCalendarProvider.IsWorkingDayAsync` (MOD-0362, in process), one call per day and scope in a request | system read, tenant from the server context; the query is sent in process, so no calendar key is asked of the user | never throws; an answer that is not `resolved` has no value → 409 `LEAVE_CALENDAR_UNRESOLVED` (§Runtime Constraints 3) | read only | yes |
 | `GetWorkingCalendarByIdQuery` (MOD-0362, in process), only for a half-holiday day, at most two calendars a year | the same | not found or an exception → 409 `LEAVE_CALENDAR_UNRESOLVED` | read only | yes |
-| `IWorkingHoursProvider` (in process), for the tenant's time zone only | the same | never throws; UTC when the tenant cannot be read, and then the country is missing too and the day count refuses | read only | yes |
+| The tenant's own record: country and time zone (`ITenantRegistryRepository.GetByIdAsync`, in process), once per request | system read; the id comes from the server context | not found or an exception → 503 `LEAVE_ORGANISATION_UNAVAILABLE`, nothing written | read only | yes |
 | Positions with unit and company, seats, line manager, holders (MOD-0288, in process; HR needs no `platform.positions.read`) | system read | exception → 503 `LEAVE_ORGANISATION_UNAVAILABLE`, nothing written | read only | yes |
 | Company check on a settings write (`IWorkingCalendarLegalEntityValidator` → Gateway → MDM `lookup-validation`; used as it is). `ILegalEntityReferenceValidator` is not used: it answers the same 404 for every failure | the HR user's JWT, forwarded; MDM asks `mdm.legal-entities.read` | not found or not active → `LEAVE_COMPANY_INVALID`; right missing (403), outage or 3 s → 503 `LEAVE_COMPANY_CHECK_UNAVAILABLE`, nothing written | read only | yes |
 | `GET /api/legal-entities/lookup` (settings screen and company filters, browser → Gateway) | the HR user's JWT; `mdm.legal-entities.read` | the screen says the companies could not be read; stored rows stay | read only | yes (FU01's settings use it) |
@@ -429,7 +430,11 @@ Every call this module makes or receives, with who is asking and what happens wh
 ## Runtime Constraints
 
 1. Mongo, tenant-scoped, nothing deleted (§Owned Objects); `TenantId` only from the server context; another tenant's id answers 404.
-2. "Today" and every day boundary are in the tenant's time zone, from `WorkingHoursResult.TimeZone`.
+2. "Today" and every day boundary are in the tenant's time zone. **Country and time zone come from one read of the tenant record per request**
+   (`ITenantRegistryRepository.GetByIdAsync` with the tenant of the server context): the country is `Tenant.Country`; the zone is `Settings.Timezone`, else
+   `DefaultTimezone`, else UTC, the order `WorkingHoursProvider` uses. If the record cannot be read, whatever needs "today" or a day count answers 503
+   `LEAVE_ORGANISATION_UNAVAILABLE` and writes nothing. UTC never stands in for a tenant that was not read. `IWorkingHoursProvider` is not used: it does not
+   give the country, and it answers UTC after a failed read without saying so.
 3. **Day count (MOD-0362).**
    - Weekends, public holidays and company closures do not count; a make-up working day counts; a half holiday counts 0.5.
    - **A half holiday on a day that does not count anyway counts 0** — a weekend day, or a day another entry closes fully. Example: a half holiday on
@@ -440,6 +445,8 @@ Every call this module makes or receives, with who is asking and what happens wh
      `EffectiveDate` that is neither a half day nor a make-up day. The inheritance of the weekend is worked out by MOD-0362; this module does not repeat it.
    - **Which calendar.** Country of the tenant, and unit and company of the first seat of `ActiveForUserAsync` (the primary one when there is one): the same
      choice as `WorkingHoursProvider`, so leave and timesheet follow the same calendar.
+   - **Inside one request each question is asked once:** one answer per (day, country, unit, company) and one per opened calendar, as `WorkingHoursProvider` does for
+     many people (`dayKinds`). Nothing is remembered between requests, so a calendar change is seen by the next one.
    - **Exceptions are never merged.** The calendar picks one override: the organisation unit's, else the company's, else the
      tenant's. If a unit has its own override, the company's closure does not apply to it. This module only reads the answer.
    - A half-day request counts 0.5. On a half holiday the working half is the morning: a morning request counts 0.5, an
@@ -465,7 +472,8 @@ Every call this module makes or receives, with who is asking and what happens wh
    rule, the officer's own included. Reading lists, leave types and the approver settings need no link, so HR can prepare them earlier.
 8. **Later calendar change (K-İ8, K-İ14).** `GET /admin/requests/affected` counts each pending or approved request of the asked
    period again (at most 500 per call; the answer says when it was cut). Fewer days → "return N days": HR presses, the **server** counts
-   once more and gives back the difference. More days → information only, never deducted. Not countable → shown as such. A person who
+   once more, in a new request, and gives back the difference. The list reads seats, positions and units once for all its rows (`ActiveAsync`, `GetByIdsAsync`) and
+   asks the calendar as item 3 says, so its cost follows the different days and calendars, not the number of requests. More days → information only, never deducted. Not countable → shown as such. A person who
    moved to another company since may appear too; HR decides.
 9. Correctness never depends on a job: a decided or closed approval is applied on every read of the request as well as by the sweep.
 10. Browser → `/Leave/api/*` → Gateway 5000 → Platform 5057. No token or tenant id in scripts. No inline CSS.
@@ -959,7 +967,7 @@ it becomes complete, and earlier slices show their own part. AC-1…AC-60 keep t
 - [ ] AC-67 (zorunlu) — [DL-2] The missing list returns active employees without a row for the chosen year and type, and not those with one.
 - [ ] AC-68 (zorunlu) — [DL-2] An HR user cannot set or bulk-enter the own entitlement (`LEAVE_OWN_RECORD_FORBIDDEN`); an unlinked HR user is refused (`LEAVE_OWN_RECORD_UNVERIFIED`); another HR user can.
 - [ ] AC-69 (zorunlu) — [DL-3] Local today is 10 March 2027: a leave from 8 February (30 days back) is accepted with `IsBackDated`, from 7 February → `LEAVE_TOO_FAR_BACK`.
-- [ ] AC-70 (zorunlu) — [DL-3] One day the calendar does not resolve (no calendar for its year, no country), a failed seat read and a seat whose unit is not found each stop preview and submit with the named code; sabotage evidence: without the check the day would be counted.
+- [ ] AC-70 (zorunlu) — [DL-3] One day the calendar does not resolve (no calendar for its year, no country), a failed seat read and a seat whose unit is not found each stop preview and submit with the named code; a tenant record that cannot be read → 503 `LEAVE_ORGANISATION_UNAVAILABLE` and never a "today" in UTC; the zone equals the one `IWorkingHoursProvider` gives for the same tenant; sabotage evidence: without the check the day would be counted.
 - [ ] AC-71 (zorunlu) — [DL-3] A company closure does not count, a make-up Saturday counts; an employee whose unit has its own calendar override follows only that one and the company's closure does not apply to them.
 - [ ] AC-72 (zorunlu) — [DL-3] A type with limit 4: 4 counted days accepted, 5 → `LEAVE_MAX_DAYS_EXCEEDED`; empty limit → no check.
 - [ ] AC-73 (zorunlu) — [DL-3] No entitlement row → `LEAVE_ENTITLEMENT_NOT_ENTERED`; a row with too few days → `LEAVE_BALANCE_INSUFFICIENT`; a leave over 31 December needs both years.
@@ -995,7 +1003,7 @@ it becomes complete, and earlier slices show their own part. AC-1…AC-60 keep t
 - [ ] AC-103 (zorunlu) — [DL-16] Lists show names read from MOD-0288 and store none; without the person record the employee number is shown; a failed run leaves the old rows.
 - [ ] AC-104 (zorunlu) — [DL-16] A user with only the row-scoped read keys gets 403 on `GET /entitlements`, `GET /admin/requests` and `GET /admin/sync-runs`.
 - [ ] AC-105 (zorunlu) — [DL-17] A holiday declared later on one day of an approved 5-day leave: the list says "return 1 day", HR confirms, the server counts, the balance rises by 1, the employee is told; a second press → 409 `LEAVE_RETURN_NOT_APPLICABLE`; the number cannot be typed.
-- [ ] AC-106 (zorunlu) — [DL-17] A calendar change that raises the count is shown and changes no balance; a day without a calendar is shown as not countable; the own request and an unlinked HR user get no return; without `leave.admin-requests.read` the affected list answers 403.
+- [ ] AC-106 (zorunlu) — [DL-17] A calendar change that raises the count is shown and changes no balance; a day without a calendar is shown as not countable; the own request and an unlinked HR user get no return; without `leave.admin-requests.read` the affected list answers 403; for 500 requests over the same five days, of people in two calendar scopes, the calendar is asked 10 times and seats, positions, units and tenant are read once each (counted by the test; without the memory 2,500 calendar questions).
 - [ ] AC-107 (zorunlu) — [DL-18] A row whose next year already has an opening carry-over is skipped and counted in the run's result.
 - [ ] AC-108 (zorunlu) — [DL-8] An HR user with every HR key but no linked account is refused with 409 `LEAVE_OWN_RECORD_UNVERIFIED` on HR cancel and re-check, and nothing changes; after the link the same act works; lists, types and settings work without a link.
 - [ ] AC-109 (zorunlu) — [DL-11] After a Platform start the old page "Time, Attendance & Leave" is in no tenant's menu, while its address, keys and data are unchanged; "Leave" is in the menu for a user with `leave.requests.read`.
@@ -1106,6 +1114,8 @@ origin/main and, in `Diten.Platform`, P-1.
 
 ## Implementation Notes
 
+- **Revision 15 (2026-12-25), third review (suitable, two low findings).** Checked in code first; both hold. F-105 → §Runtime Constraints 3 and 8, AC-106. The same
+  measurement showed one seat, position and unit read per request in the list; they are now read together. F-106 → §Runtime Constraints 2, §External Calls, AC-70.
 - **Revision 14 (2026-12-24), second review.** Each was checked in code first; all five hold. F-100 the card decision stops DL-4, not DL-16 → P-5, O-12, §Slice Notes,
   AC-120. F-101 P-6 is dropped: the calendar's answer already carries the ids of the calendars it used, and an existing read gives their weekend and entries, so leave
   finds the half holiday on a free day itself → §Runtime Constraints 3, AC-70, AC-110; DL-3 waits for nobody else. F-102 no delete, no `DeletedAt` → §Owned Objects,
