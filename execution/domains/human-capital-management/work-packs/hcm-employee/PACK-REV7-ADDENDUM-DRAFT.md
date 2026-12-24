@@ -27,7 +27,8 @@ Onay satırı paketin tam özetine bağlıdır. Paket dosyası erken değişirse
 
 1. Bu ek **ayrı dosya kalır**. Paket, sürüm 6 (`c6cfa1f8…`), **DL-3 inmeden değişmez**; hazırlık ve inceleme bu dosyada yapılır.
 2. DL-1, DL-2 ve DL-3 sürüm 6 ile dağıtılır **ve kabul edilir**.
-3. DL-3 indikten sonra sürüm 7 pakete yazılır, incelenir, «onayla» istenir. DL-4 ancak bundan sonra dağıtılır.
+3. Sürüm 7'nin tam metni **şimdiden ayrı bir dalda** yazılır, incelenir ve o metnin özetiyle «onayla» istenir; bunlar DL-3'ü beklemez. DL-3'ün kabulünü yalnız paket dosyasının **çalışılan dala alınması** bekler. DL-4 ancak bundan sonra dağıtılır.
+   M-5 gelene dek bilinen bedel: kişi açıldıktan sonra arama sınırı aşılırsa istek bekler; pozisyon kilitli, kişi etkin ama çalışansız kalır. Uzayan bekleme uyarısı nedeni (sınır aşıldı) göstermelidir.
 
 ## M-1. Numara motor çağrılmadan önce kaydedilir (DL-4)
 

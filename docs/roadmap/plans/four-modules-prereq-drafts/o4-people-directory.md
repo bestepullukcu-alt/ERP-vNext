@@ -57,7 +57,7 @@ Ortak kök [öneri]: `/api/internal/v1/organization-directory`. Yalnız dizin ki
 | Durum | Ne olur | Kullanıcı ne görür |
 |---|---|---|
 | Bir sayfa okunamadı ya da ekranda toplam 10 saniye doldu (geçici) | Yeniden denenir; karar anında istek "Onay bekliyor" kalır | "Benzer kişi denetimi şu an yapılamadı. Taslağınız kayıtlı, biraz sonra yeniden deneyin." |
-| 1000 kişi okundu, daha var (kalıcı) `PERSON_SEARCH_LIMIT_EXCEEDED` [öneri] | **Yeniden denenmez**, işletime bildirilir. İşletim ayarı yükseltir, kullanıcı denetimi yeniler. Karar anında çıkarsa istek beklemez, bu nedenle taslağa döner | "Rehberde bu adla 1000'den çok kayıt var, denetim tamamlanamadı. Taslağınız kayıtlı. Destek ekibine bildirildi; sınır yükseltilince yeniden denetleyin." |
+| 1000 kişi okundu, daha var (kalıcı) `PERSON_SEARCH_LIMIT_EXCEEDED` [öneri] | **Yeniden denenmez**, işletime bildirilir. İşletim ayarı yükseltir, kullanıcı denetimi yeniler. Karar anında çıkarsa sürüm 7 ekinin M-5'i gelene dek istek **bekler** ve uyarı nedeni gösterir; M-5 ile nedeniyle taslağa döner | "Rehberde bu adla 1000'den çok kayıt var, denetim tamamlanamadı. Taslağınız kayıtlı. Destek ekibine bildirildi; sınır yükseltilince yeniden denetleyin." |
 
 **Bilinen sınır:** sayfalar okunurken eklenen kişi atlanabilir. Karar anında arama yinelendiği için kabul edilir.
 
@@ -200,6 +200,7 @@ sınır yükseltilince aynı taslak denetimden geçer.
 | Süresi dolan işaret "yok" sayılır | 22 |
 | 4a'da önce kayıt, sonra işaret okunur | 23 |
 | Kullanım yanıtında önce istihdam, sonra istek okunur | 20'nin İK yarısı |
+| Pozisyon ve birim yanıtından `changeInProgress` çıkarılır (4a kabulü: alan vardır, değeri `false`) | 4a'nın alan testi [eklenecek] |
 | 1001 kişide sınır yok sayılır · kalıcı durum geçici gibi yinelenir | DL-3'teki 1001 kişi testi |
 | İK istemcisi ikinci sayfayı okumaz | DL-3'teki 101 kişi testi |
 
