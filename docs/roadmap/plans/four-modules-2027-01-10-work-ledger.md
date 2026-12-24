@@ -60,7 +60,7 @@ yeniden yapılmaz**.
 |---|---|---|
 | Evrak | Platform'da dosya deposu var (`IContentStorageGateway`, MOD-0262-FU01). HCM'de `EmployeeDocumentLink` tanımlı, onu kullanan uç yok. İK belge ekranı MOD-0313 yer tutucu | Dosya ortak depoda, çalışanda yalnız bağ. 10 Ocak'ta yok. E-imza (MOD-0022) ayrı iş |
 | Adres, acil durum kişisi | Çalışan modelinde alan yok; `Domain` klasörlerinde ortak adres varlığı dosya adıyla bulunmadı | Çalışan modülünde, çalışana bağlı ayrı kayıt (tür, geçerlilik). Ortak adres rehberi şimdi kurulmaz; ekransız arka uç yazılmaz |
-| Zimmet | Varlık modülleri Blueprint'te (MOD-0134 Fixed Assets, MOD-0225 CMDB / Asset Management); servislerin `src` klasörlerinde adında "Asset" geçen dosya yok | Çalışan formuna yazılmaz; varlık modülü gelince profilde yalnız görünür |
+| Zimmet | MOD-0134 Fixed Assets ve MOD-0225 CMDB / Asset Management Blueprint'te var, ama hiçbirinde "çalışana verme ve geri alma" yazmıyor; servislerin `src` klasörlerinde adında "Asset" geçen dosya yok | Çalışan formuna yazılmaz. Verme / geri alma işinin yeri sahip kararı (aşağıda) |
 
 ## Prototipin sınırı (sahip, 2026-12-24)
 
@@ -68,3 +68,30 @@ yeniden yapılmaz**.
 - Düğme sınıfı, HTML, renk ve yerleşim ayrıntısı prototipten kopyalanmaz; yazan ajan sistemin Golden Reference ve arayüz kurallarına göre kurar.
 - Açıkça yazılacak davranışlar: adımlar serbest gezilir, ortak zorunlu alan sayacı kullanılır, eksikken taslak açık ve onaya gönderme kapalı, geri çevirme gerekçesi onay sayfasında.
 - Adım adım form Golden Compact kalıbında olmadığı için bu fark pakette açıkça karara bağlanır.
+
+## Çalışan alanları → Blueprint modülü (master 8.8, Excel'in kendisi okundu, 2026-12-24)
+
+| Prototipteki konu | Blueprint'teki sahibi | Not |
+|---|---|---|
+| Kişi, istihdam, görev | MOD-0251 Core HR / Employee Master | Asıl kayıt |
+| Profil ekranı, profil zenginleştirme | MOD-0298 Employee Profile Workspace | MVP ayrımı kararı: profil sayfaları MOD-0251'de yapılır |
+| Birim, pozisyon | MOD-0288 | Hazır |
+| Evrak ekranı / dosyanın kendisi | MOD-0313 / MOD-0262 | 0313 dosyayı kopyalamaz, bağlar |
+| Elektronik imza | MOD-0022 e-Signature Service | |
+| Çalışma izni, vize ve sözleşme bitiş takibi | MOD-0318 HR Compliance & Statutory Reporting | "Permit / Contract Expiry Tracker" |
+| Hassas alan yetkisi | MOD-0314 | |
+| Eğitim kayıtları (şirket içi) | MOD-0309 | Okul ve önceki iş geçmişi burada açıkça yazmıyor |
+| Ücret, yan haklar / bordro | MOD-0316 / MOD-0279 | MOD-0289 banka kaydı şirket ve tedarikçi içindir; çalışan IBAN'ının sahibi yazmıyor |
+| Masraf merkezi | MOD-0291 | |
+| Vardiya, devam, izin | MOD-0280 | |
+| Ayrılış, çıkış görüşmesi | MOD-0305 | |
+| Adım adım form (wizard) kalıbı | MOD-0286 UI Design System & Page Pattern Governance | "Wizard Pattern Governance" sayfası |
+
+**Blueprint'te karşılığı bulunmayanlar** (bütün sayfalarda İngilizce anahtar sözcüklerle arandı):
+
+| Konu | CT önerisi (karar değil) |
+|---|---|
+| Ev adresi, acil durum kişisi, bakmakla yükümlü olunanlar | Yeni modül açılmaz; MOD-0251'in "employee legal profile" kapsamında, pakete yazılır |
+| Okul ve önceki iş geçmişi | Yeni modül açılmaz; MOD-0298 "HR profile enrichments" kapsamında, sonra |
+| Çalışana eşya verme ve geri alma (zimmet) | 10 Ocak'tan sonra ayrı aday olarak sahip kararına gelir; MOD kimliği uydurulmaz |
+| Şube / çalışma yeri | MOD-0241 Site Management klinik araştırma merkezi içindir, uymaz. Alan "Sonra"; sahibi belirlenince açılır |
