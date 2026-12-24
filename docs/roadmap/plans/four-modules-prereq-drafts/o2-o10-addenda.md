@@ -29,15 +29,17 @@ Uç, üç kimlik başlığı ve yanıt aynı kalır (sözleşme 1.0.0, yalnız e
 
 | Yanıt | Ne zaman | İK servisi ne yapar |
 |---|---|---|
-| 403 `RECORD_CODE_PERMISSION_MISSING` | Gönderende `mod0251.employee.submit` yok | Gönderme reddedilir |
+| 403 `RECORD_CODE_PERMISSION_MISSING` | Gönderende `mod0251.employee.submit` yok | İstek nedeniyle taslağa döner |
 | 403 `RECORD_CODE_FORBIDDEN` | Kimlik bilgisi `EMP` için izinli değil | Gönderme durur, işletime bildirilir |
-| 409 `GROUP_PREFIX_MISSING` / `GROUP_PREFIX_MISMATCH` | Kiracının grup öneki yok ya da belgelerdekiyle farklı | Taslak kalır, neden gösterilir |
+| 409 `GROUP_PREFIX_MISSING` / `GROUP_PREFIX_MISMATCH` | Kiracının grup öneki yok ya da belgelerdekiyle farklı | İstek nedeniyle taslağa döner |
 | 400 `IDEMPOTENCY_KEY_REUSED` | Aynı anahtar farklı içerikle | Hata; yeni anahtar üretilmez |
 | 401 | Kimlik başlıkları yok ya da yanlış | Gönderme durur, işletime bildirilir |
-| 403 `RECORD_CODE_TENANT_NOT_ACTIVE` | Kiracı etkin değil | Taslağa döner, neden gösterilir |
-| 422 | Kapsam ya da tür kuralı tutmuyor | Taslağa döner, neden gösterilir (Çalışan paketi böyle sayıyor) |
+| 403 `RECORD_CODE_TENANT_NOT_ACTIVE` | Kiracı etkin değil | İstek nedeniyle taslağa döner |
+| 422 | Kapsam ya da tür kuralı tutmuyor | İstek nedeniyle taslağa döner |
 | 413 | Gövde çok büyük | Yazılım hatası; işletime bildirilir |
 | 429, 503 (`AUDIT_RECORD_UNAVAILABLE` dahil) | Geçici | Aynı anahtarla yinelenir |
+
+Ret, gönderme niyeti yazıldıktan sonra gelir: istek "gönderiliyor"dan taslağa **döner**, nedeni kaydedilir, onay motoru çağrılmaz (Çalışan paketi, "Numara kesin reddedildi").
 
 **Sabitlenecek ad.** İK'nın `ConsumerService` değeri `DITENHCMSERVICE` [öneri]; var olan ikisinin kalıbı: `DITENMDMSERVICE`, `DITENFINANCETREASURYSERVICE`.
 

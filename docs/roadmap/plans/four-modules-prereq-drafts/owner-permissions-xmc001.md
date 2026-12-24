@@ -68,6 +68,13 @@
 - **Yer:** `MOD-0168-FU01-pre-order-mobile-hardening.md`, kendi karar kaydı ve kayıt defteri. O paketin onayı yenilenir.
 - **Söz:** «Ö-1d: evet. İptal kuralı yeni numara alsın; numarayı ön sipariş ekibi ayırsın ve kendi belgesini düzeltsin.»
 
+### DL-4 izni: işe giriş onayını motora tanıtma (Ö-1'in kodu taşınınca, Çalışan DL-4'ün kabulünden önce)
+- **Karar:** onay motoru "işe giriş" onayını tanısın mı? Örnek: tanımazsa Ayşe'nin isteği gönderilince motor reddeder.
+- **Yer:** MOD-0023; `Seed/workflow-templates/product-identity-templates.json` içinde bir gizli şablon ve `TrustedWorkflowStartAuthorization` ayarında bir İK girdisi (depoda geliştirme ayar dosyası); testleri.
+- **Risk:** orta. MDM'nin yedi şablonu ve girdileri değişmez. Canlı ortam ayarı ve sırlar kapsamda değildir, ayrıca sorulur.
+- **Seçenek:** (a) DL-4 ile birlikte, önerimiz · (b) MOD-0023 sahibi yazsın · (c) bırak; işe giriş onaya gidemez.
+- **Söz:** «DL-4 izni: evet. Onay motoruna yalnız bir işe giriş şablonu, bir İK girdisi ve testleri eklensin; canlı ayar ayrıca sorulsun.»
+
 ### Ö-8: işe giriş kartı (Çalışan DL-7'den önce)
 - **Karar:** Ayşe'nin işe giriş kartında ret ve bilgi iste kapansın mı? Bugün onaylayan karta onun hakkında özel bir gerekçe yazabilir.
 - **Yer:** O-12 ile aynı beş dosya, yeni başlık çözücüsü ve 7 dilde başlık. Kartta kişi adı görünmez.
