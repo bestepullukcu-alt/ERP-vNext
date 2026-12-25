@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Diten.Platform.Domain.Enums;
 
 namespace Diten.Platform.Application.Features.TimeEntry;
@@ -297,9 +298,29 @@ public sealed record AcceptTimeSuggestionRequest(int ExpectedVersion, Guid? Task
 /// <summary><see cref="ExpectedVersion"/> is the switch row's version as last read, 0 when the entity has no row (F11).</summary>
 public sealed record SetLegalEntityTimerSwitchRequest(int ExpectedVersion, bool TimerEnabled, string? Reason);
 
-/// <summary>DL-11 — the company's time zone; a null <see cref="TimeZoneId"/> removes it (the tenant's zone applies).
+/// <summary>DL-11 — the company's time zone. The body must NAME <c>timeZoneId</c>: only an explicit null removes the
+/// zone (the tenant's zone applies then), so a forgotten or misspelt field cannot wipe a saved one.
 /// <see cref="ExpectedVersion"/> is the version of the same company row the switch uses, 0 when there is none.</summary>
-public sealed record SetLegalEntityTimeZoneRequest(int ExpectedVersion, string? TimeZoneId);
+public sealed record SetLegalEntityTimeZoneRequest
+{
+    private readonly string? _timeZoneId;
+
+    public int ExpectedVersion { get; init; }
+
+    public string? TimeZoneId
+    {
+        get => _timeZoneId;
+        init
+        {
+            _timeZoneId = value;
+            NamesTimeZoneId = true;
+        }
+    }
+
+    /// <summary>True when the body carried <c>timeZoneId</c>: the serializer calls the setter only then.</summary>
+    [JsonIgnore]
+    public bool NamesTimeZoneId { get; private init; }
+}
 
 // ── Responses ────────────────────────────────────────────────────────────────────────────────────────────────────
 // No field here is, or is computed as, a ratio of recorded time to an estimate or a target (pack §8.7, Z-4):

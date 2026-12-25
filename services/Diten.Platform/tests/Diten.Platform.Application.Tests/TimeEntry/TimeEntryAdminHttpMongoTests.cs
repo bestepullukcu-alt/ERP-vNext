@@ -3,6 +3,7 @@ using System.Text.Json;
 using Diten.Platform.Application.Contracts.Audit;
 using Diten.Platform.Application.Features.TimeEntry;
 using Diten.Platform.Application.Features.TimeEntry.Commands;
+using Diten.Platform.Application.Features.TimeEntry.Validators;
 using Diten.Platform.Domain.Entities.TimeEntry;
 using Diten.Platform.Domain.Enums;
 using Diten.Platform.Infrastructure.Persistence.Schema;
@@ -301,6 +302,107 @@ public sealed class TimeEntryAdminHttpMongoTests : TimeEntryScenario
         Assert.Equal(HttpStatusCode.BadRequest, refused.Status);
         Assert.Equal(TimeEntryReasonCodes.TimeZoneInvalid, refused.ReasonCode);
         Assert.Empty(await CompanyRowsAsync());
+    }
+
+    [Fact]
+    public async Task A_body_that_does_not_name_timeZoneId_is_400_and_only_an_explicit_null_removes_the_zone()
+    {
+        var saved = await SetZoneAsync(0, "Europe/Madrid");
+        Assert.Equal(HttpStatusCode.OK, saved.Status);
+        var version = saved.Data.GetProperty("version").GetInt32();
+
+        foreach (var body in new object[]
+        {
+            new { expectedVersion = version },
+            new { expectedVersion = version, timeZone = "Asia/Tokyo" },
+            new { expectedVersion = version, zoneId = (string?)null },
+        })
+        {
+            var refused = await Host.PutAsync($"{CompanySettings}/{LegalEntity}/time-zone", AdminToken(), body);
+
+            Assert.Equal(HttpStatusCode.BadRequest, refused.Status);
+            Assert.Equal(TimeEntryReasonCodes.TimeZoneInvalid, refused.ReasonCode);
+        }
+
+        var kept = Assert.Single(await CompanyRowsAsync());
+        Assert.Equal("Europe/Madrid", kept.TimeZoneId);
+        Assert.Equal(version, kept.Version);
+
+        Assert.Equal(HttpStatusCode.OK, (await SetZoneAsync(version, null)).Status);
+        Assert.Null(Assert.Single(await CompanyRowsAsync()).TimeZoneId);
+    }
+
+    [Theory]
+    [InlineData("Europe/Istanbul")]
+    [InlineData("Europe/Madrid")]
+    [InlineData("Europe/Warsaw")]
+    [InlineData("Europe/Minsk")]
+    [InlineData("Asia/Tashkent")]
+    [InlineData("UTC")]
+    public async Task An_iana_zone_name_is_accepted_and_stored_as_written(string timeZoneId)
+    {
+        var saved = await SetZoneAsync(0, timeZoneId);
+
+        Assert.Equal(HttpStatusCode.OK, saved.Status);
+        Assert.Equal(timeZoneId, Assert.Single(await CompanyRowsAsync()).TimeZoneId);
+    }
+
+    [Theory]
+    [InlineData("localtime")]
+    [InlineData("posixrules")]
+    [InlineData("posix/Europe/Madrid")]
+    [InlineData("right/Europe/Madrid")]
+    [InlineData("Europe//Madrid")]
+    [InlineData("europe/madrid")]
+    [InlineData("Europe/madrid")]
+    [InlineData("utc")]
+    public async Task What_the_runtime_finds_but_iana_does_not_name_is_400_and_the_saved_zone_stays(string timeZoneId)
+    {
+        // Accepted first, on purpose: from here on the runtime also finds "europe/madrid".
+        var saved = await SetZoneAsync(0, "Europe/Madrid");
+        Assert.Equal(HttpStatusCode.OK, saved.Status);
+        if (OperatingSystem.IsLinux())
+        {
+            // Non-vacuity: the runtime itself finds it and calls it IANA, so only the module's own rule can refuse it.
+            Assert.True(TimeZoneInfo.TryFindSystemTimeZoneById(timeZoneId, out var found), timeZoneId);
+            Assert.True(found!.HasIanaId);
+        }
+
+        var refused = await SetZoneAsync(saved.Data.GetProperty("version").GetInt32(), timeZoneId);
+
+        Assert.Equal(HttpStatusCode.BadRequest, refused.Status);
+        Assert.Equal(TimeEntryReasonCodes.TimeZoneInvalid, refused.ReasonCode);
+        Assert.Equal("Europe/Madrid", Assert.Single(await CompanyRowsAsync()).TimeZoneId);
+    }
+
+    // Measured on the validator: over HTTP a 65-character value is 400 with or without the limit, because no zone has
+    // that name. The limit's own message is what shows that the limit is there, and where.
+    [Theory]
+    [InlineData(64, SetLegalEntityTimeZoneValidator.UnknownZoneMessage)]
+    [InlineData(65, SetLegalEntityTimeZoneValidator.TooLongMessage)]
+    public void A_time_zone_id_is_at_most_64_characters(int length, string expectedMessage)
+    {
+        var request = new SetLegalEntityTimeZoneRequest { TimeZoneId = "Europe/" + new string('a', length - "Europe/".Length) };
+
+        var failure = Assert.Single(new SetLegalEntityTimeZoneValidator()
+            .Validate(new SetLegalEntityTimeZoneCommand(LegalEntity, request, "test")).Errors);
+
+        Assert.Equal(TimeEntryReasonCodes.TimeZoneInvalid, failure.ErrorCode);
+        Assert.Equal(expectedMessage, failure.ErrorMessage);
+    }
+
+    [Fact]
+    public async Task A_refused_stale_write_leaves_no_successful_audit_event()
+    {
+        Assert.Equal(HttpStatusCode.OK, (await SetZoneAsync(0, "Europe/Madrid")).Status);
+
+        var stale = await SetZoneAsync(0, "Asia/Tokyo");
+
+        var entries = Host.Audit.Requests.Where(r => r.RequestType == nameof(SetLegalEntityTimeZoneCommand)).ToList();
+        var succeeded = Assert.Single(entries, e => e.Outcome == AuditOutcome.Succeeded);
+        Assert.Equal((object)"Europe/Madrid", succeeded.Metadata["timeZoneId"]);
+        Assert.Equal(AuditOutcome.Failed, Assert.Single(entries, e => e != succeeded).Outcome);
+        Assert.Equal(HttpStatusCode.Conflict, stale.Status);
     }
 
     [Fact]
