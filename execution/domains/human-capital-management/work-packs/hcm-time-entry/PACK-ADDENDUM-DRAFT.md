@@ -2133,7 +2133,7 @@ Karar 4 ayrıca “Haftayı aç” ekranını §5.2’ye ekler. Karar 1 ve 2 İz
 4. Kapandı: şirketin günü 8 saat (sahip, 2026-12-25).
 5. Hukuk cevapları (paket §22): gerçek çalışan verisi bunlardan önce girilmez.
 6. Geri alma adımları denenmedi.
-7. Haftalık hatırlatmanın 10 Ocak’ta kapalı kalması kurulum önerisidir, J-6’nın parçası değildir; sahibin sözünü bekler.
+7. Haftalık hatırlatmanın 10 Ocak’ta kapalı kalması kurulum önerisidir, J-6’nın parçası değildir; sahip 25 Aralık 2026’da kabul etti (defter 103).
 8. T-49, sayaç açılmadan önce ayrı dilim ve onayla yazılır.
 
 ## 9. İncelemenin bulguları ve cevabı
