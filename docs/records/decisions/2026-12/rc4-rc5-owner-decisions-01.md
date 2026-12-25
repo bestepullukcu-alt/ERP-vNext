@@ -3,7 +3,7 @@ status: kayıt — sahip sözüyle kapananlar ile sahip teyidi bekleyenler ayrı
 opened: 2026-12-25
 module: MOD-0156, MOD-0168
 work_package: MOD-0156-FU03 (kuralda varış ülkesi ve distribütör), MOD-0156-FU04 (distribütör fiyat listeleri), MOD-0156-FU05 (distribütörün kendi girişi), MOD-0168-FU02 (satan taraf distribütör) — taslak paketler `execution/domains/commercial-suite/module-packs/` altında
-decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek, S-U, K-DF-8 (sahip, 2026-12-25); K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-4, K-DF-5, K-DF-7, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek, S-V, S-W, S-X, S-Y, S-Z (sahip teyidi bekliyor)
+decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek, S-U, K-DF-8, K-DF-4, S-W, S-X, S-Y, S-Z, S-AA (sahip, 2026-12-25); K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-5, K-DF-7, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek, S-V (sahip teyidi bekliyor)
 ---
 
 # RC-4 ve RC-5 — distribütör fiyatı, satan taraf ve iskonto kuralı: ortak karar kaydı (2026-12-25)
@@ -126,6 +126,19 @@ bekliyor" işaretleri inceleme bulgularıyla birlikte kaldırılacak.
 
 Stok hareketleri RC-4 / RC-5 kapsamında **değildir**; ayrı iş olarak ele alınır.
 
+### Dokuzuncu tur
+
+| Kimlik | Soru | Sahip sözü | Pakete işlenecek kural | Pakette |
+|---|---|---|---|---|
+| S-W, K-DF-4 | "Ortak depo: Aynı binayı iki distribütör kullanıyorsa her biri için ayrı depo kaydı açalım. Yoksa siparişte kimin sattığı ve stoğun kime ait olduğu karışır." | maddeyi alt distribütör maddesiyle birlikte aynen yazdı, ikisinin sonuna «tamam» | Bir depo kaydı tek distribütöre bağlıdır (üst hesap) | 0168-FU02 DL-1, FU05 DL-2 |
+| S-X | "Alt distribütör: Kendi adına satar. Kendi fiyat listesi ya da iskonto kuralı varsa o, yoksa ana distribütörünki geçerli olur." | «tamam» | aynen | 0168-FU02 DL-1, FU03 DL-1, FU04 DL-2 |
+| S-Y | "Eczacının imzası: İmzadan sonra depo ya da distribütör değişirse imza silinir, eczacı yeniden imzalar. Çünkü satan firma ve fiyat değişmiş olabilir." | «tamam» | aynen | 0168-FU02 DL-1 |
+| S-Z | "Bizim yanlış listemiz: Yayımladığımız liste yanlışsa nedenini yazıp hemen geri alabiliriz. Şu an en erken ertesi gün düzeltilebiliyor." | «tamam» | aynen | FU04 |
+| S-AA | (sahip kendisi ekledi) | «distribütör portalı yaparken tedarikçi portalı müşteri portalı ajan girişi bunları da göz önünde bulundurarak auth tarafında yapacağımız düzeltmeleri onlaraa göre yapalım» | Şirket dışı kullanıcı girişi ortak tasarlanır (giriş, e-posta kodu, hesap bağı); her portalın yetkisi ayrıdır. "Ajan"ın kim olduğu soruluyor. Karar ve paket: Auth sahibi (S-B) | FU05 DL-5 |
+
+Stok takibi ve satış Excel'i (sahip: «iş planımızda bunlar yoksa bunları da ekleyelim», «logicleri tam almamıza gerek yok … bunları da sonrasında yapacağız»)
+iş planına RC-8 ve RC-10 olarak yazıldı; bu paketlerin kapsamına girmez.
+
 ## Sahip teyidi bekleyenler
 
 Sahip bu maddeleri yanıtlamadı. **Bunlar sahip sözü değildir**; paketler öneriyle yazıldı, yanıt değişirse yalnız gösterilen dilim değişir.
@@ -136,10 +149,6 @@ Sahip bu maddeleri yanıtlamadı. **Bunlar sahip sözü değildir**; paketler ö
 | K-HU-3 | Eczanenin ülkesi yoksa ve daha özgül bir ülke kuralı varsa yumuşak bulgu yazılır, sipariş yönetici onayına gider | CT | FU03 DL-2 |
 | K-HU-5 | Kural ekranına alan eklenir, mockup yok | CT | FU03 DL-4 |
 | K-DF-2 | Depo ve distribütör listesi ayrı ayrı girilebilir; seçilen liste bütün satırlara uygulanır | CT | FU04 DL-2 |
-| K-DF-4 / S-W | Depo hesabının üst hesabı distribütördür, bir depo kaydı tek distribütöre bağlıdır; ortak binada her distribütör için ayrı depo kaydı açılır | CT | 0168-FU02 DL-1, FU05 DL-2 (yalnız depo ayağı) |
-| S-X | Alt distribütör kendi adına satar; kendi fiyat listesi ya da kuralı varsa o, yoksa ana distribütörünki uygulanır | CT | 0168-FU02 DL-1, FU03 DL-1, FU04 DL-2 |
-| S-Y | İmzadan sonra depo ya da distribütör değişirse eczacının imzası silinir, yeniden imzalanır | CT (0168-FU02 tur 1 F-1) | 0168-FU02 DL-1 |
-| S-Z | Bizim ekibin yanlış girdiği yayımlı liste, neden yazılarak hemen geri alınabilir | CT (FU04 tur 1 F-5) | FU04 |
 | K-DF-5 | Distribütörün hangi şirketimizle çalıştığını yayımlı liste söyler; Program T profili gelince oraya taşınır | CT | FU04 DL-1 |
 | K-DF-7 | Fiyat ekranlarına alan eklenir, mockup yok | CT | FU04 DL-4 |
 | S-V | Depo başka distribütöre geçince siparişte eski distribütörün o depo için girdiği liste kullanılmaz | CT | FU04'ün sonraki sürümü |
