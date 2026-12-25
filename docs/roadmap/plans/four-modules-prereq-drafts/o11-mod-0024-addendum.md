@@ -1,6 +1,6 @@
 # MOD-0024 eki: çalışma saati dikişi kişinin şirketini kullanır (Ö-11, D2 ve D4)
 
-> **TASLAK, onay değil.** Kod izni vermez; paket dosyasına işlenmedi. Hazırlık tarihi: 2026-12-25. Bağımsız inceleme yapılmadı.
+> **TASLAK, onay değil.** Kod izni vermez; paket dosyasına işlenmedi. Hazırlık tarihi: 2026-12-25. İnceleme (`660bbcf4`): koşullu, `docs/records/reviews/MOD-0220/2026-12-25-o11-caf2c0a8.md`; F-14 işlendi, bu sürüm yeniden incelenmedi.
 > Hedef paket: `execution/domains/platform-shared-services/module-packs/MOD-0024-task-engine-create-runtime.md`, sha256 `32297f8951a6…`. Kod dayanağı: `origin/main` `0f618ddb9`.
 > Ana taslak: `o11-company-time-zone.md`. Ayar alanı, uç ve ekran burada **değildir**; MOD-0280-FU01 DL-11'dedir. Saatler ajan süresidir ve tahmindir.
 
@@ -49,6 +49,8 @@ Takvim ekranı, `MeetingWorkItemProvider`, `TaskRecurrenceSchedule` ve `ocelot.j
 
 ## Kabul ve sabotaj
 
+D2 ve D4 ölçütlerinin **tek kaynağı** bu tablodur; ana taslak yalnız buraya bağlanır (F-14).
+
 | Ölçüt | Bozma testi → kırmızı |
 |---|---|
 | D2-1 Aynı anda İstanbul ve Madrid çalışanlarının "bugün"ü farklıdır | Şirket basamağı atlanır |
@@ -71,6 +73,6 @@ D2: 2–3. D4: 0,5–1 (Ö-5'in kendi 1–1,5 saati hariç). **Bu ek: 2,5–4 sa
 ## Bekleyen
 
 - MOD-0280-FU01 DL-11'in ayar alanı önce yazılır; bu ek onsuz derlenmez.
-- Bu ekin incelemesi, pakete işlenmesi ve paketin yeni onayı. Yazacak hat MOD-0024'ün sahibi değilse XMC-001 izni de gerekir.
+- Bu ekin pakete işlenmesi ve paketin yeni onayı. Yazacak hat MOD-0024'ün sahibi değilse XMC-001 izni de gerekir.
 - Çalışan DL-3 yazımı (28 Aralık) Ö-5 sözleşmesinin sabitlenmesini bekler.
 - Dilim kimliği: **TBD** (MOD-0024'ün kendi tablosunda verilir).

@@ -1,15 +1,16 @@
 # Ö-11. Şirket başına saat dilimi ve tatil ülkesi
 
-> **TASLAK, onay değil.** Kod izni vermez. Sürüm 2, 2026-12-25; sürüm 1 `df8d2f25` geçersizdir. Kod dayanağı: `origin/main` `0f618ddb9`. Kod ve belgeler okundu, hiçbir şey çalıştırılmadı.
+> **TASLAK, onay değil.** Kod izni vermez. Sürüm 3, 2026-12-25; sürüm 1 `df8d2f25` ve sürüm 2 `caf2c0a8` geçersizdir. Kod dayanağı: `origin/main` `0f618ddb9`. Kod ve belgeler okundu, hiçbir şey çalıştırılmadı.
 > Saatler ajan süresidir ve **tahmindir**; inceleme payı içinde değildir. **[öneri]** yazan adlar kesin değildir.
 > **Sahip kararı (2026-12-25):** şirket saati, Platform'daki şirket başına Zaman ayarında (Zaman Kaydı Ayarları ekranı) durur.
-> İşlenen inceleme: `docs/records/reviews/MOD-0220/2026-12-25-o11-df8d2f25.md` (bölüm 10). Bu sürüm bağımsız incelenmedi.
+> İşlenen incelemeler (bölüm 10): `docs/records/reviews/MOD-0220/2026-12-25-o11-df8d2f25.md`, `…/2026-12-25-o11-caf2c0a8.md` ve `docs/records/reviews/MOD-0280-FU01/2026-12-25-38d4125f.md`. Bu sürüm bağımsız incelenmedi.
 
 ## Kısa cevap
 
 - **Ne:** Kiracı İstanbul'a ayarlıyken Madrid'deki çalışanın günü 22.00'de biter, Taşkent'teki çalışanın günü 02.00'de başlar (ocak ayı).
 - **Nasıl:** Zaman Kaydı Ayarları'nda her şirkete isteğe bağlı bir saat dilimi seçilir. Takvim, Zaman Çizelgesi ve Çalışan formu "bugün"ü kişinin şirketinden bulur; şirkette değer yoksa kiracınınki geçerlidir.
-- **10 Ocak için:** D0–D4, **5,75–9 saat** (Ö-5'in kendi 1–1,5 saati hariç). Sonrası D5–D9, 8,5–14,5 saat. Hepsi **14,25–23,5 saat**.
+- **10 Ocak için:** D1–D4, **5,5–8,5 saat** (Ö-5'in kendi 1–1,5 saati hariç). Sonrası D5–D9, 8,5–14,5 saat. Hepsi **14–23 saat**.
+- **D0 kod değil, veri girişidir** (BY, UZ, BYN, UZS). Ekrandan eklenebilir, ama **canlıda tohum yükleyicisi açıksa ilk yeniden başlatmada silinir**; girişten önce canlı ayara bakılmalıdır (bölüm 9).
 - **Paketler:** MOD-0280-FU01 yeni sürüm (DL-11), MOD-0251 sürüm 9, MOD-0024 eki. **MOD-0220 sürümü gerekmez.**
 - **Tatil ülkesi (D5) ayrıdır**, mart başından önce.
 
@@ -30,7 +31,7 @@
 | Ekran | Var olan şirket tablosuna "Saat dilimi" sütunu, "Değiştir" düğmesi, aranabilir liste. Liste tarayıcıdan (`Intl.supportedValuesOf`), son söz sunucuda. Boşsa "Kiracının saati" yazar. 7 dil |
 
 **Neden ayrı komut.** Sayaç anahtarının komutu kullanılamaz: `ChangedAtUtc`'yi yeniler ve anahtar kapalıysa açık sayaçları kapatır. `TimerService` bu anı "sayacın kapatıldığı an" diye okur.
-Yeni komut `TimerEnabled`, `ChangedAtUtc`, `ChangedByUserId` ve `Reason`'a dokunmaz. Satırı ilk kez saat dilimi açarsa sayaç kapalıdır ve ekran sayaç için "hiç değişmedi" der.
+Yeni komut `TimerEnabled`, `ChangedAtUtc`, `ChangedByUserId` ve `Reason`'a dokunmaz. Satırı ilk kez saat dilimi açarsa sayaç kapalıdır. `ChangedAtUtc` boş bırakılamaz; bu yüzden **yanıtta** boş döner ve ekran sayaç için var olan "hiç" metnini yazar.
 
 **Ülkeden öneri yok.** İspanya'da iki dilim var (`Europe/Madrid`, `Atlantic/Canary`); kişi seçer.
 
@@ -61,10 +62,12 @@ Sıra: **kişinin şirketi → kiracı ayarı → kiracı varsayılanı → UTC.
 
 | Yer | Davranış |
 |---|---|
-| Hafta kaydetme, gönderme, düzeltme isteme, öneri kabulü, yeniden açma, sayaç başlatma | **503**, `TIME_LOCAL_DAY_UNAVAILABLE` [öneri]; hiçbir şey yazılmaz. Yazılan metin sayfada kalır |
+| Hafta kaydetme, gönderme, düzeltme isteme, öneri kabulü, yeniden açma, sayaç başlatma ve sayacı geri alma | **503**, `TIME_LOCAL_DAY_UNAVAILABLE` [öneri]; hiçbir şey yazılmaz. Yazılan metin sayfada kalır |
 | Zaman Çizelgesi sayfası | Hafta görünür ama kilitlidir; bandında "Şirketinizin saati şu anda okunamadı, biraz sonra yeniden deneyin" yazar |
+| Çalışan sayaç varken başlatma ya da geri alma | Saat, eski sayaç kapatılmadan **önce** çözülür; 503'te eski sayaç çalışmayı sürdürür. Bugünkü kod önce kapatır, sonra sorar (`TimerService.StartAsync`) |
+| Geri çekme, düzeltme taslağını silme, onaylayanın hafta görünümü | Çalışır; "bugün"e göre karar vermezler. Hafta okuyucusu hata fırlatmaz, durumu bildirir |
 | Görev başlatma | Görev başlar, sayaç başlamaz (bugünkü kural) |
-| Sayaç durdurma | Çalışır; kaydın kendi dilimini kullanır. Taslağa yazma ertelenir ve sonraki kayıtta yeniden hesaplanır |
+| Sayaç durdurma | Çalışır; kaydın kendi dilimini kullanır. Taslağa yazma ertelenir ve sonraki kayıtta yeniden hesaplanır. **Bilinen sınır:** mesai dışı dakika kiracının penceresiyle yazılır ve sonradan düzelmez; süre doğrudur. Sayaç 10 Ocak'ta kapalıdır; sayaç açılmadan önce çözülür (paket §20) |
 | Takvim akışı, saatli görev planı | 503; takvim "yüklenemedi" der. Yanlış güne plan yazılmaz |
 | Görev seçme listesi, sayaç rozeti | Kiracı saatiyle sürer ve günlüğe yazılır; hiçbir kayıt yazmaz |
 | Ö-5 | 503 |
@@ -174,7 +177,7 @@ Satır 319, 539, 865 ve 1121 yalnız "saat dilimi" dediği için değişmez.
 | Ayar, ekran, zaman yazma kuralları (D1, D3) | MOD-0280-FU01, **DL-11** | Yeni sürüm yazıldı; önceki sahip onayı `ef626ee5` içindir, yenisi inceleme ve onay bekler |
 | Sağlayıcı, Ö-5'e şirket (D2, D4) | MOD-0024 | Ek taslağı: `o11-mod-0024-addendum.md` |
 | Çalışan | MOD-0251 sürüm 9 | Metin bölüm 6'da; DL-1 bitince pakete işlenir |
-| Ülke listesi (D0) | Platform'un referans verisi; hangi pakete yazılacağı **TBD** | Küçük veri işi |
+| Ülke ve para birimi listesi (D0) | Paket gerekmez; canlıda veri girişi | Bölüm 9; yükleyici ayarı doğrulanmayı bekler |
 | İzin | MOD-0280-FU02 (K-9) | 10 Ocak'ta yok; koddan önce işlenir |
 | MOD-0220 | — | **Gerekmez** |
 
@@ -186,43 +189,35 @@ Kökler: `P/` = `services/Diten.Platform/src/`, `A/` = `P/Diten.Platform.Applica
 
 | Dilim | Dosyalar | Bağımlı | Saat |
 |---|---|---|---|
-| **D0** Ülke listesine `BY`, `UZ` | `P/Diten.Platform.API/Seed/business-reference-data/legal-entity-reference.json`, testi | Canlı ülke listesinin sayımı | 0,25–0,5 |
+| **D0** `BY`, `UZ`, `BYN`, `UZS` | Dosya yok; veri girişi (bölüm 9) | Canlıda yükleyicinin kapalı olması | 0 (kod) |
 | **D1** Ayar, uç, ekran | `P/Diten.Platform.Domain/Entities/TimeEntry/TimeEntrySettings.cs`; `A/TimeEntry/`: `TimeEntryModels.cs`, yeni komut, doğrulayıcı ve işleyici, `Services/WorkCategoryMapping.cs`; `P/Diten.Platform.API/Controllers/TimeEntryController.cs`; `W/wwwroot/assets/js/TimeEntry/Settings/index.js`, `W/Views/TimeEntry/Settings/` (`Index`, `_IndexL10n`), 7 `SettingsIndex` resx, `J/core.js` | — | 2–3 |
 | **D2** Sağlayıcı | `A/WorkingHours/WorkingHoursProvider.cs`, `IWorkingHoursProvider.cs`, ortak sınıf; `ILegalEntityTimeSettingRepository` ve uygulamasına çoklu okuma; `A/WorkAggregation/Calendar/GetMyWorkCalendarHandler.cs` ve saatli plan komutu (503) | D1 | 2–3 |
 | **D3** Zaman yazma kuralları | `A/TimeEntry/`: `Services/TimesheetWeekReader.cs`, `TimerDraftWriter.cs`, `TimerService.cs`, yazan işleyiciler (kaydet, gönder, düzelt, kabul et, yeniden aç, sayaç başlat, geri al); `J/core.js`, `W/Views/TimeEntry/_IndexL10n.cshtml`, 7 `TimeEntryIndex` resx | D2 | 1–1,5 |
 | **D4** Ö-5'e şirket | Ö-5'in ucu, sorgusu, testleri (yalnız fark) | D2 | 0,5–1 |
-| **Toplam** | | | **5,75–9** |
+| **Toplam** | | | **5,5–8,5** |
 
 `J/` = `W/wwwroot/assets/js/TimeEntry/`. D1–D4 **tek elde, arka arkaya** yazılır. Çıkış: önce Platform, sonra Web; ardından şirketlerin değerleri girilir.
 
-**D0'ın tuzağı.** Tohum değişikliği var olan kurulumda kendiliğinden işlenmez: yükleyici aynı `catalog_version`'ı "zaten yüklü" sayar. Sürüm yükseltilince de yalnız tohumdaki değerler yazılır; ekrandan eklenmiş ülke düşer. Bu yüzden önce canlıdaki liste sayılır, fazlası tohuma alınır, sonra sürüm yükseltilir.
-
 | Ölçüt | Bozma testi (her biri tek başına → kırmızı) |
 |---|---|
-| **D0-1** Eski sürüm yüklü kurulumda BY ve UZ gelir, elle eklenmiş ülke kaybolmaz | `catalog_version` eski bırakılır; elle eklenen ülke tohuma alınmaz |
 | **D1-1** `Europe/Madrid` kaydedilir, yeniden okunur; `null` değeri kaldırır | Yanıta alan konmaz |
 | **D1-2** Tanınmayan ve IANA olmayan değer 400 | IANA denetimi kaldırılır |
 | **D1-3** Eski satır (alan yok) okunur, sayacı değişmez | Alan zorunlu yapılır |
 | **D1-4** Sayacı açık şirkette saat dilimi değişince sayaç ayarı, zamanı ve nedeni aynı kalır, çalışan sayaç kapanmaz | Yeni uç sayaç komutuna bağlanır |
+| **D1-9** Satırı ilk kez saat dilimi açınca sayacın değişim tarihi yanıtta boştur, ekranda "hiç" yazar | Depodaki değer olduğu gibi döndürülür (0001 yılı) |
 | **D1-5** Sayaç anahtarı değişince saat dilimi kalır | Anahtar komutu satırı baştan kurar |
 | **D1-6** İzni olmayan 403; başka kiracının satırı görünmez ve değişmez; eski sürüm 409 | İzin, kiracı süzgeci ve sürüm koşulu ayrı koşularda kaldırılır |
 | **D1-7** Denetim kaydında kişi, şirket, eski ve yeni değer var | Yanıttan eski değer çıkarılır |
 | **D1-8** Ekranda 7 dil tam; boş değer "Kiracının saati" | Bir dilden anahtar silinir |
-| **D2-1** Aynı anda İstanbul ve Madrid çalışanlarının "bugün"ü farklıdır | Şirket basamağı atlanır |
-| **D2-2** Pazar 22.30 UTC'de İstanbul çalışanı yeni, Madrid çalışanı eski ISO haftasındadır | Haftayı kiracı saatiyle bul |
-| **D2-3** Tekli ve çoklu okuma aynı cevabı verir; çoklu okuma tek ayar sorgusu yapar | İlk kişinin dilimi herkese verilir; döngüde tek tek okunur |
-| **D2-4** Kiracının ülkesi boşken de şirketin saati bulunur | Ülke boşken erken dönülür |
-| **D2-5** Koltuk, satır ya da değer yoksa kiracının saati; hiç şirket değeri yoksa eski testler aynı sonucu verir | Boş değerde UTC döndürülür |
-| **D2-6** Beş okumanın her biri hata verdiğinde ve yazılı değer tanınmadığında durum "okunamadı"dır | Hata yakalanıp "kiracı" denir (altı koşu) |
-| **D2-7** Takvim akışı ve saatli plan "okunamadı"da 503; plan yazılmaz | 503 denetimi kaldırılır (iki koşu) |
-| **D3-1** "Okunamadı"da kaydetme, gönderme, düzeltme, kabul, yeniden açma ve sayaç başlatma 503; hiçbir şey yazılmaz | Denetim her işleyiciden tek tek kaldırılır |
+| **D2-1…D2-8** | Ölçütler, bozma testleri ve "kiracı UTC olmalı" şartı yalnız ektedir: `o11-mod-0024-addendum.md` |
+| **D3-1** "Okunamadı"da kaydetme, gönderme, düzeltme, kabul, yeniden açma, sayaç başlatma ve geri alma 503; hiçbir şey yazılmaz. Çalışan başka sayaç 503'ten sonra da çalışır | Denetim her işleyiciden tek tek kaldırılır (yedi koşu); saat çözme, kapatmanın arkasına alınır; koltuk ya da ayar okuma hatası "sayaç kapalı" sayılır |
+| **D3-7** "Okunamadı"da geri çekme, taslak silme ve onaylayanın görünümü çalışır | Hafta okuyucusu hata fırlatır |
 | **D3-2** Sayaç durur, sayaç anları **silinmez**, taslak sonraki kayıtta tamamlanır | "Okunamadı" "hafta yazılamaz" sayılır |
 | **D3-3** Sayfa haftayı kilitli gösterir ve nedenini 7 dilde yazar | `core.js` eşlemesi silinir |
 | **D3-4** Batıya geçişten sonra değişmeyen satırla hafta kaydedilir; aynı güne yeni ya da değişen satır 400 | Muafiyet kaldırılır; muafiyet bütün satırlara açılır |
 | **D3-5** Düzenleme penceresi kişinin haftasıyla kayar | Pencere kiracı saatiyle hesaplanır |
 | **D3-6** Açık sayaç başladığı dilimin gece yarısında kapanır; koltuk ya da ayar değişince eski parçanın günü ve dilimi aynı kalır | Sayaç güncel dilimle kapatılır |
-| **D4-1** Şirket, boş değer, kiracı ve UTC durumlarında `source` doğru | `source` hep `legal-entity` döner |
-| **D4-2** Okunamadı 503; başka kiracının satırı kullanılmaz; anahtarsız 401 | Hata yutulur; kiracı süzgeci kaldırılır; anahtar denetimi kaldırılır |
+| **D4-1, D4-2** | Yalnız ektedir |
 
 ### Sonraya kalan
 
@@ -250,6 +245,8 @@ Tatil verisinin girişi ve var olan serilerin göçü saatlerde yoktur.
 
 ## 9. Canlıya girilecek değerler
 
+### Saat dilimleri
+
 Sahip girer: Zaman Kaydı Ayarları → şirket → Saat dilimi. **08.00–21.00 İstanbul arasında** girilsin; o saatlerde beş ülkede de aynı gündür.
 
 | Şirket | Değer |
@@ -262,9 +259,37 @@ Sahip girer: Zaman Kaydı Ayarları → şirket → Saat dilimi. **08.00–21.00
 
 Önce kiracının kendi saat dilimi (`Europe/Istanbul`) ve ülkesi (`TR`) dolu mu, bakılır. Her çalışanın asıl koltuğu doğru şirketin biriminde olmalıdır; saat oradan bulunur.
 
-**Yetişmezse** kiracı İstanbul'da kalır: Türkiye ve Belarus doğru; İspanya ve Polonya 2 saat ileri, Özbekistan 2 saat geri sayılır (kış).
+**Saat dilimi işi yetişmezse** kiracı İstanbul'da kalır: Türkiye ve Belarus doğru; İspanya ve Polonya 2 saat ileri, Özbekistan 2 saat geri sayılır (kış).
 
-**Riskler.** (1) Üç paket metni onay ister; planda boş saat yoktur. Süre yetmezse önce Zaman K4–K9 iner (sahip kararı). (2) Değerler girilmezse hiçbir şey değişmez. (3) BL-628'e göre SAP saat dilimini tesis ve adres, Oracle konum ve tüzel kişilik düzeyinde tutar; tek şirketin iki dilimde çalışanı olursa (Madrid ve Kanarya) şirket düzeyi yetmez.
+### D0: iki ülke ve iki para birimi
+
+Şirket kartında ülke ve para birimi bu listelerden seçilir. Önce dört değerin canlıda olup olmadığına bakılır.
+
+| Liste (`set_code`) | Kod | Görünen ad (tohumdaki gibi İngilizce) |
+|---|---|---|
+| `country` | `BY` | Belarus |
+| `country` | `UZ` | Uzbekistan |
+| `base-currency` | `BYN` | Belarusian Ruble |
+| `base-currency` | `UZS` | Uzbekistani Som |
+
+- **Ekran:** Referans Veri (`/Platform/ReferenceData`) → liste → taslak sihirbazı → yayın inceleme sayfası. Her liste ayrı yayımlanır.
+- **Kiracı:** değerler `BusinessReferenceData:CatalogLoad:TenantId` ile tanımlı **referans kiracıda** oturum açılarak girilir; şirket ekranı yalnız oradan okur. Başka kiracıda girilen değer görünmez.
+- **Alanlar:** kod ve görünen ad zorunlu; açıklama isteğe bağlı; "etkin" işaretli; sıra numarası listenin sonundan devam eder.
+- **İzinler** (`Platform.BusinessReferenceData.` ile başlar): `Read`, `Version.Create`, `Version.Update`, `Version.Validate`, `Version.Submit`, `Version.Approve`, `Version.Publish`; dosyayla yüklemede ayrıca `Import.Preview`, `Import.Commit`.
+- **İki kişi gerekir:** gönderen kendi sürümünü onaylayamaz (`sod_submitter_cannot_approve`).
+
+**Tuzak 1: taslak boş açılır.** Yeni sürüm bütün listenin yerine geçer. "Yayındakinden oluştur" yalnız kaynağın kimliğini yazar, **değerleri kopyalamaz** (`CreateBusinessReferenceDataVersionCommandHandler`). Yalnız iki satır girilip yayımlanırsa öteki bütün ülkeler ya da para birimleri düşer. Yayındaki liste **eksiksiz** dosyaya alınır (CSV, XLSX ya da JSON), yeni satırlar eklenir, tamamı yüklenir; yayından önce satır sayısı eski sayı + 2 mi, bakılır.
+
+**Tuzak 2: yeniden başlatma siler.** Yükleyici, tohumun sürümünü yalnız **hâlâ yayındaysa** "zaten yüklü" sayar (`BusinessReferenceDataCatalogLoaderService.cs:324-335`). Ekrandan yeni sürüm yayımlanınca tohumun sürümü yayından düşer; Platform yeniden başlayınca tohum yeniden yayımlanır ve elle eklenenler kaybolur. Açık taslak da ezilir. Tohumu değiştirmemek bunu önlemez. Yükleyicinin kod varsayılanı kapalıdır (`CatalogLoad:Enabled`); **canlıdaki değer bilinmiyor.**
+
+- Kapalıysa: giriş kalıcıdır.
+- Açıksa: **bu haliyle girilmez.** Ya canlıda yükleyici kapatılır (kod yok; öteki tohum listeleri de artık kendiliğinden yüklenmez) ya da değerler tohuma da alınır (F-3 ve F-13 koşullarıyla, 0,5–0,75 saat). Öneri: kapatmak. Karar sahibindir.
+
+**Kabul:** iki listede eski değerlerin hepsi ve yeni ikişer değer şirket kartında görünür; Platform bir kez yeniden başlatıldıktan **sonra** da görünür.
+
+### Riskler
+
+(1) Üç paket metni onay ister; planda boş saat yoktur. Süre yetmezse önce Zaman K4–K9 iner (sahip kararı). (2) Değerler girilmezse hiçbir şey değişmez. (3) BL-628'e göre SAP saat dilimini tesis ve adres, Oracle konum ve tüzel kişilik düzeyinde tutar; tek şirketin iki dilimde çalışanı olursa (Madrid ve Kanarya) şirket düzeyi yetmez.
 
 ## 10. İnceleme bulgularının sonucu
 
@@ -274,7 +299,7 @@ Her bulgu önce kodda ya da paket metninde doğrulandı.
 |---|---|
 | F-1 | Kabul; sahip kararıyla tek tasarım oldu |
 | F-2 | Kabul; ret gerekçesi düzeltildi (bölüm 1) |
-| F-3 | Kabul; kod doğruluyor. D0 ayrı dilim, D0-1 |
+| F-3 | Kabul; kod doğruluyor. D0 artık veri girişi (F-13) |
 | F-4 | Kabul, **daha sıkı uygulandı:** inceleme ekranların kiracı saatiyle sürmesini öneriyordu; burada hafta sayfası kilitli açılır, takvim 503 verir |
 | F-5 | **Büyük ölçüde kabul.** Paketteki 13 satır doğru, bir satır daha bulundu (1597). **Katılmadığım yer:** satır 1735'teki e-posta günü kiracı saatinde kalmaz; `TimeEntryNotifier.ApproverDayKey` haftanın kendi dilimini kullanır. Satır 1719 (hatırlatma) kiracı saatinde kalır |
 | F-6 | Kabul; muafiyet D3-4'te, giriş saati bölüm 9'da |
@@ -284,11 +309,19 @@ Her bulgu önce kodda ya da paket metninde doğrulandı.
 | F-10 | Kabul; liste tarayıcıdan geldiği için test değişmez |
 | F-11 | Düştü; gönderici yolu seçilmedi |
 | F-12 | Kabul; D5'in kuralı oldu |
+| F-13 | Karar işlendi: tohum değişmez, dört değer ekrandan girilir. **Katılmadığım yer:** tohum değişmese de yükleyici açıksa elle eklenen değer yeniden başlatmada düşer (bölüm 9) |
+| F-14 | Kabul; D2 ve D4 ölçütleri yalnız ekte |
+| F-21 | Kabul; kod doğruluyor. Bölüm 2, D3-1; paket §5.6, CZ-7, T-51 |
+| F-22 | Kabul; D3-7; paket §5.6, CZ-7, T-51 |
+| F-23 | Kabul; bilinen sınır. Paket §5.6 ve §20 |
+| F-24 | Kabul; D1-9; paket §5.6, CZ-3, T-50 |
+| F-25 | Kabul; hatırlatma paketin açık sorular listesinden çıktı |
 
-Saat farkı: inceleme 4,75–7,5 saat demişti. Aradaki 1–1,5 saat D3'tür (F-4 ve F-6'nın kodu).
+Saat farkı: ilk inceleme D0 dahil 4,75–7,5 saat demişti; D3 (F-4 ve F-6'nın kodu) 1–1,5 saat ekledi, D0'ın 0,25–0,5 saati düştü.
 
 ## Doğrulanamayanlar
 
-- Canlıdaki kiracının saat dilimi ve ülkesi, var olan takvimler, ülke listesinin bugünkü içeriği.
+- Canlıdaki kiracının saat dilimi ve ülkesi, var olan takvimler, ülke ve para birimi listelerinin bugünkü içeriği.
+- Canlıda tohum yükleyicisinin açık olup olmadığı ve referans kiracının kimliği. D0 buna bağlıdır.
 - Canlı sunucuda IANA verisi ve `HasIanaId`'nin orada verdiği cevap; D1-2 bunu Linux'ta da ölçmeli.
 - Tatil tarihleri ve tatil sağlayıcısının Özbekistan desteği.

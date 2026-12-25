@@ -692,7 +692,8 @@ totals (§5.4) the "current week" is the **viewing manager's**; each counted wee
 - `PUT /settings/legal-entities/{legalEntityId}/time-zone`, body `{ expectedVersion, timeZoneId }`; `null` removes it. The
   existing list answer gains the three fields.
 - Its **own command**, never the timer switch command: that one renews `ChangedAtUtc`, which the timer reads as "switched off
-  at", and closes running timers. A row first created by the time zone has the timer off and an empty timer change date.
+  at", and closes running timers. A row first created by the time zone has the timer off; `ChangedAtUtc` cannot be null in the
+  store, so the answer returns `changedAtUtc` as `null` while the switch was never used, and the page shows its existing "never" text (`NeverChanged`).
 - **Who:** `time-entry.settings.manage` (Time admin, §14.1; `Admin` holds it by the system). No new key. The company names on
   the page need `mdm.legal-entities.read`.
 - **Audit:** every change, with person, company, old and new value.
@@ -703,9 +704,17 @@ totals (§5.4) the "current week" is the **viewing manager's**; each counted wee
 position, unit, setting or tenant, or a stored value the server does not know → **unreadable**: the tenant's zone is not
 used for any write.
 
-- Save, submit, correction, accept, reopen, timer start: 503 `TIME_LOCAL_DAY_UNAVAILABLE`, nothing written.
+- Save, submit, correction, accept, reopen, timer start and timer undo: 503 `TIME_LOCAL_DAY_UNAVAILABLE`, nothing written.
+- Timer start and undo read the zone **before** they close the running timer (today `TimerService.StartAsync` closes first and
+  asks after), so a refused start leaves the old timer running. In these two commands a failed seat or setting read in
+  `IsEnabledForAsync` gives the same 503, not "timer off".
+- Withdraw, discard of a correction draft and the approver's week view **keep working**: they do not decide by "today".
+  `TimesheetWeekReader.LoadAsync` therefore reports "unreadable" and does not throw; the writing handlers refuse.
 - `GET /weeks/{weekKey}` answers the week with `Editable: false` and that code as the reason; the page's existing banner says it.
 - Task start still succeeds without a timer. Timer stop works, in the segment's own zone.
+- **Known limit:** a timer stopped in this state gets its outside-hours minutes (`OutsideWorkingMinutes`) from the tenant's
+  window; they are stored and not recomputed, so the mark can stay wrong. The duration is right. The timer is off on
+  10 January (J-6); this is settled before it is switched on (§20).
 - `TimerDraftWriter` must **throw** here, not answer "week not writable": that answer clears the segment instants.
 
 **Saved data.** Days, `TimesheetWeek.TimeZoneId` and segments are never rewritten. A running timer closes at midnight of the
@@ -974,7 +983,7 @@ Timer → draft: segments are summed per task-or-category per local day; the sum
 - **"Attended" pressed before the categories are installed (K7)** → `TIME_SUGGESTION_CATEGORY_MISSING`, nothing
   written, the suggestion stays and can be accepted after the install.
 - **Company, seat or settings unreadable (DL-11)** → no silent fall-back to the tenant's zone: 503, nothing written, the
-  week is shown locked with the reason (§5.6).
+  week is shown locked with the reason; a timer already running keeps running (§5.6).
 - **Company time zone changed while a timer runs (DL-11)** → the segment keeps its day and zone and closes at that zone's
   midnight.
 - **Tenant country empty** → the working calendar is not asked, weekends and holidays count as working days and the
@@ -1315,14 +1324,16 @@ acceptance commit of each slice is in §27.
       one that is not IANA (`Turkey Standard Time`, `UTC+3`), answer 400.
 - [ ] CZ-2 A row written before DL-11 is read; its timer switch is unchanged.
 - [ ] CZ-3 Changing the time zone leaves `TimerEnabled`, `ChangedAtUtc`, `ChangedByUserId` and `Reason` as they are and
-      closes no running timer; changing the switch leaves the time zone as it is.
+      closes no running timer; changing the switch leaves the time zone as it is. A row first created by the time zone answers
+      `changedAtUtc: null` and the page shows its "never" text, not a date.
 - [ ] CZ-4 Without `time-entry.settings.manage` 403; another tenant's row is neither shown nor changed; a stale version 409.
 - [ ] CZ-5 The audit entry names the person, the company, the old and the new value.
 - [ ] CZ-6 The settings page shows the zone, who changed it and when; an empty one says the tenant's time applies; 7 languages.
 
 **Writes (T-51)**
-- [ ] CZ-7 When the zone cannot be read, save, submit, correction, accept, reopen and timer start answer 503
-      `TIME_LOCAL_DAY_UNAVAILABLE` and write nothing; the page shows the week locked and says why; typed text stays.
+- [ ] CZ-7 When the zone cannot be read, save, submit, correction, accept, reopen, timer start and timer undo answer 503
+      `TIME_LOCAL_DAY_UNAVAILABLE` and write nothing; a timer running before a refused start or undo is still running after
+      it. Withdraw, discard of a correction draft and the approver's week view still answer. The page shows the week locked and says why; typed text stays.
 - [ ] CZ-8 In that state a timer can be stopped; its instants are **not** cleared and its draft row is written by the next save.
 - [ ] CZ-9 After the zone moved west, a week whose rows are unchanged is saved although a row now lies in the future; a new
       or changed row on that day is refused with `TIME_ENTRY_FUTURE_DATE`.
@@ -1396,8 +1407,8 @@ assertion line) goes into the acceptance evidence, and a sabotage that stays gre
 | T-47 | K8 | Type and click in one go → one request; the button is the same element before and after. Plus a try-out in a real browser | open the button only on leaving the cell; redraw the footer buttons |
 | T-48 | K9 | Table of spellings in `time-entry-core.test.js` (existing cases unchanged), cell behaviour in `time-entry-page.test.js` | remove the rule → 8:15 comes back; refuse every two-digit spelling |
 | T-49 | D3 (F-1) | **Before the timer is switched on anywhere; not part of DL-8…DL-10; own slice and approval, §20:** timer left running, page read at 00:10, then the midnight job → segment closed once at 00:00, no e-mail, banner shown | let the read send the e-mail → red; let the job send for a segment a read closed → red |
-| T-50 | R3 / DL-11 | HTTP + Mongo and `time-entry-t2b-admin.test.js`: CZ-1…CZ-6. The company has its timer **on** and one timer is running | bind the new endpoint to the switch command → the timer closes, red; let the switch command rebuild the row → the zone is gone, red; drop the IANA check; require the field on old rows; drop the permission, the tenant filter and the version condition, one run each; drop the old value from the audit; delete one language key |
-| T-51 | R3 / DL-11 | HTTP + Mongo, `time-entry-page.test.js`, reason-code bridge test: CZ-7…CZ-11. Tenant on **UTC**, one person in an Istanbul company and one in a Madrid company; "cannot be read" is a test-only decorator that throws | take the check out of one handler at a time: save, submit, correction, accept, reopen, timer start (six runs); treat "cannot be read" as "week not writable" → the segment instants are cleared, red; drop the exemption → the unchanged week is 400, red; exempt every row → the new row is saved, red; use the tenant's zone for the edit window; close the running timer in today's zone; delete the `core.js` mapping |
+| T-50 | R3 / DL-11 | HTTP + Mongo and `time-entry-t2b-admin.test.js`: CZ-1…CZ-6. The company has its timer **on** and one timer is running | bind the new endpoint to the switch command → the timer closes, red; let the switch command rebuild the row → the zone is gone, red; drop the IANA check; require the field on old rows; drop the permission, the tenant filter and the version condition, one run each; drop the old value from the audit; return the stored `ChangedAtUtc` for a row created by the time zone → year 0001, red; delete one language key |
+| T-51 | R3 / DL-11 | HTTP + Mongo, `time-entry-page.test.js`, reason-code bridge test: CZ-7…CZ-11. Tenant on **UTC**, one person in an Istanbul company and one in a Madrid company; "cannot be read" is a test-only decorator that throws, once for the zone and once for the seat and setting read of `IsEnabledForAsync`. In the start and undo runs **another timer is running** and is still running after the 503. One run: withdraw, discard and the approver's view succeed | take the check out of one handler at a time: save, submit, correction, accept, reopen, timer start, timer undo (seven runs); move the zone read behind the close of the running timer → the old timer is stopped, red; turn a failed seat or setting read into "timer off" → no 503, red; let `LoadAsync` throw → withdraw, discard and the approver's view fail, red; treat "cannot be read" as "week not writable" → the segment instants are cleared, red; drop the exemption → the unchanged week is 400, red; exempt every row → the new row is saved, red; use the tenant's zone for the edit window; close the running timer in today's zone; delete the `core.js` mapping |
 
 Plus: build PASS (Platform, Web, gateway once routed); `verify_datatable_page.py --area TimeEntry --module Categories
 --reference slim` and `--module Approvals` (the grid page and the T4a Team totals page are expected to be skipped by
@@ -1642,6 +1653,8 @@ Deferred, each needs its own FU / pack / backlog line:
 
 - **Before the timer is switched on for any company:** T-49 (timer left running, page read before the midnight job), as its
   own slice with its own approval. No slice of this version carries it; the timer stays off until it is green (§21.3).
+  Also the outside-hours minutes of a timer stopped while the zone cannot be read (§5.6, known limit): mark the segment and
+  compute them later, or the owner accepts the limit.
 - **Before 2027-02-08** (the week 4–10 January locks that day): a returned week stays open until approved, and a "Reopen
   week" screen for the time admin (J-4).
 - Leave on the timesheet (J-1) and the mark for hours on a leave day (J-2). Needs Leave live and an addition to both packs.
@@ -1897,6 +1910,7 @@ Companies in Türkiye, Spain, Poland, Belarus and Uzbekistan use the module from
 - The holiday country is separate work, before the beginning of March 2027.
 
 **Approval state.** The owner's approval of 2026-12-25 (ledger item 103) was for version `ef626ee5…` and does not carry over.
+The review of `38d4125f…` was conditional (`docs/records/reviews/MOD-0280-FU01/2026-12-25-38d4125f.md`); F-21…F-25 are worked in here.
 **This version waits for its review, the owner's approval and the approval row.**
 
 ## 22. Legal — must confirm before go-live (not a start blocker)
@@ -1967,7 +1981,7 @@ TT-6 (how `time-entry.team-totals.read` is handed out) was decided on 2026-11-11
 one dedicated tenant role, "Ekip toplamı görüntüleyici" (§21.4). No question is open for DL-6.
 
 **J-1…J-7 (January 2027)** were answered by the owner on 2026-12-25 (§21.5). Still open: the review and approval row of
-this version, for DL-8…DL-11 and again for DL-6; the weekly reminder (§21.5); the live steps of §19.5; the legal answers of
+this version, for DL-8…DL-11 and again for DL-6; the live steps of §19.5; the legal answers of
 §22.
 
 **DL-6, not January work:** the two LOW findings of the review of version `120caffe`
