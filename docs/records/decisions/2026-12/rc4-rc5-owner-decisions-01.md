@@ -197,19 +197,19 @@ MOD-0156-FU05'in portal adresi (S-D) sahibin ve Ali'nin; S-B, S-C, S-J ve S-P Al
 | Sıra | Dilim | Ne | Beklediği | Neden |
 |---|---|---|---|---|
 | 1 | FU04 DL-1 | listenin sahibi, elle giriş, ortak satan çözümleyicisi (alt distribütör bağı dahil), tekil indeks | —; canlısı: bağlar ilk satıcılı listeden önce girilir | — |
-| 2 | FU03 DL-1 | kural ölçütleri ve maliyet seçimi; yazma kapıları kapalı | FU04 DL-1 | satan çözümleyicisi |
+| 2 | FU03 DL-1 | kural ölçütleri ve maliyet seçimi; yazma kapısı kapalı başlayan sunucu ayarı | FU04 DL-1 | satan çözümleyicisi |
 | 3 | 0168-FU02 DL-1 | siparişte distribütör; önizlemede depo; imzanın silinmesi | FU04 DL-1 | satan çözümleyicisi |
 | 4 | 0168-FU02 DL-3 | temsilcinin ülkesi: eczane ve depo; formun araması | — | bağımsızdır, canlı için acil; bağlam ve önizlemedeki depo denetimini (AC-41) 3 ile 4'ten sonra birleşen ölçer |
 | 5 | FU04 DL-2 | son geçerli listeyi okuma, ana distribütör | FU04 DL-1 | listenin sahibi |
 | 6 | FU03 DL-2 | siparişin varış ülkesi | FU03 DL-1 | kuralın ülkesi |
 | 7 | FU03 DL-3 | siparişin distribütörü kurala gider; satırda maliyet kopyası | FU03 DL-2, 0168-FU02 DL-1, FU04 DL-2 | distribütörü sipariş, ana distribütörü çözümleyici bilir |
-| 8 | 0168-FU02 DL-2 | fiyat distribütör listesinden | 0168-FU02 DL-1, FU04 DL-2 | listeyi FU04 okur |
+| 8 | 0168-FU02 DL-2 | fiyat distribütör listesinden; `seller-list` seçiminin kapalı başlayan sunucu kapısı | 0168-FU02 DL-1, FU04 DL-2 | listeyi FU04 okur |
 | 9 | FU04 DL-3 | Excel içe aktarma, distribütör ürün kodu, yanlış eşleşmeyi gerekçeyle kaldırma ucu | FU04 DL-1 | listenin sahibi |
 | 10 | FU04 DL-4 | fiyat ekranları | FU04 DL-1, FU04 DL-3 | içe aktarma ekranı |
 | 11 | 0168-FU02 DL-4 | belge, dil, temsilci adı | 0168-FU02 DL-1 | satan taraf |
 | 12 | 0168-FU02 DL-5 | Platform şablon metinleri | 0168-FU02 DL-4, Platform izni | gönderilen değişkenler |
 | 13 | 0168-FU02 DL-6 | sipariş ekranı ve ayar | 0168-FU02 DL-2, 0168-FU02 DL-3, FU03 DL-3 | fiyat durumu, seçici, `ruleState` |
-| 14 | FU03 DL-4 | kural ekranları; yazma kapıları açılır | FU03 DL-3; canlısı 0168-FU02 DL-3, 0168-FU02 DL-6 ve mobil sürüm | başka ülkenin deposu; form ve mobil depoyu önizlemeye verir, `ruleState`'i gösterir |
+| 14 | FU03 DL-4 | kural ekranları | FU03 DL-3, 0168-FU02 DL-2 | maliyet kopyası; deneme ekranı fiyat kaynağını okur |
 | 15 | FU04 DL-5 | distribütöre bilgi e-postası | FU04 DL-1, FU04 DL-4, Platform izni | yayım adımı, yardım metni |
 
 **Paralel hat — distribütörün kendi girişi.** Ana hattın hiçbir dilimi bunu beklemez.
@@ -233,7 +233,10 @@ Distribütör onayı (DL-7), portal ekranı ve e-postalar canlıya çıkınca a�
 
 (FU03 = MOD-0156-FU03, FU04 = MOD-0156-FU04, FU05 = MOD-0156-FU05, 0168-FU02 = MOD-0168-FU02.)
 
-**`seller-list` ayarı şu dördü tamam olmadan açılmaz:** MOD-0168-FU02 DL-6 canlıda; en az bir yayımlı distribütör listesi var; MOD-0156-FU05 DL-4 canlıda
+**FU03 yazma kapısı** (ölçütlü kural ve "distribütör" maliyet seçimi) şu dördü tamam olmadan açılmaz: FU03 DL-4, 0168-FU02 DL-3 ve
+0168-FU02 DL-6 canlıda; mobil sürüm yayımda (önizlemede depoyu ve eczaneyi gönderir, `ruleState`'i gösterir). Hiçbir dilim kapıyı açmaz; elle açılır.
+
+**`seller-list` sunucu kapısı şu dördü tamam olmadan açılmaz** (kiracı ayarı ancak kapı açıkken seçilebilir, K-DS-1)**:** MOD-0168-FU02 DL-6 canlıda; en az bir yayımlı distribütör listesi var; MOD-0156-FU05 DL-4 canlıda
 (yanlış liste hemen geri alınabilsin, S-Z); mobil sürüm yayımlandı.
 
 MOD-0156-FU02 (kur paketi, yerel dal) 6–8 ile aynı çağrı noktalarına

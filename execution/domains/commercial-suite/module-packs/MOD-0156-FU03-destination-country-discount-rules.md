@@ -26,7 +26,7 @@ dependencies:
   - MOD-0156 (ana paket — kural kayıt sistemi)
   - MOD-0168 + MOD-0168-FU01 (ön sipariş; kod main'de)
   - MOD-0156-FU04 DL-1 (ortak satan çözümleyicisi), DL-2 (ana distribütör — yalnız DL-3 için)
-  - MOD-0168-FU02 DL-1 (siparişin distribütörü — yalnız DL-3 için)
+  - MOD-0168-FU02 DL-1 (siparişin distribütörü — yalnız DL-3 için), DL-2 (fiyat kaynağı ayarı — yalnız DL-4 için)
   - MOD-0149 (Account — eczanenin ülkesi, distribütör hesabı; salt okuma)
   - MOD-0048 (BRD `country` kümesi; salt okuma)
   - MOD-0023 (dört göz onayı; değişmez)
@@ -46,13 +46,13 @@ dependencies:
 > **Kod kanıtı:** bütün `dosya:satır` atıfları `origin/main` 911ed3a72'den ölçüldü, 2026-12-25; bbcf42ba2'ye kadar atıf yapılan kod değişmedi.
 > Ölçülmeyen yerde "ölçülmedi" yazar.
 >
-> **Revizyon 7 (2026-12-25):** bağımsız inceleme tur 2'nin 10 bulgusu işlendi (`docs/records/reviews/MOD-0156-FU03/2026-12-25-034667fa.md`; tablo
-> §18'de). Başlıca değişiklikler: yazma kapısı bütün denetimlerden sonra çalışır; "eczane yok" ile "ülke bilinmiyor" ayrıldı; kural deneme ana
-> distribütörü bilir; canlıya çıkış ön sipariş ekranını ve mobil sürümü de bekler; geri dönüşte taslak ve onaydaki kurallar da kapatılır. K-HU-2, K-HU-3,
-> K-HU-5, Y-10 ek, S-BB ve S-DD sahip sözüyle kapandı.
+> **Revizyon 8 (2026-12-25):** bağımsız inceleme tur 3'ün 3 bulgusu işlendi (`docs/records/reviews/MOD-0156-FU03/2026-12-25-9d848021.md`; tablo
+> §18'de). Başlıca değişiklikler: eczanesiz önizleme ülke kuralını bildirir (`pharmacy-required`); kural deneme yalnız kural seçimini gösterir ve eksik
+> distribütörü söyler; yazma kapısı kodda silinmez, kapalı başlayan sunucu ayarıyla açılır (§12).
 >
-> **Revizyon 2–6 (2026-12-25):** kurala distribütör ölçütü (K-HU-1), "maliyeti kim üstlenir" seçimi (K-HU-4), ortak çözümleyici, alt distribütör
-> kuralı (S-X); maliyet seçimi temsilciye ve mobile dönmez.
+> **Revizyon 2–7 (2026-12-25):** kurala distribütör ölçütü (K-HU-1), "maliyeti kim üstlenir" seçimi (K-HU-4), ortak çözümleyici, alt distribütör
+> kuralı (S-X); maliyet seçimi temsilciye ve mobile dönmez; yazma kapısı denetimlerden sonra; "eczane yok" ile "ülke bilinmiyor" ayrı; geri dönüşte
+> taslak ve onaydaki kurallar da kapatılır.
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -60,7 +60,7 @@ dependencies:
 |---|---|---|
 | `verify_module_id.py . --check-id MOD-0156-FU03 --name "Destination Country And Distributor In Discount Rules" --parent MOD-0156` | çıkış 0, `OK  MOD-0156-FU03: proven against Blueprint/registry.` | 911ed3a72, 2026-12-25 |
 | Numara boş mu | Araç bunu ölçmez (dolu MOD-0156-FU01 için de `OK` verir). Ayrı bakıldı: paket klasöründe bu numara yok; en yeni 120 dal / uzak ref tarandı. FU01 (Cost Model) ve FU02 (merkez bankası kuru) dolu | `git ls-tree`, 2026-12-25 |
-| Mükerrer | `--discover "destination country"` → çıkış 0, eşleşme yok; rapor-sha256 `a76ed45ad5e0d92de118548fd3ddf15d190e46f16acce4c4bcf333e324d361ad`. `--discover "distributor discount rule"` → çıkış 3, tek bulgu bu paketin kendisi; rapor-sha256 `194cf5cfeec4223a4be7e1e7d6927d8339febc2b799ad578e09add3930a220c6` | 2026-12-25 |
+| Mükerrer | `--discover "destination country"` ve `--discover "distributor discount rule"` → ikisi de çıkış 3; bulunanlar yalnız bu paket ve kayıt defterindeki satırı, başka modül yok | 2026-12-25 |
 
 **Ev kararı.** Kural kaydının sahibi MOD-0156'dır; varış ülkesi ve distribütör kuralın birer ölçütüdür. Kayıt defteri satırı var
 (`module-id-registry.md:309`).
@@ -114,11 +114,12 @@ Kural şirketimizin kuralıdır; distribütör kural yazmaz.
 | Bulgu kodu `destination.unknown` ve sözleşme listesi | yeni | DL-2 |
 | `RuleSpecificity` | ülke ve distribütör ağırlığı, seçim ve çakışma | DL-1 |
 | `EvaluationRequest` | isteğe bağlı `DestinationCountryCode`, `DistributorAccountId`; `DestinationUnknown` (varsayılan `false`); `MainDistributorAccountId` | DL-1; DL-2; DL-3 |
-| Kural deneme yanıtı | `destinationState` (`selected` / `not-selected`) | DL-2 |
+| Kural deneme yanıtı | `destinationState` (`selected` / `not-selected`), `distributorState` (`selected` / `not-selected` / `required`); `priceSource` | DL-2; `priceSource` DL-4 |
 | `PricingRuleInput`, `PricingRuleDto`, liste süzgeci, `PricingTrialInput`, onay metni | aynı alanlar | DL-1 |
 | `PreOrder` | `DestinationCountryCode` (gönderim anındaki değer) | DL-2 |
-| Önizleme yanıtı | `ruleState` | DL-3 |
-| Kural ekranları, kural deneme; üç yazma kapısı | alan, kolon, süzgeç; kapılar açılır | DL-4 |
+| Önizleme yanıtı | `ruleState` (`final` / `depot-required` / `pharmacy-required`) | DL-3 |
+| Sunucu ayarı `Commercial:Pricing:ScopedRuleWritesEnabled` | yeni; üç yazma kapısı, kapalı başlar (§12) | DL-1 |
+| Kural ekranları, kural deneme | alan, kolon, süzgeç, bilgi satırları | DL-4 |
 
 Yeni komut, koleksiyon, uç, izin anahtarı: **yok**.
 
@@ -162,6 +163,10 @@ siparişin satan distribütörüne eşit). Özgüllük değeri: distribütör 8,
   önce distribütör eşleşmesine bakar: satanın kuralı, sonra ananın kuralı, sonra distribütörsüz kurallar; aynı eşleşmede yukarıdaki değer geçer. Sonuç
   sıra: satan, ana, ülke, genel. Çakışma kuralı değişmez. Kural deneme de anayı aynı çözümleyiciyle bulur (`PricingRuleHandlers.cs:507`): kendi kuralı
   olmayan alt distribütör denenince siparişteki gibi ananın kuralı görünür. Maliyetin kime yazılacağı §4.2.1'dedir (S-DD).
+- **Kural deneme yalnız kural seçimini gösterir.** Verilen ülke ve distribütörle siparişin seçeceği kuralı bulur; siparişin fiyatını söz vermez.
+  Distribütör verilmediyse ve üründe etkin distribütör kuralı varsa yanıt `distributorState = required` taşır, çünkü siparişte distribütör her zaman
+  bellidir; öyle bir kural yoksa `not-selected`. Denemenin distribütörü kural oluşturmadaki denetimden geçer (depo → 400). Deneme fiyatı şirketimizin
+  listesinden okur; `seller-list` ayarlı kiracıda (`PreOrderSettings.PriceSource`, MOD-0168-FU02 DL-2) yanıt `priceSource` taşır ve ekran farkı yazar.
 - Ağırlıklar ikinin katı olduğu için üst satır alt satırı her koşulda yener: dönemli ülke kuralı (5) dönemsiz distribütör
   kuralını (8) geçemez. Bugünkü 0–3 değerleri ve aralarındaki sıra değişmez (`RuleSpecificity.cs:15-26`).
 - **Eşitlik.** Aynı değerdeki iki aday aynı ölçütleri taşır; dönemleri kesişiyorsa ikincisi gönderimde ve onayda 409
@@ -214,7 +219,7 @@ anahtarı (kuralın distribütörü değişmez, §4.1) ve satan bloğundan okunu
 - Gönderimde siparişe yazılır; sonradan değişmez. `CountryCode` alanının anlamı değişmez. MOD-0168-FU02'nin `pharmacy.countryCode` alanı aynı hesap
   okumasından gelir ve yalnız gösterim içindir; kuralın esas aldığı alan `DestinationCountryCode`'dur.
 - **Üç durum ayrıdır.** Boş `DestinationCountryCode` tek başına "bilinmiyor" demek değildir. Çağıran `DestinationUnknown = true` verir ancak eczane
-  okunmuş ve ülkesi boş ya da tanınmıyorsa. Eczanesiz önizleme ve ülke seçilmemiş kural deneme `false` verir: bulgu yazılmaz, yalnız ülkesiz kurallar
+  okunmuş ve ülkesi boş ya da tanınmıyorsa (ölçü MOD-0168-FU02 §4.3 ile aynı: `CountryCodes.IsCanonicalStored`; "Az" tanınmaz). Eczanesiz önizleme ve ülke seçilmemiş kural deneme `false` verir: bulgu yazılmaz, yalnız ülkesiz kurallar
   aday olur. Deneme yanıtı bu durumda `destinationState = not-selected` taşır, ekran "Ülke seçilmedi" der.
 - **Ülke bilinmiyorsa (K-HU-3, sahip onayladı):** ülke bilinseydi seçilebilecek, uygulanan kuraldan daha özgül bir ülkeli kural varsa satır yumuşak
   bulgu `destination.unknown` alır ve sipariş yönetici onayına gider. Böyle bir kural yoksa bulgu yazılmaz. Önek bilerek `discount` değildir: onay ekranı
@@ -227,9 +232,16 @@ anahtarı (kuralın distribütörü değişmez, §4.1) ve satan bloğundan okunu
 
 - Kaynak MOD-0168-FU02'nin `Distributor` bloğudur (depo seçilince belli olur). Fiyat kaynağı ayarından bağımsızdır: `own-list`
   kiracıda da distribütör kuralı çalışır.
-- Gönderimde depo zorunlu olduğu için distribütör her zaman bilinir. Önizleme deposuz çağrılabilir: o durumda distribütör kuralı
-  uygulanmaz ve üründe etkin distribütör kuralı varsa yanıt `ruleState = depot-required` taşır; yoksa `final`. Böylece ekran
-  gönderimde değişecek bir sonucu kesin göstermez; ön sipariş formundaki metni MOD-0168-FU02 DL-6 yazar.
+- Gönderimde depo da eczane de zorunludur; önizleme ikisi olmadan çağrılabilir. O durumda ilgili kural uygulanmaz ve yanıt bunu söyler:
+
+| Önizlemede eksik olan | Üründe etkin kural | `ruleState` |
+|---|---|---|
+| eczane (depo olsun olmasın) | ülke ölçütlü | `pharmacy-required` |
+| depo (yukarıdaki satır tutmuyorsa) | distribütör ölçütlü | `depot-required` |
+| hiçbiri tutmuyor | — | `final` |
+
+İkisi de eksikse önce eczane söylenir; eczane verilince yanıt gerekirse `depot-required` olur. Böylece ekran gönderimde değişecek bir sonucu kesin
+göstermez. Web formu önizlemeyi eczanesiz çağırmaz (`form.js:152-154`); `depot-required` metnini MOD-0168-FU02 DL-6 yazar.
 - **Depo seçerek daha geniş sınır alma (S-BB, sahip onayladı, karar kaydı On birinci tur).** Serbesttir. Distribütörü sunucu bulur ama depoyu temsilci seçer; başka
   ülkenin deposunu MOD-0168-FU02 DL-3 reddeder (S-CC, sahip onayladı). Aynı ülkede ise temsilci, iskonto sınırı daha geniş distribütörün deposunu seçebilir;
   engel ya da ek bulgu yoktur. Onayı "sınır içindeyse kendiliğinden" olan kiracıda böyle sipariş hiç kimseye sorulmadan gider
@@ -252,7 +264,8 @@ varış ülkesi ve distribütör siparişte ayrı saklanır. Böylece eski parma
 `own-company` kuralda hiç yazılmaz (`SetIgnoreIfNull`, `PreOrder.Idempotency` kalıbı, `:1524`): yeni ölçütleri kullanmayan kural eski biçimde kalır.
 DL-2'den sonra her yeni sipariş varış ülkesi taşır.
 
-- **Hazırlık (ayrı izinle).** Alan silinince dar kural herkese açılırdı. Önce ölçütlü taslaklar atılır, onaydakiler sonuçlandırılır, sonra etkin olanlar
+- **Hazırlık (ayrı izinle).** Alan silinince dar kural herkese açılırdı. Önce yazma kapısı kapatılır (§12), ölçütlü taslaklar
+  atılır, onaydakiler sonuçlandırılır, sonra etkin olanlar
   emekliye ayrılır (`RequestPricingRuleRetirementCommand`; etkin olmayanı ve açık taslağı olanı 409 ile reddeder, `PricingRuleHandlers.cs:236-244`).
 - **Sıra (dört pakette aynı): yazım durdurulur, yedek alınır, silme betiği çalışır, kalan yeni alan sayısının 0 olduğu ölçülür, sonra eski sürüm açılır.**
 - Betik yeni alanları kurallardan ve siparişlerden siler (`$unset`); ölçütlü **taslak, onaydaki ya da etkin** kural varsa hiçbir şey yapmadan durur.
@@ -270,11 +283,12 @@ Yeni indeks yok. Kural okuması şirket + ürün + durumla yapılır (`ix_commer
 | `services/Diten.CrmService/src/Diten.CrmService.Domain/Entities/Commercial/PricingRule.cs` | DL-1 |
 | `services/Diten.CrmService/src/Diten.CrmService.Domain/Repositories/Commercial/IPricingRepositories.cs` (süzgeç) | DL-1 |
 | `services/Diten.CrmService/src/Diten.CrmService.Persistence/Repositories/Commercial/PricingRepositories.cs` (süzgeç) | DL-1 |
-| `services/Diten.CrmService/src/Diten.CrmService.Application/Features/Commercial/Pricing/Evaluation/`, `Contracts/`, `PricingRules/`, `PricingReasonCodes.cs`, yeni `PricingCountryReference.cs` | DL-1, DL-2, DL-3; kapılar DL-4 |
+| `services/Diten.CrmService/src/Diten.CrmService.Application/Features/Commercial/Pricing/Evaluation/`, `Contracts/`, `PricingRules/`, `PricingReasonCodes.cs`, yeni `PricingCountryReference.cs` ve kapı arayüzü | DL-1, DL-2, DL-3; denemede `priceSource` DL-4 |
+| `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/Commercial/` (kapıyı okuyan yeni sınıf), aynı projede `DependencyInjection.cs` (kayıt); `services/Diten.CrmService/src/Diten.CrmService.Api/appsettings.json` | DL-1 |
 | `services/Diten.CrmService/src/Diten.CrmService.Persistence/DependencyInjection.cs` (eşleme) | DL-1, DL-2, DL-3 |
 | `services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/Commercial/PricingControllers.cs` (`:168-172` liste süzgeci) | DL-1 |
 | `services/Diten.CrmService/src/Diten.CrmService.Application/Features/Commercial/Pricing/PricingHistory/PricingHistoryFeature.cs` (bulgu sözleşmesi, `:75-90`) | DL-2 |
-| `frontend/Diten.Web/Resources/Views/Commercial/CommercialRules*.resx` (8 dosya) | DL-1 (hata kodları), DL-2 (bulgu), DL-4 (kapı kodları silinir) |
+| `frontend/Diten.Web/Resources/Views/Commercial/CommercialRules*.resx` (8 dosya) | DL-1 (hata ve kapı kodları), DL-2 (bulgu) |
 | `frontend/Diten.Web/Resources/Views/Commercial/PreOrders/PreOrdersIndex*.resx` (8 dosya; `Why_me_soft`, `Need_soft`) | DL-2 |
 | `services/Diten.CrmService/src/Diten.CrmService.Domain/Entities/Commercial/PreOrder.cs` ve `Features/Commercial/PreOrders/` içinde `PreOrderContext.cs`, `PreOrderModels.cs`, `PreOrderCommandHandlers.cs`, `PreOrderQueryHandlers.cs` | DL-2, DL-3 |
 | `frontend/Diten.Web/Views/Commercial/PricingRules/`, `Views/Commercial/Pricing/Trial.cshtml`, ilgili JS, `CommercialPricingController.cs`, resx | DL-4 |
@@ -298,7 +312,8 @@ fiyat listesi dosyaları (MOD-0156-FU04), `PreOrders/` altında §5'te sayılmay
 | MOD-0156-FU04 DL-1 (ortak çözümleyici, satan) | ön koşul, DL-1 | taslak |
 | MOD-0156-FU04 DL-2 (ana distribütör) | ön koşul, DL-3 | taslak |
 | MOD-0168-FU02 DL-1 (`PreOrder.Distributor`, önizlemede `depotAccountId`) | ön koşul, DL-3 | taslak |
-| MOD-0168-FU02 DL-3 (deponun ülke denetimi) ve DL-6 (form depoyu önizlemeye verir, `ruleState` metni), mobil sürüm (depo ve `ruleState`) | **canlı koşulu: DL-4 üçünden önce canlıya çıkmaz.** Bugünkü form önizlemeye depo göndermez (`form.js:154`); temsilci genel sınırı kesin görür, gönderimde 422 alırdı | taslak |
+| Bu paketin DL-4'ü, MOD-0168-FU02 DL-3 (deponun ülke denetimi) ve DL-6 (form depoyu önizlemeye verir, `ruleState` metni) canlıda; mobil sürüm yayımda (önizlemede depoyu ve `pharmacyAccountId`'yi gönderir, `ruleState`'i gösterir) | **yazma kapısını açma koşulu:** dördü tamam olmadan ayar `true` yapılmaz (§12). Bugünkü form önizlemeye depo göndermez (`form.js:154`); temsilci genel sınırı kesin görür, gönderimde 422 alırdı. Mobilin bugün eczaneyi gönderip göndermediği ölçülmedi | taslak |
+| MOD-0168-FU02 DL-2 (`PreOrderSettings.PriceSource`) | ön koşul, DL-4 (deneme ekranının bilgi satırı) | taslak |
 | MOD-0156-FU02 (kur paketi) | aynı iki sipariş çağrı noktası, DL-2 ve DL-3 | yerel dal; hangisi önce birleşirse öteki onu alır |
 | BRD `country` kümesinin kiracıda yayımı | veri | Account ülke doğrulaması aynı kümeyi kullanır (`ContactReferenceValidation.cs:16`); canlı değerler ölçülmedi |
 | Denetim izi | var | `crm-merkezi-iletim`, yol b — engel yok |
@@ -333,7 +348,7 @@ Pricing özelliğinin bugünkü düzeni korunur: `Commands/`, `Queries/`, `Handl
 | `PricingRules/_DataTable.cshtml`, `_Filter.cshtml`, `index.js` | ülke ve distribütör için kolon ve süzgeç, maliyet için kolon; liste ekranı dokunma protokolü (BL-440) uygulanır, sapmalar sahibe sorulur |
 | `PricingRules/Details.cshtml` | üç alan |
 | öncelik metinleri (`PricingIndex.cs:34`, `Specificity_0…3`) | ölçütlü değerler için `Specificity_4`, `_5`, `_8`, `_9`, `_12`, `_13`; bugün metni olmayan değer sayı olarak görünür |
-| `Pricing/Trial.cshtml` | varış ülkesi ve distribütör seçimi; ülke seçilmediyse "Ülke seçilmedi" bilgisi; sonuçta uygulanan kuralın maliyet değeri |
+| `Pricing/Trial.cshtml` | varış ülkesi ve distribütör seçimi; ülke seçilmediyse "Ülke seçilmedi"; `distributorState = required` ise "Distribütör seçilmedi. Bu üründe distribütör kuralı var, siparişte sonuç değişebilir"; `priceSource = seller-list` ise "Sipariş fiyatı distribütör listesinden gelir, sonuç farklı olabilir"; sonuçta uygulanan kuralın maliyet değeri |
 
 Ülke adları referans veriden gelir; ekranda sabit liste yazılmaz. Metinler 7 dil (en, tr, fr, es, zh, ar, ru) + nötr resx = 8 dosya.
 Web'de ülke seçimi için bir okuma vekili gerekir; mevcut Account ülke okumasının yeniden kullanılıp kullanılamayacağı ölçülmedi.
@@ -345,23 +360,31 @@ Web'de ülke seçimi için bir okuma vekili gerekir; mevcut Account ülke okumas
 | `destinationCountryCode` (oluşturma) | boş ya da iki harf | 400 `pricing_request_invalid` |
 | aynı | BRD `country` içinde yayımlı | 400 `pricing_destination_invalid` |
 | aynı | küme okunamıyor | 503 `pricing_reference_data_unavailable` |
-| aynı (DL-4 birleşmeden) | dolu değer kabul edilmez | 400 `pricing_destination_not_enabled` |
+| aynı (oluşturma, yazma kapısı kapalı) | dolu değer kabul edilmez | 400 `pricing_destination_not_enabled` |
 | aynı (düzenleme / revizyon) | yok ya da kayıtlı değere eşit | farklıysa 400 |
 | `distributorAccountId` (oluşturma) | boş ya da bu kiracının distribütör / toptancı hesabı; satanı kendisi olmalı (MOD-0156-FU04 §4.1.1) | 400 `pricing_distributor_invalid` |
-| aynı (DL-4'ten önce) | dolu değer kabul edilmez | 400 `pricing_distributor_not_enabled` |
+| aynı (oluşturma, yazma kapısı kapalı) | dolu değer kabul edilmez | 400 `pricing_distributor_not_enabled` |
 | aynı (düzenleme / revizyon) | yok ya da kayıtlı değere eşit | farklıysa 400 |
 | `costBearer` | yok (oluşturmada `own-company`, düzenlemede kayıtlı değer) ya da `own-company` / `distributor` | 400 `pricing_cost_bearer_invalid` |
-| aynı (DL-4'ten önce) | `distributor` kabul edilmez | 400 `pricing_cost_bearer_not_enabled` |
-| deneme `destinationCountryCode`, `distributorAccountId` | oluşturma ile aynı biçim denetimi | 400 |
+| aynı (yazma kapısı kapalı) | `distributor` seçilemez; kayıtlı değer zaten `distributor` ise geçer | 400 `pricing_cost_bearer_not_enabled` |
+| deneme `destinationCountryCode` | iki harf | 400 `pricing_request_invalid` |
+| deneme `distributorAccountId` | oluşturma ile aynı denetim (satanı kendisi olmalı); yazma kapısına bakılmaz | 400 `pricing_distributor_invalid`; hesap okunamazsa 503 |
 
-**Neden DL-4'e kadar yazma kapalı.** Sipariş varış ülkesini DL-2'ye, distribütörü ve maliyet kopyasını DL-3'e kadar vermez; o güne kadar onaylanan ölçütlü
-kural siparişte sessizce uygulanmazdı. Ekranlar da DL-4'e kadar dar kuralı genel kural gibi gösterir ve onaylayan ölçütü ayrıntı sayfasında göremezdi. Üç
-kapı bu yüzden ekranla birlikte açılır; üç `…_not_enabled` kodu ve metni o dilimde silinir. Segment için aynı kapı bugün var
-(`PricingRuleValidators.cs:28-31`).
+**Yazma kapısı (DL-1).** Üç kapının tek anahtarı vardır: `Commercial:Pricing:ScopedRuleWritesEnabled`. Kalıp CRM'dekiyle aynıdır: arayüz Application'da,
+ayarı açılışta okuyan tekil sınıf Infrastructure'dadır (`ConfigurationPreOrderDocumentSettings`, `PlatformPreOrderDocumentStore.cs:144-154`).
+`appsettings.json`'a `false` yazılır; yalnız `true` açar, eksik ya da okunamayan değer kapalı sayılır. Zorunlu bir bağlantı ayarı değildir: eksikliğinde
+durmak yerine kapalı kalmak güvenli yöndür (`configuration-safety`).
 
-**Kapının yeri.** Üç kapı bütün öteki denetimlerden **sonra**, kayıttan hemen önce çalışır; segment kapısının yeri (okumalardan önce,
-`PricingRuleHandlers.cs:62`) örnek alınmaz. Böylece kapı kapalıyken de yanlış kod kendi 400'ünü, okunamayan küme 503'ü, geçersiz distribütör kendi 400'ünü
-alır; geçerli istek `…_not_enabled` ile durur. Olumlu yarılar (AC-8, AC-15, AC-22, AC-27) DL-4'te kapı açıkken uçtan yeniden koşulur.
+- **Neden var.** Sipariş varış ülkesini DL-2'ye, distribütörü ve maliyet kopyasını DL-3'e kadar vermez: o güne kadar onaylanan ölçütlü kural siparişte
+  sessizce uygulanmazdı. Ekranlar da DL-4'e kadar dar kuralı genel kural gibi gösterir.
+- **Açılması.** Hiçbir dilim kapıyı açmaz ya da silmez; bir dilimin ana dala birleşmesi ya da başka bir işin dağıtımı yazımı açmaz. §7'deki koşullar
+  tamamlanınca dağıtım listesinde elle `true` yapılır ve bütün CRM örnekleri yeniden başlatılır.
+- **Kapatılması** yalnız yeni ölçütlü kuralı ve maliyette "distribütör" seçimini durdurur. Var olan ölçütlü kurallar değerlendirilmeye devam eder; revize
+  edilir, gönderilir, onaylanır ve emekliye ayrılır. Değerlendirme de dursaydı dar sınır sessizce genel sınıra dönerdi; onay dursaydı açık tur asılı kalır,
+  yanlış kural düzeltilemezdi.
+- **Yeri.** Kapı bütün öteki denetimlerden **sonra**, kayıttan hemen önce çalışır; segment kapısının yeri (okumalardan önce, `PricingRuleHandlers.cs:62`)
+  örnek alınmaz. Böylece kapı kapalıyken de yanlış kod kendi 400'ünü, okunamayan küme 503'ü, geçersiz distribütör kendi 400'ünü alır; geçerli istek
+  `…_not_enabled` ile durur ve ekran bu kodun metnini gösterir.
 
 ## 13. Failure Path to Verify
 
@@ -374,12 +397,16 @@ alır; geçerli istek `…_not_enabled` ile durur. Olumlu yarılar (AC-8, AC-15,
 | üst hesabı silinmiş depo | kendisi satandır; ona kural yazılabilir |
 | satanın kuralı yok, ana distribütörün var | ananın kuralı (S-X); denemede de |
 | kural denemede ülke seçilmedi | bulgu yok; `destinationState = not-selected` |
+| kural denemede distribütör seçilmedi, üründe distribütör kuralı var | `distributorState = required`; ekran söyler |
+| kural denemede depo hesabı seçildi | 400 `pricing_distributor_invalid` |
+| ölçütlü kural etkinken yazma kapısı kapatıldı | kural uygulanır, revize edilir, emekliye ayrılır; yeni ölçütlü kural 400 |
+| kapı ayarı yok ya da değeri bozuk | kapalı |
 | geri dönüşte ölçütlü taslak ya da onaydaki kural kaldı | betik durur, hiçbir alan silinmez |
-| önizlemede eczane yok | ülke bulgusu yok, bugünkü sonuç |
+| önizlemede eczane yok | ülke bulgusu yok, bugünkü sonuç; üründe ülke kuralı varsa `ruleState = pharmacy-required` |
 | önizlemede eczane geçersiz | 400 `pre_order_pharmacy_invalid` |
 | genel kuralda maliyet `own-company`, distribütör kuralında `distributor` | distribütör kuralı kazanır, siparişe `distributor` yazılır |
 | kuralın maliyeti sipariş gönderildikten sonra değişti | sipariş eski değeri taşır |
-| deposuz önizleme, üründe distribütör kuralı var | `ruleState = depot-required` |
+| eczaneli, deposuz önizleme, üründe distribütör kuralı var | `ruleState = depot-required` |
 | yayımlı olmayan ülke kodu | 400 `pricing_destination_invalid`, kapı kapalıyken de; kayıt yok |
 | BRD kapalı | 503, kayıt yok |
 | eczanenin ülkesi boş ya da tanınmıyor | §4.3: yumuşak bulgu → yönetici onayı |
@@ -408,11 +435,11 @@ Gateway değişikliği **gereksiz**: `/api/commercial/pricing-rules` ve `/api/co
 - [ ] AC-6 (zorunlu) — Düzenleme ve revizyonda alan gönderilmezse kayıtlı ülke ve distribütör korunur; farklı değer 400 alır (S-6).
 - [ ] AC-7 (zorunlu) — Revizyon ve emeklilik sürümü ülkeyi ve distribütörü taşır (S-7).
 - [ ] AC-8 (zorunlu) — BRD'de yayımlı olmayan kod 400 `pricing_destination_invalid`, okunamayan küme 503 `pricing_reference_data_unavailable` döner; yazma kapısı kapalıyken de kod bunlardır ve kayıt oluşmaz (S-8).
-- [ ] AC-9 (zorunlu) — DL-4 birleşmeden ülkeli kural oluşturma 400 `pricing_destination_not_enabled`, distribütörlü kural 400 `pricing_distributor_not_enabled`, `costBearer = distributor` 400 `pricing_cost_bearer_not_enabled` döner; üç kapı DL-4'te ekranla birlikte açılır (S-9).
-- [ ] AC-10 (zorunlu) — Kural deneme varış ülkesi ve distribütörle siparişin alacağı sonucu verir ve hiçbir şey kaydetmez (ana distribütörün kuralı DL-3'te, AC-37) (S-10).
+- [ ] AC-9 (zorunlu) — Yazma kapısı ayarı yokken, `false` ya da okunamaz değerdeyken ülkeli kural oluşturma 400 `pricing_destination_not_enabled`, distribütörlü kural 400 `pricing_distributor_not_enabled`, `costBearer = distributor` seçimi 400 `pricing_cost_bearer_not_enabled` döner; `true` iken üçü de geçer. Kapı kapalıyken var olan ölçütlü kural değerlendirilir, aynı ölçütlerle revize edilir, onaylanır ve emekliye ayrılır (S-9).
+- [ ] AC-10 (zorunlu) — Kural deneme, verilen varış ülkesi ve distribütörle siparişin seçeceği **kuralı** seçer ve hiçbir şey kaydetmez; satanı kendisi olmayan distribütör yazma kapısı kapalıyken de 400 `pricing_distributor_invalid` alır (ana distribütörün kuralı DL-3'te, AC-37) (S-10).
 - [ ] AC-11 (zorunlu) — Önizleme ile gönderim aynı eczane için aynı varış ülkesini ve aynı kuralı kullanır (S-11).
 - [ ] AC-12 (zorunlu) — Gönderilen siparişin varış ülkesi saklanır; eczanenin ülkesi sonradan değişince sipariş değişmez (S-12).
-- [ ] AC-13 (zorunlu) — Varış ülkesi bilinmiyorken daha özgül bir ülkeli kural varsa satır `destination.unknown` yumuşak bulgusunu alır ve sipariş onaya gider; yoksa bulgu yazılmaz (S-13).
+- [ ] AC-13 (zorunlu) — Varış ülkesi bilinmiyorken (boş ya da "Az" gibi tanınmayan) daha özgül bir ülkeli kural varsa satır `destination.unknown` yumuşak bulgusunu alır ve sipariş onaya gider; yoksa bulgu yazılmaz (S-13).
 - [ ] AC-14 (zorunlu) — Başka kiracının ölçütlü kuralı değerlendirmeye girmez; depo okuması ve değerlendirici ayrı ayrı ölçülür (gerçek Mongo ile) (S-14).
 - [ ] AC-15 (zorunlu) — Değişiklik günlüğü oluşturmada `destinationCountry` ve `distributor` değerlerini gösterir (S-15).
 - [ ] AC-16 (zorunlu) — Kural listesi varış ülkesini ve distribütörü kolon ve süzgeç olarak gösterir; boş değer "Bütün ülkeler" / "Bütün distribütörler" yazar; form düzenlemede iki alanı kilitler (S-17).
@@ -423,7 +450,7 @@ Gateway değişikliği **gereksiz**: `/api/commercial/pricing-rules` ve `/api/co
 - [ ] AC-21 (zorunlu) — Başka distribütörün kuralı siparişe uygulanmaz (S-21).
 - [ ] AC-22 (zorunlu) — Eczane, başka kiracının hesabı ve depo (satanı kendisi olmayan hesap; üç basamakta ara hesap dahil) kuralın distribütörü olamaz: yazma kapısı kapalıyken de 400 `pricing_distributor_invalid`, kayıt yok; üst hesabı silinmiş hesap olabilir (S-22).
 - [ ] AC-23 (zorunlu) — Depo seçili önizleme ile gönderim aynı distribütörle değerlendirilir ve aynı kuralı seçer (S-23).
-- [ ] AC-24 (zorunlu) — Deposuz önizlemede üründe etkin distribütör kuralı varsa `ruleState = depot-required`, yoksa `final` döner (S-24).
+- [ ] AC-24 (zorunlu) — Önizlemede `ruleState` §4.3.1 tablosunu verir: eczane yok ve üründe etkin ülke kuralı varsa `pharmacy-required` (depo verilmiş olsa da); eczane var ya da ülke kuralı yok, depo yok ve etkin distribütör kuralı varsa `depot-required`; ikisi de eksik ve iki tür kural da varsa `pharmacy-required`; kalanında `final` (S-24).
 - [ ] AC-25 (zorunlu) — Aynı değerde iki etkin kural kalsa da seçim okuma sırasından bağımsız olarak hep aynıdır (S-25).
 - [ ] AC-26 (zorunlu) — Onay görevinin metni kuralın ülkesini ve distribütörünü gösterir (S-26).
 - [ ] AC-27 (zorunlu) — `CostBearer` kapalı listedir: başka değer 400; alanı olmayan eski kural ve alanı göndermeyen istek `own-company` sayılır (S-27).
@@ -434,9 +461,10 @@ Gateway değişikliği **gereksiz**: `/api/commercial/pricing-rules` ve `/api/co
 - [ ] AC-32 (zorunlu) — `CostBearer` sipariş, önizleme ve bağlam yanıtlarında, depo ve eczane belgesinde ve dış e-postada yer almaz (S-32).
 - [ ] AC-33 (zorunlu) — Form, liste, ayrıntı ve deneme ekranı değeri yerelleştirilmiş etiketle gösterir; ham kod görünmez, etiketler 8 resx dosyasındadır (S-33).
 - [ ] AC-34 (zorunlu) — Yeni ölçüt kullanmayan kuralın belgesinde yeni alan adı bulunmaz; alansız eski kural ve sipariş okunur; geri dönüş betiğinden sonra kalan yeni alan sayısı 0'dır; ölçütlü taslak, onaydaki ya da etkin kural varken betik hiçbir şey silmeden durur (gerçek Mongo ile) (S-34).
-- [ ] AC-35 (zorunlu) — `pharmacyAccountId` göndermeyen önizleme ve ülkesi seçilmemiş kural deneme ülke bulgusu almaz; önizleme bugünkü sonucu verir, deneme `destinationState = not-selected` döner; geçersiz eczane 400 alır (S-35).
+- [ ] AC-35 (zorunlu) — `pharmacyAccountId` göndermeyen önizleme ve ülkesi seçilmemiş kural deneme ülke bulgusu almaz; önizleme bugünkü satır sonuçlarını verir (eksikliği DL-3'ten sonra `ruleState` söyler, AC-24), deneme `destinationState = not-selected` döner; geçersiz eczane 400 alır (S-35).
 - [ ] AC-36 (zorunlu) — Onay ekranında `destination.unknown` iskonto sınırı hücresine yazılmaz, aynı satırdaki yumuşak iskonto bulgusunu gizlemez ve "Neden onayımda?" listesinde yerelleştirilmiş metniyle görünür; listenin ve formun başlığı yalnız sınır aşımından söz etmez (8 resx) (S-36).
 - [ ] AC-37 (zorunlu) — Satanın kuralı yoksa ana distribütörün kuralı uygulanır; satanın kuralı ananınkini, ananınki ülke kuralını yener; siparişle ilgisi olmayan distribütörün kuralı aday olmaz; kural deneme aynı alt distribütörle siparişin seçtiği kuralı seçer (S-37).
+- [ ] AC-38 (zorunlu) — Distribütörsüz denemede üründe etkin distribütör kuralı varsa `distributorState = required`, yoksa `not-selected` döner (DL-2); deneme ekranı bunu ve `seller-list` ayarında sipariş fiyatının distribütör listesinden geleceğini yazar, `own-list`'te yazmaz (DL-4) (S-38).
 
 ## 17. Test Expectations
 
@@ -450,11 +478,11 @@ Gateway değişikliği **gereksiz**: `/api/commercial/pricing-rules` ve `/api/co
 | S-6 | Sabotaj: `Apply` iki ölçütü gövdeden yazsın | AC-6 |
 | S-7 | Sabotaj: `Copy` içinden iki ölçütü çıkar | AC-7 |
 | S-8 | Sabotaj: okunamayan kümeyi geçerli say; ayrı koşularda yayımlı olmayan kodu kabul et ve kapıyı denetimlerden önce çalıştır | AC-8 (dönen kod karşılaştırılır) |
-| S-9 | Sabotaj: üç yazma kapısını ayrı koşularda aç | AC-9 |
-| S-10 | Sabotaj: denemede iki ölçütü değerlendirmeye verme | AC-10 |
+| S-9 | Sabotaj: kapının varsayılanını açık yap; ayrı koşularda üç kapıyı tek tek kaldır, okunamayan değeri açık say, kapalıyken ölçütlü kuralı adaylıktan çıkar ve ölçütü değişmeyen revizyonu reddet | AC-9 |
+| S-10 | Sabotaj: denemede iki ölçütü değerlendirmeye verme; ayrı koşuda distribütörün satan denetimini kaldır | AC-10 |
 | S-11 | Sabotaj: önizlemede şirket ülkesini ver | AC-11 |
 | S-12 | Sabotaj: siparişi okurken ülkeyi eczaneden yeniden oku | AC-12 |
-| S-13 | Sabotaj: bilinmeyen ülkeyi sessizce geç | AC-13 |
+| S-13 | Sabotaj: bilinmeyen ülkeyi sessizce geç; ayrı koşuda ülkeyi `Normalize` ile tanı | AC-13 |
 | S-14 | Sabotaj: depo okumasından kiracı süzgecini çıkar (test depoyu doğrudan okur); ayrı koşuda depo ve değerlendiricideki (`PricingEvaluator.cs:48-49`) iki süzgeci birlikte çıkar | AC-14 |
 | S-15 | Sabotaj: `Fields` içinden iki satırı sil | AC-15 |
 | S-16 | Sabotaj: `PreOrderInput`'a zorunlu alan ekle | AC-18 |
@@ -465,7 +493,7 @@ Gateway değişikliği **gereksiz**: `/api/commercial/pricing-rules` ve `/api/co
 | S-21 | Sabotaj: adaylıkta distribütör eşitliğini kaldır | AC-21 |
 | S-22 | Sabotaj: satan denetimini, ayrı koşuda tür denetimini kaldır; ayrı koşuda ara hesabı kabul et | AC-22 (dönen kod karşılaştırılır) |
 | S-23 | Sabotaj: önizlemede distribütörü değerlendirmeye verme | AC-23 |
-| S-24 | Sabotaj: `ruleState` değerini hep `final` döndür | AC-24 |
+| S-24 | Sabotaj: `ruleState` değerini hep `final` döndür; ayrı koşularda eksik eczaneyi sayma ve iki eksikte önceliği ters çevir | AC-24 |
 | S-25 | Sabotaj: seçimden son iki sıralama ölçütünü sil | AC-25 (kurallar ters sırada verilir) |
 | S-26 | Sabotaj: onay metninden distribütörü, ayrı koşuda ülkeyi çıkar | AC-26 |
 | S-27 | Sabotaj: liste denetimini kaldır; ayrı koşuda eksik alanı `distributor` say | AC-27 |
@@ -479,9 +507,9 @@ Gateway değişikliği **gereksiz**: `/api/commercial/pricing-rules` ve `/api/co
 | S-35 | Sabotaj: eksik eczaneyi bilinmeyen ülke say; ayrı koşularda ülkesiz denemeyi bilinmeyen ülke say ve geçersiz eczaneyi yok say | AC-35 |
 | S-36 | Sabotaj: bulgu kodunun önekini `discount` yap; ayrı koşuda Arapça `Why_me_soft` metnini eskisine döndür | AC-36 (Diten.Web.Tests; kod sabit yazılmaz, `PricingReasonCodes.cs`'ten okunur) |
 | S-37 | Sabotaj: ana eşleşmesini kaldır; ayrı koşularda satan ile anayı eşit say ve denemede anayı çözme | AC-37 (ananın kuralı aynı gün başlar ve `RuleKey`'i küçük seçilir; eşitlikte o kazanır) |
+| S-38 | Sabotaj: distribütörsüz denemede hep `not-selected` dön; ayrı koşularda ekrandan iki bilgi satırını tek tek kaldır | AC-38 (ekran yarısı Diten.Web.Tests) |
 
-AC-9 testi DL-4'te bilinçli değişir (kapılar açılır); değişiklik dilim raporunda yazılır. O güne dek ölçütlü kuralla değerlendirme testleri kuralı
-doğrudan depoya yazar. Mevcut kural ve değerlendirme testleri
+Ölçütlü kural isteyen testler yazma kapısını test ayarıyla açar; böylece oluşturma yolu DL-1'de uçtan ölçülür. Mevcut kural ve değerlendirme testleri
 (`PricingEvaluationTests.cs`, `PricingRuleAndFxTests.cs`) değişmeden yeşil kalır. Web için `verify_datatable_page.py` çalıştırılır.
 
 ## 18. Ready-for-dev Checklist
@@ -492,7 +520,7 @@ doğrudan depoya yazar. Mevcut kural ve değerlendirme testleri
 - [x] S-W (K-DF-4 bununla kapandı) ve S-X sahip onayıyla işlendi (karar kaydı, Dokuzuncu tur).
 - [x] K-HU-2, K-HU-3, K-HU-5 ve Y-10 ek sahip onayıyla işlendi (karar kaydı, Onuncu tur).
 - [x] S-BB ve S-DD sahip onayıyla işlendi (karar kaydı, On birinci tur). Sahip yanıtı bekleyen dilim yok.
-- [ ] CT-APR-02 bağımsız inceleme (tur 1: UYGUN DEĞİL, 18 bulgu; tur 2: KOŞULLU, 10 bulgu revizyon 7'de işlendi; tur 3 bekliyor).
+- [ ] CT-APR-02 bağımsız inceleme (tur 1: UYGUN DEĞİL, 18 bulgu; tur 2: KOŞULLU, 10 bulgu; tur 3: KOŞULLU, 3 bulgu revizyon 8'de işlendi; tur 4 bekliyor).
 - [ ] `ready-for-dev` sahip kararı ve aynı SHA'ya CT-APR-01 onay satırı.
 - [x] Kayıt defteri satırı var.
 
@@ -510,17 +538,26 @@ doğrudan depoya yazar. Mevcut kural ve değerlendirme testleri
 | S-BB | Temsilci kendi ülkesindeki depolardan, iskonto sınırı daha geniş olanı da serbestçe seçebilir | sahip onayladı, 2026-12-25 (karar kaydı, On birinci tur) | §4.3.1 |
 | S-DD | Alt distribütör ananın kuralıyla iskonto alınca "distribütör" maliyeti anaya; genel ya da ülke kuralında siparişi satan alt distribütöre yazılır | sahip onayladı, 2026-12-25 (karar kaydı, On birinci tur) | §4.2.1 |
 | S-X | Alt distribütörün kendi kuralı varsa o, yoksa ana distribütörünki; sonra ülke, genel | sahip onayladı, 2026-12-25 (karar kaydı, Dokuzuncu tur) | §4.2, AC-37 |
-| — | Maliyet temsilciye dönmez; kapılar ekranla açılır; eczanesiz önizleme bugünkü gibi; yazma kapısı denetimlerden sonra | CT kararı | §4.2.1, §12, §4.3, §4.3.1 |
+| — | Maliyet temsilciye dönmez; yazma kapısı kapalı başlayan sunucu ayarıdır ve denetimlerden sonra çalışır; eczanesiz önizleme bugünkü sonucu ve eksikliği söyler; deneme yalnız kural seçimini gösterir | CT kararı | §4.2, §4.2.1, §4.3, §4.3.1, §12 |
 | K-HU-5 | Mevcut forma ve listeye alan; mockup yok | sahip onayladı, 2026-12-25 (karar kaydı, Onuncu tur) | §11 |
 
 ### Bulgu → nerede kapandı
+
+**Tur 3 (9d848021), revizyon 8:**
+
+| Bulgu | Nerede |
+|---|---|
+| F-1 eczanesiz önizleme sonucu kesin gösteriyordu | §4.3.1 tablosu, §7, §13, Mobil notu, AC-24, AC-35 |
+| F-2 deneme siparişin sonucunu her durumda vermez | §4.2 "Kural deneme", §11, §12, §13, AC-10, AC-38 |
+| F-3 canlı koşulunu tutan teknik engel yoktu | §12 "Yazma kapısı", §7, §5, AC-9, dilim tablosu |
+| Raporun iki notu (varsayılan değer, keşif çıkışı) | §19, §0 |
 
 **Tur 2 (034667fa), revizyon 7:**
 
 | Bulgu | Nerede |
 |---|---|
 | F-1 geri dönüşte taslak ve onaydaki kurallar | §4.4, §13, AC-34 |
-| F-2 yazma kapısının yeri | §12 "Kapının yeri", AC-8, AC-22; DL-4'te yeniden koşu |
+| F-2 yazma kapısının yeri | §12 "Yazma kapısı", AC-8, AC-22 |
 | F-3 "eczane yok" ile "ülke bilinmiyor" | `DestinationUnknown`, §4.3, AC-35 |
 | F-4 canlı koşulu eksikti | §7, Handoff; karar kaydı sıra 14 |
 | F-5 deneme anayı bilmiyordu | §4.2, AC-37, DL-3 |
@@ -545,7 +582,7 @@ doğrudan depoya yazar. Mevcut kural ve değerlendirme testleri
 | F-10 eczanesiz ve geçersiz eczaneli önizleme | §4.3, §13, AC-35 |
 | F-11 depo seçerek geniş sınır | §4.3.1; MOD-0168-FU02 DL-3 |
 | F-12 bekleyen kararlar dilimde yoktu | dilim tablosu, Handoff |
-| F-13 ekran dar kuralı genel gösteriyordu | kapılar DL-4'te, §12, AC-9 |
+| F-13 ekran dar kuralı genel gösteriyordu | yazma kapısı DL-4 canlı olmadan açılmaz, §7, §12, AC-9 |
 | F-14, F-15 zayıf sabotajlar | S-2, S-8, S-14, S-26 |
 | F-16 ülke iki alanda | §4.3 |
 | F-17 onay metninin dili | §4.1 |
@@ -567,7 +604,8 @@ doğrudan depoya yazar. Mevcut kural ve değerlendirme testleri
 
 - **Plan satırı verilmedi.** Bu paket istenirken plan yetenek kimliği ve plan MVP'si iletilmedi; dilim tablosu bu yüzden
   "plan kimliği yok / plan satırı yok" yazar.
-- `EvaluationRequest` iki paketin ortak sözleşmesidir (MOD-0156 §4.6.1, MOD-0168 §4.2): yeni üyeler sonda ve varsayılanı `null`.
+- `EvaluationRequest` iki paketin ortak sözleşmesidir (MOD-0156 §4.6.1, MOD-0168 §4.2): yeni üyeler sonda ve varsayılanı
+  `null`, `DestinationUnknown` için `false`.
 - **RC-2 çelişkisi.** Bugün kural yoksa sınır yoktur (`PricingEvaluator.cs:116`). Yalnız ülkeli ya da distribütörlü kural yazılan bir ürün,
   ötekilerde kuralsız kalır: bugün sınırsız, RC-2 sonrası kapalı olur. RC-2 paketi "kural yok" tanımını bu paketteki seçimden
   sonra uygulamalıdır.
@@ -603,35 +641,37 @@ Merkezi kayda değişen alan **adlarını** yazma yolu (PR 578) CRM'de kurulu de
 |---|---|
 | `COMPRICINGRULEFORM` | anahtar adımı: varış ülkesi ve distribütör seçimi, boş = hepsi, sonradan değişmez; seçilen kural tek başına uygulanır. Sınır adımı: iskontonun maliyeti kimde; eczanenin ödediği değişmez |
 | `COMPRICINGRULELIST` | öncelik adımı: distribütör kuralı ülke kuralından, ülke kuralı genel kuraldan önce gelir |
-| `COMPRICINGTRIAL` | giriş adımı: varış ülkesi ve distribütör |
+| `COMPRICINGTRIAL` | giriş adımı: varış ülkesi ve distribütör; deneme kural seçimini gösterir, siparişin fiyatı farklı olabilir |
 
 `Help.{KOD}.Step{n}` metinleri 7 dilde güncellenir; yeni sayfa ve yeni adım yok, `PageHelpCatalog` ikonları aynı. Tur yok.
 
 ## Mobil notu
 
-Eklemeli, kırıcı değil. İstek gövdesi değişmez. Sipariş yanıtına `destinationCountryCode`, önizleme yanıtına `ruleState` gelir;
+Eklemeli, kırıcı değil. Sipariş isteği değişmez. **Önizlemede `pharmacyAccountId` ve `depotAccountId` her zaman gönderilmelidir:** ikisi de isteğe bağlı kalır, ama
+eczane yoksa ülke kuralı, depo yoksa distribütör kuralı sonuca girmez ve gönderim 422 alabilir. Sipariş yanıtına `destinationCountryCode`, önizleme yanıtına `ruleState` gelir;
 maliyet seçimi (`costBearer`) gönderilmez.
 Aynı satırlar eczanenin ülkesine ve seçilen depoya göre farklı sınır alabilir; önizleme sonucu gösterilir, istemci kural
-hesaplamaz. `ruleState = depot-required` ise sınırların depo seçilince değişebileceği söylenir. Yeni bulgu kodu
+hesaplamaz. `ruleState = depot-required` ise sınırların depo, `pharmacy-required` ise eczane seçilince değişebileceği
+söylenir; tanınmayan `ruleState` değeri "kesin değil" sayılır. Yeni bulgu kodu
 `destination.unknown`; tanınmayan bulgu kodu genel uyarı olarak gösterilmelidir.
 
 ## Teslim dilimleri
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-1 | Kuralda varış ülkesi ve distribütör, en özgül kural seçimi, çakışma, kural deneme, onay metni, maliyet seçimi, hata metinleri; üç yazma kapısı kapalı (AC-1…AC-10, AC-14, AC-15, AC-19…AC-22, AC-25…AC-29, AC-34) | Entity Fields, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-2 | Sipariş varış ülkesini verir, bilinmeyen ülke davranışı ve metni (AC-11…AC-13, AC-18, AC-34…AC-36) | Entity Fields, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-1 | Kuralda varış ülkesi ve distribütör, en özgül kural seçimi, çakışma, kural deneme, onay metni, maliyet seçimi, hata metinleri; kapalı başlayan yazma kapısı ayarı (AC-1…AC-10, AC-14, AC-15, AC-19…AC-22, AC-25…AC-29, AC-34) | Entity Fields, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-2 | Sipariş varış ülkesini verir, bilinmeyen ülke davranışı ve metni; denemede eksik ölçüt bilgisi (AC-11…AC-13, AC-18, AC-34…AC-36, AC-38) | Entity Fields, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-3 | Sipariş distribütörü verir, `ruleState`, satırda maliyet kopyası, ana distribütörün kuralı (AC-23, AC-24, AC-30…AC-32, AC-34, AC-37) | Entity Fields, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-4 | Kural ekranları, kural deneme ekranı, yardım metni; üç yazma kapısı açılır (AC-8, AC-9, AC-15…AC-17, AC-22, AC-27, AC-33) | Layout & Shell Contract, Frontend File Contract, Validation Rules, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-4 | Kural ekranları, kural deneme ekranı, yardım metni; yazma kapısını açmaz (AC-16, AC-17, AC-33, AC-38) | Layout & Shell Contract, Frontend File Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
 
 ### Dilim tahmini ve bağımlılık
 
 | Dilim | Beklediği (kod) | Beklediği (sahip yanıtı) | Boyut | Kod süresi (kod ajanı) |
 |---|---|---|---|---|
-| DL-1 | MOD-0156-FU04 DL-1 (çözümleyici) | — | orta (~26 dosya, 8'i resx; ~1.000 satır) | ~1,75 saat |
+| DL-1 | MOD-0156-FU04 DL-1 (çözümleyici) | — | orta (~30 dosya, 8'i resx; ~1.100 satır) | ~2 saat |
 | DL-2 | DL-1 | — | orta (~27 dosya, 16'sı resx; ~500 satır) | ~1,25 saat |
 | DL-3 | DL-2, MOD-0168-FU02 DL-1, MOD-0156-FU04 DL-2 | — | küçük (~10 dosya, ~500 satır) | ~1 saat |
-| DL-4 | DL-3; canlısı §7'deki üç koşul | — | orta (~28 dosya, çoğu resx) | ~1,25 saat |
+| DL-4 | DL-3, MOD-0168-FU02 DL-2 | — | orta (~21 dosya, çoğu resx) | ~1,25 saat |
 
 Paketlerin ortak sırası: karar kaydı § "Dilim sırası" (tek tablo).
 
@@ -642,6 +682,6 @@ değildir; derleme ve test dahildir, inceleme, onay ve ekran denemesi dahil değ
 
 - **Sahibe:** bu paketin hiçbir dilimi sahip yanıtı beklemez.
 - **CT'ye:** CT-APR-02 incelemesi.
-- **Sıra:** DL-1, MOD-0156-FU04 DL-1'den sonra; DL-3, MOD-0168-FU02 DL-1'den ve MOD-0156-FU04 DL-2'den sonra; DL-4 canlıya MOD-0168-FU02 DL-3,
-  DL-6 ve mobil sürümden sonra çıkar.
+- **Sıra:** DL-1, MOD-0156-FU04 DL-1'den sonra; DL-3, MOD-0168-FU02 DL-1'den ve MOD-0156-FU04 DL-2'den sonra; DL-4, MOD-0168-FU02 DL-2'den sonra.
+- **Dağıtım listesine:** `Commercial:Pricing:ScopedRuleWritesEnabled = true` yalnız §7'deki dört koşul tamamlanınca, elle, bütün CRM örneklerinde.
 - Bu paket kod, commit, push ya da dağıtım izni değildir.
