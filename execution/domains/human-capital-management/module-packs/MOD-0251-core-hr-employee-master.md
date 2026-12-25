@@ -19,11 +19,11 @@ form_field_count: 18
 
 > **Bu metin Revision 9'dur (2026-12-25; önceki metin sürüm 8, sha256 `200ee8f0…`; sürüm 8'in onayı bu metne geçmez).** Yenilikler: "bugün" şirketin saat dilimiyle bulunur (Ö-11: Ö-5, AC-41, AC-68, AC-81; Ö-5'in tahmini 0,5–1 saatten 1,5–2,5 saate çıktı);
 > AC-85'in çalışan ve geçmiş HTTP koşusu DL-2'ye geçti (AC-92); yenileme komutunun denetim satırı ortak kaydın bugünkü alanlarına indi, komut canlıda koşula bağlandı (A-19); şirket saati canlı koşulu; `PATCH` ve benzer kişi kararı durum denetimi (DL-3, AC-94; ara durumlar DL-4);
-> web vekili günlüğü (DL-2, AC-93). Sürüm 9'un ilk incelemesinin (`2026-12-25-91dda181.md`, KOŞULLU) bulguları F-62…F-71 ile F-60 ve F-61 bu metne işlendi.
+> web vekili günlüğü (DL-2, AC-93). Sürüm 9'un ilk incelemesinin (`2026-12-25-91dda181.md`, KOŞULLU) bulguları F-62…F-71 ile F-60 ve F-61, ikinci incelemesinin (`2026-12-25-84faca06.md`, KOŞULLU) bulguları F-72…F-74 bu metne işlendi.
 >
 > Revision 8, önceki paket metni: Revision 6, git `6c7d37971` (sha256 `c6cfa1f8…`); onayı 2026-12-25'te iptal edildi, ikinci onaylayan değişiklik istedi. Revision 7 pakete hiç girmedi; içeriği (numara, işletme niyeti, kullanım sorgusu;
 > AC-31, AC-45, AC-82) buraya alındı. **Yeni:** doğum tarihi, kişisel e-posta ve telefon veritabanında şifreli saklanır ("Şifreli alanlar", AC-84…AC-91). A-13 kararı buna göre değişti (sahip, 2026-12-25); taslak incelemesinin bulguları (sürüm 8, F-50…F-59) bu metne işlendi.
-> Bütün dilimler bu sürümle yazılır ve kabul edilir. DL-1…DL-6 tahmini sürüm 6'daki 35,5–53,5 saatten 48,25–74,5 saate çıkar (tahmin; sürüm 8'de 46,75–72 idi, artış DL-2 ve DL-3'tedir). Daha eski metin: git `a1a6526d4`.
+> Bütün dilimler bu sürümle yazılır ve kabul edilir. DL-1…DL-6 tahmini sürüm 6'daki 35,5–53,5 saatten 48,75–75,5 saate çıkar (tahmin; sürüm 8'de 46,75–72 idi, artış DL-1, DL-2 ve DL-3'tedir; DL-1 yazımının gerçekleşeni yaklaşık 72 dakika, DL-1 bölümünde). Daha eski metin: git `a1a6526d4`.
 > `ready-for-dev` incelemeye hazır demektir; iki onaylayanın bu sürüme «onayla» sözü ve onay satırı olmadan kod yazılmaz. Önceki revizyonlardan taşınmayanlar
 > "Taşınmayanlar ve nedeni" tablosundadır.
 
@@ -653,7 +653,7 @@ Kullanıcı uçlarının hepsi, `/me` dışında, tablodaki işlev izninin yanı
 - [ ] AC-24 (zorunlu) — [DL-3] Verildi: başkasının taslağı. Yapıldı: istek özetinden ve doğrudan uçtan iptal istenir. Beklenen: `cancel-any-draft` izni olmayan reddedilir; izni olan nedenle iptal eder; nedensiz iptal 400; `cancel-any-draft` olup kiracı geneli izni olmayan 404 alır ve taslak değişmez.
 - [ ] AC-25 (zorunlu) — [DL-3] Verildi: yedi dil. Yapıldı: form ve liste açılır. Beklenen: eksik anahtar ve yazılı kalmış metin yok; Arapçada adım çizelgesi ve sayaç doğru yönde.
 - [ ] AC-26 (isteğe bağlı) — [DL-3] Verildi: eksik alanı olan adım. Yapıldı: form açılır. Beklenen: adım etiketinde dolan / toplam yazar; ortak sayacı kullanan öteki formların görünümü değişmez.
-- [ ] AC-27 (zorunlu) — [DL-4] Verildi: eksiksiz taslak ve iki aday. Yapıldı: iki kez hızlı gönderilir. Beklenen: tek onay işi, tek ayrılmış numara; istek kilitlenir, "Onay bekliyor" olur: **güncel `If-Match` ve yeni yineleme anahtarıyla** gelen `PATCH` ve benzer kişi kararı 409 alır, taslak ve geçmiş değişmez; aynı koşu `Submitting` ve `Withdrawing` durumlarında yinelenir. Ayrı koşuda gönderme, `PATCH`'in okuması ile yazması arasına girer: `PATCH` 409 alır; gönderen ve kiracı geneli izni olmayan Admin adaylar arasında değildir.
+- [ ] AC-27 (zorunlu) — [DL-4] Verildi: eksiksiz taslak ve iki aday. Yapıldı: iki kez hızlı gönderilir. Beklenen: tek onay işi, tek ayrılmış numara; istek kilitlenir, "Onay bekliyor" olur: **güncel `If-Match` ve yeni yineleme anahtarıyla** gelen `PATCH` ve benzer kişi kararı 409 alır, taslak ve geçmiş değişmez; aynı koşu `Submitting` ve `Withdrawing` durumlarında yinelenir. Ayrı koşuda gönderme, `PATCH`'in okuması ile yazması arasına girer: `PATCH` 409 alır. Ayrı depo testinde kayıt sırayla `Submitting`, `PendingApproval` ve `Withdrawing` durumunda ve sürümü N iken düzenleme ve karar güncellemesi beklenen sürüm N ile çağrılır: hiçbir belge değişmez; gönderen ve kiracı geneli izni olmayan Admin adaylar arasında değildir.
 - [ ] AC-28 (zorunlu) — [DL-4] Verildi: tek onaylayıcı gönderenin kendisi; ayrıca iş e-postası gönderenin hesap e-postasıyla aynı taslak. Yapıldı: gönderilir. Beklenen: ikisi de gönderilmez, neden yazar.
 - [ ] AC-29 (zorunlu) — [DL-4] Verildi: şirkete ait olmayan birim, bitişi yazılmış pozisyon ve dolu pozisyon. Yapıldı: her biri gönderilir. Beklenen: 409 ve düzeltilecek alan; motorda iş açılmaz.
 - [ ] AC-30 (zorunlu) — [DL-4] Verildi: onay bekleyen istek. Yapıldı: sahibi nedenle geri çeker. Beklenen: istek taslak olur, motordaki iş kapanır, neden geçmiştedir; yeniden gönderim yeni iş açar ve aynı numarayı korur.
@@ -677,7 +677,7 @@ Kullanıcı uçlarının hepsi, `/me` dışında, tablodaki işlev izninin yanı
 - [ ] AC-48 (zorunlu) — [DL-7] Verildi: iki aday. Yapıldı: biri karar verir ya da istek geri çekilir. Beklenen: satır ikisinden de kalkar.
 - [ ] AC-49 (zorunlu) — [DL-8] Verildi: formda seçilen hesap. Yapıldı: alan değişir ve istek onaylanır. Beklenen: ad ve iş e-postası dolar ve düzeltilebilir; onay sayfası "Bağlanacak" gösterir; onayla kullanıcı kişiye bağlanır; `Employee` belgesinde kullanıcı kimliği yoktur.
 - [ ] AC-50 (zorunlu) — [DL-8] Verildi: başka kişiye bağlı hesap. Yapıldı: seçilir ya da onay anında bağlanmış bulunur. Beklenen: listede çıkmaz; onay anındaysa istek taslağa döner, yarım çalışan oluşmaz.
-- [ ] AC-51 (zorunlu) — [DL-8] Verildi: hesabı olmayan aktif çalışan. Yapıldı: `link-account` izinli kullanıcı profilden hesap bağlar. Beklenen: bağ kurulur, liste "Bağlı" gösterir; istek ve sonuç için birer denetim satırı, bir geçmiş satırı vardır; aynı hesap ikinci kişiye bağlanamaz. `link-account` olup kiracı geneli izni olmayan 404 alır, bağ kurulmaz.
+- [ ] AC-51 (zorunlu) — [DL-8] Verildi: hesabı olmayan aktif çalışan. Yapıldı: `link-account` izinli kullanıcı profilden hesap bağlar. Beklenen: bağ kurulur, liste "Bağlı" gösterir; istek ve sonuç için birer denetim satırı, bir geçmiş satırı vardır; aynı hesap ikinci kişiye bağlanamaz. `link-account` olup kiracı geneli izni olmayan 404 alır, bağ kurulmaz. Hesap `O'Brien` adıyla formda ve profilde aranır: web günlüğünün hiçbir kategorisinde ad, adın bir parçası ya da sorgu yoktur (AC-93'teki yakalama).
 - [ ] AC-52 (zorunlu) — [DL-8] Verildi: hesabı bağlı ama iş e-postası farklı çalışan. Ayrı koşularda: istekte seçilen hesabın sahibi (e-posta farklı); yalnız e-postası aynı olan hesap. Yapıldı: her biri isteği gönderir ve onaylar; bir kullanıcı profilden kendi hesabını bağlar. Beklenen: hepsi 403; konu kişi aday listesinde de yoktur.
 - [ ] AC-53 (zorunlu) — [DL-4] Verildi: motor işi kapattı, HCM kesinleştiremeden durdu; ayrı koşuda, iptalden hemen önce onay verildi. Yapıldı: arka plan işi koşar. Beklenen: ilkinde istek taslağa döner, neden bir kez yazılıdır ve kesinleşmenin tek denetim satırı vardır; ikincisinde istek `Withdrawing` kalır, düzenlenemez, taslağa dönmez ve kararı bekler (kararın işletilmesi AC-80).
 - [ ] AC-54 (zorunlu) — [DL-5] Verildi: aynı yeni kişi için farklı pozisyonlu iki bekleyen istek. Yapıldı: ikisi eşzamanlı onaylanır. Beklenen: biri işletilir; öteki benzer kişi nedeniyle taslağa döner; iki çalışan ve iki etkin kişi kaydı oluşmaz. Eski (bağlı) bir kişi için ikinci açık istek, eşzamanlı denense de 409 alır.
@@ -719,7 +719,7 @@ Kullanıcı uçlarının hepsi, `/me` dışında, tablodaki işlev izninin yanı
 - [ ] AC-91 (zorunlu) — [DL-5] Verildi: onaylanmış istek; ayrı koşularda taslağın şifreli değeri bozuk ya da anahtar sürümü ayarda yok. Yapıldı: karar işletilir; ayrıca bozuk değerli bekleyen istek geri çekilir ve geri çevrilir. Beklenen: ilkinde çalışanın ham belgesinde üç alan şifrelidir, çalışan kimliğine bağlıdır, taslaktaki şifreli metinle aynı değildir ve doğru okunur; ikincisinde çalışan ve kişi oluşmaz, istek `HCM_PROTECTED_FIELD_UNREADABLE` nedeniyle bir kez taslağa döner; üçüncüsünde istek bekler, uyarı aynı nedeni gösterir, sürüm geri gelince bir kez işletilir. Geri çekme ve geri çevirme tamamlanır.
 - [ ] AC-92 (zorunlu) — [DL-2] Verildi: `view`, `view_sensitive`, `view_status_history` ve kiracı geneli izin taşıyan kullanıcı; şifreli çalışan, istek ve ikisinin geçmişi. Yapıldı: ham belge AC-85'teki her bozmayla ayrı koşularda bozulur; profil, çalışan geçmişi, istek özeti ve istek geçmişi uçları çağrılır. Beklenen: bozuk alanı açan her uç 500 `HCM_PROTECTED_FIELD_UNREADABLE` verir; değer, kısmi yanıt ve boş alan dönmez. Çalışan ve çalışan geçmişinde yanıtta yalnız kod vardır; istek özeti ve istek geçmişinde koddan başka yalnız `RequestStatus` ve `ETag` bulunabilir. Ham belge değişmez; günlükte değer ve anahtar yoktur.
 - [ ] AC-93 (zorunlu) — [DL-2] Verildi: ad ve e-posta içeren arama sorgusu; adlardan biri kesme işaretlidir (`O'Brien`). Yapıldı: liste sayfasının ürettiği sorgu web vekiline gider; ayrı koşularda servis 500 döner, bağlantı kurulamaz ve süre aşılır; web uygulamasının kendi `Program`'ı açılır, bütün günlük kategorileri, kapsamlar ve özel durum metni `Information` düzeyinde yakalanır. Beklenen: üç koşuda da vekilin kendi satırında yöntem, yol ve hata türü (500'de durum kodu) vardır; hiçbir kategoride sorgu dizesi, ad, adın bir parçası ya da e-posta yoktur.
-- [ ] AC-94 (zorunlu) — [DL-3] Verildi: iptal edilmiş taslak. Yapıldı: sahibi güncel `If-Match` ve yeni yineleme anahtarıyla `PATCH` ve benzer kişi kararı gönderir; ayrı koşuda iptal, her iki isteğin okuması ile yazması arasına girer. Beklenen: hepsi 409 (`HCM_CONFLICT`) alır; taslak, sürüm ve geçmiş iptalin bıraktığı gibidir. `Draft` durumundaki taslakta aynı iki istek kabul edilir.
+- [ ] AC-94 (zorunlu) — [DL-3] Verildi: iptal edilmiş taslak. Yapıldı: sahibi güncel `If-Match` ve yeni yineleme anahtarıyla `PATCH` ve benzer kişi kararı gönderir; ayrı koşuda iptal, her iki isteğin okuması ile yazması arasına girer. Beklenen: hepsi 409 (`HCM_CONFLICT`) alır; taslak, sürüm ve geçmiş iptalin bıraktığı gibidir. Ayrı depo testinde kayıt `Cancelled` ve sürümü N iken düzenleme ve karar güncellemesi beklenen sürüm N ile çağrılır: hiçbir belge değişmez. `Draft` durumundaki taslakta aynı iki istek kabul edilir.
 
 ## Test Expectations
 
@@ -744,8 +744,9 @@ Kullanıcı uçlarının hepsi, `/me` dışında, tablodaki işlev izninin yanı
 | Şifrenin kayda bağı | Ek doğrulanmış veriden sırayla kiracıyı, kayıt kimliğini, alanı ve eski/yeni gözünü çıkar; ayrıca çözme hatasını boş değere çevir; ayrıca taslak yanıtına çözülebilen alanları ekle | AC-85 |
 | Çözülemeyen alanın yanıtı (çalışan, geçmiş, özet) | Ek doğrulanmış veriden eski/yeni gözünü çıkar; ayrıca dört uçta ayrı ayrı çözme hatasını boş alana çevir; ayrıca hata yanıtına çözülebilen alanları ekle | AC-92 |
 | Web vekili günlüğü | Vekil satırına arama değerini adressiz yaz; ayrıca özel durumu satıra ekle ve sahte istemcinin hata metnine adresi koy; ayrıca `Program.cs`'deki `AddQueryStringRedaction` çağrısını geçici kaldır; ayrıca `index.js`'te kesme işaretini kodlamayı kaldır; ayrıca 500 satırını kaldır. (Yalnız "tam adresi yaz" bozması geçersizdir: ortak süzgeç sorguyu keser, test yeşil kalır) | AC-93 |
-| İptal edilmiş taslak | Düzenlemeden, ayrıca karardan `RequestStatus` denetimini bütünüyle kaldır; ayrıca ikisinde de yalnız güncelleme koşulundan çıkar, ön okumada bırak (yarış koşusu) | AC-94 |
-| Kilitli istek | Düzenlemeden, ayrıca karardan `RequestStatus` denetimini bütünüyle kaldır; ayrıca yalnız güncelleme koşulundan çıkar, ön okumada bırak (yarış koşusu) | AC-27, AC-31 |
+| Hesap aramasında günlük | Formun, ayrıca profilin hesap aramasında kesme işaretini kodlamayı kaldır | AC-51 |
+| İptal edilmiş taslak | Düzenlemeden, ayrıca karardan `RequestStatus` denetimini bütünüyle kaldır; ayrıca ikisinde de yalnız güncelleme süzgecinden durum koşulunu çıkar (**depo testi** kırmızı olur; yarış koşusu yeşil kalır, çünkü araya giren iptal sürümü artırır); ayrıca süzgeçten sürüm ve durum koşulunu birlikte çıkar (yarış koşusu) | AC-94 |
+| Kilitli istek | Düzenlemeden, ayrıca karardan `RequestStatus` denetimini bütünüyle kaldır; ayrıca yalnız güncelleme süzgecinden durum koşulunu çıkar (AC-27'nin **depo testi**); ayrıca süzgeçten sürüm ve durum koşulunu birlikte çıkar (AC-27'nin yarış koşusu) | AC-27, AC-31 |
 | Anahtar denetimi | Açılış denetimlerini sırayla kaldır; ayrıca Development için sabit anahtar ekle; ayrıca denetim kaydından türü çıkar | AC-86 |
 | Arama özeti | Özetten kiracıyı çıkar; ayrıca şifreleme anahtarını kullan; ayrıca normalleştirmeyi kaldır; ayrıca açık `DateOfBirth` dizinini geri koy | AC-87 |
 | Anahtar yenileme | Aramayı yalnız güncel sürümle yap; ayrıca değişti mi denetimini kaldır; ayrıca geçmişi ya da silinmiş kaydı atla; ayrıca çözülemeyen kayıtta işi durdur; ayrıca `RenewalEnabled` denetimini kaldır; ayrıca günlük satırından dört değeri tek tek çıkar; ayrıca günlük satırına başka `CorrelationId` yaz; ayrıca bütün partilere aynı `CorrelationId`'yi ver; ayrıca `EntityId`'yi boş bırak, ayrıca eski sürümün kaydını yaz | AC-88 |
@@ -857,8 +858,9 @@ Her madde tam bir dilime bağlıdır; aynı dilim maddenin başında köşeli ay
 - **Kapsam dışı:** yeni ekran; DL-3 gelene dek ekrandan taslak açılmaz. Kiracı geneli koşulu DL-2 ve DL-3 ile gelir; bu dilimde
   taslağı yalnız sahibi okur.
 - **Tek başına kabul:** çalışan servise uç çağrılarıyla (E4); taslaklar uçtan açılır, 31 günlük ve eski biçimli kayıtlar deneme aracından gelir.
-- **Ajan:** `backend-architect`; inceleme `security-agent`, `testing-agent`. **Tahmin:** 12,5–19,5 saat (yaklaşık 76 dosya; bunun 5,5–8,5 saati şifrelemedir: bileşen ve anahtar okuma 1–1,5, eşleme ve özetler 1–1,5, açılış denetimi ve sayım 0,75–1,25, yenileme işi 1–1,5, altı maddenin testleri ve tek tek bozma koşuları 1,75–2,75; servisin ilk
-  Mongo işlemi, ilk dizinleri, ilk ileticisi ve depodaki ilk `ICentralAuditRegulated` komutları birlikte geliyor).
+- **Ajan:** `backend-architect`; inceleme `security-agent`, `testing-agent`. **Tahmin:** 13–20,5 saat (yaklaşık 76 dosya; bunun 6–9,5 saati şifrelemedir: bileşen ve anahtar okuma 1–1,5, eşleme ve özetler 1–1,5, açılış denetimi ve sayım 1–1,5, yenileme işi 1–1,5, altı maddenin testleri ve tek tek bozma koşuları 2–3,5; servisin ilk
+  Mongo işlemi, ilk dizinleri, ilk ileticisi ve depodaki ilk `ICentralAuditRegulated` komutları birlikte geliyor). Sürüm 9'un payı 0,5–1 saattir (tahmin): eski sürümlü kayıt sayımı ve bitiş satırı, `EntityId`, partiye özgü `CorrelationId` ve AC-88'in yeni bozma koşuları.
+  **Gerçekleşen:** DL-1'in yazımı yaklaşık 72 dakika sürdü (kod sohbetinin raporu; denetim hariç, bu pakette ayrıca ölçülmedi). Yazım sürüm 9'un DL-1'e eklediği bütün şartları kapsamayabilir. Tek ölçümdür; öteki dilimlerin tahmini buna göre değiştirilmedi.
 
 ### DL-2 — Liste ve profil
 
@@ -870,7 +872,7 @@ Her madde tam bir dilime bağlıdır; aynı dilim maddenin başında köşeli ay
   `_DetailContact`, `_DetailHistory`; sayfa yardımı; çözülemeyen alanın iletisi yedi dilde.
 - **Web vekili günlüğü** (AC-93). Kodda okundu, koşulmadı: `Controllers/HCM/EmployeesController.cs` hata satırına hedef adresi sorgusuyla ve özel durumu verir. Ortak süzgeç (`Services/Http/QueryStringRedactingLoggerFactory.cs`, BL-517; `Program.cs`'de bağlı) sorguyu bütün kategorilerde keser; .NET'in `HttpClient` ve gelen istek satırları da
   buna dahildir. **Kesmediği iki yer:** özel durumun metni ve adreste kodlanmamış kesme işaretinden sonrası (`O'Brien` aramasında `'Brien` kalır; `index.js` `encodeURIComponent` kullanır, o bu işareti kodlamaz). Servis 500 dönünce vekil bugün hiç satır yazmaz.
-  DL-2: vekil satırı yalnız yöntem, yol (sorgusuz) ve hata türünü yazar, özel durum nesnesini vermez; servis 5xx dönünce de yöntem, yol ve durum koduyla bir satır yazar; `index.js` kesme işaretini `%27` olarak kodlar. Ortak süzgece ve `Program.cs`'ye dokunulmaz, ek izin gerekmez.
+  DL-2: vekil satırı yalnız yöntem, yol (sorgusuz) ve hata türünü yazar, özel durum nesnesini vermez; servis 5xx dönünce de yöntem, yol ve durum koduyla bir satır yazar; `index.js` kesme işaretini `%27` olarak kodlar. **Kural:** adres sorgusunda ad ya da e-posta gönderen her HCM sayfası (liste, form, profil; DL-8'in hesap araması dahil) aynı kodlamayı kullanır ve AC-93'ün kesme işareti koşusunu kendi aramasında yineler. Ortak süzgece ve `Program.cs`'ye dokunulmaz, ek izin gerekmez.
 - **Kapsam dışı:** dışa ve içe aktarma, toplu işlem, yöneticinin kendi ekibini görmesi, kapsam dışı sekmeler (İzin, Evrak ve ötekiler
   "yakında" diye de çizilmez).
 - **Tek başına kabul:** deneme aracının yazdığı çalışanlarla (iki şirket, beş durum, eski biçimli kayıt). DL-5'ten sonra gerçek
@@ -884,7 +886,7 @@ Her madde tam bir dilime bağlıdır; aynı dilim maddenin başında köşeli ay
   sahibin ayrı izni. Birim, pozisyon, atama ve şirket kullanıcının JWT'siyle, elle
   atananın e-postası var olan iç uçtan okunur. Yazım Ö-4a'yı ve Ö-5'i beklemeden sahte sunucuyla başlar; kabul bekler. Ö-3'ün kalanı, Ö-4b ve Ö-10 beklenmez.
 - **Değişecek:** `Create.cshtml` (DL-1'de kalkmıştı, aynı adreste yeniden yazılır; menü bağlantısı böylece yine çalışır), listedeki yeni kayıt düğmesi, web denetleyicisi, `EmployeeDraftCreate` dil dosyaları; `PatchEmployeeDraftHandler` (durum denetimi).
-- **Durum denetimi.** İptal edilmiş taslak bu dilimle doğar; bugün `PatchEmployeeDraftHandler` `RequestStatus`'e bakmaz. `PATCH` ve benzer kişi kararı yalnız `Draft` durumunu kabul eder, başka her durumda 409 döner; taslak ve geçmiş değişmez. Denetim güncelleme koşulunun içindedir, yalnız önceden okumaya dayanmaz (AC-94).
+- **Durum denetimi.** İptal edilmiş taslak bu dilimle doğar; bugün `PatchEmployeeDraftHandler` `RequestStatus`'e bakmaz. `PATCH` ve benzer kişi kararı yalnız `Draft` durumunu kabul eder, başka her durumda 409 döner; taslak ve geçmiş değişmez. Denetim güncelleme koşulunun içindedir, yalnız önceden okumaya dayanmaz; sürüm koşulundan ayrı, kendi depo testiyle ölçülür (AC-94).
 - **Yeni:** `Edit`, `_Form` ve dört adım parçası, `form.js`, `CheckEmployeeDraftQuery`, `GetEmployeeDraftOptionsQuery`,
   `DecideSimilarPersonCommand`, `CancelEmployeeDraftCommand`, `EmployeeDraftRules`, `SimilarPersonMatcher`, `EmployeeFormViewModel`, şirket saat dilimi istemcisi,
   taslak uçlarında kiracı geneli denetimi ve uç tarama testi; çözülemeyen taslakta ileti ve iptal düğmesi (AC-90).
@@ -893,7 +895,7 @@ Her madde tam bir dilime bağlıdır; aynı dilim maddenin başında köşeli ay
 - **Tek başına kabul:** taslak ekrandan açılır, kaydedilir, iptal edilir; benzer kişi için çalışanlar deneme aracından gelir. "Gönderme kapalı"
   maddeleri kontrol adımının "hazır değil" sonucuyla ölçülür; düğmenin kendisi DL-4'te yeniden ölçülür.
 - **Ajan:** `frontend-ui-ux`, `backend-architect`, `l10n-agent`. **Tahmin:** 6,5–10,5 saat (yaklaşık 48 dosya); isteğe bağlı rozet ayrıca
-  0,5–1 saat. Artış 0,5–1 saattir (tahmin): iki uçta durum denetimi ve AC-94'ün yarış koşuları. DL-4'ün tahmini düşürülmedi; ara durumlar ve onların yarışı orada ölçülür.
+  0,5–1 saat. Artış 0,5–1 saattir (tahmin): iki uçta durum denetimi, AC-94'ün depo testi ve yarış koşuları. DL-4'ün tahmini düşürülmedi; ara durumlar ve onların yarışı orada ölçülür.
 
 ### DL-4 — Onaya gönderme ve geri çekme
 
@@ -942,7 +944,7 @@ Her madde tam bir dilime bağlıdır; aynı dilim maddenin başında köşeli ay
 - **Ön koşul:** DL-6 (`EmployeeExternalOperation`, dizini ve "tek iş" kuralı orada gelir; DL-5 onunla birlikte); Ö-6, Ö-7; A-1. Süreç belgesinde sürüm 2'dedir; sahip isteğiyle ilk sürüme alındı.
 - **Değişecek:** adım 1 (alan), onay özeti, karar işletme (bağ), liste ("Hesap" sütunu), profil, konu kişi denetimi (üç koşul,
   Validation Rules).
-- **Yeni:** `LinkEmployeeAccountCommand`, `FinalizeEmployeeAccountLinkCommand`, `SearchLinkableAccountsQuery` ve iki ucu, bağ istemcisi.
+- **Yeni:** `LinkEmployeeAccountCommand`, `FinalizeEmployeeAccountLinkCommand`, `SearchLinkableAccountsQuery` ve iki ucu (arama sayfaları DL-2'nin kesme işareti kuralına uyar, AC-51), bağ istemcisi.
 - **Kapsam dışı:** hesap açma ve kapatma, rol verme, bağı profilden kaldırma, dizindeki elle pozisyon atamasını değiştirme.
 - **Ajan:** `backend-architect`, `frontend-ui-ux`; inceleme `security-agent`. **Tahmin:** 4–6 saat (yaklaşık 24 dosya).
 
@@ -1143,7 +1145,8 @@ işlem tablosu bu yol için "kullanıcı izni yok" yazar ve hiçbir maddesi bu d
 - [x] Sürüm 7 metninin bağımsız incelemesi UYGUN (`2026-12-25-MOD-0251-REV7-FULL-DRAFT-v2.md`, taslak incelemesi); içeriği sürüm 8'e alındı
 - [x] Sürüm 8: taslak incelemesi KOŞULLU (`2026-12-25-rev8-draft-33036bf6.md`), F-50…F-59 işlendi; son kaydı UYGUN (`2026-12-25-200ee8f0.md`)
 - [x] Sürüm 9'un ilk bağımsız incelemesi KOŞULLU (`2026-12-25-91dda181.md`); F-60…F-71 bu metne işlendi
-- [ ] Sürüm 9'un bu metni yeniden incelendi ve F-60…F-71'in kapandığı doğrulandı
+- [x] Sürüm 9'un ikinci incelemesi KOŞULLU (`2026-12-25-84faca06.md`): F-60…F-71 kapandı; F-72…F-74 bu metne işlendi
+- [ ] Sürüm 9'un bu metni yeniden incelendi ve F-72…F-74'ün kapandığı doğrulandı
 - [ ] Son inceleme satırı `reviews.tsv`'ye onay satırıyla birlikte ya da ondan önce girdi; iki onaylayanın «onayla» sözü bu metnin özetiyle alındı
 
 ## Implementation Notes
