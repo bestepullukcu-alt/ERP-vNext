@@ -117,3 +117,27 @@ Sonuç: 2 engel, 3 not, 2 tamam. Tur bütçesi: bir inceleme, bir düzeltme; yen
   - Saklama yeri değişmedi (`TrustedWorkflowCancellationCoordinator.cs:182, :288`). Bu yüzden §17 DL-2 tekrar sözleşmesi etkilenmez.
   - Yeni AC-35 (adım CK-25, DL-4, entegrasyon): kısıtlı örnekte aynı anahtar ve aynı gövdeyle güvenilir iptal tekrarı ilk başarılı yanıtın aynısını alır (409 değil). İkinci geçiş kaydı yazılmaz. Parmak izi karşılaştırması kaldırılırsa test kırmızı olur. DL-4'ün ölçütleri: 14–20, 35.
 - Notlar pakette değişiklik doğurmadı.
+
+## 8. Sürüm 2 (2026-12-25; yazar kaydı, onay değildir)
+
+**Neden.** Sürüm 1 (`697a2af03b19…`) gönderenin kendi izniyle başlatmayı (A-17) taşımıyordu ve devredilmiş işte başlatma sonucunu yanlış varsayıyordu.
+
+**Dayanak.** Yeni sürüm taslağı (`o1-fu06-new-version-draft.md`, `288e90cffbb2…`), MOD-0251 sürüm 8 (`200ee8f06161…`), MOD-0280-FU02 sürüm 16 (`3f9a22750ac0…`), ana dal kodu `b321fb4b6`. Kod yalnız okundu; derleme ve test yok.
+
+**Verilmiş sahip sözleri** (iş yeri defteri): A-17 ve A-2 (2026-12-24); Ö-1b, iki belgenin bu dala alınması (2026-12-25, yerel).
+
+**Verilmemiş olanlar.** Ö-1c FU06 numarası; bu sürümün «onayla»sı (risk YÜKSEK: sahip ve ikinci onaylayan); paketin bölüm 7'sindeki 3–7. kararlar; başka modüle yazma izinleri (MOD-0021, MOD-0024, MOD-0033, şablon kataloğu ve ayar).
+
+**Taslaktan sapmalar**
+
+| Konu | Taslak | Pakette | Neden |
+|---|---|---|---|
+| Devir ve bilgi isteme yapan | İK onaylayıcısı | ilgili iznini taşıyan aday | MOD-0251 sürüm 8 bu rolü yalnız onay ve geri çevirme izniyle tanımlar |
+| Karar kanıtı | ölçüt yok | AC-47 | sürüm 8 kararı arka planda buradan okur |
+| Süreç içi akış | genel "değişmez" sözü | AC-48 | sürüm 16 bu davranışlara dayanır |
+| Yarım başlatma | kurtarma kapatınca 404 | iş varsayılan kapalı; karar 4 | `PlatformRecurringJobRegistrar.cs:214-229` |
+| Çağıranın ilişki değeri | açık nokta | karar 5 | değeri ortak denetim kapısı ekler; iş akışı dosyalarından kapanmaz |
+| Denetlenen olaylar | değişmez | 14 komutun hepsi, üç eski borç adıyla | AUD-001 |
+| `shell` | `platform` | `tenant` | `platform` geçerli değer değil; iki ekran `_LayoutTenantShell` kullanır |
+| DL-6 dili | 2 dil | karar 7 | ekran kaynakları 7 dildedir |
+| AC-4 | DL-1 | iki ayrı izin hâli DL-7'de ölçülür | alan DL-1'de yoktur |
