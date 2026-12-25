@@ -103,7 +103,8 @@ public sealed class RegisterCommandHandlerTests
             new AcceptingPasswordPolicy(),
             tenantContext,
             audit,
-            NullLogger<RegisterCommandHandler>.Instance);
+            NullLogger<RegisterCommandHandler>.Instance,
+            TimeProvider.System);
     }
 
     // ── Minimal inline fakes (codebase convention: hand-written, no Moq) ──
@@ -163,6 +164,8 @@ public sealed class RegisterCommandHandlerTests
     {
         public string GenerateAccessToken(User user, IEnumerable<string> roles, IEnumerable<string> permissions) => "access";
         public string GenerateAccessToken(User user, IEnumerable<string> roles, IEnumerable<string> permissions, int expiresInMinutes) => "access";
+        // MOD-0360-FU02 DL-1 — the tenant issuers mint through the sid/iat member now (mechanical: same token as above).
+        public string GenerateTenantSessionAccessToken(User user, IEnumerable<string> roles, IEnumerable<string> permissions, int expiresInMinutes, Guid sessionId, DateTimeOffset issuedAt) => GenerateAccessToken(user, roles, permissions, expiresInMinutes);
         public string GeneratePlatformAccessToken(Guid userId, string email, string? firstName, string? lastName, Guid tenantId, string actorType, IEnumerable<string> roles, IEnumerable<string> permissions) => throw new NotSupportedException();
         public string GeneratePlatformAccessToken(Guid userId, string email, string? firstName, string? lastName, Guid tenantId, string actorType, IEnumerable<string> roles, IEnumerable<string> permissions, int expiresInMinutes) => throw new NotSupportedException();
         public string GeneratePlatformAccessToken(Guid userId, string email, string? firstName, string? lastName, Guid tenantId, string actorType, IEnumerable<string> roles, IEnumerable<string> permissions, int expiresInMinutes, bool requiresPasswordChange) => throw new NotSupportedException();

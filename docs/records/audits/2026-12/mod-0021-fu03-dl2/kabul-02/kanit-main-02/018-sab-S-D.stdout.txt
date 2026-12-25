@@ -1,0 +1,31 @@
+{
+ "id": "S-D",
+ "file": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditEventCatalogGuard.cs",
+ "named_test": "Event_name_not_in_the_service_catalog_is_refused",
+ "anchor_count": 1,
+ "restored_sha_ok": true,
+ "red": {
+  "total": 4,
+  "executed": 4,
+  "passed": 1,
+  "failed": 3,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Event_name_not_in_the_service_catalog_is_refused(case: 1)",
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Event_name_not_in_the_service_catalog_is_refused(case: 2)",
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Event_name_not_in_the_service_catalog_is_refused(case: 3)"
+  ],
+  "rc": 1
+ },
+ "named_not_passed": true,
+ "green_after": {
+  "total": 4,
+  "executed": 4,
+  "passed": 4,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean": true
+}

@@ -13,8 +13,16 @@ public sealed class CentralAuditCatalogLeakTests
 {
     [Theory]
     [InlineData("hasta-ahmet-yilmaz")]
+    [InlineData(ReadCases.UncataloguedRequestType)]
     public async Task Failure_reason_and_read_request_type_outside_the_catalog_never_reach_the_record(string reason)
     {
+        if (reason == ReadCases.UncataloguedRequestType)
+        {
+            // DL-4 (AC-42) — the read request type case: refused before load, the raw value reaches nothing.
+            await ReadCases.RequestTypeOutsideTheCatalogNeverReachesTheRecordAsync(reason);
+            return;
+        }
+
         using var harness = new Harness(configure: services =>
             services.AddSingleton<ICentralAuditEventCatalog>(new TestCatalog(failureReasons: ["widget-not-found"])));
 

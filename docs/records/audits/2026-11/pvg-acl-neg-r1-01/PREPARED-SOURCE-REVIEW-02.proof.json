@@ -1,0 +1,541 @@
+{
+  "document": "ACL-NEG-R1-PREPARED-SOURCE-REVIEW-02",
+  "scope": "prepared source only",
+  "WP": "WP-0230-DL12-ACL-NEG-01-R1",
+  "reviewer": "/root/pvg_acl_neg_r1_source_recovery_review_01",
+  "separate_author": "/root/pvg_acl_neg_r1_preparation_recovery_01",
+  "requested_model_effort": "gpt-6.2-astra/high",
+  "actual_model_effort": "unknown",
+  "result": "UYGUN DEĞİL",
+  "counts": {
+    "critical": 0,
+    "other_blockers": 1,
+    "all_open": 1,
+    "prior_closed": 4,
+    "prior_partial_open": 1
+  },
+  "previous_root_commit": "6403e8429a01252af5ec16229cf00d06d9e59923",
+  "G": "c7d550e0d70c790dec042a941f66d596200f302c",
+  "F": "c97efc9b3683f90dfa09650f9be875deb9b26cfc",
+  "prior_finding_closures": [
+    {
+      "id": "F1",
+      "status": "closed",
+      "refs": [
+        "run_matrix.py:49–52,335–348",
+        "observe-case.ps1:19–25"
+      ],
+      "observed": "Her iki CLI özeti 64 küçük hex. Gerçek manifest02 ve karar eşleşmeden yürütücünün ilk runtime dizin yazımına, SDK ve scratch yazımına erişilemiyor."
+    },
+    {
+      "id": "F2",
+      "status": "closed",
+      "refs": [
+        "run_matrix.py:316–341",
+        "observe-case.ps1:22–43"
+      ],
+      "observed": "Sabit Root yolu ve gerçek karar baytları. Aynı baytlardan SHA ve katı UTF-8. Yalnız baştaki sınırlı bloktan tam yedi tekil alan, kesin MEASUREMENT_GO, WP/faz/statü ve üç isimli pin. Bozuk, eksik, fazla, çifte veya sadece gövdede olan alanlar reddedilir."
+    },
+    {
+      "id": "F3",
+      "status": "closed",
+      "refs": [
+        "observe-case.ps1:87–104,121–203,269–289,430–438,445–469,482–500,586–606"
+      ],
+      "observed": "CIM/TCP çağrısı kendi sıra, gerçek UTC başlangıç/bitiş, tür, filtre ve aşamasıyla bağlanır. Hâlâ yaşayan final satırı, eksik ebeveyn, hedefli sorgu hatası ve kısmi query çıktısı için ilk hata dosyasında eldeki adaylar ve beklenen tuple bulunur. Gözlenmeyen aday null, önceki poll verisi ayrı etiketli."
+    },
+    {
+      "id": "F4",
+      "status": "closed",
+      "refs": [
+        "observe-case.ps1:205–242,390–404,518–525,455–459,593–599"
+      ],
+      "observed": "Kimliklerin tamamı PID başına gruplandırılır. Bilinen, başlatılan, observer ve transitive çocuk PID’lerinde çifte grup aday kabulünden önce tüm satırlarıyla durur. Tekil hedefli sorgu şartları da geçerli."
+    },
+    {
+      "id": "F5",
+      "status": "open_partial",
+      "refs": [
+        "run_matrix.py:408–410,432,439–443,450–455,526–546,548–563"
+      ],
+      "observed": "Create-new/flush/fsync sırası düzeldi. Mutation ve restore yazımlarında hata olursa fsync edilen durumun doğruluğu ve kaydedilmiş RAW dosyalarının varlık bilgisi hâlâ güvenilir değil."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F5",
+      "severity": "blocker",
+      "scope": "Aynı bulgunun açık kalan durum kaydı",
+      "source": "run_matrix.py",
+      "evidence": "408–410 original_saved/mutant_saved=None ve durum=false ile başlar. Her iki özel RAW 432 ve 439’da başarıyla yazılmışken 441 scratch open/write hata verirse 442–443 güncellenmez. Daha sonra 529’daki core iki yolu None ve current_source_is_mutant=false olarak saklar. 543–544 koşullu testleri fiziksel dosyalara bakmadan iki preserved_*_exists alanını false yapar. Hata hedef açılıp truncation veya kısmi yazımdan sonra da gerçekleşebilir. 453’te başarısız restore ise 455’e erişmez ve belirsiz baytlar eski true durumuyla kayıtlı kalabilir. İlk hatanın traceback’i korunur, koşu durur ve yeni vaka başlamaz. Bir sonraki ek metadata okuması, hatalı ilk durum veya RAW varlığı kayıtlarını düzeltmez.",
+      "closure_expectation": "Dondurulan kaynak, gerçekten kaydedilen RAW yollarını ve başarılı/başlatılmış ama sonucu bilinmeyen kaynak yazımını ayırt etmeli. İlk olayı yazmadan önce ek dosya okuma veya hash beklememeli. İçerik ancak doğrulanmış RAW eşliğine dayandırılabilir."
+    }
+  ],
+  "verification": {
+    "utc": "2026-11-30T14:43:17.058307+04:00",
+    "archive": {
+      "name": "FROZEN-R1-PREPARATION-SOURCE-02.zip",
+      "sha256": "01f9c65f0c15093c15231f253b498b9017547edc468b247731e3c51db7117736",
+      "bytes": 407509
+    },
+    "members": [
+      {
+        "member": "run_matrix.py",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\run_matrix.py",
+        "bytes": 44246,
+        "sha256": "fc732049fe183b4b178636e84153fcede5e6d58a9a2efa7d809cb63217b3b069",
+        "disk_equal": true
+      },
+      {
+        "member": "observe-case.ps1",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\observe-case.ps1",
+        "bytes": 50957,
+        "sha256": "6dad6d32ff85147a7050ef1df4b04f892e6d06f5937397b5bfd8301d4215362a",
+        "disk_equal": true
+      },
+      {
+        "member": "portable_metadata.py",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\portable_metadata.py",
+        "bytes": 13339,
+        "sha256": "f08ac450cd5986f44d67fe269b80e61104739d2a7cd7408767353dff8aa35634",
+        "disk_equal": true
+      },
+      {
+        "member": "INPUT-READ-MANIFEST-01.json",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\INPUT-READ-MANIFEST-01.json",
+        "bytes": 73350,
+        "sha256": "c7698113f9d17e7f4b0ee607d9d484e9fd2b01365032c419df2103c540aed7e1",
+        "disk_equal": true
+      },
+      {
+        "member": "LINKED-EVIDENCE-READ-01.json",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\LINKED-EVIDENCE-READ-01.json",
+        "bytes": 188068,
+        "sha256": "85dcfdb0059ec9ec48ac6df461e7a9508e6088585aa4ab6ea381a809f04a3079",
+        "disk_equal": true
+      },
+      {
+        "member": "R1-PREPARATION-INPUTS-01.json",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\R1-PREPARATION-INPUTS-01.json",
+        "bytes": 60387,
+        "sha256": "cca69a194c2434bfaf4bcea2ae3be2d7fefc18f7447aa608be18c524a7530dea",
+        "disk_equal": true
+      },
+      {
+        "member": "SOURCE02-TO-R1-FULL-02.diff",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\SOURCE02-TO-R1-FULL-02.diff",
+        "bytes": 75486,
+        "sha256": "60f113e990187096d30120d3277eee623fc63e84c022803e1f60515a1cdcb3a3",
+        "disk_equal": true
+      },
+      {
+        "member": "PREPARATION-01-TO-02-FULL.diff",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\PREPARATION-01-TO-02-FULL.diff",
+        "bytes": 46820,
+        "sha256": "303ada0517dec654a8c02df59218ba04a3a5a9b5d6852a94dac037d2d13169fb",
+        "disk_equal": true
+      },
+      {
+        "member": "R1-SOURCE-AST-IMPORTS-02.json",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\R1-SOURCE-AST-IMPORTS-02.json",
+        "bytes": 24745,
+        "sha256": "8c3264b6a70b93b8a33b1df71763c5c1297aa343d121d98d51f2d66e24824d8c",
+        "disk_equal": true
+      },
+      {
+        "member": "PREPARED-SOURCE-MANIFEST-R1-02.json",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\PREPARED-SOURCE-MANIFEST-R1-02.json",
+        "bytes": 16908,
+        "sha256": "2bad76921e98575e0286549a617f2258df0fd0dac72bae6d9f74145266e8e239",
+        "disk_equal": true
+      },
+      {
+        "member": "AUTHOR-HANDOFF-R1-PREPARATION-02.md",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\AUTHOR-HANDOFF-R1-PREPARATION-02.md",
+        "bytes": 1846,
+        "sha256": "647a22e16e5027af7fc6e45ae03eaff1bad8d7fa3c0e869acd16c76117c769cc",
+        "disk_equal": true
+      },
+      {
+        "member": "FROZEN-R1-PREPARATION-SOURCE-01.zip",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\FROZEN-R1-PREPARATION-SOURCE-01.zip",
+        "bytes": 187107,
+        "sha256": "3747eb5fe61b9a8e0ef04651f34d46d45df22563f001ac4045f956a7aaa5460e",
+        "disk_equal": true
+      },
+      {
+        "member": "source02-originals/run_matrix.py",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\source02-originals\\run_matrix.py",
+        "bytes": 36680,
+        "sha256": "bfcb031eaf55017868ea189fcb0403b777e785eda623234eea6b8b64d613acb3",
+        "disk_equal": true
+      },
+      {
+        "member": "source02-originals/observe-case.ps1",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\source02-originals\\observe-case.ps1",
+        "bytes": 24536,
+        "sha256": "8e4ad1c462db9b67d37ea5baf324dc33aa64b60475b90719837b6f84e9b17d91",
+        "disk_equal": true
+      },
+      {
+        "member": "source02-originals/portable_metadata.py",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\source02-originals\\portable_metadata.py",
+        "bytes": 13339,
+        "sha256": "f08ac450cd5986f44d67fe269b80e61104739d2a7cd7408767353dff8aa35634",
+        "disk_equal": true
+      },
+      {
+        "member": "preparation-recovery-20261130T101703288225Z/RECOVERY-MANIFEST.json",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\preparation-recovery-20261130T101703288225Z\\RECOVERY-MANIFEST.json",
+        "bytes": 1342,
+        "sha256": "3e72d8b81296aa4c6671dd381f86708c89624b71c8b92eec66486be27c887a70",
+        "disk_equal": true
+      },
+      {
+        "member": "preparation-recovery-20261130T101703288225Z/INTERRUPTED-SOURCE-RAW.zip",
+        "physical_file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\preparation-recovery-20261130T101703288225Z\\INTERRUPTED-SOURCE-RAW.zip",
+        "bytes": 60118,
+        "sha256": "cb4e6d8ed70282c5b91344e4d22ae7fb6778424fbc6223ef334ec7c9491fc876",
+        "disk_equal": true
+      },
+      {
+        "member": "review-inputs/PREPARED-SOURCE-APPRAISAL-01.md",
+        "physical_file": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-acl-neg-r1-01\\PREPARED-SOURCE-APPRAISAL-01.md",
+        "bytes": 5282,
+        "sha256": "527291790f5c88a0753d7b44da35de3f17145929b7162558e2597ed34dc723a6",
+        "disk_equal": true
+      },
+      {
+        "member": "review-inputs/PREPARED-SOURCE-REVIEW-01.md",
+        "physical_file": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-acl-neg-r1-01\\PREPARED-SOURCE-REVIEW-01.md",
+        "bytes": 12502,
+        "sha256": "5888c07c3ebec16c2b6ae277d7bccc047ed796119ac436e86f9f669068659b90",
+        "disk_equal": true
+      },
+      {
+        "member": "review-inputs/PREPARED-SOURCE-REVIEW-01.proof.json",
+        "physical_file": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-acl-neg-r1-01\\PREPARED-SOURCE-REVIEW-01.proof.json",
+        "bytes": 21108,
+        "sha256": "a087b566c06ad6f881be6bf43b617fd2a46ad93498681fc2023c8b5cc4ae299c",
+        "disk_equal": true
+      }
+    ],
+    "diffs": [
+      {
+        "file": "SOURCE02-TO-R1-FULL-02.diff",
+        "bytes": 75486,
+        "sha256": "60f113e990187096d30120d3277eee623fc63e84c022803e1f60515a1cdcb3a3",
+        "exact": true
+      },
+      {
+        "file": "PREPARATION-01-TO-02-FULL.diff",
+        "bytes": 46820,
+        "sha256": "303ada0517dec654a8c02df59218ba04a3a5a9b5d6852a94dac037d2d13169fb",
+        "exact": true
+      }
+    ],
+    "baseline_matches": {
+      "run_matrix.py": true,
+      "observe-case.ps1": true,
+      "portable_metadata.py": true
+    },
+    "line_counts": {
+      "run_matrix.py": 597,
+      "observe-case.ps1": 656,
+      "portable_metadata.py": 283
+    },
+    "six_manifest_files_ok": true,
+    "input_JSONs_identical_to_frozen01": {
+      "INPUT-READ-MANIFEST-01.json": true,
+      "LINKED-EVIDENCE-READ-01.json": true,
+      "R1-PREPARATION-INPUTS-01.json": true
+    },
+    "source44": {
+      "count": 44,
+      "pack": "102ace4faf1530a62e65d70c4576b79179927f404f59d83f7ad9310cc19d8b30",
+      "all_canonical_blob_and_sha_match": true,
+      "historical_reference_binary_RAW": "439bac5d4e6dae4ca1758ae6da8521c59e2724663dcb567d68a1792c36e93ee5"
+    },
+    "actual_phase_inputs_checked": [
+      {
+        "name": "WP-0230-DL12-ACL-NEG-01-R1-v1.3.md",
+        "sha256": "39126ed975baa417d249494922c6f2b8b1f158f4906662ec4970fe9c629dcd76",
+        "match": true
+      },
+      {
+        "name": "PREPARATION-GO-01.md",
+        "sha256": "c1a65926e3a90248090d9b2f16f0ece3d51f4bcd4af4a2dcfba70c9ef6945c7a",
+        "match": true
+      },
+      {
+        "name": "ACL-NEG-R1-PROMPT-HIGH-REVIEW-02.proof.json",
+        "sha256": "61e5c3de0f645efab06030f6c3ae4efe6f24f8369081b916a25542d7ddcf4e64",
+        "match": true
+      },
+      {
+        "name": "ACL-NEG-R1-HIGH-REVIEW-BUNDLE-02.zip",
+        "sha256": "1c81845a9d32aa08c0fe5a9852d3edfb4c59c5904ff84ae37a38d8b7391fbc4b",
+        "match": true
+      },
+      {
+        "name": "PROMPT-HIGH-REVIEW-02.md",
+        "sha256": "fd9b09f47bde283797693d087016228db6da07b3161f78035de9d66c0f5e2d6c",
+        "match": true
+      },
+      {
+        "name": "CHECK-02-CONTROL-RAW-01.zip",
+        "sha256": "af851cad2a01915cdf5f6ab2e8cb77993146e453acbcfab263efd90d5681a645",
+        "match": true
+      },
+      {
+        "name": "ACL-NEG-R1-EXECUTION-MATRIX-01.json",
+        "sha256": "0be307caa613f0a3617590118400671f2971eeae0504d5a7b4dba84ba41a10d9",
+        "match": true
+      },
+      {
+        "name": "ACL-NEG-R1-INDEPENDENT-INPUT-REVIEW-01.json",
+        "sha256": "485f54bb99c8220a51946afba4bb262bcf1a69543c7073babc03c1be98902660",
+        "match": true
+      },
+      {
+        "name": "ACL-NEG-R1-ROOT-SCRATCH-INPUTS-01.json",
+        "sha256": "15ff0eba4aa66d145efcb607c3f6a0e30c1a57394f754bd803c75f625e6415d7",
+        "match": true
+      },
+      {
+        "name": "ACL-NEG-R1-NATIVE-API-FEASIBILITY-ROOT-01.md",
+        "sha256": "ce061518c9144354f9a2876ea1111eff71a1d30b2adf9adf88b4ce0641f7c3cc",
+        "match": true
+      }
+    ],
+    "current_Root_receipts": {
+      "ACL-NEG-R1-CASE-INPUTS-20261130-01.json": "7ce9c7d12bb031ff2441313b93e992ea3b574927740d8a64a811023f6d277de5",
+      "ACL-NEG-R1-FILE-ENVIRONMENT-20261130-01.json": "0d2e7a874c56f9c04adbb4149a59f5d6fdb894d6dfe95668e5b8cbdae83e5634"
+    },
+    "python_ast": {
+      "run_matrix.py": {
+        "nodes": 7681,
+        "imports": [
+          [
+            6,
+            "import argparse"
+          ],
+          [
+            7,
+            "import datetime"
+          ],
+          [
+            8,
+            "import difflib"
+          ],
+          [
+            9,
+            "import hashlib"
+          ],
+          [
+            10,
+            "import json"
+          ],
+          [
+            11,
+            "import os"
+          ],
+          [
+            12,
+            "from pathlib import Path"
+          ],
+          [
+            13,
+            "import re"
+          ],
+          [
+            14,
+            "import shutil"
+          ],
+          [
+            15,
+            "import stat"
+          ],
+          [
+            16,
+            "import subprocess"
+          ],
+          [
+            17,
+            "import time"
+          ],
+          [
+            18,
+            "import traceback"
+          ],
+          [
+            19,
+            "import xml.etree.ElementTree as ET"
+          ],
+          [
+            21,
+            "from portable_metadata import inspect_build"
+          ]
+        ],
+        "changes_from_01": [
+          "main",
+          "measurement_decision",
+          "read_json"
+        ]
+      },
+      "portable_metadata.py": {
+        "nodes": 3453,
+        "imports": [
+          [
+            2,
+            "import hashlib"
+          ],
+          [
+            3,
+            "import struct"
+          ],
+          [
+            4,
+            "import uuid"
+          ],
+          [
+            5,
+            "from pathlib import Path"
+          ]
+        ],
+        "changes_from_01": []
+      }
+    },
+    "author_PowerShell_AST": {
+      "errors": [],
+      "tokens": 9988,
+      "sourceSHA256": "6dad6d32ff85147a7050ef1df4b04f892e6d06f5937397b5bfd8301d4215362a",
+      "sourceSHA_matches": true,
+      "measured_by_reviewer": false
+    },
+    "matrix": [
+      {
+        "case": "NEG01",
+        "target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+        "F_assertion_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "F_line": 207,
+        "expectation": "0",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "both_actual_TRX_in_classifier_argv": true
+      },
+      {
+        "case": "NEG02",
+        "target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+        "F_assertion_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "F_line": 208,
+        "expectation": "0",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "both_actual_TRX_in_classifier_argv": true
+      },
+      {
+        "case": "NEG03",
+        "target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+        "F_assertion_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "F_line": 243,
+        "expectation": "0",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "both_actual_TRX_in_classifier_argv": true
+      },
+      {
+        "case": "NEG04",
+        "target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+        "F_assertion_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "F_line": 233,
+        "expectation": "0",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "both_actual_TRX_in_classifier_argv": true
+      },
+      {
+        "case": "NEG05",
+        "target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+        "F_assertion_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "F_line": 1900,
+        "expectation": "actual own fixture positive create/delete/finalAbsent",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "both_actual_TRX_in_classifier_argv": true
+      },
+      {
+        "case": "NEG06",
+        "target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+        "F_assertion_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "F_line": 1901,
+        "expectation": "actual own fixture positive create/delete/finalAbsent",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "both_actual_TRX_in_classifier_argv": true
+      },
+      {
+        "case": "NEG07",
+        "target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+        "F_assertion_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "F_line": 2007,
+        "expectation": "actual own fixture positive create/delete/finalAbsent",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "both_actual_TRX_in_classifier_argv": true
+      },
+      {
+        "case": "NEG08",
+        "target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+        "F_assertion_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "F_line": 2010,
+        "expectation": "actual own fixture positive create/delete/finalAbsent",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "both_actual_TRX_in_classifier_argv": true
+      }
+    ]
+  },
+  "reviewer_objection": "Yazarın F5 için hash öncesi kalıcı traceback akışı doğrulanır. O anki mutation-state tam/doğru savı, source write hatasında doğrulanamaz. 01 Root bulgularının kapsamına itiraz yok.",
+  "whole_source": {
+    "observer": "1–656 all",
+    "runner": "1–597 all",
+    "metadata": "1–283 all",
+    "main_facts": [
+      "Pin/initial alive/native getters/full current batch identity and ancestry/final same-object alive before acceptance. Separate native registry/DTO, single primary owner, same-process deepest individual cleanup and disposal tracking.",
+      "Existing-owned-refresh-only exception for one missing image; full CIM ticks/PID/parent/name, prior validated same retained handle and HasExited/native ExitTime/observation. Native exit never creates observedGone, parent eligibility or final CIM absence.",
+      "5s polling, required unique testhost, TCP loopback and forbidden ports, two temporary FSW/eight subscriptions, fixture zero/positive split and Mongo zero. Passive blind interval disclosed.",
+      "Eight sequential immutable literal argument arrays, single one-defect permitted scratch source, fresh builds and same test/classifier/TRX, no-skip, actual PE/PDB/raw source/stack and static IL mapping, exact restore + clean pair only before advance. Parser exact historical bytes.",
+      "Full source read and both directional diffs independently reconstructed. Runtime-readable input JSON and historical proof links checked as data. Formal GO authority retained, not issued."
+    ]
+  },
+  "limits": [
+    "Source-only static result, no bundled code executed. No fresh runtime/probe/SDK/classifier/ACL/CIM/TCP/FSW/assembly, new Git writes, per-case remeasurement or remote check.",
+    "No new runtime pair or E2/E4 decision. Loaded CLR, runtime identity provider, partial-write event, native timing, real cleanup/FSW/writer behavior not measured.",
+    "Whole exact v1.3 and active code reviewed; historical unrelated megadocument semantics partial. Root 30 November preflight receipts are independently hashed as reference only."
+  ]
+}

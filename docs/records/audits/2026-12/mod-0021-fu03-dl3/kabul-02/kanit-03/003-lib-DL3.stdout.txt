@@ -1,0 +1,26 @@
+{
+ "total": 116,
+ "executed": 116,
+ "passed": 116,
+ "failed": 0,
+ "notExecuted": 0,
+ "not_passed": [],
+ "rc": 0,
+ "must_pass": {
+  "Changed_fields_api_has_no_value_carrying_overload": true,
+  "Changed_field_not_in_the_catalog_is_refused_before_the_body_runs": true,
+  "Changed_field_name_with_spaces_or_value_shape_is_refused": true,
+  "Changed_fields_are_capped_at_100_names_of_64_chars": true,
+  "Changed_names_survive_a_crash_between_commit_and_completion": true,
+  "Second_transaction_of_one_command_adds_its_changed_names_to_the_same_row": true,
+  "Aborted_second_transaction_leaves_only_the_first_names": true,
+  "Merged_changed_names_over_100_fail_the_second_transaction": true,
+  "Merged_changed_names_are_unique_and_ordinal_sorted": true,
+  "Merge_never_reopens_a_released_delivered_or_abandoned_row": true,
+  "Regulated_command_never_succeeds_without_enlisting": true,
+  "Classifier_failure_never_hides_the_body_exception": true,
+  "Retried_transaction_callback_does_not_double_count_enlistment_or_names": true,
+  "Classifier_exception_abandons_the_event_and_reaches_the_caller": true,
+  "Outbox_store_interface_members_are_exactly_the_v1_set": true
+ }
+}

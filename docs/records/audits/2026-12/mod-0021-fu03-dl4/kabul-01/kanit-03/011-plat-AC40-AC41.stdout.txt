@@ -1,0 +1,14 @@
+{
+ "total": 778,
+ "executed": 778,
+ "passed": 778,
+ "failed": 0,
+ "notExecuted": 0,
+ "not_passed": [],
+ "rc": 0,
+ "must_pass": {
+  "Outbox_mapper_accepts_read_operation": true,
+  "Same_event_id_sent_twice_leaves_one_central_record": true,
+  "Read_with_event_name_reaches_the_central_record": true
+ }
+}

@@ -199,6 +199,24 @@
   <data name="Rule.pre_order_store_unavailable" xml:space="preserve">
     <value>Dosya saklanamadı. Biraz sonra tekrar deneyin.</value>
   </data>
+  <data name="Rule.pre_order_picker_query_invalid" xml:space="preserve">
+    <value>Sayfa ya da sayfa boyutu geçerli değil.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_invalid" xml:space="preserve">
+    <value>İstek anahtarı geçerli değil.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_reused" xml:space="preserve">
+    <value>Bu istek anahtarı daha önce başka bir istek için kullanıldı.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_in_progress" xml:space="preserve">
+    <value>Aynı istek hâlâ işleniyor. Biraz sonra tekrar deneyin.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_forbidden" xml:space="preserve">
+    <value>Bu ön siparişi onaydan geri çekme yetkiniz yok.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_not_possible" xml:space="preserve">
+    <value>Bu ön sipariş şu anda onaydan geri çekilemez.</value>
+  </data>
   <data name="Rule.pricing_request_invalid" xml:space="preserve">
     <value>İstek geçerli değil.</value>
   </data>

@@ -1,0 +1,126 @@
+{
+  "schema": "PVG-SDK-ACQUISITION-ROOT-GO-01",
+  "decision": "ACQUISITION_ONLY_GO",
+  "issued_utc": "2026-12-04T08:30:06.108301+00:00",
+  "client_date": "2026-12-04 Asia/Baku",
+  "WP": "WP-0230-DL12-SDK-ACQUIRE-01",
+  "scope": "Only exact owner-approved official SDK8.0.428 file acquisition/verification; no SDK binary execution, --version, build, native subject/Job/IPC/test/runtime/measurement/acceptance",
+  "SDK_execution_allowed": false,
+  "runtime_GO": false,
+  "owned_root": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\sdk-repair-8.0.428-01",
+  "source_freeze_sha256": "a3e7c03e931e52b5e98857e49ce600539542afe4e76fffdb6a66cd0b1a02186a",
+  "command_sha256": "8779c28ee6464f6810c9562a61d23d224807c3d5ae3a16904317a03c086f30b7",
+  "command_document_07": {
+    "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-COMMAND-DRAFT-07.txt",
+    "bytes": 70779,
+    "sha256": "10093cb4ba3fb4064844b73242aab624812b6d498b672150d97b6cf64721b62d"
+  },
+  "python_payload_11": {
+    "bytes": 70764,
+    "sha256": "c98e98b7145c89ccf96ca576d4aaa276c9c4a0e7db638180b428c799f6bb8a06"
+  },
+  "poll_cell": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-PINNED-INPUT-POLL-11.js.txt",
+    "bytes": 1093,
+    "sha256": "124b5a9f9859d3b791b3ceb7f2c0728572f8516cd748e57d48569ef91c4b7554"
+  },
+  "owner_approval_record": {
+    "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-REPAIR-OWNER-APPROVAL-01.md",
+    "bytes": 3163,
+    "sha256": "be237c5c7220fe1da1c21d58954bd04ec2f0de0bdacbe7a2cfe93a96d9576f32"
+  },
+  "review_receipt_pins": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-DIALOGUE-REVIEW-05.md",
+      "bytes": 12825,
+      "sha256": "2685966807e748d01dd10d2dbaf3b724ad7ec09eb0508e2320cb4bd015254c39"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-DIALOGUE-REVIEW-05.proof.json",
+      "bytes": 8216,
+      "sha256": "6d3a99933ce8741b70d540c8eb2e123d93246dcbf2ed3506c7f73af2b1315b66"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-DIALOGUE-HIGH-RECORD-05B.txt",
+      "bytes": 4562,
+      "sha256": "a8378ce68ce7ea787f6e5c17000fbaa89459d8745d1da7376f03cfe8a4e4fdfe"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-HIGH-REVIEW-05.md",
+      "bytes": 14127,
+      "sha256": "2bb1c640bfeb22da7dd4673f6b128b22154ce0994414bd12ef94c421c4617f50"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-HIGH-REVIEW-05.proof.json",
+      "bytes": 33992,
+      "sha256": "6d8e4c9f89061f3aa79d7a4e977876e8bbfa7352ecb9f00e03f6a35e4f09fed5"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-HIGH-HIGH-RECORD-05.txt",
+      "bytes": 3311,
+      "sha256": "25acce33d6d98aff25e84026ebf49c5a8c86a660207c39cefc3672252f1fb91d"
+    }
+  ],
+  "normal_gate_receipt_pins": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-NORMAL-GATE-02.json",
+      "bytes": 1576,
+      "sha256": "ca9f6160a1ec9eb4e07b52e714784d46002a5be2b2316ee3f38dd5f0996fd4b6"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-NORMAL-GATE-02.stdout",
+      "bytes": 1118,
+      "sha256": "119445fd340442564008334dce2e1605c79960c4c21b9de916a871b8ec127ea2"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-NORMAL-GATE-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-NORMAL-INTEGRITY-03.json",
+      "bytes": 1725,
+      "sha256": "79cbcd2d58b62097f0004297e25d994f6e512804adb53b6e4fb080518904a976"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-NORMAL-INTEGRITY-03.stdout",
+      "bytes": 33,
+      "sha256": "4f4c37bf1f4da20a9e4677e9142d523e340011bb9334660d4be362d2d6dce635"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-NORMAL-INTEGRITY-03.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-NORMAL-GATE-02.canonical-lf.stdout",
+      "bytes": 1104,
+      "sha256": "ecb6faf3595b8c97ca8ad682dc350bacac6819da67a774f6263b6bb7c2cbb9e9"
+    }
+  ],
+  "prompt_sha256": "0ec9893edeabeefda70d90ba278199f1fc955c4e899dc4e8aa6d10407e1dadd1",
+  "review_path_commit": "docs/records/reviews/MOD-0230/2026-12-04-pvg-sdk-acquisition-dialogue-high-05B.txt@259e712ad5c49470ea051d9d7c9791bc8d053c0f",
+  "Root_parent": "259e712ad5c49470ea051d9d7c9791bc8d053c0f",
+  "origin_main": "600d5ec27c3c6e3c20f47fb7e0077c4d4e12df42",
+  "worker": "/root/pvg_sdk_acquire_operator_01",
+  "requested_model_effort": "inherited",
+  "actual_model_effort": "unknown/unmeasured",
+  "budgets": {
+    "Python_phase_total_seconds": 900,
+    "creator_owned_outer_seconds": 960,
+    "poll_seconds_max": 45,
+    "metadata_bytes": 2097152,
+    "checksum_bytes": 131072,
+    "ZIP_bytes": 536870912,
+    "tree_bytes": 2147483648,
+    "entry_count": 50000,
+    "single_file_bytes": 268435456,
+    "report_bytes": 16777216,
+    "minimum_initial_free_bytes": 4294967296
+  },
+  "platform_security_gate": "Future actual automatic security-review acceptance of exact short cell plus full readable source execution is mandatory before launch. No prior acceptance claimed; unknown/reject STOP; no encoding/chunking/hiding bypass.",
+  "external_cell_and_GO_binding": "Worker/Root must check ACTUAL inline START11 source bytes/hash and this complete immutable GO JSON bytes/hash before tool dispatch. Internal regex is not a self-hash.",
+  "launch_control": "Dispatch record then readonly worker PREFLIGHT_OK; Root separate IN_PROGRESS/start record before actual tool launch. No acquisition retry or cleanup; preserve partials; missing report or close proof is STOP.",
+  "preservation": "OldSDK, Source05 exact9, W/e00, B/compile03 and historical failed areas immutable; existing document07 readonly source input; no new helper path.",
+  "acceptance": "Only FILES_VERIFIED_REVIEW_PENDING plus post preservation; independent result review required. V/F2 proof open, 3 guards, validpairs0/runtime stages0, AC45 not closed."
+}

@@ -1,0 +1,125 @@
+{
+  "repo": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git",
+  "head": "b5633e52e2a9357996c29b1a2cf7fef52c1f79e2",
+  "origin_main": "108e6137e0315a15df46b3d09c05a277bda29a22",
+  "byte_basis": "git cat-file blob at HEAD, without checkout CRLF conversion",
+  "requested_model": "gpt-6.2-astra",
+  "requested_effort": "high",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "lines_or_sections": "§§4, 6.1, 7, 9",
+      "git_blob": "cc048001792ae88d473da270814174138df6b4ee",
+      "size_git_bytes": 21877,
+      "sha256_git_blob_bytes": "6aa0e1f5c1223340a473436ece2116d3fa78c68f56144ac85d909743631ac68a"
+    },
+    {
+      "path": ".agents/skills/control-tower/SKILL.md",
+      "lines_or_sections": "§§2, 3, 5",
+      "git_blob": "76cc3d312a500fae72f0304e9a62c908508d0265",
+      "size_git_bytes": 8399,
+      "sha256_git_blob_bytes": "f5985d8b36e05f9318a698a4994007cf1c78a68dd4fd79b7b3c14c1138e4e135"
+    },
+    {
+      "path": ".antigravity/rules/docs-organization.md",
+      "lines_or_sections": "14–20, 91–92, 99–112",
+      "git_blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "size_git_bytes": 8891,
+      "sha256_git_blob_bytes": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519"
+    },
+    {
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "lines_or_sections": "35–37, 729–734",
+      "git_blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "size_git_bytes": 101350,
+      "sha256_git_blob_bytes": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "lines_or_sections": "7–9, 185–191, 352–375",
+      "git_blob": "d79d1431cda448137997c61a88072e83953d266e",
+      "size_git_bytes": 51000,
+      "sha256_git_blob_bytes": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "lines_or_sections": "11–17, 195–202, 942, 1170, 1316, 2256, 2659, 3274, 3285–3296",
+      "git_blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "size_git_bytes": 526854,
+      "sha256_git_blob_bytes": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9"
+    },
+    {
+      "path": "execution/approvals/reviews.tsv",
+      "lines_or_sections": "525–526",
+      "git_blob": "9d6c81057428986fb35518bbea031d5e61765a6d",
+      "size_git_bytes": 236196,
+      "sha256_git_blob_bytes": "84bd5808cb43c52d2d94930bad004e39250bb3dcef2230f50c9d23bbe5f85a2b"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "lines_or_sections": "17–59",
+      "git_blob": "41e5cade0a910c1c1830e499d9105bfd4068d301",
+      "size_git_bytes": 23442,
+      "sha256_git_blob_bytes": "5933df2c5929b06cc640759427977ac4f87754d053b31169ee2b397aa6d2e53a"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-TRACKING.md",
+      "lines_or_sections": "3, 9–11, 25–42",
+      "git_blob": "c4c75283dde3825161aa5559d8b86c2b74548c8e",
+      "size_git_bytes": 43687,
+      "sha256_git_blob_bytes": "65bc9b4fafe5c0beaf6925ff7e2be53992b253ff4c1463b70452ab9083f37abc"
+    },
+    {
+      "path": "frontend/Diten.Web/Views/Pharmacovigilance/CaseIntakeTriage/_Form.cshtml",
+      "lines_or_sections": "74–79",
+      "git_blob": "c0d52d17ccd4b7526f8cc8f5db1653e808a6dec4",
+      "size_git_bytes": 15407,
+      "sha256_git_blob_bytes": "4485240f3cf44f8f072bc6c68df20af804fb1029b87528b9eefc092868bfde05"
+    },
+    {
+      "path": "frontend/Diten.Web/Resources/PageHelpResource.tr.resx",
+      "lines_or_sections": "3129–3139",
+      "git_blob": "07a53ba147405e2f97fe84ee1e0213f79dffd218",
+      "size_git_bytes": 198412,
+      "sha256_git_blob_bytes": "1d77057e02816e851e42d2b29b81efaeb7e05ddb033152bebe4c9259a800e305"
+    },
+    {
+      "path": "frontend/Diten.Web/Resources/Views/Pharmacovigilance/CaseIntakeTriage/CaseIntakeTriageIndex.tr.resx",
+      "lines_or_sections": "47, 108",
+      "git_blob": "c19241775fc8e0c3f7ad9d3379b1fc61f2b17586",
+      "size_git_bytes": 10789,
+      "sha256_git_blob_bytes": "bed24e9c64a072f00c6c8cdb9c7a0b7edb553e9d55464c5a37fc168b1c554e0e"
+    },
+    {
+      "path": "frontend/Diten.Web/wwwroot/assets/js/Pharmacovigilance/CaseIntakeTriage/form.js",
+      "lines_or_sections": "169–178",
+      "git_blob": "c9109913fb3b9f8f29c60b085c379b5295b3c314",
+      "size_git_bytes": 24991,
+      "sha256_git_blob_bytes": "4910e17421f4a6c6d8476ddea12032ef2ffe9c0eaa59aeabba618dcdf1089eca"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftValidator.cs",
+      "lines_or_sections": "265–277",
+      "git_blob": "42e4e33955e8e0aac78f31e91bd1080855e5bb36",
+      "size_git_bytes": 17512,
+      "sha256_git_blob_bytes": "a0fd788e0b5f33f28d2b390bfe4f88a9702e975f9d055719b8c1447e1a9cb405"
+    },
+    {
+      "path": "frontend/Diten.Web/tests/pvg-case-intake-triage-ui.test.js",
+      "lines_or_sections": "957–964",
+      "git_blob": "2bf10ac5d661f8355cf674a9dd7f272b73f704cc",
+      "size_git_bytes": 72009,
+      "sha256_git_blob_bytes": "87d239ff676a6729f617b9f26a1907faf61609cf7e46375c77304785feba16bd"
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-mod0230-dl5-audit-write-2026-12-07/DRAFT-02.md",
+      "lines_or_sections": "17, 46, 49, 69",
+      "git_blob": "e5c9ea9f5dd6377940cf045758e10bd7d8bfbe8f",
+      "size_git_bytes": 18536,
+      "sha256_git_blob_bytes": "c91e6bb19f0c1a07704cfaea72598d6114eb2f3f488b00c9cc03351c5985b9fd"
+    }
+  ],
+  "proposal_sha256": "6ba48694eb7d68a4710a7e5b5813a213d71cff2e6418a80322be0c93517ebf0d"
+}

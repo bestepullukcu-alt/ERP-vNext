@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-26T09:45:36.988310+00:00",
+  "worktree": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+  "branch": "feature/pvg/mod-0230-s86-verification-r3",
+  "M": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+  "tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+  "status": "clean",
+  "staged_paths": [],
+  "runner_raw_equals_Git_bytes": true,
+  "runner_raw_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+  "runner_index_blob_unchanged": true,
+  "setup_note": "first setup assertion after LF materialization saw dirty status with no diff; explicit index-stat refresh returned1 then normal status refreshed it; fresh HEAD/index/raw/status independently verified here. Initial raw before-SHA was not saved. No commit/staging/source change.",
+  "runtime_started": false,
+  "failed_M1_and_private_preserved": true
+}

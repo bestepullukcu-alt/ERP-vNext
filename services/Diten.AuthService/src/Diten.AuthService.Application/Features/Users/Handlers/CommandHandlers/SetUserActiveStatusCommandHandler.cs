@@ -1,6 +1,7 @@
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.Users.Commands;
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Application.Features.Users.Services;
 using MediatR;
 using Microsoft.Extensions.Logging;
@@ -29,6 +30,8 @@ public sealed class SetUserActiveStatusCommandHandler : IRequestHandler<SetUserA
     private readonly ICurrentUserAccessor _currentUser;
     private readonly IUserAuditRecorder _audit;
     private readonly IUserQuotaClient _quota;
+    private readonly ISessionAccessAuditWriter _sessionAudit;
+    private readonly ISessionRevocationWriter _sessionRevocations;
     private readonly ILogger<SetUserActiveStatusCommandHandler> _logger;
 
     public SetUserActiveStatusCommandHandler(
@@ -39,8 +42,12 @@ public sealed class SetUserActiveStatusCommandHandler : IRequestHandler<SetUserA
         IUserAuditRecorder audit,
         IUserQuotaClient quota,
         IRecoveryCapabilityGuard recoveryGuard,
-        ILogger<SetUserActiveStatusCommandHandler> logger)
+        ILogger<SetUserActiveStatusCommandHandler> logger,
+        ISessionAccessAuditWriter sessionAudit,
+        ISessionRevocationWriter sessionRevocations)
     {
+        _sessionAudit = sessionAudit;
+        _sessionRevocations = sessionRevocations;
         _userRepository = userRepository;
         _recoveryGuard = recoveryGuard;
         _refreshTokenRepository = refreshTokenRepository;
@@ -93,6 +100,31 @@ public sealed class SetUserActiveStatusCommandHandler : IRequestHandler<SetUserA
             }
         }
 
+        // MOD-0360-FU02 DL-1 (AC-2, AC-10) — a REAL active → inactive switch ends the sessions through the sequential flow:
+        // the attempt row (this handler's own field, K2: before any write; unwritable → 503, nothing changes) → the opening
+        // revocation record → the account write → the live keys ended as "deactivated" → closing record → second scan →
+        // outcome row. Enabling, and disabling an account that is already off, stay as they were (no record: no transition).
+        var deactivating = !request.IsActive && wasActive;
+        SessionRevocationRun? revocation = null;
+        if (deactivating)
+        {
+            var attemptId = Guid.NewGuid();
+            try
+            {
+                await _sessionAudit.WriteAttemptOnceAsync(
+                    SessionRevocationAuditEvents.UserAttempt(attemptId, _tenantContext.TenantId, _currentUser.UserId, user.Id,
+                        SessionRevocationReasons.Deactivated, SessionRevocationCommands.SetUserActiveStatus), ct);
+                revocation = await _sessionRevocations.OpenAsync(new SessionRevocationStart(
+                    attemptId, _tenantContext.TenantId, _currentUser.UserId, SessionRevocationReasons.Deactivated,
+                    SessionRevocationCommands.SetUserActiveStatus, [user.Id]), ct);
+            }
+            catch (Exception exception) when (exception is SessionAccessAuditUnavailableException or SessionRevocationUnavailableException)
+            {
+                _logger.LogWarning(exception, "Deactivation refused before any write: the revocation could not be recorded. UserId={UserId}", user.Id);
+                return SessionRevocationRefusals.NothingChanged<NoContent>();
+            }
+        }
+
         var state = _userRepository.CaptureState(user);
         if (request.IsActive)
         {
@@ -108,12 +140,27 @@ public sealed class SetUserActiveStatusCommandHandler : IRequestHandler<SetUserA
 
         // BL-529 FIX3 — the switch, the mark and the link fields only; never a whole-document write from the copy read
         // before the Platform seat call (which put back a password an administrator's reset replaced meanwhile).
-        await _userRepository.TryWriteChangesAsync(user, state, _tenantContext.TenantId, UserWriteCondition.None, ct);
-
-        // Disabling must terminate active sessions immediately.
-        if (!request.IsActive)
+        try
         {
-            await _refreshTokenRepository.RevokeAllByUserAsync(user.Id, _tenantContext.TenantId, ct);
+            await _userRepository.TryWriteChangesAsync(user, state, _tenantContext.TenantId, UserWriteCondition.None, ct);
+        }
+        catch (Exception exception) when (revocation is not null && !(exception is OperationCanceledException && ct.IsCancellationRequested))
+        {
+            // The opening record stays (safe side: the user signs in again); the account stays active (pack §13).
+            _logger.LogWarning(exception, "Deactivation write failed after the opening revocation record. UserId={UserId}", user.Id);
+            return SessionRevocationRefusals.Incomplete<NoContent>();
+        }
+
+        // Disabling must terminate active sessions immediately — with the reason, so presenting an ended key again is a
+        // stale tab and not a theft signal (AC-33).
+        var sessionsClosed = true;
+        if (revocation is not null)
+        {
+            sessionsClosed = await CloseRevocationAsync(revocation, user.Id, ct);
+        }
+        else if (!request.IsActive)
+        {
+            await _refreshTokenRepository.RevokeLiveSessionsAsync(user.Id, _tenantContext.TenantId, SessionRevocationReasons.Deactivated, ct);
         }
 
         _logger.LogInformation("User active status changed. Id={Id} IsActive={IsActive}", user.Id, request.IsActive);
@@ -126,7 +173,23 @@ public sealed class SetUserActiveStatusCommandHandler : IRequestHandler<SetUserA
                 _tenantContext.TenantId, user.Id,
                 new Dictionary<string, object?> { ["previousIsActive"] = wasActive, ["isActive"] = request.IsActive }, ct);
         }
-        return Response<NoContent>.Success(204);
+
+        // A step after the account write failed: the account is off and its record stands; a retry ends the keys (pack §13).
+        return sessionsClosed ? Response<NoContent>.Success(204) : SessionRevocationRefusals.Incomplete<NoContent>();
+    }
+
+    private async Task<bool> CloseRevocationAsync(SessionRevocationRun revocation, Guid userId, CancellationToken ct)
+    {
+        try
+        {
+            await _sessionRevocations.EndSessionsAndCloseAsync(revocation, ct);
+            return true;
+        }
+        catch (SessionRevocationUnavailableException exception)
+        {
+            _logger.LogWarning(exception, "Deactivation written; ending the sessions did not complete. UserId={UserId}", userId);
+            return false;
+        }
     }
 
     /// <summary>The refusal both deactivation doors (this kebab and the edit form) answer with.</summary>

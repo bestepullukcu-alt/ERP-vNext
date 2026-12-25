@@ -22,8 +22,12 @@ public sealed partial class CentralAuditEventCatalogGuard
 
     private const int MaxEventNameLength = 120;
 
+    /// <summary>Platform's <c>RequestType</c> limit (<c>AuditService</c>).</summary>
+    private const int MaxReadRequestTypeLength = 240;
+
     private readonly HashSet<string> _eventNames = new(StringComparer.Ordinal);
     private readonly HashSet<string> _failureReasons = new(StringComparer.Ordinal);
+    private readonly HashSet<string> _readRequestTypes = new(StringComparer.Ordinal);
 
     public CentralAuditEventCatalogGuard(IEnumerable<ICentralAuditEventCatalog> catalogs)
     {
@@ -31,6 +35,7 @@ public sealed partial class CentralAuditEventCatalogGuard
         {
             _eventNames.UnionWith(catalog.EventNames ?? (IEnumerable<string>)[]);
             _failureReasons.UnionWith(catalog.FailureReasons ?? (IEnumerable<string>)[]);
+            _readRequestTypes.UnionWith(catalog.ReadRequestTypes ?? (IEnumerable<string>)[]);
         }
     }
 
@@ -50,6 +55,27 @@ public sealed partial class CentralAuditEventCatalogGuard
         }
 
         return eventName;
+    }
+
+    /// <summary>
+    /// DL-4 (AC-29, AC-42) — the request type of a single-entity read: not empty, within Platform's limit and in the service's
+    /// <see cref="ICentralAuditEventCatalog.ReadRequestTypes"/>, checked before the read loads anything. Throws
+    /// <see cref="ArgumentException"/> that names no value.
+    /// </summary>
+    public string EnsureReadRequestType(string? requestType)
+    {
+        if (string.IsNullOrWhiteSpace(requestType) || requestType.Length > MaxReadRequestTypeLength)
+        {
+            throw new ArgumentException("CentralAuditReadRequestTypeRefused: the read request type is empty or too long.");
+        }
+
+        if (!_readRequestTypes.Contains(requestType))
+        {
+            throw new ArgumentException(
+                "CentralAuditReadRequestTypeRefused: the read request type is not in the service's central-audit catalog.");
+        }
+
+        return requestType;
     }
 
     /// <summary>

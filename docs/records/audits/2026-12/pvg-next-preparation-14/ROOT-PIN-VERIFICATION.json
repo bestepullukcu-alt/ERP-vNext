@@ -1,0 +1,59 @@
+{
+  "scope": "static document byte identities; inventory is not full content or runtime audit",
+  "modules": {
+    "mod0231": {
+      "source_count": 163,
+      "mismatches": 0,
+      "source_commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "outputs": [
+        {
+          "name": "BOUNDARY-BASELINE.md",
+          "bytes": 15867,
+          "sha256": "0112938c08e517e603188c7742a7d47e444ac6c9c1d17c7632e8c2e0a0da83da"
+        },
+        {
+          "name": "NEXT-DECISIONS.md",
+          "bytes": 7328,
+          "sha256": "5852c80c0904362bc68572618526c8d34450aa7059d1b6cf69b12d313c00df81"
+        },
+        {
+          "name": "REPORT.md",
+          "bytes": 5638,
+          "sha256": "98244ec17653810331c8fe35cce2b127e4f016a3a6687e518aad53bf057f0c81"
+        },
+        {
+          "name": "SOURCE-PINS.json",
+          "bytes": 143670,
+          "sha256": "12dde0e36b0460c8ae62c3b5501d3c7b0ff36ec08829c4c6f56d3e3068c10b98"
+        }
+      ]
+    },
+    "mod0232": {
+      "source_count": 33,
+      "mismatches": 0,
+      "source_commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "outputs": [
+        {
+          "name": "CASE-CATALOG.md",
+          "bytes": 35701,
+          "sha256": "6ff30efb5c322ea5baf432d8552843b4a7f33555d08673053355b70133cf3ecb"
+        },
+        {
+          "name": "PREPARATION-DOR.md",
+          "bytes": 5757,
+          "sha256": "091872df65494a5a90915292c490d33a61d7a7a5502a8613e226aa9078827d0f"
+        },
+        {
+          "name": "REPORT.md",
+          "bytes": 4540,
+          "sha256": "8640af97e19d2dbd07e2f5b7aaf0be2400d06d08f7f8cc761af69df5b50135dc"
+        },
+        {
+          "name": "SOURCE-PINS.json",
+          "bytes": 17371,
+          "sha256": "c3b46935f200784cfce425c4b8bd7e059f29720ace7a83e3505fa79e8ae0019a"
+        }
+      ]
+    }
+  }
+}

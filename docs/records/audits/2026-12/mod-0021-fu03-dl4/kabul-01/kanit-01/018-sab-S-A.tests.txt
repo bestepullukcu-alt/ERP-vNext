@@ -1,0 +1,1 @@
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditReadRecordTests.Read_of_missing_or_foreign_entity_writes_no_record

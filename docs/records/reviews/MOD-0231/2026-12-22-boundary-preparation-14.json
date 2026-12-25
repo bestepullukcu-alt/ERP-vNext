@@ -1,0 +1,53 @@
+{
+  "schema": "independent-preparation-document-review-v1",
+  "verdict": "UYGUN",
+  "open_findings": 0,
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "findings": [],
+  "reviewer": "/root/pvg_mod0231_boundary_review_14",
+  "author": "/root/pvg_mod0231_boundary_prep_14",
+  "requested_profile": "inherited",
+  "actual_profile": "unknown/unmeasured",
+  "source_commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+  "source_is_expected_head": false,
+  "frozen_inputs": {
+    "BOUNDARY-BASELINE.md": {
+      "bytes": 15867,
+      "sha256": "0112938c08e517e603188c7742a7d47e444ac6c9c1d17c7632e8c2e0a0da83da"
+    },
+    "NEXT-DECISIONS.md": {
+      "bytes": 7328,
+      "sha256": "5852c80c0904362bc68572618526c8d34450aa7059d1b6cf69b12d313c00df81"
+    },
+    "REPORT.md": {
+      "bytes": 5638,
+      "sha256": "98244ec17653810331c8fe35cce2b127e4f016a3a6687e518aad53bf057f0c81"
+    },
+    "SOURCE-PINS.json": {
+      "bytes": 143670,
+      "sha256": "12dde0e36b0460c8ae62c3b5501d3c7b0ff36ec08829c4c6f56d3e3068c10b98"
+    }
+  },
+  "independent_measurements": {
+    "tracked_git_pins": 163,
+    "git_pin_mismatches": 0,
+    "physical_pin_mismatches": 0,
+    "generated_artifacts": 15,
+    "generated_hash_mismatches": 0,
+    "generated_head_build_provenance": "unmeasured",
+    "compile_inventory": "unevaluated source-tree candidates only"
+  },
+  "scope": "Frozen preparation documents only; partial static review; no formal/HIGH pack review, approval, code GO, dispatch or operational acceptance",
+  "limits": [
+    "No tests/build/restore/install/MSBuild/checker/discovery rerun/scratch/mutation/runtime",
+    "No current general absence, compiled closure or RED/GREEN proof",
+    "No complete dependency/consumer/enabler/clinical/license/human identity validation",
+    "Remote/uncommitted work and intermediate untracked project ancestry not established"
+  ],
+  "report": "REPORT.md"
+}

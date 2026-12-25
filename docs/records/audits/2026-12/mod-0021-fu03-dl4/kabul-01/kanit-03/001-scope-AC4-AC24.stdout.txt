@@ -1,0 +1,45 @@
+{
+ "head": "a9b674a3a798a06900e7241af013b71a027e6b13",
+ "base": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+ "code_changed": [
+  "frontend/Diten.Web.Tests/Governance/WarehouseRoleNameL10nGuardTests.cs",
+  "frontend/Diten.Web/Resources/Views/Platform/AuditLog/AuditLogIndex.en.resx",
+  "frontend/Diten.Web/Resources/Views/Platform/AuditLog/AuditLogIndex.tr.resx",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCoreServiceCollectionExtensions.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditEventCatalogGuard.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditOutboxRecord.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditPlatformValues.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditReadRecorder.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditReadRequest.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditUnavailableException.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/ICentralAuditReadRecorder.cs",
+  "services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditCatalogLeakTests.cs",
+  "services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditReadRecordTests.cs",
+  "services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditRefusalTests.cs",
+  "services/Diten.Platform/src/Diten.Platform.Domain/Enums/AuditEnums.cs",
+  "services/Diten.Platform/tests/Diten.Platform.Application.Tests/Audit/AuditOutboxNewEnumMappingTests.cs",
+  "services/Diten.Platform/tests/Diten.Platform.Application.Tests/Audit/CentralAuditAppendMongoTests.cs"
+ ],
+ "outside_allowed": [],
+ "untouched_violations": {
+  "tests/architecture/": [],
+  "services/Diten.CrmService/": [],
+  "services/Diten.SupplyChainService/": [],
+  "services/Diten.ProcurementService/": [],
+  "services/Diten.InventoryService/": [],
+  "services/Diten.PvgService/": [],
+  "services/Diten.Platform.Common/": [],
+  "services/Diten.Platform.Contracts/": [],
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/": []
+ },
+ "platform_src_other_than_AuditEnums": [],
+ "guard_test_changed_lines": [
+  "-        [\"en\"] = \"0ea620c153cd4b5c7ae5380e1424fd0f4e38107d17a2ef0975a9c1ffb03fae50\",",
+  "-        [\"tr\"] = \"a6ac08fa6b23aeea3c17d4f258215cd22391a411b3d2dfdd6152db5eebf080b5\"",
+  "+        [\"en\"] = \"b397fc7ce3458aa780349fd95c3d487ae00ce7de53a5345915a0d576ae5933eb\",",
+  "+        [\"tr\"] = \"11340ab54626dceda9f2af6f392bdf9fec9d122bbcbccc48350d73eba054cac0\""
+ ],
+ "guard_ok": true,
+ "diff_check_rc": 0,
+ "diff_check_out": ""
+}

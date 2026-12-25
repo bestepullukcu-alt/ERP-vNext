@@ -1,0 +1,25 @@
+001-scope-AC4-AC24: geçti
+002-pack-approval: geçti
+003-lib-DL4: geçti
+004-arch-AC24: geçti
+005-xdb: geçti
+006-crm-AC4: geçti
+007-inv-AC4: KALDI
+008-rs-start: geçti
+009-sc-AC4: geçti
+010-proc-AC4: geçti
+011-plat-AC40-AC41: geçti
+012-web-AC23: geçti
+013-build-Diten.CrmService: geçti
+014-build-Diten.InventoryService: geçti
+015-build-Diten.ProcurementService: geçti
+016-build-Diten.SupplyChainService: geçti
+017-build-Diten.Platform.API: geçti
+018-sab-S-A: geçti
+019-sab-S-B: geçti
+020-sab-S-C: geçti
+021-sab-S-D: geçti
+022-sab-S-E: geçti
+023-sab-S-F: geçti
+024-sab-S-G: geçti
+{"results": [["001-scope-AC4-AC24", true], ["002-pack-approval", true], ["003-lib-DL4", true], ["004-arch-AC24", true], ["005-xdb", true], ["006-crm-AC4", true], ["007-inv-AC4", false], ["008-rs-start", true], ["009-sc-AC4", true], ["010-proc-AC4", true], ["011-plat-AC40-AC41", true], ["012-web-AC23", true], ["013-build-Diten.CrmService", true], ["014-build-Diten.InventoryService", true], ["015-build-Diten.ProcurementService", true], ["016-build-Diten.SupplyChainService", true], ["017-build-Diten.Platform.API", true], ["018-sab-S-A", true], ["019-sab-S-B", true], ["020-sab-S-C", true], ["021-sab-S-D", true], ["022-sab-S-E", true], ["023-sab-S-F", true], ["024-sab-S-G", true]]}

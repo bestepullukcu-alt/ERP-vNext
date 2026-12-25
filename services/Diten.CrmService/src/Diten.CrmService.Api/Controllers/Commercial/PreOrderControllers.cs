@@ -1,3 +1,4 @@
+using System.Globalization;
 using Diten.CrmService.Application.Features.Commercial.PreOrders;
 using Diten.CrmService.Application.Features.Commercial.PreOrders.Commands;
 using Diten.CrmService.Application.Features.Commercial.PreOrders.Queries;
@@ -16,9 +17,16 @@ namespace Diten.CrmService.Api.Controllers.Commercial;
 public sealed class PreOrdersController : CustomBaseController
 {
     private const string Base = "api/commercial/pre-orders";
+    private const string IdempotencyKeyHeader = "Idempotency-Key";
+    private const string IdempotencyReplayedHeader = "Idempotency-Replayed";
     private readonly IMediator _mediator;
+    private readonly PreOrderIdempotencyGate _idempotency;
 
-    public PreOrdersController(IMediator mediator) => _mediator = mediator;
+    public PreOrdersController(IMediator mediator)
+    {
+        _mediator = mediator;
+        _idempotency = new PreOrderIdempotencyGate(mediator);
+    }
 
     [HttpGet(Base)]
     [HasPermission(PreOrderPermissions.Read)]
@@ -29,15 +37,38 @@ public sealed class PreOrdersController : CustomBaseController
         => CreateActionResultInstance(await _mediator.Send(new GetPreOrderListQuery(status, from, to, repUserId, pharmacyAccountId, depotAccountId, skuId,
             legalEntityId, countryCode, awaitingMe, search, page, pageSize), ct));
 
+    /// <summary>MOD-0168-FU01 — an optional <c>Idempotency-Key</c> header makes a retry safe: the same key and body answer the
+    /// first order (201 + <c>Idempotency-Replayed: true</c>).</summary>
     [HttpPost(Base)]
     [HasPermission(PreOrderPermissions.Create)]
     public async Task<IActionResult> Create([FromBody] PreOrderInput input, CancellationToken ct)
-        => CreateActionResultInstance(await _mediator.Send(new CreatePreOrderCommand(input), ct));
+        => Idempotent(await _idempotency.CreateAsync(IdempotencyKey(), input, ct));
 
     [HttpGet(Base + "/context")]
     [HasPermission(PreOrderPermissions.Create)]
     public async Task<IActionResult> Context(CancellationToken ct)
         => CreateActionResultInstance(await _mediator.Send(new GetPreOrderContextQuery(), ct));
+
+    /// <summary>MOD-0168-FU01 — the caller's pharmacies (their territory; <c>unassigned</c> = every pharmacy).</summary>
+    [HttpGet(Base + "/pickers/pharmacies")]
+    [HasPermission(PreOrderPermissions.Create)]
+    public async Task<IActionResult> PharmacyPicker([FromQuery] string? search, [FromQuery] string? page, [FromQuery] string? pageSize, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetPreOrderPharmacyPickerQuery(search, PickerNumber(page), PickerNumber(pageSize)), ct));
+
+    /// <summary>MOD-0168-FU01 — the pharmacy's linked depots (<c>linked</c>), else every depot (<c>type</c>).</summary>
+    [HttpGet(Base + "/pickers/depots")]
+    [HasPermission(PreOrderPermissions.Create)]
+    public async Task<IActionResult> DepotPicker([FromQuery] string? pharmacyAccountId, [FromQuery] string? search, [FromQuery] string? page,
+        [FromQuery] string? pageSize, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetPreOrderDepotPickerQuery(
+            string.IsNullOrWhiteSpace(pharmacyAccountId) ? null : Guid.TryParse(pharmacyAccountId, out var pharmacy) ? pharmacy : Guid.Empty,
+            search, PickerNumber(page), PickerNumber(pageSize)), ct));
+
+    /// <summary>A value that is not a number reaches the handler as 0, so it is refused with the picker's own code (not the
+    /// framework's 400).</summary>
+    private static int? PickerNumber(string? value)
+        => string.IsNullOrWhiteSpace(value) ? null
+            : int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var number) ? number : 0;
 
     [HttpPost(Base + "/preview")]
     [HasPermission(PreOrderPermissions.Create)]
@@ -83,6 +114,12 @@ public sealed class PreOrdersController : CustomBaseController
     public async Task<IActionResult> Submit(Guid id, [FromBody] PreOrderVersionInput? input, CancellationToken ct)
         => CreateActionResultInstance(await _mediator.Send(new SubmitPreOrderCommand(id, input ?? new PreOrderVersionInput()), ct));
 
+    /// <summary>MOD-0168-FU01 — the rep takes the own waiting order back to draft (the key of the submission, K-FC-11).</summary>
+    [HttpPost(Base + "/{id:guid}/withdraw")]
+    [HasPermission(PreOrderPermissions.Submit)]
+    public async Task<IActionResult> Withdraw(Guid id, [FromBody] PreOrderVersionInput? input, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new WithdrawPreOrderCommand(id, input), ct));
+
     [HttpPost(Base + "/{id:guid}/decision")]
     [HasPermission(PreOrderPermissions.Approve)]
     public async Task<IActionResult> Decide(Guid id, [FromBody] PreOrderDecisionInput input, CancellationToken ct)
@@ -96,7 +133,20 @@ public sealed class PreOrdersController : CustomBaseController
     [HttpPost(Base + "/{id:guid}/copy")]
     [HasPermission(PreOrderPermissions.Create)]
     public async Task<IActionResult> Copy(Guid id, CancellationToken ct)
-        => CreateActionResultInstance(await _mediator.Send(new CopyPreOrderCommand(id), ct));
+        => Idempotent(await _idempotency.CopyAsync(IdempotencyKey(), id, ct));
+
+    /// <summary>Null = the header was not sent; an empty header is a (malformed) key.</summary>
+    private string? IdempotencyKey() => Request.Headers.TryGetValue(IdempotencyKeyHeader, out var value) ? value.ToString() : null;
+
+    private IActionResult Idempotent(PreOrderIdempotentResult result)
+    {
+        if (result.Replayed)
+        {
+            Response.Headers[IdempotencyReplayedHeader] = "true";
+        }
+
+        return CreateActionResultInstance(result.Response);
+    }
 
     [HttpPost(Base + "/{id:guid}/retry-transmission")]
     [HasPermission(PreOrderPermissions.RetryTransmission)]
@@ -120,7 +170,8 @@ public sealed class PreOrdersController : CustomBaseController
             : CreateActionResultInstance(response);
     }
 
-    /// <summary>Screen C: the pharmacy's last six months (the handler admits the order's approver or read-all).</summary>
+    /// <summary>Screen C: the pharmacy's last six months — whoever sees the order (404 otherwise); a caller who is
+    /// neither its approver nor read-all gets the rows of their own order list (the handler filters).</summary>
     [HttpGet(Base + "/{id:guid}/pharmacy-history")]
     [HasPermission(PreOrderPermissions.Read)]
     public async Task<IActionResult> PharmacyHistory(Guid id, CancellationToken ct)

@@ -325,8 +325,17 @@ public sealed class CentralAuditRefusalTests(CentralAuditTestMongo mongo)
     [Theory]
     [InlineData(1)]
     [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
     public async Task Event_name_not_in_the_service_catalog_is_refused(int @case)
     {
+        if (@case >= 3)
+        {
+            // DL-4 (AC-37) — the read cases: (3) event name outside the catalog, (4) no catalog; load is never called.
+            await ReadCases.EventNameOutsideTheCatalogIsRefusedAsync(@case);
+            return;
+        }
+
         const string outside = "pvg.case-intake.ahmet-yilmaz";
         const string catalogued = "pvg.case-intake.created";
         using var host = new CoreHost(services =>

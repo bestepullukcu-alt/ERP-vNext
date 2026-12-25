@@ -235,6 +235,9 @@
   <data name="Ev_changes_requested" xml:space="preserve">
     <value>Changes requested</value>
   </data>
+  <data name="Ev_withdrawn" xml:space="preserve">
+    <value>Withdrawn from approval by the rep</value>
+  </data>
   <data name="Ev_transmission_attempted" xml:space="preserve">
     <value>Sending to the depot</value>
   </data>

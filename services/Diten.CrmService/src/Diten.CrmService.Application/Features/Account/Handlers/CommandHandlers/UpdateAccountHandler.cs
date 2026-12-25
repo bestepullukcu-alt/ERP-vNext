@@ -2,6 +2,7 @@ using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Common.ReferenceValidation;
 using Diten.CrmService.Application.Features.Account.Commands;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Domain.Repositories;
 using MediatR;
 
@@ -18,6 +19,7 @@ public sealed class UpdateAccountHandler : IRequestHandler<UpdateAccountCommand,
 {
     private readonly ITenantContext _tenant;
     private readonly IAccountRepository _accounts;
+    private readonly IAccountVisibility _visibility;
     private readonly IReferenceDataValidator _referenceValidator;
     private readonly IAccountAuditPublisher _audit;
 
@@ -25,12 +27,14 @@ public sealed class UpdateAccountHandler : IRequestHandler<UpdateAccountCommand,
         ITenantContext tenant,
         IAccountRepository accounts,
         IReferenceDataValidator referenceValidator,
-        IAccountAuditPublisher audit)
+        IAccountAuditPublisher audit,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
         _accounts = accounts;
         _referenceValidator = referenceValidator;
         _audit = audit;
+        _visibility = visibility;
     }
 
     public async Task<Response<AccountUpdateResult>> Handle(UpdateAccountCommand request, CancellationToken cancellationToken)
@@ -45,8 +49,16 @@ public sealed class UpdateAccountHandler : IRequestHandler<UpdateAccountCommand,
             return AccountErrors.Fail<AccountUpdateResult>("expectedVersion (the version you read) is required.", AccountErrors.ExpectedVersionRequired, 400);
         }
 
+        // MOD-0149-FU02 §3.3 — the scope BEFORE the record (503 for an existing and a missing id alike), then an invisible
+        // record answers exactly like a missing one (before the version check: 404, never 409).
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<AccountUpdateResult>();
+        }
+
         var account = await _accounts.GetByIdAsync(tenantId, request.Id, cancellationToken);
-        if (account is null || account.TenantId != tenantId || account.IsDeleted)
+        if (account is null || account.TenantId != tenantId || account.IsDeleted
+            || !await _visibility.CanSeeAccountAsync(tenantId, scope, account, cancellationToken))
         {
             return AccountErrors.Fail<AccountUpdateResult>("Account not found.", AccountErrors.NotFound, 404);
         }

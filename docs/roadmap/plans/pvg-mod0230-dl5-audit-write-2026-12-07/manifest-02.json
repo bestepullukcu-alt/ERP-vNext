@@ -1,0 +1,17 @@
+{
+  "kind": "revision 02 artifact manifest",
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "file": "DRAFT-02.md",
+      "bytes": 18536,
+      "sha256": "c91e6bb19f0c1a07704cfaea72598d6114eb2f3f488b00c9cc03351c5985b9fd"
+    },
+    {
+      "file": "proof-02.json",
+      "bytes": 1393,
+      "sha256": "dfc6956b0a6f276b46781c987cb3f6663127646f5955ecf3f17d421960f67b15"
+    }
+  ],
+  "selfExcluded": true
+}

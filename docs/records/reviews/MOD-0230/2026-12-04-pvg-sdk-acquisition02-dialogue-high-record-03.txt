@@ -1,0 +1,26 @@
+PROMPT İNCELEME KAYDI v1
+wp: WP-0230-DL12-SDK-ACQUIRE-02
+prompt: WP-0230-DL12-SDK-ACQUIRE-02 v3.0
+prompt-sha256: a8ff8d809d46ac0e6b35b0abf649ccd35b99e4b5d0b7bddde6de5c2b7e0656e4
+kaynak-paketi-sha256: 4c883bb62798193556983ca09a9701ed1a8df35b65a042c33c02ca948e3aa173
+yazar: /root/sdk_pinned_document_transport_author_01
+inceleyen: /root/sdk02_transport_dialogue_review_03
+araç: Codex
+istenen-model-effort: HIGH/inherited
+kullanılan-model-effort: unknown/unmeasured
+hüküm: UYGUN DEĞİL
+kontrol sözleşme: eksik — docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md ve docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/METHOD-SCOPE-03.md dar fazla karşılaştırıldı; owner03 host farkı kapsamlıdır, pending doğum/son handle kanıtı F-1 açık.
+kontrol dosyalar: tamam — AGENTS.md ve scripts/prompt_gate.py kaynak paketinin 74 gerçek Git blobu ve digest formülüyle karşılaştırıldı; dört tam Source15 operational gövde, altı pin ve literal-only operational AST doğrulandı. Current209 package ve eksik binary/directory/test sınırları F-3'tür; whole-module tamlık iddiası yok.
+kontrol ct-onayı: eksik — docs/guides/operations/control-tower-sop.md ve execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv incelendi; e00 R5 READY tarihsel, current R5 IN_PROGRESS/SDK02 PLANNED, future READY ayrı. Normal gate/DoR/exact method adoption/RootGO/actual tool acceptance mevcut değil.
+kontrol kabul: tamam — execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md ilgili DL-12/AC-45 kapalı kabul sınırıyla karşılaştırıldı; FILES_VERIFIED_REVIEW_PENDING edinim dosya sonucu, SDK/runtime/AC45 kabulü değildir; Source05 üç ret guardı ve 0pair/0stage korunur.
+kontrol durma: eksik — docs/guides/operations/control-tower-sop.md ve .antigravity/rules/configuration-safety.md ışığında firstSTOP/no-retry/A2-preserve ve normal UNKNOWN_STOP kontrol edildi; F-1 pending native hard960 sorumluluk kanıtı açık, yürütüm yok.
+kontrol risk: eksik — .antigravity/rules/security-jwt.md ve .antigravity/rules/status-reporting-and-evidence.md uyarınca measured/unmeasured ayrımı korundu; F-1 açık, F-2 application-cache reachability/transitive sınırı, F-3 paket sınırı, F-4 sürüm etiketleri ve F-5 O1 tanı borcu sürer.
+bulgu: engelleyici · açık · F-1 CS15:298-310/START15:132-135; pending CreateProcessW sırasında owner son Job handle bırakması ile olası geç association/runnable olayının primary bağı eksik. Future adoption string/pin varlığı ispat değildir.
+bulgu: diğer · açık · F-2 START15:14-17,52-72; selected compiler/loader yolu olumlu kaynak gözlemi, AnalysisCache gerçek writer fakat Source15 tetiklemesi veya startup queue yokluğu ölçülmedi.
+bulgu: diğer · açık · F-3 SOURCE15-REVIEW-TOOL01.json:86-128; 14 allow-missing, bin/historical-test/directory/test limits ve binary metadata-only; packaging0 whole-module/dispatch PASS değildir.
+bulgu: diğer · açık · F-4 PREPARATION15:422,575,581 ve NOTE15:58; nonexecuting full14/exact14 labels current15 schema/hash yerine kullanılamaz.
+bulgu: diğer · açık · F-5 PAYLOAD15:745,789-791; O1 selector failure-detail borcu açıklanmış, literal-only sözleşmede düzeltilmedi.
+kritik-açık: 0
+engelleyici-açık: 1
+diğer-açık: 4
+sınır: Yalnız exact ZIP kaynak incelemesi. Tam normative74 semantik audit, compiler/native/runtime/tool acceptance veya normal gate çalıştırılmadı. Bu kayıt eksik kontrolleri tamam göstermediği için olumlu dağıtım kaydı değildir.

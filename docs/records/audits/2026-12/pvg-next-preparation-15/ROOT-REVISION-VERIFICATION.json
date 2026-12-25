@@ -1,0 +1,18 @@
+{
+  "mod0231": {
+    "only_requested_citation_replacements": true,
+    "source_manifest_unchanged": true,
+    "original_report_prefix_preserved": true,
+    "source_commit": "bbe6e116ed6d10396d645bd7e748e395e1d57aa2",
+    "proposal_sha256": "4791cbcc78bb750b2df1924ca0bb3e606f7f60efe72cfb0d579ab5f029742b7d",
+    "report_appendix_bytes": 1693
+  },
+  "mod0232": {
+    "only_requested_citation_replacements": true,
+    "source_manifest_unchanged": true,
+    "original_report_prefix_preserved": true,
+    "source_commit": "bbe6e116ed6d10396d645bd7e748e395e1d57aa2",
+    "proposal_sha256": "fb9ade4556a965b5cbb74c3bc54d61a06ae46bc73674bd2c43810eccfa51e0ff",
+    "report_appendix_bytes": 999
+  }
+}

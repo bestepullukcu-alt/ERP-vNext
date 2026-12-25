@@ -1,0 +1,50 @@
+{
+  "schema": "pvg-readiness-normal-gate-v1",
+  "name": "mod0231-check",
+  "source_commit": "a556c652c9c96920897f42ac528d4206d4aa371f",
+  "argv": [
+    "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "scripts/pack_approval.py",
+    "check",
+    "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+    "--ref",
+    "a556c652c9c96920897f42ac528d4206d4aa371f",
+    "--deferred"
+  ],
+  "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "started_at_utc": "2026-12-23T09:06:01.235124+00:00",
+  "ended_at_utc": "2026-12-23T09:08:23.558184+00:00",
+  "actual_exit": 1,
+  "before": {
+    "at_utc": "2026-12-23T09:06:00.634465+00:00",
+    "head": "a556c652c9c96920897f42ac528d4206d4aa371f",
+    "branch": "chore/ct/pvg-ct-01",
+    "origin_main": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+    "status_porcelain": "",
+    "queue_working_sha256": "3561acb6044514c905791364bf59690f4853bcc15e451439a6f6e73803f5852b",
+    "registry_working_sha256": "882294218716c96e886905ff8611450ac9f0536beb585ca88d693d606354590d"
+  },
+  "after": {
+    "at_utc": "2026-12-23T09:08:23.559183+00:00",
+    "head": "a556c652c9c96920897f42ac528d4206d4aa371f",
+    "branch": "chore/ct/pvg-ct-01",
+    "origin_main": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+    "status_porcelain": "",
+    "queue_working_sha256": "3561acb6044514c905791364bf59690f4853bcc15e451439a6f6e73803f5852b",
+    "registry_working_sha256": "882294218716c96e886905ff8611450ac9f0536beb585ca88d693d606354590d"
+  },
+  "source_and_clean_unchanged": true,
+  "stdout": {
+    "path": "mod0231-check.stdout.txt",
+    "sha256": "12adc78ba453ded85c6cabcb4cd2c31ad9935aad28a0d824100c7162992bdfb8",
+    "bytes": 16887
+  },
+  "stderr": {
+    "path": "mod0231-check.stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  }
+}

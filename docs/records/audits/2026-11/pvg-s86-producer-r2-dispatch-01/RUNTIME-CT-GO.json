@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-26T09:29:59.171869+00:00",
+  "decision_owner": "root PVG CT",
+  "decision": "adopt independent runtime instruction UYGUN; proceed with single bounded run only if immediately preceding actual prerequisites pass",
+  "instruction_sha256": "c15fa506177510b4f98db215955174b83af891f6e01bd01c962a8e6fafe3f86a",
+  "inputs_sha256": "9e05f99d12e9c4f838e640de9e3e2c737608646751c29529696cb3171aa8f4ee",
+  "independent_review_sha256": "140e33af55130fe4c83c314d8a3c1a973df922f576c3abfb94fccf52c580bd4e",
+  "independent_RED_meaning": "six actual target rejections UYGUN adopted by CT",
+  "P": "c77ddc0b14eacbdc6e97379d0bcea039aa7743a0",
+  "producer_sha256": "83ad4614ee4f99fb9d825aa833441fae4a33a9310f83622e862a0a936b226345",
+  "authorization": "existing user-approved v3; no new human approval claimed",
+  "operator": "root CT separate from producer author",
+  "root_review": "full independent report read; canonical argv, paths, isolation and failure/cleanup bounds compared to exact P and actual native preflight; all findings accepted, no source-based objection",
+  "runtime_started": false,
+  "operational_runtime_authorized": false,
+  "new_push_PR_main_merge_authorized": false
+}

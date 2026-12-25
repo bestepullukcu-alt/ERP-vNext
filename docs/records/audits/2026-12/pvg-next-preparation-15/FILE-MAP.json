@@ -1,0 +1,149 @@
+{
+  "transport": "byte-identical UTF-8 LF; originals preserved; no EOL conversion",
+  "entries": [
+    {
+      "source": "mod0231/author/revision-01/CONSUMER-REUSE.md",
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-CONSUMER-REUSE.md",
+      "bytes": 9078,
+      "sha256": "4791cbcc78bb750b2df1924ca0bb3e606f7f60efe72cfb0d579ab5f029742b7d"
+    },
+    {
+      "source": "mod0232/author/revision-01/TEST-SHAPE.md",
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-TEST-SHAPE.md",
+      "bytes": 16905,
+      "sha256": "fb9ade4556a965b5cbb74c3bc54d61a06ae46bc73674bd2c43810eccfa51e0ff"
+    },
+    {
+      "source": "mod0231/author/revision-01/REPORT.md",
+      "target": "docs/records/audits/2026-12/pvg-next-preparation-15/mod0231/AUTHOR-REPORT.md",
+      "bytes": 3718,
+      "sha256": "cf43612c4e89ea6288548bf9596796044fe84fd8a23a27e72a476cde52a11ac4"
+    },
+    {
+      "source": "mod0231/author/revision-01/SOURCE-PINS.json",
+      "target": "docs/records/audits/2026-12/pvg-next-preparation-15/mod0231/SOURCE-PINS.json",
+      "bytes": 12141,
+      "sha256": "23cedd89ba58b5f68adfae3f76c9c19b7d9e3b72526e2daba798632f38bfde05"
+    },
+    {
+      "source": "mod0231/author/CONSUMER-REUSE.md",
+      "target": "docs/records/audits/2026-12/pvg-next-preparation-15/mod0231/original/CONSUMER-REUSE.md",
+      "bytes": 9078,
+      "sha256": "3b6e1362d948fb81ce911f358fe6e6dff71573523938e1870060b257a3aaaa03"
+    },
+    {
+      "source": "mod0232/author/revision-01/REPORT.md",
+      "target": "docs/records/audits/2026-12/pvg-next-preparation-15/mod0232/AUTHOR-REPORT.md",
+      "bytes": 4088,
+      "sha256": "f156a550403262ec7805c24addbec326c4fe97e56b22ed5b3920f632c711a014"
+    },
+    {
+      "source": "mod0232/author/revision-01/SOURCE-PINS.json",
+      "target": "docs/records/audits/2026-12/pvg-next-preparation-15/mod0232/SOURCE-PINS.json",
+      "bytes": 13445,
+      "sha256": "af1a2e3928a50b3e0dc4cb2661b7ac5fd398f52b08ef887726d433770dd5d5a0"
+    },
+    {
+      "source": "mod0232/author/TEST-SHAPE.md",
+      "target": "docs/records/audits/2026-12/pvg-next-preparation-15/mod0232/original/TEST-SHAPE.md",
+      "bytes": 16905,
+      "sha256": "4cfe75e966abb78977031f9564a7fa4aeac6252cd0cb5eeaa7f27db80e92af88"
+    },
+    {
+      "source": "mod0231/review/REPORT.md",
+      "target": "docs/records/reviews/MOD-0231/2026-12-22-consumer-preparation-15-01.md",
+      "bytes": 4772,
+      "sha256": "c3aaeefd2435a88dce4bb52f768ddaba7d6d9d6d6d278399da8304d5e4cfb33d"
+    },
+    {
+      "source": "mod0231/review/FINDINGS.json",
+      "target": "docs/records/reviews/MOD-0231/2026-12-22-consumer-preparation-15-01.json",
+      "bytes": 3473,
+      "sha256": "05b6d53b83ae70fb21b3eb2e079342960567787997bd9be6cd5a78fd83397a00"
+    },
+    {
+      "source": "mod0231/review/revision-01/REPORT.md",
+      "target": "docs/records/reviews/MOD-0231/2026-12-22-consumer-preparation-15-02.md",
+      "bytes": 4494,
+      "sha256": "5aa37df93bf044d2e61d5d11f9fdd29cf17d938427ed3cf611e6e1b0e682eebe"
+    },
+    {
+      "source": "mod0231/review/revision-01/FINDINGS.json",
+      "target": "docs/records/reviews/MOD-0231/2026-12-22-consumer-preparation-15-02.json",
+      "bytes": 4796,
+      "sha256": "7e54513620597f15b05e6eb431f049ce3ac89aca404407f7869ea1db5d863908"
+    },
+    {
+      "source": "mod0232/review/REPORT.md",
+      "target": "docs/records/reviews/MOD-0232/2026-12-22-test-shape-preparation-15-01.md",
+      "bytes": 6894,
+      "sha256": "ee777ff6b9eabff405547120c673f75717db620787c281b77808c348388901ef"
+    },
+    {
+      "source": "mod0232/review/FINDINGS.json",
+      "target": "docs/records/reviews/MOD-0232/2026-12-22-test-shape-preparation-15-01.json",
+      "bytes": 2142,
+      "sha256": "68bee505247053a5c963b32c8170d48e24cd4f2cd9d5c31c070642abc56c0d17"
+    },
+    {
+      "source": "mod0232/review/revision-01/REPORT.md",
+      "target": "docs/records/reviews/MOD-0232/2026-12-22-test-shape-preparation-15-02.md",
+      "bytes": 5231,
+      "sha256": "77350289f7622ee3c331db11c468a69b005342014f45018034d1cd8cac493d4b"
+    },
+    {
+      "source": "mod0232/review/revision-01/FINDINGS.json",
+      "target": "docs/records/reviews/MOD-0232/2026-12-22-test-shape-preparation-15-02.json",
+      "bytes": 2628,
+      "sha256": "5c48f58ecc89204dc65ded5920337446cca0bed041d85e03686c34cb948f2331"
+    },
+    {
+      "source": "REPORT.md",
+      "target": "docs/records/audits/2026-12/pvg-next-preparation-15/REPORT.md",
+      "bytes": 7819,
+      "sha256": "77e6f9db218b1eb18c129587cd18102d1c5ad7cac7384714b34b03bde929c36b"
+    },
+    {
+      "source": "ROOT-PIN-VERIFICATION.json",
+      "target": "docs/records/audits/2026-12/pvg-next-preparation-15/ROOT-PIN-VERIFICATION.json",
+      "bytes": 10656,
+      "sha256": "041b87564714dd6594a40069726d306649f069e8ac0f673c6b49119ebe381c94"
+    },
+    {
+      "source": "ROOT-REVISION-VERIFICATION.json",
+      "target": "docs/records/audits/2026-12/pvg-next-preparation-15/ROOT-REVISION-VERIFICATION.json",
+      "bytes": 692,
+      "sha256": "a8c7354c721084b6574b3a284da05efd8f7cbcfa7d698d7054bc8f197c6a0030"
+    },
+    {
+      "source": "CT-BRANCH-PERMISSION.md",
+      "target": "docs/records/audits/2026-12/pvg-next-preparation-15/CT-BRANCH-PERMISSION.md",
+      "bytes": 1778,
+      "sha256": "28a947f52b2ca060c08073f516c7c31cf43e31470175c1b4fe7eb52c1210c962"
+    },
+    {
+      "source": "security/REPORT.md",
+      "target": "docs/records/audits/2026-12/pvg-next-preparation-15/publication/SECURITY-BC.md",
+      "bytes": 6237,
+      "sha256": "b1f30656e640bc36b3436b3cbd9fdd875c7a37113bfebba5a3380d0a4052eb88"
+    },
+    {
+      "source": "ROOT-PUSH-GO-BC.json",
+      "target": "docs/records/audits/2026-12/pvg-next-preparation-15/publication/ROOT-PUSH-GO-BC.json",
+      "bytes": 990,
+      "sha256": "96a0afb8bcdc149b51294af559021337201e1912d19bef03d0d1d439031c5aa4"
+    },
+    {
+      "source": "PUSH-BC/RECEIPT.json",
+      "target": "docs/records/audits/2026-12/pvg-next-preparation-15/publication/PUSH-BC.json",
+      "bytes": 709,
+      "sha256": "b026d88ec9d723b8c5041d17770b6b4586fff33f9d01d657f45f2af8bb051599"
+    },
+    {
+      "source": "PLAN-INDEX.md",
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "bytes": 1381,
+      "sha256": "be3e1d52f523164c17cebdc5f8da5aa3f5eb8ad22145f95b6b6f699f69220e64"
+    }
+  ]
+}

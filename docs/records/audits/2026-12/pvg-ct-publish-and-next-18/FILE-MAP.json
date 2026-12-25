@@ -1,0 +1,140 @@
+[
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0231\\author\\MOD-0231-EVIDENCE-SOURCE-COMPARISON.md",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/mod0231/original/MOD-0231-EVIDENCE-SOURCE-COMPARISON.md",
+    "sha256": "171c3f2507f1aef12906dfd68dbd5569de64ec981f095c8be0822182f0dbd7bb",
+    "bytes": 11347
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0231\\author\\revision-01\\MOD-0231-EVIDENCE-SOURCE-COMPARISON.md",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/mod0231/author/MOD-0231-EVIDENCE-SOURCE-COMPARISON.md",
+    "sha256": "b1298587c445fb3f9e9148d156495544accdd1cd07484e235387aa770865d68c",
+    "bytes": 11417
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0231\\author\\SOURCE-PINS.json",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/mod0231/original/SOURCE-PINS.json",
+    "sha256": "8d00e1e5f1ee57f0165f58dd6a6328404d6de2d1e0efde3ab9effc188b706cf8",
+    "bytes": 13384
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0231\\author\\revision-01\\SOURCE-PINS.json",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/mod0231/author/SOURCE-PINS.json",
+    "sha256": "8d00e1e5f1ee57f0165f58dd6a6328404d6de2d1e0efde3ab9effc188b706cf8",
+    "bytes": 13384
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0231\\author\\REPORT.md",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/mod0231/original/REPORT.md",
+    "sha256": "631f71e858509ace4d545e1f5e7cf38738cbe597606693c6ff8bf9c6441380e9",
+    "bytes": 3473
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0231\\author\\revision-01\\REPORT.md",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/mod0231/author/REPORT.md",
+    "sha256": "c7042e2994e510483203879a2eea5240b5cb09e62d6868ad4d192badddefb7ba",
+    "bytes": 5014
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0231\\author\\revision-01\\MOD-0231-EVIDENCE-SOURCE-COMPARISON.md",
+    "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-EVIDENCE-SOURCE-COMPARISON.md",
+    "sha256": "b1298587c445fb3f9e9148d156495544accdd1cd07484e235387aa770865d68c",
+    "bytes": 11417
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0232\\author\\MOD-0232-VERSION-BINDING-EVIDENCE.md",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/mod0232/author/MOD-0232-VERSION-BINDING-EVIDENCE.md",
+    "sha256": "0e850830ddb37c6335bb37c182ec827fd86bb0b6862cea69f5b697ffa6c56f97",
+    "bytes": 9382
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0232\\author\\SOURCE-PINS.json",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/mod0232/author/SOURCE-PINS.json",
+    "sha256": "ce68364fbb28ee094e782ec8561eeeb191e8b1d89256acec1995efa18c9b720c",
+    "bytes": 10565
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0232\\author\\REPORT.md",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/mod0232/author/REPORT.md",
+    "sha256": "37f9d646ea45d3fb0b9c51d0186116849907238ef16fdf49575977cc70ed5f84",
+    "bytes": 3093
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0232\\author\\MOD-0232-VERSION-BINDING-EVIDENCE.md",
+    "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-VERSION-BINDING-EVIDENCE.md",
+    "sha256": "0e850830ddb37c6335bb37c182ec827fd86bb0b6862cea69f5b697ffa6c56f97",
+    "bytes": 9382
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0231\\review-01\\REPORT.md",
+    "target": "docs/records/reviews/MOD-0231/2026-12-22-source-preparation-18/review-01/REPORT.md",
+    "sha256": "d12903a5d76b669f78a7e94b8b24574b06366e5d4a02f23534b54f200d90c9d6",
+    "bytes": 6186
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0231\\review-01\\FINDINGS.json",
+    "target": "docs/records/reviews/MOD-0231/2026-12-22-source-preparation-18/review-01/FINDINGS.json",
+    "sha256": "1f271ac18fb2b9e44d6959dde53a3a8b2d110ef77ad408a152fe58f51ee07551",
+    "bytes": 1197
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0231\\review-02\\REPORT.md",
+    "target": "docs/records/reviews/MOD-0231/2026-12-22-source-preparation-18/review-02/REPORT.md",
+    "sha256": "d2e6480997b711414d78e7affb08d10684210e8ddbca9fcd53dd85aaf1a02947",
+    "bytes": 4010
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0231\\review-02\\FINDINGS.json",
+    "target": "docs/records/reviews/MOD-0231/2026-12-22-source-preparation-18/review-02/FINDINGS.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0232\\review-01\\REPORT.md",
+    "target": "docs/records/reviews/MOD-0232/2026-12-22-source-preparation-18/review-01/REPORT.md",
+    "sha256": "0134f7d125a0cdf174184b90c81717d82949eb476eefc1234fea8e5717e349f3",
+    "bytes": 6976
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\mod0232\\review-01\\FINDINGS.json",
+    "target": "docs/records/reviews/MOD-0232/2026-12-22-source-preparation-18/review-01/FINDINGS.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\REPORT.md",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/REPORT.md",
+    "sha256": "cb33a6cbb6b0d9bd8e6c94da9aa03b3a8242d80749413bc32819558cd21f7f33",
+    "bytes": 7583
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\ROOT-SOURCE-INTEGRITY.json",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/ROOT-SOURCE-INTEGRITY.json",
+    "sha256": "ea658660a5853b6911025a3b584774425e47935151320b27fcf4ee99266e6f87",
+    "bytes": 16228
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\ROOT-REVISION-CHECK.json",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/ROOT-REVISION-CHECK.json",
+    "sha256": "0f4696c0d9117f83c42e9e35dbd4ded48238ee388a68c887706bd6e5195d3ad2",
+    "bytes": 420
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\CI-C67-OBSERVATION.json",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/ci/CI-C67-OBSERVATION.json",
+    "sha256": "5258eae80edcbb953527663c28844c7d821c918793f80ae269f0b63879657c5c",
+    "bytes": 16301
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\CI-C67-FINAL-OBSERVATION.json",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/ci/CI-C67-FINAL-OBSERVATION.json",
+    "sha256": "47dd30ca2b9a7d4bf3640d8e2e64141a08f09784eaf175b2a61272a9a7fb8f58",
+    "bytes": 16406
+  },
+  {
+    "source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-next-20261222-18\\CI-PLACEMENT-CORRECTION.json",
+    "target": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/ci/CI-PLACEMENT-CORRECTION.json",
+    "sha256": "89852e820f8db83ddc9add9950395806f4756cd26f78d712d226c63c277334d7",
+    "bytes": 679
+  }
+]

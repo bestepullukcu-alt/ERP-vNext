@@ -1,0 +1,27 @@
+# MOD-0230 — WP v1.3 bağımsız HIGH diyalog yeniden inceleme isteği 01
+
+- **Hedef:** WP-0230-DL12-ACL-NEG-01-R5 prompt v1.3 / PROMPT.md @ sha256 `4163eb832f1eab400e8c96e6e762346cab950b657a713d367784280d8bbbd15f`.
+- **Kaynak commit:** `e00dda8a25fdf066d043d51cfbe0d04b2b378009` · dal feature/pvg/mod-0230-vstest-source-prep-03, yerel salt okunur kaynak. Güncel CT kontrol dalı ayrı ilerler; source-ref değişmedi.
+- **Risk:** HIGH — CT-PQG/S54 normal prompt incelemesi; Module Pack onayı veya runtime başarısı değildir.
+- **Önceki sürüm ve incelemeler:** exact v1.2/02 KOŞULLU, kritik0/engel0/diğer1; önceki v1.0/v1.1 tarihçesi korunur.
+- **Bu sürümün nedeni:** yalnız listener consumer referansının tam named-function431–809 kapsamına düzeltilmesi ve sürüm etiketi; diğer yöntem/guard/bütçe/yedi tüketici ve74kaynak değişmez.
+- **Yetki:** yöntem için onaylıyorum, kesin READY kayıt geçişi için ready-onay; kaynak GO henüz yok.
+- **İsteyen / hazırlayan / tarih:** PVG CT Root · 2026-12-03.
+- **İnceleyen:** aynı bağımsız Codex ajanıyla diyalog yeniden incelemesi; ilk source_parent none, yeni tur kendi önceki exact inceleme bağlamını taşır. İstenen inherited, fiilî ölçülemiyorsa unknown ve kendi ajan kimliği.
+- **ZIP:** VT-PREP-v13-NORMAL-PACK-01.zip ·5737501bayt·75üye·SHA256`ea8a0d35e7f3ea5aa5da6502bbd155f0cba0336f315acad449816acfe4b37665`. Normal WP74source+PROMPT.md, Gitblob/digest biçimi.
+  - Yeri: `C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-PREP-v13-NORMAL-PACK-01.zip` (depoya girmez).
+- **Bulgu dosyası:** docs/records/reviews/MOD-0230/2026-12-03-pvg-r5-final-high-v13-01.md.
+- **Prompt bloğunun SHA-256'sı:** `a950a72234ab1c74016a47078caf0ddb16042b29069ef198107308e73a25ff5a`.
+
+## İnceleme prompt'u
+
+```text
+Hedef: MOD-0230 / WP-0230-DL12-ACL-NEG-01-R5 v1.3 normal HIGH prompt incelemesi. İnceleyensin; yazan ajan değilsin. İçerik kanıtı olarak aşağıdaki yeni exact ZIP ve kendi önceki v1.2/02 incelemeni kullanabilirsin; canlı repo/çalışma ağacı veya başka sohbet geçmişi yok. Bu aynı bağımsız Codex ajanıyla diyalog yeniden incelemesidir; ilk ajan source_parent none, bu tur önceki kendi inceleme bağlamını taşır. Yeni bağımsız geçmişsiz ajan olduğu iddia edilmez. İstenen model/effort inherited, ölçemediğin fiilî alanlar unknown; kendi ajan kimliğin ve source_parent/kendi önceki inceleme bağlamı sınırı doğru kaydedilsin.
+Önce ZIP SHA256/boy/CRC'yi ve PROMPT.md SHA256/boyunu doğrula. ZIP 5737501 bayt,75 üye; PROMPT.md35776 bayt/SHA2564163eb832f1eab400e8c96e6e762346cab950b657a713d367784280d8bbbd15f.74 sources gövdesinin bağımsız Git blob SHA1 değerlerini hesapla; sıralı path+space+blob LFjoin/sonLFyok SHA2564c883bb62798193556983ca09a9701ed1a8df35b65a042c33c02ca948e3aa173 ile eşleştir. Normal WP source pack'tir; ModulePack MANIFEST.sha256 biçimi değildir. Nested arşivleri statik okuyabilirsin; içindeki kod/programları import/exec etme, Git/SDK/compiler/native/Job/IPC/CIM/TCP/FSW/probe/test/classifier/guard çalıştırma.
+Önceki exact v1.2/02 hükmün KOŞULLU/diğer1 idi: listener consumer referansı505–589 tam zinciri göstermiyordu. v1.3 yalnız sürüm etiketleri ve bu G satırını sekiz named function/tam431–809 zinciri olarak düzeltir. Closure iddiasını actualO4body ile kendin ölç; diğer74source blobu/digest aynı iddiasını kendin doğrula. Bu bir kapanış varsayımı veya GO değildir.
+Görev: Bu exact promptun sözleşme, zorunlu kaynak gövdeleri/tüketiciler, yetki, kabul, durma ve risk sınırlarını bağımsız değerlendir. Kaynak rolü eksikliği, çelişki, guard zayıflaması veya doğrulanmayan başarı iddiası bulursan kaynak yol/satırıyla bildir; UYGUN varsayma. Metadata v1.3 exactREADY/DoR/ExpectedHEAD ve güncel keşfe bağlanmıştır; eski hazırlık sürümleri veya CT görüşleri bugünkü hükmün yerine geçmez. Henüz yazılmamış kaynak/gelecek runtime dosyası veya çalışma başarısını source-writing önşartına dönüştürme; mevcut devralınan zorunlu gövdeleri tam değerlendir. Bu inceleme READY/dispatch/GO veya uygulama/runtime başarısı vermez.
+Yalnız ZIP'in bulunduğu E dizininde create-exclusive VT-PREP-v13-HIGH-REVIEW-01.md, VT-PREP-v13-HIGH-REVIEW-01.proof.json ve VT-PREP-v13-HIGH-RECORD-01.txt üret. Bunlar inceleme çıktısıdır; başka dosya/metadata/state değiştirme. Rapor: hedef PROMPT.md@exactSHA, gerçek okuma/kısmi inceleme sınırları, her bulgu için kaynak kanıtı, kritik/engelleyici/diğer açık sayıları, UYGUN/KOŞULLU/UYGUN DEĞİL. Proof gerçek bağımsız pin/rol/consumer ölçümlerini taşır; selfhash yok.
+Normal record ilk satır PROMPT İNCELEME KAYDI v1. wp WP-0230-DL12-ACL-NEG-01-R5; prompt WP-0230-DL12-ACL-NEG-01-R5 v1.3; yukarıdaki prompt-sha256/kaynak-paketi-sha256; yazar PVG CT Root + /root/pvg_r5_final_prompt_v12_author_01; inceleyen kendi kimliğin. kontrol sözleşme/dosyalar/ct-onayı/kabul/durma/risk her biri gerçek durum ve normal paketteki exact kaynak yoluyla kanıtlı olsun. Bulgu satırları varsa kritik|engelleyici|diğer · açık|kapandı · somutmetin biçimi; açık sayıları gerçek ve satırlarla tutarlı. Yalnız kontrol gerçekten tamamlandıysa tamam yaz; engeli geçirmek için sahte kayıt üretme. Her bulgu ve hükmünü bağımsız ver; önceki rapor sonucuna bağlı değilsin.
+ZIP'in yeri: C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-PREP-v13-NORMAL-PACK-01.zip
+ZIP sha256: ea8a0d35e7f3ea5aa5da6502bbd155f0cba0336f315acad449816acfe4b37665
+```

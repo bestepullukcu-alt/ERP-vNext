@@ -1,0 +1,26 @@
+[
+  {
+    "module": "MOD-0231",
+    "query": "Case Processing",
+    "producer_exit": 3,
+    "check_exit": 0,
+    "check_stdout": "RAPOR GEÇERLİ: sonuç: inceleme gerekli — her bulgu için karar ve gerekçe iş paketi kaydına yazılmalı\n",
+    "check_stderr": "",
+    "sha256": "307c76cf753901726026d5b9f1f93994a4783bcc463eee203f3537c749f1881a",
+    "bytes": 76954,
+    "lines": 740,
+    "ref_count": 696
+  },
+  {
+    "module": "MOD-0232",
+    "query": "MedDRA Coding",
+    "producer_exit": 3,
+    "check_exit": 0,
+    "check_stdout": "RAPOR GEÇERLİ: sonuç: inceleme gerekli — her bulgu için karar ve gerekçe iş paketi kaydına yazılmalı\n",
+    "check_stderr": "",
+    "sha256": "425088bf60e077ba6a3a492786acfff84c3c2e5780d8b84a37bf55027192642d",
+    "bytes": 76882,
+    "lines": 739,
+    "ref_count": 696
+  }
+]
