@@ -18,7 +18,7 @@ branch: feature/crm/mod-0155-fu10-rep-visit-provenance-gate
 started: 2026-12-08
 target: TBD (sahip onayı + CT-APR-02 bağımsız inceleme + ready-for-dev geçişi sonrası; birleşme FU08 → MOD-0162-FU06 → MOD-0155-FU09'dan sonra — K-FU10-7)
 form_field_count: 0
-decision_ids: [K-FU10-1, K-FU10-2, K-FU10-3, K-FU10-4, K-FU10-5, K-FU10-6, K-FU10-7, K-FU10-8, K-FU10-9, K-FU10-10, K-FU10-11, K-FU10-12]
+decision_ids: [K-FU10-1, K-FU10-2, K-FU10-3, K-FU10-4, K-FU10-5, K-FU10-6, K-FU10-7, K-FU10-8, K-FU10-9, K-FU10-10, K-FU10-11, K-FU10-12, K-FU10-13]
 predecessor: MOD-0155-FU01 (PlannedVisit, seçim kökeni) · WP-VP-2 (B-3: köken sunucuda türetilir) · MOD-0155-FU05 / WP-VP-3A (planlama oturumu) · WP-VW-W2 (erteleme kopyası)
 consumers: mobil uygulamalar (Android, iOS — Cihan'ın ekibi) · Web (Planlı Ziyaretler, Ziyaret Planlama)
 dependencies:
@@ -39,12 +39,13 @@ dependencies:
 > kampanya / segment neden kodu çıkar; planlı ziyaret listesindeki `?campaignId=` süzgeci kalkar. Saklanan veri, kökenin
 > türetilmesi, denetim ve erteleme kopyası değişmez.
 >
-> **Kaynak:** sahip kararları K-FU10-1…K-FU10-10 (Beste, 2026-12-08) ve K-FU10-11, K-FU10-12 (Beste, 2026-12-25); karar
+> **Kaynak:** sahip kararları K-FU10-1…K-FU10-10 (Beste, 2026-12-08) ve K-FU10-11…K-FU10-13 (Beste, 2026-12-25); karar
 > kaydı `docs/records/decisions/2026-12/mod0155-fu10-owner-decisions-01.md`.
 >
 > **Revizyon 3 (2026-12-25, inceleme tur 2 — `docs/records/reviews/MOD-0155-FU10/2026-12-25-5020aa12.md`, F-1…F-8; kapanış
 > tablosu §19).** Ölçüm commit'i `origin/main` b0b6c0e02: paketteki her satır atfı 7af2a36f7 (tur 1 ölçümü) ile satır satır
-> karşılaştırıldı; kayanlar yeni satırına taşındı, ötekiler aynı satırda aynı metni taşıyor.
+> karşılaştırıldı; kayanlar yeni satırına taşındı, ötekiler aynı satırda aynı metni taşıyor
+> (`AuditTrailStandardTests.cs:68` 911ed3a72'den ölçüldü).
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -101,7 +102,7 @@ maddeleri aşağıdaki gibi geçersiz kılar; FU01'in saklama maddeleri (AC-SELE
 | §4.5 alan 25 (`MOD-0155-FU01-visit-planning-planned-visit.md:276`) | `CampaignId` form alanı, "yalnız bağlam anahtarı" | form alanı değil; sunucu türetir (kod WP-VP-2'den beri böyle, `CreatePlannedVisitHandler.cs:165-169`, saklama `CreatePlannedVisitHandler.cs:219`); temsilciye dönen okumada yok |
 | §11.1 form alanı 14 (`MOD-0155-FU01-visit-planning-planned-visit.md:665`) | kullanıcı-form alanı `CampaignId` | form alanı değil (form sayısı 18 → 17; Compact kararı değişmez: 17 > 8) |
 | §11.2 `_Filter.cshtml` (`MOD-0155-FU01-visit-planning-planned-visit.md:704`) | süzgeç listesinde `campaignId` | süzgeç yok; uç parametreyi yok sayar (§4.2) |
-| §12.1 V16 (`MOD-0155-FU01-visit-planning-planned-visit.md:763`) | istekteki kampanya var olmalı | geçersiz; istek değeri doğrulanmaz, saklanmaz, türetilen yazılır; çağrısız denetim ve hata kodu kalkar (§3.3, F-8 önerisi) |
+| §12.1 V16 (`MOD-0155-FU01-visit-planning-planned-visit.md:763`) | istekteki kampanya var olmalı | geçersiz; istek değeri doğrulanmaz, saklanmaz, türetilen yazılır; çağrısız denetim ve hata kodu kalkar (§3.3, K-FU10-13) |
 | §4.6 seçim kökeni tablosu (`MOD-0155-FU01-visit-planning-planned-visit.md:358-360`) | `SegmentId` / `CampaignId` / `StrategyTemplateId` okunur köken | saklama aynen; ayrıntı yanıtında yok |
 | §4.6 içerik konumu (`MOD-0155-FU01-visit-planning-planned-visit.md:342`) | `StrategyTemplateId` köken snapshot'ı | saklama aynen; ayrıntı yanıtında yok |
 | §4.6 sıklık kökeni tablosu (`MOD-0155-FU01-visit-planning-planned-visit.md:305`, `MOD-0155-FU01-visit-planning-planned-visit.md:307-308`) | `SelectedPolicyCode` / `SelectedPolicyName`, `SelectionReason`, `ReasonCodes` okunur köken | saklama aynen; ayrıntı yanıtında üç alan yok, `ReasonCodes` iki kampanya / segment kodu süzülerek döner (K-FU10-12) |
@@ -122,7 +123,7 @@ commit'te FU01'e tek satırlık geri işaret notu konur (metin ve yer §18); o s
 - Ayrıntının sıklık bloğundan politika kodu, adı, seçim gerekçesi ve iki neden kodunun çıkması (§3.1, K-FU10-12); sıklık
   bloğunda politikadan yalnız kimlik (`SelectedFrequencyPolicyId`) kalır. Kod ve ad kampanya ya da segment hedefli bir
   politikayı adıyla söyler; `SelectionReason` metni politika kodunu taşır (`VisitFrequencyResolveEngine.cs:285-287`).
-- Çağrısız kampanya denetimi ile `planned_visit_campaign_not_found` kodunun kaldırılması (§3.3, F-8 önerisi — sahip teyidi bekliyor).
+- Çağrısız kampanya denetimi ile `planned_visit_campaign_not_found` kodunun kaldırılması (§3.3, K-FU10-13).
 - Liste süzgecinin kaldırılması ve sözleşmedeki süzgeç listesinin düzeltilmesi (§3.2).
 - Kapıyı koruyan mimari test (§17, AC-11), temsilci eylemlerini sayan test (§17.4, AC-22) ve mobil şekil testinin yeni şekle güncellenmesi (AC-12).
 - Web'in oturum güncellemesinde bu alanları geri göndermesinin kaldırılması ve Web API modelindeki alanın silinmesi; sıklık
@@ -211,7 +212,7 @@ da çağrısız bir denetimi silmektir.
 | Handler | `ListPlannedVisitsHandler` (`ListPlannedVisitsHandler.cs:32-113`) | kampanya süzgeci (`ListPlannedVisitsHandler.cs:83-86`) silinir; kapsam, kiracı ve öteki süzgeçler aynen |
 | Uç | `PlannedVisitsController.List` (`services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/CRM/PlannedVisitsController.cs:32-50`) | `[FromQuery] Guid? campaignId` silinir; `[HasPermission(Perms.Read)]` aynen |
 | Sözleşme | `PlannedVisitSupportedFilters.Current` (`PlannedVisitContract.cs:47-54`) | listeden `campaignId` çıkar; sınıf yorumu ölçülen davranışa düzeltilir ("listede olmayan parametre yok sayılır, listeyi daraltmaz" — §4.2) |
-| Hata kodu (F-8 önerisi) | `PlannedVisitErrorCodes.CampaignNotFound` (`PlannedVisitErrorCodes.cs:27`) | sabit ve `All` içindeki yeri (`PlannedVisitErrorCodes.cs:49`) silinir; `PlannedVisitWriteGuards.ValidateCampaignAsync` (`PlannedVisitWriteGuards.cs:101-116`) ve yalnız onun kullandığı `ICampaignRepository` kurucu bağımlılığı birlikte silinir (gerekçe §3.3) |
+| Hata kodu (K-FU10-13) | `PlannedVisitErrorCodes.CampaignNotFound` (`PlannedVisitErrorCodes.cs:27`) | sabit ve `All` içindeki yeri (`PlannedVisitErrorCodes.cs:49`) silinir; `PlannedVisitWriteGuards.ValidateCampaignAsync` (`PlannedVisitWriteGuards.cs:101-116`) ve yalnız onun kullandığı `ICampaignRepository` kurucu bağımlılığı birlikte silinir (gerekçe §3.3) |
 
 ### 3.3 Değişmeyen (bilerek)
 
@@ -225,13 +226,12 @@ da çağrısız bir denetimi silmektir.
 | `SubmitVisitReportHandler` erteleme kopyası (`SubmitVisitReportHandler.cs:342`, `SubmitVisitReportHandler.cs:347-350`) | kopya `CampaignId`, `Content`, `Selection`'ı taşımaya devam eder (K-FU10-1) |
 | İstek modelleri ve komutlar (`CreatePlannedVisitCommand`, `UpdatePlannedVisitCommand`, `CreatePlanningSessionCommand`, `UpdatePlanningSessionSelectionCommand`) | eski istemci uyumu; değer bugün de yok sayılıyor |
 
-**`planned_visit_campaign_not_found` kodunun kaderi (tur 2 F-8) — ÖNERİ: kaldırılsın; sahip teyidi bekliyor.** Ölçüm
+**`planned_visit_campaign_not_found` kodu kaldırılır (K-FU10-13 — sahip kararı, 2026-12-25; tur 2 F-8).** Ölçüm
 (b0b6c0e02, bütün depo): kod ve denetim yalnız iki üretim dosyasında geçer (sabit, `All`, çağrısız `ValidateCampaignAsync`);
 çağıran, test, Web JS'i, resx ya da (inceleme kaydı dışında) belge yok. İstek değeri WP-VP-2'den beri doğrulanmadığı için kod hiçbir yanıtta oluşamaz,
 ama sözleşme yanıtı onu temsilciye yayımlar ve "kampanya" alanının var olduğunu söyler. Bırakmak V16'yı yeniden bağlama
 kapısını açık tutar; kaldırmanın maliyeti dört test kurucu çağrısıdır (`PlannedVisitRuntimeTests.cs:214`,
-`VwW4FixEExtraProductsTests.cs:354`, `VisitPlanningPhase2Tests.cs:482`, `VisitPlanningPhase2Tests.cs:492`). Sahip "kalsın"
-derse R-14, AC-23, S-35 ve bu satırın Repo Scope kalemleri düşer.
+`VwW4FixEExtraProductsTests.cs:354`, `VisitPlanningPhase2Tests.cs:482`, `VisitPlanningPhase2Tests.cs:492`).
 
 ## 4. Entity Fields
 
@@ -256,7 +256,7 @@ Bu tablo kapalıdır: FU10 bunların dışında hiçbir yanıt alanını eklemez
 | R-11 | aynı | `frequency.selectedPolicyName` | `Frequency.SelectedPolicyName` | P1, P2 |
 | R-12 | aynı | `frequency.selectionReason` | `Frequency.SelectionReason` | P1, P2 |
 | R-13 | aynı | `frequency.reasonCodes[]` içindeki `campaign_context_missing` ve `segment_context_missing` değerleri | `Frequency.ReasonCodes` | P3, P4 |
-| R-14 | `GET api/crm/planned-visits/contract` | `errorCodes[]` içindeki `planned_visit_campaign_not_found` değeri (F-8 önerisi, sahip teyidi bekliyor) | — (sabit) | — |
+| R-14 | `GET api/crm/planned-visits/contract` | `errorCodes[]` içindeki `planned_visit_campaign_not_found` değeri (K-FU10-13) | — (sabit) | — |
 
 **Test tohumları.** G1…G10 birbirinden farklı, rastgele `Guid`'lerdir; planlı ziyarete G1…G5, oturuma G6…G10 yazılır
 (G8 `Provenance.SegmentId`, G9 `Provenance.CampaignId`, G10 `Provenance.StrategyTemplateId` — bugün de dönmeyen alanlar;
@@ -299,7 +299,7 @@ Dilime göre gruplu; ayrıntı §3, §11, §17. Onay kartı ilk 30 dolu satırı
 **DL-1 — CRM sunucu kapısı (çekirdek)**
 - `services/Diten.CrmService/src/Diten.CrmService.Application/Features/PlannedVisit/PlannedVisitModels.cs` (beş DTO'dan dokuz alan, §3.1) + aynı klasörde `PlannedVisitMapper.cs`.
 - `services/Diten.CrmService/src/Diten.CrmService.Application/Features/PlannedVisit/Queries/ListPlannedVisitsQuery.cs` + `Handlers/QueryHandlers/ListPlannedVisitsHandler.cs` (süzgeç silinir).
-- `services/Diten.CrmService/src/Diten.CrmService.Application/Features/PlannedVisit/Contract/PlannedVisitContract.cs` (yalnız `PlannedVisitSupportedFilters`); F-8 önerisi: aynı klasörde `PlannedVisitErrorCodes.cs` ve `Handlers/CommandHandlers/PlannedVisitWriteGuards.cs` (yalnız çağrısız kampanya denetimi).
+- `services/Diten.CrmService/src/Diten.CrmService.Application/Features/PlannedVisit/Contract/PlannedVisitContract.cs` (yalnız `PlannedVisitSupportedFilters`); K-FU10-13: aynı klasörde `PlannedVisitErrorCodes.cs` ve `Handlers/CommandHandlers/PlannedVisitWriteGuards.cs` (yalnız çağrısız kampanya denetimi).
 - `services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/CRM/PlannedVisitsController.cs` (yalnız `List` ucunun `campaignId` parametresi).
 - `services/Diten.CrmService/src/Diten.CrmService.Application/Features/VisitPlanning/VisitPlanningModels.cs` (yalnız `PlanningSessionDto`) + aynı klasörde `PlanningSessionMapper.cs`.
 
@@ -307,7 +307,7 @@ Dilime göre gruplu; ayrıntı §3, §11, §17. Onay kartı ilk 30 dolu satırı
 - Yeni `PlannedVisit/RepVisitProvenanceGateTests.cs` (mimari kapı, AC-9 yansıma, AC-11, AC-14 yansıma, AC-22).
 - Yeni `PlannedVisit/RepVisitProvenanceApiTests.cs` + fabrikası (gerçek CRM host, `DisposableCrmMongod`; AC-1…AC-7, AC-9, AC-10, AC-13, AC-14, AC-20, AC-23).
 - Yeni `PlannedVisit/RepVisitProvenanceHandlerTests.cs` (AC-8, AC-15).
-- Mevcut `VisitPlanning/VisitPlanningTests.cs` — yalnız `The_mobile_planned_visit_contract_only_gains_trailing_fields` yeni şekle (AC-12); F-8 önerisi: üç test dosyasında `PlannedVisitWriteGuards` kurucu çağrısı (§3.3).
+- Mevcut `VisitPlanning/VisitPlanningTests.cs` — yalnız `The_mobile_planned_visit_contract_only_gains_trailing_fields` yeni şekle (AC-12); K-FU10-13: üç test dosyasında `PlannedVisitWriteGuards` kurucu çağrısı (§3.3).
 - FU09 birleştikten sonra: FU09'un `PlannedVisitFu09ListWorkStatusTests.Row_json_properties_are_today_plus_two` beklenen kümesinden `campaignId` çıkar (AC-19).
 
 **DL-2 — Web yankısı ve sıklık kartı (CRM'den önce ya da onunla birlikte dağıtılır, §18)**
@@ -403,7 +403,7 @@ Web vekil uçları sorgu dizesini geçirir (§4.2). Yeni kullanıcı metni yok (
 | `POST` / `PUT api/crm/visit-plan/sessions` gövdesinde aynı üç anahtar | yok sayılır (bugün de) | — |
 
 FU10 yeni doğrulama kuralı ve yeni hata kodu eklemez; oluşamayan `planned_visit_campaign_not_found` kodunu kaldırır (§3.3,
-F-8 önerisi).
+K-FU10-13).
 
 ## 13. Failure Path to Verify
 
@@ -466,7 +466,7 @@ işi yok.
 - [ ] AC-20 (zorunlu) — K-FU10-12: §4.1'in A ve B planları için `GET api/crm/planned-visits/{id}` ham yanıtında `selectedPolicyCode`, `selectedPolicyName`, seçilen politikanın kodu ve adı, `campaign_context_missing` ve `segment_context_missing` geçmez (plan × aranan, 2 × 6 ayrı durum); `frequency` nesnesinin özellik kümesi tam olarak §4.1'deki yedi alandır (`selectionReason` yok; onay bloğunun `consent.selectionReason` alanı aynen durur); `selectedFrequencyPolicyId`, `frequencyStatus`, `requiredVisitCount`, `periodType` ve öteki neden kodları (`frequency_policy_resolved`, `policy_selected_by_priority`) dolu döner; okumadan SONRA saklanan `Frequency` bloğu kod, ad, gerekçe ve bütün neden kodlarını aynen taşır (S-28, S-29, S-30, S-31).
 - [ ] AC-21 (zorunlu) — Web sıklık kartı: `Views/CRM/PlannedVisits/Details.cshtml` metninde `SelectedPolicyName` geçmez, sayı × dönem satırı `frequency.RequiredVisitCount` koşulunun içindedir; `typeof(PlannedVisitFrequencyApiModel).GetProperty("SelectedPolicyName")` `null` (S-32).
 - [ ] AC-22 (zorunlu) — Temsilci eylem sayımı (tur 2 F-3): test, CRM API derlemesindeki bütün denetleyici eylemlerini yansımayla sayar; `[HasPermission]` anahtarlarının hepsi §17.4 anahtar listesinde olan ya da hiç `[HasPermission]` taşımayan her eylem ya §17.4 eylem eşlemesinde ya da gerekçeli dışlama listesindedir, yoksa kırmızı; eşlemedeki her isteğin `IRequest<Response<T>>` türünden okunan `T`'si (koleksiyonsa öğesi) §17.3 kök listesindedir; iki liste de paketle birebirdir ve kodda karşılığı olmayan satır kırmızıdır (S-33, S-34).
-- [ ] AC-23 (zorunlu; F-8 önerisi, sahip teyidi bekliyor) — `GET api/crm/planned-visits/contract` yanıtının `errorCodes` listesinde `campaign` geçen kod yoktur, öteki kodlar bugünkü sırayla durur; `PlannedVisitWriteGuards` kurucusu `ICampaignRepository` almaz (S-35).
+- [ ] AC-23 (zorunlu; K-FU10-13 — sahip kararı, 2026-12-25) — `GET api/crm/planned-visits/contract` yanıtının `errorCodes` listesinde `campaign` geçen kod yoktur, öteki kodlar bugünkü sırayla durur; `PlannedVisitWriteGuards` kurucusu `ICampaignRepository` almaz (S-35).
 
 ## 17. Test Expectations
 
@@ -514,7 +514,7 @@ dış HTTP okuyucuları her zaman başarılı dönen sahte), `PlannedVisit/RepVi
 | S-32 | Kartın koşulunu politika adında bırakmak ya da model alanını geri koymak | `RepVisitProvenanceWebTests.Frequency_card_draws_the_count_without_a_policy_name` + `.Planned_visit_frequency_model_has_no_policy_name` (AC-21) |
 | S-33 | Yeni uç eklemek: `VisitPlanningController`'a `crm.visit-plan.read` anahtarlı (ya da hiç `[HasPermission]` taşımayan) bir `GET` eylemi; aynı eylemi yeni bir denetleyicide denemek | `RepVisitProvenanceGateTests.Every_rep_reachable_action_is_mapped_or_excluded` (AC-22) |
 | S-34 | Eşlenen bir isteğin yanıt türünü kök listesinde olmayan bir DTO'ya çevirmek; dışlama listesine satır eklemek ya da eşlemeden satır silmek | `RepVisitProvenanceGateTests.Mapped_requests_return_root_types` + `.Action_lists_are_exactly_the_pack_lists` (AC-22) |
-| S-35 | `planned_visit_campaign_not_found` kodunu sözleşmede ya da çağrısız denetimi kodda bırakmak (F-8 önerisi) | `RepVisitProvenanceApiTests.Contract_error_codes_name_no_campaign` + `RepVisitProvenanceGateTests.Write_guards_take_no_campaign_repository` (AC-23) |
+| S-35 | `planned_visit_campaign_not_found` kodunu sözleşmede ya da çağrısız denetimi kodda bırakmak (K-FU10-13) | `RepVisitProvenanceApiTests.Contract_error_codes_name_no_campaign` + `RepVisitProvenanceGateTests.Write_guards_take_no_campaign_repository` (AC-23) |
 | S-36 | Bir kök DTO'ya `Guid? StrategyId`, `string? StrategyCode` ya da `string? StrategyName` eklemek (her biri ayrı deneme) | `RepVisitProvenanceGateTests.Rep_facing_dtos_carry_no_provenance_names(root)` (AC-11; eski `Strategy` + `Template` kuralı bunları geçirirdi — tur 2 F-7) |
 
 ### 17.2 Diğer testler
@@ -628,8 +628,8 @@ denetleyicisinde, 57'si dışlanan on dört denetleyicide.
   teyit edildi; segment kimliği görünmez, segment seçilmez, segmentle süzülmez — §1, §2, §17.3.
 - [x] **K-FU10-12 (kapalı — Beste, 2026-12-25; tur 2 F-1):** ayrıntının `frequency` bloğundan politika kodu, adı, seçim
   gerekçesi ve iki neden kodu herkes için çıkar; saklanan veri değişmez — §3.1, R-10…R-13, AC-20, AC-21.
-- [ ] **F-8 önerisi — sahip teyidi bekliyor:** `planned_visit_campaign_not_found` kodu ve çağrısız kampanya denetimi
-  kaldırılsın (§3.3; R-14, AC-23, S-35).
+- [x] **K-FU10-13 (kapalı — Beste, 2026-12-25; tur 2 F-8):** hiç kullanılmayan `planned_visit_campaign_not_found` kodu ve
+  çağrısız denetim kaldırılır (§3.3; R-14, AC-23, S-35); K-FU10-12'nin neden kodları da temsilciden gizlenir (R-13, AC-20).
 - [ ] **FU01 geri işaret notu (K-FU10-10) — `ready-for-dev` şartı.** `status: ready-for-dev` yapan commit, AYNI commit'te
   `execution/domains/commercial-suite/module-packs/MOD-0155-FU01-visit-planning-planned-visit.md`'ye başlık satırının
   (`# MOD-0155-FU01 — Visit Planning / Planned Visit`, bugün FU01:37) hemen altına tek satır ekler; FU01 için `git diff`
@@ -676,6 +676,7 @@ denetleyicisinde, 57'si dışlanan on dört denetleyicide.
   | K-FU10-10 | FU01'in eksik dört yeri §1.1'e; FU10 `ready-for-dev` commit'inde FU01'e tek satırlık geri işaret notu | §1.1, §5, §18 |
   | K-FU10-11 | segment adı yalnız bilgi rozeti (`SegmentBadges`, `WorkspaceVisitDto.Badges`; K-4 teyidi); kimlik yok, seçim yok, süzme yok | §1, §2, §17.3 |
   | K-FU10-12 | ayrıntının `frequency` bloğundan politika kodu, adı, seçim gerekçesi ve iki neden kodu çıkar; saklama aynen; Web kartı ziyaret sayısına bağlanır | §2, §3.1, §3.3, §4.1, §11, AC-20, AC-21, Mobil notu |
+  | K-FU10-13 | hiç kullanılmayan `planned_visit_campaign_not_found` kodu ve çağrısız denetim kaldırılır; K-FU10-12'nin neden kodları da temsilciden gizlenir | §1.1, §2, §3.2, §3.3, R-13, R-14, AC-20, AC-23, S-35 |
 
 - **Bağımsız inceleme sonrası tur (CT-APR-02 kaydı `docs/records/reviews/MOD-0155-FU10/2026-12-08-a0666289.md`, sürüm
   a0666289, KOŞULLU) — bulgu → kapanış:**
@@ -701,7 +702,7 @@ denetleyicisinde, 57'si dışlanan on dört denetleyicide.
   | F-5 | DÜŞÜK | birleşme izi ve bütün satır atıfları b0b6c0e02'den yeniden ölçüldü | başlık bandı, aşağıdaki madde, atıf satırları |
   | F-6 | DÜŞÜK | §1'e kapının Knowledge okumasını kapsamadığı yazıldı; backlog satırını, sahibini ve tarihini CT ekler | §1, §20, Handoff |
   | F-7 | DÜŞÜK | `Strategy` / `Strategies` tek başına yakalanır; istisna gerekmedi (157 tür tarandı) | AC-11, §17.3, S-36 |
-  | F-8 | DÜŞÜK | öneri: kod ve çağrısız denetim kaldırılır — sahip teyidi bekliyor | §1.1, §2, §3.2, §3.3, R-14, AC-23, S-35 |
+  | F-8 | DÜŞÜK | K-FU10-13 (sahip kararı, 2026-12-25): kod ve çağrısız denetim kaldırılır | §1.1, §2, §3.2, §3.3, R-14, AC-23, S-35 |
 
 - **Birleşme izi (b0b6c0e02'de ölçüldü).** Paketin bütün commit'leri main'de: 20324f8a2 PR #514 (cbc9db603, 2026-12-08);
   15b555ad4, 564b75948 ve 6772cac85 PR #522 (f5f036a9f, 2026-12-10). Rol belgesindeki `crm.territory.read` satırı PR #508
@@ -777,7 +778,7 @@ sorgu parametresi, bir sözleşme listesi). Web'in oturum güncellemesi gövdesi
 | — (yeni komut yok) | — | — | — | — | — |
 | `UpdatePlanningSessionSelectionCommand` (mevcut, dokunulmaz; yalnız Web gövdesi küçülür) | değişmez | PlanningSession | değişmez (defterde borç satırı `Diten.CrmService.md:207`, aynen) | değişmez | — |
 
-**Defter ve test etkisi.** Defterde satır değişmez (eklenen, silinen yok); `AuditTrailStandardTests.cs:65` CRM `Debt`
+**Defter ve test etkisi.** Defterde satır değişmez (eklenen, silinen yok); `AuditTrailStandardTests.cs:68` CRM `Debt`
 FU10'dan etkilenmez (birleşme günündeki değer — FU08 / FU06 / FU09 düşürdükten sonraki değer — aynen); `Exceptions: 0`
 aynen; yeni iz ve istisna satırı yok (AC-18). Denetim kayıtlarının içeriği de değişmez: köken kimlikleri zaten merkezi
 kayda yazılmıyor ve FU10 kayda alan eklemez.
@@ -803,8 +804,7 @@ kayda yazılmıyor ve FU10 kayda alan eklemez.
    yokken ayrıştırma hata verir. En temizi alanları DTO'dan silmek: 2026-10-08 raporunuza göre üç kimlik yalnız
    ayrıştırılıyor, gösterilmiyor ve gönderilmiyor (`ANDROID-REPORT-2026-10-08.md:86`); `frequency` alanları için ölçüm yok.
 3. **Liste süzgeci.** `?campaignId=` artık süzmez; gönderilirse yok sayılır (400 değil). `GET api/crm/planned-visits/contract`
-   `supportedFilters` listesinde artık `campaignId`, `errorCodes` listesinde `planned_visit_campaign_not_found` yok (ikincisi
-   sahip teyidi bekliyor).
+   `supportedFilters` listesinde artık `campaignId`, `errorCodes` listesinde `planned_visit_campaign_not_found` yok.
 4. **İstekler.** Oluşturma / güncelleme ve oturum isteklerinde bu üç anahtarı göndermeyin; gönderilirse bugünkü gibi yok
    sayılır (hata yok).
 5. **Sizden istenen teyit (K-FU10-4):** (a) Android'in bugünkü sürümünde 1. maddedeki alanlar nullable ve varsayılanlı mı,
@@ -832,8 +832,7 @@ kayda yazılmıyor ve FU10 kayda alan eklemez.
 
 - **Sıradaki adım:** CT-APR-02 bağımsız inceleme (yazandan ayrı oturum) → CT-APR-01 onay satırı → `ready-for-dev` sahip
   kararı.
-- **Beste'ye:** bekleyen tek teyit F-8 önerisi (§3.3: hata kodu ve çağrısız denetim kaldırılsın mı). K-FU10-1…K-FU10-12
-  kapalı. §19'daki "paketin doldurduğu boşluklar" yeniden incelemede denetlenir; itiraz bulgu olarak sahip kararına gelir.
+- **Beste'ye:** bekleyen karar sorusu yok; K-FU10-1…K-FU10-13 kapalı. §19'daki "paketin doldurduğu boşluklar" yeniden incelemede denetlenir; itiraz bulgu olarak sahip kararına gelir.
 - **İnceleme:** tur 1 (a0666289) ve tur 2 (5020aa12) KOŞULLU; bulguların kapanışı §19 tablolarında; bu sürüm yeniden inceleme
   ister.
 - **CT'ye:** MOD-0162 takip paketinin kimliği `verify_module_id` ile (K-FU10-9) ve backlog satırı, sahibi, tarihi (tur 2 F-6);

@@ -1,9 +1,9 @@
 ---
 status: kayıt — sahip kararları alındı (Beste, 2026-12-08 ve 2026-12-25); bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-08 (K-FU10-1…10), 2026-12-25 (K-FU10-11…12)
+decided: 2026-12-08 (K-FU10-1…10), 2026-12-25 (K-FU10-11…13)
 module: MOD-0155
 work_packages: MOD-0155-FU10 (Rep Visit Provenance Gate — temsilci kampanya / oyun kökenini görmez) — taslak paket
-decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur), K-FU10-9…K-FU10-10 (kapalı, üçüncü tur) — 2026-12-08; K-FU10-11…K-FU10-12 (kapalı, dördüncü tur) — 2026-12-25
+decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur), K-FU10-9…K-FU10-10 (kapalı, üçüncü tur) — 2026-12-08; K-FU10-11…K-FU10-13 (kapalı, dördüncü tur) — 2026-12-25
 ---
 
 # MOD-0155-FU10 — sahip kararları (2026-12-08, 2026-12-25)
@@ -57,13 +57,14 @@ kararı istedi; F-2, F-3, F-5, F-6 paket yazarına / CT'ye düşer ("diğerleri 
 
 ## Dördüncü tur — bağımsız inceleme tur 2 sonrası (Beste, 2026-12-25)
 
-Kaynak: CT-APR-02 inceleme kaydı `docs/records/reviews/MOD-0155-FU10/2026-12-25-5020aa12.md` (KOŞULLU) — F-1 ve F-2 sahip
+Kaynak: CT-APR-02 inceleme kaydı `docs/records/reviews/MOD-0155-FU10/2026-12-25-5020aa12.md` (KOŞULLU) — F-1, F-2 ve F-8 sahip
 kararı istedi.
 
 | Kimlik | Karar |
 |---|---|
 | K-FU10-11 (F-2) | Segment adı temsilciye yalnız bilgi rozeti olarak döner (`SegmentBadges`, `WorkspaceVisitDto.Badges`); K-4 teyit edildi. Temsilci segment kimliğini görmez, segment seçmez ve segmentle süzmez. |
 | K-FU10-12 (F-1) | `GET api/crm/planned-visits/{id}` yanıtının `frequency` bloğundan `selectedPolicyCode`, `selectedPolicyName` ve `selectionReason` herkes için çıkar; `reasonCodes` içinden `campaign_context_missing` ve `segment_context_missing` süzülür. Sıklık durumu, politika kimliği, sıklık türü, ziyaret sayısı, dönem, öteki neden kodları ve çözüm zamanı kalır. Saklanan veri değişmez. |
+| K-FU10-13 (F-8) | Hiç kullanılmayan `planned_visit_campaign_not_found` kodu ve çağrısız denetim kaldırılır; K-FU10-12'nin neden kodları da temsilciden gizlenir. |
 
 ## Kapının bağlayıcılığı
 
