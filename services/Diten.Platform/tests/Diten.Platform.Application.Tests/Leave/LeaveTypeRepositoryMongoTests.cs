@@ -132,6 +132,11 @@ public sealed class LeaveTypeRepositoryMongoTests
         Assert.False(await UpdateAsync(_tenant, second, expectedVersion: 1));
         Assert.False(await UpdateAsync(_tenant, second, expectedVersion: 2)); // the row in hand was read at 1
 
+        // The other way round: a fresh row in hand does not excuse an old version from the caller.
+        var fresh = (await Repository(_tenant).GetByIdAsync(type.Id))!;
+        fresh.LabelText = "Third";
+        Assert.False(await UpdateAsync(_tenant, fresh, expectedVersion: 1));
+
         var stored = await Stored.Find(x => x.Id == type.Id).SingleAsync();
         Assert.Equal(("First", 2), (stored.LabelText, stored.Version));
     }
