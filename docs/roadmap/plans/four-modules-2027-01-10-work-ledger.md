@@ -332,3 +332,5 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 27. **Çalışan paketi sürüm 8 (`200ee8f0…`) son incelemede UYGUN; DL-1 v0.7 UYGUN** (25 Aralık; derleme ve test koşulmadı). İki «onayla» bekleniyor, hedef 26 Aralık akşamı. Açık düşük: F-60 (uyarı, DL-1 iş metnine eklenir), F-61.
     DL-1 v0.7'nin boş alanları onaydan sonra dolar; dolunca kapı biçiminde yeni inceleme kaydı gerekir.
 28. İkinci onaylayandan bir şey gerektiğinde sahibe iletilecek hazır metin verilir; bekleyen onaylar her raporda hatırlatılır (sahip isteği, 25 Aralık).
+29. **İkinci onay yalnız kritik pakette** (sahip kararı, 25 Aralık): ikinci onaylayan yalnız gerçekten inceleyeceği kritik paketi onaylar; PR'ları o onaylar (açan onaylayamaz); kalan paketlerde sahibin «onayla»sı yeter. Kritik sayılan: Çalışan sürüm 8. İzin sürüm 16'da yalnız sahip.
+    **Açık engel:** `scripts/pack_approval.py` HIGH pakette yazan ile onaylayanın farklı kişi olmasını ister; İzin sürüm 16 HIGH ölçülüyor (ölçüldü). Önerilen yol: ikinci onaylayanın kendi yazısıyla bir kerelik genel sözü. O söz gelmeden onun adına satır yazılmaz; araç ve kural değiştirilmedi.
