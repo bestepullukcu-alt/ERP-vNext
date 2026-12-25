@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dört modül planı</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--ink:#22303c;--mut:#5d6b78;--line:#dfe4e9;--ok:#1d7a4d;--run:#9a5b00;--wait:#5d6b78;--you:#6b3fc4}
+@media(prefers-color-scheme:dark){:root{--bg:#14191e;--card:#1c232a;--ink:#e6ebef;--mut:#a3b0bc;--line:#303a44;--ok:#62cf9a;--run:#f0b45c;--wait:#a3b0bc;--you:#bb9df5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:28px 18px 60px}h1{font-size:27px;margin:0 0 4px}h2{font-size:19px;margin:34px 0 10px}
+p{margin:6px 0}.mut{color:var(--mut)}.now{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:18px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+tr:first-child th{border-top:0}th{font-size:14px;color:var(--mut);font-weight:600}td.d{white-space:nowrap}
+.s{font-weight:600;white-space:nowrap}.ok{color:var(--ok)}.run{color:var(--run)}.wait{color:var(--wait)}.you{color:var(--you)}
+ol{margin:0;padding-left:22px}li{margin:7px 0}
+</style></head><body><main>
+<h1>Dört modül planı</h1>
+<p class="mut" id="upd"></p>
+<div class="now"><p><b>Hedef:</b> kod 6 Ocak'ta biter, 8 Ocak'ta canlıya çıkar, 11 Ocak'ta sunulur.</p>
+<p id="now"></p></div>
+
+<h2>Sizden beklenenler</h2><div class="now"><ol id="you"></ol></div>
+<h2>Modüller ne durumda</h2><div class="wrap"><table id="mod"></table></div>
+<h2>İş sırası: plan ve gerçekleşen</h2><div class="wrap"><table id="plan"></table></div>
+<p class="mut">Tahmini tarihler ilk plandır ve değiştirilmez. İş ilerledikçe "Gerçek" sütunu dolar, sonunda ne kadar uyduğumuza bakarız.</p>
+<h2>Nerede, kim, ne ile</h2><div class="wrap"><table id="who"></table></div>
+<h2>10 Ocak'ta olmayacaklar</h2><div class="now"><ol id="no"></ol></div>
+<h2>Tarihi kaydırabilecekler</h2><div class="now"><ol id="risk"></ol></div>
+</main><script>
+// Güncelleme: yalnız bu bölümdeki veriler değişir.
+const D={
+upd:"Son güncelleme: 25 Aralık 2026, 10:00",
+now:"<b>Şu an:</b> Çalışan paketi onaylandı. İlk kod işinin dalı açıldı, başlatma denetimi sürüyor; kod henüz yazılmadı. Windows'ta kurulum başladı.",
+you:["<b>Bugün:</b> Windows yeniden başlayınca oradaki sohbete \"devam\" yazın. Bitince raporunu bu sohbete yapıştırın.",
+"<b>Bugün:</b> Beste'ye 4 Ocak'a yetişmesi gereken iki işin mesajını gönderin.",
+"<b>27 Aralık sabahı:</b> Toplantı güvenliği ve başka modüllerdeki küçük izinler. Tek tek soracağım.",
+"<b>27 Aralık:</b> Toplantı kararları. İsterseniz önce Codex'e sorun.",
+"<b>28 Aralık:</b> Zaman Çizelgesi'nin yedi kararı ve günlük çalışma süreniz.",
+"<b>29 Aralık sabahı:</b> Onay motoru ve servis kimliği paketlerinin onayı. Geciken her gün bitişi bir gün kaydırır.",
+"<b>30 Aralık – 5 Ocak:</b> Kalan paketlerin onayları. Günü gelince soracağım."],
+mod:[["Modül","Yapıldı","Sırada","Durum"],
+["Çalışan","Prototip, paket, iki onay, ilk dört işin metni","İlk kod işi",["run","Başlatılıyor"]],
+["Toplantı","Prototip, karşılaştırma, dört güvenlik işinin metni","Kararlar, sonra güvenlik kodu",["you","Sizi bekliyor"]],
+["Zaman Çizelgesi","Prototip, paket eki","Yedi karar, sonra kod",["you","Sizi bekliyor"]],
+["İzin","Prototip, paket","Sunumda prototip, kod 11 Ocak'tan sonra",["wait","Sonra"]]],
+plan:[["İş","Nerede","Tahmini başlangıç","Tahmini bitiş","Gerçek","Durum"],
+["Windows kurulumu ve ölçümü","Windows","25 Ara","26 Ara","25 Ara –",["run","Sürüyor"]],
+["Çalışan: taslak kayıt","İlk iş Mac, sonrası Windows","27 Ara","29 Ara","",["run","Başlatılıyor"]],
+["Küçük izin ve saat dilimi işleri","Windows","27 Ara","27 Ara","",["wait","Bekliyor"]],
+["Toplantı güvenliği, dört iş","Windows","27 Ara","28 Ara","",["you","Onayınız gerekli"]],
+["Onay motoru ve servis kimlikleri","Windows","29 Ara","31 Ara","",["you","Onayınız gerekli"]],
+["Toplantı düzeltmeleri","Windows","30 Ara","4 Oca","",["you","Kararlar gerekli"]],
+["Çalışan: onay, numara, aktifleşme","Windows","2 Oca","5 Oca","",["wait","Bekliyor"]],
+["Zaman Çizelgesi iyileştirmeleri","Windows","2 Oca","5 Oca","",["you","Kararlar gerekli"]],
+["Son koruma işi, kod biter","Windows","6 Oca","6 Oca","",["wait","Bekliyor"]],
+["Birleştirme ve toplu deneme","Mac ve Windows","7 Oca","7 Oca","",["wait","Bekliyor"]],
+["Canlıya çıkış","Siz ve Beste","8 Oca","8 Oca","",["wait","Bekliyor"]],
+["Veri girişi ve deneme","Siz ve İK","9 Oca","10 Oca","",["wait","Bekliyor"]],
+["Sunum","Siz","11 Oca","11 Oca","",["wait","Bekliyor"]]],
+who:[["Ne","Kim","Nasıl"],
+["Bu Mac","Ben","Plan, belge, kontrol ve ilk kod işi. İşlerin metnini ben veririm, sizin taşımanız gerekmez."],
+["Windows bilgisayarı","Oradaki sohbet","Uzun kod ve test işleri. Metni ben hazırlarım, siz yapıştırırsınız. İki bilgisayarda Remote Control açılırsa doğrudan göndermeyi denerim."],
+["Her kod işi","Üç ayrı adım","Bir ajan yazar ve test eder, başka bir ajan denetler, sonra ana koda almak için size sorarım."]],
+no:["İzin'in çalışan ekranları. Yalnız prototip gösterilir.","Çalışanları toplu yükleme. Herkes tek tek girilir, ikinci kişi onaylar.","Toplantıda karşı tarafın dolu saatini görme, saat önerme ve Meet bağlantısını sistemin üretmesi.","İzin gününün çizelgede görünmesi."],
+risk:["Onayların gecikmesi. Planda boş gün yok.","Kimlik tarafının işinin 4 Ocak'a yetişmemesi.","Windows'un yavaş ya da sorunlu çıkması.","Yeni takvim ayrıca denetlenmedi, bütün süreler tahmindir."]};
+const $=i=>document.getElementById(i);$("upd").textContent=D.upd;$("now").innerHTML=D.now;
+for(const k of["you","no","risk"])$(k).innerHTML=D[k].map(x=>`<li>${x}</li>`).join("");
+for(const k of["mod","plan","who"])$(k).innerHTML=D[k].map((r,i)=>"<tr>"+r.map((c,j)=>i?(Array.isArray(c)?`<td class="s ${c[0]}">${c[1]}</td>`:`<td${k=="plan"&&j>1?' class="d"':""}>${c}</td>`):`<th scope="col">${c}</th>`).join("")+"</tr>").join("");
+</script></body></html>
