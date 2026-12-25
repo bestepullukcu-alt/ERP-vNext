@@ -1029,10 +1029,10 @@ anahtarı yok) üzerinden okunur/yazılır; ikisi birlikte ya da hiç, başlang�
   kalan `remainingMinutes` olarak döner. Plan asla başlatmaz (Open/Planned → Planned). Yanıt artık **200 + gövde**
   (`PlanTaskItemResultDto`: kaydedilen gün/blok, `remainingMinutes`, `truncated`, `warnings[]`); gün planı body'si
   tek başına eskisi gibi çalışır.
+  Blok planında saat dilimi okunamazsa 503 döner ve hiçbir şey yazılmaz. Gün planı saat dilimi kullanmaz, etkilenmez.
 - **A — unplan.** `POST api/v1/tasks/{id}/unplan` (ve Görev Merkezi eylemi `unplan`): gün + blok temizlenir,
   Planned → Open; yalnız Planned'dan (aksi halde 409 `TASK_UNPLAN_NOT_ALLOWED`). Geçiş kaydı yeni tür
   `Unplanned` / tel kodu `unplanned` (WCN `ACTIVITY_EVENT_CODES` + `AuditEventUnplanned` 7 dil).
-  Blok planında saat dilimi okunamazsa 503 döner ve hiçbir şey yazılmaz. Gün planı saat dilimi kullanmaz, etkilenmez.
 - **B — kim planlar (BL-449).** `plan` ve `unplan` yalnız `AssigneeUserId == çağıran`; talep sahibi dahil başkası
   403 `TASK_PLAN_NOT_HOLDER`. Projeksiyon aynı kuralı söyler: talep sahibinin (Başlattıklarım / Ekibim) satırında
   `plan` yoktur. BL-361'in "tutan veya talep sahibi" kuralı bu fiil için geri alınmıştır.
@@ -1082,17 +1082,18 @@ anahtarı yok) üzerinden okunur/yazılır; ikisi birlikte ya da hiç, başlang�
 çevrildi (`TaskOutboxTests`, `TaskTeamScopeTests`, `TaskLifecycleAuthorityHttpTests`), WCN golden fikstürü
 (`task-provider-review-meeting-matrix.json`) talep sahibi satırlarından `plan` düşürülerek yeniden üretildi.
 
-## 23. Şirket başına saat dilimi (Ö-11, D2 ve D4)
+## 23. Şirket başına saat dilimi (Ö-11)
 
-Kapsam: madde D'deki dikiş kişinin şirketinin saatini kullanır. Ayar alanı, uç ve ekran MOD-0280-FU01 DL-11'dedir (§5.6) ve
+Sahip 2026-12-25'te onayladı (iş defteri madde 126); ikinci onaylayanın onayı onay kaydındadır. Kapsam: madde D'deki dikiş kişinin şirketinin saatini kullanır. Ayar alanı, uç ve ekran MOD-0280-FU01 DL-11'dedir (§5.6) ve
 önce yazılır. Yazılmış `PlannedStartAt` ve `PlannedDate` değerleri yeniden yazılmaz. Dayanak: `docs/roadmap/plans/four-modules-prereq-drafts/o11-company-time-zone.md`.
 
 ### Sözleşme
 
-- `WorkingHoursResult` yalnız **ekleme** alır [öneri]: `ZoneSource` = `LegalEntity`, `TenantSetting`, `TenantDefault`, `UtcFallback`, `Unreadable`. "Okunamadı"da `TimeZone` yine doludur (kiracınınki), ama gün yazan hiçbir çağıran onu kullanmaz.
+- `WorkingHoursResult` yalnız **ekleme** alır: `ZoneSource` = `LegalEntity`, `TenantSetting`, `TenantDefault`, `UtcFallback`, `Unreadable`. "Okunamadı"da `TimeZone` yine doludur (kiracınınki), ama gün yazan hiçbir çağıran onu kullanmaz.
 - Çözüm sırası **tek ortak sınıftadır**; sağlayıcı ve Ö-5 onu çağırır.
 - Tekli soru: +1 okuma. Çoklu soru: kişi sayısından bağımsız **tek** ayar sorgusu. Önbellek yok.
 - Koltuğu, birimi ya da ayarı olmayan kişi kiracının saatini alır. `Guid.Empty` sorusu (haftalık hatırlatma) kiracının saatinde kalır.
+- **503 metni:** yeni hata kodu ve çeviri açılmaz. Takvim var olan "takvim yüklenemedi" metnini, blok planı var olan genel hata metnini gösterir; plan yazılmadığı için kullanıcı yeniden dener.
 - Tatil ülkesi **değişmez**; ayrı iştir (Ö-11 D5).
 - **Ö-5:** `GET /api/internal/tenants/{tenantId}/time-zone?legalEntityId={id}`, `X-Internal-Api-Key`. 200 ve `source` (`legal-entity`, `tenant-setting`, `tenant-default`, `utc-fallback`); değeri olmayan ya da bilinmeyen şirkette kiracının saati; okunamadıysa 503; bilinmeyen kiracı 404; anahtarsız 401.
 
@@ -1111,7 +1112,7 @@ Takvim ekranı, `MeetingWorkItemProvider`, `TaskRecurrenceSchedule` ve `ocelot.j
 
 ### Kabul ve sabotaj
 
-D2 ve D4 ölçütlerinin **tek kaynağı** bu tablodur; ana taslak yalnız buraya bağlanır (F-14).
+D2 ve D4 ölçütlerinin **tek kaynağı** bu tablodur.
 
 | Ölçüt | Bozma testi → kırmızı |
 |---|---|
@@ -1130,4 +1131,13 @@ Kiracı saati D2-1 ve D2-2'de UTC olmalıdır; İstanbul olursa "şirket basama�
 
 ### Saat
 
-D2: 2–3. D4: 0,5–1 (Ö-5'in kendi 1–1,5 saati hariç). **Bu ek: 2,5–4 saat.** İnceleme payı yoktur.
+D2: 2–3. D4: 0,5–1 (Ö-5'in kendi 1–1,5 saati hariç). **Toplam: 2,5–4 saat** (tahmin, inceleme payı hariç).
+
+## 24. Teslim dilimleri
+
+| dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP | durum |
+|---|---|---|---|---|---|---|
+| DL-1 | Kiracı saatini şirketle birlikte veren iç uç ve ortak çözüm sınıfı (Ö-5 ve D4; MOD-0280-FU01 DL-11'in ayar alanına dayanır; D4-1 ve D4-2 bozma testleri koşulur) | Şirket başına saat dilimi (Ö-11) | E4 | plan kimliği yok | plan satırı yok | başlamadı |
+| DL-2 | Çalışma saati dikişi kişinin şirketini kullanır (D2; DL-1'e ve MOD-0280-FU01 DL-11'in ayar alanına dayanır; D2-1…D2-8 bozma testleri koşulur) | Şirket başına saat dilimi (Ö-11), Kişisel plan bloğu (takvim) — WP-TASK-CALENDAR-ENGINE-01 (owner-approved 2026-09-29) | E4 | plan kimliği yok | plan satırı yok | başlamadı |
+
+Bu tablo yalnız §23'ün işlerini böler; §1–§22'nin önceki teslimleri kendi bölümlerindedir ve yeniden açılmaz.
