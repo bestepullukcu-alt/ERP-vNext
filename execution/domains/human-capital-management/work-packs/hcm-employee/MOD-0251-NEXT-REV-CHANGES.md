@@ -2,7 +2,8 @@
 
 > Onaylanacak metin: `execution/domains/human-capital-management/module-packs/MOD-0251-core-hr-employee-master.md`
 > sha256: `200ee8f061617618718fe8aec30e901b0027429378b79432a1cf7b6883e4c050`
-> **Onay bekliyor.** Taslağın incelemesi KOŞULLU çıktı; on bulgusu işlendi. Bu metnin son incelemesi henüz yapılmadı.
+> **Onay bekliyor.** Son bağımsız inceleme (25 Aralık): **UYGUN**, `docs/records/reviews/MOD-0251/2026-12-25-200ee8f0.md`. Derleme ve test koşulmadı; henüz kod yok.
+> İki düşük bulgu açık, onayı engellemez: F-60 (anahtar yenileme ayarı kapalı unutulursa uyarı çıksın; ilk parçanın iş metnine eklenecek) ve F-61 (sayım adımı iki belgede eksik).
 
 **Kısaca.** Ayşe'nin doğum tarihi, kişisel e-postası ve telefonu veritabanında şifreli durur; veritabanını ele geçiren kişi okuyamaz. İK aynı doğum tarihini yazınca sistem Ayşe'yi yine bulur.
 
@@ -52,5 +53,5 @@
 
 ## Sizden beklenen
 
-1. **«onayla» (iki onaylayan):** son inceleme bitince, yukarıdaki sha256 için.
+1. **«onayla» (iki onaylayan):** yukarıdaki sha256 için; son inceleme UYGUN.
 2. **A-18 (sahip):** canlı anahtarı kim üretir ve saklar? Öneri: yayın sorumlusu üretir; ikinci kopya parola kasasında, iki kişinin erişimiyle; yılda bir ve sızıntı şüphesinde hemen değişir. Kod yazımını bekletmez, canlıya çıkışı bekletir.

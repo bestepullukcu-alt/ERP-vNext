@@ -329,3 +329,6 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 26. **Üçüncü hat: evet** (sahip «Evet, açılsın», 25 Aralık). İzin, 29 Aralık'ta Windows'ta ayrı bir kod sohbetinde, yalnız deneme verisiyle yazılır. İki işçi sınırına (S-99/S-117) yalnız bu iş için istisnadır; 1, 11 ve 14. kararların İzin'i erteleyen kısmı buna göre değişir.
     Koşullar: (1) sürüm 16'ya 28 Aralık akşamına dek iki «onayla»; (2) o akşam Çalışan ve Toplantı plandan geride değil; (3) Çalışan bir gün geri kalırsa İzin durur, sunumda prototip; (4) ayrı dal, canlıya açılmaz, 7 Ocak birleştirmesine girmez.
     Ağır test aynı anda en çok iki. Bu söz sürüm 16'nın «onayla»sı değildir; gerçek kullanım için gün sözü yoktur.
+27. **Çalışan paketi sürüm 8 (`200ee8f0…`) son incelemede UYGUN; DL-1 v0.7 UYGUN** (25 Aralık; derleme ve test koşulmadı). İki «onayla» bekleniyor, hedef 26 Aralık akşamı. Açık düşük: F-60 (uyarı, DL-1 iş metnine eklenir), F-61.
+    DL-1 v0.7'nin boş alanları onaydan sonra dolar; dolunca kapı biçiminde yeni inceleme kaydı gerekir.
+28. İkinci onaylayandan bir şey gerektiğinde sahibe iletilecek hazır metin verilir; bekleyen onaylar her raporda hatırlatılır (sahip isteği, 25 Aralık).
