@@ -1,3 +1,5 @@
+using Diten.AuthService.Application.Tests.Testing;
+using Diten.AuthService.Application.Features.SessionRevocation;
 using System.Security.Claims;
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
@@ -270,7 +272,10 @@ public sealed class PlatformRoleConvergenceAtMintTests
                     new RefreshRows(existing),
                     new UnresolvedTenantContext(),
                     new RecordStatus(record),
-                    NullLogger<RefreshTokenCommandHandler>.Instance)
+                    NullLogger<RefreshTokenCommandHandler>.Instance,
+                    new InMemoryTokenRevocations(),
+                    NoSessionRevocationProbe.Instance,
+                    TimeProvider.System)
                 .Handle(new RefreshTokenCommand("old-access-token", RawRefreshToken, "127.0.0.1", "test-agent"), CancellationToken.None);
         }
     }
