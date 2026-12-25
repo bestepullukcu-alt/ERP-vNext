@@ -184,6 +184,20 @@ kimseye sorulmadan gider. Sahip değişiklik istemedi.
   ataması olmayan temsilci kiracının bütün hesaplarını, `crm.account.read-all` taşıyan başka ülkenin eczanesini görür (0168-FU02 §4.3.1). Ayrı işle
   düzeltilir; bu paketlerin dilimlerini durdurmaz.
 
+### Kodlama notları (CT kararı; tur 4 bulguları, paketler değişmeden)
+
+FU03 rev 8 (`4eeeb3a5`, UYGUN) ve 0168-FU02 rev 8 (`e0c81e83`, KOŞULLU, engel yok) yeni sürüm almaz. Aşağıdakiler ilgili dilimin kod isteminde
+**zorunlu ek ölçüttür**; dilimin kod incelemesi bunları da ölçer ve inceleme kaydındaki satırı kapatır.
+
+| Bulgu | Dilim | Koda yazılacak |
+|---|---|---|
+| FU03 F-1 | FU03 DL-4 | Deneme yanıtındaki `priceSource`, `PreOrderSettings.PriceSource`'tan gelir; ayar kaydı yoksa `own-list`. CRM testi iki değeri de ölçer; sabotaj: yanıtta hep `own-list` dön. |
+| FU03 F-2 | FU03 DL-1 (oluşturma), DL-4 (deneme) | Hesap ya da ilişki okunamazsa iki uç da 503 `pricing_account_data_unavailable` döner, kayıt yapılmaz; 400 `pricing_distributor_invalid`'e çevrilmez. Metni 7 dilde yazılır, test eklenir. FU04'ün kod belirtmediği aynı 503'ler de bu kodu kullanır. |
+| 0168-FU02 F-29 | 0168-FU02 DL-1 | İmza silindiğinde (422'de ve taslak kaydında) çizim ve imzalayan adı temizlenir, imzayı kaydet düğmesi kapanır; eczacı yeniden çizer (S-Y). Sabotaj: eski çizimi bırak. |
+| 0168-FU02 F-30 | 0168-FU02 DL-1 | 422'den sonra önizleme yeniden istenir. Neden, önizleme yanıtından sonra da yeni imzaya kadar görünür ve satanın değiştiğini söyler; metin 7 dilde, resx dosyaları DL-1 kapsamındadır. |
+| 0168-FU02 F-31 | 0168-FU02 DL-3 | Boş ülke kümesi seçici süzgecine ve sipariş denetimine testte **doğrudan** verilir; iki yer de süzgeçsiz okumaz. |
+| 0168-FU02 F-32 | 0168-FU02 DL-1, DL-2 | `PreOrderFu01WithdrawTests` içindeki kapalı liste yeni alanlar ve yeni kod için bilinçli genişletilir. Yeni kod `PreOrderErrors` içinde durur ki Web metin testi görsün. |
+
 ## Başkasının yanıtını bekleyenler
 
 Sahip teyidi bekleyen soru yok.
