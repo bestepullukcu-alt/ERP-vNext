@@ -276,3 +276,8 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 
 1. **10 Ocak kapsamı: B2** (sahip «Evet, prototip yeter», 25 Aralık). İzin'in kodu 11 Ocak'tan sonra yazılır; sunumda etiketli prototip gösterilir.
    Çalışan, Toplantı ve Zaman Çizelgesi B2 kapsamıyla 10 Ocak'a yapılır. Bu söz hiçbir paketin «onayla»sı, kod, push ya da başka modül izni değildir.
+2. **"Başlamak için" listesi** (sahip «1. başlamak için bekledıklerın okey», 25 Aralık; liste aynı günkü durum raporunun 1. grubu):
+   - Çalışan paketi sürüm 6 (`c6cfa1f8`): sahip onayladı. Onay satırı ve kod, Beste'nin kendi onayını bekler.
+   - Ö-6: evet. Üç izin kataloğa girer, hiçbir role kendiliğinden verilmez.
+   - Gece ve hafta sonu kod yazılabilir. Windows kurulur.
+   - CT dalı `chore/ct/mg-ct-02` GitHub'a gönderilir (yalnız bu dal; PR, merge ve öteki dallar değil).
