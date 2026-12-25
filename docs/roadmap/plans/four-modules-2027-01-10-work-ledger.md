@@ -311,3 +311,6 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 16. **İzin'i paralel yürütme** (sahip sordu, 25 Aralık): 1. karar Windows ölçülmeden verilmişti. Üç hatlı senaryo hesaplanıyor (`leave-third-lane-scenario-2026-12-25.md`). Sonuç gelip sahip karar
     verene dek 1. karar (B2) geçerlidir. Hazırlık için gereken: O-12 kararı, sürüm 16, kısa inceleme, iki onay.
 17. **O-12: evet** (sahip «Evet, yalnız Onayla», 25 Aralık) → İzin kararları 29 ve 30. Sürüm 16 yazılıyor (parçalar O, A, D). MOD-0024'ün beş dosyasına dokunma izni ayrıca sorulur.
+18. **S28 dalı GitHub'da** (`45cc4c82b`); `chore/ct/mg-ct-01` da (`b6f832aa0`). İkisi de taramada temiz (o sohbetin beyanı). Ana dalla deneme birleştirmesi çakışmasız (ölçüldü, 25 Aralık).
+    Bağımsız kod incelemesi sürüyor. S13 ve S14 dalları hâlâ yalnız Windows'ta.
+19. Bu sohbetin yeni adı: "CT · Dört Modül (Çalışan, İzin, Toplantı, Zaman Çizelgesi)" (sahip isteği, 25 Aralık).
