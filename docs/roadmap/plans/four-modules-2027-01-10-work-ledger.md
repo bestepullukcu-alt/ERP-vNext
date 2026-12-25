@@ -281,3 +281,8 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
    - Ö-6: evet. Üç izin kataloğa girer, hiçbir role kendiliğinden verilmez.
    - Gece ve hafta sonu kod yazılabilir. Windows kurulur.
    - CT dalı `chore/ct/mg-ct-02` GitHub'a gönderilir (yalnız bu dal; PR, merge ve öteki dallar değil).
+3. **Plan ve gerçekleşen** (sahip isteği, 25 Aralık): `four-modules-plan-vs-actual-2026-12-25.md`. Her aşama başlayınca ve bitince doldurulur; iş bitince
+   sahibe karşılaştırma gösterilir, sonra dosya kaldırılır.
+4. **EES'e takılma notu** (sahip hatırlattı, 25 Aralık): `employee-lessons-for-ees-2026-12-24.md` yeni bir takılma yaşandıkça güncellenir; işler bitince verilir.
+5. **Takvim tasarımında sorun var** (sahip, 25 Aralık: "sonra bakarız, sen boşken"). Hangi takvim ekranı ve hangi sorun olduğu söylenmedi. Hatlar beklerken sahibe
+   sorulur ya da ekran görüntüsü istenir.
