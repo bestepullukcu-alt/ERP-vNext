@@ -533,9 +533,27 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
         Assert.Equal(requests.Count, batched.Count);
         foreach (var request in requests)
         {
-            var single = await InTenantAsync(sp => sp.GetRequiredService<IWorkingHoursProvider>()
-                .GetWorkingWindowsAsync(request.UserId, request.From, request.To));
+            var (single, singleReads) = await _reads.MeasureAsync(() => InTenantAsync(sp => sp
+                .GetRequiredService<IWorkingHoursProvider>()
+                .GetWorkingWindowsAsync(request.UserId, request.From, request.To)));
             Assert.Equal(Render(single), Render(batched[request]));
+
+            // §23 — one question costs at most one read more: the company's setting, for a person who has a company.
+            var settingReads = expectedZone[request.UserId].Item2 == CompanyTimeZoneSource.LegalEntity ? 1 : 0;
+            Assert.Equal((request.UserId, settingReads),
+                (request.UserId, singleReads.GetValueOrDefault(PlatformCollections.TimeEntryLegalEntitySettings)));
+            if (request.UserId == Guid.Empty)
+            {
+                // The question about the tenant itself reads nobody's seat, position or unit.
+                foreach (var collection in new[]
+                         {
+                             PlatformCollections.PositionAssignments, PlatformCollections.Positions,
+                             PlatformCollections.OrganizationUnits
+                         })
+                {
+                    Assert.Equal((collection, 0), (collection, singleReads.GetValueOrDefault(collection)));
+                }
+            }
         }
 
         // §23 — each request carries its person's zone and source, the ranges with no days included.

@@ -927,19 +927,25 @@ public sealed class TaskPlanCalendarHttpMongoTests : IClassFixture<PlanCalendarM
         return await ask(scope.ServiceProvider.GetRequiredService<IWorkingHoursProvider>());
     }
 
-    /// <summary>Monday's answer for each person, one question each; and the same people asked in ONE question.</summary>
-    private async Task<(Dictionary<Guid, WorkingHoursResult> Single, Dictionary<Guid, WorkingHoursResult> Batched)> AskBothWaysAsync(
-        Host host, params Guid[] people)
+    /// <summary>One path's answers, and the distinct calendar scopes THAT path asked about, in first-asked order.</summary>
+    private sealed record Path(Dictionary<Guid, WorkingHoursResult> Answers, List<WorkingCalendarScope> Scopes);
+
+    /// <summary>Monday's answer for each person, one question each; then the same people asked in ONE question.</summary>
+    private async Task<(Path Single, Path Batched)> AskBothWaysAsync(Host host, params Guid[] people)
     {
+        host.Calendar.Asked.Clear();
         var single = new Dictionary<Guid, WorkingHoursResult>();
         foreach (var person in people)
         {
             single[person] = await InTenantAsync(host, _tenant, p => p.GetWorkingWindowsAsync(person, Monday, Monday));
         }
 
+        var singleScopes = host.Calendar.Asked.Distinct().ToList();
+        host.Calendar.Asked.Clear();
         var many = await InTenantAsync(host, _tenant, p => p.GetWorkingWindowsForManyAsync(
             people.Select(person => new WorkingHoursRequest(person, Monday, Monday)).ToList()));
-        return (single, people.ToDictionary(person => person, person => many[new WorkingHoursRequest(person, Monday, Monday)]));
+        var batched = people.ToDictionary(person => person, person => many[new WorkingHoursRequest(person, Monday, Monday)]);
+        return (new Path(single, singleScopes), new Path(batched, host.Calendar.Asked.Distinct().ToList()));
     }
 
     private static void AssertZone(WorkingHoursResult result, string zone, CompanyTimeZoneSource source)
@@ -987,9 +993,9 @@ public sealed class TaskPlanCalendarHttpMongoTests : IClassFixture<PlanCalendarM
             _ => [Holder]
         };
 
-        foreach (var answers in new[] { single, batched })
+        foreach (var path in new[] { single, batched })
         {
-            foreach (var (person, result) in answers)
+            foreach (var (person, result) in path.Answers)
             {
                 if (unreadable.Contains(person))
                 {
@@ -1007,19 +1013,19 @@ public sealed class TaskPlanCalendarHttpMongoTests : IClassFixture<PlanCalendarM
 
         // The calendar's scope: unchanged by the new rule. A failed org-chart read leaves the country only; a failed
         // setting read keeps the person's unit and company; an unreadable tenant has no country, so no scope at all.
-        var asked = host.Calendar.Asked.Distinct().ToList();
+        // Measured for each path on its own, so one path cannot cover for the other.
+        WorkingCalendarScope[] expectedScopes = read switch
+        {
+            FailingRead.Tenant => [],
+            FailingRead.Settings => [new("TR", org.Unit, org.LegalEntity), new("TR")],
+            _ => [new("TR")]
+        };
+        Assert.Equal(expectedScopes, single.Scopes);
+        Assert.Equal(expectedScopes, batched.Scopes);
         if (read == FailingRead.Tenant)
         {
-            Assert.Empty(asked);
-            Assert.All(single.Values, result => Assert.True(Assert.Single(result.Days).CalendarUnresolved));
-        }
-        else if (read == FailingRead.Settings)
-        {
-            Assert.Contains(new WorkingCalendarScope("TR", org.Unit, org.LegalEntity), asked);
-        }
-        else
-        {
-            Assert.Equal([new WorkingCalendarScope("TR")], asked);
+            Assert.All(single.Answers.Values.Concat(batched.Answers.Values),
+                result => Assert.True(Assert.Single(result.Days).CalendarUnresolved));
         }
 
         if (read == FailingRead.Settings)
@@ -1045,14 +1051,14 @@ public sealed class TaskPlanCalendarHttpMongoTests : IClassFixture<PlanCalendarM
 
         var (single, batched) = await AskBothWaysAsync(host, Holder, Colleague);
 
-        foreach (var answers in new[] { single, batched })
+        foreach (var path in new[] { single, batched })
         {
-            AssertZone(answers[Holder], "Europe/Istanbul", CompanyTimeZoneSource.Unreadable);
-            AssertZone(answers[Colleague], "Europe/Istanbul", CompanyTimeZoneSource.TenantSetting);
-            Assert.Single(answers[Holder].Days);
+            AssertZone(path.Answers[Holder], "Europe/Istanbul", CompanyTimeZoneSource.Unreadable);
+            AssertZone(path.Answers[Colleague], "Europe/Istanbul", CompanyTimeZoneSource.TenantSetting);
+            Assert.Single(path.Answers[Holder].Days);
+            Assert.Equal([new WorkingCalendarScope("TR", org.Unit, org.LegalEntity), new WorkingCalendarScope("TR")], path.Scopes);
         }
 
-        Assert.Contains(new WorkingCalendarScope("TR", org.Unit, org.LegalEntity), host.Calendar.Asked);
         var line = logs.Starting("Working hours: legal entity").First();
         Assert.Equal(LogLevel.Error, line.Level);
         Assert.Equal(org.LegalEntity, line.Values["LegalEntityId"]);
@@ -1070,13 +1076,14 @@ public sealed class TaskPlanCalendarHttpMongoTests : IClassFixture<PlanCalendarM
 
         var (single, batched) = await AskBothWaysAsync(host, Holder);
 
-        foreach (var result in new[] { single[Holder], batched[Holder] })
+        foreach (var result in new[] { single.Answers[Holder], batched.Answers[Holder] })
         {
             AssertZone(result, Madrid, CompanyTimeZoneSource.LegalEntity);
             Assert.True(Assert.Single(result.Days).CalendarUnresolved);       // the calendar's scope is as before: none
         }
 
-        Assert.Empty(host.Calendar.Asked);
+        Assert.Empty(single.Scopes);
+        Assert.Empty(batched.Scopes);
     }
 
     [Fact]
@@ -1090,11 +1097,22 @@ public sealed class TaskPlanCalendarHttpMongoTests : IClassFixture<PlanCalendarM
         var result = await InTenantAsync(host, unknownTenant, p => p.GetWorkingWindowsAsync(Holder, Monday, Monday));
         var nobody = await InTenantAsync(host, unknownTenant, p => p.GetWorkingWindowsAsync(Colleague, Monday, Monday));
 
-        AssertZone(result, Madrid, CompanyTimeZoneSource.LegalEntity);
-        AssertZone(nobody, "UTC", CompanyTimeZoneSource.UtcFallback);
-        var day = Assert.Single(result.Days);
-        Assert.Empty(day.Windows);
-        Assert.Equal(0, day.TargetMinutes);
+        // The same absent row, asked in one question for both.
+        var many = await InTenantAsync(host, unknownTenant, p => p.GetWorkingWindowsForManyAsync(
+            [new WorkingHoursRequest(Holder, Monday, Monday), new WorkingHoursRequest(Colleague, Monday, Monday)]));
+
+        foreach (var (holder, colleague) in new[]
+                 {
+                     (result, nobody),
+                     (many[new WorkingHoursRequest(Holder, Monday, Monday)], many[new WorkingHoursRequest(Colleague, Monday, Monday)])
+                 })
+        {
+            AssertZone(holder, Madrid, CompanyTimeZoneSource.LegalEntity);
+            AssertZone(colleague, "UTC", CompanyTimeZoneSource.UtcFallback);
+            var day = Assert.Single(holder.Days);
+            Assert.Empty(day.Windows);
+            Assert.Equal(0, day.TargetMinutes);
+        }
     }
 
     [Fact]

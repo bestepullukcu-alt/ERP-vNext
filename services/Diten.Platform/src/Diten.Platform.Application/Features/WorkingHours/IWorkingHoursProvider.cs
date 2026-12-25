@@ -93,9 +93,10 @@ public sealed record WorkingDay(
 /// The provider's answer. <see cref="TimeZone"/> is what every local-day computation must use.
 ///
 /// <para><b>MOD-0024 §23.</b> <see cref="ZoneSource"/> says which step of the chain gave the zone. On
-/// <see cref="CompanyTimeZoneSource.Unreadable"/> the zone and the days are still filled (on the tenant's zone), but a
-/// caller that writes or shows a day must answer 503 instead of using them. The default is stated because the enum's
-/// zero value is <see cref="CompanyTimeZoneSource.LegalEntity"/>.</para>
+/// <see cref="CompanyTimeZoneSource.Unreadable"/> the zone and the days are still filled — on the tenant's zone, or on
+/// UTC when the tenant itself could not be read. A caller that WRITES a day refuses (503) instead of using them; what a
+/// caller that only reads does is its own pack's rule. The default is stated because the enum's zero value is
+/// <see cref="CompanyTimeZoneSource.LegalEntity"/>.</para>
 /// </summary>
 public sealed record WorkingHoursResult(
     TimeZoneInfo TimeZone,
