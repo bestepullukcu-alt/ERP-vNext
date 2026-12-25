@@ -294,3 +294,6 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 10. **6. madde geçersiz.** Beste'nin yazılı yanıtı onay değil, değişiklik isteğidir (25 Aralık): üç kişisel alan şifreli saklansın, anahtarlı arama özeti, anahtarın yeri ve değişimi,
     yeni süre; ayrıca canlıda replica set ölçümü ve disk şifrelemesi doğrulaması. Onay satırı iptal edildi, HCM-EMP-DL1 BLOCKED. A-13'ün değişmesi sahibin sözünü bekler.
 11. **Kod işleri ayrı alt sohbette yürür** (sahip isteği, 25 Aralık): sahip açıp izler. Bağımsız inceleme ve kısa ölçümler alt ajanda kalır. Aynı anda en çok iki kod sohbeti.
+12. **Windows · CT Toplantılar dökümü** (25 Aralık, o sohbetin beyanı): S28'in dört adımının kodu yazılmış (`feature/mg/mod-0357-s28-access` @ `45cc4c82b`). P2 ve P3 bağımsız
+    doğrulanmış; P4 doğrulanmamış, 751/751 test işçi beyanı. S13 yardım (`079e62c45`) ve S14 (`428467487`) da yazılmış, tarayıcı ölçümü eksik. Hepsi yalnız o bilgisayarda;
+    son kayıt 2 Kasım. "Yarım, kullanılmaz" kararı bu bilgi yokken verilmişti; sahibe yeniden sorulacak. Karar gelene dek S28 yeniden yazılmaz.
