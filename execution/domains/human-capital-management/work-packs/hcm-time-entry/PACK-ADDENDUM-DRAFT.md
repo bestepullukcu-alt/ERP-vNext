@@ -1,6 +1,8 @@
 # Zaman Çizelgesi (MOD-0280-FU01): 10 Ocak paket eki
 
-> **PAKETE İŞLENDİ, 2026-12-25.** 45 bloğun hepsi işlendi. Paketin yeni sha256'sı `82286dfc594a642fc19b9cd8cb43aeb3b34728870e3357270a5f60475aa8cd0c`.
+> **PAKETE İŞLENDİ, 2026-12-25.** 45 bloğun hepsi işlendi. İlk işlenen sürüm `82286dfc…` incelendi (KOŞULLU,
+> `docs/records/reviews/MOD-0280-FU01/2026-12-25-82286dfc.md`); F-10…F-17 düzeltmeleri pakete yazıldı. Paketin şimdiki sha256'sı
+> `adec0bc8c40316801915a951ec884c0f0b156edf15e8752ec92543713379199a`. Bu düzeltmeler §4'te yoktur; yalnız pakettedir.
 > Bu, paketin onayı **değildir**: yeni sürüm bağımsız inceleme ve kendi onay satırını bekler; DL-6 da yeniden onay ister.
 > Sahip J-1…J-7'yi öneri yönünde verdi, 8 saatlik günü onayladı (`docs/roadmap/plans/four-modules-2027-01-10-work-ledger.md`, madde 83).
 > §4 kararlardan önceki metindir. Pakette karar cümleleri "verildi" diye yazıldı: E-01, E-17, E-32, E-33, E-37, E-38, E-39, E-41, E-42, E-43,
@@ -25,7 +27,7 @@
 - **Ne eklenir:** on küçük iş (K0–K9), üç teslim diliminde: **DL-8** (K0–K3, inmez), **DL-9** (K9, K7, K8, K6, K4), **DL-10** (K5, yardım).
 - **Ne düzelir:** Ekim incelemesinin dokuz bulgusunun (F-1…F-9) paket metni. F-1’in testi (T-49) ayrı kalır, sayaç açılmadan önce yazılır.
 - **Ne eklenmez:** yeni uç, izin anahtarı, tablo, port numarası ya da ağ geçidi satırı yoktur.
-- **Süre:** kod 27,75–30,5 saat, kurulum ve deneme 6 saat, **toplam 33,75–36,5**. Kapsam taslağından 1,25–2 saat çok; fark, incelemenin istediği testlerdir (§3).
+- **Süre:** kod 31,25–35,5 saat, kurulum ve deneme 6 saat, **toplam 37,25–41,5**. İlk işlenen sürümden 3,5–5 saat çok; fark F-10…F-14 (§3).
 - **Sahipten beklenen:** yedi karar (J-1…J-7) 2026-12-25'te öneri yönünde **verildi**. Kalan: yeni paket sürümünün onayı. 10 Ocak kodunu 5 ve 7 etkiler; 1 ve 6 tersine dönerse iş ve saat eklenir (§5).
 
 ## 2. Sıra: paket ne zaman değişir
@@ -42,22 +44,23 @@ DL-6’nın (ekip toplamları) onayı paketin eski hâlinindir (`120caffe…`). 
 
 | Sıra | İş | Dilim | Saat | Kabul | Test |
 |---|---|---|---|---|---|
-| 1 | K0 Kayıt ve hafta yükleme sırasında yazılan kaybolmasın | DL-8 | 1,25–1,75 | K0-1…K0-7 | T-39 |
+| 1 | K0 Kayıt ve hafta yükleme sırasında yazılan kaybolmasın | DL-8 | 4–5,5 | K0-1…K0-10 | T-39 |
 | 2 | K1 Onaylayan ne onayladığını görsün | DL-8 | 7–8,5 | K1-1…K1-8 | T-40 |
-| 3 | K2 Eksik gün ve geçersiz süre | DL-8 | 4,25 | K2-1…K2-6 | T-41 |
-| 4 | K3 Biten görevler listede | DL-8 | 3,25–3,5 | K3-1…K3-6 | T-42 |
+| 3 | K2 Eksik gün ve geçersiz süre | DL-8 | 4,5–4,75 | K2-1…K2-6 | T-41 |
+| 4 | K3 Biten görevler listede | DL-8 | 3,75–4,25 | K3-1…K3-6 | T-42 |
 | 5 | K9 “8.30” tahmin edilmez | DL-9 | 0,5–1 | K9-1…K9-2 | T-48 |
 | 6 | K7 Kategori yoksa doğru neden | DL-9 | 1 | K7-1 | T-46 |
 | 7 | K8 İlk tıklama çalışsın | DL-9 | 2 | K8-1 | T-47 |
 | 8 | K6 Plan ve elle satır tek satır | DL-9 | 1 | K6-1 | T-45 |
 | 9 | K4 Telefonda not ve tatil adı | DL-9 | 3 | K4-1…K4-2 | T-43 |
 | 10 | K5 Yazılı yardım | DL-10 | 4,5 | K5-1…K5-3 | T-44 |
-| | **Kod toplamı** | | **27,75–30,5** | | |
+| | **Kod toplamı** | | **31,25–35,5** | | |
 | | Kurulum ve deneme (E-32, §19.5) | kod yok | 6 | on adım | on deneme satırı |
-| | **Toplam** | | **33,75–36,5** | | |
+| | **Toplam** | | **37,25–41,5** | | |
 
-Dilim başına: DL-8 15,75–18, DL-9 7,5–8, DL-10 4,5 saat. Saatler ajan süresidir, kaba tahmindir. Paket ekinin yazımı ve incelemesi (3–6 saat) ayrıdır.
+Dilim başına: DL-8 19,25–23, DL-9 7,5–8, DL-10 4,5 saat. Saatler ajan süresidir, kaba tahmindir. Paket ekinin yazımı ve incelemesi (3–6 saat) ayrıdır.
 İnceleme ekleri kapsam taslağının saatine eklendi: K0 0,25 · K1 0,5–1 (dört ayrı kiracı düzeneği) · K2 0,25 · K3 0,25–0,5 (sayfa testi). Bu dört sayı kaba tahmindir.
+Paket incelemesinin (F-10…F-14) eklediği: K0 2,75–3,75 (21 yolun kilidi, metni koruması ve bozma testleri) · K2 0,25–0,5 · K3 0,5–0,75. Aynı dosya yazıldığı için işler sırayla yapılır.
 Süre yetmezse iniş sırası: K5, K4, K6, K8, K7, K9. K0–K3 inmez; yetişmezse çizelge 10 Ocak’ta gösterilmez.
 
 **Kapsam, dosyalar, tasarım, ön koşul ve bitti tanımı** E-17’de; **kabul** E-27’de; **test ve bozma** E-29’da; **rol tablosu** E-23’te;
@@ -1111,6 +1114,8 @@ Yeni:
 
 ### 5.0 Karar tersine dönerse saat
 
+> Kararlar öneri yönünde verildi; bu tablo kullanılmadı ve F-10…F-17’den önceki saatlerle durur. Geçerli saat §3’tedir.
+
 | Karar | 10 Ocak’a etkisi | Kod | Kurulumla toplam |
 |---|---|---|---|
 | Öneri yönü | — | 27,75–30,5 | 33,75–36,5 |
@@ -2123,10 +2128,12 @@ Karar 4 ayrıca “Haftayı aç” ekranını §5.2’ye ekler. Karar 1 ve 2 İz
 
 1. Sahibin prototipi görmesi (yedi karar 2026-12-25'te verildi).
 2. Yeni paketin bağımsız incelemesi ve onay satırı.
-3. K0, K1, K4 ve K8 davranışları koddan okundu; gerçek tarayıcı ve telefonda denenmeli.
+3. K0, K1, K3, K4 ve K8 davranışları koddan okundu; gerçek tarayıcı ve telefonda denenmeli.
 4. Kapandı: şirketin günü 8 saat (sahip, 2026-12-25).
 5. Hukuk cevapları (paket §22): gerçek çalışan verisi bunlardan önce girilmez.
 6. Geri alma adımları denenmedi.
+7. Haftalık hatırlatmanın 10 Ocak’ta kapalı kalması kurulum önerisidir, J-6’nın parçası değildir; sahibin sözünü bekler.
+8. T-49, sayaç açılmadan önce ayrı dilim ve onayla yazılır.
 
 ## 9. İncelemenin bulguları ve cevabı
 
