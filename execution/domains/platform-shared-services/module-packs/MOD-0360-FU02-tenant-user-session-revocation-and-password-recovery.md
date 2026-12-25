@@ -7,8 +7,8 @@ shell: tenant
 golden_reference: none
 entity_base: EntityBase
 status: ready-for-dev
-status_note: "r6 (2026-12-16) READY-FOR-DEV. Künye düzeltmesi (`approval_status` kaldırıldı) ve beş dar gövde düzeltmesi (defter, deneme satırının yeri, AC-46 nedenleri, DL-1 Repo Scope, AC-9 arıza vektörü; revision r6). Onay satırı künyesi ready-for-dev olan sürüme yazılır (S-49, emsal MOD-0021-FU03); r5'in onay satırı (72080455) bu sürümü kapsamaz, yeni onay satırı gerekir. Yazar: module-pack-author (CT · Auth adına; yazan hesap GMG-ERP, K3); onaylayan: Beste (bestepullukcu-alt, K2) — paketi yazmamış onaylayıcı, SQ-21 sahip kararı 2026-12-15; sahip: Ali (GMG-ERP). Onay satırı (CT-APR-01, onaylayan Beste) gelene kadar kod yetkisi yok. Bu sürüm onaylanacak sürümdür. İnceleme turları: r1 (F-1…F-22) Bölüm 0.5, r2 (R2-1…R2-9) Bölüm 0.6, r3 (R3-1, R3-2) ve bütün kararlar Bölüm 0.7, r4 dar kontrolü (R4-1…R4-5) Bölüm 0.8. Açık soru yok. Kalan kapılar: CT-APR-01 onay satırı ve SQ-7'nin `CT-DECISIONS.md` defter satırı. Registry satırı ayrı adımdır."
-revision: "r6 (2026-12-16) — DL-1 iş paketi prompt'unun bağımsız incelemesi (KOŞULLU) paket düzeyinde beş bulgu verdi; CT teknik kararlarıyla işlendi (CT · Auth, 2026-12-16): (a) defter: `SetUserActiveStatusCommand` ve `UpdateUserCommand` K2 borcunda kalır (etkinleştirme ve profil yolları DL-1'den sonra da yol b; mimari test K2 borcunda denetlenen komuta izin verir), `PinnedCounts` paket sonunda K2Debt 8, Debt 15, DL-1 sonunda K2Debt 8, Debt 17; yeni takip maddesi (Bölüm 20, 21); (b) deneme satırı işleyicide: değişen altı işleyici deneme satırını kendi `ISessionAccessAuditWriter` alanıyla yazar, `SessionRevocationWriter` kalan sıralı akışı yürütür; yazıcı `WriteOnceAsync`'in önce-yaz desenini kendi satır tipiyle izler (Bölüm 10, 21); (c) AC-46: `password-changed` kayıt nedeni değildir, koruma `password-reset` ve `admin-reset`'i yok sayar, iki neden (Bölüm 0.7, 5, 13, 16, 17, 19); (d) DL-1 Repo Scope'a iki `DependencyInjection.cs`, `AdminResetPasswordCommandHandler.cs` ve sözleşme testi dosyası; korunan araç için imza uyumu (Bölüm 5); (e) AC-9 testi anahtar iptali arızası vektörünü içerir (Bölüm 17). Yeni AC yok; AC kimlikleri aynı. r5 (2026-12-15) — r4 dar kontrolü (KOŞULLU; 0 kritik, 0 engelleyici, 0 orta, 5 düşük) işlendi: R4-1 AC-34 vektör (2) sıra koşulları; R4-2 SQ-6 kapılarında ve yönetici sıfırlamasında açılış kayıtları iş yazımından önce, yeniden deneme yolu koda göre (`RevokePermissionCommandHandler.cs:65-66` erken 204); R4-3 IP / UA boşaltması mevcut iptal üyelerinde, kiracı satırlarıyla sınırlı (DL-4 Repo Scope); R4-4 AC-47 DL-3'e taşındı; R4-5 `RefreshToken.ClientAddressSource`. Bilgi notları: sahte saat ≥ 1 ms ilerletilir, TTL yoklaması ≤ 120 sn, MFA meydan okumasındaki kısa ömürlü IP kopyası. Status ready-for-dev. Yeni AC yok. r4 (2026-12-15) — r3 son bakışı (KOŞULLU; 0 kritik, 0 engelleyici, 1 orta, 1 düşük) işlendi: R3-1 AC-34 dört vektör + sahte saat, her sabotaj bir vektöre bağlı; R3-2 parola nedenleri korumada yok sayılır, öteki nedenlerde 5 sn içindeki giriş 401 + Web metni (AC-46, AC-47); AC-6 kayıt düzeyi alan denetimi. CT teknik kararları (2026-12-15): SQ-1, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19, 20, 22, 23, 26, 27, 28 kapandı. Sahip kararları (Ali, 2026-12-15): SQ-2 (AZ/GMG 15 dk), SQ-6 (rol / izin geri alma ve yönetici sıfırlaması da düşürür → AC-13 zorunlu), SQ-14 (cihaz etiketi + maskeli IP + tarihler, saklama oturum ömrü kadar → AC-48), SQ-16 (yönetici uçları ayrı, yalnız elle verilen izinle → AC-32), SQ-17 (kendi-oturum uçları [Authorize], adlı istisna → AC-49), SQ-21 (sahip Ali, onaylayan Beste), SQ-24 (K2 aynen, davet kabulü dahil 503), SQ-25 (iptal kaydı 24 saat sonra TTL ile silinir, adlı istisna → AC-50), XMC-001 (Gateway, Web Account / Profil). SQ-23 kararıyla AC-42 zorunlu. Yeni ölçütler AC-46…AC-50. r3 (2026-12-15) — r2 bağımsız incelemesi (KOŞULLU; 0 kritik, 0 engelleyici, 2 orta, 7 düşük) işlendi: R2-1 oturum düzeyi iptal ile yenileme yarışı (AC-43), R2-2 iç akış imleci ve tam yüklemenin bütünlüğü (AC-44, AC-45), R2-3 kapanış kaydı + ikinci anahtar taraması (AC-34), R2-4 AC-36 sınır vektörü, R2-5 DL-3 kapısı 'DL-1 main'de', R2-6 SQ-2 / SQ-15 / SQ-28, R2-7 koşullu bağlantı yazımı (AC-18), R2-8 kullanım kapısının K2 arızası (AC-22), R2-9 olgu düzeltmesi. Var olan AC kimlikleri korundu, yeni ölçütler AC-43…AC-45. r2 (2026-12-15) — r1 bağımsız incelemesi (KOŞULLU; 0 kritik, 2 engelleyici, 10 orta, 10 düşük) işlendi: F-1 iptal nedeni ayrımı (AC-33), F-2 iptal kayıtlarının kayıpsız okunması (AC-37), F-3 yarış (AC-34), F-4 sıralı yazım (SQ-22), F-5…F-10, F-11 dört konu (SQ-23…SQ-26), F-12 dilimler yeniden kuruldu (DL-1 Auth çekirdeği, DL-2 Gateway, DL-3 şifremi unuttum, DL-4 oturumlarım), F-13…F-22. AC kimlikleri korundu, yeni ölçütler AC-33…AC-42. r1 (2026-12-15) — ilk taslak. Ölçüm tabanı HEAD 20d732b1b, salt okunur kod okuması, test koşulmadı."
+status_note: "r7 (2026-12-25) READY-FOR-DEV — onay bekliyor; r6 onayı 0104ee59 (`execution/approvals/approvals.tsv:171`) bu sürümü kapsamaz, yeni onay satırı gerekir (S-49, onay satırı künyesi ready-for-dev olan sürüme yazılır). r7 yalnız ayrı küçük dilim DL-5'i (döndürme sonrası hata telafisi; sahip kararı 03, `docs/records/decisions/2026-12/mod0360-fu02-owner-decisions-03.md`) ekler; DL-1…DL-4 içeriği ve AC-1…AC-50 değişmedi. Yazar: module-pack-author (CT · Auth adına; yazan hesap GMG-ERP, K3); onaylayan: Beste (bestepullukcu-alt, K2) — paketi yazmamış onaylayıcı, SQ-21 sahip kararı 2026-12-15; sahip: Ali (GMG-ERP). Sıra: bağımsız inceleme (SOP §20.4) → CT-APR-01 onay satırı (HIGH). Onay satırı gelene kadar DL-5 için kod yetkisi yok. İnceleme turları: r1 (F-1…F-22) Bölüm 0.5, r2 (R2-1…R2-9) Bölüm 0.6, r3 (R3-1, R3-2) ve bütün kararlar Bölüm 0.7, r4 dar kontrolü (R4-1…R4-5) Bölüm 0.8, r7 değişikliği Bölüm 0.9. Açık soru: SQ-29 (DL-5'in yazıcı envanteri elle düzeltmesi — sahip kararı; yalnız DL-5 kodunu bekletir). Kalan kapılar: r7 CT-APR-01 onay satırı, SQ-29; DL-1 kapıları Bölüm 22'deki gibi. Registry satırı ayrı adımdır."
+revision: "r7 (2026-12-25) — sahip kararı 03 (CT · Destek aktardı, «Evet, dilim eklensin»; PR #574 ikinci onaylayanının güvenlik notu) ile ayrı küçük dilim DL-5 eklendi (A seçeneği; B ve C seçilmedi): `RefreshTokenCommandHandler` eski anahtarı döndürdükten sonra (`9283c3e04`'te `:288-331`) bir okuma ya da yazım hata verirse eski anahtarın nedeni koşullu, atomik yazımla `rotation-incomplete`'e (yeni `NotTheft` nedeni) çevrilir, yeni anahtar kapatılır, istek 503 döner; eski anahtarla yeniden deneme 401 `AUTH_SESSION_ENDED` alır, öbür oturumlar canlı kalır; kiracı ve platform yenilemesi. Yeni AC-51…AC-56; yeni depo üyesi `IRefreshTokenRepository.TryMarkRotationIncompleteAsync`; yeni açık soru SQ-29; bilgi notu (ikinci onaylayan): canlıya geçişte bütün Auth örnekleri birlikte güncellenir, `PlatformService:InternalApiKey` tanımlı olmalıdır. Değişen bölümler: künye, başlık notu, 0.4, 0.9 (yeni), 1, 2, 3, 5, 6, 8, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, Teslim dilimleri, Dilim eşlemesi. DL-1…DL-4 içeriği ve AC-1…AC-50 değişmedi. r6 (2026-12-16) — DL-1 iş paketi prompt'unun bağımsız incelemesi (KOŞULLU) paket düzeyinde beş bulgu verdi; CT teknik kararlarıyla işlendi (CT · Auth, 2026-12-16): (a) defter: `SetUserActiveStatusCommand` ve `UpdateUserCommand` K2 borcunda kalır (etkinleştirme ve profil yolları DL-1'den sonra da yol b; mimari test K2 borcunda denetlenen komuta izin verir), `PinnedCounts` paket sonunda K2Debt 8, Debt 15, DL-1 sonunda K2Debt 8, Debt 17; yeni takip maddesi (Bölüm 20, 21); (b) deneme satırı işleyicide: değişen altı işleyici deneme satırını kendi `ISessionAccessAuditWriter` alanıyla yazar, `SessionRevocationWriter` kalan sıralı akışı yürütür; yazıcı `WriteOnceAsync`'in önce-yaz desenini kendi satır tipiyle izler (Bölüm 10, 21); (c) AC-46: `password-changed` kayıt nedeni değildir, koruma `password-reset` ve `admin-reset`'i yok sayar, iki neden (Bölüm 0.7, 5, 13, 16, 17, 19); (d) DL-1 Repo Scope'a iki `DependencyInjection.cs`, `AdminResetPasswordCommandHandler.cs` ve sözleşme testi dosyası; korunan araç için imza uyumu (Bölüm 5); (e) AC-9 testi anahtar iptali arızası vektörünü içerir (Bölüm 17). Yeni AC yok; AC kimlikleri aynı. r5 (2026-12-15) — r4 dar kontrolü (KOŞULLU; 0 kritik, 0 engelleyici, 0 orta, 5 düşük) işlendi: R4-1 AC-34 vektör (2) sıra koşulları; R4-2 SQ-6 kapılarında ve yönetici sıfırlamasında açılış kayıtları iş yazımından önce, yeniden deneme yolu koda göre (`RevokePermissionCommandHandler.cs:65-66` erken 204); R4-3 IP / UA boşaltması mevcut iptal üyelerinde, kiracı satırlarıyla sınırlı (DL-4 Repo Scope); R4-4 AC-47 DL-3'e taşındı; R4-5 `RefreshToken.ClientAddressSource`. Bilgi notları: sahte saat ≥ 1 ms ilerletilir, TTL yoklaması ≤ 120 sn, MFA meydan okumasındaki kısa ömürlü IP kopyası. Status ready-for-dev. Yeni AC yok. r4 (2026-12-15) — r3 son bakışı (KOŞULLU; 0 kritik, 0 engelleyici, 1 orta, 1 düşük) işlendi: R3-1 AC-34 dört vektör + sahte saat, her sabotaj bir vektöre bağlı; R3-2 parola nedenleri korumada yok sayılır, öteki nedenlerde 5 sn içindeki giriş 401 + Web metni (AC-46, AC-47); AC-6 kayıt düzeyi alan denetimi. CT teknik kararları (2026-12-15): SQ-1, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19, 20, 22, 23, 26, 27, 28 kapandı. Sahip kararları (Ali, 2026-12-15): SQ-2 (AZ/GMG 15 dk), SQ-6 (rol / izin geri alma ve yönetici sıfırlaması da düşürür → AC-13 zorunlu), SQ-14 (cihaz etiketi + maskeli IP + tarihler, saklama oturum ömrü kadar → AC-48), SQ-16 (yönetici uçları ayrı, yalnız elle verilen izinle → AC-32), SQ-17 (kendi-oturum uçları [Authorize], adlı istisna → AC-49), SQ-21 (sahip Ali, onaylayan Beste), SQ-24 (K2 aynen, davet kabulü dahil 503), SQ-25 (iptal kaydı 24 saat sonra TTL ile silinir, adlı istisna → AC-50), XMC-001 (Gateway, Web Account / Profil). SQ-23 kararıyla AC-42 zorunlu. Yeni ölçütler AC-46…AC-50. r3 (2026-12-15) — r2 bağımsız incelemesi (KOŞULLU; 0 kritik, 0 engelleyici, 2 orta, 7 düşük) işlendi: R2-1 oturum düzeyi iptal ile yenileme yarışı (AC-43), R2-2 iç akış imleci ve tam yüklemenin bütünlüğü (AC-44, AC-45), R2-3 kapanış kaydı + ikinci anahtar taraması (AC-34), R2-4 AC-36 sınır vektörü, R2-5 DL-3 kapısı 'DL-1 main'de', R2-6 SQ-2 / SQ-15 / SQ-28, R2-7 koşullu bağlantı yazımı (AC-18), R2-8 kullanım kapısının K2 arızası (AC-22), R2-9 olgu düzeltmesi. Var olan AC kimlikleri korundu, yeni ölçütler AC-43…AC-45. r2 (2026-12-15) — r1 bağımsız incelemesi (KOŞULLU; 0 kritik, 2 engelleyici, 10 orta, 10 düşük) işlendi: F-1 iptal nedeni ayrımı (AC-33), F-2 iptal kayıtlarının kayıpsız okunması (AC-37), F-3 yarış (AC-34), F-4 sıralı yazım (SQ-22), F-5…F-10, F-11 dört konu (SQ-23…SQ-26), F-12 dilimler yeniden kuruldu (DL-1 Auth çekirdeği, DL-2 Gateway, DL-3 şifremi unuttum, DL-4 oturumlarım), F-13…F-22. AC kimlikleri korundu, yeni ölçütler AC-33…AC-42. r1 (2026-12-15) — ilk taslak. Ölçüm tabanı HEAD 20d732b1b, salt okunur kod okuması, test koşulmadı."
 owner: Ali (GMG-ERP) — MOD-0360 / Auth sahibi (SQ-21 sahip kararı 2026-12-15)
 author: module-pack-author (CT · Auth adına taslak); yazan hesap GMG-ERP
 approver: Beste (bestepullukcu-alt) — SQ-21 sahip kararı 2026-12-15; yüksek risk, yazan hesaptan (GMG-ERP) ayrı kişi, onaylayıcı listesinde `high: evet` (`execution/approvals/approvers.tsv:4`)
@@ -23,10 +23,12 @@ parent: MOD-0360
 
 # MOD-0360-FU02 — Tenant User Session Revocation and Password Recovery
 
-> **r6 (2026-12-16) READY-FOR-DEV — onay bekliyor.** Onay satırı (CT-APR-01, onaylayan Beste) bu sürümün sha256'sına yazılır; r5'in onayı (72080455) bu sürümü kapsamaz.
+> **r7 (2026-12-25) READY-FOR-DEV — onay bekliyor.** Onay satırı (CT-APR-01, onaylayan Beste) bu sürümün sha256'sına yazılır; r6'nın onayı
+> (0104ee59, `execution/approvals/approvals.tsv:171`) bu sürümü kapsamaz. r7 yalnız ayrı küçük dilim DL-5'i (döndürme sonrası hata telafisi,
+> sahip kararı 03) ekler; DL-1…DL-4 ve AC-1…AC-50 değişmedi. Önce bağımsız inceleme (SOP §20.4), sonra HIGH onay satırı.
 > Kod yalnız onay satırı ve Bölüm 22'deki dilim kapıları açıldıktan sonra yazılır. Bu sürüm onaylanacak sürümdür.
 > r1 incelemesinin kapanışı Bölüm 0.5'te, r2 incelemesinin kapanışı Bölüm 0.6'da, r3 son bakışının kapanışı ve kararlar Bölüm 0.7'de,
-> r4 dar kontrolünün kapanışı Bölüm 0.8'dedir, r6 düzeltmelerinin listesi künyedeki revision alanındadır.
+> r4 dar kontrolünün kapanışı Bölüm 0.8'dedir, r6 düzeltmelerinin listesi künyedeki revision alanında, r7 değişikliği Bölüm 0.9'dadır.
 >
 > **Kimlik kapısı (DCP-002, 2026-12-15):** `python3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0360-FU02
 > --parent MOD-0360 --name "Tenant User Session Revocation and Password Recovery"` → `OK  MOD-0360-FU02: proven against
@@ -78,6 +80,7 @@ canlıya yalnız Beste çıkar. Bu karar commit ya da onay satırı izni değild
 | DL-2 başı | DL-1 main'de | XMC-001 Gateway izni verildi (2026-12-15); SQ-3, SQ-4, SQ-26, SQ-19 kapandı |
 | DL-3 başı | DL-1 main'de; DL-2'yi beklemez | XMC-001 Web izni verildi (2026-12-15); SQ-8 … SQ-13, SQ-28 kapandı |
 | DL-4 başı | DL-1 main'de | XMC-001 Web izni verildi (2026-12-15); SQ-14 … SQ-17, SQ-23, SQ-27 kapandı |
+| DL-5 başı (r7) | DL-1 main'de (PR #574 merge); r7'nin CT-APR-01 onay satırı main'de; SQ-29 sahip kararı | canlıya geçişten önce; DL-2 / DL-3 / DL-4'ü beklemez (Bölüm 22) |
 | her zaman | — | SQ-2 kapandı (sahip kararı 2026-12-15); canlı ayarı Beste uygular |
 
 ### 0.5 r1 inceleme kapanışı
@@ -208,6 +211,39 @@ Kaynak: r4 (sha256 `10843a24…`) dar kontrol, sonuç KOŞULLU (0 kritik, 0 enge
 | Bilgi 3 | TTL testleri yoklamalı ve paylı: en çok 120 sn | AC-48, AC-50 |
 | Bilgi 5 | Parola karması reddinde döndürülen eski anahtarın `rotated` nedeni bugünkü gibi kalır (`IssuedSessionGuard.cs:32`); nedenin yeniden yazılması yalnız kayıt dalındadır — bilinen dar pencere | Bölüm 19 |
 
+### 0.9 r7 değişikliği — DL-5 döndürme sonrası hata telafisi (sahip kararı 03)
+
+Kaynak: PR #574'ün (DL-1, uç `9283c3e04`, main'de değil) ikinci onaylayanının güvenlik notu; sahip kararı 03
+(`docs/records/decisions/2026-12/mod0360-fu02-owner-decisions-03.md`, «Evet, dilim eklensin», CT · Destek aktardı, 2026-12-25). Bu bölümdeki
+bütün satır atıfları **`9283c3e04`'te** okunarak ölçüldü (salt okunur; test koşulmadı); main'de bu kod yoktur.
+
+**Kusur zinciri (`9283c3e04`'te).** `RefreshTokenCommandHandler.cs:282` `TryRotateAsync` sunulan anahtarı koşullu olarak `RevokedAt = now`,
+`RevokedReason = "rotated"`, `ReplacedByTokenHash = yeni karma` yapar (`RefreshTokenRepository.cs:78-92`, neden `:87`). Ardından `:288-331`
+bölgesinde hata fırlatabilen çağrılar vardır: `:290` / `:319` yoklama (üretimde `NoSessionRevocationProbe`, etkisiz), `:306`
+`_refreshTokenRepository.CreateAsync` (BL-529'dan beri), `:311` platform koruması (`IssuedSessionGuard.cs:23-42@9283c3e04`, kullanıcı okuması `:32`),
+`:320` kiracı koruması (`IssuedSessionGuard.cs:56-88@9283c3e04`: kullanıcı yeniden okuması `:96` — BL-529'dan beri; `FindBlockingAsync` `:112`, ret
+dalında `RevokeIfLiveAsync` `:72`, `GetByTokenAsync` `:79`, `UpdateAsync` `:83` — FU02 DL-1 ile yeni). Yakalama yoktur → 500; yeni anahtar
+istemciye ulaşmaz; istemci eski anahtarla yeniden dener → `:80` dalı: `IsNotTheft("rotated")` false (`SessionRevocationReasons.cs:64-67@9283c3e04`,
+`:74`) → `:92` `RevokeAllByUserAsync` → kullanıcının bütün oturumları kapanır ("Security violation detected", `:93`). İki aktör de aynı
+`:87-93` dalına düşer.
+
+| Karar | İçerik | Yer |
+|---|---|---|
+| Kapsam (sahip kararı 03) | Yalnız A seçeneği: `:282` başarılı olduktan sonraki bölüm telafiyle sarılır; eski anahtarın nedeni koşullu, atomik yazımla `rotation-incomplete` olur, yeni anahtar kapatılır, istek 503 döner; yeniden deneme 401 `AUTH_SESSION_ENDED`, öbür oturumlara dokunulmaz | Bölüm 1, 5, 13, 16 (AC-51…AC-56) |
+| B seçilmedi | Döndürmeyi geri almak (`RevokedAt = null`) iptal edilmiş bir anahtarı yeniden canlandırır; araya giren bir taramanın (yönetici sıfırlaması, kapatma) iptalini silebilir — BL-529 FIX2'nin döndürmeyi koşullu yapma nedeni tam budur (`RefreshTokenCommandHandler.cs:279-281`) | — |
+| C seçilmedi | Döndürülmüş anahtarın bir süre yeniden kullanımına pay vermek, çalınmış anahtar tespitini her yenilemede zayıflatır; kusur yalnız hata yolunda, çare de yalnız orada | — |
+| Neden adı (CT teknik kararı) | `rotation-incomplete`: `SessionRevocationReasons`'a sabit, `NotTheft`'e girer; `Recorded` ve `CoveredByPasswordCheck`'e girmez (iptal kaydı nedeni değildir; `TokenRevocation` yazılmaz, Gateway akışı etkilenmez) | Bölüm 5 DL-5, AC-52 |
+| Yazım biçimi (CT teknik kararı) | Yeni koşullu üye `TryMarkRotationIncompleteAsync`: tek `UpdateOne`, filtre `Id` + `TenantId` + `RevokedReason == "rotated"` + `ReplacedByTokenHash == bu isteğin yeni karması`; bütün belge yazımı yok (BL-529 FIX2 / FIX3 ilkesi). Başka bir yazım nedeni değiştirmişse dokunmaz | Bölüm 5 DL-5, AC-53 |
+| 503 biçimi (CT teknik kararı) | Mevcut 503 biçimi: `PlatformAdministratorRecordAnswer.UnavailableMessage` (`IPlatformAdministratorStatusClient.cs:67`) + `errorCodes` `AUTH_LOGIN_UNAVAILABLE` (`AuthRefusalCodes.cs:30`), emsal `PlatformLoginCommandHandler.cs:84`. Yeni hata kodu yok → yeni RESX anahtarı yok; gövdede kişisel veri yok | AC-51 |
+| İstemci iptali (CT teknik kararı) | Telafi istemci iptalinde de yapılır (yeni anahtar istemciye ulaşmadı): telafi istek belirtecini kullanmaz, sonra `OperationCanceledException` yeniden fırlatılır | Bölüm 13, AC-56 |
+| İki aktör (CT teknik kararı) | Kiracı ve platform yenilemesi; platform korumasının kuralı değişmez, yalnız telafi eklenir — Bölüm 5 DL-1'deki "platform çağıranları değişmez" cümlesine DL-5 için açık istisna | Bölüm 5 DL-5, 6, AC-55 |
+| Denetim (CT teknik kararı) | Yeni denetim olayı yok; yalnız yapılandırılmış uyarı kaydı. `RefreshTokenCommand` `## Bilinen borç`'ta kalır | Bölüm 21 |
+| Yazıcı envanteri | Yeni yazıcısız yol ölçülemedi; kayıt 02 elle düzeltmeyi yalnız DL-1 için verdi → SQ-29 (açık, sahip kararı) | Bölüm 5 DL-5, 23 |
+| Bilgi notu (ikinci onaylayan) | Canlıya geçerken bütün Auth örnekleri birlikte güncellenir; `PlatformService:InternalApiKey` tanımlı olmalıdır | Bölüm 8 |
+
+**Kapsam dışı gözlem (DL-5 değiştirmez):** ret dalındaki neden yeniden yazımı (`IssuedSessionGuard.cs:82-83@9283c3e04`) bütün belge yazımıdır
+(`UpdateAsync` → `ReplaceOneAsync`, `RefreshTokenRepository.cs:37-40`); DL-1'in içeriğidir, CT'ye ayrı bulgu olarak bildirilir.
+
 ## 1. Module Summary
 
 MOD-0360 kiracı kullanıcısının kimliğini ve yaşam döngüsünü taşır. Bu takip paketi kullanıcının **oturumlarının** yaşam
@@ -222,6 +258,10 @@ döngüsünü kapatır:
   sınırı; tek kullanımlık, kısa ömürlü, karması saklanan jeton; 7 dilde e-posta; mevcut `set-password` kapısında kullanım.
 - **DL-4 — oturumlarım + "her yerden çık":** kendi canlı oturumlarını görme, birini ya da diğerlerinin hepsini kapatma;
   isteğe bağlı yönetici görünümü (SQ-16); çıkış erişim jetonunu da düşürür (SQ-23).
+- **DL-5 — döndürme sonrası hata telafisi (r7, sahip kararı 03):** yenileme eski anahtarı döndürdükten sonra bir okuma ya da yazım hata
+  verirse eski anahtarın nedeni koşullu yazımla `rotation-incomplete`'e çevrilir, yeni anahtar kapatılır ve istek 503 döner; eski anahtarla
+  yeniden deneme 401 `AUTH_SESSION_ENDED` alır ve kullanıcının öbür oturumları kapanmaz (bugün 500 ve yeniden denemede bütün oturumlar
+  kapanıyor). Kiracı ve platform yenilemesi; Auth, tek sahip.
 
 Mobil istemci bu depoda değildir; paket API sözleşmesini ve istemciden beklenen davranışı yazar (mobilin bugünkü kiracı çözümü
 ve 401'de yenileme davranışı **doğrulanmadı**).
@@ -234,8 +274,10 @@ ve 401'de yenileme davranışı **doğrulanmadı**).
 - K2 denetim izi (yazıcı, okuyucu, `GET /api/users/{id}/access-history`).
 - Kiracı "şifremi unuttum" istek ucu, `PasswordResetLinkKind`, kendi-servis e-postası, Web giriş bağlantısı (BL-328 2. aşama).
 - Kendi oturum listesi, tek ve toplu kapatma, Profil "Oturumlarım"; `RefreshToken.SessionStartedAtUtc`.
+- Yenileme döndürmesinden sonraki hatanın telafisi, `rotation-incomplete` nedeni (DL-5, r7).
 
 **Kapsam dışı**
+- Döndürmeyi geri alma (B) ve döndürülmüş anahtarın yeniden kullanım payı (C) — seçilmedi (Bölüm 0.9).
 - Platform yöneticisi oturumları ve parola akışı (`CAND-CAP-0003-FU02`).
 - Tedarikçi kullanıcısının parola sıfırlaması (FU01 FU-C) ve tedarikçi kapısının çıkışı (FU01 DL-2) — SQ-18.
 - Her servisin kendi doğrulayıcısına iptal denetimi (FU-A, SQ-3).
@@ -258,12 +300,15 @@ ve 401'de yenileme davranışı **doğrulanmadı**).
 - **Repository:** `ITokenRevocationRepository` (ekle; `CreatedAtUtc ≥ x` ile oku; süresi dolmamışların hepsini oku; kullanıcının
   `NotBeforeUtc > t` kaydı var mı). Nedenle kullanıcı düzeyi iptal var olan `RevokeLiveSessionsAsync(userId, tenantId, reason)`
   (`RefreshTokenRepository.cs:94-108`); `IRefreshTokenRepository`'ye yalnız ekleme: oturumla iptal, kullanıcının canlı oturumlarını listeleme.
+  DL-5 (r7, yalnız ekleme): `IRefreshTokenRepository.TryMarkRotationIncompleteAsync` — döndürülmüş anahtarın nedenini koşullu olarak
+  `rotation-incomplete` yapar (Bölüm 5 DL-5).
 - **Komutlar:**
   - DL-1 (değişen): `SetUserActiveStatusCommand`, `UpdateUserCommand` (yalnız aktif → pasif geçişte), `DeleteUserCommand`;
     SQ-6 kararıyla `RevokeRoleCommand`, `RevokePermissionCommand`, `AdminResetPasswordCommand`.
   - DL-3 (yeni): `RequestTenantPasswordResetCommand`. (değişen): `SetTenantPasswordCommand`.
   - DL-4 (yeni): `RevokeOwnSessionCommand`, `RevokeAllOwnSessionsCommand`; isteğe bağlı `RevokeUserSessionsCommand`;
     (değişen, SQ-23) `LogoutCommand`.
+  - DL-5 (değişen, r7): `RefreshTokenCommand` — yalnız döndürmeden sonraki hata yolunun telafisi; başarılı yol ve ret yolları değişmez.
 - **Sorgular:** `GetTokenRevocationsQuery` (iç akış), `GetUserAccessHistoryQuery` (DL-1), `GetOwnSessionsQuery` (DL-4);
   isteğe bağlı `GetUserSessionsQuery`.
 - **API uçları (Auth 5056; dış erişim yalnız Gateway 5000 üzerinden):**
@@ -417,6 +462,73 @@ Yollar dilim başında yeniden ölçülür; burada adı geçmeyen dosyaya dokunu
   Profil sayfa yardımı kaydı (kod DL-4 başında ölçülür)
 - Testler: `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Sessions/` (yeni)
 
+**DL-5 (Auth — tek sahip; döndürme sonrası hata telafisi; r7, sahip kararı 03)** — satır atıfları **`9283c3e04`'te** ölçüldü (DL-1 PR #574
+ucu; main'de bu kod yok); yollar DL-5 başında main üzerinde yeniden ölçülür.
+- Değişir: `.../Features/Auth/Handlers/CommandHandlers/RefreshTokenCommandHandler.cs` — `:282` `TryRotateAsync` başarılı olduktan sonraki
+  bölüm (`:288-331`: `:290` / `:319` yoklama, `:306` `CreateAsync`, `:311` platform koruması, `:320` kiracı koruması; aynı blokta kalan
+  bellek içi yanıt kurulumu `:333-348` G/Ç yapmaz) tek bir telafi bloğuyla sarılır; iki aktör için de. Hata yakalanınca sırayla:
+  (a) eski anahtarın nedeni `TryMarkRotationIncompleteAsync(oldToken.Id, tokenTenantId, newRefreshTokenHash, …)` ile koşullu çevrilir;
+  (b) yeni anahtar var olan `RevokeIfLiveAsync(newRefreshTokenStr, SessionRevocationReasons.RotationIncomplete, …)` ile kapatılır
+  (koşullu; yazılmamışsa hiçbir satıra dokunmaz, ret dalında `:72` önce kapattıysa nedeni korunur); her adım kendi `try`'ındadır, (a)
+  düşse de (b) denenir; (c) yanıt 503 — `Response<AuthResponse>.Fail(PlatformAdministratorRecordAnswer.UnavailableMessage,
+  [new ResponseError(AuthRefusalCodes.LoginUnavailable)], 503)` (emsal `PlatformLoginCommandHandler.cs:84`; gövdede e-posta, kullanıcı
+  kimliği, anahtar yok); (d) telafi yazımlarından biri düşerse uyarı kaydı `EventCode=AUTH_REFRESH_ROTATION_COMPENSATION_FAILED`, adım
+  (`old-key` / `new-key`), `TenantId` (e-posta ve kullanıcı kimliği yok; emsal `TenantDoorPlatformAccountRefusal.cs:15`, `:22-23`), yanıt
+  yine 503; başarılı telafide tek uyarı `EventCode=AUTH_REFRESH_ROTATION_INCOMPLETE` + `TenantId`. Telafi yazımları istek belirtecini
+  kullanmaz (`CancellationToken.None`; üst sınırı Mongo istemcisinin kendi zaman aşımı): istemci iptalinde de koşar, ardından
+  `OperationCanceledException` yeniden fırlatılır (bugünkü iptal davranışı); öteki istisnalar 503'e dönüşür. Koruma bir **karar** olarak
+  reddederse (istisna değil) yol bugünkü gibidir; telafi yalnız istisnada çalışır.
+- Değişir: `.../Application/Common/SessionRevocationReasons.cs` — yeni sabit `RotationIncomplete = "rotation-incomplete"`; `NotTheft`
+  başlatıcısına (`:64-67`, `PasswordChanged`'in yanına `:66`) girer; `Recorded` (`:48-51`) ve `CoveredByPasswordCheck` (`:57-60`) değişmez —
+  `TokenRevocation` nedeni değildir, iptal kaydı yazılmaz, Gateway akışı etkilenmez. `rotated` değeri sabite alınmaz (bugün
+  `RefreshTokenRepository.cs:87`'de yazı; yeni üye aynı değeri süzer).
+- Değişir (yalnız ekleme): `.../Application/Common/Interfaces/IRefreshTokenRepository.cs` + `.../Persistence/Repositories/RefreshTokenRepository.cs`
+  — yeni koşullu üye `Task<bool> TryMarkRotationIncompleteAsync(Guid rotatedTokenId, Guid tenantId, string replacedByTokenHash,
+  CancellationToken ct)`: tek `Collection.UpdateOneAsync`; filtre `Id == rotatedTokenId` VE `TenantId == tenantId` VE `IsDeleted == false`
+  VE `RevokedReason == "rotated"` VE `ReplacedByTokenHash == replacedByTokenHash`; güncelleme yalnız `RevokedReason = "rotation-incomplete"`
+  ve `UpdatedAt` — `RevokedAt`, `RevokedByIp`, `ReplacedByTokenHash` korunur (anahtar iptal kalır); dönüş `ModifiedCount == 1`. Kiracı
+  filtreye açıkça yazılır, istek bağlamına dayanmaz (platform yenilemesi bağlam kurmaz — `RefreshTokenCommandHandler.cs:138-141`). Bütün
+  belge yazımı (`UpdateAsync` → `ReplaceOneAsync`, `RefreshTokenRepository.cs:37-40`) kullanılmaz (BL-529 FIX2 / FIX3). Ad `Try` ile başlar:
+  yazıcı fiili açıktır ve envanter testinin düzenli ifadesi (sözleşme testi `:294`) çağrıyı yazıcı sayar — ad envanterden kaçmak için
+  seçilmez. **Yeni yazıcısız yol ölçülemedi:** mevcut koşullu üyelerin hepsi yalnız canlı anahtara yazar (`RevokeIfLiveAsync` `:65-76`,
+  filtre `:68-70`; `TryRotateAsync` `:78-92`, filtre `:80-82`; `RevokeLiveSessionsAsync` `:94-108`, filtre `:97-101` — hepsi
+  `RevokedAt == null`); iptal edilmiş anahtarın nedenini koşullu değiştiren üye yok; tek seçenek bütün belge yazımıdır ve yasaktır.
+- Değişmez: `IssuedSessionGuard.cs` (kural, iki aşırı yükleme, ret dalı), `TokenRevocation` ve deposu, Gateway, Web,
+  `PlatformLoginCommandHandler.cs`, `PlatformAuthController.cs`, `DependencyInjection.cs` dosyaları (yeni kayıt yok).
+- **Platform istisnası (DL-5):** Bölüm 5 DL-1'deki "platform çağıranları … değişmez" cümlesi ve Bölüm 6 koruması DL-5'te de geçerlidir:
+  platform korumasının kuralı (yalnız parola karması, `IssuedSessionGuard.cs:23-42@9283c3e04`) değişmez. Tek istisna: `RefreshTokenCommandHandler`'ın
+  platform dalındaki `:306` `CreateAsync` ve `:311` koruma çağrısının çevresine kiracı dalıyla aynı hata telafisi eklenir.
+- Test (yeni): `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/SessionRevocation/RefreshRotationCompensationTests.cs`.
+  Ölçüm: `9283c3e04`'te yenileme işleyicisinin adlı bir işleyici test dosyası yok; `RefreshTokenCommandHandler`'ı anan test dosyaları
+  `Auth/PlatformAccountAtTenantDoorTests.cs`, `Auth/PlatformRefreshActorTypeFromRecordTests.cs`, `Auth/PlatformRoleConvergenceAtMintTests.cs`,
+  `Auth/TenantEffectivePermissionIssuanceArchitectureTests.cs` ve sözleşme testi; kiracı yenilemesinin gerçek Mongo testleri `SessionRevocation/`
+  altında `SessionRevocationTestHost` üzerindendir (`NonTheftReasonsRefreshTests.cs`, `SessionRevokeRefreshRaceTests.cs`) — yeni dosya bu
+  düzeni izler. Yeni üyenin koşullu filtresi aynı dosyada gerçek Mongo ile sınanır (AC-53); bu çalışma kopyasında ayrı bir Persistence test
+  projesi yok (`services/Diten.AuthService/tests/`: `Diten.AuthService.Application.Tests`, `Diten.AuthService.AccountKindAcceptanceHost(.Tests)`,
+  `Diten.AuthService.ServiceClientRegistry.Tests`).
+- Test (değişir): `.../SessionRevocation/SessionRevocationTestHost.cs` — `FaultProxy<T>.TenantsOf` (`:476-482`) `RefreshToken r => [r.TenantId]`
+  alır: bugün kiracıyı yalnız `Guid`, `TokenRevocation`, `SessionAccessAuditEntry` argümanından çıkardığı için `IRefreshTokenRepository.CreateAsync(RefreshToken)`
+  ve `UpdateAsync(RefreshToken)` arızası kurulamıyor (`RevocationFaults.Fail` `:417`). Platform vektörü (AC-55) için ya sunucuya platform
+  yenileme yardımcısı eklenir (bugün `RefreshAsync` `:179-183` yalnız kiracı erişim jetonu üretir) ya da emsal `Auth/PlatformRefreshActorTypeFromRecordTests.cs`
+  sahte deposuyla yazılır — seçim DL-5 başında ölçülür.
+- Test sahteleri (derleme): `IRefreshTokenRepository`'yi uygulayan test sahteleri yeni üyeyi tek satırla alır, davranış değişmez —
+  `9283c3e04`'te 16 dosyada 17 sahte (`TryRotateAsync(Guid tokenId` imzasıyla `git grep`): `Auth/PlatformAccountAtTenantDoorTests.cs`,
+  `Auth/PlatformLoginActorTypeFromRecordTests.cs`, `Auth/PlatformRefreshActorTypeFromRecordTests.cs`, `Auth/PlatformRoleConvergenceAtMintTests.cs`,
+  `Auth/RegisterCommandHandlerTests.cs`, `Roles/RevokePermissionCommandHandlerTests.cs`, `Testing/SessionRevocationForTests.cs`,
+  `Users/AccountKindTests.cs`, `Users/AdminResetInvalidatesEndpointTests.cs`, `Users/RevokeRoleCommandHandlerTests.cs`,
+  `Users/SetUserActiveStatusGuardTests.cs`, `Users/StewardWorld.cs`, `Users/TenantLoginActiveStatusTests.cs`, `Users/TenantUserInvitationTests.cs`,
+  `Users/UserAdminActionsTests.cs`, `Users/UserLifecycleTests.cs` (iki sahte) — hepsi `.../Diten.AuthService.Application.Tests/` altında;
+  liste DL-5 başında yeniden ölçülür.
+- Test (yalnız SQ-29 sahip kararıyla): `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Operational/ProductIdentityEntitlementReconciliationCommandContractTests.cs`
+  — kapalı yazıcı envanteri. Beklenen değişiklik (düzenli ifade `:294`'e göre sözcüksel öngörü; gerçek liste işçi raporunda):
+  `RefreshTokenRepository.cs|RefreshToken|Collection.UpdateOneAsync` 3 → 4 (`FrozenWriterCalls`, `:532`); yeni
+  `RefreshTokenCommandHandler.cs|IRefreshTokenRepository|_refreshTokenRepository.TryMarkRotationIncompleteAsync|1`; yeni
+  `RefreshTokenCommandHandler.cs|IRefreshTokenRepository|_refreshTokenRepository.RevokeIfLiveAsync|1`. `AddPersistence` parmak izi değişmez
+  (DL-5 DI kaydı eklemez). Kayıt 02 (`docs/records/decisions/2026-12/mod0360-fu02-owner-decisions-02.md`) elle düzeltmeyi yalnız DL-1 için
+  verdi; DL-5 için aynı kural (satır satır gerekçe, yeniden üretme yok) ayrı sahip kararıdır — SQ-29. Karar gelmeden işçi bu dosyaya dokunmaz
+  ve envanter kırmızısında durur.
+- Defter: değişmez — `RefreshTokenCommand` `## Bilinen borç`'ta kalır (`tests/architecture/audit-ledger/Diten.AuthService.md:51`), `PinnedCounts` aynı (Bölüm 21).
+
 ## 6. Protected Paths
 
 - `.antigravity/**` — kullanıcı onayı olmadan değişmez.
@@ -426,7 +538,8 @@ Yollar dilim başında yeniden ölçülür; burada adı geçmeyen dosyaya dokunu
 - MOD-0360-FU01 dosyaları (`Features/SupplierActorBindings/**`, `SupplierActorBindingsController.cs`, `ISupplierAccessAuditWriter`
   ve uygulaması) — yalnız emsal.
 - `services/Diten.AuthService/src/Diten.AuthService.Api/appsettings.json` `JwtSettings` değerleri (`:49-50`).
-- `PlatformAuthController.cs` platform parola akışı ve `IssuedSessionGuard`'ın platform çağıranlarının davranışı.
+- `PlatformAuthController.cs` platform parola akışı ve `IssuedSessionGuard`'ın platform çağıranlarının davranışı. DL-5 istisnası (r7):
+  `RefreshTokenCommandHandler`'ın platform dalına yalnız döndürme sonrası hata telafisi eklenir; platform korumasının kuralı değişmez (Bölüm 5 DL-5).
 - Auth'un bu paketin listesinde olmayan her dosyası (XMC-001).
 
 ## 7. Dependencies
@@ -472,6 +585,12 @@ Yollar dilim başında yeniden ölçülür; burada adı geçmeyen dosyaya dokunu
 - Kişisel veri: oturum listesindeki IP ve cihaz bilgisi kişisel veridir (SQ-14 sahip kararı: maskeli gösterim, saklama oturum ömrü kadar — AC-48); denetim satırına parola, jeton, bağlantı ve karmaları
   yazılmaz; eşleşmeyen "şifremi unuttum" isteği kayıt üretmez.
 - "Şifremi unuttum" isteği parolayı, kilidi ve oturumları **değiştirmez** (emsal `PlatformAuthController.cs:231` yorumu).
+- **Canlıya geçiş (r7 bilgi notu — PR #574 ikinci onaylayanının notu; DL-1 ve DL-5 için):** canlıya geçerken **bütün Auth örnekleri
+  birlikte** güncellenir. Gerekçe: karışık sürümde eski örnek yeni nedenleri (DL-1 nedenleri, DL-5 `rotation-incomplete`) `NotTheft`'te
+  tanımaz ve yeniden sunulan anahtarı hırsızlık sayıp kullanıcının bütün oturumlarını kapatır (`9283c3e04`'te `RefreshTokenCommandHandler.cs:87-93`).
+  **Platform denetim iç anahtarı** (`PlatformService:InternalApiKey`, `PlatformServiceOptions.SectionName` = `PlatformService`) tanımlı
+  olmalıdır: tanımsızsa merkezi denetim iletimi atlanır ve yalnız uyarı yazılır (`9283c3e04`'te `PlatformAuditForwarder.cs:60-62`); erişim
+  geçmişi okumasının meta-denetimi (AC-35) bu iletime dayanır. Değer pakete ve koda yazılmaz; yapılandırma işidir, canlıya yalnız Beste çıkar.
 
 ## 9. Layout & Shell Contract
 
@@ -535,6 +654,8 @@ services/Diten.AuthService/src/Diten.AuthService.Application/Features/Sessions/
 - CRUD kümesi ve `BulkDelete` yok; toplu kapatma tek komuttur.
 - Denetleyiciler mevcut sınıflarda; `CustomBaseController` + `Response<T>`; ince denetleyici, MediatR'a devreder.
 - Değişen mevcut işleyiciler adlarını korur.
+- DL-5 (r7) yeni üretim dosyası açmaz: `RefreshTokenCommandHandler`, `SessionRevocationReasons`, `IRefreshTokenRepository` ve
+  `RefreshTokenRepository` adlarını korur; yeni dosya yalnız test (`SessionRevocation/RefreshRotationCompensationTests.cs`).
 
 ## 11. Frontend File Contract
 
@@ -645,6 +766,28 @@ frontend/Diten.Web/wwwroot/assets/js/Profile/
 - **"Bu cihaz dahil" sonrası 5 sn içinde giriş:** Auth 401 `AUTH_SESSION_ENDED`; Web giriş sayfası (DL-3) 7 dilde `Auth.Error.SessionEndedRetry`
   ("Oturumlarınız az önce kapatıldı. Birkaç saniye sonra yeniden giriş yapın.") gösterir, parola hatası metnini göstermez (AC-47).
 
+**DL-5 (r7; satır atıfları `9283c3e04`'te)** — ortak sonuç "telafi": eski anahtarın nedeni koşullu yazımla `rotation-incomplete`, yeni
+anahtar (varsa ve canlıysa) `rotation-incomplete` ile iptal, yanıt 503 `AUTH_LOGIN_UNAVAILABLE`, uyarı `AUTH_REFRESH_ROTATION_INCOMPLETE`;
+eski anahtarla yeniden deneme `:80` dalında 401 `AUTH_SESSION_ENDED`, `RevokeAllByUserAsync` çağrılmaz, öbür oturumlar canlı (AC-51, AC-52).
+- **Döndürmeden sonra `CreateAsync` düşer (`:306`):** yeni anahtar yazılmamıştır; telafi yalnız eski anahtarın nedenini çevirir, (b)
+  adımı hiçbir satıra dokunmaz. Ekleme yazılıp yanıtı kaybolduysa (b) yeni anahtarı kapatır.
+- **Koruma okuması düşer** (kiracı: kullanıcı yeniden okuması `IssuedSessionGuard.cs:96@9283c3e04`, `FindBlockingAsync` `:112`; platform: kullanıcı
+  okuması `:32`): yeni anahtar yazılmış ve canlıdır; telafi eski anahtarı çevirir, yeni anahtarı kapatır.
+- **Ret dalı yazımı düşer** (`:72` `RevokeIfLiveAsync`, `:79` `GetByTokenAsync`, `:83` `UpdateAsync`): yeni anahtarı `:72` kapattıysa (b) onun
+  nedenine dokunmaz; eski anahtar hâlâ `rotated` ise çevrilir; `:83` yazımı uygulanıp hata döndüyse eski anahtar kaydın nedenini taşır ve
+  koşullu filtre ona dokunmaz (o neden de `NotTheft`'tedir).
+- **Platform yenilemesi (`:306`, `:311`):** aynı telafi; platform korumasının kararı değişmez (AC-55).
+- **İstemci iptali** (istek belirteci iptal, depo çağrısı `OperationCanceledException`): telafi istek belirteci olmadan koşar, sonra iptal
+  yeniden fırlatılır (AC-56).
+- **Başka bir yazım eski anahtarın nedenini ya da `ReplacedByTokenHash`'ini değiştirmiş:** telafi dokunmaz (koşullu filtre); yanıt yine 503 (AC-53).
+- **Telafi yazımının kendisi düşer:** uyarı `AUTH_REFRESH_ROTATION_COMPENSATION_FAILED` (olay kodu, adım, `TenantId`; e-posta ve kullanıcı
+  kimliği yok); yanıt yine 503. Eski anahtar `rotated` kalırsa yeniden deneme bugünkü gibi hırsızlık dalına düşer ve kullanıcının bütün
+  oturumları kapanır. **Kalan risk (açıkça kabul):** telafi aynı veritabanına yazar; veritabanının bütünüyle düştüğü durum kapatılmaz (AC-54).
+- **Kapsam dışı kalan riskler:** (1) yanıt sunucudan çıktıktan sonra ağda kaybolur (sunucu başarılı, istemci yeni anahtarı almadı) — yeniden
+  deneme hırsızlık dalına düşer; bu B / C seçeneklerinin alanıdır, seçilmedi; (2) `TryRotateAsync`'in kendisi fırlatır ve yazımı uygulanmış
+  olabilir — sahip kararı `:288-331` ile sınırlı, FU-L; (3) parola karması reddinde eski anahtarın `rotated` kalması (r4 Bilgi 5) istisna
+  yolu değildir, DL-5 değiştirmez.
+
 ## 14. Authorization Convention
 
 ```text
@@ -671,6 +814,7 @@ Actor type           : tenant_user; platform_admin / partner_admin / supplier_us
   (`Views/Profile/Index.cshtml:9-13`).
 - **Anonim uç:** izin anahtarı olamaz; korumalar ölçüttür (AC-15…AC-19, AC-22).
 - **UAS-001:** yetkisiz kullanıcıya "Oturumlarım" iskeleti çizilmez; yüklenemezse ret metni.
+- **DL-5 (r7):** yetki kapısı değişmez; yenileme ucunun bugünkü kapısı ve aktör denetimleri aynen kalır, yalnız hata yolu eklenir.
 
 ## 15. Gateway / API Routing Decision
 
@@ -683,6 +827,8 @@ Karar: **Ocelot rota değişikliği gereksiz; Gateway kod değişikliği gerekli
 - Ara katman `UseAuthentication` (`Program.cs:185`) ile `TenantResolutionMiddleware` (`:186`) arasına girer.
 - DL-3: `forgot-password` kiracıyı girişle aynı yoldan alır; kamu listesine (`TenantResolutionMiddleware.cs:438-449`) ekleme
   gerekirse Gateway kod değişikliğidir (XMC-001), DL-3 başında ölçülür (SQ-11).
+- DL-5 (r7): Gateway kodu ve rota değişikliği yok; `rotation-incomplete` iptal kaydı nedeni değildir, iç akışa girmez; yenileme ucu
+  Gateway iptal denetiminden muaf tutulur (AC-39, DL-2).
 
 ## 16. Acceptance Criteria
 
@@ -740,6 +886,13 @@ Karar: **Ocelot rota değişikliği gereksiz; Gateway kod değişikliği gerekli
 - [ ] AC-49 (zorunlu) — [DL-4] Kendi-oturum uçları `[Authorize]` ile çalışır ve `[HasPermission]` taşımaz; aynı kiracıdaki başka kullanıcının `sessionId`'siyle `POST /api/auth/sessions/{sessionId}/revoke` 404 alır, başka kiracıdaki kullanıcının `sessionId`'siyle 404 alır, iki gövde var olmayan kimlikle bayt bayt aynıdır ve iki oturum da canlı kalır; `GET /api/auth/sessions` ve `POST /api/auth/sessions/revoke-all` yalnız çağıranın `userId` + `tenantId` oturumlarını okur ve sonlandırır.
 - [ ] AC-50 (zorunlu) — [DL-1] `TokenRevocation` kaydının `ExpiresAtUtc`'si `NotBeforeUtc + 24 sa 30 sn`'dir ve `ExpiresAtUtc` üzerinde `ExpireAfter = 0` TTL indeksi vardır; geçmiş `ExpiresAtUtc` ile yazılan kayıt yoklamayla en çok 120 sn içinde koleksiyonda yoktur, süresi geçmemiş kayıt durur; aynı olayın `authAuditLogs` satırları kayıt silindikten sonra da erişim geçmişi ucundan okunur; `authAuditLogs` koleksiyonunda TTL indeksi yoktur.
 
+- [ ] AC-51 (zorunlu) — [DL-5] Kiracı yenilemesinde `TryRotateAsync` başarılı olduktan sonra arıza enjeksiyonuyla şu dört noktadan biri fırlattığında — (1) korumanın `FindBlockingAsync`'i, (2) korumanın kullanıcı yeniden okuması, (3) yeni anahtarın `CreateAsync`'i, (4) koruma bir iptal kaydıyla reddederken ret dalındaki eski anahtar `UpdateAsync`'i — yenileme 503 ve `errorCodes` içinde `AUTH_LOGIN_UNAVAILABLE` döner, yanıt gövdesinde e-posta, kullanıcı kimliği ve anahtar yoktur; sunulan eski anahtarın `RevokedReason`'ı `rotation-incomplete`'tir, `RevokedAt`'ı ve `ReplacedByTokenHash`'i döndürmedeki değerdir; vektör (1) ve (2)'de yeni anahtar `rotation-incomplete` ile, vektör (4)'te kaydın nedeniyle iptal edilmiştir; vektör (3)'te yeni karmalı satır yoktur; çağrının sonunda o oturumun hiçbir anahtarı canlı değildir.
+- [ ] AC-52 (zorunlu) — [DL-5] AC-51'in her vektöründen sonra aynı eski anahtarla yapılan ikinci yenileme 401 ve `errorCodes` içinde `AUTH_SESSION_ENDED` alır ("Security violation detected" metni değil); `RevokeAllByUserAsync` çağrılmaz: aynı kullanıcının arızadan önce açılmış ikinci oturumunun anahtarı canlı kalır ve o anahtarla yenileme başarılıdır. `rotation-incomplete` `SessionRevocationReasons.NotTheft` kümesindedir; `Recorded` ve `CoveredByPasswordCheck` kümelerinde değildir ve telafi `TokenRevocation` kaydı yazmaz.
+- [ ] AC-53 (zorunlu) — [DL-5] Telafinin neden yazımı koşullu ve atomiktir: tek belge güncellemesi, filtre `Id` + `TenantId` + `RevokedReason == "rotated"` + `ReplacedByTokenHash == bu isteğin yeni karması`, değişen alan yalnız `RevokedReason` (ve `UpdatedAt`). Döndürme ile arıza arasında eski anahtarın nedeni test kancasıyla `admin-reset` yapılmışsa telafiden sonra neden `admin-reset` kalır; `ReplacedByTokenHash`'i başka bir karmaya çevrilmişse neden `rotated` kalır; iki vakada da yanıt 503'tür. Telafi bütün belge yazımı (`UpdateAsync` / `ReplaceOneAsync`) kullanmaz.
+- [ ] AC-54 (zorunlu) — [DL-5] Telafinin neden yazımı (yeni üye) arıza enjeksiyonuyla fırlattığında yanıt yine 503 `AUTH_LOGIN_UNAVAILABLE`'dır ve bir uyarı kaydı `EventCode=AUTH_REFRESH_ROTATION_COMPENSATION_FAILED`, adım ve `TenantId` ile yazılır; eski anahtar `rotated` kalır (kalan risk, Bölüm 13). Başarılı telafide bir uyarı kaydı `EventCode=AUTH_REFRESH_ROTATION_INCOMPLETE` ve `TenantId` ile yazılır. İki kayıtta da e-posta, kullanıcı kimliği, anahtar ve karma yoktur.
+- [ ] AC-55 (zorunlu) — [DL-5] Platform yöneticisi yenilemesinde (`platform_admin`) döndürmeden sonra `CreateAsync` ya da platform korumasının kullanıcı okuması fırlattığında aynı telafi uygulanır: 503 `AUTH_LOGIN_UNAVAILABLE`, eski anahtar `rotation-incomplete`, yeni anahtar yazıldıysa iptal; aynı eski anahtarla ikinci yenileme 401 `AUTH_SESSION_ENDED` alır ve hesabın öteki platform oturumu canlı kalır. Platform korumasının kuralı değişmez: döndürmeden sonra parola değişmişse platform yenilemesi bugünkü gibi 401 alır, telafi çalışmaz ve eski anahtar `rotated` kalır; mevcut platform yenileme testleri değişmeden geçer.
+- [ ] AC-56 (zorunlu) — [DL-5] İstemci isteği döndürmeden sonra iptal ettiğinde (test kancası döndürmeden sonra isteğin `CancellationToken`'ını iptal eder, sonraki depo çağrısı `OperationCanceledException` fırlatır) telafi istek belirtecinden bağımsız koşar: eski anahtar `rotation-incomplete`, yeni anahtar yazıldıysa iptal; `OperationCanceledException` telafiden sonra çağırana yeniden fırlatılır; aynı eski anahtarla sonraki yenileme 401 `AUTH_SESSION_ENDED` alır ve aynı kullanıcının ikinci oturumu canlı kalır.
+
 ## 17. Test Expectations
 
 | AC | Test (öneri adı) | Tür | Sabotaj (üretim kodu → test kırmızı) |
@@ -794,6 +947,12 @@ Karar: **Ocelot rota değişikliği gereksiz; Gateway kod değişikliği gerekli
 | AC-49 | `Sessions/OwnSessionOwnershipHttpTests` (aynı kiracı başka kullanıcı, başka kiracı, var olmayan kimlik) | HTTP + gerçek Mongo | sorgudan `UserId` filtresi kaldırılır → başka kullanıcı vakası kırmızı / `TenantId` filtresi kaldırılır → başka kiracı vakası kırmızı / ret gövdesi ayrışır → bayt eşitliği vakası kırmızı |
 | AC-50 | `SessionRevocation/TokenRevocationTtlTests` + `AuthAuditLogsHasNoTtlTests` | gerçek Mongo + mimari | `ExpiresAtUtc` hesabı değişir (ör. + 7 gün) → süre vakası kırmızı / TTL indeksi kaldırılır → silinme vakası kırmızı / `authAuditLogs`'a TTL indeksi eklenir → kırmızı |
 | AC-45 | Gateway `RevocationFeedPagingTests` (örtüşmede > limit; tam yüklemede ikinci sayfada hata) | sahte Auth | yoklayıcı ilk sayfadan sonra durur → kırmızı / tam yükleme sayfa sayfa kümeye yazar → kısmi küme vakası kırmızı |
+| AC-51 | `SessionRevocation/RefreshRotationCompensationTests` — dört hata vektörü ayrı ayrı: (1) `RevocationFaults.Fail("ITokenRevocationRepository.FindBlockingAsync", tenant)`; (2) `Fail("IUserRepository.GetByIdAndTenantAsync", tenant, afterCalls: 1)` — `9283c3e04`'te işleyici `:143` birinci, koruma `:96` ikinci çağrı olarak okunuyor, sayı DL-5 başında ölçülür; (3) `Fail("IRefreshTokenRepository.CreateAsync", tenant)`; (4) yoklama `IssuerAfterRotation`'da oturum düzeyi `user-revoked` kaydı (emsal `SessionRevokeRefreshRaceTests`) + `Fail("IRefreshTokenRepository.UpdateAsync", tenant)`. Vektör (3) ve (4) `TenantsOf`'a `RefreshToken` eklenmesini ister (Bölüm 5 DL-5) | işleyici + gerçek Mongo + arıza enjeksiyonu | S7: telafi bloğu 503 yerine istisnayı yeniden fırlatır → dört vektör 500 ile kırmızı |
+| AC-52 | aynı dosya, her vektörde ikinci yenileme + ikinci oturumun yenilemesi (`_host.KeyAsync(other, tenant)` canlı, `RefreshAsync(account, other)` başarılı) + küme üyeliği birim denetimi | işleyici + gerçek Mongo | S1 ve S2 (aşağıda) → ikinci yenileme "Security violation detected", ikinci oturum iptal, kırmızı |
+| AC-53 | aynı dosya, iki koşul vakası: yoklama `IssuerAfterRotation`'da eski anahtarın `RevokedReason`'ı doğrudan Mongo'da `admin-reset` yapılır / `ReplacedByTokenHash`'i başka karmaya çevrilir; ardından `Fail("IRefreshTokenRepository.CreateAsync", tenant)` | işleyici + gerçek Mongo | S3a, S3b (aşağıda) |
+| AC-54 | aynı dosya: `Fail("IRefreshTokenRepository.TryMarkRotationIncompleteAsync", tenant)` + vektör (3); günlük yakalayıcı ile iki olay kodu ve alan denetimi (e-posta, kullanıcı kimliği yok) | işleyici + gerçek Mongo + günlük yakalama | S5: telafi hatası yutulur, uyarı yazılmaz → kırmızı |
+| AC-55 | aynı dosya ya da emsal `Auth/PlatformRefreshActorTypeFromRecordTests.cs` sahte deposu (seçim Bölüm 5 DL-5): platform yenilemesinde `CreateAsync` ve platform korumasının kullanıcı okuması vektörleri; parola değişimi kontrol vakası | işleyici | S6: telafi `if (!isPlatformActor)` ile kiracıya sınırlanır → platform vektörleri 500 ve ikinci yenilemede bütün platform oturumları kapanır, kırmızı |
+| AC-56 | aynı dosya: yoklama `IssuerAfterRotation`'da isteğe verilen `CancellationTokenSource` iptal edilir | işleyici + gerçek Mongo | S4: telafi yazımları istek belirtecini kullanır → telafi de iptal olur, eski anahtar `rotated` kalır, kırmızı |
 
 - Her dilimde: Auth'un **tam** test takımı (filtre yok), `dotnet build` (Auth; DL-2'de Gateway; DL-3/DL-4'te Web),
   `dotnet test gateway/Diten.ApiGateway.Tests` (DL-2), `dotnet test tests/architecture/TenantArchitecture.ArchitectureTests`.
@@ -806,6 +965,21 @@ Karar: **Ocelot rota değişikliği gereksiz; Gateway kod değişikliği gerekli
 - **DL-3 canlı kanıt (E4):** Mailpit'te 7 dilin her biri için bir e-posta; bilinmeyen ve uygun adresin yanıt gövdesi karşılaştırması;
   bağlantının ikinci kullanımı 400.
 - **DL-4 canlı kanıt (E4):** iki tarayıcı oturumu; birinden ötekini kapatma; kapatılanın ilk isteğinde 401, kapatanın çalışmaya devamı.
+- **DL-5 kanıtı (E4):** `RefreshRotationCompensationTests` tam koşusu + Auth'un tam takımı; sabotajların kırmızı / yeşil çıktısı (REP-001).
+  Dilim yalnız Auth'tur; canlı kanıt beklenmez (hata yolu canlıda kurulamaz).
+
+**DL-5 sabotajları (üretim koduna uygulanır; DL-5 kodu `9283c3e04`'te yoktur, satır numarası DL-5 kodunda kayda yazılır — hedef ifade aşağıda
+adıyla verildi; S2'nin hedefi `9283c3e04`'te de vardır).** Her biri uygulanır → kırmızı çıktı kaydedilir → geri alınır → yeşil çıktı kaydedilir.
+- **S1 —** `RefreshTokenCommandHandler.cs` telafi bloğundaki `await _refreshTokenRepository.TryMarkRotationIncompleteAsync(…)` satırı silinir
+  (ya da üye neden olarak `"rotated"` yazar) → AC-52 testinin dört vektörü kırmızı: eski anahtar `rotated` kalır, ikinci yenileme
+  `9283c3e04`'te `:92-93` dalına düşer ("Security violation detected. Please sign in again."), ikinci oturum iptal edilir.
+- **S2 —** `SessionRevocationReasons.cs` `NotTheft` başlatıcısından (`9283c3e04`'te `:64-67`; DL-5 `RotationIncomplete`'i `PasswordChanged`
+  `:66`'nın yanına ekler) `RotationIncomplete` öğesi çıkarılır → `IsNotTheft` (`:74`) false → aynı AC-52 testi kırmızı; küme üyeliği birim
+  denetimi de kırmızı.
+- **S3a —** `RefreshTokenRepository.TryMarkRotationIncompleteAsync` filtresinden `Builders<RefreshToken>.Filter.Eq(t => t.RevokedReason, "rotated")`
+  çıkarılır → AC-53 `admin-reset` vakası kırmızı (neden `rotation-incomplete` olur).
+- **S3b —** aynı filtreden `Builders<RefreshToken>.Filter.Eq(t => t.ReplacedByTokenHash, replacedByTokenHash)` çıkarılır → AC-53 karma vakası kırmızı.
+- **S4 … S7 —** Test tablosundaki AC-54, AC-55, AC-56, AC-51 satırları. Kırmızı vermeyen sabotaj bekçi sayılmaz; neden kırmadığı bulunur.
 
 ## 18. Ready-for-dev Checklist
 
@@ -826,6 +1000,9 @@ Karar: **Ocelot rota değişikliği gereksiz; Gateway kod değişikliği gerekli
 - [ ] Audited Events her yazma komutunu tam bir kez içeriyor; K2 kapalı-başarısız ve testli — var
 - [ ] Sayfa yardımı: Profil yardım metnine adım, 7 dil; tur yok — var
 - [ ] Lookup kararı: lookup yok, sabit yedek liste yok — var
+- [x] DL-5 kapsam kararı: sahip kararı 03 (A seçeneği; B ve C seçilmedi) — Bölüm 0.9
+- [ ] r7 bağımsız incelemesi (SOP §20.4) ve r7'nin CT-APR-01 onay satırı (r6 onayı 0104ee59 r7'yi kapsamaz)
+- [ ] SQ-29 sahip kararı (DL-5 yazıcı envanterinin elle düzeltmesi) — DL-5 kodundan önce
 
 ## 19. Implementation Notes
 
@@ -879,6 +1056,23 @@ Karar: **Ocelot rota değişikliği gereksiz; Gateway kod değişikliği gerekli
   `/api/auth/sessions*` uçları baştan uyar (AC-28). `change-password`'ün bugün `supplier_user`'ı reddettiği doğrulanmadı (FU01 DL-2 işi).
 - **Kaynaklar:** `docs/records/decisions/2026-11/dc03-supplier-user-binding-owner-decisions-01.md`; MOD-0360 ana paketi; MOD-0360-FU01
   paketi; `product-backlog.md:3771`; `tests/architecture/audit-ledger/Diten.AuthService.md`; r1 bağımsız inceleme kaydı.
+- **DL-5 tasarım notları (r7; satır atıfları `9283c3e04`'te):**
+  - *Sıra:* önce eski anahtarın nedeni (güvenlik açısından belirleyici adım: yeniden denemenin hırsızlık dalına düşmesini o önler), sonra
+    yeni anahtarın iptali. Yeni anahtarın ham değeri istemciye hiç ulaşmadığı için (b) düşse bile canlı kalan yeni anahtar kullanılamaz;
+    yine de kapatılır ve süresi dolunca TTL ile silinir.
+  - *Neden ayrı neden adı:* `rotated` hırsızlık sinyalidir (AC-33); `rotation-incomplete` "sunucu döndürmeyi tamamlayamadı, istemci yeni
+    anahtarı almadı" demektir. Yeniden deneyen istemci bir kez 401 `AUTH_SESSION_ENDED` alır ve yeniden giriş yapar; kullanıcının öbür
+    oturumları sürer. Bedeli: o tek oturum için yeniden giriş (A seçeneğinin kabul edilen bedeli).
+  - *Koşullu yazım:* `ReplacedByTokenHash` koşulu telafiyi yalnız bu isteğin döndürmesine bağlar; `RevokedReason == "rotated"` koşulu araya
+    giren her yazımın (koruma ret dalı `IssuedSessionGuard.cs:82-83@9283c3e04`, başka bir tarama) nedenini korur. İkisi de sabotajla sınanır (S3a, S3b).
+  - *503 neden:* hata geçicidir ve iş yapılmamış sayılır; mevcut `AUTH_LOGIN_UNAVAILABLE` kodu ve İngilizce cümle kullanılır, yeni RESX
+    anahtarı gerekmez. İstemcinin 503'teki davranışı (Web `TokenBridge`, mobil) ölçülmedi; ikisi de yeniden denerse AC-52'deki 401'i alır.
+  - *DL-4 ile ilişki (yalnız çapraz başvuru):* AC-48 her sonlanma nedeninde oturum satırlarının IP / UA boşaltmasını ister; DL-4 başında
+    R4-3 listesine `TryMarkRotationIncompleteAsync` de eklenmelidir (DL-4 işçisine not; DL-4 içeriği r7'de değişmedi).
+  - *Ölçüm tabanı:* `RefreshTokenCommandHandler.cs:73-235`, `:245-349`; `IssuedSessionGuard.cs:23-123@9283c3e04`; `SessionRevocationReasons.cs:12-75@9283c3e04`;
+    `RefreshTokenRepository.cs:21-108`; `IRefreshTokenRepository.cs:5-31`; `RepositoryBase.cs:18-58`; `SessionRevocationTestHost.cs:412-482`;
+    sözleşme testi `:121-139`, `:294`, `:340-344`, `:480`, `:532`, `:717-744`; `Diten.AuthService.md:37-58`; `PlatformAuditForwarder.cs:60-62`.
+    Salt okunur; test koşulmadı.
 
 ## 20. Follow-up Items
 
@@ -899,6 +1093,10 @@ Karar: **Ocelot rota değişikliği gereksiz; Gateway kod değişikliği gerekli
 - **FU-K — etkinleştirme ve profil düzenleme yollarının K2 (önce-yaz) olması** (r6): `SetUserActiveStatusCommand`'ın etkinleştirme
   yolu ve `UpdateUserCommand`'ın profil / hesap türü / etkinleştirme yolları DL-1'den sonra da yol b yazar; iki komut bu iş bitene
   kadar `## K2 borcu`'nda kalır (Bölüm 21). Sahibi: Auth sahibi. Tarih: TBD.
+- **FU-L — `TryRotateAsync`'in kendisi fırlattığında telafi** (r7): döndürme yazımı uygulanıp hata dönerse (`9283c3e04`'te
+  `RefreshTokenCommandHandler.cs:282`) eski anahtar `rotated` kalır ve yeniden deneme hırsızlık dalına düşer. DL-5'in koşullu filtresi bu
+  durumda da güvenle koşabilir (döndürme uygulanmadıysa hiçbir satırla eşleşmez), ama sahip kararı 03 kapsamı `:288-331`'dir; genişletme
+  ayrı sahip kararı ister. Sahibi: Auth sahibi. Tarih: TBD.
 
 ## 21. Audited Events
 
@@ -946,6 +1144,7 @@ Aynı ilke `role_removed` (`UserAuditEvents.RoleRemoved`) ve `RoleAuditEvents.Pe
 | RevokeAllOwnSessionsCommand (yeni, DL-4) | `auth.sessions.revoked-all` | RefreshToken (oturumlar) + TokenRevocation | c | includeCurrent; sonlanan oturum sayısı | — |
 | RevokeUserSessionsCommand (yeni, DL-4, isteğe bağlı) | `auth.sessions.revoked-by-admin` | RefreshToken (oturumlar) + TokenRevocation | c | hedef UserId; sonlanan oturum sayısı | — |
 | LogoutCommand (değişen, DL-4, SQ-23) | `auth.session.logged-out` | RefreshToken + TokenRevocation | c | SessionId | — |
+| RefreshTokenCommand (değişen, DL-5, r7; yalnız döndürme sonrası hata telafisi) | yeni denetim olayı yok — yapılandırılmış uyarı kaydı `AUTH_REFRESH_ROTATION_INCOMPLETE` / `AUTH_REFRESH_ROTATION_COMPENSATION_FAILED` (olay kodu, adım, `TenantId`) | RefreshToken (eski ve yeni anahtar) | — (denetim yolu değişmez) | eski anahtarın `RevokedReason`'ı `rotated` → `rotation-incomplete`; yeni anahtar iptali | İstisna sınıfı değil: komut `## Bilinen borç`'tadır (`9283c3e04`'te `Diten.AuthService.md:51`) ve orada kalır; DL-5 borcu ne büyütür ne kapatır (gerekçe aşağıda) |
 
 - **Kayda yazılmayan alanlar:** parola, sıfırlama jetonu ve karması, bağlantı URL'si, erişim / yenileme jetonu ve karması, tam IP.
 - **Davet kabulü (R2-8):** `SetTenantPasswordCommand` davet kabulünü de taşır; önce-yaz yola geçince davet kabulü de denetim deposu
@@ -957,6 +1156,13 @@ Aynı ilke `role_removed` (`UserAuditEvents.RoleRemoved`) ve `RoleAuditEvents.Pe
 - **SQ-6 kararı:** `RevokeRoleCommand`, `AdminResetPasswordCommand` (K2 borcu) ve `RevokePermissionCommand` (bilinen borç) önce-yaz yola
   geçer ve listelerden çıkar; ara durum (iptal kaydı yazan ama en iyi çaba denetimli komut) kabul edilmez. `ChangePasswordCommand`
   kararın dışında kalır (bilinen borçta kalır).
+- **DL-5 (r7) — neden yalnız uyarı kaydı (en dar seçenek, CT teknik kararı):** telafi yeni bir iş olayı değildir; bir yazımın yarıda kalan
+  döndürmesini güvenli yöne çeker ve yalnız erişimi daraltır (anahtar nedeni, anahtar iptali). Yenileme işleyicisine denetim yazıcısı
+  çağrısı eklemek, mimari testin "bilinen borçtaki komut denetlenince listeden çıkmalı" kuralı (`AuditTrailStandardTests.cs:247` vd.,
+  Bölüm 21 r6 notu) yüzünden `RefreshTokenCommand`'ı borçtan çıkarmayı ve bütün yenilemeyi önce-yaz (K2) yola almayı gerektirirdi —
+  A seçeneğinden geniş, sahip kararı 03'ün dışında. **K2 zinciriyle çelişki yok:** `RefreshTokenCommand` bu paketin K2 komut listesinde
+  ve `## K2 borcu`'nda değildir (`9283c3e04`'te `Diten.AuthService.md:37-58` `## Bilinen borç`); `auth-oturum-erisim-gecmisi` izine satır
+  yazılmaz; defter, `AcceptedTrails` ve `PinnedCounts` değişmez. Uyarı kayıtları denetim izi değildir; merkezi denetime iletilmez.
 
 ## 22. Bağımlılık kapıları (dilim başına)
 
@@ -966,6 +1172,7 @@ Aynı ilke `role_removed` (`UserAuditEvents.RoleRemoved`) ve `RoleAuditEvents.Pe
 | DL-2 | DL-1 main'de (akış ucu ve jeton claim'leri); XMC-001 Gateway izni verildi (2026-12-15) |
 | DL-3 | DL-1 main'de (iz, `TokenRevocation`, `SessionRevocationWriter`, neden kümesi); DL-2'yi **beklemez**; XMC-001 Web izni verildi (2026-12-15; gerekirse Gateway kamu listesi aynı izinle) |
 | DL-4 | DL-1 main'de; XMC-001 Web izni verildi (2026-12-15) |
+| DL-5 (r7) | DL-1 main'de (PR #574 merge) + r7 onay satırı (CT-APR-01, onaylayan Beste) main'de + SQ-29 sahip kararı; **canlıya geçişten önce** (DL-1'in canlıya geçişiyle birlikte ya da ondan önce); DL-2 / DL-3 / DL-4'ü **beklemez** |
 
 **Dilim kurgusunun gerekçesi (F-12):** r1'de DL-1 iki sahibe (Auth ve Gateway) yayılıyordu ve en acil talep en ağır önkoşula
 bağlıydı. r2'de DL-1 yalnız Auth'tur, DL-2 yalnız Gateway'dir; iki sahip sırayla ama ayrı iş paketleriyle çalışır ve DL-1 tek başına
@@ -975,10 +1182,31 @@ iz ister ve bu iz DL-1'de kurulur; kullanım kapısı da `TokenRevocation` varl�
 incelemesi R2-5). Bu yüzden DL-3 DL-1 main'de olunca başlar ve Gateway'i beklemez; kullanım kapısının yazdığı iptal kaydının
 Gateway etkisi DL-2'nin uçtan uca ölçütünde (AC-40) sınanır. Böylece T2, T1'in Gateway işiyle paralel ilerleyebilir.
 
+**DL-5'in ayrı dilim olmasının gerekçesi (r7):** DL-1 onaylı r6 kapsamıyla PR #574'te bitmiştir; kusur DL-1'in yeni hata noktalarını
+(`9283c3e04`'te `IssuedSessionGuard.cs:72`, `:79`, `:83`, `:112`) ve BL-529'dan kalanları (`RefreshTokenCommandHandler.cs:306`,
+`IssuedSessionGuard.cs:96@9283c3e04`) birlikte kapsar. DL-1'i yeniden açmak onaylı ve incelenmiş bir iş paketini değiştirirdi; ayrı dilim, tek sahip
+(Auth), küçük yüzey ve kendi ölçütleriyle (AC-51…AC-56) canlıya geçişten önce bağımsız yapılır.
+
 ## 23. Açık sorular
 
-Durum etiketleri: "kapandı — CT teknik kararı" (CT · Destek, sahip kararı değildir) ve "kapandı — sahip kararı". Açık soru yok;
-kapanan sorularda seçenekler yalnız tarihçedir.
+Durum etiketleri: "açık", "kapandı — CT teknik kararı" (CT · Destek, sahip kararı değildir) ve "kapandı — sahip kararı". r6'da açık
+soru yoktu; r7 bir açık soru ekler (SQ-29, yalnız DL-5 kodunu bekletir). Kapanan sorularda seçenekler yalnız tarihçedir.
+
+**Açık — sahip kararı gerekir (r7)**
+
+- **SQ-29 — DL-5'in yazıcı envanteri elle düzeltmesi.** **Durum: açık — sahip kararı gerekir; yalnız DL-5 kodunu bekletir.** Ölçüm
+  (`9283c3e04`'te): `ProductIdentityEntitlementReconciliationCommandContractTests.cs` Auth'un Mongo yazar çağrılarının kapalı envanterini
+  tutar ve değişince "do not regenerate without owner correction" ile kırmızı verir (`:121-139`). DL-5'in en dar biçimi bile envanteri
+  değiştirir: neden yazımı için yeni koşullu üye `RefreshTokenRepository.cs|…|Collection.UpdateOneAsync` 3 → 4, işleyicide iki yeni çağrı
+  satırı (`TryMarkRotationIncompleteAsync`, `RevokeIfLiveAsync`). Yeni yazıcısız yol yok: var olan koşullu üyeler yalnız canlı anahtara
+  yazar, iptal edilmiş anahtarın nedenini değiştirebilen tek yol bütün belge yazımıdır (`UpdateAsync`) ve yasaktır (Bölüm 5 DL-5). Kayıt 02
+  (`docs/records/decisions/2026-12/mod0360-fu02-owner-decisions-02.md`) elle düzeltmeyi yalnız DL-1 için verdi ("Bu kararın kapsamı dışında
+  kalan bir envanter ya da parmak izi değişikliği gerekirse işçi durur.", kayıt 02 `:30`). Seçenekler: (a) DL-5 işçisi aynı kuralla — satır satır gerekçe, yeniden üretme
+  yok, eklenen / değişen satırların tam listesi işçi raporunda — envanteri elle düzeltir (`AddPersistence` parmak izi değişmez);
+  (b) DL-5 yazılmaz, kusur canlıda kalır. **Öneri: (a).** Gerekçe: değişiklik dar (iki yeni çağrı satırı, bir sayı), yeni yazıcı yalnız
+  erişimi daraltır (anahtar nedeni ve iptal; rol, izin, hesap yazmaz), emsal kayıt 02 ve FU01 S-8 / S-9
+  (`docs/records/decisions/2026-11/dc03-supplier-user-binding-owner-decisions-01.md:92-95`). Soru biçimi önerisi: "DL-5 için bekçi
+  yazıcı listesi satır satır gerekçeyle elle güncellensin mi?"
 
 **Kapandı — sahip kararı (Ali, CT · Destek aktardı, 2026-12-15)**
 
@@ -1079,6 +1307,7 @@ kapanan sorularda seçenekler yalnız tarihçedir.
 **Merkez / Control Tower**
 - SQ-7 kararının `CT-DECISIONS.md` defter satırı ve borç listelerinin küçülmesi — DL-1'den önce.
 - FU-D (platform "şifremi unuttum" süresi), FU-H (kiracı askıya alma) ve FU-J (izin daraltan öteki yollar) — ilgili sahiplere iletilsin mi.
+- r7: Bölüm 0.9'daki kapsam dışı gözlem (ret dalındaki neden yeniden yazımının bütün belge yazımı olması, DL-1) — CT değerlendirir.
 
 ## 24. Gerekçe — SAP ve Oracle karşılaştırması
 
@@ -1103,6 +1332,7 @@ introspection) ortak çözüm ailesindendir; SAP / Oracle varsayılanları sahib
 | DL-2 | Gateway iptal denetimi (tek sahip, XMC-001): kayıpsız yoklama, bellek içi küme, soğuk başlangıç, muaf yollar, uçtan uca ret | Repo Scope, Dependencies, Runtime Constraints, Gateway / API Routing Decision, Failure Path to Verify, Acceptance Criteria, Test Expectations | E5 | plan kimliği yok | plan satırı yok |
 | DL-3 | kiracı "şifremi unuttum": anonim istek, aynı yanıt, hız sınırı, bağlantı türü, kendi-servis e-postası (7 dil), mevcut kullanım kapısı + iptal kaydı, Web giriş bağlantısı (BL-328 2. aşama), mobil API — DL-1 main'de olunca başlar, DL-2'yi beklemez | Owned Objects, Entity Fields, Repo Scope, Runtime Constraints, Layout & Shell Contract, Backend File Convention, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Audited Events, Acceptance Criteria, Test Expectations | E4 | plan kimliği yok | plan satırı yok |
 | DL-4 | oturumlarım + "her yerden çık": liste, tek ve toplu kapatma, Profil "Oturumlarım", çıkışın jetonu düşürmesi, kişisel veri saklama; isteğe bağlı yönetici uçları | Owned Objects, Entity Fields, Repo Scope, Layout & Shell Contract, Backend File Convention, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Audited Events, Acceptance Criteria, Test Expectations | E4 | plan kimliği yok | plan satırı yok |
+| DL-5 | döndürme sonrası hata telafisi (Auth, tek sahip; r7, sahip kararı 03): yenilemede `TryRotateAsync`'ten sonraki hatada eski anahtar koşullu yazımla `rotation-incomplete`, yeni anahtar iptal, 503; yeniden deneme 401 `AUTH_SESSION_ENDED`, öbür oturumlar canlı; kiracı ve platform yenilemesi — DL-1 main'de olunca, canlıya geçişten önce; DL-2 / DL-3 / DL-4'ü beklemez | Module Summary, Ownership and Boundaries, Owned Objects, Repo Scope, Protected Paths, Runtime Constraints, Failure Path to Verify, Audited Events, Acceptance Criteria, Test Expectations | E4 | plan kimliği yok | plan satırı yok |
 
 ## Dilim eşlemesi
 
@@ -1112,3 +1342,4 @@ introspection) ortak çözüm ailesindendir; SAP / Oracle varsayılanları sahib
 | DL-2 | AC-1, AC-4, AC-5, AC-7, AC-8, AC-11, AC-12, AC-36, AC-37, AC-38, AC-39, AC-40, AC-45 | AC-14 | T1 — saha çıkışından önce gerekli |
 | DL-3 | AC-15 … AC-23, AC-41, AC-47 | AC-24 | T2 — saha çıkışından önce iyi olur |
 | DL-4 | AC-25 … AC-31, AC-42, AC-48, AC-49 | AC-32 | T3 — saha çıkışından sonra olabilir |
+| DL-5 | AC-51 … AC-56 | — | T1 dayanıklılığı (PR #574 ikinci onaylayanının notu) — canlıya geçişten önce gerekli |
