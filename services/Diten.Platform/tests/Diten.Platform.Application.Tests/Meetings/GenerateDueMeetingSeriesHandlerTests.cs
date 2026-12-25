@@ -41,11 +41,37 @@ public sealed class GenerateDueMeetingSeriesHandlerTests
     private static (GenerateDueMeetingSeriesHandler Handler, FakeMeetingSeriesRepository Series, RecordingMediator Mediator)
         Build(params MeetingSeries[] seed)
     {
+        var built = BuildWithMeetings(seed);
+        return (built.Handler, built.Series, built.Mediator);
+    }
+
+    /// <summary>S28-11 — the sweep checks its chain source through <see cref="MeetingWriteAccess"/> over the same
+    /// in-memory meeting and attendee doubles the rest of the suite uses; the test seeds the source here.</summary>
+    private static (GenerateDueMeetingSeriesHandler Handler, FakeMeetingSeriesRepository Series, RecordingMediator Mediator,
+        FakeMeetingRepository Meetings, FakeMeetingAttendeeRepository Attendees, CapturingLogger Logger)
+        BuildWithMeetings(params MeetingSeries[] seed)
+    {
         var series = new FakeMeetingSeriesRepository { Tenant = TaskTestData.Tenant };
         foreach (var s in seed) { series.Seed(s); }
+        var meetings = new FakeMeetingRepository { Tenant = TaskTestData.Tenant };
+        var attendees = new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant };
+        var writeAccess = TestWriteAccess.For(meetings, attendees, new FakeCurrentUserContext(Guid.Empty));
         var mediator = new RecordingMediator();
-        var handler = new GenerateDueMeetingSeriesHandler(series, mediator, NullLogger<GenerateDueMeetingSeriesHandler>.Instance);
-        return (handler, series, mediator);
+        var logger = new CapturingLogger();
+        var handler = new GenerateDueMeetingSeriesHandler(series, writeAccess, mediator, logger);
+        return (handler, series, mediator, meetings, attendees, logger);
+    }
+
+    private static Meeting SeedSourceMeeting(FakeMeetingRepository meetings, Guid organizer)
+    {
+        var meeting = new Meeting
+        {
+            TenantId = TaskTestData.Tenant, Title = "Önceki", MeetingTypeId = TypeId,
+            StartAt = StartsAt, EndAt = StartsAt.AddHours(1), OrganizerUserId = organizer,
+            IdempotencyKey = Guid.NewGuid().ToString()
+        };
+        meetings.Seed(meeting);
+        return meeting;
     }
 
     [Fact]
@@ -71,9 +97,16 @@ public sealed class GenerateDueMeetingSeriesHandlerTests
     [Fact]
     public async Task KS1_a_later_instance_is_chained_via_ScheduleFollowUpMeetingCommand_when_ChainAsFollowUp_is_true()
     {
+        // S28-11 — the chain source must be one the series organizer can view: seeded with the organizer as its organizer.
         var sourceMeetingId = Guid.NewGuid();
         var series = NewSeries(lastGeneratedAt: StartsAt, lastGeneratedMeetingId: sourceMeetingId);
-        var (handler, _, mediator) = Build(series);
+        var (handler, _, mediator, meetings, _, _) = BuildWithMeetings(series);
+        meetings.Seed(new Meeting
+        {
+            Id = sourceMeetingId, TenantId = TaskTestData.Tenant, Title = "Önceki", MeetingTypeId = TypeId,
+            StartAt = StartsAt, EndAt = StartsAt.AddHours(1), OrganizerUserId = SeriesOrganizer,
+            IdempotencyKey = Guid.NewGuid().ToString()
+        });
         mediator.ScheduleFollowUpResult = Response<ScheduleFollowUpMeetingResultDto>.Success(
             new ScheduleFollowUpMeetingResultDto(Guid.NewGuid(), 2), 201, CorrelationId);
 
@@ -85,6 +118,86 @@ public sealed class GenerateDueMeetingSeriesHandlerTests
         Assert.False(mediator.CreateMeetingWasSent);
         Assert.True(mediator.ScheduleFollowUpWasSent);
         Assert.Equal(sourceMeetingId, mediator.LastFollowUpSourceId);
+    }
+
+    [Fact]
+    public async Task S28_source_visible_to_the_series_organizer_as_attendee_is_chained_under_the_system_marker()
+    {
+        var series = NewSeries(lastGeneratedAt: StartsAt, lastGeneratedMeetingId: Guid.NewGuid());
+        var (handler, _, mediator, meetings, attendees, logger) = BuildWithMeetings(series);
+        var source = SeedSourceMeeting(meetings, organizer: Guid.NewGuid());
+        series.LastGeneratedMeetingId = source.Id;
+        await attendees.CreateAsync(new MeetingAttendee
+        {
+            TenantId = TaskTestData.Tenant, MeetingId = source.Id, UserId = SeriesOrganizer
+        });
+        mediator.ScheduleFollowUpResult = Response<ScheduleFollowUpMeetingResultDto>.Success(
+            new ScheduleFollowUpMeetingResultDto(Guid.NewGuid(), 0), 201, CorrelationId);
+
+        var result = await handler.Handle(
+            new GenerateDueMeetingSeriesCommand(StartsAt.AddDays(7), MaxSeries: 10, CorrelationId), CancellationToken.None);
+
+        Assert.Equal(1, result.Data!.MeetingsGenerated);
+        Assert.True(mediator.ScheduleFollowUpWasSent);
+        Assert.False(mediator.CreateMeetingWasSent);
+        Assert.Equal(source.Id, mediator.LastFollowUpSourceId);
+        Assert.NotNull(mediator.LastFollowUpSystemOrigin);
+        Assert.Equal(SeriesOrganizer, mediator.LastFollowUpSystemOrigin!.ActingUserId);
+        Assert.DoesNotContain(logger.Messages, m => m.Contains("meetings.series.chain_broken", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task S28_source_not_visible_to_the_series_organizer_is_created_unchained_and_logs_chain_broken()
+    {
+        var seriesAttendee = Guid.NewGuid();
+        var series = NewSeries(lastGeneratedAt: StartsAt, lastGeneratedMeetingId: Guid.NewGuid());
+        series.AttendeeUserIds = [seriesAttendee];
+        var (handler, seriesRepo, mediator, meetings, attendees, logger) = BuildWithMeetings(series);
+        // Another organizer, and no attendee row for the series organizer; a series attendee does not count.
+        var source = SeedSourceMeeting(meetings, organizer: Guid.NewGuid());
+        series.LastGeneratedMeetingId = source.Id;
+        await attendees.CreateAsync(new MeetingAttendee
+        {
+            TenantId = TaskTestData.Tenant, MeetingId = source.Id, UserId = seriesAttendee
+        });
+        var newMeetingId = Guid.NewGuid();
+        mediator.CreateMeetingResult = Response<MeetingDto>.Success(MakeMeetingDto(newMeetingId), 201, CorrelationId);
+
+        var result = await handler.Handle(
+            new GenerateDueMeetingSeriesCommand(StartsAt.AddDays(7), MaxSeries: 10, CorrelationId), CancellationToken.None);
+
+        Assert.True(result.IsSuccessful);
+        Assert.Equal(1, result.Data!.MeetingsGenerated);
+        Assert.Equal(0, result.Data.Failed);
+        Assert.False(mediator.ScheduleFollowUpWasSent);
+        Assert.True(mediator.CreateMeetingWasSent);
+        Assert.Null(mediator.LastCreateMeetingRequest!.FollowUpOfMeetingId);
+        Assert.Equal(series.Name, mediator.LastCreateMeetingRequest.Title);
+        Assert.Equal(SeriesOrganizer, mediator.LastCreateMeetingRequest.OrganizerUserId);
+        Assert.Equal(SeriesOrganizer, mediator.LastCreateSystemOrigin!.ActingUserId);
+        var stored = await seriesRepo.GetByIdAsync(series.Id, CancellationToken.None);
+        Assert.Equal(newMeetingId, stored!.LastGeneratedMeetingId);
+
+        var warning = Assert.Single(logger.Messages, m => m.Contains("meetings.series.chain_broken", StringComparison.Ordinal));
+        Assert.Contains($"SeriesId={series.Id}", warning, StringComparison.Ordinal);
+        Assert.Contains($"PreviousMeetingId={source.Id}", warning, StringComparison.Ordinal);
+        Assert.Contains($"MeetingId={newMeetingId}", warning, StringComparison.Ordinal);
+        Assert.Contains($"CorrelationId={CorrelationId}", warning, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task S28_a_chain_source_that_no_longer_exists_is_created_unchained()
+    {
+        var series = NewSeries(lastGeneratedAt: StartsAt, lastGeneratedMeetingId: Guid.NewGuid());
+        var (handler, _, mediator) = Build(series);
+        mediator.CreateMeetingResult = Response<MeetingDto>.Success(MakeMeetingDto(Guid.NewGuid()), 201, CorrelationId);
+
+        var result = await handler.Handle(
+            new GenerateDueMeetingSeriesCommand(StartsAt.AddDays(7), MaxSeries: 10, CorrelationId), CancellationToken.None);
+
+        Assert.Equal(1, result.Data!.MeetingsGenerated);
+        Assert.True(mediator.CreateMeetingWasSent);
+        Assert.False(mediator.ScheduleFollowUpWasSent);
     }
 
     [Fact]
@@ -233,6 +346,8 @@ public sealed class GenerateDueMeetingSeriesHandlerTests
         public Response<ScheduleFollowUpMeetingResultDto>? ScheduleFollowUpResult { get; set; }
         public CreateMeetingRequest? LastCreateMeetingRequest { get; private set; }
         public Guid? LastFollowUpSourceId { get; private set; }
+        public MeetingSystemOrigin? LastCreateSystemOrigin { get; private set; }
+        public MeetingSystemOrigin? LastFollowUpSystemOrigin { get; private set; }
         public bool CreateMeetingWasSent { get; private set; }
         public bool ScheduleFollowUpWasSent { get; private set; }
         public int CreateMeetingCallCount { get; private set; }
@@ -250,6 +365,7 @@ public sealed class GenerateDueMeetingSeriesHandlerTests
                 CreateMeetingWasSent = true;
                 CreateMeetingCallCount++;
                 LastCreateMeetingRequest = createMeeting.Request;
+                LastCreateSystemOrigin = createMeeting.SystemOrigin;
                 return (Task<TResponse>)(object)Task.FromResult(CreateMeetingResult!);
             }
 
@@ -257,6 +373,7 @@ public sealed class GenerateDueMeetingSeriesHandlerTests
             {
                 ScheduleFollowUpWasSent = true;
                 LastFollowUpSourceId = scheduleFollowUp.SourceMeetingId;
+                LastFollowUpSystemOrigin = scheduleFollowUp.SystemOrigin;
                 return (Task<TResponse>)(object)Task.FromResult(ScheduleFollowUpResult!);
             }
 
@@ -269,5 +386,25 @@ public sealed class GenerateDueMeetingSeriesHandlerTests
         public IAsyncEnumerable<object?> CreateStream(object request, CancellationToken ct = default) => throw new NotSupportedException();
         public Task Publish(object notification, CancellationToken ct = default) => throw new NotSupportedException();
         public Task Publish<TNotification>(TNotification notification, CancellationToken ct = default) where TNotification : INotification => throw new NotSupportedException();
+    }
+
+    /// <summary>Records the formatted text of every warning the handler logs.</summary>
+    private sealed class CapturingLogger : Microsoft.Extensions.Logging.ILogger<GenerateDueMeetingSeriesHandler>
+    {
+        public List<string> Messages { get; } = [];
+
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
+        public bool IsEnabled(Microsoft.Extensions.Logging.LogLevel logLevel) => true;
+
+        public void Log<TState>(
+            Microsoft.Extensions.Logging.LogLevel logLevel, Microsoft.Extensions.Logging.EventId eventId, TState state,
+            Exception? exception, Func<TState, Exception?, string> formatter)
+        {
+            if (logLevel == Microsoft.Extensions.Logging.LogLevel.Warning)
+            {
+                Messages.Add(formatter(state, exception));
+            }
+        }
     }
 }

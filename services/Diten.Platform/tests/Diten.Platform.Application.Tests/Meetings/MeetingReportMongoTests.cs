@@ -391,6 +391,7 @@ public sealed class MeetingReportMongoTests : IAsyncLifetime
 
     private GetMeetingReportHandler Handler(Guid callerId, bool hasReadAll = false) => new(
         _meetings, _types, _attendees, _minutesVersions, _recordLinks, _tasks,
+        RealTaskReadRule.Over(_tasks, callerId),
         new FakeCurrentUserContext(callerId),
         new FakeActorPermissionContext(hasReadAll ? [MeetingPermissions.ReadAll] : []),
         new Diten.Platform.Application.Tests.Tasks.FakeUserDisplayNameResolver());
@@ -419,6 +420,7 @@ public sealed class MeetingReportMongoTests : IAsyncLifetime
 
         return new ExportMeetingReportHandler(
             _meetings, _types, _attendees, _minutesVersions, _recordLinks, _tasks,
+            RealTaskReadRule.Over(_tasks, _organizer),
             currentUser, new FakeActorPermissionContext(), exportAudit);
     }
 

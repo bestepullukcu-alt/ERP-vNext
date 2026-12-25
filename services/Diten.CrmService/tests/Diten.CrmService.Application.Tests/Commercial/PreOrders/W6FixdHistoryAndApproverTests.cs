@@ -84,11 +84,11 @@ public sealed class W6FixdHistoryAndApproverTests : PreOrderTestBase
     }
 
     [Fact]
-    public async Task H3_the_history_is_still_only_for_the_approver_or_read_all()
+    public async Task H3_the_history_is_only_for_whoever_sees_the_order()
     {
         var looked = await Looked();
 
-        Assert.Equal(404, (await W.Send(new GetPharmacyOrderHistoryQuery(looked.Id), PreOrderWorld.Rep)).StatusCode);
+        Assert.Equal(200, (await W.Send(new GetPharmacyOrderHistoryQuery(looked.Id), PreOrderWorld.Rep)).StatusCode); // MOD-0168-FU01 (K-FC-9): the owner
         Assert.Equal(404, (await W.Send(new GetPharmacyOrderHistoryQuery(looked.Id), PreOrderWorld.Stranger)).StatusCode);
         Assert.Equal(6, Ok(await W.Send(new GetPharmacyOrderHistoryQuery(looked.Id), PreOrderWorld.Ops)).Months!.Count);
     }

@@ -100,9 +100,23 @@ public sealed class CentralAuditEnlistmentTests(CentralAuditTestMongo mongo)
 
             case EnlistCase.DeclaresNoChangeAndEnlists:
             {
+                // DL-3, CT decision 1 (ct-karar-01): the success is not returned AND a Failed row is written outside the
+                // transaction (new event id, PendingV2, the library's code, no names); the enlisted row stays Abandoned.
                 var thrown = await Assert.ThrowsAsync<InvalidOperationException>(Act);
                 Assert.StartsWith(CentralAuditCommandRunner.DeclarationInvalid, thrown.Message, StringComparison.Ordinal);
-                Assert.All(await rows(), r => Assert.Equal(CentralAuditOutboxStatus.Abandoned, r.Status));
+                var all = await rows();
+                Assert.Equal(2, all.Count);
+                var enlisted = Assert.Single(all, r => r.WrittenInCommandTransaction);
+                Assert.Equal(CentralAuditOutboxStatus.Abandoned, enlisted.Status);
+                var failed = Assert.Single(all, r => !r.WrittenInCommandTransaction);
+                Assert.NotEqual(enlisted.Id, failed.Id);
+                Assert.Equal(CentralAuditOutboxStatus.PendingV2, failed.Status);
+                Assert.Equal(CentralAuditFailureClass.FailedOutcome, failed.Outcome);
+                Assert.Equal(CentralAuditNotEnlistedException.Code, failed.FailureReason);
+                Assert.Null(failed.ChangedFields);
+                // The business write committed with the enlisted transaction: version 1 → 2 (written to the report).
+                var widget = await widgets.Find(new BsonDocument("_id", EnlistmentWork.WidgetId)).SingleAsync();
+                Assert.Equal(2, widget["version"].AsInt32);
                 break;
             }
 

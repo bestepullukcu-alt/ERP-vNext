@@ -1,6 +1,7 @@
 using Diten.Platform.Application.Features.Meetings;
 using Diten.Platform.Application.Features.Meetings.Commands;
 using Diten.Platform.Application.Features.Meetings.Handlers.CommandHandlers;
+using Diten.Platform.Application.Features.Meetings.Services;
 using Diten.Platform.Application.Tests.Tasks;
 using Diten.Platform.Domain.Entities.Meetings;
 using Diten.Platform.Domain.Enums.Meetings;
@@ -74,14 +75,17 @@ public sealed class MinutesCommandHandlerTests
 
         public Fixture() => Minutes = new WatchedMinutesRepository(MinutesInner);
 
+        public MeetingWriteAccess WriteAccess(Guid actingUserId)
+            => TestWriteAccess.For(Meetings, Attendees, new FakeCurrentUserContext(actingUserId));
+
         public SaveMinutesDraftHandler DraftHandler(Guid actingUserId)
-            => new(Meetings, Attendees, Minutes, new FakeCurrentUserContext(actingUserId), DisplayNames);
+            => new(WriteAccess(actingUserId), Attendees, Minutes, new FakeCurrentUserContext(actingUserId), DisplayNames);
 
         public PublishMinutesHandler PublishHandler(Guid actingUserId)
-            => new(Meetings, Attendees, Minutes, new FakeCurrentUserContext(actingUserId), DisplayNames, new InlineTransactionExecutor());
+            => new(Meetings, WriteAccess(actingUserId), Attendees, Minutes, new FakeCurrentUserContext(actingUserId), DisplayNames, new InlineTransactionExecutor());
 
         public CorrectPublishedMinutesHandler CorrectHandler(Guid actingUserId)
-            => new(Meetings, Attendees, Minutes, new FakeCurrentUserContext(actingUserId), DisplayNames, new InlineTransactionExecutor());
+            => new(Meetings, WriteAccess(actingUserId), Attendees, Minutes, new FakeCurrentUserContext(actingUserId), DisplayNames, new InlineTransactionExecutor());
 
         public Meeting SeedMeeting(MeetingLifecycle lifecycle = MeetingLifecycle.Scheduled)
         {

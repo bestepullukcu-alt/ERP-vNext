@@ -103,4 +103,6 @@
   <data name="ScopeScoped" xml:space="preserve"><value>Mis reuniones</value></data>
   <data name="ErrorNoAccess" xml:space="preserve"><value>No tiene acceso a este informe.</value></data>
   <data name="UnknownUser" xml:space="preserve"><value>Usuario desconocido</value></data>
+  <data name="ActionTaskNotAccessible" xml:space="preserve"><value>Una tarea a la que no tiene acceso</value></data>
+  <data name="ActionCurrentMeetingNotAccessible" xml:space="preserve"><value>Una reunión a la que no tiene acceso</value></data>
 </root>

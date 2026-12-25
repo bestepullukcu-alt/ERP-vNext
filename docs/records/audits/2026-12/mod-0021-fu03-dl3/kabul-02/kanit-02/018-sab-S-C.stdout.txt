@@ -1,0 +1,30 @@
+{
+ "id": "S-C",
+ "file": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditChangedFields.cs",
+ "named_test": "Changed_field_name_with_spaces_or_value_shape_is_refused",
+ "anchor_count": 1,
+ "restored_sha_ok": true,
+ "red": {
+  "total": 2,
+  "executed": 2,
+  "passed": 0,
+  "failed": 2,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditChangedFieldsTests.Changed_field_name_with_spaces_or_value_shape_is_refused(name: \"Ahmet Yilmaz\")",
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditChangedFieldsTests.Changed_field_name_with_spaces_or_value_shape_is_refused(name: \"Narrative=...\")"
+  ],
+  "rc": 1
+ },
+ "named_not_passed": true,
+ "green_after": {
+  "total": 2,
+  "executed": 2,
+  "passed": 2,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean": true
+}
