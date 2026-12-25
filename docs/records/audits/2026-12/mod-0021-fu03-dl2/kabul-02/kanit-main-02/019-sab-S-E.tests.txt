@@ -1,0 +1,2 @@
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCatalogLeakTests.Failure_reason_and_read_request_type_outside_the_catalog_never_reach_the_record(reason: "hasta-ahmet-yilmaz")
+Passed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCatalogLeakTests.Failure_reason_and_read_request_type_outside_the_catalog_never_reach_the_record(reason: "GetCase-12345678901")
