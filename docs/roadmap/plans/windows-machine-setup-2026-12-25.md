@@ -39,8 +39,7 @@ okumak, servis başlatmak, main'e commit ya da push, güvenlik ayarı değiştir
 
 - Süreler Mac'ten belirgin kısaysa kod parçaları Windows'ta, belge ve inceleme Mac'te yürür.
 - İki bilgisayar aynı dosya kümesine dokunmaz; her parça tek bilgisayarda ve kendi dalında kalır.
-- **Taşıma:** Mac'teki `chore/ct/mg-ct-02` dalı GitHub'da değildir. Windows onu ancak dal gönderilince görür; bu, sahibin
-  ayrı iznini ister.
+- **Taşıma:** `chore/ct/mg-ct-02` dalı 25 Aralık'ta sahibin izniyle GitHub'a gönderildi; Windows işi oradan alır.
 - Mac'te çalışan işlerin karşılaştırma süresi henüz yok; ilk kod parçasında ölçülecek.
 
 ## Dayanak
