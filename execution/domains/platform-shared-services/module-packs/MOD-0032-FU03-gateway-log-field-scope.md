@@ -21,9 +21,9 @@ parent: MOD-0032
 > bulunmalı ve `python3 scripts/pack_approval.py check <paket>` onaylı (çıkış 0) demelidir. **Onay satırı yoksa kod yok.**
 > Bu iş ağ geçidine dokunduğu için onay katmanı yüksektir (aşağıda "Risk"). Birleştirme (merge) ikinci kişinindir.
 >
-> **Durum notu (r4, 2026-12-25).** Bağımsız inceleme: r1 UYGUN DEĞİL → r2 KOŞULLU (engel yok). Kayıtlar yereldir. Bu
-> revizyon r2 bulgularını ve CT · Destek'in 2026-12-25 kararlarını işler (Açık kararlar). CT kararıyla r3, tur bütçesinin
-> üçüncü turunda tam bağımsız incelemeden geçer (CT-APR-02). r3 UYGUN DEĞİL → r4 (F-1…F-8 kapandı), dar bağımsız kontrol.
+> **Durum notu (r4.1, 2026-12-25).** Bağımsız inceleme turları: r1 UYGUN DEĞİL → r2 KOŞULLU → r3 UYGUN DEĞİL → r4
+> (F-1…F-8 kapandı) dar kontrol KOŞULLU → r4.1 (onay kartı görünürlüğü + F-9…F-11). İnceleme kayıtları dalda yalnız r3 ve
+> r4 içindir. Kararlar CT · Destek'in 2026-12-25 iletisindendir (Açık kararlar).
 >
 > **Dallar.** Künyedeki `branch` paket metninin dalıdır. Kod dalı DL-1'in başında ayrıca açılır; öneri
 > `feature/pss/mod-0032-fu03-gateway-log-field-scope` (`module-pack-standard.md` §2 biçimi). Kod dalı ana daldan
@@ -113,7 +113,7 @@ Yeni varlık, koleksiyon, dizin ya da kalıcı alan yok. Enricher durum tutmaz.
 
 ## Repo Scope
 
-### DL-1 — enricher + kayıt satırı + testler
+**DL-1 — enricher + kayıt satırı + testler**
 
 - `gateway/Diten.ApiGateway/Observability/GatewayQueryStringLogEventEnricher.cs` — (yeni). Runtime Constraints "Kesme kuralı".
 - `gateway/Diten.ApiGateway/Program.cs` — **tek satır, tek yer:** `.Enrich.With<GatewayQueryStringLogEventEnricher>()`,
@@ -174,8 +174,8 @@ Yeni varlık, koleksiyon, dizin ya da kalıcı alan yok. Enricher durum tutmaz.
   8. Özellik adı değişmez; özellik eklenmez ya da silinmez. Değişmeyen değer aynı nesne olarak kalır (ortak enricher'daki
      `ReferenceEquals` deseni, `SensitiveDataLogEventEnricher.cs:16-19`).
   9. `MessageTemplate` metni ve `LogEvent.Exception` enricher'dan değiştirilemez (Serilog'da salt okunur). `RenderedMessage`
-     şablondan ve özelliklerden çizilir (çerçeve bilgisi; İ4 ölçer). Bu alanlar İ6, İ7 ve İ9 ile ölçülür; kural Açık
-     kararlar (e)'dedir: kalan risk yok, DL-1 durur, DL-2 açılır.
+     şablondan ve özelliklerden çizilir (çerçeve bilgisi; İ4 ölçer). Bu alanlar İ1, İ6, İ7 ve İ9 ile ölçülür; kural
+     Açık kararlar (e)'dedir: kalan risk yok, DL-1 durur, DL-2 açılır.
 - **Sınır (biçimle tanınamayan değer):** Kesme kuralı adres biçimine bakar. Sorgudan ayrıştırılmış tek bir parametre değeri
   bir özelliğe adressiz yazılırsa (ör. `<değer>` tek başına) biçim kuralı onu tanıyamaz. Bu durum yalnız AC-1…AC-3'ün
   "yakalanan satırın ham metninin tamamı" ölçütüyle yakalanır: test işaretleri hangi biçimde olursa olsun hiçbir satırda
@@ -392,7 +392,7 @@ paket revizyonu, yeni bağımsız inceleme, yeni CT-APR-01 onayı; enricher'ın 
 
 | # | Soru (ölç, teslim kaydına yaz) | Durma | Etkilediği ölçüt |
 |---|---|---|---|
-| İ1 | 4xx ve 5xx isteklerinde hangi günlük kaynakları (`SourceContext`, düzey, alan) yol işaretini, durum kodunu ve sorgu işaretlerini taşıyor? Pozitif kontrol satırı hangisi, seçim ölçütü ne? | Hiçbir satır sorgu işaretlerini taşımıyorsa (sabotaj kanıtı verilemez) ya da pozitif kontrol satırı yoksa | AC-1, AC-2, AC-8 |
+| İ1 | 4xx ve 5xx isteklerinde hangi günlük kaynakları (`SourceContext`, düzey, alan) yol işaretini, durum kodunu ve sorgu işaretlerini taşıyor? Pozitif kontrol satırı hangisi, seçim ölçütü ne? | Hiçbir satır sorgu işaretlerini taşımıyorsa (sabotaj kanıtı verilemez) ya da pozitif kontrol satırı yoksa; sorgu işaretleri enricher'ın erişemediği bir alanda (`MessageTemplate`, `Exception`) varsa DL-1 durur, DL-2 | AC-1, AC-2, AC-8 |
 | İ2 | Seçilen satırlar ağ geçidinin bugünkü en düşük düzey ayarıyla (`Program.cs:63-66`) yazılıyor mu? | Yazılmıyorsa | AC-1 (ii), AC-2 |
 | İ3 | Konsol çıktısı test süresince, `Program.cs`'e ek satır gerekmeden yakalanabiliyor mu; konak atıldıktan sonra yakalama tam mı? | Yakalanamıyorsa | AC-1…AC-3 |
 | İ4 | Bir özellik değeri değiştirildiğinde `RenderedMessage` da değişiyor mu? | Değişmiyorsa | AC-1 (i) |
@@ -400,7 +400,7 @@ paket revizyonu, yeni bağımsız inceleme, yeni CT-APR-01 onayı; enricher'ın 
 | İ6 | Testin fırlattığı iki istisna türünde hangi kaynaklar ve alanlar (`Exception` dahil) sorgu işaretlerini taşıyor? Pozitif kontrol istisna satırı hangisi? | İşaret hiçbir satırda yoksa (sabotaj kanıtı verilemez); ya da enricher'ın erişemediği bir alanda (`MessageTemplate`, `Exception`) varsa → DL-2 | AC-3 |
 | İ7 | Genel istisna yolları istek adresini sorgusuyla bir alana yazıyor mu: (a) yönlendirme bileşeninin istisna ara katmanı, (b) ASP.NET Core'un işlenmemiş istisna satırı, (c) Serilog istek günlüğünün hata olayı (`Program.cs:133-134`: `ex is not null` → `Error`, olayın `Exception` alanı dolu)? Her yol için önce izinli dosyalar içinde test konağında tetikleme denenir; tetiklenemeyen yol için derleme okuması (tanım yukarıda) yapılır ve sonucu ile tetiklenememe nedeni yazılır | (1) Sorgu metni enricher'ın erişemediği bir alanda görülürse → DL-1 durur, DL-2. (2) **Tetiklenemeyen ve derleme okumasıyla sorgu metni taşımadığı gösterilemeyen yol** → DL-1 durur, DL-2. Kalan risk olarak kabul edilmez (Açık kararlar (e), (i)) | DL-2 |
 | İ8 | Yönlendirme bileşeni dışında istek adresi yazan bir kategori var mı (ör. `System.Net.Http.*`)? | — (bilgi; kural tüm olaylara uygulanır) | Açık kararlar (a) |
-| İ9 | **Şablon taraması:** `gateway/Diten.ApiGateway/**` altındaki her günlük çağrısı (`ILogger` / `LoggerExtensions.Log*`, `app.Logger.*`, Serilog `Log.*`, `IDiagnosticContext.Set`) numaralı listelenir (dosya:satır, düzey, şablon). Her biri için şablonun derleme zamanı sabiti mi, çalışma zamanında kurulmuş mu (dize birleştirme, `$"…"`, `string.Format`, değişken) olduğu ve hangi değerlerin yer tutucu olarak geçtiği yazılır. Tarama komutu ve çıktısı teslim kaydına girer | Çalışma zamanında kurulan şablon bulunursa ya da bir yer tutucu istek adresini / sorgu metnini taşıyabiliyorsa → DL-1 durur (paket revizyonu; düzeltme izinli dosyaların dışında olabilir) | Kesme kuralı 9; Runtime Constraints "Sınır" |
+| İ9 | **Şablon taraması:** `gateway/Diten.ApiGateway/**` altındaki her günlük çağrısı (`ILogger` / `LoggerExtensions.Log*`, `app.Logger.*`, Serilog `Log.*`, `IDiagnosticContext.Set`) numaralı listelenir (dosya:satır, düzey, şablon). Her biri için şablonun derleme zamanı sabiti mi, çalışma zamanında kurulmuş mu (dize birleştirme, `$"…"`, `string.Format`, değişken) olduğu ve hangi değerlerin yer tutucu olarak geçtiği yazılır. Tarama komutu ve çıktısı teslim kaydına girer | Çalışma zamanında kurulan şablon bulunursa ya da bir yer tutucu sorgu metnini Kesme kuralının tanıyamayacağı biçimde (Runtime Constraints "Sınır") taşıyabiliyorsa → DL-1 durur. Yalnız yol taşıyan yer tutucu (ör. istek günlüğünün `RequestPath`'i; AC-1 (iii) onu bekler) durma nedeni değildir (paket revizyonu; düzeltme izinli dosyaların dışında olabilir) | Kesme kuralı 9; Runtime Constraints "Sınır" |
 
 ## Follow-up Items
 
@@ -429,7 +429,7 @@ komutu eklemez ve değiştirmez; enricher hiçbir iş durumunu değiştirmez.
 
 Tek dilim yeterlidir: iş tek sınıf ve tek satırdır; kalıcı veri, ekran ya da yeni sözleşme yoktur.
 
-**DL-2 — olası ek dilim, ölçüme bağlı (bugün tabloda değil).** İ6 ya da İ7 sorgu metnini enricher'ın erişemediği bir alanda
+**DL-2 — olası ek dilim, ölçüme bağlı (bugün tabloda değil).** İ1, İ6 ya da İ7 sorgu metnini enricher'ın erişemediği bir alanda
 (`MessageTemplate`, `LogEvent.Exception`) gösterirse, ya da İ7'de bir yol tetiklenemez ve derleme okumasıyla sorgu metni
 taşımadığı gösterilemezse açılır; kalan risk olarak kabul edilmez (Açık kararlar (e), (i)). Yön: `Program.cs`'te konsol ve
 Seq sink'lerinin önünde, olayı `Exception` alanı boş olarak yeniden kuran, istisnayı metne indirip Kesme kuralından
@@ -448,10 +448,10 @@ revizyonu ve yeniden inceleme ister.
 | (b) | Kırpılan kısmın yerine ne yazılır | Sabit `?[QUERY_REMOVED]` | Kapandı (2026-12-25) |
 | (c) | Öteki servisler | Kapsam dışı, ayrı iş | Kapandı (2026-12-25) |
 | (d) | Kayıt satırı | `module-id-registry.md`'ye `MOD-0032-FU03` satırı ayrı değişiklikle; `MOD-0032-FU1` satırı (`:137` @`1aa5cee56`) değişmez | Kapandı (2026-12-25) |
-| (e) | Ölçüm sorgu metnini enricher'ın erişemediği bir alanda gösterirse (İ6, İ7) ya da bir yol (kütüphane içinde tetiklenemeyen yollar dahil) tetiklenemez ve derleme okumasıyla sorgu metni taşımadığı gösterilemezse | Kalan risk olarak kabul edilmez: DL-1 durur, DL-2 açılır (Teslim dilimleri) | Kapandı (2026-12-25); uygulanması ölçüme bağlı |
+| (e) | Ölçüm sorgu metnini enricher'ın erişemediği bir alanda gösterirse (İ1, İ6, İ7) ya da bir yol (kütüphane içinde tetiklenemeyen yollar dahil) tetiklenemez ve derleme okumasıyla sorgu metni taşımadığı gösterilemezse | Kalan risk olarak kabul edilmez: DL-1 durur, DL-2 açılır (Teslim dilimleri) | Kapandı (2026-12-25); uygulanması ölçüme bağlı |
 | (f) | Paket dalının itilmesi | Onay koddan önce gerekir ve onaylayan paketi okuyabilmelidir; paket dalı onay için itilebilir. Paket gövdesi bu yüzden hedef davranış diliyle yazılır | Kapandı (2026-12-25) |
 | (g) | Test konağı | Yeni test dosyasında kendi küçük konağı; mevcut `GatewayPipelineCorrelationTests.cs` değişmez | Kapandı (2026-12-25) |
 | (h) | Günlük yakalama yöntemi | Konsol çıktısını test süresince yakalamak (koleksiyon paralel değil); değerlendirme konak atıldıktan sonra; İ3 yakalanamadığını gösterirse DL-1 durur | Kapandı (2026-12-25) |
 | (i) | Genel istisna yolları (İ7) | (e) ile aynı kural | Kapandı (2026-12-25) |
 | (j) | Kesme nerede biter | `?`'ten metin sonuna kadar | Kapandı (2026-12-25) |
-| (k) | Önünde `/` olmayan göreli adres | **Öneri (k1):** boşluk taşımayan ve `?` taşıyan tek parça değer de ilk `?`'ten metin sonuna kadar kırpılır (Kesme kuralı 4). (k2) dokunulmaz · (k3) `?` taşıyan her metnin ilk kelimesi kırpılır. Gerekçe: göreli adres günlükte çoğu zaman kendi özelliğinde tek parça durur; (k1) onu yakalar ve düz cümleye dokunmaz. (k3) soru cümlesiyle başlayan her metni keser. Bedeli: tek başına `neden?` gibi tek kelimelik metin kırpılır (AC-4 (17)). `/` taşımayan ve boşluk taşıyan bir metindeki göreli adres kuralın dışında kalır; bu durum AC-1…AC-3'ün ham metin ölçütü ve İ9 taramasıyla ölçülür (Runtime Constraints "Sınır") | Onayla kapanır (CT-APR-01) |
+| (k) | Önünde `/` olmayan göreli adres | **Öneri (k1):** boşluk taşımayan ve `?` taşıyan tek parça değer de ilk `?`'ten metin sonuna kadar kırpılır (Kesme kuralı 4). (k2) dokunulmaz · (k3) `?` taşıyan her metnin ilk kelimesi kırpılır. Gerekçe: göreli adres günlükte çoğu zaman kendi özelliğinde tek parça durur; (k1) onu yakalar ve düz cümleye dokunmaz. (k3) soru cümlesiyle başlayan her metni keser. Bedeli: tek başına `neden?` gibi tek kelimelik metin kırpılır (AC-4 (17)). `/` taşımayan ve boşluk taşıyan bir metindeki göreli adres kuralın dışında kalır; bu durum AC-1…AC-3'ün ham metin ölçütü ve İ9 taramasıyla ölçülür (Runtime Constraints "Sınır") | Açık karar — onayla kapanır (CT-APR-01) |
