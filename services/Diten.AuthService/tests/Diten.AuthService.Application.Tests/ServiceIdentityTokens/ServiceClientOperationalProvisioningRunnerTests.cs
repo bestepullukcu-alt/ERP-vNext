@@ -351,6 +351,42 @@ public sealed class ServiceClientOperationalProvisioningRunnerTests
         Assert.Equal(0, world.Identity.OperationalVersion);
     }
 
+    // ── MOD-0033-FU05 DL-1 AC-7: the REAL operational service and the Platform pair ─────────────────────────────────
+
+    [Theory]
+    [InlineData("read-identity")]
+    [InlineData("read-grant")]
+    public async Task Operational_service_accepts_the_platform_mdm_reference_pair(string operation)
+    {
+        var world = new OperationalWorld("svc-platform", "Diten.Platform", "TRUSTED_MDM_REFERENCE_CONSUMER");
+
+        var result = await world.Service.ExecuteAsync(world.Request(operation), OperationalTestData.Actor, CancellationToken.None);
+
+        Assert.Equal(operation, result.Operation);
+        Assert.Equal(ServiceClientIdentityIds.FromClientCode("svc-platform"), result.ServiceClientIdentityId);
+        Assert.Equal(("svc-platform", "Diten.Platform", "TRUSTED_MDM_REFERENCE_CONSUMER"),
+            (result.ClientCode, result.ServiceName, result.Audience));
+        if (operation == "read-grant") Assert.True(result.GrantEnabled);
+        Assert.Equal(0, world.Sink.Deliveries);
+        Assert.Equal(0, world.Identity.OperationalVersion);
+    }
+
+    [Theory]
+    [InlineData("read-identity", "Diten.Platform", "TRUSTED_REFERENCE_DATA_CONSUMER")]
+    [InlineData("read-grant", "Diten.Platform", "TRUSTED_REFERENCE_DATA_CONSUMER")]
+    [InlineData("read-identity", "diten.platform", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    public async Task Operational_service_refuses_a_platform_pair_outside_the_table(string operation, string serviceName, string audience)
+    {
+        // The persisted identity matches the request exactly, so only the pair check stands between it and success.
+        var world = new OperationalWorld("svc-platform", serviceName, audience);
+
+        var refused = await Assert.ThrowsAsync<ServiceClientOperationalContractException>(
+            () => world.Service.ExecuteAsync(world.Request(operation), OperationalTestData.Actor, CancellationToken.None));
+
+        Assert.Equal("Service client purpose is not supported.", refused.Message);
+        Assert.Equal(0, world.Identities.Lookups);
+    }
+
     private sealed class OperationalWorld
     {
         public OperationalWorld(string clientCode, string serviceName, string audience)
