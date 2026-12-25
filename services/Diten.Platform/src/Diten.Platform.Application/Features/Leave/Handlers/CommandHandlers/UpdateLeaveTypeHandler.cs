@@ -2,6 +2,7 @@ using Diten.Platform.Application.Common;
 using Diten.Platform.Application.Contracts;
 using Diten.Platform.Application.Features.Leave.Commands;
 using Diten.Platform.Application.Features.Leave.Services;
+using Diten.Platform.Domain.Enums.Leave;
 using Diten.Platform.Domain.Repositories;
 using MediatR;
 
@@ -43,7 +44,8 @@ public sealed class UpdateLeaveTypeHandler : IRequestHandler<UpdateLeaveTypeComm
             return Refuse("A leave type's category cannot change.", LeaveReasonCodes.TypeCategoryLocked, request);
         }
 
-        if (!string.Equals(body.Unit, LeaveTypeRules.TextOf(type.Unit), StringComparison.Ordinal))
+        // Day is the only accepted word, and a stored row with another unit cannot be edited through here.
+        if (!string.Equals(body.Unit, LeaveTypeRules.DayUnit, StringComparison.Ordinal) || type.Unit != LeaveUnit.Day)
         {
             return Refuse("A leave type's unit cannot change.", LeaveReasonCodes.TypeUnitUnsupported, request);
         }
@@ -55,7 +57,7 @@ public sealed class UpdateLeaveTypeHandler : IRequestHandler<UpdateLeaveTypeComm
 
         var before = LeaveTypeAudit.EditableFields(type);
         type.LabelText = body.LabelText!.Trim();
-        type.ReducesBalance = body.ReducesBalance;
+        type.ReducesBalance = body.ReducesBalance!.Value;
         type.RequiresApproval = body.RequiresApproval ?? true;
         type.MaxDaysPerRequest = body.MaxDaysPerRequest;
         type.CarryOverLimitDays = body.CarryOverLimitDays;

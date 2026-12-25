@@ -102,6 +102,23 @@ public sealed class LeaveTypeHttpMongoTests(LeaveMongoFixture fixture) : LeaveSc
     }
 
     [Theory]
+    [InlineData("day")]
+    [InlineData("hour")]
+    public async Task A_stored_hour_type_cannot_be_edited(string unit)
+    {
+        var type = await SeedAsync("SEEDED");
+        await Fixture.Database.GetCollection<BsonDocument>(PlatformCollections.LeaveTypes).UpdateOneAsync(
+            Builders<BsonDocument>.Filter.Eq("_id", new BsonBinaryData(type.Id, GuidRepresentation.Standard)),
+            Builders<BsonDocument>.Update.Set("Unit", (int)LeaveUnit.Hour));
+
+        AssertRefused(
+            await Host.PutAsync($"{TypesPath}/{type.Id}", HrToken(), UpdateBody(("unit", unit))),
+            HttpStatusCode.BadRequest, LeaveReasonCodes.TypeUnitUnsupported);
+        var stored = await ReadAsync(type.Id);
+        Assert.Equal((LeaveUnit.Hour, "Label", 1), (stored.Unit, stored.LabelText, stored.Version));
+    }
+
+    [Theory]
     [InlineData("annual", LeaveCategory.Annual)]
     [InlineData("excuse", LeaveCategory.Excuse)]
     [InlineData("unpaid", LeaveCategory.Unpaid)]
@@ -211,6 +228,48 @@ public sealed class LeaveTypeHttpMongoTests(LeaveMongoFixture fixture) : LeaveSc
         Assert.False(Assert.Single(await RowsAsync()).ReducesBalance);
     }
 
+    [Theory]
+    [InlineData("annual")]
+    [InlineData("unpaid")]
+    public async Task Reduces_balance_left_out_or_null_is_refused_and_never_read_as_false(string category)
+    {
+        var type = await SeedAsync("SEEDED", category: category == "annual" ? LeaveCategory.Annual : LeaveCategory.Unpaid);
+        var was = type.ReducesBalance;
+        foreach (var body in new Func<Dictionary<string, object?>, Dictionary<string, object?>>[]
+                 {
+                     body => Without(body, "reducesBalance"), body => { body["reducesBalance"] = null; return body; }
+                 })
+        {
+            foreach (var answer in new[]
+                     {
+                         await Host.PostAsync(TypesPath, HrToken(), body(CreateBody("REFUSED", ("category", category)))),
+                         await Host.PutAsync($"{TypesPath}/{type.Id}", HrToken(), body(UpdateBody(("category", category))))
+                     })
+            {
+                AssertRefused(answer, HttpStatusCode.BadRequest, LeaveReasonCodes.TypeUnpaidReducesBalance);
+                Assert.Contains("required", answer.Body);
+            }
+        }
+
+        var stored = Assert.Single(await RowsAsync());
+        Assert.Equal(("Label", was, 1), (stored.LabelText, stored.ReducesBalance, stored.Version));
+        Assert.DoesNotContain(Host.Audit.Requests, r => r.Metadata.ContainsKey(LeaveModule.EventKey));
+    }
+
+    [Fact]
+    public async Task Requires_approval_left_out_means_true_on_create_and_on_update()
+    {
+        var created = await Host.PostAsync(TypesPath, HrToken(), CreateBody("APPROVED"));
+        var id = created.Data.GetProperty("id").GetGuid();
+        Assert.True((await ReadAsync(id)).RequiresApproval);
+
+        await Host.PutAsync($"{TypesPath}/{id}", HrToken(), UpdateBody(("requiresApproval", false)));
+        Assert.False((await ReadAsync(id)).RequiresApproval);
+
+        await Host.PutAsync($"{TypesPath}/{id}", HrToken(), UpdateBody(("expectedVersion", 2)));
+        Assert.True((await ReadAsync(id)).RequiresApproval); // not the stored false
+    }
+
     [Fact]
     public async Task A_carry_over_limit_needs_a_type_that_reduces_the_balance()
     {
@@ -284,7 +343,12 @@ public sealed class LeaveTypeHttpMongoTests(LeaveMongoFixture fixture) : LeaveSc
             .Select(_ => Host.PostAsync(TypesPath, HrToken(), CreateBody("RACED"))));
 
         Assert.Single(answers, a => a.Status == HttpStatusCode.Created);
-        Assert.All(answers.Where(a => a.Status != HttpStatusCode.Created), a => Assert.Equal(HttpStatusCode.Conflict, a.Status));
+        // A loser either met the index or lost the write itself; no other answer is right.
+        Assert.All(answers.Where(a => a.Status != HttpStatusCode.Created), a =>
+        {
+            Assert.Equal(HttpStatusCode.Conflict, a.Status);
+            Assert.True(a.ReasonCode is LeaveReasonCodes.TypeCodeDuplicate or LeaveReasonCodes.ConcurrencyConflict, a.ToString());
+        });
         Assert.Single(await RowsAsync());
     }
 
@@ -345,8 +409,8 @@ public sealed class LeaveTypeHttpMongoTests(LeaveMongoFixture fixture) : LeaveSc
         var empty = await Host.SendAsync(method, path, HrToken(), "{}");
         if (command is "create" or "update")
         {
-            Assert.Equal(HttpStatusCode.BadRequest, empty.Status);
-            Assert.StartsWith("LEAVE_TYPE_", empty.ReasonCode);
+            AssertRefused(empty, HttpStatusCode.BadRequest,
+                command == "create" ? LeaveReasonCodes.TypeCodeInvalid : LeaveReasonCodes.TypeLabelRequired);
         }
         else
         {

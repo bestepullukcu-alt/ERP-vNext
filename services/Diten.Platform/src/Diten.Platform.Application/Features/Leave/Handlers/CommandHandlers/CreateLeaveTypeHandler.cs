@@ -9,8 +9,9 @@ using MediatR;
 
 namespace Diten.Platform.Application.Features.Leave.Handlers.CommandHandlers;
 
-/// <summary>MOD-0280-FU02 — adds a leave type. Only the unique index says that a code is taken, so two simultaneous creates
-/// get the same answer as two in a row.</summary>
+/// <summary>MOD-0280-FU02 — adds a leave type. Only the unique index says that a code is taken. Of two simultaneous creates
+/// with one code the loser usually reads that index and gets the duplicate answer; if it loses the write itself through every
+/// attempt, it gets the conflict answer instead. Nothing of it is stored either way.</summary>
 public sealed class CreateLeaveTypeHandler : IRequestHandler<CreateLeaveTypeCommand, Response<LeaveTypeDto>>
 {
     private readonly ILeaveTypeRepository _types;
@@ -36,7 +37,7 @@ public sealed class CreateLeaveTypeHandler : IRequestHandler<CreateLeaveTypeComm
             body.Code!,
             body.LabelText!.Trim(),
             LeaveTypeRules.CategoryOf(body.Category),
-            body.ReducesBalance,
+            body.ReducesBalance!.Value,
             body.RequiresApproval ?? true,
             body.MaxDaysPerRequest,
             body.CarryOverLimitDays,

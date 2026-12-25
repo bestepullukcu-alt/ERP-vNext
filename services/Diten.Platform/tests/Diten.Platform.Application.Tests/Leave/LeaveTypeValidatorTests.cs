@@ -27,8 +27,8 @@ public sealed class LeaveTypeValidatorTests
     [Fact]
     public void An_empty_request_is_refused_with_a_named_code()
     {
-        Assert.StartsWith("LEAVE_TYPE_", FirstCode(new CreateLeaveTypeRequest(null, null, null, null, false, null, null, null)));
-        Assert.StartsWith("LEAVE_TYPE_", FirstCode(new UpdateLeaveTypeRequest(null, null, null, null, null, false, null, null, null)));
+        Assert.Equal(LeaveReasonCodes.TypeCodeInvalid, FirstCode(new CreateLeaveTypeRequest(null, null, null, null, null, null, null, null)));
+        Assert.Equal(LeaveReasonCodes.TypeLabelRequired, FirstCode(new UpdateLeaveTypeRequest(null, null, null, null, null, null, null, null, null)));
     }
 
     [Theory]

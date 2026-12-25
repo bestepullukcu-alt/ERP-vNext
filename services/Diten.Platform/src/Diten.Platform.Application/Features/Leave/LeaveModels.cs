@@ -70,32 +70,33 @@ public interface ILeaveTypeFields
 {
     string? LabelText { get; }
     string? Category { get; }
-    bool ReducesBalance { get; }
+    bool? ReducesBalance { get; }
     decimal? MaxDaysPerRequest { get; }
     decimal? CarryOverLimitDays { get; }
 }
 
 /// <summary><paramref name="Category"/> is annual, excuse, unpaid or other; <paramref name="Unit"/> is day.
-/// <paramref name="RequiresApproval"/> left out means true.</summary>
+/// <paramref name="ReducesBalance"/> is required; <paramref name="RequiresApproval"/> left out means true.</summary>
 public sealed record CreateLeaveTypeRequest(
     string? Code,
     string? LabelText,
     string? Category,
     string? Unit,
-    bool ReducesBalance,
+    bool? ReducesBalance,
     bool? RequiresApproval,
     decimal? MaxDaysPerRequest,
     decimal? CarryOverLimitDays) : ILeaveTypeFields;
 
 /// <summary>Replaces the editable fields. <paramref name="Category"/> and <paramref name="Unit"/> must repeat the stored
-/// values; <paramref name="Code"/> may be left out, but a different one is refused.</summary>
+/// values; <paramref name="Code"/> may be left out, but a different one is refused. <paramref name="ReducesBalance"/> is
+/// required. <paramref name="RequiresApproval"/> left out means true here too, NOT "keep the stored value".</summary>
 public sealed record UpdateLeaveTypeRequest(
     int? ExpectedVersion,
     string? Code,
     string? LabelText,
     string? Category,
     string? Unit,
-    bool ReducesBalance,
+    bool? ReducesBalance,
     bool? RequiresApproval,
     decimal? MaxDaysPerRequest,
     decimal? CarryOverLimitDays) : ILeaveTypeFields;

@@ -21,8 +21,15 @@ internal static class LeaveTypeFieldRules
             .WithMessage("A label is at most 200 characters.")
             .OverridePropertyName(nameof(ILeaveTypeFields.LabelText));
 
+        // Left out is not false: the caller has to say it. The field's one named code answers for both.
         validator.RuleFor(x => x)
-            .Must(x => !(fields(x).ReducesBalance
+            .Must(x => fields(x).ReducesBalance.HasValue)
+            .WithErrorCode(LeaveReasonCodes.TypeUnpaidReducesBalance)
+            .WithMessage("Whether the type reduces the balance is required.")
+            .OverridePropertyName(nameof(ILeaveTypeFields.ReducesBalance));
+
+        validator.RuleFor(x => x)
+            .Must(x => !(fields(x).ReducesBalance == true
                          && LeaveTypeRules.TryParseCategory(fields(x).Category, out var category)
                          && category == LeaveCategory.Unpaid))
             .WithErrorCode(LeaveReasonCodes.TypeUnpaidReducesBalance)
@@ -36,7 +43,7 @@ internal static class LeaveTypeFieldRules
             .OverridePropertyName(nameof(ILeaveTypeFields.MaxDaysPerRequest));
 
         validator.RuleFor(x => x)
-            .Must(x => LeaveTypeRules.IsValidCarryOverLimit(fields(x).CarryOverLimitDays, fields(x).ReducesBalance))
+            .Must(x => LeaveTypeRules.IsValidCarryOverLimit(fields(x).CarryOverLimitDays, fields(x).ReducesBalance == true))
             .WithErrorCode(LeaveReasonCodes.TypeCarryOverLimitInvalid)
             .WithMessage("The carry-over limit is empty, or 0 to 365 days in steps of 0.5 for a type that reduces the balance.")
             .OverridePropertyName(nameof(ILeaveTypeFields.CarryOverLimitDays));

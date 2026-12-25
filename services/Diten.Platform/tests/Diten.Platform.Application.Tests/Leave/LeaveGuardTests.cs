@@ -177,7 +177,7 @@ public sealed class LeaveGuardTests
     // ── The module's border ─────────────────────────────────────────────────────────────────────────────────────
 
     [Fact]
-    public void Outside_Adapters_the_module_names_no_other_modules_repository_entity_or_collection()
+    public void Outside_Adapters_the_module_names_no_other_modules_type_repository_entity_or_collection()
     {
         var files = FeatureFiles().Where(file => !IsAdapter(file)).ToList();
         Assert.True(files.Count > 20, $"Only {files.Count} files scanned; did the folder move?");
@@ -190,6 +190,8 @@ public sealed class LeaveGuardTests
     [InlineData("private readonly IPositionRepository _positions;")]
     [InlineData("using Diten.Platform.Domain.Entities.Workflow;")]
     [InlineData("var unit = new OrganizationUnit();")]
+    [InlineData("using Diten.Platform.Application.Features.Workflow.Services;")]
+    [InlineData("private readonly IWorkItemProjectionService _other;")]
     [InlineData("db.GetCollection<X>(\"working_calendars\")")]
     public void The_border_scan_catches_each_shape(string line) => Assert.NotEmpty(ForeignNamesIn(line));
 
@@ -218,6 +220,16 @@ public sealed class LeaveGuardTests
                                    && !type.Name.StartsWith("IPlatformTransaction", StringComparison.Ordinal)))
             .Select(type => type.Name.Split('`')[0])
             .ToHashSet(StringComparer.Ordinal);
+        // Services, contracts and models of the other features in the same assembly, internal ones included.
+        const string features = "Diten.Platform.Application.Features.";
+        var featureTypes = typeof(LeavePermissions).Assembly.GetTypes()
+            .Where(type => !type.IsNested && type.Namespace is { } ns && ns.StartsWith(features, StringComparison.Ordinal)
+                           && ns != FeatureNamespace && !ns.StartsWith(FeatureNamespace + ".", StringComparison.Ordinal))
+            .Select(type => type.Name.Split('`')[0])
+            .Where(name => !name.StartsWith('<'))
+            .ToHashSet(StringComparer.Ordinal);
+        Assert.True(featureTypes.Count > 1000, "The list of the other features' types looks wrong.");
+        types.UnionWith(featureTypes);
         var collections = Constants(typeof(PlatformCollections)).Values
             .Where(name => !name.StartsWith("leave_", StringComparison.Ordinal))
             .ToHashSet(StringComparer.Ordinal);
@@ -227,7 +239,7 @@ public sealed class LeaveGuardTests
         var literals = Regex.Matches(code, @"""([^""\r\n]*)""").Select(match => match.Groups[1].Value);
         var withoutLiterals = Regex.Replace(code, @"""[^""\r\n]*""", "\"\"");
         return Regex.Matches(withoutLiterals, @"\w+").Select(match => match.Value).Where(types.Contains)
-            .Concat(Regex.Matches(withoutLiterals, @"\bEntities\.(?!Leave\b)\w+").Select(match => match.Value))
+            .Concat(Regex.Matches(withoutLiterals, @"\b(Entities|Features)\.(?!Leave\b)\w+").Select(match => match.Value))
             .Concat(literals.Where(collections.Contains))
             .Distinct();
     }
