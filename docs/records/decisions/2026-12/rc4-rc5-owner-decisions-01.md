@@ -3,7 +3,7 @@ status: kayıt — sahip sözüyle kapananlar ile sahip teyidi bekleyenler ayrı
 opened: 2026-12-25
 module: MOD-0156, MOD-0168
 work_package: MOD-0156-FU03 (kuralda varış ülkesi ve distribütör), MOD-0156-FU04 (distribütör fiyat listeleri), MOD-0156-FU05 (distribütörün kendi girişi), MOD-0168-FU02 (satan taraf distribütör) — taslak paketler `execution/domains/commercial-suite/module-packs/` altında
-decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek (sahip, 2026-12-25); K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-4, K-DF-5, K-DF-7, K-DF-8, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek, S-L ek, S-T ek (sahip teyidi bekliyor)
+decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek (sahip, 2026-12-25); K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-4, K-DF-5, K-DF-7, K-DF-8, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek (sahip teyidi bekliyor)
 ---
 
 # RC-4 ve RC-5 — distribütör fiyatı, satan taraf ve iskonto kuralı: ortak karar kaydı (2026-12-25)
@@ -94,6 +94,16 @@ yayımı durdurmaz, onay ister.
 FU03, FU04 ve 0168-FU02 paketleri bağımsız incelemede olduğu için baytları bu turda değiştirilmedi; Y-8, Y-9, Y-10 ve Y-7 ek için oradaki
 "teyit bekliyor" satırları inceleme bulgularıyla birlikte güncellenecek. O zamana kadar bu kayıt geçerlidir.
 
+### Yedinci tur
+
+| Kimlik | Soru | Sahip sözü | Pakete işlenen kural | Pakette |
+|---|---|---|---|---|
+| S-T ek | "Uyarı yüzdesi: Her distribütör kendi portalından belirler. Belirlemezse %50 geçerli olur, 5 ile 100 arasında seçebilir." | «tamam» | aynen; bizim ekibin görüp değiştirememesi CT yorumu olarak kalır | FU05 §4.3.3 |
+| S-L ek | "Distribütör bizim girdiğimiz listeyi reddederse: Nedenini yazar, liste bizde taslağa döner, düzeltip yeniden göndeririz. Onay ve ret e-postadan değil, yalnız portala girilerek verilir. Böylece e-postayı ele geçiren biri fiyat onaylayamaz." | «tamam» | aynen; Auth yanıt vermezse listenin beklemesi CT teknik kararı | FU05 §4.7 |
+
+Paket metni (FU05, sha256 `108c7de1…`) bu iki kuralı zaten taşıyor; bağımsız incelemesi bu sürüme bağlı başladığı için oradaki "teyit
+bekliyor" işaretleri inceleme bulgularıyla birlikte kaldırılacak.
+
 ## Sahip teyidi bekleyenler
 
 Sahip bu maddeleri yanıtlamadı. **Bunlar sahip sözü değildir**; paketler öneriyle yazıldı, yanıt değişirse yalnız gösterilen dilim değişir.
@@ -112,8 +122,6 @@ Sahip bu maddeleri yanıtlamadı. **Bunlar sahip sözü değildir**; paketler ö
 | K-DS-5 | Ön sipariş formuna alan ve bir ayar eklenir, mockup yok | CT | 0168-FU02 DL-6 |
 | Y-8 ek | Ülkesi yazılmamış eczaneye açılan sipariş K-HU-3 ile yönetici onayına gider | paket yazarı | 0168-FU02 DL-3 |
 | Y-10 ek | Alanı olmayan eski kural ve distribütörsüz sipariş `own-company` sayılır; tek seçim hem iskontoyu hem bedava malı kapsar | paket yazarı | FU03 DL-1, DL-3 |
-| S-L ek | Reddedilen liste taslağa döner; onay yalnız portalda, girişle verilir; Auth yanıt vermezse liste bekler | CT yorumu | FU05 DL-7 |
-| S-T ek | Eşiği her distribütör kendi portalından belirler; değer yoksa 50, sınır 5–100, uyarı kapatılamaz; bizim ekip görür, değiştirmez | CT yorumu | FU05 DL-2, DL-6 |
 
 MOD-0156-FU05'in öteki açık soruları o paketin §18'indedir: portal adresi (S-D) sahibin ve Ali'nin; S-B, S-C, S-J ve S-P Ali'nindir. S-F ve
 S-G, FU05-ONAY ile düştü.
@@ -150,9 +158,9 @@ S-G, FU05-ONAY ile düştü.
 | P1 | FU05 DL-1 | taslak kaydı, distribütör uçları (dışa kapalı) | — | — |
 | P1a | FU05 DL-9 | Platform: para birimi kümesi için iç okuma ucu | Platform izni | dış kullanıcının belirteciyle küme okunamaz |
 | P2 | FU05 DL-3 | distribütörün Excel dosyası ve şablonu | FU05 DL-1, FU04 DL-1, FU04 DL-2 | taslak kaydı; şablonun ürünleri |
-| P3 | FU05 DL-2 | denetim, para birimi seçimi, uyarı eşiği ayarı, onaysız yayım, geri alma | FU05 DL-1, FU04 DL-1, FU04 DL-2, S-T ek yanıtı | listenin sahibi, son geçerli liste |
+| P3 | FU05 DL-2 | denetim, para birimi seçimi, uyarı eşiği ayarı, onaysız yayım, geri alma | FU05 DL-1, FU04 DL-1, FU04 DL-2 | listenin sahibi, son geçerli liste |
 | P4 | FU05 DL-4 | mevcut fiyat ekranında geri alma | FU05 DL-2, FU04 DL-4 | aynı ekran |
-| P5 | FU05 DL-7 | bizim girdiğimiz listede distribütör onayı (kapalı çıkar) | FU05 DL-1, FU05 DL-4, FU04 DL-1, S-L ek yanıtı | aynı liste ve ekran |
+| P5 | FU05 DL-7 | bizim girdiğimiz listede distribütör onayı (kapalı çıkar) | FU05 DL-1, FU05 DL-4, FU04 DL-1 | aynı liste ve ekran |
 | P6 | FU05 DL-8 | e-postalar ve bildirim adresi | FU05 DL-2, FU05 DL-7, FU04 DL-5, 0168-FU02 DL-6, Platform izni | olaylar, şablon ve ayar ekranı |
 | P7 | FU05 DL-5 | dışa açma | P0a, P0b, P0c, FU05 DL-2, FU05 DL-9, MOD-0360-FU01 DL-3, Gateway ve denetim izinleri | dış belirteç, ürün okuma |
 | P8 | FU05 DL-6 | distribütör ekranı | FU05 DL-3, FU05 DL-5, FU05 DL-7, **mockup** ve portal adresi | giriş ve kabuk |
