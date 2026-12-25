@@ -18,7 +18,7 @@ alırken bu fiyatlar kullanılır.
 ## Görsel dil
 
 - Dış kullanıcı ekranıdır: **bizim iç menümüz, modül adlarımız ve şirket içi bilgiler görünmez.** Sade üst çubuk: logo, distribütörün adı,
-  dil seçimi, kullanıcı menüsü (şifre değiştir, çıkış).
+  dil seçimi, kullanıcı menüsü (ayarlar, şifre değiştir, çıkış).
 - Ürünün mevcut diliyle uyumlu olsun: beyaz kartlar, yuvarlak köşe, ince kenarlık, simgeli alanlar. Ana renk **tema değişkenidir**; sabit
   lacivert ya da mor kullanma. Açık ve koyu tema.
 - Listelerde: süzgeç kartı, tablo, sağ üstte birincil düğme. Sekme gerekirse hap biçimli sekme kartı.
@@ -39,8 +39,11 @@ alırken bu fiyatlar kullanılır.
 
 ## Alanlar
 
-**Liste:** kimin için (distribütörün kendisi ya da bir deposu; zorunlu), para birimi (zorunlu), başlangıç tarihi (zorunlu, bugün ya da sonrası),
+**Liste:** kimin için (distribütörün kendisi ya da bir deposu; zorunlu), para birimi (zorunlu, seçmeli; hazır değerle gelir), başlangıç tarihi (zorunlu, bugün ya da sonrası),
 bitiş tarihi (isteğe bağlı), not (isteğe bağlı; yalnız distribütör görür).
+
+**Para birimi:** distribütör listeden seçer. Hazır gelen değer son listesinin para birimidir, yoksa ülkesininki; ikisi de yoksa alan boştur.
+Bir listede tek para birimi olur.
 
 **Satır:** ürün kodu (bizim ürün kodumuz), ürün adı (koddan kendiliğinden gelir), depo fiyatı, eczacı alış fiyatı, halka satış fiyatı, KDV %.
 Üç fiyattan en az biri zorunlu, yazılan fiyat sıfırdan büyük. En çok 2.000 satır.
@@ -64,12 +67,16 @@ bitiş tarihi (isteğe bağlı), not (isteğe bağlı; yalnız distribütör gö
 ### C — Excel yükleme
 - Şablon indir (son listenizle dolu ya da boş) → dosya seç → okuma sonucu.
 - Hatalı satırlar satır numarası ve düz bir açıklamayla: "Satır 14: PRD-0098 kodlu ürün bulunamadı."
+- Dosyadaki para birimi listeninkinden farklıysa hata: "Satır 8: para birimi USD, listeniz AZN."
 - Hataları ekranda düzeltme ya da dosyayı yeniden yükleme.
 
 ### D — Denetim ve yayım onayı
 - Özet: eklenen, çıkan, değişen, aynı kalan ürün sayısı. Değişenlerde eski fiyat → yeni fiyat ve fark %.
-- **Çok sapan fiyat uyarısı** (ör. eskisinden %50'den fazla farklı): yayımı durdurmaz, "Doğru, devam et" onayı ister. İlk listede eski fiyat
-  yoktur, bu uyarı çıkmaz.
+- **Çok sapan fiyat uyarısı** (eski fiyattan, **ayardaki eşikten** fazla farklı; bkz. H): yayımı durdurmaz, "Doğru, devam et" onayı ister. İlk listede eski fiyat
+  yoktur, bu uyarı çıkmaz. Metin sabit sayı yazmaz, ayardaki değeri yazar: "3 ürünün fiyatı %{eşik}'den fazla değişti." Yanında "Eşiği
+  değiştir" bağlantısı; eşik değişirse denetim yeniden yapılır.
+- **Farklı para birimi onayı:** seçilen birim hazır gelenden farklıysa "Fiyatlar USD olarak yayımlanacak. Doğru mu?" → "Evet, USD" / "Geri dön".
+  Bu durumda eski fiyatla fark yüzdesi gösterilmez.
 - Son pencere: "Bu liste 1 Ocak 2027'den itibaren siparişlerde kullanılacak. Yayımlanan liste değiştirilemez." → "Yayımla" / "Vazgeç".
 - Başarı hâli ve sistem ürünleri okuyamadığında çıkan hâl: "Şu an denetleyemiyoruz. Taslağınız kayıtlı, biraz sonra yeniden deneyin."
 
@@ -83,11 +90,18 @@ bitiş tarihi (isteğe bağlı), not (isteğe bağlı; yalnız distribütör gö
 - **"Onayla"** ve **"Reddet"** (neden zorunlu). Reddedilen liste bize döner ve distribütörün listelerinden kalkar; "Reddiniz iletildi" mesajı. Onaylanana kadar hangi listenin kullanıldığı yazılı.
 - Telefonda da rahat kullanılmalı.
 
-### G — E-postalar (3 kısa şablon; hatırlatma, birinciyle aynı şablondur)
+### G — E-postalar (4 kısa şablon; hatırlatma, birinciyle aynı şablondur)
 1. Distribütöre: "Onayınızı bekleyen bir fiyat listesi var". Düğme portala götürür; **e-postanın içinden onay verilmez**, giriş gerekir.
 2. Distribütöre (portal hesabı yoksa): "Adınıza yeni fiyat listesi yayımlandı". Bilgi amaçlı, düğme yok.
 3. Bizim ekibe: "Xəzər Farma yeni fiyat listesi yayımladı". Başlangıç tarihi, değişen ürün sayısı, düğme.
+4. Distribütöre: "Şirket, fiyat listenizi geri aldı". Başlangıç tarihi, düğme; neden portalda okunur.
 - Hiçbir e-postada fiyat yazmaz.
+
+### H — Ayarlar: "Fiyat uyarısı eşiği (%)"
+- Kullanıcı menüsünden açılan küçük ekran ya da pencere; tek alan ve "Kaydet".
+- Varsayılan **50**; tam sayı, en az 5, en çok 100. Uyarı tamamen kapatılamaz.
+- Açıklama metni: "Yeni fiyat, son listenizdeki fiyattan bu orandan fazla farklıysa yayımdan önce sizi uyarırız. Yayımı durdurmaz."
+- Hâller: hiç değiştirilmemiş (50), kaydedildi, sınır dışı değer ("5 ile 100 arasında bir tam sayı yazın"), başka kullanıcı aynı anda değiştirdi.
 
 ### Her ekran için ayrıca
 Boş hâl (ilk giriş, hiç liste yok: "İlk listenizi oluşturun" ve ürün kodları dolu Excel şablonunu indirme), yükleniyor, hata, yetkisi kaldırılmış hesap, 2.000 satırlık uzun liste.
@@ -108,10 +122,9 @@ Boş hâl (ilk giriş, hiç liste yok: "İlk listenizi oluşturun" ve ürün kod
 
 ## Seçenekli gösterilebilecek açık konular
 
-- Çok sapan fiyat uyarısının eşiği (%50 örnektir).
 - Reddedilen listede şirkete yazışma alanı olsun mu, yoksa tek neden kutusu yeter mi (öneri: tek kutu).
 
 ## Teslim
 
 Tek HTML dosyası ya da ekran başına bir HTML; açık ve koyu tema; masaüstü 1440 px, ana ekran ve onay ekranı için ayrıca 390 px.
-Ekran adları yukarıdaki harflerle (A…G) eşleşsin.
+Ekran adları yukarıdaki harflerle (A…H) eşleşsin.
