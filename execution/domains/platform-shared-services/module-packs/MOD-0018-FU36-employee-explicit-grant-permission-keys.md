@@ -6,7 +6,7 @@ service: Diten.AuthService
 shell: none
 golden_reference: none
 entity_base: EntityBase
-status: draft
+status: ready-for-dev
 owner: auth-owner
 branch: chore/ct/auth-ct-01
 started: 2026-12-25
@@ -19,9 +19,9 @@ risk: "HIGH — yetki: üç yeni izin anahtarı kataloğa girer ve otomatik verm
 
 # MOD-0018-FU36 — Employee Explicit-Grant Permission Keys
 
-> **Sürüm: rev 1.1 taslak (2026-12-25; rev 1.0 `07687fb1`, commit `5c9ca107d`). ONAY YOK, KOD İZNİ YOK.** Künye `status: draft`. Onay aracı `draft` künyeli sürüme yazılan
-> onay satırının kodu yetkilendirmediğini söyler (S-49, `DRAFT_WARNING`, `scripts/pack_approval.py`). Onaydan önce künye `ready-for-dev`
-> yapılır; künye değişince sha256 değişir. Kod için dördü de gerekir:
+> **Sürüm: rev 1.2 (2026-12-25; rev 1.0 `07687fb1`, commit `5c9ca107d`; rev 1.1 `7e2e52eb`, commit `9bc53160d`). ONAY YOK, KOD İZNİ YOK.** Künye
+> `status: ready-for-dev` onay için hazırlıktır, onay değildir (S-49, `DRAFT_WARNING`, `scripts/pack_approval.py`: `draft` künyeli sürüme
+> yazılan onay satırı kodu yetkilendirmez). Kod için dördü de gerekir:
 > 1. bağımsız inceleme (CT-APR-02; yazandan ayrı, ipucusuz, salt okunur oturum) ve `execution/approvals/reviews.tsv` satırı, açık ENGEL yok;
 > 2. sahibin (MOD-0018 sahibi) bu sürüme «onayla» sözü;
 > 3. bu sürümün sha256'sına bağlı CT-APR-01 onay satırı (`execution/approvals/approvals.tsv`; yüksek risk: yetki, kiracı verisi; paketi
@@ -82,6 +82,10 @@ risk: "HIGH — yetki: üç yeni izin anahtarı kataloğa girer ve otomatik verm
 > | F-6 (DÜŞÜK) beklenen kırmızılar | S-1 → AC-8 (i) / (iv); S-2 / S-3 → AC-7 (ii); AC-4 Viewer vakasının boş geçtiği notu |
 > | F-7 (DÜŞÜK) yol tablosu | Implementation Notes tablosu tamamlandı (25 yazma satırı); ölçüm: `AssignModuleGrantsAsync`'e giden listelerde `Keys` üyesi 0 → süzgeç DL-1'e girdi (Repo Scope, AC-7 (iii), S-8, AC-13) |
 > | F-8 (DÜŞÜK) ortam sorgusu | AC-15 (ii) bütün kiracılar ve roller `GrantSource ≠ Manual` = 0; (iii) `IsSystem = false` → dur, sahibe sor |
+>
+> **Rev 1.2 revizyon notu (CT).** Dar kapanış denetimi `docs/records/reviews/MOD-0018-FU36/2026-12-25-7e2e52eb.md` (commit `1540c63f5`,
+> UYGUN, tek DÜŞÜK F-1): AC-8'de B kiracısının kurulum yöntemi seçildi (rolleri izinsiz önce, izinleri ilk tohumdan sonra gerçek katalog
+> kimlikleriyle). Künye `status: draft` → `ready-for-dev` (onaya hazırlık). Başka satır değişmedi.
 
 ## Module Summary
 
@@ -510,8 +514,11 @@ belirtilen `grep -c`) ile **1** ölçülür; 1 değilse sabotaj uygulanmaz, iş�
   AC-8'i yeşil bıraktığı kayıtla birlikte bu, AC-8'deki farkı süzgecin yarattığını gösterir. Geri alınır.
 - [ ] AC-8 (zorunlu, gerçek Mongo) — Var olan veritabanında tohum (`EmployeeExplicitGrantSeedMongoTests`, kendi `mongod`'u, 27017 yasak).
   Taze veritabanında **ilk** `DataSeeder.SeedAsync`'ten **önce** ikinci bir kiracı B kurulur: Admin, Viewer ve bir özel rol (ör.
-  `HR Specialist`; rol belgeleri doğrudan `roles`'a, şablonla verilen izinleriyle). B'nin oturmamış hâli ilk tohumda yerleşir (ör.
-  kendi kendine hizmet izinleri, `DataSeeder.cs@bbcf42ba2:1287-1323`); kümeler ilk tohumdan **sonra** kaydedilir (rev 1.1, F-3).
+  `HR Specialist`; rol belgeleri doğrudan `roles`'a, **izinsiz**). B'nin oturmamış hâli ilk tohumda yerleşir (ör. kendi kendine hizmet
+  izinleri, `DataSeeder.cs@bbcf42ba2:1287-1323`). **Kurulum yöntemi (rev 1.2, inceleme 7e2e52eb F-1):** taze veritabanında ilk tohumdan önce
+  `permissions` boştur ve kimlikler her `BuildCanonicalPermissions()` çağrısında yeniden üretilir (`:238`, `:244`); bu yüzden B'nin
+  izinleri ilk tohumdan **sonra**, gerçek katalogdaki kimliklerle yazılır: Admin ve Viewer'a `DefaultRolePermissionTemplate.SelectFor`
+  seçimi, özel role bir `Manual` satır (ör. `mod0251.employee.view`). Kümeler bu yazımdan **sonra** kaydedilir (rev 1.1, F-3).
   - (i) ilk `SeedAsync`'ten sonra: tohum kiracısının SuperAdmin, Admin ve Viewer rollerinde ve B'nin üç rolünde üç anahtar için
     `rolePermissions` satırı yoktur. Kontrol sayıları (rev 1.1, F-5; ölçüt açık): tohum kiracısının Admin'inde
     `GrantSource = Module` ve `SourceModuleCode = "mod0251"` satırı **16**'dır (14 `mod0251.*` + `platform.person.lookup_validation` +
