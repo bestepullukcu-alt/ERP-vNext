@@ -12,7 +12,7 @@ shell: none
 golden_reference: none
 entity_base: BaseEntity (yeni entity yok; okunan kayıtlar TaskItem, ApprovalTask, Meeting, MeetingAttendee — TenantScopedEntity)
 form_field_count: 0
-status: draft
+status: ready-for-dev
 risk: "HIGH — yeni tekil okuma ucunda izin anahtarı gövdede, kaynağa göre karar verilir (LoginOnlyEndpointGuardTests'e adlı istisna); başka kişilerin pozisyon adı yeni uçlarda görünür. CT-APR-01: izin + güvenlik + kiracı = yüksek risk."
 owner: platform-team
 reviewer: Work Center sahibi (aynı zamanda Auth sahibi) — inceleme; onaylayan `GMG-ERP` (K3, `approvers.tsv` `high: evet`; paketi yazmadı — sahip kararı 2026-12-21)
@@ -24,12 +24,13 @@ measured_at: origin/main b0b6c0e02 (2026-12-25)
 
 # MOD-0024-FU01 — Work Center okuma sözleşmesi
 
-> **Taslak (draft).** Bu paket kod izni vermez. Hiçbir `.cs`, `.js`, `.cshtml`, `.resx` dosyası bu taslakla
-> değişmez. **Sıra:** bu metnin bağımsız incelemesi (CT-APR-02) → künye `ready-for-dev` → **o sürümün** incelemesi →
+> **`ready-for-dev` — onay satırı bekler.** Bu paket tek başına kod izni vermez; kod, onay satırı ve iş paketi
+> istemiyle başlar. **Sıra:** bu metnin bağımsız incelemesi (CT-APR-02) → künye `ready-for-dev` → **o sürümün** incelemesi →
 > onay satırı (CT-APR-01, yüksek risk). Künye değişince paketin SHA'sı değişir; onay satırı taslağa değil
 > `ready-for-dev` sürümüne yazılır.
 >
-> **Revizyon:** tur 2 bulguları (F-17…F-25) 2026-12-25'te işlendi; tablo §19.5'te.
+> **Revizyon:** tur 3 incelemesi (eabffee6) UYGUN; dört düşük bulgusu (F-26…F-29) bu `ready-for-dev` sürümünde
+> işlendi (2026-12-25; tablo §19.5'te).
 >
 > **İlk onay yalnız DL-1 ve DL-2 içindir** (toplayıcı, sekme, sayfalı liste, özet); bu iki dilim OQ-1, OQ-2 ve
 > OQ-3'ün cevabını beklemez. **DL-3 (tekil okuma) OQ-1 ve OQ-2, DL-4 (pozisyon) OQ-3 cevaplanmadan başlatılamaz.**
@@ -297,9 +298,14 @@ etkilemez.
 `no-sla` okur (`mock-data.js:478-484`) ve ayrı bir "bilinmiyor" sayısının ekranda karşılığı yoktur. Bu yalnız sayım
 kuralıdır: kalemin kendisine değer yazılmaz.
 
+**Sözlük dışı `slaState` (teknik karar).** Köprü uzak modülün değerini denetlemeden geçirir (`HttpWorkItemProvider.cs:189`,
+`258-263`). Özet, dört değerin dışındaki her değeri de `no-sla` sayar: beşinci anahtar yazmaz, kalemi atlamaz, hata vermez;
+dört toplam eşitliği korunur. Ekran böyle kalemi sözleşmeye uymadığı için bütünüyle düşürür (`fixture-contract.js:501-503`);
+bu kalemde özet ekrandan bir fazla sayar. **Bilinen fark** budur; düzeltmesi kalemi gönderen modüldedir.
+
 Tutarlılık (testle ölçülür): `Σ Segments = Tabs[islerim]` · `Σ NormalizedStatuses = Σ Tabs` · `Σ SlaStates = Σ Tabs −
 Tabs[history]` · `Σ Tabs + Snoozed` = panodaki kalem sayısı. Ekranın süzgeç açıkken yeniden hesapladığı sayaçlar özete
-girmez; özet süzgeçsiz ekranın sayısıdır. Ekranın `inbox` rozetine eklediği `triggers` gerçek veride boştur ve sayılmaz.
+girmez; özet süzgeçsiz ekranın sayısıdır (tek istisna: sözlük dışı `slaState`, yukarıda). Ekranın `inbox` rozetine eklediği `triggers` gerçek veride boştur ve sayılmaz.
 
 ### 4.5 Pozisyon ve son değişiklik alanları
 
@@ -390,6 +396,10 @@ Kod izni verildiğinde (yalnız bu yollar):
   `ExpectedLoginOnly` listesine iki satır (`WorkItemsController.GetMinePage` DL-1, `WorkItemsController.GetMineSummary`
   DL-2) ve `NamedExceptions`'a bir satır (`WorkItemsController.GetBySource` DL-3). Liste birebir karşılaştırılır
   (`LoginOnlyEndpointGuardTests.cs:211-225`); satır eklenmeden test kırmızıdır.
+- **Yalnız kurucu çağrısı (DL-1):** `GetMyWorkItemsHandler`'ı dört parametreyle elle kuran dört test dosyası; döngü ortak
+  toplayıcıya taşınınca kurucu değişirse derlenmeleri için: `services/Diten.Platform/tests/Diten.Platform.Application.Tests/`
+  altında `Meetings/RelatedRecordsHttpTests.cs`, `Tasks/TaskInquiryHttpMongoTests.cs`, `Tasks/TaskPlanCalendarHttpMongoTests.cs`,
+  `Tasks/TaskRequestHttpMongoTests.cs`. Beklentileri değişmez.
 - Altın dosya testlerinde yalnız **sabit `CreatedAt`** (bugün verilmiyor; varsayılanı `UtcNow`, `BaseEntity.cs:6` —
   `updatedAt` her koşuda değişir, test kalıcı kırmızı kalırdı):
   - DL-1: `services/Diten.Platform/tests/Diten.Platform.Application.Tests/Meetings/TaskProviderContractGoldenTests.cs`
@@ -588,7 +598,7 @@ Karar: Gateway değişikliği **gereksiz**.
 - [ ] AC-4 (zorunlu) — Bütün kaynaklar cevap verirken 60 kurgu kalemlik panoda `pageSize = 25` ile ardışık sayfalar 25 / 25 / 10 kalem verir; birleşimleri panonun tamamıdır, hiçbir kalem iki kez görünmez; aynı `dueAt`'e sahip en az 5 kalem §4.3'teki toplam sırayla dizilir; son sayfada `nextCursor` yoktur.
 - [ ] AC-5 (zorunlu) — `tab`, `status`, `segment`, `slaRiskOnly`, `dueBefore` süzgeçlerinin her biri tek başına ve ikili birleşimde yalnız koşulu sağlayan kalemleri döndürür; geçersiz değer 400 `WORK_ITEM_FILTER_INVALID`.
 - [ ] AC-6 (zorunlu) — Çözülemeyen, sürümü bilinmeyen ya da süzgeç + `scope` özeti isteğe uymayan imleç 400 `WORK_ITEM_CURSOR_INVALID` döner. Biçimi geçerli kalıp yalnız konumu değiştirilmiş imleç 200 döner ve yalnız çağıranın kendi kalemlerini içerir.
-- [ ] AC-7 (zorunlu) — `GET api/v1/work-items/mine/summary` §4.4'e uyar: `inbox` ve `islerim`deki ertelenmiş kalem `Tabs`, `Segments`, `NormalizedStatuses` ve `SlaStates`'in hiçbirine girmez, yalnız `Snoozed`'a girer; §4.4'ün dört toplam eşitliği tutar; `Tabs[tab]`, aynı `scope`'la `mine/page?tab=` sayfalarının ertelenmemiş kalem toplamına eşittir. Pano her segmentte ve her SLA durumunda en az bir ertelenmiş, bir ertelenmemiş kalem ve `slaState` göndermeyen, kapanmamış bir uzak kalem içerir; bu kalem `SlaStates[no-sla]`'ya sayılır.
+- [ ] AC-7 (zorunlu) — `GET api/v1/work-items/mine/summary` §4.4'e uyar: `inbox` ve `islerim`deki ertelenmiş kalem `Tabs`, `Segments`, `NormalizedStatuses` ve `SlaStates`'in hiçbirine girmez, yalnız `Snoozed`'a girer; §4.4'ün dört toplam eşitliği tutar; `Tabs[tab]`, aynı `scope`'la `mine/page?tab=` sayfalarının ertelenmemiş kalem toplamına eşittir. Pano her segmentte ve her SLA durumunda en az bir ertelenmiş, bir ertelenmemiş kalem ve `slaState` göndermeyen, kapanmamış bir uzak kalem içerir; bu kalem `SlaStates[no-sla]`'ya sayılır. Panoda sözlük dışı `slaState` gönderen, kapanmamış bir uzak kalem de vardır: `no-sla`'ya sayılır, `SlaStates` dört anahtardan başkasını taşımaz.
 - [ ] AC-8a (zorunlu) — Bir sağlayıcı hata verdiğinde ya da süresi dolduğunda `mine/page` 200 döner ve o sayfanın `UnavailableSources`'ı onu doğru gerekçe koduyla adlandırır. Kaynak yalnız 1. sayfada düşüp 2. sayfada dönerse 1. sayfa onu adlandırır ve baştan okunan tur bütün kalemleri verir.
 - [ ] AC-8b (zorunlu) — Aynı durumda `mine/summary` 200 döner, `UnavailableSources`'ı aynı biçimde doldurur ve yalnız cevap verenleri sayar.
 - [ ] AC-9 (zorunlu) — `GET api/v1/work-items/sources/tasks/{id}`: okunabilir görev için 200 ve mevcut `GET api/v1/work-items/{id}` ile aynı gövde (yalnız yeni uçta `tab`, `segment`, DL-4'ten sonra `position`, `actorPosition` fazladır); okunamayan, olmayan ve başka kiracıdaki görev için iki uç da 404. **`platform.tasks.read` olmayan çağıran ayrı durumdur:** yeni uç olmayan kalemle bayt bayt aynı 404'ü verir ve okuyucu çağrılmaz; mevcut uç 403 vermeye devam eder.
@@ -598,7 +608,7 @@ Karar: Gateway değişikliği **gereksiz**.
 - [ ] AC-13a (zorunlu) — `mine/page` gerekçeli `[LoginOnly]` taşır ve `ExpectedLoginOnly` listesindedir; sıfır izinli kiracı kullanıcısı kendi sayfasını okur; `platform_admin`, `partner_admin` ve aktörsüz token 403 alır.
 - [ ] AC-13b (zorunlu) — `mine/summary` için aynısı.
 - [ ] AC-13c (zorunlu) — `GetBySource` `NamedExceptions`'tadır; aynı üç aktör 403 alır; mevcut `GetById` hâlâ `[HasPermission(platform.tasks.read)]` taşır. DI'da kayıtlı her okuyucu kapısını beyan eder; kapısız ya da boş anahtarlı test okuyucusu 404 alır ve çağrılmaz.
-- [ ] AC-14 (zorunlu) — `mine/page` ve `sources/...` yanıtında, adı görünen (ya da `id`'si çağıranın kimliğine eşit olan) ve birincil koltuğu bulunan kişi `position` etiketi (`display`, pozisyonun adı) taşır. Adı görünmeyen, koltuğu olmayan ya da Platform kullanıcısı olmayan kişide alan JSON'da hiç yoktur; yanıtın hiçbir yerinde pozisyon kimliği yoktur. `isCurrentUser = true` gönderen ama `id`'si başkasına ait adsız uzak kişi pozisyon almaz. Uzak modülün gönderdiği `position` (§4.5'teki on kişi alanının her birinde) ve `actorPosition` yanıta geçmez. `mine` ve `{itemId}` pozisyon taşımaz ve zenginleştirici için koltuk okumaz. Bir istekte zenginleştirici koltuk ve pozisyon depolarını en çok birer kez okur.
+- [ ] AC-14 (zorunlu) — `mine/page` ve `sources/...` yanıtında, adı görünen (ya da `id`'si çağıranın kimliğine eşit olan) ve birincil koltuğu bulunan kişi `position` etiketi (`display`, pozisyonun adı) taşır. Adı görünmeyen, koltuğu olmayan ya da Platform kullanıcısı olmayan kişide alan JSON'da hiç yoktur; yanıtın hiçbir yerinde pozisyon kimliği yoktur. `isCurrentUser = true` gönderen ama `id`'si başkasına ait adsız uzak kişi pozisyon almaz. **Fikstür koşulu:** adsız atanan ile bu uzak kişi Platform kullanıcısıdır ve ikisinin de etkin birincil koltuğu ve pozisyonu vardır; yoksa S-28 ve S-37 yeşil kalır. Uzak modülün gönderdiği `position` (§4.5'teki on kişi alanının her birinde) ve `actorPosition` yanıta geçmez. `mine` ve `{itemId}` pozisyon taşımaz ve zenginleştirici için koltuk okumaz. Bir istekte zenginleştirici koltuk ve pozisyon depolarını en çok birer kez okur.
 - [ ] AC-15 (zorunlu) — Görev etkinliğinde adı görünen ve koltuğu olan aktörün satırı `actorPosition` (bugünkü pozisyon) taşır; `actor` (ad) değişmez; `actorUserId` hiçbir yanıtta yoktur.
 - [ ] AC-16a (zorunlu) — Görev kalemi `updatedAt` taşır, değeri §4.5'e uyar ve görev gerçek depo üzerinden yazılınca artar; uzak modülün gönderdiği `updatedAt` olduğu gibi geçer, göndermediğinde alan yoktur.
 - [ ] AC-16b (zorunlu) — Onay ve toplantı kalemi için aynısı; toplantıdan sonra eklenen davette değer davetin oluşma anıdır.
@@ -669,7 +679,7 @@ Karar: Gateway değişikliği **gereksiz**.
 | S-33 | Zenginleştiricinin hata yakalaması kaldırılır | AC-23 | DL-4 |
 | S-34 | Sayfa handler'ı toplayıcıyı iki kez çağırır | AC-21 (çağrı sayacı) | DL-1 |
 | S-35 | `IsRefusedTenantActor` hep `false` döner | AC-13a, AC-13b, AC-13c | DL-1, DL-2, DL-3 |
-| S-36 | Özet, boş `slaState`'li kalemi atlar | AC-7 (`Σ SlaStates` eşitliği ve `no-sla` sayısı) | DL-2 |
+| S-36 | Özet, boş ya da sözlük dışı `slaState`'li kalemi atlar; ya da sözlük dışı değeri beşinci anahtar olarak yazar (üçü ayrı) | AC-7 (`Σ SlaStates` eşitliği, `no-sla` sayısı, dört anahtar) | DL-2 |
 | S-37 | Çağıran istisnası `id` eşitliği yerine `isCurrentUser` alanından okunur | AC-14 (yanlış işaretli adsız uzak kişi) | DL-4 |
 
 Kabul maddesi ↔ kanıt (testi olmayan maddeler):
@@ -752,7 +762,7 @@ Kod dilimi bu iki yorumu doğrular (yalnız yorum, davranış yok).
 
 Bu modülün plan satırı bu oturumda verilmedi (plan dosyası depoda değildir): `plan satırı yok`, `plan kimliği yok`.
 
-### 19.5 İnceleme bulguları (tur 2 → bu sürüm)
+### 19.5 İnceleme bulguları (tur 2 ve tur 3 → bu sürüm)
 
 Kayıt: `docs/records/reviews/MOD-0024-FU01/2026-12-25-a3599958.md`.
 
@@ -767,6 +777,10 @@ Kayıt: `docs/records/reviews/MOD-0024-FU01/2026-12-25-a3599958.md`.
 | F-23 | Uzak kalemin yanlış `tab` / `segment` değeri ezilir | AC-2, S-16 |
 | F-24 | Öteki kiracının kaydı aynı kullanıcı kimliğini taşır | §17, S-15 |
 | F-25 | Sıra: inceleme → `ready-for-dev` → o sürümün incelemesi → onay satırı | başlık, §18 |
+| F-26 | Repo Scope'a yalnız kurucu çağrısı için dört test dosyası (DL-1) | §5 |
+| F-27 | Sözlük dışı `slaState` `no-sla` sayılır; ekranla bilinen fark | §4.4, AC-7, S-36 |
+| F-28 | AC-14 fikstüründe iki adsız kişinin etkin koltuğu var | AC-14 |
+| F-29 | Dilim tablosunda DL-1 ve DL-3'ün alan bölümleri | Teslim dilimleri |
 
 ## 20. Follow-up Items
 
@@ -823,7 +837,10 @@ Yeni sayfa yok → yardım metni yok. Tur yok (Görev Merkezi turu bu pakette de
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-1 | Çekirdek: ortak toplayıcı, sunucu sekme/segment sınıflandırıcısı, görev `updatedAt`'i ve sayfalı liste ucu (AC-1…AC-6, AC-8a, AC-13a, AC-16a, AC-17…AC-21; S-1…S-5, S-7, S-12, S-16…S-18, S-23, S-30, S-31, S-34, S-35) — önkoşul soru yok | Sekme ve segment sınıflandırıcısı, Sayfalı liste ucu, Sekme kuralı (karar tablosu), Segment kuralı, Sıralama ve imleçli sayfalama, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-1 | Çekirdek: ortak toplayıcı, sunucu sekme/segment sınıflandırıcısı, görev `updatedAt`'i ve sayfalı liste ucu (AC-1…AC-6, AC-8a, AC-13a, AC-16a, AC-17…AC-21; S-1…S-5, S-7, S-12, S-16…S-18, S-23, S-30, S-31, S-34, S-35) — önkoşul soru yok | Eklemeli alanlar, Pozisyon ve son değişiklik alanları, Sekme ve segment sınıflandırıcısı, Sayfalı liste ucu, Sekme kuralı (karar tablosu), Segment kuralı, Sıralama ve imleçli sayfalama, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-2 | Özet ucu (AC-7, AC-8b, AC-13b, AC-17, AC-19, AC-21; S-6, S-7, S-12, S-22, S-35, S-36) — DL-1'e dayanır; önkoşul soru yok | Özet ucu, Özet sayım kuralı, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-3 | **Açık karar: OQ-1 ve OQ-2 cevaplanmadan başlatılamaz.** Kaynağa göre tekil okuma, onay ve toplantı `updatedAt`'i (AC-9…AC-12, AC-13c, AC-16b, AC-17…AC-19, AC-22; S-8…S-11, S-15, S-19, S-21, S-24…S-27, S-32, S-35) — DL-1'e dayanır | Tekil okuma ucu, Tekil okuma kuralları, Authorization Convention, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-3 | **Açık karar: OQ-1 ve OQ-2 cevaplanmadan başlatılamaz.** Kaynağa göre tekil okuma, onay ve toplantı `updatedAt`'i (AC-9…AC-12, AC-13c, AC-16b, AC-17…AC-19, AC-22; S-8…S-11, S-15, S-19, S-21, S-24…S-27, S-32, S-35) — DL-1'e dayanır | Pozisyon ve son değişiklik alanları, Tekil okuma ucu, Tekil okuma kuralları, Authorization Convention, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-4 | **Açık karar: OQ-3 cevaplanmadan başlatılamaz.** Yeni uçlarda pozisyon (AC-14, AC-15, AC-17…AC-19, AC-21, AC-23; S-13, S-14, S-20, S-28, S-29, S-33, S-37) — DL-1'e dayanır | Eklemeli alanlar, Pozisyon ve son değişiklik alanları, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+
+"Eklemeli alanlar" ve "Pozisyon ve son değişiklik alanları" bölümleri üç dilime bölünür: DL-1 yalnız `tab`, `segment` ve görev
+`updatedAt`'ini; DL-3 yalnız onay ve toplantı `updatedAt`'ini; DL-4 yalnız pozisyon alanlarını yazar.
