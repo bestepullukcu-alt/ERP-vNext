@@ -1,12 +1,12 @@
 ---
-status: kayıt — sahip kararları alındı (Beste, 2026-12-07); bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-07
+status: kayıt — sahip kararları alındı (Beste, 2026-12-07 ve 2026-12-25); bu belge yeni karar vermez, alınmış kararları kayda geçirir
+decided: 2026-12-07; 2026-12-25 (K-FU06-22, K-FU06-23)
 module: MOD-0162
 work_packages: MOD-0162-FU06 (Saha temsilcisinin içerik dosyasına erişimi — DOC-2, DOC-1, DOC-6, DOC-3) — taslak paket
-decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası); K-FU06-17, K-FU06-18 (kapalı, beşinci tur — inceleme 7286779b sonrası); K-FU06-19, K-FU06-20 (kapalı, altıncı tur — inceleme b477c9af sonrası) — hepsi 2026-12-07; K-FU06-22, K-FU06-23 (ÖNERİ, sahip teyidi bekliyor — yedinci tur, inceleme a19ce1a3 sonrası, 2026-12-25)
+decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası); K-FU06-17, K-FU06-18 (kapalı, beşinci tur — inceleme 7286779b sonrası); K-FU06-19, K-FU06-20 (kapalı, altıncı tur — inceleme b477c9af sonrası) — hepsi 2026-12-07; K-FU06-22, K-FU06-23 (kapalı, yedinci tur — inceleme a19ce1a3 sonrası, 2026-12-25)
 ---
 
-# MOD-0162-FU06 — sahip kararları (2026-12-07)
+# MOD-0162-FU06 — sahip kararları (2026-12-07, 2026-12-25)
 
 > **Karar sahibi:** commercial-suite sahibi (Beste, K2). Bu pakette Platform tarafının onayı da Beste'dedir (FU06-K6).
 > **Sınır:** Bu kayıt push, PR, birleştirme, kod ya da dağıtım izni değildir.
@@ -103,15 +103,15 @@ koordinatör (CT) üzerinden iletildi.
 
 Teyit (Beste, 2026-12-07): K-FU06-19'un "temsilciye asla verilmez" kuralı `crm.knowledge.path.manage` ve `crm.knowledge.path.publish` için de geçerlidir (paket yazarının tamamlaması onaylandı). Rol belgesine satır eklendi (PR #508, 8993d858e).
 
-## Yedinci tur — inceleme a19ce1a3 sonrası (2026-12-25): ÖNERİ, sahip teyidi bekliyor
+## Yedinci tur — inceleme a19ce1a3 sonrası (Beste, 2026-12-25)
 
-> Bu bölüm karar **değildir**; yukarıdaki kararları değiştirmez. Kaynak: `docs/records/reviews/MOD-0162-FU06/2026-12-25-a19ce1a3.md`
+> Sahip iki öneriyi kabul etti; karar koordinatör (CT) üzerinden iletildi. Yukarıdaki kararları değiştirmez. Kaynak: `docs/records/reviews/MOD-0162-FU06/2026-12-25-a19ce1a3.md`
 > (F-2, F-6). Kanıtlar `origin/main` b0b6c0e02'de ölçüldü. Seçeneklerin etkisi paketin §19.2'sindedir.
 
 | Kimlik | Soru (bulgu) | Seçenekler | Öneri | Sahip kararı |
 |---|---|---|---|---|
-| K-FU06-22 | FU06'dan önceki MLR revizyonu dosyayı saklamıyor; belge ya da sürüm MLR'den sonra değiştiyse K-FU06-21'in yeniden kaydı yeni dosyayı sabitler ve içerik "MLR onaylı" görünür (F-2; FU06-K2 ve K-FU06-5 ile çelişir). Amaç: MLR onayından sonra dosya değişirse yeni dosya onaylı görünmesin | (a) eski revizyon yalnız `PinnedFile.UploadedAt` gönderim anından sonra değilse eşleşir — `FileRef` önceden yüklenmiş başka belgeye çevrilince amacı karşılamaz · (a+) (a) + `FileRef`'i FU06'dan sonra değişen içerik eşleşmez + FU06 canlıya çıkarken, toplu kayıttan önce, MLR'li eski içeriklerin belgesini yazar bir kez kontrol eder · (b) risk kabul edilir, yazar elle karşılaştırır · (c) eski revizyon hiç eşleşmez. Açık sınır: FU06'dan **önceki** `FileRef` değişimi izsizdir; (a+)'da onu yalnız yazar kontrolü (beyan) kapatır | (a+) | bekliyor |
-| K-FU06-23 | Sabitlenen sürüm değişince (`RepinFileVersion`, `FileRef` aynı) çeviriler `needs_assessment` olsun mu? (F-6; bugün ölçüt yalnız metin alanlarına bakıyor — `KnowledgeContentCommandHandlers.cs:502-507`) | (a) olur; ilk sabitleme hariç · (b) kapsam dışı, takip | (a) | bekliyor |
+| K-FU06-22 | FU06'dan önceki MLR revizyonu dosyayı saklamıyor; belge ya da sürüm MLR'den sonra değiştiyse K-FU06-21'in yeniden kaydı yeni dosyayı sabitler ve içerik "MLR onaylı" görünür (F-2; FU06-K2 ve K-FU06-5 ile çelişir). Amaç: MLR onayından sonra dosya değişirse yeni dosya onaylı görünmesin | (a) eski revizyon yalnız `PinnedFile.UploadedAt` gönderim anından sonra değilse eşleşir — `FileRef` önceden yüklenmiş başka belgeye çevrilince amacı karşılamaz · (a+) (a) + `FileRef`'i FU06'dan sonra değişen içerik eşleşmez + FU06 canlıya çıkarken, toplu kayıttan önce, MLR'li eski içeriklerin belgesini yazar bir kez kontrol eder · (b) risk kabul edilir, yazar elle karşılaştırır · (c) eski revizyon hiç eşleşmez. Açık sınır: FU06'dan **önceki** `FileRef` değişimi izsizdir; (a+)'da onu yalnız yazar kontrolü (beyan) kapatır | (a+) | **(a+)** — «Dosya değişirse eski onay düşer; yeni MLR ya da elle teyit gerekir. Yanlış dosyayı düzeltmek de buna dahil.» (2026-12-25) |
+| K-FU06-23 | Sabitlenen sürüm değişince (`RepinFileVersion`, `FileRef` aynı) çeviriler `needs_assessment` olsun mu? (F-6; bugün ölçüt yalnız metin alanlarına bakıyor — `KnowledgeContentCommandHandlers.cs:502-507`) | (a) olur; ilk sabitleme hariç · (b) kapsam dışı, takip | (a) | **(a)** — «Asıl dosya değişince çeviriler yeniden kontrol edilir.» (2026-12-25) |
 
 Not (F-1): K-FU06-21'in (`crm-mobile-answers-2026-12-09-owner-decisions.md`) canlı kabul ölçümü pakette
 `contentStatus=published&includeArchived=false&filePinned=false` sorgusuyla yazıldı; süzgeçsiz liste kaydedilemeyen arşivli
