@@ -314,3 +314,8 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 18. **S28 dalı GitHub'da** (`45cc4c82b`); `chore/ct/mg-ct-01` da (`b6f832aa0`). İkisi de taramada temiz (o sohbetin beyanı). Ana dalla deneme birleştirmesi çakışmasız (ölçüldü, 25 Aralık).
     Bağımsız kod incelemesi sürüyor. S13 ve S14 dalları hâlâ yalnız Windows'ta.
 19. Bu sohbetin yeni adı: "CT · Dört Modül (Çalışan, İzin, Toplantı, Zaman Çizelgesi)" (sahip isteği, 25 Aralık).
+
+20. **A-13 değişti: üç alan şifreli saklanır** (sahip «önerin ok», 25 Aralık; soru: "Üç bilgi şifreli saklansın mı?"). 24 Aralık'taki «ayrı izin yeterli» sözünün yerine geçer; `view_sensitive` izni kalır.
+    Paket sürüm 8'e, inceleme bulgularıyla birlikte işlenir. A-18 (anahtarı kim saklar) hâlâ sahibi bekler. Bu söz sürüm 8'in «onayla»sı değildir.
+21. **Çalışan'ın kodu Windows'ta yazılır** (sahip kararı CT'ye bıraktı, 25 Aralık). Yeni ve ayrı sohbet, WSL içindeki temiz depo; Mac plan ve kontrol yapar. İş metni Windows yollarıyla yenilenir (DL-1 v0.7).
+    Mac'teki `hcm-emp-dl1-r1` worktree'si kullanılmaz; kapanış temizliğine girer.
