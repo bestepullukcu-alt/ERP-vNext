@@ -1,0 +1,19 @@
+[
+  {
+    "id": "F-01",
+    "severity": "LOW",
+    "path": "MOD-0231-EVIDENCE-SOURCE-COMPARISON.md",
+    "line": 31,
+    "future_repo_path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-EVIDENCE-SOURCE-COMPARISON.md",
+    "title": "Bulk output wording omits normalization and deduplication",
+    "actual_source": {
+      "commit": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/EvidenceLinking/EvidenceLinkingHandlers.cs",
+      "git_blob": "57eb44ac242c413ba54c24922e9da6d6ba992829",
+      "lines": "516-558"
+    },
+    "reason": "Input count is capped before deduplication. The seen HashSet coalesces identical normalized Module/ObjectType/ObjectId/ObjectVersion tuples; output is generated from the distinct objects collection. Each input entry therefore does not necessarily produce a separate output row.",
+    "narrow_fix": "Replace the bulk sentence with: Bulk maximum 100 input entries; each distinct normalized requested ObjectRef gets one row, possibly empty; duplicate references coalesce.",
+    "scope": "Documentation source fidelity only; no production change or execution requested."
+  }
+]

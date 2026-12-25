@@ -1,6 +1,7 @@
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Common.ReferenceValidation;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Application.Features.AccountRelationship;
 using Diten.CrmService.Application.Features.Contact;
 using Diten.CrmService.Domain.Repositories;
@@ -169,10 +170,13 @@ public sealed class ExportAccountRelationshipsHandler : IRequestHandler<ExportAc
     private readonly ITenantContext _tenant;
     private readonly IAccountRelationshipRepository _relationships;
     private readonly IContactAuditPublisher _audit;
+    private readonly IAccountVisibility _visibility;
 
-    public ExportAccountRelationshipsHandler(ITenantContext tenant, IAccountRelationshipRepository relationships, IContactAuditPublisher audit)
+    public ExportAccountRelationshipsHandler(ITenantContext tenant, IAccountRelationshipRepository relationships, IContactAuditPublisher audit,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _relationships = relationships;
         _audit = audit;
     }
@@ -184,7 +188,16 @@ public sealed class ExportAccountRelationshipsHandler : IRequestHandler<ExportAc
             return Response<string>.Fail("Tenant context is required.", 400);
         }
 
-        var relationships = await _relationships.ListAllAsync(tenantId, cancellationToken);
+        // MOD-0149-FU02 §3.2 / AC-29 — the scope BEFORE any read (could not ask ⇒ 503, no file); then visible rows only.
+        if (await ExportVisibility.ForAsync(_visibility, tenantId, accounts: true, contacts: false, cancellationToken) is not { } visible)
+        {
+            return AccountVisibilityErrors.Unavailable<string>();
+        }
+
+        // both sides visible (source and target account)
+        var relationships = (await _relationships.ListAllAsync(tenantId, cancellationToken))
+            .Where(r => visible.SeesAccount(r.SourceAccountId) && visible.SeesAccount(r.TargetAccountId))
+            .ToList();
         var rows = relationships.Select(r => (IReadOnlyList<object?>)new object?[]
         {
             string.Empty, r.SourceAccountId, string.Empty, r.TargetAccountId, r.RelationshipType, r.Status, r.ValidFrom, r.ValidTo, r.Notes

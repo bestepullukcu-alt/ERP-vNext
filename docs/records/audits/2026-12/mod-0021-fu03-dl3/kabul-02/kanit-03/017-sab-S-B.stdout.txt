@@ -1,0 +1,29 @@
+{
+ "id": "S-B",
+ "file": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/PlatformCentralAuditClient.cs",
+ "named_test": "Changed_field_names_reach_the_central_record_as_metadata",
+ "anchor_count": 1,
+ "restored_sha_ok": true,
+ "red": {
+  "total": 1,
+  "executed": 1,
+  "passed": 0,
+  "failed": 1,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.Changed_field_names_reach_the_central_record_as_metadata"
+  ],
+  "rc": 1
+ },
+ "named_not_passed": true,
+ "green_after": {
+  "total": 1,
+  "executed": 1,
+  "passed": 1,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean": true
+}

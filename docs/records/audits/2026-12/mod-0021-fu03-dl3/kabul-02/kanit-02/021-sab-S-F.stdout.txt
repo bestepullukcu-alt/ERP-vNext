@@ -1,0 +1,30 @@
+{
+ "id": "S-F",
+ "file": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCommandRunner.cs",
+ "named_test": "Regulated_command_never_succeeds_without_enlisting",
+ "anchor_count": 1,
+ "restored_sha_ok": true,
+ "red": {
+  "total": 14,
+  "executed": 14,
+  "passed": 12,
+  "failed": 2,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: DeclaresNoChangeAndEnlists, viaMediatr: False)",
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditEnlistmentTests.Regulated_command_never_succeeds_without_enlisting(case: DeclaresNoChangeAndEnlists, viaMediatr: True)"
+  ],
+  "rc": 1
+ },
+ "named_not_passed": true,
+ "green_after": {
+  "total": 14,
+  "executed": 14,
+  "passed": 14,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean": true
+}

@@ -82,4 +82,19 @@ Açık soruların beşi sahip tarafından 2026-12-21'de cevaplandı; bu cevaplar
 
 | # | Soru | Sahibi |
 |---|---|---|
-| A-6 | Work Center görevi ve görev kaynağı (görev kartından öneriye gidiş) Work Center / iş akışı tarafında yeni bir parça istiyorsa o parça Work Center sahibinin alanındadır (XMC-001); hangi parçanın kimde olacağı Work Center sahibine sorulur ve paket taslağında yazılır | commercial-suite sahibi + Work Center sahibi (soru gönderilecek) |
+| A-6 | Work Center görevi ve görev kaynağı (görev kartından öneriye gidiş) Work Center / iş akışı tarafında yeni bir parça istiyorsa o parça Work Center sahibinin alanındadır (XMC-001); hangi parçanın kimde olacağı Work Center sahibine sorulur ve paket taslağında yazılır | commercial-suite sahibi + Work Center sahibi (kapandı 2026-12-23, aşağıda) |
+
+## Work Center ve Auth sahibinin cevabı (2026-12-23)
+
+Cevap Beste üzerinden aktarıldı.
+
+- **A-6 — kapandı.** Kartta yalnız "Aç" olur; koşullar: kural genel olur ve Work Center'a CRM'e özel kod girmez; karttan
+  onay ve ret sunucuda da kapalıdır; karar aynı onay görevini kapatır. Kodu commercial-suite yazar, paketi ve kodu Work
+  Center sahibi onaylar.
+- **Auth'a dört yeni izin satırı.** Koşullu izin: satırların adı ve kapsamı pakette yazılır; Auth sahibi paketi onaylayınca
+  satırlar da onaylanmış olur. Paket onayından önce Auth kodu değişmez.
+
+## OD-11 — panel dışından verilen onay (sahip, 2026-12-23)
+
+Yönetici CRM ekranını atlayıp onayı doğrudan iş akışı ucuna gönderirse mükerrer uyarısını görmemiş olur. **Karar:** öneri
+uygulanmaz; yöneticiye ve temsilciye bildirim gider; temsilci yeniden gönderir.

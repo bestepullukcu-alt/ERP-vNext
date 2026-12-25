@@ -62,7 +62,7 @@ public sealed class SupplierPortalExplicitGrantPermissionTests
         Assert.Contains("SUPPLYCHAIN.SUPPLIER-PORTAL.READ", ExplicitGrantOnlyPermissions.Keys); // case-insensitive, like the catalog
         Assert.Contains("SupplyChain.Supplier-Portal.Submit", ExplicitGrantOnlyPermissions.Keys);
         Assert.DoesNotContain(SiblingKey, ExplicitGrantOnlyPermissions.Keys);
-        Assert.Equal(15, ExplicitGrantOnlyPermissions.Keys.Count);
+        Assert.Equal(17, ExplicitGrantOnlyPermissions.Keys.Count);
     }
 
     // ── (a) default role template ──

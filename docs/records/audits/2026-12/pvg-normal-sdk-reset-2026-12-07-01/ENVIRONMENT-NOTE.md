@@ -1,0 +1,1 @@
+Eski ölçüm aracında Start-Child Environment.Clear() sonrasında PROGRAMFILES(X86), PROGRAMFILES, PROGRAMDATA ve ALLUSERSPROFILE aktarılmadığından NuGet restore Path.Combine(path1) hatası verdi; sonraki onaylı build/test işleri normal ortamda, bu toplu temizleme yapılmadan koşacak.

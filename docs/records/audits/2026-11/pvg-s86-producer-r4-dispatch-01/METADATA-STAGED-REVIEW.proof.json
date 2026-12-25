@@ -1,0 +1,2581 @@
+{
+  "utc": "2026-11-26T12:52:24.716092+00:00",
+  "reviewer": "/root/pvg_s86_r2_writer",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "scope": "CT metadata staged packaging only; not independent acceptance of own producer/proposal",
+  "verdict": "UYGUN",
+  "open_findings": 0,
+  "root_HEAD": "52dcaf2e1e1923d509deb49ee3524e1f754ddea0",
+  "branch": "chore/ct/pvg-ct-01",
+  "staged_count": 39,
+  "whole_actual_cached_diff": {
+    "bytes": 375483,
+    "lines": 6679,
+    "sha256": "ac2f5c38bf339ba6d724d0694178a24b893ef46484aa0c024aed22e549f997f0",
+    "equals_external_frozen_diff": true,
+    "before_after_equal": true,
+    "external_manifest_sha256": "2e1ccfb4296fc3d2d505055f5b7cb46fe8ab9ce60fe0d25ab40c7f9497cbebaf"
+  },
+  "full_text_read": {
+    "method": "actual Git cached diff bytes equaled external frozen diff, all 15 contiguous ranges read as full text; no JSON summarization substitute",
+    "ranges": [
+      {
+        "first": 1,
+        "last": 559,
+        "bytes": 34655,
+        "sha256": "0902ab8a24e3d1e630157804e41f404f4695b477d8908760a3d1a8f6cafa70d3",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 560,
+        "last": 1000,
+        "bytes": 26113,
+        "sha256": "56de6b9744670c54c4cda6d31c41eb664b366ae5feaedb69381bfd894cfe88ed",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 1001,
+        "last": 1434,
+        "bytes": 36293,
+        "sha256": "6db409e6b6a0b8e20184a3e80f791a8b690a94b9e0f24a1e7111fd430c8cc6b1",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 1435,
+        "last": 1905,
+        "bytes": 21573,
+        "sha256": "5c3af2fbd9a977f2c8c7474d1b6ba288508a57eea545a743d558b2dbfc73a5fd",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 1906,
+        "last": 2500,
+        "bytes": 15433,
+        "sha256": "a85c511d20347125a0d80ef319966a1388a355254b695d75039b53e0ab94c694",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 2501,
+        "last": 3100,
+        "bytes": 26894,
+        "sha256": "25cb3f8f4107d594f7dc49ae0ba7d4ebe303cc690a0d6110baa228bf669d59f9",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 3101,
+        "last": 3690,
+        "bytes": 24432,
+        "sha256": "dbf9673a982f401d8231c56103cc584efc1b77cfec3ed6f5a0fe6b453c899649",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 3691,
+        "last": 4100,
+        "bytes": 21470,
+        "sha256": "ecd60df78e9958f209d17ae2ca286d2166c7e8e0bc222f1d3d1073c89abaa168",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 4101,
+        "last": 4639,
+        "bytes": 30524,
+        "sha256": "4c15824404e25f7de0a5ad01fd4de00894122cf686c5d6e76db6bd186f899a83",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 4640,
+        "last": 5150,
+        "bytes": 27118,
+        "sha256": "03d4c8cd50113acd85516430ad7fb7a5d69afe9db3096de303473d86a6a3d156",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 5151,
+        "last": 5735,
+        "bytes": 27390,
+        "sha256": "ec9801b34093dbe8656debbd6e0a1fcc6fdeed83f2bd617de13311b3c6798a54",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 5736,
+        "last": 6255,
+        "bytes": 37483,
+        "sha256": "6b7c54e032707a5aad56c22f04b20d22902adfa4129127a293a3f5a8f9362b22",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 6256,
+        "last": 6468,
+        "bytes": 17023,
+        "sha256": "a32402fedf1660867eb244de86f1fdffdeb797485ec1ba97c044c07b4141255b",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 6469,
+        "last": 6642,
+        "bytes": 18889,
+        "sha256": "dccfe033e78a140a08e39cd1e21c77af8e5439859cfbdc5937fafab722f263df",
+        "read_full_text_without_truncation": true
+      },
+      {
+        "first": 6643,
+        "last": 6679,
+        "bytes": 10193,
+        "sha256": "94128d3b3a48b2a0708bd2582c0335b4b9871cf9ec4d595cd2a605e5fe314d2b",
+        "read_full_text_without_truncation": true
+      }
+    ],
+    "truncation_recovery": "initial combined6256–6679 output was truncated; excluded as complete-read basis and reread6256–6468,6469–6642,6643–6679 without truncation"
+  },
+  "files": [
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/STATE-JOURNAL.json",
+      "staged_blob": "1340f2ae25502921ab92598cbdcea502c68de6aa",
+      "staged_sha256": "26503a2e492976524a3cbc7c7e9c8102250b0293783f49d26a3c703dd3f15412",
+      "staged_bytes": 4774,
+      "disk_raw_sha256": "26503a2e492976524a3cbc7c7e9c8102250b0293783f49d26a3c703dd3f15412",
+      "disk_bytes": 4774,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": "Root-authored CT metadata; actual whole staged diff reviewed"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "staged_blob": "c087bb5b8c3ce202394f3ed7ca17e2eabca16aeb",
+      "staged_sha256": "de05fbc5262e13c2aa89e29b192dcb616d27ff68d910387020a034ae94ce4a65",
+      "staged_bytes": 19691,
+      "disk_raw_sha256": "de05fbc5262e13c2aa89e29b192dcb616d27ff68d910387020a034ae94ce4a65",
+      "disk_bytes": 19691,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": "Root-authored CT metadata; actual whole staged diff reviewed"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-TRACKING.md",
+      "staged_blob": "73404197e6159d5ea6ca3bf8946dcfc38b8408e2",
+      "staged_sha256": "b5fb1c2737867d70c4beafee4f703416cc59b8058557bda5eb6e6e6e284ba814",
+      "staged_bytes": 38538,
+      "disk_raw_sha256": "b5fb1c2737867d70c4beafee4f703416cc59b8058557bda5eb6e6e6e284ba814",
+      "disk_bytes": 38538,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": "Root-authored CT metadata; actual whole staged diff reviewed"
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/AUTHOR-PARSER-PROVENANCE-ADDENDUM.json",
+      "staged_blob": "d5e02f82c13504813542b5c59b763c1aa86a9479",
+      "staged_sha256": "dbb7f929c2c720b32833a9334319ae02e557627d597500b12aa378256cd7d9cc",
+      "staged_bytes": 4939,
+      "disk_raw_sha256": "dbb7f929c2c720b32833a9334319ae02e557627d597500b12aa378256cd7d9cc",
+      "disk_bytes": 4939,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R4-01\\PARSER-PROVENANCE-ADDENDUM.json",
+        "raw_sha256": "dbb7f929c2c720b32833a9334319ae02e557627d597500b12aa378256cd7d9cc",
+        "raw_bytes": 4939,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/AUTHOR-PARSER-PROVENANCE-ADDENDUM.md",
+      "staged_blob": "ddf0f56a0bca08cb10727b9ac0bc4b351c1efbac",
+      "staged_sha256": "a898df2ea40d2f38609ce5ef27fa8a715f1fcde81c3b1a1110929439db7ea10b",
+      "staged_bytes": 2271,
+      "disk_raw_sha256": "a898df2ea40d2f38609ce5ef27fa8a715f1fcde81c3b1a1110929439db7ea10b",
+      "disk_bytes": 2271,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R4-01\\PARSER-PROVENANCE-ADDENDUM.md",
+        "raw_sha256": "a898df2ea40d2f38609ce5ef27fa8a715f1fcde81c3b1a1110929439db7ea10b",
+        "raw_bytes": 2271,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/AUTHOR-PROCESS-NOTE.md",
+      "staged_blob": "40b9bc436959d14ebe9114888f84d9e06ca33117",
+      "staged_sha256": "9cf279ceeb1822d47aafee97a52b003922dedca1e4d2eb60006f08e3a86eb8cd",
+      "staged_bytes": 1987,
+      "disk_raw_sha256": "9cf279ceeb1822d47aafee97a52b003922dedca1e4d2eb60006f08e3a86eb8cd",
+      "disk_bytes": 1987,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R4-01\\PROCESS-NOTE.md",
+        "raw_sha256": "9cf279ceeb1822d47aafee97a52b003922dedca1e4d2eb60006f08e3a86eb8cd",
+        "raw_bytes": 1987,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-ACTUAL-SUMMARY.json",
+      "staged_blob": "fbda147e72c22345eecdec2e4b87ef127dc581ce",
+      "staged_sha256": "1e47f29885e9f17b6fdcad06b72d34b3b0235a12c3d6cb0700631e350b60a1fb",
+      "staged_bytes": 23425,
+      "disk_raw_sha256": "1e47f29885e9f17b6fdcad06b72d34b3b0235a12c3d6cb0700631e350b60a1fb",
+      "disk_bytes": 23425,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\SUMMARY.json",
+        "raw_sha256": "1e47f29885e9f17b6fdcad06b72d34b3b0235a12c3d6cb0700631e350b60a1fb",
+        "raw_bytes": 23425,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-CT-DISPOSITION.md",
+      "staged_blob": "5c662ca79e03478d3682023695cfe4c986d95abd",
+      "staged_sha256": "0b78bef056ed28da4a8fefd09f2c49aee35c38c85b0f7e346a4e4c0e31c597a5",
+      "staged_bytes": 1590,
+      "disk_raw_sha256": "0b78bef056ed28da4a8fefd09f2c49aee35c38c85b0f7e346a4e4c0e31c597a5",
+      "disk_bytes": 1590,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": "Root-authored CT metadata; actual whole staged diff reviewed"
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "staged_blob": "d43ba29359ce38c69456141855cd66d694f52be4",
+      "staged_sha256": "d86561470bd56dd7601d6fd2181ec90fb21576a12f13cc1f51031568ad7a49f4",
+      "staged_bytes": 43279,
+      "disk_raw_sha256": "d86561470bd56dd7601d6fd2181ec90fb21576a12f13cc1f51031568ad7a49f4",
+      "disk_bytes": 43279,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-PHASE0-INDEPENDENT-REVIEW.proof.json",
+        "raw_sha256": "d86561470bd56dd7601d6fd2181ec90fb21576a12f13cc1f51031568ad7a49f4",
+        "raw_bytes": 43279,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-REVIEW.md",
+      "staged_blob": "efabf0c7a548abf687364b7b78353cd791f255f2",
+      "staged_sha256": "74c927f4677fb989881368498f28096cd27a20bab9e9858ee1b6463922d3ecb8",
+      "staged_bytes": 6335,
+      "disk_raw_sha256": "74c927f4677fb989881368498f28096cd27a20bab9e9858ee1b6463922d3ecb8",
+      "disk_bytes": 6335,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-PHASE0-INDEPENDENT-REVIEW.md",
+        "raw_sha256": "74c927f4677fb989881368498f28096cd27a20bab9e9858ee1b6463922d3ecb8",
+        "raw_bytes": 6335,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-CT-DISPOSITION.md",
+      "staged_blob": "2d8b989cd7925ebd1514a51bc0d3bfca8da3bd08",
+      "staged_sha256": "ea827d48724b3dd1660011b083a8356b3e11331b838cfd40d6d24da78469de06",
+      "staged_bytes": 1861,
+      "disk_raw_sha256": "ea827d48724b3dd1660011b083a8356b3e11331b838cfd40d6d24da78469de06",
+      "disk_bytes": 1861,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": "Root-authored CT metadata; actual whole staged diff reviewed"
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-CHECK.md",
+      "staged_blob": "be13dce8921fb447610f89ad9964db0de30d6e85",
+      "staged_sha256": "233ad3a851bf5a49ea6aa630cd66c904c2669be85e7c10692dfcd4f1939d9ad0",
+      "staged_bytes": 6692,
+      "disk_raw_sha256": "233ad3a851bf5a49ea6aa630cd66c904c2669be85e7c10692dfcd4f1939d9ad0",
+      "disk_bytes": 6692,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01\\INPUT-CHECK.md",
+        "raw_sha256": "233ad3a851bf5a49ea6aa630cd66c904c2669be85e7c10692dfcd4f1939d9ad0",
+        "raw_bytes": 6692,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "staged_blob": "605d82c28b2be052190b82b5ca75135c71dfba72",
+      "staged_sha256": "2d25dbd8341466e0b043958e4bbad15b4c255124d44e18617c31f47b56fba91f",
+      "staged_bytes": 19382,
+      "disk_raw_sha256": "2d25dbd8341466e0b043958e4bbad15b4c255124d44e18617c31f47b56fba91f",
+      "disk_bytes": 19382,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01\\INPUT-PROOF.json",
+        "raw_sha256": "2d25dbd8341466e0b043958e4bbad15b4c255124d44e18617c31f47b56fba91f",
+        "raw_bytes": 19382,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-P-HANDOFF-VERIFIED.json",
+      "staged_blob": "aaf21bab685d3a71207e056419f2417b03881644",
+      "staged_sha256": "726f7c8b1c7d8563c4aa8c9d442d2077cc030836bd12f56869c404bd6b51ef57",
+      "staged_bytes": 994,
+      "disk_raw_sha256": "726f7c8b1c7d8563c4aa8c9d442d2077cc030836bd12f56869c404bd6b51ef57",
+      "disk_bytes": 994,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-P-HANDOFF-VERIFIED.json",
+        "raw_sha256": "726f7c8b1c7d8563c4aa8c9d442d2077cc030836bd12f56869c404bd6b51ef57",
+        "raw_bytes": 994,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-STATIC-PROOF.json",
+      "staged_blob": "b9458a8537d2502e6e8414d1024e421194a10420",
+      "staged_sha256": "f4dc8c507712da4da59f195d0a8263bf28e6bd2c7f86746887be24965a83cbfe",
+      "staged_bytes": 64617,
+      "disk_raw_sha256": "f4dc8c507712da4da59f195d0a8263bf28e6bd2c7f86746887be24965a83cbfe",
+      "disk_bytes": 64617,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01\\PROOF.json",
+        "raw_sha256": "f4dc8c507712da4da59f195d0a8263bf28e6bd2c7f86746887be24965a83cbfe",
+        "raw_bytes": 64617,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-STATIC-REVIEW.md",
+      "staged_blob": "7d78579980edb563584f1de66ae748cf1a5c4db4",
+      "staged_sha256": "c640118d10e10a43e60530bb3ea482ee02cf3d34c872b82f7f44371a0340c82f",
+      "staged_bytes": 7395,
+      "disk_raw_sha256": "c640118d10e10a43e60530bb3ea482ee02cf3d34c872b82f7f44371a0340c82f",
+      "disk_bytes": 7395,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01\\STATIC-REVIEW.md",
+        "raw_sha256": "c640118d10e10a43e60530bb3ea482ee02cf3d34c872b82f7f44371a0340c82f",
+        "raw_bytes": 7395,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-WRITER-REPORT.md",
+      "staged_blob": "dda54737b4ec81e484aca8fcb5ab382db4e2c6b5",
+      "staged_sha256": "0bbb262a2cd72a9ff871d9c35d2550c783d7d5e5f1b18b4e4ef6a6d3aba1b9d8",
+      "staged_bytes": 3953,
+      "disk_raw_sha256": "0bbb262a2cd72a9ff871d9c35d2550c783d7d5e5f1b18b4e4ef6a6d3aba1b9d8",
+      "disk_bytes": 3953,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R4-01\\WRITER-REPORT.md",
+        "raw_sha256": "0bbb262a2cd72a9ff871d9c35d2550c783d7d5e5f1b18b4e4ef6a6d3aba1b9d8",
+        "raw_bytes": 3953,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-01-POST-PROCESSES.json",
+      "staged_blob": "610bf6f387242e375a9f3e102aaaf487767f17b3",
+      "staged_sha256": "2a1df9fae4d0df2b2b953f51aabd13680909aecef74c515bfb1510b0a83a5434",
+      "staged_bytes": 542,
+      "disk_raw_sha256": "c5d2e6f60bea3fb2f073c8390c857ed0b8943f50cdf129d14ba19b8a5a7b91ab",
+      "disk_bytes": 563,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-POST-PROCESSES.json",
+        "raw_sha256": "c5d2e6f60bea3fb2f073c8390c857ed0b8943f50cdf129d14ba19b8a5a7b91ab",
+        "raw_bytes": 563,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-01-ROOT-INSPECTION.json",
+      "staged_blob": "87d5ed783e285a95ad5f59a9130007cbf9e4fcdb",
+      "staged_sha256": "899384e9f4633df16dccd039236c67c5647e98e4d3390d4204103ca68347d9e2",
+      "staged_bytes": 16815,
+      "disk_raw_sha256": "d3dbf51012768da6af6c321090777d46f7163fe8bf59e0fd38cb2ca005ccdf6b",
+      "disk_bytes": 17418,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-ROOT-INSPECTION.json",
+        "raw_sha256": "d3dbf51012768da6af6c321090777d46f7163fe8bf59e0fd38cb2ca005ccdf6b",
+        "raw_bytes": 17418,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-01-VERIFY.capture.json",
+      "staged_blob": "1301f9f6385eac82ddce69a4233034002b87bdb2",
+      "staged_sha256": "7ff415208446624c8adf1d4a94f6bfa626d5e45d9e3530ece943f8a82734d6d8",
+      "staged_bytes": 716,
+      "disk_raw_sha256": "99edb0abb5af75ad462c2fe6d544207c8eb6bb190550661c331ac790b171ade8",
+      "disk_bytes": 734,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-VERIFY.capture.json",
+        "raw_sha256": "99edb0abb5af75ad462c2fe6d544207c8eb6bb190550661c331ac790b171ade8",
+        "raw_bytes": 734,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-01-VERIFY.stderr",
+      "staged_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "staged_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "staged_bytes": 0,
+      "disk_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disk_bytes": 0,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-VERIFY.stderr",
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes": 0,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-01-VERIFY.stdout",
+      "staged_blob": "fde92975c0bd56db4f583ed26169c0ddf5559836",
+      "staged_sha256": "3231a5d58af8769c229a502b4ff8566c82674e2052c14f75e13f2ab0f0ce1ca0",
+      "staged_bytes": 68,
+      "disk_raw_sha256": "435ec1a06bda23203afda4e51c84ddb5c1ad54258b07770db9353782160112cb",
+      "disk_bytes": 69,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-VERIFY.stdout",
+        "raw_sha256": "435ec1a06bda23203afda4e51c84ddb5c1ad54258b07770db9353782160112cb",
+        "raw_bytes": 69,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-01.capture.json",
+      "staged_blob": "3e8b26c9ff0cf09d67f6695d013ef068f85668ae",
+      "staged_sha256": "0b452dbe9017abbf62cf3ada304c6df0a19dbaec3e077e4776cc98d33ff37d9e",
+      "staged_bytes": 3322,
+      "disk_raw_sha256": "0b452dbe9017abbf62cf3ada304c6df0a19dbaec3e077e4776cc98d33ff37d9e",
+      "disk_bytes": 3322,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01.capture.json",
+        "raw_sha256": "0b452dbe9017abbf62cf3ada304c6df0a19dbaec3e077e4776cc98d33ff37d9e",
+        "raw_bytes": 3322,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-CT-DISPOSITION.md",
+      "staged_blob": "a46af645ee7360485e1790b88120355c45cdf046",
+      "staged_sha256": "c8827cb6e14f39e56ffb9b606cb2efaae64b30ca586f2573e1693b64387cfa60",
+      "staged_bytes": 5217,
+      "disk_raw_sha256": "c8827cb6e14f39e56ffb9b606cb2efaae64b30ca586f2573e1693b64387cfa60",
+      "disk_bytes": 5217,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": "Root-authored CT metadata; actual whole staged diff reviewed"
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-CT-GO.json",
+      "staged_blob": "09b7f68b3208ed4576c44bcf9f29915d8ac4bd21",
+      "staged_sha256": "5db45fd4389b6337986dfac14859b2a56405226e27edd2ece294f8f761e1ee71",
+      "staged_bytes": 1611,
+      "disk_raw_sha256": "3f4da0b9f831fddc6fc2e60fe6ec6c49c375d4e54b45021078d1ff24d70451f6",
+      "disk_bytes": 1640,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-CT-GO.json",
+        "raw_sha256": "3f4da0b9f831fddc6fc2e60fe6ec6c49c375d4e54b45021078d1ff24d70451f6",
+        "raw_bytes": 1640,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.md",
+      "staged_blob": "6f2edb8597725a3daa02526d34745a9244f321f5",
+      "staged_sha256": "b78021a10938e8bc6d7bce257d57c545755bc8a27aebca64dab00ec560ef8767",
+      "staged_bytes": 7604,
+      "disk_raw_sha256": "b78021a10938e8bc6d7bce257d57c545755bc8a27aebca64dab00ec560ef8767",
+      "disk_bytes": 7604,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-FAILURE-INDEPENDENT-REVIEW.md",
+        "raw_sha256": "b78021a10938e8bc6d7bce257d57c545755bc8a27aebca64dab00ec560ef8767",
+        "raw_bytes": 7604,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "staged_blob": "34252fc5069596416034c62c88ec45aca9291099",
+      "staged_sha256": "ea051499d02daa56213302236560935ee26baf948fdffc99fd28e0df63fb14b5",
+      "staged_bytes": 43977,
+      "disk_raw_sha256": "ea051499d02daa56213302236560935ee26baf948fdffc99fd28e0df63fb14b5",
+      "disk_bytes": 43977,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+        "raw_sha256": "ea051499d02daa56213302236560935ee26baf948fdffc99fd28e0df63fb14b5",
+        "raw_bytes": 43977,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-POSTCHECK-ADDENDUM.md",
+      "staged_blob": "f7fac841daf35ebb04320ec62525308c6c0fd1d1",
+      "staged_sha256": "aa0a46a558f28d3f99d5194bdb628a2d0b0918f56a43bba70449c30f83cbb96c",
+      "staged_bytes": 3291,
+      "disk_raw_sha256": "aa0a46a558f28d3f99d5194bdb628a2d0b0918f56a43bba70449c30f83cbb96c",
+      "disk_bytes": 3291,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-FAILURE-POSTCHECK-ADDENDUM-READABLE.md",
+        "raw_sha256": "aa0a46a558f28d3f99d5194bdb628a2d0b0918f56a43bba70449c30f83cbb96c",
+        "raw_bytes": 3291,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-POSTCHECK-ADDENDUM.proof.json",
+      "staged_blob": "91af4c9dd726a3469e8399de0a15bee1eef1c0f5",
+      "staged_sha256": "77c9c7c9786a471f632b35d87e75b984cd7deb94111b20c2a4826f626cc3163f",
+      "staged_bytes": 4931,
+      "disk_raw_sha256": "77c9c7c9786a471f632b35d87e75b984cd7deb94111b20c2a4826f626cc3163f",
+      "disk_bytes": 4931,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-FAILURE-POSTCHECK-ADDENDUM.proof.json",
+        "raw_sha256": "77c9c7c9786a471f632b35d87e75b984cd7deb94111b20c2a4826f626cc3163f",
+        "raw_bytes": 4931,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INPUTS-v1.0.json",
+      "staged_blob": "f7c2f3ef3a3a398f44290b6afe8f332c0cff593e",
+      "staged_sha256": "b44cac1073b6e1af9c302883a4692c49a40ad1ac67e86566294c337a50f22ec8",
+      "staged_bytes": 9626,
+      "disk_raw_sha256": "b44cac1073b6e1af9c302883a4692c49a40ad1ac67e86566294c337a50f22ec8",
+      "disk_bytes": 9626,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-INPUTS-v1.0.json",
+        "raw_sha256": "b44cac1073b6e1af9c302883a4692c49a40ad1ac67e86566294c337a50f22ec8",
+        "raw_bytes": 9626,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.md",
+      "staged_blob": "e7395ecd0ae5291006bba896be7e30fb35ca758f",
+      "staged_sha256": "720fb5438e745f7459a2d52bdeae3bc2a70b9f020d482e663748a731e7f1acaa",
+      "staged_bytes": 9342,
+      "disk_raw_sha256": "720fb5438e745f7459a2d52bdeae3bc2a70b9f020d482e663748a731e7f1acaa",
+      "disk_bytes": 9342,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-INSTRUCTIONS-REVIEW.md",
+        "raw_sha256": "720fb5438e745f7459a2d52bdeae3bc2a70b9f020d482e663748a731e7f1acaa",
+        "raw_bytes": 9342,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "staged_blob": "c3fe880b1c0218dad30507c7111406771411f186",
+      "staged_sha256": "aa6d07be8e5fa8a9eeb2a7d945708a978f5bf661b197187e517af626cd83cc1c",
+      "staged_bytes": 16886,
+      "disk_raw_sha256": "aa6d07be8e5fa8a9eeb2a7d945708a978f5bf661b197187e517af626cd83cc1c",
+      "disk_bytes": 16886,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+        "raw_sha256": "aa6d07be8e5fa8a9eeb2a7d945708a978f5bf661b197187e517af626cd83cc1c",
+        "raw_bytes": 16886,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-WRITE-SEMANTICS.md",
+      "staged_blob": "c5e680c08e2ea2098a8a15fe10718e6283c764ba",
+      "staged_sha256": "6a219b2302816d61a1deeddae1114fcd33c28b2749dafe3127551b16f1b516eb",
+      "staged_bytes": 974,
+      "disk_raw_sha256": "6a219b2302816d61a1deeddae1114fcd33c28b2749dafe3127551b16f1b516eb",
+      "disk_bytes": 974,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-INSTRUCTIONS-REVIEW-WRITE-SEMANTICS.md",
+        "raw_sha256": "6a219b2302816d61a1deeddae1114fcd33c28b2749dafe3127551b16f1b516eb",
+        "raw_bytes": 974,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-v1.0.md",
+      "staged_blob": "8b1641cf388e6a37b4fa4c30084ae53ae4db3130",
+      "staged_sha256": "09fc68517ef1b470b5d5603f6baf4c6b7d792647e500fb9edcb5d22be1455f08",
+      "staged_bytes": 8544,
+      "disk_raw_sha256": "09fc68517ef1b470b5d5603f6baf4c6b7d792647e500fb9edcb5d22be1455f08",
+      "disk_bytes": 8544,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-INSTRUCTIONS-v1.0.md",
+        "raw_sha256": "09fc68517ef1b470b5d5603f6baf4c6b7d792647e500fb9edcb5d22be1455f08",
+        "raw_bytes": 8544,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-NATIVE-PREFLIGHT.json",
+      "staged_blob": "60001239fe567f28323995242e9a483b9efcba7a",
+      "staged_sha256": "d00a6d7022186f2e2a276bf4ac1b773c26412ffc26794a12b872eeb33db06f87",
+      "staged_bytes": 2446,
+      "disk_raw_sha256": "1e283d7b33d9686b019a98a8f7adc327bee8478758314dd13c160982bfd6d3cc",
+      "disk_bytes": 2522,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-NATIVE-PREFLIGHT.json",
+        "raw_sha256": "1e283d7b33d9686b019a98a8f7adc327bee8478758314dd13c160982bfd6d3cc",
+        "raw_bytes": 2522,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-SOURCE-PREFLIGHT.json",
+      "staged_blob": "b9c358bd3003a89e502a134e67db1b45a4ce5841",
+      "staged_sha256": "d7bdb8eb2e0810639542ff6b1da5531187cdfaafe9dc90516caefac515bbd0ac",
+      "staged_bytes": 3364,
+      "disk_raw_sha256": "d7bdb8eb2e0810639542ff6b1da5531187cdfaafe9dc90516caefac515bbd0ac",
+      "disk_bytes": 3364,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-SOURCE-PREFLIGHT.json",
+        "raw_sha256": "d7bdb8eb2e0810639542ff6b1da5531187cdfaafe9dc90516caefac515bbd0ac",
+        "raw_bytes": 3364,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/WIP-01-STATIC-REVIEW.md",
+      "staged_blob": "ad4b191927ece11cb4b64af6fae1c541ef182612",
+      "staged_sha256": "d78ba1447ed27476229b730e8cd125fda6bc818750ed4d91c089c4b5cf0be41a",
+      "staged_bytes": 11726,
+      "disk_raw_sha256": "d78ba1447ed27476229b730e8cd125fda6bc818750ed4d91c089c4b5cf0be41a",
+      "disk_bytes": 11726,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01-WIP-REVIEW\\WIP-01-STATIC-REVIEW.md",
+        "raw_sha256": "d78ba1447ed27476229b730e8cd125fda6bc818750ed4d91c089c4b5cf0be41a",
+        "raw_bytes": 11726,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/WIP-CT-ADOPTION.json",
+      "staged_blob": "1c91fd5cdb54bd3cad7b994c3c28479432e2bf98",
+      "staged_sha256": "5366938a11ce626b1482125b1c3aeb93663722239ed6feca831fd353e23cf1e9",
+      "staged_bytes": 1394,
+      "disk_raw_sha256": "e46dac4bb44834a6c50ec70d8c8c99cad2b2652d32e326e4a2196da63eb1c317",
+      "disk_bytes": 1420,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-WIP-CT-ADOPTION.json",
+        "raw_sha256": "e46dac4bb44834a6c50ec70d8c8c99cad2b2652d32e326e4a2196da63eb1c317",
+        "raw_bytes": 1420,
+        "canonicalLF_equals_index": true
+      }
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/WIP-CT-DISPOSITION.md",
+      "staged_blob": "2db33b1ff2e19a08286cb93f97ab6ac69c4ef1a4",
+      "staged_sha256": "d4902024e3b7090b487021956b4062d49f50b165284d036a0dc3d2bbe8cdb5e1",
+      "staged_bytes": 1531,
+      "disk_raw_sha256": "d4902024e3b7090b487021956b4062d49f50b165284d036a0dc3d2bbe8cdb5e1",
+      "disk_bytes": 1531,
+      "disk_canonicalLF_equals_index": true,
+      "NUL": 0,
+      "external_source": "Root-authored CT metadata; actual whole staged diff reviewed"
+    }
+  ],
+  "absolute_file_pins": [
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/AUTHOR-PARSER-PROVENANCE-ADDENDUM.json",
+      "location": "$.script_binding",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\scripts\\measure-native.ps1",
+      "sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+      "bytes": 104747,
+      "expected_bytes": 104747,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-ACTUAL-SUMMARY.json",
+      "location": "$.cases[0].receipt.input",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\run-record-v1.json",
+      "sha256": "de987a75a9b5281a43dd052a42b410106bff99ee6b973a57f4ec6fb88d4bb87b",
+      "bytes": 923,
+      "expected_bytes": 923,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-ACTUAL-SUMMARY.json",
+      "location": "$.cases[1].receipt.input",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\run-record-v1.json",
+      "sha256": "35a87c87c05fe997d2c36a92a6f0bd6e1194404a647ffd313055b6db8d722f70",
+      "bytes": 927,
+      "expected_bytes": 927,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-ACTUAL-SUMMARY.json",
+      "location": "$.cases[2].receipt.input",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\missing.json",
+      "sha256": "1f4e9f0d8a9f27b3a757aabad980e5230ac8cbb203a438ae60df176492e2f39b",
+      "bytes": 20,
+      "expected_bytes": 20,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-ACTUAL-SUMMARY.json",
+      "location": "$.cases[3].receipt.input",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\pid.json",
+      "sha256": "def99781ae050fa9eb6f3f63d60b1af310ff7a166b78813b8ba4477de057d90a",
+      "bytes": 2479,
+      "expected_bytes": 2479,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-ACTUAL-SUMMARY.json",
+      "location": "$.cases[4].receipt.input",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\gateway.json",
+      "sha256": "8ab121f78b771587d96fa59daab9cc0bf0b6693f67e30f400f9cae7181f09423",
+      "bytes": 191,
+      "expected_bytes": 191,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-ACTUAL-SUMMARY.json",
+      "location": "$.cases[5].receipt.input",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\options.json",
+      "sha256": "f266c2f2628ff291067961728ea13088904306107fac795461cd30b2f07b0d27",
+      "bytes": 246,
+      "expected_bytes": 246,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.summary_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\SUMMARY.json",
+      "sha256": "1e47f29885e9f17b6fdcad06b72d34b3b0235a12c3d6cb0700631e350b60a1fb",
+      "bytes": 23425,
+      "expected_bytes": 23425,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[0].capture_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\source-e3.capture.json",
+      "sha256": "1ef4b6940cb542b5917fe398afb15f140c84914ae2aa289cc32f1c90eb5b5062",
+      "bytes": 3687,
+      "expected_bytes": 3687,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[0].receipt_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R4-20261126-01\\source-e3.json",
+      "sha256": "e74b3ae72ba123c08e740a5f3a8ab52bfdc43656522f49772873250b950e3dfb",
+      "bytes": 1081,
+      "expected_bytes": 1081,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[0].capture.receipt.input",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\run-record-v1.json",
+      "sha256": "de987a75a9b5281a43dd052a42b410106bff99ee6b973a57f4ec6fb88d4bb87b",
+      "bytes": 923,
+      "expected_bytes": 923,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[0].raw_streams[0]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\source-e3.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[0].raw_streams[1]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\source-e3.stderr",
+      "sha256": "615d790b902bdb50d698d3cd9bc96b390ee877e5434f592db1c871dd081aa617",
+      "bytes": 39,
+      "expected_bytes": 39,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[0].input_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\run-record-v1.json",
+      "sha256": "de987a75a9b5281a43dd052a42b410106bff99ee6b973a57f4ec6fb88d4bb87b",
+      "bytes": 923,
+      "expected_bytes": 923,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[1].capture_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\source-e4.capture.json",
+      "sha256": "de2112e1463537940024f5bf57b388ebdf0464364cac53d1938fea5fe4e55736",
+      "bytes": 3691,
+      "expected_bytes": 3691,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[1].receipt_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R4-20261126-01\\source-e4.json",
+      "sha256": "a72cc97d8186a5d7295ab67f06d4c7c97558b902aa8e1cd7abab5b569f41e182",
+      "bytes": 1083,
+      "expected_bytes": 1083,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[1].capture.receipt.input",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\run-record-v1.json",
+      "sha256": "35a87c87c05fe997d2c36a92a6f0bd6e1194404a647ffd313055b6db8d722f70",
+      "bytes": 927,
+      "expected_bytes": 927,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[1].raw_streams[0]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\source-e4.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[1].raw_streams[1]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\source-e4.stderr",
+      "sha256": "615d790b902bdb50d698d3cd9bc96b390ee877e5434f592db1c871dd081aa617",
+      "bytes": 39,
+      "expected_bytes": 39,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[1].input_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\run-record-v1.json",
+      "sha256": "35a87c87c05fe997d2c36a92a6f0bd6e1194404a647ffd313055b6db8d722f70",
+      "bytes": 927,
+      "expected_bytes": 927,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[2].capture_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\missing.capture.json",
+      "sha256": "20765b5fca45d24d8acc36df3da8fe1833461769855df07115f6a96819f048e8",
+      "bytes": 3338,
+      "expected_bytes": 3338,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[2].receipt_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R4-20261126-01\\missing.json",
+      "sha256": "a5e72bf41eefea6232902c913a3585d30d74a17017a81eecfc65ab90a408816b",
+      "bytes": 765,
+      "expected_bytes": 765,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[2].capture.receipt.input",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\missing.json",
+      "sha256": "1f4e9f0d8a9f27b3a757aabad980e5230ac8cbb203a438ae60df176492e2f39b",
+      "bytes": 20,
+      "expected_bytes": 20,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[2].raw_streams[0]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\missing.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[2].raw_streams[1]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\missing.stderr",
+      "sha256": "32b477568b57aa360ab346333978d661b3c3aacdcb5cc356323de4e2035b8595",
+      "bytes": 51,
+      "expected_bytes": 51,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[2].input_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\missing.json",
+      "sha256": "1f4e9f0d8a9f27b3a757aabad980e5230ac8cbb203a438ae60df176492e2f39b",
+      "bytes": 20,
+      "expected_bytes": 20,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[3].capture_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\pid.capture.json",
+      "sha256": "9efeb577e1b608348bb1acbc73439a4d58792b788b429abf791aed2ae93531da",
+      "bytes": 3307,
+      "expected_bytes": 3307,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[3].receipt_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R4-20261126-01\\pid.json",
+      "sha256": "28efe0a99cf50dc341a36822b5e7ad380d088498a990329630ed556b2bc98d2e",
+      "bytes": 754,
+      "expected_bytes": 754,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[3].capture.receipt.input",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\pid.json",
+      "sha256": "def99781ae050fa9eb6f3f63d60b1af310ff7a166b78813b8ba4477de057d90a",
+      "bytes": 2479,
+      "expected_bytes": 2479,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[3].raw_streams[0]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\pid.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[3].raw_streams[1]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\pid.stderr",
+      "sha256": "ed29a6d92356a2a8ed92f3ba0b30550b43cd6c44bd91b86d269f49417252c012",
+      "bytes": 46,
+      "expected_bytes": 46,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[3].input_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\pid.json",
+      "sha256": "def99781ae050fa9eb6f3f63d60b1af310ff7a166b78813b8ba4477de057d90a",
+      "bytes": 2479,
+      "expected_bytes": 2479,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[4].capture_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\gateway.capture.json",
+      "sha256": "ed4fe2cc146320dd3a8b2af3e406a48f5fa2c0957eacf9d5d867f20783de694e",
+      "bytes": 3337,
+      "expected_bytes": 3337,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[4].receipt_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R4-20261126-01\\gateway.json",
+      "sha256": "fb7b5f5a2f31609a6a806fcfd116c02a5dbacf22cfb1ecd2899d1d85d4e3a873",
+      "bytes": 765,
+      "expected_bytes": 765,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[4].capture.receipt.input",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\gateway.json",
+      "sha256": "8ab121f78b771587d96fa59daab9cc0bf0b6693f67e30f400f9cae7181f09423",
+      "bytes": 191,
+      "expected_bytes": 191,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[4].raw_streams[0]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\gateway.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[4].raw_streams[1]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\gateway.stderr",
+      "sha256": "04f64a8876dfd4ea53692e9eb1c063de9bc9dc70ac87492b161a521eb1da6e0b",
+      "bytes": 50,
+      "expected_bytes": 50,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[4].input_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\gateway.json",
+      "sha256": "8ab121f78b771587d96fa59daab9cc0bf0b6693f67e30f400f9cae7181f09423",
+      "bytes": 191,
+      "expected_bytes": 191,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[5].capture_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\options.capture.json",
+      "sha256": "4983ca52f696f1ed6f38ad3a6e7b27d339ab4b6ff09036236c9d0fe6db180ee7",
+      "bytes": 3340,
+      "expected_bytes": 3340,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[5].receipt_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R4-20261126-01\\options.json",
+      "sha256": "2dda08878d189efae859023fcd96cba1a6e051c060b8c1babf986c8b8bc70566",
+      "bytes": 766,
+      "expected_bytes": 766,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[5].capture.receipt.input",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\options.json",
+      "sha256": "f266c2f2628ff291067961728ea13088904306107fac795461cd30b2f07b0d27",
+      "bytes": 246,
+      "expected_bytes": 246,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[5].raw_streams[0]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\options.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[5].raw_streams[1]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\options.stderr",
+      "sha256": "b476d7013668ffe876c782b0de3cb218e36cf1b89435ebe52459c28ae0a39a6b",
+      "bytes": 51,
+      "expected_bytes": 51,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.cases[5].input_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\options.json",
+      "sha256": "f266c2f2628ff291067961728ea13088904306107fac795461cd30b2f07b0d27",
+      "bytes": 246,
+      "expected_bytes": 246,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.historical_six_file_pins[0]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\run-record-v1.json",
+      "sha256": "de987a75a9b5281a43dd052a42b410106bff99ee6b973a57f4ec6fb88d4bb87b",
+      "bytes": 923,
+      "expected_bytes": 923,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.historical_six_file_pins[1]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.historical_six_file_pins[2]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\stdout.txt",
+      "sha256": "236b6b7f70eddaaac7fae5c677557ffcb1df31433c3278b0f047f71f94003fb4",
+      "bytes": 3693,
+      "expected_bytes": 3693,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.historical_six_file_pins[3]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\run-record-v1.json",
+      "sha256": "35a87c87c05fe997d2c36a92a6f0bd6e1194404a647ffd313055b6db8d722f70",
+      "bytes": 927,
+      "expected_bytes": 927,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.historical_six_file_pins[4]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.historical_six_file_pins[5]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\stdout.txt",
+      "sha256": "65d200d71a15460c8022e2b39211f4fb6d6fc06fb10e9c35d0b9163c55bb0c16",
+      "bytes": 7365,
+      "expected_bytes": 7365,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.exact_input_semantics_reference",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01\\INPUT-CHECK.md",
+      "sha256": "233ad3a851bf5a49ea6aa630cd66c904c2669be85e7c10692dfcd4f1939d9ad0",
+      "bytes": 6692,
+      "expected_bytes": 6692,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.exact_source_static_reference",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01\\STATIC-REVIEW.md",
+      "sha256": "c640118d10e10a43e60530bb3ea482ee02cf3d34c872b82f7f44371a0340c82f",
+      "bytes": 7395,
+      "expected_bytes": 7395,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.actual_CT_adoption_before_first_subprocess",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-STATIC-CT-ADOPTION.json",
+      "sha256": "b8e57d2ef2e4d7d8877801b36634f31fe39ce0187b2c149e82a2e275bf6f82c9",
+      "bytes": 1030,
+      "expected_bytes": 1030,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.operator_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\run_r4_phase0.py",
+      "sha256": "58f9e12d7bd9f0db1a55178fdc1ca411eefd2e18d8a80f838a252e43a433478f",
+      "bytes": 7746,
+      "expected_bytes": 7746,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PHASE0-INDEPENDENT-PROOF.json",
+      "location": "$.input_manifest_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\MANIFEST.json",
+      "sha256": "09a1d5a8a60c5afa287ed73b74defee7ed203a51f8df0b1597afedab077a9644",
+      "bytes": 3510,
+      "expected_bytes": 3510,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.input_check.fixtures[0]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\missing.json",
+      "sha256": "1f4e9f0d8a9f27b3a757aabad980e5230ac8cbb203a438ae60df176492e2f39b",
+      "bytes": 20,
+      "expected_bytes": 20,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.input_check.fixtures[1]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\pid.json",
+      "sha256": "def99781ae050fa9eb6f3f63d60b1af310ff7a166b78813b8ba4477de057d90a",
+      "bytes": 2479,
+      "expected_bytes": 2479,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.input_check.fixtures[2]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\gateway.json",
+      "sha256": "8ab121f78b771587d96fa59daab9cc0bf0b6693f67e30f400f9cae7181f09423",
+      "bytes": 191,
+      "expected_bytes": 191,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.input_check.fixtures[3]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\options.json",
+      "sha256": "f266c2f2628ff291067961728ea13088904306107fac795461cd30b2f07b0d27",
+      "bytes": 246,
+      "expected_bytes": 246,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.input_check.historical_files[0]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\run-record-v1.json",
+      "sha256": "de987a75a9b5281a43dd052a42b410106bff99ee6b973a57f4ec6fb88d4bb87b",
+      "bytes": 923,
+      "expected_bytes": 923,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.input_check.historical_files[1]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.input_check.historical_files[2]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL8-01\\docs\\records\\audits\\2026-11\\pvg-dl8-live-02\\run-01\\stdout.txt",
+      "sha256": "236b6b7f70eddaaac7fae5c677557ffcb1df31433c3278b0f047f71f94003fb4",
+      "bytes": 3693,
+      "expected_bytes": 3693,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.input_check.historical_files[3]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\run-record-v1.json",
+      "sha256": "35a87c87c05fe997d2c36a92a6f0bd6e1194404a647ffd313055b6db8d722f70",
+      "bytes": 927,
+      "expected_bytes": 927,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.input_check.historical_files[4]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.input_check.historical_files[5]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\DL4D-01\\docs\\records\\audits\\2026-11\\pvg-dl4d-live-02\\run-01\\stdout.txt",
+      "sha256": "65d200d71a15460c8022e2b39211f4fb6d6fc06fb10e9c35d0b9163c55bb0c16",
+      "bytes": 7365,
+      "expected_bytes": 7365,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.manifest",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-INPUTS-R4-20261126-01\\MANIFEST.json",
+      "sha256": "09a1d5a8a60c5afa287ed73b74defee7ed203a51f8df0b1597afedab077a9644",
+      "bytes": 3510,
+      "expected_bytes": 3510,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.historical_manifest",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\HISTORICAL-INPUTS\\MANIFEST.json",
+      "sha256": "75633a23d90c15c89ac7c01bab60e84acb36b95fa750e2bc3d91aa387eb7119c",
+      "bytes": 4492,
+      "expected_bytes": 4492,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.operator",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\run_r4_phase0.py",
+      "sha256": "58f9e12d7bd9f0db1a55178fdc1ca411eefd2e18d8a80f838a252e43a433478f",
+      "bytes": 7746,
+      "expected_bytes": 7746,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-INPUT-PROOF.json",
+      "location": "$.child_env_preflight",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R2-CHILD-ENV-PREFLIGHT.json",
+      "sha256": "3ec2f524fd5e8d293d5751ad56f78d5b9041dfa794e3d18932e72f4e5fcf4d58",
+      "bytes": 3433,
+      "expected_bytes": 3433,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-STATIC-PROOF.json",
+      "location": "$.full_source_review_basis.WIP_report",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01-WIP-REVIEW\\WIP-01-STATIC-REVIEW.md",
+      "sha256": "d78ba1447ed27476229b730e8cd125fda6bc818750ed4d91c089c4b5cf0be41a",
+      "bytes": 11726,
+      "expected_bytes": 11726,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-STATIC-PROOF.json",
+      "location": "$.full_source_review_basis.WIP_proof",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01-WIP-REVIEW\\WIP-01-STATIC-REVIEW.proof.json",
+      "sha256": "4c75de0ca5fa73304577530667aa92a552969ab7c38be6e0ca4019a406cc3074",
+      "bytes": 60400,
+      "expected_bytes": 60400,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-STATIC-PROOF.json",
+      "location": "$.root_handoff",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-P-HANDOFF-VERIFIED.json",
+      "sha256": "726f7c8b1c7d8563c4aa8c9d442d2077cc030836bd12f56869c404bd6b51ef57",
+      "bytes": 994,
+      "expected_bytes": 994,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-STATIC-PROOF.json",
+      "location": "$.author_handoff",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R4-01\\HANDOFF.json",
+      "sha256": "7ba71ac2560f547058edf8f92ccb9c79a88c211ff0f083354dd7b27410892b6c",
+      "bytes": 4803,
+      "expected_bytes": 4803,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-STATIC-PROOF.json",
+      "location": "$.author_writer_report",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R4-01\\WRITER-REPORT.md",
+      "sha256": "0bbb262a2cd72a9ff871d9c35d2550c783d7d5e5f1b18b4e4ef6a6d3aba1b9d8",
+      "bytes": 3953,
+      "expected_bytes": 3953,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-STATIC-PROOF.json",
+      "location": "$.precommit_bridge",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R4-01\\PRE-COMMIT-FRESH.json",
+      "sha256": "8fb74ffa80cc42d828f4c98f0a01c7981c810964415484dbaff4b1705bae2306",
+      "bytes": 887,
+      "expected_bytes": 887,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-STATIC-PROOF.json",
+      "location": "$.root_WIP_adoption",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-WIP-CT-ADOPTION.json",
+      "sha256": "e46dac4bb44834a6c50ec70d8c8c99cad2b2652d32e326e4a2196da63eb1c317",
+      "bytes": 1420,
+      "expected_bytes": 1420,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PRODUCER-STATIC-PROOF.json",
+      "location": "$.script_candidate",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01\\measure-native.ps1",
+      "sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+      "bytes": 104747,
+      "expected_bytes": 104747,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.run_record",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\run-r4-20261126-01\\run-record-v1.json",
+      "sha256": "1ec64afd8a86026096611a9771deec6821ec12f3518b45791e0d8e37c54f69ee",
+      "bytes": 2579,
+      "expected_bytes": 2579,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.attempt_index",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\run-r4-20261126-01\\attempt-index.json",
+      "sha256": "eb8a2f5754287079a31e0b21818d9c0e61b299f732c0e2d49bf4abbb9899c580",
+      "bytes": 119039,
+      "expected_bytes": 119039,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.operator_capture",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01.capture.json",
+      "sha256": "0b452dbe9017abbf62cf3ada304c6df0a19dbaec3e077e4776cc98d33ff37d9e",
+      "bytes": 3322,
+      "expected_bytes": 3322,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.artifact_hash_bindings[0]",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\run-r4-20261126-01\\attempt-index.json",
+      "sha256": "eb8a2f5754287079a31e0b21818d9c0e61b299f732c0e2d49bf4abbb9899c580",
+      "bytes": 119039,
+      "expected_bytes": 119039,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.artifact_hash_bindings[1]",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\run-r4-20261126-01\\stderr.txt",
+      "sha256": "bd74cb0bca0e8f30a444d8fbb958578166012940874ff53ad89353e15cf4b8fd",
+      "bytes": 47,
+      "expected_bytes": 47,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.artifact_hash_bindings[2]",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\run-r4-20261126-01\\stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[0]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\native_folders.out",
+      "sha256": "e129c4cade3afed687714592856e5a6dff53edbc4967c0f7fbb223e7b3214896",
+      "bytes": 1871,
+      "expected_bytes": 1871,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[1]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\native_folders.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[2]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\sdk.out",
+      "sha256": "f2b6fa0c5e7ae5edd939389eef1878aad8f9f436f76375b72f3fc2f2cd5e1d84",
+      "bytes": 9,
+      "expected_bytes": 9,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[3]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\sdk.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[4]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\restore_api.out",
+      "sha256": "b8ca14030a1d5f788a6a5a7f069f0a5ef2c2e73acd452e1001a823688ead694a",
+      "bytes": 1367,
+      "expected_bytes": 1367,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[5]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\restore_api.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[6]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\build_api.out",
+      "sha256": "13371175b611fc72804cadbb42894ef492727e712214dca9964ce31cfa96216c",
+      "bytes": 1613,
+      "expected_bytes": 1613,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[7]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\build_api.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[8]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\restore_gw.out",
+      "sha256": "ad7f1f146b7d4d83c203b560fdf0c4d51363d45111c41d8ee561e4d2f70c65b0",
+      "bytes": 397,
+      "expected_bytes": 397,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[9]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\restore_gw.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[10]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\build_gw.out",
+      "sha256": "df81119a1cbffe2bcde9ea76818d4947cd761d419e29b8f911cf9528d74a8ee0",
+      "bytes": 660,
+      "expected_bytes": 660,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[11]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\build_gw.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[12]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\restore_tests.out",
+      "sha256": "f24a7b4c54f5ee520417a03d8127fa0efacb0b1958b2783b5434e443d8dfffb3",
+      "bytes": 267,
+      "expected_bytes": 267,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[13]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\restore_tests.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[14]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\build_tests.out",
+      "sha256": "5921f6ab6d16def95b2db448f8bf5c6fd1e091281d68239f3488984a3e8bca34",
+      "bytes": 1817,
+      "expected_bytes": 1817,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[15]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\build_tests.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[16]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\1a.http",
+      "sha256": "72f6951dafc3ab868e41bcc3fae460a267418fbbdad36fe3d3bfe09215e30bbb",
+      "bytes": 124,
+      "expected_bytes": 124,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[17]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\1b.http",
+      "sha256": "e7d94c86f65bb6786511bd4d7f8d433c4f503e10a1843f0b41128af4425b0ad5",
+      "bytes": 124,
+      "expected_bytes": 124,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[18]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_dev.out",
+      "sha256": "5b4902efbfcf38c1d9fd926f804650ac96d42493a707b8a57ad22eaaddfd106a",
+      "bytes": 277,
+      "expected_bytes": 277,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[19]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_dev.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[20]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\1d.http",
+      "sha256": "53d1253c587bd48347c82461c8532e6551225f6fcd61996f2e8368b4be50457b",
+      "bytes": 313,
+      "expected_bytes": 313,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[21]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_noAdapters.out",
+      "sha256": "5b4902efbfcf38c1d9fd926f804650ac96d42493a707b8a57ad22eaaddfd106a",
+      "bytes": 277,
+      "expected_bytes": 277,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[22]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_noAdapters.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[23]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\3d.http",
+      "sha256": "e7d94c86f65bb6786511bd4d7f8d433c4f503e10a1843f0b41128af4425b0ad5",
+      "bytes": 124,
+      "expected_bytes": 124,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[24]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_padded.out",
+      "sha256": "4bda1af52b2c0d3081176bff9ac4a3a33daae12c769ff430ab254594b79d23d0",
+      "bytes": 277,
+      "expected_bytes": 277,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[25]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_padded.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[26]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_2a.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[27]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_2a.err",
+      "sha256": "cd9e20cbaaf3d596e5fb15ec3cf6a21aee5952c5e10de5ef8b14107ffcea1a1a",
+      "bytes": 1337,
+      "expected_bytes": 1337,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[28]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_2b.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[29]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_2b.err",
+      "sha256": "40f40db12b8167a4246a200b954ae8e8da949ad947fd091fe43c2433f52d2a46",
+      "bytes": 1237,
+      "expected_bytes": 1237,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[30]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\probe_3a.out",
+      "sha256": "f5fdd7cd340845451dc62103a251b735b4d5e65eefc14ca047177f501122e9a0",
+      "bytes": 8,
+      "expected_bytes": 8,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[31]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\probe_3a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[32]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_3a.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[33]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_3a.err",
+      "sha256": "cd9e20cbaaf3d596e5fb15ec3cf6a21aee5952c5e10de5ef8b14107ffcea1a1a",
+      "bytes": 1337,
+      "expected_bytes": 1337,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[34]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\probe_3b.out",
+      "sha256": "61aee5f50315f0b4780764d21e9161556e1c7f6486617d16879bacfc0a1d66f2",
+      "bytes": 10,
+      "expected_bytes": 10,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[35]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\probe_3b.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[36]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_3b.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[37]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_3b.err",
+      "sha256": "cd9e20cbaaf3d596e5fb15ec3cf6a21aee5952c5e10de5ef8b14107ffcea1a1a",
+      "bytes": 1337,
+      "expected_bytes": 1337,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[38]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\probe_3c.out",
+      "sha256": "6dc822ff670b0f75da18c89996de1b663ed8bdd314ddaaa9c6486e20d7aba511",
+      "bytes": 16,
+      "expected_bytes": 16,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[39]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\probe_3c.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[40]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_3c.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[41]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_3c.err",
+      "sha256": "cd9e20cbaaf3d596e5fb15ec3cf6a21aee5952c5e10de5ef8b14107ffcea1a1a",
+      "bytes": 1337,
+      "expected_bytes": 1337,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[42]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_4a.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[43]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_4a.err",
+      "sha256": "5c684bf5edeaeca2bdcea43daa5da2748549cc79f8422778eca86b7faa4a18e4",
+      "bytes": 1346,
+      "expected_bytes": 1346,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[44]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_4b.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[45]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_4b.err",
+      "sha256": "5c684bf5edeaeca2bdcea43daa5da2748549cc79f8422778eca86b7faa4a18e4",
+      "bytes": 1346,
+      "expected_bytes": 1346,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[46]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_4c.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[47]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_4c.err",
+      "sha256": "5c684bf5edeaeca2bdcea43daa5da2748549cc79f8422778eca86b7faa4a18e4",
+      "bytes": 1346,
+      "expected_bytes": 1346,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[48]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_5a.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[49]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_5a.err",
+      "sha256": "cd9e20cbaaf3d596e5fb15ec3cf6a21aee5952c5e10de5ef8b14107ffcea1a1a",
+      "bytes": 1337,
+      "expected_bytes": 1337,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[50]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_5b.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[51]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_5b.err",
+      "sha256": "45137518f37c85c56a5e084b0207f630364d9443fa53eebacb149c5ffc8c8051",
+      "bytes": 1330,
+      "expected_bytes": 1330,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[52]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_6a.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[53]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_6a.err",
+      "sha256": "cd9e20cbaaf3d596e5fb15ec3cf6a21aee5952c5e10de5ef8b14107ffcea1a1a",
+      "bytes": 1337,
+      "expected_bytes": 1337,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[54]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_6b.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[55]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_6b.err",
+      "sha256": "40f40db12b8167a4246a200b954ae8e8da949ad947fd091fe43c2433f52d2a46",
+      "bytes": 1237,
+      "expected_bytes": 1237,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[56]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_6c.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[57]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_6c.err",
+      "sha256": "172d4b8b2f41eead05595621d997cf1c4bfea7ff8d4cf137ab1e7b306d73ae78",
+      "bytes": 2374,
+      "expected_bytes": 2374,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[58]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_6d.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[59]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_6d.err",
+      "sha256": "b7959479ad6dce5524e3a18d38553b46073c5775dfff82323798c92c598066c4",
+      "bytes": 1008,
+      "expected_bytes": 1008,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[60]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_6e.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[61]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_6e.err",
+      "sha256": "1861f35f7673a099a8ee0f84bc1124e925ef355e60e13881fa6ab51664635357",
+      "bytes": 1599,
+      "expected_bytes": 1599,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[62]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\filtered_tests.out",
+      "sha256": "70a242d068d1ea08ce3eddf60f679ac46e25a771d62f23eb1cc89c1538240082",
+      "bytes": 1511,
+      "expected_bytes": 1511,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.all_private_raw_hash_bindings[63]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\filtered_tests.err",
+      "sha256": "e76f0f9b1245bcd104f8ae2e68e68db78c5a5a11ce433a88ae3eedd3889ef73f",
+      "bytes": 144,
+      "expected_bytes": 144,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.build_DLL_hash_bindings[0]",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\bin\\Debug\\net8.0\\Diten.PvgService.Api.dll",
+      "sha256": "ff40a22ae631224ee03bbd7badfac9617e008567425982c39450d3aa9c73fb7f",
+      "bytes": 110080,
+      "expected_bytes": 110080,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.build_DLL_hash_bindings[1]",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git\\gateway\\Diten.ApiGateway\\bin\\Debug\\net8.0\\Diten.ApiGateway.dll",
+      "sha256": "9533c16ca230dd31b9b9c8fa7a496380b2febf7e82e4bef3da124ecbaa9b4609",
+      "bytes": 56832,
+      "expected_bytes": 56832,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.build_DLL_hash_bindings[2]",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\bin\\Debug\\net8.0\\Diten.PvgService.Api.Tests.dll",
+      "sha256": "6438cd6fef2a813a4d0df795431a7fb6e0640cc6a2ceb83326b03a1695a6e73b",
+      "bytes": 635904,
+      "expected_bytes": 635904,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.fixed_2b_6b_actual_partial_closure[0].raw",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_2b.err",
+      "sha256": "40f40db12b8167a4246a200b954ae8e8da949ad947fd091fe43c2433f52d2a46",
+      "bytes": 1237,
+      "expected_bytes": 1237,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.fixed_2b_6b_actual_partial_closure[1].raw",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\api_6b.err",
+      "sha256": "40f40db12b8167a4246a200b954ae8e8da949ad947fd091fe43c2433f52d2a46",
+      "bytes": 1237,
+      "expected_bytes": 1237,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.filtered_test.stdout",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\filtered_tests.out",
+      "sha256": "70a242d068d1ea08ce3eddf60f679ac46e25a771d62f23eb1cc89c1538240082",
+      "bytes": 1511,
+      "expected_bytes": 1511,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.filtered_test.stderr",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\filtered_tests.err",
+      "sha256": "e76f0f9b1245bcd104f8ae2e68e68db78c5a5a11ce433a88ae3eedd3889ef73f",
+      "bytes": 144,
+      "expected_bytes": 144,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.filtered_test.raw_TRX",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01\\s86-run-r4-20261126-01\\test-results\\filtered.trx",
+      "sha256": "7be1d86ccd58c1a67d468294ce70b4e89a75442bd97d92b584cdb298324ecf39",
+      "bytes": 380005,
+      "expected_bytes": 380005,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.filtered_test.test_source",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\PvgServiceApiHostTests.cs",
+      "sha256": "d1d855789e25723acf2b50103cf55149ca9e4cf15b99829a2c361862aec116d9",
+      "bytes": 129901,
+      "expected_bytes": 129901,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.rules_and_prior_boundaries.runtime_instruction",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-INSTRUCTIONS-v1.0.md",
+      "sha256": "09fc68517ef1b470b5d5603f6baf4c6b7d792647e500fb9edcb5d22be1455f08",
+      "bytes": 8544,
+      "expected_bytes": 8544,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.rules_and_prior_boundaries.runtime_review",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-INSTRUCTIONS-REVIEW.md",
+      "sha256": "720fb5438e745f7459a2d52bdeae3bc2a70b9f020d482e663748a731e7f1acaa",
+      "bytes": 9342,
+      "expected_bytes": 9342,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.rules_and_prior_boundaries.six_RED_meaning",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-PHASE0-INDEPENDENT-REVIEW.md",
+      "sha256": "74c927f4677fb989881368498f28096cd27a20bab9e9858ee1b6463922d3ecb8",
+      "bytes": 6335,
+      "expected_bytes": 6335,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.rules_and_prior_boundaries.Root_bounded_GO",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-CT-GO.json",
+      "sha256": "3f4da0b9f831fddc6fc2e60fe6ec6c49c375d4e54b45021078d1ff24d70451f6",
+      "bytes": 1640,
+      "expected_bytes": 1640,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.rules_and_prior_boundaries.native_preflight",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-NATIVE-PREFLIGHT.json",
+      "sha256": "1e283d7b33d9686b019a98a8f7adc327bee8478758314dd13c160982bfd6d3cc",
+      "bytes": 2522,
+      "expected_bytes": 2522,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "location": "$.rules_and_prior_boundaries.source_preflight",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-SOURCE-PREFLIGHT.json",
+      "sha256": "d7bdb8eb2e0810639542ff6b1da5531187cdfaafe9dc90516caefac515bbd0ac",
+      "bytes": 3364,
+      "expected_bytes": 3364,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-POSTCHECK-ADDENDUM.proof.json",
+      "location": "$.parent_failure_report",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-FAILURE-INDEPENDENT-REVIEW.md",
+      "sha256": "b78021a10938e8bc6d7bce257d57c545755bc8a27aebca64dab00ec560ef8767",
+      "bytes": 7604,
+      "expected_bytes": 7604,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-POSTCHECK-ADDENDUM.proof.json",
+      "location": "$.parent_failure_proof",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+      "sha256": "ea051499d02daa56213302236560935ee26baf948fdffc99fd28e0df63fb14b5",
+      "bytes": 43977,
+      "expected_bytes": 43977,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-POSTCHECK-ADDENDUM.proof.json",
+      "location": "$.Root_actual_verify_capture",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-VERIFY.capture.json",
+      "sha256": "99edb0abb5af75ad462c2fe6d544207c8eb6bb190550661c331ac790b171ade8",
+      "bytes": 734,
+      "expected_bytes": 734,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-POSTCHECK-ADDENDUM.proof.json",
+      "location": "$.Root_actual_verify_stdout",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-VERIFY.stdout",
+      "sha256": "435ec1a06bda23203afda4e51c84ddb5c1ad54258b07770db9353782160112cb",
+      "bytes": 69,
+      "expected_bytes": 69,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-POSTCHECK-ADDENDUM.proof.json",
+      "location": "$.Root_actual_verify_stderr",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-VERIFY.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_bytes": 0,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-POSTCHECK-ADDENDUM.proof.json",
+      "location": "$.Root_actual_inspection",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-ROOT-INSPECTION.json",
+      "sha256": "d3dbf51012768da6af6c321090777d46f7163fe8bf59e0fd38cb2ca005ccdf6b",
+      "bytes": 17418,
+      "expected_bytes": 17418,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-FAILURE-POSTCHECK-ADDENDUM.proof.json",
+      "location": "$.Root_actual_native_post",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-POST-PROCESSES.json",
+      "sha256": "c5d2e6f60bea3fb2f073c8390c857ed0b8943f50cdf129d14ba19b8a5a7b91ab",
+      "bytes": 563,
+      "expected_bytes": 563,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.runtime_operator",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\run_r4_runtime.py",
+      "sha256": "bbc7f05ae04aebe773364110dcfbbd103eed4b32d5c872a5d416b3cbd3d7b9a2",
+      "bytes": 5993,
+      "expected_bytes": 5993,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.inputs",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-INPUTS-v1.0.json",
+      "sha256": "b44cac1073b6e1af9c302883a4692c49a40ad1ac67e86566294c337a50f22ec8",
+      "bytes": 9626,
+      "expected_bytes": 9626,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.instructions",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-INSTRUCTIONS-v1.0.md",
+      "sha256": "09fc68517ef1b470b5d5603f6baf4c6b7d792647e500fb9edcb5d22be1455f08",
+      "bytes": 8544,
+      "expected_bytes": 8544,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.source_preflight_helper",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\r4_runtime_source_preflight.py",
+      "sha256": "a9683f352529e503dd715c63afbe69a110c7d250bc0dc9a143daa729cdf10934",
+      "bytes": 5679,
+      "expected_bytes": 5679,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.superseded_operator",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-OPERATOR-DRAFT-01.py",
+      "sha256": "3cbe6dbd96c78c0743f946ca8f87898b6dec202406aa903dd83cc29df529d52d",
+      "bytes": 5009,
+      "expected_bytes": 5009,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.reference_trx",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\CI-IMPACT\\pvg-api.trx",
+      "sha256": "eb7947809ffda8d77a19305bc59d0f4fbc2e9c2e06bf8e660e51933eea964d6c",
+      "bytes": 760551,
+      "expected_bytes": 760551,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.phase0_summary",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\SUMMARY.json",
+      "sha256": "1e47f29885e9f17b6fdcad06b72d34b3b0235a12c3d6cb0700631e350b60a1fb",
+      "bytes": 23425,
+      "expected_bytes": 23425,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.phase0_cases[0].capture",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\source-e3.capture.json",
+      "sha256": "1ef4b6940cb542b5917fe398afb15f140c84914ae2aa289cc32f1c90eb5b5062",
+      "bytes": 3687,
+      "expected_bytes": 3687,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.phase0_cases[0].receipt",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R4-20261126-01\\source-e3.json",
+      "sha256": "e74b3ae72ba123c08e740a5f3a8ab52bfdc43656522f49772873250b950e3dfb",
+      "bytes": 1081,
+      "expected_bytes": 1081,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.phase0_cases[1].capture",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\source-e4.capture.json",
+      "sha256": "de2112e1463537940024f5bf57b388ebdf0464364cac53d1938fea5fe4e55736",
+      "bytes": 3691,
+      "expected_bytes": 3691,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.phase0_cases[1].receipt",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R4-20261126-01\\source-e4.json",
+      "sha256": "a72cc97d8186a5d7295ab67f06d4c7c97558b902aa8e1cd7abab5b569f41e182",
+      "bytes": 1083,
+      "expected_bytes": 1083,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.phase0_cases[2].capture",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\missing.capture.json",
+      "sha256": "20765b5fca45d24d8acc36df3da8fe1833461769855df07115f6a96819f048e8",
+      "bytes": 3338,
+      "expected_bytes": 3338,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.phase0_cases[2].receipt",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R4-20261126-01\\missing.json",
+      "sha256": "a5e72bf41eefea6232902c913a3585d30d74a17017a81eecfc65ab90a408816b",
+      "bytes": 765,
+      "expected_bytes": 765,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.phase0_cases[3].capture",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\pid.capture.json",
+      "sha256": "9efeb577e1b608348bb1acbc73439a4d58792b788b429abf791aed2ae93531da",
+      "bytes": 3307,
+      "expected_bytes": 3307,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.phase0_cases[3].receipt",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R4-20261126-01\\pid.json",
+      "sha256": "28efe0a99cf50dc341a36822b5e7ad380d088498a990329630ed556b2bc98d2e",
+      "bytes": 754,
+      "expected_bytes": 754,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.phase0_cases[4].capture",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\gateway.capture.json",
+      "sha256": "ed4fe2cc146320dd3a8b2af3e406a48f5fa2c0957eacf9d5d867f20783de694e",
+      "bytes": 3337,
+      "expected_bytes": 3337,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.phase0_cases[4].receipt",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R4-20261126-01\\gateway.json",
+      "sha256": "fb7b5f5a2f31609a6a806fcfd116c02a5dbacf22cfb1ecd2899d1d85d4e3a873",
+      "bytes": 765,
+      "expected_bytes": 765,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.phase0_cases[5].capture",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-OBSERVATIONS-R4-20261126-01\\options.capture.json",
+      "sha256": "4983ca52f696f1ed6f38ad3a6e7b27d339ab4b6ff09036236c9d0fe6db180ee7",
+      "bytes": 3340,
+      "expected_bytes": 3340,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.phase0_cases[5].receipt",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R4-20261126-01\\options.json",
+      "sha256": "2dda08878d189efae859023fcd96cba1a6e051c060b8c1babf986c8b8bc70566",
+      "bytes": 766,
+      "expected_bytes": 766,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.meaning_review",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-PHASE0-INDEPENDENT-REVIEW.md",
+      "sha256": "74c927f4677fb989881368498f28096cd27a20bab9e9858ee1b6463922d3ecb8",
+      "bytes": 6335,
+      "expected_bytes": 6335,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.meaning_proof",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-PHASE0-INDEPENDENT-REVIEW.proof.json",
+      "sha256": "d86561470bd56dd7601d6fd2181ec90fb21576a12f13cc1f51031568ad7a49f4",
+      "bytes": 43279,
+      "expected_bytes": 43279,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.static_review",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01\\STATIC-REVIEW.md",
+      "sha256": "c640118d10e10a43e60530bb3ea482ee02cf3d34c872b82f7f44371a0340c82f",
+      "bytes": 7395,
+      "expected_bytes": 7395,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.static_proof",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01\\PROOF.json",
+      "sha256": "f4dc8c507712da4da59f195d0a8263bf28e6bd2c7f86746887be24965a83cbfe",
+      "bytes": 64617,
+      "expected_bytes": 64617,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.v3",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\roadmap\\plans\\pvg-mod0230-rev22-acceptance-revalidation-01\\PLAN.md",
+      "sha256": "b4a03299147b5d10124748823347ea420ed1540d3f5deb330a5b5603136db9be",
+      "bytes": 17109,
+      "expected_bytes": 17109,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.CT_verification_role",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\CT-VERIFICATION-ROLE-REVIEW.md",
+      "sha256": "add5fd4757d69bc7ea58372ba77c0f4f7c30036d85d1549ae985ea58c374e837",
+      "bytes": 3603,
+      "expected_bytes": 3603,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.child_env_pin",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R2-CHILD-ENV-PREFLIGHT.json",
+      "sha256": "3ec2f524fd5e8d293d5751ad56f78d5b9041dfa794e3d18932e72f4e5fcf4d58",
+      "bytes": 3433,
+      "expected_bytes": 3433,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-INSTRUCTIONS-REVIEW.proof.json",
+      "location": "$.cache_inventory",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\OFFLINE-PACKAGE-INVENTORY.json",
+      "sha256": "b44d8a6db2b703c46c491c57f3dfbed2478cdd4d11776662593f03026b27d000",
+      "bytes": 4817,
+      "expected_bytes": 4817,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-SOURCE-PREFLIGHT.json",
+      "location": "$.file_pins[0]",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git\\scripts\\run_record.py",
+      "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+      "bytes": 20173,
+      "expected_bytes": 20173,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-SOURCE-PREFLIGHT.json",
+      "location": "$.file_pins[1]",
+      "path": "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203",
+      "bytes": 105696,
+      "expected_bytes": 105696,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-SOURCE-PREFLIGHT.json",
+      "location": "$.file_pins[2]",
+      "path": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "sha256": "d20cc5cd62faf6a593a19149cb7b6ecd7d3ce7b06c19e6682767eb09e83ff6a2",
+      "bytes": 157480,
+      "expected_bytes": 157480,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-SOURCE-PREFLIGHT.json",
+      "location": "$.file_pins[3]",
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+      "sha256": "2a6769a3330dc1084d0154bfde7d164ab750ca7f700f313f9d417c1be78b2233",
+      "bytes": 301360,
+      "expected_bytes": 301360,
+      "equal": true
+    },
+    {
+      "origin": "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-SOURCE-PREFLIGHT.json",
+      "location": "$.file_pins[4]",
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\CI-IMPACT\\pvg-api.trx",
+      "sha256": "eb7947809ffda8d77a19305bc59d0f4fbc2e9c2e06bf8e660e51933eea964d6c",
+      "bytes": 760551,
+      "expected_bytes": 760551,
+      "equal": true
+    }
+  ],
+  "absolute_pins_count": 201,
+  "absolute_pins_unique": 152,
+  "absolute_pins_all_equal": true,
+  "queue": {
+    "data_rows": 49,
+    "header_and_prior48_rows_byte_preserved": true,
+    "only_changed_row": "WP-0230-S86-PRODUCER-01-R4",
+    "R4": "BLOCKED",
+    "parent_DL12": "IN_PROGRESS",
+    "states": {
+      "INSPECTION_REQUIRED": 4,
+      "INSPECTED": 1,
+      "DISCOVERED": 10,
+      "INTEGRATED": 19,
+      "SUPERSEDED": 1,
+      "ACCEPTED": 6,
+      "REWORK": 6,
+      "IN_PROGRESS": 1,
+      "BLOCKED": 1
+    },
+    "six_old_ACCEPTED_untouched": true
+  },
+  "diff_check_exit": 0,
+  "scope_checks": {
+    "only37_R4audit_plus_queue_tracker": true,
+    "no_PS1_product_test_guard_ledger_rule_CI_pack_domain_diff": true,
+    "no_binary_NUL": true,
+    "JWT_pattern_hits": 0,
+    "raw_auth_sentinel_reference_values_seen_in_full_staged_text": false,
+    "ACL_SIDs_and_local_account_metadata_present_nonsecret": true,
+    "proposal_addendum_not_staged": true,
+    "six_new_untracked_plan_files_outside_review": true
+  },
+  "claims_reviewed": {
+    "historical_static_and_six_target_RED_not_runtime_GREEN": true,
+    "actual_child16_vs_outer_runner0_vs_verify0_separate": true,
+    "TRX209_208Passed_1Failed_0skip": true,
+    "two_ledgers_Gateway_Options_not_reached": true,
+    "finally_masks_prior_try_assertion_unknown_preserved": true,
+    "early_stage_and_parser_provenance_unknowns_preserved": true,
+    "DRAFT_instruction_is_unchanged_pre_GO_historical_snapshot": true,
+    "CreateNew_wording_clarified_not_atomic": true,
+    "current_R4_acceptance_representation_OPEN": true,
+    "no_new_source_approval_or_operator_workaround_claim": true,
+    "failed_M1_M2_M3_and_raw_preserved": true
+  },
+  "archive_mapping_note": "external original basenames/relative links retained as provenance; renamed repository copies matched by canonical LF/full hash; raw CRLF pins are not expected to equal normalized staged hash",
+  "no_Git_mutation_source_edit_Parser_gate_SDK_native_runtime_cleanup": true
+}

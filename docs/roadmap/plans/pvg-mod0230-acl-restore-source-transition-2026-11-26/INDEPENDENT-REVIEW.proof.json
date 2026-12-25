@@ -1,0 +1,220 @@
+{
+  "schema": "independent-owner-proposal-source-review-v1",
+  "utc": "2026-11-26T12:49:35.870005+00:00",
+  "reviewer": "/root/pvg_s86_r2_review",
+  "author": "/root/pvg_s86_r2_writer",
+  "requested_model_effort": "inherited/high",
+  "actual_model": "unknown",
+  "actual_effort": "unknown",
+  "verdict": "UYGUN — original proposal plus immutable addendum01 for owner decision presentation only",
+  "implementation_or_dispatch_or_runtime_GO": false,
+  "owner_decision_received": false,
+  "blocking_presentation_findings_open": 0,
+  "closed_presentation_findings": [
+    {
+      "id": "ACL-P1",
+      "original": "newM source-pin adaptation optional/vague at original35",
+      "closure": "addon7–20 and single proposed question16 expressly include only existing Main60/Tree61/PackHash64 literal values, normal newP; domain pin stays metadata, no new checker"
+    },
+    {
+      "id": "ACL-P2",
+      "original": "six old plus four new may be misread as ten targets or waiver of oldfour",
+      "closure": "addon22–43 eight distinct targets; old5/newdeny shared and old6/newfail-open shared; oldfourMongo all retained finalcandidate"
+    }
+  ],
+  "proposal": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-ACL-FOLLOWUP-PROPOSAL.md",
+    "bytes": 15369,
+    "sha256": "8efaf7ef5d0d1b5ff26e83abec181a3aef46398127e1c50abb4f1c1134eb608b"
+  },
+  "addendum": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-ACL-FOLLOWUP-PROPOSAL-ADDENDUM-01.md",
+    "bytes": 9591,
+    "sha256": "02cab0f2c366e513b23c44507c208e4c9a13a1f3acedc97a3d98ffd3027d4868"
+  },
+  "whole_read_line_ranges": {
+    "proposal": [
+      1,
+      75
+    ],
+    "addendum": [
+      1,
+      45
+    ],
+    "current_test": [
+      1824,
+      1939
+    ],
+    "ScanFixture": [
+      1965,
+      1997
+    ],
+    "pack_ACL": [
+      1818,
+      1877
+    ],
+    "domain": [
+      206,
+      214
+    ],
+    "old_scope_decision": [
+      1,
+      33
+    ],
+    "v3_scope_approval": [
+      1,
+      35
+    ]
+  },
+  "current_test": {
+    "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\PvgServiceApiHostTests.cs",
+    "bytes": 129901,
+    "sha256": "d1d855789e25723acf2b50103cf55149ca9e4cf15b99829a2c361862aec116d9"
+  },
+  "current_test_canonicalLF_sha256": "816eb80ade69d4823570cdb0574fa082ba906ee5bb8b868e6b559677dd856e83",
+  "existing_failure_report": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-FAILURE-INDEPENDENT-REVIEW.md",
+    "bytes": 7604,
+    "sha256": "b78021a10938e8bc6d7bce257d57c545755bc8a27aebca64dab00ec560ef8767"
+  },
+  "existing_failure_proof": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+    "bytes": 43977,
+    "sha256": "ea051499d02daa56213302236560935ee26baf948fdffc99fd28e0df63fb14b5"
+  },
+  "cleanup_addendum": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-FAILURE-POSTCHECK-ADDENDUM-READABLE.md",
+    "bytes": 3291,
+    "sha256": "aa0a46a558f28d3f99d5194bdb628a2d0b0918f56a43bba70449c30f83cbb96c"
+  },
+  "local_authority_references": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\decisions\\2026-11\\pvg-mod0230-extra-scope-approval-01.md",
+      "bytes": 4697,
+      "sha256": "a9a1ec5dece8855baffec75ab2265de49599e139c5f8307c4d2690760eddb345"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\decisions\\2026-11\\pvg-mod0230-s86-verification-approval-01.md",
+      "bytes": 4912,
+      "sha256": "b2495c9fbec027ba1ab8392ebcaab410556bbb76f638ac760632754104a38df5"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\execution\\domains\\pharmacovigilance\\module-packs\\MOD-0230-case-intake-triage.md",
+      "bytes": 500087,
+      "sha256": "d20813b2a4290bc299d29c4c72fbb7c64c095908294213b820533e6fafeafd0b"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\execution\\domains\\pharmacovigilance\\domain-config.md",
+      "bytes": 31093,
+      "sha256": "0aa1706ebd4fd1d434b7b9fec78e8c8043c7340076f3d935544dd4853d5f2298"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\roadmap\\plans\\pvg-mod0230-rev22-acceptance-revalidation-01\\PLAN.md",
+      "bytes": 17109,
+      "sha256": "b4a03299147b5d10124748823347ea420ed1540d3f5deb330a5b5603136db9be"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-producer-r4-dispatch-01\\RUNTIME-CT-DISPOSITION.md",
+      "bytes": 5217,
+      "sha256": "c8827cb6e14f39e56ffb9b606cb2efaae64b30ca586f2573e1693b64387cfa60"
+    }
+  ],
+  "primary_Microsoft_readonly_documentation": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format",
+      "verified": "AI corresponds DACL_AUTO_INHERITED; P/AR distinct; SDDL omits some defaulted bits"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-control",
+      "verified": "AI0x0400 differs from protected0x1000 and auto-inherit-request0x0100; AI has inheritance-control meaning, not generic cosmetic equality"
+    },
+    {
+      "url": "https://learn.microsoft.com/dotnet/api/system.security.accesscontrol.rawsecuritydescriptor",
+      "verified": "RawSecurityDescriptor supports binary descriptor, ControlFlags and RawAcl; applicability includes.NET8; no local API execution"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.accesscontrol.rawacl",
+      "verified": "RawAcl exposes revision/count/indexedACE/binary marshaling, does not reorder or validate automatically"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/order-of-aces-in-a-dacl",
+      "verified": "ACE sequence affects access-check decision"
+    }
+  ],
+  "technical_assessment": {
+    "binary_snapshot_before_deny": "independent Access-only bytes; no SDDLroundtrip reliance; no owner/group/SACL writes or new privileges",
+    "RawAcl_equal": "revision/count/orderedACE/fullbinary and allSID/mask/type/flags/objectopaque data; not sorted/set/same-currentuser effective rights only",
+    "flags_exception": "equal or onlyAI0→1 while priorAI0;1→0,protected,auto-inherit-request,present/defaulted and allotherdifferences fail",
+    "not_proven": "oldfullACEequal, restoresemantics, actualfuturecandidate success; currentfinally couldmaskpriortry and preventAssertAccessible",
+    "finally_safety": "restore remains finally, restoreerrors notswallowed, before+after neutralfile enumeration/scannerpositive and outerownfixturecleanupmandatory; no requirement to replace existing test framework or add aggregate-error infrastructure",
+    "private_effect_bounds": "only currentSID privateScanFixture locked ListDirectory withoutpropagation; no parent/shared/globalACL or restore-right denial",
+    "no_runtime_semantic_equivalence_attestation": true
+  },
+  "eight_unique_targets": [
+    {
+      "id": 1,
+      "old_AC45": 1,
+      "meaning": "Windows unconditional nounixsocket, named existing platformargument test"
+    },
+    {
+      "id": 2,
+      "old_AC45": 2,
+      "meaning": "Unix nounixsocketremoved, named existing platformargument test"
+    },
+    {
+      "id": 3,
+      "old_AC45": 3,
+      "meaning": "missing/relativeResolveBinary safeguards, named existing Mongo safety test"
+    },
+    {
+      "id": 4,
+      "old_AC45": 4,
+      "meaning": "27017guard removed, named existing Mongo safety test; no realdevelopmentMongo"
+    },
+    {
+      "id": 5,
+      "old_AC45": 5,
+      "newACL": "denyremoved",
+      "meaning": "actualsameprivateDirectoryUnauthorized precondition fails"
+    },
+    {
+      "id": 6,
+      "old_AC45": 6,
+      "newACL": "scannerfailopen",
+      "meaning": "actualsameprivateDirectoryUnauthorized precondition remains, scannerexactexception fails"
+    },
+    {
+      "id": 7,
+      "newACL": "extraACE/accessmask",
+      "meaning": "restorefullDACLbinarycomparison fails"
+    },
+    {
+      "id": 8,
+      "newACL": "protectedwrong",
+      "meaning": "restoreotherflagcomparison fails"
+    }
+  ],
+  "binding_interpretation_addon28": "or real launch guard does not waive current AC45 1858 namedplatformtest/exactassertion; setup/start/binary/compileerror never targetRED; ownerbrief/finalprompt shouldstate this explicitly",
+  "test_budget": "Windows targetonce/fullAPIonce withsameidentities0failed0skip; eightseparatecompilingmutants paired samefinalcandidateGREEN/sourcehash; Mongoincludedfullsuite not secondroutineMongo suite; finalexistingUnixCI exactH/M/B/directparent/tree/equalcheckout/samejobattemptTRX requirement preserved",
+  "authority_assessment": {
+    "old20NovACLmethodpermission": "realhistoricalpermit, not requested as if absent",
+    "why_new_owner_decision": "25NovS86approval31/35 freezesM/test/pack/domain; proposalchangesM and explicitly AI restoration postcondition; newMplusmechanicalP/metadata areone bounded change request",
+    "no_automatic_rejection": true,
+    "single_proposed_question": "addon16 combinedcontrolledtestfix,PLAN/SOURCES/pack/domain,newMtreepack,only3Pconstants,eightnegativesandWinUnixvalidation",
+    "normal_gates_not_waived": "newfinalsourceformal/HIGH/DoR/exactpack/registeredgate0/authorseparateverification/integration/currentP-M6RED/newruntimeinstruction/freshcheckoutoutprivate required",
+    "R4_state": "RootexistingBLOCKED disposition read; reviewer did not alter",
+    "R4producerR5": "no automatic producerdefect/reworklabel; sourcepin adaptation separatelyrealregisterednormalpath",
+    "oldproof_not_transferred": "frozenP4/M1M2M3failures/old6ACCEPTED/DL12IN_PROGRESS/producerACCEPTEDrepresentationOPEN allretained"
+  },
+  "remaining_future_conditions": [
+    "realownerdecisionnotyetgiven",
+    "candidatefullACLbinary/bit/sourcecomparison and WindowsactualREDGREEN mandatory; unrelateddifferenceSTOP",
+    "newMactualsource tree andpackdeterministicpins measured, no fabricatedselfreference",
+    "no install/download/livecredential/shared27017/newCIjoborpermission;missingavailableenvironmentSTOP",
+    "no source edit outsidemethod +only3PS1literalvalues; no implicitdomainhashguard or changedchecker/argv",
+    "normalpushPRmainmergepublicationoperationalpermissionnotprovided"
+  ],
+  "reviewer_executed_Git_Parser_native_SDK_producer_test_build_HTTP_gate_runtime": false,
+  "reviewer_repo_source_index_ref_queue_mutation": false,
+  "reviewer_primary_web_documentation_read": true
+}

@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-27T23:23:12.054970+00:00",
+  "argv": [
+    "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+    "-B",
+    "scripts/prompt_gate.py",
+    "review-check",
+    "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\execution\\domains\\pharmacovigilance\\work-packs\\prompts\\WP-0230-DL12-ACL-NEG-01-R1-v1.2.md",
+    "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R1-PROMPT-HIGH-REVIEW-01.md"
+  ],
+  "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "actual_exit": 0,
+  "stdout_sha256": "a39e2b928f4ce0bcf9132057c2cf94e24dee1d71b18bb467338030199224f8f8",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "prompt_sha256": "15a2a330ffa2380fed4d61cb1dec80c5681edfc4b09be745877e4c57ede73cc0",
+  "review_sha256": "8d368e416b798c124a954eaa9ba2b4b0fb16475ece24a4caa434edd05c8d2e42",
+  "normal_unmodified_tool": true,
+  "review_format_only_no_dispatch": true
+}

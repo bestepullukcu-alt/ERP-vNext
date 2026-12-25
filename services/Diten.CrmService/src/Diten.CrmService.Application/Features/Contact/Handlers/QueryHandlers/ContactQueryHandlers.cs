@@ -1,6 +1,7 @@
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Features.Account; // PagedResult<T>
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Application.Features.ConsentPreference;
 using Diten.CrmService.Application.Features.Contact.Queries;
 using Diten.CrmService.Application.Features.Territory.AccountAssignments; // AccountCurrentCoverageResolver
@@ -15,10 +16,13 @@ public sealed class GetContactByIdHandler : IRequestHandler<GetContactByIdQuery,
     private readonly ITenantContext _tenant;
     private readonly IContactRepository _contacts;
     private readonly IContactExternalReferenceRepository _externalRefs;
+    private readonly IAccountVisibility _visibility;
 
-    public GetContactByIdHandler(ITenantContext tenant, IContactRepository contacts, IContactExternalReferenceRepository externalRefs)
+    public GetContactByIdHandler(ITenantContext tenant, IContactRepository contacts, IContactExternalReferenceRepository externalRefs,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _contacts = contacts;
         _externalRefs = externalRefs;
     }
@@ -30,8 +34,14 @@ public sealed class GetContactByIdHandler : IRequestHandler<GetContactByIdQuery,
             return Response<ContactDetailDto>.Fail("Tenant context is required.", 400);
         }
 
+        // MOD-0149-FU02 — scope before the load; a contact outside it answers exactly like a missing one.
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<ContactDetailDto>();
+        }
+
         var contact = await _contacts.GetByIdAsync(tenantId, request.Id, cancellationToken);
-        if (contact is null)
+        if (contact is null || !await _visibility.CanSeeContactAsync(tenantId, scope, contact.Id, cancellationToken))
         {
             return Response<ContactDetailDto>.Fail("Contact not found.", 404);
         }
@@ -54,15 +64,18 @@ public sealed class GetContactOverviewHandler : IRequestHandler<GetContactOvervi
     private readonly IAccountTerritoryAssignmentRepository _territoryAssignments;
     private readonly ITerritoryModelRepository _territoryModels;
     private readonly ILogger<GetContactOverviewHandler> _logger;
+    private readonly IAccountVisibility _visibility;
 
     public GetContactOverviewHandler(
         ITenantContext tenant, IContactRepository contacts, IContactExternalReferenceRepository externalRefs,
         IAccountContactLinkRepository links, IAccountRepository accounts,
         IContactConsentPreferenceReader consentPreference,
         IAccountTerritoryAssignmentRepository territoryAssignments, ITerritoryModelRepository territoryModels,
-        ILogger<GetContactOverviewHandler> logger)
+        ILogger<GetContactOverviewHandler> logger,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _contacts = contacts;
         _externalRefs = externalRefs;
         _links = links;
@@ -80,8 +93,15 @@ public sealed class GetContactOverviewHandler : IRequestHandler<GetContactOvervi
             return Response<ContactOverviewDto>.Fail("Tenant context is required.", 400);
         }
 
+        // MOD-0149-FU02 — scope first; a contact outside it is 404; the linked accounts (and so the territory coverage)
+        // are only the accounts the caller sees.
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<ContactOverviewDto>();
+        }
+
         var contact = await _contacts.GetByIdAsync(tenantId, request.Id, cancellationToken);
-        if (contact is null)
+        if (contact is null || !await _visibility.CanSeeContactAsync(tenantId, scope, contact.Id, cancellationToken))
         {
             return Response<ContactOverviewDto>.Fail("Contact not found.", 404);
         }
@@ -96,7 +116,7 @@ public sealed class GetContactOverviewHandler : IRequestHandler<GetContactOvervi
         foreach (var link in links)
         {
             var account = await _accounts.GetByIdAsync(tenantId, link.AccountId, cancellationToken);
-            if (account is not null)
+            if (account is not null && await _visibility.CanSeeAccountAsync(tenantId, scope, account, cancellationToken))
             {
                 linkedAccounts.Add(new ContactAccountLinkSummaryDto(
                     link.Id, link.AccountId, account.AccountName, account.AccountCode, account.AccountType,
@@ -155,15 +175,18 @@ public sealed class ListContactsHandler : IRequestHandler<ListContactsQuery, Res
     private readonly IAccountContactLinkRepository _links;
     private readonly IAccountTerritoryAssignmentRepository _territoryAssignments;
     private readonly ITerritoryModelRepository _territoryModels;
+    private readonly IAccountVisibility _visibility;
 
     public ListContactsHandler(
         ITenantContext tenant,
         IContactRepository contacts,
         IAccountContactLinkRepository links,
         IAccountTerritoryAssignmentRepository territoryAssignments,
-        ITerritoryModelRepository territoryModels)
+        ITerritoryModelRepository territoryModels,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _contacts = contacts;
         _links = links;
         _territoryAssignments = territoryAssignments;
@@ -177,6 +200,15 @@ public sealed class ListContactsHandler : IRequestHandler<ListContactsQuery, Res
             return Response<PagedResult<ContactListItemDto>>.Fail("Tenant context is required.", 400);
         }
 
+        // MOD-0149-FU02 — the contact rule: contacts ACTIVELY linked to an account of the caller's contact account set;
+        // a tenant-wide contact read-all writes no row filter (orphans included — tur 1 F-2).
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<PagedResult<ContactListItemDto>>();
+        }
+
+        var contactIdScope = scope.ContactTenantWide ? null : await _visibility.ContactIdsAsync(tenantId, scope, cancellationToken);
+
         var page = request.Page < 1 ? 1 : request.Page;
         var pageSize = request.PageSize is < 1 or > 200 ? 25 : request.PageSize;
 
@@ -184,14 +216,18 @@ public sealed class ListContactsHandler : IRequestHandler<ListContactsQuery, Res
         var statuses = SplitFilterCsv(request.Status);
         var contactTypes = SplitFilterCsv(request.ContactType);
 
-        var (items, total, unfilteredTotal) = await _contacts.ListAsync(
-            tenantId, request.Search, page, pageSize, request.SortBy, request.SortDir, statuses, contactTypes, cancellationToken);
+        var (items, total, unfilteredTotal) = contactIdScope is null
+            ? await _contacts.ListAsync(
+                tenantId, request.Search, page, pageSize, request.SortBy, request.SortDir, statuses, contactTypes, cancellationToken)
+            : await _contacts.ListAsync(
+                tenantId, request.Search, page, pageSize, request.SortBy, request.SortDir, statuses, contactTypes, contactIdScope,
+                cancellationToken);
         var dtos = items.Select(ContactMapper.ToListItem).ToList();
 
-        await EnrichLinkedTerritoryAsync(tenantId, dtos, cancellationToken);
+        await EnrichLinkedTerritoryAsync(tenantId, scope, dtos, cancellationToken);
 
         return Response<PagedResult<ContactListItemDto>>.Success(
-            new PagedResult<ContactListItemDto>(dtos, total, page, pageSize, unfilteredTotal));
+            new PagedResult<ContactListItemDto>(dtos, total, page, pageSize, unfilteredTotal, scope.ContactListVisibility));
     }
 
     /// <summary>Splits a comma-separated chip value (multi-select) into distinct, trimmed, non-empty codes.
@@ -208,12 +244,18 @@ public sealed class ListContactsHandler : IRequestHandler<ListContactsQuery, Res
     /// <summary>Projects the contact's current territory coverage onto each list row so the grid can show/filter it.
     /// A contact's coverage is the union of its linked accounts' current territory nodes (and their models' country
     /// scopes) — a contact linked to several accounts can therefore carry several nodes / scopes.</summary>
-    private async Task EnrichLinkedTerritoryAsync(Guid tenantId, List<ContactListItemDto> dtos, CancellationToken cancellationToken)
+    private async Task EnrichLinkedTerritoryAsync(Guid tenantId, AccountRowScope scope, List<ContactListItemDto> dtos, CancellationToken cancellationToken)
     {
         if (dtos.Count == 0) return;
 
         var contactIds = dtos.Select(d => d.Id).ToList();
-        var links = await _links.ListByContactIdsAsync(tenantId, contactIds, cancellationToken);
+        var allLinks = await _links.ListByContactIdsAsync(tenantId, contactIds, cancellationToken);
+        if (allLinks.Count == 0) return;
+
+        // MOD-0149-FU02 — the territory column comes only from the accounts the caller sees.
+        var visibleAccounts = await _visibility.VisibleAccountIdsAsync(
+            tenantId, scope, allLinks.Select(l => l.AccountId).Distinct().ToList(), cancellationToken);
+        var links = allLinks.Where(l => visibleAccounts.Contains(l.AccountId)).ToList();
         if (links.Count == 0) return;
 
         var accountsByContact = links
@@ -262,11 +304,13 @@ public sealed class SearchContactsHandler : IRequestHandler<SearchContactsQuery,
 {
     private readonly ITenantContext _tenant;
     private readonly IContactRepository _contacts;
+    private readonly IAccountVisibility _visibility;
 
-    public SearchContactsHandler(ITenantContext tenant, IContactRepository contacts)
+    public SearchContactsHandler(ITenantContext tenant, IContactRepository contacts, IAccountVisibility visibility)
     {
         _tenant = tenant;
         _contacts = contacts;
+        _visibility = visibility;
     }
 
     public async Task<Response<IReadOnlyList<ContactSearchResultDto>>> Handle(SearchContactsQuery request, CancellationToken cancellationToken)
@@ -276,8 +320,17 @@ public sealed class SearchContactsHandler : IRequestHandler<SearchContactsQuery,
             return Response<IReadOnlyList<ContactSearchResultDto>>.Fail("Tenant context is required.", 400);
         }
 
+        // MOD-0149-FU02 — the same contact rule as the list (tenant-wide contact read-all: no row filter).
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<IReadOnlyList<ContactSearchResultDto>>();
+        }
+
         var limit = request.Limit is < 1 or > 50 ? 20 : request.Limit;
-        var (items, _, _) = await _contacts.ListAsync(tenantId, request.Search, 1, limit, null, null, null, null, cancellationToken);
+        var (items, _, _) = scope.ContactTenantWide
+            ? await _contacts.ListAsync(tenantId, request.Search, 1, limit, null, null, null, null, cancellationToken)
+            : await _contacts.ListAsync(tenantId, request.Search, 1, limit, null, null, null, null,
+                await _visibility.ContactIdsAsync(tenantId, scope, cancellationToken), cancellationToken);
         IReadOnlyList<ContactSearchResultDto> results = items.Select(ContactMapper.ToSearchResult).ToList();
 
         return Response<IReadOnlyList<ContactSearchResultDto>>.Success(results);

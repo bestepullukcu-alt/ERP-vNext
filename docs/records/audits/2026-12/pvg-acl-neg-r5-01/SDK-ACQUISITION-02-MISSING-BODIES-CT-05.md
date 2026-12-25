@@ -1,0 +1,7 @@
+# Test: SDK02 eksik kanıt gövdeleri05 — CT kaydı
+
+2026-12-04 Asia/Baku. Ayrı teknik ajan sdk02_source17_static_evidence_03, DIALOGUE missing_references içindeki17/17 özgün dosyayı yalnız adı verilen mevcut E yollarında buldu. Öncelikli adequacyproof6936B/SHA626fdc75c5b80f102c0ffd05580b54a8cee001368ecdc283d5a7b2d53f4e4d9b ve CRTsetmode5729B/SHA0282a898bce42a8e960eab1edbb8ecdff50fd9bdbe5f8252a66ed4b278bd6cb1 dahil. Root tamrapor/proof/manifest okudu;17kopya+17kaynak bayt/özet eşliği1474468B doğruladı. Bütün17gövdeyi semantik yeniden okuma iddiası yok. Tarihsel webbody'ler çıkarılmış metin, hamHTTPwire değil.
+
+RawZIP 275303B/SHA `edc34921c4e1e37c1e3dbb285a46388868a9d80d24bf8c0a25c12203faa1ac34`21özgün gövde+manifest içerir. Her arşiv üyesi E originalbyte ile eşlenecektir. Ek teslim gelecekteki exactsource pakete özgün kanıt ekleme eksikliğini giderir; frozen scopeZIP01 SHA2b7cefe516d0c9f8ead1205bcf88117efe8fc3c54f2f3178c54d3e2be9cc5879 değiştirilmedi. DIALOGUE F5'in inceleme anındaki eksikgövde bulgusu tarihsel olarak geçerlidir. Bu ek teslim bağımsız incelemeciye iletilmedi; HIGH aynı eski immutable girdide sürer. Scope önerisi/handler/ABI/stdio/quiescence/clockprovider beforefreeze koşulları kendiliğinden kapanmaz.
+
+Owner05 geçerli. A/B/C uygulanmadı/onaylanmadı, mevcut18/9/7. SDK02PLANNED/58queue row/statüler aynı; A2/GO02absent; SDK/native/compile/gate/probe/ürünkodu/push/PR/main yok. Root yalnız CTdoğrulama/kayıt/yerelcommit yönetir.

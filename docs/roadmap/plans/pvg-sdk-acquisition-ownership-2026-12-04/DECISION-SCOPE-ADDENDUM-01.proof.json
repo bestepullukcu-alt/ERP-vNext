@@ -1,0 +1,118 @@
+{
+  "schema": "PVG-SDK-EMBEDDING-DECISION-SCOPE-ADDENDUM-01",
+  "utc": "2026-12-04T17:30:36.741466+00:00",
+  "author": "/root/sdk02_pending_ownership_solution_01",
+  "requested_model_effort": "Codex HIGH/inherited",
+  "actual_model_effort": "unknown/unmeasured",
+  "work_package": "WP-0230-DL12-SDK-ACQUIRE-02",
+  "module_slice": "MOD-0230 DL-12",
+  "artifact_role": "unapproved proposed owner conditional method-scope decision and chronology clarification; not a grant/review/GO",
+  "report": {
+    "file": "VT-R5-SDK-ACQUISITION-02-EMBEDDING-DECISION-SCOPE-ADDENDUM-01.md",
+    "bytes": 5777,
+    "sha256": "3d873644ab29a9164dd4123cdb81e3555821692958b3cda557f7e49f6932bf6f"
+  },
+  "UTF8_LF_exclusive_creation": true,
+  "composite_target": [
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-PENDING-SOLUTION-02.md",
+      "bytes": 22040,
+      "sha256": "58b05f9d8de196fff974691257e7aa25de368c019808541161ab99dd1db9414c"
+    },
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-EMBEDDING-DECISION-SCOPE-ADDENDUM-01.md",
+      "bytes": 5777,
+      "sha256": "3d873644ab29a9164dd4123cdb81e3555821692958b3cda557f7e49f6932bf6f"
+    }
+  ],
+  "plan02_before_after_pins_equal": [
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-PENDING-SOLUTION-02.md",
+      "bytes": 22040,
+      "sha256": "58b05f9d8de196fff974691257e7aa25de368c019808541161ab99dd1db9414c"
+    },
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-PENDING-SOLUTION-02.proof.json",
+      "bytes": 27436,
+      "sha256": "0690dc13e40227ad7fc30bac0a1060174a0145368647345358349dcc1ac05aa9"
+    }
+  ],
+  "technical_permission_delta_reference": {
+    "file": "VT-R5-SDK-ACQUISITION-02-PENDING-SOLUTION-02.proof.json",
+    "json_key": "permission_delta",
+    "canonicalization": "json.dumps(sort_keys=True,separators=comma-colon,ensure_ascii=True)+LF; ASCII",
+    "canonical_sha256": "40ff450f5324630bcdd9afee9f46eadc12345e8f26bd5e4cdf7b4d2127dbd067",
+    "technical_change": false,
+    "CPython_API_count": 18,
+    "CRT_API_count": 9,
+    "kernel32_API_count": 7,
+    "own_IO_peak_cap": 8,
+    "API_path_binary_family_or_code_added": false,
+    "config_path0_fflush_terminal_limits_unchanged": true
+  },
+  "precedence": {
+    "only_changed": "plan02 title/one-decision source-preparation-only authorization wording, clarified as proposed single conditional method grant; pre-GO static versus in-attempt actual-observation chronology",
+    "unchanged": "every exact plan02 technical boundary, before-freeze/GO condition and STOP rule",
+    "existing_owner03_not_extended_by_this_document": true
+  },
+  "proposed_owner_decision": {
+    "single_conditional_method_exception": true,
+    "owner_has_not_yet_granted": true,
+    "source_evidence_preparation_then_conditioned_same_slot_native_host_stdio": true,
+    "second_human_approval_for_same_scope_after_conditions_met": false,
+    "explicit_owner_grant_before_any_new_method_native_call_required": true,
+    "nonzero_actual_outer_code_file_only_evaluation_is_conditional_scope": true,
+    "unknown_outer_code_or_ambiguous_hardSTOP_is_not_positive": true
+  },
+  "order": {
+    "before_GO": [
+      "explicit owner conditional method grant",
+      "all plan02 before-freeze static API/header/build/layout/ABI/lifecycle/GIL/lifetime/IO/no-child/stdio/flush/terminal argument requirements",
+      "new frozen exact source and two independent exact-source reviews",
+      "normal registered gate and DoR",
+      "fresh chosen-context identity",
+      "exact method adoption",
+      "separate immutable Root GO",
+      "actual official tool safety acceptance"
+    ],
+    "only_during_future_single_authorized_attempt": [
+      "actual runtime ABI/capture/finalize/raw/EOF/deadline/exitcode/terminal observations"
+    ],
+    "after_attempt": [
+      "preserve actual nonzero or unknown outer code separately from payload0",
+      "any missing failed or ambiguous actual observation STOP/UNKNOWN_STOP",
+      "file-only evaluation only with every exact terminal/raw/receipt/hash/EOF/time/exit condition"
+    ],
+    "no_circular_pre_authorization_runtime_success_requirement": true,
+    "static_pre_GO_safety_requirements_not_waived": true,
+    "separate_native_probe_fixture_or_retry_authorized": false
+  },
+  "new_decision_or_evaluation_triggers": [
+    "new API/path/binary family/scope expansion",
+    "conditional requirements cannot be met",
+    "actual tool rejection"
+  ],
+  "tool_rejection_cannot_be_overridden_or_bypassed": true,
+  "same_unused_SDK02_slot_and_no_retry_preserved": true,
+  "not_granted": [
+    "today native method execution or SDK02 dispatch",
+    "SDK binary/runtime/build/restore/compiler/harness/native subject execution",
+    "product/runtime/E4/AC45 acceptance",
+    "new API/path/binary-family scope",
+    "second acquisition slot/retry"
+  ],
+  "source15_F1_closed": false,
+  "source15_formal_negative_preserved": true,
+  "runtime_technical_solution_proven_claim": false,
+  "writes": [
+    "VT-R5-SDK-ACQUISITION-02-EMBEDDING-DECISION-SCOPE-ADDENDUM-01.md",
+    "VT-R5-SDK-ACQUISITION-02-EMBEDDING-DECISION-SCOPE-ADDENDUM-01.proof.json"
+  ],
+  "not_performed": [
+    "new primary/web research",
+    "source16 or implementation",
+    "prepared/native/interop/compiler/Add-Type/SDK/DNS execution",
+    "Git/old-input/R/W/queue/approval/GO changes"
+  ],
+  "Git_commit_6f46e201b": "Root-reported, not independently measured by this worker"
+}

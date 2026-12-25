@@ -1,0 +1,152 @@
+{
+  "schema": "PVG-SDK-ACQUISITION-02-EMBEDDING-FEASIBILITY-01",
+  "utc": "2026-12-04T17:15:45.7749188Z",
+  "author": "/root/sdk02_embedding_feasibility_evidence_01",
+  "requested_model_effort": "Codex HIGH/inherited",
+  "actual_model_effort": "unknown/unmeasured",
+  "role": "bounded primary/static feasibility input, no review/approval/CT acceptance or execution permission",
+  "report": {
+    "file": "VT-R5-SDK-ACQUISITION-02-EMBEDDING-FEASIBILITY-01.md",
+    "bytes": 16966,
+    "sha256": "caa29507bf0be8a5f79c0dbdd7f5003f9d96e10abde287e074daca2b8fa3f812",
+    "UTF8_no_BOM": true,
+    "LF_only": true,
+    "exclusive_final_creation": "FileMode.CreateNew; own just-authored AddFile output canonicalized before delivery"
+  },
+  "inputs_preserved": [
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-PENDING-SOLUTION-01.md",
+      "bytes": 16337,
+      "sha256": "fa434a999767b5b96e55862a16d0456441ece0b4b00bcce23f350ce1c79ecd37"
+    },
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-PENDING-SOLUTION-01.proof.json",
+      "bytes": 10216,
+      "sha256": "5cadb57382d674c9289299bb9fbbc0d0099db82e71288e338bb805f74f561735"
+    }
+  ],
+  "evidence_file_count": 14,
+  "evidence_inventory": [
+    {
+      "file": "CPYTHON-INIT-CONFIG.webbody.txt",
+      "bytes": 59840,
+      "sha256": "24481c031409a8af117a929fcf04a8f25faa968c81fa8f3a713d7e74e1681e99"
+    },
+    {
+      "file": "CPYTHON-INIT.webbody.txt",
+      "bytes": 113699,
+      "sha256": "9b69d020f5e9858017bb45b3cff713a1c66c7f53b247bdee30f9190a0f489d33"
+    },
+    {
+      "file": "CPYTHON-INITCONFIG-HEADER-31317.webbody.txt",
+      "bytes": 9598,
+      "sha256": "0279566a263f73ff1c6fd919fee5e39586e35e52c2c9bd9dd5509d4363c1d600"
+    },
+    {
+      "file": "CPYTHON-PYTHONRUN-31317.webbody.txt",
+      "bytes": 59563,
+      "sha256": "8e79a98cf62f2e5aa9a8667420b002babbb5079a3bd1c707ee1bf69f17d0ac11"
+    },
+    {
+      "file": "CPYTHON-VERYHIGH.webbody.txt",
+      "bytes": 23910,
+      "sha256": "6b312ac88a4f18e17316193e5a5e51aba2f6bdc275445d2896f6786ce9faffc0"
+    },
+    {
+      "file": "CRT-DUP.webbody.txt",
+      "bytes": 6059,
+      "sha256": "8c037df4d463d4b7d333912597b49b40dbe56785a163efd7f21b01e089bb9cba"
+    },
+    {
+      "file": "CRT-GET-OSFHANDLE.webbody.txt",
+      "bytes": 4204,
+      "sha256": "be93e3a8650ae3c253bbd055d238892068a4f1dac1b8941dd3a0d3a82cf5b5c2"
+    },
+    {
+      "file": "CRT-GLOBAL-STATE.webbody.txt",
+      "bytes": 5099,
+      "sha256": "02e41e3e4c2fde9a04335f64a128b6b6aaa2018e26f9b8d0d9c51233ba62a9d8"
+    },
+    {
+      "file": "CRT-PIPE.webbody.txt",
+      "bytes": 14518,
+      "sha256": "20eb4b88eeac0a983bd5b88f79d6dc4fff6c613e5a0167b73b38b6af17f74310"
+    },
+    {
+      "file": "CRT-SETMODE.webbody.txt",
+      "bytes": 5729,
+      "sha256": "0282a898bce42a8e960eab1edbb8ecdff50fd9bdbe5f8252a66ed4b278bd6cb1"
+    },
+    {
+      "file": "FETCH-ATTEMPT-01.json",
+      "bytes": 289,
+      "sha256": "d9047691927f1c3f00c238c288fe967a509638b6517ce15f8401ee588bdd50a5"
+    },
+    {
+      "file": "LOCAL-PE-METADATA-01.json",
+      "bytes": 31785,
+      "sha256": "cc5785f0236519433c6249c43d93ef5322bfecc2d4a156e7502575d0d2c5b2c4"
+    },
+    {
+      "file": "PRIMARY-MANIFEST-01.json",
+      "bytes": 5886,
+      "sha256": "f6759d1f62983e9d07fe1ceaa60e4d020d60be0187f548e1c218693b9a58ef30"
+    },
+    {
+      "file": "WEB-TOOL-TRANSCRIPTS-01.txt",
+      "bytes": 1099534,
+      "sha256": "7f803af08c1e3dab9b20bd27976f7e2cf549cb2433f711168bf8edaca72c8b14"
+    }
+  ],
+  "limits": {
+    "search_queries": 0,
+    "query_cap": 4,
+    "successful_distinct_full_extracted_bodies": 10,
+    "full_body_cap": 10,
+    "initial_web_open_attempts": 11,
+    "failed_initial_web_opens": 1,
+    "pagination_opens": 74,
+    "web_tool_calls": 39,
+    "direct_HTTP_attempts": 1,
+    "direct_HTTP_bodies": 0,
+    "total_initial_body_attempts": 12,
+    "initial_precise_UTC": "unknown/unmeasured; completion and pagination observation UTC recorded",
+    "origin_HTTP_status": "unknown",
+    "origin_HTML_source_bytes": false,
+    "full_numbered_line_coverage": true,
+    "local_PE_files": 11,
+    "pyd_metadata_files": 8,
+    "all_pyd_names_lengths_only": true
+  },
+  "result": {
+    "source15_F1_closed": false,
+    "source15_verdict": "UYGUN DEGIL preserved",
+    "source16_created": false,
+    "embedded_runtime_executed": false,
+    "SDK02_slot_used": false,
+    "A2_created": false,
+    "finite_CPython_names_present": "16/16",
+    "finite_CRT_names_present": "8/8",
+    "installed_patch_metadata": "3.13.17",
+    "Py_Version_raw": "0x030d11f0",
+    "architecture": "AMD64 PE32+",
+    "runtime_ABI_IO_child_closure_proven": false
+  },
+  "required_concrete_plan_corrections": [
+    "exact3.13.17 headers/build conditions and struct-return ABI; argc Py_ssize_t; export presence insufficient",
+    "preinit+single argv parsing and pre-init path equivalence; PyConfig_Read does not complete paths; configure_c_stdio default1 touches stdin",
+    "stdio saved fd/actual OS alias/cached Console separation; flush API gap; current handles restore, retained low-level export, success-only partial cleanup and EOF ownership",
+    "same CPython main OS thread lifecycle; finalize/GIL deadlock remains hard-stop UNKNOWN_STOP; no-child/no-IO transitive closure before GO"
+  ],
+  "not_done": [
+    "native load/GetProcAddress/ctypes/WinDLL/native API",
+    "Add-Type/compiler/assembly/SDK/DNS-preflight/SDK HTTP",
+    "host/token/Job/probe/candidate execution",
+    "Python target execute/import/compile",
+    "Git/HEAD/status/stage/commit/push",
+    "queue/pack/approval/GO writes",
+    "transitive dependency binary reads or full import callgraph",
+    "whole historical evidence semantic re-audit"
+  ],
+  "write_scope": "only new evidence/report/proof under E; R/W and pre-existing inputs unchanged"
+}

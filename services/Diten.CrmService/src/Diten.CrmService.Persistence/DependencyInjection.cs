@@ -1521,7 +1521,9 @@ public static class DependencyInjection
             map.GetMemberMap(o => o.VisitId).SetSerializer(nullableStringGuid);
             map.GetMemberMap(o => o.CopiedFromPreOrderId).SetSerializer(nullableStringGuid);
             map.GetMemberMap(o => o.RequestedDeliveryDate).SetSerializer(pricingDate);
+            map.GetMemberMap(o => o.Idempotency).SetIgnoreIfNull(true); // MOD-0168-FU01 — an order without a key is stored as before
         });
+        Map<Domain.Entities.Commercial.PreOrderIdempotency>(map => map.GetMemberMap(i => i.UserId).SetSerializer(stringGuid)); // MOD-0168-FU01
         Map<Domain.Entities.Commercial.PreOrderSeller>(map => map.GetMemberMap(s => s.LegalEntityId).SetSerializer(stringGuid));
         Map<Domain.Entities.Commercial.PreOrderParty>(map => map.GetMemberMap(p => p.AccountId).SetSerializer(stringGuid));
         Map<Domain.Entities.Commercial.PreOrderRep>(map =>
@@ -1620,6 +1622,11 @@ public static class DependencyInjection
             accounts.Indexes.CreateOne(new CreateIndexModel<Account>(
                 Builders<Account>.IndexKeys.Ascending(a => a.TenantId).Ascending(a => a.ParentAccountId),
                 new CreateIndexOptions { Name = "ix_accounts_tenant_parent" }));
+            // MOD-0149-FU02 §4.3: the company-country branch of the row visibility (CountryRef $in, the unrecognized
+            // $not-regex branch and the contact read-all id projection) as an index scan.
+            accounts.Indexes.CreateOne(new CreateIndexModel<Account>(
+                Builders<Account>.IndexKeys.Ascending(a => a.TenantId).Ascending(a => a.CountryRef),
+                new CreateIndexOptions { Name = "ix_accounts_tenant_country" }));
 
             var externalRefs = database.GetCollection<AccountExternalReference>("account_external_references");
             externalRefs.Indexes.CreateOne(new CreateIndexModel<AccountExternalReference>(
@@ -2435,7 +2442,8 @@ public static class DependencyInjection
                 new CreateIndexOptions { Name = "ix_commercial_pricing_change_log_tenant_entity" }));
 
             // WP-VW-W6 W6-BE-a — MOD-0168 pre-orders (§17): one code per tenant; the list / scope / pharmacy reads; one settings
-            // document per tenant; one link per token hash; one ORD counter per (tenant, prefix). No partial filters.
+            // document per tenant; one link per token hash; one ORD counter per (tenant, prefix). No partial filters,
+            // except the retry key's (MOD-0168-FU01, K-PO-4): an order made without a key must stay out of that unique index.
             var preOrders = database.GetCollection<Domain.Entities.Commercial.PreOrder>(Repositories.Commercial.PreOrderRepository.CollectionName);
             preOrders.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PreOrder>(
                 Builders<Domain.Entities.Commercial.PreOrder>.IndexKeys.Ascending(o => o.TenantId).Ascending(o => o.Code),
@@ -2449,6 +2457,15 @@ public static class DependencyInjection
             preOrders.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PreOrder>(
                 Builders<Domain.Entities.Commercial.PreOrder>.IndexKeys.Ascending(o => o.TenantId).Ascending(o => o.Pharmacy.AccountId).Descending(o => o.CreatedAt),
                 new CreateIndexOptions { Name = "ix_commercial_pre_orders_tenant_pharmacy_created" }));
+            preOrders.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PreOrder>(
+                Builders<Domain.Entities.Commercial.PreOrder>.IndexKeys.Ascending(o => o.TenantId).Ascending(o => o.Idempotency!.UserId)
+                    .Ascending(o => o.Idempotency!.Endpoint).Ascending(o => o.Idempotency!.Key),
+                new CreateIndexOptions<Domain.Entities.Commercial.PreOrder>
+                {
+                    Name = Repositories.Commercial.PreOrderRepository.IdempotencyIndexName,
+                    Unique = true,
+                    PartialFilterExpression = Builders<Domain.Entities.Commercial.PreOrder>.Filter.Type(o => o.Idempotency!.Key, BsonType.String)
+                }));
             // WP-VW-W6 W6-BE-c1 — the transmission retry scheduler's due query (cross-tenant like the W5 claim). No partial filter.
             preOrders.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PreOrder>(
                 Builders<Domain.Entities.Commercial.PreOrder>.IndexKeys.Ascending(o => o.Status).Ascending(o => o.Transmission!.NextAttemptAtTicks),

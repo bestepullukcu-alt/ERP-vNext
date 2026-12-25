@@ -1,0 +1,23 @@
+CT hazırlık durum raporu — actual status_report.py CLI; kabul/gate değil.
+Kaynak HEAD: 2aa0168a2cf0cf49820f58d85aba442e4d5f749b
+Bu sürümün --help çıktısı yalnız --packs/--records/--ref destekler; karttaki --mode v2 --queue bu ağaçta yok. Araç veya kural değiştirilmedi.
+
+MOD-0231 actual exit 0
+Kaynak: HEAD · ana dala göre: 0 commit geride, 283 commit ileride
+Paketler: execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md · karar kayıtları: docs/records/audits/2026-12/pvg-next-preparation-13/**/*.md
+
+| Modül | Paket durumu | Kanıt seviyesi | Kanıtın yeri | CT kararı | Sıradaki tek eksik |
+|---|---|---|---|---|---|
+| MOD-0231 | ready-for-dev | kayıt yok | kayıt yok | kayıt yok | kayıt yok |
+
+Toplam 1 paket; CT karar kaydı olan 0. Yüzde yazacaksan bu tabloyla birlikte yaz (REP-001 §2).
+
+MOD-0232 actual exit 0
+Kaynak: HEAD · ana dala göre: 0 commit geride, 283 commit ileride
+Paketler: execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md · karar kayıtları: docs/records/audits/2026-12/pvg-next-preparation-13/**/*.md
+
+| Modül | Paket durumu | Kanıt seviyesi | Kanıtın yeri | CT kararı | Sıradaki tek eksik |
+|---|---|---|---|---|---|
+| MOD-0232 | ready-for-dev | kayıt yok | kayıt yok | kayıt yok | kayıt yok |
+
+Toplam 1 paket; CT karar kaydı olan 0. Yüzde yazacaksan bu tabloyla birlikte yaz (REP-001 §2).

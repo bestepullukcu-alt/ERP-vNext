@@ -1,0 +1,250 @@
+{
+  "source_commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+  "preparation_only": true,
+  "artifact_root": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-next-preparation-publish-20261222-14",
+  "files": [
+    {
+      "artifact": "mod0231/author/BOUNDARY-BASELINE.md",
+      "artifact_bytes": 15867,
+      "artifact_sha256": "0112938c08e517e603188c7742a7d47e444ac6c9c1d17c7632e8c2e0a0da83da",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-BOUNDARY-BASELINE.md",
+      "bytes": 15808,
+      "sha256": "fc2cba674181f0452b5f126c3a6d7f48f3aa9e2fdebafe4ad528e089c2ce858c",
+      "transport": "uniform CRLF to LF; reverse conversion reproduces frozen artifact exactly"
+    },
+    {
+      "artifact": "mod0231/author/NEXT-DECISIONS.md",
+      "artifact_bytes": 7328,
+      "artifact_sha256": "5852c80c0904362bc68572618526c8d34450aa7059d1b6cf69b12d313c00df81",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-NEXT-DECISIONS.md",
+      "bytes": 7308,
+      "sha256": "3be249a46c1801a213da7cd8d107f51568deb262b287b8236c2dccb8f078d93e",
+      "transport": "uniform CRLF to LF; reverse conversion reproduces frozen artifact exactly"
+    },
+    {
+      "artifact": "mod0231/author/REPORT.md",
+      "artifact_bytes": 5638,
+      "artifact_sha256": "98244ec17653810331c8fe35cce2b127e4f016a3a6687e518aad53bf057f0c81",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/mod0231/AUTHOR-REPORT.md",
+      "bytes": 5617,
+      "sha256": "3ac116cea25de1738fa8dc96af47a2ef6b8e6420554bab8382a985d0805904c9",
+      "transport": "uniform CRLF to LF; reverse conversion reproduces frozen artifact exactly"
+    },
+    {
+      "artifact": "mod0231/author/SOURCE-PINS.json",
+      "artifact_bytes": 143670,
+      "artifact_sha256": "12dde0e36b0460c8ae62c3b5501d3c7b0ff36ec08829c4c6f56d3e3068c10b98",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/mod0231/SOURCE-PINS.json",
+      "bytes": 140488,
+      "sha256": "4388059a6a48140504314e1feacfabc36a6dcba130bdf04852bfe0935edd1a6c",
+      "transport": "uniform CRLF to LF; reverse conversion reproduces frozen artifact exactly"
+    },
+    {
+      "artifact": "mod0232/author/CASE-CATALOG.md",
+      "artifact_bytes": 35701,
+      "artifact_sha256": "6ff30efb5c322ea5baf432d8552843b4a7f33555d08673053355b70133cf3ecb",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/mod0232/original/CASE-CATALOG.md",
+      "bytes": 35701,
+      "sha256": "6ff30efb5c322ea5baf432d8552843b4a7f33555d08673053355b70133cf3ecb",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "mod0232/author/PREPARATION-DOR.md",
+      "artifact_bytes": 5757,
+      "artifact_sha256": "091872df65494a5a90915292c490d33a61d7a7a5502a8613e226aa9078827d0f",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/mod0232/original/PREPARATION-DOR.md",
+      "bytes": 5757,
+      "sha256": "091872df65494a5a90915292c490d33a61d7a7a5502a8613e226aa9078827d0f",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "mod0232/author/REPORT.md",
+      "artifact_bytes": 4540,
+      "artifact_sha256": "8640af97e19d2dbd07e2f5b7aaf0be2400d06d08f7f8cc761af69df5b50135dc",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/mod0232/original/REPORT.md",
+      "bytes": 4540,
+      "sha256": "8640af97e19d2dbd07e2f5b7aaf0be2400d06d08f7f8cc761af69df5b50135dc",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "mod0232/author/SOURCE-PINS.json",
+      "artifact_bytes": 17371,
+      "artifact_sha256": "c3b46935f200784cfce425c4b8bd7e059f29720ace7a83e3505fa79e8ae0019a",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/mod0232/original/SOURCE-PINS.json",
+      "bytes": 17371,
+      "sha256": "c3b46935f200784cfce425c4b8bd7e059f29720ace7a83e3505fa79e8ae0019a",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "mod0232/author/revision-01/CASE-CATALOG.md",
+      "artifact_bytes": 36026,
+      "artifact_sha256": "cda483dad0b10276c8393fc42d8d7fdfa805082396f1364abfabb012614d5cf9",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-CASE-CATALOG.md",
+      "bytes": 36026,
+      "sha256": "cda483dad0b10276c8393fc42d8d7fdfa805082396f1364abfabb012614d5cf9",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "mod0232/author/revision-01/PREPARATION-DOR.md",
+      "artifact_bytes": 5757,
+      "artifact_sha256": "091872df65494a5a90915292c490d33a61d7a7a5502a8613e226aa9078827d0f",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "bytes": 5757,
+      "sha256": "091872df65494a5a90915292c490d33a61d7a7a5502a8613e226aa9078827d0f",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "mod0232/author/revision-01/REPORT.md",
+      "artifact_bytes": 6238,
+      "artifact_sha256": "ad7150121dbbd315b855b44deaa0f6ca38d49adfdaa8ea4e2057a7c374358bfb",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/mod0232/AUTHOR-REPORT.md",
+      "bytes": 6238,
+      "sha256": "ad7150121dbbd315b855b44deaa0f6ca38d49adfdaa8ea4e2057a7c374358bfb",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "mod0232/author/revision-01/SOURCE-PINS.json",
+      "artifact_bytes": 17371,
+      "artifact_sha256": "68d4f3ab78d6f9feea1a49aea5295932285664d40976376d188b3bee1071ec50",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/mod0232/SOURCE-PINS.json",
+      "bytes": 17371,
+      "sha256": "68d4f3ab78d6f9feea1a49aea5295932285664d40976376d188b3bee1071ec50",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "mod0231/review/REPORT.md",
+      "artifact_bytes": 10491,
+      "artifact_sha256": "27289bc23f6d193fc4900e8f34d309ef8003fee01b515bf179eca058b128044b",
+      "path": "docs/records/reviews/MOD-0231/2026-12-22-boundary-preparation-14.md",
+      "bytes": 10491,
+      "sha256": "27289bc23f6d193fc4900e8f34d309ef8003fee01b515bf179eca058b128044b",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "mod0231/review/FINDINGS.json",
+      "artifact_bytes": 1930,
+      "artifact_sha256": "adeff4159556e2eeb2684ac4ae8162e7b128b9a576a8abf5b94644238b8dca87",
+      "path": "docs/records/reviews/MOD-0231/2026-12-22-boundary-preparation-14.json",
+      "bytes": 1930,
+      "sha256": "adeff4159556e2eeb2684ac4ae8162e7b128b9a576a8abf5b94644238b8dca87",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "mod0232/review/REPORT.md",
+      "artifact_bytes": 11297,
+      "artifact_sha256": "caa76f36a1a3ad46f21e59de115f70d73352459d28d53120c2bc1f7feb25daeb",
+      "path": "docs/records/reviews/MOD-0232/2026-12-22-catalog-preparation-14-01.md",
+      "bytes": 11297,
+      "sha256": "caa76f36a1a3ad46f21e59de115f70d73352459d28d53120c2bc1f7feb25daeb",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "mod0232/review/FINDINGS.json",
+      "artifact_bytes": 3601,
+      "artifact_sha256": "0be94787c258ddaba8b15eb649a60e1a06a6bbadd0a1b99ad595940d3fd75799",
+      "path": "docs/records/reviews/MOD-0232/2026-12-22-catalog-preparation-14-01.json",
+      "bytes": 3601,
+      "sha256": "0be94787c258ddaba8b15eb649a60e1a06a6bbadd0a1b99ad595940d3fd75799",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "mod0232/review/revision-01/REPORT.md",
+      "artifact_bytes": 6391,
+      "artifact_sha256": "da08759a5b91513d9e1db7af36ed2808c4dceff68e5270167da0aec3366de918",
+      "path": "docs/records/reviews/MOD-0232/2026-12-22-catalog-preparation-14-02.md",
+      "bytes": 6391,
+      "sha256": "da08759a5b91513d9e1db7af36ed2808c4dceff68e5270167da0aec3366de918",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "mod0232/review/revision-01/FINDINGS.json",
+      "artifact_bytes": 2696,
+      "artifact_sha256": "c972ce24ac68cf22a030d551d30d50f72544f1496519a5328a61bea1f94680c1",
+      "path": "docs/records/reviews/MOD-0232/2026-12-22-catalog-preparation-14-02.json",
+      "bytes": 2696,
+      "sha256": "c972ce24ac68cf22a030d551d30d50f72544f1496519a5328a61bea1f94680c1",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "ROOT-PIN-VERIFICATION.json",
+      "artifact_bytes": 1814,
+      "artifact_sha256": "e7faa67028f387768d5ce96b2dc6b2684ae7d7e6de371d32070f3c4948427c55",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/ROOT-PIN-VERIFICATION.json",
+      "bytes": 1814,
+      "sha256": "e7faa67028f387768d5ce96b2dc6b2684ae7d7e6de371d32070f3c4948427c55",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "CT-REPORT.md",
+      "artifact_bytes": 9068,
+      "artifact_sha256": "c73b26c3b3decf6190ef0838b292d52d44e87e406db60d3f15247e3948a041a4",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/REPORT.md",
+      "bytes": 9068,
+      "sha256": "c73b26c3b3decf6190ef0838b292d52d44e87e406db60d3f15247e3948a041a4",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "security/REPORT.md",
+      "artifact_bytes": 6643,
+      "artifact_sha256": "c2c1fbb4aa1a34e74d93183f943d1497e43188c372053bc66b90f35c80f3222a",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/publication/SECURITY-REPORT.md",
+      "bytes": 6643,
+      "sha256": "c2c1fbb4aa1a34e74d93183f943d1497e43188c372053bc66b90f35c80f3222a",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "ROOT-PUSH-GO.json",
+      "artifact_bytes": 1070,
+      "artifact_sha256": "ac42a7bf371f4391537107091c0c63f8e71e0e3de32226258d1f03e15eaf3d73",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/publication/ROOT-PUSH-GO.json",
+      "bytes": 1070,
+      "sha256": "ac42a7bf371f4391537107091c0c63f8e71e0e3de32226258d1f03e15eaf3d73",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "PUSH-RECEIPT.json",
+      "artifact_bytes": 844,
+      "artifact_sha256": "9ba578246f143faab94a02f2cf55bf3061b64650a132040c1b824fd1a7b99654",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/publication/PUSH-RECEIPT.json",
+      "bytes": 844,
+      "sha256": "9ba578246f143faab94a02f2cf55bf3061b64650a132040c1b824fd1a7b99654",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "PR-UPDATE-RECEIPT.json",
+      "artifact_bytes": 362,
+      "artifact_sha256": "495c4bca65a4488742adc33a07611986c9cce38345da6279f0915f1eedeab21f",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/publication/PR-UPDATE-RECEIPT.json",
+      "bytes": 362,
+      "sha256": "495c4bca65a4488742adc33a07611986c9cce38345da6279f0915f1eedeab21f",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "PR-PUBLISHED-STATE.json",
+      "artifact_bytes": 10183,
+      "artifact_sha256": "3a15a52281255f2fd047f9b92422c1a51840e59431fd5c3959d2c4135c413f36",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/publication/PR-PUBLISHED-STATE-01.json",
+      "bytes": 10183,
+      "sha256": "3a15a52281255f2fd047f9b92422c1a51840e59431fd5c3959d2c4135c413f36",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "EA-CI-OBSERVATION-03/PR-PUBLISHED-STATE.json",
+      "artifact_bytes": 10297,
+      "artifact_sha256": "5748248aa716ee5022969fab76d9553fcf1966092743cb503a7c599b9280ccc8",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/publication/PR-PUBLISHED-STATE-03.json",
+      "bytes": 10297,
+      "sha256": "5748248aa716ee5022969fab76d9553fcf1966092743cb503a7c599b9280ccc8",
+      "transport": "byte-identical"
+    },
+    {
+      "artifact": "PLAN-INDEX.md",
+      "artifact_bytes": 1199,
+      "artifact_sha256": "40b64d18c9bc133934c9d29e2f9abf92786ff34d18bb0e5c04dd7f75f677c66d",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "bytes": 1199,
+      "sha256": "40b64d18c9bc133934c9d29e2f9abf92786ff34d18bb0e5c04dd7f75f677c66d",
+      "transport": "byte-identical"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+PROMPT İNCELEME KAYDI v1
+wp: WP-0230-DOCSPATH-URI-01
+prompt: PVG-WP-0230-DOCSPATH-URI-01-P v1.0
+prompt-sha256: 34cbe7313ac88181da3ce481affa84e24b61d8056f30f82a6b2b98232513942a
+kaynak-paketi-sha256: 4fd9d2c647c178dc9ff75cbd0c955157f6c49f1c1e5f7af189de526acd6d6d9a
+yazar: /root
+inceleyen: /root/pvg_uri_prompt_high_12
+kontrol sözleşme: tamam — docs/records/decisions/2026-12/pvg-docspath-uri-xmc-approval-2026-12-21.md:15,21 HTTP(S) ayrımını, aynı satırdaki yanlış yerel yolun reddini ve gerçek sabotaj kanıtını yetkilendiriyor; Test/Sabotaj alıntıları birebir, API/İzin N/A gerekçeleri bu test bakımına uygun.
+kontrol dosyalar: tamam — tests/architecture/TenantArchitecture.ArchitectureTests/DocsPathGuardTests.cs tek teknik yazma yolu; mevcut Hits/Slashed/Combined/Classify/VerifyRoot ve AuthorityFixture bağlantıları incelendi. docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-05-SOURCES.json iki exact SAP URL'sini içeriyor ve korunan kapsamda; csproj, authority, kural ve mevcut beklentilerin değiştirilmesi yasak.
+kontrol ct-onayı: tamam — docs/records/decisions/2026-12/pvg-docspath-uri-xmc-approval-2026-12-21.md approved ve work_packages tam WP bağını içeriyor; kullanıcının tek dosya ve ayrı işçi onayı mevcut. docs/guides/operations/control-tower-sop.md §20.2 yönetişim rotasıyla uyumlu; normal kapı 0 ve ayrı Root CODE GO hâlâ zorunlu.
+kontrol kabul: tamam — docs/records/audits/2026-12/pvg-docspath-uri-fix-12/ct_guard_evidence.py gerçek dotnet/TRX/assertion sonuçlarını kaydediyor; BASELINE-02.json gerçek eski guard RED'ini içeriyor. Prompt exact filtered/full komutları, gerçek case sayısını, SAP/local/mixed/invalid URI regresyonlarını, URI/local/Combined mutant RED ve özgün GREEN ölçümünü ve bağımsız incelemeyi istiyor.
+kontrol durma: tamam — .antigravity/rules/git-safety.md ve docs/guides/operations/control-tower-operating-card.md preflight sınırlarıyla uyumlu branch/HEAD/temizlik/tek writer kontrolü; kapsam, kaynak, gate, kurulum, guard kaybı ve ölçülemeyen assertion halinde durma var. .antigravity/rules/cross-module-change-consent.md kapsam izni yalnız onaylı tek dosyaya uygulanıyor.
+kontrol risk: tamam — docs/guides/operations/control-tower-sop.md §9.1 ve §20.2 paylaşılan koruma/uyum riskini HIGH ile karşılıyor; docs/records/decisions/2026-12/pvg-docspath-uri-xmc-approval-2026-12-21.md authority/presence/contracts/nestedDocs korumalarını ve runtime/merge sınırlarını koruyor. .antigravity/rules/code-style.md S-56 için koşullu tr-TR testi ve mutant kanıtı promptta mevcut.
+kritik-açık: 0
+engelleyici-açık: 0
+karar: UYGUN — prompt incelemesi; dağıtım izni veya uygulanmış kodun kabulü değildir.
+istenen model-effort: inherited
+fiili model-effort: unknown/unmeasured

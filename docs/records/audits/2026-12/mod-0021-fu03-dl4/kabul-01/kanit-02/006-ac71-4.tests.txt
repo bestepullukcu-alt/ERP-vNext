@@ -1,0 +1,1 @@
+Passed	Diten.InventoryService.Tests.Warehouse.OutboundRecoveryTests.AC71_ii_a_batch_committed_before_transaction_B_is_completed_with_the_same_keys_and_one_reservation_set

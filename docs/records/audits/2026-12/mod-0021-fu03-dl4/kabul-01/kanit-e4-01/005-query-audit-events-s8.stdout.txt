@@ -1,0 +1,41 @@
+§8 sorgusu (salt okunur), TenantId (UUID) + EntityType + Metadata.eventId:
+JSON.stringify(db.audit_events.find({ TenantId: UUID("f003d140-e4e4-4e4e-8e4e-00000000e4e4"), EntityType: "Fu03Dl4E4Sample", "Metadata.eventId": "4eea1991-9f51-49fe-ae35-11196d9e37e4" }, { TenantId: 1, EntityType: 1, EntityId: 1, RequestType: 1, Operation: 1, Outcome: 1, ActorId: 1, ActorDisplayNameMasked: 1, OccurredAtUtc: 1, CorrelationId: 1, SourceService: 1, SourceModule: 1, Category: 1, Metadata: 1 }).toArray(), null, 1)
+
+sonuç:
+[
+ {
+  "_id": "f438a74a-236f-437d-b272-6c670b2057e4",
+  "TenantId": "f003d140-e4e4-4e4e-8e4e-00000000e4e4",
+  "CorrelationId": "88122c8e-61c8-46da-92a8-4f76a9b3a553",
+  "RequestType": "Fu03Dl4E4SampleReadQuery",
+  "ActorId": "f003d140-e4e4-4e4e-8e4e-0000000ac701",
+  "ActorDisplayNameMasked": "F***)",
+  "Category": 12,
+  "EntityType": "Fu03Dl4E4Sample",
+  "EntityId": "f003d140-e4e4-4e4e-8e4e-0000000e4e01",
+  "Operation": 17,
+  "Outcome": 1,
+  "Metadata": {
+   "eventId": "4eea1991-9f51-49fe-ae35-11196d9e37e4",
+   "companyId": null,
+   "writtenInCommandTransaction": false,
+   "confirmedByCommand": true,
+   "eventName": "fu03.dl4-e4.sample-read",
+   "AuditOutboxIdempotencyKey": "audit:event:4eea19919f5149feae3511196d9e37e4",
+   "AuditOutboxMessageId": "7b57d950-5ac4-45cf-abf7-f1af026dd46d"
+  },
+  "OccurredAtUtc": [
+   {
+    "high": 148857242,
+    "low": 99332368,
+    "unsigned": false
+   },
+   0
+  ],
+  "SourceService": "fu03-dl4-e4-sample-host",
+  "SourceModule": "MOD-0021-FU03-DL4-E4-TEST"
+ }
+]
+
+
+bu olayın kayıt sayısı: 1

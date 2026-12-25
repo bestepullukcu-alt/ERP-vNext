@@ -1,0 +1,33 @@
+{
+ "head": "c241340ebad29bc2045dae998e72af24b9c3950c",
+ "base": "023c868f6cbee8b90357856d9476651fb240901d",
+ "code_changed": [
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditFieldCatalog.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditChangedFields.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCommandRunner.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditEnding.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditOutboxRecord.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditOutboxStore.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditRecorder.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/PlatformCentralAuditClient.cs",
+  "services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditChangedFieldsTests.cs",
+  "services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditEnlistmentTests.cs",
+  "services/Diten.Platform/tests/Diten.Platform.Application.Tests/Audit/CentralAuditAppendMongoTests.cs"
+ ],
+ "outside_allowed": [],
+ "untouched_violations": {
+  "tests/architecture/": [],
+  "services/Diten.CrmService/": [],
+  "services/Diten.SupplyChainService/": [],
+  "services/Diten.ProcurementService/": [],
+  "services/Diten.InventoryService/": [],
+  "services/Diten.PvgService/": [],
+  "services/Diten.Platform/src/": [],
+  "services/Diten.Platform.Common/": [],
+  "services/Diten.Platform.Contracts/": [],
+  "frontend/": []
+ },
+ "abstractions_other_than_field_catalog": [],
+ "diff_check_rc": 0,
+ "diff_check_out": ""
+}

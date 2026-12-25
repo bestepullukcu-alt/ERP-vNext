@@ -20,6 +20,9 @@ public sealed class PreOrderApprovalService
 {
     public const string ChangesRequestedReason = PreOrderApprovalDefaults.ReasonPrefix + "_CHANGES_REQUESTED";
 
+    /// <summary>MOD-0168-FU01 — the reason the rep's withdrawal cancels the workflow task with (its outcome comes back with it).</summary>
+    public const string WithdrawnReason = PreOrderApprovalDefaults.ReasonPrefix + "_WITHDRAWN";
+
     private readonly PreOrderContext _c;
     private readonly IPreOrderApprovalLinkRepository _links;
     private readonly IPreOrderLineManagerReader _managers;
@@ -208,12 +211,9 @@ public sealed class PreOrderApprovalService
             order.Approval.DecidedAt = at;
             order.Approval.Reason = reason;
             order.Approval.Channel = channel;
-            if (decision == PreOrderDecisions.RequestChanges && order.Signature is not null)
+            if (decision == PreOrderDecisions.RequestChanges)
             {
-                // B0a (MOD-0168 §21): which signature was removed (content id + the signer's name, never the image)
-                var cleared = PreOrderChanges.SignatureClearedPayload(order.Signature);
-                order.Signature = null; // D2: the pharmacist signs the changed order again
-                PreOrderStateMachine.Append(order, PreOrderEventTypes.SignatureCleared, by, at, cleared);
+                ClearSignature(order, by, at);
             }
 
             if (await _c.SaveAsync(order, expected, ct))
@@ -247,10 +247,168 @@ public sealed class PreOrderApprovalService
         return false;
     }
 
+    /// <summary>What <see cref="ApplyWithdrawalAsync"/> found.</summary>
+    private enum Withdrawal
+    {
+        Applied,
+
+        /// <summary>The submission no longer waits (decided, or withdrawn by the outcome event first): nothing was written.</summary>
+        NotPending,
+
+        /// <summary>Another approval round started meanwhile: its workflow task is still open, nothing was written.</summary>
+        NewRound,
+
+        /// <summary>The order kept changing: nothing was written.</summary>
+        Stale
+    }
+
+    /// <summary>
+    /// MOD-0168-FU01 §4.4 6–7a: the caller (the owner, checked by the handler) takes the waiting submission back — the workflow
+    /// task is cancelled first (nothing is written when that is refused), then the order becomes a draft. A round that started
+    /// in between is cancelled too (two turns at most).
+    /// </summary>
+    public async Task<(PreOrder? Order, Response<PreOrderDto>? Refusal)> WithdrawAsync(PreOrder order, CancellationToken ct)
+    {
+        for (var turn = 0; turn < 2; turn++)
+        {
+            if (order.Approval?.WorkflowInstanceId is { } instanceId && await CancelRoundAsync(order, instanceId, ct) is { } refusal)
+            {
+                return (null, refusal);
+            }
+
+            var (result, latest) = await ApplyWithdrawalAsync(order, _c.Now, ct);
+            switch (result)
+            {
+                case Withdrawal.Applied:
+                    return (latest, null);
+                case Withdrawal.NotPending:
+                    // the outcome of our own cancellation may have landed first (event / reconcile): that is this withdrawal
+                    var now = await _c.Orders.GetByIdAsync(order.TenantId, order.Id, ct);
+                    return now is { Status: PreOrderStatuses.Draft } && now.Events.Any(e => IsWithdrawalOf(e, order.SubmissionNo))
+                        ? (now, null)
+                        : (null, AlreadyDecided());
+                case Withdrawal.NewRound:
+                    order = latest!;
+                    continue;
+                default:
+                    return (null, PreOrderResults.Stale<PreOrderDto>());
+            }
+        }
+
+        return (null, PreOrderResults.Stale<PreOrderDto>());
+    }
+
+    /// <summary>The Platform step: null = the round's task is cancelled (now, or by an earlier call that did not reach the
+    /// order); else the refusal, with the order untouched.</summary>
+    private async Task<Response<PreOrderDto>?> CancelRoundAsync(PreOrder order, Guid instanceId, CancellationToken ct)
+    {
+        if (await _workflow.GetTasksAsync([instanceId], ct) is not { } all)
+        {
+            return PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.WorkflowUnavailable, "The approval workflow could not be reached.", 503);
+        }
+
+        var tasks = all.Where(t => t.WorkflowInstanceId == instanceId).ToList();
+        if (tasks.FirstOrDefault(t => t.IsOpen) is not { } open)
+        {
+            var last = tasks.Where(t => !string.IsNullOrWhiteSpace(t.ActionedBy)).OrderByDescending(t => t.CompletedAt ?? DateTimeOffset.MinValue).FirstOrDefault();
+            return last is { Status: "Cancelled" } && IsWithdrawal(order, last.ActionedBy, last.ActionReasonCode) ? null : AlreadyDecided();
+        }
+
+        if (open.Status == "Escalated")
+        {
+            return NotPossible(); // Platform's cancel refuses an escalated task
+        }
+
+        var outcome = await _workflow.CancelTaskAsync(open.TaskId, _c.CallerText!, WithdrawnReason,
+            $"{PreOrderApprovalDefaults.ObjectType}:{order.Id:D}:{order.SubmissionNo}:withdraw", ct);
+        return outcome switch
+        {
+            ClaimWorkflowCallOutcome.Ok => null,
+            ClaimWorkflowCallOutcome.Forbidden => PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.WithdrawForbidden,
+                "You are not allowed to cancel the approval task.", 403),
+            ClaimWorkflowCallOutcome.NotFound => AlreadyDecided(),
+            ClaimWorkflowCallOutcome.Rejected => NotPossible(),
+            _ => PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.WorkflowUnavailable, "The approval workflow could not be reached.", 503)
+        };
+    }
+
+    /// <summary>
+    /// The ONE place a withdrawal changes the order: pending → draft, the signature cleared like a change request (K-FC-11),
+    /// every live link dead. The approval block stays as it is (a withdrawal is no decision) and nobody is mailed (K-PO-3).
+    /// </summary>
+    private async Task<(Withdrawal Result, PreOrder? Order)> ApplyWithdrawalAsync(PreOrder order, DateTimeOffset at, CancellationToken ct)
+    {
+        var (submissionNo, round) = (order.SubmissionNo, order.Approval?.WorkflowInstanceId);
+        for (var attempt = 0; attempt < 2; attempt++)
+        {
+            if (order.SubmissionNo != submissionNo)
+            {
+                return (Withdrawal.NotPending, null);
+            }
+
+            var expected = order.Version;
+            var by = order.Rep.UserId.ToString("D");
+            if (order.Status == PreOrderStatuses.PendingApproval && order.Approval?.WorkflowInstanceId != round)
+            {
+                return (Withdrawal.NewRound, order);
+            }
+
+            if (!PreOrderStateMachine.TryApply(order, PreOrderStateMachine.Actions.Withdraw, PreOrderEventTypes.Withdrawn, by, at,
+                    new Dictionary<string, string?> { ["channel"] = PreOrderApprovalChannels.Rep, ["submissionNo"] = submissionNo.ToString() }))
+            {
+                return (Withdrawal.NotPending, null);
+            }
+
+            ClearSignature(order, by, at);
+            if (await _c.SaveAsync(order, expected, ct))
+            {
+                await _links.SupersedeAsync(order.TenantId, order.Id, at, ct);
+                return (Withdrawal.Applied, order);
+            }
+
+            if (await _c.Orders.GetByIdAsync(order.TenantId, order.Id, ct) is not { } fresh)
+            {
+                return (Withdrawal.NotPending, null);
+            }
+
+            order = fresh;
+        }
+
+        return (Withdrawal.Stale, null);
+    }
+
+    /// <summary>The order goes back to the rep: the pharmacist signs it again (D2). B0a (MOD-0168 §21): which signature was
+    /// removed (content id + the signer's name, never the image).</summary>
+    private static void ClearSignature(PreOrder order, string? by, DateTimeOffset at)
+    {
+        if (order.Signature is null)
+        {
+            return;
+        }
+
+        var cleared = PreOrderChanges.SignatureClearedPayload(order.Signature);
+        order.Signature = null;
+        PreOrderStateMachine.Append(order, PreOrderEventTypes.SignatureCleared, by, at, cleared);
+    }
+
+    /// <summary>The rep's own cancellation with the withdrawal reason — someone else's cancel is not one (K-PO-6 c).</summary>
+    private static bool IsWithdrawal(PreOrder order, string? actionedBy, string? reasonCode)
+        => reasonCode == WithdrawnReason && Guid.TryParse(actionedBy, out var by) && by == order.Rep.UserId;
+
+    private static bool IsWithdrawalOf(PreOrderEvent e, int submissionNo)
+        => e.Type == PreOrderEventTypes.Withdrawn && e.Payload.GetValueOrDefault("submissionNo") == submissionNo.ToString();
+
+    private static Response<PreOrderDto> AlreadyDecided()
+        => PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.AlreadyDecided, "The approval was already decided.", 409);
+
+    private static Response<PreOrderDto> NotPossible()
+        => PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.WithdrawNotPossible, "The approval task cannot be cancelled now.", 409);
+
     /// <summary>
     /// MOD-0023's completion (event or reconcile): bound to the order's CURRENT submission by the instance id; an approval
     /// is applied only with a known approver who is not the rep (the SoD is never skipped); a rejection whose reason is
-    /// the change-request code is a change request; a cancelled / timed-out round sends the order back to draft.
+    /// the change-request code is a change request; the rep's own cancellation with the withdrawal reason is the withdrawal
+    /// (MOD-0168-FU01); any other cancelled / timed-out round sends the order back to draft as a change request.
     /// </summary>
     public async Task<ClaimReviewApplyResult> ApplyOutcomeAsync(Guid tenantId, Guid preOrderId, Guid workflowInstanceId, string outcome,
         string? completedBy, string? reasonCode, DateTimeOffset completedAt, CancellationToken ct)
@@ -264,6 +422,13 @@ public sealed class PreOrderApprovalService
         if (order.Status != PreOrderStatuses.PendingApproval)
         {
             return ClaimReviewApplyResult.NoMatchingOpenRound;
+        }
+
+        if (outcome == ClaimReviewOutcomes.Cancelled && IsWithdrawal(order, completedBy, reasonCode))
+        {
+            return (await ApplyWithdrawalAsync(order, completedAt, ct)).Result == Withdrawal.Applied
+                ? ClaimReviewApplyResult.Applied
+                : ClaimReviewApplyResult.NoMatchingOpenRound;
         }
 
         Guid? by = Guid.TryParse(completedBy, out var parsed) ? parsed : null;

@@ -1,0 +1,32 @@
+{
+  "status": "proposal-not-owner-approval",
+  "date": "2026-11-26",
+  "files": [
+    {
+      "external_original": "R4-ACL-FOLLOWUP-PROPOSAL.md",
+      "repository_copy": "PROPOSAL.md",
+      "sha256": "8efaf7ef5d0d1b5ff26e83abec181a3aef46398127e1c50abb4f1c1134eb608b",
+      "bytes": 15369
+    },
+    {
+      "external_original": "R4-ACL-FOLLOWUP-PROPOSAL-ADDENDUM-01.md",
+      "repository_copy": "ADDENDUM-01.md",
+      "sha256": "02cab0f2c366e513b23c44507c208e4c9a13a1f3acedc97a3d98ffd3027d4868",
+      "bytes": 9591
+    },
+    {
+      "external_original": "R4-ACL-FOLLOWUP-PROPOSAL-INDEPENDENT-REVIEW.md",
+      "repository_copy": "INDEPENDENT-REVIEW.md",
+      "sha256": "1a82bada8051bee7f59b218ed5534bcf2c2f88d562e3f39316131362293c9eee",
+      "bytes": 10586
+    },
+    {
+      "external_original": "R4-ACL-FOLLOWUP-PROPOSAL-INDEPENDENT-REVIEW.proof.json",
+      "repository_copy": "INDEPENDENT-REVIEW.proof.json",
+      "sha256": "f1509e2dd90d9c3aadce45feecb586cebaeee30d6eca93f74ab9b090a0b08be3",
+      "bytes": 11345
+    }
+  ],
+  "no_product_change": true,
+  "no_new_runtime": true
+}

@@ -1,0 +1,21 @@
+{
+  "verdict": "UYGUN",
+  "review_kind": "independent narrow document accuracy review; not formal/HIGH pack or dispatch review",
+  "reviewer": "/root/pvg_mod0232_draft_review_17",
+  "requested_profile": "Codex inherited; no override",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "source_commit": "6c60d1648c8fee4038f39bff1b5288fa46702d97",
+  "target_sha256": "eeac098d811fb7c08c27aa25afdbadd10fbbb4656a6af402c8735da37a02e315",
+  "scope": "CASE-CATALOG cells 1..19; conditional future T2-only test brief; other 62 deferred",
+  "actual_execution": 0,
+  "git_mutations": 0,
+  "findings": [],
+  "limits": [
+    "Static source/content review; no compilation, test, runtime, checker or mutation evidence.",
+    "Blueprint XLSX and all 696 ref semantics were not independently examined.",
+    "All 24 working-tree source hashes checked: 23 matched; OLD differs because Root integrated exact author bytes as expected WIP during review. OLD source read via git show at S:path.",
+    "Root's pre-integration 65-pin mismatch0 record is attributed to Root; full Git-blob identity/hash/bytes/LF pin remeasurement not performed by reviewer.",
+    "No READY, pack approval, dispatch, code/test GO, clinical or operational acceptance."
+  ]
+}

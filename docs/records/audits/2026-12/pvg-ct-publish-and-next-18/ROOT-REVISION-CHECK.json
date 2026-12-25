@@ -1,0 +1,10 @@
+{
+  "only_changed_primary_line": [
+    31
+  ],
+  "source_manifest_byte_equal": true,
+  "report_preserves_original_byte_prefix": true,
+  "original_sha256": "171c3f2507f1aef12906dfd68dbd5569de64ec981f095c8be0822182f0dbd7bb",
+  "final_sha256": "b1298587c445fb3f9e9148d156495544accdd1cd07484e235387aa770865d68c",
+  "authorized_revision": "F-01 LOW normalized bulk input dedup wording; no source or scope change"
+}
