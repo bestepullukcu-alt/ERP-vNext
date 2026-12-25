@@ -4,6 +4,7 @@ using Diten.AuthService.Application.Common.Services;
 using Diten.AuthService.Application.DTOs;
 using Diten.AuthService.Application.Features.Auth.Commands;
 using Diten.AuthService.Application.Features.Auth.Services;
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Domain.Entities;
 using MediatR;
 using Microsoft.Extensions.Logging;
@@ -27,6 +28,9 @@ public sealed class LoginCommandHandler : IRequestHandler<LoginCommand, Response
     private readonly IMfaChallengeService _mfaChallengeService;
     private readonly ITenantEffectivePermissionResolver _effectivePermissionResolver;
     private readonly ITenantContext _tenantContext;
+    private readonly ITokenRevocationRepository _tokenRevocations;
+    private readonly ISessionRevocationProbe _probe;
+    private readonly TimeProvider _clock;
     private readonly ILogger<LoginCommandHandler> _logger;
 
     public LoginCommandHandler(
@@ -43,8 +47,14 @@ public sealed class LoginCommandHandler : IRequestHandler<LoginCommand, Response
         IMfaChallengeService mfaChallengeService,
         ITenantEffectivePermissionResolver effectivePermissionResolver,
         ITenantContext tenantContext,
-        ILogger<LoginCommandHandler> logger)
+        ILogger<LoginCommandHandler> logger,
+        ITokenRevocationRepository tokenRevocations,
+        ISessionRevocationProbe probe,
+        TimeProvider clock)
     {
+        _tokenRevocations = tokenRevocations;
+        _probe = probe;
+        _clock = clock;
         _userRepository = userRepository;
         _userRoleRepository = userRoleRepository;
         _roleRepository = roleRepository;
@@ -63,6 +73,8 @@ public sealed class LoginCommandHandler : IRequestHandler<LoginCommand, Response
 
     public async Task<Response<AuthResponse>> Handle(LoginCommand request, CancellationToken ct)
     {
+        // MOD-0360-FU02 DL-1 — the guard compares revocation records with the moment this sign-in began (AC-34).
+        var startedAtUtc = _clock.GetUtcNow().UtcDateTime;
         TenantLoginSettingsSnapshot settings;
         try
         {
@@ -164,16 +176,24 @@ public sealed class LoginCommandHandler : IRequestHandler<LoginCommand, Response
                 challenge.ExpiresAtUtc));
         }
 
-        var success = await HandleLoginSuccess(user, request, settings, ct);
-        return success is null
-            ? InvalidCredentials()
-            : Response<AuthResponse>.Success(success);
+        var (success, verdict) = await HandleLoginSuccess(user, request, settings, startedAtUtc, ct);
+        return success is not null
+            ? Response<AuthResponse>.Success(success)
+            : verdict == IssuedSessionVerdict.PasswordChanged
+                ? InvalidCredentials()
+                : SessionEnded();
     }
 
     /// <summary>WP-USERS-ROLES-CLOSE-FIX1 item 2 (BL-496) — the ONE answer of every sign-in that did not match (no such address, a
     /// platform account at this door, a wrong password, a session undone meanwhile): same sentence, same code.</summary>
     internal static Response<AuthResponse> InvalidCredentials()
         => Response<AuthResponse>.Fail("Invalid email or password.", [new ResponseError(AuthRefusalCodes.InvalidCredentials)], 401);
+
+    /// <summary>MOD-0360-FU02 DL-1 (AC-34, AC-46) — the account's sessions were ended while (or just before) this sign-in ran:
+    /// a revocation record, or the account switched off or deleted meanwhile. 401 with the existing code; signing in again a
+    /// few seconds later works (when the account is still active).</summary>
+    internal static Response<AuthResponse> SessionEnded()
+        => Response<AuthResponse>.Fail("The session was ended. Please sign in again.", [new ResponseError(AuthRefusalCodes.SessionEnded)], 401);
 
     // FIX3 item 4 — every row the door writes WITHOUT a user goes through one budget; a dropped row is said in the log (the
     // first of a window, and how many the last window dropped), so a real settings fault never goes unseen.
@@ -197,9 +217,14 @@ public sealed class LoginCommandHandler : IRequestHandler<LoginCommand, Response
     }
 
     // BL-529 — null when the account's password changed while this sign-in ran (an administrator's reset): the token it
-    // wrote is revoked again and the caller answers exactly as for a wrong password.
-    private async Task<AuthResponse?> HandleLoginSuccess(User user, LoginCommand request, TenantLoginSettingsSnapshot settings, CancellationToken ct)
+    // wrote is revoked again and the caller answers exactly as for a wrong password. MOD-0360-FU02 DL-1 — also null when
+    // the account was switched off / deleted meanwhile or a revocation record was written since the sign-in began (the
+    // verdict says which).
+    private async Task<(AuthResponse? Response, IssuedSessionVerdict Verdict)> HandleLoginSuccess(
+        User user, LoginCommand request, TenantLoginSettingsSnapshot settings, DateTime startedAtUtc, CancellationToken ct)
     {
+        await _probe.ReachedAsync(SessionRevocationProbePoint.IssuerAfterAccountRead, _tenantContext.TenantId, user.Id, ct);
+
         var roleValues = await _userRoleRepository.GetRolesByUserAsync(user.Id, _tenantContext.TenantId, ct);
         var roles = roleValues?
             .Where(x => !string.IsNullOrWhiteSpace(x))
@@ -230,7 +255,10 @@ public sealed class LoginCommandHandler : IRequestHandler<LoginCommand, Response
             rolePermissions,
             ct);
 
-        var accessToken = _tokenService.GenerateAccessToken(user, roles, permissions, settings.SessionTimeoutMinutes);
+        // MOD-0360-FU02 DL-1 (AC-3) — the access token names its session (sid) and the second it was issued in (iat).
+        var sessionId = Guid.NewGuid();
+        var accessToken = _tokenService.GenerateTenantSessionAccessToken(
+            user, roles, permissions, settings.SessionTimeoutMinutes, sessionId, _clock.GetUtcNow());
         var refreshTokenStr = _tokenService.GenerateRefreshToken();
         var refreshTokenHash = _refreshTokenHasher.Hash(refreshTokenStr);
         var refreshExpiresAt = DateTime.UtcNow.AddDays(request.RememberMe ? 30 : settings.RefreshTokenLifetimeDays);
@@ -242,15 +270,25 @@ public sealed class LoginCommandHandler : IRequestHandler<LoginCommand, Response
             request.RequestIp,
             _tenantContext.TenantId,
             TenantActorType,
-            request.UserAgent);
+            request.UserAgent,
+            sessionId);
         // BL-529 FIX3 — the session is bound to the password it was opened with (SessionPasswordBinding).
         SessionPasswordBinding.Bind(refreshToken, _refreshTokenHasher, user);
         await _refreshTokenRepository.CreateAsync(refreshToken, ct);
 
-        if (!await IssuedSessionGuard.StillValidAsync(_userRepository, _refreshTokenRepository, user.Id, _tenantContext.TenantId, user.PasswordHash, refreshTokenStr, ct))
+        await _probe.ReachedAsync(SessionRevocationProbePoint.IssuerBeforeGuard, _tenantContext.TenantId, user.Id, ct);
+        var verdict = await IssuedSessionGuard.StillValidAsync(
+            _userRepository,
+            _refreshTokenRepository,
+            _tokenRevocations,
+            new TenantSessionIssue(user.Id, _tenantContext.TenantId, sessionId, user.PasswordHash, refreshTokenStr, startedAtUtc),
+            ct);
+        if (verdict != IssuedSessionVerdict.Valid)
         {
-            await _authAuditService.WriteAsync("tenant_login_session_revoked_by_reset", user.Id, _tenantContext.TenantId, "{}", ct);
-            return null;
+            await _authAuditService.WriteAsync(
+                verdict == IssuedSessionVerdict.PasswordChanged ? "tenant_login_session_revoked_by_reset" : "tenant_login_session_revoked_by_revocation",
+                user.Id, _tenantContext.TenantId, "{}", ct);
+            return (null, verdict);
         }
 
         // BL-529 — only the sign-in's own fields (last sign-in, failure count, lockout), never the whole account.
@@ -258,7 +296,7 @@ public sealed class LoginCommandHandler : IRequestHandler<LoginCommand, Response
         await _userRepository.RecordLoginOutcomeAsync(user, _tenantContext.TenantId, ct);
         await _authAuditService.WriteAsync("tenant_login_success", user.Id, _tenantContext.TenantId, "{\"mfa\":false}", ct);
 
-        return new AuthResponse(
+        return (new AuthResponse(
             accessToken,
             refreshTokenStr,
             refreshExpiresAt,
@@ -266,7 +304,7 @@ public sealed class LoginCommandHandler : IRequestHandler<LoginCommand, Response
             // FIX-TENANT-MUSTCHANGEPW — surface the forced-change flag so the Web bridge can route a temp-password
             // tenant user to the change-password page (mirrors the platform login).
             RequiresPasswordChange: user.MustChangePassword
-        );
+        ), IssuedSessionVerdict.Valid);
     }
 
     private async Task<List<Guid>> ResolveRoleIdsAsync(IEnumerable<string> roleNames, Guid tenantId, CancellationToken ct)

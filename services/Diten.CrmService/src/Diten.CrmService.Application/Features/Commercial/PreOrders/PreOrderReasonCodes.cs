@@ -44,6 +44,15 @@ public static class PreOrderErrors
     public const string WorkflowUnavailable = "pre_order_workflow_unavailable";
     public const string WorkflowTemplateMissing = "pre_order_workflow_template_missing";
     public const string StoreUnavailable = "pre_order_store_unavailable";
+    // MOD-0168-FU01 §4.4 — the withdrawal: the workflow refuses this caller (403) / this task now (409)
+    public const string WithdrawForbidden = "pre_order_withdraw_forbidden";
+    public const string WithdrawNotPossible = "pre_order_withdraw_not_possible";
+    // MOD-0168-FU01 §4.3 — the retry key (400 / 422 / 409)
+    public const string IdempotencyKeyInvalid = "pre_order_idempotency_key_invalid";
+    public const string IdempotencyKeyReused = "pre_order_idempotency_key_reused";
+    public const string IdempotencyInProgress = "pre_order_idempotency_in_progress";
+    /// <summary>MOD-0168-FU01 §12 — a picker's <c>page</c> / <c>pageSize</c> outside its limits (refused, never clamped).</summary>
+    public const string PickerQueryInvalid = "pre_order_picker_query_invalid";
 }
 
 public static class PreOrderLimits
@@ -54,6 +63,7 @@ public static class PreOrderLimits
     public const int SignerNameMax = 200;
     public const long SignatureMaxBytes = 10L * 1024 * 1024;
     public const int PageSizeMax = 100;
+    public const int PickerPageSizeDefault = 25;
     public const int ExportMax = 5000;
     public const int PharmacyHistoryMonths = 6;
     public const int PharmacyHistoryMax = 200;

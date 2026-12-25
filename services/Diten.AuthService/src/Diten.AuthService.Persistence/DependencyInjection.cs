@@ -118,6 +118,11 @@ public static class DependencyInjection
         services.AddScoped<ISupplierAccessAuditWriter>(sp => sp.GetRequiredService<SupplierAccessAuditWriter>());
         services.AddScoped<ISupplierAccessAuditReader, SupplierAccessAuditReader>();
         services.AddScoped<ISupplierActorBindingRepository, SupplierActorBindingRepository>();
+        // MOD-0360-FU02 DL-1 — session revocation records (tokenRevocations) and the session access history (trail
+        // auth-oturum-erisim-gecmisi, rows in authAuditLogs). Sequential writes, no transaction (SQ-22).
+        services.AddScoped<ITokenRevocationRepository, TokenRevocationRepository>();
+        services.AddScoped<ISessionAccessAuditWriter, SessionAccessAuditWriter>();
+        services.AddScoped<ISessionAccessAuditReader, SessionAccessAuditReader>();
 
         // Ensure Indexes and Seed Data
         // Note: In a production environment, this might be handled by an initialization service or migration tool.

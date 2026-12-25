@@ -4,6 +4,7 @@ using Diten.AuthService.Application.Common.Services;
 using Diten.AuthService.Application.DTOs;
 using Diten.AuthService.Application.Features.Auth.Commands;
 using Diten.AuthService.Application.Features.Auth.Services;
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Domain.Authorization;
 using Diten.AuthService.Domain.Entities;
 using MediatR;
@@ -30,6 +31,9 @@ public sealed class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCom
     private readonly IRefreshTokenRepository _refreshTokenRepository;
     private readonly ITenantContext _tenantContext;
     private readonly IPlatformAdministratorStatusClient _platformAdministratorStatusClient;
+    private readonly ITokenRevocationRepository _tokenRevocations;
+    private readonly ISessionRevocationProbe _probe;
+    private readonly TimeProvider _clock;
     private readonly ILogger<RefreshTokenCommandHandler> _logger;
 
     public RefreshTokenCommandHandler(
@@ -44,8 +48,14 @@ public sealed class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCom
         IRefreshTokenRepository refreshTokenRepository,
         ITenantContext tenantContext,
         IPlatformAdministratorStatusClient platformAdministratorStatusClient,
-        ILogger<RefreshTokenCommandHandler> logger)
+        ILogger<RefreshTokenCommandHandler> logger,
+        ITokenRevocationRepository tokenRevocations,
+        ISessionRevocationProbe probe,
+        TimeProvider clock)
     {
+        _tokenRevocations = tokenRevocations;
+        _probe = probe;
+        _clock = clock;
         _userRepository = userRepository;
         _userRoleRepository = userRoleRepository;
         _roleRepository = roleRepository;
@@ -62,6 +72,8 @@ public sealed class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCom
 
     public async Task<Response<AuthResponse>> Handle(RefreshTokenCommand request, CancellationToken ct)
     {
+        // MOD-0360-FU02 DL-1 — the guard compares revocation records with the moment this refresh began (AC-34, AC-43).
+        var startedAtUtc = _clock.GetUtcNow().UtcDateTime;
         var existingToken = await _refreshTokenRepository.GetByTokenAsync(request.RefreshToken, ct);
         if (existingToken == null) return Response<AuthResponse>.Fail("Invalid refresh token.", 401);
 
@@ -70,9 +82,11 @@ public sealed class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCom
             // BL-529 FIX3 — a token ended by a password change or an administrator's reset is a stale tab, not a stolen
             // token: it is refused and nothing else happens (ending every session here killed the session the owner had
             // just opened with the new password). Reuse of a "rotated" (or otherwise revoked) token is still a theft signal.
-            if (SessionRevocationReasons.EndedByPasswordChange(existingToken.RevokedReason))
+            // MOD-0360-FU02 DL-1 (AC-33) — the same for every reason an administrator, a lifecycle door or the owner ends a
+            // session for (SessionRevocationReasons.NotTheft): 401 AUTH_SESSION_ENDED, no other session is touched.
+            if (SessionRevocationReasons.IsNotTheft(existingToken.RevokedReason))
             {
-                return Response<AuthResponse>.Fail("The session was ended. Please sign in again.", 401);
+                return SessionEnded();
             }
 
             await _refreshTokenRepository.RevokeAllByUserAsync(existingToken.UserId, existingToken.TenantId, ct);
@@ -115,6 +129,15 @@ public sealed class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCom
         if (_tenantContext.IsResolved && _tenantContext.TenantId != existingToken.TenantId)
         {
             return Response<AuthResponse>.Fail("Request tenant mismatch.", 401);
+        }
+
+        // MOD-0360-FU02 DL-1 (CT technical decision, AC-33 / AC-43) — /api/auth/refresh-token may arrive with no tenant
+        // resolved. The tenant issuer's guard rewrites the rotated key's reason through the tenant-filtered store, so the
+        // context is set to the token's OWN tenant (a resolved context is already that tenant: checked just above). Never
+        // another tenant; the platform actor's refresh does not take this path.
+        if (!_tenantContext.IsResolved && !IsPlatformActor(actorType))
+        {
+            TenantScope.Begin(_tenantContext, existingToken.TenantId);
         }
 
         var user = await _userRepository.GetByIdAndTenantAsync(existingToken.UserId, existingToken.TenantId, ct);
@@ -195,15 +218,32 @@ public sealed class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCom
             await _platformAdministratorStatusClient.MarkLoginAcceptedAsync(user.Email, ct);
         }
 
-        var renewed = await GenerateNewTokens(user, existingToken, actorType, request, ct);
-        return renewed is null
-            ? Response<AuthResponse>.Fail("The session was ended. Please sign in again.", 401)
-            : Response<AuthResponse>.Success(renewed);
+        if (!isPlatformActor)
+        {
+            await _probe.ReachedAsync(SessionRevocationProbePoint.IssuerAfterAccountRead, existingToken.TenantId, user.Id, ct);
+        }
+
+        var (renewed, verdict) = await GenerateNewTokens(user, existingToken, actorType, request, startedAtUtc, ct);
+        if (renewed is not null)
+        {
+            return Response<AuthResponse>.Success(renewed);
+        }
+
+        return verdict is IssuedSessionVerdict.Revoked or IssuedSessionVerdict.AccountEnded
+            ? SessionEnded()
+            : Response<AuthResponse>.Fail("The session was ended. Please sign in again.", 401);
     }
+
+    /// <summary>MOD-0360-FU02 DL-1 (AC-33, AC-34, AC-43) — the session was ended on purpose: the client signs in again.</summary>
+    private static Response<AuthResponse> SessionEnded()
+        => Response<AuthResponse>.Fail("The session was ended. Please sign in again.", [new ResponseError(AuthRefusalCodes.SessionEnded)], 401);
 
     // BL-529 — null when the account's password changed while this refresh ran (an administrator's reset ended every
     // session between the read above and the write below): the token just written is revoked again (IssuedSessionGuard).
-    private async Task<AuthResponse?> GenerateNewTokens(User user, RefreshToken oldToken, string? actorType, RefreshTokenCommand request, CancellationToken ct)
+    // MOD-0360-FU02 DL-1 — for a tenant actor also when the account was switched off / deleted meanwhile or a revocation
+    // record of the user or of this session was written since the refresh began (the verdict says which).
+    private async Task<(AuthResponse? Response, IssuedSessionVerdict Verdict)> GenerateNewTokens(
+        User user, RefreshToken oldToken, string? actorType, RefreshTokenCommand request, DateTime startedAtUtc, CancellationToken ct)
     {
         var tokenTenantId = oldToken.TenantId;
         var roles = await _userRoleRepository.GetRolesByUserAsync(user.Id, tokenTenantId, ct);
@@ -216,6 +256,9 @@ public sealed class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCom
             : await _effectivePermissionResolver.ResolveAsync(tokenTenantId, permissions, ct);
 
         var tenantSettings = isPlatformActor ? null : await _tenantLoginSettingsClient.GetAsync(tokenTenantId, ct);
+        // MOD-0360-FU02 DL-1 (AC-3) — the tenant token names its session (sid = the rotated key's SessionId, carried to the
+        // new key) and the second it was issued in (iat). A key from before session ids gets one now, for both.
+        var sessionId = isPlatformActor || oldToken.SessionId != Guid.Empty ? oldToken.SessionId : Guid.NewGuid();
         var accessToken = isPlatformActor
             ? _tokenService.GeneratePlatformAccessToken(
                 user.Id,
@@ -228,7 +271,8 @@ public sealed class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCom
                 permissions,
                 15,
                 user.MustChangePassword)
-            : _tokenService.GenerateAccessToken(user, roles, effectivePermissions, tenantSettings!.SessionTimeoutMinutes);
+            : _tokenService.GenerateTenantSessionAccessToken(
+                user, roles, effectivePermissions, tenantSettings!.SessionTimeoutMinutes, sessionId, _clock.GetUtcNow());
         var newRefreshTokenStr = _tokenService.GenerateRefreshToken();
         var newRefreshTokenHash = _refreshTokenHasher.Hash(newRefreshTokenStr);
 
@@ -238,7 +282,12 @@ public sealed class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCom
         if (!await _refreshTokenRepository.TryRotateAsync(oldToken.Id, newRefreshTokenHash, request.RequestIp, ct))
         {
             _logger.LogWarning("Refresh refused: the token was revoked while the refresh ran. UserId={UserId}", user.Id);
-            return null;
+            return (null, IssuedSessionVerdict.PasswordChanged);
+        }
+
+        if (!isPlatformActor)
+        {
+            await _probe.ReachedAsync(SessionRevocationProbePoint.IssuerAfterRotation, tokenTenantId, user.Id, ct);
         }
 
         var newRefreshToken = new RefreshToken(
@@ -251,18 +300,37 @@ public sealed class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCom
             tokenTenantId,
             actorType ?? "tenant_user",
             request.UserAgent,
-            oldToken.SessionId,
+            sessionId,
             oldToken.DeviceId);
         newRefreshToken.BindToPassword(oldToken.PasswordFingerprint!); // carried through rotation
         await _refreshTokenRepository.CreateAsync(newRefreshToken, ct);
 
-        if (!await IssuedSessionGuard.StillValidAsync(_userRepository, _refreshTokenRepository, user.Id, tokenTenantId, user.PasswordHash, newRefreshTokenStr, ct))
+        if (isPlatformActor)
         {
-            _logger.LogWarning("Refresh refused: the password changed while it ran. UserId={UserId}", user.Id);
-            return null;
+            // The platform actor's refresh keeps the password-only guard (pack §5: platform callers unchanged).
+            if (!await IssuedSessionGuard.StillValidAsync(_userRepository, _refreshTokenRepository, user.Id, tokenTenantId, user.PasswordHash, newRefreshTokenStr, ct))
+            {
+                _logger.LogWarning("Refresh refused: the password changed while it ran. UserId={UserId}", user.Id);
+                return (null, IssuedSessionVerdict.PasswordChanged);
+            }
+        }
+        else
+        {
+            await _probe.ReachedAsync(SessionRevocationProbePoint.IssuerBeforeGuard, tokenTenantId, user.Id, ct);
+            var verdict = await IssuedSessionGuard.StillValidAsync(
+                _userRepository,
+                _refreshTokenRepository,
+                _tokenRevocations,
+                new TenantSessionIssue(user.Id, tokenTenantId, sessionId, user.PasswordHash, newRefreshTokenStr, startedAtUtc, request.RefreshToken),
+                ct);
+            if (verdict != IssuedSessionVerdict.Valid)
+            {
+                _logger.LogWarning("Refresh refused by the issued-session guard: {Verdict}. UserId={UserId}", verdict, user.Id);
+                return (null, verdict);
+            }
         }
 
-        return new AuthResponse(
+        return (new AuthResponse(
             accessToken,
             newRefreshTokenStr,
             newRefreshToken.ExpiresAt,
@@ -277,7 +345,7 @@ public sealed class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCom
             // FIX-TENANT-MUSTCHANGEPW — applies to BOTH actor types now: the tenant token (re-issued above) also
             // carries the pwd_change_required claim, so a refresh must keep surfacing the requirement until cleared.
             RequiresPasswordChange: user.MustChangePassword
-        );
+        ), IssuedSessionVerdict.Valid);
     }
 
     private static bool IsPlatformActor(string? actorType)

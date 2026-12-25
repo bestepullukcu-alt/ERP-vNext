@@ -1,3 +1,4 @@
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.Roles;
@@ -235,19 +236,22 @@ public sealed class LastStewardPathsTests
     private RevokePermissionCommandHandler RevokePermission(IRecoveryCapabilityGuard guard) => RevokePermission(guard, _world);
 
     private static DeleteUserCommandHandler DeleteUser(IRecoveryCapabilityGuard guard, StewardWorld w, User actor) =>
-        new(w.UserRepository, guard, Tenant(), new Actor(actor.Id), UserAuditForTests.None(), NullLogger<DeleteUserCommandHandler>.Instance);
+        new(w.UserRepository, guard, Tenant(), new Actor(actor.Id), UserAuditForTests.None(), NullLogger<DeleteUserCommandHandler>.Instance,
+            new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(w.Tokens));
 
     private static SetUserActiveStatusCommandHandler SetActive(IRecoveryCapabilityGuard guard, StewardWorld w, User actor) =>
         new(w.UserRepository, w.Tokens, Tenant(), new Actor(actor.Id), UserAuditForTests.None(), new RecordingUserQuotaClient(),
-            guard, NullLogger<SetUserActiveStatusCommandHandler>.Instance);
+            guard, NullLogger<SetUserActiveStatusCommandHandler>.Instance, new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(w.Tokens));
 
     private static UpdateUserCommandHandler UpdateUser(IRecoveryCapabilityGuard guard, StewardWorld w, User actor) =>
         new(w.UserRepository, w.UserRoleRepository, Tenant(), new AccountKindWriter(UserAuditForTests.None()), UserAuditForTests.None(),
-            new RecordingUserQuotaClient(), new Actor(actor.Id), w.Tokens, guard, NullLogger<UpdateUserCommandHandler>.Instance);
+            new RecordingUserQuotaClient(), new Actor(actor.Id), w.Tokens, guard, NullLogger<UpdateUserCommandHandler>.Instance,
+            new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(w.Tokens));
 
     private static RevokeRoleCommandHandler RevokeRole(IRecoveryCapabilityGuard guard, StewardWorld w) =>
         new(w.UserRepository, w.RoleRepository, w.UserRoleRepository, w.Tokens, w.Version, Tenant(), UserAuditForTests.None(),
-            guard, NullLogger<RevokeRoleCommandHandler>.Instance);
+            guard, NullLogger<RevokeRoleCommandHandler>.Instance, ActorForTests.Admin(), new RecordingSessionAccessAudit(),
+            SessionRevocationForTests.Writer(w.Tokens));
 
     private static DeleteRoleCommandHandler DeleteRole(IRecoveryCapabilityGuard guard, StewardWorld w, User actor) =>
         new(w.RoleRepository, w.Version, Tenant(), RoleAuditForTests.Over(new NoLocalAudit()), new Actor(actor.Id), guard,
@@ -255,7 +259,8 @@ public sealed class LastStewardPathsTests
 
     private static RevokePermissionCommandHandler RevokePermission(IRecoveryCapabilityGuard guard, StewardWorld w) =>
         new(w.RoleRepository, w.RolePermissionRepository, w.UserRoleRepository, w.UserRepository, w.Tokens, w.Version, Tenant(),
-            new StewardWorld.Catalog(), RoleAuditForTests.Over(new NoLocalAudit()), guard);
+            new StewardWorld.Catalog(), RoleAuditForTests.Over(new NoLocalAudit()), guard, ActorForTests.Admin(), new RecordingSessionAccessAudit(),
+            SessionRevocationForTests.Writer(w.Tokens), NoSessionRevocationProbe.Instance, NullLogger<RevokePermissionCommandHandler>.Instance);
 
     private static ITenantContext Tenant()
     {

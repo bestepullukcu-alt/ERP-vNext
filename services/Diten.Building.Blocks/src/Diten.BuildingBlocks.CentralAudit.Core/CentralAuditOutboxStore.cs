@@ -11,7 +11,10 @@ namespace Diten.BuildingBlocks.CentralAudit;
 /// </summary>
 public interface ICentralAuditOutboxStore
 {
-    /// <summary>Writes the row inside the caller's Mongo transaction; a second call for the same id in it is a no-op.</summary>
+    /// <summary>
+    /// Writes the row inside the caller's Mongo transaction; a second call for the same id is a no-op, except that the Mongo
+    /// store merges a later call's changed-field names into the row (MOD-0021-FU03 DL-3).
+    /// </summary>
     Task InsertInTransactionAsync(IClientSessionHandle session, CentralAuditOutboxRecord record, CancellationToken ct);
 
     /// <summary>Writes the row outside any transaction (the command had none); a second call for the same id is a no-op.</summary>
@@ -82,12 +85,55 @@ public sealed class MongoCentralAuditOutboxStore : ICentralAuditOutboxStore
     {
         // Read-then-insert, not insert-and-catch: a duplicate-key error inside a transaction aborts the whole transaction,
         // and a command that enlists twice (two postings under one command) must not abort its own business write.
-        if (await _collection.Find(session, x => x.Id == record.Id).AnyAsync(ct))
+        var existing = await _collection.Find(session, x => x.Id == record.Id).FirstOrDefaultAsync(ct);
+        if (existing is null)
+        {
+            await _collection.InsertOneAsync(session, record, cancellationToken: ct);
+            return;
+        }
+
+        // A later transaction of the same command without names writes nothing (as before).
+        if (record.ChangedFields is not { Count: > 0 } added)
         {
             return;
         }
 
-        await _collection.InsertOneAsync(session, record, cancellationToken: ct);
+        await MergeChangedFieldsAsync(session, existing, added, ct);
+    }
+
+    /// <summary>
+    /// MOD-0021-FU03 DL-3 (§8 "multi-transaction command", AC-34) — a later transaction of the same command adds its names to
+    /// the row: old ∪ new, unique, ordinal-sorted, ONE <c>$set</c> in the same session (no <c>$addToSet</c>: it does not sort),
+    /// so an aborted transaction takes its merge with it. A V1 row becomes <see cref="CentralAuditOutboxStatus.AwaitingCommandV2"/>.
+    /// Only a row still awaiting its command is merged into: a released, delivered, refused or abandoned row is never reopened —
+    /// the exception fails this transaction (and the command), as does a merged list over the limit. Messages carry no name.
+    /// </summary>
+    private async Task MergeChangedFieldsAsync(IClientSessionHandle session, CentralAuditOutboxRecord existing, List<string> added, CancellationToken ct)
+    {
+        var merged = (existing.ChangedFields ?? [])
+            .Concat(added)
+            .Distinct(StringComparer.Ordinal)
+            .Order(StringComparer.Ordinal)
+            .ToList();
+        if (merged.Count > CentralAuditChangedFields.MaxNames)
+        {
+            throw new InvalidOperationException(
+                $"CentralAuditChangedFieldsTooMany: the command's transactions name more than {CentralAuditChangedFields.MaxNames} changed fields; this transaction is not committed.");
+        }
+
+        var result = await _collection.UpdateOneAsync(
+            session,
+            x => x.Id == existing.Id
+                 && (x.Status == CentralAuditOutboxStatus.AwaitingCommand || x.Status == CentralAuditOutboxStatus.AwaitingCommandV2),
+            Builders<CentralAuditOutboxRecord>.Update
+                .Set(x => x.ChangedFields, merged)
+                .Set(x => x.Status, CentralAuditOutboxStatus.AwaitingCommandV2),
+            cancellationToken: ct);
+        if (result.MatchedCount != 1)
+        {
+            throw new InvalidOperationException(
+                "CentralAuditChangedFieldsMergeRefused: the command's event row is no longer awaiting its command (released, delivered, refused or abandoned); it is never reopened and this transaction is not committed.");
+        }
     }
 
     public async Task InsertAsync(CentralAuditOutboxRecord record, CancellationToken ct)

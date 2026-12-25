@@ -1,6 +1,7 @@
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.Users.Commands;
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Application.Features.Users.Services;
 using MediatR;
 using Microsoft.Extensions.Logging;
@@ -44,6 +45,8 @@ public sealed class DeleteUserCommandHandler : IRequestHandler<DeleteUserCommand
     private readonly ITenantContext _tenantContext;
     private readonly ICurrentUserAccessor _currentUser;
     private readonly IUserAuditRecorder _audit;
+    private readonly ISessionAccessAuditWriter _sessionAudit;
+    private readonly ISessionRevocationWriter _sessionRevocations;
     private readonly ILogger<DeleteUserCommandHandler> _logger;
 
     public DeleteUserCommandHandler(
@@ -52,8 +55,12 @@ public sealed class DeleteUserCommandHandler : IRequestHandler<DeleteUserCommand
         ITenantContext tenantContext,
         ICurrentUserAccessor currentUser,
         IUserAuditRecorder audit,
-        ILogger<DeleteUserCommandHandler> logger)
+        ILogger<DeleteUserCommandHandler> logger,
+        ISessionAccessAuditWriter sessionAudit,
+        ISessionRevocationWriter sessionRevocations)
     {
+        _sessionAudit = sessionAudit;
+        _sessionRevocations = sessionRevocations;
         _userRepository = userRepository;
         _recoveryGuard = recoveryGuard;
         _tenantContext = tenantContext;
@@ -91,14 +98,56 @@ public sealed class DeleteUserCommandHandler : IRequestHandler<DeleteUserCommand
                 409);
         }
 
-        await _userRepository.SoftDeleteAsync(request.Id, tenantId, ct);
+        // MOD-0360-FU02 DL-1 (AC-2, AC-10) — the delete ends the sessions too (it used to leave them refreshing until the next
+        // read of the account), through the sequential flow: the attempt row (this handler's own field, K2: before any write;
+        // unwritable → 503, nothing changes) → the opening "deleted" record → the soft delete → the live keys ended as
+        // "deleted" → closing record → second scan → outcome row.
+        var attemptId = Guid.NewGuid();
+        SessionRevocationRun revocation;
+        try
+        {
+            await _sessionAudit.WriteAttemptOnceAsync(
+                SessionRevocationAuditEvents.UserAttempt(attemptId, tenantId, _currentUser.UserId, request.Id,
+                    SessionRevocationReasons.Deleted, SessionRevocationCommands.DeleteUser), ct);
+            revocation = await _sessionRevocations.OpenAsync(new SessionRevocationStart(
+                attemptId, tenantId, _currentUser.UserId, SessionRevocationReasons.Deleted, SessionRevocationCommands.DeleteUser, [request.Id]), ct);
+        }
+        catch (Exception exception) when (exception is SessionAccessAuditUnavailableException or SessionRevocationUnavailableException)
+        {
+            _logger.LogWarning(exception, "Delete refused before any write: the revocation could not be recorded. Id={Id}", request.Id);
+            return SessionRevocationRefusals.NothingChanged<NoContent>();
+        }
+
+        try
+        {
+            await _userRepository.SoftDeleteAsync(request.Id, tenantId, ct);
+        }
+        catch (Exception exception) when (!(exception is OperationCanceledException && ct.IsCancellationRequested))
+        {
+            // The opening record stays (safe side: the user signs in again); the account is not deleted (pack §13).
+            _logger.LogWarning(exception, "Delete failed after the opening revocation record. Id={Id}", request.Id);
+            return SessionRevocationRefusals.Incomplete<NoContent>();
+        }
+
         _logger.LogInformation("User soft-deleted. Id={Id} TenantId={TenantId}", request.Id, tenantId);
+
+        var sessionsClosed = true;
+        try
+        {
+            await _sessionRevocations.EndSessionsAndCloseAsync(revocation, ct);
+        }
+        catch (SessionRevocationUnavailableException exception)
+        {
+            // The account is deleted and its record stands: the refresh refuses a deleted account anyway (pack §13).
+            _logger.LogWarning(exception, "User deleted; ending the sessions did not complete. Id={Id}", request.Id);
+            sessionsClosed = false;
+        }
         // BL-459 F1 — no quota call: users.max is Platform's live count of Active + Invited users, and a deleted user
         // simply leaves it. (A release here used to give back seats that were never taken.)
 
         // BL-456 — the status the account had when it went (Active / Inactive / Invited): the one fact the row loses.
         await _audit.RecordAsync(UserAuditEvents.Deleted, tenantId, request.Id,
             new Dictionary<string, object?> { ["previousStatus"] = UserLifecycle.StatusOf(target) }, ct);
-        return Response<NoContent>.Success(204);
+        return sessionsClosed ? Response<NoContent>.Success(204) : SessionRevocationRefusals.Incomplete<NoContent>();
     }
 }

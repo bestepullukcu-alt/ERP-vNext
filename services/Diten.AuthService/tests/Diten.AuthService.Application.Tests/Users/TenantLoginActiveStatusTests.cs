@@ -1,3 +1,5 @@
+using Diten.AuthService.Application.Tests.Testing;
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Authorization;
 using Diten.AuthService.Application.Common.Interfaces;
@@ -139,7 +141,10 @@ public sealed class TenantLoginActiveStatusTests
             new FakeMfaChallengeService(),
             new PassthroughEffectivePermissionResolver(),
             tenantContext,
-            NullLogger<LoginCommandHandler>.Instance);
+            NullLogger<LoginCommandHandler>.Instance,
+            new InMemoryTokenRevocations(),
+            NoSessionRevocationProbe.Instance,
+            TimeProvider.System);
     }
 
     // ── Fakes ──
@@ -208,6 +213,8 @@ public sealed class TenantLoginActiveStatusTests
         public string GenerateRefreshToken() => "refresh-token";
         public string GenerateAccessToken(User user, IEnumerable<string> roles, IEnumerable<string> permissions) => "access-token";
         public string GenerateAccessToken(User user, IEnumerable<string> roles, IEnumerable<string> permissions, int expiresInMinutes) => "access-token";
+        // MOD-0360-FU02 DL-1 — the tenant issuers mint through the sid/iat member now (mechanical: same token as above).
+        public string GenerateTenantSessionAccessToken(User user, IEnumerable<string> roles, IEnumerable<string> permissions, int expiresInMinutes, Guid sessionId, DateTimeOffset issuedAt) => GenerateAccessToken(user, roles, permissions, expiresInMinutes);
         public string GeneratePlatformAccessToken(Guid userId, string email, string? firstName, string? lastName, Guid tenantId, string actorType, IEnumerable<string> roles, IEnumerable<string> permissions) => throw new NotSupportedException();
         public string GeneratePlatformAccessToken(Guid userId, string email, string? firstName, string? lastName, Guid tenantId, string actorType, IEnumerable<string> roles, IEnumerable<string> permissions, int expiresInMinutes) => throw new NotSupportedException();
         public string GeneratePlatformAccessToken(Guid userId, string email, string? firstName, string? lastName, Guid tenantId, string actorType, IEnumerable<string> roles, IEnumerable<string> permissions, int expiresInMinutes, bool requiresPasswordChange) => throw new NotSupportedException();

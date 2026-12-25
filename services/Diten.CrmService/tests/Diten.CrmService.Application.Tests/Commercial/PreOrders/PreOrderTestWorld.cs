@@ -335,12 +335,34 @@ internal abstract class CopyingStore<T> where T : EntityBase
 
 internal sealed class MemoryPreOrders : CopyingStore<PreOrder>, IPreOrderRepository
 {
-    public Task InsertAsync(PreOrder order, CancellationToken cancellationToken) => Add(order);
+    /// <summary>MOD-0168-FU01 — like the unique index: one order per tenant + user + endpoint + key.</summary>
+    public async Task<bool> InsertAsync(PreOrder order, CancellationToken cancellationToken)
+    {
+        if (order.Idempotency is { } i && await FindByIdempotencyKeyAsync(order.TenantId, i.UserId, i.Endpoint, i.Key, cancellationToken) is not null)
+        {
+            return false;
+        }
+
+        await Add(order);
+        return true;
+    }
+
+    public Task<PreOrder?> FindByIdempotencyKeyAsync(Guid tenantId, Guid userId, string endpoint, string key, CancellationToken cancellationToken)
+        => Task.FromResult(Live(tenantId).FirstOrDefault(o => o.Idempotency is { } i && i.UserId == userId && i.Endpoint == endpoint && i.Key == key));
 
     public Task<PreOrder?> GetByIdAsync(Guid tenantId, Guid id, CancellationToken cancellationToken)
         => Task.FromResult(Live(tenantId).FirstOrDefault(x => x.Id == id));
 
-    public Task<bool> ReplaceAsync(PreOrder order, int expectedVersion, CancellationToken cancellationToken) => Replace(order, expectedVersion);
+    /// <summary>MOD-0168-FU01 — what someone else does right before the next save (it runs once).</summary>
+    public Action? BeforeNextReplace { get; set; }
+
+    public Task<bool> ReplaceAsync(PreOrder order, int expectedVersion, CancellationToken cancellationToken)
+    {
+        var other = BeforeNextReplace;
+        BeforeNextReplace = null;
+        other?.Invoke();
+        return Replace(order, expectedVersion);
+    }
 
     public Task<IReadOnlyList<(Guid TenantId, Guid Id)>> ListDueTransmissionRetriesAsync(long nowTicks, int take, CancellationToken cancellationToken)
         => Task.FromResult<IReadOnlyList<(Guid, Guid)>>(Store

@@ -235,6 +235,9 @@
   <data name="Ev_changes_requested" xml:space="preserve">
     <value>Запрошены изменения</value>
   </data>
+  <data name="Ev_withdrawn" xml:space="preserve">
+    <value>Представитель отозвал с согласования</value>
+  </data>
   <data name="Ev_transmission_attempted" xml:space="preserve">
     <value>Передача дистрибьютору</value>
   </data>

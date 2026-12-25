@@ -2,6 +2,7 @@ using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.DTOs;
 using Diten.AuthService.Application.Features.Users.Commands;
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Application.Features.Users.Services;
 using MediatR;
 using Microsoft.Extensions.Logging;
@@ -19,6 +20,8 @@ public sealed class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand
     private readonly ICurrentUserAccessor _currentUser;
     private readonly IRefreshTokenRepository _refreshTokens;
     private readonly IRecoveryCapabilityGuard _recoveryGuard;
+    private readonly ISessionAccessAuditWriter _sessionAudit;
+    private readonly ISessionRevocationWriter _sessionRevocations;
     private readonly ILogger<UpdateUserCommandHandler> _logger;
 
     public UpdateUserCommandHandler(
@@ -31,8 +34,12 @@ public sealed class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand
         ICurrentUserAccessor currentUser,
         IRefreshTokenRepository refreshTokens,
         IRecoveryCapabilityGuard recoveryGuard,
-        ILogger<UpdateUserCommandHandler> logger)
+        ILogger<UpdateUserCommandHandler> logger,
+        ISessionAccessAuditWriter sessionAudit,
+        ISessionRevocationWriter sessionRevocations)
     {
+        _sessionAudit = sessionAudit;
+        _sessionRevocations = sessionRevocations;
         _recoveryGuard = recoveryGuard;
         _userRepository = userRepository;
         _userRoleRepository = userRoleRepository;
@@ -118,6 +125,30 @@ public sealed class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand
         var wasActive = user.IsActive;
         if (wasActive != isActive) changedFields.Add("isActive");
 
+        // MOD-0360-FU02 DL-1 (AC-2, AC-10) — ONLY the active → inactive switch of the form takes the sequential flow (attempt
+        // row through this handler's own field before any write, K2 → opening record → the account write → keys ended as
+        // "deactivated" → closing record → second scan → outcome row). The profile, kind and activation paths are unchanged
+        // (path b; the command stays in "## K2 borcu" — FU-K).
+        SessionRevocationRun? revocation = null;
+        if (wasActive && !isActive)
+        {
+            var attemptId = Guid.NewGuid();
+            try
+            {
+                await _sessionAudit.WriteAttemptOnceAsync(
+                    SessionRevocationAuditEvents.UserAttempt(attemptId, _tenantContext.TenantId, _currentUser.UserId, user.Id,
+                        SessionRevocationReasons.Deactivated, SessionRevocationCommands.UpdateUser), ct);
+                revocation = await _sessionRevocations.OpenAsync(new SessionRevocationStart(
+                    attemptId, _tenantContext.TenantId, _currentUser.UserId, SessionRevocationReasons.Deactivated,
+                    SessionRevocationCommands.UpdateUser, [user.Id]), ct);
+            }
+            catch (Exception exception) when (exception is SessionAccessAuditUnavailableException or SessionRevocationUnavailableException)
+            {
+                _logger.LogWarning(exception, "Update with deactivation refused before any write: the revocation could not be recorded. UserId={UserId}", user.Id);
+                return SessionRevocationRefusals.NothingChanged<UserDto>();
+            }
+        }
+
         var state = _userRepository.CaptureState(user);
         user.UpdateProfile(request.FirstName, request.LastName);
         // BL-529 FIX3 — the administrator's mark moves only on a REAL switch. A pending invitation is inactive by nature:
@@ -128,12 +159,31 @@ public sealed class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand
 
         // BL-529 FIX3 — only the fields the form changed (profile, switch, kind), never a whole-document write from the copy
         // read above (which put back a password an administrator's reset replaced meanwhile).
-        await _userRepository.TryWriteChangesAsync(user, state, _tenantContext.TenantId, UserWriteCondition.None, ct);
-        if (wasActive && !isActive)
+        try
+        {
+            await _userRepository.TryWriteChangesAsync(user, state, _tenantContext.TenantId, UserWriteCondition.None, ct);
+        }
+        catch (Exception exception) when (revocation is not null && !(exception is OperationCanceledException && ct.IsCancellationRequested))
+        {
+            // The opening record stays (safe side: the user signs in again); the account stays as it was (pack §13).
+            _logger.LogWarning(exception, "Update with deactivation failed after the opening revocation record. UserId={UserId}", user.Id);
+            return SessionRevocationRefusals.Incomplete<UserDto>();
+        }
+
+        var sessionsClosed = true;
+        if (revocation is not null)
         {
             // Deactivation through the form ends the sessions too — the kebab's disable already did; a deactivated user
-            // who could keep working until the token expired was a hole the form left open.
-            await _refreshTokens.RevokeAllByUserAsync(user.Id, _tenantContext.TenantId, ct);
+            // who could keep working until the token expired was a hole the form left open. MOD-0360-FU02 — with the reason.
+            try
+            {
+                await _sessionRevocations.EndSessionsAndCloseAsync(revocation, ct);
+            }
+            catch (SessionRevocationUnavailableException exception)
+            {
+                _logger.LogWarning(exception, "Update with deactivation written; ending the sessions did not complete. UserId={UserId}", user.Id);
+                sessionsClosed = false;
+            }
         }
         if (kindChange is not null)
         {
@@ -155,6 +205,12 @@ public sealed class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand
                     ["isActive"] = user.IsActive,
                     ["correlationId"] = request.CorrelationId
                 }, ct);
+        }
+
+        if (!sessionsClosed)
+        {
+            // A step after the account write failed: the account is off and its record stands; a retry ends the keys.
+            return SessionRevocationRefusals.Incomplete<UserDto>();
         }
 
         var roles = await _userRoleRepository.GetRolesByUserAsync(user.Id, _tenantContext.TenantId, ct);

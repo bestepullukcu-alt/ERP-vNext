@@ -199,6 +199,24 @@
   <data name="Rule.pre_order_store_unavailable" xml:space="preserve">
     <value>تعذّر حفظ الملف. حاول مرة أخرى بعد قليل.</value>
   </data>
+  <data name="Rule.pre_order_picker_query_invalid" xml:space="preserve">
+    <value>الصفحة أو حجم الصفحة غير صالح.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_invalid" xml:space="preserve">
+    <value>مفتاح الطلب غير صالح.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_reused" xml:space="preserve">
+    <value>سبق استخدام هذا المفتاح لطلب آخر.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_in_progress" xml:space="preserve">
+    <value>لا يزال الطلب نفسه قيد المعالجة. حاول مرة أخرى بعد قليل.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_forbidden" xml:space="preserve">
+    <value>ليست لديك صلاحية سحب هذا الطلب المسبق من الموافقة.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_not_possible" xml:space="preserve">
+    <value>لا يمكن سحب هذا الطلب المسبق من الموافقة حاليًا.</value>
+  </data>
   <data name="Rule.pricing_request_invalid" xml:space="preserve">
     <value>الطلب غير صالح.</value>
   </data>

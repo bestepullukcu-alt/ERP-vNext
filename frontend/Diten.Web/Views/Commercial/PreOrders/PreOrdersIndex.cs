@@ -25,7 +25,7 @@ public sealed class PreOrdersIndex
         "DepotResponseSaved", "OfQuantity", "St_draft", "St_pending_approval", "St_approved", "St_transmitted", "St_transmission_failed",
         "St_rejected", "St_cancelled", "St_unknown", "Ev_created", "Ev_updated", "Ev_discarded", "Ev_signature_captured",
         "Ev_signature_cleared", "Ev_submitted", "Ev_auto_approved", "Ev_approval_requested", "Ev_approver_unresolved", "Ev_approved",
-        "Ev_rejected", "Ev_changes_requested", "Ev_transmission_attempted", "Ev_transmitted", "Ev_transmission_failed", "Ev_cancelled",
+        "Ev_rejected", "Ev_changes_requested", "Ev_withdrawn", "Ev_transmission_attempted", "Ev_transmitted", "Ev_transmission_failed", "Ev_cancelled",
         "Ev_depot_response_recorded", "Ev_copied_from", "Ev_unknown", "TimelineTitle", "TimelineEmpty", "ReasonLine", "NoteLine",
         "FactCode", "FactDate", "FactPharmacy", "FactDepot", "FactRep", "FactDelivery", "FactSeller", "FactMode", "ModePriced",
         "ModeQuantity", "ColProduct", "ColQty", "ColMf", "ColDiscount", "ColUnitPrice", "ColVat", "ColLineTotal", "ColCombined",
