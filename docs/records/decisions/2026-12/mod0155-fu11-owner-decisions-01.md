@@ -1,9 +1,9 @@
 ---
-status: kayıt — OD-1…OD-12 CT önerileriyle karara bağlandı (2026-12-15); K-FC-4 ("UTC bugün" Faz G'de değişir) öne alındı (2026-12-15); OD-2 için Platform sahibinin XMC-001 izni verildi (2026-12-15), integration-agent görevi OD-2b ile kalktı (2026-12-16); OD-6b ve OD-9 değişikliği 2026-12-16 (aşağıdaki bölümler); bu belge yeni karar vermez, alınmış kararları kayda geçirir
+status: kayıt — OD-1…OD-12 CT önerileriyle karara bağlandı (2026-12-15); K-FC-4 ("UTC bugün" Faz G'de değişir) öne alındı (2026-12-15); OD-2 için Platform sahibinin XMC-001 izni verildi (2026-12-15), integration-agent görevi OD-2b ile kalktı (2026-12-16); OD-6b ve OD-9 değişikliği 2026-12-16, OD-7b 2026-12-25 (aşağıdaki bölümler); bu belge yeni karar vermez, alınmış kararları kayda geçirir
 decided: 2026-12-15
 module: MOD-0155
 work_package: MOD-0155-FU11 (CRM Business Clock (Tenant and Country Time Zone)) — taslak paket `execution/domains/commercial-suite/module-packs/MOD-0155-FU11-crm-business-clock.md`
-decision_ids: OD-1…OD-12 (KARAR 2026-12-15, CT önerisi aynen); K-FC-4 öne alındı (2026-12-15); OD-2b, OD-6b, OD-9 değişikliği (2026-12-16)
+decision_ids: OD-1…OD-12 (KARAR 2026-12-15, CT önerisi aynen); K-FC-4 öne alındı (2026-12-15); OD-2b, OD-6b, OD-9 değişikliği (2026-12-16); OD-7b (2026-12-25)
 parent_record: `docs/records/decisions/2026-12/crm-mobile-faz-c-owner-decisions-01.md` (K-FC-4, satır 35)
 ---
 
@@ -126,3 +126,7 @@ kapısıdır; dağıtım penceresi Bakü 04:00 sonrası yerine 00:00–19:00 UTC
 > kural 00:00 – (24 − E-0 (e)'de canlı ana makinede ölçülen en büyük ülke farkı) UTC'dir; ölçüm tablodan farklı çıkarsa
 > (ör. KZ +6) pencere kısalır ve sahibe sorulur. Sahibin kararı değişmedi.
 
+## OD-7b — iki form yerel günü kullanır (2026-12-25; inceleme c04b7c2a F-26)
+
+Soru: UTC gününü kullanan iki Web formu "bugün"ü nereden alsın (seçenekler: paket OD tablosu, OD-7b)? Sahip (Beste) öneriyi
+(A) kabul etti; karar koordinatör (CT) üzerinden iletildi: «Ziyaret oluşturma ve kanıt istisnası formları yerel günü kullanır.»
