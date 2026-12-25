@@ -326,3 +326,6 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 24. **İzin paketi sürüm 16 (`3f9a2275…`) bağımsız incelemede UYGUN** (25 Aralık). Sahibin ve ikinci kişinin «onayla»sı bekleniyor; ikinci onay yalnız kendi yazısıyla sayılır. DL-4 ayrıca MOD-0024 iznini bekler.
 25. **Windows'ta iki ağır test birlikte ölçüldü** (o sohbetin raporu, 25 Aralık): 106,3 ve 106,1 sn; birlikte en yüksek 5,2 GB (sınır 15); testlerin kendi süresi yaklaşık %14 uzadı; yalnız bilinen 18 kırmızı.
     Derleme önceden yapıldı; aynı anda derleme ve üç koşu ölçülmedi. Üçüncü hattın bellek ölçümü koşulu karşılandı; kalan: hız ölçümü (28 Aralık akşamı), İzin'in iki onayı, sahibin üçüncü hat sözü.
+26. **Üçüncü hat: evet** (sahip «Evet, açılsın», 25 Aralık). İzin, 29 Aralık'ta Windows'ta ayrı bir kod sohbetinde, yalnız deneme verisiyle yazılır. İki işçi sınırına (S-99/S-117) yalnız bu iş için istisnadır; 1, 11 ve 14. kararların İzin'i erteleyen kısmı buna göre değişir.
+    Koşullar: (1) sürüm 16'ya 28 Aralık akşamına dek iki «onayla»; (2) o akşam Çalışan ve Toplantı plandan geride değil; (3) Çalışan bir gün geri kalırsa İzin durur, sunumda prototip; (4) ayrı dal, canlıya açılmaz, 7 Ocak birleştirmesine girmez.
+    Ağır test aynı anda en çok iki. Bu söz sürüm 16'nın «onayla»sı değildir; gerçek kullanım için gün sözü yoktur.
