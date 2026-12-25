@@ -1,3 +1,4 @@
+using Diten.Platform.Application.Features.Leave.Services;
 using Diten.Platform.Common.Persistence;
 using Diten.Platform.Common.Tenancy;
 using Diten.Platform.Domain.Entities.Leave;
@@ -55,4 +56,38 @@ public sealed class LeaveTypeRepository : TenantRepository<LeaveType>, ILeaveTyp
         => includeInactive
             ? ExecutionFilter
             : Builders<LeaveType>.Filter.And(ExecutionFilter, Builders<LeaveType>.Filter.Eq(x => x.IsActive, true));
+}
+
+/// <summary>
+/// MOD-0280-FU02 — recognises the loser of a write race: another writer held the document through every attempt, or the
+/// commit was refused with the driver's transient label. In both cases the transaction was aborted and nothing was written.
+/// </summary>
+public sealed class LeaveWriteConflictDetector : ILeaveWriteConflictDetector
+{
+    private const int WriteConflictCode = 112;
+    private const string TransientLabel = "TransientTransactionError";
+    private const string UnknownCommitLabel = "UnknownTransactionCommitResult";
+
+    public bool IsLostRace(Exception exception, CancellationToken cancellationToken)
+    {
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return false;
+        }
+
+        // Wrapped: the body failed on its last attempt. Only a write conflict is a race; a lost connection carries the same
+        // transient label and stays "not available". Not wrapped: the commit itself was refused.
+        return exception switch
+        {
+            PlatformTransactionUnavailableException { InnerException: MongoException inner }
+                => IsWriteConflict(inner) && !inner.HasErrorLabel(UnknownCommitLabel),
+            MongoException atCommit
+                => atCommit.HasErrorLabel(TransientLabel) && !atCommit.HasErrorLabel(UnknownCommitLabel),
+            _ => false
+        };
+    }
+
+    private static bool IsWriteConflict(MongoException exception)
+        => exception is MongoCommandException { Code: WriteConflictCode }
+            or MongoWriteException { WriteError.Code: WriteConflictCode };
 }
