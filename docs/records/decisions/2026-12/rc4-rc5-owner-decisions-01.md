@@ -2,8 +2,8 @@
 status: kayıt — sahip teyidi bekleyen soru yok
 opened: 2026-12-25
 module: MOD-0156, MOD-0168
-work_package: MOD-0156-FU03 (kuralda varış ülkesi ve distribütör), MOD-0156-FU04 (distribütör fiyat listeleri), MOD-0156-FU05 (distribütörün kendi girişi), MOD-0168-FU02 (satan taraf distribütör) — taslak paketler `execution/domains/commercial-suite/module-packs/` altında
-decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek, S-U, K-DF-8, K-DF-4, S-W, S-X, S-Y, S-Z, S-AA, S-AA ek, K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-5, K-DF-7, S-V, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek, S-BB, S-CC, S-DD, S-X ek (sahip, 2026-12-25)
+work_package: MOD-0156-FU03 (kuralda varış ülkesi ve distribütör), MOD-0156-FU04 (distribütör fiyat listeleri), MOD-0156-FU05 (distribütörün kendi girişi), MOD-0168-FU02 (satan taraf distribütör) — paketler (`ready-for-dev`) `execution/domains/commercial-suite/module-packs/` altında
+decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek, S-U, K-DF-8, K-DF-4, S-W, S-X, S-Y, S-Z, S-AA, S-AA ek, K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-5, K-DF-7, S-V, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek, S-BB, S-CC, S-DD, S-X ek (sahip, 2026-12-25), RFD-1 (sahip, 2026-12-26)
 ---
 
 # RC-4 ve RC-5 — distribütör fiyatı, satan taraf ve iskonto kuralı: ortak karar kaydı (2026-12-25)
@@ -199,16 +199,22 @@ ve FU05 rev 9 (`6155b936`, KOŞULLU, engel yok) içerik için yeni sürüm almaz
 FU05 rev 10, 0168-FU02 rev 9) yalnız künyeyi değiştirir ve bu bölüme bağlanır. Aşağıdakiler ilgili dilimin kod isteminde
 **zorunlu ek ölçüttür**; dilimin kod incelemesi bunları da ölçer ve inceleme kaydındaki satırı kapatır.
 
+**Öncelik:** paketin metniyle ayrıldığı yerde bu notlar geçerlidir; paketler revizyon notlarıyla bu bölüme kendileri bağlanır.
+
+Son dar inceleme (2026-12-26) dört `ready-for-dev` sürümünü de UYGUN buldu: `a7b34452`, `b385a991`, `7243f8b0`, `1cc4a836`. Beş düşük bulgusu
+(FU04 F-1, FU05 F-1 ve F-2, 0168-FU02 F-33 ve F-34) aşağıdaki tabloda ve öncelik cümlesinde karşılandı; paketlerin baytları değişmedi.
+
 | Bulgu | Dilim | Koda yazılacak |
 |---|---|---|
 | FU03 F-1 | FU03 DL-4 | Deneme yanıtındaki `priceSource`, `PreOrderSettings.PriceSource`'tan gelir; ayar kaydı yoksa `own-list`. CRM testi iki değeri de ölçer; sabotaj: yanıtta hep `own-list` dön. |
-| FU03 F-2 | FU03 DL-1 (oluşturma), DL-4 (deneme) | Hesap ya da ilişki okunamazsa iki uç da 503 `pricing_account_data_unavailable` döner, kayıt yapılmaz; 400 `pricing_distributor_invalid`'e çevrilmez. Metni 7 dilde yazılır, test eklenir. FU04'ün kod belirtmediği aynı 503'ler de bu kodu kullanır. |
+| FU03 F-2 | FU04 DL-1 (kodu ve metnini ilk yazan), FU03 DL-1 (oluşturma), DL-4 (deneme) | Hesap ya da ilişki okunamazsa iki uç da 503 `pricing_account_data_unavailable` döner, kayıt yapılmaz; 400 `pricing_distributor_invalid`'e çevrilmez. Metni 7 dilde yazılır, test eklenir. FU04'ün kod belirtmediği aynı 503'ler de bu kodu kullanır. |
 | FU04 tur 5 F-1 | FU04 DL-1 | S-42'nin ortak kod koşusu, yeniden okunan kayıttaki **iki** denetimi (durum ve aynı iş akışının turu) birlikte kaldırır; yalnız biri kalkarsa AC-42 yeşil kalır. |
 | FU05 tur 5 F-1 | FU05 DL-2, DL-7, DL-8 | E-postanın yineleme anahtarı üç parçadan oluşur: olay adı, listenin kimliği, tur ya da hatırlatma sırası (`PreOrderNotifications.cs:34-36` kalıbı). Test: yayım e-postası gitmiş liste geri alınınca geri alma e-postası da gider; iki hatırlatma ve ikinci turun isteği ayrı ayrı gider. Sabotaj: anahtardan olay adını, ayrı koşuda sırayı çıkar. |
-| FU05 tur 5 F-2 | FU05 DL-2, DL-8 | Liste uçlarındaki geçmiş bağ süzgecinin ölçüsü bugünkü satan değil, **listenin `DistributorAccountId`'sidir**: satıcı ondan farklıysa satıcı ve ondan önceki her hesap süzgece girer. Bağdan önceki dönemden kalan ve bizim girdiğimiz liste de gizli kalır (güvenli yön). Görünmeyen listenin e-postasında bağlantı olmaz. Test: üst hesap boşaltıldıktan ve bağ yenilendikten sonra da görünmez. Sabotaj: ölçüyü bugünkü satana çevir. |
+| FU05 tur 5 F-2 | FU05 DL-2, DL-7, DL-8 | DL-7 ve DL-8, DL-2'nin yazdığı **aynı** süzgeç işlevini kullanır; ölçü ikinci kez yazılmaz. Liste uçlarındaki geçmiş bağ süzgecinin ölçüsü bugünkü satan değil, **listenin `DistributorAccountId`'sidir**: satıcı ondan farklıysa satıcı ve ondan önceki her hesap süzgece girer. Bağdan önceki dönemden kalan ve bizim girdiğimiz liste de gizli kalır (güvenli yön). Görünmeyen listenin e-postasında bağlantı olmaz. Test: üst hesap boşaltıldıktan ve bağ yenilendikten sonra da görünmez. Sabotaj: ölçüyü bugünkü satana çevir. |
 | FU05 tur 5 F-3 | FU05 DL-2 | Onarım `PublishedBy` ve `PublishedAt`'i listeden alır; değişiklik kaydının yapanı ve zamanı da odur. Test: onarımı aynı distribütörün ikinci kullanıcısı yapar. Sabotaj: isteği yapanı yaz. |
 | FU05 tur 5 F-4 | FU05 DL-7 | Geçmiş bağ süzgecine takılan listenin distribütör onayı beklemeden yayımlanması **CT teknik kararıdır**, sahip sözü değildir; iki kişilik iç onay sürer. Bilinen sınır: alt distribütörün kendi hesabı olsa da ona sorulmaz. |
 | 0168-FU02 F-29 | 0168-FU02 DL-1 | İmza silindiğinde (422'de ve taslak kaydında) çizim ve imzalayan adı temizlenir, imzayı kaydet düğmesi kapanır; eczacı yeniden çizer (S-Y). Sabotaj: eski çizimi bırak. |
+| 0168-FU02 F-33 | 0168-FU02 DL-1 | F-29'un sınırı: çizim ve ad, depo ya da satır **değiştiği anda** temizlenir. Değişiklikten sonra çizilen yeni imza korunur: imzayı kaydet düğmesi önce taslağı kaydediyorsa, bu kaydın eski imzayı silmesi yeni çizimi temizlemez. Boş çizim ya da boş ad sunucuya hiç gönderilmez. Test: imzalı taslakta depo değişir, yeni imza çizilir, kaydedilir; tek seferde geçer (satır değişikliğiyle de). Sabotaj: kayıttan sonra çizimi koşulsuz temizle. |
 | 0168-FU02 F-30 | 0168-FU02 DL-1 | 422'den sonra önizleme yeniden istenir. Neden, önizleme yanıtından sonra da yeni imzaya kadar görünür ve satanın değiştiğini söyler; metin 7 dilde, resx dosyaları DL-1 kapsamındadır. |
 | 0168-FU02 F-31 | 0168-FU02 DL-3 | Boş ülke kümesi seçici süzgecine ve sipariş denetimine testte **doğrudan** verilir; iki yer de süzgeçsiz okumaz. |
 | 0168-FU02 F-32 | 0168-FU02 DL-1, DL-2 | `PreOrderFu01WithdrawTests` içindeki kapalı liste yeni alanlar ve yeni kod için bilinçli genişletilir. Yeni kod `PreOrderErrors` içinde durur ki Web metin testi görsün. |
