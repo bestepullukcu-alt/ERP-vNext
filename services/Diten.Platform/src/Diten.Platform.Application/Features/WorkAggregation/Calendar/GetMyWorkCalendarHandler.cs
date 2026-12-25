@@ -60,6 +60,12 @@ public sealed class GetMyWorkCalendarHandler : IRequestHandler<GetMyWorkCalendar
 
         var me = _currentUser.UserId;
         var hours = await _workingHours.GetWorkingWindowsAsync(me, from, to, ct);
+        if (hours.ZoneSource == CompanyTimeZoneSource.Unreadable)
+        {
+            // MOD-0024 §23 — every day below would sit on a guessed zone: no feed rather than a quiet fall back.
+            return Response<WorkCalendarDto>.Fail("The time zone could not be read.", 503, correlationId: query.CorrelationId);
+        }
+
         var zone = hours.TimeZone;
         var today = hours.LocalDateOf(DateTimeOffset.UtcNow);
 
