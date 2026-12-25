@@ -271,3 +271,8 @@ Gece sonu durumu (25 Aralık; hepsi okuma ve belge işi, ürün kodu değişmedi
 
 Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82 (inceleyen 53–86,5); iniş sırası taslakta.
 İzin gününün çizelgede görünmesi bu defterde plandaydı; Zaman Çizelgesi raporu İzin canlıya çıktıktan sonrayı öneriyor (sahip kararı).
+
+## Sahip kararları (25 Aralık 2026 ve sonrası)
+
+1. **10 Ocak kapsamı: B2** (sahip «Evet, prototip yeter», 25 Aralık). İzin'in kodu 11 Ocak'tan sonra yazılır; sunumda etiketli prototip gösterilir.
+   Çalışan, Toplantı ve Zaman Çizelgesi B2 kapsamıyla 10 Ocak'a yapılır. Bu söz hiçbir paketin «onayla»sı, kod, push ya da başka modül izni değildir.
