@@ -287,6 +287,7 @@ public sealed class TimeEntryAdminHttpMongoTests : TimeEntryScenario
 
     [Theory]
     [InlineData("Turkey Standard Time")]
+    [InlineData("UTC-11")]
     [InlineData("UTC+3")]
     [InlineData("Europe/Atlantis")]
     [InlineData("")]
@@ -296,6 +297,9 @@ public sealed class TimeEntryAdminHttpMongoTests : TimeEntryScenario
         // can refuse it.
         Assert.True(TimeZoneInfo.TryFindSystemTimeZoneById("Turkey Standard Time", out var windowsZone));
         Assert.False(windowsZone!.HasIanaId);
+        // "UTC-11" is a Windows id too, and is shaped like a zone name: only the IANA rule reaches it.
+        Assert.True(TimeZoneInfo.TryFindSystemTimeZoneById("UTC-11", out var shapedWindowsZone));
+        Assert.False(shapedWindowsZone!.HasIanaId);
 
         var refused = await SetZoneAsync(0, timeZoneId);
 
@@ -339,6 +343,9 @@ public sealed class TimeEntryAdminHttpMongoTests : TimeEntryScenario
     [InlineData("Europe/Minsk")]
     [InlineData("Asia/Tashkent")]
     [InlineData("UTC")]
+    [InlineData("Etc/GMT+3")]
+    [InlineData("America/Argentina/Buenos_Aires")]
+    [InlineData("America/Port-au-Prince")]
     public async Task An_iana_zone_name_is_accepted_and_stored_as_written(string timeZoneId)
     {
         var saved = await SetZoneAsync(0, timeZoneId);
@@ -356,7 +363,8 @@ public sealed class TimeEntryAdminHttpMongoTests : TimeEntryScenario
     [InlineData("europe/madrid")]
     [InlineData("Europe/madrid")]
     [InlineData("utc")]
-    public async Task What_the_runtime_finds_but_iana_does_not_name_is_400_and_the_saved_zone_stays(string timeZoneId)
+    [InlineData("Factory")]
+    public async Task What_the_runtime_finds_but_is_no_place_name_is_400_and_the_saved_zone_stays(string timeZoneId)
     {
         // Accepted first, on purpose: from here on the runtime also finds "europe/madrid".
         var saved = await SetZoneAsync(0, "Europe/Madrid");
@@ -373,6 +381,43 @@ public sealed class TimeEntryAdminHttpMongoTests : TimeEntryScenario
         Assert.Equal(HttpStatusCode.BadRequest, refused.Status);
         Assert.Equal(TimeEntryReasonCodes.TimeZoneInvalid, refused.ReasonCode);
         Assert.Equal("Europe/Madrid", Assert.Single(await CompanyRowsAsync()).TimeZoneId);
+    }
+
+    [Theory]
+    [InlineData("/etc/localtime")]
+    [InlineData("Europe/../localtime")]
+    [InlineData("./Europe/Madrid")]
+    [InlineData("Europe/Madrid/")]
+    [InlineData("Europe//Madrid")]
+    public async Task A_path_shaped_time_zone_id_is_400_and_the_saved_zone_stays(string timeZoneId)
+    {
+        var saved = await SetZoneAsync(0, "Europe/Madrid");
+        Assert.Equal(HttpStatusCode.OK, saved.Status);
+
+        var refused = await SetZoneAsync(saved.Data.GetProperty("version").GetInt32(), timeZoneId);
+
+        Assert.Equal(HttpStatusCode.BadRequest, refused.Status);
+        Assert.Equal(TimeEntryReasonCodes.TimeZoneInvalid, refused.ReasonCode);
+        Assert.Equal("Europe/Madrid", Assert.Single(await CompanyRowsAsync()).TimeZoneId);
+    }
+
+    // Most of these are refused by the lookup too (no such file name), so the answer alone cannot show that they never
+    // reach it. The shape rule's own message, and it being the only failure, does: the rule that looks up did not run.
+    [Theory]
+    [InlineData("/etc/localtime")]
+    [InlineData("Europe/../localtime")]
+    [InlineData("./Europe/Madrid")]
+    [InlineData("Europe/Madrid/")]
+    [InlineData("Europe//Madrid")]
+    public void A_path_shaped_id_is_refused_by_its_shape_before_any_lookup(string timeZoneId)
+    {
+        var request = new SetLegalEntityTimeZoneRequest { TimeZoneId = timeZoneId };
+
+        var failure = Assert.Single(new SetLegalEntityTimeZoneValidator()
+            .Validate(new SetLegalEntityTimeZoneCommand(LegalEntity, request, "test")).Errors);
+
+        Assert.Equal(TimeEntryReasonCodes.TimeZoneInvalid, failure.ErrorCode);
+        Assert.Equal(SetLegalEntityTimeZoneValidator.MalformedMessage, failure.ErrorMessage);
     }
 
     // Measured on the validator: over HTTP a 65-character value is 400 with or without the limit, because no zone has
