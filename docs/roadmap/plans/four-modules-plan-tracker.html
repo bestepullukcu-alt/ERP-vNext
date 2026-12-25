@@ -28,9 +28,10 @@ ol{margin:0;padding-left:22px}li{margin:7px 0}
 </main><script>
 // Güncelleme: yalnız bu bölümdeki veriler değişir.
 const D={
-upd:"Son güncelleme: 25 Aralık 2026, 10:00",
-now:"<b>Şu an:</b> Çalışan paketi onaylandı. İlk kod işinin dalı açıldı, başlatma denetimi sürüyor; kod henüz yazılmadı. Windows'ta kurulum başladı.",
-you:["<b>Bugün:</b> Windows yeniden başlayınca oradaki sohbete \"devam\" yazın. Bitince raporunu bu sohbete yapıştırın.",
+upd:"Son güncelleme: 25 Aralık 2026, 10:15",
+now:"<b>Şu an:</b> Beste, Çalışan paketinde değişiklik istedi: doğum tarihi, kişisel e-posta ve telefon şifreli saklansın. Yeni sürüm yazılıyor, ilk kod işi onu bekliyor. Kod henüz yazılmadı. Windows'ta kurulum sürüyor.",
+you:["<b>Bugün:</b> Şifreli saklama için onayınız. 24 Aralık'ta \"ayrı izin yeterli\" demiştiniz, bu karar değişecek.",
+"<b>Bugün:</b> Windows yeniden başlayınca oradaki sohbete \"devam\" yazın. Bitince raporunu bu sohbete yapıştırın.",
 "<b>Bugün:</b> Beste'ye 4 Ocak'a yetişmesi gereken iki işin mesajını gönderin.",
 "<b>27 Aralık sabahı:</b> Toplantı güvenliği ve başka modüllerdeki küçük izinler. Tek tek soracağım.",
 "<b>27 Aralık:</b> Toplantı kararları. İsterseniz önce Codex'e sorun.",
@@ -38,13 +39,13 @@ you:["<b>Bugün:</b> Windows yeniden başlayınca oradaki sohbete \"devam\" yaz�
 "<b>29 Aralık sabahı:</b> Onay motoru ve servis kimliği paketlerinin onayı. Geciken her gün bitişi bir gün kaydırır.",
 "<b>30 Aralık – 5 Ocak:</b> Kalan paketlerin onayları. Günü gelince soracağım."],
 mod:[["Modül","Yapıldı","Sırada","Durum"],
-["Çalışan","Prototip, paket, iki onay, ilk dört işin metni","İlk kod işi",["run","Başlatılıyor"]],
+["Çalışan","Prototip, paket, ilk dört işin metni","Şifreli saklama için yeni paket sürümü, inceleme, iki onay",["run","Paket yenileniyor"]],
 ["Toplantı","Prototip, karşılaştırma, dört güvenlik işinin metni","Kararlar, sonra güvenlik kodu",["you","Sizi bekliyor"]],
 ["Zaman Çizelgesi","Prototip, paket eki","Yedi karar, sonra kod",["you","Sizi bekliyor"]],
 ["İzin","Prototip, paket","Sunumda prototip, kod 11 Ocak'tan sonra",["wait","Sonra"]]],
 plan:[["İş","Nerede","Tahmini başlangıç","Tahmini bitiş","Gerçek","Durum"],
 ["Windows kurulumu ve ölçümü","Windows","25 Ara","26 Ara","25 Ara –",["run","Sürüyor"]],
-["Çalışan: taslak kayıt","İlk iş Mac, sonrası Windows","27 Ara","29 Ara","",["run","Başlatılıyor"]],
+["Çalışan: taslak kayıt","İlk iş Mac, sonrası Windows","27 Ara","29 Ara","",["run","Paketi bekliyor"]],
 ["Küçük izin ve saat dilimi işleri","Windows","27 Ara","27 Ara","",["wait","Bekliyor"]],
 ["Toplantı güvenliği, dört iş","Windows","27 Ara","28 Ara","",["you","Onayınız gerekli"]],
 ["Onay motoru ve servis kimlikleri","Windows","29 Ara","31 Ara","",["you","Onayınız gerekli"]],
@@ -61,7 +62,7 @@ who:[["Ne","Kim","Nasıl"],
 ["Windows bilgisayarı","Oradaki sohbet","Uzun kod ve test işleri. Metni ben hazırlarım, siz yapıştırırsınız. İki bilgisayarda Remote Control açılırsa doğrudan göndermeyi denerim."],
 ["Her kod işi","Üç ayrı adım","Bir ajan yazar ve test eder, başka bir ajan denetler, sonra ana koda almak için size sorarım."]],
 no:["İzin'in çalışan ekranları. Yalnız prototip gösterilir.","Çalışanları toplu yükleme. Herkes tek tek girilir, ikinci kişi onaylar.","Toplantıda karşı tarafın dolu saatini görme, saat önerme ve Meet bağlantısını sistemin üretmesi.","İzin gününün çizelgede görünmesi."],
-risk:["Onayların gecikmesi. Planda boş gün yok.","Kimlik tarafının işinin 4 Ocak'a yetişmemesi.","Windows'un yavaş ya da sorunlu çıkması.","Yeni takvim ayrıca denetlenmedi, bütün süreler tahmindir."]};
+risk:["Çalışan paketinin yeni sürümü. 27 Aralık sabahına onaylanmazsa bitiş kayar; şifrelemenin ek süresi hesaplanıyor.","Onayların gecikmesi. Planda boş gün yok.","Kimlik tarafının işinin 4 Ocak'a yetişmemesi.","Windows'un yavaş ya da sorunlu çıkması.","Yeni takvim ayrıca denetlenmedi, bütün süreler tahmindir."]};
 const $=i=>document.getElementById(i);$("upd").textContent=D.upd;$("now").innerHTML=D.now;
 for(const k of["you","no","risk"])$(k).innerHTML=D[k].map(x=>`<li>${x}</li>`).join("");
 for(const k of["mod","plan","who"])$(k).innerHTML=D[k].map((r,i)=>"<tr>"+r.map((c,j)=>i?(Array.isArray(c)?`<td class="s ${c[0]}">${c[1]}</td>`:`<td${k=="plan"&&j>1?' class="d"':""}>${c}</td>`):`<th scope="col">${c}</th>`).join("")+"</tr>").join("");

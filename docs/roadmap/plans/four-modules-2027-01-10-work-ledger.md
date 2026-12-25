@@ -291,3 +291,5 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 8. **Windows'taki eski sohbetler** (sahip ekran görüntüsü, 25 Aralık): İzin ve devamsızlık (4 dal), Çalışan kaydı (2), Toplantılar (2). GitHub'a gitmemiş iş kalıp
    kalmadığı bilinmiyor; salt okunur döküm istendi. Döküm gelene dek o klasörler silinmez.
 9. Sahibin izlediği plan sayfası: `four-modules-plan-tracker.html`; her aşamada güncellenir.
+10. **6. madde geçersiz.** Beste'nin yazılı yanıtı onay değil, değişiklik isteğidir (25 Aralık): üç kişisel alan şifreli saklansın, anahtarlı arama özeti, anahtarın yeri ve değişimi,
+    yeni süre; ayrıca canlıda replica set ölçümü ve disk şifrelemesi doğrulaması. Onay satırı iptal edildi, HCM-EMP-DL1 BLOCKED. A-13'ün değişmesi sahibin sözünü bekler.
