@@ -348,3 +348,11 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 38. **Boş hat bırakılmaz** (sahip isteği, 25 Aralık): onay beklenirken Windows sohbetlerine salt okuma ve ölçme verilir. Bugün: Çalışan ve İzin yazılmış kodu yeni paketle karşılaştırır, Toplantılar S28 dalının testlerini koşar. Yeni ürün kodu yazılmaz.
 39. **S28 eksikleri bugün başlar** (sahip «Evet başlasın», 25 Aralık; kapsam F-1…F-7 ve F-9; push, PR, birleştirme ve canlı dahil değil). Windows Toplantılar kulesine iletildi; işçi ayrı görünür sohbet, Sonnet 5.6 high.
 40. **Plandaki gün en geç gündür** (sahip, aynı söz): hat boşsa ve ön koşul tamsa iş öne alınır; onay, kontrol ve kota eşikleri atlanmaz.
+41. **Çalışan paketi sürüm 8, ikinci onay geldi** (25 Aralık, ikinci onaylayanın kendi yazısı). Koşullar: F-60 DL-1 birleşmeden kapanır; DL-1 canlıya çıkmadan A-18, replica set ölçümü, eski kayıt sayımı ve disk şifrelemesinin doğrulanması biter. F-60, DL-1 metni v0.8'e h-3 adımı ve Ek-5 olarak girdi.
+42. **İkinci onaylayan prosedür için genel söz vermedi:** yüksek riskli her pakette sürümü kendisi görür; paketler günde bir kez toplu, bir sayfalık özet ve özetle (sha) gider, yanıt bir iş günü. 7. karar buna göre daralır; İzin sürüm 16 onun yazısını bekler.
+43. **Hesap–kişi bağı** onun tarafında, hedef 4 Ocak: paket 28 Aralık'ta gelir, sahip 30 Aralık'a kadar onaylar, aynı servisteki iki işimiz 30 Aralık'ta ana dalda olur. **MOD-0033-FU05:** Auth satırını onlar alabilir; MDM ucu ve Platform okuyucusunun yazarı yazılı istenir.
+44. **Onay motoru belgeleri alındı** (sahip «Evet AL», Ö-1b): `docs/platform/mod-0023-fu06-restricted-content` @ `d650ced2c`, iki belge, kaynakla birebir aynı, yalnız yerel.
+45. **S28 eksikleri:** sahip Windows'taki sohbette de onayladı; iş orada yürüyor.
+46. **Kota:** cumartesi 22:00'ye kadar hazır işler öne alınır; sonrasında günlük sınır konur (sahip, 25 Aralık).
+47. **Görev Merkezi takvimi ve panosu (kanban) tasarımı plana girdi**, acil değil (sahip, 25 Aralık). Takvim Toplantı'yla ortak bileşendir (`shared/diten-calendar.js`); eski kayıtlar BL-015 ve BL-451. Önce sahibin fikirleri ve prototip; kod dört modülün işini geciktirmez.
+48. **Yazılmış eski kod:** Çalışan `a10fd8fa1` en çok 1,25–3,25 saat, İzin `d2e1878fc` 0,75–1,75 saat kazandırır (kulelerin tahmini). Dallar birleştirilmez, seçili parça alınır.
