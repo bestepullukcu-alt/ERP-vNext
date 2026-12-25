@@ -408,11 +408,12 @@ public sealed class MeetingSeriesAccessSweepMongoTests : IAsyncLifetime
         var attendees = await _attendees.ListByMeetingIdAsync(meetingId);
         var lines = await _agenda.ListByMeetingIdAsync(meetingId);
         var links = await _links.ListBySourceAsync([meetingId]);
+        // Each list is joined on its own: given the three lists themselves, Join would write their type names.
         return string.Join(
             ";",
-            attendees.Select(a => a.UserId).Order(),
-            lines.Select(l => $"{l.Id}:{l.Version}").Order(),
-            links.Select(l => l.Id).Order());
+            string.Join(",", attendees.Select(a => a.UserId).Order()),
+            string.Join(",", lines.Select(l => $"{l.Id}:{l.Version}").Order()),
+            string.Join(",", links.Select(l => l.Id).Order()));
     }
 
     /// <summary>Every document that belongs to the meeting (itself, its attendee rows and lines, the links from or to it) as

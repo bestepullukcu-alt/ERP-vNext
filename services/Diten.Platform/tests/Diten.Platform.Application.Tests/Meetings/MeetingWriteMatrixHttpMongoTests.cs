@@ -209,8 +209,9 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
                 Assert.Equal(followUp.Id, link.TargetRecordId);
             }),
         // The allowed callers are measured on the bridge's own replay (K11): the request's key already resolves to a link, so the
-        // handler answers 200 without entering MOD-0024's create pipeline (which a meeting host does not carry). The refusals
-        // are measured on the real thing: they never reach it.
+        // handler answers 200 without entering MOD-0024's create pipeline. The first call, which does enter it, is measured by
+        // CreateTaskFromMeeting_first_call_creates_one_task_and_links_it_to_the_meeting. The refusals are measured on the real
+        // thing: they never reach the pipeline.
         new("CreateTaskFromMeeting", Key(MeetingPermissions.Update, TaskPermissions.Create),
             async (h, s, caller) => s.Task = await AddBridgeReplayAsync(h, s, caller),
             (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/tasks",
@@ -281,7 +282,8 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
         var scenario = await PrepareAsync(spec, role.User, role.DeletedMeeting);
         // S28 P5 D3 — the stranger, the other tenant and the keyless caller are refused over a meeting that carries made-up
         // personal values (title, description, place, two people's names, the caller's address): none may reach the log or
-        // the answer.
+        // the answer. The keyless caller is stopped by the permission check before anything of the meeting is read, so for
+        // "no key" the only value that could come out is the caller's address: that row measures the address alone.
         var noLeak = roleName is "non-participant with the key" or "other tenant" or "no key";
         if (noLeak)
         {
@@ -521,6 +523,13 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
     {
         _host.SetDisplayName(Organizer, S28Pii.Person);
         _host.SetDisplayName(role.User, S28Pii.Person);
+        // The other tenant's caller is answered out of its own tenant's names, so the same two names are put there too.
+        if (role.Tenant is { } callersTenant)
+        {
+            _host.SetDisplayName(Organizer, S28Pii.Person, callersTenant);
+            _host.SetDisplayName(role.User, S28Pii.Person, callersTenant);
+        }
+
         var meetings = _host.Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings);
         await meetings.UpdateOneAsync(
             m => m.Id == scenario.Meeting.Id,

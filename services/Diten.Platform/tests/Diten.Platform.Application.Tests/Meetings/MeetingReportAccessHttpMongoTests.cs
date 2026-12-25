@@ -7,6 +7,7 @@ using Diten.Platform.Domain.Entities.Organization;
 using Diten.Platform.Domain.Entities.Tasks;
 using Diten.Platform.Domain.Enums.Tasks;
 using Diten.Platform.Infrastructure.Persistence.Schema;
+using MongoDB.Driver;
 using Xunit;
 
 namespace Diten.Platform.Application.Tests.Meetings;
@@ -45,8 +46,11 @@ public sealed class MeetingReportAccessHttpMongoTests : IClassFixture<ReplicaSet
         host.SetDisplayName(Organizer, S28Pii.Person);
         host.SetDisplayName(Attendee, S28Pii.Person);
         var origin = await host.SeedMeetingAsync(Organizer, InPeriod, "Raporlanan toplantı", Attendee);
-        // The meeting the unreadable task now sits on: the reader is not on it.
+        // The meeting the unreadable task now sits on: the reader is not on it. Its title and its place are made-up values.
         var hidden = await host.SeedMeetingAsync(Organizer, InPeriod.AddDays(7), S28Pii.Description);
+        var meetings = host.Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings);
+        await meetings.UpdateOneAsync(m => m.Id == hidden.Id, Builders<Meeting>.Update.Set(m => m.Location, S28Pii.Place));
+        Assert.Equal(S28Pii.Place, (await meetings.Find(m => m.Id == hidden.Id).FirstAsync()).Location);
         // A task of a unit outside the reader's scope, tied to nobody who reads.
         var otherUnit = Guid.NewGuid();
         await host.Database.GetCollection<OrganizationUnit>(PlatformCollections.OrganizationUnits).InsertOneAsync(
@@ -73,6 +77,7 @@ public sealed class MeetingReportAccessHttpMongoTests : IClassFixture<ReplicaSet
             Assert.Contains("readable-task", answer.Body, StringComparison.Ordinal);
             Assert.DoesNotContain(S28Pii.Title, answer.Body, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain(S28Pii.Description, answer.Body, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain(S28Pii.Place, answer.Body, StringComparison.OrdinalIgnoreCase);
             S28Pii.AssertAbsentFromLog(host.Logs, position);
         }
     }
@@ -94,6 +99,15 @@ public sealed class MeetingReportAccessHttpMongoTests : IClassFixture<ReplicaSet
             IdempotencyKey = Guid.NewGuid().ToString("N")
         };
         await host.Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings).InsertOneAsync(own);
+        // B's report would be empty of actions whatever the filters did, as long as no link led out of B's meeting. So B has
+        // one action of its own (the control), and two crafted links the tenant filters have to stop: B's own link to A's
+        // task (the task read), and A's link from B's meeting to a task of B (the link read).
+        var other = MeetingAccessHttpMongoHost.OtherTenant;
+        var ownTask = await TaskAsync(host, "tenant-B-task", Guid.NewGuid(), other);
+        var behindAsLink = await TaskAsync(host, "tenant-B-behind-a-link-of-A", Guid.NewGuid(), other);
+        await LinkAsync(host, own.Id, ownTask.Id, RecordLinkTypes.BornFromMeeting, other);
+        await LinkAsync(host, own.Id, task.Id, RecordLinkTypes.BornFromMeeting, other);
+        await LinkAsync(host, own.Id, behindAsLink.Id, RecordLinkTypes.BornFromMeeting);
 
         // Positive control: the same request in tenant A gives the rows.
         var inA = await host.SendAsync(HttpMethod.Get, Report + Period, null, Organizer, ReadOnly, readAll: true);
@@ -106,7 +120,7 @@ public sealed class MeetingReportAccessHttpMongoTests : IClassFixture<ReplicaSet
 
         Assert.Equal(HttpStatusCode.OK, inB.Status);
         Assert.Equal(own.Id, Assert.Single(inB.Data.GetProperty("meetings").EnumerateArray()).GetProperty("id").GetGuid());
-        Assert.Empty(inB.Data.GetProperty("actions").EnumerateArray());
+        Assert.Equal(ownTask.Id, Assert.Single(inB.Data.GetProperty("actions").EnumerateArray()).GetProperty("taskId").GetGuid());
 
         foreach (var dataset in new[] { "meetings", "actions" })
         {
@@ -127,21 +141,21 @@ public sealed class MeetingReportAccessHttpMongoTests : IClassFixture<ReplicaSet
         }
     }
 
-    private static async Task<TaskItem> TaskAsync(MeetingAccessHttpMongoHost host, string title, Guid unit)
+    private static async Task<TaskItem> TaskAsync(MeetingAccessHttpMongoHost host, string title, Guid unit, Guid? tenant = null)
     {
         var task = new TaskItem
         {
-            TenantId = MeetingAccessHttpMongoHost.Tenant, Title = title, AssignmentTarget = TaskAssignmentTarget.Person,
+            TenantId = tenant ?? MeetingAccessHttpMongoHost.Tenant, Title = title, AssignmentTarget = TaskAssignmentTarget.Person,
             AssigneeUserId = Organizer, CreatedByUserId = Organizer, OrganizationUnitId = unit, Lifecycle = TaskLifecycle.Open
         };
         await host.Database.GetCollection<TaskItem>(PlatformCollections.TaskItems).InsertOneAsync(task);
         return task;
     }
 
-    private static Task LinkAsync(MeetingAccessHttpMongoHost host, Guid meetingId, Guid taskId, string linkType)
+    private static Task LinkAsync(MeetingAccessHttpMongoHost host, Guid meetingId, Guid taskId, string linkType, Guid? tenant = null)
         => host.Database.GetCollection<RecordLink>(PlatformCollections.MeetingRecordLinks).InsertOneAsync(new RecordLink
         {
-            TenantId = MeetingAccessHttpMongoHost.Tenant,
+            TenantId = tenant ?? MeetingAccessHttpMongoHost.Tenant,
             SourceModuleCode = RecordLinkModuleCodes.Meetings, SourceRecordId = meetingId,
             TargetModuleCode = RecordLinkModuleCodes.Tasks, TargetRecordId = taskId,
             LinkType = linkType, CreatedByUserId = Organizer, CreatedBy = "test"

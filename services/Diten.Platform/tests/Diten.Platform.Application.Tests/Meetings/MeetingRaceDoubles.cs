@@ -16,13 +16,16 @@ internal sealed class MeetingRaceHooks
 }
 
 /// <summary>Releases once <c>parties</c> different callers have arrived. A caller that waits 30 seconds alone fails instead of
-/// hanging the run; a caller's later arrivals pass straight through.</summary>
+/// hanging the run, and the barrier then never counts as met: callers that arrive after that did not meet the one that gave
+/// up. A caller's later arrivals pass straight through.</summary>
 internal sealed class RaceBarrier(int parties)
 {
     private readonly HashSet<object> _arrived = new(ReferenceEqualityComparer.Instance);
     private readonly TaskCompletionSource _all = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
-    public bool Met => _all.Task.IsCompletedSuccessfully;
+    private volatile bool _gaveUp;
+
+    public bool Met => !_gaveUp && _all.Task.IsCompletedSuccessfully;
 
     public Task ArriveAsync(object caller)
     {
@@ -39,7 +42,20 @@ internal sealed class RaceBarrier(int parties)
             }
         }
 
-        return _all.Task.WaitAsync(TimeSpan.FromSeconds(30));
+        return WaitForAllAsync();
+    }
+
+    private async Task WaitForAllAsync()
+    {
+        try
+        {
+            await _all.Task.WaitAsync(TimeSpan.FromSeconds(30));
+        }
+        catch (TimeoutException)
+        {
+            _gaveUp = true;
+            throw;
+        }
     }
 }
 
