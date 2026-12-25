@@ -10,7 +10,7 @@ status: draft
 owner: auth-owner
 branch: chore/ct/auth-ct-01
 started: 2026-12-25
-target: "TBD — K-1, K-2 ve K-3 sıra kararlarından ve onaydan sonra; MOD-0251 DL-2'den önce main'de olmalı"
+target: "TBD — FU33 DL-1 ve FU32 DL-1 main'e girdikten sonra (varsayılan sıra), K-1 ve K-3 kararlarından ve onaydan sonra; MOD-0251 DL-2'den önce main'de olmalı"
 form_field_count: 0
 parent: MOD-0018
 consumer_module: [MOD-0251]
@@ -19,14 +19,15 @@ risk: "HIGH — yetki: üç yeni izin anahtarı kataloğa girer ve otomatik verm
 
 # MOD-0018-FU36 — Employee Explicit-Grant Permission Keys
 
-> **Sürüm: rev 1.0 taslak (2026-12-25). ONAY YOK, KOD İZNİ YOK.** Künye `status: draft`. Onay aracı `draft` künyeli sürüme yazılan
+> **Sürüm: rev 1.1 taslak (2026-12-25; rev 1.0 `07687fb1`, commit `5c9ca107d`). ONAY YOK, KOD İZNİ YOK.** Künye `status: draft`. Onay aracı `draft` künyeli sürüme yazılan
 > onay satırının kodu yetkilendirmediğini söyler (S-49, `DRAFT_WARNING`, `scripts/pack_approval.py`). Onaydan önce künye `ready-for-dev`
 > yapılır; künye değişince sha256 değişir. Kod için dördü de gerekir:
 > 1. bağımsız inceleme (CT-APR-02; yazandan ayrı, ipucusuz, salt okunur oturum) ve `execution/approvals/reviews.tsv` satırı, açık ENGEL yok;
 > 2. sahibin (MOD-0018 sahibi) bu sürüme «onayla» sözü;
 > 3. bu sürümün sha256'sına bağlı CT-APR-01 onay satırı (`execution/approvals/approvals.tsv`; yüksek risk: yetki, kiracı verisi; paketi
 >    yazmamış, `high: evet` onaylayıcı);
-> 4. dilimin kendi kapısı ("Açık kararlar" ilk tablosu: sıra kararları K-1, K-2, K-3 ve kaynak kararı K-6).
+> 4. dilimin kendi kapısı ("Açık kararlar" ilk tablosu: FU33 DL-1 ve FU32 DL-1'in main'e girmesi, sıra kararları K-1, K-3 ve kaynak
+>    kapısı K-6).
 >
 > **Kapsamın dayanağı.**
 > - MOD-0251 **sürüm 9** (`execution/domains/human-capital-management/module-packs/MOD-0251-core-hr-employee-master.md@e261e547c`,
@@ -38,6 +39,13 @@ risk: "HIGH — yetki: üç yeni izin anahtarı kataloğa girer ve otomatik verm
 >     kataloğa girer, hiçbir role kendiliğinden verilmez."
 >   İstek satırları: Ö-6 `@e261e547c:247`; izin tablosu `:577-579`; rol başına izin `:582-594` ("kiracı kendi rolüne verir, hazır rol
 >   açılmaz"); A-14 `:599-600`; kiracı geneli kuralı `:312`; uçlar `:619`, `:622-623`; AC-24 `:653`; AC-51 `:680`; hesap bağı çağrısı `:291`.
+> - MOD-0251 **sürüm 8** (aynı yol `@ac6c96423`, sha256 `200ee8f061617618718fe8aec30e901b0027429378b79432a1cf7b6883e4c050`, künye
+>   `status: ready-for-dev`). **Dal düzeyinde onaylıdır:** `execution/approvals/approvals.tsv@ac6c96423:177` (`approve`, `HIGH`, sha256
+>   `200ee8f0…`, 2026-12-25). Bu satır yalnız `feature/hcm/mod-0251-dl1-r2` dalındadır; `ac6c96423` main'in atası değildir
+>   (`git merge-base --is-ancestor` → hayır) ve main'deki MOD-0251 onay satırları eski iki sürüme aittir (2026-10-29). Sürüm 8'de aynı
+>   istek: Ö-6 `@ac6c96423:242`; üç anahtar `:571-573`; rol başına izin `:580-584`; adaylık ve A-14 `:593`; A-4 kararı `:1042`.
+>   **Anahtar adları, sayısı (üç) ve "yalnız açık atama" kuralı sürüm 8 ile sürüm 9'da aynıdır** (ölçüldü: iki sürümün izin tablosu
+>   satırları). Kod kapısı için açık kalan tek şey onayın main'e girmesidir (K-6).
 >   **Kaynak sürüm değişirse bu paket yeniden ölçülür** (K-6).
 > - Sahip sözü «İkisi de başlasın» (CT · Destek aktarımı, 2026-12-25): yalnız bu paket taslağının izni. Kod, commit, push ya da kayıt satırı
 >   izni değildir.
@@ -54,11 +62,26 @@ risk: "HIGH — yetki: üç yeni izin anahtarı kataloğa girer ve otomatik verm
 > olan rol izinleri ekranına yalnız iki fiil etiketi eklenir. `shell: none`, `golden_reference: none`, `form_field_count: 0` bilinçlidir
 > (FU31 / FU33 / FU35 deseni); `data_mode` yazılmadı, yeni liste ekranı yok.
 >
-> **Ölçüm tabanı.** Çalışma ağacı dal `chore/ct/auth-ct-01`, HEAD `771d9f227`. Kod tabanı origin/main `bbcf42ba28b096ea7d4790b836c984aad5b23c3b`.
+> **Ölçüm tabanı.** Çalışma ağacı dal `chore/ct/auth-ct-01`, HEAD `771d9f227` (rev 1.0); rev 1.1 HEAD `1779fa85d`'de yazıldı, origin/main
+> hâlâ `bbcf42ba2`. Kod tabanı origin/main `bbcf42ba28b096ea7d4790b836c984aad5b23c3b`.
 > `git diff HEAD origin/main -- services/Diten.AuthService` → boş: Auth kodu dalda ve main'de aynı. Bütün kod atıfları
 > `git show origin/main:<yol>` ile **main**'den ölçüldü ve `dosya@bbcf42ba2:satır` biçimindedir (tam yollar Repo Scope'ta). FU32 / FU33
 > paket atıfları bu dalın HEAD'indendir (`@771d9f227`). Test, derleme, `mongod` koşulmadı (sahip makineyi kullanıyor); test gerektiren
 > her karar DL-1 işçisinin adımıdır ve öyle yazıldı. Ölçülemeyenler en sondadır.
+>
+> **Rev 1.1 revizyon notu.** Bağımsız inceleme `docs/records/reviews/MOD-0018-FU36/2026-12-25-07687fb1.md` (commit `1779fa85d`, KOŞULLU,
+> F-1…F-8) ve CT kararları işlendi. Her bulgu kodda yeniden ölçüldü; yanlış çıkan bulgu yok.
+>
+> | Bulgu | Nerede kapandı |
+> |---|---|
+> | F-1 (ORTA) kaynak dayanağı | Künye notu "Kapsamın dayanağı" (sürüm 8 ve dal onay satırı); Dependencies sahip kararı satırı; K-6 daraltıldı; Follow-up MOD-0251; Ölçülemeyenler'deki "sürüm 9 onayı" satırı silindi |
+> | F-2 (ORTA) sıra | Künye `target`; onay kapısı 4. madde; Dependencies FU33 / FU32 satırları; AC-11 tek değer 19 → 22, 17 → 20 yalnız K-2 kaydıyla; AC-14; K-2 önerisi "bekler"; dilim kapısı; Ready-for-dev; Follow-up FU33 |
+> | F-3 (ORTA) öteki kiracılar | Runtime Constraints 4. madde; AC-8 ikinci kiracı (Admin, Viewer, özel rol) ve (iv) bütün veritabanında `GrantSource ≠ Manual` = 0 |
+> | F-4 (ORTA) kiracılar arası 404 | AC-5 (iii) gerçek Mongo ve üretim `RoleRepository` / `RolePermissionRepository` / işleyici; S-7 (çapa ölçüldü); AC-5 (i) / (ii) kayıt tutan denetim sahtesi; Repo Scope test listesi; Protected Paths |
+> | F-5 (DÜŞÜK) sayı ölçütü | AC-8 (i): `SourceModuleCode` ile 16, `Permission.Module` ile 14, Viewer 3 |
+> | F-6 (DÜŞÜK) beklenen kırmızılar | S-1 → AC-8 (i) / (iv); S-2 / S-3 → AC-7 (ii); AC-4 Viewer vakasının boş geçtiği notu |
+> | F-7 (DÜŞÜK) yol tablosu | Implementation Notes tablosu tamamlandı (25 yazma satırı); ölçüm: `AssignModuleGrantsAsync`'e giden listelerde `Keys` üyesi 0 → süzgeç DL-1'e girdi (Repo Scope, AC-7 (iii), S-8, AC-13) |
+> | F-8 (DÜŞÜK) ortam sorgusu | AC-15 (ii) bütün kiracılar ve roller `GrantSource ≠ Manual` = 0; (iii) `IsSystem = false` → dur, sahibe sor |
 
 ## Module Summary
 
@@ -70,13 +93,16 @@ risk: "HIGH — yetki: üç yeni izin anahtarı kataloğa girer ve otomatik verm
 | `mod0251.employee.cancel-any-draft` | Başkasının taslağını ve takılı isteğini nedenle iptal, `POST /drafts/{id}/cancel-any` (`:578`, `:619`) | `EmployeeCancelAnyDraft` |
 | `mod0251.employee.link-account` | Profilden hesap arama ve bağlama, `POST /{id}/account-link`, `GET /{id}/account-options` (`:579`, `:622-623`) | `EmployeeLinkAccount` |
 
-Tek dilim (DL-1) dört şey yapar:
+Tek dilim (DL-1) beş şey yapar:
 1. Üç anahtar `ExplicitGrantOnlyPermissions`'a gerekçeli birer `const` ile girer ve `Keys` kümesine eklenir.
 2. Üç anahtar Auth'un açılış tohumundaki kataloğa (`DataSeeder.BuildCanonicalPermissions`, mod0251 bloğu) girer. Kiracı kapsamlıdır
    (`Scope = Tenant`), modül kodu `mod0251`, kaynak `employee`. Tohumun mod0251 rol listelerine (`Mod0251AdminGrantKeys`,
    `Mod0251ViewerGrantKeys`) **girmez**.
 3. Kapsam taban dosyası (`permission-scope-baseline.csv`) üç satır alır (ölçüm: Implementation Notes "Kapsam taban dosyası").
 4. Rol izinleri ekranı iki yeni fiili (`cancel-any-draft`, `link-account`) yedi dilde söyler (ölçüm: "Yerelleştirme ölçümü").
+5. Tohumun modül atama yöntemi (`DataSeeder.AssignModuleGrantsAsync`) seçimde `ExplicitGrantOnlyPermissions.Keys`'i süzer (rev 1.1,
+   F-7). Bugün bu yönteme giden üç listenin hiçbiri `Keys`'ten anahtar taşımadığı için davranış değişmez (ölçüm: Implementation Notes
+   "SuperAdmin ölçümü" tablosu); süzgeç, listeye gelecekte sızan bir anahtarın rol satırına dönüşmesini kodda durdurur.
 
 **Hiçbir hazır role kendiliğinden verilmez:** SuperAdmin, Admin, Viewer dahil. Kiracı yöneticisi anahtarları kendi rolüne rol ekranından
 elle verir. Hazır İK rolü açılmaz (MOD-0251 `:582`).
@@ -95,10 +121,12 @@ de (platform hesabı dahil) anahtarı ancak açık atamayla alır (Implementatio
 
 - `ExplicitGrantOnlyPermissions.cs`'e üç gerekçeli `const` ve `Keys` kümesine bir satır ekleme. Yalnız ekleme: var olan anahtarların
   hiçbir satırı değişmez.
-- `DataSeeder.cs`'in `BuildCanonicalPermissions` bloğuna bir yorum ve üç katalog satırı. Yalnız ekleme.
+- `DataSeeder.cs`'in `BuildCanonicalPermissions` bloğuna bir yorum ve üç katalog satırı (yalnız ekleme) ve `AssignModuleGrantsAsync`'in
+  seçim satırına (`:1255`) `Keys` süzgeci (bir satır değişir, bir yorum eklenir; rev 1.1, F-7).
 - `permission-scope-baseline.csv`'ye üç satır.
 - Rol izinleri ekranının fiil köprüsüne iki giriş ve yedi `RoleAssignmentsIndex.{lang}.resx` dosyasına ikişer satır.
-- Testler: anahtar kümesi, üç otomatik yol, açık atama, tohum kataloğu, tohum rol listeleri, gerçek Mongo'da tohum, sayı sabitleyen iki test.
+- Testler: anahtar kümesi, üç otomatik yol, açık atama (kayıt tutan denetim sahtesiyle; kiracılar arası vaka gerçek Mongo'da), tohum
+  kataloğu, tohum rol listeleri, gerçek Mongo'da iki kiracılı tohum, sayı sabitleyen iki test.
 
 **Kapsam dışı (değişmez):**
 
@@ -111,7 +139,9 @@ de (platform hesabı dahil) anahtarı ancak açık atamayla alır (Implementatio
 - **Ö-3** (servis kitleleri, onaylayıcı adayları ucu): MOD-0251'in ayrı Auth isteğidir; bu pakette değildir.
 - Varsayılan rol şablonu (`DefaultRolePermissionTemplate.cs`), tam katalog servisi, hak eşitlemesi, açık atama işleyicisi: içerik olarak
   değişmez; üçü `Keys`'i zaten okur.
-- Tohumun mod0251 rol listeleri ve atama yöntemleri (`DataSeeder.cs@bbcf42ba2:33-56`, `:1221-1245`): değişmez.
+- Tohumun mod0251 rol listeleri ve atama yöntemleri (`DataSeeder.cs@bbcf42ba2:33-62`, `:1221-1245`): değişmez. `AssignModuleGrantsAsync`'te
+  (`:1247-1275`) yalnız seçim satırı `:1255` değişir (Repo Scope).
+- Auth'un rol deposu (`RoleRepository.cs`), izin satırı deposu: değişmez (S-7 sabotajı `RoleRepository.cs`'e geçici uygulanır).
 - Rol ekranının etiket kuralı (`perm-label.js`) ve etiket defteri (`docs/roadmap/backlog/role-permission-label-ledger.md`): değişmez.
 - Canlı ortam: bu paket canlıya elle hiçbir şey yazmaz. Kiracı rollerine canlıda izin vermek ayrı sahip iznidir (K-7).
 - Gateway (`ocelot.json`): rota istenmez.
@@ -166,25 +196,44 @@ Kök: `services/Diten.AuthService/` ve `frontend/Diten.Web/`. Dilim dışında h
             new("mod0251", "employee", "link-account", "Link Employee Account", "Permission to search for and link a user account to a MOD-0251 employee from the profile (explicit grant only; never granted automatically)"),
     ```
 
-  - `Mod0251AdminGrantKeys` (`:33-49`), `Mod0251ViewerGrantKeys` (`:51-56`), `AssignMod0251ModuleGrantsAsync` (`:1221-1233`),
-    `AssignModuleGrantsAsync` (`:1247-1275`) ve dosyanın başka hiçbir satırı değişmez. `DataSeeder.cs` farkında `-` ile başlayan satır yoktur.
+  - **`AssignModuleGrantsAsync` süzgeci (rev 1.1, F-7; CT kararı).** Seçim satırı `:1255`
+    `            .Where(p => allowedPermissionKeys.Contains(p.Key))` (`grep -c -x -F` → 1, ölçüldü) şu olur:
+
+    ```csharp
+                // MOD-0018-FU36 — an explicit-grant-only key never becomes a seed Module grant, even if it lands in a list.
+                .Where(p => allowedPermissionKeys.Contains(p.Key) && !ExplicitGrantOnlyPermissions.Keys.Contains(p.Key))
+    ```
+
+    `using Diten.AuthService.Domain.Authorization;` dosyada zaten vardır (`:2`). Koşulun ölçümü: bu yönteme main'de giden üç liste
+    (`Mod0251AdminGrantKeys` 14, `Mod0251ViewerGrantKeys` 3, `Mod0251PlatformIntegrationGrantKeys` 2; çağrılar `:1231`, `:1232`, `:1244`;
+    yöntemin başka çağıranı yok) `Keys`'in 17 üyesinden **hiçbirini** taşımaz (19 anahtar × 17 üye karşılaştırıldı → 0 kesişim). Bu yüzden
+    süzgeç bugün hiçbir satırı değiştirmez (AC-8 (i) kontrol sayıları aynı kalır) ve CT kararına göre DL-1'e girer; kendi sabotajı S-8.
+  - `Mod0251AdminGrantKeys` (`:33-49`), `Mod0251ViewerGrantKeys` (`:51-56`), `Mod0251PlatformIntegrationGrantKeys` (`:58-62`),
+    `AssignMod0251ModuleGrantsAsync` (`:1221-1233`), `AssignModuleGrantsAsync`'in `:1255` dışındaki satırları ve dosyanın başka hiçbir
+    satırı değişmez. `DataSeeder.cs` farkında `-` ile başlayan **tek** satır `:1255`'tir.
 
 **Auth testleri** (`services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/`):
 
 - `Roles/EmployeeExplicitGrantPermissionTests.cs` — **yeni.** Emsal `Roles/LeaveExplicitGrantPermissionTests.cs` (şablon ve küme,
   `@bbcf42ba2:29-73`); üç otomatik yol ve açık atama için `Roles/SupplierPortalExplicitGrantPermissionTests.cs` vakaları (a) `:70-90`,
   (b) `:92-113`, (c) `:115-144`, (d) `:146-185` ve elle yazılmış depoları (`:187-266`; Moq yok). Anahtarlar testte harfiyen yazılır, `const`'tan
-  okunmaz. Kapsadığı maddeler: AC-1…AC-5.
+  okunmaz. Kapsadığı maddeler: AC-1…AC-4, AC-5 (i) ve (ii). **Fark (rev 1.1, F-4):** emsalin `NoOpRbacAuditRecorder`'ı (`:249-252`) AC-5'te
+  kullanılmaz; yerine kayıt tutan bir `IRbacAuditRecorder` sahtesi (emsal `Users/AccountKindTests.cs@bbcf42ba2:502-508` `CapturingAudit`)
+  `RoleAuditForTests.Over(...)` ile (`Testing/RoleAuditForTests.cs@bbcf42ba2:13-17`) işleyiciye verilir. Emsalin `SingleRoleRepository`'si
+  kiracıyı okumadığı için (`:191-192`) kiracılar arası vaka bu dosyada değildir.
 - `Authorization/EmployeeExplicitGrantPermissionSeedTests.cs` — **yeni.** Emsal `Authorization/AccountContactReadAllPermissionSeedTests.cs`
   (`@bbcf42ba2:13-70`, üretim tohum kataloğunu okur) ve tohum listesini yansıma (reflection) ile okuyan
   `Authorization/BrandsExportPermissionSeedTests.cs:43-45`. Kapsadığı maddeler: AC-6, AC-7.
 - `Roles/EmployeeExplicitGrantSeedMongoTests.cs` — **yeni**, gerçek Mongo. Emsal `Roles/DefaultRoleTemplateOnceTests.cs`
   (`[Trait("Category", "Mongo")]`, `AccountKindAcceptance.AuthTestHost`, kendi geçici `mongod`'u; `@bbcf42ba2:19-37`, taze veritabanı `:221`).
-  27017 yasak; sahte ya da bellek içi depo bu maddeyi kapatmaz; test atlanmaz. Kapsadığı madde: AC-8.
+  27017 yasak; sahte ya da bellek içi depo bu maddeyi kapatmaz; test atlanmaz. Kapsadığı maddeler: AC-8 ve AC-5 (iii). AC-5 (iii) için
+  üretim sınıfları gerçek veritabanı üzerinde kurulur: `new RoleRepository(db, tenant)`, `new RolePermissionRepository(db, tenant)`,
+  `AssignPermissionCommandHandler` ve üretim denetim zinciri (emsal `Roles/PutawayPickingPackingPermissionOnboardingMongoTests.cs@bbcf42ba2:28-32`
+  `AuthSyncTestAudit.Recorder`, işleyici kurulumu `:464-465`).
 - `Authorization/permission-scope-baseline.csv` — üç satır: `mod0251.employee.cancel-any-draft,0` (`attach_evidence` `:147`'den sonra),
   `mod0251.employee.link-account,0` ve `mod0251.employee.read-tenant-wide,0` (`export` `:152`'den sonra). Sıra önerisidir; test sırayı ölçmez.
-- `Users/AccountKindTests.cs` — yorum bloğuna (`:55-61`) bir satır, test adı (`:63`, "seventeen" → yeni sayının İngilizce adı), üç
-  `Contains` satırı, sayı (`:85`). Sayı kuralı: AC-11.
+- `Users/AccountKindTests.cs` — yorum bloğuna (`:55-61`) bir satır, test adı (`:63`; FU33 DL-1'den sonraki ad → "twenty-two"), üç
+  `Contains` satırı, sayı (`:85`). Sayı kuralı: AC-11. Satır numaraları main `bbcf42ba2`'dendir; FU33 DL-1'den sonra işçi yeniden ölçer.
 - `Roles/SupplierPortalExplicitGrantPermissionTests.cs:65` — yalnız sayı ve bir satır yorum. Dosya MOD-0360-FU01'in testidir ama Auth
   projesindedir; başka satırı değişmez.
 
@@ -209,8 +258,12 @@ Kök: `services/Diten.AuthService/` ve `frontend/Diten.Web/`. Dilim dışında h
   `…/Application/Common/Services/FullCatalogPermissionGrantService.cs`, `…/Application/Common/Services/EntitlementPermissionSyncService.cs`,
   `…/Application/Features/Roles/Handlers/CommandHandlers/AssignPermissionCommandHandler.cs` — değişmez. Bir istisna: S-6 sabotajı
   `AssignPermissionCommandHandler.cs`'e geçici olarak uygulanır ve geri alınır; teslim farkında bu dosya yoktur.
-- `DataSeeder.cs`'in katalog bloğu dışındaki her satırı; özellikle `Mod0251AdminGrantKeys`, `Mod0251ViewerGrantKeys` ve mod0251 atama
-  yöntemleri (S-2 ve S-3 sabotajları bunlara geçici uygulanır ve geri alınır).
+- `services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/RoleRepository.cs`,
+  `…/Persistence/Repositories/RolePermissionRepository.cs` — değişmez. S-7 sabotajı `RoleRepository.cs`'e geçici uygulanır ve geri
+  alınır; teslim farkında bu dosya yoktur.
+- `DataSeeder.cs`'in katalog bloğu ve `:1255` süzgeç satırı dışındaki her satırı; özellikle `Mod0251AdminGrantKeys`,
+  `Mod0251ViewerGrantKeys`, `Mod0251PlatformIntegrationGrantKeys` ve mod0251 atama yöntemleri (S-2, S-3 ve S-8 sabotajları bunlara geçici
+  uygulanır ve geri alınır).
 - `ExplicitGrantOnlyPermissions.cs`'in var olan anahtarları ve sınıf açıklaması.
 - `frontend/Diten.Web/wwwroot/assets/js/Governance/RoleAssignments/perm-label.js`, `docs/roadmap/backlog/role-permission-label-ledger.md`.
 - Paketler: MOD-0251 (HCM hattı), MOD-0018-FU32, MOD-0018-FU33, MOD-0149-FU03.
@@ -221,10 +274,10 @@ Kök: `services/Diten.AuthService/` ve `frontend/Diten.Web/`. Dilim dışında h
 | Bağımlılık | Durum (main `bbcf42ba2`) |
 |---|---|
 | Paket onayı (CT-APR-02, «onayla», CT-APR-01) | Yok |
-| Sahip kararı: üç anahtar, yalnız açık atama | **Var:** A-4 (`MOD-0251…md@e261e547c:1073`) ve defter `@bbcf42ba2:283`. Kaynak paketin kendisi onaysız (K-6) |
+| Sahip kararı: üç anahtar, yalnız açık atama | **Var:** A-4 (`MOD-0251…md@e261e547c:1073`; sürüm 8'de `@ac6c96423:1042`) ve defter `@bbcf42ba2:283`. Kaynak sürüm 8 dal düzeyinde onaylı (`approvals.tsv@ac6c96423:177`), onay main'de değil (K-6) |
 | Ö-7 ile sıra (aynı kimlik servisi dosyaları; `work-ledger.md@bbcf42ba2:233-234`) | **Karar yok** (K-1) |
-| FU33 DL-1 ile sıra (aynı `ExplicitGrantOnlyPermissions.cs`, aynı iki sayı testi) | Plan: önce FU32 / FU33, sonra FU36. FU33 `rev 1.1` (sha256 `8c42a907…`) bu dalda onaylı (`approvals.tsv@771d9f227:180`, 2026-12-18); main'de onay satırı ve kodu yok. FU36'nın FU33'ü bekleyip beklemediği K-2 |
-| FU32 ile sıra | FU32 `ExplicitGrantOnlyPermissions`'a anahtar eklemez (`MOD-0018-FU32…md@771d9f227:1027`), `DataSeeder.cs`'i değiştirmez (`:605` yasak listesi). Tek ortak dosya `RoleAssignments/_IndexL10n.cshtml`: FU32 `RoleNames` sözlüğüne, FU36 `ActionVerbs` sözlüğüne yazar (`:103`, `:483`); yalnız metin birleşmesi |
+| FU33 DL-1 ile sıra (aynı `ExplicitGrantOnlyPermissions.cs`, aynı iki sayı testi) | **Varsayılan sıra (rev 1.1, F-2): FU36 DL-1, FU33 DL-1 main'e girdikten sonra başlar.** FU33 `rev 1.1` (sha256 `8c42a907…`) main'de, onay satırı yalnız bu dalda (`approvals.tsv@1779fa85d:180`, `HIGH`); main'de onay satırı ve kodu yok. Sırayı değiştirmek yalnız sahibin açık kararıyla olur (K-2) |
+| FU32 DL-1 ile sıra | **Varsayılan sıra: FU36 DL-1, FU32 DL-1 main'e girdikten sonra başlar** (istenen sıra "önce FU32 / FU33"). FU32 rev 5.2 (`d53a023e`) main'de, onay satırı yalnız bu dalda (`approvals.tsv@1779fa85d:177`); main'e girmesini #579 bekler (commit `771d9f227` mesajı). FU32 `ExplicitGrantOnlyPermissions`'a anahtar eklemez (`MOD-0018-FU32…md@771d9f227:1027`), `DataSeeder.cs`'i değiştirmez (`:605` yasak listesi); sayı kuralını etkilemez. Tek ortak dosya `RoleAssignments/_IndexL10n.cshtml`: FU32 `RoleNames` sözlüğüne, FU36 `ActionVerbs` sözlüğüne yazar (`:103`, `:483`) |
 | MOD-0149-FU03 ile sıra (aynı katalog dosyası) | **Karar yok** (K-3). FU03 taslağı `DataSeeder.cs`'e dört satır yazar (`MOD-0149-FU03…md@f0e2f6fbb:335`, `:393`); defter "sıra FU06, sonra bu iş… sahibin kararı bekleniyor" (`work-ledger.md@bbcf42ba2:374`) |
 | HCM manifesti (MOD-0251 Ö-9) | **DL-1 için gerekmez.** Ölçüm: tohum satırı manifest beklemeden yazılır (`DataSeeder.cs@bbcf42ba2:240-245`); tohum satırı `IsSystem = true` (`Permission.cs@bbcf42ba2:62`) ve katalog silme eşitlemesi sistem satırını silmez (`InternalPermissionsController.cs@bbcf42ba2:177`, `:202`); açık atama yalnız katalog satırı ve kiracı kapsamı ister (`AssignPermissionCommandHandler.cs@bbcf42ba2:51`, `:65-69`). Bugünkü manifest yalnız `view` ve `create_draft` bildirir (`HcmEmployeeMasterManifestProvider.cs@bbcf42ba2:21-22`). Ö-9 ile tek bağ dağıtım sırasıdır (Runtime Constraints) |
 | MOD-0251 DL-2 / DL-3 / DL-8 bu anahtarları bekler | Tersi yönde bağımlılık: MOD-0251 Ö-6 satırı (`@e261e547c:247`) bu paketi DL-2, DL-3, DL-8'in önüne koyar. Bugün HCM kodunda üç anahtar yok (`git grep` `services/` → 0) |
@@ -241,11 +294,22 @@ sürümünün ilk açılışında:
    alır (`AssignBaselineAsync` `:1191-1219`; `DefaultRoleProvisioningRule.GrantsFor` var olan role boş döner,
    `DefaultRoleProvisioningRule.cs@bbcf42ba2:26-27`). Var olan rollere bu yoldan bir şey eklenmez.
 3. **Tohumun mod0251 ataması** (`AssignMod0251ModuleGrantsAsync`, `:1221-1233`) **her açılışta** koşar ve var olan Admin / Viewer'a eksik
-   satırı ekler (`AssignModuleGrantsAsync` `:1247-1275`, ekleme `:1273`). Süzgeci yalnız anahtar listesidir; `ExplicitGrantOnlyPermissions`'a
-   **bakmaz**. Üç anahtar listelerde olmadığı için eklenmez. Bu yüzden listeler AC-7 ile korunur: bir anahtar listeye girerse sonraki
-   açılışta her ortamın tohum kiracısında Admin / Viewer'a `Module` satırı yazılır ve liste onu durdurmaz (S-2, S-3).
-4. **Öteki kiracılar:** tohumun öteki adımları sabit listelerle çalışır ve mod0251 taşımaz (`git grep -i mod0251` Auth `src` → yalnız
-   `DataSeeder.cs`). Yeni kiracı rolleri şablonla kurulur; şablon listeyi okur (`DefaultRolePermissionTemplate.cs@bbcf42ba2:203-205`).
+   satırı ekler (`AssignModuleGrantsAsync` `:1247-1275`, ekleme `:1273`). Main'de süzgeci yalnız anahtar listesidir; `ExplicitGrantOnlyPermissions`'a
+   **bakmaz**. Üç anahtar listelerde olmadığı için eklenmez. DL-1 iki kat koruma kurar: listeler AC-7 ile sabitlenir ve yöntem `Keys`'i
+   süzer (Repo Scope, F-7). Bir anahtar listeye girerse AC-7 kırmızıdır ama süzgeç rol satırını yine durdurur (S-2, S-3 AC-8'i yeşil
+   bırakır); süzgeç de kaldırılırsa sonraki açılışta tohum kiracısında Admin / Viewer'a `Module` satırı yazılır (S-8, AC-8 kırmızı).
+4. **Öteki kiracılar (rev 1.1, F-3).** Tohum öteki kiracıların rollerine de her açılışta yazar; yazan her adım ölçüldü ve hiçbiri üç
+   anahtarı taşıyamaz (tablo: Implementation Notes "SuperAdmin ölçümü"):
+   - `ReconcileTenantAdminSelfServiceGrantsAsync` (`DataSeeder.cs@bbcf42ba2:1287-1323`, yazma `:1310`): her kiracının Admin'ine yalnız
+     `DefaultRolePermissionTemplate.TenantSelfServicePermissions` (`DefaultRolePermissionTemplate.cs@bbcf42ba2:101-113`: `platform.tenant-security.*`,
+     `platform.tenant-navigation.manage`, `auth.users.lookup`) anahtarlarını verir (`TenantAdminSelfServiceReconciler.cs@bbcf42ba2:36`);
+   - `ExportGrantBackfillRunner` (`DataSeeder.cs@bbcf42ba2:219-221`; `ExportGrantBackfillRunner.cs@bbcf42ba2:13-21`, yazma `:231-233`):
+     yalnız üç çifti işler (`auth.users.export`, `auth.roles.export`, `mdm.brands.export`; `ExportGrantBackfill.cs@bbcf42ba2:78-87`);
+   - tenant97c5 adımları (`DataSeeder.cs@bbcf42ba2:1325-2131`, yazmalar `:1360`…`:2040`): sabit anahtar listeleri; bu aralıkta `mod0251` → 0;
+   - `SeedDefaultTenantEntitledModuleGrantsAsync` (`:2132`, yazma `:2172`): yalnız tohum kiracısı, `goldenslim` modülü ve workflow anahtarları
+     (`:2151-2153`).
+   Yeni kiracı rolleri şablonla kurulur; şablon listeyi okur (`DefaultRolePermissionTemplate.cs@bbcf42ba2:203-205`). AC-8 (ii) bunu ikinci
+   bir kiracıyla gerçek Mongo'da ölçer.
 
 Sonuç: **katalog satırı eklenir, kimsenin rolü değişmez.** AC-8 bunu gerçek Mongo'da ölçer. Kiracılar izni rol ekranından elle verir.
 
@@ -302,7 +366,7 @@ Yeni sayfa, JS ya da CSS yok. Yalnız rol izinleri ekranının fiil köprüsü (
 | Kapsam `Tenant` | `ClassifyScope("mod0251")` | Kiracı rolüne açıkça atanabilir (`IsTenantAssignable`, `DefaultRolePermissionTemplate.cs@bbcf42ba2:253-255`) |
 | İnsan rolüne verilebilir | `CanBeGrantedToHumanRole` (`:262`) | Üç anahtar insan dışı listede değil; açık atama 403 vermez |
 | Otomatik yolların hiçbiri yazmaz | şablon `:204`, tam katalog `FullCatalogPermissionGrantService.cs@bbcf42ba2:39-46`, hak eşitlemesi `EntitlementPermissionSyncService.cs@bbcf42ba2:349-351` | Satır yok |
-| Tohum mod0251 listeleri ∩ `Keys` = ∅ | AC-7 (tohum listeleri listeyi okumaz) | Statik ve davranış testi |
+| Tohum mod0251 listeleri ∩ `Keys` = ∅ ve tohum atama yöntemi `Keys`'i süzer | AC-7 (listeler), `AssignModuleGrantsAsync` süzgeci (rev 1.1) | Statik test; davranış AC-8 (S-2 yeşil, S-8 kırmızı) |
 | Kiracı | açık atama çağıranın kiracısıyla yazar (`AssignPermissionCommandHandler.cs@bbcf42ba2:47`, `:81-82`) | Kiracılar arası satır yok; başka kiracının rolü 404 |
 
 ## Failure Path to Verify
@@ -317,8 +381,10 @@ Yeni sayfa, JS ya da CSS yok. Yalnız rol izinleri ekranının fiil köprüsü (
   aynı anda aynı izni verir → biri 204, öteki 409 (`:79-87`).
 - **Sıra bozulması:** Ö-9 manifesti FU36'dan önce dağıtılır → SuperAdmin / Admin satırı oluşabilir ve kendiliğinden silinmez. AC-15 ölçer;
   bulunan satır rol ekranından denetimli yolla kaldırılır ve kayda yazılır.
-- **Tohum listesine sızma:** bir anahtar `Mod0251AdminGrantKeys` ya da `Mod0251ViewerGrantKeys`'e eklenir → AC-7 ve AC-8 kırmızı (S-2, S-3).
-- **Kiracılar arası:** A kiracısında verilen izin B'nin rollerine dokunmaz (AC-5 (iii)).
+- **Tohum listesine sızma:** bir anahtar `Mod0251AdminGrantKeys` ya da `Mod0251ViewerGrantKeys`'e eklenir → AC-7 kırmızı; süzgeç rol
+  satırını durdurur, AC-8 yeşil kalır (S-2, S-3). Süzgeç de kaldırılırsa AC-8 kırmızı (S-8).
+- **Kiracılar arası:** A kiracısının bağlamında B kiracısının rolüne atama 404, satır ve denetim kaydı yok; gerçek `RoleRepository`
+  kiracı süzgeciyle ölçülür (AC-5 (iii), S-7).
 
 ## Authorization Convention
 
@@ -330,7 +396,7 @@ Yeni sayfa, JS ya da CSS yok. Yalnız rol izinleri ekranının fiil köprüsü (
 | `EmployeeCancelAnyDraft` | `mod0251.employee.cancel-any-draft` | MOD-0018-FU36 (MOD-0251 Ö-6, A-4) — cancelling ANOTHER user's employee draft or stalled hire request, with a reason (HR process owner). It overrides draft ownership, so by explicit assignment only (same decision). |
 | `EmployeeLinkAccount` | `mod0251.employee.link-account` | MOD-0018-FU36 (MOD-0251 Ö-6, A-4) — linking a user account to an employee from the profile. The link decides whose employment record a login is tied to; by explicit assignment only (same decision). |
 
-`Keys` kümesine üç ad eklenir. Toplam = taban + 3 (AC-11).
+`Keys` kümesine üç ad eklenir. Toplam = taban + 3; varsayılan sırada 19 → 22 (AC-11).
 
 **Rol → anahtar (beklenen kümeler buradan gelir):**
 
@@ -379,7 +445,9 @@ belirtilen `grep -c`) ile **1** ölçülür; 1 değilse sabotaj uygulanmaz, iş�
 
   **S-1 (zorunlu):** çapa `            EmployeeReadTenantWide, EmployeeCancelAnyDraft, EmployeeLinkAccount,` (tam satır) →
   `            EmployeeReadTenantWide, EmployeeCancelAnyDraft,` yapılır. Beklenen kırmızı: (ii) ve (iii), AC-11'in iki sayı testi, AC-2…AC-4'ün
-  `link-account` vakaları, AC-6'nın "explicit grant only" vakası.
+  `link-account` vakaları, AC-6'nın "explicit grant only" vakası ve **AC-8 (i)** (taze veritabanında şablon SuperAdmin'e tam katalogu
+  verir, `link-account` artık süzülmez: `DefaultRolePermissionTemplate.cs@bbcf42ba2:203-210`, `DataSeeder.cs@bbcf42ba2:1191-1195`) ile
+  AC-8'in bütün veritabanı koşulu.
 - [ ] AC-2 (zorunlu) — Varsayılan şablon: `SelectFor` SuperAdmin, Admin ve Viewer için üç anahtarı döndürmez. Vaka boş geçmesin diye
   Leave emsalindeki gibi (`LeaveExplicitGrantPermissionTests.cs@bbcf42ba2:15-24`, `:33-50`) anahtarlar Admin'in eriştiği bir modülle
   (`moduleOverride: "access-governance"`, `Scope = Tenant`) kurulur; yanındaki sıradan kardeş SuperAdmin ve Admin'de **vardır**. Viewer
@@ -390,16 +458,31 @@ belirtilen `grep -c`) ile **1** ölçülür; 1 değilse sabotaj uygulanmaz, iş�
   `SupplierPortalExplicitGrantPermissionTests.cs@bbcf42ba2:92-113`). S-1 `link-account` vakasını kırmızı yapar.
 - [ ] AC-4 (zorunlu) — Hak eşitlemesi: `GrantModuleWithKeysAsync(tenant, "hcm-employee-master", [view, create_draft, üç anahtar])` Admin'e
   ve Viewer'a üç anahtarı vermez; kardeş en az Admin'e gider (kontrol vakası; tam sonuç üretim davranışından ölçülür, emsal `:115-144`).
-  S-1 `link-account` vakasını kırmızı yapar.
+  S-1 Admin'in `link-account` vakasını kırmızı yapar. **Viewer vakası boş geçer (rev 1.1, F-6):** hak eşitlemesi Viewer'a yalnız eylemi
+  `read` olan izni verir (`EntitlementPermissionSyncService.cs@bbcf42ba2:663-671`); üç anahtarın eylemi `read` değildir, yani Viewer vakası
+  listeyi değil eylem kuralını ölçer ve S-1'de de yeşil kalır. Teslim kaydı bunu bu sözlerle yazar; listeyi koruyan vaka Admin vakasıdır.
 - [ ] AC-5 (zorunlu) — Açık atama:
-  - (i) `AssignPermissionCommandHandler` her anahtarı kiracının bir rolüne verir: 204, `GrantSource = Manual` satırı, aktör kişi, tam bir
-    `role_permission_granted` (emsal `:146-185`);
-  - (ii) aynı atama ikinci kez 409 döner, yeni denetim satırı yazılmaz;
-  - (iii) A kiracısının bağlamında B kiracısının rol kimliğiyle atama 404 döner ve satır yazılmaz.
+  - (i) `AssignPermissionCommandHandler` her anahtarı kiracının bir rolüne verir: 204, `GrantSource = Manual` satırı, aktör kişi, ve
+    **kayıt tutan** denetim sahtesinde (Repo Scope; `NoOpRbacAuditRecorder` yasak) tam **bir** `role_permission_granted` kaydı: kiracı
+    kimliği çağıranın kiracısı, `permissionKey` anahtarın kendisi (emsal `:146-185`; işleyicinin denetim çağrısı
+    `AssignPermissionCommandHandler.cs@bbcf42ba2:94-95`);
+  - (ii) aynı atama ikinci kez 409 `PermissionAlreadyGranted` döner; aynı denetim sahtesinde kayıt sayısı 1 kalır (yeni kayıt yok);
+  - (iii) **gerçek Mongo** (`EmployeeExplicitGrantSeedMongoTests`; üretim `RoleRepository`, `RolePermissionRepository`,
+    `AssignPermissionCommandHandler`, üretim denetim zinciri, Repo Scope): A kiracısının bağlamında B kiracısının rol kimliğiyle
+    `link-account` ataması 404 `NotFound` döner; `rolePermissions`'ta o rol kimliğine yeni satır yoktur, `authAuditLogs`'ta yeni
+    `role_permission_granted` yoktur, B'nin rol kümesi değişmez. Kontrol vakası: aynı işleyici A'nın kendi rolüne 204 döner (404 boş
+    geçmesin diye). Kiracı süzgecinin yeri: `RoleRepository.cs@bbcf42ba2:15-24` (`:19`); işleyicinin çağrısı
+    `AssignPermissionCommandHandler.cs@bbcf42ba2:47-48`.
 
   **S-6:** çapa `        var held = await _rolePermissionRepository.GetByRoleAsync(request.RoleId, _tenantContext.TenantId, ct);`
   (`AssignPermissionCommandHandler.cs@bbcf42ba2:75`, ölçüldü: 1) önüne `ExplicitGrantOnlyPermissions.Keys.Contains(permission!.Key)` ise
   403 döndüren bir satır eklenir → (i) kırmızı. Geri alınır; teslim farkında bu dosya yoktur.
+  **S-7 (rev 1.1, F-4):** `RoleRepository.cs`'te kiracı süzgeci satırı `            Builders<Role>.Filter.Eq(r => r.TenantId, tenantId),`
+  dosyada **5** kez geçer (`grep -c -x -F` → 5, ölçüldü); tek başına çapa olamaz. Çapa yöntem imzasıdır:
+  `    public async Task<Role?> GetByIdAndTenantAsync(Guid id, Guid tenantId, CancellationToken ct)` (`:15`, `grep -c -x -F` → 1, ölçüldü).
+  Sabotaj: çapadan sonraki ilk `Filter.Eq(r => r.TenantId, tenantId),` satırı (`:19`, çapa + 4) silinir. İki satırlık blok
+  (`:18` `Id` satırı + `:19`) de dosyada bir kez geçer (ölçüldü: 1); işçi silmeden önce bunu yeniden ölçer. Beklenen: (iii) kırmızı
+  (B'nin rolü bulunur, 204 döner ve satır yazılır); kontrol vakası yeşil. Geri alınır; teslim farkında bu dosya yoktur.
 - [ ] AC-6 (zorunlu) — Tohum kataloğu: her anahtar `BuildCanonicalPermissions()`'ta **tek** satırdır; `Scope = Tenant`, `Module = "mod0251"`,
   `Resource = "employee"`, `Action` = `read-tenant-wide` / `cancel-any-draft` / `link-account`, `IsSystem = true`, açıklama boş değil ve Türkçe
   harf içermez, `CanBeGrantedToHumanRole` doğru, anahtar `Keys`'te (emsal `AccountContactReadAllPermissionSeedTests.cs@bbcf42ba2:21-44`).
@@ -409,22 +492,40 @@ belirtilen `grep -c`) ile **1** ölçülür; 1 değilse sabotaj uygulanmaz, iş�
 - [ ] AC-7 (zorunlu) — Tohum rol listeleri: yansıma ile okunan `Mod0251AdminGrantKeys` ve `Mod0251ViewerGrantKeys`
   (`BindingFlags.NonPublic | BindingFlags.Static`, emsal `BrandsExportPermissionSeedTests.cs@bbcf42ba2:43-45`):
   - (i) ikisinin de `ExplicitGrantOnlyPermissions.Keys` ile kesişimi boştur;
-  - (ii) içerikleri bugünkü 14 ve 3 anahtarla tam eşittir (`DataSeeder.cs@bbcf42ba2:35-48`, `:53-55`).
+  - (ii) içerikleri bugünkü 14 ve 3 anahtarla tam eşittir (`DataSeeder.cs@bbcf42ba2:35-48`, `:53-55`);
+  - (iii) (rev 1.1, F-7) `AssignModuleGrantsAsync`'in seçim satırı `ExplicitGrantOnlyPermissions.Keys`'i süzer (Repo Scope); davranışı AC-8
+    ölçer.
 
   **S-2 (zorunlu):** çapa `        "mod0251.data_quality.resolve"` (tam satır, `:48`; ölçüldü: 1) →
-  `        "mod0251.data_quality.resolve",` + yeni satır `        "mod0251.employee.read-tenant-wide"` → (i) Admin vakası ve AC-8 kırmızı.
+  `        "mod0251.data_quality.resolve",` + yeni satır `        "mod0251.employee.read-tenant-wide"` → beklenen kırmızı: (i) Admin vakası
+  **ve (ii)**. AC-8 **yeşil kalır** (süzgeç rol satırını durdurur); bu yeşil sonuç kayda süzgecin kanıtı olarak yazılır (S-8 ile çift).
   **S-3:** çapa `        "mod0251.employee.view_status_history"` (tam satır, `:55`; ölçüldü: 1; `:46`'daki virgüllü satır tam satır
-  eşleşmesine girmez) → virgül + yeni satır `        "mod0251.employee.cancel-any-draft"` → (i) Viewer vakası ve AC-8 kırmızı.
-- [ ] AC-8 (zorunlu, gerçek Mongo) — Var olan veritabanında tohum (`EmployeeExplicitGrantSeedMongoTests`, kendi `mongod`'u, 27017 yasak):
-  - (i) taze veritabanında `DataSeeder.SeedAsync` bir kez: tohum kiracısının SuperAdmin, Admin ve Viewer rollerinde üç anahtar için
-    `rolePermissions` satırı yoktur; Admin'de 14, Viewer'da 3 mod0251 `Module` satırı vardır (kontrol);
-  - (ii) üç `permissions` belgesi silinir (FU36 öncesi katalog), her rolün izin kimliği kümesi kaydedilir; `SeedAsync` ikinci kez:
-    üç satır yeniden ve **birer kez** vardır (`IsSystem`, `Scope = Tenant`), her rolün izin kimliği kümesi değişmemiştir, üç anahtar için
-    satır yoktur;
-  - (iii) `SeedAsync` üçüncü kez: `permissions` ve `rolePermissions` belge sayıları değişmez.
+  eşleşmesine girmez) → virgül + yeni satır `        "mod0251.employee.cancel-any-draft"` → beklenen kırmızı: (i) Viewer vakası **ve
+  (ii)**; AC-8 yeşil kalır.
+  **S-8 (rev 1.1, F-7; süzgecin kendi sabotajı):** çapa DL-1'deki yeni seçim satırı
+  `            .Where(p => allowedPermissionKeys.Contains(p.Key) && !ExplicitGrantOnlyPermissions.Keys.Contains(p.Key))` (`grep -c -x -F` → 1
+  beklenir; main'de bugün 0, eski satır 1, ölçüldü). Sabotaj iki adımdır ve birlikte uygulanır: süzgeç kaldırılır (satır main'deki
+  `            .Where(p => allowedPermissionKeys.Contains(p.Key))` olur) **ve** S-2'nin liste eklemesi yapılır. Beklenen kırmızı: AC-8 (i)
+  (tohum kiracısının Admin'inde `read-tenant-wide` `Module` satırı) ve AC-8'in bütün veritabanı koşulu; ayrıca AC-7 (i) ve (ii). S-2'nin
+  AC-8'i yeşil bıraktığı kayıtla birlikte bu, AC-8'deki farkı süzgecin yarattığını gösterir. Geri alınır.
+- [ ] AC-8 (zorunlu, gerçek Mongo) — Var olan veritabanında tohum (`EmployeeExplicitGrantSeedMongoTests`, kendi `mongod`'u, 27017 yasak).
+  Taze veritabanında **ilk** `DataSeeder.SeedAsync`'ten **önce** ikinci bir kiracı B kurulur: Admin, Viewer ve bir özel rol (ör.
+  `HR Specialist`; rol belgeleri doğrudan `roles`'a, şablonla verilen izinleriyle). B'nin oturmamış hâli ilk tohumda yerleşir (ör.
+  kendi kendine hizmet izinleri, `DataSeeder.cs@bbcf42ba2:1287-1323`); kümeler ilk tohumdan **sonra** kaydedilir (rev 1.1, F-3).
+  - (i) ilk `SeedAsync`'ten sonra: tohum kiracısının SuperAdmin, Admin ve Viewer rollerinde ve B'nin üç rolünde üç anahtar için
+    `rolePermissions` satırı yoktur. Kontrol sayıları (rev 1.1, F-5; ölçüt açık): tohum kiracısının Admin'inde
+    `GrantSource = Module` ve `SourceModuleCode = "mod0251"` satırı **16**'dır (14 `mod0251.*` + `platform.person.lookup_validation` +
+    `platform.audit.events.append`; `DataSeeder.cs@bbcf42ba2:58-62`, `:1162`, `:1235-1245`, katalog `:664-665`); bunlardan izni
+    `Permission.Module == "mod0251"` olan **14**'tür. Viewer'da iki ölçütle de **3**'tür. Test iki sayıyı da ayrı `Assert` ile yazar;
+  - (ii) her iki kiracının her rolünün izin kimliği kümesi kaydedilir; üç `permissions` belgesi silinir (FU36 öncesi katalog); `SeedAsync`
+    ikinci kez: üç satır yeniden ve **birer kez** vardır (`IsSystem`, `Scope = Tenant`); iki kiracının bütün rollerinin kümesi
+    değişmemiştir;
+  - (iii) `SeedAsync` üçüncü kez: `permissions` ve `rolePermissions` belge sayıları değişmez; iki kiracının rol kümeleri yine aynıdır;
+  - (iv) her tohum koşusundan sonra **bütün veritabanında** (bütün kiracılar, bütün roller) izni üç anahtardan biri olan ve
+    `GrantSource ≠ Manual` olan `rolePermissions` satırı **0**'dır (sorgu izin kimliğiyle; (ii)'de silinen eski kimlikler de sorguya girer).
 
-  Ön koşul (ii)'nin kümesi başka bir tohum adımıyla değişirse işçi durur ve bunu kayda yazar (Ölçülemeyenler). S-2, S-3, S-4 bu maddeyi
-  kırmızı yapar.
+  Ön koşul (ii)'nin kümesi başka bir tohum adımıyla değişirse işçi durur ve bunu kayda yazar (Ölçülemeyenler). S-1 (i) ve (iv)'ü, S-4
+  (ii)'yi, S-8 (i) ve (iv)'ü kırmızı yapar; S-2 ve S-3'te bu madde yeşil kalır (AC-7).
 - [ ] AC-9 (zorunlu) — Kapsam taban dosyası: üç satır `,0` ile eklenir; `PermissionScopePreservationTests`'in iki testi yeşildir.
   **İşçinin ilk adımı** (Implementation Notes "Kapsam taban dosyası"): katalog satırları eklenip CSV eklenmeden odaklı koşu →
   `Baseline_covers_every_seeded_permission_and_nothing_else` kırmızı ve "seeded but not in baseline" listesinde tam bu üç anahtar; çıktı
@@ -438,12 +539,13 @@ belirtilen `grep -c`) ile **1** ölçülür; 1 değilse sabotaj uygulanmaz, iş�
   yukarıdaki iki test kırmızı.
 - [ ] AC-11 (zorunlu) — Sayı kuralı: işçi **başlangıçta** tabanı ölçer: `N = AccountKindTests.cs`'teki `Assert.Equal(N, ExplicitGrantOnlyPermissions.Keys.Count)`
   ile `SupplierPortalExplicitGrantPermissionTests.cs`'teki aynı satır (ikisi eşit olmalı) ve `Keys` başlatıcısındaki ad sayısı. Yeni değer
-  **N + 3**'tür. Beklenen iki durum:
-  - FU33 DL-1 main'e girmişse (iki `Procurement…` `const`'u var): **19 → 22**;
-  - girmemişse: **17 → 20**.
+  **N + 3**'tür. **Beklenen tek değer (rev 1.1, F-2): 19 → 22.** Varsayılan sırada DL-1, FU33 DL-1 (iki `Procurement…` `const`'u) ve
+  FU32 DL-1 main'e girdikten sonra başlar; FU32 sayıyı değiştirmez.
 
-  Başka bir N ölçülürse (üçüncü bir iş anahtar eklemiş) işçi durur ve sorar. İki testte yalnız sayı, test adı (sayının İngilizce adı), bir
-  yorum satırı ve `AccountKindTests`'te üç `Contains` satırı değişir. S-1 iki testi kırmızı yapar.
+  Başka bir N ölçülürse işçi durur ve sorar. Tek istisna: **17 → 20** yalnız sahibin sırayı değiştiren **açık kararıyla** geçerlidir
+  (K-2 seçenek (b)); o durumda teslim kaydı K-2 kararının kayıt yolunu taşır ve 17 o kayda bağlıdır. Kayıt yoksa 17 ölçülmesi "dur ve
+  sor" demektir. İki testte yalnız sayı, test adı (sayının İngilizce adı), bir yorum satırı ve `AccountKindTests`'te üç `Contains`
+  satırı değişir. S-1 iki testi kırmızı yapar.
 - [ ] AC-12 (zorunlu) — Gerileme: var olan ExplicitGrantOnly testleri değişmeden yeşil (`LeaveExplicitGrantPermissionTests`,
   `SupplierPortalExplicitGrantPermissionTests` yalnız `:65` ile, `DoctorInsightsPermissionSeedTests`, `KnowledgePermissionSeedTests`,
   `AccountContactReadAllPermissionSeedTests`, `DefaultRolePermissionTemplateTests`); `PermissionSegmentNormalizerTests`,
@@ -451,20 +553,28 @@ belirtilen `grep -c`) ile **1** ölçülür; 1 değilse sabotaj uygulanmaz, iş�
   Vitest koşusu; gerçek sayılar ve önceden bilinen kırmızılar taban karşılaştırmasıyla raporlanır.
 - [ ] AC-13 (zorunlu, süreç) — Kapsam: `git diff --name-only <taban>...HEAD -- . ':(exclude)docs/records'` yalnız Repo Scope dosyalarını
   gösterir. Listede `services/Diten.HcmService`, `services/Diten.Platform`, `gateway/`, `DefaultRolePermissionTemplate.cs`,
-  `AssignPermissionCommandHandler.cs`, `perm-label.js`, `role-permission-label-ledger.md` yoktur. `ExplicitGrantOnlyPermissions.cs` ve
-  `DataSeeder.cs` farklarında `-` satırı yoktur. Sabotaj (süreç): listeye bir HCM dosyası eklenmiş dalda ölçüm farkı gösterir ve kabul durur.
+  `AssignPermissionCommandHandler.cs`, `RoleRepository.cs`, `perm-label.js`, `role-permission-label-ledger.md` yoktur.
+  `ExplicitGrantOnlyPermissions.cs` farkında `-` satırı yoktur; `DataSeeder.cs` farkında `-` ile başlayan **yalnız** `:1255`'in eski metni
+  vardır (`git diff -U0 … -- <DataSeeder.cs> | grep -c '^-[^-]'` → 1; rev 1.1, F-7). Sabotaj (süreç): listeye bir HCM dosyası eklenmiş
+  dalda ölçüm farkı gösterir ve kabul durur.
 - [ ] AC-14 (zorunlu, süreç) — Kod kapısı: kod, bu paket sürümünün CT-APR-02 incelemesi ve CT-APR-01 onay satırı main'e girdikten ve
   "Açık kararlar" DL-1 kapısı kapandıktan sonra yazılır. Teslim kaydı `python3 scripts/pack_approval.py check <paket>` çıktısını (çıkış 0),
-  paket sha256'sını ve K-1, K-2, K-3, K-6 kararlarının kayıt yolunu taşır. Sabotaj (süreç): paketin bir boşlukla değiştirilmiş kopyasında
+  paket sha256'sını, FU33 DL-1 ve FU32 DL-1'in main'deki birleşme commit'lerini (ya da K-2'nin sırayı değiştiren kararının kayıt yolunu) ve
+  K-1, K-3, K-6 kararlarının kayıt yolunu taşır. Sabotaj (süreç): paketin bir boşlukla değiştirilmiş kopyasında
   `check` çıkış 0 vermez; ret çıktısı kayda yazılır.
 - [ ] AC-15 (zorunlu, süreç) — Dağıtım sırası ve salt okunur ölçüm, her ortam için ayrı satır:
   - (i) FU36'lı Auth sürümünün dağıtım zamanı, Ö-9 manifestinde üç anahtardan birini bildiren ilk Platform sürümününkinden öncedir
     (böyle bir sürüm yoksa "yok" yazılır);
-  - (ii) dağıtımdan sonra salt okunur sorgu: `permissions`'ta üç anahtar birer kez, `IsSystem = true`, `Scope = 0`; hiçbir kiracının
-    SuperAdmin / Admin / Viewer rolünde üç anahtar için `System` ya da `Module` satırı yoktur.
+  - (ii) dağıtımdan sonra salt okunur sorgu (rev 1.1, F-8): `permissions`'ta üç anahtar birer kez, `IsSystem = true`, `Scope = 0`; **bütün
+    kiracıların bütün rollerinde** (hazır ve özel) izni üç anahtardan biri olan ve `GrantSource ≠ Manual` olan `rolePermissions` satırı
+    **0**'dır;
+  - (iii) üç anahtardan biri `IsSystem = false` bulunursa işçi **durur ve sahibe sorar**; satıra dokunmaz. Neden: Platform eşitlemesi
+    tohumdan önce gelmişse satır kullanıcı tanımlı yaratılır (`InternalPermissionsController.cs@bbcf42ba2:90`), tohum var olan satırı
+    düzeltmez (`DataSeeder.cs@bbcf42ba2:240-245`) ve katalog silme eşitlemesi kullanıcı tanımlı satırı silebilir (`:202`).
 
   Sorgu metni ve tarih kayıtta yer alır; sorgu yazmaz. Canlı ortamda ölçüm yalnız sahibin ayrı izniyle yapılır; paket canlıya yazmaz.
-  Sabotaj (süreç): (ii) sorgusu, Admin satırı tohumlanmış bir test veritabanında koşulunca 1 döner; çıktı kayda yazılır.
+  Sabotaj (süreç): (ii) sorgusu, özel bir role `Module` satırı tohumlanmış bir test veritabanında koşulunca 1 döner; (iii) sorgusu
+  `IsSystem = false` satırlı bir test veritabanında satırı gösterir; iki çıktı kayda yazılır.
 
 ## Test Expectations
 
@@ -472,16 +582,18 @@ belirtilen `grep -c`) ile **1** ölçülür; 1 değilse sabotaj uygulanmaz, iş�
 |---|---|
 | Liste birim | Tam adlar, büyük-küçük harf, sayı taban + 3, kardeşler dışarıda, yalnız ekleme (AC-1, AC-11) |
 | Üç otomatik yol | Şablon, tam katalog, hak eşitlemesi; elle yazılmış depolar üzerinden üretim sınıfları (AC-2…AC-4) |
-| Açık yol | Verir, 409 tekrar, kiracılar arası 404 (AC-5) |
-| Tohum birim | Katalog satırı biçimi; mod0251 listeleri ∩ `Keys` = ∅, listeler aynen (AC-6, AC-7) |
-| Gerçek Mongo | Taze ve var olan veritabanında tohum; rol satırı yok, idempotent (AC-8) |
+| Açık yol | Verir ve kayıt tutan denetim sahtesinde tek `role_permission_granted`, 409 tekrar ve yeni kayıt yok (AC-5 (i), (ii)); kiracılar arası 404 gerçek Mongo'da üretim `RoleRepository` ile (AC-5 (iii)) |
+| Tohum birim | Katalog satırı biçimi; mod0251 listeleri ∩ `Keys` = ∅, listeler aynen, atama yöntemi süzgeci (AC-6, AC-7) |
+| Gerçek Mongo | İki kiracılı (tohum kiracısı + B: Admin, Viewer, özel rol) taze ve var olan veritabanında tohum; rol kümeleri aynı, bütün veritabanında `GrantSource ≠ Manual` = 0, idempotent (AC-8) |
 | Kapsam tabanı | Kırmızı-önce koşu, sonra yeşil (AC-9) |
 | Yerelleştirme | Vitest etiket defteri testi (AC-10) |
 | Gerileme | Var olan liste ve tohum testleri, tam Auth takımı, Release derlemesi, tam Vitest (AC-12) |
 | Süreç | Kapsam farkı, onay aracı, dağıtım sırası ve ortam ölçümü (AC-13…AC-15) |
 
-Kural üretim koduyla ölçülür; her sabotaj üretim kodunu bozar, test sahtesini değil. Sabotajlar S-1…S-6: zorunlu olanlar S-1 ve S-2
-(görev metni); S-3…S-6 AC-6, AC-7, AC-10 ve AC-5'in boş geçmediğini gösterir.
+Kural üretim koduyla ölçülür; her sabotaj üretim kodunu bozar, test sahtesini değil. Sabotajlar S-1…S-8: zorunlu olanlar S-1 ve S-2
+(görev metni); S-3…S-6 AC-6, AC-7, AC-10 ve AC-5'in boş geçmediğini gösterir; S-7 (AC-5 (iii), `RoleRepository` kiracı süzgeci) ve S-8
+(AC-8, `AssignModuleGrantsAsync` süzgeci) rev 1.1'de eklendi. Beklenen kırmızılar her sabotajın kendi satırındadır; S-2 ve S-3'te AC-8'in
+yeşil kalması da beklenen sonuçtur ve kayda yazılır.
 
 ## Page Help (UXH-001)
 
@@ -499,7 +611,8 @@ Yeni sayfa yok, sayfa yardımı yok, tur gerekmez. Var olan rol izinleri ekranı
 - [ ] Künye `ready-for-dev` yapılır (S-49), sonra bağımsız inceleme (CT-APR-02) ve `reviews.tsv` satırı; açık ENGEL yok.
 - [ ] Sahibin bu sürüme «onayla» sözü. V-1, V-2, V-3 kartta ayrı satırdır.
 - [ ] CT-APR-01 onay satırı (yüksek risk; paketi yazmamış onaylayıcı).
-- [ ] K-1, K-2, K-3, K-6 kararları (DL-1'i engeller).
+- [ ] FU33 DL-1 ve FU32 DL-1 main'de (varsayılan sıra; K-2 yalnız sahip sırayı değiştirirse); K-1, K-3 kararları; K-6 (MOD-0251 onayının
+  main'e girmesi) (DL-1'i engeller).
 - [ ] K-4 kararı ve beş dil metni (DL-1'in AC-10'unu engeller).
 - [ ] K-5: kayıt satırı için ayrı söz.
 - [ ] Bilgi notları gönderildi (Follow-up): FU33 sahibi (sayı), MOD-0149-FU03 sahibi (CSV), Ö-9 sahibi (dağıtım sırası), MOD-0251 sahibi.
@@ -510,15 +623,25 @@ Yeni sayfa yok, sayfa yardımı yok, tur gerekmez. Var olan rol izinleri ekranı
 
 | Yol | SuperAdmin'e (ve öteki hazır rollere) gider mi? | Kanıt |
 |---|---|---|
-| Varsayılan şablon (yeni rol / yeni kiracı / tohum ilk açılış) | SuperAdmin tam katalog alır, **eksi `Keys`**. Liste olmasaydı üç anahtar SuperAdmin'e giderdi (Admin'e `AdminModules` dışında olduğu için, Viewer'a eylem `read` olmadığı için gitmezdi) | `DefaultRolePermissionTemplate.cs@bbcf42ba2:203-210`, `:218-235`, `:66` |
-| Tam katalog yolu (Platform eşitlemesinin ilk yaratması / yeniden etkinleştirmesi) | Hayır, liste süzer. Tohum satırı ekleme bu yolu çağırmaz | `FullCatalogPermissionGrantService.cs@bbcf42ba2:39-46`; `InternalPermissionsController.cs@bbcf42ba2:80-96`, `:110-117` |
-| Hak eşitlemesi | Hayır, liste süzer. Ayrıca `HCM-EMPLOYEE-MASTER` kodu `hcm-employee-master` modülünü arar, tohum satırları `mod0251`'dir (çıkarım: bugün bu yoldan seçilmezler) | `EntitlementPermissionSyncService.cs@bbcf42ba2:349-351`; `ModulePermissionResolver.cs@bbcf42ba2:36-37`, `:93-103` |
-| Tohumun mod0251 ataması | SuperAdmin'e hiç dokunmaz; Admin / Viewer'a yalnız listedeki anahtarları verir; `Keys`'e bakmaz | `DataSeeder.cs@bbcf42ba2:1161-1162`, `:1221-1275` |
+| Varsayılan şablon (yeni rol / yeni kiracı / tohum ilk açılış) | SuperAdmin tam katalog alır, **eksi `Keys`**. Liste olmasaydı üç anahtar SuperAdmin'e giderdi (Admin'e `AdminModules` dışında olduğu için, Viewer'a eylem `read` olmadığı için gitmezdi) | `DefaultRolePermissionTemplate.cs@bbcf42ba2:203-210`, `:218-235`, `:66`; yazmalar `RoleProvisioningService.cs@bbcf42ba2:53`, `:83` ve `DataSeeder.cs@bbcf42ba2:1205` (ikisi de `DefaultRoleProvisioningRule.GrantsFor`) |
+| Tam katalog yolu (Platform eşitlemesinin ilk yaratması / yeniden etkinleştirmesi) | Hayır, liste süzer. Tohum satırı ekleme bu yolu çağırmaz | `FullCatalogPermissionGrantService.cs@bbcf42ba2:39-46`, yazma `:79`; `InternalPermissionsController.cs@bbcf42ba2:80-96`, `:110-117` |
+| Hak eşitlemesi (genel yol, yazma `EntitlementPermissionSyncService.cs@bbcf42ba2:431`) | Hayır, liste süzer. Ayrıca `HCM-EMPLOYEE-MASTER` kodu `hcm-employee-master` modülünü arar, tohum satırları `mod0251`'dir (çıkarım: bugün bu yoldan seçilmezler) | `EntitlementPermissionSyncService.cs@bbcf42ba2:349-351`; `ModulePermissionResolver.cs@bbcf42ba2:36-37`, `:93-103` |
+| Tohumun mod0251 ataması (`AssignModuleGrantsAsync`, yazma `:1273`) | SuperAdmin'e hiç dokunmaz; Admin / Viewer'a yalnız listedeki anahtarları verir. Main'de `Keys`'e bakmaz (`:1254-1256`); üç liste (19 anahtar) `Keys`'in 17 üyesinden hiçbirini taşımaz (ölçüldü) → **DL-1 süzgeç ekler** (rev 1.1, F-7; S-8) | `DataSeeder.cs@bbcf42ba2:33-62`, `:1161-1162`, `:1221-1275` |
+| Kiracı yöneticisi kendi kendine hizmet uzlaştırması (her açılış, her kiracının Admin'i) | Hayır. Yalnız `TenantSelfServicePermissions` (4 anahtar: `platform.tenant-security.read` / `.manage`, `platform.tenant-navigation.manage`, `auth.users.lookup`) | `DataSeeder.cs@bbcf42ba2:1287-1323`, yazma `:1310`; `TenantAdminSelfServiceReconciler.cs@bbcf42ba2:36`; `DefaultRolePermissionTemplate.cs@bbcf42ba2:101-113` |
+| Dışa aktarma izni geri doldurma (her açılış, her kiracı) | Hayır. Yalnız üç çift: `auth.users.export`, `auth.roles.export`, `mdm.brands.export` | `DataSeeder.cs@bbcf42ba2:219-221`; `ExportGrantBackfillRunner.cs@bbcf42ba2:13-21`, yazma `:231-233`; `ExportGrantBackfill.cs@bbcf42ba2:78-87` |
+| tenant97c5 tohum adımları | Hayır. Sabit anahtar listeleri (ör. `BrandProductPermissionKeys`, `WorkflowPermissionKeys`); aralıkta `mod0251` → 0 | `DataSeeder.cs@bbcf42ba2:1325-2131`, yazmalar `:1360`, `:1408`, `:1470`, `:1539`, `:1595`, `:1648`, `:1695`, `:1743`, `:1820`, `:1901`, `:1978`, `:2040` |
+| Tohum kiracısının hak verilmiş modül izinleri | Hayır. Yalnız `goldenslim` modülü ve workflow anahtarları, yalnız tohum kiracısının Admin'i | `DataSeeder.cs@bbcf42ba2:2132`, `:2151-2153`, yazma `:2172` |
+| Hak eşitlemesinin özel profilleri | Hayır. Yalnız ürün ve depo modül kodları; ikisi de `Keys` süzgecinden **sonra** çağrılır | `EntitlementPermissionSyncService.cs@bbcf42ba2:349-351` (süzgeç), `:358-363`, `:389` (çağrılar), yazmalar `:853`, `:1216` |
+| Hak uzlaştırma işletim deposu (elle koşulan tek seferlik iş) | Hayır. Plan tek modüle (`product-item-sku-master`) ve tek kiracıya sabitlenmiştir | `EntitlementReconciliationOperationStore.cs@bbcf42ba2:127-133` (yazma `:129`); `EntitlementReconciliationPlan.cs@bbcf42ba2:45-46`, `:52` |
+| Taban izin geri çekme koşucusu (Q358 / Q10a tanımları) | Hayır. Yalnız tanımındaki sabit anahtarların var olan satırlarını kaldırır ya da dönüştürür; `RolePermission` kuran satırı yok | `Q358ShipmentGrantRetractionRunner.cs@bbcf42ba2:125-128` (`definition.AllKeys`) |
+| Açık atama (kişi) | Evet, yalnız bilerek verilirse: `GrantSource = Manual`, denetim kaydıyla | `AssignPermissionCommandHandler.cs@bbcf42ba2:82` |
 | Joker / "tüm izinler" | Yok. Token izinleri rol satırlarından okunur | `PlatformLoginCommandHandler.cs@bbcf42ba2:135-139`; `LoginCommandHandler.cs@bbcf42ba2:248`; `git grep '"\*"'` Auth `src` → 0 |
 | Platform kapsamı | Anahtarlar `Tenant` kapsamlıdır; platform-admin değildir | `Permission.cs@bbcf42ba2:63`; `DefaultRolePermissionTemplate.cs@bbcf42ba2:44-45` |
 | HCM uç denetimi | SuperAdmin kısayolu yok; yalnız tam claim | `HcmService…/PermissionAuthorizationHandler.cs@bbcf42ba2:12-30` |
 
-Sonuç: liste girdikten sonra SuperAdmin üç anahtarı **yalnız açık atamayla** alır. Kapatılan tek gerçek açık varsayılan şablonun
+Sonuç: liste girdikten sonra SuperAdmin üç anahtarı **yalnız açık atamayla** alır. Tablo rev 1.1'de bir rolün `rolePermissions`'ına yazan
+bütün üretim satırlarıyla tamamlandı (F-7). Ölçüm: `git grep -n -E "RolePermission\.(SystemGrant|ModuleGrant|ManualGrant)\(|new RolePermission\("`
+Auth `src` @bbcf42ba2 → 25 satır; her biri tablodaki bir satıra düşer. Kapatılan tek gerçek açık varsayılan şablonun
 SuperAdmin dalıdır (ve gelecekteki Ö-9 sonrası tam katalog / hak eşitlemesi yolları). Bilinen sonuç: geliştirme ortamının
 SuperAdmin hesabı da MOD-0251 ekranlarını ancak elle verilen izinle görür (Procurement'taki gibi bir SuperAdmin kısayolu HCM'de
 yoktur; FU33'ün Follow-up'ındaki sorun burada yoktur).
@@ -544,7 +667,7 @@ fiilsiz Vitest'i kırmızı yapar; liste katalogdan sonra gelirse ara sürümde 
 **Keşif bulguları (DCP-002, `DISCOVERY.txt`, iki bulgu).**
 1. `MOD-0018-FU33-procurement-approval-role-explicit-grants.md` (paket bulgusu, `:28`). **Karar: mükerrer değil, sıra bağı.** Aynı açık-atama
    desenidir ama başka anahtarlar (`procurement.*`) ve başka kaynak (MOD-0141 / MOD-0145). Ortak dosyalar `ExplicitGrantOnlyPermissions.cs`,
-   `AccountKindTests.cs`, `SupplierPortalExplicitGrantPermissionTests.cs:65`. Sıra K-2; sayı kuralı AC-11.
+   `AccountKindTests.cs`, `SupplierPortalExplicitGrantPermissionTests.cs:65`. Sıra: varsayılan FU33 önce (Dependencies, K-2); sayı kuralı AC-11.
 2. `docs/roadmap/plans/mvp6-process-pilot-01/CT-QUEUE.tsv` Q241 (görev bulgusu, `:30`): MOD-0183 gateway rotaları ve izin anahtarları
    erişilebilirliği, durumu "NOT RUN". **Karar: ilgisiz.** Başka modül (sevkiyat izleme), başka anahtarlar; eşleşme yalnız "permission keys"
    sözcüklerindendir. İşlem yok.
@@ -567,13 +690,14 @@ da yetenek kimliği getirmez; MOD-0251 Ö-6'nın Auth karşılığıdır.
 
 - **FU33 sahibine bilgi (aynı Auth sahibi).** FU33 rev 1.1 metni `Keys.Count` için 15 → 17 der (`MOD-0018-FU33…md@771d9f227:104`, `:239`,
   AC-1 (iii) `:443`); main bugün 17'dir (MOD-0149-FU02 iki anahtar ekledi). FU33 DL-1 başlamadan sayı satırları dar revizyonla 17 → 19
-  olmalı; FU36 FU33'ten önce girerse FU33 de "taban + 2" kuralıyla yazar.
+  olmalı. Varsayılan sırada FU36 FU33'ten sonra gelir (rev 1.1, F-2); sahip sırayı değiştirirse (K-2 (b)) FU33 "taban + 2" kuralıyla
+  yazar.
 - **MOD-0149-FU03 sahibine bilgi (XMC-001, yalnız bilgi).** FU03 `DataSeeder.cs`'e dört katalog satırı yazar (`@f0e2f6fbb:393`) ama paket
   metninde `permission-scope-baseline.csv` ve rol ekranı fiilleri yok (`grep` → 0). Aynı iki test onu da kırmızı yapar.
 - **Ö-9 (HCM manifesti) sahibine bilgi.** Manifest üç anahtardan birini bildirecekse önce her ortamda FU36'lı Auth (Runtime Constraints);
   modül etiketinin `mod0251` ↔ `hcm-employee-master` oynaması `view` / `create_draft` için bugün de var.
-- **MOD-0251 sahibine bilgi.** Anahtar adları sürüm 9 tablosundan alındı (`:577-579`); onaylı sürüm farklı yazarsa önce bu paket
-  revizyonu (K-6). Kaynak satır kayması (Implementation Notes).
+- **MOD-0251 sahibine bilgi.** Anahtar adları sürüm 9 tablosundan alındı (`:577-579`) ve dal düzeyinde onaylı sürüm 8'le aynıdır
+  (`@ac6c96423:571-573`). Main'e giren onaylı sürüm farklı yazarsa önce bu paket revizyonu (K-6). Kaynak satır kayması (Implementation Notes).
 - **Canlıda kiracı rollerine izin verme** (K-7): hangi kiracıda, kimin rolüne, kim verir. Paketin dışındadır.
 
 ## Audited Events
@@ -599,7 +723,7 @@ da yetenek kimliği getirmez; MOD-0251 Ö-6'nın Auth karşılığıdır.
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-1 | çekirdek dilim — üç anahtar (`mod0251.employee.read-tenant-wide`, `.cancel-any-draft`, `.link-account`) `ExplicitGrantOnlyPermissions`'a gerekçeli `const` ile ve Auth tohum kataloğuna (`Tenant`, `mod0251`); tohumun Admin / Viewer listelerine girmez; hiçbir hazır role kendiliğinden gitmez, yalnız açık atamayla; kapsam taban dosyası üç satır; rol izinleri ekranında iki fiil 7 dilde; AC-1…AC-15 | Module Summary, Ownership and Boundaries, Owned Objects, Entity Fields, Repo Scope, Dependencies, Runtime Constraints, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events | E4 | plan kimliği yok | plan satırı yok |
+| DL-1 | çekirdek dilim — üç anahtar (`mod0251.employee.read-tenant-wide`, `.cancel-any-draft`, `.link-account`) `ExplicitGrantOnlyPermissions`'a gerekçeli `const` ile ve Auth tohum kataloğuna (`Tenant`, `mod0251`); tohumun Admin / Viewer listelerine girmez ve tohum atama yöntemi `Keys`'i süzer; hiçbir hazır role kendiliğinden gitmez, yalnız açık atamayla; kapsam taban dosyası üç satır; rol izinleri ekranında iki fiil 7 dilde; AC-1…AC-15 | Module Summary, Ownership and Boundaries, Owned Objects, Entity Fields, Repo Scope, Dependencies, Runtime Constraints, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events | E4 | plan kimliği yok | plan satırı yok |
 
 DL-1 bu paketin tek ve çekirdek dilimidir (Implementation Notes "Neden tek dilim"). Kanıt seviyesi E4: kalıcılık (gerçek Mongo tohum),
 RBAC / kiracı, denetim ve hata yolları; ayrıca ortam başına dağıtım sırası ve salt okunur ölçüm (AC-15). Paket tek «onayla» sözü ve tek
@@ -611,18 +735,18 @@ CT-APR-01 satırıyla onaylanır. İş notu `Kapsanan dilim: DL-1` satırı taş
 
 | Dilim | Engelleyen açık karar / bağımlılık |
 |---|---|
-| DL-1 | Kod kapısı (AC-14); K-1 (Ö-7 ile sıra); K-2 (FU33 ile sıra); K-3 (MOD-0149-FU03 ile sıra); K-6 (onaysız kaynak); K-4 ve beş dil metni (AC-10). Dağıtım kapısı: Ö-9 manifest sürümünden önce, her ortamda (AC-15) |
+| DL-1 | Kod kapısı (AC-14); **FU33 DL-1 ve FU32 DL-1 main'de** (varsayılan sıra; K-2 yalnız sahip sırayı değiştirirse); K-1 (Ö-7 ile sıra); K-3 (MOD-0149-FU03 ile sıra); K-6 (MOD-0251 onayının main'e girmesi); K-4 ve beş dil metni (AC-10). Dağıtım kapısı: Ö-9 manifest sürümünden önce, her ortamda (AC-15) |
 
 **Kararlar:**
 
 | # | Konu | Seçenekler | CT önerisi (karar değil) | Sahip | Engellediği dilim |
 |---|---|---|---|---|---|
 | K-1 | Ö-7 (hesap–kişi bağı ve Çalışan rolü, başka ekip üyesine devredildi) ile sıra. Defter: "Kimlik servisinin aynı dosyalarına dokunan Ö-3 ve Ö-6 onunla aynı anda yazılmaz; sıra onunla kararlaştırılır" (`work-ledger.md@bbcf42ba2:233-234`) | (a) FU36 önce, Ö-7 sonra · (b) Ö-7 önce · (c) aynı anda, ortak dosya listesi önceden yazılarak | **(a):** FU36 küçüktür, yalnız ekleme yapar, MOD-0251 DL-2 / DL-3 / DL-8'in önündedir; Ö-7'nin dosyaları, dalı ve bitiş günü bilinmiyor (`:234`). Karar Ö-7'yi devralan kişiyle birlikte verilir | **TBD** (MOD-0018 sahibi ile Ö-7'yi devralan ekip üyesi) | DL-1 |
-| K-2 | FU33 DL-1 ile sıra. Plan: önce FU32 / FU33, sonra FU36. Soru: FU33 DL-1 hazır değilse FU36 bekler mi? | (a) Bekler · (b) Beklemez; sayı kuralı (AC-11) iki durumu taşır, FU33 sonra "taban + 2" ile yazar | **(b):** FU33 DL-1'in kendi kapıları var (Satın Alma bildirim kayıtları, K-4; FU33 `:775`), MOD-0251 hedefi 2027-01-10. FU32 bu dosyalara yazmaz (Dependencies) | **TBD** (MOD-0018 sahibi) | DL-1 |
+| K-2 | FU33 DL-1 ve FU32 DL-1 ile sıra. **Varsayılan (rev 1.1, F-2): FU36 DL-1 ikisi main'e girdikten sonra başlar** (istenen sıra "önce FU32 / FU33, sonra FU36"); AC-11 tek değer 19 → 22. Soru yalnız şudur: sahip bu sırayı değiştirmek istiyor mu? | (a) Bekler (varsayılan) · (b) Beklemez: **yalnız sahibin sırayı değiştiren açık kararıyla** geçerlidir; o zaman AC-11 17 → 20 olur ve bu sayı K-2 kararının kaydına bağlanır, FU33 sonra "taban + 2" ile yazar | **(a) Bekler.** İstenen sıra budur; FU33 rev 1.1 ve FU32 rev 5.2 main'de, ikisinin onay satırı bu dalda (`approvals.tsv@1779fa85d:180`, `:177`). (b) yalnız MOD-0251 hedefi (2027-01-10) bunu zorlarsa sahibe sorulur | MOD-0018 sahibi (yalnız (b) için karar gerekir) | DL-1 (varsayılanda FU33 / FU32 DL-1'in main'e girmesi) |
 | K-3 | MOD-0149-FU03 ile sıra (aynı `DataSeeder.cs` katalog bloğu; defter "sıra FU06, sonra bu iş… Sahibin kararı bekleniyor", `work-ledger.md@bbcf42ba2:374`) | (a) FU36 önce · (b) FU03 önce | **(a):** FU03 zaten FU06'yı bekliyor; FU36 bağımsız ve küçük. Çakışma yalnız metin birleşmesidir (farklı satırlar) | **TBD** (sahip; FU03 hattı görüş verir) | DL-1 |
 | K-4 | Beş dilin (fr, es, zh, ar, ru) fiil metni nasıl bağlanır | (a) DL-1 içinde l10n-agent yazar; en ve tr bu paketten; Vitest "İngilizce kopya değil" ve "yedi dil" denetler · (b) metin önce bu pakete revizyonla girer (FU33 F-4 yolu) | **(a):** FU33'te revizyon yolunun nedeni, korumanın değerleri onaylı paketten okumasıydı; burada koruma değeri paketten okumaz, varlık ve İngilizce-olmamayı ölçer | MOD-0018 sahibi | DL-1 (AC-10) |
 | K-5 | Kayıt satırı `MOD-0018-FU36` (registry) | (a) satır açılır (FU32 `module-id-registry.md:96` biçimi, durum `draft`), ayrı commit · (b) şimdilik açılmaz | **(a)**, bu paketin onayından bağımsız; kimlik ön kontrolü satırsız da geçer | MOD-0018 sahibi; yazan CT · Auth | Hiçbiri (kod) |
-| K-6 | Kaynak MOD-0251 sürüm 9 onaysız | (a) FU36 kodu A-4 ve defter `:283` sözüyle başlar; MOD-0251'in onaylı sürümü anahtar adını, sayısını ya da "yalnız açık atama" kuralını değiştirirse önce FU36 revizyonu · (b) FU36 kodu MOD-0251'in onaylı sürümünü bekler | **(a):** izin isteği sahip kararına dayanır, paket onayına değil; anahtar adları A-4'te ve dört MOD-0251 sürümünde aynı (çıkarım: yalnız sürüm 9 ölçüldü) | **TBD** (MOD-0018 sahibi; MOD-0251 sahibi görüş verir) | DL-1 |
+| K-6 | Kaynak MOD-0251'in onayı main'de değil. Sürüm 8 (`200ee8f0`) dal düzeyinde onaylı (`approvals.tsv@ac6c96423:177`, yalnız `feature/hcm/mod-0251-dl1-r2`); sürüm 9 (`3eea05de`) onaysız | (a) FU36 kodu A-4 ve defter `:283` sözüyle başlar; main'e giren onaylı sürüm anahtar adını, sayısını ya da "yalnız açık atama" kuralını değiştirirse önce FU36 revizyonu · (b) FU36 kodu MOD-0251 onay satırının main'e girmesini bekler | **(a):** anahtar adı, sayısı ve yalnız açık atama kuralı sürüm 8 ve sürüm 9'da aynıdır (`@ac6c96423:571-573`, `:580-584`, `:1042`; `@e261e547c:577-579`, `:582-594`, `:1073`); açık kalan yalnız onayın main'e girmesidir | **TBD** (MOD-0018 sahibi; MOD-0251 sahibi görüş verir) | DL-1 |
 | K-7 | Canlıda kiracı rollerine üç iznin elle verilmesi | Kim, hangi kiracıda, ne zaman | Paket dışıdır; MOD-0251'in "Kullanıma alma notu" (`@e261e547c:601-602`) ile birlikte ayrı sahip izniyle | **TBD** | Hiçbiri (kod); canlı kullanım |
 
 **CT varsayımları («onayla» ile kesinleşir):**
@@ -634,14 +758,14 @@ CT-APR-01 satırıyla onaylanır. İş notu `Kapsanan dilim: DL-1` satırı taş
 ## Ölçülemeyenler
 
 - **Test koşusu yok.** Kapsam tabanının ve yerelleştirmenin gerekliliği kod okumasıyla ölçüldü; kırmızı-önce kanıtı DL-1 işçisinin ilk
-  adımıdır (AC-9, AC-10). AC-8'in ön koşulu (ikinci tohum koşusunda başka bir adımın rol kümesini değiştirmemesi) koşulmadan ölçülemedi.
+  adımıdır (AC-9, AC-10). AC-8'in ön koşulu (ilk tohumdan sonra iki kiracıda da başka bir adımın rol kümesini değiştirmemesi) koşulmadan ölçülemedi;
+  kodda ölçülen yazıcılar Implementation Notes tablosundadır.
 - **Ö-3 ve Ö-7'nin dosya listesi ve takvimi:** paket ve dal yok (`work-ledger.md@bbcf42ba2:234`).
 - **Başka dallarda `ExplicitGrantOnlyPermissions`'a anahtar ekleyen iş:** yalnız FU33, FU32 ve MOD-0149-FU03 paket metinleri okundu; öteki
   dallar taranmadı. AC-11'in "başka N ölçülürse dur" kuralı bunu kapatır.
 - **Ortamların bugünkü kataloğu ve rolleri** (dev, test, canlı): üç anahtar bugün bir ortamda var mı (beklenmez: hiçbir manifest
   bildirmiyor, tohumda yok — çıkarım). AC-15 (ii) ölçer.
 - **HCM'nin `read-tenant-wide` denetimini MOD-0251'in yazdığı gibi kurup kurmayacağı:** kod main'de yok (`git grep` → 0); MOD-0251'in işidir.
-- **MOD-0251 sürüm 9'un onaylanıp onaylanmayacağı ve anahtar adlarının kalıp kalmayacağı** (K-6). Önceki sürümler bu paket için okunmadı.
 - **Beş dilin metni** (K-4).
 - **CI'nin `[Trait("Category", "Mongo")]` testlerini Auth PR'ında süzüp süzmediği:** `service-tests.yml`'de süzgeç satırı görülmedi
   (`:71` Auth projesi satırı), iş akışının tamamı okunmadı.
