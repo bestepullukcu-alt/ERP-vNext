@@ -3,7 +3,7 @@ status: kayıt — sahip sözüyle kapananlar ile sahip teyidi bekleyenler ayrı
 opened: 2026-12-25
 module: MOD-0156, MOD-0168
 work_package: MOD-0156-FU03 (kuralda varış ülkesi ve distribütör), MOD-0156-FU04 (distribütör fiyat listeleri), MOD-0156-FU05 (distribütörün kendi girişi), MOD-0168-FU02 (satan taraf distribütör) — taslak paketler `execution/domains/commercial-suite/module-packs/` altında
-decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek, S-U, K-DF-8 (sahip, 2026-12-25); K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-4, K-DF-5, K-DF-7, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek, S-U, S-V, S-V, S-W, S-X, S-Y, S-Z (sahip teyidi bekliyor)
+decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek, S-U, K-DF-8 (sahip, 2026-12-25); K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-4, K-DF-5, K-DF-7, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek, S-V, S-W, S-X, S-Y, S-Z (sahip teyidi bekliyor)
 ---
 
 # RC-4 ve RC-5 — distribütör fiyatı, satan taraf ve iskonto kuralı: ortak karar kaydı (2026-12-25)
