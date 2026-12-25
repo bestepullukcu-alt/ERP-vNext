@@ -153,7 +153,7 @@ CT sekiz maddeyi düz sözle sordu; sahip her maddeyi aynen yazıp sonuna «tama
 | K-DS-1 | "Distribütör fiyatıyla sipariş: Bir ayar olur ve kapalı başlar. Fiyatlar girilince siz açarsınız." | «tamam» | 0168-FU02 DL-2 |
 | Y-10 ek | "İskontonun maliyeti: Eski kurallarda ve distribütörsüz siparişte bizim şirkete yazılır. Seçim hem iskontoyu hem bedava malı kapsar." | «tamam» | FU03 DL-1, DL-3 |
 | K-HU-5, K-DF-7, K-DS-5 | "Kural, fiyat ve sipariş ekranlarına yalnız birkaç alan ekleneceği için yeni mockup yapılmaz. Distribütör portalı hariç, onun mockup'ı yapılacak." | «tamam» | FU03 DL-4, FU04 DL-4, 0168-FU02 DL-6 |
-| S-AA ek | "Ajan girişi: dış satış temsilcisi mi, yapay zekâ ajanı mı?" | «Claude gibi bir yapay zekâ ajanını mı kastettin? bunu kastettim» | FU05 DL-5 (yalnız ortak tasarım; ajanın kendi girişi MOD-0024-FU01) |
+| S-AA ek | "Ajan girişi: dış satış temsilcisi mi, yapay zekâ ajanı mı?" | «Claude gibi bir yapay zekâ ajanını mı kastettin? bunu kastettim» | FU05 DL-5 (yalnız ortak tasarım; ajanın kendi girişinin paketi henüz yok, MOD-0024-FU01 yalnız okuma sözleşmesidir) |
 
 Dört paketin 7. revizyonu bu maddeleri sahip kararı olarak taşır; hiçbir dilim artık onları beklemez.
 
@@ -169,6 +169,9 @@ CT dört soruyu düz sözle sordu; sahip her soruyu aynen yazıp sonuna «evet»
 | S-X ek | "Alt distribütörün kendi listesi eskimiş, ana distribütörünki güncel olsun. Yine alt distribütörün kendi listesi mi kullanılsın?" | «evet» | FU04 DL-2 |
 
 S-X ek, aşağıdaki "Liste sırası" CT kararını doğrular; FU04 ve FU05 paketlerinin metni değişmedi.
+
+S-BB'nin sonucu sahibe aynı gün ayrıca bildirildi: sınır içindeki siparişlerin onaysız gittiği şirkette, iskonto sınırı daha geniş depoyla verilen sipariş
+kimseye sorulmadan gider. Sahip değişiklik istemedi.
 
 ### CT uygulama kararları (revizyon 7, sahip sözüne dayanır)
 
@@ -201,7 +204,7 @@ MOD-0156-FU05'in portal adresi (S-D) sahibin ve Ali'nin; S-B, S-C, S-J ve S-P Al
 | 6 | FU03 DL-2 | siparişin varış ülkesi | FU03 DL-1 | kuralın ülkesi |
 | 7 | FU03 DL-3 | siparişin distribütörü kurala gider; satırda maliyet kopyası | FU03 DL-2, 0168-FU02 DL-1, FU04 DL-2 | distribütörü sipariş, ana distribütörü çözümleyici bilir |
 | 8 | 0168-FU02 DL-2 | fiyat distribütör listesinden | 0168-FU02 DL-1, FU04 DL-2 | listeyi FU04 okur |
-| 9 | FU04 DL-3 | Excel içe aktarma, distribütör ürün kodu | FU04 DL-1 | listenin sahibi |
+| 9 | FU04 DL-3 | Excel içe aktarma, distribütör ürün kodu, yanlış eşleşmeyi gerekçeyle kaldırma ucu | FU04 DL-1 | listenin sahibi |
 | 10 | FU04 DL-4 | fiyat ekranları | FU04 DL-1, FU04 DL-3 | içe aktarma ekranı |
 | 11 | 0168-FU02 DL-4 | belge, dil, temsilci adı | 0168-FU02 DL-1 | satan taraf |
 | 12 | 0168-FU02 DL-5 | Platform şablon metinleri | 0168-FU02 DL-4, Platform izni | gönderilen değişkenler |
@@ -223,7 +226,7 @@ MOD-0156-FU05'in portal adresi (S-D) sahibin ve Ali'nin; S-B, S-C, S-J ve S-P Al
 | P4 | FU05 DL-4 | mevcut fiyat ekranında geri alma; `seller-list` açılışının ön koşulu | FU05 DL-2, FU04 DL-4 | aynı ekran |
 | P5 | FU05 DL-7 | bizim girdiğimiz listede distribütör onayı (kapalı çıkar) | FU05 DL-2, FU05 DL-4, FU04 DL-1, FU04 DL-3 | aynı liste ve ekran; ürün kodu yazıcısı |
 | P6 | FU05 DL-8 | e-postalar ve bildirim adresi | FU05 DL-2, FU05 DL-7, FU04 DL-5, 0168-FU02 DL-6, Platform izni | olaylar, şablon ve ayar ekranı |
-| P7 | FU05 DL-5 | dışa açma ve izin bildirimi | P0a, P0b, P0c, iki anahtarın Auth'ta açık atama kaydı (Ali; bildirimden önce), Gateway hız sınırı (MOD-0360-FU01 FU-A), FU05 DL-2, FU05 DL-9, MOD-0360-FU01 DL-3, Gateway ve denetim izinleri; veri: alt distribütör bağları ve her şirket için bir liste ya da kural | dış belirteç, ürün okuma |
+| P7 | FU05 DL-5 | dışa açma ve izin bildirimi | P0a, P0b, P0c, iki anahtarın Auth'ta açık atama kaydı (Ali; bildirimden önce), Gateway hız sınırı (MOD-0360-FU01 FU-A), FU05 DL-2, FU05 DL-9, FU04 DL-3 **canlıda** (yanlış ürün kodu eşleşmesi düzeltilebilsin), MOD-0360-FU01 DL-3, Gateway ve denetim izinleri; veri: alt distribütör bağları ve her şirket için bir liste ya da kural | dış belirteç, ürün okuma |
 | P8 | FU05 DL-6 | distribütör ekranı | FU05 DL-3, FU05 DL-5, FU05 DL-7, **mockup** ve portal adresi | giriş ve kabuk |
 
 Distribütör onayı (DL-7), portal ekranı ve e-postalar canlıya çıkınca açılır; o ana kadar bizim iki kişilik onayımız listeyi yayımlar.

@@ -19,7 +19,7 @@ branch: feature/crm/mod-0156-fu04-distributor-price-lists
 started: 2026-12-25
 target: TBD (CT-APR-02 + ready-for-dev + CT-APR-01 sonrası)
 form_field_count: 7
-decision_ids: [K-DF-1, K-DF-2, K-DF-3, K-DF-4, K-DF-5, K-DF-6, K-DF-7, K-DF-8, Y-3, S-L, S-V, S-W, S-X, S-Z]
+decision_ids: [K-DF-1, K-DF-2, K-DF-3, K-DF-4, K-DF-5, K-DF-6, K-DF-7, K-DF-8, Y-3, S-L, S-V, S-W, S-X, S-X ek, S-Z]
 predecessor: MOD-0156 (fiyat listesi, içe aktarma, onay, değerlendirme)
 consumers: MOD-0168-FU02 (sipariş distribütör listesinden fiyatlanır) · MOD-0156-FU05 (distribütörün kendi yayımladığı liste aynı kayıtta tutulur) · MOD-0156-FU03 (ortak çözümleyici: kuralın distribütörü, ana distribütör) · Web fiyat ekranları
 dependencies:
@@ -45,10 +45,13 @@ dependencies:
 > **Kod kanıtı:** `dosya:satır` atıfları `origin/main` 911ed3a72'den ölçüldü, 2026-12-25; bbcf42ba2'ye kadar atıf yapılan kod değişmedi. Ölçülmeyen
 > yerde "ölçülmedi" yazar.
 >
-> **Revizyon 7 (2026-12-25):** bağımsız inceleme tur 2'nin 10 bulgusu işlendi (`docs/records/reviews/MOD-0156-FU04/2026-12-25-b44721e9.md`; tablo
-> §18'de). Başlıca değişiklikler: fiyat yazan kişi kalemlerden önce kaydedilir; alt distribütör bağı DL-1'de okunur; satan yeni sürümde, dönüştürmede,
-> gönderimde ve onayda yeniden bulunur; ana distribütörün listesi yalnız deponun ve satanın hiç başlamış listesi yoksa kullanılır; distribütör kodu
-> yayımda kaydedilir. K-DF-2, K-DF-5, K-DF-7 ve S-V sahip sözüyle kapandı.
+> **Revizyon 8 (2026-12-25):** bağımsız inceleme tur 3'ün 5 bulgusu işlendi (`docs/records/reviews/MOD-0156-FU04/2026-12-25-a8da6371.md`; tablo
+> §18'de). Başlıca değişiklikler: geç girilen bağda depoların listeleri de düzeltilir; onayda geri çevrilen liste için tek kural (§4.6.2); evre ve karşılaştırma
+> distribütör ayrımı yapar, satanı değişen liste "kullanılmıyor" görünür; gönderimden sonra değişen kalem yayımı durdurur; ürün kodu eşleşmesi onu getiren
+> listeyle birlikte yaşar ve gerekçeyle kaldırılabilir (MOD-0156-FU05 tur 3, F-2).
+>
+> **Revizyon 7 (2026-12-25):** tur 2'nin 10 bulgusu: kişi kalemlerden önce yazılır; alt distribütör bağı DL-1'de; satan her adımda yeniden bulunur; ana
+> distribütörün listesi yalnız deponun ve satanın hiç başlamış listesi yoksa kullanılır.
 >
 > **Revizyon 2–6 (2026-12-25):** Excel ve elle giriş, son geçerli liste, iki kişilik onay, distribütöre bilgi e-postası, ortak satan çözümleyicisi,
 > tekil indeks, distribütörün ürün kodu. Distribütörün kendi girişi ve onayı MOD-0156-FU05'tedir; bu paket onu beklemez.
@@ -113,19 +116,19 @@ bu listeyi okuyabilmesi; distribütör listesinin **bizim ekipçe** Excel'den ve
 
 | Nesne | Değişiklik | Dilim |
 |---|---|---|
-| `PriceList` | `SellerAccountId`, `SellerAccountName`, `SellerAccountCode`, `DistributorAccountId`, `EntryOrigin`, `ContributorIds` | DL-1 |
+| `PriceList` | `SellerAccountId`, `SellerAccountName`, `SellerAccountCode`, `DistributorAccountId`, `EntryOrigin`, `ContributorIds`, `SubmittedItems` | DL-1 |
 | `SellerResolver` (ortak çözümleyici, §4.1.1) | yeni; satan ve alt distribütör bağı DL-1'de, ana distribütörün aday olması DL-2'de | DL-1, DL-2 |
-| `PriceListPhases` | `expired-in-use` (yalnız distribütör listesinde) | DL-1 |
+| `PriceListPhases` | `expired-in-use`, `seller-changed` (ikisi de yalnız distribütör listesinde) | DL-1 |
 | `PriceListInput`, `PriceListDto`, liste süzgeci | aynı alanlar | DL-1 |
 | `ListPublishedAsync`, `ListPublishedForAsync` | liste sahibi anahtara girer | DL-1 |
 | `EvaluationRequest`, `IPriceResolver` | isteğe bağlı `SellerCandidates` | DL-2 |
 | `PriceListRef` | `SellerAccountId`, `SellerAccountName`, `ValidTo`, `Expired` (sonda, varsayılanlı) | DL-2 |
-| `PriceListImport`, yükleme gövdesi, `PriceListImportRow`, `PriceListItem` | liste sahibi alanları; satırda ve kalemde `DistributorSkuCode` (yayıma kadar taşınır) | DL-3 |
-| `DistributorSkuCode` (`commercial_distributor_sku_codes`) | yeni: distribütör + distribütör kodu → bizim ürünümüz | DL-3 |
+| `PriceListImport`, yükleme gövdesi, `PriceListImportRow`, `PriceListItem` | liste sahibi alanları; satırda ve kalemde `DistributorSkuCode` ve `SkuFromRecord` (yayıma kadar taşınır) | DL-3 |
+| `DistributorSkuCode` (`commercial_distributor_sku_codes`) | yeni: distribütör + distribütör kodu → bizim ürünümüz ve onu getiren listeler; gerekçeyle kaldırma ucu | DL-3 |
 | Fiyat listesi ekranları | alan, kolon, süzgeç | DL-4 |
 | `commercial.pricelist.sellerinformed` bildirim olayı ve şablonu | yeni (Platform kataloğu) | DL-5 |
 
-Yeni komut, uç, izin anahtarı: **yok**. Yeni koleksiyon: yalnız `commercial_distributor_sku_codes`.
+Yeni izin anahtarı: **yok**. Yeni komut ve uç: yalnız eşleşme kaldırma (§4.6.1, DL-3). Yeni koleksiyon: yalnız `commercial_distributor_sku_codes`.
 
 ## 4. Entity Fields
 
@@ -137,6 +140,7 @@ Yeni komut, uç, izin anahtarı: **yok**. Yeni koleksiyon: yalnız `commercial_d
 | `SellerAccountName`, `SellerAccountCode` | string? | sunucu yazar | oluşturma anındaki ad ve kod |
 | `DistributorAccountId` | Guid? | sunucu yazar | satıcılı listenin distribütörü (§4.1.1 "satan"); taslakken her yazımda yeniden bulunur, yayımda sabitlenir; gövdeden okunmaz. MOD-0156-FU05 §4.6 görünürlüğü ve S-V buna bağlıdır |
 | `ContributorIds` | string[]? | sunucu yazar | bu listeye fiyat giren, dosya yükleyen, düzenleyen ve dönüştüren herkesin kullanıcı kimliği |
+| `SubmittedItems` | `RoundNo`, `Hash` | sunucu yazar | gönderilen kalemlerin özeti (aşağıda "Gönderimden sonra değişen kalem") |
 | `EntryOrigin` | string? | sunucu yazar | `own-team`; `seller` değerini yalnız MOD-0156-FU05'in yayım adımı yazar |
 
 - **Listeye dokunan hiç kimse onaylayamaz.** `CreatedBy` / `UpdatedBy` yalnız ilk ve son kişiyi tutar (belirteçteki kullanıcı kimliği,
@@ -146,8 +150,17 @@ Yeni komut, uç, izin anahtarı: **yok**. Yeni koleksiyon: yalnız `commercial_d
   geçerlidir; ortak `WorkflowApprovalCore.IsOwn` **değişmez**, öteki modüller etkilenmez. Yeni sürüm boş alanla başlar: kopyalanan fiyatlar önceki
   onaydan geçmiştir. Alanı olmayan eski kayıtta bugünkü kural çalışır.
 - **Önce kişi, sonra kalem.** Bugün kalemler listeden önce yazılır (`PriceListCommandHandlers.cs:211`, sonra `:216-223`); liste yazımı 409 alınca
-  değişen kalem kalır. Bu yüzden kişi önce ayrı bir yazımla eklenir; koşulu taslak durumu ve okunan sürümdür. O yazım tutmazsa kaleme dokunulmaz, 409
-  döner. Kalem ekleme, değiştirme, silme ve yarıda kesilen toplu yazım aynı yoldan geçer; dönüştürme ve sürüm listeyi kişiyle birlikte yazar.
+  değişen kalem kalır. Bu yüzden sıra şudur: bütün denetimler ve MDM ürün okuması, sonra kişinin yazımı (koşulu taslak durumu ve
+  okunan sürüm), sonra kalemler. Kişi yazımı tutmazsa kaleme dokunulmaz, 409 döner. Kalem ekleme, değiştirme, silme ve yarıda kesilen toplu yazım
+  aynı yoldan geçer; dönüştürme ve sürüm listeyi kişiyle birlikte yazar.
+- **Gönderimden sonra değişen kalem.** Kalem yazımı listenin durumuna bakmaz (`PriceListItemWriter.cs:98-154`): kişi yazıldıktan hemen sonra liste
+  gönderilirse kalemler onaydaki listeye düşer. Gönderim çakışınca listeyi yeniden okuyup yine onaya geçirir (`WorkflowApprovalCore.cs:178-194`). Bu
+  yüzden liste `in_review` yazılırken aynı yazımda, silinmemiş kalemlerin kimlik ve sürümlerinin sıralı özeti (SHA-256) ve tur numarası saklanır. Yer:
+  fiyat listesinin kendi deposu (`PriceListStore`, `PricingApproval.cs:255`); ikinci deneme de oradan geçer, ortak onay kodu değişmez. Özet her turda **bir**
+  kez yazılır: kararın kaydı da liste onaydayken aynı depodan geçer (`:336-362`) ve onu yenilemez. Onayda özet yeniden
+  hesaplanır; farklıysa `price_list_items_changed` (§4.6.2). Kalemin sürümü her yazımda artar (`PricingRepositories.cs:19-33`); saat karşılaştırması
+  birden çok örnekte güvenilir olmadığı için seçilmedi. Kural bütün fiyat listelerindedir; alanı olmayan eski onaylarda atlanır. Özet ile yayım yazımı
+  arasındaki an kalan risktir.
 - `EntryOrigin` fiyatı hangi tarafın verdiğini, `SellerAccountId` listenin kimin olduğunu söyler. Gövdedeki değer yok sayılır.
 - **MOD-0156-FU05 ile sınır.** Distribütör bu paketin uçlarına girmez. Kendi taslağını yazar ve yayımlar; o paketin yayım adımı otomatik
   denetimlerden sonra `EntryOrigin = seller` listesini doğrudan `published` olarak üretir. Bu paketin üç yolu (form, sürüm, içe aktarma)
@@ -159,8 +172,8 @@ Yeni komut, uç, izin anahtarı: **yok**. Yeni koleksiyon: yalnız `commercial_d
   fiyatı" demektir.
 - `SellerAccountId` oluşturmadan sonra değişmez (şirket gibi); yeni sürüm (`CreatePriceListVersionCommand`) onu taşır.
 - **Satan değişmişse.** Yeni sürüm ve içe aktarmadan dönüştürme `DistributorAccountId`'yi kopyalamaz, yeniden bulur; taslağın her kaydı da yeniler.
-  Gönderim ve onay satanı bir kez daha bulur; kayıtlı değerden farklıysa 409 `price_list_seller_changed` döner. Onayda liste bu nedenle taslağa
-  düşer (iş akışından gelen onay da); taslak yeniden kaydedilip gönderilir. Böylece hiç kullanılmayacak bir liste "yürürlükte" görünmez.
+  Gönderim ve onay satanı bir kez daha bulur; kayıtlı değerden farklıysa `price_list_seller_changed`. Listenin hangi durumda kaldığı §4.6.2'dedir. Taslak
+  yeniden kaydedilince yeni satanı alır.
 - `SellerAccountId` ve `DistributorAccountId` için sınıf eşlemesi zorunlu: `nullableStringGuid` (`DependencyInjection.cs:1465-1473`). Eşleme unutulursa süzgeç sessizce
   boş döner (AC-9).
 
@@ -178,7 +191,7 @@ bağı olan hesapta çıkış **durur** (aşağıda). Durulan hesap satandır; s
 | üst hesap distribütör | üst hesap; bir distribütörün çok deposu olabilir |
 | üç basamak (A → B → C, hepsi bu türlerde) | A için de B için de C; B depodur |
 | hesabın etkin `sub-distributor-of` bağı var, üst hesabı ana distribütör | hesabın kendisi; ona bağlı depolar için de o |
-| ziyaret edilen hesaba dönülüyor (A → B → A) ya da 10 basamak aşılıyor | bulunamaz: çağıran kendi "geçersiz hesap" kodunu 400 ile döner, günlüğe yazılır |
+| 10 basamak aşılıyor; döngü de (A → B → A) böyle biter, ayrı ziyaret denetimi yazılmaz | bulunamaz: çağıran kendi "geçersiz hesap" kodunu 400 ile döner, günlüğe yazılır |
 
 Döngüyü bağlama ucu önler, ama okuyup sonra yazdığı ve 50 basamak baktığı için (`AccountRepository.cs:290-306`) eşzamanlı istek ya da betik onu bırakabilir.
 Hesap ya da ilişki okunamazsa 503; "üst hesap yok" ya da "bağ yok" sayılmaz. Bir depo kaydı tek distribütöre bağlıdır; ortak binada her distribütör için ayrı depo kaydı açılır
@@ -194,9 +207,14 @@ yoksa ana distribütörünki uygulanır. Bağın aşağıdaki kayıt biçimi CT'
 - **Ana distribütör (DL-2):** tek basamak okunur (ananın anası değil). Aynı anda birden çok etkin ana varsa hiçbiri kullanılmaz ve günlüğe yazılır. Hedef
   silinmişse, türü uymuyorsa ya da bağın süresi dolmuşsa ana yoktur. Süresi dolan bağ çıkışı da durdurmaz: üst hesap duruyorsa hesap yeniden depo sayılır;
   bu yüzden bağ bitirilirken üst hesap da boşaltılır.
-- **Sıra:** bağlar ilk satıcılı listeden **önce** girilir (Handoff). Bağ sonradan girilirse o hesabın eski listeleri ananın distribütör kaydını taşır ve
-  siparişte kullanılmaz. Bunu DL-1'in yeniden hesaplama betiği düzeltir: yalnız etkin bağı olan ve adı verilen hesabın **kendi adına** olan `own-team`
-  listelerinde `DistributorAccountId`'yi hesabın kendisi yapar. Önce kuru çalışır, sayıyı yazar; depo devrine dokunmaz.
+- **Sıra:** bağlar ilk satıcılı listeden **önce** girilir (Handoff). Bağ sonradan girilirse hem o hesabın hem **ona bağlı depoların** eski listeleri ananın
+  distribütör kaydını taşır ve siparişte kullanılmaz; ekranda `seller-changed` görünür (§4.3).
+- **Yeniden hesaplama betiği (DL-1).** Kuru çalışma: etkin bağı olan her hesap ve satanı o olan depolar için, kaydı bugünkü satana uymayan `own-team`
+  listeleri hesap ve liste adıyla yazar (yayımlı, taslak ve onaydaki). Yazma: yalnız işletmenin **adını verdiği** hesap ve depolarda, yalnız yayımlı ve taslak
+  listelerde ve yalnız kayıtlı değer, bağın gösterdiği ana distribütör ya da onun üst hesap zincirindeki bir distribütörse;
+  değeri bugünkü satan yapar, liste sürümünü artırır. Başka distribütörden devredilmiş deponun değeri bu koşulu tutmaz. Depo ananın kendisinden devredilmişse veri ayırt edemez: işletme o depoyu adlandırmaz. Adı
+  verilmeyene dokunulmaz (S-V). Aynı satıcı ve günde yeni satanın listesi varsa (tekil indeks) o liste atlanır ve yazılır. Onaydaki liste iade edilip
+  yeniden kaydedilir. Çıktı işletmede kalır, depoya konmaz.
 - **Neden bu yol:** yeni hesap türü CRM'de ve Web'de depo listelerini değiştirirdi (`PreOrderPorts.cs:107`, `PreOrdersController.cs:60`), hangi anaya
   bağlı olduğunu da söylemezdi; üst hesap alanı tek başına depo ile alt distribütörü ayıramaz ve tarih taşımaz.
 - **Veri işi:** `sub-distributor-of` değeri `account-relationship-type` kümesinde yayımlanır (yönlü). Bu, DL-1 canlıya çıkmadan yapılır. Yayımlanana dek böyle
@@ -224,7 +242,7 @@ Hesabın ülkesi boş ya da tanınmıyorsa liste oluşturulamaz: 400 `price_list
 ### 4.3 Hangi liste yürürlükte
 
 - Anahtar bugün (şirket, ülke); yeni anahtar **(şirket, ülke, liste sahibi)** — şirketimizin listeleri için. Distribütör listesinde
-  ülke anahtara girmez, sahip yeterlidir: (şirket, liste sahibi). Satıcılı okuma **ülkeyle süzmez**: sipariş değerlendirmeye şirketimizin
+  ülke anahtara girmez: (şirket, liste sahibi, `DistributorAccountId`). Satıcılı okuma **ülkeyle süzmez**: sipariş değerlendirmeye şirketimizin
   ülkesini verir (`PreOrderContext.cs:215-217`), distribütörün ülkesi başka olabilir.
 - **Şirketimizin listesi:** `InForceOn` aynen (`PricingCommon.cs:104-109`): günün en son başlayan listesi; süresi bittiyse yürürlükte
   liste yoktur, eskisine düşülmez.
@@ -247,9 +265,13 @@ Hesabın ülkesi boş ya da tanınmıyorsa liste oluşturulamaz: 400 `price_list
 - `Expired` bir bulgu değildir. Yumuşak bulgu siparişi yönetici onayına yollardı (`PreOrderCommandHandlers.cs:489-492`); karar engel
   değil bilgi istiyor. Bilgi `PriceListRef` ile döner; ekran ve sipariş kaydı MOD-0168-FU02'dedir.
 - Hiçbir hesabın başlamış yayımlı listesi yoksa sonuç adet kipidir.
-- Evre `expired-in-use`: **bu sahibin başlamış son listesi, süresi dolmuş**. Siparişin onu kullandığını söylemez; kullanım birden çok hesaba bakılarak
-  seçilir (depo listesi dolmuş, distribütörünki güncelse sipariş ikincisini kullanır). Bugünkü `past` yazılsaydı hâlâ kullanılabilen liste "geçmiş"
-  görünürdü (`PricingCommon.cs:92-95`).
+- **Evre ve etkin bitiş (DL-1).** Bugün ikisi "aynı anahtarın" yayımlı listelerine bakar (`PricingCommon.cs:80-98`, `:112-123`,
+  `PriceListModels.cs:54-57`). Satıcılı listede bu küme aynı `DistributorAccountId`'yi taşıyan listelerdir; eski distribütörün listesi yenisininkini "geçmiş"
+  yapmaz, bitişini de kısaltmaz.
+  - `expired-in-use`: kümenin başlamış son listesi, süresi dolmuş. Siparişin onu kullandığını söylemez; kullanım birden çok hesaba bakılarak seçilir.
+    Bugünkü `past` yazılsaydı hâlâ kullanılabilen liste "geçmiş" görünürdü (`:92-95`).
+  - `seller-changed`: kaydı bugünkü satana uymayan yayımlı liste. `planned`, `in-force` ve `expired-in-use` yerine geçer; `past` olan `past` kalır. Ekran:
+    "Kullanılmıyor: satan değişti". Liste okuması sayfadaki ayrı satıcıların satanını bulur; satan bulunamıyorsa (hesap silinmiş, döngü) tarih evresi kalır.
 - `SellerCandidates` verilmezse (`null`) davranış bugünküdür: yalnız şirketimizin listesi. Boş dizi "distribütör listesi yok"
   demektir; şirketimizin listesine düşülmez.
 - Şirketimizin okuması distribütör listelerini **görmez** (süzgeç `SellerAccountId = null`; alanı olmayan eski belge de eşleşir).
@@ -275,7 +297,7 @@ Hesabın ülkesi boş ya da tanınmıyorsa liste oluşturulamaz: 400 `price_list
 `:1524`). Eski sürüme ayrı izinle ve bu sırayla dönülür (dört pakette aynı): **yazım durdurulur, yedek alınır, silme betiği çalışır, kalan yeni alan
 sayısının 0 olduğu ölçülür, sonra eski sürüm açılır.** Betik satıcılı listeleri (taslak ve onaydakiler dahil), kalemlerini ve içe aktarmalarını ayrı
 koleksiyona alır (kalırlarsa ve ülke aynıysa şirketimizin listesi sanılırlar), kalanlardan yeni alanları siler (`$unset`; her yeni liste
-`ContributorIds` taşır). DL-1 ile yazılır, DL-3 kendi alanlarını ekler, gerçek Mongo'da denenir.
+`ContributorIds`, her gönderilen liste `SubmittedItems` taşır). DL-1 ile yazılır, DL-3 kendi alanlarını ekler, gerçek Mongo'da denenir.
 
 ### 4.6 İndeks
 
@@ -290,8 +312,7 @@ okuma denetiminde de indekste de anahtardadır: devredilen depoda yeni distribü
 
 - **İndekse takılan onay (DL-1).** Depo yazımı tekrar hatasını yakalamaz (`PricingRepositories.cs:19-33`); olaydan gelen onayda gelen kutusu kaydı
   uygulamadan önce yazıldığı için (`ClaimWorkflowOutcomeConsumer.cs:97-115`) fırlayan hata yeniden denenmez ve liste onayda kalırdı. Bu yüzden hata
-  onayı uygulayan yerde yakalanır: liste `price_list_overlap` nedeniyle taslağa döner (bugünkü ret yolu, `PricingApproval.cs:217-223`); karar
-  ucundan gelen istek 409 alır, olaydan gelen işlenmiş sayılır.
+  onayı uygulayan yerde yakalanır ve §4.6.2'nin üçüncü satırı uygulanır: liste `price_list_overlap` nedeniyle taslağa döner, olay işlenmiş sayılır.
 - **İndeksin varlığı.** Kurulum hatası sessizce yutulur (`DependencyInjection.cs:2519-2522`). DL-1 kurulumdan önce aynı anahtara düşen çiftleri sayar,
   dağıtımdan **sonra** iki indeksin varlığını ölçer; yoksa satıcılı liste girilmeye başlanmaz.
 - İndeks MOD-0156-FU05'in `seller` listelerini de kapsar; o paket ayrı indeks açmaz. Şirketimizin kendi listesinde bugünkü denetim sürer.
@@ -300,18 +321,44 @@ okuma denetiminde de indekste de anahtardadır: devredilen depoda yeni distribü
 
 Sahip: «ama onları tutalım onların kodunu da tutabiliriz». Aşağıdaki kural CT yorumudur (karar kaydı, sekizinci tur).
 
-- Tek ortak ve **bağımsız** kayıt: fiyat listesine ya da içe aktarmaya bağ taşımaz (ileride distribütörün satış dosyası da kullanabilir). `DistributorSkuCode` = kiracı, `DistributorAccountId`, distribütör kodu (kırpılmış, büyük harf) → `SkuId`, bizim kodumuz. Tekil anahtar
-  (kiracı, distribütör, kod): iki distribütör aynı kodu farklı ürüne kullanabilir. Depo listesinde anahtar deponun satanıdır. MOD-0156-FU05 DL-3
+- Tek ortak kayıt: distribütörün hesabına aittir (ileride distribütörün satış dosyası da kullanabilir). `DistributorSkuCode` = kiracı, `DistributorAccountId`, distribütör kodu (kırpılmış, büyük harf) → `SkuId`, bizim kodumuz, `SourcePriceListIds`. Tekil anahtar
+  (kiracı, distribütör, kod; silinmemiş): iki distribütör aynı kodu farklı ürüne kullanabilir. Depo listesinde anahtar deponun satanıdır. MOD-0156-FU05 DL-3
   aynı kaydı kullanır.
 - Dosyaya isteğe bağlı "distribütör kodu" sütunu eklenir. İkisi de doluysa ürünü **bizim kodumuz** belirler ve kod taslağın kaleminde taşınır; yalnız
-  distribütör kodu varsa kayıttan bulunur; bulunamazsa satır "eşleşmedi" olur. Yeni sürüm kodu kopyalamaz (eşleşme zaten kayıttadır).
-- **Kayıt yayımda yazılır**, taslakta değil: iade edilen ya da atılan taslak eşleşme bırakmaz. Sıra: çakışma ve satan denetimi, bütün kodların
-  denetimi, kodların yazımı, **sonra** listenin `published` olması. Yazım yinelenebilir: aynı kod aynı ürüne zaten bağlıysa bir şey yapılmaz. Kod o arada
-  başka ürüne bağlanmışsa (tekil anahtar) 409 `price_list_distributor_code_conflict` döner, liste yayımlanmaz ve taslağa düşer. Yazım ile
-  yayım arasında kopan işte kalan eşleşme onaylanmış bilgidir; yineleme onu aynen bulur. Tek yazıcı sınıf iki paketin de yayımında çağrılır
-  (distribütörün yayımı ve onayı: MOD-0156-FU05 §4.2, §4.7).
-- Aynı distribütör kodu dosyada ya da kayıtta başka bir ürüne gidiyorsa satır **reddedilir** (`code-conflict`) ve kayıt değişmez. Yalnız bizim kodumuzu
-  taşıyan satır her zaman girilebilir. Yanlış eşleşmeyi ekrandan düzeltme §20'dedir.
+  distribütör kodu varsa **yaşayan** kayıttan bulunur ve satır `SkuFromRecord` taşır; bulunamazsa satır "eşleşmedi" olur. Yeni sürüm kodu kopyalamaz (eşleşme zaten kayıttadır).
+- **Yaşayan eşleşme.** Kayıt, onu taşıyarak yayımlanan **bütün** listelerin kimliğini tutar (`SourcePriceListIds`). En az biri hâlâ `published` ve aynı
+  distribütörünse eşleşme yaşar; yoksa **yok sayılır** ve üzerine yazılabilir. Böylece yarım kalan, geri çevrilen ya da sonradan geri alınan (`withdrawn`,
+  MOD-0156-FU05) yayım kalıcı iz bırakmaz; işlem (transaction) ve temizlik gerekmez. Tek kaynak tutulmadı: aynı eşleşmeyi doğrulayan ikinci listenin
+  yayımı yarım kalsa ilk listenin geçerli eşleşmesi ölürdü. Yeniden hesaplama betiği listenin distribütörünü düzeltince (§4.1.1) ananın kaydı yaşamaz olur;
+  alt distribütör kodlarını bir kez yeniden, bizim kodumuzla birlikte verir.
+- **Kayıt yayımda yazılır**, taslakta değil. Sıra: (1) bütün denetimler (§4.6.2) ve bütün kodlar; (2) kodların yazımı: kayıt yoksa eklenir, aynı ürüneyse
+  listenin kimliği eklenir, yaşamayan kayıt başka ürüneyse ürünü ve kaynağı değişir (kaydın sürümü koşullu); bu
+  listenin kimliği, artık taşımadığı kodların kaydından çıkarılır; (3) kodların hepsi hâlâ bu listenin kimliğini
+  ve ürününü taşıyor mu diye son okuma; (4) listenin `published` olması. Yineleme aynı sonucu verir. Yaşayan kayıt başka ürüne gidiyorsa, tekil anahtar
+  tutmazsa ya da son okuma tutmazsa `price_list_distributor_code_conflict`, liste yayımlanmaz. Aynı kodu aynı anda ayrı ürünlere yazan iki yayımdan biri
+  geçer. Son okuma ile yayım arasındaki an kalan risktir: iki liste de doğru ürünle yayımlanır, kod sonuncuya bağlı kalır.
+- `SkuFromRecord` taşıyan satırda eşleşme yayımda artık yaşamıyorsa aynı kod döner: kaldırılan yanlış eşleşme bekleyen taslaktan geri gelmez.
+- Tek yazıcı ve tek okuyucu sınıf iki paketin de yayımında kullanılır (distribütörün yayımı ve onayı: MOD-0156-FU05 §4.2, §4.7).
+- **Yanlış ama yaşayan eşleşmeyi kaldırma.** `POST /api/commercial/price-lists/distributor-sku-codes/remove`; gövde: distribütör hesabı, distribütör
+  kodu, gerekçe (zorunlu, en çok 500). Yetki: mevcut `commercial.price-lists.publish`; tek kişi; ekran yok. Kaydı soft delete eder, kaldıranı ve gerekçeyi
+  kayıtta tutar; yanıt eşleşmeyi taşıyan yayımlı listelerin kimliklerini döner. Fiyatı değiştirmez: yanlış ürüne fiyat yazmış liste ayrıca geri
+  alınır (MOD-0156-FU05 §4.5). Kod sonraki dosyada yeniden, bizim kodumuzla birlikte verilir.
+- Aynı distribütör kodu dosyada ya da yaşayan kayıtta başka bir ürüne gidiyorsa satır **reddedilir** (`code-conflict`) ve kayıt değişmez. Yalnız bizim kodumuzu
+  taşıyan satır her zaman girilebilir.
+
+### 4.6.2 Onayda geri çevrilen liste — tek kural
+
+Kodlar: `price_list_overlap`, `price_list_seller_changed`, `price_list_items_changed`, `price_list_distributor_code_conflict` (sonuncusu DL-3). Bugünkü yapı
+korunur (`PriceListCommandHandlers.cs:478-493`, `PricingApproval.cs:217-223`); yeni olan, üç yeni kodun aynı yolu izlemesi ve son satırdaki yanıttır.
+
+| Nerede | Yanıt | Liste | İş akışı turu |
+|---|---|---|---|
+| gönderim (`price_list_items_changed` burada yoktur) | 409 ve kod | taslak kalır | açılmaz |
+| karar ucu, iş akışına gitmeden **önce** (`:478`'in yeri) | 409 ve kod | onayda kalır | açık kalır; onaycı gerekçeyle iade eder, liste taslağa döner |
+| onayın uygulanması: ön denetimden sonra değişmişse ya da onay iş akışından (Work Center, olay, okurken uzlaştırma) gelmişse | karar ucunda aynı 409 ve kod; olayda işlenmiş sayılır | taslağa döner, neden kodu turda | zaten kapalı |
+
+Son satırda karar ucu kaydı yeniden okur (`:493`): bu turun neden kodu dört koddan biriyse 200 yerine 409 döner; onayı olay ucu daha önce uygulamış olsa da böyledir.
+Aynı kod iki durumda da geldiği için metni ikisini de anlatır: "… Liste hâlâ onaydaysa taslağa iade edin."
 
 ### 4.7 Distribütöre bilgi e-postası (K-DF-6)
 
@@ -340,10 +387,10 @@ distribütörde listenin hemen yayımlanması da sahip kararıdır (S-L, «tamam
 | `services/Diten.CrmService/src/Diten.CrmService.Application/Features/Commercial/Pricing/PricingCommon.cs` (evre, `LastValidOn`), `PricingHistory/PricingHistoryFeature.cs` (evre sözlüğü) | DL-1, DL-2 |
 | `Features/Commercial/Pricing/PriceLists/`, `PricingApproval.cs`, `PricingReasonCodes.cs`; yeni `Features/Commercial/Sellers/SellerResolver.cs` ve servis kaydı | DL-1, DL-2 |
 | `Evaluation/PriceResolver.cs`, `PriceListImports/Handlers/PriceListImportHandlers.cs` (yalnız zorunlu parametre için çağrı uyarlaması) | DL-1 |
-| `services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/Commercial/PricingControllers.cs` (`:36` liste süzgeci, `:295` sözleşme ucu; `:143-158` yükleme gövdesi) | DL-1; DL-3 |
+| `services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/Commercial/PricingControllers.cs` (`:36` liste süzgeci, `:295` sözleşme ucu; `:143-158` yükleme gövdesi) | DL-1; DL-3 (eşleşme kaldırma ucu dahil) |
 | `frontend/Diten.Web/Resources/Views/Commercial/CommercialRules*.resx` (8 dosya): yeni hata kodlarının ve çakışmanın metni | DL-1, DL-3 |
 | `Features/Commercial/Pricing/Evaluation/`, `Contracts/` | DL-2 |
-| `PriceListImport.cs`, `PriceListItem.cs`, `PricingApproval.cs` (kodların yayımda yazılması), yeni `DistributorSkuCode.cs` ve deposu (kendi klasöründe, `Features/Commercial/DistributorSkuCodes/`), `Features/Commercial/Pricing/PriceListImports/`, `PricingPorts.cs`, `PriceListFileParser.cs` (distribütör kodu sütunu) | DL-3 |
+| `PriceListImport.cs`, `PriceListItem.cs`, `PricingApproval.cs` (kodların yayımda yazılması), yeni `DistributorSkuCode.cs` ve deposu (kendi klasöründe, `Features/Commercial/DistributorSkuCodes/`), `Features/Commercial/Pricing/PriceListImports/`, `PricingPorts.cs`, `PriceListFileParser.cs` (distribütör kodu sütunu); `tests/architecture/audit-ledger/Diten.CrmService.md` ve CRM denetim listesi testi (yeni komut) | DL-3 |
 | `frontend/Diten.Web/Views/Commercial/PriceLists/`, ilgili JS, `CommercialPricingController.cs`, resx | DL-4 |
 | `Features/Commercial/Pricing/` (e-posta sınıfı) ve servis kaydı; Platform: `CrmManifestProvider.cs`, `NotificationTemplateSeed.cs` ve yanına fiyat listesi şablonu; yardım metni resx; `services/Diten.Platform/tests/Diten.Platform.Application.Tests/Notifications/` (`CrmVisitReportEventCodeContractTests.cs:30` bildirimdeki öteki olayları tam listeyle sabitler) | DL-5 |
 | `services/Diten.CrmService/tests/Diten.CrmService.Application.Tests/Commercial/Pricing/` | hepsi |
@@ -358,7 +405,9 @@ liste sahibini de kapsayacak biçimde düzeltir.
 `PriceListCommandHandlers.cs:50`, `PriceListQueryHandlers.cs:89` ve `:223`, `PricingApproval.cs:100`; sürüm numarası için
 `PriceListCommandHandlers.cs:269` ve `PriceListImportHandlers.cs:285` (§4.2). Satıcılı okumada `CountryCode` süzgeci kullanılmaz (bugün `PricingRepositories.cs:76-81`). Liste sahibi depoya
 **zorunlu parametre** olarak eklenir; böylece unutulan bir çağrı derlenmez. `InForceOn` iki yerde okunur
-(`PriceResolver.cs:47`, `PriceListImportHandlers.cs:161`); distribütör listesinde ikisi de `LastValidOn` kullanır.
+(`PriceResolver.cs:47`, `PriceListImportHandlers.cs:161`); distribütör listesinde ikisi de `LastValidOn` kullanır. İçe aktarma yalnız bugünkü satanın
+listelerine bakar, `:162`'deki "son yayımlı" yedeği dahil: karşılaştırılan liste yeni listenin ailesini ve numarasını da belirler (`:282-287`).
+Devredilmiş depoda karşılaştırılacak liste yoksa yeni aile açılır.
 
 ## 6. Protected Paths
 
@@ -396,8 +445,8 @@ liste sahibini de kapsayacak biçimde düzeltir.
 
 ## 10. Backend File Convention
 
-Pricing özelliğinin mevcut klasörleri ve handler dosyaları kullanılır (`Handlers/CommandHandlers`, `Handlers/QueryHandlers`); yeni
-handler yok. Handler ve doğrulayıcı adında `Command` / `Query` soneki yok. `Response<T>` aynen.
+Pricing özelliğinin mevcut klasörleri ve handler dosyaları kullanılır (`Handlers/CommandHandlers`, `Handlers/QueryHandlers`); tek yeni
+handler `RemoveDistributorSkuCodeHandler`'dır (`Features/Commercial/DistributorSkuCodes/`, DL-3). Handler ve doğrulayıcı adında `Command` / `Query` soneki yok. `Response<T>` aynen.
 
 ## 11. Frontend File Contract
 
@@ -405,8 +454,8 @@ handler yok. Handler ve doğrulayıcı adında `Command` / `Query` soneki yok. `
 |---|---|
 | `PriceLists/_Form.cshtml`, `form.js` | "Liste kimin" seçimi: şirketimiz (varsayılan) ya da distribütör / depo; seçilince ülke hesaptan, para birimi hazır değerden gelir (değiştirilebilir); sahip oluşturmadan sonra kilitli. Kalem girişi bugünkü bölümle yapılır; form ilk 200 kalemi açar (`form.js:95`), daha uzun liste Excel ile yenilenir |
 | `PriceLists/Import.cshtml`, `import.js` | aynı seçim ve distribütör kodu sütunu; `code-conflict` satırı nedeniyle görünür (DL-3 ile) |
-| `PriceLists/_DataTable.cshtml`, `_Filter.cshtml`, `index.js`, dışa aktarma kolonu | "Liste sahibi" kolonu ve süzgeci ("Hepsi", "Şirketimiz", bir hesap); `expired-in-use` rozeti ("Süresi doldu, son liste") ve evre süzgecinde değeri; liste ekranı dokunma protokolü (BL-440) |
-| `PriceLists/Details.cshtml` | liste sahibi, fiyatı veren taraf, süresi dolmuşsa bitiş tarihiyle bilgi satırı |
+| `PriceLists/_DataTable.cshtml`, `_Filter.cshtml`, `index.js`, dışa aktarma kolonu | "Liste sahibi" kolonu ve süzgeci ("Hepsi", "Şirketimiz", bir hesap); `expired-in-use` ("Süresi doldu, son liste") ve `seller-changed` ("Kullanılmıyor: satan değişti") rozetleri ve evre süzgecinde değerleri (`pricing-core.js:15-22`, `CommercialPricingController.cs:62`); liste ekranı dokunma protokolü (BL-440) |
+| `PriceLists/Details.cshtml` | liste sahibi, fiyatı veren taraf, süresi dolmuşsa bitiş tarihiyle bilgi satırı; `seller-changed` ise nedeni. Karar 409 alınca sayfa listeyi yeniden okur |
 
 Hesap araması mevcut CRM hesap okumasından gelir. Metinler 7 dil + nötr = 8 resx (`Resources/Views/Commercial/Pricing`).
 
@@ -425,8 +474,10 @@ Hesap araması mevcut CRM hesap okumasından gelir. Metinler 7 dil + nötr = 8 r
 | liste süzgeci `seller` | yok = hepsi · `own` = şirketimizin listeleri · hesap kimliği | bozuk değer 400 |
 | `currency` | BRD `currency-minor-units` | 400 / 503 (mevcut) |
 | `validFrom` | aynı anahtarda aynı gün yayımlı liste yok | 409 `price_list_overlap` |
-| gönderim ve onay | satan, listenin `DistributorAccountId`'sine eşit (§4.1) | 409 `price_list_seller_changed` |
-| yayım | listedeki distribütör kodları başka ürüne bağlı değil (§4.6.1) | 409 `price_list_distributor_code_conflict` |
+| gönderim ve onay | satan, listenin `DistributorAccountId`'sine eşit (§4.1) | 409 `price_list_seller_changed`; listenin durumu §4.6.2 |
+| onay | kalemler gönderildiği gibi (§4.1) | 409 `price_list_items_changed`; §4.6.2 |
+| gönderim ve onay | listedeki distribütör kodları başka ürüne bağlı değil; `SkuFromRecord` satırın eşleşmesi yaşıyor (§4.6.1) | 409 `price_list_distributor_code_conflict`; §4.6.2 |
+| eşleşme kaldırma | gerekçe dolu, en çok 500; silinmemiş kayıt var | 400; 404 |
 
 ## 13. Failure Path to Verify
 
@@ -445,17 +496,23 @@ Hesap araması mevcut CRM hesap okumasından gelir. Metinler 7 dil + nötr = 8 r
 | hesabı sonradan silinen distribütörün listesi | yayımlı liste durur; yeni sürüm açılamaz (400) |
 | fiyat yazmış herhangi biri onaylıyor: dosyayı yükleyip dönüştürmeyen, arada kalem düzelten, sonra bırakan | 403 `price_list_sod`; onay iş akışından gelse de liste yayımlanmaz |
 | kalemler yazıldı, liste yazımı 409 aldı | kişi `ContributorIds`'tedir ve onaylayamaz |
-| iki kişi aynı satıcı ve güne iki listeyi aynı anda onaylıyor | biri yayımlanır; öteki 409 alır ve taslağa döner; onay iş akışından gelse de aynıdır |
-| liste taslakta ya da onaydayken deponun distribütörü değişti | gönderim ve onay 409 `price_list_seller_changed`; taslak yeniden kaydedilince yeni satanı alır |
-| alt distribütör bağı liste yayımlandıktan sonra girildi | yeniden hesaplama betiğine dek liste kullanılmaz; betikten sonra kullanılır |
+| iki kişi aynı satıcı ve güne iki listeyi aynı anda onaylıyor | biri yayımlanır; öteki taslağa döner, tur kapalıdır; karar ucu 409 döner, olayda da liste asılı kalmaz |
+| liste taslaktayken deponun distribütörü değişti | gönderim 409; yeniden kaydedilince geçer |
+| liste onaydayken değişti, onaycı karar veriyor | 409; liste onayda, tur açık; iade edilince taslak |
+| liste onaydayken değişti, onay Work Center'dan geldi | liste taslakta, tur kapalı, neden `price_list_seller_changed` |
+| kişi kalemleri yazarken başkası listeyi gönderdi | onayda `price_list_items_changed`; değişen fiyat yayımlanmaz |
+| alt distribütör bağı, onun ya da deposunun listesi yayımlandıktan sonra girildi | liste `seller-changed` görünür ve kullanılmaz; betikte adı verilince kullanılır |
 | üst hesaplar döngü yapıyor | 400, istek biter |
 | ilişki okunamıyor | 503 |
 | distribütörün ülkesi şirketimizinkinden farklı | listesi bulunur ve kullanılır |
 | satıcılı listede sıfır fiyat | 400; dosyada satır reddedilir |
 | 2.001 ayrı kodlu dosya | 400, içe aktarma kaydı oluşmaz |
 | aynı distribütör kodu iki ürüne gidiyor | iki satır da reddedilir, kayıt değişmez |
-| onaydan önce kod başka ürüne bağlandı | 409 `price_list_distributor_code_conflict`; liste yayımlanmaz, taslağa düşer |
-| depo başka distribütöre geçti, eskisinin depo listesi yayımlı | kullanılmaz; yeni satanın listesi (S-V) |
+| onaydan önce kod, yaşayan bir listeyle başka ürüne bağlandı | `price_list_distributor_code_conflict`; liste yayımlanmaz (§4.6.2) |
+| kodları yazılan liste yayımlanamadı ya da sonra geri alındı | eşleşme yok sayılır; kod başka ürüne verilebilir |
+| aynı eşleşmeyi iki liste taşıyor, biri geri alındı | eşleşme yaşar |
+| yanlış eşleşme yaşayan listeden geliyor | gerekçeyle kaldırılır; eski taslak onu geri getiremez |
+| depo başka distribütöre geçti, eskisinin depo listesi yayımlı | kullanılmaz; yeni satanın listesi (S-V). Eski liste `seller-changed`, yenisi kendi evresinde görünür |
 | alt distribütörün ve deposunun hiç başlamış listesi yok | ana distribütörün listesi (S-X) |
 | bizim girdiğimiz yanlış liste yayımlandı | §19 "Yanlış yayımlanan liste" (S-Z) |
 | distribütörün e-postası yok, Platform kapalı ya da olay tanımsız | liste yine yayımlanır; e-posta gitmez, günlüğe yazılır |
@@ -463,13 +520,13 @@ Hesap araması mevcut CRM hesap okumasından gelir. Metinler 7 dil + nötr = 8 r
 
 ## 14. Authorization Convention
 
-Yeni anahtar yok. Aktör `tenant_user`; PKS-001. `commercial.price-lists.read` / `.create` / `.update` / `.import` / `.submit` / `.publish` /
+Yeni anahtar yok; eşleşme kaldırma `commercial.price-lists.publish` ister. Aktör `tenant_user`; PKS-001. `commercial.price-lists.read` / `.create` / `.update` / `.import` / `.submit` / `.publish` /
 `.export` distribütör listelerini de kapsar. Bir kullanıcıyı yalnız distribütör listeleriyle sınırlamak bu pakette yok (§20).
 
 ## 15. Gateway / API Routing Decision
 
 Gateway değişikliği **gereksiz**: `/api/commercial/price-lists` ve `/api/commercial/price-list-imports` rotaları `{everything}` ile var
-(`ocelot.json:3629-3891`). Yeni uç yok.
+(`ocelot.json:3629-3891`). Tek yeni uç (eşleşme kaldırma) `price-lists/{everything}` altındadır.
 
 ## 16. Acceptance Criteria
 
@@ -484,18 +541,18 @@ Gateway değişikliği **gereksiz**: `/api/commercial/price-lists` ve `/api/comm
 - [ ] AC-9 (zorunlu) — `SellerAccountId` Mongo'da metin olarak yazılır ve süzgeç onu bulur (S-9).
 - [ ] AC-10 (zorunlu) — Tür denetimi: eczane ya da başka kiracının hesabı liste sahibi olamaz (S-10).
 - [ ] AC-11 (zorunlu) — Düzenlemede liste sahibi değişmez; yeni sürüm aynı sahibi taşır (S-11).
-- [ ] AC-12 (zorunlu) — İçe aktarma, aynı sahibin kullanılan listesiyle (süresi dolmuş olsa da) karşılaştırır; dönüştürülen taslak sahibi ve `own-team` değerini taşır (S-12).
+- [ ] AC-12 (zorunlu) — İçe aktarma, aynı sahibin ve bugünkü satanın kullanılan listesiyle (süresi dolmuş olsa da) karşılaştırır; devredilmiş depoda eski distribütörün listesiyle karşılaştırmaz ve onun ailesine girmez; dönüştürülen taslak sahibi ve `own-team` değerini taşır (S-12).
 - [ ] AC-13 (zorunlu) — Bizim ekibin girdiği distribütör listesi de dört göz onayından geçer; listeye elle fiyat giren, düzenleyen ya da kalem silen herkes, ilk ya da son kişi olmasa da onaylayamaz (403), iş akışından gelen onayı da uygulanmaz; kalemler yazılıp liste yazımı 409 aldığında da kişi kayıtlıdır, kişi yazımı tutmazsa kalemler değişmez; öteki modüllerin görev ayrılığı değişmez (S-13).
 - [ ] AC-14 (zorunlu) — Aynı iskonto / MF kuralı distribütör listesinde de aynı yüzde ve adet sınırını uygular (S-14).
 - [ ] AC-15 (zorunlu) — Başka kiracının distribütör listesi değerlendirmeye girmez; depo okuması ve değerlendirme ayrı ayrı ölçülür (gerçek Mongo ile) (S-15).
-- [ ] AC-16 (zorunlu) — Liste ekranı sahibi kolon ve süzgeç ("Hepsi" / "Şirketimiz" / hesap) olarak, sahibinin süresi dolmuş son listesini kendi rozetiyle gösterir; form oluşturma sonrası sahibi kilitler ve para birimini hazır değerle açar; dışa aktarma dosyası kolonu içerir (S-16).
+- [ ] AC-16 (zorunlu) — Liste ekranı sahibi kolon ve süzgeç ("Hepsi" / "Şirketimiz" / hesap) olarak, sahibinin süresi dolmuş son listesini ve satanı değişmiş listeyi kendi rozetiyle gösterir; form oluşturma sonrası sahibi kilitler ve para birimini hazır değerle açar; dışa aktarma dosyası kolonu içerir; karar 409 alınca sayfa listeyi yeniden okur (S-16).
 - [ ] AC-17 (zorunlu) — Yeni metinler 8 resx dosyasında vardır ve `_LayoutTenantShell` ataması korunur (S-17).
 - [ ] AC-18 (zorunlu) — 10.000 satırlık ve en çok 2.000 ayrı kodlu dosya içe aktarılır, süresi rapora yazılır; 10.001 satır ve 2.001 ayrı kod 400 alır, eksik liste oluşmaz (S-18).
 - [ ] AC-19 (zorunlu) — Hiçbir hesabın süresi dolmamış listesi yokken ilk hesabın başlamış son yayımlı listesi kullanılır; sonuç fiyatlıdır ve `PriceListRef` liste sahibini, bitiş tarihini ve `Expired = true` değerini taşır (S-19).
 - [ ] AC-20 (zorunlu) — Şirketimizin süresi dolmuş listesi kullanılmaz; sonuç bugünkü gibi adet kipidir (S-20).
 - [ ] AC-21 (zorunlu) — Başlangıcı gelmemiş distribütör listesi kullanılmaz; başlangıç günü gelince önceki listenin yerini alır (S-21).
 - [ ] AC-22 (zorunlu) — Süresi dolmuş listeyle değerlendirme, aynı listenin süresi dolmamış haliyle aynı bulguları ve aynı sonucu verir; ek bulgu yazılmaz (S-22).
-- [ ] AC-23 (zorunlu) — `expired-in-use` evresi yalnız bir distribütör ya da deponun başlamış son listesinin süresi dolmuşsa çıkar; aynı sahibin daha eski listeleri ve şirketimizin süresi dolmuş listesi `past` kalır (S-23).
+- [ ] AC-23 (zorunlu) — `expired-in-use` evresi yalnız bir distribütör ya da deponun başlamış son listesinin süresi dolmuşsa çıkar; aynı sahibin daha eski listeleri ve şirketimizin süresi dolmuş listesi `past` kalır. Devredilmiş depoda eski distribütörün daha geç başlayan listesi `seller-changed` olur, yeni distribütörün listesinin evresini ve etkin bitişini değiştirmez (S-23).
 - [ ] AC-24 (zorunlu) — Distribütör listesi elle girilir: kalem ekleme, değiştirme ve silme şirketimizin listesiyle aynı ürün ve fiyat denetiminden geçer (S-24).
 - [ ] AC-25 (zorunlu) — Bu paketin üç yolunda da (form, sürüm, içe aktarma) oluşan liste `own-team` değerini saklar; gövdeden gelen değer yazılmaz (S-25).
 - [ ] AC-26 (zorunlu) — Satıcılı `own-team` liste ikinci kişinin onayıyla yayımlanınca, depo listesinde de, **distribütörün** e-postasına bir kez bilgi gider; şirketimizin listesinde, taslakta ve iadede gitmez; içinde fiyat ve bağlantı yoktur; aynı liste için başka olay ayrıca gidebilir (S-26).
@@ -504,16 +561,19 @@ Gateway değişikliği **gereksiz**: `/api/commercial/price-lists` ve `/api/comm
 - [ ] AC-29 (zorunlu) — Ülkesi şirketimizinkinden farklı distribütörün listesi bulunur ve siparişi fiyatlar (gerçek Mongo ile) (S-29).
 - [ ] AC-30 (zorunlu) — Satıcılı listede sıfır fiyat formda, sürümde ve dosyada reddedilir; şirketimizin listesinde bugünkü kural sürer (S-30).
 - [ ] AC-31 (zorunlu) — Dosyayı yükleyen kişi, listeyi başkası dönüştürüp gönderse de onaylayamaz (403) (S-31).
-- [ ] AC-32 (zorunlu) — `DistributorAccountId` sunucuda dolar (distribütörün kendisi ya da deponun satanı), gövdedeki değer yok sayılır; satan çözümleyicisi silinmiş, başka türdeki, üç basamaklı ve döngülü üst hesapta §4.1.1 tablosunu verir; etkin alt distribütör bağı olan hesap, üst hesabı dolu olsa da kendisinin satanıdır, süresi dolmuş bağ sayılmaz; ilişki okunamazsa 503 (S-32).
+- [ ] AC-32 (zorunlu) — `DistributorAccountId` sunucuda dolar (distribütörün kendisi ya da deponun satanı), gövdedeki değer yok sayılır; satan çözümleyicisi silinmiş, başka türdeki, üç basamaklı ve döngülü üst hesapta §4.1.1 tablosunu verir (döngüde istek biter); etkin alt distribütör bağı olan hesap, üst hesabı dolu olsa da kendisinin satanıdır, süresi dolmuş bağ sayılmaz; ilişki okunamazsa 503 (S-32).
 - [ ] AC-33 (zorunlu) — Sahipsiz yeni listede satıcı alanları belgeye hiç yazılmaz; geri dönüş betiğinden sonra kalan yeni alan sayısı 0'dır, satıcılı taslak ve onaydaki liste de taşınmıştır (gerçek Mongo ile) (S-33).
 - [ ] AC-34 (zorunlu) — Yeni sürümün ülkesi hesaptan yeniden okunur ve hesabın ülkesi değişse de sürüm numarası yinelenmez; süzgeçte "hepsi" ile "şirketimiz" ayrı sonuç verir (S-34).
 - [ ] AC-35 (zorunlu) — Deponun ve satanın hiç başlamış listesi yoksa ana distribütörünki kullanılır, süresi dolmuşsa da; satanın süresi dolmuş kendi listesi ananın güncel listesinden önce gelir; iki etkin ana, silinmiş ana ya da süresi dolmuş bağ varsa ana kullanılmaz (S-35).
 - [ ] AC-36 (zorunlu) — Depo başka distribütöre geçince eski distribütörün o depo için girdiği liste kullanılmaz; daha geç başlamış olsa da yeni distribütörün depo listesini gizlemez (S-36).
-- [ ] AC-37 (zorunlu) — Bizim kodumuzla birlikte gelen distribütör kodu liste yayımlanınca o distribütör için kaydedilir ve sonraki dosyada tek başına tanınır; atılan ve iade edilen taslak kayıt bırakmaz; kod arada başka ürüne bağlandıysa yayım 409 `price_list_distributor_code_conflict` alır, liste yayımlanmaz; iki distribütörün aynı kodu ayrı ürünlere gidebilir; aynı distribütörde ikinci ürüne giden kodun satırı reddedilir ve kayıt değişmez (gerçek Mongo ile) (S-37).
+- [ ] AC-37 (zorunlu) — Bizim kodumuzla birlikte gelen distribütör kodu liste yayımlanınca o distribütör için kaydedilir ve sonraki dosyada tek başına tanınır; atılan ve iade edilen taslak kayıt bırakmaz; kod arada yaşayan bir listeyle başka ürüne bağlandıysa karar ucunda ve iş akışından gelen onayda §4.6.2 uygulanır ve liste yayımlanmaz; iki distribütörün aynı kodu ayrı ürünlere gidebilir; aynı distribütörde yaşayan eşleşmesi başka ürüne giden kodun satırı reddedilir ve kayıt değişmez (gerçek Mongo ile) (S-37).
 - [ ] AC-38 (zorunlu) — Hazır para birimi sırasıyla satıcının listesi, satan distribütörün listesi ve ülkeden gelir; kümede etkin olmayan aday atlanır, hiçbiri yoksa boştur; ana distribütörün ve deponun eski distribütörünün listesi sayılmaz (S-38).
-- [ ] AC-39 (zorunlu) — Yeni sürüm ve dönüştürülen taslak satanı yeniden bulur; taslakken ya da onaydayken satan değişmişse gönderim ve onay 409 `price_list_seller_changed` alır, liste yayımlanmaz; taslak yeniden kaydedilince geçer (S-39).
-- [ ] AC-40 (zorunlu) — İndekse takılan onay listeyi `price_list_overlap` nedeniyle taslağa döndürür; iş akışı olayından gelen onayda da liste onayda asılı kalmaz (gerçek Mongo ile). İndeks yokken aynı gün başlayan iki listeden en son yayımlanan seçilir ve sonuç okuma sırasına bağlı değildir (S-40).
-- [ ] AC-41 (zorunlu) — Alt distribütör bağı liste yayımlandıktan sonra girilirse yeniden hesaplama betiği hesabın kendi listelerini siparişte kullanılır yapar; bağı olmayan hesabın ve devredilmiş deponun listelerine dokunmaz (gerçek Mongo ile) (S-41).
+- [ ] AC-39 (zorunlu) — Yeni sürüm ve dönüştürülen taslak satanı yeniden bulur. Satan değişmişse: gönderim 409 `price_list_seller_changed`, tur açılmaz; karar ucu aynı 409, liste onayda, tur açık ve MOD-0023'e karar gitmemiştir, iade edilince taslak olur; iş akışından gelen onayda liste taslakta, tur kapalı ve neden kodludur; ön denetimden sonra değişmişse karar ucu yine 409 döner. Hiçbirinde liste yayımlanmaz; taslak yeniden kaydedilince geçer (S-39).
+- [ ] AC-40 (zorunlu) — İndekse takılan onay listeyi `price_list_overlap` nedeniyle taslağa döndürür, tur kapalıdır; karar ucunda 409 döner, iş akışı olayından gelen onayda da liste onayda asılı kalmaz (gerçek Mongo ile). İndeks yokken aynı gün başlayan iki listeden en son yayımlanan seçilir ve sonuç okuma sırasına bağlı değildir (S-40).
+- [ ] AC-41 (zorunlu) — Yeniden hesaplama betiği kuru çalışmada bağı sonradan girilen hesabın ve ona bağlı depoların uymayan listelerini adıyla sayar ve hiçbir şey yazmaz; yazmada yalnız adı verilen hesap ve depoların `DistributorAccountId` değerini düzeltir; adı verilmeyen depoya, başka distribütörden devredilmiş depoya ve bağı olmayan hesaba dokunmaz (DL-1, gerçek Mongo ile). Düzeltilen liste siparişte seçilir (DL-2) (S-41).
+- [ ] AC-42 (zorunlu) — Gönderimden sonra eklenen, değişen ya da silinen kalem varsa karar ucu 409 `price_list_items_changed` döner ve liste onayda kalır; ön denetimden sonra değişen kalemde ve iş akışından gelen onayda liste aynı nedenle taslağa döner; gönderim sürüm çakışmasında yeniden denese de özet yazılır; MDM okunurken liste gönderilirse kaleme hiç dokunulmaz (gerçek Mongo ile) (S-42).
+- [ ] AC-43 (zorunlu) — Eşleşme, onu taşıyan en az bir liste `published` iken yaşar: kodları yazılıp indekse takılan ya da ikinci kodunda çakışan yayım tanınan eşleşme bırakmaz ve kod başka ürüne verilebilir; aynı eşleşmeyi doğrulayan ikinci yayım yarım kalınca ilki yaşamaya devam eder; yarım kalan listeden kod çıkarılıp liste yayımlanırsa o kodu yaşatmaz; aynı kodu aynı anda ayrı ürünlere yazan iki yayımdan biri yayımlanır (gerçek Mongo ile) (S-43).
+- [ ] AC-44 (zorunlu) — Eşleşme kaldırma gerekçesiz 400, yetkisiz 403, olmayan kayıtta 404 alır; kaldırılan kod tek başına tanınmaz, yayımlı liste ve fiyatı değişmez, eşleşmesi kayıttan bulunmuş bekleyen taslak 409 alır; denetim izi yazılır (S-44).
 
 ## 17. Test Expectations
 
@@ -530,18 +590,18 @@ Gateway değişikliği **gereksiz**: `/api/commercial/price-lists` ve `/api/comm
 | S-9 | Sabotaj: sınıf eşlemesini sil | AC-9 |
 | S-10 | Sabotaj: tür denetimini kaldır | AC-10 |
 | S-11 | Sabotaj: sürüm açmada sahibi taşımayı sil | AC-11 |
-| S-12 | Sabotaj: karşılaştırmayı sahipsiz yap; ayrı koşuda karşılaştırmada `InForceOn` kullan | AC-12 (ileri tarihli ikinci listeyle) |
+| S-12 | Sabotaj: karşılaştırmayı sahipsiz yap; ayrı koşularda karşılaştırmada `InForceOn` kullan ve `DistributorAccountId` koşulunu kaldır (devredilmiş depo) | AC-12 (ileri tarihli ikinci listeyle) |
 | S-13 | Sabotaj: distribütör listesini onaysız yayımla; ayrı koşularda aradaki düzenleyeni kararda ve onayın uygulanmasında yok say, kişiyi kalemlerden sonra yaz ve kalem silende kişiyi ekleme | AC-13 |
 | S-14 | Sabotaj: distribütör listesinde kural okumasını atla | AC-14 |
 | S-15 | Sabotaj: liste okumasından kiracı süzgecini çıkar (test depoyu doğrudan okur); ayrı koşuda okumadaki ve değerlendirmedeki (`PriceResolver.cs:47`) iki süzgeci birlikte çıkar | AC-15 |
-| S-16 | Sabotaj: dışa aktarma dosyasından liste sahibi kolonunu çıkar; ayrı koşularda süzgeci, rozeti, sahip kilidini ve hazır para birimini kaldır | AC-16 (Diten.Web.Tests) |
+| S-16 | Sabotaj: dışa aktarma dosyasından liste sahibi kolonunu çıkar; ayrı koşularda süzgeci, iki rozetin her birini, sahip kilidini, hazır para birimini ve 409 sonrası yeniden okumayı kaldır | AC-16 (Diten.Web.Tests) |
 | S-17 | Sabotaj: Arapça resx dosyasından bir yeni anahtarı sil | AC-17 (Diten.Web.Tests) |
 | S-18 | Sabotaj: satır sınırını 10.001 yap; ayrı koşularda 9.999 yap ve kod sınırını yalnız günlüğe yaz (bugünkü davranış) | AC-18 |
 | S-19 | Sabotaj: distribütör listesinde `InForceOn` kullan | AC-19 |
 | S-20 | Sabotaj: şirketimizin listesinde `LastValidOn` kullan | AC-20 |
 | S-21 | Sabotaj: `LastValidOn` içinden başlangıç denetimini çıkar | AC-21 |
 | S-22 | Sabotaj: süresi dolmuş listede yumuşak bulgu yaz | AC-22 |
-| S-23 | Sabotaj: evreyi liste sahibine bakmadan ver; ayrı koşuda sahibin daha eski listesine de ver | AC-23 |
+| S-23 | Sabotaj: evreyi liste sahibine bakmadan ver; ayrı koşularda sahibin daha eski listesine de ver, evrede ve etkin bitişte `DistributorAccountId` ayrımını kaldır, `seller-changed`'i `in-force` göster | AC-23 |
 | S-24 | Sabotaj: distribütör listesinde kalem denetimini atla | AC-24 |
 | S-25 | Sabotaj: `EntryOrigin` değerini gövdeden oku | AC-25 |
 | S-26 | Sabotaj: satıcı denetimini kaldır; ayrı koşularda deponun adresini kullan, değişkenlere bir fiyat ekle, yineleme anahtarını rastgele ver ve olay adını anahtardan çıkar | AC-26 |
@@ -550,16 +610,19 @@ Gateway değişikliği **gereksiz**: `/api/commercial/price-lists` ve `/api/comm
 | S-29 | Sabotaj: satıcılı okumaya ülke süzgecini geri koy | AC-29 |
 | S-30 | Sabotaj: sıfır denetimini kaldır; ayrı koşuda yalnız dosya yolunda kaldır | AC-30 |
 | S-31 | Sabotaj: dönüştürmede yükleyeni `ContributorIds`'e yazma | AC-31 |
-| S-32 | Sabotaj: değeri gövdeden oku; ayrı koşularda tek basamakta dur, silinmiş üst hesabı geçerli say, etkin bağda yukarı çıkmayı sürdür, süresi dolmuş bağı etkin say, ziyaret denetimini kaldır ve okunamayan ilişkiyi "yok" say | AC-32 |
+| S-32 | Sabotaj: değeri gövdeden oku; ayrı koşularda tek basamakta dur, silinmiş üst hesabı geçerli say, etkin bağda yukarı çıkmayı sürdür, süresi dolmuş bağı etkin say, basamak sınırına varınca son hesabı satan say ve okunamayan ilişkiyi "yok" say | AC-32 |
 | S-33 | Sabotaj: `SetIgnoreIfNull`'u kaldır; ayrı koşularda betikten bir alanı çıkar ve onaydaki satıcılı listeyi atla | AC-33 |
 | S-34 | Sabotaj: ülkeyi eski listeden kopyala; ayrı koşularda numarayı ülke süzgeciyle hesapla ve `own`'u "hepsi" say | AC-34 |
 | S-35 | Sabotaj: ana adayını listeden çıkar; ayrı koşularda anayı ilk tura kat, iki anadan ilkini al, silinmiş anayı ve süresi dolmuş bağı geçerli say | AC-35 |
 | S-36 | Sabotaj: `DistributorAccountId` karşılaştırmasını kaldır; ayrı koşuda seçimden sonra uygula | AC-36 |
-| S-37 | Sabotaj: aramada distribütörü süzme; ayrı koşularda çakışan kodda kaydı yenisiyle ez, kaydı taslak oluşurken yaz ve yayımdaki çakışmayı yok say | AC-37 |
-| S-38 | Sabotaj: satan basamağını atla; ayrı koşularda etkin olmayan adayı döndür ve ananın listesini say | AC-38 |
-| S-39 | Sabotaj: yeni sürümde değeri kopyala; ayrı koşularda dönüştürmede kopyala, gönderimdeki ve onaydaki denetimi kaldır | AC-39 |
-| S-40 | Sabotaj: tekrar hatasını yakalama; ayrı koşuda eşitlik sırasını sil (listeler ters sırada verilir) | AC-40 |
-| S-41 | Sabotaj: betikte bağ koşulunu kaldır; ayrı koşuda depo listelerini de yaz | AC-41 |
+| S-37 | Sabotaj: aramada distribütörü süzme; ayrı koşularda yaşayan kaydı yenisiyle ez, kaydı taslak oluşurken yaz, çakışma denetimini karar ucundan ve onayın uygulanmasından kaldır | AC-37 |
+| S-38 | Sabotaj: satan basamağını atla; ayrı koşularda etkin olmayan adayı döndür, ananın listesini say ve `DistributorAccountId` koşulunu kaldır (devredilmiş depo) | AC-38 |
+| S-39 | Sabotaj: yeni sürümde değeri kopyala; ayrı koşularda dönüştürmede kopyala, denetimi gönderimden, karar ucunun ön denetiminden ve onayın uygulanmasından kaldır, uygulamada geri çevrilince karar ucunda 200 dön | AC-39 |
+| S-40 | Sabotaj: tekrar hatasını yakalama; ayrı koşularda geri çevrilen onayda karar ucunda 200 dön ve eşitlik sırasını sil (listeler ters sırada verilir) | AC-40 |
+| S-41 | Sabotaj: betikte bağ koşulunu kaldır; ayrı koşularda adı verilmeyen depoyu da yaz, kayıtlı değer koşulunu kaldır (başka distribütörden devredilmiş, adı verilmiş depo), kuru çalışmada yaz ve depoları saymadan atla | AC-41 |
+| S-42 | Sabotaj: özet denetimini karar ucundan, ayrı koşuda onayın uygulanmasından kaldır; ayrı koşularda özeti yalnız ilk denemede yaz, karar kaydedilirken yenile, kalem sayısından hesapla ve ürün okumasını kişi yazımından sonraya al | AC-42 |
+| S-43 | Sabotaj: kaynağı yayımlanmamış eşleşmeyi yaşıyor say; ayrı koşularda kaynak olarak yalnız son listeyi tut, son okumayı kaldır, kodları listeden sonra yaz ve bırakılan koddan listenin kimliğini çıkarma | AC-43 (gerçek Mongo ile) |
+| S-44 | Sabotaj: gerekçe zorunluluğunu kaldır; ayrı koşularda silinmiş kaydı aramada say, `SkuFromRecord` denetimini kaldır ve denetim işaretini sil | AC-44 |
 
 Mevcut `PriceListLifecycleTests.cs`, `PriceListImportTests.cs`, `PricingEvaluationTests.cs` beklentileri değişmeden yeşil kalır (yalnız
 yeni parametre için derleme düzeltmesi). Web için `verify_datatable_page.py`.
@@ -572,8 +635,8 @@ yeni parametre için derleme düzeltmesi). Web için `verify_datatable_page.py`.
 - [x] Sahip kararları Y-3, K-DF-3 ek ve K-DF-6 işlendi (2026-12-25).
 - [x] K-DF-8 (iki kod da tutulur) ve S-L sahip sözüyle işlendi.
 - [x] S-W (K-DF-4 bununla kapandı), S-X ve S-Z sahip onayıyla işlendi (karar kaydı, Dokuzuncu tur).
-- [x] K-DF-2, K-DF-5, K-DF-7 ve S-V sahip onayıyla işlendi (karar kaydı, Onuncu tur). Sahip yanıtı bekleyen dilim yok.
-- [ ] CT-APR-02 bağımsız inceleme (tur 1: UYGUN DEĞİL, 16 bulgu; tur 2: KOŞULLU, 10 bulgu revizyon 7'de işlendi; tur 3 bekliyor).
+- [x] K-DF-2, K-DF-5, K-DF-7 ve S-V (karar kaydı, Onuncu tur) ile S-X ek (On birinci tur) sahip onayıyla işlendi. Sahip yanıtı bekleyen dilim yok.
+- [ ] CT-APR-02 bağımsız inceleme (tur 1: UYGUN DEĞİL, 16 bulgu; tur 2: KOŞULLU, 10 bulgu; tur 3: KOŞULLU, 5 bulgu revizyon 8'de işlendi; tur 4 bekliyor).
 - [ ] `ready-for-dev` sahip kararı ve aynı SHA'ya CT-APR-01 onay satırı.
 - [x] Kayıt defteri satırı var.
 
@@ -592,13 +655,25 @@ yeni parametre için derleme düzeltmesi). Web için `verify_datatable_page.py`.
 | K-DF-7 | Mevcut ekranlara alan; mockup yok | sahip onayladı, 2026-12-25 (karar kaydı, Onuncu tur) | §11 |
 | K-DF-8 | Bizim ürün kodumuz da distribütörün kendi kodu da tutulur | sahip, 2026-12-25 («ama onları tutalım onların kodunu da tutabiliriz»); eşleme kuralı CT yorumu | §4.6.1, AC-37 |
 | S-L | Distribütörün hesabı yoksa bizim onayımızdan sonra hemen yayımlanır; varsa onayını bekler (MOD-0156-FU05) | sahip, 2026-12-25 («tamam») | §4.7, AC-26 |
-| S-X | Alt distribütörün kendi listesi yoksa ana distribütörünki | sahip onayladı, 2026-12-25 (karar kaydı, Dokuzuncu tur); süresi dolmuş kendi listenin önce gelmesi bu sözün ve K-DF-3'ün uygulanışıdır (CT) | §4.1.1, §4.3, AC-32, AC-35 |
+| S-X | Alt distribütörün kendi listesi yoksa ana distribütörünki | sahip onayladı, 2026-12-25 (karar kaydı, Dokuzuncu tur); süresi dolmuş kendi listenin önce gelmesi de sahip onaylı (S-X ek, On birinci tur) | §4.1.1, §4.3, AC-32, AC-35 |
 | S-V | Depo devrinde eski distribütörün depo listesi kullanılmaz | sahip onayladı, 2026-12-25 (karar kaydı, Onuncu tur) | §4.3, AC-36 |
 | S-Z | Bizim girdiğimiz yanlış liste neden yazılarak hemen geri alınabilir | sahip onayladı, 2026-12-25 (karar kaydı, Dokuzuncu tur) | §19; MOD-0156-FU05 §4.5 |
-| — | Satan değişince 409; döngüde 400; kodun yayımda yazılması; indekse takılan onayın taslağa dönmesi | CT kararı | §4.1, §4.1.1, §4.6, §4.6.1 |
+| — | Satan değişince 409; döngüde 400; indekse takılan onayın taslağa dönmesi; onayda geri çevirmenin tek kuralı; `seller-changed` evresi; kalem özeti | CT kararı | §4.1, §4.1.1, §4.3, §4.6, §4.6.2 |
+| — | Eşleşmenin yayımda yazılması, listesiyle yaşaması ve gerekçeyle kaldırılması | CT kararı | §4.6.1 |
 | — | Fiyat yazan herkes görev ayrılığında; sıfır fiyat; 2.000 kod; satıcılı tekil indeks; e-posta hep distribütöre | CT kararı | §4.1, §4.2, §4.6, §4.7, §8 |
 
 ### Bulgu → nerede kapandı
+
+**Tur 3 (a8da6371), revizyon 8:**
+
+| Bulgu | Nerede |
+|---|---|
+| F-1 geç girilen bağda depoların listeleri düşüyordu | §4.1.1 betik, §13, AC-41, Handoff |
+| F-2 409 mu taslak mı; tur açık mı kapalı mı | §4.6.2, §12, §13, AC-37, AC-39, AC-40 |
+| F-3 evre, etkin bitiş ve karşılaştırma distribütör ayırmıyordu | §4.3 "Evre ve etkin bitiş", §5, §11, AC-12, AC-16, AC-23 |
+| F-4 onaycının görmediği fiyat yayımlanabiliyordu | §4.1 "Önce kişi", "Gönderimden sonra değişen kalem", AC-42 |
+| F-5 ölçmeyen beklentiler | S-32, S-38, AC-41 (DL-1 değer, DL-2 seçim) |
+| MOD-0156-FU05 tur 3 F-2: kalan ve yanlış eşleşme | §4.6.1, AC-43, AC-44 |
 
 **Tur 2 (b44721e9), revizyon 7:**
 
@@ -673,14 +748,14 @@ yeni parametre için derleme düzeltmesi). Web için `verify_datatable_page.py`.
 
 ## 20. Follow-up Items
 
-- Yanlış kaydedilmiş distribütör kodunu ekrandan düzeltme. · Bitişi yaklaşan ya da uzun süredir dolmuş liste uyarısı. · MDM'de kodla toplu arama (2.000
+- Yanlış kaydedilmiş distribütör kodunu ekrandan kaldırma (bugün yalnız uç, §4.6.1). · Bitişi yaklaşan ya da uzun süredir dolmuş liste uyarısı. · MDM'de kodla toplu arama (2.000
   sınırını kaldırır).
 - Küçük farkta otomatik onay. · Yalnız distribütör listelerini gören rol.
 
 ## 21. Audited Events
 
 **Servisin denetim altyapısı bugün var mı?** Evet: `tests/architecture/audit-ledger/Diten.CrmService.md` `## İzler`,
-`crm-merkezi-iletim`, yol b. Yeni komut yok; defter değişmez.
+`crm-merkezi-iletim`, yol b. Tek yeni komut eşleşme kaldırmadır (DL-3); defterdeki sayı ve AUD-001 kapısı o dilimde güncellenir.
 Merkezi kayda değişen alan **adlarını** yazma yolu (PR 578) CRM'de kurulu değil: servis alan kataloğu kaydetmiyor
 (`ICentralAuditFieldCatalog.cs:9`); bu paket kurmaz. Tablodaki alanlar CRM'in kendi değişiklik kaydındadır.
 
@@ -693,6 +768,7 @@ Merkezi kayda değişen alan **adlarını** yazma yolu (PR 578) CRM'de kurulu de
 | `DecidePriceListCommand` | mevcut | PriceList | b | taslağa düşüşte neden kodu; yeni kaydedilen distribütör kodu sayısı; e-posta adresi hiçbir kayda yazılmaz | — |
 | `UploadPriceListImportCommand` | mevcut | PriceListImport | b | + `seller` | — |
 | `ConvertPriceListImportCommand` | mevcut | PriceList | b | sahip taşınır, `distributor` yeniden bulunur | — |
+| `RemoveDistributorSkuCodeCommand` (yeni) | Delete | DistributorSkuCode | b | silindi; gerekçe ve kaldıran kaydın kendisinde | — |
 
 ## 22. Page Help (UXH-001)
 
@@ -712,9 +788,9 @@ Bu paket mobil sözleşmeyi değiştirmez. Fiyatın distribütör listesinden ge
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-1 | Liste sahibi: alan, anahtar, çakışma, indeks, ortak satan çözümleyicisi, elle giriş, görev ayrılığı, evre, şirketimizin listesinin yalıtımı (AC-1…AC-3, AC-7…AC-11, AC-13, AC-23…AC-25, AC-30, AC-32…AC-34, AC-38…AC-41) | Entity Fields, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-2 | Değerlendirme sıralı hesaplardan son geçerli listeyi okur ve süresini bildirir; ana distribütör ve depo devri (AC-4…AC-6, AC-14, AC-15, AC-19…AC-22, AC-29, AC-35, AC-36) | Entity Fields, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-3 | Excel içe aktarma liste sahibini ve distribütörün ürün kodunu bilir (AC-12, AC-18, AC-30, AC-31, AC-33, AC-37, AC-39) | Entity Fields, Validation Rules, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-1 | Liste sahibi: alan, anahtar, çakışma, indeks, ortak satan çözümleyicisi, elle giriş, görev ayrılığı, evre, onayda geri çevirme, kalem özeti, şirketimizin listesinin yalıtımı (AC-1…AC-3, AC-7…AC-11, AC-13, AC-23…AC-25, AC-30, AC-32…AC-34, AC-38…AC-42) | Entity Fields, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-2 | Değerlendirme sıralı hesaplardan son geçerli listeyi okur ve süresini bildirir; ana distribütör ve depo devri (AC-4…AC-6, AC-14, AC-15, AC-19…AC-22, AC-29, AC-35, AC-36, AC-41) | Entity Fields, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-3 | Excel içe aktarma liste sahibini ve distribütörün ürün kodunu bilir; eşleşme kaldırma (AC-12, AC-18, AC-30, AC-31, AC-33, AC-37, AC-39, AC-43, AC-44) | Entity Fields, Validation Rules, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-4 | Fiyat listesi ekranları ve yardım metni (AC-16, AC-17) | Layout & Shell Contract, Frontend File Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-5 | Distribütöre bilgi e-postası: Platform olayı ve 7 dil şablonu, CRM gönderimi (AC-26…AC-28) | Repo Scope, Dependencies, Failure Path to Verify, Acceptance Criteria, Test Expectations, Page Help (UXH-001) | CT-E2 | plan kimliği yok | plan satırı yok |
 
@@ -722,10 +798,10 @@ Bu paket mobil sözleşmeyi değiştirmez. Fiyatın distribütör listesinden ge
 
 | Dilim | Beklediği (kod) | Beklediği (sahip yanıtı) | Boyut | Kod süresi (kod ajanı) |
 |---|---|---|---|---|
-| DL-1 | — | — | orta (~31 dosya, 8'i resx; ~1.700 satır) | ~2,5 saat |
+| DL-1 | — | — | orta (~32 dosya, 8'i resx; ~2.000 satır) | ~3 saat |
 | DL-2 | DL-1 | — | küçük (~8 dosya, ~700 satır) | ~1,25 saat |
-| DL-3 | DL-1 | — | orta (~20 dosya, 8'i resx; ~800 satır) | ~1,5 saat |
-| DL-4 | DL-1, DL-3 | — | orta (~20 dosya, çoğu resx) | ~1 saat |
+| DL-3 | DL-1 | — | orta (~25 dosya, 8'i resx; ~1.100 satır) | ~2 saat |
+| DL-4 | DL-1, DL-3 | — | orta (~20 dosya, 8'i `PricingIndex` resx) | ~1,25 saat |
 | DL-5 | DL-1, DL-4; Platform için XMC-001 izni | — | küçük (~10 dosya, 7 dil metin) | ~1 saat |
 
 Paketlerin ortak sırası ve paralel hat: karar kaydı § "Dilim sırası" (tek tablo).
@@ -736,8 +812,9 @@ değildir; derleme ve test dahildir, inceleme, onay ve ekran denemesi dahil değ
 ## Handoff
 
 - **Sahibe:** bu paketin hiçbir dilimi sahip yanıtı beklemez.
-- **CT'ye:** CT-APR-02 incelemesi; DL-5 için Platform'a (testleri dahil) XMC-001 izni.
+- **CT'ye:** CT-APR-02 incelemesi; karar kaydında FU04 DL-3'ün FU05 DL-5'ten önce gelmesi; DL-5 için Platform'a (testleri dahil) XMC-001 izni.
 - **Veri (ilk satıcılı listeden önce, bu sırayla):** (1) distribütör ve depo hesaplarında tür, ülke ve üst hesabın doluluğu sayılır (ölçülmedi); (2) üst hesabı
   distribütör olup kendisine bağlı hesap taşıyan kayıtlar (olası alt distribütör) listelenir; (3) `sub-distributor-of` değeri yayımlanır ve bu kayıtların
-  bağı girilir; (4) DL-1 canlıya çıkar, iki indeksin varlığı ölçülür; (5) liste girişi başlar. Sonradan girilen bağ için §4.1.1'deki betik çalıştırılır.
+  bağı girilir; (4) DL-1 canlıya çıkar, iki indeksin varlığı ölçülür; (5) liste girişi başlar. Sonradan girilen bağ için §4.1.1'deki
+  betik kuru çalıştırılır; işletme çıkan hesap **ve depoları** adıyla onaylar, sonra yazılır.
 - Bu paket kod, commit, push ya da dağıtım izni değildir.
