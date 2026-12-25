@@ -363,3 +363,8 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 53. **O dalın PR'ını ikinci onaylayan açar, sahip birleştirir:** onay satırlarında yazan `bestepullukcu-alt` (PR'ı açan, S-115 F-5), onaylayan `GMG-ERP`. Dal ana dalla çakışmıyor (22 belge, FU32, FU33, FU34 kayıtları da içinde).
 54. **MOD-0023-FU06 sürüm 2** yazıldı (`53d64dcd`, yerel dal @ `d4d1bc00a`), bağımsız incelemede; numara sözü (Ö-1c) bekliyor.
 55. **İlerleme ölçüsü** (rapor için tahmin): hazırlık %20, kod ve test %65, birleştirme ve deneme %15; modüller plan saatiyle tartılır (233,2 saat, şifreleme dahil). 25 Aralık: Çalışan 18, Toplantı 22, Zaman 14, ortak işler 10, genel yaklaşık 16; İzin 19 (10 Ocak hesabının dışında).
+56. **S28 için Zaman Çizelgesi test konağına tek satır** (sahip «İzin veriyorum. Yapabilirsin, sorun yok.», 25 Aralık): yalnız `TimeEntryTestHost.cs`, `MeetingWriteAccess` kaydı. Neden: S28 birleşik koşuda dört Zaman Çizelgesi testini kırdı.
+57. **Ö-1c, FU06 numarası gizli içerikte kalır** (sahip «sen kontrol etsen sorun yok», 25 Aralık; kararı CT'nin önerisine bıraktı). İptal kuralının yeni numarasını ön sipariş ekibi ayırır; belgelerini düzeltmek ayrı söz ister (Ö-1d).
+58. **Çalışan DL-1 kodunu başlatma sözü** sahip tarafından Windows'taki Çalışan sohbetine de yazıldı (sahibin beyanı, 25 Aralık).
+59. **MOD-0023-FU06 sürüm 2 incelemede UYGUN DEĞİL** (1 engel, 5 orta, 4 düşük); sürüm 3 yazılıyor.
+60. **Mobil uygulamaya Gmail ve Google Chat** (mobil geliştiricinin isteği, 25 Aralık): mobil iş onda kalır, dört modülü etkilemez; Meet bağlantısını sistemin üretmesi ayrı iştir (24–36 saat tahmin, 10 Ocak sonrası). Sorular gönderildi, yanıt bekleniyor.
