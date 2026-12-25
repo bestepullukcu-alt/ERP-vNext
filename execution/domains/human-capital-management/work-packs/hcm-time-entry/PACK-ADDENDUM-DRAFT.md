@@ -1,15 +1,21 @@
 # Zaman Çizelgesi (MOD-0280-FU01): 10 Ocak paket eki
 
-> **TASLAK, onaysız.** İkinci hâl: bağımsız incelemenin (KOŞULLU) B1…B10 bulguları işlendi (§9); bu hâl yeniden incelenmedi.
+> **PAKETE İŞLENDİ, 2026-12-25.** 45 bloğun hepsi işlendi. Paketin yeni sha256'sı `82286dfc594a642fc19b9cd8cb43aeb3b34728870e3357270a5f60475aa8cd0c`.
+> Bu, paketin onayı **değildir**: yeni sürüm bağımsız inceleme ve kendi onay satırını bekler; DL-6 da yeniden onay ister.
+> Sahip J-1…J-7'yi öneri yönünde verdi, 8 saatlik günü onayladı (`docs/roadmap/plans/four-modules-2027-01-10-work-ledger.md`, madde 83).
+> §4 kararlardan önceki metindir. Pakette karar cümleleri "verildi" diye yazıldı: E-01, E-17, E-32, E-33, E-37, E-38, E-39, E-41, E-42, E-43,
+> E-44; ayrıca başlıktaki `decided_by`. Fark olan yerde **paket geçerlidir**. §5'teki ters karar metinleri kullanılmadı; §5.1 sonraki sürümün işidir.
+>
+> İnceleme: B1…B10 ve C1…C3 bulguları kapandı (`docs/records/reviews/MOD-0280-FU01/2026-12-25-PACK-ADDENDUM-DRAFT-v2.md`, UYGUN).
 > Bu dosya module pack değildir; kod, commit ya da dağıtım izni vermez.
-> Yürürlükteki paket değişmedi: `execution/domains/human-capital-management/module-packs/MOD-0280-FU01-time-entry-weekly-timesheet.md`,
+> Blokların dayandığı eski paket: `execution/domains/human-capital-management/module-packs/MOD-0280-FU01-time-entry-weekly-timesheet.md`,
 > sha256 `6e95726df08bd98d274a2cf3a69b058018d349ae1f64660c0939afc9d3631472`. Satır numaraları bu sürümündür.
 
 | Bilgi | Değer |
 |---|---|
 | Tarih | 2026-12-25 |
 | Dayanak | `JANUARY-2027-SCOPE-DRAFT.md` (aynı klasör), sürüm 3, sha256 `40e25f3ab8d1d0e5fc4248a9e01d5f5be4ad5f82c3d7191fe091b08755a6bb6e`; incelemesi UYGUN: `docs/records/reviews/MOD-0280-FU01/2026-12-25-january-scope-draft-v3.md` |
-| Bu ekin incelemesi | `docs/records/reviews/MOD-0280-FU01/2026-12-25-PACK-ADDENDUM-DRAFT.md` (`f7f43f59…` için KOŞULLU) |
+| Bu ekin incelemesi | `docs/records/reviews/MOD-0280-FU01/2026-12-25-PACK-ADDENDUM-DRAFT.md` (`f7f43f59…` için KOŞULLU); kapanış: `…-DRAFT-v2.md` (`0b83971f…` için UYGUN) |
 | Ekim bulguları | `docs/records/reviews/MOD-0280-FU01/2026-10-22-17f29160.md` ve `…-ct-karsilastirma-01.md` |
 | Nasıl hazırlandı | Paket ve kod okundu. Eski metinler betikle alındı. Servis, test ve tarayıcı çalıştırılmadı; canlıya bakılmadı |
 | Dil | Pakete girecek metin İngilizcedir (paketin dili); açıklamalar Türkçedir |
@@ -20,7 +26,7 @@
 - **Ne düzelir:** Ekim incelemesinin dokuz bulgusunun (F-1…F-9) paket metni. F-1’in testi (T-49) ayrı kalır, sayaç açılmadan önce yazılır.
 - **Ne eklenmez:** yeni uç, izin anahtarı, tablo, port numarası ya da ağ geçidi satırı yoktur.
 - **Süre:** kod 27,75–30,5 saat, kurulum ve deneme 6 saat, **toplam 33,75–36,5**. Kapsam taslağından 1,25–2 saat çok; fark, incelemenin istediği testlerdir (§3).
-- **Sahipten beklenen:** yedi karar (J-1…J-7). Metin öneri yönünde yazıldı, **hiçbiri verilmiş sayılmaz**. 10 Ocak kodunu 5 ve 7 etkiler; 1 ve 6 tersine dönerse iş ve saat eklenir (§5).
+- **Sahipten beklenen:** yedi karar (J-1…J-7) 2026-12-25'te öneri yönünde **verildi**. Kalan: yeni paket sürümünün onayı. 10 Ocak kodunu 5 ve 7 etkiler; 1 ve 6 tersine dönerse iş ve saat eklenir (§5).
 
 ## 2. Sıra: paket ne zaman değişir
 
@@ -1089,19 +1095,19 @@ Yeni:
 (§13 lists 22 for T1–T3, plus the T4a and January 2027 groups)
 ```
 
-## 5. Yedi karar: hepsi sahip kararı bekliyor
+## 5. Yedi karar: hepsi verildi (2026-12-25, öneri yönünde)
 
 Öneri E-38’de (§21.5) yazılıdır. Karar **tersine dönerse** aşağıdaki cümle değişir. “Bugünkü cümle” §4’teki yeni metnin parçasıdır.
 
 | Karar | Soru | Öneri yönü | Durum |
 |---|---|---|---|
-| J-1 | İzinli gün çizelgede ne zaman görünsün? | İzin canlıya çıkınca, hemen sonra | **sahip kararı bekliyor** |
-| J-2 | İzinli güne saat yazılabilsin mi? | Evet; kişi uyarılır, yönetici işareti görür | **sahip kararı bekliyor** |
-| J-3 | Yanlış toplantı ya da sayaç satırı sıfırlanabilsin mi? | Evet; neden zorunlu. Hemen sonra | **sahip kararı bekliyor** |
-| J-4 | Süresi geçen hafta nasıl açılsın? | Geri gönderilen açık kalır, ötekini yetkili açar. 8 Şubat’tan önce | **sahip kararı bekliyor** |
-| J-5 | Eksik hafta gönderilebilsin mi? | Evet; eksik günler tek tek yazılır | **sahip kararı bekliyor** |
-| J-6 | Sayaç 10 Ocak’ta kapalı mı? | Evet. Sonucu: üç arka plan işinden yalnız biri açılır; bu da onay ister | **sahip kararı bekliyor** |
-| J-7 | On işin hepsi girsin, ekip toplamları sonraya kalsın mı? | Evet | **sahip kararı bekliyor** |
+| J-1 | İzinli gün çizelgede ne zaman görünsün? | İzin canlıya çıkınca, hemen sonra | **verildi, 2026-12-25** |
+| J-2 | İzinli güne saat yazılabilsin mi? | Evet; kişi uyarılır, yönetici işareti görür | **verildi, 2026-12-25** |
+| J-3 | Yanlış toplantı ya da sayaç satırı sıfırlanabilsin mi? | Evet; neden zorunlu. Hemen sonra | **verildi, 2026-12-25** |
+| J-4 | Süresi geçen hafta nasıl açılsın? | Geri gönderilen açık kalır, ötekini yetkili açar. 8 Şubat’tan önce | **verildi, 2026-12-25** |
+| J-5 | Eksik hafta gönderilebilsin mi? | Evet; eksik günler tek tek yazılır | **verildi, 2026-12-25** |
+| J-6 | Sayaç 10 Ocak’ta kapalı mı? | Evet. Sonucu: üç arka plan işinden yalnız biri açılır; bu da onay ister | **verildi, 2026-12-25** |
+| J-7 | On işin hepsi girsin, ekip toplamları sonraya kalsın mı? | Evet | **verildi, 2026-12-25** |
 
 ### 5.0 Karar tersine dönerse saat
 
@@ -2115,10 +2121,10 @@ Karar 4 ayrıca “Haftayı aç” ekranını §5.2’ye ekler. Karar 1 ve 2 İz
 
 ## 8. Açık kalanlar
 
-1. Sahibin yedi kararı ve prototipi görmesi.
-2. Bu hâlin kapanış incelemesi, sonra yeni paketin incelemesi ve onay satırı.
+1. Sahibin prototipi görmesi (yedi karar 2026-12-25'te verildi).
+2. Yeni paketin bağımsız incelemesi ve onay satırı.
 3. K0, K1, K4 ve K8 davranışları koddan okundu; gerçek tarayıcı ve telefonda denenmeli.
-4. Şirketin günü 8 saat değilse hedef için ayrı iş gerekir.
+4. Kapandı: şirketin günü 8 saat (sahip, 2026-12-25).
 5. Hukuk cevapları (paket §22): gerçek çalışan verisi bunlardan önce girilmez.
 6. Geri alma adımları denenmedi.
 

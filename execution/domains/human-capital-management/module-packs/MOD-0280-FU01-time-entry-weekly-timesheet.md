@@ -18,7 +18,7 @@ screens:
 entity_base: TenantScopedEntity   # Platform's live tenant-owned base (TaskItem, Meeting); module-pack-standard's "BaseEntity" is the older name
 status: ready-for-dev
 status_changed: "draft -> ready-for-dev on 2026-09-29 (Control Tower resolved every §25 question and §26 conflict; none left blocking — see §26)"
-decided_by: "Control Tower on the owner's delegation, 2026-09-29 (D1–D13 + resolutions R1–R11 + answers A1–A10); Time Entry SoR = MOD-0280 confirmed by the owner 2026-09-17 (DEC-002); T4a team totals: the owner's answers 2026-11-11 (§21.4, TT-1…TT-5); TT-6 decided by EES on the owner's delegation 2026-11-11"
+decided_by: "Control Tower on the owner's delegation, 2026-09-29 (D1–D13 + resolutions R1–R11 + answers A1–A10); Time Entry SoR = MOD-0280 confirmed by the owner 2026-09-17 (DEC-002); T4a team totals: the owner's answers 2026-11-11 (§21.4, TT-1…TT-5); TT-6 decided by EES on the owner's delegation 2026-11-11; January 2027 scope: J-1…J-7 and the 8-hour day decided by the owner 2026-12-25 (§21.5)"
 owner: ali.tufanoglu
 branch: feature/hr/mod-0280-fu01-time-entry-weekly-timesheet   # 'hr' short code: MOD-0251 precedent; not yet in AGENTS.md §9
 started: 2026-09-29
@@ -43,6 +43,12 @@ form_field_count: 5
 > process and answered its four questions (§21.4, TT-1…TT-4); TT-5 was answered by the owner later the same day and
 > TT-6 decided by EES on the owner's delegation. DL-6 is a new slice of an approved pack: its code waits for this
 > version's independent review and its own approval row (CT-APR-01/02). DL-1…DL-5 are unchanged.
+>
+> **2026-12-25 addition — January 2027 scope (DL-8, DL-9, DL-10; §5.5).** Ten small slices (K0–K9) that make the
+> delivered timesheet safe to use from 2027-01-10. They bring no new collection, endpoint, permission key, gateway
+> route or plan capability. Their code waits for this version's independent review and its own approval row
+> (CT-APR-01/02). DL-1…DL-5 stay as delivered; the text of DL-6 is unchanged. Sentences that rest on an owner decision
+> carry a mark **J-1…J-7**; the owner made these decisions on 2026-12-25 (§21.5). They are not the approval of this pack.
 
 > **Identity gate (DCP-002) — passed 2026-09-29, re-run after the registry rows were written:**
 > `python3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0280 --name "Time, Attendance & Leave Management"` → `OK` (exit 0)
@@ -106,9 +112,9 @@ else sees a person's time unless explicitly granted (D11).
 |---|---|---|
 | Task lifecycle, holder, plan block | **MOD-0024** | `ITaskTransitionObserver` (one call at the choke point) + `ITimeEntryTaskGateway` (read port) — never a join on `task_items` |
 | Approval decision | **MOD-0023** | `StartWorkflowInstanceCommand` with `CandidatePrincipalIds`; the decision is read back, never made locally. T1 adds one per-definition option to MOD-0023 (reason required on reject — R5) |
-| Meeting, attendee response, minutes attendance | **MOD-0357** | `ITimeEntryMeetingGateway` (read port over the meetings repositories); no file in `Features/Meetings` edited |
+| Meeting, attendee response, minutes attendance | **MOD-0357** (Blueprint name: Management Review & Cadence; product name: Meetings / Toplantılar) | `ITimeEntryMeetingGateway` (read port over the meetings repositories); no file in `Features/Meetings` edited |
 | Person, seat, position, reports-to, legal entity of a unit | **MOD-0288** | `ITimeEntryOrgGateway` over `ITaskSeatDirectory` / `IPositionRepository` / `IOrganizationUnitRepository` |
-| Working days, holidays, working window, time zone | **Working Calendar** (registry `CAND-CAP-0010`) + `IWorkingHoursProvider` | read; T1 adds a daily target and the half-day fix to the provider (D13) |
+| Working days, holidays, working window, time zone | **MOD-0362 Working Calendar & Public Holidays** (former ids: §26 C-4) + `IWorkingHoursProvider` | read; T1 adds a daily target and the half-day fix to the provider (D13) |
 | Audit, notifications, scheduler, permissions | FG-005 audit · MOD-0027 · Hangfire seam · MOD-0018 | existing seams, unchanged |
 | Leave, absence, attendance, schedules/rosters, overtime, payroll time | later MOD-0280 FUs / MOD-0279 | **out of scope** (§20) |
 
@@ -130,7 +136,9 @@ deviation is only acceptable because the slice is built so that moving it later 
 - Its own permission namespace `time-entry.*` — not `platform.*` (so extraction needs no key rename, PKS-001 §2) and
   not HumanCapitalService's `hcm.time-attendance-leave.*`.
 - Its own module code `time-entry` and its own `IModuleManifestProvider`.
-- Every record keyed by **TenantId + UserId**. No Employee id (HcmService's `Employee` has `PersonId` but no
+- Every record carries **TenantId**. **Person records** (`TimerSegment`, `TimeEntry`, `TimesheetWeek`,
+  `TimeSuggestion`) also carry **UserId**. **Tenant records** (`WorkCategory`, `TimeEntrySettings`,
+  `LegalEntityTimeSetting`, `TaskTimeTotal`, `TimeEntryNotificationMark`) carry no `UserId` as owner. No Employee id (HcmService's `Employee` has `PersonId` but no
   `UserId` — `Employee.cs:7`).
 - Tasks, meetings and the org chart are reached **only through the ports in §3.3**. A source-scanning guard (§17
   T-01) fails the build if anything under `Features/TimeEntry/` outside `Adapters/` references a MOD-0024/MOD-0357/
@@ -170,7 +178,7 @@ Commands (admin): `CreateWorkCategory`, `UpdateWorkCategory`, `ActivateWorkCateg
 `InstallRecommendedWorkCategories`, `UpdateTimeEntrySettings`, `SetLegalEntityTimerSwitch`.
 Queries: `GetMyTimer`, `GetMyTimesheetWeek` (grid: days, targets, holidays, entries, suggestions, flags),
 `GetPlanFillIn` (ghost values, writes nothing), `GetApprovalList`, `GetApprovalWeek` (read-only),
-`GetWorkCategoryList`, `GetWorkCategoryById`, `GetTimeEntrySettings`.
+`GetWorkCategoryList`, `GetWorkCategoryById`, `GetTimeEntrySettings`, `GetTimeEntryTaskOptions` (the "+ Task row" picker, at most 50).
 Query (T4a, §5.4): `GetTeamTotals` — read-only; it writes nothing of its own (the pull finalizer it calls first is the
 existing D7 path).
 
@@ -183,10 +191,10 @@ deactivated, segments are minimised (D4, D10).
 |---|---|---|
 | `ITaskTransitionObserver` | `Application/Contracts` | Called once by `TaskRepositories.RecordIfMovedAsync` after the transition row is written; receives tenant, task id, **transition id**, kind, from/to lifecycle, actor, previous/current holder, occurred-at. Never throws into the caller |
 | `ITaskSpentTimeSource` | `Application/Contracts` | Batch read of approved (and, separately, submitted) minutes per task id — what MOD-0024's read sites call instead of `TaskItem.SpentHours` (D7) |
-| `ITimeEntryTaskGateway` | `Features/TimeEntry` (port) + `Adapters/` (v1 impl over MOD-0024 read repositories) | Task facts: lifecycle, holder, title, type, plan block, latest invalidating transition. **T4a adds one method** (§5.4): `TaskTypesAsync(taskIds)` — task id → task type id, code and name only (never the title) |
+| `ITimeEntryTaskGateway` | `Features/TimeEntry` (port) + `Adapters/` (v1 impl over MOD-0024 read repositories) | Task facts: lifecycle, holder, title, type, plan block, latest invalidating transition. **K3 (§5.5) adds one read:** tasks assigned to the person and completed inside the edit window, each passed through the same read rule. **T4a adds one method** (§5.4): `TaskTypesAsync(taskIds)` — task id → task type id, code and name only (never the title) |
 | `ITimeEntryMeetingGateway` | same pattern | Accepted meetings of a person in a date range + current minutes attendance |
 | `ITimeEntryOrgGateway` | same pattern | Primary seat → position → `ReportsToPositionId` chain → holders; legal entity of the primary seat. **T4a adds one method** (§5.4): `TeamMembersAsync(userId)` — the user ids whose primary seat is the caller's primary seat or any position below it |
-| `TimesheetApprovalService` | `Features/TimeEntry/Services` | Ensures the timesheet approval definition (same `EnsureTemplateAsync` pattern as `TaskApprovalService`) **with "comment required on reject" on**; starts the instance, idempotency key `timesheet-week:{tenant}:{weekId}:{revision}`; cancels it on withdraw through MOD-0023's own cancel command |
+| `TimesheetApprovalService` | `Features/TimeEntry/Services` | Ensures the timesheet approval definition (same `EnsureTemplateAsync` pattern as `TaskApprovalService`) **with "comment required on reject" on**; starts the instance, idempotency key `timesheet-week:{tenant}:{weekId}:{revision}:{submission}` (a revision can be submitted, withdrawn and submitted again; the submission number is claimed on the week first, any instance left from the previous attempt is retired, then the new one starts); cancels it on withdraw through MOD-0023's own cancel command |
 | `TimesheetApprovalSourceResolver : IApprovalSourceResolver` | `Features/TimeEntry/Providers` | Gives MOD-0023's Task Center card a title ("Timesheet · 2026-W40 · {person}"), the flagged-day marker and a deep link; object type `timesheet-week` |
 | `TimeEntryManifestProvider : IModuleManifestProvider` | `Features/TimeEntry/SelfRegistration` | Module code `time-entry` (catalog module, `IsBaseline: false`, entitlement-gated), pages, actions, permissions, notification events (§14) |
 | Jobs | `Features/TimeEntry/BackgroundJobs` | `Diten.Platform.MOD-0280.TimerMidnightCloseJob`, `Diten.Platform.MOD-0280.TimesheetDecisionSweepJob` (T1); `Diten.Platform.MOD-0280.TimesheetReminderJob` (T3). Each behind `BackgroundJobs:RegisterStandardJobs` + its own `EnabledJobs[...]` flag; **correctness never depends on a job** (read-time paths, D3/D7) |
@@ -197,10 +205,10 @@ deactivated, segments are minimised (D4, D10).
 `GET /weeks/{weekKey}` · `PUT /weeks/{weekKey}/entries` · `GET /weeks/{weekKey}/plan-fill-in` ·
 `POST /weeks/{weekKey}/suggestions/{id}/accept` · `POST /weeks/{weekKey}/suggestions/{id}/dismiss` ·
 `POST /weeks/{weekKey}/submit` · `POST /weeks/{weekKey}/withdraw` · `POST /weeks/{weekKey}/corrections` ·
-`DELETE /weeks/{weekKey}/corrections/draft` ·
+`DELETE /weeks/{weekKey}/corrections/draft` · `GET /task-options` (`time-entry.timesheets.update`) ·
 `GET /approvals` · `GET /approvals/{weekId}` ·
-`POST /admin/weeks/{weekId}/reopen` ·
-`GET /categories` · `GET /categories/{id}` · `POST /categories` · `PUT /categories/{id}` ·
+`POST /admin/weeks/reopen` (body: `UserId`, `WeekKey`, `ExpectedVersion`, `Reason` — a week never saved has no id yet) ·
+`GET /categories` (active only) · `GET /categories/manage` (active and retired, `time-entry.categories.manage`) · `GET /categories/{id}` · `POST /categories` · `PUT /categories/{id}` ·
 `POST /categories/{id}/activate` · `POST /categories/{id}/deactivate` · `POST /categories/install-recommended` ·
 `GET /settings` · `PUT /settings` · `GET /settings/legal-entities` · `PUT /settings/legal-entities/{legalEntityId}` ·
 `GET /team-totals` (T4a, §5.4).
@@ -574,6 +582,56 @@ UAS-001 panel and the API answers 403; a tenant admin whose roles do not carry t
 `Nav.Page.TIMETEAMTOTALS`, manifest test green with 5 visible pages); Control Tower acceptance commit recorded in the
 §27 row.
 
+### 5.5 January 2027 scope — K0–K9 (DL-8, DL-9, DL-10)
+
+Short paths: `TE` = `services/Diten.Platform/src/Diten.Platform.Application/Features/TimeEntry`; `J` =
+`frontend/Diten.Web/wwwroot/assets/js/TimeEntry`; `V` = `frontend/Diten.Web/Views/TimeEntry`; `R` =
+`frontend/Diten.Web/Resources/Views/TimeEntry`; `ST` =
+`services/Diten.Platform/tests/Diten.Platform.Application.Tests/TimeEntry`; `WT` = `frontend/Diten.Web/tests`.
+
+| Slice | DL | What changes | Files (nothing else) | Tests |
+|---|---|---|---|---|
+| **K0** no typed time is lost while a save or a week load is in flight | DL-8 | Save: the request carries the values at the click; the answer updates the version and does not rebuild the grid when something was typed meanwhile. Submit, attended, not attended and fill from plan: duration input locked until the answer. Every week load: durations, notes and row adding locked until the answer; of two overlapping loads the last requested week opens | `J/index.js`, `J/core.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `WT/time-entry-page.test.js` |
+| **K1** the approver sees what they approve | DL-8 | Category name, open note, day target, holiday name, correction reason, day-by-day view on a phone, dates next to the week key, days below target in the confirm box | `TE/TimeEntryModels.cs`, `TE/Handlers/QueryHandlers/GetApprovalWeekHandler.cs`, `V/Approvals/Details.cshtml`, `V/Approvals/_IndexL10n.cshtml`, `J/Approvals/details.js`, `J/Approvals/index.js`, `J/core.js`, `J/index.js` (the label rule moves out of it), `R/Approvals/ApprovalsIndex.{7}.resx`, `backbone-custom.css` (`.time-entry-*` only) | `ST/TimesheetApprovalHttpMongoTests.cs`, `WT/time-entry-t2b-admin.test.js` |
+| **K2** missing days are named, an unreadable duration is kept (J-5) | DL-8 | Submit box lists empty, short and not-yet-reached working days; the week can still be submitted. An unreadable duration stays in the cell and stops every write | `J/core.js`, `J/index.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `WT/time-entry-core.test.js`, `WT/time-entry-page.test.js` |
+| **K3** tasks finished in the last four weeks can be picked | DL-8 | Second group "Finished in the last 4 weeks" under the open tasks | `TE/TimeEntryPorts.cs`, `TE/Adapters/TaskGatewayAdapter.cs`, `TE/Handlers/QueryHandlers/GetTimeEntryTaskOptionsHandler.cs`, `TE/TimeEntryModels.cs`, `J/index.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `ST/TimeEntryT2aReadHttpMongoTests.cs`, `WT/time-entry-page.test.js` |
+| **K4** note and holiday name on the phone | DL-9 | Note and "Note" button under the row; holiday name or "Half day" in the day header; "Half day" also in the desktop grid | `J/index.js`, `backbone-custom.css` (`.time-entry-*` only), `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `WT/time-entry-page.test.js` |
+| **K5** written page help | DL-10 | Help text for five pages: `MYTIMESHEET`, `TIMEAPPROVALS`, `TIMEAPPROVALDETAIL`, `TIMECATEGORIES`, `TIMESETTINGS`; the approval detail page declares its own help code | `frontend/Diten.Web/Resources/PageHelpResource.{7}.resx`, `frontend/Diten.Web/Services/Help/PageHelpCatalog.cs`, `V/Approvals/Details.cshtml`, `docs/roadmap/backlog/page-help-ledger.md` | `WT/page-help-ledger.test.js`, `WT/page-help-rule-contract.test.js` |
+| **K6** plan row and manual row are one row | DL-9 | "Task row" goes to the existing plan row of the same task and says so; the server rule is unchanged | `J/index.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `WT/time-entry-page.test.js` |
+| **K7** the right reason when the meeting category is not installed | DL-9 | New reason code `TIME_SUGGESTION_CATEGORY_MISSING` | `TE/TimeEntryModels.cs`, `TE/Handlers/CommandHandlers/AcceptTimeSuggestionHandler.cs`, `J/core.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `ST/TimeSuggestionHttpMongoTests.cs`, `WT/time-entry-reason-code-bridge.test.js` |
+| **K8** "Save draft" works on the first click | DL-9 | The button opens while typing; the footer buttons are updated, not redrawn | `J/index.js` | `WT/time-entry-page.test.js` |
+| **K9** `8.30` is not guessed | DL-9 | Two digits after a point or comma: only 00, 25, 50, 75 are read (U5) | `J/core.js`, `J/index.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `WT/time-entry-core.test.js`, `WT/time-entry-page.test.js` |
+
+**Order.** K0 → K1 → K2 → K3 → K9 → K7 → K8 → K6 → K4 → K5. K2, K8 and K6 follow K0 because they edit the same file.
+If time runs out, slices are dropped in this order: K5, K4, K6, K8, K7, K9. K0–K3 are never dropped: without them the
+timesheet is not shown on 10 January. A half-finished slice does not ship.
+
+**Design rules.**
+
+- K1 additive answer: `ApprovalWeekDto.Categories` = code, `LabelText`, `LabelResourceKey` of every category used in the
+  week or in its changes, retired ones included. Label order on screen: `LabelText` → translation of the key → code.
+  The rule moves from `J/index.js` to `J/core.js` and both pages use it. The browser does not call `GET /categories`
+  there: that needs `timesheets.read`, which an approver may not have. Notes are printed with `textContent`.
+- K1/K4 half day: the calendar sends no name for a half day, so the screen says "Half day" only.
+- K2 day list is one plain-text sentence (no HTML body in the confirm box); only days with a target count. A duration
+  that parses but is too small (`5dk`) keeps today's behaviour.
+- K3 additive field on `TimeEntryTaskOptionDto` tells open from finished. The window starts on the Monday four weeks
+  before the current week, in the tenant zone. Cancelled or handed-over tasks appear only if time was recorded on them
+  in the window. The Task Center code is read, not changed.
+- The pages accept an answer without the new K1/K3 fields (an older Platform): code instead of name, one task group.
+- No new endpoint, port number, permission key, collection, index or `ocelot.json` line. New text in 7 languages.
+
+**Not touched:** `Features/WorkingHours/**`, `Features/Tasks/**`, `Features/Meetings/**`, `Features/Workflow/**`,
+AuthService, `_Layout.cshtml`, `WT/global-confirm-text-is-text.test.js`.
+
+**Preconditions.** (1) This version reviewed and its approval row in main. (2) The owner's answers J-1…J-7 written into
+§21.5 — **done 2026-12-25**. (3) For DL-10: turn taken on the shared help files (Meetings and Leave write to them too).
+
+**Done condition.** Every criterion in §16 "January 2027" green through T-39…T-48; every sabotage named there executed,
+its red output recorded, then reverted and green; Platform and Web build PASS; RESX parity ×7; a try-out in a real
+browser **and** on a real phone for K0, K1, K4 and K8 (these behaviours were read from the code, not yet seen).
+
+
 ---
 
 ## 6. Protected Paths
@@ -605,7 +663,7 @@ UAS-001 panel and the API answers 403; a tenant admin whose roles do not carry t
 | MOD-0357 attendees + minutes | D8 | **Exists** — `MeetingAttendee.InvitationResponse`; `PublishMinutesHandler.SyncAsync` writes attendance (`MinutesCommandHandlers.cs:271-288`), the correction path re-runs it (`:389`) |
 | MOD-0288 seats / positions | D6, D12 | **Exists** — `ITaskSeatDirectory.ActiveForUserAsync` orders primary first (`TaskSeatDirectory.cs:92-97`); `Position.ReportsToPositionId` (`Position.cs:10`); `HoldersOfAsync` |
 | `IWorkingHoursProvider` | local date, windows, holidays, target | **Exists**; time zone is the tenant's (`WorkingHoursProvider.cs:62`) — the v1 rule (R3); target + half day added in T1 (D13) |
-| Working Calendar (`CAND-CAP-0010`) | holidays read-only | **Exists** |
+| MOD-0362 Working Calendar & Public Holidays | holidays read-only | **Exists** |
 | `ConsumedEventStore.ExecuteOnceAsync` | D7 idempotency | **Exists**, typed on `EventEnvelope<T : IIntegrationEvent>` — the finalizer wraps each outcome in an envelope with a deterministic id `(workflowInstanceId, outcome)` |
 | Audit (`AuditBehavior` + `IAuditableCommand`) | every state change incl. minimisation | **Exists** |
 | `IDataExportAuditWriter` | access log for per-person reports (T4b) | **Exists** (BL-347) |
@@ -640,7 +698,7 @@ UAS-001 panel and the API answers 403; a tenant admin whose roles do not carry t
 4. **Correctness never depends on a scheduler.** Midnight close and the approval finalizer run at read time as well
    as in their jobs (D3, D7).
 5. **Idempotency:** timer start from a transition keyed by `TaskTransition.Id`; approval start keyed by
-   `timesheet-week:{tenant}:{weekId}:{revision}`; finalization keyed per (workflow instance, outcome); meeting
+   `timesheet-week:{tenant}:{weekId}:{revision}:{submission}`; finalization keyed per (workflow instance, outcome); meeting
    suggestion keyed by (meeting, user).
 6. **Minimisation, not deletion (D4, R8):** when a week is approved the finalizer clears `StartedAtUtc` /
    `StoppedAtUtc` on that week's segments and sets `MinimisedAtUtc`; durations, local date, task/category and
@@ -712,6 +770,15 @@ tenant, audit, event or job infrastructure.
   strip). Status banner (Draft / Submitted — withdraw / Approved / Returned with reason / Correction in progress /
   Outside edit window — ask a time admin). Deliberately outside the Slim/Compact contract; the verifier is not run on
   it (§17 declares the expected skip).
+  *January 2027 (§5.5):* while a save, submit, suggestion answer, plan fill or week load runs, the page says what it
+  waits for and never drops typed time (K0). The submit box names the empty, short and not-yet-reached days with
+  "Back to the week" and "Submit anyway" (K2, J-5). An unreadable duration stays marked in its cell across redraw, day
+  change and phone/desktop view (K2). Phone day view: note and holiday name (K4). Task picker: open tasks first, then
+  "Finished in the last 4 weeks" (K3).
+- **Approval detail, January 2027 (K1)** — category name instead of code (also in the changes list), note as open text,
+  day-target row, holiday name or "Half day", correction reason, and below 768 px a day-by-day view with the same facts.
+  The confirm box counts the days below target and does not block. Known limit: the bulk approval and the Task Center
+  card still show neither rows nor missing days (§20).
 - **Settings** — plain form page.
 - **Team totals (T4a)** — `Views/TimeEntry/TeamTotals/` (`Index`, `_IndexL10n`, marker class, JS, 7 resx). **Not a
   DataTable**: a week-range picker and two read-only summary tables (task types, categories) with the shown total and
@@ -730,9 +797,13 @@ tenant, audit, event or job infrastructure.
 | `TimeEntry.DurationMinutes` | multiple of 15, 15…960 | validator | `TIME_ENTRY_STEP_INVALID` |
 | `TimeEntry.LocalDate` | inside the week; ≤ local today (tenant zone) | handler (provider date) | `TIME_ENTRY_FUTURE_DATE` |
 | `TimeEntry` target | exactly one of task/category; task readable by the person; category active | handler via gateway | `TIME_ENTRY_TARGET_INVALID` / `TIME_ENTRY_CATEGORY_INACTIVE` |
+| accept a meeting suggestion (K7) | the tenant has the recommended "internal meeting" category; if it exists but is retired → `TIME_ENTRY_CATEGORY_INACTIVE` as today; an unreadable task keeps `TIME_ENTRY_TARGET_INVALID` | handler; the suggestion stays open. Only for the default category (request without a `CategoryCode`, or with the default one); any other unknown code keeps `TIME_ENTRY_TARGET_INVALID` | `TIME_SUGGESTION_CATEGORY_MISSING` |
 | day total (manual save) | > 960 refused; > 660 saved and flagged | handler | `TIME_ENTRY_DAY_IMPLAUSIBLE` |
 | any write to a week | revision `Status == Draft` **and** (inside the edit window **or** reopened) | handler | `TIMESHEET_WEEK_NOT_OPEN` / `TIMESHEET_WEEK_OUTSIDE_EDIT_WINDOW` |
 | submit | ≥ 1 entry; no day > 960; approver resolvable | handler | `TIMESHEET_EMPTY_WEEK` / `TIME_ENTRY_DAY_IMPLAUSIBLE` / `TIMESHEET_NO_APPROVER` |
+| submit, missing days (K2, **J-5**) | working days that are empty, below target or still to come are named; **a warning only**, the person may submit | none (page) | — |
+| duration text (K2, K9) | unreadable text, or two digits after a point or comma other than 00/25/50/75, is kept in the cell; save, submit, attended, not attended and plan fill do not start | none (page; the server still checks `DurationMinutes`) | — |
+| any page action while another is in flight (K0) | no second request; typed time is kept (save) or input is locked (submit, suggestion answers, plan fill, week load) | none (page; `expectedVersion` still guards the server) | — |
 | withdraw | own week, `Submitted`, no decision recorded in MOD-0023 | handler + MOD-0023 read | `TIMESHEET_WITHDRAW_TOO_LATE` |
 | correction | reason required; only from an in-force approved revision; one open correction per week | validator + unique index | `TIMESHEET_CORRECTION_REASON_REQUIRED` / `TIMESHEET_CORRECTION_ALREADY_OPEN` |
 | reopen (time admin) | reason required; only a `Draft` week older than the edit window | validator + handler | `TIMESHEET_REOPEN_REASON_REQUIRED` / `TIMESHEET_REOPEN_NOT_NEEDED` |
@@ -764,6 +835,8 @@ Timer → draft: segments are summed per task-or-category per local day; the sum
 - **Task deleted / became unreadable while its timer runs** → closed at read time, `Reconcile`.
 - **Timer left running overnight, jobs disabled** → any read after local midnight returns the segment closed at
   local midnight with `LocalMidnight`; the next morning's first page load shows the one-time banner.
+- **Page read after midnight, then the midnight job** → the read closes the segment, the job finds nothing running and
+  sends no e-mail (D3; T-49).
 - **Legal entity switch turned off with timers running** → those segments close at switch time, `SwitchedOff`;
   manual entry still works. **No switch row** → timer refused; task Start still succeeds.
 - **Timer minutes land on a day of a submitted/approved week** → segment kept, no draft row written, the person
@@ -786,6 +859,17 @@ Timer → draft: segments are summed per task-or-category per local day; the sum
 - **Concurrency** (two saves of one week) → 409, "the record changed meanwhile; reload and retry".
 - **Unauthorized** — missing key → 403; approver opens a week not routed to them → 404; another tenant → 404, no
   metadata; approver reads a draft → 404 (D11).
+- **Typing while a save is in flight (K0)** → the typed value stays, the page says it is not saved yet, the next save
+  writes it with the new version; never "Saved" alone.
+- **Typing while a week loads (K0)**, also after the browser's back/forward → input is locked and says why; a failed
+  load opens the input again on the old week.
+- **Unreadable duration in one cell, another cell changed, save or submit pressed (K2)** → no request; text, mark and
+  the other value stay.
+- **`8.30` typed (K9)** → not read as 8:15; the cell stays invalid and the page proposes `8:30` or `8,5`.
+- **"Attended" pressed before the categories are installed (K7)** → `TIME_SUGGESTION_CATEGORY_MISSING`, nothing
+  written, the suggestion stays and can be accepted after the install.
+- **Tenant country empty** → the working calendar is not asked, weekends and holidays count as working days and the
+  missing-day list is wrong; prevented by setup step 2 (§19.5), not by code.
 - **Team totals (T4a)** — the refusals (403, 400, 409) write nothing because they come before the pull; the other
   cases may let the pull finalize a decided week, which is the existing D7 write:
   - no `time-entry.team-totals.read` (including a tenant admin or SuperAdmin whose roles do not carry it) → 403 from
@@ -820,7 +904,7 @@ Permissions (PKS-001, 3 segments, namespace time-entry owned by MOD-0280):
   time-entry.approvals.read         approvals page: submitted weeks routed to the caller
   time-entry.weeks.reopen           time admin: reopen a week older than the edit window, with reason
   time-entry.categories.manage      category catalogue
-  time-entry.settings.manage        time-admin pool, legal-entity timer switch
+  time-entry.settings.manage        time-admin pool, legal-entity timer switch, weekly reminder switch
   time-entry.team-totals.read       T4a — ExplicitGrantOnly (D11); team totals of the caller's subtree (§5.4)
   time-entry.person-reports.read    T4b — ExplicitGrantOnly (A7); every access logged via IDataExportAuditWriter
 Decisions:  MOD-0023's own platform.workflow.tasks.approve / .reject (unchanged)
@@ -849,6 +933,25 @@ Notification events (manifest-declared, codes renamed in T3 — the platform's e
 `timeentry.week.approved`, `timeentry.week.rejected`, `timeentry.week.withdrawn`, `timeentry.timer.autoclosed`,
 `timeentry.week.reminder`, `timeentry.meeting.minutesconflict`.
 
+### 14.1 Roles to set up (F-8; measured in the code 2026-12-25, live roles not read)
+
+Roles add up; one person may hold several.
+
+| Role | Own keys | Extra keys for the lists on its pages |
+|---|---|---|
+| Employee | `time-entry.timesheets.read`, `time-entry.timesheets.update` | none |
+| Approver (managers and pool members) | Employee + `time-entry.approvals.read` + `platform.workflow.tasks.approve`, `platform.workflow.tasks.reject` | none |
+| Time admin (at least two people) | `time-entry.settings.manage`, `time-entry.weeks.reopen` | `platform.positions.read` (pool position), `mdm.legal-entities.read` (company list) |
+| Category admin | `time-entry.categories.manage` | none |
+
+- Without the two list keys the Settings page opens with a warning: no position can be picked, companies have no names.
+- An approver without the two `platform.workflow.tasks.*` keys sees the week but cannot decide; submit does not check
+  this. The two keys also apply to other workflow approvals, so they go only to people who really decide.
+- A pool member needs the Approver role, not Time admin. Nobody approves or reopens their own week.
+- **Granted by the system:** when the module is opened for a tenant, `Admin` gets all six `time-entry.*` keys of T1–T3
+  and `Viewer` gets `timesheets.read` and `approvals.read`. They cannot be revoked by hand (409): take the person out of
+  the role instead. The workflow keys and the two list keys do not come with the module.
+
 ---
 
 ## 15. Gateway / API Routing Decision
@@ -871,6 +974,9 @@ One prefix on purpose: on extraction the pair is re-pointed to the new service a
 
 ## 16. Acceptance Criteria (per decision; each maps to a test in §17)
 
+The boxes below are not an acceptance record. What is proven for each criterion, and what is not, is in §19.7; the
+acceptance commit of each slice is in §27.
+
 ### Governance
 - [ ] Identity `MOD-0280-FU01`, parent `MOD-0280`; both preflights exit 0 (reproduce at T1 start).
 - [ ] No file in `services/Diten.HcmService/**`, `services/Diten.HumanCapitalService/**`, `Features/Meetings/**`,
@@ -878,8 +984,8 @@ One prefix on purpose: on extraction the pair is re-pointed to the new service a
 - [ ] Outside `Features/TimeEntry/**`, T1 changes exactly the enumerated edits of §5.1.
 
 ### D1 — placement (ADR-004)
-- [ ] All eight collections carry the `time_entry_` prefix; every document has `TenantId` + `UserId`; no document
-      carries an Employee id.
+- [ ] All nine collections carry the `time_entry_` prefix; every document has `TenantId`; every person record also has
+      `UserId` (the two lists are in §2.4); no document carries an Employee id.
 - [ ] Source guard: no type from `Features/Tasks`, `Features/Meetings` or `Features/TenantOrganization` is referenced
       under `Features/TimeEntry/` outside `Adapters/`.
 
@@ -900,8 +1006,10 @@ One prefix on purpose: on extraction the pair is re-pointed to the new service a
 - [ ] A segment never spans local midnight (tenant zone): the job **or** the first read after midnight closes it at
       00:00 local.
 - [ ] Minutes outside the day's working window are counted in `OutsideWorkingMinutes` and flagged on the grid.
-- [ ] Exactly one morning notification per auto-closed person-day (idempotent); none when jobs are off (the banner
-      replaces it).
+- [ ] When the **midnight job** closes the timer, **at most one** notification goes out for that person-day, normally
+      shortly after local midnight (the job runs every 15 minutes). The segment is marked **before** the send, so a crash
+      in between loses the e-mail and never sends two (N6). When a **page read** closes it first, no e-mail is sent, also not by a later job run: the person is
+      looking at the page and the banner tells them. None when jobs are off.
 - [ ] Timer output is written only as draft rows, with the A2 rounding and the 8-minute floor.
 
 ### D4 — record shape and minimisation
@@ -1006,6 +1114,81 @@ One prefix on purpose: on extraction the pair is re-pointed to the new service a
       files; no `style=` attribute in the new views (FG-003); `Help.TIMETEAMTOTALS.*` exists in all 7
       `PageHelpResource` files and the help ledger gains no row (T-36).
 
+### January 2027 — K0–K9 (§5.5; DL-8, DL-9, DL-10)
+
+**K0 — nothing typed is lost (T-39)**
+- [ ] K0-1 A value typed into another cell while a save is in flight stays; "Saved" does not stand alone; the second save
+      writes it.
+- [ ] K0-2 The same cell typed again keeps the last value; focus and caret do not move.
+- [ ] K0-3 Two quick clicks on "Save draft" send one request.
+- [ ] K0-4 While a submit, attended, not attended or plan fill runs no duration can be typed; the submitted week holds
+      exactly the values on screen.
+- [ ] K0-5 The second save goes with the new version and is not refused as a conflict.
+- [ ] K0-6 While a week loads (previous, this week, next, back/forward, reload) durations, notes and row adding are
+      locked and the reason is visible; the new week opens the input. Of two overlapping loads the last requested wins.
+- [ ] K0-7 A failed save keeps everything typed; a failed load opens the input again with the old week's rows.
+
+**K1 — the approver sees what they approve (T-40)**
+- [ ] K1-1 The category name shows for a typed name, a recommended category (translation key only) and a retired one; a
+      recommended name follows the language.
+- [ ] K1-2 A person with only `time-entry.approvals.read` sees the category name.
+- [ ] K1-3 The note is readable without hovering; HTML in it does not run.
+- [ ] K1-4 The target row is empty on a holiday and half on a half day; 1 January shows its name, a half day shows "Half
+      day" only.
+- [ ] K1-5 A correction shows its reason and the changed rows together.
+- [ ] K1-6 At 375 px rows, notes and targets are visible and the page does not scroll sideways (seen on a real phone).
+- [ ] K1-7 Another tenant's week answers 404 (unchanged). A category name comes from the caller's tenant only, also when
+      another tenant uses the same code.
+- [ ] K1-8 The confirm box counts the days below target, in plain text, and does not block the approval.
+
+**K2 — missing days and unreadable durations (T-41; J-5)**
+- [ ] K2-1 On Friday 2027-01-08 with Thursday and Friday empty, both are named and the week can still be submitted.
+- [ ] K2-2 Submitted on Wednesday 2027-01-06, the two remaining days are named as "not here yet".
+- [ ] K2-3 Weekends and full holidays are not named; a half day counts with half the target.
+- [ ] K2-4 The count includes values on screen that are not saved yet.
+- [ ] K2-5 With "abc" in one cell and another cell changed, "Save draft" sends nothing; "abc", its mark and the other
+      value stay. The same for submit, attended, not attended and plan fill.
+- [ ] K2-6 A redraw, day change or phone/desktop change keeps the text and the mark; after the fix the save goes through.
+
+**K3 — finished tasks (T-42)**
+- [ ] K3-1 A task finished on 2027-01-05 is in the list on 2027-01-08 and can be saved.
+- [ ] K3-2 Finished on the first Monday of the window: in the list; one day earlier: not (tenant-local day). A task
+      finished before the window but with time recorded in it stays, as today.
+- [ ] K3-3 A task the person can no longer read is not in the list.
+- [ ] K3-4 At the limit of 50 open tasks come first; a finished task left out is found by search. Each task appears once.
+- [ ] K3-5 On the page the finished tasks stand under their own heading, below the open ones; an answer with 50 rows shows
+      "type to search"; an answer without the new field (older Platform) shows one group and no heading.
+- [ ] K3-6 Neither another tenant's finished task nor one assigned to somebody else is offered, also when the caller may
+      read it.
+
+**K4 — phone (T-43)**
+- [ ] K4-1 At 375 px a note can be written, saved and seen again after a reload; focus returns to its button.
+- [ ] K4-2 1 January shows its name, a half day shows "Half day" (also in the desktop grid); the Arabic layout holds (seen on a real phone).
+
+**K5 — written help (T-44)**
+- [ ] K5-1 "?" opens **its own** help on all five pages (the approval detail does not open the list's help).
+- [ ] K5-2 All 7 languages are filled; no button that does not exist is described.
+- [ ] K5-3 The text says: how to type a duration (`8:30` or `8,5`, not `8.30`); "Withdraw" for a forgotten day and
+      "Request correction" after approval; an approved week stays valid until its correction is approved; a wrong
+      "attended" keeps at least 15 minutes; a week fully on leave need not be submitted; if the approver left, withdraw
+      and submit again; hours on a holiday are not an overtime calculation; the pool needs someone besides the top manager.
+
+**K6 — one row per task (T-45)**
+- [ ] K6-1 Adding a task that already has a plan row goes to that row, says so and the save succeeds; timer and meeting
+      rows stay separate.
+
+**K7 — right reason (T-46)**
+- [ ] K7-1 Without the category "attended" answers `TIME_SUGGESTION_CATEGORY_MISSING`; the suggestion stays and is accepted
+      after the install. A retired category keeps today's answer; another unknown code keeps `TIME_ENTRY_TARGET_INVALID`.
+
+**K8 — first click (T-47)**
+- [ ] K8-1 Typing a duration and pressing "Save draft" straight away sends one request on one click; the same for submit.
+
+**K9 — no guessing (T-48)**
+- [ ] K9-1 `8.30`, `1.30`, `2.30`, `8.45` (also with a comma) and `8.30sa` are refused; `8.80` is refused with the
+      general text, without proposing "8:80". `1,25`, `8.50`, `8.75`, `8.00`, `8.3`, `1,5`, `8:30`, `90dk` are read.
+- [ ] K9-2 The refused text stays as an unreadable duration (K2); the meeting-duration correction field follows the same rule.
+
 ### l10n / platform links
 - [ ] All TimeEntry resx sets share one key set across 7 languages; `Nav.*` keys present in 7 `SharedResource` files;
       mock-timer keys gone from all 7 `WorkCenterNextIndex` files.
@@ -1017,7 +1200,7 @@ One prefix on purpose: on extraction the pair is re-pointed to the new service a
 
 HTTP-level (TestHost, as `TaskAssignmentWriteGuardHttpTests`) against **real Mongo** for every index-dependent rule;
 every guard gets a sabotage run (remove the rule, see red, restore, see green) recorded in the WP report. For DL-6
-(T-28…T-38) this is a done condition: each named sabotage is executed as written, its red output (test name + failing
+(T-28…T-38) and for DL-8…DL-10 (T-39…T-48) this is a done condition: each named sabotage is executed as written, its red output (test name + failing
 assertion line) goes into the acceptance evidence, and a sabotage that stays green blocks acceptance (§5.4).
 
 | # | Decision | Test | Sabotage |
@@ -1060,6 +1243,17 @@ assertion line) goes into the acceptance evidence, and a sabotage that stays gre
 | T-36 | T4a / l10n / help | RESX parity ×7 for `TeamTotalsIndex` and the new `Err*` keys; `NavManifestL10nGuardTests` (`Nav.Page.TIMETEAMTOTALS`); view scan: `Layout = "_LayoutTenantShell"` present, no `style=`; page help: `frontend/Diten.Web/tests/page-help-ledger.test.js` and `page-help-rule-contract.test.js` green with `TIMETEAMTOTALS` carrying `Help.TIMETEAMTOTALS.Purpose` in all 7 `PageHelpResource` files and no ledger row | delete the `ar` copy of one TeamTotals key → parity red; delete the `Layout` line → view scan red; delete `Help.TIMETEAMTOTALS.Purpose` from the `ar` file → the ledger test finds a manifest page without 7-language help and without a ledger row → red |
 | T-37 | T4a / D7 concurrency | Fixture (every asserted cell ≥ 3 people), week W: **category C** — P2, P3, P4 in-force approved 60 min each; **task K** (`TaskItemId` set, task type `A_TYPE`) — P2, P3, P4 30 min each in the same approved weeks, totals already applied (`TaskTimeTotal(K).ApprovedMinutes = 90` before the test); **P1's week** — 60 min on C and 90 min on task K, approved in MOD-0023 and waiting. Finalizing P1's week makes `TaskTimeTotal(K) = 180` (the finalizer writes task totals only for rows with a `TaskItemId`, `TimesheetFinalizer.cs:337`). Expected response: C = 240, `A_TYPE` = 180. (a) One request → C = 240, `A_TYPE` = 180, `TaskTimeTotal(K) = 180`, exactly 1 `finalize` audit entry for P1's week. (b) Deterministic interleaving with two test barriers (a week-repository decorator and a task-total-repository decorator): request 2 reads the waiting set and its finalizer re-reads P1's week (still `Submitted`), then is held before its approval write; request 1 writes the approval and is held before the `TaskTimeTotal` write; request 2 is released → its approval write conflicts (`FINALIZE_THREW`), its re-read finds P1's week `NeedsTotals` → **503 `TEAM_TOTALS_DECISIONS_PENDING`, no totals in the body**; request 1 is released → 200 with C = 240, `A_TYPE` = 180; a third request → 200 with C = 240, `A_TYPE` = 180; `TaskTimeTotal(K) = 180`; P1's week `Approved` / `InForce` once, `ApprovedAtUtc` / `ApprovedByUserId` equal to MOD-0023's decision; 2 `finalize` audit entries (request 1 succeeded, request 2 failed); both barriers' counters assert they were reached exactly once. (In this case request 2 holds the consumed-event claim; request 1 takes the duplicate path, re-reads the week still `Submitted` and applies it.) **Third case (consumed-event duplicate), a separate run:** request 4 starts **before** the approval: its finalizer reads P1's week `Submitted` and the decision, then a test decorator of `IConsumedEventRepository` holds it at `TryStartAsync` (`ConsumedEventStore` is sealed; this is the same stopping point, before the claim); request 1 claims the store, writes the approval and is held before the `TaskTimeTotal` write; request 4 is released → `Duplicate` → its fresh read finds the week `Approved` → no-op, `Failed == 0` → **200 with C = 240, `A_TYPE` = 180** while `TaskTimeTotal(K)` is still 90 at that instant; request 1 is released → `TaskTimeTotal(K) = 180`; each barrier counter = exactly 1. (c) Correction (category rows only): P1 revision 1 approved with 600 min, correction revision 2 with 480 min approved in MOD-0023 and waiting; P2, P3 in-force approved 100 min each in the same cell → after the GET revision 1 is `Superseded`, revision 2 `Approved` / `InForce`, C = 680 | (a) read the totals before the pull → C = 180 and `A_TYPE` = 90 → red; send `FinalizeTimesheetDecisionCommand` twice per waiting week → 2 audit entries → red; (b) return 200 with the totals read so far when `Failed > 0` → request 2 answers 200 instead of 503 → red; read the totals before the pull → request 1's body C = 180 / `A_TYPE` = 90 → red; (c) drop **both** `Status == Approved` and `InForce` → revision 1 counted, C = 1280 → red |
 | T-38 | T4a / pull failure | Fixture (every asserted cell ≥ 3 people), week W: **category C** — P2, P3, P4 in-force approved 60 min each; **task K** (`TaskItemId` set, task type `A_TYPE`) — P2, P3, P4 30 min each in the same approved weeks, totals already applied (`TaskTimeTotal(K).ApprovedMinutes = 90` before the test); **P1's week** — 60 min on C and 90 min on task K, approved in MOD-0023 and waiting. Finalizing P1's week makes `TaskTimeTotal(K) = 180` (the finalizer writes task totals only for rows with a `TaskItemId`, `TimesheetFinalizer.cs:337`). Expected response: C = 240, `A_TYPE` = 180. Each fault is a test decorator with a call counter. (a) A fake MOD-0023 decision reader that fails for one request (its failure counter > 0 in that request, no further failures after clearing), and separately a finalizer that throws on the approval write (counter = exactly 1) → 503 `TEAM_TOTALS_DECISIONS_PENDING`, body without totals, `TaskTimeTotal(K)` still 90; puller log carries `OUTCOME_READ_FAILED` / `FINALIZE_THREW`; fault cleared → 200 with C = 240, `A_TYPE` = 180, `TaskTimeTotal(K) = 180`. (b) Interrupted after the approval write — P1 also has one closed timer segment on task K in W (`StartedAtUtc` / `StoppedAtUtc` set): the `TaskTimeTotal` write for K throws once (counter = exactly 1) → P1's week `Approved` with `TotalsAppliedAtUtc == null` (`NeedsTotals`), `TaskTimeTotal(K)` still 90 → 503; fault cleared → next request → `TaskTimeTotal(K) = 180`, `TotalsAppliedAtUtc` set, P1's segment minimised (`StartedAtUtc` / `StoppedAtUtc` null, `MinimisedAtUtc` set), 200 with C = 240, `A_TYPE` = 180. (c) A puller decorator reports `Failed = 1` although P1's week was applied (as a concurrent request would) → nothing waiting at the re-read → 200, C = 240. Web: the 503 shows the bridged sentence and "Try again", no table | (a) return 200 with the totals read so far when `Failed > 0` → 200 with C = 180 / `A_TYPE` = 90 instead of 503 → red; (b) pass only `Submitted` weeks to the pull → on the retry P1's week is not pulled, `Failed = 0`, no re-read, the answer is 200 (C = 240 from the entries), but `TaskTimeTotal(K)` stays 90 instead of 180 and `TotalsAppliedAtUtc` stays null → red; (c) answer 503 on every `Failed > 0` without the re-read → 503 instead of 200 → red |
+| T-39 | K0 | `time-entry-page.test.js`, save and week answers held back by a hand-released promise: K0-1…K0-7 | each alone → red: rebuild the week after every save; drop the double-click check; drop the submit lock; drop the lock of "attended"; drop the lock of "not attended"; drop the lock of plan fill; send the old version; drop the load lock; lock only the buttons and forget back/forward; let the answer that arrives last win when two loads overlap (the first request's answer is released last); keep the lock after a failed load; clear the typed values after a failed save |
+| T-40 | K1 | HTTP + Mongo: three category kinds, caller with only `approvals.read`, correction reason. **Tenant, 404 — three separate fixtures** (the handler asks three tenant-bound reads in a row, so one shared fixture stays 404 when a single bound is gone; same pattern as T-33, cross-tenant links written straight to Mongo): **week** — a tenant-B week whose instance id has an open approval task and an assignment snapshot in tenant A naming the caller; **approval task** — a tenant-A week and a tenant-A snapshot, but the approval task is tenant B's; **snapshot** — a tenant-A week and a tenant-A task, but the snapshot is tenant B's. All three → 404. **Tenant, category** — two rows of the week, so the result does not depend on insert order: code `X` exists in both tenants with different names and **tenant B's record is inserted first** → only tenant A's name is in the answer; code `Y` exists **only in tenant B** and is used on a tenant-A row → no name in the answer, the page shows the code. Web: name order, note as text, target row, the day view is drawn with the same facts, confirm sentence. **Not measurable in the page test** (no CSS layout there): K1-6 is looked at on a real phone, the screenshot goes into the evidence | ignore the translation key; drop retired categories; put the note back into `title`; drop the correction reason; do not draw the day view; remove the target row; print the code in the changes list; make the confirm box block. Tenant: a test-only decorator drops exactly **one** bound per run — `ITimesheetWeekRepository.GetByIdAsync`, the approval-task `ListByInstanceIdsAsync`, the snapshot `ListByIdsAsync`, the category read — and turns only its own fixture red |
+| T-41 | K2 | Pure day calculation in `time-entry-core.test.js`; invalid cell across save, submit, suggestion, plan fill, redraw, day change in `time-entry-page.test.js` | count the weekend; skip days still to come; count only saved values (K2-4); drop the invalid text from the state; remove the check from one action at a time: save, submit, "attended", "not attended", plan fill (five runs) |
+| T-42 | K3 | HTTP + Mongo. **Existing assertion changes on purpose:** `TimeEntryT2aReadHttpMongoTests.cs:267` `Assert.DoesNotContain(ownDone, ids)` splits into "inside the window: listed" and "outside: not listed". Added to the fixture, all finished inside the window: a **tenant-B** task assigned to the same user id; a task assigned to **somebody else** that the caller created (so may read) and has no time on. Neither is offered. A task of the caller finished inside the window whose read is refused by a test-only decorator of `ITaskReadAccessPolicy` (the real rule always lets the assignee read) is not offered either. Page (`time-entry-page.test.js`): heading, order below the open tasks, "type to search" at 50 rows, one group without a heading for an answer lacking the new field | drop the date bound; drop the read check in the new finished-task read → the refused task appears; drop it in the existing recorded-time read → `recentHidden` appears; drop the tenant bound of the finished-task read (test-only decorator) → the tenant-B task appears; drop its assignee bound → the other person's task appears; put finished before open; stop removing duplicates; page: do not draw the heading; do not print "type to search"; draw the heading when the field is missing |
+| T-43 | K4 | Page test of the drawn day view: note written, saved, re-read, focus back on the button; holiday name and "Half day", also in the desktop grid. **Not measurable there:** the 375 px and Arabic layout is looked at on a real phone, the screenshots go into the evidence | remove the note from the day view; print "Holiday" instead of the name |
+| T-44 | K5 | Help ledger and rule-contract tests; the detail page renders help code `TIMEAPPROVALDETAIL` | delete one step in one language; add text without removing the ledger row; drop the detail page's help code |
+| T-45 | K6 | Plan row + "Task row" for the same task → one row, save succeeds | look at manual rows only |
+| T-46 | K7 | HTTP + Mongo: no category → new code, suggestion open; install → accepted; another unknown code → `TIME_ENTRY_TARGET_INVALID`. Existing expectations for an **unreadable task** stay | put the old code back; answer the new code for every unknown category; delete the `core.js` mapping |
+| T-47 | K8 | Type and click in one go → one request; the button is the same element before and after. Plus a try-out in a real browser | open the button only on leaving the cell; redraw the footer buttons |
+| T-48 | K9 | Table of spellings in `time-entry-core.test.js` (existing cases unchanged), cell behaviour in `time-entry-page.test.js` | remove the rule → 8:15 comes back; refuse every two-digit spelling |
+| T-49 | D3 (F-1) | **Before the timer is switched on anywhere; not part of DL-8…DL-10:** timer left running, page read at 00:10, then the midnight job → segment closed once at 00:00, no e-mail, banner shown | let the read send the e-mail → red; let the job send for a segment a read closed → red |
 
 Plus: build PASS (Platform, Web, gateway once routed); `verify_datatable_page.py --area TimeEntry --module Categories
 --reference slim` and `--module Approvals` (the grid page and the T4a Team totals page are expected to be skipped by
@@ -1075,12 +1269,15 @@ user** as approver.
 - [x] Every §26 conflict resolved or accepted by CT; placement recorded in ADR-004.
 - [x] HCM `domain-config.md` In-Scope Modules lists this pack with the deviation; HCM `README.md` lists it.
 - [x] Golden Reference Slim read for Categories; frontmatter complete; `Layout = "_LayoutTenantShell"` per file (§9).
-- [x] Validation rules per field (§12); ≥ 4 failure paths (§13 lists 22 for T1–T3, plus the T4a group); permission list + policy + actor type (§14).
+- [x] Validation rules per field (§12); ≥ 4 failure paths (§13 lists 22 for T1–T3, plus the T4a and January 2027 groups); permission list + policy + actor type (§14).
 - [x] Gateway routing decision explicit (§15, CT prerequisite for T2).
 - [x] Acceptance criteria testable and mapped to tests (§16 ↔ §17).
 - [x] Slicing approved by CT (§23).
 - [ ] **DL-6 acceptance:** every sabotage in §17 T-28…T-38 executed, red output (test name + failing assertion line)
       recorded in the acceptance evidence; none stayed green (§5.4 done condition).
+- [ ] **DL-8…DL-10 acceptance:** every sabotage in §17 T-39…T-48 executed, red output recorded, none stayed green (§5.5
+      done condition).
+- [ ] **Go-live:** the ten setup steps and the trial of §19.5 passed; the legal answers of §22 written down.
 - [ ] **Per slice, before its code:** the CT prerequisites in §23 done; for T2 the connect-module-to-workcenter
       deliverables (field mapping §19.2, capability list, action list, permission keys vs `RequiredActionPermissions`,
       one real item end-to-end).
@@ -1098,8 +1295,8 @@ user** as approver.
   task and the task is no longer `InProgress` or no longer held by that person, stop it. This also covers
   `TaskTransitionKind.Unknown` writes.
 - **Switch** — stop the running segment (`Switch`), start the new one, return `{switchToken}` valid for 60 s.
-- **Midnight** — segments are cut at local midnight (tenant zone); the day after, one notification ("your timer ran
-  until midnight — check yesterday"). No automatic continuation after midnight (shift work is out of scope).
+- **Midnight** — segments are cut at local midnight (tenant zone); after midnight, at most one notification ("your timer ran
+  until midnight — check yesterday"; N6) if the job closed it, or the banner if a page read closed it first (D3). No automatic continuation after midnight (shift work is out of scope).
 - **Reconcile** — on every timer or week read, the running segment is checked against the task gateway.
 - **Draft rows** — per task-or-category per local day: sum segment durations, round to nearest 15 (ties up), skip
   under 8 minutes (A2).
@@ -1157,6 +1354,104 @@ column rule, so their required evidence level is written as not defined rather t
 inside this pack: T4 (team totals and per-person report) was already in its scope (§20, §23, D11), so neither brings a
 new plan capability and no follow-up pack is opened.
 
+DL-8…DL-10 (added 2026-12-25) are small corrections of delivered screens. They bring no new plan MVP and no new plan
+capability, so they stay in this pack (module-pack-standard §16); their rows say `plan kimliği yok` / `plan satırı yok`.
+
+### 19.5 Go-live setup (F-8; no code)
+
+Done by hand, in this order. Each live change needs the owner's own permission; this pack does not give it. Live roles,
+settings and data were not read. Estimate: 6 hours if organisation and calendar data are ready.
+
+| # | Who | What | How to see it is right |
+|---|---|---|---|
+| 1 | System operator | Deploy **Platform first, then Web** (BL-484); open the module for the tenant | My Timesheet, Timesheet Approvals, Work Categories and Time Entry Settings are in the menu of those with the key |
+| 2 | Platform admin | On the tenant's edit page set **country** and **time zone** (empty zone = UTC) | at 00:30 "today" is the right day. One time zone per tenant (§20) |
+| 3 | Platform admin (`platform.working-calendar.manage` and the activate key; a tenant role cannot hold them) | Load and activate the country's **2026 and 2027** working calendars | 1 January shows its name; weekends have no target. A weekend with 8:00 means country or calendar is missing |
+| 4 | Organisation admin | Set every position's parent position and everyone's **primary** assignment | the manager-link check below |
+| 5 | Organisation admin | Create the pool position; assign at least one person **other than the top manager** | the top manager can submit |
+| 6 | Tenant admin | Give the roles of §14.1; look at who is in `Admin` and `Viewer` | an employee sees only their own page |
+| 7 | Category admin | Work Categories → "Install recommended"; keep "Internal meeting" active | the category list is filled |
+| 8 | Time admin | Settings → pick the pool position. Weekly reminder and the timer of every company stay **off** (J-6) | the choice is still there after a reload |
+| 9 | System operator | Turn on the decision sweep job (§21.3); e-mail sending on (`Smtp:Enabled` is off in the base file) | trial step 7 |
+| 10 | One employee, one manager | The trial below, on a computer and on a real phone | every row passes |
+
+The daily target is 8 hours for every tenant and no screen changes it. The owner confirmed the 8-hour day on 2026-12-25
+(§21.5). A company with another day would get a wrong target row and missing-day warning; that would be separate work.
+
+**Manager-link check.** (1) Every first user has exactly one primary assignment. (2) Their position's parent is filled and
+right. (3) List people without a parent (the top manager): their week goes to the pool. (4) Every approver found has the
+Approver role; submit does not check it. (5) If the manager changes after a submit, the week stays with the former one:
+withdraw and submit again.
+
+**Jobs.** Before `BackgroundJobs:Enabled` is turned on, read the live `EnabledJobs` list: names already there start too.
+Retrying a failed e-mail is `Diten.Platform.MOD-0027.EmailDispatchJob`; without it a failed e-mail is not tried again.
+
+**Trial.** In a separate tenant with made-up data. If that is not possible, write down which week is the trial: an
+approved week cannot be deleted.
+
+| # | Done | Expected |
+|---|---|---|
+| 1 | Employee adds a task row and a category row, durations and notes, saves | same values after a reload |
+| 2 | Leaves one day empty and submits | the day is named; "Submit anyway" works |
+| 3 | Reads the approver's name in the banner | the person found in the manager-link check |
+| 4 | Manager looks at e-mail and list | both arrive; not in anyone else's list |
+| 5 | Employee withdraws, corrects, submits again | back in the list; **no** second "submitted" e-mail the same day (N4) |
+| 6 | Manager opens it on a phone and returns it with a reason | rows, notes, targets visible; the employee reads the reason in the banner and the e-mail |
+| 7 | Employee submits again; manager approves **in the Task Center**; nobody opens a timesheet page | within 15 minutes the approval e-mail arrives and the task shows the time |
+| 8 | Employee requests a correction, changes, submits; manager approves | reason and changed rows visible; the new revision is in force |
+| 9 | Top manager submits | it goes to the pool member |
+| 10 | Someone without the key opens the address | "no permission", no page skeleton |
+
+E-mails come in the person's language, then the tenant's, then English (N7).
+
+**Legal.** §22 stays a go-live condition. Without the answers only made-up data may be used.
+
+### 19.6 Rollback (January 2027)
+
+Written from the code and the design; not rehearsed.
+
+- **Order.** Deploy Platform first, then Web. Roll back **Web first, then Platform**.
+- **One slice.** Each slice is its own commit set and is reverted alone, latest first (K0, K2, K3, K4, K6,
+  K8 and K9 share `index.js`; K9 stands on K2, so K2 is not reverted while K9 stays). No slice has a data migration, new collection, index, endpoint or permission key.
+- **K0, K2, K4, K6, K8, K9** — page only. Reverting brings the old behaviour back; reverting K0 also brings back the silent
+  loss, so if K0 cannot stay the timesheet is taken out of use, not run without it.
+- **K1, K3** — additive answer fields. An old Web ignores them (K3 without the heading: finished tasks appear among the
+  others); a new Web on an old Platform shows the category code and one group (§5.5). Time saved on a finished task stays
+  valid: the save accepted it before K3 too. The K3 test change is reverted with it.
+- **K7** — an old Web shows its general error text for the new code.
+- **K5** — texts, help codes, ledger rows and the ledger ceiling go back together.
+- **Setup.** Sweep job off → decisions are applied when someone opens the week or the approvals page. Categories are
+  deactivated, not deleted. Roles are taken back except the keys `Admin` and `Viewer` get from the system. **Submitted and
+  approved weeks are never deleted**; a wrong one is corrected through "Request correction".
+
+### 19.7 Evidence map (F-9; written 2026-12-25)
+
+What each §16 group rests on. The named tests were found in the repository; **they were not run for this revision**.
+"Not measured" means no evidence was found for that part. The boxes of §16 stay empty until CT runs the tests on the
+release commit. Slice acceptance commits: §27.
+
+| Group | Evidence found | Not measured |
+|---|---|---|
+| Governance | both identity preflights exit 0, 2026-09-29 (top of this pack); HcmService / HumanCapitalService untouched by time-entry commits (October comparison, F-9) | "exactly the enumerated edits" of §5.1; the other untouched paths |
+| D1 | `Outside_Adapters_the_module_names_no_other_modules_repository_entity_or_collection`; nine `time_entry_*` collection names and the `UserId` fields read in the code 2026-12-25 | no test for the prefix or for "no Employee id" |
+| D2 | `Starting_a_task_on_the_wire_starts_the_holders_timer_on_it`, `The_same_transition_observed_twice_starts_one_segment`, `Timer_controls_never_write_a_task_transition_and_never_change_the_lifecycle`, `Starting_another_target_switches_and_the_switch_can_be_undone_from_now`, `Every_write_that_ends_the_holders_run_stops_the_timer`, `Twenty_parallel_starts_leave_exactly_one_running_segment`, `With_time_tracking_on_the_timer_state_is_the_readers_own` | — |
+| D3 | `A_timer_left_running_is_closed_at_local_midnight_by_the_first_read_with_the_jobs_off`, `The_midnight_job_closes_at_midnight_and_sends_exactly_one_notification`, `Minutes_outside_the_working_window_are_counted`, `Timer_time_is_summed_per_day_and_target_and_rounded_to_15_with_an_8_minute_floor` | page read first, then the job (T-49) |
+| D4 | `Approval_clears_the_weeks_segment_instants_keeps_every_row_and_duration_and_audits_it_once`; the "not a statutory record" line, §19.3 row 8 | — |
+| D5 | `A_20_minute_row_is_400_TIME_ENTRY_STEP_INVALID`, `A_future_day_is_400_TIME_ENTRY_FUTURE_DATE`, `A_day_above_960_minutes_is_400_TIME_ENTRY_DAY_IMPLAUSIBLE_and_nothing_is_written`, `Four_weeks_back_is_editable_five_weeks_back_is_409_until_a_time_admin_reopens_it_with_a_reason`, `An_empty_week_cannot_be_submitted`, `Withdraw_after_the_approver_decided_is_409_and_the_decision_is_taken_on_board`, `A_correction_needs_a_reason_keeps_the_original_in_force_until_approved_then_supersedes_it`, `Every_state_change_is_audited_through_the_pipeline_and_a_quiet_read_audits_nothing` | — |
+| D6 | `Submit_starts_a_MOD_0023_instance_keyed_by_week_revision_and_submission_routed_to_the_line_manager`, `A_vacant_manager_seat_walks_up_to_the_next_level`, `No_chain_falls_back_to_the_time_admin_pool_and_an_empty_pool_refuses_the_submit`, `Rejecting_a_timesheet_without_a_comment_is_refused_by_MOD_0023_and_with_one_returns_the_week` | no test named for "no edit endpoint for the approver" |
+| D7 | `Approval_locks_the_week_and_the_next_read_sets_the_task_total_to_the_approved_sum`, `A_replayed_finalization_writes_the_same_total_not_a_doubled_one`, `The_source_returns_approved_and_submitted_minutes_separately`, `The_work_report_effort_and_its_export_read_the_approved_total` | result of the `SpentHours` preflight query; no test for "only the finalizer writes" |
+| D8 | `Only_accepted_ended_uncancelled_meetings_are_suggested_and_reading_writes_nothing`, `Minutes_saying_absent_withdraw_an_unaccepted_suggestion`, `An_accepted_row_the_minutes_contradict_is_flagged_to_the_person_and_a_correction_is_picked_up` | the "confirmed by minutes" badge on screen |
+| D9 | `Fill_in_returns_ghost_values_and_writes_nothing`, `A_cell_the_timer_already_covers_gets_no_ghost_value`, `An_accepted_ghost_row_is_saved_with_source_plan` | — |
+| D10 | `Categories_are_created_deactivated_not_deleted_and_a_duplicate_code_is_409`, `Leave_and_absence_cannot_be_categories`, `The_recommended_set_installs_by_resource_key_and_a_second_install_changes_nothing` | recommended labels on screen in 7 languages |
+| D11 | `Nobody_reads_anyone_elses_timer_and_another_tenant_sees_nothing`, `A_draft_never_reaches_the_approver_not_even_a_withdrawn_one_that_still_names_them`, `A_week_routed_to_someone_else_is_404_for_another_approver` | the two report keys: DL-6 and DL-7 are not delivered |
+| D12 | `With_no_switch_row_the_timer_is_off_task_start_still_works_and_manual_entry_still_works`, `No_switch_row_means_off_and_switching_on_requires_a_reason` | the chip when the switch is off |
+| D13 | `The_day_target_is_the_tenant_target_a_half_day_holiday_is_half_of_it_and_a_weekend_is_zero` | `TaskCalendarGuardTests` not run |
+| T4a | none: DL-6 is not delivered (J-7) | all eleven criteria |
+| January 2027 | none: not coded | all of K0–K9 |
+| l10n | counted 2026-12-25: the four TimeEntry resource sets have one key set each in 7 languages (185, 57, 35, 39 keys); the five `Nav.*` keys are in all 7 `SharedResource` files; the two named mock-timer keys are not found under `Resources` or the scripts | — |
+| §19.3 | ten rows measured 2026-09-30 | the three after-deploy counts of §19.3 (7 events, 49 templates, one index) have no recorded result |
+| §18 | the eight ticked lines date from 2026-09-29 | the line "per slice, before its code" has no record; DL-6, DL-8…DL-10 and go-live are open |
+
 ---
 
 ## 20. Follow-up Items / Out of Scope
@@ -1181,6 +1476,31 @@ Deferred, each needs its own FU / pack / backlog line:
 - A per-user permission grant in AuthService (TT-6 future alternative; AuthService owner's lane, own pack).
 - T4a extensions, each a new decision: export, charts, comparison between periods or teams, notifications, a
   tenant-configurable floor (v1 constant 3), membership by historical assignment instead of today's (§5.4 rule 3).
+
+**Open backlog lines of this module (F-7; ledger read 2026-12-25):**
+
+| Line | State | What is left |
+|---|---|---|
+| BL-479 | partly closed | the ledger still asks for an index for approved weeks without totals. The code already has `ix_time_entry_weeks_tenant_totals_outstanding` and a test for it; CT checks and closes the line |
+| BL-483 | partly closed | items (3)–(6), T1a leftovers |
+| BL-484 | partly closed | per-row reads; **deploy order Platform first, then Web** (§19.5 step 1) |
+| BL-486 | open | items (3)–(4), T2b leftovers |
+| BL-488 | partly closed | items (2)–(3): shortened text of a retried e-mail; e-mails sent inside the request |
+| BL-489 | open | event names have no translation in any module |
+
+**Right after January (each needs a revision of this pack before its code):**
+
+- **Before 2027-02-08** (the week 4–10 January locks that day): a returned week stays open until approved, and a "Reopen
+  week" screen for the time admin (J-4).
+- Leave on the timesheet (J-1) and the mark for hours on a leave day (J-2). Needs Leave live and an addition to both packs.
+- Setting a wrong meeting or timer row to zero with a reason (J-3).
+- Approval list and Task Center card: target and "missing day" mark. Until then a bulk or card approval can pass a short
+  week unnoticed.
+- "Goes to" line in the submit box; two-tab conflict keeps the typed values; a change of the note alone in the changes list;
+  note lost when its duration is cleared; time on a handed-over or cancelled task (owner question).
+- Meeting accept interrupted half-way leaves an accepted suggestion without a row (3 h); a withdraw can leave the approval
+  open (4 h). Both rare; found in the December report (B8, B11).
+- A daily target other than 8 hours: there is no screen for it. Not needed now: the owner confirmed 8 hours (§21.5).
 
 ---
 
@@ -1284,7 +1604,7 @@ half-day holidays reduce planned time.
 | # | Subject | Resolution |
 |---|---|---|
 | R1 | Placement | ADR-004 written; pack references it |
-| R2 | Calendar id | registry's `CAND-CAP-0010`; stale `CAND-CAP-0008` file name noted for CT (§26 C-4) |
+| R2 | Calendar id | `MOD-0362` is the canonical id; `CAND-CAP-0010` and the earlier `CAND-CAP-0008` are history (§26 C-4) |
 | R3 | Time zone | tenant zone for every "local date" (same as the calendar engine); per-legal-entity zone is a follow-up |
 | R4 | MOD-0023 outcome | pull-based finalizer (read, approvals page, sweep) |
 | R5 | Reject reason | T1 adds a per-definition "comment required on reject" option to MOD-0023; the timesheet definition uses it |
@@ -1318,7 +1638,7 @@ Timesheet V2–V4, SuccessFactors clock, Oracle Redwood time card + Web Clock + 
 | U2 | Desktop: rows × Mon–Sun grid with a daily target row and totals. Phone (< 768 px): one-day list with a day switcher. | SAP CAT2 and Oracle time card are grids; SAP My Timesheet V4 and Workday use a day list on mobile. |
 | U3 | Suggestions (meeting, plan fill-in) sit **inside their day** as grey values; "Review suggestions" accepts several at once; copy previous week and fill from plan live in an Actions menu; the side panel is secondary (timer notices, "too short to count"). | Tempo inline suggestions + bulk log; Oracle "Copy Previous Time Card" / "Generate Entries Using Schedule"; Workday Auto-fill with review. |
 | U4 | Both approval surfaces: the Task Center approval card (one by one) and a team page (overview + multi-select **approve** for unflagged weeks only). Reject is one at a time with its reason. | Oracle worklist + Team Time Cards multi-approve; Workday inbox + Review Time mass approve. |
-| U5 | v1 must-haves: copy previous week (rows only, never overwrites), week navigation + Today + missing-days indicator, per-row note, keyboard entry (`1:30`, `1,5`, `1.5`, `90dk`, snap to 15), mobile day view, rejected state with reason → edit → resubmit, approval history strip, **approver sees what a correction revision changed** vs the in-force revision (T2b adds the backend field). | Benchmark §Q5. Reminders → T3; automatic substitution → BL-475. |
+| U5 | v1 must-haves: copy previous week (rows only, never overwrites), week navigation + Today + missing-days indicator, per-row note, keyboard entry (`1:30`, `1,5`, `1.5`, `90dk`, snap to 15; after a point or comma **two** digits are read only as 00, 25, 50 or 75 — `8.30` is refused with "write 8:30 or 8,5", never read as 8:15; K9), mobile day view, rejected state with reason → edit → resubmit, approval history strip, **approver sees what a correction revision changed** vs the in-force revision (T2b adds the backend field). | Benchmark §Q5. Reminders → T3; automatic substitution → BL-475. |
 
 Slices: T2a = My Timesheet page, top-bar chip, error-code bridge, nav entry. T2b = Task Center timer actions (DeclareTimeTracking on,
 mock timer removed), approvals page, categories, settings, correction diff field, 10-row platform-links table.
@@ -1339,7 +1659,7 @@ per key, seven languages for tenant events — MOD-0024 and MOD-0357 precedent).
 | N4 | Week events | `submitted` → the week's stored approver candidates (pool members included); `approved` / `rejected` → the person, **only when the pull finalizer actually changes the week's state**; `rejected` carries the approver's reason; `withdrawn` → the approver candidates. Best-effort: a failed send never fails the command (logged). **CT acceptance round 1 (M3):** `submitted` and `withdrawn` reach an approver at most once per (week, revision, recipient, tenant-local day) — a submit/withdraw loop on one day sends one of each; the next day's resubmission sends again; the approval item stays visible in the Task Center regardless. `approved` once per revision, `rejected` once per submission (the approver triggers those). | Standard approval notifications in both. |
 | N5 | Minutes conflict (D8) | New contracts seam **`IMeetingAttendanceObserver`**, called by MOD-0357 after `SyncAsync` on minutes publish **and** correction (the `ITaskTransitionObserver` pattern: failures logged, never thrown into the meeting write). TimeEntry's implementation: for each attendee now `Absent`/`Excused` who has an **accepted `Meeting`-source row** for that meeting (any week state), notify **that person only**, once per (meeting, person, status). `Present` sends nothing. Never the approver or the manager (D11). The read-time flag stays the source of truth. | Neither links meeting minutes to timesheets natively; this is ours. |
 | N6 | At most once | `TimeEntryNotificationMark` (`time_entry_notification_marks`: `TenantId`, `Kind`, `Key`, `CreatedAtUtc`), unique `(TenantId, Kind, Key)`, claimed **before** the send: a crash after the claim loses one e-mail, never duplicates one. `timer.auto-closed` keeps its segment mark. | — |
-| N7 | Templates | 7 events × 7 languages = **49** templates, key = event code; manifest events go `Active`. Each event's `RequiredVariables` equals exactly what its dispatch supplies and what its template renders (auto-closed: `LocalDate`, `DurationMinutes`, `TimesheetUrl`). Content is minimal: week and link; approver e-mails name the person; no per-day minutes, nothing about another person. Locale = the tenant's (existing resolver). | — |
+| N7 | Templates | 7 events × 7 languages = **49** templates, key = event code; manifest events go `Active`. Each event's `RequiredVariables` equals exactly what its dispatch supplies and what its template renders (auto-closed: `LocalDate`, `DurationMinutes`, `TimesheetUrl`). Content is minimal: week and link; approver e-mails name the person; no per-day minutes, nothing about another person. Locale = the person's preferred language → the tenant's → English. | — |
 
 **T3 acceptance — CT answers to the agent's readings (2026-09-30):**
 - Event codes `timeentry.*` (no hyphen) — accepted; the key rule is the platform's and is not loosened. The five
@@ -1355,12 +1675,17 @@ per key, seven languages for tenant events — MOD-0024 and MOD-0357 precedent).
   day it does. approved / rejected are unchanged (the approver triggers them).
 - `TimesheetUrl` on auto-closed — accepted (N7 "week and link"); no link on withdrawn — accepted (the week no longer
   opens for the approver).
-- Locale = the tenant's; per-person language is not in T3.
+- Locale: the person's preferred language, then the tenant's, then English (`TimeEntryNotifier` passes it per recipient).
+  Corrected 2026-12-25; the earlier sentence "the tenant's" was behind the code.
 
-**Go-live: three job flags must be on (CT acceptance round 1, M4).** Nothing below is sent — and approvals are applied
-only when someone opens a week — unless each environment turns on, in `BackgroundJobs:EnabledJobs` (with
-`BackgroundJobs:Enabled` and `RegisterStandardJobs` true): `Diten.Platform.MOD-0280.TimerMidnightCloseJob`,
-`Diten.Platform.MOD-0280.TimesheetDecisionSweepJob`, `Diten.Platform.MOD-0280.TimesheetReminderJob`. Development has
+**Go-live: which job must be on, and when (changed 2026-12-25; follows from J-6, decided by the owner that day).** Turning a job
+on in a live environment still needs the owner's separate permission (§19.5). A job runs only
+with `BackgroundJobs:Enabled`, `RegisterStandardJobs` and its own name in `BackgroundJobs:EnabledJobs`.
+`Diten.Platform.MOD-0280.TimesheetDecisionSweepJob`: **always on**; without it a decision made in the Task Center is
+applied, and its e-mail sent, only when someone opens the week or the approvals page.
+`Diten.Platform.MOD-0280.TimerMidnightCloseJob`: on **before** the timer is switched on for any legal entity, and after
+T-49 is green; with every switch off it has nothing to do. `Diten.Platform.MOD-0280.TimesheetReminderJob`: on **before**
+the tenant's weekly reminder switch; with the switch off it sends nothing. Development has
 them on (`appsettings.Development.json`); the base `appsettings.json` keeps them off. `GET settings` reports
 `reminderJobEnabled`, and the Settings page warns when the tenant's reminder switch is on but this server does not run
 the job (`docs/guides/operations/dev-environment.md`, job table).
@@ -1385,6 +1710,25 @@ Kept unchanged by these answers: D11 (approved only, explicit grant), §8 item 7
 and §22 (the per-person report, T4b, waits for counsel on items 2 and 5). *SAP/Oracle/Workday:* SAP CATS analyses,
 Oracle OTL team views and Workday time reports all offer manager totals by time type; none applies a small-group floor by
 default — the floor is ours, from the Swiss/KVKK stance of D11.
+
+### 21.5 January 2027 decisions
+
+The owner decided all seven on **2026-12-25**, each in the recommended direction, and confirmed the 8-hour day (record:
+`docs/roadmap/plans/four-modules-2027-01-10-work-ledger.md`, item 83). **Not given with them:** the approval of this pack
+version (also for DL-6), turning a background job on, the setup steps and any live permission.
+
+| # | Question | Decision (owner, 2026-12-25) | Reaches the January code? |
+|---|---|---|---|
+| J-1 | When does a leave day show on the timesheet? | Right after January, once Leave is live | No |
+| J-2 | May time be written on a leave day? | Yes; the person is warned and the approver sees a mark | No (goes with J-1) |
+| J-3 | May a wrong meeting or timer row be set to zero? | Yes, with a mandatory reason, the old value stays as a trace. Right after January; until then the 15-minute minimum of §4.2 applies | No |
+| J-4 | How is a week past its window opened? | A returned week stays open until it is approved; any other is reopened by the time admin with a reason. In use **before 2027-02-08** | No |
+| J-5 | May a week with missing days be submitted? | Yes; empty, short and not-yet-reached days are named one by one | **Yes, K2** |
+| J-6 | Is the timer off on 10 January? | Yes, for every company; the weekly reminder is off too, so only the decision sweep job runs (§21.3) | No, a setting |
+| J-7 | Do all ten slices go into January while team totals wait? | Yes: DL-8, DL-9, DL-10 now, DL-6 after 10 January | **Yes, the slice list** |
+| — | How long is the working day? | 8 hours; the fixed daily target stays as it is | No |
+
+J-3 and J-4 change rules of §4.2, §4.7 and §12. Those rules stay as written until the revision that brings the code (§20).
 
 ## 22. Legal — must confirm before go-live (not a start blocker)
 
@@ -1425,8 +1769,11 @@ and 5.
 | **T3 — reminders** | unsubmitted-week reminder job, notification templates ×7, person-only minutes-conflict notification | — | the read-time minutes sync is already T1 |
 | **T4a — team totals** (Platform + Web; §5.4) | `GET team-totals`: approved in-force minutes of the caller's whole primary-seat subtree (caller included), grouped by task type and category, 3-person floor per (group, week), no person fields; manifest key + page `TIME_TEAM_TOTALS`; one tenant page, 7 languages | T1 prerequisite (1) — done; this pack version's DL-6 review + approval row | per-person rows, export, charts, comparison, notifications; AuthService, `ocelot.json` |
 | T4b — per-person report (not scheduled) | per-person weekly report under `time-entry.person-reports.read`, every read logged via `IDataExportAuditWriter` | T1 prerequisite (1) — done; counsel's answers to §22 items 2 and 5 | — |
+| **K0–K3 — January core** (Platform + Web; §5.5) | no typed time lost; approver sees names, notes, targets, reason, also on a phone; missing days named; finished tasks in the picker | this version's review + approval row; J-1…J-7 answered — **done 2026-12-25** | leave on the grid, reopen screen, marks on the approval list, server-side block for missing days |
+| **K9, K7, K8, K6, K4 — January additions** (Platform + Web; §5.5) | `8.30` refused; right category reason; first click; one row per task; note and holiday name on the phone | DL-8 accepted (same files) | — |
+| **K5 — written help** (Web; §5.5) | help for five pages in 7 languages | the screens of DL-8 and of the shipped DL-9 slices finished; turn on the shared help files | page tour |
 
-DL kimlikleri (CT-APR-02): §27 Teslim dilimleri. T1a = DL-1, T1b = DL-2, T2a = DL-3, T2b = DL-4, T3 = DL-5, T4a = DL-6, T4b = DL-7. Her WP prompt'u `Kapsanan dilim:` satırında bu kimlikleri yazar.
+DL kimlikleri (CT-APR-02): §27 Teslim dilimleri. T1a = DL-1, T1b = DL-2, T2a = DL-3, T2b = DL-4, T3 = DL-5, T4a = DL-6, T4b = DL-7, K0–K3 = DL-8, K9 + K7 + K8 + K6 + K4 = DL-9, K5 = DL-10. Her WP prompt'u `Kapsanan dilim:` satırında bu kimlikleri yazar.
 
 ---
 
@@ -1449,6 +1796,9 @@ TT-5 (team membership, raised 2026-11-11 while writing T4a) was answered by the 
 TT-6 (how `time-entry.team-totals.read` is handed out) was decided on 2026-11-11 by EES under the owner's delegation —
 one dedicated tenant role, "Ekip toplamı görüntüleyici" (§21.4). Nothing is open for DL-6.
 
+**J-1…J-7 (January 2027)** were answered by the owner on 2026-12-25 (§21.5). Still open: the review and approval row of
+this version, for DL-8…DL-10 and again for DL-6; the live steps of §19.5; the legal answers of §22.
+
 **Plan row (2026-11-11):** the upstream business process for T4a was written as a one-page pilot process on
 2026-11-11; no MVP plan row exists for this module yet, so §27 says `plan satırı yok` (§19.4).
 
@@ -1461,7 +1811,7 @@ one dedicated tenant role, "Ekip toplamı görüntüleyici" (§21.4). Nothing is
 | C-1 | HCM `domain-config.md:58` — backend `Diten.HcmService` | D1 places the slice in Platform | ADR-004 + domain-config In-Scope entry; extraction path §2.4 | No |
 | C-2 | AGENTS.md §4 — a pack touches only its own domain's service; HCM `domain-config.md:44-46` | Platform is PSS's service | pack authority + ADR-004; MOD-0357/ADR-003 precedent | No |
 | C-3 | HCM `domain-config.md:25` — time/attendance out of scope unless a separate pack approves | this is that pack | satisfied (`ready-for-dev`) | No |
-| C-4 | Registry: working calendar = `CAND-CAP-0010`; `CAND-CAP-0008` = deprecated alias of MOD-0354 | the calendar pack file/frontmatter still say `CAND-CAP-0008` | this pack uses `CAND-CAP-0010`. **Note for CT:** `execution/domains/platform-shared-services/module-packs/MOD-0362-working-calendar-public-holidays.md` (file name + frontmatter `id`) is stale; not renamed here — renamed to this path and `id: MOD-0362` in CRM-BP87-04 (2026-10-19) | No |
+| C-4 | Registry: working calendar = `MOD-0362`; `CAND-CAP-0010` = its deprecated alias; `CAND-CAP-0008` = deprecated alias of MOD-0354, although the calendar pack once carried that id too | the calendar pack file/frontmatter still say `CAND-CAP-0008` | this pack uses `MOD-0362` (until 2026-12-25 it said `CAND-CAP-0010`). **Note for CT (closed):** `execution/domains/platform-shared-services/module-packs/MOD-0362-working-calendar-public-holidays.md` (file name + frontmatter `id`) is stale; not renamed here — renamed to this path and `id: MOD-0362` in CRM-BP87-04 (2026-10-19) | No |
 | C-5 | PKS-001 §4 namespace table | `time-entry.*` is a new first-segment namespace | owner = MOD-0280; the table lives in `.antigravity/rules/permission-key-standard.md` (protected) → CT prerequisite (§23) | No |
 | C-6 | module-pack-standard §2 — Platform tenant entity base `BaseEntity` | live Platform base is `TenantScopedEntity` | use `TenantScopedEntity` | No |
 | C-7 | D3/D5 "person's local date / midnight" | `IWorkingHoursProvider` resolves the **tenant** time zone (`WorkingHoursProvider.cs:62`) | v1 = tenant zone everywhere; known limit; per-legal-entity zone follow-up (§20) | No |
@@ -1472,6 +1822,9 @@ one dedicated tenant role, "Ekip toplamı görüntüleyici" (§21.4). Nothing is
 | C-12 | AGENTS.md §6 soft delete vs D4 "only durations remain" | — | minimisation (instants cleared, audited update); nothing deleted; no exception needed | No |
 | C-13 | Blueprint MOD-0280 gate/deps: MOD-0251, HARD MOD-0003 / MOD-0037 / MOD-0017 / MOD-0032, `TIME-LEAVE-BUNDLE` | MOD-0003 missing, bundle undefined | not required for slice 1 (§7 table: no cross-service contract, no external integration, UserId keying); MOD-0003 becomes blocking at extraction | No |
 | C-14 | D2 "no new field" | WC-1 needs `timeEntries` with `timeTracking` (`fixture-contract.js:200,318`) | T1 emits the already-declared block (§5.1 item 3, with stop rule) | No |
+| C-15 | §5.2 file list; UXH-001 | K5 writes `PageHelpResource.{7}.resx`, `PageHelpCatalog.cs` and the help ledger, shared with other modules | added in §5.5; five ledger rows leave and the tenant ceiling goes down by five from its value on that day (246 on 2026-12-25); turn taken with Meetings and Leave | DL-10 only |
+| C-16 | §21.3 M4 "three job flags must be on" | in January one job is on, because the timer and the reminder are off | the rule is now conditional (§21.3); J-6 decided 2026-12-25; turning the job on needs a separate permission | go-live only |
+| C-17 | `TimeEntryT2aReadHttpMongoTests.cs:267` protects "finished tasks are not offered" | K3 offers those finished inside the edit window | rule and test change together, split in two (T-42) | No |
 
 Nothing in this table blocks `ready-for-dev`. The CT prerequisites in §23 gate the start of their slice, not the
 pack status.
@@ -1487,5 +1840,8 @@ pack status.
 | DL-3 | T2a — My Timesheet page, top-bar timer chip, error-code bridge, nav entry (Web; §21.2) | T2 — frontend (Diten.Web) and Task Center actions | kural öncesi teslim, tanımlanmadı (§19.4) | plan kimliği yok | plan satırı yok | teslim edildi, CT kabulü 0deba3fd1 |
 | DL-4 | T2b — Task Center timer actions, approvals page, categories, settings, correction diff field, platform-links table (Web + Platform T2 side; §21.2) | T2 — frontend (Diten.Web) and Task Center actions | kural öncesi teslim, tanımlanmadı (§19.4) | plan kimliği yok | plan satırı yok | teslim edildi, CT kabulü f49788f9e |
 | DL-5 | T3 — reminders and notifications (§21.3) | T3 | kural öncesi teslim, tanımlanmadı (§19.4) | plan kimliği yok | plan satırı yok | teslim edildi, CT kabulü b1c970b10 (1. tur) ve 3d4c986ca (2. tur) |
-| DL-6 | T4a — team totals: approved minutes of the caller's whole subtree by task type and category, 3-person floor, no person rows (Platform + Web; DL-1'e dayanır; sahip olunan yollar, ön koşullar ve bitti tanımı §5.4; bitti için T-28…T-38'deki her bozma testi gerçekten koşulur ve kırmızı çıktısı kabul kanıtına yazılır, yeşil kalan bozma kabulü durdurur) | T4a — team totals, Dependencies, Runtime Constraints, Layout & Shell Contract, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria (per decision; each maps to a test in §17), Test Expectations, T4a decisions — team totals (owner 2026-11-11) | E4 | plan kimliği yok | plan satırı yok | yazıldı 2026-11-11; inceleme ve DL-6 onay satırı bekliyor |
+| DL-6 | T4a — team totals: approved minutes of the caller's whole subtree by task type and category, 3-person floor, no person rows (Platform + Web; DL-1'e dayanır; sahip olunan yollar, ön koşullar ve bitti tanımı §5.4; bitti için T-28…T-38'deki her bozma testi gerçekten koşulur ve kırmızı çıktısı kabul kanıtına yazılır, yeşil kalan bozma kabulü durdurur) | T4a — team totals, Dependencies, Runtime Constraints, Layout & Shell Contract, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria (per decision; each maps to a test in §17), Test Expectations, T4a decisions — team totals (owner 2026-11-11) | E4 | plan kimliği yok | plan satırı yok | yazıldı 2026-11-11; önceki sürüm (`120caffe…`) incelendi (UYGUN) ve onay satırı aldı; onay sürüme bağlı olduğu için bu sürümde yeniden inceleme ve onay gerekir; 10 Ocak'tan sonraya bırakıldı (J-7, sahip kararı 2026-12-25) |
 | DL-7 | T4b — per-person weekly report (`time-entry.person-reports.read`, access-logged; DL-1'e dayanır) | Follow-up Items / Out of Scope, Delivery Slices (each its own WP), Legal — must confirm before go-live (not a start blocker) | E4 | plan kimliği yok | plan satırı yok | planlanmadı — §22 madde 2 ve 5 hukuk cevabını bekler |
+| DL-8 | K0–K3 — January core: typed time never lost, approver sees names/notes/targets/reason also on a phone, missing days named, finished tasks in the picker (Platform + Web; DL-1, DL-3 ve DL-4'e dayanır; dosyalar, sıra ve bitti tanımı §5.5; T-39…T-42'deki her bozma testi koşulur ve kırmızı çıktısı kanıta yazılır) | January 2027 scope — K0–K9 (DL-8, DL-9, DL-10), Frontend File Contract, Validation Rules, Failure Path to Verify, Acceptance Criteria (per decision; each maps to a test in §17), Test Expectations, January 2027 decisions | E4 | plan kimliği yok | plan satırı yok | yazıldı 2026-12-25; J-1…J-7 kararları verildi (2026-12-25); inceleme ve onay satırı bekliyor |
+| DL-9 | K9, K7, K8, K6, K4 — January additions: `8.30` refused, right category reason, first click, one row per task, note and holiday name on the phone (Platform + Web; DL-8'e dayanır; her iş ayrı commit; süre yetmezse K4, K6, K8, K7, K9 sırasıyla iner; T-43, T-45…T-48 bozma testleri koşulur) | January 2027 scope — K0–K9 (DL-8, DL-9, DL-10), Frontend File Contract, Validation Rules, Failure Path to Verify, Acceptance Criteria (per decision; each maps to a test in §17), Test Expectations | E4 | plan kimliği yok | plan satırı yok | yazıldı 2026-12-25; J-1…J-7 kararları verildi (2026-12-25); inceleme ve onay satırı bekliyor |
+| DL-10 | K5 — written help for five pages in 7 languages (Web; DL-8'e dayanır, ekranlar bitince yazılır; süre yetmezse ilk inen iştir; T-44 bozma testi koşulur) | January 2027 scope — K0–K9 (DL-8, DL-9, DL-10), Acceptance Criteria (per decision; each maps to a test in §17), Test Expectations | E4 | plan kimliği yok | plan satırı yok | yazıldı 2026-12-25; J-1…J-7 kararları verildi (2026-12-25); ortak yardım dosyalarında sıra, inceleme ve onay satırı bekliyor |
