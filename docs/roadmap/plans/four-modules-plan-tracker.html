@@ -61,7 +61,7 @@ who:[["Ne","Kim","Nasıl"],
 ["Bu Mac","Ben","Plan, iş metinleri ve kontrol. İşlerin metnini ben veririm, sizin taşımanız gerekmez."],
 ["Windows bilgisayarı","Oradaki sohbet","Uzun kod ve test işleri. Metni ben hazırlarım, siz yapıştırırsınız. İki bilgisayarda Remote Control açılırsa doğrudan göndermeyi denerim."],
 ["Her kod işi","Üç ayrı adım","Kodu, sizin de açıp izleyebileceğiniz ayrı bir sohbet yazar ve test eder. Başka bir ajan denetler, sonra ana koda almak için size sorarım."]],
-no:["İzin'in çalışan ekranları. Yalnız prototip gösterilir.","Çalışanları toplu yükleme. Herkes tek tek girilir, ikinci kişi onaylar.","Toplantıda karşı tarafın dolu saatini görme, saat önerme ve Meet bağlantısını sistemin üretmesi.","İzin gününün çizelgede görünmesi."],
+no:["İzin'in gerçek kullanımı. Yetişirse örnek kişilerle çalışan ekranlar, yetişmezse prototip gösterilir.","Çalışanları toplu yükleme. Herkes tek tek girilir, ikinci kişi onaylar.","Toplantıda karşı tarafın dolu saatini görme, saat önerme ve Meet bağlantısını sistemin üretmesi.","İzin gününün çizelgede görünmesi."],
 risk:["Çalışan paketinin yeni sürümü. 27 Aralık sabahına onaylanmazsa bitiş kayar; şifrelemenin ek süresi hesaplanıyor.","Onayların gecikmesi. Planda boş gün yok.","Kimlik tarafının işinin 4 Ocak'a yetişmemesi.","Yeni takvim ayrıca denetlenmedi, bütün süreler tahmindir."]};
 const $=i=>document.getElementById(i);$("upd").textContent=D.upd;$("now").innerHTML=D.now;
 for(const k of["you","no","risk"])$(k).innerHTML=D[k].map(x=>`<li>${x}</li>`).join("");
