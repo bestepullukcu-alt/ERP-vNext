@@ -19,12 +19,13 @@ branch: feature/crm/mod-0168-fu02-distributor-as-seller
 started: 2026-12-25
 target: TBD (CT-APR-02 + ready-for-dev + CT-APR-01 sonrası)
 form_field_count: 1
-decision_ids: [K-DF-3, K-DF-4, K-DS-1, K-DS-2, K-DS-3, K-DS-4, K-DS-5, S-W, S-X, S-Y, Y-4, Y-5, Y-6, Y-7, Y-8, Y-9]
+decision_ids: [K-DF-3, K-DF-4, K-DS-1, K-DS-2, K-DS-3, K-DS-4, K-DS-5, S-W, S-X, S-Y, S-CC, Y-4, Y-5, Y-6, Y-7, Y-8, Y-9]
 predecessor: MOD-0168 · MOD-0168-FU01 (main'de, b0b6c0e02)
 consumers: mobil uygulamalar (Android, iOS) · Web · depo ve eczane (dış belge ve e-posta)
 dependencies:
   - MOD-0168 + MOD-0168-FU01 (ön sipariş; kod main'de)
   - MOD-0156-FU04 (DL-1 için ortak satan çözümleyicisi, onun DL-1'i; DL-2 için son geçerli liste ve ana distribütör, onun DL-2'si)
+  - MOD-0156-FU05 DL-4 (yalnız `seller-list` ayarının açılması; kod beklemez)
   - MOD-0156-FU03 DL-3 (yalnız DL-6: `ruleState` metni)
   - MOD-0149 (Account — distribütör, depo, üst hesap; salt okuma)
   - MOD-0150 (Account Relationship — `served-by`; ana distribütör bağını çözümleyici okur; salt okuma)
@@ -43,13 +44,16 @@ dependencies:
 >
 > **Kararlar:** `docs/records/decisions/2026-12/rc4-rc5-owner-decisions-01.md` (paketlerin dilim sırası da orada, tek tabloda).
 >
-> **Kod kanıtı:** `dosya:satır` atıfları `origin/main` 911ed3a72'den ölçüldü, 2026-12-25. Ölçülmeyen yerde "ölçülmedi" yazar.
+> **Kod kanıtı:** `dosya:satır` atıfları `origin/main` 911ed3a72'den ölçüldü, 2026-12-25; bbcf42ba2'ye kadar atıf yapılan kod değişmedi. Ölçülmeyen
+> yerde "ölçülmedi" yazar.
 >
-> **Revizyon 6 (2026-12-25):** bağımsız inceleme tur 1'in 19 bulgusu işlendi (`docs/records/reviews/MOD-0168-FU02/2026-12-25-0e6a3b5e.md`; tablo §18'de).
-> Başlıca değişiklikler: depo ya da distribütör değişince imza silinir (S-Y); satan ortak çözümleyiciyle bulunur (S-W, S-X); başka ülkenin deposu da 400 alır;
-> kopyalama depoya göre fiyatlanır; geri dönüş adımı yazıldı; Web formunun seçici uçlara geçişi DL-3'e alındı.
+> **Revizyon 7 (2026-12-25):** bağımsız inceleme tur 2'nin 9 bulgusu işlendi (`docs/records/reviews/MOD-0168-FU02/2026-12-25-72057920.md`; tablo
+> §18'de). Başlıca değişiklikler: imzadan sonra ilk kez depo seçilmesi de imzayı siler; alt distribütörün süresi dolmuş kendi listesi ananınkinden önce
+> gelir; `seller-list`'i açma koşulu kesinleşti; depo denetiminin bağlam ve önizleme ayağı ayrı AC oldu (AC-41). K-DS-1, K-DS-5 ve Y-8 ek sahip sözüyle
+> kapandı; S-CC sahibe soruluyor.
 >
-> **Revizyon 2–5 (2026-12-25):** ülke, son geçerli liste, temsilci adı ve belge dili kararları işlendi; başka ülkenin eczanesi kuralı eklendi.
+> **Revizyon 2–6 (2026-12-25):** ülke, son geçerli liste, temsilci adı ve belge dili kararları; başka ülkenin eczanesi ve deposu; imzanın silinmesi
+> (S-Y); ortak satan çözümleyicisi (S-W, S-X); geri dönüş adımı; Web formunun seçici uçlara geçişi.
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -110,7 +114,7 @@ Temsilci satan şirketi, fiyatı ve para birimini **seçmez** (MOD-0168 §2.3 ay
 | `PreOrderDto` | `distributor`, taraflarda `countryCode` | DL-1 |
 | `PreOrderSettings.PriceSource` | yeni ayar | DL-2 |
 | `PreOrder.PriceSource` | gönderilen siparişin fiyat kaynağı | DL-2 |
-| İmzanın silinme koşulu | depo ve distribütör değişimi eklenir | DL-1 |
+| İmzanın silinme koşulu | deponun ilk seçimi ve değişimi, distribütör değişimi eklenir | DL-1 |
 | `PreOrderPriceSnapshot` | `SellerAccountId`, `SellerAccountName`, `ValidTo`, `Expired` | DL-2 |
 | `GET context`, `POST preview` | isteğe bağlı `depotAccountId`; yanıtta `distributor` | DL-1 |
 | aynı uçlar | yanıtta `priceState` | DL-2 |
@@ -144,8 +148,10 @@ Yeni komut, koleksiyon, uç, izin anahtarı: **yok**.
 - Taslakta depo değişince blok yeniden hesaplanır; gönderimde bir kez daha okunur ve sabitlenir. Kopyalama bugünkü değerle açar.
 - **İmza (S-Y; sahip onayladı, karar kaydı Dokuzuncu tur).** İmzadan sonra depo ya da distribütör değişirse imza silinir, eczacı yeniden imzalar; `SignatureCleared`
   olayı bugünkü gibi yazılır. Bugün imzayı yalnız satır ya da eczane değişikliği siler (`PreOrderCommandHandlers.cs:275-281`). Gönderimde distribütör
-  yeniden okununca imzalı olandan farklı çıkarsa taslak yeni distribütörle ve imzasız saklanır, yanıt 422 `pre_order_signature_required` olur. Eski taslakta blok yoksa ilk dolması
-  değişiklik sayılmaz.
+  yeniden okununca imzalı olandan farklı çıkarsa taslak yeni distribütörle ve imzasız saklanır, yanıt 422 `pre_order_signature_required` olur.
+  **Boş depodan dolu depoya geçiş de değişikliktir:** depo taslakta isteğe bağlıdır ve deposuz taslak imzalanabilir (`:300-310`, `:350-388`;
+  `form.js:366`); depo sonradan seçilince imza silinir, yoksa eczacı satanı görmeden imzalamış olurdu. Tek istisna: deposu zaten dolu olan eski taslakta
+  `distributor` bloğunun ilk kez dolması imzayı silmez.
 - `Distributor.AccountId` için sınıf eşlemesi (metin Guid) zorunlu (`DependencyInjection.cs:1527-1528` kalıbı).
 - `context` ve `preview` isteğe bağlı `depotAccountId` alır ve o deponun `distributor` bloğunu döner. DL-1'de fiyatı etkilemez;
   MOD-0156-FU03 DL-3 distribütör kuralını, DL-2 fiyat kaynağını bununla seçer.
@@ -155,9 +161,9 @@ Yeni komut, koleksiyon, uç, izin anahtarı: **yok**.
 | `PriceSource` | Davranış |
 |---|---|
 | `own-list` (varsayılan) | bugünkü: şirketimizin listesi |
-| `seller-list` | önce süresi dolmamış liste: depo, satan, ana distribütör; hiçbirinde yoksa süresi dolmuş son liste, aynı sırayla (MOD-0156-FU04 §4.3). Şirketimizin listesine **düşülmez** |
+| `seller-list` | önce depo ve satan arasında süresi dolmamış liste, yoksa süresi dolmuş son liste (ikisinde de sıra depo, satan); ikisinin de hiç başlamış listesi yoksa ana distribütörün son geçerli listesi (tek kural: MOD-0156-FU04 §4.3). Şirketimizin listesine **düşülmez** |
 
-- Ayar kiracı düzeyindedir (`PreOrderSettings`). Ayar kaydı olmayan kiracı `own-list` sayılır. Böylece bugünkü kiracılarda hiçbir
+- Ayar kiracı düzeyindedir (`PreOrderSettings`) ve kapalı başlar; fiyatlar girilince kiracı açar (K-DS-1, sahip onayladı). Açma koşulu §7'dedir. Ayar kaydı olmayan kiracı `own-list` sayılır. Böylece bugünkü kiracılarda hiçbir
   fiyat değişmez.
 - `priceState` (yanıtta, eklemeli): `in-force` · `expired` (süresi dolmuş distribütör listesi kullanılıyor, K-DF-3) · `none` (hiç liste
   yok; şirketimizin listesinde süresi bitmiş liste de budur) · `depot-required` (kaynak `seller-list` ve depo seçilmedi).
@@ -194,7 +200,8 @@ gelir (K-DS-2). Ülke bölge atamasından, yoksa şirketinden alınır (Y-4). Ba
 | Güncel bölge ataması → model `CountryScope` (`RepTerritoryCoverage.cs:16-36`, `TerritoryModel.cs:18`) | temsilcinin çalıştığı ülke; eczane seçicisi aynı atamayı kullanır | evet (isteğe bağlı alan; canlı doluluk ölçülmedi) |
 | Kadro → şirket → MDM ülkesi (`PreOrderContext.cs:146-178`) | şirketimizin ülkesi | hayır: yoksa sipariş zaten 422 alır |
 
-Kural: güncel atamaların ülkeleri; birden çoksa hepsi. Ülkesi yazılmamış bir atama yerine şirketin ülkesi sayılır; atama hiç yoksa yine
+Kural: güncel atamaların ülkeleri; birden çoksa hepsi. Ülkesi yazılmamış **ya da tanınmayan** (`CountryCodes.Normalize` iki harfli ülke koduna
+çeviremiyor: "other", "AZE") bir atama yerine şirketin ülkesi sayılır; atama hiç yoksa yine
 şirketin ülkesi. Böylece biri ülkeli, biri ülkesiz iki atamada ikincisi sessizce kaybolmaz. Atama okunamazsa 503; "atama yok"
 sayılmaz. Depo, eczane ve sipariş aynı tek yardımcıyı kullanır.
 
@@ -221,8 +228,8 @@ sayılmaz. Depo, eczane ve sipariş aynı tek yardımcıyı kullanır.
 - İki ülkede ataması olan temsilci iki ülkenin de eczanelerini görür; üçüncüsünü görmez.
 - `crm.account.read-all` ve `commercial.pre-orders.read-all` bu denetimi **genişletmez**.
 - Ülkesi boş ya da tanınmayan eczane yalnız temsilcinin bölgesindeyse görünür ve siparişe konur; bölge dışında görünmez (Y-8, sahip kararı).
-  MOD-0156-FU03 DL-2 canlıya çıkınca, daha özgül bir ülke kuralı varsa bu sipariş yönetici onayına gider (K-HU-3 ve Y-8 ek, **sahip teyidi
-  bekliyor**); ondan önce ya da öyle bir kural yokken onay gereği bugünkü gibidir.
+  MOD-0156-FU03 DL-2 canlıya çıkınca, daha özgül bir ülke kuralı varsa bu sipariş yönetici onayına gider (K-HU-3 ve Y-8 ek, sahip
+  onayladı); ondan önce ya da öyle bir kural yokken onay gereği bugünkü gibidir.
 
 **İç kullanıcı (onaylayan, satış operasyonu, yönetici).** Var olan siparişi görme kuralı değişmez: kendi, ekip, onaycı ya da `read-all`
 (`PreOrderContext.cs:108-121`); eczanenin ülkesine bakılmaz. Kendisi sipariş açarsa aynı ülke denetiminden geçer (Y-9, sahip kararı):
@@ -245,8 +252,10 @@ eczanede 400 alırdı. Sipariş listesinin süzgeci (`PreOrders/index.js:132`) b
   çalışır: bağlı depo varsa yalnız onlar, yoksa ülkedeki bütün depolar. Eczaneye bağlı ama başka ülkedeki depo listelenmez.
 - Yanıt `countries` (kullanılan ülkeler) taşır.
 - **Siparişte de denetlenir.** Sahip kararı temsilcinin yalnız kendi ülkesindeki depoları görmesidir (K-DS-2). Oluşturma, düzenleme, kopyalama, önizleme,
-  bağlam ve gönderim başka ülkenin ya da ülkesi yazılmamış deposunu reddeder: 400 `pre_order_depot_invalid`, var olmayan deponunkiyle aynı gövde (CT
-  kararı). Yoksa `seller-list`'te başka ülkenin listesi ve daha geniş iskonto sınırı kimlik yazılarak alınabilirdi.
+  bağlam ve gönderim başka ülkenin ya da ülkesi yazılmamış deposunu reddeder: 400 `pre_order_depot_invalid`, var olmayan deponunkiyle aynı gövde
+  (**S-CC, sahip teyidi bekliyor**; öneri budur). Yoksa `seller-list`'te başka ülkenin listesi ve daha geniş iskonto sınırı kimlik yazılarak alınabilirdi.
+  Yanıt "hayır" ise yalnız bu ret (AC-37, AC-41) çıkar; seçici ülke süzgeci K-DS-2 ile kalır. Bağlam ve önizleme `depotAccountId`'yi DL-1'de, ülke
+  yardımcısını DL-3'te kazanır: ikisindeki denetimi (AC-41) sonra birleşen dilim bağlar ve ölçer.
 - Farklı ürünler farklı depolardan alınacaksa her depo için ayrı sipariş açılır (RC-6'ya kadar).
 
 #### 4.3.3 Hangi konuda hangi ülke
@@ -284,9 +293,13 @@ Temsilci için "eczane başka ülkede" durumu artık oluşmaz. Şirketimizin ül
 | ayar kaydı | alan yoksa `own-list` | yok |
 
 **Geri dönüş.** Ön sipariş sınıf eşlemeleri katıdır (`DependencyInjection.cs:1519-1583`): eski sürüm yeni alanı taşıyan siparişi ya da ayarı okuyamaz. Bu yüzden boş
-alan ve `own-list` ayarı yazılmaz (`SetIgnoreIfNull`, `:1524` kalıbı). Eski sürüme inmeden önce, ayrı izinle ve sırayla: (1) ayar `own-list`'e alınır; (2) yedek;
-(3) yeni alanlar siparişlerden ve ayardan silinir (`$unset`). Betik DL-1'de yazılır, DL-2 ve DL-4 kendi alanını ekler. Distribütör ve liste bitiş
-bilgisi geri gelmez, fiyatlar kalır. DL-3 veri yazmaz: geri almak için kodu geri almak yeter.
+alan ve `own-list` ayarı yazılmaz (`SetIgnoreIfNull`, `:1524` kalıbı).
+
+- **Hazırlık (ayrı izinle):** ayar `own-list`'e alınır.
+- **Sıra (dört pakette aynı): yazım durdurulur, yedek alınır, silme betiği çalışır, kalan yeni alan sayısının 0 olduğu ölçülür, sonra eski sürüm açılır.**
+  Yazım sürerken silinirse tek yeni sipariş eski sürümde listeyi okunmaz yapardı. Burada durdurulan, ön sipariş ve ayar yazımıdır.
+- Betik yeni alanları siparişlerden ve ayardan siler (`$unset`); DL-1'de yazılır, DL-2 ve DL-4 kendi alanını ekler. Distribütör ve liste bitiş bilgisi
+  geri gelmez, fiyatlar kalır. DL-3 veri yazmaz: geri almak için kodu geri almak yeter.
 
 Tekrar anahtarı etkilenmez: `PreOrderInput` değişmez, `depotAccountId` zaten içindedir.
 
@@ -305,7 +318,7 @@ Yeni indeks yok. Distribütöre göre sipariş süzgeci bu pakette istenmez (§2
 | M-5 | `seller-list` açık kiracıda `priceMode`, `currency` ve fiyatlar depo seçimine göre değişir | **davranış**; ayar açılmadan görünmez |
 | M-6 | eczane ve depo seçici yalnız temsilcinin ülkesini döner; parametresiz çağrı da daralır | **davranış** (K-DS-2, Y-6) |
 | M-7 | başka ülkedeki eczaneyle oluşturma, düzenleme, kopyalama, önizleme ve gönderim 400 `pre_order_pharmacy_invalid`; başka ülkedeki depoyla 400 `pre_order_depot_invalid` alır | **davranış** (Y-6, K-DS-2) |
-| M-8 | imzadan sonra depo ya da distribütör değişirse imza silinir; gönderim 422 `pre_order_signature_required` | **davranış** (S-Y) |
+| M-8 | imzadan sonra depo seçilir ya da değişirse, ya da distribütör değişirse imza silinir; gönderim 422 `pre_order_signature_required` | **davranış** (S-Y) |
 
 M-5 yüzünden ayar, mobil sürüm `depotAccountId` göndermeye başlamadan açılmamalıdır: göndermeyen istemci önizlemede fiyat görmez,
 gönderimde ise sipariş listeden fiyatlanır.
@@ -342,8 +355,8 @@ gönderimde ise sipariş listeden fiyatlanır.
 | Platform dosyalarına dokunma izni (XMC-001) | DL-5 | istenmedi |
 | MOD-0156-FU02 (kur paketi) | DL-2 | yerel dal; aynı iki çağrı noktasını değiştirir, sonra birleşen ötekini alır |
 | MOD-0156-FU03 | DL-6 (onun DL-3'ü: `ruleState`) | taslak. DL-2 aynı iki çağrı noktasına dokunur, sıra serbest; onun DL-3'ü bu paketin DL-1'ini bekler |
-| Depo hesabında e-posta, ülke, üst hesap; bölge modelinde ülke | canlıya çıkış (ülke: DL-3) | doluluk ölçülmedi. **DL-3'ün canlı koşulu:** ülkesi boş etkin bölge modeli 0, ülkesi boş etkin depo 0 (Y-5), temsilci rollerinde `crm.account.read-all` 0; ülkesiz eczane sayısı sahibe bildirilir. Sayımı CT yapar, eksik veriyi kiracının yöneticisi doldurur |
-| `seller-list` ayarının açılması | canlı ayarı | DL-6 canlıda, en az bir yayımlı distribütör listesi var, mobil sürüm yayımlandı. Öneri: MOD-0156-FU05 DL-4 de canlıda olsun, yoksa yanlış liste hemen geri alınamaz (S-Z) |
+| Depo hesabında e-posta, ülke, üst hesap; bölge modelinde ülke | canlıya çıkış (ülke: DL-3) | doluluk ölçülmedi. **DL-3'ün canlı koşulu:** ülkesi boş **ya da tanınmayan** etkin bölge modeli 0, ülkesi boş ya da tanınmayan etkin depo 0 (Y-5), temsilci rollerinde `crm.account.read-all` 0; ülkesi boş ya da tanınmayan eczane sayısı sahibe bildirilir. Sayımı CT yapar, eksik veriyi kiracının yöneticisi doldurur |
+| `seller-list` ayarının açılması | canlı ayarı | **`seller-list` ayarı şu dördü tamam olmadan açılmaz:** MOD-0168-FU02 DL-6 canlıda; en az bir yayımlı distribütör listesi var; MOD-0156-FU05 DL-4 canlıda (yanlış liste hemen geri alınabilsin, S-Z); mobil sürüm yayımlandı |
 | Denetim izi | — | var, yol b — engel yok |
 
 ## 8. Runtime Constraints
@@ -394,15 +407,18 @@ Liste ekranı (`_DataTable.cshtml`) değişmez. Metinler 7 dil + nötr = 8 resx.
 | deponun üst hesabı yok | distribütör = depo |
 | üst hesap başka tür (ör. kurumsal grup) ya da silinmiş | distribütör = depo |
 | üç basamak: depo → toptancı → distribütör | distribütör = en üstteki; MOD-0156-FU03 kuralı da ona yazılır |
-| depo bir alt distribütörün | distribütör = alt distribütör; kendi listesi yoksa ana distribütörünki (DL-2) |
+| depo bir alt distribütörün | distribütör = alt distribütör; deponun ve onun hiç başlamış listesi yoksa ana distribütörünki (DL-2) |
+| alt distribütörün kendi listesinin süresi dolmuş, ananınki güncel | kendi listesi, `expired` |
 | imzadan sonra depo değişti | imza silinir, olay yazılır; gönderim 422 |
+| deposuz taslak imzalandı, sonra depo seçildi | imza silinir, olay yazılır; gönderim 422 |
+| eski taslağın deposu dolu, `distributor` bloğu yok; kaydedildi | blok dolar, imza kalır |
 | imzadan sonra deponun üst hesabı değişti | gönderimde imza silinir, 422; taslak yeni distribütörle durur |
 | taslakta depo değişti | distribütör, kip ve para birimi yenilenir |
 | gönderim anında distribütör listesinin süresi dolmuş | sipariş o listeyle gönderilir, `expired` kaydı düşer; onay gereği değişmez |
 | hiç liste yok | adet kipi; iskonto varsa 400 |
-| iki atamadan biri ülkesiz | ülkeli olanın ülkesi + şirketin ülkesi |
+| iki atamadan biri ülkesiz ya da ülkesi tanınmıyor | ülkeli olanın ülkesi + şirketin ülkesi |
 | başka ülkenin ya da ülkesiz depo (kimliği biliniyor) | 400, var olmayan depoyla aynı gövde; kayıt yok |
-| temsilcinin atamasında ülke yok | şirketin ülkesi; o da yoksa 422 (mevcut `SellerAsync` yanıtı) |
+| temsilcinin atamasında ülke yok ya da tanınmıyor | şirketin ülkesi; o da yoksa 422 (mevcut `SellerAsync` yanıtı) |
 | bağlı depoların hepsi başka ülkede | ülkedeki depolar gelir, hiçbiri `linked` değildir |
 | başka ülkenin eczanesi (kimliği biliniyor) | 400, var olmayan eczaneyle aynı gövde; kayıt yok |
 | eski taslağın eczanesi başka ülkede | taslak okunur ve iptal edilir; düzenleme ve gönderim 400 |
@@ -450,7 +466,7 @@ Gateway değişikliği **gereksiz**: `/api/commercial/pre-orders` ve `/api/comme
 - [ ] AC-21 (zorunlu) — Süresi dolmuş distribütör listesiyle sipariş gönderilir; `priceState = expired` döner, siparişe liste kimliği, sürümü, sahibi, bitiş tarihi ve `Expired` yazılır (S-21).
 - [ ] AC-22 (zorunlu) — Süresi dolmuş liste, aynı listenin süresi dolmamış haline göre sonucu ve onay gereğini değiştirmez (S-22).
 - [ ] AC-23 (zorunlu) — Süre bilgisi depo ve eczane belgesinde ve dış e-posta değişkenlerinde yer almaz (S-23).
-- [ ] AC-24 (zorunlu) — Temsilcinin ülkesi güncel atamalarının ülkelerinden gelir (iki ülkede ataması varsa ikisi); ülkesi yazılmamış atama yerine ve atama yokken şirketin ülkesi sayılır; atama okunamazsa 503 (S-24).
+- [ ] AC-24 (zorunlu) — Temsilcinin ülkesi güncel atamalarının ülkelerinden gelir (iki ülkede ataması varsa ikisi); ülkesi yazılmamış ya da tanınmayan atama yerine ve atama yokken şirketin ülkesi sayılır; atama okunamazsa 503 (S-24).
 - [ ] AC-25 (zorunlu) — Eczaneye bağlı ama temsilcinin ülkesi dışındaki depo listelenmez; ülkedeki depolar gelir (S-25).
 - [ ] AC-26 (zorunlu) — Ülkesi boş ya da tanınmayan depo seçicide listelenmez (S-26).
 - [ ] AC-27 (zorunlu) — Dış e-postada CRM bağlantısı yoktur (S-27).
@@ -460,13 +476,14 @@ Gateway değişikliği **gereksiz**: `/api/commercial/pre-orders` ve `/api/comme
 - [ ] AC-31 (zorunlu) — Başka ülkenin eczanesiyle oluşturma, düzenleme, kopyalama, önizleme, gönderim ve depo seçici 400 alır; gövde var olmayan eczaneninkiyle aynıdır ve kayıt oluşmaz (S-31).
 - [ ] AC-32 (zorunlu) — `crm.account.read-all` ve `commercial.pre-orders.read-all` taşıyan kullanıcı da başka ülkenin eczanesine sipariş açamaz; görme hakkı olan var olan siparişi görmeye devam eder (S-32).
 - [ ] AC-33 (zorunlu) — Ülkesi yazılmamış eczane bölge içindeyse seçilir ve siparişe konur, bölge dışındaysa ikisi de olmaz (S-33).
-- [ ] AC-34 (zorunlu) — İmzadan sonra depo ya da distribütör değişince imza silinir ve `SignatureCleared` olayı yazılır; gönderimde distribütör farklı çıkarsa yanıt 422'dir ve taslak imzasızdır; ikisi de aynıysa imza kalır (S-34).
+- [ ] AC-34 (zorunlu) — İmzadan sonra depo ilk kez seçilince ya da değişince, ya da distribütör değişince imza silinir ve `SignatureCleared` olayı yazılır; gönderimde distribütör farklı çıkarsa yanıt 422'dir ve taslak imzasızdır; ikisi de aynıysa ve deposu dolu eski taslakta yalnız blok dolduysa imza kalır (S-34).
 - [ ] AC-35 (zorunlu) — Boş yeni alan ve `own-list` ayarı belgeye yazılmaz; yeni alanlar yazılıp aynen okunur; geri dönüş betiğinden sonra belgede yeni alan yoktur (gerçek Mongo ile) (S-35).
 - [ ] AC-36 (zorunlu) — `seller-list`'te kopya, kaynağın deposunun listesiyle fiyatlanır ve iskontoları korur; hiç liste yoksa kopya iskontosuz oluşur (S-36).
-- [ ] AC-37 (zorunlu) — Başka ülkenin ya da ülkesiz deposuyla oluşturma, düzenleme, kopyalama, bağlam, önizleme ve gönderim 400 alır; gövde var olmayan deponunkiyle aynıdır ve kayıt oluşmaz (S-37).
-- [ ] AC-38 (zorunlu) — Alt distribütörün deposundan siparişte satan alt distribütördür; kendi listesi varsa o, yoksa ana distribütörünki kullanılır ve fiyat kaydı listenin sahibini gösterir (S-38).
+- [ ] AC-37 (zorunlu) — Başka ülkenin ya da ülkesiz deposuyla oluşturma, düzenleme, kopyalama ve gönderim 400 `pre_order_depot_invalid` alır; gövde var olmayan deponunkiyle aynıdır ve kayıt oluşmaz (S-37).
+- [ ] AC-38 (zorunlu) — Alt distribütörün deposundan siparişte satan alt distribütördür; kendi listesi varsa, süresi dolmuş olsa da o, hiç başlamış listesi yoksa ana distribütörünki kullanılır ve fiyat kaydı listenin sahibini gösterir (S-38).
 - [ ] AC-39 (zorunlu) — Web formunda eczane ve depo araması seçici uçları kullanır; sipariş listesinin süzgeci değişmez (S-39).
 - [ ] AC-40 (zorunlu) — Önizleme `ruleState = depot-required` dönünce form, iskonto sınırının depo seçilince değişebileceğini söyler; `final` ise söylemez (S-40).
+- [ ] AC-41 (zorunlu) — Bağlam ve önizleme, başka ülkenin ya da ülkesiz deposuna AC-37 ile aynı 400 yanıtını verir; DL-1 ve DL-3'ten sonra birleşen ölçer (S-41).
 
 ## 17. Test Expectations
 
@@ -495,7 +512,7 @@ Gateway değişikliği **gereksiz**: `/api/commercial/pre-orders` ve `/api/comme
 | S-21 | Sabotaj: sipariş kaydına `ValidTo` ve `Expired` yazma | AC-21 (gerçek Mongo ile) |
 | S-22 | Sabotaj: süresi dolmuş listeyi onay nedeni say | AC-22 |
 | S-23 | Sabotaj: süre bilgisini depo belgesine bas | AC-23 |
-| S-24 | Sabotaj: her zaman şirketin ülkesini kullan; ayrı koşularda yalnız ilk atamayı oku, ülkesiz atamayı atla ve okunamayan atamayı "atama yok" say | AC-24 |
+| S-24 | Sabotaj: her zaman şirketin ülkesini kullan; ayrı koşularda yalnız ilk atamayı oku, ülkesiz ya da tanınmayan atamayı atla ve okunamayan atamayı "atama yok" say | AC-24 |
 | S-25 | Sabotaj: bağlı depoları ülke süzgecinden muaf tut | AC-25 |
 | S-26 | Sabotaj: tanınmayan ülke dalını aç | AC-26 |
 | S-27 | Sabotaj: dış e-postaya CRM bağlantısı koy | AC-27 |
@@ -505,13 +522,14 @@ Gateway değişikliği **gereksiz**: `/api/commercial/pre-orders` ve `/api/comme
 | S-31 | Sabotaj: ülke denetimini dört noktadan ayrı koşularda kaldır: `FillAsync` (oluşturma, düzenleme, kopyalama; `:291-298`), gönderim (`:417`), önizleme, depo seçici | AC-31 |
 | S-32 | Sabotaj: `read-all` varken denetimi atla | AC-32 |
 | S-33 | Sabotaj: ülkesiz eczaneyi her yerde kabul et; ayrı koşuda her yerde reddet | AC-33 |
-| S-34 | Sabotaj: depo karşılaştırmasını çıkar; ayrı koşularda distribütör karşılaştırmasını düzenlemeden ve gönderimden çıkar | AC-34 |
-| S-35 | Sabotaj: `SetIgnoreIfNull`'u kaldır; ayrı koşuda `SellerAccountId` eşlemesini çıkar | AC-35 |
+| S-34 | Sabotaj: depo karşılaştırmasını çıkar; ayrı koşularda boş depodan geçişi değişiklik sayma, distribütör karşılaştırmasını düzenlemeden ve gönderimden çıkar | AC-34 (iki depo aynı distribütöre bağlıdır) |
+| S-35 | Sabotaj: `SetIgnoreIfNull`'u kaldır; ayrı koşularda `SellerAccountId` eşlemesini ve betikten bir alanı çıkar | AC-35 |
 | S-36 | Sabotaj: kopyalamada kipi şirketimizin listesinden hesapla | AC-36 |
-| S-37 | Sabotaj: depo ülke denetimini `FillAsync`, gönderim, bağlam ve önizlemeden ayrı koşularda kaldır | AC-37 |
-| S-38 | Sabotaj: satan olarak ana distribütörü yaz; ayrı koşuda ananın listesini adaylardan çıkar | AC-38 |
+| S-37 | Sabotaj: depo ülke denetimini `FillAsync` ve gönderimden ayrı koşularda kaldır | AC-37 |
+| S-38 | Sabotaj: satan olarak ana distribütörü yaz; ayrı koşularda ananın listesini adaylardan çıkar ve ananın güncel listesini satanın süresi dolmuş listesinden öne al | AC-38 |
 | S-39 | Sabotaj: formun aramasını `api/crm/accounts` ucuna döndür | AC-39 (Diten.Web.Tests) |
 | S-40 | Sabotaj: `ruleState` metnini hiç gösterme; ayrı koşuda her zaman göster | AC-40 (Diten.Web.Tests) |
+| S-41 | Sabotaj: depo ülke denetimini bağlamdan, ayrı koşuda önizlemeden kaldır | AC-41 |
 
 Mevcut `PreOrder*Tests.cs` beklentileri `own-list` ile değişmeden yeşil kalır; yalnız DL-3'te test eczanelerine ve depolarına ülke yazılır. Platform için bildirim kataloğu ve şablon testleri koşulur.
 
@@ -523,8 +541,9 @@ Mevcut `PreOrder*Tests.cs` beklentileri `own-list` ile değişmeden yeşil kalı
 - [x] Sahip kararları K-DF-3, K-DS-2, K-DS-3, K-DS-4 ve Y-4…Y-7 işlendi.
 - [x] K-DF-3 ek: sahip onayladı (2026-12-25, CT özetine «hepsi tamam»).
 - [x] S-W (K-DF-4 bununla kapandı), S-X ve S-Y sahip onayıyla işlendi (karar kaydı, Dokuzuncu tur); Y-8, Y-9 ve Y-7 ek sahip kararıdır.
-- [ ] K-DS-1, K-DS-5 ve Y-8 ek öneriyle yazıldı; sahip teyidi bekliyor.
-- [ ] CT-APR-02 bağımsız inceleme (tur 1: KOŞULLU, 19 bulgu revizyon 6'da işlendi; tur 2 bekliyor).
+- [x] K-DS-1, K-DS-5 ve Y-8 ek sahip onayıyla işlendi (karar kaydı, Onuncu tur).
+- [ ] S-CC öneriyle yazıldı; sahip teyidi bekliyor (DL-3'ün depo reddi).
+- [ ] CT-APR-02 bağımsız inceleme (tur 1: KOŞULLU, 19 bulgu; tur 2: KOŞULLU, 9 bulgu revizyon 7'de işlendi; tur 3 bekliyor).
 - [ ] `ready-for-dev` sahip kararı ve aynı SHA'ya CT-APR-01 onay satırı.
 - [x] Kayıt defteri satırı var.
 
@@ -536,21 +555,36 @@ Mevcut `PreOrder*Tests.cs` beklentileri `own-list` ile değişmeden yeşil kalı
 | K-DF-3 ek | Hiç liste yoksa sipariş adet kipinde açılır | sahip, 2026-12-25 (CT özetine «hepsi tamam») | §4.2, AC-9 |
 | K-DF-4 / S-W | Depo hesabının üst hesabı distribütördür; bir depo kaydı tek distribütöre bağlıdır | sahip onayladı, 2026-12-25 (karar kaydı, Dokuzuncu tur) | §4.1, AC-1 |
 | S-X | Alt distribütör kendi adına satar; kendi listesi yoksa ana distribütörünki | sahip onayladı, 2026-12-25 (karar kaydı, Dokuzuncu tur) | §4.1, §4.2, AC-38 |
-| S-Y | İmzadan sonra depo ya da distribütör değişirse imza silinir | sahip onayladı, 2026-12-25 (karar kaydı, Dokuzuncu tur) | §4.1, AC-34 |
-| K-DS-1 | Distribütör listesiyle fiyatlama kiracı ayarıdır, kapalı başlar | öneri — **açık karar**, sahip teyidi bekliyor | §4.2, AC-5 |
+| S-CC | Başka ülkenin ya da ülkesi yazılmamış deposuyla sipariş reddedilir | öneri (evet) — **açık karar**, sahip teyidi bekliyor; DL-3 | §4.3.2, AC-37, AC-41 |
+| S-Y | İmzadan sonra depo ya da distribütör değişirse imza silinir; ilk seçim de değişikliktir (CT) | sahip onayladı, 2026-12-25 (karar kaydı, Dokuzuncu tur) | §4.1, AC-34 |
+| K-DS-1 | Distribütör listesiyle fiyatlama kiracı ayarıdır, kapalı başlar | sahip onayladı, 2026-12-25 (karar kaydı, Onuncu tur) | §4.2, AC-5 |
 | K-DS-2 | Temsilci kendi ülkesindeki bütün depo ve distribütörleri görür, bağlılar işaretli | sahip, 2026-12-25 | §4.3.2, AC-11, AC-25, AC-26 |
 | Y-4, Y-5 | Ülke bölge atamasından, yoksa şirketten; ülkesi yazılmamış depo çıkmaz, canlıdan önce tamamlanır | sahip, 2026-12-25 | §4.3, AC-24, AC-26 |
 | Y-6 | Temsilci başka ülkedeki eczaneyi görmez, ona sipariş açamaz | sahip, 2026-12-25 | §4.3.1, AC-30…AC-32 |
 | Y-8 | Ülkesi yazılmamış eczane yalnız bölge içindeyse görünür | sahip, 2026-12-25 («tamam») | §4.3.1, AC-33 |
-| Y-8 ek, K-HU-3 | Ülkesiz eczanenin siparişi, özgül ülke kuralı varsa onaya gider (kodu MOD-0156-FU03 DL-2) | öneri — **açık karar**, sahip teyidi bekliyor | §4.3.1 |
-| K-PO-2 | Eski karar (`mod0168-fu01-owner-decisions-01.md:27`, `:62-66`): (a) atamasız temsilciye bütün eczaneler, (b) seçici yetki kapısı değildir. (a) ve eczane için (b) Y-6 ile, depo için (b) K-DS-2'ye dayanan CT kararıyla değişti | sahip / CT, 2026-12-25 | §4.3; MOD-0168-FU01 AC-2 artık "şirketinin ülkesindeki eczaneler + `unassigned`" bekler |
+| Y-8 ek, K-HU-3 | Ülkesiz eczanenin siparişi, özgül ülke kuralı varsa onaya gider (kodu MOD-0156-FU03 DL-2) | sahip onayladı, 2026-12-25 (karar kaydı, Onuncu tur) | §4.3.1 |
+| K-PO-2 | Eski karar (`mod0168-fu01-owner-decisions-01.md:27`, `:62-66`): (a) atamasız temsilciye bütün eczaneler, (b) seçici yetki kapısı değildir. (a) ve eczane için (b) Y-6 ile, depo için (b) S-CC önerisiyle değişir | sahip / CT, 2026-12-25 | §4.3; MOD-0168-FU01 AC-2 artık "şirketinin ülkesindeki eczaneler + `unassigned`" bekler |
 | Y-9 | İç kullanıcı da sipariş açarken aynı denetimden geçer | sahip, 2026-12-25 («tamam») | §4.3.1, AC-32 |
 | K-DS-3, Y-7 | Temsilcinin adı eczane belgesinden çıkar, depo belgesinde kalır | sahip, 2026-12-25 | §4.4, AC-14 |
 | Y-7 ek | E-postaların yanıt adresi temsilci kalır (eczane yanıt yazarken adresi görebilir) | sahip, 2026-12-25 («tamam») | §4.4 |
 | K-DS-4 | Belge alıcının ülkesinin dilinde; e-postaya da aynı kural uygulandı | sahip, 2026-12-25 | §4.4, AC-13 |
-| K-DS-5 | Mevcut forma alan ve bir ayar; mockup yok | öneri — **açık karar**, sahip teyidi bekliyor | §11 |
+| K-DS-5 | Mevcut forma alan ve bir ayar; mockup yok | sahip onayladı, 2026-12-25 (karar kaydı, Onuncu tur) | §11 |
 
 ### Bulgu → nerede kapandı
+
+**Tur 2 (72057920), revizyon 7** (numaralar tur 1'in devamıdır):
+
+| Bulgu | Nerede |
+|---|---|
+| F-5 depo reddi sahibe sorulmamıştı | S-CC; §4.3.2, Kararlar, karar kaydı |
+| F-7 "müşterilerim" açığı kayıtta yoktu | Handoff ve karar kaydında MOD-0149 takip işi |
+| F-9 tanınmayan ülke | §4.3, §7 canlı koşulu, §13, AC-24 |
+| F-18 açma koşulu yalnız öneriydi | §7, kesin koşul |
+| F-20 AC-37 DL-1'e bağlıydı | AC-41 ayrıldı; DL-3 bağımsız kaldı |
+| F-21 ilk depo seçimi ve imza | §4.1, §4.7 M-8, §13, AC-34 |
+| F-22 geri dönüş sırası | §4.5 (dört pakette aynı sıra) |
+| F-23 AC-35 DL-4'te yoktu | dilim tablosu, S-35 |
+| F-24 Y-8 ek'in dilimi | karar kaydı düzeltildi: MOD-0156-FU03 DL-2 |
 
 **Tur 1 (0e6a3b5e), revizyon 6:**
 
@@ -651,17 +685,17 @@ E-posta adresi ve irtibat kişisi denetim kaydına yazılmaz.
 4. Eczane ve depo seçici yalnız temsilcinin ülkesini döner (dilim canlıya çıkınca parametresiz çağrı da daralır). `scope=all` ile ülkedeki
    bütün depolar gelir; `linked: true` olanları işaretleyin. Çevrimdışı saklanan eczane başka ülkedeyse sipariş 400 `pre_order_pharmacy_invalid`
    alır, depo başka ülkedeyse 400 `pre_order_depot_invalid`; tekrar denemeyin, yeniden seçtirin.
-5. İmzadan sonra depo değişirse sunucu imzayı siler; yeniden imza isteyin. Gönderim 422 `pre_order_signature_required` dönerse taslağı yeniden okuyun.
+5. İmzadan sonra depo seçilir ya da değişirse sunucu imzayı siler; yeniden imza isteyin. Gönderim 422 `pre_order_signature_required` dönerse taslağı yeniden okuyun.
 6. Sözleşme kırılmaz. Kiracıda `seller-list` ayarı ancak bu maddeler sizde yayımlandıktan sonra açılır.
 
 ## Teslim dilimleri
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-1 | Satan taraf: distribütör bloğu, bağlam ve önizlemede depo, taraf ülkeleri, imzanın silinmesi, eski kayıtlar ve geri dönüş (AC-1…AC-4, AC-16, AC-17, AC-28, AC-29, AC-34, AC-35) | Entity Fields, Failure Path to Verify, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-1 | Satan taraf: distribütör bloğu, bağlam ve önizlemede depo, taraf ülkeleri, imzanın silinmesi, eski kayıtlar ve geri dönüş (AC-1…AC-4, AC-16, AC-17, AC-28, AC-29, AC-34, AC-35, AC-41) | Entity Fields, Failure Path to Verify, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-2 | Fiyat kaynağı ayarı; bağlam, önizleme ve gönderim depoya göre fiyatlar; kopyalama, alt distribütör, süresi dolmuş liste izi (AC-5…AC-10, AC-15, AC-21…AC-23, AC-35, AC-36, AC-38) | Entity Fields, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-3 | Temsilcinin ülkesi: eczane ve depo seçici, siparişte eczane ve depo denetimi, bağ işareti, formun araması — DL-1'den bağımsız (AC-11, AC-24…AC-26, AC-30…AC-33, AC-37, AC-39) | Entity Fields, Frontend File Contract, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-4 | Depo ve eczane belgesi, e-posta dili ve temsilci adı (AC-12…AC-14, AC-20, AC-27) | Entity Fields, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-3 | Temsilcinin ülkesi: eczane ve depo seçici, siparişte eczane ve depo denetimi, bağ işareti, formun araması — DL-1'den bağımsız (AC-11, AC-24…AC-26, AC-30…AC-33, AC-37, AC-39; DL-1 önce birleştiyse AC-41) | Entity Fields, Frontend File Contract, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-4 | Depo ve eczane belgesi, e-posta dili ve temsilci adı (AC-12…AC-14, AC-20, AC-27, AC-35) | Entity Fields, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-5 | Platform bildirim kataloğu ve 7 dil şablon metni (AC-18) | Repo Scope, Dependencies, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-6 | Web ekranları, ayar ve yardım metni, `ruleState` metni (AC-19, AC-40) | Layout & Shell Contract, Frontend File Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
 
@@ -670,11 +704,11 @@ E-posta adresi ve irtibat kişisi denetim kaydına yazılmaz.
 | Dilim | Beklediği (kod) | Beklediği (sahip yanıtı) | Boyut | Kod süresi (kod ajanı) |
 |---|---|---|---|---|
 | DL-1 | MOD-0156-FU04 DL-1 (çözümleyici) | — | orta (~14 dosya, ~800 satır) | ~1,25 saat |
-| DL-2 | DL-1, MOD-0156-FU04 DL-2 | K-DS-1 | orta (~14 dosya, ~1.050 satır) | ~1,5 saat |
-| DL-3 | — | — (Y-8 ek yalnız MOD-0156-FU03 DL-2'yi etkiler) | orta (~14 dosya, ~950 satır) | ~1,75 saat |
+| DL-2 | DL-1, MOD-0156-FU04 DL-2 | — | orta (~14 dosya, ~1.050 satır) | ~1,5 saat |
+| DL-3 | — | S-CC (yalnız deponun siparişte reddi; eczane denetimi ve seçici beklemez) | orta (~14 dosya, ~950 satır) | ~1,75 saat |
 | DL-4 | DL-1 | — | orta (~14 dosya, 7'si resx) | ~1 saat |
 | DL-5 | DL-4, Platform izni (XMC-001) | — | küçük (~5 dosya, 7 dil metin) | ~45 dk |
-| DL-6 | DL-2, DL-3, MOD-0156-FU03 DL-3 | K-DS-5 | orta (~21 dosya, çoğu resx) | ~1,25 saat |
+| DL-6 | DL-2, DL-3, MOD-0156-FU03 DL-3 | — | orta (~21 dosya, çoğu resx) | ~1,25 saat |
 
 Paketlerin ortak sırası: karar kaydı § "Dilim sırası" (tek tablo).
 
@@ -683,7 +717,9 @@ değildir; derleme ve test dahildir, inceleme, onay, ekran denemesi ve mobil iş
 
 ## Handoff
 
-- **Sahibe:** DL-2'den önce K-DS-1; DL-6'dan önce K-DS-5; MOD-0156-FU03 DL-2'den önce Y-8 ek. DL-1, DL-3 ve DL-4 sahip yanıtı beklemez.
+- **Sahibe:** S-CC (DL-3'ün depo reddi). Öteki işler sahip yanıtı beklemez.
+- **MOD-0149 takip işi (soru değil):** "Müşterilerim" ekranı sahibin «Temsilci başka ülkedeki eczaneyi görememesi lazım» sözünü henüz karşılamıyor
+  (§4.3.1, §20). Ayrı işle düzeltilir; bu paketin dilimlerini durdurmaz.
 - **CT'ye:** CT-APR-02 incelemesi; DL-5 için Platform izni; DL-3 canlısından önce §7'deki veri sayımı.
 - **Mobil ekibe:** "Mobil notu" ve §4.7 kapalı tablo; ayar açılmadan önce sürüm teyidi.
 - Bu paket kod, commit, push ya da dağıtım izni değildir.

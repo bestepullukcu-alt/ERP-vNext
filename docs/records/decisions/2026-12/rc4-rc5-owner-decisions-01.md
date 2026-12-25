@@ -3,7 +3,7 @@ status: kayıt — sahip sözüyle kapananlar ile sahip teyidi bekleyenler ayrı
 opened: 2026-12-25
 module: MOD-0156, MOD-0168
 work_package: MOD-0156-FU03 (kuralda varış ülkesi ve distribütör), MOD-0156-FU04 (distribütör fiyat listeleri), MOD-0156-FU05 (distribütörün kendi girişi), MOD-0168-FU02 (satan taraf distribütör) — taslak paketler `execution/domains/commercial-suite/module-packs/` altında
-decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek, S-U, K-DF-8, K-DF-4, S-W, S-X, S-Y, S-Z, S-AA, S-AA ek, K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-5, K-DF-7, S-V, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek (sahip, 2026-12-25)
+decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek, S-U, K-DF-8, K-DF-4, S-W, S-X, S-Y, S-Z, S-AA, S-AA ek, K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-5, K-DF-7, S-V, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek (sahip, 2026-12-25); teyit bekleyen: S-BB, S-CC, S-DD
 ---
 
 # RC-4 ve RC-5 — distribütör fiyatı, satan taraf ve iskonto kuralı: ortak karar kaydı (2026-12-25)
@@ -92,7 +92,7 @@ S-R sonrası dördüncü turun (c) maddesindeki "yanlış para birimi" tanınmay
 yayımı durdurmaz, onay ister.
 
 FU03, FU04 ve 0168-FU02 paketleri bağımsız incelemede olduğu için baytları bu turda değiştirilmedi; Y-8, Y-9, Y-10 ve Y-7 ek için oradaki
-"teyit bekliyor" satırları inceleme bulgularıyla birlikte güncellenecek. O zamana kadar bu kayıt geçerlidir.
+"teyit bekliyor" satırları sonraki revizyonlarda güncellendi (son olarak 7. revizyon).
 
 ### Yedinci tur
 
@@ -147,7 +147,7 @@ CT sekiz maddeyi düz sözle sordu; sahip her maddeyi aynen yazıp sonuna «tama
 |---|---|---|---|
 | S-V | "Depo başka distribütöre geçerse, eskisinin o depo için girdiği fiyatlar artık kullanılmaz." | «tamam» | FU04 DL-2 |
 | K-HU-2 | "Siparişin ülkesi: Eczanenin ülkesi sayılır." | «tamam» | FU03 DL-2 |
-| K-HU-3, Y-8 ek | "Eczanenin ülkesi yazılmamışsa: Ülkeye özel iskonto kuralı varken sipariş yönetici onayına gider." | «tamam» | FU03 DL-2, 0168-FU02 DL-3 |
+| K-HU-3, Y-8 ek | "Eczanenin ülkesi yazılmamışsa: Ülkeye özel iskonto kuralı varken sipariş yönetici onayına gider." | «tamam» | FU03 DL-2 |
 | K-DF-2 | "Fiyat listesi: Hem depo hem distribütör için ayrı ayrı girilebilir. Bir siparişte tek liste kullanılır." | «tamam» | FU04 DL-2 |
 | K-DF-5 | "Distribütör hangi şirketimizle çalışıyor: Yayımlanan fiyat listesinden anlaşılır, ayrıca girilmez." | «tamam» | FU04 DL-1 |
 | K-DS-1 | "Distribütör fiyatıyla sipariş: Bir ayar olur ve kapalı başlar. Fiyatlar girilince siz açarsınız." | «tamam» | 0168-FU02 DL-2 |
@@ -155,12 +155,28 @@ CT sekiz maddeyi düz sözle sordu; sahip her maddeyi aynen yazıp sonuna «tama
 | K-HU-5, K-DF-7, K-DS-5 | "Kural, fiyat ve sipariş ekranlarına yalnız birkaç alan ekleneceği için yeni mockup yapılmaz. Distribütör portalı hariç, onun mockup'ı yapılacak." | «tamam» | FU03 DL-4, FU04 DL-4, 0168-FU02 DL-6 |
 | S-AA ek | "Ajan girişi: dış satış temsilcisi mi, yapay zekâ ajanı mı?" | «Claude gibi bir yapay zekâ ajanını mı kastettin? bunu kastettim» | FU05 DL-5 (yalnız ortak tasarım; ajanın kendi girişi MOD-0024-FU01) |
 
-Dört paketin 6. revizyonu bu maddeleri hâlâ "teyit bekliyor" diye yazar. Metin, süren ikinci tur incelemenin bulgularıyla birlikte düzeltilir;
-kural değişmediği için dilimler değişmez.
+Dört paketin 7. revizyonu bu maddeleri sahip kararı olarak taşır; hiçbir dilim artık onları beklemez.
+
+### CT uygulama kararları (revizyon 7, sahip sözüne dayanır)
+
+- **Liste sırası (S-X, K-DF-3, Y-3):** depo ve satan arasında önce güncel, yoksa süresi dolmuş son liste; ana distribütörün listesi yalnız ikisinin de hiç
+  başlamış listesi yoksa. Dayanak: «Kendi fiyat listesi … varsa o, yoksa ana distribütörünki» ve «geçerli olan son fiyatlar». Tek yer: FU04 §4.3.
+- **İmza (S-Y):** imzadan sonra deponun ilk kez seçilmesi de değişikliktir (0168-FU02 §4.1).
+- **İlk liste (S-H «sıra farketmez»):** ilk listeyi kimin girdiği serbesttir. Portal açılmadan önce her şirket için en az bir yayımlı liste ya da kural
+  bulunması ayrı bir veri koşuludur (FU05 §7), bu söze engel değildir.
+- **MOD-0149 takip işi (soru değil):** sahip «Temsilci başka ülkedeki eczaneyi görememesi lazım» dedi. "Müşterilerim" ekranı bunu henüz karşılamaz: bölge
+  ataması olmayan temsilci kiracının bütün hesaplarını, `crm.account.read-all` taşıyan başka ülkenin eczanesini görür (0168-FU02 §4.3.1). Ayrı işle
+  düzeltilir; bu paketlerin dilimlerini durdurmaz.
 
 ## Sahip teyidi bekleyenler
 
-Bu kayıttaki maddelerden sahip teyidi bekleyen kalmadı. MOD-0156-FU05'in portal adresi (S-D) sahibin ve Ali'nin; S-B, S-C, S-J ve S-P Ali'nindir.
+| Kimlik | Soru | CT önerisi | Durdurduğu dilim |
+|---|---|---|---|
+| S-BB | Temsilci kendi ülkesindeki depolar arasında, daha geniş iskonto sınırı olan depoyu da serbestçe seçebilsin mi? (Sınır içindeki sipariş onaysız giden kiracıda bunu kimse görmez.) | evet | FU03 DL-3 |
+| S-CC | Başka ülkenin ya da ülkesi yazılmamış deposuyla sipariş reddedilsin mi? | evet | 0168-FU02 DL-3 (yalnız depo reddi; eczane denetimi ve seçici beklemez) |
+| S-DD | Alt distribütör ana distribütörün kuralıyla iskonto alınca "distribütör" maliyeti kime yazılsın? | kuralın sahibi ana distribütöre; genel ya da ülke kuralında siparişi satan alt distribütöre | FU03 DL-3 |
+
+MOD-0156-FU05'in portal adresi (S-D) sahibin ve Ali'nin; S-B, S-C, S-J ve S-P Ali'nindir.
 
 ## Dilim sırası — tek tablo, iki hat
 
@@ -168,20 +184,20 @@ Bu kayıttaki maddelerden sahip teyidi bekleyen kalmadı. MOD-0156-FU05'in porta
 
 | Sıra | Dilim | Ne | Beklediği | Neden |
 |---|---|---|---|---|
-| 1 | FU04 DL-1 | listenin sahibi, elle giriş, ortak satan çözümleyicisi, tekil indeks | — | — |
+| 1 | FU04 DL-1 | listenin sahibi, elle giriş, ortak satan çözümleyicisi (alt distribütör bağı dahil), tekil indeks | —; canlısı: bağlar ilk satıcılı listeden önce girilir | — |
 | 2 | FU03 DL-1 | kural ölçütleri ve maliyet seçimi; yazma kapıları kapalı | FU04 DL-1 | satan çözümleyicisi |
 | 3 | 0168-FU02 DL-1 | siparişte distribütör; önizlemede depo; imzanın silinmesi | FU04 DL-1 | satan çözümleyicisi |
-| 4 | 0168-FU02 DL-3 | temsilcinin ülkesi: eczane ve depo; formun araması | — | — |
+| 4 | 0168-FU02 DL-3 | temsilcinin ülkesi: eczane ve depo; formun araması | — | bağımsızdır, canlı için acil; bağlam ve önizlemedeki depo denetimini (AC-41) 3 ile 4'ten sonra birleşen ölçer |
 | 5 | FU04 DL-2 | son geçerli listeyi okuma, ana distribütör | FU04 DL-1 | listenin sahibi |
 | 6 | FU03 DL-2 | siparişin varış ülkesi | FU03 DL-1 | kuralın ülkesi |
 | 7 | FU03 DL-3 | siparişin distribütörü kurala gider; satırda maliyet kopyası | FU03 DL-2, 0168-FU02 DL-1, FU04 DL-2 | distribütörü sipariş, ana distribütörü çözümleyici bilir |
 | 8 | 0168-FU02 DL-2 | fiyat distribütör listesinden | 0168-FU02 DL-1, FU04 DL-2 | listeyi FU04 okur |
 | 9 | FU04 DL-3 | Excel içe aktarma, distribütör ürün kodu | FU04 DL-1 | listenin sahibi |
 | 10 | FU04 DL-4 | fiyat ekranları | FU04 DL-1, FU04 DL-3 | içe aktarma ekranı |
-| 11 | FU03 DL-4 | kural ekranları; yazma kapıları açılır | FU03 DL-3; canlısı 0168-FU02 DL-3 | siparişin ölçütleri; başka ülkenin deposu |
-| 12 | 0168-FU02 DL-4 | belge, dil, temsilci adı | 0168-FU02 DL-1 | satan taraf |
-| 13 | 0168-FU02 DL-5 | Platform şablon metinleri | 0168-FU02 DL-4, Platform izni | gönderilen değişkenler |
-| 14 | 0168-FU02 DL-6 | sipariş ekranı ve ayar | 0168-FU02 DL-2, 0168-FU02 DL-3, FU03 DL-3 | fiyat durumu, seçici, `ruleState` |
+| 11 | 0168-FU02 DL-4 | belge, dil, temsilci adı | 0168-FU02 DL-1 | satan taraf |
+| 12 | 0168-FU02 DL-5 | Platform şablon metinleri | 0168-FU02 DL-4, Platform izni | gönderilen değişkenler |
+| 13 | 0168-FU02 DL-6 | sipariş ekranı ve ayar | 0168-FU02 DL-2, 0168-FU02 DL-3, FU03 DL-3 | fiyat durumu, seçici, `ruleState` |
+| 14 | FU03 DL-4 | kural ekranları; yazma kapıları açılır | FU03 DL-3; canlısı 0168-FU02 DL-3, 0168-FU02 DL-6 ve mobil sürüm | başka ülkenin deposu; form ve mobil depoyu önizlemeye verir, `ruleState`'i gösterir |
 | 15 | FU04 DL-5 | distribütöre bilgi e-postası | FU04 DL-1, FU04 DL-4, Platform izni | yayım adımı, yardım metni |
 
 **Paralel hat — distribütörün kendi girişi.** Ana hattın hiçbir dilimi bunu beklemez.
@@ -192,19 +208,23 @@ Bu kayıttaki maddelerden sahip teyidi bekleyen kalmadı. MOD-0156-FU05'in porta
 | P0b | MOD-0033 takip paketi (numarası yok; sahibi Ali) | CRM'in servis kimliği | Ali'nin kararı | dış kullanıcının belirteciyle ürün okunamaz |
 | P0c | MOD-0290-FU08 DL-1 ve CRM'in izin satırı (MDM sahibi) | MDM iç ürün okuması | MDM sahibi | aynı |
 | P1 | FU05 DL-1 | taslak kaydı ve uçları (dışa kapalı; liste ve depo ayakları P2'de) | — | — |
-| P1a | FU05 DL-9 | Platform: para birimi kümesi için iç okuma ucu | Platform izni | dış kullanıcının belirteciyle küme okunamaz |
+| P1a | FU05 DL-9 | Platform: para birimi kümesi için iç okuma ucu (CRM istemcisi P2'de) | Platform izni | dış kullanıcının belirteciyle küme okunamaz |
 | P2 | FU05 DL-2 | denetim, para birimi seçimi, uyarı eşiği ayarı, onaysız yayım, listeleri görme ve kopyalama, geri alma | FU05 DL-1, FU04 DL-1, FU04 DL-2 | listenin sahibi, son geçerli liste |
 | P3 | FU05 DL-3 | distribütörün Excel dosyası ve şablonu | FU05 DL-2, FU04 DL-3 | aynı satır denetimi; distribütör ürün kodu |
-| P4 | FU05 DL-4 | mevcut fiyat ekranında geri alma | FU05 DL-2, FU04 DL-4 | aynı ekran |
-| P5 | FU05 DL-7 | bizim girdiğimiz listede distribütör onayı (kapalı çıkar) | FU05 DL-2, FU05 DL-4, FU04 DL-1 | aynı liste ve ekran |
+| P4 | FU05 DL-4 | mevcut fiyat ekranında geri alma; `seller-list` açılışının ön koşulu | FU05 DL-2, FU04 DL-4 | aynı ekran |
+| P5 | FU05 DL-7 | bizim girdiğimiz listede distribütör onayı (kapalı çıkar) | FU05 DL-2, FU05 DL-4, FU04 DL-1, FU04 DL-3 | aynı liste ve ekran; ürün kodu yazıcısı |
 | P6 | FU05 DL-8 | e-postalar ve bildirim adresi | FU05 DL-2, FU05 DL-7, FU04 DL-5, 0168-FU02 DL-6, Platform izni | olaylar, şablon ve ayar ekranı |
-| P7 | FU05 DL-5 | dışa açma ve izin bildirimi | P0a, P0b, P0c, iki anahtarın Auth'ta açık atama kaydı (Ali; bildirimden önce), Gateway hız sınırı (MOD-0360-FU01 FU-A), FU05 DL-2, FU05 DL-9, MOD-0360-FU01 DL-3, Gateway ve denetim izinleri | dış belirteç, ürün okuma |
+| P7 | FU05 DL-5 | dışa açma ve izin bildirimi | P0a, P0b, P0c, iki anahtarın Auth'ta açık atama kaydı (Ali; bildirimden önce), Gateway hız sınırı (MOD-0360-FU01 FU-A), FU05 DL-2, FU05 DL-9, MOD-0360-FU01 DL-3, Gateway ve denetim izinleri; veri: alt distribütör bağları ve her şirket için bir liste ya da kural | dış belirteç, ürün okuma |
 | P8 | FU05 DL-6 | distribütör ekranı | FU05 DL-3, FU05 DL-5, FU05 DL-7, **mockup** ve portal adresi | giriş ve kabuk |
 
 Distribütör onayı (DL-7), portal ekranı ve e-postalar canlıya çıkınca açılır; o ana kadar bizim iki kişilik onayımız listeyi yayımlar.
 
-(FU03 = MOD-0156-FU03, FU04 = MOD-0156-FU04, FU05 = MOD-0156-FU05, 0168-FU02 = MOD-0168-FU02.) Kiracıda `seller-list` ayarı 14 numaradan, en az bir yayımlı
-distribütör listesinden, FU05 DL-4'ten (yanlış listeyi geri alma, S-Z) ve mobil sürümden sonra açılır. MOD-0156-FU02 (kur paketi, yerel dal) 6–8 ile aynı çağrı noktalarına
+(FU03 = MOD-0156-FU03, FU04 = MOD-0156-FU04, FU05 = MOD-0156-FU05, 0168-FU02 = MOD-0168-FU02.)
+
+**`seller-list` ayarı şu dördü tamam olmadan açılmaz:** MOD-0168-FU02 DL-6 canlıda; en az bir yayımlı distribütör listesi var; MOD-0156-FU05 DL-4 canlıda
+(yanlış liste hemen geri alınabilsin, S-Z); mobil sürüm yayımlandı.
+
+MOD-0156-FU02 (kur paketi, yerel dal) 6–8 ile aynı çağrı noktalarına
 dokunur; sonra birleşen ötekini alır.
 
 ## RC-6 teması
