@@ -1055,7 +1055,7 @@ anahtarı yok) üzerinden okunur/yazılır; ikisi birlikte ya da hiç, başlang�
   günleri ve pencereleri, çağıranın etkin saat dilimi kimliğini ve sol panel sayılarını (`unplannedCount`,
   `planPassedCount`, `pendingInviteCount`) döner. Listeler mevcut `GET api/v1/work-items/mine` akışında kalır.
   Saatler UTC. Kapsam dışında tek kayıt dönmez (kiracı depoda, kişi sorguda).
-  Saat dilimi okunamazsa akış 503 döner; ekran "takvim yüklenemedi" der.
+  Saat dilimi okunamazsa akış 503 döner; ekran var olan hata metnini gösterir (§23).
 - **F — kodlu metinler.** `TASK_PLAN_NOT_HOLDER`, `TASK_PLAN_CONFLICT`, `TASK_PLAN_DURATION_INVALID`,
   `TASK_UNPLAN_NOT_ALLOWED`, `WORK_CALENDAR_RANGE_INVALID` ve iki uyarı kodu Görev Merkezi hata köprüsünde
   (`Tasks/api.js` → `_IndexL10n.cshtml` → `TasksIndex.*.resx`, 7 dil). Uyarılar `TasksApi.planWarningMessage`.
@@ -1084,7 +1084,7 @@ anahtarı yok) üzerinden okunur/yazılır; ikisi birlikte ya da hiç, başlang�
 
 ## 23. Şirket başına saat dilimi (Ö-11)
 
-Sahip 2026-12-25'te onayladı (iş defteri madde 126); ikinci onaylayanın onayı onay kaydındadır. Kapsam: madde D'deki dikiş kişinin şirketinin saatini kullanır. Ayar alanı, uç ve ekran MOD-0280-FU01 DL-11'dedir (§5.6) ve
+Sahip bu bölümün ek metnini 2026-12-25'te onayladı (iş defteri madde 126); bu sürümün onayı `execution/approvals/approvals.tsv` satırından okunur. Kapsam: madde D'deki dikiş kişinin şirketinin saatini kullanır. Ayar alanı, uç ve ekran MOD-0280-FU01 DL-11'dedir (§5.6) ve
 önce yazılır. Yazılmış `PlannedStartAt` ve `PlannedDate` değerleri yeniden yazılmaz. Dayanak: `docs/roadmap/plans/four-modules-prereq-drafts/o11-company-time-zone.md`.
 
 ### Sözleşme
@@ -1093,7 +1093,7 @@ Sahip 2026-12-25'te onayladı (iş defteri madde 126); ikinci onaylayanın onay�
 - Çözüm sırası **tek ortak sınıftadır**; sağlayıcı ve Ö-5 onu çağırır.
 - Tekli soru: +1 okuma. Çoklu soru: kişi sayısından bağımsız **tek** ayar sorgusu. Önbellek yok.
 - Koltuğu, birimi ya da ayarı olmayan kişi kiracının saatini alır. `Guid.Empty` sorusu (haftalık hatırlatma) kiracının saatinde kalır.
-- **503 metni:** yeni hata kodu ve çeviri açılmaz. Takvim var olan "takvim yüklenemedi" metnini, blok planı var olan genel hata metnini gösterir; plan yazılmadığı için kullanıcı yeniden dener.
+- **503 metni:** yeni hata kodu ve çeviri açılmaz. Toplantılar takvimi var olan "takvim yüklenemedi" metnini, Görev Merkezi takvimi ve blok planı var olan genel hata metnini gösterir; plan yazılmadığı için kullanıcı yeniden dener.
 - Tatil ülkesi **değişmez**; ayrı iştir (Ö-11 D5).
 - **Ö-5:** `GET /api/internal/tenants/{tenantId}/time-zone?legalEntityId={id}`, `X-Internal-Api-Key`. 200 ve `source` (`legal-entity`, `tenant-setting`, `tenant-default`, `utc-fallback`); değeri olmayan ya da bilinmeyen şirkette kiracının saati; okunamadıysa 503; bilinmeyen kiracı 404; anahtarsız 401.
 
