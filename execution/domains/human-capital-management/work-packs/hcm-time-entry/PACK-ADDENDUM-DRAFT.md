@@ -1,8 +1,9 @@
 # Zaman Çizelgesi (MOD-0280-FU01): 10 Ocak paket eki
 
 > **PAKETE İŞLENDİ, 2026-12-25.** 45 bloğun hepsi işlendi. İlk işlenen sürüm `82286dfc…` incelendi (KOŞULLU,
-> `docs/records/reviews/MOD-0280-FU01/2026-12-25-82286dfc.md`); F-10…F-17 düzeltmeleri pakete yazıldı. Paketin şimdiki sha256'sı
-> `adec0bc8c40316801915a951ec884c0f0b156edf15e8752ec92543713379199a`. Bu düzeltmeler §4'te yoktur; yalnız pakettedir.
+> `docs/records/reviews/MOD-0280-FU01/2026-12-25-82286dfc.md`); F-10…F-17 düzeltmeleri pakete yazıldı.
+> İkinci inceleme (`2026-12-25-adec0bc8.md`, KOŞULLU) F-18 ve F-19'u buldu; ikisi de pakete yazıldı, saat değişmedi. Paketin şimdiki sha256'sı
+> `ef626ee5abb78076163cd742cc64d6941fef3508ed9fa2f981421dab65185346`. Bu düzeltmeler §4'te yoktur; yalnız pakettedir.
 > Bu, paketin onayı **değildir**: yeni sürüm bağımsız inceleme ve kendi onay satırını bekler; DL-6 da yeniden onay ister.
 > Sahip J-1…J-7'yi öneri yönünde verdi, 8 saatlik günü onayladı (`docs/roadmap/plans/four-modules-2027-01-10-work-ledger.md`, madde 83).
 > §4 kararlardan önceki metindir. Pakette karar cümleleri "verildi" diye yazıldı: E-01, E-17, E-32, E-33, E-37, E-38, E-39, E-41, E-42, E-43,

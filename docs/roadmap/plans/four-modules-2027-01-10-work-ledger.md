@@ -402,3 +402,4 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 92. **İzin DL-1 kapısı 11:59:** tek engel klasör yolu (Windows/WSL); WSL'de yeniden koşulacak. Kod, S28 bitince.
 93. **Ö-9 izni (sahip, 25 Aralık: «birinci karar okey»):** Çalışan sayfalarının menü ve izin listesi için Platform modül kaydında değişiklik; sayfa menüde yalnız arama yetkisi olana görünür. Push, PR, birleştirme ve canlı ayrıca sorulur. Ö-5 (saat dilimi) ve haftalık hatırlatma açık: sahip gerekçe sordu.
 94. **Zaman Çizelgesi paketi `adec0bc8`: inceleme KOŞULLU** (engel yok, 1 orta, 1 düşük; F-18, F-19: yalnız test tarifi). F-10…F-17 kapandı. Yazar düzeltiyor, sonra kısa fark incelemesi ve sahibin «onayla»sı.
+95. **Zaman Çizelgesi paketi `ef626ee5`:** F-18 ve F-19 işlendi (yalnız test tarifi; kapsam ve saat aynı). Fark incelemesinde, onaysız.
