@@ -28,11 +28,11 @@ form_field_count: 8               # largest form: Leave Type (§Entity Fields)
 
 # MOD-0280-FU02 — Leave & Absence Management
 
-> **Revision 15 (2026-12-25).** `ready-for-dev` means ready for review. **It is not an approval:** no code is written without the owner's
+> **Revision 16 (2026-12-25).** `ready-for-dev` means ready for review. **It is not an approval:** no code is written without the owner's
 > word "onayla" for this exact version and its approval row. The approval of revision 10 does not cover this text (CT-APR-01).
 >
 > **Why this revision.** The owner accepted 28 leave decisions on 2026-12-24
-> (`docs/roadmap/plans/four-modules-2027-01-10-work-ledger.md`, "İzin kararları"; cited below as **K-İ1…K-İ28**). They are a
+> (`docs/roadmap/plans/four-modules-2027-01-10-work-ledger.md`, "İzin kararları"; cited below as **K-İ1…K-İ28**; later ones of the same list with their number and own date). They are a
 > scope decision, not approval of this pack. Two benchmarks and a prototype supplied the rest (§Implementation Notes).
 >
 > **Revisions 13, 14 and 15 answer the three independent reviews** in `docs/records/reviews/MOD-0280-FU02/`: `2026-12-24-25765d0f.md` (F-84…F-99),
@@ -300,7 +300,8 @@ Only after approval and consent. `src/` is `services/Diten.Platform/src/`.
 - **What the approval word asks for (XMC-001).** The consent of 2026-10-30 names the old slices DL-1, DL-2, DL-3, DL-4, DL-6 and DL-7. The
   owner's "onayla" for this version also asks consent in `Diten.Platform` for: every slice DL-1…DL-9 and DL-16…DL-19 with the paths above, the
   new path, the added lines in the shared test, and the one changed line. The approval text must name each; what it does not name stays open.
-  No calendar or Working Hours file changes. If the chosen route of §Task Center card changes MOD-0024, that consent is asked with the choice.
+  No calendar or Working Hours file changes. The change in MOD-0024 (§Task Center card, five files) is **not** part of this consent: that consent is not given yet and is asked separately.
+  Closing "Delegate" on the leave card (§Task Center card, K-İ30) changes MOD-0024 too and belongs to that separate consent.
 - **Shared registration files, lines added only** (a trailing comma on the last item and a `using` line count as additions):
   `PlatformCollections.cs`, `SchemaProfile.cs`, `PlatformSchemaManifest.cs`, both `DependencyInjection.cs`,
   `PlatformRecurringJobRegistrar.cs`, `NotificationTemplateSeed.cs`.
@@ -328,11 +329,11 @@ Only after approval and consent. `src/` is `services/Diten.Platform/src/`.
 
 | # | What is missing (measured 2026-12-24 in this branch) | Who | Size | Slices that wait |
 |---|---|---|---|---|
-| P-1 | XMC-001 consent for the new slices, the new path and the one changed line of §Repo Scope; the 2026-10-30 consent names the old slices only | owner | asked with the approval word, not separately | every slice that writes in `Diten.Platform` |
+| P-1 | XMC-001 consent for everything §Repo Scope names under "What the approval word asks for"; the 2026-10-30 consent names the old slices only | owner | asked with the approval word, not separately | every slice that writes in `Diten.Platform` |
 | P-2 | Employment summary: no endpoint exists. `/me`, by id, and the **list** read. The list is optional in MOD-0251 DL-9 but required here: bulk entry, the missing list, the employee picker and HR's name search need it. **To be settled before that contract is frozen:** the list is required, it can be read without `updatedSince`, and each row carries `activeAsOf` | MOD-0251 DL-9 | its pack says 3–5 h, but DL-9 is the last link of a chain: it waits for that pack's DL-6 and DL-8 (and through them its earlier slices), Ö-7 and the Ö-3 addition | DL-4 (first two), DL-16 (list) |
 | P-3 | Account ↔ person link: no person field on a user | MOD-0360 (MOD-0251 Ö-7) | its pack says 3.5–5.5 h; the identity side accepted the work. **HR's accounts are linked first** (K-İ25) | DL-4 acceptance; without it every `/me` is 404 and no HR user can act |
 | P-4 | Service token Platform → HcmService: the pair is not in `ServiceIdentityTokenAudiencePolicy`; HcmService has no service-token reader for it. A separate audience for this read | MOD-0018 (Ö-3 addition), MOD-0251 DL-9 | 0.5–1 h | DL-4, DL-16 |
-| P-5 | The Task Center card of a leave approval. Measured: every open approval offers reject and "request info" with required free text, and an optional note on approve and delegate (`WorkItemProjectionService.BuildActionableActions`). The text can hold health information and stays in MOD-0023. Leave cannot close this from its own files: the resolver has no answer about actions, and the dispatcher knows only the task id | MOD-0024; **not** the same change as MOD-0251's Ö-8, which covers only `restrictedContent` types and brings no reason list; leave does not use that kind of definition | §Task Center card | **DL-4**, because DL-4 opens real use. What exactly it waits for is in §Task Center card |
+| P-5 | The Task Center card of a leave approval. Measured: every open approval offers reject and "request info" with required free text, and an optional note on approve and delegate (`WorkItemProjectionService.BuildActionableActions`). The text can hold health information and stays in MOD-0023. Leave cannot close this from its own files: the resolver has no answer about actions, and the dispatcher knows only the task id | MOD-0024; **not** the same change as MOD-0251's Ö-8, which covers only `restrictedContent` types and brings no reason list; leave does not use that kind of definition | 1–2 h | **DL-4**, because DL-4 opens real use |
 | P-7 | Gateway pair (§Gateway / API Routing Decision). P-6 was dropped in revision 14; its number is not used again | integration-agent | 0.5 h | DL-10 and every screen's end-to-end proof |
 
 ### Data and rights that must be ready before the first real use
@@ -361,39 +362,45 @@ The identity side accepted this work (owner, 2026-12-24). It is not built here; 
 
 ### Task Center card (P-5)
 
-K-İ23 stands: in the end the card offers the closed list. Open is the time until then, and it matters from **DL-4** on: DL-4 opens the real employee
-adapter, so from there a real manager sees the card. Before DL-4 no real request can exist. **DL-4 does not start its acceptance, and the adapter is not switched
-on, before the chosen route's "DL-4 waits for" is there.** Everything that differs between the routes is in the two blocks. When the owner has
-chosen (O-12), the other block and the O-12 row are deleted; no other text depends on the choice.
+K-İ23 stands: in the end the card offers the closed list. Until then the owner's decision K-İ29 (2026-12-25) holds. It matters from **DL-4** on: DL-4 opens the real
+employee adapter, so from there a real manager sees the card. Before DL-4 no real request can exist. **DL-4 does not start its acceptance, and the adapter is not
+switched on, before everything under "DL-4 waits for" below is there.**
 
-**Route A (recommended): the card is closed.**
+**The card is closed for free text (K-İ29).**
 
-- *Card:* "Approve", "Delegate" and the link to the detail page. No reject, no "request info", no note on approve or delegate. Reject is done on the detail page.
-- *Server:* for object type `leave-request`, read from the task's own instance, the dispatcher refuses `reject` and `requestInfo`, and also refuses `approve` and
-  `delegate` when `Comment`, `Reason` or `Note` holds text. It refuses, it does not drop the text silently. Nothing reaches MOD-0023.
-- *Who:* MOD-0024, recorded in its pack `MOD-0024-WC1-work-item-provider-projection.md` first; consent XMC-001; 1–2 h. Files:
+- *Card:* "Approve" and the link to the detail page stay. No reject, no "request info", and no note on anything the card still offers. Reject is done on the detail page.
+- *Server:* for object type `leave-request`, read from the task's own instance, the dispatcher refuses `reject` and `requestInfo`. It refuses every other action when
+  `Comment`, `Reason`, `Note` or `EvidenceRef` holds text, or when `ReasonCode` is neither empty nor `LEAVE_APPROVED`. It does not drop the text silently; a refused call sends
+  nothing to MOD-0023. The idempotency key stays a technical value and is not checked.
+- *Who:* MOD-0024, recorded first in its pack `MOD-0024-WC1-work-item-provider-projection.md` (card, resolver) and in
+  `execution/portfolio/delivery-capability-packs/DCP-004-provider-action-dispatch.md` (the dispatcher); consent XMC-001 is not given yet and is asked separately; 1–2 h. Files:
   `Features/WorkAggregation/Services/IApprovalSourceResolver.cs` (which actions an object type allows, default "all"), `WorkItemProjectionService.cs`,
   `Providers/WorkflowApprovalWorkItemActionDispatcher.cs`, `WorkItemProjectionServiceTests.cs`, `WorkItemActionDispatchTests.cs`. The answer goes by object type, not by the
   resolver's data: a failing resolver would otherwise bring all buttons back.
 - *DL-4 waits for:* this change on main **and DL-12**, because the detail page is then the only place to reject. Between the two the order is free: until DL-4
   nobody real needs to reject.
-- *Shown in DL-4 (AC-120):* the leave card has no reject, no "request info" and no note, also when leave's resolver fails; a direct call of the two actions, and an
-  approve or delegate with text, is refused and MOD-0023's log has no new row; a timesheet card keeps its four actions and its note; sabotage evidence:
-  without the object-type rule the buttons are back.
+- *Shown in DL-4 (AC-120):* the leave card has no reject, no "request info" and no note, also when leave's resolver fails; a direct call of the two actions, and any
+  other action with text in one of the four fields or with an unknown reason code, is refused and MOD-0023's log has no new row; a timesheet card keeps its four actions and its
+  note; sabotage evidence: without the object-type rule the buttons are back.
 
-**Route B: the risk is accepted.**
+**"Delegate" is closed on the leave card (K-İ30, 2026-12-25).**
 
-- *Card and server:* stay as they are; nothing changes in MOD-0024. A manager may type health information into the card; it stays in MOD-0023, where whoever may
-  read the approval's log can read it. A reject from the card stores `UNSPECIFIED`, so the employee sees no reason.
-- *Who:* the owner accepts it in writing. The CT writes the owner's words, the date, this risk and its end (the closed list in the card) into
-  `docs/records/decisions/{year-month}/hcm-leave-task-center-card-risk-01.md`. Without that file there is no acceptance.
-- *DL-4 waits for:* that file on main.
-- *Shown in DL-4 (AC-120):* the path of that file in DL-4's delivery, and a reject from the card is stored as `UNSPECIFIED` without its text.
+- *Why:* MOD-0023 checks only that the new person is a user, and is neither the one who delegates nor the employee (`WorkflowTaskTransitionSupport.DelegateAsync`). So the
+  approval could go to somebody outside the order of §Runtime Constraints 12, who would see the dates and the remaining days and could approve.
+- *Card and server:* the leave card has no "Delegate"; for object type `leave-request` the dispatcher refuses `delegate` and sends nothing to MOD-0023.
+- *Who:* MOD-0024, recorded first in `MOD-0024-WC1-work-item-provider-projection.md` and `DCP-004-provider-action-dispatch.md`; consent XMC-001 as above, asked separately. Files:
+  `IApprovalSourceResolver.cs`, `WorkItemProjectionService.cs`, `WorkflowApprovalWorkItemActionDispatcher.cs` and their two test files. Alone 1–2 h; one change when these files
+  change for K-İ29 as well.
+- *DL-4 waits for:* this change on main.
+- *Shown in DL-4 (AC-120):* no "Delegate" on the leave card, also when leave's resolver fails; a direct call is refused and the approvers stay the same; a timesheet card keeps
+  "Delegate"; sabotage evidence: without the object-type rule the button is back.
+- *Known limit:* MOD-0023's own endpoint (`POST …/workflow/tasks/{id}/delegate`) and its task page still delegate for a user with `platform.workflow.tasks.delegate`. Closing
+  that is a change of MOD-0023 and is not asked here.
 
-**After either route: the closed list in the card (K-İ23).** MOD-0024, 2.5–4 h, no slice of this pack waits: `WorkAggregationModels.cs`, the projection and the
+**Later: the closed list in the card (K-İ23).** MOD-0024, 2.5–4 h, no slice of this pack waits: `WorkAggregationModels.cs`, the projection and the
 dispatcher, `WorkCenterNext/app.js` and `fixture-contract.js`, the seven `WorkCenterNextIndex` resx files, tests.
 
-MOD-0023's own endpoints and its task page still take a comment, whatever is chosen. Leave never sends, copies or shows one.
+MOD-0023's own endpoints and its task page still take a comment. Leave never sends, copies or shows one.
 
 ### Existing pieces this pack relies on (read in code 2026-12-24)
 
@@ -498,6 +505,11 @@ Every call this module makes or receives, with who is asking and what happens wh
       screen warns HR. Never approved automatically.
     - The candidates are fixed when a submission starts. A later change of a setting, a seat or a company does not move a pending request: its
       approvers stay, HR can cancel it, the employee can cancel and ask again. A resubmit finds the approvers again.
+    - **Nobody hands an approval over from the leave card (K-İ30).** Several approvers: any of the others decides. One approver who is away for some days: the request waits;
+      asking again finds the same person, because the seat is still filled. One approver who has left: as soon as the seat assignment has ended in MOD-0288, a **new** request
+      goes to the next step of this order; a pending one does not move, so the employee cancels and asks again (back-dated up to 30 days), or HR cancels. HR never approves.
+      Until the hand-over of §Follow-up Items 5 exists, the only help for a longer absence is a second holder of that position in
+      MOD-0288 with a non-primary assignment (a position has one primary at a time), and then asking again.
     - FU01 has one pool for the whole tenant (`TimeEntrySettings.TimeAdminPoolPositionId`) and is not touched (K-İ28).
 
 ### Approval Protocol
@@ -1061,8 +1073,9 @@ it becomes complete, and earlier slices show their own part. AC-1…AC-60 keep t
 | DL-17 | leaves affected by a calendar change and day return | Runtime Constraints, Frontend File Contract | E4 | plan kimliği yok | plan satırı yok |
 | DL-18 | year-end carry-over and adjust | Approval Protocol, Entity Fields | E4 | plan kimliği yok | plan satırı yok |
 
-The rows are in working order; the numbers are names. DL-4 keeps its number because MOD-0251 refers to it. Every slice needs this version's approval row on
-origin/main and, in `Diten.Platform`, P-1.
+The rows are in working order; the numbers are names. DL-4 keeps its number because MOD-0251 refers to it. Every slice needs this version's valid approval
+row in the Control Tower's branch, with the owner's word "onayla" in its note (S-115, `execution/approvals/POLICY-BRANCH-START.md`), and, in `Diten.Platform`, P-1.
+The row does not have to be on main before code starts; it reaches main with the module's pull request, where the second person is measured.
 
 ## Slice Notes
 
@@ -1084,13 +1097,14 @@ origin/main and, in `Diten.Platform`, P-1.
 | DL-13 | DL-8, DL-11 | 1.5–2.5 | about 12 files; names and search on test data until DL-16 | AC-95 |
 | DL-14 | DL-10, DL-19 | 2–3.5 | two pages, about 28 files with 7 languages | AC-96, AC-97 |
 | DL-15 | DL-2, DL-12, DL-13, DL-14 | 2–3.5 | about 18 files; closes the checks of all five pages, so every other screen comes first; names and lists on test data until DL-16 | AC-18, AC-19, AC-20, AC-31, AC-98, AC-99, AC-100 |
-| DL-4 | P-2 (first two reads), P-3, P-4; DL-5; **P-5**: what the chosen route of §Task Center card names | 1.5–2.5 | about 12 files; first outgoing service token of Platform | AC-15, AC-101, AC-102, AC-120 |
+| DL-4 | P-2 (first two reads), P-3, P-4; DL-5, **DL-12**; **P-5** on main | 1.5–2.5 | about 12 files; first outgoing service token of Platform | AC-15, AC-101, AC-102, AC-120 |
 | DL-16 | P-2 (list), P-4; DL-4, DL-9, DL-13, DL-15 | 2–3 | about 14 files; repeats five results with real data | AC-16, AC-30, AC-103, AC-104, AC-118 |
 | DL-17 | DL-9, DL-13 | 1.5–2.5 | about 14 files with the screen part | AC-105, AC-106 |
 | DL-18 | DL-15 | 2–3 | about 16 files; interruption tests | AC-13, AC-26, AC-55, AC-57, AC-107 |
 
 - **Total: 35–58 agent hours; without DL-17 and DL-18 31.5–52.5.** Not in it, because another module writes it: a change in MOD-0024 (§Task Center card). What waits
   for nothing but this pack's approval, P-1 and the slices before it: DL-1, DL-2, DL-3, DL-19, DL-5, DL-6, DL-7, DL-8, DL-9.
+- Closing "Delegate" (K-İ30) is MOD-0024's work and not in the total either.
 - **Basis.** Not measured for leave. In git, FU01's four main deliveries (44–102 files, 2,400–7,500 lines each, 2026-09-29/30) landed 2–4 hours after
   the previous commit, and their correction rounds took 0.5–3 hours more. Leave slices are about a quarter to a half of that size. Included: writing,
   build, own tests, one correction round. Not included: independent review, owner answers, merge, waiting for another module.
@@ -1109,11 +1123,14 @@ origin/main and, in `Diten.Platform`, P-1.
 - [x] Page help per page code (UXH-001); data mode per DataTable
 - [ ] Independent review of this version and a new approval row (CT-APR-01, CT-APR-02)
 - [ ] P-1: XMC-001 consent, given with the approval word (§Repo Scope)
-- [x] The owner's decisions for all slices are in (K-İ1…K-İ28); a row of §Open Questions that stops a slice names it
+- [x] The owner's decisions for all slices are in (K-İ1…K-İ28 and the later ones of the same ledger list); a row of §Open Questions that stops a slice names it
 - [ ] Registry, domain-config and queue rows of the new slices
 
 ## Implementation Notes
 
+- **Revision 16 (2026-12-25).** The owner chose route A for O-12 (K-İ29): the leave card is closed for reject, "request info" and notes. Route B is deleted.
+  F-108 → the ranges of decision numbers, P-1, DCP-004. F-109 → `ReasonCode` and `EvidenceRef` in §Task Center card.
+- **Revision 16, also:** the owner closed "Delegate" on the leave card (K-İ30). F-107 → §Task Center card, §Runtime Constraints 12.
 - **Revision 15 (2026-12-25), third review (suitable, two low findings).** Checked in code first; both hold. F-105 → §Runtime Constraints 3 and 8, AC-106. The same
   measurement showed one seat, position and unit read per request in the list; they are now read together. F-106 → §Runtime Constraints 2, §External Calls, AC-70.
 - **Revision 14 (2026-12-24), second review.** Each was checked in code first; all five hold. F-100 the card decision stops DL-4, not DL-16 → P-5, O-12, §Slice Notes,
@@ -1178,13 +1195,14 @@ origin/main and, in `Diten.Platform`, P-1.
 
 ### For the owner
 
-A row stops the slice named in its last column. Answered on 2026-12-24 and worked in: K-İ22…K-İ28 (revision 11's O-1…O-8 and O-10).
+A row stops the slice named in its last column. Answered on 2026-12-24 and worked in: K-İ22…K-İ28 (revision 11's O-1…O-8 and O-10). Answered on 2026-12-25: O-12 → K-İ29, route A.
 
 | # | Question | Recommendation | Needed before |
 |---|---|---|---|
 | O-9 | Monitoring of the employee sync has no screen | support reads it through the endpoint; a screen only if it is missed | — |
 | O-11 | Send the Blueprint change request? The draft `hcm-leave-mcr-draft-01.md` must first get the Settings page, the new name "Leave entitlements and balances" and the tab order (CT's work, not a slice) | send it when corrected | — |
-| O-12 | **Waiting for the owner.** The Task Center card until the closed list is there. K-İ23 rested on "the same change as Ö-8"; the code does not bear that out. Route A: close reject, "request info" and the notes on the leave card. Route B: accept the risk in writing. Both are complete in §Task Center card | route A | **DL-4** |
+
+Also answered on 2026-12-25: "Delegate" on the leave card is closed (K-İ30).
 
 ### For Legal and HR
 
