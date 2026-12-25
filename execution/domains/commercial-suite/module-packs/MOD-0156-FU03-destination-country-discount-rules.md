@@ -40,19 +40,22 @@ dependencies:
 > distribütöre özel kural ülke kuralını, ülke kuralı genel kuralı yener; ikisi de boş kural bugünkü gibi her yerde geçerlidir.
 >
 > **Kararlar:** `docs/records/decisions/2026-12/rc4-rc5-owner-decisions-01.md` (sahip sözü, CT önerisi ve sahip teyidi bekleyen
-> yorumlar ayrı başlıklarda; üç paketin dilim sırası orada, tek tabloda).
+> yorumlar ayrı başlıklarda; paketlerin dilim sırası orada, tek tabloda).
 >
-> **Kod kanıtı:** bütün `dosya:satır` atıfları `origin/main` b0b6c0e02'den ölçüldü, 2026-12-25. Ölçülmeyen yerde
+> **Kod kanıtı:** bütün `dosya:satır` atıfları `origin/main` 911ed3a72'den ölçüldü, 2026-12-25. Ölçülmeyen yerde
 > "ölçülmedi" yazar.
 >
 > **Revizyon 2 (2026-12-25):** K-HU-1 sahip kararıyla distribütör ölçütü eklendi (dosya adı aynı kaldı), DL-3 yeni, ekranlar
 > DL-4 oldu; MOD-0168-FU01 atıfları main'e taşındı. Bulgu tablosu §18'de.
+>
+> **Revizyon 3 (2026-12-25):** sahip Y-1 ve Y-2'yi onayladı; K-HU-4 açık karar oldu (kodu etkilemez); atıflar 911ed3a72'de
+> yeniden ölçüldü.
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
 | Kontrol | Sonuç | Kanıt |
 |---|---|---|
-| `verify_module_id.py . --check-id MOD-0156-FU03 --name "Destination Country And Distributor In Discount Rules" --parent MOD-0156` | çıkış 0, `OK  MOD-0156-FU03: proven against Blueprint/registry.` | b0b6c0e02, 2026-12-25 |
+| `verify_module_id.py . --check-id MOD-0156-FU03 --name "Destination Country And Distributor In Discount Rules" --parent MOD-0156` | çıkış 0, `OK  MOD-0156-FU03: proven against Blueprint/registry.` | 911ed3a72, 2026-12-25 |
 | Numara boş mu | Araç bunu ölçmez (dolu MOD-0156-FU01 için de `OK` verir). Ayrı bakıldı: paket klasöründe bu numara yok; en yeni 120 dal / uzak ref tarandı. FU01 (Cost Model) ve FU02 (merkez bankası kuru) dolu | `git ls-tree`, 2026-12-25 |
 | Mükerrer | `--discover "destination country"` → çıkış 0, eşleşme yok; rapor-sha256 `a76ed45ad5e0d92de118548fd3ddf15d190e46f16acce4c4bcf333e324d361ad`. `--discover "distributor discount rule"` → çıkış 3, tek bulgu bu paketin kendisi; rapor-sha256 `194cf5cfeec4223a4be7e1e7d6927d8339febc2b799ad578e09add3930a220c6` | 2026-12-25 |
 
@@ -120,7 +123,7 @@ Yeni komut, koleksiyon, uç, izin anahtarı: **yok**.
 | `DistributorName`, `DistributorCode` | string? | sunucu yazar | oluşturma anındaki ad ve kod |
 
 - **Kural depoya değil distribütöre yazılır.** Üst hesabı distribütör / toptancı olan hesap depodur (K-DF-4) ve kuralda kabul
-  edilmez (400; Y-2, sahip teyidi bekliyor): sipariş distribütörü üst hesap olarak kaydettiği için depoya yazılan kural hiçbir siparişte çalışmazdı.
+  edilmez (400; sahip kararı Y-2): sipariş distribütörü üst hesap olarak kaydettiği için depoya yazılan kural hiçbir siparişte çalışmazdı.
 - **İki ölçüt de oluşturmadan sonra sabittir** — şirket ve ürün gibi (`PricingRuleHandlers.cs:136-139`). Başka ülke ya da
   distribütör için yeni kural yazılır. Neden: düzenleme gövdesi kuralı baştan yazar (`PricingRuleValidators.cs:106-115`); alanı
   bilmeyen eski bir istemci göndermezse dar kural sessizce herkese açılırdı. Gövdede yoksa kayıtlı değer korunur; başka değer → 400.
@@ -360,8 +363,9 @@ AC-9 testi DL-2'de (ülke) ve DL-3'te (distribütör) bilinçli değişir (kapı
 
 - [x] Künye, düzen, doğrulama, hata yolu, yetki, Gateway, denetim bölümleri yazılı.
 - [x] Tur gerekiyor mu: tur yok (UXH-001).
-- [x] Sahip kararı K-HU-1 işlendi.
-- [ ] K-HU-2…5 CT önerisiyle yazıldı; sahip teyidi bekliyor.
+- [x] Sahip kararları K-HU-1, Y-1 ve Y-2 işlendi.
+- [ ] K-HU-2, K-HU-3 ve K-HU-5 CT önerisiyle yazıldı; sahip teyidi bekliyor.
+- [ ] K-HU-4 açık karar; bu paketin kodunu ve testlerini etkilemez.
 - [ ] CT-APR-02 bağımsız inceleme.
 - [ ] `ready-for-dev` sahip kararı ve aynı SHA'ya CT-APR-01 onay satırı.
 - [ ] Kayıt defteri satırı (CT).
@@ -370,10 +374,10 @@ AC-9 testi DL-2'de (ülke) ve DL-3'te (distribütör) bilinçli değişir (kapı
 
 | No | Karar | Kaynak | Pakette |
 |---|---|---|---|
-| K-HU-1 | Kural distribütöre de bağlanır; ülke ve distribütör kuralı birlikte vardır, sıra §4.2 tablosu | sahip, 2026-12-25; sıra CT yorumu (Y-1, sahip teyidi bekliyor) | §4.1, §4.2, AC-19…AC-26 |
+| K-HU-1, Y-1, Y-2 | Kural distribütöre de bağlanır; ikisi birlikteyse distribütörünki geçerlidir; distribütör kuralı bütün depolarını kapsar | sahip, 2026-12-25 | §4.1, §4.2, AC-19…AC-26 |
 | K-HU-2 | Varış ülkesi = eczanenin ülkesi | CT önerisi, sahip teyidi bekliyor | §4.3, AC-11, AC-12 |
 | K-HU-3 | Ülke bilinmiyorsa yumuşak bulgu → yönetici onayı | CT önerisi, sahip teyidi bekliyor | §4.3, AC-13 |
-| K-HU-4 | İskonto ve bedava malın maliyeti bizde; paylaşım hesaplanmaz, mutabakat RC-8'e kalır | CT önerisi, sahip teyidi bekliyor | kapsam dışı |
+| K-HU-4 | İskontonun ve bedava malın maliyetini kim üstlenir: biz mi, distribütör mü | **AÇIK** (sahip soruyla döndü) | §19; hesap iki yanıtta da aynı |
 | K-HU-5 | Mevcut forma ve listeye alan; mockup yok | CT önerisi, sahip teyidi bekliyor | §11 |
 
 ### Bulgu → nerede kapandı (revizyon 2)
@@ -394,6 +398,9 @@ AC-9 testi DL-2'de (ülke) ve DL-3'te (distribütör) bilinçli değişir (kapı
 - **RC-2 çelişkisi.** Bugün kural yoksa sınır yoktur (`PricingEvaluator.cs:116`). Yalnız ülkeli ya da distribütörlü kural yazılan bir ürün,
   ötekilerde kuralsız kalır: bugün sınırsız, RC-2 sonrası kapalı olur. RC-2 paketi "kural yok" tanımını bu paketteki seçimden
   sonra uygulamalıdır.
+- **K-HU-4 iki yanıtta da aynı kodu ister.** Kural yüzde ve adet sınırı koyar, siparişe iskonto, net tutar ve bedava adet yazılır;
+  hiçbir kayıtta "kim üstlenir" alanı yoktur (`PricingRule.cs`, `PreOrder.cs`). Yanıt yalnız sipariş sonrası mutabakatı (RC-8)
+  belirler; bu paketin hiçbir dilimi etkilenmez.
 - **RC-3.** K-HU-3 siparişi onaya yollar; onaycı değişirse aynı sinyal yeni onaycıya gider.
 - **Dışa aktarma eki.** `docs/crm/mod0156-export-pack-01` dalı kural listesine dışa aktarma ekler; o dal önce birleşirse
   DL-4 yeni kolonları dosyaya da ekler ("dosya = ekran").
@@ -408,6 +415,8 @@ AC-9 testi DL-2'de (ülke) ve DL-3'te (distribütör) bilinçli değişir (kapı
 
 **Servisin denetim altyapısı bugün var mı?** Evet: `tests/architecture/audit-ledger/Diten.CrmService.md` `## İzler`,
 `crm-merkezi-iletim`, yol b. Yeni komut yok; defter değişmez.
+Merkezi kayda değişen alan **adlarını** yazma yolu (PR 578) CRM'de kurulu değil: servis alan kataloğu kaydetmiyor
+(`ICentralAuditFieldCatalog.cs:9`); bu paket kurmaz. Tablodaki alanlar CRM'in kendi değişiklik kaydındadır.
 
 | Komut | Olay adı | Nesne (tür) | Yol | Değişen alanlar | İstisna |
 |---|---|---|---|---|---|
@@ -451,14 +460,14 @@ hesaplamaz. `ruleState = depot-required` ise sınırların depo seçilince deği
 | DL-3 | DL-2, MOD-0168-FU02 DL-1 | küçük (~6 dosya, ~250 satır) | ~30 dk |
 | DL-4 | DL-3 | orta (~18 dosya, çoğu resx) | ~1 saat |
 
-Üç paketin ortak sırası: karar kaydı § "Dilim sırası" (tek tablo).
+Paketlerin ortak sırası: karar kaydı § "Dilim sırası" (tek tablo).
 
 Boyut kıyası: MOD-0168-FU01 DL-1 8 dosya / 696 satır, DL-3 14 dosya / 811 satır (`git show --shortstat`). Süre tahmindir, ölçüm
 değildir; derleme ve test dahildir, inceleme, onay ve ekran denemesi dahil değildir.
 
 ## Handoff
 
-- **Sahibe:** durduran soru yok; Y-1 (distribütör kuralı ülke kuralını yener) ve Y-2 (kural depoya yazılmaz) sahip teyidi bekliyor; ikisi de yalnız DL-1'i etkiler.
+- **Sahibe:** DL-1'i durduran soru yok. K-HU-2 ve K-HU-3 (DL-2), K-HU-5 (DL-4) sahip teyidi bekliyor; K-HU-4 açık, kodu durdurmaz.
 - **CT'ye:** kayıt defteri satırı; CT-APR-02 incelemesi.
 - **Sıra:** DL-1 paket onayından sonra hemen; DL-3, MOD-0168-FU02 DL-1'den sonra.
 - Bu paket kod, commit, push ya da dağıtım izni değildir.
