@@ -18,7 +18,8 @@ public interface IWorkingHoursProvider
 {
     /// <summary>
     /// Working windows for <paramref name="userId"/>, one entry per local calendar day from
-    /// <paramref name="from"/> to <paramref name="to"/> inclusive, in the tenant's time zone. Windows are UTC
+    /// <paramref name="from"/> to <paramref name="to"/> inclusive, in the time zone of the person's company (the
+    /// tenant's when the company has none — see <see cref="WorkingHoursResult.ZoneSource"/>). Windows are UTC
     /// instants. An inverted range answers with no days.
     /// </summary>
     Task<WorkingHoursResult> GetWorkingWindowsAsync(
@@ -88,13 +89,23 @@ public sealed record WorkingDay(
     int TargetMinutes = 0,
     bool IsHalfDay = false);
 
-/// <summary>The provider's answer. <see cref="TimeZone"/> is what every local-day computation must use.</summary>
-public sealed record WorkingHoursResult(TimeZoneInfo TimeZone, IReadOnlyList<WorkingDay> Days)
+/// <summary>
+/// The provider's answer. <see cref="TimeZone"/> is what every local-day computation must use.
+///
+/// <para><b>MOD-0024 §23.</b> <see cref="ZoneSource"/> says which step of the chain gave the zone. On
+/// <see cref="CompanyTimeZoneSource.Unreadable"/> the zone and the days are still filled (on the tenant's zone), but a
+/// caller that writes or shows a day must answer 503 instead of using them. The default is stated because the enum's
+/// zero value is <see cref="CompanyTimeZoneSource.LegalEntity"/>.</para>
+/// </summary>
+public sealed record WorkingHoursResult(
+    TimeZoneInfo TimeZone,
+    IReadOnlyList<WorkingDay> Days,
+    CompanyTimeZoneSource ZoneSource = CompanyTimeZoneSource.TenantDefault)
 {
-    /// <summary>The tenant time zone's id, for the wire.</summary>
+    /// <summary>The answered time zone's id, for the wire.</summary>
     public string TimeZoneId => TimeZone.Id;
 
-    /// <summary>The tenant-local calendar day an instant falls on.</summary>
+    /// <summary>The calendar day an instant falls on in <see cref="TimeZone"/>.</summary>
     public DateOnly LocalDateOf(DateTimeOffset instant)
         => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(instant, TimeZone).DateTime);
 

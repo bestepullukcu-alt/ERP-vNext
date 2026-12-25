@@ -1089,7 +1089,8 @@ public sealed class TaskPlanCalendarHttpMongoTests : IClassFixture<PlanCalendarM
                         new FakePositionRepository(),
                         new FakeOrganizationUnitRepository(),
                         new StubWorkingCalendar(),
-                        Array.Empty<IWorkingHoursRing>()));
+                        Array.Empty<IWorkingHoursRing>(),
+                        new LegalEntityTimeSettingRepository(db, sp.GetRequiredService<ITenantContext>())));
 
                     services.AddScoped<IEnumerable<IWorkItemProvider>>(sp => new IWorkItemProvider[]
                     {
