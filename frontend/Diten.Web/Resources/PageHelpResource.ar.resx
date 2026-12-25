@@ -3162,4 +3162,5 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>راجع حالة المسودة قبل اختيار إجراء. الفرز والتوجيه غير متاحين بعد.</value>
   </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>حدِّد أنواع الإجازات وقواعدها.</value></data>
 </root>

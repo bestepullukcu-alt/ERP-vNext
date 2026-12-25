@@ -3162,4 +3162,5 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Bir eylem seçmeden önce taslağın durumunu inceleyin. Triyaj ve yönlendirme işlemleri henüz kullanılamaz.</value>
   </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>İzin türlerini ve kurallarını tanımlayın.</value></data>
 </root>

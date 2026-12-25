@@ -3162,4 +3162,5 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>选择操作前，请检查草稿状态。目前尚不能执行分诊和转交操作。</value>
   </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>定义休假类型及其规则。</value></data>
 </root>

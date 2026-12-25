@@ -3162,4 +3162,5 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Revise el estado del borrador antes de elegir una acción. El triaje y la derivación aún no están disponibles.</value>
   </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>Defina los tipos de permiso y sus reglas.</value></data>
 </root>

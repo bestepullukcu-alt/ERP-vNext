@@ -3162,4 +3162,5 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Review the draft’s status before choosing an action. Triage and routing are not yet available.</value>
   </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>Define the leave types and their rules.</value></data>
 </root>

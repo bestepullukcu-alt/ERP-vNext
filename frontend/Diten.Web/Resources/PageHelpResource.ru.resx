@@ -3162,4 +3162,5 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Проверьте статус черновика перед выбором действия. Триаж и маршрутизация пока недоступны.</value>
   </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>Задайте виды отпусков и их правила.</value></data>
 </root>

@@ -1390,4 +1390,6 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>روابط مستخدمي المورّدين</value>
   </data>
+  <data name="Nav.Module.LEAVE" xml:space="preserve"><value>الإجازات</value></data>
+  <data name="Perm.Entity.TYPES" xml:space="preserve"><value>أنواع الإجازات</value></data>
 </root>

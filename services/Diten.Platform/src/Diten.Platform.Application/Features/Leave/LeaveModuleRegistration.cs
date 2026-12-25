@@ -1,3 +1,5 @@
+using Diten.Platform.Application.Contracts;
+using Diten.Platform.Application.Features.Leave.SelfRegistration;
 using Diten.Platform.Application.Features.Leave.Services;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -14,6 +16,7 @@ public static class LeaveModuleRegistration
     {
         services.AddScoped<LeaveWriteTransaction>();
         services.AddScoped<LeaveTypeActivation>();
+        services.AddSingleton<IModuleManifestProvider, LeaveManifestProvider>();
         return services;
     }
 }
