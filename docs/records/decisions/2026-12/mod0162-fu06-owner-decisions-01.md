@@ -3,7 +3,7 @@ status: kayıt — sahip kararları alındı (Beste, 2026-12-07); bu belge yeni 
 decided: 2026-12-07
 module: MOD-0162
 work_packages: MOD-0162-FU06 (Saha temsilcisinin içerik dosyasına erişimi — DOC-2, DOC-1, DOC-6, DOC-3) — taslak paket
-decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası); K-FU06-17, K-FU06-18 (kapalı, beşinci tur — inceleme 7286779b sonrası); K-FU06-19, K-FU06-20 (kapalı, altıncı tur — inceleme b477c9af sonrası) — hepsi 2026-12-07
+decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası); K-FU06-17, K-FU06-18 (kapalı, beşinci tur — inceleme 7286779b sonrası); K-FU06-19, K-FU06-20 (kapalı, altıncı tur — inceleme b477c9af sonrası) — hepsi 2026-12-07; K-FU06-22, K-FU06-23 (ÖNERİ, sahip teyidi bekliyor — yedinci tur, inceleme a19ce1a3 sonrası, 2026-12-25)
 ---
 
 # MOD-0162-FU06 — sahip kararları (2026-12-07)
@@ -102,3 +102,17 @@ koordinatör (CT) üzerinden iletildi.
 | K-FU06-20 | Sayfalı tam eşitlemede atlanan sınır satırı istemcide hiç yoksa (ör. cihaz çevrimdışıyken yayımlanmış içerik) K-FU06-17 teyidi onu görmez ve sonraki `updatedSince` yanıtına da girmez (F-3) | **(a)** Kabul edilmiş risk, bir sonraki oturuma kadar sınırlı: satır bir sonraki oturumun tam eşitlemesinde gelir. Sunucu değişmez; sayfalı tam eşitlemeden sonra ek sayfasız doğrulama istenmez. Paketin §11.4'üne ve AC-33'e yazılır |
 
 Teyit (Beste, 2026-12-07): K-FU06-19'un "temsilciye asla verilmez" kuralı `crm.knowledge.path.manage` ve `crm.knowledge.path.publish` için de geçerlidir (paket yazarının tamamlaması onaylandı). Rol belgesine satır eklendi (PR #508, 8993d858e).
+
+## Yedinci tur — inceleme a19ce1a3 sonrası (2026-12-25): ÖNERİ, sahip teyidi bekliyor
+
+> Bu bölüm karar **değildir**; yukarıdaki kararları değiştirmez. Kaynak: `docs/records/reviews/MOD-0162-FU06/2026-12-25-a19ce1a3.md`
+> (F-2, F-6). Kanıtlar `origin/main` b0b6c0e02'de ölçüldü. Seçeneklerin etkisi paketin §19.2'sindedir.
+
+| Kimlik | Soru (bulgu) | Seçenekler | Öneri | Sahip kararı |
+|---|---|---|---|---|
+| K-FU06-22 | FU06'dan önceki MLR revizyonu dosyayı saklamıyor; belge ya da sürüm MLR'den sonra değiştiyse K-FU06-21'in yeniden kaydı yeni dosyayı sabitler ve içerik "MLR onaylı" görünür (F-2; FU06-K2 ve K-FU06-5 ile çelişir). Amaç: MLR onayından sonra dosya değişirse yeni dosya onaylı görünmesin | (a) eski revizyon yalnız `PinnedFile.UploadedAt` gönderim anından sonra değilse eşleşir — `FileRef` önceden yüklenmiş başka belgeye çevrilince amacı karşılamaz · (a+) (a) + `FileRef`'i FU06'dan sonra değişen içerik eşleşmez + FU06 canlıya çıkarken, toplu kayıttan önce, MLR'li eski içeriklerin belgesini yazar bir kez kontrol eder · (b) risk kabul edilir, yazar elle karşılaştırır · (c) eski revizyon hiç eşleşmez. Açık sınır: FU06'dan **önceki** `FileRef` değişimi izsizdir; (a+)'da onu yalnız yazar kontrolü (beyan) kapatır | (a+) | bekliyor |
+| K-FU06-23 | Sabitlenen sürüm değişince (`RepinFileVersion`, `FileRef` aynı) çeviriler `needs_assessment` olsun mu? (F-6; bugün ölçüt yalnız metin alanlarına bakıyor — `KnowledgeContentCommandHandlers.cs:502-507`) | (a) olur; ilk sabitleme hariç · (b) kapsam dışı, takip | (a) | bekliyor |
+
+Not (F-1): K-FU06-21'in (`crm-mobile-answers-2026-12-09-owner-decisions.md`) canlı kabul ölçümü pakette
+`contentStatus=published&includeArchived=false&filePinned=false` sorgusuyla yazıldı; süzgeçsiz liste kaydedilemeyen arşivli
+satır yüzünden boşalmayabilir. Kararın özü (yazar bir kez kaydeder) değişmez.
