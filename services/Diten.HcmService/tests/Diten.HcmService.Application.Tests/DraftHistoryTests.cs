@@ -68,7 +68,8 @@ public sealed class DraftHistoryTests(HcmReplicaSetFixture mongo) : IAsyncLifeti
     [Fact]
     public void The_history_repository_has_no_member_that_changes_or_deletes()
         => Assert.Equal(
-            [nameof(IEmployeeChangeHistoryRepository.AppendAsync), nameof(IEmployeeChangeHistoryRepository.ListByDraftSessionAsync)],
+            [nameof(IEmployeeChangeHistoryRepository.AppendAsync), nameof(IEmployeeChangeHistoryRepository.ListByDraftSessionAsync),
+             nameof(IEmployeeChangeHistoryRepository.ListPageAsync)],
             typeof(IEmployeeChangeHistoryRepository).GetMethods(BindingFlags.Public | BindingFlags.Instance).Select(method => method.Name).Order());
 
     /// <summary>

@@ -3162,4 +3162,28 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Проверьте статус черновика перед выбором действия. Триаж и маршрутизация пока недоступны.</value>
   </data>
+  <data name="Help.EMPLOYEEMASTER.Purpose" xml:space="preserve">
+    <value>Находите сотрудников и открытые заявки на приём и открывайте профиль или сводку нужной записи.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Audience" xml:space="preserve">
+    <value>Сотрудники кадровой службы с правом просматривать записи работников всей компании.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1Title" xml:space="preserve">
+    <value>Найти запись</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1" xml:space="preserve">
+    <value>Введите в поле поиска имя или табельный номер.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2Title" xml:space="preserve">
+    <value>Сузить список</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2" xml:space="preserve">
+    <value>Нажмите кнопку фильтра и выберите готовый вид, статус или подразделение.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3Title" xml:space="preserve">
+    <value>Открыть запись</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
+    <value>Кнопка в конце строки открывает профиль сотрудника или сводку заявки.</value>
+  </data>
 </root>

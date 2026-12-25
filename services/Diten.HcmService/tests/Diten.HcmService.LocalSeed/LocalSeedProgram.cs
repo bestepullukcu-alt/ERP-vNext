@@ -5,7 +5,7 @@ using MongoDB.Driver;
 namespace Diten.HcmService.LocalSeed;
 
 /// <summary>
-/// <c>seed &lt;tenant id&gt;</c> writes artificial employees; <c>count-legacy</c> only reads and prints counts. The address, the
+/// <c>seed &lt;tenant id&gt; [&lt;user id&gt;]</c> writes artificial records, the draft and the waiting approval for that user; <c>count-legacy</c> only reads and prints counts. The address, the
 /// database name and the keys come from environment variables, under the names the service uses.
 /// </summary>
 public static class LocalSeedProgram
@@ -23,13 +23,17 @@ public static class LocalSeedProgram
             switch (args)
             {
                 case ["seed", var tenant] when Guid.TryParse(tenant, out var tenantId) && tenantId != Guid.Empty:
-                    await EmployeeSeeder.RunAsync(target, configuration, tenantId, Console.Out, CancellationToken.None);
+                    await EmployeeSeeder.RunAsync(target, configuration, tenantId, Guid.NewGuid(), Console.Out, CancellationToken.None);
+                    return Done;
+                case ["seed", var tenant, var user] when Guid.TryParse(tenant, out var tenantId) && tenantId != Guid.Empty
+                                                        && Guid.TryParse(user, out var userId) && userId != Guid.Empty:
+                    await EmployeeSeeder.RunAsync(target, configuration, tenantId, userId, Console.Out, CancellationToken.None);
                     return Done;
                 case ["count-legacy"]:
                     await LegacyCounter.RunAsync(target, Console.Out, CancellationToken.None);
                     return Done;
                 default:
-                    return Refuse("Usage: seed <tenant id> | count-legacy");
+                    return Refuse("Usage: seed <tenant id> [<user id>] | count-legacy");
             }
         }
         catch (Exception exception) when (exception is LocalSeedRefusedException or HcmStartupException)

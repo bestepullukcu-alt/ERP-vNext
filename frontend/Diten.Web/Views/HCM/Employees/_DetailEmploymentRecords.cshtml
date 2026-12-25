@@ -2,30 +2,15 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
 
-<div class="card backbone-preview-section h-100">
-    <div class="card-header">
-        <h5 class="mb-0">@Localizer["EmploymentRecords"]</h5>
-    </div>
-    <div class="card-body p-0">
-        <div class="table-responsive">
-            <table class="table mb-0 align-middle">
-                <thead>
-                    <tr>
-                        <th>@Localizer["LegalEntityId"]</th>
-                        <th>@Localizer["OrganizationUnitId"]</th>
-                        <th>@Localizer["PositionId"]</th>
-                        <th>@Localizer["StartDate"]</th>
-                        <th>@Localizer["EndDate"]</th>
-                        <th>@Localizer["ContractType"]</th>
-                        <th>@Localizer["EmploymentStatus"]</th>
-                        <th>@Localizer["ApprovalStatus"]</th>
-                    </tr>
-                </thead>
-                <tbody id="hcm-employment-records-body"></tbody>
-            </table>
-        </div>
-        <div id="hcm-employment-records-empty" class="p-4 text-muted d-none">
-            @Localizer["NoEmploymentRecords"]
-        </div>
-    </div>
-</div>
+<dl class="row mb-0">
+    <dt class="col-sm-4 text-muted">@Localizer["ContractType"]</dt>
+    <dd class="col-sm-8" data-field="contractType"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["ContractEndDate"]</dt>
+    <dd class="col-sm-8" data-field="contractEndDate"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["WorkMode"]</dt>
+    <dd class="col-sm-8" data-field="workMode"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["ProbationEndDate"]</dt>
+    <dd class="col-sm-8" data-field="probationEndDate"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["FirstHireDate"]</dt>
+    <dd class="col-sm-8" data-field="firstHireDate"></dd>
+</dl>

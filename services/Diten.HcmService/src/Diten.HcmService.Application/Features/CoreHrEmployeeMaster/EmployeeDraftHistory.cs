@@ -18,6 +18,8 @@ internal static class EmployeeDraftHistory
             TenantId = draft.TenantId,
             DraftSessionId = draft.Id,
             EventCode = eventCode,
+            // The version the request has after this write: it orders two rows of the same instant.
+            Version = draft.Version,
             ActorUserId = actorUserId,
             CreatedBy = actorUserId,
             UpdatedBy = actorUserId

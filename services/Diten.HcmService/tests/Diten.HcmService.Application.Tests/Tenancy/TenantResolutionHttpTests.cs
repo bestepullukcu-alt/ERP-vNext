@@ -70,7 +70,8 @@ public sealed class TenantResolutionHttpTests(HcmReplicaSetFixture mongo) : IAsy
         [
             new("sub", _user.ToString("D")),
             new("permission", HcmDrafts.DraftPermission),
-            new("permission", "mod0251.employee.search")
+            new("permission", "mod0251.employee.search"),
+            new("permission", "mod0251.employee.read-tenant-wide")
         ]);
         var caller = new HcmCaller(_service.CreateClient(), token);
 
@@ -127,5 +128,6 @@ public sealed class TenantResolutionHttpTests(HcmReplicaSetFixture mongo) : IAsy
     private IMongoDatabase Db => mongo.Client.GetDatabase(Database);
 
     private HcmCaller Caller(Guid tenant)
-        => _service.Caller(tenant, _user, HcmDrafts.DraftPermission, "mod0251.employee.search", "mod0251.employee.view");
+        => _service.Caller(tenant, _user, HcmDrafts.DraftPermission, "mod0251.employee.search", "mod0251.employee.view",
+            "mod0251.employee.read-tenant-wide");
 }

@@ -15,6 +15,9 @@ public sealed class EmployeeDraftsController : CustomBaseController
 {
     private const string DraftPermission = "mod0251.employee.create_draft";
     private const string SubmitPermission = "mod0251.employee.submit";
+    private const string ViewPermission = "mod0251.employee.view";
+    private const string SensitivePermission = "mod0251.employee.view_sensitive";
+    private const string HistoryPermission = "mod0251.employee.view_status_history";
     private readonly IMediator _mediator;
 
     public EmployeeDraftsController(IMediator mediator)
@@ -59,6 +62,30 @@ public sealed class EmployeeDraftsController : CustomBaseController
         CancellationToken cancellationToken)
     {
         var response = await _mediator.Send(new SubmitEmployeeDraftCommand(draftSessionId, ifMatch, request), cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
+    [HttpGet("{draftSessionId:guid}/summary")]
+    [HasPermission(ViewPermission)]
+    public async Task<IActionResult> Summary(Guid draftSessionId, CancellationToken cancellationToken)
+    {
+        var response = await _mediator.Send(
+            new GetEmployeeDraftSummaryQuery(draftSessionId, PermissionClaims.Has(User, SensitivePermission)),
+            cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
+    [HttpGet("{draftSessionId:guid}/history")]
+    [HasPermission(HistoryPermission)]
+    public async Task<IActionResult> History(
+        Guid draftSessionId,
+        [FromQuery] int start = 0,
+        [FromQuery] int length = 20,
+        CancellationToken cancellationToken = default)
+    {
+        var response = await _mediator.Send(
+            new GetEmployeeDraftHistoryQuery(draftSessionId, start, length, PermissionClaims.Has(User, SensitivePermission)),
+            cancellationToken);
         return CreateActionResultInstance(response);
     }
 }

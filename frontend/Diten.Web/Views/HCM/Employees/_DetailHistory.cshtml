@@ -1,0 +1,11 @@
+@using Diten.Web.Views.HCM.Employees
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
+
+<div data-history>
+    <div class="alert alert-danger d-none" data-history-error role="alert"></div>
+    <div class="text-muted d-none" data-history-loading role="status">@Localizer["LoadingState"]</div>
+    <div class="text-muted d-none" data-history-empty>@Localizer["HistoryEmpty"]</div>
+    <ul class="list-unstyled mb-0" data-history-list></ul>
+    <button type="button" class="btn btn-sm btn-label-secondary d-none" data-history-more>@Localizer["HistoryMore"]</button>
+</div>

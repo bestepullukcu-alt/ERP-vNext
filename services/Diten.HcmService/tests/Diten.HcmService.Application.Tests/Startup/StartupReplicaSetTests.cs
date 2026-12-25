@@ -64,17 +64,17 @@ public sealed class StartupReplicaSetTests(HcmReplicaSetFixture mongo)
         }
 
         Assert.Equal(
-            ["ix_draft_date_of_birth_digest", "ix_draft_key_versions", "ix_draft_personal_email_digest", "ix_draft_status_owner",
+            ["ix_draft_date_of_birth_digest", "ix_draft_key_versions", "ix_draft_list_tr", "ix_draft_personal_email_digest", "ix_draft_status_owner",
              "ix_draft_work_email", "ux_draft_open_person", "ux_draft_owner_create_key"],
             indexes["hcm_employee_draft_sessions"]);
         Assert.Equal(
-            ["ix_employee_date_of_birth_digest", "ix_employee_key_versions", "ix_employee_personal_email_digest",
+            ["ix_employee_date_of_birth_digest", "ix_employee_key_versions", "ix_employee_list_tr", "ix_employee_personal_email_digest",
              "ix_employee_work_email", "ux_employee_number"],
             indexes["hcm_employees"]);
         Assert.Equal(
-            ["ix_employment_organization_unit", "ix_employment_status_start", "ux_employment_open_employee", "ux_employment_open_position"],
+            ["ix_employment_list_tr", "ix_employment_organization_unit", "ix_employment_status_start", "ux_employment_open_employee", "ux_employment_open_position"],
             indexes["hcm_employment_records"]);
-        Assert.Equal(["ix_history_key_version"], indexes["hcm_employee_change_history"]);
+        Assert.Equal(["ix_history_draft_time", "ix_history_employee_time", "ix_history_key_version"], indexes["hcm_employee_change_history"]);
         Assert.Equal(["ux_protection_key_kind_version"], indexes["hcm_employee_protection_keys"]);
         Assert.DoesNotContain("hcm_employee_external_operations", indexes.Keys);
     }

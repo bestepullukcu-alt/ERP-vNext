@@ -4,43 +4,73 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="EmployeeDetailTitle" xml:space="preserve"><value>Employee Detail</value></data>
-  <data name="ForbiddenState" xml:space="preserve"><value>You do not have permission to view employee details.</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Loading employee detail...</value></data>
-  <data name="DependencyError" xml:space="preserve"><value>The employee detail dependency is unavailable.</value></data>
-  <data name="NotFoundState" xml:space="preserve"><value>Employee detail was not found.</value></data>
-  <data name="EmployeeNumber" xml:space="preserve"><value>Employee No.</value></data>
-  <data name="PersonId" xml:space="preserve"><value>Person ID</value></data>
-  <data name="Version" xml:space="preserve"><value>Version</value></data>
-  <data name="ETag" xml:space="preserve"><value>ETag</value></data>
-  <data name="UpdatedAt" xml:space="preserve"><value>Updated</value></data>
-  <data name="LegalProfile" xml:space="preserve"><value>Legal Profile</value></data>
-  <data name="LegalFirstName" xml:space="preserve"><value>Legal first name</value></data>
-  <data name="LegalMiddleName" xml:space="preserve"><value>Legal middle name</value></data>
-  <data name="LegalLastName" xml:space="preserve"><value>Legal last name</value></data>
-  <data name="PreferredName" xml:space="preserve"><value>Preferred name</value></data>
-  <data name="NationalityCode" xml:space="preserve"><value>Nationality</value></data>
-  <data name="WorkEmail" xml:space="preserve"><value>Work email</value></data>
-  <data name="SensitiveFields" xml:space="preserve"><value>Sensitive fields</value></data>
-  <data name="SensitiveFieldsMasked" xml:space="preserve"><value>Masked pending MOD-0314.</value></data>
-  <data name="SensitiveFieldsSafeOnly" xml:space="preserve"><value>Safe read-only fields only.</value></data>
-  <data name="GovernmentIdentifier" xml:space="preserve"><value>Government identifier</value></data>
-  <data name="GovernmentIdentifierAbsent" xml:space="preserve"><value>Not exposed in this slice.</value></data>
-  <data name="GovernmentIdentifierPresentMasked" xml:space="preserve"><value>Present but not exposed before MOD-0314.</value></data>
-  <data name="EmploymentRecords" xml:space="preserve"><value>Employment Records</value></data>
-  <data name="LegalEntityId" xml:space="preserve"><value>Legal entity ID</value></data>
-  <data name="OrganizationUnitId" xml:space="preserve"><value>Organization unit ID</value></data>
-  <data name="PositionId" xml:space="preserve"><value>Position ID</value></data>
-  <data name="StartDate" xml:space="preserve"><value>Start date</value></data>
-  <data name="EndDate" xml:space="preserve"><value>End date</value></data>
-  <data name="ContractType" xml:space="preserve"><value>Contract type</value></data>
-  <data name="EmploymentStatus" xml:space="preserve"><value>Employment status</value></data>
-  <data name="ApprovalStatus" xml:space="preserve"><value>Approval status</value></data>
-  <data name="NoEmploymentRecords" xml:space="preserve"><value>No employment records are available.</value></data>
-  <data name="StatusHistory" xml:space="preserve"><value>Status History</value></data>
-  <data name="StatusHistoryPlaceholder" xml:space="preserve"><value>Status history is linked in a later slice.</value></data>
-  <data name="EvidenceLinks" xml:space="preserve"><value>Evidence Links</value></data>
-  <data name="EvidencePlaceholder" xml:space="preserve"><value>Evidence links are linked in a later slice.</value></data>
-  <data name="AuditMetadata" xml:space="preserve"><value>Audit Metadata</value></data>
-  <data name="AuditPlaceholder" xml:space="preserve"><value>Audit metadata is linked in a later slice.</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Volver a empleados</value></data>
+  <data name="ContractEndDate" xml:space="preserve"><value>Fin del contrato</value></data>
+  <data name="ContractFixedTerm" xml:space="preserve"><value>Temporal</value></data>
+  <data name="ContractIndefinite" xml:space="preserve"><value>Indefinido</value></data>
+  <data name="ContractType" xml:space="preserve"><value>Tipo de contrato</value></data>
+  <data name="DateOfBirth" xml:space="preserve"><value>Fecha de nacimiento</value></data>
+  <data name="EmployeeDetailTitle" xml:space="preserve"><value>Perfil del empleado</value></data>
+  <data name="EmployeeNumber" xml:space="preserve"><value>Número de empleado</value></data>
+  <data name="ErrorAccessRefused" xml:space="preserve"><value>Se denegó el acceso a esta información.</value></data>
+  <data name="ErrorBadRequest" xml:space="preserve"><value>La solicitud no es válida. Cambie la búsqueda o los filtros e inténtelo de nuevo.</value></data>
+  <data name="ErrorDependency" xml:space="preserve"><value>Un servicio que necesita esta página no respondió. Inténtelo más tarde.</value></data>
+  <data name="ErrorForbidden" xml:space="preserve"><value>No tiene permiso para ver esta información.</value></data>
+  <data name="ErrorGeneric" xml:space="preserve"><value>No se pudo leer la información.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>No se encontró el registro.</value></data>
+  <data name="ErrorProtectedUnreadable" xml:space="preserve"><value>No se pudo leer un campo protegido de este registro. Contacte con el administrador del sistema.</value></data>
+  <data name="ErrorServer" xml:space="preserve"><value>Algo salió mal. Inténtelo de nuevo.</value></data>
+  <data name="ErrorUnauthorized" xml:space="preserve"><value>Su sesión ha terminado. Vuelva a iniciar sesión.</value></data>
+  <data name="ErrorUnavailable" xml:space="preserve"><value>El servicio no está disponible en este momento. Inténtelo más tarde.</value></data>
+  <data name="EventCreated" xml:space="preserve"><value>Borrador creado</value></data>
+  <data name="EventOther" xml:space="preserve"><value>Registro modificado</value></data>
+  <data name="EventSubmitted" xml:space="preserve"><value>Enviada para aprobación</value></data>
+  <data name="EventUpdated" xml:space="preserve"><value>Borrador modificado</value></data>
+  <data name="FirstHireDate" xml:space="preserve"><value>Fecha de primera contratación</value></data>
+  <data name="FirstName" xml:space="preserve"><value>Nombre</value></data>
+  <data name="HiddenByPermission" xml:space="preserve"><value>Oculto: no tiene permiso</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Todavía no hay historial.</value></data>
+  <data name="HistoryMore" xml:space="preserve"><value>Mostrar más</value></data>
+  <data name="LastName" xml:space="preserve"><value>Apellidos</value></data>
+  <data name="LegalEntity" xml:space="preserve"><value>Empresa</value></data>
+  <data name="LoadingState" xml:space="preserve"><value>Cargando…</value></data>
+  <data name="Manager" xml:space="preserve"><value>Responsable</value></data>
+  <data name="MiddleName" xml:space="preserve"><value>Segundo nombre</value></data>
+  <data name="MobilePhone" xml:space="preserve"><value>Teléfono móvil</value></data>
+  <data name="NameForbidden" xml:space="preserve"><value>Sin permiso para ver el nombre</value></data>
+  <data name="NameNotFound" xml:space="preserve"><value>No encontrado</value></data>
+  <data name="NameRemoved" xml:space="preserve"><value>Eliminado</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>No se pudo leer el nombre</value></data>
+  <data name="NotEntered" xml:space="preserve"><value>Sin informar</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>Unidad</value></data>
+  <data name="Owner" xml:space="preserve"><value>Responsable de la solicitud</value></data>
+  <data name="PersonalEmail" xml:space="preserve"><value>Correo personal</value></data>
+  <data name="Position" xml:space="preserve"><value>Puesto</value></data>
+  <data name="ProbationEndDate" xml:space="preserve"><value>Fin del periodo de prueba</value></data>
+  <data name="Reason" xml:space="preserve"><value>Motivo</value></data>
+  <data name="RequestApproved" xml:space="preserve"><value>Aprobada</value></data>
+  <data name="RequestStatus" xml:space="preserve"><value>Estado de la solicitud</value></data>
+  <data name="RequestSummaryTitle" xml:space="preserve"><value>Resumen de la solicitud</value></data>
+  <data name="StartDate" xml:space="preserve"><value>Fecha de inicio</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>Activo</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>Cancelado</value></data>
+  <data name="StatusDraft" xml:space="preserve"><value>Borrador</value></data>
+  <data name="StatusPendingApproval" xml:space="preserve"><value>Pendiente de aprobación</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>Pendiente de inicio</value></data>
+  <data name="SubmittedDate" xml:space="preserve"><value>Enviada el</value></data>
+  <data name="TabContact" xml:space="preserve"><value>Contacto</value></data>
+  <data name="TabEmployment" xml:space="preserve"><value>Trabajo y contrato</value></data>
+  <data name="TabGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Historial</value></data>
+  <data name="ValueChanged" xml:space="preserve"><value>modificado</value></data>
+  <data name="ValueHidden" xml:space="preserve"><value>oculto</value></data>
+  <data name="WorkEmail" xml:space="preserve"><value>Correo de trabajo</value></data>
+  <data name="WorkFullTime" xml:space="preserve"><value>Jornada completa</value></data>
+  <data name="WorkMode" xml:space="preserve"><value>Jornada</value></data>
+  <data name="WorkPartTime" xml:space="preserve"><value>Jornada parcial</value></data>
+  <data name="WorkerIntern" xml:space="preserve"><value>En prácticas</value></data>
+  <data name="WorkerPermanent" xml:space="preserve"><value>Indefinido</value></data>
+  <data name="WorkerType" xml:space="preserve"><value>Tipo de trabajador</value></data>
+  <data name="NoManager" xml:space="preserve"><value>Sin responsable</value></data>
+  <data name="UnnamedDraft" xml:space="preserve"><value>Borrador sin nombre</value></data>
 </root>

@@ -1,7 +1,7 @@
-using System.Text.RegularExpressions;
 using Diten.HcmService.Domain.Entities;
 using Diten.HcmService.Domain.Repositories;
 using MongoDB.Bson;
+using MongoDB.Bson.Serialization;
 using MongoDB.Driver;
 
 namespace Diten.HcmService.Persistence.Repositories;
@@ -32,56 +32,101 @@ public sealed class EmployeeRepository : IEmployeeRepository
         return await _employees.CountDocumentsAsync(filter, cancellationToken: cancellationToken) > 0;
     }
 
-    public async Task<EmployeeRegistrySearchResult> SearchRegistryAsync(
+    public async Task<EmployeeRegistryPage> SearchRegistryAsync(
         Guid tenantId,
-        EmployeeRegistrySearchCriteria criteria,
+        EmployeeRegistryCriteria criteria,
         CancellationToken cancellationToken)
     {
-        var employeeFilter = await BuildEmployeeFilterAsync(tenantId, criteria, cancellationToken);
-        if (employeeFilter is null)
+        var options = new AggregateOptions
         {
-            return new EmployeeRegistrySearchResult([], 0);
+            AllowDiskUse = true,
+            // Turkish letter order for names; other sorts keep the binary order.
+            Collation = criteria.Order == EmployeeRegistryOrder.FullName ? new Collation("tr") : null
+        };
+        var result = await (await _employees
+                .AggregateAsync<BsonDocument>(EmployeeRegistryPipeline.Build(tenantId, criteria), options, cancellationToken))
+            .SingleAsync(cancellationToken);
+
+        return new EmployeeRegistryPage(
+            result["Items"].AsBsonArray.Select(item => ToRow(item.AsBsonDocument)).ToArray(),
+            Count(result["Total"]),
+            Count(result["Filtered"]));
+    }
+
+    public async Task<IReadOnlyList<PositionHolder>> ListActiveHoldersAsync(
+        Guid tenantId,
+        IReadOnlyCollection<Guid> positionIds,
+        CancellationToken cancellationToken)
+    {
+        var builder = Builders<EmploymentRecord>.Filter;
+        var records = await _employmentRecords
+            .Find(builder.And(
+                builder.Eq(record => record.TenantId, tenantId),
+                builder.Eq(record => record.IsDeleted, false),
+                builder.In(record => record.PositionId, positionIds),
+                OpenEmployment.Filter(),
+                builder.In(record => record.EmploymentStatus, new[] { EmploymentStatuses.Active, EmploymentStatuses.LegacyActive })))
+            .ToListAsync(cancellationToken);
+        if (records.Count == 0)
+        {
+            return [];
         }
 
-        var total = await _employees.CountDocumentsAsync(employeeFilter, cancellationToken: cancellationToken);
         var employees = await _employees
-            .Find(employeeFilter)
-            .Sort(BuildSort(criteria))
-            .Skip((criteria.Page - 1) * criteria.PageSize)
-            .Limit(criteria.PageSize)
+            .Find(Builders<Employee>.Filter.And(
+                Builders<Employee>.Filter.Eq(employee => employee.TenantId, tenantId),
+                Builders<Employee>.Filter.Eq(employee => employee.IsDeleted, false),
+                Builders<Employee>.Filter.In(employee => employee.Id, records.Select(record => record.EmployeeId))))
+            .Project(employee => new { employee.Id, employee.LegalFirstName, employee.LegalMiddleName, employee.LegalLastName })
             .ToListAsync(cancellationToken);
+        var names = employees.ToDictionary(
+            employee => employee.Id,
+            employee => string.Join(
+                ' ',
+                new[] { employee.LegalFirstName, employee.LegalMiddleName, employee.LegalLastName }
+                    .Where(value => !string.IsNullOrWhiteSpace(value))
+                    .Select(value => value!.Trim())));
 
-        if (employees.Count == 0)
+        return records
+            .Where(record => names.ContainsKey(record.EmployeeId))
+            .Select(record => new PositionHolder(record.PositionId, record.EmployeeId, names[record.EmployeeId], record.StartDate))
+            .ToArray();
+    }
+
+    private static long Count(BsonValue counted)
+        => counted.AsBsonArray.Count == 0 ? 0 : counted.AsBsonArray[0]["Count"].ToInt64();
+
+    private static EmployeeRegistryRow ToRow(BsonDocument item)
+        => new(
+            item["Request"].AsBoolean,
+            Guid.Parse(item["_id"].AsString),
+            item["Number"].AsString,
+            item["Name"].AsString,
+            Id(item, "Unit"),
+            Id(item, "Position"),
+            Day(item, "Start"),
+            item["Status"].AsString,
+            item.TryGetValue("Version", out var version) && version.IsNumeric ? version.ToInt32() : 1);
+
+    private static Guid? Id(BsonDocument item, string name)
+        => item.TryGetValue(name, out var value) && value.IsString && Guid.TryParse(value.AsString, out var id) && id != Guid.Empty
+            ? id
+            : null;
+
+    private static DateOnly? Day(BsonDocument item, string name)
+    {
+        if (!item.TryGetValue(name, out var value) || value.IsBsonNull)
         {
-            return new EmployeeRegistrySearchResult([], total);
+            return null;
         }
 
-        var employeeIds = employees.Select(employee => employee.Id).ToArray();
-        var employmentFilter = Builders<EmploymentRecord>.Filter.And(
-            Builders<EmploymentRecord>.Filter.Eq(record => record.TenantId, tenantId),
-            Builders<EmploymentRecord>.Filter.Eq(record => record.IsDeleted, false),
-            Builders<EmploymentRecord>.Filter.In(record => record.EmployeeId, employeeIds));
+        // Read with the same serializer the record was written with.
+        return BsonSerializer.Deserialize<StoredDay>(new BsonDocument(nameof(StoredDay.Value), value)).Value;
+    }
 
-        var employmentRecords = await _employmentRecords
-            .Find(employmentFilter)
-            .ToListAsync(cancellationToken);
-
-        var primaryEmploymentByEmployee = employmentRecords
-            .GroupBy(record => record.EmployeeId)
-            .ToDictionary(
-                group => group.Key,
-                group => group
-                    .OrderByDescending(record => record.StartDate)
-                    .ThenByDescending(record => record.Id)
-                    .First());
-
-        var rows = employees
-            .Select(employee => new EmployeeRegistryEntry(
-                employee,
-                primaryEmploymentByEmployee.TryGetValue(employee.Id, out var employmentRecord) ? employmentRecord : null))
-            .ToArray();
-
-        return new EmployeeRegistrySearchResult(rows, total);
+    private sealed class StoredDay
+    {
+        public DateOnly Value { get; set; }
     }
 
     public async Task<EmployeeDetailRecord?> GetDetailAsync(
@@ -133,102 +178,4 @@ public sealed class EmployeeRepository : IEmployeeRepository
         await _employees.InsertOneAsync(session, employee, cancellationToken: cancellationToken);
         await _employmentRecords.InsertOneAsync(session, employment, cancellationToken: cancellationToken);
     }
-
-    private async Task<FilterDefinition<Employee>?> BuildEmployeeFilterAsync(
-        Guid tenantId,
-        EmployeeRegistrySearchCriteria criteria,
-        CancellationToken cancellationToken)
-    {
-        var builder = Builders<Employee>.Filter;
-        var filters = new List<FilterDefinition<Employee>>
-        {
-            builder.Eq(employee => employee.TenantId, tenantId),
-            builder.Eq(employee => employee.IsDeleted, false)
-        };
-
-        if (!string.IsNullOrWhiteSpace(criteria.Search))
-        {
-            var regex = new BsonRegularExpression(Regex.Escape(criteria.Search), "i");
-            filters.Add(builder.Or(
-                builder.Regex(employee => employee.EmployeeNumber, regex),
-                builder.Regex(employee => employee.LegalFirstName, regex),
-                builder.Regex(employee => employee.LegalMiddleName, regex),
-                builder.Regex(employee => employee.LegalLastName, regex),
-                builder.Regex(employee => employee.PreferredName, regex)));
-        }
-
-        if (!string.IsNullOrWhiteSpace(criteria.EmployeeStatus))
-        {
-            filters.Add(builder.Eq(employee => employee.EmployeeStatus, criteria.EmployeeStatus));
-        }
-
-        if (!string.IsNullOrWhiteSpace(criteria.WorkerType))
-        {
-            filters.Add(builder.Eq(employee => employee.WorkerType, criteria.WorkerType));
-        }
-
-        if (!string.IsNullOrWhiteSpace(criteria.EmploymentType))
-        {
-            filters.Add(builder.Eq(employee => employee.EmploymentType, criteria.EmploymentType));
-        }
-
-        if (criteria.LegalEntityId is { } legalEntityId)
-        {
-            var employmentFilter = Builders<EmploymentRecord>.Filter.And(
-                Builders<EmploymentRecord>.Filter.Eq(record => record.TenantId, tenantId),
-                Builders<EmploymentRecord>.Filter.Eq(record => record.IsDeleted, false),
-                Builders<EmploymentRecord>.Filter.Eq(record => record.LegalEntityId, legalEntityId));
-
-            var employeeIds = await _employmentRecords
-                .Find(employmentFilter)
-                .Project(record => record.EmployeeId)
-                .ToListAsync(cancellationToken);
-
-            if (employeeIds.Count == 0)
-            {
-                return null;
-            }
-
-            filters.Add(builder.In(employee => employee.Id, employeeIds));
-        }
-
-        return builder.And(filters);
-    }
-
-    private static SortDefinition<Employee> BuildSort(EmployeeRegistrySearchCriteria criteria)
-    {
-        var sortBuilder = Builders<Employee>.Sort;
-        return criteria.SortBy.ToLowerInvariant() switch
-        {
-            "employeenumber" => criteria.SortDescending
-                ? sortBuilder.Descending(employee => employee.EmployeeNumber)
-                : sortBuilder.Ascending(employee => employee.EmployeeNumber),
-            "displayname" => criteria.SortDescending
-                ? sortBuilder.Combine(
-                    sortBuilder.Descending(employee => employee.LegalLastName),
-                    sortBuilder.Descending(employee => employee.LegalFirstName))
-                : sortBuilder.Combine(
-                    sortBuilder.Ascending(employee => employee.LegalLastName),
-                    sortBuilder.Ascending(employee => employee.LegalFirstName)),
-            "workertype" => criteria.SortDescending
-                ? sortBuilder.Descending(employee => employee.WorkerType)
-                : sortBuilder.Ascending(employee => employee.WorkerType),
-            "employmenttype" => criteria.SortDescending
-                ? sortBuilder.Descending(employee => employee.EmploymentType)
-                : sortBuilder.Ascending(employee => employee.EmploymentType),
-            "employeestatus" => criteria.SortDescending
-                ? sortBuilder.Descending(employee => employee.EmployeeStatus)
-                : sortBuilder.Ascending(employee => employee.EmployeeStatus),
-            "sensitivitylevel" => criteria.SortDescending
-                ? sortBuilder.Descending(employee => employee.SensitivityLevel)
-                : sortBuilder.Ascending(employee => employee.SensitivityLevel),
-            "hiredate" => criteria.SortDescending
-                ? sortBuilder.Descending(employee => employee.HireDate)
-                : sortBuilder.Ascending(employee => employee.HireDate),
-            _ => criteria.SortDescending
-                ? sortBuilder.Descending(employee => employee.UpdatedAt)
-                : sortBuilder.Ascending(employee => employee.UpdatedAt)
-        };
-    }
-
 }

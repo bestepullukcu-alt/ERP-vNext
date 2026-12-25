@@ -4,31 +4,49 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="EmployeeMasterTitle" xml:space="preserve"><value>Registre des Employes</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>Rechercher les lignes employe du locataire avec des champs de registre securises.</value></data>
-  <data name="ForbiddenState" xml:space="preserve"><value>Vous n'avez pas l'autorisation de rechercher les lignes du registre employe.</value></data>
-  <data name="DependencyError" xml:space="preserve"><value>La dependance du registre employe est indisponible.</value></data>
-  <data name="EmptyState" xml:space="preserve"><value>Aucune ligne du registre employe n'est disponible.</value></data>
-  <data name="FilteredEmptyState" xml:space="preserve"><value>Aucune ligne du registre employe ne correspond aux filtres actuels.</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Chargement du registre employe...</value></data>
-  <data name="NoViewPermission" xml:space="preserve"><value>Aucun acces en lecture</value></data>
-  <data name="EmployeeNumber" xml:space="preserve"><value>No employe</value></data>
-  <data name="DisplayName" xml:space="preserve"><value>Nom affiche</value></data>
-  <data name="WorkerType" xml:space="preserve"><value>Type de travailleur</value></data>
-  <data name="EmploymentType" xml:space="preserve"><value>Type d'emploi</value></data>
-  <data name="SensitivityLevel" xml:space="preserve"><value>Sensibilite</value></data>
-  <data name="LegalEntity" xml:space="preserve"><value>Entite juridique</value></data>
-  <data name="LegalEntityId" xml:space="preserve"><value>ID entite juridique</value></data>
-  <data name="HireDate" xml:space="preserve"><value>Date d'embauche</value></data>
-  <data name="UpdatedAt" xml:space="preserve"><value>Mis a jour</value></data>
   <data name="Actions" xml:space="preserve"><value>Actions</value></data>
-  <data name="QuickView" xml:space="preserve"><value>Apercu rapide</value></data>
-  <data name="StatusDraft" xml:space="preserve"><value>Brouillon</value></data>
+  <data name="EmployeeMasterTitle" xml:space="preserve"><value>Salariés</value></data>
+  <data name="EmployeeNumber" xml:space="preserve"><value>Matricule</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>Aucun salarié pour le moment.</value></data>
+  <data name="ErrorAccessRefused" xml:space="preserve"><value>L’accès à ces informations a été refusé.</value></data>
+  <data name="ErrorBadRequest" xml:space="preserve"><value>La demande n’est pas valide. Modifiez la recherche ou les filtres et réessayez.</value></data>
+  <data name="ErrorDependency" xml:space="preserve"><value>Un service nécessaire à cette page n’a pas répondu. Réessayez plus tard.</value></data>
+  <data name="ErrorForbidden" xml:space="preserve"><value>Vous n’avez pas l’autorisation de consulter ces informations.</value></data>
+  <data name="ErrorGeneric" xml:space="preserve"><value>Les informations n’ont pas pu être lues.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Cet enregistrement est introuvable.</value></data>
+  <data name="ErrorProtectedUnreadable" xml:space="preserve"><value>Un champ protégé de cet enregistrement est illisible. Contactez votre administrateur système.</value></data>
+  <data name="ErrorServer" xml:space="preserve"><value>Une erreur est survenue. Réessayez.</value></data>
+  <data name="ErrorUnauthorized" xml:space="preserve"><value>Votre session est terminée. Reconnectez-vous.</value></data>
+  <data name="ErrorUnavailable" xml:space="preserve"><value>Le service est momentanément inaccessible. Réessayez plus tard.</value></data>
+  <data name="FilteredEmptyState" xml:space="preserve"><value>Aucun enregistrement ne correspond à la recherche ou aux filtres.</value></data>
+  <data name="FullName" xml:space="preserve"><value>Nom complet</value></data>
+  <data name="LoadingState" xml:space="preserve"><value>Chargement…</value></data>
+  <data name="Manager" xml:space="preserve"><value>Responsable</value></data>
+  <data name="NameForbidden" xml:space="preserve"><value>Pas d’autorisation de lire le nom</value></data>
+  <data name="NameNotFound" xml:space="preserve"><value>Introuvable</value></data>
+  <data name="NameRemoved" xml:space="preserve"><value>Supprimé</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Nom illisible</value></data>
+  <data name="NumberOnApproval" xml:space="preserve"><value>Attribué à l’approbation</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>Unité</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Salariés et demandes d’embauche en cours</value></data>
+  <data name="Position" xml:space="preserve"><value>Poste</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Afficher</value></data>
+  <data name="StartDate" xml:space="preserve"><value>Date d’arrivée</value></data>
+  <data name="Status" xml:space="preserve"><value>Statut</value></data>
   <data name="StatusActive" xml:space="preserve"><value>Actif</value></data>
-  <data name="StatusInactive" xml:space="preserve"><value>Inactif</value></data>
-  <data name="WorkerTypeEmployee" xml:space="preserve"><value>Employe</value></data>
-  <data name="WorkerTypeContingent" xml:space="preserve"><value>Travailleur contingent</value></data>
-  <data name="EmploymentTypeFullTime" xml:space="preserve"><value>Temps plein</value></data>
-  <data name="EmploymentTypePartTime" xml:space="preserve"><value>Temps partiel</value></data>
-  <data name="EmploymentTypeFixedTerm" xml:space="preserve"><value>Duree determinee</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>Annulé</value></data>
+  <data name="StatusDraft" xml:space="preserve"><value>Brouillon</value></data>
+  <data name="StatusPendingApproval" xml:space="preserve"><value>En attente d’approbation</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>Arrivée prévue</value></data>
+  <data name="UnitFilterForbidden" xml:space="preserve"><value>Pour filtrer par unité, cette autorisation est nécessaire : platform.organization-units.read</value></data>
+  <data name="UnitFilterUnavailable" xml:space="preserve"><value>La liste des unités n’a pas pu être lue.</value></data>
+  <data name="UnnamedDraft" xml:space="preserve"><value>Brouillon sans nom</value></data>
+  <data name="ViewAll" xml:space="preserve"><value>Tous</value></data>
+  <data name="ViewAwaitingMyApproval" xml:space="preserve"><value>En attente de mon approbation</value></data>
+  <data name="ViewFilter" xml:space="preserve"><value>Vue prédéfinie</value></data>
+  <data name="ViewMyDrafts" xml:space="preserve"><value>Mes brouillons</value></data>
+  <data name="ViewProfile" xml:space="preserve"><value>Ouvrir le profil</value></data>
+  <data name="ViewRequest" xml:space="preserve"><value>Ouvrir le résumé de la demande</value></data>
+  <data name="ViewStartingSoon" xml:space="preserve"><value>Arrivées prochaines</value></data>
+  <data name="NoManager" xml:space="preserve"><value>Aucun responsable</value></data>
 </root>

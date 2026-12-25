@@ -3162,4 +3162,28 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Vérifiez le statut du brouillon avant de choisir une action. Le triage et l’orientation ne sont pas encore disponibles.</value>
   </data>
+  <data name="Help.EMPLOYEEMASTER.Purpose" xml:space="preserve">
+    <value>Retrouvez les salariés et les demandes d’embauche en cours, puis ouvrez le profil ou le résumé de l’un d’eux.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Audience" xml:space="preserve">
+    <value>Le personnel RH autorisé à consulter les dossiers des salariés de toute l’entreprise.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1Title" xml:space="preserve">
+    <value>Trouver l’enregistrement</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1" xml:space="preserve">
+    <value>Saisissez un nom ou un matricule dans la zone de recherche.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2Title" xml:space="preserve">
+    <value>Affiner la liste</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2" xml:space="preserve">
+    <value>Utilisez le bouton de filtre pour choisir une vue prédéfinie, un statut ou une unité.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3Title" xml:space="preserve">
+    <value>Ouvrir l’enregistrement</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
+    <value>Le bouton en fin de ligne ouvre le profil d’un salarié ou le résumé d’une demande.</value>
+  </data>
 </root>

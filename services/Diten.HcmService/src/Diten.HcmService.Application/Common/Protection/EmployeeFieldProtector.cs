@@ -113,6 +113,11 @@ public sealed class EmployeeFieldProtector(IEmployeeProtectionKeyRing keyRing) :
 
     private string Decrypt(EmployeeProtectedRecord record, string field, string? keyVersion, string sealedValue)
     {
+        if (UnreadableStoredText.IsMarker(keyVersion))
+        {
+            throw Unreadable(record, field, null, EmployeeProtectedFieldUnreadableException.MalformedValue);
+        }
+
         var key = keyRing.Keys.FindEncryptionKey(keyVersion)
             ?? throw Unreadable(record, field, keyVersion, EmployeeProtectedFieldUnreadableException.UnknownKeyVersion);
 

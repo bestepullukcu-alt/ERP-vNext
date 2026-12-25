@@ -1,175 +1,78 @@
 /**
- * MOD-0251 Employee Detail Read-Only Page Script
- * Diten ERP vNext - HCM/Employees/{employeeId}
+ * MOD-0251 Employee profile (read only): /HCM/Employees/Details/{id}
  */
 'use strict';
 
 window.HcmEmployeeDetail = (function () {
-    let L = window.L10n || {};
-
     const page = document.getElementById('hcm-employee-detail-page');
-    const apiBase = page?.getAttribute('data-api-base') || '/HCM/Employees/api';
-    const employeeId = page?.getAttribute('data-employee-id') || '';
-    const canView = page?.getAttribute('data-can-view') === 'true';
-
-    const syncL10n = () => {
-        const current = window.L10n;
-        if (current && typeof current === 'object' && Object.keys(current).length) {
-            L = current;
-        }
-    };
-
-    const getAuthHeaders = () => window.DitenDataTable?.getAuthHeaders?.() || { 'X-Requested-With': 'XMLHttpRequest' };
-    const field = (name) => page?.querySelector(`[data-field="${name}"]`) || null;
-    const setText = (name, value) => {
-        const element = field(name);
-        if (!element) return;
-        element.textContent = normalizeDisplay(value);
-    };
+    const U = window.HcmEmployeeUi;
+    const L = () => window.L10n || {};
+    const getAuthHeaders = () => window.DitenDataTable?.getAuthHeaders?.() || {};
+    const api = () => `/HCM/Employees/api/${encodeURIComponent(page.getAttribute('data-employee-id') || '')}`;
     const show = (id, visible) => document.getElementById(id)?.classList.toggle('d-none', !visible);
-    const setError = (message) => {
-        const error = document.getElementById('hcm-detail-error');
-        if (!error) return;
-        error.textContent = message || '';
-        error.classList.toggle('d-none', !message);
+
+    const fail = (message) => {
+        const box = document.getElementById('hcm-detail-error');
+        if (box) box.textContent = message;
+        show('hcm-detail-error', true);
+        show('hcm-detail-loading', false);
+        show('hcm-detail-content', false);
     };
 
-    const normalizeDisplay = (value) => {
-        if (value === null || value === undefined || value === '') {
-            return L.EmptyValue || '';
-        }
-        return String(value);
+    // Not entered, hidden by permission and unreadable are three different things; the last one fails the whole read.
+    const sensitive = (detail, value, format) => {
+        if (detail.sensitiveHidden || !detail.sensitive) return L().HiddenByPermission || '';
+        return U.entered(format ? format(value) : value);
     };
 
-    const formatDate = (value) => value ? new Date(value).toLocaleDateString() : normalizeDisplay('');
-    const formatDateTime = (value) => value ? new Date(value).toLocaleString() : normalizeDisplay('');
-    const unwrap = (json) => json?.data || json?.Data || json || {};
-    const classifyStatus = (status) => {
-        if (status === 401 || status === 403) return L.ForbiddenState || 'Permission denied.';
-        if (status === 404) return L.NotFoundState || 'Employee not found.';
-        if (status >= 500) return L.DependencyError || 'Dependency unavailable.';
-        return L.ErrorOccurred || 'Request failed.';
+    const render = (detail) => {
+        const set = (name, value) => U.setText(page, name, value);
+        set('fullName', detail.fullName || '');
+        set('employeeNumber', detail.employeeNumber || '');
+        set('status', U.statusText(detail.status));
+        set('legalEntity', U.named(detail.legalEntity));
+        set('startDate', U.entered(U.formatDate(detail.startDate)));
+        set('workerType', U.coded('workerType', detail.workerType));
+        set('firstName', U.entered(detail.firstName));
+        set('middleName', U.entered(detail.middleName));
+        set('lastName', U.entered(detail.lastName));
+        set('dateOfBirth', sensitive(detail, detail.sensitive?.dateOfBirth, U.formatDate));
+        set('workEmail', U.entered(detail.workEmail));
+        set('organizationUnit', U.directoryName('organizationUnit', detail.organizationUnit));
+        set('position', U.directoryName('position', detail.position));
+        set('manager', U.managerName(detail.manager));
+        set('contractType', U.coded('contractType', detail.contractType));
+        set('contractEndDate', U.entered(U.formatDate(detail.contractEndDate)));
+        set('workMode', U.coded('workMode', detail.workMode));
+        set('probationEndDate', U.entered(U.formatDate(detail.probationEndDate)));
+        set('firstHireDate', U.entered(U.formatDate(detail.firstHireDate)));
+        set('personalEmail', sensitive(detail, detail.sensitive?.personalEmail));
+        set('mobilePhone', sensitive(detail, detail.sensitive?.mobilePhone));
     };
 
-    const buildDisplayName = (detail) => {
-        const legal = detail?.legalProfile || detail?.LegalProfile || {};
-        return normalizeDisplay(legal.preferredName || legal.PreferredName || [
-            legal.legalFirstName || legal.LegalFirstName,
-            legal.legalMiddleName || legal.LegalMiddleName,
-            legal.legalLastName || legal.LegalLastName
-        ].filter(Boolean).join(' '));
-    };
-
-    const renderLegalProfile = (detail) => {
-        const legal = detail.legalProfile || detail.LegalProfile || {};
-        setText('legalFirstName', legal.legalFirstName || legal.LegalFirstName);
-        setText('legalMiddleName', legal.legalMiddleName || legal.LegalMiddleName);
-        setText('legalLastName', legal.legalLastName || legal.LegalLastName);
-        setText('preferredName', legal.preferredName || legal.PreferredName);
-        setText('nationalityCode', legal.nationalityCode || legal.NationalityCode);
-        setText('workEmail', legal.workEmail || legal.WorkEmail);
-        setText(
-            'sensitiveFieldsMasked',
-            (detail.sensitiveFieldsMasked ?? detail.SensitiveFieldsMasked) === true
-                ? L.SensitiveFieldsMasked
-                : L.SensitiveFieldsSafeOnly);
-        setText(
-            'governmentIdentifierPresent',
-            (legal.governmentIdentifierPresent ?? legal.GovernmentIdentifierPresent) === true
-                ? L.GovernmentIdentifierPresentMasked
-                : L.GovernmentIdentifierAbsent);
-    };
-
-    const renderEmploymentRecords = (detail) => {
-        const body = document.getElementById('hcm-employment-records-body');
-        const empty = document.getElementById('hcm-employment-records-empty');
-        if (!body) return;
-
-        const records = detail.employmentRecords || detail.EmploymentRecords || [];
-        body.innerHTML = '';
-        empty?.classList.toggle('d-none', records.length > 0);
-
-        records.forEach((record) => {
-            const row = document.createElement('tr');
-            const values = [
-                record.legalEntityId || record.LegalEntityId,
-                record.organizationUnitId || record.OrganizationUnitId,
-                record.positionId || record.PositionId,
-                record.startDate || record.StartDate,
-                record.endDate || record.EndDate,
-                record.contractType || record.ContractType,
-                record.employmentStatus || record.EmploymentStatus,
-                record.approvalStatus || record.ApprovalStatus
-            ];
-
-            values.forEach((value, index) => {
-                const cell = document.createElement('td');
-                cell.textContent = index === 3 || index === 4 ? formatDate(value) : normalizeDisplay(value);
-                if (index < 3) cell.classList.add('text-break');
-                row.appendChild(cell);
-            });
-
-            body.appendChild(row);
-        });
-    };
-
-    const renderDetail = (detail) => {
-        setText('employeeNumber', detail.employeeNumber || detail.EmployeeNumber);
-        setText('displayName', buildDisplayName(detail));
-        setText('employeeStatus', detail.employeeStatus || detail.EmployeeStatus);
-        setText('sensitivityLevel', detail.sensitivityLevel || detail.SensitivityLevel);
-        setText('personId', detail.personId || detail.PersonId);
-        setText('version', detail.version ?? detail.Version);
-        setText('etag', detail.etag || detail.ETag);
-        setText('updatedAt', formatDateTime(detail.updatedAt || detail.UpdatedAt));
-        renderLegalProfile(detail);
-        renderEmploymentRecords(detail);
-    };
-
-    const loadDetail = async () => {
-        if (!page) return;
-        syncL10n();
-
-        if (!canView) {
-            show('hcm-detail-loading', false);
-            show('hcm-detail-content', false);
+    const load = async () => {
+        if (!page || !U) return;
+        let status = 0;
+        let payload = null;
+        try {
+            const response = await fetch(api(), { method: 'GET', headers: getAuthHeaders() });
+            status = response.status;
+            payload = U.parse(await response.text());
+            if (!response.ok || !payload?.data) throw new Error('profile');
+        } catch (error) {
+            fail(U.errorText(status, payload));
             return;
         }
 
-        try {
-            const response = await fetch(`${apiBase}/${encodeURIComponent(employeeId)}`, {
-                method: 'GET',
-                headers: getAuthHeaders()
-            });
-            const text = await response.text();
-            const json = text ? JSON.parse(text) : {};
-            if (!response.ok) {
-                setError(classifyStatus(response.status));
-                show('hcm-detail-loading', false);
-                show('hcm-detail-content', false);
-                return;
-            }
+        render(payload.data);
+        show('hcm-detail-loading', false);
+        show('hcm-detail-content', true);
 
-            renderDetail(unwrap(json));
-            setError('');
-            show('hcm-detail-loading', false);
-            show('hcm-detail-content', true);
-        } catch (error) {
-            console.error('[EmployeeMasterDetail] Detail load failed.', error);
-            setError(L.DependencyError || L.ErrorOccurred || '');
-            show('hcm-detail-loading', false);
-            show('hcm-detail-content', false);
-        }
+        const historyRoot = document.querySelector('#hcm-tab-history [data-history]');
+        if (historyRoot) U.history(historyRoot, `${api()}/history`, getAuthHeaders).load();
     };
 
-    document.addEventListener('DOMContentLoaded', loadDetail);
+    document.addEventListener('DOMContentLoaded', load);
 
-    return {
-        _test: {
-            buildDisplayName,
-            classifyStatus,
-            normalizeDisplay,
-            unwrap
-        }
-    };
+    return { load: load };
 })();

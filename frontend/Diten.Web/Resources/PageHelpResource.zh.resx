@@ -3162,4 +3162,28 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>选择操作前，请检查草稿状态。目前尚不能执行分诊和转交操作。</value>
   </data>
+  <data name="Help.EMPLOYEEMASTER.Purpose" xml:space="preserve">
+    <value>查找员工和进行中的入职申请，并打开其中某条的档案或申请摘要。</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Audience" xml:space="preserve">
+    <value>有权查看全公司员工记录的人力资源人员。</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1Title" xml:space="preserve">
+    <value>查找记录</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1" xml:space="preserve">
+    <value>在搜索框中输入姓名或员工编号。</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2Title" xml:space="preserve">
+    <value>缩小范围</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2" xml:space="preserve">
+    <value>使用筛选按钮选择预设视图、状态或部门。</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3Title" xml:space="preserve">
+    <value>打开记录</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
+    <value>行末按钮打开员工档案或申请摘要。</value>
+  </data>
 </root>

@@ -39,6 +39,10 @@ public sealed class EmployeeDraftSession : EntityBase
 
     public Guid? LinkedPersonId { get; set; }
 
+    // Set when the request is sent for approval; a draft that was never sent has neither.
+    public DateTimeOffset? SubmittedAtUtc { get; set; }
+    public List<Guid>? CandidateUserIds { get; set; }
+
     public string? SourceContext { get; set; }
     public string? ClientReference { get; set; }
     public string CreateIdempotencyKeyHash { get; set; } = string.Empty;

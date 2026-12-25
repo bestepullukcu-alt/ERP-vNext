@@ -1,32 +1,33 @@
 @using Diten.Web.Views.HCM.Employees
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<EmployeeMasterIndex> Localizer
-@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 @{
     ViewData["Title"] = Localizer["EmployeeMasterTitle"].Value;
     Layout = "_LayoutTenantShell";
-    var canSearch = (ViewData["CanSearchEmployees"] as bool?) == true;
     var canView = (ViewData["CanViewEmployees"] as bool?) == true;
+}
+
+@* UAS-001 / F-15 — the keys are the controller's; the page's skeleton is drawn only after them. *@
+@if (!Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.search")
+     || !Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.read-tenant-wide"))
+{
+    <partial name="_AccessDenied" model="@Localizer["EmployeeMasterTitle"].Value" />
+    return;
 }
 
 @* Contract marker: <partial name="_Filter" /> *@
 <partial name="~/Views/HCM/Employees/_Filter.cshtml" />
 
-<div id="hcm-employee-registry-page"
-     data-api-base="/HCM/Employees/api"
-     data-can-search="@canSearch.ToString().ToLowerInvariant()"
-     data-can-view="@canView.ToString().ToLowerInvariant()">
+<div id="hcm-employee-registry-page" data-can-view="@canView.ToString().ToLowerInvariant()">
     <div class="mb-3">
         <h5 class="mb-0">@Localizer["EmployeeMasterTitle"]</h5>
         <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
     </div>
 
-    <div id="hcm-registry-forbidden" class="alert alert-warning @(canSearch ? "d-none" : "")" role="alert">
-        @Localizer["ForbiddenState"]
-    </div>
-
     <div id="hcm-registry-error" class="alert alert-danger d-none" role="alert"></div>
+    <div id="hcm-directory-message" class="alert alert-warning d-none" role="status"></div>
 
+    @* Contract markers are rendered by _DataTable.cshtml: <partial name="_TableSkeleton" /> (id="skeleton-loader"), <table id="dt-employees" data-dt-standard="v2"> *@
     <partial name="~/Views/HCM/Employees/_DataTable.cshtml" />
 </div>
 
@@ -34,5 +35,6 @@
     @* Contract marker: <partial name="_IndexL10n" /> *@
     <partial name="~/Views/HCM/Employees/_IndexL10n.cshtml" />
     <script src="~/assets/js/HCM/Employees/index.l10n.js" asp-append-version="true"></script>
+    <script src="~/assets/js/HCM/Employees/employee-ui.js" asp-append-version="true"></script>
     <script src="~/assets/js/HCM/Employees/index.js" asp-append-version="true"></script>
 }

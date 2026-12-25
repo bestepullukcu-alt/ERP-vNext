@@ -50,7 +50,7 @@ public sealed class PersonalDataLeakTests(HcmReplicaSetFixture mongo) : IAsyncLi
     [Fact]
     public async Task A_name_that_was_searched_is_not_in_the_log()
     {
-        var answer = await _service.Caller(_tenant, null, "mod0251.employee.search").GetAsync("/api/v1/hcm/employees?search=Yapayad");
+        var answer = await _service.Caller(_tenant, null, "mod0251.employee.search", "mod0251.employee.read-tenant-wide").GetAsync("/api/v1/hcm/employees?search=Yapayad");
 
         Assert.Equal(HttpStatusCode.OK, answer.Status);
         AssertHoldsNoValue(_service.Logs.Text);

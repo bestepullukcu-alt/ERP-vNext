@@ -104,7 +104,7 @@ builder.Services
 
 builder.Services.AddAuthorization();
 builder.Services
-    .AddControllers()
+    .AddControllers(options => options.Filters.Add<TenantWideAccessFilter>())
     .ConfigureApiBehaviorOptions(options =>
         // A body that cannot be read never reaches a validator. The framework's own answer repeats the parser's text.
         options.InvalidModelStateResponseFactory = _ => new BadRequestObjectResult(

@@ -3162,4 +3162,28 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>راجع حالة المسودة قبل اختيار إجراء. الفرز والتوجيه غير متاحين بعد.</value>
   </data>
+  <data name="Help.EMPLOYEEMASTER.Purpose" xml:space="preserve">
+    <value>ابحث عن الموظفين وطلبات التوظيف المفتوحة، وافتح ملف أحدهم أو ملخص طلبه.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Audience" xml:space="preserve">
+    <value>موظفو الموارد البشرية المخوّلون بقراءة سجلات الموظفين على مستوى الشركة.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1Title" xml:space="preserve">
+    <value>العثور على السجل</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1" xml:space="preserve">
+    <value>اكتب اسماً أو رقم موظف في مربع البحث.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2Title" xml:space="preserve">
+    <value>تضييق القائمة</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2" xml:space="preserve">
+    <value>استخدم زر التصفية لاختيار عرض جاهز أو حالة أو وحدة.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3Title" xml:space="preserve">
+    <value>فتح السجل</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
+    <value>يفتح الزر في نهاية الصف ملف الموظف أو ملخص الطلب.</value>
+  </data>
 </root>

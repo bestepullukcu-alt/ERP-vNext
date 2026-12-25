@@ -14,7 +14,8 @@ public sealed class PublishedEndpointsTests(HcmReplicaSetFixture mongo) : IAsync
 {
     private static readonly string[] AllPermissions =
     [
-        HcmDrafts.DraftPermission, HcmDrafts.SubmitPermission, "mod0251.employee.search", "mod0251.employee.view"
+        HcmDrafts.DraftPermission, HcmDrafts.SubmitPermission, "mod0251.employee.search", "mod0251.employee.view",
+        "mod0251.employee.view_status_history"
     ];
 
     private readonly HcmApiFactory _service = new(mongo.ConnectionString, "hcm_published_endpoints");
@@ -34,7 +35,10 @@ public sealed class PublishedEndpointsTests(HcmReplicaSetFixture mongo) : IAsync
             [
                 "GET /api/v1/hcm/employees",
                 "GET /api/v1/hcm/employees/drafts/{draftSessionId:guid}",
+                "GET /api/v1/hcm/employees/drafts/{draftSessionId:guid}/history",
+                "GET /api/v1/hcm/employees/drafts/{draftSessionId:guid}/summary",
                 "GET /api/v1/hcm/employees/{employeeId:guid}",
+                "GET /api/v1/hcm/employees/{employeeId:guid}/history",
                 "PATCH /api/v1/hcm/employees/drafts/{draftSessionId:guid}",
                 "POST /api/v1/hcm/employees/drafts",
                 "POST /api/v1/hcm/employees/drafts/{draftSessionId:guid}/submit"

@@ -20,6 +20,7 @@ internal static class HcmIndexes
                 // Drafts written before they had an owner can hold the same key twice; they are outside this rule.
                 Unique("ux_draft_owner_create_key", new BsonDocument("OwnerUserId", IsText()), "TenantId", "OwnerUserId", "CreateIdempotencyKeyHash"),
                 Unique("ux_draft_open_person", new BsonDocument { { "LinkedPersonId", IsText() }, { "IsOpen", true } }, "TenantId", "LinkedPersonId"),
+                ListInTurkish("ix_draft_list_tr"),
                 Search("ix_draft_status_owner", "TenantId", "RequestStatus", "OwnerUserId"),
                 Search("ix_draft_work_email", "TenantId", "WorkEmail"),
                 Search("ix_draft_date_of_birth_digest", "TenantId", "Protected.DateOfBirthDigest"),
@@ -29,6 +30,7 @@ internal static class HcmIndexes
             [HcmCollections.Employees] =
             [
                 Unique("ux_employee_number", null, "TenantId", "EmployeeNumber"),
+                ListInTurkish("ix_employee_list_tr"),
                 Search("ix_employee_work_email", "TenantId", "WorkEmail"),
                 Search("ix_employee_date_of_birth_digest", "TenantId", "Protected.DateOfBirthDigest"),
                 Search("ix_employee_personal_email_digest", "TenantId", "Protected.PersonalEmailDigest"),
@@ -38,18 +40,29 @@ internal static class HcmIndexes
             [
                 Unique("ux_employment_open_employee", new BsonDocument("IsOpen", true), "TenantId", "EmployeeId"),
                 Unique("ux_employment_open_position", new BsonDocument("IsOpen", true), "TenantId", "PositionId"),
+                ListInTurkish("ix_employment_list_tr"),
                 Search("ix_employment_status_start", "TenantId", "EmploymentStatus", "StartDate"),
                 Search("ix_employment_organization_unit", "TenantId", "OrganizationUnitId")
             ],
             [HcmCollections.ChangeHistory] =
             [
-                Search("ix_history_key_version", "TenantId", "EncryptionKeyVersion")
+                Search("ix_history_key_version", "TenantId", "EncryptionKeyVersion"),
+                // The time is stored as ticks and offset, and the history is read by the ticks.
+                Search("ix_history_employee_time", "TenantId", "EmployeeId", "OccurredAtUtc.0"),
+                Search("ix_history_draft_time", "TenantId", "DraftSessionId", "OccurredAtUtc.0")
             ],
             [HcmCollections.ProtectionKeys] =
             [
                 Unique("ux_protection_key_kind_version", null, "KeyKind", "KeyVersion")
             ]
         };
+
+    /// <summary>
+    /// The list sorted by name runs in the Turkish collation as a whole, and only an index of the same collation can serve
+    /// its conditions on text; without one, every tenant's records would be read.
+    /// </summary>
+    private static CreateIndexModel<BsonDocument> ListInTurkish(string name)
+        => new(Keys(["TenantId", "IsDeleted"]), new CreateIndexOptions<BsonDocument> { Name = name, Collation = new Collation("tr") });
 
     private static BsonDocument IsText() => new("$type", "string");
 

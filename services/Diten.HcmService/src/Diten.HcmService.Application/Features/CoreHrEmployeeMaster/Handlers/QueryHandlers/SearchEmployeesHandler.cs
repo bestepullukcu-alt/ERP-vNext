@@ -7,115 +7,83 @@ using MediatR;
 
 namespace Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Handlers.QueryHandlers;
 
-public sealed class SearchEmployeesHandler : IRequestHandler<SearchEmployeesQuery, Response<EmployeeRegistrySearchResponse>>
+public sealed class SearchEmployeesHandler(
+    ITenantContext tenantContext,
+    IUserContext userContext,
+    IEmployeeRepository repository,
+    IDirectoryClient directory) : IRequestHandler<SearchEmployeesQuery, Response<EmployeeRegistrySearchResponse>>
 {
-    private const int DefaultPageSize = 20;
-    private const int MaxPageSize = 100;
+    /// <summary>The sort names a request may carry; the units, positions and managers are not stored here and are not sorted.</summary>
+    public static readonly IReadOnlyDictionary<string, EmployeeRegistryOrder> Orders =
+        new Dictionary<string, EmployeeRegistryOrder>(StringComparer.Ordinal)
+        {
+            ["fullName"] = EmployeeRegistryOrder.FullName,
+            ["employeeNumber"] = EmployeeRegistryOrder.EmployeeNumber,
+            ["startDate"] = EmployeeRegistryOrder.StartDate,
+            ["status"] = EmployeeRegistryOrder.Status
+        };
 
-    private static readonly HashSet<string> AllowedSortFields = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "employeeNumber",
-        "displayName",
-        "workerType",
-        "employmentType",
-        "employeeStatus",
-        "sensitivityLevel",
-        "hireDate",
-        "updatedAt"
-    };
-
-    private readonly ITenantContext _tenantContext;
-    private readonly IEmployeeRepository _repository;
-
-    public SearchEmployeesHandler(ITenantContext tenantContext, IEmployeeRepository repository)
-    {
-        _tenantContext = tenantContext;
-        _repository = repository;
-    }
+    public static readonly IReadOnlyDictionary<string, EmployeeRegistryView> Views =
+        new Dictionary<string, EmployeeRegistryView>(StringComparer.Ordinal)
+        {
+            ["all"] = EmployeeRegistryView.All,
+            ["drafts"] = EmployeeRegistryView.MyDrafts,
+            ["approval"] = EmployeeRegistryView.AwaitingMyApproval,
+            ["startingSoon"] = EmployeeRegistryView.StartingSoon
+        };
 
     public async Task<Response<EmployeeRegistrySearchResponse>> Handle(SearchEmployeesQuery request, CancellationToken cancellationToken)
     {
-        if (!EmployeeDraftHandlerHelpers.TryGetTenantId(_tenantContext, out var tenantId))
+        if (!EmployeeDraftHandlerHelpers.TryGetCaller(tenantContext, userContext, out var tenantId, out var userId))
         {
-            return EmployeeDraftHandlerHelpers.MissingTenant<EmployeeRegistrySearchResponse>();
+            return EmployeeDraftHandlerHelpers.MissingCaller<EmployeeRegistrySearchResponse>();
         }
 
-        var page = Math.Max(1, request.Page);
-        var pageSize = Math.Clamp(request.PageSize <= 0 ? DefaultPageSize : request.PageSize, 1, MaxPageSize);
-        var sortBy = AllowedSortFields.Contains(request.SortBy ?? string.Empty)
-            ? request.SortBy!
-            : "updatedAt";
-        var sortDescending = !string.Equals(request.SortDirection, "asc", StringComparison.OrdinalIgnoreCase);
-
-        var result = await _repository.SearchRegistryAsync(
+        var page = await repository.SearchRegistryAsync(
             tenantId,
-            new EmployeeRegistrySearchCriteria(
-                Normalize(request.Search),
-                Normalize(request.EmployeeStatus),
-                Normalize(request.WorkerType),
-                Normalize(request.EmploymentType),
-                request.LegalEntityId,
-                page,
-                pageSize,
-                sortBy,
-                sortDescending),
+            new EmployeeRegistryCriteria(
+                string.IsNullOrWhiteSpace(request.Search) ? null : request.Search.Trim(),
+                request.Statuses,
+                request.OrganizationUnitIds,
+                string.IsNullOrEmpty(request.View) ? EmployeeRegistryView.All : Views[request.View],
+                userId,
+                request.Start,
+                request.Length,
+                string.IsNullOrEmpty(request.OrderBy) ? EmployeeRegistryOrder.FullName : Orders[request.OrderBy],
+                request.OrderDir == "desc"),
             cancellationToken);
 
-        var rows = result.Items
-            .Select(entry => ToRow(entry.Employee, entry.PrimaryEmploymentRecord, request.ActionPermissions))
+        // At most one read of each directory for the whole page, both at once: an outage is waited for once.
+        var unitsRead = directory.ReadOrganizationUnitsAsync(cancellationToken);
+        var positionsRead = directory.ReadPositionsAsync(cancellationToken);
+        await Task.WhenAll(unitsRead, positionsRead);
+        var units = await unitsRead;
+        var positions = await positionsRead;
+        var managers = await EmployeeManagerResolver.ResolveAsync(
+            tenantId,
+            page.Items.Select(row => new EmployeeManagerResolver.Subject(row.Id, row.PositionId, row.IsRequest ? null : row.Id)).ToArray(),
+            positions,
+            repository,
+            cancellationToken);
+
+        var rows = page.Items
+            .Select(row => new EmployeeRegistryRowResponse(
+                row.IsRequest ? EmployeeRegistryRowResponse.RequestKind : EmployeeRegistryRowResponse.EmployeeKind,
+                row.Id,
+                row.EmployeeNumber,
+                row.FullName,
+                EmployeeDirectoryNames.OfUnit(units, row.OrganizationUnitId),
+                EmployeeDirectoryNames.OfPosition(positions, row.PositionId),
+                managers[row.Id],
+                row.StartDate,
+                row.Status,
+                EntityBase.CreateETag(row.Version)))
             .ToArray();
 
         return Response<EmployeeRegistrySearchResponse>.Success(new EmployeeRegistrySearchResponse(
             rows,
-            page,
-            pageSize,
-            result.TotalCount));
+            page.Total,
+            page.FilteredTotal,
+            new DirectoryStates(units.State, positions.State)));
     }
-
-    private static EmployeeRegistryRowResponse ToRow(
-        Employee employee,
-        EmploymentRecord? employmentRecord,
-        EmployeeRegistryActionPermissions actions)
-    {
-        var legalEntityId = employmentRecord?.LegalEntityId ?? Guid.Empty;
-        return new EmployeeRegistryRowResponse(
-            employee.Id,
-            employee.EmployeeNumber,
-            employee.PersonId,
-            BuildDisplayName(employee),
-            employee.WorkerType ?? string.Empty,
-            employee.EmploymentType ?? string.Empty,
-            legalEntityId,
-            legalEntityId == Guid.Empty ? string.Empty : legalEntityId.ToString("D"),
-            employee.EmployeeStatus ?? string.Empty,
-            employee.SensitivityLevel,
-            employee.HireDate,
-            employee.UpdatedAt,
-            employee.Version,
-            employee.ETag,
-            new EmployeeRowActions(
-                actions.CanView,
-                actions.CanEditLegal,
-                actions.CanEditEmployment,
-                actions.CanChangeStatus,
-                actions.CanAttachEvidence,
-                actions.CanExport));
-    }
-
-    private static string BuildDisplayName(Employee employee)
-    {
-        if (!string.IsNullOrWhiteSpace(employee.PreferredName))
-        {
-            return employee.PreferredName.Trim();
-        }
-
-        return string.Join(
-            ' ',
-            new[] { employee.LegalFirstName, employee.LegalMiddleName, employee.LegalLastName }
-                .Where(value => !string.IsNullOrWhiteSpace(value))
-                .Select(value => value!.Trim()));
-    }
-
-    private static string? Normalize(string? value)
-        => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }

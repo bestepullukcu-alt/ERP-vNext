@@ -64,7 +64,11 @@ const GATED = {
   "MasterDataManagement/GlobalProducts/Index.cshtml": "mdm.global-products.read",
   "MasterDataManagement/FinishedGoods/Index.cshtml": "mdm.finished-goods.read",
   "MasterDataManagement/Gskus/Index.cshtml": "mdm.gskus.read",
-  "MasterDataManagement/Lskus/Index.cshtml": "mdm.lskus.read"
+  "MasterDataManagement/Lskus/Index.cshtml": "mdm.lskus.read",
+  // MOD-0251 DL-2 - the employee screens; each also asks mod0251.employee.read-tenant-wide (hcm-employee-*.test.js).
+  "HCM/Employees/Index.cshtml": "mod0251.employee.search",
+  "HCM/Employees/Details.cshtml": "mod0251.employee.view",
+  "HCM/Employees/Request.cshtml": "mod0251.employee.view"
 };
 
 /*

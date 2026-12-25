@@ -44,22 +44,34 @@ public sealed class EmployeeLegacyFieldsTests(HcmReplicaSetFixture mongo) : IAsy
             { "ETag", "\"1\"" },
             { "IsDeleted", false }
         });
+        // Its employment is of the older form too: no open mark, and a lower-case state.
+        await Db.GetCollection<BsonDocument>(HcmCollections.EmploymentRecords).InsertOneAsync(new BsonDocument
+        {
+            { "_id", Guid.NewGuid().ToString("D") },
+            { "TenantId", _tenant.ToString("D") },
+            { "EmployeeId", id.ToString("D") },
+            { "PositionId", Guid.NewGuid().ToString("D") },
+            { "ContractType", "permanent" },
+            { "EmploymentStatus", "active" },
+            { "Version", 1 },
+            { "IsDeleted", false }
+        });
         await AddTodayAsync();
 
         var all = await caller.GetAsync(Path);
-        var active = await caller.GetAsync($"{Path}?employeeStatus=active");
+        var active = await caller.GetAsync($"{Path}?status=Active");
         var profile = await caller.GetAsync($"{Path}/{id:D}");
 
-        Assert.Equal(2, all.Data.GetProperty("totalCount").GetInt32());
+        Assert.Equal(2, all.Data.GetProperty("total").GetInt32());
         var row = Assert.Single(active.Data.GetProperty("items").EnumerateArray());
         Assert.Equal("E-ESKI", row.GetProperty("employeeNumber").GetString());
-        Assert.Equal("active", row.GetProperty("employeeStatus").GetString());
+        Assert.Equal("Active", row.GetProperty("status").GetString());
         Assert.Equal(HttpStatusCode.OK, profile.Status);
-        Assert.Equal("active", profile.Data.GetProperty("employeeStatus").GetString());
+        Assert.Equal("Active", profile.Data.GetProperty("status").GetString());
     }
 
     [Fact]
-    public async Task A_new_employee_has_none_of_them_and_its_state_is_empty_in_the_list_and_the_profile()
+    public async Task A_new_employee_has_none_of_them_and_its_state_is_that_of_the_employment()
     {
         var caller = Caller();
         var employee = await AddTodayAsync();
@@ -67,9 +79,13 @@ public sealed class EmployeeLegacyFieldsTests(HcmReplicaSetFixture mongo) : IAsy
         var stored = (await Db.DocumentAsync(HcmCollections.Employees, employee.Id))!;
         Assert.All(LegacyFields, field => Assert.False(stored.Contains(field), field));
 
+        // The state and the date of a new employee are those of the employment.
         var row = Assert.Single((await caller.GetAsync(Path)).Data.GetProperty("items").EnumerateArray());
-        Assert.Equal(string.Empty, row.GetProperty("employeeStatus").GetString());
-        Assert.Equal(string.Empty, (await caller.GetAsync($"{Path}/{employee.Id:D}")).Data.GetProperty("employeeStatus").GetString());
+        Assert.Equal("PendingStart", row.GetProperty("status").GetString());
+        Assert.Equal("2027-01-01", row.GetProperty("startDate").GetString());
+        var profile = (await caller.GetAsync($"{Path}/{employee.Id:D}")).Data;
+        Assert.Equal("PendingStart", profile.GetProperty("status").GetString());
+        Assert.Equal("2027-01-01", profile.GetProperty("startDate").GetString());
     }
 
     [Fact]
@@ -100,7 +116,8 @@ public sealed class EmployeeLegacyFieldsTests(HcmReplicaSetFixture mongo) : IAsy
 
     private IMongoDatabase Db => mongo.Client.GetDatabase(Database);
 
-    private HcmCaller Caller() => _service.Caller(_tenant, null, "mod0251.employee.search", "mod0251.employee.view");
+    private HcmCaller Caller()
+        => _service.Caller(_tenant, null, "mod0251.employee.search", "mod0251.employee.view", "mod0251.employee.read-tenant-wide");
 
     private async Task<Employee> AddTodayAsync()
     {

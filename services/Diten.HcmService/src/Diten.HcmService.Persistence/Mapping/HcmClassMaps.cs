@@ -29,6 +29,8 @@ internal static class HcmClassMaps
             Map<EntityBase>(map => map.MapIdMember(entity => entity.Id));
             Map<EmployeeDraftSession>(map =>
             {
+                map.GetMemberMap(draft => draft.SubmittedAtUtc).SetIgnoreIfNull(true);
+                map.GetMemberMap(draft => draft.CandidateUserIds).SetIgnoreIfNull(true);
                 map.UnmapMember(draft => draft.DateOfBirth);
                 map.UnmapMember(draft => draft.PersonalEmail);
                 map.UnmapMember(draft => draft.MobilePhone);
@@ -46,10 +48,18 @@ internal static class HcmClassMaps
                 map.GetMemberMap(employee => employee.HireDate).SetIgnoreIfNull(true);
                 map.GetMemberMap(employee => employee.TerminationDate).SetIgnoreIfNull(true);
             });
-            Map<EmployeeProtectedFields>();
+            // A value here that is not text must not stop the record from being read; see ProtectedTextSerializer.
+            Map<EmployeeProtectedFields>(map => Guard(map,
+                nameof(EmployeeProtectedFields.DateOfBirth),
+                nameof(EmployeeProtectedFields.PersonalEmail),
+                nameof(EmployeeProtectedFields.MobilePhone),
+                nameof(EmployeeProtectedFields.DateOfBirthDigest),
+                nameof(EmployeeProtectedFields.PersonalEmailDigest),
+                nameof(EmployeeProtectedFields.EncryptionKeyVersion),
+                nameof(EmployeeProtectedFields.DigestKeyVersion)));
             Map<EmploymentRecord>();
-            Map<EmployeeChangeHistory>();
-            Map<EmployeeFieldChange>();
+            Map<EmployeeChangeHistory>(map => Guard(map, nameof(EmployeeChangeHistory.EncryptionKeyVersion)));
+            Map<EmployeeFieldChange>(map => Guard(map, nameof(EmployeeFieldChange.OldValue), nameof(EmployeeFieldChange.NewValue)));
             Map<EmployeeProtectionKeyCheck>(map => map.MapIdMember(check => check.Id));
 
             _registered = true;
@@ -75,9 +85,21 @@ internal static class HcmClassMaps
         });
     }
 
+    private static void Guard(BsonClassMap map, params string[] members)
+    {
+        foreach (var member in members)
+        {
+            map.GetMemberMap(member).SetSerializer(new ProtectedTextSerializer());
+        }
+    }
+
     private static void StoreAsText(BsonMemberMap member)
     {
-        if (member.MemberType == typeof(Guid))
+        if (member.MemberType == typeof(List<Guid>))
+        {
+            member.SetSerializer(new EnumerableInterfaceImplementerSerializer<List<Guid>, Guid>(new GuidSerializer(BsonType.String)));
+        }
+        else if (member.MemberType == typeof(Guid))
         {
             member.SetSerializer(new GuidSerializer(BsonType.String));
         }

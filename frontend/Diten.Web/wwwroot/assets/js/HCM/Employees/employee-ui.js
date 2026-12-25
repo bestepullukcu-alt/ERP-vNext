@@ -1,0 +1,167 @@
+'use strict';
+
+// MOD-0251 — what the three employee screens share: words for codes, states and errors, dates and the history list.
+window.HcmEmployeeUi = (function () {
+    const L = () => window.L10n || {};
+
+    // Only these codes have their own sentence; every other failure is told from the HTTP status. The server's own
+    // sentences are never shown.
+    const CODE_KEYS = {
+        HCM_PROTECTED_FIELD_UNREADABLE: 'ErrorProtectedUnreadable',
+        HCM_DEPENDENCY_UNAVAILABLE: 'ErrorDependency',
+        HCM_ACCESS_REFUSED: 'ErrorAccessRefused'
+    };
+    const STATUS_KEYS = { 400: 'ErrorBadRequest', 401: 'ErrorUnauthorized', 403: 'ErrorForbidden', 404: 'ErrorNotFound', 500: 'ErrorServer', 502: 'ErrorUnavailable', 503: 'ErrorUnavailable', 504: 'ErrorUnavailable' };
+
+    const errorText = (status, payload) => {
+        const code = payload && Array.isArray(payload.errors) ? payload.errors[0] : null;
+        const key = (Object.prototype.hasOwnProperty.call(CODE_KEYS, code) && CODE_KEYS[code]) || STATUS_KEYS[status] || (status ? 'ErrorGeneric' : 'ErrorUnavailable');
+        return L()[key] || '';
+    };
+
+    const parse = (text) => {
+        try { return text ? JSON.parse(text) : null; } catch (error) { return null; }
+    };
+
+    const language = () => document.documentElement.getAttribute('lang') || 'en';
+
+    // A calendar date has no time zone: its parts are read, so that no reader sees the day before.
+    const formatDate = (value) => {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+        if (!match) return '';
+        return new Intl.DateTimeFormat(language(), { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC' })
+            .format(new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]))));
+    };
+
+    const formatMoment = (value) => {
+        const moment = value ? new Date(value) : null;
+        if (!moment || Number.isNaN(moment.getTime())) return '';
+        return new Intl.DateTimeFormat(language(), { dateStyle: 'short', timeStyle: 'short' }).format(moment);
+    };
+
+    const STATUS = { Draft: 'StatusDraft', PendingApproval: 'StatusPendingApproval', PendingStart: 'StatusPendingStart', Active: 'StatusActive', Cancelled: 'StatusCancelled' };
+    const REQUEST_STATUS = { Draft: 'StatusDraft', Submitting: 'StatusPendingApproval', PendingApproval: 'StatusPendingApproval', Withdrawing: 'StatusPendingApproval', Approved: 'RequestApproved', Cancelled: 'StatusCancelled' };
+    const CODES = {
+        workerType: { permanent: 'WorkerPermanent', intern: 'WorkerIntern' },
+        contractType: { indefinite: 'ContractIndefinite', 'fixed-term': 'ContractFixedTerm' },
+        workMode: { 'full-time': 'WorkFullTime', 'part-time': 'WorkPartTime' }
+    };
+
+    const word = (map, value) => (Object.prototype.hasOwnProperty.call(map, value) ? L()[map[value]] || '' : '');
+    const statusText = (value) => word(STATUS, value);
+    const requestStatusText = (value) => word(REQUEST_STATUS, value);
+    const codeText = (kind, value) => word(CODES[kind], value);
+
+    // A name from another service: the name, nothing to show, or why it could not be read.
+    const named = (value) => {
+        switch (value?.state) {
+            case 'ok': return value.name || '';
+            case 'none': return '—';
+            case 'forbidden': return L().NameForbidden || '';
+            case 'notFound': return L().NameNotFound || '';
+            case 'removed': return L().NameRemoved || '';
+            default: return L().NameUnavailable || '';
+        }
+    };
+
+    const PERMISSIONS = { organizationUnit: 'platform.organization-units.read', position: 'platform.positions.read' };
+    // A unit or a position that may not be read says which permission is missing.
+    const directoryName = (kind, value) => (value?.state === 'forbidden' ? `${named(value)} (${PERMISSIONS[kind]})` : named(value));
+    const managerName = (value) => (value?.state === 'none' ? L().NoManager || '' : directoryName('position', value));
+    // A code of the record: nothing recorded says so, a word this screen does not know is left blank.
+    const coded = (kind, value) => (value ? codeText(kind, value) : L().NotEntered || '');
+
+    const entered = (value) => (value === null || value === undefined || value === '' ? L().NotEntered || '' : String(value));
+
+    const setText = (root, name, value) => {
+        const element = root.querySelector(`[data-field="${name}"]`);
+        if (element) element.textContent = value;
+    };
+
+    const FIELDS = {
+        LegalEntityId: 'LegalEntity', PlannedStartDate: 'StartDate', WorkerType: 'WorkerType', LegalFirstName: 'FirstName',
+        LegalMiddleName: 'MiddleName', LegalLastName: 'LastName', WorkEmail: 'WorkEmail', OrganizationUnitId: 'OrganizationUnit',
+        PositionId: 'Position', ContractType: 'ContractType', ContractEndDate: 'ContractEndDate', WorkMode: 'WorkMode',
+        ProbationEndDate: 'ProbationEndDate', FirstHireDate: 'FirstHireDate', DateOfBirth: 'DateOfBirth',
+        PersonalEmail: 'PersonalEmail', MobilePhone: 'MobilePhone', RequestStatus: 'RequestStatus'
+    };
+    const EVENTS = { 'hcm.employee-draft.created': 'EventCreated', 'hcm.employee-draft.updated': 'EventUpdated', 'hcm.employee-draft.submission-requested': 'EventSubmitted' };
+    const DATE_FIELDS = ['PlannedStartDate', 'ContractEndDate', 'ProbationEndDate', 'FirstHireDate', 'DateOfBirth'];
+
+    const historyValue = (field, value) => {
+        if (value === null || value === undefined || value === '') return '—';
+        if (DATE_FIELDS.includes(field)) return formatDate(value) || '—';
+        if (field === 'WorkerType') return codeText('workerType', value) || '—';
+        if (field === 'ContractType') return codeText('contractType', value) || '—';
+        if (field === 'WorkMode') return codeText('workMode', value) || '—';
+        if (field === 'RequestStatus') return requestStatusText(value) || '—';
+        return String(value);
+    };
+
+    const line = (parent, tag, className, text) => {
+        const element = document.createElement(tag);
+        element.className = className;
+        element.textContent = text;
+        parent.appendChild(element);
+        return element;
+    };
+
+    const historyRow = (item) => {
+        const row = document.createElement('li');
+        row.className = 'border-bottom pb-3 mb-3';
+        line(row, 'div', 'fw-medium text-heading', Object.prototype.hasOwnProperty.call(EVENTS, item.event) ? L()[EVENTS[item.event]] || '' : L().EventOther || '');
+        line(row, 'div', 'small text-muted', [formatMoment(item.occurredAtUtc), named(item.actor)].filter(Boolean).join(' · '));
+        if (item.reason) line(row, 'div', 'small text-break', `${L().Reason || ''}: ${item.reason}`);
+        (item.changes || []).forEach((change) => {
+            const label = word(FIELDS, change.field) || '—';
+            let text;
+            if (change.hidden) text = L().ValueHidden || '';
+            else if (change.reference) text = L().ValueChanged || '';
+            else text = `${historyValue(change.field, change.oldValue)} → ${historyValue(change.field, change.newValue)}`;
+            line(row, 'div', 'small text-break', `${label}: ${text}`);
+        });
+        return row;
+    };
+
+    // The history list under `root`, read a page at a time.
+    const history = (root, url, headers) => {
+        const find = (name) => root.querySelector(`[data-history-${name}]`);
+        const toggle = (name, visible) => find(name)?.classList.toggle('d-none', !visible);
+        let start = 0;
+        let busy = false;
+
+        const load = async () => {
+            if (busy) return;
+            busy = true;
+            toggle('loading', true);
+            toggle('error', false);
+            toggle('more', false);
+            let status = 0;
+            let payload = null;
+            try {
+                const response = await fetch(`${url}?start=${start}&length=20`, { method: 'GET', headers: headers() });
+                status = response.status;
+                payload = parse(await response.text());
+                if (!response.ok || !payload?.data) throw new Error('history');
+
+                const items = payload.data.items || [];
+                items.forEach((item) => find('list').appendChild(historyRow(item)));
+                start += items.length;
+                toggle('empty', start === 0);
+                toggle('more', items.length > 0 && start < payload.data.total);
+            } catch (error) {
+                find('error').textContent = errorText(status, payload);
+                toggle('error', true);
+                toggle('more', start > 0);
+            } finally {
+                toggle('loading', false);
+                busy = false;
+            }
+        };
+
+        find('more')?.addEventListener('click', load);
+        return { load };
+    };
+
+    return { errorText, parse, formatDate, formatMoment, statusText, requestStatusText, codeText, coded, named, directoryName, managerName, entered, setText, history, historyRow, PERMISSIONS };
+})();

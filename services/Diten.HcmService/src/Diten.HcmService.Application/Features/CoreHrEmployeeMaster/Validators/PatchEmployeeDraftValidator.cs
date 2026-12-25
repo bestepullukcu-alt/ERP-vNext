@@ -24,6 +24,8 @@ public sealed partial class PatchEmployeeDraftValidator : AbstractValidator<Patc
             .NotEmpty()
             .WithMessage("If-Match header is required.");
 
+        RuleFor(x => x.Request).Must(FreeText.IsPlain).WithMessage(FreeText.Message);
+
         RuleFor(x => x.Request.IdempotencyKey)
             .NotEmpty()
             .MaximumLength(200);

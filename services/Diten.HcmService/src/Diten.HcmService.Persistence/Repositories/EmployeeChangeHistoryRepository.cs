@@ -22,7 +22,52 @@ public sealed class EmployeeChangeHistoryRepository(IMongoDatabase database, Hcm
             Builders<EmployeeChangeHistory>.Filter.Eq(history => history.DraftSessionId, draftSessionId));
 
         return await _collection.Find(filter)
-            .SortBy(history => history.OccurredAtUtc)
+            // The time is stored as ticks and offset; the ticks are the time.
+            .Sort(Builders<EmployeeChangeHistory>.Sort.Ascending(OccurredTicks))
             .ToListAsync(cancellationToken);
     }
+
+    public async Task<EmployeeHistoryPage> ListPageAsync(
+        Guid tenantId,
+        Guid? employeeId,
+        IReadOnlyCollection<Guid> draftSessionIds,
+        int start,
+        int length,
+        CancellationToken cancellationToken)
+    {
+        var builder = Builders<EmployeeChangeHistory>.Filter;
+        var owners = new List<FilterDefinition<EmployeeChangeHistory>>();
+        if (employeeId is { } employee)
+        {
+            owners.Add(builder.Eq(history => history.EmployeeId, employee));
+        }
+
+        if (draftSessionIds.Count > 0)
+        {
+            owners.Add(builder.In(history => history.DraftSessionId, draftSessionIds.Select(id => (Guid?)id)));
+        }
+
+        if (owners.Count == 0)
+        {
+            return new EmployeeHistoryPage([], 0);
+        }
+
+        var filter = builder.And(
+            builder.Eq(history => history.TenantId, tenantId),
+            builder.Eq(history => history.IsDeleted, false),
+            builder.Or(owners));
+        var total = await _collection.CountDocumentsAsync(filter, cancellationToken: cancellationToken);
+        var sort = Builders<EmployeeChangeHistory>.Sort;
+        var items = await _collection.Find(filter)
+            .Sort(sort.Combine(
+                sort.Descending(OccurredTicks),
+                sort.Descending(history => history.Version),
+                sort.Descending(history => history.Id)))
+            .Skip(start)
+            .Limit(length)
+            .ToListAsync(cancellationToken);
+        return new EmployeeHistoryPage(items, total);
+    }
+
+    private const string OccurredTicks = "OccurredAtUtc.0";
 }

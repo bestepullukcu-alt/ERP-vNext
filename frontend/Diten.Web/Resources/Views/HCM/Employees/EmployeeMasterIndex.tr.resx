@@ -4,31 +4,49 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="EmployeeMasterTitle" xml:space="preserve"><value>Çalışan Sicili</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>Güvenli sicil alanlarıyla kiracı kapsamındaki çalışan ana kayıtlarını arayın.</value></data>
-  <data name="ForbiddenState" xml:space="preserve"><value>Çalışan sicili satırlarını arama yetkiniz yok.</value></data>
-  <data name="DependencyError" xml:space="preserve"><value>Çalışan sicili bağımlılığı kullanılamıyor.</value></data>
-  <data name="EmptyState" xml:space="preserve"><value>Kullanılabilir çalışan sicili satırı yok.</value></data>
-  <data name="FilteredEmptyState" xml:space="preserve"><value>Geçerli filtrelerle eşleşen çalışan sicili satırı yok.</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Çalışan sicili yükleniyor...</value></data>
-  <data name="NoViewPermission" xml:space="preserve"><value>Görüntüleme yetkisi yok</value></data>
-  <data name="EmployeeNumber" xml:space="preserve"><value>Çalışan No.</value></data>
-  <data name="DisplayName" xml:space="preserve"><value>Görünen Ad</value></data>
-  <data name="WorkerType" xml:space="preserve"><value>Çalışan Türü</value></data>
-  <data name="EmploymentType" xml:space="preserve"><value>İstihdam Türü</value></data>
-  <data name="SensitivityLevel" xml:space="preserve"><value>Hassasiyet</value></data>
-  <data name="LegalEntity" xml:space="preserve"><value>Tüzel Kişilik</value></data>
-  <data name="LegalEntityId" xml:space="preserve"><value>Tüzel kişilik ID</value></data>
-  <data name="HireDate" xml:space="preserve"><value>İşe Giriş Tarihi</value></data>
-  <data name="UpdatedAt" xml:space="preserve"><value>Güncellendi</value></data>
   <data name="Actions" xml:space="preserve"><value>İşlemler</value></data>
-  <data name="QuickView" xml:space="preserve"><value>Hızlı Görünüm</value></data>
-  <data name="StatusDraft" xml:space="preserve"><value>Taslak</value></data>
+  <data name="EmployeeMasterTitle" xml:space="preserve"><value>Çalışanlar</value></data>
+  <data name="EmployeeNumber" xml:space="preserve"><value>Çalışan no</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>Henüz çalışan yok.</value></data>
+  <data name="ErrorAccessRefused" xml:space="preserve"><value>Bu bilgiye erişim reddedildi.</value></data>
+  <data name="ErrorBadRequest" xml:space="preserve"><value>İstek geçerli değil. Aramayı veya filtreleri değiştirip yeniden deneyin.</value></data>
+  <data name="ErrorDependency" xml:space="preserve"><value>Bu sayfanın gerek duyduğu bir hizmet yanıt vermedi. Daha sonra yeniden deneyin.</value></data>
+  <data name="ErrorForbidden" xml:space="preserve"><value>Bu bilgiyi görme izniniz yok.</value></data>
+  <data name="ErrorGeneric" xml:space="preserve"><value>Bilgi okunamadı.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Kayıt bulunamadı.</value></data>
+  <data name="ErrorProtectedUnreadable" xml:space="preserve"><value>Bu kaydın korumalı bir alanı okunamadı. Sistem yöneticinize başvurun.</value></data>
+  <data name="ErrorServer" xml:space="preserve"><value>Bir şeyler ters gitti. Yeniden deneyin.</value></data>
+  <data name="ErrorUnauthorized" xml:space="preserve"><value>Oturumunuz sona erdi. Yeniden giriş yapın.</value></data>
+  <data name="ErrorUnavailable" xml:space="preserve"><value>Hizmete şu anda ulaşılamıyor. Daha sonra yeniden deneyin.</value></data>
+  <data name="FilteredEmptyState" xml:space="preserve"><value>Arama veya filtrelerle eşleşen kayıt yok.</value></data>
+  <data name="FullName" xml:space="preserve"><value>Ad soyad</value></data>
+  <data name="LoadingState" xml:space="preserve"><value>Yükleniyor…</value></data>
+  <data name="Manager" xml:space="preserve"><value>Yöneticisi</value></data>
+  <data name="NameForbidden" xml:space="preserve"><value>Adı görme izniniz yok</value></data>
+  <data name="NameNotFound" xml:space="preserve"><value>Bulunamadı</value></data>
+  <data name="NameRemoved" xml:space="preserve"><value>Kaldırılmış</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Ad okunamadı</value></data>
+  <data name="NumberOnApproval" xml:space="preserve"><value>onayla verilir</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>Birim</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Çalışanlar ve açık işe alım talepleri</value></data>
+  <data name="Position" xml:space="preserve"><value>Pozisyon</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Görüntüle</value></data>
+  <data name="StartDate" xml:space="preserve"><value>Başlangıç tarihi</value></data>
+  <data name="Status" xml:space="preserve"><value>Durum</value></data>
   <data name="StatusActive" xml:space="preserve"><value>Aktif</value></data>
-  <data name="StatusInactive" xml:space="preserve"><value>Pasif</value></data>
-  <data name="WorkerTypeEmployee" xml:space="preserve"><value>Çalışan</value></data>
-  <data name="WorkerTypeContingent" xml:space="preserve"><value>Geçici Çalışan</value></data>
-  <data name="EmploymentTypeFullTime" xml:space="preserve"><value>Tam Zamanlı</value></data>
-  <data name="EmploymentTypePartTime" xml:space="preserve"><value>Yarı Zamanlı</value></data>
-  <data name="EmploymentTypeFixedTerm" xml:space="preserve"><value>Belirli Süreli</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>İptal edildi</value></data>
+  <data name="StatusDraft" xml:space="preserve"><value>Taslak</value></data>
+  <data name="StatusPendingApproval" xml:space="preserve"><value>Onay bekliyor</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>Başlangıcı bekliyor</value></data>
+  <data name="UnitFilterForbidden" xml:space="preserve"><value>Birime göre süzmek için şu izin gerekli: platform.organization-units.read</value></data>
+  <data name="UnitFilterUnavailable" xml:space="preserve"><value>Birim listesi okunamadı.</value></data>
+  <data name="UnnamedDraft" xml:space="preserve"><value>Adsız taslak</value></data>
+  <data name="ViewAll" xml:space="preserve"><value>Hepsi</value></data>
+  <data name="ViewAwaitingMyApproval" xml:space="preserve"><value>Onayımı bekleyen</value></data>
+  <data name="ViewFilter" xml:space="preserve"><value>Hazır görünüm</value></data>
+  <data name="ViewMyDrafts" xml:space="preserve"><value>Taslaklarım</value></data>
+  <data name="ViewProfile" xml:space="preserve"><value>Profili aç</value></data>
+  <data name="ViewRequest" xml:space="preserve"><value>Talep özetini aç</value></data>
+  <data name="ViewStartingSoon" xml:space="preserve"><value>Yakında başlayan</value></data>
+  <data name="NoManager" xml:space="preserve"><value>Yöneticisi yok</value></data>
 </root>

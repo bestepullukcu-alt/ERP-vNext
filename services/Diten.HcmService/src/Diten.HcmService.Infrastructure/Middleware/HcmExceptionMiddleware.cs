@@ -66,7 +66,10 @@ public sealed class HcmExceptionMiddleware(RequestDelegate next, ILogger<HcmExce
                     context.TraceIdentifier);
                 return new Response<object>
                 {
-                    Data = new ProtectedFieldUnreadableResponse(unreadable.RequestStatus?.ToString(), unreadable.ETag),
+                    // Only a request may be told about: its owner or the reader of it may still have a way out.
+                    Data = unreadable.IsForRequest
+                        ? new ProtectedFieldUnreadableResponse(unreadable.RequestStatus?.ToString(), unreadable.ETag)
+                        : null,
                     Errors = [EmployeeProtectedFieldUnreadableException.Code],
                     StatusCode = StatusCodes.Status500InternalServerError,
                     IsSuccessful = false

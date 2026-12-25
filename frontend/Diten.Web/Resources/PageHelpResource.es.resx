@@ -3162,4 +3162,28 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Revise el estado del borrador antes de elegir una acción. El triaje y la derivación aún no están disponibles.</value>
   </data>
+  <data name="Help.EMPLOYEEMASTER.Purpose" xml:space="preserve">
+    <value>Encuentre empleados y solicitudes de contratación abiertas, y abra el perfil o el resumen de una de ellas.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Audience" xml:space="preserve">
+    <value>Personal de recursos humanos autorizado a consultar los registros de empleados de toda la empresa.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1Title" xml:space="preserve">
+    <value>Buscar el registro</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1" xml:space="preserve">
+    <value>Escriba un nombre o un número de empleado en el cuadro de búsqueda.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2Title" xml:space="preserve">
+    <value>Acotar la lista</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2" xml:space="preserve">
+    <value>Use el botón de filtro para elegir una vista predefinida, un estado o una unidad.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3Title" xml:space="preserve">
+    <value>Abrir el registro</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
+    <value>El botón al final de la fila abre el perfil de un empleado o el resumen de una solicitud.</value>
+  </data>
 </root>

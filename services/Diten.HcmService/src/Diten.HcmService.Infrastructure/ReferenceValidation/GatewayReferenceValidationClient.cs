@@ -2,6 +2,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Diten.HcmService.Application.Common;
 using Diten.HcmService.Application.Features.CoreHrEmployeeMaster;
+using Diten.HcmService.Infrastructure.Context;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
@@ -15,9 +16,6 @@ namespace Diten.HcmService.Infrastructure.ReferenceValidation;
 /// </summary>
 public sealed class GatewayReferenceValidationClient : IReferenceValidationClient
 {
-    private const string TenantHeaderName = "X-Tenant-Id";
-    private const string AuthorizationHeaderName = "Authorization";
-
     private const string ReasonNotFound = "not_found_or_tenant_mismatch";
     private const string ReasonStale = "stale_or_deprecated";
     private const string ReasonRejected = "provider_rejected";
@@ -83,7 +81,7 @@ public sealed class GatewayReferenceValidationClient : IReferenceValidationClien
                 request.Content = JsonContent.Create(new { personIds = new[] { requestedId } });
             }
 
-            ForwardContextHeaders(request);
+            CallerHeaders.Forward(request, _tenantContext, _httpContextAccessor);
             using var response = await _httpClient.SendAsync(request, cancellationToken);
             return await ToValidationItemAsync(referenceType, referenceId, requestedId, provider, response, cancellationToken);
         }
@@ -95,25 +93,6 @@ public sealed class GatewayReferenceValidationClient : IReferenceValidationClien
                 referenceType,
                 exception.GetType().FullName);
             return Unavailable(referenceType, referenceId, provider);
-        }
-    }
-
-    private void ForwardContextHeaders(HttpRequestMessage request)
-    {
-        // The tenant of the verified token, never the text the caller sent as a header.
-        if (_tenantContext.TenantId is { } tenantId)
-        {
-            request.Headers.Add(TenantHeaderName, tenantId.ToString("D"));
-        }
-
-        if (_httpContextAccessor.HttpContext is not { } httpContext)
-        {
-            return;
-        }
-
-        if (httpContext.Request.Headers.TryGetValue(AuthorizationHeaderName, out var authorizationHeader))
-        {
-            request.Headers.TryAddWithoutValidation(AuthorizationHeaderName, authorizationHeader.ToArray());
         }
     }
 

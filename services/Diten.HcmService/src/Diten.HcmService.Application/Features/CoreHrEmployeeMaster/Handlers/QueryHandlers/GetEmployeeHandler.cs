@@ -1,5 +1,6 @@
 using Diten.HcmService.Application.Common;
 using Diten.HcmService.Application.Common.Models;
+using Diten.HcmService.Application.Common.Protection;
 using Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Queries;
 using Diten.HcmService.Domain.Entities;
 using Diten.HcmService.Domain.Repositories;
@@ -7,74 +8,93 @@ using MediatR;
 
 namespace Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Handlers.QueryHandlers;
 
-public sealed class GetEmployeeHandler : IRequestHandler<GetEmployeeQuery, Response<EmployeeDetailResponse>>
+public sealed class GetEmployeeHandler(
+    ITenantContext tenantContext,
+    IEmployeeRepository repository,
+    IDirectoryClient directory,
+    IEmployeeFieldProtector protector) : IRequestHandler<GetEmployeeQuery, Response<EmployeeDetailResponse>>
 {
-    private readonly ITenantContext _tenantContext;
-    private readonly IEmployeeRepository _repository;
-
-    public GetEmployeeHandler(ITenantContext tenantContext, IEmployeeRepository repository)
-    {
-        _tenantContext = tenantContext;
-        _repository = repository;
-    }
-
     public async Task<Response<EmployeeDetailResponse>> Handle(GetEmployeeQuery request, CancellationToken cancellationToken)
     {
-        if (!EmployeeDraftHandlerHelpers.TryGetTenantId(_tenantContext, out var tenantId))
+        if (!EmployeeDraftHandlerHelpers.TryGetTenantId(tenantContext, out var tenantId))
         {
             return EmployeeDraftHandlerHelpers.MissingTenant<EmployeeDetailResponse>();
         }
 
-        var detail = await _repository.GetDetailAsync(tenantId, request.EmployeeId, cancellationToken);
+        var detail = await repository.GetDetailAsync(tenantId, request.EmployeeId, cancellationToken);
         if (detail is null)
         {
-            return Response<EmployeeDetailResponse>.Fail("Employee not found.", 404);
+            return Response<EmployeeDetailResponse>.Fail(EmployeeNotFound, 404);
         }
 
-        return Response<EmployeeDetailResponse>.Success(ToResponse(detail.Employee, detail.EmploymentRecords));
+        var employee = detail.Employee;
+
+        // The values are opened before anything else is read, so that a value that does not open ends the request; and
+        // they are opened only for someone who may see them.
+        EmployeeSensitiveResponse? sensitive = null;
+        if (request.CanViewSensitive)
+        {
+            var values = protector.Open(EmployeeProtectedRecord.Employee(tenantId, employee.Id), employee.Protected);
+            sensitive = new EmployeeSensitiveResponse(values.DateOfBirth, values.PersonalEmail, values.MobilePhone);
+        }
+
+        var employment = CurrentOrLatest(detail.EmploymentRecords);
+        // All at once: an outage is waited for once.
+        var unitsRead = directory.ReadOrganizationUnitsAsync(cancellationToken);
+        var positionsRead = directory.ReadPositionsAsync(cancellationToken);
+        var legalEntityRead = employment is null || employment.LegalEntityId == Guid.Empty
+            ? Task.FromResult(new NamedValue(NamedValue.None))
+            : directory.ReadLegalEntityNameAsync(employment.LegalEntityId, cancellationToken);
+        await Task.WhenAll(unitsRead, positionsRead, legalEntityRead);
+        var units = await unitsRead;
+        var positions = await positionsRead;
+        var legalEntity = await legalEntityRead;
+        var managers = await EmployeeManagerResolver.ResolveAsync(
+            tenantId,
+            [new EmployeeManagerResolver.Subject(employee.Id, employment?.PositionId, employee.Id)],
+            positions,
+            repository,
+            cancellationToken);
+
+        return Response<EmployeeDetailResponse>.Success(new EmployeeDetailResponse(
+            employee.EmployeeNumber,
+            FullName(employee),
+            employee.LegalFirstName,
+            employee.LegalMiddleName,
+            employee.LegalLastName,
+            EmployeeStates.OfEmployment(employment?.EmploymentStatus),
+            employment?.StartDate,
+            Text(employment?.WorkerType),
+            legalEntity,
+            EmployeeDirectoryNames.OfUnit(units, employment?.OrganizationUnitId),
+            EmployeeDirectoryNames.OfPosition(positions, employment?.PositionId),
+            managers[employee.Id],
+            employee.WorkEmail,
+            Text(employment?.ContractType),
+            employment?.ContractEndDate,
+            Text(employment?.WorkMode),
+            employment?.ProbationEndDate,
+            employment?.FirstHireDate,
+            SensitiveHidden: !request.CanViewSensitive,
+            sensitive));
     }
 
-    private static EmployeeDetailResponse ToResponse(Employee employee, IReadOnlyList<EmploymentRecord> employmentRecords)
-        => new(
-            employee.Id,
-            employee.EmployeeNumber,
-            employee.PersonId,
-            new EmployeeLegalProfileResponse(
-                employee.LegalFirstName,
-                employee.LegalMiddleName,
-                employee.LegalLastName,
-                employee.PreferredName,
-                DateOfBirth: null,
-                employee.NationalityCode,
-                employee.WorkEmail,
-                PersonalEmail: null,
-                Phone: null,
-                GovernmentIdentifierPresent: false),
-            employmentRecords
-                .OrderByDescending(record => record.StartDate)
-                .ThenByDescending(record => record.Id)
-                .Select(ToEmploymentRecord)
-                .ToArray(),
-            employee.EmployeeStatus ?? string.Empty,
-            employee.SensitivityLevel,
-            SensitiveFieldsMasked: true,
-            employee.Version,
-            employee.ETag,
-            employee.UpdatedAt);
+    internal const string EmployeeNotFound = "Employee not found.";
 
-    private static EmploymentRecordResponse ToEmploymentRecord(EmploymentRecord record)
-        => new(
-            record.Id,
-            record.LegalEntityId,
-            record.OrganizationUnitId,
-            record.PositionId,
-            record.StartDate,
-            record.EndDate,
-            record.ContractType,
-            record.ProbationStatus,
-            record.ProbationEndDate,
-            record.EmploymentStatus,
-            record.ApprovalStatus,
-            record.Version,
-            record.ETag);
+    /// <summary>The current employment; without one, the one that started last.</summary>
+    internal static EmploymentRecord? CurrentOrLatest(IReadOnlyList<EmploymentRecord> records)
+        => records
+            .OrderByDescending(record => EmploymentStatuses.IsCurrentlyOpen(record.IsOpen, record.EmploymentStatus))
+            .ThenByDescending(record => record.StartDate)
+            .ThenByDescending(record => record.Id)
+            .FirstOrDefault();
+
+    private static string FullName(Employee employee)
+        => string.Join(
+            ' ',
+            new[] { employee.LegalFirstName, employee.LegalMiddleName, employee.LegalLastName }
+                .Where(value => !string.IsNullOrWhiteSpace(value))
+                .Select(value => value!.Trim()));
+
+    private static string? Text(string? value) => string.IsNullOrWhiteSpace(value) ? null : value;
 }

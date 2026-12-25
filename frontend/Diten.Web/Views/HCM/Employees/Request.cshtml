@@ -1,0 +1,99 @@
+@using Diten.Web.Views.HCM.Employees
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
+@{
+    ViewData["Title"] = Localizer["RequestSummaryTitle"].Value;
+    Layout = "_LayoutTenantShell";
+    var draftSessionId = ViewData["DraftSessionId"] as string ?? string.Empty;
+    var canViewHistory = (ViewData["CanViewHistory"] as bool?) == true;
+}
+
+@* UAS-001 — the keys are the controller's; nothing of the request is drawn without them. *@
+@if (!Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.view")
+     || !Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.read-tenant-wide"))
+{
+    <partial name="_AccessDenied" model="@Localizer["RequestSummaryTitle"].Value" />
+    return;
+}
+
+<div id="hcm-employee-request-page" data-draft-id="@draftSessionId">
+    <div class="mb-3">
+        <a href="/HCM/Employees" class="small"><i class="bx bx-arrow-back me-1" aria-hidden="true"></i>@Localizer["BackToList"]</a>
+    </div>
+
+    <div id="hcm-request-error" class="alert alert-danger d-none" role="alert"></div>
+    <div id="hcm-request-loading" class="alert alert-info" role="status">@Localizer["LoadingState"]</div>
+
+    <div id="hcm-request-content" class="d-none">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+            <div>
+                <h5 class="mb-0 text-break" data-field="fullName"></h5>
+                <div class="text-muted">@Localizer["RequestSummaryTitle"]</div>
+            </div>
+            <span class="badge bg-label-warning" data-field="requestStatus"></span>
+        </div>
+
+        <section class="card mb-4">
+            <div class="card-header"><h6 class="mb-0">@Localizer["TabGeneral"]</h6></div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">@Localizer["LegalEntity"]</dt>
+                    <dd class="col-sm-8 text-break" data-field="legalEntity"></dd>
+                    <dt class="col-sm-4 text-muted">@Localizer["StartDate"]</dt>
+                    <dd class="col-sm-8" data-field="startDate"></dd>
+                    <dt class="col-sm-4 text-muted">@Localizer["WorkerType"]</dt>
+                    <dd class="col-sm-8" data-field="workerType"></dd>
+                    <dt class="col-sm-4 text-muted">@Localizer["DateOfBirth"]</dt>
+                    <dd class="col-sm-8" data-field="dateOfBirth"></dd>
+                    <dt class="col-sm-4 text-muted">@Localizer["PersonalEmail"]</dt>
+                    <dd class="col-sm-8 text-break" data-field="personalEmail"></dd>
+                    <dt class="col-sm-4 text-muted">@Localizer["MobilePhone"]</dt>
+                    <dd class="col-sm-8 text-break" data-field="mobilePhone"></dd>
+                    <dt class="col-sm-4 text-muted">@Localizer["WorkEmail"]</dt>
+                    <dd class="col-sm-8 text-break" data-field="workEmail"></dd>
+                    <dt class="col-sm-4 text-muted">@Localizer["OrganizationUnit"]</dt>
+                    <dd class="col-sm-8 text-break" data-field="organizationUnit"></dd>
+                    <dt class="col-sm-4 text-muted">@Localizer["Position"]</dt>
+                    <dd class="col-sm-8 text-break" data-field="position"></dd>
+                    <dt class="col-sm-4 text-muted">@Localizer["Manager"]</dt>
+                    <dd class="col-sm-8 text-break" data-field="manager"></dd>
+                </dl>
+            </div>
+        </section>
+
+        <section class="card mb-4">
+            <div class="card-header"><h6 class="mb-0">@Localizer["TabEmployment"]</h6></div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">@Localizer["ContractType"]</dt>
+                    <dd class="col-sm-8" data-field="contractType"></dd>
+                    <dt class="col-sm-4 text-muted">@Localizer["ContractEndDate"]</dt>
+                    <dd class="col-sm-8" data-field="contractEndDate"></dd>
+                    <dt class="col-sm-4 text-muted">@Localizer["WorkMode"]</dt>
+                    <dd class="col-sm-8" data-field="workMode"></dd>
+                    <dt class="col-sm-4 text-muted">@Localizer["Owner"]</dt>
+                    <dd class="col-sm-8 text-break" data-field="owner"></dd>
+                    <dt class="col-sm-4 text-muted">@Localizer["SubmittedDate"]</dt>
+                    <dd class="col-sm-8" data-field="submittedAtUtc"></dd>
+                </dl>
+            </div>
+        </section>
+
+        @if (canViewHistory)
+        {
+            <section class="card mb-4" id="hcm-request-history">
+                <div class="card-header"><h6 class="mb-0">@Localizer["TabHistory"]</h6></div>
+                <div class="card-body">
+                    <partial name="~/Views/HCM/Employees/_DetailHistory.cshtml" />
+                </div>
+            </section>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="~/Views/HCM/Employees/_DetailL10n.cshtml" />
+    <script src="~/assets/js/HCM/Employees/details.l10n.js" asp-append-version="true"></script>
+    <script src="~/assets/js/HCM/Employees/employee-ui.js" asp-append-version="true"></script>
+    <script src="~/assets/js/HCM/Employees/request.js" asp-append-version="true"></script>
+}

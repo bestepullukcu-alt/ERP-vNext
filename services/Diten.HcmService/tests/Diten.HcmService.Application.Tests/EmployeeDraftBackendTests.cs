@@ -217,6 +217,15 @@ public sealed class EmployeeDraftBackendTests
 
     private sealed class InMemoryChangeHistoryRepository : IEmployeeChangeHistoryRepository
     {
+        public Task<EmployeeHistoryPage> ListPageAsync(
+            Guid tenantId,
+            Guid? employeeId,
+            IReadOnlyCollection<Guid> draftSessionIds,
+            int start,
+            int length,
+            CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
         private readonly List<EmployeeChangeHistory> _rows = [];
 
         public Task AppendAsync(EmployeeChangeHistory history, CancellationToken cancellationToken)

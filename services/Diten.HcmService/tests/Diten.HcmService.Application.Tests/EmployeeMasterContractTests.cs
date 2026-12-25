@@ -20,28 +20,24 @@ public sealed class EmployeeMasterContractTests
     public void RegistryRowContract_SerializesExpectedCamelCaseShape_WithoutTenantId()
     {
         var row = new EmployeeRegistryRowResponse(
+            EmployeeRegistryRowResponse.EmployeeKind,
             Guid.Parse("11111111-1111-1111-1111-111111111111"),
-            "EMP-D10-2026-000001",
-            Guid.Parse("22222222-2222-2222-2222-222222222222"),
+            "E-1",
             "Example Person",
-            "employee",
-            "full_time",
-            Guid.Parse("33333333-3333-3333-3333-333333333333"),
-            "Diten Legal",
-            "draft",
-            "standard",
+            NamedValue.Of("Unit"),
+            NamedValue.Of("Position"),
+            new NamedValue(NamedValue.None),
             new DateOnly(2026, 06, 20),
-            DateTimeOffset.Parse("2026-06-20T00:00:00Z"),
-            1,
-            "\"1\"",
-            new EmployeeRowActions(true, false, false, false, false, false));
+            "Active",
+            "\"1\"");
 
         using var document = JsonDocument.Parse(JsonSerializer.Serialize(row, JsonOptions));
         var root = document.RootElement;
 
-        Assert.True(root.TryGetProperty("employeeId", out _));
+        Assert.True(root.TryGetProperty("id", out _));
         Assert.True(root.TryGetProperty("employeeNumber", out _));
-        Assert.True(root.TryGetProperty("etag", out _));
+        Assert.True(root.TryGetProperty("eTag", out _));
+        Assert.False(root.TryGetProperty("etag", out _));
         Assert.False(root.TryGetProperty("tenantId", out _));
     }
 

@@ -31,6 +31,9 @@ public sealed class EmployeeProtectedFieldUnreadableException(
 
     public string? ETag { get; init; }
 
+    /// <summary>True when the value belongs to a request, whose state and version may then be told.</summary>
+    public bool IsForRequest => RequestStatus is not null;
+
     /// <summary>The same error, with what the owner of the request may know about it.</summary>
     public EmployeeProtectedFieldUnreadableException ForRequest(EmployeeDraftSession draftSession)
     {
