@@ -324,3 +324,5 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
     Yayın kapısı: canlıda mükerrer taşınmış gündem satırı varsa servis açılmaz; önce sayım gerekir, sayım sahibin ayrı iznine bağlıdır.
 23. **Üçüncü hat** (İzin, deneme verisiyle, 29 Aralık) sahibe soruldu; yanıt bekleniyor.
 24. **İzin paketi sürüm 16 (`3f9a2275…`) bağımsız incelemede UYGUN** (25 Aralık). Sahibin ve ikinci kişinin «onayla»sı bekleniyor; ikinci onay yalnız kendi yazısıyla sayılır. DL-4 ayrıca MOD-0024 iznini bekler.
+25. **Windows'ta iki ağır test birlikte ölçüldü** (o sohbetin raporu, 25 Aralık): 106,3 ve 106,1 sn; birlikte en yüksek 5,2 GB (sınır 15); testlerin kendi süresi yaklaşık %14 uzadı; yalnız bilinen 18 kırmızı.
+    Derleme önceden yapıldı; aynı anda derleme ve üç koşu ölçülmedi. Üçüncü hattın bellek ölçümü koşulu karşılandı; kalan: hız ölçümü (28 Aralık akşamı), İzin'in iki onayı, sahibin üçüncü hat sözü.
