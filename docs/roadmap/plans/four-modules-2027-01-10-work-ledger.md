@@ -293,3 +293,4 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 9. Sahibin izlediği plan sayfası: `four-modules-plan-tracker.html`; her aşamada güncellenir.
 10. **6. madde geçersiz.** Beste'nin yazılı yanıtı onay değil, değişiklik isteğidir (25 Aralık): üç kişisel alan şifreli saklansın, anahtarlı arama özeti, anahtarın yeri ve değişimi,
     yeni süre; ayrıca canlıda replica set ölçümü ve disk şifrelemesi doğrulaması. Onay satırı iptal edildi, HCM-EMP-DL1 BLOCKED. A-13'ün değişmesi sahibin sözünü bekler.
+11. **Kod işleri ayrı alt sohbette yürür** (sahip isteği, 25 Aralık): sahip açıp izler. Bağımsız inceleme ve kısa ölçümler alt ajanda kalır. Aynı anda en çok iki kod sohbeti.
