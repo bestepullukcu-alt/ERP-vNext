@@ -474,7 +474,8 @@ public sealed class MeetingSeriesAccessSweepMongoTests : IAsyncLifetime
                     host._harness.TenantContext, noUser, new MeetingIdempotencyKeyResolver(), host._eligibility,
                     new MeetingInviteMailer(
                         new SilentDispatchAdapter(), new SilentRecipients(), host._harness.TenantContext,
-                        Options.Create(new AuthServiceOptions()), NullLogger<MeetingInviteMailer>.Instance)).Handle(cmd, ct),
+                        Options.Create(new AuthServiceOptions()), NullLogger<MeetingInviteMailer>.Instance,
+                        new FakeWorkingHoursProvider())).Handle(cmd, ct),
                 ScheduleFollowUpMeetingCommand cmd => new ScheduleFollowUpMeetingHandler(
                     host._meetings, TestWriteAccess.For(host._meetings, host._attendees, noUser), host._agenda, host._tasks,
                     new RecordLinkService(host._links, host._harness.TenantContext, noUser),
