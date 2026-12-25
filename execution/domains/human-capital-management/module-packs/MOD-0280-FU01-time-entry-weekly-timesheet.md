@@ -691,7 +691,8 @@ totals (§5.4) the "current week" is the **viewing manager's**; each counted wee
 
 - `PUT /settings/legal-entities/{legalEntityId}/time-zone`, body `{ expectedVersion, timeZoneId }`; `null` removes it. The
   existing list answer gains the three fields and `TimeZoneChangedByName` (string, nullable, last in the record, default null).
-  It is filled only in the list answer, by one batched `IUserDisplayNameResolver` call for all rows; it is never stored. The
+  It is filled only in the list answer, by one batched `IUserDisplayNameResolver` call for all rows. The name is not
+  written to the database; the shared resolver keeps it in memory for up to 10 minutes. A deleted user shows as "Unknown person". The
   `PUT` answers carry it empty. The page's "remove" sends `timeZoneId: null` explicitly: a body without the field is refused.
 - Its **own command**, never the timer switch command: that one renews `ChangedAtUtc`, which the timer reads as "switched off
   at", and closes running timers. A row first created by the time zone has the timer off; `ChangedAtUtc` cannot be null in the
@@ -701,7 +702,7 @@ totals (§5.4) the "current week" is the **viewing manager's**; each counted wee
   to holders of `time-entry.settings.manage` only, for the companies of their own tenant, without a further user permission.
   The ids sent to the resolver come from the tenant's own rows and the tenant id from the server context, never from the
   request; another tenant's id resolves to no name. A resolved value that contains `@` counts as "no name": an account whose
-  display name falls back to an e-mail address never shows that address here.
+  display name falls back to an e-mail address never shows that address here. A login name without `@` may be shown.
 - **Audit:** every change, with person, company, old and new value.
 - **Page:** a "Time zone" column in the existing company table: the zone, who changed it (name) and when; "Change", a
   searchable list from the browser; the server decides. With no name (unknown id, name service unreachable, or an `@` value) the
@@ -997,6 +998,8 @@ Timer → draft: segments are summed per task-or-category per local day; the sum
   written, the suggestion stays and can be accepted after the install.
 - **Company, seat or settings unreadable (DL-11)** → no silent fall-back to the tenant's zone: 503, nothing written, the
   week is shown locked with the reason; a timer already running keeps running (§5.6).
+- **Name service down (DL-11)** → the list answers 200, the page shows "Unknown person" (§5.6).
+- **Timer read fails after a stop (DL-11)** → the segment is closed, the answer is success, a warning is logged (§5.6).
 - **Company time zone changed while a timer runs (DL-11)** → the segment keeps its day and zone and closes at that zone's
   midnight.
 - **Tenant country empty** → the working calendar is not asked, weekends and holidays count as working days and the
@@ -1343,8 +1346,10 @@ acceptance commit of each slice is in §27.
 - [ ] CZ-5 The audit entry names the person, the company, the old and the new value.
 - [ ] CZ-6 The settings page shows the zone, who changed it (name) and when; an empty one says the tenant's time applies;
       7 languages, same placeholders in each. An unresolved name and an `@` value show "Unknown person", never an id or an
-      address; with the name service down the list still answers 200. Another tenant's user id yields no name; without the
-      permission 403 and no name. The name stays after a save of the zone or of the switch.
+      address; with the name service down the list still answers 200. In a row of the own tenant, an id the resolver does not answer gives
+      an empty name (the tenant scope of the resolver itself is AuthService's and is not re-tested here). Without the permission
+      403 and no name. The name stays after a save of the zone or of the switch; when the re-read fails the save still counts
+      as successful. For a zone that was never changed neither a name, nor "Unknown person", nor a date is shown.
 
 **Writes (T-51)**
 - [ ] CZ-7 When the zone cannot be read, save, submit, correction, accept, reopen, timer start and timer undo answer 503
@@ -1425,7 +1430,7 @@ assertion line) goes into the acceptance evidence, and a sabotage that stays gre
 | T-47 | K8 | Type and click in one go → one request; the button is the same element before and after. Plus a try-out in a real browser | open the button only on leaving the cell; redraw the footer buttons |
 | T-48 | K9 | Table of spellings in `time-entry-core.test.js` (existing cases unchanged), cell behaviour in `time-entry-page.test.js` | remove the rule → 8:15 comes back; refuse every two-digit spelling |
 | T-49 | D3 (F-1) | **Before the timer is switched on anywhere; not part of DL-8…DL-10; own slice and approval, §20:** timer left running, page read at 00:10, then the midnight job → segment closed once at 00:00, no e-mail, banner shown | let the read send the e-mail → red; let the job send for a segment a read closed → red |
-| T-50 | R3 / DL-11 | HTTP + Mongo and `time-entry-t2b-admin.test.js`: CZ-1…CZ-6. The company has its timer **on** and one timer is running | bind the new endpoint to the switch command → the timer closes, red; let the switch command rebuild the row → the zone is gone, red; drop the IANA check; require the field on old rows; drop the permission, the tenant filter and the version condition, one run each; drop the old value from the audit; return the stored `ChangedAtUtc` for a row created by the time zone → year 0001, red; delete one language key; drop the resolver call; put the id, and once an `@` value, in place of the name; index the name dictionary directly with the name service down; read the list rows without the tenant filter |
+| T-50 | R3 / DL-11 | HTTP + Mongo and `time-entry-t2b-admin.test.js`: CZ-1…CZ-6. The company has its timer **on** and one timer is running | bind the new endpoint to the switch command → the timer closes, red; let the switch command rebuild the row → the zone is gone, red; drop the IANA check; require the field on old rows; drop the permission, the tenant filter and the version condition, one run each; drop the old value from the audit; return the stored `ChangedAtUtc` for a row created by the time zone → year 0001, red; delete one language key; drop the resolver call; put the id in place of the name; remove the `@` check, with a resolver that answers an address; remove one placeholder in one language; skip the list re-read after a save; treat a failed re-read as a failed save; show "Unknown person" for a zone that was never changed; remove the permission from the list endpoint; index the name dictionary directly with the name service down; read the list rows without the tenant filter |
 | T-51 | R3 / DL-11 | HTTP + Mongo, `time-entry-page.test.js`, reason-code bridge test: CZ-7…CZ-11. Tenant on **UTC**, one person in an Istanbul company and one in a Madrid company; "cannot be read" is a test-only decorator that throws, once for the zone and once for the seat and setting read of `IsEnabledForAsync`. In the start and undo runs **another timer is running** and is still running after the 503. One run: withdraw, discard and the approver's view succeed | take the check out of one handler at a time: save, submit, correction, accept, reopen, timer start, timer undo (seven runs); move the zone read behind the close of the running timer → the old timer is stopped, red; turn a failed seat or setting read into "timer off" → no 503, red; let `LoadAsync` throw → withdraw, discard and the approver's view fail, red; treat "cannot be read" as "week not writable" → the segment instants are cleared, red; drop the exemption → the unchanged week is 400, red; exempt every row → the new row is saved, red; use the tenant's zone for the edit window; close the running timer in today's zone; delete the `core.js` mapping; remove the catch in `StopTimerHandler` (seat and setting, two runs); let `IsEnabledForAsync` answer `false` on a failed read |
 
 Plus: build PASS (Platform, Web, gateway once routed); `verify_datatable_page.py --area TimeEntry --module Categories
@@ -1933,7 +1938,7 @@ Version `a5180089…` was approved on 2026-12-25; the first stage of DL-11 (sett
 
 **Correction for the second stage (2026-12-25).** Added: the name of the person who changed the zone (CZ-6, §5.6 **Who** and
 **Page**), the answer of a timer stop whose follow-up read fails (CZ-8), and two files in the DL-11 list. Nothing new is stored,
-no permission key is added. **Showing the name is a change in personal data:** the code of the second stage starts only after
+no permission key is added; encryption and deletion rules do not change. **Showing the name is a change in personal data:** the code of the second stage starts only after
 the owner and the second approver have approved this version. The privacy notice stays with §22 items 5 and 6.
 **This version waits for its review, the owner's approval and the approval row.**
 
