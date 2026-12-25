@@ -69,7 +69,7 @@ Durum: TASLAK; dağıtım izni değildir. DAĞITILAMAZ: `StopTimerHandler.cs` ve
 57. services/Diten.Platform/src/Diten.Platform.Application/Features/TimeEntry/Handlers/QueryHandlers/GetLegalEntityTimeSettingListHandler.cs
 58. services/Diten.Platform/src/Diten.Platform.Application/Features/TimeEntry/Services/TimerReadModel.cs
 59. services/Diten.Platform/src/Diten.Platform.Application/Features/TimeEntry/Services/TimeSuggestionReader.cs
-61. services/Diten.Platform/src/Diten.Platform.Application/Features/TimeEntry/Handlers/CommandHandlers/StopTimerHandler.cs
+60. services/Diten.Platform/src/Diten.Platform.Application/Features/TimeEntry/Handlers/CommandHandlers/StopTimerHandler.cs
 
 Sözleşme yüzeyleri:
 - API: «503 `TIME_LOCAL_DAY_UNAVAILABLE`, nothing written» (execution/domains/human-capital-management/module-packs/MOD-0280-FU01-time-entry-weekly-timesheet.md:710), «- `GET /weeks/{weekKey}` answers the week with `Editable: false`» (execution/domains/human-capital-management/module-packs/MOD-0280-FU01-time-entry-weekly-timesheet.md:717)
@@ -136,8 +136,10 @@ DOĞRULA: kabul ölçütleri ve her birinin bozma testi aşağıdadır. Her bozm
 | Ölçüt | Bozma testi → beklenen kırmızı |
 |---|---|
 | CZ-6 sayfa saat dilimini ve son değişiklik tarihini gösterir; boşsa kiracı metni; 7 dil | bir dilden yeni bir `SettingsIndex` anahtarı silinir → adım 4'ün denetimi kırmızı |
+| CZ-6 hücrede dilim ve tarih yazar | tarih hücreye yazılmaz |
+| CZ-6 dilimi boş şirkette kiracı saati metni yazar | boş dilimde metin yazılmaz |
 | CZ-6 yer tutucular 7 dilde aynı | bir dilde `TimeZoneChangedOn` metninden `{0}` silinir → adım 4'ün denetimi kırmızı |
-| CZ-6 sayfada değiştirenin adı ve kimliği yok | hücreye `timeZoneChangedByUserId` yazılır |
+| CZ-6 sayfada değiştirenin adı ve kimliği yok (liste ve `PUT` sahte yanıtı bilinen bir kimlik taşır; `#tsSwitches` içeriğinin tamamında, öznitelikler dahil, aranır) | hücreye `timeZoneChangedByUserId` yazılır |
 | CZ-6 kayıttan sonra tarih ve sürüm güncel; ikinci kayıt 409 almaz | satır eski sürümle kalır |
 | CZ-6 saat dilimi hiç değişmediyse tarih yok | boş tarihte tarih metni gösterilir |
 | CZ-6 "Kuruluşun saatini kullan" gövdede `timeZoneId: null` taşır | alan `undefined` gönderilir |
