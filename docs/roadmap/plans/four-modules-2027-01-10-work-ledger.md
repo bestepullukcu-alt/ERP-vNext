@@ -297,3 +297,7 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 12. **Windows · CT Toplantılar dökümü** (25 Aralık, o sohbetin beyanı): S28'in dört adımının kodu yazılmış (`feature/mg/mod-0357-s28-access` @ `45cc4c82b`). P2 ve P3 bağımsız
     doğrulanmış; P4 doğrulanmamış, 751/751 test işçi beyanı. S13 yardım (`079e62c45`) ve S14 (`428467487`) da yazılmış, tarayıcı ölçümü eksik. Hepsi yalnız o bilgisayarda;
     son kayıt 2 Kasım. "Yarım, kullanılmaz" kararı bu bilgi yokken verilmişti; sahibe yeniden sorulacak. Karar gelene dek S28 yeniden yazılmaz.
+13. **S28'in yazılmış kodu kullanılır** (sahip, 25 Aralık: "yazılmış olanı kullanalım"); 27. satırdaki "kullanılmaz" kararının yerine geçer. Tarama sonrası yalnız `feature/mg/mod-0357-s28-access`
+    GitHub'a gönderilir. Sonra bugünkü iş metinlerine (P1 v0.3, P2–P4 v0.4) göre bağımsız kontrol; eksik kalan tamamlanır, baştan yazılmaz. PR ve birleştirme ayrıca sorulur.
+14. **Yönetim biçimi** (sahip önerisi, 25 Aralık; CT görüşü verildi, ayrıntı kesinleşecek): Windows'taki sohbetler işe devam eder, onlarla sahip değil bu CT konuşur; Mac'te Çalışan için
+    benzer yapı kurulur. CT'nin şartları: tek plan bu defter; bir iş tek yerde; aynı anda en çok iki kod sohbeti; izin ve onay yalnız sahibin sözüyle; İzin sohbeti 11 Ocak'a dek bekler.
