@@ -64,6 +64,8 @@ public static class TimeEntryReasonCodes
     public const string ReopenOwnWeek = "TIMESHEET_REOPEN_OWN_WEEK";
     public const string PersonNotFound = "TIMESHEET_PERSON_NOT_FOUND";
     public const string TimerSwitchConcurrencyConflict = "TIMER_SWITCH_CONCURRENCY_CONFLICT";
+    /// <summary>DL-11 — the named time zone is not an IANA zone this server knows.</summary>
+    public const string TimeZoneInvalid = "TIME_ZONE_INVALID";
     public const string ApprovalWeekNotFound = "TIMESHEET_APPROVAL_NOT_FOUND";
     public const string CategoryNotFound = "WORK_CATEGORY_NOT_FOUND";
     public const string CategoryCodeInvalid = "WORK_CATEGORY_CODE_INVALID";
@@ -117,6 +119,7 @@ public static class TimeEntryLimits
 
     public const int NoteMaxLength = 500;
     public const int ReasonMaxLength = 1000;
+    public const int TimeZoneIdMaxLength = 64;
     public const int CategoryDescriptionMaxLength = 500;
     public const int CategoryLabelMaxLength = 200;
     public const int ApprovalsMaxPageSize = 100;
@@ -293,6 +296,10 @@ public sealed record AcceptTimeSuggestionRequest(int ExpectedVersion, Guid? Task
 
 /// <summary><see cref="ExpectedVersion"/> is the switch row's version as last read, 0 when the entity has no row (F11).</summary>
 public sealed record SetLegalEntityTimerSwitchRequest(int ExpectedVersion, bool TimerEnabled, string? Reason);
+
+/// <summary>DL-11 — the company's time zone; a null <see cref="TimeZoneId"/> removes it (the tenant's zone applies).
+/// <see cref="ExpectedVersion"/> is the version of the same company row the switch uses, 0 when there is none.</summary>
+public sealed record SetLegalEntityTimeZoneRequest(int ExpectedVersion, string? TimeZoneId);
 
 // ── Responses ────────────────────────────────────────────────────────────────────────────────────────────────────
 // No field here is, or is computed as, a ratio of recorded time to an estimate or a target (pack §8.7, Z-4):
