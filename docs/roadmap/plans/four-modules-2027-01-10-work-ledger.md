@@ -306,3 +306,5 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
     (7.588 geçti, 18 kırmızı, en çok 6,7 GB). WSL'e 15 GB ayrılmış; aynı anda iki ağır iş tahmini, denenmedi. Depo `/home/dev/ERP-vNext`, `main`.
     18 kırmızının nedeni: MongoDB isteyen üç test sınıfında `Mongo` etiketi yok (o sohbetin teşhisi). İşlerin kabulünde bu 18'i tabandan gelen diye ayrı yazılır; düzeltmesi
     Platform test sahibinindir.
+16. **İzin'i paralel yürütme** (sahip sordu, 25 Aralık): 1. karar Windows ölçülmeden verilmişti. Üç hatlı senaryo hesaplanıyor (`leave-third-lane-scenario-2026-12-25.md`). Sonuç gelip sahip karar
+    verene dek 1. karar (B2) geçerlidir. Hazırlık için gereken: O-12 kararı, sürüm 16, kısa inceleme, iki onay.
