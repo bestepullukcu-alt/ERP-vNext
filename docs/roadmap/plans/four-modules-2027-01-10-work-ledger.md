@@ -340,3 +340,4 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
     Onay satırı **yazılmadı**: ikinci onaylayanın kendi yazısı beklenir (hedef 26 Aralık akşamı). O gelmeden kod başlamaz.
 33. **İzin paketi sürüm 16 (`3f9a2275…`): sahip onayladı** («Evet, onaylıyorum», 25 Aralık 10:40; soru, pakette listelenen platform dosyalarına yazma iznini açıkça içeriyordu). Canlıya çıkış ve MOD-0024 dosyaları dahil değil.
     İnceleme satırı yazıldı. Onay satırı **yazılmadı**: araç HIGH pakette ikinci kişi ister; onun kendi yazdığı genel söz (29. madde) ya da bu pakete onayı beklenir. Kod en erken 29 Aralık, 26. maddedeki koşullarla.
+34. **Ölçüm günlüğü tek elde toplanır** (sahip isteği, 25 Aralık): Windows'taki üç sohbet kendi alt sohbetlerinin bilgisini toplar, kuleye gönderir; günlüğe yalnız kule yazar. Windows'ta yeni sohbet gerekirse ve buradan açılamazsa sahip elle açar.
