@@ -18,7 +18,10 @@ public sealed record PlatformAuditEvent(
     // are. Only an update that knows both sends them (role_updated); the user events send neither (they list the names
     // of the changed fields in Metadata and never the values, which are personal data).
     IReadOnlyDictionary<string, object?>? BeforeState = null,
-    IReadOnlyDictionary<string, object?>? AfterState = null);
+    IReadOnlyDictionary<string, object?>? AfterState = null,
+    // MOD-0360-FU01 — Platform's AuditAppendRequest.IsMetaAudit: the row records that an audit trail was READ
+    // (rule AUD-001 §7). False for every event that existed before this member.
+    bool IsMetaAudit = false);
 
 /// <summary>
 /// BL-456 — forwards an AuthService audit event to Platform's central audit store, S2S, with the internal key.
@@ -29,4 +32,13 @@ public sealed record PlatformAuditEvent(
 public interface IPlatformAuditForwarder
 {
     Task ForwardAsync(PlatformAuditEvent auditEvent, CancellationToken ct = default);
+
+    /// <summary>
+    /// MOD-0360-FU01 — the same forwarding, for a caller that must KNOW whether Platform took the row (a meta-audit
+    /// read row: the history is not shown unless its read is recorded). Additive. Never throws.
+    /// </summary>
+    /// <returns>True only when Platform answered 2xx. False for everything else: no internal key configured, no
+    /// tenant, a non-success answer, a connection failure, a timeout, a cancelled call — and for an implementation
+    /// that does not provide this member (it has delivered nothing it can vouch for).</returns>
+    Task<bool> TryForwardAsync(PlatformAuditEvent auditEvent, CancellationToken ct = default) => Task.FromResult(false);
 }

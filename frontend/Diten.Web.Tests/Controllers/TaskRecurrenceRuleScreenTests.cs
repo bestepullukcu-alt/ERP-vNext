@@ -19,11 +19,31 @@ namespace Diten.Web.Tests.Controllers;
 /// genuinely optional, and the page answering at all. The last one matters because a route the web tier does not
 /// serve is answered 404 before authentication runs — which is exactly how a feature ships unreachable.</para>
 /// </summary>
-public sealed class TaskRecurrenceRuleScreenTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class TaskRecurrenceRuleScreenTests : IClassFixture<TaskRecurrenceRuleScreenTests.SharedHost>
 {
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly SharedHost _host;
 
-    public TaskRecurrenceRuleScreenTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public TaskRecurrenceRuleScreenTests(SharedHost host) => _host = host;
+
+    /// <summary>
+    /// One host (gateway pointed at a closed port) for every case of the class, disposed by xUnit when the class ends.
+    /// Deriving a new host per client (<c>WithWebHostBuilder</c> on every call) kept each host and its
+    /// <c>reloadOnChange</c> file watchers alive until the class ended; on Linux CI that exhausted the inotify instance limit (128) and failed unrelated Web tests.
+    /// </summary>
+    public sealed class SharedHost : IDisposable
+    {
+        private readonly WebApplicationFactory<Program> _base = new();
+
+        public SharedHost() => Factory = _base.WithWebHostBuilder(builder => builder.UseSetting("GatewayUrl", "http://localhost:59999"));
+
+        public WebApplicationFactory<Program> Factory { get; }
+
+        public void Dispose()
+        {
+            Factory.Dispose();
+            _base.Dispose();
+        }
+    }
 
     // ── The rule the engine's own comment says must never be sent ────────────────────────────────────────
 
@@ -150,9 +170,7 @@ public sealed class TaskRecurrenceRuleScreenTests : IClassFixture<WebApplication
 
     // ── harness ──────────────────────────────────────────────────────────────────────────────────────────
 
-    private HttpClient CreateClient() => _factory
-        .WithWebHostBuilder(builder => builder.UseSetting("GatewayUrl", "http://localhost:59999"))
-        .CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+    private HttpClient CreateClient() => _host.Factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
 
     /// <summary>A rule that is valid in every respect, so each test changes exactly one thing.</summary>
     private static TaskRecurrenceRuleEditViewModel Rule(Action<TaskRecurrenceRuleEditViewModel>? mutate = null)

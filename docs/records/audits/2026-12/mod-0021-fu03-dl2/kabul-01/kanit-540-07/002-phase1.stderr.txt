@@ -1,0 +1,53 @@
+.....................................................................................................................................................................................................................................................sssssss................./Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/case.py:550: ResourceWarning: unclosed file <_io.BufferedReader name=6>
+  method()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............................................................................................................................................................................................................................................................................................................/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:789: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py'>
+  lines.append(f"araç: .antigravity/scripts/verify_module_id.py sha256 {_sha256_bytes(open(script, 'rb').read())} · depo HEAD {head}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:789: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py'>
+  lines.append(f"araç: .antigravity/scripts/verify_module_id.py sha256 {_sha256_bytes(open(script, 'rb').read())} · depo HEAD {head}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:789: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py'>
+  lines.append(f"araç: .antigravity/scripts/verify_module_id.py sha256 {_sha256_bytes(open(script, 'rb').read())} · depo HEAD {head}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................./Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:297: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/tmpu0u6rhii/execution/portfolio/blueprint-master-plan-reconciliation.md' mode='r' encoding='utf-8'>
+  if not (os.path.exists(recon) and cid in open(recon, encoding="utf-8").read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:297: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/tmpu1contkf/execution/portfolio/blueprint-master-plan-reconciliation.md' mode='r' encoding='utf-8'>
+  if not (os.path.exists(recon) and cid in open(recon, encoding="utf-8").read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:297: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/tmpcq9za96y/execution/portfolio/blueprint-master-plan-reconciliation.md' mode='r' encoding='utf-8'>
+  if not (os.path.exists(recon) and cid in open(recon, encoding="utf-8").read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/.antigravity/scripts/verify_module_id.py:297: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/tmpcxgzu77c/execution/portfolio/blueprint-master-plan-reconciliation.md' mode='r' encoding='utf-8'>
+  if not (os.path.exists(recon) and cid in open(recon, encoding="utf-8").read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................
+----------------------------------------------------------------------
+Ran 619 tests in 981.424s
+
+OK (skipped=7)
+[xUnit.net 00:00:27.32]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_submission_preserves_browser_antiforgery_request_token [FAIL]
+[xUnit.net 00:00:44.75]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_with_an_unusable_request_token_is_refused_by_mvc(fault: "MissingToken") [FAIL]
+[xUnit.net 00:00:51.56]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_with_an_unusable_request_token_is_refused_by_mvc(fault: "InvalidToken") [FAIL]
+[xUnit.net 00:00:57.56]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_clears_only_the_optional_field_the_user_emptied(field: "SourceReference") [FAIL]
+[xUnit.net 00:00:57.80]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_clears_only_the_optional_field_the_user_emptied(field: "PatientSubjectCode") [FAIL]
+[xUnit.net 00:00:57.96]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_clears_only_the_optional_field_the_user_emptied(field: "EventOnsetDate") [FAIL]
+[xUnit.net 00:00:58.24]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_clears_only_the_optional_field_the_user_emptied(field: "ReporterContactSummary") [FAIL]
+[xUnit.net 00:03:06.92]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(fault: "SuppressUpdate") [FAIL]
+[xUnit.net 00:03:42.88]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(fault: "MissingJsdom") [FAIL]
+[xUnit.net 00:04:26.93]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(fault: "MissingReceipt") [FAIL]
+[xUnit.net 00:05:07.52]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(fault: "BridgeFailure") [FAIL]
+[xUnit.net 00:05:07.67]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_preserves_subsecond_received_and_awareness_instants(caseName: "timestamp-mixed-offsets") [FAIL]
+[xUnit.net 00:05:07.84]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_preserves_subsecond_received_and_awareness_instants(caseName: "timestamp-seven-ticks--0400") [FAIL]
+[xUnit.net 00:05:07.97]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_preserves_subsecond_received_and_awareness_instants(caseName: "timestamp-seven-ticks-+0530") [FAIL]
+[xUnit.net 00:05:08.10]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_preserves_subsecond_received_and_awareness_instants(caseName: "timestamp-seven-ticks-Z") [FAIL]
+[xUnit.net 00:05:09.62]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_optional_source_reference_and_patient_code_match_service_validation [FAIL]
+[xUnit.net 00:05:09.78]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_sends_the_users_nonempty_change(field: "EventOnsetDate") [FAIL]
+[xUnit.net 00:05:09.90]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_sends_the_users_nonempty_change(field: "SourceReference") [FAIL]
+[xUnit.net 00:05:21.12]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_sends_the_users_nonempty_change(field: "ReporterContactSummary") [FAIL]
+[xUnit.net 00:05:21.81]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_sends_the_users_nonempty_change(field: "PatientSubjectCode") [FAIL]
+[xUnit.net 00:05:24.09]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_submission_reaches_the_real_store [FAIL]
+[xUnit.net 00:05:24.22]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_accepts_the_services_explicit_empty_product_collection [FAIL]
+[xUnit.net 00:05:36.84]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Mvc_update_preserves_untouched_stored_text_and_reference_sequence [FAIL]
+[xUnit.net 00:06:02.82]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_requires_a_complete_well_shaped_detail_before_enabling_save [FAIL]

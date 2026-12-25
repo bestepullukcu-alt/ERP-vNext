@@ -88,6 +88,8 @@
   <data name="ActionVerb_Run" xml:space="preserve"><value>Exécuter</value></data>
   <data name="ActionVerb_Execute" xml:space="preserve"><value>Exécuter</value></data>
   <data name="ActionVerb_Retry" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="ActionVerb_RecordDepotResponse" xml:space="preserve"><value>Enregistrer la réponse du dépôt</value></data>
+  <data name="ActionVerb_RetryTransmission" xml:space="preserve"><value>Relancer la transmission</value></data>
   <data name="ActionVerb_Evaluate" xml:space="preserve"><value>Évaluer</value></data>
   <data name="ActionVerb_Initialize" xml:space="preserve"><value>Initialiser</value></data>
   <data name="ActionVerb_Compare" xml:space="preserve"><value>Comparer</value></data>
@@ -107,6 +109,8 @@
   <data name="ActionVerb_Change" xml:space="preserve"><value>Changer</value></data>
   <data name="ActionVerb_UpdateBrand" xml:space="preserve"><value>Modifier la marque</value></data>
   <data name="ActionVerb_ChangeStatus" xml:space="preserve"><value>Changer le statut</value></data>
+  <data name="ActionVerb_Close" xml:space="preserve"><value>Clôturer</value></data>
+  <data name="ActionVerb_Comment" xml:space="preserve"><value>Commenter</value></data>
   <data name="ActionVerb_Commit" xml:space="preserve"><value>Finaliser</value></data>
   <data name="ActionVerb_Configure" xml:space="preserve"><value>Configurer</value></data>
   <data name="ActionVerb_Confirm" xml:space="preserve"><value>Confirmer</value></data>
@@ -136,6 +140,8 @@
   <data name="ActionVerb_ReadAggregate" xml:space="preserve"><value>Consulter la synthèse</value></data>
   <data name="ActionVerb_Rebase" xml:space="preserve"><value>Réaligner</value></data>
   <data name="ActionVerb_Recover" xml:space="preserve"><value>Récupérer</value></data>
+  <data name="ActionVerb_Post" xml:space="preserve"><value>Comptabiliser</value></data>
+  <data name="ActionVerb_Recount" xml:space="preserve"><value>Recompter</value></data>
   <data name="ActionVerb_Release" xml:space="preserve"><value>Libérer</value></data>
   <data name="ActionVerb_Reopen" xml:space="preserve"><value>Rouvrir</value></data>
   <data name="ActionVerb_Replace" xml:space="preserve"><value>Remplacer</value></data>
@@ -194,4 +200,10 @@
     <value>Le rôle dispose déjà de cette autorisation. Actualisez la page.</value>
   </data>
   <data name="ErrorRolePermissionRevokeLastSteward" xml:space="preserve"><value>Retirer cette autorisation ne laisserait aucun autre compte actif pouvant ajouter des utilisateurs. Accordez d'abord ce droit à un autre utilisateur.</value></data>
+  <data name="ActionVerb_Triage" xml:space="preserve">
+    <value>Effectuer le Triage</value>
+  </data>
+  <data name="ActionVerb_Route" xml:space="preserve">
+    <value>Orienter</value>
+  </data>
 </root>

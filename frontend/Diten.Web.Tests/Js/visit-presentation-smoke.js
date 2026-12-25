@@ -1,6 +1,6 @@
 /* WP-VW-W3 (W3-WEB-b) - DOM smoke of visit-presentation.js in Node: a fake document, a stub fetch and controlled timers.
    Run by VisitPresentationWebTests with the CRM script folder as argv[2] and the scenario as argv[3]
-   (run | tablet | summary | notStarted); prints one JSON object. */
+   (run | tablet | summary | summaryNoAccount | notStarted | productCard); prints one JSON object. */
 const dir = process.argv[2];
 const scenario = process.argv[3] || 'run';
 const nodes = {};
@@ -24,7 +24,7 @@ const el = id => nodes[id] || (nodes[id] = mk(id));
 const root = el('vp-root');
 Object.assign(root.attrs, {
   'data-api-base': '/api', 'data-workspace-url': '/ws', 'data-report-url': '/report', 'data-planned-visit-id': 'pv1',
-  'data-phase': scenario === 'summary' ? 'summary' : 'run', 'data-can-record': 'true', 'data-can-read-visit': 'true', 'data-can-pick-people': 'true'
+  'data-phase': scenario.startsWith('summary') ? 'summary' : 'run', 'data-can-record': 'true', 'data-can-read-visit': 'true', 'data-can-pick-people': 'true'
 });
 root.addEventListener = (ev, fn) => { listeners.root[ev] = fn; };
 global.document = {
@@ -54,6 +54,17 @@ const presentation = {
   objectionCategories: [{ code: 'price', label: 'Fiyat' }, { code: 'efficacy', label: 'Etkinlik' }],
   warnings: []
 };
+// WP-VW-W3-FIX-2 — productCard: a product without approved content comes FIRST as one card (kind product), then A's slide
+const N = 'cccccccc-0000-0000-0000-00000000000c', EMPTY = '00000000-0000-0000-0000-000000000000';
+if (scenario === 'productCard') {
+  presentation.slides = [
+    { index: 0, productId: N, productCode: 'NEO', productName: 'TUTUKON NEO', role: 'promo', stepId: EMPTY, contentId: EMPTY, title: 'TUTUKON NEO', subtitle: null,
+      bullets: [], references: [], asset: { kind: 'none', url: null }, presentation: { keyMessage: null, talkTrack: null, targetSeconds: null, transition: null },
+      objections: [], kind: 'product', noContentReason: 'no_approved_content' },
+    Object.assign({}, presentation.slides[0], { index: 1, kind: 'content' })
+  ];
+  presentation.warnings = ['no_steps', 'asset_not_available'];
+}
 const started = {
   id: 'ex1', plannedVisitId: 'pv1', status: 'started', kind: 'in_person', startedAt: '2026-10-15T09:00:00Z',
   productTimings: [{ productId: A, seconds: 40 }], slideTimings: [{ productId: A, stepId: 's1', seconds: 40 }],
@@ -73,7 +84,7 @@ global.fetch = (url, o) => {
   else if (url === '/api/execution/by-plan/pv1') data = scenario === 'notStarted' ? null : started;
   else if (url.endsWith('/brief')) data = { plannedVisitId: 'pv1', lastVisitDate: '2026-10-01', outcomeCode: 'positive', followUpNotes: 'Literatür gönder', samples: [{ quantity: 2 }] };
   else if (url === '/api/execution/contract') data = { policy: { doctorConfirmation: true, durationConsistency: true, shortVisitSeconds: 120 } };
-  else if (url === '/api/visits/pv1') data = { targetDisplayName: 'Dr. Ayşe Kaya', accountDisplayName: 'Hacettepe' };
+  else if (url === '/api/visits/pv1') data = { targetDisplayName: 'Dr. Ayşe Kaya', accountDisplayName: scenario === 'summaryNoAccount' ? '' : 'Hacettepe' };
   else if (url === '/api/people') data = { people: [{ userId: 'u1', displayName: 'Selin Karaca' }] };
   else if (url.endsWith('/capture')) data = started;
   else if (url.endsWith('/finish')) data = finished;
@@ -91,7 +102,12 @@ global.window.VisitPresentationL10n = {
   TabNotes: 'Notlar', TabMarks: 'İşaretler', TabNote: 'Not al', TalkTrack: 'Konuşma metni', KeyMessage: 'Anahtar mesaj',
   ThisSlide: 'Bu slayt {0}', TargetLabel: 'hedef ≈ {0}', TargetSeconds: '{0} sn', TargetMinutes: '{0} dk', LiveChip: 'Devam ediyor · {0}',
   Flag_objection: 'İtiraz etti', ObjectionWith: '{0}: {1}', ForThisDoctor: 'Bu doktor için', BriefLastVisit: 'Son ziyaret: {0}',
-  SignatureTitleSample: 'Numune teslimi · doktor imzası', SignatureTitleApproval: 'Doktor onayı', SummaryTitle: 'Ziyaret bitti', FinishVisit: 'Ziyareti bitir'
+  SignatureTitleSample: 'Numune teslimi · doktor imzası', SignatureTitleApproval: 'Doktor onayı', SummaryTitle: 'Ziyaret bitti', FinishVisit: 'Ziyareti bitir',
+  SummaryLine: '{0} · {1} · {2}–{3}', SummaryLineNoAccount: '{0} · {1}–{2}',
+  RolePromo: 'Tanıtım', RoleReminder: 'Hatırlatma', ImagePlaceholder: 'onaylı içerik görseli',
+  ProductInfo: 'Ürün bilgisi', NoApprovedContent: 'Onaylı sunum içeriği yok · sözlü anlatım',
+  NoContentReason_no_approved_content: 'Bu ürün için yayımlanmış içerik yok.',
+  NoContentReason_ambiguous_journey: 'Bu ürün için birden fazla içerik yolculuğu var; pazarlama birini seçmeli.'
 };
 require(dir + '/VisitPresentation/visit-presentation.js');
 
@@ -111,7 +127,7 @@ const docHtml = () => ['vp-ptabs', 'vp-slide', 'vp-ref', 'vp-dots', 'vp-slide-no
 
   if (scenario === 'notStarted') { process.stdout.write(JSON.stringify(Object.assign(out, { calls: calls.map(c => c.method + ' ' + c.url) }))); return; }
 
-  if (scenario === 'summary') {
+  if (scenario.startsWith('summary')) {
     out.finishCalls = posts('/finish').length;
     out.summaryShown = !el('vp-summary').classList.contains('d-none');
     out.summary = el('vp-summary').innerHTML;
@@ -139,6 +155,30 @@ const docHtml = () => ['vp-ptabs', 'vp-slide', 'vp-ref', 'vp-dots', 'vp-slide-no
     out.finishCallsAfterExit = posts('/finish').length; // the exit never finishes the visit
     click('relock');
     out.relockedPanelOpen = root.classList.contains('vp-panel-open');
+    process.stdout.write(JSON.stringify(out));
+    return;
+  }
+
+  if (scenario === 'productCard') {
+    // E4a / E4b on the card, then two visible seconds on it, an interest + an objection on its product, Next → the capture
+    out.doc = docHtml();
+    out.rep = el('vp-rep').innerHTML;
+    intervalFn(); intervalFn();
+    click('tab', { 'data-tab': 'marks' });
+    click('interest', { 'data-interest': 'interested' });
+    click('flag', { 'data-flag': 'objection' });
+    click('category', { 'data-category': 'price' });
+    click('next');
+    out.docAfterNext = el('vp-slide').innerHTML;
+    flush();
+    await settle();
+    const put = puts()[puts().length - 1];
+    out.captureBody = put ? JSON.parse(put.body) : null;
+    click('finish');
+    click('confirm-yes');
+    await settle();
+    const fin = posts('/finish')[0];
+    out.finishBody = fin ? JSON.parse(fin.body) : null;
     process.stdout.write(JSON.stringify(out));
     return;
   }

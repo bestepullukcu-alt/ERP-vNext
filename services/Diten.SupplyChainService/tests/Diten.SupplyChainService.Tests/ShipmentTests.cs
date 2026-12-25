@@ -72,7 +72,7 @@ public sealed class ShipmentTests(ITestOutputHelper output)
  {"sourceModule":"MOD-0141","sourceType":"SALES_ORDER","sourceDocumentId":"SO-900","warehouseReferenceId":"wh-01",
  "shipToReference":"CUST-100/ADDR-2","plannedShipAt":"2026-09-20T08:00:00Z","plannedDeliverAt":"2026-09-21T16:00:00Z",
  "lines":[{"lineNumber":"1","itemId":"b1f2c3d4-0000-0000-0000-000000000001","skuId":"c3d4e5f6-0000-0000-0000-000000000002",
- "quantity":"30.000","uomId":"EA","inventoryReferenceId":"rsv-4001","skuLevel":"Lsku"}]}
+ "quantity":"30.000","uomId":"EA","inventoryReferenceId":"rsv-4001","skuLevel":"Lsku","fromLocationId":"loc-01"}]}
  """)!.AsObject();
     private static JsonObject Transition(string status) => new() { ["targetStatus"] = status, ["occurredAt"] = "2026-09-20T08:15:00Z" };
     private static JsonObject Pod() => new()
@@ -178,14 +178,17 @@ public sealed class ShipmentTests(ITestOutputHelper output)
         Assert.Equal(200, (await Send(c, "GET", "/" + id, omitLeClaim: true)).Status);
         Assert.Equal(400, (await Send(c, "GET", "/" + id, omitCorrelation: true)).Status);
         Assert.Equal(400, (await Send(c, "GET", "/" + id, correlation: "not-a-uuid")).Status);
-        Assert.Equal(400, (await Send(c, "POST", $"/{id}/transition", Transition("Planned"), "other-root", correlation: Guid.NewGuid().ToString())).Status);
+        // MOD-0183 r11 CR-1 (R11-2): a different correlation is accepted — the root is the service's, and behind the Gateway
+        // every request arrives with a new one. Before DL-8 this line asserted 400. A missing or non-UUID one stays 400 (R11-6).
+        Assert.Equal(200, (await Send(c, "POST", $"/{id}/transition", Transition("Planned"), "other-root", correlation: Guid.NewGuid().ToString())).Status);
         var bad = CreateBody(); bad["tenantId"] = _tenant.ToString(); Assert.Equal(400, (await Send(c, "POST", "", bad, "scope-body")).Status);
         bad = CreateBody(); bad.Remove("plannedShipAt"); Assert.Equal(400, (await Send(c, "POST", "", bad, "missing")).Status);
         bad = CreateBody(); bad["lines"]![0]!["quantity"] = "1e3"; Assert.Equal(400, (await Send(c, "POST", "", bad, "quantity")).Status);
         Assert.Equal(400, (await Send(c, "POST", "", CreateBody(), new string('x', 129))).Status);
         Assert.Equal(400, (await Send(c, "POST", "", CreateBody())).Status);
         Assert.Equal(400, (await Send(c, "GET", "?pageSize=201")).Status);
-        Assert.Equal(1, await Count(app, "sce_shipment_history"));
+        // Create and the accepted Planned above; none of the refusals wrote.
+        Assert.Equal(2, await Count(app, "sce_shipment_history"));
         await Db(app).GetCollection<BsonDocument>("sce_shipments").UpdateOneAsync(Scope() & new BsonDocument("_id", id.ToString()), new BsonDocument("$set", new BsonDocument { { "IsDeleted", true }, { "DeletedAt", DateTimeOffset.UtcNow.ToString("O") } }));
         Assert.Equal(404, (await Send(c, "GET", "/" + id)).Status);
         Assert.Equal(0, (await Send(c, "GET", "")).Body["total"]!.GetValue<int>());

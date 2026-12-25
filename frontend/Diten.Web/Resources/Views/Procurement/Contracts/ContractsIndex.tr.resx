@@ -64,4 +64,14 @@
   <data name="ClauseBodyPlaceholder" xml:space="preserve"><value>Standart clause metnini girin</value></data>
   <data name="AddClause" xml:space="preserve"><value>Clause Ekle</value></data>
   <data name="ClauseCreated" xml:space="preserve"><value>Clause kütüphaneye eklendi.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Bu işlem sözleşmenin mevcut durumunda yapılamaz.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Sözleşme bulunamadı.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>Tedarikçi ya da RFx etkinliği bulunamadı.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Gönderilen bilgiler eksik ya da geçersiz değer içeriyor. Alanları kontrol edip yeniden deneyin.</value></data>
+  <data name="ErrorDuplicateClause" xml:space="preserve"><value>Kütüphanede bu kategori ve başlıkta bir madde zaten var.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Tedarikçi bu şirkette işleme kapalı. Tedarikçi kaydındaki durumu kontrol edin.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>Sözleşme bulunamadı</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>Kayıt silinmiş ya da başka bir şirkete ait olabilir. Listeye dönün ve kaydı oradan açın.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Kayıt yüklenemedi</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>Servis beklendiği gibi yanıt vermedi. Biraz sonra sayfayı yenileyin; sorun sürerse yöneticinize başvurun.</value></data>
 </root>

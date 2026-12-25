@@ -64,4 +64,14 @@
   <data name="ClauseBodyPlaceholder" xml:space="preserve"><value>Ingrese el texto de la cláusula estándar</value></data>
   <data name="AddClause" xml:space="preserve"><value>Agregar cláusula</value></data>
   <data name="ClauseCreated" xml:space="preserve"><value>Cláusula agregada a la biblioteca.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Esta acción no está permitida en el estado actual del contrato.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>No se encontró el contrato.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>No se encontró el proveedor o el evento RFx.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Los datos enviados están incompletos o contienen valores no válidos. Revise los campos e inténtelo de nuevo.</value></data>
+  <data name="ErrorDuplicateClause" xml:space="preserve"><value>Ya existe en la biblioteca una cláusula con esta categoría y este título.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Este proveedor está cerrado a transacciones en esta empresa. Compruebe su estado en la ficha del proveedor.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>Contrato no encontrado</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>Es posible que se haya eliminado o que pertenezca a otra empresa. Vuelva a la lista y abra el registro desde allí.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>No se pudo cargar el registro</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>El servicio no respondió como se esperaba. Actualice la página en unos instantes; si el problema continúa, póngase en contacto con su administrador.</value></data>
 </root>

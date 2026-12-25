@@ -1,3 +1,4 @@
+using Diten.BuildingBlocks.CentralAudit;
 using Diten.ProcurementService.Application.Common;
 using Diten.ProcurementService.Domain.Entities;
 using Diten.ProcurementService.Domain.Repositories;
@@ -15,9 +16,11 @@ public sealed class PurchaseOrderRepository : IPurchaseOrderRepository
     private readonly IMongoCollection<PurchaseOrder> _purchaseOrders;
     private readonly Guid _tenantId;
     private readonly Guid _legalEntityId;
+    private readonly IMongoClient _client;
 
     public PurchaseOrderRepository(IMongoDatabase database, ITenantContext tenantContext)
     {
+        _client = database.Client;
         _purchaseOrders = database.GetCollection<PurchaseOrder>(RequisitionPoIndexConfiguration.PurchaseOrderCollectionName);
         _tenantId = tenantContext.TenantId;
         _legalEntityId = tenantContext.LegalEntityId;
@@ -35,6 +38,28 @@ public sealed class PurchaseOrderRepository : IPurchaseOrderRepository
             filter &= Builders<PurchaseOrder>.Filter.Eq(x => x.Status, status.Value);
         }
         return await _purchaseOrders.Find(filter).SortBy(x => x.PoId).ToListAsync(cancellationToken);
+    }
+
+    /// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0141 DL-5): server-mode page / export read over <see cref="TenantFilter"/>.</summary>
+    public Task<ServerListPage<PurchaseOrder>> ListPageAsync(PurchaseOrderListCriteria criteria, ServerListOrder order, ServerListWindow window,
+        CancellationToken cancellationToken = default)
+    {
+        var filter = ServerListMongo.Search<PurchaseOrder>(criteria.Search, nameof(PurchaseOrder.PoId), nameof(PurchaseOrder.SupplierId));
+        if (!string.IsNullOrWhiteSpace(criteria.SupplierId))
+            filter &= Builders<PurchaseOrder>.Filter.Eq(x => x.SupplierId, criteria.SupplierId);
+        if (criteria.Statuses.Count > 0)
+            filter &= Builders<PurchaseOrder>.Filter.In(x => x.Status, criteria.Statuses);
+
+        var element = order.Key switch
+        {
+            "poId" => "PoId",
+            "supplierId" => "SupplierId",
+            "status" => "Status",
+            "currency" => "Currency",
+            _ => throw new ArgumentOutOfRangeException(nameof(order), order.Key, "Not a PurchaseOrder list key.")
+        };
+        return ServerListMongo.PageAsync(_purchaseOrders, TenantFilter(), filter, ServerListMongo.Sort<PurchaseOrder>(element, order.Descending),
+            window, cancellationToken);
     }
 
     public async Task<PurchaseOrder?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
@@ -86,8 +111,22 @@ public sealed class PurchaseOrderRepository : IPurchaseOrderRepository
             Builders<PurchaseOrder>.Filter.Eq(x => x.Version, expectedVersion));
 
         entity.Version = expectedVersion + 1;
-        var result = await _purchaseOrders.ReplaceOneAsync(filter, entity, cancellationToken: cancellationToken);
-        return result.ModifiedCount > 0;
+
+        // MOD-0141 DL-6 / DL-7 (§21, BL-501 path b; RequireEnlistment): the write and — only when it wrote — the running marked
+        // command's central-audit row in the SAME transaction (no marked command → no-op). An outbox failure aborts the write;
+        // a version mismatch writes nothing and files nothing.
+        using var session = await _client.StartSessionAsync(cancellationToken: cancellationToken);
+        return await session.WithTransactionAsync(async (s, ct) =>
+        {
+            var result = await _purchaseOrders.ReplaceOneAsync(s, filter, entity, cancellationToken: ct);
+            var written = result.ModifiedCount > 0;
+            if (written)
+            {
+                await CentralAuditTransaction.EnlistAsync(s, entity.Id, ct);
+            }
+
+            return written;
+        }, cancellationToken: cancellationToken);
     }
 
     public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default)

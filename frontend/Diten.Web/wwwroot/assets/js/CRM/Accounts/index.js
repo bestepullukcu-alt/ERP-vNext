@@ -30,11 +30,59 @@ const AccountsList = (function () {
     // Country-scope + territory-node options come from MOD-0151 Territory Management (distinct across the tenant),
     // not just from the accounts on this page. Loaded once in setupFilters; falls back to row-derived values if empty.
     let territoryLookups = { countryScopes: [], nodes: [] };
+    // CRM-ACC-LBL — code → label (UI language) maps for the account-type (col 4) and status (col 6) cells, built from the
+    // same /lookups answer that fills the filter chips. Empty until it arrives (or when it fails): cells show the code.
+    const referenceLabels = { accountType: new Map(), status: new Map() };
+    const labelOf = (map, code) => {
+        const key = normalizeString(code);
+        return (key && map.get(key)) || code;
+    };
+    const toLabelMap = (items) => new Map((Array.isArray(items) ? items : [])
+        .filter((item) => item?.value)
+        .map((item) => [String(item.value), item.text || String(item.value)]));
+    const escapeHtml = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     let L = window.L10n || {};
 
     const syncL10n = () => {
         const current = window.L10n;
         if (current && typeof current === 'object' && Object.keys(current).length) L = current;
+    };
+
+    // MOD-0149-FU02 DL-4 (§11.1): the list's own `data.visibility` decides the information banner above the table.
+    // unassigned + none → no territory; tenant_wide → company scope unknown, whole tenant shown; anything else (e.g.
+    // unassigned + resolved, or an old server without the field) → no banner. Returns the L10n key, or null.
+    const bannerKeyFor = (visibility) => {
+        if (!visibility || typeof visibility !== 'object') return null;
+        const territoryStatus = visibility.territoryStatus ?? visibility.TerritoryStatus;
+        const companyScope = visibility.companyScope ?? visibility.CompanyScope;
+        if (companyScope === 'tenant_wide') return 'VisibilityTenantWide';
+        if (territoryStatus === 'unassigned' && companyScope === 'none') return 'VisibilityNoTerritory';
+        return null;
+    };
+    // The text comes only from the page's L10n bridge; without it the banner stays hidden (no literal fallback).
+    const renderVisibilityBanner = (visibility) => {
+        const banner = document.getElementById('accountsVisibilityBanner');
+        if (!banner) return;
+        syncL10n();
+        const key = bannerKeyFor(visibility);
+        const text = key ? (L[key] || '') : '';
+        const textEl = banner.querySelector('[data-visibility-banner-text]');
+        if (textEl) textEl.textContent = text;
+        banner.classList.toggle('d-none', !text);
+    };
+    // Reshape the Response<PagedResult> envelope into the DataTables server-side page. recordsTotal is the scoped
+    // unfilteredTotal (MOD-0149-FU02 AC-32), recordsFiltered the filtered total.
+    const toServerSidePage = (raw, draw) => {
+        let json;
+        try { json = JSON.parse(raw); } catch (e) { json = {}; }
+        const paged = json?.data ?? json?.Data ?? {};
+        const items = paged.items ?? paged.Items ?? [];
+        const filtered = paged.total ?? paged.Total ?? items.length;             // recordsFiltered
+        const totalAll = paged.unfilteredTotal ?? paged.UnfilteredTotal ?? filtered; // recordsTotal
+        return {
+            page: { draw, recordsTotal: totalAll, recordsFiltered: filtered, data: items },
+            visibility: paged.visibility ?? paged.Visibility ?? null
+        };
     };
 
     const getAuthHeaders = (includeJson = false) =>
@@ -347,6 +395,8 @@ const AccountsList = (function () {
             });
             if (!res.ok) return;
             const data = await res.json();
+            referenceLabels.status = toLabelMap(data?.statuses);
+            referenceLabels.accountType = toLabelMap(data?.accountTypes);
             appendOptions(statusSelect, Array.isArray(data?.statuses) ? data.statuses : []);
             appendOptions(accountTypeSelect, Array.isArray(data?.accountTypes) ? data.accountTypes : []);
         } catch (error) {
@@ -426,6 +476,8 @@ const AccountsList = (function () {
 
     const setupFilters = async (api) => {
         await loadLookupOptions();
+        // CRM-ACC-LBL — re-render the rows already drawn so their type/status cells show the labels (no new request).
+        try { api.rows().invalidate('data'); } catch (e) { }
         await loadTerritoryLookups();
         populateCountryScopeOptions(api);
         populateTerritoryOptions(api, []);
@@ -622,19 +674,11 @@ const AccountsList = (function () {
                 // Reshape the Response<PagedResult> envelope into the {draw,recordsTotal,recordsFiltered,data} contract
                 // DataTables server-side expects. Runs in jQuery BEFORE DataTables reads the counts, so it is the only
                 // reliable place to remap them (a dataSrc function runs too late for recordsTotal/recordsFiltered).
+                // Only successful responses reach it; a 503 keeps the existing general error path.
                 dataFilter: function (raw) {
-                    let json;
-                    try { json = JSON.parse(raw); } catch (e) { json = {}; }
-                    const paged = json?.data ?? json?.Data ?? {};
-                    const items = paged.items ?? paged.Items ?? [];
-                    const filtered = paged.total ?? paged.Total ?? items.length;             // recordsFiltered
-                    const totalAll = paged.unfilteredTotal ?? paged.UnfilteredTotal ?? filtered; // recordsTotal
-                    return JSON.stringify({
-                        draw: lastDrawToken,
-                        recordsTotal: totalAll,
-                        recordsFiltered: filtered,
-                        data: items
-                    });
+                    const result = toServerSidePage(raw, lastDrawToken);
+                    renderVisibilityBanner(result.visibility);
+                    return JSON.stringify(result.page);
                 },
                 dataSrc: 'data'
             },
@@ -683,14 +727,19 @@ const AccountsList = (function () {
                         }
                     },
                     {
+                        // CRM-ACC-LBL — the label in the UI language is shown; search/sort/filter values stay the code.
                         targets: 4,
-                        render: (data) => data ? `<span class="badge bg-label-info">${data}</span>` : ''
+                        render: (data, type) =>
+                            type === 'display' && data
+                                ? `<span class="badge bg-label-info">${escapeHtml(labelOf(referenceLabels.accountType, data))}</span>`
+                                : (data ?? '')
                     },
                     {
+                        // CRM-ACC-LBL — label shown; the badge tone still comes from the code (statusBadgeClass).
                         targets: 6,
                         render: (data, type) =>
                             type === 'display' && data
-                                ? `<span class="badge ${statusBadgeClass(data)}">${data}</span>`
+                                ? `<span class="badge ${statusBadgeClass(data)}">${escapeHtml(labelOf(referenceLabels.status, data))}</span>`
                                 : (data ?? '')
                     },
                     {
@@ -786,7 +835,8 @@ const AccountsList = (function () {
             registerTableFilters();
             initDataTable();
             bindEvents();
-        }
+        },
+        bannerKeyFor
     };
 })();
 

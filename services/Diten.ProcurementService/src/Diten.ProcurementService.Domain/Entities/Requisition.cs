@@ -53,8 +53,27 @@ public sealed class Requisition : EntityBase
 
     public string? Justification { get; set; }
 
-    /// <summary>Submit'te MOD-0023 workflow seam'inden atanır (bu dilimde server-side üretilir; nullable).</summary>
+    /// <summary>
+    /// MOD-0023 iş akışı örneğinin kimliği. MOD-0141 DL-7 (M-2): modül içi onayda BOŞ kalır — sahte <c>WF-</c> kimliği
+    /// üretilmez; MOD-0023 bağlanınca dolar. DL-7'den önce yazılmış <c>WF-…</c> değerleri taşınmaz ve silinmez.
+    /// </summary>
     public string? WorkflowInstanceId { get; set; }
+
+    // ── Gönderim ve karar izi (MOD-0141 DL-7; pack §4) — sunucu yazar, yükte gelmez ──
+    /// <summary>Talebi gönderen kullanıcının kimliği (token <c>sub</c>); dört göz kuralının kaynağı. Boşsa (DL-7 öncesi) karar 409.</summary>
+    public string? SubmittedBy { get; set; }
+
+    /// <summary>Gönderim anı (UTC).</summary>
+    public DateTimeOffset? SubmittedAt { get; set; }
+
+    /// <summary>Onaylayan ya da reddeden kullanıcının kimliği.</summary>
+    public string? DecidedBy { get; set; }
+
+    /// <summary>Karar anı (UTC).</summary>
+    public DateTimeOffset? DecidedAt { get; set; }
+
+    /// <summary>Karar gerekçesi (trim sonrası; redde zorunlu, en çok 1000 karakter).</summary>
+    public string? DecisionReason { get; set; }
 
     // ── Dış besleme (DEC-INV-19) ────────────────────────────────────────────────
     public string? SourceSystem { get; set; }
@@ -66,4 +85,10 @@ public sealed class Requisition : EntityBase
 
     /// <summary>Submit idempotency anahtarı. Aynı key ile replay → yeniden gönderilmez.</summary>
     public string? SubmitIdempotencyKey { get; set; }
+
+    /// <summary>
+    /// Karar (onay / red) idempotency anahtarı (MOD-0141 DL-7, pack §4 Revizyon 3 F-3). İç alan; yanıtta ve sözleşmede yok.
+    /// Aynı anahtar + aynı eylem (durum eyleme karşılık geliyorsa) → tekrar; ikinci geçiş yok.
+    /// </summary>
+    public string? DecisionIdempotencyKey { get; set; }
 }

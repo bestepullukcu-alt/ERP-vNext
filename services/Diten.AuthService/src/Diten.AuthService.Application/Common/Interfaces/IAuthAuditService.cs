@@ -17,4 +17,18 @@ public interface IAuthAuditService
     /// </remarks>
     Task<bool> WriteOnceAsync(Guid auditId, string eventName, Guid? userId, Guid tenantId, string metadata, CancellationToken ct = default) =>
         throw new NotSupportedException("Idempotent audit write is unavailable.");
+
+    /// <summary>
+    /// MOD-0018-FU31 (decision 08) — read only: whether a row with <paramref name="auditId"/> exists IN
+    /// <paramref name="tenantId"/>. Additive with a refusing default, like <see cref="WriteOnceAsync"/>.
+    /// </summary>
+    Task<bool> ExistsAsync(Guid auditId, Guid tenantId, CancellationToken ct = default) =>
+        throw new NotSupportedException("Audit read is unavailable.");
+
+    /// <summary>
+    /// MOD-0018-FU31 (decision 08) — read only: the tenant's rows of one event name (served by the existing
+    /// <c>(EventName, OccurredAt)</c> / <c>(TenantId, OccurredAt)</c> indexes). Never runs without a tenant.
+    /// </summary>
+    Task<IReadOnlyList<Diten.AuthService.Domain.Entities.AuthAuditLog>> ListByEventAsync(string eventName, Guid tenantId, CancellationToken ct = default) =>
+        throw new NotSupportedException("Audit read is unavailable.");
 }

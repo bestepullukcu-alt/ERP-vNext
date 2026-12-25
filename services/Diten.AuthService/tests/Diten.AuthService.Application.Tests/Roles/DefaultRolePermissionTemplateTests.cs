@@ -290,6 +290,8 @@ public sealed class DefaultRolePermissionTemplateTests
         Assert.DoesNotContain("mdm.product-legal-entity-scopes.read", adminKeys);
         Assert.Equal(
             [
+                // MOD-0018-FU32 DL-0 (K-7 (a), record 16 decision 18): 43 → 44.
+                "crm.account-ship-to.read",
                 "mdm.finished-goods.create",
                 "mdm.finished-goods.read",
                 "mdm.finished-goods.retire",
@@ -331,9 +333,119 @@ public sealed class DefaultRolePermissionTemplateTests
                 "mdm.product-legal-entity-scopes.end",
                 "mdm.product-legal-entity-scopes.read",
                 "mdm.product-legal-entity-scopes.replace",
-                "mdm.product-master.read"
+                "mdm.product-master.read",
+                // MOD-0018-FU31 (pack AC-1, the measured change): 42 → 43.
+                "warehouse.outbound-shipments.read"
             ],
             DefaultRolePermissionTemplate.EntitlementOnlyViewerPermissions.OrderBy(k => k).ToArray());
+    }
+
+    // ── MOD-0018-FU31 ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    private static List<Permission> WarehouseCatalog20() =>
+        Diten.AuthService.Application.Common.Services.PutawayPickingPackingEntitlementGrantProfile.CoreKeys
+            .Order(StringComparer.Ordinal)
+            .Select(key =>
+            {
+                var resource = key["warehouse.".Length..key.LastIndexOf('.')];
+                return new Permission("warehouse", resource, key[(key.LastIndexOf('.') + 1)..], key, null,
+                    moduleOverride: "putaway-picking-packing");
+            })
+            .ToList();
+
+    // AC-1 (MOD-0178 AC-76 (a)) — sabotage (de): the key out of EntitlementOnlyViewerPermissions → this test is red.
+    [Fact]
+    public void FU31_AC1_default_Viewer_template_excludes_the_outbound_read_and_keeps_the_other_four_warehouse_reads()
+    {
+        var catalog = WarehouseCatalog20();
+        Assert.Equal(20, catalog.Count);
+
+        var viewerKeys = DefaultRolePermissionTemplate.SelectFor(DefaultRolePermissionTemplate.ViewerRole, catalog)
+            .Select(p => p.Key).Order(StringComparer.Ordinal).ToArray();
+
+        Assert.DoesNotContain("warehouse.outbound-shipments.read", viewerKeys);
+        Assert.Equal(
+            ["warehouse.location-roles.read", "warehouse.packages.read", "warehouse.pick-tasks.read", "warehouse.putaway-tasks.read"],
+            viewerKeys);
+        Assert.Equal(44, DefaultRolePermissionTemplate.EntitlementOnlyViewerPermissions.Count); // FU32 DL-0: 43 → 44
+        Assert.Contains("warehouse.outbound-shipments.read", DefaultRolePermissionTemplate.EntitlementOnlyViewerPermissions);
+    }
+
+    [Fact]
+    public void FU31_AC1_ViewerAutoGrantExcludedPermissions_is_exactly_the_outbound_read_and_SelectFor_does_not_read_it()
+    {
+        // MOD-0018-FU32 DL-0: one key → two (record 16 decision 18).
+        Assert.Equal(["crm.account-ship-to.read", "warehouse.outbound-shipments.read"],
+            DefaultRolePermissionTemplate.ViewerAutoGrantExcludedPermissions.OrderBy(k => k, StringComparer.Ordinal).ToArray());
+
+        // SelectFor's rule stays bound to EntitlementOnlyViewerPermissions alone (so sabotage (de) is measurable): its body
+        // names the entitlement-only list and never the auto-grant exclusion list.
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(root.FullName, "AGENTS.md"))) root = root.Parent ?? throw new InvalidOperationException("Checkout required");
+        var source = File.ReadAllText(Path.Combine(root.FullName,
+            "services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/DefaultRolePermissionTemplate.cs"));
+        var start = source.IndexOf("public static IReadOnlyList<Permission> SelectFor(", StringComparison.Ordinal);
+        var end = source.IndexOf("public static bool IsPlatform(", start, StringComparison.Ordinal);
+        Assert.True(start > 0 && end > start);
+        var body = source[start..end];
+        Assert.Contains("EntitlementOnlyViewerPermissions", body);
+        Assert.DoesNotContain("ViewerAutoGrantExcludedPermissions", body);
+    }
+
+    // AC-11 — sabotage: the module code added to AdminModules → the Admin baseline gets warehouse keys and this is red.
+    [Fact]
+    public void FU31_AC11_the_depot_module_is_not_an_Admin_baseline_module_so_an_unentitled_Admin_gets_no_warehouse_key()
+    {
+        Assert.DoesNotContain("putaway-picking-packing", DefaultRolePermissionTemplate.AdminModules);
+        var adminKeys = DefaultRolePermissionTemplate.SelectFor(DefaultRolePermissionTemplate.AdminRole, WarehouseCatalog20())
+            .Select(p => p.Key).ToArray();
+        Assert.DoesNotContain(adminKeys, key => key.StartsWith("warehouse.", StringComparison.Ordinal));
+        Assert.Equal("putaway-picking-packing",
+            Diten.AuthService.Application.Common.Services.PutawayPickingPackingEntitlementGrantProfile.ModuleCode);
+    }
+
+    // ── MOD-0018-FU32 DL-0 (K-7 (a)) ─────────────────────────────────────────────────────────────────────────────────
+
+    private const string CrmShipToRead = "crm.account-ship-to.read";
+
+    // The CRM manifest's keys (CrmManifestProvider), written as plain text: module "crm", Scope Tenant.
+    private static List<Permission> CrmCatalog() =>
+    [
+        new("crm", "account-ship-to", "read", "Read account ship-to addresses", null, moduleOverride: "crm", scope: PermissionScope.Tenant),
+        new("crm", "account", "read", "Read Account", null, moduleOverride: "crm", scope: PermissionScope.Tenant),
+        new("crm", "contact", "read", "Read Contact", null, moduleOverride: "crm", scope: PermissionScope.Tenant),
+        new("crm", "account", "create", "Create Account", null, moduleOverride: "crm", scope: PermissionScope.Tenant)
+    ];
+
+    // AC-30 (i) — sabotage S1: the key out of EntitlementOnlyViewerPermissions → the default Viewer gets it → red.
+    [Fact]
+    public void FU32_DL0_AC30_i_default_Viewer_template_excludes_the_ship_to_read_and_keeps_the_other_crm_reads()
+    {
+        var catalog = CrmCatalog();
+        Assert.Contains(catalog, p => p.Key == CrmShipToRead && p.Module == "crm" && p.Scope == PermissionScope.Tenant && p.Action == "read");
+
+        var viewerKeys = DefaultRolePermissionTemplate.SelectFor(DefaultRolePermissionTemplate.ViewerRole, catalog)
+            .Select(p => p.Key).OrderBy(k => k, StringComparer.Ordinal).ToArray();
+        Assert.DoesNotContain(CrmShipToRead, viewerKeys);
+        Assert.Equal(["crm.account.read", "crm.contact.read"], viewerKeys);
+
+        // Admin unchanged: "crm" is not an AdminModules entry, so the Admin template holds no crm key today either.
+        Assert.DoesNotContain("crm", DefaultRolePermissionTemplate.AdminModules);
+        var adminKeys = DefaultRolePermissionTemplate.SelectFor(DefaultRolePermissionTemplate.AdminRole, catalog)
+            .Select(p => p.Key).ToArray();
+        Assert.DoesNotContain(CrmShipToRead, adminKeys);
+    }
+
+    // AC-30 (iii) — the two lists as DL-0 leaves them. (SelectFor's body still names only EntitlementOnlyViewerPermissions:
+    // FU31_AC1_ViewerAutoGrantExcludedPermissions_is_exactly_the_outbound_read_and_SelectFor_does_not_read_it.)
+    [Fact]
+    public void FU32_DL0_AC30_iii_both_Viewer_lists_hold_the_ship_to_read_and_the_auto_grant_list_is_exactly_two_keys()
+    {
+        Assert.Equal(44, DefaultRolePermissionTemplate.EntitlementOnlyViewerPermissions.Count);
+        Assert.Contains(CrmShipToRead, DefaultRolePermissionTemplate.EntitlementOnlyViewerPermissions);
+        Assert.Contains("warehouse.outbound-shipments.read", DefaultRolePermissionTemplate.EntitlementOnlyViewerPermissions);
+        Assert.Equal([CrmShipToRead, "warehouse.outbound-shipments.read"],
+            DefaultRolePermissionTemplate.ViewerAutoGrantExcludedPermissions.OrderBy(k => k, StringComparer.Ordinal).ToArray());
     }
 
     // BL-592 (WP-MDM-PERMS-01): the Items page and the product-master read contract are module keys — the DEFAULT Viewer

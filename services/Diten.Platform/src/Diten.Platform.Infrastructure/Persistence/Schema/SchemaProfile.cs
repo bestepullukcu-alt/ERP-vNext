@@ -30,7 +30,7 @@ public enum SchemaProfile
     /// <summary>MOD-0029 controlled documents, templates, shares, access policies.</summary>
     DocumentManagement = 8,
 
-    /// <summary>CAND-CAP-0010 Working Calendar &amp; Public Holidays: working_calendars + import batches.</summary>
+    /// <summary>MOD-0362 (formerly CAND-CAP-0010) Working Calendar &amp; Public Holidays: working_calendars + import batches.</summary>
     WorkingCalendar = 9,
 
     /// <summary>MOD-0357 Management Review &amp; Cadence: the meeting↔task bridge (S1). Meeting/minutes/attendee
@@ -47,5 +47,8 @@ public enum SchemaProfile
     /// <summary>MOD-0022 e-Signature Service (E2): records, invalidations, requests, policies, policy history, meanings,
     /// signable actions, exports, number counters. (WP-MVP1-SYNC1: 12 → 13 — main's TimeEntry took 12; the value is a
     /// code-only selector, never stored.)</summary>
-    ESignature = 13
+    ESignature = 13,
+
+    /// <summary>MOD-0040-FU02 Record Code Service (RCS-001): counters, the allocation ledger, group-prefix settings.</summary>
+    RecordCodes = 14
 }

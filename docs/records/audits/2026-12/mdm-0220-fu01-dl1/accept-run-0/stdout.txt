@@ -1,0 +1,24 @@
+MDM-0220-FU01-DL1 kabul kanıtı · betik execution/domains/master-data-management/work-packs/scripts/mdm_0220_fu01_dl1_accept.py (sha256 07cbe128e94d1f412b19f99e0807c8e2d759f79d896c5492b5ac4d896e9379db) · repo HEAD 007dc0f385be7956ae427b3b2753902de2537ca9 · --out-dir docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0 · --base 4a5c49a5782ee2424741c608ffc245534655018f
+kapsam: taban 4a5c49a5782e · 1 yol · izinli dışı 1 · TUTMADI: src_commit_yalnız_işçi_dalında, izinli_dışı_yok, yeni_dosyalar_var, betik_blob_taban_head_aynı
+kaynak taramaları: TUTMADI: K1_AC17_bütün_belge_değiştirme_yok, K2_anahtar_tek_özellik, K3_dl1_çakışma, K5_anahtar_varsayılan_kapalı
+süzgeç: 5 terim · DL-1 test sınıfı 15 (zorunlu listede)
+== testler (taban)
+yük (taban app): 1 dakikalık 21.70 (eşik 12)
+yük (taban app): 1 dakikalık 16.63 (eşik 12)
+yük (taban app): 1 dakikalık 9.90 (eşik 12)
+dotnet test (taban app) → docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx
+  taban app: dotnet çıkış 0 · 286 / 286 geçti · NotExecuted 0 · kalan: yok
+  taban app: KIRMIZI
+yük (taban api): 1 dakikalık 23.75 (eşik 12)
+yük (taban api): 1 dakikalık 13.30 (eşik 12)
+yük (taban api): 1 dakikalık 8.60 (eşik 12)
+dotnet test (taban api) → docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.trx
+  taban api: dotnet çıkış 0 · 42 / 42 geçti · NotExecuted 0 · kalan: yok
+  taban api: KIRMIZI
+yük (taban arch): 1 dakikalık 5.44 (eşik 12)
+dotnet test (taban arch) → docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-arch.trx
+  taban arch: dotnet çıkış 0 · 24 / 24 geçti · NotExecuted 0 · kalan: yok
+  taban arch: YEŞİL
+çapa ön denetimi: 0 / 20 tamam
+ÖZET: AC-1=ÖLÇÜLMEDI, AC-2=ÖLÇÜLMEDI, AC-3=ÖLÇÜLMEDI, AC-4=ÖLÇÜLMEDI, AC-5=ÖLÇÜLMEDI, AC-6=ÖLÇÜLMEDI, AC-7=ÖLÇÜLMEDI, AC-8=ÖLÇÜLMEDI, AC-9=ÖLÇÜLMEDI, AC-10=ÖLÇÜLMEDI, AC-11=ÖLÇÜLMEDI, AC-12=ÖLÇÜLMEDI, AC-17=ÖLÇÜLMEDI, AC-18=ÖLÇÜLMEDI, AC-19=ÖLÇÜLMEDI, AC-20=ÖLÇÜLMEDI, AC-15=ÖLÇÜLMEDI, §16-ayrıntı=ÖLÇÜLMEDI, KAPSAM=KALDI, KAYNAK=KALDI, ARCH_KNOWN_FAILURES=ÖLÇÜLMEDI, TAM_SÜİT=ÖLÇÜLMEDI, TEMİZ=GEÇTİ
+SONUÇ: DURUR — çapa yok: sabotaj S01, işaret FU01-S01 src altında 0 kez (tam 1 olmalı) (+19 daha; anchors.json)

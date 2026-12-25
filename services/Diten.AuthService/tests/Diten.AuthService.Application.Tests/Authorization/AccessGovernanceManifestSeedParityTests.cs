@@ -22,7 +22,11 @@ public sealed class AccessGovernanceManifestSeedParityTests
     private static readonly IReadOnlySet<string> ApiOnlyKeys = new HashSet<string>(StringComparer.Ordinal)
     {
         "auth.users.lookup",
-        "auth.users.lookup-validation"
+        "auth.users.lookup-validation",
+        // MOD-0360-FU01 DL-1 — supplier actor bindings: endpoints only in v1 (the binding screen is DL-4, optional);
+        // the keys move to the manifest with that screen.
+        "auth.supplier-bindings.manage",
+        "auth.supplier-bindings.read"
     };
 
     [Fact]

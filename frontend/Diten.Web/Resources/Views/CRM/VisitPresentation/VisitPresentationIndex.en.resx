@@ -113,4 +113,34 @@
   <data name="Err_visit_execution_not_found" xml:space="preserve"><value>The visit could not be found.</value></data>
   <data name="Err_visit_execution_concurrency_conflict" xml:space="preserve"><value>The visit changed on another screen. Reload the page.</value></data>
   <data name="Err_resource_not_caller" xml:space="preserve"><value>Only the visit's own rep can record it.</value></data>
+  <data name="SummaryLineNoAccount" xml:space="preserve"><value>{0} · {1}–{2}</value></data>
+  <data name="ProductInfo" xml:space="preserve"><value>Product information</value></data>
+  <data name="NoApprovedContent" xml:space="preserve"><value>No approved presentation content · verbal presentation</value></data>
+  <data name="NoContentReason_no_approved_content" xml:space="preserve"><value>No content has been published for this product.</value></data>
+  <data name="NoContentReason_ambiguous_journey" xml:space="preserve"><value>This product has more than one content journey; marketing must choose one.</value></data>
+  <data name="XpSearch" xml:space="preserve"><value>Search products (at least 2 letters)</value></data>
+  <data name="XpNone" xml:space="preserve"><value>No product chosen.</value></data>
+  <data name="XpExtra" xml:space="preserve"><value>extra</value></data>
+  <data name="XpRole" xml:space="preserve"><value>Role</value></data>
+  <data name="XpRemove" xml:space="preserve"><value>Remove product</value></data>
+  <data name="XpLocked" xml:space="preserve"><value>Plan product · cannot be changed</value></data>
+  <data name="XpLockedExtra" xml:space="preserve"><value>Visit in progress · products can only be added</value></data>
+  <data name="XpMax" xml:space="preserve"><value>At most {0} extra products can be added.</value></data>
+  <data name="XpDuplicate" xml:space="preserve"><value>This product is already in the list.</value></data>
+  <data name="XpNoMatches" xml:space="preserve"><value>No matching product.</value></data>
+  <data name="XpSearchFailed" xml:space="preserve"><value>Products could not be read; try again later.</value></data>
+  <data name="XpNoContent" xml:space="preserve"><value>no presentation content</value></data>
+  <data name="XpSeveralJourneys" xml:space="preserve"><value>several content journeys</value></data>
+  <data name="Err_planned_visit_extra_products_draft" xml:space="preserve"><value>Products of a visit in a draft week are managed with "Apply products".</value></data>
+  <data name="Err_planned_visit_extra_products_closed" xml:space="preserve"><value>The products of this visit can no longer be changed.</value></data>
+  <data name="Err_planned_visit_extra_products_locked_in_progress" xml:space="preserve"><value>The visit is in progress: an added product cannot be removed and its role or order cannot change.</value></data>
+  <data name="Err_planned_visit_extra_products_in_plan" xml:space="preserve"><value>This product is already in the visit's plan.</value></data>
+  <data name="Err_planned_visit_extra_products_too_many" xml:space="preserve"><value>At most 5 extra products can be added to a visit.</value></data>
+  <data name="Err_planned_visit_extra_products_duplicate" xml:space="preserve"><value>The same product cannot be added twice.</value></data>
+  <data name="Err_planned_visit_concurrency_conflict" xml:space="preserve"><value>The visit changed in the meantime; reload the page and try again.</value></data>
+  <data name="AddProduct" xml:space="preserve"><value>Add product</value></data>
+  <data name="AddProductTitle" xml:space="preserve"><value>Add a product to the visit</value></data>
+  <data name="AddProductHint" xml:space="preserve"><value>An added product goes to the end of the list and does not advance the content journey. It cannot be removed while the visit is in progress.</value></data>
+  <data name="AddProductSave" xml:space="preserve"><value>Add</value></data>
+  <data name="ProductsAdded" xml:space="preserve"><value>Product added.</value></data>
 </root>

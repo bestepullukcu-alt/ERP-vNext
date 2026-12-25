@@ -1,0 +1,2 @@
+ 1181 Mon Nov 30 09:37:11 2026     /opt/homebrew/opt/mongodb-community@7.0/bin/mongod --config /opt/homebrew/etc/mongod.conf
+45483 Wed Dec  2 09:59:46 2026     /opt/homebrew/bin/mongod --dbpath /var/folders/1x/lwl5wtmx2rqdb8srq1t66nwh0000gn/T/bcdfl2vq.fp0 --port 61107 --bind_ip 127.0.0.1 --tlsMode disabled --replSet singleNodeReplSet --setParameter enableTestCommands=1

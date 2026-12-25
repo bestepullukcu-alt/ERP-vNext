@@ -1,0 +1,2034 @@
+{
+ "süzgeç": {
+  "app": "FullyQualifiedName~.LegalEntity|FullyQualifiedName~.LegalEntitiesControllerPermissionTests.|FullyQualifiedName~.MdmDocumentClassMapsTests.|FullyQualifiedName~.MdmDocumentClassMapsIsolationTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.",
+  "api": "FullyQualifiedName~.LegalEntity|FullyQualifiedName~.LegalEntitiesControllerPermissionTests.|FullyQualifiedName~.MdmDocumentClassMapsTests.|FullyQualifiedName~.MdmDocumentClassMapsIsolationTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.",
+  "arch": "FullyQualifiedName~.AuditTrailStandardTests."
+ },
+ "projeler": {
+  "app": {
+   "komut": [
+    "DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod",
+    "dotnet",
+    "test",
+    "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+    "-c",
+    "Debug",
+    "--filter",
+    "FullyQualifiedName~.LegalEntity|FullyQualifiedName~.LegalEntitiesControllerPermissionTests.|FullyQualifiedName~.MdmDocumentClassMapsTests.|FullyQualifiedName~.MdmDocumentClassMapsIsolationTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.",
+    "--logger",
+    "trx;LogFileName=docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx"
+   ],
+   "dotnet_çıkış": 0,
+   "süre_sn": 49.5,
+   "trx": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+   "günlük": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.log",
+   "trx_okundu": true,
+   "derleme_hatası": false,
+   "toplam": 286,
+   "geçen": 286,
+   "not_executed": 0,
+   "kalan": [],
+   "trx_sayaçları": {
+    "total": "286",
+    "executed": "286",
+    "passed": "286",
+    "failed": "0",
+    "notExecuted": "0"
+   },
+   "testler": [
+    {
+     "ad": "Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: \"Activate\", expectedKey: \"mdm.legal-entities.update\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: \"Archive\", expectedKey: \"mdm.legal-entities.update\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: \"Create\", expectedKey: \"mdm.legal-entities.create\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: \"Delete\", expectedKey: \"mdm.legal-entities.delete\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: \"GetById\", expectedKey: \"mdm.legal-entities.read\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: \"Suspend\", expectedKey: \"mdm.legal-entities.update\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: \"Update\", expectedKey: \"mdm.legal-entities.update\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: \"ValidateReference\", expectedKey: \"mdm.legal-entities.read\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.No_action_uses_the_legacy_modules_legalentity_key",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s(retryCase: \"N1\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s(retryCase: \"N2\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s(retryCase: \"N3\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s(retryCase: \"N4\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s(retryCase: \"N5\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s(retryCase: \"N50\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s(retryCase: \"N6\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s(retryCase: \"N7\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s(retryCase: \"N8\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_check_counts_an_unmarked_tenant_as_a_failed_attempt",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_serves_a_transferred_tenant",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillNoMaintenanceModeTests.Standalone_mongod_answers_ping",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Without_transactions_nothing_is_written_and_the_run_throws",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Cross_tenant_command_before_the_run_is_not_applicable_and_changes_nothing",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: \"R01\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: \"R02\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: \"R03\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: \"R04\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: \"R05\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: \"R06\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: \"R07\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: \"R08\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: \"R09\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: \"R10\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Activate_promotes_draft_to_active",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Activate_rejects_already_active_legal_entity",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Activate_restores_archived_legal_entity",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Activate_resumes_suspended_legal_entity",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Archive_accepts_active_and_suspended",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Archive_rejects_draft_legal_entity",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Create_payload_does_not_accept_tenant_id",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Create_persists_new_statutory_fields_and_maps_them_to_the_detail_dto",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Create_rejects_duplicate_code_in_current_tenant",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Create_rejects_unknown_parent",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Create_sets_tenant_server_side_and_starts_in_draft",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Create_succeeds_without_address_and_defaults_role_to_legal_entity",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Lookup_dto_exposes_code_and_name_for_the_organization_select",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Suspend_requires_active_state",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Update_WhenLifecycleChangesAfterRead_ReturnsConflictAndDoesNotResurrect",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCommandTests.Update_maps_fields_and_preserves_operational_status",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: \"7\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: \"APPROVED\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: \"DRAFT\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: \"Rejected\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: \"null\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: \"omitted\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityEditableCasMongoTests.UpdateEditableFieldsAsync_StaleCapturedEditCannotResurrectDeleteAndMakesZeroMutation",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityEditableCasMongoTests.UpdateEditableFieldsAsync_StaleCapturedEditCannotResurrectLifecycleInvalidator(invalidatedStatus: Archived)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityEditableCasMongoTests.UpdateEditableFieldsAsync_StaleCapturedEditCannotResurrectLifecycleInvalidator(invalidatedStatus: Suspended)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityEditableCasMongoTests.UpdateEditableFieldsAsync_TwoConcurrentEditsFromOneVersionYieldOneSuccessAndOneConflict",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityEditableCasMongoTests.Update_MissingForeignAndDeletedAreSameNonDisclosing404WithZeroMutation(visibility: \"deleted\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityEditableCasMongoTests.Update_MissingForeignAndDeletedAreSameNonDisclosing404WithZeroMutation(visibility: \"foreign\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityEditableCasMongoTests.Update_MissingForeignAndDeletedAreSameNonDisclosing404WithZeroMutation(visibility: \"missing\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityEditableCasMongoTests.Update_NormalEditUpdatesExactEditableSetAndPreservesAllProtectedStateAndUnknownBson",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityL10nContractTests.Every_language_has_full_key_parity_with_english",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityL10nContractTests.New_statutory_keys_exist_and_are_non_empty_in_all_seven_languages",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityL10nContractTests.Non_english_files_are_actually_translated_not_english_copies",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityListFilterTests.Filters_by_country_and_currency",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityListFilterTests.Filters_by_operational_status",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityListFilterTests.IncompleteOnly_returns_below_100_or_null",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityListFilterTests.No_filters_returns_all",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Approved, expected: \"APPROVED\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Draft, expected: \"DRAFT\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Rejected, expected: \"REJECTED\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Submitted, expected: \"SUBMITTED\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Contract_example_deserializes_unchanged",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: Approved)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: Archived)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: Draft)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: InReview)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: Suspended)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityMongoRoundTripTests.Bounded_batch_is_tenant_soft_delete_and_referenceability_safe",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityMongoRoundTripTests.Create_then_read_back_finds_the_entity_for_its_tenant",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Active_same_tenant_legal_entity_is_referenceable",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Bounded_batch_rejects_noncanonical_input_and_propagates_cancellation",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Bounded_batch_returns_only_active_same_tenant_non_deleted_requested_entities",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Cross_tenant_legal_entity_fails_closed",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.In_memory_empty_batch_honors_pre_cancelled_token",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Missing_legal_entity_fails_closed",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Non_active_legal_entity_fails_closed(lifecycleStatus: Archived)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Non_active_legal_entity_fails_closed(lifecycleStatus: Draft)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Soft_deleted_legal_entity_fails_closed",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityUpdateContractTests.EditableCas_UsesExactFieldWhitelistAndNeverDelegatesToWholeDocumentBaseUpdate",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityUpdateContractTests.LegalEntityRepository_ExposesDedicatedEditableVersionCas",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityUpdateContractTests.LegalEntityWriteRequest_ExposesNullableExpectedVersion",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityUpdateContractTests.UpdateHandler_UsesDedicatedCasAndDoesNotUseGenericWholeDocumentUpdate",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityWriteRequestValidatorTests.Branch_with_parent_passes",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityWriteRequestValidatorTests.Branch_without_parent_fails",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityWriteRequestValidatorTests.Create_WithExpectedVersion_Fails",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityWriteRequestValidatorTests.Invalid_registered_address_json_fails(addressJson: \"[]\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityWriteRequestValidatorTests.Invalid_registered_address_json_fails(addressJson: \"not-json\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityWriteRequestValidatorTests.Invalid_registered_address_json_fails(addressJson: \"{\\\"line1\\\":\\\"x\\\",\\\"city\\\":\\\"\\\",\\\"country\\\":\\\"TR\\\"}\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityWriteRequestValidatorTests.Invalid_registered_address_json_fails(addressJson: \"{\\\"line1\\\":\\\"x\\\",\\\"city\\\":\\\"y\\\"}\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityWriteRequestValidatorTests.Legal_entity_role_does_not_require_parent",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityWriteRequestValidatorTests.Missing_code_fails",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityWriteRequestValidatorTests.Omitted_organization_role_passes",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityWriteRequestValidatorTests.Update_WithNegativeExpectedVersion_Fails",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityWriteRequestValidatorTests.Update_WithoutExpectedVersion_Fails",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LegalEntityWriteRequestValidatorTests.Valid_request_passes",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsIsolationTests.C2_The_one_shot_selected_delivery_path_registers_every_covered_map_without_the_host",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsIsolationTests.M2_Every_map_this_registry_makes_writes_the_same_bytes_as_the_drivers_own_automap",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsIsolationTests.R1a_AddPersistence_in_a_fresh_driver_registers_every_covered_map_and_production_guid_storage",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsIsolationTests.R1b_A_document_type_read_before_registration_stops_the_production_register_by_name",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.AuditIntentTempor\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.AuditIntentTempor\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.Brand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.BrandAuditSnapsho\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.BrandHistoryEntry\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.BrandProductExter\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.CodeReservation\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.CompetitorChange\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.CompetitorCountry\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.CompetitorMergeTr\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.CompetitorPriceHi\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.CompetitorProduct\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.CompetitorProduct\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.CompetitorProposa\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.ExternalReference\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.FinishedGood\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.FinishedGoodCreat\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.FinishedGoodIdent\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.FirstGskuIdentity\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.FirstGskuIdentity\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.GlobalProduct\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.GlobalProductCorr\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.GlobalProductIden\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.GlobalProductReti\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.Gs1CompanyPrefix\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.Gsku\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.GskuCorrectionWor\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.GskuRetirementReq\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.Item\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.ItemWorkflowOpera\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.LocalAuditIntent\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.LocalAuditIntentR\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.Lsku\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.LskuIdentityWorkf\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.LskuRetirementReq\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.Product\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.ProductAbbreviati\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.ProductAbbreviati\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.ProductAbbreviati\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.ProductDefinition\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.ProductIdentifier\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.ProductIdentifier\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.WorkflowApprovalD\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.Entities.WorkflowApprovalR\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.FinishedGoodD\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.FinishedGoodL\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.FirstGskuIden\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.GlobalProduct\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.GlobalProduct\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.GskuActiveLif\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.GskuChildCrea\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.ItemReference\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.ItemUomConver\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.LskuActiveLif\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.ProductChildC\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.ProductIdenti\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.ProductIdenti\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.ProductIdenti\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.ReferenceCata\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Domain.ValueObjects.StockBehaviou\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Persistence.Repositories.CodeRese\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_document_with_a_field_from_a_later_version_still_reads(typeName: \"Diten.MdmService.Persistence.Repositories.MdmEvent\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_policy_or_legal_entity_written_by_a_newer_binary_fails_to_read_on_purpose",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_rollout_written_by_a_newer_binary_is_never_read_leniently_and_refuses_the_write",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_stored_type_that_is_gone_is_a_named_error_not_a_type_initialization_failure",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.A_type_read_before_its_map_is_registered_stops_the_start_by_name",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.Every_document_type_the_repositories_store_is_covered",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.Every_type_written_whole_is_strict_or_a_named_pre_existing_risk",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.MDM_registers_no_convention_that_could_change_how_a_document_is_mapped",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.Real_documents_with_a_later_field_set_in_the_store_still_read_through_their_repositories",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.AuditIntentTempor\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.AuditIntentTempor\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.Brand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.BrandAuditSnapsho\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.BrandHistoryEntry\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.BrandProductExter\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.CodeReservation\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.CompetitorChange\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.CompetitorCountry\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.CompetitorMergeTr\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.CompetitorPriceHi\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.CompetitorProduct\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.CompetitorProduct\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.CompetitorProposa\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.ExternalReference\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.FinishedGood\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.FinishedGoodCreat\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.FinishedGoodIdent\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.FirstGskuIdentity\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.FirstGskuIdentity\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.GlobalProduct\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.GlobalProductCorr\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.GlobalProductIden\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.GlobalProductReti\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.Gs1CompanyPrefix\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.Gsku\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.GskuCorrectionWor\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.GskuRetirementReq\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.Item\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.ItemWorkflowOpera\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.LocalAuditIntent\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.LocalAuditIntentR\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.Lsku\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.LskuIdentityWorkf\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.LskuRetirementReq\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.Product\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.ProductAbbreviati\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.ProductAbbreviati\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.ProductAbbreviati\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.ProductDefinition\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.ProductIdentifier\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.ProductIdentifier\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.WorkflowApprovalD\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.Entities.WorkflowApprovalR\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.FinishedGoodD\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.FinishedGoodL\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.FirstGskuIden\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.GlobalProduct\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.GlobalProduct\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.GskuActiveLif\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.GskuChildCrea\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.ItemReference\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.ItemUomConver\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.LskuActiveLif\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.ProductChildC\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.ProductIdenti\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.ProductIdenti\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.ProductIdenti\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.ReferenceCata\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Domain.ValueObjects.StockBehaviou\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Persistence.Repositories.CodeRese\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_map_is_the_drivers_own_automap_with_only_the_flag_added(typeName: \"Diten.MdmService.Persistence.Repositories.MdmEvent\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_module_initializer_registered_every_map_before_the_first_test",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_strict_by_design_documents_are_named_and_never_get_the_flag",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.MdmDocumentClassMapsTests.The_walk_meets_no_struct_interface_abstract_or_open_generic_document_member",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ModuleRegistration.LegalEntityManifestProviderTests.Declares_clean_slug_module_identity",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ModuleRegistration.LegalEntityManifestProviderTests.Every_frontend_view_route_has_exactly_one_manifest_page_and_vice_versa",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ModuleRegistration.LegalEntityManifestProviderTests.Every_permission_is_a_real_enforced_key",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ModuleRegistration.LegalEntityManifestProviderTests.Lifecycle_actions_gate_on_the_real_update_permission",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ModuleRegistration.LegalEntityManifestProviderTests.List_is_the_single_top_level_nav_entry_at_the_real_route",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ModuleRegistration.LegalEntityManifestProviderTests.Page_routes_and_codes_and_action_codes_are_unique",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: \"/* ProductIdentityBackgroundScope … await scope.In\"···, reads: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: \"// rollout.ActiveFence is null\\nvar x = 1;\", reads: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: \"private readonly ProductIdentityBackgroundScope _s\"···, reads: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: \"return rollout.Mode == ProductLegalEntityScopeRoll\"···, reads: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: \"var mode = await backgroundScope.ResolveAsync(ct);\"···, reads: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: \"var s = sp.GetRequiredService<ProductIdentityBackg\"···, reads: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Comments_are_removed_but_never_what_a_string_holds(source: \"var a = \\\"/* not a comment */\\\"; Call();\", survives: \"Call();\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Comments_are_removed_but_never_what_a_string_holds(source: \"var b = @\\\"C:\\\\// path\\\"; Call();\", survives: \"Call();\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Comments_are_removed_but_never_what_a_string_holds(source: \"var c = '/'; /* gone */ Call(); // gone too\", survives: \"Call();\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Every_recovery_runner_reads_the_fence_or_is_a_named_debt",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Foreground_replace_authority_has_exactly_one_production_issuer_source",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Guarded_persistence_owns_one_transaction_rollout_write_policy_cas_and_never_uses_replace_one",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Guarded_repository_contract_requires_exact_authority_lease_policy_and_expected_version",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Mutation_inventory_is_exactly_the_frozen_30_commands_and_has_no_unclassified_thirty_first_writer",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.No_mdm_http_surface_moves_the_scope_rollout_and_no_source_checks_its_permission_keys",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Only_the_operational_runner_creates_moves_or_fences_the_scope_rollout",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Only_the_rollout_repository_and_the_guarded_replace_write_the_rollout_collection",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.The_application_registration_resolves_a_debt_that_blocks_activation_and_cannot_be_emptied",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.The_scope_hosted_services_are_registered_on_the_api_host",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Unguarded_policy_update_rejects_replace_transition_and_guarded_repository_delegates",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Verified_writer_authority_cannot_be_publicly_constructed_or_issued_by_a_caller",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Write_fence_behavior_is_registered_after_validation_and_before_audit_forwarding",
+     "sonuç": "Passed"
+    }
+   ],
+   "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+   "süzgeç": "FullyQualifiedName~.LegalEntity|FullyQualifiedName~.LegalEntitiesControllerPermissionTests.|FullyQualifiedName~.MdmDocumentClassMapsTests.|FullyQualifiedName~.MdmDocumentClassMapsIsolationTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.",
+   "adlandırılmış": {
+    "R1": {
+     "test": "LegalEntityShortCodeRuleTests.Pattern_accepts_only_two_to_five_ascii_capitals",
+     "sonuç": "yok"
+    },
+    "R2": {
+     "test": "LegalEntityShortCodeRuleTests.Eligibility_follows_status_and_pattern",
+     "sonuç": "yok"
+    },
+    "M01": {
+     "test": "LegalEntityShortCodeLockMongoTests.Code_change_in_a_locked_company_is_409_locked",
+     "sonuç": "yok"
+    },
+    "M02": {
+     "test": "LegalEntityShortCodeLockMongoTests.Other_fields_of_a_locked_company_stay_editable",
+     "sonuç": "yok"
+    },
+    "M03": {
+     "test": "LegalEntityShortCodeLockMongoTests.Draft_or_off_pattern_company_code_change_is_204",
+     "sonuç": "yok"
+    },
+    "M04": {
+     "test": "LegalEntityShortCodeLockMongoTests.Draft_pattern_fix_writes_no_reservation",
+     "sonuç": "yok"
+    },
+    "M05": {
+     "test": "LegalEntityShortCodeLockMongoTests.Pattern_fix_in_lockable_status_reserves_with_source_update",
+     "sonuç": "yok"
+    },
+    "M06": {
+     "test": "LegalEntityShortCodeLockMongoTests.Activation_reserves_the_code_in_the_same_transaction",
+     "sonuç": "yok"
+    },
+    "M07": {
+     "test": "LegalEntityShortCodeLockMongoTests.Activation_failure_inside_the_transaction_changes_neither_collection",
+     "sonuç": "yok"
+    },
+    "M08": {
+     "test": "LegalEntityShortCodeLockMongoTests.Create_with_the_code_of_a_deleted_locked_company_is_409_reserved",
+     "sonuç": "yok"
+    },
+    "M09": {
+     "test": "LegalEntityShortCodeLockMongoTests.Update_to_the_code_of_a_deleted_locked_company_is_409_reserved",
+     "sonuç": "yok"
+    },
+    "M10": {
+     "test": "LegalEntityShortCodeLockMongoTests.Concurrent_activation_and_code_change_leave_one_winner_with_matching_codes",
+     "sonuç": "yok"
+    },
+    "M11": {
+     "test": "LegalEntityShortCodeLockMongoTests.Activation_after_a_code_preserving_update_is_409_and_state_unchanged",
+     "sonuç": "yok"
+    },
+    "M12": {
+     "test": "LegalEntityShortCodeLockMongoTests.Two_companies_reserving_one_code_concurrently_leave_one_winner",
+     "sonuç": "yok"
+    },
+    "M13": {
+     "test": "LegalEntityShortCodeLockMongoTests.Without_backfill_an_eligible_company_is_locked",
+     "sonuç": "yok"
+    },
+    "M14": {
+     "test": "LegalEntityShortCodeLockMongoTests.Reservation_write_is_503_until_indexes_are_ready",
+     "sonuç": "yok"
+    },
+    "M15": {
+     "test": "LegalEntityShortCodeLockMongoTests.Switch_off_keeps_todays_behaviour_and_writes_no_reservation",
+     "sonuç": "yok"
+    },
+    "M16": {
+     "test": "LegalEntityShortCodeLockMongoTests.Suspend_and_archive_write_status_only_and_keep_a_newer_code",
+     "sonuç": "yok"
+    },
+    "M17": {
+     "test": "LegalEntityShortCodeLockMongoTests.Diverged_company_refuses_every_code_change",
+     "sonuç": "yok"
+    },
+    "M18": {
+     "test": "LegalEntityShortCodeLockMongoTests.Diverged_company_accepts_other_fields_with_the_document_code",
+     "sonuç": "yok"
+    },
+    "M19": {
+     "test": "LegalEntityShortCodeLockMongoTests.Activation_or_pattern_fix_with_a_different_code_reservation_is_409_diverged",
+     "sonuç": "yok"
+    },
+    "M20": {
+     "test": "LegalEntityShortCodeLockMongoTests.Reservation_collision_inside_the_transaction_changes_nothing",
+     "sonuç": "yok"
+    },
+    "M21": {
+     "test": "LegalEntityShortCodeLockMongoTests.Concurrent_lock_of_one_company_by_activation_and_backfill_gives_one_row_and_two_successes",
+     "sonuç": "yok"
+    },
+    "M22": {
+     "test": "LegalEntityShortCodeLockMongoTests.Collision_with_the_same_company_and_code_resolves_to_success",
+     "sonuç": "yok"
+    },
+    "M23": {
+     "test": "LegalEntityShortCodeLockMongoTests.Collision_with_another_company_code_is_409_reserved",
+     "sonuç": "yok"
+    },
+    "M24": {
+     "test": "LegalEntityShortCodeLockMongoTests.Collision_with_a_different_code_of_the_same_company_is_409_diverged",
+     "sonuç": "yok"
+    },
+    "B1": {
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_reserves_every_eligible_company_including_soft_deleted",
+     "sonuç": "yok"
+    },
+    "B2": {
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_skips_and_reports_a_company_whose_code_another_company_holds_and_continues",
+     "sonuç": "yok"
+    },
+    "B3": {
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_counts_reservation_and_document_code_mismatches",
+     "sonuç": "yok"
+    },
+    "B4": {
+     "test": "LegalEntityShortCodeBackfillTests.Second_backfill_run_changes_nothing",
+     "sonuç": "yok"
+    },
+    "B5": {
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_failure_does_not_stop_the_start",
+     "sonuç": "yok"
+    },
+    "B6": {
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_sends_one_command_per_company_through_mediator_with_the_system_actor",
+     "sonuç": "yok"
+    },
+    "E1": {
+     "test": "LegalEntityShortCodeEligibilityContractTests.Lock_result_matches_the_real_lookup_validation_answer",
+     "sonuç": "yok"
+    },
+    "A1": {
+     "test": "LegalEntityShortCodeAuditTests.Activation_refusal_is_recorded_with_its_code",
+     "sonuç": "yok"
+    },
+    "A2": {
+     "test": "LegalEntityShortCodeAuditTests.Create_refusal_is_recorded_with_its_code",
+     "sonuç": "yok"
+    },
+    "A3": {
+     "test": "LegalEntityShortCodeAuditTests.Update_refusal_is_recorded_with_its_code",
+     "sonuç": "yok"
+    },
+    "A4": {
+     "test": "LegalEntityShortCodeAuditTests.Lock_writes_are_recorded_as_short_code_locked",
+     "sonuç": "yok"
+    },
+    "A5": {
+     "test": "LegalEntityShortCodeAuditTests.Backfill_lock_is_recorded_with_the_system_actor",
+     "sonuç": "yok"
+    },
+    "C1": {
+     "test": "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips",
+     "sonuç": "Passed"
+    }
+   },
+   "zorunlu_sınıflar": {
+    "LegalEntityShortCodeRuleTests": {
+     "satır": 0,
+     "yöntemler": [],
+     "hepsi_geçti": false
+    },
+    "LegalEntityShortCodeLockMongoTests": {
+     "satır": 0,
+     "yöntemler": [],
+     "hepsi_geçti": false
+    },
+    "LegalEntityShortCodeBackfillTests": {
+     "satır": 0,
+     "yöntemler": [],
+     "hepsi_geçti": false
+    },
+    "LegalEntityShortCodeEligibilityContractTests": {
+     "satır": 0,
+     "yöntemler": [],
+     "hepsi_geçti": false
+    },
+    "LegalEntityShortCodeAuditTests": {
+     "satır": 0,
+     "yöntemler": [],
+     "hepsi_geçti": false
+    },
+    "LegalEntityCommandTests": {
+     "satır": 16,
+     "yöntemler": [
+      "Activate_promotes_draft_to_active",
+      "Activate_rejects_already_active_legal_entity",
+      "Activate_restores_archived_legal_entity",
+      "Activate_resumes_suspended_legal_entity",
+      "Archive_accepts_active_and_suspended",
+      "Archive_rejects_draft_legal_entity",
+      "Create_payload_does_not_accept_tenant_id",
+      "Create_persists_new_statutory_fields_and_maps_them_to_the_detail_dto",
+      "Create_rejects_duplicate_code_in_current_tenant",
+      "Create_rejects_unknown_parent",
+      "Create_sets_tenant_server_side_and_starts_in_draft",
+      "Create_succeeds_without_address_and_defaults_role_to_legal_entity",
+      "Lookup_dto_exposes_code_and_name_for_the_organization_select",
+      "Suspend_requires_active_state",
+      "Update_WhenLifecycleChangesAfterRead_ReturnsConflictAndDoesNotResurrect",
+      "Update_maps_fields_and_preserves_operational_status"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityEditableCasMongoTests": {
+     "satır": 8,
+     "yöntemler": [
+      "UpdateEditableFieldsAsync_StaleCapturedEditCannotResurrectDeleteAndMakesZeroMutation",
+      "UpdateEditableFieldsAsync_StaleCapturedEditCannotResurrectLifecycleInvalidator",
+      "UpdateEditableFieldsAsync_TwoConcurrentEditsFromOneVersionYieldOneSuccessAndOneConflict",
+      "Update_MissingForeignAndDeletedAreSameNonDisclosing404WithZeroMutation",
+      "Update_NormalEditUpdatesExactEditableSetAndPreservesAllProtectedStateAndUnknownBson"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityUpdateContractTests": {
+     "satır": 4,
+     "yöntemler": [
+      "EditableCas_UsesExactFieldWhitelistAndNeverDelegatesToWholeDocumentBaseUpdate",
+      "LegalEntityRepository_ExposesDedicatedEditableVersionCas",
+      "LegalEntityWriteRequest_ExposesNullableExpectedVersion",
+      "UpdateHandler_UsesDedicatedCasAndDoesNotUseGenericWholeDocumentUpdate"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityReferenceValidationTests": {
+     "satır": 9,
+     "yöntemler": [
+      "Active_same_tenant_legal_entity_is_referenceable",
+      "Bounded_batch_rejects_noncanonical_input_and_propagates_cancellation",
+      "Bounded_batch_returns_only_active_same_tenant_non_deleted_requested_entities",
+      "Cross_tenant_legal_entity_fails_closed",
+      "In_memory_empty_batch_honors_pre_cancelled_token",
+      "Missing_legal_entity_fails_closed",
+      "Non_active_legal_entity_fails_closed",
+      "Soft_deleted_legal_entity_fails_closed"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityMongoRoundTripTests": {
+     "satır": 2,
+     "yöntemler": [
+      "Bounded_batch_is_tenant_soft_delete_and_referenceability_safe",
+      "Create_then_read_back_finds_the_entity_for_its_tenant"
+     ],
+     "hepsi_geçti": true
+    },
+    "MdmDocumentClassMapsTests": {
+     "satır": 135,
+     "yöntemler": [
+      "A_document_with_a_field_from_a_later_version_still_reads",
+      "A_policy_or_legal_entity_written_by_a_newer_binary_fails_to_read_on_purpose",
+      "A_rollout_written_by_a_newer_binary_is_never_read_leniently_and_refuses_the_write",
+      "A_stored_type_that_is_gone_is_a_named_error_not_a_type_initialization_failure",
+      "A_type_read_before_its_map_is_registered_stops_the_start_by_name",
+      "Every_document_type_the_repositories_store_is_covered",
+      "Every_type_written_whole_is_strict_or_a_named_pre_existing_risk",
+      "MDM_registers_no_convention_that_could_change_how_a_document_is_mapped",
+      "Real_documents_with_a_later_field_set_in_the_store_still_read_through_their_repositories",
+      "The_map_is_the_drivers_own_automap_with_only_the_flag_added",
+      "The_module_initializer_registered_every_map_before_the_first_test",
+      "The_strict_by_design_documents_are_named_and_never_get_the_flag",
+      "The_walk_meets_no_struct_interface_abstract_or_open_generic_document_member"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntitiesControllerPermissionTests": {
+     "satır": 9,
+     "yöntemler": [
+      "Action_enforces_canonical_permission_key",
+      "No_action_uses_the_legacy_modules_legalentity_key"
+     ],
+     "hepsi_geçti": true
+    },
+    "ProductLegalEntityScopeWriteAdmissionContractTests": {
+     "satır": 22,
+     "yöntemler": [
+      "A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it",
+      "Comments_are_removed_but_never_what_a_string_holds",
+      "Every_recovery_runner_reads_the_fence_or_is_a_named_debt",
+      "Foreground_replace_authority_has_exactly_one_production_issuer_source",
+      "Guarded_persistence_owns_one_transaction_rollout_write_policy_cas_and_never_uses_replace_one",
+      "Guarded_repository_contract_requires_exact_authority_lease_policy_and_expected_version",
+      "Mutation_inventory_is_exactly_the_frozen_30_commands_and_has_no_unclassified_thirty_first_writer",
+      "No_mdm_http_surface_moves_the_scope_rollout_and_no_source_checks_its_permission_keys",
+      "Only_the_operational_runner_creates_moves_or_fences_the_scope_rollout",
+      "Only_the_rollout_repository_and_the_guarded_replace_write_the_rollout_collection",
+      "The_application_registration_resolves_a_debt_that_blocks_activation_and_cannot_be_emptied",
+      "The_scope_hosted_services_are_registered_on_the_api_host",
+      "Unguarded_policy_update_rejects_replace_transition_and_guarded_repository_delegates",
+      "Verified_writer_authority_cannot_be_publicly_constructed_or_issued_by_a_caller",
+      "Write_fence_behavior_is_registered_after_validation_and_before_audit_forwarding"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityApprovalBackfillGateRetryDelayTests": {
+     "satır": 9,
+     "yöntemler": [
+      "Retry_delay_doubles_from_5_s_and_is_capped_at_300_s"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityApprovalBackfillMongoControlTests": {
+     "satır": 1,
+     "yöntemler": [
+      "Owned_mongod_answers_and_a_typed_legal_entity_round_trips"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityApprovalBackfillNoMaintenanceModeTests": {
+     "satır": 4,
+     "yöntemler": [
+      "No_maintenance_check_counts_an_unmarked_tenant_as_a_failed_attempt",
+      "No_maintenance_mode_leaves_the_element_absent",
+      "No_maintenance_mode_serves_a_transferred_tenant",
+      "Standalone_mongod_answers_ping"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityApprovalBackfillOneTimeTests": {
+     "satır": 4,
+     "yöntemler": [
+      "Deleted_marker_transfers_the_late_rows_with_two_receipts",
+      "Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+      "Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft",
+      "Re_transfer_writes_a_second_receipt_and_the_start_goes_on"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityApprovalBackfillReceiptTests": {
+     "satır": 4,
+     "yöntemler": [
+      "Each_transfer_has_exactly_one_receipt_with_every_field",
+      "Receipt_insert_failure_leaves_the_row_eligible_and_no_marker",
+      "Two_runners_together_write_one_receipt_per_transfer",
+      "Without_transactions_nothing_is_written_and_the_run_throws"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityApprovalBackfillTransferTests": {
+     "satır": 12,
+     "yöntemler": [
+      "Cross_tenant_command_before_the_run_is_not_applicable_and_changes_nothing",
+      "Second_run_changes_nothing_and_each_tenant_has_one_marker",
+      "Transfer_rule_holds_for_each_seed_row"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityCreateApprovedTests": {
+     "satır": 6,
+     "yöntemler": [
+      "Create_stores_approved_whatever_the_request_sends"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityLookupApprovalStatusTests": {
+     "satır": 11,
+     "yöntemler": [
+      "Active_entity_returns_approval_status_in_upper_case",
+      "Active_rejected_entity_is_200_and_referenceable",
+      "Contract_example_deserializes_unchanged",
+      "Non_active_entity_is_404_even_when_approved"
+     ],
+     "hepsi_geçti": true
+    }
+   },
+   "yük_1dk": 9.9,
+   "yeşil": false
+  },
+  "api": {
+   "komut": [
+    "DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod",
+    "dotnet",
+    "test",
+    "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+    "-c",
+    "Debug",
+    "--filter",
+    "FullyQualifiedName~.LegalEntity|FullyQualifiedName~.LegalEntitiesControllerPermissionTests.|FullyQualifiedName~.MdmDocumentClassMapsTests.|FullyQualifiedName~.MdmDocumentClassMapsIsolationTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.",
+    "--logger",
+    "trx;LogFileName=docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.trx"
+   ],
+   "dotnet_çıkış": 0,
+   "süre_sn": 153.5,
+   "trx": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.trx",
+   "günlük": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.log",
+   "trx_okundu": true,
+   "derleme_hatası": false,
+   "toplam": 42,
+   "geçen": 42,
+   "not_executed": 0,
+   "kalan": [],
+   "trx_sayaçları": {
+    "total": "42",
+    "executed": "42",
+    "passed": "42",
+    "failed": "0",
+    "notExecuted": "0"
+   },
+   "testler": [
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillAuditTests.Each_transfer_forwards_one_system_audit_record",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillAuditTests.Not_applicable_call_forwards_nothing",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillAuditTests.Two_runners_together_forward_once_per_transfer",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Mongo_away_logs_carry_no_port_and_no_exception_text",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: \"G01\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: \"G02\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: \"G03\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: \"G04\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: \"G05\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: \"G06\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: \"G07\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: \"G08\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: \"G09\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails(gatedRow: \"G10\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: \"7\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: \"APPROVED\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: \"DRAFT\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: \"Rejected\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: \"null\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: \"omitted\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http(approval: 1, expected: \"DRAFT\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http(approval: 2, expected: \"SUBMITTED\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http(approval: 3, expected: \"APPROVED\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http(approval: 4, expected: \"REJECTED\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved",
+     "sonuç": "Passed"
+    }
+   ],
+   "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+   "süzgeç": "FullyQualifiedName~.LegalEntity|FullyQualifiedName~.LegalEntitiesControllerPermissionTests.|FullyQualifiedName~.MdmDocumentClassMapsTests.|FullyQualifiedName~.MdmDocumentClassMapsIsolationTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.",
+   "adlandırılmış": {
+    "H1": {
+     "test": "LegalEntityShortCodeLockHttpTests.Locked_code_change_is_409_locked_over_http",
+     "sonuç": "yok"
+    },
+    "H2": {
+     "test": "LegalEntityShortCodeLockHttpTests.Reserved_code_is_409_reserved_over_http",
+     "sonuç": "yok"
+    },
+    "H3": {
+     "test": "LegalEntityShortCodeLockHttpTests.Same_code_in_a_second_tenant_activates_and_reserves",
+     "sonuç": "yok"
+    },
+    "H4": {
+     "test": "LegalEntityShortCodeLockHttpTests.Other_tenant_company_is_404_for_update_and_activation",
+     "sonuç": "yok"
+    },
+    "H5": {
+     "test": "LegalEntityShortCodeLockHttpTests.Create_with_the_code_of_a_deleted_unlocked_company_is_409_not_500",
+     "sonuç": "yok"
+    },
+    "H6": {
+     "test": "LegalEntityShortCodeLockHttpTests.Detail_answer_carries_the_short_code_lock_fields",
+     "sonuç": "yok"
+    },
+    "C2": {
+     "test": "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod",
+     "sonuç": "Passed"
+    }
+   },
+   "zorunlu_sınıflar": {
+    "LegalEntityShortCodeLockHttpTests": {
+     "satır": 0,
+     "yöntemler": [],
+     "hepsi_geçti": false
+    },
+    "LegalEntityApprovalBackfillAuditTests": {
+     "satır": 3,
+     "yöntemler": [
+      "Each_transfer_forwards_one_system_audit_record",
+      "Not_applicable_call_forwards_nothing",
+      "Two_runners_together_forward_once_per_transfer"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityApprovalBackfillGateObservabilityTests": {
+     "satır": 4,
+     "yöntemler": [
+      "Counters_follow_the_gate_and_stop_at_dispose",
+      "Gate_and_store_logs_carry_no_exception_object_or_text",
+      "Gate_opens_on_a_later_attempt_after_three_failures",
+      "Mongo_away_logs_carry_no_port_and_no_exception_text"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityApprovalBackfillHostControlTests": {
+     "satır": 1,
+     "yöntemler": [
+      "Shared_host_serves_health_from_its_own_mongod"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityApprovalBackfillStartupTests": {
+     "satır": 18,
+     "yöntemler": [
+      "Attempt_still_running_at_StartWait_answers_503_then_approved",
+      "Auth_answers_401_and_403_before_the_gate",
+      "Derived_host_mongod_answers_ping",
+      "Every_gated_path_answers_503_pending_while_the_backfill_fails",
+      "First_answer_after_start_is_approved",
+      "Gate_opens_after_the_store_failure_is_removed",
+      "Mongo_away_at_start_opens_the_host_and_answers_503_pending",
+      "Mongo_returning_opens_the_gate_and_completes_the_backfill",
+      "Ungated_paths_answer_while_the_gate_is_closed"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityCreateApprovedHttpTests": {
+     "satır": 6,
+     "yöntemler": [
+      "Post_creates_approved_and_lookup_answers_approved"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityLookupConsumerReadFormTests": {
+     "satır": 2,
+     "yöntemler": [
+      "Lookup_list_item_reads_in_both_consumer_forms",
+      "Lookup_validation_body_reads_in_both_consumer_forms"
+     ],
+     "hepsi_geçti": true
+    },
+    "LegalEntityLookupValidationHttpTests": {
+     "satır": 8,
+     "yöntemler": [
+      "Active_rejected_is_200_and_referenceable_over_http",
+      "Lookup_list_items_have_the_same_seven_properties",
+      "Lookup_validation_carries_approval_status_over_http",
+      "Lookup_validation_json_has_exactly_seven_properties",
+      "Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved"
+     ],
+     "hepsi_geçti": true
+    }
+   },
+   "yük_1dk": 8.6,
+   "yeşil": false
+  },
+  "arch": {
+   "komut": [
+    "DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod",
+    "dotnet",
+    "test",
+    "tests/architecture/TenantArchitecture.ArchitectureTests/TenantArchitecture.ArchitectureTests.csproj",
+    "-c",
+    "Debug",
+    "--filter",
+    "FullyQualifiedName~.AuditTrailStandardTests.",
+    "--logger",
+    "trx;LogFileName=docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-arch.trx"
+   ],
+   "dotnet_çıkış": 0,
+   "süre_sn": 15.0,
+   "trx": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-arch.trx",
+   "günlük": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-arch.log",
+   "trx_okundu": true,
+   "derleme_hatası": false,
+   "toplam": 24,
+   "geçen": 24,
+   "not_executed": 0,
+   "kalan": [],
+   "trx_sayaçları": {
+    "total": "24",
+    "executed": "24",
+    "passed": "24",
+    "failed": "0",
+    "notExecuted": "0"
+   },
+   "testler": [
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.ACommandFiledUnderQueries_IsRefused_BecauseProductionSkipsItsAudit",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.AcceptedTrails_ArePinned_ALedgerCellCannotGrantCredit",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.CentralAuditForwarder_LivesOnlyInBuildingBlocks_OlderCopiesAreNamedOneByOne",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.CommandsThatBypassMediatR_ExistOnlyInTheServicesMeasuredByName",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.DebtAndExceptionCounts_ArePinned_AddingDebtNeedsAControlTowerDecision",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.DeclaredTrails_ExistInProductionCode_AndMarkersAreWiredIntoThePipeline",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.EveryRequestHandler_HandlesARequestThisMeasureCanSee",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.EveryServiceWithWriteCommands_HasALedger_AndCommandNamesAreUnambiguous",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.EveryWriteCommand_IsAudited_OrADeclaredException_OrKnownDebt",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.Exceptions_NameARealUnauditedCommand_AClassFromTheRule_AndAReason",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.IndirectDeclarations_AreProvenByTheHandlerAndTheTypeItGoesThrough",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.Inventory_PrintsTheTableTheInventoryDocumentQuotes",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.K2Debt_NamesAuditedCommands_AndOnlyShrinks",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.KnownDebt_OnlyShrinks_AnEntryThatIsAuditedOrGone_MustBeRemoved",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.LedgerFiles_AreReadableLineByLine_NothingIsSilentlySkipped",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.MarkedCommands_AreNotSilentlyExcludedByName",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.QueriesThatWrite_AreListed_AndNewOnesAreRefused",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.RunnerCall_InSourceTypeFixture_CountsAsWriterTrail",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.SharedBehavior_IsRegistered_OnlyWhereTheServiceCallsItsBuildingBlocksEntryPoint",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.TheSecondSharedForwarder_F8a_IsGone",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.WeakWriterForm_IsAccepted_WhenThatClassAloneDeclaresTheMethod_AndCallsAreNotDeclarations",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.WeakWriterForm_IsNeverAccepted_ForAnInterface_AndTheTypedFormStillIs",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.WeakWriterForm_IsRefused_WhenSeveralTypesDeclareThatMethodName",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.WeakWriterForm_IsRefused_WhenTheOnlyDeclarerIsAnotherType",
+     "sonuç": "Passed"
+    }
+   ],
+   "proje": "tests/architecture/TenantArchitecture.ArchitectureTests/TenantArchitecture.ArchitectureTests.csproj",
+   "süzgeç": "FullyQualifiedName~.AuditTrailStandardTests.",
+   "adlandırılmış": {},
+   "zorunlu_sınıflar": {
+    "AuditTrailStandardTests": {
+     "satır": 24,
+     "yöntemler": [
+      "ACommandFiledUnderQueries_IsRefused_BecauseProductionSkipsItsAudit",
+      "AcceptedTrails_ArePinned_ALedgerCellCannotGrantCredit",
+      "CentralAuditForwarder_LivesOnlyInBuildingBlocks_OlderCopiesAreNamedOneByOne",
+      "CommandsThatBypassMediatR_ExistOnlyInTheServicesMeasuredByName",
+      "DebtAndExceptionCounts_ArePinned_AddingDebtNeedsAControlTowerDecision",
+      "DeclaredTrails_ExistInProductionCode_AndMarkersAreWiredIntoThePipeline",
+      "EveryRequestHandler_HandlesARequestThisMeasureCanSee",
+      "EveryServiceWithWriteCommands_HasALedger_AndCommandNamesAreUnambiguous",
+      "EveryWriteCommand_IsAudited_OrADeclaredException_OrKnownDebt",
+      "Exceptions_NameARealUnauditedCommand_AClassFromTheRule_AndAReason",
+      "IndirectDeclarations_AreProvenByTheHandlerAndTheTypeItGoesThrough",
+      "Inventory_PrintsTheTableTheInventoryDocumentQuotes",
+      "K2Debt_NamesAuditedCommands_AndOnlyShrinks",
+      "KnownDebt_OnlyShrinks_AnEntryThatIsAuditedOrGone_MustBeRemoved",
+      "LedgerFiles_AreReadableLineByLine_NothingIsSilentlySkipped",
+      "MarkedCommands_AreNotSilentlyExcludedByName",
+      "QueriesThatWrite_AreListed_AndNewOnesAreRefused",
+      "RunnerCall_InSourceTypeFixture_CountsAsWriterTrail",
+      "SharedBehavior_IsRegistered_OnlyWhereTheServiceCallsItsBuildingBlocksEntryPoint",
+      "TheSecondSharedForwarder_F8a_IsGone",
+      "WeakWriterForm_IsAccepted_WhenThatClassAloneDeclaresTheMethod_AndCallsAreNotDeclarations",
+      "WeakWriterForm_IsNeverAccepted_ForAnInterface_AndTheTypedFormStillIs",
+      "WeakWriterForm_IsRefused_WhenSeveralTypesDeclareThatMethodName",
+      "WeakWriterForm_IsRefused_WhenTheOnlyDeclarerIsAnotherType"
+     ],
+     "hepsi_geçti": true
+    }
+   },
+   "yük_1dk": 5.44,
+   "yeşil": true
+  }
+ },
+ "yeşil": false
+}

@@ -7,7 +7,7 @@ info:
     Sözleşme + clause library + clause deviation + approval. Award (MOD-0145) veya
     supplier (MOD-0140) bağlanabilir; evidence/retention MOD-0029/0031 üzerinden (binary burada tutulmaz).
     Tenant + Legal-Entity scoped; server-resolved. Parasal alanlar Decimal (string); float YASAK.
-  version: 1.1.0                    # 1.0.0 → 1.1.0: pack §14 update/terminate/delete/bulk-delete folded in (additive; existing ops unchanged)
+  version: 1.3.0                    # 1.2.0 → 1.3.0 (MOD-0144 DL-6): submitContract, withdrawContract, activateContract 422, derived Expired / currency / RFx-award notes (additive; existing ops unchanged). 1.1.0 → 1.2.0 was WP-PROC-COMMON-01 DL-4 = MOD-0144 DL-5
   x-status: FROZEN                  # frozen 2026-09-23 (CT A2); implementation-accurate, additive-only sonrası genişletilir
   x-owner: MOD-0144
   x-authored-by: control-tower
@@ -37,13 +37,19 @@ paths:
       responses:
         '201': { description: Sözleşme oluşturuldu, content: { application/json: { schema: { $ref: '#/components/schemas/Contract' } } } }
         '404': { $ref: '#/components/responses/UnknownReference' }
-        '422': { $ref: '#/components/responses/Unprocessable' }
+        '422': { $ref: '#/components/responses/Unprocessable', description: "(1.3.0, MOD-0144 DL-6) VALIDATION_FAILED — currency boş (yok, boş ya da yalnız boşluk; sunucu varsayılanı yok, M-4) ya da başka iş kuralı | SUPPLIER_NOT_TRANSACTABLE — tedarikçi işlem yapılabilir durumda değil (MOD-0140 DL-6) | CONTRACT_RFX_NOT_AWARDED_TO_SUPPLIER — rfxId verildi ama RFx Awarded değil ya da ödülü bu tedarikçiye gitmedi (D-02, J-4). Sıra: 404 UNKNOWN_REFERENCE (tedarikçi, sonra RFx) → 422." }
     get:
       operationId: listContracts
       parameters:
         - { name: supplierId, in: query, required: false, schema: { type: string } }
         - { name: status, in: query, required: false, schema: { $ref: '#/components/schemas/ContractStatus' } }
         - { name: cursor, in: query, required: false, schema: { type: string } }
+        - { name: start, in: query, required: false, description: "(DL-4) server mode: first row (0-based). With start or length the answer is { items, total, filteredTotal } (no nextCursor); together with cursor → 400 VALIDATION_FAILED", schema: { type: integer, minimum: 0 } }
+        - { name: length, in: query, required: false, description: "(DL-4) server mode: page size 1…500; outside → 400 VALIDATION_FAILED", schema: { type: integer, minimum: 1, maximum: 500 } }
+        - { name: search, in: query, required: false, description: "(DL-4) server mode: case-insensitive plain-text search (not a pattern)", schema: { type: string } }
+        - { name: orderBy, in: query, required: false, description: "(DL-4) server mode: sort key; any other value → 400 VALIDATION_FAILED", schema: { type: string, enum: [contractId, supplierId, title, status, effectiveFrom] } }
+        - { name: orderDir, in: query, required: false, description: "(DL-4) server mode: sort direction; any other value → 400", schema: { type: string, enum: [asc, desc] } }
+        - { name: statuses, in: query, required: false, style: form, explode: true, description: "(DL-4) repeated status filter (multi-select); with status → 400", schema: { type: array, items: { $ref: '#/components/schemas/ContractStatus' } } }
       responses:
         '200':
           description: Sözleşme sayfası
@@ -55,6 +61,27 @@ paths:
                   items: { type: array, items: { $ref: '#/components/schemas/Contract' } }
                   nextCursor: { type: string, nullable: true }
                   contractVersion: { type: string }
+                  total: { type: integer, description: "(DL-4, server mode only) every live record of the caller's tenant + company" }
+                  filteredTotal: { type: integer, description: "(DL-4, server mode only) the same after filters and search" }
+        '400': { description: '(DL-4) VALIDATION_FAILED — server-mode rule broken (orderBy, orderDir, length, unknown filter value, single + repeated filter together, cursor + start/length)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /export:
+    get:
+      operationId: exportContracts
+      summary: "(DL-4) BL-452 — the list's own query; no clause texts, deviations or evidence"
+      parameters:
+        - { name: format, in: query, required: false, schema: { type: string, enum: [csv, xlsx], default: csv } }
+        - { name: columns, in: query, required: false, style: form, explode: true, description: "visible columns in screen order (repeated or comma-separated); none = all; any other key → 400 EXPORT_COLUMNS_INVALID", schema: { type: array, items: { type: string, enum: [contractId, supplierId, title, status, effectiveFrom] } } }
+        - { name: supplierId, in: query, required: false, schema: { type: string } }
+        - { name: status, in: query, required: false, schema: { $ref: '#/components/schemas/ContractStatus' } }
+        - { name: search, in: query, required: false, schema: { type: string } }
+        - { name: orderBy, in: query, required: false, schema: { type: string, enum: [contractId, supplierId, title, status, effectiveFrom] } }
+        - { name: orderDir, in: query, required: false, schema: { type: string, enum: [asc, desc] } }
+        - { name: statuses, in: query, required: false, style: form, explode: true, schema: { type: array, items: { $ref: '#/components/schemas/ContractStatus' } } }
+      responses:
+        '200': { description: "File: every matching row (max 50 000) of the caller's tenant + company, live records only; headers and values in the Accept-Language culture (en, tr, fr, es, zh, ar, ru; default en)", content: { text/csv: {}, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet: {} } }
+        '400': { description: 'EXPORT_FORMAT_INVALID | EXPORT_COLUMNS_INVALID | VALIDATION_FAILED (the list rules)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '403': { description: 'read permission missing' }
+        '413': { description: 'EXPORT_TOO_LARGE — more than 50 000 matching rows; no file', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /{contractId}:
     get:
       operationId: getContract
@@ -75,7 +102,7 @@ paths:
         '200': { description: Güncellendi, content: { application/json: { schema: { $ref: '#/components/schemas/Contract' } } } }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/StateConflict' }
-        '422': { $ref: '#/components/responses/Unprocessable' }
+        '422': { $ref: '#/components/responses/Unprocessable', description: "(1.3.0, MOD-0144 DL-6) VALIDATION_FAILED — currency boş (yok, boş ya da yalnız boşluk; M-4) ya da başka iş kuralı | CONTRACT_RFX_NOT_AWARDED_TO_SUPPLIER — rfxId'nin RFx'i Awarded değil ya da ödülü sözleşmenin tedarikçisine gitmedi (D-02, J-4). Sıra: 404 → 409 INVALID_STATE → 422; redde kayıt değişmez." }
     delete:
       operationId: deleteContract
       summary: "Soft delete (pack §14 procurement.contracts.delete; yalnız Draft — aktive edilmiş → 409). Hard delete YOK."
@@ -95,10 +122,38 @@ paths:
         '200': { description: Aktif, content: { application/json: { schema: { $ref: '#/components/schemas/Contract' } } } }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/StateConflict' }
+        '422': { description: "(1.3.0, MOD-0144 DL-6, X-2) CONTRACT_EFFECTIVE_TO_PAST — effectiveTo dolu ve UTC bugün effectiveTo'dan sonra (effectiveTo günü geçerlidir); durum değişmez. Sıra: 404 → aynı Idempotency-Key ile tekrar → 409 INVALID_STATE → 422. Etkinleştirme workflowInstanceId yazmaz (V-8).", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /{contractId}/submit:
+    post:
+      operationId: submitContract
+      summary: "(1.3.0, MOD-0144 DL-6) İncelemeye gönder: Draft → InReview (pack §14 procurement.contracts.update). Gövde yok."
+      parameters:
+        - { name: contractId, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: "InReview. Aynı Idempotency-Key ile tekrar mevcut kaydı döner (ikinci geçiş yok); sözleşme artık InReview değilse aynı anahtar 409.", content: { application/json: { schema: { $ref: '#/components/schemas/Contract' } } } }
+        '403': { description: 'procurement.contracts.update izni yok' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/StateConflict' }
+        '422': { description: "VALIDATION_FAILED — Idempotency-Key yok ya da boş. Sıra: 403 → 404 → 409 → 422.", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /{contractId}/withdraw:
+    post:
+      operationId: withdrawContract
+      summary: "(1.3.0, MOD-0144 DL-6, W-5) Taslağa geri çek: InReview → Draft (pack §14 procurement.contracts.update). Gövde yok; geri çekilen sözleşme yeniden düzenlenir ve yeni anahtarla yeniden gönderilir."
+      parameters:
+        - { name: contractId, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '200': { description: "Draft. Aynı Idempotency-Key ile tekrar mevcut kaydı döner (ikinci geçiş yok); sözleşme artık Draft değilse aynı anahtar 409.", content: { application/json: { schema: { $ref: '#/components/schemas/Contract' } } } }
+        '403': { description: 'procurement.contracts.update izni yok' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/StateConflict' }
+        '422': { description: "VALIDATION_FAILED — Idempotency-Key yok ya da boş. Sıra: 403 → 404 → 409 → 422.", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /{contractId}/terminate:
     post:
       operationId: terminateContract
       summary: "Sözleşmeyi sonlandır (pack §14 procurement.contracts.update; ASSUMPTION-0144-02 additive; Active→Terminated — aksi 409)."
+      description: "(1.3.0, MOD-0144 DL-6, W-5) Kapı saklanan Active durumuna bakar: görünen durumu Expired olan sözleşme de sonlandırılır."
       parameters:
         - { name: contractId, in: path, required: true, schema: { type: string } }
         - { $ref: '#/components/parameters/IdempotencyKey' }
@@ -182,7 +237,7 @@ components:
         supplierId: { type: string }
         rfxId: { type: string, nullable: true }
         title: { type: string }
-        status: { $ref: '#/components/schemas/ContractStatus' }
+        status: { $ref: '#/components/schemas/ContractStatus', description: "(1.3.0, MOD-0144 DL-6, W-4) Görünen durum: saklanan Active ve UTC bugün > effectiveTo → Expired (okuma anında türetilir, yazılmaz; effectiveTo günü geçerlidir). Liste status / statuses süzgeci ve dışa aktarma aynı türetmeyi kullanır." }
         effectiveFrom: { type: string, format: date }
         effectiveTo: { type: string, format: date, nullable: true }
         currency: { type: string, nullable: true }

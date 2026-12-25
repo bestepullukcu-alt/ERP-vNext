@@ -1,4 +1,5 @@
 using Diten.MdmService.Application.Common;
+using Diten.MdmService.Application.Features.ProductItemSkuMaster.ProductIdentifiers;
 using Diten.MdmService.Domain.Entities;
 using Diten.MdmService.Domain.Enums;
 using Diten.MdmService.Domain.Repositories;
@@ -18,8 +19,9 @@ public sealed class LskuRepository : ILskuRepository
     private readonly IMongoCollection<ProductDefinitionRevision> _revisions;
     private readonly IMongoCollection<CodeReservation> _reservations;
     private readonly Guid _tenantId;
+    private readonly ProductIdentifierRepository _ledger;
 
-    public LskuRepository(IMongoDatabase database, ITenantContext tenantContext)
+    public LskuRepository(IMongoDatabase database, ITenantContext tenantContext, BrandProductStoreOptions? storeOptions = null)
     {
         _lskus = database.GetCollection<Lsku>(CollectionName);
         _documents = database.GetCollection<BsonDocument>(CollectionName);
@@ -28,7 +30,15 @@ public sealed class LskuRepository : ILskuRepository
         _reservations = database.GetCollection<CodeReservation>("mdm_code_reservations");
         _tenantId = tenantContext.TenantId;
         EnsureIndexes();
+        _ledger = new ProductIdentifierRepository(database, tenantContext, storeOptions);
     }
+
+    /// <summary>
+    /// MOD-0290-FU07 (the <see cref="BeforeReservationWriteForTests"/> twin): tests only — runs inside the draft cancel's
+    /// transaction after the ledger withdrawal and before the LSKU write. Internal, null by default, no configuration
+    /// path; only the test assemblies see it (InternalsVisibleTo).
+    /// </summary>
+    internal Func<Task>? BeforeSecondWriteForTests { get; set; }
 
     public async Task<Lsku?> GetByIdAsync(
         Guid id,
@@ -524,21 +534,35 @@ public sealed class LskuRepository : ILskuRepository
         if (id == Guid.Empty || expectedVersion < 0
             || !ValidAudit(id, expectedVersion, ProductAuditOperation.LskuDraftCancelled, auditIntent))
             return new(false, null, "LSKU_DRAFT_CANCEL_CONTRACT_INVALID");
+        // MOD-0290-FU07 K-15: the cancel withdraws the draft's ledger row — refused whole while the ledger is not ready.
+        if (!_ledger.Ready) return new(false, null, ProductIdentifierCodes.StoreUnavailable);
         var replayed = await _lskus.Find(TenantIncludingDeletedFilter & Builders<Lsku>.Filter.Eq(x => x.Id, id)
                 & Builders<Lsku>.Filter.ElemMatch(x => x.AuditIntents, x => x.IntentId == auditIntent.IntentId))
             .FirstOrDefaultAsync(cancellationToken);
         if (replayed is not null) return new(true, replayed, IsReplay: true);
         var timestamp = auditIntent.TimestampUtc;
-        var updated = await _lskus.FindOneAndUpdateAsync(
-            ActiveFilter & Builders<Lsku>.Filter.Eq(x => x.Id, id)
+        var filter = ActiveFilter & Builders<Lsku>.Filter.Eq(x => x.Id, id)
             & Builders<Lsku>.Filter.Eq(x => x.Version, expectedVersion)
             & Builders<Lsku>.Filter.Eq(x => x.LifecycleStatus, ProductIdentityLifecycleStatus.Draft)
             & Builders<Lsku>.Filter.Eq(x => x.ActiveLifecycleOperation, null)
-            & Builders<Lsku>.Filter.Where(x => x.AuditIntents.Count < AuditIntentLimits.MaxPerAggregate),
-            Builders<Lsku>.Update.Set(x => x.IsDeleted, true).Set(x => x.DeletedAt, timestamp)
-                .Set(x => x.UpdatedAt, timestamp).Inc(x => x.Version, 1).Push(x => x.AuditIntents, auditIntent),
-            new FindOneAndUpdateOptions<Lsku> { ReturnDocument = ReturnDocument.After }, cancellationToken);
-        if (updated is not null) return new(true, updated);
+            & Builders<Lsku>.Filter.Where(x => x.AuditIntents.Count < AuditIntentLimits.MaxPerAggregate);
+        var update = Builders<Lsku>.Update.Set(x => x.IsDeleted, true).Set(x => x.DeletedAt, timestamp)
+            .Set(x => x.UpdatedAt, timestamp).Inc(x => x.Version, 1).Push(x => x.AuditIntents, auditIntent);
+        // MOD-0290-FU07 (pack §12, N-2): the draft's ledger row is withdrawn in the SAME transaction as the cancel.
+        var cancelled = await _ledger.TransactAsync<LskuLifecycleWriteResult?>(async session =>
+        {
+            var rows = await _ledger.ActiveRowsOfTargetAsync(session, ProductIdentifierTargetKind.Lsku, id, cancellationToken);
+            foreach (var row in rows)
+                await _ledger.WithdrawInAsync(session, row, ProductIdentifierCodes.WithdrawnLskuDraftCancelled,
+                    auditIntent.IntentId, timestamp, cancellationToken);
+            if (BeforeSecondWriteForTests is { } hook) await hook();
+            var options = new FindOneAndUpdateOptions<Lsku> { ReturnDocument = ReturnDocument.After };
+            var updated = session is null
+                ? await _lskus.FindOneAndUpdateAsync(filter, update, options, cancellationToken)
+                : await _lskus.FindOneAndUpdateAsync(session, filter, update, options, cancellationToken);
+            return updated is null ? (false, null) : (true, new LskuLifecycleWriteResult(true, updated));
+        }, new LskuLifecycleWriteResult(false, null, ProductIdentifierCodes.StoreUnavailable), cancellationToken);
+        if (cancelled is not null) return cancelled;
         var current = await GetByIdAsync(id, cancellationToken);
         return new(false, current, current is null || current.IsDeleted ? "LSKU_NOT_FOUND"
             : current.AuditIntents.Count >= AuditIntentLimits.MaxPerAggregate ? AuditCapacityReached

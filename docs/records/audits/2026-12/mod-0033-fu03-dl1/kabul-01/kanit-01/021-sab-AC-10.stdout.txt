@@ -1,0 +1,40 @@
+{
+ "id": "AC-10",
+ "file": "services/Diten.AuthService/src/Diten.AuthService.Infrastructure/Services/ServiceIdentityTokenIssuer.cs",
+ "expect": "Issuer_defends_the_first_bounded_pair",
+ "project": "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Diten.AuthService.Application.Tests.csproj",
+ "filter": "FullyQualifiedName~ServiceIdentityTokens",
+ "anchor_count": 1,
+ "restored_sha_equal": true,
+ "red": {
+  "total": 390,
+  "executed": 390,
+  "passed": 379,
+  "failed": 11,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenIssueTests.Issuer_defends_the_first_bounded_pair(serviceName: \"Diten.GOAL\", audience: \"TRUSTED_REFERENCE_DATA_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenIssueTests.Issuer_defends_the_first_bounded_pair(serviceName: \"Diten.MDM\", audience: \"OTHER_AUDIENCE\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenIssueTests.Issuer_defends_the_first_bounded_pair(serviceName: \"Diten.MDM\", audience: \"TRUSTED_MDM_REFERENCE_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenIssueTests.Issuer_defends_the_first_bounded_pair(serviceName: \"Diten.Manufacturing\", audience: \"TRUSTED_AUDIT_SOURCE_INGEST\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenIssueTests.Issuer_defends_the_first_bounded_pair(serviceName: \"Diten.Manufacturing\", audience: \"trusted_mdm_reference_consumer\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenIssueTests.Issuer_defends_the_first_bounded_pair(serviceName: \"Diten.Procurement\", audience: \"TRUSTED_MDM_REFERENCE_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenIssueTests.Issuer_defends_the_first_bounded_pair(serviceName: \"Diten.SupplyChain\", audience: \"TRUSTED_WORKFLOW_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenIssueTests.Issuer_defends_the_first_bounded_pair(serviceName: \"Other.Service\", audience: \"TRUSTED_AUDIT_SOURCE_INGEST\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenIssueTests.Issuer_defends_the_first_bounded_pair(serviceName: \"Other.Service\", audience: \"TRUSTED_REFERENCE_DATA_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenIssueTests.Issuer_defends_the_first_bounded_pair(serviceName: \"Other.Service\", audience: \"TRUSTED_WORKFLOW_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenIssueTests.Issuer_defends_the_first_bounded_pair(serviceName: \"diten.manufacturing\", audience: \"TRUSTED_MDM_REFERENCE_CONSUMER\")"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 390,
+  "executed": 390,
+  "passed": 390,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

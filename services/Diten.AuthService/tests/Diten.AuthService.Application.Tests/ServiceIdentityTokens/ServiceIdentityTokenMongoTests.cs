@@ -224,6 +224,168 @@ public sealed class ServiceIdentityTokenMongoTests(DisposableAuthMongoReplicaSet
         }
     }
 
+    // MOD-0033-FU03 DL-1 AC-3: tenant A / tenant B isolation for TRUSTED_MDM_REFERENCE_CONSUMER through the real grant
+    // repository on the owned mongod; a wrong-purpose grant row does not open an existing audience to a new client.
+    [OwnedMongoFact]
+    public async Task Reference_client_grants_keep_tenants_apart_for_the_new_audience()
+    {
+        const string audience = "TRUSTED_MDM_REFERENCE_CONSUMER";
+        var settings = MongoClientSettings.FromConnectionString(ownedMongo.ConnectionString);
+        settings.ServerSelectionTimeout = TimeSpan.FromSeconds(5);
+        var client = new MongoClient(settings);
+        await client.GetDatabase("admin").RunCommandAsync<BsonDocument>(new BsonDocument("ping", 1));
+        var database = client.GetDatabase(DatabaseName);
+        await MongoDbIndexConfigurations.EnsureServiceIdentityIndexesAsync(database);
+        var identities = database.GetCollection<ServiceClientIdentity>("serviceClientIdentities");
+        var grants = database.GetCollection<ServiceClientTenantGrant>("serviceClientTenantGrants");
+        var marker = Guid.NewGuid().ToString("N");
+        var tenantA = Guid.NewGuid();
+        var tenantB = Guid.NewGuid();
+        var verifier = new ServiceClientCredentialVerifier();
+        var manufacturing = new ServiceClientIdentity
+        {
+            ClientCode = "svc-manufacturing-" + marker,
+            ServiceName = "Diten.Manufacturing",
+            AllowedAudience = audience,
+            ActiveCredentialHash = verifier.Hash("manufacturing-secret"),
+            ActiveCredentialVersion = "v1"
+        };
+        var supplyChain = new ServiceClientIdentity
+        {
+            ClientCode = "svc-supplychain-" + marker,
+            ServiceName = "Diten.SupplyChain",
+            AllowedAudience = audience,
+            ActiveCredentialHash = verifier.Hash("supplychain-secret"),
+            ActiveCredentialVersion = "v1"
+        };
+
+        try
+        {
+            await identities.InsertManyAsync([manufacturing, supplyChain]);
+            await grants.InsertManyAsync([
+                new ServiceClientTenantGrant { TenantId = tenantA, ServiceClientIdentityId = manufacturing.Id, Audience = audience, IsEnabled = true },
+                new ServiceClientTenantGrant { TenantId = tenantB, ServiceClientIdentityId = supplyChain.Id, Audience = audience, IsEnabled = true },
+                // Wrong-purpose row: an audit grant for a reference client must not let it obtain the audit audience.
+                new ServiceClientTenantGrant { TenantId = tenantA, ServiceClientIdentityId = manufacturing.Id, Audience = "TRUSTED_AUDIT_SOURCE_INGEST", IsEnabled = true }
+            ]);
+
+            var grantRepository = new ServiceClientTenantGrantRepository(database);
+            Assert.True(await grantRepository.HasEnabledGrantAsync(tenantA, manufacturing.Id, audience, CancellationToken.None));
+            Assert.False(await grantRepository.HasEnabledGrantAsync(tenantB, manufacturing.Id, audience, CancellationToken.None));
+            Assert.True(await grantRepository.HasEnabledGrantAsync(tenantB, supplyChain.Id, audience, CancellationToken.None));
+            Assert.False(await grantRepository.HasEnabledGrantAsync(tenantA, supplyChain.Id, audience, CancellationToken.None));
+            Assert.False(await grantRepository.HasEnabledGrantAsync(Guid.NewGuid(), manufacturing.Id, audience, CancellationToken.None));
+
+            var handler = new IssueServiceIdentityTokenHandler(
+                new ServiceClientIdentityRepository(database), grantRepository, verifier, new StubIssuer(), new NoAudit(), TimeProvider.System);
+            var manufacturingA = await handler.Handle(new IssueServiceIdentityTokenCommand(
+                manufacturing.ClientCode, "manufacturing-secret", tenantA, audience), CancellationToken.None);
+            var manufacturingB = await handler.Handle(new IssueServiceIdentityTokenCommand(
+                manufacturing.ClientCode, "manufacturing-secret", tenantB, audience), CancellationToken.None);
+            var supplyChainB = await handler.Handle(new IssueServiceIdentityTokenCommand(
+                supplyChain.ClientCode, "supplychain-secret", tenantB, audience), CancellationToken.None);
+            var supplyChainA = await handler.Handle(new IssueServiceIdentityTokenCommand(
+                supplyChain.ClientCode, "supplychain-secret", tenantA, audience), CancellationToken.None);
+            var manufacturingAudit = await handler.Handle(new IssueServiceIdentityTokenCommand(
+                manufacturing.ClientCode, "manufacturing-secret", tenantA, "TRUSTED_AUDIT_SOURCE_INGEST"), CancellationToken.None);
+
+            Assert.True(manufacturingA.IsSuccessful);
+            Assert.Equal(403, manufacturingB.StatusCode);
+            Assert.Null(manufacturingB.Data);
+            Assert.True(supplyChainB.IsSuccessful);
+            Assert.Equal(403, supplyChainA.StatusCode);
+            Assert.Null(supplyChainA.Data);
+            Assert.Equal(403, manufacturingAudit.StatusCode);
+        }
+        finally
+        {
+            await identities.DeleteManyAsync(x => x.ClientCode == manufacturing.ClientCode || x.ClientCode == supplyChain.ClientCode);
+            await grants.DeleteManyAsync(x => x.ServiceClientIdentityId == manufacturing.Id || x.ServiceClientIdentityId == supplyChain.Id);
+        }
+    }
+
+    // MOD-0033-FU04 DL-1 AC-3: tenant A / tenant B isolation for TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER through the real
+    // grant repository on the owned mongod, with both identities of Diten.SupplyChain present; wrong-purpose grant rows
+    // open neither identity to the other's audience.
+    [OwnedMongoFact]
+    public async Task Supplier_eligibility_client_grants_keep_tenants_apart_for_the_new_audience()
+    {
+        const string eligibilityAudience = "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER";
+        const string referenceAudience = "TRUSTED_MDM_REFERENCE_CONSUMER";
+        var settings = MongoClientSettings.FromConnectionString(ownedMongo.ConnectionString);
+        settings.ServerSelectionTimeout = TimeSpan.FromSeconds(5);
+        var client = new MongoClient(settings);
+        await client.GetDatabase("admin").RunCommandAsync<BsonDocument>(new BsonDocument("ping", 1));
+        var database = client.GetDatabase(DatabaseName);
+        await MongoDbIndexConfigurations.EnsureServiceIdentityIndexesAsync(database);
+        var identities = database.GetCollection<ServiceClientIdentity>("serviceClientIdentities");
+        var grants = database.GetCollection<ServiceClientTenantGrant>("serviceClientTenantGrants");
+        var marker = Guid.NewGuid().ToString("N");
+        var tenantA = Guid.NewGuid();
+        var tenantB = Guid.NewGuid();
+        var verifier = new ServiceClientCredentialVerifier();
+        var eligibility = new ServiceClientIdentity
+        {
+            ClientCode = "svc-supplychain-supplier-eligibility-" + marker,
+            ServiceName = "Diten.SupplyChain",
+            AllowedAudience = eligibilityAudience,
+            ActiveCredentialHash = verifier.Hash("eligibility-secret"),
+            ActiveCredentialVersion = "v1"
+        };
+        var reference = new ServiceClientIdentity
+        {
+            ClientCode = "svc-supplychain-" + marker,
+            ServiceName = "Diten.SupplyChain",
+            AllowedAudience = referenceAudience,
+            ActiveCredentialHash = verifier.Hash("reference-secret"),
+            ActiveCredentialVersion = "v1"
+        };
+
+        try
+        {
+            await identities.InsertManyAsync([eligibility, reference]);
+            await grants.InsertManyAsync([
+                new ServiceClientTenantGrant { TenantId = tenantA, ServiceClientIdentityId = eligibility.Id, Audience = eligibilityAudience, IsEnabled = true },
+                new ServiceClientTenantGrant { TenantId = tenantB, ServiceClientIdentityId = reference.Id, Audience = referenceAudience, IsEnabled = true },
+                // Wrong-purpose rows: each identity also holds a grant for the other's audience in its own tenant.
+                new ServiceClientTenantGrant { TenantId = tenantA, ServiceClientIdentityId = eligibility.Id, Audience = referenceAudience, IsEnabled = true },
+                new ServiceClientTenantGrant { TenantId = tenantB, ServiceClientIdentityId = reference.Id, Audience = eligibilityAudience, IsEnabled = true }
+            ]);
+
+            var grantRepository = new ServiceClientTenantGrantRepository(database);
+            Assert.True(await grantRepository.HasEnabledGrantAsync(tenantA, eligibility.Id, eligibilityAudience, CancellationToken.None));
+            Assert.False(await grantRepository.HasEnabledGrantAsync(tenantB, eligibility.Id, eligibilityAudience, CancellationToken.None));
+            Assert.False(await grantRepository.HasEnabledGrantAsync(Guid.NewGuid(), eligibility.Id, eligibilityAudience, CancellationToken.None));
+
+            var handler = new IssueServiceIdentityTokenHandler(
+                new ServiceClientIdentityRepository(database), grantRepository, verifier, new StubIssuer(), new NoAudit(), TimeProvider.System);
+            var eligibilityA = await handler.Handle(new IssueServiceIdentityTokenCommand(
+                eligibility.ClientCode, "eligibility-secret", tenantA, eligibilityAudience), CancellationToken.None);
+            var eligibilityB = await handler.Handle(new IssueServiceIdentityTokenCommand(
+                eligibility.ClientCode, "eligibility-secret", tenantB, eligibilityAudience), CancellationToken.None);
+            var eligibilityAsksReference = await handler.Handle(new IssueServiceIdentityTokenCommand(
+                eligibility.ClientCode, "eligibility-secret", tenantA, referenceAudience), CancellationToken.None);
+            var referenceB = await handler.Handle(new IssueServiceIdentityTokenCommand(
+                reference.ClientCode, "reference-secret", tenantB, referenceAudience), CancellationToken.None);
+            var referenceAsksEligibility = await handler.Handle(new IssueServiceIdentityTokenCommand(
+                reference.ClientCode, "reference-secret", tenantB, eligibilityAudience), CancellationToken.None);
+
+            Assert.True(eligibilityA.IsSuccessful);
+            Assert.Equal(403, eligibilityB.StatusCode);
+            Assert.Null(eligibilityB.Data);
+            Assert.Equal(403, eligibilityAsksReference.StatusCode);
+            Assert.Null(eligibilityAsksReference.Data);
+            Assert.True(referenceB.IsSuccessful);
+            Assert.Equal(403, referenceAsksEligibility.StatusCode);
+            Assert.Null(referenceAsksEligibility.Data);
+        }
+        finally
+        {
+            await identities.DeleteManyAsync(x => x.ClientCode == eligibility.ClientCode || x.ClientCode == reference.ClientCode);
+            await grants.DeleteManyAsync(x => x.ServiceClientIdentityId == eligibility.Id || x.ServiceClientIdentityId == reference.Id);
+        }
+    }
+
     private sealed class StubIssuer : IServiceIdentityTokenIssuer
     {
         public ServiceIdentityTokenIssue Issue(Guid clientId, string serviceName, Guid tenantId, string audience) =>

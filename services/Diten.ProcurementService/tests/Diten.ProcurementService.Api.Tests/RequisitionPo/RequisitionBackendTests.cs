@@ -1,3 +1,4 @@
+using Diten.ProcurementService.Api.Tests.InvoiceMatch;
 using Diten.ProcurementService.Api.Tests.Sourcing;
 using Diten.ProcurementService.Application.Features.Requisition;
 using Diten.ProcurementService.Application.Features.Requisition.Commands;
@@ -33,7 +34,7 @@ public sealed class RequisitionBackendTests
         public required FakeProductReferenceValidator Products;
 
         public CreateRequisitionHandler Create() => new(Requisitions, Products);
-        public SubmitRequisitionHandler Submit() => new(Requisitions);
+        public SubmitRequisitionHandler Submit() => new(Requisitions, new FakeCurrentUserContext());
         public DeleteRequisitionHandler Delete() => new(Requisitions);
         public BulkDeleteRequisitionHandler BulkDelete() => new(Requisitions);
     }
@@ -129,7 +130,7 @@ public sealed class RequisitionBackendTests
         Assert.Equal(201, ok.StatusCode);
     }
 
-    // ── SUBMIT: draft→submitted (+ workflowInstanceId); repeat → 409 ─────────────────────────────
+    // ── SUBMIT: draft→submitted (DL-7: SubmittedBy / SubmittedAt, no fake workflowInstanceId); repeat → 409 ──────
     [Fact]
     public async Task Submit_moves_draft_to_submitted_then_409_on_repeat()
     {
@@ -139,7 +140,9 @@ public sealed class RequisitionBackendTests
         var submitted = await f.Submit().Handle(new SubmitRequisitionCommand(code, null), default);
         Assert.True(submitted.IsSuccessful);
         Assert.Equal(RequisitionStatus.Submitted, submitted.Data!.Status);
-        Assert.False(string.IsNullOrWhiteSpace(submitted.Data.WorkflowInstanceId)); // MOD-0023 seam assigned
+        Assert.Null(submitted.Data.WorkflowInstanceId);                      // DL-7 (M-2): no fake WF- id — module-internal approval
+        Assert.False(string.IsNullOrWhiteSpace(submitted.Data.SubmittedBy));  // DL-7: the four-eyes source is written
+        Assert.NotNull(submitted.Data.SubmittedAt);
 
         // Submitting an already-Submitted requisition (no idempotency key) → 409 INVALID_STATE.
         var again = await f.Submit().Handle(new SubmitRequisitionCommand(code, null), default);
@@ -270,7 +273,7 @@ public sealed class RequisitionBackendTests
         var created = await new CreateRequisitionHandler(repoA, products).Handle(NewCreate(), default);
         var code = created.Data!.RequisitionId;
 
-        var submitB = await new SubmitRequisitionHandler(repoB).Handle(new SubmitRequisitionCommand(code, null), default);
+        var submitB = await new SubmitRequisitionHandler(repoB, new FakeCurrentUserContext()).Handle(new SubmitRequisitionCommand(code, null), default);
         Assert.False(submitB.IsSuccessful);
         Assert.Equal(404, submitB.StatusCode);
 

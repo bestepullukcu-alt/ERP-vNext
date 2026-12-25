@@ -60,6 +60,7 @@ Notta adı geçen türler (bağlayıcı) + yeni türler için önerilen önekler
 | Ürün (MDM ürün kimliği ailesi) | KALSIN | — | `GP-` `GS-` `LS-` `FG-` + 12 hane, otomatik ✅ (§4) |
 | Kalem / Malzeme (MDM ürün kimliği ailesi, MOD-0290-FU04) | KALSIN | `IT` | `IT-` + 12 hane, ürün kimliği ailesinin ortak sayacı — **yeni (2026-10-07)**, henüz kod yok (FU04 S1) |
 | Doküman (QMS) | KALSIN | — | `UID-0000001` + `GMG-QMS-SOP-0001`, otomatik ✅ (GMG-QMS-LOG-0001) |
+| Ön Sipariş (CRM, MOD-0168) | OTOMATİK | `ORD` | **yeni (2026-10-20, kullanıcı onayı — WP-VW-W6)**; ortak üretici gelene kadar CRM içinde §5.8 desenli sayaç (kiracı × şirket öneki × `ORD`), sonra ortak servise geçer |
 | Ödeme Partisi (MOD-0126) | OTOMATİK | `PAY` | yok — **yeni** (Treasury intake, sahip kararı D29/2, 2026-10-25; kod yok) |
 | AP Belgesi — fatura / alacak dekontu (MOD-0119) | OTOMATİK | `APD` | yok — **yeni** (Treasury intake, sahip kararı D29/2, 2026-10-25; kod yok) |
 | AR Alacak Faturası (MOD-0120) | OTOMATİK | `ARI` | yok — **yeni** (Treasury intake, sahip kararı D29/2, 2026-10-25; kod yok) |
@@ -67,7 +68,17 @@ Notta adı geçen türler (bağlayıcı) + yeni türler için önerilen önekler
 | Nakit Eşik Politikası (MOD-0124) | OTOMATİK | `CTP` | yok — **yeni** (Treasury intake, sahip kararı D29/2, 2026-10-25; kod yok) |
 | Banka (MOD-0289) | OTOMATİK | `BNK` | yok — **yeni** (Treasury intake, sahip kararı D29/2, 2026-10-25; kod yok); kiracı geneli kayıt — şirket öneki yerine grup öneki |
 | Banka Hesabı (MOD-0289) | OTOMATİK | `BAC` | yok — **yeni** (Treasury intake, sahip kararı D29/2, 2026-10-25; kod yok); şirket hesabında şirket öneki, tedarikçi hesabında grup öneki |
-| Sözleşme (MOD-0217) | OTOMATİK | `CTR` | yok — **yeni** (Treasury intake, sahip kararı D41/2, 2026-10-26; kod yok); şirket öneki yöneten şirketin kısa kodu |
+| Sözleşme (MOD-0217) | OTOMATİK | `AGR` | yok — **yeni** (Treasury intake, sahip kararı D41/2, 2026-10-26; önek D94/1, 2026-10-29: `CTR` MOD-0144 Procurement sözleşmelerinin kodu; kod yok); şirket öneki yöneten şirketin kısa kodu |
+| Sayım (MOD-0181) | OTOMATİK | `CNT` | kod var — Inventory servisinde MOD-0178'in geçici sayacından (`IWarehouseRecordCodeAllocator`, Q-7 = B, sahip kararı 2026-11-06); ortak servise (MOD-0040-FU02) geçişte DL-8'e `CNT` eklenir |
+| Dalga (MOD-0180) | OTOMATİK | `WAV` | yok — **yeni** (sahip kararı D-4, 2026-11-12; kod yok); Inventory servisinde MOD-0178'in geçici sayacından üretilecek (`IWarehouseRecordCodeAllocator`, MOD-0180 Q-4 = A); ortak servise (MOD-0040-FU02) geçişte DL-8'e `WAV` eklenir (FU-0180-RCS) |
+| Okutma cihazı (MOD-0182) | OTOMATİK | `DVC` | yok — **yeni** (sahip kararı Q-1 = A ve kararlar 03, 2026-11-13; kod yok); Inventory servisinde MOD-0178'in geçici sayacından üretilecek (`IWarehouseRecordCodeAllocator`, MOD-0182 X-4, DL-1); ortak servise (MOD-0040-FU02) geçişte DL-8'e `DVC` eklenir |
+| Etiket basım işi (MOD-0182) | OTOMATİK | `LBL` | yok — **yeni** (sahip kararı Q-1 = A ve kararlar 03, 2026-11-13; kod yok); Inventory servisinde MOD-0178'in geçici sayacından üretilecek (`IWarehouseRecordCodeAllocator`, MOD-0182 X-4, DL-4); ortak servise (MOD-0040-FU02) geçişte DL-8'e `LBL` eklenir |
+| 3PL istisnası (MOD-0179) | OTOMATİK | `TPX` | yok — **yeni** (sahip kararı Q-1…Q-9 ve `.antigravity` kapısı onayı, 2026-11-13; kod yok); Inventory servisinde MOD-0178'in geçici sayacından üretilecek (`IWarehouseRecordCodeAllocator`, MOD-0179 X-7, DL-2); ortak servise (MOD-0040-FU02) geçişte DL-8'e `TPX` eklenir |
+| İş Ortağı (MOD-0049-FU01) | OTOMATİK | `BPT` | yok — **yeni** (sahip kararı Q-1 ve `.antigravity` kapısı onayı, 2026-11-13; MOD-0049-FU01 paketi; kod yok); kiracı geneli kayıt — şirket öneki yerine grup öneki; ortak servisten (MOD-0040-FU02, `prefixScope = Group`); Platform kataloğuna MOD-0049-FU01 DL-1'de eklenir (X-4) |
+| Yerleştirme Görevi (MOD-0178) | OTOMATİK | `PUT` | kod var — Inventory servisinde geçici sayaç (`IWarehouseRecordCodeAllocator`, Q-07 = B, sahip kararı Beste 2026-10-21); ortak servise (MOD-0040-FU02) geçişte DL-8'e `PUT` eklenir (FU-0178-RCS-01) |
+| Toplama Görevi (MOD-0178) | OTOMATİK | `PCK` | kod var — Inventory servisinde geçici sayaç (`IWarehouseRecordCodeAllocator`, Q-07 = B, sahip kararı Beste 2026-10-21); ortak servise (MOD-0040-FU02) geçişte DL-8'e `PCK` eklenir (FU-0178-RCS-01) |
+| Sevkiyat Çıkışı — outbound (MOD-0178) | OTOMATİK | `OUT` | kod var — Inventory servisinde geçici sayaç (`IWarehouseRecordCodeAllocator`, Q-07 = B, sahip kararı Beste 2026-10-21); ortak servise (MOD-0040-FU02) geçişte DL-8'e `OUT` eklenir (FU-0178-RCS-01) |
+| Koli / Paket (MOD-0178) | OTOMATİK | `PKG` | kod var — Inventory servisinde geçici sayaç (`IWarehouseRecordCodeAllocator`, Q-07 = B, sahip kararı Beste 2026-10-21); ortak servise (MOD-0040-FU02) geçişte DL-8'e `PKG` eklenir (FU-0178-RCS-01) |
 
 ## 4. Ürün kimliği ailesi (KALSIN'ın kapsamı)
 

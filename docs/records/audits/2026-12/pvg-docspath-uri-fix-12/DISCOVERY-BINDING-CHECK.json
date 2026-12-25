@@ -1,0 +1,45 @@
+{
+  "old": {
+    "sha256": "9a450002691715b625a77b5f0c87013c8f2f596b1ac72297256481c789833e10",
+    "recorded": "25b633bcf7145a9506c4e796586f0ef51587878069a087906e7976a89b816e95",
+    "parse_problem": null,
+    "contract_problems": [
+      "keşif: rapordaki araç sha256 ae87a56615f5 üretici commit'indeki aracın değil (72d27f77dcf4)"
+    ],
+    "line_count": 730,
+    "findings": [
+      "BULGU görev: execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv WP-0230-DOCSPATH-URI-01 [READY] Kural: DocsPathGuardTests HTTP URI ayrımı"
+    ],
+    "tool_line": [
+      "araç: .antigravity/scripts/verify_module_id.py sha256 ae87a56615f581d6b648d31cfd636e97c0e8dba9f2b759d0ca1307b73482b51a · depo HEAD 633881dea87cd8613ebc2bbbaa73176a62603872"
+    ]
+  },
+  "new": {
+    "sha256": "50d2c00aaa6e2aef59a3d4307bb9018bc16f3f6a6e0b1019ee1cc6ee9ed49d70",
+    "recorded": "203b0e9dd06a64c9b77bfc2396cd7a338372728b0068a8c84b54887ac0f82545",
+    "parse_problem": null,
+    "contract_problems": [],
+    "line_count": 730,
+    "findings": [
+      "BULGU görev: execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv WP-0230-DOCSPATH-URI-01 [READY] Kural: DocsPathGuardTests HTTP URI ayrımı"
+    ],
+    "tool_line": [
+      "araç: .antigravity/scripts/verify_module_id.py sha256 72d27f77dcf4aa6c40cf6bd6c44808fe79b15c9911f4cae835da637e0763368f · depo HEAD bd24b388c57e2b2039b6f3ed958c32ee78692275"
+    ]
+  },
+  ".antigravity/scripts/verify_module_id.py": {
+    "sha256": "72d27f77dcf4aa6c40cf6bd6c44808fe79b15c9911f4cae835da637e0763368f",
+    "producer_commit_equals_expected": true,
+    "producer_commit_equals_worker_physical": true,
+    "worker_cr_bytes": 0
+  },
+  "scripts/ct_queue.py": {
+    "sha256": "ac0e3d683025a82c1b2ffaf732aa5231637b4df29ffd214bf20c4d7a33ad38c2",
+    "producer_commit_equals_expected": true,
+    "producer_commit_equals_worker_physical": true,
+    "worker_cr_bytes": 0
+  },
+  "prompt_sha256": "be64d305b5ace360849d8e58d1fc52542c9b1a641df29b8b136a4da4bbe5ceab",
+  "parse_problems": [],
+  "pack_digest": "5bbfd45bdf210c839d29d3c6f70a7f9fb8e4b858454217e4907108aaaf6c86b8"
+}

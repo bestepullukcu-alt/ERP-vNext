@@ -6,6 +6,14 @@ internal static class SandopTestHost
  // appName, when given, lets a fail point be scoped to this client alone (Q214 R2). Default stays unnamed.
  var client=new MongoClient(appName is null?new MongoUrl(uri):new MongoUrlBuilder(uri){ApplicationName=appName}.ToMongoUrl());var db=client.GetDatabase("DitenSupplyChain_Mod0190_Test");await SandopSchema.EnsureAsync(db);var scope=new SandopScope(Guid.NewGuid(),Guid.NewGuid(),Guid.NewGuid());
  return(new SandopRepository(db),db,scope,new DemandFixtureReader([new DemandFixture(scope.TenantId,scope.LegalEntityId,"dp-2027","3","sha256:abc",true)])); }
+ // DL-4 (pack §27.12 r9c, CT decision): a separately named opener — an Open(string databaseName,…) overload would bind
+ // Open("name") to Open(string? appName) above and silently open the shared database. Runs EnsureAsync like Open, so use it
+ // only where the schema may be installed; data that must stay unmigrated is written with the test's own client.
+ public static async Task<(SandopRepository Repo,IMongoDatabase Db,SandopScope Scope,DemandFixtureReader Fixture)> OpenIsolated(string databaseName,string? appName=null)
+{ if(string.IsNullOrWhiteSpace(databaseName)||databaseName=="DitenSupplyChain_Mod0190_Test")throw new ArgumentException("An isolated database needs its own name.",nameof(databaseName));
+ var uri=Environment.GetEnvironmentVariable("MVP6_MOD0190_MONGO_URI")??throw new InvalidOperationException("Set lane-local MVP6_MOD0190_MONGO_URI; operational 27017 is forbidden.");
+ var client=new MongoClient(appName is null?new MongoUrl(uri):new MongoUrlBuilder(uri){ApplicationName=appName}.ToMongoUrl());var db=client.GetDatabase(databaseName);await SandopSchema.EnsureAsync(db);var scope=new SandopScope(Guid.NewGuid(),Guid.NewGuid(),Guid.NewGuid());
+ return(new SandopRepository(db),db,scope,new DemandFixtureReader([new DemandFixture(scope.TenantId,scope.LegalEntityId,"dp-2027","3","sha256:abc",true)])); }
  public static JsonElement J(string json)=>JsonDocument.Parse(json).RootElement.Clone();
  public static JsonElement Create()=>J("""{"name":"FY2027","horizonStart":"2027-01-01","horizonEnd":"2027-12-31","demandPlanId":"dp-2027","demandPlanVersion":"3"}""");
  public static JsonElement Capture()=>J("""{"demandPlanId":"dp-2027","demandPlanVersion":"3","sourceCapturedAt":"2026-09-15T09:45:00Z","sourceChecksum":"sha256:abc","supplyInputRefs":[]}""");

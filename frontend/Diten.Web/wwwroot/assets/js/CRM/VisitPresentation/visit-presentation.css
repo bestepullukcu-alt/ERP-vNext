@@ -2,12 +2,24 @@
    tokens). Desktop: split (doctor + 380 px rep panel). Tablet: the doctor screen covers the window; the rep panel opens
    over it behind the PIN. Phone: the rep panel only. Logical properties only, so Arabic (dir=rtl) mirrors the layout. */
 #vp-root, #vp-pin, #vp-confirm {
-    --vp-p: #0b1a8c; --vp-pl: #e0e2f3; --vp-pbd: #c5c9e8; --vp-pt: #0b1a8c; --vp-pt2: #4b55a8;
+    --vp-p: var(--bs-primary); --vp-pl: rgba(var(--bs-primary-rgb), .12); --vp-pbd: rgba(var(--bs-primary-rgb), .28); --vp-pt: var(--bs-primary); --vp-pt2: rgba(var(--bs-primary-rgb), .78);
     --vp-h: #384551; --vp-tx: #646e78; --vp-mu: #8592a3; --vp-bd: #e4e6e8; --vp-bd2: #d9dee3; --vp-soft: #f5f5f9; --vp-soft2: #fafafb;
     --vp-okb: #e8fadf; --vp-ok: #4a9a22; --vp-okc: #71dd37; --vp-wab: #fff2d6; --vp-wa: #b27800; --vp-wac: #ffab00;
     --vp-dab: #ffe0db; --vp-da: #d1301a; --vp-dac: #ff3e1d; --vp-inb: #d7f5fc; --vp-in: #028aa6; --vp-inc: #03c3ec;
     --vp-seb: #ebeef0; --vp-se: #6d7887; --vp-card: #fff; --vp-slide: #fff;
     --vp-sh: 0 3px 8px rgba(34, 48, 62, .08); --vp-sh2: 0 6px 20px rgba(34, 48, 62, .18); --vp-ov: rgba(34, 48, 62, .45);
+}
+/* WP-VW-W3E (W3E-DARK, CT-4) — the dark theme (the shell's data-bs-theme; 00-tema.css dark palette). The primary stays the
+   layout's (K-THEME): --bs-primary, the soft / line tones from --bs-primary-rgb, the text tones lightened by color-mix. */
+[data-bs-theme="dark"] #vp-root, [data-bs-theme="dark"] #vp-pin, [data-bs-theme="dark"] #vp-confirm {
+    --vp-p: var(--bs-primary); --vp-pl: rgba(var(--bs-primary-rgb), .22); --vp-pbd: rgba(var(--bs-primary-rgb), .45);
+    --vp-pt: color-mix(in srgb, var(--bs-primary) 60%, #fff); --vp-pt2: color-mix(in srgb, var(--bs-primary) 45%, #fff);
+    --vp-h: #d5d5e2; --vp-tx: #b2b2c4; --vp-mu: #8a8ba5; --vp-bd: #3d3e58; --vp-bd2: #4e4f6c; --vp-soft: #34354e; --vp-soft2: #303148;
+    --vp-okb: #344a35; --vp-ok: #86e05a; --vp-okc: #71dd37; --vp-wab: #4d4130; --vp-wa: #ffbf3d; --vp-wac: #ffab00;
+    --vp-dab: #4f2e36; --vp-da: #ff7a66; --vp-dac: #ff3e1d; --vp-inb: #23435a; --vp-in: #4fd6f2; --vp-inc: #03c3ec;
+    --vp-seb: #3a3b55; --vp-se: #a1a2b8; --vp-card: #2b2c40;
+    --vp-slide: #1c1d2b; --vp-sh: 0 3px 8px rgba(0, 0, 0, .25); --vp-sh2: 0 6px 24px rgba(0, 0, 0, .45); --vp-ov: rgba(10, 10, 20, .6);
+    color-scheme: dark;
 }
 [dir="rtl"] .vp-flip { transform: scaleX(-1); }
 .vp-root { color: var(--vp-tx); }
@@ -47,6 +59,14 @@
 .vp-img { width: 100%; height: 72%; min-height: 160px; border-radius: 12px; border: 1px solid var(--vp-bd); object-fit: contain; }
 .vp-img-placeholder { background: repeating-linear-gradient(135deg, var(--vp-soft) 0 10px, transparent 10px 20px); display: flex; align-items: center; justify-content: center; font: 12px/1.4 ui-monospace, monospace; color: var(--vp-mu); text-align: center; }
 .vp-empty { grid-column: 1 / -1; text-align: center; color: var(--vp-mu); }
+/* WP-VW-W3-FIX-2 — the product card (a product without approved content): name, role, a plain information area */
+.vp-product-card { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+.vp-product-name { font-size: 44px; font-weight: 600; line-height: 1.1; color: var(--vp-h); overflow-wrap: anywhere; text-wrap: balance; }
+.vp-role-badge { padding: 3px 10px; border-radius: 4px; font-size: 13px; font-weight: 600; border: 1px solid transparent; }
+.vp-role-promo { background: var(--vp-pl); color: var(--vp-pt); border-color: var(--vp-pbd); }
+.vp-role-reminder { background: var(--vp-card); color: var(--vp-h); border-color: var(--vp-bd2); }
+.vp-product-info { align-self: stretch; min-height: 120px; border: 1px dashed var(--vp-bd2); border-radius: 12px; padding: 16px 20px; font-size: 15px; color: var(--vp-mu); }
+.vp-card-note { align-items: flex-start; }
 .vp-doc-foot { height: 52px; flex: 0 0 auto; display: flex; align-items: center; gap: 16px; padding: 0 20px; border-top: 1px solid var(--vp-bd); }
 .vp-ref { flex: 1; font-size: 12px; color: var(--vp-mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vp-dots { display: flex; gap: 6px; align-items: center; }
@@ -165,6 +185,7 @@
 .vp-tablet .vp-title { font-size: 46px; }
 .vp-tablet .vp-subtitle { font-size: 22px; }
 .vp-tablet .vp-bullets li { font-size: 21px; }
+.vp-tablet .vp-product-name { font-size: 52px; }
 .vp-tablet .vp-rep { display: none; position: absolute; top: 0; bottom: 0; inset-inline-end: 0; border-radius: 0; z-index: 5; }
 .vp-tablet.vp-panel-open .vp-rep { display: flex; }
 
@@ -172,4 +193,16 @@
 .vp-phone .vp-doc { display: none; }
 .vp-phone .vp-split { height: auto; min-height: calc(100vh - 160px); }
 .vp-phone .vp-rep { width: 100%; border-radius: 0; }
-@media (max-width: 575.98px) { .vp-slide { grid-template-columns: 1fr; } }
+@media (max-width: 575.98px) { .vp-slide { grid-template-columns: 1fr; } .vp-product-name { font-size: 30px; } }
+/* WP-VW-W4-FIX-e — "+ add product": the overlay card, the shared picker's chips and the rep's "extra" tag */
+.vp-add-row { display: flex; justify-content: flex-end; }
+.vp-empty-rep { padding: 18px 8px; text-align: center; color: var(--vp-mu); }
+.vp-add-card { width: min(460px, 94vw); align-items: stretch; max-height: 90vh; overflow: auto; }
+.vp-add-card .vw-role, .vp-add-card .vw-extra-chip, .vp-add-card .vw-content-badge, .vp-extra-tag { padding: 1px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.vp-add-card .vw-role-promo { background: var(--vp-pl); color: var(--vp-pt); }
+.vp-add-card .vw-role-reminder { background: var(--vp-soft); color: var(--vp-h); }
+.vp-add-card .vw-extra-chip, .vp-extra-tag { background: var(--vp-wab); color: var(--vp-wa); }
+.vp-add-card .vw-content-badge-none { background: var(--vp-wab); color: var(--vp-wa); }
+.vp-add-card .vw-content-badge-several { background: var(--vp-inb); color: var(--vp-in); }
+.vp-add-card .vxp-chip .form-select { width: auto; }
+.vp-add-error { color: var(--vp-da); font-size: 13px; }

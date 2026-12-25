@@ -7008,18 +7008,6 @@ DURUM: AÇIK · SAHİP: CT (Platform çalışma saatleri) · BULAN: MOD-0280-FU0
 kiracıda yerel gün ve gece yarısı tek bölgeden gelir (takvim motoru ve MOD-0280-FU01). Öneri: tüzel kişi halkası (sıra 40) bir bölge de
 döndürür; tüketiciler değişmez. Gelecek regresyon riski: 🟡 saklanan satırlar yakaladıkları `TimeZoneId`'yi korur, yeniden hesaplanmaz.
 
-### BL-474
-
-**Çalışma takvimi paketinin kimliği eski: dosya adı CAND-CAP-0008, kayıt CAND-CAP-0010**
-
-DURUM: AÇIK · SAHİP: CT · BULAN: MOD-0280-FU01 paket ajanı · KAYIT: 2026-09-29
-
-`execution/domains/platform-shared-services/module-packs/CAND-CAP-0008-working-calendar-public-holidays.md` (ve FU02) dosya adı ve ön
-bilgisi eski kimliği taşıyor; kayıt defteri CAND-CAP-0010 diyor, CAND-CAP-0008 artık MOD-0354'ün eski takma adı. İş: dosya adı + ön bilgi +
-içeriden bağlantılar tek committe; kimlik denetim betiği (`verify_module_id.py --check-all`) yeşil kalır. Gelecek regresyon riski: 🟢.
-
----
-
 ### BL-475
 
 **MOD-0023 tek atanan: çok adaylı onay, üstlenme ve vekâlet yok**
@@ -10127,46 +10115,8 @@ türü farklı aynı adla bir sıralamayı kaçırabilir.
 
 ---
 
-### BL-640
 
-**Rakip ürünler (WP-VW-W4) MDM belge eşleme kaydında yok; iki belge bütün olarak yazılıyor**
 
-DURUM: AÇIK · SAHİP: WP-VW-W4 (rakip ürün / ziyaret raporu) geliştiricisi · KARAR: CT deseni (SYNC-02), WP-LANE-MAIN-SYNC-03 · KAYIT: 2026-10-14 · SÜRE: 30 gün (2026-11-13)
-
-**Ne:** main-sync 2026-10-14 ile gelen `CompetitorProduct`, `CompetitorProposalDecision` ve MOD-0023 sonuç kutusu `ProcessedEvent`
-kendi `CompetitorProductClassMaps`'iyle geliyor; hattın `MdmDocumentClassMaps` kaydında değiller. `CompetitorProductRepository`
-ve `MongoWorkflowApprovalStore<T>` kaydı bütün olarak değiştiriyor (`ReplaceOneAsync`) ve okuma esnek — sonraki bir sürümün
-eklediği alan eski sürümün yazısında kaybolur. `MdmDocumentClassMapsTests` iki testte adlı, sahipli istisna.
-**Yapılacak:** türler `MdmDocumentClassMaps`'e alınır; bütün yazılar alan düzeyine iner ya da eşleme katı olur; satırlar çıkar.
-**Gelecek regresyon riski:** 🟡
-
----
-
-### BL-641
-
-**CRM W4 ziyaret raporu v2: üç yan panelin birincil eylemi işaretsiz (Enter / chord)**
-
-DURUM: AÇIK · SAHİP: CRM · KARAR: CT deseni (SYNC-02), WP-LANE-MAIN-SYNC-03 · KAYIT: 2026-10-14 · SÜRE: 30 gün (2026-11-13)
-
-**Ne:** `CRM/KnowledgePaths/_PresentationNotes.cshtml`, `CRM/PotentialThresholds/Index.cshtml`,
-`CRM/VisitEvidenceSettings/Index.cshtml` `data-dt-primary` taşımıyor (UX-COMMON-FIX2 R4). `diten-enter-primary.test.js` içinde adlı satır.
-**Yapılacak:** her panelin birincil düğmesi `enter` ya da `chord` ile işaretlenir; satır çıkar.
-**Gelecek regresyon riski:** 🟢
-
----
-
-### BL-642
-
-**CRM W4 ile gelen 5 kiracı sayfasının "?" yardım metni yok**
-
-DURUM: AÇIK · SAHİP: CRM (COMPETITORPRODUCTS dahil — W4 rakip ürün listesi) · KARAR: CT deseni (SYNC-02 defter kararı), WP-LANE-MAIN-SYNC-03 · KAYIT: 2026-10-14 · SÜRE: 30 gün (2026-11-13)
-
-**Ne:** COMPETITORPRODUCTS, CRMDOCTORINSIGHTTHRESHOLDS, OBJECTIONRESPONSES, VISITEVIDENCESETTINGS, VISITWORKSPACE. Yardım defterine
-satır girmedi (tavan değişmedi); `page-help-ledger.test.js` içinde `MAIN_SYNC_3_PAGES` adlı listesi, anahtarlar sabit, yalnız küçülür.
-**Yapılacak:** `PageHelpResource` içinde 7 dilde metin; satır çıkar.
-**Gelecek regresyon riski:** 🟢
-
----
 
 ### BL-643
 
@@ -10961,3 +10911,63 @@ parmak izi) — Platform sahibiyle.
 
     git grep -n "S-85\|S-87" -- docs/guides/operations/control-tower-operating-card.md
 
+
+### BL-665
+
+**Aynı firmanın tedarikçi, 3PL iş ortağı ve CRM müşterisi kayıtlarının birbirine bağlanması**
+
+DURUM: ERTELENDİ · SAHİP: Beste (merkez) · KARAR: sahip, 2026-11-13 ("mantıklı o yüzden bunu backlog'a ekle") · KAYIT: 2026-11-13
+
+**Ne:** Aynı tüzel kişi bugün üç ayrı kayıtta yaşayabilir: tedarikçi (MOD-0140, `SUP-` kodu; DC-03 bağı MOD-0360-FU01), 3PL iş ortağı
+(MOD-0049-FU01 Business Partner Master Foundation, MDM) ve CRM müşterisi (MOD-0149 Account). Bunların "aynı firma" olarak bağlanması
+(eşleştirme kuralı, tekil taraf kimliği ya da çapraz referans, birleştirme / ayırma, kimin altın kayıt olduğu) yapılmadı.
+**Neden ertelendi:** MOD-0049-FU01 v1 kapsamı bilerek dar tutuldu (taraf kaydı ve roller); eşleştirme / survivorship ve tedarikçi /
+müşteri SoR'u kapsam dışı (`docs/records/decisions/2026-11/mod0179-3pl-owner-decisions-01.md`, Q-10 kararı). Blueprint MOD-0049
+SoR'u "golden entities, match rules, survivorship" — bu iş o modülün ileri FU'sudur.
+**Yapım tetikleyicisi:** aynı firmanın iki rolde ilk kez canlıda kaydı açıldığında ya da raporlama "firma bazında" toplam istediğinde.
+**Gelecek regresyon riski:** 🟡 — çift kayıtta adres / iletişim bilgisi ayrı güncellenir ve tutarsızlaşır; firma bazlı rapor yanlış toplar.
+
+**Ölçüm komutu:**
+
+    git grep -n "MOD-0049-FU01\|BL-665" -- docs execution
+
+### BL-666
+
+**Bağımlılık güvenlik açıkları: MongoDB.Driver yükseltmesi ve yama ile kapanan paketler**
+
+DURUM: ERTELENDİ · SAHİP: Beste (merkez) · KARAR: sahip, 2026-11-13 ("bunları not alalım en son yaparız") · KAYIT: 2026-11-13
+
+**Ne:** `dotnet list package --vulnerable --include-transitive` taraması (MOD-0182 DL-1 sırasında Inventory'de görüldü, sonra bütün
+çözümlerde ölçüldü, salt okunur):
+- MongoDB.Driver 2.27.0 → Snappier 1.0.0 (High, GHSA-pggp-6c3x-2xmx) ve SharpCompress 0.30.1 (Moderate, GHSA-6c8g-7p36-r338); Mongo kullanan
+  her serviste ve BB.CentralAudit'te. Düzeltme: MongoDB.Driver 3.9.0 (CT kararı; 2.x hattında düzeltme yok). Kırıcı noktalar:
+  `BsonDefaults.GuidRepresentationMode` (Ppm, Planning), testlerde `MongoDB.Driver.Core.*` (Auth, Platform, Mdm, SupplyChain). MG ve
+  SafetyStock kod değişikliği istemez (ölçüldü). Bugün tetiklenmez: repoda `compressors` ayarı yok.
+- System.Text.Encodings.Web 4.5.0 — CRITICAL (yalnız Auth Application test projesi; Platform.Common'daki
+  Microsoft.AspNetCore.Http.Abstractions 2.2.0 yerine FrameworkReference).
+- Yama ile kapananlar (kırıcı değil): System.Text.Json → 8.0.5+ (Auth, Platform, Ppm, Platform.Common; Mdm / SupplyChain testleri),
+  System.Security.Cryptography.Pkcs → 8.0.2 (Auth, Platform; MailKit), Newtonsoft.Json → 13.0.3 (Auth, Platform; Hangfire),
+  System.IO.Packaging → 6.0.1 (Auth, Mdm, DevEnablement, Manufacturing, Crm, BB.ListExport; ClosedXML), EnterpriseStrategy test
+  projesinde xunit → 2.9.2 (System.Net.Http / RegularExpressions 4.3.0).
+**Neden ertelendi:** sahip kararı — MVP işleri bittikten sonra, en son. ~20 servise dokunur; korunan yollar (Building.Blocks,
+Platform.Common), domain başına XMC-001 ve ayrı dal onayı gerekir. Plan ve ölçümler araştırma oturumu raporlarında (2026-11-13).
+**Yapım tetikleyicisi:** MVP-1…MVP-6 işleri kapanınca; ya da biri Mongo `compressors` ayarını açmak isterse (o zaman önce bu iş).
+**Gelecek regresyon riski:** 🟡 — tarama raporları kırmızı kalır; sıkıştırma açılırsa Snappier açığı canlı yola girer.
+
+**Ölçüm komutu:**
+
+    dotnet list services/Diten.InventoryService/src/Diten.InventoryService.Api/Diten.InventoryService.Api.csproj package --vulnerable --include-transitive
+
+### BL-667
+
+**MOD-0188 talep geçmişi: birimi çakışan serinin uzlaştırma kuralı (v1.2 tarihli dönüşümden sonra)**
+
+DURUM: AÇIK · SAHİP: Ali (MOD-0290 sahibi) · KARAR: Ali, 2026-11-17 ("TBD") · KAYIT: 2026-11-17
+
+**Ne:** MOD-0188'de `SingleUnitInterim` ile kabul edilmiş eski satırın birimi güncel temel birimden farklıysa yalnız görünür uyarı
+verilir (D2); o serinin farklı birimli yeni satırı `UnitConflictsWithAcceptedHistory` ile karantinaya gider. Seriyi yeniden
+kabule açacak uzlaştırma kuralı yok.
+**Neden ertelendi:** sahip kararı — kural v1.2 tarihli dönüşüm kanıtı (`conversionId`/`asOf`, BL-584) olmadan doğru kurulamaz.
+**Yapım tetikleyicisi:** BL-584 (PRODUCT-MASTER v1.2) dondurulunca; Ali kuralı karara bağlar, MOD-0188 pack revizyonuyla uygulanır.
+**Yan etki (bilinen, kabul edildi):** o güne dek çakışan seride farklı birimli yeni satır kabul edilemez.
+**Kaynak:** `docs/records/decisions/2026-11/mod0188-history-unit-mode-owner-decisions-01.md` (D2, D3); PR #256.

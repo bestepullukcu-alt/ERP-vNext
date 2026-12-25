@@ -46,3 +46,41 @@ public sealed class GetPurchaseOrderListHandler
         return Response<PurchaseOrderListResultDto>.Success(result);
     }
 }
+
+/// <summary>
+/// WP-PROC-COMMON-01 DL-4 (MOD-0141 DL-5, AC-C3 / AC-C5 / AC-C7) — the server-mode list AND its export: one query, one
+/// set of 400 rules (single + repeated filter together, an unknown value, an orderBy outside the whitelist, a bad
+/// orderDir, a length outside 1…500). The export asks with <c>ExportCap</c>: no page, every matching row up to the cap
+/// (more → counts only; the controller answers 413).
+/// </summary>
+public sealed class GetPurchaseOrderPageHandler : IRequestHandler<GetPurchaseOrderPageQuery, Response<ServerListPage<PurchaseOrderDto>>>
+{
+    private readonly IPurchaseOrderRepository _repository;
+
+    public GetPurchaseOrderPageHandler(IPurchaseOrderRepository repository)
+    {
+        _repository = repository;
+    }
+
+    public async Task<Response<ServerListPage<PurchaseOrderDto>>> Handle(GetPurchaseOrderPageQuery request, CancellationToken cancellationToken)
+    {
+        if (request.Status.HasValue && request.Statuses is { Count: > 0 })
+            return Fail();
+        if (!ServerListRules.TryEnums<Domain.Entities.PoStatus>(request.Statuses, out var statuses, out _))
+            return Fail();
+        IReadOnlyCollection<Domain.Entities.PoStatus> filterStatuses = request.Status.HasValue ? [request.Status.Value] : statuses;
+        if (!ServerListRules.TryOrder(request.OrderBy, request.OrderDir, PurchaseOrderListKeys.OrderBy, PurchaseOrderListKeys.Default, out var order, out _))
+            return Fail();
+
+        ServerListWindow window;
+        if (request.ExportCap is { } cap)
+            window = new ServerListWindow(0, null, cap);
+        else if (!ServerListRules.TryPage(request.Start, request.Length, out window, out _))
+            return Fail();
+
+        var page = await _repository.ListPageAsync(new PurchaseOrderListCriteria(request.SupplierId, filterStatuses, request.Search), order, window, cancellationToken);
+        return Response<ServerListPage<PurchaseOrderDto>>.Success(new ServerListPage<PurchaseOrderDto>(page.Items.Select(PurchaseOrderMapping.ToDto).ToList(), page.Total, page.FilteredTotal));
+    }
+
+    private static Response<ServerListPage<PurchaseOrderDto>> Fail() => Response<ServerListPage<PurchaseOrderDto>>.Fail(ServerListRules.InvalidCode, 400);
+}

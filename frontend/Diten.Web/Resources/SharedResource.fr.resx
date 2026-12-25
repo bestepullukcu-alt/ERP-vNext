@@ -504,6 +504,12 @@
   <data name="RoleName_Admin" xml:space="preserve"><value>Administrateur</value></data>
   <data name="RoleName_Viewer" xml:space="preserve"><value>Lecteur</value></data>
   <data name="RoleName_ReadOnly" xml:space="preserve"><value>Lecture seule</value></data>
+  <data name="RoleName_WarehouseSupervisor" xml:space="preserve"><value>Responsable d'entrepôt</value></data>
+  <data name="RoleName_ShippingPlanner" xml:space="preserve"><value>Planificateur des expéditions</value></data>
+  <data name="RoleName_WarehouseOperator" xml:space="preserve"><value>Opérateur d'entrepôt</value></data>
+  <data name="RoleDescription_WarehouseSupervisor" xml:space="preserve"><value>Gère toutes les tâches d'entrepôt, les rôles d'emplacement, les expéditions sortantes et les colis, y compris la résolution des incohérences.</value></data>
+  <data name="RoleDescription_ShippingPlanner" xml:space="preserve"><value>Planifie et libère les expéditions sortantes et consulte les colis ; voit l'adresse du destinataire.</value></data>
+  <data name="RoleDescription_WarehouseOperator" xml:space="preserve"><value>Confirme les tâches de rangement et de prélèvement et prépare les colis ; ne voit pas l'adresse du destinataire.</value></data>
   <data name="WorkCenterNextMenu" xml:space="preserve">
     <value>Centre de travail (Nouveau)</value>
   </data>
@@ -654,6 +660,9 @@
   </data>
   <data name="Nav.Module.BRANDPRODUCTMASTER" xml:space="preserve">
     <value>Référentiel Marque et Produit</value>
+  </data>
+  <data name="Nav.Module.BANKMASTERBANKACCOUNTREGISTRY" xml:space="preserve">
+    <value>Référentiel bancaire et registre des comptes bancaires</value>
   </data>
   <data name="Nav.Module.PRODUCTITEMSKUMASTER" xml:space="preserve">
     <value>Référentiel Produit / Article / SKU</value>
@@ -846,7 +855,28 @@
   <data name="Perm.Entity.CONTENTSCOPE" xml:space="preserve"><value>Périmètre de contenu</value></data>
   <data name="Perm.Entity.CONTENTSET" xml:space="preserve"><value>Ensemble de contenus</value></data>
   <data name="Perm.Entity.ELIGIBILITY" xml:space="preserve"><value>Éligibilité</value></data>
+  <data name="Perm.Entity.MASTER" xml:space="preserve"><value>Fiche maître</value></data>
   <data name="Perm.Entity.VISITFREQUENCYPOLICY" xml:space="preserve"><value>Politique de fréquence des visites</value></data>
+  <data name="Perm.Entity.ACCOUNTSHIPTO" xml:space="preserve"><value>Adresse de livraison du compte</value></data>
+  <data name="Perm.Entity.CASES" xml:space="preserve"><value>Dossiers</value></data>
+  <data name="Perm.Entity.CONSUMPTIONS" xml:space="preserve"><value>Déclarations de consommation</value></data>
+  <data name="Perm.Entity.DASHBOARD" xml:space="preserve"><value>Tableau de bord</value></data>
+  <data name="Perm.Entity.DATEOVERRIDES" xml:space="preserve"><value>Modifications de date</value></data>
+  <data name="Perm.Entity.DRILLS" xml:space="preserve"><value>Exercices</value></data>
+  <data name="Perm.Entity.EFFECTIVENESS" xml:space="preserve"><value>Contrôles d'efficacité</value></data>
+  <data name="Perm.Entity.EVIDENCE" xml:space="preserve"><value>Preuves</value></data>
+  <data name="Perm.Entity.EXCEPTIONS" xml:space="preserve"><value>Cas d'exception</value></data>
+  <data name="Perm.Entity.LOTSSTATUS" xml:space="preserve"><value>Statut des lots</value></data>
+  <data name="Perm.Entity.NOTIFICATIONS" xml:space="preserve"><value>Avis</value></data>
+  <data name="Perm.Entity.POLICIES" xml:space="preserve"><value>Politiques</value></data>
+  <data name="Perm.Entity.QUARANTINEREQUESTS" xml:space="preserve"><value>Demandes de quarantaine</value></data>
+  <data name="Perm.Entity.SEGREGATIONS" xml:space="preserve"><value>Séparations physiques</value></data>
+  <data name="Perm.Entity.TRACE" xml:space="preserve"><value>Traçage</value></data>
+  <data name="Perm.Entity.LOCATIONROLES" xml:space="preserve"><value>Rôles d'emplacement</value></data>
+  <data name="Perm.Entity.PACKAGES" xml:space="preserve"><value>Colis</value></data>
+  <data name="Perm.Entity.ACTIVITY" xml:space="preserve"><value>Journal d'activité</value></data>
+  <data name="Perm.Entity.INTEGRATIONMONITOR" xml:space="preserve"><value>Suivi de l'intégration</value></data>
+  <data name="Perm.Entity.PRODUCTMASTER" xml:space="preserve"><value>Données de base produit</value></data>
   <data name="Nav.Page.PRODUCTS" xml:space="preserve"><value>Produits</value></data>
   <data name="Nav.Page.ACCOUNT" xml:space="preserve"><value>Compte</value></data>
   <data name="Nav.Page.CAMPAIGN" xml:space="preserve"><value>Campagne</value></data>
@@ -1139,6 +1169,51 @@
   <data name="Nav.Page.CRMDOCTORINSIGHTTHRESHOLDS" xml:space="preserve">
     <value>Seuils de potentiel</value>
   </data>
+  <data name="Nav.Page.CRMVISITQRCODES" xml:space="preserve">
+    <value>Codes QR de visite</value>
+  </data>
+  <data name="Nav.Page.CRMVISITEVIDENCEFLAGS" xml:space="preserve">
+    <value>Alertes de preuve de visite</value>
+  </data>
+  <data name="Nav.Page.CRMVISITNOTIFICATIONS" xml:space="preserve">
+    <value>E-mails de visite envoyés</value>
+  </data>
+  <data name="Nav.Page.PREORDERS" xml:space="preserve">
+    <value>Pré-commandes</value>
+  </data>
+  <data name="Nav.Page.PREORDERSETTINGS" xml:space="preserve">
+    <value>Paramètres des pré-commandes</value>
+  </data>
+  <data name="Nav.Page.COMPREORDERFORM" xml:space="preserve">
+    <value>Pré-commande</value>
+  </data>
+  <data name="Nav.Page.COMPREORDERAPPROVE" xml:space="preserve">
+    <value>Validation de pré-commande</value>
+  </data>
+  <data name="Nav.Page.COMMERCIALPRICING" xml:space="preserve">
+    <value>Listes de prix et règles</value>
+  </data>
+  <data name="Nav.Page.COMPRICELISTFORM" xml:space="preserve">
+    <value>Liste de prix</value>
+  </data>
+  <data name="Nav.Page.COMPRICELISTIMPORT" xml:space="preserve">
+    <value>Import de liste de prix</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGRULELIST" xml:space="preserve">
+    <value>Règles UG / remise</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGRULEFORM" xml:space="preserve">
+    <value>Règle UG / remise</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGTRIAL" xml:space="preserve">
+    <value>Essai de règle</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGHISTORY" xml:space="preserve">
+    <value>Historique des prix</value>
+  </data>
+  <data name="Nav.Page.COMFXRATELIST" xml:space="preserve">
+    <value>Taux de change</value>
+  </data>
   <data name="Nav.Domain.SUPPLYCHAINEXECUTION" xml:space="preserve"><value>Exécution de la chaîne d’approvisionnement</value></data>
   <data name="Nav.Module.CARRIERMANAGEMENT" xml:space="preserve"><value>Gestion des transporteurs</value></data>
   <data name="Nav.Page.CARRIERS" xml:space="preserve"><value>Transporteurs</value></data>
@@ -1195,6 +1270,125 @@
   <data name="Nav.Page.RECALLDRILLS" xml:space="preserve"><value>Planificateur d’exercices de rappel</value></data>
   <data name="Nav.Page.RECALLEVIDENCE" xml:space="preserve"><value>Dossier de preuves de rappel</value></data>
   <data name="Nav.Page.RECALLSETTINGS" xml:space="preserve"><value>Paramètres de rappel</value></data>
+  <data name="Nav.Module.MRPREPLENISHMENT" xml:space="preserve"><value>Planification des besoins en matières et réapprovisionnement</value></data>
+  <data name="Nav.Module.SAFETYSTOCKOPTIMIZATION" xml:space="preserve"><value>Optimisation du stock de sécurité</value></data>
+  <data name="Nav.Module.SUPPLIERPORTAL" xml:space="preserve"><value>Portail fournisseurs</value></data>
   <data name="Nav.Module.DEMANDPLANNING" xml:space="preserve"><value>Planification de la demande</value></data>
   <data name="Nav.Page.DEMANDPLANNING" xml:space="preserve"><value>Planification de la demande</value></data>
+  <data name="Nav.Domain.PHARMACOVIGILANCE" xml:space="preserve"><value>Pharmacovigilance (surveillance des médicaments)</value></data>
+  <data name="Nav.Module.CASEINTAKETRIAGE" xml:space="preserve"><value>Réception des Cas et Triage</value></data>
+  <data name="Nav.Module.PUTAWAYPICKINGPACKING" xml:space="preserve">
+    <value>Opérations d’Entrepôt</value>
+  </data>
+  <data name="Nav.Page.PUTAWAYTASKS" xml:space="preserve">
+    <value>Tâches de Rangement</value>
+  </data>
+  <data name="Nav.Page.WAREHOUSELOCATIONROLES" xml:space="preserve">
+    <value>Rôles des Emplacements d’Entrepôt</value>
+  </data>
+  <data name="Nav.Page.OUTBOUNDSHIPMENTS" xml:space="preserve">
+    <value>Expéditions Sortantes</value>
+  </data>
+  <data name="Nav.Page.PICKTASKS" xml:space="preserve">
+    <value>Tâches de Prélèvement</value>
+  </data>
+  <data name="Nav.Page.PACKINGSTATION" xml:space="preserve">
+    <value>Emballage</value>
+  </data>
+  <data name="Nav.Page.WAREHOUSEEXCEPTIONS" xml:space="preserve">
+    <value>Boîte des exceptions</value>
+  </data>
+  <data name="Nav.Page.WAREHOUSEACTIVITY" xml:space="preserve">
+    <value>Journal d'activité</value>
+  </data>
+  <data name="Nav.Page.WAREHOUSEINTEGRATION" xml:space="preserve">
+    <value>Suivi de l'intégration</value>
+  </data>
+  <data name="Perm.Entity.CAPACITYPLANSSCENARIO" xml:space="preserve">
+    <value>Scénarios de plan de capacité</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFF" xml:space="preserve">
+    <value>Validations du plan S&amp;OP</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFDEMANDPLANNING" xml:space="preserve">
+    <value>Validations du plan S&amp;OP (planification de la demande)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFSUPPLYPLANNING" xml:space="preserve">
+    <value>Validations du plan S&amp;OP (planification de l’approvisionnement)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFFINANCE" xml:space="preserve">
+    <value>Validations du plan S&amp;OP (finances)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFOPERATIONS" xml:space="preserve">
+    <value>Validations du plan S&amp;OP (opérations)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFEXECUTIVE" xml:space="preserve">
+    <value>Validations du plan S&amp;OP (direction)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSNAPSHOT" xml:space="preserve">
+    <value>Instantanés du plan S&amp;OP</value>
+  </data>
+  <data name="Nav.Module.CYCLECOUNTING" xml:space="preserve">
+    <value>Inventaire tournant</value>
+  </data>
+  <data name="Perm.Entity.COUNTS" xml:space="preserve">
+    <value>Inventaires</value>
+  </data>
+  <data name="Perm.Entity.VARIANCES" xml:space="preserve">
+    <value>Écarts d'inventaire</value>
+  </data>
+  <data name="Nav.Page.CYCLECOUNTS" xml:space="preserve">
+    <value>Comptages</value>
+  </data>
+  <data name="Nav.Page.COUNTSHEET" xml:space="preserve">
+    <value>Feuille de comptage</value>
+  </data>
+  <data name="Nav.Page.COUNTVARIANCES" xml:space="preserve">
+    <value>Écarts d'inventaire</value>
+  </data>
+  <data name="Nav.Page.COUNTEVIDENCE" xml:space="preserve">
+    <value>Preuves d'inventaire</value>
+  </data>
+  <data name="Perm.Entity.WAVES" xml:space="preserve">
+    <value>Vagues</value>
+  </data>
+  <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
+    <value>Paramètres des vagues</value>
+  </data>
+  <data name="Perm.Entity.FXRATES" xml:space="preserve">
+    <value>Taux de change</value>
+  </data>
+  <data name="Perm.Entity.PRICELISTS" xml:space="preserve">
+    <value>Listes de prix</value>
+  </data>
+  <data name="Perm.Entity.PRICINGRULES" xml:space="preserve">
+    <value>Règles de tarification</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONS" xml:space="preserve">
+    <value>E-mails de visite</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONSSETTINGS" xml:space="preserve">
+    <value>Paramètres des e-mails de visite</value>
+  </data>
+  <data name="Perm.Entity.BANKS" xml:space="preserve">
+    <value>Banques</value>
+  </data>
+  <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
+    <value>Planification des vagues</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGE" xml:space="preserve">
+    <value>Réception des Cas et Triage</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGECREATE" xml:space="preserve">
+    <value>Créer un Brouillon de Réception</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGEEDIT" xml:space="preserve">
+    <value>Mettre à Jour le Brouillon de Réception</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGEDETAILS" xml:space="preserve">
+    <value>Détails du Brouillon de Réception</value>
+  </data>
+  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
+    <value>Liaisons des utilisateurs fournisseurs</value>
+  </data>
 </root>

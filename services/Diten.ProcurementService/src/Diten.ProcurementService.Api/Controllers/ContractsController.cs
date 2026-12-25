@@ -1,3 +1,4 @@
+using Diten.ProcurementService.Api.Export;
 using Diten.ProcurementService.Application.Features.Clause;
 using Diten.ProcurementService.Application.Features.Clause.Commands;
 using Diten.ProcurementService.Application.Features.Clause.Queries;
@@ -5,7 +6,9 @@ using Diten.ProcurementService.Application.Features.Contract;
 using Diten.ProcurementService.Application.Features.Contract.Commands;
 using Diten.ProcurementService.Application.Features.Contract.Queries;
 using Diten.ProcurementService.Domain.Entities;
+using Diten.ProcurementService.Domain.Repositories;
 using Diten.ProcurementService.Infrastructure.Authorization;
+using Diten.Shared.Core;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -21,8 +24,9 @@ namespace Diten.ProcurementService.Api.Controllers;
 /// server-resolved (TenantResolutionMiddleware); payload'da YOK. Yanıtlar Response&lt;T&gt; zarfı içinde contract
 /// alanlarını korur. Her aksiyon [HasPermission("procurement.contracts.&lt;action&gt;" / "procurement.clauses.&lt;action&gt;")]
 /// ile korunur (pack §14, UAS-001). Supplier (MOD-0140) + award/rfx (MOD-0145) CONSUME edilir (fail-closed → 404
-/// UNKNOWN_REFERENCE); doküman BINARY saklanmaz (yalnız evidenceRef → MOD-0029/0031). Approval MOD-0023
-/// (workflowInstanceId activate'te).
+/// UNKNOWN_REFERENCE); doküman BINARY saklanmaz (yalnız evidenceRef → MOD-0029/0031). MOD-0144 DL-6: POST
+/// /{contractId}/submit (Draft → InReview) ve /{contractId}/withdraw (InReview → Draft; W-5), ikisi de
+/// procurement.contracts.update; etkinleştirme workflowInstanceId yazmaz (V-8) — MOD-0023 bağı takip işidir.
 /// </summary>
 [Authorize]
 [ApiController]
@@ -96,11 +100,48 @@ public sealed class ContractsController : CustomBaseController
         [FromQuery] string? supplierId,
         [FromQuery] ContractStatus? status,
         [FromQuery] string? cursor,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        [FromQuery] string[]? statuses = null,
+        [FromQuery] string? search = null,
+        [FromQuery] string? orderBy = null,
+        [FromQuery] string? orderDir = null,
+        [FromQuery] int? start = null,
+        [FromQuery] int? length = null)
     {
+        // WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5, additive): start / length → server mode ({ items, total, filteredTotal });
+        // cursor together with them → 400; without them today's cursor page, unchanged.
+        if (start.HasValue || length.HasValue)
+        {
+            if (!string.IsNullOrWhiteSpace(cursor))
+                return CreateActionResultInstance(Response<object>.Fail(ServerListRules.InvalidCode, 400));
+            return CreateActionResultInstance(await _mediator.Send(
+                new ListContractPageQuery(supplierId, status, statuses, search, orderBy, orderDir, start, length), cancellationToken));
+        }
+
         var response = await _mediator.Send(new ListContractsQuery(supplierId, status, cursor), cancellationToken);
         return CreateActionResultInstance(response);
     }
+
+    /// <summary>
+    /// exportContracts — WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5, AC-C5; sahip kararı V-2; BL-452): the list's own query, every
+    /// matching contract row up to 50 000 (no clause texts, deviations or evidence), the requested columns in the caller's
+    /// order, headers and statuses in the request culture. <c>start</c> / <c>length</c> are not parameters.
+    /// </summary>
+    [HttpGet("export")]
+    [HasPermission("procurement.contracts.read")]
+    public Task<IActionResult> Export(
+        [FromQuery] string? format,
+        [FromQuery] string[]? columns,
+        [FromQuery] string? supplierId,
+        [FromQuery] ContractStatus? status,
+        [FromQuery] string[]? statuses,
+        [FromQuery] string? search,
+        [FromQuery] string? orderBy,
+        [FromQuery] string? orderDir,
+        CancellationToken cancellationToken) =>
+        ProcurementListExport.FileAsync(this, format, columns, ContractExportColumns.Set, ContractExportColumns.Screen,
+            c => ContractExportColumns.Label("Title", c),
+            cap => _mediator.Send(new ListContractPageQuery(supplierId, status, statuses, search, orderBy, orderDir, null, null, cap), cancellationToken));
 
     /// <summary>getContract — contract GET /api/contracts/{contractId}. Cross-tenant/LE → 404 NOT_FOUND.</summary>
     [HttpGet("{contractId}")]
@@ -118,6 +159,30 @@ public sealed class ContractsController : CustomBaseController
     {
         var command = new ActivateContractCommand(contractId, ReadHeader(IdempotencyKeyHeader));
         var response = await _mediator.Send(command, cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
+    /// submitContract — MOD-0144 DL-6 (P-4; pack §14 procurement.contracts.update): Draft → InReview. Gövde yok;
+    /// Idempotency-Key zorunlu (handler: eksik / boş → 422). Sıra 403 → 404 → tekrar → 409 → 422.
+    /// </summary>
+    [HttpPost("{contractId}/submit")]
+    [HasPermission("procurement.contracts.update")]
+    public async Task<IActionResult> Submit(string contractId, CancellationToken cancellationToken)
+    {
+        var response = await _mediator.Send(new SubmitContractCommand(contractId, ReadHeader(IdempotencyKeyHeader)), cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
+    /// withdrawContract — MOD-0144 DL-6 (sahip kararı W-5; yol CT önerisi; pack §14 procurement.contracts.update):
+    /// InReview → Draft. Gövde yok; Idempotency-Key zorunlu (handler: eksik / boş → 422). Sıra 403 → 404 → tekrar → 409 → 422.
+    /// </summary>
+    [HttpPost("{contractId}/withdraw")]
+    [HasPermission("procurement.contracts.update")]
+    public async Task<IActionResult> Withdraw(string contractId, CancellationToken cancellationToken)
+    {
+        var response = await _mediator.Send(new WithdrawContractCommand(contractId, ReadHeader(IdempotencyKeyHeader)), cancellationToken);
         return CreateActionResultInstance(response);
     }
 
@@ -140,7 +205,8 @@ public sealed class ContractsController : CustomBaseController
         return CreateActionResultInstance(response);
     }
 
-    /// <summary>terminateContract — pack §14 procurement.contracts.update altında (ASSUMPTION-0144-02 additive; Active→Terminated; aksi 409).</summary>
+    /// <summary>terminateContract — pack §14 procurement.contracts.update altında (ASSUMPTION-0144-02 additive; saklanan Active →
+    /// Terminated, görünen Expired dahil — DL-6, W-5; aksi 409).</summary>
     [HttpPost("{contractId}/terminate")]
     [HasPermission("procurement.contracts.update")]
     public async Task<IActionResult> Terminate(string contractId, CancellationToken cancellationToken)

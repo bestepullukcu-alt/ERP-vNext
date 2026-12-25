@@ -60,7 +60,9 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // commands on the existing best-effort recorder until the write-once pattern (FU-0022-AUD-02).
         ["Diten.AuthService"] = new(Debt: 18, Exceptions: 1, K2Debt: 11),
         // Main sync (2026-10-11): the Crm ledger shrank to 169 on main (the CT line never touched it).
-        ["Diten.CrmService"] = new(Debt: 169, Exceptions: 0),
+        // measured 2026-11-09 (SYNC S0, merged code): main 169 − CRM-ACC-EDIT's Create / UpdateAccountCommand (audited
+        // since 2026-10-21, out of the list) = 167; CRM-AUD-KN-01's 34 Knowledge commands were never in the list.
+        ["Diten.CrmService"] = new(Debt: 167, Exceptions: 0),
         ["Diten.DevEnablementService"] = new(Debt: 8, Exceptions: 0),
         ["Diten.EnterpriseStrategyService"] = new(Debt: 36, Exceptions: 0, Indirect: 20),
         ["Diten.HcmService"] = new(Debt: 8, Exceptions: 0),
@@ -75,6 +77,7 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // + 2 İ5 istisna (RetireGskuIdentityPair / RetireLskuIdentity — her zaman 403 DirectRetirementIsSystemOnly).
         // CT kararı 2026-10-15 (MOD-0290-FU05 T-3): CreateGlobalProductDraftCommand borçtan çıktı (10 → 9) — oluşturma niyeti
         // GlobalProductDraftCreated ürünle aynı ekleme yazımında; belirteçe IGlobalProductRepository.CreateDraftAsync girdi.
+        // CT kararı 2026-11-17 (WP-0289-DL1, MOD-0289 DL-1): 11 banka / şube yazma komutu izle (mdm-guvenilir-kaynak-niyeti) denetlenir; borç, istisna ve dolaylı sayısı DEĞİŞMEZ.
         ["Diten.MdmService"] = new(Debt: 9, Exceptions: 2, Indirect: 19),
         // Birleştirme WP-CT-LANE-TKO-MERGE-01: hattın WP-PLATFORM-AUDIT-INTX-01'i 25 borcu kapattı (164 → 139); takeover'ın
         // 3 dolaylı işleyicisi (Indirect: 3) aşağıdaki CT kararıyla kalır.
@@ -83,7 +86,17 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         ["Diten.Platform"] = new(Debt: 139, Exceptions: 5, K2Debt: 192, WritingQueries: 3, Indirect: 3),
         ["Diten.PlanningService"] = new(Debt: 2, Exceptions: 0, Indirect: 5),
         ["Diten.PpmService"] = new(Debt: 26, Exceptions: 0, Indirect: 25),
-        ["Diten.ProcurementService"] = new(Debt: 35, Exceptions: 0),
+        // measured 2026-11-10 — MOD-0140 DL-3 (BL-501, pack §21): the eight supplier write commands audited through
+        // procurement-merkezi-iletim; Create/Update/Delete/BulkDelete Supplier left the debt (35 → 31). SubmitOnboardingCase stays (DL-4).
+        // MOD-0143 DL-6 (2026-12-03; pack §21, Y-2 + R-5 / Q-3): RunThreeWayMatchCommand audited through procurement-merkezi-iletim,
+        // in the match transaction — left the debt (27 → 26).
+        // MOD-0144 DL-6 (2026-12-09; pack §21, R-5): Create/Update/Activate/TerminateContractCommand (and the new Submit/Withdraw)
+        // audited through procurement-merkezi-iletim, in the contract's write transaction — left the debt (24 → 20).
+        // MOD-0145 DL-6 (2026-12-10; pack §21, R-5): AwardRfxEventCommand (and the new RecordBidEvaluationCommand) audited through
+        // procurement-merkezi-iletim, in the RFx repository's write transaction — left the debt (20 → 19).
+        // MOD-0143 DL-7 (2026-12-04; pack §21, R-5): CaptureInvoiceCommand and ResolveMatchExceptionCommand audited through
+        // procurement-merkezi-iletim — left the debt (merged with main 2026-12-21: 19 → 17).
+        ["Diten.ProcurementService"] = new(Debt: 17, Exceptions: 0),
         ["Diten.SafetyStockService"] = new(Debt: 0, Exceptions: 0),
         // measured 2026-10-21 — WP-A1 (MVP-6, E-2 / BL-501): all 17 write commands audited through supplychain-merkezi-iletim
         // (shared forwarder, written in the command's own transaction), no debt, no exception. CT decision: CT-DECISIONS.md.
@@ -101,8 +114,15 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // BL-529 (2026-10-04) — every administrator password reset writes the same user audit row from inside the shared
         // AdminPasswordReset.ResetAsync (in a finally); a handler that calls it is audited through it.
         ("Diten.AuthService", "auth-kullanici-iletimi", "b", "IUserAuditRecorder.RecordAsync/AdminPasswordReset.ResetAsync"),
+        // CT decision A-1 (2026-11-13, WP-0360-FU01-DL1, CT-DECISIONS.md) — MOD-0360-FU01 supplier actor bindings: the three
+        // commands write their attempt row ahead of the business write (create-if-absent), the outcome row in the SAME Mongo
+        // transaction (K2 fail-closed), no update/delete member, read on the binding's own history endpoint. Path c.
+        ("Diten.AuthService", "auth-tedarikci-erisim-gecmisi", "c", "ISupplierAccessAuditWriter.WriteAttemptOnceAsync"),
         ("Diten.MdmService", "mdm-merkezi-iletim", "b", "IAuditableCommand+IAuditMetadataProvider"),
         ("Diten.MdmService", "mdm-kisaltma-gecmisi", "c", "IProductAbbreviationHistoryRepository.AppendIfAbsentAsync"),
+        // MOD-0220 §22.3.1 C (MDM-0220-DL1; approval-path decision Karar 3, 2026-11-19): the legacy approval backfill's receipt,
+        // written in the SAME Mongo transaction as the row, insert only.
+        ("Diten.MdmService", "mdm-sirket-onay-aktarim-makbuzu", "c", "ILegalEntityApprovalStatusBackfillStore.TransferAsync"),
         // CT kararı 2026-10-07 (WP-MDM-SETTLE-CAP-01): niyet durum değişikliğiyle aynı yazımda / işlemde, Platform'a iletilir.
         ("Diten.MdmService", "mdm-guvenilir-kaynak-niyeti", "b",
             "IProductLegalEntityScopePolicyRepository.CreateAsync"
@@ -124,6 +144,15 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
             + "/ILskuRepository.AcquireLifecycleOperationAsync"
             + "/IFirstGskuIdentityWorkflowOperationRepository.ApplyWithdrawalAsync"
             + "/ILskuIdentityWorkflowOperationRepository.ApplyWithdrawalAsync"
+            // CT kararı 2026-11-17 (WP-0289-DL1, MOD-0289 DL-1; KARAR D27/11, D24/2): banka / şube yazmaları — iş belgesi ve niyeti
+            // TEK koşullu yazımda (Version süzgeçli); toplu silme tek işlemde. Niyet MasterDataAuditOperation taşır.
+            + "/IBankRepository.CreateAsync"
+            + "/IBankRepository.UpdateAsync"
+            + "/IBankRepository.SoftDeleteAsync"
+            + "/IBankRepository.SoftDeleteManyAsync"
+            + "/IBankBranchRepository.CreateAsync"
+            + "/IBankBranchRepository.UpdateAsync"
+            + "/IBankBranchRepository.SoftDeleteAsync"
             + "/IProductAbbreviationRegisterRepository.AppendAuditIntentIfAbsentAsync"),
         // CT acceptance 2026-10-06 (MVP-3 lane, MOD-0193 pack §21): the BOM version history is written in the SAME Mongo
         // transaction as the BOM (K2 fail-closed), has no update/delete member, and is read on the BOM's own screen.
@@ -133,6 +162,12 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         ("Diten.InventoryService", "inventory-merkezi-iletim", "b", "ICentralAuditDeclaration"),
         // CT decision 2026-10-21 (WP-A1, MVP-6; owner decision E-2 2026-10-21): SupplyChain on the same shared forwarder, path b.
         ("Diten.SupplyChainService", "supplychain-merkezi-iletim", "b", "ICentralAuditDeclaration"),
+        // CT decision 2026-11-02 (CRM-AUD-KN-01; owner decisions K-AUD-1 Crm = 19 and K-AUD-2 not K2, Beste 2026-11-02): CRM on
+        // the same shared forwarder, path b — first slice: the 34 Knowledge commands, recorded right after they succeed.
+        ("Diten.CrmService", "crm-merkezi-iletim", "b", "ICentralAuditDeclaration"),
+        // MOD-0140 DL-3 (pack §7, §21; Natig HIGH approval of Revizyon 9.3, 2026-11-06): Procurement on the same shared forwarder,
+        // path b, every supplier write enlisted in its own Mongo transaction (RequireEnlistment).
+        ("Diten.ProcurementService", "procurement-merkezi-iletim", "b", "ICentralAuditDeclaration"),
         // CT decision 2026-10-14 (WP-MVP1-AUDIT1, CT-DECISIONS.md): MOD-0022 e-signature commands write their central audit
         // intent INSIDE the business transaction; accepted as a trail, path a markers are NOT added (double record, §4.4).
         ("Diten.Platform", "esign-islem-ici-denetim", "a", "ESignatureAuditIntent.EnqueueAsync"),
@@ -155,10 +190,13 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         ("Diten.Platform", "platform-meta-denetim", "a", "IAuditMetaAuditWriter.WriteAsync"),
         // WP-PLATFORM-AUDIT-INTX-01 (2026-10-02) — the in-transaction door, proven end to end; the token is the CALL,
         // not the ITransactionOwnedAuditCommand marker (a marked command that calls none of these is unaudited).
+        // Owner decision A-10 (Beste, 2026-11-03, CT-DECISIONS.md): MOD-0040-FU02 record codes through the same door.
         ("Diten.Platform", "platform-islem-ici", "a",
             "PhysicalEntitlementAuditIntent.EnqueueAsync/TenantSubscriptionTransactionWriter.UpdateAsync"
             + "/TenantSubscriptionCommandSupport.CreateAsync/IGlobalApplicabilityTransactionCoordinator.ExecuteAsync"
-            + "/IGlobalApplicabilityTransactionCoordinator.ExecuteBatchAsync"),
+            + "/IGlobalApplicabilityTransactionCoordinator.ExecuteBatchAsync"
+            + "/RecordCodeAuditIntent.EnqueueAsync/RecordCodeAuditIntent.EnqueueRefusalAsync"
+            + "/RecordCodeAuditIntent.EnqueueGroupPrefixAlignedAsync/RecordCodeAuditIntent.EnqueueGroupPrefixAlignRefusalAsync"),
         ("Diten.Platform", "gorev-etkinlik-akisi", "c", "TaskItem.Declare"),
         ("Diten.Platform", "is-akisi-gecis-gunlugu", "c",
             "IWorkflowTransitionLogRepository.CreateAsync/IWorkflowTransitionLogRepository.AppendAsync"
@@ -811,7 +849,58 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         "Diten.MdmService: type IPlatformAuditForwarder",
         "Diten.MdmService: type PlatformAuditForwarder",
         "Diten.MdmService: services/Diten.MdmService/src/Diten.MdmService.Api/Audit/PlatformAuditForwarder.cs"
+        // F8-b closed (WP-CRM-SYNC-S0B, CT 2026-11-13): CRM's F8-a entry (CrmAuditForwarding) and the second shared forwarder
+        // (Diten.BuildingBlocks.Auditing) are gone — see TheSecondSharedForwarder_F8a_IsGone below.
     };
+
+    /// <summary>
+    /// F8-b (WP-CRM-SYNC-S0B, CT-DECISIONS 2026-11-13): there is ONE shared forwarder. The F8-a library
+    /// (<c>Diten.BuildingBlocks.Auditing</c>) was removed when CRM moved to <c>Diten.BuildingBlocks.CentralAudit</c>; a
+    /// project, solution, workflow or gate script that names it again (a reference, a re-added folder) is red. Source
+    /// comments and the ledger's history do not count — only build inputs and the library's own folders.
+    /// </summary>
+    [Fact]
+    public void TheSecondSharedForwarder_F8a_IsGone()
+    {
+        const string library = "Diten.BuildingBlocks.Auditing";
+        var root = AuditTrailMeasurement.FindRepoRoot();
+        var failures = new List<string>();
+
+        foreach (var folder in new[] { Path.Combine("src", library), Path.Combine("tests", library + ".Tests") })
+        {
+            var path = Path.Combine(root, "services", "Diten.Building.Blocks", folder);
+            if (Directory.Exists(path) && Directory.EnumerateFiles(path, "*.cs*", SearchOption.AllDirectories)
+                    .Any(file => !IsBuildOutput(file)))
+            {
+                failures.Add($"services/Diten.Building.Blocks/{folder.Replace('\\', '/')} — F8-a kitaplığı geri gelmiş; ortak iletici tektir: Diten.BuildingBlocks.CentralAudit (kural §5 K4)");
+            }
+        }
+
+        var buildInputs = new[] { "services", "gateway", "frontend", "tests" }
+            .Select(top => Path.Combine(root, top))
+            .Where(Directory.Exists)
+            .SelectMany(top => new[] { "*.csproj", "*.sln", "*.slnx", "*.props", "*.targets" }
+                .SelectMany(pattern => Directory.EnumerateFiles(top, pattern, SearchOption.AllDirectories)))
+            .Where(file => !IsBuildOutput(file))
+            .Concat(Directory.Exists(Path.Combine(root, ".github", "workflows"))
+                ? Directory.EnumerateFiles(Path.Combine(root, ".github", "workflows"), "*.y*ml")
+                : [])
+            .Append(Path.Combine(root, "scripts", "run_phase1_gates.sh"))
+            .Where(File.Exists);
+
+        failures.AddRange(buildInputs
+            .Where(file => File.ReadAllText(file).Contains(library, StringComparison.Ordinal))
+            .Select(file => $"{Path.GetRelativePath(root, file).Replace('\\', '/')} — kaldırılan F8-a kitaplığını ({library}) anıyor; CRM komutları ICentralAuditDeclaration taşır (F8-b)"));
+
+        Assert.True(failures.Count == 0, Report("İkinci ortak iletici (F8-a) kaldırıldı", failures.OrderBy(x => x, StringComparer.Ordinal).ToList()));
+
+        static bool IsBuildOutput(string file)
+        {
+            var normalized = file.Replace('\\', '/');
+            return normalized.Contains("/obj/", StringComparison.Ordinal) || normalized.Contains("/bin/", StringComparison.Ordinal)
+                   || normalized.Contains("/node_modules/", StringComparison.Ordinal);
+        }
+    }
 
     /// <summary>
     /// Outside Diten.Building.Blocks (and Platform, which RECEIVES the append), a type named <c>*AuditForward*</c> or a file
@@ -869,6 +958,28 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         Assert.Equal(["AddCentralAudit"], entries);
         Assert.True(CSharpSourceScanner.ContainsIdentifier("builder.Services.AddCentralAudit<InventoryCentralAuditScope>(builder.Configuration);", entries[0]));
         Assert.False(CSharpSourceScanner.ContainsIdentifier("builder.Services.AddApplication();", entries[0]));
+    }
+
+    /// <summary>
+    /// MOD-0021-FU03 DL-1, AC-38 (K-10) — a service WITHOUT MediatR records a marked command by calling the shared core,
+    /// <c>ICentralAuditCommandRunner.RunAsync</c>, from its handler. That call is a path b writer trail: the ledger token
+    /// names a write member the Building.Blocks pool declares, and a handler holding a runner-typed variable that calls it
+    /// is credited. In-memory fixture (the ledger is not touched, AC-24).
+    /// </summary>
+    [Fact]
+    public void RunnerCall_InSourceTypeFixture_CountsAsWriterTrail()
+    {
+        const string token = "ICentralAuditCommandRunner.RunAsync";
+        var runner = new SourceType(
+            "services/Diten.Building.Blocks/src/X/ICentralAuditCommandRunner.cs", "interface", "ICentralAuditCommandRunner", "X", false, [],
+            "Task<T> RunAsync<T>(ICentralAuditDeclaration declaration, string requestType, Func<CancellationToken, Task<T>> body, Func<T, CentralAuditEnding> classify, CancellationToken cancellationToken = default);");
+        var handler = new SourceType(
+            "services/Diten.SampleService/src/X/RecordCaseIntakeHandler.cs", "class", "RecordCaseIntakeHandler", "X", false, [],
+            "public sealed class RecordCaseIntakeHandler(ICentralAuditCommandRunner runner, ICaseRepository cases) { public Task<CaseView> HandleAsync(RecordCaseIntake command, CancellationToken ct) => runner.RunAsync<CaseView>(command, nameof(RecordCaseIntake), token => cases.SaveAsync(command, token), view => CentralAuditEnding.Succeeded(view.Id), ct); }");
+        var pool = new List<SourceType> { runner, handler };
+
+        Assert.True(AuditTrailMeasurement.WriteMemberExists(token, pool));
+        Assert.True(AuditTrailMeasurement.CallsWriteMember(handler.Body, token, pool));
     }
 
     private static string Report(string headline, List<string> failures) =>

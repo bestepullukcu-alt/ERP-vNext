@@ -22,6 +22,12 @@ The rule applies from the commit that added execution/approvals/POLICY-START.md.
 and never approved under it keeps its earlier approval (no retroactive invalidation). Once the file was added, its
 absence is a refusal, not "no rule".
 
+The card shows the pack's WHOLE Repo Scope (MOD-0162-FU06 review F-6, 2026-12-07: the card used to keep only its first 30
+non-empty lines with no mark, so an owner could approve a slice the card never showed). A row whose card was made the
+old way (kart v1: the scope cut at 30 lines) still holds when it reached main through a merge that did not carry
+execution/approvals/POLICY-CARD-SCOPE-START.md, or when that file was never added; `check` then names the cut lines
+for that row. A pending row, or one merged with that file, must carry the full-scope card.
+
 Trust boundary (S-40, owner decision 2026-10-22): the human step is derived from git AND confirmed on GitHub — the
 bringing merge is a merged pull request into main whose merger is a listed person other than its opener; for an approval
 row the merger is the row's approver, for a review row not its author (gh api; not measurable = no human step). Merges must be merge commits (a
@@ -69,6 +75,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import types
 
 APPROVALS = "execution/approvals/approvals.tsv"
 APPROVERS = "execution/approvals/approvers.tsv"
@@ -95,6 +102,8 @@ EXCEPTIONS = "execution/approvals/append-only-exceptions.tsv"
 EXCEPTION_COLUMNS = ["commit", "path", "lost_sha256", "reason", "author", "approver", "approved_at"]
 REVIEW_POLICY = "execution/approvals/POLICY-REVIEW-START.md"
 BRANCH_POLICY = "execution/approvals/POLICY-BRANCH-START.md"    # S-115: from its commit on, F-4 (owner word) and F-5 (opener = author)
+CARD_POLICY = "execution/approvals/POLICY-CARD-SCOPE-START.md"  # F-6: rows merged with it carry the full-scope card
+CARD_V1_SCOPE_LIMIT = 30           # kart v1 kept this many Repo Scope lines, silently; only to verify rows made before F-6
 OWNER_WORD = re.compile(r"(?<![\w-])onayla(?![\w-])", re.IGNORECASE)   # the owner's word in a pending row's note (F-4; G-7:
                                                                          # Onayla / ONAYLA count, "onaylandı" never does)
 # S-115 F-8 / G-2: on a push to main only a HUMAN-STEP class refusal makes main red; state messages (a revoke as the last
@@ -128,8 +137,33 @@ class Unreadable(Exception):
     pass
 
 
+def _process_memory() -> dict:
+    """KOTA-02 (owner 'a' 2026-11-04, Codex independent audit A): ONE GitHub memory for every copy of this file loaded
+    in this process. A dispatch gate loads it seven times (ct_queue → acceptance_record per ACCEPTED row, prompt_gate for
+    the target pack); each copy asked GitHub the same ~94 questions again (650 asks, 94 distinct). Only GitHub's answers
+    and the quota stop are shared — never the git memory (_CACHE): a cached result such as review_problems carries a
+    GitHub decision (Codex KOTA-02 F-1). Bound to the code that RUNS: when this file's bytes do not compile to the
+    executing module (a stale .pyc, the file changed while loading — Codex KOTA-02 F-3) the copy keeps a memory of its
+    own. Lives in the process only and ends with it — nothing is written to disk (S-132: a disk cache would let a local
+    writer forge a human step)."""
+    private = {"github": {}, "quota_stop": None}
+    try:
+        with open(__file__, "rb") as f:
+            source = f.read()
+        if compile(source, __file__, "exec", dont_inherit=True) != sys._getframe(1).f_code:
+            return private
+    except (OSError, NameError, SyntaxError, ValueError):
+        return private
+    holder = sys.modules.setdefault("_pack_approval_process_memory", types.ModuleType("_pack_approval_process_memory"))
+    states = holder.__dict__.setdefault("states", {})
+    return states.setdefault(hashlib.sha256(source).hexdigest(), {"github": {}, "quota_stop": None})
+
+
+_MEMORY = _process_memory()
+
+
 # A commit id never changes what it names: results read at a full 40-hex id (or its ^n parent) are cached for the
-# process. A symbolic ref (HEAD, main) is never cached — it moves.
+# process — by this copy only (KOTA-02 F-1). A symbolic ref (HEAD, main) is never cached — it moves.
 _CACHE: dict = {}
 IMMUTABLE = re.compile(r"^[0-9a-f]{40}(\^\d+)?$")
 
@@ -152,7 +186,9 @@ def cached(*rev_positions: int):
 def git(root: str, *args: str, ok_fail: bool = False) -> bytes | None:
     # Codex K3: `git replace` objects would make a full commit id name different history — they are ignored; a shallow
     # repository is refused (see Ctx), so a cached history answer cannot change when the history deepens
-    env = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_REPLACE_OBJECTS="1")
+    # EES 2.14 (Codex): a local .git/info/grafts file would rewrite ancestry too (HISTORY_BASELINE is an ancestry
+    # test) — the graft file is ignored like replace objects
+    env = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_REPLACE_OBJECTS="1", GIT_GRAFT_FILE=os.devnull)
     done = subprocess.run(["git", "-C", root, *args], capture_output=True, env=env)
     if done.returncode != 0:
         if ok_fail:
@@ -185,6 +221,12 @@ def sha256(data: bytes) -> str:
 
 def content_lines(text: str) -> list[str]:
     return [l.rstrip(" \r") for l in text.replace("\r\n", "\n").split("\n") if l.strip()]
+
+
+def exact_rows(data: bytes) -> list[bytes]:
+    """The append-only ledgers' rows with their own bytes (a CRLF row keeps its \\r, trailing spaces stay); blank lines
+    are skipped, as in content_lines. Used by `history --base` (byte_prefix_problems)."""
+    return [l for l in data.split(b"\n") if l.strip()]
 
 
 def parse_tsv(text: str, columns: list[str], what: str) -> list[dict]:
@@ -291,7 +333,9 @@ def kunye(text: str) -> dict[str, str]:
     return out
 
 
-def section(text: str, title: str, limit: int = 30) -> list[str]:
+def section(text: str, title: str, limit: int | None = None) -> list[str]:
+    """The non-empty lines of the section titled `title` (up to the next #, ## or ### heading); all of them unless a
+    limit is given. F-6: the card never cuts the Repo Scope — the limit is only kart v1's reading (card(v1=True))."""
     lines = text.split("\n")
     start = next((i for i, l in enumerate(lines) if re.match(rf"^#{{2,3}}\s*(\d+\.\s*)?{re.escape(title)}\b", l)), None)
     if start is None:
@@ -302,10 +346,13 @@ def section(text: str, title: str, limit: int = 30) -> list[str]:
             break
         if l.strip():
             out.append(l.rstrip())
-    return out[:limit]
+    return out if limit is None else out[:limit]
 
 
-def card(path: str, data: bytes, risk: str, reasons: list[str]) -> str:
+def card(path: str, data: bytes, risk: str, reasons: list[str], v1: bool = False) -> str:
+    """The CT-APR-01 approval card, with the pack's WHOLE Repo Scope (F-6). `v1=True` rebuilds the card as it was made
+    before F-6 — the scope silently cut at CARD_V1_SCOPE_LIMIT lines — only so judge can verify a row made that way;
+    nothing prints it for an owner. For a scope of CARD_V1_SCOPE_LIMIT lines or fewer both cards are the same bytes."""
     text = data.decode("utf-8", errors="replace")
     k = kunye(text)
     decisions = [l.strip() for l in text.split("\n") if OPEN_DECISION.search(l)][:20]
@@ -314,9 +361,42 @@ def card(path: str, data: bytes, risk: str, reasons: list[str]) -> str:
         if k.get(key):
             out.append(f"- {key}: {k[key]}")
     out += ["", f"## 🔴 Risk (hesaplanan): {risk}" if risk == "HIGH" else f"## Risk (hesaplanan): {risk}",
-            *[f"- {r}" for r in reasons], "", "## Repo Scope", *(section(text, "Repo Scope") or ["- (bölüm yok)"]), "",
+            *[f"- {r}" for r in reasons], "", "## Repo Scope",
+            *(section(text, "Repo Scope", CARD_V1_SCOPE_LIMIT if v1 else None) or ["- (bölüm yok)"]), "",
             "## Açık kararlar", *([f"- {d[:160]}" for d in decisions] or ["- (yok)"]), ""]
     return "\n".join(out)
+
+
+def scope_cut_v1(data: bytes) -> int:
+    """How many Repo Scope lines kart v1 left off this pack version's card without a mark (0 = none)."""
+    return max(0, len(section(data.decode("utf-8", errors="replace"), "Repo Scope")) - CARD_V1_SCOPE_LIMIT)
+
+
+@cached(1)
+def card_start(root: str, commit: str) -> str | None:
+    """F-6: the commit that added POLICY-CARD-SCOPE-START (oldest), or None when it never started. Once added, its absence
+    at `commit` is a refusal."""
+    added = git(root, "log", "--format=%H", "--diff-filter=A", commit, "--", CARD_POLICY).decode().split()
+    if not added:
+        return None
+    if read(root, commit, CARD_POLICY) is None:
+        raise Unreadable("POLICY-CARD-SCOPE-START eklenmişti ama bu ref'te yok — kural silinerek kapatılamaz")
+    return added[-1]
+
+
+def card_v1_allowed(ctx: "Ctx", added_by: str) -> bool:
+    """May the row added by `added_by` carry a kart v1 digest? Yes when the rule never started, or when the row reached
+    main through a merge that did not carry CARD_POLICY (the PR #308 lesson: measured at the bringing merge, not by tree
+    ancestry). A row not yet on main (the branch reading) is under the rule once it exists. A row with no bringing merge
+    (written straight onto main: invalid anyway) is judged by ancestry."""
+    if ctx.cstart is None:
+        return True
+    if git(ctx.root, "merge-base", "--is-ancestor", added_by, ctx.main, ok_fail=True) is None:
+        return False
+    merge = main_merge(ctx.root, ctx.main, added_by)[0]
+    if merge is not None:
+        return read(ctx.root, merge, CARD_POLICY) is None
+    return strictly_before(ctx.root, added_by, ctx.cstart)
 
 
 class Ctx:
@@ -335,6 +415,7 @@ class Ctx:
         # or before the rule itself cannot avoid it; the ref's own start still counts (and a deletion there refuses)
         self.rstart = review_start(root, self.main) or review_start(root, commit)
         self.bstart = branch_start(root, self.main) or branch_start(root, commit)     # S-115 F-4 / F-5 start
+        self.cstart = card_start(root, self.main) or card_start(root, commit)         # F-6 full-scope card start
         if is_dcp(path) and self.rstart is not None:
             self.policy = self.rstart
         self.rows = approval_rows(root, commit, path)
@@ -477,7 +558,19 @@ def judge(ctx: "Ctx", i: int) -> tuple[list[str], list[str], str, bool]:
         listed = approvers_at(root, list_point(root, ctx.main, added_by))   # Codex K2″: historical, not today's main
         if row["approver"].lower() != row["author"].lower() and person_of(listed, row["approver"]) is None:
             fails.append(f"onaylayan {row['approver']} onaylayıcı listesinde yok ve yazan değil")
-    if row["card_sha256"] != sha256(card(path, data, risk, reasons).encode("utf-8")):
+    card_ok = row["card_sha256"] == sha256(card(path, data, risk, reasons).encode("utf-8"))
+    cut = scope_cut_v1(data)
+    if not card_ok and cut and row["card_sha256"] == sha256(card(path, data, risk, reasons, v1=True).encode("utf-8")):
+        if card_v1_allowed(ctx, added_by):
+            card_ok = True
+            out.append(f"uyarı (F-6): bu satırın onay kartı eski biçimde (kart v1) — Repo Scope'un "
+                       f"{cut + CARD_V1_SCOPE_LIMIT} satırından yalnız ilk {CARD_V1_SCOPE_LIMIT}'u kartta vardı, {cut} satır "
+                       "işaretsiz kesildi; sahip kapsamın tamamını kartta görmedi (kural öncesi satır, geçerli sayılır)")
+        else:
+            fails.append(f"onay kartı eski biçimde (kart v1): Repo Scope'un {cut} satırı kartta yok — "
+                         f"{CARD_POLICY} sonrası satır tam kapsamlı kartla yeniden üretilmeli (F-6)")
+            card_ok = None          # this failure is named; not the generic digest message below
+    if card_ok is False:
         fails.append("onay kartının özeti paketin şimdiki kartıyla aynı değil — kart elle değişti ya da satır yeniden "
                      "üretilmeli (aynı pakete eşzamanlı onay geldiyse satır, birleştirmeden sonra yeniden üretilir)"
                      + (" — dal onayı okumasında taban dalda bekleyen satırdır: satır `row --deferred` ile üretilmeli (S-115 F-3)"
@@ -527,6 +620,47 @@ def today_problems(ctx: "Ctx", i: int) -> list[str]:
 
 
 # ------------------------------------------------------------------------------------------------ history checks
+# EES 2.14 (owner decision 2026-11-10): the append-only history is checked from this commit on. It is PR #397's merge
+# into main: seven merges inside it (2026-11-02…06) only REORDERED rows of approvals.tsv / reviews.tsv — no row lost,
+# none added (measured) — and every reading has refused every approval since. A commit that is this commit or one of
+# its ancestors is not checked again; ancestry is fixed by the hashes, so no later commit can ever fall under it, and
+# every break after it is still a break. A repository without this commit (a self-test) checks its whole history.
+# EES 2.14 addendum (owner decision 2026-11-13, PR #424): moved to the MVP-1 line commit a1aba4066 (pushed 2026-11-13; it
+# descends from 7e8aa77d8, the earlier baseline). Two merges under it (11c37f79d, 727d99414; CT-chain <-> line merges of
+# 2026-11-12/13) only REORDERED reviews.tsv rows — no row lost, none added (measured: `history --base origin/main` names
+# only these two; `git blame` credits 0 rows of either ledger to them at 5591b1213's descendants). Every break after
+# a1aba4066 is still a break.
+# EES 2.14 addendum (owner decision 2026-12-07, CCC-22): moved to the MVP-1 line merge f9fabc641 (2026-12-03; it descends
+# from a1aba4066, the earlier baseline, and from aaf5214ee). Two line merges under it (aaf5214ee 2026-11-23: approvals.tsv +
+# reviews.tsv; f9fabc641 2026-12-03: approvals.tsv) only REORDERED rows — no row lost, none added (measured against the
+# max-count union of their parents); `history --ref ee02dfe11 --base origin/main` (fa6b5d517) named only these two (and
+# 7af8b3000, an ancestor of both already on main, only because GitHub was unreachable); `git blame` credits 0 rows of either
+# ledger to them, at themselves and at the line tip ee02dfe11. f9fabc641 is the earliest commit under which both lie.
+# Every break after f9fabc641 is still a break.
+HISTORY_BASELINE = "f9fabc64192a07a4c6eb93595110c5b557780bfd"
+# The seven reorder merges under it. git blame credits a row such a merge MOVED to the merge itself, but the merge added
+# no row; so a row credited to one of them has no measurable human step (main_merge refuses it) — never the human step
+# of the pull request that carried the merge (review: 36 reviews.tsv rows are credited to 7bd1d0bae on main; their real
+# commits came in through a nested merge, which fails the human step).
+BASELINE_REORDERS = frozenset({
+    "2f02161a34163810f6311fdb8b29a132c53acfb3", "81546c373ed93f7f3837f511d690388184e7a4fc",
+    "7bd1d0bae30853df5fa3f06310f02e637a09311c", "25e06fe0851490d55f02fe45998f1ec8340e9675",
+    "48d217a22b0b20568a0729748fb34cca68708cea", "1936c9ba34fb19dae15cb9be292778a19710ff3c",
+    "8f9027ad87763927fb7377e9450986142a9bf3eb",
+    # EES 2.14 addendum (2026-11-13): the two reorder merges under the moved baseline
+    "11c37f79d9629898e13c06dffc8365c08d1920ce", "727d99414a65ba5f991762390b0dffc0aefd5d7f",
+    # EES 2.14 addendum (2026-12-07, CCC-22): the two reorder merges under the moved baseline (blame credits 0 rows to
+    # them today; listed like 11c37f79d / 727d99414 so a row ever credited to them is refused, not passed)
+    "aaf5214ee2aa19472f558e521cc8296910afff19", "f9fabc64192a07a4c6eb93595110c5b557780bfd"})
+
+
+@cached(1)
+def _before_baseline(root: str, c: str) -> bool:
+    if not HISTORY_BASELINE or commit_of(root, HISTORY_BASELINE) != HISTORY_BASELINE:
+        return False
+    return git(root, "merge-base", "--is-ancestor", c, HISTORY_BASELINE, ok_fail=True) is not None
+
+
 def append_only_problems(root: str, commit: str, path: str = APPROVALS, main: str | None = None) -> list[str]:
     """No row ever disappears. Every commit in the full history that changed the file is compared with EVERY parent:
     the BASE parent's rows are the new version's prefix; every other parent's rows appear in it in the same order. The
@@ -544,6 +678,8 @@ def append_only_problems(root: str, commit: str, path: str = APPROVALS, main: st
     problems = []
     main = main or main_line(root)
     for c, why in _append_only(root, commit, path, main):
+        if _before_baseline(root, c):
+            continue                                # EES 2.14: history before HISTORY_BASELINE is not checked again
         excepted, ewhy = exception_why(root, main, c, path)
         if excepted:
             continue
@@ -666,6 +802,14 @@ def no_pr_proven(root: str, merge: str) -> bool:
     (merged or not) is False; a malformed answer raises — "no PR found in a broken answer" is never a proof."""
     if _PR_SOURCE is not None:
         return _PR_SOURCE(root, merge) is None
+    key = ("no_pr",) + _pr_key(merge)   # S-132: one answer per merge for THIS process only (a walk repeats them); a raise is not kept
+    memory = _github_memory()
+    if key not in memory:
+        memory[key] = _no_pr_answer(root, merge)
+    return memory[key]
+
+
+def _no_pr_answer(root: str, merge: str) -> bool:
     pages = _gh_json(f"repos/{TRUSTED_REPO}/commits/{merge}/pulls", paginate=True)
     if not isinstance(pages, list) or not all(isinstance(page, list) for page in pages):
         raise Unreadable("GitHub cevabı sayfa listesi değil")
@@ -682,7 +826,9 @@ def no_pr_proven(root: str, merge: str) -> bool:
 
 def _pr_merge_why(root: str, c: str) -> str | None:
     """S-42 / independent review F-1: None when GitHub proves `c` is no pull request's merge commit; else why it counts
-    as one (a pull request's merge, or not measurable / malformed — Codex F-1). Never cached (Codex F-3)."""
+    as one (a pull request's merge, or not measurable / malformed — Codex F-1). Never kept beyond this process (Codex F-3; S-132:
+    within one process the same merge is asked once, sahip kararı 2026-11-02 `kota-duzelt`; a disk cache would let a local
+    writer forge a human step)."""
     try:
         if no_pr_proven(root, c):
             return None
@@ -797,10 +943,15 @@ def other_merger(root: str, added: str, merge: str) -> tuple[bool, str]:
 FULL_COMMIT = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 TRUSTED_REPO = "bestepullukcu-alt/ERP-vNext"     # Codex F-8: the one repository whose pull requests count (code-owned)
 _PR_SOURCE = None                                # self-tests only: set in-process to _test_pr; never from the CLI (F-7)
-_PR_CACHE: dict = {}
+_PR_CACHE: dict = {}                             # this copy's own GitHub memory (a stand-in or a replaced reader)
 
 
 GITHUB_HOST = "github.com"                       # Codex F-15: never the host GH_HOST or gh's config points at
+
+
+def _pr_key(merge: str) -> tuple[str, str, str]:
+    """KOTA-02: a GitHub answer is kept only under the host, the repository and the full commit it was asked for."""
+    return GITHUB_HOST, TRUSTED_REPO.lower(), merge
 
 
 def _gh_cmd(path: str, paginate: bool = False) -> list[str]:
@@ -828,14 +979,46 @@ def _quota_reset_local() -> str:
     return "sıfırlanma saati ölçülemedi"
 
 
+# S-132: once GitHub said the quota is gone, this process asks nothing more — KOTA-02: every copy that asks the real
+# GitHub sees it (_quota_state); a copy with a replaced reader keeps its own stop
+_LOCAL_QUOTA: dict = {"quota_stop": None}
+
+
 def _gh_json(path: str, paginate: bool = False):
+    state = _quota_state()
+    if state["quota_stop"] is not None:
+        raise GitHubQuota(state["quota_stop"])
     done = subprocess.run(_gh_cmd(path, paginate), capture_output=True, timeout=120)
     if done.returncode != 0:
         err = done.stderr.decode(errors="replace").strip()
         if QUOTA_TEXT.search(err) and ("403" in err or "exceeded" in err.lower()):
-            raise GitHubQuota(f"GitHub sorgu kotası doldu — {_quota_reset_local()} sonra yeniden dene (gh api rate_limit)")
+            state["quota_stop"] = f"GitHub sorgu kotası doldu — {_quota_reset_local()} sonra yeniden dene (gh api rate_limit)"
+            raise GitHubQuota(state["quota_stop"])
         raise Unreadable(f"gh api {path}: {err[:160]} (çıkış {done.returncode})")
     return json.loads(done.stdout.decode())
+
+
+_REAL_GH_JSON, _REAL_GH_CMD = _gh_json, _gh_cmd
+
+
+def _real_reader() -> bool:
+    """KOTA-02: this copy asks the real GitHub through its own _gh_json and _gh_cmd (no self-test double)."""
+    return _gh_json is _REAL_GH_JSON and _gh_cmd is _REAL_GH_CMD
+
+
+def _quota_state() -> dict:
+    """KOTA-02 (Codex second review): the same choice as _github_memory — copies that ask the real GitHub share the
+    quota stop; a copy with a replaced reader keeps its own, so a double's quota answer never stops a real reading, nor
+    the other way round."""
+    return _MEMORY if _real_reader() else _LOCAL_QUOTA
+
+
+def _github_memory() -> dict:
+    """KOTA-02: the process-wide GitHub memory — only for a copy that asks the real GitHub through its own _gh_json and
+    _gh_cmd. A copy with a replaced reader (a self-test double) keeps its own (_PR_CACHE), so a double's answer never
+    reaches a real reading, nor the other way round (Codex KOTA-02 F-1). A stand-in copy (_PR_SOURCE) never gets here:
+    pr_of_merge and no_pr_proven answer from the stand-in before any memory is read or written."""
+    return _MEMORY["github"] if _real_reader() else _PR_CACHE
 
 
 def _login(x) -> str | None:
@@ -882,8 +1065,9 @@ def pr_of_merge(root: str, merge: str) -> dict | None:
     is cached (Codex F-12)."""
     if _PR_SOURCE is not None:
         return _PR_SOURCE(root, merge)
-    if merge in _PR_CACHE:
-        return _PR_CACHE[merge]
+    memory = _github_memory()
+    if _pr_key(merge) in memory:
+        return memory[_pr_key(merge)]
     pages = _gh_json(f"repos/{TRUSTED_REPO}/commits/{merge}/pulls", paginate=True)
     if not isinstance(pages, list):
         raise Unreadable("GitHub cevabı bir liste değil")
@@ -904,7 +1088,8 @@ def pr_of_merge(root: str, merge: str) -> dict | None:
     info = {"number": pr.get("number"), "opener": _login(pr.get("user")), "merger": _login(pr.get("merged_by")),
             "base": base.get("ref") if isinstance(base.get("ref"), str) else None,
             "base_repo": repo.get("full_name") if isinstance(repo.get("full_name"), str) else None}
-    _PR_CACHE[merge] = info
+    if isinstance(info["number"], int) and all(info[k] for k in ("opener", "merger", "base", "base_repo")):
+        memory[_pr_key(merge)] = info       # Codex KOTA-02 F-2: an incomplete answer is never kept — asked again
     return info
 
 
@@ -984,6 +1169,9 @@ def prefix_problem(root: str, ref: str, main: str, target: str) -> str | None:
 @cached(1, 2)
 def main_merge(root: str, main: str, added: str) -> tuple[str | None, str]:
     """The first-parent merge of the main line that brought `added` in, or (None, why)."""
+    if added in BASELINE_REORDERS:
+        return None, (f"satırı git'e göre {added[:12]} ekledi — o, başlangıç noktası öncesi yalnız sıra değiştiren bir "
+                      "merge; satırı eklemedi, gerçek geliş yolu ölçülemez (EES 2.14)")
     if git(root, "merge-base", "--is-ancestor", added, main, ok_fail=True) is None:
         return None, NOT_ON_MAIN
     line = git(root, "rev-list", "--first-parent", main).decode().split()
@@ -1370,18 +1558,19 @@ def slices(text: str) -> list[str] | None:
 
 
 
-def slice_rule(root: str, ref: str, path: str) -> tuple[bool, list[str] | None, str | None]:
+def slice_rule(root: str, ref: str, path: str, deferred: bool = False) -> tuple[bool, list[str] | None, str | None]:
     """(does the CT-APR-02 slice rule bind this pack at `ref`, its slice ids, the WP its last approval row allows to
     take the whole pack). It binds once an approval row at or after the start needed a review; an old pack, or one only
     re-approved for an exempt change (owner filled, a date), keeps the earlier rule (a warning only). whole_pack is read
-    only from a last row that passes on its own — a HIGH approval by another person (B2)."""
+    only from a last row that passes on its own — a HIGH approval by another person (B2). `deferred` (S-133) is the
+    branch reading of the dispatch gate: a row still on the CT branch keeps its whole_pack, its human step pending."""
     commit = commit_of(root, ref)
     if commit is None:
         raise Unreadable(f"ref '{ref[:40]}' çözülemedi")
     data = read(root, commit, path)
     if data is None:
         raise Unreadable(f"paket {path} bu ref'te yok")
-    ctx = Ctx(root, commit, path)
+    ctx = Ctx(root, commit, path, deferred)
     if ctx.rstart is None or ctx.policy is None:
         return False, None, None
     binds = any(r["action"] == "approve" and judge(ctx, i)[3] for i, r in enumerate(ctx.rows))
@@ -1568,6 +1757,37 @@ def make_review_row(root: str, ref: str, path: str, findings: str, verdict: str,
 
 
 # ------------------------------------------------------------------------------------------------ self-test
+def _load_twin(extra: bytes = b"", stale: bool = False):
+    """KOTA-02 self-test: another copy of this file in this process, as ct_queue → acceptance_record loads it; with
+    `extra` the copy has other bytes (another code version); with `stale` it runs other code than this file's bytes, as
+    a stale .pyc would (Codex KOTA-02 F-3)."""
+    if stale:
+        from importlib.machinery import SourceFileLoader
+
+        class Stale(SourceFileLoader):
+            def get_code(self, fullname):
+                with open(self.path, "rb") as f:
+                    return compile(f.read() + b"\n_KOTA02_STALE = 1\n", self.path, "exec", dont_inherit=True)
+        spec = importlib.util.spec_from_file_location("pack_approval_stale", __file__,
+                                                      loader=Stale("pack_approval_stale", __file__))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    if not extra:
+        spec = importlib.util.spec_from_file_location("pack_approval_twin", __file__)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    with tempfile.TemporaryDirectory() as td:
+        path = os.path.join(td, "pack_approval.py")
+        with open(__file__, "rb") as src, open(path, "wb") as dst:
+            dst.write(src.read() + extra)
+        spec = importlib.util.spec_from_file_location("pack_approval_other", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+
 def self_test() -> int:
     globals()["_PR_SOURCE"] = _test_pr          # in-process stand-in for GitHub; never reachable from the CLI
     cases = []
@@ -1932,9 +2152,11 @@ def self_test() -> int:
     answers.clear()
     answers[f"repos/{TRUSTED_REPO}/commits/{pr_merge_sha}/pulls"] = [[]]
     pr_person_check(root, pr_merge_sha, approver="lead")
-    cases.append(("S-40 GitHub (Codex F-12): a 'no PR' answer is not cached", pr_merge_sha not in _PR_CACHE))
+    cases.append(("S-40 GitHub (Codex F-12): a 'no PR' answer is not cached",
+                  _pr_key(pr_merge_sha) not in _PR_CACHE and not any(pr_merge_sha in k for k in _PR_CACHE if k[0] != "no_pr")))
     # S-42 / Codex F-1: "no PR" is a proof only from a well-formed answer
     def proven(pages):
+        _PR_CACHE.clear()       # S-132: each case is a fresh process; the same merge gets another answer
         answers.clear()
         answers[f"repos/{TRUSTED_REPO}/commits/{pr_merge_sha}/pulls"] = pages
         try:
@@ -1977,14 +2199,17 @@ def self_test() -> int:
     answers[f"repos/{TRUSTED_REPO}/pulls/7"] = pr(merge_commit_sha=msg_sha)
     cases.append(("S-97 (no_pr_proven): index empty but pulls/7 matches -> it IS a pull request's merge, never 'no PR'",
                   no_pr_proven(root, msg_sha) is False))
+    _PR_CACHE.clear()
     answers[f"repos/{TRUSTED_REPO}/pulls/7"] = pr(merge_commit_sha="0" * 40)
     cases.append(("S-97 (no_pr_proven): index empty and pulls/7 is another merge -> 'no PR' proven",
                   no_pr_proven(root, msg_sha) is True))
+    _PR_CACHE.clear()
     answers[f"repos/{TRUSTED_REPO}/pulls/7"] = pr(merge_commit_sha=msg_sha, merged_at=None)
     cases.append(("S-97 (review F-2, no_pr_proven): pulls/7 has this merge commit but is not merged -> still a PR, "
                   "never 'no PR'", no_pr_proven(root, msg_sha) is False))
 
     def raises(record):
+        _PR_CACHE.clear()
         if record is None:
             answers.pop(f"repos/{TRUSTED_REPO}/pulls/7", None)
         else:
@@ -2080,14 +2305,201 @@ def self_test() -> int:
     cases.append(("risk: a line naming ocelot.json anywhere is HIGH",
                   pack_risk("# A\n## Notes\n- see ocelot.json\n", "# A\n## Notes\n- ok\n")[0] == "HIGH"))
     tmp.cleanup()
+    self_test_card_scope(cases)
     self_test_review(cases)
     self_test_exception(cases)
+    self_test_baseline(cases)
     self_test_deferred(cases)
+    self_test_slice_deferred(cases)
     for label, ok in cases:
         print(("PASS " if ok else "FAIL ") + label)
     passed = sum(1 for _, ok in cases if ok)
     print(f"self-test: {passed}/{len(cases)} passed")
     return 0 if passed == len(cases) else 1
+
+
+def self_test_card_scope(cases: list) -> None:
+    """F-6 (MOD-0162-FU06 review 2026-12-07): the card shows the WHOLE Repo Scope. A pack of 34 scope lines whose last
+    four are the DL-3 Web slice — the case kart v1 cut silently. Rows made with kart v1 before POLICY-CARD-SCOPE-START
+    stay valid and are named; after it a kart v1 digest is refused."""
+    globals()["_PR_SOURCE"] = _test_pr
+    tmp = tempfile.TemporaryDirectory()
+    root = tmp.name
+    DEV, LEAD = ("dev", "dev@x.invalid"), ("lead", "lead@x.invalid")
+
+    def g(*args, who=DEV):
+        env = dict(os.environ, GIT_AUTHOR_NAME=who[0], GIT_AUTHOR_EMAIL=who[1], GIT_COMMITTER_NAME=who[0],
+                   GIT_COMMITTER_EMAIL=who[1], GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null")
+        return subprocess.run(["git", "-C", root, *args], capture_output=True, env=env, check=True).stdout.decode()
+
+    def put(rel, text):
+        full = os.path.join(root, rel)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
+
+    def get(rel):
+        with open(os.path.join(root, rel), encoding="utf-8", newline="") as f:
+            return f.read()
+
+    def commit(msg, who=DEV):
+        g("add", "-A", who=who)
+        g("commit", "-q", "-m", msg, who=who)
+
+    def via_branch(name, change, merger=LEAD):
+        g("checkout", "-q", "main")
+        g("checkout", "-q", "-b", name)
+        change()
+        commit(name)
+        g("checkout", "-q", "main")
+        g("merge", "-q", "--no-ff", "-m", f"Merge {name}", name, who=merger)
+
+    def v1_digest():
+        """The card_sha256 a pre-F-6 tool wrote for HEAD's pack version (kart v1: the scope cut at 30, no mark)."""
+        c = commit_of(root, "HEAD")
+        data = read(root, c, PACK)
+        ctx = Ctx(root, c, PACK)
+        base, after_revoke = base_for(ctx, len(ctx.rows))
+        risk, reasons = risk_of(PACK, data.decode("utf-8"), base, after_revoke)
+        return sha256(card(PACK, data, risk, reasons, v1=True).encode("utf-8"))
+
+    def add_row(old_card=False):
+        r = make_row(root, "HEAD", PACK, "dev", "lead", "HIGH", "test", "2026-12-07")
+        if old_card:
+            c = r.split("\t"); c[8] = v1_digest(); r = "\t".join(c)
+        cur = get(APPROVALS)
+        put(APPROVALS, cur + ("" if cur.endswith("\n") else "\n") + r + "\n")
+
+    has = lambda out, text: any(text in l for l in out)
+    PACK = "execution/domains/x/module-packs/MOD-0001-x.md"
+    scope = ([f"- DL-1 services/Diten.X/Domain/F{i:02d}.cs" for i in range(1, 16)] +
+             [f"- DL-2 services/Diten.X/Api/F{i:02d}.cs" for i in range(16, 31)] +
+             [f"- DL-3 frontend/Diten.Web/Areas/X/W{i:02d}.cshtml" for i in range(31, 35)])
+    text = ("---\nid: MOD-0001\nname: X\nstatus: approved\n---\n# X\n\n## Repo Scope\n" + "\n".join(scope) +
+            "\n\n## Notes\n- a\n")
+    data = text.encode("utf-8")
+    shown = card(PACK, data, "HIGH", ["ilk onay"]).split("\n")
+    cases.append(("F-6: a 34-line Repo Scope -> every line, the DL-3 Web slice too, is on the card (no silent cut)",
+                  all(l in shown for l in scope)))
+    cases.append(("F-6: kart v1 is rebuilt exactly as before — the DL-3 lines missing, 4 lines cut",
+                  not any(l in card(PACK, data, "HIGH", ["ilk onay"], v1=True).split("\n") for l in scope[30:])
+                  and scope_cut_v1(data) == 4))
+    short = text.replace("\n".join(scope[30:]) + "\n", "").encode("utf-8")
+    cases.append(("F-6: a scope of 30 lines -> the card is byte-identical to kart v1 (its card_sha256 is unchanged)",
+                  card(PACK, short, "LOW", ["x"]) == card(PACK, short, "LOW", ["x"], v1=True) and scope_cut_v1(short) == 0))
+
+    g("init", "-q", "-b", "main")
+    put(PACK, text)
+    put(APPROVERS, "login\tperson\trole\thigh\nlead\tK1\tkıdemli\tevet\ndev\tK4\tgeliştirici\tevet\n")
+    put(POLICY, "# start\n")
+    put(APPROVALS, "\t".join(APPROVAL_COLUMNS) + "\n")
+    commit("start", who=LEAD)
+    via_branch("old-row", lambda: add_row(old_card=True))
+    code, out = evaluate(root, "HEAD", PACK)
+    cases.append(("F-6: a kart v1 row before POLICY-CARD-SCOPE-START -> still approved, and the 4 cut lines are named",
+                  code == 0 and has(out, "uyarı (F-6)") and has(out, "4 satır işaretsiz kesildi")))
+    via_branch("card-rule", lambda: put(CARD_POLICY, "# F-6\n"))
+    code, out = evaluate(root, "HEAD", PACK)
+    cases.append(("F-6: the rule file arrives later -> the earlier kart v1 row is not invalidated (warning stays)",
+                  code == 0 and has(out, "uyarı (F-6)")))
+    put(PACK, get(PACK).replace("- a\n", "- a\n- b\n"))
+    commit("pack change")
+    via_branch("old-row-2", lambda: add_row(old_card=True))
+    code, out = evaluate(root, "HEAD", PACK)
+    cases.append(("sabotage F-6: a kart v1 row merged with POLICY-CARD-SCOPE-START -> exit 1, the cut named",
+                  code == 1 and has(out, "kart v1") and has(out, "4 satırı kartta yok")))
+    via_branch("new-row", lambda: add_row())
+    code, out = evaluate(root, "HEAD", PACK)
+    cases.append(("positive control F-6: the full-scope card row after the rule -> exit 0, no warning",
+                  code == 0 and not has(out, "uyarı (F-6)")))
+    os.remove(os.path.join(root, CARD_POLICY))
+    commit("remove the card rule", who=LEAD)
+    code, out = evaluate(root, "HEAD", PACK)
+    cases.append(("sabotage F-6: POLICY-CARD-SCOPE-START deleted after it was added -> never a pass",
+                  code != 0 and has(out, "POLICY-CARD-SCOPE-START eklenmişti")))
+    tmp.cleanup()
+
+
+def self_test_baseline(cases: list) -> None:
+    """EES 2.14: breaks at or before HISTORY_BASELINE are not checked again; a break after it still is."""
+    tmp = tempfile.TemporaryDirectory()
+    root = tmp.name
+    WHO = ("dev", "dev@x.invalid")
+
+    def g(*args):
+        env = dict(os.environ, GIT_AUTHOR_NAME=WHO[0], GIT_AUTHOR_EMAIL=WHO[1], GIT_COMMITTER_NAME=WHO[0],
+                   GIT_COMMITTER_EMAIL=WHO[1], GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null")
+        return subprocess.run(["git", "-C", root, *args], capture_output=True, env=env, check=True).stdout.decode()
+
+    def put(rows, msg):
+        full = os.path.join(root, APPROVALS)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "w", encoding="utf-8", newline="") as f:
+            f.write("\n".join(["\t".join(APPROVAL_COLUMNS)] + rows) + "\n")
+        g("add", "-A")
+        g("commit", "-q", "-m", msg)
+        return g("rev-parse", "HEAD").strip()
+
+    def ar(name):
+        return "\t".join([f"execution/domains/x/module-packs/{name}.md", "0" * 64, "approve", "HIGH", "r", "dev", "lead",
+                          "2026-11-10", "0" * 64, "n"])
+
+    def problems():
+        globals()["_CACHE"].clear()
+        return append_only_problems(root, "main", APPROVALS, g("rev-parse", "main").strip())
+    A, B, C, D = ar("A"), ar("B"), ar("C"), ar("D")
+    g("init", "-q", "-b", "main")
+    put([A, B], "start")
+    old_break = put([B, A], "an old reorder")
+    put([B, A, C], "append after it")
+    saved = globals()["HISTORY_BASELINE"]
+    try:
+        globals()["HISTORY_BASELINE"] = ""
+        cases.append(("EES 2.14 baseline: with no baseline the old reorder is a break", any(old_break[:12] in p
+                                                                                            for p in problems())))
+        globals()["HISTORY_BASELINE"] = "0" * 40
+        cases.append(("EES 2.14 baseline: a baseline commit this repository does not have -> the whole history is "
+                      "checked", any(old_break[:12] in p for p in problems())))
+        globals()["HISTORY_BASELINE"] = g("rev-parse", "main").strip()
+        cases.append(("EES 2.14 baseline: the old reorder at or before the baseline -> not checked again (green)",
+                      problems() == []))
+        saved_r = globals()["BASELINE_REORDERS"]
+        globals()["BASELINE_REORDERS"] = frozenset({old_break})
+        try:
+            refused = main_merge(root, g("rev-parse", "main").strip(), old_break)
+        finally:
+            globals()["BASELINE_REORDERS"] = saved_r
+        cases.append(("EES 2.14 baseline: a row git credits to a listed reorder merge has no human step (main_merge "
+                      "refuses for that reason)", refused[0] is None and "başlangıç noktası öncesi" in refused[1]))
+        # Codex: a local graft that makes the new commit's parent look like the baseline is ignored
+        with open(os.path.join(root, ".git", "info", "grafts"), "w", encoding="utf-8") as f:
+            f.write(f"{g('rev-parse', 'main').strip()}\n")       # graft: main tip has no parents
+        globals()["_CACHE"].clear()
+        parents = git(root, "rev-list", "--parents", "-n", "1", "main").decode().split()[1:]
+        os.remove(os.path.join(root, ".git", "info", "grafts"))
+        cases.append(("sabotage EES 2.14 (Codex): a local .git/info/grafts file does not change ancestry for the tool",
+                      len(parents) == 1))
+        new_break = put([B, C, A], "a new reorder after the baseline")
+        found = problems()
+        cases.append(("sabotage EES 2.14 baseline: a reorder AFTER the baseline is still a break, and only it",
+                      len(found) == 1 and new_break[:12] in found[0] and old_break[:12] not in found[0]))
+        # Codex: history on a shallow clone is unreadable, never "clean"
+        stmp = tempfile.TemporaryDirectory()
+        shallow = os.path.join(stmp.name, "s")
+        subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{root}", shallow], capture_output=True,
+                       check=True, env=dict(os.environ, GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null"))
+        try:
+            history(shallow, "HEAD")
+            shallow_ok = False
+        except Unreadable as e:
+            shallow_ok = "sığ" in str(e)
+        finally:
+            stmp.cleanup()
+        cases.append(("sabotage EES 2.14 (Codex): history on a shallow clone -> unreadable", shallow_ok))
+    finally:
+        globals()["HISTORY_BASELINE"] = saved
+        globals()["_CACHE"].clear()
+    tmp.cleanup()
 
 
 def self_test_exception(cases: list) -> None:
@@ -2605,6 +3017,30 @@ def self_test_review(cases: list) -> None:
     cases.append(("sabotage CT-APR-02 (Codex K5): a merge that keeps every row but moves the approval A1 behind its revoke "
                   "R1 -> append-only problem", bool(append_only_problems(root, "HEAD"))))
     g("reset", "-q", "--hard", k4)
+    # MDM-FU08 finding 2026-12-21 (owner «Evet, düzelt»): a row whose line-ending \r alone is dropped is a changed row —
+    # merge 9cb72b4fa did this to 8 CRLF rows of reviews.tsv and the history guard (content_lines) did not see it
+    g("config", "core.autocrlf", "false")
+    g("checkout", "-q", "-b", "crlf-base")
+    crlf_row = "CRLF-A a row written with CRLF"
+    put(APPROVALS, get(APPROVALS) + crlf_row + "\r\n")
+    commit("a CRLF row (the base)")
+    bytes_msg = lambda ref: "\n".join(history(root, ref, "crlf-base")[1])
+    g("checkout", "-q", "-b", "crlf-ok")
+    put(APPROVALS, get(APPROVALS) + "CRLF-B a later LF row\n")
+    commit("an LF row after it")
+    cases.append(("MDM-FU08: an LF row after the base's CRLF row, the CRLF row untouched -> history --base clean",
+                  history(root, "crlf-ok", "crlf-base")[0] == 0 and "bayt olarak" not in bytes_msg("crlf-ok")))
+    g("checkout", "-q", "-b", "crlf-bad", "crlf-base")
+    put(APPROVALS, get(APPROVALS).replace(crlf_row + "\r\n", crlf_row + "\n") + "CRLF-B a later LF row\n")
+    commit("the base's CRLF row loses its \\r (the 9cb72b4fa case)")
+    cases.append(("sabotage MDM-FU08: a base row loses only its \\r (text the same, bytes changed) -> history --base red, "
+                  "named as a \\r difference",
+                  history(root, "crlf-bad", "crlf-base")[0] == 1 and "yalnız satır sonu \\r farkı" in bytes_msg("crlf-bad")))
+    put(APPROVALS, get(APPROVALS).replace(crlf_row + "\n", crlf_row + "\r\n"))
+    commit("the \\r restored (the 1e8099d02 case)")
+    cases.append(("MDM-FU08: the same branch after the \\r is restored -> history --base clean (ends compared)",
+                  history(root, "crlf-bad", "crlf-base")[0] == 0 and "bayt olarak" not in bytes_msg("crlf-bad")))
+    g("checkout", "-q", "main")
     # S-42: a CT branch that wrote its own row takes main in with `git merge main` (the branch is the FIRST parent) after
     # another CT's row reached main; card §7a-2 puts the own row below main's rows
     s42_start = g("rev-parse", "HEAD").strip()
@@ -3085,6 +3521,101 @@ def self_test_review(cases: list) -> None:
     cases.append(("sabotage S-40/Codex F-6 (review path): a review row straight on main carried by another person's "
                   "pull-merge and a fast-forward -> not a pull request's merge, the row does not count",
                   any("PR'ın merge commit'i değil" in f for f in fails)))
+    # Codex KOTA-02 F-1 (its reproduction): the decision this copy just cached with the stand-in (review_problems is
+    # @cached) must not reach a real copy in the same process — that copy asks GitHub itself; unreachable = no pass
+    gh_seen: list = []
+    real_run = subprocess.run
+
+    def unreachable_run(cmd, *a, **k):
+        if isinstance(cmd, list) and cmd[:2] == ["gh", "api"]:
+            gh_seen.append(cmd[-1])
+            return subprocess.CompletedProcess(cmd, 1, b"", "ağ yok (test)".encode())
+        return real_run(cmd, *a, **k)
+    real_copy = _load_twin()
+    subprocess.run = unreachable_run
+    try:
+        real_fails = real_copy.review_problems(root, head, PACK2, get(PACK2).encode("utf-8"), head)[0]
+    except Exception as e:              # noqa: BLE001 — a raise is this case's (red) answer, never a stopped self-test
+        real_fails = [f"raised {type(e).__name__}"]
+    finally:
+        subprocess.run = real_run
+    cases.append(("sabotage KOTA-02 F-1 (Codex reproduction): a review decision cached with the stand-in does not reach "
+                  "a real copy — it asks GitHub and, unreachable, does not pass",
+                  bool(gh_seen) and any("GitHub'a sorulamadı" in f for f in real_fails)))
+    tmp.cleanup()
+
+
+def self_test_slice_deferred(cases: list) -> None:
+    """S-133 (Arayüz finding 2026-11-02): the dispatch gate's slice reading follows the branch reading — a HIGH branch
+    approval row with whole_pack=<WP> keeps it while its human step is pending; a self-granted LOW row still loses it."""
+    globals()["_PR_SOURCE"] = _test_pr
+    tmp = tempfile.TemporaryDirectory()
+    root = tmp.name
+
+    def g(*args, who=("dev", "dev@x.invalid")):
+        env = dict(os.environ, GIT_AUTHOR_NAME=who[0], GIT_AUTHOR_EMAIL=who[1], GIT_COMMITTER_NAME=who[0],
+                   GIT_COMMITTER_EMAIL=who[1], GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null")
+        return subprocess.run(["git", "-C", root, *args], capture_output=True, env=env, check=True).stdout.decode()
+
+    def put(rel, text):
+        full = os.path.join(root, rel)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
+
+    def get(rel):
+        with open(os.path.join(root, rel), encoding="utf-8", newline="") as f:
+            return f.read()
+
+    def commit(msg, who=("dev", "dev@x.invalid")):
+        g("add", "-A", who=who)
+        g("commit", "-q", "-m", msg, who=who)
+
+    PACK = "execution/domains/x/module-packs/MOD-0001-x.md"
+    v1 = ("---\nid: MOD-0001\nname: X\nstatus: approved\nowner: kalite\nupdated: 2026-10-01\n---\n# X\n\n## Notes\n- a\n\n"
+          "## Teslim dilimleri\n| dilim | ad | bölümler |\n|---|---|---|\n| DL-1 | çekirdek | Notes |\n| DL-2 | ekran | Notes |\n")
+    g("init", "-q", "-b", "main")
+    put(PACK, v1)
+    put(APPROVERS, "login\tperson\trole\thigh\nlead\tK1\tkıdemli\tevet\ndev\tK4\tgeliştirici\tevet\njun\tK3\tjunior\thayır\n")
+    put(POLICY, "# start\n")
+    put(APPROVALS, "\t".join(APPROVAL_COLUMNS) + "\n")
+    put(REVIEW_POLICY, "# review start\n")
+    put(REVIEWS, "\t".join(REVIEW_COLUMNS) + "\n")
+    put(BRANCH_POLICY, "# S-115 start\n")
+    commit("rules start", who=("lead", "lead@x.invalid"))
+    put(PACK, v1.replace("- a\n", "- a\n- b\n"))
+    commit("pack changed after the start")
+    g("checkout", "-q", "-b", "ct")
+    digest = sha256(get(PACK).encode("utf-8"))
+    rel = f"docs/records/reviews/t/01-{digest[:8]}.md"
+    put(rel, f"# İnceleme\n\nhedef: {PACK} @ {digest}\n\nF-1 | DÜŞÜK | yazım | kapandı | - | -\n")
+    put(REVIEWS, get(REVIEWS) + "\t".join([PACK, digest, rel, sha256(get(rel).encode("utf-8")), "UYGUN", "0", "claude",
+                                           "claude-opus-5-5", "high", "rs-1", "K3", "as-1", "dev", "2026-11-01"]) + "\n")
+    commit("review row on the branch")
+    base = git(root, "rev-parse", "HEAD").decode().strip()
+    word = "onayla · CT · Deneme sohbeti · 2026-11-01 03:30 whole_pack=WP-9"
+    put(APPROVALS, get(APPROVALS) + make_row(root, "HEAD", PACK, "dev", "lead", "HIGH", "test", "2026-11-01", word, True) + "\n")
+    commit("HIGH branch approval row with whole_pack")
+    cases.append(("S-133 positive control: a HIGH branch row with whole_pack=WP-9 -> the branch slice reading keeps WP-9",
+                  evaluate(root, "HEAD", PACK, True)[0] == 0 and slice_rule(root, "HEAD", PACK, True)[2] == "WP-9"))
+    cases.append(("S-133: the same row in the strict reading -> no whole_pack (its human step is not on main)",
+                  slice_rule(root, "HEAD", PACK)[2] is None))
+    # B2 isolated (independent review 2026-11-02, finding 1): the version's computed risk is LOW (date only) and the
+    # approver is another person — only B2 (whole_pack makes the approval HIGH) refuses a junior's LOW row
+    g("checkout", "-q", "-b", "b2", base)
+    plain = "onayla · CT · Deneme sohbeti · 2026-11-01 03:30"
+    put(APPROVALS, get(APPROVALS) + make_row(root, "HEAD", PACK, "dev", "lead", "HIGH", "test", "2026-11-01", plain, True) + "\n")
+    commit("HIGH base row on the branch, no whole_pack")
+    put(PACK, get(PACK).replace("updated: 2026-10-01", "updated: 2026-11-02"))
+    commit("date only")
+    put(APPROVALS, get(APPROVALS) + make_row(root, "HEAD", PACK, "dev", "jun", "LOW", "test", "2026-11-02",
+                                             plain + " whole_pack=WP-9", True) + "\n")
+    commit("junior LOW branch row with whole_pack")
+    code, out = evaluate(root, "HEAD", PACK, True)
+    cases.append(("sabotage S-133 (B2): a LOW-risk version, a junior's LOW branch row with whole_pack -> deferred ENGEL "
+                  "'yüksek riskli işi onaylayamaz' and no whole_pack (only B2 refuses it)",
+                  code == 1 and any("yüksek riskli işi onaylayamaz" in l for l in out) and any("hesaplanan risk: LOW" in l for l in out)
+                  and slice_rule(root, "HEAD", PACK, True)[2] is None))
     tmp.cleanup()
 
 
@@ -3730,6 +4261,159 @@ def self_test_deferred(cases: list) -> None:
                   issubclass(GitHubQuota, Unreadable)))
     globals()["_gh_json"], globals()["_PR_SOURCE"] = saved_gh, saved_src
     _PR_CACHE.clear()
+    # S-132: after the first quota answer the process runs no further gh command; one answer per merge within a process
+    saved_cmd, saved_reset, saved_src = globals()["_gh_cmd"], globals()["_quota_reset_local"], globals()["_PR_SOURCE"]
+    with tempfile.TemporaryDirectory() as td:
+        count = os.path.join(td, "calls")
+        globals()["_gh_cmd"] = lambda path, paginate=False: ["sh", "-c", f"echo x >> '{count}'; echo 'HTTP 403: API rate limit exceeded' >&2; exit 1"]
+        globals()["_quota_reset_local"] = lambda: "04:12"
+        _LOCAL_QUOTA["quota_stop"] = None   # a replaced _gh_cmd: this copy's own stop (KOTA-02)
+        raised = 0
+        for _ in range(3):
+            try:
+                _gh_json("x")
+            except GitHubQuota:
+                raised += 1
+        with open(count, encoding="utf-8") as f:
+            calls = len(f.readlines())
+        cases.append(("S-132: quota exhausted -> three readings raise GitHubQuota, only ONE gh command ran", raised == 3 and calls == 1))
+    globals()["_gh_cmd"], globals()["_quota_reset_local"] = saved_cmd, saved_reset
+    _LOCAL_QUOTA["quota_stop"] = None
+    asked = []
+    answers2 = [ValueError("bozuk"), [[]]]
+
+    def counting_gh(path, paginate=False):
+        asked.append(path)
+        a = answers2.pop(0) if answers2 else [[]]
+        if isinstance(a, Exception):
+            raise a
+        return a
+    globals()["_PR_SOURCE"], globals()["_gh_json"] = None, counting_gh
+    _PR_CACHE.clear()
+    plain = g("commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "a plain merge subject").strip()
+    try:
+        no_pr_proven(root, plain)
+        first_raised = False
+    except ValueError:
+        first_raised = True
+    second, third = no_pr_proven(root, plain), no_pr_proven(root, plain)
+    cases.append(("S-132: a raised answer is not kept; a good answer is asked once per process (2 asks for 3 readings)",
+                  first_raised and second is True and third is True and len(asked) == 2))
+    # KOTA-02: copies of this file that ask the REAL GitHub (no stand-in, their own _gh_json/_gh_cmd) share GitHub's
+    # answers; nothing else. GitHub is replaced one level lower here (subprocess.run for `gh api` only), so the code
+    # under test is the production path of both copies.
+    gh_queue: dict = {}
+    gh_asked: list = []
+    real_run = subprocess.run
+
+    def fake_run(cmd, *a, **k):
+        if not (isinstance(cmd, list) and cmd[:2] == ["gh", "api"]):
+            return real_run(cmd, *a, **k)
+        gh_asked.append(cmd[-1])
+        answer = (gh_queue.get(cmd[-1]) or [("fail", "ağ yok (test)")]).pop(0)
+        if isinstance(answer, tuple) and answer[0] == "fail":
+            return subprocess.CompletedProcess(cmd, 1, b"", answer[1].encode())
+        return subprocess.CompletedProcess(cmd, 0, json.dumps(answer).encode(), b"")
+
+    def detail(**over):
+        d = {"number": 7, "merged_at": "2026-11-04T10:00:00Z", "merge_commit_sha": plain, "user": {"login": "dev"},
+             "merged_by": {"login": "lead"}, "base": {"ref": "main", "repo": {"full_name": TRUSTED_REPO}}}
+        d.update(over)
+        return d
+    pulls, one = f"repos/{TRUSTED_REPO}/commits/{plain}/pulls", f"repos/{TRUSTED_REPO}/pulls/7"
+    hit = [[{"number": 7, "merge_commit_sha": plain, "merged_at": "2026-11-04T10:00:00Z"}]]
+
+    def fresh(**queue):
+        _MEMORY["github"].clear()
+        _MEMORY["quota_stop"] = None
+        _LOCAL_QUOTA["quota_stop"] = None
+        gh_queue.clear()
+        gh_queue.update({pulls: queue.get("pulls", []), one: queue.get("one", [])})
+        del gh_asked[:]
+    def attempt(fn, *args):
+        """A raise is a result here, so a broken sharing turns its own case red instead of stopping the self-test."""
+        try:
+            return fn(*args)
+        except Exception as e:          # noqa: BLE001 — every raise is the case's answer
+            return e
+    globals()["_PR_SOURCE"], globals()["_gh_json"], globals()["_gh_cmd"] = None, _REAL_GH_JSON, _REAL_GH_CMD
+    subprocess.run = fake_run
+    try:
+        twin = _load_twin()
+        fresh(pulls=[[[]]])
+        a1, a2 = attempt(no_pr_proven, root, plain), attempt(twin.no_pr_proven, root, plain)
+        cases.append((f"KOTA-02 (Python {sys.version.split()[0]}): a second loaded copy reuses the first copy's GitHub "
+                      "answer — one ask for two readings",
+                      a1 is True and a2 is True and len(gh_asked) == 1 and twin._MEMORY is _MEMORY))
+        # the quota stop (Codex second review): shared between real readers only, never from or to a replaced reader
+        saved_reset_q = globals()["_quota_reset_local"]
+        globals()["_quota_reset_local"] = twin._quota_reset_local = lambda: "04:12"
+        fresh(pulls=[("fail", "HTTP 403: API rate limit exceeded"), [[]]])
+        q1, q2 = attempt(no_pr_proven, root, plain), attempt(twin.no_pr_proven, root, plain)
+        cases.append(("KOTA-02: a real copy's quota answer stops a second real copy too — it runs no gh command",
+                      isinstance(q1, GitHubQuota) and isinstance(q2, twin.GitHubQuota) and len(gh_asked) == 1))
+        fresh(pulls=[[[]]])
+        twin_cmd = twin._gh_cmd
+        twin._gh_cmd = lambda path, paginate=False: ["sh", "-c", "echo 'HTTP 403: API rate limit exceeded' >&2; exit 1"]
+        t1 = attempt(twin._gh_json, "x")
+        twin._gh_cmd = twin_cmd
+        r1 = attempt(no_pr_proven, root, plain)
+        cases.append(("sabotage KOTA-02 (Codex second review): a replaced reader's quota answer never stops a real copy",
+                      isinstance(t1, twin.GitHubQuota) and r1 is True and len(gh_asked) == 1 and _MEMORY["quota_stop"] is None))
+        fresh(pulls=[("fail", "HTTP 403: API rate limit exceeded")])
+        twin._LOCAL_QUOTA["quota_stop"] = None      # the stop the case above left in the twin's own state
+        r2 = attempt(no_pr_proven, root, plain)
+        twin._gh_cmd = lambda path, paginate=False: ["sh", "-c", "echo '[[]]'"]
+        t2 = attempt(twin._gh_json, "x")
+        twin._gh_cmd = twin_cmd
+        cases.append(("sabotage KOTA-02 (Codex second review): a real copy's quota answer never stops a replaced reader",
+                      isinstance(r2, GitHubQuota) and t2 == [[]] and twin._LOCAL_QUOTA["quota_stop"] is None))
+        globals()["_quota_reset_local"] = saved_reset_q
+        twin._quota_reset_local = saved_reset_q
+        cases.append(("KOTA-02 F-1 (Codex): the git memory is never shared between copies", twin._CACHE is not _CACHE))
+        fresh(pulls=[{"message": "not a list"}, [[]]])
+        first = attempt(no_pr_proven, root, plain)
+        cases.append(("sabotage KOTA-02: a malformed answer raised in one copy is not kept — the second copy asks again",
+                      isinstance(first, Unreadable) and attempt(twin.no_pr_proven, root, plain) is True
+                      and len(gh_asked) == 2))
+        for field, bad in (("number", detail(number=None)), ("opener", detail(user=None)),
+                           ("merger", detail(merged_by=None)),
+                           ("base", detail(base={"ref": None, "repo": {"full_name": TRUSTED_REPO}})),
+                           ("base_repo", detail(base={"ref": "main", "repo": {}}))):
+            fresh(pulls=[hit, hit], one=[bad, detail()])
+            i1, i2 = attempt(pr_of_merge, root, plain), attempt(twin.pr_of_merge, root, plain)
+            cases.append((f"sabotage KOTA-02 F-2 (Codex): a PR answer without {field} is not kept — the second copy asks "
+                          "again and reads it", isinstance(i1, dict) and not i1[field] and isinstance(i2, dict)
+                          and i2["merger"] == "lead" and i2[field] and len(gh_asked) == 4))
+        fresh(pulls=[hit], one=[detail()])
+        globals()["_PR_SOURCE"] = lambda r, m: {"number": 7, "opener": "dev", "merger": "lead", "base": "main",
+                                                "base_repo": TRUSTED_REPO}
+        stand = attempt(pr_of_merge, root, plain)
+        globals()["_PR_SOURCE"] = None
+        gh_queue[pulls] = [("fail", "ağ yok (test)")]
+        real = attempt(twin.pr_of_merge, root, plain)
+        cases.append(("sabotage KOTA-02 F-1 (Codex): a stand-in's answer never reaches a real copy — it asks GitHub and, "
+                      "unreachable, raises", isinstance(stand, dict) and stand["merger"] == "lead"
+                      and isinstance(real, twin.Unreadable) and len(gh_asked) == 1 and not _MEMORY["github"]))
+        fresh(pulls=[hit], one=[detail()])
+        real = attempt(twin.pr_of_merge, root, plain)
+        globals()["_PR_SOURCE"] = lambda r, m: None
+        cases.append(("sabotage KOTA-02 F-1 (Codex): a real copy's kept answer never reaches a stand-in copy",
+                      isinstance(real, dict) and real["merger"] == "lead" and _pr_key(plain) in _MEMORY["github"]
+                      and attempt(pr_of_merge, root, plain) is None))
+        globals()["_PR_SOURCE"] = None
+        other = _load_twin(extra=b"\n# another version\n")
+        cases.append(("KOTA-02: a copy with other bytes (another code version) never shares this memory",
+                      other._MEMORY is not _MEMORY and other._MEMORY["github"] is not _MEMORY["github"]))
+        stale = _load_twin(stale=True)
+        cases.append(("sabotage KOTA-02 F-3 (Codex): a copy whose running code is not this file's bytes (a stale .pyc) "
+                      "keeps a memory of its own", getattr(stale, "_KOTA02_STALE", None) == 1 and stale._MEMORY is not _MEMORY))
+    finally:
+        subprocess.run = real_run
+        _MEMORY["github"].clear()
+        _MEMORY["quota_stop"] = None
+    globals()["_gh_json"], globals()["_PR_SOURCE"] = saved_gh, saved_src
+    _PR_CACHE.clear()
     # (8) a row written straight onto main — invalid in both readings
     g("checkout", "-q", "main")
     saved_main = git(root, "rev-parse", "HEAD").decode().strip()
@@ -3833,9 +4517,35 @@ def ci_main(root: str, before: str, after: str) -> tuple[int, list[str]]:
     return (1 if red else 0), lines
 
 
+def byte_prefix_problems(root: str, base: str, ref: str, path: str) -> list[str]:
+    """MDM-FU08 finding 2026-12-21 (owner «Evet, düzelt»): every row the ledger had at merge-base(base, ref) stays at
+    `ref`, in order, as a BYTE prefix — a row whose line-ending \\r alone was dropped is a changed row. Merge 9cb72b4fa
+    rewrote 8 CRLF rows of reviews.tsv that way; the per-commit walk (content_lines folds \\r) did not see it, and stays
+    as it is so main's own past CRLF edits are not re-judged. Compared at the two ends only: a branch that broke the bytes
+    and restored them later is clean."""
+    mb = git(root, "merge-base", base, ref, ok_fail=True)
+    if mb is None:
+        return []
+    mb = mb.decode().strip()
+    old, new = read(root, mb, path), read(root, ref, path)
+    if not old:
+        return []
+    old_rows, new_rows = exact_rows(old), exact_rows(new or b"")
+    for i, row in enumerate(old_rows):
+        if i >= len(new_rows) or new_rows[i] != row:
+            got = new_rows[i] if i < len(new_rows) else None
+            how = (" — yalnız satır sonu \\r farkı" if got is not None and got.rstrip(b"\r") == row.rstrip(b"\r")
+                   else "")
+            return [f"{path} {ref[:12]}'de ortak taban {mb[:12]}'nin satırları bayt olarak korunmamış (ilk fark: "
+                    f"{i + 1}. dolu satır{how})"]
+    return []
+
+
 def history(root: str, ref: str, base: str | None = None) -> tuple[int, list[str]]:
     """S-91: append-only problems of APPROVALS and REVIEWS at `ref`; with `base`, only those whose commit is not
     already a problem at `base` (a pull request is red only for a break it brings)."""
+    if git(root, "rev-parse", "--is-shallow-repository").decode().strip() == "true":
+        raise Unreadable("sığ (shallow) depo — onay geçmişi tam değil; tam klonda koşun")   # EES 2.14 (Codex)
     main = main_line(root)
     c = commit_of(root, ref)
     if c is None:
@@ -3849,6 +4559,7 @@ def history(root: str, ref: str, base: str | None = None) -> tuple[int, list[str
         key = lambda x: x.split(" ")[1][:12] if " " in x else x
         old = {(p, key(x)) for p in files for x in append_only_problems(root, b, p, main)}
         now = [(p, x) for p, x in now if (p, key(x)) not in old]
+        now += [(p, x) for p in files for x in byte_prefix_problems(root, b, c, p)]
     head = [f"APPEND-ONLY — {ref}" + (f" (yalnız {base}'e göre yeni)" if base else "")]
     if now:
         return 1, head + [x for _, x in now] + ["çıkış: 1"]

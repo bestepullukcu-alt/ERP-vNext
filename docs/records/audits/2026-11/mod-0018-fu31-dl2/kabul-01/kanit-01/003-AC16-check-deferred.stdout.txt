@@ -1,0 +1,11 @@
+pack sha256 at HEAD: 07db37117210ccad6c4525341a5766163cfd5c7cda350b429562d0923e219c35
+PACK-APPROVAL v1 — execution/domains/platform-shared-services/module-packs/MOD-0018-FU31-warehouse-outbound-shipment-read-viewer-exclusion.md @ HEAD · dal onayı okuması (S-115)
+hesaplanan risk: HIGH
+  - ilk onay — paketin onaylı bir önceki sürümü yok
+inceleme (CT-APR-02): gerekli — onaylı önceki sürüm yok (ilk onay ya da iptal sonrası)
+  - başka sürümlere 3 inceleme (UYGUN DEĞİL: 0) — bu sürüm için sayılmaz
+  - dal onayı (S-115): 1 inceleme satırı henüz main'de değil — insan adımı modül PR'ında ölçülür
+  - bu sürüm için 1 inceleme: claude KOŞULLU
+insan adımı: beklemede — modül PR'ı başka bir kişi tarafından birleştirilince ölçülür (dal onayı, S-115)
+sonuç: onaylı — HIGH · onaylayan GMG-ERP · 2026-11-16 · dal onayı: insan adımı beklemede, modül PR'ında ölçülür (S-115)
+çıkış: 0

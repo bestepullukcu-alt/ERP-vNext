@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Diten.Web.Models.Procurement.InvoiceMatch;
+using Diten.Web.Views.Procurement.InvoiceMatch;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
@@ -29,6 +30,11 @@ public sealed class InvoiceMatchController : Controller
 {
     private const string ViewRoot = "~/Views/Procurement/InvoiceMatch";
 
+    // WP-PROC-COMMON-01 DL-2: ViewData key the Edit / Details views read when the record could not be shown.
+    internal const string RecordStateKey = "RecordState";
+
+    private enum RecordState { Found, NotFound, Forbidden, Failed }
+
     // InvoiceStatus enum ordinals (Invoice.cs). Enums serialize numerically (no JsonStringEnumConverter on
     // the service) → map ordinals to canonical contract names. ASSUMPTION-P2P-FE-03.
     private static readonly string[] InvoiceStatusNames =
@@ -39,9 +45,28 @@ public sealed class InvoiceMatchController : Controller
         ["QtyMismatch", "PriceMismatch", "AmountMismatch", "NoReceipt", "NoPo", "DuplicateInvoice", "CurrencyMismatch"];
     private static readonly string[] ExceptionStatusNames = ["Open", "Resolved"];
 
+    // Procurement invoice-match error codes (Response.Fail) → page resource keys. Codes are never shown raw;
+    // an unmapped code or a non-JSON body falls back to the shared GatewayError text.
+    private static readonly Dictionary<string, string> ErrorCodeKeys = new(StringComparer.Ordinal)
+    {
+        ["VALIDATION_FAILED"] = "ErrorValidationFailed",
+        ["LINE_AMOUNT_MISMATCH"] = "ErrorLineAmountMismatch",
+        ["UNKNOWN_REFERENCE"] = "ErrorUnknownReference",
+        ["CURRENCY_MISMATCH"] = "ErrorCurrencyMismatch",
+        ["DUPLICATE_INVOICE"] = "ErrorDuplicateInvoice",
+        ["INVALID_STATE"] = "ErrorInvalidState",
+        ["NOT_FOUND"] = "ErrorNotFound",
+        // WP-PROC-COMMON-01 DL-1 (MOD-0140 DL-6 code; mapped by its string — no compile-time link to the service constant)
+        ["SUPPLIER_NOT_TRANSACTABLE"] = "ErrorSupplierNotTransactable",
+        // MOD-0143 DL-7 (D-03, AC-X10 / H-5, J-2, AC-X13)
+        ["INVOICE_SELF_RESOLUTION_FORBIDDEN"] = "ErrorSelfResolutionForbidden",
+        ["PO_NOT_INVOICEABLE"] = "ErrorPoNotInvoiceable"
+    };
+
     private readonly HttpClient _httpClient;
     private readonly string _gatewayUrl;
     private readonly IStringLocalizer<SharedResource> _sharedLocalizer;
+    private readonly IStringLocalizer<InvoiceMatchIndex> _localizer;
     private readonly ILogger<InvoiceMatchController> _logger;
     private readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web)
     {
@@ -52,12 +77,14 @@ public sealed class InvoiceMatchController : Controller
         HttpClient httpClient,
         IConfiguration configuration,
         IStringLocalizer<SharedResource> sharedLocalizer,
+        IStringLocalizer<InvoiceMatchIndex> localizer,
         ILogger<InvoiceMatchController> logger)
     {
         _httpClient = httpClient;
         _gatewayUrl = configuration["GatewayUrl"]
             ?? throw new InvalidOperationException("GatewayUrl configuration is required.");
         _sharedLocalizer = sharedLocalizer;
+        _localizer = localizer;
         _logger = logger;
     }
 
@@ -101,24 +128,14 @@ public sealed class InvoiceMatchController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Invoice capture failed.");
-            AddGatewayErrorsToModelState(BuildExceptionErrors(ex));
+            ModelState.AddModelError(string.Empty, _sharedLocalizer["GatewayError"].Value);
         }
 
         return View($"{ViewRoot}/Create.cshtml", model);
     }
 
     [HttpGet("Edit/{id}")]
-    public async Task<IActionResult> Edit(string id)
-    {
-        var model = await LoadEditModelAsync(id);
-        if (model is null)
-        {
-            TempData["ErrorMessage"] = _sharedLocalizer["GatewayError"].Value;
-            return RedirectToAction(nameof(Index));
-        }
-
-        return View($"{ViewRoot}/Edit.cshtml", model);
-    }
+    public Task<IActionResult> Edit(string id) => RecordPageAsync("Edit", id);
 
     // The MATCH contract exposes no update endpoint (capture + match + resolve only; an invoice is corrected by
     // re-matching or resolving an exception, not by an edit). We do NOT fabricate a gateway update call
@@ -135,20 +152,10 @@ public sealed class InvoiceMatchController : Controller
     }
 
     [HttpGet("Details/{id}")]
-    public async Task<IActionResult> Details(string id)
-    {
-        var model = await LoadEditModelAsync(id);
-        if (model is null)
-        {
-            TempData["ErrorMessage"] = _sharedLocalizer["GatewayError"].Value;
-            return RedirectToAction(nameof(Index));
-        }
-
+    public Task<IActionResult> Details(string id) =>
         // Best-effort: surface the open exception (if any) for this invoice so Details can offer Resolve.
         // Uses the real GET /exceptions endpoint (no invention); failure leaves the Resolve action hidden.
-        await PopulateOpenExceptionAsync(model);
-        return View($"{ViewRoot}/Details.cshtml", model);
-    }
+        RecordPageAsync("Details", id, PopulateOpenExceptionAsync);
 
     [HttpGet("get/{id}")]
     public async Task<IActionResult> GetById(string id)
@@ -228,26 +235,61 @@ public sealed class InvoiceMatchController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Invoice-match lifecycle proxy failed for {Path}.", path);
-            return StatusCode(StatusCodes.Status502BadGateway, new { success = false, errors = new[] { ex.GetBaseException().Message } });
+            return StatusCode(StatusCodes.Status502BadGateway, new { success = false, errors = new[] { _sharedLocalizer["GatewayError"].Value } });
         }
     }
 
-    private async Task<InvoiceMatchEditViewModel?> LoadEditModelAsync(string id)
+    // WP-PROC-COMMON-01 DL-2 (MOD-0143 DL-3; AC-A2, UAS-001 §2): an unreadable record never sends the user back to the list.
+    // The page answers at the same address: a service 404 → "record not found" (HTTP 404); a service 403 → the
+    // access-denied face; any other failed read (5xx, non-JSON body, transport failure) → the general error text,
+    // never "not found". The view's permission gate stands in front of all three, so a user without the page
+    // permission sees only the access-denied face and the record's existence does not leak.
+    private async Task<IActionResult> RecordPageAsync(string page, string id, Func<InvoiceMatchEditViewModel, Task>? enrich = null)
     {
-        var invoice = await LoadInvoiceAsync(id);
-        return invoice is null ? null : ToEditModel(invoice);
+        var (record, state) = await ReadInvoiceAsync(id);
+        if (record is not null)
+        {
+            var model = ToEditModel(record);
+            if (enrich is not null)
+                await enrich(model);
+            return View($"{ViewRoot}/{page}.cshtml", model);
+        }
+
+        ViewData[RecordStateKey] = state.ToString();
+        Response.StatusCode = state switch
+        {
+            RecordState.NotFound => StatusCodes.Status404NotFound,
+            RecordState.Failed => StatusCodes.Status502BadGateway,
+            _ => StatusCodes.Status200OK
+        };
+        return View($"{ViewRoot}/{page}.cshtml", new InvoiceMatchEditViewModel());
     }
 
-    private async Task<InvoiceResponseApiModel?> LoadInvoiceAsync(string id)
+    private async Task<InvoiceResponseApiModel?> LoadInvoiceAsync(string id) => (await ReadInvoiceAsync(id)).Record;
+
+    private async Task<(InvoiceResponseApiModel? Record, RecordState State)> ReadInvoiceAsync(string id)
     {
         if (!AddAuthHeaders())
-            return null;
+            return (null, RecordState.Failed);
 
-        var response = await _httpClient.GetAsync($"{_gatewayUrl}/api/invoice-match/invoices/{Uri.EscapeDataString(id)}");
-        if (!response.IsSuccessStatusCode)
-            return null;
+        try
+        {
+            var response = await _httpClient.GetAsync($"{_gatewayUrl}/api/invoice-match/invoices/{Uri.EscapeDataString(id)}");
+            if (response.StatusCode == HttpStatusCode.NotFound)
+                return (null, RecordState.NotFound);
+            if (response.StatusCode == HttpStatusCode.Forbidden)
+                return (null, RecordState.Forbidden);
+            if (!response.IsSuccessStatusCode)
+                return (null, RecordState.Failed);
 
-        return await ReadDataAsync<InvoiceResponseApiModel>(response);
+            var record = await ReadDataAsync<InvoiceResponseApiModel>(response);
+            return record is null ? (null, RecordState.Failed) : (record, RecordState.Found);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Invoice read failed for {Id}.", id);
+            return (null, RecordState.Failed);
+        }
     }
 
     private async Task PopulateOpenExceptionAsync(InvoiceMatchEditViewModel model)
@@ -354,31 +396,34 @@ public sealed class InvoiceMatchController : Controller
             ModelState.AddModelError(string.Empty, error);
     }
 
-    private List<string> BuildExceptionErrors(Exception ex)
-    {
-        var message = ex.GetBaseException().Message;
-        if (string.IsNullOrWhiteSpace(message))
-            message = _sharedLocalizer["GatewayError"].Value;
-
-        return [message];
-    }
+    private string LocalizeErrorCode(string code) =>
+        ErrorCodeKeys.TryGetValue(code.Trim(), out var key) ? _localizer[key].Value : _sharedLocalizer["GatewayError"].Value;
 
     private async Task<List<string>> ExtractGatewayErrorsAsync(HttpResponseMessage response)
     {
         if (response.StatusCode == HttpStatusCode.Unauthorized)
             return [_sharedLocalizer["Unauthorized"].Value];
 
+        List<string>? codes = null;
         try
         {
             var payload = await response.Content.ReadFromJsonAsync<GatewayResponse<object>>(_jsonOptions);
-            var errors = payload?.Errors?.Where(e => !string.IsNullOrWhiteSpace(e)).ToList();
-            if (errors?.Count > 0)
-                return errors;
+            codes = payload?.Errors?.Where(e => !string.IsNullOrWhiteSpace(e)).Select(e => e.Trim()).ToList();
         }
         catch { }
 
-        var raw = await response.Content.ReadAsStringAsync();
-        return [string.IsNullOrWhiteSpace(raw) ? _sharedLocalizer["GatewayError"].Value : raw];
+        // MOD-0143 DL-7 (AC-X10): a mapped code is read before the status code — a 403 that names a business rule
+        // (segregation of duties) shows that rule's text; any other 403 stays "access denied".
+        if (response.StatusCode == HttpStatusCode.Forbidden)
+        {
+            var mapped = codes?.Where(ErrorCodeKeys.ContainsKey).Select(LocalizeErrorCode).Distinct().ToList();
+            return mapped?.Count > 0 ? mapped : [_sharedLocalizer["AccessDenied"].Value];
+        }
+
+        if (codes?.Count > 0)
+            return codes.Select(LocalizeErrorCode).Distinct().ToList();
+
+        return [_sharedLocalizer["GatewayError"].Value];
     }
 
     private void SetIdempotencyKey()

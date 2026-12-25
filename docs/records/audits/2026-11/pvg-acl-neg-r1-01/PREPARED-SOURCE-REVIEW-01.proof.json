@@ -1,0 +1,527 @@
+{
+  "document": "ACL-NEG-R1-PREPARED-SOURCE-REVIEW-01",
+  "scope": "Independent frozen implementation source review only",
+  "WP": "WP-0230-DL12-ACL-NEG-01-R1",
+  "reviewer": "/root/pvg_acl_neg_r1_source_recovery_review_01",
+  "author": "/root/pvg_acl_neg_r1_preparation_recovery_01",
+  "requested": "gpt-6.2-astra/high",
+  "actual_model_effort": "unknown",
+  "verdict": "UYGUN DEĞİL",
+  "counts": {
+    "critical": 2,
+    "other_blockers": 3,
+    "total_blocking_open": 5,
+    "all_open": 5
+  },
+  "G": "c7d550e0d70c790dec042a941f66d596200f302c",
+  "F": "c97efc9b3683f90dfa09650f9be875deb9b26cfc",
+  "root_journal": "275717460b78af1c20320a057de701f42b0561d2",
+  "prompt_commit": "c8bb6b37bbcf9cb110f7d024db42f0f069165551",
+  "preparation_go_commit": "84bb487053ce81b27f3f692231d9593682340806",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "critical",
+      "file": "run_matrix.py",
+      "lines": [
+        49,
+        51,
+        322,
+        325,
+        326,
+        410,
+        423
+      ],
+      "title": "Manifest özeti boşken yürütücü doğrulamayı atlıyor",
+      "evidence": "325. satırda boş dizge her karar metninde bulunur. 326. satırın çağırdığı read_json, 51. satırda özeti yalnız doluysa karşılaştırır. Diğer pinleri aynı, hazırlanmış manifest bağı farklı bir Root kararı ve boş manifest özeti birlikte yürütücünün karar kontrolünden geçebilir. Altı dosyanın yerel manifestle eşliği bunları Root kararına bağlamaz. Sürüm sorgusu ve ilk scratch kaynak yazımı, gözlemcinin kendi karar denetiminden önce gerçekleşir."
+    },
+    {
+      "id": "F2",
+      "severity": "critical",
+      "file": "run_matrix.py; observe-case.ps1",
+      "lines": [
+        "run_matrix.py:319–326",
+        "observe-case.ps1:16–24"
+      ],
+      "title": "Kararın olumlu mu olumsuz mu olduğu ayrıştırılmıyor",
+      "evidence": "İki giriş de sabit yolu, sağlanan karar özetini, statü/faz satırlarını ve metindeki bağımsız alt dizeleri arar. Aynı kimlik ve pinleri içeren kararda “MEASUREMENT GO withheld” yazması bu koşulları sağlar. Böyle bir kararı gözlemlemedim. Kaynak, verilmiş bir onayla açık bir ret arasındaki farkı zorlamıyor. Gözlemci ayrıca özeti 18. satırda alıp kararı 19. satırda ayrı okumada çözümlüyor. İki okuma arasında baytlar değişirse incelenen içerikle ölçülen özet de ayrışır."
+    },
+    {
+      "id": "F3",
+      "severity": "blocker",
+      "file": "observe-case.ps1",
+      "lines": [
+        49,
+        51,
+        68,
+        71,
+        78,
+        103,
+        250,
+        288,
+        291,
+        303,
+        332,
+        397,
+        427,
+        430,
+        433,
+        436,
+        446
+      ],
+      "title": "İlk kimlik olayında bilinen satır ve çağrı bağlamı kaybolabiliyor",
+      "evidence": "Son CIM satırı aynı sahipli sürecin hâlâ mevcut olduğunu gösterirse 433. satır absence=false yapar, 436 ise Gap fonksiyonuna yalnız metin verir. Başka hata yoksa ilk kalıcı ErrorRecord 51 ve 71–78 yoluyla context=null saklar. O sırada alınmış satır, tam anahtar, eksik alan listesi, aşama ve sorgu bilgisi vardır. 288/291 de edinilmiş sıraları bağlamsız bildirir. 303 ve 430 sorguları atarsa dış catch, eldeki beklenen kimliği/callsite bilgisini iletmez. Listener/STOP hedefli sorguları 303 ve 332 bağımsız sorgular olduğu halde Identity-Context önceki genel poll zamanını ve sıra numarasını kullanır. Ayrı olay satırları aynı kaydı tekil ve kalıcı olarak bağlamaz. STOP yine oluşur."
+    },
+    {
+      "id": "F4",
+      "severity": "blocker",
+      "file": "observe-case.ps1",
+      "lines": [
+        251,
+        252,
+        258,
+        264,
+        267,
+        283,
+        284,
+        285
+      ],
+      "title": "Tek taramadaki çelişen PID satırı sessizce ezilebilir",
+      "evidence": "252. satır aynı sayısal PID için son satırı saklar. Önce farklı CreationDate, sonra bilinen tuple ile eşleşen satır döndüğünde sahipli-tuple yenilemesi yalnız sonuncuyu okur. Alt süreç taraması zaten sahipli PID için iki ham satırı da geçer. Hiçbir gap veya ilk hata yazılmadan bilinen bir kimlik çelişkisi kaybolabilir. Bu, giriş dizisi için statik karşı örnektir. Tarihsel Windows sağlayıcısının böyle satırlar döndürdüğü iddia edilmiyor."
+    },
+    {
+      "id": "F5",
+      "severity": "blocker",
+      "file": "run_matrix.py",
+      "lines": [
+        507,
+        508,
+        510,
+        511,
+        512,
+        513,
+        516,
+        518
+      ],
+      "title": "Yürütücünün ilk üst düzey hatası kaynak hashinden sonra kalıcılaşıyor",
+      "evidence": "Çalışma aşamasındaki bir doğrulama ilk kez hata verirse traceback 508. satırda bellekte tutulur. 511 önce dosyanın stat/RAW/LF hashlerini okur, 513 sonra FIRST-UNEXPECTED-STOP.json dosyasını açar. Normal bir okuma exception’ı yakalanır ve ilk metin korunur. Ancak hash okuması tamamlanmadan kesinti gerçekleşirse bu üst düzey hatanın kalıcı ilk kaydı yoktur. Bu sıra SOURCE02’den devralınmıştır. Komut yakalama fonksiyonunun ayrı erken kaydı ve PowerShell ErrorRecord akışı bu üst düzey doğrulama hatasını kapsamaz."
+    }
+  ],
+  "verification": {
+    "snapshot_utc": "2026-11-30T14:29:53.999251+04:00",
+    "frozen_zip": {
+      "bytes": 187107,
+      "sha256": "3747eb5fe61b9a8e0ef04651f34d46d45df22563f001ac4045f956a7aaa5460e"
+    },
+    "archive_payloads": [
+      {
+        "path": "run_matrix.py",
+        "bytes": 40763,
+        "sha256": "f47c2baecd28d73c6f9bdf6d76caebd776d42b8a155796440c34e32682b69dbb",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "observe-case.ps1",
+        "bytes": 42074,
+        "sha256": "2852a3e4e516cb270c16c8fe99dddf67228983125d986fb7a334e80568cf383c",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "portable_metadata.py",
+        "bytes": 13339,
+        "sha256": "f08ac450cd5986f44d67fe269b80e61104739d2a7cd7408767353dff8aa35634",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "INPUT-READ-MANIFEST-01.json",
+        "bytes": 73350,
+        "sha256": "c7698113f9d17e7f4b0ee607d9d484e9fd2b01365032c419df2103c540aed7e1",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "LINKED-EVIDENCE-READ-01.json",
+        "bytes": 188068,
+        "sha256": "85dcfdb0059ec9ec48ac6df461e7a9508e6088585aa4ab6ea381a809f04a3079",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "R1-PREPARATION-INPUTS-01.json",
+        "bytes": 60387,
+        "sha256": "cca69a194c2434bfaf4bcea2ae3be2d7fefc18f7447aa608be18c524a7530dea",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "SOURCE02-TO-R1-FULL-01.diff",
+        "bytes": 51689,
+        "sha256": "5d17bfeff7f75cbad2892e2a22afe8d3046e59506abfd5c2726e2473d801b703",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "R1-SOURCE-AST-IMPORTS-01.json",
+        "bytes": 20217,
+        "sha256": "a492f97a891a546e0061112f9d6c96bed5930b0e8622e0a5e6015be4df3a5d56",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "PREPARED-SOURCE-MANIFEST-R1-01.json",
+        "bytes": 12821,
+        "sha256": "113ad6ad279396ffae3aff5f8052c9b6afe9dbb571a94a87962c597f4de964ee",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "AUTHOR-HANDOFF-R1-PREPARATION-01.md",
+        "bytes": 2278,
+        "sha256": "ef865ab140fa8cbf00b2c2b11e6190c98690203173a646394fdcd690fe289ad9",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "source02-originals/run_matrix.py",
+        "bytes": 36680,
+        "sha256": "bfcb031eaf55017868ea189fcb0403b777e785eda623234eea6b8b64d613acb3",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "source02-originals/observe-case.ps1",
+        "bytes": 24536,
+        "sha256": "8e4ad1c462db9b67d37ea5baf324dc33aa64b60475b90719837b6f84e9b17d91",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "source02-originals/portable_metadata.py",
+        "bytes": 13339,
+        "sha256": "f08ac450cd5986f44d67fe269b80e61104739d2a7cd7408767353dff8aa35634",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "preparation-recovery-20261130T101703288225Z/RECOVERY-MANIFEST.json",
+        "bytes": 1342,
+        "sha256": "3e72d8b81296aa4c6671dd381f86708c89624b71c8b92eec66486be27c887a70",
+        "disk_byte_equal": true
+      },
+      {
+        "path": "preparation-recovery-20261130T101703288225Z/INTERRUPTED-SOURCE-RAW.zip",
+        "bytes": 60118,
+        "sha256": "cb4e6d8ed70282c5b91344e4d22ae7fb6778424fbc6223ef334ec7c9491fc876",
+        "disk_byte_equal": true
+      }
+    ],
+    "sealed_files_verified": true,
+    "source02_matched_historical_zip": {
+      "run_matrix.py": true,
+      "observe-case.ps1": true,
+      "portable_metadata.py": true
+    },
+    "recomputed_complete_diff": {
+      "bytes": 51689,
+      "sha256": "5d17bfeff7f75cbad2892e2a22afe8d3046e59506abfd5c2726e2473d801b703",
+      "byte_equal": true
+    },
+    "run_matrix.py": {
+      "semantic_source_line_count": 541,
+      "imports": [
+        [
+          6,
+          "import argparse"
+        ],
+        [
+          7,
+          "import datetime"
+        ],
+        [
+          8,
+          "import difflib"
+        ],
+        [
+          9,
+          "import hashlib"
+        ],
+        [
+          10,
+          "import json"
+        ],
+        [
+          11,
+          "import os"
+        ],
+        [
+          12,
+          "from pathlib import Path"
+        ],
+        [
+          13,
+          "import re"
+        ],
+        [
+          14,
+          "import shutil"
+        ],
+        [
+          15,
+          "import stat"
+        ],
+        [
+          16,
+          "import subprocess"
+        ],
+        [
+          17,
+          "import time"
+        ],
+        [
+          18,
+          "import traceback"
+        ],
+        [
+          19,
+          "import xml.etree.ElementTree as ET"
+        ],
+        [
+          21,
+          "from portable_metadata import inspect_build"
+        ]
+      ],
+      "changed_top_level_functions_or_classes": [
+        "main",
+        "ancestors"
+      ]
+    },
+    "portable_metadata.py": {
+      "semantic_source_line_count": 283,
+      "imports": [
+        [
+          2,
+          "import hashlib"
+        ],
+        [
+          3,
+          "import struct"
+        ],
+        [
+          4,
+          "import uuid"
+        ],
+        [
+          5,
+          "from pathlib import Path"
+        ]
+      ],
+      "changed_top_level_functions_or_classes": []
+    },
+    "observe-case.ps1": {
+      "source_lines": 489,
+      "author_AST_sections": [
+        "callSites",
+        "errors",
+        "commands",
+        "methods",
+        "PSVersion",
+        "tokens",
+        "functions",
+        "kind",
+        "sourceSHA256",
+        "types"
+      ]
+    },
+    "interrupted_files": [
+      "observe-case.ps1",
+      "run_matrix.py",
+      "portable_metadata.py",
+      "INPUT-READ-MANIFEST-01.json",
+      "LINKED-EVIDENCE-READ-01.json"
+    ],
+    "historical_manifest_verified": 107,
+    "source44": {
+      "raw_sha_zip": "439bac5d4e6dae4ca1758ae6da8521c59e2724663dcb567d68a1792c36e93ee5",
+      "pack_digest": "102ace4faf1530a62e65d70c4576b79179927f404f59d83f7ad9310cc19d8b30",
+      "count": 44,
+      "all_canonical_checksums_equal_high_members": true,
+      "blob_identity_all_equal": true
+    },
+    "ten_phase_inputs": [
+      {
+        "name": "WP-0230-DL12-ACL-NEG-01-R1-v1.3.md",
+        "bytes": 43031,
+        "sha256": "39126ed975baa417d249494922c6f2b8b1f158f4906662ec4970fe9c629dcd76",
+        "raw_match": true
+      },
+      {
+        "name": "PREPARATION-GO-01.md",
+        "bytes": 6428,
+        "sha256": "c1a65926e3a90248090d9b2f16f0ece3d51f4bcd4af4a2dcfba70c9ef6945c7a",
+        "raw_match": true
+      },
+      {
+        "name": "ACL-NEG-R1-PROMPT-HIGH-REVIEW-02.proof.json",
+        "bytes": 282256,
+        "sha256": "61e5c3de0f645efab06030f6c3ae4efe6f24f8369081b916a25542d7ddcf4e64",
+        "raw_match": true
+      },
+      {
+        "name": "ACL-NEG-R1-HIGH-REVIEW-BUNDLE-02.zip",
+        "bytes": 7038283,
+        "sha256": "1c81845a9d32aa08c0fe5a9852d3edfb4c59c5904ff84ae37a38d8b7391fbc4b",
+        "raw_match": true
+      },
+      {
+        "name": "PROMPT-HIGH-REVIEW-02.md",
+        "bytes": 30971,
+        "sha256": "fd9b09f47bde283797693d087016228db6da07b3161f78035de9d66c0f5e2d6c",
+        "raw_match": true
+      },
+      {
+        "name": "CHECK-02-CONTROL-RAW-01.zip",
+        "bytes": 40638,
+        "sha256": "af851cad2a01915cdf5f6ab2e8cb77993146e453acbcfab263efd90d5681a645",
+        "raw_match": true
+      },
+      {
+        "name": "ACL-NEG-R1-EXECUTION-MATRIX-01.json",
+        "bytes": 72146,
+        "sha256": "0be307caa613f0a3617590118400671f2971eeae0504d5a7b4dba84ba41a10d9",
+        "raw_match": true
+      },
+      {
+        "name": "ACL-NEG-R1-INDEPENDENT-INPUT-REVIEW-01.json",
+        "bytes": 1986677,
+        "sha256": "485f54bb99c8220a51946afba4bb262bcf1a69543c7073babc03c1be98902660",
+        "raw_match": true
+      },
+      {
+        "name": "ACL-NEG-R1-ROOT-SCRATCH-INPUTS-01.json",
+        "bytes": 1359042,
+        "sha256": "15ff0eba4aa66d145efcb607c3f6a0e30c1a57394f754bd803c75f625e6415d7",
+        "raw_match": true
+      },
+      {
+        "name": "ACL-NEG-R1-NATIVE-API-FEASIBILITY-ROOT-01.md",
+        "bytes": 3639,
+        "sha256": "ce061518c9144354f9a2876ea1111eff71a1d30b2adf9adf88b4ce0641f7c3cc",
+        "raw_match": true
+      }
+    ],
+    "matrix": [
+      {
+        "case": "NEG01",
+        "target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+        "assertion": "Assert.DoesNotContain(\"--nounixsocket\", windowsArguments);",
+        "only_expected_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+        "fixture": "0",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "trx_classifier_actual_path_both": true
+      },
+      {
+        "case": "NEG02",
+        "target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+        "assertion": "Assert.Contains(\"--nounixsocket\", unixArguments);",
+        "only_expected_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+        "fixture": "0",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "trx_classifier_actual_path_both": true
+      },
+      {
+        "case": "NEG03",
+        "target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+        "assertion": "Assert.Throws<InvalidOperationException>(() => PvgMongoTestHarness.ResolveBinary(\"mongod\", _ => true));",
+        "only_expected_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+        "fixture": "0",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "trx_classifier_actual_path_both": true
+      },
+      {
+        "case": "NEG04",
+        "target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+        "assertion": "Assert.Throws<InvalidOperationException>(() => PvgMongoTestHarness.ResolveAddressPort(\"mongodb://127.0.0.1:27017\"));",
+        "only_expected_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+        "fixture": "0",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "trx_classifier_actual_path_both": true
+      },
+      {
+        "case": "NEG05",
+        "target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+        "assertion": "Assert.Throws<UnauthorizedAccessException>(() => Directory.EnumerateFileSystemEntries(locked).ToArray());",
+        "only_expected_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "fixture": "actual own fixture positive create/delete/finalAbsent",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "trx_classifier_actual_path_both": true
+      },
+      {
+        "case": "NEG06",
+        "target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+        "assertion": "var denied = Assert.Throws<UnauthorizedAccessException>(() => PvgConfigurationScanner.Scan(fixture.Root));",
+        "only_expected_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "fixture": "actual own fixture positive create/delete/finalAbsent",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "trx_classifier_actual_path_both": true
+      },
+      {
+        "case": "NEG07",
+        "target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+        "assertion": "Assert.Equal(beforeAcl, afterAcl);",
+        "only_expected_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "fixture": "actual own fixture positive create/delete/finalAbsent",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "trx_classifier_actual_path_both": true
+      },
+      {
+        "case": "NEG08",
+        "target": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory",
+        "assertion": "Assert.True(\n                                (before.ControlFlags & ~autoInherited) == (after.ControlFlags & ~autoInherited) &&\n                                (!before.ControlFlags.HasFlag(autoInherited) || after.ControlFlags.HasFlag(autoInherited)),\n                                \"PVG_ACL_CONTROL_FLAGS_DIRECTION\");",
+        "only_expected_source": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "fixture": "actual own fixture positive create/delete/finalAbsent",
+        "mongo": 0,
+        "stages": [
+          "red",
+          "restore-green"
+        ],
+        "trx_classifier_actual_path_both": true
+      }
+    ]
+  },
+  "methods": [
+    "All 489 PowerShell, 541 runner and 283 metadata parser lines inspected as text. No bundled source imported or executed.",
+    "All 15 package members compared byte-for-byte to disk. All 3 original source streams compared to historical HIGH ZIP members. Recomputed full old-to-new diff including unchanged parser. Python standard library AST parsed as data. PowerShell command/method/type/function inventory from sealed author receipt cross-read against source.",
+    "Full 200-line v1.3 read. Historical ZIP 108 members, 107 manifest payloads verified. All 44 canonical source hashes and Git-blob references cross-checked. Exact matrix/spec for eight cases inspected.",
+    "Actor requested and actual model fields separated; preparer is a different agent. No live provider queries, framework checks, SDK, test, classifier, public network or new gate run during independent review."
+  ],
+  "limits": [
+    "No current on-disk scratch x8/source 546 or package-cache remeasurement. Root dated observations bound separately. No remote freshness claim. Historical unrelated megadocument semantics are partial.",
+    "The absence of an exit/creation race on a particular machine is not established. PowerShell runtime, actual CLR, Win32 provider uniqueness, PID/FSW timing and success of fsync, native getters or disposal are unmeasured. Preread validated historical raw proof and the full original author-run F-only fact is carried through input evidence.",
+    "No new R1 RED or restore-GREEN pair. No MEASUREMENT GO, E2 integration, E4 live use, acceptance or publication decided here."
+  ],
+  "status": {
+    "runtime_executed": false,
+    "repository_writes": false,
+    "packet_changed": false,
+    "new_measurement_pairs": 0,
+    "source_closure": false
+  }
+}

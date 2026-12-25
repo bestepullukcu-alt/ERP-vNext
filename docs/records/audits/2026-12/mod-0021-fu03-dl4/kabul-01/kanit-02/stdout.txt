@@ -1,0 +1,13 @@
+001-head: geçti
+002-inv-full: geçti
+003-ac71-1: geçti
+004-ac71-2: geçti
+005-ac71-3: geçti
+006-ac71-4: geçti
+007-ac71-5: geçti
+008-ac71-6: geçti
+009-ac71-7: geçti
+010-ac71-8: geçti
+011-ac71-9: geçti
+012-ac71-10: geçti
+{"results": [["001-head", true], ["002-inv-full", true], ["003-ac71-1", true], ["004-ac71-2", true], ["005-ac71-3", true], ["006-ac71-4", true], ["007-ac71-5", true], ["008-ac71-6", true], ["009-ac71-7", true], ["010-ac71-8", true], ["011-ac71-9", true], ["012-ac71-10", true]]}

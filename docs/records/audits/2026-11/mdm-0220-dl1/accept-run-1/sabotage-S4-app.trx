@@ -1,0 +1,976 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="1ab9a299-ae90-40a3-af18-331842965dc2" name="@192 2026-12-02 10:12:55" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-02T10:12:55.4375200+03:00" queuing="2026-12-02T10:12:55.4375200+03:00" start="2026-12-02T10:12:54.3888070+03:00" finish="2026-12-02T10:13:04.7524230+03:00" />
+  <TestSettings name="default" id="d944277a-01ec-4d71-9aa6-816816bdf79d">
+    <Deployment runDeploymentRoot="_192_2026-12-02_10_12_55" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="38efe8d8-c497-4190-abcc-bf6b569f8da7" testId="8f928857-5c29-8bdf-54a9-2d31ce7c20c0" testName="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Non_active_legal_entity_fails_closed(lifecycleStatus: Draft)" computerName="192" duration="00:00:00.0023914" startTime="2026-12-02T10:12:55.2847000+03:00" endTime="2026-12-02T10:12:55.2847000+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="38efe8d8-c497-4190-abcc-bf6b569f8da7" />
+    <UnitTestResult executionId="beef3acf-5e64-4fe4-a794-25c4dd96cfdd" testId="5bf8aa92-4ba5-be98-3bd3-1cc18e07b85c" testName="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Rejected, expected: &quot;REJECTED&quot;)" computerName="192" duration="00:00:00.0002294" startTime="2026-12-02T10:12:55.3888680+03:00" endTime="2026-12-02T10:12:55.3888680+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="beef3acf-5e64-4fe4-a794-25c4dd96cfdd">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "REJECTED"
+Actual:   "Rejected"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(LegalEntityApprovalStatus status, String expected) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityLookupApprovalStatusTests.cs:line 35
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1baeff6a-3058-41c5-9f39-bdf67b48b577" testId="ff199e26-2ae9-6270-5b3c-35084c96a27a" testName="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Missing_legal_entity_fails_closed" computerName="192" duration="00:00:00.0002840" startTime="2026-12-02T10:12:55.3904920+03:00" endTime="2026-12-02T10:12:55.3904920+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1baeff6a-3058-41c5-9f39-bdf67b48b577" />
+    <UnitTestResult executionId="cc76f5bc-7517-4ad5-9ca4-f1e25326bdd4" testId="47fed452-b528-d48b-a60d-dc5edc561d67" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft" computerName="192" duration="00:00:03.4673355" startTime="2026-12-02T10:12:58.8485900+03:00" endTime="2026-12-02T10:12:58.8485900+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cc76f5bc-7517-4ad5-9ca4-f1e25326bdd4">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "DRAFT"
+Actual:   "Draft"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillOneTimeTests.cs:line 43
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillOneTimeTests.cs:line 49
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="50d0472a-e023-4025-9c46-db4df58a82fd" testId="35ea02a8-3cf7-e3e4-9569-f556e25382ee" testName="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;Delete&quot;, expectedKey: &quot;mdm.legal-entities.delete&quot;)" computerName="192" duration="00:00:00.0022965" startTime="2026-12-02T10:12:55.4714330+03:00" endTime="2026-12-02T10:12:55.4714330+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="50d0472a-e023-4025-9c46-db4df58a82fd" />
+    <UnitTestResult executionId="4d70da3d-cb7e-4604-bab9-72a62b0ea238" testId="c99fd27a-a376-c7c0-89d4-0533c49f5817" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R04&quot;)" computerName="192" duration="00:00:00.5812580" startTime="2026-12-02T10:13:02.5833650+03:00" endTime="2026-12-02T10:13:02.5833650+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d70da3d-cb7e-4604-bab9-72a62b0ea238">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 60
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c0feca19-94b5-40b1-8f3a-69be539cb197" testId="3c14ffac-e493-a8af-4c2a-e9729b521aa8" testName="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;Create&quot;, expectedKey: &quot;mdm.legal-entities.create&quot;)" computerName="192" duration="00:00:00.0001265" startTime="2026-12-02T10:12:55.4715250+03:00" endTime="2026-12-02T10:12:55.4715250+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c0feca19-94b5-40b1-8f3a-69be539cb197" />
+    <UnitTestResult executionId="c9d058ec-2b38-4e88-b938-7e33c33dbccb" testId="497d0d92-510b-9608-02a2-b2bd0a198678" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Cross_tenant_command_before_the_run_is_not_applicable_and_changes_nothing" computerName="192" duration="00:00:02.9963788" startTime="2026-12-02T10:12:58.2682360+03:00" endTime="2026-12-02T10:12:58.2682360+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c9d058ec-2b38-4e88-b938-7e33c33dbccb" />
+    <UnitTestResult executionId="658eeaa2-689d-48af-a243-8413f9af8de1" testId="0c6883c8-90e8-f475-11a5-a0d77d076f53" testName="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;GetById&quot;, expectedKey: &quot;mdm.legal-entities.read&quot;)" computerName="192" duration="00:00:00.0000074" startTime="2026-12-02T10:12:55.4718860+03:00" endTime="2026-12-02T10:12:55.4718860+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="658eeaa2-689d-48af-a243-8413f9af8de1" />
+    <UnitTestResult executionId="6b5ff44b-4616-48e2-8aa2-fa82a4774ce7" testId="3eaa8d4c-6ae0-a080-5051-e0b0a8b84802" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: &quot;var mode = await backgroundScope.ResolveAsync(ct);&quot;···, reads: False)" computerName="192" duration="00:00:00.0001237" startTime="2026-12-02T10:12:55.3908680+03:00" endTime="2026-12-02T10:12:55.3908680+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6b5ff44b-4616-48e2-8aa2-fa82a4774ce7" />
+    <UnitTestResult executionId="5837b93b-d1db-4cb2-9b34-85034dc74316" testId="de74b7b1-9db1-a60e-a62a-4362249d5f94" testName="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: Suspended)" computerName="192" duration="00:00:00.0000040" startTime="2026-12-02T10:12:55.3891120+03:00" endTime="2026-12-02T10:12:55.3891120+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5837b93b-d1db-4cb2-9b34-85034dc74316" />
+    <UnitTestResult executionId="cf606c5c-f8ee-413c-903b-028270cdb26e" testId="5984bf6b-4fac-285c-9eff-50b8752b641f" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Without_transactions_nothing_is_written_and_the_start_stops" computerName="192" duration="00:00:00.0740905" startTime="2026-12-02T10:13:01.4964720+03:00" endTime="2026-12-02T10:13:01.4964730+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cf606c5c-f8ee-413c-903b-028270cdb26e" />
+    <UnitTestResult executionId="58a0826c-28ef-4364-ac33-d94b7b47eced" testId="f706a1cc-993c-52ed-badb-c1f0e76be14e" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.The_scope_hosted_services_are_registered_on_the_api_host" computerName="192" duration="00:00:00.0008984" startTime="2026-12-02T10:12:58.8408340+03:00" endTime="2026-12-02T10:12:58.8408340+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="58a0826c-28ef-4364-ac33-d94b7b47eced" />
+    <UnitTestResult executionId="080a4a44-8673-48e4-b2b6-69528d215b7a" testId="3353e4ca-1f6c-5e8c-d007-a5e80d3a7900" testName="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Bounded_batch_rejects_noncanonical_input_and_propagates_cancellation" computerName="192" duration="00:00:00.0020763" startTime="2026-12-02T10:12:55.3905620+03:00" endTime="2026-12-02T10:12:55.3905620+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="080a4a44-8673-48e4-b2b6-69528d215b7a" />
+    <UnitTestResult executionId="33f75176-d051-4cb4-9cdb-87d6efe11ff3" testId="da799217-8cef-b0ca-a44a-f19929d5d109" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer" computerName="192" duration="00:00:00.6521450" startTime="2026-12-02T10:13:01.1092240+03:00" endTime="2026-12-02T10:13:01.1092240+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="33f75176-d051-4cb4-9cdb-87d6efe11ff3" />
+    <UnitTestResult executionId="af9d33b6-866c-4382-833c-42bb767a9318" testId="4d5fb1a7-8f5a-1c0e-231c-cf7fbab3c170" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent" computerName="192" duration="00:00:01.5947437" startTime="2026-12-02T10:13:00.8138580+03:00" endTime="2026-12-02T10:13:00.8138580+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af9d33b6-866c-4382-833c-42bb767a9318" />
+    <UnitTestResult executionId="1cfca690-5f80-45f3-9d5d-aca8b36e570c" testId="0938f0f9-0214-1fb3-0482-7a476f2bb711" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Mutation_inventory_is_exactly_the_frozen_26_commands_and_has_no_unclassified_twenty_seventh_writer" computerName="192" duration="00:00:00.0037436" startTime="2026-12-02T10:12:55.3917300+03:00" endTime="2026-12-02T10:12:55.3917300+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1cfca690-5f80-45f3-9d5d-aca8b36e570c" />
+    <UnitTestResult executionId="52e637b5-92d6-4f72-9eba-de5b877a415a" testId="55354038-400b-420d-a277-1608660278d9" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Guarded_repository_contract_requires_exact_authority_lease_policy_and_expected_version" computerName="192" duration="00:00:00.0005475" startTime="2026-12-02T10:12:57.1840250+03:00" endTime="2026-12-02T10:12:57.1840250+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="52e637b5-92d6-4f72-9eba-de5b877a415a" />
+    <UnitTestResult executionId="1e77075e-e47c-42f5-b338-c4a6d2deb413" testId="214fb662-6083-5667-add4-fec4e521b622" testName="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: &quot;null&quot;)" computerName="192" duration="00:00:02.6813500" startTime="2026-12-02T10:12:57.9539670+03:00" endTime="2026-12-02T10:12:57.9539680+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1e77075e-e47c-42f5-b338-c4a6d2deb413">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs:line 78
+   at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs:line 78
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b8c6d584-c26d-457e-832e-85d3d1e730da" testId="254a46ad-ad65-37c3-6b79-0549e23cd617" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts" computerName="192" duration="00:00:00.7527345" startTime="2026-12-02T10:13:00.6941530+03:00" endTime="2026-12-02T10:13:00.6941530+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b8c6d584-c26d-457e-832e-85d3d1e730da" />
+    <UnitTestResult executionId="81a7aeb9-d556-4154-a799-68e17e421946" testId="8df53f72-11d3-5596-aba6-d100b04f7476" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Foreground_replace_authority_has_exactly_one_production_issuer_source" computerName="192" duration="00:00:00.0723335" startTime="2026-12-02T10:12:58.8398770+03:00" endTime="2026-12-02T10:12:58.8398770+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="81a7aeb9-d556-4154-a799-68e17e421946" />
+    <UnitTestResult executionId="767d36e9-6aed-4f23-87fc-f309e9beae35" testId="8d3581fe-d2e6-b9d7-5e09-fe3a6014b881" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Write_fence_behavior_is_registered_after_validation_and_before_audit_forwarding" computerName="192" duration="00:00:00.0001833" startTime="2026-12-02T10:12:57.1741820+03:00" endTime="2026-12-02T10:12:57.1741820+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="767d36e9-6aed-4f23-87fc-f309e9beae35" />
+    <UnitTestResult executionId="46184fdd-ce85-4939-8130-c59bbf902ac0" testId="765b397e-015d-d482-a2d8-b18f0d66c233" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.The_application_registration_resolves_a_debt_that_blocks_activation_and_cannot_be_emptied" computerName="192" duration="00:00:00.1099925" startTime="2026-12-02T10:12:58.7673980+03:00" endTime="2026-12-02T10:12:58.7673980+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="46184fdd-ce85-4939-8130-c59bbf902ac0" />
+    <UnitTestResult executionId="90a1cf44-9b6a-4128-b6eb-707c79a80c35" testId="aee6e434-e516-0d22-8b0e-10f5ff0bef56" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Verified_writer_authority_cannot_be_publicly_constructed_or_issued_by_a_caller" computerName="192" duration="00:00:00.0005661" startTime="2026-12-02T10:12:57.1834450+03:00" endTime="2026-12-02T10:12:57.1834450+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="90a1cf44-9b6a-4128-b6eb-707c79a80c35" />
+    <UnitTestResult executionId="0de26049-0712-4ab6-9002-7fc302fbc7e7" testId="59ab8224-f7b2-b066-a9c1-ebe10450d5f5" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes" computerName="192" duration="00:00:00.6170970" startTime="2026-12-02T10:13:01.3114790+03:00" endTime="2026-12-02T10:13:01.3114790+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0de26049-0712-4ab6-9002-7fc302fbc7e7" />
+    <UnitTestResult executionId="0cd063ed-37eb-43b4-93b8-38fadeb3c030" testId="8be23946-1f13-96ee-e104-17449b2fc80a" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: &quot;var s = sp.GetRequiredService&lt;ProductIdentityBackg&quot;···, reads: True)" computerName="192" duration="00:00:00.0000060" startTime="2026-12-02T10:12:55.3916040+03:00" endTime="2026-12-02T10:12:55.3916040+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0cd063ed-37eb-43b4-93b8-38fadeb3c030" />
+    <UnitTestResult executionId="e6463c03-da00-47df-9412-9e658a27cf8d" testId="71d5f20e-1de5-b54e-5bee-ff367f09e20d" testName="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: Archived)" computerName="192" duration="00:00:00.0000061" startTime="2026-12-02T10:12:55.3890960+03:00" endTime="2026-12-02T10:12:55.3890960+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6463c03-da00-47df-9412-9e658a27cf8d" />
+    <UnitTestResult executionId="bb82136e-b975-4175-8677-686d9a326cc1" testId="ceef12ce-a9e9-cd0f-8642-9b6ddb770bdd" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R10&quot;)" computerName="192" duration="00:00:00.8644396" startTime="2026-12-02T10:13:00.3456540+03:00" endTime="2026-12-02T10:13:00.3456540+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb82136e-b975-4175-8677-686d9a326cc1">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 60
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d2488088-feed-4157-ba76-4c855fd43a1a" testId="af39d2eb-3c0f-87ee-d116-e9ce00eb4a05" testName="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;Activate&quot;, expectedKey: &quot;mdm.legal-entities.update&quot;)" computerName="192" duration="00:00:00.0000085" startTime="2026-12-02T10:12:55.4718070+03:00" endTime="2026-12-02T10:12:55.4718070+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d2488088-feed-4157-ba76-4c855fd43a1a" />
+    <UnitTestResult executionId="287ca503-8b2f-42ea-813b-95ca99c49a8b" testId="60b99671-7b26-a6cd-40c9-140faf51837c" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R09&quot;)" computerName="192" duration="00:00:00.3864149" startTime="2026-12-02T10:13:04.3052540+03:00" endTime="2026-12-02T10:13:04.3052540+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="287ca503-8b2f-42ea-813b-95ca99c49a8b" />
+    <UnitTestResult executionId="4e4bf5f3-15e4-4f92-8efd-e09caa0b22d5" testId="2cd873d2-8681-5c04-d9bb-cdf116c0b05d" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R06&quot;)" computerName="192" duration="00:00:00.4759737" startTime="2026-12-02T10:13:03.4352850+03:00" endTime="2026-12-02T10:13:03.4352850+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4e4bf5f3-15e4-4f92-8efd-e09caa0b22d5">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 60
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f81f8964-8bdb-4b11-a338-62eccb7e1a82" testId="6bae81b7-0a24-e82e-899a-a894b5d38366" testName="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Soft_deleted_legal_entity_fails_closed" computerName="192" duration="00:00:00.0004262" startTime="2026-12-02T10:12:55.3904240+03:00" endTime="2026-12-02T10:12:55.3904240+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f81f8964-8bdb-4b11-a338-62eccb7e1a82" />
+    <UnitTestResult executionId="0be81789-d296-4651-9144-89d085418953" testId="752654b8-48d4-9aa0-5e54-b80bf288dc3a" testName="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: Draft)" computerName="192" duration="00:00:00.0001737" startTime="2026-12-02T10:12:55.3890610+03:00" endTime="2026-12-02T10:12:55.3890610+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0be81789-d296-4651-9144-89d085418953" />
+    <UnitTestResult executionId="344ada0d-e353-4f3c-801e-b5bf26ba6b71" testId="bccaab62-b36d-32c7-0b7c-0c0fd5c082f6" testName="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: &quot;DRAFT&quot;)" computerName="192" duration="00:00:00.0256052" startTime="2026-12-02T10:12:57.9798820+03:00" endTime="2026-12-02T10:12:57.9798830+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="344ada0d-e353-4f3c-801e-b5bf26ba6b71">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs:line 78
+   at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs:line 78
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a15e9d5f-a568-46e1-9592-7f0e53df70fa" testId="acd901a2-889d-c5c3-9843-b6a052ada826" testName="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.In_memory_empty_batch_honors_pre_cancelled_token" computerName="192" duration="00:00:00.0026398" startTime="2026-12-02T10:12:55.3903550+03:00" endTime="2026-12-02T10:12:55.3903550+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a15e9d5f-a568-46e1-9592-7f0e53df70fa" />
+    <UnitTestResult executionId="3cd4c2fe-19bb-4611-8ced-6290343a6593" testId="79feaa67-a821-38cd-171a-e6f861782c61" testName="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: InReview)" computerName="192" duration="00:00:00.0000110" startTime="2026-12-02T10:12:55.3890780+03:00" endTime="2026-12-02T10:12:55.3890780+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3cd4c2fe-19bb-4611-8ced-6290343a6593" />
+    <UnitTestResult executionId="0bf975a9-31d3-4358-89ff-5ec3ed46053f" testId="0d9a1b83-fa93-b183-bfa0-bc5581bf599b" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R03&quot;)" computerName="192" duration="00:00:00.4833325" startTime="2026-12-02T10:13:03.9190010+03:00" endTime="2026-12-02T10:13:03.9190010+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0bf975a9-31d3-4358-89ff-5ec3ed46053f">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 60
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fa99ed3c-52f6-420c-94fb-fed22b9b1c7d" testId="6043d7bb-7bc1-118f-8376-3b486e748241" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Comments_are_removed_but_never_what_a_string_holds(source: &quot;var b = @\&quot;C:\\// path\&quot;; Call();&quot;, survives: &quot;Call();&quot;)" computerName="192" duration="00:00:00.0000024" startTime="2026-12-02T10:12:55.3919740+03:00" endTime="2026-12-02T10:12:55.3919740+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fa99ed3c-52f6-420c-94fb-fed22b9b1c7d" />
+    <UnitTestResult executionId="68b2e3aa-65c4-47fa-b7cd-5c30fb4b8157" testId="1234cafe-35c5-7372-9f10-8d2d0d28d2bb" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Only_the_rollout_repository_and_the_guarded_replace_write_the_rollout_collection" computerName="192" duration="00:00:01.2929982" startTime="2026-12-02T10:12:58.6575970+03:00" endTime="2026-12-02T10:12:58.6575970+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="68b2e3aa-65c4-47fa-b7cd-5c30fb4b8157" />
+    <UnitTestResult executionId="d646dc04-9010-4433-95cb-a9c2d319d5dc" testId="25cbcd84-19d2-6a11-7a6c-3568ef6b0acf" testName="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Non_active_legal_entity_fails_closed(lifecycleStatus: Archived)" computerName="192" duration="00:00:00.0001464" startTime="2026-12-02T10:12:55.2848540+03:00" endTime="2026-12-02T10:12:55.2848540+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d646dc04-9010-4433-95cb-a9c2d319d5dc" />
+    <UnitTestResult executionId="86fe61e8-9052-48ce-ac81-a7a05a763f5c" testId="cdaa5e70-26e5-0c8f-94dd-e43035df78f4" testName="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: &quot;APPROVED&quot;)" computerName="192" duration="00:00:00.0361609" startTime="2026-12-02T10:12:58.0423360+03:00" endTime="2026-12-02T10:12:58.0423360+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="86fe61e8-9052-48ce-ac81-a7a05a763f5c">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs:line 78
+   at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs:line 78
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f9f4e72e-db99-4d0b-97d1-29d5c81090d8" testId="17641498-486e-0446-efb1-d09650e391fb" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Comments_are_removed_but_never_what_a_string_holds(source: &quot;var a = \&quot;/* not a comment */\&quot;; Call();&quot;, survives: &quot;Call();&quot;)" computerName="192" duration="00:00:00.0005002" startTime="2026-12-02T10:12:55.3918660+03:00" endTime="2026-12-02T10:12:55.3918660+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9f4e72e-db99-4d0b-97d1-29d5c81090d8" />
+    <UnitTestResult executionId="aec54568-0ca5-4ced-a70e-3426ac64c625" testId="289b5073-6031-63ba-6762-bf48b2dde673" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.No_mdm_http_surface_moves_the_scope_rollout_and_no_source_checks_its_permission_keys" computerName="192" duration="00:00:00.1798863" startTime="2026-12-02T10:12:57.3640640+03:00" endTime="2026-12-02T10:12:57.3640650+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aec54568-0ca5-4ced-a70e-3426ac64c625" />
+    <UnitTestResult executionId="b169a5f8-896f-43d1-8d1d-2e168fd8dff5" testId="fd3494d7-4d8b-763f-cc71-45096c91f2d5" testName="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Cross_tenant_legal_entity_fails_closed" computerName="192" duration="00:00:00.0003444" startTime="2026-12-02T10:12:55.2851790+03:00" endTime="2026-12-02T10:12:55.2851790+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b169a5f8-896f-43d1-8d1d-2e168fd8dff5" />
+    <UnitTestResult executionId="b7717c24-9364-4833-9b07-5eeec78327cc" testId="3e456cc7-bdea-2a46-5790-145faa16bc88" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Every_recovery_runner_reads_the_fence_or_is_a_named_debt" computerName="192" duration="00:00:00.0085389" startTime="2026-12-02T10:12:57.1828460+03:00" endTime="2026-12-02T10:12:57.1828460+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b7717c24-9364-4833-9b07-5eeec78327cc" />
+    <UnitTestResult executionId="aa73932e-ac1d-40c1-afe8-81ed4f09cb20" testId="5a0bc061-5888-d223-81bf-97a1c860401f" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on" computerName="192" duration="00:00:01.0928069" startTime="2026-12-02T10:12:59.9411940+03:00" endTime="2026-12-02T10:12:59.9411950+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa73932e-ac1d-40c1-afe8-81ed4f09cb20" />
+    <UnitTestResult executionId="68300be6-d8f0-499f-a5c5-4090fe317a1b" testId="09eb27a6-474b-44a5-f1f7-2ef1967c9ba6" testName="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.No_action_uses_the_legacy_modules_legalentity_key" computerName="192" duration="00:00:00.0434836" startTime="2026-12-02T10:12:55.5152820+03:00" endTime="2026-12-02T10:12:55.5152820+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="68300be6-d8f0-499f-a5c5-4090fe317a1b" />
+    <UnitTestResult executionId="dad7e541-4171-4b0b-beb9-f42c386544ce" testId="28b448ce-1184-35de-2be6-3ccc00257fb2" testName="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Submitted, expected: &quot;SUBMITTED&quot;)" computerName="192" duration="00:00:00.0002724" startTime="2026-12-02T10:12:55.3886310+03:00" endTime="2026-12-02T10:12:55.3886310+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dad7e541-4171-4b0b-beb9-f42c386544ce">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "SUBMITTED"
+Actual:   "Submitted"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(LegalEntityApprovalStatus status, String expected) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityLookupApprovalStatusTests.cs:line 35
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6d177e27-8153-4357-a2de-47f89e48f1ca" testId="e08c6585-271a-b26d-51e0-8d62225ede8a" testName="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;Update&quot;, expectedKey: &quot;mdm.legal-entities.update&quot;)" computerName="192" duration="00:00:00.0000177" startTime="2026-12-02T10:12:55.4715820+03:00" endTime="2026-12-02T10:12:55.4715820+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6d177e27-8153-4357-a2de-47f89e48f1ca" />
+    <UnitTestResult executionId="86db22b5-3a08-4b0f-ab0e-75b5639d7cd8" testId="31ed6e6a-76ba-4402-1bf7-0082f9a5bd58" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: &quot;/* ProductIdentityBackgroundScope … await scope.In&quot;···, reads: False)" computerName="192" duration="00:00:00.0022082" startTime="2026-12-02T10:12:55.3908060+03:00" endTime="2026-12-02T10:12:55.3908060+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="86db22b5-3a08-4b0f-ab0e-75b5639d7cd8" />
+    <UnitTestResult executionId="0ddf2ab4-da7f-4894-93f2-1c1c1f1b09d8" testId="19eca23f-a754-aaec-39b2-2dde48d14dd7" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R07&quot;)" computerName="192" duration="00:00:00.4873620" startTime="2026-12-02T10:13:01.4792450+03:00" endTime="2026-12-02T10:13:01.4792450+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0ddf2ab4-da7f-4894-93f2-1c1c1f1b09d8" />
+    <UnitTestResult executionId="2c98c8c3-b00e-4482-b55a-a8e88bd38631" testId="0ae75101-a93e-f9fa-68ec-f78b93933527" testName="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Draft, expected: &quot;DRAFT&quot;)" computerName="192" duration="00:00:00.0088611" startTime="2026-12-02T10:12:55.3684900+03:00" endTime="2026-12-02T10:12:55.3684900+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2c98c8c3-b00e-4482-b55a-a8e88bd38631">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "DRAFT"
+Actual:   "Draft"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(LegalEntityApprovalStatus status, String expected) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityLookupApprovalStatusTests.cs:line 35
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c72cc429-8713-4392-98cf-b98a5018dea2" testId="d1d005e9-0cb5-0f30-2bde-a0fdc8b85727" testName="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Approved, expected: &quot;APPROVED&quot;)" computerName="192" duration="00:00:00.0001137" startTime="2026-12-02T10:12:55.3890110+03:00" endTime="2026-12-02T10:12:55.3890110+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c72cc429-8713-4392-98cf-b98a5018dea2">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(LegalEntityApprovalStatus status, String expected) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityLookupApprovalStatusTests.cs:line 35
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d853486c-ae97-4f2e-bfbe-4b03e7b8f53d" testId="80f74d31-9b6a-090a-84d0-32d7dfdfc260" testName="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;Suspend&quot;, expectedKey: &quot;mdm.legal-entities.update&quot;)" computerName="192" duration="00:00:00.0000163" startTime="2026-12-02T10:12:55.4716400+03:00" endTime="2026-12-02T10:12:55.4716400+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d853486c-ae97-4f2e-bfbe-4b03e7b8f53d" />
+    <UnitTestResult executionId="840c79db-c883-4b9c-ae51-e7484da80e51" testId="2a66c15d-b887-1344-893c-3f0a0d15de40" testName="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Bounded_batch_returns_only_active_same_tenant_non_deleted_requested_entities" computerName="192" duration="00:00:00.0880644" startTime="2026-12-02T10:12:55.3902620+03:00" endTime="2026-12-02T10:12:55.3902620+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="840c79db-c883-4b9c-ae51-e7484da80e51" />
+    <UnitTestResult executionId="5f2629ec-69c2-47ac-b080-ad43cb2f88bb" testId="137df8ef-d452-358e-4d2c-9470e4b66650" testName="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: &quot;omitted&quot;)" computerName="192" duration="00:00:00.0436714" startTime="2026-12-02T10:12:58.1304290+03:00" endTime="2026-12-02T10:12:58.1304290+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5f2629ec-69c2-47ac-b080-ad43cb2f88bb">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs:line 78
+   at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs:line 78
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="798419b4-ff70-4b3c-b5f3-8e0015e10508" testId="412be688-6e12-9d1e-d46e-28cfc9ca2d5c" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R05&quot;)" computerName="192" duration="00:00:01.2111289" startTime="2026-12-02T10:12:59.4801430+03:00" endTime="2026-12-02T10:12:59.4801430+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="798419b4-ff70-4b3c-b5f3-8e0015e10508">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 60
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8c9699bd-f0e2-4c68-8d21-acffbf9f4289" testId="85b5d604-ff9b-e291-ff62-011aae4415aa" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips" computerName="192" duration="00:00:02.6768072" startTime="2026-12-02T10:12:57.9504710+03:00" endTime="2026-12-02T10:12:57.9504720+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8c9699bd-f0e2-4c68-8d21-acffbf9f4289" />
+    <UnitTestResult executionId="8c2d2bdb-55ad-41bd-8a63-26b396a86943" testId="ab2c9d9d-8cb8-c26a-8fb8-8f8cc185b25a" testName="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: &quot;7&quot;)" computerName="192" duration="00:00:00.0249794" startTime="2026-12-02T10:12:58.0054290+03:00" endTime="2026-12-02T10:12:58.0054290+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8c2d2bdb-55ad-41bd-8a63-26b396a86943">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs:line 78
+   at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs:line 78
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="99268184-85eb-44b7-91f4-0c47f9fd2812" testId="8cc2dcd9-134f-8c43-f812-f921a20d2544" testName="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: &quot;Rejected&quot;)" computerName="192" duration="00:00:00.0432953" startTime="2026-12-02T10:12:58.0859500+03:00" endTime="2026-12-02T10:12:58.0859500+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="99268184-85eb-44b7-91f4-0c47f9fd2812">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs:line 78
+   at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs:line 78
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="95e1bf59-3a8b-409e-b228-069347499170" testId="4c51fbfc-9f0b-429f-7921-5703d3138404" testName="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Active_same_tenant_legal_entity_is_referenceable" computerName="192" duration="00:00:00.0089785" startTime="2026-12-02T10:12:55.2822430+03:00" endTime="2026-12-02T10:12:55.2822540+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="95e1bf59-3a8b-409e-b228-069347499170" />
+    <UnitTestResult executionId="99bc9243-34fa-4700-a311-38d7647d5b58" testId="cab0271a-f30c-9b42-ba8d-91e037e8e634" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillNoMaintenanceModeTests.Standalone_mongod_answers_ping" computerName="192" duration="00:00:00.0027168" startTime="2026-12-02T10:12:59.2189300+03:00" endTime="2026-12-02T10:12:59.2189300+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="99bc9243-34fa-4700-a311-38d7647d5b58" />
+    <UnitTestResult executionId="3194d9a2-7320-4feb-be7d-31850d8a9174" testId="09f252f5-8c64-7e9f-9787-ca0fc956b941" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: &quot;private readonly ProductIdentityBackgroundScope _s&quot;···, reads: False)" computerName="192" duration="00:00:00.0000239" startTime="2026-12-02T10:12:55.3915500+03:00" endTime="2026-12-02T10:12:55.3915500+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3194d9a2-7320-4feb-be7d-31850d8a9174" />
+    <UnitTestResult executionId="eb6e8413-2644-4430-ab20-fd8a42f77cfb" testId="104c836b-4b7b-0857-58ea-1cbd5adf12d9" testName="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable" computerName="192" duration="00:00:00.0009401" startTime="2026-12-02T10:12:55.3892490+03:00" endTime="2026-12-02T10:12:55.3892490+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eb6e8413-2644-4430-ab20-fd8a42f77cfb">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "REJECTED"
+Actual:   "Rejected"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityLookupApprovalStatusTests.cs:line 74
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="41dd4956-12ca-4a69-a0d6-9b4a5c5e8a7c" testId="bab8cff2-334d-5142-9ee2-cfe25e765f2c" testName="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;ValidateReference&quot;, expectedKey: &quot;mdm.legal-entities.read&quot;)" computerName="192" duration="00:00:00.0000143" startTime="2026-12-02T10:12:55.4716970+03:00" endTime="2026-12-02T10:12:55.4716980+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="41dd4956-12ca-4a69-a0d6-9b4a5c5e8a7c" />
+    <UnitTestResult executionId="f67b3082-f3b4-4675-a762-dd64978d9bde" testId="c04399fe-3ada-baee-ce5d-f8b25df9972b" testName="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;Archive&quot;, expectedKey: &quot;mdm.legal-entities.update&quot;)" computerName="192" duration="00:00:00.0000087" startTime="2026-12-02T10:12:55.4717510+03:00" endTime="2026-12-02T10:12:55.4717510+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f67b3082-f3b4-4675-a762-dd64978d9bde" />
+    <UnitTestResult executionId="e5ce9837-6aec-493b-ac79-bdcf00fffc24" testId="3e48ba0b-0a68-d8d3-194c-030ace40d6c0" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Guarded_persistence_owns_one_transaction_rollout_write_policy_cas_and_never_uses_replace_one" computerName="192" duration="00:00:00.0002807" startTime="2026-12-02T10:12:57.1739700+03:00" endTime="2026-12-02T10:12:57.1739700+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e5ce9837-6aec-493b-ac79-bdcf00fffc24" />
+    <UnitTestResult executionId="5b798131-7602-4583-ad31-b44ad0ed27ac" testId="eac8ec57-6368-f222-1435-d07b42a3938a" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Comments_are_removed_but_never_what_a_string_holds(source: &quot;var c = '/'; /* gone */ Call(); // gone too&quot;, survives: &quot;Call();&quot;)" computerName="192" duration="00:00:00.0000678" startTime="2026-12-02T10:12:55.3919180+03:00" endTime="2026-12-02T10:12:55.3919180+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5b798131-7602-4583-ad31-b44ad0ed27ac" />
+    <UnitTestResult executionId="2fb0d972-676b-47ee-8221-97d5e63cf3f1" testId="71ad2b92-cdb8-7c85-767c-079e0d5d71ef" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker" computerName="192" duration="00:00:00.3737066" startTime="2026-12-02T10:13:04.6792950+03:00" endTime="2026-12-02T10:13:04.6792950+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2fb0d972-676b-47ee-8221-97d5e63cf3f1" />
+    <UnitTestResult executionId="69fae879-64e5-40f9-87fd-6c117f8f57d2" testId="0a7e575a-f56a-8c9f-a7e2-8cfbd11fb449" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field" computerName="192" duration="00:00:00.6638670" startTime="2026-12-02T10:13:00.4568570+03:00" endTime="2026-12-02T10:13:00.4568570+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="69fae879-64e5-40f9-87fd-6c117f8f57d2" />
+    <UnitTestResult executionId="575e5075-6b34-48f3-99ff-362a130870b7" testId="ddfb161b-854d-d51f-ff4f-d6b8d92f693a" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R08&quot;)" computerName="192" duration="00:00:00.3753278" startTime="2026-12-02T10:13:02.9583890+03:00" endTime="2026-12-02T10:13:02.9583890+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="575e5075-6b34-48f3-99ff-362a130870b7" />
+    <UnitTestResult executionId="911219f2-c025-49fd-b1d8-d3ea4a0c10a3" testId="8c7df7df-aa62-2119-b13c-d495f56ed7c1" testName="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: Approved)" computerName="192" duration="00:00:00.0768925" startTime="2026-12-02T10:12:55.3890410+03:00" endTime="2026-12-02T10:12:55.3890420+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="911219f2-c025-49fd-b1d8-d3ea4a0c10a3" />
+    <UnitTestResult executionId="4d58669a-2731-4b66-b71e-87aa95f610fb" testId="0ebb86d8-c2fb-5ea5-b54e-7d4d3496fda7" testName="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Contract_example_deserializes_unchanged" computerName="192" duration="00:00:00.0124159" startTime="2026-12-02T10:12:55.3906400+03:00" endTime="2026-12-02T10:12:55.3906410+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d58669a-2731-4b66-b71e-87aa95f610fb" />
+    <UnitTestResult executionId="edc10850-ecf9-4add-8d37-ff9ee514fb2e" testId="aec7175e-e2ff-6549-be0e-b247ce894095" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Unguarded_policy_update_rejects_replace_transition_and_guarded_repository_delegates" computerName="192" duration="00:00:00.0007120" startTime="2026-12-02T10:12:55.3918000+03:00" endTime="2026-12-02T10:12:55.3918000+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="edc10850-ecf9-4add-8d37-ff9ee514fb2e" />
+    <UnitTestResult executionId="da2ae092-379f-4b86-9e0c-996fa24fdec4" testId="85ac5e76-e0e7-3bfa-d014-a599dfb065f4" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker" computerName="192" duration="00:00:00.3122727" startTime="2026-12-02T10:13:01.4216790+03:00" endTime="2026-12-02T10:13:01.4216790+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="da2ae092-379f-4b86-9e0c-996fa24fdec4" />
+    <UnitTestResult executionId="4cdcaa1a-771d-43d0-96c3-02cf7a708e25" testId="6c7230a4-c501-5ec7-9831-7c64e0d8e09b" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R02&quot;)" computerName="192" duration="00:00:00.6458560" startTime="2026-12-02T10:13:00.9916890+03:00" endTime="2026-12-02T10:13:00.9916890+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4cdcaa1a-771d-43d0-96c3-02cf7a708e25">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 60
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b0f1a347-6c62-447d-a970-5f773c23bc9d" testId="73a89fae-5fe4-0a94-85cc-0f42424e4b0f" testName="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R01&quot;)" computerName="192" duration="00:00:00.5215322" startTime="2026-12-02T10:13:02.0016390+03:00" endTime="2026-12-02T10:13:02.0016390+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b0f1a347-6c62-447d-a970-5f773c23bc9d">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "APPROVED"
+Actual:   "Approved"
+            ↑ (pos 1)</Message>
+          <StackTrace>   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 60
+   at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs:line 46
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8ada01c1-528a-430e-9b28-fb9b499ce14c" testId="7dd24883-dc96-c565-a89c-a7b72101ef18" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Only_the_operational_runner_creates_moves_or_fences_the_scope_rollout" computerName="192" duration="00:00:01.7856987" startTime="2026-12-02T10:12:57.1736970+03:00" endTime="2026-12-02T10:12:57.1736970+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8ada01c1-528a-430e-9b28-fb9b499ce14c" />
+    <UnitTestResult executionId="bfa7bd5f-8329-4645-be3c-e63c43c99c95" testId="4780876a-1366-2bcf-96d5-7af5accd3abc" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: &quot;return rollout.Mode == ProductLegalEntityScopeRoll&quot;···, reads: True)" computerName="192" duration="00:00:00.0000026" startTime="2026-12-02T10:12:55.3916620+03:00" endTime="2026-12-02T10:12:55.3916630+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bfa7bd5f-8329-4645-be3c-e63c43c99c95" />
+    <UnitTestResult executionId="7baedce6-0932-4271-9b8f-6016393a3712" testId="6bccc612-bd1a-2ff5-44e3-1ebddf4a1c74" testName="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: &quot;// rollout.ActiveFence is null\nvar x = 1;&quot;, reads: False)" computerName="192" duration="00:00:00.0000056" startTime="2026-12-02T10:12:55.3914840+03:00" endTime="2026-12-02T10:12:55.3914840+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7baedce6-0932-4271-9b8f-6016393a3712" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;Archive&quot;, expectedKey: &quot;mdm.legal-entities.update&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="c04399fe-3ada-baee-ce5d-f8b25df9972b">
+      <Execution id="f67b3082-f3b4-4675-a762-dd64978d9bde" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests" name="Action_enforces_canonical_permission_key" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.The_scope_hosted_services_are_registered_on_the_api_host" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="f706a1cc-993c-52ed-badb-c1f0e76be14e">
+      <Execution id="58a0826c-28ef-4364-ac33-d94b7b47eced" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="The_scope_hosted_services_are_registered_on_the_api_host" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: &quot;private readonly ProductIdentityBackgroundScope _s&quot;···, reads: False)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="09f252f5-8c64-7e9f-9787-ca0fc956b941">
+      <Execution id="3194d9a2-7320-4feb-be7d-31850d8a9174" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="104c836b-4b7b-0857-58ea-1cbd5adf12d9">
+      <Execution id="eb6e8413-2644-4430-ab20-fd8a42f77cfb" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests" name="Active_rejected_entity_is_200_and_referenceable" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Comments_are_removed_but_never_what_a_string_holds(source: &quot;var a = \&quot;/* not a comment */\&quot;; Call();&quot;, survives: &quot;Call();&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="17641498-486e-0446-efb1-d09650e391fb">
+      <Execution id="f9f4e72e-db99-4d0b-97d1-29d5c81090d8" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="Comments_are_removed_but_never_what_a_string_holds" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;Update&quot;, expectedKey: &quot;mdm.legal-entities.update&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="e08c6585-271a-b26d-51e0-8d62225ede8a">
+      <Execution id="6d177e27-8153-4357-a2de-47f89e48f1ca" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests" name="Action_enforces_canonical_permission_key" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="71ad2b92-cdb8-7c85-767c-079e0d5d71ef">
+      <Execution id="2fb0d972-676b-47ee-8221-97d5e63cf3f1" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests" name="Second_run_changes_nothing_and_each_tenant_has_one_marker" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;Delete&quot;, expectedKey: &quot;mdm.legal-entities.delete&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="35ea02a8-3cf7-e3e4-9569-f556e25382ee">
+      <Execution id="50d0472a-e023-4025-9c46-db4df58a82fd" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests" name="Action_enforces_canonical_permission_key" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.No_action_uses_the_legacy_modules_legalentity_key" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="09eb27a6-474b-44a5-f1f7-2ef1967c9ba6">
+      <Execution id="68300be6-d8f0-499f-a5c5-4090fe317a1b" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests" name="No_action_uses_the_legacy_modules_legalentity_key" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R05&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="412be688-6e12-9d1e-d46e-28cfc9ca2d5c">
+      <Execution id="798419b4-ff70-4b3c-b5f3-8e0015e10508" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests" name="Transfer_rule_holds_for_each_seed_row" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R07&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="19eca23f-a754-aaec-39b2-2dde48d14dd7">
+      <Execution id="0ddf2ab4-da7f-4894-93f2-1c1c1f1b09d8" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests" name="Transfer_rule_holds_for_each_seed_row" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: Archived)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="71d5f20e-1de5-b54e-5bee-ff367f09e20d">
+      <Execution id="e6463c03-da00-47df-9412-9e658a27cf8d" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests" name="Non_active_entity_is_404_even_when_approved" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.In_memory_empty_batch_honors_pre_cancelled_token" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="acd901a2-889d-c5c3-9843-b6a052ada826">
+      <Execution id="a15e9d5f-a568-46e1-9592-7f0e53df70fa" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests" name="In_memory_empty_batch_honors_pre_cancelled_token" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Verified_writer_authority_cannot_be_publicly_constructed_or_issued_by_a_caller" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="aee6e434-e516-0d22-8b0e-10f5ff0bef56">
+      <Execution id="90a1cf44-9b6a-4128-b6eb-707c79a80c35" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="Verified_writer_authority_cannot_be_publicly_constructed_or_issued_by_a_caller" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: &quot;var mode = await backgroundScope.ResolveAsync(ct);&quot;···, reads: False)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="3eaa8d4c-6ae0-a080-5051-e0b0a8b84802">
+      <Execution id="6b5ff44b-4616-48e2-8aa2-fa82a4774ce7" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Without_transactions_nothing_is_written_and_the_start_stops" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="5984bf6b-4fac-285c-9eff-50b8752b641f">
+      <Execution id="cf606c5c-f8ee-413c-903b-028270cdb26e" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests" name="Without_transactions_nothing_is_written_and_the_start_stops" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;GetById&quot;, expectedKey: &quot;mdm.legal-entities.read&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="0c6883c8-90e8-f475-11a5-a0d77d076f53">
+      <Execution id="658eeaa2-689d-48af-a243-8413f9af8de1" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests" name="Action_enforces_canonical_permission_key" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Comments_are_removed_but_never_what_a_string_holds(source: &quot;var b = @\&quot;C:\\// path\&quot;; Call();&quot;, survives: &quot;Call();&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="6043d7bb-7bc1-118f-8376-3b486e748241">
+      <Execution id="fa99ed3c-52f6-420c-94fb-fed22b9b1c7d" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="Comments_are_removed_but_never_what_a_string_holds" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: Draft)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="752654b8-48d4-9aa0-5e54-b80bf288dc3a">
+      <Execution id="0be81789-d296-4651-9144-89d085418953" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests" name="Non_active_entity_is_404_even_when_approved" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R02&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="6c7230a4-c501-5ec7-9831-7c64e0d8e09b">
+      <Execution id="4cdcaa1a-771d-43d0-96c3-02cf7a708e25" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests" name="Transfer_rule_holds_for_each_seed_row" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="59ab8224-f7b2-b066-a9c1-ebe10450d5f5">
+      <Execution id="0de26049-0712-4ab6-9002-7fc302fbc7e7" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests" name="Interrupted_run_writes_no_marker_and_the_next_run_finishes" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="254a46ad-ad65-37c3-6b79-0549e23cd617">
+      <Execution id="b8c6d584-c26d-457e-832e-85d3d1e730da" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests" name="Deleted_marker_transfers_the_late_rows_with_two_receipts" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Non_active_legal_entity_fails_closed(lifecycleStatus: Archived)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="25cbcd84-19d2-6a11-7a6c-3568ef6b0acf">
+      <Execution id="d646dc04-9010-4433-95cb-a9c2d319d5dc" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests" name="Non_active_legal_entity_fails_closed" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="85b5d604-ff9b-e291-ff62-011aae4415aa">
+      <Execution id="8c9699bd-f0e2-4c68-8d21-acffbf9f4289" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillMongoControlTests" name="Owned_mongod_answers_and_a_typed_legal_entity_round_trips" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: &quot;// rollout.ActiveFence is null\nvar x = 1;&quot;, reads: False)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="6bccc612-bd1a-2ff5-44e3-1ebddf4a1c74">
+      <Execution id="7baedce6-0932-4271-9b8f-6016393a3712" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Cross_tenant_command_before_the_run_is_not_applicable_and_changes_nothing" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="497d0d92-510b-9608-02a2-b2bd0a198678">
+      <Execution id="c9d058ec-2b38-4e88-b938-7e33c33dbccb" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests" name="Cross_tenant_command_before_the_run_is_not_applicable_and_changes_nothing" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: &quot;DRAFT&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="bccaab62-b36d-32c7-0b7c-0c0fd5c082f6">
+      <Execution id="344ada0d-e353-4f3c-801e-b5bf26ba6b71" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests" name="Create_stores_approved_whatever_the_request_sends" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Bounded_batch_returns_only_active_same_tenant_non_deleted_requested_entities" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="2a66c15d-b887-1344-893c-3f0a0d15de40">
+      <Execution id="840c79db-c883-4b9c-ae51-e7484da80e51" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests" name="Bounded_batch_returns_only_active_same_tenant_non_deleted_requested_entities" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R04&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="c99fd27a-a376-c7c0-89d4-0533c49f5817">
+      <Execution id="4d70da3d-cb7e-4604-bab9-72a62b0ea238" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests" name="Transfer_rule_holds_for_each_seed_row" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: &quot;APPROVED&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="cdaa5e70-26e5-0c8f-94dd-e43035df78f4">
+      <Execution id="86fe61e8-9052-48ce-ac81-a7a05a763f5c" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests" name="Create_stores_approved_whatever_the_request_sends" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Comments_are_removed_but_never_what_a_string_holds(source: &quot;var c = '/'; /* gone */ Call(); // gone too&quot;, survives: &quot;Call();&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="eac8ec57-6368-f222-1435-d07b42a3938a">
+      <Execution id="5b798131-7602-4583-ad31-b44ad0ed27ac" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="Comments_are_removed_but_never_what_a_string_holds" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Guarded_repository_contract_requires_exact_authority_lease_policy_and_expected_version" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="55354038-400b-420d-a277-1608660278d9">
+      <Execution id="52e637b5-92d6-4f72-9eba-de5b877a415a" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="Guarded_repository_contract_requires_exact_authority_lease_policy_and_expected_version" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R06&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="2cd873d2-8681-5c04-d9bb-cdf116c0b05d">
+      <Execution id="4e4bf5f3-15e4-4f92-8efd-e09caa0b22d5" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests" name="Transfer_rule_holds_for_each_seed_row" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Active_same_tenant_legal_entity_is_referenceable" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="4c51fbfc-9f0b-429f-7921-5703d3138404">
+      <Execution id="95e1bf59-3a8b-409e-b228-069347499170" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests" name="Active_same_tenant_legal_entity_is_referenceable" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: &quot;omitted&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="137df8ef-d452-358e-4d2c-9470e4b66650">
+      <Execution id="5f2629ec-69c2-47ac-b080-ad43cb2f88bb" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests" name="Create_stores_approved_whatever_the_request_sends" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: &quot;Rejected&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="8cc2dcd9-134f-8c43-f812-f921a20d2544">
+      <Execution id="99268184-85eb-44b7-91f4-0c47f9fd2812" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests" name="Create_stores_approved_whatever_the_request_sends" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Draft, expected: &quot;DRAFT&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="0ae75101-a93e-f9fa-68ec-f78b93933527">
+      <Execution id="2c98c8c3-b00e-4482-b55a-a8e88bd38631" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests" name="Active_entity_returns_approval_status_in_upper_case" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: Approved)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="8c7df7df-aa62-2119-b13c-d495f56ed7c1">
+      <Execution id="911219f2-c025-49fd-b1d8-d3ea4a0c10a3" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests" name="Non_active_entity_is_404_even_when_approved" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;ValidateReference&quot;, expectedKey: &quot;mdm.legal-entities.read&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="bab8cff2-334d-5142-9ee2-cfe25e765f2c">
+      <Execution id="41dd4956-12ca-4a69-a0d6-9b4a5c5e8a7c" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests" name="Action_enforces_canonical_permission_key" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R09&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="60b99671-7b26-a6cd-40c9-140faf51837c">
+      <Execution id="287ca503-8b2f-42ea-813b-95ca99c49a8b" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests" name="Transfer_rule_holds_for_each_seed_row" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Contract_example_deserializes_unchanged" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="0ebb86d8-c2fb-5ea5-b54e-7d4d3496fda7">
+      <Execution id="4d58669a-2731-4b66-b71e-87aa95f610fb" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests" name="Contract_example_deserializes_unchanged" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="85ac5e76-e0e7-3bfa-d014-a599dfb065f4">
+      <Execution id="da2ae092-379f-4b86-9e0c-996fa24fdec4" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests" name="Receipt_insert_failure_leaves_the_row_eligible_and_no_marker" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="47fed452-b528-d48b-a60d-dc5edc561d67">
+      <Execution id="cc76f5bc-7517-4ad5-9ca4-f1e25326bdd4" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests" name="Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R10&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="ceef12ce-a9e9-cd0f-8642-9b6ddb770bdd">
+      <Execution id="bb82136e-b975-4175-8677-686d9a326cc1" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests" name="Transfer_rule_holds_for_each_seed_row" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R01&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="73a89fae-5fe4-0a94-85cc-0f42424e4b0f">
+      <Execution id="b0f1a347-6c62-447d-a970-5f773c23bc9d" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests" name="Transfer_rule_holds_for_each_seed_row" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Only_the_operational_runner_creates_moves_or_fences_the_scope_rollout" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="7dd24883-dc96-c565-a89c-a7b72101ef18">
+      <Execution id="8ada01c1-528a-430e-9b28-fb9b499ce14c" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="Only_the_operational_runner_creates_moves_or_fences_the_scope_rollout" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Unguarded_policy_update_rejects_replace_transition_and_guarded_repository_delegates" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="aec7175e-e2ff-6549-be0e-b247ce894095">
+      <Execution id="edc10850-ecf9-4add-8d37-ff9ee514fb2e" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="Unguarded_policy_update_rejects_replace_transition_and_guarded_repository_delegates" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Every_recovery_runner_reads_the_fence_or_is_a_named_debt" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="3e456cc7-bdea-2a46-5790-145faa16bc88">
+      <Execution id="b7717c24-9364-4833-9b07-5eeec78327cc" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="Every_recovery_runner_reads_the_fence_or_is_a_named_debt" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: &quot;/* ProductIdentityBackgroundScope … await scope.In&quot;···, reads: False)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="31ed6e6a-76ba-4402-1bf7-0082f9a5bd58">
+      <Execution id="86db22b5-3a08-4b0f-ab0e-75b5639d7cd8" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;Create&quot;, expectedKey: &quot;mdm.legal-entities.create&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="3c14ffac-e493-a8af-4c2a-e9729b521aa8">
+      <Execution id="c0feca19-94b5-40b1-8f3a-69be539cb197" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests" name="Action_enforces_canonical_permission_key" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Write_fence_behavior_is_registered_after_validation_and_before_audit_forwarding" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="8d3581fe-d2e6-b9d7-5e09-fe3a6014b881">
+      <Execution id="767d36e9-6aed-4f23-87fc-f309e9beae35" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="Write_fence_behavior_is_registered_after_validation_and_before_audit_forwarding" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Missing_legal_entity_fails_closed" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="ff199e26-2ae9-6270-5b3c-35084c96a27a">
+      <Execution id="1baeff6a-3058-41c5-9f39-bdf67b48b577" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests" name="Missing_legal_entity_fails_closed" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;Activate&quot;, expectedKey: &quot;mdm.legal-entities.update&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="af39d2eb-3c0f-87ee-d116-e9ce00eb4a05">
+      <Execution id="d2488088-feed-4157-ba76-4c855fd43a1a" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests" name="Action_enforces_canonical_permission_key" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="4d5fb1a7-8f5a-1c0e-231c-cf7fbab3c170">
+      <Execution id="af9d33b6-866c-4382-833c-42bb767a9318" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillNoMaintenanceModeTests" name="No_maintenance_mode_leaves_the_element_absent" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Cross_tenant_legal_entity_fails_closed" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="fd3494d7-4d8b-763f-cc71-45096c91f2d5">
+      <Execution id="b169a5f8-896f-43d1-8d1d-2e168fd8dff5" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests" name="Cross_tenant_legal_entity_fails_closed" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.No_mdm_http_surface_moves_the_scope_rollout_and_no_source_checks_its_permission_keys" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="289b5073-6031-63ba-6762-bf48b2dde673">
+      <Execution id="aec54568-0ca5-4ced-a70e-3426ac64c625" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="No_mdm_http_surface_moves_the_scope_rollout_and_no_source_checks_its_permission_keys" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: Suspended)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="de74b7b1-9db1-a60e-a62a-4362249d5f94">
+      <Execution id="5837b93b-d1db-4cb2-9b34-85034dc74316" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests" name="Non_active_entity_is_404_even_when_approved" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="5a0bc061-5888-d223-81bf-97a1c860401f">
+      <Execution id="aa73932e-ac1d-40c1-afe8-81ed4f09cb20" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests" name="Re_transfer_writes_a_second_receipt_and_the_start_goes_on" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.The_application_registration_resolves_a_debt_that_blocks_activation_and_cannot_be_emptied" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="765b397e-015d-d482-a2d8-b18f0d66c233">
+      <Execution id="46184fdd-ce85-4939-8130-c59bbf902ac0" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="The_application_registration_resolves_a_debt_that_blocks_activation_and_cannot_be_emptied" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests.Action_enforces_canonical_permission_key(methodName: &quot;Suspend&quot;, expectedKey: &quot;mdm.legal-entities.update&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="80f74d31-9b6a-090a-84d0-32d7dfdfc260">
+      <Execution id="d853486c-ae97-4f2e-bfbe-4b03e7b8f53d" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.Authorization.LegalEntitiesControllerPermissionTests" name="Action_enforces_canonical_permission_key" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: &quot;var s = sp.GetRequiredService&lt;ProductIdentityBackg&quot;···, reads: True)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="8be23946-1f13-96ee-e104-17449b2fc80a">
+      <Execution id="0cd063ed-37eb-43b4-93b8-38fadeb3c030" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Approved, expected: &quot;APPROVED&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="d1d005e9-0cb5-0f30-2bde-a0fdc8b85727">
+      <Execution id="c72cc429-8713-4392-98cf-b98a5018dea2" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests" name="Active_entity_returns_approval_status_in_upper_case" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Soft_deleted_legal_entity_fails_closed" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="6bae81b7-0a24-e82e-899a-a894b5d38366">
+      <Execution id="f81f8964-8bdb-4b11-a338-62eccb7e1a82" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests" name="Soft_deleted_legal_entity_fails_closed" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillNoMaintenanceModeTests.Standalone_mongod_answers_ping" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="cab0271a-f30c-9b42-ba8d-91e037e8e634">
+      <Execution id="99bc9243-34fa-4700-a311-38d7647d5b58" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillNoMaintenanceModeTests" name="Standalone_mongod_answers_ping" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Bounded_batch_rejects_noncanonical_input_and_propagates_cancellation" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="3353e4ca-1f6c-5e8c-d007-a5e80d3a7900">
+      <Execution id="080a4a44-8673-48e4-b2b6-69528d215b7a" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests" name="Bounded_batch_rejects_noncanonical_input_and_propagates_cancellation" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Rejected, expected: &quot;REJECTED&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="5bf8aa92-4ba5-be98-3bd3-1cc18e07b85c">
+      <Execution id="beef3acf-5e64-4fe4-a794-25c4dd96cfdd" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests" name="Active_entity_returns_approval_status_in_upper_case" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Submitted, expected: &quot;SUBMITTED&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="28b448ce-1184-35de-2be6-3ccc00257fb2">
+      <Execution id="dad7e541-4171-4b0b-beb9-f42c386544ce" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests" name="Active_entity_returns_approval_status_in_upper_case" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Only_the_rollout_repository_and_the_guarded_replace_write_the_rollout_collection" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="1234cafe-35c5-7372-9f10-8d2d0d28d2bb">
+      <Execution id="68b2e3aa-65c4-47fa-b7cd-5c30fb4b8157" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="Only_the_rollout_repository_and_the_guarded_replace_write_the_rollout_collection" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R08&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="ddfb161b-854d-d51f-ff4f-d6b8d92f693a">
+      <Execution id="575e5075-6b34-48f3-99ff-362a130870b7" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests" name="Transfer_rule_holds_for_each_seed_row" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: &quot;R03&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="0d9a1b83-fa93-b183-bfa0-bc5581bf599b">
+      <Execution id="0bf975a9-31d3-4358-89ff-5ec3ed46053f" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests" name="Transfer_rule_holds_for_each_seed_row" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="0a7e575a-f56a-8c9f-a7e2-8cfbd11fb449">
+      <Execution id="69fae879-64e5-40f9-87fd-6c117f8f57d2" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests" name="Each_transfer_has_exactly_one_receipt_with_every_field" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests.Non_active_legal_entity_fails_closed(lifecycleStatus: Draft)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="8f928857-5c29-8bdf-54a9-2d31ce7c20c0">
+      <Execution id="38efe8d8-c497-4190-abcc-bf6b569f8da7" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityReferenceValidationTests" name="Non_active_legal_entity_fails_closed" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Guarded_persistence_owns_one_transaction_rollout_write_policy_cas_and_never_uses_replace_one" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="3e48ba0b-0a68-d8d3-194c-030ace40d6c0">
+      <Execution id="e5ce9837-6aec-493b-ac79-bdcf00fffc24" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="Guarded_persistence_owns_one_transaction_rollout_write_policy_cas_and_never_uses_replace_one" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: &quot;7&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="ab2c9d9d-8cb8-c26a-8fb8-8f8cc185b25a">
+      <Execution id="8c2d2bdb-55ad-41bd-8a63-26b396a86943" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests" name="Create_stores_approved_whatever_the_request_sends" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: &quot;null&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="214fb662-6083-5667-add4-fec4e521b622">
+      <Execution id="1e77075e-e47c-42f5-b338-c4a6d2deb413" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests" name="Create_stores_approved_whatever_the_request_sends" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Mutation_inventory_is_exactly_the_frozen_26_commands_and_has_no_unclassified_twenty_seventh_writer" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="0938f0f9-0214-1fb3-0482-7a476f2bb711">
+      <Execution id="1cfca690-5f80-45f3-9d5d-aca8b36e570c" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="Mutation_inventory_is_exactly_the_frozen_26_commands_and_has_no_unclassified_twenty_seventh_writer" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Foreground_replace_authority_has_exactly_one_production_issuer_source" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="8df53f72-11d3-5596-aba6-d100b04f7476">
+      <Execution id="81a7aeb9-d556-4154-a799-68e17e421946" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="Foreground_replace_authority_has_exactly_one_production_issuer_source" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved(status: InReview)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="79feaa67-a821-38cd-171a-e6f861782c61">
+      <Execution id="3cd4c2fe-19bb-4611-8ced-6290343a6593" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests" name="Non_active_entity_is_404_even_when_approved" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="da799217-8cef-b0ca-a44a-f19929d5d109">
+      <Execution id="33f75176-d051-4cb4-9cdb-87d6efe11ff3" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillReceiptTests" name="Two_runners_together_write_one_receipt_per_transfer" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: &quot;return rollout.Mode == ProductLegalEntityScopeRoll&quot;···, reads: True)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.application.tests/bin/debug/net8.0/diten.mdmservice.application.tests.dll" id="4780876a-1366-2bcf-96d5-7af5accd3abc">
+      <Execution id="bfa7bd5f-8329-4645-be3c-e63c43c99c95" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests" name="A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="8f928857-5c29-8bdf-54a9-2d31ce7c20c0" executionId="38efe8d8-c497-4190-abcc-bf6b569f8da7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5bf8aa92-4ba5-be98-3bd3-1cc18e07b85c" executionId="beef3acf-5e64-4fe4-a794-25c4dd96cfdd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ff199e26-2ae9-6270-5b3c-35084c96a27a" executionId="1baeff6a-3058-41c5-9f39-bdf67b48b577" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="47fed452-b528-d48b-a60d-dc5edc561d67" executionId="cc76f5bc-7517-4ad5-9ca4-f1e25326bdd4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="35ea02a8-3cf7-e3e4-9569-f556e25382ee" executionId="50d0472a-e023-4025-9c46-db4df58a82fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c99fd27a-a376-c7c0-89d4-0533c49f5817" executionId="4d70da3d-cb7e-4604-bab9-72a62b0ea238" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3c14ffac-e493-a8af-4c2a-e9729b521aa8" executionId="c0feca19-94b5-40b1-8f3a-69be539cb197" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="497d0d92-510b-9608-02a2-b2bd0a198678" executionId="c9d058ec-2b38-4e88-b938-7e33c33dbccb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0c6883c8-90e8-f475-11a5-a0d77d076f53" executionId="658eeaa2-689d-48af-a243-8413f9af8de1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3eaa8d4c-6ae0-a080-5051-e0b0a8b84802" executionId="6b5ff44b-4616-48e2-8aa2-fa82a4774ce7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="de74b7b1-9db1-a60e-a62a-4362249d5f94" executionId="5837b93b-d1db-4cb2-9b34-85034dc74316" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5984bf6b-4fac-285c-9eff-50b8752b641f" executionId="cf606c5c-f8ee-413c-903b-028270cdb26e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f706a1cc-993c-52ed-badb-c1f0e76be14e" executionId="58a0826c-28ef-4364-ac33-d94b7b47eced" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3353e4ca-1f6c-5e8c-d007-a5e80d3a7900" executionId="080a4a44-8673-48e4-b2b6-69528d215b7a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="da799217-8cef-b0ca-a44a-f19929d5d109" executionId="33f75176-d051-4cb4-9cdb-87d6efe11ff3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4d5fb1a7-8f5a-1c0e-231c-cf7fbab3c170" executionId="af9d33b6-866c-4382-833c-42bb767a9318" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0938f0f9-0214-1fb3-0482-7a476f2bb711" executionId="1cfca690-5f80-45f3-9d5d-aca8b36e570c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="55354038-400b-420d-a277-1608660278d9" executionId="52e637b5-92d6-4f72-9eba-de5b877a415a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="214fb662-6083-5667-add4-fec4e521b622" executionId="1e77075e-e47c-42f5-b338-c4a6d2deb413" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="254a46ad-ad65-37c3-6b79-0549e23cd617" executionId="b8c6d584-c26d-457e-832e-85d3d1e730da" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8df53f72-11d3-5596-aba6-d100b04f7476" executionId="81a7aeb9-d556-4154-a799-68e17e421946" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8d3581fe-d2e6-b9d7-5e09-fe3a6014b881" executionId="767d36e9-6aed-4f23-87fc-f309e9beae35" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="765b397e-015d-d482-a2d8-b18f0d66c233" executionId="46184fdd-ce85-4939-8130-c59bbf902ac0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aee6e434-e516-0d22-8b0e-10f5ff0bef56" executionId="90a1cf44-9b6a-4128-b6eb-707c79a80c35" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="59ab8224-f7b2-b066-a9c1-ebe10450d5f5" executionId="0de26049-0712-4ab6-9002-7fc302fbc7e7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8be23946-1f13-96ee-e104-17449b2fc80a" executionId="0cd063ed-37eb-43b4-93b8-38fadeb3c030" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="71d5f20e-1de5-b54e-5bee-ff367f09e20d" executionId="e6463c03-da00-47df-9412-9e658a27cf8d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ceef12ce-a9e9-cd0f-8642-9b6ddb770bdd" executionId="bb82136e-b975-4175-8677-686d9a326cc1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="af39d2eb-3c0f-87ee-d116-e9ce00eb4a05" executionId="d2488088-feed-4157-ba76-4c855fd43a1a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="60b99671-7b26-a6cd-40c9-140faf51837c" executionId="287ca503-8b2f-42ea-813b-95ca99c49a8b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2cd873d2-8681-5c04-d9bb-cdf116c0b05d" executionId="4e4bf5f3-15e4-4f92-8efd-e09caa0b22d5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6bae81b7-0a24-e82e-899a-a894b5d38366" executionId="f81f8964-8bdb-4b11-a338-62eccb7e1a82" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="752654b8-48d4-9aa0-5e54-b80bf288dc3a" executionId="0be81789-d296-4651-9144-89d085418953" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bccaab62-b36d-32c7-0b7c-0c0fd5c082f6" executionId="344ada0d-e353-4f3c-801e-b5bf26ba6b71" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="acd901a2-889d-c5c3-9843-b6a052ada826" executionId="a15e9d5f-a568-46e1-9592-7f0e53df70fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="79feaa67-a821-38cd-171a-e6f861782c61" executionId="3cd4c2fe-19bb-4611-8ced-6290343a6593" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0d9a1b83-fa93-b183-bfa0-bc5581bf599b" executionId="0bf975a9-31d3-4358-89ff-5ec3ed46053f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6043d7bb-7bc1-118f-8376-3b486e748241" executionId="fa99ed3c-52f6-420c-94fb-fed22b9b1c7d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1234cafe-35c5-7372-9f10-8d2d0d28d2bb" executionId="68b2e3aa-65c4-47fa-b7cd-5c30fb4b8157" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="25cbcd84-19d2-6a11-7a6c-3568ef6b0acf" executionId="d646dc04-9010-4433-95cb-a9c2d319d5dc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cdaa5e70-26e5-0c8f-94dd-e43035df78f4" executionId="86fe61e8-9052-48ce-ac81-a7a05a763f5c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17641498-486e-0446-efb1-d09650e391fb" executionId="f9f4e72e-db99-4d0b-97d1-29d5c81090d8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="289b5073-6031-63ba-6762-bf48b2dde673" executionId="aec54568-0ca5-4ced-a70e-3426ac64c625" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fd3494d7-4d8b-763f-cc71-45096c91f2d5" executionId="b169a5f8-896f-43d1-8d1d-2e168fd8dff5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3e456cc7-bdea-2a46-5790-145faa16bc88" executionId="b7717c24-9364-4833-9b07-5eeec78327cc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5a0bc061-5888-d223-81bf-97a1c860401f" executionId="aa73932e-ac1d-40c1-afe8-81ed4f09cb20" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="09eb27a6-474b-44a5-f1f7-2ef1967c9ba6" executionId="68300be6-d8f0-499f-a5c5-4090fe317a1b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="28b448ce-1184-35de-2be6-3ccc00257fb2" executionId="dad7e541-4171-4b0b-beb9-f42c386544ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e08c6585-271a-b26d-51e0-8d62225ede8a" executionId="6d177e27-8153-4357-a2de-47f89e48f1ca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="31ed6e6a-76ba-4402-1bf7-0082f9a5bd58" executionId="86db22b5-3a08-4b0f-ab0e-75b5639d7cd8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19eca23f-a754-aaec-39b2-2dde48d14dd7" executionId="0ddf2ab4-da7f-4894-93f2-1c1c1f1b09d8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ae75101-a93e-f9fa-68ec-f78b93933527" executionId="2c98c8c3-b00e-4482-b55a-a8e88bd38631" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d1d005e9-0cb5-0f30-2bde-a0fdc8b85727" executionId="c72cc429-8713-4392-98cf-b98a5018dea2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="80f74d31-9b6a-090a-84d0-32d7dfdfc260" executionId="d853486c-ae97-4f2e-bfbe-4b03e7b8f53d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2a66c15d-b887-1344-893c-3f0a0d15de40" executionId="840c79db-c883-4b9c-ae51-e7484da80e51" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="137df8ef-d452-358e-4d2c-9470e4b66650" executionId="5f2629ec-69c2-47ac-b080-ad43cb2f88bb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="412be688-6e12-9d1e-d46e-28cfc9ca2d5c" executionId="798419b4-ff70-4b3c-b5f3-8e0015e10508" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="85b5d604-ff9b-e291-ff62-011aae4415aa" executionId="8c9699bd-f0e2-4c68-8d21-acffbf9f4289" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ab2c9d9d-8cb8-c26a-8fb8-8f8cc185b25a" executionId="8c2d2bdb-55ad-41bd-8a63-26b396a86943" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8cc2dcd9-134f-8c43-f812-f921a20d2544" executionId="99268184-85eb-44b7-91f4-0c47f9fd2812" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4c51fbfc-9f0b-429f-7921-5703d3138404" executionId="95e1bf59-3a8b-409e-b228-069347499170" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cab0271a-f30c-9b42-ba8d-91e037e8e634" executionId="99bc9243-34fa-4700-a311-38d7647d5b58" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="09f252f5-8c64-7e9f-9787-ca0fc956b941" executionId="3194d9a2-7320-4feb-be7d-31850d8a9174" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="104c836b-4b7b-0857-58ea-1cbd5adf12d9" executionId="eb6e8413-2644-4430-ab20-fd8a42f77cfb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bab8cff2-334d-5142-9ee2-cfe25e765f2c" executionId="41dd4956-12ca-4a69-a0d6-9b4a5c5e8a7c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c04399fe-3ada-baee-ce5d-f8b25df9972b" executionId="f67b3082-f3b4-4675-a762-dd64978d9bde" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3e48ba0b-0a68-d8d3-194c-030ace40d6c0" executionId="e5ce9837-6aec-493b-ac79-bdcf00fffc24" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eac8ec57-6368-f222-1435-d07b42a3938a" executionId="5b798131-7602-4583-ad31-b44ad0ed27ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="71ad2b92-cdb8-7c85-767c-079e0d5d71ef" executionId="2fb0d972-676b-47ee-8221-97d5e63cf3f1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0a7e575a-f56a-8c9f-a7e2-8cfbd11fb449" executionId="69fae879-64e5-40f9-87fd-6c117f8f57d2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ddfb161b-854d-d51f-ff4f-d6b8d92f693a" executionId="575e5075-6b34-48f3-99ff-362a130870b7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8c7df7df-aa62-2119-b13c-d495f56ed7c1" executionId="911219f2-c025-49fd-b1d8-d3ea4a0c10a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ebb86d8-c2fb-5ea5-b54e-7d4d3496fda7" executionId="4d58669a-2731-4b66-b71e-87aa95f610fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aec7175e-e2ff-6549-be0e-b247ce894095" executionId="edc10850-ecf9-4add-8d37-ff9ee514fb2e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="85ac5e76-e0e7-3bfa-d014-a599dfb065f4" executionId="da2ae092-379f-4b86-9e0c-996fa24fdec4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c7230a4-c501-5ec7-9831-7c64e0d8e09b" executionId="4cdcaa1a-771d-43d0-96c3-02cf7a708e25" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="73a89fae-5fe4-0a94-85cc-0f42424e4b0f" executionId="b0f1a347-6c62-447d-a970-5f773c23bc9d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7dd24883-dc96-c565-a89c-a7b72101ef18" executionId="8ada01c1-528a-430e-9b28-fb9b499ce14c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4780876a-1366-2bcf-96d5-7af5accd3abc" executionId="bfa7bd5f-8329-4645-be3c-e63c43c99c95" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6bccc612-bd1a-2ff5-44e3-1ebddf4a1c74" executionId="7baedce6-0932-4271-9b8f-6016393a3712" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="80" executed="80" passed="61" failed="19" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.22)
+[xUnit.net 00:00:00.16]   Discovering: Diten.MdmService.Application.Tests
+[xUnit.net 00:00:00.53]   Discovered:  Diten.MdmService.Application.Tests
+[xUnit.net 00:00:00.56]   Starting:    Diten.MdmService.Application.Tests
+[xUnit.net 00:00:00.68]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.68]                   ↓ (pos 1)
+[xUnit.net 00:00:00.68]       Expected: "DRAFT"
+[xUnit.net 00:00:00.68]       Actual:   "Draft"
+[xUnit.net 00:00:00.68]                   ↑ (pos 1)
+[xUnit.net 00:00:00.68]       Stack Trace:
+[xUnit.net 00:00:00.68]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityLookupApprovalStatusTests.cs(35,0): at Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(LegalEntityApprovalStatus status, String expected)
+[xUnit.net 00:00:00.68]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.70]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.70]                   ↓ (pos 1)
+[xUnit.net 00:00:00.70]       Expected: "SUBMITTED"
+[xUnit.net 00:00:00.70]       Actual:   "Submitted"
+[xUnit.net 00:00:00.70]                   ↑ (pos 1)
+[xUnit.net 00:00:00.70]       Stack Trace:
+[xUnit.net 00:00:00.70]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityLookupApprovalStatusTests.cs(35,0): at Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(LegalEntityApprovalStatus status, String expected)
+[xUnit.net 00:00:00.70]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.70]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.70]                   ↓ (pos 1)
+[xUnit.net 00:00:00.70]       Expected: "REJECTED"
+[xUnit.net 00:00:00.70]       Actual:   "Rejected"
+[xUnit.net 00:00:00.70]                   ↑ (pos 1)
+[xUnit.net 00:00:00.70]       Stack Trace:
+[xUnit.net 00:00:00.70]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityLookupApprovalStatusTests.cs(35,0): at Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(LegalEntityApprovalStatus status, String expected)
+[xUnit.net 00:00:00.70]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.70]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.70]                   ↓ (pos 1)
+[xUnit.net 00:00:00.70]       Expected: "APPROVED"
+[xUnit.net 00:00:00.70]       Actual:   "Approved"
+[xUnit.net 00:00:00.70]                   ↑ (pos 1)
+[xUnit.net 00:00:00.70]       Stack Trace:
+[xUnit.net 00:00:00.70]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityLookupApprovalStatusTests.cs(35,0): at Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(LegalEntityApprovalStatus status, String expected)
+[xUnit.net 00:00:00.70]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.70]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.70]                   ↓ (pos 1)
+[xUnit.net 00:00:00.70]       Expected: "REJECTED"
+[xUnit.net 00:00:00.70]       Actual:   "Rejected"
+[xUnit.net 00:00:00.70]                   ↑ (pos 1)
+[xUnit.net 00:00:00.70]       Stack Trace:
+[xUnit.net 00:00:00.70]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityLookupApprovalStatusTests.cs(74,0): at Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable()
+[xUnit.net 00:00:00.70]         --- End of stack trace from previous location ---
+OWNED_MDM_MONGO_STARTED pid=59945 port=63899
+[xUnit.net 00:00:03.27]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:03.27]                   ↓ (pos 1)
+[xUnit.net 00:00:03.27]       Expected: "APPROVED"
+[xUnit.net 00:00:03.27]       Actual:   "Approved"
+[xUnit.net 00:00:03.27]                   ↑ (pos 1)
+[xUnit.net 00:00:03.27]       Stack Trace:
+[xUnit.net 00:00:03.27]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs(78,0): at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase)
+[xUnit.net 00:00:03.27]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs(78,0): at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase)
+[xUnit.net 00:00:03.27]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:03.29]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:03.29]                   ↓ (pos 1)
+[xUnit.net 00:00:03.29]       Expected: "APPROVED"
+[xUnit.net 00:00:03.29]       Actual:   "Approved"
+[xUnit.net 00:00:03.29]                   ↑ (pos 1)
+[xUnit.net 00:00:03.29]       Stack Trace:
+[xUnit.net 00:00:03.29]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs(78,0): at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase)
+[xUnit.net 00:00:03.29]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs(78,0): at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase)
+[xUnit.net 00:00:03.29]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:03.32]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:03.32]                   ↓ (pos 1)
+[xUnit.net 00:00:03.32]       Expected: "APPROVED"
+[xUnit.net 00:00:03.32]       Actual:   "Approved"
+[xUnit.net 00:00:03.32]                   ↑ (pos 1)
+[xUnit.net 00:00:03.32]       Stack Trace:
+[xUnit.net 00:00:03.32]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs(78,0): at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase)
+[xUnit.net 00:00:03.32]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs(78,0): at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase)
+[xUnit.net 00:00:03.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:03.35]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:03.35]                   ↓ (pos 1)
+[xUnit.net 00:00:03.35]       Expected: "APPROVED"
+[xUnit.net 00:00:03.35]       Actual:   "Approved"
+[xUnit.net 00:00:03.35]                   ↑ (pos 1)
+[xUnit.net 00:00:03.35]       Stack Trace:
+[xUnit.net 00:00:03.35]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs(78,0): at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase)
+[xUnit.net 00:00:03.35]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs(78,0): at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase)
+[xUnit.net 00:00:03.35]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:03.40]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:03.40]                   ↓ (pos 1)
+[xUnit.net 00:00:03.40]       Expected: "APPROVED"
+[xUnit.net 00:00:03.40]       Actual:   "Approved"
+[xUnit.net 00:00:03.40]                   ↑ (pos 1)
+[xUnit.net 00:00:03.40]       Stack Trace:
+[xUnit.net 00:00:03.40]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs(78,0): at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase)
+[xUnit.net 00:00:03.40]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs(78,0): at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase)
+[xUnit.net 00:00:03.40]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:03.44]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:03.44]                   ↓ (pos 1)
+[xUnit.net 00:00:03.44]       Expected: "APPROVED"
+[xUnit.net 00:00:03.44]       Actual:   "Approved"
+[xUnit.net 00:00:03.44]                   ↑ (pos 1)
+[xUnit.net 00:00:03.44]       Stack Trace:
+[xUnit.net 00:00:03.44]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs(78,0): at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase)
+[xUnit.net 00:00:03.44]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs(78,0): at Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(String requestCase)
+[xUnit.net 00:00:03.44]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.16]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:04.16]                   ↓ (pos 1)
+[xUnit.net 00:00:04.16]       Expected: "DRAFT"
+[xUnit.net 00:00:04.16]       Actual:   "Draft"
+[xUnit.net 00:00:04.16]                   ↑ (pos 1)
+[xUnit.net 00:00:04.16]       Stack Trace:
+[xUnit.net 00:00:04.16]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillOneTimeTests.cs(43,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft()
+[xUnit.net 00:00:04.16]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillOneTimeTests.cs(49,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft()
+[xUnit.net 00:00:04.16]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.79]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:04.79]                   ↓ (pos 1)
+[xUnit.net 00:00:04.79]       Expected: "APPROVED"
+[xUnit.net 00:00:04.79]       Actual:   "Approved"
+[xUnit.net 00:00:04.79]                   ↑ (pos 1)
+[xUnit.net 00:00:04.79]       Stack Trace:
+[xUnit.net 00:00:04.79]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(60,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:04.79]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(46,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:04.79]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:05.66]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:05.66]                   ↓ (pos 1)
+[xUnit.net 00:00:05.66]       Expected: "APPROVED"
+[xUnit.net 00:00:05.66]       Actual:   "Approved"
+[xUnit.net 00:00:05.66]                   ↑ (pos 1)
+[xUnit.net 00:00:05.66]       Stack Trace:
+[xUnit.net 00:00:05.66]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(60,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:05.66]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(46,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:05.66]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:06.30]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:06.30]                   ↓ (pos 1)
+[xUnit.net 00:00:06.30]       Expected: "APPROVED"
+[xUnit.net 00:00:06.30]       Actual:   "Approved"
+[xUnit.net 00:00:06.30]                   ↑ (pos 1)
+[xUnit.net 00:00:06.30]       Stack Trace:
+[xUnit.net 00:00:06.30]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(60,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:06.30]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(46,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:06.30]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:07.31]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:07.31]                   ↓ (pos 1)
+[xUnit.net 00:00:07.31]       Expected: "APPROVED"
+[xUnit.net 00:00:07.31]       Actual:   "Approved"
+[xUnit.net 00:00:07.31]                   ↑ (pos 1)
+[xUnit.net 00:00:07.31]       Stack Trace:
+[xUnit.net 00:00:07.31]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(60,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:07.31]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(46,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:07.31]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:07.89]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:07.89]                   ↓ (pos 1)
+[xUnit.net 00:00:07.89]       Expected: "APPROVED"
+[xUnit.net 00:00:07.89]       Actual:   "Approved"
+[xUnit.net 00:00:07.89]                   ↑ (pos 1)
+[xUnit.net 00:00:07.89]       Stack Trace:
+[xUnit.net 00:00:07.89]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(60,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:07.90]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(46,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:07.90]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:08.75]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:08.75]                   ↓ (pos 1)
+[xUnit.net 00:00:08.75]       Expected: "APPROVED"
+[xUnit.net 00:00:08.75]       Actual:   "Approved"
+[xUnit.net 00:00:08.75]                   ↑ (pos 1)
+[xUnit.net 00:00:08.75]       Stack Trace:
+[xUnit.net 00:00:08.75]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(60,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:08.75]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(46,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:08.75]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:09.23]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:09.23]                   ↓ (pos 1)
+[xUnit.net 00:00:09.23]       Expected: "APPROVED"
+[xUnit.net 00:00:09.23]       Actual:   "Approved"
+[xUnit.net 00:00:09.23]                   ↑ (pos 1)
+[xUnit.net 00:00:09.23]       Stack Trace:
+[xUnit.net 00:00:09.23]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(60,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:09.23]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs(46,0): at Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(String seedRow)
+[xUnit.net 00:00:09.23]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:09.99]   Finished:    Diten.MdmService.Application.Tests
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:12:55.3670080+03:00">
+        <Text>[xUnit.net 00:00:00.68]     Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Draft, expected: "DRAFT") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:12:55.4432840+03:00">
+        <Text>[xUnit.net 00:00:00.70]     Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Submitted, expected: "SUBMITTED") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:12:55.4433920+03:00">
+        <Text>[xUnit.net 00:00:00.70]     Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Rejected, expected: "REJECTED") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:12:55.4434530+03:00">
+        <Text>[xUnit.net 00:00:00.70]     Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case(status: Approved, expected: "APPROVED") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:12:55.4435100+03:00">
+        <Text>[xUnit.net 00:00:00.70]     Diten.MdmService.Application.Tests.LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:12:57.9540700+03:00">
+        <Text>[xUnit.net 00:00:03.27]     Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: "null") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:12:57.9800000+03:00">
+        <Text>[xUnit.net 00:00:03.29]     Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: "DRAFT") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:12:58.0054510+03:00">
+        <Text>[xUnit.net 00:00:03.32]     Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: "7") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:12:58.0421980+03:00">
+        <Text>[xUnit.net 00:00:03.35]     Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: "APPROVED") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:12:58.0863570+03:00">
+        <Text>[xUnit.net 00:00:03.40]     Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: "Rejected") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:12:58.1300240+03:00">
+        <Text>[xUnit.net 00:00:03.44]     Diten.MdmService.Application.Tests.LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends(requestCase: "omitted") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:12:58.8687270+03:00">
+        <Text>[xUnit.net 00:00:04.16]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:12:59.4801210+03:00">
+        <Text>[xUnit.net 00:00:04.79]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R05") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:13:00.3458150+03:00">
+        <Text>[xUnit.net 00:00:05.66]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R10") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:13:00.9917540+03:00">
+        <Text>[xUnit.net 00:00:06.30]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R02") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:13:02.0014680+03:00">
+        <Text>[xUnit.net 00:00:07.31]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R01") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:13:02.5831230+03:00">
+        <Text>[xUnit.net 00:00:07.89]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R04") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:13:03.4351180+03:00">
+        <Text>[xUnit.net 00:00:08.75]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R06") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:13:03.9188550+03:00">
+        <Text>[xUnit.net 00:00:09.23]     Diten.MdmService.Application.Tests.LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row(seedRow: "R03") [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

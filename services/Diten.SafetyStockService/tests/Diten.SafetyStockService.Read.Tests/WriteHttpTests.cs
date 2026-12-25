@@ -62,14 +62,15 @@ public sealed class WriteHttpTests
     }
 
     [Fact]
-    public void Manifest_DeclaresAllEnforcedApiOnlyPermissions()
+    public void AC_S23a_Manifest_DeclaresAllEnforcedApiOnlyPermissions()
     {
         var manifest = new SafetyStockManifestProvider().GetManifest();
         var keys = manifest.ApiPermissions!.Select(p => p.PermissionKey).ToHashSet(StringComparer.Ordinal);
         Assert.Equal(new[]
         {
             "safety-stock.evaluations.read", "safety-stock.policies.create", "safety-stock.policies.read",
-            "safety-stock.policies.review", "safety-stock.policies.submit", "safety-stock.policies.update"
+            "safety-stock.policies.review", "safety-stock.policies.submit", "safety-stock.policies.update",
+            "safety-stock.quantities.activate"
         }, keys.OrderBy(key => key, StringComparer.Ordinal));
         Assert.All(manifest.ApiPermissions!, permission => Assert.Equal("Tenant", permission.Scope));
         Assert.Empty(manifest.Pages);

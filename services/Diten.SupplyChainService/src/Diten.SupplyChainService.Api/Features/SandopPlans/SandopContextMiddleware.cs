@@ -10,13 +10,16 @@ public static class SandopContextMiddleware
  {var arr=values.ToArray();value=Guid.Empty;return arr.Length==1&&Guid.TryParseExact(arr[0],"D",out value);}
  static bool Header(HttpRequest r,string name,out Guid value)=>UniqueUuid(r.Headers.TryGetValue(name,out var values)?values.Select(x=>(string?)x):[],out value);
  static bool Claim(ClaimsPrincipal p,string name,out Guid value)=>UniqueUuid(p.FindAll(name).Select(x=>(string?)x.Value),out value)&&value!=Guid.Empty;
- public static async Task<Resolution> ResolveAsync(HttpContext http,string permission,bool mutation)
+ public static Task<Resolution> ResolveAsync(HttpContext http,string permission,bool mutation)=>ResolveAsync(http,[permission],mutation);
+ // DL-4 (pack §27.6 step 2): the gate opens on ANY of the given keys — recordSandopSignOff passes .sign-off.record and the five
+ // role keys; the other five operations pass their one key. Which role the body may name is decided after the body (step 9).
+ public static async Task<Resolution> ResolveAsync(HttpContext http,IReadOnlyList<string> permissions,bool mutation)
  { var valid=Header(http.Request,"X-Correlation-Id",out var correlation);if(!valid)correlation=Guid.NewGuid();
  http.Response.Headers["X-Correlation-Id"]=correlation.ToString();
  if(http.User.Identity?.IsAuthenticated!=true)return new(default,"",correlation,401,"UNAUTHENTICATED");
  // R-2 alignment (owner, 2026-10-18): the token carries no legal_entity_id any more (AuthService, R-2 66250b1a1), so only
  // tenant and actor are read from it; requiring the claim refused every real user with 403.
- if(!Claim(http.User,"tenant_id",out var tenant)||!Claim(http.User,"sub",out var actor)||!http.User.HasClaim("permission",permission))return new(default,"",correlation,403,"FORBIDDEN");
+ if(!Claim(http.User,"tenant_id",out var tenant)||!Claim(http.User,"sub",out var actor)||!permissions.Any(p=>http.User.HasClaim("permission",p)))return new(default,"",correlation,403,"FORBIDDEN");
  if(!valid)return new(default,"",correlation,400,"INVALID_CORRELATION_ID");
  if(!Header(http.Request,"X-Tenant-Id",out var headerTenant)||!Header(http.Request,"X-Legal-Entity-Id",out var le)||le==Guid.Empty)return new(default,"",correlation,400,"INVALID_REQUEST");
  if(tenant!=headerTenant)return new(default,"",correlation,403,"FORBIDDEN");

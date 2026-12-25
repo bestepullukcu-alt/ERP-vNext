@@ -52,4 +52,13 @@
   <data name="ActionApprove" xml:space="preserve"><value>Aprobar</value></data>
   <data name="ConfirmApprove" xml:space="preserve"><value>¿Aprobar esta orden de compra? Las órdenes aprobadas quedan abiertas para la recepción de mercancías.</value></data>
   <data name="ApproveSuccess" xml:space="preserve"><value>Orden de compra aprobada.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Esta acción no está permitida en el estado actual de la orden de compra.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>No se encontró la orden de compra.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>No se encontró el proveedor, la solicitud de compra o el artículo.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Los datos enviados están incompletos o contienen valores no válidos. Revise los campos e inténtelo de nuevo.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Este proveedor está cerrado a transacciones en esta empresa. Compruebe su estado en la ficha del proveedor.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>Orden de compra no encontrada</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>Es posible que se haya eliminado o que pertenezca a otra empresa. Vuelva a la lista y abra el registro desde allí.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>No se pudo cargar el registro</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>El servicio no respondió como se esperaba. Actualice la página en unos instantes; si el problema continúa, póngase en contacto con su administrador.</value></data>
 </root>

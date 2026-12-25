@@ -54,7 +54,34 @@ public sealed record PoLineInput(
 public sealed record PurchaseOrderUpsertRequest(
     string SupplierId,
     string? RequisitionId,
-    string Currency,
+    string? Currency,
     List<PoLineInput>? Lines,
+    string? SourceSystem,
+    string? ExternalRef);
+
+// ══ MOD-0141 DL-6 request records (pack §8 Revizyon 3 F-1: every field nullable — refused in the handler with 422) ══
+
+/// <summary>
+/// DL-6 — a purchase-order line of the <c>PATCH</c> body. <see cref="PoLineId"/> is optional (pack §8 Revizyon 3 F-5): a line
+/// carrying the id of a line on the record keeps that id; a line without one is new and gets a server id.
+/// </summary>
+public sealed record PoUpdateLineInput(
+    string? PoLineId,
+    string? ItemId,
+    string? SkuId,
+    string? Quantity,
+    string? UomId,
+    string? UnitPrice);
+
+/// <summary>
+/// DL-6 — <c>PATCH /api/purchase-orders/{poId}</c> body (contract PurchaseOrderUpdate): full replacement of <c>lines</c>,
+/// <c>currency</c>, <c>sourceSystem</c>, <c>externalRef</c>. <c>supplierId</c> / <c>requisitionId</c> cannot change (sahip
+/// kararı V-5): absent, null or blank → kept; given → must equal the record's value (else 422).
+/// </summary>
+public sealed record PurchaseOrderUpdateRequest(
+    string? SupplierId,
+    string? RequisitionId,
+    string? Currency,
+    List<PoUpdateLineInput>? Lines,
     string? SourceSystem,
     string? ExternalRef);

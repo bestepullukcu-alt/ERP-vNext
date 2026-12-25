@@ -1,0 +1,19 @@
+# ACL NEG R1 — kaynak incelemesi 02 Root değerlendirmesi
+
+30 Kasım 2026 Asia/Baku, UTC 2026-11-30T10:45:55.802876+00:00. Aynı WP-0230-DL12-ACL-NEG-01-R1 hazırlığı IN_PROGRESS; MEASUREMENT GO yok.
+
+Bağımsız tam kaynak sonucu UYGUN DEĞİL;0kritik/1engelleyici. Yazar /root/pvg_acl_neg_r1_preparation_recovery_01 ve inceleyen /root/pvg_acl_neg_r1_source_recovery_review_01 ayrıdır; gpt-6.2-astra/high istenir, actual unknown. Ham02 MD10256B SHA1eb6f298dcb9921d07e3b3ab0f13aa4cd3fbe78ad0ccd9f5c9775e5c0c51f35b ve proof24254B SHAef958be50b6e9c1dcfdd910f3a47df9a5fb27b285d93145345a3a0b07f0d825a tamamı Root tarafından okundu, değiştirilmeden korunur. Donmuş02 ZIP407509B SHA01f9c65f0c15093c15231f253b498b9017547edc468b247731e3c51db7117736 bu dalda PREPARED-SOURCE-02.zip olarak saklanır.
+
+Root observer1–656 ve runner1–597 tamamını okudu; önceki okumadaki parser1–283 bayt eşliğiyle aynıdır.20üye diskle ayrıca eşleştirildi, 75486B SOURCE02→02 ve 46820B01→02 diffleri yeniden üretilip teslimle birebir doğrulandı. Altı çalışma dosyası manifest2bad76921e98575e0286549a617f2258df0fd0dac72bae6d9f74145266e8e239 ile eş; PythonAST değişen read_json/measurement_decision/main dışında01işlevleri eş. Tam import/komut/tür/query envanteri kaynakla karşılaştırıldı. Rootdosya/AST/diff kanıtı PREPARED-SOURCE-ROOT-PROOF-02.json içinde. Bunlar çalışma testi değildir.
+
+## Kapanış ve itiraz
+
+F1kapandı: runner335–348 ve observer19–25, zorunlu64lowerhex ve gerçekmanifestpinini yazım/SDKöncesinde zorluyor. F2kapandı: runner316–341 ve observer22–43, aynı tek karar baytlarından hash+strictUTF8 ile sınırlı ilk frontmatterda yalnız7tekilalan ve açıkdecision MEASUREMENT_GO/tamWP/faz/statü/prompt/matris/manifest eşliğini arıyor. Gövde onay üretemiyor. F3kapandı: observer121–203/269–289/430–469/482–500/586–606 gerçekCIM/TCPquerysequence/start/end/phase/rawcandidate ve beklenentuple'ı ilk hataya bağlıyor; öncekiPoll verisi açıkça tarihsel. F4kapandı: observer205–242, ilgiliPIDgrupları primary/observer/bilinen/transitiveçocuklar için kabul/priorPIDskip öncesi tutuluyor, çifte grup STOP.
+
+F5kısmen açık kabul: runner531–535 ilk üsttraceback+durumu create-new/flush/fsync ile kaynakmetadata541'den önce koruyor. Ancak408–410 durumfalse/yollarNone; original.raw432 ve mutant.raw439 başarıyla kaydedilmişken source441 yazımı açıp truncate/kısmi yazdıktan sonra hata verirse442–443'e ulaşılamaz. Kalıcıcore529 yanlışfalse/None ve543–544 mevcut iki RAW için yanlışfalse verir. Restore453 hata verirse455'e geçilemez; belirsiz kaynak mutant diye görünebilir. Bu statik karşıörnektir; gerçekpartialwrite ölçülmedi. Root hamincelemeye itiraz etmiyor; yazarın F5'in tümü kapalı iddiası bu yolda kabul edilmiyor. Yeni başka blocker saptanmadı.
+
+## Dar düzeltme koşulu
+
+Aynı PREPARATION-GO-01.md@84bb487053ce81b27f3f692231d9593682340806/c1a659 ve exactv1.3/39126 kapsamında ayrı yazar yalnız incident-preservation alanlarını düzeltir. Kaydedilen RAW yolları başarıyla saklandıkları anda kaynak yazımından önce kayda girer; yazım girişimi, başarılı tamamlanma ve RAW eşliğiyle doğrulanmış içerik birbirinden ayrılır. Mutant veya restore yazımı başlatıldığında current içerik bilinmiyor olarak kalabilir; yazım hatası sahte true/false/absence üretmez. İlk durablecore için ek kaynakstat/hash beklenmez. Sonraki metadata ilkdurumu ezmeden ayrı kalır. Önceki02zip/manifest/diff/handoff değişmez; yeni03freeze/manifest ve tamdiff/AST teslimi, ayrı tam inceleme ve Rootappraisal gerekir. Bu yeni test, mutation, dokuzuncuvaka, ürün/parserveya ledger düzeltmesi değildir. Root kod yazmaz; runtime açılmaz.
+
+Kuyruk yalnızrecord güncellenir; IN_PROGRESS/since2026-11-28 ve diğer51satır aynıdır. EskiNEG01STOP0/8, yeniR1ölçüm0/8; sourceclosure/MEASUREMENTGO/E2/E4/ACCEPTED/Done/F-Gentegrasyon/producer/UnixCI/yayın/PR/cleanup yok. Owner3af publication/operationalfalse, commonGREEN F-only ve diğer kapılar değişmez. Raw02inceleme tam korunduğu için03yenidenincelemede aynıbulgu/itiraz gösterilir.

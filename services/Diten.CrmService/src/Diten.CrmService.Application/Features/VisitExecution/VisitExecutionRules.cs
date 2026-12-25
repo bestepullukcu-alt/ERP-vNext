@@ -154,10 +154,7 @@ public static class VisitExecutionRules
             return Capture($"kind must be one of: {string.Join(", ", VisitExecutionKinds.All)}.");
         }
 
-        var products = (plan.ContentItems ?? new List<PlannedVisitContentItem>())
-            .GroupBy(i => i.ProductId)
-            .ToDictionary(g => g.Key, g => g.SelectMany(i => i.Steps ?? new List<PlannedVisitContentStep>())
-                .Select(s => s.StepId).ToHashSet());
+        var products = StepsByProduct(plan);
 
         var timings = capture.ProductTimings ?? Array.Empty<VisitProductTimingInput>();
         if (timings.Any(t => !products.ContainsKey(t.ProductId)) || timings.Any(t => !InRange(t.Seconds))
@@ -166,7 +163,11 @@ public static class VisitExecutionRules
             return Capture("productTimings: each product of the visit once, seconds 0–86400.");
         }
 
-        var slides = capture.SlideTimings ?? Array.Empty<VisitSlideTimingInput>();
+        // WP-VW-W3-FIX-2 (§NE 4) — an older client draws a product card as a slide and sends its time with an EMPTY step
+        // id: on a plan product WITHOUT steps that one entry is not a 400; it is dropped (never stored, DropProductCardSlides).
+        var slides = (capture.SlideTimings ?? Array.Empty<VisitSlideTimingInput>())
+            .Where(s => !IsProductCardSlide(products, s))
+            .ToList();
         if (slides.Any(s => !products.TryGetValue(s.ProductId, out var steps) || !steps.Contains(s.StepId))
             || slides.Any(s => !InRange(s.Seconds))
             || slides.GroupBy(s => (s.ProductId, s.StepId)).Any(g => g.Count() > 1))
@@ -251,6 +252,31 @@ public static class VisitExecutionRules
         return (null, ids);
     }
 
+    /// <summary>The plan's products, each with its frozen step ids (a product without content has none).</summary>
+    private static Dictionary<Guid, HashSet<Guid>> StepsByProduct(PlanAtom plan)
+        => (plan.ContentItems ?? new List<PlannedVisitContentItem>())
+            .GroupBy(i => i.ProductId)
+            .ToDictionary(g => g.Key, g => g.SelectMany(i => i.Steps ?? new List<PlannedVisitContentStep>())
+                .Select(s => s.StepId).ToHashSet());
+
+    /// <summary>WP-VW-W3-FIX-2 (§NE 4) — the slide time an older client sends for a product card: an EMPTY step id on a
+    /// plan product that has NO step. Both together, nothing else.</summary>
+    private static bool IsProductCardSlide(IReadOnlyDictionary<Guid, HashSet<Guid>> products, VisitSlideTimingInput slide)
+        => slide.StepId == Guid.Empty && products.TryGetValue(slide.ProductId, out var steps) && steps.Count == 0;
+
+    /// <summary>WP-VW-W3-FIX-2 (§NE 4) — the capture without the product-card slide times (<see cref="ValidateCapture"/>
+    /// accepts them; they are never stored). Everything else of the capture is unchanged.</summary>
+    public static VisitCaptureInput DropProductCardSlides(PlanAtom plan, VisitCaptureInput capture)
+    {
+        if (capture.SlideTimings is not { Count: > 0 } slides)
+        {
+            return capture;
+        }
+
+        var products = StepsByProduct(plan);
+        return capture with { SlideTimings = slides.Where(s => !IsProductCardSlide(products, s)).ToList() };
+    }
+
     /// <summary>A FULL replacement of the capture on the record (kind kept when the body leaves it out).</summary>
     public static void ApplyCapture(ExecutionEntity execution, VisitCaptureInput capture, IReadOnlyList<Guid> coVisitors)
     {
@@ -327,15 +353,19 @@ public static class VisitExecutionRules
         target.ShortVisitSeconds = input.ShortVisitSeconds ?? target.ShortVisitSeconds;
         target.DoctorConfirmation = input.DoctorConfirmation ?? target.DoctorConfirmation;
         target.DurationConsistency = input.DurationConsistency ?? target.DurationConsistency;
+        // WP-VW-W3E (W3E-BE-a) — off | optional | required
+        target.QrMode = Pick(input.QrMode, VisitQrModes.All, target.QrMode, out var b4)!;
+        target.AntiFraudMode = Pick(input.AntiFraudMode, VisitAntiFraudModes.All, target.AntiFraudMode, out var b5)!; // W3E-BE-b
 
-        if (b1 || b2 || b3
+        if (b1 || b2 || b3 || b4 || b5
             || target.RadiusMeters is < VisitEvidencePolicyDefaults.MinRadiusMeters or > VisitEvidencePolicyDefaults.MaxRadiusMeters
             || target.MaxAccuracyMeters is < VisitEvidencePolicyDefaults.MinAccuracyMeters or > VisitEvidencePolicyDefaults.MaxAccuracyMetersBound
             || target.ShortVisitSeconds is < VisitEvidencePolicyDefaults.MinShortVisitSeconds or > VisitEvidencePolicyDefaults.MaxShortVisitSeconds)
         {
             return new Failure(
                 "Policy out of bounds: locationMode required|info, photoMode required|optional, accountWithoutLocation " +
-                "allow_flagged|block, radiusMeters 50–5000, maxAccuracyMeters 10–1000, shortVisitSeconds 30–1800.",
+                "allow_flagged|block, radiusMeters 50–5000, maxAccuracyMeters 10–1000, shortVisitSeconds 30–1800, " +
+                "qrMode off|optional|required, antiFraudMode off|flag.",
                 VisitExecutionErrorCodes.PolicyInvalid, 400);
         }
 
@@ -345,7 +375,7 @@ public static class VisitExecutionRules
     public static VisitEvidencePolicyDto ToDto(VisitEvidencePolicy policy, bool isDefault)
         => new(policy.LocationMode, policy.RadiusMeters, policy.MaxAccuracyMeters, policy.PhotoMode,
             policy.DoctorConfirmation, policy.DurationConsistency, policy.ShortVisitSeconds, policy.AccountWithoutLocation,
-            isDefault, policy.Version, policy.UpdatedBy, policy.UpdatedAt);
+            isDefault, policy.Version, policy.UpdatedBy, policy.UpdatedAt, QrMode: policy.QrMode, AntiFraudMode: policy.AntiFraudMode);
 
     // ── the client view ──────────────────────────────────────────────────────────────────────────────────────────
 
@@ -380,7 +410,9 @@ public static class VisitExecutionRules
             e.Flags.ToList(),
             Diten.CrmService.Application.Features.VisitReport.VisitReportDeadline.For(plannedDate),
             e.ExceptionId,
-            e.RelaxedRules.ToList());
+            e.RelaxedRules.ToList(),
+            e.Qr is null ? null : new VisitExecutionQrDto(e.Qr.Status, e.Qr.AccountId, e.Qr.Version, e.Qr.ScannedAt, e.Qr.MatchedVia),
+            DeviceEvidenceRules.ToDto(e.Device));
     }
 
     // ── helpers ──────────────────────────────────────────────────────────────────────────────────────────────────

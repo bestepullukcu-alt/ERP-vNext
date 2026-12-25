@@ -126,6 +126,10 @@ public static class PlatformCollections
     /// <summary>MOD-0031 Evidence Linking (slice 1) — object ↔ document/version evidence links.</summary>
     public const string EvidenceLinks = "evidence_links";
     public const string FeatureCategories = "platform_feature_categories";
+    /// <summary>MOD-0040-FU02 Record Code Service — counters, the append-only allocation ledger, group-prefix settings.</summary>
+    public const string RecordCodeAllocations = "record_code_allocations";
+    public const string RecordCodeCounters = "record_code_counters";
+    public const string RecordCodeGroupPrefixes = "record_code_group_prefixes";
     public const string InterfaceActiveSnapshots = "platform_interface_active_snapshots";
     public const string InterfaceDefinitions = "platform_interface_definitions";
     public const string InterfaceDiscoveryBatches = "platform_interface_discovery_batches";
@@ -161,6 +165,8 @@ public static class PlatformCollections
     public const string ModulePageDescriptors = "platform_module_page_descriptors";
     public const string ModuleServices = "platform_module_services";
     public const string NotificationDispatches = "notification_dispatches";
+    // WP-VW-W5 W5-FIX2 (F-1) — the internal event dispatch's idempotency keys (one row per tenant, module, key).
+    public const string InternalDispatchKeys = "notification_internal_dispatch_keys";
     public const string NotificationEventDefinitions = "notification_event_definitions";
     public const string NotificationTemplates = "notification_templates";
     public const string OrganizationFieldDefinitions = "organization_field_definitions";

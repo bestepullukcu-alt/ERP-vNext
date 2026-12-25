@@ -1,0 +1,1098 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="597e76c8-356d-4d4f-a10d-1b1133dc0ca4" name="@192 2026-12-02 10:20:11" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-02T10:20:11.3447770+03:00" queuing="2026-12-02T10:20:11.3447770+03:00" start="2026-12-02T10:20:07.0876200+03:00" finish="2026-12-02T10:20:18.6568480+03:00" />
+  <TestSettings name="default" id="a01aa1c6-8e8a-4d3e-b594-6d6db9bcdfe7">
+    <Deployment runDeploymentRoot="_192_2026-12-02_10_20_11" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="100b920c-692a-4954-88ee-af913ac4953d" testId="40ce3137-69bf-66b5-48d8-db83fa06ae00" testName="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: &quot;null&quot;)" computerName="192" duration="00:00:00.1589787" startTime="2026-12-02T10:20:17.9725300+03:00" endTime="2026-12-02T10:20:17.9725300+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="100b920c-692a-4954-88ee-af913ac4953d" />
+    <UnitTestResult executionId="95db722d-892f-411c-a8a0-1e912a5e6c58" testId="52abe2f8-e050-dbe0-b354-c277aa60a4c9" testName="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http(approval: 3, expected: &quot;APPROVED&quot;)" computerName="192" duration="00:00:00.0195323" startTime="2026-12-02T10:20:18.1181880+03:00" endTime="2026-12-02T10:20:18.1181880+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="95db722d-892f-411c-a8a0-1e912a5e6c58" />
+    <UnitTestResult executionId="606a1838-2d1d-479c-ad45-0decc2f93046" testId="677b91c3-30ca-2702-98f1-c9490db85fc3" testName="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http(approval: 2, expected: &quot;SUBMITTED&quot;)" computerName="192" duration="00:00:00.0096834" startTime="2026-12-02T10:20:18.1441500+03:00" endTime="2026-12-02T10:20:18.1441510+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="606a1838-2d1d-479c-ad45-0decc2f93046" />
+    <UnitTestResult executionId="60bb4abe-8b8c-433b-8419-1ee6c3d74cd8" testId="8ffd3e74-dc65-77e4-a650-7bbf41fbd238" testName="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping" computerName="192" duration="00:00:02.4932814" startTime="2026-12-02T10:20:17.8128980+03:00" endTime="2026-12-02T10:20:17.8128980+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="60bb4abe-8b8c-433b-8419-1ee6c3d74cd8" />
+    <UnitTestResult executionId="f17dd0a7-7b12-45b4-8021-850de257ec12" testId="9251aae8-3544-f892-8029-77e0243290f7" testName="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: &quot;Rejected&quot;)" computerName="192" duration="00:00:00.0214781" startTime="2026-12-02T10:20:18.0300390+03:00" endTime="2026-12-02T10:20:18.0300390+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f17dd0a7-7b12-45b4-8021-850de257ec12" />
+    <UnitTestResult executionId="3a3a85f8-76c8-449c-97ad-19c2205be1db" testId="fbcb9a03-2035-0206-3264-80874e5c4687" testName="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: &quot;omitted&quot;)" computerName="192" duration="00:00:00.0183889" startTime="2026-12-02T10:20:17.9911120+03:00" endTime="2026-12-02T10:20:17.9911130+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3a3a85f8-76c8-449c-97ad-19c2205be1db" />
+    <UnitTestResult executionId="64822ff6-5eda-4acd-b985-1c4a3514f7aa" testId="f31635b8-cc74-3607-2775-74fcb4c11f1d" testName="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved" computerName="192" duration="00:00:02.5215373" startTime="2026-12-02T10:20:15.3199210+03:00" endTime="2026-12-02T10:20:15.3199210+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="64822ff6-5eda-4acd-b985-1c4a3514f7aa">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "APPROVED"
+Actual:   "DRAFT"
+           ↑ (pos 0)</Message>
+          <StackTrace>   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 35
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 46
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1c21ea4b-5267-4a99-bffc-78763c0f3e84" testId="dfccc0a9-131a-e07d-a41c-494ee9ea6f7f" testName="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http(approval: 4, expected: &quot;REJECTED&quot;)" computerName="192" duration="00:00:00.0099759" startTime="2026-12-02T10:20:18.1283750+03:00" endTime="2026-12-02T10:20:18.1283750+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1c21ea4b-5267-4a99-bffc-78763c0f3e84" />
+    <UnitTestResult executionId="09193192-f623-453a-a80f-04511bf3ef3a" testId="5872d8f2-8e02-4af9-0607-c604358c2bd6" testName="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillAuditTests.Not_applicable_call_forwards_nothing" computerName="192" duration="00:00:00.0299538" startTime="2026-12-02T10:20:10.0535640+03:00" endTime="2026-12-02T10:20:10.0535640+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="09193192-f623-453a-a80f-04511bf3ef3a" />
+    <UnitTestResult executionId="bc8b4175-d788-4491-baaf-23f87e05951f" testId="d8ad16ea-afa3-f6ea-164b-4229a04c45c4" testName="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http" computerName="192" duration="00:00:00.0128919" startTime="2026-12-02T10:20:18.1572590+03:00" endTime="2026-12-02T10:20:18.1572590+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bc8b4175-d788-4491-baaf-23f87e05951f" />
+    <UnitTestResult executionId="a4c911da-46c7-4cb2-a9a1-11638b67ccfb" testId="8c3159d8-3a93-3145-3ab2-42775ab15553" testName="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillAuditTests.Two_runners_together_forward_once_per_transfer" computerName="192" duration="00:00:00.1761474" startTime="2026-12-02T10:20:10.2299290+03:00" endTime="2026-12-02T10:20:10.2299290+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a4c911da-46c7-4cb2-a9a1-11638b67ccfb" />
+    <UnitTestResult executionId="ce8d1781-892c-4b4a-91be-f3e5de74a190" testId="def94de2-e487-d319-512f-06bb04be00eb" testName="Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms" computerName="192" duration="00:00:00.0140767" startTime="2026-12-02T10:20:18.0805850+03:00" endTime="2026-12-02T10:20:18.0805860+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce8d1781-892c-4b4a-91be-f3e5de74a190" />
+    <UnitTestResult executionId="175c1483-567e-480d-9f91-e854651bca5d" testId="c99df6bf-3006-f5ee-5c0a-245a91bacf57" testName="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: &quot;7&quot;)" computerName="192" duration="00:00:00.0152903" startTime="2026-12-02T10:20:18.0661920+03:00" endTime="2026-12-02T10:20:18.0661920+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="175c1483-567e-480d-9f91-e854651bca5d" />
+    <UnitTestResult executionId="949b2cea-f5f1-4a9f-8890-0f54ce72eb97" testId="56ebd76e-7e1e-7bae-8236-514a668f82f4" testName="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod" computerName="192" duration="00:00:00.0684160" startTime="2026-12-02T10:20:10.2996960+03:00" endTime="2026-12-02T10:20:10.2996960+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="949b2cea-f5f1-4a9f-8890-0f54ce72eb97" />
+    <UnitTestResult executionId="50fef592-0e0c-4604-95b4-ec8839cdac3f" testId="8eedd075-f555-300e-6579-357b1fe9818c" testName="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved" computerName="192" duration="00:00:00.0771983" startTime="2026-12-02T10:20:18.2517870+03:00" endTime="2026-12-02T10:20:18.2517870+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="50fef592-0e0c-4604-95b4-ec8839cdac3f" />
+    <UnitTestResult executionId="3a2ca879-f790-4372-9d5a-8e7aabfadc74" testId="6d017b7f-f762-c64a-5d73-3df01728be92" testName="Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms" computerName="192" duration="00:00:00.0175943" startTime="2026-12-02T10:20:18.0983730+03:00" endTime="2026-12-02T10:20:18.0983730+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3a2ca879-f790-4372-9d5a-8e7aabfadc74" />
+    <UnitTestResult executionId="be1ab040-37c5-4c41-a383-6a3f4353d1f0" testId="e742a828-9913-247b-e890-5c95f2c992cb" testName="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties" computerName="192" duration="00:00:00.0071268" startTime="2026-12-02T10:20:18.2591370+03:00" endTime="2026-12-02T10:20:18.2591370+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be1ab040-37c5-4c41-a383-6a3f4353d1f0" />
+    <UnitTestResult executionId="22c3c417-392f-4add-bf17-f27c537ae03d" testId="5cbd30f5-1b2e-574d-d8bf-09137c3601da" testName="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: &quot;APPROVED&quot;)" computerName="192" duration="00:00:00.0169024" startTime="2026-12-02T10:20:18.0082980+03:00" endTime="2026-12-02T10:20:18.0082980+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="22c3c417-392f-4add-bf17-f27c537ae03d" />
+    <UnitTestResult executionId="b6a4ad40-01b7-4db4-8b68-e2d6c66081c1" testId="e6d2f8d1-e759-a4bc-783a-7198808f3c02" testName="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Store_failure_at_start_stops_the_host" computerName="192" duration="00:00:02.4909724" startTime="2026-12-02T10:20:12.8440000+03:00" endTime="2026-12-02T10:20:12.8440000+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b6a4ad40-01b7-4db4-8b68-e2d6c66081c1">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.NotNull() Failure: Value is null</Message>
+          <StackTrace>   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Store_failure_at_start_stops_the_host() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 61
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Store_failure_at_start_stops_the_host() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 69
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5a8bc25f-9886-423e-ae12-c4462486d9ad" testId="c898138a-26c5-2a94-2000-517cf3c58d2f" testName="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http(approval: 1, expected: &quot;DRAFT&quot;)" computerName="192" duration="00:00:00.0057580" startTime="2026-12-02T10:20:18.1342810+03:00" endTime="2026-12-02T10:20:18.1342810+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5a8bc25f-9886-423e-ae12-c4462486d9ad" />
+    <UnitTestResult executionId="9e966e1e-ccf2-49c2-ad60-5826681ca82a" testId="77ac1520-71fe-20df-8887-0f61ae6b320f" testName="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: &quot;DRAFT&quot;)" computerName="192" duration="00:00:00.0203536" startTime="2026-12-02T10:20:18.0507160+03:00" endTime="2026-12-02T10:20:18.0507160+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9e966e1e-ccf2-49c2-ad60-5826681ca82a" />
+    <UnitTestResult executionId="b54d282e-7203-4326-9a46-b51eac39046a" testId="2abab078-5cf0-1345-a3d5-bc8513178fca" testName="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillAuditTests.Each_transfer_forwards_one_system_audit_record" computerName="192" duration="00:00:00.2124853" startTime="2026-12-02T10:20:10.0230370+03:00" endTime="2026-12-02T10:20:10.0230500+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b54d282e-7203-4326-9a46-b51eac39046a" />
+    <UnitTestResult executionId="0085b91f-0a8f-4dd1-bc17-bea3b54c17ac" testId="a96b815b-ccc3-5321-ac1c-311a193f864e" testName="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties" computerName="192" duration="00:00:00.0169256" startTime="2026-12-02T10:20:18.1743790+03:00" endTime="2026-12-02T10:20:18.1743790+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0085b91f-0a8f-4dd1-bc17-bea3b54c17ac" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="f31635b8-cc74-3607-2775-74fcb4c11f1d">
+      <Execution id="64822ff6-5eda-4acd-b985-1c4a3514f7aa" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests" name="First_answer_after_start_is_approved" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http(approval: 2, expected: &quot;SUBMITTED&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="677b91c3-30ca-2702-98f1-c9490db85fc3">
+      <Execution id="606a1838-2d1d-479c-ad45-0decc2f93046" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests" name="Lookup_validation_carries_approval_status_over_http" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillAuditTests.Two_runners_together_forward_once_per_transfer" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="8c3159d8-3a93-3145-3ab2-42775ab15553">
+      <Execution id="a4c911da-46c7-4cb2-a9a1-11638b67ccfb" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillAuditTests" name="Two_runners_together_forward_once_per_transfer" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="d8ad16ea-afa3-f6ea-164b-4229a04c45c4">
+      <Execution id="bc8b4175-d788-4491-baaf-23f87e05951f" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests" name="Active_rejected_is_200_and_referenceable_over_http" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillAuditTests.Not_applicable_call_forwards_nothing" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="5872d8f2-8e02-4af9-0607-c604358c2bd6">
+      <Execution id="09193192-f623-453a-a80f-04511bf3ef3a" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillAuditTests" name="Not_applicable_call_forwards_nothing" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="8eedd075-f555-300e-6579-357b1fe9818c">
+      <Execution id="50fef592-0e0c-4604-95b4-ec8839cdac3f" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests" name="Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http(approval: 4, expected: &quot;REJECTED&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="dfccc0a9-131a-e07d-a41c-494ee9ea6f7f">
+      <Execution id="1c21ea4b-5267-4a99-bffc-78763c0f3e84" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests" name="Lookup_validation_carries_approval_status_over_http" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="56ebd76e-7e1e-7bae-8236-514a668f82f4">
+      <Execution id="949b2cea-f5f1-4a9f-8890-0f54ce72eb97" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillHostControlTests" name="Shared_host_serves_health_from_its_own_mongod" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: &quot;APPROVED&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="5cbd30f5-1b2e-574d-d8bf-09137c3601da">
+      <Execution id="22c3c417-392f-4add-bf17-f27c537ae03d" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests" name="Post_creates_approved_and_lookup_answers_approved" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: &quot;Rejected&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="9251aae8-3544-f892-8029-77e0243290f7">
+      <Execution id="f17dd0a7-7b12-45b4-8021-850de257ec12" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests" name="Post_creates_approved_and_lookup_answers_approved" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="6d017b7f-f762-c64a-5d73-3df01728be92">
+      <Execution id="3a2ca879-f790-4372-9d5a-8e7aabfadc74" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests" name="Lookup_list_item_reads_in_both_consumer_forms" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="e742a828-9913-247b-e890-5c95f2c992cb">
+      <Execution id="be1ab040-37c5-4c41-a383-6a3f4353d1f0" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests" name="Lookup_list_items_have_the_same_seven_properties" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="def94de2-e487-d319-512f-06bb04be00eb">
+      <Execution id="ce8d1781-892c-4b4a-91be-f3e5de74a190" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests" name="Lookup_validation_body_reads_in_both_consumer_forms" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: &quot;null&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="40ce3137-69bf-66b5-48d8-db83fa06ae00">
+      <Execution id="100b920c-692a-4954-88ee-af913ac4953d" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests" name="Post_creates_approved_and_lookup_answers_approved" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Store_failure_at_start_stops_the_host" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="e6d2f8d1-e759-a4bc-783a-7198808f3c02">
+      <Execution id="b6a4ad40-01b7-4db4-8b68-e2d6c66081c1" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests" name="Store_failure_at_start_stops_the_host" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: &quot;7&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="c99df6bf-3006-f5ee-5c0a-245a91bacf57">
+      <Execution id="175c1483-567e-480d-9f91-e854651bca5d" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests" name="Post_creates_approved_and_lookup_answers_approved" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: &quot;DRAFT&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="77ac1520-71fe-20df-8887-0f61ae6b320f">
+      <Execution id="9e966e1e-ccf2-49c2-ad60-5826681ca82a" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests" name="Post_creates_approved_and_lookup_answers_approved" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillAuditTests.Each_transfer_forwards_one_system_audit_record" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="2abab078-5cf0-1345-a3d5-bc8513178fca">
+      <Execution id="b54d282e-7203-4326-9a46-b51eac39046a" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillAuditTests" name="Each_transfer_forwards_one_system_audit_record" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="a96b815b-ccc3-5321-ac1c-311a193f864e">
+      <Execution id="0085b91f-0a8f-4dd1-bc17-bea3b54c17ac" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests" name="Lookup_validation_json_has_exactly_seven_properties" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Derived_host_mongod_answers_ping" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="8ffd3e74-dc65-77e4-a650-7bbf41fbd238">
+      <Execution id="60bb4abe-8b8c-433b-8419-1ee6c3d74cd8" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests" name="Derived_host_mongod_answers_ping" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http(approval: 1, expected: &quot;DRAFT&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="c898138a-26c5-2a94-2000-517cf3c58d2f">
+      <Execution id="5a8bc25f-9886-423e-ae12-c4462486d9ad" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests" name="Lookup_validation_carries_approval_status_over_http" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved(requestCase: &quot;omitted&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="fbcb9a03-2035-0206-3264-80874e5c4687">
+      <Execution id="3a3a85f8-76c8-449c-97ad-19c2205be1db" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityCreateApprovedHttpTests" name="Post_creates_approved_and_lookup_answers_approved" />
+    </UnitTest>
+    <UnitTest name="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http(approval: 3, expected: &quot;APPROVED&quot;)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/services/diten.mdmservice/tests/diten.mdmservice.api.tests/bin/debug/net8.0/diten.mdmservice.api.tests.dll" id="52abe2f8-e050-dbe0-b354-c277aa60a4c9">
+      <Execution id="95db722d-892f-411c-a8a0-1e912a5e6c58" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests" name="Lookup_validation_carries_approval_status_over_http" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="40ce3137-69bf-66b5-48d8-db83fa06ae00" executionId="100b920c-692a-4954-88ee-af913ac4953d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52abe2f8-e050-dbe0-b354-c277aa60a4c9" executionId="95db722d-892f-411c-a8a0-1e912a5e6c58" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="677b91c3-30ca-2702-98f1-c9490db85fc3" executionId="606a1838-2d1d-479c-ad45-0decc2f93046" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8ffd3e74-dc65-77e4-a650-7bbf41fbd238" executionId="60bb4abe-8b8c-433b-8419-1ee6c3d74cd8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9251aae8-3544-f892-8029-77e0243290f7" executionId="f17dd0a7-7b12-45b4-8021-850de257ec12" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fbcb9a03-2035-0206-3264-80874e5c4687" executionId="3a3a85f8-76c8-449c-97ad-19c2205be1db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f31635b8-cc74-3607-2775-74fcb4c11f1d" executionId="64822ff6-5eda-4acd-b985-1c4a3514f7aa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dfccc0a9-131a-e07d-a41c-494ee9ea6f7f" executionId="1c21ea4b-5267-4a99-bffc-78763c0f3e84" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5872d8f2-8e02-4af9-0607-c604358c2bd6" executionId="09193192-f623-453a-a80f-04511bf3ef3a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d8ad16ea-afa3-f6ea-164b-4229a04c45c4" executionId="bc8b4175-d788-4491-baaf-23f87e05951f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8c3159d8-3a93-3145-3ab2-42775ab15553" executionId="a4c911da-46c7-4cb2-a9a1-11638b67ccfb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="def94de2-e487-d319-512f-06bb04be00eb" executionId="ce8d1781-892c-4b4a-91be-f3e5de74a190" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c99df6bf-3006-f5ee-5c0a-245a91bacf57" executionId="175c1483-567e-480d-9f91-e854651bca5d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="56ebd76e-7e1e-7bae-8236-514a668f82f4" executionId="949b2cea-f5f1-4a9f-8890-0f54ce72eb97" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8eedd075-f555-300e-6579-357b1fe9818c" executionId="50fef592-0e0c-4604-95b4-ec8839cdac3f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6d017b7f-f762-c64a-5d73-3df01728be92" executionId="3a2ca879-f790-4372-9d5a-8e7aabfadc74" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e742a828-9913-247b-e890-5c95f2c992cb" executionId="be1ab040-37c5-4c41-a383-6a3f4353d1f0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5cbd30f5-1b2e-574d-d8bf-09137c3601da" executionId="22c3c417-392f-4add-bf17-f27c537ae03d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e6d2f8d1-e759-a4bc-783a-7198808f3c02" executionId="b6a4ad40-01b7-4db4-8b68-e2d6c66081c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c898138a-26c5-2a94-2000-517cf3c58d2f" executionId="5a8bc25f-9886-423e-ae12-c4462486d9ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="77ac1520-71fe-20df-8887-0f61ae6b320f" executionId="9e966e1e-ccf2-49c2-ad60-5826681ca82a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2abab078-5cf0-1345-a3d5-bc8513178fca" executionId="b54d282e-7203-4326-9a46-b51eac39046a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a96b815b-ccc3-5321-ac1c-311a193f864e" executionId="0085b91f-0a8f-4dd1-bc17-bea3b54c17ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="23" executed="23" passed="21" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.22)
+[xUnit.net 00:00:00.12]   Discovering: Diten.MdmService.Api.Tests
+[xUnit.net 00:00:00.27]   Discovered:  Diten.MdmService.Api.Tests
+[xUnit.net 00:00:00.28]   Starting:    Diten.MdmService.Api.Tests
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Api.Services.LegalEntities.LegalEntityApprovalStatusBackfillRunner[0]
+      Legal entity approval backfill: tenant c08380fb-34c5-4fa3-ac49-bf01dec7c70a transferred 2, not applicable 0, marker written.
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Api.Services.LegalEntities.LegalEntityApprovalStatusBackfillRunner[0]
+      Legal entity approval backfill: tenant 7a869664-0f67-4da8-8386-52ad6ccae0b9 transferred 1, not applicable 0, marker written.
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Api.Services.LegalEntities.LegalEntityApprovalStatusBackfillRunner[0]
+      Legal entity approval backfill: tenant 22546401-4067-417e-9714-a27917fd40e4 transferred 1, not applicable 0, marker written.
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Api.Services.LegalEntities.LegalEntityApprovalStatusBackfillRunner[0]
+      Legal entity approval backfill: tenant 76ad14e6-7b37-4974-8cad-9aba2fb03fc4 transferred 7, not applicable 0, marker written.
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled BackfillLegacyLegalEntityApprovalStatusCommand
+info: Diten.MdmService.Api.Services.LegalEntities.LegalEntityApprovalStatusBackfillRunner[0]
+      Legal entity approval backfill: tenant 76ad14e6-7b37-4974-8cad-9aba2fb03fc4 transferred 1, not applicable 7, marker already present.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/health - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '&lt;&gt;f__AnonymousType2`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/health - 200 - application/json;+charset=utf-8 49.2026ms
+[xUnit.net 00:00:05.47]       Assert.NotNull() Failure: Value is null
+[xUnit.net 00:00:05.47]       Stack Trace:
+[xUnit.net 00:00:05.47]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs(61,0): at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Store_failure_at_start_stops_the_host()
+[xUnit.net 00:00:05.47]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs(69,0): at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Store_failure_at_start_stops_the_host()
+[xUnit.net 00:00:05.47]         --- End of stack trace from previous location ---
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/aaeef620-ae7b-4cde-8b34-f11cb6edf84c/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 155.342ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/aaeef620-ae7b-4cde-8b34-f11cb6edf84c/lookup-validation - 200 - application/json;+charset=utf-8 200.8722ms
+[xUnit.net 00:00:07.95]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:07.95]                  ↓ (pos 0)
+[xUnit.net 00:00:07.95]       Expected: "APPROVED"
+[xUnit.net 00:00:07.95]       Actual:   "DRAFT"
+[xUnit.net 00:00:07.95]                  ↑ (pos 0)
+[xUnit.net 00:00:07.95]       Stack Trace:
+[xUnit.net 00:00:07.95]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs(35,0): at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved()
+[xUnit.net 00:00:07.95]         /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs(46,0): at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved()
+[xUnit.net 00:00:07.95]         --- End of stack trace from previous location ---
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/health - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '&lt;&gt;f__AnonymousType2`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/health - 200 - application/json;+charset=utf-8 5.1061ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost/api/legal-entities - application/json;+charset=utf-8 356
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Diten.MdmService.Application.Features.LegalEntity.LegalEntityWriteRequest, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling CreateLegalEntityCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled CreateLegalEntityCommand
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing CreatedResult, writing value of type 'Diten.Shared.Core.Response`1[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api) in 105.7862ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://localhost/api/legal-entities - 201 - application/json;+charset=utf-8 118.5322ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/9b25f626-7f4f-403b-905b-72dcd0fe33c5 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "GetById", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetById(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling GetLegalEntityByIdQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled GetLegalEntityByIdQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityDetailDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api) in 9.4538ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/9b25f626-7f4f-403b-905b-72dcd0fe33c5 - 200 - application/json;+charset=utf-8 13.0747ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 PATCH http://localhost/api/legal-entities/9b25f626-7f4f-403b-905b-72dcd0fe33c5/activate - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Activate", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Activate(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ActivateLegalEntityCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ActivateLegalEntityCommand
+info: Microsoft.AspNetCore.Mvc.StatusCodeResult[1]
+      Executing StatusCodeResult, setting HTTP status code 204
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api) in 10.1516ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 PATCH http://localhost/api/legal-entities/9b25f626-7f4f-403b-905b-72dcd0fe33c5/activate - 204 - - 12.6927ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/9b25f626-7f4f-403b-905b-72dcd0fe33c5/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 2.232ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/9b25f626-7f4f-403b-905b-72dcd0fe33c5/lookup-validation - 200 - application/json;+charset=utf-8 4.3230ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost/api/legal-entities - application/json;+charset=utf-8 334
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Diten.MdmService.Application.Features.LegalEntity.LegalEntityWriteRequest, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling CreateLegalEntityCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled CreateLegalEntityCommand
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing CreatedResult, writing value of type 'Diten.Shared.Core.Response`1[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api) in 6.2578ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://localhost/api/legal-entities - 201 - application/json;+charset=utf-8 6.6099ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/89e99cc1-255a-4024-b3c7-f34337de090e - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "GetById", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetById(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling GetLegalEntityByIdQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled GetLegalEntityByIdQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityDetailDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api) in 1.3822ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/89e99cc1-255a-4024-b3c7-f34337de090e - 200 - application/json;+charset=utf-8 1.7042ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 PATCH http://localhost/api/legal-entities/89e99cc1-255a-4024-b3c7-f34337de090e/activate - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Activate", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Activate(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ActivateLegalEntityCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ActivateLegalEntityCommand
+info: Microsoft.AspNetCore.Mvc.StatusCodeResult[1]
+      Executing StatusCodeResult, setting HTTP status code 204
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api) in 7.1491ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 PATCH http://localhost/api/legal-entities/89e99cc1-255a-4024-b3c7-f34337de090e/activate - 204 - - 7.3804ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/89e99cc1-255a-4024-b3c7-f34337de090e/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.9211ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/89e99cc1-255a-4024-b3c7-f34337de090e/lookup-validation - 200 - application/json;+charset=utf-8 1.1922ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost/api/legal-entities - application/json;+charset=utf-8 362
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Diten.MdmService.Application.Features.LegalEntity.LegalEntityWriteRequest, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling CreateLegalEntityCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled CreateLegalEntityCommand
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing CreatedResult, writing value of type 'Diten.Shared.Core.Response`1[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api) in 6.9608ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://localhost/api/legal-entities - 201 - application/json;+charset=utf-8 7.2070ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/914c7d8a-e02e-4dca-bdf3-d99ae469a6c8 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "GetById", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetById(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling GetLegalEntityByIdQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled GetLegalEntityByIdQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityDetailDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api) in 1.1972ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/914c7d8a-e02e-4dca-bdf3-d99ae469a6c8 - 200 - application/json;+charset=utf-8 1.5133ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 PATCH http://localhost/api/legal-entities/914c7d8a-e02e-4dca-bdf3-d99ae469a6c8/activate - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Activate", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Activate(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ActivateLegalEntityCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ActivateLegalEntityCommand
+info: Microsoft.AspNetCore.Mvc.StatusCodeResult[1]
+      Executing StatusCodeResult, setting HTTP status code 204
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api) in 5.3265ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 PATCH http://localhost/api/legal-entities/914c7d8a-e02e-4dca-bdf3-d99ae469a6c8/activate - 204 - - 5.5367ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/914c7d8a-e02e-4dca-bdf3-d99ae469a6c8/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 1.1129ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/914c7d8a-e02e-4dca-bdf3-d99ae469a6c8/lookup-validation - 200 - application/json;+charset=utf-8 1.3494ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost/api/legal-entities - application/json;+charset=utf-8 362
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Diten.MdmService.Application.Features.LegalEntity.LegalEntityWriteRequest, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling CreateLegalEntityCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled CreateLegalEntityCommand
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing CreatedResult, writing value of type 'Diten.Shared.Core.Response`1[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api) in 5.6765ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://localhost/api/legal-entities - 201 - application/json;+charset=utf-8 5.9626ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/2b753521-e81e-44be-859d-aeb438cdb1c0 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "GetById", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetById(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling GetLegalEntityByIdQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled GetLegalEntityByIdQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityDetailDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api) in 3.6789ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/2b753521-e81e-44be-859d-aeb438cdb1c0 - 200 - application/json;+charset=utf-8 3.9722ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 PATCH http://localhost/api/legal-entities/2b753521-e81e-44be-859d-aeb438cdb1c0/activate - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Activate", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Activate(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ActivateLegalEntityCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ActivateLegalEntityCommand
+info: Microsoft.AspNetCore.Mvc.StatusCodeResult[1]
+      Executing StatusCodeResult, setting HTTP status code 204
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api) in 8.8297ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 PATCH http://localhost/api/legal-entities/2b753521-e81e-44be-859d-aeb438cdb1c0/activate - 204 - - 9.1557ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/2b753521-e81e-44be-859d-aeb438cdb1c0/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.8725ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/2b753521-e81e-44be-859d-aeb438cdb1c0/lookup-validation - 200 - application/json;+charset=utf-8 1.1714ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost/api/legal-entities - application/json;+charset=utf-8 359
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Diten.MdmService.Application.Features.LegalEntity.LegalEntityWriteRequest, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling CreateLegalEntityCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled CreateLegalEntityCommand
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing CreatedResult, writing value of type 'Diten.Shared.Core.Response`1[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api) in 5.5871ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://localhost/api/legal-entities - 201 - application/json;+charset=utf-8 5.8308ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/13cb8718-3a91-48f6-a11b-9f6384c15e85 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "GetById", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetById(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling GetLegalEntityByIdQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled GetLegalEntityByIdQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityDetailDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api) in 0.9055ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/13cb8718-3a91-48f6-a11b-9f6384c15e85 - 200 - application/json;+charset=utf-8 1.1697ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 PATCH http://localhost/api/legal-entities/13cb8718-3a91-48f6-a11b-9f6384c15e85/activate - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Activate", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Activate(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ActivateLegalEntityCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ActivateLegalEntityCommand
+info: Microsoft.AspNetCore.Mvc.StatusCodeResult[1]
+      Executing StatusCodeResult, setting HTTP status code 204
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api) in 7.1657ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 PATCH http://localhost/api/legal-entities/13cb8718-3a91-48f6-a11b-9f6384c15e85/activate - 204 - - 7.3618ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/13cb8718-3a91-48f6-a11b-9f6384c15e85/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 4.402ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/13cb8718-3a91-48f6-a11b-9f6384c15e85/lookup-validation - 200 - application/json;+charset=utf-8 4.6425ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost/api/legal-entities - application/json;+charset=utf-8 355
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Diten.MdmService.Application.Features.LegalEntity.LegalEntityWriteRequest, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling CreateLegalEntityCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled CreateLegalEntityCommand
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing CreatedResult, writing value of type 'Diten.Shared.Core.Response`1[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api) in 5.2099ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Create (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://localhost/api/legal-entities - 201 - application/json;+charset=utf-8 5.5762ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/7b7142ad-bd7c-4fac-af7a-359d48ab6d80 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "GetById", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetById(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling GetLegalEntityByIdQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled GetLegalEntityByIdQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityDetailDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api) in 0.8726ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.GetById (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/7b7142ad-bd7c-4fac-af7a-359d48ab6d80 - 200 - application/json;+charset=utf-8 1.1523ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 PATCH http://localhost/api/legal-entities/7b7142ad-bd7c-4fac-af7a-359d48ab6d80/activate - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Activate", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Activate(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ActivateLegalEntityCommand
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ActivateLegalEntityCommand
+info: Microsoft.AspNetCore.Mvc.StatusCodeResult[1]
+      Executing StatusCodeResult, setting HTTP status code 204
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api) in 5.7053ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.Activate (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 PATCH http://localhost/api/legal-entities/7b7142ad-bd7c-4fac-af7a-359d48ab6d80/activate - 204 - - 5.9065ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/7b7142ad-bd7c-4fac-af7a-359d48ab6d80/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.9968ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/7b7142ad-bd7c-4fac-af7a-359d48ab6d80/lookup-validation - 200 - application/json;+charset=utf-8 1.2748ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/e876a0a5-8231-4b57-b03d-949f559ed898/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.9426ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/e876a0a5-8231-4b57-b03d-949f559ed898/lookup-validation - 200 - application/json;+charset=utf-8 1.2493ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/lookup - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.List (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "List", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] List(System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling GetLegalEntitiesLookupQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled GetLegalEntitiesLookupQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[System.Collections.Generic.IReadOnlyList`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.List (Diten.MdmService.Api) in 5.511ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.List (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/lookup - 200 - application/json;+charset=utf-8 7.2466ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/82a9fbd4-59ff-42fe-9a72-df70a7080370/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 1.0794ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/82a9fbd4-59ff-42fe-9a72-df70a7080370/lookup-validation - 200 - application/json;+charset=utf-8 1.4957ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/b756f98b-1f52-4b30-9c07-0b8f20c41672/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.9054ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/b756f98b-1f52-4b30-9c07-0b8f20c41672/lookup-validation - 200 - application/json;+charset=utf-8 1.2688ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/35473716-706b-4384-bc00-4e8d01463758/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.8737ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/35473716-706b-4384-bc00-4e8d01463758/lookup-validation - 200 - application/json;+charset=utf-8 1.1630ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/c0cd9e31-08a6-4297-8d76-a787a5bcca7d/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 1.032ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/c0cd9e31-08a6-4297-8d76-a787a5bcca7d/lookup-validation - 200 - application/json;+charset=utf-8 1.3969ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/efa106cc-7f6c-45f1-8441-8d2615e0ca08/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 1.0659ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/efa106cc-7f6c-45f1-8441-8d2615e0ca08/lookup-validation - 200 - application/json;+charset=utf-8 1.3995ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/77dbd5ac-4791-4bbc-909a-41528ebb09a2/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 1.0346ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/77dbd5ac-4791-4bbc-909a-41528ebb09a2/lookup-validation - 200 - application/json;+charset=utf-8 1.3551ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/5fde4760-0a8e-455d-b192-cda909f62fcf/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing NotFoundObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 1.3216ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/5fde4760-0a8e-455d-b192-cda909f62fcf/lookup-validation - 404 - application/json;+charset=utf-8 1.6061ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/fd03e0f0-7602-48ee-925d-c6334bb5cd36/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing NotFoundObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.9332ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/fd03e0f0-7602-48ee-925d-c6334bb5cd36/lookup-validation - 404 - application/json;+charset=utf-8 1.2915ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/040d684a-e7c5-4a19-80be-5dc229274fba/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing NotFoundObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.6978ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/040d684a-e7c5-4a19-80be-5dc229274fba/lookup-validation - 404 - application/json;+charset=utf-8 0.8916ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/dfdb7135-f7af-4b73-93f7-3c18b2bfbd16/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing NotFoundObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.8076ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/dfdb7135-f7af-4b73-93f7-3c18b2bfbd16/lookup-validation - 404 - application/json;+charset=utf-8 0.9992ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/0382cca3-67d2-4b38-8394-c0a4156aa6a7/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing NotFoundObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.7592ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/0382cca3-67d2-4b38-8394-c0a4156aa6a7/lookup-validation - 404 - application/json;+charset=utf-8 0.9395ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/f323b4e0-c6cf-4c6e-a06e-e1e22327c4b0/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing NotFoundObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.7057ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/f323b4e0-c6cf-4c6e-a06e-e1e22327c4b0/lookup-validation - 404 - application/json;+charset=utf-8 0.8931ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/7337230f-0cb6-4a1d-93ab-41f662c78921/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing NotFoundObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.7392ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/7337230f-0cb6-4a1d-93ab-41f662c78921/lookup-validation - 404 - application/json;+charset=utf-8 0.9022ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/28175e84-c270-41bb-bfe6-3453fbd67c2b/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing NotFoundObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.6942ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/28175e84-c270-41bb-bfe6-3453fbd67c2b/lookup-validation - 404 - application/json;+charset=utf-8 0.8744ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/03529474-a2a6-465a-bc8b-a1e4719cc37a/lookup-validation - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "ValidateReference", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ValidateReference(System.Guid, System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling ValidateLegalEntityReferenceQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled ValidateLegalEntityReferenceQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing NotFoundObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api) in 0.7631ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.ValidateReference (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/03529474-a2a6-465a-bc8b-a1e4719cc37a/lookup-validation - 404 - application/json;+charset=utf-8 0.9315ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/legal-entities/lookup - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.List (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "List", controller = "LegalEntities"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] List(System.Threading.CancellationToken) on controller Diten.MdmService.Api.Controllers.LegalEntitiesController (Diten.MdmService.Api).
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handling GetLegalEntitiesLookupQuery
+info: Diten.MdmService.Application.Behaviors.LoggingBehavior[0]
+      Handled GetLegalEntitiesLookupQuery
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'Diten.Shared.Core.Response`1[[System.Collections.Generic.IReadOnlyList`1[[Diten.MdmService.Application.Features.LegalEntity.LegalEntityLookupDto, Diten.MdmService.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Diten.MdmService.Api.Controllers.LegalEntitiesController.List (Diten.MdmService.Api) in 1.5402ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Diten.MdmService.Api.Controllers.LegalEntitiesController.List (Diten.MdmService.Api)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/legal-entities/lookup - 200 - application/json;+charset=utf-8 1.8322ms
+[xUnit.net 00:00:11.25]   Finished:    Diten.MdmService.Api.Tests
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:20:12.8423610+03:00">
+        <Text>[xUnit.net 00:00:05.47]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Store_failure_at_start_stops_the_host [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="192" outcome="Error" timestamp="2026-12-02T10:20:15.3197690+03:00">
+        <Text>[xUnit.net 00:00:07.95]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

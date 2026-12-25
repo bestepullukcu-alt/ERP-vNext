@@ -7,4 +7,9 @@ public static class SandopPersistenceRegistration
  // fails silently. This takes effect when Program.cs composes S&OP; today it does not (see Q236's exclusion
  // list and Q209), so this is a correctness fix that arms itself at composition rather than a live change.
  public static IServiceCollection AddSandopPersistence(this IServiceCollection services)
-{ services.AddScoped<ISandopRepository,SandopRepository>();services.AddHostedService<SandopSchema>();return services; } }
+{ services.AddScoped<ISandopRepository,SandopRepository>();
+ // DL-4 (pack §27.4): one schema state per host; the hosted install sets it, the controller and the health check read it.
+ services.AddSingleton<SandopSchemaState>();services.AddSingleton<ISandopSchemaState>(sp=>sp.GetRequiredService<SandopSchemaState>());
+ services.AddHostedService<SandopSchema>();
+ services.AddHealthChecks().AddCheck<SandopSchemaHealthCheck>(SandopSchemaHealthCheck.Name,tags:[SandopSchemaHealthCheck.Tag]);
+ return services; } }

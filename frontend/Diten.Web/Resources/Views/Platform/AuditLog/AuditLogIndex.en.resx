@@ -161,6 +161,7 @@
   <data name="AuditLog.Operation.PermissionDenied" xml:space="preserve"><value>Permission Denied</value></data>
   <data name="AuditLog.Operation.Execute" xml:space="preserve"><value>Execute</value></data>
   <data name="AuditLog.Operation.LifecycleTransition" xml:space="preserve"><value>Lifecycle Transition</value></data>
+  <data name="AuditLog.Operation.Read" xml:space="preserve"><value>Read</value></data>
   <data name="Common.Active" xml:space="preserve"><value>Active</value></data>
   <data name="Common.Passive" xml:space="preserve"><value>Passive</value></data>
   <data name="Common.Unknown" xml:space="preserve"><value>Unknown</value></data>
@@ -207,4 +208,5 @@
   <data name="AuditLog.Event.role_deleted" xml:space="preserve"><value>Role deleted</value></data>
   <data name="AuditLog.Event.role_permission_granted" xml:space="preserve"><value>Permission granted to role</value></data>
   <data name="AuditLog.Event.role_permission_revoked" xml:space="preserve"><value>Permission removed from role</value></data>
+  <data name="AuditLog.Event.role_provisioning_skipped" xml:space="preserve"><value>Role setup skipped (name in use)</value></data>
 </root>

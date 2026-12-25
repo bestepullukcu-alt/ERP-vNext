@@ -1,0 +1,9 @@
+# A hazırlık commit'i — kesinti sonrası CT staged inceleme benimsemesi
+
+27 Kasım 2026 (Asia/Baku). Kesinti sonrası Root HEAD11bbb833 ve 15 staged dosya korundu. Gerçek fresh fetch0 origin/main85e3b1e... önce/sonra aynı, ilgili değişiklik yok; index hash'i önce/sonra4257c2872b1e65ecf4f85d7199e615f365bb1a2c50df97edb6ab039f1288dc04 olarak ölçüldü. Yeni test, SDK, native veya runtime başlamadı.
+
+Root ayrı /root/acl_prep_a_review_recovery ajanının tam staged sadakat raporunu okudu ve UYGUN hükmünü benimsedi. Donmuş default cached diff2492satır/191376B; 15 index blobu disk canonical LF ve manifestle eş. RawZIP25girdi kendi byte/boy/hash'i ve Easıllarıyla eş; P4TXT gerçek edb7 Gitblobuyla aynı2ff/104747B/1804LF/CR0. Ayrı binary diff büyük farklı bir temsil olup default diff pininin yerine kullanılmadı. İlk sandbox readonly cwd hatası gerçek normal Rootcwd+uygun escalation ile çözüldü; yeni Git override/bypass çalışma yolu olmadı. Global config/env değişmedi.
+
+Dört canonical metadata, queue ve approvals ledgers bu A'da değişmedi. Eski49queue satırı/6ACCEPTED/parentDL12IN_PROGRESS/R4BLOCKED korunur. Arşiv ve TXT yeni producer/kod/entegrasyon veya actual test sonucu değildir. A yalnız hazırlık kayıtlarıdır; sonraki C yalnız author'un dört promoted metadata dosyasını taşır ve normal formal ZIP --refC --sinceA ile current hazırlık bulguları/CTgörüşü CHANGES.diff'e girmez.
+
+Bu üç yeni küçük inceleme/benimseme dosyasının eklenmesi Root tarafından ayrıca tam metin/kopya SHA ve canonical index eşliğiyle denetlenmiştir; ilk15set değişmedi. Büyük proof'un bütün yinelenen alanlarını Root'un ekranda yeniden okuduğu iddia edilmez; JSON/hash bağları bağımsız full-content okumasından ayrı tutulur. Yalnız S99 kendiCTdalı yerel metadata commit'i; kaynak uygulaması, formal/HIGH, registered gate0, push/PR/main merge veya operasyon izni üretilmez. Kullanıcının kapsam ve Codex seçim onayı geçerlidir.

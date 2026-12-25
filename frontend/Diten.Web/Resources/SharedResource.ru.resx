@@ -504,6 +504,12 @@
   <data name="RoleName_Admin" xml:space="preserve"><value>Администратор</value></data>
   <data name="RoleName_Viewer" xml:space="preserve"><value>Наблюдатель</value></data>
   <data name="RoleName_ReadOnly" xml:space="preserve"><value>Только чтение</value></data>
+  <data name="RoleName_WarehouseSupervisor" xml:space="preserve"><value>Начальник склада</value></data>
+  <data name="RoleName_ShippingPlanner" xml:space="preserve"><value>Планировщик отгрузок</value></data>
+  <data name="RoleName_WarehouseOperator" xml:space="preserve"><value>Оператор склада</value></data>
+  <data name="RoleDescription_WarehouseSupervisor" xml:space="preserve"><value>Управляет всеми складскими задачами, ролями мест хранения, исходящими отгрузками и упаковками, включая устранение ошибок целостности.</value></data>
+  <data name="RoleDescription_ShippingPlanner" xml:space="preserve"><value>Планирует и выпускает исходящие отгрузки, просматривает упаковки; видит адрес получателя.</value></data>
+  <data name="RoleDescription_WarehouseOperator" xml:space="preserve"><value>Подтверждает задачи размещения и отбора и упаковывает; не видит адрес получателя.</value></data>
   <data name="WorkCenterNextMenu" xml:space="preserve">
     <value>Рабочий центр (новый)</value>
   </data>
@@ -653,6 +659,9 @@
   </data>
   <data name="Nav.Module.BRANDPRODUCTMASTER" xml:space="preserve">
     <value>Справочник брендов и продуктов</value>
+  </data>
+  <data name="Nav.Module.BANKMASTERBANKACCOUNTREGISTRY" xml:space="preserve">
+    <value>Справочник банков и реестр банковских счетов</value>
   </data>
   <data name="Nav.Module.PRODUCTITEMSKUMASTER" xml:space="preserve">
     <value>Мастер-данные продукта / позиции / SKU</value>
@@ -845,7 +854,28 @@
   <data name="Perm.Entity.CONTENTSCOPE" xml:space="preserve"><value>Область контента</value></data>
   <data name="Perm.Entity.CONTENTSET" xml:space="preserve"><value>Набор контента</value></data>
   <data name="Perm.Entity.ELIGIBILITY" xml:space="preserve"><value>Критерии допуска</value></data>
+  <data name="Perm.Entity.MASTER" xml:space="preserve"><value>Основная запись</value></data>
   <data name="Perm.Entity.VISITFREQUENCYPOLICY" xml:space="preserve"><value>Политика частоты визитов</value></data>
+  <data name="Perm.Entity.ACCOUNTSHIPTO" xml:space="preserve"><value>Адрес доставки клиента</value></data>
+  <data name="Perm.Entity.CASES" xml:space="preserve"><value>Дела</value></data>
+  <data name="Perm.Entity.CONSUMPTIONS" xml:space="preserve"><value>Декларации о потреблении</value></data>
+  <data name="Perm.Entity.DASHBOARD" xml:space="preserve"><value>Панель мониторинга</value></data>
+  <data name="Perm.Entity.DATEOVERRIDES" xml:space="preserve"><value>Изменения дат</value></data>
+  <data name="Perm.Entity.DRILLS" xml:space="preserve"><value>Учения</value></data>
+  <data name="Perm.Entity.EFFECTIVENESS" xml:space="preserve"><value>Проверки эффективности</value></data>
+  <data name="Perm.Entity.EVIDENCE" xml:space="preserve"><value>Доказательства</value></data>
+  <data name="Perm.Entity.EXCEPTIONS" xml:space="preserve"><value>Исключения</value></data>
+  <data name="Perm.Entity.LOTSSTATUS" xml:space="preserve"><value>Статус партий</value></data>
+  <data name="Perm.Entity.NOTIFICATIONS" xml:space="preserve"><value>Уведомления</value></data>
+  <data name="Perm.Entity.POLICIES" xml:space="preserve"><value>Политики</value></data>
+  <data name="Perm.Entity.QUARANTINEREQUESTS" xml:space="preserve"><value>Запросы на карантин</value></data>
+  <data name="Perm.Entity.SEGREGATIONS" xml:space="preserve"><value>Физическое разделение</value></data>
+  <data name="Perm.Entity.TRACE" xml:space="preserve"><value>Прослеживание</value></data>
+  <data name="Perm.Entity.LOCATIONROLES" xml:space="preserve"><value>Роли мест хранения</value></data>
+  <data name="Perm.Entity.PACKAGES" xml:space="preserve"><value>Упаковки</value></data>
+  <data name="Perm.Entity.ACTIVITY" xml:space="preserve"><value>Журнал активности</value></data>
+  <data name="Perm.Entity.INTEGRATIONMONITOR" xml:space="preserve"><value>Мониторинг интеграции</value></data>
+  <data name="Perm.Entity.PRODUCTMASTER" xml:space="preserve"><value>Основные данные о продуктах</value></data>
   <data name="Nav.Page.PRODUCTS" xml:space="preserve"><value>Продукты</value></data>
   <data name="Nav.Page.ACCOUNT" xml:space="preserve"><value>Клиент</value></data>
   <data name="Nav.Page.CAMPAIGN" xml:space="preserve"><value>Кампания</value></data>
@@ -1138,6 +1168,51 @@
   <data name="Nav.Page.CRMDOCTORINSIGHTTHRESHOLDS" xml:space="preserve">
     <value>Пороги потенциала</value>
   </data>
+  <data name="Nav.Page.CRMVISITQRCODES" xml:space="preserve">
+    <value>QR-коды визитов</value>
+  </data>
+  <data name="Nav.Page.CRMVISITEVIDENCEFLAGS" xml:space="preserve">
+    <value>Отметки доказательств визита</value>
+  </data>
+  <data name="Nav.Page.CRMVISITNOTIFICATIONS" xml:space="preserve">
+    <value>Отправленные письма о визитах</value>
+  </data>
+  <data name="Nav.Page.PREORDERS" xml:space="preserve">
+    <value>Предзаказы</value>
+  </data>
+  <data name="Nav.Page.PREORDERSETTINGS" xml:space="preserve">
+    <value>Настройки предзаказов</value>
+  </data>
+  <data name="Nav.Page.COMPREORDERFORM" xml:space="preserve">
+    <value>Предзаказ</value>
+  </data>
+  <data name="Nav.Page.COMPREORDERAPPROVE" xml:space="preserve">
+    <value>Согласование предзаказа</value>
+  </data>
+  <data name="Nav.Page.COMMERCIALPRICING" xml:space="preserve">
+    <value>Прайс-листы и правила</value>
+  </data>
+  <data name="Nav.Page.COMPRICELISTFORM" xml:space="preserve">
+    <value>Прайс-лист</value>
+  </data>
+  <data name="Nav.Page.COMPRICELISTIMPORT" xml:space="preserve">
+    <value>Импорт прайс-листа</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGRULELIST" xml:space="preserve">
+    <value>Правила бонусов / скидок</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGRULEFORM" xml:space="preserve">
+    <value>Правило бонуса / скидки</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGTRIAL" xml:space="preserve">
+    <value>Проверка правил</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGHISTORY" xml:space="preserve">
+    <value>История изменений цен</value>
+  </data>
+  <data name="Nav.Page.COMFXRATELIST" xml:space="preserve">
+    <value>Курсы валют</value>
+  </data>
   <data name="Nav.Domain.SUPPLYCHAINEXECUTION" xml:space="preserve"><value>Исполнение цепочки поставок</value></data>
   <data name="Nav.Module.CARRIERMANAGEMENT" xml:space="preserve"><value>Управление перевозчиками</value></data>
   <data name="Nav.Page.CARRIERS" xml:space="preserve"><value>Перевозчики</value></data>
@@ -1194,6 +1269,125 @@
   <data name="Nav.Page.RECALLDRILLS" xml:space="preserve"><value>Планировщик учений по отзыву</value></data>
   <data name="Nav.Page.RECALLEVIDENCE" xml:space="preserve"><value>Пакет доказательств отзыва</value></data>
   <data name="Nav.Page.RECALLSETTINGS" xml:space="preserve"><value>Настройки отзыва</value></data>
+  <data name="Nav.Module.MRPREPLENISHMENT" xml:space="preserve"><value>Планирование потребности в материалах и пополнение запасов</value></data>
+  <data name="Nav.Module.SAFETYSTOCKOPTIMIZATION" xml:space="preserve"><value>Оптимизация страхового запаса</value></data>
+  <data name="Nav.Module.SUPPLIERPORTAL" xml:space="preserve"><value>Портал поставщиков</value></data>
   <data name="Nav.Module.DEMANDPLANNING" xml:space="preserve"><value>Планирование спроса</value></data>
   <data name="Nav.Page.DEMANDPLANNING" xml:space="preserve"><value>Планирование спроса</value></data>
+  <data name="Nav.Domain.PHARMACOVIGILANCE" xml:space="preserve"><value>Фармаконадзор</value></data>
+  <data name="Nav.Module.CASEINTAKETRIAGE" xml:space="preserve"><value>Приём Случаев и Триаж</value></data>
+  <data name="Nav.Module.PUTAWAYPICKINGPACKING" xml:space="preserve">
+    <value>Складские Операции</value>
+  </data>
+  <data name="Nav.Page.PUTAWAYTASKS" xml:space="preserve">
+    <value>Задачи Размещения</value>
+  </data>
+  <data name="Nav.Page.WAREHOUSELOCATIONROLES" xml:space="preserve">
+    <value>Роли Мест Склада</value>
+  </data>
+  <data name="Nav.Page.OUTBOUNDSHIPMENTS" xml:space="preserve">
+    <value>Отгрузки</value>
+  </data>
+  <data name="Nav.Page.PICKTASKS" xml:space="preserve">
+    <value>Задачи Сборки</value>
+  </data>
+  <data name="Nav.Page.PACKINGSTATION" xml:space="preserve">
+    <value>Упаковка</value>
+  </data>
+  <data name="Nav.Page.WAREHOUSEEXCEPTIONS" xml:space="preserve">
+    <value>Ящик исключений</value>
+  </data>
+  <data name="Nav.Page.WAREHOUSEACTIVITY" xml:space="preserve">
+    <value>Журнал активности</value>
+  </data>
+  <data name="Nav.Page.WAREHOUSEINTEGRATION" xml:space="preserve">
+    <value>Мониторинг интеграции</value>
+  </data>
+  <data name="Perm.Entity.CAPACITYPLANSSCENARIO" xml:space="preserve">
+    <value>Сценарии плана мощностей</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFF" xml:space="preserve">
+    <value>Согласования плана S&amp;OP</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFDEMANDPLANNING" xml:space="preserve">
+    <value>Согласования плана S&amp;OP (планирование спроса)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFSUPPLYPLANNING" xml:space="preserve">
+    <value>Согласования плана S&amp;OP (планирование поставок)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFFINANCE" xml:space="preserve">
+    <value>Согласования плана S&amp;OP (финансы)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFOPERATIONS" xml:space="preserve">
+    <value>Согласования плана S&amp;OP (операции)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFEXECUTIVE" xml:space="preserve">
+    <value>Согласования плана S&amp;OP (руководство)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSNAPSHOT" xml:space="preserve">
+    <value>Снимки плана S&amp;OP</value>
+  </data>
+  <data name="Nav.Module.CYCLECOUNTING" xml:space="preserve">
+    <value>Циклическая инвентаризация</value>
+  </data>
+  <data name="Perm.Entity.COUNTS" xml:space="preserve">
+    <value>Инвентаризации</value>
+  </data>
+  <data name="Perm.Entity.VARIANCES" xml:space="preserve">
+    <value>Расхождения инвентаризации</value>
+  </data>
+  <data name="Nav.Page.CYCLECOUNTS" xml:space="preserve">
+    <value>Инвентаризации</value>
+  </data>
+  <data name="Nav.Page.COUNTSHEET" xml:space="preserve">
+    <value>Лист подсчёта</value>
+  </data>
+  <data name="Nav.Page.COUNTVARIANCES" xml:space="preserve">
+    <value>Расхождения инвентаризации</value>
+  </data>
+  <data name="Nav.Page.COUNTEVIDENCE" xml:space="preserve">
+    <value>Доказательства инвентаризации</value>
+  </data>
+  <data name="Perm.Entity.WAVES" xml:space="preserve">
+    <value>Волны</value>
+  </data>
+  <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
+    <value>Настройки волн</value>
+  </data>
+  <data name="Perm.Entity.FXRATES" xml:space="preserve">
+    <value>Курсы валют</value>
+  </data>
+  <data name="Perm.Entity.PRICELISTS" xml:space="preserve">
+    <value>Прайс-листы</value>
+  </data>
+  <data name="Perm.Entity.PRICINGRULES" xml:space="preserve">
+    <value>Правила ценообразования</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONS" xml:space="preserve">
+    <value>Письма о визитах</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONSSETTINGS" xml:space="preserve">
+    <value>Настройки писем о визитах</value>
+  </data>
+  <data name="Perm.Entity.BANKS" xml:space="preserve">
+    <value>Банки</value>
+  </data>
+  <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
+    <value>Планирование волн</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGE" xml:space="preserve">
+    <value>Приём Случаев и Триаж</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGECREATE" xml:space="preserve">
+    <value>Создать Черновик Приёма</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGEEDIT" xml:space="preserve">
+    <value>Обновить Черновик Приёма</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGEDETAILS" xml:space="preserve">
+    <value>Сведения о Черновике Приёма</value>
+  </data>
+  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
+    <value>Привязки пользователей поставщиков</value>
+  </data>
 </root>

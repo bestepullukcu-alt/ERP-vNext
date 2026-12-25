@@ -1,0 +1,128 @@
+{
+  "schema": "PVG-SDK02-HOST-METHOD-DEPENDENCY-EVIDENCE-02",
+  "utc": "2026-12-04T13:43:27.3749262Z",
+  "agent": "/root/sdk02_host_method_evidence_01",
+  "requested": "Codex HIGH/inherited",
+  "actualModelEffort": "unknown/unmeasured",
+  "selected": "TypeDefinition string/default library/no OutputAssembly/no CompilerOptions/no signing/no PDB/resources/analyzers",
+  "fullOfficialRawSourceBodyCount": 10,
+  "maxFullSourceDocs": 20,
+  "priorEvidence01": {
+    "files": 49,
+    "manifestEntriesVerified": 48,
+    "mismatches": 0,
+    "manifestSha256": "503BB4150C138759637EB998050044710F7D4F8C5C266814B1A0482811716F73"
+  },
+  "findings": {
+    "selectedRoslynApplicationFileWriteFound": false,
+    "selectedExternalCompilerLaunchFound": false,
+    "PowerShellModuleAnalysisCacheWritePathFound": true,
+    "exactRuntimeLoaderBodyRetrieved": false,
+    "runtimeLoaderPathsHttpStatus": 404,
+    "emitStreamProviderHelperBodiesRetrieved": false,
+    "standardFileSystemHelperBodyRetrieved": false
+  },
+  "unresolved": [
+    "exact selected EmitStream/SimpleEmitStreamProvider source bodies",
+    "StandardFileSystem wrapper source body",
+    "installed-claimed CLR loader source/provenance",
+    "future exact already-loaded builtin binding and no autodiscovery fallback",
+    "previously queued module-analysis cache work not measured"
+  ],
+  "compilerInvoked": false,
+  "addTypeInvoked": false,
+  "nativeOrJobProbe": false,
+  "sdkSlotConsumed": false,
+  "gitCommands": false,
+  "repoWrites": false,
+  "newHostMetadataMeasurement": false,
+  "binaryWholeBuildSourceEqualityProven": false,
+  "runtimeNoWriteMeasured": false,
+  "artifacts": [
+    {
+      "file": "PowerShell-AnalysisCache.cs.txt",
+      "bytes": 50392,
+      "sha256": "7622587293B7C307256081A6D5AD1ED4B184675CCE3523FF0668F1DB95C5D2F2"
+    },
+    {
+      "file": "PowerShell-CommandDiscovery.cs.txt",
+      "bytes": 72388,
+      "sha256": "922F32B3C221A0B2B74F7140A245CDD98A0AA6FF06163D9EC56ED3C20D184EBA"
+    },
+    {
+      "file": "REPORT-02.md",
+      "bytes": 9161,
+      "sha256": "CDC06780A462C36D7CE346DE959EF21C501ED01F203853194E11D9FC798EC58B"
+    },
+    {
+      "file": "Roslyn-AssemblyMetadata.cs.txt",
+      "bytes": 20339,
+      "sha256": "20E8135E00EDB547B0E13DE8A8F21152086D509068DC9614CBBFF9A382234B97"
+    },
+    {
+      "file": "Roslyn-Compilation.cs.txt",
+      "bytes": 174286,
+      "sha256": "8E43852BA4334EB029D66B74EC0806C96B39C774F434D8E1B740995BBA25E82E"
+    },
+    {
+      "file": "Roslyn-CSharpCompilation.cs.txt",
+      "bytes": 229258,
+      "sha256": "0FFA8B3AAEB1DC4AC404387C4AC6C13784ECB678705AB4C6EB48D52E1DFAA643"
+    },
+    {
+      "file": "Roslyn-CSharpCompilationOptions.cs.txt",
+      "bytes": 39965,
+      "sha256": "904B9E2EC0417C8B87AF11DC03EB4C0ECBAD7B90FD78E4258B5B17FD8BF1A1F4"
+    },
+    {
+      "file": "Roslyn-EmitOptions.cs.txt",
+      "bytes": 21191,
+      "sha256": "DB515F97598E41D6EB955F54C1B9C99FDEA34FCE40F8ED0A25153799D490C8A2"
+    },
+    {
+      "file": "Roslyn-MetadataReference.cs.txt",
+      "bytes": 20647,
+      "sha256": "1AD43020AF5C8C16ADFDC3C3EEC79D3BCB3F27227F8517F3C0AD8647160013A3"
+    },
+    {
+      "file": "Roslyn-ModuleMetadata.cs.txt",
+      "bytes": 17746,
+      "sha256": "03D37E84D948544A6BDD77573FB7C7F47CFFDB8EC31514262C2B5C0EDDE809FD"
+    },
+    {
+      "file": "Roslyn-PeWriter.cs.txt",
+      "bytes": 19557,
+      "sha256": "5901C579D6FE70C782878C06438F2BEED2CF3198C8B85FF4C03FCC0DB86A1773"
+    },
+    {
+      "file": "SOURCES-01.json",
+      "bytes": 2055,
+      "sha256": "996C054B30763A288DEB2A83D125CCBA2638EB2F2D9DCCEA71BFC67DAD38E628"
+    },
+    {
+      "file": "SOURCES-02.json",
+      "bytes": 3253,
+      "sha256": "3C74C2F8024ADDA33C00DC8A672DEDD6BCA0AD9C554BF640700F9F720FC9B704"
+    },
+    {
+      "file": "SOURCES-03.json",
+      "bytes": 3206,
+      "sha256": "9C6CFAF78C5A9D064634B390859A3352EFF275A5C016859EDEEBF69F782F91E7"
+    },
+    {
+      "file": "SOURCES-04.json",
+      "bytes": 974,
+      "sha256": "04DF5F55F58C47F3BC997B75EA56F8C26CA582D00FAE40B9C8FFA6E2DE1D607E"
+    },
+    {
+      "file": "SOURCES-05.json",
+      "bytes": 1507,
+      "sha256": "B4865FF5BDD616430D544ACB9C6CE7D1EAF6241B3C855AF93B1934500FB4F35B"
+    },
+    {
+      "file": "SOURCES-06.json",
+      "bytes": 737,
+      "sha256": "9910D0809E0D7B4912C4FA762E7D8081AE116A4F0C1C135AA5AD743ECE489F03"
+    }
+  ]
+}

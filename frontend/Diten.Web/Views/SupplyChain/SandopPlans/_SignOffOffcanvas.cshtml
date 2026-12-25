@@ -2,8 +2,13 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<SandopPlansIndex> Localizer
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@using Diten.Web.Models.SupplyChain.SandopPlans
 @{
     // Partial view: no Layout. A Layout here renders a second complete tenant shell (Q64b D-02); Details.cshtml states it.
+    // DL-4 (pack §27.10 r8): the role choice lists only the roles the user may sign for — all five with .sign-off.record,
+    // otherwise the roles whose key the user holds. Display decision only (UAS-001 §4); the service checks the role.
+    var signOffRoles = SandopPagePermissions.From(Perms.Has).SignOffRoles;
 }
 @* RecordSignOffRequest: snapshotId (chosen from the listed snapshots), role, decision (required), comment (optional,
    ≤ 2000). Shown only while the plan is InReview (pack §13). A decision is final, so submit asks window.showConfirm. *@
@@ -15,38 +20,50 @@
     <div class="offcanvas-body border-top p-4">
         <div id="formSignOffAlert" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
         <div class="alert alert-warning small" role="note">@Localizer["SignOffFinalNote"]</div>
+        <div class="alert alert-info small" role="note">@Localizer["SignOffCurrentSnapshotNote"]</div>
         <form id="formSignOff" class="pt-0" novalidate>
             @Html.AntiForgeryToken()
             <div class="row g-4">
                 <div class="col-12">
                     <label for="signOffSnapshot" class="form-label fw-medium">@Localizer["SignOffSnapshot"] <span class="text-danger">*</span></label>
-                    <select id="signOffSnapshot" class="form-select" dir="ltr"></select>
+                    <div class="diten-field">
+                        <i class="bx bx-camera diten-field-icon" aria-hidden="true"></i>
+                        <select id="signOffSnapshot" class="form-select" dir="ltr"></select>
+                    </div>
                     <div class="invalid-feedback" data-for="signOffSnapshot"></div>
                 </div>
                 <div class="col-12">
                     <label for="signOffRole" class="form-label fw-medium">@Localizer["SignOffRole"] <span class="text-danger">*</span></label>
-                    <select id="signOffRole" class="form-select">
-                        <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
-                        <option value="DemandPlanning">@Localizer["RoleDemandPlanning"]</option>
-                        <option value="SupplyPlanning">@Localizer["RoleSupplyPlanning"]</option>
-                        <option value="Finance">@Localizer["RoleFinance"]</option>
-                        <option value="Operations">@Localizer["RoleOperations"]</option>
-                        <option value="Executive">@Localizer["RoleExecutive"]</option>
-                    </select>
+                    <div class="diten-field">
+                        <i class="bx bx-user-check diten-field-icon" aria-hidden="true"></i>
+                        <select id="signOffRole" class="form-select">
+                            <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
+                            @foreach (var role in signOffRoles)
+                            {
+                                <option value="@role">@Localizer["Role" + role]</option>
+                            }
+                        </select>
+                    </div>
                     <div class="invalid-feedback" data-for="signOffRole"></div>
                 </div>
                 <div class="col-12">
                     <label for="signOffDecision" class="form-label fw-medium">@Localizer["SignOffDecision"] <span class="text-danger">*</span></label>
-                    <select id="signOffDecision" class="form-select">
-                        <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
-                        <option value="Approved">@Localizer["DecisionApproved"]</option>
-                        <option value="Rejected">@Localizer["DecisionRejected"]</option>
-                    </select>
+                    <div class="diten-field">
+                        <i class="bx bx-check-shield diten-field-icon" aria-hidden="true"></i>
+                        <select id="signOffDecision" class="form-select">
+                            <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
+                            <option value="Approved">@Localizer["DecisionApproved"]</option>
+                            <option value="Rejected">@Localizer["DecisionRejected"]</option>
+                        </select>
+                    </div>
                     <div class="invalid-feedback" data-for="signOffDecision"></div>
                 </div>
                 <div class="col-12">
                     <label for="signOffComment" class="form-label fw-medium">@Localizer["SignOffComment"]</label>
-                    <textarea id="signOffComment" class="form-control" rows="3"></textarea>
+                    <div class="diten-field">
+                        <i class="bx bx-comment-detail diten-field-icon" aria-hidden="true"></i>
+                        <textarea id="signOffComment" class="form-control" rows="3"></textarea>
+                    </div>
                     <div class="invalid-feedback" data-for="signOffComment"></div>
                 </div>
             </div>
@@ -54,6 +71,6 @@
     </div>
     <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex justify-content-between gap-2">
         <button type="button" class="btn btn-label-secondary" data-bs-dismiss="offcanvas">@SharedLocalizer["Cancel"]</button>
-        <button type="button" id="btnSubmitSignOff" class="btn btn-primary">@Localizer["RecordSignOff"]</button>
+        <button type="button" id="btnSubmitSignOff" class="btn btn-primary" data-dt-primary="chord">@Localizer["RecordSignOff"]</button>
     </div>
 </div>

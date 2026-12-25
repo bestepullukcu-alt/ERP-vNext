@@ -1,6 +1,7 @@
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.Roles;
+using Diten.AuthService.Application.Features.SupplierActorBindings;
 using Diten.AuthService.Application.Features.Users.Commands;
 using Diten.AuthService.Application.Features.Users.Services;
 using Diten.AuthService.Domain.Entities;
@@ -50,6 +51,14 @@ public sealed class AssignRoleCommandHandler : IRequestHandler<AssignRoleCommand
 
         var user = await _userRepository.GetByIdAndTenantAsync(request.UserId, _tenantContext.TenantId, ct);
         if (user == null) return RoleErrorCodes.Refuse<NoContent>(RoleErrorCodes.UserRoleUserNotFound, "User not found.", 404);
+
+        // MOD-0360-FU01 (AC-26, D2) — a supplier account never holds a tenant role: its only rights are the fixed portal
+        // keys a supplier token carries. Refused before anything is read further, written, or versioned.
+        if (user.IsSupplierAccount)
+        {
+            return RoleErrorCodes.Refuse<NoContent>(
+                SupplierBindingErrorCodes.SupplierAccountRoleForbidden, "A tenant role cannot be assigned to a supplier account.", 422);
+        }
 
         var role = await _roleRepository.GetByIdAndTenantAsync(request.RoleId, _tenantContext.TenantId, ct);
         if (role == null) return RoleErrorCodes.Refuse<NoContent>(RoleErrorCodes.NotFound, "Role not found.", 404);

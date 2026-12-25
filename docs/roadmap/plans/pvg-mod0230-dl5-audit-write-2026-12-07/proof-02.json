@@ -1,0 +1,41 @@
+{
+  "kind": "author correction to existing DL-5 contract preparation",
+  "date": "2026-12-07",
+  "change": "Moved SDK environment from pending-owner decision to a dated status note; references to current output manifest adjusted.",
+  "sdkEvidenceProvenance": "reported by Root only; no worker SDK command or installation",
+  "productScopeAndDecisionRolesChanged": false,
+  "pendingCompanySDKApproval": false,
+  "protectedOriginalArtifacts": [
+    {
+      "file": "DRAFT-01.md",
+      "bytes": 18320,
+      "sha256": "ce6f56399bb8137ad739e1160cd36c7cd934444caa39eb4e5ab70f0c240046f3"
+    },
+    {
+      "file": "proof.json",
+      "bytes": 11660,
+      "sha256": "6f8e7d13b474787a75c2d8bfe0f8a4230bf93ab9a028408251096d4e00ba0199"
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 448,
+      "sha256": "58d243d7a35c546a5740acd74af18e27ca0c0366d6dc47264939ca551daa8dfe"
+    },
+    {
+      "file": "REVALIDATION-02.json",
+      "bytes": 2983,
+      "sha256": "4fc4fa4a6e37e6fbb781d6530952b99731a048a6817622ba7b5c28fa90e74421"
+    }
+  ],
+  "sources": {
+    "fullInventory": "proof.json",
+    "postMergeInventory": "REVALIDATION-02.json",
+    "rawPathsRecheckedAndMatched": 48,
+    "driftCount": 0
+  },
+  "requestedModel": "gpt-6.2-astra",
+  "requestedEffort": "high",
+  "actualModel": "unknown/unmeasured",
+  "actualEffort": "unknown/unmeasured",
+  "buildTestProductGitSDKOperations": 0
+}

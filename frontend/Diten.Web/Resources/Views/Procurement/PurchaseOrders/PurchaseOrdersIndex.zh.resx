@@ -52,4 +52,13 @@
   <data name="ActionApprove" xml:space="preserve"><value>批准</value></data>
   <data name="ConfirmApprove" xml:space="preserve"><value>批准此采购订单？已批准的订单将开放收货。</value></data>
   <data name="ApproveSuccess" xml:space="preserve"><value>采购订单已批准。</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>采购订单当前状态下不允许执行此操作。</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>找不到采购订单。</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>找不到供应商、采购申请或项目。</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>提交的信息不完整或包含无效值。请检查字段后重试。</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>该供应商在本公司已停止交易。请在供应商记录中检查其状态。</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>未找到采购订单</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>该记录可能已被删除，或属于其他公司。请返回列表并从列表中打开该记录。</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>无法加载该记录</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>服务未按预期响应。请稍后刷新页面；如果问题仍然存在，请联系管理员。</value></data>
 </root>

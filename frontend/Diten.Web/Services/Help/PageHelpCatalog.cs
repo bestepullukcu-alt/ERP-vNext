@@ -21,6 +21,16 @@ public static class PageHelpCatalog
             ["ROLES"] = [new("ROLEPERMISSIONS", "bx-key"), new("USERROLES", "bx-shield-quarter")],
             ["ROLEPERMISSIONS"] = [new("ROLES", "bx-id-card"), new("USERROLES", "bx-shield-quarter")],
             ["USERROLES"] = [new("USERS", "bx-user"), new("ROLES", "bx-id-card")],
+            // MOD-0178 DL-3 (pack §24): the two S1 warehouse screens point at each other; putaway also at the stock ledger it moves
+            ["PUTAWAYTASKS"] = [new("WAREHOUSELOCATIONROLES", "bx-map-pin"), new("STOCKLEDGER", "bx-book-content")],
+            ["WAREHOUSELOCATIONROLES"] = [new("PUTAWAYTASKS", "bx-package")],
+            // MOD-0178 DL-6 (pack §24): the S2 screens — a link is drawn only once its page is in the reader's menu (WAREHOUSEEXCEPTIONS comes with
+            // DL-7; PACKINGSTATION is not a menu page, it opens from a pick task or an outbound)
+            ["OUTBOUNDSHIPMENTS"] = [new("PICKTASKS", "bx-cart-download"), new("WAREHOUSEEXCEPTIONS", "bx-error-alt")],
+            ["PICKTASKS"] = [new("PACKINGSTATION", "bx-package")],
+            // MOD-0181 DL-4 (pack §25): the dashboard and the variance trace point at each other (the count sheet opens from a count, not the menu)
+            ["CYCLECOUNTS"] = [new("COUNTVARIANCES", "bx-git-compare")],
+            ["COUNTVARIANCES"] = [new("CYCLECOUNTS", "bx-list-check")],
         };
 
     private static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> StepIcons =
@@ -31,6 +41,30 @@ public static class PageHelpCatalog
             ["ROLEPERMISSIONS"] = ["bx-id-card", "bx-filter-alt", "bx-check-square", "bx-x-circle", "bx-bar-chart-alt-2"],
             ["USERROLES"] = ["bx-user", "bx-filter-alt", "bx-user-check", "bx-user-minus"],
             ["ITEMS"] = ["bx-filter-alt", "bx-plus-circle", "bx-send", "bx-transfer-alt", "bx-help-circle"],
+            // WP-SYNC-144 W-UXH — the CRM tenant pages of W3 / W4 / W3E (BL-642 + the two W3E pages)
+            ["VISITEVIDENCESETTINGS"] = ["bx-layer", "bx-slider-alt", "bx-history", "bx-time-five", "bx-task"],
+            ["CRMVISITEVIDENCEFLAGS"] = ["bx-calendar", "bx-filter-alt", "bx-bar-chart-alt-2", "bx-show", "bx-group"],
+            ["CRMVISITQRCODES"] = ["bx-filter-alt", "bx-qr", "bx-printer", "bx-block", "bx-slider-alt"],
+            // WP-VW-W5 W5-WEB — the sent visit e-mails
+            ["CRMVISITNOTIFICATIONS"] = ["bx-calendar", "bx-filter-alt", "bx-user-check", "bx-envelope-open", "bx-cog"],
+            // WP-VW-W6 W6-WEB-a — the pharmacy pre-orders (COM-PREORDER-LIST / -FORM / -APPROVE / -SETTINGS)
+            ["PREORDERS"] = ["bx-filter-alt", "bx-money", "bx-show", "bx-package"],
+            ["COMPREORDERFORM"] = ["bx-capsule", "bx-error", "bx-pen", "bx-send"],
+            ["COMPREORDERAPPROVE"] = ["bx-help-circle", "bx-bar-chart-alt-2", "bx-check-shield", "bx-link"],
+            ["PREORDERSETTINGS"] = ["bx-user-check", "bx-time-five", "bx-purchase-tag-alt", "bx-hash"],
+            // WP-VW-W6 W6-WEB-b — screen D (COMMERCIALPRICING = COM-PRICELIST-LIST and the pages of its tabs)
+            ["COMMERCIALPRICING"] = ["bx-badge-check", "bx-plus-circle", "bx-tab", "bx-export"],
+            ["COMPRICELISTFORM"] = ["bx-id-card", "bx-capsule", "bx-send", "bx-copy"],
+            ["COMPRICELISTIMPORT"] = ["bx-spreadsheet", "bx-search-alt", "bx-transfer", "bx-send"],
+            ["COMPRICINGRULELIST"] = ["bx-slider-alt", "bx-sort-up", "bx-revision", "bx-test-tube"],
+            ["COMPRICINGRULEFORM"] = ["bx-key", "bx-edit-alt", "bx-calculator", "bx-send"],
+            ["COMPRICINGTRIAL"] = ["bx-edit", "bx-play", "bx-badge-check", "bx-list-check"],
+            ["COMPRICINGHISTORY"] = ["bx-filter-alt", "bx-transfer-alt", "bx-shield-quarter", "bx-show"],
+            ["COMFXRATELIST"] = ["bx-plus-circle", "bx-edit-alt", "bx-lock-alt", "bx-calendar", "bx-detail"],
+            ["CRMDOCTORINSIGHTTHRESHOLDS"] = ["bx-table", "bx-edit-alt", "bx-check-circle", "bx-plus-circle", "bx-history"],
+            ["OBJECTIONRESPONSES"] = ["bx-filter-alt", "bx-plus-circle", "bx-send", "bx-check-shield", "bx-archive"],
+            ["COMPETITORPRODUCTS"] = ["bx-filter-alt", "bx-plus-circle", "bx-user-voice", "bx-task", "bx-git-merge"],
+            ["VISITWORKSPACE"] = ["bx-calendar-week", "bx-check-double", "bx-play-circle", "bx-send", "bx-calendar-x"],
             // WP-MVP1-FU-CLEAN2 (UXH-001): the MVP-1 pages — one icon per step, the same count as Help.{CODE}.Step{n}
             ["STOCKLEDGER"] = ["bx-filter-alt", "bx-bar-chart-alt-2", "bx-table", "bx-history", "bx-plus-circle"],
             ["STOCKLEDGERCREATE"] = ["bx-shuffle", "bx-cube", "bx-map-pin", "bx-calculator", "bx-check-circle"],
@@ -78,6 +112,24 @@ public static class PageHelpCatalog
             ["ESIGNPOLICY"] = ["bx-buildings", "bx-git-branch", "bx-list-check", "bx-key", "bx-save"],
             ["ESIGNMEANINGS"] = ["bx-filter-alt", "bx-plus", "bx-edit", "bx-toggle-right"],
             ["ESIGNSAMPLEAPPROVALS"] = ["bx-filter-alt", "bx-zoom-in", "bx-check", "bx-x", "bx-lock-alt"],
+            // MOD-0178 DL-3 (pack §24, UXH-001): no tour — the two S1 warehouse screens
+            ["PUTAWAYTASKS"] = ["bx-package", "bx-barcode-reader", "bx-check-circle", "bx-refresh"],
+            ["WAREHOUSELOCATIONROLES"] = ["bx-map-pin", "bx-purchase-tag-alt", "bx-check-shield"],
+            // MOD-0178 DL-6 (pack §24, UXH-001): no tour — the S2 screens
+            // MOD-0178-FU01 DL-1 (FU01 pack §25): 2 lines in the side panel, 3 preview / lot change, 4 the recipient by hand, 5 save
+            ["OUTBOUNDSHIPMENTS"] = ["bx-buildings", "bx-list-plus", "bx-sort-up", "bx-user-pin", "bx-save"],
+            ["PICKTASKS"] = ["bx-user-plus", "bx-transfer", "bx-package"],
+            ["PACKINGSTATION"] = ["bx-box", "bx-ruler", "bx-lock-alt"],
+            // MOD-0178 DL-7 (pack §24, UXH-001): no tour — the S3 monitoring screens
+            ["WAREHOUSEEXCEPTIONS"] = ["bx-filter-alt", "bx-link-external"],
+            ["WAREHOUSEACTIVITY"] = ["bx-calendar", "bx-link-external"],
+            ["WAREHOUSEINTEGRATION"] = ["bx-grid-alt"],
+            // MOD-0181 DL-4 (pack §25, UXH-001): no tour — cycle counting
+            ["CYCLECOUNTS"] = ["bx-map-pin", "bx-camera", "bx-list-check", "bx-send"],
+            ["COUNTSHEET"] = ["bx-grid-alt", "bx-plus-circle", "bx-send"],
+            ["COUNTVARIANCES"] = ["bx-search-alt", "bx-check-shield", "bx-refresh", "bx-book-content"],
+            // MOD-0181 DL-5 (pack §25, UXH-001): no tour — the Evidence Pack
+            ["COUNTEVIDENCE"] = ["bx-export", "bx-download"],
         };
 
     /// <summary>The icon of step <paramref name="step"/> (1-based) of a page, or <see cref="DefaultStepIcon"/>.</summary>

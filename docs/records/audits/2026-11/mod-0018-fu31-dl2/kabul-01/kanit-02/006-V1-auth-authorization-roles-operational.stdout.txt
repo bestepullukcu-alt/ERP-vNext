@@ -1,0 +1,15 @@
+{
+ "total": 1608,
+ "executed": 1608,
+ "passed": 1603,
+ "failed": 5,
+ "notExecuted": 0,
+ "not_passed": [
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningMongoTests.Actual_pipe_peer_closing_after_preflight_preserves_completed_outcome_but_reports_secret_uncertainty",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Actual_anonymous_pipe_receives_one_secret_only_and_rejects_second_delivery",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Already_broken_pipe_peer_is_rejected_before_operation_can_mutate",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Broken_peer_runner_has_zero_service_calls",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Closed_pipe_handle_is_rejected_without_opening_a_file"
+ ],
+ "rc": 1
+}

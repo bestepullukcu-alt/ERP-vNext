@@ -28,7 +28,6 @@ public sealed class TransitionShipmentHandler(IShipmentRepository repository, Re
     public static ShipmentChange Decide(Shipment? s, ShipmentStatus target, TransitionShipmentCommand request, RequestContext context)
     {
         if (s is null) return ShipmentChange.Fail("SHIPMENT_NOT_FOUND", 404);
-        if (s.CorrelationId != context.CorrelationId) return ShipmentChange.Fail("INVALID_REQUEST", 400);
         if (s.DispatchAttempt?.State == DispatchState.CompensationFailed) return ShipmentChange.Fail(ContractErrorCodes.DispatchCompensationFailed, 409);
         if (s.DispatchAttempt?.State == DispatchState.InProgress && target == ShipmentStatus.Cancelled) return ShipmentChange.Fail(ContractErrorCodes.DispatchInProgress, 409);
         if (!ShipmentLifecycle.Allows(s.Status, target)) return ShipmentChange.Fail("INVALID_SHIPMENT_TRANSITION", 422);

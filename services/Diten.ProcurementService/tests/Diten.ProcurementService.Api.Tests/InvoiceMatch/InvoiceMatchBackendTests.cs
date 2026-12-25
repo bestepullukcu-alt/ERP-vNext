@@ -54,9 +54,9 @@ public sealed class InvoiceMatchBackendTests
         public required IGrnRepository Grns;
         public required FakeProductReferenceValidator Products;
 
-        public CaptureInvoiceHandler Capture() => new(Invoices, Suppliers, PurchaseOrders, Products);
-        public RunThreeWayMatchHandler Match(FakeMatchTolerancePolicy policy) => new(Invoices, PurchaseOrders, Grns, policy);
-        public ResolveMatchExceptionHandler Resolve() => new(Invoices, new FakeCurrentUserContext());
+        public CaptureInvoiceHandler Capture() => new(Invoices, Suppliers, PurchaseOrders, Products, new FakeCurrentUserContext("ap-clerk"));
+        public RunThreeWayMatchHandler Match(FakeMatchTolerancePolicy policy) => new(Invoices, PurchaseOrders, Grns, policy, new FakeCurrentUserContext("ap-matcher"));
+        public ResolveMatchExceptionHandler Resolve() => new(Invoices, PurchaseOrders, new FakeCurrentUserContext());
         public GetInvoiceByIdHandler Get() => new(Invoices);
         public ListInvoicesHandler ListInvoices() => new(Invoices);
         public ListMatchExceptionsHandler ListExceptions() => new(Invoices);
@@ -318,6 +318,8 @@ public sealed class InvoiceMatchBackendTests
 
     // ══ 3-WAY MATCH ═══════════════════════════════════════════════════════════════════════════════
 
+    // MOD-0143 DL-6 (D-04; AC-X7): rewritten, not deleted — the invoice of a clean match is now ClearedForPayment while the
+    // outcome (and LastMatchResult) stays Matched. Before DL-6 this test expected the invoice status Matched.
     [Fact]
     public async Task Match_happy_path_is_matched_no_variance()
     {
@@ -336,7 +338,8 @@ public sealed class InvoiceMatchBackendTests
         Assert.Null(outcome.Data.ExceptionId);
 
         var read = await f.Get().Handle(new GetInvoiceByIdQuery(invoiceId), default);
-        Assert.Equal(InvoiceStatus.Matched, read.Data!.Status);
+        Assert.Equal(InvoiceStatus.ClearedForPayment, read.Data!.Status);
+        Assert.Equal(InvoiceMatchResult.Matched, f.InvoiceStore.Single().LastMatchResult);
     }
 
     // ── POLICY-DRIVEN tolerance (ASSUMPTION-P2P-01) — the SAME qty variance flips with the seam (K3) ──
@@ -582,10 +585,12 @@ public sealed class InvoiceMatchBackendTests
         var ids = all.Data.Items.Select(x => x.InvoiceId).ToList();
         Assert.Equal(ids.OrderBy(x => x, StringComparer.Ordinal), ids);
 
-        // Status filter: only the Matched one.
-        var matchedOnly = await f.ListInvoices().Handle(new ListInvoicesQuery(Status: InvoiceStatus.Matched), default);
+        // Status filter: only the matched one — MOD-0143 DL-6 (D-04; AC-X7): a clean match is ClearedForPayment now (rewritten,
+        // not deleted; before DL-6 the filter was Matched), and no invoice is left Matched.
+        var matchedOnly = await f.ListInvoices().Handle(new ListInvoicesQuery(Status: InvoiceStatus.ClearedForPayment), default);
         Assert.Single(matchedOnly.Data!.Items);
         Assert.Equal(matched, matchedOnly.Data.Items[0].InvoiceId);
+        Assert.Empty((await f.ListInvoices().Handle(new ListInvoicesQuery(Status: InvoiceStatus.Matched), default)).Data!.Items);
 
         // Status filter with no hit (control): empty, not error.
         var rejected = await f.ListInvoices().Handle(new ListInvoicesQuery(Status: InvoiceStatus.Rejected), default);
@@ -611,8 +616,8 @@ public sealed class InvoiceMatchBackendTests
         var posA = new FakePurchaseOrderRepository(poStore, TenantA, LeA);
 
         await suppliersA.CreateAsync(new SupplierEntity { SupplierId = Sup1 }, default);
-        await posA.CreateAsync(new PurchaseOrderEntity { PoId = Po1, SupplierId = Sup1, Currency = Ccy }, default);
-        await new CaptureInvoiceHandler(repoA, suppliersA, posA, products).Handle(NewCapture(), default);
+        await posA.CreateAsync(new PurchaseOrderEntity { PoId = Po1, SupplierId = Sup1, Currency = Ccy, Status = PoStatus.Approved }, default);   // DL-7 J-2 (UU-1): a Draft order takes no invoice
+        await new CaptureInvoiceHandler(repoA, suppliersA, posA, products, new FakeCurrentUserContext("ap-clerk")).Handle(NewCapture(), default);
 
         // LE-A sees its invoice; LE-B (same tenant, same store) sees none.
         Assert.Single((await new ListInvoicesHandler(repoA).Handle(new ListInvoicesQuery(), default)).Data!.Items);
@@ -637,9 +642,9 @@ public sealed class InvoiceMatchBackendTests
         var products = new FakeProductReferenceValidator(new[] { Item1, Item2 });
 
         await suppliersA.CreateAsync(new SupplierEntity { SupplierId = Sup1 }, default);
-        await posA.CreateAsync(new PurchaseOrderEntity { PoId = Po1, SupplierId = Sup1, Currency = Ccy }, default);
+        await posA.CreateAsync(new PurchaseOrderEntity { PoId = Po1, SupplierId = Sup1, Currency = Ccy, Status = PoStatus.Approved }, default);   // DL-7 J-2 (UU-1): a Draft order takes no invoice
 
-        var created = await new CaptureInvoiceHandler(repoA, suppliersA, posA, products).Handle(NewCapture(), default);
+        var created = await new CaptureInvoiceHandler(repoA, suppliersA, posA, products, new FakeCurrentUserContext("ap-clerk")).Handle(NewCapture(), default);
         var invoiceId = created.Data!.InvoiceId;
 
         // Same store, same tenant, DIFFERENT legal entity → invisible.
@@ -692,5 +697,42 @@ public sealed class InvoiceMatchBackendTests
 
         Assert.Equal(404, (await f.Get().Handle(new GetInvoiceByIdQuery(captured), default)).StatusCode);
         Assert.True((await f.Get().Handle(new GetInvoiceByIdQuery(matched), default)).IsSuccessful);
+    }
+
+    // ══ MOD-0140 DL-6 (AC-DL6-1, AC-DL6-2): relationship not Active → 422 SUPPLIER_NOT_TRANSACTABLE, nothing written ══
+    [Theory]
+    [InlineData(SupplierStatus.OnHold)]
+    [InlineData(SupplierStatus.Blocked)]
+    [InlineData(SupplierStatus.Inactive)]
+    public async Task Dl6_capture_with_a_not_active_supplier_is_422_not_transactable_and_writes_nothing(SupplierStatus status)
+    {
+        var f = NewFixture();
+        await f.Suppliers.CreateAsync(new SupplierEntity { SupplierId = Sup1, Status = status }, default);
+        await SeedPo(f);
+
+        var refused = await f.Capture().Handle(NewCapture(), default);
+        Assert.False(refused.IsSuccessful);
+        Assert.Equal(422, refused.StatusCode);
+        Assert.Equal("SUPPLIER_NOT_TRANSACTABLE", Assert.Single(refused.Errors));
+        Assert.Empty(f.InvoiceStore);
+
+        // Vacuity control: the same request with the relationship Active succeeds.
+        f.SupplierStore.Single(s => s.SupplierId == Sup1).Status = SupplierStatus.Active;
+        Assert.Equal(201, (await f.Capture().Handle(NewCapture(), default)).StatusCode);
+    }
+
+    [Fact]
+    public async Task Dl6_replay_after_the_supplier_closes_returns_the_existing_invoice()
+    {
+        var f = NewFixture();
+        await SeedSupplierAndPo(f);
+        var first = await f.Capture().Handle(NewCapture(idem: "inv-dl6"), default);
+        Assert.Equal(201, first.StatusCode);
+
+        f.SupplierStore.Single(s => s.SupplierId == Sup1).Status = SupplierStatus.OnHold;
+        var replay = await f.Capture().Handle(NewCapture(idem: "inv-dl6"), default);
+        Assert.Equal(201, replay.StatusCode);
+        Assert.Equal(first.Data!.InvoiceId, replay.Data!.InvoiceId);
+        Assert.Single(f.InvoiceStore);
     }
 }

@@ -1,0 +1,1057 @@
+{
+  "schema": "pvg-owner-draft-source-manifest-v1",
+  "source_repository": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "source_commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+  "ct_context_commit": "7b53574c449e0b8c031df1e0d4749b1b0e9f18cd",
+  "ct_context_used_as_product_authority": false,
+  "author_model_effort": "inherited; actual unknown/unmeasured",
+  "sources": [
+    {
+      "key": "AGENTS",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "AGENTS.md",
+      "git_blob_sha1": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+      "sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+      "bytes": 21989,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 310,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "P230",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "git_blob_sha1": "08208c2977d18e0845da810dc6920c22098b49b7",
+      "sha256": "d20813b2a4290bc299d29c4c72fbb7c64c095908294213b820533e6fafeafd0b",
+      "bytes": 500087,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 3463,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "1260–1285"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "1–24,1249–1285,2710–2745"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "718–727,3141–3147"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "1260"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "718–719"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "1239"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "1279"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "875–878"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "1281"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "1242,1282"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "1243"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "1283–1284"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "609,2646–2658,2770–2776"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "1285"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "P231",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+      "git_blob_sha1": "f5ce5bb79fb8ffb90a632a99ffa6acf062111287",
+      "sha256": "451391a0e1792bed6614ca342ba330c84fa75615129b7372e205bcf5dab6ed37",
+      "bytes": 46869,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 666,
+      "citation_ranges": [
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "21–40"
+        },
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "1–40,81–108,133–152"
+        },
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "12"
+        },
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "207–257"
+        },
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "110–131"
+        },
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "81–97,194–205,553–564"
+        },
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "74–75,171–205,207–276"
+        },
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "553–577"
+        },
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "21–26,133–167"
+        },
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "539–564"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "DOMAIN",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "git_blob_sha1": "0916005cdc7bac35b0031f452cae5190fa26567c",
+      "sha256": "0aa1706ebd4fd1d434b7b9fec78e8c8043c7340076f3d935544dd4853d5f2298",
+      "bytes": 31093,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 328,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "DCP",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "execution/portfolio/delivery-capability-packs/DCP-004-pvg-urgent-w3-development-block.md",
+      "git_blob_sha1": "b878c8acb64f76c1fd8d9e8d2d92c628560fea33",
+      "sha256": "ac1d72618b24224976f2c2bef8b5937752247f98dc5957b950fa683350267a43",
+      "bytes": 68277,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 629,
+      "citation_ranges": [
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "21–53"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "DISC",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "docs/records/audits/2026-10/pvg-m1-01-discovery-01/RECORD.md",
+      "git_blob_sha1": "cb4b0f523337cef55463026fa2f068cb9a742ae2",
+      "sha256": "0f4f62405a0b4a0b84d6aca4645c7858612b32fe09b70f4486f2b7e4750da911",
+      "bytes": 7226,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 68,
+      "citation_ranges": [
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "56–64"
+        },
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "59"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "MASTER",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SafetyCaseMaster.cs",
+      "git_blob_sha1": "0c946212ab860b0b76ebef52cb4d661f9cba0a7f",
+      "sha256": "da293f59c5adf819c122ffe4b284657d6fc321e104b60c35c91314185d0cdbdc",
+      "bytes": 1538,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 44,
+      "citation_ranges": [
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "3–44"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "HAND",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/Mod0230HandoffReference.cs",
+      "git_blob_sha1": "7690ce2d1454530c0c7a1c490b4efe320c91e7d4",
+      "sha256": "b8cd96eee16354c38c4d873493ec2cb75126f16c498105f54b62ff891f18a622",
+      "bytes": 304,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 9,
+      "citation_ranges": [
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "3–9"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "ASSESS",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SignalMinimumAssessment.cs",
+      "git_blob_sha1": "1058f8c09bee994f8b7b79c0d361d8e0088df97e",
+      "sha256": "c2668f6644a5d7966057d47aa40650c94992a58ad16047083e81e62c896bdd69",
+      "bytes": 655,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 19,
+      "citation_ranges": [
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "3–19"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "APP",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingApplicationService.cs",
+      "git_blob_sha1": "3ccebce3d4584afa1d6114224da01872189766d6",
+      "sha256": "db57f5427c00d51c860c5c0b6ec614b41e2e5bdbc4478708e83fe3920d37a358",
+      "bytes": 6724,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 163,
+      "citation_ranges": [
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "12–79"
+        },
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "12–160"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "GUARD",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingGuardContext.cs",
+      "git_blob_sha1": "61b9ba1aa57fb34b335719187f73cc2ed861c6fe",
+      "sha256": "4ce5c8f27727c5cc87e527d7f41a43cf24da274e2d2cac63c48349e1844dab83",
+      "bytes": 1116,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 23,
+      "citation_ranges": [
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "3–22"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "VALID",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidator.cs",
+      "git_blob_sha1": "db36cc62703f74d49447d03ad95a60ddb938b84d",
+      "sha256": "f7a1620b3884132bd9b91b12abf0db8fa12e6d6835fad2f25671cc6153d830c2",
+      "bytes": 9047,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 179,
+      "citation_ranges": [
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "65–128"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "CTEST",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/PvgCaseProcessingContractTests.cs",
+      "git_blob_sha1": "d72dc474826bfdc449621360cc072c512d6dfb16",
+      "sha256": "56c121c753a6b5bb5bd76c1ab8ddf2f417aa7988781e5b6fd774108bb2407da0",
+      "bytes": 13653,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 282,
+      "citation_ranges": [
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "24–246"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "ATEST",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/PvgCaseProcessingApplicationServiceTests.cs",
+      "git_blob_sha1": "9e63329ccc0727cd6fd1b3de14c58c2dfee08741",
+      "sha256": "8cc7c5bd7a0aa381d964f2c480a2e53a6f1d0c79452b30247e4409651b29e321",
+      "bytes": 16150,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 356,
+      "citation_ranges": [
+        {
+          "document": "M1-04-CASE-PROCESSING.md",
+          "range_text": "24–228"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "HOST",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "git_blob_sha1": "311177b4ca4522be0480650b09dee117e210e622",
+      "sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+      "bytes": 16006,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 369,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "117–120"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "108–121,293–330"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "120"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "117"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "118"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "FIELD",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllFieldSecurityPolicy.cs",
+      "git_blob_sha1": "c95be0b11ebcd176b4f6aec2b80ec6186fd80b3c",
+      "sha256": "6d92de9185f8744c99739663aa24e26d0088745b6d41d2e2bc612250dbcdf729",
+      "bytes": 399,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 11,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "5–11"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "PERMDENY",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllPermissionGate.cs",
+      "git_blob_sha1": "66349a126f243cab6618d1de77adc6e63e8b0e49",
+      "sha256": "77afc596af88f44c1fb364013679d468464179e6c9e49b69a76ef2cd9334e4b8",
+      "bytes": 408,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 11,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "WORKDENY",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllWorkflowTransitionGate.cs",
+      "git_blob_sha1": "054b540d375758827345bc4dc8ba28a9d68582f6",
+      "sha256": "6e0a096fcea70be1dedcdf4a532b304b1aba7ad2f4f94766fda9f5d2d08e1767",
+      "bytes": 415,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 11,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "5–11"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "EVDENY",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllEvidenceLinkPort.cs",
+      "git_blob_sha1": "de8847f264f1f2df7e3c04936edc66186f1b6867",
+      "sha256": "4cd1e95bc78740489ebdd1eaac2a02b95f106ad04ba43ff74d912d20db5cab37",
+      "bytes": 391,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 11,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "5–11"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INTENT",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgAuditIntent.cs",
+      "git_blob_sha1": "114a2226cec12d9b988ebeabe80ae923de9a8911",
+      "sha256": "cf9a0ae7dd91d2e9625c19faf0e5a1b6a810ff88c4a8660c183b43400ba9a664",
+      "bytes": 354,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 12,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "5–12"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INTAKE",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "git_blob_sha1": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+      "bytes": 36596,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 875,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "123,262,358,454"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "CORR",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgCorrelationContext.cs",
+      "git_blob_sha1": "4d77e3ab3fef18814bdbcebfcc6f58081affe9be",
+      "sha256": "5638949df7666f22ea544179fe89cebcd629057b6e915e76ad487c32fa10e8a0",
+      "bytes": 117,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 3,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "1–3"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "FU03",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "execution/domains/platform-shared-services/module-packs/MOD-0021-FU03-central-audit-forwarder-extensions.md",
+      "git_blob_sha1": "22ed3926ba6d336f1c3f12e9ae91a50aeb77ce44",
+      "sha256": "bac14a08e4f271cf7740e53c422c8d683a0a1451a19587961a135b322fbd54e6",
+      "bytes": 123350,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 881,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "872–876"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "825–829"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "740"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "AC1",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "docs/records/audits/2026-12/mod-0021-fu03-dl1/kabul-01/KABUL.md",
+      "git_blob_sha1": "b881fe5636432ef870275a54347871b6fb2b273f",
+      "sha256": "209d7f803f0a4665ad276d599ac917ef0fd72b1007d75232a0051849dcd1a1b1",
+      "bytes": 4112,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 59,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "9–26"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "AC2",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/KABUL.md",
+      "git_blob_sha1": "3599a8f890c7ff6999473098915228ed49c0f840",
+      "sha256": "5cd6c402c1e7bae8dc465ab14295145b0994b1f79794d285f0c1fad0f2368f3f",
+      "bytes": 6908,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 81,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "9–27"
+        },
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "44–50"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "AC2CT",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/ct-karar-01.md",
+      "git_blob_sha1": "987ef531c1f741a157ecd6dd2f6cd65020aa14d5",
+      "sha256": "2d5c589b4adfd43641db3ddcf80854a3a9b119ce84b26412a1d1adeadb18743c",
+      "bytes": 3117,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 38,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "AUTH",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.Platform/src/Diten.Platform.API/Security/HasPermissionAttribute.cs",
+      "git_blob_sha1": "24fb9e8fd4227d8ce92fae71a73d95efb5a2428a",
+      "sha256": "e5028cdc0a6c378d983975cb639c2788a73a76426856edc46919466b2ef69489",
+      "bytes": 7803,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 156,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "12–50"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "WPACK",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "execution/domains/platform-shared-services/module-packs/MOD-0023-workflow-config-approval-templates.md",
+      "git_blob_sha1": "130589674848b512830477d8a3dbebda90384422",
+      "sha256": "ec942baaac95cb850962d8fc914fcf4c2d0379ef36581ecf0c7d23c70500b70d",
+      "bytes": 148836,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 1594,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "1–16"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "WCTRL",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.Platform/src/Diten.Platform.API/Controllers/WorkflowDefinitionsController.cs",
+      "git_blob_sha1": "0f14a981b0d3140f5f3496351f115d07e2e46bd6",
+      "sha256": "44f4e13eb4be42a26c094a7833a0ebfb95089dc4e1791d9dff93a7d9cc075c3b",
+      "bytes": 15303,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 371,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "17–23,34–63"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "EPACK",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "execution/domains/platform-shared-services/module-packs/MOD-0031-evidence-linking-service.md",
+      "git_blob_sha1": "fd56b0e3ea32320d5418676b801047a00fa0be68",
+      "sha256": "8028a61c6b136bca41a0b2e6c9b53b1052248f6041a575942a3cd71ac0e5a9e8",
+      "bytes": 7120,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 117,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "12–20"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "ECTRL",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.Platform/src/Diten.Platform.API/Controllers/EvidenceLinksController.cs",
+      "git_blob_sha1": "3f0f6c6c07f3a1eba3dd9af5ff86a97c818b3ee9",
+      "sha256": "078f56cb4a9b2fa45e22fd34a70e7b44e1508a007f1f0e8c0ea9afd7d59a6364",
+      "bytes": 5153,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 103,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "13–20,32–60"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "RCODE",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "execution/domains/platform-shared-services/module-packs/MOD-0040-FU02-record-code-service.md",
+      "git_blob_sha1": "d787ceb58907ce83018eb311590540b1ab7ae54e",
+      "sha256": "1dbd718093a2e098bc09a1db502b5ba71edd0103b27e5219505ffa34f5c12273",
+      "bytes": 689999,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 4303,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "1–21"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "MIDDLE",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.Platform.Common/src/Diten.Platform.Common/Observability/CorrelationIdMiddleware.cs",
+      "git_blob_sha1": "3ef42abc4ac203903fb45be7881097b4491da0c9",
+      "sha256": "c1d045fa67f60426b8f6b41bda9253f0e93dde72504da80afe404f8104dd1084",
+      "bytes": 4351,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 102,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "19–39,50–64"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "RET",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/Audit/AuditRetentionPolicyResolver.cs",
+      "git_blob_sha1": "80a22927c6fc9af98c8ed83abd0d749d7e9b5c9b",
+      "sha256": "c357831a591e4bafb1acb99ed1ddb864e9f89f0d5e29d107e79b4d88de291c93",
+      "bytes": 3492,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 83,
+      "citation_ranges": [
+        {
+          "document": "M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "21–60"
+        }
+      ],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "AUDRUN",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCommandRunner.cs",
+      "git_blob_sha1": "9b9e16421d6434d00fb9754083942f80318d591a",
+      "sha256": "289ed12d4c57e97d76077d8a054323af37f0e7d1b2da5c1f87be01c5867fe17c",
+      "bytes": 9250,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 217,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "AUDCORE",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCoreServiceCollectionExtensions.cs",
+      "git_blob_sha1": "27831e0e9154d02ac30fbfbbf909af77bf8ce958",
+      "sha256": "c005b0d10673fcbbab13615117af043f833b1e0d1fde65002e2c4a35d93c35ec",
+      "bytes": 3607,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 60,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "RULE-docs-organization",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": ".antigravity/rules/docs-organization.md",
+      "git_blob_sha1": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "bytes": 8891,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 159,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "RULE-module-pack-standard",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": ".antigravity/rules/module-pack-standard.md",
+      "git_blob_sha1": "45c1b5be0cb924c2b2e9d9bf001b591a0318eb7f",
+      "sha256": "0835b6e699f8e7a639dc93ecf5c46c95e8aa06164a29ece21688acd9e103ae07",
+      "bytes": 33936,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 685,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "RULE-multi-tenancy",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "git_blob_sha1": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+      "sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+      "bytes": 4760,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 65,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "RULE-security-jwt",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": ".antigravity/rules/security-jwt.md",
+      "git_blob_sha1": "8693b95babf4a9741f472878037e58fa7b9aa752",
+      "sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+      "bytes": 2882,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 55,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "RULE-audit-trail-standard",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": ".antigravity/rules/audit-trail-standard.md",
+      "git_blob_sha1": "b8a494350d87be912d7e23ee6cef88442b81fe11",
+      "sha256": "2395f5f88949513a7b7975e3b32b93c7734c75e6097fe10f2a1663f710325a56",
+      "bytes": 33398,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 373,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "RULE-git-safety",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": ".antigravity/rules/git-safety.md",
+      "git_blob_sha1": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "bytes": 5001,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 87,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "RULE-code-style",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": ".antigravity/rules/code-style.md",
+      "git_blob_sha1": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+      "sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+      "bytes": 7831,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 238,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "RULE-cross-module-change-consent",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "git_blob_sha1": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+      "sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+      "bytes": 4057,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 68,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INV-2",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingCommands.cs",
+      "git_blob_sha1": "aa1e79a4fe8b5dc015af4ffeb46dad047234853b",
+      "sha256": "6bdb6491ee29acd1d9facaec2e84f65a1af5e1a1d09d4d8f9c59f4784dfd4ab6",
+      "bytes": 1049,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 25,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INV-3",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingContexts.cs",
+      "git_blob_sha1": "bba51f1a44e06d6eec71e23e9449ad65a71c82a5",
+      "sha256": "cf41755b5dea89c14e89f7fccb6bbf8cef16ad06714f8ace4ec9cb055a023a09",
+      "bytes": 529,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 13,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INV-5",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingMutationResult.cs",
+      "git_blob_sha1": "1e83d208543d0f6e9d0c905e4e8e6990e92576e3",
+      "sha256": "6fc611ad0218fc68dfbb324e5b81cdf169907d1ce0794d6245fe154c6b8d61d5",
+      "bytes": 177,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 5,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INV-6",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingQueries.cs",
+      "git_blob_sha1": "e2683a1c1210a8e90bf7d649a87041272a4cafc2",
+      "sha256": "db6fd517b778df88fd7f4ac68df296416fded34ccc7d1a8a8c5bd223a0b6a8c1",
+      "bytes": 972,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 26,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INV-7",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingQueryResult.cs",
+      "git_blob_sha1": "8b0900e6e5376d8f3b2f758a0706209c4cc3eff6",
+      "sha256": "25131b1f8defba132b138a375e19a37ed1e65f7c07b73e8c76f22a5d53e04d95",
+      "bytes": 200,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 5,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INV-8",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingReasonCodes.cs",
+      "git_blob_sha1": "e572174d846f7cde39fa0f51644ddb4ef61c9edb",
+      "sha256": "5704e0c711c4589e8ae802292a5268b9dec7b6a9481277dd81e7eda812a082ad",
+      "bytes": 1729,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 22,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INV-9",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingResult.cs",
+      "git_blob_sha1": "5870fcac2b541cfcec6709dc6e3a719d4ecf76e8",
+      "sha256": "b713298f16e36d883043f8a45467e1627d6b5c844a865bb40f214b0e3aa78f96",
+      "bytes": 1488,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 42,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INV-10",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidationFailure.cs",
+      "git_blob_sha1": "d8f0c1dab3db5424154f391f3a63399cc4d6d381",
+      "sha256": "4f262d1b5f56ce6aa8b2cb7783dc83fb906ed52eab8f31dbf870d6151774f3d4",
+      "bytes": 147,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 3,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INV-11",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidationResult.cs",
+      "git_blob_sha1": "a02a919beda34e49aa4427c3219e8525e38ab6d4",
+      "sha256": "48d993a9f2e70c27497f68b3c871671daa4af127d7f19f497a995643bc7dd339",
+      "bytes": 302,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 8,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INV-15",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SafetyCaseMasterStatus.cs",
+      "git_blob_sha1": "5d7336ef0cf60c9397b21d379e241e4fdc5ecc58",
+      "sha256": "079710bcc53ad18b24c0228ec68bfb86f8f70ec8ff7e2fb5c4066c7c1d79ad49",
+      "bytes": 313,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 13,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INV-17",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SignalMinimumLifecycleState.cs",
+      "git_blob_sha1": "0b0614188141a03bf61d2d8794694b03fbc23036",
+      "sha256": "485d62738f9089c108fed46d4ddc5733d8a9c1781703ca4edbe24c15780c11af",
+      "bytes": 370,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 16,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "INV-18",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/Diten.PvgService.CaseProcessing.Tests.csproj",
+      "git_blob_sha1": "3437d5fa4a201c27dc863e1b38eb921adfed3956",
+      "sha256": "059802162e78f1ce10fc946bbb92bd52988c8558139610c0f622ddddcf19fdde",
+      "bytes": 886,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 24,
+      "citation_ranges": [],
+      "inspection": "read-only git object; no runtime or test execution"
+    },
+    {
+      "key": "CTRET",
+      "commit": "7b53574c449e0b8c031df1e0d4749b1b0e9f18cd",
+      "path": "docs/roadmap/plans/pvg-mod0230-audit-event-v1-2026-12-08/DRAFT-02.md",
+      "git_blob_sha1": "c1b9b0ea00216048e6c9fa4e5e53401ed72d8977",
+      "sha256": "a9916993e640fafa78292e4bb789e7c7f25c5ff5dae37459a661e03a31470f9e",
+      "bytes": 24987,
+      "encoding": "UTF-8 (BOM stripped only for line numbering)",
+      "utf8_lines": 88,
+      "citation_ranges": [
+        {
+          "document": "ops-revision-01/M1-03-OPERATIONAL-APPROVALS.md",
+          "range_text": "82"
+        }
+      ],
+      "inspection": "read-only pinned CT decision record; user-role attribution only; not main product/package/runtime authority"
+    }
+  ],
+  "inventory": {
+    "domain_caseprocessing_files": 5,
+    "application_caseprocessing_files": 12,
+    "caseprocessing_test_cs_files": 2,
+    "caseprocessing_test_csproj_files": 1,
+    "paths": [
+      "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingApplicationService.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingCommands.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingContexts.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingGuardContext.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingMutationResult.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingQueries.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingQueryResult.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingReasonCodes.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingResult.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidationFailure.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidationResult.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidator.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/Mod0230HandoffReference.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SafetyCaseMaster.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SafetyCaseMasterStatus.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SignalMinimumAssessment.cs",
+      "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SignalMinimumLifecycleState.cs",
+      "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/Diten.PvgService.CaseProcessing.Tests.csproj",
+      "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/PvgCaseProcessingApplicationServiceTests.cs",
+      "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/PvgCaseProcessingContractTests.cs"
+    ]
+  },
+  "outputs": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-owner-drafts-20261221-07\\author\\ops-revision-01\\M1-03-OPERATIONAL-APPROVALS.md",
+      "bytes": 13203,
+      "sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "utf8_lines": 31,
+      "frozen": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-owner-drafts-20261221-07\\author\\ops-revision-01\\M1-04-CASE-PROCESSING.md",
+      "bytes": 10062,
+      "sha256": "90e1530ce4d23444c401283c76f79d02ccdac440892eba4388c68d112a9d9074",
+      "utf8_lines": 55,
+      "frozen": true
+    }
+  ],
+  "citation_warnings": [],
+  "limits": [
+    "All product/package bytes and original 56 sources are pinned to source_commit; CTRET is separately pinned CT user-role decision evidence only. Original 56 source entries remain verbatim unchanged.",
+    "No build/test/runtime/E5 measured.",
+    "Root discovery outputs are separate evidence; not rerun here.",
+    "M1-04 CT/ATEST shorthand denotes CTEST plus ATEST. General section citations refer to complete pinned source.",
+    "Manifest is source provenance; no approval, dispatch or ownership identity inference.",
+    "M1-05 is a separate author deliverable and excluded from this manifest output scope.",
+    "Revision closes only retention ownership/source distinction, correlation citation precision, and AT package-owner versus proposed technical/delivery accountability distinction. No new operational permission or implementation scope."
+  ],
+  "revision": "ops-revision-01",
+  "frozen_inputs": {
+    "M1-03-OPERATIONAL-APPROVALS.md": {
+      "sha256": "8e50b130bde325db01a5d3ac3341273b73108c91d816f079ee0c9e4791863764",
+      "bytes": 12335
+    },
+    "M1-04-CASE-PROCESSING.md": {
+      "sha256": "f1646e86a8f3dc5d3fadbd84af18f57a4eb1abb3bb06b30d822dde7e56b4b91b",
+      "bytes": 9784
+    },
+    "M1-04-03-SOURCES.json": {
+      "sha256": "1999d377721d0eb32885e3f9a3d092970173779a781fa06693ca69f0284c9a7e",
+      "bytes": 42702
+    }
+  },
+  "ct_context_used_as_decision_authority": true,
+  "ct_decision_authority_limit": "Only CTRET:82 QPPV numeric retention-year ownership attribution; no numeric year, canonical pack amendment, delivery, code permission or operational authority inferred.",
+  "revision_citation_ranges": [
+    {
+      "key": "AC2",
+      "document": "ops-revision-01/M1-03-OPERATIONAL-APPROVALS.md",
+      "range_text": "44–50,62–65",
+      "supersedes_citation_only": "44–50; source record retained unchanged"
+    },
+    {
+      "key": "CTRET",
+      "document": "ops-revision-01/M1-03-OPERATIONAL-APPROVALS.md",
+      "range_text": "82"
+    }
+  ]
+}

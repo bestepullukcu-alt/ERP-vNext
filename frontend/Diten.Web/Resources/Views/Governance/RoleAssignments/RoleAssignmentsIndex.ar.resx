@@ -88,6 +88,8 @@
   <data name="ActionVerb_Run" xml:space="preserve"><value>تشغيل</value></data>
   <data name="ActionVerb_Execute" xml:space="preserve"><value>تنفيذ</value></data>
   <data name="ActionVerb_Retry" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="ActionVerb_RecordDepotResponse" xml:space="preserve"><value>تسجيل رد المستودع</value></data>
+  <data name="ActionVerb_RetryTransmission" xml:space="preserve"><value>إعادة محاولة الإرسال</value></data>
   <data name="ActionVerb_Evaluate" xml:space="preserve"><value>تقييم</value></data>
   <data name="ActionVerb_Initialize" xml:space="preserve"><value>تهيئة</value></data>
   <data name="ActionVerb_Compare" xml:space="preserve"><value>مقارنة</value></data>
@@ -107,6 +109,8 @@
   <data name="ActionVerb_Change" xml:space="preserve"><value>تغيير</value></data>
   <data name="ActionVerb_UpdateBrand" xml:space="preserve"><value>تغيير العلامة التجارية</value></data>
   <data name="ActionVerb_ChangeStatus" xml:space="preserve"><value>تغيير الحالة</value></data>
+  <data name="ActionVerb_Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="ActionVerb_Comment" xml:space="preserve"><value>التعليق</value></data>
   <data name="ActionVerb_Commit" xml:space="preserve"><value>تثبيت</value></data>
   <data name="ActionVerb_Configure" xml:space="preserve"><value>ضبط</value></data>
   <data name="ActionVerb_Confirm" xml:space="preserve"><value>تأكيد</value></data>
@@ -136,6 +140,8 @@
   <data name="ActionVerb_ReadAggregate" xml:space="preserve"><value>عرض الملخص</value></data>
   <data name="ActionVerb_Rebase" xml:space="preserve"><value>مواءمة مع الإصدار الجديد</value></data>
   <data name="ActionVerb_Recover" xml:space="preserve"><value>استرداد</value></data>
+  <data name="ActionVerb_Post" xml:space="preserve"><value>ترحيل</value></data>
+  <data name="ActionVerb_Recount" xml:space="preserve"><value>إعادة العد</value></data>
   <data name="ActionVerb_Release" xml:space="preserve"><value>إفراج</value></data>
   <data name="ActionVerb_Reopen" xml:space="preserve"><value>إعادة فتح</value></data>
   <data name="ActionVerb_Replace" xml:space="preserve"><value>استبدال</value></data>
@@ -194,4 +200,10 @@
     <value>الدور يملك هذا الإذن بالفعل. حدّث الصفحة.</value>
   </data>
   <data name="ErrorRolePermissionRevokeLastSteward" xml:space="preserve"><value>إزالة هذا الإذن لن تترك أي حساب نشط آخر يمكنه إضافة المستخدمين. امنح هذا الحق لمستخدم آخر أولاً.</value></data>
+  <data name="ActionVerb_Triage" xml:space="preserve">
+    <value>إجراء الفرز</value>
+  </data>
+  <data name="ActionVerb_Route" xml:space="preserve">
+    <value>توجيه</value>
+  </data>
 </root>

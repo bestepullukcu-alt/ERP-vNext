@@ -54,7 +54,10 @@ public sealed class AdminResetPathGuardTests
         (InternalEvents, "IssueNewAccountInvitation"),
         // WP-AUTH-ADMIN-BOOTSTRAP-01 — a new environment's FIRST platform administrator: a NEW account's invitation (the tenant
         // administrator's, field for field); it refuses when any platform account exists, so it never resets one.
-        ("Diten.AuthService.Persistence/Operations/FirstPlatformAdministratorAccount.cs", "TryCreateAsync")
+        ("Diten.AuthService.Persistence/Operations/FirstPlatformAdministratorAccount.cs", "TryCreateAsync"),
+        // MOD-0360-FU01 — a NEW supplier account's invitation (the tenant invitation, field for field); the supplier binding
+        // create command opens the account only when the tenant has none with that e-mail, so it never resets one.
+        ("Diten.AuthService.Application/Features/SupplierActorBindings/Handlers/CommandHandlers/CreateSupplierActorBindingHandler.cs", "NewSupplierAccountAsync")
     ];
 
     private static readonly Regex UpdatePasswordCall = new(@"\.UpdatePassword\s*\(", RegexOptions.Compiled);

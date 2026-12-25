@@ -16,6 +16,9 @@
  * the presentation / Finish (/CRM/VisitPresentation), and E3 — the evidence dialog (photo: file or webcam, JPEG at most
  * 1600 px, quality 0.85; the browser position; the server's start time) whose Start follows the tenant setting
  * (contract.policy) and posts multipart to /api/execution/start. The distance is the SERVER's; this page only shows it.
+ * WP-VW-W4-FIX-e — the unplanned-visit dialog reads the doctor's institutions (one link: automatic; several: the rep
+ * picks; none: the contact target as before) and takes optional products; the detail panel says "no institution"
+ * instead of "—", marks the extra products and opens "edit products" (extra-products.js; the CRM decides, §0.7).
  */
 (function (window, document) {
     'use strict';
@@ -24,6 +27,8 @@
     const TC = window.VisitPlanningTargetsCore || null; // WP-VW-W2 (WEB-b) — Plan mode needs the shared Targets rules
     const F = window.VisitPlanningFormat;
     const L = window.VisitWorkspaceL10n || {};
+    const XC = window.VisitExtraProductsCore || null; // WP-VW-W4-FIX-e — the extra-product rules
+    const XP = window.VisitExtraProducts || null;     // WP-VW-W4-FIX-e — the ONE product picker
     const root = document.getElementById('vw-root');
     if (!C || !F || !root) { return; }
 
@@ -38,7 +43,9 @@
         contacts: root.getAttribute('data-can-search-contacts') === 'true',
         pharmacies: root.getAttribute('data-can-search-pharmacies') === 'true', // W4-FIX-c (G-3) — crm.account.read
         plan: root.getAttribute('data-can-plan') === 'true', // the Visit Planning read + generate keys
-        execute: root.getAttribute('data-can-execute') === 'true' // WP-VW-W3 — crm.visit-execution.read + record
+        execute: root.getAttribute('data-can-execute') === 'true', // WP-VW-W3 — crm.visit-execution.read + record
+        links: root.getAttribute('data-can-read-contact-accounts') === 'true', // WP-VW-W4-FIX-e — crm.account-contact.read
+        products: root.getAttribute('data-can-edit-products') === 'true' && !!XC && !!XP // WP-VW-W4-FIX-e — manage + plan read
     };
     const presentationBase = root.getAttribute('data-presentation-url') || '/CRM/VisitPresentation';
     const reportBase = root.getAttribute('data-report-url') || '/CRM/VisitReport'; // WP-VW-W4 (W4-WEB-a)
@@ -86,6 +93,8 @@
         layout: C.layoutFor(window.innerWidth),
         calendar: null,
         current: null,
+        loadSeq: 0,     // W6-FIX-e (G-16) — the latest calendar read; an older one answering later is dropped
+        dataSeq: 0,     // the read whose answer state.data holds
         mode: 'execute' // WP-VW-W2 (WEB-b) — 'plan' shows the Targets panel and edits a draft week
     };
 
@@ -100,9 +109,12 @@
         const want = needed();
         if (!force && state.data && covers(want)) { render(); return Promise.resolve(); }
         state.window = want;
+        const seq = ++state.loadSeq;
         setBusy(true);
         return get('/calendar?from=' + state.window.from + '&to=' + state.window.to).then(r => {
+            if (seq !== state.loadSeq) { return; } // a newer read is on its way: this answer may hold the old week
             setBusy(false);
+            state.dataSeq = seq;
             if (!r.ok || !r.body || !r.body.data) {
                 state.data = null;
                 showNotice(C.errorText(r, L) || L.CalendarLoadFailed || '');
@@ -435,7 +447,8 @@
         tagBox.classList.toggle('d-none', !tags);
 
         // D2 — the institution block: the map placeholder, the name, the address, "Sal 6 Eki · 14:00–14:25 · 25 dk"
-        el('vw-detail-account').innerHTML = F.bidi(v.accountDisplayName || '—');
+        // WP-VW-W4-FIX-e — a visit without an institution says so (never a bare "—")
+        el('vw-detail-account').innerHTML = v.accountDisplayName ? F.bidi(v.accountDisplayName) : '<span class="text-muted">' + esc(L.NoInstitution || '') + '</span>';
         const address = el('vw-detail-address');
         address.innerHTML = v.accountAddress ? F.bidi(v.accountAddress) : '';
         address.classList.toggle('d-none', !v.accountAddress);
@@ -461,10 +474,15 @@
                 const promo = C.isPromo(c, i);
                 const minutes = C.stepMinutes(c);
                 const steps = (c.steps || []).length;
-                const parts = [c.stageName ? F.bidi(c.stageName) : '', steps ? esc(fmt(L.ContentSteps || '{0}', steps)) : '', minutes != null ? esc(fmt(L.AboutMinutes || '{0}', minutes)) : ''].filter(Boolean);
+                // WP-VW-W3-FIX-2 — a product without steps says so (warning tone), its frozen reason as the hint
+                const reason = C.noContentReason(c);
+                const noContent = steps ? '' : '<span class="vw-no-content" title="' + esc(L['ContentReason_' + reason] || '') + '"><i class="bx bx-info-circle"></i> '
+                    + esc(L.NoPresentationContent || '') + '</span>';
+                const parts = [c.stageName ? F.bidi(c.stageName) : '', steps ? esc(fmt(L.ContentSteps || '{0}', steps)) : noContent, minutes != null ? esc(fmt(L.AboutMinutes || '{0}', minutes)) : ''].filter(Boolean);
                 return '<div class="vw-prod"><span class="vw-prod-no">' + (i + 1) + '</span><div class="flex-grow-1" style="min-width:0">'
                     + '<div class="d-flex gap-1 align-items-center flex-wrap"><span class="vw-prod-name">' + F.bidi(C.productLabel(c)) + '</span>'
-                    + '<span class="vw-role ' + (promo ? 'vw-role-promo' : 'vw-role-reminder') + '">' + esc(L[promo ? 'RolePromo' : 'RoleReminder'] || '') + '</span></div>'
+                    + '<span class="vw-role ' + (promo ? 'vw-role-promo' : 'vw-role-reminder') + '">' + esc(L[promo ? 'RolePromo' : 'RoleReminder'] || '') + '</span>'
+                    + (XC && XC.isExtra(c) ? '<span class="vw-extra-chip">' + esc(L.XpExtra || '') + '</span>' : '') + '</div>'
                     + (parts.length ? '<div class="small">' + parts.join(' · ') + '</div>' : '') + '</div></div>';
             }).join('')
             : '<div class="text-muted">' + esc(L.NoContent || '') + '</div>';
@@ -475,6 +493,9 @@
         const reminders = items.length - promos; // the mockup: no "+ 0 reminder"
         estBox.innerHTML = est ? '<i class="bx bx-stopwatch"></i> ' + esc(reminders > 0 ? fmt(L.EstimateLine || '{2}', promos, reminders, est.minutes) : fmt(L.EstimateLineNoReminder || '{1}', promos, est.minutes)) : '';
         estBox.classList.toggle('d-none', !est);
+        // WP-VW-W4-FIX-e (§NE 5) — "edit products" on a stored (approved / unplanned) visit per §0.7; a draft week keeps "apply products"
+        const editBtn = el('vw-detail-edit-products');
+        if (editBtn) { editBtn.classList.toggle('d-none', !(perms.products && XC.editMode(v))); }
 
         renderPrevious(v);
         renderFrequency(v);
@@ -664,7 +685,10 @@
     // page opens. Nothing is kept in the browser: the photo is a JPEG blob in memory until the dialog closes.
     const e3 = { visit: null, photo: null, photoUrl: null, photoCapturedAt: null, location: { status: 'pending' }, busy: false, stream: null, open: false };
     const policy = () => (state.execContract && state.execContract.policy) || null;
-    const e3State = () => ({ photo: e3.photo, location: e3.location, busy: e3.busy });
+    // WP-VW-W3E (W3E-WEB-a) — the institution QR of this start: mode (off | optional | required), the box state, the read
+    // text (sent as read — never parsed here), the pre-check answer (qr-check writes nothing), the camera.
+    const qr = { mode: 'off', state: 'idle', payload: null, scannedAt: null, check: null, first: null, stream: null, timer: null, detector: null, seq: 0 };
+    const e3State = () => ({ photo: e3.photo, location: e3.location, busy: e3.busy, kind: 'in_person', qr: { state: qr.state, payload: qr.payload, scannedAt: qr.scannedAt } });
     const show = (id, on) => { const n = el(id); if (n) { n.classList.toggle('d-none', !on); } };
 
     function openStart() {
@@ -680,6 +704,8 @@
         setText('vw-e3-webcam-label', state.layout === 'list' ? L.E3CameraPhone || '' : L.E3Webcam || '');
         showError('vw-e3-photo-error', '');
         showError('vw-e3-error', '');
+        qrOpen(v);
+        show('vw-e3-device', C.showDeviceLine(policy()));
         const panel = el('vw-detail');
         if (panel && window.bootstrap) { window.bootstrap.Offcanvas.getOrCreateInstance(panel).hide(); }
         showModal('vw-e3');
@@ -689,7 +715,7 @@
 
     function closeStart() {
         e3.open = false; e3.visit = null;
-        stopCamera(); clearPhoto();
+        stopCamera(); clearPhoto(); qrStopCamera();
     }
 
     function showError(id, text, hint) {
@@ -782,6 +808,7 @@
 
     // the webcam (getUserMedia): the phone asks for the back camera; a refusal / no camera is said, the upload stays
     function openCamera() {
+        if (qr.stream) { qrStopCamera(); qr.state = 'idle'; qrRender(); } // one camera at a time
         const md = window.navigator && window.navigator.mediaDevices;
         if (!md || !md.getUserMedia) { showError('vw-e3-photo-error', L[C.cameraErrorKey({ name: 'unsupported' })] || ''); return; }
         showError('vw-e3-photo-error', '');
@@ -818,7 +845,7 @@
         if (!v || !C.canBegin(policy(), e3State())) { return; }
         e3.busy = true; syncStart(); showError('vw-e3-error', '');
         const form = new window.FormData();
-        C.startFields(v.plannedVisitId, { location: e3.location, photo: e3.photo, photoName: 'visit-photo.jpg', photoCapturedAt: e3.photoCapturedAt })
+        C.startFields(v.plannedVisitId, { location: e3.location, photo: e3.photo, photoName: 'visit-photo.jpg', photoCapturedAt: e3.photoCapturedAt, qr: e3State().qr })
             .forEach(f => (f.length > 2 ? form.append(f[0], f[1], f[2]) : form.append(f[0], f[1])));
         upload('/execution/start', form).then(r => {
             e3.busy = false;
@@ -829,6 +856,194 @@
             syncStart();
             showStartError(r);
         });
+    }
+
+    // ── WP-VW-W3E (W3E-WEB-a) — the institution QR at the start (S1–S8) ─────────────────────────────────────────
+    // The box follows the tenant setting (contract.policy.qrMode; a remote visit / off: no box) and the server's pre-check
+    // (POST /execution/qr-check, which writes nothing); the start decides again. The camera: BarcodeDetector when the
+    // browser has it, else the local jsQR (no CDN); the phone scans full screen with the back camera.
+    const qrNow = () => new Date().toISOString();
+    const qrClock = iso => { const d = new Date(iso || ''); return isNaN(d) ? '' : String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+
+    function qrOpen(v) {
+        qrStopCamera();
+        qr.mode = C.qrMode(policy(), 'in_person');
+        qr.state = 'idle'; qr.payload = null; qr.scannedAt = null; qr.check = null; qr.first = null; qr.seq++;
+        show('vw-e3-qr', qr.mode !== 'off');
+        if (qr.mode === 'off') { return; }
+        setText('vw-e3-qr-need', '· ' + (L['QrMode_' + qr.mode] || ''));
+        qrRender();
+        // what the institution has before anything is read: required + no code in the chain → start without a penalty (S6)
+        post('/execution/qr-check', { plannedVisitId: v.plannedVisitId }).then(r => {
+            if (e3.visit !== v || !r.ok || !r.body || !r.body.data) { return; }
+            qr.first = r.body.data;
+            if (qr.state === 'idle' && r.body.data.status === 'not_issued' && qr.mode === 'required') { qr.state = 'noPrinted'; qrRender(); }
+        });
+    }
+
+    function qrBox(cls, inner) { return '<div class="vw-qr-box ' + (cls || '') + '">' + inner + '</div>'; }
+    const qrBtn = (action, text, icon, outline) => '<button type="button" class="vw-qr-btn' + (outline ? ' vw-qr-btn-o' : '') + '" data-qr="' + action + '">' + (icon ? '<i class="bx ' + icon + '"></i>' : '') + esc(text || '') + '</button>';
+    const qrLink = (action, text, small) => '<button type="button" class="vw-qr-link' + (small ? ' vw-qr-link-sm' : '') + '" data-qr="' + action + '">' + esc(text || '') + '</button>';
+
+    function qrRender() {
+        if (qr.mode === 'off') { show('vw-e3-qr', false); syncStart(); return; }
+        const box = el('vw-e3-qr-box');
+        const v = e3.visit || {};
+        const inline = qr.state === 'camera' && state.layout !== 'list';
+        show('vw-e3-qr-cam', inline);
+        show('vw-e3-qr-full', qr.state === 'camera' && state.layout === 'list');
+        let html = '';
+        switch (qr.state) {
+            case 'camera': html = ''; break;
+            case 'checking':
+                html = qrBox('', '<div class="vw-qr-ico"><i class="bx bx-loader-alt bx-spin"></i></div><div class="vw-qr-txt">' + esc(L.QrIdle) + '</div>'); break;
+            case 'ok': {
+                const name = qr.check && qr.check.accountName ? qr.check.accountName : v.accountDisplayName || v.targetDisplayName || '';
+                const sub = qr.check && qr.check.matchedVia === 'parent'
+                    ? fmt(esc(L.QrOkParent), F.bidi(v.accountDisplayName || v.targetDisplayName || ''), esc(qrClock(qr.scannedAt)))
+                    : fmt(esc(L.QrOkSelf), esc(qrClock(qr.scannedAt)));
+                html = qrBox('vw-qr-ok', '<i class="bx bx-check-circle vw-qr-mark-ok"></i><div class="vw-qr-txt"><div class="vw-qr-strong">' + fmt(esc(L.QrOk), F.bidi(name)) + '</div><div class="vw-qr-sub">' + sub + '</div></div>' + qrLink('scan', L.QrRescan));
+                break;
+            }
+            case 'scanned':
+                html = qrBox('vw-qr-info', '<i class="bx bx-info-circle vw-qr-mark-info"></i><div class="vw-qr-txt">' + esc(L.QrScannedUnchecked) + '</div>' + qrLink('scan', L.QrRescan)); break;
+            case 'wrong': {
+                const n = qr.check && qr.check.accountName;
+                html = qrBox('vw-qr-warn', '<i class="bx bx-error-circle vw-qr-mark-warn"></i><div class="vw-qr-txt">' + (n ? fmt(esc(L.QrWrong), F.bidi(n)) : esc(L.QrWrongUnknown)) + '</div>' + qrBtn('scan', L.QrRescan, 'bx-camera'));
+                break;
+            }
+            case 'invalid':
+                html = qrBox('vw-qr-warn', '<i class="bx bx-error-circle vw-qr-mark-warn"></i><div class="vw-qr-txt">' + esc(L.QrInvalid) + '</div>' + qrBtn('scan', L.QrRescan, 'bx-camera')); break;
+            case 'unverifiable':
+                html = qrBox('vw-qr-warn', '<i class="bx bx-error-circle vw-qr-mark-warn"></i><div class="vw-qr-txt">' + esc(L.QrUnverifiable) + '</div>' + qrBtn('scan', L.QrRescan, 'bx-camera')); break;
+            case 'noperm':
+                html = qrBox('vw-qr-box-top', '<div class="vw-qr-ico vw-qr-ico-off"><i class="bx bx-camera-off"></i></div><div class="vw-qr-txt" style="display:flex;flex-direction:column;gap:6px"><div class="vw-qr-strong">' + esc(L.QrNoPermTitle)
+                    + '</div><ol class="vw-qr-steps"><li>' + esc(L.QrNoPerm1) + '</li><li>' + esc(L.QrNoPerm2) + '</li><li>' + esc(L.QrNoPerm3) + '</li></ol><div class="vw-qr-row" style="margin-top:6px">'
+                    + qrBtn('scan', L.QrRetry) + qrLink('nocode', L.QrNoCode) + '</div></div>'); break;
+            case 'nocamera':
+                html = qrBox('', '<div class="vw-qr-ico vw-qr-ico-off"><i class="bx bx-camera-off"></i></div><div class="vw-qr-txt"><div>' + esc(L.QrNoCamera) + '</div>' + qrLink('nocode', L.QrNoCode, true) + '</div>'); break;
+            case 'nocodeOpt':
+                html = qrBox('vw-qr-box-col', '<div>' + esc(L.QrNoCodeOpt) + '</div><div class="vw-qr-row">' + qrBtn('skip', L.QrSkip, null, true) + qrLink('back', L.QrBack) + '</div>'); break;
+            case 'nocodeReq':
+                html = qrBox('vw-qr-box-col', '<div>' + esc(L.QrNoCodeReq) + '</div><div class="vw-qr-row"><span class="vw-qr-ask"><i class="bx bx-support"></i>' + esc(L.QrAskException) + '</span>' + qrLink('back', L.QrBack) + '</div>'); break;
+            case 'noPrinted':
+                html = qrBox('vw-qr-info vw-qr-box-top', '<i class="bx bx-info-circle vw-qr-mark-info"></i><div class="vw-qr-txt">' + esc(L.QrNoPrinted) + '</div>'); break;
+            case 'skipped':
+                html = qrBox('', '<i class="bx bx-minus-circle vw-qr-mark-off"></i><div class="vw-qr-txt">' + esc(L.QrSkipped) + '</div>' + qrLink('scan', L.QrScan)); break;
+            default:
+                html = qrBox('', '<div class="vw-qr-ico"><i class="bx bx-qr-scan"></i></div><div class="vw-qr-txt"><div>' + esc(L.QrIdle) + '</div>' + qrLink('nocode', L.QrNoCode, true) + '</div>'
+                    + qrBtn('scan', L.QrScan, 'bx-camera'));
+        }
+
+        box.innerHTML = html;
+        show('vw-e3-qr-box', qr.state !== 'camera');
+        syncStart();
+    }
+
+    let jsQrLoading = null;
+    function loadJsQr() {
+        if (window.jsQR) { return Promise.resolve(true); }
+        if (jsQrLoading) { return jsQrLoading; }
+        const src = (el('vw-e3') && el('vw-e3').getAttribute('data-jsqr')) || '';
+        jsQrLoading = new Promise(resolve => {
+            const tag = document.createElement('script');
+            tag.src = src; tag.async = true;
+            tag.onload = () => resolve(!!window.jsQR);
+            tag.onerror = () => resolve(false);
+            document.head.appendChild(tag);
+        });
+        return jsQrLoading;
+    }
+
+    /** BarcodeDetector (qr_code) when the browser has it, else the local jsQR. */
+    function qrDecoder() {
+        const BD = window.BarcodeDetector;
+        const viaJsQr = () => loadJsQr().then(ok => (ok ? { jsqr: true } : null));
+        if (!BD || !BD.getSupportedFormats) { return viaJsQr(); }
+        return BD.getSupportedFormats().then(f => (f && f.indexOf('qr_code') > -1 ? { detector: new BD({ formats: ['qr_code'] }) } : viaJsQr()), viaJsQr);
+    }
+
+    function qrScan() {
+        if (!e3.open) { return; }
+        stopCamera(); // the photo camera off: one camera at a time
+        const md = window.navigator && window.navigator.mediaDevices;
+        if (!md || !md.getUserMedia) { qr.state = 'nocamera'; qrRender(); return; }
+        qrStopCamera();
+        const seq = ++qr.seq;
+        md.getUserMedia(C.cameraConstraints('list')).then(stream => { // the BACK camera (a QR on a desk), any device
+            if (seq !== qr.seq || !e3.open) { stream.getTracks().forEach(t => t.stop()); return; }
+            qr.stream = stream; qr.state = 'camera'; qrRender();
+            const video = el(state.layout === 'list' ? 'vw-e3-qr-full-video' : 'vw-e3-qr-video');
+            if (video) { video.srcObject = stream; if (video.play) { Promise.resolve(video.play()).catch(() => {}); } }
+            qrDecoder().then(dec => {
+                if (seq !== qr.seq) { return; }
+                if (!dec) { qrStopCamera(); qr.state = 'nocamera'; qrRender(); return; }
+                qr.detector = dec;
+                qrTick(video, seq);
+            });
+        }, err => {
+            if (seq !== qr.seq) { return; }
+            const name = err && err.name;
+            qr.state = name === 'NotAllowedError' || name === 'SecurityError' ? 'noperm' : 'nocamera';
+            qrRender();
+        });
+    }
+
+    let qrCanvas = null;
+    function qrTick(video, seq) {
+        if (seq !== qr.seq || !qr.stream) { return; }
+        const again = () => { qr.timer = window.setTimeout(() => qrTick(video, seq), 250); };
+        if (!video || video.readyState < 2 || !video.videoWidth) { again(); return; }
+        if (qr.detector && qr.detector.detector) {
+            qr.detector.detector.detect(video).then(codes => {
+                const text = codes && codes.length ? codes[0].rawValue : null;
+                if (text) { qrFound(text, seq); } else { again(); }
+            }, again);
+            return;
+        }
+
+        if (!window.jsQR) { again(); return; }
+        const w = Math.min(640, video.videoWidth), h = Math.round(video.videoHeight * w / video.videoWidth);
+        qrCanvas = qrCanvas || document.createElement('canvas');
+        qrCanvas.width = w; qrCanvas.height = h;
+        const ctx = qrCanvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(video, 0, 0, w, h);
+        const found = window.jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'attemptBoth' });
+        if (found && found.data) { qrFound(found.data, seq); } else { again(); }
+    }
+
+    /** A code read: the camera off, the text kept as read, the server's pre-check (nothing written) decides the box. */
+    function qrFound(text, seq) {
+        if (seq !== qr.seq) { return; }
+        qrStopCamera();
+        const mine = qr.seq; // a rescan / cancel / close in the meantime makes this answer stale
+        qr.payload = text; qr.scannedAt = qrNow(); qr.state = 'checking'; qrRender();
+        const visit = e3.visit;
+        post('/execution/qr-check', { plannedVisitId: visit.plannedVisitId, qrPayload: text }).then(r => {
+            if (mine !== qr.seq || e3.visit !== visit) { return; }
+            if (!r.ok || !r.body || !r.body.data) { qr.check = null; qr.state = 'scanned'; qrRender(); return; } // the start checks it
+            qr.check = r.body.data;
+            const view = C.qrView(r.body.data, qr.mode);
+            qr.state = view.state === 'idle' ? 'scanned' : view.state;
+            qrRender();
+        });
+    }
+
+    function qrStopCamera() {
+        qr.seq++;
+        if (qr.timer) { window.clearTimeout(qr.timer); qr.timer = null; }
+        if (qr.stream) { qr.stream.getTracks().forEach(t => t.stop()); qr.stream = null; }
+        ['vw-e3-qr-video', 'vw-e3-qr-full-video'].forEach(id => { const v = el(id); if (v) { v.srcObject = null; } });
+        show('vw-e3-qr-full', false);
+        show('vw-e3-qr-cam', false);
+    }
+
+    function qrAction(action) {
+        if (action === 'scan') { qrScan(); return; }
+        if (action === 'cancel') { qrStopCamera(); qr.state = qr.payload ? (qr.check ? C.qrView(qr.check, qr.mode).state : 'scanned') : 'idle'; qrRender(); return; }
+        if (action === 'nocode') { qrStopCamera(); qr.payload = null; qr.check = null; qr.state = C.qrNoCodeState(qr.mode, qr.first); qrRender(); return; }
+        if (action === 'skip') { if (qr.mode === 'optional') { qr.payload = null; qr.state = 'skipped'; qrRender(); } return; }
+        if (action === 'back') { qr.state = 'idle'; qrRender(); }
     }
 
     // ── approve / reopen the week (the existing Visit Planning endpoints) ─────────────────────────────────────
@@ -842,6 +1057,28 @@
         return known != null ? Promise.resolve(known) : withSession(w).then(s => (s ? s.version : null));
     }
 
+    // W6-FIX-e (G-16) — after approve / reopen the band must not wait for the calendar read: that read misses the preview
+    // cache (the session version changed) and runs the whole planning engine (≈ 7 s), so the band kept "Draft" while the
+    // toast said "approved". The session read (no engine) gives the week's new state and version at once; the actions
+    // stay hidden until the calendar read answers with the server's own canApprove / canReopen and replaces it all.
+    function refreshWeek(w) {
+        const reading = load(true);
+        const seq = state.loadSeq;
+        withSession(w).then(s => {
+            const current = weekOf(w.weekStart);
+            const next = C.weekStateOfSession(s, w.weekStart);
+            if (state.dataSeq >= seq || !current || !next) { return; } // the calendar read already answered
+            current.state = next;
+            current.canApprove = false;
+            current.canReopen = false;
+            if (s && typeof s.version === 'number') { current.sessionVersion = s.version; }
+            renderHeader();
+            renderPanel();
+        });
+        if (state.mode === 'plan') { loadPlan(true); } // the Targets panel's session (its version) is stale too
+        return reading;
+    }
+
     function approveWeek() {
         const w = weekOf(state.week); if (!w || !w.planningSessionId) { return; }
         const btn = el('vw-approve'); btn.disabled = true;
@@ -851,7 +1088,7 @@
         }).then(r => {
             if (!r) { return; }
             btn.disabled = false;
-            if (r.ok) { toast(L.ApproveDone || ''); load(true); } else { toast(C.errorText(r, L), 'error'); }
+            if (r.ok) { toast(L.ApproveDone || ''); refreshWeek(w); } else { toast(C.errorText(r, L), 'error'); }
         });
     }
 
@@ -881,7 +1118,7 @@
         }).then(r => {
             if (!r) { return; }
             btn.disabled = false;
-            if (r.ok) { hideModal('vw-reopen-modal'); toast(L.ReopenDone || ''); load(true); } else { toast(C.errorText(r, L), 'error'); }
+            if (r.ok) { hideModal('vw-reopen-modal'); toast(L.ReopenDone || ''); refreshWeek(w); } else { toast(C.errorText(r, L), 'error'); }
         });
     }
 
@@ -901,11 +1138,66 @@
     // ── unplanned visit (today only) ─────────────────────────────────────────────────────────────────────────
     // W4-FIX-c (G-3) — the target is a doctor (contact) or a pharmacy (a pharmacy-type account); (G-4) the body sends the
     // time window (start + end) or no time at all — see workspace-core unplannedBody.
-    const unp = { type: 'contact', targetId: null, timer: null };
+    // WP-VW-W4-FIX-e (§NE 4) — choice: the doctor's institutions (XC.linkChoice) or null (none read / read failed: as before)
+    const unp = { type: 'contact', targetId: null, timer: null, choice: null, linkId: null, reading: false, linkAsk: 0, picker: null };
+
+    function syncUnplanned() {
+        const pickLink = !!unp.choice && unp.choice.mode === 'choose' && !unp.linkId;
+        el('vw-unp-save').disabled = !unp.targetId || unp.reading || pickLink;
+    }
+
+    function renderUnpAccount() {
+        const c = unp.choice;
+        const box = el('vw-unp-account-box'), none = el('vw-unp-account-none'), sel = el('vw-unp-account');
+        if (!box || !none || !sel) { return; }
+        box.classList.toggle('d-none', !c || c.mode === 'none');
+        none.classList.toggle('d-none', !c || c.mode !== 'none');
+        none.textContent = c && c.mode === 'none' ? (L.UnpAccountNone || '') : '';
+        if (c && c.mode !== 'none') {
+            sel.innerHTML = (c.mode === 'choose' ? '<option value="">' + esc(L.UnpAccountPick || '') + '</option>' : '')
+                + c.links.map(l => '<option value="' + esc(l.linkId) + '"' + (l.linkId === unp.linkId ? ' selected' : '') + '>' + esc(l.accountName || l.accountCode || '') + '</option>').join('');
+            sel.disabled = c.mode === 'auto';
+            const req = el('vw-unp-account-req'); if (req) { req.classList.toggle('d-none', c.mode !== 'choose'); }
+        }
+    }
+
+    /** No doctor chosen (a new search, another type): no institution, no product block. */
+    function resetDoctor() {
+        unp.linkAsk++;
+        unp.choice = null; unp.linkId = null; unp.reading = false;
+        renderUnpAccount();
+        const box = el('vw-unp-products-box'); if (box) { box.classList.add('d-none'); }
+    }
+
+    /** A doctor was chosen: read the institutions (a failure leaves the dialog as before) and show the product block. */
+    function chooseDoctor(contactId) {
+        resetDoctor();
+        const box = el('vw-unp-products-box');
+        if (box && perms.products) {
+            if (!unp.picker) {
+                unp.picker = XP.create({ host: el('vw-unp-products'), L: L, searchUrl: planBase + '/products', contentUrl: planBase + '/product-content', unplanned: true, chips: [] });
+            }
+            box.classList.remove('d-none');
+        }
+        if (!perms.links || !XC) { syncUnplanned(); return; }
+        const asked = unp.linkAsk;
+        unp.reading = true;
+        syncUnplanned();
+        get('/contacts/' + encodeURIComponent(contactId) + '/accounts').then(r => {
+            if (asked !== unp.linkAsk || unp.targetId !== contactId) { return; } // another doctor / type since
+            unp.reading = false;
+            const d = r.ok && r.body ? r.body.data : null;
+            unp.choice = r.ok ? XC.linkChoice(Array.isArray(d) ? d : (d && Array.isArray(d.items) ? d.items : [])) : null;
+            unp.linkId = unp.choice ? unp.choice.linkId : null;
+            renderUnpAccount();
+            syncUnplanned();
+        });
+    }
 
     function setUnplannedType(type) {
         unp.type = type === 'pharmacy' && perms.pharmacies ? 'pharmacy' : 'contact';
         unp.targetId = null;
+        resetDoctor();
         el('vw-unp-search').value = '';
         el('vw-unp-results').innerHTML = '';
         el('vw-unp-save').disabled = true;
@@ -923,6 +1215,7 @@
         el('vw-unp-day').textContent = F.dayLabel(todayYmd());
         el('vw-unp-error').classList.add('d-none');
         el('vw-unp-save').disabled = true;
+        if (unp.picker) { unp.picker.set([], true); } // a new visit starts without products
         showModal('vw-unplanned-modal');
     }
 
@@ -931,6 +1224,7 @@
         const pharmacy = unp.type === 'pharmacy';
         clearTimeout(unp.timer);
         unp.targetId = null;
+        resetDoctor();
         el('vw-unp-save').disabled = true;
         if (q.length < 2 || !(pharmacy ? perms.pharmacies : perms.contacts)) { el('vw-unp-results').innerHTML = ''; return; }
         unp.timer = setTimeout(() => {
@@ -952,12 +1246,62 @@
     }
 
     function saveUnplanned() {
-        if (!unp.targetId) { return; }
+        if (!unp.targetId || unp.reading) { return; }
+        const doctor = unp.type === 'contact';
+        if (doctor && unp.choice && unp.choice.mode === 'choose' && !unp.linkId) { return; } // several institutions: one is required
         el('vw-unp-save').disabled = true;
-        post('/planned-visits/unplanned', C.unplannedBody({ type: unp.type, id: unp.targetId }, todayYmd(), el('vw-unp-time').value || null, Date.now())).then(r => {
-            el('vw-unp-save').disabled = false;
+        // WP-VW-W4-FIX-e — the doctor's link (the CRM derives the institution) and the optional products
+        const target = { type: unp.type, id: unp.targetId, linkId: doctor ? unp.linkId : null };
+        const products = doctor && unp.picker && perms.products ? XC.productsBody(unp.picker.chips()) : [];
+        post('/planned-visits/unplanned', C.unplannedBody(target, todayYmd(), el('vw-unp-time').value || null, Date.now(), products)).then(r => {
+            syncUnplanned();
             if (r.ok) { hideModal('vw-unplanned-modal'); toast(L.Saved || ''); load(true); return; }
             const box = el('vw-unp-error'); box.textContent = C.errorText(r, L); box.classList.remove('d-none');
+        });
+    }
+
+    // ── WP-VW-W4-FIX-e (§NE 5) — the visit's products from the detail panel ─────────────────────────────────
+    // Plan products are locked chips (never sent); the extras are the rep's (in progress: the stored ones locked, add only).
+    const xp = { visit: null, picker: null, before: [] };
+
+    function syncExtra() { el('vw-xp-save').disabled = !xp.picker || !XC.changed(xp.before, xp.picker.chips()); }
+
+    function openExtraProducts() {
+        const v = state.current;
+        const mode = perms.products ? XC.editMode(v) : null;
+        if (!v || !mode) { return; }
+        xp.visit = v;
+        xp.before = XC.chipsOf(v.plannedContent, mode);
+        const unplanned = v.source === 'unplanned';
+        if (!xp.picker) {
+            xp.picker = XP.create({ host: el('vw-xp-picker'), L: L, searchUrl: planBase + '/products', contentUrl: planBase + '/product-content', unplanned: unplanned, chips: xp.before, onChange: syncExtra });
+        } else {
+            xp.picker.set(xp.before, unplanned);
+        }
+        el('vw-xp-target').innerHTML = F.bidi(v.targetDisplayName || '');
+        setText('vw-xp-hint', L[mode === 'append' ? 'XpHintAppend' : 'XpHintFull'] || '');
+        el('vw-xp-error').classList.add('d-none');
+        syncExtra();
+        showModal('vw-xp-modal');
+    }
+
+    function saveExtraProducts() {
+        const v = xp.visit;
+        if (!v || !xp.picker) { return; }
+        el('vw-xp-save').disabled = true;
+        const id = v.plannedVisitId;
+        call('PUT', '/planned-visits/' + encodeURIComponent(id) + '/extra-products', { products: XC.productsBody(xp.picker.chips()) }).then(r => {
+            if (!r.ok) {
+                syncExtra();
+                const box = el('vw-xp-error'); box.textContent = C.errorText(r, L); box.classList.remove('d-none');
+                return;
+            }
+            hideModal('vw-xp-modal');
+            toast(L.XpSaved || L.Saved || '');
+            load(true).then(() => {
+                const next = (state.data ? state.data.visits : []).find(x => x.plannedVisitId === id);
+                if (next && state.current && state.current.plannedVisitId === id) { openDetail(next); }
+            });
         });
     }
 
@@ -967,7 +1311,7 @@
     // read, the product search, the reference labels). Only a DRAFT week is edited; an approved / past week is read-only
     // with the reopen hint. A doctor dropped on a day / time, or a draft card moved there, is a day pin (+ start time on
     // the 15-minute grid) through the EXISTING session update.
-    const plan = { sessionId: null, week: null, session: null, accounts: [], accountId: null, accountCounts: {}, quick: 'due', rows: {}, counts: {}, specLabels: {}, picked: [], results: [] };
+    const plan = { sessionId: null, week: null, session: null, accounts: [], accountId: null, accountCounts: {}, quick: 'due', rows: {}, counts: {}, specLabels: {}, picked: [], results: [], journeys: {} };
     const planCall = (method, path, body) => call(method, path, body, planBase);
     const QUICK = ['due', 'never', 'all'];
     const QUICK_KEY = { due: 'QuickDue', never: 'QuickNever', all: 'QuickAll' };
@@ -1209,7 +1553,30 @@
         productTimer = setTimeout(() => planCall('GET', '/products?search=' + encodeURIComponent(q) + '&pageSize=20').then(r => {
             plan.results = r.ok && r.body && Array.isArray(r.body.options) ? r.body.options : [];
             renderProducts();
+            readProductContent(plan.results);
         }), 250);
+    }
+
+    /** WP-VW-W3-FIX-2 (§NE 5) — ONE read for the shown products: how many published content journeys each has. A sign
+     *  only (0 → "no presentation content", several → "several journeys"); a failed read shows no badge and blocks nothing. */
+    function readProductContent(results) {
+        const ids = (results || []).map(p => p.productId).filter(id => id && !(id in plan.journeys)).slice(0, 50);
+        if (!ids.length) { return; }
+        const asked = plan.results;
+        planCall('GET', '/product-content?productIds=' + encodeURIComponent(ids.join(','))).then(r => {
+            const rows = r.ok && r.body ? (Array.isArray(r.body) ? r.body : r.body.data || r.body.Data || []) : [];
+            if (!Array.isArray(rows)) { return; }
+            rows.forEach(x => { if (x && x.productId) { plan.journeys[x.productId] = x.publishedJourneyCount; } });
+            if (plan.results === asked) { renderProducts(); }
+        });
+    }
+
+    function journeyBadge(productId) {
+        const kind = C.journeyBadge(plan.journeys[productId]);
+        if (!kind) { return ''; }
+        return kind === 'none'
+            ? ' <span class="vw-content-badge vw-content-badge-none" title="' + esc(L.NoPresentationContentHint || '') + '">' + esc(L.NoPresentationContent || '') + '</span>'
+            : ' <span class="vw-content-badge vw-content-badge-several">' + esc(L.SeveralJourneys || '') + '</span>';
     }
 
     function renderProducts() {
@@ -1220,7 +1587,7 @@
                 + '<button type="button" class="btn btn-sm btn-icon btn-text-secondary vw-prod-remove" data-pid="' + esc(p.productId) + '" aria-label="' + esc(L.RemoveProduct || '') + '"><i class="bx bx-x"></i></button></span></li>').join('')
             : '<li class="text-muted small">' + esc(L.NoProductPicked || '') + '</li>';
         el('vw-prod-results').innerHTML = plan.results.map(p => '<button type="button" class="list-group-item list-group-item-action vw-prod-add" data-pid="' + esc(p.productId) + '"'
-            + (plan.picked.some(x => x.productId === p.productId) ? ' disabled' : '') + '>' + F.bidi(C.productLabel(p)) + '</button>').join('');
+            + (plan.picked.some(x => x.productId === p.productId) ? ' disabled' : '') + '>' + F.bidi(C.productLabel(p)) + journeyBadge(p.productId) + '</button>').join('');
         el('vw-prod-apply').disabled = !plan.picked.length;
     }
 
@@ -1261,7 +1628,7 @@
         if (c) {
             unp.targetId = c.getAttribute('data-contact') || c.getAttribute('data-pharmacy');
             document.querySelectorAll('#vw-unp-results [data-contact], #vw-unp-results [data-pharmacy]').forEach(b => b.classList.toggle('active', b === c));
-            el('vw-unp-save').disabled = false;
+            if (c.getAttribute('data-contact')) { chooseDoctor(unp.targetId); } else { syncUnplanned(); } // WP-VW-W4-FIX-e
         }
     });
     document.addEventListener('change', e => {
@@ -1283,6 +1650,9 @@
     on('vw-unplanned-open', 'click', openUnplanned);
     on('vw-unp-search', 'input', searchContacts);
     on('vw-unp-save', 'click', saveUnplanned);
+    on('vw-unp-account', 'change', e => { unp.linkId = e.target.value || null; syncUnplanned(); }); // WP-VW-W4-FIX-e
+    on('vw-detail-edit-products', 'click', openExtraProducts);
+    on('vw-xp-save', 'click', saveExtraProducts);
     on('vw-prev', 'click', () => navigate(-1));
     on('vw-next', 'click', () => navigate(1));
     on('vw-today', 'click', () => navigate(0));
@@ -1295,6 +1665,11 @@
     on('vw-e3-retake', 'click', () => { clearPhoto(); syncStart(); });
     on('vw-e3-loc-retry', 'click', locate);
     on('vw-e3-begin', 'click', beginVisit);
+    // WP-VW-W3E (W3E-WEB-a) — the QR box / camera buttons (delegated: the box is redrawn per state)
+    ['vw-e3-qr', 'vw-e3-qr-full'].forEach(id => on(id, 'click', e => {
+        const b = e.target && e.target.closest ? e.target.closest('[data-qr]') : null;
+        if (b) { e.preventDefault(); qrAction(b.getAttribute('data-qr')); }
+    }));
     on('vw-e3', 'hidden.bs.modal', closeStart);
 
     // WP-VW-W2 (WEB-b) — Plan mode

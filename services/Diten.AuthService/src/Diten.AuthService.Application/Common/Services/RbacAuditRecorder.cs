@@ -40,4 +40,13 @@ public sealed class RbacAuditRecorder : IRbacAuditRecorder
             _logger.LogError(ex, "Failed to write RBAC audit event {EventName} for tenant {TenantId}.", eventName, tenantId);
         }
     }
+
+    /// <summary>MOD-0018-FU31 — see <see cref="IRbacAuditRecorder.RecordOnceAsync"/>. Fail-closed: the local failure propagates.</summary>
+    public async Task<bool> RecordOnceAsync(Guid auditId, string eventName, Guid tenantId, object metadata, CancellationToken ct = default)
+    {
+        var actorId = _currentUser.UserId;
+        var node = JsonSerializer.SerializeToNode(metadata, JsonOptions) as JsonObject ?? new JsonObject();
+        node["actorId"] = actorId?.ToString();
+        return await _auditService.WriteOnceAsync(auditId, eventName, actorId, tenantId, node.ToJsonString(), ct);
+    }
 }

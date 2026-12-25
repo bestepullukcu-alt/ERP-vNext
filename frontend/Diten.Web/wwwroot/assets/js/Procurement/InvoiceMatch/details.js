@@ -22,14 +22,45 @@
     const toast = (msg, type) => window.showToast?.(msg, type);
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+    // Procurement error codes are never shown raw: each maps to a page resource (InvoiceMatchIndex.*.resx);
+    // an unmapped code falls back to the shared GatewayError text. Already-localized proxy texts pass through.
+    const ERROR_CODE_KEYS = {
+        VALIDATION_FAILED: 'ErrorValidationFailed',
+        LINE_AMOUNT_MISMATCH: 'ErrorLineAmountMismatch',
+        UNKNOWN_REFERENCE: 'ErrorUnknownReference',
+        CURRENCY_MISMATCH: 'ErrorCurrencyMismatch',
+        DUPLICATE_INVOICE: 'ErrorDuplicateInvoice',
+        INVALID_STATE: 'ErrorInvalidState',
+        NOT_FOUND: 'ErrorNotFound',
+        SUPPLIER_NOT_TRANSACTABLE: 'ErrorSupplierNotTransactable',
+        INVOICE_SELF_RESOLUTION_FORBIDDEN: 'ErrorSelfResolutionForbidden',
+        PO_NOT_INVOICEABLE: 'ErrorPoNotInvoiceable'
+    };
+    const ERROR_CODE_PATTERN = /^[A-Z][A-Z0-9_]*$/;
+    const errorText = (value) => {
+        const text = String(value ?? '').trim();
+        const key = ERROR_CODE_KEYS[text];
+        if (key && L[key]) return L[key];
+        return ERROR_CODE_PATTERN.test(text) ? (L.GatewayError || L.ErrorOccurred) : text;
+    };
+
+    // MOD-0143 DL-7 (AC-X10): the body's code is read BEFORE the status code — a 403 that carries a mapped code (the
+    // segregation-of-duties rule, INVOICE_SELF_RESOLUTION_FORBIDDEN) shows that rule's text; any other 403 is access denied.
+    const isMapped = (value) => { const key = ERROR_CODE_KEYS[String(value ?? '').trim()]; return !!(key && L[key]); };
     const readErrors = async (res) => {
+        let codes = [];
         try {
             const body = await res.json();
             const errs = body?.errors || body?.Errors;
-            if (Array.isArray(errs) && errs.length) return errs.join(' ');
             const code = body?.error?.code || body?.data?.error?.code;
-            if (code) return code;
+            codes = Array.isArray(errs) && errs.length ? errs : (code ? [code] : []);
         } catch (e) { }
+        if (res.status === 403) {
+            const mapped = codes.filter(isMapped);
+            if (mapped.length) return [...new Set(mapped.map(errorText))].join(' ');
+            if (L.AccessDenied) return L.AccessDenied;
+        }
+        if (codes.length) return [...new Set(codes.map(errorText).filter(Boolean))].join(' ');
         return L.ErrorOccurred || 'Error';
     };
 

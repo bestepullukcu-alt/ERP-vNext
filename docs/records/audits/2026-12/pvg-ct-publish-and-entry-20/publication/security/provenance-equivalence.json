@@ -1,0 +1,488 @@
+[
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 3,
+    "line_sha256": "ed10d5ebbef7600f5d0f83f4a7afe947214be1c306d29185210e07ee27fd5613",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 9,
+    "line_sha256": "0a65e76a3e0c5a2185a3d6a6a9c4e7b11f106d1eba65df71bcc9f8adde8173a5",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 15,
+    "line_sha256": "0a65e76a3e0c5a2185a3d6a6a9c4e7b11f106d1eba65df71bcc9f8adde8173a5",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 21,
+    "line_sha256": "5300403dbf73024bfc0125d639db4af01b27855a035b0dde66f5ed4ef96b7985",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 27,
+    "line_sha256": "42b1d304cf5c2f90b6ac51482d7ad05a997fbb617350178a95c42fd0adc3bc1a",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 33,
+    "line_sha256": "42b1d304cf5c2f90b6ac51482d7ad05a997fbb617350178a95c42fd0adc3bc1a",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 39,
+    "line_sha256": "58578036a8154bde34a7adc78fe0f7bd89fb8a6557b940eff34b553967a23df6",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 45,
+    "line_sha256": "72d3b8fd5d89cb3c05109c5110d88c15517e2d4a98a553b487b8a276127706c5",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 51,
+    "line_sha256": "9f27da8d5b42778c529c55ad5a66f8e2fc5cbedc6cfc16cb93a24fdf715580b0",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 57,
+    "line_sha256": "288f8f485982a5bc8256cc001728047e4f8c143d98a2363fb14aa1baf49bb087",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 63,
+    "line_sha256": "152c92417d76d9a66306abfebbbc374ea2e54bc27c0a1586f1b640e45e67ee60",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 69,
+    "line_sha256": "4b432228a1566357d7d79fab0742a5774a93994b18b0cafca3417913b128eb5e",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 75,
+    "line_sha256": "ff6273fffe0950ca085f37abebb589ca49c4f128395f3037531b456bad1f6199",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 81,
+    "line_sha256": "37d37d2e68a184a03f99f600ff118a16a5e4dd3e8649af5008f3dd8b2e92e94d",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 87,
+    "line_sha256": "dfe211bc3289db7c1869778c48bab5762a3d76cbf69bfd35407cc1b1021c53ef",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 93,
+    "line_sha256": "204c1df8ca2425715e5122fa1f7449faa18dc2188e04da20510259c824c3aefc",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 99,
+    "line_sha256": "f4840a9fab1c8f483b564bc37b1648abfb5636a0985dd50a3f2a01af04e68408",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 105,
+    "line_sha256": "fe18731c1871e16b4570ba17d4954e0caec749cd79f9ed9ccb6bf32e097d242e",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 111,
+    "line_sha256": "b00fb4933cd9219146a5406177b2255cbdd7bff9e9ffdc4e7f48069d41529202",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 117,
+    "line_sha256": "cb3b8b132657a2fffa5eb537d557d52bf41f887d5dc28abcadaa381d2000d2de",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 123,
+    "line_sha256": "814cf21c25d8a98140c50188010701f0b60d9e4273c02d4d3b163fcb2362b792",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 129,
+    "line_sha256": "5eb24c4b24f69cd4ff81e96c85b9e7ec0ca1e783e2c06e6f0c1fdc30e8d4a5fb",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 135,
+    "line_sha256": "f767d1ca649e31e6e6a627db17ef1edfabe99b0c57eaa0d362c9d80fe4adaaec",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 141,
+    "line_sha256": "d2f18ee31dbf6b555cf7fad5203bc3efeaa5cd28050119b936bfab8ea5629e3b",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 147,
+    "line_sha256": "8bd9604b8b3eb845f7e27a198fcd56d3494c78458cceac6acbcf2bbcce926894",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 153,
+    "line_sha256": "494597a9f78936eef7a47dfcf683afb0edd0e9025389ac16c8f204ffa2a72e39",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 159,
+    "line_sha256": "9a7c100c997778f66649774e8a33d6dbaa04bb42eb103935bc1221a445c3d1af",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 165,
+    "line_sha256": "fc16c6800032ce9d84a5e102b4332c2e4e0de22c3a78b91c2c3d152c99f7d4ce",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 171,
+    "line_sha256": "5dafc0e1552d631d84592d264d51169fb393a67a41d948a032dc00fac951f85b",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 177,
+    "line_sha256": "051388dae7068315aead800ebe90e6b64c6632f8bcb209e65984f455ad77de32",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 183,
+    "line_sha256": "a5cc1c4896b372470ed83c1a9d0440eb1277c4200c66ef407a1304b46fce4a7c",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 189,
+    "line_sha256": "e7d0b76f291503c18510de7249813ce4fac75fc318dd2a0b36c20cf4b8f9d17f",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 195,
+    "line_sha256": "5aea689b9fae71a8346aed19e49f780d95e57951cb095a12d1a7e6b61673e7c7",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 201,
+    "line_sha256": "dc20cece2e0292d932aafb8b7c45d47893505817cb67c15d82f8acb3babfa17d",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 207,
+    "line_sha256": "8c260af86c57d114328468f762bce5cf8bced7105d75777282e870563f5022dc",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 213,
+    "line_sha256": "7b4c0725bbecc657d71ba6b602e9762248b29ab8cd277822079c7855b0ac8366",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 219,
+    "line_sha256": "53f99c486669868405e11aca47a3e19b5abbeb6fbc85203d9747c48d0913b005",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 225,
+    "line_sha256": "ddcd0450389f176355ba8cf7b3183ba983443ea50f3216569e58cf7d5b464abb",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 231,
+    "line_sha256": "3042aa6f336e4cdd7426fff4c6cad201318c8f06840764d15b4db5b5c2e62412",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 237,
+    "line_sha256": "318e35c94fe41097bdc043aa5c99478c5e3ea92fefdcec4bbfd203b720bbf8db",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 243,
+    "line_sha256": "9325d8584a2ee59ff88f9769891470ef11dd04299e8a8f9cdd7efb2a8f2fd528",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 249,
+    "line_sha256": "0d56f62df8269f7b03587876f96fb330fbb02b7ac72a8c8ad3e3062ece74f78a",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 255,
+    "line_sha256": "40127b9cd562bbed31db3a901d69669fd2c9e049810918839e32b308b62bb33e",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 261,
+    "line_sha256": "c4c6ef37f9e3ebb56838cce7ea2ec95bce1c2f5914c3509027a84be572d00b2a",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 267,
+    "line_sha256": "5cb1b02d02d2e239c5dfa03000528df6944e9181c94523e2369f9f31c32eef91",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 273,
+    "line_sha256": "3e0058ce0289b9f4e72385dbc97ec071280bf9c15ab935d5b682199750150347",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 279,
+    "line_sha256": "c942df10560b4e2ecb72b5f074f2e6ab6142f5f9c3133462f83b15dbd05b19f9",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 285,
+    "line_sha256": "8f4dbbe6ad459df7ce5345fad05c219a6cd4bfd8091c58967b8cafb8e3ca4971",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 291,
+    "line_sha256": "74ed7418a13f0dd489da808683f01995eef8abe98570125cf594414fbfc90d01",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 297,
+    "line_sha256": "d6ff773696bed566fb62636472ec0ad6593192ea893e4278d6687ab908c1ee3c",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 303,
+    "line_sha256": "e803985e8cca99cc512cd202a267a57c5d271d1aac6120ceab17686439884312",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 309,
+    "line_sha256": "bf7ffb1885608a9baa48c97a26a4de41b866cd8b3c492e6a44a02c0a896e1630",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 315,
+    "line_sha256": "ed43c4c260c9b72b0786adc68982f3999aabb745922096bbf3dfc4d0a6b13a8f",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "line": 321,
+    "line_sha256": "48dedda2c85fabd955ef0de05edf0ea6128b365624991c9b5ad1f9a86d9d321b",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/publication/ROOT-PUSH-GO.json",
+    "line": 10,
+    "line_sha256": "c70d71dfe29186ce75eb996e37d44113fd7b965f484eed541472fb07067ff714",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/publication/SCOPE.md",
+    "line": 3,
+    "line_sha256": "1efb85f9aed92cc08ff37fd40e59b058bb63c97cd1f56a7e1e00554ca7cb1493",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/author/REPORT.md",
+    "line": 9,
+    "line_sha256": "77f4ae6e1a00bad06e0e4dcbb0b633c3e0af4d44d9feeb7aba030ffc518a39c8",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/author/SOURCE-PINS.json",
+    "line": 293,
+    "line_sha256": "fab45dc9d57beb61be1f4198977b33fe45bdac4c44885cbecb8530ed4b999b00",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/measure_normal_gates.py",
+    "line": 9,
+    "line_sha256": "d64d60dbadaf175128a849e51c7675640691f2daebf44c87ef308c4f77ad3b94",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/mod0231-card.json",
+    "line": 15,
+    "line_sha256": "dc30b2e505ff02d0a6a4a42ab53dc401a6d397dcab3c4335b2e0271533515e9d",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/mod0231-card.stderr.txt",
+    "line": 2,
+    "line_sha256": "2acfda064da0144ec30ac7c96001823e84b9b36346c5791202afb85a242026e3",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/mod0231-card.stderr.txt",
+    "line": 5,
+    "line_sha256": "34abc10011d25c322c281ec4fdfa7a39638b961838057383ab257141d2bc096f",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/mod0232-card.json",
+    "line": 15,
+    "line_sha256": "dc30b2e505ff02d0a6a4a42ab53dc401a6d397dcab3c4335b2e0271533515e9d",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/mod0232-card.stderr.txt",
+    "line": 2,
+    "line_sha256": "2acfda064da0144ec30ac7c96001823e84b9b36346c5791202afb85a242026e3",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/mod0232-card.stderr.txt",
+    "line": 5,
+    "line_sha256": "34abc10011d25c322c281ec4fdfa7a39638b961838057383ab257141d2bc096f",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/finalize_capture.py",
+    "line": 4,
+    "line_sha256": "ace41380468f48ec387329168bfebcf64824cdc49aea4f66554d37ce2c961494",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/measure_normal_gates.py",
+    "line": 9,
+    "line_sha256": "d64d60dbadaf175128a849e51c7675640691f2daebf44c87ef308c4f77ad3b94",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0231-card.json",
+    "line": 17,
+    "line_sha256": "dc30b2e505ff02d0a6a4a42ab53dc401a6d397dcab3c4335b2e0271533515e9d",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0231-check.json",
+    "line": 17,
+    "line_sha256": "dc30b2e505ff02d0a6a4a42ab53dc401a6d397dcab3c4335b2e0271533515e9d",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0231-require.json",
+    "line": 19,
+    "line_sha256": "dc30b2e505ff02d0a6a4a42ab53dc401a6d397dcab3c4335b2e0271533515e9d",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-card.json",
+    "line": 17,
+    "line_sha256": "dc30b2e505ff02d0a6a4a42ab53dc401a6d397dcab3c4335b2e0271533515e9d",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-check.json",
+    "line": 17,
+    "line_sha256": "dc30b2e505ff02d0a6a4a42ab53dc401a6d397dcab3c4335b2e0271533515e9d",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-require.json",
+    "line": 19,
+    "line_sha256": "dc30b2e505ff02d0a6a4a42ab53dc401a6d397dcab3c4335b2e0271533515e9d",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/write_readiness.py",
+    "line": 6,
+    "line_sha256": "316e1796e3a7337174b261fd067dd25b8200d200ce5488b305897efec958ab08",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/original/MOD-0231-DISPATCH-READINESS.md",
+    "line": 9,
+    "line_sha256": "957f35a4d0d921865f56894746b83bd2f04c97683e6177f997c82d9bcfd8fe00",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/original/MOD-0231-DISPATCH-READINESS.md",
+    "line": 11,
+    "line_sha256": "bfb244666503082c8c5413dd2d697417c0219c95588cea1664df4288235eba6a",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/original/MOD-0231-DISPATCH-READINESS.md",
+    "line": 20,
+    "line_sha256": "ccd10d86a9d689cba5a0ca055f3516b22f5a42c63e3722f5a8c4c2c809fe0a80",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/original/MOD-0232-DISPATCH-READINESS.md",
+    "line": 7,
+    "line_sha256": "a4d8740e54500b6bfd88690bfc2442343344b64f9b931b620753324eb4c66d29",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/original/MOD-0232-DISPATCH-READINESS.md",
+    "line": 9,
+    "line_sha256": "f64cda6bac8dc4414eb5464423b8b70cf79d3e07f6f94f5f53bfd3c680521dec",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/original/MOD-0232-DISPATCH-READINESS.md",
+    "line": 18,
+    "line_sha256": "4736c8bf8cc1cead660c7eabe0feafc50b6b3bffe7736e731ed948ab63eb60e6",
+    "all_user_segments_previously_seen": true
+  },
+  {
+    "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/original/REPORT.md",
+    "line": 9,
+    "line_sha256": "77f4ae6e1a00bad06e0e4dcbb0b633c3e0af4d44d9feeb7aba030ffc518a39c8",
+    "all_user_segments_previously_seen": true
+  }
+]

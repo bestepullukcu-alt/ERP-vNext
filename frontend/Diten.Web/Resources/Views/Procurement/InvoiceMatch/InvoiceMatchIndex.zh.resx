@@ -81,4 +81,18 @@
   <data name="ExceptionId" xml:space="preserve"><value>异常编号</value></data>
   <data name="WithinToleranceYes" xml:space="preserve"><value>是</value></data>
   <data name="WithinToleranceNo" xml:space="preserve"><value>否</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>请求不完整或包含无效值。请检查字段后重试。</value></data>
+  <data name="ErrorLineAmountMismatch" xml:space="preserve"><value>某行金额不等于数量 × 单价。行金额为净额（不含税）。</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>找不到供应商、采购订单或项目。</value></data>
+  <data name="ErrorCurrencyMismatch" xml:space="preserve"><value>发票币种与采购订单币种不一致。</value></data>
+  <data name="ErrorDuplicateInvoice" xml:space="preserve"><value>该供应商已存在相同号码的发票。</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>发票当前状态下不允许执行此操作。</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>找不到发票或异常。</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>该供应商在本公司已停止交易。请在供应商记录中检查其状态。</value></data>
+  <data name="ErrorSelfResolutionForbidden" xml:space="preserve"><value>此发票由您录入，因此您不能处理其异常。必须由另一位有权限的用户处理（职责分离）。</value></data>
+  <data name="ErrorPoNotInvoiceable" xml:space="preserve"><value>该采购订单未审批，或已关闭或已取消。不能针对该订单录入或匹配发票；其异常只能被拒绝。</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>未找到发票</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>该记录可能已被删除，或属于其他公司。请返回列表并从列表中打开该记录。</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>无法加载该记录</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>服务未按预期响应。请稍后刷新页面；如果问题仍然存在，请联系管理员。</value></data>
 </root>

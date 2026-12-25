@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Захват счетов и трёхстороннее сопоставление</value></data>
+  <data name="InvoiceId" xml:space="preserve"><value>ID счёта</value></data>
+  <data name="PoId" xml:space="preserve"><value>Заказ на закупку</value></data>
+  <data name="ReasonCode" xml:space="preserve"><value>Причина</value></data>
+  <data name="Status" xml:space="preserve"><value>Статус</value></data>
+  <data name="ReasonQtyMismatch" xml:space="preserve"><value>Расхождение количества</value></data>
+  <data name="ReasonPriceMismatch" xml:space="preserve"><value>Расхождение цены</value></data>
+  <data name="ReasonAmountMismatch" xml:space="preserve"><value>Расхождение суммы</value></data>
+  <data name="ReasonNoReceipt" xml:space="preserve"><value>Нет приёмки</value></data>
+  <data name="ReasonNoPo" xml:space="preserve"><value>Нет заказа</value></data>
+  <data name="ReasonDuplicateInvoice" xml:space="preserve"><value>Дубликат счёта</value></data>
+  <data name="ReasonCurrencyMismatch" xml:space="preserve"><value>Расхождение валюты</value></data>
+  <data name="StatusOpen" xml:space="preserve"><value>Открыто</value></data>
+  <data name="StatusResolved" xml:space="preserve"><value>Решено</value></data>
+</root>

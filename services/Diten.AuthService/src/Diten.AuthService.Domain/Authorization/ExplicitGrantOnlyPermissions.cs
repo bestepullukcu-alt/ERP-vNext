@@ -105,11 +105,42 @@ public static class ExplicitGrantOnlyPermissions
     /// </summary>
     public const string LeaveSyncRunsRead = "leave.sync-runs.read";
 
+    /// <summary>
+    /// MOD-0360-FU01 (Supplier User Binding, slice DL-2.0, AC-28; pack r3 / r4, MOD-0148 D2 / K-5) — reading the supplier
+    /// portal. The key belongs to a supplier's own user, who acts for exactly one supplier of the tenant; an internal role
+    /// that received it automatically would open the supplier-facing surface to every tenant Admin, Viewer and the
+    /// SuperAdmin full-catalog path the moment MOD-0148 registers the key. It is enrolled here BEFORE that registration
+    /// (MOD-0148 P4), so no automatic pathway ever hands it out; a person grants it explicitly (Auth owner decision,
+    /// Ali, 2026-11-24).
+    /// </summary>
+    public const string SupplierPortalRead = "supplychain.supplier-portal.read";
+
+    /// <summary>
+    /// MOD-0360-FU01 (DL-2.0, AC-28) — submitting on the supplier portal in the supplier's name. Same reasoning as
+    /// <see cref="SupplierPortalRead"/>: by explicit assignment only (Auth owner decision, Ali, 2026-11-24).
+    /// </summary>
+    public const string SupplierPortalSubmit = "supplychain.supplier-portal.submit";
+
+    /// <summary>
+    /// MOD-0149-FU02 (K-VIS-4) — the CRM accounts of the holder's company countries (Platform seat → MDM legal-entity tree)
+    /// on top of their territory. Without it a field rep sees only the accounts of their own territory; if the
+    /// module-entitlement sync handed it to every tenant Admin, that row visibility would have nothing left to enforce.
+    /// A person grants it explicitly (owner decision, 2026-12-15; Auth owner's XMC-001 permission, 2026-12-15).
+    /// </summary>
+    public const string AccountReadAll = "crm.account.read-all";
+
+    /// <summary>
+    /// MOD-0149-FU02 (K-VIS-4) — the CRM contacts actively linked to an account of the holder's company countries. Same
+    /// reasoning as <see cref="AccountReadAll"/>: by explicit assignment only.
+    /// </summary>
+    public const string ContactReadAll = "crm.contact.read-all";
+
     public static readonly IReadOnlySet<string> Keys =
         new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             PortfoliosAssignOwner, UsersAccountKindManage, TasksReadAll, WorkReportReadTenantWide,
             TimeEntryTeamTotalsRead, TimeEntryPersonReportsRead, TaskRequestsCreate, PlannedVisitReadAll, VisitPlanReadAll, DoctorInsightsReadAll,
-            LeaveAdminRequestsRead, LeaveEntitlementsRead, LeaveSyncRunsRead
+            LeaveAdminRequestsRead, LeaveEntitlementsRead, LeaveSyncRunsRead,
+            SupplierPortalRead, SupplierPortalSubmit, AccountReadAll, ContactReadAll
         };
 }

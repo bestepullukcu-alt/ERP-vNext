@@ -1,0 +1,32 @@
+{
+  "kind": "Frozen DL-5 preparation after user-relayed MOD-0021 owner reply",
+  "date": "2026-12-07",
+  "source_commit": "b5633e52e2a9357996c29b1a2cf7fef52c1f79e2",
+  "status": "draft/frozen",
+  "contract_approved": false,
+  "product_authorization": false,
+  "previous_draft_02_sha256": "c91e6bb19f0c1a07704cfaea72598d6114eb2f3f488b00c9cc03351c5985b9fd",
+  "files": [
+    {
+      "file": "DRAFT-03.md",
+      "bytes": 13979,
+      "sha256": "ad2c896a94d18f88edc71deaf8026467a31589b6bbe5392b4b076ffddfca0d88"
+    },
+    {
+      "file": "DELIVERY-03.json",
+      "bytes": 5058,
+      "sha256": "afca716116f97bf047a3e2c67343f0801826443ce4d40e2f8c4621404c45a1e3"
+    },
+    {
+      "file": "INDEPENDENT-WORK-PROPOSAL-01.md",
+      "bytes": 7130,
+      "sha256": "6ba48694eb7d68a4710a7e5b5813a213d71cff2e6418a80322be0c93517ebf0d"
+    },
+    {
+      "file": "INDEPENDENT-WORK-SOURCES-01.json",
+      "bytes": 5788,
+      "sha256": "43ac13e8dc81b4fc995923d5544e7faa861a101d729f1b106ab98ffc43277869"
+    }
+  ],
+  "self_excluded": true
+}

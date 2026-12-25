@@ -3,6 +3,10 @@
  * summary with the doctor's signature (E4c). The rules live in presentation-core.js (window.VisitPresentationCore); this
  * file reads, draws and wires. Every call goes through the same-origin proxy (data-api-base). The rep's notes (key
  * message, talk track, objections, own note, transition) are drawn in the REP panel only — never in the doctor area.
+ * WP-VW-W4-FIX-e — no slide: the remote draws no preview, Back / Next / Skip, product strip or Marks tab (the empty
+ * text, "+ add product", Notes, Note and Finish stay). "+ add product" (an approved / unplanned visit while it runs)
+ * appends extra products through the workspace's extra-products proxy, then re-reads the presentation: the timers,
+ * marks and notes stay, the rep moves to the new product. An extra product is tagged in the REP panel only.
  */
 (function () {
     'use strict';
@@ -12,6 +16,8 @@
 
     const C = window.VisitPresentationCore;
     const L = window.VisitPresentationL10n || {};
+    const XC = window.VisitExtraProductsCore || null; // WP-VW-W4-FIX-e — the extra-product rules
+    const XP = window.VisitExtraProducts || null;     // WP-VW-W4-FIX-e — the ONE product picker
     const base = root.getAttribute('data-api-base') || '';
     const workspaceUrl = root.getAttribute('data-workspace-url') || '/CRM/VisitWorkspace';
     const reportUrl = root.getAttribute('data-report-url') || '/CRM/VisitReport';
@@ -20,8 +26,12 @@
     const perms = {
         record: root.getAttribute('data-can-record') === 'true',
         visit: root.getAttribute('data-can-read-visit') === 'true',
-        people: root.getAttribute('data-can-pick-people') === 'true'
+        people: root.getAttribute('data-can-pick-people') === 'true',
+        add: root.getAttribute('data-can-add-products') === 'true' && !!XC && !!XP // WP-VW-W4-FIX-e
     };
+    const extraUrl = root.getAttribute('data-extra-products-url') || '/CRM/VisitWorkspace/api/planned-visits';
+    const productsUrl = root.getAttribute('data-products-url') || '/CRM/VisitPlanning/api/products';
+    const productContentUrl = root.getAttribute('data-product-content-url') || '/CRM/VisitPlanning/api/product-content';
     const culture = (document.documentElement && document.documentElement.lang) || 'tr';
     const rtl = String((document.documentElement && document.documentElement.dir) || '').toLowerCase() === 'rtl';
 
@@ -40,7 +50,9 @@
     };
 
     // ── the API ──────────────────────────────────────────────────────────────────────────────────────────────
-    async function api(method, path, body, multipart) {
+    const api = (method, path, body, multipart) => request(method, base + path, body, multipart);
+
+    async function request(method, url, body, multipart) {
         const options = { method: method, credentials: 'same-origin', headers: { Accept: 'application/json' } };
         if (multipart) {
             options.body = multipart;
@@ -49,7 +61,7 @@
             options.body = JSON.stringify(body);
         }
         try {
-            const res = await fetch(base + path, options);
+            const res = await fetch(url, options);
             const text = await res.text();
             let json = null;
             try { json = text ? JSON.parse(text) : null; } catch (e) { json = null; }
@@ -206,6 +218,15 @@
         if (box) {
             if (!slide) {
                 box.innerHTML = '<div class="vp-empty">' + esc(L.NoSlides || '') + '</div>';
+            } else if (C.isProductCard(slide)) {
+                // WP-VW-W3-FIX-2 (E4a) — a product without approved content: its name, its role and a plain "product
+                // information" area. No claim, bullet, reference or image placeholder — nothing unapproved on the doctor screen.
+                box.innerHTML = '<div class="vp-product-card">'
+                    + '<div class="vp-product-name">' + esc(productName(slide) || slide.title || '') + '</div>'
+                    + '<span class="vp-role-badge ' + (slide.role === 'promo' ? 'vp-role-promo' : 'vp-role-reminder') + '">'
+                    + esc(slide.role === 'promo' ? L.RolePromo || '' : L.RoleReminder || '') + '</span>'
+                    + '<div class="vp-product-info">' + esc(L.ProductInfo || '') + '</div>'
+                    + '</div>';
             } else {
                 const kicker = productName(slide) + (slide.role === 'promo' ? '' : ' · ' + (L.RoleReminder || ''));
                 const image = slide.asset && slide.asset.kind === 'image' && slide.asset.url
@@ -237,6 +258,13 @@
         const product = slide ? productName(slide) : '';
         const m = slide ? state.marks[slide.productId] || C.emptyMark() : C.emptyMark();
         const tablet = state.device === 'tablet';
+        // WP-VW-W4-FIX-e (§0.11) — no slide and no product card: no preview, navigation, product strip or Marks tab
+        const empty = !state.slides.length;
+        if (empty && state.tab === 'marks') { state.tab = 'notes'; }
+        const extra = !!slide && !!XC && XC.isExtra(slide);
+        const add = canAdd()
+            ? '<div class="vp-add-row"><button type="button" class="vp-btn-ghost" data-act="add-product"><i class="bx bx-plus"></i> ' + esc(L.AddProduct || '') + '</button></div>'
+            : '';
 
         const head = '<div class="vp-rep-head">'
             + '<div class="d-flex justify-content-between align-items-center gap-2">'
@@ -245,10 +273,20 @@
             + (tablet && state.pin.phase === 'open' ? '<button type="button" class="vp-btn-outline" data-act="relock">' + esc(L.BackToDoctor || '') + '</button>' : '')
             + (tablet && state.pin.phase === 'none' ? '<button type="button" class="vp-btn-primary" data-act="doctor-mode"><i class="bx bx-lock-alt"></i> ' + esc(L.DoctorMode || '') + '</button>' : '')
             + '</div>'
-            + '<div class="vp-strip"><span class="vp-pulse"></span><span class="vp-strip-product" id="vp-prod-timer"></span><span class="vp-strip-total" id="vp-total"></span></div>'
+            + (empty ? '' : '<div class="vp-strip"><span class="vp-pulse"></span><span class="vp-strip-product" id="vp-prod-timer"></span>'
+                + (extra ? '<span class="vp-extra-tag">' + esc(L.XpExtra || '') + '</span>' : '') + '<span class="vp-strip-total" id="vp-total"></span></div>')
             + '</div>';
 
-        const preview = '<div class="vp-rep-top">'
+        const tabs = '<div class="vp-tabs" role="tablist">'
+            + [['notes', 'bx-notepad', L.TabNotes, 0], ['marks', 'bx-flag', L.TabMarks, C.markCount(m)], ['note', 'bx-edit', L.TabNote, state.note ? 1 : 0]]
+                .filter(t => !(empty && t[0] === 'marks'))
+                .map(t => '<button type="button" role="tab" class="vp-tab' + (state.tab === t[0] ? ' active' : '') + '" aria-selected="' + (state.tab === t[0])
+                    + '" data-act="tab" data-tab="' + t[0] + '"><i class="bx ' + t[1] + '"></i>' + esc(t[2] || '') + (t[3] ? '<span class="vp-count">' + t[3] + '</span>' : '') + '</button>').join('')
+            + '</div>';
+
+        const preview = empty
+            ? '<div class="vp-rep-top"><div class="vp-empty-rep">' + esc(L.NoSlides || '') + '</div>' + add + tabs + '</div>'
+            : '<div class="vp-rep-top">'
             + '<div class="d-flex gap-2 align-items-center"><div class="vp-mini">' + (slide ? '<span class="vp-mini-kick">' + esc(product) + '</span><span class="vp-mini-title">' + esc(slide.title || '') + '</span>' : '') + '</div>'
             + '<div class="flex-grow-1" style="min-width:0"><div class="vp-muted small">' + esc(fmt(L.DoctorSees || '{0}', state.slides.length ? (state.cur + 1) + ' / ' + state.slides.length : '')) + '</div>'
             + '<div class="vp-mini-line">' + esc(slide ? slide.title || '' : '') + '</div></div></div>'
@@ -257,11 +295,7 @@
             + '<button type="button" class="vp-btn-primary" data-act="next">' + esc(L.NextSlide || '') + ' <i class="bx bx-chevron-right vp-flip"></i></button>'
             + '<button type="button" class="vp-btn-ghost" data-act="skip"><i class="bx bx-skip-next vp-flip"></i> ' + esc(L.SkipProduct || '') + '</button>'
             + '</div>'
-            + '<div class="vp-tabs" role="tablist">'
-            + [['notes', 'bx-notepad', L.TabNotes, 0], ['marks', 'bx-flag', L.TabMarks, C.markCount(m)], ['note', 'bx-edit', L.TabNote, state.note ? 1 : 0]]
-                .map(t => '<button type="button" role="tab" class="vp-tab' + (state.tab === t[0] ? ' active' : '') + '" aria-selected="' + (state.tab === t[0])
-                    + '" data-act="tab" data-tab="' + t[0] + '"><i class="bx ' + t[1] + '"></i>' + esc(t[2] || '') + (t[3] ? '<span class="vp-count">' + t[3] + '</span>' : '') + '</button>').join('')
-            + '</div></div>';
+            + add + tabs + '</div>';
 
         let body = '';
         if (state.tab === 'notes') { body = notesTab(slide, product); }
@@ -277,8 +311,26 @@
         if (state.tab === 'note') { fillPeople(); }
     }
 
+    /** WP-VW-W3-FIX-2 (E4b) — the rep's side of a product card: "no approved content · tell it", the reason, the brief
+     *  and the rep's own note. No talk track and no target time (a card is no content step). */
+    function productCardNotes(slide, product) {
+        const reasonKey = 'NoContentReason_' + (slide.noContentReason === 'ambiguous_journey' ? 'ambiguous_journey' : 'no_approved_content');
+        const brief = slide.firstOfProduct ? C.briefLines(state.brief, L, dateOf) : [];
+        let html = '<div class="vp-warn vp-card-note"><i class="bx bx-info-circle"></i><span><strong class="d-block">' + esc(L.NoApprovedContent || '') + '</strong>'
+            + esc(L[reasonKey] || '') + '</span></div>';
+        if (brief.length) {
+            html += '<div class="vp-brief"><span class="vp-cap">' + esc(L.ForThisDoctor || '') + '</span>'
+                + brief.map(x => '<span class="vp-brief-line"><i class="bx bx-chevron-right vp-flip"></i>' + esc(x) + '</span>').join('') + '</div>';
+        }
+        html += '<div class="vp-block"><label class="vp-cap vp-own-cap" for="vp-own-note"><i class="bx bx-lock-alt"></i> ' + esc(fmt(L.MyNote || '{0}', product)) + '</label>'
+            + '<textarea class="vp-own" id="vp-own-note" rows="2" data-field="personal" data-product="' + esc(slide.productId) + '" placeholder="' + esc(L.MyNotePlaceholder || '') + '"'
+            + (perms.record ? '' : ' disabled') + '>' + esc(state.personalNotes[slide.productId] || '') + '</textarea></div>';
+        return html;
+    }
+
     function notesTab(slide, product) {
         if (!slide) { return '<div class="vp-muted">' + esc(L.NoSlides || '') + '</div>'; }
+        if (C.isProductCard(slide)) { return productCardNotes(slide, product); }
         const notes = slide.presentation || {};
         const elapsed = C.slideSeconds(state.timers, slide);
         const target = C.target(notes.targetSeconds, culture, L);
@@ -423,6 +475,17 @@
             : '';
     }
 
+    /**
+     * FU-VISIT-END-SEPARATOR (W6-FIX-b) — "who · where · from–to": a visit with no institution has no middle part, and
+     * the line then has no empty slot between two separators ("AYŞE ABACI · · 17:57" before).
+     */
+    function summaryLine(e) {
+        const account = accountName();
+        return account
+            ? fmt(L.SummaryLine || '{0} · {1} · {2}–{3}', visitName(), account, timeOf(e.startedAt), timeOf(e.finishedAt))
+            : fmt(L.SummaryLineNoAccount || '{0} · {1}–{2}', visitName(), timeOf(e.startedAt), timeOf(e.finishedAt));
+    }
+
     /** E4c — the finish summary (from the SERVER's execution: its timings, marks, note, co-visitors, shortVisit). */
     function renderSummary() {
         const box = el('vp-summary');
@@ -438,7 +501,7 @@
 
         let html = '<div class="vp-sum-head"><div class="vp-sum-icon"><i class="bx bx-check-circle"></i></div><div>'
             + '<div class="vp-sum-title">' + esc(L.SummaryTitle || '') + '</div>'
-            + '<div class="vp-muted">' + esc(fmt(L.SummaryLine || '{0} · {1} · {2}–{3}', visitName(), accountName(), timeOf(e.startedAt), timeOf(e.finishedAt))) + '</div></div></div>';
+            + '<div class="vp-muted">' + esc(summaryLine(e)) + '</div></div></div>';
 
         html += '<div class="vp-card"><div class="d-flex justify-content-between align-items-baseline"><span class="vp-card-cap">' + esc(L.DurationHeading || '') + '</span><span class="vp-sum-total">' + esc(C.clock(e.durationSeconds != null ? e.durationSeconds : total)) + '</span></div>'
             + rows.map(r => '<div class="vp-row"><div class="d-flex justify-content-between"><span><strong>' + esc(r.name) + '</strong> <span class="vp-muted">· ' + esc(r.role === 'promo' ? L.RolePromo || '' : L.RoleReminder || '') + '</span></span><span>' + esc(fmt(L.MinutesClock || '{0}', C.clock(r.seconds))) + '</span></div>'
@@ -479,6 +542,8 @@
         const canvas = el('vp-sig');
         if (!canvas || typeof canvas.getContext !== 'function') { return; }
         const ctx = canvas.getContext('2d');
+        // W3E-THEME (K-THEME) — the ink is the layout's primary colour (Template Customizer → :root --bs-primary)
+        const primaryInk = () => (window.getComputedStyle ? window.getComputedStyle(document.documentElement).getPropertyValue('--bs-primary') : '').trim() || '#1d2129';
         let down = false;
         const pos = e => {
             const r = canvas.getBoundingClientRect();
@@ -487,7 +552,7 @@
         canvas.addEventListener('pointerdown', e => {
             down = true;
             if (canvas.setPointerCapture) { canvas.setPointerCapture(e.pointerId); }
-            ctx.strokeStyle = '#0b1a8c';
+            ctx.strokeStyle = primaryInk(); // W3E-THEME — the layout's primary colour, read when the stroke starts
             ctx.lineWidth = 2.5;
             ctx.lineCap = 'round';
             ctx.beginPath();
@@ -510,6 +575,74 @@
     function syncSignatureButton() {
         const btn = el('vp-sig-save');
         if (btn) { btn.disabled = !(state.signatureDrawn && state.signatureConfirmed) || state.busy; }
+    }
+
+    // ── WP-VW-W4-FIX-e (§0.9) — "+ add product" while the visit runs ─────────────────────────────────────────
+    const canAdd = () => perms.add && state.phase === 'run' && C.canAddProduct(state.visit, state.execution);
+
+    function renderAdd(open) {
+        const box = el('vp-add');
+        if (!box) { return; }
+        box.classList.toggle('d-none', !open);
+        box.innerHTML = open
+            ? '<div class="vp-pin-card vp-add-card"><div class="vp-pin-title">' + esc(L.AddProductTitle || '') + '</div><div class="vp-muted small">' + esc(L.AddProductHint || '') + '</div>'
+              + '<div id="vp-add-picker"></div><div class="vp-add-error d-none" id="vp-add-error" role="alert"></div>'
+              + '<div class="d-flex gap-2 w-100"><button type="button" class="vp-btn-outline flex-fill" data-act="add-cancel">' + esc(L.CancelButton || '') + '</button>'
+              + '<button type="button" class="vp-btn-primary flex-fill" data-act="add-save" id="vp-add-save" disabled>' + esc(L.AddProductSave || '') + '</button></div></div>'
+            : '';
+        if (!open) { state.addPicker = null; }
+    }
+
+    function syncAdd() {
+        const btn = el('vp-add-save');
+        if (btn) { btn.disabled = state.busy || !state.addPicker || !XC.changed(state.addBefore, state.addPicker.chips()); }
+    }
+
+    function openAdd() {
+        if (!canAdd()) { return; }
+        // every chip stored so far is locked (in progress: add only); the new ones go to the end
+        state.addBefore = XC.chipsOf((state.visit && state.visit.contentItems) || [], 'append');
+        renderAdd(true);
+        state.addPicker = XP.create({
+            host: el('vp-add-picker'), L: L, searchUrl: productsUrl, contentUrl: productContentUrl,
+            unplanned: !!state.visit && state.visit.source === 'unplanned', chips: state.addBefore, onChange: syncAdd
+        });
+        syncAdd();
+    }
+
+    async function saveAdd() {
+        if (!state.addPicker || state.busy) { return; }
+        const chips = state.addPicker.chips();
+        if (!XC.changed(state.addBefore, chips)) { return; }
+        const known = state.addBefore.map(c => c.productId);
+        const added = XC.productsBody(chips).map(p => p.productId).filter(p => known.indexOf(p) < 0);
+        state.busy = true;
+        syncAdd();
+        const res = await request('PUT', extraUrl + '/' + encodeURIComponent(plannedVisitId) + '/extra-products', { products: XC.productsBody(chips) });
+        if (!res.ok) {
+            state.busy = false;
+            syncAdd();
+            const box = el('vp-add-error');
+            if (box) { box.textContent = C.errorText(res.errors, L) || L.ActionFailed || ''; box.classList.remove('d-none'); }
+            return;
+        }
+        // the re-read: new slides / product cards at the end; the timers, marks and notes are the page's and stay
+        const id = encodeURIComponent(plannedVisitId);
+        const [presentation, visit] = await Promise.all([
+            api('GET', '/presentation/' + id + '?lang=' + encodeURIComponent(culture)),
+            perms.visit ? api('GET', '/visits/' + id) : Promise.resolve({ ok: false, data: null })
+        ]);
+        state.busy = false;
+        if (visit.ok && visit.data) { state.visit = visit.data; }
+        if (presentation.ok && presentation.data) {
+            const before = state.slides;
+            state.slides = C.deck(presentation.data);
+            state.cur = C.indexAfterAdd(before, state.slides, state.cur, added);
+        }
+        renderAdd(false);
+        toast(L.ProductsAdded || '');
+        render();
+        scheduleCapture();
     }
 
     // ── actions ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -668,6 +801,9 @@
                 renderRep();
                 break;
             }
+            case 'add-product': openAdd(); break; // WP-VW-W4-FIX-e
+            case 'add-cancel': renderAdd(false); break;
+            case 'add-save': saveAdd(); break;
             case 'finish': renderConfirm(true); break;
             case 'confirm-no': renderConfirm(false); break;
             case 'confirm-yes': renderConfirm(false); finish(); break;

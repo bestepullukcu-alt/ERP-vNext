@@ -1,0 +1,4 @@
+dangling commit 3329a2df0bc9b881598e764161ed58afecf31063
+PACK-APPROVAL v1 — execution/domains/platform-shared-services/module-packs/MOD-0033-FU03-service-identity-reference-read-audience.md @ 3329a2df0bc9b881598e764161ed58afecf31063
+sonuç: paket onaydan sonra değişti (2 satır) — yeniden onay gerekli
+çıkış: 1

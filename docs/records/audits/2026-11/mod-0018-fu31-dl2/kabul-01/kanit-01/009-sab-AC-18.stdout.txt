@@ -1,0 +1,45 @@
+{
+ "id": "AC-18",
+ "expect_prefix": "AC18_",
+ "apply_check_rc": 0,
+ "revert_rc": 0,
+ "red": {
+  "total": 48,
+  "executed": 48,
+  "passed": 29,
+  "failed": 19,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionPlanTests.D2_q10a_is_the_viewer_outbound_read_always_revoked_with_lifetime_ids",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.AC18_off_reads_nothing_dryrun_writes_nothing_apply_retracts_the_viewer_rows_audit_first_and_a_replay_is_a_no_op",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.AC20_a_tenant_with_only_the_putaway_module_row_is_retracted_other_sources_get_no_audit_row",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.Apply_without_the_recorder_refuses_to_run_dryrun_and_off_do_not_need_it",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D4_3a_the_filter_matches_the_module_code_case_insensitively",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D4_3b_the_filter_is_anchored_a_code_that_only_contains_the_module_code_is_refused",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D4_4_a_record_withdrawn_between_the_delete_and_the_quick_check_gets_the_next_generation_at_delete_time",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D4_5_a_permission_removed_from_the_catalog_mid_run_gets_a_local_withdrawal_and_no_repair",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D4a_a_run_stopped_after_the_record_finishes_with_the_same_record_forwarded_once",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D4b_a_module_row_and_a_system_row_each_get_one_revoked_record_forwarded_once_and_no_granted_record",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D4d_the_soft_delete_filter_refuses_a_manual_row_and_another_modules_row_that_a_broken_plan_takes",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D5a_T4_kc_withdraws_the_dangling_record_of_a_live_row_locally_and_forwards_nothing",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D5b_kd_repairs_a_withdrawn_record_whose_row_is_gone_in_a_tenant_without_live_rows",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D5c_the_record_the_depot_sync_wrote_for_the_same_lifetime_stays_the_only_one",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D6_the_runner_forwards_its_revoked_record_once_when_the_depot_sync_loses_the_race",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.E5_a_row_revived_as_manual_keeps_the_old_lifetimes_record_and_is_neither_recorded_nor_touched",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.Hosted_service_gives_the_q10a_run_the_role_audit_recorder_from_its_scope",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.N1_a_tenant_with_only_non_candidate_rows_stays_exactly_as_it_was",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.Version_a_tenant_that_fails_after_a_delete_still_has_its_role_assignment_version_bumped"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 48,
+  "executed": 48,
+  "passed": 48,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_revert": true
+}

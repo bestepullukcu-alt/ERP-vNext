@@ -23,6 +23,8 @@
  *   accountOptions(visits)            the institution filter: accountDisplayName ONLY (never a doctor's name)
  *   unplacedRows(week, L)             the "N visits did not fit" list (weeks[].unplaced[])
  *   sessionVersionOf(week)            the version approve / reopen expects (weeks[].sessionVersion), null = read it
+ *   weekStateOfSession(session, ws)   W6-FIX-e (G-16) — the week's state from the planning session read (weeks[].status),
+ *                                     in the calendar's words (the CRM's StateOf: empty → none); null = not in the session
  * WP-VW-W2 (WEB-c) — the mockup's look (pure; the page only draws what these say):
  *   cardModel(v, ctx)                 a calendar card: status look, time, name, institution, product chips (promo filled /
  *                                     reminder outlined), the bottom line ("report in 31 h", "mark within 3 h", "→ 13 Oct",
@@ -36,6 +38,9 @@
  *   LEGEND                            the legend's statuses
  *   productDistribution(visits)       the selection summary's "TUTUKON 12 · ALMIBA 10"
  *   alertFor(v, nowMs)                the detail panel's status box (title + text keys)
+ * WP-VW-W3-FIX-2:
+ *   noContentReason(item)             a step-less product's reason (no_approved_content | ambiguous_journey)
+ *   journeyBadge(count)               the "apply products" sign: 0 → 'none', >1 → 'several', else none
  * WP-VW-W3 (WEB-a) — start the visit (E3) and the in_progress status:
  *   in_progress                       a started, unfinished visit (info tone + a pulse dot, "N min" on the card)
  *   minutesSince(iso, nowMs) / clockOf(iso, offset)   the running minutes; the server start instant as hh:mm
@@ -50,6 +55,13 @@
  *   photoSize(w, h) / PHOTO_*         the JPEG: the longest edge 1600 px, quality 0.85
  *   cameraConstraints(layout) / cameraErrorKey(err)   the phone's back camera; a refused / missing camera
  *   startError(response)              a refused start -> the key in the user's language (+ the distance when far)
+ *
+ * WP-VW-W3E (W3E-WEB-a) — the institution QR at the start (S1–S8); with qrMode off (or no setting) NOTHING changes:
+ *   qrMode(policy, kind)              'off' | 'optional' | 'required' (a remote visit is always 'off')
+ *   qrView(check, mode)               a qr-check answer -> the box state: ok | wrong | invalid | unverifiable | noPrinted | idle
+ *   qrNoCodeState(mode, check)        "I can't find the code" -> nocodeOpt | nocodeReq | noPrinted
+ *   qrSatisfied(mode, qr)             may the required QR let the start go (ok, noPrinted, scanned-unchecked)
+ *   showDeviceLine(policy)            S7: antiFraudMode = flag (a browser is never verified)
  * Reason codes / labels are NOT here: they come from the reference set (GET reasons), never a local list.
  */
 (function (root, factory) {
@@ -192,7 +204,11 @@
         'unplanned_visit_today_only', 'reference_data_unavailable', 'visit_report_edit_window_closed',
         'visit_report_invalid_transition', 'resource_not_caller', 'visit_reason_applies_to_invalid',
         'visit_not_yet_due', 'planned_visit_invalid_transition', 'planned_visit_overlap',
-        'planned_visit_duplicate_same_day_type', 'planned_visit_time_window_invalid' // W4-FIX-c — the unplanned visit
+        'planned_visit_duplicate_same_day_type', 'planned_visit_time_window_invalid', // W4-FIX-c — the unplanned visit
+        // WP-VW-W4-FIX-e — the products of an unplanned visit and the extra products (the detail panel)
+        'planned_visit_products_too_many', 'planned_visit_extra_products_draft', 'planned_visit_extra_products_closed',
+        'planned_visit_extra_products_locked_in_progress', 'planned_visit_extra_products_in_plan',
+        'planned_visit_extra_products_too_many', 'planned_visit_extra_products_duplicate', 'planned_visit_concurrency_conflict'
     ];
 
     /** The first known code in an envelope's errors (the CRM puts the code next to the message). */
@@ -217,6 +233,17 @@
 
     /** "What do I present": the first product is the promo, the others reminders (the mockup rule). */
     const contentRoles = items => (items || []).map((c, i) => ({ name: productLabel(c), roleKey: i === 0 ? 'RolePromo' : 'RoleReminder' }));
+
+    /** WP-VW-W3-FIX-2 — why a planned product has no content: its first frozen no_approved_content / ambiguous_journey
+     *  warning, else no_approved_content. */
+    const noContentReason = item => {
+        const found = ((item && item.warnings) || []).find(w => w === 'no_approved_content' || w === 'ambiguous_journey');
+        return found || 'no_approved_content';
+    };
+
+    /** WP-VW-W3-FIX-2 — the "apply products" dialog's sign for one product (never a block): 0 published journeys →
+     *  'none', several → 'several', one or unknown (the read failed) → null (no badge). */
+    const journeyBadge = count => (typeof count !== 'number' ? null : count === 0 ? 'none' : count > 1 ? 'several' : null);
 
     // ── filters ──────────────────────────────────────────────────────────────────────────────────────────────
     /** f = { statuses: [], accountId, productId } — empty = everything EXCEPT cancelled (W2 closing, CT 2026-10-12: a
@@ -309,14 +336,20 @@
      * The unplanned-visit create body: today, the chosen target and time, a generated code, unplanned: true.
      * W4-FIX-c (G-3) — the target is a doctor (a contact id, as before) or { type: 'pharmacy', id: <account id> }.
      * (G-4) — a time sends start + end together; no time sends neither.
+     * WP-VW-W4-FIX-e — a doctor with an institution link ({ type: 'contact', id, linkId }) is sent as the
+     * 'account-contact-link' target (the CRM derives the institution; no account id from here); the doctor's optional
+     * products ([{ productId, role }], in order, at most 5) go as `products`. A pharmacy body is unchanged.
      */
-    const unplannedBody = (target, today, time, nowMs) => {
+    const UNPLANNED_MAX_PRODUCTS = 5;
+    const unplannedBody = (target, today, time, nowMs, products) => {
         const t = target && typeof target === 'object' ? target : { type: 'contact', id: target };
         const start = time && endTimeOf(time) ? time : null;
-        return {
+        const pharmacy = t.type === 'pharmacy';
+        const link = !pharmacy && t.linkId ? t.linkId : null;
+        const body = {
             visitCode: 'UNP-' + today.replace(/-/g, '') + '-' + String(nowMs).slice(-6),
-            targetType: t.type === 'pharmacy' ? 'pharmacy' : 'contact',
-            targetId: t.id,
+            targetType: pharmacy ? 'pharmacy' : link ? 'account-contact-link' : 'contact',
+            targetId: link || t.id,
             plannedDate: today,
             plannedStartTime: start,
             plannedEndTime: start ? endTimeOf(start) : null,
@@ -325,6 +358,11 @@
             planStatus: 'planned',
             unplanned: true
         };
+        const picked = !pharmacy && Array.isArray(products) ? products.filter(p => p && p.productId).slice(0, UNPLANNED_MAX_PRODUCTS) : [];
+        if (picked.length) {
+            body.products = picked.map(p => ({ productId: p.productId, role: String(p.role || '').toLowerCase() === 'promo' ? 'promo' : 'non-promo' }));
+        }
+        return body;
     };
 
     // ── Plan mode (WP-VW-W2 WEB-b) ───────────────────────────────────────────────────────────────────────────
@@ -400,6 +438,14 @@
     };
 
     const sessionVersionOf = week => (week && typeof week.sessionVersion === 'number' ? week.sessionVersion : null);
+
+    /** W6-FIX-e (G-16) — the week's state as the planning session read reports it (no engine run), in the calendar's
+     *  words: GetWorkspaceCalendarHandler.StateOf maps the same display status (past / approved / draft, else none). */
+    const weekStateOfSession = (session, weekStart) => {
+        const w = (session && Array.isArray(session.weeks) ? session.weeks : []).find(x => x && x.weekStart === weekStart);
+        if (!w) { return null; }
+        return w.status === 'past' || w.status === 'approved' || w.status === 'draft' ? w.status : 'none';
+    };
 
     // ── WP-VW-W2 (WEB-c) — the mockup's look ────────────────────────────────────────────────────────────────
     const toMinutes = t => { const m = /^(\d{1,2}):(\d{2})/.exec(String(t || '')); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
@@ -599,8 +645,52 @@
         const out = [];
         if (n.photo && !e.photo) { out.push('photo'); }
         if (n.location && !hasFix(e.location)) { out.push('location'); }
+        // WP-VW-W3E (W3E-WEB-a, S8) — a required QR not read yet: "Missing: QR code" and the start stays off
+        if (qrMode(policy, e.kind) === 'required' && !qrSatisfied('required', e.qr)) { out.push('qr'); }
         return out;
     };
+
+    // ── WP-VW-W3E (W3E-WEB-a) — the institution QR at the start ──────────────────────────────────────────────
+    const QR_MODES = ['optional', 'required'];
+
+    /** The effective QR setting of this start: off without a setting, for a remote visit, or when the tenant says off. */
+    const qrMode = (policy, kind) => {
+        const m = policy && policy.qrMode;
+        return kind === 'remote' || QR_MODES.indexOf(m) < 0 ? 'off' : m;
+    };
+
+    /**
+     * A qr-check answer (§2.10) -> the box: ok (+ the scanned institution, via the parent), wrong (+ its name), invalid
+     * (a bad / revoked code), unverifiable (no signing key), noPrinted (required, the chain has no code: start without a
+     * penalty), idle (nothing scanned yet). The server's wouldRefuse stays the final word at the start.
+     */
+    const qrView = (check, mode) => {
+        const c = check || {};
+        switch (c.status) {
+            case 'ok': return { state: 'ok', accountName: c.accountName || null, viaParent: c.matchedVia === 'parent' };
+            case 'wrong_account': return { state: 'wrong', accountName: c.accountName || null };
+            case 'invalid':
+            case 'revoked': return { state: 'invalid' };
+            case 'unverifiable': return { state: 'unverifiable', refused: !!c.wouldRefuse };
+            case 'not_issued': return { state: mode === 'required' ? 'noPrinted' : 'idle' };
+            case 'not_applicable': return { state: 'off' };
+            default: return { state: 'idle' };
+        }
+    };
+
+    /** "I can't find the code": optional -> continue without; required -> no code in the chain: start, else ask for an exception. */
+    const qrNoCodeState = (mode, check) => (mode !== 'required' ? 'nocodeOpt' : check && check.expectedHasActiveCode === false ? 'noPrinted' : 'nocodeReq');
+
+    /** The required QR lets the start go after a verified code, when the institution has none, or a read code that could
+     * not be pre-checked (the start checks it). Optional / off never block. */
+    const qrSatisfied = (mode, qr) => {
+        if (mode !== 'required') { return true; }
+        const st = qr && qr.state;
+        return st === 'ok' || st === 'noPrinted' || st === 'scanned';
+    };
+
+    /** S7 — a browser is never a verified device: with antiFraudMode = flag the rep is told before starting. */
+    const showDeviceLine = policy => !!policy && policy.antiFraudMode === 'flag';
 
     /** "Start the presentation": nothing missing and no start in flight. The distance is the SERVER's to judge. */
     const canBegin = (policy, ev) => !(ev && ev.busy) && startMissing(policy, ev).length === 0;
@@ -646,6 +736,11 @@
             out.push(['photo', e.photo, e.photoName || 'visit-photo.jpg']);
             if (e.photoCapturedAt) { out.push(['photoCapturedAt', e.photoCapturedAt]); }
         }
+        // WP-VW-W3E — the scanned text as read (never parsed here) + the client's scan instant (informative only)
+        if (e.qr && e.qr.payload && e.qr.state !== 'skipped') {
+            out.push(['qrPayload', e.qr.payload]);
+            if (e.qr.scannedAt) { out.push(['qrScannedAt', e.qr.scannedAt]); }
+        }
         return out;
     };
 
@@ -679,6 +774,9 @@
     ];
     const DISTANCE_PREFIX = 'distance_meters=';
 
+    /** WP-VW-W3E — the QR refusals of a start (StartErr_* keys too; START_CODES stays the W3 list). */
+    const QR_START_CODES = ['visit_qr_required', 'visit_qr_invalid', 'visit_qr_wrong_account', 'visit_qr_revoked', 'visit_qr_signing_unavailable'];
+
     /**
      * A refused start -> { key, code, distanceMeters, hintKey }: the code's text (StartErr_*), the distance a too-far
      * refusal carries ("distance_meters=N"), and for too far the setting's hint. Unknown / network -> UploadFailed /
@@ -686,7 +784,7 @@
      */
     const startError = response => {
         const errors = response && response.body && Array.isArray(response.body.errors) ? response.body.errors : [];
-        const code = errors.find(c => START_CODES.indexOf(c) > -1) || null;
+        const code = errors.find(c => START_CODES.indexOf(c) > -1 || QR_START_CODES.indexOf(c) > -1) || null;
         const line = errors.find(c => typeof c === 'string' && c.indexOf(DISTANCE_PREFIX) === 0);
         const distance = line ? Number(line.slice(DISTANCE_PREFIX.length)) : null;
         if (code) {
@@ -701,14 +799,15 @@
 
     return {
         STATUSES, statusStyle, countdown, showsCountdown, layoutFor, PHONE_MAX, actionsFor, noteState, canSave,
-        saveNotDone, ERROR_CODES, errorKey, errorText, productLabel, contentRoles, filterVisits, loadFilters,
+        saveNotDone, ERROR_CODES, errorKey, errorText, productLabel, contentRoles, noContentReason, journeyBadge, filterVisits, loadFilters,
         saveFilters, FILTER_KEY, addDays, mondayOf, weekWindow, capacity, reopenOk, REOPEN_MIN, lastReportOf, visitKey,
-        eventOf, unplannedBody, endTimeOf, UNPLANNED_MINUTES,
+        eventOf, unplannedBody, endTimeOf, UNPLANNED_MINUTES, UNPLANNED_MAX_PRODUCTS,
         canPlanWeek, PIN_STEP, roundToStep, pinFromDrop, pinsWith, PIN_CODES, pinKey, pinText, pinMoveCode,
-        dragItem, parseDragItem, accountOptions, unplacedRows, sessionVersionOf,
+        dragItem, parseDragItem, accountOptions, unplacedRows, sessionVersionOf, weekStateOfSession,
         compactCard, tinyCard, cardModel, stepMinutes, estimate, monthCell, DIALOG_TABS, dialogTabs, dayHead, LEGEND, productDistribution, alertFor, isPromo,
         minutesSince, clockOf, canStart, visitActions, presentationUrl, reportUrl, evidenceNeeds, startMissing, canBegin, locationView,
         geoErrorStatus, startFields, PHOTO_MAX_EDGE, PHOTO_QUALITY, PHOTO_TYPE, photoSize, cameraConstraints, cameraErrorKey,
-        START_CODES, startError, distanceParts
+        START_CODES, startError, distanceParts,
+        QR_MODES, qrMode, qrView, qrNoCodeState, qrSatisfied, showDeviceLine, QR_START_CODES
     };
 }));

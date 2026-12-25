@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-11-26T12:17:51.277638+00:00",
+  "type": "retrospective provenance addendum; no Parser rerun",
+  "original_report_sha256": "67a353e1b4db6b319f0cb2a728600b8dab51585ea7dcc77c2ecf1ac55f278fc9",
+  "original_report_unchanged": true,
+  "parser_utc": "2026-11-26T12:13:15.5727160Z",
+  "parser_api": "System.Management.Automation.Language.Parser.ParseFile(scriptPath, ref tokens, ref errors)",
+  "literal_exec_command_input": {
+    "cmd": "$scriptPath='C:/Users/epenc/.codex/worktrees/pvg-s86-producer/ERP-vNext-git/docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1'; $reportPath='C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/WORKER-PRODUCER-R4-01/PARSE-WIP-01.json'; if(Test-Path -LiteralPath $reportPath){throw 'Report already exists'}; $parseTokens=$null; $parseIssues=$null; $parsed=[System.Management.Automation.Language.Parser]::ParseFile($scriptPath,[ref]$parseTokens,[ref]$parseIssues); $functions=@($parsed.FindAll({param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst]},$true) | ForEach-Object { @{name=$_.Name; startLine=$_.Extent.StartLineNumber; endLine=$_.Extent.EndLineNumber; startColumn=$_.Extent.StartColumnNumber; endColumn=$_.Extent.EndColumnNumber; sha256=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($_.Extent.Text))).ToLowerInvariant()} }); $report=@{utc=[DateTime]::UtcNow.ToString('o'); engine=$PSVersionTable.PSVersion.ToString(); operation='System.Management.Automation.Language.Parser.ParseFile'; path=$scriptPath; errors=@($parseIssues | ForEach-Object { @{id=$_.ErrorId; message=$_.Message; line=$_.Extent.StartLineNumber}}); error_count=@($parseIssues).Count; function_count=$functions.Count; functions=$functions; producer_executed=$false}; $json=$report | ConvertTo-Json -Depth 8; [IO.File]::WriteAllText($reportPath,$json+[Environment]::NewLine,[Text.UTF8Encoding]::new($false)); \"Parser errors=$(@($parseIssues).Count), functions=$($functions.Count), PS=$($PSVersionTable.PSVersion)\"; if(@($parseIssues).Count -ne 0){exit 1}; $env:GIT_OPTIONAL_LOCKS='0'; git diff --check; git diff --name-only; git diff -- docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1; git hash-object -- docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1",
+    "workdir": "C:/Users/epenc/.codex/worktrees/pvg-s86-producer/ERP-vNext-git",
+    "sandbox_permissions": "require_escalated",
+    "shell": "omitted; tool default PowerShell",
+    "login": "omitted; tool default",
+    "max_output_tokens": 2500
+  },
+  "actual_OS_process_argv_at_parser_time": "unknown; Environment.GetCommandLineArgs was not captured during that invocation; the exact supplied tool cmd above is preserved, not relabeled a measured OS argv",
+  "actual_OS_process_path_at_parser_time": "unknown; not captured by the original Parser report",
+  "host_engine_at_parser_time": "7.6.9 (original JSON)",
+  "retrospective_tool_shell_metadata_observation": {
+    "tool_result_chunk": "5676ef",
+    "path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+    "binary_sha256": "2a6769a3330dc1084d0154bfde7d164ab750ca7f700f313f9d417c1be78b2233",
+    "source": "Get-Process -Id $PID .Path and Get-FileHash, separate later read; no Parser invocation",
+    "limit": "matches pinned PS binary and historical R3 host; not proof of the departed Parser process path/argv"
+  },
+  "actual_outer_tool_exit": 0,
+  "outer_exit_source": "exec_command result chunk6598e2, exit_code0, wall_time1.0914632; combined Parser/report and source-only Git checks",
+  "parser_error_count": 0,
+  "standalone_Parser_process_exit": "not applicable; ParseFile was an in-process API call, not a standalone child",
+  "script_binding": {
+    "path": "C:/Users/epenc/.codex/worktrees/pvg-s86-producer/ERP-vNext-git/docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1",
+    "sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+    "bytes": 104747,
+    "before": {
+      "utc": "2026-11-26T12:12:47.304377+00:00",
+      "source": "immutable WIP creation/read",
+      "sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba"
+    },
+    "after": {
+      "utc": "2026-11-26T12:14:16.023250+00:00",
+      "source": "whole disk=index=immutable WIP comparison",
+      "sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba"
+    },
+    "limit": "bracketing file-byte observations; no simultaneous hash inside ParseFile; no source mutation between them by author"
+  },
+  "source_or_index_or_ref_mutated": false,
+  "Parser_rerun": false,
+  "producer_or_SDK_or_native_executed": false
+}

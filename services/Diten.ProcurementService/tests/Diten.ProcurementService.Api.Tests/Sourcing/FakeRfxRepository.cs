@@ -130,4 +130,56 @@ public sealed class FakeRfxRepository : IRfxRepository
 
     public Task<Bid?> GetBidByIdempotencyKeyAsync(string idempotencyKey, CancellationToken cancellationToken = default)
         => Task.FromResult(ScopedBids().FirstOrDefault(x => x.IdempotencyKey == idempotencyKey));
+
+    // ── MOD-0145 DL-6 — the production order (bid, then RFx) and version conditions; no transaction (no Mongo here) ──
+
+    /// <summary>How many score / award writes reached the store (a refused command must not get here).</summary>
+    public int Writes { get; private set; }
+
+    public Task<BidEvaluationWrite> RecordBidEvaluationAsync(Bid bid, int expectedBidVersion, RfxEvent? rfxToEvaluating, int expectedRfxVersion,
+        CancellationToken cancellationToken = default)
+    {
+        var storedBid = ScopedBids().FirstOrDefault(x => x.Id == bid.Id);
+        if (storedBid is null || storedBid.Version != expectedBidVersion)
+        {
+            return Task.FromResult(BidEvaluationWrite.BidConflict);
+        }
+
+        if (rfxToEvaluating is not null)
+        {
+            var storedRfx = ScopedRfx().FirstOrDefault(x => x.Id == rfxToEvaluating.Id);
+            if (storedRfx is null || storedRfx.Version != expectedRfxVersion)
+            {
+                return Task.FromResult(BidEvaluationWrite.RfxConflict);
+            }
+
+            rfxToEvaluating.Version = expectedRfxVersion + 1;
+            Replace(_rfx, storedRfx, rfxToEvaluating);
+        }
+
+        bid.Version = expectedBidVersion + 1;
+        Replace(_bids, storedBid, bid);
+        Writes++;
+        return Task.FromResult(BidEvaluationWrite.Written);
+    }
+
+    public async Task<bool> AwardAsync(RfxEvent entity, int expectedVersion, CancellationToken cancellationToken = default)
+    {
+        var ok = await UpdateRfxAsync(entity, expectedVersion, cancellationToken);
+        if (ok)
+        {
+            Writes++;
+        }
+
+        return ok;
+    }
+
+    private static void Replace<T>(List<T> store, T existing, T entity) where T : class
+    {
+        if (!ReferenceEquals(existing, entity))
+        {
+            store.Remove(existing);
+            store.Add(entity);
+        }
+    }
 }

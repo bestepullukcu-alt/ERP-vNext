@@ -41,6 +41,8 @@ public sealed class ProductAbbreviationPermissionOnboardingMongoTests(Disposable
                 roles,
                 rolePermissions,
                 new PpmEntitlementPermissionPolicy(),
+                AuthSyncTestAudit.Recorder(database),
+                new AuthAuditService(database),
                 NullLogger<EntitlementPermissionSyncService>.Instance);
 
             foreach (var permission in catalog)
