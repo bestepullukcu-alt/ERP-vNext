@@ -1,10 +1,10 @@
 ---
 status: taslak — mobil ekibe HENÜZ İLETİLMEDİ (biriken notlar)
-updated: 2026-12-08
+updated: 2026-12-25 (yalnız FU09 bölümü, paketten yeniden üretildi)
 audience: mobil ekip (Cihan) — Android, iOS
 sources:
   - MOD-0162-FU06 §11.4 (main, PR #505)
-  - MOD-0155-FU09 "Mobil notu" (dal docs/crm/mod0155-fu09-pack-01 d443f216c, PR #523)
+  - MOD-0155-FU09 "Mobil notu" (dal docs/crm/mod0155-fu09-pack-02, altıncı tur 2026-12-25)
   - MOD-0155-FU10 "Mobil notu" (dal docs/crm/mod0155-fu10-pack-01 6772cac85, PR #522)
 ---
 
@@ -20,8 +20,9 @@ sources:
 |---|---|---|---|
 | 1 | Rapor kodları | İki uygulamanın `feedback.outcomeCode` ve `samples[].itemType` alanına bugün gönderdiği değerlerin listesi | FU09 madde 7 |
 | 2 | Uzaktan ziyaret | `location.status = "remote"` değerini tanıyan **asgari / zorunlu mobil sürüm** numarası — FU09'un CRM dağıtımından ÖNCE yayımlanır | FU09 madde 2 |
-| 3 | Kampanya / segment / şablon alanları | (a) Android, (b) iOS bu alanlar yanıtta hiç yokken ayrıştırma hatası verir mi; (c) `?campaignId=` gönderiliyor mu. Cevap "hata verir" ise asgari sürüm FU10'un CRM dağıtımından ÖNCE | FU10 madde 5–6 |
+| 3 | Kampanya / segment / şablon ve sıklık politikası alanları | (a) Android, (b) iOS bu alanlar yanıtta hiç yokken ayrıştırma hatası verir mi; (c) `?campaignId=` gönderiliyor mu; (d) `frequency` içindeki politika adı, kodu ya da gerekçesi ekranda gösteriliyor mu. Cevap "hata verir" ise asgari sürüm FU10'un CRM dağıtımından ÖNCE | FU10 madde 5–6 |
 | 4 | Doküman eşitleme | Oturumun ilk eşitlemesinin tam liste olması, sayfalı tam eşitlemede silme adayının tekil okumayla teyidi ve DOC-8 kuralının uygulanması | FU06 §11.4 |
+| 5 | Ziyaret türü değişimi | `capture` ve `finish` gövdesinde `kind` gönderiliyor mu; gönderiliyorsa temsilci başladıktan sonra türü değiştirebiliyor mu (kural öneri, sahip teyidi bekliyor) | FU09 madde 10 |
 
 ## 1. Doküman erişimi ve katalog — MOD-0162-FU06 (Faz B)
 
@@ -84,9 +85,11 @@ Mobil ekibe yazılı iletilecek sözleşme (DL-2 kabulünden sonra; metni bu bö
    tabidir: uzaktan başlatılacaksa yaratırken `visitType` olarak `remote-visit`, `phone` ya da `digital-detailing` gönderin;
    türsüz plansız kayıt `kind=remote` ile 409 alır. Cihaz beyanını uzak ziyarette de göndermeye devam edin (kayıt edilir, ret
    sebebi değil). QR ön kontrolü (`qr-check`) başlangıçla aynı cevabı verir.
-2. **Sözleşme ucu ve eski sürümler.** `GET api/crm/visit-execution/contract` yanıtı `locationStatuses` listesini (6 değer)
-   ve `errorCodes`'ta yeni kodu taşır; sabit gömmeyin, buradan okuyun. `location.status = "remote"` saklanır: uzaktan
-   başlatılmış yürütmeyi okuyan her istemci (`start`, `finish`, `by-plan`) bu değeri görür — yöneticinin ya da başka bir
+2. **Sözleşme ucu ve eski sürümler.** `GET api/crm/visit-execution/contract` yanıtı `locationStatuses` listesini (6 değer),
+   uzaktan başlatılabilen türleri `remoteAllowedVisitTypes` (bugün `remote-visit`, `phone`, `digital-detailing`; K-FU09-7)
+   ve `errorCodes`'ta yeni kodu taşır; sabit gömmeyin, buradan okuyun. "Uzaktan" seçeneğini yalnız planın türü bu listede
+   ise gösterin; alan gelmiyorsa (FU09 öncesi sunucu) seçeneği bugünkü gibi gösterin. `location.status = "remote"` saklanır: uzaktan
+   başlatılmış yürütmeyi okuyan her istemci (`start`, `capture`, `finish`, `signature`, `by-plan`) bu değeri görür — yöneticinin ya da başka bir
    cihazın eski sürümü dahil. Kapalı kümeyi uygulamaya gömmüş eski sürüm bilinmeyen değerde çökebilir ya da yanlış durum
    gösterebilir; CRM'de istemci sürümü kapısı YOK (`appVersion` yalnız cihaz kanıtı olarak kaydedilir —
    `VisitExecutionController.cs:63`, `:94-101`), sunucu eski sürüme farklı değer döndürmez. Bu yüzden: (a) bilinmeyen
@@ -116,6 +119,11 @@ Mobil ekibe yazılı iletilecek sözleşme (DL-2 kabulünden sonra; metni bu bö
    `.settings.manage` olmayana adresler `***@alan.com` gelir.
 9. **Hata dizisi.** Kodu konumundan değil biçiminden tanıyın (`^[a-z0-9_]+$`); bu uçlarda sıra `[mesaj, kod]`.
    Tanımadığınız yeni kodu genel hata olarak gösterin.
+10. **Ziyaret başladıktan sonra tür değişimi (öneri — sahip teyidi bekliyor).** **Sizden istenen:** iki uygulama `capture`
+   (`PUT …/visit-execution/{id}/capture`) ve `finish` gövdesinde `kind` gönderiyor mu; gönderiyorsa temsilci başladıktan sonra
+   türü değiştirebiliyor mu? Öneri kabul edilirse `kind` göndermemek ya da başlangıçtakini göndermek her zaman geçerlidir;
+   planın türü `remoteAllowedVisitTypes`'ta değilken `remote`'a geçiş `409 visit_remote_not_allowed`, uzaktan başlatılmış
+   ziyareti `in_person` yapmak `409 visit_kind_change_not_allowed` alır ve o istekteki süre, işaret ve notlar yazılmaz.
 
 ## 3. Temsilci kampanya / oyun görmez — MOD-0155-FU10
 
@@ -124,21 +132,27 @@ Mobil ekibe yazılı iletilecek sözleşme (DL-2 kabulünden sonra; metni bu bö
 1. **Kalkan anahtarlar.** Aşağıdaki anahtarlar yanıttan **tamamen** çıkar (değer `null` olarak değil, anahtar olarak yok):
    - `GET api/crm/planned-visits` → `items[].campaignId`
    - `GET api/crm/planned-visits/{id}` → `campaignId`, `selection.segmentId`, `selection.campaignId`,
-     `selection.strategyTemplateId`, `content.strategyTemplateId`
+     `selection.strategyTemplateId`, `content.strategyTemplateId`, `frequency.selectedPolicyCode`,
+     `frequency.selectedPolicyName`, `frequency.selectionReason`
    - `GET api/crm/visit-plan/sessions/{id}` → `segmentId`, `campaignId`
    `selection` ve `content` nesneleri kalır; öteki alanları (`selectionMode`, `decidedAt`, `decidedBy`; `journeyId`,
    `stageId`, `stageIndex`, `stageCode`, `contentSource`, `isOverridden`, `journeyDisplayName`, `stageDisplayName`,
-   `resolvedAt`) aynen gelir. İçerik yolculuğu ve aşama alanları değişmez.
+   `resolvedAt`) aynen gelir. İçerik yolculuğu ve aşama alanları değişmez. `frequency` nesnesi de kalır
+   (`frequencyStatus`, `selectedFrequencyPolicyId`, `frequencyType`, `requiredVisitCount`, `periodType`, `reasonCodes`,
+   `resolvedAt`); `reasonCodes` içinde `campaign_context_missing` ve `segment_context_missing` artık gelmez. Politika adını
+   gösteriyorsanız yerine durum + ziyaret sayısı + dönemi gösterin. `consent.selectionReason` değişmez.
 2. **Android / iOS DTO'ları.** Bu alanlar DTO'larınızda **nullable ve varsayılanlı** olmalı (ör. Kotlin
    `val campaignId: String? = null`); kotlinx.serialization kullanıyorsanız varsayılan değer şarttır, aksi hâlde anahtar
-   yokken ayrıştırma hata verir. En temizi alanları DTO'dan silmek: 2026-10-08 raporunuza göre yalnız ayrıştırılıyor,
-   gösterilmiyor ve gönderilmiyor (`ANDROID-REPORT-2026-10-08.md:86`).
+   yokken ayrıştırma hata verir. En temizi alanları DTO'dan silmek: 2026-10-08 raporunuza göre üç kimlik yalnız
+   ayrıştırılıyor, gösterilmiyor ve gönderilmiyor (`ANDROID-REPORT-2026-10-08.md:86`); `frequency` alanları için ölçüm yok.
 3. **Liste süzgeci.** `?campaignId=` artık süzmez; gönderilirse yok sayılır (400 değil). `GET api/crm/planned-visits/contract`
-   `supportedFilters` listesinde artık `campaignId` yok.
+   `supportedFilters` listesinde artık `campaignId`, `errorCodes` listesinde `planned_visit_campaign_not_found` yok (ikincisi
+   sahip teyidi bekliyor).
 4. **İstekler.** Oluşturma / güncelleme ve oturum isteklerinde bu üç anahtarı göndermeyin; gönderilirse bugünkü gibi yok
    sayılır (hata yok).
-5. **Sizden istenen teyit (K-FU10-4):** (a) Android'in bugünkü sürümünde bu üç alan nullable ve varsayılanlı mı, yoksa
-   anahtar yokken ayrıştırma hatası mı verir? (b) iOS'ta aynı soru. (c) Uygulamalardan biri `?campaignId=` gönderiyor mu?
+5. **Sizden istenen teyit (K-FU10-4):** (a) Android'in bugünkü sürümünde 1. maddedeki alanlar nullable ve varsayılanlı mı,
+   yoksa anahtar yokken ayrıştırma hatası mı verir? (b) iOS'ta aynı soru. (c) Uygulamalardan biri `?campaignId=` gönderiyor
+   mu? (d) `frequency` içindeki üç alandan birini ekranda gösteriyor musunuz?
    Cevap "hata verir" ise 6. madde uygulanır; sıralamayı birlikte belirleriz.
 6. **Cihazda kalan eski sürümler.** Cevap "hata verir" ise yalnız yeni sürümü yayımlamak yetmez: eski sürüm kurulu kalan
    cihazlar FU10 canlıya alındığı gün liste / ayrıntı / oturum ekranında ayrıştırma hatası alır. Bu yüzden:
