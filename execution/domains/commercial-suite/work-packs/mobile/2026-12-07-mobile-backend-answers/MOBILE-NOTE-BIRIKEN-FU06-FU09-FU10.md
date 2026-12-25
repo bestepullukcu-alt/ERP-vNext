@@ -1,11 +1,11 @@
 ---
 status: taslak — mobil ekibe HENÜZ İLETİLMEDİ (biriken notlar)
-updated: 2026-12-25 (yalnız FU09 bölümü, paketten yeniden üretildi)
+updated: 2026-12-25 (FU09 ve FU10 bölümleri, paketlerden yeniden üretildi)
 audience: mobil ekip (Cihan) — Android, iOS
 sources:
   - MOD-0162-FU06 §11.4 (main, PR #505)
   - MOD-0155-FU09 "Mobil notu" (dal docs/crm/mod0155-fu09-pack-02, altıncı tur 2026-12-25)
-  - MOD-0155-FU10 "Mobil notu" (dal docs/crm/mod0155-fu10-pack-01 6772cac85, PR #522)
+  - MOD-0155-FU10 "Mobil notu" (dal docs/crm/mod0155-fu10-pack-02, 2026-12-25)
 ---
 
 # CRM → mobil: biriken sözleşme notları (Faz B ve Faz C)
@@ -22,7 +22,7 @@ sources:
 | 2 | Uzaktan ziyaret | `location.status = "remote"` değerini tanıyan **asgari / zorunlu mobil sürüm** numarası — FU09'un CRM dağıtımından ÖNCE yayımlanır | FU09 madde 2 |
 | 3 | Kampanya / segment / şablon ve sıklık politikası alanları | (a) Android, (b) iOS bu alanlar yanıtta hiç yokken ayrıştırma hatası verir mi; (c) `?campaignId=` gönderiliyor mu; (d) `frequency` içindeki politika adı, kodu ya da gerekçesi ekranda gösteriliyor mu. Cevap "hata verir" ise asgari sürüm FU10'un CRM dağıtımından ÖNCE | FU10 madde 5–6 |
 | 4 | Doküman eşitleme | Oturumun ilk eşitlemesinin tam liste olması, sayfalı tam eşitlemede silme adayının tekil okumayla teyidi ve DOC-8 kuralının uygulanması | FU06 §11.4 |
-| 5 | Ziyaret türü değişimi | `capture` ve `finish` gövdesinde `kind` gönderiliyor mu; gönderiliyorsa temsilci başladıktan sonra türü değiştirebiliyor mu (kural öneri, sahip teyidi bekliyor) | FU09 madde 10 |
+| 5 | Ziyaret türü değişimi | `capture` ve `finish` gövdesinde `kind` gönderiliyor mu; gönderiliyorsa temsilci başladıktan sonra türü değiştirebiliyor mu (kural: sahip kararı, 2026-12-25) | FU09 madde 10 |
 
 ## 1. Doküman erişimi ve katalog — MOD-0162-FU06 (Faz B)
 
@@ -119,9 +119,9 @@ Mobil ekibe yazılı iletilecek sözleşme (DL-2 kabulünden sonra; metni bu bö
    `.settings.manage` olmayana adresler `***@alan.com` gelir.
 9. **Hata dizisi.** Kodu konumundan değil biçiminden tanıyın (`^[a-z0-9_]+$`); bu uçlarda sıra `[mesaj, kod]`.
    Tanımadığınız yeni kodu genel hata olarak gösterin.
-10. **Ziyaret başladıktan sonra tür değişimi (öneri — sahip teyidi bekliyor).** **Sizden istenen:** iki uygulama `capture`
+10. **Ziyaret başladıktan sonra tür değişimi (sahip kararı, 2026-12-25).** **Sizden istenen:** iki uygulama `capture`
    (`PUT …/visit-execution/{id}/capture`) ve `finish` gövdesinde `kind` gönderiyor mu; gönderiyorsa temsilci başladıktan sonra
-   türü değiştirebiliyor mu? Öneri kabul edilirse `kind` göndermemek ya da başlangıçtakini göndermek her zaman geçerlidir;
+   türü değiştirebiliyor mu? FU09 ile `kind` göndermemek ya da başlangıçtakini göndermek her zaman geçerlidir;
    planın türü `remoteAllowedVisitTypes`'ta değilken `remote`'a geçiş `409 visit_remote_not_allowed`, uzaktan başlatılmış
    ziyareti `in_person` yapmak `409 visit_kind_change_not_allowed` alır ve o istekteki süre, işaret ve notlar yazılmaz.
 
@@ -146,8 +146,7 @@ Mobil ekibe yazılı iletilecek sözleşme (DL-2 kabulünden sonra; metni bu bö
    yokken ayrıştırma hata verir. En temizi alanları DTO'dan silmek: 2026-10-08 raporunuza göre üç kimlik yalnız
    ayrıştırılıyor, gösterilmiyor ve gönderilmiyor (`ANDROID-REPORT-2026-10-08.md:86`); `frequency` alanları için ölçüm yok.
 3. **Liste süzgeci.** `?campaignId=` artık süzmez; gönderilirse yok sayılır (400 değil). `GET api/crm/planned-visits/contract`
-   `supportedFilters` listesinde artık `campaignId`, `errorCodes` listesinde `planned_visit_campaign_not_found` yok (ikincisi
-   sahip teyidi bekliyor).
+   `supportedFilters` listesinde artık `campaignId`, `errorCodes` listesinde `planned_visit_campaign_not_found` yok.
 4. **İstekler.** Oluşturma / güncelleme ve oturum isteklerinde bu üç anahtarı göndermeyin; gönderilirse bugünkü gibi yok
    sayılır (hata yok).
 5. **Sizden istenen teyit (K-FU10-4):** (a) Android'in bugünkü sürümünde 1. maddedeki alanlar nullable ve varsayılanlı mı,
