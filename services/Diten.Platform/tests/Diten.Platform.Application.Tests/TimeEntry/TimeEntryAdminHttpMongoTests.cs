@@ -244,7 +244,11 @@ public sealed class TimeEntryAdminHttpMongoTests : TimeEntryScenario
             new { expectedVersion, timerEnabled, reason = timerEnabled ? "test: legal basis recorded" : null });
 
     private async Task<JsonElement> ListedCompanyAsync()
-        => Assert.Single((await Host.GetAsync(CompanySettings, AdminToken())).Data.EnumerateArray().ToList());
+    {
+        var read = await Host.GetAsync(CompanySettings, AdminToken());
+        Assert.Equal(HttpStatusCode.OK, read.Status);
+        return Assert.Single(read.Data.EnumerateArray().ToList());
+    }
 
     private Task<List<LegalEntityTimeSetting>> CompanyRowsAsync(Guid? tenant = null)
         => Collection<LegalEntityTimeSetting>(PlatformCollections.TimeEntryLegalEntitySettings)
@@ -253,8 +257,9 @@ public sealed class TimeEntryAdminHttpMongoTests : TimeEntryScenario
     private static void AssertZone(string? expected, JsonElement company)
         => Assert.Equal(expected, company.GetProperty("timeZoneId").GetString());
 
+    // Every one of these is a string on the wire, so a value that should not be there is shown in the failure.
     private static void AssertNull(JsonElement company, string property)
-        => Assert.Equal(JsonValueKind.Null, company.GetProperty(property).ValueKind);
+        => Assert.Null(company.GetProperty(property).GetString());
 
     [Fact]
     public async Task A_company_time_zone_is_saved_read_back_and_removed_by_null()
@@ -431,6 +436,8 @@ public sealed class TimeEntryAdminHttpMongoTests : TimeEntryScenario
             Assert.Equal((object)LegalEntity, entry.Metadata["legalEntityId"]);
             Assert.Equal((object)PoolAdmin, entry.Metadata["changedByUserId"]);
         });
+        // The keys are there even when the value is "no zone": a missing old value is not the same as an empty one.
+        Assert.All(entries, entry => Assert.True(entry.Metadata.ContainsKey("previousTimeZoneId"), "previousTimeZoneId"));
         Assert.Equal(
             [(null, "Europe/Madrid"), ("Europe/Madrid", "Atlantic/Canary"), ("Atlantic/Canary", null)],
             entries.Select(e => ((string?)e.Metadata["previousTimeZoneId"], (string?)e.Metadata["timeZoneId"])).ToArray());
