@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using Diten.Platform.Application.Common;
 using Diten.Platform.Application.Contracts;
@@ -156,6 +157,8 @@ public sealed class MeetingMailTimeTests
     [InlineData("Europe/Madrid", 7, "2027-07-12 13:00 (Europe/Madrid, UTC+02:00)")]
     [InlineData("America/New_York", 1, "2027-01-12 06:00 (America/New_York, UTC-05:00)")]
     [InlineData("America/New_York", 7, "2027-07-12 07:00 (America/New_York, UTC-04:00)")]
+    [InlineData("Asia/Kolkata", 1, "2027-01-12 16:30 (Asia/Kolkata, UTC+05:30)")]
+    [InlineData("America/St_Johns", 1, "2027-01-12 07:30 (America/St_Johns, UTC-03:30)")]
     public async Task S29_2_the_offset_is_the_one_of_the_meetings_own_day(string zone, int month, string expected)
     {
         var harness = new Harness(Zone(zone));
@@ -335,5 +338,79 @@ public sealed class MeetingMailTimeTests
         Assert.Equal(tenantB, fromB.TenantId);
         Assert.Single(inTenantA.Provider.Calls);
         Assert.Single(inTenantB.Provider.Calls);
+    }
+
+    [Fact]
+    public async Task S29_3_a_provider_that_times_out_while_the_request_is_live_does_not_stop_the_mail()
+    {
+        var harness = new Harness(Zone("Europe/Istanbul"));
+        harness.Provider.Failure = new TaskCanceledException("zone read timed out");
+        var meeting = MakeMeeting();
+        var position = harness.Logs.Position;
+        using var live = new CancellationTokenSource();
+
+        var result = await harness.Mailer.SendInviteAsync(meeting, TypeName, [Attendee(meeting, Invitee)], Actor, live.Token);
+
+        Assert.True(result.Sent);
+        Assert.Equal("2027-01-12 11:00 (UTC, UTC+00:00)", Variable(Assert.Single(harness.Adapter.Requests), "StartAt"));
+        Assert.Equal(1, harness.Logs.Position - position);
+        var line = harness.Logs.Since(position);
+        Assert.Contains("meeting.invite.zone_unreadable", line);
+        Assert.Contains("ExceptionType=TaskCanceledException", line);
+    }
+
+    [Fact]
+    public async Task S29_1_a_start_given_with_an_offset_is_the_same_instant_in_the_mail_and_the_calendar_file()
+    {
+        var harness = new Harness(Zone("Europe/Istanbul"));
+        var start = new DateTimeOffset(2027, 1, 12, 14, 0, 0, TimeSpan.FromHours(3));
+
+        var request = await SendOneAsync(harness, "invite", MakeMeeting(start));
+
+        Assert.Equal("2027-01-12 14:00 (Europe/Istanbul, UTC+03:00)", Variable(request, "StartAt"));
+        Assert.Equal("2027-01-12 15:00 (Europe/Istanbul, UTC+03:00)", Variable(request, "EndAt"));
+        Assert.Contains("DTSTART:20270112T110000Z\r\n", Calendar(request));
+        Assert.Contains("DTEND:20270112T120000Z\r\n", Calendar(request));
+    }
+
+    [Theory]
+    [InlineData("nobody-invited")]
+    [InlineData("removed-themself")]
+    public async Task S29_1_an_operation_with_nobody_to_tell_reads_no_zone(string operation)
+    {
+        var harness = new Harness(Zone("Europe/Istanbul"));
+        harness.Provider.Failure = new InvalidOperationException("zone store down");   // a read would leave a line
+        var meeting = MakeMeeting();
+        var position = harness.Logs.Position;
+
+        var result = operation == "nobody-invited"
+            ? await harness.Mailer.SendInviteAsync(meeting, TypeName, [], Actor)
+            : await harness.Mailer.SendRemovedAsync(meeting, TypeName, Attendee(meeting, Invitee), Invitee);
+
+        Assert.Equal(MeetingInviteDeliveryResult.NoRecipients, result);
+        Assert.Empty(harness.Adapter.Requests);
+        Assert.Empty(harness.Provider.Calls);
+        Assert.Equal(position, harness.Logs.Position);
+    }
+
+    [Fact]
+    public async Task S29_7_the_times_are_written_the_same_under_another_culture()
+    {
+        var previous = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("ar-SA");
+            Assert.NotEqual("2027", JanuaryStart.ToString("yyyy"));   // this culture does write another year
+            var harness = new Harness(Zone("Europe/Istanbul"));
+
+            var request = await SendOneAsync(harness, "invite", MakeMeeting());
+
+            Assert.Equal("2027-01-12 14:00 (Europe/Istanbul, UTC+03:00)", Variable(request, "StartAt"));
+            Assert.Equal("2027-01-12 15:00 (Europe/Istanbul, UTC+03:00)", Variable(request, "EndAt"));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = previous;
+        }
     }
 }
