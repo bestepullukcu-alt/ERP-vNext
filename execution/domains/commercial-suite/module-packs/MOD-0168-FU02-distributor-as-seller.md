@@ -12,12 +12,12 @@ golden_reference: compact
 data_mode: server
 screens: PreOrders (form + ayrıntı + onay + belge, mevcut) · PreOrderSettings (mevcut)
 entity_base: EntityBase (yeni entity yok; `PreOrder` ve `PreOrderSettings`'e eklemeli alan)
-status: draft
+status: ready-for-dev
 runtime_code_allowed: false
 owner: module-pack-author
 branch: feature/crm/mod-0168-fu02-distributor-as-seller
 started: 2026-12-25
-target: TBD (CT-APR-02 + ready-for-dev + CT-APR-01 sonrası)
+target: TBD (CT-APR-01 onay satırı ve kod izni sonrası)
 form_field_count: 1
 decision_ids: [K-DF-3, K-DF-4, K-DS-1, K-DS-2, K-DS-3, K-DS-4, K-DS-5, S-W, S-X, S-Y, S-CC, Y-4, Y-5, Y-6, Y-7, Y-8, Y-9]
 predecessor: MOD-0168 · MOD-0168-FU01 (main'de, b0b6c0e02)
@@ -35,8 +35,8 @@ dependencies:
 
 # MOD-0168-FU02 — Siparişte satan taraf: distribütör
 
-> **TASLAK — kod izni vermez.** Sıra: CT-APR-02 bağımsız inceleme → `ready-for-dev` sahip kararı → aynı SHA'ya CT-APR-01
-> onay satırı → kod.
+> **`ready-for-dev` — onay satırı bekler; tek başına kod izni vermez.** Sıra: bu sürümün CT-APR-02 incelemesi → aynı SHA'ya CT-APR-01 onay
+> satırı → sahibin ayrı kod izni → kod. `runtime_code_allowed: false` bunu söyler; onaydan sonra künye değişmez.
 >
 > **Ne getirir:** eczaneye satan taraf distribütördür. Sipariş bunu kaydeder, fiyatı onun son geçerli listesinden alır; depo
 > belgesi ve e-posta satıcı, alıcı ve bizim şirketimizi doğru rollerle gösterir. Temsilci satan şirket seçmez; kendi
@@ -46,6 +46,9 @@ dependencies:
 >
 > **Kod kanıtı:** `dosya:satır` atıfları `origin/main` 911ed3a72'den ölçüldü, 2026-12-25; bbcf42ba2'ye kadar atıf yapılan kod değişmedi. Ölçülmeyen
 > yerde "ölçülmedi" yazar.
+>
+> **Revizyon 9 (2026-12-26):** künye `ready-for-dev` oldu (sahip kararı: «geçir»). Kural, alan, dilim ve ölçüt değişmedi. Tur 4 (KOŞULLU, engel yok) incelemesinden kalan
+> bulgular karar kaydının "Kodlama notları" bölümünde **zorunlu ek ölçüttür**: 0168-FU02 F-29, F-30, F-31, F-32.
 >
 > **Revizyon 8 (2026-12-25):** bağımsız inceleme tur 3'ün 4 bulgusu işlendi (`docs/records/reviews/MOD-0168-FU02/2026-12-25-bd66da12.md`; tablo
 > §18'de). Başlıca değişiklikler: tanınmayan şirket ülkesi 422 alır ve boş ülke kümesi hiçbir zaman süzgeçsiz okuma değildir; depo ve eczane için tek
@@ -573,7 +576,8 @@ Mevcut `PreOrder*Tests.cs` beklentileri `own-list` ile değişmeden yeşil kalı
 - [x] K-DS-1, K-DS-5 ve Y-8 ek sahip onayıyla işlendi (karar kaydı, Onuncu tur).
 - [x] S-CC sahip onayıyla işlendi (karar kaydı, On birinci tur). Sahip yanıtı bekleyen dilim yok.
 - [ ] CT-APR-02 bağımsız inceleme (tur 1: KOŞULLU, 19 bulgu; tur 2: KOŞULLU, 9 bulgu; tur 3: KOŞULLU, 4 bulgu revizyon 8'de işlendi; tur 4 bekliyor).
-- [ ] `ready-for-dev` sahip kararı ve aynı SHA'ya CT-APR-01 onay satırı.
+- [x] `ready-for-dev` sahip kararı (2026-12-26, karar kaydı).
+- [ ] Aynı SHA'ya CT-APR-01 onay satırı.
 - [x] Kayıt defteri satırı var.
 
 ### Kararlar

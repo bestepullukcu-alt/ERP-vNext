@@ -9,7 +9,7 @@ decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, 
 # RC-4 ve RC-5 — distribütör fiyatı, satan taraf ve iskonto kuralı: ortak karar kaydı (2026-12-25)
 
 > **Karar sahibi:** commercial-suite sahibi (Beste, K2). Sorular paket yazımında çıkarıldı; her birinde CT önerisi vardı.
-> **Sınır:** Bu kayıt push, PR, birleştirme, kod ya da dağıtım izni değildir; `ready-for-dev` kararı da değildir.
+> **Sınır:** Bu kayıt push, PR, birleştirme, kod ya da dağıtım izni değildir. `ready-for-dev` kararı 2026-12-26'da verildi (RFD-1).
 
 ## Kaynak
 
@@ -173,6 +173,14 @@ S-X ek, aşağıdaki "Liste sırası" CT kararını doğrular; FU04 ve FU05 pake
 S-BB'nin sonucu sahibe aynı gün ayrıca bildirildi: sınır içindeki siparişlerin onaysız gittiği şirkette, iskonto sınırı daha geniş depoyla verilen sipariş
 kimseye sorulmadan gider. Sahip değişiklik istemedi.
 
+### On ikinci tur
+
+CT, dört paketin "geliştirmeye hazır" durumuna geçmesini ayrı bir soru olarak sordu (2026-12-26).
+
+| Kimlik | Soru | Sahip sözü | Pakette |
+|---|---|---|---|
+| RFD-1 | "Dört distribütör paketini 'geliştirmeye hazır' durumuna geçireyim mi?" (soruda: son kısa inceleme, sonra Ali'nin onayı; kod yine ayrı onayla başlar) | «geçir» | FU03, FU04, FU05, 0168-FU02 künyesi |
+
 ### CT uygulama kararları (revizyon 7, sahip sözüne dayanır)
 
 - **Liste sırası (S-X, K-DF-3, Y-3):** depo ve satan arasında önce güncel, yoksa süresi dolmuş son liste; ana distribütörün listesi yalnız ikisinin de hiç
@@ -187,7 +195,8 @@ kimseye sorulmadan gider. Sahip değişiklik istemedi.
 ### Kodlama notları (CT kararı; tur 4 ve tur 5 bulguları, paketler değişmeden)
 
 FU03 rev 8 (`4eeeb3a5`, UYGUN), FU04 rev 9 (`33efdffb`, UYGUN), 0168-FU02 rev 8 (`e0c81e83`, KOŞULLU, engel yok)
-ve FU05 rev 9 (`6155b936`, KOŞULLU, engel yok) içerik için yeni sürüm almaz. Aşağıdakiler ilgili dilimin kod isteminde
+ve FU05 rev 9 (`6155b936`, KOŞULLU, engel yok) içerik için yeni sürüm almaz; `ready-for-dev` sürümleri (FU03 rev 9, FU04 rev 10,
+FU05 rev 10, 0168-FU02 rev 9) yalnız künyeyi değiştirir ve bu bölüme bağlanır. Aşağıdakiler ilgili dilimin kod isteminde
 **zorunlu ek ölçüttür**; dilimin kod incelemesi bunları da ölçer ve inceleme kaydındaki satırı kapatır.
 
 | Bulgu | Dilim | Koda yazılacak |

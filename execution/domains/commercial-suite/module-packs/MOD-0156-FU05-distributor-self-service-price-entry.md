@@ -12,12 +12,12 @@ golden_reference: compact
 data_mode: server
 screens: DistributorPortal (distribütör, yeni) · PriceLists (mevcut; "geri al" ve süzgeç)
 entity_base: EntityBase
-status: draft
+status: ready-for-dev
 runtime_code_allowed: false
 owner: module-pack-author
 branch: feature/crm/mod-0156-fu05-distributor-price-entry
 started: 2026-12-25
-target: TBD (CT-APR-02 + ready-for-dev + CT-APR-01 sonrası)
+target: TBD (CT-APR-01 onay satırı ve kod izni sonrası)
 form_field_count: 10
 decision_ids: [K-DF-1, K-DF-6, K-DF-8, S-U, S-V, S-W, S-X, S-Z, S-AA, S-AA ek]
 predecessor: MOD-0156 (fiyat listesi) · MOD-0156-FU04 DL-1 (listenin sahibi, `EntryOrigin`)
@@ -37,8 +37,8 @@ dependencies:
 
 # MOD-0156-FU05 — Distribütörün kendi fiyatını girmesi
 
-> **TASLAK — kod izni vermez.** Sıra: CT-APR-02 bağımsız inceleme → `ready-for-dev` sahip kararı → aynı SHA'ya CT-APR-01
-> onay satırı → kod. **Risk: yüksek** (şirket dışı kullanıcı, kiracı ve satır yalıtımı, Gateway).
+> **`ready-for-dev` — onay satırı bekler; tek başına kod izni vermez.** Sıra: bu sürümün CT-APR-02 incelemesi → aynı SHA'ya CT-APR-01 onay
+> satırı → sahibin ayrı kod izni → kod. `runtime_code_allowed: false` bunu söyler; onaydan sonra künye değişmez. **Risk: yüksek** (şirket dışı kullanıcı, kiracı ve satır yalıtımı, Gateway).
 >
 > **Ne getirir:** distribütör kendi fiyatını ekrandan ya da Excel'le girer ve **kendisi yayımlar**. Bizden kimse onaylamaz; otomatik
 > denetimden geçmeyen liste yayımlanmaz. Yalnız kendi listelerini görür ve yazar. Hatalı listeyi kendisi ya da bizim ekip geri alır.
@@ -50,6 +50,9 @@ dependencies:
 >
 > **Kod kanıtı:** `dosya:satır` atıfları `origin/main` 911ed3a72'den ölçüldü, 2026-12-25; bbcf42ba2'ye kadar atıf yapılan kod değişmedi. Ölçülmeyen
 > yerde "ölçülmedi" yazar.
+>
+> **Revizyon 10 (2026-12-26):** künye `ready-for-dev` oldu (sahip kararı: «geçir»). Kural, alan, dilim ve ölçüt değişmedi. Tur 5 (KOŞULLU, engel yok) incelemesinden kalan
+> bulgular karar kaydının "Kodlama notları" bölümünde **zorunlu ek ölçüttür**: FU05 tur 5 F-1, F-2, F-3, F-4.
 >
 > **Revizyon 9 (2026-12-25):** bağımsız inceleme tur 4'ün 9 bulgusu işlendi (`docs/records/reviews/MOD-0156-FU05/2026-12-25-9738f6c0.md`; tablo
 > §18'de). Başlıca değişiklikler: kopan yayımın onarımı onayları taslaktan okur ve tek kayıt bırakır; geri dönüş betiği dilim parametresi alır; dosyadan gelen
@@ -951,7 +954,8 @@ DL-5 ve DL-6 ayrıca iki ayrı distribütör hesabı ve gerçek servis belirteci
 - [ ] Açık soruların yanıtları (dilim bazında; DL-1 beklemez, S-B'nin belirteç alan adları onun bilinen riskidir, §7.1).
 - [ ] MOD-0360 ve MOD-0033 takip paketleri açıldı ve onaylandı; MOD-0290-FU08 izin satırı (DL-5 öncesi).
 - [ ] CT-APR-02 bağımsız inceleme (tur 1: UYGUN DEĞİL, 22 bulgu; tur 2: KOŞULLU, 14 bulgu; tur 3: KOŞULLU, 10 bulgu; tur 4: KOŞULLU, 9 bulgu revizyon 9'da işlendi; tur 5 bekliyor).
-- [ ] `ready-for-dev` sahip kararı ve aynı SHA'ya CT-APR-01 onay satırı.
+- [x] `ready-for-dev` sahip kararı (2026-12-26, karar kaydı).
+- [ ] Aynı SHA'ya CT-APR-01 onay satırı.
 - [x] Kayıt defteri satırı var (`module-id-registry.md:311`).
 
 ### Kararlar

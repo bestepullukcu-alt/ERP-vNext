@@ -12,12 +12,12 @@ golden_reference: compact
 data_mode: server
 screens: PricingRules (liste + form + ayrıntı, mevcut) · Pricing/Trial (mevcut)
 entity_base: EntityBase (yeni entity yok; `PricingRule` ve `PreOrder`'a eklemeli alan)
-status: draft
+status: ready-for-dev
 runtime_code_allowed: false
 owner: module-pack-author
 branch: feature/crm/mod-0156-fu03-destination-country-rules
 started: 2026-12-25
-target: TBD (CT-APR-02 + ready-for-dev + CT-APR-01 sonrası)
+target: TBD (CT-APR-01 onay satırı ve kod izni sonrası)
 form_field_count: 16
 decision_ids: [K-HU-1, K-HU-2, K-HU-3, K-HU-4, K-HU-5, K-DF-4, S-W, S-X, S-BB, S-DD, Y-1, Y-2, Y-10, Y-10 ek]
 predecessor: MOD-0156 (kural, onay, değerlendirme) · MOD-0168-FU01 (main'de, b0b6c0e02)
@@ -34,8 +34,8 @@ dependencies:
 
 # MOD-0156-FU03 — İskonto ve MF kuralında varış ülkesi ve distribütör
 
-> **TASLAK — kod izni vermez.** Sıra: CT-APR-02 bağımsız inceleme → `ready-for-dev` sahip kararı → aynı SHA'ya CT-APR-01
-> onay satırı → kod.
+> **`ready-for-dev` — onay satırı bekler; tek başına kod izni vermez.** Sıra: bu sürümün CT-APR-02 incelemesi → aynı SHA'ya CT-APR-01 onay
+> satırı → sahibin ayrı kod izni → kod. `runtime_code_allowed: false` bunu söyler; onaydan sonra künye değişmez.
 >
 > **Ne getirir:** iskonto / MF kuralı isteğe bağlı bir varış ülkesi ve isteğe bağlı bir distribütör taşır. Aynı üründe
 > distribütöre özel kural ülke kuralını, ülke kuralı genel kuralı yener; ikisi de boş kural bugünkü gibi her yerde geçerlidir.
@@ -45,6 +45,9 @@ dependencies:
 >
 > **Kod kanıtı:** bütün `dosya:satır` atıfları `origin/main` 911ed3a72'den ölçüldü, 2026-12-25; bbcf42ba2'ye kadar atıf yapılan kod değişmedi.
 > Ölçülmeyen yerde "ölçülmedi" yazar.
+>
+> **Revizyon 9 (2026-12-26):** künye `ready-for-dev` oldu (sahip kararı: «geçir»). Kural, alan, dilim ve ölçüt değişmedi. Tur 4 (UYGUN) incelemesinden kalan
+> bulgular karar kaydının "Kodlama notları" bölümünde **zorunlu ek ölçüttür**: FU03 F-1, F-2.
 >
 > **Revizyon 8 (2026-12-25):** bağımsız inceleme tur 3'ün 3 bulgusu işlendi (`docs/records/reviews/MOD-0156-FU03/2026-12-25-9d848021.md`; tablo
 > §18'de). Başlıca değişiklikler: eczanesiz önizleme ülke kuralını bildirir (`pharmacy-required`); kural deneme yalnız kural seçimini gösterir ve eksik
@@ -521,7 +524,8 @@ Gateway değişikliği **gereksiz**: `/api/commercial/pricing-rules` ve `/api/co
 - [x] K-HU-2, K-HU-3, K-HU-5 ve Y-10 ek sahip onayıyla işlendi (karar kaydı, Onuncu tur).
 - [x] S-BB ve S-DD sahip onayıyla işlendi (karar kaydı, On birinci tur). Sahip yanıtı bekleyen dilim yok.
 - [ ] CT-APR-02 bağımsız inceleme (tur 1: UYGUN DEĞİL, 18 bulgu; tur 2: KOŞULLU, 10 bulgu; tur 3: KOŞULLU, 3 bulgu revizyon 8'de işlendi; tur 4 bekliyor).
-- [ ] `ready-for-dev` sahip kararı ve aynı SHA'ya CT-APR-01 onay satırı.
+- [x] `ready-for-dev` sahip kararı (2026-12-26, karar kaydı).
+- [ ] Aynı SHA'ya CT-APR-01 onay satırı.
 - [x] Kayıt defteri satırı var.
 
 ### Kararlar

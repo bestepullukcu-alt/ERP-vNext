@@ -12,12 +12,12 @@ golden_reference: compact
 data_mode: server
 screens: PriceLists (liste + form + ayrıntı + içe aktarma, mevcut)
 entity_base: EntityBase (tek yeni entity: `DistributorSkuCode`, DL-3; `PriceList` ve `PriceListImport`'a eklemeli alan)
-status: draft
+status: ready-for-dev
 runtime_code_allowed: false
 owner: module-pack-author
 branch: feature/crm/mod-0156-fu04-distributor-price-lists
 started: 2026-12-25
-target: TBD (CT-APR-02 + ready-for-dev + CT-APR-01 sonrası)
+target: TBD (CT-APR-01 onay satırı ve kod izni sonrası)
 form_field_count: 7
 decision_ids: [K-DF-1, K-DF-2, K-DF-3, K-DF-4, K-DF-5, K-DF-6, K-DF-7, K-DF-8, Y-3, S-L, S-V, S-W, S-X, S-X ek, S-Z]
 predecessor: MOD-0156 (fiyat listesi, içe aktarma, onay, değerlendirme)
@@ -33,8 +33,8 @@ dependencies:
 
 # MOD-0156-FU04 — Distribütör ve depo fiyat listeleri
 
-> **TASLAK — kod izni vermez.** Sıra: CT-APR-02 bağımsız inceleme → `ready-for-dev` sahip kararı → aynı SHA'ya CT-APR-01
-> onay satırı → kod.
+> **`ready-for-dev` — onay satırı bekler; tek başına kod izni vermez.** Sıra: bu sürümün CT-APR-02 incelemesi → aynı SHA'ya CT-APR-01 onay
+> satırı → sahibin ayrı kod izni → kod. `runtime_code_allowed: false` bunu söyler; onaydan sonra künye değişmez.
 >
 > **Ne getirir:** bir fiyat listesi artık bir distribütörün ya da onun bir deposunun olabilir; Excel'den ya da ekrandan elle
 > girilir. Yenisi yayımlanana dek distribütörün son geçerli listesi kullanılır. Şirketimizin kendi listesi ayrı yaşamaya
@@ -44,6 +44,9 @@ dependencies:
 >
 > **Kod kanıtı:** `dosya:satır` atıfları `origin/main` 911ed3a72'den ölçüldü, 2026-12-25; bbcf42ba2'ye kadar atıf yapılan kod değişmedi. Ölçülmeyen
 > yerde "ölçülmedi" yazar.
+>
+> **Revizyon 10 (2026-12-26):** künye `ready-for-dev` oldu (sahip kararı: «geçir»). Kural, alan, dilim ve ölçüt değişmedi. Tur 5 (UYGUN) incelemesinden kalan
+> bulgular karar kaydının "Kodlama notları" bölümünde **zorunlu ek ölçüttür**: FU04 tur 5 F-1; ayrıca FU03 F-2 (503 kodu).
 >
 > **Revizyon 9 (2026-12-25):** bağımsız inceleme tur 4'ün 7 bulgusu işlendi (`docs/records/reviews/MOD-0156-FU04/2026-12-25-78df81b6.md`; tablo
 > §18'de). Başlıca değişiklikler: aynı anda iki gönderimi kapatan ortak düzeltme DL-1'in ön koşuludur; onayda geri çevrilen her liste 409 döner;
@@ -656,7 +659,8 @@ yeni parametre için derleme düzeltmesi). Web için `verify_datatable_page.py`.
 - [x] S-W (K-DF-4 bununla kapandı), S-X ve S-Z sahip onayıyla işlendi (karar kaydı, Dokuzuncu tur).
 - [x] K-DF-2, K-DF-5, K-DF-7 ve S-V (karar kaydı, Onuncu tur) ile S-X ek (On birinci tur) sahip onayıyla işlendi. Sahip yanıtı bekleyen dilim yok.
 - [ ] CT-APR-02 bağımsız inceleme (tur 1: UYGUN DEĞİL, 16 bulgu; tur 2: KOŞULLU, 10 bulgu; tur 3: KOŞULLU, 5 bulgu; tur 4: KOŞULLU, 7 bulgu revizyon 9'da işlendi; tur 5 bekliyor).
-- [ ] `ready-for-dev` sahip kararı ve aynı SHA'ya CT-APR-01 onay satırı.
+- [x] `ready-for-dev` sahip kararı (2026-12-26, karar kaydı).
+- [ ] Aynı SHA'ya CT-APR-01 onay satırı.
 - [x] Kayıt defteri satırı var.
 
 ### Kararlar
