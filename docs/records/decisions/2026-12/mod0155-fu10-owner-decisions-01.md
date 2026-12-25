@@ -1,12 +1,12 @@
 ---
-status: kayıt — sahip kararları alındı (Beste, 2026-12-08); bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-08
+status: kayıt — sahip kararları alındı (Beste, 2026-12-08 ve 2026-12-25); bu belge yeni karar vermez, alınmış kararları kayda geçirir
+decided: 2026-12-08 (K-FU10-1…10), 2026-12-25 (K-FU10-11…12)
 module: MOD-0155
-work_packages: MOD-0155-FU10 (Rep Visit Provenance Gate — temsilci kampanya / oyun kökenini görmez) — yazılacak taslak paket
-decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur), K-FU10-9…K-FU10-10 (kapalı, üçüncü tur) — hepsi 2026-12-08
+work_packages: MOD-0155-FU10 (Rep Visit Provenance Gate — temsilci kampanya / oyun kökenini görmez) — taslak paket
+decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur), K-FU10-9…K-FU10-10 (kapalı, üçüncü tur) — 2026-12-08; K-FU10-11…K-FU10-12 (kapalı, dördüncü tur) — 2026-12-25
 ---
 
-# MOD-0155-FU10 — sahip kararları (2026-12-08)
+# MOD-0155-FU10 — sahip kararları (2026-12-08, 2026-12-25)
 
 > **Karar sahibi:** commercial-suite sahibi (Beste, K2). Sahip kararı koordinatör (CT) üzerinden iletildi: "hepsi önerin
 > gibi" (2026-12-08).
@@ -54,6 +54,16 @@ kararı istedi; F-2, F-3, F-5, F-6 paket yazarına / CT'ye düşer ("diğerleri 
 |---|---|---|
 | K-FU10-9 (F-1) | Temsilcinin taşıdığı `crm.knowledge.read` ile açılan `GET api/crm/knowledge/contents` (liste ve ayrıntı) `CampaignId` / `SegmentId` döndürüyor ve `?campaignId=` süzgecini kabul ediyor. Aynı okuma Knowledge yönetim formunda (`Views/CRM/Knowledge/_Form.cshtml`, `Details.cshtml`) kullanılıyor; "herkes için çıkar" yazar formunu bozar | **B: FU10 kapsamı dışında; ayrı MOD-0162 takip paketi.** Kural: çağıran `crm.knowledge.manage` taşımıyorsa iki alan Knowledge içerik yanıtlarından çıkar ve `campaignId` süzgeci yok sayılır; yazar alanları görmeye devam eder. FU10 §2'ye gerekçeli kapsam dışı satırı ve §20 takip maddesi yazılır. Açık bugün de mevcut (FU10'un yarattığı değil); takip paketi FU10'dan hemen sonra yazılır |
 | K-FU10-10 (F-4) | Aynı katmandaki onaylı FU01'in maddelerini FU10'un geçersiz kılma usulü | FU10 §1.1 tablosuna eksik FU01 yerleri eklenir (frontmatter `form_field_count` :20, SoR satırı :137, "18 > 8" :684, `_Form` "18 alan" :703). **Kural:** FU10 `ready-for-dev` olduğu commit'te FU01'e tek satırlık geri işaret notu konur ("§1.1'deki maddeler MOD-0155-FU10 ile geçersiz — sahip onayı, tarih"); FU01'in öteki maddeleri ve onayı değişmez |
+
+## Dördüncü tur — bağımsız inceleme tur 2 sonrası (Beste, 2026-12-25)
+
+Kaynak: CT-APR-02 inceleme kaydı `docs/records/reviews/MOD-0155-FU10/2026-12-25-5020aa12.md` (KOŞULLU) — F-1 ve F-2 sahip
+kararı istedi.
+
+| Kimlik | Karar |
+|---|---|
+| K-FU10-11 (F-2) | Segment adı temsilciye yalnız bilgi rozeti olarak döner (`SegmentBadges`, `WorkspaceVisitDto.Badges`); K-4 teyit edildi. Temsilci segment kimliğini görmez, segment seçmez ve segmentle süzmez. |
+| K-FU10-12 (F-1) | `GET api/crm/planned-visits/{id}` yanıtının `frequency` bloğundan `selectedPolicyCode`, `selectedPolicyName` ve `selectionReason` herkes için çıkar; `reasonCodes` içinden `campaign_context_missing` ve `segment_context_missing` süzülür. Sıklık durumu, politika kimliği, sıklık türü, ziyaret sayısı, dönem, öteki neden kodları ve çözüm zamanı kalır. Saklanan veri değişmez. |
 
 ## Kapının bağlayıcılığı
 
