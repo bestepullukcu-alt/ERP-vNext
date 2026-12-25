@@ -11,7 +11,9 @@
  *   draftOf(prefill)                   the editable body (every list / object present; OffLabelRequest never sent)
  *   seedRows(pharmacy, gskus, ids)     one stock + one sales row per GSKU of a plan product (existing rows kept)
  *   missing(body, ctx)                 the server's pharmacy completeness: AE (+ note), met role, visit kind, every stock
- *                                      row's level, every sales row's TREND (boxes / month optional), competitor or none
+ *                                      row's level, every sales row's TREND (boxes / month and the stock quantity
+ *                                      optional), competitor or none
+ *   boxesOf / stockQtyOf(text)         an optional whole number 0..100000 → { value, error } (W4-FIX-f: the stock boxes)
  *   proposalErrors(name, company)      a "not in the list" competitor needs a name and a company (≤ 200)
  *   toggleCompetitor / addProposal     the competitor chips; a proposal is { competitorProductId: null, proposed: true }
  *   requestBody(id, body, version)     the draft / submit body; amendBody(reason, …) the reasoned correction
@@ -48,6 +50,7 @@
     const MAX_NOTE = 4000;
     const MAX_REASON = 500;
     const MAX_BOXES = 100000;
+    const MAX_STOCK_QUANTITY = 100000; // W4-FIX-f — VisitReportV2Limits.MaxStockQuantity
     const MAX_REQUESTS = 50;
 
     const clone = v => JSON.parse(JSON.stringify(v == null ? null : v));
@@ -104,7 +107,7 @@
                 metRoleCode: g.metRoleCode || null, generalNote: g.generalNote || ''
             },
             pharmacy: {
-                stock: arr(p.stock).map(r => ({ gskuId: r.gskuId, levelCode: r.levelCode || null, nearExpiry: !!r.nearExpiry, returnIssue: !!r.returnIssue })),
+                stock: arr(p.stock).map(r => ({ gskuId: r.gskuId, levelCode: r.levelCode || null, nearExpiry: !!r.nearExpiry, returnIssue: !!r.returnIssue, quantity: r.quantity == null ? null : r.quantity })),
                 shelf: { positionCode: shelf.positionCode || null, materialStand: !!shelf.materialStand, photoEvidenceId: shelf.photoEvidenceId || null },
                 sales: arr(p.sales).map(r => ({ gskuId: r.gskuId, trendCode: r.trendCode || null, boxesPerMonth: r.boxesPerMonth == null ? null : r.boxesPerMonth })),
                 competitors: arr(p.competitors).map(c => ({
@@ -128,7 +131,7 @@
         p.sales = arr(p.sales);
         const ids = arr(productIds);
         arr(gskus).filter(g => g && g.id && ids.indexOf(g.productId) > -1).forEach(g => {
-            if (!p.stock.some(r => r.gskuId === g.id)) { p.stock.push({ gskuId: g.id, levelCode: null, nearExpiry: false, returnIssue: false }); }
+            if (!p.stock.some(r => r.gskuId === g.id)) { p.stock.push({ gskuId: g.id, levelCode: null, nearExpiry: false, returnIssue: false, quantity: null }); }
             if (!p.sales.some(r => r.gskuId === g.id)) { p.sales.push({ gskuId: g.id, trendCode: null, boxesPerMonth: null }); }
         });
         return p;
@@ -230,14 +233,20 @@
         return c;
     };
 
-    // ── the sales numbers ───────────────────────────────────────────────────────────────────────────────────
-    /** Boxes / month: optional, a whole number 0..100000; '' = not given (null). */
-    const boxesOf = text => {
+    // ── the numbers (both optional) ─────────────────────────────────────────────────────────────────────────
+    /** A whole number 0..max; '' = not given (null); anything else = null + the error's text key. */
+    const countOf = (text, max, errorText) => {
         if (blank(text)) { return { value: null, error: null }; }
         const n = Number(String(text).trim());
-        if (!Number.isInteger(n) || n < 0 || n > MAX_BOXES) { return { value: null, error: 'ErrBoxes' }; }
+        if (!Number.isInteger(n) || n < 0 || n > max) { return { value: null, error: errorText }; }
         return { value: n, error: null };
     };
+
+    /** Boxes / month of a sales row. */
+    const boxesOf = text => countOf(text, MAX_BOXES, 'ErrBoxes');
+
+    /** W4-FIX-f — the boxes in stock of a stock row (0 = counted, none; null = not given). */
+    const stockQtyOf = text => countOf(text, MAX_STOCK_QUANTITY, 'ErrStockQuantity');
 
     // ── the wire ─────────────────────────────────────────────────────────────────────────────────────────────
     const requestBody = (plannedVisitId, body, version) => {
@@ -331,10 +340,10 @@
     const headerParts = (target, day) => [target && target.name, target && target.city, day].filter(x => typeof x === 'string' && x.trim());
 
     return {
-        KIND, STEPS, SETS, MAX_NAME, MAX_NOTE, MAX_REASON, MAX_BOXES, MAX_REQUESTS, AMEND_CODE, ERROR_CODES,
+        KIND, STEPS, SETS, MAX_NAME, MAX_NOTE, MAX_REASON, MAX_BOXES, MAX_STOCK_QUANTITY, MAX_REQUESTS, AMEND_CODE, ERROR_CODES,
         productIdsOf, gskuProductIds, competitorsListed, competitorOptions, draftOf, seedRows, addGsku, removeGsku,
         missing, stepOf, missingByStep, missingKey, toggleCompetitor, proposalErrors, addProposal, setNoCompetitor,
-        cycleAdvantage, boxesOf, requestBody, amendBody, reasonError, modeOf, errorKey, isAmendRefusal, serverMissing,
+        cycleAdvantage, boxesOf, stockQtyOf, requestBody, amendBody, reasonError, modeOf, errorKey, isAmendRefusal, serverMissing,
         optionLabel, optionsOf, contactDetail, headerParts, referenceOptions
     };
 }));
