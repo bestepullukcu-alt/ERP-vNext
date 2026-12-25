@@ -37,7 +37,8 @@ public sealed class UpdateLeaveTypeHandler : IRequestHandler<UpdateLeaveTypeComm
         }
 
         // Unlike the code, a missing category or unit is refused too: both are required fields.
-        if (!string.Equals(body.Category, LeaveTypeRules.TextOf(type.Category), StringComparison.Ordinal))
+        // The locked health category is no accepted word at all, so a stored one cannot be edited through here.
+        if (!LeaveTypeRules.TryParseCategory(body.Category, out var category) || category != type.Category)
         {
             return Refuse("A leave type's category cannot change.", LeaveReasonCodes.TypeCategoryLocked, request);
         }

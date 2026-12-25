@@ -85,6 +85,22 @@ public sealed class LeaveTypeHttpMongoTests(LeaveMongoFixture fixture) : LeaveSc
         Assert.Equal((LeaveCategory.Annual, 1), ((await ReadAsync(type.Id)).Category, (await ReadAsync(type.Id)).Version));
     }
 
+    [Fact]
+    public async Task A_stored_health_type_cannot_be_edited()
+    {
+        var type = await SeedAsync("SEEDED");
+        // No code path writes one; this row is changed by hand.
+        await Fixture.Database.GetCollection<BsonDocument>(PlatformCollections.LeaveTypes).UpdateOneAsync(
+            Builders<BsonDocument>.Filter.Eq("_id", new BsonBinaryData(type.Id, GuidRepresentation.Standard)),
+            Builders<BsonDocument>.Update.Set("Category", (int)LeaveCategory.Health));
+
+        AssertRefused(
+            await Host.PutAsync($"{TypesPath}/{type.Id}", HrToken(), UpdateBody(("category", "health"))),
+            HttpStatusCode.BadRequest, LeaveReasonCodes.TypeCategoryLocked);
+        Assert.Equal((LeaveCategory.Health, "Label", 1),
+            ((await ReadAsync(type.Id)).Category, (await ReadAsync(type.Id)).LabelText, (await ReadAsync(type.Id)).Version));
+    }
+
     [Theory]
     [InlineData("annual", LeaveCategory.Annual)]
     [InlineData("excuse", LeaveCategory.Excuse)]
