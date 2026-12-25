@@ -690,15 +690,24 @@ totals (§5.4) the "current week" is the **viewing manager's**; each counted wee
 **The setting.** `LegalEntityTimeSetting.TimeZoneId`, `TimeZoneChangedAtUtc`, `TimeZoneChangedByUserId` (§4.7). No migration.
 
 - `PUT /settings/legal-entities/{legalEntityId}/time-zone`, body `{ expectedVersion, timeZoneId }`; `null` removes it. The
-  existing list answer gains the three fields.
+  existing list answer gains the three fields and `TimeZoneChangedByName` (string, nullable, last in the record, default null).
+  It is filled only in the list answer, by one batched `IUserDisplayNameResolver` call for all rows; it is never stored. The
+  `PUT` answers carry it empty. The page's "remove" sends `timeZoneId: null` explicitly: a body without the field is refused.
 - Its **own command**, never the timer switch command: that one renews `ChangedAtUtc`, which the timer reads as "switched off
   at", and closes running timers. A row first created by the time zone has the timer off; `ChangedAtUtc` cannot be null in the
   store, so the answer returns `changedAtUtc` as `null` while the switch was never used, and the page shows its existing "never" text (`NeverChanged`).
 - **Who:** `time-entry.settings.manage` (Time admin, §14.1; `Admin` holds it by the system). No new key. The company names on
-  the page need `mdm.legal-entities.read`.
+  the page need `mdm.legal-entities.read`. The name of the person who last changed the time zone is personal data. It is shown
+  to holders of `time-entry.settings.manage` only, for the companies of their own tenant, without a further user permission.
+  The ids sent to the resolver come from the tenant's own rows and the tenant id from the server context, never from the
+  request; another tenant's id resolves to no name. A resolved value that contains `@` counts as "no name": an account whose
+  display name falls back to an e-mail address never shows that address here.
 - **Audit:** every change, with person, company, old and new value.
-- **Page:** a "Time zone" column in the existing company table, "Change", a searchable list from the browser; the server
-  decides. No suggestion from the country (Spain has two zones).
+- **Page:** a "Time zone" column in the existing company table: the zone, who changed it (name) and when; "Change", a
+  searchable list from the browser; the server decides. With no name (unknown id, name service unreachable, or an `@` value) the
+  page shows the localized "Unknown person" text, never the id, and the list still answers. When the zone was never changed,
+  neither a name nor that text nor a date is shown. After every successful save the list is read again; if that read fails, the
+  `PUT` answer is put in the row and the save is reported as successful. No suggestion from the country (Spain has two zones).
 
 **"No value" is not "could not be read".** No seat, no row or an empty value → the tenant's zone. A failed read of seat,
 position, unit, setting or tenant, or a stored value the server does not know → **unreadable**: the tenant's zone is not
@@ -707,11 +716,15 @@ used for any write.
 - Save, submit, correction, accept, reopen, timer start and timer undo: 503 `TIME_LOCAL_DAY_UNAVAILABLE`, nothing written.
 - Timer start and undo read the zone **before** they close the running timer (today `TimerService.StartAsync` closes first and
   asks after), so a refused start leaves the old timer running. In these two commands a failed seat or setting read in
-  `IsEnabledForAsync` gives the same 503, not "timer off".
+  `IsEnabledForAsync` gives the same 503, not "timer off". Everywhere else `IsEnabledForAsync` keeps failing on a failed read;
+  it never answers `false` for it, so `GET /timer` does not answer 200 with `timerEnabled: false`.
 - Withdraw, discard of a correction draft and the approver's week view **keep working**: they do not decide by "today".
   `TimesheetWeekReader.LoadAsync` therefore reports "unreadable" and does not throw; the writing handlers refuse.
 - `GET /weeks/{weekKey}` answers the week with `Editable: false` and that code as the reason; the page's existing banner says it.
-- Task start still succeeds without a timer. Timer stop works, in the segment's own zone.
+- Task start still succeeds without a timer. Timer stop works, in the segment's own zone. `StopTimerHandler` catches a
+  failure of the timer read that follows a successful close (not a cancellation), logs a warning with the segment id only and
+  answers success: `StoppedSegmentId` is the closed segment and the timer is "enabled, nothing running, no midnight notices".
+  A failure before the close is not caught.
 - **Known limit:** a timer stopped in this state gets its outside-hours minutes (`OutsideWorkingMinutes`) from the tenant's
   window; they are stored and not recomputed, so the mark can stay wrong. The duration is right. The timer is off on
   10 January (J-6); this is settled before it is switched on (§20).
@@ -724,7 +737,7 @@ read time with today's seat.
 
 | Files (nothing else) | Tests |
 |---|---|
-| `services/Diten.Platform/src/Diten.Platform.Domain/Entities/TimeEntry/TimeEntrySettings.cs`; `TE/TimeEntryModels.cs`; a new command, validator and handler under `TE/Commands`, `TE/Validators`, `TE/Handlers/CommandHandlers`; `TE/Services/WorkCategoryMapping.cs`, `TimesheetWeekReader.cs`, `TimerDraftWriter.cs`, `TimerService.cs`; the handlers of save, submit, correction, accept, reopen, timer start and undo; `API/Controllers/TimeEntryController.cs`; `J/Settings/index.js`, `J/core.js`; `V/Settings/Index.cshtml`, `V/Settings/_IndexL10n.cshtml`, `V/_IndexL10n.cshtml`; `R/Settings/SettingsIndex.{7}.resx`, `R/TimeEntryIndex.{7}.resx` | `ST/TimeEntryAdminHttpMongoTests.cs`, `ST/TimerHttpMongoTests.cs`, `ST/TimesheetHardeningHttpMongoTests.cs`, `WT/time-entry-t2b-admin.test.js`, `WT/time-entry-page.test.js`, `WT/time-entry-reason-code-bridge.test.js` |
+| `services/Diten.Platform/src/Diten.Platform.Domain/Entities/TimeEntry/TimeEntrySettings.cs`; `TE/TimeEntryModels.cs`; a new command, validator and handler under `TE/Commands`, `TE/Validators`, `TE/Handlers/CommandHandlers`; `TE/Services/WorkCategoryMapping.cs`, `TimesheetWeekReader.cs`, `TimerDraftWriter.cs`, `TimerService.cs`; the handlers of save, submit, correction, accept, reopen, timer start, stop and undo; `TE/Handlers/QueryHandlers/GetLegalEntityTimeSettingListHandler.cs`; `API/Controllers/TimeEntryController.cs`; `J/Settings/index.js`, `J/core.js`; `V/Settings/Index.cshtml`, `V/Settings/_IndexL10n.cshtml`, `V/_IndexL10n.cshtml`; `R/Settings/SettingsIndex.{7}.resx`, `R/TimeEntryIndex.{7}.resx` | `ST/TimeEntryAdminHttpMongoTests.cs`, `ST/TimerHttpMongoTests.cs`, `ST/TimesheetHardeningHttpMongoTests.cs`, `WT/time-entry-t2b-admin.test.js`, `WT/time-entry-page.test.js`, `WT/time-entry-reason-code-bridge.test.js` |
 
 **Not in it:** `Features/WorkingHours/**`, the calendar feed, the task plan and the time zone endpoint for HCM (all in the
 MOD-0024 addendum); holiday country; the weekly reminder (stays in the tenant's zone); MDM; `ocelot.json`.
@@ -1328,13 +1341,18 @@ acceptance commit of each slice is in §27.
       `changedAtUtc: null` and the page shows its "never" text, not a date.
 - [ ] CZ-4 Without `time-entry.settings.manage` 403; another tenant's row is neither shown nor changed; a stale version 409.
 - [ ] CZ-5 The audit entry names the person, the company, the old and the new value.
-- [ ] CZ-6 The settings page shows the zone, who changed it and when; an empty one says the tenant's time applies; 7 languages.
+- [ ] CZ-6 The settings page shows the zone, who changed it (name) and when; an empty one says the tenant's time applies;
+      7 languages, same placeholders in each. An unresolved name and an `@` value show "Unknown person", never an id or an
+      address; with the name service down the list still answers 200. Another tenant's user id yields no name; without the
+      permission 403 and no name. The name stays after a save of the zone or of the switch.
 
 **Writes (T-51)**
 - [ ] CZ-7 When the zone cannot be read, save, submit, correction, accept, reopen, timer start and timer undo answer 503
       `TIME_LOCAL_DAY_UNAVAILABLE` and write nothing; a timer running before a refused start or undo is still running after
       it. Withdraw, discard of a correction draft and the approver's week view still answer. The page shows the week locked and says why; typed text stays.
 - [ ] CZ-8 In that state a timer can be stopped; its instants are **not** cleared and its draft row is written by the next save.
+      With a failed seat or setting read the stop still answers success and a warning is logged, and `GET /timer` does not
+      answer 200 with `timerEnabled: false`.
 - [ ] CZ-9 After the zone moved west, a week whose rows are unchanged is saved although a row now lies in the future; a new
       or changed row on that day is refused with `TIME_ENTRY_FUTURE_DATE`.
 - [ ] CZ-10 At the same instant (Sunday 22:30 UTC) the Istanbul person's current week is the new one and the Madrid person's
@@ -1407,8 +1425,8 @@ assertion line) goes into the acceptance evidence, and a sabotage that stays gre
 | T-47 | K8 | Type and click in one go → one request; the button is the same element before and after. Plus a try-out in a real browser | open the button only on leaving the cell; redraw the footer buttons |
 | T-48 | K9 | Table of spellings in `time-entry-core.test.js` (existing cases unchanged), cell behaviour in `time-entry-page.test.js` | remove the rule → 8:15 comes back; refuse every two-digit spelling |
 | T-49 | D3 (F-1) | **Before the timer is switched on anywhere; not part of DL-8…DL-10; own slice and approval, §20:** timer left running, page read at 00:10, then the midnight job → segment closed once at 00:00, no e-mail, banner shown | let the read send the e-mail → red; let the job send for a segment a read closed → red |
-| T-50 | R3 / DL-11 | HTTP + Mongo and `time-entry-t2b-admin.test.js`: CZ-1…CZ-6. The company has its timer **on** and one timer is running | bind the new endpoint to the switch command → the timer closes, red; let the switch command rebuild the row → the zone is gone, red; drop the IANA check; require the field on old rows; drop the permission, the tenant filter and the version condition, one run each; drop the old value from the audit; return the stored `ChangedAtUtc` for a row created by the time zone → year 0001, red; delete one language key |
-| T-51 | R3 / DL-11 | HTTP + Mongo, `time-entry-page.test.js`, reason-code bridge test: CZ-7…CZ-11. Tenant on **UTC**, one person in an Istanbul company and one in a Madrid company; "cannot be read" is a test-only decorator that throws, once for the zone and once for the seat and setting read of `IsEnabledForAsync`. In the start and undo runs **another timer is running** and is still running after the 503. One run: withdraw, discard and the approver's view succeed | take the check out of one handler at a time: save, submit, correction, accept, reopen, timer start, timer undo (seven runs); move the zone read behind the close of the running timer → the old timer is stopped, red; turn a failed seat or setting read into "timer off" → no 503, red; let `LoadAsync` throw → withdraw, discard and the approver's view fail, red; treat "cannot be read" as "week not writable" → the segment instants are cleared, red; drop the exemption → the unchanged week is 400, red; exempt every row → the new row is saved, red; use the tenant's zone for the edit window; close the running timer in today's zone; delete the `core.js` mapping |
+| T-50 | R3 / DL-11 | HTTP + Mongo and `time-entry-t2b-admin.test.js`: CZ-1…CZ-6. The company has its timer **on** and one timer is running | bind the new endpoint to the switch command → the timer closes, red; let the switch command rebuild the row → the zone is gone, red; drop the IANA check; require the field on old rows; drop the permission, the tenant filter and the version condition, one run each; drop the old value from the audit; return the stored `ChangedAtUtc` for a row created by the time zone → year 0001, red; delete one language key; drop the resolver call; put the id, and once an `@` value, in place of the name; index the name dictionary directly with the name service down; read the list rows without the tenant filter |
+| T-51 | R3 / DL-11 | HTTP + Mongo, `time-entry-page.test.js`, reason-code bridge test: CZ-7…CZ-11. Tenant on **UTC**, one person in an Istanbul company and one in a Madrid company; "cannot be read" is a test-only decorator that throws, once for the zone and once for the seat and setting read of `IsEnabledForAsync`. In the start and undo runs **another timer is running** and is still running after the 503. One run: withdraw, discard and the approver's view succeed | take the check out of one handler at a time: save, submit, correction, accept, reopen, timer start, timer undo (seven runs); move the zone read behind the close of the running timer → the old timer is stopped, red; turn a failed seat or setting read into "timer off" → no 503, red; let `LoadAsync` throw → withdraw, discard and the approver's view fail, red; treat "cannot be read" as "week not writable" → the segment instants are cleared, red; drop the exemption → the unchanged week is 400, red; exempt every row → the new row is saved, red; use the tenant's zone for the edit window; close the running timer in today's zone; delete the `core.js` mapping; remove the catch in `StopTimerHandler` (seat and setting, two runs); let `IsEnabledForAsync` answer `false` on a failed read |
 
 Plus: build PASS (Platform, Web, gateway once routed); `verify_datatable_page.py --area TimeEntry --module Categories
 --reference slim` and `--module Approvals` (the grid page and the T4a Team totals page are expected to be skipped by
@@ -1911,6 +1929,12 @@ Companies in Türkiye, Spain, Poland, Belarus and Uzbekistan use the module from
 
 **Approval state.** The owner's approval of 2026-12-25 (ledger item 103) was for version `ef626ee5…` and does not carry over.
 The review of `38d4125f…` was conditional (`docs/records/reviews/MOD-0280-FU01/2026-12-25-38d4125f.md`); F-21…F-25 are worked in here.
+Version `a5180089…` was approved on 2026-12-25; the first stage of DL-11 (setting, command, endpoint, audit) was written on it.
+
+**Correction for the second stage (2026-12-25).** Added: the name of the person who changed the zone (CZ-6, §5.6 **Who** and
+**Page**), the answer of a timer stop whose follow-up read fails (CZ-8), and two files in the DL-11 list. Nothing new is stored,
+no permission key is added. **Showing the name is a change in personal data:** the code of the second stage starts only after
+the owner and the second approver have approved this version. The privacy notice stays with §22 items 5 and 6.
 **This version waits for its review, the owner's approval and the approval row.**
 
 ## 22. Legal — must confirm before go-live (not a start blocker)
