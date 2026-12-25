@@ -161,6 +161,8 @@ Paket revizyon 11 soruları (sahip «Hepsini kabul ediyorum», 2026-12-24):
 26. Eski "Time, Attendance & Leave" menüsü gizlenir, silinmez.
 27. Yıllık izinden düşen toplu izin 10 Ocak'tan hemen sonra.
 28. Şirkete göre onaycı şimdi yalnız İzin'de; Zaman Çizelgesi'ne dokunulmaz, sonra ortaklaştırılır.
+29. (O-12) Görev Merkezi kartında yalnız «Onayla» ve izin sayfasının bağlantısı kalır; ret izin sayfasında, listeden nedenle yapılır. (Sahip «Evet, yalnız Onayla», 2026-12-25.)
+30. Karttan devredilemez. Tek onaylayan yoksa talep onu bekler; bu bedel sahibe söylendi. (Aynı söz.)
 
 ## Toplantı: "Meeting Creation Catalogue" nerede (2026-12-24)
 
@@ -308,3 +310,4 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
     Platform test sahibinindir.
 16. **İzin'i paralel yürütme** (sahip sordu, 25 Aralık): 1. karar Windows ölçülmeden verilmişti. Üç hatlı senaryo hesaplanıyor (`leave-third-lane-scenario-2026-12-25.md`). Sonuç gelip sahip karar
     verene dek 1. karar (B2) geçerlidir. Hazırlık için gereken: O-12 kararı, sürüm 16, kısa inceleme, iki onay.
+17. **O-12: evet** (sahip «Evet, yalnız Onayla», 25 Aralık) → İzin kararları 29 ve 30. Sürüm 16 yazılıyor (parçalar O, A, D). MOD-0024'ün beş dosyasına dokunma izni ayrıca sorulur.
