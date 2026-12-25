@@ -247,7 +247,6 @@ public sealed class LeaveTypeHttpMongoTests(LeaveMongoFixture fixture) : LeaveSc
                      })
             {
                 AssertRefused(answer, HttpStatusCode.BadRequest, LeaveReasonCodes.TypeUnpaidReducesBalance);
-                Assert.Contains("required", answer.Body);
             }
         }
 
@@ -255,6 +254,27 @@ public sealed class LeaveTypeHttpMongoTests(LeaveMongoFixture fixture) : LeaveSc
         Assert.Equal(("Label", was, 1), (stored.LabelText, stored.ReducesBalance, stored.Version));
         Assert.DoesNotContain(Host.Audit.Requests, r => r.Metadata.ContainsKey(LeaveModule.EventKey));
     }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task The_answer_to_a_missing_reduces_balance_names_the_field_and_is_not_the_unpaid_sentence(bool leftOut)
+    {
+        var body = CreateBody("REFUSED", ("reducesBalance", null));
+        var missing = await Host.PostAsync(TypesPath, HrToken(), leftOut ? Without(body, "reducesBalance") : body);
+        var unpaid = await Host.PostAsync(TypesPath, HrToken(), CreateBody("REFUSED", ("category", "unpaid")));
+
+        // One code for both, so the rest of the answer has to tell them apart.
+        AssertRefused(missing, HttpStatusCode.BadRequest, LeaveReasonCodes.TypeUnpaidReducesBalance);
+        AssertRefused(unpaid, HttpStatusCode.BadRequest, LeaveReasonCodes.TypeUnpaidReducesBalance);
+        // The platform's answer has no field of its own for the property name; the sentence carries it.
+        Assert.StartsWith("reducesBalance is required", DetailOf(missing));
+        Assert.NotEqual(DetailOf(unpaid), DetailOf(missing));
+        Assert.DoesNotContain("unpaid", DetailOf(missing), StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string DetailOf(ApiResult answer)
+        => System.Text.Json.JsonDocument.Parse(answer.Body).RootElement.GetProperty("detail").GetString()!;
 
     [Fact]
     public async Task Requires_approval_left_out_means_true_on_create_and_on_update()

@@ -21,11 +21,12 @@ internal static class LeaveTypeFieldRules
             .WithMessage("A label is at most 200 characters.")
             .OverridePropertyName(nameof(ILeaveTypeFields.LabelText));
 
-        // Left out is not false: the caller has to say it. The field's one named code answers for both.
+        // Left out is not false: the caller has to say it. The field has one named code and the platform's
+        // answer carries no field name, so this sentence names the field and tells a missing value from the unpaid rule below.
         validator.RuleFor(x => x)
             .Must(x => fields(x).ReducesBalance.HasValue)
             .WithErrorCode(LeaveReasonCodes.TypeUnpaidReducesBalance)
-            .WithMessage("Whether the type reduces the balance is required.")
+            .WithMessage("reducesBalance is required: say whether leave of this type is taken off the balance.")
             .OverridePropertyName(nameof(ILeaveTypeFields.ReducesBalance));
 
         validator.RuleFor(x => x)
