@@ -319,3 +319,7 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
     Paket sürüm 8'e, inceleme bulgularıyla birlikte işlenir. A-18 (anahtarı kim saklar) hâlâ sahibi bekler. Bu söz sürüm 8'in «onayla»sı değildir.
 21. **Çalışan'ın kodu Windows'ta yazılır** (sahip kararı CT'ye bıraktı, 25 Aralık). Yeni ve ayrı sohbet, WSL içindeki temiz depo; Mac plan ve kontrol yapar. İş metni Windows yollarıyla yenilenir (DL-1 v0.7).
     Mac'teki `hcm-emp-dl1-r1` worktree'si kullanılmaz; kapanış temizliğine girer.
+22. **Yazılmış S28 kodunun incelemesi: KOŞULLU** (25 Aralık; yalnız okuma, test koşulmadı). Üretim kodunda düzeltilecek hata bulunmadı; eksik testler ve P4'ün yeniden koşulup doğrulanması kaldı.
+    Kalan iş tahmini 11–22 saat; planda S28 için 18 saat vardı. **Saat kazancı kesin değil**; üç hat senaryosundaki 6–10 saat varsayımı bu aralığın altında kalır.
+    Yayın kapısı: canlıda mükerrer taşınmış gündem satırı varsa servis açılmaz; önce sayım gerekir, sayım sahibin ayrı iznine bağlıdır.
+23. **Üçüncü hat** (İzin, deneme verisiyle, 29 Aralık) sahibe soruldu; yanıt bekleniyor.
