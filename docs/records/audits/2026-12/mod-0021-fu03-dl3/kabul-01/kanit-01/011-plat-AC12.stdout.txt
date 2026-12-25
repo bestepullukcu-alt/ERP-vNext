@@ -1,0 +1,13 @@
+{
+ "total": 775,
+ "executed": 775,
+ "passed": 775,
+ "failed": 0,
+ "notExecuted": 0,
+ "not_passed": [],
+ "rc": 0,
+ "must_pass": {
+  "Changed_field_names_reach_the_central_record_as_metadata": true,
+  "Same_event_id_sent_twice_leaves_one_central_record": true
+ }
+}

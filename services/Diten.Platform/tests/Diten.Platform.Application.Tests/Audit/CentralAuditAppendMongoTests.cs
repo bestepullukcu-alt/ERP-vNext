@@ -263,6 +263,29 @@ public sealed class CentralAuditAppendMongoTests : IAsyncLifetime
         Assert.Equal(TenantA, filed.TenantId);
     }
 
+    /// <summary>
+    /// MOD-0021-FU03 DL-3 (AC-12) — a row's changed-field names reach the central record as Metadata["changedFields"] (names
+    /// only); a row without names carries no such key.
+    /// </summary>
+    [Fact]
+    public async Task Changed_field_names_reach_the_central_record_as_metadata()
+    {
+        var named = Event(TenantA, Guid.NewGuid());
+        named.ChangedFields = ["Name", "Status", "lines[].Quantity"];
+        named.Status = CentralAuditOutboxStatus.PendingV2;
+        var unnamed = Event(TenantA, Guid.NewGuid());
+
+        Assert.Equal(CentralAuditDeliveryOutcome.Accepted, (await Client().SendAsync(named, CancellationToken.None)).Outcome);
+        Assert.Equal(CentralAuditDeliveryOutcome.Accepted, (await Client().SendAsync(unnamed, CancellationToken.None)).Outcome);
+        await ProcessOutboxAsync();
+
+        var filed = Assert.Single(await ReadAsync(TenantA, named.CorrelationId));
+        var names = Assert.IsAssignableFrom<System.Collections.IEnumerable>(filed.Metadata["changedFields"]);
+        Assert.Equal(new[] { "Name", "Status", "lines[].Quantity" }, names.Cast<object?>().Select(n => n?.ToString()));
+        Assert.Equal(AuditOutcome.Succeeded, filed.Outcome);
+        Assert.False(Assert.Single(await ReadAsync(TenantA, unnamed.CorrelationId)).Metadata.ContainsKey("changedFields"));
+    }
+
     [Fact]
     public async Task A_wrong_key_is_refused_and_files_nothing()
     {
