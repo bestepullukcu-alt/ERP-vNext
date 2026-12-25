@@ -1,6 +1,6 @@
 # WP-MOD-0168-FU01-FIX-a — Ön sipariş: sahipsiz onay turu ve geri çekme tekrarı
 
-> **Durum: TASLAK — 2026-12-25.** Kod izni yok; kullanıcı onayı bekler.
+> **Durum: ONAYLI — 2026-12-25.** Kullanıcı kod istemini onayladı («evet»). İzin yalnız bu paketin kodu ve yerel commit içindir; push ve PR ayrı onay ister.
 > Kaynak: PR #577 birleştirme notları 1 ve 2 (GMG-ERP, 2026-12-25). Üst paket: `MOD-0168-FU01` (ana dalda, kod `b0b6c0e02`).
 > Ölçüm: `origin/main` `b0b6c0e02`. Test koşulmadı; bulgular kod okumasıdır.
 > Yol kısaltması: `PO` = `services/Diten.CrmService/src/Diten.CrmService.Application/Features/Commercial/PreOrders`.
