@@ -186,7 +186,8 @@ kimseye sorulmadan gider. Sahip değişiklik istemedi.
 
 ### Kodlama notları (CT kararı; tur 4 ve tur 5 bulguları, paketler değişmeden)
 
-FU03 rev 8 (`4eeeb3a5`, UYGUN), FU04 rev 9 (`33efdffb`, UYGUN) ve 0168-FU02 rev 8 (`e0c81e83`, KOŞULLU, engel yok) yeni sürüm almaz. Aşağıdakiler ilgili dilimin kod isteminde
+FU03 rev 8 (`4eeeb3a5`, UYGUN), FU04 rev 9 (`33efdffb`, UYGUN), 0168-FU02 rev 8 (`e0c81e83`, KOŞULLU, engel yok)
+ve FU05 rev 9 (`6155b936`, KOŞULLU, engel yok) içerik için yeni sürüm almaz. Aşağıdakiler ilgili dilimin kod isteminde
 **zorunlu ek ölçüttür**; dilimin kod incelemesi bunları da ölçer ve inceleme kaydındaki satırı kapatır.
 
 | Bulgu | Dilim | Koda yazılacak |
@@ -194,6 +195,10 @@ FU03 rev 8 (`4eeeb3a5`, UYGUN), FU04 rev 9 (`33efdffb`, UYGUN) ve 0168-FU02 rev 
 | FU03 F-1 | FU03 DL-4 | Deneme yanıtındaki `priceSource`, `PreOrderSettings.PriceSource`'tan gelir; ayar kaydı yoksa `own-list`. CRM testi iki değeri de ölçer; sabotaj: yanıtta hep `own-list` dön. |
 | FU03 F-2 | FU03 DL-1 (oluşturma), DL-4 (deneme) | Hesap ya da ilişki okunamazsa iki uç da 503 `pricing_account_data_unavailable` döner, kayıt yapılmaz; 400 `pricing_distributor_invalid`'e çevrilmez. Metni 7 dilde yazılır, test eklenir. FU04'ün kod belirtmediği aynı 503'ler de bu kodu kullanır. |
 | FU04 tur 5 F-1 | FU04 DL-1 | S-42'nin ortak kod koşusu, yeniden okunan kayıttaki **iki** denetimi (durum ve aynı iş akışının turu) birlikte kaldırır; yalnız biri kalkarsa AC-42 yeşil kalır. |
+| FU05 tur 5 F-1 | FU05 DL-2, DL-7, DL-8 | E-postanın yineleme anahtarı üç parçadan oluşur: olay adı, listenin kimliği, tur ya da hatırlatma sırası (`PreOrderNotifications.cs:34-36` kalıbı). Test: yayım e-postası gitmiş liste geri alınınca geri alma e-postası da gider; iki hatırlatma ve ikinci turun isteği ayrı ayrı gider. Sabotaj: anahtardan olay adını, ayrı koşuda sırayı çıkar. |
+| FU05 tur 5 F-2 | FU05 DL-2, DL-8 | Liste uçlarındaki geçmiş bağ süzgecinin ölçüsü bugünkü satan değil, **listenin `DistributorAccountId`'sidir**: satıcı ondan farklıysa satıcı ve ondan önceki her hesap süzgece girer. Bağdan önceki dönemden kalan ve bizim girdiğimiz liste de gizli kalır (güvenli yön). Görünmeyen listenin e-postasında bağlantı olmaz. Test: üst hesap boşaltıldıktan ve bağ yenilendikten sonra da görünmez. Sabotaj: ölçüyü bugünkü satana çevir. |
+| FU05 tur 5 F-3 | FU05 DL-2 | Onarım `PublishedBy` ve `PublishedAt`'i listeden alır; değişiklik kaydının yapanı ve zamanı da odur. Test: onarımı aynı distribütörün ikinci kullanıcısı yapar. Sabotaj: isteği yapanı yaz. |
+| FU05 tur 5 F-4 | FU05 DL-7 | Geçmiş bağ süzgecine takılan listenin distribütör onayı beklemeden yayımlanması **CT teknik kararıdır**, sahip sözü değildir; iki kişilik iç onay sürer. Bilinen sınır: alt distribütörün kendi hesabı olsa da ona sorulmaz. |
 | 0168-FU02 F-29 | 0168-FU02 DL-1 | İmza silindiğinde (422'de ve taslak kaydında) çizim ve imzalayan adı temizlenir, imzayı kaydet düğmesi kapanır; eczacı yeniden çizer (S-Y). Sabotaj: eski çizimi bırak. |
 | 0168-FU02 F-30 | 0168-FU02 DL-1 | 422'den sonra önizleme yeniden istenir. Neden, önizleme yanıtından sonra da yeni imzaya kadar görünür ve satanın değiştiğini söyler; metin 7 dilde, resx dosyaları DL-1 kapsamındadır. |
 | 0168-FU02 F-31 | 0168-FU02 DL-3 | Boş ülke kümesi seçici süzgecine ve sipariş denetimine testte **doğrudan** verilir; iki yer de süzgeçsiz okumaz. |
