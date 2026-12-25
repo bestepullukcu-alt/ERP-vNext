@@ -220,7 +220,7 @@ public sealed class MeetingHttpTests
                 object result = request switch
                 {
                     CreateMeetingCommand cmd => new CreateMeetingHandler(
-                        host._meetings, host._types, host._attendees,
+                        host._meetings, TestWriteAccess.For(host._meetings, host._attendees, new FakeCurrentUserContext(Organizer)), host._types, host._attendees,
                         new FakeTenantContext(TaskTestData.Tenant), new FakeCurrentUserContext(Organizer),
                         new MeetingIdempotencyKeyResolver(), host._eligibility, host._inviteMailer).Handle(cmd, ct),
                     GetMeetingByIdQuery query => new GetMeetingByIdHandler(
@@ -228,10 +228,10 @@ public sealed class MeetingHttpTests
                         new FakeCurrentUserContext(Organizer), new FakeActorPermissionContext(),
                         new Diten.Platform.Application.Tests.Tasks.FakeUserDisplayNameResolver()).Handle(query, ct),
                     UpdateMeetingCommand cmd => new UpdateMeetingHandler(
-                        host._meetings, host._types, host._attendees,
+                        host._meetings, TestWriteAccess.For(host._meetings, host._attendees, new FakeCurrentUserContext(Organizer)), host._types, host._attendees,
                         new FakeCurrentUserContext(Organizer), host._inviteMailer).Handle(cmd, ct),
                     CancelMeetingCommand cmd => new CancelMeetingHandler(
-                        host._meetings, host._types, host._attendees,
+                        host._meetings, TestWriteAccess.For(host._meetings, host._attendees, new FakeCurrentUserContext(Organizer)), host._types, host._attendees,
                         new FakeCurrentUserContext(Organizer), host._inviteMailer).Handle(cmd, ct),
                     RespondToInvitationCommand cmd => new RespondToInvitationHandler(
                         host._meetings, host._attendees, new FakeCurrentUserContext(Organizer)).Handle(cmd, ct),

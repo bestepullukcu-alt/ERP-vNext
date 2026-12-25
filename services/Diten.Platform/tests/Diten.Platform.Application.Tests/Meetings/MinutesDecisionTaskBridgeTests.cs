@@ -62,7 +62,8 @@ public sealed class MinutesDecisionTaskBridgeTests
         {
             var linkService = new RecordLinkService(Links, new FakeTenantContext(TaskTestData.Tenant), new FakeCurrentUserContext(TaskTestData.Me));
             return new CreateTaskFromMeetingHandler(
-                Meetings, Types, AgendaItems, Minutes, linkService,
+                TestWriteAccess.For(Meetings, new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant }, new FakeCurrentUserContext(TaskTestData.Me)),
+                Types, AgendaItems, Minutes, linkService,
                 new MeetingIdempotencyKeyResolver(), new FakeCurrentUserContext(TaskTestData.Me), Mediator);
         }
 

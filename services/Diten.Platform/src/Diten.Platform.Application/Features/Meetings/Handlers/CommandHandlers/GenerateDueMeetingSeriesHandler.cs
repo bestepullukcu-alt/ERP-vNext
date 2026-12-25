@@ -30,13 +30,18 @@ public sealed class GenerateDueMeetingSeriesHandler
     private const int DefaultMaxSeries = 200;
 
     private readonly IMeetingSeriesRepository _series;
+    private readonly MeetingWriteAccess _writeAccess;
     private readonly IMediator _mediator;
     private readonly ILogger<GenerateDueMeetingSeriesHandler> _logger;
 
     public GenerateDueMeetingSeriesHandler(
-        IMeetingSeriesRepository series, IMediator mediator, ILogger<GenerateDueMeetingSeriesHandler> logger)
+        IMeetingSeriesRepository series,
+        MeetingWriteAccess writeAccess,
+        IMediator mediator,
+        ILogger<GenerateDueMeetingSeriesHandler> logger)
     {
         _series = series;
+        _writeAccess = writeAccess;
         _mediator = mediator;
         _logger = logger;
     }
@@ -90,7 +95,7 @@ public sealed class GenerateDueMeetingSeriesHandler
                     continue;
                 }
 
-                var meetingId = await GenerateInstanceAsync(series, occurrence, command.CorrelationId, ct);
+                var (meetingId, chainBrokenFrom) = await GenerateInstanceAsync(series, occurrence, command.CorrelationId, ct);
                 if (meetingId is null)
                 {
                     failed++;
@@ -100,6 +105,16 @@ public sealed class GenerateDueMeetingSeriesHandler
                         + "a duplicate meeting is worse than one missed occurrence.",
                         series.Id, processInstanceId, command.CorrelationId);
                     continue;
+                }
+
+                if (chainBrokenFrom is { } previousMeetingId)
+                {
+                    // S28-11 — the occurrence was made, but not chained: the series organizer cannot view the last
+                    // generated meeting. One warning per such occurrence, so an operator can see a chain was broken.
+                    _logger.LogWarning(
+                        "meetings.series.chain_broken SeriesId={SeriesId} ProcessInstanceId={ProcessInstanceId} "
+                        + "PreviousMeetingId={PreviousMeetingId} MeetingId={MeetingId} CorrelationId={CorrelationId}",
+                        series.Id, processInstanceId, previousMeetingId, meetingId, command.CorrelationId);
                 }
 
                 // Best-effort display stamp — LastGeneratedMeetingId is read-only UI convenience (see the
@@ -137,14 +152,29 @@ public sealed class GenerateDueMeetingSeriesHandler
             command.CorrelationId);
     }
 
-    private async Task<Guid?> GenerateInstanceAsync(
+    /// <summary>The new meeting's id (null on failure), and the previous meeting's id when the occurrence had to be
+    /// created unchained because the series organizer cannot view it (S28-11).</summary>
+    private async Task<(Guid? MeetingId, Guid? ChainBrokenFrom)> GenerateInstanceAsync(
         MeetingSeries series, DateTimeOffset occurrenceStart, string correlationId, CancellationToken ct)
     {
         var endAt = occurrenceStart.AddMinutes(Math.Max(1, series.DurationMinutes));
 
+        // S28-4 — the sweep has no user: the acting identity is the series organizer, passed as an explicit marker.
+        var origin = new MeetingSystemOrigin(series.OrganizerUserId);
+
+        // S28-11 — the chain source is checked with the marker before chaining. Series attendees never count.
+        Guid? chainBrokenFrom = null;
+        var chainSourceId = series.ChainAsFollowUp ? series.LastGeneratedMeetingId : null;
+        if (chainSourceId is { } candidateSourceId
+            && !(await _writeAccess.LoadAsync(candidateSourceId, origin, ct)).IsVisible)
+        {
+            chainBrokenFrom = candidateSourceId;
+            chainSourceId = null;
+        }
+
         // KS1 — the first instance is ALWAYS a plain create (nothing to chain to yet), and so is every instance
-        // of a series that opted out of chaining.
-        if (series.LastGeneratedMeetingId is not { } sourceMeetingId || !series.ChainAsFollowUp)
+        // of a series that opted out of chaining, or whose chain source the organizer cannot view.
+        if (chainSourceId is not { } sourceMeetingId)
         {
             var createRequest = new CreateMeetingRequest(
                 Title: series.Name,
@@ -157,8 +187,10 @@ public sealed class GenerateDueMeetingSeriesHandler
                 FollowUpOfMeetingId: null,
                 AttendeeUserIds: series.AttendeeUserIds);
 
-            var createResult = await _mediator.Send(new CreateMeetingCommand(createRequest, correlationId), ct);
-            return createResult.IsSuccessful && createResult.Data is not null ? createResult.Data.Id : null;
+            var createResult = await _mediator.Send(new CreateMeetingCommand(createRequest, correlationId, SystemOrigin: origin), ct);
+            return createResult.IsSuccessful && createResult.Data is not null
+                ? (createResult.Data.Id, chainBrokenFrom)
+                : (null, null);
         }
 
         // K6 — every later instance is chained as a follow-up of the PREVIOUS one, the identical mechanism a
@@ -179,7 +211,9 @@ public sealed class GenerateDueMeetingSeriesHandler
             IdempotencyKey: MeetingSeriesSchedule.ProcessInstanceId(series.Id, occurrenceStart));
 
         var followUpResult = await _mediator.Send(
-            new ScheduleFollowUpMeetingCommand(sourceMeetingId, followUpRequest, correlationId), ct);
-        return followUpResult.IsSuccessful && followUpResult.Data is not null ? followUpResult.Data.MeetingId : null;
+            new ScheduleFollowUpMeetingCommand(sourceMeetingId, followUpRequest, correlationId, SystemOrigin: origin), ct);
+        return followUpResult.IsSuccessful && followUpResult.Data is not null
+            ? (followUpResult.Data.MeetingId, null)
+            : (null, null);
     }
 }

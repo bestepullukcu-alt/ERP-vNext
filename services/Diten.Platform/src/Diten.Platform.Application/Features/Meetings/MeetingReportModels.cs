@@ -99,6 +99,8 @@ public sealed record MeetingReportDecisionRowDto(
 /// Owner decision 2026-09-15 (pack §23.13/2) — the continuation meeting the action's open agenda line
 /// CURRENTLY sits on (the newest <c>agenda</c>-type <c>RecordLink</c> for this task), or the origin meeting
 /// itself when it was never carried forward. Secondary, non-attributing — see <see cref="OriginMeetingId"/>.
+/// S28-6: null, with <see cref="CurrentMeetingTitle"/> = <see cref="MeetingNotAccessibleCode"/>, when the reader cannot
+/// view that meeting — the reader learns that a current meeting exists, never which one.
 /// </param>
 public sealed record MeetingReportActionRowDto(
     Guid TaskId,
@@ -109,8 +111,15 @@ public sealed record MeetingReportActionRowDto(
     Guid? AssigneeUserId,
     Guid OriginMeetingId,
     string OriginMeetingTitle,
-    Guid CurrentMeetingId,
-    string CurrentMeetingTitle);
+    Guid? CurrentMeetingId,
+    string CurrentMeetingTitle)
+{
+    /// <summary>S28-6 — the placeholder code a row carries in place of the title of a current meeting the reader
+    /// cannot view. The screen renders it from the Report resx; the export writes it as text
+    /// (<see cref="Services.MeetingReportExportPlaceholders"/>), so the raw code never reaches a file. Not a
+    /// <c>MeetingReasonCodes</c> member: it is a cell value, not an answer code.</summary>
+    public const string MeetingNotAccessibleCode = "MEETING_NOT_ACCESSIBLE";
+}
 
 /// <param name="ScopeApplied">
 /// <see cref="MeetingReportDto.ScopeTenant"/> for a <c>read-all</c> holder, <see cref="MeetingReportDto.ScopeScoped"/>
