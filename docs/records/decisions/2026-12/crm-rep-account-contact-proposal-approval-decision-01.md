@@ -109,3 +109,20 @@ CT önerileri sahip tarafından aynen kabul edildi:
   onaylayana gösterilir.
 - **OD-16 — kişisel verinin ömrü.** Sonuçlanan önerideki değerler 90 gün sonra silinir. Görev kartında ve bildirimde
   hekimin yalnız adı geçer.
+
+## İnceleme turu 2 sonrası sahip kararları (2026-12-25)
+
+Kararları sahip (Beste) verdi, koordinatör oturum iletti. Tırnak içi sahibin sözüdür; anahtar adı, kimin hangi uçta ne
+göreceği gibi ayrıntılar paketin tasarımıdır ve paket onayıyla kesinleşir.
+
+- **OD-17 — takılan öneri (inceleme bulgusu F-9).** CRM yöneticisi takılan öneriyi kapatabilir ya da başka onaylayana
+  yönlendirebilir («tamam»). Yeni onaylayan temsilcinin kendisi ya da öneren olamaz; işlem denetim izi bırakır. Anahtar ve ayrıntı
+  paketin §3.4.4 bölümündedir.
+- **OD-18 — kayıtlı ama temsilcinin görmediği hekim (F-13).** Onaylayan, yeni hekim önerisini var olan hekime **bağ** olarak
+  onaylayabilir («tamam»). Temsilciye o hekimin varlığı ya da bilgisi karardan önce sızmaz (OD-15 korunur).
+- **OD-19 — hekim adının sızması (F-2).** Adı görev başlığından çıkarma önerisi **reddedildi**
+  («o zaman anlamazlar ki hangi hekim olduğunu»). Ad başlıkta kalır; sızıntı iş akışı okuma uçlarında kapatılır. Bu tür görevi yalnız başlatan, adayı, karar
+  vermiş kişi ve yetkili yönetici okur. Temsilci token'ıyla ölçüm canlıya çıkış koşuludur.
+
+Hâlâ izin bekleyenler: Auth iç okuma ucu (OD-12), Work Center ekranı (OD-13) ve OD-17'nin getirdiği beşinci Auth izin satırı
+(OD-20).

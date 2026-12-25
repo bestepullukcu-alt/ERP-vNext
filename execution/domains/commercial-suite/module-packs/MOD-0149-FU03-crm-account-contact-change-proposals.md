@@ -8,16 +8,16 @@ domain: commercial-suite
 service: Diten.CrmService
 frontend: frontend/Diten.Web (yalnız onaylayan ve tümünü okuyan için öneri listesi ve inceleme paneli — DL-5; ekran tasarımı mockup sorusuna bağlı, OD-7)
 shell: tenant
-golden_reference: slim (Web'de öneri oluşturma formu yok; tek form karar formudur — 3 alan, §11)
+golden_reference: slim (Web'de öneri oluşturma formu yok; karar formu 4 alan, yönetici işlemi formu 2 alan, §11)
 data_mode: server
 entity_base: EntityBase (yeni `AccountContactProposal`; `Account`, `Contact`, `AccountContactLink` aynen)
 status: draft
 owner: module-pack-author
 branch: feature/crm/mod-0149-fu03-account-contact-proposals
 started: 2026-12-21
-target: TBD (sahip kararı K-DCR-1'deki istenen tarih 2026-12-22; OD-1/2/3 ve A-6 yönü 2026-12-21 sahip kararıyla kapandı; A-6 2026-12-23'te Work Center sahibinin cevabıyla kapandı; inceleme turu 1 bulguları 2026-12-24'te işlendi)
-form_field_count: 3
-risk: "HIGH — (1) yetki: temsilcinin doğrudan yazamadığı ana kayda onaylanan öneri sistem eliyle yazılır; onaylayanın yanlış çözülmesi yetkisiz kişiye karar verdirir; (2) Platform'a yeni okuma (onaylayan zinciri, XMC-001) ve Auth kataloğuna yeni anahtarlar (XMC-001); (3) iş akışı olay yolunda çağıran token'ı yok — ana kayda yazım ve referans doğrulaması bağlamsız çalışmalı; (4) kişisel veri (hekim adı, telefon, e-posta) bekleyen öneride saklanır; (5) mobil sözleşme yeni."
+target: TBD (sahip kararı K-DCR-1'deki istenen tarih 2026-12-22; OD-1/2/3 ve A-6 yönü 2026-12-21 sahip kararıyla kapandı; A-6 2026-12-23'te Work Center sahibinin cevabıyla kapandı; inceleme turu 1 bulguları 2026-12-24'te, tur 2 bulguları 2026-12-25'te işlendi)
+form_field_count: 6
+risk: "HIGH — (1) yetki: temsilcinin doğrudan yazamadığı ana kayda onaylanan öneri sistem eliyle yazılır; onaylayanın yanlış çözülmesi yetkisiz kişiye karar verdirir; (2) Platform'a yeni okuma (onaylayan zinciri, XMC-001) ve Auth kataloğuna yeni anahtarlar (XMC-001); (3) iş akışı olay yolunda çağıran token'ı yok — ana kayda yazım ve referans doğrulaması bağlamsız çalışmalı; (4) kişisel veri (hekim adı, telefon, e-posta) bekleyen öneride saklanır; (5) mobil sözleşme yeni; (6) MOD-0023 okumaları bugün kiracıdaki her okuyucuya hekim adını ve ret nedenini verir — §3.4.3 okuma kapısı canlıya çıkış koşuludur."
 decision_ids: [K-DCR-1]
 predecessor: MOD-0149 (Account kayıt sistemi) · MOD-0150 (Contact, AccountContactLink) · MOD-0168 (ön sipariş onay deseni, WP-VW-W6) · WP-VW-W3 (CRM genel onay akışı `WorkflowApprovalFlow`)
 consumers: mobil uygulamalar (Android, iOS — mobil ekip) · Work Center (MOD-0023 görevi, Work Center sahibinin alanı) · Web CRM (onaylayan / tümünü okuyan)
@@ -29,7 +29,7 @@ dependencies:
   - MOD-0288 / Platform organizasyon koltuğu (temsilcinin koltuğu, tüzel kişiliği, yönetici zinciri — yeni okuma OD-1, OD-2)
   - Platform bildirimleri (iç gönderim; yeni dört olay kodu, CRM manifesti)
   - Platform ortak kayıt kodu servisi MOD-0040-FU02 (öneri kodu, OD-3)
-  - Diten.AuthService izin kataloğu (yeni dört anahtar, XMC-001 — OD-5) ve rol kullanıcılarını okuyan iç uç (OD-12)
+  - Diten.AuthService izin kataloğu (yeni beş anahtar, XMC-001 — OD-5, OD-20) ve rol kullanıcılarını okuyan iç uç (OD-12)
   - MOD-0023-FU06 (planlı; "yalnız kendi başlattığını iptal eder" kuralı — geri çekme hibesinin ön koşulu, §3.4.2)
   - Work Center (görev kartı; genel "karar kaynağında" kuralı §3.4.1, A-6 — XMC-001 izni 2026-12-23)
 ---
@@ -39,11 +39,11 @@ dependencies:
 > **TASLAK (draft).** Bu paket kod, commit, push, PR ya da dağıtım izni değildir. Kod yalnız paket `ready-for-dev`
 > olduktan sonra yazılır: bağımsız inceleme (CT-APR-02, yazandan ayrı oturum), onay satırı (CT-APR-01; yüksek risk,
 > paketi yazmamış biri) ve sahip kararı gerekir. E-0 canlı ölçümü (§17.3) DL-2 kodundan önce yapılır;
-> DL-1 onu beklemez.
+> DL-1 onu beklemez. MOD-0023 okuma kapısı (§3.4.3) canlıda ölçülmeden hiçbir öneri ucu canlıya çıkmaz.
 >
 > **Ne getirir:** Temsilci müşteri (kurum), kişi (hekim) ve müşteri–kişi bağı için yeni kayıt ya da var olan kayıtta
 > değişiklik **önerir**. Öneri, temsilcinin kendi şirketindeki bölge yöneticisine (yoksa ülke yöneticisine, o da yoksa
-> kiracının Admin'ine) Work Center görevi olarak gider. Onaylanınca değişiklik var olan komutlarla ana kayda yazılır;
+> kiracının Admin'ine) Work Center görevi olarak gider. Takılan öneriyi CRM yöneticisi kapatır ya da başka onaylayana yönlendirir. Onaylanınca değişiklik var olan komutlarla ana kayda yazılır;
 > reddedilince temsilciye nedenle birlikte bildirim gider. Onaydan önce mükerrer denetimi yapılır.
 
 ## 0. Kimlik Geçidi ve Ev Kararı
@@ -72,7 +72,7 @@ düzenlemez; önerir. Öneriyi temsilcinin bölge yöneticisi Work Center görev
 Center'da olur").
 
 **Hedef kullanıcı.** Saha temsilcisi (mobil; `CrmUser` rolü); onaylayan (bölge yöneticisi, ülke yöneticisi ya da kiracı
-Admin'i); veri sorumlusu (tümünü okuma, isteğe bağlı).
+Admin'i); CRM yöneticisi (takılan öneriyi kapatır ya da yönlendirir); veri sorumlusu (tümünü okuma, isteğe bağlı).
 
 **Sahip cevapları (2026-12-21, karar kaydı "Sahip cevapları"):**
 
@@ -101,7 +101,8 @@ Admin'i); veri sorumlusu (tümünü okuma, isteğe bağlı).
 - `AccountContactProposal` kaydı, durumları, temsilcinin oluşturma / okuma / geri çekme uçları.
 - Onaylayan çözümü (CRM tarafı) ve MOD-0023 turunun başlatılması; karar; olay ve okuma sırasında uzlaştırma.
 - Onaylanan önerinin var olan MOD-0149 / MOD-0150 komutlarıyla ana kayda yazılması.
-- Mükerrer denetimi (var olan kayıt ve bekleyen öneri).
+- Mükerrer denetimi (var olan kayıt ve bekleyen öneri); onaylayanın yeni hekim önerisini var olan hekime bağ olarak onaylaması.
+- Takılan önerinin CRM yöneticisi tarafından kapatılması ya da yönlendirilmesi (§3.4.4).
 - Sonuçlanan önerilerdeki kişisel verinin süresi dolunca silinmesi (§3.11).
 - Temsilciye bildirim (onay, ret, uygulanamadı).
 - Web: onaylayan / tümünü okuyan için öneri listesi ve inceleme paneli (DL-5).
@@ -117,7 +118,7 @@ Admin'i); veri sorumlusu (tümünü okuma, isteğe bağlı).
   durumu ve silme önerisi — kapsam dışı; temsilci bunları önermez (§4.2).
 - Web'de temsilcinin öneri oluşturması — takip işi (§20); bu pakette öneri mobil ya da API ile açılır.
 - Work Center'da §3.4.1'deki genel kural dışında değişiklik; Work Center'a CRM'e özel kod (nesne türü adı dahil) girmez (A-6).
-- MOD-0023 iş akışı motorunda §3.4.1'deki isteğe bağlı başlatma alanı dışında değişiklik — yok; var olan çalışma anı aday listesi kullanılır.
+- MOD-0023 iş akışı motorunda §3.4.1'deki isteğe bağlı başlatma alanı, onun başlatma denetimleri ve §3.4.3 okuma kapısı dışında değişiklik — yok; var olan çalışma anı aday listesi kullanılır.
 - Mobil uygulama kodu — mobil ekibin işi; bu paket sözleşmeyi verir.
 
 **Sınır kuralları.**
@@ -159,7 +160,7 @@ Bağ silme önerilmez: bağı sonlandırmak bir değişikliktir (`Status = inact
 | `apply_failed` | Onaylandı ama ana kayda yazılamadı ya da onay geçersiz sayıldı; neden kodu saklanır | Uygulayıcı |
 | `rejected` | Reddedildi; neden zorunlu | Onaylayanın kararı |
 | `withdrawn` | Temsilci karardan önce geri çekti | Temsilci |
-| `closed` | Tur CRM dışında kapandı; neden `proposal_round_cancelled` ya da `proposal_round_timed_out` | MOD-0023 sonucu |
+| `closed` | Kararsız kapandı; neden `proposal_round_cancelled`, `proposal_round_timed_out`, `proposal_start_unknown` ya da `proposal_closed_by_admin` | MOD-0023 sonucu, kurtarma işi (§3.5.2) ya da CRM yöneticisi (§3.4.4) |
 | `not_sent` | İç son durum: tur kesin olarak başlatılamadı; listede görünmez, değerleri hemen silinir | Gönderim |
 
 **MOD-0023 sonuçlarının eşlemesi (kapalı liste):**
@@ -172,13 +173,22 @@ Bağ silme önerilmez: bağı sonlandırmak bir değişikliktir (`Status = inact
 | `cancelled`, `WithdrawRequestedAt` boş | `closed` / `proposal_round_cancelled` | `closed` |
 | `timed-out` | `closed` / `proposal_round_timed_out` | `closed` |
 
-- **Gönderim sırası.** Doğrulama ve onaylayan çözümü geçmeden hiçbir şey yazılmaz. Sonra öneri `submitting` yazılır, tur
-  `idempotencyKey = öneri kimliği` ile başlatılır, öneri `pending` olur. Kesin ret (şablon yok, 4xx) → `not_sent`. Sonuç
-  bilinmiyorsa (zaman aşımı, 5xx) öneri `submitting` kalır ve 503 döner. Temsilci aynı `clientRequestId` ile yeniden
-  gönderince ya da listesini okuyunca başlatma aynı anahtarla yinelenir; MOD-0023 var olan turu verir. Böylece ne yetim tur
-  ne ikinci öneri doğar.
+- **Gönderim sırası.** Doğrulama ve onaylayan çözümü geçmeden hiçbir şey yazılmaz. Sonra öneri `submitting` yazılır (aday
+  listesi ve şablon kodu öneride saklanır), tur genel akışın anahtarıyla başlatılır
+  (`crm.account-contact-proposal:{öneri kimliği}:r{tur no}`, `WorkflowApprovalCore.cs:48`), öneri `pending` olur.
+- **İlk denemede** kesin ret (şablon yok, 4xx) → `not_sent`. Sonuç bilinmiyorsa (zaman aşımı, 5xx) öneri `submitting` kalır
+  ve 503 döner.
+- **Yineleme.** Temsilci aynı `clientRequestId` ile yeniden gönderince ya da listesini okuyunca başlatma aynı anahtarla,
+  **saklanan** aday listesi ve şablonla yinelenir; onaylayan yeniden çözülmez, çünkü MOD-0023 aynı anahtarda farklı veri
+  görürse 409 döner (`StartWorkflowInstanceHandler.cs:590-608`). Yinelemede 4xx gelirse önce `instances/by-objects` okunur:
+  tur varsa öneri `pending` olur, okuma başarılı ve boşsa `not_sent`, okunamazsa `submitting` kalır (503).
+- **Aday öneriyi açınca.** Kart açıkken öneri hâlâ `submitting` ise adayın kendi token'ıyla yapılan okuma turu bulur ve
+  öneriyi `pending` yapar; "Aç" boşa çıkmaz.
+- **`not_sent` ve aynı `clientRequestId`:** ilk kesin hata (`StartFailureCode`) aynen döner; yeni deneme yeni
+  `clientRequestId` ister. `submitting` öneri 24 saat içinde çözülmezse §3.5.2 kurtarma işi kapatır.
 - Taslak durumu yoktur (taslağı mobil cihaz tutar).
-- `applied`, `apply_failed`, `rejected`, `withdrawn`, `closed`, `not_sent` son durumlardır. **Yeniden gönderme (A-2):**
+- `applied`, `apply_failed`, `rejected`, `withdrawn`, `closed`, `not_sent` son durumlardır; son duruma geçiş
+  anı `ClosedAt`'e bir kez yazılır, sonra değişmez. **Yeniden gönderme (A-2):**
   temsilci reddedilen, uygulanamayan ya da kapanan öneriden yeni bir öneri açar (`PreviousProposalId` dolu); eski öneri
   değişmez.
 - Silme yoktur; öneri soft delete edilmez, son durumuyla kalır. Taşıdığı kişisel veri §3.11'e göre silinir.
@@ -209,6 +219,8 @@ adı (`level`) yalnız hangi adımın sonuç verdiğini söyler. Platform okumas
 - Uç (OD-2): `GET api/platform/organization/seats/{userId}/proposal-approvers` →
   `{ level: area-manager | head-of-country | tenant-admin | none, positionId?, positionName?, legalEntityId?, approvers: [{ userId, displayName }] }`.
   Bugünkü `line-managers` okuması (`OrganizationSeatsController.cs:45`) tüzel kişilik süzgeci ve son iki basamağı taşımaz.
+  `?levels=all` ilk sonuçta durmaz: zincirdeki bütün dolu pozisyonların, ülke yöneticisinin ve kiracı Admin'inin sahiplerini
+  birlikte verir (yalnız yönlendirme listesi için, §3.4.4).
 - **Auth iç ucu (OD-12):** `GET api/internal/roles/{roleName}/active-users?tenantId=` — servis kimliğiyle, tek kiracı, yalnız
   etkin ve silinmemiş kullanıcı, yalnız kimlik ve görünen ad (e-posta dönmez), en çok 50 satır. Yalnız Platform çağırır;
   Gateway'e açılmaz. Kesin yol ve kimlik doğrulama biçimi Auth'un bugünkü iç uçlarının kalıbıdır (`InternalRolesController.cs`).
@@ -227,14 +239,18 @@ adı (`level`) yalnız hangi adımın sonuç verdiğini söyler. Platform okumas
   Şablon yoksa 409 `proposal_workflow_template_missing`. Şablonu kiracı yöneticisi açar (yapılandırma; §7).
 - **Şablonun kendi adayı varsa** MOD-0023 çalışma anı adaylarını yok sayar (`StartWorkflowInstanceHandler.cs:136-138`) ve
   görev A-1 dışındaki birine düşer. Bu yüzden `DecisionSurface = source` başlatmasında ilk adımın kendi adayı varken çalışma
-  anı adayı da gelirse Platform 409 `WORKFLOW_RUNTIME_CANDIDATES_IGNORED` döner, tur açılmaz; CRM bunu
-  `proposal_workflow_template_invalid` olarak verir. Alanı göndermeyen başlatmalar bugünkü gibi çalışır.
+  anı adayı da gelirse Platform 409 `WORKFLOW_RUNTIME_CANDIDATES_IGNORED` döner, tur açılmaz.
+- **Şablon tek adımlıdır.** İkinci adım olursa MOD-0023 ilk onayda başarı döner ama örnek açık kalır
+  (`WorkflowTaskTransitionSupport.cs:196-198`, `:230-238`) ve ikinci adımın adayı A-1 dışındadır. `source` başlatmasında
+  birden çok adım varsa Platform 409 `WORKFLOW_SOURCE_REQUIRES_SINGLE_STEP` döner, tur açılmaz. Adım e-imza istemez.
+- CRM iki ret kodunu da `proposal_workflow_template_invalid` olarak verir. Alanı göndermeyen başlatmalar bugünkü gibi çalışır.
 - Tur, kayıt ve karar CRM'in genel onay akışıyla yürür (`WorkflowApprovalCore.cs:162-197` gönderim, `:249-253` karar):
   `WorkflowApprovalKind` listesine yeni tür eklenir; gönderime isteğe bağlı aday listesi eklenir (eklemeli değişiklik;
   var olan iki tür aynen — ön siparişin `ClaimWorkflowStartRequest` ekiyle aynı biçim).
 - Görev kartı Work Center'da bugünkü yedek çözücüyle görünür: başlatıcının verdiği başlık / alt başlık / bağlantı
   (`SnapshotApprovalSourceResolver.cs:14-16` her nesne türünü yanıtlar; `WorkflowApprovalWorkItemProvider.cs:143-175`
-  önce sahibi olan çözücüyü, yoksa yedeği kullanır). Başlık: `{tür etiketi} · {kurum ya da hekim adı}`; hekimin
+  önce sahibi olan çözücüyü, yoksa yedeği kullanır). Başlık: `{tür etiketi} · {kurum ya da hekim adı}`; onaylayan
+  hangi hekim olduğunu görsün diye ad başlıkta kalır (sahip kararı 2026-12-25, OD-19), sızıntıyı §3.4.3 kapatır. Hekimin
   başka bilgisi (telefon, e-posta, uzmanlık, adres) başlığa, alt başlığa ya da fişlere yazılmaz (sahip kararı 2026-12-24).
   Alt başlık: temsilcinin adı, bağlantı `/CRM/AccountContactProposals?id={id}`, fişler: tüzel kişilik öneki, ülke.
 - Sonuç iki yoldan gelir: MOD-0023 tamamlanma olayı (`ClaimWorkflowOutcomeConsumer.cs:14-33` — nesne türüne göre yönlendirme;
@@ -276,7 +292,66 @@ ister (`WorkflowDefinitionsController.cs:278-279`) ve temsilcide bu anahtar yokt
   kalır; sonuç bilinmiyorsa işaret kalır ve tur sonucu §3.2 eşlemesiyle belirler.
 - Hata: 403 `proposal_withdraw_forbidden` (anahtar yok); 409 `proposal_withdraw_not_possible` (bekleyen adım yok ya da
   görev yükseltilmiş); 503 `proposal_workflow_unavailable`.
-- Hibe gelene kadar mobil "Geri çek" düğmesini göstermez; onaylayanın reddi açık kalan tek yoldur.
+- Yönlendirilmiş turu (§3.4.4) temsilci başlatmadığı için geri çekemez: 409 `proposal_withdraw_not_possible`.
+- Hibe gelene kadar mobil "Geri çek" düğmesini göstermez; açık kalan yollar onaylayanın reddi ve CRM yöneticisinin
+  kapatmasıdır.
+
+#### 3.4.3 MOD-0023 okuma kapısı — `source` örnekleri (OD-19)
+
+**Ölçülen sızıntı.** `platform.workflow.instances.view` taşıyan herkes kiracının bütün örneklerini başlığıyla, bütün
+görevlerini ve her örneğin yorumlarını okur (`GetWorkflowInstanceListHandler.cs:22-25`, `GetWorkflowTaskListHandler.cs:20-23`,
+`GetWorkflowInstanceHistoryHandler.cs:51-123`, `WorkflowModels.cs:645-662`). Temsilci rolü bu anahtarı ön sipariş için taşır.
+
+**Kural.** `DecisionSurface = source` olan örneği yalnız şu kişiler görür: başlatan (`StartedByUserId`); herhangi bir
+görevinin güncel atama kaydında aday olan (`WorkflowTaskTransitionSupport.IsListedFor`); o örnekte işlem yapmış kişi (geçiş
+kaydı); yetkili yönetici okuyucu = `platform.workflow.definitions.manage` (`IActorPermissionContext.Has`). Yönetici anahtarı
+yeni değildir: iptal kuralı için de aynı anahtar seçildi (MOD-0168-FU01 karar kaydı, "FU06 tasarım kararı", 2026-12-09) ve
+kiracı rolüne verilemez. Öteki okuyucuya örnek **yoktur**. Kural tek yerdedir (`WorkflowInstanceReadGate`) ve nesne türü adı
+taşımaz. `inline` örnekte kapı çalışmaz.
+
+| Okuma yolu | Görmeyene |
+|---|---|
+| `GET instances`, `GET tasks` | satır yok |
+| `GET instances/{id}`, `GET instances/{id}/history` | 404 `NOT_FOUND_NON_LEAKAGE` (yok olan örnekle aynı) |
+| `GET instances/by-objects` | o nesne için boş liste (`includeDeleted` dahil) |
+| E-imza konusu (`WorkflowTaskSignableSubjectProvider.cs:54-84` başlığı döner) | konu bulunamadı |
+
+Ölçülüp dokunulmayan yollar: `tasks/mine` ve Work Center panosu yalnız adaya gösterir (`GetMyWorkflowTasksHandler.cs:64-70`,
+`WorkflowApprovalWorkItemProvider.cs:408-419`); Work Center tekil okuması yalnız görev motoru görevidir
+(`WorkItemsController.cs:137`); tamamlanma olayında başlık ve yorum yoktur; `transitions/evaluate` yalnız durum döner;
+güvenilir tüketici uçları servisler arasıdır. MOD-0023 kendisi bildirim göndermez.
+
+- **Ret nedeni** için ek kod yoktur: neden yalnız geçmişte durur ve geçmiş aynı kapıyla kapanır. Nedeni yalnız CRM'de tutmak
+  seçilmedi; panel dışı reddin nedeni yine MOD-0023'te kalırdı ve kapı zaten gerekirdi.
+- **Tüketiciler (ölçüldü).** CRM (claim, bilgi yolu, mevzuat metni, itiraz, fiyat, ön sipariş), MDM ve Inventory istemcileri,
+  Web Claims geçmişi (`ClaimsController.V2.cs:280`) ve Web iş akışı konsolu bu okumaları kullanır; hiçbiri `DecisionSurface`
+  göndermez, davranışları değişmez.
+- **CRM uzlaştırması** çağıranın token'ıyla koşar (`GatewayClaimWorkflowClient.cs:304-321`). Temsilci başlatan, onaylayan aday
+  olduğu için ikisi de turu görür. Üçüncü okuyucuda (`read-all`, CRM yöneticisi) cevap boştur. **Boş cevap "tur yok" demek
+  değildir:** yalnız öneriyi gönderen temsilcinin yinelemesi boş cevaptan `not_sent` çıkarır (§3.2); öteki her durumda öneri
+  olduğu gibi kalır, hata verilmez.
+- **Canlıya çıkış koşulu:** bu kapı canlı Platform'da temsilci token'ıyla ölçülmeden (E-3) CRM öneri uçları canlıya çıkmaz.
+
+#### 3.4.4 CRM yöneticisi: kapatma ve yönlendirme (OD-17)
+
+Görev aday dışı birine devredilmiş, aday ayrılmış ya da kimse karar vermiyorsa öneri `pending` kalır ve aynı hedefe yeni
+öneri açılamaz. Çıkış yolu `crm.account-contact-proposal.manage` anahtarıdır. İki işlem de yalnız `pending` öneride çalışır
+(değilse 409 `proposal_not_pending`), neden ister (400 `proposal_admin_reason_required`) ve `AdminActions` satırı ile merkezi
+denetim kaydı bırakır. Temsilci kendi önerisinde bu işlemleri yapamaz (403 `proposal_self_decision`).
+
+- **Kapat:** öneri `closed` / `proposal_closed_by_admin` olur, `PendingKey` boşalır, temsilciye `closed` bildirimi gider.
+- **Yönlendir:** hedef kişi yalnız `GET /{id}/reassign-candidates` listesinden seçilir (Platform `levels=all`, §3.3). Listede
+  temsilci (öneren) ve yönlendiren kişi yoktur; liste dışı kişi 409 `proposal_reassign_target_invalid`. Yönlendirenin
+  dışlanması zorunludur: yeni turu o başlatır, MOD-0023 başlatana onay verdirmez. Sıra: yeni tur başlatılır (anahtar tur
+  no, hedef ve yönlendireni taşır) → öneri `Version` koşuluyla tek yazımda yeni tura geçer (`Approval` yenilenir, eskisi
+  `PreviousApprovals`'a, eski tur `proposal_reassigned` ile kapalı) → eski görev iptal edilmeye çalışılır. Başlatmanın sonucu
+  bilinmiyorsa öneri değişmez, 503. Araya karar girdiyse 409 `proposal_not_pending`.
+- **Kapanan turun sonucu öneriyi değiştirmez:** sonuç yalnız önerinin açık turuyla eşleşirse işlenir.
+- **Artık görev.** CRM yöneticisi eski MOD-0023 görevini her zaman iptal edemez (iptal, MOD-0023-FU06'dan sonra başlatana ya
+  da `definitions.manage`'a kalır; yükseltilmiş görev iptal edilemez, `WorkflowTaskTransitionSupport.cs:679`). İptal
+  edilemezse işlem yine başarılıdır. Kart açılınca panel "bu öneri kapandı / yönlendirildi" der ve tek düğme verir:
+  `POST /{id}/dismiss-task` çağıranın bu öneriye ait, açık turda olmayan görevini MOD-0023'te kapatır; öneri değişmez.
+  Aynı yol §3.2'deki geç açılmış turun görevini de temizler. Böyle bir görev yoksa 409 `proposal_not_pending`.
 
 ### 3.5 Karar ve ana kayda uygulama
 
@@ -285,15 +360,23 @@ ister (`WorkflowDefinitionsController.cs:278-279`) ve temsilcide bu anahtar yokt
 - **Karar:** `approve` | `reject`. Ret nedeni zorunlu (400 `proposal_rejection_reason_required`; A-2). Temsilci kendi
   önerisine karar veremez (403 `proposal_self_decision`; `WorkflowApprovalCore.cs:249-253`). `pending` olmayan öneri 409
   `proposal_not_pending`.
+- **Genel akışın "kendi kaydı" denetimi** `CreatedBy`, `UpdatedBy` ve turu gönderene bakar (`WorkflowApprovalCore.cs:79-82`).
+  Bu yüzden öneride `UpdatedBy` **her zaman temsilcidir**; onaylayanın niyeti, uzlaştırma, yönetici işlemi ve uygulama bu
+  alanı yazmaz. Kim ne yaptı bilgisi `DecisionIntents`, `Decision`, `AdminActions` ve denetim kaydındadır. Yoksa niyetini
+  yazan onaylayan kendi kararını veremezdi.
 - **Aday, öneride saklanan listedir.** Karar ucu ve sonuç yolu karar vereni `Approval.ApproverUserIds` ile karşılaştırır.
   Listede olmayan 403 `proposal_not_approver`. MOD-0023 görevi başkasına devredilebilir
   (`WorkflowTaskTransitionSupport.cs:381-501`); devralan listede değilse kararı geçmez, listede olup görevi devretmiş kişiyi
-  de MOD-0023 reddeder (403 `proposal_not_approver`). Öneri `pending` kalır; tur iptal edilince `closed` olur.
+  de MOD-0023 reddeder (403 `proposal_not_approver`). Öneri `pending` kalır; çıkış yolu CRM yöneticisidir (§3.4.4).
 - **Panel yolu (CRM ekranı ya da mobil karar ucu):** tek istekte kuru denetim (doğrulama, referans, mükerrer, hedef
   karşılaştırması; onaylayanın token'ıyla) → `DecisionIntents`'e kayıt → MOD-0023 kararı → uygulama.
-- **Niyet, tur ve karar veren başınadır.** Herkes yalnız kendi satırını yazar. MOD-0023 kararı **kesin** reddederse o satır
-  silinir; sonuç bilinmiyorsa (zaman aşımı, 5xx) kalır ve istek 503 döner. Birinin yazması ya da silmesi ötekinin satırına
-  dokunmaz (alan bazında koşullu yazım).
+- **Niyet, tur ve karar veren başınadır** ve kararın tamamını taşır: karar, ret nedeni, mükerrer gerekçesi, bağlanacak hekim
+  (§3.5.7). Herkes yalnız kendi satırını yazar; birinin yazması ya da silmesi ötekinin satırına dokunmaz (alan bazında
+  koşullu yazım). Sonuç bilinmiyorsa (zaman aşımı, 5xx) satır kalır ve istek 503 döner.
+- **"Açık görev yok" kesin ret değildir.** İlk çağrı işlenip cevabı kaybolduysa yineleme bu cevabı alır
+  (`WorkflowApprovalCore.cs:299-313`). Bu cevapta ve görev bulunamadığında önce turun sonucu okunur: karar çağıranınsa ve
+  niyetle aynıysa uygulanır, 200 döner; tur başka kararla kapandıysa niyet silinir, 409 `proposal_not_pending`; sonuç
+  okunamazsa niyet kalır, 503. Niyet yalnız 403 ya da 400 türü kesin rette ve bu kesinleşen durumda silinir.
 - **Work Center kartından karar verilmez** (§3.4.1). Panel dışında açık kalan iki yol vardır: MOD-0023 karar ucu ve Web'deki
   genel görev ekranı (`WorkflowController.cs:94-100`, `Platform/Workflow/tasks.js:376-377`). Bu yollardan gelen sonuç:
 
@@ -301,11 +384,14 @@ ister (`WorkflowDefinitionsController.cs:278-279`) ve temsilcide bu anahtar yokt
 |---|---|
 | Onay, eşleşen niyet var (aynı tur, aynı karar veren, `approve`) | uygulanır (yarıda kalan panel kararı) |
 | Onay, niyet yok (OD-11) | `apply_failed` / `proposal_decided_outside_panel`; ana kayda yazılmaz |
-| Onay, karar veren `ApproverUserIds` dışında ya da bilinmiyor | `apply_failed` / `proposal_decided_by_non_approver`; ana kayda yazılmaz |
-| Ret, karar veren kim olursa olsun | `rejected` (ana kayda yazım yok) |
+| Onay, karar veren kesin biliniyor ve `ApproverUserIds` dışında | `apply_failed` / `proposal_decided_by_non_approver`; ana kayda yazılmaz |
+| Onay, karar veren okunamadı (görev okuması ayrıdır ve düşebilir, `WorkflowApprovalCore.cs:648-656`) | öneri değişmez, sonraki okuma yeniden dener (`WorkflowApprovalCore.cs:508-512` kuralı) |
+| Ret, karar veren kim olursa olsun | `rejected` (ana kayda yazım yok); eşleşen `reject` niyeti varsa neden ondan alınır |
 
-- **Panel dışı ret nedeni.** Tamamlanma olayı yorum taşımaz (`WorkflowInstanceCompletedV1.cs`) ve geçmiş ancak bir kullanıcı
-  token'ıyla okunur (`WorkflowApprovalCore.cs:373-404`). Öneri `ReasonPending = true` ile `rejected` olur; bildirim hemen
+- **Panel reddi ve olay sırası.** Olay panel isteğinden önce işlenebilir; neden niyet satırında durduğu için öneri ve bildirim
+  nedeni yine taşır.
+- **Panel dışı ret nedeni** (eşleşen niyet yok). Tamamlanma olayı yorum taşımaz (`WorkflowInstanceCompletedV1.cs`) ve
+  geçmiş ancak bir kullanıcı token'ıyla okunur (`WorkflowApprovalCore.cs:373-404`). Öneri `ReasonPending = true` ile `rejected` olur; bildirim hemen
   gider ve nedenin öneri ayrıntısında olduğunu söyler. İlk yetkili okuma nedeni MOD-0023 geçmişinden tamamlar; yorum boşsa
   "Neden yazılmadı" gösterilir.
 
@@ -315,12 +401,19 @@ ister (`WorkflowDefinitionsController.cs:278-279`) ve temsilcide bu anahtar yokt
 
 1. **Kapı:** `pending → applying` geçişi önerinin `Version`'ına koşullu tek yazımdır; aynı yazımda `ApplyStartedAt`, karar ve
    yaratma türlerinde önceden üretilen `PlannedTargetId` (ve bağ için `PlannedLinkId`) saklanır. Kapıyı kaybeden hiçbir komut
-   çağırmaz (emsal: durum önce kaydedilir, `PreOrderApprovalService.cs:219`).
+   çağırmaz (emsal: durum önce kaydedilir, `PreOrderApprovalService.cs:219`). Kapıyı aynı turda **aynı kişinin aynı kararı**
+   kazandıysa (olay öne geçti) panel 200 ve güncel öneriyi döner; başkasının kararıysa 409 `proposal_not_pending`.
 2. **Komut:** §3.1 tablosundaki komut MediatR ile, uygulayıcı bağlamında (§3.5.3) çağrılır. Yaratma handler'ları yeni kaydın
    kimliğini bağlamdaki `PlannedTargetId`'den alır, bağlam yoksa bugünkü gibi üretir. `_id` tekil olduğu için ikinci yaratma
    veritabanında reddedilir.
 3. **Sonuç:** başarı → `applied`; **kesin** hata → `apply_failed` + kod (§3.5.5); **geçici** hata (503, zaman aşımı,
-   veritabanına erişilemiyor) → `applying` kalır, son durum yazılmaz.
+   veritabanına erişilemiyor) → `applying` kalır, son durum yazılmaz. Son durum yazımı da `Version` koşulludur.
+4. **Yaratmada hata önce kayda sorulur.** Yaratma ya da bağ komutu **hangi hatayı** dönerse dönsün (`_id` tekilliği, etkin
+   kopya 409'u, istisna) son durum yazılmadan `PlannedTargetId` / `PlannedLinkId` okunur; kayıt varsa sonuç başarıdır.
+   Yavaş kalan ilk çalışan ile devralan yarışınca kaybeden böylece `apply_failed` yazmaz.
+5. **Değerler gönderimde komutla aynı biçime getirilir** (kırpma, e-postayı küçük harfe çevirme, `UpdateContactHandler.cs:61-81`)
+   ve öyle saklanır; her eşitlik karşılaştırmasında hedefin bugünkü değeri de aynı işlevden geçer. Yazılmış değişiklik bu
+   yüzden "hedef değişti" görünmez.
 
 **Kurtarma.** `ApplyStartedAt` 2 dakikadan eskiyse olay, uzlaştırma ya da öneriyi okuyan ilk istek kapıyı `Version` koşuluyla
 devralır:
@@ -332,12 +425,24 @@ devralır:
 | Hekim + bağ | önce hekim, sonra bağ aynı kuralla |
 
 Tamamlanma olayının tekil kaydı uygulamadan önce yazılır (`ClaimWorkflowOutcomeConsumer.cs:97-103`), yani yarıda kalan olay
-yeniden gelmez; kurtarma bu yüzden okumadaki uzlaştırmaya dayanır (temsilcinin ve onaylayanın listesi ile ayrıntı).
+yeniden gelmez; kurtarma okumadaki uzlaştırmaya ve aşağıdaki işe dayanır.
+
+**Kurtarma işi (kimse okumazsa).** `ProposalRecoveryHostedService` 5 dakikada bir koşar (emsal
+`PreOrderTransmissionHostedService.cs:58-94`), token istemez, öneri başına ayrı kapsamda `RecoverAccountContactProposalCommand`
+gönderir:
+
+| Durum | İş ne yapar |
+|---|---|
+| `applying`, `ApplyStartedAt` 2 dakikadan eski | kapıyı devralır, yukarıdaki tabloyla tamamlar |
+| `submitting`, 24 saatten eski | `closed` / `proposal_start_unknown`; `PendingKey` boşalır, temsilciye `closed` bildirimi gider; tur aslında açıldıysa görevi §3.4.4 artık görev yoluyla kapanır |
+
+`pending` önerinin turunu iş okuyamaz (MOD-0023 okuması kullanıcı token'ı ister); orada olay, okuma ve CRM yöneticisi kalır.
 
 #### 3.5.3 Uygulayıcı bağlamı (F-1, F-2)
 
 Uygulayıcı komutu kendi DI kapsamında, `ProposalApplyContext` ile çalıştırır. Bağlamı yalnız uygulayıcı kurar; HTTP gövdesi,
-başlık ya da sorgudan kurulamaz (tür `internal`, denetleyiciler başvuramaz). Etkisi üç yerdedir:
+başlık ya da sorgudan kurulamaz: `Api` ve `Infrastructure` yalnız okuma arayüzünü (`IProposalApplyScope`) görür, kuran tür
+`Application` içinde `internal`'dır. Etkisi üç yerdedir:
 
 - **Kiracı:** önerinin `TenantId`'si (`PreOrderTransmissionHostedService.cs:82-84` kalıbı).
 - **Satır görünürlüğü (MOD-0149-FU02):** `UpdateAccountHandler`, `UpdateContactHandler` ve bağ handler'ları hedefi
@@ -347,13 +452,15 @@ başlık ya da sorgudan kurulamaz (tür `internal`, denetleyiciler başvuramaz).
 - **Referans doğrulaması:** bağlam içinde sarmalayıcı BRD'ye gitmeden "geçerli" döner; değerler karar anındaki kuru
   denetimde onaylayanın token'ıyla doğrulanmıştır (token olmayan olay yolunda BRD çağrısı yapılamaz,
   `GatewayReferenceDataValidator.cs:475-481`). `IReferenceMetadataReader` ve `IReferenceDataCatalogReader` aynı kayda tür
-  dönüşümüyle bağlıdır (`Infrastructure/DependencyInjection.cs:273-280`); sarmalayıcı bu iki bağı bozmamalıdır.
+  dönüşümüyle bağlıdır (`Infrastructure/DependencyInjection.cs:275-280`); sarmalayıcı bu iki bağı bozmaz (AC-81).
   **Kabul edilen risk:** kuru denetim ile uygulama arasında (yarıda kalan kararda dakikalar) yayımdan kalkan bir değer yine
   yazılabilir; sonuç ofisin sonradan düzelteceği bir etikettir.
 
 **Denetim aktörü.** Panel yolunda aktör karar verendir (kendi isteği). Olay ve uzlaştırma yolunda aktör `System`'dir; karar
-veren önerinin `Decision` alanında durur. Uzlaştırmayı tetikleyen okuyucu aktör yazılmaz: `CrmCentralAuditScope` bağlam
-"sistem" ise HTTP kullanıcısına bakmaz.
+veren önerinin `Decision` alanında durur. Denetim aktörü komut gövdesinden **önce** okunur (`CentralAuditRecorder.cs:112-116`);
+bu yüzden yalnız hedef komut değil, sonuç komutunun kendisi de (`ApplyAccountContactProposalOutcomeCommand`,
+`RecoverAccountContactProposalCommand`) sistem bağlamı kurulmuş ayrı kapsamda gönderilir. `CrmCentralAuditScope` bağlam
+"sistem" ise HTTP kullanıcısına bakmaz: uzlaştırmayı tetikleyen okuyucu ne hedefin ne önerinin kaydında aktör olur.
 
 #### 3.5.4 Değişiklikte üzerine yazma koruması (F-4, F-13)
 
@@ -362,22 +469,22 @@ veren önerinin `Decision` alanında durur. Uzlaştırmayı tetikleyen okuyucu a
   engellemez.
 - `TargetVersion` yalnız kurumda vardır: `UpdateAccountCommand` güncel sürümle (`expectedVersion`) çağrılır, araya giren
   yazım 409 verirse karşılaştırma bir kez yinelenir. Hekim ve bağda sürüm artmaz ve komutlarında sürüm alanı yoktur
-  (`ContactRepository.cs:114-118`, `AccountContactLinkRepository.cs:112-116`). **Kalan risk:** hekim ve bağda karşılaştırma
+  (`ContactRepository.cs:140-144`, `AccountContactLinkRepository.cs:112-116`). **Kalan risk:** hekim ve bağda karşılaştırma
   ile yazım arasındaki milisaniyelik aralık korunmaz; bugün ofis yazımlarında da böyledir. Sürüm eklemek takip işidir (§20).
-- Güncelleme komutları bütün kaydı değiştirir; gönderilmeyen alan silinir (`UpdateContactHandler.cs:52-60`,
-  `AccountContactCommandHandlers.cs:272`). Uygulayıcı komutu **güncel kayıt + önerilen alanlar** olarak kurar: fotoğraf,
+- Güncelleme komutları bütün kaydı değiştirir; gönderilmeyen alan silinir (`UpdateContactHandler.cs:61-81`,
+  `AccountContactCommandHandlers.cs:294`). Uygulayıcı komutu **güncel kayıt + önerilen alanlar** olarak kurar: fotoğraf,
   görünen ad, `Status`, `ReportsToContactId` ve öteki alanlar güncel kayıttan gelir. Görünen ad yalnız ad ya da soyad
   önerildiyse yeniden türetilir.
 
 #### 3.5.5 Hata kodları
 
-Kişi ve bağ komutları makine kodu üretmez (`CreateContactHandler.cs:39`, `AccountContactCommandHandlers.cs:127-180`) ve genel
+Kişi ve bağ komutları makine kodu üretmez (`CreateContactHandler.cs:39`, `AccountContactCommandHandlers.cs:127-192`) ve genel
 akışın zarfı kod–mesaj sırasındadır (`WorkflowApprovalCore.cs:74`). Öneri katmanı her hatayı FU01 biçimine
 (`errors: [mesaj, kod]`) kapalı bir tabloyla çevirir; yabancı kod dışarı sızmaz:
 
 | Kaynak | Öneri kodu |
 |---|---|
-| Kurum komutunun kendi kodu | aynen |
+| Kurum komutunun kendi kodu (yalnız kurumda) | aynen |
 | Kişi / bağ komutu 400 ya da kodsuz doğrulama | `proposal_target_validation_failed` (mesaj hedef komutunki) |
 | Kişi / bağ komutu 404 | `proposal_target_not_found` |
 | Kişi / bağ komutu 409 | `proposal_target_conflict` |
@@ -391,11 +498,24 @@ oluşan hekimi gösterir. Temsilci bu öneriden yeniden gönderince (`PreviousPr
 yapar ve hekimi `AppliedTargetId`'den alır: ikinci hekim yaratılmaz, mükerrer denetimi bu hekimi saymaz. Bağsız hekim
 temsilciye görünmediği için bu tek durumda hekimin görünürlük denetimi yerine "kendi önceki önerimin sonucu" denetimi yapılır.
 
+#### 3.5.7 Yeni hekim önerisini var olan hekime bağ olarak onaylama (OD-18)
+
+Hekim zaten kayıtlıysa ama temsilci onu görmüyorsa (bağsız ya da başka bölgede, `AccountVisibility.cs:334-342`) temsilci bağ
+öneremez. Onaylayan bu durumda `contact.create` önerisini `linkToContactId` ile onaylar.
+
+- Yalnız `Link` taşıyan `contact.create` için (yoksa 400 `proposal_link_account_missing`) ve yalnız sunucunun o anda yeniden
+  bulduğu hekim eşleşmelerinden biriyle (değilse 400 `proposal_link_target_invalid`).
+- Uygulayıcı yalnız `LinkContactToAccountCommand` çağırır: yeni hekim yaratılmaz, var olan hekimin hiçbir alanı değişmez.
+  `AppliedTargetId` var olan hekim, `Decision.appliedAs = link-existing`. Bu seçim o hekim eşleşmesi için mükerrer
+  gerekçesinin yerine geçer.
+- **Karar öncesinde sızıntı yok (OD-15 korunur):** temsilcinin gördüğü hiçbir yanıt hekimin kayıtlı olduğunu söylemez.
+  Karardan sonra temsilci hekimi yeni bağ sayesinde FU02 kuralıyla görür.
+
 ### 3.6 Mükerrer denetimi (A-3)
 
 Kodda benzerlik denetimi **yok**; yalnız tam anahtar kuralları var: hesap kodu ve dış referans (`CreateAccountHandler.cs:72-84`),
 kişi dış referansı (`CreateContactHandler.cs:62-64`), bağda (kurum, kişi, rol) tekilliği ve birincil kuralı
-(`AccountContactCommandHandlers.cs:168-174`). Hesapta vergi numarası alanı yok (`Account.cs:8-42`). Bu yüzden kural
+(`AccountContactCommandHandlers.cs:177-186`). Hesapta vergi numarası alanı yok (`Account.cs:8-42`). Bu yüzden kural
 önerilir (**OD-8**, varsayılan aşağıdaki):
 
 | Hedef | Eşleşme anahtarı (normalleştirilmiş) | Güçlü işaret |
@@ -412,18 +532,23 @@ kişi dış referansı (`CreateContactHandler.cs:62-64`), bağda (kurum, kişi, 
   NameKey, CityKey, SpecialtyOrType, PhoneKey, EmailKey, Location, SourceUpdatedAt }`; indeksler `(TenantId, TargetType,
   NameKey)`, `(TenantId, TargetType, PhoneKey)`, `(TenantId, TargetType, EmailKey)`, tekil `(TenantId, TargetType, TargetId)`
   ve konum için `2dsphere`. Satırı kurum ve kişi depoları her ekleme, güncelleme ve silmede yazar (içe aktarma dahil);
-  yazılamazsa asıl kayıt bozulmaz, onarım işi tamamlar. Var olan kayıtları tekrar koşulabilir, partili bir arka plan işi
-  doldurur; doldurma bitmeden DL-4 canlıda açılmaz.
+  yazılamazsa asıl kayıt bozulmaz, kiracının "hazır" işareti düşer.
+- **Onarım işi ve "hazır" işareti.** `DuplicateKeyRepairHostedService` iki tur koşar: 5 dakikada bir son 24 saatte değişen ve
+  anahtarı eksik ya da eski kalan kayıtlar; gecede bir kiracının **bütün** kayıtları (doğrudan veritabanına yüklenen kayıt
+  depodan geçmez, `AccountRepository.cs:320-321`). İlk dolumu da gece turu yapar; tekrar koşulabilir ve partilidir.
+  `crm_duplicate_key_state` kiracı başına son tam turu tutar. Tam tur hiç bitmediyse, 48 saatten eskiyse ya da işaret
+  düştüyse denetim **eksiktir**: onaylayana "denetim eksik" görünür (`duplicateCheckIncomplete: true`) ve eşleşme varmış gibi
+  gerekçe istenir. Temsilciye bu bilgi dönmez.
 - **Süre ölçütü:** 45.000 kurum + 130.000 hekimlik kiracıda bir denetimin p95'i 500 ms altındadır.
 - Aranan yerler: kiracının var olan kayıtları + kiracının `pending` / `applying` önerileri (A-3 "bekleyen başka öneri").
 - **Temsilciye ne döner (sahip kararı, 2026-12-24):** yalnız genel uyarı — `duplicateSuspected: true`; sayı, ad, kod, şehir
   ya da kimlik dönmez, kayıt kendi bölgesinde olsa bile. Görmediği bir kaydın **yalnız** telefon ya da e-posta eşleşmesi
   uyarıyı da tetiklemez; bu eşleşme onaylayana gider. Böylece uç, bir telefonun başka bölgede kayıtlı olup olmadığını
   denemek için kullanılamaz. İki uçta (`POST /`, `POST /duplicate-check`) kullanıcı başına dakikada 30 istek sınırı vardır
-  (429 `proposal_rate_limited`).
+  (429 `proposal_rate_limited`). CRM'de hazır istek sınırı yoktur; `Program.cs`'e eklenir.
 - **Gönderimde:** uyarı varsa ve `duplicateAcknowledged` yoksa 409 `proposal_duplicate_suspected`; temsilci not yazıp
   onaylayarak yeniden gönderir.
-- **Onayda:** eşleşme varsa onaylayan `overrideDuplicates: true` ve gerekçe göndermeden onaylayamaz (409
+- **Onayda:** eşleşme varsa ya da denetim eksikse onaylayan `overrideDuplicates: true` ve gerekçe göndermeden onaylayamaz (409
   `proposal_duplicate_suspected`). Onaylayana bütün eşleşmeler ayrıntısıyla gösterilir (öneri bağlamı; ayrı okuma anahtarı
   gerekmez).
 - Değişiklik önerisinde aynı hedefe ikinci bekleyen öneri açılmaz (409 `proposal_pending_exists`). Var olan önerinin kimliği
@@ -466,10 +591,15 @@ Taban `api/crm/account-contact-proposals` (yeni ağ geçidi rotası, §15).
 | `GET /{id}` | `crm.account-contact-proposal.read` | Ayrıntı: alanlar, önce / sonra, durum, onaylayan, karar | DL-1 |
 | `POST /{id}/withdraw` | `crm.account-contact-proposal.create` | Kendi `pending` önerisini geri çeker; MOD-0023 turu iptal (§3.4.2) | DL-2 |
 | `GET /{id}/duplicates` | `crm.account-contact-proposal.approve` | Onaylayana bütün eşleşmeler | DL-4 |
-| `POST /{id}/decision` | `crm.account-contact-proposal.approve` | `approve` / `reject` + neden; uygular | DL-2 |
+| `POST /{id}/decision` | `crm.account-contact-proposal.approve` | `approve` / `reject` + neden; isteğe bağlı `linkToContactId` (§3.5.7, DL-4); uygular | DL-2 |
+| `POST /{id}/dismiss-task` | `crm.account-contact-proposal.approve` | Kapanmış ya da yönlendirilmiş turun artık görevini kapatır (§3.4.4) | DL-2 |
+| `POST /{id}/close` | `crm.account-contact-proposal.manage` | Takılan öneriyi nedenle kapatır (§3.4.4) | DL-2 |
+| `GET /{id}/reassign-candidates` | `crm.account-contact-proposal.manage` | Yönlendirilebilecek kişiler | DL-2 |
+| `POST /{id}/reassign` | `crm.account-contact-proposal.manage` | Başka onaylayana yönlendirir (§3.4.4) | DL-2 |
 
 Okuma kuralı: temsilci yalnız kendi önerilerini görür; `to-decide` çağıranın aday olduğu açık turlardır
-(MOD-0023 "benim görevlerim"); başkasının önerisi ve başka kiracınınki 404.
+(MOD-0023 "benim görevlerim"). Ayrıntıyı temsilci, şimdiki ya da önceki turun onaylayanı, turunda açık görevi olan kişi ve
+`read-all` taşıyan görür; ötekine ve başka kiracıya 404.
 
 ### 3.10 İzinler
 
@@ -478,25 +608,32 @@ Okuma kuralı: temsilci yalnız kendi önerilerini görür; `to-decide` çağır
 | `crm.account-contact-proposal.create` | temsilci (`CrmUser`) | öneri aç, geri çek |
 | `crm.account-contact-proposal.read` | temsilci, onaylayan | kendi önerileri / kararı beklenenler |
 | `crm.account-contact-proposal.approve` | bölge / ülke yöneticisi, Admin | karar (onay ve ret; ön siparişteki `commercial.pre-orders.approve` emsali) |
-| `crm.account-contact-proposal.read-all` | veri sorumlusu | kiracının bütün önerileri; açık hibe, kendiliğinden verilmez |
+| `crm.account-contact-proposal.read-all` | veri sorumlusu, CRM yöneticisi | kiracının bütün önerileri; açık hibe, kendiliğinden verilmez |
+| `crm.account-contact-proposal.manage` | CRM yöneticisi | takılan öneriyi kapat / yönlendir; açık hibe, kendiliğinden verilmez (OD-20) |
 
 Kayıt yeri: Auth kataloğu (`DataSeeder.cs:521-523`, `:534`, `:546` satırlarının yanına, modül kodu `crm-account`; XMC-001
 Auth sahibi izni — **OD-5**) ve Platform CRM manifesti (`CrmManifestProvider.cs:102-113` yanına yeni sayfa
 `ACCOUNT_CONTACT_PROPOSALS`). Temsilcinin öneri açabilmesi için ayrıca MOD-0023 başlatma anahtarı gerekir
 (`platform.workflow.instances.start`, temsilci rolünde zaten var — `ROL-VE-TEST-KULLANICISI.md` §1); onaylayanın karar
-için MOD-0023 görev anahtarları (onay / ret) taşıması gerekir. Geri çekme anahtarı §3.4.2'dedir.
+için üç MOD-0023 anahtarı gerekir: `platform.workflow.tasks.approve`, `platform.workflow.tasks.reject` ve görevini bulabilmesi
+için `platform.workflow.instances.view` (`WorkflowDefinitionsController.cs:134-145`; yoksa her karar 503 olur). CRM
+yöneticisine `manage` ile birlikte `read` + `read-all`, `platform.workflow.instances.start` + `.view` ve başkasının
+koltuğunu okumak için `platform.organization-seats.read` verilir. Geri çekme anahtarı §3.4.2'dedir.
 
 ### 3.11 Kişisel verinin ömrü
 
-- Sahip kararı 2026-12-24 (OD-16). Son duruma geçen öneride (`applied`, `apply_failed`, `rejected`, `withdrawn`, `closed`) alan değerleri **90 gün** sonra
-  silinir: `Values`, `Changes[].before/after`, `Link` serbest metinleri, `Note`, `DuplicateHits` ve hedefin adı. `not_sent`
-  önerinin değerleri hemen silinir. `RedactedAt` yazılır.
-- Kalan: kod, tür, durum, tarihler, hedef kimliği, değişen alanların **adları**, temsilci, karar veren, karar ve ret nedeni.
-  Ret nedeni alanına kişisel bilgi yazılmaması karar formunda söylenir.
+- Sahip kararı 2026-12-24 (OD-16). Alan değerleri `ClosedAt`'ten **90 gün** sonra silinir ve `RedactedAt` yazılır. Süre
+  `UpdatedAt`'e bağlı değildir: ret nedeninin sonradan tamamlanması süreyi uzatmaz. `not_sent` önerinin değerleri hemen silinir.
+
+| Silinir | Kalır |
+|---|---|
+| `Values`, `Changes[].before/after`, `Link.crossCountryReason`, `Note`, `DuplicateHits`, hedefin adı, `duplicateOverrideReason` (karar ve niyet), `DecisionIntents[].reason`, `Decisions[].Comment`, `AdminActions[].reason` | kod, tür, durum, neden kodu, tarihler, hedef kimliği, değişen alanların **adları**, temsilci, karar veren, karar, `Decision.reason` (ret nedeni), yönetici işleminin kim / ne zaman / ne bilgisi |
+
+- Yeni serbest metin alanı bu tabloya yazılmadan eklenmez. Ret nedeni alanına kişisel bilgi yazılmaması karar formunda söylenir.
 - Günlük arka plan işi yapar (`RedactExpiredProposalsCommand`; tekrar koşulabilir, partili). Süre sabittir, kiracı ayarı
   değildir. Silinmiş öneriden yeniden gönderme yapılamaz (409 `proposal_redacted`).
-- Work Center görev başlığı ve gönderilmiş bildirimdeki hekim adı Platform'un kendi saklama kuralına tabidir; bu paket onu
-  silmez.
+- Work Center görev başlığı, MOD-0023 geçmişindeki ret nedeni ve gönderilmiş bildirimdeki hekim adı Platform'un kendi
+  saklama kuralına tabidir; bu paket onları silmez, ilk ikisini kimin okuyacağını §3.4.3 sınırlar.
 
 ## 4. Entity Fields
 
@@ -520,21 +657,25 @@ için MOD-0023 görev anahtarları (onay / ret) taşıması gerekir. Geri çekme
 | `Status` | string | evet | §3.2 |
 | `ProposedBy` | `{ userId, displayName }` | sunucu | token'dan |
 | `LegalEntityId` | Guid? | sunucu | temsilcinin koltuğundan |
-| `Approval` | `{ level, positionId, positionName, approverUserIds, workflowInstanceId }` | sunucu | §3.3 |
+| `Approval` | `{ level, positionId, positionName, approverUserIds, templateCode, workflowInstanceId }` | sunucu | §3.3; tur başlatılmadan önce yazılır, yineleme bunu kullanır |
+| `PreviousApprovals` | liste (aynı biçim) | sunucu | yönlendirilen turlar (§3.4.4) |
+| `AdminActions` | liste `{ action, by, at, reason, toUserId? }`, işlem `close` ya da `reassign` | sunucu | §3.4.4 |
+| `StartFailureCode` | string? | sunucu | `not_sent` önerinin ilk kesin hatası |
 | `ReviewRounds`, `Decisions` | listeler | sunucu | `IWorkflowApprovable` |
-| `DecisionIntents` | liste `{ decision, by, at, workflowInstanceId, duplicateOverrideReason }`; tur + karar veren başına tek satır | sunucu | CRM karar ucu MOD-0023'ten önce yazar; yalnız kesin rette kendi satırı silinir (§3.5.1) |
+| `DecisionIntents` | liste `{ decision, by, at, workflowInstanceId, reason, duplicateOverrideReason, linkToContactId }`; tur + karar veren başına tek satır | sunucu | CRM karar ucu MOD-0023'ten önce yazar; ne zaman silineceği §3.5.1 |
 | `WithdrawRequestedAt` | tarih? | sunucu | §3.4.2 |
 | `ApplyStartedAt`, `PlannedTargetId`, `PlannedLinkId` | | sunucu | uygulama kapısı (§3.5.2) |
-| `Decision` | `{ decision, by, at, reason, reasonPending, channel, duplicateOverrideReason }` | sunucu | §3.5 |
+| `Decision` | `{ decision, by, at, reason, reasonPending, channel, duplicateOverrideReason, appliedAs }` | sunucu | §3.5 |
+| `ClosedAt` | tarih? | sunucu | son duruma geçiş anı; bir kez yazılır (§3.11) |
 | `AppliedTargetId`, `AppliedTargetVersion` (yalnız kurum), `ApplyFailureCode` | | sunucu | §3.5 |
 | `RedactedAt` | tarih? | sunucu | §3.11 |
-| `CreatedBy`, `UpdatedBy` | string | sunucu | `IWorkflowApprovable`; `CreatedBy` temsilci, `UpdatedBy` son yazan |
+| `CreatedBy`, `UpdatedBy` | string | sunucu | `IWorkflowApprovable`; ikisi de her zaman temsilci (§3.5.1) |
 | `PreviousProposalId` | Guid? | hayır | yeniden gönderme |
 | `TenantId`, `IsDeleted`, `DeletedAt`, `CreatedAt`, `UpdatedAt`, `Version` | | sunucu | `EntityBase` |
 
 İndeksler: `(TenantId, ProposedBy.UserId, Status, CreatedAt)`; `(TenantId, Status, Kind)`;
 **tekil kısmi** `(TenantId, PendingKey)` (`PendingKey` doluyken; bekleyen öneri tekilliği veritabanında korunur);
-**tekil** `(TenantId, ProposedBy.UserId, ClientRequestId)`; `(TenantId, Approval.WorkflowInstanceId)`; `(RedactedAt, Status, UpdatedAt)`.
+**tekil** `(TenantId, ProposedBy.UserId, ClientRequestId)`; `(TenantId, Approval.WorkflowInstanceId)`; `(RedactedAt, ClosedAt)`; `(Status, ApplyStartedAt)`; `(Status, CreatedAt)` (son ikisi kurtarma işi).
 
 ### 4.2 Önerilebilen alanlar (A-4)
 
@@ -546,7 +687,7 @@ için MOD-0023 görev anahtarları (onay / ret) taşıması gerekir. Geri çekme
 
 - Yeni kurumda ve yeni hekimde `Status` sunucu tarafından kiracının varsayılan etkin değeriyle doldurulur; temsilci göndermez.
 - Kurum ile hekimin ülkesi biliniyor ve farklıysa `CrossCountryReason` zorunludur
-  (`AccountContactCommandHandlers.cs:155-162`); yoksa 400 `proposal_cross_country_reason_required`.
+  (`AccountContactCommandHandlers.cs:166-173`); yoksa 400 `proposal_cross_country_reason_required`.
 - Liste dışı alan 400 `proposal_field_not_allowed` (alan adıyla). Alan listesi sahip incelemesine açıktır (**OD-10**).
 
 ## 5. Repo Scope
@@ -556,16 +697,17 @@ için MOD-0023 görev anahtarları (onay / ret) taşıması gerekir. Geri çekme
 - `services/Diten.CrmService/src/Diten.CrmService.Application/Features/AccountContactProposal/**` (yeni; §10 düzeni)
 - `services/Diten.CrmService/src/Diten.CrmService.Application/Features/Approvals/WorkflowApprovalCore.cs` (yeni tür + isteğe bağlı aday listesi; eklemeli)
 - `services/Diten.CrmService/src/Diten.CrmService.Application/Features/ContentComposition/Claims/ClaimReviewCore.cs` (`ClaimWorkflowStartRequest`'e isteğe bağlı `DecisionSurface`) ve `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/Workflow/GatewayClaimWorkflowClient.cs` (alanı taşıma)
-- `services/Diten.CrmService/src/Diten.CrmService.Persistence/**` (öneri deposu, sınıf eşlemesi, indeksler, `crm_duplicate_keys`; kurum ve kişi depolarında anahtar yazımı)
+- `services/Diten.CrmService/src/Diten.CrmService.Persistence/**` (öneri deposu, sınıf eşlemesi, indeksler, `crm_duplicate_keys`, `crm_duplicate_key_state`; kurum ve kişi depolarında anahtar yazımı)
 - Üç yaratma handler'ında yalnız kimlik kaynağı: `CreateAccountHandler.cs`, `CreateContactHandler.cs`, `AccountContactCommandHandlers.cs` (§3.5.2)
-- `services/Diten.CrmService/src/Diten.CrmService.Api/CentralAudit/CrmCentralAuditScope.cs` (uygulayıcı bağlamında `System`), CRM `DependencyInjection.cs` dosyaları (sarmalayıcılar, arka plan işleri)
+- `services/Diten.CrmService/src/Diten.CrmService.Api/CentralAudit/CrmCentralAuditScope.cs` (uygulayıcı bağlamında `System`), CRM `DependencyInjection.cs` dosyaları (sarmalayıcılar, üç arka plan işi: kurtarma, anahtar onarımı, silme), `services/Diten.CrmService/src/Diten.CrmService.Api/Program.cs` (istek sınırı)
 - `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/**` (Platform onaylayan istemcisi, olay yönlendirmesi `ClaimWorkflowOutcomeConsumer.cs`, bildirim, kayıt kodu istemcisi OD-3)
 - `services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/CRM/AccountContactProposalController.cs` (yeni)
 - `services/Diten.CrmService/tests/**` (yeni testler)
 - Platform (OD-2 ve OD-5 izinleriyle): `services/Diten.Platform/src/Diten.Platform.Application/Features/OrganizationSeats/**` (onaylayan okuması), `services/Diten.Platform/src/Diten.Platform.API/Controllers/Platform/OrganizationSeatsController.cs`, `services/Diten.Platform/src/Diten.Platform.Application/Features/Crm/SelfRegistration/CrmManifestProvider.cs` (sayfa, eylemler, dört bildirim olayı ve şablonları), rol kullanıcılarını okuyan Auth istemcisi (`AuthServiceApprovalRoleDirectory.cs` yanında); OD-3 evetse `RecordCodeTypeCatalog.cs` ve güvenilir tüketici bağı.
 - Work Center / MOD-0023 (A-6 izniyle, yalnız §3.4.1): `services/Diten.Platform/src/Diten.Platform.Application/Features/WorkAggregation/Providers/WorkflowApprovalWorkItemActionDispatcher.cs`, `.../WorkAggregation/Services/WorkItemProjectionService.cs`, `.../WorkAggregation/Dispatch/WorkItemActionDispatchModels.cs`, `.../Workflow/WorkflowModels.cs`, `.../Workflow/Validators/StartWorkflowInstanceValidator.cs`, `.../Workflow/Handlers/CommandHandlers/StartWorkflowInstanceHandler.cs`, `services/Diten.Platform/src/Diten.Platform.Domain/Entities/Workflow/WorkflowInstance.cs`, `services/Diten.Platform/tests/Diten.Platform.Application.Tests/**` (yeni testler).
+- MOD-0023 okuma kapısı ve tek adım denetimi (§3.4.3, §3.4) — **XMC-001 beyanı:** Platform iş akışı Platform ekibinindir (bizim ekip); sahip kararı 2026-12-25 (OD-19). `services/Diten.Platform/src/Diten.Platform.Application/Features/Workflow/Services/WorkflowInstanceReadGate.cs` (yeni), `.../Workflow/Handlers/QueryHandlers/GetWorkflowInstanceListHandler.cs`, `GetWorkflowInstanceByIdHandler.cs`, `GetWorkflowInstanceHistoryHandler.cs`, `GetWorkflowInstancesByObjectsHandler.cs`, `GetWorkflowTaskListHandler.cs`, `.../Workflow/Handlers/CommandHandlers/StartWorkflowInstanceHandler.cs`, `.../ESignature/Providers/WorkflowTaskSignableSubjectProvider.cs` (MOD-0022, yalnız kapı çağrısı), `services/Diten.Platform/src/Diten.Platform.Domain/Repositories/IWorkflowRepositories.cs` ve `services/Diten.Platform/src/Diten.Platform.Infrastructure/Persistence/Repositories/WorkflowRepositories.cs` (`source` örneklerini toplu okuma), Platform `DependencyInjection.cs`, `services/Diten.Platform/tests/Diten.Platform.Application.Tests/Workflow/**`.
 - Work Center Web (yalnız OD-13 izniyle): `frontend/Diten.Web/wwwroot/assets/js/WorkCenterNext/app.js` (§3.4.1 ayrıntı kuralı) ve testi.
-- Auth, katalog (OD-5 izniyle; paket onayı bu dosyaları adıyla kapsar): `services/Diten.AuthService/src/Diten.AuthService.Persistence/Seed/DataSeeder.cs` (dört satır), `services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/ExplicitGrantOnlyPermissions.cs` (`read-all`; 17 → 18), `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Authorization/permission-scope-baseline.csv`, `.../Users/AccountKindTests.cs`, `.../Roles/SupplierPortalExplicitGrantPermissionTests.cs` (sayı ve anahtar adı).
+- Auth, katalog (OD-5 izniyle dört satır, OD-20 izniyle beşinci satır `manage`; paket onayı bu dosyaları adıyla kapsar): `services/Diten.AuthService/src/Diten.AuthService.Persistence/Seed/DataSeeder.cs` (beş satır), `services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/ExplicitGrantOnlyPermissions.cs` (`read-all` ve `manage`; 17 → 19), `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Authorization/permission-scope-baseline.csv`, `.../Users/AccountKindTests.cs`, `.../Roles/SupplierPortalExplicitGrantPermissionTests.cs` (sayı ve anahtar adı).
 - Auth, iç uç (yalnız OD-12 izniyle): `services/Diten.AuthService/src/Diten.AuthService.Api/Controllers/InternalRolesController.cs`, ona ait sorgu ve handler, testleri.
 - Web (DL-5): `frontend/Diten.Web/Views/CRM/AccountContactProposals/**`, `frontend/Diten.Web/wwwroot/assets/js/CRM/AccountContactProposals/**`, ilgili denetleyici ve 7 dil kaynak dosyaları, kaynak anahtar eşitliği testi (`frontend/Diten.Web.Tests/**`).
 - Ağ geçidi: `gateway/Diten.ApiGateway/ocelot.json` yalnız `integration-agent` görevi olarak (§15).
@@ -576,7 +718,7 @@ için MOD-0023 görev anahtarları (onay / ret) taşıması gerekir. Geri çekme
 - `gateway/Diten.ApiGateway/ocelot.json` — yalnız `integration-agent`.
 - Ofis yazma uçları ve handler'ları: `AccountController.cs`, `ContactController.cs`, `AccountContactController.cs` ve
   MOD-0149 / MOD-0150 komut handler'ları — ofis davranışı değişmez; yalnız §5'te adı geçen eklemeli kimlik kaynağı.
-- Work Center ve MOD-0023 kodu (`Features/WorkAggregation/**`, `Features/Workflow/**`) — §5'te adı geçen dosyalar ve §3.4.1 kapsamı dışında dokunulmaz.
+- Work Center ve MOD-0023 kodu (`Features/WorkAggregation/**`, `Features/Workflow/**`) — §5'te adı geçen dosyalar ile §3.4.1 ve §3.4.3 kapsamı dışında dokunulmaz.
 - MDM, HCM ve öteki domain servisleri.
 
 ## 7. Dependencies
@@ -584,10 +726,13 @@ için MOD-0023 görev anahtarları (onay / ret) taşıması gerekir. Geri çekme
 - MOD-0023 şablonu `CRM-ACCOUNT-CONTACT-PROPOSAL` kiracıda yayımlanmış olmalı (yapılandırma; canlıda kiracı yöneticisi açar).
 - Platform onaylayan okuması (OD-2) ve organizasyon verisi: temsilcinin birincil koltuğu, yöneticilerin koltukları, tüzel
   kişiliğin kök biriminde yönetici pozisyonu. Canlıda bu verinin bugünkü hali ölçülmedi (§17.3 E-0).
-- Auth katalog satırları ve hibe (temsilciye `create` + `read`; onaylayana `read` + `approve` + MOD-0023 görev anahtarları).
+- Auth katalog satırları ve hibe: temsilci, onaylayan ve CRM yöneticisi için tam liste §3.10'dadır.
+- **Dağıtım sırası: önce Platform, sonra CRM.** `DecisionSurface` alanını tanımayan Platform karttan onaya izin verir ve okuma
+  kapısını çalıştırmaz. Açık `source` örneği varken Platform eski sürüme alınmaz.
 - MOD-0149-FU02 görünürlüğü (main'de) temsilcinin değişiklik önerebileceği kayıtları daraltır; uygulayıcı §3.5.3 ile çalışır.
-- MOD-0023-FU06 (planlı): temsilciye iptal anahtarının verilebilmesi (§3.4.2). Gecikmesi hiçbir dilimin kodunu durdurmaz.
-- Auth iç okuma ucu (OD-12) gelmeden DL-2 tamamlanamaz; Work Center ayrıntı düğmesi (OD-13) DL-2'nin kapanışı için gerekir.
+- MOD-0023-FU06 (planlı): temsilciye iptal anahtarının verilebilmesi (§3.4.2). Gecikmesi hiçbir dilimin kodunu durdurmaz;
+  yönetici kapatması ona bağlı değildir (§3.4.4 artık görev).
+- Auth iç okuma ucu (OD-12) gelmeden DL-2 tamamlanamaz; Work Center ayrıntı düğmesi (OD-13) DL-6'nın kapanışı için gerekir.
 - **Denetim altyapısı var:** `tests/architecture/audit-ledger/Diten.CrmService.md` `## İzler` satırı
   `crm-merkezi-iletim | b | işaret | ICentralAuditDeclaration` (`tests/architecture/audit-ledger/Diten.CrmService.md:18`). Engel yok.
 
@@ -615,13 +760,13 @@ Golden Reference birebir:
 
 ```text
 Features/AccountContactProposal/
-├── Commands/   SubmitAccountContactProposalCommand.cs · WithdrawAccountContactProposalCommand.cs · DecideAccountContactProposalCommand.cs · ApplyAccountContactProposalOutcomeCommand.cs · RedactExpiredProposalsCommand.cs
-├── Queries/    GetAccountContactProposalListQuery.cs · GetAccountContactProposalByIdQuery.cs · CheckAccountContactProposalDuplicatesQuery.cs · GetAccountContactProposalDuplicatesQuery.cs
+├── Commands/   SubmitAccountContactProposalCommand.cs · WithdrawAccountContactProposalCommand.cs · DecideAccountContactProposalCommand.cs · ApplyAccountContactProposalOutcomeCommand.cs · CloseAccountContactProposalCommand.cs · ReassignAccountContactProposalCommand.cs · DismissAccountContactProposalTaskCommand.cs · RecoverAccountContactProposalCommand.cs · RedactExpiredProposalsCommand.cs
+├── Queries/    GetAccountContactProposalListQuery.cs · GetAccountContactProposalByIdQuery.cs · CheckAccountContactProposalDuplicatesQuery.cs · GetAccountContactProposalDuplicatesQuery.cs · GetAccountContactProposalReassignCandidatesQuery.cs
 ├── Handlers/
-│   ├── CommandHandlers/  SubmitAccountContactProposalHandler.cs · WithdrawAccountContactProposalHandler.cs · DecideAccountContactProposalHandler.cs · ApplyAccountContactProposalOutcomeHandler.cs · RedactExpiredProposalsHandler.cs
-│   └── QueryHandlers/    GetAccountContactProposalListHandler.cs · GetAccountContactProposalByIdHandler.cs · CheckAccountContactProposalDuplicatesHandler.cs · GetAccountContactProposalDuplicatesHandler.cs
-├── Validators/ SubmitAccountContactProposalValidator.cs · DecideAccountContactProposalValidator.cs
-├── AccountContactProposalApplier.cs · ProposalApplyContext.cs · AccountContactProposalErrorMap.cs · AccountContactProposalDuplicateFinder.cs · AccountContactProposalApproverResolver.cs
+│   ├── CommandHandlers/  SubmitAccountContactProposalHandler.cs · WithdrawAccountContactProposalHandler.cs · DecideAccountContactProposalHandler.cs · ApplyAccountContactProposalOutcomeHandler.cs · CloseAccountContactProposalHandler.cs · ReassignAccountContactProposalHandler.cs · DismissAccountContactProposalTaskHandler.cs · RecoverAccountContactProposalHandler.cs · RedactExpiredProposalsHandler.cs
+│   └── QueryHandlers/    GetAccountContactProposalListHandler.cs · GetAccountContactProposalByIdHandler.cs · CheckAccountContactProposalDuplicatesHandler.cs · GetAccountContactProposalDuplicatesHandler.cs · GetAccountContactProposalReassignCandidatesHandler.cs
+├── Validators/ SubmitAccountContactProposalValidator.cs · DecideAccountContactProposalValidator.cs · CloseAccountContactProposalValidator.cs · ReassignAccountContactProposalValidator.cs
+├── AccountContactProposalApplier.cs · IProposalApplyScope.cs · ProposalApplyContext.cs · AccountContactProposalErrorMap.cs · AccountContactProposalDuplicateFinder.cs · AccountContactProposalApproverResolver.cs
 └── AccountContactProposalModels.cs
 ```
 
@@ -630,13 +775,14 @@ Toplu silme yok (öneri silinmez). Handler yalnız orkestrasyon yapar; kurallar 
 
 ## 11. Frontend File Contract
 
-**Web (DL-5) — slim dosya seti.** Form alanı sayısı 3 (karar, ret nedeni, mükerrer gerekçesi) ≤ 8 → slim. Web'de öneri
+**Web (DL-5) — slim dosya seti.** Form alanı sayısı 6 (karar, ret nedeni, mükerrer gerekçesi, bağlanacak hekim; yönetici
+işleminde yeni onaylayan, neden) ≤ 8 → slim. Web'de öneri
 oluşturma yok; `_CreateEditOffcanvas.cshtml` karar formunu taşır.
 
 ```text
 Views/CRM/AccountContactProposals/
 ├── Index.cshtml (Layout = "_LayoutTenantShell") · _Filter.cshtml · _DataTable.cshtml (data-dt-standard="v2", sunucu tarafı)
-├── _IndexL10n.cshtml · _CreateEditOffcanvas.cshtml (karar formu) · _DetailsQuickView.cshtml (önce / sonra, mükerrerler, durum geçmişi)
+├── _IndexL10n.cshtml · _CreateEditOffcanvas.cshtml (karar ve yönetici formu) · _DetailsQuickView.cshtml (önce / sonra, mükerrerler, durum geçmişi)
 └── AccountContactProposalsIndex.cs
 wwwroot/assets/js/CRM/AccountContactProposals/  index.js · index.l10n.js
 ```
@@ -666,7 +812,10 @@ wwwroot/assets/js/CRM/AccountContactProposals/  index.js · index.l10n.js
 | Mükerrer | eşleşme varsa `DuplicateAcknowledged` | 409 `proposal_duplicate_suspected` |
 | `Note` | ≤ 1000 | 400 |
 | Karar `reason` | `reject` için zorunlu, ≤ 1000 | 400 `proposal_rejection_reason_required` |
-| `overrideDuplicates` + gerekçe | eşleşmeli onayda zorunlu | 409 `proposal_duplicate_suspected` |
+| `overrideDuplicates` + gerekçe | eşleşmeli ya da denetimi eksik onayda zorunlu | 409 `proposal_duplicate_suspected` |
+| `linkToContactId` | yalnız `Link` taşıyan `contact.create`; sunucunun bulduğu hekim eşleşmesi | 400 `proposal_link_account_missing` / 400 `proposal_link_target_invalid` |
+| Kapatma ve yönlendirme `reason` | zorunlu, ≤ 1000 | 400 `proposal_admin_reason_required` |
+| Yönlendirme hedefi | aday listesinde; temsilci ve yönlendiren değil | 409 `proposal_reassign_target_invalid` |
 
 ## 13. Failure Path to Verify
 
@@ -676,26 +825,32 @@ wwwroot/assets/js/CRM/AccountContactProposals/  index.js · index.l10n.js
 | Başka kiracının / başka temsilcinin önerisi | 404 |
 | Onaylayan çözülemedi / Platform kapalı | 503 `proposal_approver_unavailable`, hiçbir şey yazılmaz |
 | MOD-0023 kapalı | 503 `proposal_workflow_unavailable`; öneri görünmez `submitting`; aynı `clientRequestId` ile yineleme tek öneri ve tek tur verir |
-| Şablon yok / şablonun kendi adayı var | 409 `proposal_workflow_template_missing` / `proposal_workflow_template_invalid`; öneri görünmez `not_sent` |
+| Şablon yok / şablonun kendi adayı ya da ikinci adımı var | 409 `proposal_workflow_template_missing` / `proposal_workflow_template_invalid`; öneri görünmez `not_sent` |
 | Onaylayan hiç yok | 409 `proposal_approver_not_found`, hiçbir şey yazılmaz |
 | Panel ve olay aynı anda / komut bitti, durum yazılmadan süreç düştü | ana kayıt bir kez yazılır; kurtarma `applied` yapar (§3.5.2) |
 | Uygulama sırasında geçici hata | `applying` kalır, sonra yeniden denenir; `apply_failed` olmaz |
 | Tur CRM dışında iptal / zaman aşımı | `closed` + neden kodu; aynı hedefe yeni öneri açılabilir |
 | Temsilcide iptal anahtarı yok / görev yükseltilmiş | 403 `proposal_withdraw_forbidden` / 409 `proposal_withdraw_not_possible`; öneri `pending` |
 | İki onaylayan aynı anda karar | ilk kazanır; ikinci 409 `proposal_not_pending` |
+| Onaylayanın kendi kararını olay önce uyguladı | 200 ve güncel öneri |
+| MOD-0023 onayı işledi, cevap kayboldu, onaylayan yeniden bastı | tur sonucu okunur, karar uygulanır, 200 |
+| Karar veren geçici olarak okunamadı | öneri değişmez, sonra yeniden denenir |
+| Kimse okumuyor | `applying` 5 dakikalık işle tamamlanır; `submitting` 24 saatte `closed` |
+| Aday ayrıldı / görev yanlış kişide | CRM yöneticisi kapatır ya da yönlendirir (§3.4.4) |
+| Başka temsilci MOD-0023 okumasıyla öneriye bakmak ister | listede yok, tekilde 404 (§3.4.3) |
 | Temsilci kendi önerisine karar | 403 `proposal_self_decision` |
 | Hedef o arada değişti | `apply_failed` / `proposal_target_changed`; bildirim |
 | Onaylanan yeni kurum o arada mükerrer oldu | `apply_failed` / hedef komutun kodu |
 | Geri çekilen öneriye karar | 409 `proposal_not_pending` |
 | Work Center eylem ucuna onay / ret / bilgi iste / devret | 409 `WORK_ITEM_DECISION_AT_SOURCE`; görev ve öneri değişmez |
 | Olay yolunda sonuç (yarıda kalan karar) | uygulayıcı bağlamıyla uygular; token yokluğu ve onaylayanın bölge kapsamı 401 / 404 / 503'e dönüşmez |
-| Karar veren saklanan aday listesinde değil (devredilmiş görev) | `apply_failed` / `proposal_decided_by_non_approver`; ana kayıt değişmez |
+| Karar veren kesin biliniyor ve saklanan aday listesinde değil (devredilmiş görev) | `apply_failed` / `proposal_decided_by_non_approver`; ana kayıt değişmez |
 | Panel dışından onay (MOD-0023 ucu doğrudan) | `apply_failed` / `proposal_decided_outside_panel`; ana kayıt değişmez; bildirim |
 
 ## 14. Authorization Convention
 
-- Biçim PKS-001: `crm.account-contact-proposal.{create|read|approve|read-all}` (kiracı servisi, `crm.*` ad alanı).
-- Aktör: temsilci (insan), onaylayan (insan), uygulayıcı (sistem). Denetim aktörü panel yolunda karar veren, olay ve
+- Biçim PKS-001: `crm.account-contact-proposal.{create|read|approve|read-all|manage}` (kiracı servisi, `crm.*` ad alanı).
+- Aktör: temsilci, onaylayan, CRM yöneticisi (insan); uygulayıcı ve arka plan işleri (sistem). Denetim aktörü panel yolunda karar veren, olay ve
   uzlaştırma yolunda `System`'dir (§3.5.3); kanal `crm` / `mobile` / `workflow` (sonuncusu panel dışı karar).
 - Her uçta `[HasPermission]`. `approve` anahtarı tek başına karar yetkisi vermez: çağıran öneride saklanan aday listesinde olmalıdır (§3.5.1).
 
@@ -711,9 +866,9 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 
 - [ ] AC-1 (zorunlu) — Temsilci `crm.account-contact-proposal.create` ile altı türden her biri için öneri açar; yanıt 201, `status = pending`, `approval.level` dolu.
 - [ ] AC-2 (zorunlu) — §4.2 dışındaki bir alan içeren öneri 400 `proposal_field_not_allowed` döner ve kayıt yazılmaz.
-- [ ] AC-3 (zorunlu) — Hedef komutun doğrulayıcısının reddedeceği değer (ör. yayımlanmamış `AccountType`) gönderimde 400 döner; kod hedef komutunkiyle aynıdır.
+- [ ] AC-3 (zorunlu) — Hedef komutun doğrulayıcısının reddedeceği değer (ör. yayımlanmamış `AccountType`) gönderimde 400 döner; kurumda kod hedef komutunkidir, hekim ve bağda `proposal_target_validation_failed`'dir.
 - [ ] AC-4 (zorunlu) — Başka kiracının hedefi ya da önerisi 404 döner; yanıtta hedefin adı ya da alanları yoktur.
-- [ ] AC-5 (zorunlu) — Temsilci başka bir temsilcinin önerisini okuyamaz (404); listesinde yalnız kendi önerileri vardır.
+- [ ] AC-5 (zorunlu) — Temsilci CRM uçlarında başka bir temsilcinin önerisini okuyamaz (404; MOD-0023 yolu AC-64); listesinde yalnız kendi önerileri vardır.
 - [ ] AC-6 (zorunlu) — Değişiklik önerisinde `before` değerleri sunucu tarafından hedefin gönderim anındaki değerlerinden doldurulur; istemcinin gönderdiği `before` yok sayılır.
 - [ ] AC-7 (zorunlu) — Aynı hedefe ikinci bekleyen değişiklik önerisi 409 `proposal_pending_exists` döner; var olan önerinin kimliği yalnız çağıranın kendi önerisiyse yanıttadır. Eşzamanlı iki gönderimden biri yazılır.
 - [ ] AC-8 (zorunlu) — İptal anahtarı olan temsilci kendi `pending` önerisini geri çeker: durum `withdrawn`, MOD-0023 turu iptal; `withdrawn` öneriye karar 409 döner. Anahtarı olmayan 403 `proposal_withdraw_forbidden`, yükseltilmiş görevde 409 `proposal_withdraw_not_possible` alır ve öneri `pending` kalır.
@@ -726,15 +881,15 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 - [ ] AC-15 (zorunlu) — Gönderilen öneri Work Center'da adayın görev listesinde başlık, alt başlık ve `/CRM/AccountContactProposals?id=` bağlantısıyla görünür.
 - [ ] AC-16 (zorunlu) — Onaylayan `reject` kararını nedensiz gönderirse 400 `proposal_rejection_reason_required`; nedenle gönderirse öneri `rejected` olur ve neden kaydedilir.
 - [ ] AC-17 (zorunlu) — Temsilci kendi önerisine karar veremez (403 `proposal_self_decision`); aday olmayan `approve` sahibi 403 `proposal_not_approver` alır.
-- [ ] AC-18 (zorunlu) — Eşzamanlı iki panel kararından yalnız ilki uygulanır, ikincisi 409 `proposal_not_pending` alır; panel isteği ile tamamlanma olayı aynı anda gelirse de ana kayıt bir kez yazılır.
+- [ ] AC-18 (zorunlu) — Eşzamanlı iki panel kararından yalnız ilki uygulanır, ikincisi 409 `proposal_not_pending` alır; panel isteği ile tamamlanma olayı aynı anda gelirse de ana kayıt bir kez yazılır ve kararı kazanan onaylayan 200 ile güncel öneriyi alır.
 - [ ] AC-19 (zorunlu) — `account.create` onaylanınca kurum `ACC-YYYY-000000` kodlu olarak oluşur, öneri `applied` olur ve `AppliedTargetId` kurumun kimliğidir.
 - [ ] AC-20 (zorunlu) — `contact.create` bağlı önerisi onaylanınca hekim ve bağ birlikte oluşur; bağ yazılamazsa öneri `apply_failed` / `proposal_link_failed` olur ve `AppliedTargetId` oluşan hekimi gösterir.
 - [ ] AC-21 (zorunlu) — Her `*.update` türü onaylanınca yalnız önerilen alanlar değişir; hedefin kodu, durumu, hekimin fotoğrafı ve görünen adı, bağın `ReportsToContactId` alanı önerilmedikçe aynı kalır.
 - [ ] AC-22 (zorunlu) — Önerilen bir alan gönderimden sonra değiştiyse onay `apply_failed` / `proposal_target_changed` üretir ve hedef değişmez; kural kurum, hekim ve bağ için ayrı ayrı ve sürümden bağımsız çalışır. Değişen alan önerilmemişse öneri uygulanır.
 - [ ] AC-23 (zorunlu) — Olay yoluyla gelen sonuç (MOD-0023 tamamlanma olayı) ve okuma sırasında uzlaştırma aynı uygulama noktasından geçer; aynı sonuç iki kez gelirse ikinci etkisizdir.
-- [ ] AC-24 (zorunlu) — Ret, onay, uygulanamadı ve kapandı durumlarında temsilciye bildirim gider; panel reddinin bildirimi nedeni taşır; bildirim hatası kararı geri almaz.
+- [ ] AC-24 (zorunlu) — Ret, onay, uygulanamadı ve kapandı durumlarında temsilciye bildirim gider; panel reddinin bildirimi, olay panel isteğinden önce işlense de nedeni taşır; panel dışı ret bildirimi nedeni beklemeden gider; bildirim hatası kararı geri almaz.
 - [ ] AC-25 (zorunlu) — Gönderimde eşleşme varsa ve `duplicateAcknowledged` yoksa 409 `proposal_duplicate_suspected` döner; temsilciye giden hiçbir yanıtta eşleşmenin sayısı, adı, şehri ya da kimliği yoktur.
-- [ ] AC-26 (zorunlu) — Eşleşmeli öneriyi onaylayan `overrideDuplicates` ve gerekçe göndermeden onaylayamaz; gerekçe karara yazılır.
+- [ ] AC-26 (zorunlu) — Eşleşmeli ya da denetimi eksik öneriyi onaylayan `overrideDuplicates` ve gerekçe göndermeden onaylayamaz; gerekçe karara yazılır.
 - [ ] AC-27 (zorunlu) — `POST /duplicate-check` hiçbir kayıt yazmaz ve gönderimle aynı genel sonucu (`duplicateSuspected`) döner.
 - [ ] AC-28 (zorunlu) — Bu paketin her yazma komutu başarıda merkezi denetim kaydı yazar (`ICentralAuditDeclaration`); kayıtta kişisel veri değeri yoktur. Her dilim kendi komutlarıyla kanıtlar.
 - [ ] AC-29 (zorunlu) — Web listesi `Layout = "_LayoutTenantShell"` ile çizilir; `approve` ya da `read-all` olmayan kullanıcıya iskelet çizilmez ve yönlendirme olmaz.
@@ -750,27 +905,46 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 - [ ] AC-39 (zorunlu) — Eşleşen niyet olmadan gelen onay (olay yolu ve uzlaştırma ayrı ayrı) ana kayda yazmaz; öneri `apply_failed` / `proposal_decided_outside_panel` olur, karar verene ve temsilciye bildirim gider.
 - [ ] AC-40 (zorunlu) — Panelde başlayıp yarıda kalan onay, niyet eşleştiği için olay yoluyla ve uzlaştırmayla uygulanır.
 - [ ] AC-41 (zorunlu) — Onaylayan hedefi FU02 kapsamında görmese ve MDM ülke okuması kapalı olsa da onay altı türde uygulanır; aynı kullanıcı ofis güncelleme ucunda bugünkü 404 / 503'ü almaya devam eder.
-- [ ] AC-42 (zorunlu) — Uygulayıcı bağlamı HTTP gövdesi, başlık ya da sorgu ile kurulamaz; bağlamı uygulayıcıdan başka hiçbir üretim kodu kurmaz (mimari test).
+- [ ] AC-42 (zorunlu) — Uygulayıcı bağlamı HTTP gövdesi, başlık ya da sorgu ile kurulamaz; bağlamı uygulayıcıdan başka hiçbir üretim kodu kurmaz; `Api` ve `Infrastructure` yalnız okuma arayüzüne başvurur (mimari test).
 - [ ] AC-43 (zorunlu) — Gerçek handler'larla, HTTP bağlamı ve kimlik olmadan altı tür de uygulanır; BRD'ye çağrı yapılmaz.
 - [ ] AC-44 (zorunlu) — Komut başarılı olup durum yazılmadan süreç düşerse kurtarma öneriyi `applied` yapar; ikinci kurum, hekim ya da bağ oluşmaz ve `AppliedTargetId` ilk kaydı gösterir.
 - [ ] AC-45 (zorunlu) — Uygulama sırasında geçici hata son durum üretmez: öneri `applying` kalır, sonraki denemede tamamlanır.
 - [ ] AC-46 (zorunlu) — İki onaylayan yarışında birinin niyetinin yazılması ya da silinmesi ötekinin niyetini değiştirmez; sonucu bilinmeyen MOD-0023 çağrısında niyet kalır ve gelen onay uygulanır.
-- [ ] AC-47 (zorunlu) — Saklanan aday listesinde olmayan birinin kararı (devredilmiş görev dahil) CRM ucunda 403 `proposal_not_approver` döner; MOD-0023'ten gelen onayı `apply_failed` / `proposal_decided_by_non_approver` olur.
+- [ ] AC-47 (zorunlu) — Saklanan aday listesinde olmayan birinin kararı (devredilmiş görev dahil) CRM ucunda 403 `proposal_not_approver` döner (karar ucu AC-17 ile); kesin bilinen böyle bir kişinin MOD-0023'ten gelen onayı `apply_failed` / `proposal_decided_by_non_approver` olur.
 - [ ] AC-48 (zorunlu) — `source` başlatmasında şablonun ilk adımının kendi adayı varsa Platform 409 `WORKFLOW_RUNTIME_CANDIDATES_IGNORED` döner ve örnek yazmaz; alanı göndermeyen başlatma değişmez.
 - [ ] AC-49 (zorunlu) — MOD-0023 `cancelled` ve `timed-out` sonuçları öneriyi `closed` yapar (neden kodu ayrı), `WithdrawRequestedAt` doluysa `withdrawn`; ardından aynı hedefe yeni öneri açılabilir.
-- [ ] AC-50 (zorunlu) — Panel dışından gelen ret öneriyi `rejected` yapar ve bildirim hemen gider; ilk yetkili okuma nedeni tamamlar, yorum boşsa ekranda neden yazılmadığı görünür.
+- [ ] AC-50 (zorunlu) — Panel dışından gelen ret öneriyi `rejected` yapar; ilk yetkili okuma nedeni tamamlar, yorum boşsa ekranda neden yazılmadığı görünür.
 - [ ] AC-51 (zorunlu) — §3.5.5 tablosundaki her kaynak hata kendi öneri koduyla FU01 biçiminde döner; tabloda olmayan hata `proposal_apply_error` olur.
 - [ ] AC-52 (zorunlu) — `proposal_link_failed` önerisinden yeniden gönderim var olan hekime yalnız bağ kurar; ikinci hekim oluşmaz. Başkasının önerisinden yapılamaz (404).
 - [ ] AC-53 (zorunlu) — Web görev ayrıntısı, çağıranda açık duran eylemsiz `deeplink` görevinde kaynağı açan tek düğmeyi çizer; `inline` görevlerin ekranı değişmez.
-- [ ] AC-54 (zorunlu) — Olay ve uzlaştırma yolunda denetim aktörü `System`'dir; öneriyi okuyan kişi aktör olarak yazılmaz. Panel yolunda aktör karar verendir.
+- [ ] AC-54 (zorunlu) — Olay, uzlaştırma ve kurtarma yolunda hem hedefin hem önerinin denetim kaydında aktör `System`'dir; öneriyi okuyan kişi ikisinde de yazılmaz. Panel yolunda aktör karar verendir.
 - [ ] AC-55 (zorunlu) — Temsilcinin görmediği kaydın yalnız telefon ya da e-posta eşleşmesi temsilciye uyarı üretmez, onaylayanın listesinde görünür; dakikada 30 istekten sonrası 429 `proposal_rate_limited` döner.
-- [ ] AC-56 (zorunlu) — Son duruma geçişten 90 gün sonra öneride alan değeri, not, hedef adı ve eşleşme kalmaz; tür, durum, tarihler, alan adları, karar ve ret nedeni kalır. 89. günde hiçbir şey silinmez.
-- [ ] AC-57 (zorunlu) — Görev başlığı, alt başlığı, fişleri ve bildirim alanları hekimin adı dışında kişisel bilgi (telefon, e-posta, adres, uzmanlık) taşımaz.
+- [ ] AC-56 (zorunlu) — `ClosedAt`'ten 90 gün sonra §3.11 tablosunun "Silinir" sütunundaki her alan boştur, "Kalır" sütunu durur; 89. günde hiçbir şey silinmez. Ret nedeninin 80. günde tamamlanması silme gününü değiştirmez.
+- [ ] AC-57 (zorunlu) — Görev başlığı, alt başlığı ve fişleri hekimin adı dışında kişisel bilgi (telefon, e-posta, adres, uzmanlık) taşımaz.
 - [ ] AC-58 (zorunlu) — 45.000 kurum ve 130.000 hekimlik veri kümesinde mükerrer denetiminin p95'i 500 ms altındadır; doldurma işi ikinci kez koşunca satır sayısı değişmez.
 - [ ] AC-59 (zorunlu) — MOD-0023'ün cevabı kaybolursa aynı `clientRequestId` ile yineleme tek öneri ve tek tur verir; `submitting` ve `not_sent` öneriler hiçbir listede görünmez.
-- [ ] AC-60 (zorunlu) — Kurum ve hekimin ülkeleri farklıysa `crossCountryReason` olmadan bağ önerisi 400 `proposal_cross_country_reason_required` döner; nedenle bağ kurulur.
+- [ ] AC-60 (zorunlu) — Kurum ve hekimin ülkeleri farklıysa `crossCountryReason` olmadan bağ önerisi 400 `proposal_cross_country_reason_required` döner; nedenle gönderim kabul edilir.
 - [ ] AC-61 (zorunlu) — Auth iç ucu yalnız istenen kiracının, istenen roldeki etkin ve silinmemiş kullanıcılarını döner; servis kimliği olmayan çağrı reddedilir, yanıtta e-posta yoktur.
 - [ ] AC-62 (zorunlu) — Altı tür için geçerli gövde doğrulamadan geçer ve doğru alanlarla saklanır; `TargetId`, `Link`, `AccountId`, `ContactId` kuralları tür başına §4.1'deki gibidir.
+- [ ] AC-63 (zorunlu) — Niyetini yazan onaylayan aynı istekte ve 503 sonrası yinelemede kararını verebilir; `UpdatedBy` hiçbir yolda temsilciden başkası olmaz.
+- [ ] AC-64 (zorunlu) — Başka temsilcinin `platform.workflow.instances.view` taşıyan token'ıyla `source` örneği `GET instances` ve `GET tasks` listelerinde yoktur, `instances/{id}` ve `/history` 404, `by-objects` boş, e-imza konusu "bulunamadı" döner. Başlatan, güncel aday, karar vermiş kişi ve `definitions.manage` taşıyan aynı yollarda örneği görür. `inline` örnekte her okuyucunun bugünkü cevabı aynıdır.
+- [ ] AC-65 (zorunlu) — CRM uzlaştırması gönderen temsilcinin ve onaylayanın token'ıyla turu bulur ve sonucu işler; `read-all` okuyucuda MOD-0023 boş cevap verir, öneri değişmez ve okuma 200 döner.
+- [ ] AC-66 (zorunlu) — MOD-0023 onayı işleyip cevabı kaybolursa aynı onaylayanın yinelemesi kararı uygular ve 200 döner; tur sonucu okunamazsa niyet kalır ve 503 döner.
+- [ ] AC-67 (zorunlu) — Devralan ile yavaş kalan ilk çalışan birlikte bitirirse öneri `applied` olur, tek kayıt vardır ve hiçbiri `apply_failed` yazmaz (kurum, hekim, bağ). Büyük harfli e-posta içeren değişiklik kurtarmada `applied` olur.
+- [ ] AC-68 (zorunlu) — Hiç okuma yapılmadan `applying` öneri kurtarma işiyle tamamlanır; 24 saatlik `submitting` öneri `closed` / `proposal_start_unknown` olur ve aynı hedefe yeni öneri açılabilir. İş kullanıcı token'ı kullanmaz.
+- [ ] AC-69 (zorunlu) — Başlatma yinelemesi, onaylayanlar arada değişse de saklanan aday listesi ve şablonla yapılır. Yinelemede 4xx gelse bile açılmış tur bulunur ve öneri `pending` olur. Aday kartı açınca `submitting` öneri `pending` olur. `not_sent` öneride aynı `clientRequestId` ilk hatayı aynen verir.
+- [ ] AC-70 (zorunlu) — Karar veren görev okuması düştüğünde onaylı sonuç öneriyi değiştirmez; sonraki okumada uygulanır.
+- [ ] AC-71 (zorunlu) — `source` başlatmasında birden çok adımlı şablon 409 `WORKFLOW_SOURCE_REQUIRES_SINGLE_STEP` döner ve örnek yazılmaz; `inline` başlatma değişmez.
+- [ ] AC-72 (zorunlu) — `manage` taşıyan kişi `pending` öneriyi nedenle kapatır: `closed` / `proposal_closed_by_admin`, `AdminActions` satırı ve denetim kaydı yazılır, aynı hedefe yeni öneri açılabilir. Nedensiz 400, anahtarsız 403; eski turun sonradan gelen onayı ana kayda yazmaz.
+- [ ] AC-73 (zorunlu) — Yönlendirme öneriyi yeni onaylayanın görevine taşır; eski onaylayan artık karar veremez, eski turun iptal ya da ret olayı öneriyi değiştirmez. Temsilci, yönlendiren ve liste dışı kişi hedef olamaz (409 `proposal_reassign_target_invalid`). Başlatmanın sonucu bilinmiyorsa öneri değişmez.
+- [ ] AC-74 (zorunlu) — Kapanmış ya da yönlendirilmiş turun açık görevi `dismiss-task` ile kapanır ve öneri değişmez; açık turun görevi bu uçla kapatılamaz.
+- [ ] AC-75 (zorunlu) — Kurum ve kişi eklenince, güncellenince ve silinince anahtar satırı aynı işlemde izler; satır yazılamazsa asıl kayıt yazılır ve "hazır" işareti düşer. Doğrudan veritabanına yüklenen kayıt gece turundan sonra bulunur.
+- [ ] AC-76 (zorunlu) — Tam tur bitmemiş, eskimiş ya da işareti düşmüş kiracıda onaylayan `duplicateCheckIncomplete: true` görür ve gerekçesiz onaylayamaz; temsilcinin yanıtında bu bilgi yoktur.
+- [ ] AC-77 (zorunlu) — Panel reddinin olayı panel isteğinden önce işlenirse öneri `rejected` olur ve nedeni niyetten alır.
+- [ ] AC-78 (zorunlu) — `contact.create` önerisi `linkToContactId` ile onaylanınca yeni hekim oluşmaz, var olan hekimin alanları değişmez, yalnız bağ kurulur ve `AppliedTargetId` var olan hekimdir; yarıda kalan böyle bir karar olay yoluyla da aynı sonucu verir. `Link` yoksa ya da hekim eşleşmelerden biri değilse 400. Karardan önce temsilcinin hiçbir yanıtı kayıtlı hekimi belli etmez.
+- [ ] AC-79 (zorunlu) — Farklı ülkedeki kurum ve hekim için nedenli bağ önerisi onaylanınca bağ, nedeniyle birlikte kurulur.
+- [ ] AC-80 (zorunlu) — Bildirim alanları hekimin adı dışında kişisel bilgi taşımaz.
+- [ ] AC-81 (zorunlu) — Referans sarmalayıcısı kayıtlıyken `IReferenceMetadataReader` ve `IReferenceDataCatalogReader` gerçek DI kaydından çözülür ve bugünkü cevabı verir.
 
 ## 17. Test Expectations
 
@@ -818,13 +992,13 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 | S-38 | Niyet eşleşse de olay yolunda uygulamamak | `Interrupted_panel_approval_is_completed` | AC-40 |
 | S-39 | Görünürlük sarmalayıcısını kaldırmak | `Apply_works_when_approver_cannot_see_target` | AC-41 |
 | S-40 | Görünürlük sarmalayıcısını bağlam olmadan da açmak | `Office_update_still_honours_row_visibility` | AC-41 |
-| S-41 | Bağlamı bir denetleyicide kurmak | `Only_applier_creates_apply_context` | AC-42 |
+| S-41 | Bağlamı bir denetleyicide kurmak ya da kurucuyu dışarı açmak | `Only_applier_creates_apply_context` | AC-42 |
 | S-42 | Referans sarmalayıcısını kaldırmak | `Apply_without_identity_uses_real_handlers` | AC-43 |
 | S-43 | Yaratma handler'ında `PlannedTargetId`'yi yok saymak | `Crash_after_create_does_not_duplicate` (kurum, hekim, bağ ayrı satır) | AC-44 |
 | S-44 | Geçici hatada `apply_failed` yazmak | `Transient_failure_stays_applying` | AC-45 |
 | S-45 | Niyetleri tek alana indirmek | `Second_approver_does_not_erase_first_intent` | AC-46 |
 | S-46 | Sonucu bilinmeyen çağrıda niyeti silmek | `Unknown_outcome_keeps_intent` | AC-46 |
-| S-47 | Karar ucunda aday listesi denetimini kaldırmak | `Non_approver_is_403` | AC-17, AC-47 |
+| S-47 | Karar ucunda aday listesi denetimini kaldırmak | `Non_approver_is_403` | AC-17 |
 | S-48 | Karar ucunda kendi önerisi denetimini kaldırmak | `Self_decision_is_403` | AC-17 |
 | S-49 | Sonuç yolunda aday listesi denetimini kaldırmak | `Delegated_approval_is_not_applied` | AC-47 |
 | S-50 | Platform'da aday uyuşmazlığı denetimini kaldırmak | `Source_start_refuses_ignored_candidates` | AC-48 |
@@ -833,11 +1007,11 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 | S-53 | Hata tablosundan bir satırı silmek | `Every_source_error_maps_to_proposal_code` | AC-51 |
 | S-54 | Yeniden gönderimde hekimi yeniden yaratmak | `Link_retry_reuses_contact` | AC-52 |
 | S-55 | `app.js`'te eylemsiz `deeplink` dalını kaldırmak | `deeplink task without actions draws one open button` | AC-53 |
-| S-56 | Uzlaştırmada aktörü HTTP'den almak | `Reader_is_never_audit_actor` | AC-54 |
+| S-56 | Uzlaştırmada aktörü HTTP'den almak ya da sonuç komutunu okuma kapsamında göndermek | `Reader_is_never_audit_actor` (hedef kaydı ve öneri kaydı ayrı satır) | AC-54 |
 | S-57 | Görünmeyen telefon eşleşmesinde temsilciyi uyarmak | `Hidden_phone_match_is_silent_for_rep` | AC-55 |
 | S-58 | İstek sınırını kaldırmak | `Duplicate_check_is_rate_limited` | AC-55 |
-| S-59 | Silme işinden `Changes` değerlerini çıkarmak | `Redaction_leaves_no_values` | AC-56 |
-| S-60 | Görev başlığına telefon eklemek | `Work_item_and_notification_carry_only_the_name` | AC-57 |
+| S-59 | Silme işinden bir alanı çıkarmak | `Redaction_leaves_no_values` (§3.11 "Silinir" sütunundaki her alan ayrı satır) | AC-56 |
+| S-60 | Görev başlığına telefon eklemek | `Work_item_carries_only_the_name` | AC-57 |
 | S-61 | `PhoneKey` indeksini kaldırmak | `Duplicate_lookup_uses_index` (sorgu planı) | AC-58 |
 | S-62 | Başlatmada her seferinde yeni anahtar üretmek | `Lost_start_reply_creates_one_round` | AC-59 |
 | S-63 | Ülke farkı denetimini kaldırmak | `Cross_country_link_requires_reason` | AC-60 |
@@ -845,10 +1019,42 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 | S-65 | Tür başına alan kuralını kaldırmak | `Each_kind_requires_its_own_target_fields` | AC-62 |
 | S-66 | Çözücüde boş pozisyonda durmak | `Empty_seat_is_skipped` | AC-10 |
 | S-67 | Tekil kısmi indeksi kaldırmak | `Two_parallel_submissions_write_one` | AC-7 |
+| S-68 | Niyet yazımında `UpdatedBy`'ı onaylayan yapmak | `Approver_can_decide_after_writing_intent` | AC-63 |
+| S-69 | Okuma kapısını bir yoldan kaldırmak | `Source_instance_is_hidden_from_other_reader` (altı yol ayrı satır; gerçek anahtarlı temsilci token'ı) | AC-64 |
+| S-70 | Kapıyı `inline` örnekte de çalıştırmak | `Inline_instance_reads_are_unchanged` | AC-64 |
+| S-71 | Kapıdan başlatanı ya da karar vermiş kişiyi çıkarmak | `Starter_and_decider_still_see_source_instance` (iki satır) | AC-64 |
+| S-72 | Boş `by-objects` cevabını "tur yok" saymak | `Reconcile_by_outside_reader_changes_nothing` | AC-65 |
+| S-73 | "Açık görev yok" cevabında niyeti silmek | `Retry_after_lost_reply_applies_own_decision` | AC-66 |
+| S-74 | Yaratma hatasından sonra `PlannedTargetId` okumasını kaldırmak | `Losing_worker_never_reports_failure` (kurum, hekim, bağ ayrı satır) | AC-67 |
+| S-75 | Karşılaştırmada ham değer kullanmak | `Upper_case_email_change_recovers_as_applied` | AC-67 |
+| S-76 | Kurtarma işinden `applying` dalını kaldırmak | `Unread_applying_proposal_is_completed_by_job` | AC-68 |
+| S-77 | Kurtarma işinden `submitting` süresini kaldırmak | `Expired_submitting_releases_target` | AC-68 |
+| S-78 | Yinelemede onaylayanı yeniden çözmek | `Replay_uses_stored_candidates` | AC-69 |
+| S-79 | Yinelemede 4xx'i doğrudan `not_sent` yapmak | `Refused_replay_keeps_opened_round` | AC-69 |
+| S-80 | Aday okumasında `submitting` düzeltmesini kaldırmak | `Approver_open_promotes_submitting` | AC-69 |
+| S-81 | Bilinmeyen karar vereni aday dışı saymak | `Unreadable_approver_defers_outcome` | AC-70 |
+| S-82 | Tek adım denetimini kaldırmak | `Source_start_requires_single_step` | AC-71 |
+| S-83 | Kapatma ucunda `manage` ya da neden denetimini kaldırmak | `Close_requires_manage_and_reason` (iki satır) | AC-72 |
+| S-84 | Sonuç yolunda açık tur eşleşmesini kaldırmak | `Old_round_outcome_never_changes_proposal` (kapatma ve yönlendirme ayrı satır) | AC-72, AC-73 |
+| S-85 | Yönlendirme hedefinden bir dışlamayı kaldırmak | `Reassign_refuses_rep_self_and_outsider` (üç satır) | AC-73 |
+| S-86 | `dismiss-task`'ı açık turda da çalıştırmak | `Dismiss_clears_only_leftover_task` | AC-74 |
+| S-87 | Depolardan birinin anahtar yazımını kaldırmak | `Duplicate_key_follows_every_write` (iki kayıt türü × ekleme, güncelleme, silme, yazım hatası) | AC-75 |
+| S-88 | Gece turunu kaldırmak | `Raw_loaded_record_is_found_after_full_pass` | AC-75 |
+| S-89 | "Hazır" işaretini yok saymak | `Incomplete_key_set_is_shown_to_approver` | AC-76 |
+| S-90 | Ret nedenini niyete yazmamak | `Event_first_rejection_keeps_reason` | AC-77 |
+| S-91 | `linkToContactId` varken hekim yaratmak | `Link_decision_creates_no_contact` (panel ve olay ayrı satır) | AC-78 |
+| S-92 | Bağlanacak hekimde eşleşme denetimini kaldırmak | `Link_target_must_be_a_match` | AC-78 |
+| S-93 | Temsilci yanıtına "kayıtlı hekim var" bilgisi koymak | `Rep_never_learns_existing_contact_before_decision` | AC-78 |
+| S-94 | Uygulamada ülke farkı nedenini düşürmek | `Cross_country_link_is_created_with_reason` | AC-79 |
+| S-95 | Bildirime telefon eklemek | `Notification_carries_only_the_name` | AC-80 |
+| S-96 | Referans sarmalayıcısını okuyucu arayüzleri olmadan kaydetmek | `Reference_readers_resolve_with_wrapper` | AC-81 |
+| S-97 | Olay öne geçince panele 409 dönmek | `Approver_whose_decision_won_gets_200` | AC-18 |
+| S-98 | Silme süresini `UpdatedAt`'e bağlamak | `Late_reason_does_not_extend_retention` | AC-56 |
 
 ### 17.2 Diğer testler
 
-- Entegrasyon (Mongo): indeksler, eşzamanlı iki karar, olay + uzlaştırma ikilisi.
+- Entegrasyon (Mongo): indeksler, eşzamanlı iki karar, olay + uzlaştırma ikilisi, iki çalışanlı devralma.
+- MOD-0023 okumalarının var olan testleri (`WorkflowCrossServiceTests.cs`, `WorkflowRetentionReadMongoTests.cs`) değişmeden yeşil kalır.
 - Platform (OD-2): onaylayan okumasının üç basamağı, kiracı uyuşmazlığında kimse dönmemesi, başkasının koltuğu için
   `platform.organization-seats.read` kuralı (`OrganizationLineManagers.cs:30-49` emsali).
 - Mimari: her uçta `[HasPermission]`; AUD-001 defterinde CRM `Debt` sayısı değişmez, yeni komutlar borca girmez.
@@ -863,15 +1069,20 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 - **E-1:** test temsilcisi hekim önerir → bölge yöneticisinin Work Center'ında görev → ret (neden) → temsilci bildirimi;
   yeniden gönder → onay → hekim CRM'de, öneri `applied`.
 - **E-2:** onaylayanın bölge kapsamı dışındaki bir hekimde değişiklik önerisi onaylanır ve uygulanır (§3.5.3).
+- **E-3 (canlıya çıkış koşulu):** Platform sürümü çıktıktan sonra, CRM öneri uçları açılmadan önce ikinci bir temsilci
+  token'ıyla AC-64'ün yolları canlıda ölçülür. Biri bile sızdırırsa CRM çıkmaz.
+- **E-4:** CRM yöneticisi bekleyen test önerisini yönlendirir, yeni onaylayan karar verir; ikinci öneriyi kapatır.
 
 ## 18. Ready-for-dev Checklist
 
 - [x] OD-1, OD-2, OD-3 karara bağlandı; A-6 kapandı (yön: sahip kararı crm-dcr-od-01, 2026-12-21; uygulayıcı: Work Center sahibinin cevabı, 2026-12-23). OD-1 kuralı §3.3'te algoritma olarak yazılıdır.
 - [ ] OD-5: Auth sahibinin katalog satırları için XMC-001 izni yazılı. Koşullu cevap alındı (2026-12-23): satırların adı ve kapsamı §3.10'da yazılıdır; izin, Auth sahibinin paketi onaylamasıyla geçerli olur. Dosyalar §5'te adıyla yazılıdır.
-- [ ] OD-12 (Auth iç okuma ucu) ve OD-13 (Work Center ayrıntı ekranı) izinleri yazılı.
+- [ ] OD-12 (Auth iç okuma ucu), OD-13 (Work Center ayrıntı ekranı) ve OD-20 (Auth beşinci satır `manage`) izinleri yazılı.
+- [x] OD-17, OD-18, OD-19 karara bağlandı (sahip kararları, 2026-12-25).
 - [x] OD-11 karara bağlandı (sahip kararı, 2026-12-23).
 - [ ] Work Center sahibi paketi onayladı (§3.4.1).
 - [ ] E-0 ölçümü sahibe raporlandı (yalnız DL-2'nin ön koşulu).
+- [ ] E-3 canlı okuma kapısı ölçümü (ready-for-dev koşulu değil; canlıya çıkış koşulu).
 - [ ] Web ekranı için mockup sorusu soruldu ve cevabı yazıldı (OD-7).
 - [ ] CT-APR-02 bağımsız inceleme UYGUN; CT-APR-01 onay satırı (yüksek risk, yazandan farklı onaylayan).
 - [ ] `verify_module_id.py --check-id MOD-0149-FU03 --parent MOD-0149` yeniden 0; `pack_readiness.py` 0 ENGEL.
@@ -892,7 +1103,7 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 - **Plan.** Plan satırı bu pakete verilmedi (plan dosyası depoda değil): dilim tablosunda `plan kimliği yok` /
   `plan satırı yok`.
 - **Kaynak karar:** `docs/records/decisions/2026-12/crm-rep-account-contact-proposal-approval-decision-01.md` (K-DCR-1,
-  sahip cevapları A-1…A-5, A-6 cevabı 2026-12-23).
+  sahip cevapları A-1…A-5, A-6 cevabı 2026-12-23, ek kararlar 2026-12-24 ve 2026-12-25).
 
 ## 20. Follow-up Items
 
@@ -902,6 +1113,8 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 - Kişi ve bağ komutlarının denetim borcundan çıkarılması — AUD-001 ayrı işi.
 - Hekim ve bağ kaydına sürüm ve koşullu yazım (§3.5.4 kalan risk) — MOD-0150 takip paketi.
 - Temsilciye iptal anahtarı hibesi — MOD-0023-FU06 canlıya girince.
+- Öteki onay türlerinin (claim, ön sipariş, fiyat) başlık ve yorumları bugünkü gibi kiracının bütün iş akışı okuyucularına
+  açıktır; aynı kapıya alınmaları ayrı karardır.
 
 ## 21. Audited Events (Denetlenen Olaylar)
 
@@ -914,15 +1127,19 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 | `WithdrawAccountContactProposalCommand` | Cancel | AccountContactProposal | b | — |
 | `DecideAccountContactProposalCommand` | Approve / Reject | AccountContactProposal (+ uygulanırsa hedef kimliği) | b | — |
 | `ApplyAccountContactProposalOutcomeCommand` (sistem; olay ya da uzlaştırma) | Approve / Reject | AccountContactProposal | b | — ; aktör `System` (§3.5.3); karar veren önerinin `Decision` alanındadır |
+| `CloseAccountContactProposalCommand` | Cancel | AccountContactProposal | b | — |
+| `ReassignAccountContactProposalCommand` | Update | AccountContactProposal | b | — |
+| `DismissAccountContactProposalTaskCommand` | Update | AccountContactProposal | b | — ; öneri değişmez, artık görevi kimin kapattığı yazılır |
+| `RecoverAccountContactProposalCommand` (sistem; kurtarma işi) | Update | AccountContactProposal | b | — ; aktör `System` |
 | `RedactExpiredProposalsCommand` (sistem; günlük iş) | Update | AccountContactProposal | b | — ; aktör `System`; parti başına tek kayıt, yalnız sayı |
 
-Kayıtta kişisel veri değeri yoktur; "ne değişti" ayrıntısı önerinin kendi `Changes` alanında durur. K2 sınıfı değil: kimlik,
+Anahtar onarım işi kayıt değiştirmez, yalnız türetilmiş arama anahtarı yazar; yazma komutu değildir. Kayıtta kişisel veri değeri yoktur; "ne değişti" ayrıntısı önerinin kendi `Changes` alanında durur. K2 sınıfı değil: kimlik,
 rol / izin, kiracı durumu, GxP ya da özel nitelikli veri değişmez.
 
 ## Page Help (UXH-001)
 
 Web listesi (DL-5) için sayfa yardımı defterine satır: ne işe yarar (temsilci önerilerini onaylama), kim görür (onaylayan,
-tümünü okuyan), karar nasıl verilir (hızlı görünüm → karar formu; ret nedeni zorunlu). Metin 7 dilde.
+tümünü okuyan), karar nasıl verilir (hızlı görünüm → karar formu; ret nedeni zorunlu), CRM yöneticisi takılan öneriyi nasıl kapatır ya da yönlendirir. Metin 7 dilde.
 
 ## Mobil sözleşme (mobil ekip)
 
@@ -939,7 +1156,8 @@ gösterir.
 
 Değişiklik: `{ "kind": "account.update", "targetId": "…", "targetVersion": 7, "clientRequestId": "…", "changes": [{ "field": "addressLine", "after": "…" }] }`.
 `targetVersion` yalnız `account.update` için gönderilir; hekim ve bağda yoktur. `clientRequestId` gönderim başına bir kez
-üretilir, yanıt gelmezse **aynı değerle** yeniden gönderilir.
+üretilir, yanıt gelmezse ya da 503 gelirse **aynı değerle** yeniden gönderilir. Kesin hata (4xx) sonrası yeni gönderim yeni değer
+ister. Karar gövdesi: `{ "decision": "approve", "reason": null, "overrideDuplicates": false, "duplicateOverrideReason": null, "linkToContactId": null }`.
 
 **Yanıt:** `{ id, code?, kind, status, applying, approval: { level, positionName }, duplicateSuspected }`. Eşleşme ayrıntısı
 temsilciye dönmez.
@@ -948,10 +1166,10 @@ temsilciye dönmez.
 
 | HTTP | Kod | Mobilde |
 |---|---|---|
-| 400 | `proposal_kind_invalid`, `proposal_field_not_allowed`, `proposal_no_change`, `proposal_client_request_id_required`, `proposal_cross_country_reason_required`, `proposal_target_validation_failed`, kurum komutunun kendi kodları | alanı işaretle |
+| 400 | `proposal_kind_invalid`, `proposal_field_not_allowed`, `proposal_no_change`, `proposal_client_request_id_required`, `proposal_cross_country_reason_required`, `proposal_target_validation_failed`, `proposal_rejection_reason_required`, `proposal_admin_reason_required`, `proposal_link_account_missing`, `proposal_link_target_invalid`, kurum komutunun kendi kodları | alanı işaretle |
 | 403 | `permission_denied`, `proposal_self_decision`, `proposal_not_approver`, `proposal_withdraw_forbidden` | düğmeyi gizle / bilgi ver |
 | 404 | `proposal_not_found`, `proposal_target_not_found` | listeyi yenile |
-| 409 | `proposal_pending_exists` (+ kendi önerisiyse `existingProposalId`), `proposal_target_version_conflict`, `proposal_target_conflict`, `proposal_duplicate_suspected`, `proposal_not_pending`, `proposal_withdraw_not_possible`, `proposal_redacted`, `proposal_approver_not_found`, `proposal_workflow_template_missing`, `proposal_workflow_template_invalid` | "benzer kayıt olabilir" uyarısı göster, onay iste / kaydı yeniden oku / yöneticiye bildir |
+| 409 | `proposal_pending_exists` (+ kendi önerisiyse `existingProposalId`), `proposal_target_version_conflict`, `proposal_target_conflict`, `proposal_duplicate_suspected`, `proposal_not_pending`, `proposal_withdraw_not_possible`, `proposal_redacted`, `proposal_approver_not_found`, `proposal_workflow_template_missing`, `proposal_workflow_template_invalid`, `proposal_reassign_target_invalid` | "benzer kayıt olabilir" uyarısı göster, onay iste / kaydı yeniden oku / yöneticiye bildir |
 | 429 | `proposal_rate_limited` | biraz sonra yeniden dene |
 | 503 | `proposal_approver_unavailable`, `proposal_workflow_unavailable` | aynı `clientRequestId` ile yeniden dene; taslak cihazda kalır |
 
@@ -959,7 +1177,7 @@ temsilciye dönmez.
 gelince düğmeler "Öner" olarak, `crm.account-contact-proposal.create` taşıyan kullanıcıya görünür. Sonuç "Önerilerim"
 listesinden okunur (OD-9). `applyFailureCode` ve `closed` nedenleri ayrıntıda döner: `proposal_target_changed`,
 `proposal_decided_outside_panel`, `proposal_decided_by_non_approver`, `proposal_link_failed`, `proposal_apply_error`,
-`proposal_round_cancelled`, `proposal_round_timed_out`. "Geri çek" düğmesi §3.4.2 hibesi gelene kadar gizlidir.
+`proposal_round_cancelled`, `proposal_round_timed_out`, `proposal_start_unknown`, `proposal_closed_by_admin`. "Geri çek" düğmesi §3.4.2 hibesi gelene kadar gizlidir.
 
 ## Açık kararlar (OD)
 
@@ -976,32 +1194,39 @@ listesinden okunur (OD-9). `applyFailureCode` ve `closed` nedenleri ayrıntıda 
 | OD-9 | Mobil anlık bildirim | Şimdilik yok; mobil listeyi okur | commercial-suite sahibi + mobil ekip | hayır | DL-3 |
 | OD-10 | Önerilebilen alan listesi (§4.2) | §4.2 tablosu | commercial-suite sahibi | hayır | DL-1 |
 | OD-11 | Aday, CRM paneli yerine MOD-0023 onay ucunu doğrudan çağırırsa ne olsun? (kart kapalı, uç açık; mükerrer listesi görülmemiş olur) | Öneri uygulanmaz: `apply_failed` / `proposal_decided_outside_panel`, karar verene ve temsilciye bildirim; temsilci yeniden gönderir | commercial-suite sahibi | **kapandı** — sahip kararı 2026-12-23, öneri aynen | DL-2 |
-| OD-12 | Auth'ta "roldeki etkin kullanıcılar" iç okuma ucu (Admin basamağı, §3.3) | Kiracıyla sınırlı, yalnız okuyan, yalnız kimlik ve ad; kodu commercial-suite yazar, Auth sahibi onaylar | Auth sahibi | hayır (izin DL-2'den önce; soru 2026-12-24'te hazırlandı) | DL-2 |
-| OD-13 | Work Center Web ayrıntı ekranında eylemsiz `deeplink` görevine "Aç" düğmesi (§3.4.1) | Genel kural, CRM'e özel kod yok; kodu commercial-suite yazar, Work Center sahibi onaylar | Work Center sahibi | hayır (izin DL-2'den önce; soru 2026-12-24'te hazırlandı) | DL-2 |
+| OD-12 | Auth'ta "roldeki etkin kullanıcılar" iç okuma ucu (Admin basamağı, §3.3) | Kiracıyla sınırlı, yalnız okuyan, yalnız kimlik ve ad; kodu commercial-suite yazar, Auth sahibi onaylar | Auth sahibi | hayır (izin bekleniyor; DL-2'den önce) | DL-2 |
+| OD-13 | Work Center Web ayrıntı ekranında eylemsiz `deeplink` görevine "Aç" düğmesi (§3.4.1) | Genel kural, CRM'e özel kod yok; kodu commercial-suite yazar, Work Center sahibi onaylar | Work Center sahibi | hayır (izin bekleniyor; DL-6'dan önce) | DL-6 |
 | OD-14 | Temsilci geri çekerken iptal yetkisi | Ön sipariş yolu: anahtar "yalnız kendi başlattığını iptal eder" kuralıyla verilir | commercial-suite sahibi | **kapandı** — sahip kararı 2026-12-24 | DL-2 |
 | OD-15 | Temsilciye mükerrer yanıtı | Yalnız genel uyarı; ayrıntı onaylayana | commercial-suite sahibi | **kapandı** — sahip kararı 2026-12-24 | DL-4 |
 | OD-16 | Sonuçlanan öneride kişisel veri | 90 gün sonra silinir; görev kartı ve bildirimde yalnız hekimin adı | commercial-suite sahibi | **kapandı** — sahip kararı 2026-12-24 | DL-3 |
-| A-6 | Kart nasıl davranır, Work Center tarafını kim yapar? | Kartta yalnız "Aç" | commercial-suite sahibi + Work Center sahibi | **kapandı** — yön: crm-dcr-od-01 (2026-12-21); uygulayıcı: kodu commercial-suite yazar, paketi ve kodu Work Center sahibi onaylar (2026-12-23, koşullar §3.4.1) | DL-2 |
+| OD-17 | Takılan öneriyi kim, nasıl çözer? | CRM yöneticisi kapatır ya da başka onaylayana yönlendirir; ayrıntı §3.4.4 | commercial-suite sahibi | **kapandı** — sahip kararı 2026-12-25 | DL-2 |
+| OD-18 | Hekim kayıtlı ama temsilci görmüyorsa | Onaylayan öneriyi var olan hekime bağ olarak onaylayabilir; temsilciye karardan önce sızmaz (§3.5.7) | commercial-suite sahibi | **kapandı** — sahip kararı 2026-12-25 | DL-4 |
+| OD-19 | Hekim adı ve ret nedeni MOD-0023 okumalarından sızmasın | Ad başlıkta kalır; `source` örneklerin okuması başlatan, aday, karar vermiş kişi ve yetkili yöneticiyle sınırlanır (§3.4.3) | commercial-suite sahibi | **kapandı** — sahip kararı 2026-12-25 (adı başlıktan çıkarma önerisi reddedildi) | DL-6 |
+| OD-20 | Auth kataloğuna beşinci satır: `crm.account-contact-proposal.manage` (OD-5 izni dört satır içindi) | Ekle; `read-all` gibi yalnız açık hibeyle verilir | Auth sahibi | hayır (yazılı izin DL-2'den önce) | DL-2 |
+| A-6 | Kart nasıl davranır, Work Center tarafını kim yapar? | Kartta yalnız "Aç" | commercial-suite sahibi + Work Center sahibi | **kapandı** — yön: crm-dcr-od-01 (2026-12-21); uygulayıcı: kodu commercial-suite yazar, paketi ve kodu Work Center sahibi onaylar (2026-12-23, koşullar §3.4.1) | DL-6 |
 
 ## Teslim dilimleri
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
 | DL-1 | Çekirdek öneri kaydı — doğrulama, kayıt, okuma, izinler, kiracı, denetim, kayıt kodu; tur başlatma ve onaylayan çözümü arayüz arkasında, testte sahtesiyle; tek başına canlıya çıkmaz (AC-2…AC-7, AC-9, AC-28, AC-32, AC-33, AC-60, AC-62; S-1…S-6, S-18, S-22, S-29, S-30, S-63, S-65, S-67) | Öneri kaydı, Durumlar, Uçlar, İzinler, Kayıt kodu (RCS-001), Entity Fields, Validation Rules, Authorization Convention, Gateway / API Routing Decision, Audited Events (Denetlenen Olaylar), Mobil sözleşme (mobil ekip), Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-2 | Onaylayan çözümü, MOD-0023 turu, Work Center görevi, ret ve geri çekme — DL-1'e dayanır (AC-1, AC-8, AC-10…AC-17, AC-34…AC-38, AC-48, AC-49, AC-50, AC-53, AC-57, AC-59, AC-61; S-7…S-10, S-20, S-21, S-23, S-24, S-31…S-36, S-47, S-48, S-50…S-52, S-55, S-60, S-62, S-64, S-66) | Onaylayan çözümü (A-1), İş akışı turu ve Work Center görevi, Karar ve ana kayda uygulama, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-3 | Onay, ana kayda uygulama, kurtarma, bildirim ve kişisel verinin silinmesi — DL-2'ye dayanır (AC-18…AC-24, AC-39…AC-47, AC-51, AC-52, AC-54, AC-56; S-11…S-14, S-19, S-25, S-37…S-46, S-49, S-53, S-54, S-56, S-59) | Karar ve ana kayda uygulama, Bildirim, Kişisel verinin ömrü, Runtime Constraints, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-4 | Mükerrer denetimi — DL-2 ve DL-3'e dayanır (AC-25…AC-27, AC-55, AC-58; S-15…S-17, S-57, S-58, S-61) | Mükerrer denetimi (A-3), Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-2 | Onaylayan çözümü, MOD-0023 turu, ret, geri çekme, yönetici kapatması ve yönlendirmesi — DL-1 ve DL-6'ya dayanır (AC-1, AC-8, AC-10…AC-17, AC-37, AC-49, AC-50, AC-57, AC-59, AC-61, AC-63, AC-65, AC-69, AC-72…AC-74, AC-77; S-7…S-10, S-20, S-21, S-23, S-24, S-35, S-47, S-48, S-51, S-52, S-60, S-62, S-64, S-66, S-68, S-72, S-78…S-80, S-83…S-86, S-90) | Onaylayan çözümü (A-1), İş akışı turu ve Work Center görevi, Karar ve ana kayda uygulama, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-3 | Onay, ana kayda uygulama, kurtarma, bildirim ve kişisel verinin silinmesi — DL-2'ye dayanır (AC-18…AC-24, AC-39…AC-47, AC-51, AC-52, AC-54, AC-56, AC-66…AC-68, AC-70, AC-79…AC-81; S-11…S-14, S-19, S-25, S-37…S-46, S-49, S-53, S-54, S-56, S-59, S-73…S-77, S-81, S-94…S-98) | Karar ve ana kayda uygulama, Bildirim, Kişisel verinin ömrü, Runtime Constraints, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-4 | Mükerrer denetimi ve var olan hekime bağ olarak onay — DL-2 ve DL-3'e dayanır (AC-25…AC-27, AC-55, AC-58, AC-75, AC-76, AC-78; S-15…S-17, S-57, S-58, S-61, S-87…S-89, S-91…S-93) | Mükerrer denetimi (A-3), Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-5 | Web listesi ve inceleme paneli, 7 dil, sayfa yardımı — DL-3'e dayanır (AC-29…AC-31; S-26…S-28) | Frontend File Contract, Layout & Shell Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-6 | Platform parçası: kartta yalnız "Aç", `source` başlatma denetimleri ve MOD-0023 okuma kapısı — CRM koduna dayanmaz, DL-2'den önce yapılır ve canlıya CRM'den önce çıkar (AC-34…AC-36, AC-38, AC-48, AC-53, AC-64, AC-71; S-31…S-34, S-36, S-50, S-55, S-69…S-71, S-82) | İş akışı turu ve Work Center görevi, Repo Scope, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 
-Dağıtım kuralı: DL-1…DL-4 canlıya **birlikte** çıkar (DL-1 tek başına onaylayansız öneri biriktirir). Mobil "Öner"
+Dağıtım kuralı: önce DL-6 (Platform) canlıya çıkar ve E-3 temsilci token'ıyla ölçülür; sızıntı varsa
+CRM çıkmaz. Sonra DL-1…DL-4 canlıya **birlikte** çıkar (DL-1 tek başına onaylayansız öneri biriktirir). Mobil "Öner"
 düğmeleri ancak DL-1…DL-4 canlıdayken açılır. DL-5 Web'de karar panelini getirir; kart yalnız "Aç" verdiği için
 onaylayan Web kullanıyorsa DL-5 de aynı dağıtımda çıkar. DL-5 olmadan karar yalnız mobil karar ucundan verilebilir. AC-33 her dilimde yeşil kalır.
 AC-28 ve AC-32 her dilimde o dilimin komut ve kodlarıyla yeniden kanıtlanır.
 
 ## Handoff
 
-- Paket `draft`. İnceleme turu 1 (`docs/records/reviews/MOD-0149-FU03/2026-12-24-72e29583.md`, UYGUN DEĞİL, 25 bulgu)
-  bu sürümde işlendi; sahip kararları OD-14, OD-15, OD-16 kapandı. Sıradaki adım: OD-12 ve OD-13 izinleri, CT-APR-02
-  inceleme turu 2, sonra CT-APR-01 onay satırı (Work Center ve Auth sahibinin onayı dahil). E-0 yalnız DL-2'yi bekletir.
+- Paket `draft`. İnceleme turu 2 (`docs/records/reviews/MOD-0149-FU03/2026-12-25-4997dcdf.md`, UYGUN DEĞİL, 19 bulgu)
+  bu sürümde işlendi; sahip kararları OD-17, OD-18, OD-19 kapandı. Sıradaki adım: OD-12, OD-13 ve OD-20 izinleri, CT-APR-02
+  inceleme turu 3, sonra CT-APR-01 onay satırı (Work Center ve Auth sahibinin onayı dahil). İlk kod dilimleri DL-1 ve DL-6'dır
+  (birbirini beklemez; DL-6'nın Web düğmesi OD-13'ü bekler). E-0 yalnız DL-2'yi bekletir.
 - Hazırlıkta Golden Reference slim dosya seti şablon alındı (Web yalnız DL-5); backend düzeni Golden Reference ile aynı.
 - Bu paket kod, commit, push ya da dağıtım izni değildir.
