@@ -3163,4 +3163,12 @@
     <value>Review the draft’s status before choosing an action. Triage and routing are not yet available.</value>
   </data>
   <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>Define the leave types and their rules.</value></data>
+  <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>Human resources staff who manage leave</value></data>
+  <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>Create a leave type</value></data>
+  <data name="Help.LEAVETYPES.Step1" xml:space="preserve"><value>Give the type a short code and a name people will recognise, and choose its category: annual, excuse, unpaid or other. The unit is always days; the code and the category cannot be changed later.</value></data>
+  <data name="Help.LEAVETYPES.Step2Title" xml:space="preserve"><value>Set balance, approval and limits</value></data>
+  <data name="Help.LEAVETYPES.Step2" xml:space="preserve"><value>Choose whether the type reduces the leave balance and whether it needs approval. If you like, set the most days per request and, for a type that reduces the balance, the most days carried over to the next year. Unpaid leave never reduces the balance.</value></data>
+  <data name="Help.LEAVETYPES.Step3Title" xml:space="preserve"><value>Deactivate instead of deleting</value></data>
+  <data name="Help.LEAVETYPES.Step3" xml:space="preserve"><value>Deactivate a type you no longer need: it is no longer offered, but it stays in the records. You can activate it again later.</value></data>
+  <data name="Help.LEAVETYPES.Immediate" xml:space="preserve"><value>Saving, activating, deactivating</value></data>
 </root>

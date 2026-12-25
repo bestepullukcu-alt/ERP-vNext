@@ -3163,4 +3163,12 @@
     <value>راجع حالة المسودة قبل اختيار إجراء. الفرز والتوجيه غير متاحين بعد.</value>
   </data>
   <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>حدِّد أنواع الإجازات وقواعدها.</value></data>
+  <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>موظفو الموارد البشرية الذين يديرون الإجازات</value></data>
+  <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>أنشئ نوع إجازة</value></data>
+  <data name="Help.LEAVETYPES.Step1" xml:space="preserve"><value>أعطِ النوع رمزًا قصيرًا واسمًا يعرفه الجميع، واختر فئته: سنوية أو بعذر أو بدون راتب أو أخرى. الوحدة هي اليوم دائمًا؛ ولا يمكن تغيير الرمز والفئة لاحقًا.</value></data>
+  <data name="Help.LEAVETYPES.Step2Title" xml:space="preserve"><value>حدّد الرصيد والموافقة والحدود</value></data>
+  <data name="Help.LEAVETYPES.Step2" xml:space="preserve"><value>اختر ما إذا كان النوع يُخصم من رصيد الإجازات وما إذا كان يحتاج إلى موافقة. ويمكنك تحديد الحد الأقصى للأيام في الطلب الواحد، وكذلك الحد الأقصى للأيام المرحّلة إلى السنة التالية للنوع الذي يُخصم من الرصيد. الإجازة بدون راتب لا تُخصم من الرصيد أبدًا.</value></data>
+  <data name="Help.LEAVETYPES.Step3Title" xml:space="preserve"><value>عطّل بدلًا من الحذف</value></data>
+  <data name="Help.LEAVETYPES.Step3" xml:space="preserve"><value>عطّل النوع الذي لم تعد تحتاج إليه: لن يُعرض للاختيار بعد ذلك، لكنه يبقى في السجلات. ويمكنك تفعيله من جديد لاحقًا.</value></data>
+  <data name="Help.LEAVETYPES.Immediate" xml:space="preserve"><value>الحفظ، التفعيل، التعطيل</value></data>
 </root>
