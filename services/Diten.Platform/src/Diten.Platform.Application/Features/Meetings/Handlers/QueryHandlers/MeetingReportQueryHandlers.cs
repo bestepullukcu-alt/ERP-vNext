@@ -5,6 +5,7 @@ using Diten.Platform.Application.Features.Meetings.Handlers.CommandHandlers;
 using Diten.Platform.Application.Features.Meetings.RecordLinks;
 using Diten.Platform.Application.Features.Meetings.Services;
 using Diten.Platform.Application.Features.Tasks;
+using Diten.Platform.Application.Features.Tasks.Services;
 using Diten.Platform.Domain.Entities.Meetings;
 using Diten.Platform.Domain.Enums.Meetings;
 using Diten.Platform.Domain.Enums.Tasks;
@@ -32,6 +33,7 @@ internal static class MeetingReportCore
         IMeetingMinutesVersionRepository minutesVersions,
         IRecordLinkService recordLinks,
         ITaskItemRepository tasks,
+        ITaskReadAccessPolicy taskReadAccess,
         ICurrentUserContext currentUser,
         IActorPermissionContext permissions,
         CancellationToken ct)
@@ -51,7 +53,7 @@ internal static class MeetingReportCore
         {
             var attendeeIds = attendeesByMeeting.GetValueOrDefault(m.Id, []).Select(a => a.UserId).ToHashSet();
             return MeetingEligibility.CanView(m, callerId, hasReadAll, attendeeIds);
-        });
+        }).ToList();
 
         var filtered = visible
             .Where(m => m.StartAt >= from && m.StartAt < to)
@@ -60,7 +62,8 @@ internal static class MeetingReportCore
             .OrderByDescending(m => m.StartAt)
             .ToList();
 
-        var titleById = all.ToDictionary(m => m.Id, m => m.Title);
+        // S28-6 — titles come from the meetings the reader can view and from no other.
+        var titleById = visible.ToDictionary(m => m.Id, m => m.Title);
         var filteredIds = filtered.Select(m => m.Id).ToList();
 
         var typeNameById = (await types.ListAsync(ct)).ToDictionary(t => t.Id, t => t.Name);
@@ -119,18 +122,31 @@ internal static class MeetingReportCore
             .GroupBy(l => l.TargetRecordId)
             .ToDictionary(g => g.Key, g => g.OrderByDescending(l => l.CreatedAt).First().SourceRecordId);
 
-        // Current-meeting ids may fall outside `filtered`/`titleById` (a continuation the caller cannot
-        // otherwise see, or one outside this period) — resolved in one extra batched call, never per row.
+        // Current-meeting ids may fall outside `filtered`/`titleById` (a continuation outside this period, or one
+        // the caller cannot view) — resolved in one extra batched call, never per row. S28-6: a meeting read here
+        // joins the titles only when the same CanView predicate passes, on attendees read in one batch.
         var currentMeetingIds = latestAgendaMeetingByTask.Values.Distinct()
             .Where(id => !titleById.ContainsKey(id))
             .ToList();
         if (currentMeetingIds.Count > 0)
         {
-            foreach (var m in await meetings.ListByIdsAsync(currentMeetingIds, ct))
+            var extra = await meetings.ListByIdsAsync(currentMeetingIds, ct);
+            var extraAttendees = (await attendees.ListByMeetingIdsAsync(extra.Select(m => m.Id).ToList(), ct))
+                .GroupBy(a => a.MeetingId)
+                .ToDictionary(g => g.Key, g => g.Select(a => a.UserId).ToHashSet());
+            foreach (var m in extra)
             {
-                titleById.TryAdd(m.Id, m.Title);
+                if (MeetingEligibility.CanView(m, callerId, hasReadAll, extraAttendees.GetValueOrDefault(m.Id, [])))
+                {
+                    titleById.TryAdd(m.Id, m.Title);
+                }
             }
         }
+
+        // S28-6 — the tasks the caller may read, decided in ONE batched call of MOD-0024's own read rule.
+        var readableTaskIds = taskById.Count == 0
+            ? new HashSet<Guid>()
+            : await taskReadAccess.ReadableTaskIdsAsync(taskById.Values.ToList(), callerId, ct);
 
         var now = DateTimeOffset.UtcNow;
         var actionRows = new List<MeetingReportActionRowDto>();
@@ -143,12 +159,22 @@ internal static class MeetingReportCore
 
             var currentMeetingId = latestAgendaMeetingByTask.GetValueOrDefault(link.TargetRecordId, link.SourceRecordId);
             var isOpen = task.Lifecycle != TaskLifecycle.Done && task.Lifecycle != TaskLifecycle.Cancelled;
+            // Decided on the stored due date, BEFORE the mask: the tiles stay true for a task the reader cannot read.
             var isOverdue = isOpen && task.DueAt is { } due && due < now;
 
+            var canReadTask = readableTaskIds.Contains(task.Id);
+            var currentMeetingVisible = titleById.TryGetValue(currentMeetingId, out var currentMeetingTitle);
+
             actionRows.Add(new MeetingReportActionRowDto(
-                task.Id, task.Title, task.Lifecycle.ToString(), task.DueAt, isOverdue, task.AssigneeUserId,
+                task.Id,
+                canReadTask ? task.Title : TaskLinks.InaccessibleTitleCode,
+                task.Lifecycle.ToString(),
+                canReadTask ? task.DueAt : null,
+                isOverdue,
+                canReadTask ? task.AssigneeUserId : null,
                 link.SourceRecordId, titleById.GetValueOrDefault(link.SourceRecordId, string.Empty),
-                currentMeetingId, titleById.GetValueOrDefault(currentMeetingId, string.Empty)));
+                currentMeetingVisible ? currentMeetingId : null,
+                currentMeetingVisible ? currentMeetingTitle! : MeetingReportActionRowDto.MeetingNotAccessibleCode));
         }
 
         var openActionCount = actionRows.Count(a => a.Lifecycle != nameof(TaskLifecycle.Done) && a.Lifecycle != nameof(TaskLifecycle.Cancelled));
@@ -171,6 +197,7 @@ public sealed class GetMeetingReportHandler : IRequestHandler<GetMeetingReportQu
     private readonly IMeetingMinutesVersionRepository _minutesVersions;
     private readonly IRecordLinkService _recordLinks;
     private readonly ITaskItemRepository _tasks;
+    private readonly ITaskReadAccessPolicy _taskReadAccess;
     private readonly ICurrentUserContext _currentUser;
     private readonly IActorPermissionContext _permissions;
     private readonly IUserDisplayNameResolver _displayNames;
@@ -182,10 +209,12 @@ public sealed class GetMeetingReportHandler : IRequestHandler<GetMeetingReportQu
         IMeetingMinutesVersionRepository minutesVersions,
         IRecordLinkService recordLinks,
         ITaskItemRepository tasks,
+        ITaskReadAccessPolicy taskReadAccess,
         ICurrentUserContext currentUser,
         IActorPermissionContext permissions,
         IUserDisplayNameResolver displayNames)
     {
+        _taskReadAccess = taskReadAccess;
         _displayNames = displayNames;
         _meetings = meetings;
         _types = types;
@@ -207,7 +236,7 @@ public sealed class GetMeetingReportHandler : IRequestHandler<GetMeetingReportQu
 
         var dto = await MeetingReportCore.BuildAsync(
             query.From, query.To, query.MeetingTypeId, query.OrganizerUserId,
-            _meetings, _types, _attendees, _minutesVersions, _recordLinks, _tasks, _currentUser, _permissions, ct);
+            _meetings, _types, _attendees, _minutesVersions, _recordLinks, _tasks, _taskReadAccess, _currentUser, _permissions, ct);
 
         // BL-531 — the screen's organizer column gets a name (ONE batched call); the export keeps its own columns.
         var names = await MeetingPersonNames.ResolveAsync(_displayNames, dto.Meetings.Select(m => m.OrganizerUserId), ct);
@@ -239,6 +268,7 @@ public sealed class ExportMeetingReportHandler : IRequestHandler<ExportMeetingRe
     private readonly IMeetingMinutesVersionRepository _minutesVersions;
     private readonly IRecordLinkService _recordLinks;
     private readonly ITaskItemRepository _tasks;
+    private readonly ITaskReadAccessPolicy _taskReadAccess;
     private readonly ICurrentUserContext _currentUser;
     private readonly IActorPermissionContext _permissions;
     private readonly IDataExportAuditWriter _exportAudit;
@@ -250,10 +280,12 @@ public sealed class ExportMeetingReportHandler : IRequestHandler<ExportMeetingRe
         IMeetingMinutesVersionRepository minutesVersions,
         IRecordLinkService recordLinks,
         ITaskItemRepository tasks,
+        ITaskReadAccessPolicy taskReadAccess,
         ICurrentUserContext currentUser,
         IActorPermissionContext permissions,
         IDataExportAuditWriter exportAudit)
     {
+        _taskReadAccess = taskReadAccess;
         _meetings = meetings;
         _types = types;
         _attendees = attendees;
@@ -289,7 +321,7 @@ public sealed class ExportMeetingReportHandler : IRequestHandler<ExportMeetingRe
         // MeetingReportCore.BuildAsync the screen calls; someone who sees N on screen downloads N.
         var report = await MeetingReportCore.BuildAsync(
             query.From, query.To, query.MeetingTypeId, query.OrganizerUserId,
-            _meetings, _types, _attendees, _minutesVersions, _recordLinks, _tasks, _currentUser, _permissions, ct);
+            _meetings, _types, _attendees, _minutesVersions, _recordLinks, _tasks, _taskReadAccess, _currentUser, _permissions, ct);
 
         var isJson = format == MeetingReportExportFormats.Json;
         var generatedAtUtc = DateTimeOffset.UtcNow;
@@ -330,9 +362,11 @@ public sealed class ExportMeetingReportHandler : IRequestHandler<ExportMeetingRe
                     return TooLarge(rowCount, query.CorrelationId);
                 }
 
+                // S28-6 — the two placeholder codes are written in the reader's own language, before serializing.
+                var actionRows = MeetingReportExportPlaceholders.Translate(report.Actions, query.Locale);
                 content = isJson
-                    ? MeetingReportExportSerializer.ToJson(report.Actions, disclaimer)
-                    : MeetingReportExportSerializer.ToCsv(report.Actions, disclaimer);
+                    ? MeetingReportExportSerializer.ToJson(actionRows, disclaimer)
+                    : MeetingReportExportSerializer.ToCsv(actionRows, disclaimer);
                 break;
         }
 

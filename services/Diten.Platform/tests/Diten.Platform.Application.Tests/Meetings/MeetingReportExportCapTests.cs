@@ -54,6 +54,7 @@ public sealed class MeetingReportExportCapTests
             new FakeMeetingMinutesVersionRepository { Tenant = Tenant },
             new EmptyRecordLinkService(),
             new FakeTaskItemRepository(),
+            RealTaskReadRule.Over(new FakeTaskItemRepository(), Organizer),
             new FakeCurrentUserContext(Organizer),
             new FakeActorPermissionContext(),
             new UnreachedExportAuditWriter());
@@ -99,6 +100,7 @@ public sealed class MeetingReportExportCapTests
             new FakeMeetingMinutesVersionRepository { Tenant = Tenant },
             new EmptyRecordLinkService(),
             new FakeTaskItemRepository(),
+            RealTaskReadRule.Over(new FakeTaskItemRepository(), Organizer),
             new FakeCurrentUserContext(Organizer),
             new FakeActorPermissionContext(),
             new CapturingExportAuditWriter(entry => recordedRowCount = entry.RowCount));

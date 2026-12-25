@@ -100,7 +100,7 @@ internal static class MeetingLinkAttachment
 public sealed class CreateTaskFromMeetingHandler
     : IRequestHandler<CreateTaskFromMeetingCommand, Response<CreateTaskFromMeetingResultDto>>
 {
-    private readonly IMeetingRepository _meetings;
+    private readonly MeetingWriteAccess _writeAccess;
     private readonly IMeetingTypeRepository _types;
     private readonly IAgendaItemRepository _agendaItems;
     private readonly IMeetingMinutesVersionRepository _minutes;
@@ -110,7 +110,7 @@ public sealed class CreateTaskFromMeetingHandler
     private readonly IMediator _mediator;
 
     public CreateTaskFromMeetingHandler(
-        IMeetingRepository meetings,
+        MeetingWriteAccess writeAccess,
         IMeetingTypeRepository types,
         IAgendaItemRepository agendaItems,
         IMeetingMinutesVersionRepository minutes,
@@ -119,7 +119,7 @@ public sealed class CreateTaskFromMeetingHandler
         ICurrentUserContext currentUser,
         IMediator mediator)
     {
-        _meetings = meetings;
+        _writeAccess = writeAccess;
         _types = types;
         _agendaItems = agendaItems;
         _minutes = minutes;
@@ -133,7 +133,8 @@ public sealed class CreateTaskFromMeetingHandler
         CreateTaskFromMeetingCommand command, CancellationToken ct)
     {
         var request = command.Request;
-        var meeting = await _meetings.GetByIdAsync(command.MeetingId, ct);
+        var access = await _writeAccess.LoadAsync(command.MeetingId, null, ct);
+        var meeting = access.Meeting;
         if (meeting is null)
         {
             return Response<CreateTaskFromMeetingResultDto>.Fail(
@@ -280,7 +281,7 @@ public sealed class CreateTaskFromMeetingHandler
 /// <summary>Links an EXISTING MOD-0024 task to this meeting — always <c>LinkType: "agenda"</c>.</summary>
 public sealed class LinkExistingTaskHandler : IRequestHandler<LinkExistingTaskCommand, Response<NoContent>>
 {
-    private readonly IMeetingRepository _meetings;
+    private readonly MeetingWriteAccess _writeAccess;
     private readonly IAgendaItemRepository _agendaItems;
     private readonly ITaskItemRepository _tasks;
     private readonly IRecordLinkService _links;
@@ -288,7 +289,7 @@ public sealed class LinkExistingTaskHandler : IRequestHandler<LinkExistingTaskCo
     private readonly ICurrentUserContext _currentUser;
 
     public LinkExistingTaskHandler(
-        IMeetingRepository meetings,
+        MeetingWriteAccess writeAccess,
         IAgendaItemRepository agendaItems,
         ITaskItemRepository tasks,
         IRecordLinkService links,
@@ -297,7 +298,7 @@ public sealed class LinkExistingTaskHandler : IRequestHandler<LinkExistingTaskCo
         ITaskReadAccessPolicy readAccess,
         ICurrentUserContext currentUser)
     {
-        _meetings = meetings;
+        _writeAccess = writeAccess;
         _agendaItems = agendaItems;
         _tasks = tasks;
         _links = links;
@@ -308,7 +309,8 @@ public sealed class LinkExistingTaskHandler : IRequestHandler<LinkExistingTaskCo
     public async Task<Response<NoContent>> Handle(LinkExistingTaskCommand command, CancellationToken ct)
     {
         var request = command.Request;
-        var meeting = await _meetings.GetByIdAsync(command.MeetingId, ct);
+        var access = await _writeAccess.LoadAsync(command.MeetingId, null, ct);
+        var meeting = access.Meeting;
         if (meeting is null)
         {
             return Response<NoContent>.Fail(

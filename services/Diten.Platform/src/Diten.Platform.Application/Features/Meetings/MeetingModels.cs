@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Diten.Platform.Domain.Enums.Meetings;
 
 namespace Diten.Platform.Application.Features.Meetings;
@@ -63,6 +64,17 @@ public static class MeetingReasonCodes
     public const string SelfFollowUp = "MEETING_SELF_FOLLOW_UP";
     public const string FollowUpNotFound = "MEETING_FOLLOW_UP_NOT_FOUND";
     public const string OrganizerInvalid = "MEETING_ORGANIZER_INVALID";
+
+    // ── S28-10 — the create path ────────────────────────────────────────────────────────────────────────────
+
+    /// <summary>A create that matches a meeting the caller cannot view: one fixed body, so the answer reveals nothing.</summary>
+    public const string CreateConflict = "MEETING_CREATE_CONFLICT";
+
+    /// <summary>The creator would not be able to view the meeting they are creating.</summary>
+    public const string CreatorCannotView = "MEETING_CREATOR_CANNOT_VIEW";
+
+    /// <summary>A follow-up whose business key matches a meeting that is not a follow-up of this source (used from P3).</summary>
+    public const string FollowUpConflict = "MEETING_FOLLOW_UP_CONFLICT";
 
     public const string AttendeeNotEligible = "MEETING_ATTENDEE_NOT_ELIGIBLE";
     public const string AttendeeDuplicate = "MEETING_ATTENDEE_DUPLICATE";
@@ -466,7 +478,12 @@ public sealed record ScheduleFollowUpMeetingRequest(
 /// <summary>The new meeting's id plus how many of the source meeting's still-open linked-task agenda lines
 /// were carried forward (K6) — enough for the caller to navigate to the new meeting and know what to expect
 /// on its agenda without a second round trip.</summary>
-public sealed record ScheduleFollowUpMeetingResultDto(Guid MeetingId, int CarriedAgendaItemCount);
+/// <remarks>S28-10 (K-12) — <c>MEETING_FOLLOW_UP_CONFLICT</c> carries only the existing meeting's id in <c>data</c>: the count is
+/// left null there and not written (<see cref="JsonIgnoreCondition.WhenWritingNull"/>). A 200 or 201 always carries it, so its
+/// shape does not change.</remarks>
+public sealed record ScheduleFollowUpMeetingResultDto(
+    Guid MeetingId,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? CarriedAgendaItemCount);
 
 // ── S11 — recurring meeting series (pack §19) ───────────────────────────────────────────────────────────────
 
