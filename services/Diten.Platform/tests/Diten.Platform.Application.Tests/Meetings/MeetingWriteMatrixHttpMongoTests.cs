@@ -7,6 +7,7 @@ using Diten.Platform.Domain.Entities.Tasks;
 using Diten.Platform.Domain.Enums.Meetings;
 using Diten.Platform.Domain.Enums.Tasks;
 using Diten.Platform.Infrastructure.Persistence.Schema;
+using Microsoft.Extensions.Logging;
 using MongoDB.Driver;
 using Xunit;
 
@@ -81,6 +82,8 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
         public List<AgendaItem> Lines { get; } = [];
         public TaskItem? Task { get; set; }
         public MeetingMinutesVersion? Minutes { get; set; }
+        /// <summary>How many tasks the tenant held before the request (the bridge must not make another).</summary>
+        public long TasksBefore { get; set; }
     }
 
     internal sealed record Call(HttpMethod Method, string Path, object? Body);
@@ -89,8 +92,12 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
         string Name,
         string[] Keys,
         Func<MeetingAccessHttpMongoHost, Scenario, Guid, Task> Seed,
-        Func<MeetingAccessHttpMongoHost, Scenario, Call> Request)
+        Func<MeetingAccessHttpMongoHost, Scenario, Call> Request,
+        Func<MeetingAccessHttpMongoHost, Scenario, Guid?, Task> Wrote)
     {
+        // Wrote (S28 P5 C1) — what a successful call leaves in the DATABASE; a 2xx alone says nothing about a write. The third
+        // argument is the task id the answer carried (only CreateTaskFromMeeting uses it).
+
         /// <summary>Follow-up and the two bridge handlers word their 404 on their own; the others share one sentence.</summary>
         /// <summary>What the envelope's <c>data</c> holds on a 404: <c>{}</c> for the handlers whose response type is built without
         /// data, <c>null</c> for the others. Measured per handler; the bytes are pinned, so a change shows.</summary>
@@ -118,36 +125,65 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
             {
                 title = "Yeni başlık", meetingTypeId = h.TypeId, startAt = Start, endAt = Start.AddHours(2),
                 location = (string?)null, description = (string?)null, expectedVersion = s.Meeting.Version
-            })),
+            }),
+            async (h, s, _) =>
+            {
+                var stored = await MeetingOfAsync(h, s.Meeting.Id);
+                Assert.Equal("Yeni başlık", stored.Title);
+                Assert.True(stored.Version > s.Meeting.Version, $"version {s.Meeting.Version} -> {stored.Version}");
+            }),
         new("CancelMeeting", Key(MeetingPermissions.Update), NothingToSeed,
-            (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/cancel", new { reason = "Gerek kalmadı", expectedVersion = s.Meeting.Version })),
+            (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/cancel", new { reason = "Gerek kalmadı", expectedVersion = s.Meeting.Version }),
+            async (h, s, _) => Assert.Equal(MeetingLifecycle.Cancelled, (await MeetingOfAsync(h, s.Meeting.Id)).Lifecycle)),
         new("ReassignMeetingOrganizer", Key(MeetingPermissions.Update), NothingToSeed,
             (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/reassign-organizer",
-                new { newOrganizerUserId = Colleague, expectedVersion = s.Meeting.Version })),
+                new { newOrganizerUserId = Colleague, expectedVersion = s.Meeting.Version }),
+            async (h, s, _) => Assert.Equal(Colleague, (await MeetingOfAsync(h, s.Meeting.Id)).OrganizerUserId)),
         new("AddMeetingAttendees", Key(MeetingPermissions.Update), NothingToSeed,
-            (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/attendees", new { userIds = new[] { MeetingAccessHttpMongoHost.Scheduler } })),
+            (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/attendees", new { userIds = new[] { MeetingAccessHttpMongoHost.Scheduler } }),
+            async (h, s, _) => Assert.Single(
+                await h.AttendeesOfAsync(s.Meeting.Id), a => a.UserId == MeetingAccessHttpMongoHost.Scheduler && !a.IsDeleted)),
         new("RemoveMeetingAttendee", Key(MeetingPermissions.Update),
             async (h, s, caller) => await AddAttendeeRowAsync(h, s.Meeting.Id, Colleague),
-            (h, s) => new(HttpMethod.Delete, $"{Meetings}/{s.Meeting.Id}/attendees/{Colleague}", null)),
+            (h, s) => new(HttpMethod.Delete, $"{Meetings}/{s.Meeting.Id}/attendees/{Colleague}", null),
+            // Removal is a soft delete: the row stays, marked deleted.
+            async (h, s, _) => Assert.True(
+                Assert.Single(await h.AttendeesOfAsync(s.Meeting.Id), a => a.UserId == Colleague).IsDeleted)),
         new("AddAgendaItem", Key(MeetingPermissions.Update), NothingToSeed,
-            (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/agenda", new { text = "Yeni madde" })),
+            (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/agenda", new { text = "Yeni madde" }),
+            async (h, s, _) => Assert.Single(await h.AgendaLinesOfAsync(s.Meeting.Id), l => l.Text == "Yeni madde" && !l.IsDeleted)),
         new("ReorderAgenda", Key(MeetingPermissions.Update),
             async (h, s, caller) => await AddLinesAsync(h, s, 2),
             (h, s) => new(HttpMethod.Put, $"{Meetings}/{s.Meeting.Id}/agenda/order",
-                new { orderedAgendaItemIds = s.Lines.OrderByDescending(l => l.SortOrder).Select(l => l.Id).ToArray() })),
+                new { orderedAgendaItemIds = s.Lines.OrderByDescending(l => l.SortOrder).Select(l => l.Id).ToArray() }),
+            async (h, s, _) => Assert.Equal(
+                s.Lines.OrderByDescending(l => l.SortOrder).Select(l => l.Id).ToArray(),
+                (await h.AgendaLinesOfAsync(s.Meeting.Id)).OrderBy(l => l.SortOrder).Select(l => l.Id).ToArray())),
         new("UpdateAgendaItem", Key(MeetingPermissions.Update),
             async (h, s, caller) => await AddLinesAsync(h, s, 1),
             (h, s) => new(HttpMethod.Put, $"{Meetings}/{s.Meeting.Id}/agenda/{s.Lines[0].Id}",
-                new { text = "Değişen madde", expectedVersion = s.Lines[0].Version })),
+                new { text = "Değişen madde", expectedVersion = s.Lines[0].Version }),
+            async (h, s, _) => Assert.Equal(
+                "Değişen madde", Assert.Single(await h.AgendaLinesOfAsync(s.Meeting.Id), l => l.Id == s.Lines[0].Id).Text)),
         new("DeleteAgendaItem", Key(MeetingPermissions.Update),
             async (h, s, caller) => await AddLinesAsync(h, s, 1),
-            (h, s) => new(HttpMethod.Delete, $"{Meetings}/{s.Meeting.Id}/agenda/{s.Lines[0].Id}", null)),
+            (h, s) => new(HttpMethod.Delete, $"{Meetings}/{s.Meeting.Id}/agenda/{s.Lines[0].Id}", null),
+            async (h, s, _) => Assert.True(
+                Assert.Single(await h.AgendaLinesOfAsync(s.Meeting.Id), l => l.Id == s.Lines[0].Id).IsDeleted)),
         new("SaveMinutesDraft", Key(MeetingPermissions.MinutesWrite), NothingToSeed,
             (h, s) => new(HttpMethod.Put, $"{Meetings}/{s.Meeting.Id}/minutes/draft",
-                new { attendance = Array.Empty<object>(), decisions = new[] { new { text = "Karar", decidedByUserId = (Guid?)null } }, expectedVersion = (int?)null })),
+                new { attendance = Array.Empty<object>(), decisions = new[] { new { text = "Karar", decidedByUserId = (Guid?)null } }, expectedVersion = (int?)null }),
+            async (h, s, _) =>
+            {
+                var draft = Assert.Single(await MinutesOfAsync(h, s.Meeting.Id));
+                Assert.Equal(MinutesStatus.Draft, draft.Status);
+                Assert.Equal("Karar", Assert.Single(draft.Decisions).Text);
+            }),
         new("PublishMinutes", Key(MeetingPermissions.MinutesPublish),
             async (h, s, caller) => await AddMinutesAsync(h, s, MinutesStatus.Draft),
-            (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/minutes/publish", new { expectedVersion = s.Minutes!.Version })),
+            (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/minutes/publish", new { expectedVersion = s.Minutes!.Version }),
+            async (h, s, _) => Assert.Equal(
+                MinutesStatus.Published, Assert.Single(await MinutesOfAsync(h, s.Meeting.Id), v => v.Id == s.Minutes!.Id).Status)),
         new("CorrectPublishedMinutes", Key(MeetingPermissions.MinutesPublish),
             async (h, s, caller) => await AddMinutesAsync(h, s, MinutesStatus.Published),
             (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/minutes/correct",
@@ -156,21 +192,50 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
                     attendance = Array.Empty<object>(),
                     decisions = new[] { new { text = "Düzeltilmiş karar", decidedByUserId = (Guid?)null } },
                     correctionReason = "Yazım hatası"
-                })),
+                }),
+            async (h, s, _) =>
+            {
+                var corrected = Assert.Single(await MinutesOfAsync(h, s.Meeting.Id), v => v.VersionNumber == 2);
+                Assert.Equal("Yazım hatası", corrected.CorrectionReason);
+                Assert.Equal("Düzeltilmiş karar", Assert.Single(corrected.Decisions).Text);
+            }),
         new(ScheduleFollowUpMeetingHandlerName, Key(MeetingPermissions.Create), NothingToSeed,
             (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/follow-up",
-                new { startAt = Start.AddDays(7), endAt = Start.AddDays(7).AddHours(1), idempotencyKey = "key-" + s.Meeting.Id.ToString("N") })),
+                new { startAt = Start.AddDays(7), endAt = Start.AddDays(7).AddHours(1), idempotencyKey = "key-" + s.Meeting.Id.ToString("N") }),
+            async (h, s, _) =>
+            {
+                var followUp = Assert.Single(await h.MeetingsAsync(), m => m.FollowUpOfMeetingId == s.Meeting.Id);
+                var link = Assert.Single(await h.LinksBySourceAsync(s.Meeting.Id), l => l.LinkType == RecordLinkTypes.FollowUp);
+                Assert.Equal(followUp.Id, link.TargetRecordId);
+            }),
         // The allowed callers are measured on the bridge's own replay (K11): the request's key already resolves to a link, so the
         // handler answers 200 without entering MOD-0024's create pipeline (which a meeting host does not carry). The refusals
         // are measured on the real thing: they never reach it.
         new("CreateTaskFromMeeting", Key(MeetingPermissions.Update, TaskPermissions.Create),
-            async (h, s, caller) => await AddBridgeReplayAsync(h, s, caller),
+            async (h, s, caller) => s.Task = await AddBridgeReplayAsync(h, s, caller),
             (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/tasks",
-                new { title = "Toplantıdan çıkan iş", dueAt = Start.AddDays(30), idempotencyKey = BridgeKey })),
+                new { title = "Toplantıdan çıkan iş", dueAt = Start.AddDays(30), idempotencyKey = BridgeKey }),
+            async (h, s, answeredTaskId) =>
+            {
+                Assert.Equal(s.Task!.Id, answeredTaskId);                      // the existing task answers the replay
+                Assert.Equal(s.TasksBefore, await TaskCountAsync(h));          // and no new one was made
+                Assert.Equal(s.Task.Id, Assert.Single(await h.LinksBySourceAsync(s.Meeting.Id)).TargetRecordId);
+            }),
         new("LinkExistingTask", Key(MeetingPermissions.Update, TaskPermissions.Read),
             async (h, s, caller) => s.Task = await AddTaskAsync(h, caller),
-            (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/tasks/{s.Task!.Id}/link", new { }))
+            (h, s) => new(HttpMethod.Post, $"{Meetings}/{s.Meeting.Id}/tasks/{s.Task!.Id}/link", new { }),
+            async (h, s, _) => Assert.Equal(s.Task!.Id, Assert.Single(await h.LinksBySourceAsync(s.Meeting.Id)).TargetRecordId))
     ];
+
+    private static Task<Meeting> MeetingOfAsync(MeetingAccessHttpMongoHost host, Guid id)
+        => host.Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings).Find(m => m.Id == id).FirstAsync();
+
+    private static Task<List<MeetingMinutesVersion>> MinutesOfAsync(MeetingAccessHttpMongoHost host, Guid meetingId)
+        => host.Database.GetCollection<MeetingMinutesVersion>(PlatformCollections.MeetingMinutesVersions)
+            .Find(v => v.MeetingId == meetingId).ToListAsync();
+
+    private static Task<long> TaskCountAsync(MeetingAccessHttpMongoHost host)
+        => host.Database.GetCollection<TaskItem>(PlatformCollections.TaskItems).CountDocumentsAsync(t => true);
 
     // ── the six roles of the matrix, and the two extra callers ───────────────────────────────────────────────
 
@@ -214,17 +279,34 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
         var spec = SpecOf(handler);
         var role = RoleOf(roleName);
         var scenario = await PrepareAsync(spec, role.User, role.DeletedMeeting);
+        // S28 P5 D3 — the stranger, the other tenant and the keyless caller are refused over a meeting that carries made-up
+        // personal values (title, description, place, two people's names, the caller's address): none may reach the log or
+        // the answer.
+        var noLeak = roleName is "non-participant with the key" or "other tenant" or "no key";
+        if (noLeak)
+        {
+            await SeedPersonalValuesAsync(scenario, role);
+        }
+
         var call = spec.Request(_host, scenario);
         var correlation = $"corr-{handler}-{roleName.Replace(' ', '-')}";
         var snapshot = await _host.SnapshotAsync();
         var mail = _host.Mail.Calls.Count;
+        var logged = _host.Logs.Position;
 
-        var answer = await SendAsync(spec, role, call, correlation);
+        var answer = await SendAsync(spec, role, call, correlation, noLeak ? S28Pii.Email : null);
+
+        if (noLeak)
+        {
+            S28Pii.AssertAbsent(_host.Logs, logged, answer.Body);
+        }
 
         switch (role.Expect)
         {
             case Success:
                 Assert.True((int)answer.Status is >= 200 and < 300, $"{handler} / {roleName}: {(int)answer.Status} {answer.Body}");
+                await spec.Wrote(
+                    _host, scenario, handler == "CreateTaskFromMeeting" ? answer.Data.GetProperty("taskId").GetGuid() : null);
                 break;
 
             case NotFound:
@@ -242,6 +324,38 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
                 Assert.Equal(mail, _host.Mail.Calls.Count);
                 break;
         }
+    }
+
+    /// <summary>S28 P5 — the capture's own control: what a <c>Diten.*</c> logger writes, at its most verbose level, is seen
+    /// (without it, the no-leak assertions above would hold over an empty sink).</summary>
+    [Fact]
+    public void The_log_capture_sees_what_a_Diten_logger_writes_at_its_most_verbose_level()
+    {
+        var position = _host.Logs.Position;
+
+        _host.CreateLogger("Diten.S28.Marker").LogTrace("marker {Value}", S28Pii.Title);
+
+        Assert.Contains(S28Pii.Title, _host.Logs.Since(position), StringComparison.Ordinal);
+    }
+
+    /// <summary>S28 P5 C1 — the bridge's FIRST call, through MOD-0024's own create path: one new task and one link to it.</summary>
+    [Fact]
+    public async Task CreateTaskFromMeeting_first_call_creates_one_task_and_links_it_to_the_meeting()
+    {
+        var spec = SpecOf("CreateTaskFromMeeting");
+        var meeting = await _host.SeedMeetingAsync(Organizer, Start, "İş açılan toplantı " + Guid.NewGuid().ToString("N")[..6], Attendee);
+        var title = "İlk çağrı işi " + Guid.NewGuid().ToString("N")[..6];
+        var call = new Call(HttpMethod.Post, $"{Meetings}/{meeting.Id}/tasks",
+            new { title, dueAt = DateTimeOffset.UtcNow.AddDays(30), idempotencyKey = "first-" + meeting.Id.ToString("N") });
+        var before = await TaskCountAsync(_host);
+
+        var answer = await SendAsync(spec, RoleOf("organizer"), call, "corr-bridge-first");
+
+        Assert.True((int)answer.Status is >= 200 and < 300, $"{(int)answer.Status} {answer.Body}");
+        var task = await _host.Database.GetCollection<TaskItem>(PlatformCollections.TaskItems).Find(t => t.Title == title).SingleAsync();
+        Assert.Equal(task.Id, answer.Data.GetProperty("taskId").GetGuid());
+        Assert.Equal(before + 1, await TaskCountAsync(_host));
+        Assert.Equal(task.Id, Assert.Single(await _host.LinksBySourceAsync(meeting.Id)).TargetRecordId);
     }
 
     // ── a cancelled and a completed meeting: the 404, never the 409 state answer ─────────────────────────────
@@ -397,9 +511,24 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
 
     // ── plumbing ─────────────────────────────────────────────────────────────────────────────────────────────
 
-    private async Task<MeetingAccessHttpMongoHost.Result> SendAsync(Spec spec, Role role, Call call, string correlation)
+    private async Task<MeetingAccessHttpMongoHost.Result> SendAsync(
+        Spec spec, Role role, Call call, string correlation, string? email = null)
         => await _host.SendAsync(
-            call.Method, call.Path, call.Body, role.User, role.WithKeys ? spec.Keys : [], role.ReadAll, correlation, role.Tenant, role.Actor);
+            call.Method, call.Path, call.Body, role.User, role.WithKeys ? spec.Keys : [], role.ReadAll, correlation, role.Tenant, role.Actor,
+            email);
+
+    private async Task SeedPersonalValuesAsync(Scenario scenario, Role role)
+    {
+        _host.SetDisplayName(Organizer, S28Pii.Person);
+        _host.SetDisplayName(role.User, S28Pii.Person);
+        var meetings = _host.Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings);
+        await meetings.UpdateOneAsync(
+            m => m.Id == scenario.Meeting.Id,
+            Builders<Meeting>.Update.Set(m => m.Title, S28Pii.Title).Set(m => m.Description, S28Pii.Description)
+                .Set(m => m.Location, S28Pii.Place));
+        scenario.Meeting = await MeetingOfAsync(_host, scenario.Meeting.Id);
+        Assert.Equal(S28Pii.Title, scenario.Meeting.Title);
+    }
 
     private static string NotFoundBody(Spec spec, string correlation)
         => NotFoundBody(spec.NotFound.Code, spec.NotFound.Text, correlation, spec.Data);
@@ -410,33 +539,38 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
            + $"\"reason_code\":\"{code}\",\"correlation_id\":\"{correlation}\"}}";
 
     /// <summary>A fresh meeting of tenant A (organizer + attendee), the handler's own extra data, and the lifecycle asked for.</summary>
-    private async Task<Scenario> PrepareAsync(Spec spec, Guid caller, bool deleted = false, MeetingLifecycle? lifecycle = null)
+    private Task<Scenario> PrepareAsync(Spec spec, Guid caller, bool deleted = false, MeetingLifecycle? lifecycle = null)
+        => PrepareOnAsync(_host, spec, caller, deleted, lifecycle);
+
+    internal static async Task<Scenario> PrepareOnAsync(
+        MeetingAccessHttpMongoHost host, Spec spec, Guid caller, bool deleted = false, MeetingLifecycle? lifecycle = null)
     {
-        var meeting = await _host.SeedMeetingAsync(
+        var meeting = await host.SeedMeetingAsync(
             Organizer, Start, "Matris toplantısı " + Guid.NewGuid().ToString("N")[..8], Attendee);
         var scenario = new Scenario
         {
-            Meeting = await _host.Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings).Find(m => m.Id == meeting.Id).FirstAsync()
+            Meeting = await host.Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings).Find(m => m.Id == meeting.Id).FirstAsync()
         };
 
-        await spec.Seed(_host, scenario, caller);
+        await spec.Seed(host, scenario, caller);
         if (spec.Name == "CorrectPublishedMinutes")
         {
-            await _host.SetLifecycleAsync(meeting.Id, MeetingLifecycle.Completed);
+            await host.SetLifecycleAsync(meeting.Id, MeetingLifecycle.Completed);
         }
 
         if (lifecycle is { } state)
         {
-            await _host.SetLifecycleAsync(meeting.Id, state);
+            await host.SetLifecycleAsync(meeting.Id, state);
         }
 
         if (deleted)
         {
-            await _host.Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings)
+            await host.Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings)
                 .UpdateOneAsync(m => m.Id == meeting.Id, Builders<Meeting>.Update.Set(m => m.IsDeleted, true));
         }
 
-        scenario.Meeting = await _host.Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings).Find(m => m.Id == meeting.Id).FirstAsync();
+        scenario.Meeting = await host.Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings).Find(m => m.Id == meeting.Id).FirstAsync();
+        scenario.TasksBefore = await TaskCountAsync(host);
         return scenario;
     }
 
@@ -476,7 +610,7 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
     private const string BridgeKey = "task-key-1";
 
     /// <summary>A task of <paramref name="caller"/> already linked to the meeting under the key the bridge will resolve.</summary>
-    private static async Task AddBridgeReplayAsync(MeetingAccessHttpMongoHost host, Scenario scenario, Guid caller)
+    private static async Task<TaskItem> AddBridgeReplayAsync(MeetingAccessHttpMongoHost host, Scenario scenario, Guid caller)
     {
         var task = await AddTaskAsync(host, caller);
         var key = new Diten.Platform.Application.Features.Meetings.Services.MeetingIdempotencyKeyResolver()
@@ -488,6 +622,7 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
             TargetModuleCode = RecordLinkModuleCodes.Tasks, TargetRecordId = task.Id,
             LinkType = RecordLinkTypes.Agenda, IdempotencyKey = key, CreatedByUserId = caller, CreatedBy = "test"
         });
+        return task;
     }
 
     private static async Task<TaskItem> AddTaskAsync(MeetingAccessHttpMongoHost host, Guid holder)

@@ -4,6 +4,8 @@ using Diten.Platform.Application.Features.WorkAggregation;
 using Diten.Platform.Application.Tests.Persistence;
 using Diten.Platform.Domain.Entities.Meetings;
 using Diten.Platform.Domain.Enums.Meetings;
+using Diten.Platform.Infrastructure.Persistence.Schema;
+using MongoDB.Driver;
 using Xunit;
 
 namespace Diten.Platform.Application.Tests.Meetings;
@@ -223,6 +225,51 @@ public sealed class MeetingFollowUpHttpMongoTests : IClassFixture<ReplicaSetClas
             Assert.Equal(HttpStatusCode.Conflict, response.Status);
             Assert.Equal("MEETING_FOLLOW_UP_CONFLICT", response.ReasonCode);
         });
+    }
+
+    // ── no personal value in a refusal's log or body (S28 P5 D2) ─────────────────────────────────────────────
+
+    [Theory]
+    [InlineData("MEETING_CREATE_CONFLICT")]
+    [InlineData("MEETING_FOLLOW_UP_CONFLICT")]
+    [InlineData("MEETING_CONCURRENCY_CONFLICT")]
+    public async Task A_follow_up_409_leaves_no_made_up_personal_value_and_no_index_error_in_the_log_or_the_answer(string reasonCode)
+    {
+        await using var host = await MeetingAccessHttpMongoHost.StartAsync(_mongo, Database);
+        await PlatformSchemaManifest.ApplyAsync(host.Database, [SchemaProfile.Meetings]); // the carried-line unique index
+        host.SetDisplayName(Organizer, S28Pii.Person);
+        host.SetDisplayName(Attendee, S28Pii.Person);
+        var (source, _) = await host.SeedSourceWithActionsAsync(Organizer, Past, S28Pii.Title, 1, Attendee);
+        await host.Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings).UpdateOneAsync(
+            m => m.Id == source.Id,
+            Builders<Meeting>.Update.Set(m => m.Description, S28Pii.Description).Set(m => m.Location, S28Pii.Place));
+        var values = new Dictionary<string, object?> { ["description"] = S28Pii.Description, ["location"] = S28Pii.Place };
+        if (reasonCode != "MEETING_CONCURRENCY_CONFLICT")
+        {
+            // A meeting with the follow-up's five values that follows nothing: hidden from the attendee, or visible to them.
+            Guid[] attendees = reasonCode == "MEETING_CREATE_CONFLICT" ? [] : [Attendee];
+            var existing = await host.SendAsync(
+                HttpMethod.Post, Meetings, host.CreateBody(S28Pii.Title + " (devam)", Next, null, attendees, extra: values),
+                Organizer, email: S28Pii.Email);
+            Assert.Equal(HttpStatusCode.Created, existing.Status);
+        }
+        else
+        {
+            host.Fault.LoseNextCarriedLine(); // another call writes the line between this call's read and its write
+        }
+
+        var position = host.Logs.Position;
+
+        var answer = await host.SendAsync(
+            HttpMethod.Post, FollowUp(source.Id), Body("key-pii", extra: values), Attendee, email: S28Pii.Email);
+
+        Assert.Equal((409, reasonCode), ((int)answer.Status, answer.ReasonCode));
+        S28Pii.AssertAbsent(host.Logs, position, answer.Body);
+        foreach (var mongoText in new[] { "E11000", "ux_meeting_agenda_items_tenant_meeting_carried_link" })
+        {
+            Assert.DoesNotContain(mongoText, host.Logs.Since(position), StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain(mongoText, answer.Body, StringComparison.OrdinalIgnoreCase);
+        }
     }
 
     // ── scheduler as attendee (owner answer Q25) ─────────────────────────────────────────────────────────────

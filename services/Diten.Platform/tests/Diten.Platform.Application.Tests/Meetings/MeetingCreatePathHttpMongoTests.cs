@@ -1,7 +1,12 @@
 using System.Net;
 using System.Text.Json;
+using Diten.Platform.Application.Features.Meetings;
+using Diten.Platform.Application.Features.Meetings.Services;
 using Diten.Platform.Application.Features.WorkAggregation;
 using Diten.Platform.Application.Tests.Persistence;
+using Diten.Platform.Domain.Entities.Meetings;
+using Diten.Platform.Infrastructure.Persistence.Schema;
+using MongoDB.Driver;
 using Diten.Platform.Domain.Enums.Meetings;
 using Xunit;
 
@@ -225,6 +230,106 @@ public sealed class MeetingCreatePathHttpMongoTests : IClassFixture<ReplicaSetCl
         Assert.Equal("MEETING_CREATOR_CANNOT_VIEW", response.ReasonCode);
         AssertSameCounts(before, await host.WriteCountsAsync(), 0, host.Mail.Calls.Count);
     }
+
+    // ── no personal value in a refusal's log or body (S28 P5 D1) ─────────────────────────────────────────────────
+
+    [Fact]
+    public async Task A_refused_create_400_409_or_404_leaves_no_made_up_personal_value_in_the_log_or_the_answer()
+    {
+        await using var host = await MeetingAccessHttpMongoHost.StartAsync(_mongo, Database);
+        host.SetDisplayName(Organizer, S28Pii.Person);
+        host.SetDisplayName(Stranger, S28Pii.Person);
+        var extra = new Dictionary<string, object?> { ["description"] = S28Pii.Description, ["location"] = S28Pii.Place };
+        var created = await host.SendAsync(
+            HttpMethod.Post, Meetings, host.CreateBody(S28Pii.Title, Day, null, [Attendee], extra: extra), Organizer,
+            email: S28Pii.Email);
+        Assert.Equal(HttpStatusCode.Created, created.Status);
+        var hiddenId = created.Data.GetProperty("id").GetGuid();
+        var refusals = new (int Status, string Code, object Body)[]
+        {
+            (400, MeetingReasonCodes.CreatorCannotView,
+                host.CreateBody(S28Pii.Title, Day.AddDays(1), Organizer, [Colleague], extra: extra)),
+            (409, MeetingReasonCodes.CreateConflict, host.CreateBody(S28Pii.Title, Day, Organizer, [Stranger], extra: extra)),
+            (404, MeetingReasonCodes.FollowUpNotFound,
+                host.CreateBody(S28Pii.Title, Day.AddDays(7), null, followUpOfMeetingId: hiddenId, extra: extra))
+        };
+
+        foreach (var (status, code, body) in refusals)
+        {
+            var position = host.Logs.Position;
+
+            var answer = await host.SendAsync(HttpMethod.Post, Meetings, body, Stranger, email: S28Pii.Email);
+
+            Assert.Equal((status, code), ((int)answer.Status, answer.ReasonCode));
+            S28Pii.AssertAbsent(host.Logs, position, answer.Body);
+        }
+    }
+
+    // ── another tenant (S28 P5 E1): the caller's sub is tenant A's organizer, so only the tenant filter stops them ─
+
+    [Fact]
+    public async Task Another_tenants_create_naming_this_tenants_meeting_type_is_type_not_found_and_writes_nothing()
+    {
+        await using var host = await MeetingAccessHttpMongoHost.StartAsync(_mongo, Database);
+        await host.SeedOtherTenantAsync(Organizer);
+        await host.SeedMeetingAsync(Organizer, Day, "tenant-A-meeting");
+        var ofA = await host.SnapshotAsync(MeetingAccessHttpMongoHost.Tenant);
+        var before = await host.WriteCountsAsync();
+        Assert.Contains("tenant-A-meeting", ofA, StringComparison.Ordinal);   // the snapshot holds A's rows
+
+        var answer = await FromOtherTenantAsync(host, host.CreateBody("B isteği", Day.AddDays(1), null));   // A's type id
+
+        Assert.Equal((400, MeetingReasonCodes.TypeNotFound), ((int)answer.Status, answer.ReasonCode));
+        AssertSameCounts(before, await host.WriteCountsAsync(), 0, host.Mail.Calls.Count);
+        Assert.Equal(ofA, await host.SnapshotAsync(MeetingAccessHttpMongoHost.Tenant));
+    }
+
+    [Fact]
+    public async Task Another_tenants_create_whose_key_a_meeting_of_this_tenant_holds_is_201_in_its_own_tenant()
+    {
+        await using var host = await MeetingAccessHttpMongoHost.StartAsync(_mongo, Database);
+        var bTypeId = await host.SeedOtherTenantAsync(Organizer);
+        const string title = "Aynı beş değer";
+        var seeded = await host.SeedMeetingAsync(Organizer, Day, title);
+        // The key holds the type id, so two tenants meet on one key only when it is written there by hand.
+        var key = new MeetingIdempotencyKeyResolver().Resolve(Organizer, bTypeId, Day, Day.AddHours(1), title);
+        await host.Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings)
+            .UpdateOneAsync(m => m.Id == seeded.Id, Builders<Meeting>.Update.Set(m => m.IdempotencyKey, key));
+        var ofA = await host.SnapshotAsync(MeetingAccessHttpMongoHost.Tenant);
+
+        var answer = await FromOtherTenantAsync(host, host.CreateBody(
+            title, Day, null, extra: new Dictionary<string, object?> { ["meetingTypeId"] = bTypeId }));
+
+        Assert.True(answer.Status == HttpStatusCode.Created, $"{(int)answer.Status} {answer.Body}");
+        var newId = answer.Data.GetProperty("id").GetGuid();
+        var stored = Assert.Single(await host.MeetingsAsync(), m => m.Id == newId);
+        Assert.Equal(MeetingAccessHttpMongoHost.OtherTenant, stored.TenantId);
+        Assert.Equal(key, stored.IdempotencyKey);                          // the same key, in the other tenant
+        Assert.DoesNotContain(seeded.Id.ToString(), answer.Body, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(ofA, await host.SnapshotAsync(MeetingAccessHttpMongoHost.Tenant));
+    }
+
+    [Fact]
+    public async Task Another_tenants_create_that_follows_up_on_this_tenants_meeting_is_follow_up_not_found_and_writes_nothing()
+    {
+        await using var host = await MeetingAccessHttpMongoHost.StartAsync(_mongo, Database);
+        var bTypeId = await host.SeedOtherTenantAsync(Organizer);
+        var ofThisTenant = await host.SeedMeetingAsync(Organizer, Day, "A kiracısının toplantısı");
+        var ofA = await host.SnapshotAsync(MeetingAccessHttpMongoHost.Tenant);
+        var before = await host.WriteCountsAsync();
+
+        var answer = await FromOtherTenantAsync(host, host.CreateBody(
+            "Devam", Day.AddDays(7), null, followUpOfMeetingId: ofThisTenant.Id,
+            extra: new Dictionary<string, object?> { ["meetingTypeId"] = bTypeId }));
+
+        Assert.Equal((404, MeetingReasonCodes.FollowUpNotFound), ((int)answer.Status, answer.ReasonCode));
+        AssertSameCounts(before, await host.WriteCountsAsync(), 0, host.Mail.Calls.Count);
+        Assert.Equal(ofA, await host.SnapshotAsync(MeetingAccessHttpMongoHost.Tenant));
+    }
+
+    /// <summary>A create of tenant B by the user whose <c>sub</c> organizes tenant A's meetings.</summary>
+    private static Task<MeetingAccessHttpMongoHost.Result> FromOtherTenantAsync(MeetingAccessHttpMongoHost host, object body)
+        => host.SendAsync(HttpMethod.Post, Meetings, body, Organizer, tenant: MeetingAccessHttpMongoHost.OtherTenant);
 
     private static Dictionary<string, object?> FollowUpBody(
         DateTimeOffset start, string idempotencyKey, IReadOnlyList<Guid>? attendees = null, IDictionary<string, object?>? extra = null)

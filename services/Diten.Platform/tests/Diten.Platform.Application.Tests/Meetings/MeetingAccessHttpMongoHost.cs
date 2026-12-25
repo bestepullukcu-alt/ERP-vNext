@@ -36,6 +36,7 @@ using Microsoft.AspNetCore.Mvc.ApplicationParts;
 using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using MongoDB.Bson;
@@ -84,11 +85,23 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
     /// <c>CreateMeetingCommand</c> wrote the meeting), then the hook is spent.</summary>
     public CarriedLineFault Fault { get; }
 
+    /// <summary>S28 P5 — everything the host logged: <c>Diten.*</c> from the most verbose level, the rest from Information
+    /// (the framework writes request bodies only at its most verbose level, which is off in production).</summary>
+    public MeetingLogCapture Logs { get; }
+
+    private readonly FakeAuth _auth;
+
     public sealed class CarriedLineFault
     {
         private int _armed;
+        private int _overtaken;
         public void ThrowOnNextCarriedLine() => Interlocked.Exchange(ref _armed, 1);
         internal bool Take() => Interlocked.Exchange(ref _armed, 0) == 1;
+
+        /// <summary>S28 P5 — before the NEXT carried-line insert, the same line is written as another call would have written
+        /// it, so the insert meets the carried-line unique index (the database needs its schema for that).</summary>
+        public void LoseNextCarriedLine() => Interlocked.Exchange(ref _overtaken, 1);
+        internal bool TakeOvertaken() => Interlocked.Exchange(ref _overtaken, 0) == 1;
     }
 
     public sealed record Result(HttpStatusCode Status, string Body, string? ReasonCode)
@@ -97,8 +110,11 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
     }
 
     private MeetingAccessHttpMongoHost(
-        IMongoDatabase database, Guid typeId, FakeMeetingInviteMailer mail, TestServer server, CarriedLineFault fault)
+        IMongoDatabase database, Guid typeId, FakeMeetingInviteMailer mail, TestServer server, CarriedLineFault fault,
+        MeetingLogCapture logs, FakeAuth auth)
     {
+        Logs = logs;
+        _auth = auth;
         Fault = fault;
         Database = database;
         TypeId = typeId;
@@ -106,20 +122,27 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
         _server = server;
     }
 
-    public static async Task<MeetingAccessHttpMongoHost> StartAsync(DisposableMongoReplicaSet mongo, string databaseName)
+    public static async Task<MeetingAccessHttpMongoHost> StartAsync(
+        DisposableMongoReplicaSet mongo, string databaseName, MeetingRaceHooks? hooks = null)
     {
         var database = await ReplicaSetClassFixture.FreshDatabaseAsync(mongo, databaseName);
         var dbContext = new PlatformDbContext(mongo.Client, database);
         var mail = new FakeMeetingInviteMailer();
         var auth = new FakeAuth();
         var fault = new CarriedLineFault();
+        var logs = new MeetingLogCapture();
 
         var builder = new WebHostBuilder()
             .UseEnvironment("Test")
             .ConfigureServices(services =>
             {
                 services.AddRouting();
-                services.AddLogging();
+                services.AddLogging(logging =>
+                {
+                    logging.SetMinimumLevel(LogLevel.Information);
+                    logging.AddFilter("Diten", LogLevel.Trace);
+                    logging.AddProvider(logs);
+                });
                 services.AddMemoryCache();
                 services.AddProblemDetails();
                 services.AddExceptionHandler<Diten.Platform.API.Middleware.GlobalExceptionHandler>();
@@ -160,10 +183,22 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
                 services.AddScoped<ITaskTransitionRepository, TaskTransitionRepository>();
                 services.AddScoped<ITaskItemRepository, TaskItemRepository>();
                 services.AddScoped<IRecordLinkRepository, RecordLinkRepository>();
-                services.AddScoped<IMeetingRepository, MeetingRepository>();
+                if (hooks is null)
+                {
+                    services.AddScoped<IMeetingRepository, MeetingRepository>();
+                }
+                else
+                {
+                    // S28 P5 — the race rows hold two calls at one point of the real repository.
+                    services.AddScoped<IMeetingRepository>(sp => MeetingRepositoryHold.Over(
+                        new MeetingRepository(sp.GetRequiredService<IPlatformDbContext>(), sp.GetRequiredService<ITenantContext>()),
+                        hooks));
+                }
+
                 services.AddScoped<IMeetingAttendeeRepository, MeetingAttendeeRepository>();
                 services.AddScoped<IAgendaItemRepository>(sp => new FaultableAgendaStore(
-                    new AgendaItemRepository(sp.GetRequiredService<IPlatformDbContext>(), sp.GetRequiredService<ITenantContext>()), fault));
+                    new AgendaItemRepository(sp.GetRequiredService<IPlatformDbContext>(), sp.GetRequiredService<ITenantContext>()),
+                    fault, hooks));
                 services.AddScoped<IMeetingTypeRepository, MeetingTypeRepository>();
                 services.AddScoped<IMeetingMinutesVersionRepository, MeetingMinutesVersionRepository>();
                 services.AddScoped<IMeetingSeriesRepository, MeetingSeriesRepository>();
@@ -275,7 +310,7 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
         await database.GetCollection<MeetingType>(PlatformCollections.MeetingTypes)
             .InsertOneAsync(new MeetingType { Id = typeId, TenantId = Tenant, Name = "Kalite" });
 
-        return new MeetingAccessHttpMongoHost(database, typeId, mail, server, fault);
+        return new MeetingAccessHttpMongoHost(database, typeId, mail, server, fault, logs, auth);
     }
 
     // ── requests ────────────────────────────────────────────────────────────────────────────────────────
@@ -285,11 +320,12 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
     /// actor's (the tenant route answers those 403 before the controller, K-21).</summary>
     public async Task<Result> SendAsync(
         HttpMethod method, string path, object? body, Guid userId, IEnumerable<string>? permissions = null,
-        bool readAll = false, string? correlationId = null, Guid? tenant = null, string actorType = "tenant_user")
+        bool readAll = false, string? correlationId = null, Guid? tenant = null, string actorType = "tenant_user",
+        string? email = null)
     {
         using var client = _server.CreateClient();
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
-            "Bearer", Token(userId, permissions ?? CreateKeys, readAll, tenant ?? Tenant, actorType));
+            "Bearer", Token(userId, permissions ?? CreateKeys, readAll, tenant ?? Tenant, actorType, email));
         using var request = new HttpRequestMessage(method, path);
         if (correlationId is not null)
         {
@@ -371,7 +407,7 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
 
     /// <summary>P4 — everything a write could touch, as one text: the documents of every collection a meeting write reaches,
     /// sorted by id. Two equal snapshots mean no document was added, removed or changed (a version bump included).</summary>
-    public async Task<string> SnapshotAsync()
+    public async Task<string> SnapshotAsync(Guid? onlyTenant = null)
     {
         var text = new StringBuilder();
         foreach (var name in new[]
@@ -383,6 +419,11 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
         {
             var documents = await Database.GetCollection<MongoDB.Bson.BsonDocument>(name)
                 .Find(MongoDB.Bson.BsonDocument.Parse("{}")).ToListAsync();
+            if (onlyTenant is { } tenantId)
+            {
+                documents = documents.Where(d => d["TenantId"].AsBsonBinaryData.ToGuid(GuidRepresentation.Standard) == tenantId).ToList();
+            }
+
             text.Append(name).Append('=');
             foreach (var document in documents.OrderBy(d => d["_id"].ToString(), StringComparer.Ordinal))
             {
@@ -469,13 +510,50 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
     public Task<List<RecordLink>> LinksBySourceAsync(Guid sourceId)
         => Database.GetCollection<RecordLink>(PlatformCollections.MeetingRecordLinks).Find(l => l.SourceRecordId == sourceId).ToListAsync();
 
-    private IServiceScope ScopeOf(Guid userId)
+    /// <summary>S28 P5 — a DI scope of the host that carries the claims of <paramref name="userId"/> with the given actor type and
+    /// no permission key at all: what a handler sent through <c>IMediator</c> sees (the tenant route answers a platform actor
+    /// 403 before the controller, K-21, so the handler is reached only this way).</summary>
+    public IServiceScope ScopeFor(Guid userId, string actorType) => ScopeOf(userId, actorType);
+
+    /// <summary>S28 P5 — the name AuthService answers for this user from now on.</summary>
+    public void SetDisplayName(Guid userId, string name, Guid? tenant = null) => _auth.Add(tenant ?? Tenant, userId, name);
+
+    /// <summary>S28 P5 — a logger of the host's own logging pipeline (the positive control of the capture).</summary>
+    public ILogger CreateLogger(string category)
+        => _server.Services.GetRequiredService<ILoggerFactory>().CreateLogger(category);
+
+    /// <summary>S28 P5 — what tenant B needs to create a meeting of its own: a selectable user (a position and an assignment in
+    /// B's unit, the same <c>sub</c> as <paramref name="userId"/>) and a meeting type. Returns B's type id.</summary>
+    public async Task<Guid> SeedOtherTenantAsync(Guid userId)
+    {
+        var unit = await Database.GetCollection<OrganizationUnit>(PlatformCollections.OrganizationUnits)
+            .Find(u => u.TenantId == OtherTenant).FirstAsync();
+        var positionId = Guid.NewGuid();
+        await Database.GetCollection<Position>(PlatformCollections.Positions).InsertOneAsync(new Position
+        {
+            Id = positionId, TenantId = OtherTenant, Code = "P" + positionId.ToString("N")[..8], Name = "Uzman",
+            OrganizationUnitId = unit.Id, Status = PositionStatus.Active
+        });
+        await Database.GetCollection<PositionAssignment>(PlatformCollections.PositionAssignments).InsertOneAsync(
+            new PositionAssignment
+            {
+                TenantId = OtherTenant, PositionId = positionId, UserId = userId, EffectiveFrom = DateTimeOffset.UtcNow.AddYears(-1)
+            });
+        _auth.Add(OtherTenant, userId, "B kullanıcısı");
+
+        var typeId = Guid.NewGuid();
+        await Database.GetCollection<MeetingType>(PlatformCollections.MeetingTypes)
+            .InsertOneAsync(new MeetingType { Id = typeId, TenantId = OtherTenant, Name = "B türü" });
+        return typeId;
+    }
+
+    private IServiceScope ScopeOf(Guid userId, string actorType = "tenant_user")
     {
         var scope = _server.Services.CreateScope();
         var principal = new ClaimsPrincipal(new ClaimsIdentity(
             [
                 new Claim(JwtRegisteredClaimNames.Sub, userId.ToString()),
-                new Claim("actor_type", "tenant_user"),
+                new Claim("actor_type", actorType),
                 new Claim("tenant_id", Tenant.ToString())
             ],
             "test"));
@@ -504,7 +582,8 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
 
     // ── plumbing ────────────────────────────────────────────────────────────────────────────────────────
 
-    private static string Token(Guid userId, IEnumerable<string> permissions, bool readAll, Guid tenant, string actorType) =>
+    private static string Token(
+        Guid userId, IEnumerable<string> permissions, bool readAll, Guid tenant, string actorType, string? email) =>
         new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(
             Issuer, Audience,
             new[]
@@ -514,7 +593,8 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
                 new Claim("tenant_id", tenant.ToString())
             }
             .Concat(permissions.Select(p => new Claim("permission", p)))
-            .Concat(readAll ? [new Claim("permission", MeetingPermissions.ReadAll)] : Array.Empty<Claim>()),
+            .Concat(readAll ? [new Claim("permission", MeetingPermissions.ReadAll)] : Array.Empty<Claim>())
+            .Concat(email is null ? Array.Empty<Claim>() : [new Claim(JwtRegisteredClaimNames.Email, email)]),
             DateTime.UtcNow.AddMinutes(-1), DateTime.UtcNow.AddMinutes(30),
             new SigningCredentials(new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Secret)), SecurityAlgorithms.HmacSha256)));
 
@@ -559,17 +639,42 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
     }
 
     /// <summary>The real agenda repository, except that the next carried-line insert can be made to throw once.</summary>
-    private sealed class FaultableAgendaStore(IAgendaItemRepository inner, CarriedLineFault fault) : IAgendaItemRepository
+    private sealed class FaultableAgendaStore(IAgendaItemRepository inner, CarriedLineFault fault, MeetingRaceHooks? hooks)
+        : IAgendaItemRepository
     {
         public Task<AgendaItem> CreateAsync(AgendaItem item, CancellationToken ct = default) => inner.CreateAsync(item, ct);
 
-        public Task<AgendaItem?> TryCreateAsync(AgendaItem item, CancellationToken ct = default)
-            => fault.Take()
-                ? throw new IOException("The call was cut off after the meeting was written.")
-                : inner.TryCreateAsync(item, ct);
+        public async Task<AgendaItem?> TryCreateAsync(AgendaItem item, CancellationToken ct = default)
+        {
+            if (fault.Take())
+            {
+                throw new IOException("The call was cut off after the meeting was written.");
+            }
+
+            if (fault.TakeOvertaken())
+            {
+                await inner.CreateAsync(new AgendaItem
+                {
+                    TenantId = item.TenantId, MeetingId = item.MeetingId, Text = item.Text, SortOrder = item.SortOrder,
+                    RecordLinkId = item.RecordLinkId, CarriedFromMeetingId = item.CarriedFromMeetingId
+                }, ct);
+            }
+
+            return await inner.TryCreateAsync(item, ct);
+        }
 
         public Task<AgendaItem?> GetByIdAsync(Guid id, CancellationToken ct = default) => inner.GetByIdAsync(id, ct);
-        public Task<IReadOnlyList<AgendaItem>> ListByMeetingIdAsync(Guid meetingId, CancellationToken ct = default) => inner.ListByMeetingIdAsync(meetingId, ct);
+        public async Task<IReadOnlyList<AgendaItem>> ListByMeetingIdAsync(Guid meetingId, CancellationToken ct = default)
+        {
+            var lines = await inner.ListByMeetingIdAsync(meetingId, ct);
+            if (hooks?.AfterAgendaListed is { } hold)
+            {
+                await hold(this, meetingId);
+            }
+
+            return lines;
+        }
+
         public Task<bool> UpdateAsync(AgendaItem item, int expectedVersion, CancellationToken ct = default) => inner.UpdateAsync(item, expectedVersion, ct);
         public Task DeleteAsync(Guid id, CancellationToken ct = default) => inner.DeleteAsync(id, ct);
     }

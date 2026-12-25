@@ -150,6 +150,36 @@ public sealed class MeetingSeriesAccessSweepMongoTests : IAsyncLifetime
         Assert.Empty(_log.Warnings);
     }
 
+    /// <summary>S28 P5 A1 — the pack's own hand-over: the new organizer neither organizes nor attends the last meeting.</summary>
+    [Fact]
+    public async Task Hand_over_a_new_organizer_who_is_not_on_the_last_meeting_gets_one_unchained_occurrence_and_the_following_one_chains_from_it()
+    {
+        var source = await MeetingAsync("Önceki düzenleyenin toplantısı", _victim, [_victim, _other]);
+        await OpenActionAsync(source);
+        var series = await SeriesAsync(source.Id);
+
+        var one = await RunAsync(First);
+
+        Assert.Equal((1, 0), (one.MeetingsGenerated, one.Failed));
+        var firstOccurrence = Assert.Single((await _meetings.ListAsync()).Where(m => m.Id != source.Id));
+        Assert.Null(firstOccurrence.FollowUpOfMeetingId);                                       // unchained
+        Assert.Empty(await _agenda.ListByMeetingIdAsync(firstOccurrence.Id));                   // no carried line
+        Assert.DoesNotContain(                                                                  // no follow-up link from the source
+            await _links.ListBySourceAsync([source.Id]), l => l.LinkType == RecordLinkTypes.FollowUp);
+        var warning = Assert.Single(_log.Warnings);
+        Assert.Contains("meetings.series.chain_broken", warning, StringComparison.Ordinal);
+        Assert.Equal(firstOccurrence.Id, (await _series.GetByIdAsync(series.Id))!.LastGeneratedMeetingId);
+
+        var two = await RunAsync(Second);
+
+        Assert.Equal((1, 0), (two.MeetingsGenerated, two.Failed));
+        var secondOccurrence = Assert.Single((await _meetings.ListAsync()).Where(m => m.Id != source.Id && m.Id != firstOccurrence.Id));
+        Assert.Equal(firstOccurrence.Id, secondOccurrence.FollowUpOfMeetingId);
+        var link = Assert.Single(await _links.ListBySourceAsync([firstOccurrence.Id]), l => l.LinkType == RecordLinkTypes.FollowUp);
+        Assert.Equal(secondOccurrence.Id, link.TargetRecordId);
+        Assert.Single(_log.Warnings);                                                           // no new warning
+    }
+
     // ── 3. true organizer ────────────────────────────────────────────────────────────────────────────────
 
     [Fact]
@@ -198,6 +228,42 @@ public sealed class MeetingSeriesAccessSweepMongoTests : IAsyncLifetime
         Assert.Equal((1, 0), (next.MeetingsGenerated, next.Failed));
         var created = Assert.Single((await _meetings.ListAsync()).Where(m => m.Id != source.Id && m.Id != squatter.Id));
         Assert.Equal(source.Id, created.FollowUpOfMeetingId);                          // chained from the same source again
+    }
+
+    /// <summary>S28 P5 A2 — the pack's own collision: a meeting the series organizer made by hand, visible to them, with the five
+    /// values of the next occurrence and no <c>FollowUpOfMeetingId</c>.</summary>
+    [Fact]
+    public async Task Collision_the_organizers_own_manual_meeting_with_the_five_values_that_is_no_follow_up_fails_the_occurrence_and_stays_as_it_was()
+    {
+        var source = await MeetingAsync("Kaynak", _organizer);
+        await OpenActionAsync(source);
+        var series = await SeriesAsync(source.Id);
+        var manual = await _meetings.CreateAsync(new Meeting
+        {
+            TenantId = _harness.TenantId, Title = series.Name, MeetingTypeId = _typeId, StartAt = Second,
+            EndAt = Second.AddMinutes(series.DurationMinutes), OrganizerUserId = _organizer,
+            IdempotencyKey = KeyOf(series, Second), CreatedBy = "test"
+        });
+        await _attendees.CreateAsync(new MeetingAttendee
+        {
+            TenantId = _harness.TenantId, MeetingId = manual.Id, UserId = _organizer, CreatedBy = "test"
+        });
+        await OpenActionAsync(manual);                                                // rows and a link of its own to compare
+        var manualBefore = await RawOfAsync(manual.Id);
+        var before = await CountsAsync();
+
+        var result = await RunAsync(First);
+
+        Assert.Equal((0, 1), (result.MeetingsGenerated, result.Failed));
+        Assert.Equal(manualBefore, await RawOfAsync(manual.Id));                      // meeting, rows and links, raw
+        Assert.Equal(before, await CountsAsync());
+        Assert.Equal(source.Id, (await _series.GetByIdAsync(series.Id))!.LastGeneratedMeetingId);
+
+        var next = await RunAsync(Second.AddDays(7));
+
+        Assert.Equal((1, 0), (next.MeetingsGenerated, next.Failed));
+        var created = Assert.Single((await _meetings.ListAsync()).Where(m => m.Id != source.Id && m.Id != manual.Id));
+        Assert.Equal(source.Id, created.FollowUpOfMeetingId);                          // chained from the same source
     }
 
     // ── 5. an unlinked cancelled or completed follow-up in the way ───────────────────────────────────────
@@ -347,6 +413,33 @@ public sealed class MeetingSeriesAccessSweepMongoTests : IAsyncLifetime
             attendees.Select(a => a.UserId).Order(),
             lines.Select(l => $"{l.Id}:{l.Version}").Order(),
             links.Select(l => l.Id).Order());
+    }
+
+    /// <summary>Every document that belongs to the meeting (itself, its attendee rows and lines, the links from or to it) as
+    /// the database holds it.</summary>
+    private async Task<string> RawOfAsync(Guid meetingId)
+    {
+        var id = MongoDB.Bson.BsonBinaryData.Create(meetingId);
+        var filter = Builders<MongoDB.Bson.BsonDocument>.Filter;
+        var reads = new[]
+        {
+            (PlatformCollections.MeetingMeetings, filter.Eq("_id", id)),
+            (PlatformCollections.MeetingAttendees, filter.Eq("MeetingId", id)),
+            (PlatformCollections.MeetingAgendaItems, filter.Eq("MeetingId", id)),
+            (PlatformCollections.MeetingRecordLinks, filter.Or(filter.Eq("SourceRecordId", id), filter.Eq("TargetRecordId", id)))
+        };
+        var text = new System.Text.StringBuilder();
+        foreach (var (name, where) in reads)
+        {
+            var documents = await _harness.Database.GetCollection<MongoDB.Bson.BsonDocument>(name).Find(where).ToListAsync();
+            Assert.NotEmpty(documents);   // a filter that found nothing would compare two empty texts
+            foreach (var document in documents.OrderBy(d => d["_id"].ToString(), StringComparer.Ordinal))
+            {
+                text.Append(name).Append(':').Append(MongoDB.Bson.BsonExtensionMethods.ToJson(document)).Append('\n');
+            }
+        }
+
+        return text.ToString();
     }
 
     private async Task<string> CountsAsync()
