@@ -196,7 +196,7 @@ MOD-0156-FU05'in portal adresi (S-D) sahibin ve Ali'nin; S-B, S-C, S-J ve S-P Al
 
 | Sıra | Dilim | Ne | Beklediği | Neden |
 |---|---|---|---|---|
-| 1 | FU04 DL-1 | listenin sahibi, elle giriş, ortak satan çözümleyicisi (alt distribütör bağı dahil), tekil indeks | —; canlısı: bağlar ilk satıcılı listeden önce girilir | — |
+| 1 | FU04 DL-1 | listenin sahibi, elle giriş, ortak satan çözümleyicisi (alt distribütör bağı dahil), tekil indeks | ortak onay kodundaki çift gönderim düzeltmesi (dal `fix/crm/approval-double-submit`) ana dalda; canlısı: bağlar ilk satıcılı listeden önce girilir | — |
 | 2 | FU03 DL-1 | kural ölçütleri ve maliyet seçimi; yazma kapısı kapalı başlayan sunucu ayarı | FU04 DL-1 | satan çözümleyicisi |
 | 3 | 0168-FU02 DL-1 | siparişte distribütör; önizlemede depo; imzanın silinmesi | FU04 DL-1 | satan çözümleyicisi |
 | 4 | 0168-FU02 DL-3 | temsilcinin ülkesi: eczane ve depo; formun araması | — | bağımsızdır, canlı için acil; bağlam ve önizlemedeki depo denetimini (AC-41) 3 ile 4'ten sonra birleşen ölçer |
