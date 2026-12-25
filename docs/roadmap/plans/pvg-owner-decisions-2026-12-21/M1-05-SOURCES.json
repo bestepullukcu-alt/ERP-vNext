@@ -1,0 +1,384 @@
+{
+  "schema": "pvg-owner-decision-sources-v1",
+  "document_status": "proposal-awaiting-owner-response",
+  "module": "MOD-0232",
+  "draft_decision_ids": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "main_commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+  "frozen_ct_commit": "7b53574c449e0b8c031df1e0d4749b1b0e9f18cd",
+  "author_role": "decision draft author only",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "source_roots_read_only": [
+    "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git"
+  ],
+  "repo_sources": [
+    {
+      "id": "R1",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+      "git_blob_oid": "6a468eb5cff515f50febddf125c3227d06e6ff99",
+      "sha256": "00b4658703ddcf1dccc8e77af8dcde4fb6ab66feedb066a9c5747fcbcc1e94b9",
+      "bytes": 46629,
+      "read_method": "git show; exact committed bytes; no working-tree source reads",
+      "total_lines": 695,
+      "evidence_lines": [
+        {
+          "start": 1,
+          "end": 35,
+          "text": "---\nid: MOD-0232\nname: MedDRA Coding\ndomain: pharmacovigilance\nservice: Diten.PvgService\nshell: tenant\ngolden_reference: slim\nentity_base: EntityBase\nstatus: ready-for-dev\nbuild_gate: open\noperational_runtime_gate: closed\nowner: TBD\nbranch: feature/pvg/mod-0232-build-test-governance\nstarted: 2026-08-04\ntarget: TBD\nform_field_count: 7\n---\n\n# MOD-0232 - MedDRA Coding\n\n> **Status change 2026-08-11.** DCP-004 is `approved` and this pack is `ready-for-dev` for the\n> **local/dev/CI build-test gate only**. The gate authorizes non-operational class-library contracts/tests under\n> `services/Diten.PvgService/**` for MOD-0232 MedDRA Coding only, after a separate work package. It does **not**\n> authorize operational runtime, API host, Program.cs, controllers, Gateway, frontend, appsettings, persistence,\n> Mongo, DbContext, repositories, collections, seeds, jobs, migrations, partner integration, AI, dictionary import,\n> dictionary redistribution, static MedDRA data, cache/search index, export, delete, or bulk-delete.\n>\n> **Operational runtime gate remains closed.** MOD-0231 source-term/lifecycle handoff, CODESET ownership/interface/\n> version validation, MedDRA source/license/version/import governance, W-3A0 production foundations, and downstream\n> MOD-0234 consumption contracts remain blockers for operational use.\n\n> DCP-002 gate (2026-08-04): `python3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0232 --name \"MedDRA Coding\"` -> `OK  MOD-0232: proven against Blueprint/registry.`\n\n## Module Summary\n"
+        },
+        {
+          "start": 186,
+          "end": 278,
+          "text": "| MOD-0231 Case Processing | source term/case-processing contract and Signal Minimum Scope handoff | Build/test dependency; source-term/lifecycle handoff remains an operational blocker until owner-approved and testable |\n| CODESET | foundation dictionary/codeset authority | BLOCKER - dictionary version binding, validation, and code reference contract required |\n| MedDRA source/license/versioning/import policy | business/legal/governance decision | BLOCKER - source, license, allowed storage/use, import validation, release cadence, and redistribution policy are open |\n| REG-PV-BASE | DCP-004 minimum integration contract | BLOCKER |\n| CASE-LIFECYCLE | W-3A0 foundation dependency | BLOCKER insofar as coding is tied to case state and review progression |\n| SSO + RBAC/ABAC | MOD-0018 RBAC / permissions plus Platform/Auth foundations | BLOCKER |\n| PHI/PII masking hooks | MOD-0019 Data Masking & Row/Field Security | BLOCKER |\n| AuditEvent v1 | MOD-0021 Audit Trail Service | BLOCKER |\n| Workflow/Inbox v1 | MOD-0023 Workflow Designer | BLOCKER |\n| Evidence-Link | MOD-0031 Evidence Linking Service | BLOCKER |\n| TRACE-BUNDLE: canonical ID, Correlation-ID, trace stitching, regulated error model | Blueprint MOD-0040 / platform trace standards | BLOCKER |\n| OTel / operational telemetry | Platform observability foundations | BLOCKER |\n| MOD-0234 Signal Management | downstream coded-term consumer | Downstream consumer; requires bounded coding diff/export contract |\n\nMOD-0004 Metric & Semantic Registry and MOD-0063 Data Warehouse / Lakehouse are not direct MOD-0232 runtime\nblockers unless this module's approved scope emits signal analytics, semantic metric IDs, or data-product outputs.\nThey remain downstream DCP-004 / MOD-0234-facing gates unless explicitly added to MOD-0232 scope.\n\n### Required Interface Contracts Before Operational Runtime\n\n| Owner | Required contract for MOD-0232 | Required MOD-0232 decision | Status |\n|---|---|---|---|\n| MOD-0231 | case-processing source term reference, lifecycle state allowed for coding, same-tenant case context, source-term sensitivity metadata | exact source fields consumed, required/optional classification, and fail-closed behavior when MOD-0231 contract is unavailable | OPEN / BLOCKER |\n| CODESET | codeset identity, dictionary version model, validation API/contract, allowed code-reference shape, version immutability rules | concrete MedDRA code reference model and invalid/unavailable dictionary behavior | OPEN / BLOCKER |\n| MedDRA source governance | source/provider, license, release/version, import validation, storage/search/redistribution policy, update cadence | whether dictionary terms may be stored, searched, displayed, exported, cached, or logged | OPEN / BLOCKER |\n| MOD-0018 RBAC / permissions | canonical permission keys, seed/grant ownership, actor context, tenant authorization context, optional data-scope shape | actor roles and permission matrix for read/create/update/assign-code/review/export/archive or explicit de-scope | OPEN / BLOCKER |\n| MOD-0019 masking / row-field security | field sensitivity vocabulary, masking/omit/deny behavior, row-scope and field-scope evaluation, unavailable-policy behavior | per-field sensitivity matrix for source terms, coded terms, decisions, review notes, exports, list/detail/search/audit | OPEN / BLOCKER |\n| MOD-0021 AuditEvent v1 | append/event shape, safe metadata envelope, redaction rules, critical audit failure policy, correlation propagation | audited operations, coding diff allow-list, dictionary-version audit payload, and unavailable audit behavior | OPEN / BLOCKER |\n| MOD-0023 Workflow/Inbox v1 | coding assignment, review, approval, return, hold, inbox handoff, transition failure behavior | coding workflow states and whether assignment/review blocks without workflow | OPEN / BLOCKER |\n| MOD-0031 Evidence-Link | object reference shape, link/query API, evidence requirement/completeness rule, evidence-pack boundary | evidence required for assignment, review, recoding, and export | OPEN / BLOCKER |\n| Blueprint MOD-0040 / TRACE-BUNDLE | canonical/external ID semantics, `X-Correlation-Id`, trace stitching, regulated error model | coding work item ID policy, assignment ID policy, correlation propagation, regulated error reason codes | OPEN / BLOCKER |\n| MOD-0234 | downstream coded-term consumption, signal-ready coding summary, diff/export payload | bounded coded-term handoff shape and consumer acceptance criteria | OPEN / BLOCKER |\n\n### MOD-0040 / MOD-0288 Identity Clarification\n\n- Use **Blueprint MOD-0040 / TRACE-BUNDLE** for canonical IDs, external IDs, correlation headers, trace stitching,\n  and regulated error-model decisions.\n- Use **MOD-0288 Organization, Person & Position Directory** only if coder/reviewer assignment, queue ownership,\n  escalation, organization, person, or position references consume organization/person/position data.\n- Do **not** use legacy deprecated repo `MOD-0040` as the organization/person source. In this repo,\n  organization/person/position ownership is canonicalized to MOD-0288.\n\n## Runtime Constraints\n\n- No operational runtime service scaffold or API host is authorized.\n- No additional MOD-0232 service port is reserved, and no `Diten.PvgService` port listener is authorized by this\n  pack.\n- No gateway route is authorized.\n- No database collection, index, migration, seed, import job, scheduler, cache, or search index is authorized.\n- No UI shell, DataTable page, coding workbench, dictionary browser, or static MedDRA data is authorized.\n- `Diten.PvgService` is authorized here only as the non-operational class-library boundary for MOD-0232 contracts\n  and tests. This does not authorize an API host, port listener, appsettings, persistence, or runtime endpoint.\n- Recommended future service boundary is a dedicated `Diten.PvgService`. The same future service boundary should\n  host MOD-0230, MOD-0231, and MOD-0232 PVG runtime behavior if approved.\n- `service` is resolved as `Diten.PvgService` in frontmatter for non-operational build/test class-library work\n  only. This build/test artifact does not reserve a MOD-0232 service port or authorize an operational service\n  scaffold.\n- `entity_base: EntityBase` remains correct for Diten-owned tenant coding work items, coding assignments,\n  append-only recoding/diff records, archive/void metadata if later approved, and audit/evidence/workflow-linked\n  records under the future PVG boundary. Partner-native or dictionary-provider records remain outside the repo\n  entity model unless an approved adapter/source contract maps them.\n- MedDRA dictionary terms must not be hardcoded into source code, UI, static assets, seed data, tests, or fixtures\n  unless a later approved license/source policy explicitly allows the specific use.\n- Every coding assignment must bind to an approved dictionary source/version. Assignments must be immutable for\n  their original dictionary version; recoding or version updates require append-only diff/audit behavior.\n- Future runtime must resolve tenant isolation, regulated data masking, audit, evidence links, workflow/inbox\n  handoff, OTel, correlation ID, licensed dictionary handling, and regulated error model before acceptance.\n- Tenant-owned runtime data, if approved, must carry server-resolved `TenantId`; client payloads must not accept\n  `TenantId`. Cross-tenant reads or mutations must return 404/empty result with no metadata leak.\n- Missing MOD-0231 source contract, missing CODESET/dictionary version, missing MedDRA license/source approval,\n  missing workflow gate, missing evidence-link contract, missing audit contract, or missing masking policy must fail\n  closed. The module must not create unversioned, unaudited, unlicensed, or untraceable coding assignments.\n- Raw PHI/PII, patient identifiers, reporter identifiers, source document content, free-text source terms,\n  unrestricted coding notes, and licensed dictionary text must not be written to logs, traces, metrics, audit\n  payloads, or regulated error responses unless explicitly allow-listed with redaction.\n- Delete and bulk-delete are excluded. Archive/void remains blocked until retention/legal-hold approval. Soft delete\n  alone is not accepted for regulated coding records until retention/legal-hold rules are explicitly approved.\n\n## Layout & Shell Contract\n\n`shell: tenant`\n\nMOD-0232 MedDRA Coding is a tenant/domain operational workflow surface, not a platform-admin configuration module.\n\n- Razor layout: every future `.cshtml` page must explicitly set `Layout = \"_LayoutTenantShell\";`.\n- Future MVC route proposal: `/Pharmacovigilance/MeddraCoding`.\n- Future view root proposal: `frontend/Diten.Web/Views/Pharmacovigilance/MeddraCoding/**`.\n- Future API remains Gateway-owned and not authorized now.\n- Frontend API profile: same-origin MVC proxy profile. Browser JavaScript must call the MVC proxy surface, not call\n  Gateway directly and never call a service port directly.\n- Dictionary browsing/search/display remains blocked until MedDRA source/license governance approves the allowed\n  display, cache, pagination, export, and audit behavior.\n"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "git_blob_oid": "0916005cdc7bac35b0031f452cae5190fa26567c",
+      "sha256": "0aa1706ebd4fd1d434b7b9fec78e8c8043c7340076f3d935544dd4853d5f2298",
+      "bytes": 31093,
+      "read_method": "git show; exact committed bytes; no working-tree source reads",
+      "total_lines": 328,
+      "evidence_lines": [
+        {
+          "start": 271,
+          "end": 328,
+          "text": "## Ownership Boundaries\n\n- **MOD-0230 Case Intake & Triage:** owns Safety Case intake records, intake artifacts, triage state, and routing decision boundary for the first PVG sequence.\n- **MOD-0231 Case Processing:** canonical module name remains Case Processing. In DCP-004 first stage, only the Signal Minimum Scope delivery slice may be planned.\n- **MOD-0232 MedDRA Coding:** owns coded-term assignment boundaries and MedDRA dictionary-version binding contracts for Safety Case terms. It cannot hardcode dictionary data as local UI/static data.\n- **MOD-0234 Signal Management:** owns signal hypothesis, evaluation, review decision, linked evidence boundaries for Signal MVP planning. Runtime shell implementation is explicitly blocked.\n- **W-3A0 foundation dependencies:** REG-PV-BASE, CASE-LIFECYCLE, CODESET, and REG-SIGNAL-BASE dependencies remain external prerequisites and production blockers where applicable.\n- **Evidence, workflow, audit, masking, data product, semantic metric, and governed-AI controls:** PVG consumes approved contracts from their owning modules; this domain does not reimplement those foundations inside member modules.\n\n## Runtime Decisions\n\n> MOD-0230, MOD-0231, MOD-0232, and MOD-0234 build/test preparation is governed by their ready-for-dev module packs and\n> DCP-004. This domain config does not authorize operational runtime, production use, supplier qualification, or\n> validation.\n\n- **Identity and naming:** Blueprint canonical IDs/names are mandatory. Ref: [DCP-002](../../portfolio/delivery-capability-packs/DCP-002-module-identity-canonicalization.md).\n- **Orchestration boundary:** DCP-004 stays the first-stage capability contract until user approval changes it. Ref: [DCP-004](../../portfolio/delivery-capability-packs/DCP-004-pvg-urgent-w3-development-block.md).\n- **Gateway and ports:** MOD-0230 records `Diten.PvgService` on port 5011 and one route family for the build/test\n  gate only. MOD-0231, MOD-0232, and MOD-0234 record no additional port and no Gateway route.\n  `.antigravity/rules/ports.md` remains protected and has not been updated here. No other PVG route or port is\n  reserved. Ref:\n  [.antigravity/rules/ports.md](../../../.antigravity/rules/ports.md), [.antigravity/rules/routes.md](../../../.antigravity/rules/routes.md).\n- **Security and regulated data:** PHI/PII masking, row/field security, RBAC/ABAC, audit, correlation, evidence-link, and regulated error-model gates must remain fail-closed. Full owner approvals still gate operational runtime. Ref: [.antigravity/rules/security-jwt.md](../../../.antigravity/rules/security-jwt.md), [.antigravity/rules/multi-tenancy.md](../../../.antigravity/rules/multi-tenancy.md).\n- **Localization and UI:** MOD-0230 tenant UI is limited to the build/test gate if executed by its pack. Other PVG UI remains unauthorized. Approved UI must follow repo localization/layout rules. Ref: [.antigravity/rules/localization-standard.md](../../../.antigravity/rules/localization-standard.md), [.antigravity/rules/views-organization.md](../../../.antigravity/rules/views-organization.md).\n- **Data and persistence:** no operational collection/schema/index is authorized here. Exception (2026-10-29, DEPO-01): MOD-0230 may use one Mongo store under its build/test gate only (local / dev / CI) - collection, tenant-first indexes, startup schema bootstrap - as scoped by the MOD-0230 pack (revision 14, slice DL-10) and DCP-004 §10; MOD-0231, MOD-0232, and MOD-0234 gain nothing from it. Any other persistence decision belongs in an approved member module pack and remains subject to the operational runtime gate. Ref: [.antigravity/rules/entity-base-template.md](../../../.antigravity/rules/entity-base-template.md), [.antigravity/rules/mongo-indexing.md](../../../.antigravity/rules/mongo-indexing.md).\n\n## Domain Bootstrap Notes\n\n- This PVG governance scaffold exists and contains DCP-004 member module packs for:\n  - `MOD-0230 Case Intake & Triage` - `ready-for-dev` for the build/test gate only\n  - `MOD-0231 Case Processing` - `ready-for-dev` for the build/test gate only; Signal Minimum Scope delivery slice\n  - `MOD-0232 MedDRA Coding` - `ready-for-dev` for the build/test gate only; non-operational class-library contracts/tests\n  - `MOD-0234 Signal Management` - `ready-for-dev` for the build/test gate only; no-shell non-operational class-library contracts/tests\n- **2026-08-09:** DCP-004 is `approved`; MOD-0230 is `ready-for-dev` for the build/test gate.\n- **2026-08-10:** MOD-0231 is `ready-for-dev` for the build/test gate only.\n- **2026-08-11:** MOD-0232 and MOD-0234 are `ready-for-dev` for the build/test gate only. MOD-0234 keeps\n  `shell: none` and authorizes no operational runtime, shell, placeholder dashboard, fake signal, fake metric, or\n  fake cohort.\n- **2026-08-12:** Final all-four PVG governance package reconciliation recorded. MOD-0230 runtime authorization\n  packet remains draft / not approved. Operational runtime remains **NO-GO**; MOD-0231, MOD-0232, and MOD-0234\n  operational runtime remain blocked.\n- **2026-10-29:** MOD-0230 build/test Mongo store exception (DEPO-01, DEPO-03; DCP-004 §10; pack revision 14, slice\n  DL-10). Operational runtime stays **closed**; MOD-0231, MOD-0232, and MOD-0234 are unchanged.\n- **2026-10-31:** MOD-0230 build/test closed catalog registration exception (`docs/records/decisions/2026-10/pvg-mod0230-kapali-kayit-01.md`,\n  KK-1 ... KK-6, corrected by `docs/records/decisions/2026-10/pvg-mod0230-kapali-kayit-02.md`, re-confirmed by `docs/records/decisions/2026-10/pvg-mod0230-kapali-kayit-03.md`, sequenced by `docs/records/decisions/2026-10/pvg-mod0230-kapali-kayit-04.md`; DCP-004 §10; pack revision 15, slice DL-11): non-assignable, hidden from the menu, pushed once at start\n  by `Diten.PvgService` when the key and the base URL are both set, the URL is a valid absolute http/https address, and the host is not production-like. In force only once revision 15 is approved on main. Operational\n  runtime stays **closed**; MOD-0231, MOD-0232, and MOD-0234 are unchanged.\n- MOD-0230 consumes MOD-0019, MOD-0023, and MOD-0031 through fail-closed PVG-owned ports\n  (`IPvgFieldSecurityPolicy`, `IPvgWorkflowTransitionGate`, `IPvgEvidenceLinkPort`) because those modules have no\n  runtime. Ports are interface + deny default only; they must never store policy, host a workflow engine, or\n  persist evidence. Detailed port contract material remains a pending support package and is not normative until\n  committed.\n- Operational runtime authorization for every PVG member remains **closed**.\n- Seed data, background jobs, menu entries, and module-catalog work remain blocked. One exception (2026-10-31,\n  DCP-004 §10; pack revision 15, slice DL-11): the closed catalog registration of MOD-0230 under its build/test gate,\n  once revision 15 is approved on main. Its one startup push is not a background job, and the catalog→Auth sync it triggers\n  is the OD-PVG-1 path, not a seed. Nothing else opens: seed data, grant code, menu entries, and every other catalog entry\n  stay blocked, for MOD-0231, MOD-0232, and MOD-0234 too."
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "execution/portfolio/delivery-capability-packs/DCP-004-pvg-urgent-w3-development-block.md",
+      "git_blob_oid": "b878c8acb64f76c1fd8d9e8d2d92c628560fea33",
+      "sha256": "ac1d72618b24224976f2c2bef8b5937752247f98dc5957b950fa683350267a43",
+      "bytes": 68277,
+      "read_method": "git show; exact committed bytes; no working-tree source reads",
+      "total_lines": 629,
+      "evidence_lines": [
+        {
+          "start": 274,
+          "end": 299,
+          "text": "- **MedDRA governance:** MOD-0232 cannot hardcode dictionary terms as static UI data. Dictionary version, source, licensing, update cadence, and audit/export behavior must be decided before runtime.\n- **Signal MVP:** MOD-0234 starts as contract/workflow/object-model/interface-gate planning only. It must not be implemented as a UI shell or placeholder runtime module.\n- **Signal data-product / metric gates:** MOD-0004 and MOD-0063 are hard MOD-0234 Signal MVP runtime gates, not\n  downstream-only follow-ups. Signal runtime cannot start without approved semantic metric IDs, thresholds,\n  data-product contract IDs, cohort definitions, lineage, and refresh/as-of semantics.\n- **AI:** Blueprint marks the members as Governed-AI / High risk. AI extraction, recommendation, summarization, or routing stays blocked until Prompt Registry, HITL, Model Registry, Eval/Drift, and logging gates exist.\n\n### Build gate vs operational runtime gate (added 2026-08-09)\n\nMember authorization is split into two gates that move at different speeds. This split is not new: MOD-0230's\nowner-evidence table already carried it in the caveat *\"Local non-operational scaffold only; not operational\nruntime, not production use, not supplier qualification, not validation approval.\"* It is now explicit at DCP level.\n\n| Gate | Condition | Authorizes | Current state |\n|---|---|---|---|\n| **Build / test gate** | DCP-004 `approved` + member pack `approved` / `ready-for-dev` | Local / dev / CI build-test work only, constrained by each member pack | **Open for MOD-0230** as of 2026-08-09; **open for MOD-0231** as of 2026-08-10 for non-operational class-library contracts/tests only; **open for MOD-0232** as of 2026-08-11 for non-operational class-library contracts/tests only; **open for MOD-0234** as of 2026-08-11 for no-shell non-operational class-library contracts/tests only |\n| **Operational runtime gate** | Build gate + real MOD-0019, MOD-0023, MOD-0031 + named retention / legal-hold owner | Production, supplier qualification, validation | **Closed for every member** - unchanged |\n\n**MOD-0230 build/test persistence exception (added 2026-10-29; DEPO-01, DEPO-02, DEPO-03).** Under the build/test gate\nonly, MOD-0230 may persist intake drafts in one Mongo store: its collection, tenant-first indexes, and the startup\nschema bootstrap that creates them, as scoped by the MOD-0230 pack (revision 14, slice DL-10). The store opens only on a\nhost that is not production-like; a production-like start that selects it is refused. It is not operational runtime\nand does not move the operational runtime gate. MOD-0231, MOD-0232, and MOD-0234 gain nothing from it: their Mongo,\ncollection, and migration exclusions (§11) stand. Seed data, permission seed or grant, and background jobs stay\nunauthorized for every member; the next paragraph narrows this for MOD-0230 only.\n"
+        },
+        {
+          "start": 358,
+          "end": 365,
+          "text": "- Urgent W-3C: MOD-0232 MedDRA Coding.\n- Urgent W-3D: MOD-0234 Signal Management, Signal MVP contracts/gates only.\n\nThis DCP began as documentation and governance preparation. Later governance reconciliation added the PVG scaffold\nand member packs. MOD-0230, MOD-0231, MOD-0232, and MOD-0234 now have local/dev/CI build-test gates. MOD-0231 is limited to\nSignal Minimum Scope non-operational class-library contracts/tests. MOD-0232 is limited to MedDRA Coding\nnon-operational class-library contracts/tests; dictionary import, dictionary redistribution, static MedDRA data,\ncache/search index, API host, Gateway, frontend, appsettings, Mongo, collections, seeds, jobs, migrations, partner"
+        },
+        {
+          "start": 410,
+          "end": 414,
+          "text": "3. OD-2 is resolved (2026-08-09): W-3A0 splits into W-3A0-Lite (PVG-owned consumption ports, gates build/test) and W-3A0-Full (real MOD-0019 / MOD-0023 / MOD-0031 plus a retention / legal-hold owner, owned by `platform-shared-services`, gates operational runtime).\n4. OD-4 is resolved (2026-08-09): the MOD-0231 minimum lifecycle is `Received` -> `Triaged` -> `InProcessing` -> `AssessmentComplete` -> `ReadyForSignal` -> `Closed`, plus terminal `Rejected` / `Duplicate` and non-linear `OnHold`.\n5. OD-5 is resolved (2026-08-09): MedDRA is licensed only through the MSSO; twice-yearly releases (1 March / 1 September; current V29.0 from 2026-03-01); versioned immutable snapshots; no MedDRA data in source, fixtures, seed, or test data. MOD-0232 operational runtime stays closed until the executed licence and MedDRA source/license/version/import governance evidence are recorded.\n6. OD-6 is resolved as an explicit deferral (2026-08-09): MOD-0004 and MOD-0063 registry rows exist for planning traceability only; both remain unowned / missing module packs / without runtime, so no executable hard gate can yet be defined against them. Entry conditions are recorded in this DCP. MOD-0234 stays contract-only.\n7. OD-7 is resolved (2026-08-09): hybrid, partner-aware internal control wrapper in a dedicated `Diten.PvgService` on port 5011. MOD-0230 and the MOD-0231 signal-minimum slice are internal build; MOD-0232 and MOD-0234 remain buy/partner leaning."
+        },
+        {
+          "start": 552,
+          "end": 565,
+          "text": "- Future PVG W-4 modules must consume the contracts created by this block rather than redefining Safety Case, coded terms, signals, or evidence-pack ownership.\n\n## 18. Open decisions\n\n| # | Decision | Impact | Owner | Status |\n|---|----------|--------|-------|--------|\n| OD-1 | PVG owner domain folder and short branch code | Governance scaffold now exists; this DCP still authorizes no runtime service/frontend/gateway work | User / Enterprise Architect | APPROVED / RESOLVED 2026-08-04 - owner domain `pharmacovigilance`, branch short code `pvg` |\n| OD-2 | W-3A0 foundation remediation scope and owner | Split: W-3A0-Lite gates build/test; W-3A0-Full gates operational runtime | NY (PVG) for Lite; `platform-shared-services` for Full | **APPROVED / RESOLVED 2026-08-09** - see decision record |\n| OD-3 | Urgent W-3 delivery-slice override for Blueprint W-4 members | Prevents planning-vs-Blueprint ambiguity | User / Portfolio governance | APPROVED / RESOLVED 2026-08-04 - MOD-0231/MOD-0232/MOD-0234 may be planned as urgent W-3 delivery slices while Blueprint W-4 metadata remains unchanged |\n| OD-4 | MOD-0231 Signal Minimum Scope state model | Unblocks MOD-0231 build/test gate; operational runtime remains closed | NY (PVG product owner) | **APPROVED / RESOLVED 2026-08-09** - 6 linear + 2 terminal + 1 non-linear state |\n| OD-5 | MedDRA source, license, versioning, and import policy | MOD-0232 operational runtime stays closed until the executed MSSO licence and source/license/version/import governance evidence are recorded | NY / Legal | **APPROVED / RESOLVED 2026-08-09** - MSSO only; procurement starts Day 1 (longest external lead time) |\n| OD-6 | MOD-0234 data product and semantic metric minimum gates | MOD-0234 stays contract-only; MOD-0004 and MOD-0063 registry rows exist for planning traceability only, with no owner-approved pack or runtime | NY / Data architecture | **DEFERRED WITH ENTRY CONDITIONS 2026-08-09** - a hard gate cannot be executed against rows that are still unowned / missing module packs / without runtime |\n| OD-7 | Build/buy/partner strategy and integration boundary | Releases MOD-0230 `service` frontmatter | NY (Enterprise Architect) | **APPROVED / RESOLVED 2026-08-09** - hybrid; dedicated `Diten.PvgService` on port 5011 |\n"
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "execution/portfolio/delivery-capability-packs/DCP-004-open-decision-records-2026-08-09.md",
+      "git_blob_oid": "543f384ad9367b8045e5ac8d813c5b9fe434705d",
+      "sha256": "22eadb2399c802469aa782f95c74fc99fe9f60bd09ba37aeb019162c8f7499af",
+      "bytes": 14785,
+      "read_method": "git show; exact committed bytes; no working-tree source reads",
+      "total_lines": 242,
+      "evidence_lines": [
+        {
+          "start": 117,
+          "end": 151,
+          "text": "## OD-5 - MedDRA source, licence, versioning, and import policy\n\n**Question (DCP-004 §14.5):** What MedDRA source, licence, version-update cadence, and import/validation\napproach will be accepted for MOD-0232?\n\n### Decision\n\n**Source and licence.** MedDRA is licensed exclusively through the MedDRA Maintenance and Support Services\nOrganization (MSSO). No other source is acceptable - not a third-party redistribution, not a vendor-bundled\ncopy, not an extract from a partner safety system. A subscription agreement executed in the organisation's own\nname is a hard precondition for any MOD-0232 work beyond `draft`.\n\n**Versioning.** MedDRA is published on a twice-yearly cycle, 1 March and 1 September. The current release is\n**version 29.0, released 1 March 2026**; 29.1 is expected 1 September 2026. Confirm the tier, fee band, and\ncurrent cadence with the MSSO at subscription time.\n\n**Import and storage policy - binding on MOD-0232 regardless of licence status:**\n\n1. Dictionary data is imported into a **versioned, immutable snapshot** collection. A snapshot is never mutated in place.\n2. Every coded-term assignment binds to an explicit `{dictionaryVersion, termCode}` pair. Version is never inferred or defaulted.\n3. Recoding across versions is **append-only** and auditable. Prior assignments are never overwritten.\n4. **No MedDRA term, code, hierarchy fragment, or sample value may appear in source files, UI fixtures, seed data, test data, or documentation** - including this repository's test fixtures. This holds even after the licence is executed, unless the executed agreement explicitly permits that exact use in writing.\n5. Display, search, and export are restricted to tenants covered by the licence. Access outside the licensed envelope fails closed.\n6. Import, access, display, and export events are logged with correlation IDs and without PHI.\n\n### Procurement action - starts immediately\n\n| Step | Owner | Timing |\n|---|---|---|\n| Open MSSO subscription enquiry; determine tier and fee band | NY | Day 1 |\n| Legal review and execution of the subscription agreement | NY / Legal | Day 1-20 |\n| Record licence ID, licensed version, and permitted-use envelope back into this decision record | NY | On execution |\n\n**MOD-0232 remains `status: draft` until the executed licence is recorded here.** This is the longest external\nlead time in the PVG programme and is the reason procurement starts on Day 1 rather than after MOD-0230 ships."
+        },
+        {
+          "start": 194,
+          "end": 218,
+          "text": "## OD-7 - Build / buy / partner strategy and integration boundary\n\n**Question (DCP-004 §14.7):** Is PVG implementation intended as buy/partner integration, internal build, or\nhybrid wrapper?\n\n### Decision\n\n**Hybrid, partner-aware internal control wrapper, in a dedicated `Diten.PvgService` on port 5011.**\n\nThe Blueprint records MOD-0230, MOD-0231, MOD-0232, and MOD-0234 as `Buy/Partner`. This decision does not\noverturn that for the whole domain; it splits it by module.\n\n| Module | Strategy | Rationale |\n|---|---|---|\n| MOD-0230 Case Intake & Triage | **Internal build** in `Diten.PvgService` | Thin, tenant-facing, and entirely dependent on Diten's own RBAC, audit, workflow, evidence, and tenancy contracts. Buying it would mean buying a foreign tenant model. Fastest path to demonstrable progress |\n| MOD-0231 Case Processing (signal-minimum slice) | **Internal build**, slice only | Only the minimum lifecycle MOD-0234 needs. Full W-4 case processing stays a buy/partner candidate |\n| MOD-0232 MedDRA Coding | **Buy / partner leaning** | A MedDRA workbench with dictionary versioning, browsing, and recoding is a mature commercial product; rebuilding it is not justified |\n| MOD-0234 Signal Management | **Buy / partner** | Signal detection and disproportionality analytics depend on a data platform Diten does not have (MOD-0063 unregistered) |\n\n### Integration boundary\n\n`Diten.PvgService` is the **controlled wrapper**, not a bridge:\n\n- It owns the Diten-controlled intake contract, tenant workflow boundary, RBAC/audit/evidence/correlation integration, and the partner adapter boundary.\n- A partner adapter port (`IPvgSafetyPartnerAdapter`) is **declared but not implemented** in slice 1, so a bought PV safety system can be wrapped later without changing the tenant surface."
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "docs/records/audits/2026-10/pvg-m1-01-discovery-01/RECORD.md",
+      "git_blob_oid": "cb4b0f523337cef55463026fa2f068cb9a742ae2",
+      "sha256": "0f4f62405a0b4a0b84d6aca4645c7858612b32fe09b70f4486f2b7e4750da911",
+      "bytes": 7226,
+      "read_method": "git show; exact committed bytes; no working-tree source reads",
+      "total_lines": 68,
+      "evidence_lines": [
+        {
+          "start": 45,
+          "end": 64,
+          "text": "### MOD-0232 MedDRA Coding (6 bulgu)\n\n1. blueprint `MOD-0232 'MedDRA Coding'` — **parent (mevcut modül)**.\n2. sor `'Coded terms on Safety Case'` sahibi MOD-0232 — **parent**; çakışma yok.\n3. registry `MOD-0232 (ready-for-dev)` — **parent**: MSSO lisans kanıtı ve CODESET kaynak sözleşmesi olmadan hiçbir MedDRA verisi onaylı değildir (satır 154).\n4. paket `MOD-0232-meddra-coding.md` (438 ref) — **parent**: mevcut paket; sahip kararı aşağıda.\n5. gateway — bulgu yok (0); beklenen: paket route açılmasını yasaklar.\n6. görev `PVG-M1-01`, `PVG-M1-05` — **kendi kuyruğunun satırları**; mükerrer değil.\n\nSonuç: üç modülde de yeni iş yoktur; iş, var olan üç modülün bitirilmesidir (\"Finish\"). Hiçbir bulgu dağıtımı engellemez; dağıtım yine de her satırın kendi DoR'una (kart §1) bağlıdır.\n\n## Açık kararlar\n\n- \"sahibi belirsiz: MOD-0230 (owner 'TBD')\" — **kapandı**: `origin/main` paketinde `owner: NY`; TBD değeri yalnız iki eski dalın blob'undan (cf4399124 `feature/pvg/mod-0230-build-test-governance`, 4004269a9 `feature/pvg/dcp-004-urgent-w3-governance`).\n- \"sahibi belirsiz: MOD-0231, MOD-0232 (owner 'TBD')\" — **sahip kararı 2026-10-20 (depo sahibi, PVG Control Tower sohbeti): paket sahibi `AT` (rol etiketi; kişisel e-posta yazılmaz).** Kuyruk satırları M1-04 / M1-05 güncellendi. Paket künyesindeki `owner: TBD` alanı bu kayıtla değişmez: kural başlangıcından sonra değişen paket `pack_approval.py` onay satırı ister (kart \"Paket onayı\"); künye güncellemesi ayrı, onay satırlı bir adımdır.\n- DCP-004 kimliği dört dosyada (`pvg-urgent-w3`, `corporate-collection`, `mod-0290-sku`, `work-aggregation-task-center`) — PVG'yi engellemez; kayıtlı çakışma notu yok; sahibe bildirildi 2026-10-20.\n\n## Durum geçişleri (bu kayıtla)\n\n`PVG-M1-01`, `PVG-M1-02`, `PVG-M1-03`, `PVG-M1-04`, `PVG-M1-05`: DISCOVERED → INSPECTION_REQUIRED. Kanıt (ct-sop7-transitions): keşif satırı + araç raporu (`rapor yol@commit`, `rapor-sha256`) = bu kaydın \"Keşif satırları\" bölümü. Sonraki geçiş INSPECTED, \"inceleme notu yol@commit (kod ve çalışma gerçeği ölçüldü)\" ister; bu kayıt o not değildir."
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "git_blob_oid": "2fbf73739be4dfa23aba5ebd73fd7292cd5b8767",
+      "sha256": "efe7f2c7d3391b01e5f04f607235932b50715dceb7bd4c73b538bf9ddd8f2469",
+      "bytes": 17597,
+      "read_method": "git show; exact committed bytes; no working-tree source reads",
+      "total_lines": 45,
+      "evidence_lines": [
+        {
+          "start": 6,
+          "end": 6,
+          "text": "PVG-M1-05\tMOD-0232 MedDRA Coding — başlanmış (yalnız sözleşme sınıfları ve testler): MedDRA sözlük/sürüm kaynak sözleşmesi (lisans, içe aktarma sahipliği) kararı ve paket sahibi ataması\tMOD-0232\tINSPECTION_REQUIRED\tAT (sahip kararı 2026-10-20)\tPVG-M1-01\t-\t2026-10-20\tdocs/records/audits/2026-10/pvg-m1-01-discovery-01/RECORD.md\t-"
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/MeddraCoding/MeddraCodingDomainContracts.cs",
+      "git_blob_oid": "0e60f534242d66b15201eb8f02d9458e2b86da1b",
+      "sha256": "fb57b1b76e1e200b0994c06fc704d99e5b2d728c3d5bfd835ce13196013d2186",
+      "bytes": 1674,
+      "read_method": "git show; exact committed bytes; no working-tree source reads",
+      "total_lines": 53,
+      "evidence_lines": [
+        {
+          "start": 1,
+          "end": 53,
+          "text": "namespace Diten.PvgService.Domain.MeddraCoding;\n\npublic sealed record Mod0231SourceTermReference(\n    string SourceTermReference,\n    string CaseProcessingReference,\n    string LifecycleStateReference,\n    bool IsApprovedForCoding);\n\npublic sealed record MeddraDictionaryVersionReference(\n    string DictionaryVersionReference,\n    string CodesetVersionReference,\n    bool IsGovernanceApproved)\n{\n    public bool UsesOpaqueReferences =>\n        IsOpaqueReference(DictionaryVersionReference) &&\n        IsOpaqueReference(CodesetVersionReference);\n\n    private static bool IsOpaqueReference(string? value) =>\n        !string.IsNullOrWhiteSpace(value) &&\n        value.Length <= 128 &&\n        value.All(character => !char.IsWhiteSpace(character));\n}\n\npublic sealed record MeddraCodedTermReference(\n    MeddraDictionaryVersionReference DictionaryVersion,\n    string CodeReferenceToken,\n    string HierarchyReferenceToken)\n{\n    public bool UsesOpaqueReferences =>\n        DictionaryVersion.UsesOpaqueReferences &&\n        IsOpaqueReference(CodeReferenceToken) &&\n        IsOpaqueReference(HierarchyReferenceToken);\n\n    private static bool IsOpaqueReference(string? value) =>\n        !string.IsNullOrWhiteSpace(value) &&\n        value.Length <= 128 &&\n        value.All(character => !char.IsWhiteSpace(character));\n}\n\npublic sealed record MeddraCodingAssignmentDraft(\n    string CodingWorkItemReference,\n    Mod0231SourceTermReference SourceTermReference,\n    MeddraCodedTermReference? ProposedTerm,\n    MeddraCodingReviewStatus ReviewStatus);\n\npublic enum MeddraCodingReviewStatus\n{\n    Draft = 0,\n    Proposed = 1,\n    ReviewRequired = 2,\n    Reviewed = 3,\n    Blocked = 4\n}"
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/MeddraCodingApplicationContracts.cs",
+      "git_blob_oid": "3171ed8e14c301990c73288aae4f1b9e41e709a9",
+      "sha256": "4c3c8b804ab6ccf81b3918bf5ba30204e432cda47d220fbf38dc5a78a0fd1ed0",
+      "bytes": 12998,
+      "read_method": "git show; exact committed bytes; no working-tree source reads",
+      "total_lines": 343,
+      "evidence_lines": [
+        {
+          "start": 18,
+          "end": 60,
+          "text": "}\n\npublic sealed record CreateMeddraCodingWorkItemCommand(\n    Mod0231SourceTermReference SourceTermReference,\n    PvgServerTenantContext ServerTenantContext,\n    PvgActorContext ActorContext,\n    PvgPermissionDecision PermissionDecision,\n    PvgCorrelationContext CorrelationContext,\n    PvgGuardDecision SourceTermHandoffGuard,\n    PvgGuardDecision FieldPolicyGuard,\n    PvgGuardDecision AuditIntentMetadataGuard,\n    PvgGuardDecision DictionaryGovernanceGuard);\n\npublic sealed record ProposeMeddraCodedTermCommand(\n    string CodingWorkItemReference,\n    MeddraCodedTermReference ProposedTerm,\n    PvgServerTenantContext ServerTenantContext,\n    PvgActorContext ActorContext,\n    PvgPermissionDecision PermissionDecision,\n    PvgCorrelationContext CorrelationContext,\n    PvgGuardDecision SourceTermHandoffGuard,\n    PvgGuardDecision FieldPolicyGuard,\n    PvgGuardDecision AuditIntentMetadataGuard,\n    PvgGuardDecision DictionaryGovernanceGuard);\n\npublic sealed record MarkMeddraCodingReviewedCommand(\n    string CodingWorkItemReference,\n    MeddraCodingReviewStatus ReviewStatus,\n    PvgServerTenantContext ServerTenantContext,\n    PvgActorContext ActorContext,\n    PvgPermissionDecision PermissionDecision,\n    PvgCorrelationContext CorrelationContext,\n    PvgGuardDecision SourceTermHandoffGuard,\n    PvgGuardDecision FieldPolicyGuard,\n    PvgGuardDecision AuditIntentMetadataGuard,\n    PvgGuardDecision DictionaryGovernanceGuard);\n\npublic sealed record GetMeddraCodingMetadataByIdQuery(\n    string CodingWorkItemReference,\n    PvgServerTenantContext ServerTenantContext,\n    PvgActorContext ActorContext,\n    PvgPermissionDecision PermissionDecision,\n    PvgCorrelationContext CorrelationContext,"
+        },
+        {
+          "start": 149,
+          "end": 165,
+          "text": "{\n    private const int MaxCorrelationReferenceLength = 128;\n\n    public static MeddraCodingSafeResult Evaluate(CreateMeddraCodingWorkItemCommand command)\n    {\n        var commonResult = EvaluateMutationGuards(\n            MeddraCodingOperation.CreateWorkItem,\n            command.ServerTenantContext,\n            command.ActorContext,\n            command.PermissionDecision,\n            command.CorrelationContext,\n            command.SourceTermHandoffGuard,\n            command.FieldPolicyGuard,\n            command.AuditIntentMetadataGuard,\n            command.DictionaryGovernanceGuard);\n\n        if (!commonResult.IsAllowed)"
+        },
+        {
+          "start": 263,
+          "end": 342,
+          "text": "        {\n            return readResult;\n        }\n\n        if (!sourceTermHandoffGuard.IsAllowed)\n        {\n            return MeddraCodingSafeResult.Blocked(operation, sourceTermHandoffGuard.DeniedReason);\n        }\n\n        if (!auditIntentMetadataGuard.IsAllowed)\n        {\n            return MeddraCodingSafeResult.Blocked(operation, auditIntentMetadataGuard.DeniedReason);\n        }\n\n        if (!dictionaryGovernanceGuard.IsAllowed)\n        {\n            return MeddraCodingSafeResult.Blocked(operation, dictionaryGovernanceGuard.DeniedReason);\n        }\n\n        return MeddraCodingSafeResult.Allowed(operation);\n    }\n\n    private static MeddraCodingSafeResult EvaluateReadGuards(\n        MeddraCodingOperation operation,\n        PvgServerTenantContext serverTenantContext,\n        PvgActorContext actorContext,\n        PvgPermissionDecision permissionDecision,\n        PvgCorrelationContext correlationContext,\n        PvgGuardDecision fieldPolicyGuard)\n    {\n        if (!HasValue(serverTenantContext.TenantContextReference))\n        {\n            return MeddraCodingSafeResult.Blocked(operation, MeddraCodingReasonCode.MissingServerTenantContext);\n        }\n\n        if (!HasValue(actorContext.ActorReference) || !HasValue(actorContext.ActorTypeReference))\n        {\n            return MeddraCodingSafeResult.Blocked(operation, MeddraCodingReasonCode.MissingActorContext);\n        }\n\n        if (!permissionDecision.IsAllowed)\n        {\n            return MeddraCodingSafeResult.Blocked(operation, permissionDecision.DeniedReason);\n        }\n\n        if (!HasValue(correlationContext.CorrelationReference))\n        {\n            return MeddraCodingSafeResult.Blocked(operation, MeddraCodingReasonCode.MissingCorrelationContext);\n        }\n\n        if (correlationContext.CorrelationReference.Length > MaxCorrelationReferenceLength)\n        {\n            return MeddraCodingSafeResult.Blocked(operation, MeddraCodingReasonCode.InvalidCorrelationContext);\n        }\n\n        if (!fieldPolicyGuard.IsAllowed)\n        {\n            return MeddraCodingSafeResult.Blocked(operation, fieldPolicyGuard.DeniedReason);\n        }\n\n        return MeddraCodingSafeResult.Allowed(operation);\n    }\n\n    private static bool IsValid(Mod0231SourceTermReference sourceTermReference) =>\n        HasValue(sourceTermReference.SourceTermReference) &&\n        HasValue(sourceTermReference.CaseProcessingReference) &&\n        HasValue(sourceTermReference.LifecycleStateReference) &&\n        sourceTermReference.IsApprovedForCoding;\n\n    private static bool IsValid(MeddraCodedTermReference codedTermReference) =>\n        IsValid(codedTermReference.DictionaryVersion) &&\n        codedTermReference.UsesOpaqueReferences;\n\n    private static bool IsValid(MeddraDictionaryVersionReference dictionaryVersionReference) =>\n        HasValue(dictionaryVersionReference.DictionaryVersionReference) &&\n        HasValue(dictionaryVersionReference.CodesetVersionReference) &&\n        dictionaryVersionReference.UsesOpaqueReferences &&\n        dictionaryVersionReference.IsGovernanceApproved;\n\n    private static bool HasValue(string? value) => !string.IsNullOrWhiteSpace(value);"
+        }
+      ]
+    },
+    {
+      "id": "R9",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/InMemoryMeddraCodingApplicationService.cs",
+      "git_blob_oid": "c3c6555cbe1ba4d1ec484c62afa9cd6b0865c090",
+      "sha256": "29da396dbcb77b1bfbc7387ea104dc8568982a00aa289abd72fe7b193156b88f",
+      "bytes": 5780,
+      "read_method": "git show; exact committed bytes; no working-tree source reads",
+      "total_lines": 156,
+      "evidence_lines": [
+        {
+          "start": 1,
+          "end": 63,
+          "text": "using Diten.PvgService.Domain.MeddraCoding;\n\nnamespace Diten.PvgService.Application.MeddraCoding;\n\npublic sealed class InMemoryMeddraCodingApplicationService\n{\n    private readonly Dictionary<string, StoredCodingWorkItem> _items = new(StringComparer.Ordinal);\n    private int _nextWorkItemNumber = 1;\n\n    public int StoredItemCount => _items.Count;\n\n    public MeddraCodingOperationResult CreateCodingWorkItem(CreateMeddraCodingWorkItemCommand command)\n    {\n        var guardResult = MeddraCodingContractGuard.Evaluate(command);\n        if (!guardResult.IsAllowed)\n        {\n            return MeddraCodingOperationResult.FromSafeResult(guardResult);\n        }\n\n        var reference = CreateWorkItemReference();\n        var draft = new MeddraCodingAssignmentDraft(\n            reference,\n            command.SourceTermReference,\n            ProposedTerm: null,\n            MeddraCodingReviewStatus.Draft);\n\n        _items[reference] = new StoredCodingWorkItem(\n            command.ServerTenantContext.TenantContextReference,\n            draft);\n\n        return MeddraCodingOperationResult.Allowed(\n            MeddraCodingOperation.CreateWorkItem,\n            new[] { ToMetadataRecord(draft) });\n    }\n\n    public MeddraCodingOperationResult ProposeCodedTerm(ProposeMeddraCodedTermCommand command)\n    {\n        var guardResult = MeddraCodingContractGuard.Evaluate(command);\n        if (!guardResult.IsAllowed)\n        {\n            return MeddraCodingOperationResult.FromSafeResult(guardResult);\n        }\n\n        if (!TryGetSameTenantItem(command.CodingWorkItemReference, command.ServerTenantContext, out var storedItem))\n        {\n            return MeddraCodingOperationResult.Blocked(MeddraCodingOperation.ProposeCodedTerm, MeddraCodingReasonCode.NotFound);\n        }\n\n        var updatedDraft = storedItem.Draft with\n        {\n            ProposedTerm = command.ProposedTerm,\n            ReviewStatus = MeddraCodingReviewStatus.Proposed\n        };\n\n        _items[command.CodingWorkItemReference] = storedItem with { Draft = updatedDraft };\n\n        return MeddraCodingOperationResult.Allowed(\n            MeddraCodingOperation.ProposeCodedTerm,\n            new[] { ToMetadataRecord(updatedDraft) });\n    }\n\n    public MeddraCodingOperationResult MarkCodingReviewed(MarkMeddraCodingReviewedCommand command)\n    {"
+        },
+        {
+          "start": 130,
+          "end": 156,
+          "text": "    private bool TryGetSameTenantItem(\n        string codingWorkItemReference,\n        PvgServerTenantContext serverTenantContext,\n        out StoredCodingWorkItem storedItem)\n    {\n        if (_items.TryGetValue(codingWorkItemReference, out storedItem!) &&\n            string.Equals(storedItem.TenantContextReference, serverTenantContext.TenantContextReference, StringComparison.Ordinal))\n        {\n            return true;\n        }\n\n        storedItem = default!;\n        return false;\n    }\n\n    private string CreateWorkItemReference() => $\"coding-work-item-{_nextWorkItemNumber++}\";\n\n    private static MeddraCodingMetadataRecord ToMetadataRecord(MeddraCodingAssignmentDraft draft) =>\n        new(\n            draft.CodingWorkItemReference,\n            draft.ReviewStatus,\n            draft.ProposedTerm is not null);\n\n    private sealed record StoredCodingWorkItem(\n        string TenantContextReference,\n        MeddraCodingAssignmentDraft Draft);\n}"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "commit": "5e0fa0f0af764cd2d38f29028dc91d3b3e48d2e9",
+      "path": "docs/reference/blueprint/System Capability & Implementation Blueprint - master 8.8.xlsx",
+      "git_blob_oid": "5623c00b845db64f097d33f49d8f0e289cf1d7e0",
+      "sha256": "edbcb725848f7fe5ee3f143eee3285fd798d9204b4a013c27f704d69fc1a5939",
+      "bytes": 2352411,
+      "read_method": "git show; exact committed bytes; no working-tree source reads",
+      "sheet": "Blueprint_Data",
+      "worksheet_part": "xl/worksheets/sheet5.xml",
+      "row": 233,
+      "cells": {
+        "A233": "MOD-0232",
+        "B233": "6) Regulated Life-Sciences Extensions",
+        "C233": "Pharmacovigilance (PV)",
+        "D233": "Safety Case Operations",
+        "E233": "Ensure compliant safety case processing and surveillance with quality gates and reporting readiness.",
+        "F233": "MedDRA Coding",
+        "G233": "W-4",
+        "H233": "Case Processing",
+        "I233": "Coding standardization",
+        "J233": "MedDRA Coding Workbench; Dictionary Trace; Audit Export",
+        "K233": "Domain App (Clinical Coding Component)",
+        "L233": "REG-PV-BASE + CODESET (dictionary version binding, code audit trail, coding diff/export contract)",
+        "M233": "SoR: Coded terms on Safety Case (MedDRA assignments), dictionary version references",
+        "N233": "L1 Service Desk; L2 Domain App Ops; L3 Vendor / Partner",
+        "O233": "DOMAIN-APP-BASE",
+        "P233": "Domain Applications",
+        "Q233": "Buy/Partner",
+        "R233": "Tier 1",
+        "S233": "Service Desk",
+        "T233": "Domain App Ops",
+        "U233": "Vendor / Partner",
+        "V233": "Coded terms on Safety Case",
+        "Y233": "Governed-AI",
+        "Z233": "Summarize; Extract; Recommend; Route",
+        "AA233": "Prompt Registry; HITL; Model Registry; Eval/Drift; Logging",
+        "AB233": "High",
+        "AC233": "REG-PV-BASE",
+        "AD233": "REG-PV-BASE + CODESET (dictionary version binding, code audit trail, coding diff/export contract)",
+        "AE233": "Y",
+        "AG233": "Y"
+      },
+      "line_note": "XLSX is binary: sheet/row/cell used instead of invented text line numbers."
+    },
+    {
+      "id": "R11",
+      "commit": "7b53574c449e0b8c031df1e0d4749b1b0e9f18cd",
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "git_blob_oid": "41e5cade0a910c1c1830e499d9105bfd4068d301",
+      "sha256": "5933df2c5929b06cc640759427977ac4f87754d053b31169ee2b397aa6d2e53a",
+      "bytes": 23442,
+      "evidence_lines": [
+        {
+          "start": 6,
+          "end": 6,
+          "text": "PVG-M1-05\tMOD-0232 MedDRA Coding — başlanmış (yalnız sözleşme sınıfları ve testler): MedDRA sözlük/sürüm kaynak sözleşmesi (lisans, içe aktarma sahipliği) kararı ve paket sahibi ataması\tMOD-0232\tINSPECTION_REQUIRED\tAT (sahip kararı 2026-10-20)\tPVG-M1-01\t-\t2026-10-20\tdocs/records/audits/2026-10/pvg-m1-01-discovery-01/RECORD.md\t-"
+        }
+      ]
+    }
+  ],
+  "primary_web_sources": [
+    {
+      "id": "W1",
+      "title": "MSSO New Subscription",
+      "url": "https://www.meddra.org/subscription/subscription-form",
+      "evidence": "Official search extract: commercial and system-developer types; developer usage limited to testing, not classification/analysis/communication.",
+      "access_mode": "official-domain search extract; open returns only Input, not full terms",
+      "access_date_utc": "2026-12-21",
+      "raw_web_sha256": null,
+      "raw_web_sha256_status": "unmeasured; tool text/search extraction, not raw server response"
+    },
+    {
+      "id": "W2",
+      "title": "Statement on MedDRA Data Sharing, 001418, 20 May 2026",
+      "url": "https://files.meddra.org/www/Website%20Files/Welcome%20Pages/001418%20Statement%20on%20MedDRA%20Data%20Sharing.pdf",
+      "evidence": "PDF pages1-2 subscription renewal, discontinued removal, third-party restrictions, ongoing subscription checks, CRO/sponsor and EDC-vendor scenarios; pages4-5 tools/AI.",
+      "access_mode": "web PDF extracted text; no local download",
+      "access_date_utc": "2026-12-21",
+      "raw_web_sha256": null,
+      "raw_web_sha256_status": "unmeasured; tool text/search extraction, not raw server response"
+    },
+    {
+      "id": "W3",
+      "title": "English support documentation",
+      "url": "https://www.meddra.org/how-to-use/support-documentation/english?current=true",
+      "evidence": "Official search extract lists MedDRA29.1 September2026.",
+      "access_mode": "official search extract; open only Input",
+      "access_date_utc": "2026-12-21",
+      "raw_web_sha256": null,
+      "raw_web_sha256_status": "unmeasured; tool text/search extraction, not raw server response"
+    },
+    {
+      "id": "W4",
+      "title": "Updated Version MedDRA29.1 English Now Available",
+      "url": "https://www.meddra.org/news-and-events/news/updated-version-meddra-291-english-now-available",
+      "evidence": "Official search extract: updated English release available as of17September2026; system case sensitivity issue described. No terminology examples reproduced.",
+      "access_mode": "official search extract; open only Input",
+      "access_date_utc": "2026-12-21",
+      "raw_web_sha256": null,
+      "raw_web_sha256_status": "unmeasured; tool text/search extraction, not raw server response"
+    },
+    {
+      "id": "W5",
+      "title": "Oracle Argus Safety2026.1.01: Load a MedDRA or MedDRA J dictionary",
+      "url": "https://docs.oracle.com/en/industries/life-sciences/argus-safety/2026.1.01/aadmn/load-meddra-or-meddra-j-dictionary-argus-console.html",
+      "evidence": "Lines5-10 dictionary loader and ZIP-derived version; lines23-26 progress/log.",
+      "access_mode": "web open readable lines",
+      "access_date_utc": "2026-12-21",
+      "raw_web_sha256": null,
+      "raw_web_sha256_status": "unmeasured; tool text/search extraction, not raw server response"
+    },
+    {
+      "id": "W6",
+      "title": "Oracle Argus Safety2026.1.01: Self-service dictionary management updates",
+      "url": "https://docs.oracle.com/en/industries/life-sciences/argus-safety/2026.1.01/aeoas/self-service-dictionary-management-updates.html",
+      "evidence": "Lines12-16 dictionary version/config handling; lines18-21 view-only/update recode logs and maintenance mode/global-admin control. Does not itself establish a Diten clinical approval workflow.",
+      "access_mode": "web open readable lines",
+      "access_date_utc": "2026-12-21",
+      "raw_web_sha256": null,
+      "raw_web_sha256_status": "unmeasured; tool text/search extraction, not raw server response"
+    },
+    {
+      "id": "W7",
+      "title": "Phrase Management | SAP Help Portal (SAP S/4HANA On-Premise)",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/ff6d35a34fbe4bea99e4ac41b0d5db03/2302ba53422bb54ce10000000a174cb4.html",
+      "evidence": "Official canonical-URL search extract supports central phrase management, productive phrase import/export and change validity/change documents. Active/passive phrase-library wording is supported by the official Phrase Management search extract at the legacy docset URL identified in supporting_search_url. GENERAL control analogy only; no direct MedDRA/PV equivalent verified.",
+      "access_mode": "official-domain text-search extracts; canonical URL open returned 0 readable lines. Full HTML was not read.",
+      "access_date_utc": "2026-12-21",
+      "raw_web_sha256": null,
+      "raw_web_sha256_status": "unmeasured; tool text/search extraction, not raw server response",
+      "supporting_search_url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/1b4bdbde3faf42e7a1d477e7691646eb/2302ba53422bb54ce10000000a174cb4.html?locale=en-US&state=PRODUCTION&version=2023.latest"
+    },
+    {
+      "id": "W8",
+      "title": "MSSO subscription process (access limitation)",
+      "url": "https://www.meddra.org/subscription/process",
+      "evidence": "Open returned only Input; no independent textual claims derived in draft.",
+      "access_mode": "open unusable",
+      "access_date_utc": "2026-12-21",
+      "raw_web_sha256": null,
+      "raw_web_sha256_status": "unmeasured; tool text/search extraction, not raw server response"
+    }
+  ],
+  "discovery_limit": "Initial CT discover queries failed exit2 due to openpyxl missing. CT then reported a single retry using preinstalled bundled Python/openpyxl3.1.5: reports self-state exit3/inspection-required; shell tool showed exit1. MedDRA result blueprint1/registry1/pack1/task2, existing MOD-0232, 643 refs/686 lines. Detailed ref output truncated in UI, so full reference inspection remains partial. Author did not independently read/hash raw report bytes. Canonical main pack and Blueprint row separately inspected.",
+  "tests": "not run; source inspection only",
+  "repo_mutations": "none by author",
+  "document": {
+    "filename": "M1-05-MEDDRA-DECISIONS.md",
+    "bytes": 13581,
+    "sha256": "9caa34576d8d6e4caf421e56aa83163aecc1062e748bea253b8f4cdd5a11dcb1"
+  },
+  "recommended_repo_directory": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/",
+  "discovery_report_received_from_ct": {
+    "report_sha256_reported": "421edd95c6d406c4b65c121a123c37e6166a7fcf28663d1c4115f68e5d730943",
+    "raw_report_bytes_independently_measured": false,
+    "report_path": "not provided to author",
+    "report_self_stated_exit": 3,
+    "shell_tool_exit_reported": 1,
+    "existing_module": "MOD-0232",
+    "counts_reported": {
+      "blueprint": 1,
+      "registry": 1,
+      "pack": 1,
+      "task": 2,
+      "refs": 643,
+      "lines": 686
+    },
+    "runtime_dependency": "existing bundled Python / openpyxl3.1.5; no installation",
+    "source": "CT message; distinct from directly measured repo sources"
+  }
+}

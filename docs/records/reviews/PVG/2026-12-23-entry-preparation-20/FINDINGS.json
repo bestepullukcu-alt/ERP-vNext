@@ -1,0 +1,35 @@
+{
+  "reviewer_session": "/root/pvg_entry_review_20",
+  "review_type": "independent-documentary-review",
+  "requested_profile": "inherited Codex; no override",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "source_commit": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+  "bundle_sha256": {
+    "ENTRY-DECISION-SHEET.md": "60a0799d6699cf86c6b313a63f9d8b0c8a33549022173964e0c2439fccb21387",
+    "REPORT.md": "8a4612e52003ffc174254347a297d596b8b58ef8bab0248a961ba56c88adf6f7",
+    "SOURCE-PINS.json": "73501469c875e8190f2cc6b11c412bc3b74a3244be12816a9e3d5f61b3aeb4b4"
+  },
+  "verdict": "UYGUN",
+  "findings": [],
+  "open_blocking_findings": 0,
+  "source_pins_verified": 19,
+  "relative_links_verified": 8,
+  "limits": [
+    "Only frozen three-file bundle and cited immutable source excerpts reviewed.",
+    "Not a formal module-pack ledger review, human approval, CT adoption, READY, dispatch gate or code GO.",
+    "No gate, network, installation, build, restore, test or runtime execution.",
+    "No production-source correctness or compilation verification; no fresh Blueprint/discovery or exhaustive ref review.",
+    "Historical author execution and clean-tree statements are not independently reconstructable from document content; distinguished from measured reviewer checks."
+  ],
+  "no_change": {
+    "R_branch_start_end": "chore/ct/pvg-ct-01",
+    "R_head_start_end": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+    "R_status_diff_staged_start_end": "empty",
+    "R_final_diff_check": 0,
+    "W_status_start_end": "empty",
+    "W_final_diff_staged": "empty",
+    "W_final_diff_check": 0,
+    "writes": "Only assigned external review-01/REPORT.md and FINDINGS.json"
+  }
+}

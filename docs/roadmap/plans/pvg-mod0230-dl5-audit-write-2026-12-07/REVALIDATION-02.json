@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-07",
+  "kind": "post-merge read-only revalidation of DL-5 document source pins",
+  "localHeadReportedByRoot": "e3f813de624aef7872e36f73c33e8b1fe85ff98e",
+  "originMainReportedByRoot": "b30aa12b2ee6bbacf3041f6926826fb93cc73bfb",
+  "refIdsMeasuredByWorker": false,
+  "rawWorktreeSourcesCompared": 48,
+  "changedSources": [],
+  "note": "All 48 raw paths, byte counts, SHA-256 rechecked after merge notification against proof.json. No source content differences; DRAFT-02 unnecessary. An overlapping earlier update temporarily added the merge note to the three initial outputs. The exact initial bytes of all three were restored and their original delivery hashes verified before this append-only supplement.",
+  "criticalSourcePins": [
+    {
+      "path": ".antigravity/rules/audit-trail-standard.md",
+      "bytes": 33601,
+      "sha256": "ef5cf83fdc6d64f4f70f1f6c5f86d3633b7f5f40262f265e56835225b13d2dbf",
+      "matches": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "bytes": 526854,
+      "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "matches": true
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditBehavior.cs",
+      "bytes": 2995,
+      "sha256": "92d5ad5ae73d3f03a4bee63d4c3f4f86f2ea538dfe84c66e986d63a3bed396c4",
+      "matches": true
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditRecorder.cs",
+      "bytes": 10736,
+      "sha256": "8de074fbbe60c112f81cf52b6287f6b0607fc57c5ee63c5f081e8b55b9b9d8e5",
+      "matches": true
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/PlatformCentralAuditClient.cs",
+      "bytes": 5330,
+      "sha256": "fb97b97d55fa0e047a65b15749ee2a33f549b5a798aa28623e223358e71fb95d",
+      "matches": true
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditDeclaration.cs",
+      "bytes": 2450,
+      "sha256": "3f283adf0e097a1bceed8f815c47c389d7cd4c238ee15c44568fe18dc7fdd404",
+      "matches": true
+    },
+    {
+      "path": "services/Diten.Platform/src/Diten.Platform.Application/Contracts/Audit/AuditAppendRequest.cs",
+      "bytes": 1909,
+      "sha256": "a88e0a8b22c2c10d8153673971b855df61eedccb61cd97d95be7a077e45b44a6",
+      "matches": true
+    }
+  ],
+  "initialOutputPins": [
+    {
+      "file": "DRAFT-01.md",
+      "bytes": 18320,
+      "sha256": "ce6f56399bb8137ad739e1160cd36c7cd934444caa39eb4e5ab70f0c240046f3"
+    },
+    {
+      "file": "proof.json",
+      "bytes": 11660,
+      "sha256": "6f8e7d13b474787a75c2d8bfe0f8a4230bf93ab9a028408251096d4e00ba0199"
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 448,
+      "sha256": "58d243d7a35c546a5740acd74af18e27ca0c0366d6dc47264939ca551daa8dfe"
+    }
+  ],
+  "productBuildTestGitSdkOperations": 0
+}

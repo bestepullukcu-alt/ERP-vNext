@@ -1,0 +1,567 @@
+{
+  "schema": "ct-acl-preparation-a-staged-fidelity-review-v1",
+  "created_utc": "2026-11-27T09:32:41.570768+00:00",
+  "reviewer_session": "/root/acl_prep_a_review_recovery",
+  "requested_model": "inherited",
+  "requested_effort": "high",
+  "actual_model": "unknown",
+  "actual_effort": "unknown",
+  "verdict": "UYGUN",
+  "verdict_scope": "Root CT local A metadata fidelity only",
+  "formal_review": false,
+  "high_final_look": false,
+  "product_acceptance": false,
+  "open_findings": [],
+  "repo": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git",
+  "branch": "chore/ct/pvg-ct-01",
+  "head": "11bbb833150bd7f46f92dc8e980a6411b669f1bd",
+  "frozen_staged_manifest_sha256": "2d90af8e248544ea70ae69198f76e10e786b804e5f037b90df2717667c10d0a8",
+  "diff": {
+    "bytes": 191376,
+    "lines": 2492,
+    "sha256": "4257c2872b1e65ecf4f85d7199e615f365bb1a2c50df97edb6ab039f1288dc04",
+    "frozen_byte_equal": true,
+    "cached_check_exit": 0,
+    "full_default_diff_read": true,
+    "p4_diff_chunk_ranges_inclusive": [
+      [
+        1,
+        406
+      ],
+      [
+        407,
+        806
+      ],
+      [
+        807,
+        1206
+      ],
+      [
+        1207,
+        1606
+      ],
+      [
+        1607,
+        1810
+      ]
+    ]
+  },
+  "staged_files": [
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/ACL-EXISTING-MONGO-BYTES-01.json",
+      "bytes": 441,
+      "sha256": "6659f90751d807fe9069c298d3a987b33fd738f51e94fb0a129c4e2ef24dc2d0",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 448,
+      "disk_raw_sha256": "26a640483aa96b1a9e551106c1721dcd0d23be1151045a4339a1072d736a2d1d",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": false
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/ACL-PREP-FETCH-01.json",
+      "bytes": 380,
+      "sha256": "a1ed7049a3aea97b3eb46bb95b8acb612af6dfc8f2976feb28c911f46ca2c21b",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 390,
+      "disk_raw_sha256": "1941fd0730ab1fa9c0538e28a9b5fcddb6c21f50d59366e8c6f6cba9a3aa39d0",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": false
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/ACL-SOURCE-TRANSITION-DISPATCH-ROUTE-REVIEW.md",
+      "bytes": 8244,
+      "sha256": "76fa0f16365885d207758ccfcba7b2aaca0d8e9a7898b36fc1424913c54235d9",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 8244,
+      "disk_raw_sha256": "76fa0f16365885d207758ccfcba7b2aaca0d8e9a7898b36fc1424913c54235d9",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": true
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-01.md",
+      "bytes": 7566,
+      "sha256": "7c3d21a0478d197d74f824a66fffa8db54d130c9192db6d3495e890999fccdda",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 7566,
+      "disk_raw_sha256": "7c3d21a0478d197d74f824a66fffa8db54d130c9192db6d3495e890999fccdda",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": true
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-02.md",
+      "bytes": 6827,
+      "sha256": "c712055498d1a545794febfcd55a2b6c890ba3311f0af40f2384ae161d63ae96",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 6827,
+      "disk_raw_sha256": "c712055498d1a545794febfcd55a2b6c890ba3311f0af40f2384ae161d63ae96",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": true
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/ACL-WINDOWS-TEST-METHOD-PLAN-01.md",
+      "bytes": 9595,
+      "sha256": "ae76f0c6726cc9f6f20d46dd56cf69d6dc250387e1cb646888ffd41b6c86cc61",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 9595,
+      "disk_raw_sha256": "ae76f0c6726cc9f6f20d46dd56cf69d6dc250387e1cb646888ffd41b6c86cc61",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": true
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/CT-PREPARATION-ADOPTION.md",
+      "bytes": 4648,
+      "sha256": "b0091e9c6eccc9502837498f903754dc7e830fde14abd0035b8fe7f42f704743",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 4648,
+      "disk_raw_sha256": "b0091e9c6eccc9502837498f903754dc7e830fde14abd0035b8fe7f42f704743",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": true
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/DRAFT-01-READER-REPORT.md",
+      "bytes": 15415,
+      "sha256": "1e47ef2dcaeaf17a30cbfc92ed22d143e388b2188003e31d8ad1721fe4bdae24",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 15415,
+      "disk_raw_sha256": "1e47ef2dcaeaf17a30cbfc92ed22d143e388b2188003e31d8ad1721fe4bdae24",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": true
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/DRAFT-02-READER-REPORT.md",
+      "bytes": 7062,
+      "sha256": "d2805fdc11ff56b96ad5b3d26dfb548d14d0f0430a0f4d28ac8a5e19a73949b9",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 7062,
+      "disk_raw_sha256": "d2805fdc11ff56b96ad5b3d26dfb548d14d0f0430a0f4d28ac8a5e19a73949b9",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": true
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/P4-PRODUCER-SOURCE.txt",
+      "bytes": 104747,
+      "sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 104747,
+      "disk_raw_sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": true
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/P4-SOURCE-PROVENANCE.json",
+      "bytes": 889,
+      "sha256": "3a64d6a495aef754fd3d824a9f6608e47b5080ec9a977281c4ef17125862dc52",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 889,
+      "disk_raw_sha256": "3a64d6a495aef754fd3d824a9f6608e47b5080ec9a977281c4ef17125862dc52",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": true
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/PREPARATION-RAW.zip",
+      "bytes": 801953,
+      "sha256": "439bac5d4e6dae4ca1758ae6da8521c59e2724663dcb567d68a1792c36e93ee5",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 801953,
+      "disk_raw_sha256": "439bac5d4e6dae4ca1758ae6da8521c59e2724663dcb567d68a1792c36e93ee5",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": true
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/PREPARATION-SOURCE-MANIFEST.json",
+      "bytes": 8088,
+      "sha256": "31711b24056b025ed163ffdc2f038cac417107b6eff5b040893da4709c63fce1",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 8088,
+      "disk_raw_sha256": "31711b24056b025ed163ffdc2f038cac417107b6eff5b040893da4709c63fce1",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": true
+    },
+    {
+      "path": "docs/records/decisions/2026-11/pvg-mod0230-rev23-codex-review-selection-01.md",
+      "bytes": 2515,
+      "sha256": "9a2fd1c132ec3287ae0472ed969c59e38115be93769aecafc49877abddf015b9",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 2515,
+      "disk_raw_sha256": "9a2fd1c132ec3287ae0472ed969c59e38115be93769aecafc49877abddf015b9",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-TRACKING.md",
+      "bytes": 38840,
+      "sha256": "1bfbdd9b621d161530e2aa0ab154a47ab2d0597891ec2f81da92cfbcc49dec0b",
+      "index_manifest_equal": true,
+      "disk_raw_bytes": 38840,
+      "disk_raw_sha256": "1bfbdd9b621d161530e2aa0ab154a47ab2d0597891ec2f81da92cfbcc49dec0b",
+      "index_disk_canonical_equal": true,
+      "disk_raw_equals_index": true
+    }
+  ],
+  "raw_archive": {
+    "bytes": 801953,
+    "sha256": "439bac5d4e6dae4ca1758ae6da8521c59e2724663dcb567d68a1792c36e93ee5",
+    "is_formal_review_archive": false,
+    "entries": [
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/MANIFEST.json",
+        "sha256": "fb1b300315448e5c8ff92585e8cb845eebfbc0ceacf4af65829dda38fc5fc61b",
+        "bytes": 1533,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md",
+        "sha256": "11058b80f1b18760ba0c7fa08fb6ccb7d23a13d9da86fc02f1eb377b30ddf8ff",
+        "bytes": 36974,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/SOURCES.json",
+        "sha256": "17fd6625627e72e85fb04fd445ce8997b174a03d88f9f266c088bae833fdec41",
+        "bytes": 70595,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/execution/domains/pharmacovigilance/domain-config.md",
+        "sha256": "fbc8ba918e52bb42bfa810d577db953e68b2fd6b33dbe97f0466bf597aa35069",
+        "bytes": 45189,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+        "sha256": "dc9f8563644e74636301574fbda7f3570b6ab441d892aa9c8a4dad26e2c2708e",
+        "bytes": 518832,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/METADATA-DRAFT.patch",
+        "sha256": "0055264fbc0d96d70783570279bb11d1592577529036008ca78ff299a01172e2",
+        "bytes": 100645,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/READER-REPORT.md",
+        "sha256": "1e47ef2dcaeaf17a30cbfc92ed22d143e388b2188003e31d8ad1721fe4bdae24",
+        "bytes": 15415,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-01/SOURCE-MAP.json",
+        "sha256": "e27aa3901fc7e6267c430a917d4050c61a331de52a58ac27f81ca39628084b32",
+        "bytes": 47302,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/MANIFEST.json",
+        "sha256": "8504a6426ef2b9e7e23d12bf73b955777b5d4935446c2d9d24462c0cdc822d09",
+        "bytes": 2737,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/01-TO-02-DRAFT.patch",
+        "sha256": "98b7ed1ecc90de7d256dd6ec32bce1e3b1a8f803487524d932d3b8ac378e40f3",
+        "bytes": 60718,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/DRAFT/docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md",
+        "sha256": "4d6ffc35a8997a6c24a16af4a37c153dcd176e5c388aace71aa6f80c8ff57abb",
+        "bytes": 39013,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/DRAFT/docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/SOURCES.json",
+        "sha256": "26d564f9a3d2eb98c7f29c55ed2cb93e98be8eb3459dbddd224d09ea7d61d606",
+        "bytes": 72432,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/DRAFT/execution/domains/pharmacovigilance/domain-config.md",
+        "sha256": "89ff73f4142b49e5cc586405190ed2ac06f714a52cfee05d6f7373f553d08f55",
+        "bytes": 47228,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/DRAFT/execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+        "sha256": "8d58e38f17de67c249d74de0b9fde8d883101dec62e8c4f6101ebb6b32897d01",
+        "bytes": 521631,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/DRAFT-TO-PROMOTION.patch",
+        "sha256": "2efa09a4c4cc78d2942343b289f248d373f2f0727fa28900e1fb5708c355610d",
+        "bytes": 34648,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/PROMOTION-CANDIDATE/docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md",
+        "sha256": "8a610bbdb5d0e5da06b39dc630389f831f0114608316ae793518c70bfa02eb3b",
+        "bytes": 39284,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/PROMOTION-CANDIDATE/docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/SOURCES.json",
+        "sha256": "e345f4be781e4bc004f60083b69fd0033b71e1ead5094662acfbeb013701878f",
+        "bytes": 72934,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/PROMOTION-CANDIDATE/execution/domains/pharmacovigilance/domain-config.md",
+        "sha256": "97f04060ab3c59b28c8fdfd0737f2c890cf6df591fa1e66df2732da8e0228ae9",
+        "bytes": 47400,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/PROMOTION-CANDIDATE/execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+        "sha256": "580a13f88a6a4ac273aed1d3701ab1dab157a5a58d20ba4b09a383bef2882473",
+        "bytes": 521890,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/READER-REPORT.md",
+        "sha256": "d2805fdc11ff56b96ad5b3d26dfb548d14d0f0430a0f4d28ac8a5e19a73949b9",
+        "bytes": 7062,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-PACK-02/SOURCE-MAP.json",
+        "sha256": "ac38d803f03324c3612c5174e7baa7fe2d897f0c265909a0a169e268d000ac9a",
+        "bytes": 23841,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-DISPATCH-ROUTE-REVIEW.proof.json",
+        "sha256": "82e6c3b1ff30d0d2db7cdf60054a7818ab9309e21654014f58ee6415b489834c",
+        "bytes": 13043,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-WINDOWS-TEST-METHOD-PLAN-01.source-pins.json",
+        "sha256": "bf959e19588431f95eb0f35ae08fcabd4d6a1383124812338d0d288164b24c1d",
+        "bytes": 98762,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-01.proof.json",
+        "sha256": "6a06bc8885f6616c491ba260bcf02ef2081a449cd2fa8eb61888ab47cef4e228",
+        "bytes": 21314,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      },
+      {
+        "path": "ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-02.proof.json",
+        "sha256": "da0dba54c4e84f8a17bf00a41fcc21ad152260e915cc5e1b8e01fbcf4067b8c1",
+        "bytes": 12331,
+        "zip_manifest_equal": true,
+        "zip_external_source_byte_equal": true
+      }
+    ]
+  },
+  "standalone_copies": [
+    {
+      "external_original": "ACL-SOURCE-TRANSITION-DISPATCH-ROUTE-REVIEW.md",
+      "repository_copy": "ACL-SOURCE-TRANSITION-DISPATCH-ROUTE-REVIEW.md",
+      "sha256": "76fa0f16365885d207758ccfcba7b2aaca0d8e9a7898b36fc1424913c54235d9",
+      "bytes": 8244,
+      "raw_external_equal": true,
+      "manifest_external_equal": true,
+      "index_external_canonical_equal": true
+    },
+    {
+      "external_original": "ACL-WINDOWS-TEST-METHOD-PLAN-01.md",
+      "repository_copy": "ACL-WINDOWS-TEST-METHOD-PLAN-01.md",
+      "sha256": "ae76f0c6726cc9f6f20d46dd56cf69d6dc250387e1cb646888ffd41b6c86cc61",
+      "bytes": 9595,
+      "raw_external_equal": true,
+      "manifest_external_equal": true,
+      "index_external_canonical_equal": true
+    },
+    {
+      "external_original": "ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-01.md",
+      "repository_copy": "ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-01.md",
+      "sha256": "7c3d21a0478d197d74f824a66fffa8db54d130c9192db6d3495e890999fccdda",
+      "bytes": 7566,
+      "raw_external_equal": true,
+      "manifest_external_equal": true,
+      "index_external_canonical_equal": true
+    },
+    {
+      "external_original": "ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-02.md",
+      "repository_copy": "ACL-SOURCE-TRANSITION-DRAFT-INDEPENDENT-REVIEW-02.md",
+      "sha256": "c712055498d1a545794febfcd55a2b6c890ba3311f0af40f2384ae161d63ae96",
+      "bytes": 6827,
+      "raw_external_equal": true,
+      "manifest_external_equal": true,
+      "index_external_canonical_equal": true
+    },
+    {
+      "external_original": "ACL-SOURCE-TRANSITION-PACK-01/READER-REPORT.md",
+      "repository_copy": "DRAFT-01-READER-REPORT.md",
+      "sha256": "1e47ef2dcaeaf17a30cbfc92ed22d143e388b2188003e31d8ad1721fe4bdae24",
+      "bytes": 15415,
+      "raw_external_equal": true,
+      "manifest_external_equal": true,
+      "index_external_canonical_equal": true
+    },
+    {
+      "external_original": "ACL-SOURCE-TRANSITION-PACK-02/READER-REPORT.md",
+      "repository_copy": "DRAFT-02-READER-REPORT.md",
+      "sha256": "d2805fdc11ff56b96ad5b3d26dfb548d14d0f0430a0f4d28ac8a5e19a73949b9",
+      "bytes": 7062,
+      "raw_external_equal": true,
+      "manifest_external_equal": true,
+      "index_external_canonical_equal": true
+    },
+    {
+      "external_original": "ACL-PREP-FETCH-01.json",
+      "repository_copy": "ACL-PREP-FETCH-01.json",
+      "sha256": "1941fd0730ab1fa9c0538e28a9b5fcddb6c21f50d59366e8c6f6cba9a3aa39d0",
+      "bytes": 390,
+      "raw_external_equal": true,
+      "manifest_external_equal": true,
+      "index_external_canonical_equal": true
+    },
+    {
+      "external_original": "ACL-EXISTING-MONGO-BYTES-01.json",
+      "repository_copy": "ACL-EXISTING-MONGO-BYTES-01.json",
+      "sha256": "26a640483aa96b1a9e551106c1721dcd0d23be1151045a4339a1072d736a2d1d",
+      "bytes": 448,
+      "raw_external_equal": true,
+      "manifest_external_equal": true,
+      "index_external_canonical_equal": true
+    }
+  ],
+  "unchanged_index_head_diskcanonical": [
+    {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "bytes": 500087,
+      "sha256": "d20813b2a4290bc299d29c4c72fbb7c64c095908294213b820533e6fafeafd0b",
+      "index_head_disk_canonical_equal": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "bytes": 31093,
+      "sha256": "0aa1706ebd4fd1d434b7b9fec78e8c8043c7340076f3d935544dd4853d5f2298",
+      "index_head_disk_canonical_equal": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md",
+      "bytes": 17109,
+      "sha256": "b4a03299147b5d10124748823347ea420ed1540d3f5deb330a5b5603136db9be",
+      "index_head_disk_canonical_equal": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/SOURCES.json",
+      "bytes": 58179,
+      "sha256": "473c5645adde3f3d8de9efb8da90bf6bf6c322900be14c6d635fed37db6f0e66",
+      "index_head_disk_canonical_equal": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "bytes": 19691,
+      "sha256": "de05fbc5262e13c2aa89e29b192dcb616d27ff68d910387020a034ae94ce4a65",
+      "index_head_disk_canonical_equal": true
+    },
+    {
+      "path": "execution/approvals/approvals.tsv",
+      "bytes": 78027,
+      "sha256": "bce6f742627412090d3bdefb3247f51c71c3f5e88a863e563984b38f64b7f371",
+      "index_head_disk_canonical_equal": true
+    },
+    {
+      "path": "execution/approvals/reviews.tsv",
+      "bytes": 188862,
+      "sha256": "826c641d9ffb289a41f7596e20a623fec2e115aaba4fd59d3f092a71851bd1ef",
+      "index_head_disk_canonical_equal": true
+    }
+  ],
+  "queue": {
+    "data_rows": 49,
+    "physical_lines_including_header": 50,
+    "sha256": "de05fbc5262e13c2aa89e29b192dcb616d27ff68d910387020a034ae94ce4a65",
+    "accepted_ids": [
+      "WP-0230-DL8",
+      "WP-0230-DL3A",
+      "WP-0230-DL3B",
+      "WP-0230-DL3C",
+      "WP-0230-DL3D",
+      "WP-0230-DL4D"
+    ],
+    "DL12": "IN_PROGRESS",
+    "PREP_WIN": "INTEGRATED",
+    "R4": "BLOCKED",
+    "new_R1_row_present": false
+  },
+  "p4": {
+    "original_commit": "edb7fc2cb3e9338e5f5e4d708249e9a3c4368a66",
+    "original_git_path": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1",
+    "blob": "b1263ecddc4cbf136e8fe68c0ea1feff83c3266f",
+    "bytes": 104747,
+    "sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+    "LF": 1804,
+    "CR": 0,
+    "index_original_byte_equal": true,
+    "original_ps1_root_disk_exists": false,
+    "executed": false
+  },
+  "owner_scope": {
+    "path": "docs/records/decisions/2026-11/pvg-mod0230-acl-source-transition-owner-approval-01.md",
+    "sha256": "3af4cf4d6ddde6d24c731aaaae19d31d2e5d1f191609f000c4f7b34fa328fb27",
+    "full_text_read": true
+  },
+  "provider_selection": {
+    "path": "docs/records/decisions/2026-11/pvg-mod0230-rev23-codex-review-selection-01.md",
+    "sha256": "9a2fd1c132ec3287ae0472ed969c59e38115be93769aecafc49877abddf015b9",
+    "full_text_read": true
+  },
+  "secret_scan": {
+    "content_units": 39,
+    "match_counts_by_class": {
+      "JWT": 0,
+      "PEM_PRIVATE_KEY": 0,
+      "GH_TOKEN": 0,
+      "OPENAI_TOKEN": 0,
+      "AWS_ACCESS_KEY": 0,
+      "CREDENTIAL_URI": 0
+    },
+    "raw_secret_values_emitted": false,
+    "unlimited_secret_absence_guarantee": false
+  },
+  "zip_forbidden_runtime_binary_extensions": [],
+  "historical_patch_semantics_re_reviewed": false,
+  "unstaged_diff_bytes": 0,
+  "repo_index_ref_intentionally_mutated": false,
+  "external_outputs_only": [
+    "ACL-PREPARATION-A-STAGED-REVIEW-RECOVERY-01.md",
+    "ACL-PREPARATION-A-STAGED-REVIEW-RECOVERY-01.proof.json"
+  ],
+  "report": {
+    "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/ACL-PREPARATION-A-STAGED-REVIEW-RECOVERY-01.md",
+    "bytes": 7155,
+    "sha256": "61a1cea2a5c48fc72a4161761186694e1092fe6c5cef7673ad259c1a166ec0d5"
+  },
+  "publication": "atomic per file, create-new temporary sibling and no-overwrite rename; immutable after final notification"
+}

@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+    "-u",
+    "-B",
+    "scripts/prompt_gate.py",
+    "check",
+    "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-ACL-NEG-01-v1.1.md",
+    "--queue",
+    "pvg",
+    "--review",
+    "docs/records/reviews/MOD-0230/prompts/WP-0230-DL12-ACL-NEG-01-v1.1-review-02.md@ed258afa5169f584e7e8d6e7219b95a405a6c796"
+  ],
+  "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "started_utc": "2026-11-27T21:35:52.092130+00:00",
+  "finished_utc": "2026-11-27T21:53:32.059574+00:00",
+  "actual_exit": 0,
+  "pid": 9396,
+  "normal_tool_unmodified": true,
+  "prepare_mode": false,
+  "dependency_proof_sha256": "3f1676a9afe9910eb5f491819a2ee1bf0b179e8051124510973b03043fe9652d",
+  "stdout_bytes": 1106,
+  "stdout_sha256": "1d31cc5b428e81083165ca7acf4551c522ec729c395694bcc59332f1b846b8c0",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -131,4 +131,6 @@
   <data name="Error.account_logo_invalid" xml:space="preserve"><value>Logo PNG, JPG, GIF, WEBP veya SVG görseli olmalıdır.</value></data>
   <data name="Error.account_logo_too_large" xml:space="preserve"><value>Logo çok büyük (en fazla 256 KB).</value></data>
   <data name="Error.account_logo_conflict" xml:space="preserve"><value>Ya yeni bir logo seçin ya da logoyu kaldırın; ikisi birden olmaz.</value></data>
+  <data name="VisibilityNoTerritory" xml:space="preserve"><value>Güncel bölge atamanız olmadığı için kayıt gösterilmiyor. Yöneticinizden size bölge atamasını isteyin.</value></data>
+  <data name="VisibilityTenantWide" xml:space="preserve"><value>Şirket kapsamınız belirlenemedi (birincil görev yeriniz yok, görev yerinizde şirket yok, şirketiniz ana veride yok ya da şirket grubunuzda geçerli ülke yok); bu yüzden kiracının tüm kayıtları gösteriliyor. Yöneticinizden görev yeri ve şirket bilgilerinizi tamamlamasını isteyin.</value></data>
 </root>

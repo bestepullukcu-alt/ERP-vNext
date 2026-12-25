@@ -1,0 +1,10 @@
+{
+  "credential_blockers": [],
+  "new_provenance_warnings": 81,
+  "attribution_occurrences": 4,
+  "root_context_disposition_required": true,
+  "privacy_clearance": false,
+  "helper_status": "UNRESOLVED",
+  "detail": "finding-triage.json",
+  "limits": "REPORT.md"
+}

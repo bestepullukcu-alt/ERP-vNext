@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-26T11:20:31.7145526+00:00",
+  "source": "actual native post-failure observation; no kill or stop",
+  "recorded_pids": [
+    11200,
+    12464,
+    13104,
+    19164,
+    20400,
+    24588,
+    26952,
+    29656,
+    29820,
+    30132,
+    30952,
+    31232,
+    33092,
+    36184,
+    36788
+  ],
+  "currently_matching_pids": [],
+  "assigned_listeners": [],
+  "cim_query_succeeded": true,
+  "tcp_query_succeeded": true,
+  "recorded_child_exit": 15,
+  "cleanup_success_claimed_from_index_only": false
+}

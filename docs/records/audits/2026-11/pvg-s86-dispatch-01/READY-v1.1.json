@@ -1,0 +1,31 @@
+{
+  "wp": "WP-0230-S86-PRODUCER-01",
+  "utc": "2026-11-25T10:05:56.747992+00:00",
+  "from": "PLANNED",
+  "to": "READY",
+  "ct_decision": "bounded governance producer DoR complete; actual require and HIGH prompt gate still required before dispatch",
+  "worker": "C:/Users/epenc/.codex/worktrees/pvg-s86-producer/ERP-vNext-git",
+  "branch": "feature/pvg/mod-0230-s86-producer",
+  "expected_head": "e00e8e343c6e2f25fe4e443904f5f334b05e4185",
+  "dirty_baseline": "clean",
+  "allowed_paths": [
+    "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1"
+  ],
+  "profile": "B",
+  "lane": "DEV/PVG-S86-PRODUCER",
+  "risk": "HIGH",
+  "ports": [],
+  "test_scope": "PowerShell parse only; no producer execution, build, tests, HTTP or runtime",
+  "prompt_sha256": "eb2224fffbf79cced02c8d7b81a539e74d50b1ede8c4cbbb880a637f725b9fab",
+  "source_pack_sha256": "7c45405643ce108b7688d541fb002e56f462c5068fded24f72b6d9917affc846",
+  "historical44_rows_unchanged": true,
+  "producer_written": false,
+  "dispatch_passed": false,
+  "event": "same READY state, reviewed prompt revision v1.1",
+  "supersedes_preparation": "READY.json (v1.0 prompt binding only; original event retained)",
+  "frozen_queue_sha256": "67be43539b525626ccaff67ffa10125bf639972f5dadcb4f8a30785c90481ef8",
+  "independent_review": "PROMPT-REVIEW-v1.1.md",
+  "review_check_exit": 0,
+  "require": "running; not claimed passed",
+  "normal_prompt_check": "not started; not claimed passed"
+}

@@ -1,0 +1,11 @@
+{
+  "head": "bc265624e9b554fe3e6169cee5a8269a6d1c5a34",
+  "target": "origin:refs/heads/chore/ct/pvg-ct-01",
+  "force": false,
+  "pr": 568,
+  "draft_required": true,
+  "pr_merge_authorized": false,
+  "scan_report_sha256": "b1f30656e640bc36b3436b3cbd9fdd875c7a37113bfebba5a3380d0a4052eb88",
+  "root_disposition": "Full report read. New credential matches zero; 31 new history blobs fully scanned, old immutable ZIP/byte evidence chain verified. Eight local worktree provenance warnings and unchanged Git attribution are within the explicit exact-commit same-repository publication scope. No universal privacy clearance, K08 seal or helper-clock PASS claimed.",
+  "ordering": "User explicitly requested publication of exact bc265624e. Publish this exact reviewed head first. Current remote main has advanced only outside PVG; its merge base with bc is unchanged. Any subsequent preparation uses refreshed/integrated sources under existing CT-local-main authority; no PR merge or main push."
+}

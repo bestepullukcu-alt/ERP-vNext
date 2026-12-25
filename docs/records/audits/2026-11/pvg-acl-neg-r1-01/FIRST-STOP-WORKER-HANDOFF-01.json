@@ -1,0 +1,289 @@
+{
+  "WP": "WP-0230-DL12-ACL-NEG-01-R1",
+  "lane": "PVG-ACL-NEG-R1-01",
+  "actual_model_effort": "unknown",
+  "requested_model_effort": "gpt-6.2-astra/high",
+  "actual_driver": {
+    "started_utc": "2026-11-30T11:00:53.7082857Z",
+    "driver_pid": 26812,
+    "argv": [
+      "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/run_matrix.py",
+      "--measurement-go",
+      "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/docs/records/audits/2026-11/pvg-acl-neg-r1-01/MEASUREMENT-GO-01.md",
+      "--measurement-go-sha256",
+      "2e66480adf940d44f5939cc41ada974389d9b32b1a55f663552786f8021618a6",
+      "--prepared-manifest-sha256",
+      "9fd707bb4849b8ece24663a71bb2cf611abb2e2c799c0b03f658d8d07ca2f0cb"
+    ],
+    "cwd": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1",
+    "env_delta": {},
+    "requested_model_effort": "gpt-6.2-astra/high",
+    "actual_model_effort": "unknown",
+    "phase": "measurement-only",
+    "finished_utc": "2026-11-30T11:02:07.4378365Z",
+    "actual_exit": 98
+  },
+  "measurement_GO": "2e66480adf940d44f5939cc41ada974389d9b32b1a55f663552786f8021618a6",
+  "prepared_manifest": "9fd707bb4849b8ece24663a71bb2cf611abb2e2c799c0b03f658d8d07ca2f0cb",
+  "valid_pairs": 0,
+  "cases": [
+    {
+      "case": "NEG01",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r1-01/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg01",
+      "case_restore_invoked": true,
+      "red_build": 0,
+      "child_test_exit": 1,
+      "observer_exit": 98,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "STOP during RED observer acquisition"
+    },
+    {
+      "case": "NEG02",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-02/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg02",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    },
+    {
+      "case": "NEG03",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-03/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg03",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    },
+    {
+      "case": "NEG04",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-04/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg04",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    },
+    {
+      "case": "NEG05",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-05/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg05",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    },
+    {
+      "case": "NEG06",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-06/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg06",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    },
+    {
+      "case": "NEG07",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-07/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg07",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    },
+    {
+      "case": "NEG08",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-08/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg08",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    }
+  ],
+  "sdk_version": "8.0.428",
+  "sdk_version_exit": 0,
+  "NEG01_package_restore_exit": 0,
+  "NEG01_build_exit": 0,
+  "first_observer_error": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\neg01\\observer-red\\first-observer-error.json",
+    "bytes": 5776,
+    "sha256": "48f24d143e64f86188eb01bf7f92b1743124c9873bf436674799e24e9b919c50"
+  },
+  "first_error_message": "Exception calling \"GetProcessById\" with \"1\" argument(s): \"Process with an Id of 21668 is not running.\"",
+  "first_error_callsite": "new-child",
+  "first_error_query": {
+    "phase": "test-observation",
+    "callsite": "poll-snapshot",
+    "endUtc": "2026-11-30T11:01:49.3295665Z",
+    "startUtc": "2026-11-30T11:01:49.2281526Z",
+    "kind": "CIM",
+    "sequence": 8,
+    "pidFilter": null,
+    "error": null
+  },
+  "raw_candidate": {
+    "missingFields": [],
+    "fields": {
+      "ParentProcessId": {
+        "present": true,
+        "value": "30316"
+      },
+      "CreationDate": {
+        "value": "2026-11-30T15:01:48.7277560+04:00",
+        "kind": "Local",
+        "utc": "2026-11-30T11:01:48.7277560Z",
+        "present": true,
+        "utcTicks": "639316333087277560"
+      },
+      "ProcessId": {
+        "present": true,
+        "value": "21668"
+      },
+      "ExecutablePath": {
+        "present": true,
+        "value": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r1-01\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\bin\\Debug\\net8.0\\testhost.exe"
+      },
+      "Name": {
+        "present": true,
+        "value": "testhost.exe"
+      }
+    }
+  },
+  "native_receipts": {
+    "validated_and_disposed": 4,
+    "unvalidated_process_not_acquired": 1,
+    "unresolved_native_count": 0
+  },
+  "coverage_gaps": [
+    "Missing unique live testhost identity; sub-poll or unexpected testhost count"
+  ],
+  "cleanup_errors": [],
+  "diagnostic_errors": [],
+  "subscriptions_removed": 8,
+  "watchers_disposed": 2,
+  "events_remaining": 0,
+  "streams_flushed": true,
+  "owned_listeners": 1,
+  "observed_fixture_or_mongo_roots": 0,
+  "final_cim_listener_absence_for_all_accepted": true,
+  "raw_test": {
+    "trx": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\neg01\\results\\red\\acl-neg01-red.trx",
+      "bytes": 5817,
+      "sha256": "f123b6933861c44cdaf0da895ca2fa6f8832a2ccab3c20aca7f876b0b2cc2a82"
+    },
+    "testName": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+    "outcome": "Failed",
+    "message": "Assert.DoesNotContain() Failure: Item found in collection\r\n                                                            ↓ (pos 12)\r\nCollection: [···, \"--setParameter\", \"enableTestCommands=1\", \"--nounixsocket\", \"--replSet\", \"pvgintake\", ···]\r\nFound:      \"--nounixsocket\"",
+    "stack": "   at Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation() in C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r1-01\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\Persistence\\PvgPersistenceBoundaryScanTests.cs:line 207\r\n   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)\r\n   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)",
+    "compiled_source_map": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\neg01\\red\\compiled-source-map.json",
+      "bytes": 19025,
+      "sha256": "812c4fb8b05c6b3c2dcaf7ccba58b4040d0d4179fdb6bfd5a883c9694c4dce08"
+    },
+    "dll_sha256": "03f3ad628757d0c7ba9e7e05e08bf22e6dff598bc4fc107d55c11e131b2f766f",
+    "pdb_sha256": "323f5f4db86de92bb207688a2ba73af405af60fb2401c8436dfb398c28f1af86",
+    "MVID": "80b45c09-fad7-4919-a350-d67f66c507ca",
+    "static_source_point": {
+      "ILStart": 45,
+      "hidden": false,
+      "document_id": 13,
+      "sourceStart": 207,
+      "columnStart": 9,
+      "sourceEnd": 207,
+      "columnEnd": 67,
+      "ILEnd": 57,
+      "document": {
+        "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r1-01\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\Persistence\\PvgPersistenceBoundaryScanTests.cs",
+        "algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+        "checksum": "763b3305f1207d7228e099437babc87bafb8140d43956b46b6aaf8933bba068a",
+        "language": "3f5162f8-07c6-11d3-9053-00c04fa302a1"
+      },
+      "sourceSpan": "        Assert.DoesNotContain(\"--nounixsocket\", windowsArguments);"
+    },
+    "official_TRX_analysis_and_classifier_ran": false
+  },
+  "source_evidence": {
+    "original": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\neg01\\original.raw",
+      "bytes": 15302,
+      "sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053"
+    },
+    "mutant": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\neg01\\mutant.raw",
+      "bytes": 15277,
+      "sha256": "eae1208c4dc15b6fbbeeafa6723eaeb4805ee7755de73642968d6201f25ffe03"
+    },
+    "diff": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\neg01\\mutation.diff",
+      "bytes": 430,
+      "sha256": "509468f5eef5dafe65241dbc49d38f838114926f15869e701f6dfca53a6aaaf3"
+    },
+    "core_current_unknown": true,
+    "last_verified_source": {
+      "content": "mutant",
+      "raw_sha256": "eae1208c4dc15b6fbbeeafa6723eaeb4805ee7755de73642968d6201f25ffe03",
+      "verified_utc": "2026-11-30T11:01:24.681567+00:00"
+    },
+    "postcore_source": {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r1-01\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\Persistence\\PvgMongoTestHarness.cs",
+      "bytes": 15277,
+      "raw_sha256": "eae1208c4dc15b6fbbeeafa6723eaeb4805ee7755de73642968d6201f25ffe03",
+      "LF_sha256": "557b255d768ce86e8944d5501c3243181181ac88c3c5f9e6467763f38339a8e1",
+      "mtime_ns": 1796036484680808800
+    },
+    "left_mutant_for_preservation": true
+  },
+  "cache_before": "c53a8769a8212c1b97fcc1d36380a8e81e5577b36cb193be709a3fb1873a3ad8",
+  "cache_after": "c53a8769a8212c1b97fcc1d36380a8e81e5577b36cb193be709a3fb1873a3ad8",
+  "frozen_runner_index": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\runtime-01\\evidence-index.json",
+    "bytes": 48229,
+    "sha256": "05f087f8e8c12390c1c4d5984533824a104c314bb46837f56e1c2149d29540ad"
+  },
+  "limits": "One actual test child exited 1. Named failure in raw TRX is not a valid RED or pair because observer acquisition failed. No classifier, restored build, restored test, new case, hidden retry, source repair, or by-name/process-tree cleanup. No E2/E4 decision. This result does not determine the cause of the old NEG01 failure."
+}

@@ -1,0 +1,5 @@
+PROMPT İNCELEME DENEMESİ v1 — dağıtım izni değil (kayıt commit'lenmedi)
+prompt-sha256: 0546289312fc94e09682226d20ebe8e0c6241cd780c561a9984ee157024997d5
+kaynak-paketi-sha256: 694268bc1c1f4091fdd675759d77ae7154d26e42965e7c6adc9ad6ec32f3bd7f · 85 dosya
+sonuç: kaydın kendi kuralları geçti — commit'leyin, sonra check --review YOL@COMMIT ile dağıtım denetimi
+çıkış: 0

@@ -1,0 +1,308 @@
+{
+  "created_utc": "2026-12-22T09:11:44.992700+00:00",
+  "purpose": "exact raw verification evidence archival; not a module-pack approval or acceptance",
+  "worker_commit": "b8fb3a959858c3308475f1bdac5ceca134c12ff3",
+  "source_sha256": "e247020199034becd85baa1d86ac58cec3e814aadef9adca3c4259b351ea49b4",
+  "zip": "VERIFICATION-20261222-01.zip",
+  "zip_sha256": "c36926d4ab53c31d2b66c496ccce09d20853cef487b6202bbdef9a4a287917c9",
+  "zip_bytes": 258606,
+  "entries_including_manifest": 52,
+  "all_entry_bytes_reverified": true,
+  "raw_windows_line_endings_preserved_inside_zip": true,
+  "files": [
+    {
+      "path": "author/REPORT.md",
+      "bytes": 9090,
+      "sha256": "f9dd53de34e3badbb2c0cd818aff66e629a63b037c60eef0b4e1a72d8c2d00a5"
+    },
+    {
+      "path": "author/guard-uncommitted.patch",
+      "bytes": 7772,
+      "sha256": "9edcfa4653737f71f408f34314e7744db170904b0091e67a135c529b485f242a"
+    },
+    {
+      "path": "author/mutations.py",
+      "bytes": 5100,
+      "sha256": "97d65f79b04a128d092cd43861f6b5ce22ca0b3f882f8d1e9e15a6c240c50bbf"
+    },
+    {
+      "path": "code-review/REPORT.md",
+      "bytes": 9481,
+      "sha256": "3f779ba54e33e22b13db0d466a0a7d7212b39a1e59c0dcf95770e638b53edc76"
+    },
+    {
+      "path": "code-review/findings.json",
+      "bytes": 16318,
+      "sha256": "2c7adf8c18c7bc1edca509f83f5f6c74ecce834402517de487a59a2eef40092a"
+    },
+    {
+      "path": "evidence/baseline-02/dotnet.log",
+      "bytes": 3001,
+      "sha256": "4d696955806fc5adc35902e0ed66ee3329dc2e49be8a14676471a7524ffb6274"
+    },
+    {
+      "path": "evidence/baseline-02/guard.trx",
+      "bytes": 6708,
+      "sha256": "90fc0249205e7b36d977897544f843f34b0b9e7f2b809ae6c5e0bdf464872a79"
+    },
+    {
+      "path": "evidence/baseline-02/record.json",
+      "bytes": 1396,
+      "sha256": "939a42c00a941baacad670b4e182d5356a074b81393c4056c2478a1c98051574"
+    },
+    {
+      "path": "evidence/worker/architecture-final/architecture.trx",
+      "bytes": 504518,
+      "sha256": "09d9773cf215c2ef2a1b071d8c613056e7554903f61cc2d3a76342cff6a6dd16"
+    },
+    {
+      "path": "evidence/worker/architecture-final/dotnet.log",
+      "bytes": 11763,
+      "sha256": "09897eff6b9d7224b21f14128adc6d26fba3dc7f3e437067576b27a07363c30c"
+    },
+    {
+      "path": "evidence/worker/architecture-final/exit.txt",
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "path": "evidence/worker/architecture-final/known-failures-exit.txt",
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "path": "evidence/worker/architecture-final/known-failures.log",
+      "bytes": 2138,
+      "sha256": "2c56a3a851320efe4517d10ab70cca2b23658db493c32fcb624e166e99a7a021"
+    },
+    {
+      "path": "evidence/worker/focused-01/dotnet.log",
+      "bytes": 4718,
+      "sha256": "4b648a5fef4845e9512fc05db21d31026650499997403b59511bfae8f5fef0b2"
+    },
+    {
+      "path": "evidence/worker/focused-01/guard.trx",
+      "bytes": 148197,
+      "sha256": "9ec7159cc3c3afb4c4eae8abbb942bc025c6d7872e4a188d88f0b20b8ad0f1df"
+    },
+    {
+      "path": "evidence/worker/focused-01/record.json",
+      "bytes": 19790,
+      "sha256": "a53d8af9bfb13bf0a47e0c5b664c3b30d2cddc03091b5acdabcf06391ddc5624"
+    },
+    {
+      "path": "evidence/worker/focused-02/dotnet.log",
+      "bytes": 2508,
+      "sha256": "db65814948c2613f6b598e8fef2f76460a135ead4575229374019238be88d06b"
+    },
+    {
+      "path": "evidence/worker/focused-02/guard.trx",
+      "bytes": 144167,
+      "sha256": "110b4665ff466473744f35c21a600a3eeaf8fa22a07d8340fd3f11a3324af8f7"
+    },
+    {
+      "path": "evidence/worker/focused-02/record.json",
+      "bytes": 18989,
+      "sha256": "f6c803e163eb1ea1d867eb790cb0799b9e13c6f1ec429ac72f21942d94c1189e"
+    },
+    {
+      "path": "evidence/worker/mutations-02/line-skip/dotnet.log",
+      "bytes": 7858,
+      "sha256": "d6adebc410e72f87d1798f7ebb1c770631d812bc75095487df61c4d7ae264763"
+    },
+    {
+      "path": "evidence/worker/mutations-02/line-skip/guard.trx",
+      "bytes": 32477,
+      "sha256": "7490f439509b82509d6ff18711425acac94fbbfea76ef102a45bccbecb58cd4c"
+    },
+    {
+      "path": "evidence/worker/mutations-02/line-skip/record.json",
+      "bytes": 4063,
+      "sha256": "b00cd759f322e678119def8d7f3d334ca5e25388625535c72dbcd2d9d2f88948"
+    },
+    {
+      "path": "evidence/worker/mutations-02/no-combined/dotnet.log",
+      "bytes": 4435,
+      "sha256": "f8bd7d3252fc2fd7ebc205bdec0ba719dcb83a758c22a5ec808fb38bf60f253b"
+    },
+    {
+      "path": "evidence/worker/mutations-02/no-combined/guard.trx",
+      "bytes": 25951,
+      "sha256": "26e9cad9ecb54d0276521c8779b2a06003b3bf36f4d3338bd71488f81d826fea"
+    },
+    {
+      "path": "evidence/worker/mutations-02/no-combined/record.json",
+      "bytes": 3731,
+      "sha256": "18861b083094ee098a99924b832c5fa1e96aa75d8796616c6001621db7abfb2f"
+    },
+    {
+      "path": "evidence/worker/mutations-02/no-slashed/dotnet.log",
+      "bytes": 12342,
+      "sha256": "db663379889c749aaa4631ddda503c9b9f03dd0e67a525384fe92b276ec02e21"
+    },
+    {
+      "path": "evidence/worker/mutations-02/no-slashed/guard.trx",
+      "bytes": 41233,
+      "sha256": "c067829a27a8a78f6ef8fc01e460d48c7660bf8884cf7d1028415c91fd04dece"
+    },
+    {
+      "path": "evidence/worker/mutations-02/no-slashed/record.json",
+      "bytes": 4664,
+      "sha256": "8f301e79d04168fc0aed3a7d803b938c86b9eb467ec7436cd3f33fd1473b7397"
+    },
+    {
+      "path": "evidence/worker/mutations-02/no-uri/dotnet.log",
+      "bytes": 8773,
+      "sha256": "f4ad815f19d7927ee998a8617bae5bcc4c4c4c4ad59d899dc28823e566aea9f1"
+    },
+    {
+      "path": "evidence/worker/mutations-02/no-uri/guard.trx",
+      "bytes": 28524,
+      "sha256": "32da1693b221c4d3a359886124e98eec98a645931e3edf940604e051a22dae6a"
+    },
+    {
+      "path": "evidence/worker/mutations-02/no-uri/record.json",
+      "bytes": 3223,
+      "sha256": "005d5bfb40ad7716445e2ad708ccc69c27eac25d17f9cb3aa14d59e78705218e"
+    },
+    {
+      "path": "evidence/worker/mutations-02/restored-green/dotnet.log",
+      "bytes": 1094,
+      "sha256": "ee99a612ce27769c1c82cde4bfb7b6c0e69aeadab3b29a3666693a1922bacfe7"
+    },
+    {
+      "path": "evidence/worker/mutations-02/restored-green/guard.trx",
+      "bytes": 71439,
+      "sha256": "5e5f8fc16b841ed49774fa08202800f8709df5625e2bddf316171bc1a2973c36"
+    },
+    {
+      "path": "evidence/worker/mutations-02/restored-green/record.json",
+      "bytes": 10925,
+      "sha256": "d148a0f4538a500fa3d2f26b4fecd0e3e15eb3b84087adc6d445448f3ce88751"
+    },
+    {
+      "path": "evidence/worker/mutations-02/scratch-original/dotnet.log",
+      "bytes": 1278,
+      "sha256": "c219d061696f50d3aef3862d56ad33a8b0e7a00eb802272cba5757d828c440a7"
+    },
+    {
+      "path": "evidence/worker/mutations-02/scratch-original/guard.trx",
+      "bytes": 71439,
+      "sha256": "2d15324646edf8ceebed922394788d40f31025e3f0cc76ec12ce575e80bb7882"
+    },
+    {
+      "path": "evidence/worker/mutations-02/scratch-original/record.json",
+      "bytes": 10929,
+      "sha256": "9293a652e517df9a5565915b461a73cdd52001f2720608f83e4c4a5f352db569"
+    },
+    {
+      "path": "evidence/worker/mutations-02/summary.json",
+      "bytes": 41984,
+      "sha256": "602459eea653b76a7b2f4149e363fec7aeec7e520a531585117ca1fba0d3e427"
+    },
+    {
+      "path": "evidence/worker/mutations-02/uppercase-rejected/dotnet.log",
+      "bytes": 2037,
+      "sha256": "c2058a01d2e6760c26c57a2aa61ab89cad7aa1fc2c3d05f7dd3b4113e8fde525"
+    },
+    {
+      "path": "evidence/worker/mutations-02/uppercase-rejected/guard.trx",
+      "bytes": 5259,
+      "sha256": "aa6e37aca5e647742ed08307fa3b61a2335684fc471e4f12bc2c2ab2c8e32832"
+    },
+    {
+      "path": "evidence/worker/mutations-02/uppercase-rejected/record.json",
+      "bytes": 1163,
+      "sha256": "a023cdc7c555a4d4d9d08bffaded12c9470c4f7847d06a7eac31af686e8d069f"
+    },
+    {
+      "path": "evidence/worker/mutations/scratch-original/dotnet.log",
+      "bytes": 77038,
+      "sha256": "d617aa588f250616e74aece3b8db51f4b39b61fbd4f029c9acfeb0e85f911838"
+    },
+    {
+      "path": "evidence/worker/mutations/scratch-original/guard.trx",
+      "bytes": 230722,
+      "sha256": "a24bce39bd113b9285d0a597069328139a9dd2ac85728ad650a81dd89d821d80"
+    },
+    {
+      "path": "evidence/worker/mutations/scratch-original/record.json",
+      "bytes": 22237,
+      "sha256": "2840143f8d5d0544ca0e582bc91b0518401fb3737073daf45fcc197cf7228771"
+    },
+    {
+      "path": "high-code-review/REPORT.md",
+      "bytes": 13274,
+      "sha256": "1b17d1c692e03889bca05eacc834b0f784da6f4368e7b6c4fa8e12385eb55946"
+    },
+    {
+      "path": "source/M1-05-SOURCES.json",
+      "bytes": 59250,
+      "sha256": "d82a5ce93151383301534f234c3a7dbf575fcb62793aaa82522264cc6738d301"
+    },
+    {
+      "path": "source/PROMPT-v1.1.md",
+      "bytes": 10806,
+      "sha256": "be64d305b5ace360849d8e58d1fc52542c9b1a641df29b8b136a4da4bbe5ceab"
+    },
+    {
+      "path": "source/TenantArchitecture.ArchitectureTests.csproj",
+      "bytes": 651,
+      "sha256": "97788df22a7770dc0e18a9e00467f0f573aa9f160073247a35684d579866e3e8"
+    },
+    {
+      "path": "source/XMC-APPROVAL.md",
+      "bytes": 2559,
+      "sha256": "c0b0447f68678166508bfae91f7ea1c04291c2448b73978c50f843b2baaf9a33"
+    },
+    {
+      "path": "source/baseline-DocsPathGuardTests.cs",
+      "bytes": 31433,
+      "sha256": "30739a5bdd6bce0ff5b965bb21fed2f685739342641fbeddcfa8d29838510618"
+    },
+    {
+      "path": "source/final-DocsPathGuardTests.cs",
+      "bytes": 37538,
+      "sha256": "e247020199034becd85baa1d86ac58cec3e814aadef9adca3c4259b351ea49b4"
+    }
+  ],
+  "git_source_snapshots": [
+    [
+      "source/baseline-DocsPathGuardTests.cs",
+      "74628ce43d835b3b9352c85522fe31edfaaf3781",
+      "tests/architecture/TenantArchitecture.ArchitectureTests/DocsPathGuardTests.cs"
+    ],
+    [
+      "source/final-DocsPathGuardTests.cs",
+      "b8fb3a959858c3308475f1bdac5ceca134c12ff3",
+      "tests/architecture/TenantArchitecture.ArchitectureTests/DocsPathGuardTests.cs"
+    ],
+    [
+      "source/TenantArchitecture.ArchitectureTests.csproj",
+      "74628ce43d835b3b9352c85522fe31edfaaf3781",
+      "tests/architecture/TenantArchitecture.ArchitectureTests/TenantArchitecture.ArchitectureTests.csproj"
+    ],
+    [
+      "source/M1-05-SOURCES.json",
+      "74628ce43d835b3b9352c85522fe31edfaaf3781",
+      "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-05-SOURCES.json"
+    ],
+    [
+      "source/XMC-APPROVAL.md",
+      "b8fb3a959858c3308475f1bdac5ceca134c12ff3",
+      "docs/records/decisions/2026-12/pvg-docspath-uri-xmc-approval-2026-12-21.md"
+    ],
+    [
+      "source/PROMPT-v1.1.md",
+      "0094e67c5380b3f836ae91a48a10293de17856f7",
+      "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DOCSPATH-URI-01-v1.1.md"
+    ]
+  ],
+  "local_full": {
+    "total": 261,
+    "passed": 251,
+    "failed": 10,
+    "skipped": 0
+  },
+  "full_acceptance": "pending exact PR revision Linux CI; local nonzero is not PASS"
+}

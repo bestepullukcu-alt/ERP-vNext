@@ -1,0 +1,1779 @@
+{
+  "utc": "2026-11-26T12:26:09.931200+00:00",
+  "reviewer": "/root/pvg_s86_r2_review",
+  "author": "/root/pvg_s86_r2_writer",
+  "requested_model_effort": "inherited/high",
+  "actual_model": "unknown",
+  "actual_effort": "unknown",
+  "P": "edb7fc2cb3e9338e5f5e4d708249e9a3c4368a66",
+  "parent": "3e6926ce869d45e6ab35422f9ff62d114becb963",
+  "tree": "973d321052d6d998effeccbf5a303a4a3d6619e3",
+  "blob": "b1263ecddc4cbf136e8fe68c0ea1feff83c3266f",
+  "sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+  "bytes": 104747,
+  "lf": 1804,
+  "cr": 0,
+  "bom": false,
+  "critical": 0,
+  "high_open": 0,
+  "medium_open": 0,
+  "blocking": 0,
+  "execution_GO": false,
+  "new_actual_RED_or_runtime_or_acceptance": false,
+  "reviewer_executed_producer_Parser_native_SDK_gate_RED_test_HTTP_runtime": false,
+  "reviewer_repo_source_index_ref_queue_mutation": false,
+  "reviewer_read_only_Git": true,
+  "verdict": "UYGUN — exact final P full source adoption",
+  "full_source_review_basis": {
+    "whole1804_read": [
+      [
+        1,
+        300
+      ],
+      [
+        301,
+        600
+      ],
+      [
+        601,
+        900
+      ],
+      [
+        901,
+        1200
+      ],
+      [
+        1201,
+        1500
+      ],
+      [
+        1501,
+        1804
+      ]
+    ],
+    "read_when": "immutable WIP phase",
+    "no_second_full1804_claimed": "Root expressly authorized source-identical WIP full reading + fresh final equality binding",
+    "WIP_report": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01-WIP-REVIEW\\WIP-01-STATIC-REVIEW.md",
+      "bytes": 11726,
+      "sha256": "d78ba1447ed27476229b730e8cd125fda6bc818750ed4d91c089c4b5cf0be41a"
+    },
+    "WIP_proof": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01-WIP-REVIEW\\WIP-01-STATIC-REVIEW.proof.json",
+      "bytes": 60400,
+      "sha256": "4c75de0ca5fa73304577530667aa92a552969ab7c38be6e0ca4019a406cc3074"
+    },
+    "all7_R2five_R3four_W1_W2_v3": {
+      "original7": [
+        {
+          "criterion": 1,
+          "references": [
+            {
+              "function": "Inspect-Record",
+              "line": 1543
+            },
+            {
+              "function": "Run-Red",
+              "line": 1623
+            },
+            {
+              "function": "Confirm-PhaseZero",
+              "line": 1631
+            }
+          ]
+        },
+        {
+          "criterion": 2,
+          "references": [
+            {
+              "function": "Fetch",
+              "line": 713
+            },
+            {
+              "function": "Check-Sample",
+              "line": 1037
+            },
+            {
+              "function": "Check-Health",
+              "line": 1019
+            },
+            {
+              "function": "Check-Refusal",
+              "line": 942
+            },
+            {
+              "function": "Collect-Hosts",
+              "line": 1088
+            },
+            {
+              "function": "Collect-Tests",
+              "line": 1232
+            },
+            {
+              "function": "Collect-Pair",
+              "line": 1142
+            },
+            {
+              "function": "Collect",
+              "line": 1660
+            }
+          ]
+        },
+        {
+          "criterion": 3,
+          "references": [
+            {
+              "function": "Listener-Proof",
+              "line": 627
+            },
+            {
+              "function": "Check-Listener",
+              "line": 639
+            },
+            {
+              "function": "Fetch",
+              "line": 713
+            },
+            {
+              "function": "Check-Observation",
+              "line": 1441
+            }
+          ]
+        },
+        {
+          "criterion": 4,
+          "references": [
+            {
+              "function": "Canonical-CollectArgv",
+              "line": 1346
+            },
+            {
+              "function": "Check-RunnerInvocation",
+              "line": 1352
+            },
+            {
+              "function": "Check-TestCommands",
+              "line": 1367
+            },
+            {
+              "function": "Check-Session",
+              "line": 1395
+            },
+            {
+              "function": "Inspect-Record",
+              "line": 1543
+            },
+            {
+              "function": "Confirm-PhaseZero",
+              "line": 1631
+            }
+          ]
+        },
+        {
+          "criterion": 5,
+          "references": [
+            {
+              "function": "Full",
+              "line": 117
+            },
+            {
+              "function": "PlainPath",
+              "line": 128
+            },
+            {
+              "function": "Outside",
+              "line": 145
+            },
+            {
+              "function": "Check-Inputs",
+              "line": 149
+            },
+            {
+              "function": "New-PathGuard",
+              "line": 140
+            },
+            {
+              "function": "Private-RunPath",
+              "line": 850
+            },
+            {
+              "function": "New-PrivateRun",
+              "line": 854
+            }
+          ]
+        },
+        {
+          "criterion": 6,
+          "references": [
+            {
+              "function": "Check-Leak",
+              "line": 257
+            },
+            {
+              "function": "Check-AcSurface",
+              "line": 937
+            },
+            {
+              "function": "Check-DevLog",
+              "line": 1326
+            },
+            {
+              "function": "Check-SentinelHashes",
+              "line": 1331
+            },
+            {
+              "function": "Check-Refusal",
+              "line": 942
+            }
+          ]
+        },
+        {
+          "criterion": 7,
+          "references": [
+            {
+              "function": "Check-PidNegative",
+              "line": 667
+            },
+            {
+              "function": "Check-Listener",
+              "line": 639
+            },
+            {
+              "function": "Run-Negative",
+              "line": 1585
+            },
+            {
+              "function": "Red-Expectation",
+              "line": 1612
+            }
+          ]
+        }
+      ],
+      "R2five": [
+        {
+          "binding": 1,
+          "references": [
+            {
+              "function": "Finish-Child",
+              "line": 520
+            },
+            {
+              "function": "Listener-Proof",
+              "line": 627
+            },
+            {
+              "function": "Check-NormalStop",
+              "line": 780
+            },
+            {
+              "function": "Check-Observation",
+              "line": 1441
+            }
+          ]
+        },
+        {
+          "binding": 2,
+          "references": [
+            {
+              "function": "Stop-Proof",
+              "line": 105
+            },
+            {
+              "function": "Remember-Error",
+              "line": 744
+            },
+            {
+              "function": "Finish-Child",
+              "line": 520
+            },
+            {
+              "function": "Add-Cleanup",
+              "line": 759
+            },
+            {
+              "function": "Throw-Cleanup",
+              "line": 762
+            },
+            {
+              "function": "Close-Case",
+              "line": 766
+            },
+            {
+              "function": "Collect",
+              "line": 1660
+            }
+          ]
+        },
+        {
+          "binding": 3,
+          "references": [
+            {
+              "function": "Start-HostCase",
+              "line": 684
+            },
+            {
+              "function": "Check-HostCwd",
+              "line": 804
+            },
+            {
+              "function": "Gateway-Source",
+              "line": 809
+            },
+            {
+              "function": "Check-GatewaySource",
+              "line": 819
+            },
+            {
+              "function": "Check-Routes",
+              "line": 1299
+            },
+            {
+              "function": "Check-Session",
+              "line": 1395
+            }
+          ]
+        },
+        {
+          "binding": 4,
+          "references": [
+            {
+              "function": "Collect-Hosts",
+              "line": 1088
+            },
+            {
+              "function": "Refusal-ScanClass",
+              "line": 967
+            },
+            {
+              "function": "Check-RefusalScans",
+              "line": 972
+            },
+            {
+              "function": "Check-Refusal",
+              "line": 942
+            }
+          ]
+        },
+        {
+          "binding": 5,
+          "references": [
+            {
+              "function": "Start-HostCase",
+              "line": 684
+            },
+            {
+              "function": "Finish-Child",
+              "line": 520
+            },
+            {
+              "function": "Check-BadReference",
+              "line": 998
+            },
+            {
+              "function": "Check-Refusal",
+              "line": 942
+            }
+          ]
+        }
+      ],
+      "R3": [
+        {
+          "binding": 1,
+          "acquisition": [
+            {
+              "function": "Initialize-ChildEnvironment",
+              "line": 313
+            },
+            {
+              "function": "Start-Child",
+              "line": 457
+            }
+          ],
+          "persist": "childEnvironment and processes[tag].environment; native JSON environment",
+          "offline": [
+            {
+              "function": "Check-ChildEnvironment",
+              "line": 338
+            },
+            {
+              "function": "Check-NativeFolders",
+              "line": 391
+            },
+            {
+              "function": "Check-Session",
+              "line": 1395
+            }
+          ]
+        },
+        {
+          "binding": 2,
+          "acquisition": [
+            {
+              "function": "New-PrivateRun",
+              "line": 854
+            },
+            {
+              "function": "Initialize-ChildEnvironment",
+              "line": 313
+            }
+          ],
+          "persist": "childEnvironment LOCALAPPDATA/APPDATA and remaining five private roots; native actual environment/path",
+          "offline": [
+            {
+              "function": "Check-ChildEnvironment",
+              "line": 338
+            },
+            {
+              "function": "Check-NativeFolders",
+              "line": 391
+            },
+            {
+              "function": "Check-Session",
+              "line": 1395
+            }
+          ]
+        },
+        {
+          "binding": 3,
+          "acquisition": [
+            {
+              "function": "Native-FolderProgram",
+              "line": 359
+            },
+            {
+              "function": "Native-FolderArgv",
+              "line": 385
+            },
+            {
+              "function": "Collect-NativeFolders",
+              "line": 449
+            },
+            {
+              "function": "Start-Child",
+              "line": 457
+            },
+            {
+              "function": "Finish-Child",
+              "line": 520
+            }
+          ],
+          "persist": "native_folders PID/parent/time/image/cwd/argv/env; both full stream FileStamps; nativeFolders JSON",
+          "offline": [
+            {
+              "function": "Check-NativeFolders",
+              "line": 391
+            },
+            {
+              "function": "Check-Session",
+              "line": 1395
+            },
+            {
+              "function": "Check-Observation",
+              "line": 1441
+            }
+          ]
+        },
+        {
+          "binding": 4,
+          "acquisition": [
+            {
+              "function": "Collect-NativeFolders",
+              "line": 449
+            },
+            {
+              "function": "Start-Child",
+              "line": 457
+            },
+            {
+              "function": "Finish-Child",
+              "line": 520
+            }
+          ],
+          "persist": "Live-Document; Collect evidence-index/attempt-index fields; raw original streams",
+          "offline": [
+            {
+              "function": "Check-NativeFolders",
+              "line": 391
+            },
+            {
+              "function": "Check-Session",
+              "line": 1395
+            },
+            {
+              "function": "Check-Observation",
+              "line": 1441
+            },
+            {
+              "function": "Inspect-Record",
+              "line": 1543
+            }
+          ]
+        }
+      ],
+      "W1": [
+        {
+          "function": "Finish-Child",
+          "line": 520
+        },
+        {
+          "function": "Check-NormalStop",
+          "line": 780
+        }
+      ],
+      "W2": [
+        {
+          "function": "Stop-Proof",
+          "line": 105
+        },
+        {
+          "function": "Remember-Error",
+          "line": 744
+        },
+        {
+          "function": "Finish-Child",
+          "line": 520
+        },
+        {
+          "function": "Collect",
+          "line": 1660
+        }
+      ],
+      "v3": [
+        {
+          "function": "Check-Sources",
+          "line": 209
+        },
+        {
+          "function": "Check-Workspace",
+          "line": 234
+        },
+        {
+          "function": "Make-Builds",
+          "line": 828
+        },
+        {
+          "function": "Collect-Hosts",
+          "line": 1088
+        },
+        {
+          "function": "Collect-Tests",
+          "line": 1232
+        },
+        {
+          "function": "Read-Trx",
+          "line": 1182
+        },
+        {
+          "function": "Compare-Trx",
+          "line": 1228
+        },
+        {
+          "function": "Check-TestCommands",
+          "line": 1367
+        },
+        {
+          "function": "Check-Routes",
+          "line": 1299
+        },
+        {
+          "function": "Collect-Pair",
+          "line": 1142
+        },
+        {
+          "function": "Check-Observation",
+          "line": 1441
+        },
+        {
+          "function": "Inspect-Record",
+          "line": 1543
+        },
+        {
+          "function": "Confirm-PhaseZero",
+          "line": 1631
+        },
+        {
+          "function": "Collect",
+          "line": 1660
+        }
+      ]
+    },
+    "source_closed_historical_HIGH": {
+      "historical_severity": "HIGH",
+      "cause": "PowerShell Codes/codes casefold variable shadow caused parsed observed list to become its own expected list",
+      "closure": "distinct parsedobservedDependencyCodes and explicit script:Codes fixed canonical expected at73",
+      "dynamic_validation_performed_by_reviewer": false,
+      "live_paths": "Collect→Collect-Hosts→Finish-Child→Check-Refusal for2b/6b",
+      "offline_paths": "Inspect-Record→Check-Observation→Check-Refusal for2b/6b"
+    },
+    "independent_extent_checks": [
+      {
+        "name": "Stop-Proof",
+        "start": 105,
+        "end": 113,
+        "parser_extent_sha256": "b495ff6db52e2c19e562db7eb14e6e31c46b00810370d1ec7e07ec75a240ddf5",
+        "reviewer_sha256": "b495ff6db52e2c19e562db7eb14e6e31c46b00810370d1ec7e07ec75a240ddf5",
+        "parser_matches": true,
+        "parent_sha256": "b495ff6db52e2c19e562db7eb14e6e31c46b00810370d1ec7e07ec75a240ddf5",
+        "parent_equal": true
+      },
+      {
+        "name": "Need",
+        "start": 114,
+        "end": 116,
+        "parser_extent_sha256": "3580c2aad70c04189590126b60cc2c52bbd430b112bb52a886d59ca9c0750992",
+        "reviewer_sha256": "3580c2aad70c04189590126b60cc2c52bbd430b112bb52a886d59ca9c0750992",
+        "parser_matches": true,
+        "parent_sha256": "3580c2aad70c04189590126b60cc2c52bbd430b112bb52a886d59ca9c0750992",
+        "parent_equal": true
+      },
+      {
+        "name": "Full",
+        "start": 117,
+        "end": 124,
+        "parser_extent_sha256": "b3d8894d001b176213d3aae75f51148daf9bb93f180601bd9abbb08a1400e992",
+        "reviewer_sha256": "b3d8894d001b176213d3aae75f51148daf9bb93f180601bd9abbb08a1400e992",
+        "parser_matches": true,
+        "parent_sha256": "b3d8894d001b176213d3aae75f51148daf9bb93f180601bd9abbb08a1400e992",
+        "parent_equal": true
+      },
+      {
+        "name": "Below",
+        "start": 125,
+        "end": 127,
+        "parser_extent_sha256": "aab4435df269d50c3afa409cd5333ed421e397b1daee3a7b0a2eab98cc8f66c4",
+        "reviewer_sha256": "aab4435df269d50c3afa409cd5333ed421e397b1daee3a7b0a2eab98cc8f66c4",
+        "parser_matches": true,
+        "parent_sha256": "aab4435df269d50c3afa409cd5333ed421e397b1daee3a7b0a2eab98cc8f66c4",
+        "parent_equal": true
+      },
+      {
+        "name": "PlainPath",
+        "start": 128,
+        "end": 136,
+        "parser_extent_sha256": "c15e05ce738729adbdb97517eb690706da99742132e02b0bd74744b363449828",
+        "reviewer_sha256": "c15e05ce738729adbdb97517eb690706da99742132e02b0bd74744b363449828",
+        "parser_matches": true,
+        "parent_sha256": "c15e05ce738729adbdb97517eb690706da99742132e02b0bd74744b363449828",
+        "parent_equal": true
+      },
+      {
+        "name": "Overlaps",
+        "start": 137,
+        "end": 139,
+        "parser_extent_sha256": "b055b3dd5b8e41f1b780b742d651c872fe8f8fb19ae94ca197c3e40d61dc6495",
+        "reviewer_sha256": "b055b3dd5b8e41f1b780b742d651c872fe8f8fb19ae94ca197c3e40d61dc6495",
+        "parser_matches": true,
+        "parent_sha256": "b055b3dd5b8e41f1b780b742d651c872fe8f8fb19ae94ca197c3e40d61dc6495",
+        "parent_equal": true
+      },
+      {
+        "name": "New-PathGuard",
+        "start": 140,
+        "end": 144,
+        "parser_extent_sha256": "49d3acd2a578f49a9f5d6c722dc518df82015838fd7c157d683ca02246bfb165",
+        "reviewer_sha256": "49d3acd2a578f49a9f5d6c722dc518df82015838fd7c157d683ca02246bfb165",
+        "parser_matches": true,
+        "parent_sha256": "49d3acd2a578f49a9f5d6c722dc518df82015838fd7c157d683ca02246bfb165",
+        "parent_equal": true
+      },
+      {
+        "name": "Outside",
+        "start": 145,
+        "end": 148,
+        "parser_extent_sha256": "a5c8d1e8ef7996f0d08864771028f90ba8ff3b9801bbbf83591efd7b3c280612",
+        "reviewer_sha256": "a5c8d1e8ef7996f0d08864771028f90ba8ff3b9801bbbf83591efd7b3c280612",
+        "parser_matches": true,
+        "parent_sha256": "a5c8d1e8ef7996f0d08864771028f90ba8ff3b9801bbbf83591efd7b3c280612",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-Inputs",
+        "start": 149,
+        "end": 175,
+        "parser_extent_sha256": "6efba9beee4fd614750cedf69e58bcfb300af5a8046d299d8d98c304ed1d702a",
+        "reviewer_sha256": "6efba9beee4fd614750cedf69e58bcfb300af5a8046d299d8d98c304ed1d702a",
+        "parser_matches": true,
+        "parent_sha256": "6efba9beee4fd614750cedf69e58bcfb300af5a8046d299d8d98c304ed1d702a",
+        "parent_equal": true
+      },
+      {
+        "name": "Digest",
+        "start": 176,
+        "end": 176,
+        "parser_extent_sha256": "268ddc79f3f86bed33b17857cfd5d95d56293dd5fbaf9e4c1dcd067b5d338926",
+        "reviewer_sha256": "268ddc79f3f86bed33b17857cfd5d95d56293dd5fbaf9e4c1dcd067b5d338926",
+        "parser_matches": true,
+        "parent_sha256": "268ddc79f3f86bed33b17857cfd5d95d56293dd5fbaf9e4c1dcd067b5d338926",
+        "parent_equal": true
+      },
+      {
+        "name": "BytesHash",
+        "start": 177,
+        "end": 177,
+        "parser_extent_sha256": "e480c64c7965b6961a274bcf972543c42bc4f06849c5f5f467ab4f5d651b0293",
+        "reviewer_sha256": "e480c64c7965b6961a274bcf972543c42bc4f06849c5f5f467ab4f5d651b0293",
+        "parser_matches": true,
+        "parent_sha256": "e480c64c7965b6961a274bcf972543c42bc4f06849c5f5f467ab4f5d651b0293",
+        "parent_equal": true
+      },
+      {
+        "name": "Utc",
+        "start": 178,
+        "end": 178,
+        "parser_extent_sha256": "e064fd6c31e8191e9cc7c1c411f6269ab3d0a8d81188c6dfed4ebcf0bf67ca54",
+        "reviewer_sha256": "e064fd6c31e8191e9cc7c1c411f6269ab3d0a8d81188c6dfed4ebcf0bf67ca54",
+        "parser_matches": true,
+        "parent_sha256": "e064fd6c31e8191e9cc7c1c411f6269ab3d0a8d81188c6dfed4ebcf0bf67ca54",
+        "parent_equal": true
+      },
+      {
+        "name": "JsonFile",
+        "start": 179,
+        "end": 182,
+        "parser_extent_sha256": "0cb719b0f6a28e7e9497f396402b5ae5b184393272a0e1e838a1b9887c02d50f",
+        "reviewer_sha256": "0cb719b0f6a28e7e9497f396402b5ae5b184393272a0e1e838a1b9887c02d50f",
+        "parser_matches": true,
+        "parent_sha256": "0cb719b0f6a28e7e9497f396402b5ae5b184393272a0e1e838a1b9887c02d50f",
+        "parent_equal": true
+      },
+      {
+        "name": "PutJson",
+        "start": 183,
+        "end": 188,
+        "parser_extent_sha256": "75166912a885f641af1386c069e53c0b60bb18d794dbd2dba1e78fc939098e81",
+        "reviewer_sha256": "75166912a885f641af1386c069e53c0b60bb18d794dbd2dba1e78fc939098e81",
+        "parser_matches": true,
+        "parent_sha256": "75166912a885f641af1386c069e53c0b60bb18d794dbd2dba1e78fc939098e81",
+        "parent_equal": true
+      },
+      {
+        "name": "Git",
+        "start": 189,
+        "end": 194,
+        "parser_extent_sha256": "99ac31e5399fda07c32420be4456163ccc4fbc30b709fae48b1711060e31a581",
+        "reviewer_sha256": "99ac31e5399fda07c32420be4456163ccc4fbc30b709fae48b1711060e31a581",
+        "parser_matches": true,
+        "parent_sha256": "99ac31e5399fda07c32420be4456163ccc4fbc30b709fae48b1711060e31a581",
+        "parent_equal": true
+      },
+      {
+        "name": "GitBlobDigest",
+        "start": 195,
+        "end": 208,
+        "parser_extent_sha256": "536712bbe31842c3c97c96537e0c42818da16f5b0623868ebe0d78b0b77e8551",
+        "reviewer_sha256": "536712bbe31842c3c97c96537e0c42818da16f5b0623868ebe0d78b0b77e8551",
+        "parser_matches": true,
+        "parent_sha256": "536712bbe31842c3c97c96537e0c42818da16f5b0623868ebe0d78b0b77e8551",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-Sources",
+        "start": 209,
+        "end": 233,
+        "parser_extent_sha256": "9a0bce537effb48a2e6969adf0f7ad9aaecd8c4fce97f6a792b1cc757dda56f6",
+        "reviewer_sha256": "9a0bce537effb48a2e6969adf0f7ad9aaecd8c4fce97f6a792b1cc757dda56f6",
+        "parser_matches": true,
+        "parent_sha256": "9a0bce537effb48a2e6969adf0f7ad9aaecd8c4fce97f6a792b1cc757dda56f6",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-Workspace",
+        "start": 234,
+        "end": 247,
+        "parser_extent_sha256": "92c4112f47540a9aaec26a4bda0f027783b87d9ae55522497957881a84242f29",
+        "reviewer_sha256": "92c4112f47540a9aaec26a4bda0f027783b87d9ae55522497957881a84242f29",
+        "parser_matches": true,
+        "parent_sha256": "92c4112f47540a9aaec26a4bda0f027783b87d9ae55522497957881a84242f29",
+        "parent_equal": true
+      },
+      {
+        "name": "FileStamp",
+        "start": 248,
+        "end": 252,
+        "parser_extent_sha256": "2cb3ac73ffb4e4c607d21c4d550bd0be78b8c19a46343fcecb511ec17b61ffb8",
+        "reviewer_sha256": "2cb3ac73ffb4e4c607d21c4d550bd0be78b8c19a46343fcecb511ec17b61ffb8",
+        "parser_matches": true,
+        "parent_sha256": "2cb3ac73ffb4e4c607d21c4d550bd0be78b8c19a46343fcecb511ec17b61ffb8",
+        "parent_equal": true
+      },
+      {
+        "name": "AssertStamp",
+        "start": 253,
+        "end": 256,
+        "parser_extent_sha256": "3ea7366a2e90892092859f4f71721b235a5cae39eda34b6d42229626b27ad0e1",
+        "reviewer_sha256": "3ea7366a2e90892092859f4f71721b235a5cae39eda34b6d42229626b27ad0e1",
+        "parser_matches": true,
+        "parent_sha256": "3ea7366a2e90892092859f4f71721b235a5cae39eda34b6d42229626b27ad0e1",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-Leak",
+        "start": 257,
+        "end": 264,
+        "parser_extent_sha256": "dcc9a062f014069c5aa5e13abe80f8ab91424960cf9ede3bef1a0d94274fb6cc",
+        "reviewer_sha256": "dcc9a062f014069c5aa5e13abe80f8ab91424960cf9ede3bef1a0d94274fb6cc",
+        "parser_matches": true,
+        "parent_sha256": "dcc9a062f014069c5aa5e13abe80f8ab91424960cf9ede3bef1a0d94274fb6cc",
+        "parent_equal": true
+      },
+      {
+        "name": "Initialize-HandleReader",
+        "start": 268,
+        "end": 312,
+        "parser_extent_sha256": "4ef67ad939c009d9783dcdd9ed8102fad2ca380bb8030c5a2c2ca751d1e22956",
+        "reviewer_sha256": "4ef67ad939c009d9783dcdd9ed8102fad2ca380bb8030c5a2c2ca751d1e22956",
+        "parser_matches": true,
+        "parent_sha256": "4ef67ad939c009d9783dcdd9ed8102fad2ca380bb8030c5a2c2ca751d1e22956",
+        "parent_equal": true
+      },
+      {
+        "name": "Initialize-ChildEnvironment",
+        "start": 313,
+        "end": 337,
+        "parser_extent_sha256": "b9cc28ec76093d9b65ce313f87b082b36c07d65bd94503f6d8efdb31af46f4d9",
+        "reviewer_sha256": "b9cc28ec76093d9b65ce313f87b082b36c07d65bd94503f6d8efdb31af46f4d9",
+        "parser_matches": true,
+        "parent_sha256": "b9cc28ec76093d9b65ce313f87b082b36c07d65bd94503f6d8efdb31af46f4d9",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-ChildEnvironment",
+        "start": 338,
+        "end": 358,
+        "parser_extent_sha256": "9b65f5afb189e8cdbdce935dcfd09591aa8fb71a79e5fdc7ce97a9c500c62aed",
+        "reviewer_sha256": "9b65f5afb189e8cdbdce935dcfd09591aa8fb71a79e5fdc7ce97a9c500c62aed",
+        "parser_matches": true,
+        "parent_sha256": "9b65f5afb189e8cdbdce935dcfd09591aa8fb71a79e5fdc7ce97a9c500c62aed",
+        "parent_equal": true
+      },
+      {
+        "name": "Native-FolderProgram",
+        "start": 359,
+        "end": 384,
+        "parser_extent_sha256": "348b5da35814296a0b3b9b3d23f1459d37928d01c659630c0cffba5d815736e1",
+        "reviewer_sha256": "348b5da35814296a0b3b9b3d23f1459d37928d01c659630c0cffba5d815736e1",
+        "parser_matches": true,
+        "parent_sha256": "348b5da35814296a0b3b9b3d23f1459d37928d01c659630c0cffba5d815736e1",
+        "parent_equal": true
+      },
+      {
+        "name": "Native-FolderArgv",
+        "start": 385,
+        "end": 385,
+        "parser_extent_sha256": "7f63f243921bfcf20218adc092b3bfb527fdbb8cd51ebed73f90e36d5f3e0aca",
+        "reviewer_sha256": "7f63f243921bfcf20218adc092b3bfb527fdbb8cd51ebed73f90e36d5f3e0aca",
+        "parser_matches": true,
+        "parent_sha256": "7f63f243921bfcf20218adc092b3bfb527fdbb8cd51ebed73f90e36d5f3e0aca",
+        "parent_equal": true
+      },
+      {
+        "name": "Native-ObjectMembers",
+        "start": 386,
+        "end": 390,
+        "parser_extent_sha256": "ecf8ea8c9dbefad8a79ed81fa3d6d6a55bbf73bbe02b129480ca4ad0a241a671",
+        "reviewer_sha256": "ecf8ea8c9dbefad8a79ed81fa3d6d6a55bbf73bbe02b129480ca4ad0a241a671",
+        "parser_matches": true,
+        "parent_sha256": "ecf8ea8c9dbefad8a79ed81fa3d6d6a55bbf73bbe02b129480ca4ad0a241a671",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-NativeFolders",
+        "start": 391,
+        "end": 448,
+        "parser_extent_sha256": "1944401d96adecd47b170c0580eef14dd863fcb710a1cf667f9507ca6765e392",
+        "reviewer_sha256": "1944401d96adecd47b170c0580eef14dd863fcb710a1cf667f9507ca6765e392",
+        "parser_matches": true,
+        "parent_sha256": "1944401d96adecd47b170c0580eef14dd863fcb710a1cf667f9507ca6765e392",
+        "parent_equal": true
+      },
+      {
+        "name": "Collect-NativeFolders",
+        "start": 449,
+        "end": 456,
+        "parser_extent_sha256": "8069d937a5bdab41c0d90210bca64b7d582a84bed1fe9c81c1ac7d41819404e0",
+        "reviewer_sha256": "8069d937a5bdab41c0d90210bca64b7d582a84bed1fe9c81c1ac7d41819404e0",
+        "parser_matches": true,
+        "parent_sha256": "8069d937a5bdab41c0d90210bca64b7d582a84bed1fe9c81c1ac7d41819404e0",
+        "parent_equal": true
+      },
+      {
+        "name": "Start-Child",
+        "start": 457,
+        "end": 519,
+        "parser_extent_sha256": "c45c40ae0cd31b23a5c9791ebb612be7fcb17d572ae8ffc5885f7529e88a1856",
+        "reviewer_sha256": "c45c40ae0cd31b23a5c9791ebb612be7fcb17d572ae8ffc5885f7529e88a1856",
+        "parser_matches": true,
+        "parent_sha256": "c45c40ae0cd31b23a5c9791ebb612be7fcb17d572ae8ffc5885f7529e88a1856",
+        "parent_equal": true
+      },
+      {
+        "name": "Finish-Child",
+        "start": 520,
+        "end": 607,
+        "parser_extent_sha256": "e2413efc2a044c206249bdd2a6a07f56e578edf37ba6a1cdb531ce579d3af800",
+        "reviewer_sha256": "e2413efc2a044c206249bdd2a6a07f56e578edf37ba6a1cdb531ce579d3af800",
+        "parser_matches": true,
+        "parent_sha256": "e2413efc2a044c206249bdd2a6a07f56e578edf37ba6a1cdb531ce579d3af800",
+        "parent_equal": true
+      },
+      {
+        "name": "Run-Tool",
+        "start": 608,
+        "end": 614,
+        "parser_extent_sha256": "d8f63a9c1cd2f35762c531cfd7d7d2000d81fc0775f81f9123c7aae26ec913cd",
+        "reviewer_sha256": "d8f63a9c1cd2f35762c531cfd7d7d2000d81fc0775f81f9123c7aae26ec913cd",
+        "parser_matches": true,
+        "parent_sha256": "d8f63a9c1cd2f35762c531cfd7d7d2000d81fc0775f81f9123c7aae26ec913cd",
+        "parent_equal": true
+      },
+      {
+        "name": "Listeners",
+        "start": 615,
+        "end": 623,
+        "parser_extent_sha256": "bf2d14916a251259b6f548eaf0a35eda1103de03df95d8a793ddc9221d0dc1ae",
+        "reviewer_sha256": "bf2d14916a251259b6f548eaf0a35eda1103de03df95d8a793ddc9221d0dc1ae",
+        "parser_matches": true,
+        "parent_sha256": "bf2d14916a251259b6f548eaf0a35eda1103de03df95d8a793ddc9221d0dc1ae",
+        "parent_equal": true
+      },
+      {
+        "name": "Free-Ports",
+        "start": 624,
+        "end": 626,
+        "parser_extent_sha256": "2b0946e827211745b21aeb9e5e55039cd84c1e1527ae7db6c7e05df6b5faf142",
+        "reviewer_sha256": "2b0946e827211745b21aeb9e5e55039cd84c1e1527ae7db6c7e05df6b5faf142",
+        "parser_matches": true,
+        "parent_sha256": "2b0946e827211745b21aeb9e5e55039cd84c1e1527ae7db6c7e05df6b5faf142",
+        "parent_equal": true
+      },
+      {
+        "name": "Listener-Proof",
+        "start": 627,
+        "end": 638,
+        "parser_extent_sha256": "d48176250e97d9ebde221a8e0fc3d037c5bf5f29c799abed13410b05384cc70f",
+        "reviewer_sha256": "d48176250e97d9ebde221a8e0fc3d037c5bf5f29c799abed13410b05384cc70f",
+        "parser_matches": true,
+        "parent_sha256": "d48176250e97d9ebde221a8e0fc3d037c5bf5f29c799abed13410b05384cc70f",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-Listener",
+        "start": 639,
+        "end": 666,
+        "parser_extent_sha256": "cb63fe6398ec2a871df3050b8710a7fba8d5af9260d02f22e3cec7d099d13cdd",
+        "reviewer_sha256": "cb63fe6398ec2a871df3050b8710a7fba8d5af9260d02f22e3cec7d099d13cdd",
+        "parser_matches": true,
+        "parent_sha256": "cb63fe6398ec2a871df3050b8710a7fba8d5af9260d02f22e3cec7d099d13cdd",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-PidNegative",
+        "start": 667,
+        "end": 683,
+        "parser_extent_sha256": "dd38d5af4f71c9514663660fb93bea4bcdf1659aaa5525a2cd282cf003a1e86d",
+        "reviewer_sha256": "dd38d5af4f71c9514663660fb93bea4bcdf1659aaa5525a2cd282cf003a1e86d",
+        "parser_matches": true,
+        "parent_sha256": "dd38d5af4f71c9514663660fb93bea4bcdf1659aaa5525a2cd282cf003a1e86d",
+        "parent_equal": true
+      },
+      {
+        "name": "Start-HostCase",
+        "start": 684,
+        "end": 702,
+        "parser_extent_sha256": "c7a0ceb79c55aa6cca6b5cd5f612777187f40818e24b5f6ddd4f4fabcf22c06b",
+        "reviewer_sha256": "c7a0ceb79c55aa6cca6b5cd5f612777187f40818e24b5f6ddd4f4fabcf22c06b",
+        "parser_matches": true,
+        "parent_sha256": "c7a0ceb79c55aa6cca6b5cd5f612777187f40818e24b5f6ddd4f4fabcf22c06b",
+        "parent_equal": true
+      },
+      {
+        "name": "Wait-Endpoint",
+        "start": 703,
+        "end": 712,
+        "parser_extent_sha256": "b98efc18bc35d97080ee6f47932e878d96b3392212615ba4b198567e9332a992",
+        "reviewer_sha256": "b98efc18bc35d97080ee6f47932e878d96b3392212615ba4b198567e9332a992",
+        "parser_matches": true,
+        "parent_sha256": "b98efc18bc35d97080ee6f47932e878d96b3392212615ba4b198567e9332a992",
+        "parent_equal": true
+      },
+      {
+        "name": "Fetch",
+        "start": 713,
+        "end": 740,
+        "parser_extent_sha256": "2243ff3eaf8e318a5ce508403fa627c53a1a5f4f9d6682780b78c69ef158660e",
+        "reviewer_sha256": "2243ff3eaf8e318a5ce508403fa627c53a1a5f4f9d6682780b78c69ef158660e",
+        "parser_matches": true,
+        "parent_sha256": "2243ff3eaf8e318a5ce508403fa627c53a1a5f4f9d6682780b78c69ef158660e",
+        "parent_equal": true
+      },
+      {
+        "name": "Stop-Live",
+        "start": 741,
+        "end": 743,
+        "parser_extent_sha256": "94fb8cad67dc691864efdd1090008f5a1effab08e89675b103f328efac7a0db4",
+        "reviewer_sha256": "94fb8cad67dc691864efdd1090008f5a1effab08e89675b103f328efac7a0db4",
+        "parser_matches": true,
+        "parent_sha256": "94fb8cad67dc691864efdd1090008f5a1effab08e89675b103f328efac7a0db4",
+        "parent_equal": true
+      },
+      {
+        "name": "Remember-Error",
+        "start": 744,
+        "end": 758,
+        "parser_extent_sha256": "ade5dc83f90eafa8bd73b40990f5edaa1455ebeb2121b684f93b4d8f2ed470b1",
+        "reviewer_sha256": "ade5dc83f90eafa8bd73b40990f5edaa1455ebeb2121b684f93b4d8f2ed470b1",
+        "parser_matches": true,
+        "parent_sha256": "ade5dc83f90eafa8bd73b40990f5edaa1455ebeb2121b684f93b4d8f2ed470b1",
+        "parent_equal": true
+      },
+      {
+        "name": "Add-Cleanup",
+        "start": 759,
+        "end": 761,
+        "parser_extent_sha256": "d5b12b4f660ba37b3bb052f06580851c6d168a7edaceff7a67e41aecda835fda",
+        "reviewer_sha256": "d5b12b4f660ba37b3bb052f06580851c6d168a7edaceff7a67e41aecda835fda",
+        "parser_matches": true,
+        "parent_sha256": "d5b12b4f660ba37b3bb052f06580851c6d168a7edaceff7a67e41aecda835fda",
+        "parent_equal": true
+      },
+      {
+        "name": "Throw-Cleanup",
+        "start": 762,
+        "end": 765,
+        "parser_extent_sha256": "0ce7883fac2f4c83833c5c29d435c4cc9c4f9819db967f936baa19065f360eca",
+        "reviewer_sha256": "0ce7883fac2f4c83833c5c29d435c4cc9c4f9819db967f936baa19065f360eca",
+        "parser_matches": true,
+        "parent_sha256": "0ce7883fac2f4c83833c5c29d435c4cc9c4f9819db967f936baa19065f360eca",
+        "parent_equal": true
+      },
+      {
+        "name": "Close-Case",
+        "start": 766,
+        "end": 779,
+        "parser_extent_sha256": "d2aebe6e355bb5a60d1208f0ccb21df5c4032d1e467b76c7af35dc8a278a2cb5",
+        "reviewer_sha256": "d2aebe6e355bb5a60d1208f0ccb21df5c4032d1e467b76c7af35dc8a278a2cb5",
+        "parser_matches": true,
+        "parent_sha256": "d2aebe6e355bb5a60d1208f0ccb21df5c4032d1e467b76c7af35dc8a278a2cb5",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-NormalStop",
+        "start": 780,
+        "end": 803,
+        "parser_extent_sha256": "4d8038614bead78c193148208a65423b7182f2de0662d0257abd214354a70530",
+        "reviewer_sha256": "4d8038614bead78c193148208a65423b7182f2de0662d0257abd214354a70530",
+        "parser_matches": true,
+        "parent_sha256": "4d8038614bead78c193148208a65423b7182f2de0662d0257abd214354a70530",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-HostCwd",
+        "start": 804,
+        "end": 808,
+        "parser_extent_sha256": "7cd282245856538804dd0aa84458b0861fdbac7a63bdd2e4a47056a0afc40582",
+        "reviewer_sha256": "7cd282245856538804dd0aa84458b0861fdbac7a63bdd2e4a47056a0afc40582",
+        "parser_matches": true,
+        "parent_sha256": "7cd282245856538804dd0aa84458b0861fdbac7a63bdd2e4a47056a0afc40582",
+        "parent_equal": true
+      },
+      {
+        "name": "Gateway-Source",
+        "start": 809,
+        "end": 818,
+        "parser_extent_sha256": "2803deb7ed6bad398e209a20c4e1d604c0ce842106b1496378136aa4d9061285",
+        "reviewer_sha256": "2803deb7ed6bad398e209a20c4e1d604c0ce842106b1496378136aa4d9061285",
+        "parser_matches": true,
+        "parent_sha256": "2803deb7ed6bad398e209a20c4e1d604c0ce842106b1496378136aa4d9061285",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-GatewaySource",
+        "start": 819,
+        "end": 827,
+        "parser_extent_sha256": "5fe5a0c67eb4b51b1d62ddf0403f285af6208b4150885b68deb8202162dac68b",
+        "reviewer_sha256": "5fe5a0c67eb4b51b1d62ddf0403f285af6208b4150885b68deb8202162dac68b",
+        "parser_matches": true,
+        "parent_sha256": "5fe5a0c67eb4b51b1d62ddf0403f285af6208b4150885b68deb8202162dac68b",
+        "parent_equal": true
+      },
+      {
+        "name": "Make-Builds",
+        "start": 828,
+        "end": 849,
+        "parser_extent_sha256": "80d20d12a45cbad5615761b2b5996d56e049e052798dc70753721180908c1709",
+        "reviewer_sha256": "80d20d12a45cbad5615761b2b5996d56e049e052798dc70753721180908c1709",
+        "parser_matches": true,
+        "parent_sha256": "80d20d12a45cbad5615761b2b5996d56e049e052798dc70753721180908c1709",
+        "parent_equal": true
+      },
+      {
+        "name": "Private-RunPath",
+        "start": 850,
+        "end": 853,
+        "parser_extent_sha256": "0784e762f7fb35b5817c614ec576e6720b5d0067fe9e1ee03b3d6ae961a70fed",
+        "reviewer_sha256": "0784e762f7fb35b5817c614ec576e6720b5d0067fe9e1ee03b3d6ae961a70fed",
+        "parser_matches": true,
+        "parent_sha256": "0784e762f7fb35b5817c614ec576e6720b5d0067fe9e1ee03b3d6ae961a70fed",
+        "parent_equal": true
+      },
+      {
+        "name": "New-PrivateRun",
+        "start": 854,
+        "end": 869,
+        "parser_extent_sha256": "1eed47c0f5a1047c59925e3520f71ac75f09058d52a538acc5f4d94573c01fbb",
+        "reviewer_sha256": "1eed47c0f5a1047c59925e3520f71ac75f09058d52a538acc5f4d94573c01fbb",
+        "parser_matches": true,
+        "parent_sha256": "1eed47c0f5a1047c59925e3520f71ac75f09058d52a538acc5f4d94573c01fbb",
+        "parent_equal": true
+      },
+      {
+        "name": "Token",
+        "start": 871,
+        "end": 880,
+        "parser_extent_sha256": "99de2e06e140101c0661f5ce8d68bb6c5594e1d36b0cfa5bdf6a265762415f59",
+        "reviewer_sha256": "99de2e06e140101c0661f5ce8d68bb6c5594e1d36b0cfa5bdf6a265762415f59",
+        "parser_matches": true,
+        "parent_sha256": "99de2e06e140101c0661f5ce8d68bb6c5594e1d36b0cfa5bdf6a265762415f59",
+        "parent_equal": true
+      },
+      {
+        "name": "Base64Url",
+        "start": 872,
+        "end": 872,
+        "parser_extent_sha256": "221f025b280a129868b1f08943463826740bcfe319330641ba87e06f6c63caab",
+        "reviewer_sha256": "221f025b280a129868b1f08943463826740bcfe319330641ba87e06f6c63caab",
+        "parser_matches": true,
+        "parent_sha256": "221f025b280a129868b1f08943463826740bcfe319330641ba87e06f6c63caab",
+        "parent_equal": true
+      },
+      {
+        "name": "Session-Settings",
+        "start": 881,
+        "end": 897,
+        "parser_extent_sha256": "58328f30e7fd0b206854c5cbd8d1596173c957e8d6262c95d8b37d5148ced532",
+        "reviewer_sha256": "58328f30e7fd0b206854c5cbd8d1596173c957e8d6262c95d8b37d5148ced532",
+        "parser_matches": true,
+        "parent_sha256": "58328f30e7fd0b206854c5cbd8d1596173c957e8d6262c95d8b37d5148ced532",
+        "parent_equal": true
+      },
+      {
+        "name": "EnvFor",
+        "start": 898,
+        "end": 902,
+        "parser_extent_sha256": "0ca6e3e3b258f94ee4cda0fc32647796b1b716e2a1c9b5c1a7a835212676a4aa",
+        "reviewer_sha256": "0ca6e3e3b258f94ee4cda0fc32647796b1b716e2a1c9b5c1a7a835212676a4aa",
+        "parser_matches": true,
+        "parent_sha256": "0ca6e3e3b258f94ee4cda0fc32647796b1b716e2a1c9b5c1a7a835212676a4aa",
+        "parent_equal": true
+      },
+      {
+        "name": "Refusal-Specs",
+        "start": 903,
+        "end": 927,
+        "parser_extent_sha256": "9599496b2bae06d56ec7d42127d45f4411a897e8019a4b616ee122c063de8d9f",
+        "reviewer_sha256": "9599496b2bae06d56ec7d42127d45f4411a897e8019a4b616ee122c063de8d9f",
+        "parser_matches": true,
+        "parent_sha256": "9599496b2bae06d56ec7d42127d45f4411a897e8019a4b616ee122c063de8d9f",
+        "parent_equal": true
+      },
+      {
+        "name": "Live-Document",
+        "start": 928,
+        "end": 931,
+        "parser_extent_sha256": "fdbb36ad37ffba9d9283a844116064f5214a30cd22bb55351a58d9b8d8d61e89",
+        "reviewer_sha256": "fdbb36ad37ffba9d9283a844116064f5214a30cd22bb55351a58d9b8d8d61e89",
+        "parser_matches": true,
+        "parent_sha256": "fdbb36ad37ffba9d9283a844116064f5214a30cd22bb55351a58d9b8d8d61e89",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-EnvironmentProbe",
+        "start": 932,
+        "end": 936,
+        "parser_extent_sha256": "7be686347954e17617bd335878fef1c74716c43eb1697af94583bbe0a3d24048",
+        "reviewer_sha256": "7be686347954e17617bd335878fef1c74716c43eb1697af94583bbe0a3d24048",
+        "parser_matches": true,
+        "parent_sha256": "7be686347954e17617bd335878fef1c74716c43eb1697af94583bbe0a3d24048",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-AcSurface",
+        "start": 937,
+        "end": 941,
+        "parser_extent_sha256": "43cb9cc4f2c0c848177279225c3e5244edae034c0df7286c24e3c14ef8c7fb39",
+        "reviewer_sha256": "43cb9cc4f2c0c848177279225c3e5244edae034c0df7286c24e3c14ef8c7fb39",
+        "parser_matches": true,
+        "parent_sha256": "43cb9cc4f2c0c848177279225c3e5244edae034c0df7286c24e3c14ef8c7fb39",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-Refusal",
+        "start": 942,
+        "end": 966,
+        "parser_extent_sha256": "d51f0036664169bb1620615e21b94119d31987a900845aab049e5c3b03108436",
+        "reviewer_sha256": "d51f0036664169bb1620615e21b94119d31987a900845aab049e5c3b03108436",
+        "parser_matches": true,
+        "parent_sha256": "9ffe11acd30cff43e20533416fee522f040257333148592bbf791f62638a72f3",
+        "parent_equal": false
+      },
+      {
+        "name": "Refusal-ScanClass",
+        "start": 967,
+        "end": 971,
+        "parser_extent_sha256": "3ed041cd9d2623a7e798c9aa73985e7485631d19f922ba4f92a812612eebf708",
+        "reviewer_sha256": "3ed041cd9d2623a7e798c9aa73985e7485631d19f922ba4f92a812612eebf708",
+        "parser_matches": true,
+        "parent_sha256": "3ed041cd9d2623a7e798c9aa73985e7485631d19f922ba4f92a812612eebf708",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-RefusalScans",
+        "start": 972,
+        "end": 997,
+        "parser_extent_sha256": "31623a76f5dc57ee90ca2d9cd6f96b4e68288f552a97724745b9236ab9fbefb0",
+        "reviewer_sha256": "31623a76f5dc57ee90ca2d9cd6f96b4e68288f552a97724745b9236ab9fbefb0",
+        "parser_matches": true,
+        "parent_sha256": "31623a76f5dc57ee90ca2d9cd6f96b4e68288f552a97724745b9236ab9fbefb0",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-BadReference",
+        "start": 998,
+        "end": 1018,
+        "parser_extent_sha256": "2a82c09eb600c89ca060a17eea598c5a382a84c656c597bd21c83c5a8cfed5ab",
+        "reviewer_sha256": "2a82c09eb600c89ca060a17eea598c5a382a84c656c597bd21c83c5a8cfed5ab",
+        "parser_matches": true,
+        "parent_sha256": "2a82c09eb600c89ca060a17eea598c5a382a84c656c597bd21c83c5a8cfed5ab",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-Health",
+        "start": 1019,
+        "end": 1036,
+        "parser_extent_sha256": "410b82ad13fe3bdf2fb9a2722a972725007446ab805cdbf6e436ad99e88cea1d",
+        "reviewer_sha256": "410b82ad13fe3bdf2fb9a2722a972725007446ab805cdbf6e436ad99e88cea1d",
+        "parser_matches": true,
+        "parent_sha256": "410b82ad13fe3bdf2fb9a2722a972725007446ab805cdbf6e436ad99e88cea1d",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-Sample",
+        "start": 1037,
+        "end": 1087,
+        "parser_extent_sha256": "81f25ec4aee96d6f320fe928fafc108aa5bc382963f9a1c6b9add93164921ce2",
+        "reviewer_sha256": "81f25ec4aee96d6f320fe928fafc108aa5bc382963f9a1c6b9add93164921ce2",
+        "parser_matches": true,
+        "parent_sha256": "81f25ec4aee96d6f320fe928fafc108aa5bc382963f9a1c6b9add93164921ce2",
+        "parent_equal": true
+      },
+      {
+        "name": "Collect-Hosts",
+        "start": 1088,
+        "end": 1141,
+        "parser_extent_sha256": "4900d8e68c805c0a0bd57981acc03aa40fe08e3946e1010d40b0d36a54558da3",
+        "reviewer_sha256": "4900d8e68c805c0a0bd57981acc03aa40fe08e3946e1010d40b0d36a54558da3",
+        "parser_matches": true,
+        "parent_sha256": "4900d8e68c805c0a0bd57981acc03aa40fe08e3946e1010d40b0d36a54558da3",
+        "parent_equal": true
+      },
+      {
+        "name": "Collect-Pair",
+        "start": 1142,
+        "end": 1181,
+        "parser_extent_sha256": "6577e21b2ff53cb952fb144d41e3faa433f9c7832e891ba06c28fe59bcbb2a8b",
+        "reviewer_sha256": "6577e21b2ff53cb952fb144d41e3faa433f9c7832e891ba06c28fe59bcbb2a8b",
+        "parser_matches": true,
+        "parent_sha256": "6577e21b2ff53cb952fb144d41e3faa433f9c7832e891ba06c28fe59bcbb2a8b",
+        "parent_equal": true
+      },
+      {
+        "name": "Read-Trx",
+        "start": 1182,
+        "end": 1227,
+        "parser_extent_sha256": "4e4fd91d6b8d8a1ae5b65cc22556a3e591c2bfd05e58c1ffc5aa3528c11c2351",
+        "reviewer_sha256": "4e4fd91d6b8d8a1ae5b65cc22556a3e591c2bfd05e58c1ffc5aa3528c11c2351",
+        "parser_matches": true,
+        "parent_sha256": "4e4fd91d6b8d8a1ae5b65cc22556a3e591c2bfd05e58c1ffc5aa3528c11c2351",
+        "parent_equal": true
+      },
+      {
+        "name": "Compare-Trx",
+        "start": 1228,
+        "end": 1231,
+        "parser_extent_sha256": "2b44b76013ff6db4a7e5967d3f9d50fe7c132c98c71aa8b9270bda6fbc2d52e8",
+        "reviewer_sha256": "2b44b76013ff6db4a7e5967d3f9d50fe7c132c98c71aa8b9270bda6fbc2d52e8",
+        "parser_matches": true,
+        "parent_sha256": "2b44b76013ff6db4a7e5967d3f9d50fe7c132c98c71aa8b9270bda6fbc2d52e8",
+        "parent_equal": true
+      },
+      {
+        "name": "Collect-Tests",
+        "start": 1232,
+        "end": 1258,
+        "parser_extent_sha256": "cac387eda4020dd34c4c198493a001f95881ade773c0d0c1e125b15b2ef5a7e4",
+        "reviewer_sha256": "cac387eda4020dd34c4c198493a001f95881ade773c0d0c1e125b15b2ef5a7e4",
+        "parser_matches": true,
+        "parent_sha256": "cac387eda4020dd34c4c198493a001f95881ade773c0d0c1e125b15b2ef5a7e4",
+        "parent_equal": true
+      },
+      {
+        "name": "Required",
+        "start": 1260,
+        "end": 1263,
+        "parser_extent_sha256": "60fd6a57a3bb58c8675bae9e8e943f4dbb0a4ecb6971863938ff9f23adcb5a73",
+        "reviewer_sha256": "60fd6a57a3bb58c8675bae9e8e943f4dbb0a4ecb6971863938ff9f23adcb5a73",
+        "parser_matches": true,
+        "parent_sha256": "60fd6a57a3bb58c8675bae9e8e943f4dbb0a4ecb6971863938ff9f23adcb5a73",
+        "parent_equal": true
+      },
+      {
+        "name": "Same-Strings",
+        "start": 1264,
+        "end": 1269,
+        "parser_extent_sha256": "0b70f07bb5f67a87e6a2834e4deec7f6040267f1cc52d56aabc69947a251a9a0",
+        "reviewer_sha256": "0b70f07bb5f67a87e6a2834e4deec7f6040267f1cc52d56aabc69947a251a9a0",
+        "parser_matches": true,
+        "parent_sha256": "0b70f07bb5f67a87e6a2834e4deec7f6040267f1cc52d56aabc69947a251a9a0",
+        "parent_equal": true
+      },
+      {
+        "name": "Body64",
+        "start": 1270,
+        "end": 1279,
+        "parser_extent_sha256": "fe6e93dfe63f6fd7bae8ae901f27707d5bd6e2950eb823eb1a9aa24504591842",
+        "reviewer_sha256": "fe6e93dfe63f6fd7bae8ae901f27707d5bd6e2950eb823eb1a9aa24504591842",
+        "parser_matches": true,
+        "parent_sha256": "fe6e93dfe63f6fd7bae8ae901f27707d5bd6e2950eb823eb1a9aa24504591842",
+        "parent_equal": true
+      },
+      {
+        "name": "BodyText",
+        "start": 1280,
+        "end": 1280,
+        "parser_extent_sha256": "73b7387a708fd192fc000ef680065c7b9e475f313a23c14992db63dde3717769",
+        "reviewer_sha256": "73b7387a708fd192fc000ef680065c7b9e475f313a23c14992db63dde3717769",
+        "parser_matches": true,
+        "parent_sha256": "73b7387a708fd192fc000ef680065c7b9e475f313a23c14992db63dde3717769",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-Gateway",
+        "start": 1281,
+        "end": 1283,
+        "parser_extent_sha256": "357702d96d0fd970c7d8cde17f9d17c014e0ec1c970e432acac24ea6995ebe61",
+        "reviewer_sha256": "357702d96d0fd970c7d8cde17f9d17c014e0ec1c970e432acac24ea6995ebe61",
+        "parser_matches": true,
+        "parent_sha256": "357702d96d0fd970c7d8cde17f9d17c014e0ec1c970e432acac24ea6995ebe61",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-Options",
+        "start": 1284,
+        "end": 1298,
+        "parser_extent_sha256": "705b482d47918f318cc2213c6bdc27b3e1ea49278d3eb184709ee05fdeefe5d1",
+        "reviewer_sha256": "705b482d47918f318cc2213c6bdc27b3e1ea49278d3eb184709ee05fdeefe5d1",
+        "parser_matches": true,
+        "parent_sha256": "705b482d47918f318cc2213c6bdc27b3e1ea49278d3eb184709ee05fdeefe5d1",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-Routes",
+        "start": 1299,
+        "end": 1318,
+        "parser_extent_sha256": "9a5bebc35c9b6f16a48796060121e4ed462b6256e71b7bb3f707151e059acbab",
+        "reviewer_sha256": "9a5bebc35c9b6f16a48796060121e4ed462b6256e71b7bb3f707151e059acbab",
+        "parser_matches": true,
+        "parent_sha256": "9a5bebc35c9b6f16a48796060121e4ed462b6256e71b7bb3f707151e059acbab",
+        "parent_equal": true
+      },
+      {
+        "name": "Read-Raw",
+        "start": 1319,
+        "end": 1325,
+        "parser_extent_sha256": "9bc1d1409fea94ae95df2197eebfed8b9184d6d30f67ecf931af220875f8782b",
+        "reviewer_sha256": "9bc1d1409fea94ae95df2197eebfed8b9184d6d30f67ecf931af220875f8782b",
+        "parser_matches": true,
+        "parent_sha256": "9bc1d1409fea94ae95df2197eebfed8b9184d6d30f67ecf931af220875f8782b",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-DevLog",
+        "start": 1326,
+        "end": 1330,
+        "parser_extent_sha256": "99748ed80c239c487466031fc58089f0dd34247624ff482dd77af51aa91ce229",
+        "reviewer_sha256": "99748ed80c239c487466031fc58089f0dd34247624ff482dd77af51aa91ce229",
+        "parser_matches": true,
+        "parent_sha256": "99748ed80c239c487466031fc58089f0dd34247624ff482dd77af51aa91ce229",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-SentinelHashes",
+        "start": 1331,
+        "end": 1345,
+        "parser_extent_sha256": "678e7c90e647aa1a8700899329e9ef3f0e18eaf700f3ff2ff20db40b2cfb8fc7",
+        "reviewer_sha256": "678e7c90e647aa1a8700899329e9ef3f0e18eaf700f3ff2ff20db40b2cfb8fc7",
+        "parser_matches": true,
+        "parent_sha256": "678e7c90e647aa1a8700899329e9ef3f0e18eaf700f3ff2ff20db40b2cfb8fc7",
+        "parent_equal": true
+      },
+      {
+        "name": "Canonical-CollectArgv",
+        "start": 1346,
+        "end": 1351,
+        "parser_extent_sha256": "0dca079dc58cee32e972162cb51835311e8f381c8826eee2ff0c69c639fff8a3",
+        "reviewer_sha256": "0dca079dc58cee32e972162cb51835311e8f381c8826eee2ff0c69c639fff8a3",
+        "parser_matches": true,
+        "parent_sha256": "0dca079dc58cee32e972162cb51835311e8f381c8826eee2ff0c69c639fff8a3",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-RunnerInvocation",
+        "start": 1352,
+        "end": 1366,
+        "parser_extent_sha256": "1b43850de4652901a2ad0ddb5137b7fcfbc4887f3b23f2b0550cb52c01bcdc6b",
+        "reviewer_sha256": "1b43850de4652901a2ad0ddb5137b7fcfbc4887f3b23f2b0550cb52c01bcdc6b",
+        "parser_matches": true,
+        "parent_sha256": "1b43850de4652901a2ad0ddb5137b7fcfbc4887f3b23f2b0550cb52c01bcdc6b",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-TestCommands",
+        "start": 1367,
+        "end": 1394,
+        "parser_extent_sha256": "8061c46295f7abcd9ffc6f9b5e77a917271a676538eaea989c2ff2ae4ca69745",
+        "reviewer_sha256": "8061c46295f7abcd9ffc6f9b5e77a917271a676538eaea989c2ff2ae4ca69745",
+        "parser_matches": true,
+        "parent_sha256": "8061c46295f7abcd9ffc6f9b5e77a917271a676538eaea989c2ff2ae4ca69745",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-Session",
+        "start": 1395,
+        "end": 1440,
+        "parser_extent_sha256": "78b7cc12005462340dc07443a3fe812a28e0175696f17adbab4a66a2801a36cd",
+        "reviewer_sha256": "78b7cc12005462340dc07443a3fe812a28e0175696f17adbab4a66a2801a36cd",
+        "parser_matches": true,
+        "parent_sha256": "78b7cc12005462340dc07443a3fe812a28e0175696f17adbab4a66a2801a36cd",
+        "parent_equal": true
+      },
+      {
+        "name": "Check-Observation",
+        "start": 1441,
+        "end": 1541,
+        "parser_extent_sha256": "a94add0b2621ebf721ae6df97aa3d604d2e83e641d61459a994bbaffd383f8dd",
+        "reviewer_sha256": "a94add0b2621ebf721ae6df97aa3d604d2e83e641d61459a994bbaffd383f8dd",
+        "parser_matches": true,
+        "parent_sha256": "a94add0b2621ebf721ae6df97aa3d604d2e83e641d61459a994bbaffd383f8dd",
+        "parent_equal": true
+      },
+      {
+        "name": "Inspect-Record",
+        "start": 1543,
+        "end": 1584,
+        "parser_extent_sha256": "67e66232d188d0ab4574b4ba789231d6219e8e47a3e7fa908d49c36643302c60",
+        "reviewer_sha256": "67e66232d188d0ab4574b4ba789231d6219e8e47a3e7fa908d49c36643302c60",
+        "parser_matches": true,
+        "parent_sha256": "67e66232d188d0ab4574b4ba789231d6219e8e47a3e7fa908d49c36643302c60",
+        "parent_equal": true
+      },
+      {
+        "name": "Run-Negative",
+        "start": 1585,
+        "end": 1611,
+        "parser_extent_sha256": "d4447c56c3b477cdec967e4e7d63139d7ba121e1345ec59762aab0099b8e4bc2",
+        "reviewer_sha256": "d4447c56c3b477cdec967e4e7d63139d7ba121e1345ec59762aab0099b8e4bc2",
+        "parser_matches": true,
+        "parent_sha256": "d4447c56c3b477cdec967e4e7d63139d7ba121e1345ec59762aab0099b8e4bc2",
+        "parent_equal": true
+      },
+      {
+        "name": "Red-Expectation",
+        "start": 1612,
+        "end": 1622,
+        "parser_extent_sha256": "534c9a20c0c6646418e7881620aaa062c5c9c85292af0b0b53f651f3441134a3",
+        "reviewer_sha256": "534c9a20c0c6646418e7881620aaa062c5c9c85292af0b0b53f651f3441134a3",
+        "parser_matches": true,
+        "parent_sha256": "534c9a20c0c6646418e7881620aaa062c5c9c85292af0b0b53f651f3441134a3",
+        "parent_equal": true
+      },
+      {
+        "name": "Run-Red",
+        "start": 1623,
+        "end": 1630,
+        "parser_extent_sha256": "0cdd16dd4af875b4afc8472f1e0fa11699967faded2430a6f22fee39096e71ed",
+        "reviewer_sha256": "0cdd16dd4af875b4afc8472f1e0fa11699967faded2430a6f22fee39096e71ed",
+        "parser_matches": true,
+        "parent_sha256": "0cdd16dd4af875b4afc8472f1e0fa11699967faded2430a6f22fee39096e71ed",
+        "parent_equal": true
+      },
+      {
+        "name": "Confirm-PhaseZero",
+        "start": 1631,
+        "end": 1659,
+        "parser_extent_sha256": "b88e8e34a81f4260f8fb54bf88b3c738901bcf482429961af7b86db0f019d05d",
+        "reviewer_sha256": "b88e8e34a81f4260f8fb54bf88b3c738901bcf482429961af7b86db0f019d05d",
+        "parser_matches": true,
+        "parent_sha256": "b88e8e34a81f4260f8fb54bf88b3c738901bcf482429961af7b86db0f019d05d",
+        "parent_equal": true
+      },
+      {
+        "name": "Collect",
+        "start": 1660,
+        "end": 1763,
+        "parser_extent_sha256": "f6e3cb1309013638c9f292173ae7c0bb1cc06ab097fc68a338f5544c670ddfc8",
+        "reviewer_sha256": "f6e3cb1309013638c9f292173ae7c0bb1cc06ab097fc68a338f5544c670ddfc8",
+        "parser_matches": true,
+        "parent_sha256": "f6e3cb1309013638c9f292173ae7c0bb1cc06ab097fc68a338f5544c670ddfc8",
+        "parent_equal": true
+      }
+    ],
+    "byte_comparison": {
+      "changed_lines": [
+        963,
+        964
+      ],
+      "same_line_count": true,
+      "all_other_1802_lines_byte_equal": true,
+      "global_Codes_73_equal": true,
+      "health_1032_equal": true,
+      "parser_ast_extents_total": 92,
+      "parser_ast_hashes_matching_source": 92,
+      "parent_equal_ast_extents": 91,
+      "only_changed_ast": "Check-Refusal",
+      "regex_top_level_method_limit": "91 top-level functions; 90 unchanged; nested Token/Base64Url adds the 92nd AST extent"
+    }
+  },
+  "fresh_git_binding": {
+    "utc": "2026-11-26T12:24:11.485651+00:00",
+    "read_only_Git": true,
+    "commands": [
+      {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "stdout": "edb7fc2cb3e9338e5f5e4d708249e9a3c4368a66",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+          "rev-parse",
+          "HEAD^"
+        ],
+        "exit": 0,
+        "stdout": "3e6926ce869d45e6ab35422f9ff62d114becb963",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "exit": 0,
+        "stdout": "973d321052d6d998effeccbf5a303a4a3d6619e3",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+          "branch",
+          "--show-current"
+        ],
+        "exit": 0,
+        "stdout": "feature/pvg/mod-0230-s86-producer-r4",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+          "status",
+          "--porcelain=v1",
+          "--untracked-files=all"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+          "diff-tree",
+          "--no-commit-id",
+          "--name-only",
+          "-r",
+          "HEAD"
+        ],
+        "exit": 0,
+        "stdout": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+          "rev-parse",
+          "refs/heads/feature/pvg/mod-0230-s86-producer-r3"
+        ],
+        "exit": 0,
+        "stdout": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+          "rev-parse",
+          "HEAD:docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1"
+        ],
+        "exit": 0,
+        "stdout": "b1263ecddc4cbf136e8fe68c0ea1feff83c3266f",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+          "cat-file",
+          "blob",
+          "b1263ecddc4cbf136e8fe68c0ea1feff83c3266f"
+        ],
+        "exit": 0,
+        "stdout_bytes": 104747,
+        "stdout_sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "stdout": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "exit": 0,
+        "stdout": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git",
+          "branch",
+          "--show-current"
+        ],
+        "exit": 0,
+        "stdout": "feature/pvg/mod-0230-s86-verification-r4",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git",
+          "status",
+          "--porcelain=v1",
+          "--untracked-files=all"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "all_blob_disk_final_WIP_candidate_bytes_equal": true,
+    "source_runner_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf"
+  },
+  "root_handoff": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-P-HANDOFF-VERIFIED.json",
+    "bytes": 994,
+    "sha256": "726f7c8b1c7d8563c4aa8c9d442d2077cc030836bd12f56869c404bd6b51ef57"
+  },
+  "author_handoff": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R4-01\\HANDOFF.json",
+    "bytes": 4803,
+    "sha256": "7ba71ac2560f547058edf8f92ccb9c79a88c211ff0f083354dd7b27410892b6c"
+  },
+  "author_writer_report": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R4-01\\WRITER-REPORT.md",
+    "bytes": 3953,
+    "sha256": "0bbb262a2cd72a9ff871d9c35d2550c783d7d5e5f1b18b4e4ef6a6d3aba1b9d8"
+  },
+  "precommit_bridge": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R4-01\\PRE-COMMIT-FRESH.json",
+    "bytes": 887,
+    "sha256": "8fb74ffa80cc42d828f4c98f0a01c7981c810964415484dbaff4b1705bae2306"
+  },
+  "root_WIP_adoption": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-WIP-CT-ADOPTION.json",
+    "bytes": 1420,
+    "sha256": "e46dac4bb44834a6c50ec70d8c8c99cad2b2652d32e326e4a2196da63eb1c317"
+  },
+  "parser_provenance_unchanged": {
+    "owner": "author measurement; reviewer did not invoke Parser",
+    "original_report": "67a353e1b4db6b319f0cb2a728600b8dab51585ea7dcc77c2ecf1ac55f278fc9",
+    "engine": "7.6.9",
+    "errors": 0,
+    "utc": "2026-11-26T12:13:15.5727160Z",
+    "original_JSON_has_whole_script_sha_or_OS_argv_or_OS_executable": false,
+    "retrospective_addendum": "literal tool cmd and outer exit0 from author tool history, bracketed source hash; no rerun",
+    "departed_OS_argv_and_path": "unknown; later current-shell observation is not historical proof",
+    "independent_extent_binding": "all92 exact AST-extent text hashes match immutable WIP"
+  },
+  "early_stage_deviation_preserved": {
+    "early_stage": true,
+    "exact_stage_second": "unknown; bracketed afterParser12:13:15.572716Z and beforeSTAGED12:14:16.023250Z",
+    "source_scope_expansion": false,
+    "code_commit_at_author_receipt": false,
+    "pretend_unstage_or_rewrite_requested": false,
+    "next_commit_requires_Root_continuation_and_fresh_index_disk_WIP_equality": true
+  },
+  "script_candidate": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R4-01\\measure-native.ps1",
+    "bytes": 104747,
+    "sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba"
+  }
+}

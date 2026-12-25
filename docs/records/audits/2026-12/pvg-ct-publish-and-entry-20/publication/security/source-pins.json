@@ -1,0 +1,42 @@
+[
+  {
+    "path": "AGENTS.md",
+    "blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+    "git_bytes": 21989,
+    "git_sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+    "worktree_sha256": "823e325166ad26c4695910288e51feffc3a23bf71cb847c074240f8f84a5f381",
+    "equal_H3": true
+  },
+  {
+    "path": "scripts/scan_added_lines.py",
+    "blob": "a78af80d24d890f088af0834d32bfce6bbcc186d",
+    "git_bytes": 42363,
+    "git_sha256": "5d46ffe606e1db40ff25eedaf06ff9f307df60fb4073bb69bb5b52bc80500a3f",
+    "worktree_sha256": "34dac4ce79a5ec67ddce6b0a15814cb23d47174d162eed10e78259299fa558eb",
+    "equal_H3": true
+  },
+  {
+    "path": "scripts/evidence-kit/k08_redact_scan.py",
+    "blob": "de7a1df074b2177bf6d4d546cbf70a94e6cc7509",
+    "git_bytes": 13145,
+    "git_sha256": "9913748b6abe63765dc5780a181a64b77e80f8aa15ffa61998036a47aa72b061",
+    "worktree_sha256": "093024fc2fabef4a234c6d648e27692d3a0d04fe32c80a136d19bd90e974755b",
+    "equal_H3": true
+  },
+  {
+    "path": "docs/guides/operations/control-tower-operating-card.md",
+    "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+    "git_bytes": 101350,
+    "git_sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+    "worktree_sha256": "5fa81b64c681b955e7c48f9fa95a1fceb080e92cc7770ad8e935d630e0c6fcf0",
+    "equal_H3": true
+  },
+  {
+    "path": "docs/guides/operations/control-tower-sop.md",
+    "blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+    "git_bytes": 122665,
+    "git_sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+    "worktree_sha256": "63be068c6d68048ea36f4a35d5395e3349c8aeb739777e9f00b38518a2443839",
+    "equal_H3": true
+  }
+]

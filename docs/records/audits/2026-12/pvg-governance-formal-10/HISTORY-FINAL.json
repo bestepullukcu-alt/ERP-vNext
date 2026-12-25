@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-21",
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "scripts/pack_approval.py",
+    "history",
+    "--ref",
+    "daa80090105d77c8f7f595b0053f90de4aae9a43",
+    "--base",
+    "7f49bafa6851191dd5b594592bf1ca4a84c3c6a5"
+  ],
+  "ref": "daa80090105d77c8f7f595b0053f90de4aae9a43",
+  "base": "7f49bafa6851191dd5b594592bf1ca4a84c3c6a5",
+  "exit": 0,
+  "stdout": "APPEND-ONLY — daa80090105d77c8f7f595b0053f90de4aae9a43 (yalnız 7f49bafa6851191dd5b594592bf1ca4a84c3c6a5'e göre yeni)\n\nyalnız ekleme — bozulma yok\nçıkış: 0\n",
+  "meaning": "normal append-only history check; no new history violation relative to checked merge baseline; not a package approval/dispatch gate"
+}

@@ -39,11 +39,37 @@ public sealed class ContactRepository : IContactRepository
         return await _collection.Find(filter).ToListAsync(cancellationToken);
     }
 
-    public async Task<(IReadOnlyList<Contact> Items, long Total, long UnfilteredTotal)> ListAsync(
+    public Task<(IReadOnlyList<Contact> Items, long Total, long UnfilteredTotal)> ListAsync(
         Guid tenantId, string? search, int page, int pageSize, string? sortBy, string? sortDir,
         IReadOnlyCollection<string>? statuses, IReadOnlyCollection<string>? contactTypes, CancellationToken cancellationToken)
+        => ListCoreAsync(tenantId, search, page, pageSize, sortBy, sortDir, statuses, contactTypes, false, null, cancellationToken);
+
+    /// <summary>MOD-0149-FU02 (§4.3) — the list with the caller's contact-id scope (<c>_id $in</c> after the tenant filter);
+    /// null = no row filter (today's query); empty = nothing visible, no query. <c>UnfilteredTotal</c> is the scoped count.</summary>
+    public Task<(IReadOnlyList<Contact> Items, long Total, long UnfilteredTotal)> ListAsync(
+        Guid tenantId, string? search, int page, int pageSize, string? sortBy, string? sortDir,
+        IReadOnlyCollection<string>? statuses, IReadOnlyCollection<string>? contactTypes,
+        IReadOnlyCollection<Guid>? contactIdScope, CancellationToken cancellationToken)
+        => ListCoreAsync(tenantId, search, page, pageSize, sortBy, sortDir, statuses, contactTypes, contactIdScope is not null,
+            contactIdScope, cancellationToken);
+
+    private async Task<(IReadOnlyList<Contact> Items, long Total, long UnfilteredTotal)> ListCoreAsync(
+        Guid tenantId, string? search, int page, int pageSize, string? sortBy, string? sortDir,
+        IReadOnlyCollection<string>? statuses, IReadOnlyCollection<string>? contactTypes, bool scoped,
+        IReadOnlyCollection<Guid>? contactIdScope, CancellationToken cancellationToken)
     {
         var tenantFilter = ActiveTenant(tenantId);
+        if (scoped)
+        {
+            // MOD-0149-FU02 — the caller's visible contacts; an empty scope is answered without a query.
+            if (contactIdScope is null || contactIdScope.Count == 0)
+            {
+                return ([], 0, 0);
+            }
+
+            tenantFilter &= Builders<Contact>.Filter.In(c => c.Id, contactIdScope);
+        }
+
         var filter = tenantFilter;
         var hasSearch = !string.IsNullOrWhiteSpace(search);
         if (hasSearch)

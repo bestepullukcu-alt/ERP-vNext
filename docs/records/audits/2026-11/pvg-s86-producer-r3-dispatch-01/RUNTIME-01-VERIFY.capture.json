@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-26T11:20:03.872857+00:00",
+  "finished_utc": "2026-11-26T11:20:04.182050+00:00",
+  "argv": [
+    "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+    "-B",
+    "scripts/run_record.py",
+    "verify",
+    "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r3-20261126-01/run-record-v1.json"
+  ],
+  "exit_code": 0,
+  "recorded_child_exit": 15,
+  "meaning": "record form/source/artifacts verification only; failure15 is not GREEN",
+  "stdout_sha256": "0c5c2bfb4bde19138af0bc8e35f8b243e777854124501e05b12561910ad1f053",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

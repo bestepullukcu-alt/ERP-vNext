@@ -1,0 +1,237 @@
+{
+  "schema": "PVG-SDK-DNS-RETRY-SCOPE-PROPOSAL-01",
+  "prepared_utc": "2026-12-04T08:59:45.1158567Z",
+  "date_context": "2026-12-04 Asia/Baku",
+  "author": "/root/sdk_pinned_document_transport_author_01",
+  "requested_model_effort": "inherited",
+  "actual_model_effort": "unknown/unmeasured",
+  "status": "PROPOSAL_ONLY_REVIEW_AND_OWNER_DECISION_PENDING",
+  "proposal": {
+    "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-DNS-RETRY-SCOPE-PROPOSAL-01.md",
+    "bytes": 16261,
+    "sha256": "883dc46d99012edc16158910dcc79f1f2eb9d9d598162bef54186761c18b5060"
+  },
+  "input_pins": [
+    {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/docs/roadmap/plans/pvg-sdk-repair-8.0.428-2026-12-03/PROPOSAL-01.md",
+      "bytes": 17621,
+      "sha256": "74f05cab09a9c17006d97dfc245bff5d7a21bb011d33bbf6a412eda24f286c34"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-REPAIR-OWNER-APPROVAL-01.md",
+      "bytes": 3163,
+      "sha256": "be237c5c7220fe1da1c21d58954bd04ec2f0de0bdacbe7a2cfe93a96d9576f32"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/docs/guides/operations/control-tower-sop.md",
+      "bytes": 125497,
+      "sha256": "63be068c6d68048ea36f4a35d5395e3349c8aeb739777e9f00b38518a2443839"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/docs/guides/operations/control-tower-operating-card.md",
+      "bytes": 102282,
+      "sha256": "5fa81b64c681b955e7c48f9fa95a1fceb080e92cc7770ad8e935d630e0c6fcf0"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/.antigravity/rules/docs-organization.md",
+      "bytes": 9050,
+      "sha256": "c9d363f5eb7275e5c0ccf460abaa6d03fb16f862d6cbb7f4df9711bdbca0cacb"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/.antigravity/rules/configuration-safety.md",
+      "bytes": 850,
+      "sha256": "8d0596b8fb01ebb9a24614bf91e9388079a2f1823db57c2ed7dc0ee01fb37800"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/.antigravity/rules/status-reporting-and-evidence.md",
+      "bytes": 19590,
+      "sha256": "eb80e08031f6fda4b4e593a4b0e226c010cf8361916fbaa0bcaad4999dfe3e3e"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-ACTUAL-01.json",
+      "bytes": 1898,
+      "sha256": "766cae350461c716b3e370d0376161db1f3234a6769165e6cd881facc031a645"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-ACTUAL-01.stdout",
+      "bytes": 294,
+      "sha256": "dc22276b8fec4c9886ac1350774a5af2dce0f3ef4f5cd52c9adca84322b4ecf6"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-ACTUAL-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/sdk-repair-8.0.428-01/ACQUISITION-RESULT-01.md",
+      "bytes": 262,
+      "sha256": "d10d041fb98253dfb131093ffbeb19e0e74046d1c3d66e912be046e2d9ad1445"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/sdk-repair-8.0.428-01/ACQUISITION-RESULT-01.proof.json",
+      "bytes": 679569,
+      "sha256": "311465b4b68bdb9ddd7182f1478a1451d9034ca10bddd56c3c1bd739812bc708"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-COMMAND-DRAFT-07.txt",
+      "bytes": 70779,
+      "sha256": "10093cb4ba3fb4064844b73242aab624812b6d498b672150d97b6cf64721b62d"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-PINNED-INPUT-START-11.js.txt",
+      "bytes": 11329,
+      "sha256": "8779c28ee6464f6810c9562a61d23d224807c3d5ae3a16904317a03c086f30b7"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-SDK-ACQUISITION-TRANSPORT-PREPARATION-11.json",
+      "bytes": 18684,
+      "sha256": "02e47c0f619c1564092b2c52b7a350bf00d17d6d0d41723bf59523a849d1ae29"
+    }
+  ],
+  "authority_read_scope": {
+    "proposal_owner_approval": "Full texts read in prior task by same author; pins remeasured this task",
+    "SOP": "section19.4 text read; full-file pin measured",
+    "operating_card": "S-117 and section7 text read; full-file pin measured",
+    "rules": "docs-organization relevant first85 lines reread; full file already read prior; configuration-safety and status-reporting-and-evidence full texts opened",
+    "AGENTS": "User-supplied repository instructions and earlier always-rule reads reused; no Git operations"
+  },
+  "actual_first_attempt": {
+    "status": "STOP",
+    "entered_utc": "2026-12-04T08:44:08.052Z",
+    "closed_utc": "2026-12-04T08:44:13.080Z",
+    "creator_child_pid": 4036,
+    "exit_code": 98,
+    "signal": null,
+    "kill_attempted": false,
+    "spawn_error": null,
+    "stdin_error": null,
+    "stream_errors": [],
+    "metadata_GET_attempts": 1,
+    "successful_metadata": 0,
+    "checksum_attempts": 0,
+    "binary_attempts": 0,
+    "SDK_binary_executed": false,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "post_preservation_verified": true,
+    "before_count": 119,
+    "after_count": 119,
+    "counts_from_existing_proof": {
+      "source_files": 9,
+      "old_tools": 9,
+      "runtime_declared": 181,
+      "old_runtime_missing_before": 84,
+      "old_runtime_surviving": 97,
+      "compile_immutable_records": 3,
+      "all_preserved_paths": 119
+    },
+    "all119_rehashed_by_author": false,
+    "A1_exact_top_level_names": [
+      "ACQUISITION-RESULT-01.md",
+      "ACQUISITION-RESULT-01.proof.json"
+    ]
+  },
+  "root_supplied_DNS_observations": {
+    "provenance": "Root task message; raw diagnostic transcript file not provided; author did not rerun",
+    "exec_context": "official exec_command require_escalated, normal user, not admin RunAs",
+    "exec_result": {
+      "host": "builds.dotnet.microsoft.com",
+      "canonical": "a441.dscd.akamai.net",
+      "addresses": [
+        "149.255.152.177",
+        "149.255.152.178"
+      ],
+      "original_exact_time": "unmeasured"
+    },
+    "node_result": {
+      "host": "builds.dotnet.microsoft.com",
+      "start_utc": "2026-12-04T08:53:20.430Z",
+      "end_utc": "2026-12-04T08:53:20.451Z",
+      "error": "ENOTFOUND",
+      "HTTP": false
+    },
+    "inference": "Different tool contexts suggest context-specific restricted networking; exact root cause and effective failure host/proxy unproven",
+    "global_Microsoft_DNS_outage_claimed": false
+  },
+  "proposed_owner_difference": {
+    "short_name": "ikinci-tek-deneme",
+    "extra_acquisition_attempts_max": 1,
+    "fresh_owned_root": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/sdk-repair-8.0.428-02",
+    "fresh_root_exists_at_readonly_preparation": false,
+    "A1_reuse_or_cleanup": false,
+    "new_WP_name_proposal": "WP-0230-DL12-SDK-ACQUIRE-02",
+    "WP_created": false,
+    "approval_row_created": false,
+    "GO_created": false,
+    "failed_WP1_redispatch": false,
+    "tool": "official existing exec_command",
+    "sandbox_permission_request": "require_escalated",
+    "admin_RunAs": false,
+    "actual_tool_acceptance": "future exact method must be accepted or STOP",
+    "DNS_preflight": "One same-actual-context pinned-Python destination/effective-proxy getaddrinfo check; no HTTP; fail STOP consumes extra slot; no A2 created before passing",
+    "future_transport": "short readable literal inline pinned-Python stdlib supervisor reading existing full readable pinned07 as execution input; no new helper created during acquisition",
+    "future_inline_cap_Win32_UTF16_code_units": 25000,
+    "future_supervisor_hash": "TBD actual exact source after owner decision; not invented",
+    "future_payload_hash": "TBD actual approved resource/GO/host-diagnostic in-memory diff after owner decision; not invented",
+    "future_changes": "A2/NEW path, GO02 references, honest host diagnostics only; operational checker logic unchanged",
+    "future_environment": "no env delta/default genuine chosen parent; no PowerShell/Node equivalence claim",
+    "outer_seconds": 960,
+    "Python_seconds": 900,
+    "poll_or_control_wait_max_seconds": 45,
+    "stdout_stderr_combined_cap_bytes": 16777216,
+    "metadata_bytes": 2097152,
+    "checksum_bytes": 131072,
+    "binary_bytes": 536870912,
+    "tree_bytes": 2147483648,
+    "entries": 50000,
+    "single_entry_bytes": 268435456,
+    "reports_combined_bytes": 16777216,
+    "free_bytes_min": 4294967296,
+    "official_urls": [
+      "https://builds.dotnet.microsoft.com/dotnet/release-metadata/8.0/releases.json",
+      "https://builds.dotnet.microsoft.com/dotnet/checksums/8.0.34-sha.txt",
+      "https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.428/dotnet-sdk-8.0.428-win-x64.zip"
+    ],
+    "SDK_SHA512": "cce1dc5cfb2c5b73ddd9d3658f6009deb85be3a58dbec44a6dfe3910bb32b044ad2fc6bb28c77aded70c73270a204d207fe790dcb82ffca6c7b42c1335b51c21",
+    "another_STOP_requires_fresh_owner_decision": true
+  },
+  "required_before_launch": [
+    "Root formal independent review of this scope proposal before owner question",
+    "Owner explicit exact extra-attempt/resource decision",
+    "New separate WP/authority and exact full source/launcher/payload review",
+    "New normal gate and separate Root acquisition-only GO02",
+    "Actual official tool automatic security acceptance of exact readable method/source",
+    "Same actual context one readonly DNS preflight; no HTTP or credential dump; fail STOP"
+  ],
+  "unmeasured": [
+    "Future supervisor/launcher/payload source bytes and hash",
+    "Future same-user identity/context and effective proxy selection/bypass",
+    "Future getaddrinfo/TLS/HTTP behavior",
+    "Disk free and fresh A2 preflight at execution time",
+    "Official ZIP content/closure/runtime behavior",
+    "Root DNS raw transcript pins"
+  ],
+  "forbidden": [
+    "Any SDK binary including --version",
+    "Build/restore/native/Job/IPC/test/runtime/measurement",
+    "Forced IP, proxy/DNS/cert/global environment/ACL/privilege/security changes",
+    "Encoded/split/hidden source or automatic-review bypass",
+    "A1 reuse/delete/overwrite/cleanup",
+    "Unbounded or automatic retry",
+    "WP2/approval/GO creation in this task"
+  ],
+  "actual_task_actions": {
+    "existing_file_read_hash": true,
+    "proposal_files_only": 2,
+    "DNS": false,
+    "HTTP_network": false,
+    "A2_created": false,
+    "candidate_or_supervisor_executed": false,
+    "parser_executed": false,
+    "SDK_executed": false,
+    "guard_gate_executed": false,
+    "Git_executed": false,
+    "peer_messages_or_other_agents": false
+  },
+  "acceptance_state": "Source9 guards and V proof OPEN/F2 OPEN/AC45 not closed; scope proposal does not grant GO or acceptance",
+  "destination_reason": "Future-work roadmap/plans type; exact two E artifacts per Root task; no repo doc or approval record written"
+}

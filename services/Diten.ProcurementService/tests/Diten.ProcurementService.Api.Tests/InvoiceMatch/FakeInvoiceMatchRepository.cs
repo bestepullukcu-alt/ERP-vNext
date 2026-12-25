@@ -202,4 +202,24 @@ public sealed class FakeInvoiceMatchRepository : IInvoiceMatchRepository
 
         return UpdateAsync(invoice, expectedVersion, cancellationToken);
     }
+
+    /// <summary>MOD-0143 DL-7: the in-memory capture write (the transaction and its audit row are measured on the real host).</summary>
+    public Task<Invoice> CreateCapturedAsync(Invoice entity, CancellationToken cancellationToken = default) => CreateAsync(entity, cancellationToken);
+
+    /// <summary>
+    /// MOD-0143 DL-7: the in-memory twin of the resolution transaction — both version checks first (so a conflict writes nothing),
+    /// then the exception and the invoice. The transaction itself is measured on the real host (<c>InvoiceMatchDl7AuditHostTests</c>).
+    /// </summary>
+    public async Task<bool> SaveResolutionAsync(MatchException exception, int exceptionExpectedVersion, Invoice invoice, int invoiceExpectedVersion,
+        CancellationToken cancellationToken = default)
+    {
+        if (!ScopedExceptions().Any(x => x.Id == exception.Id && x.Version == exceptionExpectedVersion)
+            || !ScopedInvoices().Any(x => x.Id == invoice.Id && x.Version == invoiceExpectedVersion))
+        {
+            return false;
+        }
+
+        return await UpdateExceptionAsync(exception, exceptionExpectedVersion, cancellationToken)
+               && await UpdateAsync(invoice, invoiceExpectedVersion, cancellationToken);
+    }
 }

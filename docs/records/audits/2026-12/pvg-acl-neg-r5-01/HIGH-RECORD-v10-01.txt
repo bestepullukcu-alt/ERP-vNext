@@ -1,0 +1,23 @@
+PROMPT İNCELEME KAYDI v1
+wp: WP-0230-DL12-ACL-NEG-01-R5
+prompt: WP-0230-DL12-ACL-NEG-01-R5 v1.0
+prompt-sha256: a777cff37ff5a0c7dc50163cfda64f5f44185107c39f989b0d747c1ad3eaf28c
+kaynak-paketi-sha256: 55d62b0072b1a8b8667d67c6c193709eedb670ff2333b299ad6220b90d8f7b76
+yazar: PVG CT Root + ayrı taslak yazarı
+inceleyen: /root/pvg_r5_prepared_high_review_01
+kontrol sözleşme: tamam — docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/CONTRACT-02.md ve METHOD-SCOPE-03.md/GATE-ADDENDUM-01.md seçilmiş yöntem/source-only sınırını ve üç maddi farkı birlikte tanımlar; runtime uygunluğu verilmedi.
+kontrol dosyalar: eksik — docs/records/audits/2026-12/pvg-acl-neg-r4-01/READER-RECIPES-02.json ve G4-PREPARED-SOURCE-02.zip gerçek reader/environment tüketici girdilerini yalnız path/hash ile bağlar; F-1/F-2; scripts/prompt_gate.py gerçek discover producer gövdesi eksik F-3.
+kontrol ct-onayı: tamam — docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md decided R5 üç yöntem farkı onayıdır; source_preparation_GO=false; DOR-PREPARED-01.md ve CT-QUEUE.tsv R5PLANNED kaldığını gösterir.
+kontrol kabul: eksik — docs/records/audits/2026-11/pvg-acl-neg-01/CASE-SPEC.json sekiz kusur/16stage ve F tam gövdeleriyle uyuşur; mevcut effective-input/profile koruma girdileri F-1/F-2 nedeniyle tam bağımsız kaynak karşılaştırması kapanmadı.
+kontrol durma: tamam — docs/records/audits/2026-12/pvg-acl-neg-r5-01/DOR-PREPARED-01.md kaynak/registered0/GO duraklarını korur; scripts/ct_queue.py PLANNED ret ve scripts/prompt_gate.py --prepare sınırları statik okundu; actual gate çalıştırılmadı.
+kontrol risk: tamam — docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/METHOD-SCOPE-03.md assign-before-GO/early-child/nesting/rights/ABI/crash/cleanup ret sınırlarını açık tutar; mevcut eksik kaynak bulguları aşağıda açık yazıldı.
+kritik-açık: 0
+engelleyici-açık: 1
+diğer-açık: 2
+bulgu: engelleyici · açık · F-1: mevcut effective-input/helper/bridge/ancestor reader tam gövdeleri veya kayıpsız tam producer input mevcut normal pakette eksik.
+bulgu: diğer · açık · F-2: R2-CHILD-ENV-PREFLIGHT ve ACL-PREP-WIN-R1-READONLY-ENV asıl ortam makbuzları path/hash-only.
+bulgu: diğer · açık · F-3: canonical keşif gerçek verify_module_id.py Git-LF üretici gövdesi normal pakette eksik.
+sonuç: UYGUN DEĞİL
+istenen-model-efor: inherited
+fiilî-model-efor: unknown
+yetki: Yalnız hazırlanmış R5PLANNED/DoRprepared inceleme kaydı; dispatch, READY, source/runtime/build/measurement GO vermez.

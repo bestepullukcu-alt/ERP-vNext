@@ -1,0 +1,10 @@
+{
+  "bytes": 14126474,
+  "sha256": "040a2731b8dc12a32eb9c527f00e5f30ea42c8ad706762eb33d3d01f0cfac524",
+  "raw_added_lines": 170737,
+  "all_raw_added_lines_scanned": true,
+  "moved_line_suppression": false,
+  "cutoff": false,
+  "long_lines_scanned_fully": 5,
+  "binary_content_scope": "prior immutable archive receipts; new raw reachability blobs scanned separately"
+}

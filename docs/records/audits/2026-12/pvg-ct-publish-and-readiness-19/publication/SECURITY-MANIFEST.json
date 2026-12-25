@@ -1,0 +1,70 @@
+{
+  "head": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a",
+  "prior": "c67e2236ce2d7b7ec358aa054668587367a8278f",
+  "main": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+  "target": "origin:refs/heads/chore/ct/pvg-ct-01",
+  "snapshot_start": {
+    "head": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a",
+    "main": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+    "branch": "chore/ct/pvg-ct-01",
+    "status": ""
+  },
+  "snapshot_end": {
+    "head": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a",
+    "main": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+    "branch": "chore/ct/pvg-ct-01",
+    "status": ""
+  },
+  "new_commits": [
+    "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a",
+    "4eb76a8de2eca2708c926ccec1cb44bad93a46c4"
+  ],
+  "delta_paths": 38,
+  "novel_history_blobs": 34,
+  "raw_blobs_scanned": 34,
+  "raw_blob_bytes": 389993,
+  "new_units": 34,
+  "unscannable": [],
+  "new_byte_counts": {
+    "home-path": 29
+  },
+  "new_commit_counts": {
+    "email": 4,
+    "email-unfiltered": 4
+  },
+  "new_name_counts": {},
+  "whole_patch_counts": {
+    "home-path": 4710,
+    "secret-assignment": 2,
+    "email": 2
+  },
+  "whole_pr_paths": 1136,
+  "whole_pr_commits": 295,
+  "whole_pr_additions": 164172,
+  "whole_pr_deletions": 19,
+  "prior_paths_unchanged": 1098,
+  "prior_paths_changed": [
+    "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+    "execution/domains/pharmacovigilance/work-packs/CT-TRACKING.md"
+  ],
+  "archives_raw_hash_verified_not_reopened": 139,
+  "long_lines_fully_scanned_newbytes": 15,
+  "prior_artifacts_verified": 186,
+  "prior_root_GO_report_hash_verified": true,
+  "prior_actual_push_receipt_verified": true,
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "review_disposition": "NO NEW ACTIONABLE CREDENTIAL BLOCKER FOUND; provenance/attribution warnings retained for Root; no publication authorization",
+  "new_credential_pattern_hits": 0,
+  "new_file_content_email_hits": 0,
+  "new_homepath_warnings": 29,
+  "metadata_email_occurrences": 4,
+  "new_homepath_user_segments_equal_prior": true,
+  "uncapped_patch_secret_findings_unchanged_prior": 2,
+  "uncapped_patch_email_findings_unchanged_prior": 2,
+  "inherited_helper_limit": "UNRESOLVED: one clock label, two observations; external receiver binding not established",
+  "history_name_pattern_hits": 0,
+  "scope": "document/tracking evidence only; no new production/test changes asserted",
+  "privacy_clearance": false,
+  "K08_seal": false
+}
