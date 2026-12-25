@@ -404,3 +404,4 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 94. **Zaman Çizelgesi paketi `adec0bc8`: inceleme KOŞULLU** (engel yok, 1 orta, 1 düşük; F-18, F-19: yalnız test tarifi). F-10…F-17 kapandı. Yazar düzeltiyor, sonra kısa fark incelemesi ve sahibin «onayla»sı.
 95. **Zaman Çizelgesi paketi `ef626ee5`:** F-18 ve F-19 işlendi (yalnız test tarifi; kapsam ve saat aynı). Fark incelemesinde, onaysız.
 96. **Zaman Çizelgesi paketi `ef626ee5`: bağımsız inceleme UYGUN** (yalnız 1 düşük, F-20: T-39 test tarifi; DL-8 iş metnine yazılacak). Sahibin «onayla»sına sunuldu; sonra ikinci onaylayan. Hiçbir test koşulmadı.
+97. **Toplantı S28 P5 teslim (işçi beyanı):** yerel `923e3ec7b`, Toplantılar testleri 781/781 (önce 751), 20/20 sabotaj kırmızı→yeşil, ürün hatası bulunmadı, ürün kodu değişmedi. Sabotajsız kalan satırlar ve ana klasörde yanlışlıkla bir test koşusu var; bağımsız denetim Toplantılar kulesinde. Kabul edilmedi.
