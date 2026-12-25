@@ -71,9 +71,9 @@ Bir listede tek para birimi olur.
 - Hataları ekranda düzeltme ya da dosyayı yeniden yükleme.
 
 ### D — Denetim ve yayım onayı
-- Özet: eklenen, çıkan, değişen, aynı kalan ürün sayısı. Değişenlerde eski fiyat → yeni fiyat ve fark %.
+- Özet: eklenen, çıkan, değişen, aynı kalan ürün sayısı. Değişenlerde eski fiyat → yeni fiyat ve fark %. Eskiden dolu olup boş bırakılan fiyat "kaldırıldı" diye gösterilir.
 - **Çok sapan fiyat uyarısı** (eski fiyattan, **ayardaki eşikten** fazla farklı; bkz. H): yayımı durdurmaz, "Doğru, devam et" onayı ister. İlk listede eski fiyat
-  yoktur, bu uyarı çıkmaz. Metin sabit sayı yazmaz, ayardaki değeri yazar: "3 ürünün fiyatı %{eşik}'den fazla değişti." Yanında "Eşiği
+  yoktur, bu uyarı çıkmaz (deponun ilk listesi distribütörün listesiyle karşılaştırılır). Metin sabit sayı yazmaz, ayardaki değeri yazar: "3 ürünün fiyatı uyarı sınırını aştı (artış %{eşik}, düşüş %{düşüş sınırı})." Yanında "Eşiği
   değiştir" bağlantısı; eşik değişirse denetim yeniden yapılır.
 - **Farklı para birimi onayı:** seçilen birim hazır gelenden farklıysa "Fiyatlar USD olarak yayımlanacak. Doğru mu?" → "Evet, USD" / "Geri dön".
   Bu durumda eski fiyatla fark yüzdesi gösterilmez.
@@ -100,7 +100,8 @@ Bir listede tek para birimi olur.
 ### H — Ayarlar: "Fiyat uyarısı eşiği (%)"
 - Kullanıcı menüsünden açılan küçük ekran ya da pencere; tek alan ve "Kaydet".
 - Varsayılan **50**; tam sayı, en az 5, en çok 100. Uyarı tamamen kapatılamaz.
-- Açıklama metni: "Yeni fiyat, son listenizdeki fiyattan bu orandan fazla farklıysa yayımdan önce sizi uyarırız. Yayımı durdurmaz."
+- Açıklama metni: "Yeni fiyat, son listenizdekinden bu orandan fazla yüksekse yayımdan önce sizi uyarırız. Düşüşte sınır aynıdır, ama en çok
+  %50'dir. Yayımı durdurmaz." Örnek: 100 seçilirse fiyat iki katını aşınca ya da yarısının altına inince uyarı çıkar.
 - Hâller: hiç değiştirilmemiş (50), kaydedildi, sınır dışı değer ("5 ile 100 arasında bir tam sayı yazın"), başka kullanıcı aynı anda değiştirdi.
 
 ### Her ekran için ayrıca
