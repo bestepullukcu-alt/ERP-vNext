@@ -3,14 +3,14 @@ id: MOD-0156-FU05
 name: Distributor Self-Service Price Entry
 parent: MOD-0156
 parent_name: Price Lists & Discount Guardrails
-siblings: MOD-0156-FU04 (Distributor Price Lists — gönderimin dönüştüğü liste) · MOD-0168-FU02 (Distributor As Seller) · MOD-0156-FU03 (Destination Country And Distributor In Discount Rules)
+siblings: MOD-0156-FU04 (Distributor Price Lists — aynı liste kaydı, bizim ekibin girişi) · MOD-0168-FU02 (Distributor As Seller) · MOD-0156-FU03 (Destination Country And Distributor In Discount Rules)
 domain: commercial-suite
 service: Diten.CrmService
-frontend: frontend/Diten.Web (iki yeni ekran — ikisi de mockup yanıtını bekler, S-A)
-shell: tenant (iç ekran); distribütör ekranının kabuğu kararlaştırılmadı (S-D)
+frontend: frontend/Diten.Web (yeni distribütör ekranı — mockup bekleniyor; mevcut fiyat listesi ekranına "geri al" ve "distribütör onayı bekliyor")
+shell: tenant (mevcut iç ekran); distribütör ekranının kabuğu kararlaştırılmadı (S-D)
 golden_reference: compact
 data_mode: server
-screens: DistributorPriceSubmissions (iç gelen kutusu, yeni) · DistributorPortal (distribütör, yeni)
+screens: DistributorPortal (distribütör, yeni) · PriceLists (mevcut; "geri al" ve süzgeç)
 entity_base: EntityBase
 status: draft
 runtime_code_allowed: false
@@ -19,16 +19,18 @@ branch: feature/crm/mod-0156-fu05-distributor-price-entry
 started: 2026-12-25
 target: TBD (CT-APR-02 + ready-for-dev + CT-APR-01 sonrası)
 form_field_count: 10
-decision_ids: [K-DF-1]
+decision_ids: [K-DF-1, K-DF-6]
 predecessor: MOD-0156 (fiyat listesi) · MOD-0156-FU04 DL-1 (listenin sahibi, `EntryOrigin`)
-consumers: MOD-0156-FU04 (kabul edilen gönderim distribütör listesi taslağı olur)
+consumers: MOD-0156-FU04 (yayımlanan liste aynı kayıtta tutulur) · MOD-0168-FU02 (sipariş bu listeden fiyatlanır)
 dependencies:
   - MOD-0156-FU04 (DL-1 — distribütör listesi; DL-2'den önce)
-  - MOD-0360 (distribütör hesabı, girişi, hesap ↔ distribütör bağı — ayrı Auth paketi, henüz yok; DL-5'ten önce)
+  - MOD-0360 (distribütör hesabı, girişi, hesap ↔ distribütör bağı, etkin hesap sorgusu — ayrı Auth paketi, henüz yok; DL-5'ten önce)
+  - MOD-0033 (CRM'in servis kimliği: yeni izinli çift — ayrı Auth paketi, henüz yok; DL-5'ten önce)
   - MOD-0032 (Gateway rota ve aktör izin listesi; DL-5)
+  - MOD-0168 (ön sipariş ayarına bir adres alanı; yalnız DL-8, beyan edilmiş dokunuş)
+  - Platform bildirim kataloğu ve şablonları (yalnız DL-8; beyan edilmiş dokunuş, XMC-001)
   - MOD-0149 (Account — distribütör ve deposu; salt okuma)
-  - MOD-0290 (MDM ürün) · MOD-0048 (para birimi) — yalnız kabul adımında, bizim kullanıcının yetkisiyle
-  - MOD-0023 (dört göz onayı; değişmez)
+  - MOD-0290 (MDM ürün: MOD-0290-FU08 iç okuma uçları ve CRM'in izin listesine girmesi; DL-5'ten önce)
 ---
 
 # MOD-0156-FU05 — Distribütörün kendi fiyatını girmesi
@@ -36,15 +38,20 @@ dependencies:
 > **TASLAK — kod izni vermez.** Sıra: CT-APR-02 bağımsız inceleme → `ready-for-dev` sahip kararı → aynı SHA'ya CT-APR-01
 > onay satırı → kod. **Risk: yüksek** (şirket dışı kullanıcı, kiracı ve satır yalıtımı, Gateway).
 >
-> **Ne getirir:** distribütör kendi fiyatını ekrandan ya da Excel'le girip gönderir. Bizim ekip bakar; kabul ederse gönderim
-> distribütör listesi taslağı olur ve bugünkü onaydan geçer. Distribütör yalnız kendi gönderimlerini ve listelerini görür.
+> **Ne getirir:** distribütör kendi fiyatını ekrandan ya da Excel'le girer ve **kendisi yayımlar**. Bizden kimse onaylamaz; otomatik
+> denetimden geçmeyen liste yayımlanmaz. Yalnız kendi listelerini görür ve yazar. Hatalı listeyi kendisi ya da bizim ekip geri alır.
+> Listeyi **bizim ekip** girdiyse, ikinci kişimizin onayından sonra distribütörün onayı da istenir (§4.7).
 >
-> **Sahip kararı (2026-12-25):** «ikisi paralel ilerletelim» — bizim ekibin girişi (MOD-0156-FU04) ve bu iş birlikte yürür; biri
-> ötekini bekletmez. **Karar kaydı:** `docs/records/decisions/2026-12/rc4-rc5-owner-decisions-01.md`.
+> **Sahip kararları (2026-12-25):** «ikisi paralel ilerletelim» — bizim ekibin girişi (MOD-0156-FU04) ile birlikte yürür. "Distribütörün
+> girdiği fiyat listesini yayımlanmadan önce bizden biri onaylasın mı?" → «gerek yok o onun fiyat listesi».
+> **Karar kaydı:** `docs/records/decisions/2026-12/rc4-rc5-owner-decisions-01.md`.
 >
 > **Kod kanıtı:** `dosya:satır` atıfları `origin/main` 911ed3a72'den ölçüldü, 2026-12-25. Ölçülmeyen yerde "ölçülmedi" yazar.
 >
-> **Revizyon 1 (2026-12-25):** ilk sürüm.
+> **Revizyon 3 (2026-12-25):** bizim ekibin girdiği listeye distribütör onayı (§4.7, DL-7) ve e-postalar (§4.8, DL-8) eklendi; S-A ve
+> S-E kapandı; ekran dilimi mockup'ı bekler. Aynı gün S-H, S-I ve S-K da kapandı: ilk listeyi kimin girdiği fark etmez, sapan fiyat açık onay
+> ister, ürün kodları dolu şablon var (§4.3, §4.9). **Revizyon 2 (2026-12-25):** kabul, geri gönderme, onay ve iç gelen kutusu kalktı; distribütör doğrudan yayımlar. Ürün denetimi için
+> CRM'e servis kimliği gerekti (§4.4). Bulgu tablosu §18'de. **Revizyon 1:** ilk sürüm (bizim kabulümüzle).
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -57,10 +64,11 @@ dependencies:
 **Neden ayrı paket (MOD-0156-FU04'ün dilimi değil).**
 1. Şirket dışından kullanıcı getirir: hesap türü, giriş, bağ ve Gateway izni Auth güvenlik işidir ve ayrı onaylayıcı ister (Ali).
 2. MOD-0156-FU04 dış kullanıcı içermeyen bir liste işidir; aynı pakette olsalar o iş bu onayı beklerdi.
-3. İnceleme konuları ayrıdır: orada doğru liste seçimi, burada dış kullanıcının neyi görebildiği.
+3. İnceleme konuları ayrıdır: orada doğru liste seçimi, burada dış kullanıcının neyi görebildiği ve yazabildiği.
 
-**Üç parça, üç ev.** Gönderim, kabul ve iki ekran bu pakettedir. Hesap, giriş ve bağ **MOD-0360'ın ayrı takip paketidir**; numarası
-burada uydurulmadı (S-B), §7.1 yalnız ondan bekleneni yazar. Gateway kodu MOD-0032 sahibinin ve `integration-agent`'ındır.
+**Parçalar ve evleri.** Taslak, denetim, yayım, geri alma ve ekran bu pakettedir. Hesap, giriş ve bağ **MOD-0360'ın**, CRM'in servis
+kimliği **MOD-0033'ün** ayrı takip paketidir; numaraları burada uydurulmadı (S-B, S-J), §7.1 yalnız onlardan bekleneni yazar.
+Gateway kodu MOD-0032 sahibinin ve `integration-agent`'ındır.
 
 Kayıt defteri satırı bu pakette yazılmadı; CT işidir.
 
@@ -68,34 +76,42 @@ Kayıt defteri satırı bu pakette yazılmadı; CT işidir.
 
 **Amaç.** Fiyatı bilen distribütördür. Bugün dosyayı bize gönderir, biz gireriz; gecikme ve yazım hatası buradan doğar.
 
-**Hedef kullanıcı.** Distribütörün fiyat sorumlusu (şirket dışı); fiyatı alan bizim ekip; onaylayan ikinci kişi.
+**Hedef kullanıcı.** Distribütörün fiyat sorumlusu (şirket dışı). Bizim ekip yalnız izler ve gerekirse listeyi geri alır.
 
 **Bugün.** Dış kullanıcı yok. CRM dış aktör türü tanımaz; Gateway `tenant_user` dışındaki aktörü kiracı uçlarında 403 ile durdurur
 (`TenantResolutionMiddleware.cs:229-236`). Tedarikçi kullanıcısı için hesap türü ve bağ kaydı main'dedir; tedarikçi girişi, belirteci
 ve Gateway izni değildir (MOD-0360-FU01 DL-2, DL-3).
 
 **Akış.**
-1. Distribütör taslak açar: elle, son listesinden kopyalayarak ya da Excel'le. Gönderir.
-2. Bizim ekip gelen kutusunda açar; sistem ürünleri ve para birimini o anda denetler.
-3. "Kabul et" bir `PriceList` taslağı üretir (`EntryOrigin = seller`); "geri gönder" nedenini distribütöre gösterir.
-4. Taslak bugünkü onaya gider; kabul eden kişi onaylayamaz. Yayımlanınca distribütör sonucu görür.
+1. Distribütör taslak açar: elle, son listesinden kopyalayarak ya da Excel'le (şablonu portaldan iner). İlk listesini kendisi de girebilir.
+2. "Denetle" hataları, son listeye göre farkı ve çok sapan fiyatları gösterir; hiçbir şey yayımlamaz.
+3. "Yayımla" aynı denetimleri yeniden yapar; çok sapan fiyat varsa "Doğru, devam et" onayı ister. Hata yoksa liste o anda `published` olur; başlangıç günü gelince siparişler onu kullanır.
+4. Bizim ekibe e-posta gider. Hata sonradan fark edilirse distribütör ya da bizim ekip listeyi geri alır; bir önceki geçerli liste
+   yeniden kullanılır.
+
+**İkinci akış — listeyi bizim ekip girdi.** İkinci kişimiz onaylar (MOD-0156-FU04) → distribütörün etkin hesabı varsa liste onun onayını
+bekler, eski liste kullanılmaya devam eder → onaylarsa yayımlanır, gerekçeyle reddederse taslağa döner.
 
 **Kapsam dışı (adıyla):**
 
 | Konu | Nerede |
 |---|---|
 | Distribütör hesabı, giriş, parola, e-posta kodu, bağ kurma ekranı | MOD-0360 takip paketi (S-B) |
+| Auth'ta CRM'in servis kimliği; MDM'de CRM'e okuma izni | MOD-0033 ve MOD-0290 takip işleri (S-J) |
+| Bizim ekibin girdiği liste, onun iki kişilik onayı ve hesapsız distribütöre bilgi e-postası | MOD-0156-FU04 (K-DF-6); bu paket yalnız **sonraki** adımı, distribütörün onayını ekler |
 | İnternete açılma koşulları (hız sınırı, güvenilir vekil) | MOD-0032 takip işi (MOD-0360-FU01 §20 FU-A) |
 | Distribütörün stok, sipariş ya da satış görmesi | yok; ayrı istek gerekir |
 | Distribütörün kendi ürün kodu | MOD-0156-FU04 §20 |
-| Bildirim (yeni gönderim, geri gönderme) | S-E |
+| Liste geri alınınca distribütöre e-posta | S-O |
 
 ## 2. Ownership and Boundaries
 
 | Bilgi | Sahip | Bu paket |
 |---|---|---|
-| Gönderim ve satırları | MOD-0156 (bu paket) | yazar |
-| Fiyat listesi, onay | MOD-0156 | kabul adımında taslak üretir; başka yazma yok |
+| Taslak ve satırları | MOD-0156 (bu paket) | yazar |
+| Fiyat listesi | MOD-0156 | yayım adımında `seller` kaynaklı liste üretir, geri alır; `own-team` listede yalnız §4.7'deki durum geçişleri |
+| E-posta gönderimi, şablon, alıcı adresi çözme | Platform bildirim | olayı ve değişkenleri verir (DL-8) |
+| Şirketimizin fiyat listesi, iskonto / MF kuralları | MOD-0156 | distribütör ucu hiçbir koşulda yazmaz ve göstermez |
 | Hesap ↔ distribütör bağı, giriş, belirteç | MOD-0360 (Auth) | belirteçteki değeri okur, saklamaz |
 | Hesap ↔ çalışan bağı | MOD-0360-FU03 (taslak) | ilgisiz: distribütör çalışan değildir; o paket tedarikçi hesabını reddeder, distribütör türü de o listeye girmeli |
 | Distribütör ve depo | MOD-0149 | okur |
@@ -104,80 +120,223 @@ ve Gateway izni değildir (MOD-0360-FU01 DL-2, DL-3).
 
 | Nesne | Değişiklik | Dilim |
 |---|---|---|
-| `DistributorPriceSubmission`, `DistributorPriceSubmissionRow` | yeni; koleksiyonlar `commercial_distributor_price_submissions`, `…_rows` | DL-1 |
+| `DistributorPriceSubmission`, `DistributorPriceSubmissionRow` (distribütörün taslağı) | yeni; koleksiyonlar `commercial_distributor_price_submissions`, `…_rows` | DL-1 |
 | Distribütör uçları `api/commercial/distributor-portal/**` | yeni | DL-1, DL-3 |
 | Dış aktör kapısı (CRM) | yeni: `distributor_user` yalnız bu uçlara girer; bu uçlara yalnız o girer | DL-1 |
 | İzin anahtarları `commercial.distributor-prices.read`, `.submit` | yeni | DL-1 |
-| İç uçlar `api/commercial/distributor-price-submissions/**` | yeni | DL-2 |
-| `PriceList.SourceSubmissionId` | eklemeli alan | DL-2 |
-| `DistributorPriceSubmissions` ekranı | yeni | DL-4 |
+| Yayım adımı, `PriceList.SourceSubmissionId`, kısmi tekil indeks | yeni / eklemeli | DL-2 |
+| CRM servis kimliği istemcisi ve MDM iç ürün okuması | yeni | DL-2 |
+| `PriceListStatuses.Withdrawn`, `WithdrawnBy`, `WithdrawnAt`, `WithdrawReason`; geri alma ucu | yeni | DL-2 (distribütör), DL-4 (bizim ekip) |
+| `PriceListStatuses.AwaitingSeller` (`awaiting_seller`); `PriceList` alanları `AwaitingSellerAt`, `SellerCheckPending`, `SellerRemindersSent`, `SellerDecision`, `SellerDecisionBy`, `SellerDecisionAt`, `SellerDecisionReason` | eklemeli | DL-7 |
+| Etkin hesap sorgusu istemcisi (Auth) ve zamanlayıcı | yeni | DL-7 |
+| Dört fiyat listesi e-posta olayı; `PreOrderSettings.PriceListNoticeEmail` | yeni / eklemeli | DL-8 |
+| `PriceLists` ekranı | kaynak süzgeci, "geri al"; onay bekleyen liste | DL-4; DL-7 |
 | `DistributorPortal` ekranı | yeni | DL-6 |
 
 ## 4. Entity Fields
 
-### 4.1 Gönderim
+### 4.1 Taslak
 
 | Alan | Tür | Zorunlu | Kaynak ve kural |
 |---|---|---|---|
 | `TenantId`, `LegalEntityId`, `DistributorAccountId`, `BindingId` | Guid | evet | **yalnız belirteçten**; gövdede ya da başlıkta gelen değer kullanılmaz |
 | `SellerAccountId` | Guid | evet | listenin kimin için olduğu: distribütörün kendisi ya da alt hesabı olan depo |
-| `Currency` | string | evet | üç büyük harf; kümede olup olmadığı kabulde denetlenir |
-| `ValidFrom`, `ValidTo` | DateOnly, DateOnly? | evet, hayır | bitiş başlangıçtan önce olamaz |
-| `Note` | string? | hayır | en çok 500; yalnız bizim ekip görür |
-| `Status` | string | sunucu | `draft`, `submitted`, `returned`, `accepted`, `discarded` |
-| `SubmittedBy`, `SubmittedAt` | string?, DateTimeOffset? | sunucu | gönderen hesabın kimliği |
-| `ReviewedBy`, `ReviewedAt`, `ReturnReason` | string?, DateTimeOffset?, string? | sunucu / evet | neden zorunlu, en çok 500; distribütöre gösterilir, `ReviewedBy` gösterilmez |
-| `PriceListId` | Guid? | sunucu | kabulde oluşan taslak |
+| `Currency` | string | evet | üç büyük harf; izinli küme §4.3 |
+| `ValidFrom`, `ValidTo` | DateOnly, DateOnly? | evet, hayır | §4.3 |
+| `Note` | string? | hayır | en çok 500; yalnız distribütör görür |
+| `Status` | string | sunucu | `draft`, `published`, `discarded` |
+| `PublishedBy`, `PublishedAt`, `PriceListId` | string?, DateTimeOffset?, Guid? | sunucu | yayımlayan hesabın kimliği, oluşan liste |
+| `DeviationConfirmedAt`, `DeviationRowCount` | DateTimeOffset?, int | sunucu | sapan fiyat onayı (§4.3.2); onaylayan `PublishedBy`'dır |
 | `FileName`, `FileSha256` | string? | sunucu | dosyanın kendisi saklanmaz (`PriceListImport` gibi) |
 
 **Satır:** `RowNo`, `SkuCode` (bizim ürün kodumuz), `DepotPrice`, `PharmacistPurchasePrice`, `PublicPrice`, `VatRate`.
-Görünen kayıt kodu yoktur; gönderim listenin sahibi ve başlangıç tarihiyle anılır (`PriceList` gibi).
+Ürün adı saklanmaz; ekranda koddan okunur (önce CRM'in liste kalemleri, yoksa §4.4'teki ürün okuması). Görünen kayıt kodu yoktur; liste, sahibi ve başlangıç tarihiyle anılır (`PriceList` gibi).
 
-### 4.2 Neden ayrı kayıt, neden doğrudan `PriceList` taslağı değil
+**Neden taslak ayrı kayıt.** Taslakta hatalı satır durabilir; `PriceList` kaydına yalnız denetimden geçmiş veri girer. `PriceList` ve
+DTO'su iç bilgi de taşır (`CreatedBy`, onay turları, karar notları); dış kullanıcı ona hiç dokunmaz.
 
-1. CRM ürün, para birimi ve onay çağrılarını **çağıranın belirteciyle** yapar; servis kimliği yoktur
-   (`MdmPricingDirectories.cs:239-247`, `GatewayClaimWorkflowClient.cs:12-16`). Dış kullanıcının belirteci bu servislerde reddedilir ve
-   reddedilmelidir. Bu yüzden denetim, kabul adımında bizim kullanıcının belirteciyle yapılır.
-2. `PriceList` kaydı ve DTO'su iç bilgi taşır (`CreatedBy`, onay turları, karar notları).
-3. Reddedilen dış veri fiyat kayıtlarına hiç girmez.
+### 4.2 Yayım
 
-### 4.3 Durum
+- **Onay yok.** Dört göz akışı (`COM-PRICING-PUBLISH`, MOD-0023) bu yolda hiç başlatılmaz. Bugünkü akış zaten kullanılamazdı: iş akışı
+  çağıranın belirteciyle başlar ve servis kimliği bilerek yoktur, yoksa "gönderen onaylayamaz" kuralı kapanırdı
+  (`GatewayClaimWorkflowClient.cs:12-16`). Burada ikinci kişi olmadığı için o kurala gerek de yoktur.
+- **Dar kapı.** Onaysız `published` liste yalnız tek bir alan metodundan doğar ve metot şunları zorlar: `EntryOrigin = seller`,
+  `SellerAccountId` dolu ve belirteçteki distribütörün kapsamında, `SourceSubmissionId` dolu. `SellerAccountId = null` (şirketimizin
+  listesi) bu yoldan geçemez. Bizim ekibin yolu değişmez.
+- Mevcut yayım denetimlerinden çakışma ve "boş liste" aynen kullanılır (`PricingApproval.cs:90-101`); yalnız görev ayrılığı atlanır.
+- Liste: ülke hesaptan (MOD-0156-FU04 §4.2), `Kind = company`, `CreatedBy` ve `PublishedBy` = distribütör hesabının kimliği. Adı
+  sunucu üretir (hesap kodu ve başlangıç tarihi); distribütörün metni ada girmez, çünkü ad temsilciye döner (`PriceListRef.Name`).
+- **Yineleme ve yarış.** Listenin kimliği taslağın kimliğidir: yarım kalan yayım yinelenince ikinci liste oluşmaz,
+  biten yayımın yinelemesi 409 ve listenin kimliğini alır. Önce kalemler, sonra
+  liste yazılır; liste görünmeden fiyat kullanılmaz. Aynı (kiracı, şirket, satıcı, başlangıç günü) için iki yayımlı `seller` listesini
+  kısmi tekil indeks engeller; ikincisi 409 `price_list_overlap`.
+- Yayımlanan taslak değişmez; yeni fiyat yeni listedir.
 
-| Olay | Önce → sonra | Kim |
+### 4.3 Yayımı engelleyen otomatik denetimler
+
+| Denetim | Kural | Kaynak |
 |---|---|---|
-| düzenle, satır yaz, dosya yükle | `draft` / `returned` → aynı | distribütör |
-| gönder | `draft` / `returned` → `submitted` | distribütör |
-| geri çek | `submitted` → `draft` | distribütör |
-| sil | `draft` / `returned` → `discarded` | distribütör |
-| geri gönder | `submitted` → `returned` (neden zorunlu) | bizim ekip |
-| kabul et | `submitted` → `accepted` + liste taslağı | bizim ekip |
+| Ürün | kod var ve ürün emekli değil | MDM, CRM'in servis kimliğiyle (§4.4) |
+| Tekrar | aynı ürün bir kez | satırlar |
+| Fiyat | en az bir fiyat; yazılan her fiyat **sıfırdan büyük**, en çok 4 ondalık | `PriceListItemValidator` sıfırı kabul eder (`PriceListValidators.cs:65`); bu yolda ek kural |
+| KDV | 0–100 | aynı doğrulayıcı |
+| Para birimi | izinli kümede (§4.3.1) | CRM kaydı ve satıcının ülkesi |
+| Tarih | başlangıç bugünden önce olamaz; bitiş ≥ başlangıç; aynı gün yayımlı liste yok | — |
+| Satıcı | distribütör ya da deposu hâlâ geçerli, ülkesi dolu | Account |
+| Satır sayısı | 1–2.000 | §8 |
 
-- Aynı `SellerAccountId` için tek `submitted` gönderim olur; ikincisi 409 `distributor_submission_open` (kısmi tekil indeks).
-- Geçişler sürüm denetimlidir. Geri çekme ile kabul yarışırsa biri kazanır, öteki 409 alır.
-- Kabul yinelenirse ikinci liste oluşmaz; ilk listenin kimliği döner.
+Bir satır bile tutmazsa **hiçbir şey yayımlanmaz**; bütün hatalı satırlar numarasıyla döner. "Denetle" ucu aynı denetimi yapar, son geçerli
+listeye göre eklenen, çıkan, değişen ve çok sapan fiyatları gösterir ve hiçbir şey yazmaz.
 
-### 4.4 Kabul
+#### 4.3.1 İzinli para birimi ve ilk liste
 
-- Denetim: her satırın ürün kodu MDM'de bulunur, ürün emekli değildir, fiyatlar `PriceListItemValidator` kuralından geçer, para birimi
-  kümededir, `SellerAccountId` hâlâ geçerlidir. Bir satır bile tutmazsa kabul 400 döner ve satır listesi görünür. **Kısmi kabul yok**:
-  eksik liste distribütörün fiyatı değildir.
-- Oluşan taslak: `SellerAccountId`, ülke hesaptan (MOD-0156-FU04 §4.2), `Kind = company`, `EntryOrigin = seller`, `SourceSubmissionId`;
-  `CreatedBy` kabul eden kullanıcıdır, yani onu onaylayamaz (`WorkflowApprovalCore.cs:78-82`).
-- Liste adını sunucu üretir: hesap kodu ve başlangıç tarihi. Distribütörün yazdığı metin ada girmez, çünkü ad temsilciye döner
-  (`PriceListRef.Name`).
-- `EntryOrigin = seller` taslakta kalemler kilitlidir: 409 `price_list_seller_items_locked`. Yanlış fiyat geri gönderilir ya da
-  taslak silinir ve MOD-0156-FU04 yoluyla kendi listemiz girilir (yazar yorumu, S-G).
-- Aynı gün başlayan yayımlı liste kuralı bugünkü gibi onay anında çalışır.
+Soru: "Distribütörün ilk listesini bizim ekip mi girsin?" Sahip: «sıra farketmez» (S-H). **CT yorumu:** ilk listeyi distribütör de bizim ekip
+de girebilir; bizim girmemiz şart değildir. Bu yüzden izinli küme önceki listeye bağlı kalamaz. Küme iki kaynağın **birleşimidir**:
 
-### 4.5 Distribütör ne görür, ne görmez
+1. o satıcının bu şirketimizdeki yayımlı listelerinde (kim girdiyse) kullanılmış para birimleri;
+2. satıcının ülkesinin resmî para birimi: `Account.CountryRef` → `CountryCodes.Normalize` → `RegionInfo.ISOCurrencySymbol`.
+
+- **Neden bu (yazar önerisi, S-R).** Ülkeden para birimi .NET'in kendi verisinden okunur: kodda sabit liste, yeni ayar, BRD çağrısı, Auth ya da
+  Platform işi yoktur. Platform para birimi listesini aynı kaynaktan kurar (`PlatformLookupProvider.cs:445-456`); CRM de `RegionInfo`
+  kullanır (`KnowledgePathReleaseHandlers.cs:218`). Hesapta para birimi alanı yoktur; şirketimizin para birimi (`LegalEntity.BaseCurrencyCode`)
+  bizim ülkemizindir, satıcının değil.
+- Başka para birimi gerekiyorsa (ör. dolar) o para birimindeki ilk listeyi bizim ekip girer; BRD denetiminden geçer ve sonra küme onu içerir.
+- Ülkenin para birimi okunamazsa yalnız 1. kaynak kalır; küme boşsa yayım durur ve ileti "şirketle görüşün" der. Ülke para birimini
+  değiştirdiğinde sunucunun kültür verisi eskiyse eski kod gelir; çözüm yine bizim ekibin girdiği listedir.
+- Portal kümeyi verir; ekran serbest metin değil seçim gösterir, tek seçenek varsa seçili gelir.
+
+#### 4.3.2 Çok sapan fiyat
+
+Soru: "Fiyat eskisinden çok farklıysa (örneğin %50) sistem yayımı durdursun mu? Önerim: hayır, yalnız uyarsın ve 'Doğru, devam et' onayı
+istesin." Sahip: «tamam» (S-K).
+
+- **Karşılaştırma:** aynı satıcının son geçerli listesi (`LastValidOn`), aynı ürün, üç fiyatın her biri ayrı: `|yeni − eski| / eski > %50`. Tam
+  %50 uyarmaz. Eski fiyat yoksa ya da sıfırsa, ilk listede ve para birimi değiştiyse oran hesaplanmaz; uyarı çıkmaz.
+- **Sunucuda zorunlu:** sapan satır varken onaysız yayım isteği 409 `distributor_price_deviation_unconfirmed` alır; yanıt sapan her satırın
+  numarasını, kodunu, eski ve yeni fiyatını ve oranını, ayrıca karşılaştırılan listenin kimliğini döner. Yayım olmaz.
+- **Onay neye verilir:** istek, denetlenen taslak sürümünü (`expectedVersion`) ve karşılaştırılan listenin kimliğini taşır. Taslak ya da
+  karşılaştırılan liste değiştiyse onay geçersizdir ve 409 yeniden döner. Onay taslağa ve merkezi kayda yazılır.
+- **Eşik:** kodda tek sabit, %50 (yazar önerisi, S-T). Yalnız uyarıdır, yayımı durdurmaz; ayar bugün kimsenin istemediği bir ekran ve yetki getirirdi.
+- Bizim ekibin girdiği listede (§4.7) bu onay istenmez; distribütör farkları ve sapan satırları görerek onaylar.
+
+### 4.4 Dış kullanıcı adına başka servise nasıl gidilir
+
+**Sorun (ölçüldü).** CRM ürünü ve para birimini Gateway üzerinden **çağıranın belirteciyle** okur (`MdmPricingDirectories.cs:14-15`,
+`:239-247`; `GatewayReferenceDataValidator.cs:485-490`). Dış kullanıcının belirteci orada geçmez ve geçmemelidir. CRM'in servis kimliği yoktur;
+elindeki iç anahtar (`X-Internal-Api-Key`) MDM'de kullanılmaz.
+
+| İhtiyaç | Çözüm | Neden bu |
+|---|---|---|
+| Ürün | CRM'in kendi servis belirteci: Auth `POST api/internal/v1/auth/service-tokens/issue` (main'de), hedef kitle `TRUSTED_MDM_REFERENCE_CONSUMER`; MDM'in iç okuma uçları (MOD-0290-FU08) | MOD-0033-FU05'in Platform için izlediği yolun aynısı |
+| Para birimi | servis çağrısı yok; izinli küme satıcının yayımlı listelerinden | Platform'un referans veri şeması yalnız `Diten.MDM`'i kabul eder (`TrustedServiceTokenValidationExtensions.cs:18`, `:309`); ikinci bir Auth + Platform işi açmaya değmez |
+| Onay | yok (§4.2) | — |
+
+**Bugün eksik olan.**
+1. Auth'un kapalı çift tablosunda CRM yok (`ServiceIdentityTokenAudiencePolicy.cs:30-37`). `Diten.CRM` × `TRUSTED_MDM_REFERENCE_CONSUMER`
+   eklemek kendi onayı olan bir Auth paketidir (`:26-29`) — **Ali**. Kimlik, sır ve kiracı izni ortam başına ayrıca girilir.
+2. MOD-0290-FU08'in iç uçları main'de değil (paket onaylı). CRM'in izin listesine girmesi MDM sahibinin işidir: `skus/bulk-read` ve
+   `stockable-items`.
+3. MOD-0290-FU08 AK-10 açık: kapsamı `Enforced` olan kiracıda servis yolunun ürün okuması 403 döner.
+
+**CRM'deki davranış.** Belirteç kısa ömürlüdür ve bellekte tutulur; distribütörün belirteci hiçbir dış çağrıya konmaz. Kod önce CRM'in bildiği
+eşleşmeden (o şirketin yayımlı listeleri) kimliğe çevrilir ve toplu okunur (200'lük); bilinmeyen kod tek tek aranır. Yanıt alınamaz ya da
+403 gelirse 503 döner, yayım olmaz, taslak durur. Yayımdan sonra emekliye ayrılan ürün listeyi bozmaz (bugünkü davranış).
+
+### 4.5 Geri alma
+
+**Sahip kararı (S-I, 2026-12-25).** "Hatalı bir distribütör listesini bizden tek kişi geri alabilsin mi? Önerim: evet, nedenini yazarak." →
+«tamam». Distribütörün kendi listesini de geri alabilmesi yazar yorumudur (S-I ek). Onay kalktığı için hatalı fiyatı durduran bir yol gerekir; bugün yayımlı listeyi yürürlükten
+kaldıran komut yoktur (`PricingControllers.cs:34-88`).
+
+- `published` → `withdrawn`, dönüşü yok. Yalnız `EntryOrigin = seller` listeler; şirketimizin ya da ekibimizin girdiği liste bu yolla
+  geri alınamaz (409 `price_list_not_withdrawable`). `seller` ile sınırlama yazar yorumudur; bizim girdiğimiz distribütör listesi yeni
+  sürümle düzeltilir (MOD-0156-FU04 §19).
+- Kim: bizim ekipten `commercial.price-lists.publish` taşıyan **bir** kişi, neden zorunlu; distribütör kendi `seller` listesi için.
+- Etki: liste artık seçilmez, bir önceki geçerli liste kullanılır (MOD-0156-FU04 §4.3); hiç liste kalmazsa sipariş fiyatsız açılır
+  (K-DF-3 ek). Gönderilmiş siparişler kendi fiyatını taşır, değişmez.
+- Distribütör nedeni görür; geri alan kişinin kimliğini görmez, "şirket" yazar.
+- Yeniden yayımı da durdurmak için Auth'taki bağ kaldırılır (§7.1).
+
+### 4.6 Distribütör ne görür, ne görmez
 
 | Görür | Görmez |
 |---|---|
-| kendi gönderimleri, durumu, geri gönderme nedeni | başka distribütörün ya da şirketin hiçbir kaydı |
-| kendisinin ve depolarının **yayımlı** listeleri: tarih, para birimi, kalemler | onaydaki ve taslak listeler, onay turu, karar notu, bizim kullanıcıların kimliği |
-| bağlı olduğu şirketimizin adı, kendi depolarının adı | şirketimizin kendi fiyat listesi, iskonto / MF kuralı, maliyet, siparişler, temsilci ve eczane adı |
+| kendi taslakları ve denetim sonucu | başka distribütörün ya da şirketin hiçbir kaydı |
+| kendisinin ve depolarının yayımlı ve geri alınmış listeleri: tarih, para birimi, kalemler, kaynağı (kendisi / şirket); **kendi onayını bekleyen** şirket listesi (§4.7) | bizim ekibin taslak ve iç onaydaki listeleri, onay turu, karar notu, kullanıcılarımızın kimliği |
+| bağlı olduğu şirketimizin adı, kendi depolarının adı | şirketimizin fiyat listesindeki fiyatlar (şablonda yalnız ürün kodu ve adı, §4.9), iskonto / MF kuralı ve maliyet seçimi, siparişler, temsilci ve eczane adı |
 
 Dış yanıtlar için ayrı DTO yazılır; `PriceListDto` bu uçlardan dönmez.
+
+### 4.7 Bizim ekibin girdiği liste: distribütörün onayı
+
+**Sahip kararı (K-DF-6, 2026-12-25).** "Distribütörün listesini bizim ekip girerse ikinci bir kişi onaylasın mı?" → «evet hatta
+distributöre de mail onay falan gitsin distributörde sonuçta sisteme girebilecek». **Bu bölümün geri kalanı CT yorumudur, sahip teyidi
+bekliyor (S-L);** yanıtsız kalma kuralı yazar önerisidir (S-M).
+
+- **Ne zaman.** Ekran, yeni sürüm ya da Excel fark etmez: `own-team` ve satıcılı her liste önce bizim ikinci kişimizin onayından geçer.
+  Bugün bu onay listeyi doğrudan yayımlar (`PricingApproval.cs:128-134`); DL-7 araya tek adım koyar.
+
+| Distribütörün etkin hesabı | İkinci kişimiz onaylayınca |
+|---|---|
+| var | liste `awaiting_seller` olur; fiyatta **kullanılmaz**, eski liste sürer; distribütöre e-posta gider |
+| yok | bugünkü gibi hemen yayımlanır; bilgi e-postası MOD-0156-FU04 DL-5'indir |
+| Auth yanıt vermedi | `awaiting_seller` ve `SellerCheckPending`; zamanlayıcı yeniden sorar, yanıta göre üst iki satırdan biri uygulanır. Yanıt gelmeden yayımlanmaz |
+| sorgu kapalı (ayar yok) | hesap yok sayılır. Ayar **DL-6 ve DL-8 canlıya çıkınca** açılır: distribütör onaylayabileceği ekran olmadan liste bekletilmez |
+
+- **Etkin hesap:** bu kiracı ve bu şirketimiz için listenin distribütörüne bağlı, kapatılmamış hesap. Liste deponunsa deponun üst hesabına
+  bakılır. CRM bunu bilmez, Auth'a sorar (§7.1).
+- **Onay yalnız portalda.** E-postadaki bağlantı portalın giriş korumalı sayfasına götürür; bağlantıda belirteç ya da karar yoktur.
+- **Onaylarsa:** çakışma, boş liste ve satıcının geçerliliği o anda yeniden denetlenir, sonra `published`. Başlangıç günü geçmişse bugünkü
+  geç onaydaki gibi davranılır (`:83-96` tarih denetlemez); gönderilmiş siparişler değişmez. Listeyi yalnız olduğu gibi onaylar, düzeltemez.
+- **Reddederse:** gerekçe zorunlu; liste `draft` olur. Düzeltilen liste yeniden ikinci kişimizin, sonra distribütörün onayına gider.
+- **Bizim ekip** bekleyen listeyi gerekçeyle taslağa alabilir. Distribütörün yerine onaylayamaz ve onayı atlayamaz.
+- **Yanıt gelmezse (S-M):** 3. ve 7. gün hatırlatma; 7. gün bizim ekibe de haber. Kendiliğinden yayım ve kendiliğinden iptal yok:
+  eski liste sürer, bizim ekip arar ya da listeyi taslağa alır.
+- **Zamanlayıcı:** CRM'de Hangfire yok; `VisitNotificationHostedService` deseni (`PeriodicTimer`, 15 dk) izlenir. Aynı kaydı iki örnek
+  işlerse sürüm denetimi ikincisini durdurur.
+- Hesap beklerken kapatılırsa liste bekler; bizim ekip taslağa alıp yeniden gönderir, o zaman hesapsız yol işler.
+
+### 4.8 E-postalar
+
+Yol bugünküdür: `POST api/internal/notifications/events/dispatch`, CRM'in iç anahtarıyla (`PlatformNotificationClient.cs:21-116`);
+kullanıcının belirteci gitmez. Hiçbir e-postada fiyat, ürün adı ya da ek yoktur. E-posta gitmezse iş durmaz, günlüğe yazılır.
+
+| Olay kodu | Kime | İçerik |
+|---|---|---|
+| `commercial.pricelist.sellerpublished` (S-E, sahip: «tamam») | bizim ekip | distribütör adı, başlangıç tarihi, değişen ürün sayısı, bağlantı |
+| `commercial.pricelist.sellerapprovalrequested` (ve iki hatırlatma) | distribütör | şirketimizin adı, başlangıç tarihi, değişen ürün sayısı, portal bağlantısı |
+| `commercial.pricelist.sellerrejected` | listeyi giren ve onaylayan kişimiz | distribütör adı, başlangıç tarihi, bağlantı; gerekçe ekranda okunur |
+| `commercial.pricelist.sellerapprovaloverdue` (7. gün) | listeyi giren ve onaylayan kişimiz | distribütör adı, başlangıç tarihi, bağlantı |
+
+Hesapsız distribütöre giden bilgi e-postası MOD-0156-FU04 DL-5'indir; distribütörün kendisi onayladığı listede gitmez.
+DL-7 bildirimi bir arayüzden çağırır; gerçek gönderim DL-8'de bağlanır.
+
+**Değişen ürün sayısı:** son geçerli listeye göre eklenen, çıkan ve fiyatı değişen ürünlerin toplamı; "Denetle" ile aynı hesap.
+
+**Bizim ekibin alıcısı (yazar önerisi, S-N).** "Şu yetkiyi taşıyan kullanıcılar" sorgusu bugün yok; Platform alıcıyı yalnız kullanıcı
+kimliği, onun yöneticisi ya da e-posta olarak alır (`VisitNotifications.cs:66`). Kiracı ayarında posta kutusu ise yerleşik desendir
+(`VisitNotificationSettings`, `VisitNotification.cs:94-97`). Bu yüzden: (1) kiracı ayarındaki tek adres, `PreOrderSettings.PriceListNoticeEmail`;
+(2) boşsa o satıcının son `own-team` listesini giren ve onaylayan kişi; (3) o da yoksa e-posta gitmez, günlüğe yazılır. Alan ön sipariş
+ayarında durur, çünkü fiyat kaynağı ayarı da oradadır (MOD-0168-FU02) ve yeni ekran, izin ya da koleksiyon gerekmez.
+
+**Distribütörün alıcısı:** Auth'un verdiği etkin hesaplar (kendi dilinde) ve hesap kartındaki e-posta (`Account.cs:36`, ülkesinin dilinde).
+Platform aynı adresi tek gönderir (`InternalEventDispatchService.cs:523-538`). Platform'un dış hesabın adresini kimliğinden çözüp
+çözemediği ölçülmedi; kart e-postası bu yüzden de listededir. Hiç adres yoksa iş yine portalda görünür.
+
+### 4.9 Excel şablonu ve dışa aktarma
+
+Distribütör ürün kodlarını bilmez; ilk listeyi kendisi girecekse kodlar hazır gelmelidir (S-H'nin CT yorumu; kapsamı yazar önerisi, S-Q).
+
+- **Hangi ürünler:** şirketimizin bugün yürürlükteki **kendi** yayımlı listelerindeki ürünler ve satıcının son geçerli listesindekiler. Kod ve ad
+  liste kaleminde saklıdır (`PriceListItem.cs:12-15`); MDM çağrısı ve servis kimliği gerekmez. Emekli ürünü yayım denetimi yakalar.
+- **Neden MDM araması değil:** `stockable-items` aynı ürünü üç düzeyde (`Gsku`, `Lsku`, `FinishedGood`) ve ham maddeleri de döner, `Preparation`
+  kiracıda öteki şirketlerimizin ürünlerini de gösterir (`ProductMasterQueryHandler.cs:178-198`) ve 1.000 kayıtta kesilir (`:166`).
+- **Sızmayan:** şirketimizin fiyatı, KDV'si, liste adı ve tarihi şablona girmez; fiyat sütunları boştur. Başka distribütörün listesindeki ürün
+  şablona katılmaz.
+- **Dolu şablon:** distribütör kendi son listesini fiyatlarıyla indirebilir. Görebildiği her liste aynı yazıcıyla Excel'e aktarılır.
+- Sütunlar yükleme dosyasınınkilerle aynıdır: inen dosya doldurulup değiştirilmeden geri yüklenir.
+- Şirketimizin yürürlükte listesi yoksa boş şablon yalnız başlık satırıyla iner; kodları bizim ekip iletir. Listelenmemiş ürün elle yazılabilir;
+  yayım denetimi onu MDM'den doğrular.
 
 ## 5. Repo Scope
 
@@ -186,17 +345,20 @@ Dış yanıtlar için ayrı DTO yazılır; `PriceListDto` bu uçlardan dönmez.
 | `services/Diten.CrmService/src/Diten.CrmService.Domain/Entities/Commercial/DistributorPriceSubmission.cs`, `PriceList.cs` (tek alan), depo arayüzleri | DL-1, DL-2 |
 | `services/Diten.CrmService/src/Diten.CrmService.Persistence/` (depo, sınıf eşlemesi, indeks) | DL-1, DL-2 |
 | `services/Diten.CrmService/src/Diten.CrmService.Application/Features/Commercial/DistributorPrices/` | DL-1, DL-2, DL-3 |
-| `Features/Commercial/Pricing/PriceLists/PriceListItemWriter.cs` ve liste düzenleme handler'ı (kalem kilidi) | DL-2 |
-| `services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/Commercial/DistributorPortalController.cs`, `DistributorPriceSubmissionsController.cs`, dış aktör kapısı, `Program.cs` (`:145-147` arasına kapı) | DL-1, DL-2 |
+| `Features/Commercial/Pricing/PricingApproval.cs`, `PricingCommon.cs`, `PriceLists/` (onaysız yayım kapısı, geri alma) | DL-2, DL-4 |
+| `services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/Commercial/DistributorPortalController.cs`, `PricingControllers.cs` (geri alma ucu), dış aktör kapısı, `Program.cs` (`:145-147` arasına kapı) | DL-1, DL-4 |
 | `Features/Commercial/Pricing/PricingPermissions.cs` ve CRM izin bildirimi | DL-1 |
-| `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/` (dış belirteç bilgisi, denetim aktör türü `CrmCentralAuditScope.cs:59-64`) | DL-1, DL-5 |
-| `frontend/Diten.Web/` iç ekran; distribütör ekranı | DL-4; DL-6 |
+| `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/` (dış belirteç bilgisi; servis belirteci ve MDM iç okuma istemcisi; denetim aktör türü `CrmCentralAuditScope.cs:59-64`) | DL-1; DL-2; DL-5 |
+| `Features/Commercial/Pricing/PricingApproval.cs` (distribütör onayı adımı), `Diten.CrmService.Infrastructure/` (Auth sorgusu, zamanlayıcı) | DL-7 |
+| `Features/Commercial/Pricing/` (e-posta), `PreOrderSettings.cs` ve ayar yazma yolu (tek alan), `frontend/Diten.Web/` ön sipariş ayar ekranı; Platform: `CrmManifestProvider.cs`, `NotificationTemplateSeed.cs` ve yanına fiyat listesi şablonları | DL-8 |
+| `frontend/Diten.Web/` mevcut `PriceLists` ekranı; distribütör ekranı | DL-4, DL-7; DL-6 |
 | `services/Diten.CrmService/tests/`, `tests/architecture/audit-ledger/Diten.CrmService.md` | hepsi |
 
 ## 6. Protected Paths
 
-`gateway/**` (yalnız `integration-agent`), `services/Diten.AuthService/**` (MOD-0360), `services/Diten.Building.Blocks/**` ve
-`services/Diten.Platform/**` (XMC-001 izniyle ayrı iş), `services/Diten.MdmService/**`, `Features/Commercial/PreOrders/**`,
+`gateway/**` (yalnız `integration-agent`), `services/Diten.AuthService/**` (MOD-0360, MOD-0033), `services/Diten.Building.Blocks/**` ve
+`services/Diten.Platform/**` (XMC-001 izniyle; DL-5 ayrı iş, DL-8 yalnız §5'teki üç dosya), `services/Diten.MdmService/**`,
+`Features/Commercial/PreOrders/**` (tek istisna: DL-8'in ayar alanı),
 `_Layout.cshtml`, `.antigravity/**`.
 
 ## 7. Dependencies
@@ -204,35 +366,49 @@ Dış yanıtlar için ayrı DTO yazılır; `PriceListDto` bu uçlardan dönmez.
 | Bağımlılık | Durum | Bekleyen |
 |---|---|---|
 | MOD-0156-FU04 DL-1 (`SellerAccountId`, `EntryOrigin`) | taslak paket | DL-2 |
+| MOD-0156-FU04 DL-2 (son geçerli liste) ve DL-4 (fiyat ekranları) | taslak paket | DL-2'nin geri alma ölçümü; DL-4 |
+| Auth: `Diten.CRM` servis kimliği çifti (§4.4) | **yok; açılmadı** (MOD-0033, Ali) | DL-5 |
+| MOD-0290-FU08 DL-1 ve CRM'in izin listesi satırı | kod main'de değil; satır yok (MDM sahibi) | DL-5 |
+| MOD-0290-FU08 AK-10 (`Enforced` kiracı) | açık karar | yalnız öyle bir kiracıda DL-5 |
 | MOD-0360 distribütör hesabı paketi (§7.1) | **yok; açılmadı** | DL-5, DL-6 |
 | MOD-0360-FU01 DL-2 ve DL-3 (kapı deseni, Gateway izin listesi, `actor_type`'sız belirteç açığı) | main'de değil | DL-5 (örnek alınır) |
 | Denetimde dış aktör türü: `CentralAuditActorTypes` yalnız platform, ortak, kiracı kullanıcısı ve sistem tanır (`ICentralAuditScope.cs:35-40`) | Building.Blocks + Platform işi, XMC-001 | DL-5 |
 | `commercial.distributor-prices.*` anahtarlarının hiçbir kiracı rolüne kendiliğinden verilmemesi (`ExplicitGrantOnlyPermissions`) | Auth işi | DL-5 |
 | Distribütör ↔ depo bağı (`Account.ParentAccountId`, K-DF-4) | alan var; doluluk ölçülmedi; sahip teyidi bekliyor | DL-1 |
+| Auth: etkin hesap sorgusu (§7.1, S-P) | **yok** | DL-7'nin açılması; kodu beklemez |
+| MOD-0156-FU04 DL-5 (hesapsız distribütöre bilgi e-postası) | taslak paket | DL-8 (aynı şablon dosyası) |
+| MOD-0168-FU02 DL-6 (ön sipariş ayar ekranı) | taslak paket | DL-8 (aynı ekran) |
+| Platform bildirim kataloğu: CRM'in olmayan olayı 403 alır (`InternalEventDispatchService.cs:227-236`) | XMC-001 izni; Platform CRM'den **önce** çıkar | DL-8 |
 | Denetim izi | var, `crm-merkezi-iletim`, yol b — engel yok | — |
 
-### 7.1 Auth paketinden beklenen (bu paket kodlamaz)
+### 7.1 Auth paketlerinden beklenen (bu paket kodlamaz)
 
-Emsal MOD-0360-FU01'dir; kararları Ali'nindir. Bu paket yalnız şu sonuca dayanır:
+Servis kimliği için beklenen §4.4'tedir (MOD-0033). Distribütör hesabı için emsal MOD-0360-FU01'dir; kararları Ali'nindir.
+Bu paket yalnız şu sonuca dayanır:
 
 - Ayrı hesap türü: kiracı kapısından giremez, kiracı rolü alamaz, çalışana bağlanamaz.
 - Bağ: bir hesap ↔ kiracı × tek şirketimiz × tek distribütör hesabı. Birden çok bağı olan kişi girişte seçer.
 - Belirteç: `actor_type = distributor_user`, `tenant_id`, `legal_entity_id`, `distributor_account_id`, `binding_id`; izin olarak **yalnız**
   `commercial.distributor-prices.read` ve `.submit`; rol yok; ömrü kısa.
-- Bağ kaldırılınca yeni belirteç verilmez.
+- Bağ kaldırılınca yeni belirteç verilmez. Onay kalktığı için bu artık yayımı durdurmanın tek yoludur; kalan ömür S-C'dedir.
+- **Etkin hesap sorgusu (DL-7):** iç uç; girdi kiracı, şirketimiz ve distribütör hesabı, çıktı etkin hesapların kimlikleri (e-posta yok).
+  CRM Auth'a bugün de iç anahtarla sorar (`AuthUserDisplayNameClient.cs:8-19`); aynı desen yeter, servis kimliği gerekmez.
 
 ## 8. Runtime Constraints
 
 - CRM Service 5061; Web Gateway (5000) üzerinden.
 - Kapsam **yalnız belirteçten** gelir. `tenant_id`, `legal_entity_id`, `distributor_account_id` ya da `binding_id` yoksa veya geçersizse 403.
-- Distribütör ucundan MDM, BRD, onay ya da başka servise çağrı yapılmaz.
-- Sınırlar MOD-0156 içe aktarmasıyla aynı: 5 MB, 10.000 satır, en çok 4 ondalık (`PricingCommon.cs:13-14`).
+- Distribütörün belirteci CRM'den dışarı çıkmaz; distribütör ucunun iki dış çağrısı vardır: servis kimliğiyle
+  MDM ürün okuması ve iç anahtarla Platform bildirimi (§4.8).
+- Dosya 5 MB, en çok 4 ondalık (`PricingCommon.cs:13`). Satır 2.000: kodla arama bundan sonrasını sessizce atlar
+  (`MdmPricingDirectories.cs:30`, `:75`) ve atlanan kod "tanınmayan ürün" görünürdü.
 - DL-1…DL-4 canlıya çıksa da distribütör ucu erişilmezdir: Gateway rotası DL-5'e kadar yoktur ve kapı `tenant_user`'ı geri çevirir.
+  Servis kimliği verilene dek yayım 503 döner.
 - Soft delete; kiracı süzgeci her okumada.
 
 ## 9. Layout & Shell Contract
 
-- İç ekran: `Layout = "_LayoutTenantShell"` her görünümde açıkça yazılır. UAS-001: yetkisiz kullanıcıya iskelet çizilmez.
+- İç ekran mevcut `PriceLists`'tir: `Layout = "_LayoutTenantShell"` korunur. UAS-001: yetkisiz kullanıcıya iskelet çizilmez.
 - Distribütör ekranı: kiracı kabuğunu **kullanmaz** (menü, kullanıcı ve şirket bilgisi taşır). Kabuk ve adres S-D yanıtını bekler; DL-6
   bu yazılmadan başlamaz.
 
@@ -242,10 +418,12 @@ Emsal MOD-0360-FU01'dir; kararları Ali'nindir. Bu paket yalnız şu sonuca daya
 Features/Commercial/DistributorPrices/
 ├── Commands/                     (sealed record)
 ├── Queries/
-├── Handlers/CommandHandlers/     Create…, Update…, Submit…, Withdraw…, Discard…, Accept…, ReturnDistributorPriceSubmissionHandler
-├── Handlers/QueryHandlers/       GetDistributorPortalScopeHandler, GetDistributorPriceSubmissionListHandler, …ByIdHandler
+├── Handlers/CommandHandlers/     Create…, Update…, UploadFile…, Discard…, PublishDistributorPriceSubmissionHandler, WithdrawSellerPriceListHandler,
+│                                 ApproveSellerPriceListHandler, RejectSellerPriceListHandler, RecallSellerPriceListHandler, ResolveSellerApprovalCheckHandler (DL-7)
+├── Handlers/QueryHandlers/       GetDistributorPortalScopeHandler, GetDistributorPriceSubmissionListHandler, …ByIdHandler, …CheckHandler,
+│                                 GetDistributorPriceTemplateHandler, GetDistributorPriceListFileHandler (DL-3)
 ├── Validators/
-└── DistributorPriceModels.cs     (dış ve iç DTO ayrı)
+└── DistributorPriceModels.cs     (dış DTO'lar)
 ```
 
 Handler ve doğrulayıcı adında `Command` / `Query` soneki yok. `Response<T>`.
@@ -254,62 +432,92 @@ Handler ve doğrulayıcı adında `Command` / `Query` soneki yok. `Response<T>`.
 
 | Ekran | Dosyalar (compact) | Dilim |
 |---|---|---|
-| İç gelen kutusu `Views/Commercial/DistributorPriceSubmissions/` | `Index`, `Details` (satırlar, denetim sonucu, önceki listeyle fark, kabul / geri gönder), `_Filter`, `_DataTable`, `_IndexL10n`; oluşturma formu yok, çünkü kaydı distribütör açar | DL-4 |
-| Distribütör `Views/DistributorPortal/PriceSubmissions/` | `Index`, `Create`, `Edit`, `Details`, `_Form`, `_Filter`, `_DataTable`, `_IndexL10n` | DL-6 |
+| Mevcut `Views/Commercial/PriceLists/` | `_Filter` ve `_DataTable`: "fiyatı giren" süzgeci (şirketimiz / distribütör) ve "Geri alındı" rozeti; `Details`: "Geri al" düğmesi ve neden; kalemler salt okunur | DL-4 |
+| Aynı ekran | "Distribütör onayı bekliyor" rozeti ve süzgeci; `Details`: bekleme süresi, "Taslağa al"; reddedilen listede distribütörün gerekçesi | DL-7 |
+| Mevcut ön sipariş ayar ekranı | "Fiyat listesi bildirim adresi" alanı | DL-8 |
+| Distribütör `Views/DistributorPortal/PriceSubmissions/` | `Index`, `Create`, `Edit`, `Details`, `_Form`, `_Filter`, `_DataTable`, `_IndexL10n`; `Index` üstünde "Onayınızı bekleyen liste", ayrıntısında farklar, "Onayla" ve gerekçeli "Reddet"; yayım penceresinde sapan fiyatlar ve "Doğru, devam et"; şablon indirme | DL-6 |
 
-Form alanları 10: kimin listesi, para birimi, başlangıç, bitiş, not; satırda ürün kodu, üç fiyat, KDV. `_CreateEditOffcanvas` ve
-`_DetailsQuickView` kullanılmaz. Metinler 7 dil + nötr = 8 resx. **İki ekran da yenidir: mockup sorusu S-A.**
+**İç gelen kutusu gerekmiyor.** Distribütörün kendi girdiği listede bizi bekleyen iş yoktur; yayımlanan liste mevcut fiyat listesi ekranında
+salt okunur görünür. Distribütörün taslakları bizim ekibe gösterilmez.
+
+Distribütör form alanları 10: kimin listesi, para birimi, başlangıç, bitiş, not; satırda ürün kodu, üç fiyat, KDV. `_CreateEditOffcanvas` ve
+`_DetailsQuickView` kullanılmaz. Metinler 7 dil + nötr = 8 resx. **Distribütör ekranı yenidir:
+mockup yaptırılıyor (sahip, «evet yaptırayım»); DL-6 mockup gelene kadar bekler.** Brief:
+`execution/domains/commercial-suite/work-packs/mockups/distributor-portal/BRIEF-distributor-price-portal.md` (ekran A…G). `PriceLists`'e
+dokunulurken liste ekranı dokunma protokolü (BL-440) uygulanır.
 
 ## 12. Validation Rules
 
 | Alan | Kural | Yanıt |
 |---|---|---|
 | `sellerAccountId` | belirteçteki distribütör ya da üst hesabı o olan, silinmemiş depo | 404 (başkasınınki ile olmayan aynı) |
-| `currency` | üç harf; kabulde BRD kümesi | 400; kabulde 400 / 503 |
-| `validFrom`, `validTo` | başlangıç zorunlu; bitiş ≥ başlangıç | 400 |
-| satır sayısı | gönderimde 1–10.000 | 400 |
-| `skuCode` | zorunlu, en çok 64, gönderimde tekil | 400 `distributor_submission_rows_invalid`, satır numaralarıyla |
-| fiyatlar, KDV | `PriceListItemValidator` | aynı |
-| `note`, `returnReason` | en çok 500; neden zorunlu | 400 |
+| `currency` (taslak) | üç harf | 400 |
+| `validFrom`, `validTo` (taslak) | biçim; bitiş ≥ başlangıç | 400 |
+| yayım ve denetim | §4.3 tablosunun hepsi | 400 `distributor_list_invalid`; bütün bulgular satır numarasıyla |
+| yayım, sapan fiyat | onay yok ya da taslak / karşılaştırılan liste değişti (§4.3.2) | 409 `distributor_price_deviation_unconfirmed`; sapan satırlar |
+| yayım, aynı gün | §4.2 | 409 `price_list_overlap` |
+| yayım, `expectedVersion` | denetlenen taslak sürümü | 409 (değiştiyse yeniden denetlenir) |
+| yayım, ürün okunamadı | servis kimliği, MDM ya da yetki sorunu | 503 `pricing_reference_data_unavailable` |
+| `note`, `withdrawReason` | en çok 500; bizim ekipte neden zorunlu | 400 |
+| distribütörün ret gerekçesi; bizim "Taslağa al" gerekçemiz | zorunlu, en çok 500 | 400 |
+| distribütör kararı ve "Taslağa al" | liste `awaiting_seller` değil, `SellerCheckPending` (yalnız kararda) ya da sürüm eski | 409 `price_list_not_awaiting_seller` |
+| `priceListNoticeEmail` | boş ya da tek geçerli adres (`VisitNotificationRules.IsValidEmail`) | 400 |
 | gövdede kiracı, şirket, distribütör, durum | yok sayılır | — |
 
 ## 13. Failure Path to Verify
 
 | Yol | Beklenen |
 |---|---|
-| başka distribütörün gönderimi ya da listesi (kimliği biliniyor) | 404, olmayanla aynı gövde |
+| başka distribütörün taslağı ya da listesi (kimliği biliniyor), okuma ve yazma | 404, olmayanla aynı gövde |
 | aynı distribütörün öteki şirketimizle olan kaydı | 404; belirteç tek şirket içindir |
 | `tenant_user` belirteci distribütör ucunda | 403, izni olsa da |
 | `distributor_user` belirteci başka CRM ucunda (`api/crm/resources/me` dahil) | 403; o uç bugün yalnız `[Authorize]` ister |
 | belirteçte `distributor_account_id` yok | 403 |
-| bağ kaldırıldı, belirteç daha dolmadı | belirtecin kalan ömrü kadar yazabilir; yayımlayamaz (S-C) |
-| eşleşmeyen ürün kodu | gönderim olur; kabul 400 ve satır listesi; bizim ekip geri gönderir |
-| MDM ya da para birimi kümesi okunamıyor | kabul 503, durum değişmez |
-| geri çekme ile kabul aynı anda | biri olur, öteki 409 |
-| kabul edilen liste onayda reddedildi | liste taslağa döner (bugünkü); distribütör "inceleniyor" görür; yeni gönderim açabilir |
+| bağ kaldırıldı, belirteç daha dolmadı | belirtecin kalan ömrü kadar **yayımlayabilir** (S-C); liste geri alınabilir |
+| tanınmayan ya da emekli ürün, sıfır / negatif fiyat, tekrar satır, izinsiz para birimi, geçmiş tarih | 400, bütün hatalı satırlar; liste oluşmaz, taslak durur |
+| servis kimliği verilmemiş, MDM kapalı ya da 403 döndü | 503, yayım yok |
+| yayım kalemler yazıldıktan sonra koptu | liste görünmez, fiyat kullanılmaz; yineleme aynı listeyi tamamlar |
+| aynı güne iki yayım aynı anda | biri olur, öteki 409 |
+| aynı güne bizim ekip de liste giriyor | bizimki onayda 409 alır (mevcut kural) |
+| distribütör hatalı listeyi aynı gün düzeltmek istiyor | geri alır, yenisini yayımlar |
+| geri alınan listeyle gönderilmiş sipariş | değişmez |
+| satıcının hiç yayımlı listesi yok, para birimi ülkesininki | yayımlanır; sapma uyarısı çıkmaz |
+| satıcının hiç yayımlı listesi yok, para birimi ülkesininki değil | 400; o para birimindeki ilk listeyi bizim ekip girer (§4.3.1) |
+| fiyat eskisinin iki katı, onaysız yayım isteği | 409 ve sapan satırlar; liste oluşmaz |
+| onaydan sonra karşılaştırılan liste değişti | 409, sapma yeniden hesaplanır |
+| şablonda olmayan ürün kodu elle yazıldı | MDM'de varsa kabul |
+| ikinci kişimiz onayladı, distribütörün hesabı var | liste bekler; aynı gün verilen sipariş eski listeyle fiyatlanır |
+| ikinci kişimiz onayladı, Auth kapalı | liste bekler, yayımlanmaz; Auth dönünce zamanlayıcı sonuçlandırır |
+| distribütör başka distribütörün bekleyen listesini onaylıyor | 404 |
+| distribütör bizim iç onayımız bitmemiş listeyi (kimliği biliniyor) onaylıyor | 404 |
+| beklerken distribütör aynı güne kendi listesini yayımladı | onaylarken 409 `price_list_overlap`; bizim ekip taslağa alır |
+| distribütör onaylarken bizim ekip taslağa alıyor | biri olur, öteki 409 |
+| distribütör hiç yanıt vermiyor | iki hatırlatma, bizim ekibe haber; yayım olmaz |
+| Platform kapalı ya da alıcı yok | yayım, onay ve ret geçerlidir; yalnız e-posta gitmez |
 | depo sonradan başka distribütöre bağlandı | eski distribütör yeni kayıt açamaz ve o deponun kayıtlarını görmez |
 
 ## 14. Authorization Convention
 
 | Uç | Anahtar | Aktör |
 |---|---|---|
-| distribütör okuma | `commercial.distributor-prices.read` | yalnız `distributor_user` |
-| distribütör yazma, gönderme, geri çekme, dosya | `commercial.distributor-prices.submit` | yalnız `distributor_user` |
+| distribütör okuma, şablon ve kendi listesini dışa aktarma | `commercial.distributor-prices.read` | yalnız `distributor_user` |
+| distribütör taslak yazma, denetleme, dosya, yayım, kendi listesini geri alma, bekleyen listeyi onaylama / reddetme | `commercial.distributor-prices.submit` | yalnız `distributor_user` |
 | iç liste ve ayrıntı | `commercial.price-lists.read` (mevcut) | `tenant_user` |
-| kabul, geri gönderme | `commercial.price-lists.import` (mevcut) | `tenant_user` |
-| onay | `commercial.price-lists.publish` (mevcut) | `tenant_user`, kabul edenden başka |
+| iç geri alma | `commercial.price-lists.publish` (mevcut) | `tenant_user` |
+| bekleyen listeyi taslağa alma | `commercial.price-lists.submit` (mevcut) | `tenant_user` |
+| bildirim adresi | `commercial.pre-order-settings.update` (mevcut) | `tenant_user` |
 
 PKS-001: üç parça, küçük harf. İki yeni anahtar yalnız dış belirteç içindir. Her uç `[HasPermission]` taşır; aktör denetimi onun yerine
 geçmez, ona eklenir.
 
 ## 15. Gateway / API Routing Decision
 
-Gateway değişikliği **gerekli**; `integration-agent` görevidir, bu paket yazmaz.
+Gateway değişikliği **gerekli**; `integration-agent` görevidir, bu paket yazmaz. Bizim ekibin geri alma ucu mevcut `/api/commercial/price-lists/{everything}`
+rotasından geçer (`ocelot.json:3654`); MDM iç okuması Gateway'den geçmez (MOD-0290-FU08 K-8).
 
 | Rota | Neden | Dilim |
 |---|---|---|
-| `/api/commercial/distributor-price-submissions` ve `/{everything}` → CRM 5061 | iç ekran; genel `/api/commercial/{everything}` rotası yok (`ocelot.json:3637-3891`) | DL-4'ten önce |
-| `/api/commercial/distributor-portal/{everything}` → CRM 5061 | distribütör ekranı | DL-5 |
+| `/api/commercial/distributor-portal/{everything}` → CRM 5061 | distribütör ekranı; bekleyen listenin onayı da bu yoldadır, ek rota yok | DL-5 |
 | `TenantResolutionMiddleware`: `distributor_user` yalnız bu yola ve kendi oturum uçlarına geçer | bugün 403 (`:229-236`) | DL-5 |
 
 `actor_type` taşımayan belirteç bugün kiracı kullanıcısı gibi geçer; bunu MOD-0360-FU01 DL-3 kapatır ve DL-5 ondan önce açılmaz.
@@ -317,26 +525,43 @@ Gateway değişikliği **gerekli**; `integration-agent` görevidir, bu paket yaz
 ## 16. Acceptance Criteria
 
 - [ ] AC-1 (zorunlu) — Kapsam yalnız belirteçten gelir: gövde, sorgu ve başlıktaki kiracı, şirket ya da distribütör değeri sonucu değiştirmez; eksik belirteç alanı 403 (S-1).
-- [ ] AC-2 (zorunlu) — Başka distribütörün, başka şirketimizin ve başka kiracının gönderimi ile listesi okumada ve her yazmada 404 alır (gerçek Mongo ile) (S-2).
+- [ ] AC-2 (zorunlu) — Başka distribütörün, başka şirketimizin ve başka kiracının taslağı ile listesi okumada, yayımda ve geri almada 404 alır (gerçek Mongo ile) (S-2).
 - [ ] AC-3 (zorunlu) — `distributor_user` bu uçlar dışındaki bütün CRM uçlarında 403 alır (uç envanteri reflection ile); `tenant_user` ve aktör türü olmayan belirteç distribütör uçlarında 403 alır (S-3).
 - [ ] AC-4 (zorunlu) — `sellerAccountId` yalnız kendisi ya da kendi deposudur (S-4).
-- [ ] AC-5 (zorunlu) — Durum tablosundaki geçişler çalışır, tabloda olmayan her geçiş 409 alır ve kayıt değişmez (S-5).
-- [ ] AC-6 (zorunlu) — Aynı satıcı için ikinci bekleyen gönderim, eşzamanlı istekte de 409 alır (S-6).
-- [ ] AC-7 (zorunlu) — Dış yanıtların hiçbirinde iç kullanıcı kimliği, onay turu, karar notu, kural, maliyet ya da yayımlanmamış liste yoktur; izinli alanlar kapalı listeyle sınanır (S-7).
-- [ ] AC-8 (zorunlu) — Distribütör ucunun hiçbiri MDM, BRD ya da onay istemcisini çağırmaz (S-8).
-- [ ] AC-9 (zorunlu) — Kabul, `EntryOrigin = seller`, doğru sahip, kaynak gönderim ve sunucunun ürettiği adla tek taslak oluşturur; yineleme ikinci liste oluşturmaz (S-9).
-- [ ] AC-10 (zorunlu) — Tek satırı bile tutmayan gönderim kabul edilmez, liste oluşmaz ve hatalı satırlar döner (S-10).
-- [ ] AC-11 (zorunlu) — Kabul eden kullanıcı listeyi onaylayamaz (403) (S-11).
-- [ ] AC-12 (zorunlu) — `seller` kaynaklı taslağın kalemleri değiştirilemez (409); `own-team` taslağında bugünkü gibi değişir (S-12).
-- [ ] AC-13 (zorunlu) — Geri gönderme nedeni zorunludur, distribütöre döner; gönderim düzeltilip yeniden gönderilir (S-13).
+- [ ] AC-5 (zorunlu) — Yayımlanmış ya da silinmiş taslak değişmez ve yeniden yayımlanmaz: 409, kayıt aynı kalır (S-5).
+- [ ] AC-6 (zorunlu) — Aynı satıcı ve aynı başlangıç günü için ikinci yayım, eşzamanlı istekte de 409 alır; tek yayımlı liste kalır (S-6).
+- [ ] AC-7 (zorunlu) — Dış yanıtların hiçbirinde iç kullanıcı kimliği, onay turu, karar notu, kural, maliyet ya da bizim ekibin yayımlanmamış listesi yoktur (tek istisna: distribütörün onayını bekleyen liste); izinli alanlar kapalı listeyle sınanır (S-7).
+- [ ] AC-8 (zorunlu) — Distribütörün belirteci hiçbir dış isteğe konmaz; ürün okuması yalnız servis kimliğiyle yapılır; para birimi ve iş akışı istemcisi çağrılmaz (S-8).
+- [ ] AC-9 (zorunlu) — Yayım, onay turu açmadan `published` ve `EntryOrigin = seller` liste oluşturur; sahibi, kaynak taslağı, yayımlayanı ve sunucunun ürettiği adı taşır; yineleme ikinci liste oluşturmaz (S-9).
+- [ ] AC-10 (zorunlu) — §4.3'teki her denetim tek başına yayımı engeller; bütün hatalı satırlar döner ve liste oluşmaz (S-10).
+- [ ] AC-11 (zorunlu) — Distribütör yolu şirketimizin listesini ya da bir kuralı yazamaz: satıcısı boş ya da kapsam dışı liste yayım metodundan geçmez; bizim ekibin listesi onaysız yayımlanamaz (S-11).
+- [ ] AC-12 (zorunlu) — Geri alınan liste değerlendirmede kullanılmaz ve bir önceki geçerli liste seçilir; gönderilmiş siparişler değişmez (S-12).
+- [ ] AC-13 (zorunlu) — Geri alma yalnız `seller` kaynaklı listede çalışır; distribütör yalnız kendininkini, bizim ekip nedeni yazarak geri alır (S-13).
 - [ ] AC-14 (zorunlu) — Distribütör Excel dosyası elle girişle aynı satır denetiminden geçer; dosya saklanmaz; sınır aşımı 400 (S-14).
 - [ ] AC-15 (zorunlu) — Son yayımlı listeden kopyalama yalnız kendi satıcısının listesinden yapılır (S-15).
-- [ ] AC-16 (zorunlu) — Sekiz yazma komutu denetim izi bırakır ve AUD-001 kapısı yeşildir (S-16).
-- [ ] AC-17 (zorunlu) — İç ekran `_LayoutTenantShell` taşır, yetkisize iskelet çizmez, metinleri 8 resx dosyasındadır; kabul ve geri gönderme yetkisi olmayana düğme gösterilmez (S-17).
+- [ ] AC-16 (zorunlu) — On yazma komutu denetim izi bırakır; her yayım, geri alma ve distribütör kararı merkezi kayda liste, distribütör ve yapan kimlikle düşer; AUD-001 kapısı yeşildir (S-16).
+- [ ] AC-17 (zorunlu) — `PriceLists` ekranı `_LayoutTenantShell` atamasını korur, kaynağı süzer, geri alınanı rozetle gösterir; "Geri al" yalnız yetkiliye ve yalnız `seller` listede çıkar; metinler 8 resx dosyasındadır (S-17).
 - [ ] AC-18 (zorunlu) — Gateway: `distributor_user` yalnız iki izinli yola geçer, başka her yolda 403; öteki aktörlerin sonucu değişmez (S-18).
 - [ ] AC-19 (zorunlu) — Dış kullanıcının yazması merkezi denetimde kiracı kullanıcısı olarak görünmez (S-19).
 - [ ] AC-20 (zorunlu) — İki dış anahtar hiçbir kiracı rolüne kendiliğinden verilmez (S-20).
 - [ ] AC-21 (zorunlu) — Distribütör ekranı kiracı menüsü, kullanıcı ya da şirket seçici göstermez; yalnız kendi kayıtlarını listeler; 8 resx (S-21).
+- [ ] AC-22 (zorunlu) — Servis belirteci alınamazsa, MDM yanıt vermezse ya da 403 dönerse yayım ve denetim 503 döner; liste oluşmaz, taslak aynı kalır (S-22).
+- [ ] AC-23 (zorunlu) — Denetleme hiçbir şey yazmaz, son geçerli listeye göre farkı verir; denetlenen sürümden sonra değişen taslağın yayımı 409 alır (S-23).
+- [ ] AC-24 (zorunlu) — Etkin hesabı olan distribütörün `own-team` listesi (form, sürüm, Excel) ikinci kişimizin onayından sonra `awaiting_seller` olur; değerlendirme onu kullanmaz, önceki geçerli liste sürer (S-24).
+- [ ] AC-25 (zorunlu) — Auth yanıt vermezse liste yayımlanmaz ve bekler; hesap yoksa ya da sorgu kapalıysa bugünkü gibi hemen yayımlanır; yanıt sonradan gelince zamanlayıcı sonuçlandırır (S-25).
+- [ ] AC-26 (zorunlu) — Distribütör yalnız kendi kapsamındaki, ikinci kişimizin onayladığı bekleyen listeyi onaylar; çakışma ve satıcı o anda yeniden denetlenir; başkasınınki ve iç onayı bitmemiş liste 404; onayladığı listede ayrıca bilgi e-postası gitmez (S-26).
+- [ ] AC-27 (zorunlu) — Ret gerekçesiz 400 alır; reddedilen ya da taslağa alınan liste yeniden yayımlanmak için iki onaydan da geçer, eski onay sayılmaz (S-27).
+- [ ] AC-28 (zorunlu) — E-postadaki bağlantı belirteç ya da karar taşımaz; oturumsuz istek listeyi göstermez ve durumunu değiştirmez (S-28).
+- [ ] AC-29 (zorunlu) — Yanıtsız liste hiçbir sürede kendiliğinden yayımlanmaz; 3. ve 7. gün hatırlatması ile 7. gün bizim ekibe haber birer kez gider (S-29).
+- [ ] AC-30 (zorunlu) — Bizim ekip yalnız bekleyen listeyi, gerekçeyle taslağa alır; distribütörün yerine onaylayan uç yoktur (S-30).
+- [ ] AC-31 (zorunlu) — Distribütörün her yayımında bizim ekibe tek e-posta gider; içinde yalnız distribütör adı, başlangıç tarihi, değişen ürün sayısı ve bağlantı vardır; bu paketin hiçbir e-postasında fiyat yoktur (S-31).
+- [ ] AC-32 (zorunlu) — Alıcı sırası: ayardaki adres, yoksa son `own-team` listeyi giren ve onaylayan; alıcı yokluğu ya da Platform hatası yayımı, onayı ve reddi bozmaz; adres değişiklik kaydına yazılmaz (S-32).
+- [ ] AC-33 (zorunlu) — Dört olay Platform kataloğunda ve 7 dilde şablonuyla vardır; kodları CRM'dekilerle aynıdır (S-33).
+- [ ] AC-34 (zorunlu) — `PriceLists` bekleyen listeyi rozetle, reddedileni gerekçesiyle gösterir; "Taslağa al" yalnız yetkiliye ve yalnız bekleyen listede çıkar; 8 resx (S-34).
+- [ ] AC-35 (zorunlu) — Distribütör ekranı onayını bekleyen listeyi son listeye göre farklarıyla gösterir; onay ve gerekçeli ret oradan yapılır; listeyi girenin adı yerine "şirket" yazar (S-35).
+- [ ] AC-36 (zorunlu) — Şablon yalnız şirketimizin yürürlükteki kendi listelerinin ve satıcının son listesinin ürün kodu ve adını taşır; şirketimizin fiyatı, KDV'si ve başka distribütörün ürünü yoktur; dolu şablon ve dışa aktarma yalnız görebildiği listeden yapılır; inen dosya aynı ayrıştırıcıdan geçer (S-36).
+- [ ] AC-37 (zorunlu) — Son geçerli listeye göre %50'den çok sapan fiyat varken onaysız yayım 409 ve sapan bütün satırları döner; onay yalnız denetlenen taslak sürümü ve karşılaştırılan liste için geçerlidir ve kayda yazılır; tam %50, ilk liste ve değişen para birimi uyarı vermez (S-37).
+- [ ] AC-38 (zorunlu) — Hiç listesi olmayan satıcı ülkesinin para birimiyle yayımlayabilir; başka para birimi, satıcının yayımlı listesinde geçmedikçe 400 alır (S-38).
 
 ## 17. Test Expectations
 
@@ -347,14 +572,14 @@ Gateway değişikliği **gerekli**; `integration-agent` görevidir, bu paket yaz
 | S-3 | Sabotaj: dış aktör kapısını kaldır; ayrı koşuda `resources/me`'yi muaf tut | AC-3 |
 | S-4 | Sabotaj: üst hesap denetimini kaldır | AC-4 |
 | S-5 | Sabotaj: durum denetimini kaldır | AC-5 |
-| S-6 | Sabotaj: tekil indeksi kaldır | AC-6 (gerçek Mongo ile) |
+| S-6 | Sabotaj: kısmi tekil indeksi kaldır | AC-6 (gerçek Mongo ile) |
 | S-7 | Sabotaj: dış uçtan `PriceListDto` dön | AC-7 |
-| S-8 | Sabotaj: gönderimde ürün araması yap | AC-8 |
-| S-9 | Sabotaj: adı distribütörün notundan üret; ayrı koşuda yineleme denetimini kaldır | AC-9 |
-| S-10 | Sabotaj: eşleşmeyen satırı atlayıp taslağı oluştur | AC-10 |
-| S-11 | Sabotaj: `CreatedBy` alanına distribütör hesabını yaz | AC-11 |
-| S-12 | Sabotaj: kalem kilidini kaldır; ayrı koşuda her taslakta uygula | AC-12 |
-| S-13 | Sabotaj: nedeni isteğe bağlı yap | AC-13 |
+| S-8 | Sabotaj: ürün okumasında çağıranın `Authorization` başlığını ilet | AC-8 |
+| S-9 | Sabotaj: listeyi `draft` yaz; ayrı koşularda adı distribütörün notundan üret ve liste kimliğini rastgele ver | AC-9 |
+| S-10 | Sabotaj: §4.3'teki denetimlerin her birini ayrı koşuda kaldır (sıfır fiyat ve emekli ürün dahil) | AC-10 |
+| S-11 | Sabotaj: yayım metodundan satıcı denetimini, ayrı koşuda `EntryOrigin` denetimini kaldır | AC-11 |
+| S-12 | Sabotaj: değerlendirmede `withdrawn` listeyi `published` gibi oku | AC-12 |
+| S-13 | Sabotaj: kaynak denetimini, ayrı koşuda neden zorunluluğunu kaldır | AC-13 |
 | S-14 | Sabotaj: dosya yolunda satır denetimini atla | AC-14 |
 | S-15 | Sabotaj: kopyalamada satıcı denetimini kaldır | AC-15 |
 | S-16 | Sabotaj: bir komutta denetim yazımını sil | AC-16 |
@@ -363,15 +588,35 @@ Gateway değişikliği **gerekli**; `integration-agent` görevidir, bu paket yaz
 | S-19 | Sabotaj: bilinmeyen aktörü kiracı kullanıcısına çevir (bugünkü davranış) | AC-19 |
 | S-20 | Sabotaj: anahtarlardan birini açık atama listesinden çıkar | AC-20 (Auth testleri) |
 | S-21 | Sabotaj: distribütör ekranına kiracı kabuğunu ver | AC-21 (Diten.Web.Tests) |
+| S-22 | Sabotaj: okunamayan ürünü geçerli say | AC-22 |
+| S-23 | Sabotaj: `expectedVersion` denetimini kaldır; ayrı koşuda denetleme listeyi yazsın | AC-23 |
+| S-24 | Sabotaj: hesap olsa da listeyi doğrudan yayımla; ayrı koşuda değerlendirmede `awaiting_seller`'ı `published` gibi oku | AC-24 |
+| S-25 | Sabotaj: okunamayan yanıtı "hesap yok" say | AC-25 |
+| S-26 | Sabotaj: kapsam süzgecini, ayrı koşularda durum denetimini, çakışma denetimini ve bilgi e-postası ayrımını kaldır | AC-26 |
+| S-27 | Sabotaj: gerekçe zorunluluğunu kaldır; ayrı koşuda reddedilen listeyi `awaiting_seller`'a döndür | AC-27 |
+| S-28 | Sabotaj: bağlantıya onay parametresi ekle; ayrı koşuda onay ucunu oturumsuz aç | AC-28 |
+| S-29 | Sabotaj: süre dolunca yayımla; ayrı koşuda gönderilen hatırlatma sayısını yazma | AC-29 |
+| S-30 | Sabotaj: "Taslağa al"da durum denetimini kaldır | AC-30 |
+| S-31 | Sabotaj: değişkenlere bir fiyat ekle; ayrı koşuda yineleme anahtarını rastgele ver | AC-31 |
+| S-32 | Sabotaj: gönderim hatasını dışarı fırlat; ayrı koşularda yedek alıcıyı sil ve adresi değişiklik kaydına yaz | AC-32 |
+| S-33 | Sabotaj: katalogdaki bir kodu değiştir; ayrı koşuda bir dilin şablonunu sil | AC-33 (Platform testleri) |
+| S-34 | Sabotaj: düğmeyi yetkisiz göster; ayrı koşuda bir resx anahtarını sil | AC-34 (Diten.Web.Tests) |
+| S-35 | Sabotaj: dış yanıta listeyi girenin kimliğini ekle | AC-35 |
+| S-36 | Sabotaj: şablona şirketimizin fiyatını yaz; ayrı koşuda ürünleri bütün satıcıların listelerinden topla | AC-36 |
+| S-37 | Sabotaj: onaysız isteği geçir; ayrı koşularda karşılaştırılan liste denetimini kaldır ve sınırı `>=` yap | AC-37 |
+| S-38 | Sabotaj: ülke kaynağını kaldır; ayrı koşuda her üç harfli kodu kabul et | AC-38 |
 
-DL-5 ve DL-6 ayrıca iki ayrı distribütör hesabıyla canlı denenir. İç liste için `verify_datatable_page.py`.
+DL-5 ve DL-6 ayrıca iki ayrı distribütör hesabı ve gerçek servis belirteciyle canlı denenir. `PriceLists` için `verify_datatable_page.py`.
 
 ## 18. Ready-for-dev Checklist
 
 - [x] Künye, doğrulama, hata yolu, yetki, Gateway, denetim bölümleri yazılı.
-- [x] Sahip kararı: distribütörün kendi girişi paralel yürür (K-DF-1, 2026-12-25).
-- [ ] S-A…S-H yanıtları (dilim bazında; DL-1'i yalnız S-B'nin belirteç alan adları etkiler).
-- [ ] MOD-0360 takip paketi açıldı ve onaylandı (DL-5 öncesi).
+- [x] Sahip kararları: distribütörün kendi girişi paralel yürür; yayımdan önce bizim onayımız yok (2026-12-25).
+- [x] Sahip kararları K-DF-6, S-A, S-E, S-H, S-I ve S-K işlendi (2026-12-25).
+- [ ] §4.7'deki CT yorumu (S-L) sahibe soruldu ve yanıtlandı — DL-7 öncesi.
+- [ ] Distribütör ekranının mockup'ı geldi — DL-6 öncesi.
+- [ ] Açık soruların yanıtları (dilim bazında; DL-1'i yalnız S-B'nin belirteç alan adları etkiler).
+- [ ] MOD-0360 ve MOD-0033 takip paketleri açıldı ve onaylandı; MOD-0290-FU08 izin satırı (DL-5 öncesi).
 - [ ] CT-APR-02 bağımsız inceleme.
 - [ ] `ready-for-dev` sahip kararı ve aynı SHA'ya CT-APR-01 onay satırı.
 - [ ] Kayıt defteri satırı (CT).
@@ -382,40 +627,81 @@ DL-5 ve DL-6 ayrıca iki ayrı distribütör hesabıyla canlı denenir. İç lis
 |---|---|---|
 | Distribütör kendi fiyatını girer; bizim ekibin girişiyle paralel yürür | sahip, 2026-12-25 («ikisi paralel ilerletelim») | §1 |
 | Excel ve elle giriş, ikisi de var | sahip, 2026-12-25 («2 türlü de olsun») | AC-14 |
-| Yayımlamadan önce bizim ekipten biri onaylar; distribütör kural, maliyet ve başka fiyat görmez | CT kuralı, sahip teyidi bekliyor | §4.4, §4.5 |
-| Ayrı paket; doğrudan liste değil gönderim kaydı; kısmi kabul yok; kalem kilidi | yazar yorumu, sahip teyidi bekliyor | §0, §4.2, §4.4 |
+| Yayımlanmadan önce bizden kimse onaylamaz | sahip, 2026-12-25 («gerek yok o onun fiyat listesi») | §4.2, AC-9 |
+| Otomatik denetim (tanınmayan ürün, yanlış para birimi, sıfır fiyat) yayımı durdurur | sahip, 2026-12-25 (CT özetine «hepsi tamam») | §4.3, AC-10 |
+| K-DF-6: bizim ekibin girdiği listeyi ikinci kişimiz onaylar; distribütöre e-posta ve onay gider | sahip, 2026-12-25 («evet hatta distributöre de mail onay falan gitsin…») | §4.7, AC-24…AC-30 |
+| K-DF-6'nın ayrıntısı: hesaba bağlılık, bekleme, ret, girişsiz onay yok | CT yorumu, sahip teyidi bekliyor (S-L) | §4.7 |
+| S-E: distribütör yayımlayınca bizim ekibe e-posta gider | sahip, 2026-12-25 («tamam») | §4.8, AC-31, AC-32 |
+| S-A: distribütör ekranı için mockup yaptırılır | sahip, 2026-12-25 («evet yaptırayım mockup briefini ver») | §11, DL-6 |
+| Distribütör kural, maliyet ve başka fiyat görmez; kapsam yalnız belirteçten | CT kuralı, sahip teyidi bekliyor | §4.6, AC-1, AC-2, AC-7 |
+| §4.3'ün öteki denetimleri (tekrar satır, KDV, tarih, satıcı, satır sayısı) | CT kuralı, sahip teyidi bekliyor | §4.3, AC-10 |
+| S-I: hatalı listeyi bizden tek kişi, nedenini yazarak geri alır | sahip, 2026-12-25 («tamam») | §4.5, AC-12, AC-13 |
+| Distribütör kendi listesini geri alabilir | yazar yorumu, sahip teyidi bekliyor (S-I ek) | §4.5, AC-13 |
+| S-K: çok sapan fiyat durdurmaz; uyarı ve "Doğru, devam et" onayı ister | sahip, 2026-12-25 («tamam») | §4.3.2, AC-37 |
+| S-H: ilk listeyi kimin girdiği fark etmez | sahip, 2026-12-25 («sıra farketmez»); "distribütör de girebilir, bizimki şart değil" CT yorumu | §4.3.1, AC-38 |
+| Para biriminin ülkeden gelmesi (S-R), şablonun kapsamı (S-Q), %50'nin sabit olması (S-T) | yazar önerisi, sahip teyidi bekliyor | §4.3.1, §4.3.2, §4.9 |
+| Ayrı paket; ayrı taslak kaydı; ya hepsi ya hiçbiri; geçmiş tarihe yayım yok | yazar yorumu, sahip teyidi bekliyor | §0, §4.1, §4.3 |
+
+### Bulgu → nerede kapandı (revizyon 2 ve 3)
+
+| Bulgu | Nerede |
+|---|---|
+| Bizim kabulümüz ve onayımız zorunluydu | §4.2; kabul ve geri gönderme komutları, iç gelen kutusu çıktı |
+| Denetim bizim kullanıcının belirtecine dayanıyordu; o adım kalktı | §4.4, DL-2, AC-8, AC-22 |
+| 10.000 satır sınırı kodla aramanın 2.000 sınırını aşıyordu | §8 |
+| Sıfır fiyat mevcut denetimden geçiyor | §4.3, AC-10 |
+| Yayımlı hatalı listeyi durduran komut yok | §4.5, AC-12, AC-13 |
+| Rev. 3: bizim ekibin girdiği listede distribütörün sözü yoktu | §4.7, DL-7, AC-24…AC-30, AC-34, AC-35 |
+| Rev. 3: CRM distribütörün hesabı olup olmadığını bilmiyor | §7.1, AC-25, S-P |
+| Rev. 3: "yetkiyi taşıyanlar" sorgusu yok; e-posta alıcısı seçilemiyordu | §4.8, AC-32, S-N |
+| Rev. 3: para birimi denetimi hiç listesi olmayan satıcıyı kilitliyordu | §4.3.1, AC-38 |
+| Rev. 3: sapan fiyat yalnız ekranda görünüyordu, sunucu bilmiyordu | §4.3.2, AC-37 |
 
 ### Açık sorular
 
 | No | Soru | Kime | Öneri | Bekleyen |
 |---|---|---|---|---|
-| S-A | İki yeni ekran (iç gelen kutusu, distribütör ekranı) için mockup yaptırılacak mı? | sahip | distribütör ekranı için evet (dışarıya açık ilk ekran); iç ekran mevcut liste standardıyla yapılabilir | DL-4, DL-6 |
 | S-B | Distribütör hesabı, girişi ve bağı hangi MOD-0360 paketinde ve kimde? Tedarikçi kapısı mı genelleşir, ayrı kapı mı açılır? | Ali | ayrı takip paketi, aynı desen | DL-5, DL-6 |
-| S-C | Bağ kaldırılınca belirtecin kalan ömrü kadar yazma kabul mü? Anlık kesmek için CRM'e servis kimliği gerekir; bugün yok | Ali | kabul: dış yazma hiçbir şey yayımlamaz | DL-5 |
+| S-C | Bağ kaldırılınca belirtecin kalan ömrü kadar **yayım** yapılabilmesi kabul mü? Anlık kesmek için CRM'in Auth'a servis kimliğiyle sorması gerekir | Ali | kabul: ömür kısa, liste geri alınabilir | DL-5 |
 | S-D | Distribütör hangi adresten girer, internete ne zaman açılır, hangi kabuk? | sahip + Ali | ayrı portal adresi; önce kapalı ağda deneme | DL-6 |
-| S-E | Yeni gönderimde bizim ekibe, geri göndermede distribütöre e-posta gitsin mi? | sahip | evet, ayrı dilim | — |
-| S-F | Bizden bir kişi mi yeter (kabul eden aynı zamanda onaylar), iki kişi mi? | sahip | iki kişi: bugünkü dört göz kuralı kodsuz çalışır | DL-2 |
-| S-G | Ekibimiz distribütörün fiyatını düzeltebilsin mi, yalnız geri mi göndersin? | sahip | yalnız geri göndersin | DL-2 |
-| S-H | Distribütör bizim ürün kodlarını ilk listede nereden bilecek? | sahip | son listesinden kopyalar; ilk liste için ekibimiz kod listesini verir | DL-6 |
+| S-I ek | Distribütör kendi yayımladığı listeyi de geri alabilsin mi? | sahip | evet, nedenini yazarak | DL-2 |
+| S-J | CRM için `Diten.CRM` × `TRUSTED_MDM_REFERENCE_CONSUMER` servis kimliği verilir mi? MDM izin satırı MDM sahibinindir | Ali (Auth); MDM sahibi | evet, MOD-0033-FU05 deseniyle, yalnız ürün okuma | DL-5 |
+| S-L | Bizim ekibin girdiği listede distribütörün onayı §4.7'deki gibi mi çalışsın: hesabı varsa onayını bekler ve o ana kadar eski liste kullanılır, hesabı yoksa hemen yayımlanır, onay yalnız portalda? | sahip | evet | DL-7 |
+| S-M | Distribütör yanıt vermezse ne olsun? | sahip | 3. ve 7. gün hatırlatma, 7. gün bizim ekibe haber; kendiliğinden yayım yok | DL-7 |
+| S-N | "Yeni liste yayımlandı" e-postası kime gitsin? | sahip | ayardaki tek adrese; boşsa o distribütörün son listesini giren ve onaylayan kişiye | DL-8 |
+| S-O | Bizim ekip distribütörün listesini geri alınca ona e-posta gitsin mi? | sahip | evet; aynı yolla, DL-8'e bir olay eklenir | DL-8 |
+| S-P | Auth, distribütörün etkin hesaplarını CRM'e iç uçtan bildirir mi (§7.1)? | Ali | evet, MOD-0360 paketinin içinde | DL-7'nin açılması |
+| S-Q | Distribütör, bugün sattığımız ürünlerin kodunu ve adını (fiyatsız) Excel şablonunda görsün mü? | sahip | evet; yoksa kodları elle iletiriz | DL-3 |
+| S-R | İlk listesini kendi girecek distribütör ülkesinin para birimiyle başlasın, başka para birimini ilk kez bizim ekip mi açsın? | sahip | evet | DL-2 |
+| S-T | Sapma eşiği %50 olarak sabit mi kalsın? | sahip | evet; gerekirse sonra ayara çevrilir | DL-2 |
+
+S-A, S-E, S-H, S-I ve S-K sahip yanıtıyla kapandı (yukarıda). Önceki sürümün S-F (kaç iç kişi) ve S-G (ekibimiz fiyatı düzeltsin mi) soruları sahip kararıyla düştü; numaraları yeniden kullanılmaz.
 
 ## 19. Implementation Notes
 
 - **Plan satırı verilmedi.** Paket istenirken plan yetenek kimliği ve plan MVP'si iletilmedi; dilim tablosu bunu yazar.
-- MOD-0156-FU04 bu paketi beklemez; `seller` değerini kabul adımı yazar. Bizim ekip `seller` kaynaklı listeden yeni sürüm açarsa sürüm
-  `own-team` olur (MOD-0156-FU04 AC-25) ve kilit ona uygulanmaz.
+- MOD-0156-FU04 bu paketi beklemez; `seller` değerini yayım adımı yazar. Bizim ekip `seller` kaynaklı listeden yeni sürüm açarsa sürüm
+  `own-team` olur (MOD-0156-FU04 AC-25), iki kişilik onaydan ve §4.7'den geçer.
+- **Distribütörün kendi listesinde onayın yerine ne geçti:** otomatik denetim, dar yayım kapısı, merkezi kayıt, geri alma. Kalan risk: denetimden geçen, sapma uyarısı
+  çıkarmayan ya da uyarıya rağmen onaylanan yanlış fiyat,
+  geri alınana dek siparişe girer. Bunu yayım e-postası (§4.8) erken gösterir.
+- E-posta göndermenin ayrı kuyruğu yoktur: `SendQuietlyAsync` deseni (`PreOrderNotifications.cs:159-169`) kullanılır. Hatırlatma dışındaki
+  kayıp e-posta yeniden gönderilmez.
+- Servis belirteci istemcisi için örnek MDM'dedir (`AuthTrustedSourceAuditServiceIdentityProvider.cs:14-18`); ortak kitaplıkta yoktur.
 - Dış aktör kapısı tek yerdedir (kimlik doğrulamadan sonra, uçtan önce); CRM'e sonradan eklenen her uç kendiliğinden kapalıdır.
-- `IActorContext.ActorName` kullanıcı kimliğidir (`HttpActorContext.cs:32`); S-11 bunun için yazıldı.
-- Distribütör dosyası var olan ayrıştırıcıyla (`IPriceListFileParser`) okunur; eşleştirme adımı kullanılmaz, çünkü MDM'e gider.
+- `IActorContext.ActorName` kullanıcı kimliğidir (`HttpActorContext.cs:32`); `PublishedBy` distribütör hesabını gösterir.
+- Distribütör dosyası var olan ayrıştırıcıyla (`IPriceListFileParser`) okunur; eşleştirme adımı kullanılmaz, çünkü çağıranın belirteciyle MDM'e gider.
 - Mimari kapı: dış ya da temsilciye dönen yanıtta kampanya ve strateji adı yok.
 
 ## 20. Follow-up Items
 
-- Bildirimler (S-E). · Bağ değişikliğini anında denetleme (S-C). · Distribütörün stok bildirimi — ayrı istek.
+- Geri alma e-postası (S-O). · Bağ değişikliğini anında denetleme (S-C). · MDM'de kodla toplu arama gelince satır sınırını artırma. ·
+  Distribütörün stok bildirimi — ayrı istek.
 
 ## 21. Audited Events
 
 **Servisin denetim altyapısı bugün var mı?** Evet: `tests/architecture/audit-ledger/Diten.CrmService.md` `## İzler`,
-`crm-merkezi-iletim`, yol b. Sekiz **yeni** komut vardır; defterdeki sayı ve AUD-001 kapısı ilgili dilimde güncellenir. Merkezi kayda
+`crm-merkezi-iletim`, yol b. On **yeni** komut vardır (DL-1…DL-3'te altı, DL-7'de dört); defterdeki sayı ve AUD-001 kapısı ilgili dilimde güncellenir. Merkezi kayda
 değişen alan adı yazma yolu (PR 578) CRM'de kurulu değil (`ICentralAuditFieldCatalog.cs:9`); bu paket kurmaz.
 
 | Komut | Olay adı | Nesne (tür) | Yol | Değişen alanlar | İstisna |
@@ -423,22 +709,27 @@ değişen alan adı yazma yolu (PR 578) CRM'de kurulu değil (`ICentralAuditFiel
 | `CreateDistributorPriceSubmissionCommand` | Create | DistributorPriceSubmission | b | künye | — |
 | `UpdateDistributorPriceSubmissionCommand` | Update | DistributorPriceSubmission | b | künye, satır sayısı | — |
 | `UploadDistributorPriceSubmissionFileCommand` | Update | DistributorPriceSubmission | b | dosya özeti, satır sayısı | — |
-| `SubmitDistributorPriceSubmissionCommand` | Update | DistributorPriceSubmission | b | durum | — |
-| `WithdrawDistributorPriceSubmissionCommand` | Update | DistributorPriceSubmission | b | durum | — |
 | `DiscardDistributorPriceSubmissionCommand` | Delete | DistributorPriceSubmission | b | durum | — |
-| `ReturnDistributorPriceSubmissionCommand` | Update | DistributorPriceSubmission | b | durum, neden | — |
-| `AcceptDistributorPriceSubmissionCommand` | Create | PriceList | b | kaynak gönderim, sahip, `entryOrigin` | — |
+| `PublishDistributorPriceSubmissionCommand` | Create | PriceList | b | kaynak taslak, sahip, `entryOrigin`, durum, sapma onayı (satır sayısı) | — |
+| `WithdrawSellerPriceListCommand` | Update | PriceList | b | durum, neden | — |
+| `ApproveSellerPriceListCommand` | Update | PriceList | b | durum, distribütör kararı | — |
+| `RejectSellerPriceListCommand` | Update | PriceList | b | durum, distribütör kararı, gerekçe | — |
+| `RecallSellerPriceListCommand` | Update | PriceList | b | durum, gerekçe | — |
+| `ResolveSellerApprovalCheckCommand` (zamanlayıcı; sistem aktörü) | Update | PriceList | b | durum | — |
 
-Fiyat değerleri merkezi kayda yazılmaz.
+Ön sipariş ayarının mevcut yazma komutu bir alan daha taşır; değişiklik kaydına adres değil yalnız "var / yok" yazılır. Hatırlatma sayacı
+teknik alandır. Zamanlayıcıdan gelen komutta CRM denetim kapsamının sistem aktörünü yazdığı ölçülmedi; DL-7 testle gösterir.
+
+Kayıt başarılı komuttan sonra CRM'in `central_audit_outbox` kutusuna yazılır ve oradan iletilir. Fiyat değerleri merkezi kayda yazılmaz.
 
 ## 22. Page Help (UXH-001)
 
 | Sayfa kodu | Adımlar | Dilim |
 |---|---|---|
-| `COMDISTPRICEINBOX` (yeni) | gönderim nedir; denetim sonucu; kabul ve geri gönderme; kim onaylar | DL-4 |
-| `DISTPRICEPORTAL` (yeni) | nasıl girilir; Excel; geri gelirse ne yapılır | DL-6 |
+| `COMMERCIALPRICING` (mevcut) | distribütörün girdiği liste onaysız yayımlanır; nasıl geri alınır ve ne olur; distribütör onayı bekleyen liste ne demektir | DL-4; DL-7 |
+| `DISTPRICEPORTAL` (yeni) | nasıl girilir; Excel ve şablon; denetleme ve sapan fiyat; yayım hemen geçerlidir; geri alma; onayınızı bekleyen liste | DL-6 |
 
-Metinler 7 dilde. Tur gerekiyor mu: iç ekranda yok; distribütör ekranında mockup yanıtıyla birlikte karar verilir.
+Metinler 7 dilde. Tur gerekiyor mu: mevcut ekranda yok; distribütör ekranında mockup'la birlikte karar verilir.
 
 ## Mobil notu
 
@@ -448,30 +739,38 @@ Mobil sözleşme değişmez.
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-1 | Gönderim kaydı, distribütör uçları, dış aktör kapısı (AC-1…AC-8, AC-15, AC-16) | Entity Fields, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-2 | Kabul ve geri gönderme (AC-9…AC-13, AC-16) | Entity Fields, Failure Path to Verify, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-3 | Distribütörün Excel dosyası (AC-14, AC-16) | Validation Rules, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-4 | İç gelen kutusu ekranı (AC-17) | Layout & Shell Contract, Frontend File Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-5 | Dışa açma: Gateway izni, denetim aktör türü, dış anahtarlar (AC-18…AC-20) | Dependencies, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations | E5 | plan kimliği yok | plan satırı yok |
-| DL-6 | Distribütör ekranı (AC-21) | Layout & Shell Contract, Frontend File Contract, Page Help (UXH-001), Acceptance Criteria | E5 | plan kimliği yok | plan satırı yok |
+| DL-1 | Taslak kaydı, distribütör uçları, dış aktör kapısı (AC-1…AC-5, AC-7, AC-15, AC-16) | Entity Fields, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-2 | Denetim, onaysız yayım, servis kimliği istemcisi, distribütörün geri alması (AC-6, AC-8…AC-13, AC-16, AC-22, AC-23, AC-37, AC-38) | Entity Fields, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-3 | Distribütörün Excel dosyası, şablon ve dışa aktarma (AC-14, AC-16, AC-36) | Validation Rules, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-4 | Mevcut fiyat ekranında kaynak süzgeci ve bizim ekibin geri alması (AC-13, AC-17) | Layout & Shell Contract, Frontend File Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-5 | Dışa açma: Gateway izni, denetim aktör türü, dış anahtarlar, canlı servis kimliği (AC-18…AC-20) | Dependencies, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations | E5 | plan kimliği yok | plan satırı yok |
+| DL-6 | Distribütör ekranı ve "onayınızı bekleyen liste" (AC-21, AC-35); **mockup gelene kadar bekler** | Layout & Shell Contract, Frontend File Contract, Page Help (UXH-001), Acceptance Criteria | E5 | plan kimliği yok | plan satırı yok |
+| DL-7 | Bizim ekibin girdiği listede distribütörün onayı: durum, etkin hesap sorgusu, karar uçları, hatırlatma zamanı, iç ekran (AC-16, AC-24…AC-30, AC-34) | Entity Fields, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-8 | E-postalar: Platform olayları ve şablonları, CRM gönderimi, bildirim adresi ayarı (AC-31…AC-33) | Repo Scope, Dependencies, Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 
 ### Dilim tahmini ve bağımlılık
 
 | Dilim | Beklediği | Boyut | Kod süresi (kod ajanı) |
 |---|---|---|---|
 | DL-1 | **hiçbir şey** | orta (~20 dosya, ~1.300 satır) | ~2 saat |
-| DL-2 | DL-1; MOD-0156-FU04 DL-1; S-F, S-G | orta (~10 dosya, ~800 satır) | ~1,5 saat |
-| DL-3 | DL-1 | küçük (~6 dosya, ~350 satır) | ~45 dk |
-| DL-4 | DL-2; S-A; iç Gateway rotası | orta (~22 dosya, çoğu resx) | ~1,5 saat |
-| DL-5 | DL-1; MOD-0360 takip paketi (S-B, S-C); MOD-0360-FU01 DL-3; Gateway ve XMC-001 izinleri | orta; başka modüllerde | tahmin edilmedi |
-| DL-6 | DL-3, DL-5; S-A, S-D, S-H | orta (~28 dosya, çoğu resx) | ~2 saat |
+| DL-2 | DL-1; MOD-0156-FU04 DL-1 ve DL-2; S-I ek, S-R, S-T. Kod Ali'yi **beklemez**: servis kimliği yokken 503 döner, sözleşmeler yazılıdır | orta (~18 dosya, ~1.500 satır) | ~2,5 saat |
+| DL-3 | DL-1; MOD-0156-FU04 DL-1 ve DL-2 (liste sahibi, son geçerli liste); S-Q | küçük (~9 dosya, ~550 satır) | ~1 saat |
+| DL-4 | DL-2; MOD-0156-FU04 DL-4 | küçük (~14 dosya, çoğu resx) | ~45 dk |
+| DL-5 | DL-2; **Ali:** MOD-0360 paketi (S-B, S-C), MOD-0033 paketi (S-J), MOD-0360-FU01 DL-3; **MDM:** MOD-0290-FU08 DL-1 ve izin satırı; Gateway ve XMC-001 izinleri | orta; başka modüllerde | tahmin edilmedi |
+| DL-6 | DL-3, DL-5, DL-7; **mockup** (brief yazıldı, §11); S-D | orta (~30 dosya, çoğu resx) | ~2,5 saat |
+| DL-7 | DL-1, DL-4; MOD-0156-FU04 DL-1; S-L, S-M. Kod Ali'yi beklemez: sorgu kapalıyken bugünkü akış sürer. Açılması: S-P, DL-6, DL-8 | orta (~20 dosya, ~1.300 satır) | ~2 saat |
+| DL-8 | DL-2, DL-7; MOD-0156-FU04 DL-5, MOD-0168-FU02 DL-6; S-N, S-O; Platform için XMC-001 izni | orta (~14 dosya, 7 dil metin) | ~1,5 saat |
+
+Kod sırası: DL-1, DL-3, DL-2, DL-4, DL-7, DL-8, DL-5, DL-6 (numara sıra değildir).
 
 Bu paketin fiyat akışındaki dilimleri MOD-0156-FU04 ile yan yana yürür; ortak sıra: karar kaydı § "Dilim sırası". Süre tahmindir;
 derleme ve test dahildir, inceleme, onay ve ekran denemesi dahil değildir.
 
 ## Handoff
 
-- **Sahibe:** S-A, S-D, S-E, S-F, S-G, S-H. DL-1 bunları beklemez.
-- **Ali'ye:** S-B, S-C ve §7.1; MOD-0360 takip paketi açılmadan distribütör giremez.
-- **CT'ye:** kayıt defteri satırı; CT-APR-02 incelemesi; `integration-agent` görevi (§15); XMC-001 izinleri (§6).
+- **Sahibe:** S-D, S-I ek, S-L, S-M, S-N, S-O, S-Q, S-R, S-T. DL-1 bunları beklemez.
+- **Ali'ye:** S-B, S-C, S-J, S-P, §4.4 ve §7.1. Hesap paketi olmadan distribütör giremez; servis kimliği olmadan yayımlayamaz.
+- **MDM sahibine:** MOD-0290-FU08 izin listesine CRM; AK-10.
+- **CT'ye:** CT-APR-02 incelemesi; `integration-agent`
+  görevi (§15); XMC-001 izinleri (§6; DL-8 için Platform dahil).
 - Bu paket kod, commit, push ya da dağıtım izni değildir.

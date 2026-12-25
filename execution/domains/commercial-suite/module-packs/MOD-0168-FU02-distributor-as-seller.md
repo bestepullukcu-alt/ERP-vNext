@@ -49,6 +49,9 @@ dependencies:
 >
 > **Revizyon 3 (2026-12-25):** yeni sahip kararı: temsilci başka ülkedeki eczaneyi **görmez ve ona sipariş açamaz** (DL-3 büyüdü,
 > AC-30…AC-33). Y-4, Y-5, Y-7 ve K-DS-4 onaylandı; ihracat metni sadeleşti; atıflar 911ed3a72'de yeniden ölçüldü.
+>
+> **Revizyon 5 (2026-12-25):** K-DF-3 eki sahip kararı oldu; kapsam aynı. **Revizyon 4 (2026-12-25):** satırdaki iskonto maliyeti bilgisi (K-HU-4) için sınır yazıldı. Kod kapsamı
+> değişmedi.
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -161,6 +164,9 @@ Yeni komut, koleksiyon, uç, izin anahtarı: **yok**.
 - Ülkeye göre fiyat kademesi (`TierFor`): `seller-list` kaynağında deponun ülkesiyle, `own-list` kaynağında bugünkü gibi
   şirketimizin ülkesiyle aranır.
 - MF ve iskonto kuralları şirketimizindir; distribütör listesinde de aynı uygulanır. Distribütöre özel kural MOD-0156-FU03'tedir.
+- **İskontonun maliyeti (K-HU-4).** Kuraldaki şirketimiz / distribütör seçiminin sipariş satırındaki kopyasını MOD-0156-FU03 DL-3 yazar
+  (`PreOrderRuleRef.CostBearer`); "distribütör var mı" bilgisini bu paketin `Distributor` bloğundan alır. Bu paket ayrı alan açmaz,
+  belgeye ve dış e-postaya yazmaz.
 - Kur: `FxAsync` değişmez. Liste para birimi şirketimizin para biriminden farklıysa ve kur varsa yerel karşılık yazılır;
   kur yoksa sipariş yine alınır (`PreOrderContext.cs:268-284`).
 
@@ -462,7 +468,8 @@ Mevcut `PreOrder*Tests.cs` beklentileri `own-list` ile değişmeden yeşil kalı
 - [x] Tur gerekiyor mu: tur yok (UXH-001).
 - [x] MOD-0168-FU01 main'de (PR 577); atıflar 911ed3a72'ye karşı yeniden ölçüldü.
 - [x] Sahip kararları K-DF-3, K-DS-2, K-DS-3, K-DS-4 ve Y-4…Y-7 işlendi.
-- [ ] K-DF-3 ek, K-DF-4, K-DS-1 ve K-DS-5 CT önerisiyle yazıldı; Y-8, Y-9 ve e-posta yanıt adresi yazar yorumu; sahip teyidi bekliyor.
+- [x] K-DF-3 ek: sahip onayladı (2026-12-25, CT özetine «hepsi tamam»).
+- [ ] K-DF-4, K-DS-1 ve K-DS-5 CT önerisiyle yazıldı; Y-8, Y-9 ve e-posta yanıt adresi yazar yorumu; sahip teyidi bekliyor.
 - [ ] CT-APR-02 bağımsız inceleme.
 - [ ] `ready-for-dev` sahip kararı ve aynı SHA'ya CT-APR-01 onay satırı.
 - [ ] Kayıt defteri satırı (CT).
@@ -472,7 +479,7 @@ Mevcut `PreOrder*Tests.cs` beklentileri `own-list` ile değişmeden yeşil kalı
 | No | Karar | Kaynak | Pakette |
 |---|---|---|---|
 | K-DF-3 | Yenisi yayımlanana dek son geçerli distribütör listesi; iç kullanıcıya bilgi, engel değil | sahip, 2026-12-25 | §4.2, AC-21…AC-23 |
-| K-DF-3 ek | Hiç liste yoksa sipariş adet kipinde açılır | CT önerisi, sahip teyidi bekliyor | §4.2, AC-9 |
+| K-DF-3 ek | Hiç liste yoksa sipariş adet kipinde açılır | sahip, 2026-12-25 (CT özetine «hepsi tamam») | §4.2, AC-9 |
 | K-DF-4 | Depo hesabının üst hesabı distribütördür | CT önerisi, sahip teyidi bekliyor | §4.1, AC-1 |
 | K-DS-1 | Distribütör listesiyle fiyatlama kiracı ayarıdır, kapalı başlar | CT önerisi, sahip teyidi bekliyor | §4.2, AC-5 |
 | K-DS-2 | Temsilci kendi ülkesindeki bütün depo ve distribütörleri görür, bağlılar işaretli | sahip, 2026-12-25 | §4.3.2, AC-11, AC-25, AC-26 |
@@ -588,7 +595,7 @@ değildir; derleme ve test dahildir, inceleme, onay, ekran denemesi ve mobil iş
 
 ## Handoff
 
-- **Sahibe:** Y-8 ve Y-9 (DL-3), yanıt adresi (DL-4), K-DF-3 ek ve K-DS-1 (DL-2), K-DF-4 (DL-1), K-DS-5 (DL-6) sahip teyidi bekliyor.
+- **Sahibe:** Y-8 ve Y-9 (DL-3), yanıt adresi (DL-4), K-DS-1 (DL-2), K-DF-4 (DL-1), K-DS-5 (DL-6) sahip teyidi bekliyor.
 - **CT'ye:** kayıt defteri satırı; CT-APR-02 incelemesi; DL-3 canlısından önce §7'deki veri sayımı ve temsilci rollerinde `crm.account.read-all` denetimi.
 - **Mobil ekibe:** "Mobil notu" ve §4.7 kapalı tablo; ayar açılmadan önce sürüm teyidi.
 - Bu paket kod, commit, push ya da dağıtım izni değildir.
