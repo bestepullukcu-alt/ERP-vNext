@@ -3,7 +3,7 @@ status: kayıt — sahip sözüyle kapananlar ile sahip teyidi bekleyenler ayrı
 opened: 2026-12-25
 module: MOD-0156, MOD-0168
 work_package: MOD-0156-FU03 (kuralda varış ülkesi ve distribütör), MOD-0156-FU04 (distribütör fiyat listeleri), MOD-0156-FU05 (distribütörün kendi girişi), MOD-0168-FU02 (satan taraf distribütör) — taslak paketler `execution/domains/commercial-suite/module-packs/` altında
-decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek (sahip, 2026-12-25); K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-4, K-DF-5, K-DF-7, K-DF-8, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek, S-U, S-V (sahip teyidi bekliyor)
+decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek, S-U, K-DF-8 (sahip, 2026-12-25); K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-4, K-DF-5, K-DF-7, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek, S-U, S-V, S-V, S-W, S-X, S-Y, S-Z (sahip teyidi bekliyor)
 ---
 
 # RC-4 ve RC-5 — distribütör fiyatı, satan taraf ve iskonto kuralı: ortak karar kaydı (2026-12-25)
@@ -104,6 +104,28 @@ FU03, FU04 ve 0168-FU02 paketleri bağımsız incelemede olduğu için baytları
 Paket metni (FU05, sha256 `108c7de1…`) bu iki kuralı zaten taşıyor; bağımsız incelemesi bu sürüme bağlı başladığı için oradaki "teyit
 bekliyor" işaretleri inceleme bulgularıyla birlikte kaldırılacak.
 
+### Sekizinci tur
+
+| Kimlik | Soru | Sahip sözü | Pakete işlenecek kural | Pakette |
+|---|---|---|---|---|
+| S-U | "Bekleyen listeyi geri çekme: Bizim girdiğimiz liste distribütörün onayını beklerken hata fark edersek listeyi taslağa geri alıp düzeltebiliriz." | «tamam» | aynen; nedenini yazma zorunluluğu CT yorumu | FU05 DL-7 |
+| K-DF-8 | "Ürün kodu: Distribütörün Excel dosyasında bizim ürün kodumuz kullanılır, kendi kodu değil." | «ama onları tutalım onların kodunu da tutabiliriz» | Bizim kodumuz da distribütörün kendi kodu da tutulur. **CT yorumu:** ikisi bir satırda gelince eşleşme distribütör başına kaydedilir; sonra yalnız kendi koduyla da tanınır; aynı kod iki ürüne gidiyorsa satır reddedilir | FU04 DL-3, FU05 DL-3 |
+| K-DF-4 | "Depo–distribütör bağı: Depo kaydındaki 'üst hesap' alanı o deponun distribütörünü gösterir." | «ama bir distribütorün 1 den fazla deposu olabilir ya da aynı depo o ülkedeki başka distributör için de olamaz mı» | Bir distribütörün çok deposu olabilir (öneri bunu zaten karşılıyor). Ortak depo **açık** (S-W) | 0168-FU02 DL-1 |
+| S-X | (sahip kendisi ekledi) | «aynı zamanda 1 distributörün sybdistributörleri de olabilir» | Alt distribütör vardır; satış ve fiyat kuralı **açık** | 0168-FU02, FU03, FU04 |
+
+**Eski sistemde ölçülen (stok dökümü ve distribütör stokları sayfaları, kod okuması, 2026-12-25):**
+
+- Her deponun tek distribütörü vardır; bir distribütörün bir ana, birden çok yan deposu olabilir. Ortak depo yoktur.
+- Alt distribütör ve eczane zinciri, distribütör gibi ayrı firma kaydıdır (yalnız firma türü farklı); kendi deposu olabilir. Hangi ana distribütöre bağlı
+  olduğu firma kaydında yazmaz; mal geçişi depodan depoya satış belgesiyle, bölge bağı ay ay tutulur.
+- Stok depo + ürün + ay ile tutulur, distribütöre göre ayrılmaz: ortak depoda kimin malı olduğu bilinemezdi.
+- Distribütörün kendi ürün kodu ilk eşleşmede kaydedilir. Kod aranırken distribütör süzülmez; iki distribütör aynı kodu kullanırsa yanlış ürün
+  bulunabilir. Yeni sistemde anahtar distribütör + koddur.
+- Stok dökümü: devir + fatura + depolar arası giriş/çıkış − eczane satışı (Excel, elle, otomatik) − iade / alacak notu = hesaplanan stok; ay sonunda
+  distribütörün bildirdiği stok girilir, fark kayıp / kör satış olarak ayrılır, ay kilitlenir, parti (lot) bazında izlenir.
+
+Stok hareketleri RC-4 / RC-5 kapsamında **değildir**; ayrı iş olarak ele alınır.
+
 ## Sahip teyidi bekleyenler
 
 Sahip bu maddeleri yanıtlamadı. **Bunlar sahip sözü değildir**; paketler öneriyle yazıldı, yanıt değişirse yalnız gösterilen dilim değişir.
@@ -114,11 +136,12 @@ Sahip bu maddeleri yanıtlamadı. **Bunlar sahip sözü değildir**; paketler ö
 | K-HU-3 | Eczanenin ülkesi yoksa ve daha özgül bir ülke kuralı varsa yumuşak bulgu yazılır, sipariş yönetici onayına gider | CT | FU03 DL-2 |
 | K-HU-5 | Kural ekranına alan eklenir, mockup yok | CT | FU03 DL-4 |
 | K-DF-2 | Depo ve distribütör listesi ayrı ayrı girilebilir; seçilen liste bütün satırlara uygulanır | CT | FU04 DL-2 |
-| K-DF-4 | Depo hesabının üst hesabı distribütördür | CT | 0168-FU02 DL-1, FU05 DL-2 (yalnız depo ayağı) |
+| K-DF-4 / S-W | Depo hesabının üst hesabı distribütördür, bir depo kaydı tek distribütöre bağlıdır; ortak binada her distribütör için ayrı depo kaydı açılır | CT | 0168-FU02 DL-1, FU05 DL-2 (yalnız depo ayağı) |
+| S-X | Alt distribütör kendi adına satar; kendi fiyat listesi ya da kuralı varsa o, yoksa ana distribütörünki uygulanır | CT | 0168-FU02 DL-1, FU03 DL-1, FU04 DL-2 |
+| S-Y | İmzadan sonra depo ya da distribütör değişirse eczacının imzası silinir, yeniden imzalanır | CT (0168-FU02 tur 1 F-1) | 0168-FU02 DL-1 |
+| S-Z | Bizim ekibin yanlış girdiği yayımlı liste, neden yazılarak hemen geri alınabilir | CT (FU04 tur 1 F-5) | FU04 |
 | K-DF-5 | Distribütörün hangi şirketimizle çalıştığını yayımlı liste söyler; Program T profili gelince oraya taşınır | CT | FU04 DL-1 |
 | K-DF-7 | Fiyat ekranlarına alan eklenir, mockup yok | CT | FU04 DL-4 |
-| K-DF-8 | Distribütör dosyasına bizim ürün kodumuz yazılır | CT | FU04 DL-3, FU05 DL-3 |
-| S-U | Distribütörün onayını bekleyen listeyi bizim ekip, nedenini yazarak taslağa geri alabilir | paket yazarı | FU05 DL-7 |
 | S-V | Depo başka distribütöre geçince siparişte eski distribütörün o depo için girdiği liste kullanılmaz | CT | FU04'ün sonraki sürümü |
 | K-DS-1 | Distribütör listesiyle fiyatlama kiracı ayarıdır, kapalı başlar | CT | 0168-FU02 DL-2 |
 | K-DS-5 | Ön sipariş formuna alan ve bir ayar eklenir, mockup yok | CT | 0168-FU02 DL-6 |
