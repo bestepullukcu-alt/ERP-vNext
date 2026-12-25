@@ -1,6 +1,6 @@
 # WORK PACKAGE — WP-VW-W4-FIX-g · Plan dışı kısa ziyaret: sunum zorunlu değil, kısa rapor — 2026-12-21
 
-> **Durum: TASLAK — kullanıcı onayı bekliyor.** §Açık konular'daki karar soruları cevaplanmadan kod istemi (§İstem) koşulmaz.
+> **Durum: ONAYLI — kullanıcı (Beste), 2026-12-25.** K-g1…K-g12 CT önerisiyle kabul edildi (sahip kararı `fix-fg-onay-01`): K-g7 = (a), K-g8 = kısa ziyaret sıklık / kapsama hedefine sayılmaz, son ziyaret tarihine sayılır. Kod istemi (§İstem) W4-FIX-f main'e girince koşulur; W4-FIX-e düzeltmeleri (D-1…D-4) PR #550 ile main'dedir, ayrı bir FIX-e2 beklenmez.
 >
 > **CT, 2026-12-21.**
 > - **Ebeveyn:** MOD-0155-FU02 Visit Report (`ready-for-dev`) · iş paketi hattı [WP-VW-W4](WP-VW-W4-report-v2.md) (rapor v2) + [WP-VW-W3](WP-VW-W3-visit-execution.md) (yürütme / sunum) + [WP-VW-W4-FIX-e](WP-VW-W4-FIX-e-unplanned-visit-products.md) (plan dışı ziyaret ürünleri). Yeni MOD / FU kimliği açılmaz; bu bir iş paketidir. `MOD-0155-FU11` adı FIX-e'de başka iş (rapor süresinin yerel gece yarısı) için anıldığından kullanılmaz.
@@ -205,7 +205,9 @@ Paket kabulünden sonra yazılır: `execution/domains/commercial-suite/work-pack
 - **Uyum:** eski istemci `visitDepth` göndermez → bugünkü tam akış. Ancak Web'de açılmış bir kısa ziyareti eski istemci raporlarsa `presented` göndermediği için `report_incomplete` alır; kısa ziyaret yeni istemci sürümüyle raporlanmalı. Mobil, rapor kuralını kendisi hesaplamamalı; sunucunun `missing[]` cevabına göre çizmeli.
 - **Sayım (K-g8):** kısa ziyaret sıklık hedefine sayılmaz (onaylanırsa); istemci tarafında iş yok.
 
-## Açık konular (karar soruları — kullanıcı / sahip)
+## Açık konular — KARARLI (kullanıcı, 2026-12-25)
+
+Aşağıdaki her soruda "CT önerisi" sütunu karardır.
 
 | No | Soru | CT önerisi |
 |---|---|---|
@@ -222,7 +224,7 @@ Paket kabulünden sonra yazılır: `execution/domains/commercial-suite/work-pack
 | K-g11 | Mockup ısmarlanacak mı? | Gerekmez (§Golden / UI gerekçesi). İstenirse yalnız hekim raporunun kısa "Ürünler" adımı için. |
 | K-g12 | 17 Aralık toplantısındaki ek istekler (ana sayfa kısayolu) bu pakete girsin mi? | Hayır; ayrı iş. |
 | — | Sıra | W4-FIX-e2 ve W4-FIX-f main'e girdikten sonra. |
-| — | Paket onaycısı | Paketi yazmayan bir onaycı (TBD). |
+| — | Paket onaycısı | Beste (kullanıcı), 2026-12-25; paketi CT yazdı. |
 
 ## İstem (W4-FIX-g · tek istem)
 
@@ -231,11 +233,11 @@ Görev: WP-VW-W4-FIX-g — plan dışı kısa ziyaret (visitDepth = light): aç�
 (sunum sayfası kısa kipi); kısa rapor (hekim: ürün başına yalnız "sunuldu mu" + güvenlik; eczane: genel + güvenlik);
 AE ve off-label zorunlu kalır; (onaylıysa) sıklık sayımına girmez.
 Paket: execution/domains/commercial-suite/work-packs/WP-VW-W4-FIX-g-quick-unplanned-visit.md
-(Durum ONAYLI olmalı; TASLAK ise başlama). Paketi baştan sona oku; §0 kararları (§Açık konular cevaplarıyla),
+(Durum: ONAYLI, 2026-12-25). Paketi baştan sona oku; §0 kararları, §Açık konular ("CT önerisi" sütunu karardır),
 §NE 1–8, §Golden / UI, §KORU / YAPMA ve §Acceptance tablosu bağlayıcıdır. Bağlam tablosundaki dosya:satır kökleri
 `de4e93f3b`'ye göredir; W4-FIX-e2 ve W4-FIX-f birleşince kayabilir, içerikle doğrula.
 
-Ön koşul: W4-FIX-e2 ve W4-FIX-f main'de olmalı. Değilse DUR.
+Ön koşul: W4-FIX-f main'de olmalı. Değilse DUR. (W4-FIX-e düzeltmeleri PR #550 ile main'de.)
 Çalışma yeri: `git worktree add C:\tmp\vw-w4-fix-g-code -b wp/vw-w4-fix-g origin/main`.
 Commit bu dala, yalnız açık dosya yollarıyla stage; push YOK, PR YOK.
 

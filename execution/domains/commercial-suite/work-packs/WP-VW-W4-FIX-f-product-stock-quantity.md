@@ -1,6 +1,6 @@
 # WORK PACKAGE — WP-VW-W4-FIX-f · Eczane raporunda ürün (GSKU) başına stok adedi — 2026-12-21
 
-> **Durum: TASLAK — kullanıcı onayı bekliyor.** §Açık konular'daki karar soruları cevaplanmadan kod istemi (§İstem) koşulmaz.
+> **Durum: ONAYLI — kullanıcı (Beste), 2026-12-25.** K-f1…K-f6 CT önerisiyle kabul edildi (sahip kararı `fix-fg-onay-01`). Kod istemi (§İstem) koşulabilir.
 >
 > **CT, 2026-12-21.**
 > - **Ebeveyn:** MOD-0155-FU02 Visit Report (`ready-for-dev`) · iş paketi hattı [WP-VW-W4](WP-VW-W4-report-v2.md) (rapor v2, eczane raporu W4-WEB-b). Yeni MOD / FU kimliği açılmaz; bu bir iş paketidir (WP adı MOD kimliği değildir).
@@ -39,7 +39,6 @@
 - Ön sipariş ekranında depo stoğu (İş 2 → MOD-0168-FU03 aday; ayrı paket).
 - Adetten düzey türetme, eşik ayarları (K-f1 "türet" seçilirse paket büyür ve yeniden yazılır).
 - Önceki ziyaret adedi, eğilim, KPI / rapor tüketicisi (bugün stok verisini okuyan rapor ya da KPI yok; `.Stock` yalnız rapor kuralları ve G-9 rakip türetmesinde okunuyor).
-- Satış satırındaki `boxesPerMonth` alanının sunucu sınırı (bulgu; K-f6).
 
 ## Bağlam (CT kod okuması, `origin/main` · `de4e93f3b`)
 
@@ -72,6 +71,7 @@ Kısaltmalar:
 - `VisitReportStockRow`'a **ek** alan: `int? Quantity` (wire `quantity`). Açıklama: "GSKU satış kutusu; null = girilmedi".
 - `VisitReportV2Limits.MaxStockQuantity = 100000`.
 - `Shape`'e eczane dalı: herhangi bir stok satırında `Quantity < 0` ya da `> MaxStockQuantity` → 400 `report_v2_invalid` ("stock quantity is 0–100000."). Taslak ve gönderimde aynı (Shape her yazımda koşar).
+- Aynı dalda satış satırındaki `BoxesPerMonth` sınırı (K-f6): `< 0` ya da `> 100000` → 400 `report_v2_invalid`; `null` kabul.
 - `Missing` **değişmez**: adet zorunlu değil; düzey zorunluluğu aynen kalır (§0.1).
 - Göç yok; eski belgelerde alan yok → `null`.
 
@@ -123,6 +123,7 @@ CRM Application, Web, mimari testler: tabanı ölç, farkı yaz. Build 0 hata. T
 | AC-7 | Çizim: yazılabilir kipte her stok satırında sayı kutusu; salt okunur kipte `disabled` ve değer görünür; özet çipinde "girilen / toplam". | Web duman testi (`pharmacy-report-smoke.js` deseni): yazılabilir + salt okunur iki çizim, özet metni. | `renderStock`'ta kutu koşulsuz `disabled` yapılırsa ya da hiç çizilmezse AC-7 kırmızı. |
 | AC-8 | Yeni metinler 7 dilde var ve anahtar listesinde kayıtlı. | Web resx testi (var olan l10n testi deseni) + `resx-check` sayfa kapsamı dışında olduğu için anahtar varlığı test ile. | Bir dil dosyasından anahtar silinirse AC-8 kırmızı. |
 | AC-9 | Kiracı ve yetki değişmez: başka kiracının raporuna adetli gövde → 404; izinsiz → 403. | Var olan rapor v2 kiracı / izin testleri adetli gövdeyle koşar. | — (regresyon; mevcut sabotaj kanıtı geçerli) |
+| AC-10 | Satış satırındaki `boxesPerMonth` sunucuda sınırlıdır (K-f6): `-1` ve `100001` → 400 `report_v2_invalid`; `0`, `100000`, `null` kabul. | CRM `Shape` testi (beş değer). | `Shape`'teki `BoxesPerMonth` dalı silinirse AC-10 kırmızı. |
 
 **Sabotaj kanıtı:** her sabotaj uygulanır, ilgili testin kırmızısı görülür, geri alınır; raporda komut ve kırmızı test adıyla yazılır.
 
@@ -145,7 +146,9 @@ Paket kabulünden sonra yazılır: `execution/domains/commercial-suite/work-pack
 - Ekran önerisi: düzey seçiminin yanında sayı kutusu; boş bırakılabilir.
 - Eski istemci etkilenmez.
 
-## Açık konular (karar soruları — kullanıcı / sahip)
+## Açık konular — KARARLI (kullanıcı, 2026-12-25)
+
+Aşağıdaki her soruda "CT önerisi" sütunu karardır.
 
 | No | Soru | CT önerisi |
 |---|---|---|
@@ -156,24 +159,24 @@ Paket kabulünden sonra yazılır: `execution/domains/commercial-suite/work-pack
 | K-f5 | Eczane raporu "?" yardım metni (UXH-001) bu pakette yazılsın mı? Mockup ısmarlanacak mı? | Yardım metni borç olarak kalsın (yeni sayfa değil); mockup gerekmez. |
 | K-f6 | Bulgu: sunucu, satış satırındaki `boxesPerMonth` için sınır denetlemiyor (`Shape` eczane gövdesine bakmıyor; negatif kabul). Aynı dala eklensin mi? | Evet — aynı `Shape` eczane dalında tek satır (0–100 000, Web sınırıyla aynı) + bir test + bir sabotaj. Kullanıcı istemezse çıkarılır. |
 | — | Sıra | Önce W4-FIX-f, sonra W4-FIX-g (ikisi de `report-pharmacy-core.js` / `pharmacy-report.js`'e dokunur). |
-| — | Paket onaycısı | Paketi yazmayan bir onaycı (TBD). |
+| — | Paket onaycısı | Beste (kullanıcı), 2026-12-25; paketi CT yazdı. |
 
 ## İstem (W4-FIX-f · tek istem)
 
 ```text
 Görev: WP-VW-W4-FIX-f — eczane raporunda GSKU başına isteğe bağlı stok adedi (quantity, 0–100000, kutu).
 Paket: execution/domains/commercial-suite/work-packs/WP-VW-W4-FIX-f-product-stock-quantity.md
-(Durum ONAYLI olmalı; TASLAK ise başlama). Paketi baştan sona oku; §0 kararları (onaylanmış hâliyle; §Açık konular
-cevaplarına bak), §NE 1–4, §Golden / UI, §KORU / YAPMA ve §Acceptance tablosu bağlayıcıdır. Bağlam tablosundaki
+(Durum: ONAYLI, 2026-12-25). Paketi baştan sona oku; §0 kararları, §Açık konular ("CT önerisi" sütunu karardır), §NE 1–4, §Golden / UI, §KORU / YAPMA ve §Acceptance tablosu bağlayıcıdır. Bağlam tablosundaki
 dosya:satır kökleri `de4e93f3b`'ye göredir; kayabilir, içerikle doğrula.
 
-Çalışma yeri: `git worktree add C:\tmp\vw-w4-fix-f-code -b wp/vw-w4-fix-f origin/main`.
+Çalışma yeri: `git worktree add C:\tmp\vw-w4-fix-f-code -b wp/vw-w4-fix-f origin/main`, ardından o worktree'de
+`git merge --no-edit docs/crm/vw-w4-fix-fg-01` (paketler bu YEREL daldadır, GitHub'da yok; yalnız iki belge getirir).
 Commit bu dala, yalnız açık dosya yollarıyla stage; push YOK, PR YOK.
 
 Sıra:
 1. Taban ölç: CRM Application, Web, mimari testler (geçen / kalan / atlanan; denetimli komut sayısı).
 2. CRM: §NE 1 (alan + sınır sabiti + Shape eczane dalı), §NE 2 (okuma; kod gerekmiyorsa yalnız test).
-   K-f6 onaylandıysa boxesPerMonth sınırı aynı dalda. Önce testler (AC-1…AC-4), sonra kod.
+   boxesPerMonth sınırı aynı dalda (K-f6). Önce testler (AC-1…AC-4, AC-10), sonra kod.
 3. Web: §NE 3 (sayı kutusu, doğrulama, toBody / seedRows / addGsku, salt okunur, özet). AC-5…AC-7 testleri.
 4. §NE 4: yeni metinler 7 dilde görünüm resx'lerine + PharmacyReportIndex.cs anahtar listesi (AC-8).
 5. Sabotaj: Acceptance tablosundaki her sabotajı uygula, ilgili testin kırmızısını gör, geri al. Kanıtı
