@@ -141,3 +141,24 @@ Sonuç: 2 engel, 3 not, 2 tamam. Tur bütçesi: bir inceleme, bir düzeltme; yen
 | `shell` | `platform` | `tenant` | `platform` geçerli değer değil; iki ekran `_LayoutTenantShell` kullanır |
 | DL-6 dili | 2 dil | karar 7 | ekran kaynakları 7 dildedir |
 | AC-4 | DL-1 | iki ayrı izin hâli DL-7'de ölçülür | alan DL-1'de yoktur |
+
+## 9. Sürüm 3 (2026-12-25; yazar kaydı, onay değildir)
+
+**Neden.** Sürüm 2 bağımsız incelemede UYGUN DEĞİL çıktı (1 engel, 5 orta, 4 düşük). Kayıt: `docs/records/reviews/MOD-0023-FU06/2026-12-25-53d64dcd.md`. Her bulgu kodda yeniden okundu (`b321fb4b6`); derleme ve test yok.
+
+**Numara (Ö-1c).** Sahip numaranın gizli içerikte kalmasını 2026-12-25'te kabul etti (iş yeri defteri, "Sahip kararları" 57). 8. bölümdeki "verilmemiş" kaydı o andaki durumdur. İptal kuralının yeni numarasını ön sipariş ekibi ayırır. Kayıt defteri satırı ayrı değişikliktir.
+
+| Bulgu | Koddaki durum | Pakette |
+|---|---|---|
+| F-01 | doğru | "Merkezi izde ham değer" kuralı, beş komut kapsamda, AC-27 yeniden yazıldı. Ek ölçüm: `AuditBehavior` üst veriyi işleyiciden önce alır (`:47`) ama sözlüğü sonra kopyalar (`:225`); bu yüzden ortak kod değişmeden kapanır |
+| F-02 | doğru | (b) yolunun dosya listesi düzeltildi; işlemli yazıcı listeden çıktı |
+| F-03 | doğru | "kapatılamaz" kalktı; dört yol, bedelleri, öneri (a) |
+| F-04 | doğru | karar 4'ün etkisi ve süre sınırı. Ek ölçüm: iş 10 dakikada bir koşar; üst sınır "süre + 10 < HCM süresi" |
+| F-05 | doğru | AC-48 genel yolda donmuş formül ve eski kayıtla yineleme ister |
+| F-06 | doğru | dört tahmin eklendi; toplam 16,5–27, işe giriş onayı için 15,5–25 |
+| F-07 | doğru | AC-47 iki hâli ayırır (409 ve 404) |
+| F-08 | doğru | AC-26 tamamlanma olayını da ölçer |
+| F-09 | doğru, üçü de bugünkü davranış | AC-48'e adıyla eklendi |
+| F-10 | doğru | AC-32 dili karar 7'ye bağlar; cevap yeni sürüm gerektirmez |
+
+**İncelemede istenmeyen değişiklikler.** AC-48 ayrı dilime (DL-8) alındı: yalnız testtir, 10 Ocak için gerekmez. AC-26 daraltıldı: merkezi iz kaydının kendi ilişki alanı isteğin kimliği olarak kalır, okunur metin taşıyamaz. Bulunamayan görevin ret kaydı artık ham neden kodunu taşımaz; bugünkü izden tek fark budur.

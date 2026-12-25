@@ -22,10 +22,10 @@ business_process: hr-mvp-1/process-hire-to-exit · sürüm 1 · adım CK-05, CK-
 conditional: [hassas-veri, sozlesme-degisikligi, gozlem, durum-akisi, veri-degisikligi, ekran]
 ---
 
-> **Sürüm 2 (2026-12-25).** Sürüm 1 deneme deposunda yazıldı (`697a2af03b19…`, git `d650ced2c`) ve bu depoda onay satırı bulunmadı. Eklenenler: gönderenin kendi izni (A-17, DL-7), 100 aday sınırı (AC-43),
-> devredilmiş işte başlatma sonucu (AC-44…AC-46), İK ile İzin paketlerinin dayandığı davranışlar (AC-47, AC-48) ve standart bölümler.
-> `ready-for-dev` incelemeye hazır demektir, **onay değildir**. Bu sürümün sha256'sını taşıyan onay satırı olmadan DL-1…DL-3 kodu taşınmaz; DL-4, DL-5 ve DL-7 yazılmaz.
-> **FU06 numarası sahibin sözünü bekliyor (Ö-1c, verilmedi).** Numara 2026-12-09'da başka bir işe de verilmişti (bölüm 7, karar 2). Kayıt defterinde FU06 satırı yoktur.
+> **Sürüm 3 (2026-12-25).** Sürüm 2 (`53d64dcd1799…`) bağımsız incelemede UYGUN DEĞİL çıktı (`docs/records/reviews/MOD-0023-FU06/2026-12-25-53d64dcd.md`); bu sürüm F-01…F-10'u işler.
+> Değişenler: merkezi ize ham değer girmemesi (bölüm 4, AC-26, AC-27), karar 4 ve 5, AC-32, AC-47, AC-48, DL-8, saatler, dosya kapsamı. Sürüm 1 (`697a2af03b19…`) deneme deposunda yazıldı; bu depoda onay satırı bulunmadı.
+> `ready-for-dev` incelemeye hazır demektir, **onay değildir**. Bu sürümün sha256'sını taşıyan onay satırı olmadan DL-1…DL-3 kodu taşınmaz; öteki dilimler yazılmaz.
+> **Numara.** Sahip, FU06 numarasının bu işte kalmasını 2026-12-25'te kabul etti (Ö-1c; iş yeri defteri, "Sahip kararları" 57). Kayıt defterinde FU06 satırı henüz yoktur; o satır ayrı değişikliktir.
 > `pack_standard: short-v1` ana dalın kural dosyasında tanımlı değildir; "Bölüm eşlemesi" bu farkı kapatır.
 
 ## 1. Ne ve neden
@@ -124,7 +124,7 @@ Denetlenen olaylar (motorun bütün yazma komutları; yollar `tests/architecture
 
 | Komut | Olay adı | Nesne (tür) | Yol | Kısıtlı türde fark | İstisna ya da borç |
 |---|---|---|---|---|---|
-| ApproveWorkflowTaskCommand | workflow.task.approve | ApprovalTask | a | istemci ilişki değeri ve reddedilen çağrının ham değeri yazılmaz; yalnız alan adı ve ret nedeni (DL-5) | — |
+| ApproveWorkflowTaskCommand | workflow.task.approve | ApprovalTask | a | istemci ilişki değeri ve doğrulanmamış ham değer yazılmaz; yalnız alan adı ve ret nedeni ("Merkezi izde ham değer", DL-5) | — |
 | RejectWorkflowTaskCommand | workflow.task.reject | ApprovalTask | a | aynı (DL-5) | — |
 | DelegateWorkflowTaskCommand | workflow.task.delegate | ApprovalTask | a | aynı (DL-5) | — |
 | RequestInfoWorkflowTaskCommand | workflow.task.request-info | ApprovalTask | a | aynı; bu türde hep ret (DL-5) | — |
@@ -140,6 +140,21 @@ Denetlenen olaylar (motorun bütün yazma komutları; yollar `tests/architecture
 | CreateSlaEscalationRuleCommand | iz yok | SlaEscalationRule | bugün denetimsiz | kısıtlı şablonda hep ret (DL-2) | aynı borç |
 
 Kayda yazılmayacaklar: yorum, kanıt başvurusu, imza kimliği, reddedilen ham değer, çağıranın ilişki değeri, işe giren kişinin verisi. Yeni komut ve yeni borç satırı yoktur.
+
+**Merkezi izde ham değer (AC-26, AC-27; DL-5)**
+
+Bugünkü açık: beş görev komutu çağıranın `ReasonCode` değerini, devirde `DelegatePrincipalId`, bilgi istemede `TargetPrincipalId` değerini kendi denetim üst verisine koyar. Komut o anda işin kısıtlı olduğunu bilmez; bu yüzden reddedilen serbest metin (128 karaktere kadar) merkezi ize aynen girer.
+
+Kural, "önce tut, sonra bırak":
+
+1. Beş komut bu üç değeri üst veriye **kendiliğinden koymaz**. Üst veri `EventName` ve `ActorId` ile başlar. Komut örneği tek bir üst veri sözlüğü tutar ve her çağrıda **aynı nesneyi** verir; sözlük komutun değer eşitliğini etkilemez.
+2. İşleyicinin ilk işi görevi, işi ve kısıtı okumaktır; tekrar aramasından ve her retten önce. Kısıt, okuma modeliyle aynı kuralla bulunur (`WorkflowRestrictedContentReads`: okunamayan şablon "kısıtlı"ya eğilir).
+3. İş **kısıtlı değilse** değerler hemen sözlüğe konur. Başarı ve ret kaydı bugünkü anahtar ve değerlerin aynısıdır.
+4. İş **kısıtlıysa** yalnız denetlenen değer konur: listedeki neden kodu, geçerli devir hedefi. Reddedilen değerin yerine alan adı konur (`RestrictedField`, ad önerisi). Ret iletileri sabit metindir; ham değer içermez, çünkü `AuditBehavior` onları da yazar (`ResponseErrors`).
+5. Görev ya da işi bulunamazsa (yanıt bugünkü 404 kalır) ya da okuma hata verirse değer konmaz. **Tek bilinçli fark budur:** bugün bulunamayan görevin ret kaydı ham neden kodunu taşır, artık taşımaz. Ortada bir iş yoktur; kısıtlı olup olmadığı bilinemez.
+6. Kısıtlı işte işleyici, istek kapsamındaki istemci ilişki değerini boşaltır (`ICorrelationContext.SetClientCorrelationId`); boş değer ize yazılmaz (`AuditCorrelation.ClientValue`). İsteğin kendi ilişki kimliğine dokunulmaz (bölüm 7, karar 5).
+
+Neden ortak kod değişmez: `AuditBehavior` üst veriyi işleyiciden önce alır (`:47`) ama sözlüğü işleyici bittikten **sonra** kopyalar (`:225`, `MergeMetadata`); başarı, ret ve hata yolunun üçü de oradan geçer. `AuditService` ilişki değerini de o anda okur (`:87`). Bu iki sıraya dayanıldığı için AC-27 komutları **gerçek** `AuditBehavior` ve `AuditService` ile koşar; ortak kod sırayı değiştirirse test kırmızı olur.
 
 **Güvenilir başlatmada istenen izin (A-17)**
 
@@ -210,13 +225,13 @@ Güvenilir başlatma 1–100 benzersiz aday kabul eder. 101. aday, yinelenen ada
 - [ ] AC-23 (zorunlu) — Kısıtlı görevde yineleme anahtarı yoksa ya da benzersiz kimlik veya `wcn-action-v1:` + 32 onaltılık hane biçiminde değilse sistem 400 ile reddeder · adım: CK-06 · dilim: DL-5 · test: entegrasyon
 - [ ] AC-24 (zorunlu) — Kısıtlı görevde "bilgi iste" istendiğinde sistem 400 ile reddeder ve görev değişmez · adım: CK-06 · dilim: DL-5 · test: entegrasyon
 - [ ] AC-25 (zorunlu) — Kısıtlı görev devredildiğinde sistem hedefi yalnız kullanıcı kimliği biçiminde, kendisi ve başlatan dışında kabul eder; atama kaydının atananı ve adayları yalnız kullanıcı kimliğidir · adım: CK-06 · dilim: DL-5 · test: entegrasyon
-- [ ] AC-26 (zorunlu) — Kısıtlı görevde geçerli karar işlendiğinde sistem geçiş kaydına kendi ürettiği ilişki kimliğini yazar ve yanıtta döndürür; çağıranın ilişki üstbilgisi ne kayda ne merkezi ize yazılır · adım: CK-06 · dilim: DL-5 · test: entegrasyon
-- [ ] AC-27 (zorunlu) — Kısıtlı görevde karar başarılı olduğunda da reddedildiğinde de merkezi iz kaydının Metadata, BeforeState ve AfterState alanlarında yorum, kanıt, imza kimliği, reddedilen ham değer ve çağıranın ilişki değeri (`ClientCorrelation`) bulunmaz; ret kaydı yalnız alan adını ve ret nedenini taşır; yapan kullanıcı platformun ortak kuralıyla maskeli yazılır; bu alanlardan birine değer yazılırsa test kırmızı olur (sabotaj, başarı ve ret yolu ayrı) · adım: CK-06 · dilim: DL-5 · test: entegrasyon
+- [ ] AC-26 (zorunlu) — Kısıtlı görevde geçerli karar işlendiğinde sistem geçiş kaydına kendi ürettiği ilişki kimliğini yazar ve yanıtta döndürür; son onay ya da geri çevirmede aynı işlemde yazılan `WorkflowInstanceCompletedV1` olayı da **o** kimliği ve yalnız listedeki neden kodunu taşır. Çağıranın ilişki üstbilgisi geçiş kaydına ve olaya, istemci ilişki değeri merkezi ize yazılmaz. Merkezi iz kaydının kendi ilişki alanı isteğin kimliğidir (benzersiz kimlik ya da özet; okunur metin taşıyamaz) ve değişmez. Sabotaj: motorun kimliği yalnız geçiş satırına konur, olaya isteğin kimliği verilir · adım: CK-06 · dilim: DL-5 · test: entegrasyon
+- [ ] AC-27 (zorunlu) — Kısıtlı görevde karar başarılı olduğunda da reddedildiğinde de merkezi iz kaydının Metadata, BeforeState ve AfterState alanlarında yorum, kanıt, imza kimliği, reddedilen ham değer ve çağıranın ilişki değeri (`ClientCorrelation`) bulunmaz; ret kaydı yalnız alan adını ve ret nedenini taşır; yapan kullanıcı platformun ortak kuralıyla maskeli yazılır. Gerçek `AuditBehavior` ve `AuditService` ile, kaydın bütün metninde işaret metni aranarak **ayrı ayrı** ölçülür: beş komutun her birinde listede olmayan neden kodu; geçersiz devir hedefi; bilgi istemede dolu hedef; bulunamayan görev; işleyicide okuma hatası. Kısıtlı **olmayan** görevde beş komutun başarı ve ret kaydı bugünkü anahtar ve değerlerin aynısıdır, `ClientCorrelation` dahil. Sabotaj, ayrı ayrı: bir komut ham `ReasonCode`'u ya da hedefi üst veriye yeniden kendisi koyar; değer kısıt okunmadan bırakılır; istemci ilişki değeri boşaltılmaz; değer kısıtlı olmayan işte de tutulur; başarı ve ret yolunda yorum yazılır · adım: CK-06 · dilim: DL-5 · test: entegrasyon
 - [ ] AC-28 (zorunlu) — Kısıtlı örneğe yükseltme kuralı doğrudan veri olarak eklendiğinde yükseltme taraması bu örnekte görev aktarmaz, atama ve geçiş kaydı yazmaz · adım: CK-06 · dilim: DL-5 · test: entegrasyon
 - [ ] AC-29 (zorunlu) — Senaryo 21 (motor kısmı): kısıtlı görevde yorumlu karar 400 alır; yorumsuz geri çevirme çağıranın seçtiği ilişki kimliğiyle işlenir ama o değer kayda yazılmaz; genel uçtan başlatma 400 alır; sonunda dört kayıt türünde serbest metin ve görünen bağlam yoktur · adım: CK-05, CK-06 · dilim: DL-5 · test: uçtan uca
 - [ ] AC-30 (zorunlu) — Kısıtlı olmayan şablonlarda (MDM, TimeEntry, Tasks, CRM, Inventory) eylemler bugünkü gibi çalıştığında var olan motor testleri değişmeden yeşildir · adım: teknik · dilim: DL-5 · test: entegrasyon
 - [ ] AC-31 (zorunlu) — Kısıtlı görev motorun görev ekranında açıldığında ekran yorum kutusunu ve "bilgi iste"yi göstermez; neden kodunu yalnız görevin listesinden seçtirir; yineleme anahtarını kendisi üretir · adım: CK-06 · dilim: DL-6 · test: görünüm
-- [ ] AC-32 (zorunlu) — Kısıtlı görevde ekrandan karar verildiğinde istek gövdesinde yorum alanı olmaz; motor reddederse hata mesajı kaynak dosyasından 2 dilde görünür · adım: CK-06 · dilim: DL-6 · test: uçtan uca
+- [ ] AC-32 (zorunlu) — Kısıtlı görevde ekrandan karar verildiğinde istek gövdesinde yorum alanı olmaz; motor reddederse hata mesajı kaynak dosyasından, bölüm 7 karar 7'de verilen dillerin hepsinde görünür · adım: CK-06 · dilim: DL-6 · test: uçtan uca
 - [ ] AC-33 (zorunlu) — Kısıtlı olmayan görev açıldığında ekran yorum kutusunu ve bütün eylemleri bugünkü gibi gösterir · adım: CK-06 · dilim: DL-6 · test: görünüm
 - [ ] AC-34 (zorunlu) — Kısıtlı görevde genel iptal istendiğinde (gövde metinli ya da metinsiz) sistem 409 ile reddeder; görev ve örnek değişmez, geçiş kaydı yazılmaz; görev yalnız güvenilir iptalle (geri çekme) kapanır · adım: CK-25 · dilim: DL-5 · test: entegrasyon
 - [ ] AC-36 (zorunlu) — Kullanıcı yalnız girdideki izni taşıdığında (İK için `mod0251.employee.submit`) kısıtlı iş güvenilir yoldan başlar; o izin yeni belirteçte yoksa 403 `WORKFLOW_DELEGATED_USER_FORBIDDEN` döner ve örnek, görev, atama, geçiş kaydı yazılmaz. Sabotaj: dolu alan yok sayılır · adım: CK-05 · dilim: DL-7 · test: entegrasyon
@@ -230,8 +245,8 @@ Güvenilir başlatma 1–100 benzersiz aday kabul eder. 101. aday, yinelenen ada
 - [ ] AC-44 (zorunlu) — Kısıtlı görev devredildiğinde; devredilip onaylandığında; devredilip güvenilir iptalle kapatıldığında `start-result` 200 döner, iş, görev ve **ilk atama kaydı** kimliği ilk yanıttakiyle aynıdır, durum günceldir. Devirden sonra yinelenen `start` 409 verir, `start-result` 200 döner. Atama kaydı bulunmayan, başka işe ait olan, `ResolverSource` değeri `delegate_request` olmayan ya da devir günlüğü bulunmayan görev 409 alır; şablon kaydı okunamazsa da 200 dönmez. Kısıtlı olmayan şablonda yanıt değişmez. Sabotaj, ayrı ayrı: eski eşitlik geri konur; denetim tümden kaldırılır; `ResolverSource` denetimi silinir; günlük denetimi silinir; yanıta bugünkü kaydın kimliği yazılır · adım: CK-05, CK-06 · dilim: DL-5 · test: entegrasyon
 - [ ] AC-45 (zorunlu) — İş açıkken kullanıcının izni alınır: aynı anahtarla başlatma 403, `start-result` 200, ardından aynı kullanıcının güvenilir iptali 200 döner ve iş kapanır. Sabotaj: iptalde `RequiredPermission` aranır · adım: CK-25 · dilim: DL-7 · test: entegrasyon
 - [ ] AC-46 (zorunlu) — Kısıtlı işte yarım kalmış başlatma `start-result`'ta 409 `WORKFLOW_START_NOT_COMPLETED` döner; kurtarma kapattıktan sonra hiç görülmemiş anahtarla aynı 404'ü verir. Yinelemede "onaylayacak kimse yok" diye kapatılan başlatma, kurtarma taramasından sonra da 409 `WORKFLOW_START_NOT_COMPLETED` kalır; aynı ret ilk çağrıda gelirse `start-result` 404'tür. Sabotaj: kapatılmış kayıt 200 döner; ayrıca kapatma nedeni ayrımı kaldırılır · adım: CK-05 · dilim: DL-4 · test: entegrasyon
-- [ ] AC-47 (zorunlu) — Kısıtlı işte `terminal-decision-evidence`: iş açıkken, devredilmiş olsa da, 409 `WORKFLOW_DECISION_NOT_TERMINAL`; onay ya da geri çevirmeden sonra 200 ve karar, kararı verenin kullanıcı kimliği (devirden sonra devralanın) ve sabit listedeki neden kodu; güvenilir iptalden sonra 409 `WORKFLOW_INSTANCE_CLOSED_WITHOUT_DECISION` döner. Yarım kalmış kısıtlı başlatmanın görevine gelen onay 409 `WORKFLOW_START_NOT_COMPLETED` alır. Sabotaj, ayrı ayrı: iptal edilmiş iş "tutarsız" sayılır; tamamlanmamış başlatma denetimi (`StartIsIncomplete`) silinir · adım: CK-06, CK-25 · dilim: DL-5 · test: entegrasyon
-- [ ] AC-48 (zorunlu) — Kısıtlı **olmayan** süreç içi akışta (MOD-0280-FU02'nin dayandığı) şunlar değişmez: aynı anahtar ve aynı olgularla yinelenen başlatma aynı işi döndürür; başlatan olmayan aktörün süreç içi iptali, yükseltilmiş görevde `AllowEscalated: true` ile de, geçer; görevi yazılmamış yarım başlatmayı `SupersedeWorkflowHalfStartCommand` kapatır; "bilgi iste"den sonra görev onaylanabilir ve geri çevrilebilir; yorum istemeyen tanımda yorumsuz geri çevirme geçer. Var olan testler sayılır, eksik olan yazılır. Sabotaj, ayrı ayrı: kısıt işareti başlatma parmak izine girer; süreç içi iptale başlatan koşulu konur · adım: teknik · dilim: DL-5 · test: entegrasyon
+- [ ] AC-47 (zorunlu) — Kısıtlı işte `terminal-decision-evidence`: iş açıkken, devredilmiş olsa da, 409 `WORKFLOW_DECISION_NOT_TERMINAL`; onay ya da geri çevirmeden sonra 200 ve karar, kararı verenin kullanıcı kimliği (devirden sonra devralanın) ve sabit listedeki neden kodu; güvenilir iptalden sonra 409 `WORKFLOW_INSTANCE_CLOSED_WITHOUT_DECISION` döner. Yarım kalmış kısıtlı başlatmada görev **ve atama kaydı** yazılmışsa adayın onayı 409 `WORKFLOW_START_NOT_COMPLETED`, atama kaydı henüz yazılmamışsa 404 `WORKFLOW_ASSIGNMENT_SNAPSHOT_NOT_FOUND` alır; iki hâlde de karar yazılmaz. Sabotaj, ayrı ayrı: iptal edilmiş iş "tutarsız" sayılır; tamamlanmamış başlatma denetimi (`StartIsIncomplete`) silinir · adım: CK-06, CK-25 · dilim: DL-5 · test: entegrasyon
+- [ ] AC-48 (zorunlu) — Kısıtlı **olmayan** süreç içi akışta (MOD-0280-FU02'nin dayandığı) şunlar değişmez: aynı anahtar ve aynı olgularla yinelenen başlatma aynı işi döndürür, şablonun yeni sürümü yayımlanmış olsa da; başlatan olmayan aktörün süreç içi iptali, yükseltilmiş görevde `AllowEscalated: true` ile de, geçer; aynı iptal anahtarını **başka kişi** yinelerse 403 `WORKFLOW_ACTOR_DENIED`; görevi yazılmamış yarım başlatmayı `SupersedeWorkflowHalfStartCommand` kapatır, **görevi olan işi kapatmaz** (409 `WORKFLOW_START_NOT_ABANDONED`); "bilgi iste"den sonra görev onaylanabilir ve geri çevrilebilir; yorum istemeyen tanımda yorumsuz geri çevirme geçer. Genel başlatmanın parmak izi (`generic-start-v1`) testte **elle dondurulmuş formülle** bayt bayt karşılaştırılır; eski biçimde saklanmış kaydın yinelenmesi aynı işi döndürür. Var olan testler sayılır, eksik olan yazılır. Sabotaj, ayrı ayrı: genel parmak izine kısıt işareti (hep `false` olsa da) eklenir → donmuş formül; süreç içi iptale başlatan koşulu konur; yineleme etkin sürümü karşılaştırır · adım: teknik · dilim: DL-8 · test: entegrasyon
 
 ## 6. Teslim dilimleri
 
@@ -242,27 +257,55 @@ Güvenilir başlatma 1–100 benzersiz aday kabul eder. 101. aday, yinelenen ada
 | DL-3 | Okuma modelinde bayrak (taşınır) | Sözleşme, Acceptance Criteria, K-sozlesme-degisikligi. Sözleşme değişikliği | teknik | 13 | DL-2 | otomatik test | plan kimliği yok | hr-mvp-1 Ek-7 |
 | DL-7 | Başlatmada istenen izin (A-17) | Sözleşme, Acceptance Criteria | CK-05, CK-25 | 4, 36–42, 45 | DL-1, DL-2 | otomatik test | plan kimliği yok | hr-mvp-1 Ek-7 |
 | DL-4 | Başlatma, güvenilir iptal, kurtarma | Sözleşme, Acceptance Criteria, K-gozlem. Gözlemlenebilirlik, K-durum-akisi. Durum değiştiren akış | CK-05, CK-25 | 14–20, 35, 43, 46 | DL-1, DL-2 | otomatik test | plan kimliği yok | hr-mvp-1 Ek-7 |
-| DL-5 | Görev eylemleri, yükseltme, merkezi iz, devredilmiş işte başlatma sonucu | Sözleşme, Acceptance Criteria, K-hassas-veri. Hassas veri, K-gozlem. Gözlemlenebilirlik | CK-05, CK-06, CK-25 | 21–30, 34, 44, 47, 48 | DL-4 | otomatik test | plan kimliği yok | hr-mvp-1 Ek-7 |
+| DL-5 | Görev eylemleri, yükseltme, merkezi iz, devredilmiş işte başlatma sonucu | Sözleşme, Acceptance Criteria, K-hassas-veri. Hassas veri, K-gozlem. Gözlemlenebilirlik | CK-05, CK-06, CK-25 | 21–30, 34, 44, 47 | DL-4 | otomatik test | plan kimliği yok | hr-mvp-1 Ek-7 |
+| DL-8 | Süreç içi akışın korunması (İzin için testler) | Sözleşme, Acceptance Criteria | teknik | 48 | DL-5 | otomatik test | plan kimliği yok | hr-mvp-1 Ek-7 |
 | DL-6 | Motorun görev ekranları | Acceptance Criteria, K-ekran. Ekran | CK-06 | 31–33 | DL-3, DL-5 | otomatik test ve görünüm | plan kimliği yok | hr-mvp-1 Ek-7 |
 
 Kısıtlı bir şablon DL-4, DL-5 ve DL-7 kabul edilmeden hiçbir ortamda kullanıma açılmaz: işaret görünür ama motor metni hâlâ kabul eder.
-DL-1…DL-3 taşınır, yeniden yazılmaz. Karşı taraf beklenirken DL-7, DL-4 ve DL-5 başlayabilir. Sıra: taşıma, DL-7, DL-4, DL-5. DL-6 bu sıranın dışındadır (bölüm 7, karar 7).
+DL-1…DL-3 taşınır, yeniden yazılmaz. Karşı taraf beklenirken DL-7, DL-4 ve DL-5 başlayabilir. Sıra: taşıma, DL-7, DL-4, DL-5, DL-8. DL-8 yalnız testtir ve İzin onayı kullanıma açılmadan önce biter; o güne dek var olan testler (AC-30) korur. DL-6 bu sıranın dışındadır (bölüm 7, karar 7).
 Plan depoda olmadığı için `hr-mvp-1 Ek-7` değeri sürüm 1'den taşındı ve doğrulanmadı.
 
-**Saat (ajan süresi, tahmin; hiçbiri koşularak ölçülmedi).** Taşıma ve yeşil koşu 2–4 · DL-7 2–3 · DL-4 ve DL-5 8–12 · AC-44 0,5–1 · toplam **12,5–20**, üst yarıya yakın beklenir. AC-47 ve AC-48 bu toplama girmez. DL-6 için tahmin yoktur.
+**Saat (ajan süresi, tahmin; hiçbiri koşularak ölçülmedi)**
+Taşıma ve yeşil koşu 2–4 · DL-7 2–3 · DL-4 ve DL-5'in asıl işi 8–12 · AC-44 0,5–1 · merkezi izde ham değer, beş komut (F-01) 1,5–2,5 · karar 5'in (a) yolu 0,5–1 · AC-47 1–1,5 → işe giriş onayı için gereken **15,5–25**. DL-8 (AC-48) 1–2 → bu paketin toplamı, DL-6 hariç, **16,5–27**.
+Karar 5'te (b) seçilirse (a)'nın 0,5–1 saati yerine 3–5 saat gelir.
+
+**10 Ocak 2027 için gerekmeyenler:** DL-6 (tahmin yok; 7 dil) · DL-8, 1–2 saat (İzin 10 Ocak hesabının dışındadır) · karar 5'in (b) yolu, 3–5 saat · karar 6'daki eski denetim borcu. AC-44 de ertelenebilir (0,5–1 saat), ama ancak kiracıda devir izni kimseye verilmezse; öneri ertelememektir.
 
 ## 7. Açık kararlar
 | # | Karar | Kim | Hangi dilimi bekletir |
 |---|---|---|---|
 | 1 | Kapandı — kısıtlı görevde genel iptal (metinli ya da metinsiz) 409 ile reddedilir; görev yalnız güvenilir iptalle (geri çekme, CK-25) kapanır (seçenek a; AC-34) | sahip (G-01), kutudaki cevap | bekletmiyor |
-| 2 | **FU06 numarası (Ö-1c) sahibin sözünü bekliyor.** 9 Aralık 2026 sahip kararı aynı numarayı "görevi yalnız başlatan iptal eder" kuralına verdi (`docs/records/decisions/2026-12/mod0168-fu01-owner-decisions-01.md:40-54`; paketi, kayıt satırı ve kodu yok). Öneri: numara gizli içerikte kalsın, öteki iş yeni numara alsın (Ö-1d, ayrı söz) | sahip | kayıt satırı, onay satırı ve bütün kod |
+| 2 | Kapandı — FU06 numarası gizli içerikte kalır (Ö-1c). 9 Aralık 2026 kararının aynı numarayla andığı "görevi yalnız başlatan iptal eder" kuralının yeni numarasını ön sipariş ekibi ayırır; belgeleri bu paketin kapsamında değildir | sahip, 2026-12-25 (iş yeri defteri, "Sahip kararları" 57; kararı sunulan öneriye bıraktı) | bekletmiyor |
 | 3 | Devredilmiş işte başlatma sonucu düzeltmesi (H-2) bu sürüme girsin mi? Bugün devirden sonra `start-result` hep 409 verir, İK isteği kilitlenir. Öneri: evet. Hayır denirse AC-44 ve "Başlatma sonucu" madde 3–5 çıkar; o zaman İK işinde devir de kapatılmalıdır | sahip | DL-5 (AC-44) |
-| 4 | Yarım kalmış başlatmayı kapatan zamanlı iş (`WorkflowStartRecoverySweepJob`) ayarda **varsayılan kapalı** (`PlatformRecurringJobRegistrar.cs:214-229`). MOD-0251 sürüm 8 ise motorun 30 dakikada kapattığını varsayar; iş kapalıysa istek "gönderiliyor"da bekler. Öneri: işe giriş şablonu bir ortamda kullanıma açılmadan önce o ortamda iş açılsın, ayrı işletim izniyle; kapatma süresi HCM'in 5 dakikalık bekleyişinden uzun kalsın (en az 15) | sahip ve işletim | hiçbir kod dilimini; işe giriş şablonunun kullanıma açılmasını |
-| 5 | AC-26 ve AC-27 merkezi izde çağıranın ilişki değerini yasaklar. Değeri ortak denetim kapısı ekliyor (`AuditService.cs:82-90`, `CanonicalTransactionalAuditOutboxWriter.cs:145-148`); iş akışı dosyalarından kapatılamaz. MOD-0021'e dar bir değişiklik izni (XMC-001) verilsin mi? Öneri: evet; yalnız "bu kayda istemci ilişki değeri yazma" seçeneği ve testi, varsayılan bugünkü davranış. Hayır denirse iki ölçüt yeni sürümle daraltılır | sahip (MOD-0021 izni) | DL-5 (AC-26, AC-27) |
+| 4 | Yarım kalmış başlatmayı kapatan zamanlı iş (`WorkflowStartRecoverySweepJob`) **varsayılan kapalı** (`PlatformRecurringJobRegistrar.cs:214-229`); MOD-0251 sürüm 8 ise motorun kapattığını varsayar. İşe giriş şablonu bir ortamda kullanıma açılmadan önce o ortamda açılsın mı? **Etkisi yalnız İK değildir** ("Karar 4'ün etkisi"). Öneri: evet, ayrı işletim izniyle, süre varsayılan **30 dakika** kalarak ve önce sayım kipindeki sonuca bakılarak | sahip ve işletim | hiçbir kod dilimini; işe giriş şablonunun kullanıma açılmasını |
+| 5 | Kısıtlı işte çağıranın okunur ilişki değeri (`ClientCorrelation`, 128 karaktere kadar) merkezi ize nasıl girmesin? Değeri ortak denetim kapısı ekler (`AuditService.cs:82-90`). Öneri: **(a)**, motorun kendi işleyicisi istek kapsamındaki değeri boşaltır; **başka modülün dosyası değişmez, izin gerekmez**. Paket (a) ile yazıldı; seçenekler aşağıda | sahip (bu sürümün «onayla»sı (a)'yı da kabul eder) | (a)'da hiçbiri; (b) seçilirse DL-5 (AC-27) MOD-0021 iznini bekler |
 | 6 | Şablon oluşturma, yayımlama ve süre kuralı yazma komutları bugün denetimsiz (`Bilinen borç`); DL-2 bu üç dosyaya dokunur. Borç bu pakette mi kapansın? Öneri: hayır, ayrı küçük iş; kısıt işaretini yalnız katalog yazar, borç büyümez | sahip | bekletmiyor |
 | 7 | DL-6 ne zaman ve kaç dilde? Ekranlar kiracı kabuğundadır ve kaynakları 7 dildedir; sürüm 1 "2 dil" yazıyor. Öneri: 11 Ocak 2027'den sonra, 7 dilde; o güne dek motor ekranında metin kutusu görünür, motor metni reddeder | sahip | DL-6 |
 
-Verilmiş kararlar (iş yeri defteri, 24–25 Aralık 2026): A-17, "yalnız İK izni"; A-2, işe giriş onayı DL-4 ve DL-5 bitmeden açılmaz; Ö-1b, iki belge bu dala alındı. Bunlar bu sürümün «onayla»sı değildir.
+### Karar 4'ün etkisi
+
+Zamanlı iş şablona ya da modüle göre **süzmez**; açıldığı ortamda bütün etkin kiracılarda çalışır:
+
+- görevi hiç yazılmamış genel başlatmalar: Görevler onay, inceleme ve üst talepleri, Zaman Çizelgesi, CRM, Inventory, ileride İzin. İptal edilir; geçiş satırı, `WorkflowInstanceCompletedV1` olayı ve denetim kaydı yazılır;
+- tamamlanmamış güvenilir başlatmalar: MDM ve İK. Yazılmış başlatma görevi geri çekilir; sonra `start-result` 404 verir. MDM bunu "başlamadı" okur;
+- görevi olan işe dokunmaz. Bir kiracıda bir turda en çok 100 kapatma yapar.
+
+Açmak için üç ayar birden gerekir: `BackgroundJobs:Enabled`, `BackgroundJobs:RegisterStandardJobs` ve `BackgroundJobs:EnabledJobs` altında işin adı.
+
+Süre sınırı (`Workflow:StartRecovery:AbandonAfterMinutes`): en az 15 dakika (kod zorlar); **her tüketicinin bekleyişinden uzun** (MDM `StartSettleSeconds` varsayılan 2 dakika, kodu 60 dakikaya kadar izin verir; 25 dakikayı aşan bekleyişte süre en az "bekleyiş + 5"); **HCM'in süresinden kısa** (MOD-0251 önerisi 45 dakika). İş 10 dakikada bir koştuğu için kapanış "süre + 10" dakikayı bulur; HCM 45 dakikada kalırsa süre 34'ü geçmemelidir. İşletim kılavuzu: `docs/guides/operations/workflow-engine-recovery-runbook.md`.
+
+### Karar 5'in seçenekleri
+
+| Yol | Ne yapılır | Dokunulan yer ve izin | Bedeli | Saat |
+|---|---|---|---|---|
+| **(a) öneri** | İşleyici, iş kısıtlıysa istek kapsamındaki istemci ilişki değerini boşaltır | yalnız `Features/Workflow`; izin gerekmez | Aynı istekte **sonra** yazılan öteki denetim kayıtları da istemci değerini taşımaz. Görev kararı isteğinde bugün başka denetlenen komut görülmedi. İsteğin kendi ilişki kimliği, günlükler ve kısıtlı olmayan işler etkilenmez. Ortak kapının okuma sırasına dayanır; AC-27 bu sırayı ölçer | 0,5–1 |
+| (b) | Ortak kapıya "bu kayda istemci ilişki değeri yazma" seçeneği eklenir | MOD-0021 (XMC-001 izni): `AuditRequestMetadata.cs`, `AuditBehavior.cs`, `AuditAppendRequest.cs`, `AuditService.cs` ve testleri. `CanonicalTransactionalAuditOutboxWriter.cs` **gerekmez**: beş komut o yoldan yazmaz | En açık sözleşme; ama üst veri işleyiciden önce alındığı için seçeneğin sonradan okunması da gerekir. Bütün denetlenen komutların geçtiği kod değişir, geniş test ister | 3–5 |
+| (c) | AC-27'den istemci ilişki değeri çıkarılır | yok | Çağıran 128 karaktere kadar okunur metni merkezi ize yazabilir; K8 korunmaz. **Önerilmez** | 0 |
+| (d) | Beş komut kendi denetim kaydını kendi yazar (`ITransactionOwnedAuditCommand`) | MOD-0021'in izinli komut listesi, denetim defteri | Kısıtlı olmayan işlerin izi de yeniden yazılır; en büyük değişiklik. **Önerilmez** | 6–10 |
+
+(a) yolunda kaydın kendi ilişki alanı değişmez: benzersiz kimlik ya da SHA-256 özetidir (`AuditCorrelation.Resolve`), okunur metin taşıyamaz; AC-26 bunu açıkça yazar. Ham neden kodunu bu yolların **hiçbiri** çözmez; onu "Merkezi izde ham değer" kuralı çözer.
+
+Verilmiş kararlar (iş yeri defteri, 24–25 Aralık 2026): Ö-1c, numara; A-17, "yalnız İK izni"; A-2, işe giriş onayı DL-4 ve DL-5 bitmeden açılmaz; Ö-1b, iki belge bu dala alındı. Bunlar bu sürümün «onayla»sı değildir.
 
 Kodlamada doğabilecekler öneri olarak koşullu bölümlerdedir; karar değildir.
 
@@ -270,7 +313,7 @@ Kodlamada doğabilecekler öneri olarak koşullu bölümlerdedir; karar değildi
 | Soru | Cevap | AC | Dilim |
 |---|---|---|---|
 | Veri sınıfı | işe giriş kişisel verisi ve gerekçe (K8); motor hiçbirini tutmaz | 21 | DL-5 |
-| Maskeleme | iki ayrı şey: yapan kullanıcının kimliği merkezi izde platformun bütün denetimlerdeki ortak kuralıyla maskeli yazılır (bu paket değiştirmez); işe giren kişinin verisi, yorum, kanıt ve çağıranın ilişki değeri hiçbir kayda yazılmaz, maskeli olarak da yazılmaz | 27 | DL-5 |
+| Maskeleme | iki ayrı şey: yapan kullanıcının kimliği merkezi izde platformun bütün denetimlerdeki ortak kuralıyla maskeli yazılır (bu paket değiştirmez); işe giren kişinin verisi, yorum, kanıt, reddedilen ham değer ve çağıranın okunur ilişki değeri hiçbir kayda yazılmaz, maskeli olarak da yazılmaz (bölüm 4, "Merkezi izde ham değer") | 27 | DL-5 |
 | Sunucu tarafı denetim | kayıtları yazan katmanda; uç doğrulayıcısı tek başına yetmez; süreç içi çağıranlar da kapsanır | 18 | DL-4 |
 | Kiracı ayrımı | değişmez; bayrak kiracı kaydındadır, kiracı API'si yazamaz | 8 | DL-2 |
 | Sır yönetimi | izin listesi yapılandırmadadır, sır değildir; servis anahtarı bugünkü sır yolundadır, depoya sır girmez | 4 | DL-1 |
@@ -278,7 +321,7 @@ Kodlamada doğabilecekler öneri olarak koşullu bölümlerdedir; karar değildi
 ## K-sozlesme-degisikligi. Sözleşme değişikliği
 | Soru | Cevap | AC | Dilim |
 |---|---|---|---|
-| Tüketiciler | MDM güvenilir istemcisi; Görev Merkezi sağlayıcısı ve dağıtıcısı; TimeEntry, Tasks (süreç içi); MOD-0280-FU02 İzin (süreç içi, kısıtlı değil; henüz kodu yok); MOD-0251 (güvenilir yol, kısıtlı; henüz kodu yok); CRM, Inventory (genel uç) | 30, 48 | DL-5 |
+| Tüketiciler | MDM güvenilir istemcisi; Görev Merkezi sağlayıcısı ve dağıtıcısı; TimeEntry, Tasks (süreç içi); MOD-0280-FU02 İzin (süreç içi, kısıtlı değil; henüz kodu yok); MOD-0251 (güvenilir yol, kısıtlı; henüz kodu yok); CRM, Inventory (genel uç) | 30 | DL-5 |
 | Geriye uyum | yalnız eklenen alanlar (`restrictedContent`, `reasonCodes`, ilişki kimliği); kısıtlı olmayan şablonda yanıt aynı | 13 | DL-3 |
 | İki sürümün birlikte çalışması | gerekmez: izin listesinde MDM girdileri aynen kalır; `RequiredPermission` yazılmayan girdi bugünkü gibi çalışır | 2 | DL-1 |
 | İki yerde yazılan bilgiyi bağlayan test | servis adı ile izin listesi girdisi aynı testte sınanır | 1 | DL-1 |
@@ -287,9 +330,9 @@ Kodlamada doğabilecekler öneri olarak koşullu bölümlerdedir; karar değildi
 ## K-gozlem. Gözlemlenebilirlik
 | Soru | Cevap | AC | Dilim |
 |---|---|---|---|
-| İlişki kimliği | kısıtlı türde motor üretir ve yanıtta döner; gelen değer yazılmaz | 17 | DL-4 |
+| İlişki kimliği | kısıtlı türde motor üretir ve yanıtta döner; geçiş kaydına ve tamamlanma olayına o yazılır, gelen değer yazılmaz | 17 | DL-4 |
 | Denetim olayı | merkezi izde alan adı ve ret nedeni; istemci ilişki değeri yazılmaz | 27 | DL-5 |
-| Öneri (karar değil) | Metadata, BeforeState ve AfterState iş akışı komutlarının kendi denetim üst verisinden gelir; ortak koda dokunmadan yazılır. `ClientCorrelation` anahtarını ise ortak denetim kapısı (MOD-0021 `AuditService`) ekliyor: 2026-12-25 kod okumasına göre bu parça ve kaydın kendi ilişki alanı (`AuditCorrelation.Resolve`, gelen değer GUID ise aynen) ortak koda dokunmadan **kapanmaz**: bölüm 7, karar 5. İzin yoksa işçi durur ve sorar | 26, 27 | DL-5 |
+| Nasıl yazılmaz | beş komutun üst verisi "önce tut, sonra bırak" kuralına uyar; istemci ilişki değeri istek kapsamında boşaltılır (bölüm 4; bölüm 7, karar 5). İkisi de ortak kod değişmeden yapılır. `LoggingBehavior` yalnız komut adını yazar | 26, 27 | DL-5 |
 | Log | ret logunda değer yok, yalnız alan adı | 21 | DL-5 |
 
 ## K-durum-akisi. Durum değiştiren akış
@@ -313,7 +356,7 @@ Kodlamada doğabilecekler öneri olarak koşullu bölümlerdedir; karar değildi
 | Yerleşim | `Views/Platform/Workflow/Tasks.cshtml` ve `Index.cshtml`; ikisinde de `Layout = "_LayoutTenantShell"` açıkça yazılıdır ve değişmez (ikisi de satır 8) | 31 | DL-6 |
 | Ekran kalıbı | var olan motor görev ekranları (Tasks, Index) değişir; yeni ekran yok | 31 | DL-6 |
 | Durumlar ve klavye | var olanlar değişmez; ret hatası bugünkü hata alanında | 32 | DL-6 |
-| Metin | yeni etiket ve hata metni kaynak dosyasında, en ve tr (dil sayısı: bölüm 7, karar 7) | 32 | DL-6 |
+| Metin | yeni etiket ve hata metni kaynak dosyasında; diller bölüm 7 karar 7'de verilir (öneri 7 dil) | 32 | DL-6 |
 | Seçim listesi kaynağı | görev okumasındaki `reasonCodes` | 31 | DL-6 |
 
 ## Dependencies
@@ -322,7 +365,7 @@ Kodlamada doğabilecekler öneri olarak koşullu bölümlerdedir; karar değildi
 |---|---|---|
 | İK'nın iş akışı belirteci alabilmesi (`Diten.HCM` → `TRUSTED_WORKFLOW_CONSUMER`) | MOD-0033 ailesi, ayrı paket ve izin (MOD-0251 Ö-3) | Kodu bekletmez; İK ile uçtan uca kabul onu bekler |
 | Kısıtlı işe giriş şablonu ve İK girdisi | MOD-0251 DL-4; `Seed/workflow-templates/product-identity-templates.json` ve geliştirme ayarı için **ayrı söz ister, verilmedi** | Hiçbirini; testler kendi şablonunu ve girdisini kurar |
-| Ortak denetim kapısı | MOD-0021, bölüm 7 karar 5 (**izin verilmedi**) | DL-5 (AC-26, AC-27) |
+| Ortak denetim kapısı | MOD-0021; dosyası **değişmez** (bölüm 7, karar 5, yol (a)). Yalnız (b) seçilirse izin gerekir | Hiçbirini |
 | Görev Merkezi kartı (kısıtlı işte geri çevirme ve "bilgi iste" yok, devirde not yok) | MOD-0024 (MOD-0251 Ö-8, **izin verilmedi**) | Hiçbirini; motor bu çağrıları zaten reddeder |
 | MOD-0023-FU05 (onaylı, kodu yok) | aynı motor dosyaları | Aynı anda yazılmaz |
 | `TrustedServiceTokenValidationExtensions.cs` | Ana dala girmemiş beş dalda aynı değişiklik var (`origin/chore/ct/wms-ct-01`, dört `origin/feature/sce/…`) | Sonra giren elle birleştirir; AC-1 ve AC-3 yeniden koşar |
@@ -341,7 +384,7 @@ Bu paketi bekleyenler: MOD-0251 DL-4 (bütünü); MOD-0288 Ö-4a ve Ö-4b (yaln�
 | | Devredilen izinsiz kişinin onayını **HCM** işletmez; motor onu kabul eder, kararı verenin kimliğini bildirir | AC-25, AC-47 |
 | | Motora kişisel veri gitmez; nesne kimliği ve yineleme anahtarı benzersiz kimliktir, neden kodları sabittir | Alanlar; AC-15, AC-22 |
 | | Ö-3'ün (İK belirteci) sahibini "MOD-0018" diye yazar; servis–alıcı çift tablosunun sahibi MOD-0033'tür | bölüm 2; o paketin sıradaki sürümüne not |
-| MOD-0280-FU02 sürüm 16 | Kısıtlı şablon **kullanmaz**; motoru süreç içinden, başlatma, iptal ve yarım başlatma kapatma komutlarıyla çağırır | AC-30, AC-48 |
+| MOD-0280-FU02 sürüm 16 | Kısıtlı şablon **kullanmaz**; motoru süreç içinden, başlatma, iptal ve yarım başlatma kapatma komutlarıyla çağırır | AC-30, AC-48 (DL-8) |
 | | İzin kartının kapatılması MOD-0024'ün işidir; motordan değişiklik istemez | kapsam dışı |
 
 **Kural.** Başlatmanın yinelenmesinde gelen 403 de "iş yok" demek değildir ("Başlatma sonucu" madde 1). MOD-0251 DL-4 iş metni taslağa dönmeden önce `start-result` sorar.
@@ -373,16 +416,18 @@ testler: `Security/` altındaki üç dosya, `Workflow/TrustedWorkflowStartAuthor
 DL-4 ve DL-5: `Features/Workflow/` altında `Services/WorkflowInstanceStartCoordinator.cs`, `Services/TrustedWorkflowCancellationCoordinator.cs`, `Handlers/CommandHandlers/` içinde:
 
 - DL-4: `StartTrustedWorkflowInstanceHandler.cs`, `StartWorkflowInstanceHandler.cs`, `CancelTrustedWorkflowInstanceHandler.cs`, `CloseAbandonedWorkflowStartHandler.cs`, `SupersedeWorkflowHalfStartHandler.cs`
-- DL-5: `ApproveWorkflowTaskHandler.cs`, `RejectWorkflowTaskHandler.cs`, `DelegateWorkflowTaskHandler.cs`, `RequestInfoWorkflowTaskHandler.cs`, `CancelWorkflowTaskHandler.cs`, `RunWorkflowEscalationsHandler.cs`, `WorkflowTaskTransitionSupport.cs`
+- DL-5, `Commands/` içinde: `ApproveWorkflowTaskCommand.cs`, `RejectWorkflowTaskCommand.cs`, `DelegateWorkflowTaskCommand.cs`, `RequestInfoWorkflowTaskCommand.cs`, `CancelWorkflowTaskCommand.cs` ve ortak üst veri sözlüğü için yeni `WorkflowTaskAuditMetadata.cs` (ad önerisi)
+- DL-5, `Handlers/CommandHandlers/` içinde: `ApproveWorkflowTaskHandler.cs`, `RejectWorkflowTaskHandler.cs`, `DelegateWorkflowTaskHandler.cs`, `RequestInfoWorkflowTaskHandler.cs`, `CancelWorkflowTaskHandler.cs`, `RunWorkflowEscalationsHandler.cs`, `WorkflowTaskTransitionSupport.cs`, `WorkflowTerminalTransitionWriter.cs` (yalnız `WorkflowTransitionSeams` kaydı: şablon, sürüm ve ilişki bağlamı işleyicilere buradan gelir)
+- DL-8: yalnız `Workflow/` testleri
 
 Ayrıca `Handlers/QueryHandlers/GetTrustedWorkflowStartResultHandler.cs` (yalnız AC-44), `WorkflowModels.cs`; `Diten.Platform.API` altında `Models/Workflow/` içindeki üç dosya (`TrustedWorkflowConsumerRequestParser.cs`, `TrustedWorkflowConsumerRequestModels.cs`, `WorkflowTaskTransitionTransportModels.cs`), `Controllers/Internal/InternalTrustedWorkflowConsumerController.cs`, `Controllers/WorkflowDefinitionsController.cs`; `Workflow/` ve `Security/` testleri (`TrustedWorkflowStartRecoveryMongoTests.cs`, `WorkflowCandidateDecisionMongoTests.TerminalEvidence.cs` dahil).
 DL-6: `frontend/Diten.Web/Views/Platform/Workflow/` ve `wwwroot/assets/js/Platform/Workflow/` içinde görev ekranının (`Tasks`, `Index`) dosyaları ile `Resources/Views/Platform/Workflow/WorkflowIndex.*.resx`; bölüm 7 karar 7 verilmeden başlamaz.
-Belgeler: bu paket, karar kaydı ve `execution/registries/module-implementation-status.md` içindeki MOD-0023 notu (satır 105, bugün "not built" der). Modül kayıt defterindeki FU06 satırı kapsamda **değildir**; numara sözünden sonra ayrıca yazılır.
+Belgeler: bu paket, karar kaydı ve `execution/registries/module-implementation-status.md` içindeki MOD-0023 notu (satır 105, bugün "not built" der). Modül kayıt defterindeki FU06 satırı kapsamda **değildir**; ayrı bir değişiklikle yazılır.
 Bunların dışında bir dosya gerekirse işçi durur ve sorar.
 
 ## Protected Paths
 
-Şablon kataloğu (`Seed/workflow-templates/**`) ve her `appsettings*.json` (İK şablonu ve girdisi ayrı izindir); `services/Diten.AuthService/**`, `services/Diten.HcmService/**`, `services/Diten.MdmService/src/**`; ortak denetim kodu (MOD-0021; bölüm 7 karar 5 verilirse yalnız o iki dosya);
+Şablon kataloğu (`Seed/workflow-templates/**`) ve her `appsettings*.json` (İK şablonu ve girdisi ayrı izindir); `services/Diten.AuthService/**`, `services/Diten.HcmService/**`, `services/Diten.MdmService/src/**`; ortak denetim kodu (MOD-0021: `Contracts/Audit/**`, `Contracts/Behaviors/AuditBehavior.cs`, `Features/Audit/**`) ve `services/Diten.Platform.Common/**`;
 Görev Merkezi, Görevler ve Zaman Çizelgesi dosyaları; `gateway/**`; `frontend/**` (DL-6 dışında); `.antigravity/**`; `execution/approvals/**`; `execution/registries/**` (gerçekleşme durumu satırı dışında). Bu paketin onayı başka modüle yazma izni **vermez**.
 
 ## Geri alma
@@ -413,19 +458,21 @@ Görev Merkezi, Görevler ve Zaman Çizelgesi dosyaları; `gateway/**`; `fronten
 
 ## Ready-for-dev Checklist
 
-- [x] Kimlik ön kontrolü: `verify_module_id.py . --check-id MOD-0023-FU06 --parent MOD-0023 --name "Workflow restricted content and trusted service path for HR"`, 2026-12-25, çıkış 0. Çıkış 0 numara sözünün yerine geçmez
+- [x] Kimlik ön kontrolü: `verify_module_id.py . --check-id MOD-0023-FU06 --parent MOD-0023 --name "Workflow restricted content and trusted service path for HR"`, 2026-12-25, çıkış 0
 - [x] 41 dosya ölçüldü: 32'si ana dalda (`b321fb4b6`) kaynağın tabanıyla (`ce376a66f`) birebir aynı, 9'u yeni
-- [ ] Ö-1c: FU06 numarası (sahip); ardından kayıt defterine satır
+- [x] Ö-1c: numara sözü, 2026-12-25
+- [ ] Kayıt defterine FU06 satırı (ayrı değişiklik)
 - [ ] Bu sürümün bağımsız incelemesi ve ikinci araç denetimi (risk YÜKSEK)
 - [ ] Bu sürümün sha256'sıyla «onayla»: sahip ve, risk YÜKSEK olduğu için, paketi yazmamış yetkili ikinci kişi; sonra onay satırı
-- [ ] Bölüm 7, karar 3 (DL-5'ten önce) ve karar 5 (AC-26 ile AC-27'den önce)
+- [ ] Bölüm 7, karar 3 (DL-5'ten önce); karar 5 bu sürümün «onayla»sıyla kapanır
 - [ ] Taşınacak kodda sır, e-posta ve kişi adı taraması; 2026-12-25 ön taramasında kişi adı **taranmadı**
 
 ## Implementation Notes
 
 - **Taşıma yolu.** Dal birleştirilmez (116 ilgisiz commit gelir). 39 dosya `ce376a66f..e604ddb08` farkından tek commit'le alınır, mesajda kaynak yazar; 39/39 dosya kimliği kaynakla karşılaştırılır. Sonra Platform, MDM ve kimlik servisi testleri, ardından AC-1…AC-13 ana dal tabanında yeniden koşar.
 - **DL-7 neden yalnız alan eklemek değil.** Bugün izin, gövde okunmadan önce aranır (`TrustedWorkflowConsumerRequestExecutor.cs:294-299`, gövde `:301`); o anda hangi onay türü istendiği bilinmez.
-- **AC-44.** Eşitlik `GetTrustedWorkflowStartResultHandler.cs:85`'tedir; devir görevin atama kaydını `WorkflowTaskTransitionSupport.cs:515`'te değiştirir, yeni kaydın kimliğini `DeriveDelegateSnapshotId` (`:1106-1112`) türetir. O işlev paylaşılır, kopyalanmaz. Kısıt burada şablon kaydından okunur; `WorkflowRestrictedContentReads` kullanılmaz, çünkü o okunamayan şablonu "kısıtlı" sayabilir.
+- **AC-44.** Eşitlik `GetTrustedWorkflowStartResultHandler.cs:85`'tedir; devir görevin atama kaydını `WorkflowTaskTransitionSupport.cs:515`'te değiştirir, yeni kaydın kimliğini `DeriveDelegateSnapshotId` (`:1106-1112`) türetir. O işlev paylaşılır, kopyalanmaz. Kısıt burada şablon kaydından okunur; `WorkflowRestrictedContentReads` **yalnız burada** kullanılmaz: okunamayan şablonu "kısıtlı" sayabilir, bu da 200 verdirir. Görev kararlarında aynı eğilim güvenli yöndür ve kullanılır.
+- **Ham değer kuralı.** Devir ve bilgi isteme işleyicileri bugün şablon deposunu almaz; bağımlılık kaydından eklenir. Depo verilmeden kurulan işleyici (eski test ikizleri) bugünkü gibi çalışır; üretim kaydının depoyu verdiğini var olan bağımlılık testleri ölçer. Kısıtlı olmayan onay ve devirde iş ile şablon için ek okuma gelir; davranış değişmez.
 - **Çok adımlı onay.** Motor ara onayda ikinci geçiş satırına kendi yorumunu yazar (`next_step:…`, `WorkflowTaskTransitionSupport.cs:319`). Kısıtlı türde bu alan da boş kalır (Alanlar, `Comment`); AC-29 iki adımlı bir kısıtlı tanımla da koşar.
 - **100 aday.** Sınır kodda vardır (`TrustedWorkflowConsumerRequestParser.cs:68`), testi görülmedi; kod değişmez, test eklenir.
 - **Süre.** Motor bir güvenilir çağrıya en çok 2 saniye verir (`TrustedWorkflowConsumerRequestExecutor.cs:230`); 504 "iş açılmadı" demek değildir.
@@ -435,6 +482,7 @@ Görev Merkezi, Görevler ve Zaman Çizelgesi dosyaları; `gateway/**`; `fronten
 ## Follow-up Items
 
 - Ek-7'nin isteğe bağlı kısmı (devri kapatma, ortak ekranda yönlendirme): ayrı ek paket.
+- Ortak denetim kapısına açık "istemci ilişki değeri yazma" seçeneği (karar 5, (b)): ikinci bir modül aynı ihtiyacı duyarsa MOD-0021'e önerilir.
 - MDM'de devredilmiş işte `start-result` de 409 verir; kısıtlı olmayan davranış değişmesin diye burada düzeltilmez.
 - "Görevi yalnız başlatan iptal eder" kuralı yazılınca: kısıtlı görevde genel iptal yönetici için de 409 kalır (AC-34); süreç içi iptal bugünkü gibi çalışır (AC-48).
 - FU05 kodlanırsa "kısıtlı ve v2 tanım reddi" ölçütü ona eklenir.
