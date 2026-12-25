@@ -130,7 +130,7 @@ window.HcmEmployeeRegistry = (function () {
         }
     ];
 
-    // jQuery leaves an apostrophe as it is, and a request log stops masking the search at one.
+    // jQuery leaves an apostrophe as it is; the search is sent fully encoded.
     const encodeApostrophe = (xhr, settings) => {
         settings.url = settings.url.replace(/'/g, '%27');
     };
