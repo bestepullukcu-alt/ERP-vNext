@@ -566,10 +566,15 @@ public sealed record InstallRecommendedWorkCategoriesResultDto(IReadOnlyList<str
 public sealed record TimeEntrySettingsDto(
     Guid? TimeAdminPoolPositionId, int Version, bool WeeklyReminderEnabled = false, bool ReminderJobEnabled = false);
 
+/// <summary><see cref="ChangedAtUtc"/> is the timer switch's own time: null while the switch was never used (a row the
+/// time zone created, DL-11). The three time zone fields are null until the zone is first written.</summary>
 public sealed record LegalEntityTimeSettingDto(
     Guid LegalEntityId,
     bool TimerEnabled,
-    DateTimeOffset ChangedAtUtc,
+    DateTimeOffset? ChangedAtUtc,
     Guid ChangedByUserId,
     string? Reason,
-    int Version);
+    int Version,
+    string? TimeZoneId,
+    DateTime? TimeZoneChangedAtUtc,
+    Guid? TimeZoneChangedByUserId);
