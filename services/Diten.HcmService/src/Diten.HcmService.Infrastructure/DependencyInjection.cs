@@ -1,7 +1,7 @@
 using Diten.HcmService.Application.Common;
 using Diten.HcmService.Application.Features.CoreHrEmployeeMaster;
-using Diten.HcmService.Infrastructure.Audit;
 using Diten.HcmService.Infrastructure.Authorization;
+using Diten.HcmService.Infrastructure.Context;
 using Diten.HcmService.Infrastructure.Middleware;
 using Diten.HcmService.Infrastructure.ReferenceValidation;
 using Microsoft.AspNetCore.Builder;
@@ -17,13 +17,19 @@ public static class DependencyInjection
         services.AddScoped<TenantContext>();
         services.AddScoped<ITenantContext>(sp => sp.GetRequiredService<TenantContext>());
         services.AddHttpContextAccessor();
+        services.AddScoped<IUserContext, HttpUserContext>();
         services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
         services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
-        services.AddScoped<IDraftAuditService, DraftAuditService>();
-        services.AddHttpClient<IHcmAuditAppendClient, GovernedHcmAuditAppendClient>();
         services.AddHttpClient<IReferenceValidationClient, GatewayReferenceValidationClient>();
 
         return services;
+    }
+
+    /// <summary>Goes before every other middleware, so that no error passes it.</summary>
+    public static IApplicationBuilder UseHcmErrorMapping(this IApplicationBuilder app)
+    {
+        app.UseMiddleware<HcmExceptionMiddleware>();
+        return app;
     }
 
     public static IApplicationBuilder UseTenantResolution(this IApplicationBuilder app)

@@ -1,3 +1,4 @@
+using Diten.HcmService.Application.Common.Protection;
 using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,6 +17,7 @@ public static class DependencyInjection
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(Behaviors.ExceptionHandlingBehavior<,>));
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(Behaviors.PerformanceBehavior<,>));
         services.AddValidatorsFromAssembly(assembly);
+        services.AddSingleton<IEmployeeFieldProtector, EmployeeFieldProtector>();
 
         return services;
     }

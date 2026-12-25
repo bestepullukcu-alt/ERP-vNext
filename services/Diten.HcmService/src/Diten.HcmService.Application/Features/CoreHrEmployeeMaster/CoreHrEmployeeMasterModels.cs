@@ -1,4 +1,4 @@
-using System.Text.Json;
+using Diten.HcmService.Application.Common.Serialization;
 
 namespace Diten.HcmService.Application.Features.CoreHrEmployeeMaster;
 
@@ -9,44 +9,60 @@ public sealed record EmployeeDraftCreateRequest(
 
 public sealed record EmployeeDraftCreateResponse(
     Guid DraftSessionId,
-    string DraftSchemaVersion,
-    string CurrentStep,
-    IReadOnlyDictionary<string, string> StepStatuses,
-    ReferenceValidationResponse ValidationSummary,
+    string RequestStatus,
     int Version,
     string ETag,
     DateTimeOffset CreatedAt);
 
+/// <summary>
+/// A partial change of the draft. A field that is not sent stays as it is; <c>null</c>, or text that is blank, empties it.
+/// Fields the server owns (owner, state, submission) are not here, so sending them has no effect.
+/// </summary>
 public sealed record EmployeeDraftPatchRequest(
-    string StepCode,
-    string PayloadSchemaVersion,
-    Dictionary<string, JsonElement> StepPayload,
-    Dictionary<string, JsonElement>? ClientValidationState,
-    string IdempotencyKey);
+    string IdempotencyKey,
+    PatchField<Guid?> LegalEntityId = default,
+    PatchField<DateOnly?> PlannedStartDate = default,
+    PatchField<string> WorkerType = default,
+    PatchField<string> LegalFirstName = default,
+    PatchField<string> LegalMiddleName = default,
+    PatchField<string> LegalLastName = default,
+    PatchField<DateOnly?> DateOfBirth = default,
+    PatchField<string> WorkEmail = default,
+    PatchField<Guid?> OrganizationUnitId = default,
+    PatchField<Guid?> PositionId = default,
+    PatchField<string> ContractType = default,
+    PatchField<DateOnly?> ContractEndDate = default,
+    PatchField<string> WorkMode = default,
+    PatchField<DateOnly?> ProbationEndDate = default,
+    PatchField<DateOnly?> FirstHireDate = default,
+    PatchField<string> PersonalEmail = default,
+    PatchField<string> MobilePhone = default);
 
+/// <summary>The whole draft; only its owner reads it, so nothing is masked.</summary>
 public sealed record EmployeeDraftResponse(
     Guid DraftSessionId,
-    string DraftSchemaVersion,
-    string CurrentStep,
-    IReadOnlyDictionary<string, IReadOnlyDictionary<string, object?>> Steps,
-    IReadOnlyDictionary<string, string> StepStatuses,
-    ReferenceValidationResponse ReferenceValidationSummary,
-    string ReviewState,
+    string RequestStatus,
+    Guid? LegalEntityId,
+    DateOnly? PlannedStartDate,
+    string? WorkerType,
+    string? LegalFirstName,
+    string? LegalMiddleName,
+    string? LegalLastName,
+    DateOnly? DateOfBirth,
+    string? WorkEmail,
+    Guid? OrganizationUnitId,
+    Guid? PositionId,
+    string? ContractType,
+    DateOnly? ContractEndDate,
+    string? WorkMode,
+    DateOnly? ProbationEndDate,
+    DateOnly? FirstHireDate,
+    string? PersonalEmail,
+    string? MobilePhone,
     int Version,
     string ETag,
-    DateTimeOffset UpdatedAt,
-    DateTimeOffset ExpiresAt);
-
-public sealed record ReferenceValidationRequest(
-    string? PersonId,
-    string? OrganizationUnitId,
-    string? PositionId,
-    string? LegalEntityId,
-    string IdempotencyKey);
-
-public sealed record ReferenceValidationResponse(
-    IReadOnlyList<ReferenceValidationItem> Results,
-    bool CanReview);
+    DateTimeOffset CreatedAt,
+    DateTimeOffset UpdatedAt);
 
 public sealed record ReferenceValidationItem(
     string ReferenceType,
@@ -56,21 +72,6 @@ public sealed record ReferenceValidationItem(
     string Provider,
     string? ReasonCode,
     IReadOnlyDictionary<string, string> SafeDisplayMetadata);
-
-public sealed record DraftReviewRequest(
-    string IdempotencyKey,
-    bool ReferenceValidationAcknowledged,
-    bool DuplicateWarningAcknowledged,
-    string? ETag);
-
-public sealed record DraftReviewResponse(
-    Guid DraftSessionId,
-    string ReviewState,
-    bool CanSubmitLater,
-    IReadOnlyList<string> BlockingReasons,
-    ReferenceValidationResponse ReferenceValidationSummary,
-    int Version,
-    string ETag);
 
 public sealed record DraftSubmitRequest(
     string IdempotencyKey,
@@ -87,20 +88,3 @@ public sealed record DraftSubmitResponse(
     IReadOnlyList<string> BlockingReasons,
     int Version,
     string ETag);
-
-public sealed record EmployeeSmokeFixtureResponse(
-    Guid EmployeeId,
-    Guid TenantId,
-    string EmployeeNumber,
-    string EmployeeStatus,
-    bool Created,
-    bool Reused,
-    string ApiPath,
-    DateTimeOffset UpdatedAt);
-
-public sealed record EmployeeSmokeFixtureCleanupResponse(
-    Guid? EmployeeId,
-    Guid TenantId,
-    string EmployeeNumber,
-    bool Deleted,
-    bool WasPresent);

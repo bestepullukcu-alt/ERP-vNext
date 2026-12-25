@@ -110,4 +110,21 @@ describe("HCM employee registry", () => {
         expect(source).not.toContain("DtDefaults.exportButtons");
         expect(source).not.toContain("exportColumns");
     });
+
+    it("offers no way to the removed create form: no address, no page and no new-record button", () => {
+        const root = path.join(__dirname, "..");
+        const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+        const views = path.join(root, "Views/HCM/Employees");
+
+        const controller = read("Controllers/HCM/EmployeesController.cs");
+        expect(controller).toContain('[HttpGet("")]');
+        expect(controller).not.toMatch(/\[HttpGet\("Create"\)\]|IActionResult Create\(|Employees\/Create\.cshtml/);
+
+        const files = fs.readdirSync(views);
+        expect(files).toContain("Index.cshtml");
+        expect(files.filter((file) => /^(Create|_Draft)/.test(file))).toEqual([]);
+
+        ["Views/HCM/Employees/Index.cshtml", "Views/HCM/Employees/_DataTable.cshtml", "wwwroot/assets/js/HCM/Employees/index.js"]
+            .forEach((file) => expect(read(file), file).not.toMatch(/Employees\/Create|create-new|btnCreate|addButton|createUrl/i));
+    });
 });

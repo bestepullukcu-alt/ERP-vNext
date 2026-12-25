@@ -49,13 +49,6 @@ public sealed class EmployeesController : Controller
         return View("~/Views/HCM/Employees/Details.cshtml");
     }
 
-    [HttpGet("Create")]
-    public IActionResult Create()
-    {
-        ViewData["CanCreateDraft"] = HasPermission(DraftPermission);
-        return View("~/Views/HCM/Employees/Create.cshtml");
-    }
-
     [HttpPost("drafts/api")]
     public Task<IActionResult> CreateDraft()
     {
@@ -87,28 +80,6 @@ public sealed class EmployeesController : Controller
         }
 
         return ProxyJsonGatewayAsync(HttpMethod.Get, $"{_gatewayUrl}/api/v1/hcm/employees/drafts/{draftSessionId:D}", readBody: false);
-    }
-
-    [HttpPost("drafts/api/{draftSessionId:guid}/validate-references")]
-    public Task<IActionResult> ValidateReferences(Guid draftSessionId)
-    {
-        if (!HasPermission(DraftPermission))
-        {
-            return Task.FromResult<IActionResult>(StatusCode(StatusCodes.Status403Forbidden, new { message = "Permission denied." }));
-        }
-
-        return ProxyJsonGatewayAsync(HttpMethod.Post, $"{_gatewayUrl}/api/v1/hcm/employees/drafts/{draftSessionId:D}/validate-references", readBody: true);
-    }
-
-    [HttpPost("drafts/api/{draftSessionId:guid}/review")]
-    public Task<IActionResult> ReviewDraft(Guid draftSessionId)
-    {
-        if (!HasPermission(DraftPermission))
-        {
-            return Task.FromResult<IActionResult>(StatusCode(StatusCodes.Status403Forbidden, new { message = "Permission denied." }));
-        }
-
-        return ProxyJsonGatewayAsync(HttpMethod.Post, $"{_gatewayUrl}/api/v1/hcm/employees/drafts/{draftSessionId:D}/review", readBody: true);
     }
 
     [HttpGet("reference-api/legal-entities")]

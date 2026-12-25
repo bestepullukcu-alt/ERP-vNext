@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using Diten.HcmService.Application.Features.CoreHrEmployeeMaster;
 using Diten.HcmService.Domain.Entities;
 using Diten.HcmService.Domain.Repositories;
 using MongoDB.Bson;
@@ -9,16 +8,15 @@ namespace Diten.HcmService.Persistence.Repositories;
 
 public sealed class EmployeeRepository : IEmployeeRepository
 {
-    private const string EmployeeCollectionName = "hcm_employees";
-    private const string EmploymentRecordCollectionName = "hcm_employment_records";
-
     private readonly IMongoCollection<Employee> _employees;
     private readonly IMongoCollection<EmploymentRecord> _employmentRecords;
+    private readonly HcmSessionContext _sessionContext;
 
-    public EmployeeRepository(IMongoDatabase database)
+    public EmployeeRepository(IMongoDatabase database, HcmSessionContext sessionContext)
     {
-        _employees = database.GetCollection<Employee>(EmployeeCollectionName);
-        _employmentRecords = database.GetCollection<EmploymentRecord>(EmploymentRecordCollectionName);
+        _sessionContext = sessionContext;
+        _employees = database.GetCollection<Employee>(HcmCollections.Employees);
+        _employmentRecords = database.GetCollection<EmploymentRecord>(HcmCollections.EmploymentRecords);
     }
 
     public async Task<bool> EmployeeNumberExistsAsync(
@@ -117,6 +115,23 @@ public sealed class EmployeeRepository : IEmployeeRepository
             .ToListAsync(cancellationToken);
 
         return new EmployeeDetailRecord(employee, employmentRecords);
+    }
+
+    public async Task AddWithEmploymentAsync(
+        Employee employee,
+        EmploymentRecord employment,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(employee);
+        ArgumentNullException.ThrowIfNull(employment);
+        if (employment.TenantId != employee.TenantId || employment.EmployeeId != employee.Id)
+        {
+            throw new ArgumentException("The employment belongs to another employee.", nameof(employment));
+        }
+
+        var session = _sessionContext.RequireSession();
+        await _employees.InsertOneAsync(session, employee, cancellationToken: cancellationToken);
+        await _employmentRecords.InsertOneAsync(session, employment, cancellationToken: cancellationToken);
     }
 
     private async Task<FilterDefinition<Employee>?> BuildEmployeeFilterAsync(

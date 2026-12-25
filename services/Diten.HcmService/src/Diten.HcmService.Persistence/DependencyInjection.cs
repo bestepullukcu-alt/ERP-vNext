@@ -1,139 +1,51 @@
+using Diten.HcmService.Application.Common;
+using Diten.HcmService.Domain.Repositories;
+using Diten.HcmService.Persistence.Mapping;
+using Diten.HcmService.Persistence.Repositories;
+using Diten.HcmService.Persistence.Startup;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Diten.HcmService.Application.Features.CoreHrEmployeeMaster;
-using Diten.HcmService.Domain.Entities;
-using Diten.HcmService.Domain.Repositories;
-using Diten.HcmService.Persistence.Repositories;
-using MongoDB.Bson;
-using MongoDB.Bson.Serialization;
-using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
 
 namespace Diten.HcmService.Persistence;
 
 public static class DependencyInjection
 {
-    private static bool _guidSerializerRegistered;
-    private static bool _employeeDraftSessionMapRegistered;
-    private static bool _employeeMapRegistered;
-    private static bool _employmentRecordMapRegistered;
-
     public static IServiceCollection AddPersistence(this IServiceCollection services, IConfiguration configuration)
     {
-        RegisterGuidSerializer();
-        RegisterEmployeeDraftSessionMap();
-        RegisterEmployeeMap();
-        RegisterEmploymentRecordMap();
+        HcmClassMaps.Register();
 
         var connectionString = configuration["Mongo:ConnectionString"]
             ?? throw new InvalidOperationException("Configuration error: 'Mongo:ConnectionString' is missing.");
         var databaseName = configuration["Mongo:DatabaseName"]
             ?? throw new InvalidOperationException("Configuration error: 'Mongo:DatabaseName' is missing.");
 
-        var client = new MongoClient(MongoClientSettings.FromConnectionString(connectionString));
-
-        services.AddSingleton<IMongoClient>(client);
-        services.AddScoped<IMongoDatabase>(_ => client.GetDatabase(databaseName));
+        services.AddSingleton<IMongoClient>(_ => CreateClient(connectionString));
+        services.AddScoped<IMongoDatabase>(provider => provider.GetRequiredService<IMongoClient>().GetDatabase(databaseName));
+        services.AddSingleton<IHcmStoreErrors, HcmStoreErrors>();
+        services.AddScoped<HcmSessionContext>();
+        services.AddScoped<IHcmUnitOfWork, HcmUnitOfWork>();
         services.AddScoped<IEmployeeDraftSessionRepository, EmployeeDraftSessionRepository>();
         services.AddScoped<IEmployeeRepository, EmployeeRepository>();
-        services.AddScoped<IEmployeeSmokeFixtureRepository, EmployeeSmokeFixtureRepository>();
+        services.AddScoped<IEmployeeChangeHistoryRepository, EmployeeChangeHistoryRepository>();
+        services.AddScoped<IEmployeeProtectionRenewalRepository, EmployeeProtectionRenewalRepository>();
+        services.AddScoped<ProtectedDataInspector>();
+        services.AddScoped<ProtectionKeyChecker>();
+        services.AddScoped<HcmDatabaseInitializer>();
 
         return services;
     }
 
-    private static void RegisterGuidSerializer()
+    /// <summary>The driver repeats the connection text in its error, so the error is replaced by the name of the setting.</summary>
+    private static MongoClient CreateClient(string connectionString)
     {
-        if (_guidSerializerRegistered)
-        {
-            return;
-        }
-
         try
         {
-            BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
+            return new MongoClient(MongoClientSettings.FromConnectionString(connectionString));
         }
-        catch (BsonSerializationException)
+        catch (Exception exception) when (exception is MongoException or FormatException or ArgumentException)
         {
-            // Another service/test host may have already registered the serializer in-process.
+            throw new HcmStartupException("The setting 'Mongo:ConnectionString' is not a usable connection string.", exception);
         }
-
-        _guidSerializerRegistered = true;
     }
-
-    private static void RegisterEmployeeDraftSessionMap()
-    {
-        if (_employeeDraftSessionMapRegistered)
-        {
-            return;
-        }
-
-        if (!BsonClassMap.IsClassMapRegistered(typeof(EmployeeDraftSession)))
-        {
-            BsonClassMap.RegisterClassMap<EmployeeDraftSession>(map =>
-            {
-                map.AutoMap();
-                map.MapIdMember(session => session.Id)
-                    .SetSerializer(new GuidSerializer(BsonType.String));
-                map.GetMemberMap(session => session.TenantId)
-                    .SetSerializer(new GuidSerializer(BsonType.String));
-            });
-        }
-
-        _employeeDraftSessionMapRegistered = true;
-    }
-
-    private static void RegisterEmployeeMap()
-    {
-        if (_employeeMapRegistered)
-        {
-            return;
-        }
-
-        if (!BsonClassMap.IsClassMapRegistered(typeof(Employee)))
-        {
-            BsonClassMap.RegisterClassMap<Employee>(map =>
-            {
-                map.AutoMap();
-                map.MapIdMember(employee => employee.Id)
-                    .SetSerializer(new GuidSerializer(BsonType.String));
-                map.GetMemberMap(employee => employee.TenantId)
-                    .SetSerializer(new GuidSerializer(BsonType.String));
-                map.GetMemberMap(employee => employee.PersonId)
-                    .SetSerializer(new GuidSerializer(BsonType.String));
-            });
-        }
-
-        _employeeMapRegistered = true;
-    }
-
-    private static void RegisterEmploymentRecordMap()
-    {
-        if (_employmentRecordMapRegistered)
-        {
-            return;
-        }
-
-        if (!BsonClassMap.IsClassMapRegistered(typeof(EmploymentRecord)))
-        {
-            BsonClassMap.RegisterClassMap<EmploymentRecord>(map =>
-            {
-                map.AutoMap();
-                map.MapIdMember(record => record.Id)
-                    .SetSerializer(new GuidSerializer(BsonType.String));
-                map.GetMemberMap(record => record.TenantId)
-                    .SetSerializer(new GuidSerializer(BsonType.String));
-                map.GetMemberMap(record => record.EmployeeId)
-                    .SetSerializer(new GuidSerializer(BsonType.String));
-                map.GetMemberMap(record => record.LegalEntityId)
-                    .SetSerializer(new GuidSerializer(BsonType.String));
-                map.GetMemberMap(record => record.OrganizationUnitId)
-                    .SetSerializer(new GuidSerializer(BsonType.String));
-                map.GetMemberMap(record => record.PositionId)
-                    .SetSerializer(new GuidSerializer(BsonType.String));
-            });
-        }
-
-        _employmentRecordMapRegistered = true;
-    }
-
 }

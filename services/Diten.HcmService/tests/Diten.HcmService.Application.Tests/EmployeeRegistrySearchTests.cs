@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Text.Json;
 using Diten.HcmService.Application.Common;
 using Diten.HcmService.Application.Features.CoreHrEmployeeMaster;
-using Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Handlers;
+using Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Handlers.QueryHandlers;
 using Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Queries;
 using Diten.HcmService.Domain.Entities;
 using Diten.HcmService.Domain.Repositories;
@@ -23,9 +23,7 @@ public sealed class EmployeeRegistrySearchTests
         tenantContext.SetTenant(TenantA);
         var repository = new InMemoryEmployeeRepository();
         var employee = Employee(TenantA, "E-001", "Ada", "Lovelace");
-        employee.PersonalEmail = "private@example.test";
-        employee.Phone = "+1-555-0000";
-        employee.DateOfBirth = new DateOnly(1815, 12, 10);
+        employee.RevealSensitiveValues(new EmployeeSensitiveValues(new DateOnly(1815, 12, 10), "private@example.test", "+1-555-0000"));
         repository.Seed(employee, Employment(employee.TenantId, employee.Id));
         repository.Seed(Employee(TenantB, "E-999", "Cross", "Tenant"), null);
         repository.Seed(Employee(TenantA, "E-002", "Deleted", "Person", isDeleted: true), null);
@@ -129,9 +127,7 @@ public sealed class EmployeeRegistrySearchTests
         employee.PreferredName = "Amazing Grace";
         employee.NationalityCode = "US";
         employee.WorkEmail = "grace.hopper@example.test";
-        employee.PersonalEmail = "private@example.test";
-        employee.Phone = "+1-555-0000";
-        employee.DateOfBirth = new DateOnly(1906, 12, 9);
+        employee.RevealSensitiveValues(new EmployeeSensitiveValues(new DateOnly(1906, 12, 9), "private@example.test", "+1-555-0000"));
         repository.Seed(employee, Employment(employee.TenantId, employee.Id));
         repository.Seed(Employee(TenantB, "E-999", "Cross", "Tenant"), null);
         var handler = new GetEmployeeHandler(tenantContext, repository);
@@ -264,6 +260,9 @@ public sealed class EmployeeRegistrySearchTests
         {
             _entries.Add(new EmployeeRegistryEntry(employee, employmentRecord));
         }
+
+        public Task AddWithEmploymentAsync(Employee employee, EmploymentRecord employment, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
 
         public Task<bool> EmployeeNumberExistsAsync(Guid tenantId, string employeeNumber, CancellationToken cancellationToken)
         {
