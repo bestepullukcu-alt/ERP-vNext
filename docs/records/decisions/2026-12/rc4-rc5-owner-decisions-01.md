@@ -1,9 +1,9 @@
 ---
-status: kayıt — sahip sözüyle kapananlar ile sahip teyidi bekleyenler ayrı bölümlerde
+status: kayıt — sahip teyidi bekleyen soru yok
 opened: 2026-12-25
 module: MOD-0156, MOD-0168
 work_package: MOD-0156-FU03 (kuralda varış ülkesi ve distribütör), MOD-0156-FU04 (distribütör fiyat listeleri), MOD-0156-FU05 (distribütörün kendi girişi), MOD-0168-FU02 (satan taraf distribütör) — taslak paketler `execution/domains/commercial-suite/module-packs/` altında
-decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek, S-U, K-DF-8, K-DF-4, S-W, S-X, S-Y, S-Z, S-AA, S-AA ek, K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-5, K-DF-7, S-V, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek (sahip, 2026-12-25); teyit bekleyen: S-BB, S-CC, S-DD
+decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek, S-U, K-DF-8, K-DF-4, S-W, S-X, S-Y, S-Z, S-AA, S-AA ek, K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-5, K-DF-7, S-V, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek, S-BB, S-CC, S-DD, S-X ek (sahip, 2026-12-25)
 ---
 
 # RC-4 ve RC-5 — distribütör fiyatı, satan taraf ve iskonto kuralı: ortak karar kaydı (2026-12-25)
@@ -157,6 +157,19 @@ CT sekiz maddeyi düz sözle sordu; sahip her maddeyi aynen yazıp sonuna «tama
 
 Dört paketin 7. revizyonu bu maddeleri sahip kararı olarak taşır; hiçbir dilim artık onları beklemez.
 
+### On birinci tur
+
+CT dört soruyu düz sözle sordu; sahip her soruyu aynen yazıp sonuna «evet» dedi (2026-12-25).
+
+| Kimlik | Soru | Sahip sözü | Pakette |
+|---|---|---|---|
+| S-BB | "Temsilci, kendi ülkesinde iskonto sınırı daha geniş olan depoyu da serbestçe seçebilsin mi?" | «evet» | FU03 DL-3 |
+| S-CC | "Başka ülkenin ya da ülkesi yazılmamış deponun siparişi reddedilsin mi?" | «evet» | 0168-FU02 DL-3 |
+| S-DD | "Alt distribütör ana distribütörün kuralını kullanırsa maliyet ana distribütöre yazılsın. Genel kuralda ya da ülke kuralında ise satan alt distribütöre yazılsın. Uygun mu?" | «evet» | FU03 DL-3 |
+| S-X ek | "Alt distribütörün kendi listesi eskimiş, ana distribütörünki güncel olsun. Yine alt distribütörün kendi listesi mi kullanılsın?" | «evet» | FU04 DL-2 |
+
+S-X ek, aşağıdaki "Liste sırası" CT kararını doğrular; FU04 ve FU05 paketlerinin metni değişmedi.
+
 ### CT uygulama kararları (revizyon 7, sahip sözüne dayanır)
 
 - **Liste sırası (S-X, K-DF-3, Y-3):** depo ve satan arasında önce güncel, yoksa süresi dolmuş son liste; ana distribütörün listesi yalnız ikisinin de hiç
@@ -168,13 +181,9 @@ Dört paketin 7. revizyonu bu maddeleri sahip kararı olarak taşır; hiçbir di
   ataması olmayan temsilci kiracının bütün hesaplarını, `crm.account.read-all` taşıyan başka ülkenin eczanesini görür (0168-FU02 §4.3.1). Ayrı işle
   düzeltilir; bu paketlerin dilimlerini durdurmaz.
 
-## Sahip teyidi bekleyenler
+## Başkasının yanıtını bekleyenler
 
-| Kimlik | Soru | CT önerisi | Durdurduğu dilim |
-|---|---|---|---|
-| S-BB | Temsilci kendi ülkesindeki depolar arasında, daha geniş iskonto sınırı olan depoyu da serbestçe seçebilsin mi? (Sınır içindeki sipariş onaysız giden kiracıda bunu kimse görmez.) | evet | FU03 DL-3 |
-| S-CC | Başka ülkenin ya da ülkesi yazılmamış deposuyla sipariş reddedilsin mi? | evet | 0168-FU02 DL-3 (yalnız depo reddi; eczane denetimi ve seçici beklemez) |
-| S-DD | Alt distribütör ana distribütörün kuralıyla iskonto alınca "distribütör" maliyeti kime yazılsın? | kuralın sahibi ana distribütöre; genel ya da ülke kuralında siparişi satan alt distribütöre | FU03 DL-3 |
+Sahip teyidi bekleyen soru yok.
 
 MOD-0156-FU05'in portal adresi (S-D) sahibin ve Ali'nin; S-B, S-C, S-J ve S-P Ali'nindir.
 

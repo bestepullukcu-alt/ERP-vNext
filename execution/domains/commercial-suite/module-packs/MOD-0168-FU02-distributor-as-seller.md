@@ -49,8 +49,8 @@ dependencies:
 >
 > **Revizyon 7 (2026-12-25):** bağımsız inceleme tur 2'nin 9 bulgusu işlendi (`docs/records/reviews/MOD-0168-FU02/2026-12-25-72057920.md`; tablo
 > §18'de). Başlıca değişiklikler: imzadan sonra ilk kez depo seçilmesi de imzayı siler; alt distribütörün süresi dolmuş kendi listesi ananınkinden önce
-> gelir; `seller-list`'i açma koşulu kesinleşti; depo denetiminin bağlam ve önizleme ayağı ayrı AC oldu (AC-41). K-DS-1, K-DS-5 ve Y-8 ek sahip sözüyle
-> kapandı; S-CC sahibe soruluyor.
+> gelir; `seller-list`'i açma koşulu kesinleşti; depo denetiminin bağlam ve önizleme ayağı ayrı AC oldu (AC-41). K-DS-1, K-DS-5 ve Y-8 ek ile S-CC sahip
+> sözüyle kapandı.
 >
 > **Revizyon 2–6 (2026-12-25):** ülke, son geçerli liste, temsilci adı ve belge dili kararları; başka ülkenin eczanesi ve deposu; imzanın silinmesi
 > (S-Y); ortak satan çözümleyicisi (S-W, S-X); geri dönüş adımı; Web formunun seçici uçlara geçişi.
@@ -253,8 +253,8 @@ eczanede 400 alırdı. Sipariş listesinin süzgeci (`PreOrders/index.js:132`) b
 - Yanıt `countries` (kullanılan ülkeler) taşır.
 - **Siparişte de denetlenir.** Sahip kararı temsilcinin yalnız kendi ülkesindeki depoları görmesidir (K-DS-2). Oluşturma, düzenleme, kopyalama, önizleme,
   bağlam ve gönderim başka ülkenin ya da ülkesi yazılmamış deposunu reddeder: 400 `pre_order_depot_invalid`, var olmayan deponunkiyle aynı gövde
-  (**S-CC, sahip teyidi bekliyor**; öneri budur). Yoksa `seller-list`'te başka ülkenin listesi ve daha geniş iskonto sınırı kimlik yazılarak alınabilirdi.
-  Yanıt "hayır" ise yalnız bu ret (AC-37, AC-41) çıkar; seçici ülke süzgeci K-DS-2 ile kalır. Bağlam ve önizleme `depotAccountId`'yi DL-1'de, ülke
+  (**S-CC, sahip onayladı**, karar kaydı On birinci tur). Yoksa `seller-list`'te başka ülkenin listesi ve daha geniş iskonto sınırı kimlik yazılarak alınabilirdi.
+  Bağlam ve önizleme `depotAccountId`'yi DL-1'de, ülke
   yardımcısını DL-3'te kazanır: ikisindeki denetimi (AC-41) sonra birleşen dilim bağlar ve ölçer.
 - Farklı ürünler farklı depolardan alınacaksa her depo için ayrı sipariş açılır (RC-6'ya kadar).
 
@@ -542,7 +542,7 @@ Mevcut `PreOrder*Tests.cs` beklentileri `own-list` ile değişmeden yeşil kalı
 - [x] K-DF-3 ek: sahip onayladı (2026-12-25, CT özetine «hepsi tamam»).
 - [x] S-W (K-DF-4 bununla kapandı), S-X ve S-Y sahip onayıyla işlendi (karar kaydı, Dokuzuncu tur); Y-8, Y-9 ve Y-7 ek sahip kararıdır.
 - [x] K-DS-1, K-DS-5 ve Y-8 ek sahip onayıyla işlendi (karar kaydı, Onuncu tur).
-- [ ] S-CC öneriyle yazıldı; sahip teyidi bekliyor (DL-3'ün depo reddi).
+- [x] S-CC sahip onayıyla işlendi (karar kaydı, On birinci tur). Sahip yanıtı bekleyen dilim yok.
 - [ ] CT-APR-02 bağımsız inceleme (tur 1: KOŞULLU, 19 bulgu; tur 2: KOŞULLU, 9 bulgu revizyon 7'de işlendi; tur 3 bekliyor).
 - [ ] `ready-for-dev` sahip kararı ve aynı SHA'ya CT-APR-01 onay satırı.
 - [x] Kayıt defteri satırı var.
@@ -555,7 +555,7 @@ Mevcut `PreOrder*Tests.cs` beklentileri `own-list` ile değişmeden yeşil kalı
 | K-DF-3 ek | Hiç liste yoksa sipariş adet kipinde açılır | sahip, 2026-12-25 (CT özetine «hepsi tamam») | §4.2, AC-9 |
 | K-DF-4 / S-W | Depo hesabının üst hesabı distribütördür; bir depo kaydı tek distribütöre bağlıdır | sahip onayladı, 2026-12-25 (karar kaydı, Dokuzuncu tur) | §4.1, AC-1 |
 | S-X | Alt distribütör kendi adına satar; kendi listesi yoksa ana distribütörünki | sahip onayladı, 2026-12-25 (karar kaydı, Dokuzuncu tur) | §4.1, §4.2, AC-38 |
-| S-CC | Başka ülkenin ya da ülkesi yazılmamış deposuyla sipariş reddedilir | öneri (evet) — **açık karar**, sahip teyidi bekliyor; DL-3 | §4.3.2, AC-37, AC-41 |
+| S-CC | Başka ülkenin ya da ülkesi yazılmamış deposuyla sipariş reddedilir | sahip onayladı, 2026-12-25 (karar kaydı, On birinci tur) | §4.3.2, AC-37, AC-41 |
 | S-Y | İmzadan sonra depo ya da distribütör değişirse imza silinir; ilk seçim de değişikliktir (CT) | sahip onayladı, 2026-12-25 (karar kaydı, Dokuzuncu tur) | §4.1, AC-34 |
 | K-DS-1 | Distribütör listesiyle fiyatlama kiracı ayarıdır, kapalı başlar | sahip onayladı, 2026-12-25 (karar kaydı, Onuncu tur) | §4.2, AC-5 |
 | K-DS-2 | Temsilci kendi ülkesindeki bütün depo ve distribütörleri görür, bağlılar işaretli | sahip, 2026-12-25 | §4.3.2, AC-11, AC-25, AC-26 |
@@ -563,7 +563,7 @@ Mevcut `PreOrder*Tests.cs` beklentileri `own-list` ile değişmeden yeşil kalı
 | Y-6 | Temsilci başka ülkedeki eczaneyi görmez, ona sipariş açamaz | sahip, 2026-12-25 | §4.3.1, AC-30…AC-32 |
 | Y-8 | Ülkesi yazılmamış eczane yalnız bölge içindeyse görünür | sahip, 2026-12-25 («tamam») | §4.3.1, AC-33 |
 | Y-8 ek, K-HU-3 | Ülkesiz eczanenin siparişi, özgül ülke kuralı varsa onaya gider (kodu MOD-0156-FU03 DL-2) | sahip onayladı, 2026-12-25 (karar kaydı, Onuncu tur) | §4.3.1 |
-| K-PO-2 | Eski karar (`mod0168-fu01-owner-decisions-01.md:27`, `:62-66`): (a) atamasız temsilciye bütün eczaneler, (b) seçici yetki kapısı değildir. (a) ve eczane için (b) Y-6 ile, depo için (b) S-CC önerisiyle değişir | sahip / CT, 2026-12-25 | §4.3; MOD-0168-FU01 AC-2 artık "şirketinin ülkesindeki eczaneler + `unassigned`" bekler |
+| K-PO-2 | Eski karar (`mod0168-fu01-owner-decisions-01.md:27`, `:62-66`): (a) atamasız temsilciye bütün eczaneler, (b) seçici yetki kapısı değildir. (a) ve eczane için (b) Y-6 ile, depo için (b) S-CC ile değişir | sahip / CT, 2026-12-25 | §4.3; MOD-0168-FU01 AC-2 artık "şirketinin ülkesindeki eczaneler + `unassigned`" bekler |
 | Y-9 | İç kullanıcı da sipariş açarken aynı denetimden geçer | sahip, 2026-12-25 («tamam») | §4.3.1, AC-32 |
 | K-DS-3, Y-7 | Temsilcinin adı eczane belgesinden çıkar, depo belgesinde kalır | sahip, 2026-12-25 | §4.4, AC-14 |
 | Y-7 ek | E-postaların yanıt adresi temsilci kalır (eczane yanıt yazarken adresi görebilir) | sahip, 2026-12-25 («tamam») | §4.4 |
@@ -705,7 +705,7 @@ E-posta adresi ve irtibat kişisi denetim kaydına yazılmaz.
 |---|---|---|---|---|
 | DL-1 | MOD-0156-FU04 DL-1 (çözümleyici) | — | orta (~14 dosya, ~800 satır) | ~1,25 saat |
 | DL-2 | DL-1, MOD-0156-FU04 DL-2 | — | orta (~14 dosya, ~1.050 satır) | ~1,5 saat |
-| DL-3 | — | S-CC (yalnız deponun siparişte reddi; eczane denetimi ve seçici beklemez) | orta (~14 dosya, ~950 satır) | ~1,75 saat |
+| DL-3 | — | — | orta (~14 dosya, ~950 satır) | ~1,75 saat |
 | DL-4 | DL-1 | — | orta (~14 dosya, 7'si resx) | ~1 saat |
 | DL-5 | DL-4, Platform izni (XMC-001) | — | küçük (~5 dosya, 7 dil metin) | ~45 dk |
 | DL-6 | DL-2, DL-3, MOD-0156-FU03 DL-3 | — | orta (~21 dosya, çoğu resx) | ~1,25 saat |
@@ -717,7 +717,7 @@ değildir; derleme ve test dahildir, inceleme, onay, ekran denemesi ve mobil iş
 
 ## Handoff
 
-- **Sahibe:** S-CC (DL-3'ün depo reddi). Öteki işler sahip yanıtı beklemez.
+- **Sahibe:** bu paketin hiçbir dilimi sahip yanıtı beklemez.
 - **MOD-0149 takip işi (soru değil):** "Müşterilerim" ekranı sahibin «Temsilci başka ülkedeki eczaneyi görememesi lazım» sözünü henüz karşılamıyor
   (§4.3.1, §20). Ayrı işle düzeltilir; bu paketin dilimlerini durdurmaz.
 - **CT'ye:** CT-APR-02 incelemesi; DL-5 için Platform izni; DL-3 canlısından önce §7'deki veri sayımı.

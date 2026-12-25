@@ -40,8 +40,8 @@ dependencies:
 > **Ne getirir:** iskonto / MF kuralı isteğe bağlı bir varış ülkesi ve isteğe bağlı bir distribütör taşır. Aynı üründe
 > distribütöre özel kural ülke kuralını, ülke kuralı genel kuralı yener; ikisi de boş kural bugünkü gibi her yerde geçerlidir.
 >
-> **Kararlar:** `docs/records/decisions/2026-12/rc4-rc5-owner-decisions-01.md` (sahip sözü, CT önerisi ve sahip teyidi bekleyen
-> yorumlar ayrı başlıklarda; paketlerin dilim sırası orada, tek tabloda).
+> **Kararlar:** `docs/records/decisions/2026-12/rc4-rc5-owner-decisions-01.md` (sahip sözü ve CT yorumu ayrı
+> başlıklarda; paketlerin dilim sırası orada, tek tabloda).
 >
 > **Kod kanıtı:** bütün `dosya:satır` atıfları `origin/main` 911ed3a72'den ölçüldü, 2026-12-25; bbcf42ba2'ye kadar atıf yapılan kod değişmedi.
 > Ölçülmeyen yerde "ölçülmedi" yazar.
@@ -49,7 +49,7 @@ dependencies:
 > **Revizyon 7 (2026-12-25):** bağımsız inceleme tur 2'nin 10 bulgusu işlendi (`docs/records/reviews/MOD-0156-FU03/2026-12-25-034667fa.md`; tablo
 > §18'de). Başlıca değişiklikler: yazma kapısı bütün denetimlerden sonra çalışır; "eczane yok" ile "ülke bilinmiyor" ayrıldı; kural deneme ana
 > distribütörü bilir; canlıya çıkış ön sipariş ekranını ve mobil sürümü de bekler; geri dönüşte taslak ve onaydaki kurallar da kapatılır. K-HU-2, K-HU-3,
-> K-HU-5 ve Y-10 ek sahip sözüyle kapandı; S-BB ve S-DD sahibe soruluyor.
+> K-HU-5, Y-10 ek, S-BB ve S-DD sahip sözüyle kapandı.
 >
 > **Revizyon 2–6 (2026-12-25):** kurala distribütör ölçütü (K-HU-1), "maliyeti kim üstlenir" seçimi (K-HU-4), ortak çözümleyici, alt distribütör
 > kuralı (S-X); maliyet seçimi temsilciye ve mobile dönmez.
@@ -201,9 +201,9 @@ iskonto ile bedava malı birlikte kapsaması da sahip kararıdır (Y-10 ek, kara
 | Kuralda `distributor`, ama siparişte distribütör yok (şirketimizin doğrudan sattığı sipariş) | siparişe `own-company` yazılır: borçlanacak distribütör yoktur. Bugün ön siparişte depo zorunlu olduğu için bu durum oluşmaz |
 | Aynı seçim hem iskontoyu hem bedava malı (MF) kapsar mı | evet, kuralda tek seçim |
 
-**Alt distribütörün siparişinde "distribütör" kimdir (S-DD, sahip teyidi bekliyor; DL-3'ü durdurur).** Öneri: ananın kuralı uygulandıysa maliyet kuralın
+**Alt distribütörün siparişinde "distribütör" kimdir (S-DD, sahip onayladı, karar kaydı On birinci tur).** Ananın kuralı uygulandıysa maliyet kuralın
 sahibine, **ana** distribütöre; genel ya da ülke kuralı uygulandıysa siparişi **satan** alt distribütöre yazılır. İkisi de siparişte zaten bulunan kural
-anahtarı (kuralın distribütörü değişmez, §4.1) ve satan bloğundan okunur; ayrı alan gerekmez. Yanıt farklı olursa DL-3 satıra borçlanan hesabı da yazar.
+anahtarı (kuralın distribütörü değişmez, §4.1) ve satan bloğundan okunur; ayrı alan gerekmez.
 
 ### 4.3 Varış ülkesi (sipariş) — DL-2
 
@@ -230,11 +230,11 @@ anahtarı (kuralın distribütörü değişmez, §4.1) ve satan bloğundan okunu
 - Gönderimde depo zorunlu olduğu için distribütör her zaman bilinir. Önizleme deposuz çağrılabilir: o durumda distribütör kuralı
   uygulanmaz ve üründe etkin distribütör kuralı varsa yanıt `ruleState = depot-required` taşır; yoksa `final`. Böylece ekran
   gönderimde değişecek bir sonucu kesin göstermez; ön sipariş formundaki metni MOD-0168-FU02 DL-6 yazar.
-- **Depo seçerek daha geniş sınır alma (S-BB, sahip teyidi bekliyor; DL-3'ü durdurur).** Distribütörü sunucu bulur ama depoyu temsilci seçer; başka
-  ülkenin deposunu MOD-0168-FU02 DL-3 reddeder (S-CC, o pakette soruluyor). Aynı ülkede ise temsilci, iskonto sınırı daha geniş distribütörün deposunu seçebilir. K-DS-2 yalnız
-  depoları **görmeyi** söyler, bunu değil. Onayı "sınır içindeyse kendiliğinden" olan kiracıda böyle sipariş hiç kimseye sorulmadan gider
-  (`PreOrderCommandHandlers.cs:484-510`); öteki ayarda onaylayan depo ve distribütörü görür. Öneri: serbest olsun. Yanıt "hayır" ise DL-3 bu siparişi
-  onaya yollayan bir bulgu ekler.
+- **Depo seçerek daha geniş sınır alma (S-BB, sahip onayladı, karar kaydı On birinci tur).** Serbesttir. Distribütörü sunucu bulur ama depoyu temsilci seçer; başka
+  ülkenin deposunu MOD-0168-FU02 DL-3 reddeder (S-CC, sahip onayladı). Aynı ülkede ise temsilci, iskonto sınırı daha geniş distribütörün deposunu seçebilir;
+  engel ya da ek bulgu yoktur. Onayı "sınır içindeyse kendiliğinden" olan kiracıda böyle sipariş hiç kimseye sorulmadan gider
+  (`PreOrderCommandHandlers.cs:484-510`); öteki ayarda onaylayan depo ve distribütörü görür. Bu sonuç sahibe
+  soruda açıkça söylenmedi; CT cevabı verirken bildirdi.
 
 ### 4.4 Eski kayıtlar
 
@@ -491,7 +491,7 @@ doğrudan depoya yazar. Mevcut kural ve değerlendirme testleri
 - [x] Sahip kararları K-HU-1, K-HU-4, Y-1 ve Y-2 işlendi.
 - [x] S-W (K-DF-4 bununla kapandı) ve S-X sahip onayıyla işlendi (karar kaydı, Dokuzuncu tur).
 - [x] K-HU-2, K-HU-3, K-HU-5 ve Y-10 ek sahip onayıyla işlendi (karar kaydı, Onuncu tur).
-- [ ] S-BB ve S-DD öneriyle yazıldı; sahip teyidi bekliyor (DL-3 öncesi).
+- [x] S-BB ve S-DD sahip onayıyla işlendi (karar kaydı, On birinci tur). Sahip yanıtı bekleyen dilim yok.
 - [ ] CT-APR-02 bağımsız inceleme (tur 1: UYGUN DEĞİL, 18 bulgu; tur 2: KOŞULLU, 10 bulgu revizyon 7'de işlendi; tur 3 bekliyor).
 - [ ] `ready-for-dev` sahip kararı ve aynı SHA'ya CT-APR-01 onay satırı.
 - [x] Kayıt defteri satırı var.
@@ -507,8 +507,8 @@ doğrudan depoya yazar. Mevcut kural ve değerlendirme testleri
 | Y-10 | Kuralda seçilmemişse maliyet şirketimize yazılır | sahip, 2026-12-25 («tamam») | §4.2.1, AC-27 |
 | Y-10 ek | Alanı olmayan eski kural ve distribütörsüz sipariş de şirketimiz sayılır; iskonto ve MF için tek seçim | sahip onayladı, 2026-12-25 (karar kaydı, Onuncu tur) | §4.2.1, AC-27, AC-31 |
 | K-DF-4 / S-W | Üst hesabı distribütör olan hesap depodur; bir depo kaydı tek distribütöre bağlıdır | sahip onayladı, 2026-12-25 (karar kaydı, Dokuzuncu tur) | §4.1, AC-22 |
-| S-BB | Temsilci kendi ülkesindeki depolardan, iskonto sınırı daha geniş olanı da serbestçe seçebilir | öneri (evet) — **açık karar**, sahip teyidi bekliyor; DL-3 | §4.3.1 |
-| S-DD | Alt distribütör ananın kuralıyla iskonto alınca "distribütör" maliyeti anaya; genel ya da ülke kuralında siparişi satan alt distribütöre yazılır | öneri — **açık karar**, sahip teyidi bekliyor; DL-3 | §4.2.1 |
+| S-BB | Temsilci kendi ülkesindeki depolardan, iskonto sınırı daha geniş olanı da serbestçe seçebilir | sahip onayladı, 2026-12-25 (karar kaydı, On birinci tur) | §4.3.1 |
+| S-DD | Alt distribütör ananın kuralıyla iskonto alınca "distribütör" maliyeti anaya; genel ya da ülke kuralında siparişi satan alt distribütöre yazılır | sahip onayladı, 2026-12-25 (karar kaydı, On birinci tur) | §4.2.1 |
 | S-X | Alt distribütörün kendi kuralı varsa o, yoksa ana distribütörünki; sonra ülke, genel | sahip onayladı, 2026-12-25 (karar kaydı, Dokuzuncu tur) | §4.2, AC-37 |
 | — | Maliyet temsilciye dönmez; kapılar ekranla açılır; eczanesiz önizleme bugünkü gibi; yazma kapısı denetimlerden sonra | CT kararı | §4.2.1, §12, §4.3, §4.3.1 |
 | K-HU-5 | Mevcut forma ve listeye alan; mockup yok | sahip onayladı, 2026-12-25 (karar kaydı, Onuncu tur) | §11 |
@@ -524,8 +524,8 @@ doğrudan depoya yazar. Mevcut kural ve değerlendirme testleri
 | F-3 "eczane yok" ile "ülke bilinmiyor" | `DestinationUnknown`, §4.3, AC-35 |
 | F-4 canlı koşulu eksikti | §7, Handoff; karar kaydı sıra 14 |
 | F-5 deneme anayı bilmiyordu | §4.2, AC-37, DL-3 |
-| F-6 depo seçerek geniş sınır | §4.3.1; S-BB sahibe soruluyor |
-| F-7 maliyet kime yazılır | §4.2.1; S-DD sahibe soruluyor |
+| F-6 depo seçerek geniş sınır | §4.3.1; S-BB, sahip onayladı |
+| F-7 maliyet kime yazılır | §4.2.1; S-DD, sahip onayladı |
 | F-8 yanlış başlık metni | §4.3, §5, AC-36 |
 | F-9 komşu paketin satırı | MOD-0156-FU04 §7 |
 | F-10 zayıf sabotajlar, onay kartı | S-36, S-37; aşağıdaki F-18 satırı |
@@ -630,7 +630,7 @@ hesaplamaz. `ruleState = depot-required` ise sınırların depo seçilince deği
 |---|---|---|---|---|
 | DL-1 | MOD-0156-FU04 DL-1 (çözümleyici) | — | orta (~26 dosya, 8'i resx; ~1.000 satır) | ~1,75 saat |
 | DL-2 | DL-1 | — | orta (~27 dosya, 16'sı resx; ~500 satır) | ~1,25 saat |
-| DL-3 | DL-2, MOD-0168-FU02 DL-1, MOD-0156-FU04 DL-2 | S-BB, S-DD | küçük (~10 dosya, ~500 satır) | ~1 saat |
+| DL-3 | DL-2, MOD-0168-FU02 DL-1, MOD-0156-FU04 DL-2 | — | küçük (~10 dosya, ~500 satır) | ~1 saat |
 | DL-4 | DL-3; canlısı §7'deki üç koşul | — | orta (~28 dosya, çoğu resx) | ~1,25 saat |
 
 Paketlerin ortak sırası: karar kaydı § "Dilim sırası" (tek tablo).
@@ -640,7 +640,7 @@ değildir; derleme ve test dahildir, inceleme, onay ve ekran denemesi dahil değ
 
 ## Handoff
 
-- **Sahibe:** DL-3'ten önce S-BB ve S-DD. DL-1, DL-2 ve DL-4 ayrıca sahip yanıtı beklemez.
+- **Sahibe:** bu paketin hiçbir dilimi sahip yanıtı beklemez.
 - **CT'ye:** CT-APR-02 incelemesi.
 - **Sıra:** DL-1, MOD-0156-FU04 DL-1'den sonra; DL-3, MOD-0168-FU02 DL-1'den ve MOD-0156-FU04 DL-2'den sonra; DL-4 canlıya MOD-0168-FU02 DL-3,
   DL-6 ve mobil sürümden sonra çıkar.
