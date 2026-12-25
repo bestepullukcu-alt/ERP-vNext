@@ -16,10 +16,10 @@
 
 | # | İş | Nerede | Tahmini başlangıç | Tahmini bitiş | Gerçek başlangıç | Gerçek bitiş | Sapma nedeni |
 |---|---|---|---|---|---|---|---|
-| 1 | Hazırlık: Windows kurulumu ve ölçümü, Beste onayı | Windows, sahip | 25 Ara | 26 Ara | | | |
+| 1 | Hazırlık: Windows kurulumu ve ölçümü, Beste onayı | Windows, sahip | 25 Ara | 26 Ara | 25 Ara | Windows 25 Ara; Beste onayı bekliyor | Beste değişiklik istedi (şifreli alanlar) |
 | 2 | Çalışan: taslak kayıt (DL-1, DL-2, DL-3 yazım) | Windows, hat 1 | 27 Ara | 29 Ara | | | |
 | 3 | Küçük izin ve saat dilimi işleri (Ö-5, Ö-6, Ö-9) | Windows, hat 2 | 27 Ara | 27 Ara | | | |
-| 4 | Toplantı güvenliği (S28, dört iş) | Windows, hat 2 | 27 Ara | 28 Ara | | | |
+| 4 | Toplantı güvenliği (S28, dört iş) | Windows, hat 2 | 27 Ara | 28 Ara | 25 Ara (tarama) | | Kod 2 Kasım'da yazılmış çıktı; yeniden yazılmıyor |
 | 5 | Onay motoru ve servis kimlikleri (Ö-1, Ö-2, Ö-3, Ö-4a, Ö-4b, Ö-10) | Windows, iki hat | 29 Ara | 31 Ara | | | |
 | 6 | Toplantı düzeltmeleri (OC işleri) | Windows, hat 1 | 30 Ara | 4 Oca | | | |
 | 7 | Çalışan: onay, numara, aktifleşme (DL-3 kabul … DL-6, A-3) | Windows, hat 2 | 2 Oca | 5 Oca | | | |

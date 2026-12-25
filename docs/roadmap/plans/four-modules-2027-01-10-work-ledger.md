@@ -301,3 +301,8 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
     GitHub'a gönderilir. Sonra bugünkü iş metinlerine (P1 v0.3, P2–P4 v0.4) göre bağımsız kontrol; eksik kalan tamamlanır, baştan yazılmaz. PR ve birleştirme ayrıca sorulur.
 14. **Yönetim biçimi** (sahip önerisi, 25 Aralık; CT görüşü verildi, ayrıntı kesinleşecek): Windows'taki sohbetler işe devam eder, onlarla sahip değil bu CT konuşur; Mac'te Çalışan için
     benzer yapı kurulur. CT'nin şartları: tek plan bu defter; bir iş tek yerde; aynı anda en çok iki kod sohbeti; izin ve onay yalnız sahibin sözüyle; İzin sohbeti 11 Ocak'a dek bekler.
+
+15. **Windows ölçüldü** (25 Aralık, oradaki sohbetin raporu; WSL Ubuntu 22.04): HCM derleme 3,4 sn, HCM test 2 sn (61/61), mimari test 10,8 sn (261/261), Platform hızlı koşu 105,8 sn
+    (7.588 geçti, 18 kırmızı, en çok 6,7 GB). WSL'e 15 GB ayrılmış; aynı anda iki ağır iş tahmini, denenmedi. Depo `/home/dev/ERP-vNext`, `main`.
+    18 kırmızının nedeni: MongoDB isteyen üç test sınıfında `Mongo` etiketi yok (o sohbetin teşhisi). İşlerin kabulünde bu 18'i tabandan gelen diye ayrı yazılır; düzeltmesi
+    Platform test sahibinindir.
