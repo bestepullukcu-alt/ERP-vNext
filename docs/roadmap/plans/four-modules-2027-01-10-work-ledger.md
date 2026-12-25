@@ -356,3 +356,5 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 46. **Kota:** cumartesi 22:00'ye kadar hazır işler öne alınır; sonrasında günlük sınır konur (sahip, 25 Aralık).
 47. **Görev Merkezi takvimi ve panosu (kanban) tasarımı plana girdi**, acil değil (sahip, 25 Aralık). Takvim Toplantı'yla ortak bileşendir (`shared/diten-calendar.js`); eski kayıtlar BL-015 ve BL-451. Önce sahibin fikirleri ve prototip; kod dört modülün işini geciktirmez.
 48. **Yazılmış eski kod:** Çalışan `a10fd8fa1` en çok 1,25–3,25 saat, İzin `d2e1878fc` 0,75–1,75 saat kazandırır (kulelerin tahmini). Dallar birleştirilmez, seçili parça alınır.
+49. **Çalışan DL-1 başlangıç dalı gönderildi** (sahip «Evet, gönder», 25 Aralık): `feature/hcm/mod-0251-dl1-r2` @ `ac6c96423`; paket, inceleme kayıtları, onay satırları; kod yok. Sonraki gönderimler ayrıca sorulur.
+50. **PR 577** sahip tarafından onaylandı (25 Aralık); kodunu CT incelemedi, salt okunur kontrol sırada.
