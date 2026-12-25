@@ -519,6 +519,9 @@ public static class DataSeeder
             // Tenant-scoped keys (module code "crm-account" is not a PlatformAdmin module → Scope = Tenant).
             // PKS-001 nested keys are canonical; crm.account.360.read is NOT used (crm.account.overview.read instead).
             new("crm", "account", "read", "Read Account", "Permission to view CRM account lists and details", moduleOverride: "crm-account"),
+            // MOD-0149-FU02 (K-VIS-4) — the accounts of the holder's company countries on top of their territory.
+            // EXPLICIT-GRANT-ONLY (ExplicitGrantOnlyPermissions): granted to NO role here or by any automatic path.
+            new("crm", "account", "read-all", "Read All Accounts (Company Countries)", "Permission to see, on top of the own territory, every CRM account whose country belongs to the holder's company tree (explicit grant only; never granted automatically)", moduleOverride: "crm-account"),
             new("crm", "account", "create", "Create Account", "Permission to create CRM accounts", moduleOverride: "crm-account"),
             new("crm", "account", "update", "Update Account", "Permission to edit CRM accounts", moduleOverride: "crm-account"),
             new("crm", "account", "delete", "Delete Account", "Permission to soft-delete CRM accounts", moduleOverride: "crm-account"),
@@ -531,6 +534,9 @@ public static class DataSeeder
             // MOD-0150 FU01 — Contact Foundation (Commercial Suite / CRM core, Diten.CrmService). Tenant-scoped keys
             // (module code "crm-contact"). PKS-001 nested keys; crm.contact.360.read is NOT used (crm.contact.overview.read instead).
             new("crm", "contact", "read", "Read Contact", "Permission to view CRM contact lists and details", moduleOverride: "crm-contact"),
+            // MOD-0149-FU02 (K-VIS-4) — the contacts of the holder's company countries on top of their territory.
+            // EXPLICIT-GRANT-ONLY (ExplicitGrantOnlyPermissions): granted to NO role here or by any automatic path.
+            new("crm", "contact", "read-all", "Read All Contacts (Company Countries)", "Permission to see, on top of the own territory, every CRM contact actively linked to an account whose country belongs to the holder's company tree (explicit grant only; never granted automatically)", moduleOverride: "crm-contact"),
             new("crm", "contact", "create", "Create Contact", "Permission to create CRM contacts", moduleOverride: "crm-contact"),
             new("crm", "contact", "update", "Update Contact", "Permission to edit CRM contacts", moduleOverride: "crm-contact"),
             new("crm", "contact", "delete", "Delete Contact", "Permission to soft-delete CRM contacts", moduleOverride: "crm-contact"),

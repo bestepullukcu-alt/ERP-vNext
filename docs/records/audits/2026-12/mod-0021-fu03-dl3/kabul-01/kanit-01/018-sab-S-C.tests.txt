@@ -1,0 +1,2 @@
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditChangedFieldsTests.Changed_field_name_with_spaces_or_value_shape_is_refused(name: "Ahmet Yilmaz")
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditChangedFieldsTests.Changed_field_name_with_spaces_or_value_shape_is_refused(name: "Narrative=...")

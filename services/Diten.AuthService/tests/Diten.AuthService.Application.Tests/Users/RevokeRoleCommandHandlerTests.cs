@@ -1,3 +1,4 @@
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.Users.Commands;
@@ -29,8 +30,9 @@ public sealed class RevokeRoleCommandHandlerTests
         Assert.Equal(204, result.StatusCode);
         Assert.Equal((UserId, RoleId, TenantId), userRoles.RevokedCall);
         Assert.Equal((UserId, TenantId), refreshTokens.RevokeAllCall);
-        // Ordering: role revoke happens before the refresh-token revoke (shared call log).
-        Assert.Equal(new[] { "user-role-revoke", "refresh-token-revoke-all" }, callLog);
+        // Ordering: role revoke happens before the refresh-token revoke (shared call log); MOD-0360-FU02 DL-1 — the keys are
+        // scanned a second time after the closing record.
+        Assert.Equal(new[] { "user-role-revoke", "refresh-token-revoke-all", "refresh-token-revoke-all" }, callLog);
     }
 
     [Fact]
@@ -84,8 +86,10 @@ public sealed class RevokeRoleCommandHandlerTests
         var refreshTokens = new FakeRefreshTokenRepository { ThrowOnRevokeAll = true };
         var handler = CreateHandler(role: null, userRoles, refreshTokens);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
-            () => handler.Handle(new RevokeRoleCommand(UserId, RoleId), CancellationToken.None));
+        // MOD-0360-FU02 DL-1 (pack §13) — not swallowed: the command answers the incomplete 503 (it used to throw).
+        var result = await handler.Handle(new RevokeRoleCommand(UserId, RoleId), CancellationToken.None);
+        Assert.False(result.IsSuccessful);
+        Assert.Equal(503, result.StatusCode);
 
         // Role removal stands (was reached) and is not rolled back; only the refresh-token revoke failed.
         Assert.Equal((UserId, RoleId, TenantId), userRoles.RevokedCall);
@@ -171,7 +175,10 @@ public sealed class RevokeRoleCommandHandlerTests
             tenantContext,
             UserAuditForTests.None(),
             RecoveryGuardForTests.Permits(),
-            NullLogger<RevokeRoleCommandHandler>.Instance);
+            NullLogger<RevokeRoleCommandHandler>.Instance,
+            ActorForTests.Admin(),
+            new RecordingSessionAccessAudit(),
+            SessionRevocationForTests.Writer(refreshTokens));
     }
 
     // FEAT-AUDIT-RBAC — audit is instrumented but not asserted here (see RbacAuditRecorderTests); no-op keeps focus.

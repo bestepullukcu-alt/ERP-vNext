@@ -131,4 +131,6 @@
   <data name="Error.account_logo_invalid" xml:space="preserve"><value>El logotipo debe ser una imagen PNG, JPG, GIF, WEBP o SVG.</value></data>
   <data name="Error.account_logo_too_large" xml:space="preserve"><value>El logotipo es demasiado grande (256 KB como máximo).</value></data>
   <data name="Error.account_logo_conflict" xml:space="preserve"><value>Elija un logotipo nuevo o quitar el logotipo, no ambas cosas.</value></data>
+  <data name="VisibilityNoTerritory" xml:space="preserve"><value>No tiene ninguna asignación de territorio vigente, por lo que no se muestran registros. Pida a su responsable que le asigne un territorio.</value></data>
+  <data name="VisibilityTenantWide" xml:space="preserve"><value>No se pudo determinar el ámbito de su empresa (no tiene un puesto principal, su puesto no tiene empresa, su empresa no está en los datos maestros o su grupo de empresas no tiene ningún país válido), por lo que se muestran todos los registros del inquilino. Pida a su administrador que complete los datos de su puesto y de su empresa.</value></data>
 </root>

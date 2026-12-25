@@ -131,4 +131,6 @@
   <data name="Error.account_logo_invalid" xml:space="preserve"><value>Логотип должен быть изображением PNG, JPG, GIF, WEBP или SVG.</value></data>
   <data name="Error.account_logo_too_large" xml:space="preserve"><value>Логотип слишком большой (не более 256 КБ).</value></data>
   <data name="Error.account_logo_conflict" xml:space="preserve"><value>Выберите новый логотип или удаление логотипа, но не то и другое.</value></data>
+  <data name="VisibilityNoTerritory" xml:space="preserve"><value>У вас нет текущего назначения территории, поэтому записи не отображаются. Попросите своего руководителя назначить вам территорию.</value></data>
+  <data name="VisibilityTenantWide" xml:space="preserve"><value>Не удалось определить область вашей компании (у вас нет основной должности, к вашей должности не привязана компания, вашей компании нет в основных данных или в группе ваших компаний нет допустимой страны), поэтому отображаются все записи арендатора. Попросите администратора заполнить данные о вашей должности и компании.</value></data>
 </root>

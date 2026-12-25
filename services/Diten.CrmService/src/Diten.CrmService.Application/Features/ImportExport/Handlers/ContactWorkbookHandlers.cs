@@ -1,6 +1,7 @@
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Common.ReferenceValidation;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Application.Features.Contact;
 using Diten.CrmService.Application.Features.ImportExport.Xlsx;
 using Diten.CrmService.Domain.Entities;
@@ -35,9 +36,16 @@ internal static class ContactWorkbookSupport
     }
 
     internal static async Task<IReadOnlyList<IReadOnlyList<string?>>?> ReadAccountLookupAsync(
-        IAccountRepository accounts, Guid tenantId, CancellationToken cancellationToken)
+        IAccountRepository accounts, Guid tenantId, ExportVisibility visible, CancellationToken cancellationToken)
     {
-        var (items, _, _) = await accounts.ListAsync(tenantId, null, 1, ContactWorkbookSchema.MaxAccountLookupRows, null, null, null, null, null, cancellationToken);
+        // MOD-0149-FU02 — the accounts sheet lists only the caller's visible accounts (the existing inclusion scope).
+        if (visible.AccountIdScope is { Count: 0 })
+        {
+            return Array.Empty<IReadOnlyList<string?>>();
+        }
+
+        var (items, _, _) = await accounts.ListAsync(tenantId, null, 1, ContactWorkbookSchema.MaxAccountLookupRows, null, null, null, null,
+            visible.AccountIdScope, cancellationToken);
         return items
             .OrderBy(a => a.AccountCode, StringComparer.OrdinalIgnoreCase)
             .Select(a => (IReadOnlyList<string?>)new string?[]
@@ -64,11 +72,14 @@ public sealed class BuildContactTemplateWorkbookHandler
     private readonly IReferenceDataCatalogReader _referenceCatalog;
     private readonly IAccountRepository _accounts;
     private readonly IContactAuditPublisher _audit;
+    private readonly IAccountVisibility _visibility;
 
     public BuildContactTemplateWorkbookHandler(
-        ITenantContext tenant, IReferenceDataCatalogReader referenceCatalog, IAccountRepository accounts, IContactAuditPublisher audit)
+        ITenantContext tenant, IReferenceDataCatalogReader referenceCatalog, IAccountRepository accounts, IContactAuditPublisher audit,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _referenceCatalog = referenceCatalog;
         _accounts = accounts;
         _audit = audit;
@@ -81,10 +92,18 @@ public sealed class BuildContactTemplateWorkbookHandler
             return Response<ExportFileDto>.Fail("Tenant context is required.", 400);
         }
 
+        // MOD-0149-FU02 §3.2 — only the accounts sheet carries rows: the scope first (could not ask ⇒ 503, no file).
+        ExportVisibility? visible = null;
+        if (request.IncludeAccountsSheet
+            && (visible = await ExportVisibility.ForAsync(_visibility, tenantId, accounts: true, contacts: false, cancellationToken)) is null)
+        {
+            return AccountVisibilityErrors.Unavailable<ExportFileDto>();
+        }
+
         var correlationId = Guid.NewGuid().ToString("N")[..8];
         var referenceSets = await ContactWorkbookSupport.ReadReferenceSetsAsync(_referenceCatalog, cancellationToken);
         var accountRows = request.IncludeAccountsSheet
-            ? await ContactWorkbookSupport.ReadAccountLookupAsync(_accounts, tenantId, cancellationToken)
+            ? await ContactWorkbookSupport.ReadAccountLookupAsync(_accounts, tenantId, visible!, cancellationToken)
             : null;
 
         var workbook = ContactWorkbookBuilder.Build(new ContactWorkbookRequest(
@@ -118,6 +137,7 @@ public sealed class ExportContactsWorkbookHandler
     private readonly IAccountRepository _accounts;
     private readonly IReferenceDataCatalogReader _referenceCatalog;
     private readonly IContactAuditPublisher _audit;
+    private readonly IAccountVisibility _visibility;
 
     public ExportContactsWorkbookHandler(
         ITenantContext tenant,
@@ -126,9 +146,11 @@ public sealed class ExportContactsWorkbookHandler
         IAccountContactLinkRepository links,
         IAccountRepository accounts,
         IReferenceDataCatalogReader referenceCatalog,
-        IContactAuditPublisher audit)
+        IContactAuditPublisher audit,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _contacts = contacts;
         _externalRefs = externalRefs;
         _links = links;
@@ -145,9 +167,15 @@ public sealed class ExportContactsWorkbookHandler
         }
 
         var options = request.Options;
+        // MOD-0149-FU02 §3.2 / AC-29 — the scope BEFORE any read (could not ask ⇒ 503, no file); then visible rows only.
+        if (await ExportVisibility.ForAsync(_visibility, tenantId, accounts: true, contacts: true, cancellationToken) is not { } visible)
+        {
+            return AccountVisibilityErrors.Unavailable<ExportFileDto>();
+        }
+
         var correlationId = Guid.NewGuid().ToString("N")[..8];
 
-        var contacts = Filter(await _contacts.ListAllAsync(tenantId, cancellationToken), options);
+        var contacts = Filter((await _contacts.ListAllAsync(tenantId, cancellationToken)).Where(c => visible.SeesContact(c.Id)).ToList(), options);
         if (contacts.Count > ContactWorkbookSchema.MaxContactRows)
         {
             return Response<ExportFileDto>.Fail(
@@ -169,7 +197,7 @@ public sealed class ExportContactsWorkbookHandler
         {
             var contactIds = contacts.Select(c => c.Id).ToHashSet();
             var links = (await _links.ListAllAsync(tenantId, cancellationToken))
-                .Where(l => contactIds.Contains(l.ContactId))
+                .Where(l => contactIds.Contains(l.ContactId) && visible.SeesAccount(l.AccountId))
                 .Where(l => options.IncludeHistorical || !RelationshipLifecycle.IsClosed(l.Status))
                 .ToList();
 
@@ -188,7 +216,7 @@ public sealed class ExportContactsWorkbookHandler
 
         var referenceSets = await ContactWorkbookSupport.ReadReferenceSetsAsync(_referenceCatalog, cancellationToken);
         var accountRows = options.IncludeAccountsSheet
-            ? await ContactWorkbookSupport.ReadAccountLookupAsync(_accounts, tenantId, cancellationToken)
+            ? await ContactWorkbookSupport.ReadAccountLookupAsync(_accounts, tenantId, visible, cancellationToken)
             : null;
 
         var workbook = ContactWorkbookBuilder.Build(new ContactWorkbookRequest(

@@ -4,6 +4,7 @@ using Diten.AuthService.Application.Common.Services;
 using Diten.AuthService.Application.DTOs;
 using Diten.AuthService.Application.Features.Auth.Commands;
 using Diten.AuthService.Application.Features.Auth.Services;
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Domain.Entities;
 using MediatR;
 using Microsoft.Extensions.Logging;
@@ -25,6 +26,9 @@ public sealed class VerifyMfaCommandHandler : IRequestHandler<VerifyMfaCommand, 
     private readonly IRefreshTokenHasher _refreshTokenHasher;
     private readonly IRefreshTokenRepository _refreshTokenRepository;
     private readonly IAuthAuditService _authAuditService;
+    private readonly ITokenRevocationRepository _tokenRevocations;
+    private readonly ISessionRevocationProbe _probe;
+    private readonly TimeProvider _clock;
     private readonly ILogger<VerifyMfaCommandHandler> _logger;
 
     public VerifyMfaCommandHandler(
@@ -39,8 +43,14 @@ public sealed class VerifyMfaCommandHandler : IRequestHandler<VerifyMfaCommand, 
         IRefreshTokenHasher refreshTokenHasher,
         IRefreshTokenRepository refreshTokenRepository,
         IAuthAuditService authAuditService,
-        ILogger<VerifyMfaCommandHandler> logger)
+        ILogger<VerifyMfaCommandHandler> logger,
+        ITokenRevocationRepository tokenRevocations,
+        ISessionRevocationProbe probe,
+        TimeProvider clock)
     {
+        _tokenRevocations = tokenRevocations;
+        _probe = probe;
+        _clock = clock;
         _mfaChallengeService = mfaChallengeService;
         _tenantLoginSettingsClient = tenantLoginSettingsClient;
         _userRepository = userRepository;
@@ -57,6 +67,8 @@ public sealed class VerifyMfaCommandHandler : IRequestHandler<VerifyMfaCommand, 
 
     public async Task<Response<AuthResponse>> Handle(VerifyMfaCommand request, CancellationToken ct)
     {
+        // MOD-0360-FU02 DL-1 — the guard compares revocation records with the moment this verification began (AC-34).
+        var startedAtUtc = _clock.GetUtcNow().UtcDateTime;
         MfaChallenge challenge;
         try
         {
@@ -90,6 +102,8 @@ public sealed class VerifyMfaCommandHandler : IRequestHandler<VerifyMfaCommand, 
             return Response<AuthResponse>.Fail("Invalid verification code.", [new ResponseError(AuthRefusalCodes.InvalidVerificationCode)], 401);
         }
 
+        await _probe.ReachedAsync(SessionRevocationProbePoint.IssuerAfterAccountRead, challenge.TenantId, user.Id, ct);
+
         var roles = (await _userRoleRepository.GetRolesByUserAsync(user.Id, challenge.TenantId, ct))
             .Where(x => !string.IsNullOrWhiteSpace(x))
             .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -104,7 +118,10 @@ public sealed class VerifyMfaCommandHandler : IRequestHandler<VerifyMfaCommand, 
             rolePermissions,
             ct);
 
-        var accessToken = _tokenService.GenerateAccessToken(user, roles, permissions, settings.SessionTimeoutMinutes);
+        // MOD-0360-FU02 DL-1 (AC-3) — the access token names its session (sid) and the second it was issued in (iat).
+        var sessionId = Guid.NewGuid();
+        var accessToken = _tokenService.GenerateTenantSessionAccessToken(
+            user, roles, permissions, settings.SessionTimeoutMinutes, sessionId, _clock.GetUtcNow());
         var refreshTokenStr = _tokenService.GenerateRefreshToken();
         var refreshTokenHash = _refreshTokenHasher.Hash(refreshTokenStr);
         var refreshExpiresAt = DateTime.UtcNow.AddDays(settings.RefreshTokenLifetimeDays);
@@ -115,16 +132,30 @@ public sealed class VerifyMfaCommandHandler : IRequestHandler<VerifyMfaCommand, 
             request.RequestIp,
             challenge.TenantId,
             TenantActorType,
-            request.UserAgent);
+            request.UserAgent,
+            sessionId);
         // BL-529 FIX3 — the session is bound to the password it was opened with (SessionPasswordBinding).
         SessionPasswordBinding.Bind(refreshToken, _refreshTokenHasher, user);
         await _refreshTokenRepository.CreateAsync(refreshToken, ct);
 
         // BL-529 — the same rule as the password sign-in: a reset that landed meanwhile revokes the token just written,
         // and only the sign-in's own fields are written (never the whole account, which could undo that reset).
-        if (!await IssuedSessionGuard.StillValidAsync(_userRepository, _refreshTokenRepository, user.Id, challenge.TenantId, user.PasswordHash, refreshTokenStr, ct))
+        // MOD-0360-FU02 DL-1 — and so does a switch-off, a deletion or a revocation record since the verification began.
+        await _probe.ReachedAsync(SessionRevocationProbePoint.IssuerBeforeGuard, challenge.TenantId, user.Id, ct);
+        var verdict = await IssuedSessionGuard.StillValidAsync(
+            _userRepository,
+            _refreshTokenRepository,
+            _tokenRevocations,
+            new TenantSessionIssue(user.Id, challenge.TenantId, sessionId, user.PasswordHash, refreshTokenStr, startedAtUtc),
+            ct);
+        if (verdict == IssuedSessionVerdict.PasswordChanged)
         {
             return Response<AuthResponse>.Fail("Invalid verification code.", [new ResponseError(AuthRefusalCodes.InvalidVerificationCode)], 401);
+        }
+
+        if (verdict != IssuedSessionVerdict.Valid)
+        {
+            return LoginCommandHandler.SessionEnded();
         }
 
         user.RecordLoginSuccess();

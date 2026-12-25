@@ -179,6 +179,12 @@ public static class DependencyInjection
             Application.Features.VisitEvidence.IOrganizationSeatReader,
             VisitEvidence.PlatformOrganizationSeatReader>();
 
+        // MOD-0149-FU02 (§3.5) - a read-all holder's company countries: the Platform seat above, then MDM
+        // GET api/legal-entities through the Gateway with the caller's token (fail closed: could not ask = 503).
+        services.AddHttpClient<
+            Application.Features.Account.Visibility.ICompanyCountryReader,
+            AccountVisibility.MdmCompanyCountryReader>();
+
         // WP-VW-W5 (K-N1 / K-N7) - the Platform internal event dispatch (directly to the Platform with the internal API key,
         // no user token: the scheduler sends without a request), the e-mail links, and the CRM notification scheduler
         // (Crm:Notifications:Enabled=false turns it off).

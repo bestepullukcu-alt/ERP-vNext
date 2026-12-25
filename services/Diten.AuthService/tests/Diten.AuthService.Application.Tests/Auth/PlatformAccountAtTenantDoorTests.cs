@@ -1,3 +1,4 @@
+using Diten.AuthService.Application.Features.SessionRevocation;
 using System.Collections.Concurrent;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
@@ -496,7 +497,8 @@ public sealed class PlatformAccountAtTenantDoorTests : IClassFixture<PlatformAcc
         var platform = NewUser(platform: true, actorType);
         var handler = new ForcedChangeTenantPasswordCommandHandler(
             new InMemoryUserRepository([platform]), null!, null!, null!, null!, null!, null!, null!, null!, null!, null!, null!, null!,
-            NullLogger<ForcedChangeTenantPasswordCommandHandler>.Instance);
+            NullLogger<ForcedChangeTenantPasswordCommandHandler>.Instance,
+            new InMemoryTokenRevocations(), NoSessionRevocationProbe.Instance, TimeProvider.System);
 
         var result = await handler.Handle(
             new ForcedChangeTenantPasswordCommand(platform.Id, BusinessAndPlatformTenant, Password, NewPassword, "127.0.0.1", null), CancellationToken.None);
@@ -1199,7 +1201,8 @@ public sealed class PlatformAccountAtTenantDoorTests : IClassFixture<PlatformAcc
         var lines = new ConcurrentQueue<LogLine>();
         var handler = new ForcedChangeTenantPasswordCommandHandler(
             new InMemoryUserRepository([platform]), null!, null!, null!, null!, null!, null!, null!, null!, null!, null!, null!, null!,
-            new LineSink<ForcedChangeTenantPasswordCommandHandler>(lines));
+            new LineSink<ForcedChangeTenantPasswordCommandHandler>(lines),
+            new InMemoryTokenRevocations(), NoSessionRevocationProbe.Instance, TimeProvider.System);
 
         var result = await handler.Handle(
             new ForcedChangeTenantPasswordCommand(platform.Id, BusinessAndPlatformTenant, Password, NewPassword, "127.0.0.1", null), CancellationToken.None);
@@ -1403,17 +1406,18 @@ public sealed class PlatformAccountAtTenantDoorTests : IClassFixture<PlatformAcc
             Assert.Equal(2, listJson.RootElement.GetProperty("data").GetProperty("summary").GetProperty("total").GetInt64()); // admin + the blank one
         }
 
+        // the tenant door signs it in (MOD-0360-FU02 DL-1: before the permission removal below — a sign-in within 5 s after a
+        // revocation record of the account is refused with AUTH_SESSION_ENDED by design, AC-46)
+        var signIn = await TenantLoginAsync(blankAccount.Email, Password, tenant);
+        Assert.Equal(HttpStatusCode.OK, signIn.Status);
+        Assert.True(signIn.HasToken);
+
         // counted as a holder, and its sessions end with a permission removal; the platform account's do not
         Assert.Equal(1, await RoleUserCountAsync(client, roleId));
         var revoke = await client.DeleteAsync($"api/roles/{roleId}/permissions/{permissionId}");
         Assert.True(revoke.StatusCode == HttpStatusCode.NoContent, $"{(int)revoke.StatusCode}: {await revoke.Content.ReadAsStringAsync()}");
         Assert.NotNull((await RefreshRowAsync(blankRow, tenant))!.RevokedAt);
         Assert.Null((await RefreshRowAsync(platformRow, tenant))!.RevokedAt);
-
-        // and the tenant door signs it in
-        var signIn = await TenantLoginAsync(blankAccount.Email, Password, tenant);
-        Assert.Equal(HttpStatusCode.OK, signIn.Status);
-        Assert.True(signIn.HasToken);
     }
 
     /// <summary>The two Mongo filters (and the role-holder lookup) are the in-memory rule, over real documents: for every kind of
@@ -1914,7 +1918,10 @@ public sealed class PlatformAccountAtTenantDoorTests : IClassFixture<PlatformAcc
                     _mint,
                     _mint,
                     new NoAudit(),
-                    NullLogger<VerifyMfaCommandHandler>.Instance)
+                    NullLogger<VerifyMfaCommandHandler>.Instance,
+                    new InMemoryTokenRevocations(),
+                    NoSessionRevocationProbe.Instance,
+                    TimeProvider.System)
                 .Handle(new VerifyMfaCommand("challenge", "123456", "127.0.0.1", null), CancellationToken.None);
     }
 
@@ -1934,6 +1941,8 @@ public sealed class PlatformAccountAtTenantDoorTests : IClassFixture<PlatformAcc
         public int RefreshRows { get; private set; }
 
         public string GenerateAccessToken(User user, IEnumerable<string> roles, IEnumerable<string> permissions, int expiresInMinutes) { TokensIssued++; return "access"; }
+        // MOD-0360-FU02 DL-1 — the tenant issuers mint through the sid/iat member now (mechanical: same token as above).
+        public string GenerateTenantSessionAccessToken(User user, IEnumerable<string> roles, IEnumerable<string> permissions, int expiresInMinutes, Guid sessionId, DateTimeOffset issuedAt) => GenerateAccessToken(user, roles, permissions, expiresInMinutes);
         public string GenerateAccessToken(User user, IEnumerable<string> roles, IEnumerable<string> permissions) { TokensIssued++; return "access"; }
         public string GenerateRefreshToken() => "refresh";
         public string GeneratePlatformAccessToken(Guid userId, string email, string? firstName, string? lastName, Guid tenantId, string actorType, IEnumerable<string> roles, IEnumerable<string> permissions, int expiresInMinutes, bool requiresPasswordChange) => throw new NotSupportedException();

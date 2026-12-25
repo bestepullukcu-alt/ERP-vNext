@@ -199,6 +199,24 @@
   <data name="Rule.pre_order_store_unavailable" xml:space="preserve">
     <value>Не удалось сохранить файл. Повторите чуть позже.</value>
   </data>
+  <data name="Rule.pre_order_picker_query_invalid" xml:space="preserve">
+    <value>Недопустимая страница или размер страницы.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_invalid" xml:space="preserve">
+    <value>Недопустимый ключ запроса.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_reused" xml:space="preserve">
+    <value>Этот ключ уже использован для другого запроса.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_in_progress" xml:space="preserve">
+    <value>Тот же запрос ещё обрабатывается. Повторите чуть позже.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_forbidden" xml:space="preserve">
+    <value>У вас нет прав отозвать этот предзаказ с согласования.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_not_possible" xml:space="preserve">
+    <value>Сейчас этот предзаказ нельзя отозвать с согласования.</value>
+  </data>
   <data name="Rule.pricing_request_invalid" xml:space="preserve">
     <value>Запрос недействителен.</value>
   </data>

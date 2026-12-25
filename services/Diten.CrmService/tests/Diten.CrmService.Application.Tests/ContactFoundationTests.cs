@@ -127,7 +127,7 @@ public sealed class ContactFoundationTests
         var c = new Contact { TenantId = TenantA, FirstName = "A", LastName = "B", DisplayName = "A B", ContactType = "doctor", Status = "active" };
         contacts.Items.Add(c);
 
-        var handler = new UpdateContactHandler(Tenant(TenantA), contacts, Valid(), new NoopAudit());
+        var handler = new UpdateContactHandler(Tenant(TenantA), contacts, Valid(), new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         var response = await handler.Handle(new UpdateContactCommand(c.Id, "Ali", "Veli", null, "pharmacist", "inactive", null, null, null, null, null, null), default);
 
         Assert.True(response.IsSuccessful);
@@ -142,12 +142,12 @@ public sealed class ContactFoundationTests
         var c = new Contact { TenantId = TenantA, FirstName = "Del", LastName = "Me", DisplayName = "Del Me", ContactType = "doctor", Status = "active" };
         contacts.Items.Add(c);
 
-        var del = await new DeleteContactHandler(Tenant(TenantA), contacts, new NoopAudit()).Handle(new DeleteContactCommand(c.Id), default);
+        var del = await new DeleteContactHandler(Tenant(TenantA), contacts, new NoopAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance).Handle(new DeleteContactCommand(c.Id), default);
         Assert.True(del.IsSuccessful);
         Assert.True(c.IsDeleted);
         Assert.NotNull(c.DeletedAt);
 
-        var read = await new GetContactByIdHandler(Tenant(TenantA), contacts, new FakeContactRefRepo()).Handle(new GetContactByIdQuery(c.Id), default);
+        var read = await new GetContactByIdHandler(Tenant(TenantA), contacts, new FakeContactRefRepo(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance).Handle(new GetContactByIdQuery(c.Id), default);
         Assert.False(read.IsSuccessful);
         Assert.Equal(404, read.StatusCode);
     }
@@ -159,7 +159,7 @@ public sealed class ContactFoundationTests
         var owned = new Contact { TenantId = TenantB, FirstName = "Other", LastName = "Tenant", DisplayName = "Other Tenant", ContactType = "doctor", Status = "active" };
         contacts.Items.Add(owned);
 
-        var response = await new GetContactByIdHandler(Tenant(TenantA), contacts, new FakeContactRefRepo()).Handle(new GetContactByIdQuery(owned.Id), default);
+        var response = await new GetContactByIdHandler(Tenant(TenantA), contacts, new FakeContactRefRepo(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance).Handle(new GetContactByIdQuery(owned.Id), default);
         Assert.False(response.IsSuccessful);
         Assert.Equal(404, response.StatusCode);
     }
@@ -173,7 +173,7 @@ public sealed class ContactFoundationTests
 
         var response = await new ListContactsHandler(
                 Tenant(TenantA), contacts, new FakeLinkRepo(),
-                new Territory.FakeAccountTerritoryAssignmentRepo(), new Territory.FakeTerritoryModelRepo())
+                new Territory.FakeAccountTerritoryAssignmentRepo(), new Territory.FakeTerritoryModelRepo(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance)
             .Handle(new ListContactsQuery(null, 1, 25), default);
         Assert.True(response.IsSuccessful);
         Assert.Single(response.Data!.Items);
@@ -185,7 +185,7 @@ public sealed class ContactFoundationTests
         => new(Tenant(tenant), contacts, new FakeContactRefRepo(), new FakeLinkRepo(), new FakeAccountRepo(),
             reader ?? new NullContactConsentPreferenceReader(),
             new Territory.FakeAccountTerritoryAssignmentRepo(), new Territory.FakeTerritoryModelRepo(),
-            NullLogger<GetContactOverviewHandler>.Instance);
+            NullLogger<GetContactOverviewHandler>.Instance, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
 
     [Fact]
     public async Task Overview_Has_Empty_LinkedAccounts_In_FU01()
