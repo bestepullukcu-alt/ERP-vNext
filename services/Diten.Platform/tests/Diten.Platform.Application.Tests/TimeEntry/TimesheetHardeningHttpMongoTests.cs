@@ -306,6 +306,125 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
         Assert.NotNull(week.WithdrawnAtUtc);
     }
 
+    // ── MOD-0024 §23 (D2) — the company's zone on the timesheet ──────────────────────────────────────────────────
+
+    /// <summary>Sunday 2027-01-10 22:30 UTC: Monday 01:30 in Istanbul, still Sunday 23:30 in Madrid.</summary>
+    private static readonly DateTimeOffset SundayNight = new(2027, 1, 10, 22, 30, 0, TimeSpan.Zero);
+
+    /// <summary>The person works for a Madrid company, the second person for an Istanbul one; the tenant is UTC.</summary>
+    private async Task SeedMadridAndIstanbulAsync()
+    {
+        var istanbulEntity = Guid.NewGuid();
+        var istanbulUnit = Guid.NewGuid();
+        await Collection<OrganizationUnit>(PlatformCollections.OrganizationUnits).InsertOneAsync(new OrganizationUnit
+        {
+            Id = istanbulUnit, TenantId = Tenant, Code = "U" + istanbulUnit.ToString("N")[..6], Name = "Istanbul",
+            LegalEntityId = istanbulEntity
+        });
+        await SeatAsync(SecondPerson, await SeedPositionInAsync(istanbulUnit));
+        await SetTenantZoneAsync("UTC");
+        await SeedCompanyZoneAsync(LegalEntity, "Europe/Madrid");
+        await SeedCompanyZoneAsync(istanbulEntity, "Europe/Istanbul");
+    }
+
+    private Task SeedCompanyZoneAsync(Guid legalEntity, string? zone)
+        => Collection<LegalEntityTimeSetting>(PlatformCollections.TimeEntryLegalEntitySettings).InsertOneAsync(
+            new LegalEntityTimeSetting { TenantId = Tenant, LegalEntityId = legalEntity, TimeZoneId = zone });
+
+    private async Task<(DateOnly LocalToday, string? Zone)> ReadTodayAsync(Guid person)
+    {
+        var week = await Host.GetAsync("/api/v1/time-entry/weeks/2027-W01", PersonToken(person: person));
+        Assert.True(week.Status == HttpStatusCode.OK, week.ToString());
+        return (DateOnly.Parse(week.Data.GetProperty("localToday").GetString()!, System.Globalization.CultureInfo.InvariantCulture),
+            week.Data.GetProperty("timeZoneId").GetString());
+    }
+
+    [Fact]
+    public async Task D2_1_at_one_instant_the_Istanbul_and_the_Madrid_employee_have_a_different_today()
+    {
+        await SeedMadridAndIstanbulAsync();
+        Host.Clock.UtcNow = SundayNight;
+
+        var madrid = await ReadTodayAsync(Person);
+        var istanbul = await ReadTodayAsync(SecondPerson);
+
+        Assert.Equal((new DateOnly(2027, 1, 11), "Europe/Istanbul"), istanbul);
+        Assert.Equal((new DateOnly(2027, 1, 10), "Europe/Madrid"), madrid);
+    }
+
+    [Fact]
+    public async Task D2_2_late_on_Sunday_UTC_Istanbul_is_in_the_new_ISO_week_and_Madrid_in_the_old_one()
+    {
+        await SeedMadridAndIstanbulAsync();
+        Host.Clock.UtcNow = SundayNight;
+
+        var madrid = await ReadTodayAsync(Person);
+        var istanbul = await ReadTodayAsync(SecondPerson);
+
+        Assert.Equal(2, System.Globalization.ISOWeek.GetWeekOfYear(istanbul.LocalToday.ToDateTime(TimeOnly.MinValue)));
+        Assert.Equal(1, System.Globalization.ISOWeek.GetWeekOfYear(madrid.LocalToday.ToDateTime(TimeOnly.MinValue)));
+    }
+
+    [Fact]
+    public async Task D2_5_no_seat_position_unit_row_or_value_and_the_tenant_question_take_the_tenants_zone()
+    {
+        // The tenant's zone is Europe/Istanbul; every case below has no company value to speak of.
+        async Task<Guid> PersonOfACompanyAsync(string? value = null, bool row = true)
+        {
+            var legalEntity = Guid.NewGuid();
+            var unit = Guid.NewGuid();
+            await Collection<OrganizationUnit>(PlatformCollections.OrganizationUnits).InsertOneAsync(new OrganizationUnit
+            {
+                Id = unit, TenantId = Tenant, Code = "U" + unit.ToString("N")[..6], Name = "D2-5",
+                LegalEntityId = legalEntity
+            });
+            var person = Guid.NewGuid();
+            await SeatAsync(person, await SeedPositionInAsync(unit));
+            if (row)
+            {
+                await SeedCompanyZoneAsync(legalEntity, value);
+            }
+
+            return person;
+        }
+
+        var seatWithoutPosition = Guid.NewGuid();
+        await SeatAsync(seatWithoutPosition, Guid.NewGuid());
+        var positionWithoutUnit = Guid.NewGuid();
+        await SeatAsync(positionWithoutUnit, await SeedPositionInAsync(Guid.NewGuid()));
+        var cases = new (string Case, Guid Person)[]
+        {
+            ("no seat", Guid.NewGuid()),
+            ("seat without a position", seatWithoutPosition),
+            ("position without a unit", positionWithoutUnit),
+            ("company without a row", await PersonOfACompanyAsync(row: false)),
+            ("row with no value", await PersonOfACompanyAsync(value: null)),
+            ("row with an empty value", await PersonOfACompanyAsync(value: "")),
+            ("row with a blank value", await PersonOfACompanyAsync(value: "   ")),
+            ("the tenant question", Guid.Empty)
+        };
+
+        var batched = await InTenantAsync(sp => sp.GetRequiredService<IWorkingHoursProvider>().GetWorkingWindowsForManyAsync(
+            cases.Select(c => new WorkingHoursRequest(c.Person, Monday, Monday)).ToList()));
+
+        foreach (var (name, person) in cases)
+        {
+            var single = await InTenantAsync(sp => sp.GetRequiredService<IWorkingHoursProvider>()
+                .GetWorkingWindowsAsync(person, Monday, Monday));
+            foreach (var result in new[] { single, batched[new WorkingHoursRequest(person, Monday, Monday)] })
+            {
+                Assert.Equal((name, "Europe/Istanbul", CompanyTimeZoneSource.TenantSetting), (name, result.TimeZoneId, result.ZoneSource));
+            }
+        }
+
+        // And the tenant's own source is carried: with no runtime setting it is the profile default.
+        await Collection<Tenant>(PlatformCollections.Tenants).UpdateOneAsync(
+            t => t.Id == Tenant, Builders<Tenant>.Update.Set(t => t.Settings.Timezone, ""));
+        var fromProfile = await InTenantAsync(sp => sp.GetRequiredService<IWorkingHoursProvider>()
+            .GetWorkingWindowsAsync(Guid.NewGuid(), Monday, Monday));
+        Assert.Equal(("Europe/Istanbul", CompanyTimeZoneSource.TenantDefault), (fromProfile.TimeZoneId, fromProfile.ZoneSource));
+    }
+
     // ── K4 (BL-484) — reads per page / per queue ─────────────────────────────────────────────────────────────────
 
     [Fact]
@@ -357,6 +476,9 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
         });
         var otherSeat = await SeedPositionInAsync(otherUnit);
         var ghostSeat = await SeedPositionInAsync(ghostUnit);
+        // §23 — two companies in two zones, neither of them the tenant's (Europe/Istanbul).
+        await SeedCompanyZoneAsync(LegalEntity, "Europe/Madrid");
+        await SeedCompanyZoneAsync(otherLegalEntity, "America/New_York");
 
         var primaryFirst = Person;                         // scenario: primary seat in Unit (LegalEntity)
         var secondaryStoredFirst = Guid.NewGuid();         // a secondary seat stored BEFORE the primary one
@@ -377,7 +499,21 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
             [noSeat] = "|",                                         // the country only
             [seatWithoutPosition] = "|",
             [positionWithoutUnit] = $"{ghostUnit}|",                // the unit id, no legal entity
-            [otherEntity] = $"{otherUnit}|{otherLegalEntity}"
+            [otherEntity] = $"{otherUnit}|{otherLegalEntity}",
+            [Guid.Empty] = "|"                                      // the question about the tenant itself
+        };
+
+        (string, CompanyTimeZoneSource) madrid = ("Europe/Madrid", CompanyTimeZoneSource.LegalEntity);
+        (string, CompanyTimeZoneSource) tenants = ("Europe/Istanbul", CompanyTimeZoneSource.TenantSetting);
+        var expectedZone = new Dictionary<Guid, (string, CompanyTimeZoneSource)>
+        {
+            [primaryFirst] = madrid,
+            [secondaryStoredFirst] = madrid,
+            [noSeat] = tenants,
+            [seatWithoutPosition] = tenants,
+            [positionWithoutUnit] = tenants,
+            [otherEntity] = ("America/New_York", CompanyTimeZoneSource.LegalEntity),
+            [Guid.Empty] = tenants
         };
 
         var requests = expectedScope.Keys
@@ -402,6 +538,12 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
             Assert.Equal(Render(single), Render(batched[request]));
         }
 
+        // §23 — each request carries its person's zone and source, the ranges with no days included.
+        foreach (var request in requests)
+        {
+            Assert.Equal(expectedZone[request.UserId], (batched[request].TimeZoneId, batched[request].ZoneSource));
+        }
+
         // And the single answer is the stated one for each leg — the comparison is not two wrongs agreeing.
         foreach (var (person, scope) in expectedScope)
         {
@@ -413,11 +555,11 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
         Assert.Empty(batched[requests[^2]].Days);
         Assert.Empty(batched[requests[^1]].Days);
 
-        // One read each, for six people.
+        // One read each, for seven people in two companies.
         foreach (var collection in new[]
                  {
                      PlatformCollections.Tenants, PlatformCollections.PositionAssignments, PlatformCollections.Positions,
-                     PlatformCollections.OrganizationUnits
+                     PlatformCollections.OrganizationUnits, PlatformCollections.TimeEntryLegalEntitySettings
                  })
         {
             Assert.True(reads.GetValueOrDefault(collection) == 1, $"{collection}: {reads.GetValueOrDefault(collection)} reads");
@@ -731,9 +873,9 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
     private static string Describe(IReadOnlyDictionary<string, int> reads)
         => string.Join(", ", reads.OrderBy(r => r.Key, StringComparer.Ordinal).Select(r => $"{r.Key}={r.Value}"));
 
-    /// <summary>The whole answer as one comparable string: the zone and every field of every day.</summary>
+    /// <summary>The whole answer as one comparable string: the zone, where it came from, and every field of every day.</summary>
     private static string Render(WorkingHoursResult result)
-        => JsonSerializer.Serialize(new { zone = result.TimeZone.Id, days = result.Days });
+        => JsonSerializer.Serialize(new { zone = result.TimeZone.Id, source = result.ZoneSource.ToString(), days = result.Days });
 }
 
 /// <summary>What the next <c>CancelAsync</c> answers (K3). One shot: it resets itself.</summary>
