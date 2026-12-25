@@ -286,3 +286,8 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
 4. **EES'e takılma notu** (sahip hatırlattı, 25 Aralık): `employee-lessons-for-ees-2026-12-24.md` yeni bir takılma yaşandıkça güncellenir; işler bitince verilir.
 5. **Takvim tasarımında sorun var** (sahip, 25 Aralık: "sonra bakarız, sen boşken"). Hangi takvim ekranı ve hangi sorun olduğu söylenmedi. Hatlar beklerken sahibe
    sorulur ya da ekran görüntüsü istenir.
+6. **İkinci onay geldi** (25 Aralık, sahip aktardı): "MOD-0251 c6cfa1f8 onaylıyorum". Onay satırı `a2fc4d719`; işçi dalı `feature/hcm/mod-0251-dl1-r1`.
+7. **Windows** (25 Aralık, o bilgisayarın raporu): i9-12900, 31,7 GB bellek, C: 324 GB boş; WSL yoktu. Sahip kurulumu onayladı, sürüyor.
+8. **Windows'taki eski sohbetler** (sahip ekran görüntüsü, 25 Aralık): İzin ve devamsızlık (4 dal), Çalışan kaydı (2), Toplantılar (2). GitHub'a gitmemiş iş kalıp
+   kalmadığı bilinmiyor; salt okunur döküm istendi. Döküm gelene dek o klasörler silinmez.
+9. Sahibin izlediği plan sayfası: `four-modules-plan-tracker.html`; her aşamada güncellenir.
