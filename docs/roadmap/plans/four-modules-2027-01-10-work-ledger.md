@@ -323,3 +323,4 @@ Toplantı ajan saati: A 43,5–70 (inceleyen 47–74,5), paket işiyle 49,5–82
     Kalan iş tahmini 11–22 saat; planda S28 için 18 saat vardı. **Saat kazancı kesin değil**; üç hat senaryosundaki 6–10 saat varsayımı bu aralığın altında kalır.
     Yayın kapısı: canlıda mükerrer taşınmış gündem satırı varsa servis açılmaz; önce sayım gerekir, sayım sahibin ayrı iznine bağlıdır.
 23. **Üçüncü hat** (İzin, deneme verisiyle, 29 Aralık) sahibe soruldu; yanıt bekleniyor.
+24. **İzin paketi sürüm 16 (`3f9a2275…`) bağımsız incelemede UYGUN** (25 Aralık). Sahibin ve ikinci kişinin «onayla»sı bekleniyor; ikinci onay yalnız kendi yazısıyla sayılır. DL-4 ayrıca MOD-0024 iznini bekler.
