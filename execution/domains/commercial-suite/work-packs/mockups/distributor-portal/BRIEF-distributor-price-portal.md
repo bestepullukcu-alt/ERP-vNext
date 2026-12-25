@@ -45,7 +45,7 @@ bitiş tarihi (isteğe bağlı), not (isteğe bağlı; yalnız distribütör gö
 **Para birimi:** distribütör listeden seçer. Hazır gelen değer son listesinin para birimidir, yoksa ülkesininki; ikisi de yoksa alan boştur.
 Bir listede tek para birimi olur.
 
-**Satır:** ürün kodu (bizim ürün kodumuz), ürün adı (koddan kendiliğinden gelir), depo fiyatı, eczacı alış fiyatı, halka satış fiyatı, KDV %.
+**Satır:** ürün kodu (bizim ürün kodumuz), distribütörün kendi ürün kodu (isteğe bağlı; yalnız Excel'den gelir, ekranda salt okunur), ürün adı (koddan kendiliğinden gelir), depo fiyatı, eczacı alış fiyatı, halka satış fiyatı, KDV %.
 Üç fiyattan en az biri zorunlu, yazılan fiyat sıfırdan büyük. En çok 2.000 satır.
 
 **Durumlar:** Taslak · Onayınızı bekliyor · Yürürlükte · İleri tarihli · Süresi doldu, kullanılıyor · Eski · Geri alındı.
@@ -68,6 +68,9 @@ Bir listede tek para birimi olur.
 - Şablon indir (son listenizle dolu ya da boş) → dosya seç → okuma sonucu.
 - Hatalı satırlar satır numarası ve düz bir açıklamayla: "Satır 14: PRD-0098 kodlu ürün bulunamadı."
 - Dosyadaki para birimi listeninkinden farklıysa hata: "Satır 8: para birimi USD, listeniz AZN."
+- Dosyada isteğe bağlı "Sizin ürün kodunuz" sütunu. Bir kez iki kod birlikte yazılıp liste yayımlanınca eşleşme hatırlanır; sonraki dosyada
+  yalnız distribütörün kodu yeter. Tanınmayan kod: "Satır 9: XF-300 kodunuz tanınmadı. Bizim ürün kodumuzu da yazın."
+- Formül taşıyan hücre alınmaz: "D14 hücresinde formül var. Yerine değeri yazın."
 - Hataları ekranda düzeltme ya da dosyayı yeniden yükleme.
 
 ### D — Denetim ve yayım onayı
@@ -104,6 +107,16 @@ Bir listede tek para birimi olur.
   %50'dir. Yayımı durdurmaz." Örnek: 100 seçilirse fiyat iki katını aşınca ya da yarısının altına inince uyarı çıkar.
 - Hâller: hiç değiştirilmemiş (50), kaydedildi, sınır dışı değer ("5 ile 100 arasında bir tam sayı yazın"), başka kullanıcı aynı anda değiştirdi.
 
+### I — Ortak giriş (taslak; kurallar Auth sahibinin onayını bekliyor)
+- Tedarikçi, distribütör ve müşteri portalları **aynı giriş tasarımını** kullanır; yalnız başlık ve karşılama metni değişir.
+- **I1 Giriş:** e-posta, şifre, "Devam et". Hata hep aynıdır: "E-posta ya da şifre yanlış." Hesabın var olup olmadığı ya da kilitli olduğu
+  söylenmez. Şifresini unutana: "Şirketteki ilgili kişiden yeni davet isteyin."
+- **I2 E-posta kodu:** her girişte zorunlu, 6 hane; yeniden gönder (geri sayımlı); yanlış kod; süresi dolmuş kod.
+- **I3 Şirket seçimi:** kişi birden çok şirketimizle çalışıyorsa giriş sonrası biri seçilir. Tek ise ekran hiç çıkmaz.
+- **I4 Davetle ilk şifre:** davet bağlantısından gelir; yeni şifre ve tekrarı; süresi dolmuş ya da kullanılmış bağlantı hâli.
+- **I5 Oturum doldu:** en çok 8 saat sonra yeniden giriş. Kaydedilmemiş fiyat girişi varsa kaybolacağı önceden, 10 dakika kala söylenir.
+- **I6 Müşteri çeşidi:** şifresiz; yalnız e-posta ve kod. Telefonda çizilir.
+
 ### Her ekran için ayrıca
 Boş hâl (ilk giriş, hiç liste yok: "İlk listenizi oluşturun" ve ürün kodları dolu Excel şablonunu indirme), yükleniyor, hata, yetkisi kaldırılmış hesap, 2.000 satırlık uzun liste.
 
@@ -118,7 +131,8 @@ Boş hâl (ilk giriş, hiç liste yok: "İlk listenizi oluşturun" ve ürün kod
 
 - İskonto ve mal fazlası kuralları, iskontonun maliyetini kimin üstlendiği, siparişler, eczane ve temsilci adları, başka distribütörler:
   distribütör bunları **görmez**.
-- Giriş, şifre belirleme ve kullanıcı daveti ekranları (ayrı iş). Yalnız üst çubuktaki kullanıcı menüsü.
+- Ana distribütör – alt distribütör ilişkisi: ikisi de ayrı hesaptır ve birbirinin listesini görmez. Hiçbir metin ötekinin varlığını söylemez.
+- Yapay zekâ ajanının girişi: ekranı yoktur, ayrı bağlantıyla çalışır.
 - Bizim ekibin iç ekranları.
 
 ## Seçenekli gösterilebilecek açık konular
@@ -128,4 +142,4 @@ Boş hâl (ilk giriş, hiç liste yok: "İlk listenizi oluşturun" ve ürün kod
 ## Teslim
 
 Tek HTML dosyası ya da ekran başına bir HTML; açık ve koyu tema; masaüstü 1440 px, ana ekran ve onay ekranı için ayrıca 390 px.
-Ekran adları yukarıdaki harflerle (A…H) eşleşsin.
+Ekran adları yukarıdaki harflerle (A…I) eşleşsin.

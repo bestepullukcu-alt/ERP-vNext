@@ -3,7 +3,7 @@ status: kayıt — sahip sözüyle kapananlar ile sahip teyidi bekleyenler ayrı
 opened: 2026-12-25
 module: MOD-0156, MOD-0168
 work_package: MOD-0156-FU03 (kuralda varış ülkesi ve distribütör), MOD-0156-FU04 (distribütör fiyat listeleri), MOD-0156-FU05 (distribütörün kendi girişi), MOD-0168-FU02 (satan taraf distribütör) — taslak paketler `execution/domains/commercial-suite/module-packs/` altında
-decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek, S-U, K-DF-8, K-DF-4, S-W, S-X, S-Y, S-Z, S-AA (sahip, 2026-12-25); K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-5, K-DF-7, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek, S-V (sahip teyidi bekliyor)
+decision_ids: K-HU-1, K-HU-4, K-DF-1, K-DF-3, K-DS-2, K-DS-3, K-DS-4, Y-1, Y-2, Y-4, Y-5, Y-6, Y-7, FU05-ONAY, Y-3, K-DF-3 ek, K-DF-6, S-A, S-E, S-H, S-I, S-K, S-L, S-M, S-N, S-O, S-I ek, S-Q, S-R, S-T, Y-8, Y-9, Y-10, Y-7 ek, S-L ek, S-T ek, S-U, K-DF-8, K-DF-4, S-W, S-X, S-Y, S-Z, S-AA, S-AA ek, K-HU-2, K-HU-3, K-HU-5, K-DF-2, K-DF-5, K-DF-7, S-V, K-DS-1, K-DS-5, Y-8 ek, Y-10 ek (sahip, 2026-12-25)
 ---
 
 # RC-4 ve RC-5 — distribütör fiyatı, satan taraf ve iskonto kuralı: ortak karar kaydı (2026-12-25)
@@ -139,26 +139,28 @@ Stok hareketleri RC-4 / RC-5 kapsamında **değildir**; ayrı iş olarak ele al�
 Stok takibi ve satış Excel'i (sahip: «iş planımızda bunlar yoksa bunları da ekleyelim», «logicleri tam almamıza gerek yok … bunları da sonrasında yapacağız»)
 iş planına RC-8 ve RC-10 olarak yazıldı; bu paketlerin kapsamına girmez.
 
+### Onuncu tur
+
+CT sekiz maddeyi düz sözle sordu; sahip her maddeyi aynen yazıp sonuna «tamam» dedi (2026-12-25).
+
+| Kimlik | Soru | Sahip sözü | Pakette |
+|---|---|---|---|
+| S-V | "Depo başka distribütöre geçerse, eskisinin o depo için girdiği fiyatlar artık kullanılmaz." | «tamam» | FU04 DL-2 |
+| K-HU-2 | "Siparişin ülkesi: Eczanenin ülkesi sayılır." | «tamam» | FU03 DL-2 |
+| K-HU-3, Y-8 ek | "Eczanenin ülkesi yazılmamışsa: Ülkeye özel iskonto kuralı varken sipariş yönetici onayına gider." | «tamam» | FU03 DL-2, 0168-FU02 DL-3 |
+| K-DF-2 | "Fiyat listesi: Hem depo hem distribütör için ayrı ayrı girilebilir. Bir siparişte tek liste kullanılır." | «tamam» | FU04 DL-2 |
+| K-DF-5 | "Distribütör hangi şirketimizle çalışıyor: Yayımlanan fiyat listesinden anlaşılır, ayrıca girilmez." | «tamam» | FU04 DL-1 |
+| K-DS-1 | "Distribütör fiyatıyla sipariş: Bir ayar olur ve kapalı başlar. Fiyatlar girilince siz açarsınız." | «tamam» | 0168-FU02 DL-2 |
+| Y-10 ek | "İskontonun maliyeti: Eski kurallarda ve distribütörsüz siparişte bizim şirkete yazılır. Seçim hem iskontoyu hem bedava malı kapsar." | «tamam» | FU03 DL-1, DL-3 |
+| K-HU-5, K-DF-7, K-DS-5 | "Kural, fiyat ve sipariş ekranlarına yalnız birkaç alan ekleneceği için yeni mockup yapılmaz. Distribütör portalı hariç, onun mockup'ı yapılacak." | «tamam» | FU03 DL-4, FU04 DL-4, 0168-FU02 DL-6 |
+| S-AA ek | "Ajan girişi: dış satış temsilcisi mi, yapay zekâ ajanı mı?" | «Claude gibi bir yapay zekâ ajanını mı kastettin? bunu kastettim» | FU05 DL-5 (yalnız ortak tasarım; ajanın kendi girişi MOD-0024-FU01) |
+
+Dört paketin 6. revizyonu bu maddeleri hâlâ "teyit bekliyor" diye yazar. Metin, süren ikinci tur incelemenin bulgularıyla birlikte düzeltilir;
+kural değişmediği için dilimler değişmez.
+
 ## Sahip teyidi bekleyenler
 
-Sahip bu maddeleri yanıtlamadı. **Bunlar sahip sözü değildir**; paketler öneriyle yazıldı, yanıt değişirse yalnız gösterilen dilim değişir.
-
-| Kimlik | Öneri (pakette yazılı) | Öneren | Dilim |
-|---|---|---|---|
-| K-HU-2 | Siparişin varış ülkesi eczanenin ülkesidir | CT | FU03 DL-2 |
-| K-HU-3 | Eczanenin ülkesi yoksa ve daha özgül bir ülke kuralı varsa yumuşak bulgu yazılır, sipariş yönetici onayına gider | CT | FU03 DL-2 |
-| K-HU-5 | Kural ekranına alan eklenir, mockup yok | CT | FU03 DL-4 |
-| K-DF-2 | Depo ve distribütör listesi ayrı ayrı girilebilir; seçilen liste bütün satırlara uygulanır | CT | FU04 DL-2 |
-| K-DF-5 | Distribütörün hangi şirketimizle çalıştığını yayımlı liste söyler; Program T profili gelince oraya taşınır | CT | FU04 DL-1 |
-| K-DF-7 | Fiyat ekranlarına alan eklenir, mockup yok | CT | FU04 DL-4 |
-| S-V | Depo başka distribütöre geçince siparişte eski distribütörün o depo için girdiği liste kullanılmaz | CT | FU04 DL-2 |
-| K-DS-1 | Distribütör listesiyle fiyatlama kiracı ayarıdır, kapalı başlar | CT | 0168-FU02 DL-2 |
-| K-DS-5 | Ön sipariş formuna alan ve bir ayar eklenir, mockup yok | CT | 0168-FU02 DL-6 |
-| Y-8 ek | Ülkesi yazılmamış eczaneye açılan sipariş K-HU-3 ile yönetici onayına gider | paket yazarı | 0168-FU02 DL-3 |
-| Y-10 ek | Alanı olmayan eski kural ve distribütörsüz sipariş `own-company` sayılır; tek seçim hem iskontoyu hem bedava malı kapsar | paket yazarı | FU03 DL-1, DL-3 |
-
-MOD-0156-FU05'in öteki açık soruları o paketin §18'indedir: portal adresi (S-D) sahibin ve Ali'nin; S-B, S-C, S-J ve S-P Ali'nindir. S-F ve
-S-G, FU05-ONAY ile düştü.
+Bu kayıttaki maddelerden sahip teyidi bekleyen kalmadı. MOD-0156-FU05'in portal adresi (S-D) sahibin ve Ali'nin; S-B, S-C, S-J ve S-P Ali'nindir.
 
 ## Dilim sırası — tek tablo, iki hat
 
