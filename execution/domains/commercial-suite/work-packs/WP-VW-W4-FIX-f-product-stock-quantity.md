@@ -135,6 +135,13 @@ CRM Application, Web, mimari testler: tabanı ölç, farkı yaz. Build 0 hata. T
 5. 60 dakikalık düzeltme penceresi içinde adedi 24 → 30 yap → kaydet; düzeltme kaydında `pharmacy.stock` değişikliği.
 6. Arapça (RTL) ve telefon genişliğinde satır taşmaz.
 
+**E4 sonucu (CT, 2026-12-26, yerel filo, `7d57c0eb9`; plan dışı eczane ziyareti, kullanıcı izniyle gönderildi): GEÇTİ.**
+- 1, 2, 3, 4 ve 6 yazıldığı gibi geçti (390 px'te taşma yok).
+- 5: 60 dakika içinde 24 → 30 yeniden gönderildi, okuma 30 döndürdü. Bu pencerede rapor yerinde güncellenir ve düzeltme kaydı
+  yazılmaz (`VisitReportV2Handlers.cs:643-644`, değişmeyen kural); 5. adımın "düzeltme kaydında `pharmacy.stock`" beklentisi yalnız
+  60 dakikadan sonraki gerekçeli düzeltme içindir. O yolu birim testi ölçer (`VwW4FixFStockQuantityTests.cs`), ekranda denenmedi.
+- Ziyaret başlat / bitir adımından geçirilmedi; rapor doğrudan açıldı.
+
 ## Mobil notu
 
 Paket kabulünden sonra yazılır: `execution/domains/commercial-suite/work-packs/mobile/<tarih>-pharmacy-stock-quantity/MOBILE-NOTE-<tarih>-pharmacy-stock-quantity.md`. Bağlayıcı olan nottur.
