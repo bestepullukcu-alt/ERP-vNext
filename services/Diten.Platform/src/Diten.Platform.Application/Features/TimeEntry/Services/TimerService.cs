@@ -30,6 +30,15 @@ public enum TimerPendingClose
     SwitchedOff = 3
 }
 
+/// <summary>May the person START a timer now? Only the start and the undo ask this way: a seat or switch read that
+/// failed is <see cref="Unreadable"/> (503), never <see cref="Off"/> (DL-11).</summary>
+public enum TimerStartGate
+{
+    Off = 0,
+    On = 1,
+    Unreadable = 2
+}
+
 /// <summary>A running segment that must close, why, and where it ends: its local midnight, the invalidating transition,
 /// or the moment its legal entity's switch went off (never before it started).</summary>
 public sealed record PendingTimerClose(TimerSegment? Segment, TimerPendingClose Kind, DateTimeOffset StopAtUtc)
@@ -42,6 +51,9 @@ public interface ITimerService
     /// <summary>D12 — is the timer switched on for the person's legal entity? No primary seat, no legal entity, no switch
     /// row: off.</summary>
     Task<bool> IsEnabledForAsync(Guid userId, CancellationToken ct = default);
+
+    /// <summary>The same question for a start or an undo, which answers a failed read instead of throwing it.</summary>
+    Task<TimerStartGate> StartGateAsync(Guid userId, CancellationToken ct = default);
 
     /// <summary>Starts the person's timer on a target, switching any other running segment (D2). Checks nothing about the
     /// target — the caller has (the control command checks holder + lifecycle; the hook knows them from the transition).</summary>
@@ -116,6 +128,19 @@ public sealed class TimerService : ITimerService
             : null;
     }
 
+    public async Task<TimerStartGate> StartGateAsync(Guid userId, CancellationToken ct = default)
+    {
+        try
+        {
+            return await IsEnabledForAsync(userId, ct) ? TimerStartGate.On : TimerStartGate.Off;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _logger.LogWarning(ex, "time-entry.timer.switch_unreadable; no timer is started.");
+            return TimerStartGate.Unreadable;
+        }
+    }
+
     public async Task<TimerStartOutcome> StartAsync(
         Guid userId, TimerTarget target, TimerStartSource source, Guid? startTransitionId, CancellationToken ct = default)
     {
@@ -126,6 +151,14 @@ public sealed class TimerService : ITimerService
             return new TimerStartOutcome(await _segments.GetRunningAsync(userId, ct), null, null, false);
         }
 
+        // DL-11 — the zone is read BEFORE anything is closed: when it cannot be read, the running timer stays running.
+        var askedAt = DateOnly.FromDateTime(_clock.GetUtcNow().UtcDateTime);
+        var hours = await _workingHours.GetWorkingWindowsAsync(userId, askedAt.AddDays(-1), askedAt.AddDays(1), ct);
+        if (hours.ZoneSource == CompanyTimeZoneSource.Unreadable)
+        {
+            return TimerStartOutcome.Refused(TimeEntryReasonCodes.LocalDayUnavailable);
+        }
+
         Guid? stopped = null;
         Guid? switchedFrom = null;
         for (var attempt = 0; attempt < MaxStartAttempts; attempt++)
@@ -134,7 +167,18 @@ public sealed class TimerService : ITimerService
             var running = await _segments.GetRunningAsync(userId, ct);
             if (running is not null)
             {
-                var pending = await PendingCloseAsync(userId, ct);
+                PendingTimerClose pending;
+                try
+                {
+                    // The seat and the switch are read a second time here; a start says so, it does not fail on it.
+                    pending = await PendingCloseAsync(userId, token => SwitchForStartAsync(userId, token), ct);
+                }
+                catch (SwitchUnreadableException ex)
+                {
+                    _logger.LogWarning(ex.InnerException, "time-entry.timer.switch_unreadable; no timer is started.");
+                    return TimerStartOutcome.Refused(TimeEntryReasonCodes.LocalDayUnavailable);
+                }
+
                 if (pending.Segment?.Id == running.Id && pending.Kind != TimerPendingClose.None)
                 {
                     // The run had already ended — at its midnight, when its task left the person, or when the switch
@@ -155,8 +199,6 @@ public sealed class TimerService : ITimerService
                 }
             }
 
-            var hours = await _workingHours.GetWorkingWindowsAsync(userId, DateOnly.FromDateTime(now.UtcDateTime).AddDays(-1),
-                DateOnly.FromDateTime(now.UtcDateTime).AddDays(1), ct);
             var localDate = hours.LocalDateOf(now);
             // A switch the person may undo: the token lives on the NEW segment, pointing at the one it stopped. An undo
             // itself cannot be undone.
@@ -240,7 +282,26 @@ public sealed class TimerService : ITimerService
         return true;
     }
 
-    public async Task<PendingTimerClose> PendingCloseAsync(Guid userId, CancellationToken ct = default)
+    private async Task<LegalEntityTimeSetting?> SwitchForStartAsync(Guid userId, CancellationToken ct)
+    {
+        try
+        {
+            return await SwitchOfAsync(userId, ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            throw new SwitchUnreadableException(ex);
+        }
+    }
+
+    /// <summary>The seat or the switch could not be read while a start was looking at the running segment.</summary>
+    private sealed class SwitchUnreadableException(Exception inner) : Exception("The timer switch could not be read.", inner);
+
+    public Task<PendingTimerClose> PendingCloseAsync(Guid userId, CancellationToken ct = default)
+        => PendingCloseAsync(userId, token => SwitchOfAsync(userId, token), ct);
+
+    private async Task<PendingTimerClose> PendingCloseAsync(
+        Guid userId, Func<CancellationToken, Task<LegalEntityTimeSetting?>> readSwitch, CancellationToken ct)
     {
         var now = _clock.GetUtcNow();
         var running = await _segments.GetRunningAsync(userId, ct);
@@ -265,7 +326,7 @@ public sealed class TimerService : ITimerService
             }
         }
 
-        var @switch = await SwitchOfAsync(userId, ct);
+        var @switch = await readSwitch(ct);
         if (@switch?.TimerEnabled != true)
         {
             // D12 — closed at the moment the switch went off (§13); with no row at all (or no legal entity), now.
@@ -300,7 +361,8 @@ public sealed class TimerService : ITimerService
         _ => TimerStopReason.Reconcile
     };
 
-    /// <summary>The zone the segment was started in (R3: the tenant's); UTC if it can no longer be resolved.</summary>
+    /// <summary>The zone the segment was started in — the person's time zone at that start (DL-11); UTC if it can no
+    /// longer be resolved.</summary>
     public static TimeZoneInfo Zone(TimerSegment segment)
     {
         try

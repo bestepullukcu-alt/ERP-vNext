@@ -49,6 +49,10 @@ public sealed class RequestTimesheetCorrectionHandler
 
         var userId = _currentUser.UserId;
         var context = await _reader.LoadAsync(userId, monday, ct);
+        if (context.LocalDayUnreadable)
+        {
+            return Fail(TimesheetRules.LocalDayUnavailableMessage, 503, TimeEntryReasonCodes.LocalDayUnavailable, request);
+        }
 
         if (context.Open is not null)
         {
