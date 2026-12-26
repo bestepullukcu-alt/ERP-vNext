@@ -22,7 +22,7 @@ sources:
 | 2 | Uzaktan ziyaret | `location.status = "remote"` değerini tanıyan **asgari / zorunlu mobil sürüm** numarası — FU09'un CRM dağıtımından ÖNCE yayımlanır | FU09 madde 2 |
 | 3 | Kampanya / segment / şablon ve sıklık politikası alanları | (a) Android, (b) iOS bu alanlar yanıtta hiç yokken ayrıştırma hatası verir mi; (c) `?campaignId=` gönderiliyor mu; (d) `frequency` içindeki politika adı, kodu ya da gerekçesi ekranda gösteriliyor mu. Cevap "hata verir" ise asgari sürüm FU10'un CRM dağıtımından ÖNCE | FU10 madde 5–6 |
 | 4 | Doküman eşitleme | Oturumun ilk eşitlemesinin tam liste olması, sayfalı tam eşitlemede silme adayının tekil okumayla teyidi ve DOC-8 kuralının uygulanması | FU06 §11.4 |
-| 5 | Ziyaret türü değişimi | `capture` ve `finish` gövdesinde `kind` gönderiliyor mu; gönderiliyorsa temsilci başladıktan sonra türü değiştirebiliyor mu (kurallar: sahip kararları, 2026-12-25 ve 2026-12-26). **Mobil ekibin yanıtı (2026-12-26; koddan okundu, canlıda denenmedi):** iki uygulama da ikisinde gönderiyor; değer ziyaretin kayıttaki türü, sabit değil; temsilci ziyaret sürerken türü ekrandan değiştirebiliyor. **Kalan:** bu seçimi kurala uyduran asgari sürümün numarası — FU09'un CRM dağıtımından ÖNCE yayımlanır | FU09 madde 10 |
+| 5 | Ziyaret türü değişimi | Ziyaret başladıktan sonra "yüz yüze / uzaktan" seçimi iki uygulamada da kapanır (sahip kararı, 2026-12-26). `kind` sorusu yanıtlandı (2026-12-26; koddan okundu, canlıda denenmedi): iki uygulama `capture` ve `finish`'te ziyaretin kayıttaki türünü gönderiyor. **Kalan:** seçimi kapatan asgari sürümün numarası — FU09'un CRM dağıtımından ÖNCE yayımlanır | FU09 madde 10 |
 | 6 | Raporda ziyaret türü | `general.visitKindCode` bugün nereden geliyor: ön doldurmadan mı, temsilcinin seçiminden mi, sabit mi. Gerekirse `allowedVisitKinds`'a uyan asgari sürüm — FU09'un CRM dağıtımından ÖNCE | FU09 madde 11 |
 
 ## 1. Doküman erişimi ve katalog — MOD-0162-FU06 (Faz B)
@@ -120,15 +120,19 @@ Mobil ekibe yazılı iletilecek sözleşme (DL-2 kabulünden sonra; metni bu bö
    `.settings.manage` olmayana adresler `***@alan.com` gelir.
 9. **Hata dizisi.** Kodu konumundan değil biçiminden tanıyın (`^[a-z0-9_]+$`); bu uçlarda sıra `[mesaj, kod]`.
    Tanımadığınız yeni kodu genel hata olarak gösterin.
-10. **Ziyaret başladıktan sonra tür değişimi (sahip kararları, 2026-12-25 ve 2026-12-26).** **Sizden istenen (yanıt CRM
-   dağıtımının önkoşuludur):** iki uygulama `capture` (`PUT …/visit-execution/{id}/capture`) ve `finish` gövdesinde `kind`
-   gönderiyor mu; gönderiyorsa sabit bir değer mi (ör. her zaman `in_person`), yoksa kayıttaki tür mü; temsilci başladıktan
-   sonra türü değiştirebiliyor mu? FU09 ile `kind` göndermemek ya da kayıttakini göndermek her zaman geçerlidir. Planın türü
-   `remoteAllowedVisitTypes`'ta değilken `remote`'a geçiş `409 visit_remote_not_allowed`; **uzaktan başlatılmış** ziyareti
-   (`location.status = "remote"`) `in_person` yapmak `409 visit_kind_change_not_allowed` alır ve o istekteki süre, işaret ve
-   notlar yazılmaz. Yüz yüze başlayıp `remote`'a alınan ziyaret `in_person`'a dönebilir. Sabit `in_person` gönderen sürüm
-   uzaktan başlayan ziyareti bitiremez ve raporlayamaz: öyleyse kayıttaki türü gönderen ya da `kind` göndermeyen sürüm,
-   madde 2'deki asgari sürümün parçasıdır. 409 alınca türü kayıttakine çevirip aynı isteği yeniden gönderin.
+10. **Ziyaret başladıktan sonra tür değişmez (sahip kararları, 2026-12-25 ve 2026-12-26).** Yanıtınız alındı (2026-12-26): iki
+   uygulama `capture` ve `finish`'te `kind`'ı gönderiyor, değer ziyaretin kayıttaki türü, temsilci türü ziyaret sürerken
+   değiştirebiliyor. **Sizden istenen (CRM dağıtımının önkoşuludur):** ziyaret başladıktan sonra "yüz yüze / uzaktan" seçimini iki
+   uygulamada da kapatın; tür yalnız başlatırken seçilir. Seçimi kapatan sürüm madde 2'deki asgari sürümün parçasıdır; numarasını
+   bildirin. `kind`'ı kayıttaki değerle gönderin ya da hiç göndermeyin; ikisi de her zaman geçerlidir.
+   **Sorularınızın yanıtı.** (1) Sunucu farklı her `kind`'ı reddetmez, iki durumu reddeder: planın türü `remoteAllowedVisitTypes`'ta
+   değilken `remote`'a geçiş `409 visit_remote_not_allowed`; **uzaktan başlatılmış** ziyareti (`location.status = "remote"`)
+   `in_person` yapmak `409 visit_kind_change_not_allowed`. (2) Kodlar bunlardır; rette o istekteki süre, işaret ve notlar yazılmaz,
+   türü kayıttakine çevirip aynı isteği yeniden gönderin. Yüz yüze başlayıp `remote`'a alınmış ziyaretin `in_person`'a dönüşü kabul
+   edilir; bu yol yalnız eski sürümler ve eski kayıtlar için durur.
+   **`kind` hep dolu gelir.** Yürütmeyi döndüren beş yanıtta (`start`, `capture`, `finish`, `signature`, `by-plan`) değer
+   `in_person` ya da `remote`'tur, eski kayıtlarda da. Ziyaret başlamamışsa `by-plan` `data: null` döner. Yine de `kind`
+   okuyamazsanız `in_person` varsaymayın, alanı göndermeyin.
 11. **Raporda ziyaret türü (sahip kararı, 2026-12-26).** `general.visitKindCode` gerçek ziyaretle aynı olmak zorundadır: yürütme
    kaydı varsa kayıttaki `kind`; yoksa `in_person` her zaman, `remote` yalnız planın türü `remoteAllowedVisitTypes`'ta ise.
    Taslak (`PUT …/v2/draft`), gönderme (`POST …/v2/submit`) ve düzeltme (`POST …/{id}/amend`) uymayan türde
@@ -138,6 +142,11 @@ Mobil ekibe yazılı iletilecek sözleşme (DL-2 kabulünden sonra; metni bu bö
    düzeltirken `allowedVisitKinds`'taki türü gönderin. **Sizden istenen (yanıt CRM dağıtımının önkoşuludur):** raporda
    `visitKindCode` bugün nereden geliyor — ön doldurmadan mı, temsilcinin seçiminden mi, sabit mi? Gerekirse bu davranış da
    asgari sürüme girer.
+12. **Başlamış ziyaretin onayı ve arşivi (sahip kararı, 2026-12-26).** Başlatılmış ya da bitirilmiş ziyaret için
+   `POST api/crm/planned-visits/{id}/confirm` ve `POST …/{id}/archive` `409 planned_visit_execution_started` döner, hiçbir şey
+   yazılmaz (iptal bugün de `409 visit_execution_started` döner). Bu ziyaretlerde onay ve arşiv düğmelerini göstermeyin. Kod
+   `GET api/crm/planned-visits/contract` yanıtındaki listededir. Başlatma sırasında plan arşivlenir ya da iptal edilirse `start`
+   mevcut `409 visit_not_confirmed` kodunu döner.
 
 ## 3. Temsilci kampanya / oyun görmez — MOD-0155-FU10
 

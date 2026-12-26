@@ -1,9 +1,9 @@
 ---
 status: kayıt — sahip kararları alındı (Beste, 2026-12-07, 2026-12-08, 2026-12-25 ve 2026-12-26); bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-07; 2026-12-08 (K-FU09-1…6); 2026-12-25 (K-FU09-8); 2026-12-26 (K-FU09-9, K-FU09-10)
+decided: 2026-12-07; 2026-12-08 (K-FU09-1…6); 2026-12-25 (K-FU09-8); 2026-12-26 (K-FU09-9…K-FU09-12)
 module: MOD-0155, MOD-0168, MOD-0149
 work_packages: MOD-0155-FU09 (Visit Mobile Contract Alignment), MOD-0168-FU01 (Pre-Order Mobile Hardening), MOD-0149-FU01 (CRM Mobile API Envelope and Account Version) — üçü de yazılacak taslak paket
-decision_ids: K-FC-1…K-FC-17 (kapalı, birinci tur) — hepsi 2026-12-07; K-FU09-1…K-FU09-4 (kapalı, ikinci tur — 2026-12-08); K-FU09-5…K-FU09-6 (kapalı, üçüncü tur — 2026-12-08); K-FU09-8 (kapalı, dördüncü tur — 2026-12-25); K-FU09-9…K-FU09-10 (kapalı, beşinci tur — 2026-12-26); K-FU09-7 `crm-mobile-answers-2026-12-09-owner-decisions.md`'dedir
+decision_ids: K-FC-1…K-FC-17 (kapalı, birinci tur) — hepsi 2026-12-07; K-FU09-1…K-FU09-4 (kapalı, ikinci tur — 2026-12-08); K-FU09-5…K-FU09-6 (kapalı, üçüncü tur — 2026-12-08); K-FU09-8 (kapalı, dördüncü tur — 2026-12-25); K-FU09-9…K-FU09-10 (kapalı, beşinci tur — 2026-12-26); K-FU09-11…K-FU09-12 (kapalı, altıncı tur — 2026-12-26); K-FU09-7 `crm-mobile-answers-2026-12-09-owner-decisions.md`'dedir
 ---
 
 # CRM mobil backend Faz C — sahip kararları (2026-12-07)
@@ -118,5 +118,32 @@ inceleme kaydındaki kapanış önerilerinden yazıldı.
   `allowedVisitKinds` olarak döner.
 - K-FU09-10: ziyaretin uzaktan başladığı `location.status = remote`'tan anlaşılır, yeni alan eklenmez. Dağıtımdan önce başlamış
   ziyaretler yüz yüze başlamış gibi işlenir, çünkü o gün konum ve fotoğraf kuralı onlara uygulanmıştı.
+
+Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
+
+## Altıncı tur — mobil yanıt ve başlamış ziyaretin korunması (Beste, 2026-12-26)
+
+Sorular önerileriyle koordinatör (CT) üzerinden iletildi. Sahibin sözü, sorular için birlikte: «yedi karar da önerin gibi». Bu kayda
+FU09'u ilgilendiren iki karar yazılır. "Karar" sütunu kabul edilen önerinin metnidir; sahibin kendi cümlesi değildir.
+
+| Kimlik | Soru | Karar |
+|---|---|---|
+| K-FU09-11 | «Temsilci, ziyaret başladıktan sonra "yüz yüze / uzaktan" seçimini değiştirebilsin mi?» | Hayır, mobilde kapansın |
+| K-FU09-12 | «Başlamış ya da bitmiş ziyaretin onaylanmasını ve arşivlenmesini sunucu da engellesin mi?» | Evet |
+
+**Mobil ekibin yanıtı (2026-12-26; koddan okundu, canlıda denenmedi):** iOS ve Android `kind`'ı hem `capture` hem `finish`'te
+gönderiyor; değer sunucudaki ziyaretin `kind`'ı, sabit değil; sunucu `kind` döndürmezse ya da tanınmayan değer dönerse `in_person`
+gidebilir; temsilci bugün türü ziyaret sürerken değiştirebiliyor.
+
+**CT uygulaması (sahibin sözü değildir; pakette böyle işaretli):**
+
+- K-FU09-11: asgari mobil sürüm seçimi kapatır. Sunucu kuralları (K-FU09-8, K-FU09-10) aynen kalır; geri dönüş yolu eski sürümler ve
+  eski kayıtlar için durur. Web de aynı kurala bağlanır: başladıktan sonra tür seçilemez, gövdede `kind` gönderilmez.
+- K-FU09-12: yürütme kaydı varsa `confirm` ve `archive` 409 `planned_visit_execution_started` döner, hiçbir şey yazılmaz; read-all
+  sahibi muaf değildir. Başlatma, kaydı yazmadan hemen önce planı yeniden okur. `ArchivePlannedVisitCommand` denetim borcundan çıkar.
+
+**Açık (sahibe sorulacak) — K-FU09-13:** Web bugün her ziyareti yüz yüze başlatıyor ve tür ancak başladıktan sonra değişebiliyordu;
+kilitle birlikte Web'den uzaktan ziyaret kaydedilemez. Seçenekler ve öneri paketin §18'indedir. Karar gelmeden DL-1'in Web kısmı
+kodlanmaz.
 
 Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
