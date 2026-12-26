@@ -1,9 +1,9 @@
 ---
 status: kayıt — sahip kararları alındı (Beste, 2026-12-08, 2026-12-25 ve 2026-12-26); K-FU10-15 CT uygulamasıdır, sahip kararı değildir; bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-08 (K-FU10-1…10), 2026-12-25 (K-FU10-11…13), 2026-12-26 (K-FU10-14, K-FU10-16)
+decided: 2026-12-08 (K-FU10-1…10), 2026-12-25 (K-FU10-11…13), 2026-12-26 (K-FU10-14, K-FU10-16, K-FU10-17, K-FU10-18, K-FU10-19)
 module: MOD-0155
 work_packages: MOD-0155-FU10 (Rep Visit Provenance Gate — temsilci kampanya / oyun kökenini görmez) — taslak paket
-decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur), K-FU10-9…K-FU10-10 (kapalı, üçüncü tur) — 2026-12-08; K-FU10-11…K-FU10-13 (kapalı, dördüncü tur) — 2026-12-25; K-FU10-14 ve K-FU10-16 (kapalı, beşinci tur) — 2026-12-26; K-FU10-15 (CT uygulaması, sahip kararı değil) — 2026-12-26
+decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur), K-FU10-9…K-FU10-10 (kapalı, üçüncü tur) — 2026-12-08; K-FU10-11…K-FU10-13 (kapalı, dördüncü tur) — 2026-12-25; K-FU10-14 ve K-FU10-16 (kapalı, beşinci tur), K-FU10-17…K-FU10-19 (kapalı, altıncı tur) — 2026-12-26; K-FU10-15 (CT uygulaması, sahip kararı değil) — 2026-12-26
 ---
 
 # MOD-0155-FU10 — sahip kararları (2026-12-08, 2026-12-25, 2026-12-26)
@@ -85,8 +85,15 @@ uygulamasıdır.
 |---|---|---|
 | K-FU10-15 | Temsilci plan dönemlerini yeni ve dar bir uçtan okur: `GET api/crm/visit-plan/cycle-periods`, mevcut `crm.visit-plan.read` ile. Yeni anahtar yok, mevcut dönem uçlarının anahtarı değişmez. Yanıt yalnız kimlik, kod, ad, başlangıç, bitiş ve durum taşır. Kampanya, segment ve politika uçları temsilciye açılmaz. Paketin ayrı küçük dilimidir (DL-3, §3.5). | `crm.territory.read` temsilciye verilmeyecek anahtarlardandır (K-FU10-6), ama temsilcinin hafta planı açarken okuduğu dönem uçları da bu anahtarı ister. Anahtar kalkınca temsilci mobilde ve Web'de yeni plan açamazdı. |
 
-Sahibin yanıtlayacağı iki soru paketin §18'indedir: DL-3'ün FU09'u beklemeden çıkması (K-FU10-7 sırası) ve temsilcinin bütün
-ülkelerin dönemlerini görmeye devam etmesi.
+Bu uygulamadan doğan üç soruyu sahip aynı gün yanıtladı (altıncı tur).
+
+## Altıncı tur — dönem listesinin üç sorusu (Beste, 2026-12-26)
+
+| Kimlik | Soru | Öneri | Beste'nin sözü | Karar |
+|---|---|---|---|---|
+| K-FU10-17 | «Yeni dönem listesi, mobil ziyaret kuralları paketini (FU09) beklemeden canlıya çıksın mı?» | «evet, Cihan 10 Ocak'a hazırlanıyor» | «evet» | DL-3 FU09'u beklemez. K-FU10-7 sırası DL-1 ve DL-2 için aynen sürer. |
+| K-FU10-18 | «Temsilci bugün bütün ülkelerin dönemlerini listede görüyor. Şimdilik böyle kalsın mı?» | «evet, yalnız kendi ülkesini göstermek ayrı bir iş olsun» | «tamam» | Liste daraltılmaz; daraltma ayrı iştir (paket §20). |
+| K-FU10-19 | «Yeni listede ülke bilgisi olmadığı için Ziyaret Planlama'daki ülke alanı kalkıyor, yönetici de dönemleri ülkeye göre süzemez. Kabul mü?» | «evet, dönemin yanında kodu da görünecek» | «tamam» | Ülke alanı kalkar; dönem seçeneği "ad (kod)" yazılır. |
 
 ## Kapının bağlayıcılığı
 

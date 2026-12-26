@@ -16,9 +16,9 @@ runtime_code_allowed: false
 owner: module-pack-author
 branch: feature/crm/mod-0155-fu10-rep-visit-provenance-gate
 started: 2026-12-08
-target: TBD (sahip onayı + CT-APR-02 bağımsız inceleme + ready-for-dev geçişi sonrası; birleşme FU08 → MOD-0162-FU06 → MOD-0155-FU09'dan sonra — K-FU10-7; DL-3'ün FU09'u beklemeden çıkması sahibe sorulur — §18)
+target: TBD (sahip onayı + CT-APR-02 bağımsız inceleme + ready-for-dev geçişi sonrası; birleşme FU08 → MOD-0162-FU06 → MOD-0155-FU09'dan sonra — K-FU10-7; DL-3 FU09'u beklemez — K-FU10-17, §18)
 form_field_count: 0
-decision_ids: [K-FU10-1, K-FU10-2, K-FU10-3, K-FU10-4, K-FU10-5, K-FU10-6, K-FU10-7, K-FU10-8, K-FU10-9, K-FU10-10, K-FU10-11, K-FU10-12, K-FU10-13, K-FU10-14, K-FU10-15, K-FU10-16]
+decision_ids: [K-FU10-1, K-FU10-2, K-FU10-3, K-FU10-4, K-FU10-5, K-FU10-6, K-FU10-7, K-FU10-8, K-FU10-9, K-FU10-10, K-FU10-11, K-FU10-12, K-FU10-13, K-FU10-14, K-FU10-15, K-FU10-16, K-FU10-17, K-FU10-18, K-FU10-19]
 predecessor: MOD-0155-FU01 (PlannedVisit, seçim kökeni) · WP-VP-2 (B-3: köken sunucuda türetilir) · MOD-0155-FU05 / WP-VP-3A (planlama oturumu) · WP-VW-W2 (erteleme kopyası)
 consumers: mobil uygulamalar (Android, iOS — Cihan'ın ekibi) · Web (Planlı Ziyaretler, Ziyaret Planlama)
 dependencies:
@@ -41,15 +41,16 @@ dependencies:
 > küçük dilim (DL-3): temsilci plan dönemlerini `crm.territory.read` olmadan okuyabilsin diye dar bir okuma ucu.
 >
 > **Kaynak:** sahip kararları K-FU10-1…K-FU10-10 (Beste, 2026-12-08) ve K-FU10-11…K-FU10-13 (Beste, 2026-12-25); karar
-> kaydı `docs/records/decisions/2026-12/mod0155-fu10-owner-decisions-01.md`. K-FU10-14 ve K-FU10-16 sahip kararıdır
-> (Beste, 2026-12-26). **K-FU10-15 (dönem ucu, DL-3) CT uygulamasıdır, sahip kararı değildir.**
+> kaydı `docs/records/decisions/2026-12/mod0155-fu10-owner-decisions-01.md`. K-FU10-14 ve K-FU10-16…K-FU10-19 sahip kararıdır
+> (Beste, 2026-12-26). **K-FU10-15 (dönem ucunun biçimi, DL-3) CT uygulamasıdır, sahip kararı değildir.**
 >
 > **Revizyon 4 (2026-12-26, inceleme tur 3 — `docs/records/reviews/MOD-0155-FU10/2026-12-26-4ad3996c.md`, F-9…F-14; kapanış
 > tablosu §19).** Ölçüm commit'i yerel `origin/main` 5f2784028. b0b6c0e02 (revizyon 3 ölçümü) ile arasında bu paketin atıf
 > yaptığı CRM ve Web kaynağı değişmedi (`git diff --stat`); `AuditTrailStandardTests.cs:68` 5f2784028'den ölçüldü.
 >
 > **Revizyon 5 (2026-12-26).** K-FU10-14 sahip kararı oldu; K-FU10-15 ile DL-3 (temsilcinin dönem okuması, §3.5) eklendi;
-> K-FU10-16 ayrı izleme işi olarak §20'ye yazıldı. Ölçüm commit'i aynı (5f2784028).
+> K-FU10-16 ayrı izleme işi olarak §20'ye yazıldı. DL-3'ün üç sorusu yanıtlandı: K-FU10-17…K-FU10-19 (sahip kararı, §19).
+> Ölçüm commit'i aynı (5f2784028).
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -346,14 +347,14 @@ için açık plan olup olmadığını denetler (`PlanningSessionCommandHandlers.
 görür; bu `selector`'da bugün de böyledir. Yeni uç kapsamı **söyleyen** alanları taşımaz: `scopeType`, `scopeRef`,
 `countryScope`, `legalEntityId`, `businessUnitId`. Liste ucunun `campaignCount`, `plannedVisitCount`, `hasCapacity` ve
 `description` alanları da yoktur. Kalan iz: dönemin kodu ya da adı ülke veya iş birimi kısaltması içerebilir. Temsilcinin yalnız
-kendi ülkesinin dönemlerini görmesi ayrı bir ürün kararıdır (§18, sahibe soru).
+kendi ülkesinin dönemlerini görmesi ayrı iştir; şimdilik bütün ülkelerin dönemleri gelir (K-FU10-18 — sahip kararı, 2026-12-26).
 
 **Performans.** Uç, mobilin performanstaki dönem seçimini de besler: geçmiş ve kapalı dönemler döner. `year` ve
 `sequenceInYear` dönmez; mobil bunları kullanıyorsa bildirir (Mobil notu 8).
 
 **Web'de ülke alanı.** Web ülke listesini gerçekten `scope-options`'tan ve dönemlerin kapsam alanlarından kurar. Altı alanla
 çekmecede ülke hep "—" görünür, düzenleme formunda ise dönem listesi açılmaz (`VisitPlanning/form.js:94-106`). Bu yüzden DL-3
-ülke alanını iki görünümden kaldırır (§11). Ziyaret Planlama'yı kullanan yönetici de dönemleri ülke süzgeci olmadan görür.
+ülke alanını iki görünümden kaldırır (§11). Ziyaret Planlama'yı kullanan yönetici de dönemleri ülke süzgeci olmadan görür (K-FU10-19 — sahip kararı, 2026-12-26).
 
 ## 4. Entity Fields
 
@@ -914,7 +915,7 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
 ## 18. Ready-for-dev Checklist
 
 - [x] Golden Reference okundu: yeni ekran yok (`golden_reference: none`); backend düzeni mevcut klasörlerde korunur (§10).
-- [x] Frontmatter zorunlu alanları dolu; `status: draft`, `runtime_code_allowed: false`, `decision_ids` K-FU10-1…K-FU10-16.
+- [x] Frontmatter zorunlu alanları dolu; `status: draft`, `runtime_code_allowed: false`, `decision_ids` K-FU10-1…K-FU10-19.
 - [x] Layout & Shell Contract: düzen değişmez (`_LayoutTenantShell`, AC-16); görünüm değişiklikleri sıklık kartı (DL-2; AC-17, AC-21) ve plan açma görünümlerinden kalkan ülke alanı (DL-3; AC-30).
 - [x] Validation Rules, Failure Path, Authorization, Gateway kararı yazılı.
 - [x] Audited Events: yazma komutu yok, defter değişmez (§21, AC-18).
@@ -946,9 +947,13 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
 - [x] **K-FU10-14 (kapalı — Beste, 2026-12-26; tur 3 F-9):** plan önizlemesinin oyunla ilgili üç kodu temsilciden gizlenir,
   nötr koda çevrilir — §1.2, §3.4, R-15…R-17, AC-24, AC-25. Üç nötr kodun adı CT uygulamasıdır (§19).
 - [ ] **K-FU10-15 (CT uygulaması, 2026-12-26; sahip kararı değil):** temsilcinin dar plan dönemi ucu, DL-3 — §3.5, AC-26…AC-31.
-  Sahip onay verirken iki soruyu yanıtlar: (1) DL-3, K-FU10-7 sırasını (FU09'dan sonra) beklemeden birleşip dağıtılabilir mi?
-  Öneri: evet. (2) Çok ülkeli kiracıda temsilci bugünkü gibi bütün ülkelerin dönemlerini görsün mü? Öneri: şimdilik evet;
-  oturum da bugün ülkeye bakmaz, daraltma ayrı iştir.
+  Ucun biçimi paket onayıyla kesinleşir; ona bağlı üç soru aşağıda kapalıdır.
+- [x] **K-FU10-17 (kapalı — Beste, 2026-12-26):** DL-3, FU09'u beklemeden birleşir ve canlıya çıkar; K-FU10-7 sırası yalnız DL-1
+  ve DL-2 için geçerlidir.
+- [x] **K-FU10-18 (kapalı — Beste, 2026-12-26):** temsilci şimdilik bütün ülkelerin dönemlerini görür; yalnız kendi ülkesini
+  göstermek ayrı iştir (§20).
+- [x] **K-FU10-19 (kapalı — Beste, 2026-12-26):** Ziyaret Planlama'daki ülke alanı kalkar, yönetici de dönemleri ülkeye göre
+  süzemez; dönemin yanında kodu görünür (§3.5, §11, AC-30).
 - [x] **K-FU10-16 (kapalı — Beste, 2026-12-26):** "Strategy" sözcüğü ve `play` / `strategy` değerleri temsilciden gizlenir; FU10'u
   bekletmeyen ayrı iş — §20.
 - [ ] **FU04 ve FU05 geri işaret notu — `ready-for-dev` şartı (K-FU10-10 usulünün bu iki pakete uygulanması; paket yorumu, §19).**
@@ -984,7 +989,7 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
 | `PlannedVisitMapper.cs` | FU09 eşleyiciye alan eklerse FU10 yalnız `p.CampaignId` argümanını siler; konumlu kurucu sırası derleyiciyle doğrulanır. |
 | Testler | FU09'un `Row_json_properties_are_today_plus_two` testi `campaignId`'yi bugünkü küme içinde bekler (FU09 AC-16); FU10 o beklentiden `campaignId`'yi çıkarır (AC-19). `The_mobile_planned_visit_contract_only_gains_trailing_fields` FU09'un liste satırına alan eklemesiyle de değişir; FU10 o günkü hâli üzerine yalnız kendi silmelerini işler (AC-12). |
 | Denetim defteri | FU08 / FU06 / FU09 defterden satır siler; FU10 deftere dokunmaz — sıra bozulsa da defter çakışması doğmaz. |
-| DL-3 ve öteki dilimler | DL-3 ayrı daldır ve en acil dilimdir (mobil ekip 10 Ocak'a hazırlanıyor); DL-1'i ve DL-2'yi beklemez, onlar da onu dağıtım için beklemez. Tek bağ testtedir: §17.5 DL-3'ün eylemini ve kökünü sayar, bu yüzden DL-1 birleşirken DL-3 main'de ya da aynı birleşmede olmalıdır. FU08, FU06, FU09 ve FU11'in değiştireceği hiçbir dosyaya dokunmaz; K-FU10-7'nin gerekçesi (aynı liste DTO'su) onda yoktur. FU09'dan önce birleşmesi yine de sahip onayı ister (yukarıda, K-FU10-15). Kod izni paketin `ready-for-dev` olmasına bağlıdır. |
+| DL-3 ve öteki dilimler | DL-3 ayrı daldır ve en acil dilimdir (mobil ekip 10 Ocak'a hazırlanıyor); DL-1'i ve DL-2'yi beklemez, onlar da onu dağıtım için beklemez. Tek bağ testtedir: §17.5 DL-3'ün eylemini ve kökünü sayar, bu yüzden DL-1 birleşirken DL-3 main'de ya da aynı birleşmede olmalıdır. FU08, FU06, FU09 ve FU11'in değiştireceği hiçbir dosyaya dokunmaz; K-FU10-7'nin gerekçesi (aynı liste DTO'su) onda yoktur. FU09'dan önce birleşir ve dağıtılır (K-FU10-17). Kod izni paketin `ready-for-dev` olmasına bağlıdır. |
 | `crm.territory.read`'in rolden kaldırılması | Sıra: (1) DL-3 canlıda — CRM önce ya da Web'le birlikte; (2) yeni ucu okuyan mobil sürüm telefonlarda, asgari sürüm olarak; (3) Planlı Ziyaret formunun saklı yolculuğu silmesi giderilmiş (§3.5, §20); (4) ancak sonra anahtar temsilci rolünden kalkar. DL-1 ve DL-2 bu sırayı beklemez, testleri anahtarı taşımayan token'la koşar. |
 | Ara dönem riski | Anahtar rolde durdukça temsilci kampanya, sıklık politikası, strateji şablonu, segment ve kapasite uçlarını doğrudan okuyabilir. DL-1 canlıya çıksa bile bu yol açık kalır; ARCH GATE ancak 4. adımla tamamlanır. Anahtar bugün rolde değilse risk yoktur, ama temsilci DL-3'e kadar yeni plan açamaz. Canlı rol ölçülmedi. |
 | MOD-0155-FU11 (`draft`, dal `docs/crm/mod0155-fu11-pack-01`, 178617913) | Sıra bağı yok: FU11 bu sıradan bağımsızdır; **ikinci birleşen metin çakışmasını çözer** (FU11 paketi §7 aynı kuralı yazar). FU10'un da değiştirdiği ortak dosyalar: `VisitPlanningModels.cs` (FU10 `PlanningSessionDto`'dan iki alan siler, FU11 aynı türe alan ekler), `PlanningSessionQueryHandlers.cs` (FU10 yalnız `GeneratePlanPreviewHandler`), `PlannedVisitContract.cs` (FU10 süzgeç listesi, FU11 `PlannedVisitContractDto` eki), `VisitPlanning/details.js` (FU10 `saveTargets` gövdesi, FU11 "bugün"ün kaynağı). `SubmitVisitReportHandler.cs`'i yalnız FU11 değiştirir; FU10 dokunmaz, AC-6 ve AC-7 onun yolundan geçer. Konumlu kurucu sırasını derleyici yakalar; FU11 önce birleşirse AC-12'nin beklediği şekil o günkü hâlden türetilir. |
@@ -993,7 +998,7 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
 
 ## 19. Implementation Notes / Decisions
 
-- **Kilitli sahip kararları (Beste; K-FU10-1…10 2026-12-08, K-FU10-11…13 2026-12-25, K-FU10-14 ve K-FU10-16 2026-12-26; karar kaydı `docs/records/decisions/2026-12/mod0155-fu10-owner-decisions-01.md`):**
+- **Kilitli sahip kararları (Beste; K-FU10-1…10 2026-12-08, K-FU10-11…13 2026-12-25, K-FU10-14 ve K-FU10-16…K-FU10-19 2026-12-26; karar kaydı `docs/records/decisions/2026-12/mod0155-fu10-owner-decisions-01.md`):**
 
   | Kimlik | Karar (özet) | Pakette |
   |---|---|---|
@@ -1012,6 +1017,9 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
   | K-FU10-13 | hiç kullanılmayan `planned_visit_campaign_not_found` kodu ve çağrısız denetim kaldırılır; K-FU10-12'nin neden kodları da temsilciden gizlenir | §1.1, §2, §3.2, §3.3, R-13, R-14, AC-20, AC-23, S-35 |
   | K-FU10-14 | plan önizlemesindeki oyunla ilgili neden kodları temsilciden gizlenir; üç kod nötr koda çevrilir | §1.2, §3.4, R-15…R-17, AC-24, AC-25, Mobil notu 7 |
   | K-FU10-16 | Planlı Ziyaret ayrıntısındaki "Strategy" sözcüğü temsilciden gizlenir; ayrı küçük iş, FU10'u bekletmez | §2, §20 |
+  | K-FU10-17 | DL-3 FU09'u beklemeden birleşir ve canlıya çıkar | §18 |
+  | K-FU10-18 | temsilci şimdilik bütün ülkelerin dönemlerini görür; daraltma ayrı iş | §3.5, §20, AC-27 |
+  | K-FU10-19 | Ziyaret Planlama'nın ülke alanı kalkar (yönetici dahil); seçenek "ad (kod)" | §3.5, §11, AC-30 |
 
 - **CT uygulaması (sahip kararı değil):** K-FU10-15 (2026-12-26) — temsilci plan dönemlerini mevcut `crm.visit-plan.read` ile dar
   bir uçtan okur; mevcut dönem uçlarının anahtarı değişmez; kampanya, segment ve politika uçları açılmaz (§3.5, DL-3, AC-26…AC-31).
@@ -1079,7 +1087,7 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
     yapılması; `multiple-plays`'in silinmeyip `content_selected_by_rule`'a çevrilmesi.
   - **K-FU10-15'in biçimi:** yol ve sınıf adları; parametresiz tek liste; altı alan ve `selector` ile aynı adlar; yıl ve sıra
     numarasının dönmemesi; bütün durumların ve kapsamların dönmesi (oturum bugün hepsini kabul eder).
-  - **DL-3'ün Web tarafı:** ülke alanının iki görünümden kalkması; seçenek metninin "ad (kod)" olması; bugünü birden çok dönem
+  - **DL-3'ün Web tarafı** (ülke alanının kalkması ve kodun görünmesi sahip kararıdır, K-FU10-19): bugünü birden çok dönem
     kapsıyorsa seçimin temsilciye bırakılması (bugün ilki seçili gelir, başka ülkenin dönemi olabilir).
   - `content_split_unresolved` çevrilmez: adı oyun ya da strateji söylemez, ama yalnız ürün satırı olmayan bir oyunda üretilir
     (`VisitContentSequenceResolver.cs:83`). Yani `no-content` ile `no-journey` arasındaki ayrım yanıtta kalır, nedeni yazmaz.
@@ -1133,6 +1141,8 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
   anlamı da orada değerlendirilir. Rol belgesindeki `crm.territory.read` satırı bu uçları da anıyor (main).
 - Yönetici köken görünümü gerekirse ayrı uç, `crm.campaign.read` ile (K-FU10-1).
 - İstek modellerinden (planlı ziyaret, oturum) üç anahtarın kaldırılması — eski istemciler bıraktıktan sonra; ayrı küçük iş.
+- **Ayrı iş — temsilcinin yalnız kendi ülkesinin dönemlerini görmesi (K-FU10-18).** Sahip: Beste. Oturum oluşturma da bugün ülkeye
+  bakmaz; iş ikisini birlikte ele alır. Kimliği açılırken verilir.
 - **Ayrı iş — "Temsilciden `play` / `strategy` değerlerinin gizlenmesi" (K-FU10-16; sahip kararı, 2026-12-26).** Sahip: Beste.
   FU10'u bekletmez, bu paketin hiçbir diliminde değildir; kimliği açılırken verilir. Kapsam, bu değeri temsilciye gösteren her
   nokta (5f2784028'de ölçüldü):
@@ -1152,8 +1162,9 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
     `play` nötr bir değerle değişir ve Web'in kilit koşulu aynı sürümde o değere geçer, yoksa önerilen ürünlerin kilidi açılır.
 - **İçerik yolculuğu seçimi `crm.territory.read` istiyor (§3.5, 4. ve 5. satır).** Anahtar temsilci rolünden kalkmadan önce iki
   sorun ele alınır: (a) Planlı Ziyaret formu yolculuk listesini okuyamazsa saklı yolculuğu ve aşamayı kayıtta siler — en küçük
-  çözüm, listeyi okuyamayan formun saklı değeri korumasıdır; (b) temsilcinin yolculuk seçmeye devam edip etmeyeceği ürün
-  kararıdır. Sahip: Beste. FU10 bu iki ucu açmaz ve formu değiştirmez.
+  çözüm, listeyi okuyamayan formun saklı değeri korumasıdır; ayrı düzeltme paketi yazılıyor; (b) temsilciye
+  `crm.knowledge.content-engagement-journey.read` verilmez (Beste, 2026-12-26); sonucu olarak temsilci bu formda yolculuk
+  seçemez, saklı olan korunur. Sahip: Beste. FU10 bu iki ucu açmaz ve formu değiştirmez.
 
 ## 21. Audited Events (Denetlenen Olaylar)
 
@@ -1247,7 +1258,7 @@ kayda yazılmıyor ve FU10 kayda alan eklemez.
 
 - **Sıradaki adım:** CT-APR-02 bağımsız inceleme (yazandan ayrı oturum) → CT-APR-01 onay satırı → `ready-for-dev` sahip
   kararı.
-- **Beste'ye:** K-FU10-1…K-FU10-14 ve K-FU10-16 kapalı. K-FU10-15 (DL-3) CT uygulamasıdır; onayda iki soru: DL-3 FU09'u beklemeden çıkabilir mi, temsilci bütün ülkelerin dönemlerini görmeye devam etsin mi (§18). Anahtar rolden kalkmadan önce Planlı Ziyaret formunun yolculuk sorunu da karar ister (§20). §19'daki "paketin doldurduğu boşluklar" yeniden incelemede denetlenir; itiraz bulgu olarak sahip kararına gelir.
+- **Beste'ye:** K-FU10-1…K-FU10-14 ve K-FU10-16…K-FU10-19 kapalı. K-FU10-15 (DL-3'ün biçimi) CT uygulamasıdır; paket onayıyla kesinleşir. Anahtar rolden kalkmadan önce Planlı Ziyaret formunun saklı yolculuğu silmesi ayrı düzeltmeyle giderilir (§20). §19'daki "paketin doldurduğu boşluklar" yeniden incelemede denetlenir; itiraz bulgu olarak sahip kararına gelir.
 - **İnceleme:** tur 1 (a0666289), tur 2 (5020aa12) ve tur 3 (4ad3996c) KOŞULLU; bulguların kapanışı §19 tablolarında; bu sürüm yeniden inceleme
   ister.
 - **CT'ye:** MOD-0162 takip paketinin kimliği `verify_module_id` ile (K-FU10-9); backlog satırı §20'deki metin, sahip ve
