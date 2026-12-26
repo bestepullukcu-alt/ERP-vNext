@@ -215,7 +215,7 @@ describe("Task Center quick create", () => {
     const button = () => document.getElementById("quickSubmit");
     const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-    it("[MOD-0024:BL-325] sends one request while the first is still in flight", async () => {
+    it("BL-325: sends one request while the first is still in flight", async () => {
       button().click();
       button().click();
 
@@ -230,7 +230,7 @@ describe("Task Center quick create", () => {
       ["success", { ok: true, status: 201, data: "id-1" }],
       ["a refusal", { ok: false, status: 403, data: null }],
       ["the required-field handover", { ok: false, status: 400, reasonCode: "TASK_FIELD_VALUE_INVALID", data: null }]
-    ])("[MOD-0024:BL-325] can be pressed again after %s", async (_name, result) => {
+    ])("BL-325: can be pressed again after %s", async (_name, result) => {
       button().click();
       release.resolve(result);
       await settle();
@@ -245,7 +245,7 @@ describe("Task Center quick create", () => {
       await settle();
     });
 
-    it("[MOD-0024:BL-325] is unlocked when the request throws", async () => {
+    it("BL-325: is unlocked when the request throws", async () => {
       const pending = global.WcnQuickCreate.submit();
       expect(button().disabled).toBe(true);
 
