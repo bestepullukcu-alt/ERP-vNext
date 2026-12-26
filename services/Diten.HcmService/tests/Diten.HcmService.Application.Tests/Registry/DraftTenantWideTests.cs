@@ -1,4 +1,5 @@
 using System.Net;
+using System.Security.Claims;
 using Diten.HcmService.Application.Tests.TestInfrastructure;
 using Diten.HcmService.Persistence;
 using Microsoft.AspNetCore.Authorization;
@@ -19,6 +20,73 @@ public sealed class DraftTenantWideTests(HcmReplicaSetFixture mongo)
     [
         Search, View, Sensitive, History, HcmDrafts.DraftPermission, HcmDrafts.SubmitPermission, "mod0251.employee.cancel-any-draft"
     ];
+
+    /// <summary>Every permission of the module and an e-mail; the callers of the two tenants differ in the tenant only.</summary>
+    private static HcmCaller AllowedEverything(RegistryWorld world, Guid tenantId)
+    {
+        var claims = new List<Claim>
+        {
+            new("sub", world.User.ToString("D")),
+            new("tenant_id", tenantId.ToString("D")),
+            new("email", "islem.sahibi@example.test")
+        };
+        claims.AddRange(AllButWide.Append(Wide).Select(permission => new Claim("permission", permission)));
+        return new HcmCaller(world.Service.CreateClient(), HcmTestToken.Create(world.Service.SigningKey, claims));
+    }
+
+    /// <summary>
+    /// The addresses that name one record, apart from the three that are measured elsewhere. Submitting is not open yet: it
+    /// answers every caller with the same refusal and reads no record, so it has no "not found" to give.
+    /// </summary>
+    [Theory]
+    [InlineData("GET", "{employee}/history", HttpStatusCode.NotFound)]
+    [InlineData("GET", "drafts/{draft}/options", HttpStatusCode.NotFound)]
+    [InlineData("GET", "drafts/{draft}/check", HttpStatusCode.NotFound)]
+    [InlineData("POST", "drafts/{draft}/similar-person-decision", HttpStatusCode.NotFound)]
+    [InlineData("POST", "drafts/{draft}/cancel", HttpStatusCode.NotFound)]
+    [InlineData("POST", "drafts/{draft}/cancel-any", HttpStatusCode.NotFound)]
+    [InlineData("POST", "drafts/{draft}/submit", HttpStatusCode.Conflict)]
+    [InlineData("GET", "drafts/{draft}/summary", HttpStatusCode.NotFound)]
+    [InlineData("GET", "drafts/{draft}/history", HttpStatusCode.NotFound)]
+    public async Task Another_tenant_is_answered_as_if_the_record_did_not_exist(string verb, string address, HttpStatusCode expected)
+    {
+        await using var world = new RegistryWorld(mongo, "hcm_other_tenant");
+        var (employee, _) = await world.AddEmployeeAsync("E-1", "Yapay", "Bir");
+        var draft = await world.AddDraftAsync("Yapay", "Taslak");
+        var before = await world.RawAsync(HcmCollections.DraftSessions, draft.Id);
+        var employeeBefore = await world.RawAsync(HcmCollections.Employees, employee.Id);
+        var rows = await world.Db.CountAsync(HcmCollections.ChangeHistory, world.Tenant);
+        var method = new HttpMethod(verb);
+        object? body = address.Split('/')[^1] switch
+        {
+            "similar-person-decision" => new { idempotencyKey = "other", decision = "DifferentPerson", seenCandidateKeys = Array.Empty<Guid>() },
+            "cancel" or "cancel-any" => new { idempotencyKey = "other", reason = "Yanlış kişi için açıldı" },
+            "submit" => new { idempotencyKey = "other", eTag = draft.ETag },
+            _ => null
+        };
+        string PathTo(Guid employeeId, Guid draftId) => $"{Employees}/" + address
+            .Replace("{employee}", employeeId.ToString("D"), StringComparison.Ordinal)
+            .Replace("{draft}", draftId.ToString("D"), StringComparison.Ordinal);
+        var other = Guid.NewGuid();
+        var stranger = AllowedEverything(world, other);
+
+        var answered = await stranger.SendAsync(method, PathTo(employee.Id, draft.Id), body, draft.ETag);
+        var unknown = await stranger.SendAsync(method, PathTo(Guid.NewGuid(), Guid.NewGuid()), body, draft.ETag);
+
+        Assert.True(answered.Status == expected, $"{answered.Status}: {answered.Body}");
+        Assert.Equal((unknown.Status, unknown.Body), (answered.Status, answered.Body));
+        Assert.Equal(before, await world.RawAsync(HcmCollections.DraftSessions, draft.Id));
+        Assert.Equal(employeeBefore, await world.RawAsync(HcmCollections.Employees, employee.Id));
+        Assert.Equal(rows, await world.Db.CountAsync(HcmCollections.ChangeHistory, world.Tenant));
+        Assert.Equal(0, await world.Db.CountAsync(HcmCollections.ChangeHistory, other));
+        Assert.Empty(world.Upstream.Requests);
+        Assert.Empty(world.Directory.Tokens);
+        Assert.Empty(world.Directory.Searches);
+
+        // The same request in the tenant of the record finds it.
+        var own = await AllowedEverything(world, world.Tenant).SendAsync(method, PathTo(employee.Id, draft.Id), body, draft.ETag);
+        Assert.True(own.Status != HttpStatusCode.NotFound, $"{own.Status}: {own.Body}");
+    }
 
     [Fact]
     public async Task Opening_a_draft_without_tenant_wide_access_is_forbidden_and_writes_nothing()

@@ -34,6 +34,7 @@ public sealed class SearchEmployeesHandler(
 
     public async Task<Response<EmployeeRegistrySearchResponse>> Handle(SearchEmployeesQuery request, CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(request);
         if (!EmployeeDraftHandlerHelpers.TryGetCaller(tenantContext, userContext, out var tenantId, out var userId))
         {
             return EmployeeDraftHandlerHelpers.MissingCaller<EmployeeRegistrySearchResponse>();

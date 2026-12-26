@@ -53,7 +53,8 @@ public sealed class CancelEmployeeDraftHandler(
         CancellationToken cancellationToken)
     {
         var draft = await repository.GetByIdAsync(tenantId, request.DraftSessionId, cancellationToken);
-        if (draft is null || (!request.AnyOwner && draft.OwnerUserId != userId))
+        // A request written before requests had an owner is nobody's, also for who may cancel any request.
+        if (draft is null || draft.OwnerUserId == Guid.Empty || (!request.AnyOwner && draft.OwnerUserId != userId))
         {
             return EmployeeDraftHandlerHelpers.DraftNotFound<EmployeeDraftCancelResponse>();
         }

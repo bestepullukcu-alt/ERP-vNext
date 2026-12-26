@@ -16,6 +16,7 @@ public sealed class GetEmployeeDraftHistoryHandler(
 {
     public async Task<Response<EmployeeHistoryResponse>> Handle(GetEmployeeDraftHistoryQuery request, CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(request);
         if (!EmployeeDraftHandlerHelpers.TryGetTenantId(tenantContext, out var tenantId))
         {
             return EmployeeDraftHandlerHelpers.MissingTenant<EmployeeHistoryResponse>();

@@ -31,6 +31,7 @@ public sealed class GetEmployeeDraftHandler : IRequestHandler<GetEmployeeDraftQu
 
     public async Task<Response<EmployeeDraftResponse>> Handle(GetEmployeeDraftQuery request, CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(request);
         if (!EmployeeDraftHandlerHelpers.TryGetCaller(_tenantContext, _userContext, out var tenantId, out var userId))
         {
             return EmployeeDraftHandlerHelpers.MissingCaller<EmployeeDraftResponse>();

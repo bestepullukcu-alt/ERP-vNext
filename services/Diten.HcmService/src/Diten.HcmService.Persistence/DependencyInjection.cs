@@ -32,6 +32,7 @@ public static class DependencyInjection
         services.AddScoped<ProtectedDataInspector>();
         services.AddScoped<ProtectionKeyChecker>();
         services.AddScoped<HcmDatabaseInitializer>();
+        services.AddScoped<HcmDatabaseProbe>();
 
         return services;
     }

@@ -154,7 +154,12 @@ app.UseAuthentication();
 app.UseTenantResolution();
 app.UseAuthorization();
 
-app.MapGet("/health", () => Results.Ok(new { status = "Healthy" })).AllowAnonymous();
+// Unhealthy only when the database of this service does not answer; another service that is down does not count.
+app.MapGet("/health", async (HcmDatabaseProbe database, CancellationToken cancellationToken) =>
+        await database.AnswersAsync(cancellationToken)
+            ? Results.Ok(new { status = "Healthy" })
+            : Results.Json(new { status = "Unhealthy" }, statusCode: StatusCodes.Status503ServiceUnavailable))
+    .AllowAnonymous();
 // Degraded while the records cannot be delivered; they wait in the outbox.
 app.MapHealthChecks("/health/central-audit").AllowAnonymous();
 app.MapControllers();

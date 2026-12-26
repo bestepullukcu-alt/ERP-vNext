@@ -16,7 +16,7 @@ namespace Diten.HcmService.Infrastructure;
 
 public static class DependencyInjection
 {
-    /// <summary>How long a name may take; after that the screen says it could not be read.</summary>
+    /// <summary>How long a read from another service may take; after that the screen says it could not be read.</summary>
     private static readonly TimeSpan ReadTimeout = TimeSpan.FromSeconds(10);
 
     public static IServiceCollection AddInfrastructure(this IServiceCollection services)
@@ -27,7 +27,7 @@ public static class DependencyInjection
         services.AddScoped<IUserContext, HttpUserContext>();
         services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
         services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
-        services.AddHttpClient<IReferenceValidationClient, GatewayReferenceValidationClient>();
+        services.AddHttpClient<IReferenceValidationClient, GatewayReferenceValidationClient>(client => client.Timeout = ReadTimeout);
         services.AddHttpClient<IDirectoryClient, GatewayDirectoryClient>(client => client.Timeout = ReadTimeout);
         // A redirect would carry the internal key to wherever it points.
         services.AddHttpClient<IUserNameClient, AuthUserNameClient>(client => client.Timeout = ReadTimeout)

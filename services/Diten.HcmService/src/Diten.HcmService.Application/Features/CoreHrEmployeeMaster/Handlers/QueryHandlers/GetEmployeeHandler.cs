@@ -16,6 +16,7 @@ public sealed class GetEmployeeHandler(
 {
     public async Task<Response<EmployeeDetailResponse>> Handle(GetEmployeeQuery request, CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(request);
         if (!EmployeeDraftHandlerHelpers.TryGetTenantId(tenantContext, out var tenantId))
         {
             return EmployeeDraftHandlerHelpers.MissingTenant<EmployeeDetailResponse>();

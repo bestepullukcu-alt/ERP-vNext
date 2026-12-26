@@ -155,6 +155,30 @@ public sealed class DraftCancelTests(HcmReplicaSetFixture mongo)
         Assert.Equal(before, await StateAsync(world, draft.Id));
     }
 
+    [Theory]
+    [InlineData("empty")]
+    [InlineData("missing")]
+    public async Task A_request_without_an_owner_is_nobodys_also_for_who_may_cancel_any(string kind)
+    {
+        await using var world = new RegistryWorld(mongo, $"hcm_can_old_{kind}");
+        var draft = await world.AddDraftAsync("Yapay", "Eski", owner: Guid.Empty);
+        if (kind == "missing")
+        {
+            await world.Db.GetCollection<BsonDocument>(HcmCollections.DraftSessions)
+                .UpdateOneAsync(new BsonDocument("_id", draft.Id.ToString("D")), Builders<BsonDocument>.Update.Unset("OwnerUserId"));
+        }
+
+        var before = await StateAsync(world, draft.Id);
+        var caller = As(world, ProcessOwner);
+
+        var answered = await CancelAsync(caller, draft.Id, draft.ETag, any: true);
+        var unknown = await CancelAsync(caller, Guid.NewGuid(), draft.ETag, any: true);
+
+        Assert.Equal(HttpStatusCode.NotFound, answered.Status);
+        Assert.Equal((unknown.Status, unknown.Body), (answered.Status, answered.Body));
+        Assert.Equal(before, await StateAsync(world, draft.Id));
+    }
+
     [Fact]
     public async Task The_process_owner_cancels_another_persons_draft_with_the_version_of_the_summary()
     {
