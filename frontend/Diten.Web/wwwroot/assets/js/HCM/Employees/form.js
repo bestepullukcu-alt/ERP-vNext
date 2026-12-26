@@ -3,6 +3,7 @@
 // MOD-0251 — the hiring form: four steps, explicit saves, the check of the saved draft, the similar-person decision and the
 // cancellation by the owner. Only what changed is sent. A sentence of a server is never shown: the code, then the status,
 // chooses a text of the screen.
+// Not on DOMContentLoaded: the script ends the page, and the shared counter, which counts on that event, needs the fields ready.
 (function () {
     const root = document.getElementById('hcm-employee-form-page');
     if (!root) return;
@@ -51,6 +52,7 @@
         decision: null,
         applying: false,
         leaving: false,
+        asking: 0,
         step: 1
     };
 
@@ -124,13 +126,17 @@
         }
         // What was said about a value does not hold for another one.
         if (control.value !== before) markField(name, false);
+        // A date the page writes, or takes away, is no longer refused.
+        followRefusedDate(name);
     };
 
-    // A field that does not fit the contract type is hidden and emptied.
+    // A field that does not fit the contract type is hidden and emptied, also of a text it would not take.
     const followContractType = () => {
         const fixed = value('contractType') === FIXED_TERM;
         show(wrapper('contractEndDate'), fixed);
-        if (!fixed && value('contractEndDate')) set('contractEndDate', null);
+        if (fixed) return;
+        if (value('contractEndDate') || refusedText('contractEndDate')) set('contractEndDate', null);
+        markField('contractEndDate', false);
     };
 
     const applyLocks = () => {
@@ -192,29 +198,47 @@
 
     const shownControl = (name) => input(name)?._flatpickr?.altInput || input(name);
 
+    // Where the focus stands: a select widget hides its select and is reached through an element of its own.
+    const focusTarget = (name) => {
+        const drawn = shownControl(name);
+        if (!drawn?.classList.contains('select2-hidden-accessible')) return drawn;
+        return drawn.nextElementSibling?.querySelector('.select2-selection') || drawn;
+    };
+
+    const announceInvalid = (name, invalid) => {
+        if (invalid) focusTarget(name)?.setAttribute('aria-invalid', 'true');
+        else focusTarget(name)?.removeAttribute('aria-invalid');
+    };
+
     // What is wrong with a field is said under it.
     const feedback = (name, text) => {
         const box = wrapper(name)?.querySelector('[data-feedback]');
         if (!box) return;
         box.textContent = text || '';
         box.classList.toggle('d-block', !!text);
-        if (text) shownControl(name)?.setAttribute('aria-describedby', box.id);
-        else shownControl(name)?.removeAttribute('aria-describedby');
+        if (text) focusTarget(name)?.setAttribute('aria-describedby', box.id);
+        else focusTarget(name)?.removeAttribute('aria-describedby');
     };
 
+    // data-refused says that the page itself marked the field; a mark of the date field is left to the date field.
     const markField = (name, refused, text) => {
         const drawn = shownControl(name);
-        if (!drawn || (!refused && drawn.getAttribute('aria-invalid') !== 'true')) return;
+        if (!drawn || (!refused && drawn.dataset.refused !== 'true')) return;
         drawn.classList.toggle('is-invalid', refused);
-        if (refused) drawn.setAttribute('aria-invalid', 'true');
-        else drawn.removeAttribute('aria-invalid');
+        if (refused) drawn.dataset.refused = 'true';
+        else delete drawn.dataset.refused;
+        announceInvalid(name, refused);
         feedback(name, refused ? text || t('FieldRefused') : '');
     };
 
-    // A typed date that could not be read is marked by the date field itself; only its sentence is added here.
+    // A typed date that could not be read is marked by the date field itself. Its sentence and state are added here, and
+    // taken back when the field refuses no more.
     const followRefusedDate = (name) => {
-        if (!input(name)?._flatpickr || shownControl(name).getAttribute('aria-invalid') === 'true') return;
-        feedback(name, refusedText(name) ? t('FieldDateUnreadable') : '');
+        // What the page marked keeps its own words.
+        if (!input(name)?._flatpickr || shownControl(name).dataset.refused === 'true') return;
+        const unreadable = refusedText(name);
+        announceInvalid(name, unreadable);
+        feedback(name, unreadable ? t('FieldDateUnreadable') : '');
     };
 
     // The result of a command is also given by the product's notification. A missing permission is not one.
@@ -872,15 +896,20 @@
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        const outcome = await save();
+        // A click while an earlier one is still on its way is answered by that one.
+        const behind = state.asking > 0;
+        state.asking += 1;
+        const outcome = await save().finally(() => { state.asking -= 1; });
         if (outcome !== 'failed' && anyRefused()) {
             message('ValidationFailed', 'danger');
             toast('ValidationFailed', 'error');
         } else if (outcome === 'empty') {
             message('NothingToSave', 'info');
-        } else if (outcome === 'saved') {
-            // Asked for by the save button: the notification says it once.
-            find('#hcm-form-message').classList.add('d-none');
+        } else if (outcome === 'saved' || (outcome === 'unchanged' && !behind && state.draft && !form.classList.contains('d-none'))) {
+            // Asked for by the save button: the notification says it once. With nothing to send the draft is saved already,
+            // and a message that says something else stays.
+            const box = find('#hcm-form-message');
+            if (outcome === 'saved' || box.dataset.key === 'DraftSaved') box.classList.add('d-none');
             toast('DraftSaved', 'success');
         }
     });
@@ -940,6 +969,14 @@
             window.DitenDateField.guardAgainstSilentMisparse(instance, 'altFormat');
             nameShownBox(instance);
         }]
+    });
+    NAMES.forEach((name) => {
+        const box = input(name)?._flatpickr?.altInput;
+        if (!box) return;
+        // A new text ends what the page said about the old one.
+        box.addEventListener('input', () => markField(name, false));
+        // Leaving the box can end a refusal without any change of the value; the date field may judge one turn later.
+        box.addEventListener('blur', () => window.setTimeout(() => followRefusedDate(name), 0));
     });
     if (window.jQuery?.fn?.select2) {
         const select = window.jQuery(input('legalEntityId'));

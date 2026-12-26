@@ -788,7 +788,7 @@ describe("hiring form", () => {
     const stepper = classes(/<div id="hcm-form-stepper" class="([^"]*)"/);
     expect(stepper).toContain("bs-stepper");
     expect(stepper).not.toContain("vertical");
-    expect(classes(/<div class="(bs-stepper-header[^"]*)"/)).toEqual(expect.arrayContaining(["flex-column", "align-items-stretch", "gap-lg-3", "m-0", "w-100"]));
+    expect(classes(/<div class="(bs-stepper-header[^"]*)"/)).toEqual(expect.arrayContaining(["flex-column", "align-items-stretch", "gap-3", "m-0", "w-100"]));
     expect(classes(/<button type="button" class="(step-trigger[^"]*)"/)).toEqual(expect.arrayContaining(["w-100", "justify-content-start", "text-start", "text-wrap"]));
     expect(classes(/<span class="(bs-stepper-label[^"]*)"/)).toContain("text-wrap");
     for (const page of ["Create.cshtml", "Edit.cshtml"]) expect(view(page)).not.toContain("assets/css/HCM/");
@@ -1305,5 +1305,145 @@ describe("hiring form: what is said, and where", () => {
     for (const title of titles) expect(title).toContain("card-section-title");
     expect(form).toMatch(/id="hcm-form-loading" class="card p-4 mb-4 d-none" role="status">\s*<span class="visually-hidden">/);
     expect(form).toContain("shimmer skeleton-row");
+  });
+});
+
+describe("hiring form: a refused date, a list that could not be read and a save with nothing to send", () => {
+  const feedbackOf = (name) => document.querySelector(`[data-field="${name}"] [data-feedback]`);
+  const said = (name) => (feedbackOf(name).classList.contains("d-block") ? feedbackOf(name).textContent : "");
+  const marked = (name) => shownBox(name).classList.contains("is-invalid");
+  const selectionOf = (name) => document.querySelector(`[data-field="${name}"] .select2-selection`);
+
+  it("takes the sentence back when the box is emptied and left after a date that could not be read", async () => {
+    await mount(service({ draft: { ...FULL } }), { draftId: ID });
+    await mistype("dateOfBirth", "31.02.abc");
+    expect(said("dateOfBirth")).toBe(words.FieldDateUnreadable);
+
+    await mistype("dateOfBirth", "");
+
+    expect(said("dateOfBirth")).toBe("");
+    expect(marked("dateOfBirth")).toBe(false);
+    expect(shownBox("dateOfBirth").hasAttribute("aria-invalid")).toBe(false);
+    expect(shownBox("dateOfBirth").hasAttribute("aria-describedby")).toBe(false);
+  });
+
+  it("drops a refused contract end date with the field when the contract gets no end date", async () => {
+    const server = service({ draft: { ...FULL } });
+    const form = await mount(server, { draftId: ID });
+    await mistype("contractEndDate", "abc");
+    expect(said("contractEndDate")).toBe(words.FieldDateUnreadable);
+
+    await type("contractType", "indefinite");
+
+    expect(shown('[data-field="contractEndDate"]')).toBe(false);
+    expect(said("contractEndDate")).toBe("");
+    expect(marked("contractEndDate")).toBe(false);
+    expect(shownBox("contractEndDate").hasAttribute("aria-invalid")).toBe(false);
+    expect(form.changes()).toEqual({ contractType: "indefinite", contractEndDate: null });
+    await click("#hcm-form-save");
+    expect(writes(server).pop().body.contractEndDate).toBeNull();
+    expect(window.showToast).toHaveBeenLastCalledWith(words.DraftSaved, "success");
+  });
+
+  it("says where the focus stands that a date could not be read, until a date is chosen", async () => {
+    await mount(service({ draft: { ...FULL } }), { draftId: ID });
+    await mistype("plannedStartDate", "abc");
+
+    expect(shownBox("plannedStartDate").getAttribute("aria-invalid")).toBe("true");
+    expect(shownBox("plannedStartDate").getAttribute("aria-describedby")).toBe(feedbackOf("plannedStartDate").id);
+
+    await type("plannedStartDate", "2027-04-01");
+    expect(shownBox("plannedStartDate").hasAttribute("aria-invalid")).toBe(false);
+    expect(shownBox("plannedStartDate").hasAttribute("aria-describedby")).toBe(false);
+  });
+
+  it("puts the state and the sentence of a select widget on the element the focus stands on", async () => {
+    const names = ["legalEntityId", "organizationUnitId", "positionId"];
+    let refuse = true;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method) => {
+        if (method !== "PATCH" || !refuse) return null;
+        refuse = false;
+        return failed(400, "HCM_VALIDATION", { fields: names });
+      }
+    });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Yeni");
+    await click("#hcm-form-save");
+
+    for (const name of names) {
+      expect(selectionOf(name).getAttribute("aria-invalid"), name).toBe("true");
+      expect(selectionOf(name).getAttribute("aria-describedby"), name).toBe(feedbackOf(name).id);
+      expect(control(name).classList.contains("is-invalid"), name).toBe(true);
+      expect(control(name).hasAttribute("aria-invalid"), name).toBe(false);
+    }
+
+    window.jQuery(control("positionId")).trigger("change");
+    await settle();
+    expect(selectionOf("positionId").hasAttribute("aria-invalid")).toBe(false);
+    expect(selectionOf("positionId").hasAttribute("aria-describedby")).toBe(false);
+  });
+
+  it("keeps a saved date when text that cannot be read is typed into a field the check had marked", async () => {
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url) => (url.endsWith("/check")
+        ? ok({ ...ready, ready: false, errors: [{ field: "contractEndDate", reason: "afterStart" }] }) : null)
+    });
+    const form = await mount(server, { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => said("contractEndDate") === words.Reason_afterStart);
+
+    await mistype("contractEndDate", "abc");
+
+    expect(said("contractEndDate")).toBe(words.FieldDateUnreadable);
+    expect(marked("contractEndDate")).toBe(true);
+    expect(form.changes()).toEqual({});
+  });
+
+  it.each([[503, "DependencyUnavailable"], [403, "PermissionDenied"]])(
+    "takes the skeleton away when the draft cannot be read (%i), and calls nothing saved", async (status, key) => {
+      let skeletonWhileAsked = null;
+      const server = service({
+        answers: (method, url) => {
+          if (!url.endsWith(`/drafts/api/${ID}`)) return null;
+          skeletonWhileAsked = shown("#hcm-form-loading");
+          return failed(status);
+        }
+      });
+      await mount(server, { draftId: ID });
+
+      expect(skeletonWhileAsked).toBe(true);
+      expect(shown("#hcm-form-loading")).toBe(false);
+      expect(messageKey()).toBe(key);
+      await click("#hcm-form-save");
+      expect(window.showToast).not.toHaveBeenCalled();
+      expect(writes(server)).toHaveLength(0);
+    });
+
+  it("says that the draft is saved when the save button is pressed with nothing to send", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+
+    await click("#hcm-form-save");
+
+    expect(writes(server)).toHaveLength(0);
+    expect(window.showToast.mock.calls).toEqual([[words.DraftSaved, "success"]]);
+    expect(messageKey()).toBe("");
+  });
+
+  it("says it once for two quick clicks on the save button", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Yeni");
+
+    document.getElementById("hcm-form-save").click();
+    document.getElementById("hcm-form-save").click();
+    await until(() => window.showToast.mock.calls.length > 0);
+    await settle();
+
+    expect(writes(server)).toHaveLength(1);
+    expect(window.showToast.mock.calls).toEqual([[words.DraftSaved, "success"]]);
   });
 });
