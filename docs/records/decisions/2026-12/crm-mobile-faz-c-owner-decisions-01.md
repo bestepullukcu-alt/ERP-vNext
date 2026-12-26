@@ -1,9 +1,9 @@
 ---
-status: kayıt — sahip kararları alındı (Beste, 2026-12-07, 2026-12-08 ve 2026-12-25); bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-07; 2026-12-08 (K-FU09-1…6); 2026-12-25 (K-FU09-8)
+status: kayıt — sahip kararları alındı (Beste, 2026-12-07, 2026-12-08, 2026-12-25 ve 2026-12-26); bu belge yeni karar vermez, alınmış kararları kayda geçirir
+decided: 2026-12-07; 2026-12-08 (K-FU09-1…6); 2026-12-25 (K-FU09-8); 2026-12-26 (K-FU09-9, K-FU09-10)
 module: MOD-0155, MOD-0168, MOD-0149
 work_packages: MOD-0155-FU09 (Visit Mobile Contract Alignment), MOD-0168-FU01 (Pre-Order Mobile Hardening), MOD-0149-FU01 (CRM Mobile API Envelope and Account Version) — üçü de yazılacak taslak paket
-decision_ids: K-FC-1…K-FC-17 (kapalı, birinci tur) — hepsi 2026-12-07; K-FU09-1…K-FU09-4 (kapalı, ikinci tur — 2026-12-08); K-FU09-5…K-FU09-6 (kapalı, üçüncü tur — 2026-12-08); K-FU09-8 (kapalı, dördüncü tur — 2026-12-25); K-FU09-7 `crm-mobile-answers-2026-12-09-owner-decisions.md`'dedir
+decision_ids: K-FC-1…K-FC-17 (kapalı, birinci tur) — hepsi 2026-12-07; K-FU09-1…K-FU09-4 (kapalı, ikinci tur — 2026-12-08); K-FU09-5…K-FU09-6 (kapalı, üçüncü tur — 2026-12-08); K-FU09-8 (kapalı, dördüncü tur — 2026-12-25); K-FU09-9…K-FU09-10 (kapalı, beşinci tur — 2026-12-26); K-FU09-7 `crm-mobile-answers-2026-12-09-owner-decisions.md`'dedir
 ---
 
 # CRM mobil backend Faz C — sahip kararları (2026-12-07)
@@ -93,5 +93,30 @@ istedi. Sahip kararı koordinatör (CT) üzerinden iletildi.
 | Kimlik | Soru | Karar |
 |---|---|---|
 | K-FU09-8 (F-18) | Ziyaret başladıktan sonra `capture` / `finish` ile ziyaret türü (`kind`) değişebilir mi? (seçenekler: paket §18) | **A.** «Uzaktan başlayan ziyaret sonradan yüz yüzeye çevrilemez. Yüz yüzeden uzaktana geçiş yalnız izinli türlerde olur.» |
+
+Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
+
+## Beşinci tur — FU09 tur 6 incelemesi sonrası (Beste, 2026-12-26)
+
+Kaynak: CT-APR-02 inceleme kaydı `docs/records/reviews/MOD-0155-FU09/2026-12-26-6851772c.md` (KOŞULLU) — F-26 ve F-27 sahip
+kararı istedi. Sorular önerileriyle koordinatör (CT) üzerinden iletildi. Sahibin sözü, iki soru için birlikte:
+«soruların önerilerin gibi». Aşağıdaki "Karar" sütunu kabul edilen önerinin metnidir; sahibin kendi cümlesi değildir. Sahibe giden metin (2026-12-26): (1) «Rapordaki
+ziyaret türü gerçek ziyaretle aynı olmak zorunda mı?», öneri «Evet; başlatılmış ziyarette tür kilitli gelsin.» (2) «Yüz yüze
+başlayıp "Uzaktan"a çevrilen ziyaret geri dönebilsin mi?», öneri «Evet; yalnız uzaktan başlayan dönemesin.» Tablodaki B seçenekleri
+inceleme kaydındaki kapanış önerilerinden yazıldı.
+
+| Kimlik | Soru ve seçenekler | Karar |
+|---|---|---|
+| K-FU09-9 (F-26) | Rapordaki ziyaret türü (`visitKindCode`) gerçek ziyaretten farklı olabilir mi? Sahibe gösterilen örnek: "Telefonla yapılan ziyaret bugün 'Yüz yüze' diye raporlanabiliyor." **A (öneri):** rapordaki tür gerçek ziyaretle aynı olmak zorunda. **B:** bugünkü gibi serbest kalır, kapsam dışı yazılır | **A.** Rapordaki tür gerçek ziyaretle aynı olmak zorundadır: yürütme kaydı varsa kayıttaki türe eşittir ve Web'de kilitli gelir |
+| K-FU09-10 (F-27) | K-FU09-8 "uzaktan başlayan" diyordu; paket kayıttaki güncel türe bakıp yüz yüze başlayıp uzaktana alınan ziyareti de geri döndürmüyordu. **A (öneri):** yalnız uzaktan başlayan ziyaret yüz yüzeye dönemez. **B:** `remote` olan hiçbir ziyaret dönemez | **A.** Yalnız uzaktan BAŞLAYAN ziyaret yüz yüzeye dönemez. Yüz yüze başlayıp `remote`'a çevrilen ziyaret `in_person`'a dönebilir (konum ve fotoğraf başlangıçta alınmıştı) |
+
+**CT uygulaması (sahibin sözü değildir; pakette böyle işaretli):**
+
+- K-FU09-9: yürütme kaydı yoksa `remote` yalnız üç uzak plan türünde, `in_person` her türde kabul edilir. Kural taslak, gönderme
+  ve gerekçeli düzeltmede aynıdır. Ret 409 `visit_report_visit_kind_mismatch`. Tür göndermeyen taslak kabul edilir. Dağıtımdan
+  önce yanlış türle gönderilmiş rapor saklı hâliyle okunur; düzeltilirken kayıttaki tür istenir. Ön doldurma izinli türleri
+  `allowedVisitKinds` olarak döner.
+- K-FU09-10: ziyaretin uzaktan başladığı `location.status = remote`'tan anlaşılır, yeni alan eklenmez. Dağıtımdan önce başlamış
+  ziyaretler yüz yüze başlamış gibi işlenir, çünkü o gün konum ve fotoğraf kuralı onlara uygulanmıştı.
 
 Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
