@@ -1461,4 +1461,42 @@ describe("hiring form: a refused date, a list that could not be read and a save 
     expect(window.showToast).toHaveBeenLastCalledWith(words.DraftSaved, "success");
     expect(messageKey()).toBe("");
   });
+
+  it.each(["#hcm-step-4-trigger", "#hcm-step-2-trigger"])("takes the old red message away when the date is put back and a step is opened (%s)", async (step) => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    await mistype("dateOfBirth", "31.02.abc");
+    await click("#hcm-form-save");
+    await type("dateOfBirth", FULL.dateOfBirth);
+    expect(messageKey()).toBe("ValidationFailed");
+
+    await click(step);
+
+    expect(messageKey()).toBe("");
+    expect(writes(server)).toHaveLength(0);
+  });
+
+  it("keeps the red message while the date still cannot be read", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    await mistype("dateOfBirth", "31.02.abc");
+    await click("#hcm-form-save");
+
+    await click("#hcm-step-4-trigger");
+
+    expect(messageKey()).toBe("ValidationFailed");
+  });
+
+  it("keeps the message of a save that could not be made when a step is opened with nothing to send", async () => {
+    const server = service({ draft: { ...FULL }, answers: (method) => (method === "PATCH" ? failed(503) : null) });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Yeni");
+    await click("#hcm-form-save");
+    expect(messageKey()).toBe("DependencyUnavailable");
+
+    await type("legalLastName", FULL.legalLastName);
+    await click("#hcm-step-4-trigger");
+
+    expect(messageKey()).toBe("DependencyUnavailable");
+  });
 });

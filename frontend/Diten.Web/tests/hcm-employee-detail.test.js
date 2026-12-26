@@ -394,6 +394,54 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
     expect(window.showToast).toHaveBeenCalledWith("L:DraftCancelled", "success");
   });
 
+  it("reads the history again from its first row after a cancellation, with one listener on its button", async () => {
+    const row = (name) => ({ occurredAtUtc: "2026-05-01T10:30:00+00:00", event: "hcm.employee-draft.updated", actor: named(name), reason: null, changes: [] });
+    const stored = [row("Birinci"), row("İkinci")];
+    let status = "Draft";
+    const pages = [];
+    window.Swal = global.Swal = { fire: vi.fn(async () => ({ isConfirmed: true, value: "Vazgeçildi" })) };
+    loadSharedConfirm();
+    // The service of this test gives one row a page.
+    await start((url) => {
+      if (url.endsWith("/cancel-any")) { status = "Cancelled"; stored.unshift(row("İptal")); return ok({ requestStatus: "Cancelled" }); }
+      if (!url.includes("/history")) return ok(summary(status));
+      const from = Number(url.match(/start=(\d+)/)[1]);
+      pages.push(from);
+      return ok({ total: stored.length, items: stored.slice(from, from + 1) });
+    }, { canCancel: true });
+    const rows = () => [...document.querySelectorAll("#hcm-request-history [data-history-list] li")].map((li) => li.textContent);
+    const more = () => document.querySelector("#hcm-request-history [data-history-more]").click();
+    expect(rows()).toHaveLength(1);
+
+    // The next page is asked for, and its answer is kept back until the list has been read again.
+    const answered = window.fetch;
+    let holding = true;
+    let release = null;
+    window.fetch = global.fetch = async (url, init) => {
+      const response = await answered(url, init);
+      if (!holding || !String(url).includes("/history")) return response;
+      holding = false;
+      await new Promise((resolve) => { release = resolve; });
+      return response;
+    };
+    more();
+    await until(() => release !== null);
+
+    button().click();
+    await until(() => rows().length === 1 && rows()[0].includes("İptal"));
+    expect(pages.at(-1)).toBe(0);
+    release();
+    await new Promise((r) => setTimeout(r, 30));
+    expect(rows()).toHaveLength(1);
+
+    const before = pages.length;
+    more();
+    await new Promise((r) => setTimeout(r, 30));
+    expect(pages.slice(before)).toEqual([1]);
+    expect(rows()).toHaveLength(2);
+    expect(rows()[1]).toContain("Birinci");
+  });
+
   it("repeats a cancellation that was not answered with the same key, and a new reason with a new one", async () => {
     let reason = "Vazgeçildi";
     const keys = [];

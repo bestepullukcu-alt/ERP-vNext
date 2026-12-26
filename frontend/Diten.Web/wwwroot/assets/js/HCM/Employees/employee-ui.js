@@ -162,10 +162,12 @@ window.HcmEmployeeUi = (function () {
         const toggle = (name, visible) => find(name)?.classList.toggle('d-none', !visible);
         let start = 0;
         let busy = false;
+        let reading = 0;
 
         const load = async () => {
             if (busy) return;
             busy = true;
+            const asked = reading;
             toggle('loading', true);
             toggle('error', false);
             toggle('more', false);
@@ -175,6 +177,7 @@ window.HcmEmployeeUi = (function () {
                 const response = await fetch(`${url}?start=${start}&length=20`, { method: 'GET', headers: headers() });
                 status = response.status;
                 payload = parse(await response.text());
+                if (asked !== reading) return;
                 if (!response.ok || !payload?.data) throw new Error('history');
 
                 const items = payload.data.items || [];
@@ -183,17 +186,32 @@ window.HcmEmployeeUi = (function () {
                 toggle('empty', start === 0);
                 toggle('more', items.length > 0 && start < payload.data.total);
             } catch (error) {
+                if (asked !== reading) return;
                 find('error').textContent = errorText(status, payload);
                 toggle('error', true);
                 toggle('more', start > 0);
             } finally {
-                toggle('loading', false);
-                busy = false;
+                // A reading that was dropped says nothing about the one that took its place.
+                if (asked === reading) {
+                    toggle('loading', false);
+                    busy = false;
+                }
             }
         };
 
+        // The record changed: the list is emptied and read again from its first row, and an answer to an earlier
+        // question that is still on its way is dropped.
+        const reload = () => {
+            reading += 1;
+            start = 0;
+            busy = false;
+            find('list').textContent = '';
+            toggle('empty', false);
+            return load();
+        };
+
         find('more')?.addEventListener('click', load);
-        return { load };
+        return { load, reload };
     };
 
     return { errorText, parse, formatDate, dateFieldFormat, dateFieldPlaceholder, formatMoment, statusText, requestStatusText, statusClass, requestStatusClass, paint, codeText, coded, named, directoryName, managerName, entered, setText, history, historyRow, PERMISSIONS };

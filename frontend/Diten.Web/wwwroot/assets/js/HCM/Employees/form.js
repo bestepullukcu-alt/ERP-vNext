@@ -345,7 +345,13 @@
             if (!(await create())) return 'failed';
         }
         const changed = changes();
-        if (Object.keys(changed).length === 0) return 'unchanged';
+        if (Object.keys(changed).length === 0) {
+            // Nothing waits to be sent and no date is refused: what was refused has been put right, so the message
+            // about it goes. Every other message stays.
+            const box = find('#hcm-form-message');
+            if (box.dataset.key === 'ValidationFailed' && !anyRefused()) box.classList.add('d-none');
+            return 'unchanged';
+        }
         const result = await request(
             'PATCH', `${base}/drafts/api/${state.draftId}`,
             Object.assign({ idempotencyKey: attempt('patch', changed) }, changed), state.draft?.eTag);
@@ -482,7 +488,8 @@
     // reading is dropped.
     const refreshOptions = async () => {
         const sequence = ++state.optionsSequence;
-        if (Object.keys(changes()).length > 0 && (await save()) === 'failed') return;
+        // With nothing to send this asks nothing of the service.
+        if ((await save()) === 'failed') return;
         if (sequence !== state.optionsSequence) return;
         if (!state.draftId) {
             renderChoice('organizationUnitId', waiting('needsCompany'), (unit) => unit.name);
@@ -906,10 +913,10 @@
         } else if (outcome === 'empty') {
             message('NothingToSave', 'info');
         } else if (outcome === 'saved' || (outcome === 'unchanged' && !behind && state.draft && !form.classList.contains('d-none'))) {
-            // Asked for by the save button: the notification says it once. With nothing to send the draft is saved already:
-            // a message about values that have since been put right goes too, and one that says something else stays.
+            // Asked for by the save button: the notification says it once. With nothing to send the draft is saved already,
+            // and a message that says something else stays.
             const box = find('#hcm-form-message');
-            if (outcome === 'saved' || ['DraftSaved', 'ValidationFailed'].includes(box.dataset.key)) box.classList.add('d-none');
+            if (outcome === 'saved' || box.dataset.key === 'DraftSaved') box.classList.add('d-none');
             toast('DraftSaved', 'success');
         }
     });

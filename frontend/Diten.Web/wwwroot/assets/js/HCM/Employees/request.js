@@ -17,7 +17,7 @@ window.HcmEmployeeRequest = (function () {
     };
 
     const draftId = () => encodeURIComponent(page.getAttribute('data-draft-id') || '');
-    const state = { eTag: '', attempt: null };
+    const state = { eTag: '', attempt: null, history: null };
 
     // The button is drawn by the server only for a holder of the key; it is shown only for a draft.
     const offerCancel = (requestStatus, eTag) => {
@@ -138,7 +138,11 @@ window.HcmEmployeeRequest = (function () {
         show('hcm-request-content', true);
 
         const historyRoot = document.querySelector('#hcm-request-history [data-history]');
-        if (historyRoot) U.history(historyRoot, `${api()}/history`, getAuthHeaders).load();
+        if (historyRoot) {
+            // One list for the page: a second reading of the summary reads the history again into the same one.
+            state.history = state.history || U.history(historyRoot, `${api()}/history`, getAuthHeaders);
+            state.history.reload();
+        }
     };
 
     document.addEventListener('DOMContentLoaded', () => {
