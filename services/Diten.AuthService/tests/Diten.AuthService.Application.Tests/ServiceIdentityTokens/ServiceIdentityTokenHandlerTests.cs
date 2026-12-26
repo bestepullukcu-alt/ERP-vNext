@@ -932,6 +932,224 @@ public sealed class ServiceIdentityTokenHandlerTests
         Assert.Contains($"\"clientCode\":\"{EligibilityCode}\"", row.Metadata, StringComparison.Ordinal);
     }
 
+    // ── MOD-0033-FU05 DL-1 — svc-platform (Diten.Platform) gets TRUSTED_MDM_REFERENCE_CONSUMER and nothing else ──────
+
+    private const string PlatformCode = "svc-platform";
+    private const string PlatformService = "Diten.Platform";
+
+    // AC-4 / AC-9 (handler half): issued under the code-derived id, one audit row under its code, nothing secret in it.
+    [Fact]
+    public async Task Platform_client_with_enabled_exact_grant_succeeds_and_is_audited_under_its_code()
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var identity = NewClient(verifier, PlatformCode, PlatformService, MdmReference);
+        var tenantA = Guid.NewGuid();
+        var audit = new RecordingAudit();
+
+        var response = await Handler(identity, new ExactGrantRepository(tenantA, identity.Id, MdmReference), verifier,
+            new DistinctIssuer(), audit).Handle(
+            new IssueServiceIdentityTokenCommand(PlatformCode, "secret", tenantA, MdmReference), CancellationToken.None);
+
+        Assert.True(response.IsSuccessful);
+        var row = Assert.Single(audit.Rows.Values);
+        AssertCarriesNoSecret(row, "secret", response.Data!.AccessToken, identity.ActiveCredentialHash);
+        Assert.Equal(ServiceIdentityTokenAudit.IssuedEvent, row.EventName);
+        Assert.Equal(tenantA, row.TenantId);
+        Assert.Contains($"\"clientCode\":\"{PlatformCode}\"", row.Metadata, StringComparison.Ordinal);
+        Assert.Contains($"\"audience\":\"{MdmReference}\"", row.Metadata, StringComparison.Ordinal);
+    }
+
+    // AC-2 (a): svc-platform asks another audience although an enabled wrong-purpose grant exists for exactly that
+    // request. Two layers refuse it (the pair table and identity audience = request), so only breaking both turns it red.
+    [Theory]
+    [MemberData(nameof(ServiceIdentityTokenAudiencePolicyTests.EveryOtherAudienceForPlatform),
+        MemberType = typeof(ServiceIdentityTokenAudiencePolicyTests))]
+    public async Task Platform_identity_asking_another_audience_is_audience_not_permitted_despite_a_matching_grant(string requested)
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var audit = new RecordingAudit();
+        var tenantId = Guid.NewGuid();
+        var identity = NewClient(verifier, PlatformCode, PlatformService, MdmReference);
+
+        var response = await Handler(identity, new ExactGrantRepository(tenantId, identity.Id, requested), verifier, audit: audit)
+            .Handle(new IssueServiceIdentityTokenCommand(PlatformCode, "secret", tenantId, requested), CancellationToken.None);
+
+        AssertAudienceNotPermitted(response, audit);
+    }
+
+    // AC-2 (b): the requested pair is in the table and granted, but the persisted identity has another purpose.
+    [Fact]
+    public async Task Platform_identity_with_the_workflow_purpose_cannot_get_the_mdm_reference_audience()
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var audit = new RecordingAudit();
+        var tenantId = Guid.NewGuid();
+        var identity = NewClient(verifier, PlatformCode, PlatformService, "TRUSTED_WORKFLOW_CONSUMER");
+
+        var response = await Handler(identity, new ExactGrantRepository(tenantId, identity.Id, MdmReference), verifier, audit: audit)
+            .Handle(new IssueServiceIdentityTokenCommand(PlatformCode, "secret", tenantId, MdmReference), CancellationToken.None);
+
+        AssertAudienceNotPermitted(response, audit);
+    }
+
+    // AC-2 (c): one direction. The receiver still cannot obtain a token for itself.
+    [Fact]
+    public async Task Mdm_identity_still_cannot_get_the_mdm_reference_audience()
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var audit = new RecordingAudit();
+        var tenantId = Guid.NewGuid();
+        var identity = NewClient(verifier, "mdm", "Diten.MDM", MdmReference);
+
+        var response = await Handler(identity, new ExactGrantRepository(tenantId, identity.Id, MdmReference), verifier, audit: audit)
+            .Handle(new IssueServiceIdentityTokenCommand("mdm", "secret", tenantId, MdmReference), CancellationToken.None);
+
+        AssertAudienceNotPermitted(response, audit);
+    }
+
+    // AC-2 (d): a persisted Diten.Platform identity whose own purpose IS the other audience, granted for it. Identity
+    // audience = request, so the pair table alone refuses it.
+    [Theory]
+    [MemberData(nameof(ServiceIdentityTokenAudiencePolicyTests.EveryOtherAudienceForPlatform),
+        MemberType = typeof(ServiceIdentityTokenAudiencePolicyTests))]
+    public async Task Platform_identity_persisted_with_another_audience_cannot_get_that_audience(string audience)
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var audit = new RecordingAudit();
+        var tenantId = Guid.NewGuid();
+        var identity = NewClient(verifier, PlatformCode, PlatformService, audience);
+
+        var response = await Handler(identity, new ExactGrantRepository(tenantId, identity.Id, audience), verifier, audit: audit)
+            .Handle(new IssueServiceIdentityTokenCommand(PlatformCode, "secret", tenantId, audience), CancellationToken.None);
+
+        AssertAudienceNotPermitted(response, audit);
+    }
+
+    // AC-3: a persisted identity under a spelling variant of the service name, with an enabled grant.
+    [Theory]
+    [InlineData("diten.platform")]
+    [InlineData("DITEN.PLATFORM")]
+    [InlineData("Diten.Platform ")]
+    [InlineData(" Diten.Platform")]
+    [InlineData("Diten.Platform\t")]
+    [InlineData("Diten.PlatformService")]
+    [InlineData("Diten.Platform.API")]
+    [InlineData("Diten.Plat")]
+    public async Task Platform_name_variant_identity_is_audience_not_permitted_despite_a_grant(string service)
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var audit = new RecordingAudit();
+        var tenantId = Guid.NewGuid();
+        var identity = NewClient(verifier, PlatformCode, service, MdmReference);
+
+        var response = await Handler(identity, new ExactGrantRepository(tenantId, identity.Id, MdmReference), verifier, audit: audit)
+            .Handle(new IssueServiceIdentityTokenCommand(PlatformCode, "secret", tenantId, MdmReference), CancellationToken.None);
+
+        AssertAudienceNotPermitted(response, audit);
+    }
+
+    // AC-6: no audience value resolves to the audit audience, never to the MDM one, even with an enabled MDM grant.
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    public async Task Platform_identity_with_empty_audience_cannot_get_the_mdm_reference_audience(string? persisted)
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var audit = new RecordingAudit();
+        var tenantId = Guid.NewGuid();
+        var identity = NewClient(verifier, PlatformCode, PlatformService, persisted);
+
+        var response = await Handler(identity, new ExactGrantRepository(tenantId, identity.Id, MdmReference), verifier, audit: audit)
+            .Handle(new IssueServiceIdentityTokenCommand(PlatformCode, "secret", tenantId, MdmReference), CancellationToken.None);
+
+        AssertAudienceNotPermitted(response, audit);
+    }
+
+    // AC-5: a grant for tenant A does not issue for tenant B: 403 (recorded exception), no token, a coded denial row.
+    [Fact]
+    public async Task Platform_client_granted_for_tenant_A_is_refused_for_tenant_B_with_a_denial_row()
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var audit = new RecordingAudit();
+        var tenantA = Guid.NewGuid();
+        var tenantB = Guid.NewGuid();
+        var identity = NewClient(verifier, PlatformCode, PlatformService, MdmReference);
+        var handler = Handler(identity, new ExactGrantRepository(tenantA, identity.Id, MdmReference), verifier, new DistinctIssuer(), audit);
+
+        var forA = await handler.Handle(new IssueServiceIdentityTokenCommand(PlatformCode, "secret", tenantA, MdmReference), CancellationToken.None);
+        var forB = await handler.Handle(new IssueServiceIdentityTokenCommand(PlatformCode, "secret", tenantB, MdmReference), CancellationToken.None);
+
+        Assert.True(forA.IsSuccessful);
+        Assert.Equal(403, forB.StatusCode);
+        Assert.Null(forB.Data);
+        Assert.Equal(["Service client is not granted for the requested tenant and audience."], forB.Errors);
+        var denial = Assert.Single(audit.Rows.Values, row => row.EventName == ServiceIdentityTokenAudit.DeniedEvent);
+        Assert.Equal(tenantB, denial.TenantId);
+        Assert.Contains($"\"result\":\"{ServiceIdentityTokenAudit.Results.TenantGrantMissing}\"", denial.Metadata, StringComparison.Ordinal);
+        Assert.Contains($"\"clientCode\":\"{PlatformCode}\"", denial.Metadata, StringComparison.Ordinal);
+    }
+
+    // Failure path: wrong, expired or revoked credential is 401 with today's body, and no credential is in the row.
+    [Theory]
+    [InlineData("wrong-secret")]
+    [InlineData("expired-previous")]
+    [InlineData("revoked")]
+    public async Task Platform_client_with_a_bad_credential_or_revoked_identity_is_401_with_todays_body(string fault)
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var audit = new RecordingAudit();
+        var now = new DateTimeOffset(2026, 12, 25, 9, 0, 0, TimeSpan.Zero);
+        var identity = NewClient(verifier, PlatformCode, PlatformService, MdmReference);
+        var presented = fault == "revoked" ? "secret" : fault;
+        if (fault == "revoked") identity.IsRevoked = true;
+        if (fault == "expired-previous")
+        {
+            identity.PreviousCredentialHash = verifier.Hash(presented);
+            identity.PreviousCredentialVersion = "v0";
+            identity.PreviousValidUntilUtc = now.AddSeconds(-1);
+        }
+
+        var response = await Handler(identity, new GrantRepository(true), verifier, audit: audit, clock: new FixedClock(now)).Handle(
+            new IssueServiceIdentityTokenCommand(PlatformCode, presented, Guid.NewGuid(), MdmReference), CancellationToken.None);
+
+        AssertAuthenticationFailed(response);
+        AssertCarriesNoSecret(Assert.Single(audit.Rows.Values), presented, "secret", identity.ActiveCredentialHash);
+    }
+
+    // AC-9: the leak path of a refusal is its audit row and its error text (the handler has no logger).
+    [Fact]
+    public async Task Platform_denied_audit_row_carries_no_secret()
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var audit = new RecordingAudit();
+        var secret = "fu05-denied-" + Guid.NewGuid().ToString("N");
+        var identity = NewClient(verifier, PlatformCode, PlatformService, MdmReference, secret);
+
+        var response = await Handler(identity, new GrantRepository(false), verifier, audit: audit).Handle(
+            new IssueServiceIdentityTokenCommand(PlatformCode, secret, Guid.NewGuid(), MdmReference), CancellationToken.None);
+
+        Assert.Equal(403, response.StatusCode);
+        AssertCarriesNoSecret(Assert.Single(audit.Rows.Values), secret, identity.ActiveCredentialHash);
+        Assert.All(response.Errors, error => Assert.DoesNotContain(secret, error, StringComparison.Ordinal));
+    }
+
+    // AC-10: the token is signed but its event cannot be recorded — no token leaves, 503 with the audit code.
+    [Fact]
+    public async Task Platform_client_gets_no_token_when_the_audit_log_cannot_be_written()
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var tenantId = Guid.NewGuid();
+        var identity = NewClient(verifier, PlatformCode, PlatformService, MdmReference);
+
+        var response = await Handler(identity, new ExactGrantRepository(tenantId, identity.Id, MdmReference), verifier,
+            new DistinctIssuer(), new FailingAudit()).Handle(
+            new IssueServiceIdentityTokenCommand(PlatformCode, "secret", tenantId, MdmReference), CancellationToken.None);
+
+        Assert.Equal(503, response.StatusCode);
+        Assert.Null(response.Data);
+        Assert.Contains(response.ErrorCodes, error => error.Code == IssueServiceIdentityTokenHandler.AuditUnavailableCode);
+    }
+
     private static void AssertAudienceNotPermitted(Response<ServiceIdentityTokenResponse> response, RecordingAudit audit)
     {
         Assert.Equal(403, response.StatusCode);

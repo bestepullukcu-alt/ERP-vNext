@@ -143,6 +143,8 @@ public sealed class ServiceIdentityTokenSecurityContractTests
     [InlineData("svc-manufacturing", "Diten.Manufacturing")]
     [InlineData("svc-supplychain", "Diten.SupplyChain")]
     [InlineData("svc-goal", "Diten.GOAL")]
+    // MOD-0033-FU05 DL-1 AC-4: Platform's token names MDM; no receiver audience of Platform itself accepts it.
+    [InlineData("svc-platform", "Diten.Platform")]
     public void Reference_client_token_validates_only_for_the_mdm_receiver_audience(string clientCode, string serviceName)
     {
         using var rsa = System.Security.Cryptography.RSA.Create(2048);
@@ -183,7 +185,7 @@ public sealed class ServiceIdentityTokenSecurityContractTests
         foreach (var platformAudience in new[]
                  {
                      "TRUSTED_AUDIT_SOURCE_INGEST", "TRUSTED_WORKFLOW_CONSUMER", "TRUSTED_REFERENCE_DATA_CONSUMER",
-                     "TRUSTED_DOCUMENT_REPOSITORY_CONSUMER"
+                     "TRUSTED_DOCUMENT_REPOSITORY_CONSUMER", "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER"
                  })
             Assert.ThrowsAny<Microsoft.IdentityModel.Tokens.SecurityTokenInvalidAudienceException>(
                 () => handler.ValidateToken(token, For(platformAudience), out _));

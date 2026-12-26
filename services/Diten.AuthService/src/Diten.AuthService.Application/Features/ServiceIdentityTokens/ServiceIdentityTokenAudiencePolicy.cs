@@ -7,6 +7,8 @@ public static class ServiceIdentityTokenAudiencePolicy
     public const string ManufacturingServiceName = "Diten.Manufacturing";
     public const string SupplyChainServiceName = "Diten.SupplyChain";
     public const string GoalServiceName = "Diten.GOAL";
+    // MOD-0033-FU05 DL-1: Platform reads MDM reference data; WHICH data is limited by MDM's allow list, not here.
+    public const string PlatformServiceName = "Diten.Platform";
 
     public const string TrustedAuditSourceIngest = "TRUSTED_AUDIT_SOURCE_INGEST";
     public const string TrustedWorkflowConsumer = "TRUSTED_WORKFLOW_CONSUMER";
@@ -34,7 +36,8 @@ public static class ServiceIdentityTokenAudiencePolicy
         || IsPair(serviceName, audience, ManufacturingServiceName, TrustedMdmReferenceConsumer)
         || IsPair(serviceName, audience, SupplyChainServiceName, TrustedMdmReferenceConsumer)
         || IsPair(serviceName, audience, GoalServiceName, TrustedMdmReferenceConsumer)
-        || IsPair(serviceName, audience, SupplyChainServiceName, TrustedSupplierEligibilityConsumer);
+        || IsPair(serviceName, audience, SupplyChainServiceName, TrustedSupplierEligibilityConsumer)
+        || IsPair(serviceName, audience, PlatformServiceName, TrustedMdmReferenceConsumer);
 
     public static bool TryResolveIdentityAudience(string? persistedAudience, out string audience)
     {
