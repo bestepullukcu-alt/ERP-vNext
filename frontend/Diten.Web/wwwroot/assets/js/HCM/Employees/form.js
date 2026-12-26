@@ -47,6 +47,7 @@
         attempts: {},
         optionsSequence: 0,
         checkSequence: 0,
+        judging: null,
         candidates: [],
         checked: [],
         decision: null,
@@ -241,6 +242,15 @@
         feedback(name, unreadable ? t('FieldDateUnreadable') : '');
     };
 
+    // When a date box is left, the calendar library writes its own reading of the text at once (nothing for text it cannot
+    // read, another day for a day that does not exist) and the date field judges the text afterwards, at the latest one
+    // turn later. The form is not read in between: the first turn lets the leaving reach every listener, and the wait after
+    // it lets a judgement that was put off be made.
+    const datesJudged = async () => {
+        await new Promise((resolve) => window.setTimeout(resolve, 0));
+        while (state.judging) await state.judging;
+    };
+
     // The result of a command is also given by the product's notification. A missing permission is not one.
     const toast = (key, kind) => window.showToast?.(t(key), kind);
 
@@ -346,6 +356,7 @@
 
     // Resolves to 'saved', 'unchanged', 'empty' or 'failed'.
     const saveOnce = async () => {
+        await datesJudged();
         if (!state.draftId) {
             // An empty form opens no draft.
             if (Object.keys(changes()).length === 0) {
@@ -990,7 +1001,15 @@
         // A new text ends what the page said about the old one.
         box.addEventListener('input', () => markField(name, false));
         // Leaving the box can end a refusal without any change of the value; the date field may judge one turn later.
-        box.addEventListener('blur', () => window.setTimeout(() => followRefusedDate(name), 0));
+        // This listener is added after the date field's own, so a judgement it puts off is made before this turn.
+        box.addEventListener('blur', () => {
+            const judging = new Promise((resolve) => window.setTimeout(() => {
+                if (state.judging === judging) state.judging = null;
+                resolve();
+                followRefusedDate(name);
+            }, 0));
+            state.judging = judging;
+        });
     });
     if (window.jQuery?.fn?.select2) {
         const select = window.jQuery(input('legalEntityId'));

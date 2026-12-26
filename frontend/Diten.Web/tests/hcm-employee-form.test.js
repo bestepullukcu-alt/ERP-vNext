@@ -1526,4 +1526,70 @@ describe("hiring form: a refused date, a list that could not be read and a save 
     expect(shown('#hcm-form-message [data-action="reload"]')).toBe(true);
     expect(writes(server)).toHaveLength(0);
   });
+
+  // A date box is left while its calendar is open, or after the calendar was shut.
+  const leaveWith = async (name, text, calendar) => {
+    const node = shownBox(name);
+    node.focus();
+    if (calendar === "shut") control(name)._flatpickr.close();
+    expect(control(name)._flatpickr.isOpen).toBe(calendar === "open");
+    node.value = text;
+    node.dispatchEvent(new Event("input", { bubbles: true }));
+    node.blur();
+    await settle();
+  };
+  const sentFor = (server, name) => writes(server).filter((r) => r.method === "PATCH" && name in r.body).map((r) => r.body[name]);
+
+  it.each([["open", "abc"], ["open", "31.02.2027"], ["shut", "abc"], ["shut", "31.02.2027"]])(
+    "never sends a start date that could not be read (calendar %s, %s)", async (calendar, text) => {
+      const server = service({ draft: { ...FULL } });
+      await mount(server, { draftId: ID });
+
+      await leaveWith("plannedStartDate", text, calendar);
+      await click("#hcm-form-save");
+
+      expect(sentFor(server, "plannedStartDate")).toEqual([]);
+      expect(server.stored.draft.plannedStartDate).toBe(FULL.plannedStartDate);
+      expect(shownBox("plannedStartDate").getAttribute("aria-invalid")).toBe("true");
+      expect(messageKey()).toBe("ValidationFailed");
+    });
+
+  it.each(["open", "shut"])("saves a typed start date and reads the lists again after it (calendar %s)", async (calendar) => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    const before = server.asked.length;
+
+    await leaveWith("plannedStartDate", "01.04.2027", calendar);
+
+    expect(sentFor(server, "plannedStartDate")).toEqual(["2027-04-01"]);
+    const later = server.asked.slice(before);
+    const saved = later.findIndex((r) => r.method === "PATCH");
+    expect(later.slice(saved + 1).some((r) => r.url.endsWith("/options"))).toBe(true);
+  });
+
+  it.each(["open", "shut"])("sends an empty start date that the reader deleted (calendar %s)", async (calendar) => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+
+    await leaveWith("plannedStartDate", "", calendar);
+
+    expect(sentFor(server, "plannedStartDate")).toEqual([null]);
+  });
+
+  // A save asked for in the same moment as the box is left: the date has not been judged yet.
+  it.each(["contractEndDate", "dateOfBirth"])("waits for %s to be judged before it saves", async (name) => {
+    const server = service({ draft: { ...FULL } });
+    const form = await mount(server, { draftId: ID });
+    const node = shownBox(name);
+    node.focus();
+    node.value = "31.02.abc";
+    node.dispatchEvent(new Event("input", { bubbles: true }));
+    node.blur();
+
+    await form.save();
+    await settle();
+
+    expect(sentFor(server, name)).toEqual([]);
+    expect(node.getAttribute("aria-invalid")).toBe("true");
+  });
 });
