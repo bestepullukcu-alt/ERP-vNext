@@ -116,3 +116,12 @@ Teyit (Beste, 2026-12-07): K-FU06-19'un "temsilciye asla verilmez" kuralı `crm.
 Not (F-1): K-FU06-21'in (`crm-mobile-answers-2026-12-09-owner-decisions.md`) canlı kabul ölçümü pakette
 `contentStatus=published&includeArchived=false&filePinned=false` sorgusuyla yazıldı; süzgeçsiz liste kaydedilemeyen arşivli
 satır yüzünden boşalmayabilir. Kararın özü (yazar bir kez kaydeder) değişmez.
+
+## Sekizinci tur — inceleme 7e0fff89 sonrası (öneri; sahip kararı bekleniyor)
+
+> Bu bölüm karar değildir. Kaynak: `docs/records/reviews/MOD-0162-FU06/2026-12-26-7e0fff89.md` (F-8). Kanıtlar `origin/main`
+> 5f2784028'de okundu. Öteki bulgular (F-7, F-9…F-14) var olan kararları netleştirir; paketin §18.2'sinde yerleri yazılıdır.
+
+| Kimlik | Soru (bulgu) | Seçenekler | Öneri | Sahip kararı |
+|---|---|---|---|---|
+| K-FU06-24 | Video içeriğe adresle (`Url`) bağlanır; MLR'den sonra adres başka videoya çevrilirse içerik "MLR onaylı" kalıyor (F-8) | (a) `Url` değişimi de eski onayı düşürür; yeni MLR ya da elle teyit gerekir · (b) sınır adıyla kabul edilir | (a) | bekleniyor |
