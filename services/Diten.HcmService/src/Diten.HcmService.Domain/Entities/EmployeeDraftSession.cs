@@ -38,6 +38,11 @@ public sealed class EmployeeDraftSession : EntityBase
     public EmployeeProtectedFields? Protected { get; private set; }
 
     public Guid? LinkedPersonId { get; set; }
+    public Guid? LinkedEmployeeId { get; set; }
+    public SimilarPersonDecision? SimilarPersonDecision { get; set; }
+
+    /// <summary>The candidates the owner saw when the decision was taken; only their ids.</summary>
+    public List<Guid>? SeenCandidateKeys { get; set; }
 
     // Set when the request is sent for approval; a draft that was never sent has neither.
     public DateTimeOffset? SubmittedAtUtc { get; set; }

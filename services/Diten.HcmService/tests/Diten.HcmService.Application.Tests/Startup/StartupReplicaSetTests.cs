@@ -53,7 +53,7 @@ public sealed class StartupReplicaSetTests(HcmReplicaSetFixture mongo)
     {
         await using var service = new HcmApiFactory(mongo.ConnectionString, "hcm_first_start");
 
-        await service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission).OpenAsync();
+        await service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission).OpenAsync();
 
         var database = mongo.Client.GetDatabase("hcm_first_start");
         var indexes = new SortedDictionary<string, string[]>(StringComparer.Ordinal);
@@ -65,7 +65,7 @@ public sealed class StartupReplicaSetTests(HcmReplicaSetFixture mongo)
 
         Assert.Equal(
             ["ix_draft_date_of_birth_digest", "ix_draft_key_versions", "ix_draft_list_tr", "ix_draft_personal_email_digest", "ix_draft_status_owner",
-             "ix_draft_work_email", "ux_draft_open_person", "ux_draft_owner_create_key"],
+             "ix_draft_work_email", "ux_draft_open_employee", "ux_draft_open_person", "ux_draft_owner_create_key"],
             indexes["hcm_employee_draft_sessions"]);
         Assert.Equal(
             ["ix_employee_date_of_birth_digest", "ix_employee_key_versions", "ix_employee_list_tr", "ix_employee_personal_email_digest",

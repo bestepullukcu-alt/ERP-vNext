@@ -22,7 +22,7 @@ public sealed class DraftHistoryTests(HcmReplicaSetFixture mongo) : IAsyncLifeti
     public async Task Every_change_leaves_a_row_with_the_old_and_the_new_value()
     {
         var (tenant, user) = (Guid.NewGuid(), Guid.NewGuid());
-        var caller = _service.Caller(tenant, user, HcmDrafts.DraftPermission);
+        var caller = _service.Caller(tenant, user, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
         var (id, etag) = await caller.OpenAsync();
         var first = await caller.PatchAsync(id, etag, new { idempotencyKey = "p1", legalFirstName = "Yapay", plannedStartDate = "2027-01-31" });
         var second = await caller.PatchAsync(id, first.Data.GetProperty("eTag").GetString(), new { idempotencyKey = "p2", legalFirstName = "Örnek", plannedStartDate = (string?)null });
@@ -47,7 +47,7 @@ public sealed class DraftHistoryTests(HcmReplicaSetFixture mongo) : IAsyncLifeti
     public async Task A_draft_opened_31_days_ago_is_still_edited()
     {
         var tenant = Guid.NewGuid();
-        var caller = _service.Caller(tenant, null, HcmDrafts.DraftPermission);
+        var caller = _service.Caller(tenant, null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
         var (id, etag) = await caller.OpenAsync();
         var opened = DateTimeOffset.UtcNow.AddDays(-31);
         await Db.GetCollection<BsonDocument>(HcmCollections.DraftSessions).UpdateOneAsync(

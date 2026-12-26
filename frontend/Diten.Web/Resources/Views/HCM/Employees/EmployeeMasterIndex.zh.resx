@@ -49,4 +49,6 @@
   <data name="ViewRequest" xml:space="preserve"><value>打开申请摘要</value></data>
   <data name="ViewStartingSoon" xml:space="preserve"><value>即将入职</value></data>
   <data name="NoManager" xml:space="preserve"><value>无上级经理</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>新建员工</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>编辑草稿</value></data>
 </root>

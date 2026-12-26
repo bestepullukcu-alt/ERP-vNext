@@ -49,4 +49,6 @@
   <data name="ViewRequest" xml:space="preserve"><value>Ouvrir le résumé de la demande</value></data>
   <data name="ViewStartingSoon" xml:space="preserve"><value>Arrivées prochaines</value></data>
   <data name="NoManager" xml:space="preserve"><value>Aucun responsable</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>Nouvel employé</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>Modifier le brouillon</value></data>
 </root>

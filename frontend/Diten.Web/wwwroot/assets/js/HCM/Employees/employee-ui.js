@@ -83,18 +83,26 @@ window.HcmEmployeeUi = (function () {
         LegalMiddleName: 'MiddleName', LegalLastName: 'LastName', WorkEmail: 'WorkEmail', OrganizationUnitId: 'OrganizationUnit',
         PositionId: 'Position', ContractType: 'ContractType', ContractEndDate: 'ContractEndDate', WorkMode: 'WorkMode',
         ProbationEndDate: 'ProbationEndDate', FirstHireDate: 'FirstHireDate', DateOfBirth: 'DateOfBirth',
-        PersonalEmail: 'PersonalEmail', MobilePhone: 'MobilePhone', RequestStatus: 'RequestStatus'
+        PersonalEmail: 'PersonalEmail', MobilePhone: 'MobilePhone', RequestStatus: 'RequestStatus',
+        SimilarPersonDecision: 'SimilarPersonDecision', LinkedEmployeeId: 'LinkedEmployee', LinkedPersonId: 'LinkedPerson'
     };
-    const EVENTS = { 'hcm.employee-draft.created': 'EventCreated', 'hcm.employee-draft.updated': 'EventUpdated', 'hcm.employee-draft.submission-requested': 'EventSubmitted' };
+    const EVENTS = {
+        'hcm.employee-draft.created': 'EventCreated', 'hcm.employee-draft.updated': 'EventUpdated', 'hcm.employee-draft.submission-requested': 'EventSubmitted',
+        'hcm.employee-draft.similar-person-decided': 'EventSimilarPersonDecided', 'hcm.employee-draft.cancelled': 'EventCancelled'
+    };
+    const DECISIONS = { SamePerson: 'DecisionSamePerson', DifferentPerson: 'DecisionDifferentPerson' };
     const DATE_FIELDS = ['PlannedStartDate', 'ContractEndDate', 'ProbationEndDate', 'FirstHireDate', 'DateOfBirth'];
 
     const historyValue = (field, value) => {
         if (value === null || value === undefined || value === '') return '—';
         if (DATE_FIELDS.includes(field)) return formatDate(value) || '—';
-        if (field === 'WorkerType') return codeText('workerType', value) || '—';
-        if (field === 'ContractType') return codeText('contractType', value) || '—';
-        if (field === 'WorkMode') return codeText('workMode', value) || '—';
-        if (field === 'RequestStatus') return requestStatusText(value) || '—';
+        // A code this screen does not know is said to be unknown: an empty one is a different thing, and the code is not shown.
+        const unknown = () => L().ValueUnknown || '';
+        if (field === 'WorkerType') return codeText('workerType', value) || unknown();
+        if (field === 'ContractType') return codeText('contractType', value) || unknown();
+        if (field === 'WorkMode') return codeText('workMode', value) || unknown();
+        if (field === 'RequestStatus') return requestStatusText(value) || unknown();
+        if (field === 'SimilarPersonDecision') return word(DECISIONS, value) || unknown();
         return String(value);
     };
 

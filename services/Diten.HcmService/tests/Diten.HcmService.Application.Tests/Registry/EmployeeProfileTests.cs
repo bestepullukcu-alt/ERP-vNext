@@ -276,7 +276,7 @@ public sealed class EmployeeProfileTests(HcmReplicaSetFixture mongo)
     public async Task The_summary_carries_the_same_version_tag_as_the_owners_reading()
     {
         await using var world = new RegistryWorld(mongo, "hcm_summary_tag");
-        var owner = world.Service.Caller(world.Tenant, world.User, HcmDrafts.DraftPermission);
+        var owner = world.Service.Caller(world.Tenant, world.User, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
         var (id, etag) = await owner.OpenAsync();
         var reader = world.Service.Caller(world.Tenant, Guid.NewGuid(), View, Sensitive, Wide);
         async Task<(string Owner, string Summary)> TagsAsync()

@@ -48,7 +48,7 @@ const ok = (data) => ({ status: 200, body: { data, errors: [] } });
 const failed = (status, errors, data = null) => ({ status, body: { data, errors, message: "HCM draft dependency unavailable." } });
 
 let listeners = [];
-const mount = async (screen, answers) => {
+const mount = async (screen, answers, { canCancel = false } = {}) => {
   listeners.forEach(([type, fn]) => document.removeEventListener(type, fn));
   listeners = [];
   const add = document.addEventListener.bind(document);
@@ -67,15 +67,17 @@ const mount = async (screen, answers) => {
       .replace(/@\*[\s\S]*?\*@/g, "")
       .replace(/@if \(canViewHistory\)\s*\{([\s\S]*?<\/section>)\s*\}/, "$1")
       .replace(/<partial name="~\/Views\/HCM\/Employees\/_DetailHistory\.cshtml" \/>/, history)
+      .replace(/@if \(canCancel\)\s*\{([\s\S]*?<\/button>\s*<\/div>)\s*\}/, canCancel ? "$1" : "")
+      .replace("@Html.AntiForgeryToken()", '<input type="hidden" name="__RequestVerificationToken" value="token-1">')
       .replace("@draftSessionId", "d-1")
       .replace(/@Localizer\["(\w+)"\]/g, "$1");
     document.body.innerHTML = body;
   }
   window.L10n = words;
   const asked = [];
-  window.fetch = global.fetch = async (url) => {
+  window.fetch = global.fetch = async (url, init = {}) => {
     asked.push(String(url));
-    const answer = answers(String(url));
+    const answer = answers(String(url), init);
     return { ok: answer.status === 200, status: answer.status, text: async () => JSON.stringify(answer.body) };
   };
   loadScript("wwwroot/assets/js/HCM/Employees/employee-ui.js");
@@ -174,6 +176,24 @@ describe("HCM employee profile", () => {
     expect(field("workMode")).toBe("L:NotEntered");
   });
 
+  it("says in the history that a code is unknown, keeps a dash for none and never writes the code", async () => {
+    const fields = ["WorkerType", "ContractType", "WorkMode", "RequestStatus"];
+    const known = { WorkerType: "intern", ContractType: "indefinite", WorkMode: "full-time", RequestStatus: "Draft" };
+    const words = { WorkerType: "L:WorkerIntern", ContractType: "L:ContractIndefinite", WorkMode: "L:WorkFullTime", RequestStatus: "L:StatusDraft" };
+    const changes = fields.flatMap((name) => [
+      { field: name, hidden: false, reference: false, oldValue: "old-word", newValue: null },
+      { field: name, hidden: false, reference: false, oldValue: "", newValue: known[name] }
+    ]);
+    const item = { occurredAtUtc: "2026-05-01T10:30:00+00:00", event: "hcm.employee-draft.updated", actor: named("Kişi"), reason: null, changes };
+    await mount("details", (url) => (url.includes("/history") ? ok({ items: [item], total: 1 }) : ok(profile)));
+    await until(() => document.querySelectorAll("[data-history-list] li").length === 1);
+
+    const lines = [...document.querySelectorAll("[data-history-list] li div.small.text-break")].map((line) => line.textContent);
+    const label = { WorkerType: "L:WorkerType", ContractType: "L:ContractType", WorkMode: "L:WorkMode", RequestStatus: "L:RequestStatus" };
+    expect(lines).toEqual(fields.flatMap((name) => [`${label[name]}: L:ValueUnknown → —`, `${label[name]}: — → ${words[name]}`]));
+    expect(document.querySelector("[data-history-list]").textContent).not.toContain("old-word");
+  });
+
   it("ties every tab to its section", () => {
     const view = read("Views", "HCM", "Employees", "Details.cshtml");
     for (const tab of ["general", "employment", "contact", "history"]) {
@@ -254,5 +274,172 @@ describe("HCM request summary", () => {
     expect(document.getElementById("hcm-request-error").textContent).toBe("L:ErrorProtectedUnreadable");
     expect(visible("hcm-request-content")).toBe(false);
     expect(document.body.innerHTML).not.toContain("etag-7");
+  });
+});
+
+/* MOD-0251 DL-3 (Ek-15) — the cancellation and the similar-person decision under their own names, in all seven languages. */
+describe("history of a similar-person decision and a cancellation", () => {
+  const languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
+  const wordsOf = (language) => {
+    const xml = read("Resources", "Views", "HCM", "Employees", `EmployeeMasterDetail.${language}.resx`);
+    const values = {};
+    for (const [, key, value] of xml.matchAll(/<data name="(\w+)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)) values[key] = value;
+    return Object.fromEntries(Object.keys(words).map((key) => [key, values[key]]));
+  };
+  const chosen = "3f1c2a9e-0000-4000-8000-000000000001";
+  const row = (event, changes) => ({ occurredAtUtc: "2026-05-01T10:30:00+00:00", event, actor: named("Deneme"), reason: null, changes });
+  const page = {
+    total: 2,
+    items: [
+      row("hcm.employee-draft.cancelled", [{ field: "RequestStatus", hidden: false, reference: false, oldValue: "Draft", newValue: "Cancelled" }]),
+      row("hcm.employee-draft.similar-person-decided", [
+        { field: "SimilarPersonDecision", hidden: false, reference: false, oldValue: "DifferentPerson", newValue: "SamePerson" },
+        { field: "LinkedEmployeeId", hidden: false, reference: true, newValue: chosen },
+        { field: "LinkedPersonId", hidden: false, reference: true },
+        { field: "SimilarPersonDecision", hidden: false, reference: false, newValue: "SomethingElse" }
+      ])
+    ]
+  };
+
+  for (const screen of ["details", "request"]) {
+    for (const language of languages) {
+      it(`${screen} (${language}) names both events, the fields and the decision`, async () => {
+        const english = { ...words };
+        const said = wordsOf(language);
+        Object.assign(words, said);
+        try {
+          await mount(screen, (url) => ok(url.includes("history") ? page : url.includes("summary") ? summary : profile));
+          await until(() => document.querySelectorAll("[data-history-list] li").length === 2);
+          const [cancelled, decided] = [...document.querySelectorAll("[data-history-list] li")].map((li) => li.textContent);
+          expect(Object.values(said).every(Boolean)).toBe(true);
+          expect(cancelled).toContain(said.EventCancelled);
+          expect(cancelled).toContain(`${said.RequestStatus}: ${said.StatusDraft} → ${said.StatusCancelled}`);
+          expect(decided).toContain(said.EventSimilarPersonDecided);
+          expect(decided).toContain(`${said.SimilarPersonDecision}: ${said.DecisionDifferentPerson} → ${said.DecisionSamePerson}`);
+          expect(decided).toContain(`${said.LinkedEmployee}: ${said.ValueChanged}`);
+          expect(decided).toContain(`${said.LinkedPerson}: ${said.ValueChanged}`);
+          expect(decided).toContain(`${said.SimilarPersonDecision}: — → ${said.ValueUnknown}`);
+          const shown = document.querySelector("[data-history-list]").textContent;
+          expect(shown).not.toContain(said.EventOther);
+          for (const raw of ["SamePerson", "DifferentPerson", "SomethingElse", "hcm.employee-draft", "SeenCandidateKeys", "IsOpen", chosen, "True", "False", "undefined"]) {
+            expect(shown).not.toContain(raw);
+          }
+        } finally {
+          Object.assign(words, english);
+        }
+      });
+    }
+  }
+});
+
+/* The product's confirmation component, run as it is written; only SweetAlert underneath it is fake. */
+const loadSharedConfirm = () => {
+  const source = read("Views", "Shared", "_GlobalConfirmation.cshtml");
+  const script = source.slice(source.indexOf("window.DitenDialogAppearance = function"), source.lastIndexOf("</script>"))
+    .replace(/@Json\.Serialize\(SharedLocalizer\["([^"]+)"\]\.Value\)/g, '"$1"');
+  // eslint-disable-next-line no-new-func
+  new Function("window", "Swal", script)(window, window.Swal);
+};
+
+describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", () => {
+  const summary = (requestStatus) => ({ fullName: "Yapay Aday", requestStatus, sensitiveHidden: true, sensitive: null, eTag: "\"7\"" });
+  const button = () => document.getElementById("hcm-request-cancel");
+  const offered = () => !!button() && visible("hcm-request-actions");
+  const start = async (answers, options) => {
+    const asked = await mount("request", answers, options);
+    document.dispatchEvent(new Event("DOMContentLoaded"));
+    await new Promise((r) => setTimeout(r, 30));
+    return asked;
+  };
+
+  it("shows the button for a draft only, and only to a holder of the key", async () => {
+    await start(() => ok(summary("Draft")), { canCancel: true });
+    expect(offered()).toBe(true);
+    await start(() => ok(summary("PendingApproval")), { canCancel: true });
+    expect(offered()).toBe(false);
+    await start(() => ok(summary("Draft")), { canCancel: false });
+    expect(button()).toBeNull();
+
+    const view = read("Views", "HCM", "Employees", "Request.cshtml");
+    const rule = view.slice(view.indexOf("var canCancel ="), view.indexOf("}", view.indexOf("var canCancel =")));
+    expect(rule).toContain('HasPermission(User, "mod0251.employee.cancel-any-draft")');
+    expect(rule).toContain('HasPermission(User, "mod0251.employee.read-tenant-wide")');
+  });
+
+  it("cancels with the reason, the token and the version read from the summary", async () => {
+    let status = "Draft";
+    const sent = [];
+    let options = null;
+    window.Swal = global.Swal = { fire: vi.fn(async (given) => { options = given; return { isConfirmed: true, value: "  Vazgeçildi " }; }), showValidationMessage: vi.fn() };
+    loadSharedConfirm();
+    await start((url, init) => {
+      if (url.endsWith("/cancel-any")) { sent.push({ url, init }); status = "Cancelled"; return ok({ requestStatus: "Cancelled" }); }
+      return url.includes("/history") ? ok(historyPage) : ok(summary(status));
+    }, { canCancel: true });
+    button().click();
+    await until(() => visible("hcm-request-done") && !offered());
+
+    expect(options.preConfirm("ab")).toBe(false);
+    expect(window.Swal.showValidationMessage).toHaveBeenLastCalledWith("L:CancelReasonInvalid");
+    expect(options.preConfirm("abc")).toBe("abc");
+    expect(sent[0].url).toBe("/HCM/Employees/drafts/api/d-1/cancel-any");
+    expect(sent[0].init.headers["If-Match"]).toBe("\"7\"");
+    expect(sent[0].init.headers.RequestVerificationToken).toBe("token-1");
+    expect(JSON.parse(sent[0].init.body).reason).toBe("Vazgeçildi");
+    expect(document.getElementById("hcm-request-done").textContent).toBe("L:DraftCancelled");
+  });
+
+  it("repeats a cancellation that was not answered with the same key, and a new reason with a new one", async () => {
+    let reason = "Vazgeçildi";
+    const keys = [];
+    window.Swal = global.Swal = { fire: vi.fn(async () => ({ isConfirmed: true, value: reason })) };
+    loadSharedConfirm();
+    await start((url, init) => {
+      if (url.endsWith("/cancel-any")) { keys.push(JSON.parse(init.body).idempotencyKey); return { status: 503, body: { data: null, errors: [] } }; }
+      return ok(summary("Draft"));
+    }, { canCancel: true });
+    const attempt = async (count) => {
+      button().click();
+      await until(() => keys.length === count && !button().disabled);
+    };
+    await attempt(1);
+    await attempt(2);
+    reason = "Başka bir neden";
+    await attempt(3);
+    expect(keys[1]).toBe(keys[0]);
+    expect(keys[2]).not.toBe(keys[0]);
+  });
+
+  it("says that the request changed, in its own words, when the version is old", async () => {
+    window.Swal = global.Swal = { fire: vi.fn(async () => ({ isConfirmed: true, value: "Vazgeçildi" })) };
+    loadSharedConfirm();
+    await start((url) => (url.endsWith("/cancel-any")
+      ? { status: 409, body: { data: null, errors: ["HCM_CONFLICT"], message: "Server sentence." } }
+      : ok(summary("Draft"))), { canCancel: true });
+    button().click();
+    await until(() => document.getElementById("hcm-request-error").textContent === "L:CancelConflict");
+    expect(document.body.textContent).not.toContain("Server sentence");
+    expect(offered()).toBe(true);
+    expect(button().disabled).toBe(false);
+  });
+
+  it("still offers the cancellation of a record that cannot be read, with the version of the refusal", async () => {
+    const unreadable = { status: 500, body: { data: { requestStatus: "Draft", eTag: "\"9\"" }, errors: ["HCM_PROTECTED_FIELD_UNREADABLE"] } };
+    const sent = [];
+    window.Swal = global.Swal = { fire: vi.fn(async () => ({ isConfirmed: true, value: "Okunamıyor" })) };
+    loadSharedConfirm();
+    await start((url, init) => {
+      if (url.endsWith("/cancel-any")) { sent.push(init); return ok({ requestStatus: "Cancelled" }); }
+      return unreadable;
+    }, { canCancel: true });
+    expect(document.getElementById("hcm-request-error").textContent).toBe("L:ErrorProtectedUnreadable");
+    expect(visible("hcm-request-content")).toBe(false);
+    expect(offered()).toBe(true);
+    button().click();
+    await until(() => sent.length === 1);
+    expect(sent[0].headers["If-Match"]).toBe("\"9\"");
+
+    await start(() => unreadable, { canCancel: false });
+    expect(button()).toBeNull();
   });
 });

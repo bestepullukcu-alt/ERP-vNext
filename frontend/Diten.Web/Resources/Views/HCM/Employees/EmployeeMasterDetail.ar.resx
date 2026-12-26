@@ -73,4 +73,20 @@
   <data name="WorkerType" xml:space="preserve"><value>نوع العامل</value></data>
   <data name="NoManager" xml:space="preserve"><value>لا يوجد مدير</value></data>
   <data name="UnnamedDraft" xml:space="preserve"><value>مسودة بلا اسم</value></data>
+  <data name="ValueUnknown" xml:space="preserve"><value>قيمة غير معروفة</value></data>
+  <data name="EventSimilarPersonDecided" xml:space="preserve"><value>تم اتخاذ قرار بشأن الشخص المشابه</value></data>
+  <data name="EventCancelled" xml:space="preserve"><value>تم إلغاء المسودة</value></data>
+  <data name="SimilarPersonDecision" xml:space="preserve"><value>قرار الشخص المشابه</value></data>
+  <data name="LinkedEmployee" xml:space="preserve"><value>سجل الموظف المرتبط</value></data>
+  <data name="LinkedPerson" xml:space="preserve"><value>الشخص المرتبط</value></data>
+  <data name="DecisionSamePerson" xml:space="preserve"><value>الشخص نفسه</value></data>
+  <data name="DecisionDifferentPerson" xml:space="preserve"><value>شخص مختلف</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>إلغاء المسودة</value></data>
+  <data name="CancelDraftTitle" xml:space="preserve"><value>هل تريد إلغاء هذه المسودة؟</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>يُغلق الطلب ولا يمكن تغييره بعد ذلك. يبقى السجل وتاريخه.</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>السبب</value></data>
+  <data name="CancelReasonInvalid" xml:space="preserve"><value>اكتب سببًا من 3 إلى 500 حرف.</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>الإبقاء على المسودة</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>أُلغيت المسودة.</value></data>
+  <data name="CancelConflict" xml:space="preserve"><value>تغيّر الطلب في الأثناء. أعد تحميل الصفحة وحاول مرة أخرى.</value></data>
 </root>

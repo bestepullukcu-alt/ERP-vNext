@@ -49,4 +49,6 @@
   <data name="ViewRequest" xml:space="preserve"><value>Abrir el resumen de la solicitud</value></data>
   <data name="ViewStartingSoon" xml:space="preserve"><value>Próximas incorporaciones</value></data>
   <data name="NoManager" xml:space="preserve"><value>Sin responsable</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>Nuevo empleado</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>Editar borrador</value></data>
 </root>

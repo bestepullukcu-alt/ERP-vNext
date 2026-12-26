@@ -49,4 +49,6 @@
   <data name="ViewRequest" xml:space="preserve"><value>Open request summary</value></data>
   <data name="ViewStartingSoon" xml:space="preserve"><value>Starting soon</value></data>
   <data name="NoManager" xml:space="preserve"><value>No manager</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>New employee</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>Edit draft</value></data>
 </root>

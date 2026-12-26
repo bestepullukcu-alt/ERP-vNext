@@ -12,6 +12,10 @@ namespace Diten.HcmService.Api.Security;
 [AttributeUsage(AttributeTargets.Method)]
 public sealed class EmptyListWithoutTenantWideAttribute : Attribute;
 
+/// <summary>Marks an action that names no record, so there is nothing to hide behind "not found": it answers 403.</summary>
+[AttributeUsage(AttributeTargets.Method)]
+public sealed class ForbiddenWithoutTenantWideAttribute : Attribute;
+
 /// <summary>
 /// Every action of the service needs tenant-wide access next to its own permission, without saying so itself. It runs after
 /// the permission check, so that a caller without it gets 403, and before the request is read, so that nothing about a record
@@ -22,16 +26,9 @@ public sealed class TenantWideAccessFilter : IAsyncResourceFilter
     public const string Permission = "mod0251.employee.read-tenant-wide";
 
     /// <summary>
-    /// The draft actions that do not ask for it yet: a draft is still opened and edited by its owner alone. To be emptied
-    /// when the hiring form is built.
+    /// Actions that do not ask for it. There are none: only the employee's own record (a later slice) may ever be listed here.
     /// </summary>
-    public static readonly IReadOnlySet<(Type Controller, string Action)> Exempt = new HashSet<(Type, string)>
-    {
-        (typeof(EmployeeDraftsController), nameof(EmployeeDraftsController.Create)),
-        (typeof(EmployeeDraftsController), nameof(EmployeeDraftsController.Get)),
-        (typeof(EmployeeDraftsController), nameof(EmployeeDraftsController.Patch)),
-        (typeof(EmployeeDraftsController), nameof(EmployeeDraftsController.Submit))
-    };
+    public static readonly IReadOnlySet<(Type Controller, string Action)> Exempt = new HashSet<(Type, string)>();
 
     public async Task OnResourceExecutionAsync(ResourceExecutingContext context, ResourceExecutionDelegate next)
     {
@@ -47,6 +44,12 @@ public sealed class TenantWideAccessFilter : IAsyncResourceFilter
         {
             context.Result = new OkObjectResult(Response<EmployeeRegistrySearchResponse>.Success(
                 new EmployeeRegistrySearchResponse([], 0, 0, new DirectoryStates(NamedValue.Ok, NamedValue.Ok))));
+            return;
+        }
+
+        if (action.MethodInfo.IsDefined(typeof(ForbiddenWithoutTenantWideAttribute), inherit: true))
+        {
+            context.Result = new ForbidResult();
             return;
         }
 

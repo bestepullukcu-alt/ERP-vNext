@@ -14,7 +14,7 @@ public sealed class PublishedEndpointsTests(HcmReplicaSetFixture mongo) : IAsync
 {
     private static readonly string[] AllPermissions =
     [
-        HcmDrafts.DraftPermission, HcmDrafts.SubmitPermission, "mod0251.employee.search", "mod0251.employee.view",
+        HcmDrafts.DraftPermission, HcmDrafts.WidePermission, HcmDrafts.SubmitPermission, "mod0251.employee.search", "mod0251.employee.view",
         "mod0251.employee.view_status_history"
     ];
 
@@ -35,12 +35,17 @@ public sealed class PublishedEndpointsTests(HcmReplicaSetFixture mongo) : IAsync
             [
                 "GET /api/v1/hcm/employees",
                 "GET /api/v1/hcm/employees/drafts/{draftSessionId:guid}",
+                "GET /api/v1/hcm/employees/drafts/{draftSessionId:guid}/check",
                 "GET /api/v1/hcm/employees/drafts/{draftSessionId:guid}/history",
+                "GET /api/v1/hcm/employees/drafts/{draftSessionId:guid}/options",
                 "GET /api/v1/hcm/employees/drafts/{draftSessionId:guid}/summary",
                 "GET /api/v1/hcm/employees/{employeeId:guid}",
                 "GET /api/v1/hcm/employees/{employeeId:guid}/history",
                 "PATCH /api/v1/hcm/employees/drafts/{draftSessionId:guid}",
                 "POST /api/v1/hcm/employees/drafts",
+                "POST /api/v1/hcm/employees/drafts/{draftSessionId:guid}/cancel",
+                "POST /api/v1/hcm/employees/drafts/{draftSessionId:guid}/cancel-any",
+                "POST /api/v1/hcm/employees/drafts/{draftSessionId:guid}/similar-person-decision",
                 "POST /api/v1/hcm/employees/drafts/{draftSessionId:guid}/submit"
             ],
             guarded.Select(endpoint => $"{endpoint.Metadata.GetMetadata<HttpMethodMetadata>()!.HttpMethods.Single()} {Route(endpoint)}").Order(StringComparer.Ordinal));

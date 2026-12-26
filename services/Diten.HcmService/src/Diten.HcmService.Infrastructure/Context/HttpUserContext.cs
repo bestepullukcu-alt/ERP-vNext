@@ -24,4 +24,15 @@ public sealed class HttpUserContext(IHttpContextAccessor httpContextAccessor) : 
             return Guid.TryParse(value, out var userId) && userId != Guid.Empty ? userId : null;
         }
     }
+
+    public string? Email
+    {
+        get
+        {
+            var user = httpContextAccessor.HttpContext?.User;
+            return user?.Identity?.IsAuthenticated == true
+                ? user.FindFirst("email")?.Value ?? user.FindFirst(ClaimTypes.Email)?.Value
+                : null;
+        }
+    }
 }

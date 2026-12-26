@@ -4,4 +4,7 @@ namespace Diten.HcmService.Application.Common;
 public interface IUserContext
 {
     Guid? UserId { get; }
+
+    /// <summary>The e-mail the token carries, if it carries one.</summary>
+    string? Email { get; }
 }

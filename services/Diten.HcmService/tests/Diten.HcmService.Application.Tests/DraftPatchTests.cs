@@ -176,7 +176,7 @@ public sealed class DraftPatchTests(HcmReplicaSetFixture mongo) : IAsyncLifetime
 
     private IMongoDatabase Db => mongo.Client.GetDatabase(Database);
 
-    private HcmCaller Caller(HcmApiFactory service) => service.Caller(_tenant, _user, HcmDrafts.DraftPermission);
+    private HcmCaller Caller(HcmApiFactory service) => service.Caller(_tenant, _user, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
 
     private static string Tag(HcmResult answer) => answer.Data.GetProperty("eTag").GetString()!;
 
@@ -190,6 +190,12 @@ public sealed class DraftPatchTests(HcmReplicaSetFixture mongo) : IAsyncLifetime
 
     private sealed class MeetingRepository(IEmployeeDraftSessionRepository repository, Action afterRead) : IEmployeeDraftSessionRepository
     {
+        public IAsyncEnumerable<EmployeeDraftSession> FindOpenSimilarAsync(Guid tenantId, Guid exceptDraftId, SimilarPersonCriteria criteria, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<EmployeeDraftSession>> ListOpenLinkedAsync(Guid tenantId, Guid exceptDraftId, IReadOnlyCollection<Guid> employeeIds, IReadOnlyCollection<Guid> personIds, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
         public async Task<EmployeeDraftSession?> GetByIdAsync(Guid tenantId, Guid draftSessionId, CancellationToken cancellationToken)
         {
             var draft = await repository.GetByIdAsync(tenantId, draftSessionId, cancellationToken);

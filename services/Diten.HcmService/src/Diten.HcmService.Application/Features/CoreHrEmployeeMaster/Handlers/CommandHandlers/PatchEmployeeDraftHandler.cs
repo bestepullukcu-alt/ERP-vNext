@@ -3,14 +3,16 @@ using Diten.HcmService.Application.Common.Audit;
 using Diten.HcmService.Application.Common.Models;
 using Diten.HcmService.Application.Common.Protection;
 using Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Commands;
+using Diten.HcmService.Domain.Entities;
 using Diten.HcmService.Domain.Repositories;
 using MediatR;
 
 namespace Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Handlers.CommandHandlers;
 
 /// <summary>
-/// Changes the fields that were sent. Checked in this order: the owner, whether this key was already applied, the version. A
-/// request whose answer was lost is therefore repeated with its old version and still succeeds.
+/// Changes the fields that were sent. Checked in this order: the owner, the status, whether this key was already applied, the
+/// version. A request whose answer was lost is therefore repeated with its old version and still succeeds, while the draft is
+/// still a draft. A field that a "same person" decision locks cannot be changed.
 /// </summary>
 public sealed class PatchEmployeeDraftHandler(
     ITenantContext tenantContext,
@@ -18,7 +20,8 @@ public sealed class PatchEmployeeDraftHandler(
     IHcmUnitOfWork unitOfWork,
     IEmployeeDraftSessionRepository repository,
     IEmployeeChangeHistoryRepository historyRepository,
-    IEmployeeFieldProtector protector)
+    IEmployeeFieldProtector protector,
+    DraftResponseReader responses)
     : IRequestHandler<PatchEmployeeDraftCommand, Response<EmployeeDraftResponse>>
 {
     public async Task<Response<EmployeeDraftResponse>> Handle(PatchEmployeeDraftCommand request, CancellationToken cancellationToken)
@@ -56,14 +59,27 @@ public sealed class PatchEmployeeDraftHandler(
             return EmployeeDraftHandlerHelpers.DraftNotFound<EmployeeDraftResponse>();
         }
 
+        if (draftSession.RequestStatus != EmployeeDraftRequestStatus.Draft)
+        {
+            return EmployeeDraftHandlerHelpers.Conflict<EmployeeDraftResponse>();
+        }
+
         EmployeeDraftHandlerHelpers.Reveal(draftSession, protector);
         if (draftSession.OperationIdempotencyKeyHashes.Contains(keyHash, StringComparer.Ordinal))
         {
             transaction.DeclareNoChange();
-            return Response<EmployeeDraftResponse>.Success(EmployeeDraftMapper.ToDraftResponse(draftSession));
+            return await AnswerAsync(draftSession, request.CanViewSensitive, cancellationToken);
         }
 
         if (EmployeeDraftHandlerHelpers.IsStale(request.IfMatch, draftSession))
+        {
+            return EmployeeDraftHandlerHelpers.Conflict<EmployeeDraftResponse>();
+        }
+
+        // A date of birth that is locked, or was not given to this caller, is refused because it was sent: what it holds is
+        // not compared. A name is visible to its owner; it is refused when it would change.
+        var read = await responses.ReadAsync(draftSession, request.CanViewSensitive, cancellationToken);
+        if ((read.DateOfBirthLocked || read.DateOfBirthOnRecord) && request.Request.DateOfBirth.IsSet)
         {
             return EmployeeDraftHandlerHelpers.Conflict<EmployeeDraftResponse>();
         }
@@ -73,7 +89,12 @@ public sealed class PatchEmployeeDraftHandler(
         if (changes.Count == 0)
         {
             transaction.DeclareNoChange();
-            return Response<EmployeeDraftResponse>.Success(EmployeeDraftMapper.ToDraftResponse(draftSession));
+            return await AnswerAsync(draftSession, request.CanViewSensitive, cancellationToken);
+        }
+
+        if (read.NameLocked && changes.Any(IsName))
+        {
+            return EmployeeDraftHandlerHelpers.Conflict<EmployeeDraftResponse>();
         }
 
         draftSession.Touch(keyHash, userId);
@@ -87,6 +108,17 @@ public sealed class PatchEmployeeDraftHandler(
             cancellationToken);
         await transaction.RecordAuditAsync(draftSession.Id, cancellationToken);
 
-        return Response<EmployeeDraftResponse>.Success(EmployeeDraftMapper.ToDraftResponse(draftSession));
+        return await AnswerAsync(draftSession, request.CanViewSensitive, cancellationToken);
     }
+
+    private async Task<Response<EmployeeDraftResponse>> AnswerAsync(
+        EmployeeDraftSession draftSession,
+        bool canViewSensitive,
+        CancellationToken cancellationToken)
+        => Response<EmployeeDraftResponse>.Success(await responses.ReadAsync(draftSession, canViewSensitive, cancellationToken));
+
+    private static bool IsName(EmployeeFieldChange change)
+        => change.Field is nameof(EmployeeDraftSession.LegalFirstName)
+            or nameof(EmployeeDraftSession.LegalMiddleName)
+            or nameof(EmployeeDraftSession.LegalLastName);
 }

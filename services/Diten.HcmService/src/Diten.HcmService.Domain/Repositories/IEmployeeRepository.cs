@@ -28,6 +28,19 @@ public interface IEmployeeRepository
         Guid employeeId,
         CancellationToken cancellationToken);
 
+    /// <summary>
+    /// Employees of the tenant that share an e-mail or a date of birth digest; the caller compares the names. The rows are
+    /// read as they are asked for, so a caller that has enough stops the reading.
+    /// </summary>
+    IAsyncEnumerable<Employee> FindSimilarAsync(Guid tenantId, SimilarPersonCriteria criteria, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<Employee>> ListByPersonIdsAsync(Guid tenantId, IReadOnlyCollection<Guid> personIds, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<EmploymentRecord>> ListEmploymentsAsync(Guid tenantId, IReadOnlyCollection<Guid> employeeIds, CancellationToken cancellationToken);
+
+    /// <summary>Which of these positions a current employment holds.</summary>
+    Task<IReadOnlySet<Guid>> ListHeldPositionsAsync(Guid tenantId, IReadOnlyCollection<Guid> positionIds, CancellationToken cancellationToken);
+
     /// <summary>Adds an employee together with the employment; only inside a unit of work.</summary>
     Task AddWithEmploymentAsync(
         Employee employee,
@@ -84,7 +97,8 @@ public sealed record EmployeeRegistryRow(
     Guid? PositionId,
     DateOnly? StartDate,
     string Status,
-    int Version);
+    int Version,
+    bool IsOwnDraft = false);
 
 public sealed record EmployeeRegistryPage(IReadOnlyList<EmployeeRegistryRow> Items, long Total, long FilteredTotal);
 
@@ -93,3 +107,11 @@ public sealed record PositionHolder(Guid PositionId, Guid EmployeeId, string Ful
 public sealed record EmployeeDetailRecord(
     Employee Employee,
     IReadOnlyList<EmploymentRecord> EmploymentRecords);
+
+/// <param name="Emails">The entered e-mail addresses in lower case; matched against the open work e-mail.</param>
+/// <param name="EmailDigests">The digests of those addresses, under every configured key version.</param>
+/// <param name="BirthDigests">The digests of the entered date of birth, under every configured key version.</param>
+public sealed record SimilarPersonCriteria(
+    IReadOnlyList<string> Emails,
+    IReadOnlyList<string> EmailDigests,
+    IReadOnlyList<string> BirthDigests);

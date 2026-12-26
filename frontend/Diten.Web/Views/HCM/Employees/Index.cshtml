@@ -5,6 +5,8 @@
     ViewData["Title"] = Localizer["EmployeeMasterTitle"].Value;
     Layout = "_LayoutTenantShell";
     var canView = (ViewData["CanViewEmployees"] as bool?) == true;
+    var canCreate = Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.create_draft")
+        && Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.read-tenant-wide");
 }
 
 @* UAS-001 / F-15 — the keys are the controller's; the page's skeleton is drawn only after them. *@
@@ -18,7 +20,7 @@
 @* Contract marker: <partial name="_Filter" /> *@
 <partial name="~/Views/HCM/Employees/_Filter.cshtml" />
 
-<div id="hcm-employee-registry-page" data-can-view="@canView.ToString().ToLowerInvariant()">
+<div id="hcm-employee-registry-page" data-can-view="@canView.ToString().ToLowerInvariant()" data-can-create="@canCreate.ToString().ToLowerInvariant()">
     <div class="mb-3">
         <h5 class="mb-0">@Localizer["EmployeeMasterTitle"]</h5>
         <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>

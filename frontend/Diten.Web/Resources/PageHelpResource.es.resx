@@ -3186,4 +3186,34 @@
   <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
     <value>El botón al final de la fila abre el perfil de un empleado o el resumen de una solicitud.</value>
   </data>
+  <data name="Help.EMPLOYEEFORM.Purpose" xml:space="preserve">
+    <value>Prepare el registro de una nueva contratación como borrador y vea lo que aún falta.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Audience" xml:space="preserve">
+    <value>Personal de RR. HH. con permiso para crear borradores de contratación y leer los registros de empleados de toda la empresa.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1Title" xml:space="preserve">
+    <value>Identidad</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1" xml:space="preserve">
+    <value>Elija la empresa, la fecha de inicio y el tipo de trabajador; después escriba el nombre, la fecha de nacimiento y el correo de trabajo.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2Title" xml:space="preserve">
+    <value>Ubicación</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2" xml:space="preserve">
+    <value>Elija la unidad organizativa y el puesto. El responsable se obtiene del puesto.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3Title" xml:space="preserve">
+    <value>Guardar el borrador</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3" xml:space="preserve">
+    <value>Use «Guardar borrador» en cualquier momento. Un formulario vacío no crea ningún borrador y desde esta página no se envía nada a aprobación.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4Title" xml:space="preserve">
+    <value>Revisión</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4" xml:space="preserve">
+    <value>Abra el último paso para ver lo que falta y decidir sobre las personas que parecen ser la misma.</value>
+  </data>
 </root>

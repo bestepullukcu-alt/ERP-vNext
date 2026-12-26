@@ -13,17 +13,20 @@ public sealed class GetEmployeeDraftHandler : IRequestHandler<GetEmployeeDraftQu
     private readonly IUserContext _userContext;
     private readonly IEmployeeDraftSessionRepository _repository;
     private readonly IEmployeeFieldProtector _protector;
+    private readonly DraftResponseReader _responses;
 
     public GetEmployeeDraftHandler(
         ITenantContext tenantContext,
         IUserContext userContext,
         IEmployeeDraftSessionRepository repository,
-        IEmployeeFieldProtector protector)
+        IEmployeeFieldProtector protector,
+        DraftResponseReader responses)
     {
         _tenantContext = tenantContext;
         _userContext = userContext;
         _repository = repository;
         _protector = protector;
+        _responses = responses;
     }
 
     public async Task<Response<EmployeeDraftResponse>> Handle(GetEmployeeDraftQuery request, CancellationToken cancellationToken)
@@ -40,6 +43,7 @@ public sealed class GetEmployeeDraftHandler : IRequestHandler<GetEmployeeDraftQu
         }
 
         EmployeeDraftHandlerHelpers.Reveal(draftSession, _protector);
-        return Response<EmployeeDraftResponse>.Success(EmployeeDraftMapper.ToDraftResponse(draftSession));
+        return Response<EmployeeDraftResponse>.Success(
+            await _responses.ReadAsync(draftSession, request.CanViewSensitive, cancellationToken));
     }
 }

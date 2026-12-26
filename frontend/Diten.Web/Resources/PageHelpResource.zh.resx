@@ -3186,4 +3186,34 @@
   <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
     <value>行末按钮打开员工档案或申请摘要。</value>
   </data>
+  <data name="Help.EMPLOYEEFORM.Purpose" xml:space="preserve">
+    <value>以草稿形式准备新员工的记录，并查看还缺少什么。</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Audience" xml:space="preserve">
+    <value>有权创建入职草稿并读取全公司员工记录的人力资源人员。</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1Title" xml:space="preserve">
+    <value>身份</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1" xml:space="preserve">
+    <value>选择公司、入职日期和员工类型，然后填写姓名、出生日期和工作邮箱。</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2Title" xml:space="preserve">
+    <value>安排</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2" xml:space="preserve">
+    <value>选择组织单元和职位。经理由职位决定。</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3Title" xml:space="preserve">
+    <value>保存草稿</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3" xml:space="preserve">
+    <value>可随时使用“保存草稿”。空表单不会创建草稿，本页面也不会提交任何审批。</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4Title" xml:space="preserve">
+    <value>检查</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4" xml:space="preserve">
+    <value>打开最后一步查看缺少的内容，并对看起来是同一个人的记录作出决定。</value>
+  </data>
 </root>

@@ -3186,4 +3186,34 @@
   <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
     <value>The button at the end of a row opens the profile of an employee or the summary of a request.</value>
   </data>
+  <data name="Help.EMPLOYEEFORM.Purpose" xml:space="preserve">
+    <value>Prepare the record of a new hire as a draft, and see what is still missing.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Audience" xml:space="preserve">
+    <value>HR staff who are allowed to create hiring drafts and to read employee records across the company.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1Title" xml:space="preserve">
+    <value>Identity</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1" xml:space="preserve">
+    <value>Choose the company, the start date and the worker type, then write the name, the date of birth and the work email.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2Title" xml:space="preserve">
+    <value>Placement</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2" xml:space="preserve">
+    <value>Choose the organization unit and the position. The manager follows from the position.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3Title" xml:space="preserve">
+    <value>Save the draft</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3" xml:space="preserve">
+    <value>Use "Save draft" at any time. An empty form creates no draft, and nothing is sent for approval from this page.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4Title" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4" xml:space="preserve">
+    <value>Open the last step to see what is missing and to decide about people who look like the same person.</value>
+  </data>
 </root>

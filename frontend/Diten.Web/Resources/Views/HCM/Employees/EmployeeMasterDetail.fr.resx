@@ -73,4 +73,20 @@
   <data name="WorkerType" xml:space="preserve"><value>Type de collaborateur</value></data>
   <data name="NoManager" xml:space="preserve"><value>Aucun responsable</value></data>
   <data name="UnnamedDraft" xml:space="preserve"><value>Brouillon sans nom</value></data>
+  <data name="ValueUnknown" xml:space="preserve"><value>Valeur non reconnue</value></data>
+  <data name="EventSimilarPersonDecided" xml:space="preserve"><value>Décision sur la personne similaire enregistrée</value></data>
+  <data name="EventCancelled" xml:space="preserve"><value>Brouillon annulé</value></data>
+  <data name="SimilarPersonDecision" xml:space="preserve"><value>Décision sur la personne similaire</value></data>
+  <data name="LinkedEmployee" xml:space="preserve"><value>Dossier employé lié</value></data>
+  <data name="LinkedPerson" xml:space="preserve"><value>Personne liée</value></data>
+  <data name="DecisionSamePerson" xml:space="preserve"><value>Même personne</value></data>
+  <data name="DecisionDifferentPerson" xml:space="preserve"><value>Personne différente</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Annuler le brouillon</value></data>
+  <data name="CancelDraftTitle" xml:space="preserve"><value>Annuler ce brouillon ?</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>La demande est clôturée et ne peut plus être modifiée. Le dossier et son historique sont conservés.</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>Motif</value></data>
+  <data name="CancelReasonInvalid" xml:space="preserve"><value>Saisissez un motif de 3 à 500 caractères.</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Conserver le brouillon</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>Le brouillon a été annulé.</value></data>
+  <data name="CancelConflict" xml:space="preserve"><value>La demande a changé entre-temps. Rechargez la page et réessayez.</value></data>
 </root>

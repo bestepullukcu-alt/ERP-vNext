@@ -25,7 +25,7 @@ public sealed partial class CountLegacyTests(HcmReplicaSetFixture mongo)
         // The records of today, which no row counts, come from the service's own repositories.
         await using (var service = new HcmApiFactory(mongo.ConnectionString, Database))
         {
-            var caller = service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission);
+            var caller = service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
             var (id, etag) = await caller.OpenAsync();
             await caller.PatchAsync(id, etag, new { idempotencyKey = "p", dateOfBirth = "1990-03-12", personalEmail = "yapay@example.test", mobilePhone = "+90 555" });
         }

@@ -17,6 +17,7 @@ public sealed class GatewayDirectoryClient : IDirectoryClient
 {
     private const string UnitsPath = "/api/platform/organization-units";
     private const string PositionsPath = "/api/platform/positions";
+    private const string AssignmentsPath = "/api/platform/position-assignments";
 
     private readonly HttpClient _httpClient;
     private readonly IHttpContextAccessor _accessor;
@@ -38,7 +39,17 @@ public sealed class GatewayDirectoryClient : IDirectoryClient
     }
 
     public Task<DirectoryRead<OrganizationUnitEntry>> ReadOrganizationUnitsAsync(CancellationToken cancellationToken)
-        => ReadListAsync(UnitsPath, "organization_units", item => new OrganizationUnitEntry(Text(item, "name") ?? string.Empty), cancellationToken);
+        => ReadListAsync(
+            UnitsPath,
+            "organization_units",
+            item => new OrganizationUnitEntry(
+                Text(item, "name") ?? string.Empty,
+                Id(item, "legalEntityId"),
+                Property(item, "isArchived") is { ValueKind: JsonValueKind.True },
+                Text(item, "status"),
+                Day(item, "effectiveFrom"),
+                Day(item, "effectiveTo")),
+            cancellationToken);
 
     public Task<DirectoryRead<PositionEntry>> ReadPositionsAsync(CancellationToken cancellationToken)
         => ReadListAsync(
@@ -47,7 +58,24 @@ public sealed class GatewayDirectoryClient : IDirectoryClient
             item => new PositionEntry(
                 Text(item, "name") ?? string.Empty,
                 Guid.TryParse(Text(item, "reportsToPositionId"), out var above) ? above : null,
-                Property(item, "isArchived") is { ValueKind: JsonValueKind.True }),
+                Property(item, "isArchived") is { ValueKind: JsonValueKind.True },
+                Id(item, "organizationUnitId"),
+                Text(item, "status"),
+                Day(item, "effectiveFrom"),
+                Day(item, "effectiveTo")),
+            cancellationToken);
+
+    public Task<DirectoryRead<PositionAssignmentEntry>> ReadPositionAssignmentsAsync(CancellationToken cancellationToken)
+        => ReadListAsync(
+            AssignmentsPath,
+            "position_assignments",
+            item => new PositionAssignmentEntry(
+                Id(item, "positionId"),
+                Id(item, "userId"),
+                Text(item, "assignmentType"),
+                Property(item, "isCancelled") is { ValueKind: JsonValueKind.True },
+                Day(item, "effectiveFrom"),
+                Day(item, "effectiveTo")),
             cancellationToken);
 
     public async Task<NamedValue> ReadLegalEntityNameAsync(Guid legalEntityId, CancellationToken cancellationToken)
@@ -135,6 +163,14 @@ public sealed class GatewayDirectoryClient : IDirectoryClient
             return (null, null);
         }
     }
+
+    private static Guid Id(JsonElement source, string name) => Guid.TryParse(Text(source, name), out var id) ? id : Guid.Empty;
+
+    /// <summary>The calendar day of a moment the directory wrote, as it wrote it.</summary>
+    private static DateOnly? Day(JsonElement source, string name)
+        => Property(source, name) is { ValueKind: JsonValueKind.String } value && value.TryGetDateTimeOffset(out var moment)
+            ? DateOnly.FromDateTime(moment.DateTime)
+            : null;
 
     private static JsonElement? Property(JsonElement source, string name)
     {

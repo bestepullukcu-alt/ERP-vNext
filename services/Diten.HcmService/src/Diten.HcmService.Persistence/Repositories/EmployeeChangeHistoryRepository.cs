@@ -21,7 +21,9 @@ public sealed class EmployeeChangeHistoryRepository(IMongoDatabase database, Hcm
             Builders<EmployeeChangeHistory>.Filter.Eq(history => history.TenantId, tenantId),
             Builders<EmployeeChangeHistory>.Filter.Eq(history => history.DraftSessionId, draftSessionId));
 
-        return await _collection.Find(filter)
+        // Inside a unit of work the rows it has just written are read too.
+        var found = sessionContext.Session is { } session ? _collection.Find(session, filter) : _collection.Find(filter);
+        return await found
             // The time is stored as ticks and offset; the ticks are the time.
             .Sort(Builders<EmployeeChangeHistory>.Sort.Ascending(OccurredTicks))
             .ToListAsync(cancellationToken);

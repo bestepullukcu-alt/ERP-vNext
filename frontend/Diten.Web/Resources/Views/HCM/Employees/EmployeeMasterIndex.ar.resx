@@ -49,4 +49,6 @@
   <data name="ViewRequest" xml:space="preserve"><value>فتح ملخص الطلب</value></data>
   <data name="ViewStartingSoon" xml:space="preserve"><value>يبدأون قريباً</value></data>
   <data name="NoManager" xml:space="preserve"><value>لا يوجد مدير</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>موظف جديد</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>تعديل المسودة</value></data>
 </root>

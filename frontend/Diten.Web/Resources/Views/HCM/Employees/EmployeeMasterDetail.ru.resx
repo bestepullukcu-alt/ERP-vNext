@@ -73,4 +73,20 @@
   <data name="WorkerType" xml:space="preserve"><value>Тип работника</value></data>
   <data name="NoManager" xml:space="preserve"><value>Нет руководителя</value></data>
   <data name="UnnamedDraft" xml:space="preserve"><value>Черновик без имени</value></data>
+  <data name="ValueUnknown" xml:space="preserve"><value>Неизвестное значение</value></data>
+  <data name="EventSimilarPersonDecided" xml:space="preserve"><value>Принято решение о похожем человеке</value></data>
+  <data name="EventCancelled" xml:space="preserve"><value>Черновик отменён</value></data>
+  <data name="SimilarPersonDecision" xml:space="preserve"><value>Решение о похожем человеке</value></data>
+  <data name="LinkedEmployee" xml:space="preserve"><value>Связанная карточка сотрудника</value></data>
+  <data name="LinkedPerson" xml:space="preserve"><value>Связанный человек</value></data>
+  <data name="DecisionSamePerson" xml:space="preserve"><value>Тот же человек</value></data>
+  <data name="DecisionDifferentPerson" xml:space="preserve"><value>Другой человек</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Отменить черновик</value></data>
+  <data name="CancelDraftTitle" xml:space="preserve"><value>Отменить этот черновик?</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>Запрос будет закрыт, и его больше нельзя изменить. Запись и её история сохраняются.</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>Причина</value></data>
+  <data name="CancelReasonInvalid" xml:space="preserve"><value>Укажите причину длиной от 3 до 500 символов.</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Оставить черновик</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>Черновик отменён.</value></data>
+  <data name="CancelConflict" xml:space="preserve"><value>Запрос тем временем изменился. Обновите страницу и повторите попытку.</value></data>
 </root>

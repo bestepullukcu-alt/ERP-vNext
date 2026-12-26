@@ -18,6 +18,10 @@ public static class DependencyInjection
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(Behaviors.PerformanceBehavior<,>));
         services.AddValidatorsFromAssembly(assembly);
         services.AddSingleton<IEmployeeFieldProtector, EmployeeFieldProtector>();
+        services.AddScoped<Features.CoreHrEmployeeMaster.SimilarPersonMatcher>();
+        services.AddScoped<Features.CoreHrEmployeeMaster.DraftPlacementReader>();
+        services.AddScoped<Features.CoreHrEmployeeMaster.DraftChecker>();
+        services.AddScoped<Features.CoreHrEmployeeMaster.DraftResponseReader>();
 
         return services;
     }

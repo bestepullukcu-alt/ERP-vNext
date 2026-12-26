@@ -49,4 +49,6 @@
   <data name="ViewRequest" xml:space="preserve"><value>Открыть сводку заявки</value></data>
   <data name="ViewStartingSoon" xml:space="preserve"><value>Скоро выходят</value></data>
   <data name="NoManager" xml:space="preserve"><value>Нет руководителя</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>Новый сотрудник</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>Изменить черновик</value></data>
 </root>

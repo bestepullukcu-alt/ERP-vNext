@@ -26,7 +26,7 @@ public sealed class EmployeeRegistryRulesTests(HcmReplicaSetFixture mongo)
     public async Task A_control_character_in_any_text_of_a_draft_or_a_search_is_400()
     {
         await using var world = new RegistryWorld(mongo, "hcm_control");
-        var owner = world.Service.Caller(world.Tenant, world.User, HcmDrafts.DraftPermission);
+        var owner = world.Service.Caller(world.Tenant, world.User, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
         foreach (var body in new object[]
                  {
                      new { idempotencyKey = "a\u0000b" },
@@ -67,7 +67,7 @@ public sealed class EmployeeRegistryRulesTests(HcmReplicaSetFixture mongo)
     public async Task A_stored_text_that_looks_like_the_marker_is_read_and_written_as_text()
     {
         await using var world = new RegistryWorld(mongo, "hcm_marker");
-        var owner = world.Service.Caller(world.Tenant, world.User, HcmDrafts.DraftPermission);
+        var owner = world.Service.Caller(world.Tenant, world.User, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
         var (id, etag) = await owner.OpenAsync();
         const string Marked = "\u0000hcm-not-text:!!!bozuk-base64";
         await world.SetRawAsync(HcmCollections.DraftSessions, id, "LegalFirstName", Marked);

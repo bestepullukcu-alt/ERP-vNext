@@ -85,7 +85,7 @@ internal sealed class RenewalWorld(HcmReplicaSetFixture mongo, string databaseNa
             .With(keys ?? NewKeys)
             .With(EmployeeProtectionSettings.RenewalEnabled, renew ? "true" : null);
 
-    public HcmCaller Caller(HcmApiFactory service) => service.Caller(Tenant, Owner, HcmDrafts.DraftPermission);
+    public HcmCaller Caller(HcmApiFactory service) => service.Caller(Tenant, Owner, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
 
     /// <summary>Starts a service that renews, waits until it says that it is finished, and returns its log.</summary>
     public async Task<CapturedLogs> RenewAsync(IReadOnlyDictionary<string, string?>? keys = null)

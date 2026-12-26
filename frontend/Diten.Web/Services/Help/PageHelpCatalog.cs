@@ -130,6 +130,8 @@ public static class PageHelpCatalog
             ["COUNTVARIANCES"] = ["bx-search-alt", "bx-check-shield", "bx-refresh", "bx-book-content"],
             // MOD-0181 DL-5 (pack §25, UXH-001): no tour — the Evidence Pack
             ["COUNTEVIDENCE"] = ["bx-export", "bx-download"],
+            // MOD-0251 DL-3 — the hiring form
+            ["EMPLOYEEFORM"] = ["bx-user", "bx-sitemap", "bx-save", "bx-list-check"],
         };
 
     /// <summary>The icon of step <paramref name="step"/> (1-based) of a page, or <see cref="DefaultStepIcon"/>.</summary>

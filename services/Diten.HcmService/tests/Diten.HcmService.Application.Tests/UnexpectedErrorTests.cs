@@ -20,7 +20,7 @@ public sealed class UnexpectedErrorTests(HcmReplicaSetFixture mongo)
     {
         await using var service = new HcmApiFactory(mongo.ConnectionString, "hcm_unexpected") { HostEnvironment = environment }
             .WithServices(services => services.AddScoped<IEmployeeDraftSessionRepository, ThrowingRepository>());
-        var caller = service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission);
+        var caller = service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
 
         var read = await caller.GetAsync(HcmDrafts.PathOf(Guid.NewGuid()));
         var create = await caller.SendAsync(HttpMethod.Post, HcmDrafts.Path, new { idempotencyKey = "k" });
@@ -44,6 +44,12 @@ public sealed class UnexpectedErrorTests(HcmReplicaSetFixture mongo)
 
     private sealed class ThrowingRepository : IEmployeeDraftSessionRepository
     {
+        public IAsyncEnumerable<EmployeeDraftSession> FindOpenSimilarAsync(Guid tenantId, Guid exceptDraftId, SimilarPersonCriteria criteria, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<EmployeeDraftSession>> ListOpenLinkedAsync(Guid tenantId, Guid exceptDraftId, IReadOnlyCollection<Guid> employeeIds, IReadOnlyCollection<Guid> personIds, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
         public Task<EmployeeDraftSession?> GetByIdAsync(Guid tenantId, Guid draftSessionId, CancellationToken cancellationToken)
             => throw new InvalidOperationException(PersonalText);
 

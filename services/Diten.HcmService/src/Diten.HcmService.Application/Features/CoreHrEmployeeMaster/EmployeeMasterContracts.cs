@@ -25,7 +25,8 @@ public sealed record EmployeeRegistryRowResponse(
     NamedValue Manager,
     DateOnly? StartDate,
     string Status,
-    string ETag)
+    string ETag,
+    bool IsOwnDraft = false)
 {
     public const string EmployeeKind = "employee";
     public const string RequestKind = "request";

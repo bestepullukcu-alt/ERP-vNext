@@ -264,7 +264,7 @@ public sealed class StartupProtectionKeyTests(HcmReplicaSetFixture mongo)
     private async Task WriteDraftAsync(string environment, string database, Dictionary<string, string?> settings)
     {
         await using var service = Service(environment, database, settings);
-        var caller = service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission);
+        var caller = service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
         var (id, etag) = await caller.OpenAsync();
         var saved = await caller.PatchAsync(id, etag, new { idempotencyKey = "p", dateOfBirth = "1990-03-12" });
         Assert.True(saved.Json.GetProperty("isSuccessful").GetBoolean(), saved.Body);

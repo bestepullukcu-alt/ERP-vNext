@@ -15,6 +15,10 @@ internal sealed class FakeUpstream : HttpMessageHandler
     public const string Positions = "/api/platform/positions";
     public const string LegalEntities = "/api/legal-entities/";
     public const string Names = "/internal/users/display-names";
+    public const string Assignments = "/api/platform/position-assignments";
+    public const string Contacts = "/internal/users/contacts";
+
+    public static string TimeZoneOf(Guid tenantId) => $"/api/internal/tenants/{tenantId:D}/time-zone";
 
     public ConcurrentQueue<(string Path, string Query, string? Authorization)> Requests { get; } = new();
 
@@ -42,7 +46,9 @@ internal sealed class FakeUpstream : HttpMessageHandler
             await before(path);
         }
 
-        var answer = Answers.TryGetValue(path, out var set) ? set : (404, "{}");
+        // An answer for one address with its query comes before the answer for the address alone.
+        var answer = Answers.TryGetValue(path + request.RequestUri.Query, out var exact) ? exact
+            : Answers.TryGetValue(path, out var set) ? set : (404, "{}");
         return answer.Item1 switch
         {
             0 => throw new HttpRequestException("unreachable upstream-secret-address"),

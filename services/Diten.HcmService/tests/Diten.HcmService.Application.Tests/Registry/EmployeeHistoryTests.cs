@@ -66,7 +66,7 @@ public sealed class EmployeeHistoryTests(HcmReplicaSetFixture mongo)
     public async Task The_rows_of_two_edits_carry_the_versions_of_the_request()
     {
         await using var world = new RegistryWorld(mongo, "hcm_history_edits");
-        var owner = world.Service.Caller(world.Tenant, world.User, HcmDrafts.DraftPermission);
+        var owner = world.Service.Caller(world.Tenant, world.User, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
         var (id, etag) = await owner.OpenAsync();
         var first = await owner.PatchAsync(id, etag, new { idempotencyKey = "a", legalFirstName = "Bir" });
         await owner.PatchAsync(id, first.Data.GetProperty("eTag").GetString(), new { idempotencyKey = "b", legalFirstName = "İki" });

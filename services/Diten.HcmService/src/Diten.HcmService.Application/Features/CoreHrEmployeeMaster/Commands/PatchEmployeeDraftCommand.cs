@@ -9,7 +9,8 @@ namespace Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Commands;
 public sealed record PatchEmployeeDraftCommand(
     Guid DraftSessionId,
     string? IfMatch,
-    EmployeeDraftPatchRequest Request) : IRequest<Response<EmployeeDraftResponse>>, ICentralAuditRegulated, ICentralAuditEventName
+    EmployeeDraftPatchRequest Request,
+    bool CanViewSensitive = false) : IRequest<Response<EmployeeDraftResponse>>, ICentralAuditRegulated, ICentralAuditEventName
 {
     public CentralAuditMetadata CentralAudit => HcmAudit.Metadata("Update", nameof(EmployeeDraftSession));
 

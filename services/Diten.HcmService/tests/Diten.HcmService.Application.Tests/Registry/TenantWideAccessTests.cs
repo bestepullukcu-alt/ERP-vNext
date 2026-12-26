@@ -1,5 +1,4 @@
 using System.Net;
-using Diten.HcmService.Api.Controllers.Hcm;
 using Diten.HcmService.Api.Security;
 using Diten.HcmService.Application.Tests.TestInfrastructure;
 using Diten.HcmService.Domain.Entities;
@@ -71,13 +70,6 @@ public sealed class TenantWideAccessTests(HcmReplicaSetFixture mongo)
     }
 
     [Fact]
-    public void Only_the_four_draft_actions_of_the_owner_do_not_ask_for_it()
-        => Assert.Equal(
-            [
-                (nameof(EmployeeDraftsController), "Create"),
-                (nameof(EmployeeDraftsController), "Get"),
-                (nameof(EmployeeDraftsController), "Patch"),
-                (nameof(EmployeeDraftsController), "Submit")
-            ],
-            TenantWideAccessFilter.Exempt.Select(item => (item.Controller.Name, item.Action)).OrderBy(item => item.Action, StringComparer.Ordinal));
+    public void No_action_of_the_service_is_excused_from_asking_for_it()
+        => Assert.Empty(TenantWideAccessFilter.Exempt);
 }

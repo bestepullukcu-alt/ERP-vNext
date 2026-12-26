@@ -45,12 +45,33 @@ public sealed class HcmExceptionMiddleware(RequestDelegate next, ILogger<HcmExce
         await context.Response.WriteAsJsonAsync(response, context.RequestAborted);
     }
 
+    /// <summary>The refused fields of a request for a new employee, by name, so that the form can mark them.</summary>
+    private static string[] DraftFields(HttpContext context, ValidationException validation)
+    {
+        const string prefix = "Request.";
+        if (!context.Request.Path.StartsWithSegments("/api/v1/hcm/employees", StringComparison.OrdinalIgnoreCase))
+        {
+            return [];
+        }
+
+        return validation.Errors
+            .Select(error => error.PropertyName)
+            .Where(name => name is not null && name.StartsWith(prefix, StringComparison.Ordinal) && name.Length > prefix.Length)
+            .Select(name => char.ToLowerInvariant(name[prefix.Length]) + name[(prefix.Length + 1)..])
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+    }
+
     private Response<object> ToResponse(HttpContext context, Exception exception)
     {
         switch (exception)
         {
             case ValidationException validation:
-                return Response<object>.Fail(validation.Errors.Select(error => error.ErrorMessage).Distinct(StringComparer.Ordinal).ToArray());
+                var messages = validation.Errors.Select(error => error.ErrorMessage).Distinct(StringComparer.Ordinal).ToArray();
+                var fields = DraftFields(context, validation);
+                return fields.Length == 0
+                    ? Response<object>.Fail(messages)
+                    : new Response<object> { Data = new { fields }, Errors = messages, StatusCode = StatusCodes.Status400BadRequest, IsSuccessful = false };
 
             case BadHttpRequestException badRequest:
                 return Response<object>.Fail("The request cannot be read.", badRequest.StatusCode);

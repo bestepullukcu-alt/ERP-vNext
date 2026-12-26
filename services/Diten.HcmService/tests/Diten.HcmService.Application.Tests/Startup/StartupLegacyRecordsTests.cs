@@ -33,7 +33,7 @@ public sealed class StartupLegacyRecordsTests(HcmReplicaSetFixture mongo)
         });
 
         await using var service = new HcmApiFactory(mongo.ConnectionString, name);
-        var caller = service.Caller(tenant, null, HcmDrafts.DraftPermission);
+        var caller = service.Caller(tenant, null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
 
         foreach (var draft in older)
         {

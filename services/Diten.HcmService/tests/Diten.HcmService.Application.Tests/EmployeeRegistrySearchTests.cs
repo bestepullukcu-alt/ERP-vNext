@@ -187,6 +187,18 @@ public sealed class EmployeeRegistrySearchTests
 
     private sealed class InMemoryEmployeeRepository : IEmployeeRepository
     {
+        public IAsyncEnumerable<Employee> FindSimilarAsync(Guid tenantId, SimilarPersonCriteria criteria, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<Employee>> ListByPersonIdsAsync(Guid tenantId, IReadOnlyCollection<Guid> personIds, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<EmploymentRecord>> ListEmploymentsAsync(Guid tenantId, IReadOnlyCollection<Guid> employeeIds, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
+        public Task<IReadOnlySet<Guid>> ListHeldPositionsAsync(Guid tenantId, IReadOnlyCollection<Guid> positionIds, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
         private readonly List<EmployeeRegistryEntry> _entries = [];
 
         public Guid LastTenantId { get; private set; }
@@ -277,6 +289,9 @@ public sealed class EmployeeRegistrySearchTests
 
         public Task<DirectoryRead<PositionEntry>> ReadPositionsAsync(CancellationToken cancellationToken)
             => Task.FromResult(DirectoryRead<PositionEntry>.Failed(NamedValue.Unavailable));
+
+        public Task<DirectoryRead<PositionAssignmentEntry>> ReadPositionAssignmentsAsync(CancellationToken cancellationToken)
+            => Task.FromResult(DirectoryRead<PositionAssignmentEntry>.Failed(NamedValue.Unavailable));
 
         public Task<NamedValue> ReadLegalEntityNameAsync(Guid legalEntityId, CancellationToken cancellationToken)
             => Task.FromResult(new NamedValue(NamedValue.Unavailable));

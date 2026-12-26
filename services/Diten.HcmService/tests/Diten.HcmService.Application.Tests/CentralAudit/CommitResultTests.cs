@@ -67,8 +67,8 @@ public sealed class CommitResultTests : IAsyncLifetime
     /// <summary>The first request of a service also starts it; the fault is only for the one after.</summary>
     private async Task<HcmCaller> WarmCallerAsync()
     {
-        await _service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission).OpenAsync();
-        return _service.Caller(_tenant, _user, HcmDrafts.DraftPermission);
+        await _service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission).OpenAsync();
+        return _service.Caller(_tenant, _user, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
     }
 
     private async Task AssertStoredWithOneSuccessAsync()

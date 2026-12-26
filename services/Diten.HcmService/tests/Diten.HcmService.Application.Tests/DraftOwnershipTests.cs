@@ -17,8 +17,8 @@ public sealed class DraftOwnershipTests(HcmReplicaSetFixture mongo) : IAsyncLife
     public async Task Another_user_of_the_tenant_with_the_permission_cannot_read_or_edit()
     {
         var tenant = Guid.NewGuid();
-        var owner = _service.Caller(tenant, null, HcmDrafts.DraftPermission);
-        var other = _service.Caller(tenant, null, HcmDrafts.DraftPermission);
+        var owner = _service.Caller(tenant, null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
+        var other = _service.Caller(tenant, null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
         var (id, etag) = await owner.OpenAsync();
         var saved = await owner.PatchAsync(id, etag, new { idempotencyKey = "p1", dateOfBirth = "1990-03-12" });
         Assert.Equal(HttpStatusCode.OK, saved.Status);
@@ -43,8 +43,8 @@ public sealed class DraftOwnershipTests(HcmReplicaSetFixture mongo) : IAsyncLife
     public async Task The_same_key_of_two_users_opens_two_drafts()
     {
         var tenant = Guid.NewGuid();
-        var first = await _service.Caller(tenant, null, HcmDrafts.DraftPermission).OpenAsync("same");
-        var second = await _service.Caller(tenant, null, HcmDrafts.DraftPermission).OpenAsync("same");
+        var first = await _service.Caller(tenant, null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission).OpenAsync("same");
+        var second = await _service.Caller(tenant, null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission).OpenAsync("same");
 
         Assert.NotEqual(first.Id, second.Id);
         Assert.Equal(2, await mongo.Client.GetDatabase(Database).CountAsync(HcmCollections.DraftSessions, tenant));

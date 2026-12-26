@@ -73,4 +73,20 @@
   <data name="WorkerType" xml:space="preserve"><value>Çalışan türü</value></data>
   <data name="NoManager" xml:space="preserve"><value>Yöneticisi yok</value></data>
   <data name="UnnamedDraft" xml:space="preserve"><value>Adsız taslak</value></data>
+  <data name="ValueUnknown" xml:space="preserve"><value>Tanınmayan değer</value></data>
+  <data name="EventSimilarPersonDecided" xml:space="preserve"><value>Benzer kişi kararı verildi</value></data>
+  <data name="EventCancelled" xml:space="preserve"><value>Taslak iptal edildi</value></data>
+  <data name="SimilarPersonDecision" xml:space="preserve"><value>Benzer kişi kararı</value></data>
+  <data name="LinkedEmployee" xml:space="preserve"><value>Bağlanan çalışan kaydı</value></data>
+  <data name="LinkedPerson" xml:space="preserve"><value>Bağlanan kişi</value></data>
+  <data name="DecisionSamePerson" xml:space="preserve"><value>Aynı kişi</value></data>
+  <data name="DecisionDifferentPerson" xml:space="preserve"><value>Farklı kişi</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Taslağı iptal et</value></data>
+  <data name="CancelDraftTitle" xml:space="preserve"><value>Bu taslak iptal edilsin mi?</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>Talep kapanır ve bir daha değiştirilemez. Kayıt ve geçmişi kalır.</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>Gerekçe</value></data>
+  <data name="CancelReasonInvalid" xml:space="preserve"><value>3 ile 500 karakter arasında bir gerekçe yazın.</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Taslağı koru</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>Taslak iptal edildi.</value></data>
+  <data name="CancelConflict" xml:space="preserve"><value>Talep bu arada değişti. Sayfayı yenileyip yeniden deneyin.</value></data>
 </root>

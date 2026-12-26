@@ -62,7 +62,27 @@ public sealed record EmployeeDraftResponse(
     int Version,
     string ETag,
     DateTimeOffset CreatedAt,
-    DateTimeOffset UpdatedAt);
+    DateTimeOffset UpdatedAt,
+    string? SimilarPersonDecision = null,
+    bool NameLocked = false,
+    bool DateOfBirthLocked = false,
+    bool DateOfBirthOnRecord = false);
+
+/// <param name="Decision"><c>SamePerson</c> or <c>DifferentPerson</c>.</param>
+/// <param name="CandidateKey">The chosen candidate, for <c>SamePerson</c>.</param>
+/// <param name="SeenCandidateKeys">The candidates that were on the screen.</param>
+public sealed record EmployeeDraftDecisionRequest(
+    string? IdempotencyKey,
+    string? Decision,
+    Guid? CandidateKey,
+    IReadOnlyList<Guid>? SeenCandidateKeys);
+
+/// <summary>The draft after the decision; or, when the list on the screen is no longer the list, the candidates there are now.</summary>
+public sealed record EmployeeDraftDecisionResponse(EmployeeDraftResponse? Draft, IReadOnlyList<CandidateChoice>? Candidates);
+
+public sealed record EmployeeDraftCancelRequest(string? IdempotencyKey, string? Reason);
+
+public sealed record EmployeeDraftCancelResponse(Guid DraftSessionId, string RequestStatus, int Version, string ETag);
 
 public sealed record ReferenceValidationItem(
     string ReferenceType,

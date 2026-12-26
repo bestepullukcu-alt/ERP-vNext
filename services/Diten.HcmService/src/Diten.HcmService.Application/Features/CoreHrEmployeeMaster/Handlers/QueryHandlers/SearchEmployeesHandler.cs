@@ -77,7 +77,8 @@ public sealed class SearchEmployeesHandler(
                 managers[row.Id],
                 row.StartDate,
                 row.Status,
-                EntityBase.CreateETag(row.Version)))
+                EntityBase.CreateETag(row.Version),
+                row.IsOwnDraft))
             .ToArray();
 
         return Response<EmployeeRegistrySearchResponse>.Success(new EmployeeRegistrySearchResponse(

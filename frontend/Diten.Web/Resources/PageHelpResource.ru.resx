@@ -3186,4 +3186,34 @@
   <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
     <value>Кнопка в конце строки открывает профиль сотрудника или сводку заявки.</value>
   </data>
+  <data name="Help.EMPLOYEEFORM.Purpose" xml:space="preserve">
+    <value>Подготовьте запись о новом найме как черновик и посмотрите, чего ещё не хватает.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Audience" xml:space="preserve">
+    <value>Сотрудники отдела кадров с правом создавать черновики найма и читать записи сотрудников всей компании.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1Title" xml:space="preserve">
+    <value>Личные данные</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1" xml:space="preserve">
+    <value>Выберите компанию, дату начала и тип работника, затем укажите имя, дату рождения и рабочий e-mail.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2Title" xml:space="preserve">
+    <value>Назначение</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2" xml:space="preserve">
+    <value>Выберите подразделение и должность. Руководитель определяется по должности.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3Title" xml:space="preserve">
+    <value>Сохраните черновик</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3" xml:space="preserve">
+    <value>Кнопка «Сохранить черновик» доступна в любой момент. Пустая форма не создаёт черновик, и с этой страницы ничего не отправляется на согласование.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4Title" xml:space="preserve">
+    <value>Проверка</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4" xml:space="preserve">
+    <value>Откройте последний шаг, чтобы увидеть недостающее и принять решение о записях, похожих на того же человека.</value>
+  </data>
 </root>

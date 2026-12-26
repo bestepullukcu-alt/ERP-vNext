@@ -73,4 +73,20 @@
   <data name="WorkerType" xml:space="preserve"><value>员工类型</value></data>
   <data name="NoManager" xml:space="preserve"><value>无上级经理</value></data>
   <data name="UnnamedDraft" xml:space="preserve"><value>未命名草稿</value></data>
+  <data name="ValueUnknown" xml:space="preserve"><value>无法识别的值</value></data>
+  <data name="EventSimilarPersonDecided" xml:space="preserve"><value>已作出相似人员决定</value></data>
+  <data name="EventCancelled" xml:space="preserve"><value>草稿已取消</value></data>
+  <data name="SimilarPersonDecision" xml:space="preserve"><value>相似人员决定</value></data>
+  <data name="LinkedEmployee" xml:space="preserve"><value>关联的员工记录</value></data>
+  <data name="LinkedPerson" xml:space="preserve"><value>关联的人员</value></data>
+  <data name="DecisionSamePerson" xml:space="preserve"><value>同一人</value></data>
+  <data name="DecisionDifferentPerson" xml:space="preserve"><value>不同的人</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>取消草稿</value></data>
+  <data name="CancelDraftTitle" xml:space="preserve"><value>要取消此草稿吗？</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>该申请将关闭，之后无法再修改。记录及其历史会保留。</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>原因</value></data>
+  <data name="CancelReasonInvalid" xml:space="preserve"><value>请填写 3 到 500 个字符的原因。</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>保留草稿</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>草稿已取消。</value></data>
+  <data name="CancelConflict" xml:space="preserve"><value>该申请在此期间已更改。请重新加载页面后再试。</value></data>
 </root>

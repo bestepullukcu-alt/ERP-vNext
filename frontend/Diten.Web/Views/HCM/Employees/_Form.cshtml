@@ -1,0 +1,100 @@
+@using Diten.Web.Models.HCM.Employees
+@using Diten.Web.Views.HCM.Employees
+@using Microsoft.AspNetCore.Mvc.Localization
+@model EmployeeFormViewModel
+@inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+@{
+    var canReadCompanies = Diten.Web.Security.PermissionClaims.HasPermission(User, "mdm.legal-entities.read");
+    var title = Model.DraftSessionId is null ? Localizer["FormCreateTitle"].Value : Localizer["FormEditTitle"].Value;
+}
+
+<div id="hcm-employee-form-page" data-draft-id="@Model.DraftSessionId" data-can-read-companies="@(canReadCompanies ? "true" : "false")">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+            <h5 class="mb-0">@title</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/HCM/Employees">@Localizer["EmployeesCrumb"]</a></li>
+                    <li class="breadcrumb-item active text-primary">@title</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2" id="hcm-form-actions">
+            <div id="hcm-required-tracker" aria-live="polite"></div>
+            <a href="/HCM/Employees" class="btn btn-label-secondary" id="hcm-form-leave">@Localizer["Leave"]</a>
+            <button type="button" class="btn btn-label-danger d-none" data-action="cancel-draft">@Localizer["CancelDraft"]</button>
+            <button type="submit" form="hcmEmployeeForm" class="btn btn-primary" id="hcm-form-save">@Localizer["SaveDraft"]</button>
+        </div>
+    </div>
+
+    <div id="hcm-form-message" class="alert d-none" role="status" aria-live="polite">
+        <span data-message></span>
+        <button type="button" class="btn btn-sm btn-label-secondary ms-2 d-none" data-action="reload">@Localizer["Reload"]</button>
+    </div>
+    <div id="hcm-form-loading" class="alert alert-info d-none" role="status">@Localizer["Loading"]</div>
+    <div id="hcm-form-notfound" class="alert alert-warning d-none" role="alert">
+        @Localizer["DraftNotFound"] <a href="/HCM/Employees">@Localizer["BackToList"]</a>
+    </div>
+    <div id="hcm-form-unreadable" class="alert alert-danger d-none" role="alert">
+        <p class="mb-2">@Localizer["ProtectedFieldUnreadable"]</p>
+        <button type="button" class="btn btn-danger d-none" data-action="cancel-draft">@Localizer["CancelDraft"]</button>
+        <a href="/HCM/Employees" class="btn btn-label-secondary">@Localizer["BackToList"]</a>
+    </div>
+
+    <form id="hcmEmployeeForm" novalidate autocomplete="off" data-required-tracker-target="#hcm-required-tracker">
+        @Html.AntiForgeryToken()
+        <div id="hcm-form-stepper" class="bs-stepper vertical shadow-none bg-transparent d-block">
+            <div class="row g-4">
+                <div class="col-12 col-lg-3">
+                    <div class="card">
+                        <div class="bs-stepper-header flex-column align-items-stretch border-0 w-100">
+                            @{
+                                var steps = new[] { "StepIdentity", "StepPlacement", "StepContact", "StepReview" };
+                            }
+                            @for (var index = 0; index < steps.Length; index++)
+                            {
+                                <div class="step" data-target="#hcm-step-@(index + 1)">
+                                    <button type="button" class="step-trigger w-100 text-start" id="hcm-step-@(index + 1)-trigger">
+                                        <span class="bs-stepper-circle">@(index + 1)</span>
+                                        <span class="bs-stepper-label"><span class="bs-stepper-title text-wrap">@Localizer[steps[index]]</span></span>
+                                    </button>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-9">
+                    <div class="bs-stepper-content card">
+                        <div id="hcm-step-1" class="content" aria-labelledby="hcm-step-1-trigger">
+                            <section>
+                                <h6 class="mb-3">@Localizer["StepIdentity"]</h6>
+                                <partial name="~/Views/HCM/Employees/_FormIdentity.cshtml" model="Model" />
+                            </section>
+                        </div>
+                        <div id="hcm-step-2" class="content" aria-labelledby="hcm-step-2-trigger">
+                            <section>
+                                <h6 class="mb-3">@Localizer["StepPlacement"]</h6>
+                                <partial name="~/Views/HCM/Employees/_FormPlacement.cshtml" model="Model" />
+                            </section>
+                        </div>
+                        <div id="hcm-step-3" class="content" aria-labelledby="hcm-step-3-trigger">
+                            <section>
+                                <h6 class="mb-3">@Localizer["StepContact"]</h6>
+                                <partial name="~/Views/HCM/Employees/_FormContact.cshtml" model="Model" />
+                            </section>
+                        </div>
+                        <div id="hcm-step-4" class="content" aria-labelledby="hcm-step-4-trigger">
+                            <section>
+                                <h6 class="mb-3">@Localizer["StepReview"]</h6>
+                                <partial name="~/Views/HCM/Employees/_FormReview.cshtml" />
+                            </section>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end mt-2">
+                        <button type="button" class="btn btn-link" data-step-to="4" data-skip>@Localizer["SkipToReview"]</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

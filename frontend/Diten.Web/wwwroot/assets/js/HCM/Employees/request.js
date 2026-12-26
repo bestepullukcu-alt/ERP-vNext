@@ -16,6 +16,75 @@ window.HcmEmployeeRequest = (function () {
         return U.entered(format ? format(value) : value);
     };
 
+    const draftId = () => encodeURIComponent(page.getAttribute('data-draft-id') || '');
+    const state = { eTag: '', attempt: null };
+
+    // The button is drawn by the server only for a holder of the key; it is shown only for a draft.
+    const offerCancel = (requestStatus, eTag) => {
+        state.eTag = eTag || '';
+        show('hcm-request-actions', requestStatus === 'Draft' && !!state.eTag);
+    };
+
+    const say = (id, message) => {
+        const box = document.getElementById(id);
+        if (box) box.textContent = message || '';
+        show(id, !!message);
+    };
+
+    // Every question is asked through the product's one confirmation component.
+    const confirmAsked = (title, options) => new Promise((resolve) => {
+        window.showConfirm(title, (value) => resolve({ isConfirmed: true, value }),
+            { ...options, onCancel: () => resolve({ isConfirmed: false }) });
+    });
+
+    const usable = (reason) => String(reason || '').trim().length >= 3 && String(reason || '').trim().length <= 500;
+
+    const cancel = async () => {
+        const asked = await confirmAsked(L().CancelDraftTitle, {
+            subtext: L().CancelDraftText,
+            type: 'danger',
+            showInput: true,
+            inputType: 'text',
+            inputLabel: L().CancelReason,
+            inputAttributes: { maxlength: '500', autocomplete: 'off' },
+            inputValidator: (reason) => (usable(reason) ? undefined : L().CancelReasonInvalid),
+            confirmButtonText: L().CancelDraft,
+            cancelButtonText: L().CancelDraftKeep
+        });
+        if (!asked?.isConfirmed || !usable(asked.value)) return;
+        const reason = String(asked.value).trim();
+        // The same reason sent again after a lost answer is the same request.
+        if (state.attempt?.reason !== reason) state.attempt = { reason, key: window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}` };
+        const button = document.getElementById('hcm-request-cancel');
+        button.disabled = true;
+        let status = 0;
+        let payload = null;
+        try {
+            const response = await fetch(`/HCM/Employees/drafts/api/${draftId()}/cancel-any`, {
+                method: 'POST',
+                headers: Object.assign({}, getAuthHeaders(), {
+                    'Content-Type': 'application/json',
+                    'If-Match': state.eTag,
+                    RequestVerificationToken: page.querySelector('input[name="__RequestVerificationToken"]')?.value || ''
+                }),
+                body: JSON.stringify({ idempotencyKey: state.attempt.key, reason })
+            });
+            status = response.status;
+            payload = U.parse(await response.text());
+            if (!response.ok) throw new Error('cancel');
+        } catch (error) {
+            say('hcm-request-error', status === 409 ? L().CancelConflict : U.errorText(status, payload));
+            button.disabled = false;
+            return;
+        }
+
+        state.attempt = null;
+        say('hcm-request-error', '');
+        say('hcm-request-done', L().DraftCancelled);
+        offerCancel('Cancelled', '');
+        await load();
+    };
+
     // The version tag of the answer is for a later command; it is not drawn.
     const render = (summary) => {
         const set = (name, value) => U.setText(page, name, value);
@@ -52,10 +121,13 @@ window.HcmEmployeeRequest = (function () {
             if (box) box.textContent = U.errorText(status, payload);
             show('hcm-request-error', true);
             show('hcm-request-loading', false);
+            // An unreadable record is still cancelled: its refusal carries the state and the version, nothing else.
+            offerCancel(payload?.errors?.[0] === 'HCM_PROTECTED_FIELD_UNREADABLE' ? payload.data?.requestStatus : '', payload?.data?.eTag);
             return;
         }
 
         render(payload.data);
+        offerCancel(payload.data.requestStatus, payload.data.eTag);
         show('hcm-request-loading', false);
         show('hcm-request-content', true);
 
@@ -63,7 +135,10 @@ window.HcmEmployeeRequest = (function () {
         if (historyRoot) U.history(historyRoot, `${api()}/history`, getAuthHeaders).load();
     };
 
-    document.addEventListener('DOMContentLoaded', load);
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('hcm-request-cancel')?.addEventListener('click', cancel);
+        return load();
+    });
 
     return { load: load };
 })();

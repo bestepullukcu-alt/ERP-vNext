@@ -11,6 +11,8 @@ public sealed class HcmAuditCatalog : ICentralAuditEventCatalog
         HcmAuditEventNames.DraftCreated,
         HcmAuditEventNames.DraftUpdated,
         HcmAuditEventNames.DraftSubmissionRequested,
+        HcmAuditEventNames.DraftSimilarPersonDecided,
+        HcmAuditEventNames.DraftCancelled,
         HcmAuditEventNames.ProtectionRenewed
     }.ToFrozenSet(StringComparer.Ordinal);
 

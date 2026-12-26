@@ -11,6 +11,7 @@ internal static class HcmDrafts
     public const string Path = "/api/v1/hcm/employees/drafts";
     public const string DraftPermission = "mod0251.employee.create_draft";
     public const string SubmitPermission = "mod0251.employee.submit";
+    public const string WidePermission = "mod0251.employee.read-tenant-wide";
 
     public static string PathOf(Guid draftSessionId) => $"{Path}/{draftSessionId:D}";
 

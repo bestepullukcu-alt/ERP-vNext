@@ -3186,4 +3186,34 @@
   <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
     <value>يفتح الزر في نهاية الصف ملف الموظف أو ملخص الطلب.</value>
   </data>
+  <data name="Help.EMPLOYEEFORM.Purpose" xml:space="preserve">
+    <value>جهّز سجل تعيين جديد كمسودة واطّلع على ما ينقصه.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Audience" xml:space="preserve">
+    <value>موظفو الموارد البشرية المخوّلون بإنشاء مسودات التعيين وقراءة سجلات الموظفين على مستوى الشركة.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1Title" xml:space="preserve">
+    <value>الهوية</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1" xml:space="preserve">
+    <value>اختر الشركة وتاريخ البدء ونوع العامل، ثم اكتب الاسم وتاريخ الميلاد وبريد العمل.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2Title" xml:space="preserve">
+    <value>التنسيب</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2" xml:space="preserve">
+    <value>اختر الوحدة التنظيمية والمنصب. يُحدَّد المدير من المنصب.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3Title" xml:space="preserve">
+    <value>حفظ المسودة</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3" xml:space="preserve">
+    <value>استخدم «حفظ المسودة» في أي وقت. النموذج الفارغ لا ينشئ مسودة، ولا يُرسل شيء للاعتماد من هذه الصفحة.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4Title" xml:space="preserve">
+    <value>المراجعة</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4" xml:space="preserve">
+    <value>افتح الخطوة الأخيرة لمعرفة الناقص واتخاذ القرار بشأن من يبدون الشخص نفسه.</value>
+  </data>
 </root>

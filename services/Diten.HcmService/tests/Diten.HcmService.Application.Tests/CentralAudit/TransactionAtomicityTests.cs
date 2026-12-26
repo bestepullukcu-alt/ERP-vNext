@@ -26,7 +26,7 @@ public sealed class TransactionAtomicityTests(HcmReplicaSetFixture mongo)
         var database = mongo.Client.GetDatabase(Database);
         var (tenant, user) = (Guid.NewGuid(), Guid.NewGuid());
 
-        var create = await failing.Caller(tenant, user, HcmDrafts.DraftPermission)
+        var create = await failing.Caller(tenant, user, HcmDrafts.DraftPermission, HcmDrafts.WidePermission)
             .SendAsync(HttpMethod.Post, HcmDrafts.Path, new { idempotencyKey = "k" });
 
         AssertUnexpected(create);
@@ -38,9 +38,9 @@ public sealed class TransactionAtomicityTests(HcmReplicaSetFixture mongo)
         Assert.All(rows, row => row.AssertRefusal("hcm.employee-draft.created", "Failed", "HCM_UNEXPECTED"));
 
         // The same for a change of a draft that is there.
-        var (id, etag) = await working.Caller(tenant, user, HcmDrafts.DraftPermission).OpenAsync();
+        var (id, etag) = await working.Caller(tenant, user, HcmDrafts.DraftPermission, HcmDrafts.WidePermission).OpenAsync();
         var before = await database.DocumentAsync(HcmCollections.DraftSessions, id);
-        AssertUnexpected(await failing.Caller(tenant, user, HcmDrafts.DraftPermission)
+        AssertUnexpected(await failing.Caller(tenant, user, HcmDrafts.DraftPermission, HcmDrafts.WidePermission)
             .PatchAsync(id, etag, new { idempotencyKey = "p", legalFirstName = "Yapay" }));
         Assert.Equal(before, await database.DocumentAsync(HcmCollections.DraftSessions, id));
         Assert.Equal(1, await database.CountAsync(HcmCollections.ChangeHistory, tenant));

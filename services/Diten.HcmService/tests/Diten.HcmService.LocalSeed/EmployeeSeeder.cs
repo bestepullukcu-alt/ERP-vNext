@@ -19,7 +19,9 @@ namespace Diten.HcmService.LocalSeed;
 /// Writes employees and requests of today through the repositories of the service, and one draft and one employee of the older
 /// form as raw documents. Every name is artificial, and the older records carry no sensitive value: the service would not start
 /// on them. Two companies, several units, all five states of the list, one person twice (a cancelled employment and a new
-/// request), and history rows. The company, unit and position ids name nothing in another module.
+/// request), and history rows. For the hiring form: a former employee whose name has the Turkish letters and an open request of
+/// a colleague, both found by the similar-person check, and one position that is held and one that was left. The company,
+/// unit and position ids name nothing in another module.
 /// </summary>
 public static class EmployeeSeeder
 {
@@ -63,6 +65,7 @@ public static class EmployeeSeeder
                 }
 
                 var requests = Requests(tenantId, userId, written[^1].Employee, protector).ToArray();
+                await drafts.AddAsync(OpenRequestOfAColleague(tenantId, protector), token);
                 foreach (var draft in requests)
                 {
                     await drafts.AddAsync(draft, token);
@@ -83,7 +86,8 @@ public static class EmployeeSeeder
             await database.GetCollection<BsonDocument>(collection).InsertOneAsync(document, cancellationToken: cancellationToken);
         }
 
-        await output.WriteLineAsync("Written: 3 employees with an employment, 3 requests, 3 history rows; older form: 1 draft, 1 employee, 1 employment.");
+        await output.WriteLineAsync("Written: 5 employees with an employment, 4 requests, 3 history rows; older form: 1 draft, 1 employee, 1 employment.");
+        await output.WriteLineAsync($"Position held by an employment: {HeldPosition:D}; position that was left: {LeftPosition:D}.");
     }
 
     private static ServiceProvider Services(LocalSeedTarget target, IConfiguration environment)
@@ -113,12 +117,16 @@ public static class EmployeeSeeder
     private static readonly Guid SecondCompany = Guid.NewGuid();
     private static readonly Guid FirstUnit = Guid.NewGuid();
     private static readonly Guid SecondUnit = Guid.NewGuid();
+    private static readonly Guid HeldPosition = Guid.NewGuid();
+    private static readonly Guid LeftPosition = Guid.NewGuid();
 
     private static IEnumerable<(Employee Employee, EmploymentRecord Employment)> Today(Guid tenantId, IEmployeeFieldProtector protector)
     {
         var day = DateOnly.FromDateTime(DateTime.UtcNow);
         yield return Pair(tenantId, protector, FirstNumber, "Deneme", "Bir", day.AddYears(-1), EmploymentStatuses.Active, FirstCompany, FirstUnit);
         yield return Pair(tenantId, protector, "LS-0002", "Deneme", "İki", day.AddDays(14), EmploymentStatuses.Pending, SecondCompany, SecondUnit);
+        yield return Pair(tenantId, protector, "LS-0004", "IŞIK", "ÖZGÜR", day.AddYears(-2), EmploymentStatuses.Cancelled, FirstCompany, FirstUnit, LeftPosition);
+        yield return Pair(tenantId, protector, "LS-0005", "Deneme", "Dolu", day.AddYears(-3), EmploymentStatuses.Active, FirstCompany, FirstUnit, HeldPosition);
         yield return Pair(tenantId, protector, "LS-0003", "Deneme", "Üç", day.AddDays(-30), EmploymentStatuses.Cancelled, FirstCompany, SecondUnit);
     }
 
@@ -131,7 +139,8 @@ public static class EmployeeSeeder
         DateOnly start,
         string status,
         Guid company,
-        Guid unit)
+        Guid unit,
+        Guid? position = null)
     {
         var employee = new Employee
         {
@@ -151,7 +160,7 @@ public static class EmployeeSeeder
             EmployeeId = employee.Id,
             LegalEntityId = company,
             OrganizationUnitId = unit,
-            PositionId = Guid.NewGuid(),
+            PositionId = position ?? Guid.NewGuid(),
             StartDate = start,
             WorkerType = "permanent",
             ContractType = "indefinite",
@@ -183,6 +192,10 @@ public static class EmployeeSeeder
         cancelled.IsOpen = false;
         yield return cancelled;
     }
+
+    /// <summary>A request of another user that is still open: the person it names cannot be chosen as "the same person".</summary>
+    private static EmployeeDraftSession OpenRequestOfAColleague(Guid tenantId, IEmployeeFieldProtector protector)
+        => Request(tenantId, Guid.NewGuid(), EmployeeDraftRequestStatus.Draft, "Yapay", "Aday", protector);
 
     private static EmployeeDraftSession Request(
         Guid tenantId,

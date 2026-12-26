@@ -6,6 +6,8 @@
     Layout = "_LayoutTenantShell";
     var draftSessionId = ViewData["DraftSessionId"] as string ?? string.Empty;
     var canViewHistory = (ViewData["CanViewHistory"] as bool?) == true;
+    var canCancel = Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.cancel-any-draft")
+        && Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.read-tenant-wide");
 }
 
 @* UAS-001 — the keys are the controller's; nothing of the request is drawn without them. *@
@@ -22,6 +24,15 @@
     </div>
 
     <div id="hcm-request-error" class="alert alert-danger d-none" role="alert"></div>
+    <div id="hcm-request-done" class="alert alert-success d-none" role="status"></div>
+    @if (canCancel)
+    {
+        @* The owner cancels from the form; this is the cancellation of the process owner, shown for a draft only. *@
+        <div class="d-flex justify-content-end mb-3 d-none" id="hcm-request-actions">
+            @Html.AntiForgeryToken()
+            <button type="button" class="btn btn-label-danger" id="hcm-request-cancel">@Localizer["CancelDraft"]</button>
+        </div>
+    }
     <div id="hcm-request-loading" class="alert alert-info" role="status">@Localizer["LoadingState"]</div>
 
     <div id="hcm-request-content" class="d-none">

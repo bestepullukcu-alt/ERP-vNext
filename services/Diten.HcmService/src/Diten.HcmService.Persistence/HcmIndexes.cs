@@ -19,6 +19,8 @@ internal static class HcmIndexes
             [
                 // Drafts written before they had an owner can hold the same key twice; they are outside this rule.
                 Unique("ux_draft_owner_create_key", new BsonDocument("OwnerUserId", IsText()), "TenantId", "OwnerUserId", "CreateIdempotencyKeyHash"),
+                // An employee without a person record is one person too: one open request for them as well.
+                Unique("ux_draft_open_employee", new BsonDocument { { "LinkedEmployeeId", IsText() }, { "IsOpen", true } }, "TenantId", "LinkedEmployeeId"),
                 Unique("ux_draft_open_person", new BsonDocument { { "LinkedPersonId", IsText() }, { "IsOpen", true } }, "TenantId", "LinkedPersonId"),
                 ListInTurkish("ix_draft_list_tr"),
                 Search("ix_draft_status_owner", "TenantId", "RequestStatus", "OwnerUserId"),

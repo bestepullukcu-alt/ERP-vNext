@@ -73,4 +73,20 @@
   <data name="WorkerType" xml:space="preserve"><value>Worker type</value></data>
   <data name="NoManager" xml:space="preserve"><value>No manager</value></data>
   <data name="UnnamedDraft" xml:space="preserve"><value>Unnamed draft</value></data>
+  <data name="ValueUnknown" xml:space="preserve"><value>Unrecognized value</value></data>
+  <data name="EventSimilarPersonDecided" xml:space="preserve"><value>Similar person decision saved</value></data>
+  <data name="EventCancelled" xml:space="preserve"><value>Draft cancelled</value></data>
+  <data name="SimilarPersonDecision" xml:space="preserve"><value>Similar person decision</value></data>
+  <data name="LinkedEmployee" xml:space="preserve"><value>Linked employee record</value></data>
+  <data name="LinkedPerson" xml:space="preserve"><value>Linked person</value></data>
+  <data name="DecisionSamePerson" xml:space="preserve"><value>Same person</value></data>
+  <data name="DecisionDifferentPerson" xml:space="preserve"><value>Different person</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Cancel draft</value></data>
+  <data name="CancelDraftTitle" xml:space="preserve"><value>Cancel this draft?</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>The request is closed and cannot be changed again. The record and its history stay.</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>Reason</value></data>
+  <data name="CancelReasonInvalid" xml:space="preserve"><value>Write a reason of 3 to 500 characters.</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Keep draft</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>The draft was cancelled.</value></data>
+  <data name="CancelConflict" xml:space="preserve"><value>The request changed in the meantime. Reload the page and try again.</value></data>
 </root>

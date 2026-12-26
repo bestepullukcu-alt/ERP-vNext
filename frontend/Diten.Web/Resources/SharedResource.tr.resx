@@ -1023,6 +1023,7 @@
   <data name="Nav.Page.TIMEATTENDANCELEAVE" xml:space="preserve"><value>Zaman, Devam ve İzin</value></data>
   <data name="Nav.Page.WORKFORCEPLANNING" xml:space="preserve"><value>İş Gücü Planlaması</value></data>
   <data name="Nav.Page.EMPLOYEEMASTER" xml:space="preserve"><value>Çalışan Ana Verisi</value></data>
+  <data name="Nav.Page.EMPLOYEEFORM" xml:space="preserve"><value>İşe Alım Formu</value></data>
   <data name="Nav.Page.ASSOCIATIONMEMBERSHIPS" xml:space="preserve"><value>Dernek Üyelikleri</value></data>
   <data name="Nav.Page.ASSOCIATIONOPERATIONS" xml:space="preserve"><value>Dernek Operasyonları</value></data>
   <data name="Nav.Page.CANDIDATECAREERPASSPORT" xml:space="preserve"><value>Aday Kariyer Pasaportu</value></data>

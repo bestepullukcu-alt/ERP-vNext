@@ -20,7 +20,7 @@ public sealed class DraftUserContextTests(HcmReplicaSetFixture mongo) : IAsyncLi
     public async Task The_owner_is_the_subject_of_the_token()
     {
         var user = Guid.NewGuid();
-        var (id, _) = await _service.Caller(_tenant, user, HcmDrafts.DraftPermission).OpenAsync();
+        var (id, _) = await _service.Caller(_tenant, user, HcmDrafts.DraftPermission, HcmDrafts.WidePermission).OpenAsync();
 
         var stored = await Db.DocumentAsync(HcmCollections.DraftSessions, id);
         Assert.Equal(user.ToString("D"), stored!["OwnerUserId"].AsString);
@@ -33,11 +33,12 @@ public sealed class DraftUserContextTests(HcmReplicaSetFixture mongo) : IAsyncLi
     [InlineData("00000000-0000-0000-0000-000000000000")]
     public async Task A_token_without_a_usable_user_is_refused_on_every_draft_endpoint(string? subject)
     {
-        var (id, etag) = await _service.Caller(_tenant, null, HcmDrafts.DraftPermission).OpenAsync();
+        var (id, etag) = await _service.Caller(_tenant, null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission).OpenAsync();
         List<Claim> claims =
         [
             new("tenant_id", _tenant.ToString("D")),
-            new("permission", HcmDrafts.DraftPermission)
+            new("permission", HcmDrafts.DraftPermission),
+            new("permission", HcmDrafts.WidePermission)
         ];
         if (subject is not null)
         {

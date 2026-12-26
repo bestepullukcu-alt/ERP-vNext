@@ -60,6 +60,13 @@ public sealed class EmployeeListTests(HcmReplicaSetFixture mongo)
         var mine = await RowsAsync(caller, "view=drafts&length=100");
         Assert.Equal(5, mine.Rows.Count);
         Assert.All(mine.Rows, row => Assert.Equal("Draft", row.Status));
+
+        // MOD-0251 DL-3: a row says only whether it is the caller's own draft, never whose it is.
+        var body = (await caller.GetAsync($"{Employees}?length=100")).Data.GetProperty("items").EnumerateArray().ToArray();
+        var own = body.Where(row => row.GetProperty("isOwnDraft").GetBoolean()).Select(row => row.GetProperty("id").GetGuid().ToString("D"));
+        Assert.Equal(mine.Rows.Select(row => row.Id.ToString()).Order(), own.Order());
+        Assert.Contains(body, row => row.GetProperty("fullName").GetString() == "Başkası Taslağı" && !row.GetProperty("isOwnDraft").GetBoolean());
+        Assert.DoesNotContain(other.ToString("D"), (await caller.GetAsync($"{Employees}?length=100")).Body, StringComparison.OrdinalIgnoreCase);
         Assert.Equal(["Bekleyen Bana"], (await RowsAsync(caller, "view=approval&length=100")).Rows.Select(row => row.Name));
         var soon = await RowsAsync(caller, "view=startingSoon&length=100");
         Assert.Equal(6, soon.Rows.Count);

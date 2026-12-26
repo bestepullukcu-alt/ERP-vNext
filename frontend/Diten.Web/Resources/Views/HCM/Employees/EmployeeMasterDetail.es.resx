@@ -73,4 +73,20 @@
   <data name="WorkerType" xml:space="preserve"><value>Tipo de trabajador</value></data>
   <data name="NoManager" xml:space="preserve"><value>Sin responsable</value></data>
   <data name="UnnamedDraft" xml:space="preserve"><value>Borrador sin nombre</value></data>
+  <data name="ValueUnknown" xml:space="preserve"><value>Valor no reconocido</value></data>
+  <data name="EventSimilarPersonDecided" xml:space="preserve"><value>Decisión sobre persona similar registrada</value></data>
+  <data name="EventCancelled" xml:space="preserve"><value>Borrador cancelado</value></data>
+  <data name="SimilarPersonDecision" xml:space="preserve"><value>Decisión sobre persona similar</value></data>
+  <data name="LinkedEmployee" xml:space="preserve"><value>Ficha de empleado vinculada</value></data>
+  <data name="LinkedPerson" xml:space="preserve"><value>Persona vinculada</value></data>
+  <data name="DecisionSamePerson" xml:space="preserve"><value>La misma persona</value></data>
+  <data name="DecisionDifferentPerson" xml:space="preserve"><value>Persona distinta</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Cancelar borrador</value></data>
+  <data name="CancelDraftTitle" xml:space="preserve"><value>¿Cancelar este borrador?</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>La solicitud se cierra y no puede volver a modificarse. El registro y su historial se conservan.</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>Motivo</value></data>
+  <data name="CancelReasonInvalid" xml:space="preserve"><value>Escriba un motivo de 3 a 500 caracteres.</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Conservar borrador</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>El borrador se canceló.</value></data>
+  <data name="CancelConflict" xml:space="preserve"><value>La solicitud cambió mientras tanto. Vuelva a cargar la página e inténtelo de nuevo.</value></data>
 </root>

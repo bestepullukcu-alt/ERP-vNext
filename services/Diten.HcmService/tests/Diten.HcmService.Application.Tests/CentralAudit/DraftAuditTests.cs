@@ -144,5 +144,5 @@ public sealed class DraftAuditTests(HcmReplicaSetFixture mongo) : IAsyncLifetime
 
     private IMongoDatabase Db => mongo.Client.GetDatabase(Database);
 
-    private HcmCaller Caller(Guid user) => _service.Caller(_tenant, user, HcmDrafts.DraftPermission, HcmDrafts.SubmitPermission);
+    private HcmCaller Caller(Guid user) => _service.Caller(_tenant, user, HcmDrafts.DraftPermission, HcmDrafts.WidePermission, HcmDrafts.SubmitPermission);
 }

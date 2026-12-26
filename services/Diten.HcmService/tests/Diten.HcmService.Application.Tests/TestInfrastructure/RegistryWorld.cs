@@ -4,6 +4,8 @@ using Diten.HcmService.Application.Features.CoreHrEmployeeMaster;
 using Diten.HcmService.Domain.Entities;
 using Diten.HcmService.Domain.Repositories;
 using Diten.HcmService.Infrastructure.Directory;
+using Diten.HcmService.Infrastructure.Platform;
+using Diten.HcmService.Infrastructure.ReferenceValidation;
 using Diten.HcmService.Persistence;
 using Microsoft.Extensions.DependencyInjection;
 using MongoDB.Bson;
@@ -36,10 +38,15 @@ internal sealed class RegistryWorld : IAsyncDisposable
         Service = new HcmApiFactory(mongo.ConnectionString, _database)
             .With("AuthService:BaseUrl", "http://auth.invalid")
             .With("AuthService:InternalApiKey", Guid.NewGuid().ToString("N"))
+            .With(FakeDirectory.Settings(Directory))
             .WithServices(services =>
             {
                 services.AddHttpClient<IDirectoryClient, GatewayDirectoryClient>().ConfigurePrimaryHttpMessageHandler(() => Upstream);
                 services.AddHttpClient<IUserNameClient, AuthUserNameClient>().ConfigurePrimaryHttpMessageHandler(() => Upstream);
+                services.AddHttpClient<IUserContactClient, AuthUserContactClient>().ConfigurePrimaryHttpMessageHandler(() => Upstream);
+                services.AddHttpClient<ICompanyTimeZoneClient, PlatformCompanyTimeZoneClient>().ConfigurePrimaryHttpMessageHandler(() => Upstream);
+                services.AddHttpClient<IReferenceValidationClient, GatewayReferenceValidationClient>().ConfigurePrimaryHttpMessageHandler(() => Upstream);
+                Directory.Register(services);
                 services.AddSingleton<IEmployeeFieldProtector>(provider => _protector ??= new CountingProtector(
                     ActivatorUtilities.CreateInstance<EmployeeFieldProtector>(provider)));
             });
@@ -47,11 +54,16 @@ internal sealed class RegistryWorld : IAsyncDisposable
         Upstream.Returns(FakeUpstream.Positions, Array.Empty<object>());
         Upstream.Returns(FakeUpstream.Names, Array.Empty<object>());
         Upstream.Answers[FakeUpstream.Names] = (200, "[]");
+        Upstream.Returns(FakeUpstream.Assignments, Array.Empty<object>());
+        Upstream.Answers[FakeUpstream.Contacts] = (200, "[]");
     }
 
     public HcmApiFactory Service { get; }
 
     public FakeUpstream Upstream { get; } = new();
+
+    /// <summary>The token service and the person search.</summary>
+    public FakeDirectory Directory { get; } = new();
 
     public Guid Tenant { get; } = Guid.NewGuid();
 
@@ -60,6 +72,16 @@ internal sealed class RegistryWorld : IAsyncDisposable
     public IMongoDatabase Db => _mongo.Client.GetDatabase(_database);
 
     public int Opened => _protector?.Opened ?? 0;
+
+    /// <summary>The protector the service itself uses.</summary>
+    public CountingProtector ServiceProtector
+    {
+        get
+        {
+            _ = Service.CreateClient();
+            return (CountingProtector)Service.Services.GetRequiredService<IEmployeeFieldProtector>();
+        }
+    }
 
     public HcmCaller Caller(params string[] permissions) => Service.Caller(Tenant, User, permissions.Length == 0 ? Everything : permissions);
 
@@ -77,7 +99,8 @@ internal sealed class RegistryWorld : IAsyncDisposable
         EmployeeSensitiveValues? values = null,
         Guid? fromDraft = null,
         Guid? legalEntity = null,
-        Guid? id = null)
+        Guid? id = null,
+        string? workEmail = null)
     {
         var owner = tenant ?? Tenant;
         var employee = new Employee
@@ -87,7 +110,8 @@ internal sealed class RegistryWorld : IAsyncDisposable
             PersonId = Guid.NewGuid(),
             EmployeeNumber = number,
             LegalFirstName = firstName,
-            LegalLastName = lastName
+            LegalLastName = lastName,
+            WorkEmail = workEmail
         };
         var sensitive = values ?? new EmployeeSensitiveValues(new DateOnly(1980, 3, 4), $"gizli.{number.ToLowerInvariant()}@example.test", "+90 555 111 22 33");
         employee.ReplaceSensitiveValues(sensitive, Protector.Seal(EmployeeProtectedRecord.Employee(owner, employee.Id), sensitive));

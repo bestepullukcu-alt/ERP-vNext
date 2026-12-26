@@ -68,7 +68,9 @@ const GATED = {
   // MOD-0251 DL-2 - the employee screens; each also asks mod0251.employee.read-tenant-wide (hcm-employee-*.test.js).
   "HCM/Employees/Index.cshtml": "mod0251.employee.search",
   "HCM/Employees/Details.cshtml": "mod0251.employee.view",
-  "HCM/Employees/Request.cshtml": "mod0251.employee.view"
+  "HCM/Employees/Request.cshtml": "mod0251.employee.view",
+  "HCM/Employees/Create.cshtml": "mod0251.employee.create_draft",
+  "HCM/Employees/Edit.cshtml": "mod0251.employee.create_draft"
 };
 
 /*

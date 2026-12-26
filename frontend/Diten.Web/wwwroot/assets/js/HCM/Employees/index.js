@@ -23,8 +23,16 @@ window.HcmEmployeeRegistry = (function () {
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const escapeHtml = esc;
 
-    const addressOf = (row) => (row?.kind === 'request' ? '/HCM/Employees/Requests/' : '/HCM/Employees/Details/') + encodeURIComponent(row?.id || '');
-    const titleOf = (row) => (row?.kind === 'request' ? L().ViewRequest : L().ViewProfile) || '';
+    const canView = () => page?.getAttribute('data-can-view') === 'true';
+    const canCreate = () => page?.getAttribute('data-can-create') === 'true';
+    // The caller's own draft opens in the form; the service says which rows those are, never whose the others are.
+    const editable = (row) => row?.kind === 'request' && row.isOwnDraft === true && canCreate();
+    const opens = (row) => !!row?.id && (editable(row) || canView());
+    const addressOf = (row) => {
+        const base = editable(row) ? '/HCM/Employees/Edit/' : row?.kind === 'request' ? '/HCM/Employees/Requests/' : '/HCM/Employees/Details/';
+        return base + encodeURIComponent(row?.id || '');
+    };
+    const titleOf = (row) => (editable(row) ? L().EditDraft : row?.kind === 'request' ? L().ViewRequest : L().ViewProfile) || '';
     const nameOf = (row) => row?.fullName || (row?.kind === 'request' ? L().UnnamedDraft || '' : '—');
 
     const STATUS_CLASS = { Draft: 'bg-label-secondary', PendingApproval: 'bg-label-warning', PendingStart: 'bg-label-info', Active: 'bg-label-success', Cancelled: 'bg-label-danger' };
@@ -58,7 +66,7 @@ window.HcmEmployeeRegistry = (function () {
     // The name opens what the row's action opens.
     const nameCell = (row) => {
         const name = escapeHtml(nameOf(row));
-        return page?.getAttribute('data-can-view') === 'true' && row?.id
+        return opens(row)
             ? `<a href="${escapeHtml(addressOf(row))}" class="text-break">${name}</a>`
             : `<span class="text-break">${name}</span>`;
     };
@@ -87,7 +95,7 @@ window.HcmEmployeeRegistry = (function () {
     };
 
     const open = ({ row }) => {
-        if (row?.id && page?.getAttribute('data-can-view') === 'true') window.location.assign(addressOf(row));
+        if (opens(row)) window.location.assign(addressOf(row));
     };
 
     const columns = [
@@ -122,7 +130,7 @@ window.HcmEmployeeRegistry = (function () {
             searchable: false,
             orderable: false,
             className: 'cell-fit all',
-            render: (data, type, row) => (page?.getAttribute('data-can-view') === 'true'
+            render: (data, type, row) => (opens(row)
                 ? window.DitenDataTable.renderActions([
                     { key: 'quickView', className: 'js-quick-view', icon: 'bx bx-show', attrs: { 'data-id': row.id, title: titleOf(row), 'aria-label': titleOf(row) } }
                 ])
@@ -151,8 +159,8 @@ window.HcmEmployeeRegistry = (function () {
                 showMissingPermissions(json);
             },
             actions: { onRowAction: { quickView: open } },
-            // Nothing here makes a file of the list, and there is no new-record button.
-            toolbar: { addNewText: '', exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS, exportPermitted: false },
+            // Nothing here makes a file of the list; the new-record button needs both keys.
+            toolbar: { addNewText: canCreate() ? L().NewEmployee : '', onAddNew: () => window.location.assign('/HCM/Employees/Create'), exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS, exportPermitted: false },
             filters: { hostId: 'inlineFilterHost', collapseId: 'inlineFilterCollapse', fields: filterFields, loadOptions: loadUnits },
             savedView: { moduleKey: 'HCM', pageKey: 'Employees', saveViewColumnIndexes: DATA_COLUMNS, defaultVisibleColumnIndexes: DATA_COLUMNS, baseOrder: [[2, 'asc']] },
             config: {

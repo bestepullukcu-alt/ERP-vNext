@@ -30,14 +30,14 @@ public sealed class PersonalDataLeakTests(HcmReplicaSetFixture mongo) : IAsyncLi
     [Fact]
     public async Task Rows_and_log_of_successes_and_refusals_hold_no_value()
     {
-        var caller = _service.Caller(_tenant, null, HcmDrafts.DraftPermission, HcmDrafts.SubmitPermission);
+        var caller = _service.Caller(_tenant, null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission, HcmDrafts.SubmitPermission);
         var (id, etag) = await caller.OpenAsync("gizli-anahtar");
         Dictionary<string, object?> Body(string key) => new(Person) { ["idempotencyKey"] = key };
 
         var saved = await caller.PatchAsync(id, etag, Body("gizli-anahtar-2"));
         Assert.True(saved.Status == HttpStatusCode.OK, saved.Body);
         Assert.Equal(HttpStatusCode.Conflict, (await caller.PatchAsync(id, etag, Body("gizli-anahtar-3"))).Status);
-        Assert.Equal(HttpStatusCode.NotFound, (await _service.Caller(_tenant, null, HcmDrafts.DraftPermission).PatchAsync(id, etag, Body("p"))).Status);
+        Assert.Equal(HttpStatusCode.NotFound, (await _service.Caller(_tenant, null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission).PatchAsync(id, etag, Body("p"))).Status);
         Assert.Equal(HttpStatusCode.Conflict, (await caller.SendAsync(HttpMethod.Post, $"{HcmDrafts.PathOf(id)}/submit", new { idempotencyKey = "s" }, etag)).Status);
 
         var rows = await Db.AuditRowsAsync(_tenant);
@@ -67,7 +67,8 @@ public sealed class PersonalDataLeakTests(HcmReplicaSetFixture mongo) : IAsyncLi
             new Claim("name", "Yapayad Yapaysoyad"),
             new Claim("given_name", "Yapayad"),
             new Claim("family_name", "Yapaysoyad"),
-            new Claim("permission", HcmDrafts.DraftPermission)
+            new Claim("permission", HcmDrafts.DraftPermission),
+            new Claim("permission", HcmDrafts.WidePermission)
         ]));
 
         await caller.OpenAsync();

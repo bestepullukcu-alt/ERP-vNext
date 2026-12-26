@@ -32,7 +32,7 @@ public sealed class ProtectedStorageTests(HcmReplicaSetFixture mongo) : IAsyncLi
     public async Task No_collection_and_no_index_holds_a_sensitive_value_in_the_clear()
     {
         var tenant = Guid.NewGuid();
-        var caller = _service.Caller(tenant, null, HcmDrafts.DraftPermission);
+        var caller = _service.Caller(tenant, null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
         var (id, saved) = await SaveAsync(caller, "a");
 
         // A change and an emptied field, so that the history holds old values as well.
@@ -86,7 +86,7 @@ public sealed class ProtectedStorageTests(HcmReplicaSetFixture mongo) : IAsyncLi
     [Fact]
     public async Task The_owner_reads_back_exactly_what_was_written()
     {
-        var caller = _service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission);
+        var caller = _service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
         var (id, _) = await SaveAsync(caller, "a");
 
         var read = (await caller.GetAsync(HcmDrafts.PathOf(id))).Data;
@@ -123,7 +123,7 @@ public sealed class ProtectedStorageTests(HcmReplicaSetFixture mongo) : IAsyncLi
     [Fact]
     public async Task One_changed_sensitive_value_renews_all_and_another_field_renews_none()
     {
-        var caller = _service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission);
+        var caller = _service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
         var (id, saved) = await SaveAsync(caller, "a");
         var before = (await Db.DocumentAsync(HcmCollections.DraftSessions, id))!["Protected"].AsBsonDocument;
 
@@ -167,7 +167,7 @@ public sealed class ProtectedStorageTests(HcmReplicaSetFixture mongo) : IAsyncLi
 
     private async Task<BsonDocument> ProtectedAsync(Guid tenant, string email)
     {
-        var (id, _) = await SaveAsync(_service.Caller(tenant, null, HcmDrafts.DraftPermission), "a", email);
+        var (id, _) = await SaveAsync(_service.Caller(tenant, null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission), "a", email);
         return (await Db.DocumentAsync(HcmCollections.DraftSessions, id))!["Protected"].AsBsonDocument;
     }
 

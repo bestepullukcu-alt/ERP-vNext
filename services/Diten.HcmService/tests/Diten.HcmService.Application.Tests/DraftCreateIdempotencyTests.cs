@@ -22,7 +22,7 @@ public sealed class DraftCreateIdempotencyTests(HcmReplicaSetFixture mongo) : IA
         for (var round = 0; round < 10; round++)
         {
             var tenant = Guid.NewGuid();
-            var caller = _service.Caller(tenant, null, HcmDrafts.DraftPermission);
+            var caller = _service.Caller(tenant, null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
 
             var answers = await Task.WhenAll(Enumerable.Range(0, 2).Select(_ =>
                 caller.SendAsync(HttpMethod.Post, HcmDrafts.Path, new { idempotencyKey = "double-click" })));
@@ -39,7 +39,7 @@ public sealed class DraftCreateIdempotencyTests(HcmReplicaSetFixture mongo) : IA
     [Fact]
     public async Task Only_the_digest_of_the_key_is_stored_and_an_edit_may_use_the_same_key()
     {
-        var caller = _service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission);
+        var caller = _service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
         var (id, etag) = await caller.OpenAsync("one-and-the-same");
 
         var stored = (await Db.DocumentAsync(HcmCollections.DraftSessions, id))!;

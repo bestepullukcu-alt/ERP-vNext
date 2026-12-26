@@ -27,6 +27,8 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
     private const string Wide = "mod0251.employee.read-tenant-wide";
     private const string Sensitive = "mod0251.employee.view_sensitive";
     private const string History = "mod0251.employee.view_status_history";
+    private const string Draft = "mod0251.employee.create_draft";
+    private const string CancelAny = "mod0251.employee.cancel-any-draft";
     private const string Id = "6f9619ff-8b86-d011-b42d-00c04fc964ff";
     private static readonly Guid Tenant = Guid.Parse("11111111-2222-3333-4444-555555555555");
 
@@ -38,6 +40,8 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
     [InlineData("/HCM/Employees", "dt-employees", Search)]
     [InlineData("/HCM/Employees/Details/" + Id, "hcm-employee-detail-page", View)]
     [InlineData("/HCM/Employees/Requests/" + Id, "hcm-employee-request-page", View)]
+    [InlineData("/HCM/Employees/Create", "hcm-employee-form-page", Draft)]
+    [InlineData("/HCM/Employees/Edit/" + Id, "hcm-employee-form-page", Draft)]
     public async Task A_page_is_drawn_only_with_its_key_and_the_tenant_wide_one(string address, string surface, string key)
     {
         using var app = App(new Gateway());
@@ -56,6 +60,22 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         var page = await shown.Content.ReadAsStringAsync();
         Assert.Equal(HttpStatusCode.OK, shown.StatusCode);
         Assert.Contains(surface, page, StringComparison.Ordinal);
+    }
+
+    /// <summary>MOD-0251 DL-3: the ways into the form and the cancellation of the process owner follow their keys.</summary>
+    [Fact]
+    public async Task The_new_record_and_cancel_entries_follow_their_keys()
+    {
+        using var app = App(new Gateway());
+
+        Assert.Contains("data-can-create=\"false\"", await Client(app, Search, Wide).GetStringAsync("/HCM/Employees"), StringComparison.Ordinal);
+        Assert.Contains("data-can-create=\"true\"", await Client(app, Search, Wide, Draft).GetStringAsync("/HCM/Employees"), StringComparison.Ordinal);
+
+        var summary = "/HCM/Employees/Requests/" + Id;
+        Assert.DoesNotContain("hcm-request-cancel", await Client(app, View, Wide, Draft).GetStringAsync(summary), StringComparison.Ordinal);
+        var owner = await Client(app, View, Wide, CancelAny).GetStringAsync(summary);
+        Assert.Contains("hcm-request-cancel", owner, StringComparison.Ordinal);
+        Assert.Contains("__RequestVerificationToken", owner, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -80,6 +100,9 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
     [InlineData("/HCM/Employees/api/" + Id + "/history", History)]
     [InlineData("/HCM/Employees/requests/api/" + Id + "/summary", View)]
     [InlineData("/HCM/Employees/requests/api/" + Id + "/history", History)]
+    [InlineData("/HCM/Employees/drafts/api/" + Id + "/options", Draft)]
+    [InlineData("/HCM/Employees/drafts/api/" + Id + "/check", Draft)]
+    [InlineData("/HCM/Employees/drafts/api/" + Id, Draft)]
     public async Task A_read_is_passed_on_only_with_its_key_and_the_tenant_wide_one(string address, string key)
     {
         var gateway = new Gateway();
@@ -144,6 +167,78 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         }
     }
 
+    /// <summary>MOD-0251 DL-3: every change from a screen carries the forgery token, its keys and the version read.</summary>
+    [Theory]
+    [InlineData("create", Draft)]
+    [InlineData("edit", Draft, "PATCH")]
+    [InlineData("similar-person-decision", Draft)]
+    [InlineData("cancel", Draft)]
+    [InlineData("cancel-any", CancelAny)]
+    public async Task A_change_is_passed_on_only_with_the_token_and_both_keys(string action, string key, string method = "POST")
+    {
+        var gateway = new Gateway();
+        using var app = App(gateway);
+        var (path, forwarded) = action switch
+        {
+            "create" => ("", ""),
+            "edit" => ($"/{Id}", $"/{Id}"),
+            _ => ($"/{Id}/{action}", $"/{Id}/{action}")
+        };
+        var address = $"/HCM/Employees/drafts/api{path}";
+        var verb = new HttpMethod(method);
+
+        var (client, cookie, token) = await FormAsync(app, Draft, Wide, key);
+        var forged = await client.SendAsync(Change(address, cookie, token: null, verb));
+        Assert.Equal(HttpStatusCode.BadRequest, forged.StatusCode);
+        Assert.Empty(gateway.Asked);
+
+        foreach (var permissions in new[] { new[] { Draft, key }.Distinct().Where(p => p != key).Append(Wide).ToArray(), new[] { key } })
+        {
+            // The token of a form drawn for this very caller, so only the keys are what is missing.
+            var (other, otherCookie, otherToken) = await FormAsync(app, permissions.Append(Draft).Distinct().ToArray(), permissions);
+            Assert.Equal(HttpStatusCode.Forbidden, (await other.SendAsync(Change(address, otherCookie, otherToken, verb))).StatusCode);
+        }
+
+        Assert.Empty(gateway.Changes);
+        var sent = await client.SendAsync(Change(address, cookie, token, verb));
+        Assert.Equal(HttpStatusCode.OK, sent.StatusCode);
+        Assert.Equal($"{method} /api/v1/hcm/employees/drafts{forwarded} \"7\"", Assert.Single(gateway.Changes));
+    }
+
+    private static HttpRequestMessage Change(string address, string cookie, string? token, HttpMethod method)
+    {
+        var request = new HttpRequestMessage(method, address) { Content = new ByteArrayContent(Encoding.UTF8.GetBytes("{}")) };
+        // The header exactly as the screen script sends it.
+        request.Content.Headers.TryAddWithoutValidation("Content-Type", "application/json");
+        request.Headers.TryAddWithoutValidation("Cookie", cookie);
+        request.Headers.TryAddWithoutValidation("If-Match", "\"7\"");
+        if (token is not null)
+        {
+            request.Headers.TryAddWithoutValidation("RequestVerificationToken", token);
+        }
+
+        return request;
+    }
+
+    /// <summary>The token and the cookie a drawn form carries. The form is drawn for <paramref name="drawn"/>.</summary>
+    private static Task<(HttpClient, string, string)> FormAsync(WebApplicationFactory<Program> app, params string[] drawn)
+        => FormAsync(app, drawn, drawn);
+
+    private static async Task<(HttpClient, string, string)> FormAsync(WebApplicationFactory<Program> app, string[] drawn, string[] used)
+    {
+        var subject = Guid.NewGuid().ToString("D");
+        var drawing = Client(app, subject, drawn.Append(Wide).Distinct().ToArray());
+        var page = await drawing.GetAsync("/HCM/Employees/Create");
+        var html = await page.Content.ReadAsStringAsync();
+        var token = System.Text.RegularExpressions.Regex.Match(html, "name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"").Groups[1].Value;
+        Assert.NotEmpty(token);
+        var antiforgery = page.Headers.GetValues("Set-Cookie").First(value => value.Contains("Antiforgery", StringComparison.Ordinal)).Split(';')[0];
+        var sending = Client(app, subject, used);
+        var session = sending.DefaultRequestHeaders.GetValues("Cookie").Single();
+        sending.DefaultRequestHeaders.Remove("Cookie");
+        return (sending, $"{session}; {antiforgery}", token);
+    }
+
     private WebApplicationFactory<Program> App(Gateway gateway, CaptureProvider? capture = null)
         => _factory.WithWebHostBuilder(builder =>
         {
@@ -161,6 +256,9 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         });
 
     private static HttpClient Client(WebApplicationFactory<Program> app, params string[] permissions)
+        => Client(app, Guid.NewGuid().ToString("D"), permissions);
+
+    private static HttpClient Client(WebApplicationFactory<Program> app, string subject, string[] permissions)
     {
         var client = app.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, HandleCookies = false });
         // The application checks the token itself (TokenBridge), so it is signed with what the application is set up with.
@@ -171,7 +269,7 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
             claims: permissions.Select(permission => new Claim("permission", permission))
                 .Append(new Claim("tenant_id", Tenant.ToString("D")))
                 .Append(new Claim("actor_type", "tenant_user"))
-                .Append(new Claim("sub", Guid.NewGuid().ToString("D"))),
+                .Append(new Claim("sub", subject)),
             expires: DateTime.UtcNow.AddHours(1),
             signingCredentials: new SigningCredentials(new SymmetricSecurityKey(Encoding.UTF8.GetBytes(settings["JwtSettings:Secret"]!)), SecurityAlgorithms.HmacSha256)));
         client.DefaultRequestHeaders.Add("Cookie", $"access_token={token}");
@@ -183,6 +281,8 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         public string Fault { get; init; } = string.Empty;
 
         public ConcurrentQueue<string> Asked { get; } = new();
+
+        public ConcurrentQueue<string> Changes { get; } = new();
     }
 
     private sealed class Handler(Gateway gateway) : HttpMessageHandler
@@ -198,6 +298,11 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
             }
 
             gateway.Asked.Enqueue(path);
+            if (request.Method != HttpMethod.Get)
+            {
+                var version = request.Headers.TryGetValues("If-Match", out var values) ? string.Join(",", values) : "-";
+                gateway.Changes.Enqueue($"{request.Method} {path} {version}");
+            }
             switch (gateway.Fault)
             {
                 case "no-connection":

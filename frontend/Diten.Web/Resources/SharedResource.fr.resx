@@ -958,6 +958,7 @@
   <data name="Nav.Page.TIMEATTENDANCELEAVE" xml:space="preserve"><value>Temps, présence et congés</value></data>
   <data name="Nav.Page.WORKFORCEPLANNING" xml:space="preserve"><value>Planification des effectifs</value></data>
   <data name="Nav.Page.EMPLOYEEMASTER" xml:space="preserve"><value>Référentiel des employés</value></data>
+  <data name="Nav.Page.EMPLOYEEFORM" xml:space="preserve"><value>Formulaire d’embauche</value></data>
   <data name="Nav.Page.ASSOCIATIONMEMBERSHIPS" xml:space="preserve"><value>Adhésions aux associations</value></data>
   <data name="Nav.Page.ASSOCIATIONOPERATIONS" xml:space="preserve"><value>Opérations des associations</value></data>
   <data name="Nav.Page.CANDIDATECAREERPASSPORT" xml:space="preserve"><value>Passeport de carrière du candidat</value></data>

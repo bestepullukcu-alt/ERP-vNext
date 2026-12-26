@@ -48,7 +48,7 @@ public sealed class EmployeeDraftBackendTests
     public async Task PatchDraft_WithStaleETag_ReturnsConflict()
     {
         var draftSession = await CreateDraftAsync();
-        var handler = new PatchEmployeeDraftHandler(_tenantContext, _userContext, _unitOfWork, _repository, _history, _protector);
+        var handler = new PatchEmployeeDraftHandler(_tenantContext, _userContext, _unitOfWork, _repository, _history, _protector, new DraftResponseReader(_history, null!));
 
         var response = await handler.Handle(
             new PatchEmployeeDraftCommand(
@@ -68,7 +68,7 @@ public sealed class EmployeeDraftBackendTests
     public async Task PatchDraft_DropsUnknownFields_NeitherStoredNorReturned()
     {
         var draftSession = await CreateDraftAsync();
-        var handler = new PatchEmployeeDraftHandler(_tenantContext, _userContext, _unitOfWork, _repository, _history, _protector);
+        var handler = new PatchEmployeeDraftHandler(_tenantContext, _userContext, _unitOfWork, _repository, _history, _protector, new DraftResponseReader(_history, null!));
         var request = JsonSerializer.Deserialize<EmployeeDraftPatchRequest>(
             """{"idempotencyKey":"patch-key","legalFirstName":"Yapay","national_id":"123456789","requestStatus":"Approved"}""",
             new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
@@ -129,7 +129,7 @@ public sealed class EmployeeDraftBackendTests
     {
         var draftSession = await CreateDraftAsync();
         _tenantContext.SetTenant(Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"));
-        var handler = new GetEmployeeDraftHandler(_tenantContext, _userContext, _repository, _protector);
+        var handler = new GetEmployeeDraftHandler(_tenantContext, _userContext, _repository, _protector, new DraftResponseReader(_history, null!));
 
         var response = await handler.Handle(new Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Queries.GetEmployeeDraftQuery(draftSession.Id), CancellationToken.None);
 
@@ -149,7 +149,7 @@ public sealed class EmployeeDraftBackendTests
 
     private async Task SaveCompleteDraftPayloadAsync(EmployeeDraftSession draftSession)
     {
-        var handler = new PatchEmployeeDraftHandler(_tenantContext, _userContext, _unitOfWork, _repository, _history, _protector);
+        var handler = new PatchEmployeeDraftHandler(_tenantContext, _userContext, _unitOfWork, _repository, _history, _protector, new DraftResponseReader(_history, null!));
         var response = await handler.Handle(
             new PatchEmployeeDraftCommand(
                 draftSession.Id,
@@ -170,6 +170,12 @@ public sealed class EmployeeDraftBackendTests
 
     private sealed class InMemoryEmployeeDraftSessionRepository : IEmployeeDraftSessionRepository
     {
+        public IAsyncEnumerable<EmployeeDraftSession> FindOpenSimilarAsync(Guid tenantId, Guid exceptDraftId, SimilarPersonCriteria criteria, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<EmployeeDraftSession>> ListOpenLinkedAsync(Guid tenantId, Guid exceptDraftId, IReadOnlyCollection<Guid> employeeIds, IReadOnlyCollection<Guid> personIds, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
         private readonly Dictionary<Guid, EmployeeDraftSession> _sessions = new();
 
         public int Count => _sessions.Count;

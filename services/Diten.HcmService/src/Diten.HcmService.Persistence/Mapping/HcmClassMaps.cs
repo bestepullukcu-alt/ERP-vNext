@@ -31,6 +31,9 @@ internal static class HcmClassMaps
             {
                 map.GetMemberMap(draft => draft.SubmittedAtUtc).SetIgnoreIfNull(true);
                 map.GetMemberMap(draft => draft.CandidateUserIds).SetIgnoreIfNull(true);
+                map.GetMemberMap(draft => draft.LinkedEmployeeId).SetIgnoreIfNull(true);
+                map.GetMemberMap(draft => draft.SimilarPersonDecision).SetIgnoreIfNull(true);
+                map.GetMemberMap(draft => draft.SeenCandidateKeys).SetIgnoreIfNull(true);
                 map.UnmapMember(draft => draft.DateOfBirth);
                 map.UnmapMember(draft => draft.PersonalEmail);
                 map.UnmapMember(draft => draft.MobilePhone);
@@ -110,6 +113,10 @@ internal static class HcmClassMaps
         else if (member.MemberType == typeof(EmployeeDraftRequestStatus))
         {
             member.SetSerializer(new EnumSerializer<EmployeeDraftRequestStatus>(BsonType.String));
+        }
+        else if (member.MemberType == typeof(SimilarPersonDecision?))
+        {
+            member.SetSerializer(new NullableSerializer<SimilarPersonDecision>(new EnumSerializer<SimilarPersonDecision>(BsonType.String)));
         }
         else if (member.MemberType == typeof(EmployeeProtectionKeyKind))
         {

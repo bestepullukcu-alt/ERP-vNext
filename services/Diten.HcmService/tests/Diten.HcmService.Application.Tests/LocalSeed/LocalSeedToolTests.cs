@@ -60,17 +60,17 @@ public sealed class LocalSeedToolTests(HcmReplicaSetFixture mongo)
         Assert.Equal(HttpStatusCode.OK, list.Status);
         var rows = list.Data.GetProperty("items").EnumerateArray().ToArray();
         Assert.Equal(
-            ["", "", "LS-0001", "LS-0002", "LS-0003", "LS-ESKI-0001"],
+            ["", "", "", "LS-0001", "LS-0002", "LS-0003", "LS-0004", "LS-0005", "LS-ESKI-0001"],
             rows.Select(row => row.GetProperty("employeeNumber").GetString()).Order(StringComparer.Ordinal));
         Assert.Equal(
-            ["Active", "Active", "Cancelled", "Draft", "PendingApproval", "PendingStart"],
+            ["Active", "Active", "Active", "Cancelled", "Cancelled", "Draft", "Draft", "PendingApproval", "PendingStart"],
             rows.Select(row => row.GetProperty("status").GetString()).Order(StringComparer.Ordinal));
         var cancelled = await caller.GetAsync("/api/v1/hcm/employees?status=Cancelled");
-        Assert.Equal(2, cancelled.Data.GetProperty("items").GetArrayLength());
+        Assert.Equal(3, cancelled.Data.GetProperty("items").GetArrayLength());
 
         var again = await LocalSeedRun.StartAsync(mongo.ConnectionString, name, HcmTestKeys.OfThisRun, "seed", tenant.ToString());
         Assert.Equal(1, again.ExitCode);
-        Assert.Equal(4, await Employees(name).CountDocumentsAsync(new BsonDocument()));
+        Assert.Equal(6, await Employees(name).CountDocumentsAsync(new BsonDocument()));
     }
 
     private IMongoCollection<BsonDocument> Employees(string database)

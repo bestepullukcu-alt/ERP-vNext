@@ -2,6 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Text;
+using Diten.Web.Models.HCM.Employees;
 using Diten.Web.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -18,6 +19,7 @@ public sealed class EmployeesController : Controller
     private const string SensitivePermission = "mod0251.employee.view_sensitive";
     private const string HistoryPermission = "mod0251.employee.view_status_history";
     private const string TenantWidePermission = "mod0251.employee.read-tenant-wide";
+    private const string CancelAnyPermission = "mod0251.employee.cancel-any-draft";
     private const string LegalEntityReadPermission = "mdm.legal-entities.read";
     private const string TenantHeaderName = "X-Tenant-Id";
     private const string CorrelationHeaderName = "X-Correlation-Id";
@@ -64,38 +66,57 @@ public sealed class EmployeesController : Controller
         return View("~/Views/HCM/Employees/Request.cshtml");
     }
 
-    [HttpPost("drafts/api")]
-    public Task<IActionResult> CreateDraft()
+    [HttpGet("Create")]
+    public IActionResult Create()
     {
-        if (!HasPermission(DraftPermission))
-        {
-            return Task.FromResult<IActionResult>(StatusCode(StatusCodes.Status403Forbidden, new { message = "Permission denied." }));
-        }
-
-        return ProxyJsonGatewayAsync(HttpMethod.Post, $"{_gatewayUrl}/api/v1/hcm/employees/drafts", readBody: true);
+        RefuseUnless(DraftPermission);
+        return View("~/Views/HCM/Employees/Create.cshtml", new EmployeeFormViewModel());
     }
+
+    [HttpGet("Edit/{draftSessionId:guid}")]
+    public IActionResult Edit(Guid draftSessionId)
+    {
+        RefuseUnless(DraftPermission);
+        return View("~/Views/HCM/Employees/Edit.cshtml", new EmployeeFormViewModel { DraftSessionId = draftSessionId });
+    }
+
+    [HttpPost("drafts/api")]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> CreateDraft()
+        => WriteAsync(DraftPermission, $"{_gatewayUrl}/api/v1/hcm/employees/drafts");
 
     [HttpPatch("drafts/api/{draftSessionId:guid}")]
+    [ValidateAntiForgeryToken]
     public Task<IActionResult> PatchDraft(Guid draftSessionId)
-    {
-        if (!HasPermission(DraftPermission))
-        {
-            return Task.FromResult<IActionResult>(StatusCode(StatusCodes.Status403Forbidden, new { message = "Permission denied." }));
-        }
-
-        return ProxyJsonGatewayAsync(HttpMethod.Patch, $"{_gatewayUrl}/api/v1/hcm/employees/drafts/{draftSessionId:D}", readBody: true);
-    }
+        => WriteAsync(DraftPermission, $"{_gatewayUrl}/api/v1/hcm/employees/drafts/{draftSessionId:D}", HttpMethod.Patch);
 
     [HttpGet("drafts/api/{draftSessionId:guid}")]
     public Task<IActionResult> GetDraft(Guid draftSessionId)
-    {
-        if (!HasPermission(DraftPermission))
-        {
-            return Task.FromResult<IActionResult>(StatusCode(StatusCodes.Status403Forbidden, new { message = "Permission denied." }));
-        }
+        => ReadAsync(DraftPermission, $"{_gatewayUrl}/api/v1/hcm/employees/drafts/{draftSessionId:D}");
 
-        return ProxyJsonGatewayAsync(HttpMethod.Get, $"{_gatewayUrl}/api/v1/hcm/employees/drafts/{draftSessionId:D}", readBody: false);
-    }
+    [HttpGet("drafts/api/{draftSessionId:guid}/options")]
+    public Task<IActionResult> GetDraftOptions(Guid draftSessionId)
+        => ReadAsync(DraftPermission, $"{_gatewayUrl}/api/v1/hcm/employees/drafts/{draftSessionId:D}/options");
+
+    [HttpGet("drafts/api/{draftSessionId:guid}/check")]
+    public Task<IActionResult> CheckDraft(Guid draftSessionId)
+        => ReadAsync(DraftPermission, $"{_gatewayUrl}/api/v1/hcm/employees/drafts/{draftSessionId:D}/check");
+
+    [HttpPost("drafts/api/{draftSessionId:guid}/similar-person-decision")]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> DecideSimilarPerson(Guid draftSessionId)
+        => WriteAsync(DraftPermission, $"{_gatewayUrl}/api/v1/hcm/employees/drafts/{draftSessionId:D}/similar-person-decision");
+
+    [HttpPost("drafts/api/{draftSessionId:guid}/cancel")]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> CancelDraft(Guid draftSessionId)
+        => WriteAsync(DraftPermission, $"{_gatewayUrl}/api/v1/hcm/employees/drafts/{draftSessionId:D}/cancel");
+
+    /// <summary>The cancellation by the owner of the process, from the request summary.</summary>
+    [HttpPost("drafts/api/{draftSessionId:guid}/cancel-any")]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> CancelAnyDraft(Guid draftSessionId)
+        => WriteAsync(CancelAnyPermission, $"{_gatewayUrl}/api/v1/hcm/employees/drafts/{draftSessionId:D}/cancel-any");
 
     [HttpGet("reference-api/legal-entities")]
     public Task<IActionResult> SearchLegalEntities(
@@ -192,6 +213,17 @@ public sealed class EmployeesController : Controller
         }
 
         return ProxyJsonGatewayAsync(HttpMethod.Get, targetUrl, readBody: false);
+    }
+
+    /// <summary>A change from a screen: the permission of the action and the tenant-wide one, then the body as sent.</summary>
+    private Task<IActionResult> WriteAsync(string permission, string targetUrl, HttpMethod? method = null)
+    {
+        if (!HasPermission(permission) || !HasPermission(TenantWidePermission))
+        {
+            return Task.FromResult<IActionResult>(StatusCode(StatusCodes.Status403Forbidden, new { message = "Permission denied." }));
+        }
+
+        return ProxyJsonGatewayAsync(method ?? HttpMethod.Post, targetUrl, readBody: true);
     }
 
     private void RefuseUnless(string permission)

@@ -39,14 +39,14 @@ const unmount = () => {
   pageListeners = [];
 };
 
-const mount = async ({ list = () => ok(page), units = UNITS, canView = true } = {}) => {
+const mount = async ({ list = () => ok(page), units = UNITS, canView = true, canCreate = false } = {}) => {
   unmount();
   const addListener = document.addEventListener.bind(document);
   document.addEventListener = (type, fn, opts) => { pageListeners.push([type, fn, opts]); return addListener(type, fn, opts); };
   document.documentElement.setAttribute("lang", "tr");
   const headings = ["", "EmployeeNumber", "FullName", "OrganizationUnit", "Position", "Manager", "StartDate", "Status", "Actions"];
   document.body.innerHTML = razor("_Filter.cshtml")
-    + `<div id="hcm-employee-registry-page" data-can-view="${canView}"><div id="hcm-registry-error" class="d-none"></div><div id="hcm-directory-message" class="d-none"></div>`
+    + `<div id="hcm-employee-registry-page" data-can-view="${canView}" data-can-create="${canCreate}"><div id="hcm-registry-error" class="d-none"></div><div id="hcm-directory-message" class="d-none"></div>`
     + '<div class="card"><div class="card-datatable"><table id="dt-employees" data-dt-standard="v2" data-dt-data-mode="server" class="datatables-employees table border-top"><thead><tr>'
     + headings.map((h) => `<th>${h}</th>`).join("") + "</tr></thead></table></div></div></div>";
 
@@ -257,22 +257,52 @@ describe("HCM employee list", () => {
     }
   });
 
-  it("offers no file of the list and no way to a create form", async () => {
+  it("offers no file of the list, and the new-record button only with both keys (Ek-14)", async () => {
     await mount();
     await until(() => cells().length === 3);
     document.querySelectorAll(".dt-export-collection-btn, .buttons-collection").forEach((button) => button.click());
     await new Promise((r) => setTimeout(r, 40));
-
     expect(document.querySelectorAll(".buttons-csv, .buttons-excel, .buttons-pdf, .buttons-print, .dt-export-csv, .dt-export-excel, .dt-export-pdf, .dt-export-print")).toHaveLength(0);
-    const source = read("wwwroot", "assets", "js", "HCM", "Employees", "index.js");
-    expect(source).toContain("exportPermitted: false");
-    expect(source).toContain("addNewText: ''");
-    expect(source).not.toMatch(/Employees\/Create|btnCreate|addButton|createUrl/i);
-    const views = fs.readdirSync(path.join(webRoot, "Views", "HCM", "Employees"));
-    expect(views.filter((file) => /^(Create|_Draft)/.test(file))).toEqual([]);
+    expect(read("wwwroot", "assets", "js", "HCM", "Employees", "index.js")).toContain("exportPermitted: false");
+    expect(document.querySelector(".add-new")).toBeNull();
+
+    const { went } = await mount({ canCreate: true });
+    await until(() => document.querySelector(".add-new") !== null);
+    expect(document.querySelector(".add-new").textContent).toContain("L:NewEmployee");
+    document.querySelector(".add-new").click();
+    expect(went).toEqual(["/HCM/Employees/Create"]);
+
+    const view = read("Views", "HCM", "Employees", "Index.cshtml");
+    const rule = view.slice(view.indexOf("var canCreate ="), view.indexOf("}", view.indexOf("var canCreate =")));
+    expect(rule).toContain('HasPermission(User, "mod0251.employee.create_draft")');
+    expect(rule).toContain('HasPermission(User, "mod0251.employee.read-tenant-wide")');
+    expect(rule).toContain("&&");
   });
 
-  it("asks for both keys before it draws any of the three pages", () => {
+  it("opens the caller's own draft in the form and everyone else's request in its summary (Ek-14)", async () => {
+    const draft = (id, isOwnDraft) => ({ ...ROWS[1], id, fullName: `Taslak ${id}`, isOwnDraft });
+    const rows = [draft("mine", true), draft("theirs", false), { ...ROWS[0], isOwnDraft: false }];
+    const list = () => ok({ ...page, items: rows });
+    const links = () => [...document.querySelectorAll("#dt-employees tbody td a.text-break")].map((a) => a.getAttribute("href")).sort();
+
+    const { went } = await mount({ list, canCreate: true });
+    await until(() => cells().length === 3);
+    expect(links()).toEqual(["/HCM/Employees/Details/e-1", "/HCM/Employees/Edit/mine", "/HCM/Employees/Requests/theirs"]);
+    document.querySelector('#dt-employees .js-quick-view[data-id="mine"]').click();
+    expect(went).toEqual(["/HCM/Employees/Edit/mine"]);
+
+    // Without the key of the form the own draft is read like any other request.
+    await mount({ list, canCreate: false });
+    await until(() => cells().length === 3);
+    expect(links()).toEqual(["/HCM/Employees/Details/e-1", "/HCM/Employees/Requests/mine", "/HCM/Employees/Requests/theirs"]);
+
+    // The key of the form alone opens the own draft and nothing else.
+    await mount({ list, canCreate: true, canView: false });
+    await until(() => cells().length === 3);
+    expect(links()).toEqual(["/HCM/Employees/Edit/mine"]);
+  });
+
+  it("asks for both keys before it draws any of the five pages", () => {
     const controller = read("Controllers", "HCM", "EmployeesController.cs");
     for (const [view, key] of [["Index.cshtml", "mod0251.employee.search"], ["Details.cshtml", "mod0251.employee.view"], ["Request.cshtml", "mod0251.employee.view"]]) {
       const source = read("Views", "HCM", "Employees", view);
@@ -284,12 +314,22 @@ describe("HCM employee list", () => {
       expect(source).toContain("_AccessDenied");
       expect(source).not.toMatch(/Permission denied|>\s*403/);
     }
+    for (const view of ["Create.cshtml", "Edit.cshtml"]) {
+      const source = read("Views", "HCM", "Employees", view);
+      expect(source).toContain('Layout = "_LayoutTenantShell"');
+      const gate = source.indexOf("PermissionClaims.HasPermission");
+      expect(source).toContain('HasPermission(User, "mod0251.employee.create_draft")');
+      expect(source).toContain('HasPermission(User, "mod0251.employee.read-tenant-wide")');
+      expect(source.indexOf('<partial name="~/Views/HCM/Employees/_Form.cshtml"')).toBeGreaterThan(source.indexOf("return;"));
+      expect(source.indexOf("return;")).toBeGreaterThan(gate);
+      expect(source).toContain("_AccessDenied");
+    }
     expect(controller).toContain('"mod0251.employee.read-tenant-wide"');
-    expect(controller).not.toMatch(/\[HttpGet\("\{employeeId:guid\}"\)\]|\[HttpGet\("Create"\)\]/);
+    expect(controller).not.toMatch(/\[HttpGet\("\{employeeId:guid\}"\)\]/);
   });
 
   it("has the same, filled keys in all seven languages and says kiracı in Turkish", () => {
-    for (const resource of ["EmployeeMasterIndex", "EmployeeMasterDetail"]) {
+    for (const resource of ["EmployeeMasterIndex", "EmployeeMasterDetail", "EmployeeDraftCreate"]) {
       const entries = (lang) => [...read("Resources", "Views", "HCM", "Employees", `${resource}.${lang}.resx`)
         .matchAll(/<data name="(\w+)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)].map((m) => [m[1], m[2]]);
       const english = entries("en").map(([key]) => key).sort();
@@ -308,6 +348,10 @@ describe("HCM employee list", () => {
       const help = read("Resources", `PageHelpResource.${lang}.resx`);
       const missing = keys.filter((key) => !new RegExp(`<data name="Help\\.EMPLOYEEMASTER\\.${key}"[^>]*>\\s*<value>\\s*[^<\\s]`).test(help));
       expect(missing, lang).toEqual([]);
+      const form = [...keys, "Step4Title", "Step4"]
+        .filter((key) => !new RegExp(`<data name="Help\\.EMPLOYEEFORM\\.${key}"[^>]*>\\s*<value>\\s*[^<\\s]`).test(help));
+      expect(form, lang).toEqual([]);
+      expect(read("Resources", `SharedResource.${lang}.resx`)).toMatch(/<data name="Nav\.Page\.EMPLOYEEFORM"[^>]*>\s*<value>[^<\s]/);
     }
   });
 

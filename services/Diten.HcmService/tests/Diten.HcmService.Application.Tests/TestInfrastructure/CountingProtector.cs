@@ -8,6 +8,9 @@ internal sealed class CountingProtector(IEmployeeFieldProtector inner) : IEmploy
 {
     public int Opened { get; private set; }
 
+    /// <summary>Runs before the next sensitive values are opened, once. A test uses it to change something in between.</summary>
+    public Action? BeforeNextOpen { get; set; }
+
     public string CurrentEncryptionKeyVersion => inner.CurrentEncryptionKeyVersion;
 
     public EmployeeProtectedFields? Seal(EmployeeProtectedRecord record, EmployeeSensitiveValues values) => inner.Seal(record, values);
@@ -15,6 +18,12 @@ internal sealed class CountingProtector(IEmployeeFieldProtector inner) : IEmploy
     public EmployeeSensitiveValues Open(EmployeeProtectedRecord record, EmployeeProtectedFields? fields)
     {
         Opened++;
+        if (BeforeNextOpen is { } before)
+        {
+            BeforeNextOpen = null;
+            before();
+        }
+
         return inner.Open(record, fields);
     }
 

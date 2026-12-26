@@ -27,7 +27,7 @@ public sealed class AuditDeliveryTests(HcmReplicaSetFixture mongo)
                 .ConfigurePrimaryHttpMessageHandler(() => platform));
         var tenant = Guid.NewGuid();
 
-        await service.Caller(tenant, null, HcmDrafts.DraftPermission).OpenAsync();
+        await service.Caller(tenant, null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission).OpenAsync();
         var dispatcher = service.Services.GetRequiredService<CentralAuditDispatcher>();
         await dispatcher.RunOnceAsync(CancellationToken.None);
 

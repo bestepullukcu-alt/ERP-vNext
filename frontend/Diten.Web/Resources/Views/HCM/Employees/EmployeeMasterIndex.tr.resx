@@ -49,4 +49,6 @@
   <data name="ViewRequest" xml:space="preserve"><value>Talep özetini aç</value></data>
   <data name="ViewStartingSoon" xml:space="preserve"><value>Yakında başlayan</value></data>
   <data name="NoManager" xml:space="preserve"><value>Yöneticisi yok</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>Yeni çalışan</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>Taslağı düzenle</value></data>
 </root>

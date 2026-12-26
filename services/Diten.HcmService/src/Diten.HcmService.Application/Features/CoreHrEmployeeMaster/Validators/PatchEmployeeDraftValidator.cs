@@ -34,6 +34,10 @@ public sealed partial class PatchEmployeeDraftValidator : AbstractValidator<Patc
         RuleFor(x => x.Request.LegalMiddleName).Must(HasNameLength).WithMessage("Middle name must be at most 100 characters.");
         RuleFor(x => x.Request.LegalLastName).Must(HasNameLength).WithMessage("Last name must be at most 100 characters.");
 
+        RuleFor(x => x.Request.LegalFirstName).Must(HasNameCharacters).WithMessage(FreeText.NameMessage);
+        RuleFor(x => x.Request.LegalMiddleName).Must(HasNameCharacters).WithMessage(FreeText.NameMessage);
+        RuleFor(x => x.Request.LegalLastName).Must(HasNameCharacters).WithMessage(FreeText.NameMessage);
+
         RuleFor(x => x.Request.WorkEmail).Must(IsEmail).WithMessage("Work email must be a valid email address of at most 256 characters.");
         RuleFor(x => x.Request.PersonalEmail).Must(IsEmail).WithMessage("Personal email must be a valid email address of at most 256 characters.");
         RuleFor(x => x.Request.MobilePhone)
@@ -52,6 +56,8 @@ public sealed partial class PatchEmployeeDraftValidator : AbstractValidator<Patc
     }
 
     private static bool HasNameLength(PatchField<string> sent) => Text(sent) is not { Length: > NameLength };
+
+    private static bool HasNameCharacters(PatchField<string> sent) => FreeText.IsName(sent.Value);
 
     private static bool IsEmail(PatchField<string> sent)
         => Text(sent) is not { } email || (sent.Value!.Length <= EmailLength && EmailForm().IsMatch(email));

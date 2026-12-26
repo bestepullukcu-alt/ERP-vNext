@@ -84,7 +84,7 @@ public sealed class ProtectedBindingTests(HcmReplicaSetFixture mongo)
         }
     }
 
-    private HcmCaller Caller(HcmApiFactory service, Guid tenant) => service.Caller(tenant, _user, HcmDrafts.DraftPermission);
+    private HcmCaller Caller(HcmApiFactory service, Guid tenant) => service.Caller(tenant, _user, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
 
     private async Task<Guid> SaveAsync(HcmApiFactory service, string key)
     {
