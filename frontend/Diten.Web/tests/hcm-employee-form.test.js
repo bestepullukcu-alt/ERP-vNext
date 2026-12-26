@@ -1499,4 +1499,31 @@ describe("hiring form: a refused date, a list that could not be read and a save 
 
     expect(messageKey()).toBe("DependencyUnavailable");
   });
+
+  it("takes the red message of an empty form away when the date is deleted and the last step is opened", async () => {
+    const server = service();
+    await mount(server);
+    await mistype("dateOfBirth", "31.02.abc");
+    await click("#hcm-form-save");
+    expect(messageKey()).toBe("ValidationFailed");
+
+    await mistype("dateOfBirth", "");
+    expect(messageKey()).toBe("ValidationFailed");
+    await click("#hcm-step-4-trigger");
+
+    expect(messageKey()).toBe("");
+    expect(writes(server)).toHaveLength(0);
+  });
+
+  it("leaves the message of a draft that could not be read, and its reload button, when save is pressed", async () => {
+    const server = service({ answers: (method, url) => (method === "GET" && url.endsWith(`/drafts/api/${ID}`) ? failed(400) : null) });
+    await mount(server, { draftId: ID });
+    expect(messageKey()).toBe("ValidationFailed");
+
+    await click("#hcm-form-save");
+
+    expect(messageKey()).toBe("ValidationFailed");
+    expect(shown('#hcm-form-message [data-action="reload"]')).toBe(true);
+    expect(writes(server)).toHaveLength(0);
+  });
 });

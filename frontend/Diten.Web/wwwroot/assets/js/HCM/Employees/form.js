@@ -337,19 +337,26 @@
         return true;
     };
 
+    // Nothing waits to be sent: once no date is refused, what was refused has been put right and the message about it
+    // goes. Every other message stays, and so does one that stands in place of the form.
+    const closeSettledMessage = () => {
+        const box = find('#hcm-form-message');
+        if (box.dataset.key === 'ValidationFailed' && !anyRefused() && !form.classList.contains('d-none')) box.classList.add('d-none');
+    };
+
     // Resolves to 'saved', 'unchanged', 'empty' or 'failed'.
     const saveOnce = async () => {
         if (!state.draftId) {
             // An empty form opens no draft.
-            if (Object.keys(changes()).length === 0) return 'empty';
+            if (Object.keys(changes()).length === 0) {
+                closeSettledMessage();
+                return 'empty';
+            }
             if (!(await create())) return 'failed';
         }
         const changed = changes();
         if (Object.keys(changed).length === 0) {
-            // Nothing waits to be sent and no date is refused: what was refused has been put right, so the message
-            // about it goes. Every other message stays.
-            const box = find('#hcm-form-message');
-            if (box.dataset.key === 'ValidationFailed' && !anyRefused()) box.classList.add('d-none');
+            closeSettledMessage();
             return 'unchanged';
         }
         const result = await request(

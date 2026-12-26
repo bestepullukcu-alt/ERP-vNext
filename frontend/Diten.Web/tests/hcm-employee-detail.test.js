@@ -394,7 +394,8 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
     expect(window.showToast).toHaveBeenCalledWith("L:DraftCancelled", "success");
   });
 
-  it("reads the history again from its first row after a cancellation, with one listener on its button", async () => {
+  // The earlier reading ends as a page of rows, as a refusal of the service, or with no answer at all.
+  it.each(["a page", "a 503", "no answer"])("reads the history again from its first row after a cancellation, with one listener on its button (the earlier reading ends with %s)", async (ending) => {
     const row = (name) => ({ occurredAtUtc: "2026-05-01T10:30:00+00:00", event: "hcm.employee-draft.updated", actor: named(name), reason: null, changes: [] });
     const stored = [row("Birinci"), row("İkinci")];
     let status = "Draft";
@@ -422,6 +423,8 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
       if (!holding || !String(url).includes("/history")) return response;
       holding = false;
       await new Promise((resolve) => { release = resolve; });
+      if (ending === "no answer") throw new TypeError("Failed to fetch");
+      if (ending === "a 503") return { ok: false, status: 503, text: async () => JSON.stringify({ data: null, errors: [] }) };
       return response;
     };
     more();
@@ -433,6 +436,7 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
     release();
     await new Promise((r) => setTimeout(r, 30));
     expect(rows()).toHaveLength(1);
+    expect(document.querySelector("#hcm-request-history [data-history-error]").classList.contains("d-none")).toBe(true);
 
     const before = pages.length;
     more();
@@ -440,6 +444,25 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
     expect(pages.slice(before)).toEqual([1]);
     expect(rows()).toHaveLength(2);
     expect(rows()[1]).toContain("Birinci");
+  });
+
+  it("says cancelled on the badge even when the summary cannot be read again", async () => {
+    let cancelled = false;
+    window.Swal = global.Swal = { fire: vi.fn(async () => ({ isConfirmed: true, value: "Vazgeçildi" })) };
+    loadSharedConfirm();
+    await start((url) => {
+      if (url.endsWith("/cancel-any")) { cancelled = true; return ok({ requestStatus: "Cancelled" }); }
+      if (url.includes("/history")) return ok(historyPage);
+      return cancelled ? failed(503) : ok(summary("Draft"));
+    }, { canCancel: true });
+    const badge = document.querySelector('[data-field="requestStatus"]');
+    expect(badge.textContent).toBe("L:StatusDraft");
+
+    button().click();
+    await until(() => cancelled && visible("hcm-request-error"));
+
+    expect(badge.textContent).toBe("L:StatusCancelled");
+    expect([...badge.classList].filter((name) => name.startsWith("bg-label-"))).toEqual(["bg-label-danger"]);
   });
 
   it("repeats a cancellation that was not answered with the same key, and a new reason with a new one", async () => {

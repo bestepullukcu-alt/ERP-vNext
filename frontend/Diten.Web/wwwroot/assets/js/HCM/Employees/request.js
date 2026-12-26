@@ -25,6 +25,11 @@ window.HcmEmployeeRequest = (function () {
         show('hcm-request-actions', requestStatus === 'Draft' && !!state.eTag);
     };
 
+    const paintStatus = (requestStatus) => {
+        U.setText(page, 'requestStatus', U.requestStatusText(requestStatus));
+        U.paint(page.querySelector('[data-field="requestStatus"]'), U.requestStatusClass(requestStatus));
+    };
+
     const say = (id, message) => {
         const box = document.getElementById(id);
         if (box) box.textContent = message || '';
@@ -87,6 +92,8 @@ window.HcmEmployeeRequest = (function () {
         say('hcm-request-error', '');
         window.showToast?.(L().DraftCancelled, 'success');
         offerCancel('Cancelled', '');
+        // Said at once: the reading that follows may fail.
+        paintStatus('Cancelled');
         await load();
     };
 
@@ -94,8 +101,7 @@ window.HcmEmployeeRequest = (function () {
     const render = (summary) => {
         const set = (name, value) => U.setText(page, name, value);
         set('fullName', summary.fullName || L().UnnamedDraft || '');
-        set('requestStatus', U.requestStatusText(summary.requestStatus));
-        U.paint(page.querySelector('[data-field="requestStatus"]'), U.requestStatusClass(summary.requestStatus));
+        paintStatus(summary.requestStatus);
         set('legalEntity', U.named(summary.legalEntity));
         set('startDate', U.entered(U.formatDate(summary.startDate)));
         set('workerType', U.coded('workerType', summary.workerType));
