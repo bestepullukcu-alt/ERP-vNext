@@ -1,12 +1,12 @@
 ---
-status: kayıt — sahip kararları alındı (Beste, 2026-12-07 ve 2026-12-25); bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-07; 2026-12-25 (K-FU06-22, K-FU06-23)
+status: kayıt — sahip kararları alındı (Beste, 2026-12-07, 2026-12-25 ve 2026-12-26); bu belge yeni karar vermez, alınmış kararları kayda geçirir
+decided: 2026-12-07; 2026-12-25 (K-FU06-22, K-FU06-23); 2026-12-26 (K-FU06-24)
 module: MOD-0162
 work_packages: MOD-0162-FU06 (Saha temsilcisinin içerik dosyasına erişimi — DOC-2, DOC-1, DOC-6, DOC-3) — taslak paket
-decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası); K-FU06-17, K-FU06-18 (kapalı, beşinci tur — inceleme 7286779b sonrası); K-FU06-19, K-FU06-20 (kapalı, altıncı tur — inceleme b477c9af sonrası) — hepsi 2026-12-07; K-FU06-22, K-FU06-23 (kapalı, yedinci tur — inceleme a19ce1a3 sonrası, 2026-12-25)
+decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası); K-FU06-17, K-FU06-18 (kapalı, beşinci tur — inceleme 7286779b sonrası); K-FU06-19, K-FU06-20 (kapalı, altıncı tur — inceleme b477c9af sonrası) — hepsi 2026-12-07; K-FU06-22, K-FU06-23 (kapalı, yedinci tur — inceleme a19ce1a3 sonrası, 2026-12-25); K-FU06-24 (kapalı, sekizinci tur — inceleme 7e0fff89 sonrası, 2026-12-26)
 ---
 
-# MOD-0162-FU06 — sahip kararları (2026-12-07, 2026-12-25)
+# MOD-0162-FU06 — sahip kararları (2026-12-07, 2026-12-25, 2026-12-26)
 
 > **Karar sahibi:** commercial-suite sahibi (Beste, K2). Bu pakette Platform tarafının onayı da Beste'dedir (FU06-K6).
 > **Sınır:** Bu kayıt push, PR, birleştirme, kod ya da dağıtım izni değildir.
@@ -117,11 +117,11 @@ Not (F-1): K-FU06-21'in (`crm-mobile-answers-2026-12-09-owner-decisions.md`) can
 `contentStatus=published&includeArchived=false&filePinned=false` sorgusuyla yazıldı; süzgeçsiz liste kaydedilemeyen arşivli
 satır yüzünden boşalmayabilir. Kararın özü (yazar bir kez kaydeder) değişmez.
 
-## Sekizinci tur — inceleme 7e0fff89 sonrası (öneri; sahip kararı bekleniyor)
+## Sekizinci tur — inceleme 7e0fff89 sonrası (Beste, 2026-12-26)
 
-> Bu bölüm karar değildir. Kaynak: `docs/records/reviews/MOD-0162-FU06/2026-12-26-7e0fff89.md` (F-8). Kanıtlar `origin/main`
+> Sahip öneriyi kabul etti; karar koordinatör (CT) üzerinden iletildi. Kaynak: `docs/records/reviews/MOD-0162-FU06/2026-12-26-7e0fff89.md` (F-8). Kanıtlar `origin/main`
 > 5f2784028'de okundu. Öteki bulgular (F-7, F-9…F-14) var olan kararları netleştirir; paketin §18.2'sinde yerleri yazılıdır.
 
 | Kimlik | Soru (bulgu) | Seçenekler | Öneri | Sahip kararı |
 |---|---|---|---|---|
-| K-FU06-24 | Video içeriğe adresle (`Url`) bağlanır; MLR'den sonra adres başka videoya çevrilirse içerik "MLR onaylı" kalıyor (F-8) | (a) `Url` değişimi de eski onayı düşürür; yeni MLR ya da elle teyit gerekir · (b) sınır adıyla kabul edilir | (a) | bekleniyor |
+| K-FU06-24 | Video içeriğe adresle (`Url`) bağlanır; MLR'den sonra adres başka videoya çevrilirse içerik "MLR onaylı" kalıyor (F-8) | (a) `Url` değişimi de eski onayı düşürür; yeni MLR ya da elle teyit gerekir · (b) sınır adıyla kabul edilir | (a) | **(a)** — «düşsün» (soru: «Video adresi değişince eski MLR onayı düşsün mü?», 2026-12-26) |
