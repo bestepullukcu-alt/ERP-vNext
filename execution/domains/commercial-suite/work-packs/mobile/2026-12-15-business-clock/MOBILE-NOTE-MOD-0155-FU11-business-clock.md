@@ -1,13 +1,13 @@
 ---
 status: taslak — mobil ekibe HENÜZ İLETİLMEDİ
-updated: 2026-12-16 (OD-6b: yerel gece yarısı bütün ülkeler için; paketin Mobil notu bölümünden yeniden üretildi)
+updated: 2026-12-26 (3. maddeye gün değişimi ve önbellek kuralı; 8. madde durak koordinatı, OD-13; paketin Mobil notu bölümünden yeniden üretildi)
 audience: mobil ekip (Cihan) — Android, iOS
 source: MOD-0155-FU11 paketinin "Mobil notu" bölümü (`execution/domains/commercial-suite/module-packs/MOD-0155-FU11-crm-business-clock.md`, dal docs/crm/mod0155-fu11-pack-01)
 ---
 
 # CRM → mobil: "bugün" ve rapor süresi temsilcinin saat diliminde (MOD-0155-FU11)
 
-> **Durum:** Paket `draft`; kod yazılmadı. Not, FU11 main'e girip canlıya çıktığında geçerli olur; o güne kadar bugünkü
+> **Durum:** Paket `draft`; kod yazılmadı. Not, FU11 main'e girip canlıya çıktığında geçerli olur (8. madde ayrı ve daha önce çıkabilir); o güne kadar bugünkü
 > (UTC) davranış sürer. **Tek doğru kaynak pakettir.** Paket değişirse bu dosya paketin "Mobil notu" bölümünden yeniden
 > üretilir; aşağıdaki "Maddeler" o bölümle aynıdır. Ne zaman ve hangi sırayla iletileceğine Beste karar verir.
 >
@@ -30,6 +30,12 @@ source: MOD-0155-FU11 paketinin "Mobil notu" bölümü (`execution/domains/comme
    alan gelir: `today` (`yyyy-MM-dd`) ve `timeZone` (IANA, örn. `Asia/Baku`; bölge bulunamazsa `UTC`). "Bugün" rozeti,
    plansız ziyaret tarihi ve "geçmiş gün" kararları için cihaz tarihini değil `today`'i kullanın. Alan yoksa (eski sunucu)
    bugünkü gibi davranın. Alan adları kesindir (sahip kararı, 2026-12-15).
+   **Gün değişince `today`'i ilerletin.** `today`, yanıtın geldiği andaki gündür. Uygulama gece yarısını açık geçerse ya da yanıt
+   önbellekten / çevrimdışı okunursa olduğu gibi kullanmayın: yanıtla birlikte geldiği cihaz anını saklayın; o andan şimdiye
+   `timeZone` bölgesinde kaç gün değiştiyse `today`'e o kadar gün ekleyin (hiçbir zaman geri gitmeyin). Cihazın saat dilimi ayarını
+   kullanmayın; bölge cihazda tanınmazsa `today`'i olduğu gibi alın. Bağlantı gelince takvimi yeniden okuyun. Son sözü sunucu söyler:
+   `unplanned_visit_today_only` ya da `visit_not_today` gelirse takvimi bir kez yeniden okuyup günü yenileyin, isteği kendiliğinden
+   yeniden göndermeyin.
 4. **`reportDeadline` biçimi aynı, değeri erken.** Hâlâ UTC anı (`…Z`). Artık planlanan günün **yerel** gece yarısından
    hesaplanır: Bakü'de 16 Aralık ziyaretinin süresi `2026-12-18T19:59:59Z`'dir (eskiden `2026-12-18T23:59:59Z`); İstanbul'da
    `2026-12-18T20:59:59Z`, Taşkent'te `2026-12-18T18:59:59Z`. Geri sayımı
@@ -40,3 +46,10 @@ source: MOD-0155-FU11 paketinin "Mobil notu" bölümü (`execution/domains/comme
    Cihaz yerel tarihiyse FU11 sonrası sunucuyla hizalanırsınız; yine de 3. maddeyi uygulayın (cihaz saat dilimi yanlış
    ayarlı olabilir).
 7. **iOS.** Aynı uçları çağırıyorsa aynı maddeler geçerlidir; kaynak bu depoda olmadığı için CRM ölçemedi.
+8. **Durağın koordinatı satırda gelir.** Çalışma alanı takviminde (`GET api/crm/visit-workspace/calendar`, `visits[]`; taslak haftalar dahil)
+   ve eski ziyaret takviminde (`GET api/crm/visit-report/calendar`, `items[]`) her satırın sonuna `latitude` ve `longitude` (ondalık sayı) eklenir:
+   ziyaretin yapılacağı kurumun koordinatı. Rota için kurum kayıtlarını tek tek okumanız gerekmez. Kurum ya da koordinat yoksa
+   ikisi de `null`'dır (`0,0` uydurmayız); o durağı haritada göstermeyin, listede tutun. Alan hiç yoksa (eski sunucu) bugünkü gibi
+   davranın. Plan ayrıntısı (`GET api/crm/visit-plan/sessions/{id}`) durak taşımaz; seçilen kurumların koordinatı bugün de
+   `…/sessions/{id}/targets`'ta. Bu madde 1–7'den önce canlıya çıkabilir. Mobil ekibin
+   2026-12-26 uç listesi (iOS ve Android aynı) haftalık planı ve ajandayı çalışma alanı takviminden okuduğunuzu yazıyor; ek uç gerekmez.
