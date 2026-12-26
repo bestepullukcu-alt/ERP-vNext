@@ -633,6 +633,9 @@ public sealed class MeetingCommandHandlerTests
         // S28 — the caller must be able to view the meeting to change it: an attendee of it, not its organizer.
         await fx.Attendees.CreateAsync(new MeetingAttendee { TenantId = Tenant, MeetingId = meeting.Id, UserId = Organizer });
 
+        // S30 — and, not being its organizer, holds manage-all to reassign it.
+        fx.Permissions = new FakeActorPermissionContext(MeetingPermissions.ManageAll);
+
         // fx.CurrentUser is Organizer, and Organizer reassigns the meeting to themselves.
         var response = await fx.ReassignHandler().Handle(
             new ReassignMeetingOrganizerCommand(meeting.Id, new ReassignMeetingOrganizerRequest(Organizer, meeting.Version), "corr"),

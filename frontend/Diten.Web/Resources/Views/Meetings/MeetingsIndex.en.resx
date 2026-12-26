@@ -92,6 +92,7 @@
   <data name="ErrorCreateConflict" xml:space="preserve"><value>A meeting with these details could not be created.</value></data>
   <data name="ErrorCreatorCannotView" xml:space="preserve"><value>You would not be able to see this meeting, so it was not created. Name yourself as organizer or attendee.</value></data>
   <data name="ErrorFollowUpConflict" xml:space="preserve"><value>A meeting with these details already exists and is not a follow-up of this meeting.</value></data>
+  <data name="ErrorManageNotAllowed" xml:space="preserve"><value>Only the organizer or an authorized manager can change this meeting.</value></data>
   <data name="ErrorOrganizerInvalid" xml:space="preserve"><value>The organizer must be an active tenant user.</value></data>
   <data name="ErrorAttendeeNotEligible" xml:space="preserve"><value>This person cannot be invited right now.</value></data>
   <data name="ErrorAttendeeDuplicate" xml:space="preserve"><value>This person is already invited.</value></data>

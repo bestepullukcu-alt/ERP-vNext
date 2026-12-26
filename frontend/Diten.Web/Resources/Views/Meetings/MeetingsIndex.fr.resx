@@ -92,6 +92,7 @@
   <data name="ErrorCreateConflict" xml:space="preserve"><value>Impossible de créer une réunion avec ces informations.</value></data>
   <data name="ErrorCreatorCannotView" xml:space="preserve"><value>Vous ne pourriez pas voir cette réunion ; elle n'a donc pas été créée. Indiquez-vous comme organisateur ou participant.</value></data>
   <data name="ErrorFollowUpConflict" xml:space="preserve"><value>Une réunion avec ces informations existe déjà et n'est pas la suite de cette réunion.</value></data>
+  <data name="ErrorManageNotAllowed" xml:space="preserve"><value>Seul l'organisateur ou un responsable autorisé peut modifier cette réunion.</value></data>
   <data name="ErrorOrganizerInvalid" xml:space="preserve"><value>L'organisateur doit être un utilisateur actif du tenant.</value></data>
   <data name="ErrorAttendeeNotEligible" xml:space="preserve"><value>Cette personne ne peut pas être invitée pour le moment.</value></data>
   <data name="ErrorAttendeeDuplicate" xml:space="preserve"><value>Cette personne est déjà invitée.</value></data>

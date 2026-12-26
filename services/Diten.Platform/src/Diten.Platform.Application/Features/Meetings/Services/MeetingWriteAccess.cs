@@ -53,6 +53,29 @@ public sealed class MeetingWriteAccess
         internal static Access Visible(Meeting meeting, IReadOnlySet<Guid> attendeeUserIds) => new(meeting, attendeeUserIds);
     }
 
+    /// <summary>The one sentence of the manage refusal (403 <see cref="MeetingReasonCodes.ManageNotAllowed"/>).</summary>
+    public const string ManageRefusedText = "Only the organizer or an authorized manager can change this meeting.";
+
+    /// <summary>
+    /// MOD-0357 S30 — "manages this meeting": its organizer, a platform actor (counted here as it is counted a
+    /// <c>read-all</c> holder) or a holder of <c>manage-all</c>. The only copy of the rule. It grants no visibility: a
+    /// write handler asks it only after <see cref="LoadAsync"/>, and the <c>update</c> key stays on the endpoint's
+    /// <c>[HasPermission]</c>.
+    /// </summary>
+    public static bool Manages(Meeting meeting, Guid callerUserId, IActorPermissionContext permissions)
+        => meeting.OrganizerUserId == callerUserId
+           || permissions.IsPlatformActor
+           || permissions.Has(MeetingPermissions.ManageAll);
+
+    /// <summary>What <c>GET /{id}</c> answers as <c>canManage</c>: manages AND holds <c>update</c>. The meeting's state is
+    /// not part of it.</summary>
+    public static bool CanManage(Meeting meeting, Guid callerUserId, IActorPermissionContext permissions)
+        => Manages(meeting, callerUserId, permissions)
+           && (permissions.IsPlatformActor || permissions.Has(MeetingPermissions.Update));
+
+    /// <summary><see cref="Manages"/> asked about the current caller.</summary>
+    public bool CallerManages(Meeting meeting) => Manages(meeting, _currentUser.UserId, _permissions);
+
     /// <summary>
     /// S28-10 creator rule — the same view rule, asked of a meeting that is about to be created. The caller is the
     /// marker's acting identity when a marker is given (and <c>read-all</c> is then never asked), otherwise the

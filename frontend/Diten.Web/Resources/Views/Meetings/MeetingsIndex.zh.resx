@@ -92,6 +92,7 @@
   <data name="ErrorCreateConflict" xml:space="preserve"><value>无法使用这些信息创建会议。</value></data>
   <data name="ErrorCreatorCannotView" xml:space="preserve"><value>您将无法查看此会议，因此未创建。请将自己指定为组织者或参会者。</value></data>
   <data name="ErrorFollowUpConflict" xml:space="preserve"><value>已存在具有这些信息的会议，且它不是此会议的延续会议。</value></data>
+  <data name="ErrorManageNotAllowed" xml:space="preserve"><value>只有组织者或获授权的管理者可以更改此会议。</value></data>
   <data name="ErrorOrganizerInvalid" xml:space="preserve"><value>组织者必须是在职的租户用户。</value></data>
   <data name="ErrorAttendeeNotEligible" xml:space="preserve"><value>此人目前无法被邀请。</value></data>
   <data name="ErrorAttendeeDuplicate" xml:space="preserve"><value>此人已被邀请。</value></data>

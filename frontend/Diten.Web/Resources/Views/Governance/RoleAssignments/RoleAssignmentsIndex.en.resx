@@ -62,6 +62,7 @@
   <data name="ActionVerb_Delete" xml:space="preserve"><value>Delete</value></data>
   <data name="ActionVerb_BulkDelete" xml:space="preserve"><value>Bulk Delete</value></data>
   <data name="ActionVerb_Manage" xml:space="preserve"><value>Manage</value></data>
+  <data name="ActionVerb_ManageAll" xml:space="preserve"><value>Manage all</value></data>
   <data name="ActionVerb_Assign" xml:space="preserve"><value>Assign</value></data>
   <data name="ActionVerb_Revoke" xml:space="preserve"><value>Revoke</value></data>
   <data name="ActionVerb_AssignPermission" xml:space="preserve"><value>Assign Permission</value></data>

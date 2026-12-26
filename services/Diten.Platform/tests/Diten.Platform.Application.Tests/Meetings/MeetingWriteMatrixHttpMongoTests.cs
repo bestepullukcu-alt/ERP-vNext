@@ -45,7 +45,9 @@ public sealed class MeetingWriteMatrixFixture : IAsyncLifetime
 /// handlers of S28-1 × {organizer, attendee, <c>read-all</c> non-participant, non-participant holding the write key, platform
 /// actor, other tenant}, plus the keyless caller and the deleted meeting. A row's name says the handler and the role.
 /// <list type="bullet">
-///   <item>Organizer, attendee, <c>read-all</c>: the handler's success, as its key allows.</item>
+///   <item>Organizer, attendee, <c>read-all</c>: the handler's success, as its key allows. From S30, on the nine managed
+///     commands the attendee and the <c>read-all</c> non-participant do not manage the meeting: 403
+///     <c>MEETING_MANAGE_NOT_ALLOWED</c>, nothing written.</item>
 ///   <item>Non-participant holding the key: that handler's 404, byte for byte, and the database holds exactly what it held
 ///     (every collection a meeting write reaches, plus the mail double).</item>
 ///   <item>Platform actor: 403 from the tenant route before the controller (K-21); nothing changes. The platform actor's
@@ -245,6 +247,14 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
     private const string Success = "success";
     private const string NotFound = "404";
     private const string Forbidden = "403";
+    private const string ManageRefused = "403 manage";
+
+    /// <summary>S30 — the nine commands only the organizer or a <c>manage-all</c> holder may send.</summary>
+    internal static readonly IReadOnlyList<string> ManagedHandlers =
+    [
+        "UpdateMeeting", "CancelMeeting", "ReassignMeetingOrganizer", "AddMeetingAttendees", "RemoveMeetingAttendee",
+        "AddAgendaItem", "UpdateAgendaItem", "DeleteAgendaItem", "ReorderAgenda"
+    ];
 
     internal static readonly IReadOnlyList<Role> Roles =
     [
@@ -303,8 +313,18 @@ public sealed class MeetingWriteMatrixHttpMongoTests : IClassFixture<MeetingWrit
             S28Pii.AssertAbsent(_host.Logs, logged, answer.Body);
         }
 
-        switch (role.Expect)
+        var expect = ManagedHandlers.Contains(handler) && roleName is "attendee" or "read-all non-participant"
+            ? ManageRefused
+            : role.Expect;
+        switch (expect)
         {
+            case ManageRefused:
+                Assert.Equal(HttpStatusCode.Forbidden, answer.Status);
+                Assert.Equal(MeetingReasonCodes.ManageNotAllowed, answer.ReasonCode);
+                Assert.Equal(snapshot, await _host.SnapshotAsync());
+                Assert.Equal(mail, _host.Mail.Calls.Count);
+                break;
+
             case Success:
                 Assert.True((int)answer.Status is >= 200 and < 300, $"{handler} / {roleName}: {(int)answer.Status} {answer.Body}");
                 await spec.Wrote(

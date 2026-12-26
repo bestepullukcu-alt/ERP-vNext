@@ -92,6 +92,7 @@
   <data name="ErrorCreateConflict" xml:space="preserve"><value>Bu bilgilerle toplantı oluşturulamadı.</value></data>
   <data name="ErrorCreatorCannotView" xml:space="preserve"><value>Bu toplantıyı göremeyeceğiniz için oluşturulmadı. Kendinizi düzenleyen ya da katılımcı olarak belirtin.</value></data>
   <data name="ErrorFollowUpConflict" xml:space="preserve"><value>Bu bilgilerle bir toplantı zaten var ve bu toplantının devamı değil.</value></data>
+  <data name="ErrorManageNotAllowed" xml:space="preserve"><value>Bu toplantıyı yalnız düzenleyen ya da yetkili yönetici değiştirebilir.</value></data>
   <data name="ErrorOrganizerInvalid" xml:space="preserve"><value>Düzenleyen aktif bir tenant kullanıcısı olmalıdır.</value></data>
   <data name="ErrorAttendeeNotEligible" xml:space="preserve"><value>Bu kişi şu anda davet edilemiyor.</value></data>
   <data name="ErrorAttendeeDuplicate" xml:space="preserve"><value>Bu kişi zaten davet edilmiş.</value></data>

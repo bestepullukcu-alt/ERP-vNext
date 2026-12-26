@@ -37,6 +37,12 @@ public sealed class AddAgendaItemHandler : IRequestHandler<AddAgendaItemCommand,
             return Response<AgendaItemDto>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
         }
 
+        if (!_writeAccess.CallerManages(meeting))
+        {
+            return Response<AgendaItemDto>.Fail(
+                MeetingWriteAccess.ManageRefusedText, 403, MeetingReasonCodes.ManageNotAllowed, command.CorrelationId);
+        }
+
         var editable = UpdateMeetingHandler.CheckEditable(meeting, command.CorrelationId);
         if (editable is not null)
         {
@@ -83,6 +89,12 @@ public sealed class UpdateAgendaItemHandler : IRequestHandler<UpdateAgendaItemCo
             return Response<NoContent>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
         }
 
+        if (!_writeAccess.CallerManages(meeting))
+        {
+            return Response<NoContent>.Fail(
+                MeetingWriteAccess.ManageRefusedText, 403, MeetingReasonCodes.ManageNotAllowed, command.CorrelationId);
+        }
+
         var editable = UpdateMeetingHandler.CheckEditable(meeting, command.CorrelationId);
         if (editable is not null)
         {
@@ -127,6 +139,12 @@ public sealed class DeleteAgendaItemHandler : IRequestHandler<DeleteAgendaItemCo
             return Response<NoContent>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
         }
 
+        if (!_writeAccess.CallerManages(meeting))
+        {
+            return Response<NoContent>.Fail(
+                MeetingWriteAccess.ManageRefusedText, 403, MeetingReasonCodes.ManageNotAllowed, command.CorrelationId);
+        }
+
         var editable = UpdateMeetingHandler.CheckEditable(meeting, command.CorrelationId);
         if (editable is not null)
         {
@@ -162,6 +180,12 @@ public sealed class ReorderAgendaHandler : IRequestHandler<ReorderAgendaCommand,
         if (meeting is null)
         {
             return Response<NoContent>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
+        }
+
+        if (!_writeAccess.CallerManages(meeting))
+        {
+            return Response<NoContent>.Fail(
+                MeetingWriteAccess.ManageRefusedText, 403, MeetingReasonCodes.ManageNotAllowed, command.CorrelationId);
         }
 
         var editable = UpdateMeetingHandler.CheckEditable(meeting, command.CorrelationId);

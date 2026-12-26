@@ -29,10 +29,11 @@ public sealed class MeetingManifestProviderTests
     }
 
     [Fact]
-    public void Declares_exactly_ten_permission_keys_matching_MeetingPermissions()
+    public void Declares_exactly_eleven_permission_keys_matching_MeetingPermissions()
     {
         // S11 — SeriesManage is the tenth key, added the same way TypesManage (S8) became the ninth.
-        Assert.Equal(10, KnownPermissionKeys.Count);
+        // S30 — ManageAll is the eleventh.
+        Assert.Equal(11, KnownPermissionKeys.Count);
 
         var declared = Manifest.Pages
             .Select(p => p.RequiredPermission)
@@ -40,6 +41,20 @@ public sealed class MeetingManifestProviderTests
             .ToHashSet(StringComparer.Ordinal);
 
         Assert.Equal(KnownPermissionKeys, declared);
+    }
+
+    /// <summary>The key is pinned as text, and so is its action: AuthService reads the action from the last segment, and
+    /// an action of <c>read</c> would hand the key to the Viewer role.</summary>
+    [Fact]
+    public void S30_12_The_manage_all_key_is_declared_with_the_action_manage_all()
+    {
+        var key = Assert.Single(
+            Manifest.Pages.SelectMany(p => p.Actions).Select(a => a.PermissionKey),
+            k => k == "platform.meetings.manage-all");
+
+        var action = key.Split('.')[^1];
+        Assert.Equal("manage-all", action);
+        Assert.NotEqual("read", action);
     }
 
     [Fact]

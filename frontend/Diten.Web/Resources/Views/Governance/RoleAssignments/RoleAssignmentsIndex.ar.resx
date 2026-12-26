@@ -62,6 +62,7 @@
   <data name="ActionVerb_Delete" xml:space="preserve"><value>حذف</value></data>
   <data name="ActionVerb_BulkDelete" xml:space="preserve"><value>حذف جماعي</value></data>
   <data name="ActionVerb_Manage" xml:space="preserve"><value>إدارة</value></data>
+  <data name="ActionVerb_ManageAll" xml:space="preserve"><value>إدارة الكل</value></data>
   <data name="ActionVerb_Assign" xml:space="preserve"><value>تعيين</value></data>
   <data name="ActionVerb_Revoke" xml:space="preserve"><value>إبطال</value></data>
   <data name="ActionVerb_AssignPermission" xml:space="preserve"><value>تعيين إذن</value></data>

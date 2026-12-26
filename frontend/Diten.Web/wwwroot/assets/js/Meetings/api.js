@@ -54,6 +54,7 @@
         MEETING_CREATE_CONFLICT: 'errorCreateConflict',
         MEETING_CREATOR_CANNOT_VIEW: 'errorCreatorCannotView',
         MEETING_FOLLOW_UP_CONFLICT: 'errorFollowUpConflict',
+        MEETING_MANAGE_NOT_ALLOWED: 'errorManageNotAllowed',
         MEETING_ORGANIZER_INVALID: 'errorOrganizerInvalid',
         MEETING_ATTENDEE_NOT_ELIGIBLE: 'errorAttendeeNotEligible',
         MEETING_ATTENDEE_DUPLICATE: 'errorAttendeeDuplicate',

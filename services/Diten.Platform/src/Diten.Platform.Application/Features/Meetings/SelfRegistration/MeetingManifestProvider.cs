@@ -84,7 +84,9 @@ public sealed class MeetingManifestProvider : IModuleManifestProvider
                         new ModuleManifestAction("SERIES_MANAGE", "Manage Meeting Series", MeetingPermissions.SeriesManage,
                             "Toolbar", 75, IsDangerous: false, IsToolbarAction: true, IsRowAction: false),
                         new ModuleManifestAction("READ_ALL", "View All Meetings", MeetingPermissions.ReadAll,
-                            "Toolbar", 80, IsDangerous: false, IsToolbarAction: false, IsRowAction: false)
+                            "Toolbar", 80, IsDangerous: false, IsToolbarAction: false, IsRowAction: false),
+                        new ModuleManifestAction("MANAGE_ALL", "Manage All Meetings", MeetingPermissions.ManageAll,
+                            "Toolbar", 90, IsDangerous: false, IsToolbarAction: false, IsRowAction: false)
                     ]),
 
                 // The three work-surface routes — nav-hidden (§2a), reached only from the list, mirroring

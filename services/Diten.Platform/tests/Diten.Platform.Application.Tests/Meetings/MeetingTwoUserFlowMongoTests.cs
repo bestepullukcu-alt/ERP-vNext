@@ -244,7 +244,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
     {
         var meeting = await OrganizerCreatesMeetingAsync();
 
-        var remove = await RemoveAttendeeAsync(_alice, meeting.Id, _organizer);
+        var remove = await RemoveAttendeeAsync(_alice, meeting.Id, _organizer, MeetingPermissions.ManageAll);
 
         Assert.False(remove.IsSuccessful);
         Assert.Equal(409, remove.StatusCode);
@@ -277,15 +277,16 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
     {
         var meeting = await OrganizerCreatesMeetingAsync();
 
-        var remove = await RemoveAttendeeAsync(_bob, meeting.Id, _bob);
+        var remove = await RemoveAttendeeAsync(_bob, meeting.Id, _bob, MeetingPermissions.ManageAll);
 
         Assert.True(remove.IsSuccessful, string.Join(" | ", remove.Errors));
         Assert.DoesNotContain(_dispatches.Requests, r => r.EventCode == RemovedEvent);
         Assert.DoesNotContain((await OrganizerViewAsync(meeting.Id)).Attendees, a => a.UserId == _bob);
     }
 
-    private Task<Response<NoContent>> RemoveAttendeeAsync(Guid actingUserId, Guid meetingId, Guid removedUserId)
-        => new RemoveMeetingAttendeeHandler(_meetings, WriteAccess(actingUserId), _types, _attendees, new FakeCurrentUserContext(actingUserId), Mailer())
+    private Task<Response<NoContent>> RemoveAttendeeAsync(
+        Guid actingUserId, Guid meetingId, Guid removedUserId, params string[] keys)
+        => new RemoveMeetingAttendeeHandler(_meetings, WriteAccess(actingUserId, keys), _types, _attendees, new FakeCurrentUserContext(actingUserId), Mailer())
             .Handle(new RemoveMeetingAttendeeCommand(meetingId, removedUserId, "corr"), CancellationToken.None);
 
     // ── D — the invitation reaches the invitee's Task Center, never the organizer's ───────────────────────────
@@ -320,7 +321,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
 
         // Bob — an ordinary attendee, not the organizer — moves the meeting.
         var update = await new UpdateMeetingHandler(
-                _meetings, WriteAccess(_bob), _types, _attendees, new FakeCurrentUserContext(_bob), Mailer())
+                _meetings, WriteAccess(_bob, MeetingPermissions.ManageAll), _types, _attendees, new FakeCurrentUserContext(_bob), Mailer())
             .Handle(
                 new UpdateMeetingCommand(
                     meeting.Id,
@@ -347,7 +348,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
         var meeting = await OrganizerCreatesMeetingAsync();
 
         var cancel = await new CancelMeetingHandler(
-                _meetings, WriteAccess(_bob), _types, _attendees, new FakeCurrentUserContext(_bob), Mailer())
+                _meetings, WriteAccess(_bob, MeetingPermissions.ManageAll), _types, _attendees, new FakeCurrentUserContext(_bob), Mailer())
             .Handle(new CancelMeetingCommand(meeting.Id, new CancelMeetingRequest("Not needed", meeting.Version), "corr"),
                 CancellationToken.None);
 
@@ -364,7 +365,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
         var meeting = await OrganizerCreatesMeetingAsync();
 
         // Bob reassigns the meeting to Alice.
-        var reassign = await ReassignAsync(_bob, meeting.Id, _alice, meeting.Version);
+        var reassign = await ReassignAsync(_bob, meeting.Id, _alice, meeting.Version, MeetingPermissions.ManageAll);
 
         Assert.True(reassign.IsSuccessful, string.Join(" | ", reassign.Errors));
         // Nobody else is mailed by a reassignment on its own — not the previous organizer, not Bob, not a
@@ -383,7 +384,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
         var meeting = await OrganizerCreatesMeetingAsync();
 
         // Bob reassigns the meeting to HIMSELF.
-        var reassign = await ReassignAsync(_bob, meeting.Id, _bob, meeting.Version);
+        var reassign = await ReassignAsync(_bob, meeting.Id, _bob, meeting.Version, MeetingPermissions.ManageAll);
 
         Assert.True(reassign.IsSuccessful, string.Join(" | ", reassign.Errors));
         Assert.DoesNotContain(_dispatches.Requests, r => r.EventCode is OrganizerAddedEvent or ChangeEvent or CancelEvent);
@@ -404,7 +405,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
         var current = (await _meetings.GetByIdAsync(meeting.Id, CancellationToken.None))!;
         var newStart = current.StartAt.AddHours(2);
         var update = await new UpdateMeetingHandler(
-                _meetings, WriteAccess(_bob), _types, _attendees, new FakeCurrentUserContext(_bob), Mailer())
+                _meetings, WriteAccess(_bob, MeetingPermissions.ManageAll), _types, _attendees, new FakeCurrentUserContext(_bob), Mailer())
             .Handle(
                 new UpdateMeetingCommand(
                     meeting.Id,
@@ -422,8 +423,9 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
         Assert.Equal([EmailOf(_organizer)], RecipientEmails(change));
     }
 
-    private Task<Response<NoContent>> ReassignAsync(Guid actingUserId, Guid meetingId, Guid newOrganizerUserId, int expectedVersion)
-        => new ReassignMeetingOrganizerHandler(_meetings, WriteAccess(actingUserId), _types, new FakeCurrentUserContext(actingUserId), _eligibility, Mailer())
+    private Task<Response<NoContent>> ReassignAsync(
+        Guid actingUserId, Guid meetingId, Guid newOrganizerUserId, int expectedVersion, params string[] keys)
+        => new ReassignMeetingOrganizerHandler(_meetings, WriteAccess(actingUserId, keys), _types, new FakeCurrentUserContext(actingUserId), _eligibility, Mailer())
             .Handle(
                 new ReassignMeetingOrganizerCommand(meetingId, new ReassignMeetingOrganizerRequest(newOrganizerUserId, expectedVersion), "corr"),
                 CancellationToken.None);
@@ -434,8 +436,9 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
         => new(userId, IsPlatformActor: false, new HashSet<string>([MeetingPermissions.Read], StringComparer.Ordinal));
 
     // S28 — the write handlers load the meeting through the view rule, over the same real repositories.
-    private MeetingWriteAccess WriteAccess(Guid userId)
-        => new(_meetings, _attendees, new FakeCurrentUserContext(userId), new FakeActorPermissionContext());
+    // S30 — whoever changes a meeting without being its organizer passes manage-all.
+    private MeetingWriteAccess WriteAccess(Guid userId, params string[] keys)
+        => new(_meetings, _attendees, new FakeCurrentUserContext(userId), new FakeActorPermissionContext(keys));
 
     private MeetingInviteMailer Mailer() => new(
         _dispatches, new EmailPerUserResolver(), _harness.TenantContext,

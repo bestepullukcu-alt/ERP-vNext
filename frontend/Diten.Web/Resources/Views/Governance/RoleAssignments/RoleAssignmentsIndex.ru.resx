@@ -62,6 +62,7 @@
   <data name="ActionVerb_Delete" xml:space="preserve"><value>Удаление</value></data>
   <data name="ActionVerb_BulkDelete" xml:space="preserve"><value>Массовое удаление</value></data>
   <data name="ActionVerb_Manage" xml:space="preserve"><value>Управление</value></data>
+  <data name="ActionVerb_ManageAll" xml:space="preserve"><value>Управлять всеми</value></data>
   <data name="ActionVerb_Assign" xml:space="preserve"><value>Назначение</value></data>
   <data name="ActionVerb_Revoke" xml:space="preserve"><value>Отзыв</value></data>
   <data name="ActionVerb_AssignPermission" xml:space="preserve"><value>Назначение разрешения</value></data>

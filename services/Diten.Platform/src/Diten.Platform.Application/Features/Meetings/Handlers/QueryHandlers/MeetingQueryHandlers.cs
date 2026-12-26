@@ -3,6 +3,7 @@ using Diten.Platform.Application.Contracts;
 using Diten.Platform.Application.Features.Meetings.Handlers.CommandHandlers;
 using Diten.Platform.Application.Features.Meetings.Queries;
 using Diten.Platform.Application.Features.Meetings.RecordLinks;
+using Diten.Platform.Application.Features.Meetings.Services;
 using Diten.Platform.Application.Features.Tasks;
 using Diten.Platform.Application.Features.Tasks.Queries;
 using Diten.Platform.Domain.Entities.Meetings;
@@ -86,7 +87,8 @@ public sealed class GetMeetingByIdHandler : IRequestHandler<GetMeetingByIdQuery,
         {
             FollowedByMeetingTitle = followedByTitle,
             Attendees = dto.Attendees.Select(a => a with { DisplayName = MeetingPersonNames.NameOf(names, a.UserId) }).ToList(),
-            OrganizerDisplayName = MeetingPersonNames.NameOf(names, meeting.OrganizerUserId)
+            OrganizerDisplayName = MeetingPersonNames.NameOf(names, meeting.OrganizerUserId),
+            CanManage = MeetingWriteAccess.CanManage(meeting, _currentUser.UserId, _permissions)
         };
 
         return Response<MeetingDto>.Success(dto, 200, query.CorrelationId);

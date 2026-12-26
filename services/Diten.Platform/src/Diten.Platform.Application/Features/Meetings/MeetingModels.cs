@@ -28,6 +28,9 @@ public static class MeetingPermissions
     /// <summary>MOD-0357 S11 — one key, same shape as <see cref="TypesManage"/> (S8): a single permission gates
     /// list/create/edit/deactivate/delete for the whole recurring-series catalogue.</summary>
     public const string SeriesManage = "platform.meetings.series-manage";
+
+    /// <summary>MOD-0357 S30 — manage (change, cancel) every meeting the holder can view. It grants no visibility.</summary>
+    public const string ManageAll = "platform.meetings.manage-all";
 }
 
 /// <summary>
@@ -75,6 +78,9 @@ public static class MeetingReasonCodes
 
     /// <summary>A follow-up whose business key matches a meeting that is not a follow-up of this source (used from P3).</summary>
     public const string FollowUpConflict = "MEETING_FOLLOW_UP_CONFLICT";
+
+    /// <summary>S30 — the caller can view the meeting but is neither its organizer nor a <c>manage-all</c> holder (403).</summary>
+    public const string ManageNotAllowed = "MEETING_MANAGE_NOT_ALLOWED";
 
     public const string AttendeeNotEligible = "MEETING_ATTENDEE_NOT_ELIGIBLE";
     public const string AttendeeDuplicate = "MEETING_ATTENDEE_DUPLICATE";
@@ -205,7 +211,10 @@ public sealed record MeetingDto(
     Guid? FollowedByMeetingId = null,
     string? FollowedByMeetingTitle = null,
     /// <summary>BL-531 — the organizer's name, resolved in this read (null = not resolved; never the id).</summary>
-    string? OrganizerDisplayName = null);
+    string? OrganizerDisplayName = null,
+    /// <summary>S30 — the reader manages this meeting and holds <c>update</c>. Filled by <c>GET /{id}</c> only; false in
+    /// every other answer.</summary>
+    bool CanManage = false);
 
 /// <summary>K12 — a failed dispatch is reported, never silently absorbed into a 201. <paramref name="Sent"/> and
 /// <paramref name="Failed"/> are deliberately NOT each other's negation: no attendee to tell (organizer-only

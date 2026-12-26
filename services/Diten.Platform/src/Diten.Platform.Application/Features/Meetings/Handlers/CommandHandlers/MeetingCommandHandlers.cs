@@ -273,6 +273,12 @@ public sealed class UpdateMeetingHandler : IRequestHandler<UpdateMeetingCommand,
             return Response<NoContent>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
         }
 
+        if (!_writeAccess.CallerManages(meeting))
+        {
+            return Response<NoContent>.Fail(
+                MeetingWriteAccess.ManageRefusedText, 403, MeetingReasonCodes.ManageNotAllowed, command.CorrelationId);
+        }
+
         var stateCheck = CheckEditable(meeting, command.CorrelationId);
         if (stateCheck is not null)
         {
@@ -365,6 +371,12 @@ public sealed class CancelMeetingHandler : IRequestHandler<CancelMeetingCommand,
             return Response<NoContent>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
         }
 
+        if (!_writeAccess.CallerManages(meeting))
+        {
+            return Response<NoContent>.Fail(
+                MeetingWriteAccess.ManageRefusedText, 403, MeetingReasonCodes.ManageNotAllowed, command.CorrelationId);
+        }
+
         if (meeting.Lifecycle == MeetingLifecycle.Cancelled)
         {
             return Response<NoContent>.Fail("The meeting is already cancelled.", 409, MeetingReasonCodes.Cancelled, command.CorrelationId);
@@ -431,6 +443,12 @@ public sealed class ReassignMeetingOrganizerHandler : IRequestHandler<ReassignMe
         if (meeting is null)
         {
             return Response<NoContent>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
+        }
+
+        if (!_writeAccess.CallerManages(meeting))
+        {
+            return Response<NoContent>.Fail(
+                MeetingWriteAccess.ManageRefusedText, 403, MeetingReasonCodes.ManageNotAllowed, command.CorrelationId);
         }
 
         // D4 — reassignment is a Scheduled-only action; a cancelled/completed meeting's organizer is history.
@@ -503,6 +521,12 @@ public sealed class AddMeetingAttendeesHandler : IRequestHandler<AddMeetingAtten
         {
             return Response<AddMeetingAttendeesResultDto>.Fail(
                 "The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
+        }
+
+        if (!_writeAccess.CallerManages(meeting))
+        {
+            return Response<AddMeetingAttendeesResultDto>.Fail(
+                MeetingWriteAccess.ManageRefusedText, 403, MeetingReasonCodes.ManageNotAllowed, command.CorrelationId);
         }
 
         var editable = UpdateMeetingHandler.CheckEditable(meeting, command.CorrelationId);
@@ -583,6 +607,12 @@ public sealed class RemoveMeetingAttendeeHandler : IRequestHandler<RemoveMeeting
         if (meeting is null)
         {
             return Response<NoContent>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
+        }
+
+        if (!_writeAccess.CallerManages(meeting))
+        {
+            return Response<NoContent>.Fail(
+                MeetingWriteAccess.ManageRefusedText, 403, MeetingReasonCodes.ManageNotAllowed, command.CorrelationId);
         }
 
         var editable = UpdateMeetingHandler.CheckEditable(meeting, command.CorrelationId);
