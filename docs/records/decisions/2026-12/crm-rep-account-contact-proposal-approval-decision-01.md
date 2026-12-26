@@ -143,4 +143,13 @@ Kararları sahip (Beste) verdi, koordinatör oturum iletti. Sahip CT önerilerin
 - **E-imza kaydındaki hekim adı (F-9).** Risk şimdilik kabul edildi; kapatmak MOD-0022 sahibiyle ayrı iştir. Ayrıntı paketin §3.11
   bölümündedir.
 
+Bu kararların uygulanışından doğan üç soru aynı gün sahibe ayrıca soruldu:
+
+- **Benzer hekim araması (OD-8 tablosu, §3.6).** Soru: «Yeni hekim önerilince yalnız seçilen kurumda değil, aynı şehirde de arayalım
+  mı? Önerim: evet, yoksa başka hastanede kayıtlı hekim bulunmaz.» **Karar:** «evet».
+- **Temsilcinin göreceği hata (§3.5.8).** Soru: «Onaylanan yeni hekim önerisi kaydedilemezse temsilci neden ne olursa olsun yalnız
+  "uygulanamadı, yeniden gönderin" görsün mü? Önerim: evet, yoksa hekimin zaten kayıtlı olduğunu anlayabilir.» **Karar:** «evet».
+- **Yeniden gönderilen öneri (§3.5.6).** Soru: «Hekim ilk denemede oluştuysa, temsilcinin ikinci gönderimde değiştirdiği bilgiler
+  hekime işlenmesin mi? Önerim: işlenmesin. Onaylayan farkı görür, temsilci sonra değişiklik önerir.» **Karar:** «tamam» (işlenmez).
+
 Hâlâ izin bekleyenler değişmedi: OD-12, OD-13 ve OD-20.

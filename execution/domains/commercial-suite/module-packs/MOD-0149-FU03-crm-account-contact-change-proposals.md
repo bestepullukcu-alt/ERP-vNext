@@ -549,7 +549,7 @@ oluşan hekimi gösterir. İkisi de saklanan değerdir; temsilci §3.5.8'deki ge
   önerinin `ResumeContactId` alanına yazar; uygulayıcı bu alan doluysa hekim yaratmaz, yalnız bağı kurar. Alanı temsilci göndermez
   ve görmez. Önceki öneri temsilcinin kendisinin olmalıdır, değilse 404. Kurum burada da zorunludur (§3.1).
 - Onaylayan "hekim önceki öneriden oluştu, yalnız bağ kurulacak" bilgisini ve gönderilen değerlerin o hekimden farkını görür.
-  Hekimin alanları değişmez; temsilci farkı bağ kurulunca `contact.update` ile önerir.
+  Hekimin alanları değişmez; temsilci farkı bağ kurulunca `contact.update` ile önerir (sahip kararı, 2026-12-26).
 - O hekim bu arada silindiyse `ResumeContactId` boş kalır ve öneri olağan `contact.create` olarak işler.
 - Bağ yine yazılamazsa sonuç aynıdır ve `AppliedTargetId` yine o hekimdir.
 
@@ -575,7 +575,7 @@ Hekim zaten kayıtlıysa ama temsilci onu görmüyorsa (bağsız ya da başka b�
 **Sahip kararı (2026-12-26):** öneri kayıtlı bir hekime denk gelip bağ kurulamadıysa temsilci "bu hekim zaten kayıtlı" bilgisini
 öğrenmez. Yalnız o durumun kodunu gizlemek yetmez: kod ya da kimlik bir tek orada farklı olsaydı temsilci farktan anlardı. Bu
 yüzden `contact.create` uygulanırken çıkan **üç hatanın üçü de** (hekim yaratılamadı; hekim oluştu, bağ kurulamadı; var olan hekime bağ
-kurulamadı) temsilciye aynı biçimde döner. Temsilcinin görebildiği yerler ve kapanışı:
+kurulamadı) temsilciye aynı biçimde döner; bu genişliği de sahip kabul etti (2026-12-26). Temsilcinin görebildiği yerler ve kapanışı:
 
 | Temsilcinin baktığı yer | Kural olmasaydı fark | Kapanış |
 |---|---|---|
@@ -610,7 +610,7 @@ kişi dış referansı (`CreateContactHandler.cs:62-64`), bağda (kurum, kişi, 
 | Hekim | `FirstName` + `LastName` + `Specialty`; ayrıca aynı `CityRef` **ya da** önerideki kurumda etkin bağ | aynı telefon ya da e-posta |
 | Bağ | aynı (kurum, hekim, rol) etkin bağ | aynı kurum + rol için ikinci birincil |
 
-- Hekim araması önerideki kurumla sınırlanmaz. Kurum artık her yeni hekim önerisinde bulunduğu için (OD-22) yalnız o kuruma bakmak,
+- Hekim araması önerideki kurumla sınırlanmaz; aynı şehirde de aranır (sahip kararı, 2026-12-26). Kurum artık her yeni hekim önerisinde bulunduğu için (OD-22) yalnız o kuruma bakmak,
   §3.5.7'nin konusu olan bağsız ya da başka kurumdaki hekimi hiç buldurmazdı.
 - Normalleştirme: büyük-küçük harf ve Türkçe harf katlama (ASCII), boşluk sıkıştırma, unvan atma (`Dr.`, `Uzm.`, `Prof.`,
   `Doç.`); telefon yalnız rakam, ülke koduyla. Şehir `CityRefMatcher` ile eşlenir (`CityRef` iki sözlükle durur,
