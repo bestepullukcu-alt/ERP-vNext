@@ -1,6 +1,7 @@
 @using Diten.Web.Views.TimeEntry.Settings
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<SettingsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 @* MOD-0280-FU01 T2b — the settings page's words, 7 languages. *@
 @{
     var payload = new Dictionary<string, string>
@@ -43,6 +44,15 @@
         ["SettingsUnavailable"] = Localizer["SettingsUnavailable"].Value,
         ["Loading"] = Localizer["Loading"].Value,
         ["NeverChanged"] = Localizer["NeverChanged"].Value,
+        ["ColTimeZone"] = Localizer["ColTimeZone"].Value,
+        ["TimeZoneChange"] = Localizer["TimeZoneChange"].Value,
+        ["TimeZoneTenant"] = Localizer["TimeZoneTenant"].Value,
+        ["TimeZonePick"] = Localizer["TimeZonePick"].Value,
+        ["TimeZoneRemove"] = Localizer["TimeZoneRemove"].Value,
+        ["TimeZoneSave"] = Localizer["TimeZoneSave"].Value,
+        ["TimeZoneSaved"] = Localizer["TimeZoneSaved"].Value,
+        ["TimeZoneChangedOn"] = Localizer["TimeZoneChangedOn"].Value,
+        ["DtZeroRecords"] = SharedLocalizer["DtZeroRecords"].Value,
         ["Cancel"] = Localizer["Cancel"].Value
     };
 }
