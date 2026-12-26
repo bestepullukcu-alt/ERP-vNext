@@ -126,3 +126,21 @@ göreceği gibi ayrıntılar paketin tasarımıdır ve paket onayıyla kesinleş
 
 Hâlâ izin bekleyenler: Auth iç okuma ucu (OD-12), Work Center ekranı (OD-13) ve OD-17'nin getirdiği beşinci Auth izin satırı
 (OD-20).
+
+## İnceleme turu 3 sonrası sahip kararları (2026-12-26)
+
+Kararları sahip (Beste) verdi, koordinatör oturum iletti. Sahip CT önerilerini aynen kabul etti: «yedi karar da önerin gibi» ve
+«8 - 9 - 10 önerin gibi». Bu pakete düşen dört karar aşağıdadır; ayrıntılar paketin tasarımıdır ve paket onayıyla kesinleşir.
+
+- **OD-22 — yeni hekimde kurum.** Soru: «Temsilci yeni hekim önerirken kurum seçmek zorunda olsun mu?» **Karar:** evet. Kurumsuz
+  hekimi hiçbir temsilci göremez (MOD-0149-FU02). Kurum kayıtlı ve temsilciye görünür olmalıdır; onaylanmamış kurum önerisine
+  hekim bağlanamaz.
+- **Kayıtlı hekime bağ kurulamadığında temsilci ne öğrenir (inceleme bulgusu F-8, OD-18'in devamı).** Soru: «Öneri zaten kayıtlı bir
+  hekime denk geldi ama kuruma bağlanamadı. Temsilci "bu hekim zaten kayıtlı" bilgisini öğrensin mi?» **Karar:** hayır. Temsilci
+  olağan bir yeni hekim hatasından ayırt edemeyeceği genel bir hata görür; gerçek nedeni yalnız onaylayan ve bütün önerileri okuma
+  yetkisi olan görür. Ayrıntı paketin §3.5.8 bölümündedir.
+- **OD-21 — sıra.** Önce MOD-0023-FU06, sonra bu paketin DL-6 dilimi. FU06 gecikirse DL-6 bekler.
+- **E-imza kaydındaki hekim adı (F-9).** Risk şimdilik kabul edildi; kapatmak MOD-0022 sahibiyle ayrı iştir. Ayrıntı paketin §3.11
+  bölümündedir.
+
+Hâlâ izin bekleyenler değişmedi: OD-12, OD-13 ve OD-20.
