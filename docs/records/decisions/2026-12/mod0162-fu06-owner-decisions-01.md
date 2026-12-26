@@ -1,9 +1,9 @@
 ---
 status: kayıt — sahip kararları alındı (Beste, 2026-12-07, 2026-12-25 ve 2026-12-26); bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-07; 2026-12-25 (K-FU06-22, K-FU06-23); 2026-12-26 (K-FU06-24, K-FU06-25, K-FU06-26)
+decided: 2026-12-07; 2026-12-25 (K-FU06-22, K-FU06-23); 2026-12-26 (K-FU06-24, K-FU06-25, K-FU06-26, K-FU06-27)
 module: MOD-0162
 work_packages: MOD-0162-FU06 (Saha temsilcisinin içerik dosyasına erişimi — DOC-2, DOC-1, DOC-6, DOC-3) — taslak paket
-decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası); K-FU06-17, K-FU06-18 (kapalı, beşinci tur — inceleme 7286779b sonrası); K-FU06-19, K-FU06-20 (kapalı, altıncı tur — inceleme b477c9af sonrası) — hepsi 2026-12-07; K-FU06-22, K-FU06-23 (kapalı, yedinci tur — inceleme a19ce1a3 sonrası, 2026-12-25); K-FU06-24 (kapalı, sekizinci tur — inceleme 7e0fff89 sonrası, 2026-12-26); K-FU06-25, K-FU06-26 (kapalı, dokuzuncu tur — inceleme 2e763334 sonrası, 2026-12-26)
+decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası); K-FU06-17, K-FU06-18 (kapalı, beşinci tur — inceleme 7286779b sonrası); K-FU06-19, K-FU06-20 (kapalı, altıncı tur — inceleme b477c9af sonrası) — hepsi 2026-12-07; K-FU06-22, K-FU06-23 (kapalı, yedinci tur — inceleme a19ce1a3 sonrası, 2026-12-25); K-FU06-24 (kapalı, sekizinci tur — inceleme 7e0fff89 sonrası, 2026-12-26); K-FU06-25, K-FU06-26 (kapalı, dokuzuncu tur — inceleme 2e763334 sonrası, 2026-12-26); K-FU06-27 (kapalı, onuncu tur — inceleme e1d9b91d sonrası, 2026-12-26)
 ---
 
 # MOD-0162-FU06 — sahip kararları (2026-12-07, 2026-12-25, 2026-12-26)
@@ -139,3 +139,18 @@ satır yüzünden boşalmayabilir. Kararın özü (yazar bir kez kaydeder) deği
 Not (K-FU06-22 ile ilişki): bu alanı taşımayan eski revizyonlarda davranış değişmez; `FileRef`'in FU06'dan sonraki değişimini
 `FileRefChangedAt` izi düşürür. Not (F-16): canlı yazar kontrolü satır bazında yürür — içerik, kendi sonucu kayda geçmeden
 kaydedilmez; K-FU06-22'nin "toplu kayıttan önce kontrol" koşulu her satır için aynen geçerlidir.
+
+## Onuncu tur — inceleme e1d9b91d sonrası (Beste, 2026-12-26)
+
+> Karar koordinatör (CT) üzerinden iletildi. Kaynak: `docs/records/reviews/MOD-0162-FU06/2026-12-26-e1d9b91d.md` (F-24). Öteki
+> bulgular (F-21…F-23) var olan kararı netleştirir; paketin §18.4'ünde yerleri yazılıdır.
+
+| Kimlik | Soru (bulgu) | Seçenekler | Öneri | Sahip kararı |
+|---|---|---|---|---|
+| K-FU06-27 | «Yazar formda "Evet, doktora gösterilebilir" derken başka biri aynı belgeye yeni sürüm yüklerse, "Evet" yazarın görmediği sürüme yazılır. Bunu bilinen sınır olarak yazalım mı, yoksa sistem engellesin mi?» (F-24) | (a) adıyla bilinen sınır olarak pakete yazılır · (b) sistem engeller: form gördüğü sürümün kimliğini gönderir, uyuşmazsa `yes` yazılmaz (kabaca bir komut alanı, bir ret kodu, yedi kod dosyası, yedi dil dosyası) | (a) | **(a)** — «bilinen sınır olarak yazalım» (2026-12-26) |
+
+Not (K-FU06-27): sahibe sorulan örnek belgeye yeni sürüm yüklenmesidir. Paket aynı sınırın ikinci yolunu da adıyla yazar: form
+açıkken başka bir yazar içeriğin sabit sürümünü taşırsa (F-24). Bu ek, inceleme bulgusundan gelir; sahibin sözü değildir.
+
+Not (K-FU06-25, F-22): kural yalnız alan gönderilmezse ya da boşsa işler; açıkça gönderilen `yes`, `no` ve `auto` her zaman
+yazılır, saklı `no` düşmez. Bu, kararın pakette netleşen okumasıdır; yeni karar değildir.
