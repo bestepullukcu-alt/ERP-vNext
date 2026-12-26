@@ -906,10 +906,10 @@
         } else if (outcome === 'empty') {
             message('NothingToSave', 'info');
         } else if (outcome === 'saved' || (outcome === 'unchanged' && !behind && state.draft && !form.classList.contains('d-none'))) {
-            // Asked for by the save button: the notification says it once. With nothing to send the draft is saved already,
-            // and a message that says something else stays.
+            // Asked for by the save button: the notification says it once. With nothing to send the draft is saved already:
+            // a message about values that have since been put right goes too, and one that says something else stays.
             const box = find('#hcm-form-message');
-            if (outcome === 'saved' || box.dataset.key === 'DraftSaved') box.classList.add('d-none');
+            if (outcome === 'saved' || ['DraftSaved', 'ValidationFailed'].includes(box.dataset.key)) box.classList.add('d-none');
             toast('DraftSaved', 'success');
         }
     });

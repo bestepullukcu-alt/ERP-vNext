@@ -1446,4 +1446,19 @@ describe("hiring form: a refused date, a list that could not be read and a save 
     expect(writes(server)).toHaveLength(1);
     expect(window.showToast.mock.calls).toEqual([[words.DraftSaved, "success"]]);
   });
+
+  it("takes an old red message away when there is nothing left to send", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    await mistype("dateOfBirth", "31.02.abc");
+    await click("#hcm-form-save");
+    expect(messageKey()).toBe("ValidationFailed");
+
+    await type("dateOfBirth", FULL.dateOfBirth);
+    await click("#hcm-form-save");
+
+    expect(writes(server)).toHaveLength(0);
+    expect(window.showToast).toHaveBeenLastCalledWith(words.DraftSaved, "success");
+    expect(messageKey()).toBe("");
+  });
 });

@@ -541,3 +541,33 @@ describe("the two read screens: title, surface and tabs", () => {
     expect(view("_DetailHistory.cshtml")).toMatch(/data-history-loading role="status">\s*<span class="visually-hidden">@SharedLocalizer\["Loading"\]<\/span>\s*<div class="shimmer skeleton-row/);
   });
 });
+
+describe("the read screens: the skeleton goes when the answer is a refusal", () => {
+  const skeletons = { details: "hcm-detail-loading", request: "hcm-request-loading" };
+  const cases = [["details", 503], ["details", 403], ["request", 503], ["request", 403]];
+
+  it.each(cases)("takes the skeleton of the %s page away on %i", async (screen, status) => {
+    let shownWhileAsked = null;
+    await mount(screen, () => {
+      shownWhileAsked = visible(skeletons[screen]);
+      return failed(status);
+    });
+
+    expect(shownWhileAsked).toBe(true);
+    expect(visible(skeletons[screen])).toBe(false);
+  });
+
+  it.each(cases)("takes the skeleton of the history on the %s page away on %i", async (screen, status) => {
+    const hidden = (name) => document.querySelector(`[data-history-${name}]`).classList.contains("d-none");
+    let shownWhileAsked = null;
+    await mount(screen, (url) => {
+      if (!url.includes("/history")) return ok(url.includes("summary") ? summary : profile);
+      shownWhileAsked = !hidden("loading");
+      return failed(status);
+    });
+    await until(() => shownWhileAsked !== null && !hidden("error"));
+
+    expect(shownWhileAsked).toBe(true);
+    expect(hidden("loading")).toBe(true);
+  });
+});
