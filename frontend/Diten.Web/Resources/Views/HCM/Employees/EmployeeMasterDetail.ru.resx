@@ -83,10 +83,10 @@
   <data name="DecisionDifferentPerson" xml:space="preserve"><value>Другой человек</value></data>
   <data name="CancelDraft" xml:space="preserve"><value>Отменить черновик</value></data>
   <data name="CancelDraftTitle" xml:space="preserve"><value>Отменить этот черновик?</value></data>
-  <data name="CancelDraftText" xml:space="preserve"><value>Запрос будет закрыт, и его больше нельзя изменить. Запись и её история сохраняются.</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>Заявка будет закрыта, и её больше нельзя изменить. Запись и её история сохраняются.</value></data>
   <data name="CancelReason" xml:space="preserve"><value>Причина</value></data>
   <data name="CancelReasonInvalid" xml:space="preserve"><value>Укажите причину длиной от 3 до 500 символов.</value></data>
   <data name="CancelDraftKeep" xml:space="preserve"><value>Оставить черновик</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>Черновик отменён.</value></data>
-  <data name="CancelConflict" xml:space="preserve"><value>Запрос тем временем изменился. Обновите страницу и повторите попытку.</value></data>
+  <data name="CancelConflict" xml:space="preserve"><value>Заявка тем временем изменилась. Обновите страницу и повторите попытку.</value></data>
 </root>

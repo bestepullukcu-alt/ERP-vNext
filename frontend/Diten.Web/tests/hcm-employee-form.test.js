@@ -108,12 +108,12 @@ const service = (overrides = {}) => {
 
 let listeners = [];
 let navigated = [];
-const mount = async (server, { draftId = "", canReadCompanies = true, swal } = {}) => {
+const mount = async (server, { draftId = "", canReadCompanies = true, swal, language = "tr" } = {}) => {
   listeners.forEach(([target, type, fn]) => target.removeEventListener(type, fn));
   listeners = [];
   const add = document.addEventListener.bind(document);
   document.addEventListener = (type, fn, opts) => { listeners.push([document, type, fn]); return add(type, fn, opts); };
-  document.documentElement.setAttribute("lang", "tr");
+  document.documentElement.setAttribute("lang", language);
   document.body.innerHTML = markup(draftId);
   if (!canReadCompanies) document.getElementById("hcm-employee-form-page").dataset.canReadCompanies = "false";
   window.history.replaceState(null, "", "/HCM/Employees/Create");
@@ -131,6 +131,7 @@ const mount = async (server, { draftId = "", canReadCompanies = true, swal } = {
   loadScript("wwwroot/assets/vendor/libs/bs-stepper/bs-stepper.js");
   loadScript("wwwroot/assets/js/shared/diten-datefield.js");
   loadScript("wwwroot/assets/js/custom/required-fields-tracker.js");
+  loadScript("wwwroot/assets/js/HCM/Employees/employee-ui.js");
   loadScript("wwwroot/assets/js/HCM/Employees/form.js");
   // The browser fires this after the page scripts ran; the shared counter waits for it.
   document.dispatchEvent(new Event("DOMContentLoaded"));
@@ -142,6 +143,8 @@ const mount = async (server, { draftId = "", canReadCompanies = true, swal } = {
 };
 
 const control = (name) => document.getElementById(`hcm-${name}`);
+// A date field keeps what it sends out of sight and shows the reader a box of its own.
+const shownBox = (name) => control(name)._flatpickr?.altInput || control(name);
 const type = async (name, text) => {
   const node = control(name);
   if (node.tagName === "SELECT" && text && ![...node.options].some((o) => o.value === text)) {
@@ -157,6 +160,9 @@ const click = async (selector) => { document.querySelector(selector).click(); aw
 const counter = () => document.querySelector("[data-required-tracker] .required-text").textContent;
 const shown = (selector) => !document.querySelector(selector).classList.contains("d-none");
 const messageKey = () => (shown("#hcm-form-message") ? document.getElementById("hcm-form-message").dataset.key : "");
+// What the decision button was answered with is said under it, not at the top of the page.
+const decisionBox = () => document.getElementById("hcm-decision-result");
+const decisionKey = () => (decisionBox()?.querySelector(".alert") ? decisionBox().dataset.key : "");
 const writes = (server) => server.asked.filter((r) => r.method !== "GET");
 
 describe("hiring form", () => {
@@ -428,7 +434,7 @@ describe("hiring form", () => {
   });
 
   const mistype = async (name, text) => {
-    const node = control(name);
+    const node = shownBox(name);
     node.focus();
     node.value = text;
     node.dispatchEvent(new Event("input", { bubbles: true }));
@@ -440,7 +446,7 @@ describe("hiring form", () => {
     const server = service({ draft: { ...FULL } });
     const form = await mount(server, { draftId: ID });
     await mistype("dateOfBirth", "31.02.abc");
-    expect(control("dateOfBirth").classList.contains("is-invalid")).toBe(true);
+    expect(shownBox("dateOfBirth").classList.contains("is-invalid")).toBe(true);
     await click("#hcm-form-save");
     expect(writes(server)).toHaveLength(0);
     expect(messageKey()).toBe("ValidationFailed");
@@ -449,7 +455,7 @@ describe("hiring form", () => {
     const patch = writes(server).pop();
     expect(patch.body).not.toHaveProperty("dateOfBirth");
     expect(server.stored.draft.dateOfBirth).toBe(FULL.dateOfBirth);
-    expect(control("dateOfBirth").classList.contains("is-invalid")).toBe(true);
+    expect(shownBox("dateOfBirth").classList.contains("is-invalid")).toBe(true);
     expect(messageKey()).toBe("ValidationFailed");
     expect(form.changes()).toEqual({});
   });
@@ -470,7 +476,7 @@ describe("hiring form", () => {
     await mistype("dateOfBirth", "abc");
     await type("mobilePhone", "+90 555 111 11 11");
     await click("#hcm-form-save");
-    expect(control("dateOfBirth").classList.contains("is-invalid")).toBe(true);
+    expect(shownBox("dateOfBirth").classList.contains("is-invalid")).toBe(true);
   });
 
   it("still sends a date that the user emptied on purpose", async () => {
@@ -514,11 +520,27 @@ describe("hiring form", () => {
     }
     expect(block.textContent).not.toMatch(/sameEmail|sameNameAndBirthDate|employee|directory|Cancelled|Inactive/);
     expect(document.querySelector('input[value="c2"]').disabled).toBe(true);
+    const region = decisionBox();
+    expect(region.getAttribute("role")).toBe("status");
+    expect(region.getAttribute("aria-live")).toBe("polite");
+    // The live region is in the page and empty before anything is said in it, so a screen reader hears the answer.
+    expect(region.textContent.trim()).toBe("");
+    expect(document.querySelector('[data-action="decide"]').compareDocumentPosition(region) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     await click('[data-action="decide"]');
-    expect(messageKey()).toBe("ChooseCandidate");
-    document.querySelector('input[value="c1"]').checked = true;
+    expect(decisionKey()).toBe("ChooseCandidate");
+    expect(messageKey()).toBe("");
+    const choice = document.querySelector('input[value="c1"]');
+    choice.checked = true;
+    choice.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(decisionKey()).toBe("");
     await click('[data-action="decide"]');
-    await until(() => messageKey() === "DecisionSaved");
+    await until(() => decisionKey() === "DecisionSaved");
+    expect(decisionBox()).toBe(region);
+    expect(region.textContent.trim()).toBe(words.DecisionSaved);
+    expect(messageKey()).toBe("");
+    await click("#hcm-step-1-trigger");
+    await click("#hcm-step-4-trigger");
+    await until(() => decisionKey() === "");
 
     // The decision is made on the version that was read.
     expect(server.asked.find((r) => r.url.endsWith("/similar-person-decision")).headers["If-Match"]).toBe("\"1\"");
@@ -620,6 +642,81 @@ describe("hiring form", () => {
     expect(server.stored.draft.legalLastName).toBe("Sırada bekleyen");
   });
 
+  it("says at the decision button that the save before it failed, and offers the reload there", async () => {
+    let gets = 0;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url) => {
+        if (url.endsWith("/check")) return ok(required);
+        if (method === "GET" && url.includes("/drafts/api/") && !url.endsWith("/options")) gets += 1;
+        return method === "PATCH" ? failed(409, "HCM_CONFLICT") : null;
+      }
+    });
+    await mount(server, { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => document.querySelector('input[value="c1"]') !== null);
+    control("legalLastName").value = "Yazılan";
+    document.querySelector('input[value="c1"]').checked = true;
+    await click('[data-action="decide"]');
+    await until(() => decisionKey() === "DraftChangedReload");
+    expect(messageKey()).toBe("");
+    expect(writes(server).some((r) => r.url.endsWith("/similar-person-decision"))).toBe(false);
+    const reload = decisionBox().querySelector('[data-action="reload"]');
+    expect(reload.textContent).toBe(document.querySelector('#hcm-form-message [data-action="reload"]').textContent);
+    window.Swal.fire.mockImplementation(async () => ({ isConfirmed: true }));
+    const before = gets;
+    reload.click();
+    await until(() => gets > before);
+    expect(decisionKey()).toBe("");
+  });
+
+  it("shows a date in the field and in the review as the profile writes it, and sends year-month-day", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    expect(shownBox("dateOfBirth").value).toBe("05.12.1990");
+    expect(control("dateOfBirth").value).toBe("1990-12-05");
+    await click("#hcm-step-4-trigger");
+    await until(() => document.querySelector('[data-summary="dateOfBirth"]') !== null);
+    expect(document.querySelector('[data-summary="dateOfBirth"]').textContent).toBe(window.HcmEmployeeUi.formatDate("1990-12-05"));
+
+    await mistype("dateOfBirth", "07.03.1991");
+    expect(shownBox("dateOfBirth").classList.contains("is-invalid")).toBe(false);
+    expect(control("dateOfBirth").value).toBe("1991-03-07");
+    await click("#hcm-form-save");
+    expect(writes(server).filter((r) => r.method === "PATCH").pop().body.dateOfBirth).toBe("1991-03-07");
+  });
+
+  it("writes and reads a date in the page's language, in all seven", async () => {
+    for (const language of languages) {
+      const server = service({ draft: { ...FULL } });
+      await mount(server, { draftId: ID, language });
+      const written = window.HcmEmployeeUi.formatDate("1990-12-05");
+      expect([language, shownBox("dateOfBirth").value]).toEqual([language, written]);
+      // A person does not type the marks a right-to-left date carries.
+      const typed = window.HcmEmployeeUi.formatDate("1991-03-07").replace(/[\u200E\u200F\u061C]/g, "");
+      await mistype("dateOfBirth", typed);
+      expect([language, control("dateOfBirth").value]).toEqual([language, "1991-03-07"]);
+      expect([language, shownBox("dateOfBirth").value]).toEqual([language, window.HcmEmployeeUi.formatDate("1991-03-07")]);
+      await mistype("dateOfBirth", "31.02.1991");
+      expect([language, control("dateOfBirth").value]).toEqual([language, ""]);
+    }
+  });
+
+  it("gives the box the reader types in the label, the lock and the focus", async () => {
+    const server = service({ draft: { ...FULL, nameLocked: true, dateOfBirthLocked: true } });
+    await mount(server, { draftId: ID });
+    for (const name of ["plannedStartDate", "dateOfBirth", "contractEndDate"]) {
+      const box = shownBox(name);
+      expect(box).not.toBe(control(name));
+      expect(document.querySelector(`label[for="${box.id}"]`)).not.toBeNull();
+      expect(document.querySelectorAll(`[id="${box.id}"]`)).toHaveLength(1);
+    }
+    expect(shownBox("dateOfBirth").disabled).toBe(true);
+    expect(shownBox("plannedStartDate").disabled).toBe(false);
+    // A phone would otherwise put its own date input in the field's place, with its own writing.
+    expect(control("dateOfBirth")._flatpickr.config.disableMobile).toBe(true);
+  });
+
   it("answers a reply that cannot be read with a message and nothing else", async () => {
     const targets = {
       PATCH: (method) => method === "PATCH",
@@ -649,7 +746,7 @@ describe("hiring form", () => {
           await settle();
           expect(navigated).toEqual([]);
         }
-        expect(messageKey(), `${failing} ${text}`).toBe("RequestFailed");
+        expect(failing === "decision" ? decisionKey() : messageKey(), `${failing} ${text}`).toBe("RequestFailed");
       }
     }
   });
@@ -673,6 +770,20 @@ describe("hiring form", () => {
     expect(french.SkipToReview.toLowerCase()).toContain(french.StepReview.toLowerCase());
   });
 
+  /* A test cannot lay a page out. The theme asks 18rem of the list of a `vertical` stepper, which is more than
+     its column has: the list is a column by utility classes instead. The widths are for a browser to measure. */
+  it("keeps the step list inside its card: numbers at one edge, long names on a second line", () => {
+    const form = view("_Form.cshtml");
+    const classes = (pattern) => pattern.exec(form)[1].split(" ");
+    const stepper = classes(/<div id="hcm-form-stepper" class="([^"]*)"/);
+    expect(stepper).toContain("bs-stepper");
+    expect(stepper).not.toContain("vertical");
+    expect(classes(/<div class="(bs-stepper-header[^"]*)"/)).toEqual(expect.arrayContaining(["flex-column", "align-items-stretch", "gap-lg-3", "m-0", "w-100"]));
+    expect(classes(/<button type="button" class="(step-trigger[^"]*)"/)).toEqual(expect.arrayContaining(["w-100", "justify-content-start", "text-start", "text-wrap"]));
+    expect(classes(/<span class="(bs-stepper-label[^"]*)"/)).toContain("text-wrap");
+    for (const page of ["Create.cshtml", "Edit.cshtml"]) expect(view(page)).not.toContain("assets/css/HCM/");
+  });
+
   it("keeps a made decision in sight when no candidate is left, so that it can be taken back", async () => {
     let decided = null;
     const server = service({
@@ -692,7 +803,7 @@ describe("hiring form", () => {
     expect(block.querySelector("[data-decision-state]").textContent).toBe(words.DecisionSamePersonState);
     document.querySelector('input[value=""]').checked = true;
     await click('[data-action="decide"]');
-    await until(() => messageKey() === "DecisionSaved");
+    await until(() => decisionKey() === "DecisionSaved");
     expect(decided).toMatchObject({ decision: "DifferentPerson", candidateKey: null, seenCandidateKeys: [] });
     expect(control("legalFirstName").readOnly).toBe(false);
   });
@@ -739,7 +850,9 @@ describe("hiring form", () => {
     await click("#hcm-step-4-trigger");
     await until(() => shown('[data-review="errors"]'));
     expect(document.querySelector('[data-review="errors"]').textContent).toContain(`${words.ContractEndDate}: ${words.Reason_beforeStart}`);
-    expect(document.querySelector('[data-review="dependencies"]').textContent).toContain(`${words.Dependency_timeZone}: ${words.DependencyUnavailable}`);
+    expect(document.querySelector('[data-review="dependencies"]').textContent).toContain(`${words.Dependency_timeZone}: ${words.CheckUnreachable}`);
+    // An unread check is not the reader's own mistake, and it is said so: not as an error answer is.
+    expect(document.querySelector('[data-review="dependencies"]').textContent).not.toContain(words.DependencyUnavailable);
     expect(document.querySelector('[data-review="dependencies"]').textContent).toContain(words.PermissionRequired.replace("{0}", "platform.positions.read"));
   });
 
@@ -776,8 +889,14 @@ describe("hiring form", () => {
             await type("legalLastName", "Yazılan");
             await click('#hcm-form-actions [data-action="cancel-draft"]');
           }
-          await until(() => messageKey() === expected);
-          expect(document.querySelector("#hcm-form-message [data-message]").textContent).toBe(words[expected]);
+          if (context === "decision") {
+            await until(() => decisionKey() === expected);
+            expect(decisionBox().querySelector("[data-message]").textContent).toBe(words[expected]);
+            expect(messageKey()).toBe("");
+          } else {
+            await until(() => messageKey() === expected);
+            expect(document.querySelector("#hcm-form-message [data-message]").textContent).toBe(words[expected]);
+          }
           expect(document.body.textContent).not.toContain("Server sentence");
           if (code) expect(document.body.textContent).not.toContain(code);
           if (context !== "decision") expect(control("legalLastName").value).toBe("Yazılan");
@@ -798,7 +917,8 @@ describe("hiring form", () => {
       await until(() => document.querySelector('input[value="c3"]') !== null);
       document.querySelector('input[value="c1"]').checked = true;
       await click('[data-action="decide"]');
-      await until(() => messageKey() === "SimilarPersonListChanged");
+      await until(() => decisionKey() === "SimilarPersonListChanged");
+      expect(messageKey()).toBe("");
       expect(document.querySelector('input[value="c3"]')).toBeNull();
       expect(document.querySelector('input[value="c1"]')).not.toBeNull();
     });
@@ -810,6 +930,15 @@ describe("hiring form", () => {
         expect(Object.keys(values).sort()).toEqual([...keys].sort());
         expect(Object.values(values).every((text) => text.trim() !== "")).toBe(true);
       }
+    });
+
+    // A text the page is not given shows as nothing on the screen.
+    it("gives the page every text the script asks for by name", () => {
+      const bridge = read("Views", "HCM", "Employees", "_FormL10n.cshtml");
+      const script = read("wwwroot", "assets", "js", "HCM", "Employees", "form.js");
+      const asked = [...new Set([...script.matchAll(/\bt\('([A-Za-z0-9_]+)'\)/g)].map((match) => match[1]))];
+      expect(asked).toContain("CheckUnreachable");
+      expect(asked.filter((key) => !new RegExp(`\\b${key} = (Shared)?Localizer\\["`).test(bridge))).toEqual([]);
     });
   });
 

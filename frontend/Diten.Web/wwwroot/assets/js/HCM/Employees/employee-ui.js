@@ -26,11 +26,18 @@ window.HcmEmployeeUi = (function () {
     const language = () => document.documentElement.getAttribute('lang') || 'en';
 
     // A calendar date has no time zone: its parts are read, so that no reader sees the day before.
+    const dateFormatter = () => new Intl.DateTimeFormat(language(), { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC' });
     const formatDate = (value) => {
         const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
         if (!match) return '';
-        return new Intl.DateTimeFormat(language(), { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC' })
-            .format(new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]))));
+        return dateFormatter().format(new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]))));
+    };
+    // The same writing as tokens of the date field, so that a form shows a date as every other screen does.
+    const dateFieldFormat = () => {
+        const tokens = { day: 'd', month: 'm', year: 'Y' };
+        return dateFormatter().formatToParts(new Date(Date.UTC(2001, 10, 22)))
+            .map((part) => tokens[part.type] || part.value.replace(/[A-Za-z]/g, '\\$&'))
+            .join('');
     };
 
     const formatMoment = (value) => {
@@ -48,6 +55,19 @@ window.HcmEmployeeUi = (function () {
     };
 
     const word = (map, value) => (Object.prototype.hasOwnProperty.call(map, value) ? L()[map[value]] || '' : '');
+    // One colour for one status, on every screen.
+    const STATUS_CLASS = { Draft: 'bg-label-secondary', PendingApproval: 'bg-label-warning', PendingStart: 'bg-label-info', Active: 'bg-label-success', Cancelled: 'bg-label-danger' };
+    const REQUEST_STATUS_CLASS = { Draft: 'bg-label-secondary', Submitting: 'bg-label-warning', PendingApproval: 'bg-label-warning', Withdrawing: 'bg-label-warning', Approved: 'bg-label-success', Cancelled: 'bg-label-danger' };
+    const colour = (map, value) => (Object.prototype.hasOwnProperty.call(map, value) ? map[value] : '');
+    const statusClass = (value) => colour(STATUS_CLASS, value);
+    const requestStatusClass = (value) => colour(REQUEST_STATUS_CLASS, value);
+    // A badge that is filled again keeps one colour only.
+    const paint = (badge, className) => {
+        if (!badge) return;
+        Array.from(badge.classList).filter((name) => name.startsWith('bg-label-')).forEach((name) => badge.classList.remove(name));
+        if (className) badge.classList.add(className);
+    };
+
     const statusText = (value) => word(STATUS, value);
     const requestStatusText = (value) => word(REQUEST_STATUS, value);
     const codeText = (kind, value) => word(CODES[kind], value);
@@ -171,5 +191,5 @@ window.HcmEmployeeUi = (function () {
         return { load };
     };
 
-    return { errorText, parse, formatDate, formatMoment, statusText, requestStatusText, codeText, coded, named, directoryName, managerName, entered, setText, history, historyRow, PERMISSIONS };
+    return { errorText, parse, formatDate, dateFieldFormat, formatMoment, statusText, requestStatusText, statusClass, requestStatusClass, paint, codeText, coded, named, directoryName, managerName, entered, setText, history, historyRow, PERMISSIONS };
 })();

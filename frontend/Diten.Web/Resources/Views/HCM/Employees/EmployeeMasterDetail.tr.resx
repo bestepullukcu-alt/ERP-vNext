@@ -43,14 +43,14 @@
   <data name="NameUnavailable" xml:space="preserve"><value>Ad okunamadı</value></data>
   <data name="NotEntered" xml:space="preserve"><value>Girilmemiş</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Birim</value></data>
-  <data name="Owner" xml:space="preserve"><value>Talep sahibi</value></data>
+  <data name="Owner" xml:space="preserve"><value>İstek sahibi</value></data>
   <data name="PersonalEmail" xml:space="preserve"><value>Kişisel e-posta</value></data>
   <data name="Position" xml:space="preserve"><value>Pozisyon</value></data>
   <data name="ProbationEndDate" xml:space="preserve"><value>Deneme süresi bitişi</value></data>
   <data name="Reason" xml:space="preserve"><value>Gerekçe</value></data>
   <data name="RequestApproved" xml:space="preserve"><value>Onaylandı</value></data>
-  <data name="RequestStatus" xml:space="preserve"><value>Talep durumu</value></data>
-  <data name="RequestSummaryTitle" xml:space="preserve"><value>Talep özeti</value></data>
+  <data name="RequestStatus" xml:space="preserve"><value>İstek durumu</value></data>
+  <data name="RequestSummaryTitle" xml:space="preserve"><value>İstek özeti</value></data>
   <data name="StartDate" xml:space="preserve"><value>Başlangıç tarihi</value></data>
   <data name="StatusActive" xml:space="preserve"><value>Aktif</value></data>
   <data name="StatusCancelled" xml:space="preserve"><value>İptal edildi</value></data>
@@ -83,10 +83,10 @@
   <data name="DecisionDifferentPerson" xml:space="preserve"><value>Farklı kişi</value></data>
   <data name="CancelDraft" xml:space="preserve"><value>Taslağı iptal et</value></data>
   <data name="CancelDraftTitle" xml:space="preserve"><value>Bu taslak iptal edilsin mi?</value></data>
-  <data name="CancelDraftText" xml:space="preserve"><value>Talep kapanır ve bir daha değiştirilemez. Kayıt ve geçmişi kalır.</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>İstek kapanır ve bir daha değiştirilemez. Kayıt ve geçmişi kalır.</value></data>
   <data name="CancelReason" xml:space="preserve"><value>Gerekçe</value></data>
   <data name="CancelReasonInvalid" xml:space="preserve"><value>3 ile 500 karakter arasında bir gerekçe yazın.</value></data>
   <data name="CancelDraftKeep" xml:space="preserve"><value>Taslağı koru</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>Taslak iptal edildi.</value></data>
-  <data name="CancelConflict" xml:space="preserve"><value>Talep bu arada değişti. Sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="CancelConflict" xml:space="preserve"><value>İstek bu arada değişti. Sayfayı yenileyip yeniden deneyin.</value></data>
 </root>

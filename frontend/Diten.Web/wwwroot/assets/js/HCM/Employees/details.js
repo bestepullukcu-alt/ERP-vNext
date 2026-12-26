@@ -30,6 +30,7 @@ window.HcmEmployeeDetail = (function () {
         set('fullName', detail.fullName || '');
         set('employeeNumber', detail.employeeNumber || '');
         set('status', U.statusText(detail.status));
+        U.paint(page.querySelector('[data-field="status"]'), U.statusClass(detail.status));
         set('legalEntity', U.named(detail.legalEntity));
         set('startDate', U.entered(U.formatDate(detail.startDate)));
         set('workerType', U.coded('workerType', detail.workerType));

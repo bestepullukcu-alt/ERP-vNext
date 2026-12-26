@@ -43,20 +43,20 @@
 
     <form id="hcmEmployeeForm" novalidate autocomplete="off" data-required-tracker-target="#hcm-required-tracker">
         @Html.AntiForgeryToken()
-        <div id="hcm-form-stepper" class="bs-stepper vertical shadow-none bg-transparent d-block">
+        <div id="hcm-form-stepper" class="bs-stepper shadow-none bg-transparent d-block">
             <div class="row g-4">
                 <div class="col-12 col-lg-3">
                     <div class="card">
-                        <div class="bs-stepper-header flex-column align-items-stretch border-0 w-100">
+                        <div class="bs-stepper-header flex-column align-items-stretch gap-lg-3 border-0 m-0 w-100">
                             @{
                                 var steps = new[] { "StepIdentity", "StepPlacement", "StepContact", "StepReview" };
                             }
                             @for (var index = 0; index < steps.Length; index++)
                             {
                                 <div class="step" data-target="#hcm-step-@(index + 1)">
-                                    <button type="button" class="step-trigger w-100 text-start" id="hcm-step-@(index + 1)-trigger">
+                                    <button type="button" class="step-trigger w-100 justify-content-start text-start text-wrap" id="hcm-step-@(index + 1)-trigger">
                                         <span class="bs-stepper-circle">@(index + 1)</span>
-                                        <span class="bs-stepper-label"><span class="bs-stepper-title text-wrap">@Localizer[steps[index]]</span></span>
+                                        <span class="bs-stepper-label text-wrap"><span class="bs-stepper-title text-wrap">@Localizer[steps[index]]</span></span>
                                     </button>
                                 </div>
                             }

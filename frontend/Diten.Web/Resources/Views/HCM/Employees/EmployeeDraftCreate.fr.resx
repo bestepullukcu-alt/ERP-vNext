@@ -126,4 +126,5 @@
   <data name="DraftNotFound" xml:space="preserve"><value>Aucun brouillon de ce type.</value></data>
   <data name="RequestFailed" xml:space="preserve"><value>La demande a échoué. Réessayez.</value></data>
   <data name="DependencyUnavailable" xml:space="preserve"><value>Un service nécessaire est injoignable. Réessayez plus tard.</value></data>
+  <data name="CheckUnreachable" xml:space="preserve"><value>Cela ne vient pas de votre saisie : un service nécessaire est injoignable. Relancez la vérification quand l’information sera disponible.</value></data>
 </root>

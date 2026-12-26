@@ -90,6 +90,7 @@ window.HcmEmployeeRequest = (function () {
         const set = (name, value) => U.setText(page, name, value);
         set('fullName', summary.fullName || L().UnnamedDraft || '');
         set('requestStatus', U.requestStatusText(summary.requestStatus));
+        U.paint(page.querySelector('[data-field="requestStatus"]'), U.requestStatusClass(summary.requestStatus));
         set('legalEntity', U.named(summary.legalEntity));
         set('startDate', U.entered(U.formatDate(summary.startDate)));
         set('workerType', U.coded('workerType', summary.workerType));

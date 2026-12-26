@@ -126,4 +126,5 @@
   <data name="DraftNotFound" xml:space="preserve"><value>لم يُعثر على هذه المسودة.</value></data>
   <data name="RequestFailed" xml:space="preserve"><value>فشل الطلب. حاول مجددًا.</value></data>
   <data name="DependencyUnavailable" xml:space="preserve"><value>تعذر الوصول إلى خدمة مطلوبة. حاول لاحقًا.</value></data>
+  <data name="CheckUnreachable" xml:space="preserve"><value>هذا ليس بسبب ما أدخلته: تعذر الوصول إلى خدمة مطلوبة. أعد التحقق عند توفر المعلومات.</value></data>
 </root>

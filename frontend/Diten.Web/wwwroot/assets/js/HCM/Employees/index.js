@@ -35,10 +35,9 @@ window.HcmEmployeeRegistry = (function () {
     const titleOf = (row) => (editable(row) ? L().EditDraft : row?.kind === 'request' ? L().ViewRequest : L().ViewProfile) || '';
     const nameOf = (row) => row?.fullName || (row?.kind === 'request' ? L().UnnamedDraft || '' : '—');
 
-    const STATUS_CLASS = { Draft: 'bg-label-secondary', PendingApproval: 'bg-label-warning', PendingStart: 'bg-label-info', Active: 'bg-label-success', Cancelled: 'bg-label-danger' };
     const statusBadge = (value) => {
         const text = U.statusText(value);
-        return text ? `<span class="badge ${STATUS_CLASS[value]}">${escapeHtml(text)}</span>` : '';
+        return text ? `<span class="badge ${U.statusClass(value)}">${escapeHtml(text)}</span>` : '';
     };
 
     const text = (value) => (value === null || value === undefined ? '' : value);
@@ -67,8 +66,8 @@ window.HcmEmployeeRegistry = (function () {
     const nameCell = (row) => {
         const name = escapeHtml(nameOf(row));
         return opens(row)
-            ? `<a href="${escapeHtml(addressOf(row))}" class="text-break">${name}</a>`
-            : `<span class="text-break">${name}</span>`;
+            ? `<a href="${escapeHtml(addressOf(row))}">${name}</a>`
+            : `<span>${name}</span>`;
     };
 
     const unitMessage = (message) => {
@@ -123,7 +122,7 @@ window.HcmEmployeeRegistry = (function () {
         { targets: 4, orderable: false, render: render((row) => escapeHtml(U.named(row.position)), (row) => row.position?.name) },
         { targets: 5, orderable: false, render: render((row) => escapeHtml(U.managerName(row.manager)), (row) => row.manager?.name) },
         { targets: 6, render: render((row) => escapeHtml(U.formatDate(row.startDate)), (row) => row.startDate) },
-        { targets: 7, className: 'all', render: render((row) => statusBadge(row.status), (row) => row.status) },
+        { targets: 7, responsivePriority: 3, render: render((row) => statusBadge(row.status), (row) => row.status) },
         {
             targets: -1,
             title: L().Actions,

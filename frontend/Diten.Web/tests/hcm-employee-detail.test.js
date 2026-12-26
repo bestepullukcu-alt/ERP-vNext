@@ -443,3 +443,54 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
     expect(button()).toBeNull();
   });
 });
+
+describe("one colour for one status, and one word for the hiring request", () => {
+  const languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
+  const colours = (element) => [...element.classList].filter((name) => name.startsWith("bg-label-"));
+  const badge = (name) => document.querySelector(`[data-field="${name}"]`);
+
+  it("paints the status of the profile as the list paints it", async () => {
+    const expected = { Draft: "secondary", PendingApproval: "warning", PendingStart: "info", Active: "success", Cancelled: "danger" };
+    for (const [status, colour] of Object.entries(expected)) {
+      await mount("details", (url) => (url.includes("/history") ? ok(historyPage) : ok({ ...profile, status })));
+      expect([status, colours(badge("status"))]).toEqual([status, [`bg-label-${colour}`]]);
+      expect([status, window.HcmEmployeeUi.statusClass(status)]).toEqual([status, `bg-label-${colour}`]);
+    }
+  });
+
+  it("paints the status of the request summary with the same colours", async () => {
+    const expected = { Draft: "secondary", Submitting: "warning", PendingApproval: "warning", Withdrawing: "warning", Approved: "success", Cancelled: "danger" };
+    for (const [requestStatus, colour] of Object.entries(expected)) {
+      await mount("request", (url) => (url.includes("/history") ? ok(historyPage) : ok({ ...summary, requestStatus })));
+      expect([requestStatus, colours(badge("requestStatus"))]).toEqual([requestStatus, [`bg-label-${colour}`]]);
+    }
+  });
+
+  it("writes the tabs as the resource writes them, not with every word capitalised", () => {
+    const tabs = [...razor("Details.cshtml").matchAll(/<button type="button" class="(nav-link[^"]*)"/g)].map((m) => m[1].split(" "));
+    expect(tabs).toHaveLength(4);
+    for (const classes of tabs) expect(classes).toContain("text-none");
+    expect(read("wwwroot", "assets", "vendor", "css", "core.css")).toMatch(/\.text-none \{\s*text-transform: none !important;/);
+  });
+
+  it("calls the hiring request by one word in every language", () => {
+    const word = { en: /request/i, tr: /[iİ]ste[kğ]/, fr: /demande/i, es: /solicitud/i, zh: /申请/, ar: /طلب/, ru: /заявк/i };
+    const keys = {
+      EmployeeDraftCreate: ["CandidateRequest", "DraftNotEditable"],
+      EmployeeMasterDetail: ["Owner", "RequestStatus", "RequestSummaryTitle", "CancelDraftText", "CancelConflict"],
+      EmployeeMasterIndex: ["PageDescription", "ViewRequest"]
+    };
+    const wrong = [];
+    for (const language of languages) {
+      for (const [file, wanted] of Object.entries(keys)) {
+        const xml = read("Resources", "Views", "HCM", "Employees", `${file}.${language}.resx`);
+        for (const key of wanted) {
+          const value = new RegExp(`<data name="${key}"[^>]*>\\s*<value>([\\s\\S]*?)</value>`).exec(xml)?.[1] || "";
+          // Chinese names the owner of a request by the one who asks.
+          if (!(language === "zh" && key === "Owner") && !word[language].test(value)) wrong.push(`${language} ${file}.${key}: ${value}`);
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+});

@@ -28,7 +28,7 @@
   <data name="NameUnavailable" xml:space="preserve"><value>Ad okunamadı</value></data>
   <data name="NumberOnApproval" xml:space="preserve"><value>onayla verilir</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Birim</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>Çalışanlar ve açık işe alım talepleri</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Çalışanlar ve açık işe alım istekleri</value></data>
   <data name="Position" xml:space="preserve"><value>Pozisyon</value></data>
   <data name="QuickView" xml:space="preserve"><value>Görüntüle</value></data>
   <data name="StartDate" xml:space="preserve"><value>Başlangıç tarihi</value></data>
@@ -46,7 +46,7 @@
   <data name="ViewFilter" xml:space="preserve"><value>Hazır görünüm</value></data>
   <data name="ViewMyDrafts" xml:space="preserve"><value>Taslaklarım</value></data>
   <data name="ViewProfile" xml:space="preserve"><value>Profili aç</value></data>
-  <data name="ViewRequest" xml:space="preserve"><value>Talep özetini aç</value></data>
+  <data name="ViewRequest" xml:space="preserve"><value>İstek özetini aç</value></data>
   <data name="ViewStartingSoon" xml:space="preserve"><value>Yakında başlayan</value></data>
   <data name="NoManager" xml:space="preserve"><value>Yöneticisi yok</value></data>
   <data name="NewEmployee" xml:space="preserve"><value>Yeni çalışan</value></data>

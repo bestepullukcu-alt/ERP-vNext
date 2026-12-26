@@ -126,4 +126,5 @@
   <data name="DraftNotFound" xml:space="preserve"><value>Такой черновик не найден.</value></data>
   <data name="RequestFailed" xml:space="preserve"><value>Запрос не выполнен. Повторите попытку.</value></data>
   <data name="DependencyUnavailable" xml:space="preserve"><value>Зависимая служба недоступна. Повторите позже.</value></data>
+  <data name="CheckUnreachable" xml:space="preserve"><value>Это не связано с введёнными вами данными: зависимая служба недоступна. Проверьте ещё раз, когда информация появится.</value></data>
 </root>

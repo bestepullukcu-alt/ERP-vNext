@@ -126,4 +126,5 @@
   <data name="DraftNotFound" xml:space="preserve"><value>No such draft was found.</value></data>
   <data name="RequestFailed" xml:space="preserve"><value>The request failed. Try again.</value></data>
   <data name="DependencyUnavailable" xml:space="preserve"><value>A service it depends on cannot be reached. Try again later.</value></data>
+  <data name="CheckUnreachable" xml:space="preserve"><value>Not caused by anything you entered: a service it depends on cannot be reached. Check again once the information is available.</value></data>
 </root>

@@ -25,6 +25,8 @@
         <div data-list role="radiogroup" aria-labelledby="hcm-candidates-title"></div>
         <button type="button" class="btn btn-primary mt-2" data-action="decide">@Localizer["SaveDecision"]</button>
     </section>
+    @* Always in the page, so that a screen reader hears what is put into it. *@
+    <div id="hcm-decision-result" class="mb-4" role="status" aria-live="polite"></div>
     <section class="mb-4">
         <h6>@Localizer["SummaryTitle"]</h6>
         <div id="hcm-summary"></div>

@@ -126,4 +126,5 @@
   <data name="DraftNotFound" xml:space="preserve"><value>Böyle bir taslak bulunamadı.</value></data>
   <data name="RequestFailed" xml:space="preserve"><value>İstek başarısız oldu. Tekrar deneyin.</value></data>
   <data name="DependencyUnavailable" xml:space="preserve"><value>Bağlı bir servise ulaşılamıyor. Daha sonra tekrar deneyin.</value></data>
+  <data name="CheckUnreachable" xml:space="preserve"><value>Bu eksik sizden kaynaklanmıyor: bağlı bir servise ulaşılamıyor. Bilgi gelince yeniden kontrol edin.</value></data>
 </root>

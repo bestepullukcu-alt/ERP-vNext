@@ -124,6 +124,19 @@ const cells = () => [...document.querySelectorAll("#dt-employees tbody tr")].map
 const errorBox = () => document.getElementById("hcm-registry-error");
 
 describe("HCM employee list", () => {
+  it("keeps only the name and the actions on a narrow screen, as the reference list does, and breaks no word", async () => {
+    await mount();
+    const { columns, columnDefs } = window.HcmEmployeeRegistry._test;
+    const always = columnDefs.filter((def) => /(^| )all( |$)/.test(def.className || "")).map((def) => def.targets);
+    expect(columns[2].name).toBe("fullName");
+    expect(always).toEqual([2, -1]);
+    // The status goes under the row only after the other columns have.
+    expect(columnDefs.find((def) => def.targets === 7).responsivePriority).toBe(3);
+    const header = read("Views", "HCM", "Employees", "_DataTable.cshtml");
+    expect([...header.matchAll(/Localizer\["(\w+)"\]\.Value, CssClass = "all"/g)].map((m) => m[1])).toEqual(["FullName"]);
+    expect([...document.querySelectorAll("#dt-employees tbody td .text-break")]).toHaveLength(0);
+  });
+
   it("bridges the name of the column order, which the list lets the reader change", () => {
     expect(read("Views", "HCM", "Employees", "_IndexL10n.cshtml")).toContain('ColumnOrder = SharedLocalizer["ColumnOrder"].Value,');
   });
@@ -154,7 +167,7 @@ describe("HCM employee list", () => {
     expect(third[7]).toBe("");
     expect(second[5]).toBe("L:NoManager");
     // The name opens what the row's action opens.
-    expect([...document.querySelectorAll("#dt-employees tbody td a.text-break")].map((a) => a.getAttribute("href")))
+    expect([...document.querySelectorAll("#dt-employees tbody td a[href^=\"/HCM/\"]")].map((a) => a.getAttribute("href")))
       .toEqual(["/HCM/Employees/Details/e-1", "/HCM/Employees/Requests/d-1", "/HCM/Employees/Details/e-2"]);
     expect(document.querySelector("#dt-employees .dt-checkboxes")).toBeNull();
     expect(document.querySelector(".add-new")).toBeNull();
@@ -164,7 +177,7 @@ describe("HCM employee list", () => {
     await mount({ canView: false });
     await until(() => cells().length === 3);
 
-    expect(document.querySelector("#dt-employees tbody td a.text-break")).toBeNull();
+    expect(document.querySelector("#dt-employees tbody td a[href^=\"/HCM/\"]")).toBeNull();
   });
 
   it.each([
@@ -283,7 +296,7 @@ describe("HCM employee list", () => {
     const draft = (id, isOwnDraft) => ({ ...ROWS[1], id, fullName: `Taslak ${id}`, isOwnDraft });
     const rows = [draft("mine", true), draft("theirs", false), { ...ROWS[0], isOwnDraft: false }];
     const list = () => ok({ ...page, items: rows });
-    const links = () => [...document.querySelectorAll("#dt-employees tbody td a.text-break")].map((a) => a.getAttribute("href")).sort();
+    const links = () => [...document.querySelectorAll("#dt-employees tbody td a[href^=\"/HCM/\"]")].map((a) => a.getAttribute("href")).sort();
 
     const { went } = await mount({ list, canCreate: true });
     await until(() => cells().length === 3);

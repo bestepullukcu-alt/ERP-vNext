@@ -126,4 +126,5 @@
   <data name="DraftNotFound" xml:space="preserve"><value>No se encontró el borrador.</value></data>
   <data name="RequestFailed" xml:space="preserve"><value>La solicitud falló. Inténtelo de nuevo.</value></data>
   <data name="DependencyUnavailable" xml:space="preserve"><value>No se puede contactar con un servicio necesario. Inténtelo más tarde.</value></data>
+  <data name="CheckUnreachable" xml:space="preserve"><value>No se debe a lo que ha introducido: no se puede contactar con un servicio necesario. Vuelva a comprobarlo cuando la información esté disponible.</value></data>
 </root>

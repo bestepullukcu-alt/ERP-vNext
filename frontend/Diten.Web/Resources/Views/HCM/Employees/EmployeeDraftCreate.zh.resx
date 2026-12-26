@@ -126,4 +126,5 @@
   <data name="DraftNotFound" xml:space="preserve"><value>未找到该草稿。</value></data>
   <data name="RequestFailed" xml:space="preserve"><value>请求失败，请重试。</value></data>
   <data name="DependencyUnavailable" xml:space="preserve"><value>无法连接到所依赖的服务，请稍后再试。</value></data>
+  <data name="CheckUnreachable" xml:space="preserve"><value>这不是您填写的内容造成的：无法连接到所依赖的服务。请在信息可用后重新检查。</value></data>
 </root>

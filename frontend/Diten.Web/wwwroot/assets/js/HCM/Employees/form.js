@@ -136,6 +136,7 @@
         find('[data-name-locked-note]').hidden = draft.nameLocked !== true;
         const birth = input('dateOfBirth');
         birth.disabled = draft.dateOfBirthLocked === true;
+        if (birth._flatpickr?.altInput) birth._flatpickr.altInput.disabled = birth.disabled;
         // A date the owner never wrote is not shown to them: it is only said that the record has one.
         show(wrapper('dateOfBirth'), draft.dateOfBirthOnRecord !== true);
         show(find('[data-birth-date-on-record]'), draft.dateOfBirthOnRecord === true);
@@ -230,6 +231,29 @@
         box.dataset.key = key;
         box.querySelector('[data-message]').textContent = t(key);
         show(box.querySelector('[data-action="reload"]'), reload === true);
+    };
+
+    // What the decision button is answered with is said under the button: a message is moved there from the top.
+    const clearDecisionResult = () => {
+        const region = find('#hcm-decision-result');
+        region.textContent = '';
+        delete region.dataset.key;
+    };
+    const sayAtDecision = () => {
+        const box = find('#hcm-form-message');
+        if (box.classList.contains('d-none')) return;
+        const region = find('#hcm-decision-result');
+        const kind = ['alert-success', 'alert-info'].find((name) => box.classList.contains(name)) || 'alert-danger';
+        const line = element('div', `alert ${kind} mt-3 mb-0`);
+        const words = element('span', '', box.querySelector('[data-message]').textContent);
+        words.dataset.message = '';
+        line.appendChild(words);
+        const reload = box.querySelector('[data-action="reload"]');
+        if (!reload.classList.contains('d-none')) line.appendChild(reload.cloneNode(true));
+        region.textContent = '';
+        region.dataset.key = box.dataset.key;
+        region.appendChild(line);
+        box.classList.add('d-none');
     };
 
     const refused = (result, context) => {
@@ -451,7 +475,7 @@
         const entry = FIELDS.find(([field]) => field === name);
         if (!entry) return;
         goTo(entry[1]);
-        window.setTimeout(() => input(name)?.focus(), 0);
+        window.setTimeout(() => (input(name)?._flatpickr?.altInput || input(name))?.focus(), 0);
     };
 
     const renderSummary = () => {
@@ -569,7 +593,7 @@
         section('missing', (data.missing || []).map((item) => fieldLink(item.field, labelOf(item.field))));
         section('errors', (data.errors || []).map((item) => fieldLink(item.field, `${labelOf(item.field)}: ${t(`Reason_${item.reason}`)}`)));
         section('dependencies', (data.dependencies || []).map((item) => element('li', '',
-            `${t(`Dependency_${item.name}`)}: ${item.state === 'forbidden' ? fill(t('PermissionRequired'), item.permission) : t('DependencyUnavailable')}`)));
+            `${t(`Dependency_${item.name}`)}: ${item.state === 'forbidden' ? fill(t('PermissionRequired'), item.permission) : t('CheckUnreachable')}`)));
         const search = data.search || { state: 'ok' };
         const notice = find('[data-review="search"]');
         notice.textContent = search.state === 'temporary' ? t('SearchTemporary')
@@ -587,6 +611,7 @@
     };
 
     const review = async () => {
+        clearDecisionResult();
         const sequence = ++state.checkSequence;
         result(null);
         renderSummary();
@@ -611,11 +636,16 @@
 
     const sendDecision = async () => {
         const chosen = form.querySelector('input[name="hcm-candidate"]:checked');
+        clearDecisionResult();
         if (!chosen) {
             message('ChooseCandidate', 'danger');
+            sayAtDecision();
             return;
         }
-        if ((await save()) === 'failed') return;
+        if ((await save()) === 'failed') {
+            sayAtDecision();
+            return;
+        }
         const body = {
             decision: chosen.value ? 'SamePerson' : 'DifferentPerson',
             candidateKey: chosen.value || null,
@@ -636,11 +666,13 @@
                 result(false);
             }
             refused(answer, 'decision');
+            sayAtDecision();
             return;
         }
         delete state.attempts.decision;
         await review();
         message('DecisionSaved', 'success');
+        sayAtDecision();
     };
 
     const decide = async () => {
@@ -725,6 +757,7 @@
     };
 
     const load = async () => {
+        clearDecisionResult();
         if (!state.draftId) {
             await refreshOptions();
             return;
@@ -814,13 +847,34 @@
         else if (target.dataset.action === 'reload' && (await discard())) await load();
     });
 
+    find('[data-review="candidates"]').addEventListener('change', clearDecisionResult);
+
     NAMES.forEach((name) => {
         const changedByHand = () => markField(name, false);
         if (window.jQuery) window.jQuery(input(name)).on('input change', changedByHand);
         else ['input', 'change'].forEach((type) => input(name).addEventListener(type, changedByHand));
     });
 
-    window.DitenDateField?.enhance(form);
+    // The box the reader types in is the one that carries the label.
+    const nameShownBox = (instance) => {
+        const source = instance.input;
+        const shownBox = instance.altInput;
+        shownBox.id = `${source.id}-shown`;
+        const label = form.querySelector(`label[for="${source.id}"]`);
+        if (label) label.htmlFor = shownBox.id;
+    };
+    // A date is shown as the profile and the summary write it; what is sent stays year-month-day.
+    window.DitenDateField?.enhance(form, {
+        altInput: true,
+        altFormat: window.HcmEmployeeUi.dateFieldFormat(),
+        // A phone's own date input would write it its own way.
+        disableMobile: true,
+        // Typed text is in the shown box, so it is judged by the shown writing; the field is guarded once.
+        onReady: [(dates, text, instance) => {
+            window.DitenDateField.guardAgainstSilentMisparse(instance, 'altFormat');
+            nameShownBox(instance);
+        }]
+    });
     if (window.jQuery?.fn?.select2) {
         const select = window.jQuery(input('legalEntityId'));
         select.select2({
