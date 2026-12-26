@@ -135,6 +135,7 @@ public static class PlatformCollections
     public const string InterfaceDiscoveryBatches = "platform_interface_discovery_batches";
     public const string InterfaceDiscoveryDiffItems = "platform_interface_discovery_diff_items";
     public const string JobExecutionLogs = "job_execution_logs";
+    public const string LeaveTypes = "leave_types";
     // MOD-0357 S1 — the one bridge between a meeting and anything else (a task today). See RecordLink.cs.
     public const string MeetingRecordLinks = "meeting_record_links";
     // MOD-0357 S2 — the meeting aggregate's own collections.

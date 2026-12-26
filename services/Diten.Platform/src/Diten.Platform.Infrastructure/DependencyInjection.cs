@@ -399,6 +399,9 @@ public static class DependencyInjection
         // MOD-0280-FU01 T3 — the at-most-once notification marks, and the deep links its e-mails carry.
         services.AddScoped<ITimeEntryNotificationMarkRepository, TimeEntryNotificationMarkRepository>();
         services.AddScoped<Diten.Platform.Application.Features.TimeEntry.Services.ITimeEntryLinks, TimeEntryLinks>();
+        // MOD-0280-FU02 — the leave module's own storage.
+        services.AddScoped<ILeaveTypeRepository, LeaveTypeRepository>();
+        services.AddSingleton<Diten.Platform.Application.Features.Leave.Services.ILeaveWriteConflictDetector, LeaveWriteConflictDetector>();
         // BL-454 — the task e-mail's button address, on the same web origin setting.
         services.AddScoped<Diten.Platform.Application.Features.Tasks.Services.ITaskWebLinks, TaskWebLinks>();
         // MOD-0357 S5 — needs AuthServiceOptions.FrontendBaseUrl for the "Toplantıyı aç" deep link, which is

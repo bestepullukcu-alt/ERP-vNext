@@ -1390,4 +1390,6 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>供应商用户绑定</value>
   </data>
+  <data name="Nav.Module.LEAVE" xml:space="preserve"><value>休假</value></data>
+  <data name="Perm.Entity.TYPES" xml:space="preserve"><value>休假类型</value></data>
 </root>
