@@ -176,7 +176,11 @@ public sealed class TimerService : ITimerService
                 catch (SwitchUnreadableException ex)
                 {
                     _logger.LogWarning(ex.InnerException, "time-entry.timer.switch_unreadable; no timer is started.");
-                    return TimerStartOutcome.Refused(TimeEntryReasonCodes.LocalDayUnavailable);
+                    // An earlier turn of this loop may already have closed the running timer. "Nothing was changed" would
+                    // then be untrue, so the answer is the one that asks to reload and retry.
+                    return TimerStartOutcome.Refused(stopped is null
+                        ? TimeEntryReasonCodes.LocalDayUnavailable
+                        : TimeEntryReasonCodes.TimerConcurrencyConflict);
                 }
 
                 if (pending.Segment?.Id == running.Id && pending.Kind != TimerPendingClose.None)
