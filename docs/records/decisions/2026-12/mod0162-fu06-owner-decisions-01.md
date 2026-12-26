@@ -1,9 +1,9 @@
 ---
 status: kayıt — sahip kararları alındı (Beste, 2026-12-07, 2026-12-25 ve 2026-12-26); bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-07; 2026-12-25 (K-FU06-22, K-FU06-23); 2026-12-26 (K-FU06-24)
+decided: 2026-12-07; 2026-12-25 (K-FU06-22, K-FU06-23); 2026-12-26 (K-FU06-24, K-FU06-25, K-FU06-26)
 module: MOD-0162
 work_packages: MOD-0162-FU06 (Saha temsilcisinin içerik dosyasına erişimi — DOC-2, DOC-1, DOC-6, DOC-3) — taslak paket
-decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası); K-FU06-17, K-FU06-18 (kapalı, beşinci tur — inceleme 7286779b sonrası); K-FU06-19, K-FU06-20 (kapalı, altıncı tur — inceleme b477c9af sonrası) — hepsi 2026-12-07; K-FU06-22, K-FU06-23 (kapalı, yedinci tur — inceleme a19ce1a3 sonrası, 2026-12-25); K-FU06-24 (kapalı, sekizinci tur — inceleme 7e0fff89 sonrası, 2026-12-26)
+decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası); K-FU06-17, K-FU06-18 (kapalı, beşinci tur — inceleme 7286779b sonrası); K-FU06-19, K-FU06-20 (kapalı, altıncı tur — inceleme b477c9af sonrası) — hepsi 2026-12-07; K-FU06-22, K-FU06-23 (kapalı, yedinci tur — inceleme a19ce1a3 sonrası, 2026-12-25); K-FU06-24 (kapalı, sekizinci tur — inceleme 7e0fff89 sonrası, 2026-12-26); K-FU06-25, K-FU06-26 (kapalı, dokuzuncu tur — inceleme 2e763334 sonrası, 2026-12-26)
 ---
 
 # MOD-0162-FU06 — sahip kararları (2026-12-07, 2026-12-25, 2026-12-26)
@@ -125,3 +125,17 @@ satır yüzünden boşalmayabilir. Kararın özü (yazar bir kez kaydeder) deği
 | Kimlik | Soru (bulgu) | Seçenekler | Öneri | Sahip kararı |
 |---|---|---|---|---|
 | K-FU06-24 | Video içeriğe adresle (`Url`) bağlanır; MLR'den sonra adres başka videoya çevrilirse içerik "MLR onaylı" kalıyor (F-8) | (a) `Url` değişimi de eski onayı düşürür; yeni MLR ya da elle teyit gerekir · (b) sınır adıyla kabul edilir | (a) | **(a)** — «düşsün» (soru: «Video adresi değişince eski MLR onayı düşsün mü?», 2026-12-26) |
+
+## Dokuzuncu tur — inceleme 2e763334 sonrası (Beste, 2026-12-26)
+
+> Sahip iki öneriyi kabul etti; karar koordinatör (CT) üzerinden iletildi. Kaynak: `docs/records/reviews/MOD-0162-FU06/2026-12-26-2e763334.md` (F-15, F-20). Kanıtlar
+> `origin/main` 5f2784028'de okundu. Öteki bulgular (F-16…F-19) var olan kararları netleştirir; paketin §18.3'ünde yerleri yazılıdır.
+
+| Kimlik | Soru (bulgu) | Seçenekler | Öneri | Sahip kararı |
+|---|---|---|---|---|
+| K-FU06-25 | Yazar içeriği elle "Doktora gösterilebilir = Evet" yaptı; sonra dosya, sabit sürüm ya da video adresi değişti. Elle verilmiş `yes` kalıyor: eski dosya için verilen teyit yeni dosya için de geçerli görünüyor (F-15) | (a) Update bunlardan birini değiştirirken aynı istekte `yes` açıkça gönderilmemişse saklı `yes` `auto` olur; form yazardan yeniden teyit ister · (b) sınır adıyla kabul edilir ve pakete yazılır | (a) | **(a)** — «soruların önerilerin gibi» (2026-12-26). `no` düşmez |
+| K-FU06-26 | MLR'den sonra serbest metin `FileRef` değişirse ya da boşalırsa yeni revizyonda içerik "MLR onaylı" kalıyor; adım `FileRef`'i saklamıyor (F-20) | (a) adım `FileRef`'i de saklar ve `SameText` ile karşılaştırılır; değişince onay düşer · (b) serbest metin `FileRef` adıyla sınıra eklenir | (a) | **(a)** — «soruların önerilerin gibi» (2026-12-26) |
+
+Not (K-FU06-22 ile ilişki): bu alanı taşımayan eski revizyonlarda davranış değişmez; `FileRef`'in FU06'dan sonraki değişimini
+`FileRefChangedAt` izi düşürür. Not (F-16): canlı yazar kontrolü satır bazında yürür — içerik, kendi sonucu kayda geçmeden
+kaydedilmez; K-FU06-22'nin "toplu kayıttan önce kontrol" koşulu her satır için aynen geçerlidir.

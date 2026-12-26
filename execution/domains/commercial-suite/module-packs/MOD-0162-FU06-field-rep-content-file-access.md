@@ -57,7 +57,8 @@ dependencies:
 > K-FU06-19…K-FU06-20 ("Altıncı tur", inceleme b477c9af sonrası) — hepsi Beste, 2026-12-07 —
 > `docs/records/decisions/2026-12/mod0162-fu06-owner-decisions-01.md`; K-FU06-21 (Beste, 2026-12-09, canlıya alma adımı) —
 > `docs/records/decisions/2026-12/crm-mobile-answers-2026-12-09-owner-decisions.md`. K-FU06-22 (a+) ve K-FU06-23 (a) —
-> **sahip kararı, 2026-12-25** (Beste; §19.2; "Yedinci tur", inceleme a19ce1a3 sonrası). Kod atıfları `origin/main` b30aa12b2'den ölçüldü
+> **sahip kararı, 2026-12-25** (Beste; §19.2; "Yedinci tur", inceleme a19ce1a3 sonrası). K-FU06-24 (a), K-FU06-25 (a) ve
+> K-FU06-26 (a) — **sahip kararı, 2026-12-26** (Beste; §19.3 "Sekizinci tur", §19.4 "Dokuzuncu tur"). Kod atıfları `origin/main` b30aa12b2'den ölçüldü
 > (2026-12-07); inceleme bulgularının (57ac11ff F-1…F-14, 7286779b F-1…F-7) kapanış atıfları `origin/main` abfc43f0f'den
 > ölçüldü (7286779b atıfları 971652cb7'de de aynı — ilgili yollarda fark yok); inceleme b477c9af F-1…F-4 kapanış atıfları
 > `origin/main` 108e6137e'den ölçüldü (incelemenin tabanı 971652cb7 ile aynı satırlar).
@@ -68,6 +69,9 @@ dependencies:
 >
 > **Revizyon (2026-12-26):** inceleme 7e0fff89 F-7…F-14 işlendi (§18.2). F-8 için K-FU06-24 (a) **sahip kararı, 2026-12-26** (§19.3).
 > Ölçüm tabanı `origin/main` 5f2784028.
+>
+> **Revizyon (2026-12-26, ikinci):** inceleme 2e763334 F-15…F-20 işlendi (§18.3). F-15 için K-FU06-25 (a), F-20 için K-FU06-26 (a)
+> **sahip kararı, 2026-12-26** (§19.4). Ölçüm tabanı aynı (`origin/main` 5f2784028).
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -83,7 +87,8 @@ dependencies:
 **Ev kararı.** İş KnowledgeContent'in (MOD-0162-FU02) okuma yüzeyini ve bir alanını genişletir, Platform'la yeni bir iç
 sözleşme kurar ve kendi onay döngüsünü ister (Platform dilimi XMC). FU02 `done`'dır; ona ek değil, ayrı FU. DOC-3'ün MLR
 yarısı FU04'ün yol revizyonlarını okur; FU04'e tek eklemeli yazma vardır: revizyon gönderiminde adım anlık görüntüsüne
-dosya sürümü (K-FU06-5, KARAR) — bu paketin DL-2'sinde; FU04'ün sahibi de Beste.
+dosya sürümü (`FileVersionId` + `FileVersionRecorded`; K-FU06-5), `Url` (K-FU06-24) ve `FileRef` (K-FU06-26) — bu paketin
+DL-2'sinde; FU04'ün sahibi de Beste.
 
 ## 1. Module Summary
 
@@ -133,8 +138,8 @@ sürüm sabitleme; mobil ekip — sözleşme.
 **Kapsam içi (CRM — Beste):**
 - KnowledgeContent'e sabitlenmiş dosya sürümü ve doktora gösterilebilir alanları (§4), yazma komutlarında sabitleme (§3.2).
 - İki CRM okuma ucu, katalog satırına `file`, liste süzgeçleri (§3.2, §4.4).
-- DOC-3 etkin değer hesabı (MLR türetmesi — FU04 revizyonlarını okur, gönderimde adım anlık görüntüsüne dosya sürümü
-  ekler; §4.3).
+- DOC-3 etkin değer hesabı (MLR türetmesi — FU04 revizyonlarını okur, gönderimde adım anlık görüntüsüne dosya sürümü,
+  `Url` ve `FileRef` ekler; §4.3).
 - Okuma görünürlüğü: `crm.knowledge.manage` olmayan çağırana liste ve ayrıntıda yalnız yayımlanmış + geçerli içerik
   (FU06-K7; §4.5); `crm.knowledge.path.read` / `.manage` / `.publish` sahibine ek olarak geçerliliği ileride başlayan
   yayımlanmış içerik (K-FU06-18, K-FU06-19).
@@ -193,19 +198,20 @@ DL-2 — CRM.
 | Liste | `ListKnowledgeContentQuery`'e `ProductIds`, `Page`, `PageSize`, `UpdatedSince`, `FilePinned` (sonda, isteğe bağlı) | §4.4; `FilePinned=false` sabitlenmemiş içeriklerin salt-okunur listesi (K-FU06-1) |
 | Okuma görünürlüğü | `KnowledgeContentVisibility.For(ICallerScope)` (Application, tek kural yeri) — üç katmandan birini döndürür: `All` (yazar), `PublishedNotExpired` (yol anahtarı sahibi — inceleyici, yazar, yayımcı; K-FU06-18, K-FU06-19), `ConsumableNow` (okuyucu); `ListKnowledgeContentHandler` ve `GetKnowledgeContentHandler` kullanır | FU06-K7, K-FU06-18; §4.5. `ICallerScope.HasPermission` (`services/Diten.CrmService/src/Diten.CrmService.Application/Common/ICallerScope.cs:16`) |
 | DTO | `KnowledgeContentDto` sonuna `File`, `HcpFacing`, `HcpFacingSetting`, `HcpFacingSource`; `KnowledgeContentListDto` sonuna `Page`, `PageSize` | eklemeli kuyruk (SCMM-13 / CL-BE-6 emsali) |
-| Komut değişikliği | `CreateKnowledgeContentCommand`, `UpdateKnowledgeContentCommand`, `CreateContentVariantCommand` | `HcpFacingSetting` + `RepinFileVersion` (yalnız Update) eklenir; sabitleme §4.1. `CreateContentVariantCommand` ve `MarkTranslationAssessedCommand`'ı main'de hiçbir API ucu göndermez (yalnız komut, işleyici ve test dosyalarında geçer; ölçüldü abfc43f0f) — bu FU uç açmaz, ikisi işleyici düzeyinde sınanır (F-7; AC-13, AC-20) |
+| Komut değişikliği | `CreateKnowledgeContentCommand`, `UpdateKnowledgeContentCommand`, `CreateContentVariantCommand` | `HcpFacingSetting` + `RepinFileVersion` (yalnız Update) eklenir; sabitleme §4.1; Update'te materyal değişince saklı `yes`'in düşmesi §4.3 (K-FU06-25). `CreateContentVariantCommand` ve `MarkTranslationAssessedCommand`'ı main'de hiçbir API ucu göndermez (yalnız komut, işleyici ve test dosyalarında geçer; ölçüldü abfc43f0f) — bu FU uç açmaz, ikisi işleyici düzeyinde sınanır (F-7; AC-13, AC-20) |
 | Denetim bildirimi | yukarıdaki üçü + `ArchiveKnowledgeContentCommand`, `MarkTranslationAssessedCommand` | `ICentralAuditDeclaration` (§21) |
-| Depo | `IKnowledgePathRevisionRepository.ListReleaseStateStepFilesAsync(tenantId)` | DOC-3 MLR türetmesi; tek sorgu. Süzgeç: `Status = approved` **ve** `ReleaseState` dolu — yayımlanmış (`released`) **ve** yayını geri çekilmiş (`withdrawn`) revizyonların ikisi de döner (F-1; geri çekme revizyonu silmez, `ReleaseState`'i `State = withdrawn`, `At = geri çekme anı` ile değiştirir ve yolu `inactive` yapar — `KnowledgePathReleaseHandlers.cs:570-571`, `:581`). İzdüşüm: `PathId` + `ReleaseState.State` + `ReleaseState.At` + `ReviewRound.SubmittedAt` (gönderim anı; K-FU06-22) + `Snapshot.Steps` içinden `ContentId` + `FileVersionId` + `FileVersionRecorded` + `Url` (K-FU06-24). Kullanım: MLR eşleşmesi (§4.3) yalnız `ReleaseState.State = released` satırları (+ K-FU06-12 yol koşulu); `MlrChangedAt` (§4.4) iki durumu da kullanır (yayın anı ve geri çekme anı). Yöntem adı yalnız "released" kümesini söylemez — küme bilinçli olarak geri çekilenleri de içerir. Yol durumu (K-FU06-12) ve yol durum değişim anı (K-FU06-15) için kiracının yolları tek okumayla alınır — mevcut `IKnowledgePathRepository.ListAsync(tenantId)` (`services/Diten.CrmService/src/Diten.CrmService.Domain/Repositories/IKnowledgePathRepository.cs:16`; kullanılan alanlar `Id`, `PathStatus`, `ArchivedAt`, `UpdatedAt`) — liste başına iki sorgu, satır başına sorgu yok; yol deposuna yeni yöntem gerekmez |
+| Depo | `IKnowledgePathRevisionRepository.ListReleaseStateStepFilesAsync(tenantId)` | DOC-3 MLR türetmesi; tek sorgu. Süzgeç: `Status = approved` **ve** `ReleaseState` dolu — yayımlanmış (`released`) **ve** yayını geri çekilmiş (`withdrawn`) revizyonların ikisi de döner (F-1; geri çekme revizyonu silmez, `ReleaseState`'i `State = withdrawn`, `At = geri çekme anı` ile değiştirir ve yolu `inactive` yapar — `KnowledgePathReleaseHandlers.cs:570-571`, `:581`). İzdüşüm: `PathId` + `ReleaseState.State` + `ReleaseState.At` + `ReviewRound.SubmittedAt` (gönderim anı; K-FU06-22) + `Snapshot.Steps` içinden `ContentId` + `FileVersionId` + `FileVersionRecorded` + `Url` (K-FU06-24) + `FileRef` (K-FU06-26). Kullanım: MLR eşleşmesi (§4.3) yalnız `ReleaseState.State = released` satırları (+ K-FU06-12 yol koşulu); `MlrChangedAt` (§4.4) iki durumu da kullanır (yayın anı ve geri çekme anı). Yöntem adı yalnız "released" kümesini söylemez — küme bilinçli olarak geri çekilenleri de içerir. Yol durumu (K-FU06-12) ve yol durum değişim anı (K-FU06-15) için kiracının yolları tek okumayla alınır — mevcut `IKnowledgePathRepository.ListAsync(tenantId)` (`services/Diten.CrmService/src/Diten.CrmService.Domain/Repositories/IKnowledgePathRepository.cs:16`; kullanılan alanlar `Id`, `PathStatus`, `ArchivedAt`, `UpdatedAt`) — liste başına iki sorgu, satır başına sorgu yok; yol deposuna yeni yöntem gerekmez |
 | İçerik alanı | `KnowledgeContent.FileRefChangedAt` (DateTimeOffset?) — `FileRef`'in bu FU'dan sonraki son değişim anı; yalnız Update yazar, API yanıtında dönmez (§4.1 kural 7) | K-FU06-22 (a+) |
 | İçerik alanı | `KnowledgeContent.UrlChangedAt` (DateTimeOffset?) — `Url`'in bu FU'dan sonraki son değişim anı; aynı yazım kuralı (§4.1 kural 7) | K-FU06-24 (a) — **sahip kararı, 2026-12-26** |
 | Anlık görüntü eki | `KnowledgePathRevisionStep.FileVersionId` (Guid?) + `FileVersionRecorded` (bool) — gönderimde içeriğin `PinnedFile.VersionId`'sinden yazılır (`services/Diten.CrmService/src/Diten.CrmService.Application/Features/Knowledge/Path/Review/KnowledgePathReviewSubmission.cs:71-78`) | K-FU06-5 (KARAR); eklemeli, eski revizyonda alan yok |
 | Anlık görüntü eki | `KnowledgePathRevisionStep.Url` (string?) — gönderimde içeriğin `Url`'inden yazılır; bugün adım `Url` saklamaz (`KnowledgePathRevision.cs:69-83`) | K-FU06-24 (a) — **sahip kararı, 2026-12-26** |
+| Anlık görüntü eki | `KnowledgePathRevisionStep.FileRef` (string?) — gönderimde içeriğin `FileRef`'inden (GUID ya da serbest metin) yazılır; bugün adım `FileRef` saklamaz (aynı satırlar) | K-FU06-26 (a) — **sahip kararı, 2026-12-26** |
 
 ### 3.3 Doktora gösterilebilir alanı
 
 | Tür | Ad | Not |
 |---|---|---|
-| Alan | `KnowledgeContent.HcpFacingSetting` | `auto` / `yes` / `no` (§4.3; K-FU06-4, KARAR) |
+| Alan | `KnowledgeContent.HcpFacingSetting` | `auto` / `yes` / `no` (§4.3; K-FU06-4, KARAR; materyal değişince `yes`'in düşmesi K-FU06-25) |
 | Hesap | `KnowledgeHcpFacing.Evaluate(setting, mlrMatch)` (Application, saf) | tek kural yeri; liste ve ayrıntı aynı fonksiyonu kullanır |
 | Sözleşme | `GET api/crm/knowledge/contract` değerler listesine `hcpFacingSettings` | form seçenekleri koddan değil sözleşmeden |
 
@@ -286,8 +292,8 @@ iç uç aynı alanları + `versionStatus` + `documentStatus` döner. Ölçüleme
    `SameText`, `KnowledgeContentCommandHandlers.cs:506`, `:509-510`; boştan dolmak ve boşalmak dahil)
    `KnowledgeContent.FileRefChangedAt = now` yazılır ve bir daha silinmez — değer eski belgeye geri alınsa da. Create,
    ilk sabitleme, `RepinFileVersion` ve öteki alanların değişimi bu alana dokunmaz. Alan `PinnedFile`'da değil içeriktedir:
-   `FileRef` önce boşaltılıp sonra başka belgeyle doldurulursa iz kaybolmasın. Tek kullanım yeri §4.3 eski revizyon
-   maddesi (AC-40, S-52). `FileRef`'i var olan kayıtta değiştiren tek kod Update'tir (aynı dosya `:457`; ölçüldü b0b6c0e02).
+   `FileRef` önce boşaltılıp sonra başka belgeyle doldurulursa iz kaybolmasın. İzin tek kullanım yeri §4.3 eski revizyon
+   maddesidir (AC-40, S-52); aynı `SameText` ölçütünü §4.3'teki elle `yes` kuralı da kullanır (K-FU06-25). `FileRef`'i var olan kayıtta değiştiren tek kod Update'tir (aynı dosya `:457`; ölçüldü b0b6c0e02).
    **`Url` için aynı iz (K-FU06-24 (a) — sahip kararı, 2026-12-26):** Update `Url`'i değiştirirse `KnowledgeContent.UrlChangedAt = now`
    yazılır; ölçüt, silinmeme ve dokunmayan işlemler `FileRefChangedAt` ile aynıdır (AC-42, S-54).
 
@@ -330,6 +336,19 @@ kural pakette yazılır ve incelemede sahibe teyit ettirilir." Teyit: K-FU06-4 v
 | `auto` | evet | `true` | `mlr` |
 | `auto` | hayır | `false` | `none` |
 
+**Elle `yes` ve değişen materyal — K-FU06-25 (a), sahip kararı, 2026-12-26 (inceleme 2e763334 F-15):** elle teyit, verildiği
+materyal içindir. Update materyali değiştirir ve aynı istekte `yes` açıkça gönderilmezse saklı `yes` `auto` olarak yazılır;
+etkin değer yukarıdaki tabloyla hesaplanır (AC-43, S-56).
+- **Değişiklik ölçütü** (yazımdan önce, saklı kayda göre): `FileRef` ya da `Url` değişti — §4.1 kural 7'deki `SameText`,
+  boştan dolmak ve boşalmak dahil — ya da dolu `PinnedFile.VersionId` başka bir sürüme taşındı (§4.1 kural 6'daki ölçüt).
+  İlk sabitleme (`FileRef` aynı), aynı sürüme yeniden sabitleme ve öteki alanların değişimi `yes`'i düşürmez.
+- **Yeniden teyit:** aynı istekte açıkça gönderilen `yes` kalır. Sunucu bilinçli teyidi, saklı değeri kendiliğinden geri
+  yollayan istemciden ayıramaz; bu yüzden form saklı `yes`'i kendiliğinden göndermez (§11.1, AC-21, S-58).
+- **`no` düşmez:** materyal değişse de `no` kalır; `auto`'ya yalnız yazar döndürür (§18 "Yazar" maddesi, F-17).
+- **"Gönderilmezse korunur" kuralıyla ilişkisi (F-11; §12, AC-17, S-53):** genel kural odur; bu kural onun tek istisnasıdır ve
+  yalnız saklı `yes` ile materyali değiştiren Update'te işler.
+- Eski dosyaya ya da adrese geri dönmek `yes`'i geri getirmez (değer `auto` olarak saklanmıştır).
+
 **"MLR eşleşmesi" tanımı (ölçülen modelle):** içeriğin `Id`'si, `Status = approved`
 (`services/Diten.CrmService/src/Diten.CrmService.Domain/Entities/KnowledgePathRevision.cs:223-229`) ve
 `ReleaseState.State = released` olan (`withdrawn` değil, `KnowledgePathRevision.cs:184-196`; §3.2 depo yöntemi `withdrawn`
@@ -345,11 +364,19 @@ Yalnız revizyona bakmak pasif ya da arşivlenmiş yolun eski onayını `mlr` sa
 
 **Dosya sürümü eşleşmesi — K-FU06-5, KARAR (b):** revizyon adımı bugün içeriğin `ContentVersion` metnini saklar, dosya
 sürümünü saklamaz. Bu FU'dan sonra gönderilen her revizyonda adım anlık görüntüsü `FileVersionId` = içeriğin o anki
-`PinnedFile?.VersionId` ve `FileVersionRecorded = true` taşır. Eşleşme kuralı:
-- `FileVersionRecorded = true` → yalnız `adım.FileVersionId == içerik.PinnedFile?.VersionId` ise eşleşir. İki taraf da
-  `null` iken yalnız `FileRef` GUID **değilse** eşleşir (dosyasız onay, dosyasız içerik); `FileRef` GUID ve `PinnedFile`
-  yoksa eşleşmez — bağlı belge var ama hangi sürümün onaylandığı bilinmiyor, dosya da sunulmuyor (F-14). MLR'den sonra dosya değişirse ya da yeniden sabitlenirse eşleşme düşer —
-  yeniden MLR gerekir.
+`PinnedFile?.VersionId`, `FileVersionRecorded = true`, içeriğin o anki `Url`'i (K-FU06-24) ve `FileRef`'i (K-FU06-26) taşır.
+Bu dört alan aynı dilimde (DL-2) gelir; `FileVersionRecorded = true` olup `Url` ya da `FileRef`'i kaydedilmemiş revizyon
+oluşmaz — boş değer, içerikte de boş olduğunu söyler. Eşleşme kuralı:
+- `FileVersionRecorded = true` → üç koşul birden gerekir:
+  - `adım.FileVersionId == içerik.PinnedFile?.VersionId`. İki taraf da `null` iken yalnız `FileRef` GUID **değilse** eşleşir;
+    `FileRef` GUID ve `PinnedFile` yoksa eşleşmez — bağlı belge var ama hangi sürümün onaylandığı bilinmiyor, dosya da
+    sunulmuyor (F-14).
+  - `adım.FileRef` ile `içerik.FileRef` aynıdır (`SameText`; ikisi de boşsa aynıdır) — K-FU06-26 (a), sahip kararı,
+    2026-12-26 (inceleme 2e763334 F-20). Böylece serbest metin `FileRef` başka metne çevrilince ya da boşaltılınca, sabitsiz
+    GUID ile gönderilmiş içerikte `FileRef` boşaltılınca ya da serbest metne çevrilince de eşleşme düşer.
+  - `adım.Url` ile `içerik.Url` aynıdır (`SameText`; aşağıda, K-FU06-24).
+
+  MLR'den sonra dosya değişirse ya da yeniden sabitlenirse eşleşme düşer — yeniden MLR gerekir.
 - `FileVersionRecorded = false` (bu FU'dan önceki revizyonlar; alan yok) — **K-FU06-22 (a+), sahip kararı,
   2026-12-25:** `ContentId` tek başına yetmez; MLR'den sonra dosya değişirse yeni dosya onaylı görünmesin. İlk uyan kural:
   - `UrlChangedAt` dolu → eşleşmez (K-FU06-24 (a) — **sahip kararı, 2026-12-26**).
@@ -360,6 +387,9 @@ sürümünü saklamaz. Bu FU'dan sonra gönderilen her revizyonda adım anlık g
     sonra üstteki satır uygulanır.
   - `FileRef` boş ya da serbest metin (ve değişmemiş) → `ContentId` ile eşleşir (sunulan dosya yok).
 
+  Bu revizyonların adımında `FileRef` ve `Url` alanı yoktur; ikisi karşılaştırılmaz ve boş alan "farklı" sayılmaz. Serbest
+  metin `FileRef`'in DL-2'den sonraki değişimini de `FileRefChangedAt` satırı düşürür (K-FU06-26; AC-40).
+
   Ölçüldü: gönderim anı revizyonda zaten saklı (`KnowledgePathReviewHandlers.cs:162-178`,
   `services/Diten.CrmService/src/Diten.CrmService.Domain/Entities/ClaimCountryVersion.cs:87`); Platform yeni sürümü yüklerken
   `UploadedAt`'i yazar ve onu güncel yapar (`ControlledDocumentService.cs:539-549`), bu yüzden gönderimden önce yüklenmiş
@@ -368,14 +398,18 @@ sürümünü saklamaz. Bu FU'dan sonra gönderilen her revizyonda adım anlık g
   **Açık sınır:** `FileRef`'in MLR gönderimi ile DL-2'nin canlıya çıkışı arasında değişmiş olması izsizdir —
   `FileRefChangedAt` o gün yoktu, revizyon adımı belge kimliğini saklamıyor. Yeni belge gönderimden önce yüklenmişse içerik
   `mlr` görünür; kod bunu ayırt edemez. Aynı sınır `Url` için de geçerlidir. Kapanış, canlıya çıkışta bir kez yapılan
-  yazar kontrolüdür (§18, AC-41).
+  yazar kontrolüdür (§18, AC-41). O kontrolün listesi GUID `FileRef`'li ve `Url`'li satırları kapsar; yalnız serbest metin
+  `FileRef`'li satırlar listede yoktur (dosyaları CRM'den sunulmaz) — bu kalıntı §20'de adıyla durur.
 
-**`Url` ile bağlı materyal — K-FU06-24 (a), **sahip kararı, 2026-12-26** (inceleme 7e0fff89 F-8):** video CRM indirme ucundan gelmez, içeriğe
-`url` ile bağlanır (§11.4); yalnız dosya sürümüne bakan eşleşme, MLR'den sonra başka videoya çevrilen içeriği onaylı
-gösterirdi. Bu yüzden `FileVersionRecorded = true` revizyonda yukarıdaki koşula ek olarak `adım.Url` ile `içerik.Url` aynı
-olmalıdır (ölçüt `SameText`; ikisi de boşsa aynıdır); eski revizyonda iz `UrlChangedAt`'tir. **Adıyla sınır:** aynı
-adresin arkasındaki dosya dış serviste değiştirilirse sistem bunu göremez. `ContentBodyRef` ve `ContentAssetRef` serbest
-metin işaretçilerdir, bu FU onları dosya olarak sunmaz ve eşleşmeye katılmaz.
+**`Url` ile bağlı materyal — K-FU06-24 (a), sahip kararı, 2026-12-26 (inceleme 7e0fff89 F-8):** video CRM indirme ucundan
+gelmez, içeriğe `url` ile bağlanır (§11.4); yalnız dosya sürümüne bakan eşleşme, MLR'den sonra başka videoya çevrilen içeriği
+onaylı gösterirdi. Bu yüzden `FileVersionRecorded = true` revizyonda `adım.Url` ile `içerik.Url` de aynı olmalıdır (ölçüt
+`SameText`; ikisi de boşsa aynıdır); eski revizyonda iz `UrlChangedAt`'tir.
+
+**Adıyla sınırlar (MLR eşleşmesi ve elle `yes` için; §20'de de yazılı):**
+- Aynı adresin arkasındaki dosya dış serviste değiştirilirse sistem bunu göremez; `mlr` ve elle `yes` düşmez.
+- `ContentBodyRef` ve `ContentAssetRef` dışarıdadır: serbest metin işaretçilerdir, bu FU onları dosya olarak sunmaz; değişmeleri
+  ne eşleşmeyi ne elle `yes`'i düşürür.
 
 **Bugünkü mobil davranış (bilgi):** mobil gösterilebilirliği içerik türünden çıkarıyor (presentation, brochure,
 clinical-summary, video, pdf, assembled-presentation). K-FU06-4 kararı: sunucu bu sezgiyi kullanmaz; mobil `hcpFacing`
@@ -490,8 +524,8 @@ değildir — onlar için yan etki K-FU06-9'daki gibi kabul edildi.
 
 **DL-2 (CRM):**
 - Api: `services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/CRM/KnowledgeContentFilesController.cs` (yeni), `KnowledgeContentsController.cs` (yalnız liste parametreleri), `Models/CRM/KnowledgeRequests.cs` (iki alan).
-- Application: `services/Diten.CrmService/src/Diten.CrmService.Application/Features/Knowledge/` — `Content/**` (sorgular, komut alanları, sabitleme, `Handlers/KnowledgeContentQueryHandlers.cs` görünürlük kuralı — FU06-K7, K-FU06-18, K-FU06-19), `KnowledgeDtos.cs`, `KnowledgeMapper.cs`, `Contract/KnowledgeContract.cs`, yeni `KnowledgeHcpFacing.cs`, yeni `Content/KnowledgeContentVisibility.cs`, `Path/Review/KnowledgePathReviewSubmission.cs` (yalnız adım anlık görüntüsüne dosya sürümü — K-FU06-5).
-- Domain: `services/Diten.CrmService/src/Diten.CrmService.Domain/Entities/KnowledgeContent.cs` (dört alan — `PinnedFile`, `HcpFacingSetting`, `FileRefChangedAt`, `UrlChangedAt` (K-FU06-24) — + gömülü sınıf + yorum düzeltmesi), `Entities/KnowledgePathRevision.cs` (`KnowledgePathRevisionStep`'e üç eklemeli alan; üçüncüsü `Url`, K-FU06-24), `Repositories/IKnowledgePathRevisionRepository.cs` (bir yöntem: `ListReleaseStateStepFilesAsync`, §3.2).
+- Application: `services/Diten.CrmService/src/Diten.CrmService.Application/Features/Knowledge/` — `Content/**` (sorgular, komut alanları, sabitleme, `Handlers/KnowledgeContentQueryHandlers.cs` görünürlük kuralı — FU06-K7, K-FU06-18, K-FU06-19), `KnowledgeDtos.cs`, `KnowledgeMapper.cs`, `Contract/KnowledgeContract.cs`, yeni `KnowledgeHcpFacing.cs`, yeni `Content/KnowledgeContentVisibility.cs`, `Path/Review/KnowledgePathReviewSubmission.cs` (yalnız adım anlık görüntüsüne dosya sürümü, `Url` ve `FileRef` — K-FU06-5, K-FU06-24, K-FU06-26).
+- Domain: `services/Diten.CrmService/src/Diten.CrmService.Domain/Entities/KnowledgeContent.cs` (dört alan — `PinnedFile`, `HcpFacingSetting`, `FileRefChangedAt`, `UrlChangedAt` (K-FU06-24) — + gömülü sınıf + yorum düzeltmesi), `Entities/KnowledgePathRevision.cs` (`KnowledgePathRevisionStep`'e dört eklemeli alan: `FileVersionId`, `FileVersionRecorded`, `Url` — K-FU06-24, `FileRef` — K-FU06-26), `Repositories/IKnowledgePathRevisionRepository.cs` (bir yöntem: `ListReleaseStateStepFilesAsync`, §3.2).
 - Persistence ve Infrastructure: `services/Diten.CrmService/src/Diten.CrmService.Persistence/` (class-map, revizyon depo yöntemi + gerekirse indeks); `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/Knowledge/` (iki adaptör), `DependencyInjection.cs`.
 - K-11 yerleşim kuralının FU06'nın iki eylemine genişlemesi (K-FU06-14, KARAR (a); XMC-001 — MOD-0149 dosyaları, yalnız aşağıdaki satırlar):
   - `services/Diten.CrmService/src/Diten.CrmService.Api/Filters/RequireTokenTenantAttribute.cs` — **yalnız XML yorumu** (bugün `:13-16` yalnız MOD-0149 U-1 / U-3 / U-4'ü anar): izinli eylemlere `KnowledgeContentFilesController`'ın iki eylemi eklenir; "öteki uçlar BL-324" cümlesi kalır; öznitelik kodu değişmez.
@@ -516,7 +550,8 @@ değildir — onlar için yan etki K-FU06-9'daki gibi kabul edildi.
   `IContentStorageGateway` ve uygulaması, `InternalDocumentRepository*` (PLT-W6-DOC).
 - `services/Diten.AuthService/**` (rol yetkisi CFG adımı, kod değil).
 - FU04 / KP-2 / KP-3 kodu (`Features/Knowledge/Path/**`) — §5'teki iki dokunuş (gönderimde adım anlık görüntüsüne dosya
-  sürümü, revizyon depo okuma yöntemi) DIŞINDA değişmez; MLR turu, yayın, geri çekme kuralları aynen kalır (K-FU06-5).
+  sürümü, `Url` ve `FileRef`; revizyon depo okuma yöntemi) DIŞINDA değişmez; MLR turu, yayın, geri çekme kuralları aynen kalır
+  (K-FU06-5, K-FU06-24, K-FU06-26).
 - Web Knowledge liste ekranı: `Views/CRM/Knowledge/Index.cshtml`, `_DataTable.cshtml`, `_Filter.cshtml`,
   `wwwroot/assets/js/CRM/Knowledge/index.js` (K-FU06-7, KARAR: eklenmez; K-FU06-16: liste küçük görseli güncel sürümde kalır).
 - `wwwroot/assets/js/CRM/KnowledgePaths/form.js` (K-FU06-16, KARAR (a): yol formu önizlemesi güncel sürümde kalır).
@@ -532,7 +567,7 @@ değildir — onlar için yan etki K-FU06-9'daki gibi kabul edildi.
 | CRM `PlatformService:BaseUrl` + iç anahtar ayarı | DL-2 istemcisi | var (`PlatformPreOrderDocumentStore.cs:34-40` kullanıyor) |
 | CRM merkezi denetim iletici (`crm-merkezi-iletim`, yol b) | AUD-001 | var — defterin `## İzler` tablosunda kabul edilmiş iz (`tests/architecture/audit-ledger/Diten.CrmService.md:18`) |
 | KnowledgePath MLR turu + yayın (WP-KP-2 / KP-3) | DOC-3 türetmesi | var (main) |
-| `crm.knowledge.read` saha rolünde (`CrmUser`) | DOC-2 kabul ölçütü | **CFG adımı** (FU06-K5); bugün yalnız yerel 97c5 Admin tohumunda (`services/Diten.AuthService/src/Diten.AuthService.Persistence/Seed/DataSeeder.cs:1508`) |
+| `crm.knowledge.read` saha rolünde (`CrmUser`) | DOC-2 kabul ölçütü | **CFG adımı** (FU06-K5; canlıda AC-41'den sonra, §19); bugün yalnız yerel 97c5 Admin tohumunda (`services/Diten.AuthService/src/Diten.AuthService.Persistence/Seed/DataSeeder.cs:1508`) |
 | Gateway `/api/crm/knowledge/{everything}` GET | iki yeni uç | var (`gateway/Diten.ApiGateway/ocelot.json:4143-4160`); Range / 206 geçişi ölçülmedi (§15) |
 
 ## 8. Runtime Constraints
@@ -594,6 +629,10 @@ silme yok); liste dosyalarına dokunulmadığı için BL-440 protokolü işlemez
   yeniyse "Belgenin daha yeni bir sürümü var (v{m})" bilgi rozeti.
 - Kutu: "Kaydederken belgenin güncel sürümünü kullan" (`RepinFileVersion`) — K-FU06-8, KARAR; yazar bilerek seçer, varsayılan
   işaretsiz.
+- **Yeniden teyit (K-FU06-25):** form `HcpFacingSetting`'i yalnız yazar bu açılışta seçim yaptıysa gönderir; yapmadıysa alan boş
+  gider ve sunucu kuralı işler (§4.3). `Edit`'te seçim `Evet` iken yazar belgeyi ya da adresi değiştirir veya "güncel sürümü
+  kullan" kutusunu işaretlerse form seçimi boşaltır ve yeniden teyit uyarısını gösterir (`HcpFacingReconfirm`). `Evet` ancak
+  yeniden seçilince gönderilir; boş bırakılırsa ve materyal gerçekten değiştiyse değer `Otomatik` olur.
 - `form_field_count: 25` = bugünkü 23 alan (ölçüldü: `_Form.cshtml`'de 23 farklı `asp-for`) + 2.
 - "?" yardım metni: Knowledge formu için yardım yok (borç defterinde); bu FU'nun yeni alanı için `title` ipucu 7 dilde.
 
@@ -615,7 +654,7 @@ silme yok); liste dosyalarına dokunulmadığı için BL-440 protokolü işlemez
 
 Kiracı modülü → 7 dil (en, tr, fr, es, zh, ar, ru); `KnowledgeIndex.*.resx`.
 - Anahtarlar: `HcpFacing`, `HcpFacingHint`, `HcpFacingAuto`, `HcpFacingYes`, `HcpFacingNo`, `HcpFacingSourceManual`,
-  `HcpFacingSourceMlr`, `HcpFacingSourceNone`, `PinnedFileVersion`, `NewerDocumentVersionAvailable`, `RepinFileVersion`,
+  `HcpFacingSourceMlr`, `HcpFacingSourceNone`, `HcpFacingReconfirm` (K-FU06-25), `PinnedFileVersion`, `NewerDocumentVersionAvailable`, `RepinFileVersion`,
   `FileVersionNotPinned`, `FileDocumentNotFound`, `FileDownloadNotPermitted` (K-FU06-11), `FileDependencyUnavailable`.
 - CRM hata kodları (`knowledge_file_*`) Web'de bu anahtarlara eşlenir; çevrilmemiş ham kod görünmez.
 - Yeni izin anahtarı yok → `Perm.Entity` satırı yok.
@@ -679,7 +718,7 @@ Mobil ekibe yazılı iletilecek sözleşme (DL-2 kabulünden sonra; metni bu bö
 | Platform sürüm durumu | K-FU06-3, KARAR (a): `Active` ve `Superseded` sunulur; `Draft` sürüm (`DocumentVersionStatus` `Draft` değerini de taşır, `services/Diten.Platform/src/Diten.Platform.Domain/Enums/DocumentManagement/ControlledDocumentEnums.cs:20-26`; F-12), `Archived` sürüm, arşivli ya da silinmiş belge sunulmaz — sunulan küme açık liste (`Active`, `Superseded`); bilinmeyen değer de 404. Not: üretim kodu bugün sürüme yalnız `Active` ve `Superseded` atar (ölçüldü abfc43f0f: `ControlledDocumentService.cs:154`, `:398`, `:541`; `services/Diten.Platform/src/Diten.Platform.Infrastructure/Persistence/Repositories/DocumentManagementControlledDocumentsRepositories.cs:123`) — `Draft` ve `Archived` kolları tohum veriyle sınanır (AC-19) | 404 `knowledge_file_unavailable` |
 | bütünlük | Platform bilgisindeki `checksum` = `PinnedFile.Checksum` ve `versionId` / `documentId` eşleşir | 502 `knowledge_file_integrity_mismatch`; bayt gönderilmez |
 | `Range` | tek aralık; geçersiz → 416 | 416 `Content-Range: bytes */{byteSize}` |
-| `HcpFacingSetting` (yazma) | ∈ {`auto`, `yes`, `no`}. Alan gönderilmezse ya da boşsa: Create ve Variant'ta `auto`; Update'te **saklı değer korunur** (`ClaimRefs` ile aynı kural, `KnowledgeContentCommandHandlers.cs:401-408`; F-11). Otomatiğe dönmek için `auto` açıkça gönderilir | 400 `knowledge_hcp_facing_invalid` |
+| `HcpFacingSetting` (yazma) | ∈ {`auto`, `yes`, `no`}. Alan gönderilmezse ya da boşsa: Create ve Variant'ta `auto`; Update'te **saklı değer korunur** (`ClaimRefs` ile aynı kural, `KnowledgeContentCommandHandlers.cs:401-408`; F-11) — tek istisna: Update `FileRef`'i, `Url`'i ya da sabit sürümü değiştiriyorsa saklı `yes` `auto` olur (K-FU06-25, §4.3). Otomatiğe dönmek için `auto` açıkça gönderilir | 400 `knowledge_hcp_facing_invalid` |
 | `RepinFileVersion` (Update) | bool; `FileRef` GUID değilse yok sayılır | — |
 | `FileRef` (yazma) | GUID ise yazarın token'ıyla çözülür; yazarın görme **ve** indirme hakkı ispatlanır (K-FU06-11); indirme yoklaması kapalı eşleme: 200 hak var, 403, 404, 5xx / zaman aşımı / eşlenmemiş kod (§4.1 kural 2; F-5) | 403 → 400 `knowledge_file_download_not_permitted`; 404 (görme ya da yoklama) → 400 `knowledge_file_document_not_found`; 5xx / zaman aşımı / eşlenmemiş kod → 503 `knowledge_file_dependency_unavailable`; kayıt yazılmaz |
 | `If-Range` (indirme) | CRM sabit özetle karşılaştırır (F-13) | uyuşmazlık hata değildir: `Range` iletilmez, 200 tam gövde |
@@ -714,7 +753,10 @@ Mobil ekibe yazılı iletilecek sözleşme (DL-2 kabulünden sonra; metni bu bö
 | Eski revizyonla MLR'den geçmiş içerik, gönderimden sonra yüklenmiş sürüme sabitlenir | kayıt başarılı; `hcpFacing: false, source: none` (K-FU06-22) |
 | Eski revizyonla MLR'den geçmiş içeriğin `FileRef`'i, gönderimden önce yüklenmiş başka bir belgeye çevrilir | kayıt başarılı; `hcpFacing: false, source: none` (`FileRefChangedAt` dolu; K-FU06-22) |
 | MLR'den geçmiş içeriğin `Url`'i değişir | kayıt başarılı; `hcpFacing: false, source: none` (K-FU06-24 — **sahip kararı, 2026-12-26**) |
-| Eski istemci `HcpFacingSetting` göndermeden günceller | saklı değer (`no` dahil) kalır |
+| MLR'den geçmiş içeriğin serbest metin `FileRef`'i değişir ya da boşalır | kayıt başarılı; `hcpFacing: false, source: none` (K-FU06-26) |
+| Eski istemci `HcpFacingSetting` göndermeden günceller; materyal değişmez | saklı değer (`yes` ve `no`) kalır (F-11) |
+| Saklı `yes` varken `FileRef`, `Url` ya da sabit sürüm değişir, `HcpFacingSetting` gönderilmez | kayıt başarılı; saklı değer `auto`, MLR eşleşmesi yoksa `hcpFacing: false, source: none` (K-FU06-25) |
+| Aynı değişiklikte `yes` açıkça gönderilir / saklı değer `no` | `true, manual` / `no` kalır (K-FU06-25) |
 | Kaynak içerik `RepinFileVersion` ile yeni sürüme taşınır | arşivsiz çeviriler `needs_assessment`; ilk sabitlemede değişmez (K-FU06-23) |
 | Eşzamanlılık (içerik kaydı) | mevcut 409 `knowledge_content_concurrency_conflict` (`KnowledgeReasonCodes`) |
 | Okuyucu (`crm.knowledge.manage` yok) katalog ister; kiracıda taslak / incelemede / onaylı / pasif / arşiv / süresi geçmiş / henüz geçerli olmayan satırlar var | yalnız tüketilebilir satırlar; ötekiler listede yok, `total`'a sayılmaz — her durum ayrı test (FU06-K7) |
@@ -777,21 +819,21 @@ Karar: Gateway değişikliği **gereksiz** (ölçüme bağlı tek koşulla).
 - [ ] AC-14 (zorunlu) — Sabit sürümü olmayan eski kayıt katalogda `file: null`, indirmede 404 `knowledge_file_version_not_pinned` verir; yazar bir kez kaydedince sabitlenir ve indirilebilir olur; yazar `GET api/crm/knowledge/contents?filePinned=false` ile bu satırları listeler (salt okuma; toplu sabitleme komutu yok) (K-FU06-1, KARAR (a)).
 - [ ] AC-15 (zorunlu) — Katalog satırında `file` nesnesi `PinnedFile`'dan dolar (`documentId, versionId, versionNumber, fileName, mediaType, byteSize, checksum, checksumAlgorithm, uploadedAt`); belgesiz, serbest metinli ve sabitsiz satırda `null`; N satırlık liste isteği Platform'a **sıfır** çağrı yapar (çağrı sayan sahte istemciyle test).
 - [ ] AC-16 (zorunlu) — Liste süzgeçleri eklemeli: yeni parametresiz istek **yazar token'ıyla (`crm.knowledge.manage`)** bugünkü yanıtla aynı satırları, sırayı ve `total`'ı verir (eski sorgu anlık görüntü testi; öteki token'larda görünürlük kuralı satırları daraltır — AC-28, AC-35; F-7); `productIds` `productId` ile birleşim; `page`+`pageSize` ile `total` süzülmüş toplamdır ve sayfalar örtüşmez; `updatedSince` yalnız o andan sonra oluşturulan / güncellenen / arşivlenen ya da MLR durumu değişen (AC-34) satırları verir (yazar için; okuyucu için AC-28); sayfa sırası AC-33; geçersiz değerler 400.
-- [ ] AC-17 (zorunlu) — Doktora gösterilebilir (K-FU06-4, KARAR (a); içerik türü sezgisi yok): `yes` → `hcpFacing: true, source: manual`; `no` → `false, manual` (içerik MLR'den geçmiş yolda olsa bile); `auto` + `approved` ve `released` revizyonda adım → `true, mlr`; `auto` + yayını geri çekilmiş (`withdrawn`) ya da onaylanmamış revizyon → `false, none`; `auto` + `approved` ve `released` revizyon ama yolu bugün `inactive` (yeni sürüm yayımlandı) → `false, none`; yolu arşivlenmiş → `false, none` (K-FU06-12, KARAR (a); her biri ayrı test); alanı olmayan eski belge `auto` okunur. Saklı `no` ya da `yes` varken `HcpFacingSetting` göndermeyen Update değeri değiştirmez; açıkça gönderilen `auto` değiştirir (F-11, S-53). Liste MLR kümesini tek depo sorgusuyla hesaplar. Dosya sürümü eşleşmesi (K-FU06-5, KARAR (b)) AC-31'dedir.
+- [ ] AC-17 (zorunlu) — Doktora gösterilebilir (K-FU06-4, KARAR (a); içerik türü sezgisi yok): `yes` → `hcpFacing: true, source: manual`; `no` → `false, manual` (içerik MLR'den geçmiş yolda olsa bile); `auto` + `approved` ve `released` revizyonda adım → `true, mlr`; `auto` + yayını geri çekilmiş (`withdrawn`) ya da onaylanmamış revizyon → `false, none`; `auto` + `approved` ve `released` revizyon ama yolu bugün `inactive` (yeni sürüm yayımlandı) → `false, none`; yolu arşivlenmiş → `false, none` (K-FU06-12, KARAR (a); her biri ayrı test); alanı olmayan eski belge `auto` okunur. `HcpFacingSetting` göndermeyen Update saklı `no`'yu hiç, saklı `yes`'i ise materyal (`FileRef`, `Url`, sabit sürüm) değişmiyorsa değiştirmez; açıkça gönderilen `auto` değiştirir (F-11, S-53); materyal değişince `yes`'in düşmesi AC-43'tedir (K-FU06-25). Liste MLR kümesini tek depo sorgusuyla hesaplar. Dosya sürümü eşleşmesi (K-FU06-5, KARAR (b)) AC-31'dedir.
 - [ ] AC-18 (zorunlu) — Bütünlük: Platform bilgisindeki `checksum` sabitlenmiş özetle uyuşmazsa 502 `knowledge_file_integrity_mismatch` ve hiç bayt gönderilmez.
 - [ ] AC-19 (zorunlu) — QMS durumu (K-FU06-3, KARAR (a)): sabit sürüm `Superseded` iken sunulur; `Draft` sürüm, `Archived` sürüm, arşivli ya da silinmiş belge → 404 `knowledge_file_unavailable`. Üretim kodu sürüme `Draft` / `Archived` atamadığı için bu iki kol test verisi tohumlanarak kurulur (F-12); her durum ayrı test.
 - [ ] AC-20 (zorunlu) — Denetim: `CreateKnowledgeContentCommand`, `UpdateKnowledgeContentCommand`, `ArchiveKnowledgeContentCommand`, `CreateContentVariantCommand`, `MarkTranslationAssessedCommand` `ICentralAuditDeclaration` taşır; `CreateContentVariantCommand` ve `MarkTranslationAssessedCommand`'ın API ucu olmadığı için bu ikisi MediatR hattı (`CentralAuditBehavior` dahil) üzerinden işleyici düzeyinde sınanır (F-7); her başarılı komut `central_audit_outbox`'a kategori `Crm`, kaynak modül `CRM` ile tek kayıt yazar; beşi `tests/architecture/audit-ledger/Diten.CrmService.md` `## Bilinen borç`'tan çıkar, `AuditTrailStandardTests`'teki CRM `Debt` sayısı beş azalır (§5) ve test yeşil; bilgi ve indirme uçları denetim kaydı yazmaz (DOC-7).
-- [ ] AC-21 (zorunlu) — İçerik formu (`Edit` ve `Create`): "Doktora gösterilebilir" seçimi (Otomatik / Evet / Hayır) "İçerik işaretçileri" bölümünde çizilir, kaydedilen değer yeniden açınca aynı gelir; sabitlenmiş sürüm satırı ve "güncel sürümü kullan" kutusu çizilir; seçenekler sözleşmeden gelir (Web testinde sabit liste yok).
+- [ ] AC-21 (zorunlu) — İçerik formu (`Edit` ve `Create`): "Doktora gösterilebilir" seçimi (Otomatik / Evet / Hayır) "İçerik işaretçileri" bölümünde çizilir, kaydedilen değer yeniden açınca aynı gelir; sabitlenmiş sürüm satırı ve "güncel sürümü kullan" kutusu çizilir; seçenekler sözleşmeden gelir (Web testinde sabit liste yok). Yeniden teyit (K-FU06-25, §11.1): `Edit`'te `Evet` seçiliyken belge ya da adres değişince ya da kutu işaretlenince seçim boşalır ve uyarı çizilir (üçü ayrı test); yeniden seçilmeyen `Evet` gönderilmez; yazarın dokunmadığı alan boş gider.
 - [ ] AC-22 (zorunlu) — Ayrıntı sayfası etkin değeri, kaynağını ve sabitlenmiş sürümü gösterir; önizleme sabitlenmiş sürümü açar (belgeye yeni sürüm yüklendikten sonra önizleme baytları değişmez). `versionId`'siz `document-preview` çağrısı bugünkü gibi güncel sürümü açar; liste küçük görseli ve yol formu önizlemesi güncel sürümde kalır, `wwwroot/assets/js/CRM/Knowledge/index.js` ve `wwwroot/assets/js/CRM/KnowledgePaths/form.js` diff'siz (K-FU06-16, KARAR (a)).
 - [ ] AC-23 (zorunlu) — Gateway üzerinden (5000) temsilci token'ıyla: katalog 200, indirme 200, `Range` ile 206 + `Content-Range`, `If-None-Match` ile 304 (E4 betiği). Başlık düşerse madde karşılanmamıştır ve integration-agent görevi açılır. Aynı E4 adımında sabitleme yoklaması (§4.1 kural 2) büyük bir dosyayla Gateway üzerinden koşulur: CRM başlıktan sonra bağlantıyı kapatınca Gateway'in Platform'dan gövde çekmeyi bırakıp bırakmadığı (Platform tarafında okunan bayt ya da bağlantı süresi) ölçülür ve kanıta yazılır; gövdeyi sonuna kadar çekiyorsa sonuç sahibe ve integration-agent'a bildirilir (F-5).
 - [ ] AC-24 (zorunlu) — Yeni kullanıcı metinleri 7 dilde (en, tr, fr, es, zh, ar, ru) `KnowledgeIndex.*.resx`'te; resx eşlik testi yeşil; `knowledge_file_*` kodları Web'de çevrilmiş metne eşlenir.
 - [ ] AC-25 (zorunlu) — `Create.cshtml`, `Edit.cshtml`, `Details.cshtml` `Layout = "_LayoutTenantShell"` taşır; yeni görünüm dosyası yok; liste dosyaları (`Index.cshtml`, `_DataTable.cshtml`, `_Filter.cshtml`, `index.js`) diff'siz (K-FU06-7, KARAR (a)).
 - [ ] AC-26 (zorunlu) — `crm.knowledge.manage` olmayan kullanıcıya form ve yeni alan çizilmez, yönlendirme yapılmaz (UAS-001).
-- [ ] AC-27 (isteğe bağlı) — Canlı (CFG sonrası): `CrmUser` rolündeki test temsilcisi mobilde katalogu görür ve bir PDF'i CRM indirme ucundan açar (E4; FU06-K5). Video bu maddede yok: Platform'un varsayılan dosya türü listesinde video uzantısı yok (`ContentStorageOptions.cs:27-28`), video `url` ile bağlanır ve CRM indirme ucunu kullanmaz (F-10); Range davranışı AC-11 ve AC-23'te sınanır.
+- [ ] AC-27 (isteğe bağlı) — Canlı (CFG sonrası; CFG AC-41'den sonradır): `CrmUser` rolündeki test temsilcisi mobilde katalogu görür ve bir PDF'i CRM indirme ucundan açar (E4; FU06-K5). Video bu maddede yok: Platform'un varsayılan dosya türü listesinde video uzantısı yok (`ContentStorageOptions.cs:27-28`), video `url` ile bağlanır ve CRM indirme ucunu kullanmaz (F-10); Range davranışı AC-11 ve AC-23'te sınanır.
 - [ ] AC-28 (zorunlu) — Okuma görünürlüğü, liste (FU06-K7): `crm.knowledge.read` olup `crm.knowledge.manage` ve hiçbir yol anahtarı (`crm.knowledge.path.*`) olmayan token'la `GET api/crm/knowledge/contents` yalnız `published`, arşivsiz ve `EffectiveFrom <= now <= EffectiveTo` satırları döndürür; kiracıda bulunan taslak, incelemede, onaylı, pasif, arşivlenmiş, süresi geçmiş ve henüz geçerli olmayan satırların her biri yanıtta yoktur ve `total`'a sayılmaz (her durum ayrı test); `contentStatus=draft` → boş liste, `includeArchived=true` → arşiv satırı yok; `filePinned` ve `updatedSince` yalnız tüketilebilir satırlar içinde süzer — `updatedSince`'ten sonra yayımdan çekilen ya da arşivlenen satır okuyucuya dönmez ve yanıtta kaldırılan kimlik listesi yoktur (K-FU06-10, KARAR (b)); `crm.claim.manage` ya da `crm.knowledge.concept.manage` taşıyıp `crm.knowledge.manage` taşımayan token da okuyucudur (K-FU06-9, KARAR (a)); `crm.knowledge.path.read` / `.manage` / `.publish` taşıyan token için AC-35 (K-FU06-18, K-FU06-19).
 - [ ] AC-29 (zorunlu) — Okuma görünürlüğü, tekil okuma (FU06-K7): aynı okuyucu token'ıyla `GET api/crm/knowledge/contents/{contentId}` tüketilebilir içerik için 200, yukarıdaki yedi durumun her biri için 404 (başka kiracının kaydıyla aynı gövde); aynı kimlikler `crm.knowledge.manage` sahibi token'la 200 (farklı-çift test). Web: aynı okuyucu `/CRM/Knowledge` listesinde yalnız tüketilebilir içeriği görür, taslak içeriğin `/CRM/Knowledge/Details/{id}` sayfasında 404 alır (Web kodu değişmez; F-9).
 - [ ] AC-30 (zorunlu) — Yazar sayfaları değişmez: `crm.knowledge.manage` sahibi kullanıcı `/CRM/Knowledge` listesinde taslak ve arşiv dahil bütün durumları bugünkü sayı ve sırayla görür, taslak içeriğin ayrıntı ve düzenle sayfası açılır ve kaydedilir; liste ucu yazar için eski sorgu anlık görüntüsüyle aynıdır.
-- [ ] AC-31 (zorunlu) — Dosya sürümü eşleşmesi (K-FU06-5, KARAR (b)): bu FU'dan sonra gönderilen revizyonun adım anlık görüntüsü içeriğin o anki `PinnedFile?.VersionId`'sini `FileVersionId` ve `FileVersionRecorded = true` ile taşır; revizyon `approved` + `released` iken `auto` içerik `true, mlr`; içerik sonra başka sürüme sabitlenince (`RepinFileVersion` ya da `FileRef` değişimi) `false, none`; sabitsiz GUID `FileRef`'li içerikle gönderilen revizyon onaylanıp yayımlansa da `false, none` (`null == null` yalnız `FileRef` GUID değilken eşleşir; F-14, S-55), `FileRef`'i boş içerik `true, mlr`; `FileVersionRecorded` alanı olmayan eski revizyon AC-37'dedir; gönderim komutunun denetim bildirimi değişmez.
+- [ ] AC-31 (zorunlu) — Dosya sürümü eşleşmesi (K-FU06-5, KARAR (b)): bu FU'dan sonra gönderilen revizyonun adım anlık görüntüsü içeriğin o anki `PinnedFile?.VersionId`'sini `FileVersionId` ve `FileVersionRecorded = true` ile, o anki `FileRef`'ini de `FileRef` ile taşır (`Url` AC-42'de); revizyon `approved` + `released` iken `auto` içerik `true, mlr`; içerik sonra başka sürüme sabitlenince (`RepinFileVersion` ya da `FileRef` değişimi) `false, none`; sabitsiz GUID `FileRef`'li içerikle gönderilen revizyon onaylanıp yayımlansa da `false, none` (`null == null` yalnız `FileRef` GUID değilken eşleşir; F-14, S-55), `FileRef`'i boş ya da serbest metin içerik `true, mlr`; serbest metin `FileRef` (K-FU06-26 (a) — sahip kararı, 2026-12-26; S-57): gönderimden sonra başka metne çevrilince ya da boşaltılınca `false, none`, aynı metne geri alınınca yeniden `true, mlr`; sabitsiz GUID ile gönderilmiş içerikte `FileRef` boşaltılınca ya da serbest metne çevrilince `false, none` (her biri ayrı test); depo yöntemi adımın `FileRef`'ini döndürür (gerçek test Mongo'su); `FileVersionRecorded` alanı olmayan eski revizyon AC-37'dedir; gönderim komutunun denetim bildirimi değişmez.
 - [ ] AC-32 (zorunlu) — Sabitlenmemiş liste (K-FU06-1, KARAR (a)): yazar token'ıyla `filePinned=false` yalnız `FileRef`'i GUID olup `PinnedFile`'ı olmayan satırları, `filePinned=true` yalnız `PinnedFile`'ı olanları döndürür; belgesiz ve serbest metinli satırlar ikisinde de yoktur; `contentStatus=published&includeArchived=false&filePinned=false` birleşimi arşivli ve yayımlanmamış sabitsiz satırı da döndürmez (AC-39'un ölçüm sorgusu); geçersiz değer 400.
 - [ ] AC-33 (zorunlu) — Sayfalama sırası değişmez (K-FU06-13, KARAR (a)): `page`+`pageSize` ile sıra `CreatedAt` artan, eşitlikte `Id` artan; 1. sayfa alındıktan sonra 1. sayfadaki bir satır güncellenince (`UpdatedAt` değişir) 2. sayfa güncellemeden önceki 2. sayfayla aynı satırları verir ve bütün sayfaların birleşimi tam listeye eşittir (hiçbir satır atlanmaz, hiçbiri iki kez gelmez); aynı `CreatedAt`'li iki satırın sırası `Id` ile belirlenir; sayfasız istek bugünkü sırayla aynıdır (AC-16). Dengeli değişim (F-2): okuyucu token'ıyla 1. sayfa alındıktan sonra 1. sayfadaki bir satır yayımdan çekilip `CreatedAt`'i 1. sayfanın sınırından sonra olan eski bir taslak yayımlanınca (sona değil 2. sayfa aralığına girer) `total` değişmez ve sınırdaki satır atlanabilir — bu sunucu davranışıdır ve test onu belgeler (sunucu düzeltmesi beklenmez). Kapanış istemci kuralıdır (K-FU06-17, KARAR (a), §11.4): sayfalı tam eşitlemeden sonra her silme adayı `GET api/crm/knowledge/contents/{contentId}` ile teyit edilir (404 → sil, 200 → koru); sunucu dayanağı (görünmeyen içerik tekil okumada 404, görünen 200) AC-29 / S-32'de sınanır; kuralın kendisi bu FU'nun sunucu testinde değil, mobil sözleşme notunun (§11.4) kabulünde mobil ekipçe sınanır. Kabul edilmiş kalıntı (K-FU06-20, KARAR (a); inceleme b477c9af F-3): atlanan sınır satırı istemcide hiç yoksa (ör. cihaz çevrimdışıyken yayımlanmış) teyit onu görmez, sonraki `updatedSince` yanıtına da girmez; satır bir sonraki oturumun tam eşitlemesinde gelir — risk bir sonraki oturuma kadar sınırlıdır, sunucu değişmez ve ek sayfasız doğrulama istenmez; test bu durumu da belgeler (sunucu düzeltmesi beklenmez).
 - [ ] AC-34 (zorunlu) — Türetilen `hcpFacing` değişikliği artımlı eşitlemede görünür (K-FU06-15, KARAR (a)): içeriğin kendisi değişmeden (`UpdatedAt` sabit) onu adımında taşıyan revizyon `updatedSince`'ten sonra yayımlanınca, yayını geri çekilince ya da revizyonun yolu yeni sürümle pasifleşince / arşivlenince satır `updatedSince` yanıtında yeni `hcpFacing` / `hcpFacingSource` ile döner — her olay ayrı test; **oturum içi geri çekme** ayrı testtir (F-1): revizyon `updatedSince`'ten önce yayımlanmış (ilk eşitleme `hcpFacing: true, source: mlr` görür), sonra geri çekilmiştir (`State = withdrawn`) → satır artımlı yanıtta `hcpFacing: false, source: none` ile döner; bu test depo yöntemini (`ListReleaseStateStepFilesAsync`) gerçek test Mongo'suna karşı koşar ve yöntemin `withdrawn` revizyonu `ReleaseState.State` ile döndürdüğünü ayrıca doğrular; hiçbir MLR olayı olmayan ve kendisi değişmeyen satır dönmez; okuyucu için kural yalnız tüketilebilir satırlar içinde uygulanır (AC-28).
@@ -800,9 +842,10 @@ Karar: Gateway değişikliği **gereksiz** (ölçüme bağlı tek koşulla).
 - [ ] AC-37 (zorunlu) — Eski revizyonda dosya sürümü (K-FU06-22 (a+) — sahip kararı, 2026-12-25): `FileVersionRecorded` alanı olmayan `approved` + `released` revizyonla (yolu yayımda) `auto` ve `FileRefChangedAt`'i boş içerik, `PinnedFile.UploadedAt` revizyonun `ReviewRound.SubmittedAt`'inden önce ya da ona eşitse `true, mlr`; sonra ise — yükleme gönderim ile MLR kararı ya da yayın arasında olsa bile — `false, none`; `FileRef` GUID olup `PinnedFile` yoksa `false, none`, ilk kayıtla sabitlenince önceki iki kurala göre; `FileRef` boş ya da serbest metinse `true, mlr` (her durum ayrı test). Depo yöntemi `SubmittedAt`'i döndürür (gerçek test Mongo'su).
 - [ ] AC-38 (zorunlu) — Sabit sürüm değişince çeviriler (K-FU06-23 (a) — sahip kararı, 2026-12-25): kaynak dildeki içerik `FileRef` değişmeden `RepinFileVersion = true` ile başka bir sürüme taşınınca aynı kümenin arşivsiz çevirileri `needs_assessment` olur ve arşivli çeviri değişmez; ilk sabitleme (`PinnedFile` yok → dolu), aynı sürüme yeniden sabitleme, yalnız başlık değişikliği ve bir çevirinin kendi sabitinin değişmesi hiçbir satırın durumunu değiştirmez (her biri ayrı test). Çeviri satırları test verisiyle kurulur (çeviri oluşturan API ucu yok, F-7).
 - [ ] AC-39 (isteğe bağlı) — Canlı kabul ölçümü (K-FU06-21; DL-2 canlıya çıkıp yazar kayıtları bittikten sonra): `crm.knowledge.manage` sahibi token'la `GET api/crm/knowledge/contents?contentStatus=published&includeArchived=false&filePinned=false` kiracıda boş liste döner (E4).
-- [ ] AC-40 (zorunlu) — Eski revizyonda `FileRef` değişimi (K-FU06-22 (a+) — sahip kararı, 2026-12-25): AC-37'de `true, mlr` olan içeriğin `FileRef`'i Update ile **gönderimden önce yüklenmiş** başka bir belgeye çevrilince `FileRefChangedAt` yazılır ve içerik `false, none` olur; ardından `RepinFileVersion`, yalnız başlık kaydı ya da eski belgeye geri dönüş onu yeniden `mlr` yapmaz; `FileRef` boşaltılıp sonraki kayıtta başka belgeyle doldurulunca da `false, none`; dosyasız içeriğe sonradan belge eklenince `false, none`; değişiklikten sonra gönderilen yeni revizyon onaylanıp yayımlanınca AC-31'e göre `true, mlr` (her biri ayrı test). İlk sabitleme ve `FileRef` değişmeyen kayıt `FileRefChangedAt`'i yazmaz; alanı olmayan eski belge boş okunur (gerçek test Mongo'su).
-- [ ] AC-41 (zorunlu) — Canlı yazar kontrolü (K-FU06-22 (a+); açık sınırın kapanışı): §18'deki liste toplu kayıttan **önce** çıkarılır, üç sayısı (toplam, kanıtla temiz, kontrol edilecek) kanıta yazılır ve "kontrol edilecek" satırların her biri için yazarın sonucu (doğru / yanlış) kayıtlıdır (E4). Canlı adımdır: kod kabulünü bekletmez, ama bitmeden K-FU06-21 toplu kaydı başlamaz ve FU06 `done` olmaz.
-- [ ] AC-42 (zorunlu) — `Url` değişimi (K-FU06-24 (a) — **sahip kararı, 2026-12-26**): yeni revizyonun adımı içeriğin o anki `Url`'ini taşır; `true, mlr` olan içeriğin `Url`'i Update ile değişince `false, none`; aynı değere geri alınınca yeni revizyonda yeniden `true, mlr`, eski revizyonda (`UrlChangedAt` dolu) `false, none` kalır; dosyalı içerikte yalnız `Url` değişse de düşer; başlık kaydı ve sabitleme düşürmez; değişiklikten sonra onaylanıp yayımlanan revizyonla `true, mlr` (her biri ayrı test; alanı olmayan eski belge boş okunur, gerçek test Mongo'su).
+- [ ] AC-40 (zorunlu) — Eski revizyonda `FileRef` değişimi (K-FU06-22 (a+) — sahip kararı, 2026-12-25): AC-37'de `true, mlr` olan içeriğin `FileRef`'i Update ile **gönderimden önce yüklenmiş** başka bir belgeye çevrilince `FileRefChangedAt` yazılır ve içerik `false, none` olur; ardından `RepinFileVersion`, yalnız başlık kaydı ya da eski belgeye geri dönüş onu yeniden `mlr` yapmaz; `FileRef` boşaltılıp sonraki kayıtta başka belgeyle doldurulunca da `false, none`; dosyasız içeriğe sonradan belge eklenince ya da serbest metin `FileRef` başka metne çevrilince `false, none` (K-FU06-26); değişiklikten sonra gönderilen yeni revizyon onaylanıp yayımlanınca AC-31'e göre `true, mlr` (her biri ayrı test). İlk sabitleme ve `FileRef` değişmeyen kayıt `FileRefChangedAt`'i yazmaz; alanı olmayan eski belge boş okunur (gerçek test Mongo'su).
+- [ ] AC-41 (zorunlu) — Canlı yazar kontrolü (K-FU06-22 (a+); açık sınırın kapanışı): §18'deki liste ilk kayıttan **önce** çıkarılır, üç sayısı (toplam, kanıtla temiz, kontrol edilecek) kanıta yazılır ve "kontrol edilecek" satırların her biri için yazarın sonucu (doğru / yanlış) kayıtlıdır; sonucu yazılmamış satır kaydedilmez; yanlış satırların düzeltmesi yapılmıştır ve "Hayır" seçilenler CRM ekibinin izleme listesindedir (yeni MLR yayımlanınca `Otomatik`'e dönüş; dönüşün kendisi bu maddeyi bekletmez) (E4). Canlı adımdır: kod kabulünü bekletmez, ama bitmeden canlı CFG adımı (`CrmUser` ← `crm.knowledge.read`, §19) yapılmaz ve FU06 `done` olmaz.
+- [ ] AC-42 (zorunlu) — `Url` değişimi (K-FU06-24 (a) — **sahip kararı, 2026-12-26**): yeni revizyonun adımı içeriğin o anki `Url`'ini taşır; `true, mlr` olan içeriğin `Url`'i Update ile değişince `false, none`; aynı değere geri alınınca yeni revizyonda yeniden `true, mlr`, eski revizyonda (`UrlChangedAt` dolu) `false, none` kalır; dosyalı içerikte yalnız `Url` değişse de düşer; başlık kaydı ve sabitleme düşürmez; `UrlChangedAt` yalnız `Url` değişince yazılır ve sonraki kayıtta, geri almada ya da `Url` boşalınca silinmez (S-54); değişiklikten sonra onaylanıp yayımlanan revizyonla `true, mlr` (her biri ayrı test; alanı olmayan eski belge boş okunur, gerçek test Mongo'su).
+- [ ] AC-43 (zorunlu) — Elle `yes` ve değişen materyal (K-FU06-25 (a) — **sahip kararı, 2026-12-26**): saklı değeri `yes` olan ve MLR eşleşmesi bulunmayan içerikte `HcpFacingSetting` göndermeyen Update `FileRef`'i başka belgeye çevirince, `FileRef`'i boşaltınca, yalnız `Url`'i değiştirince ya da `RepinFileVersion` ile sabiti başka sürüme taşıyınca saklı değer `auto`, etkin değer `false, none` olur; eski dosyaya ya da adrese geri dönüş `yes`'i geri getirmez; aynı istekte açıkça gönderilen `yes` ile `true, manual` kalır; saklı `no` bu değişikliklerin hiçbirinde değişmez; yalnız başlık kaydı, `ContentBodyRef` / `ContentAssetRef` değişimi, aynı sürüme yeniden sabitleme ve ilk sabitleme (test verisiyle kurulur) `yes`'i düşürmez (her biri ayrı test). Formun yeniden teyidi AC-21'dedir.
 
 ## 17. Test Expectations
 
@@ -867,9 +910,12 @@ kırmızıya dönmeyen sabotaj test boşluğudur ve DL kanıtında adıyla yazı
 | S-50 | Eski revizyonu yalnız `ContentId` ile eşleştirmek; yükleme anını gönderim yerine karar / yayın anıyla karşılaştırmak; ya da sabitsiz GUID `FileRef`'i eşleştirmek (üçü ayrı) | `KnowledgeHcpFacingTests.Legacy_revision_matches_only_file_uploaded_by_submission` (AC-37'nin her durumu) + depo testi `KnowledgePathRevisionRepositoryTests.Release_state_step_files_carry_submitted_at` (K-FU06-22) (AC-37) |
 | S-51 | `PinnedFile.VersionId` değişimini gövde değişikliği ölçütünden çıkarmak; ya da ilk sabitlemeyi de değişiklik saymak (ikisi ayrı) | `KnowledgeContentPinTests.Repin_opens_translation_assessment` + `First_pin_does_not_open_translation_assessment` (K-FU06-23) (AC-38) |
 | S-52 | Eşleşmede `FileRefChangedAt`'i yok saymak; Update'te onu yazmamak; ya da sonraki kayıtta / yeniden sabitlemede / `FileRef` boşalınca silmek (üçü ayrı) | `KnowledgeHcpFacingTests.Legacy_revision_drops_after_fileref_change_to_older_document` + `KnowledgeContentPinTests.Fileref_change_mark_is_written_and_never_cleared` (K-FU06-22) (AC-40) |
-| S-53 | Update'te gönderilmeyen `HcpFacingSetting`'i `auto` yazmak | `KnowledgeHcpFacingTests.Update_without_setting_keeps_stored_value` (AC-17) |
-| S-54 | Adıma `Url` yazmamak; eşleşmede `Url`'i yok saymak; ya da eski revizyonda `UrlChangedAt`'i yok saymak (üçü ayrı) | `KnowledgePathReviewSubmissionTests.Snapshot_records_url` + `KnowledgeHcpFacingTests.Url_change_after_mlr_drops_match` + `KnowledgeHcpFacingTests.Legacy_revision_drops_after_url_change` (K-FU06-24) (AC-42) |
+| S-53 | Materyal değişmeyen Update'te gönderilmeyen `HcpFacingSetting`'i `auto` yazmak (saklı `yes` ve `no` ayrı) | `KnowledgeHcpFacingTests.Update_without_setting_keeps_stored_value` (AC-17) |
+| S-54 | Adıma `Url` yazmamak; eşleşmede `Url`'i yok saymak; eski revizyonda `UrlChangedAt`'i yok saymak; Update'te `UrlChangedAt`'i yazmamak; ya da sonraki kayıtta / değer geri alınınca / `Url` boşalınca silmek (beşi ayrı) | `KnowledgePathReviewSubmissionTests.Snapshot_records_url` + `KnowledgeHcpFacingTests.Url_change_after_mlr_drops_match` + `KnowledgeHcpFacingTests.Legacy_revision_drops_after_url_change` + `KnowledgeContentPinTests.Url_change_mark_is_written_and_never_cleared` (K-FU06-24) (AC-42) |
 | S-55 | Sabitsiz GUID `FileRef`'li içeriği yeni revizyonda `null == null` ile eşleştirmek | `KnowledgeHcpFacingTests.Unpinned_document_does_not_match_new_revision` (AC-31) |
+| S-56 | Update'te materyal değişirken gönderilmeyen alanda saklı `yes`'i korumak (`FileRef`, `Url`, sabit sürüm — üçü ayrı); aynı istekte açıkça gönderilen `yes`'i de düşürmek; saklı `no`'yu da `auto` yapmak; ya da ilk sabitlemeyi değişiklik saymak | `KnowledgeHcpFacingTests.Stored_yes_drops_when_material_changes` (üç değişiklik ayrı) + `Explicit_yes_survives_material_change` + `Stored_no_survives_material_change` + `First_pin_keeps_stored_yes` (K-FU06-25) (AC-43) |
+| S-57 | Adıma `FileRef` yazmamak; depo yönteminde `FileRef`'i döndürmemek; ya da yeni revizyon eşleşmesinde `FileRef`'i yok saymak (üçü ayrı) | `KnowledgePathReviewSubmissionTests.Snapshot_records_file_ref` + depo testi `KnowledgePathRevisionRepositoryTests.Release_state_step_files_carry_file_ref` + `KnowledgeHcpFacingTests.Free_text_fileref_change_after_mlr_drops_match` (K-FU06-26) (AC-31) |
+| S-58 | Formda belge, adres ya da kutu değişince `Evet` seçimini boşaltmamak; ya da yazarın dokunmadığı alanı saklı değerle göndermek (ikisi ayrı) | Web `knowledge-form-hcp-facing.test.js` "yes must be confirmed again after the material changes" + "untouched setting is not posted" (K-FU06-25) (AC-21) |
 
 ### 17.2 Kabul testleri ve negatif yollar
 
@@ -883,7 +929,7 @@ Her AC için olumlu test + en az bir negatif yol (yukarıdaki sabotajlara ek):
 | AC-4 | gövde özeti = sürüm özeti | yeni sürüm varken eski istenen sürüm döner; 416 (S-7, S-23) |
 | AC-5 | mevcut Platform indirme testleri yeşil | diff boş değilse DL-1 reddedilir (S-21) |
 | AC-6 | `KnowledgeCatalogRepTests.Rep_token_lists_200` | `crm.knowledge.read`'siz token 403 (S-24) |
-| AC-7 | `KnowledgeContentFileTests.Pdf_download_headers_and_hash` | `Content-Length` ≠ `byteSize` ya da özet uyuşmazlığı → kırmızı (S-25) |
+| AC-7 | `KnowledgeContentFileTests.Pdf_download_headers_and_hash` | `Content-Length` ≠ `byteSize` ya da özet uyuşmazlığı → kırmızı (S-25); `crm.knowledge.read`'siz token 403 (S-24) |
 | AC-8 | yayımlanmış ve geçerli içerik 200 | 7 durumun her biri 404 (S-4) |
 | AC-9 | — | sorgu dizesindeki `documentId` / `versionId` sunulan baytı değiştirmez; rastgele `contentId` 404; Platform kullanıcı ucu 403 (S-18) |
 | AC-10 | sabit sürüm sunulur | yeni sürüm yüklendikten sonra özet ve ETag değişmez (S-3) |
@@ -893,11 +939,11 @@ Her AC için olumlu test + en az bir negatif yol (yukarıdaki sabotajlara ek):
 | AC-14 | kaydedildikten sonra indirilebilir | sabitsiz eski kayıt 404 (S-26) |
 | AC-15 | `file` alanları sabit bilgiden | belgesiz / serbest metin / sabitsiz → `null`; Platform çağrısı 0 (S-9) |
 | AC-16 | her süzgeç ayrı | eski sorgu yazar token'ıyla değişmez; geçersiz değerler 400 (S-10) |
-| AC-17 | dört satırlık kural tablosu | elle `no` MLR'yi ezer; geri çekilmiş yayın sayılmaz; pasif ve arşivli yolun revizyonu sayılmaz (S-11, S-39) |
+| AC-17 | dört satırlık kural tablosu | elle `no` MLR'yi ezer; geri çekilmiş yayın sayılmaz; pasif ve arşivli yolun revizyonu sayılmaz; materyal değişmeyen Update'te gönderilmeyen alan saklı değeri değiştirmez (S-11, S-39, S-53) |
 | AC-18 | — | özet uyuşmazlığı 502, bayt yok (S-15) |
 | AC-19 | `Superseded` sunulur | `Draft` sürüm / `Archived` sürüm (ikisi tohum veriyle) / arşivli belge / silinmiş belge 404 (S-16) |
 | AC-20 | her komut tek outbox kaydı | başarısız komut kayıt yazmaz; borç listesinden çıkan satır geri eklenirse test kırmızı (S-17) |
-| AC-21 | değer gidip gelir | sabit liste kırmızı (S-27) |
+| AC-21 | değer gidip gelir; yeniden seçilen `Evet` gönderilir | sabit liste kırmızı (S-27); materyal değişince teyitsiz `Evet` gönderilmez (S-58) |
 | AC-22 | sabit sürüm önizlenir; `versionId`'siz çağrı güncel sürüm | yeni sürüm yüklendikten sonra önizleme değişmez; `index.js` / `KnowledgePaths/form.js` diff'i kırmızı (S-28, S-43) |
 | AC-23 | Gateway üzerinden 200 / 206 / 304 (E4 betiği) | başlık düşerse kırmızı, integration-agent görevi |
 | AC-24 | 7 dil eşlik | bir dilden silinen anahtar kırmızı (S-20) |
@@ -907,18 +953,19 @@ Her AC için olumlu test + en az bir negatif yol (yukarıdaki sabotajlara ek):
 | AC-28 | okuyucuya yalnız tüketilebilir satırlar | yedi durumun her biri listede yok ve `total` dışında; `contentStatus=draft` boş; `includeArchived=true` arşiv getirmez; dört düzenleme anahtarının hiçbiri tam istisna değil (path anahtarları AC-35); `updatedSince` yanıtında çekilen satır ve kaldırılan kimlik yok (S-31, S-33, S-37, S-38) |
 | AC-29 | okuyucuya tüketilebilir içerik 200 | yedi durumun her biri 404; aynı kimlik yazara 200 (S-32) |
 | AC-30 | yazar listesi eski anlık görüntüyle aynı; taslak düzenlenir | süzgeç yazara uygulanırsa kırmızı (S-34) |
-| AC-31 | yeni revizyon adımı `FileVersionId` taşır; eşleşen sürümde `mlr` | yeniden sabitleme sonrası `none` (S-35); eski revizyon AC-37'de |
+| AC-31 | yeni revizyon adımı `FileVersionId` ve `FileRef` taşır; eşleşen sürümde ve aynı `FileRef`'te `mlr` | yeniden sabitleme sonrası `none` (S-35); sabitsiz GUID `FileRef` `none` (S-55); serbest metin `FileRef` değişince ya da boşalınca `none` (S-57); eski revizyon AC-37'de |
 | AC-32 | `filePinned=false` / `true` doğru satırlar | belgesiz / serbest metin iki listede de yok; geçersiz değer 400 (S-36) |
 | AC-33 | sayfa sırası `CreatedAt` + `Id`; birleşim = tam liste | sayfalar arası güncelleme satırı kaydırmaz (S-40); dengeli değişimde sınır satırı atlanabilir — belgelenen sunucu davranışı, kapanış istemci teyidi (K-FU06-17; sunucu dayanağı S-32); istemcide hiç olmayan atlanmış satır bir sonraki oturuma kadar gelmez — kabul edilmiş kalıntı (K-FU06-20) |
 | AC-34 | her MLR olayı satırı artımlı yanıta getirir; oturum içi geri çekme `hcpFacing: false` ile gelir | olay yokken değişmeyen satır dönmez; `MlrChangedAt` çıkarılınca ya da depo yöntemi `released`'e daraltılınca kırmızı (S-41) |
-| AC-35 | yol anahtarı sahibine (yalnız `.path.read` taşıyan inceleyici dahil) ileride geçerli yayımlanmış içerik listede ve tekil okumada | taslak / incelemede / onaylı / pasif / arşiv / süresi geçmiş yok; dosya uçları 404 (S-44, S-45, S-48, S-49) |
-| AC-36 | temsilciye yalnız tüketilebilir | ileride geçerli satır yol anahtarı olmayan token'a görünmez, tekilde 404 (S-46, S-49) |
+| AC-35 | yol anahtarı sahibine (yalnız `.path.read` taşıyan inceleyici dahil) ileride geçerli yayımlanmış içerik listede ve tekil okumada | taslak / incelemede / onaylı / pasif / arşiv / süresi geçmiş yok; dosya uçları 404 (S-37, S-44, S-45, S-48, S-49) |
+| AC-36 | temsilciye yalnız tüketilebilir | ileride geçerli satır yol anahtarı olmayan token'a görünmez, tekilde 404 (S-37, S-46, S-49) |
 | AC-37 | gönderimden önce / gönderim anında yüklenmiş sürüm ve dosyasız içerik `mlr` | gönderimden sonra yüklenmiş sürüm ve sabitsiz GUID `FileRef` `none` (S-50) |
 | AC-38 | `RepinFileVersion` ile sürüm değişince çeviriler `needs_assessment` | ilk sabitleme, aynı sürüm, başlık, çevirinin kendi sabiti: değişmez; arşivli çeviri değişmez (S-51) |
 | AC-39 | canlı E4 (yazar kayıtlarından sonra, isteğe bağlı) | liste boş değilse kalan satırlar §18 K-FU06-21 yoluyla kapatılır |
-| AC-40 | değişiklikten sonraki yeni MLR ile yeniden `mlr` | önceden yüklenmiş başka belgeye çevirme, boşaltıp doldurma, geri alma: `none`; ilk sabitleme izi yazmaz (S-52) |
-| AC-41 | canlı E4 (toplu kayıttan önce, zorunlu) | sonucu yazılmamış satır kalırsa adım bitmemiştir |
-| AC-42 | aynı `Url` ve değişiklikten sonraki yeni MLR ile `mlr` | `Url` değişince iki revizyon türünde de `none` (S-54) |
+| AC-40 | değişiklikten sonraki yeni MLR ile yeniden `mlr` | önceden yüklenmiş başka belgeye çevirme, serbest metni değiştirme, boşaltıp doldurma, geri alma: `none`; ilk sabitleme izi yazmaz (S-52) |
+| AC-41 | canlı E4 (liste ilk kayıttan önce; canlı CFG'den önce biter; zorunlu) | sonucu yazılmamış satır kalırsa adım bitmemiştir; sonucu yazılmadan kaydedilmiş satır kanıta adıyla yazılır |
+| AC-42 | aynı `Url` ve değişiklikten sonraki yeni MLR ile `mlr` | `Url` değişince iki revizyon türünde de `none`; `UrlChangedAt` geri almada silinmez (S-54) |
+| AC-43 | aynı istekte açıkça gönderilen `yes` ile `true, manual` | `FileRef`, `Url` ya da sabit sürüm değişince saklı `yes` `auto` olur; `no` değişmez; başlık kaydı ve ilk sabitleme `yes`'i düşürmez (S-56) |
 
 ### 17.3 Diğer
 
@@ -941,13 +988,15 @@ Node 16'da vitest koşmazsa nedeni yazılır), build 0 hata, mimari testler (tab
 - [x] Rol belgesine not (K-FU06-19) — tamamlandı (PR #508, 8993d858e; main'de): `ROL-VE-TEST-KULLANICISI.md` §2 satır 55 üç yol anahtarını (`crm.knowledge.path.read`, `.manage`, `.publish`) temsilciye verilmeyecekler arasında sayar.
 - [x] K-FU06-21 (Beste, 2026-12-09; mobil soru 14, 8 Aralık belgesi) — sabitlenmemiş eski içeriklerin bir kez kaydedilmesi: FU06 canlıya çıkınca kiracının içerik yazarı her içeriği bir kez kaydeder (kural 2; toplu sabitleme komutu yine YOK). Listeyi CRM ekibi `GET api/crm/knowledge/contents?filePinned=false` ile çıkarır, yazara iletir ve izler. Canlı kabul ölçümü (AC-39; inceleme a19ce1a3 F-1): `GET api/crm/knowledge/contents?contentStatus=published&includeArchived=false&filePinned=false`, `crm.knowledge.manage` sahibi token'la, kiracıda boş — yani GUID `FileRef`'li yayımlanmış içerikte sabitsiz satır kalmadı (belgesiz ve serbest metinli içerik `file: null` kalır, bu ölçüme girmez). Süzgeçsiz liste ölçüt olamaz: `includeArchived` varsayılanı `true`'dur (`KnowledgeContentsController.cs:42`) ve arşivli içerik kaydedilemez (409, `KnowledgeContentCommandHandlers.cs:357-361`). Kaydedilemeyen yayımlanmış satır için yol: konu / başlık / hedef kitle arşivliyse (409, `:84-87`, `:102-105`, `:116-119`) sınıflandırma düzeltilir; yazarın belge hakkı yoksa (400) hakkı olan yazar kaydeder; içerik artık gerekmiyorsa arşivlenir. Kayıt, içeriği taşıyan yeni MLR gönderiminden **önce** yapılır: sabitsiz gönderilen adım `FileVersionId = null` taşır ve sonraki sabitleme eşleşmeyi düşürür (§4.3). Bu bir süreç adımıdır, kod değil; kayıt `docs/records/decisions/2026-12/crm-mobile-answers-2026-12-09-owner-decisions.md`.
 - [x] **K-FU06-22 (a+) ve K-FU06-23 (a) (kapalı — Beste, 2026-12-25):** eski revizyon + dosya sürümü, `FileRef` değişimi, canlı yazar kontrolü; sabit değişince çeviriler (§19.2) — AC-37, AC-38, AC-40, AC-41, S-50…S-52. Kayıt: `docs/records/decisions/2026-12/mod0162-fu06-owner-decisions-01.md`, "Yedinci tur".
+- [x] **K-FU06-24 (a), K-FU06-25 (a) ve K-FU06-26 (a) (kapalı — Beste, 2026-12-26):** `Url` değişimi, materyal değişince elle `yes`, serbest metin `FileRef` değişimi (§19.3, §19.4) — AC-21, AC-31, AC-40, AC-42, AC-43, S-54, S-56…S-58. Kayıt: aynı kayıt, "Sekizinci tur" ve "Dokuzuncu tur".
 - [x] **Karar (K-FU06-22'nin parçası; sahip kararı, 2026-12-25):** MLR'li eski içeriğin belgesini yazar bir kez kontrol eder.
-- [ ] **Canlı adım (AC-41; §4.3 açık sınırı): kontrol yapıldı.** `ready-for-dev`'i bekletmez; K-FU06-21 toplu kaydından **önce** biter — o kayıt `UpdatedAt`'i değiştirir ve aşağıdaki ayrım kaybolur.
+- [ ] **Canlı adım (AC-41; §4.3 açık sınırı): kontrol yapıldı.** `ready-for-dev`'i bekletmez. Kural satır bazındadır (inceleme 2e763334 F-16): sonucu kayda geçmemiş içerik kaydedilmez — kayıt `UpdatedAt`'i değiştirir ve aşağıdaki ayrım o satır için kaybolur; sonucu yazılan içerik düzeltilir ya da K-FU06-21 kaydıyla kaydedilir. Listede olmayan ve "kanıtla temiz" içerik, liste ve sayıları kanıta yazıldıktan sonra kaydedilebilir.
   - **Zaman:** DL-2 ve DL-3 **aynı dağıtımda** canlıya çıkar (F-10): yanlış belge için gereken "Doktora gösterilebilir = Hayır" seçimi ve hata kodlarının çevirisi DL-3 formundadır. Liste ve yazarın bakması dağıtımdan önce yapılabilir (sorgu bugünkü uçları kullanır); **düzeltme dağıtımdan sonra** yapılır, çünkü önceki değişiklik iz bırakmaz. Betik dağıtımdan hemen sonra yeniden koşar; `updatedAt`'i yazarın kontrolünden sonra olan satır yeniden kontrol edilir.
   - **Sorgu:** tek uçla çıkmaz; bugün de var olan dört okuma ucunu birleştiren salt okunur bir betikle çıkar (yeni uç gerekmez; betik yazılmadı). Token `crm.knowledge.manage` + `crm.knowledge.read` + `crm.knowledge.path.read` taşır: (1) `GET api/crm/knowledge/paths?includeArchived=false` — **durum süzgeci yok**: MLR'deki ya da onaylı ama yayımlanmamış yol sonradan yayımlanabilir (`KnowledgePathReleaseHandlers.cs:335`, `:347-348`; F-7); (2) her yol için `GET api/crm/knowledge/paths/{pathId}/revisions`, durumu `in-review` ya da `approved` olanlar; (3) her biri için `GET api/crm/knowledge/paths/{pathId}/revisions/{revisionId}` — adımda `fileVersionRecorded` true değilse ve `release` boş ya da `released` ise `snapshot.steps[].contentId` ile `round.submittedAt` alınır (yayını geri çekilmiş revizyon yeniden yayımlanamaz, `:335`); (4) `GET api/crm/knowledge/contents?includeArchived=false` ile kesişim, **içerik durumu süzülmez** (pasif içerik Update ile yeniden yayımlanabilir, `KnowledgeContentCommandHandlers.cs:444`), `fileRef` GUID ya da `url` dolu olanlar.
   - **Sayı:** üç değer yazılır. Toplam = kesişimdeki içerik. **Kanıtla temiz** = `updatedAt` boş ya da içeriği taşıyan **en eski** `submittedAt`'ten sonra değil (`FileRef`'i ya da `Url`'i değiştiren her kayıt `UpdatedAt`'i de yazar, `KnowledgeContentCommandHandlers.cs:457-458`, `:466`) — kontrol gerekmez. **Kontrol edilecek** = kalanı. Bugünkü canlı sayı ölçülmedi.
-  - **Yazar:** "kontrol edilecek" her içerikte bağlı belgenin ya da adresin MLR'ye giden olduğunu doğrular; doğruysa K-FU06-21 kaydını yapar. Yanlışsa aynı kayıtta "Doktora gösterilebilir = Hayır" seçer ya da belgeyi / adresi düzeltir (ikisinde de `mlr` düşer) ve yeni MLR başlatır. Sistem eski belgeyi saklamadığı için bu kontrol yazarın beyanıdır.
-  - **Pencere (F-9):** sabitsiz GUID `FileRef`'li içerik ilk kayda kadar `none`'dur, ama kural 2 yüzünden **her** başarılı kayıt — yalnız başlık değişse bile — onu sabitler ve `mlr` yapabilir. Bu yüzden dağıtımla kontrolün bitişi arasında listedeki içerik kaydedilmez; CRM ekibi listeyi yazarlara iletirken bunu bildirir (süreç kuralı, kod engeli yok). `Url` ile bağlı ya da dosyasız eski içerik dağıtım anından itibaren `mlr` görünür; yanlış bulunanlar bu yüzden dağıtımdan sonra **ilk** düzeltilir.
+  - **Yazar:** "kontrol edilecek" her içerikte bağlı belgenin ya da adresin MLR'ye giden olduğunu doğrular; doğruysa K-FU06-21 kaydını yapar. Yanlışsa aynı kayıtta "Doktora gösterilebilir = Hayır" seçer ya da belgeyi / adresi düzeltir (ikisinde de `mlr` düşer) ve yeni MLR başlatır. "Hayır" seçilen içerikte yeni MLR yayımlanınca yazar seçimi **Otomatik** yapar: `no` MLR'yi geçersiz kılar, dosya değişince de düşmez ve her Update'te korunur (K-FU06-4, K-FU06-25, F-11), yani bu adım atlanırsa onaylı içerik gösterilemez kalır. "Hayır" seçilen satırları ve Otomatik'e dönüşü CRM ekibi izler (F-17). Sistem eski belgeyi saklamadığı için bu kontrol yazarın beyanıdır.
+  - **Pencere (F-9, F-16):** sabitsiz GUID `FileRef`'li içerik ilk kayda kadar `none`'dur, ama kural 2 yüzünden **her** başarılı kayıt — yalnız başlık değişse bile — onu sabitler ve `mlr` yapabilir. Bu yüzden dağıtımdan sonra "kontrol edilecek" listesindeki bir içerik, sonucu kayda geçmeden kaydedilmez; CRM ekibi listeyi yazarlara iletirken bunu bildirir (süreç kuralı, kod engeli yok). `Url` ile bağlı ya da dosyasız eski içerik dağıtım anından itibaren `mlr` görünür; yanlış bulunanlar bu yüzden dağıtımdan sonra **ilk** düzeltilir.
+  - **Canlı CFG sonra (F-16):** `CrmUser`'a `crm.knowledge.read` veren canlı CFG adımı (§19) AC-41 bittikten sonra yapılır; temsilci yanlış içeriği düzeltmeden önce `mlr` olarak görmesin.
 - [ ] Platform dilimi (DL-1) için XMC-001 onayı Beste'den (FU06-K6) kayıtlı.
 - [ ] DL-2'nin MOD-0149 dosyasına (`AccountLookupApiTests.cs`, `RequireTokenTenantAttribute.cs` yorumu) dokunuşu için XMC-001 notu: K-FU06-14 (Beste) kayıtlı; dokunuş anında MOD-0149 sahibine bildirim (MOD-0155-FU08 / K-FU08-5 ile aynı liste — birleştirme sırası notu §5).
 - [x] Golden Reference: yeni DataTable yok (`golden_reference: none`); mevcut Compact form ve ayrıntı sayfası.
@@ -987,13 +1036,25 @@ Node 16'da vitest koşmazsa nedeni yazılır), build 0 hata, mimari testler (tab
 | F-13 | §18 (karar ve adım ayrı kutular), AC-41 zorunlu |
 | F-14 | §4.3, AC-31, S-55 |
 
+### 18.3 İnceleme 2e763334 — bulgu → nerede kapandı
+
+| Bulgu | Nerede |
+|---|---|
+| F-15 | K-FU06-25 (a) — **sahip kararı, 2026-12-26**: §4.3 (kural ve F-11 ile ilişkisi), §11.1, §11.3, §12, §13, §19.4, AC-17, AC-21, AC-43, S-53, S-56, S-58 |
+| F-16 | §18 canlı adım (satır bazlı kural, "Pencere", "Canlı CFG sonra"), §7, §19 CFG, AC-27, AC-41, Handoff |
+| F-17 | §18 "Yazar" maddesi, §4.3, AC-41, Handoff |
+| F-18 | S-54 (beş kol), AC-42; §17.2'nin AC-17 ve AC-31 satırları; aynı taramada eksik çıkan AC-7 (S-24), AC-35 ve AC-36 (S-37) satırları |
+| F-19 | §0, §2, §3.2, §4.3, §5, §6, §19.1 K-FU06-5 satırı, §21, Teslim dilimleri DL-2 |
+| F-20 | K-FU06-26 (a) — **sahip kararı, 2026-12-26**: §3.2, §4.3, §5, §13, §19.4, AC-31, AC-40, S-57 |
+
 ## 19. Implementation Notes / Decisions
 
 - **Kararlar:** FU06-K1…FU06-K6 — `docs/records/decisions/2026-12/mod0162-fu06-owner-decisions-01.md` (Beste, 2026-12-07).
   İkinci tur K-FU06-1…K-FU06-8 ve FU06-K7, Üçüncü tur K-FU06-9…K-FU06-10, Dördüncü tur K-FU06-11…K-FU06-16 (inceleme
   57ac11ff sonrası), Beşinci tur K-FU06-17…K-FU06-18 (inceleme 7286779b sonrası), Altıncı tur K-FU06-19…K-FU06-20
   (inceleme b477c9af sonrası) aynı kayıtta. Bu paket o kararları
-  uygular; yeni karar vermez. Kilitli kararlar §19.1; K-FU06-22 ve K-FU06-23 (Yedinci tur, Beste, 2026-12-25) §19.2. K-FU06-21
+  uygular; yeni karar vermez. Kilitli kararlar §19.1; K-FU06-22 ve K-FU06-23 (Yedinci tur, Beste, 2026-12-25) §19.2,
+  K-FU06-24 (Sekizinci tur, Beste, 2026-12-26) §19.3, K-FU06-25 ve K-FU06-26 (Dokuzuncu tur, Beste, 2026-12-26) §19.4. K-FU06-21
   (Beste, 2026-12-09) yalnız canlıya alma sürecini belirler (eski içeriklerin bir kez kaydedilmesi, §18); kodu değiştirmez.
 - **Kapalı eşlemelerde paket yazarının mekanik tamamlamaları (karar değil, incelemede görülsün):** sabitleme yoklamasında
   eşlenmemiş kod (ör. 401) kapalı-başarısız 503 sayılır (§4.1 kural 2; F-5 "her kod açıkça eşlensin"); K-FU06-17 teyidinde
@@ -1018,7 +1079,7 @@ Node 16'da vitest koşmazsa nedeni yazılır), build 0 hata, mimari testler (tab
 - **CFG adımı (FU06-K5):** `crm.knowledge.read` → canlı `CrmUser`. Kod değil; `scripts/rbac/` altındaki `grant_*_97c5.py`
   desenindeki yeni betik (yerel 97c5) + canlı betik (W6-CFG deseni), işaretçi `manual-grant-fu06`. Yerelde `CrmUser` yoksa
   `--role-map` ile eşlenir. Betik temsilci rolüne yalnız `crm.knowledge.read` verir; `crm.knowledge.path.*` anahtarlarını
-  vermez (K-FU06-19, §4.5).
+  vermez (K-FU06-19, §4.5). Canlı betik AC-41 bittikten sonra koşar (§18, F-16); yerel betik beklemez.
 - **Plan hizalaması:** `docs/roadmap/plans/**` altında MOD-0162 için plan satırı yok (2026-12-07 araması; yalnız kimlik göçü
   ve MOD-0183 kayıtlarında anılıyor) → dilim tablosunda `plan kimliği yok` / `plan satırı yok`. Master geliştirme planında
   MOD-0162 "planned / reserved, BP W-4" satırı var (`execution/portfolio/master-development-plan.md:132`); yetenek kimliği
@@ -1038,8 +1099,8 @@ satırlar açık soru değildir; değişikliği yeni karar kaydı ister.
 | K-FU06-1 | Sabitlenmemiş eski yayımlanmış içerik | **(a)** kapalı-başarısız: `file: null`, indirme 404 `knowledge_file_version_not_pinned`; yazar kaydedince sabitlenir; salt-okunur sabitlenmemiş listesi (`filePinned=false`); toplu operatör komutu yok | §4.2, §4.4, §12, §13, AC-14, AC-32 |
 | K-FU06-2 | Range yeri | **(a)** yeni iç uç `enableRangeProcessing`; CRM `Range`'i iletir, 206'yı aktarır; Platform kullanıcı uçları değişmez | §3.1, §8, AC-4, AC-11 |
 | K-FU06-3 | Sabit sürümün QMS durumu | **(a)** `Superseded` sunulur; `Archived` sürüm, arşivli ya da silinmiş belge 404 `knowledge_file_unavailable` | §12, §13, AC-19 |
-| K-FU06-4 | DOC-3 kesin kuralı | **(a)** üç değer `auto` / `yes` / `no`; elle `no` MLR'yi geçersiz kılar; içerik türü sezgisi yok | §3.3, §4.3, AC-17 |
-| K-FU06-5 | MLR'den sonra dosya değişirse | **(b)** yeni revizyonların adım anlık görüntüsü `FileVersionId` + `FileVersionRecorded` taşır; eşleşmezse `mlr` sayılmaz. Eski revizyon K-FU06-22 ile (§19.2) | §0, §3.2, §4.3, §21, AC-31 |
+| K-FU06-4 | DOC-3 kesin kuralı | **(a)** üç değer `auto` / `yes` / `no`; elle `no` MLR'yi geçersiz kılar; içerik türü sezgisi yok. Materyal değişince elle `yes`'in düşmesi K-FU06-25 ile (§19.4) | §3.3, §4.3, AC-17 |
+| K-FU06-5 | MLR'den sonra dosya değişirse | **(b)** yeni revizyonların adım anlık görüntüsü `FileVersionId` + `FileVersionRecorded` taşır; eşleşmezse `mlr` sayılmaz. Aynı görüntüye `Url` K-FU06-24 (§19.3), `FileRef` K-FU06-26 (§19.4) ile eklendi. Eski revizyon K-FU06-22 ile (§19.2) | §0, §3.2, §4.3, §21, AC-31 |
 | K-FU06-6 | Platform'da ek daraltma | **(a)** yok — kiracı + sürüm-belge bağı + silinmemiş | §14 |
 | K-FU06-7 | Web liste sütunu / süzgeci | **(a)** eklenmez; liste dosyaları diff'siz, BL-440 protokolü işlemez | §11, AC-25 |
 | K-FU06-8 | Sabiti yeni sürüme taşıma | **(a)** formda "Kaydederken belgenin güncel sürümünü kullan" kutusu (`RepinFileVersion`); `form_field_count: 25` | §3.4, §11.1, AC-13, AC-21 |
@@ -1074,10 +1135,24 @@ buna dahil.» K-FU06-23: «Asıl dosya değişince çeviriler yeniden kontrol ed
 |---|---|---|---|
 | K-FU06-24 | MLR'den sonra `Url` değişince (ör. başka video) içerik "MLR onaylı" kalıyor (F-8) | **(a)** `Url` değişimi de eşleşmeyi düşürür: yeni revizyon adımı `Url`'i saklar, eski revizyon için `UrlChangedAt` izi. Etki: adresi düzeltmek de yeni MLR ya da elle `yes` ister. **(b)** sınır adıyla kabul edilir: MLR'nin görmediği video temsilciye onaylı görünebilir | **(a)** — Beste, 2026-12-26: «düşsün» |
 
+### 19.4 Dokuzuncu tur kararları (KARAR — Beste, 2026-12-26; inceleme 2e763334 sonrası)
+
+Sahip iki öneriyi de kabul etti: «soruların önerilerin gibi».
+
+| Kimlik | Konu | Seçenekler ve etkisi | Karar | Pakette yeri |
+|---|---|---|---|---|
+| K-FU06-25 | Elle verilmiş `yes`, dosya ya da video adresi değişince kalıyor (F-15) | **(a)** Update dosyayı, sabit sürümü ya da `Url`'i değiştirirken aynı istekte `yes` açıkça gönderilmemişse saklı `yes` `auto` olur; form yazardan yeniden teyit ister. Etki: yazar her materyal değişiminde teyidi yeniler; `no` düşmez. **(b)** sınır adıyla kabul edilir: A dosyası için verilen elle teyit, sonradan bağlanan B dosyası ya da başka video için de geçerli görünür | **(a)** | §4.3, §11.1, §12, §13, AC-17, AC-21, AC-43, S-53, S-56, S-58 |
+| K-FU06-26 | MLR'den sonra serbest metin `FileRef` değişince içerik "MLR onaylı" kalıyor (F-20) | **(a)** adım `FileRef`'i de saklar ve `SameText` ile karşılaştırılır. Etki: serbest metni düzeltmek de yeni MLR ya da elle `yes` ister; alanı taşımayan eski revizyonda davranış K-FU06-22'deki gibidir (`FileRefChangedAt`). **(b)** serbest metin `FileRef` adıyla sınıra eklenir: dosya CRM'den sunulmaz, ama `fileRef` katalog yanıtında yeni değerle kalır | **(a)** | §3.2, §4.3, §5, §13, AC-31, AC-40, S-57 |
+
 ## 20. Follow-up Items
 
 - Yayımlanmış içeriğin dosya değişikliğini MLR'siz engellemek (K-FU06-5'in seçilmeyen (c) seçeneği; FU02 davranışını
-  değiştirir — ayrı karar). K-FU06-5 (b) ile değişiklik yalnız MLR eşleşmesini düşürür.
+  değiştirir — ayrı karar). K-FU06-5 (b) ile değişiklik yalnız MLR eşleşmesini, K-FU06-25 ile de elle `yes`'i düşürür.
+- **Adıyla sınırlar (sahip görsün; §4.3):**
+  - Aynı adresin arkasındaki dosya dış serviste değiştirilirse sistem bunu göremez; `mlr` ve elle `yes` kalır.
+  - `ContentBodyRef` ve `ContentAssetRef` değişince ne MLR eşleşmesi ne elle `yes` düşer; bu FU onları dosya olarak sunmaz.
+  - MLR gönderimi ile DL-2'nin canlıya çıkışı arasında değişmiş `FileRef` / `Url` izsizdir. GUID `FileRef` ve `Url` için kapanış
+    yazar kontrolüdür (AC-41); yalnız serbest metin `FileRef`'li eski içerik o listede yoktur.
 - MOD-0029 belge yaşam döngüsünün (askıya alma, emeklilik, yasal tutma) indirmede okunması (K-FU06-3 gerekçesindeki not).
 - Katalog listesinin sunucu tarafı süzme / sayfalaması (bugün bellek içi; içerik sayısı büyürse).
 - DOC-5 küçük resim (Faz G), DOC-7 açılma kaydı (ileride karar).
@@ -1101,11 +1176,11 @@ komutlarını değiştirdiği için modülün **mevcut** içerik yazma komutlar�
 | Komut | Olay adı | Nesne (tür) | Yol | Önceki/sonraki ya da değişen alanlar | İstisna sınıfı + gerekçe |
 |---|---|---|---|---|---|
 | `CreateKnowledgeContentCommand` | Create | KnowledgeContent | b | kimlik (`ContentId`); merkezi kayıt alan ayrıntısı tutmaz (AUD-001 §3) | — |
-| `UpdateKnowledgeContentCommand` (`HcpFacingSetting`, sabitleme dahil) | Update | KnowledgeContent | b | kimlik; alan içi geçmiş yok — sabitlemenin izi `PinnedFile.PinnedAt / PinnedBy` | — |
+| `UpdateKnowledgeContentCommand` (`HcpFacingSetting`, sabitleme ve K-FU06-25'in `yes` düşüşü dahil) | Update | KnowledgeContent | b | kimlik; alan içi geçmiş yok — sabitlemenin izi `PinnedFile.PinnedAt / PinnedBy` | — |
 | `ArchiveKnowledgeContentCommand` | LifecycleTransition | KnowledgeContent | b | kimlik; durum `→ archived` | — |
 | `CreateContentVariantCommand` | Create | KnowledgeContent | b | kimlik (yeni varyant) | — |
 | `MarkTranslationAssessedCommand` | Update | KnowledgeContent | b | kimlik; çeviri durumu `→ current` | — |
-| `SubmitKnowledgePathReviewCommand` (FU04; K-FU06-5) | LifecycleTransition — bugünkü bildirimi değişmez (`CrmCentralAudit.Lifecycle("KnowledgePath")`) | KnowledgePath (kimlik `PathId`; `services/Diten.CrmService/src/Diten.CrmService.Application/Features/Knowledge/Path/Review/KnowledgePathReviewContracts.cs:12-15`; F-11) | b | değişmez (zaten `ICentralAuditDeclaration` taşır); anlık görüntü adımına `FileVersionId` + `FileVersionRecorded` eklenir | — |
+| `SubmitKnowledgePathReviewCommand` (FU04; K-FU06-5, K-FU06-24, K-FU06-26) | LifecycleTransition — bugünkü bildirimi değişmez (`CrmCentralAudit.Lifecycle("KnowledgePath")`) | KnowledgePath (kimlik `PathId`; `services/Diten.CrmService/src/Diten.CrmService.Application/Features/Knowledge/Path/Review/KnowledgePathReviewContracts.cs:12-15`; F-11) | b | değişmez (zaten `ICentralAuditDeclaration` taşır); anlık görüntü adımına `FileVersionId` + `FileVersionRecorded` (K-FU06-5), `Url` (K-FU06-24) ve `FileRef` (K-FU06-26) eklenir | — |
 | Platform iç uçları (DL-1) | — | — | — | — | yazma komutu değil (salt okuma); tabloya komut olarak girmez |
 | `GetKnowledgeContentFileQuery`, `OpenKnowledgeContentFileQuery` | — | — | — | — | sorgu; DOC-7 kararı: açılma kaydı yok |
 
@@ -1118,20 +1193,23 @@ toplu sabitleme operatör komutu yok; yeni yazma komutu eklenmez.
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
 | DL-1 | Platform iç sürüm okuma ucu — bilgi + akış, anahtar kapısı, kiracı, izin listesi, kullanıcı uçları değişmez (AC-1…AC-5; S-1, S-2, S-7, S-19, S-21…S-23) — çekirdek; XMC, onay Beste (FU06-K6) | Platform iç okuma ucu, Sabitlenmiş dosya sürümü, Validation Rules, Failure Path to Verify, Authorization Convention, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-2 | CRM dosya uçları + sabitleme + katalog `file` + süzgeçler (`filePinned` dahil) + DOC-3 alanı ve kuralı (anlık görüntüde dosya sürümü) + okuyucu görünürlüğü (FU06-K7) ve yol anahtarı katmanı (K-FU06-18, K-FU06-19 — inceleyicinin `.path.read`'i dahil) + denetim bildirimi + mobil sözleşme notu + eski revizyonda dosya sürümü, `FileRef` değişim izi ve çeviri değerlendirmesi (K-FU06-22, K-FU06-23) (AC-6…AC-20, AC-23, AC-28…AC-38, AC-40, AC-42; canlı AC-41 zorunlu, AC-27 ve AC-39 isteğe bağlı; S-3…S-18, S-24…S-26, S-31…S-42, S-44…S-55); DL-3 ile aynı dağıtımda canlıya çıkar + K-11 yerleşim listesinin genişlemesi (K-FU06-14, MOD-0149 test dosyası, XMC-001); Gateway rotası yok, Range geçişi ölçülür — düşerse integration-agent | CRM dosya uçları ve katalog, Doktora gösterilebilir alanı, Sabitlenmiş dosya sürümü, FileRef biçimi, Doktora gösterilebilir kuralı, Katalog satırı ve süzgeçler, Okuma görünürlüğü, Mobil sözleşme notu, Validation Rules, Failure Path to Verify, Authorization Convention, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations, Audited Events (Denetlenen Olaylar) | CT-E2 + E4 (Gateway, AC-23) | plan kimliği yok | plan satırı yok |
-| DL-3 | Web: içerik formu alanı ve sabit sürüm satırı, ayrıntı sayfası ve sabit sürüm önizlemesi, 7 dil (AC-21, AC-22, AC-24…AC-26; S-20, S-27…S-30, S-43); yeni ekran yok; liste küçük görseli ve yol formu önizlemesi güncel sürümde kalır (K-FU06-16) | Web, Layout & Shell Contract, İçerik formu, Ayrıntı sayfası, Çeviri, Acceptance Criteria, Test Expectations | CT-E2 + E4 (görsel) | plan kimliği yok | plan satırı yok |
+| DL-2 | CRM dosya uçları + sabitleme + katalog `file` + süzgeçler (`filePinned` dahil) + DOC-3 alanı ve kuralı (anlık görüntüde dosya sürümü, `Url` ve `FileRef` — K-FU06-5, K-FU06-24, K-FU06-26; materyal değişince elle `yes`'in düşmesi — K-FU06-25) + okuyucu görünürlüğü (FU06-K7) ve yol anahtarı katmanı (K-FU06-18, K-FU06-19 — inceleyicinin `.path.read`'i dahil) + denetim bildirimi + mobil sözleşme notu + eski revizyonda dosya sürümü, `FileRef` / `Url` değişim izi ve çeviri değerlendirmesi (K-FU06-22, K-FU06-23, K-FU06-24) (AC-6…AC-20, AC-23, AC-28…AC-38, AC-40, AC-42, AC-43; canlı AC-41 zorunlu, AC-27 ve AC-39 isteğe bağlı; S-3…S-18, S-24…S-26, S-31…S-42, S-44…S-57); DL-3 ile aynı dağıtımda canlıya çıkar + K-11 yerleşim listesinin genişlemesi (K-FU06-14, MOD-0149 test dosyası, XMC-001); Gateway rotası yok, Range geçişi ölçülür — düşerse integration-agent | CRM dosya uçları ve katalog, Doktora gösterilebilir alanı, Sabitlenmiş dosya sürümü, FileRef biçimi, Doktora gösterilebilir kuralı, Katalog satırı ve süzgeçler, Okuma görünürlüğü, Mobil sözleşme notu, Validation Rules, Failure Path to Verify, Authorization Convention, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations, Audited Events (Denetlenen Olaylar) | CT-E2 + E4 (Gateway, AC-23) | plan kimliği yok | plan satırı yok |
+| DL-3 | Web: içerik formu alanı, yeniden teyidi (K-FU06-25) ve sabit sürüm satırı, ayrıntı sayfası ve sabit sürüm önizlemesi, 7 dil (AC-21, AC-22, AC-24…AC-26; S-20, S-27…S-30, S-43, S-58); yeni ekran yok; liste küçük görseli ve yol formu önizlemesi güncel sürümde kalır (K-FU06-16) | Web, Layout & Shell Contract, İçerik formu, Ayrıntı sayfası, Çeviri, Acceptance Criteria, Test Expectations | CT-E2 + E4 (görsel) | plan kimliği yok | plan satırı yok |
 
 ## Handoff
 
 - **Sıradaki adım:** CT-APR-02 bağımsız inceleme (yazandan ayrı oturum) → bulguların kapanışı → CT-APR-01 onay satırı.
   K-FU06-1…K-FU06-21 ve FU06-K7 kilitli (§19.1; K-FU06-21 kaydı `crm-mobile-answers-2026-12-09-owner-decisions.md`).
-  K-FU06-22 ve K-FU06-23 de kilitli (Beste, 2026-12-25; §19.2). K-FU06-24 de kilitli (Beste, 2026-12-26; §19.3). İnceleme 57ac11ff'in F-1…F-14'ü, 7286779b'nin F-1…F-7'si, b477c9af'ın F-1…F-4'ü
-  a19ce1a3'ün F-1…F-6'sı ve 7e0fff89'un F-7…F-14'ü pakete işlendi (§18, §18.1, §18.2); sonraki bağımsız inceleme bu sürümü ölçer.
+  K-FU06-22 ve K-FU06-23 de kilitli (Beste, 2026-12-25; §19.2). K-FU06-24, K-FU06-25 ve K-FU06-26 da kilitli
+  (Beste, 2026-12-26; §19.3, §19.4). İnceleme 57ac11ff'in F-1…F-14'ü, 7286779b'nin F-1…F-7'si, b477c9af'ın F-1…F-4'ü,
+  a19ce1a3'ün F-1…F-6'sı, 7e0fff89'un F-7…F-14'ü ve 2e763334'ün F-15…F-20'si pakete işlendi (§18, §18.1, §18.2, §18.3); sonraki bağımsız inceleme bu sürümü ölçer.
 - **MOD-0155-FU08 sahibine (aynı sahip):** ayna düzeltmesi FU08 dalında yapıldı (5f7ea6383); iki daldan **ikinci birleşen** K-11 listesini (MOD-0149 + FU06 + FU08 eylemleri), yorumu, özeti ve test adını günceller (§5, §18).
-- **CRM ekibine (K-FU06-21, FU06 canlıya çıkınca):** toplu kayıttan önce §18'deki MLR'li eski içerik listesini çıkarır
-  (AC-41; K-FU06-22), yazarlara "kontrol bitene kadar bu içerikleri kaydetmeyin" der; sonra sabitlenmemiş içerik listesini çıkarır, içerik yazarına iletir, kayıtları
-  izler ve AC-39 sorgusu boşalınca kanıtı yazar (§18).
-- **Beste'ye (sahip + Platform onayı):** DL-1 için XMC-001 onayı; CFG adımı (`CrmUser` ← `crm.knowledge.read`).
+- **CRM ekibine (K-FU06-21, FU06 canlıya çıkınca):** ilk kayıttan önce §18'deki MLR'li eski içerik listesini çıkarır
+  (AC-41; K-FU06-22), yazarlara "sonucu kayda geçmemiş içeriği kaydetmeyin; sonucu yazılanı düzeltin ya da kaydedin" der;
+  "Hayır" seçilen içerikleri yeni MLR yayımlanıp seçim Otomatik'e dönene kadar izler (F-17); sabitlenmemiş içerik listesini
+  çıkarır, içerik yazarına iletir, kayıtları izler ve AC-39 sorgusu boşalınca kanıtı yazar (§18).
+- **Beste'ye (sahip + Platform onayı):** DL-1 için XMC-001 onayı; CFG adımı (`CrmUser` ← `crm.knowledge.read`; canlıda AC-41
+  bittikten sonra, §18).
 - **Mobil ekibe (DL-2 kabulünden sonra):** §11.4 sözleşme notu.
 - **integration-agent'a (yalnız AC-23 kırmızıysa):** Gateway'de `Range` / koşullu istek başlıkları ve 206 / 304 geçişi.
 - Bu paket kod, commit, push ya da dağıtım izni değildir.
