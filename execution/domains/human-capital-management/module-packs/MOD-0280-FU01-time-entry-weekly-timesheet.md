@@ -707,7 +707,8 @@ totals (§5.4) the "current week" is the **viewing manager's**; each counted wee
 position, unit, setting or tenant, or a stored value the server does not know → **unreadable**: the tenant's zone is not
 used for any write.
 
-- Save, submit, correction, accept, reopen, timer start and timer undo: 503 `TIME_LOCAL_DAY_UNAVAILABLE`, nothing written.
+- Save, submit, correction, accept, dismiss, reopen, timer start and timer undo: 503 `TIME_LOCAL_DAY_UNAVAILABLE`, nothing
+  written. Dismiss is in the list because it stores the suggestion's local date.
 - Timer start and undo read the zone **before** they close the running timer (today `TimerService.StartAsync` closes first and
   asks after), so a refused start leaves the old timer running. In these two commands a failed seat or setting read in
   `IsEnabledForAsync` gives the same 503, not "timer off". Everywhere else `IsEnabledForAsync` keeps failing on a failed read;
@@ -723,15 +724,20 @@ used for any write.
   window; they are stored and not recomputed, so the mark can stay wrong. The duration is right. The timer is off on
   10 January (J-6); this is settled before it is switched on (§20).
 - `TimerDraftWriter` must **throw** here, not answer "week not writable": that answer clears the segment instants.
+- **Known limits while the zone cannot be read** (the timer is off on 10 January, J-6; both are settled before it is switched
+  on, §20): the instants of a segment stopped for an already approved week are not cleared by that close; the week answer
+  lists timer time not yet in the draft under "outside an open week" instead of "waiting".
+- **Known limit, as today:** a timer read that fails right after a successful start or undo answers an error although the
+  timer runs; the next page read shows it.
 
 **Saved data.** Days, `TimesheetWeek.TimeZoneId` and segments are never rewritten. A running timer closes at midnight of the
-zone it started in. After a move west, a row already in the draft with the same day, target and minutes is exempt from the
+zone it started in. After a move west, a row already in the draft with the same day, target, minutes and source (for a meeting also the same meeting) is exempt from the
 future-day check; a new or changed row is not. Known limit, as today: day targets and holidays of past weeks are computed at
 read time with today's seat.
 
 | Files (nothing else) | Tests |
 |---|---|
-| `services/Diten.Platform/src/Diten.Platform.Domain/Entities/TimeEntry/TimeEntrySettings.cs`; `TE/TimeEntryModels.cs`; a new command, validator and handler under `TE/Commands`, `TE/Validators`, `TE/Handlers/CommandHandlers`; `TE/Services/WorkCategoryMapping.cs`, `TimesheetWeekReader.cs`, `TimerDraftWriter.cs`, `TimerService.cs`; the handlers of save, submit, correction, accept, reopen, timer start, stop and undo; `API/Controllers/TimeEntryController.cs`; `J/Settings/index.js`, `J/core.js`; `V/Settings/Index.cshtml`, `V/Settings/_IndexL10n.cshtml`, `V/_IndexL10n.cshtml`; `R/Settings/SettingsIndex.{7}.resx`, `R/TimeEntryIndex.{7}.resx` | `ST/TimeEntryAdminHttpMongoTests.cs`, `ST/TimerHttpMongoTests.cs`, `ST/TimesheetHardeningHttpMongoTests.cs`, `WT/time-entry-t2b-admin.test.js`, `WT/time-entry-page.test.js`, `WT/time-entry-reason-code-bridge.test.js` |
+| `services/Diten.Platform/src/Diten.Platform.Domain/Entities/TimeEntry/TimeEntrySettings.cs`; `TE/TimeEntryModels.cs`; a new command, validator and handler under `TE/Commands`, `TE/Validators`, `TE/Handlers/CommandHandlers`; `TE/Services/WorkCategoryMapping.cs`, `TimesheetWeekReader.cs`, `TimerDraftWriter.cs`, `TimerService.cs`; the handlers of save, submit, correction, accept, dismiss, reopen, timer start, stop and undo; `API/Controllers/TimeEntryController.cs`; `J/Settings/index.js`, `J/core.js`; `V/Settings/Index.cshtml`, `V/Settings/_IndexL10n.cshtml`, `V/_IndexL10n.cshtml`; `R/Settings/SettingsIndex.{7}.resx`, `R/TimeEntryIndex.{7}.resx` | `ST/TimeEntryAdminHttpMongoTests.cs`, `ST/TimerHttpMongoTests.cs`, `ST/TimesheetHardeningHttpMongoTests.cs`, `WT/time-entry-t2b-admin.test.js`, `WT/time-entry-page.test.js`, `WT/time-entry-reason-code-bridge.test.js` |
 
 **Not in it:** `Features/WorkingHours/**`, the calendar feed, the task plan and the time zone endpoint for HCM (all in the
 MOD-0024 addendum); holiday country; the weekly reminder (stays in the tenant's zone); MDM; `ocelot.json`.
@@ -1340,14 +1346,16 @@ acceptance commit of each slice is in §27.
       tenant's time applies; 7 languages, same placeholders in each. For a zone that was never changed no date is shown.
 
 **Writes (T-51)**
-- [ ] CZ-7 When the zone cannot be read, save, submit, correction, accept, reopen, timer start and timer undo answer 503
+- [ ] CZ-7 When the zone cannot be read, save, submit, correction, accept, dismiss, reopen, timer start and timer undo answer 503
       `TIME_LOCAL_DAY_UNAVAILABLE` and write nothing; a timer running before a refused start or undo is still running after
-      it. Withdraw, discard of a correction draft and the approver's week view still answer. The page shows the week locked and says why; typed text stays.
+      it. Withdraw, discard of a correction draft and the approver's week view still answer. The page
+      shows a week loaded in that state locked and says why; after a refused save the week is not reloaded and the typed text stays.
 - [ ] CZ-8 In that state a timer can be stopped; its instants are **not** cleared and its draft row is written by the next save.
       With a failed seat or setting read the stop still answers success and a warning is logged, and `GET /timer` does not
       answer 200 with `timerEnabled: false`.
 - [ ] CZ-9 After the zone moved west, a week whose rows are unchanged is saved although a row now lies in the future; a new
-      or changed row on that day is refused with `TIME_ENTRY_FUTURE_DATE`.
+      or changed row on that day is refused with `TIME_ENTRY_FUTURE_DATE`, also when a timer row with the same day, target and
+      minutes is in the draft.
 - [ ] CZ-10 At the same instant (Sunday 22:30 UTC) the Istanbul person's current week is the new one and the Madrid person's
       the old one; each edit window moves with its own person.
 - [ ] CZ-11 A running timer closes at midnight of the zone it started in; after a change of the company's zone or of the
@@ -1419,7 +1427,7 @@ assertion line) goes into the acceptance evidence, and a sabotage that stays gre
 | T-48 | K9 | Table of spellings in `time-entry-core.test.js` (existing cases unchanged), cell behaviour in `time-entry-page.test.js` | remove the rule → 8:15 comes back; refuse every two-digit spelling |
 | T-49 | D3 (F-1) | **Before the timer is switched on anywhere; not part of DL-8…DL-10; own slice and approval, §20:** timer left running, page read at 00:10, then the midnight job → segment closed once at 00:00, no e-mail, banner shown | let the read send the e-mail → red; let the job send for a segment a read closed → red |
 | T-50 | R3 / DL-11 | HTTP + Mongo and `time-entry-t2b-admin.test.js`: CZ-1…CZ-6. The company has its timer **on** and one timer is running | bind the new endpoint to the switch command → the timer closes, red; let the switch command rebuild the row → the zone is gone, red; drop the IANA check; require the field on old rows; drop the permission, the tenant filter and the version condition, one run each; drop the old value from the audit; return the stored `ChangedAtUtc` for a row created by the time zone → year 0001, red; delete one language key; remove one placeholder in one language; show a date for a zone that was never changed; print `timeZoneChangedByUserId` in the cell |
-| T-51 | R3 / DL-11 | HTTP + Mongo, `time-entry-page.test.js`, reason-code bridge test: CZ-7…CZ-11. Tenant on **UTC**, one person in an Istanbul company and one in a Madrid company; for the zone the test provider answers `ZoneSource = Unreadable`; a test-only decorator that throws is put on the seat and setting reads of `IsEnabledForAsync` only. In the start and undo runs **another timer is running** and is still running after the 503. One run: withdraw, discard and the approver's view succeed | take the check out of one handler at a time: save, submit, correction, accept, reopen, timer start, timer undo (seven runs); move the zone read behind the close of the running timer → the old timer is stopped, red; turn a failed seat or setting read into "timer off" → no 503, red; let `LoadAsync` throw → withdraw, discard and the approver's view fail, red; treat "cannot be read" as "week not writable" → the segment instants are cleared, red; drop the exemption → the unchanged week is 400, red; exempt every row → the new row is saved, red; use the tenant's zone for the edit window; close the running timer in today's zone; delete the `core.js` mapping; remove the catch in `StopTimerHandler` (seat and setting, two runs); let `IsEnabledForAsync` answer `false` on a failed read |
+| T-51 | R3 / DL-11 | HTTP + Mongo, `time-entry-page.test.js`, reason-code bridge test: CZ-7…CZ-11. Tenant on **UTC**, one person in an Istanbul company and one in a Madrid company; for the zone the test provider answers `ZoneSource = Unreadable`; a test-only decorator that throws is put on the seat and setting reads of `IsEnabledForAsync` and on the seat read of reopen, never on the provider. In the start and undo runs **another timer is running** and is still running after the 503. One run: withdraw, discard and the approver's view succeed | take the check out of one handler at a time: save, submit, correction, accept, dismiss, reopen, timer start, timer undo (eight runs); remove the catch around the seat read of reopen; move the zone read behind the close of the running timer → the old timer is stopped, red; turn a failed seat or setting read into "timer off" → no 503, red; let `LoadAsync` throw → withdraw, discard and the approver's view fail, red; treat "cannot be read" as "week not writable" → the segment instants are cleared, red; drop the exemption → the unchanged week is 400, red; exempt every row → the new row is saved, red; use the tenant's zone for the edit window; close the running timer in today's zone; delete the `core.js` mapping; remove the catch in `StopTimerHandler` (seat and setting, two runs); let `IsEnabledForAsync` answer `false` on a failed read |
 
 Plus: build PASS (Platform, Web, gateway once routed); `verify_datatable_page.py --area TimeEntry --module Categories
 --reference slim` and `--module Approvals` (the grid page and the T4a Team totals page are expected to be skipped by
@@ -1927,8 +1935,8 @@ The review of `38d4125f…` was conditional (`docs/records/reviews/MOD-0280-FU01
 Version `a5180089…` was approved on 2026-12-25; the first stage of DL-11 (setting, command, endpoint, audit) was written on it.
 
 **Correction for the second stage (owner 2026-12-25).** The page shows the date of the last change, not the person (CZ-6);
-the name moves to §20. Added: the answer of a timer stop whose follow-up read fails (CZ-8) and `StopTimerHandler.cs` in the
-DL-11 list. Personal data, encryption, permission, tenant separation and deletion rules do not change.
+the name moves to §20. Added: the answer of a timer stop whose follow-up read fails (CZ-8), dismissing a suggestion among the refused writes (CZ-7),
+and `StopTimerHandler.cs` and `DismissTimeSuggestionHandler.cs` in the DL-11 list. Personal data, encryption, permission, tenant separation and deletion rules do not change.
 **This version waits for its review, the owner's approval and the approval row.**
 
 ## 22. Legal — must confirm before go-live (not a start blocker)
