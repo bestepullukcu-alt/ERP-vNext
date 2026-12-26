@@ -199,6 +199,63 @@ describe("Task Center quick create", () => {
     });
   });
 
+  describe("double press on the create button", () => {
+    let release;
+
+    // A create that stays in flight until the test answers it: the window a second press lands in.
+    beforeEach(() => {
+      global.TasksApi.create = (payload) => {
+        created.push(payload);
+        return new Promise((resolve, reject) => { release = { resolve, reject }; });
+      };
+      document.getElementById("quickTitle").value = "Inspect line 3";
+      document.getElementById("quickDueAt").value = "2026-08-01";
+    });
+
+    const button = () => document.getElementById("quickSubmit");
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+    it("[MOD-0024:BL-325] sends one request while the first is still in flight", async () => {
+      button().click();
+      button().click();
+
+      expect(created).toHaveLength(1);
+      expect(button().disabled).toBe(true);
+
+      release.resolve({ ok: true, status: 201, data: "id-1" });
+      await settle();
+    });
+
+    it.each([
+      ["success", { ok: true, status: 201, data: "id-1" }],
+      ["a refusal", { ok: false, status: 403, data: null }],
+      ["the required-field handover", { ok: false, status: 400, reasonCode: "TASK_FIELD_VALUE_INVALID", data: null }]
+    ])("[MOD-0024:BL-325] can be pressed again after %s", async (_name, result) => {
+      button().click();
+      release.resolve(result);
+      await settle();
+
+      expect(button().disabled).toBe(false);
+      document.getElementById("quickTitle").value = "Second task";
+      document.getElementById("quickDueAt").value = "2026-08-02";
+      button().click();
+      expect(created).toHaveLength(2);
+
+      release.resolve({ ok: true, status: 201, data: "id-2" });
+      await settle();
+    });
+
+    it("[MOD-0024:BL-325] is unlocked when the request throws", async () => {
+      const pending = global.WcnQuickCreate.submit();
+      expect(button().disabled).toBe(true);
+
+      release.reject(new Error("boom"));
+
+      await expect(pending).rejects.toThrow("boom");
+      expect(button().disabled).toBe(false);
+    });
+  });
+
   describe("handover to the detailed form (K9 / DEV-1)", () => {
     it("carries the current draft to /Tasks/Create without losing it", () => {
       document.getElementById("quickTitle").value = "Half typed";
