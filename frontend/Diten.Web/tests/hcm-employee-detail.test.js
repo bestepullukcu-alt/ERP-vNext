@@ -281,11 +281,15 @@ describe("HCM request summary", () => {
 /* MOD-0251 DL-3 (Ek-15) — the cancellation and the similar-person decision under their own names, in all seven languages. */
 describe("history of a similar-person decision and a cancellation", () => {
   const languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
+  // The bridge says for each word of the page whether it is the page's own or a shared one, and under which name.
+  const bridge = Object.fromEntries([...read("Views", "HCM", "Employees", "_DetailL10n.cshtml")
+    .matchAll(/^\s+(\w+) = (Shared)?Localizer\["([\w.]+)"\]/gm)].map(([, key, shared, name]) => [key, { shared: !!shared, name }]));
+  const entries = (...file) => Object.fromEntries([...read(...file).matchAll(/<data name="([\w.]+)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)]
+    .map(([, name, value]) => [name, value]));
   const wordsOf = (language) => {
-    const xml = read("Resources", "Views", "HCM", "Employees", `EmployeeMasterDetail.${language}.resx`);
-    const values = {};
-    for (const [, key, value] of xml.matchAll(/<data name="(\w+)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)) values[key] = value;
-    return Object.fromEntries(Object.keys(words).map((key) => [key, values[key]]));
+    const own = entries("Resources", "Views", "HCM", "Employees", `EmployeeMasterDetail.${language}.resx`);
+    const shared = entries("Resources", `SharedResource.${language}.resx`);
+    return Object.fromEntries(Object.keys(words).map((key) => [key, (bridge[key]?.shared ? shared : own)[bridge[key]?.name]]));
   };
   const chosen = "3f1c2a9e-0000-4000-8000-000000000001";
   const row = (event, changes) => ({ occurredAtUtc: "2026-05-01T10:30:00+00:00", event, actor: named("Deneme"), reason: null, changes });
