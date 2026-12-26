@@ -17,10 +17,10 @@ risk: "HIGH — OD-2 A kararıyla (2026-12-15) Platform'a kiracı kapsamlı yeni
 owner: module-pack-author
 branch: feature/crm/mod-0155-fu11-crm-business-clock
 started: 2026-12-15
-target: TBD (OD-1…OD-12 karara bağlandı 2026-12-15 · OD-2b, OD-6b ve OD-9 değişikliği 2026-12-16 · OD-7b 2026-12-25 · sırada E-0 sayılarının raporu + CT-APR-02 bağımsız inceleme + CT-APR-01 onay satırı + ready-for-dev sahip kararı; dağıtımdan önce E-0 kapısı (§18); dağıtım dört dilim birlikte, 00:00 – (24 − E-0 (e)'de ölçülen en büyük fark) UTC; tablo değerleriyle 00:00–19:00 — OD-6b, tur 3 F-17)
+target: TBD (OD-1…OD-12 karara bağlandı 2026-12-15 · OD-2b, OD-6b ve OD-9 değişikliği 2026-12-16 · OD-7b 2026-12-25 · OD-13 2026-12-26 · sırada E-0 sayılarının raporu + CT-APR-02 bağımsız inceleme + CT-APR-01 onay satırı + ready-for-dev sahip kararı; dağıtımdan önce E-0 kapısı (§18); dağıtım DL-1…DL-4 birlikte (DL-5 bağımsız), 00:00 – (24 − E-0 (e)'de ölçülen en büyük fark) UTC; tablo değerleriyle 00:00–19:00 — OD-6b, tur 3 F-17)
 form_field_count: 0
-decision_ids: [K-FC-4, OD-1, OD-2, OD-3, OD-4, OD-5, OD-6, OD-7, OD-8, OD-9, OD-10, OD-11, OD-12, OD-2b, OD-6b, OD-7b]
-decision_record: docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md (OD-1…OD-12 KARAR 2026-12-15; K-FC-4 öne alındı; OD-2b, OD-6b ve OD-9 değişikliği 2026-12-16; OD-7b 2026-12-25)
+decision_ids: [K-FC-4, OD-1, OD-2, OD-3, OD-4, OD-5, OD-6, OD-7, OD-8, OD-9, OD-10, OD-11, OD-12, OD-2b, OD-6b, OD-7b, OD-13]
+decision_record: docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md (OD-1…OD-12 KARAR 2026-12-15; K-FC-4 öne alındı; OD-2b, OD-6b ve OD-9 değişikliği 2026-12-16; OD-7b 2026-12-25; OD-13 2026-12-26)
 predecessor: MOD-0155-FU01 (PlannedVisit, iptal kuralı) · MOD-0155-FU02 (rapor, 48 saat kuralı, VisitWorkStatus) · WP-E2E-FIX-1 (UTC "bugün") · WP-VW-W1/W2/W3/W3E/W3L/W4/W5 (çalışma durumu, çalışma alanı, yürütme, QR, kanıt istisnası, rapor v2, bildirim) · WP-VP-3A/4A (plan haftası durumu)
 consumers: mobil uygulamalar (Android, iOS — Cihan'ın ekibi) · Web Ziyaret Çalışma Alanı ve Ziyaret Planlama · CRM arka plan bildirim işi
 dependencies:
@@ -37,12 +37,12 @@ dependencies:
 > Bu paket bir planlama + hazırlık belgesidir. `ready-for-dev` geçişi ve kod izni AYRI sahip kararıdır. Açık sorular
 > OD-1…OD-12 karara bağlandı (2026-12-15, CT önerileri aynen); Platform XMC-001 izni verildi; 2026-12-16'da OD-2b (uç
 > yeri ve kapısı) ve OD-6b (yerel gece yarısı bütün ülkeler için) karara bağlandı, OD-9 değişti (GMG kiracı saat dilimi
-> değiştirilmez). Tur 1 bağımsız incelemesinin (300b7b55, UYGUN DEĞİL) 16 bulgusu tur 2'de işlendi; tur 2 incelemesinin (38084c43, KOŞULLU) 8 bulgusu tur 3'te işlendi (§19). Tur 3 incelemesinin (d1f65cb7, KOŞULLU; 0 engel, 0 orta) 5 düşük bulgusu tur 4'te işlendi (§19). Tur 4 incelemesinin (c04b7c2a, KOŞULLU; 0 engel, 2 orta, 6 düşük) F-25…F-32'si tur 5'te işlendi (2026-12-25, §19); OD-7b **sahip kararı, 2026-12-25** (A). Sırada E-0 ölçümü, CT-APR-02 bağımsız inceleme, sonra CT-APR-01 onay satırı. `@orchestrator` bu paketle kod yazamaz.
+> değiştirilmez). Tur 1 bağımsız incelemesinin (300b7b55, UYGUN DEĞİL) 16 bulgusu tur 2'de işlendi; tur 2 incelemesinin (38084c43, KOŞULLU) 8 bulgusu tur 3'te işlendi (§19). Tur 3 incelemesinin (d1f65cb7, KOŞULLU; 0 engel, 0 orta) 5 düşük bulgusu tur 4'te işlendi (§19). Tur 4 incelemesinin (c04b7c2a, KOŞULLU; 0 engel, 2 orta, 6 düşük) F-25…F-32'si tur 5'te işlendi (2026-12-25, §19); OD-7b **sahip kararı, 2026-12-25** (A). OD-13 (durağın koordinatı) **sahip kararı, 2026-12-26**; tur 6'da işlendi. Sırada E-0 ölçümü, CT-APR-02 bağımsız inceleme, sonra CT-APR-01 onay satırı. `@orchestrator` bu paketle kod yazamaz.
 >
-> **Ne getirir (dört dilim):** CRM'in "bugün" sorusunu tek bir soyutlamaya (`ICrmBusinessClock`) bağlar. Ziyaret
+> **Ne getirir (beş dilim):** CRM'in "bugün" sorusunu tek bir soyutlamaya (`ICrmBusinessClock`) bağlar. Ziyaret
 > planlama, çalışma alanı, rapor, yürütme, QR, kanıt istisnası ve hedef durumu "bugün"ü UTC'den değil temsilcinin
 > saat diliminden alır; rapor teslim süresi yerel gece yarısından hesaplanır; takvim okumaları eklemeli `today` ve
-> `timeZone` alanı taşır; Web ve mobil "bugün"ü sunucudan okur.
+> `timeZone` alanı taşır; Web ve mobil "bugün"ü sunucudan okur. Beşinci, küçük dilim iki takvim okumasındaki her durağa kurumunun koordinatını ekler (OD-13).
 >
 > **Kaynak:** canlı bulgu (AZ saha açılışı, kiracı GMG, Bakü UTC+4): yerel 00:00–04:00 arasında sunucu bir önceki günde
 > sanıyor — plan haftası durumu, ziyaret çalışma durumu (bugün / kaçırıldı / planlandı), rapor süresi, geçmiş gün
@@ -51,7 +51,7 @@ dependencies:
 > (`docs/records/decisions/2026-12/crm-mobile-faz-c-owner-decisions-01.md:35`); sahip 2026-12-15'te bu konuyu öne aldı
 > ve bu paketi istedi. Öne alma ve OD-1…OD-12 kararları `docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md`'de kayıtlıdır
 > (2026-12-15; sahip: «kararlar önerilerin gibi»).
-> Kod atıfları `origin/main` 2ddfd66aa'dan ölçüldü (2026-12-15); kayan satırlar tur 5'te b0b6c0e02'den yeniden ölçüldü (2026-12-25; `AuditTrailStandardTests.cs:68` 911ed3a72'den). Mobil atıf yok: mobil kaynak bu depoda değil.
+> Kod atıfları `origin/main` 2ddfd66aa'dan ölçüldü (2026-12-15); kayan satırlar tur 5'te b0b6c0e02'den yeniden ölçüldü (2026-12-25; `AuditTrailStandardTests.cs:68` 911ed3a72'den); OD-13 atıfları (§3.6) 5f2784028'den (2026-12-26). Mobil atıf yok: mobil kaynak bu depoda değil.
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -96,9 +96,13 @@ CRM'in arka plan bildirim işi.
 | Gecikme e-postası taraması (arka plan) | UTC | UTC kalır (token yok); e-posta en çok ofset kadar geç, asla erken değil | OD-3 |
 | Okuma yanıtları | "bugün" yok | eklemeli `today` (`yyyy-MM-dd`) ve `timeZone` (IANA) | OD-7 |
 | Web çalışma alanı "bugün"ü | tarayıcının **UTC** günü (`visit-workspace.js:58`) | sunucunun `today`'i | OD-10 |
+| Durağın koordinatı | iki takvim satırında yok; mobil kurum kayıtlarını tek tek okuyor | satırda eklemeli `latitude` / `longitude` (§3.6) | OD-13 |
 | UTC kiracı / UTC'ye düşen temsilci | — | bugünküyle bayt bayt aynı (gerileme yok) | — |
 
 **Yeni kullanıcı metni yok** (OD-7 A: ekranda saat dilimi etiketi yok — §11.4).
+
+**Durak koordinatı neden burada (OD-13).** Saat konusu değildir; FU11 aynı iki takvim ucunun yanıtına, handler'ına ve mobil notuna
+zaten dokunduğu için, aynı dosyalarda ikinci bir paket açmamak üzere küçük ve bağımsız bir dilim (DL-5) olarak eklendi.
 
 ## 2. Ownership and Boundaries
 
@@ -117,6 +121,8 @@ değişmez; OD-2b ucu mevcut tenant-security rotasından geçer, §15); çalış
 (MOD-0362 — saat dilimi alanı yok, gün türünü verir, FU11 onu değiştirmez); zaman damgaları (`CreatedAt`, `ExecutedAt`,
 `StartedAt`, bildirim kuyruğu tıkları) — bunlar UTC anıdır ve UTC kalır (§4.1 C sınıfı); `.antigravity/**`,
 `_Layout.cshtml`, Archive, başka domain'ler.
+
+**Durak koordinatı (OD-13):** yalnız okuma. Kurum kaydı ve koordinatı MOD-0149'dadır; FU11 onu yazmaz, düzeltmez, tahmin etmez.
 
 **SoR sınırı.** Kiracı saat dilimi Platform'dadır (`Tenant.cs:42`, `:131`); koltuk Platform'da; tüzel kişilik ülkesi
 MDM'de; ülke → saat dilimi tablosu CRM'de (`CountryTimeZones.cs:14-30`, FU-MDM-LE-TIMEZONE gelene kadar). FU11 hiçbirini
@@ -320,9 +326,42 @@ Yeni test `services/Diten.CrmService/tests/Diten.CrmService.Application.Tests/Bu
   taşımaz (kırılgan izin listesi yok).
 - Testin kırmızısı dosya:satır:metin listesidir. Sabotaj kanıtı S-7 (§17.1).
 
+### 3.6 Durak koordinatı (OD-13)
+
+Sahip kararı, 2026-12-26: durağın koordinatı haftalık plana ve ajandaya eklenir. İhtiyaç mobil ekibin: iki yanıtta koordinat yok, rota
+için kurum kayıtlarını tek tek okuyorlar. Ölçüm (5f2784028):
+
+| Uç | Durak satırı | Bugün | OD-13 |
+|---|---|---|---|
+| `GET api/crm/visit-workspace/calendar` (`VisitWorkspaceController.cs:30`) — haftalık plan; tek gün istenince günün ajandası | `WorkspaceVisitDto` (`VisitWorkspaceModels.cs:28-77`): yazılmış ziyaret ve taslak haftanın önizleme ziyareti | `accountId`, `accountDisplayName`, `accountAddress` var; koordinat yok | **eklenir** |
+| `GET api/crm/visit-report/calendar` (`VisitReportController.cs:34`) — eski takvim; mobile "yeni geliştirmede kullanmayın" denmiş (`MOBILE-ANSWERS-2026-12-07.md`, soru 7), kaldırılmadı | `VisitCalendarItemDto` (`VisitReportModels.cs:87-124`) | koordinat yok; hekim ziyaretinde kurum kimliği ve adı da yok (yalnız hedefin adı) | **eklenir** |
+| `GET api/crm/visit-plan/sessions/{id}` (`VisitPlanningController.cs:157`) | durak satırı **yok**: `PlanningSessionDto` seçilen kurum / hekimleri ve hafta durumlarını taşır, gün ya da sıra taşımaz (`VisitPlanningModels.cs:229-266`) | aynı planın `…/sessions/{id}/targets` ucu seçilen kurumların koordinatını tek istekte zaten verir (`VisitTargetStatusModels.cs:105-106`) | değişmez |
+
+- **Alanlar.** İki kaydın da **sonuna** `double? Latitude = null, double? Longitude = null` (JSON `latitude`, `longitude`; ad ve tür emsali
+  `MyAccountItemDto`, `GetMyAccountsQuery.cs:39-42`). İsteğe bağlıdır; mevcut alanların adı, türü ve sırası değişmez, eski
+  istemci etkilenmez.
+- **Kaynak: ziyaretin kendi kurumu.** Satırın `AccountId`'si; o boşsa ve hedefin kendisi kurumsa `TargetId` — adresin bugünkü kuralı
+  (`GetWorkspaceCalendarHandler.cs:346`). Birden çok kurumda çalışan hekimde ziyaretin yazıldığı kurum geçerlidir; hekimin
+  öteki kurum bağlarına bakılmaz. Taslak ziyarette önizleme satırının `AccountId`'si kullanılır.
+- **Ek okuma yok.** İki handler da kurumları adları için zaten tek toplu sorguyla okur (`VisitTargetNameReader.cs:29-34` →
+  `AccountRepository.cs:18-28`, `$in`; çağrılar `GetVisitCalendarHandler.cs:121`, `GetWorkspaceCalendarHandler.cs:241`) ve kaydın
+  tamamını alır. `NamedTarget`'ın (`VisitTargetNameReader.cs:61-62`) sonuna iki isteğe bağlı alan eklenir, aynı okumadan dolar.
+  Satır başına okuma ve ikinci toplu okuma yasaktır.
+- **Değer yoksa null.** Ziyaretin kurumu yoksa, kurum bulunamıyorsa (silinmiş, başka kiracı) ya da kurumda koordinat yoksa iki alan da
+  `null`'dır. Kurumda enlem ya da boylamdan yalnız biri doluysa ikisi de `null`'dır (başlatma kuralı da bunu "koordinatsız"
+  sayar — `VisitExecutionRules.cs:56`). `0,0` ya da şehir merkezi değeri üretilmez; kayıtlı değer olduğu gibi döner.
+- **Görünürlük: kurum adıyla aynı kural.** Bugün çalışma alanı satırındaki kurum adı ve adresi MOD-0149-FU02'nin bölge süzgecine girmez: FU02 yalnız
+  Hesaplar ve Kişiler uçlarını daraltır, `ListByIdsAsync`'i ve ziyaret hedef adlarını bilerek dışarıda bırakır (FU02 §6). Koordinat
+  da aynı kurala uyar: satır geliyorsa gelir. Temsilci kendi ziyaretinin kurumunu, kurum sonradan bölgesinin dışına çıksa bile, adı ve koordinatıyla
+  görür; kurum kartı ise 404 kalır. Satırı göremeyen koordinatı da göremez: başka temsilcinin takvimi `crm.planned-visit.read-all`
+  ister; yoksa çalışma alanı 403 `resource_not_caller` (`GetWorkspaceCalendarHandler.cs:107-112`), eski takvim o satırları döndürmez
+  (`GetVisitCalendarHandler.cs:87`). Anahtarı olan yönetici satırı koordinatıyla görür. Eski takvimde kurum adı alanı eklenmez. Yeni kapı ve yeni süzgeç yok.
+- **Eklenmeyenler:** yerleşmemiş ziyaretler (`WorkspaceUnplacedDto` — günü ve sırası yok, durak değil), `POST …/visit-plan/preview`
+  (taslak duraklar çalışma alanı takviminde zaten var) ve planlı ziyaret listesi. Web ekranı değişmez.
+
 ## 4. Entity Fields
 
-Yeni entity, alan ya da indeks yok (OD-3 A kararı, §4.3). Bu bölüm "bugün" ve gün türetmesi yapan her noktanın
+Yeni entity, alan ya da indeks yok (OD-3 A kararı, §4.3; OD-13 var olan `Account.Latitude` / `Longitude`'u okur, `Account.cs:31-32`). Bu bölüm "bugün" ve gün türetmesi yapan her noktanın
 envanteridir.
 
 ### 4.1 İş günü noktaları envanteri (kapsam içi)
@@ -465,6 +504,13 @@ Yeni alan, koleksiyon ya da indeks yok (OD-3 A kararı, 2026-12-15). Reddedilen 
 - Bu dalda yeni yazılan mobil not: `execution/domains/commercial-suite/work-packs/mobile/2026-12-15-business-clock/MOBILE-NOTE-MOD-0155-FU11-business-clock.md`.
 - Testler: `BusinessClock/BusinessClockContractTests.cs` (HTTP); Web testleri `frontend/Diten.Web.Tests/` altında (`VisitWorkspaceTodayTests`, `VisitPlanningTodayTests`; OD-7b ile `VisitEvidenceExceptionTodayTests`, `PlannedVisitCreateTodayTests`; §17.2).
 
+**DL-5 — durak koordinatı** (OD-13, §3.6)
+- `Features/PlannedVisit/VisitTargetNameReader.cs` (`NamedTarget`'a iki isteğe bağlı alan, aynı okumadan).
+- `Features/VisitWorkspace/VisitWorkspaceModels.cs` (`WorkspaceVisitDto` eki) + `Handlers/QueryHandlers/GetWorkspaceCalendarHandler.cs`.
+- `Features/VisitReport/VisitReportModels.cs` (`VisitCalendarItemDto` eki) + `Handlers/QueryHandlers/GetVisitCalendarHandler.cs`.
+- Mobil not dosyasına (yukarıdaki) 8. madde.
+- Test: yeni `services/Diten.CrmService/tests/Diten.CrmService.Application.Tests/VisitWorkspace/VisitStopCoordinatesTests.cs`.
+
 **Hiçbir dilimde:** MDM, Auth, Gateway kodu. Platform kodu yalnız OD-2 A / OD-2b'nin tek salt-okur eylemi
 (XMC-001 izniyle, DL-1). Gateway değişmez (§15).
 
@@ -479,6 +525,7 @@ Yeni alan, koleksiyon ya da indeks yok (OD-3 A kararı, 2026-12-15). Reddedilen 
 - §4.2'deki başka modül dosyaları (MOD-0168, fiyat, MOD-0151, MOD-0162, MOD-0165, MOD-0150) — değişmez (XMC-001).
 - `CountryTimeZones.ForCountry` ve `CountryTimeZones.Local` davranışı — değişmez (ön sipariş belgesi kullanıyor).
 - Komut kayıtları (`record … Command`) ve denetim beyanları — değişmez (§21).
+- `IAccountRepository`, `AccountRepository`, kurum uçları ve MOD-0149-FU02'nin görünürlük kodu — değişmez (OD-13 yalnız var olan toplu okumayı kullanır).
 - `IOrganizationSeatReader`, `PlatformOrganizationSeatReader`, `ILegalEntityCountryReader`, `MdmLegalEntityCountryReader` —
   değişmez (çağrılır, kopyalanmaz).
 - Web görünümleri (`Views/CRM/VisitWorkspace/Index.cshtml`, `Views/CRM/VisitPlanning/*.cshtml`, `Views/CRM/VisitEvidenceSettings/*`,
@@ -501,6 +548,8 @@ Yeni alan, koleksiyon ya da indeks yok (OD-3 A kararı, 2026-12-15). Reddedilen 
 | MOD-0155-FU08 (kod dalı `feature/crm/mod-0155-fu08-workcenter-visit-provider`) | `VisitWorkItems` klasörü `VisitReportDeadline.For(DateOnly)` imzasını ve UTC [bugün−2, bugün] penceresini kullanır (FU08 paketi :237, :286-287, :652) | **FU08 önce birleşirse** (K-FC-16 bunu öngörür) FU11 o çağrıyı yeni imzaya ve pencereyi kaynağın bölgesine taşır, A37 olarak envantere ve DL-3'e ekler; `VisitWorkItems` koruma taramasına kendiliğinden girer (§3.5). FU11 önce birleşirse FU08 aynı işi yapar (tur 2 F-6) |
 | Yerel dal `wp/vw-w4-fix-f` (eczane stok adedi, 7d57c0eb9; main'de değil) | — | ortak dosya yok (`VisitReportV2Rules.cs` ve eczane rapor ekranı; FU11 `VisitReportV2Handlers.cs`'e dokunur); sıra serbest |
 | MOD-0155-FU10 (draft) | ortak dosyalar `SubmitVisitReportHandler.cs`, `VisitPlanningModels.cs`, `details.js`; OD-7b ile planlı ziyaret sözleşmesi (`PlannedVisitContract.cs`, handler'ı) | davranış çakışması yok (FU10 alan siler, FU11 gün hesabını değiştirir); kendi sırası FU08 → MOD-0162-FU06 → FU09 → FU10 (K-FU10-7). FU11 bu sıradan bağımsızdır; ikinci birleşen metin çakışmasını çözer (tur 2 F-6) |
+| MOD-0155-FU09 (df6c366de) ve FU10 (18afda638) — yalnız OD-13 için | `WorkspaceVisitDto`, `VisitCalendarItemDto`, `NamedTarget` | İki paket de bu üç kayda alan eklemez ya da alan silmez. FU10'un mimari kapısı ilk ikisini kök tür olarak tarar; `Latitude` / `Longitude` yasak sözcük değildir, kök listesi değişmez. **Birleşme kuralı:** hangi paket sonradan alan eklerse, önce birleşenin alanlarının **ardına** ekler; önce birleşenin alanı silinmez, yeri değişmez. Sıra serbest |
+| MOD-0149 kurum kaydı (`Account.cs:31-32`) ve MOD-0149-FU02 (main'de, b321fb4b6) | durak koordinatının kaynağı ve görünürlük kuralı (OD-13, §3.6) | var (main); koordinatın doluluğu kurum kaydına bağlıdır, FU11 doldurmaz |
 
 ## 8. Runtime Constraints
 
@@ -524,6 +573,7 @@ Yeni alan, koleksiyon ya da indeks yok (OD-3 A kararı, 2026-12-15). Reddedilen 
   (`PlatformLookupProvider.cs:476-496`) — Windows ana makinede Windows kimliği (`Azerbaijan Standard Time`), Linux'ta
   IANA kimliği yazılır. Saat ikisini de kabul eder, yanıtta her zaman IANA döner. Canlı ana makinenin işletim sistemi bu
   depoda yazılı değil (doğrulanmadı — §19).
+- **Durak koordinatı (OD-13)** okuma eklemez: iki takvimdeki toplu kurum okuması sayısı aynı kalır (AC-36). Koordinat günlüğe yazılmaz.
 - **Soft delete, kiracı yalıtımı, yetki** değişmez. **GlobalEntity yok.**
 
 ## 9. Layout & Shell Contract
@@ -550,6 +600,7 @@ istemcisi yoktur (OD-2 A kararının kiracı saat dilimi okuyucusu hariç — `I
 - FU11: `todayYmd()` takvim yanıtının `today` alanını döndürür; ilk yüklemede (yanıt gelmeden) tarayıcı günüyle hafta
   istenir, yanıttaki `today` farklı haftadaysa durum `today`'in haftasına çekilir ve takvim bir kez yeniden istenir.
   `workspace-core.js` (`:284` `ymd` UTC biçimleyicisi) değişmez — tarih biçimlemesidir, "bugün" değil.
+- OD-13'ün `latitude` / `longitude` alanları Web'de çizilmez; ekran değişmez.
 
 ### 11.2 Web Ziyaret Planlama ayrıntısı (OD-10)
 
@@ -611,6 +662,8 @@ Yeni kullanıcı girdisi yok. Mevcut kurallar aynı hata koduyla kalır; yalnız
 | MDM 403 (çağıranda `mdm.legal-entities.read` yok) | aynı (1. halka sorulamadı) |
 | Kiracı saat dilimi kimliği ana makinede yüklenemez (`Mars/Olympus`) | bir sonraki halka; istisna yok |
 | Yönetici (koltuk okuma anahtarı yok) temsilcinin takvimini okur | satır kuralları 2. / 3. halkayla (OD-4); 5xx yok |
+| Durağın kurumu yok, silinmiş ya da koordinatsız (OD-13) | 200; `latitude` ve `longitude` ikisi de `null` |
+| Kurum temsilcinin bölgesinden çıkmış, ziyaret onun (OD-13) | satırda kurum adı ve koordinat birlikte gelir; kurum kartı 404 (FU02, değişmez) |
 | Başka kiracının ziyareti | 404 (değişmez) |
 | Eşzamanlı yazma (sürüm çakışması) | bugünkü 409 sürüm çakışması; FU11 sırayı değiştirmez |
 | Yetkisiz çağıran | bugünkü 403 (uç kapıları değişmez) |
@@ -623,6 +676,8 @@ Yeni kullanıcı girdisi yok. Mevcut kurallar aynı hata koduyla kalır; yalnız
 - **Platform / MDM okumaları çağıranın token'ıyla** yapılır; çağıranın kendi koltuğu anahtarsızdır, başkasının koltuğu
   `platform.organization-seats.read` ister, tüzel kişilik `mdm.legal-entities.read` ister. Bu anahtarlar FU11 ile
   verilmez; yoksa zincir düşer (OD-4, E-0).
+- **Durak koordinatı (OD-13)** iki takvimin mevcut kapısına bağlıdır (çalışma alanı `crm.visit-report.read` + `crm.visit-plan.read`, eski takvim `crm.visit-report.read`; başkasının takvimi için
+  `crm.planned-visit.read-all`); kurum adıyla aynı kural (§3.6).
 - **OD-2 A / OD-2b** Platform'daki yeni uç (`GET api/platform/tenant-security/time-zone`) kiracı aktörüne açık, yalnız
   çözülmüş kiracının saat dilimini döndürür (yol parametresinde kiracı kimliği yok — kiracılar arası okuma yapısal olarak
   imkânsız; `platform_admin` / `partner_admin` ara katmanda 403). Kapı: `[Authorize]` + `[LoginOnly(reason)]`; yeni izin
@@ -631,7 +686,7 @@ Yeni kullanıcı girdisi yok. Mevcut kurallar aynı hata koduyla kalır; yalnız
 
 ## 15. Gateway / API Routing Decision
 
-Karar: CRM tarafında Gateway değişikliği **gereksiz**. FU11 yeni CRM ucu açmaz; eklemeli alanlar mevcut
+Karar: CRM tarafında Gateway değişikliği **gereksiz**. FU11 yeni CRM ucu açmaz; eklemeli alanlar (OD-13 dahil) mevcut
 `/api/crm/visit-workspace/{everything}` (`ocelot.json:3476-3484`) ve `/api/crm/visit-report/{everything}`
 (`ocelot.json:3458-3466`) rotalarından ve ziyaret planlama rotasından geçer. Koltuk okuması mevcut
 `/api/platform/organization/seats/{userId}` ve `/seats/lookup` rotalarını kullanır (`ocelot.json:244`, `:276`).
@@ -676,7 +731,7 @@ temsilci; "UTC temsilcisi" = zinciri UTC'ye düşen temsilci.
 - [ ] AC-21 (zorunlu) — Hekim içgörüsü 90 gün eskimesi temsilcinin yerel gün farkıyla hesaplanır (yerel 90. gün güncel, 91. gün süresi dolmuş) (S-21).
 
 **DL-4 — sözleşme eki, Web, mobil not**
-- [ ] AC-22 (zorunlu) — `GET api/crm/visit-workspace/calendar`, `GET api/crm/visit-report/calendar`, `GET api/crm/visit-plan/sessions/{id}` yanıtları `data.today` (`yyyy-MM-dd`) ve `data.timeZone` (IANA) taşır (OD-7 A); öteki alanlar ve sıraları bugünkü gibidir (mevcut sözleşme testleri değişmeden yeşil; yeni test JSON anahtar listesini ölçer); `GET api/crm/visit-report/contract` metinlerinde ve kanıt istisnasının geçmiş gün hata metninde "UTC" geçmez, temsilcinin iş günü yazar (tur 5 F-28) (S-22).
+- [ ] AC-22 (zorunlu) — `GET api/crm/visit-workspace/calendar`, `GET api/crm/visit-report/calendar`, `GET api/crm/visit-plan/sessions/{id}` yanıtları `data.today` (`yyyy-MM-dd`) ve `data.timeZone` (IANA) taşır (OD-7 A); öteki alanlar ve sıraları bugünkü gibidir (mevcut sözleşme testleri değişmeden yeşil; yeni test JSON anahtar listesini ölçer; ziyaret satırındaki iki koordinat alanı AC-34'tedir); `GET api/crm/visit-report/contract` metinlerinde ve kanıt istisnasının geçmiş gün hata metninde "UTC" geçmez, temsilcinin iş günü yazar (tur 5 F-28) (S-22).
 - [ ] AC-23 (zorunlu) — `reportDeadline` biçimi değişmez (`yyyy-MM-ddTHH:mm:ssZ`, UTC); değeri §3.3'e uyar (S-17 ile birlikte S-22).
 - [ ] AC-24 (zorunlu) — Web çalışma alanı "bugün"ü yanıtın `today`'inden alır: Web testi sahte yanıtta `today = "2026-12-16"` ve tarayıcı saati `2026-12-15T21:30Z` iken "Bugün" rozeti 16 Aralık sütunundadır ve plansız ziyaret gövdesi `plannedDate = "2026-12-16"` taşır; `visit-workspace.js`'te "bugün" için `toISOString().slice(0, 10)` kalmaz (S-23).
 - [ ] AC-25 (zorunlu) — OD-10 A: planlama ayrıntısı (`weeks.js`, `doctor-panel.js`, `details.js`) "bugün"ü oturum yanıtından alır; Web testi tarayıcı günü farklıyken hafta şeridinin "Bugün" işaretini ve sürüklenebilir günleri sunucu `today`'ine göre ölçer (S-24).
@@ -686,8 +741,14 @@ temsilci; "UTC temsilcisi" = zinciri UTC'ye düşen temsilci.
 - [ ] AC-32 (zorunlu; OD-7b — sahip kararı, 2026-12-25) — Kanıt istisnası formu: etkin politika yanıtı seçilen temsilcinin `today` / `timeZone`'unu taşır (T₁'de Bakü temsilcisi `2026-12-16`, UTC temsilcisi `2026-12-15`); Web testi tarayıcı saati T₁ iken temsilci seçilmeden tarihin boş, seçilince başlangıç ve `min`'in `2026-12-16` olduğunu, 15 Aralık'ın istemcide `XErrPast` aldığını ölçer; kullanıcının yazdığı gün temsilci değişince ezilmez (S-29).
 - [ ] AC-33 (zorunlu; OD-7b — sahip kararı, 2026-12-25) — Planlı ziyaret oluşturma formu: sözleşme yanıtı çağıranın `today` / `timeZone`'unu taşır; T₁'de Bakü temsilcisinin formu `2026-12-16` ile açılır; dolu alan ezilmez, düzenleme formu değişmez, sözleşme okunamazsa alan boştur; oluşturma sayfasının modelinde gün yoktur (S-30).
 
+**DL-5 — durak koordinatı (OD-13 — sahip kararı, 2026-12-26)**
+- [ ] AC-34 (zorunlu) — `GET api/crm/visit-workspace/calendar` ve `GET api/crm/visit-report/calendar` ziyaret satırında `latitude` ve `longitude` ziyaretin kurumunun değerleridir: yazılmış hekim ziyareti, taslak hafta ziyareti (yalnız çalışma alanı) ve hedefi eczane olan ziyaret ayrı test satırı; A ve B kurumunda çalışan hekimin B'ye yazılmış ziyareti B'nin koordinatını verir. İki alan JSON satırının son iki anahtarıdır; önceki anahtarlar ve sıraları bugünkü gibidir (S-31).
+- [ ] AC-35 (zorunlu) — Kurumsuz ziyaret, koordinatsız kurum, yalnız enlemi dolu kurum, silinmiş kurum ve başka kiracının kurumu: beş ayrı satırda iki alan da `null`; hiçbirinde `0` ya da başka bir değer yok, yanıt 200 (S-32).
+- [ ] AC-36 (zorunlu) — Ek okuma yok: 1 ve 30 kurumlu pencerede kurum deposunun `ListByIdsAsync` çağrı sayısı DL-5 öncesiyle aynıdır (eski takvimde 1, çalışma alanında 2) ve `GetByIdAsync` çağrılmaz (S-33).
+- [ ] AC-37 (zorunlu) — Görünürlük kurum adıyla aynıdır: temsilcinin bölgesi dışındaki kuruma yazılmış kendi ziyaretinde koordinat iki uçta da gelir (çalışma alanında kurum adıyla birlikte); `crm.planned-visit.read-all` taşıyan yönetici başka temsilcinin satırında da görür; taşımayan çağıran çalışma alanında 403 `resource_not_caller` alır, eski takvimde o satırı hiç görmez (S-34).
+
 **Ortak**
-- [ ] AC-29 (zorunlu) — Build 0 hata; CRM ve Web testleri ile mimari testler (`AuditTrailStandardTests`) yeşil; CRM `Debt` (167) ve `Exceptions` (0) değişmez (`AuditTrailStandardTests.cs:68`); denetim defterinde fark yok (S-26).
+- [ ] AC-29 (zorunlu) — Build 0 hata; CRM ve Web testleri ile mimari testler (`AuditTrailStandardTests`) yeşil; CRM `Debt` (167) ve `Exceptions` (0) değişmez (`AuditTrailStandardTests.cs:68`); denetim defterinde fark yok (S-26). DL-5 ayrı birleşirse aynı ölçüt onun birleşmesinde de aranır.
 - [ ] AC-30 (zorunlu) — Canlı kabul (E4, §17.3): GMG'de bir AZ temsilcisi Bakü saatiyle 00:00–04:00 arasında Web çalışma alanında ve mobilde bugünün ziyaretini "Bugün" görür, başlatır ve plansız ziyaret ekleyebilir; bir önceki günün ziyareti "kaçırıldı" görünür.
 
 ## 17. Test Expectations
@@ -698,7 +759,8 @@ Yeni test dosyaları `services/Diten.CrmService/tests/Diten.CrmService.Applicati
 `CrmBusinessClockTests.cs` (zincir; sahte koltuk / MDM okuyucusu her çağrıyı sayar), `ReportDeadlineTests.cs`,
 `BusinessClockGuardTests.cs`, `PlanningBusinessDayTests.cs`, `WorkspaceBusinessDayTests.cs`,
 `PlannedVisitBusinessDayTests.cs`, `ReportBusinessDayTests.cs`, `ExecutionBusinessDayTests.cs`,
-`EvidenceBusinessDayTests.cs`, `OverdueSweepBusinessDayTests.cs`, `BusinessClockContractTests.cs` (HTTP; JSON anahtarları).
+`EvidenceBusinessDayTests.cs`, `OverdueSweepBusinessDayTests.cs`, `BusinessClockContractTests.cs` (HTTP; JSON anahtarları). DL-5'in
+testleri ayrı dosyadadır: `VisitWorkspace/VisitStopCoordinatesTests.cs` (sahte kurum deposu okuma sayar — `PlannedVisitTestDoubles.cs:80-98`).
 Her test iş anı için sabit `TimeProvider` (T₁ / T₂) kullanır (emsal `PricingClock`, `PricingTestWorld.cs:201`). MDM bütçe
 testleri (AC-3) ayrıca milisaniyelik `CrmBusinessClockBudgets` ve iptal edilene kadar bekleyen sahte okuyucu ya da HTTP
 işleyicisi kullanır ve sorulan tüzel kişilik sayısıyla verilen bütçeyi ölçer; koltuk partisi testi (AC-5) `TaskCanceledException`
@@ -736,6 +798,10 @@ atan ya da iki kez 503 dönen sahte işleyici kullanır, süre ölçmez (§3.1, 
 | S-28 | Çözülemeyen `Settings.Timezone`'u atlamamak, `DefaultTimezone`'u atlamak ya da kiracıyı yoldan / sorgudan almak | `TenantTimeZoneEndpointTests` (yedi satır) (AC-31) |
 | S-29 | Kanıt istisnası formunda günü tarayıcıdan almak ya da yanıta temsilci yerine çağıranın gününü koymak | Web `VisitEvidenceExceptionTodayTests` + `BusinessClockContractTests.Effective_policy_carries_the_reps_today` (AC-32) |
 | S-30 | Oluşturma sayfasında `DateTimeOffset.UtcNow`'ı bırakmak, dolu alanı ezmek ya da sözleşmeden `today`'i kaldırmak | Web `PlannedVisitCreateTodayTests` + `BusinessClockContractTests.Planned_visit_contract_carries_the_callers_today` (AC-33) |
+| S-31 | Bir uçta ya da taslak satırında iki alanı doldurmamak; koordinatı hekimin ilk kurum bağından almak; hedefi kurum olan ziyarette `TargetId`'yi atlamak; alanları kaydın ortasına koymak | `VisitStopCoordinatesTests.Stop_carries_the_visits_own_institution` (üç ziyaret türü, iki uç) + `.Doctor_with_two_institutions` + `.Coordinates_are_the_last_two_keys` (AC-34) |
+| S-32 | `?? 0` yazmak, şehir merkezine düşmek ya da yarım koordinatı olduğu gibi döndürmek | `VisitStopCoordinatesTests.Missing_coordinate_is_null_on_both` (beş satır) (AC-35) |
+| S-33 | Koordinatı satır başına `GetByIdAsync` ile ya da ikinci bir toplu okumayla almak | `VisitStopCoordinatesTests.No_extra_account_read` (AC-36) |
+| S-34 | Koordinatı addan ayrı bir kurala bağlamak (bölge dışı kurumda ad gelirken koordinatı düşürmek) ya da eski takvimin satır kapısını (`MayAccess`) kaldırmak | `VisitStopCoordinatesTests.Visibility_follows_the_institution_name` (temsilci, yönetici, anahtarsız çağıran) (AC-37) |
 
 ### 17.2 Diğer testler
 
@@ -786,6 +852,8 @@ OD-2'yi yeniden açar.
    dün) ve 16 Aralık ziyaretinin `reportDeadline`'ı `2026-12-18T20:59:59Z`'dir (eskiden `…23:59:59Z`). Kilidin 3 saat
    erken düşmesi beklenen davranıştır (OD-6b), gerileme değildir. Temsilcisi olan öteki ülkelerde aynı kural: kilit =
    yerel 23:59:59 (ör. Taşkent `…18:59:59Z`, Varşova ve Madrid kışın `…22:59:59Z`).
+7. DL-5 (saatten bağımsız, günün her anında): bir temsilcinin haftasında takvim yanıtındaki durağın `latitude` / `longitude`'u kurum
+   kartındaki değerle aynıdır; koordinatı boş bir kurumda ikisi de `null`'dır (ağ kaydı).
 
 ## 18. Ready-for-dev Checklist
 
@@ -803,11 +871,12 @@ OD-2'yi yeniden açar.
 - [x] OD-2 A (karar): Platform sahibinin XMC-001 izni VERİLDİ (Beste, 2026-12-15; karar kaydı "OD-2 — Platform sahibinin XMC-001 izni verildi"). Uç yeri ve kapısı OD-2b (2026-12-16): tenant-security altında, yalnız `[Authorize]`; Gateway görevi yok.
 - [ ] E-0 sayıları sahibe raporlandı (ülke başına; kapının geçmesi burada aranmaz — aşağıdaki dağıtım kapısı).
 - [x] **OD-7b (kapalı — Beste, 2026-12-25; tur 5 F-26):** iki form "bugün"ü sunucunun yerel gününden alır — A (OD tablosu).
+- [x] **OD-13 (kapalı — Beste, 2026-12-26):** durağın koordinatı iki takvim satırına eklenir (§3.6, DL-5).
 - [ ] CT-APR-02 bağımsız inceleme (yazandan ayrı oturum).
 - [ ] CT-APR-01 onay satırı.
 - [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
 
-**Dağıtım kapısı (`ready-for-dev` koşulu değil; dört dilimin ortak dağıtımından önce — tur 5 F-31):**
+**Dağıtım kapısı (`ready-for-dev` koşulu değil; DL-1…DL-4'ün ortak dağıtımından önce — tur 5 F-31; DL-5 için aranmaz):**
 
 - [ ] E-0 kapısı geçti: her ülke için (a) eksik 0 ve uyuşmayan 0 ve (b) temsilci rolünde `mdm.legal-entities.read` var; GMG kiracı saati (c) UTC ya da doğusunda; (e) ana makinenin ülke farkları §19 tablosuyla aynı (KZ +6 çıkarsa sahibe sorulur) ve dağıtım penceresi 00:00 – (24 − ölçülen en büyük fark) UTC olarak yazıldı — dağıtım öncesi sahip onayı (tur 2 F-5, F-13; tur 3 F-5, F-17).
 
@@ -889,6 +958,12 @@ OD-2'yi yeniden açar.
   | F-32 DÜŞÜK | Kayan atıflar b0b6c0e02'den (§1, §3.2, §3.4, §4.1, §4.2, §5, §11, §17.1) |
   | FU09 tur 6 F-19 | §7: A39 (liste satırı), OD-12 üç nokta |
 
+- **Tur 6 işlenişi (2026-12-26; sahip kararı OD-13, inceleme bulgusu değil; ölçüm 5f2784028):** §1, §2, §3.6, §5–§8, §11.1, §13–§15,
+  AC-34…AC-37, S-31…S-34, §18, §20, §21, OD tablosu, Mobil notu 8, DL-5. Öteki bölümlerin kuralı değişmedi.
+- **Neden ayrı dilim (OD-13).** Koordinat saate dayanmaz ve E-0 kapısını beklemesi gerekmez; DL-4'e konsaydı dört dilimin ortak
+  dağıtımına bağlanırdı. **Sonuç, bilinerek:** bölge dışına çıkmış kurumun koordinatı temsilcinin kendi ziyaret satırında görünür; adı
+  ve adresi bugün de görünüyor (§3.6).
+
 - **Bilinen sınır — Web liste aralıkları (tur 5 F-27).** Kanıt işaretleri ve bildirim sayfaları varsayılan `from` / `to`'yu Web
   sunucusunun UTC gününden hesaplayıp her istekte gönderir (`VisitEvidenceFlagsController.cs:66-70`, `:99`, `:192`, `:230`;
   `VisitNotificationsController.cs:71-75`): Bakü'de 00:00–04:00 arasında varsayılan aralık dünde biter, kullanıcı aralığı seçerse
@@ -939,7 +1014,7 @@ OD-2'yi yeniden açar.
   (sahibin aynı günkü isteği: «tamam bunu hazırla»). Platform XMC-001 izni verildi (2026-12-15). 2026-12-16: OD-2b (uç
   tenant-security altında, yalnız `[Authorize]`, Gateway görevi yok) ve OD-9 değişikliği (GMG kiracı saat dilimi
   değiştirilmez; AZ 1. halkadan) ve OD-6b (rapor kilidi ve "bugün" bütün ülkelerde temsilcinin yerel gece yarısından;
-  sahip: «sadece tr için değil uz ua by ge tm kz es polonya hepsi için olması gerek»). 2026-12-25: OD-7b A (iki form yerel günü kullanır). Açık kalan: E-0 raporu (yürütme).
+  sahip: «sadece tr için değil uz ua by ge tm kz es polonya hepsi için olması gerek»). 2026-12-25: OD-7b A (iki form yerel günü kullanır). 2026-12-26: OD-13 (durak koordinatı; sahip: «yedi karar da önerin gibi»). Açık kalan: E-0 raporu (yürütme).
 - **Plan hizalaması.** Plan satırı bu oturumda verilmedi (plan dosyası depoda değil): teslim dilimlerinde
   `plan kimliği yok` / `plan satırı yok` yazıldı; değer uydurulmadı. Mobil Backend İş Planı'nda konu "Faz G" ve mobil
   notunda "A05-4" adıyla geçiyor (`MOBILE-NOTE-W6-pre-order.md:19`); bu FU yalnız MOD-0155 kısmını öne alır.
@@ -955,6 +1030,7 @@ OD-2'yi yeniden açar.
 - **Web liste aralıkları:** kanıt işaretleri ve bildirim sayfalarının varsayılan aralığı sunucu `today`'inden (§19 bilinen sınır).
 - **Planlı ziyaret formunun gövdesi** (`PlannedVisitsController.cs:259`, `_Form.cshtml:76`): UTC'nin doğusundaki Web ana makinesinde gün
   kayması ölçülür; doğrulanırsa ayrı düzeltme.
+- **Koordinatın öteki satırlara eklenmesi** (planlı ziyaret listesi, plan önizlemesi): mobil 8. maddeye "bunları okuyoruz" derse ayrı iş.
 - Ziyaret Çalışma Alanı ve Planlama ekranlarında saat dilimi etiketi (OD-7 A ile bu FU'da yok; istenirse ayrı iş, 7 dil).
 
 ## 21. Audited Events (Denetlenen Olaylar)
@@ -963,7 +1039,7 @@ OD-2'yi yeniden açar.
 tablosunda `crm-merkezi-iletim | b | işaret | ICentralAuditDeclaration` (`:18`). Engel yok.
 
 **FU11 yeni yazma komutu eklemez ve hiçbir komutun kaydını, alanını ya da denetim beyanını değiştirmez.** Kanıt: §5'teki
-bütün değişiklikler handler içindeki "bugün" / "kilit" hesabıdır; komut kayıtları (`record … Command`) §6'da korunan
+bütün değişiklikler handler içindeki "bugün" / "kilit" hesabı ya da okuma yanıtı ekidir (OD-13 yalnız iki okumaya dokunur); komut kayıtları (`record … Command`) §6'da korunan
 yoldur. Bir komutun 409 / 422 dalı (günü gelmedi, kilit geçti, günü geçti) bugün de yazmaz ve denetim kaydı üretmez
 (ortak iletici yalnız başarılı komutu yazar); FU11 yalnız o dalın hangi anda açıldığını değiştirir. Saatin Platform / MDM
 okumaları okumadır; AUD-001 okuma denetimi istemez. İş günü kuralı değişen komutlar ve bugünkü denetim durumları:
@@ -1011,7 +1087,7 @@ Sahip kararı alındı (Beste, 2026-12-15, kule sohbeti 780dee5f · CT · CRM). 
 (OD-1…OD-12) tablodaki önerilerle kabul ediyor musunuz, yoksa değiştirmek istediğiniz var mı?» Cevap: «kararlar önerilerin
 gibi». Her OD CT önerisiyle aynen karara bağlandı; kayıt `docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md`
 (K-FC-4'ün öne alınması dahil). Platform izni verildi (2026-12-15); OD-2b ve OD-9
-değişikliği ile OD-6b 2026-12-16 (aşağıdaki üç satır: OD-2b, OD-6b, OD-9). OD-7b 2026-12-25. Açık kalan: E-0
+değişikliği ile OD-6b 2026-12-16 (aşağıdaki üç satır: OD-2b, OD-6b, OD-9). OD-7b 2026-12-25. OD-13 2026-12-26. Açık kalan: E-0
 (yürütme, §18).
 
 | Kimlik | Konu | Seçenekler | Karar (2026-12-15) | Pakette |
@@ -1031,12 +1107,13 @@ değişikliği ile OD-6b 2026-12-16 (aşağıdaki üç satır: OD-2b, OD-6b, OD-
 | OD-10 | Web "bugün"ü | A: çalışma alanı (zorunlu — sunucu kuralıyla çakışır) + planlama ayrıntısı sunucu `today`'ine geçer. B: yalnız çalışma alanı | **KARAR 2026-12-15: A** | §11, AC-24, AC-25 |
 | OD-11 | Başka modüllerin "bugün"ü (ön sipariş, fiyat, bölge hazırlığı, içerik) | A: FU11 dokunmaz, takip işleri saati tüketir. B: FU11 kapsamına alınır (XMC-001 her modül için) | **KARAR 2026-12-15: A** | §2, §4.2, §20 |
 | OD-12 | FU09 ile sıra (`visit_confirm_past_day`, rapor listesi gün süzgeci) | A: hangisi ikinci birleşirse o saati kullanır (FU11 önce ise FU09 paketi güncellenir; FU09 önce ise FU11 iki noktayı ekler). B: FU09 FU11'i bekler | **KARAR 2026-12-15: A**; aynı kural üçüncü noktaya da uygulanır: FU09'un liste satırı alanları (A39; tur 5, ölçüm — yeni karar değil) | §7 |
+| OD-13 | «Durağın koordinatı haftalık plana ve ajandaya eklensin mi?» (kaynak: mobil ekibin ihtiyacı) | A (öneri): «Evet, MOD-0155-FU11'e eklerim». B: eklenmez, mobil kurum kayıtlarını tek tek okumayı sürdürür | **KARAR 2026-12-26: A** (Beste: «yedi karar da önerin gibi») | §3.6, §5 DL-5, AC-34…AC-37, S-31…S-34 |
 
 ## Mobil notu (mobil ekip — Cihan)
 
-> CRM'den mobil ekibe; FU11 main'e girip canlıya çıktığında geçerli olur. O güne kadar bugünkü (UTC) davranış sürer.
+> CRM'den mobil ekibe; FU11 main'e girip canlıya çıktığında geçerli olur (8. madde DL-5 ile, ayrı çıkabilir). O güne kadar bugünkü (UTC) davranış sürer.
 > Ayrı dosya: `execution/domains/commercial-suite/work-packs/mobile/2026-12-15-business-clock/MOBILE-NOTE-MOD-0155-FU11-business-clock.md`
-> (bu bölümün kopyası; tek doğru kaynak bu pakettir). Mobil kaynak bu depoda değil; atıf yok.
+> (bu bölümün kopyası; tek doğru kaynak bu pakettir; 8. madde kopyaya DL-5'te eklenir, AC-28 ölçer). Mobil kaynak bu depoda değil; atıf yok.
 
 1. **Tarih biçimi değişmez.** Ziyaret tarihleri (`plannedDate`, hafta başları) `yyyy-MM-dd` metin olarak kalır; siz de
    `yyyy-MM-dd` göndermeye devam edin.
@@ -1059,6 +1136,13 @@ değişikliği ile OD-6b 2026-12-16 (aşağıdaki üç satır: OD-2b, OD-6b, OD-
    Cihaz yerel tarihiyse FU11 sonrası sunucuyla hizalanırsınız; yine de 3. maddeyi uygulayın (cihaz saat dilimi yanlış
    ayarlı olabilir).
 7. **iOS.** Aynı uçları çağırıyorsa aynı maddeler geçerlidir; kaynak bu depoda olmadığı için CRM ölçemedi.
+8. **Durağın koordinatı satırda gelir.** Çalışma alanı takviminde (`GET api/crm/visit-workspace/calendar`, `visits[]`; taslak haftalar dahil)
+   ve eski ziyaret takviminde (`GET api/crm/visit-report/calendar`, `items[]`) her satırın sonuna `latitude` ve `longitude` (ondalık sayı) eklenir:
+   ziyaretin yapılacağı kurumun koordinatı. Rota için kurum kayıtlarını tek tek okumanız gerekmez. Kurum ya da koordinat yoksa
+   ikisi de `null`'dır (`0,0` uydurmayız); o durağı haritada göstermeyin, listede tutun. Alan hiç yoksa (eski sunucu) bugünkü gibi
+   davranın. Plan ayrıntısı (`GET api/crm/visit-plan/sessions/{id}`) durak taşımaz; seçilen kurumların koordinatı bugün de
+   `…/sessions/{id}/targets`'ta. Bu madde 1–7'den önce canlıya çıkabilir. Mobil ekibin
+   2026-12-26 uç listesi (iOS ve Android aynı) haftalık planı ve ajandayı çalışma alanı takviminden okuduğunuzu yazıyor; ek uç gerekmez.
 
 ## Teslim dilimleri
 
@@ -1068,23 +1152,25 @@ değişikliği ile OD-6b 2026-12-16 (aşağıdaki üç satır: OD-2b, OD-6b, OD-
 | DL-2 | Planlama ve çalışma alanı (AC-9…AC-14; S-9…S-14) — DL-1'e dayanır | İş günü noktaları envanteri (kapsam içi), Repo Scope, Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-3 | Rapor, yürütme, kanıt ve bildirim (AC-15…AC-21, A34, A38; S-15…S-21; AC-22'nin sözleşme metinleri) — DL-1'e dayanır | İş günü noktaları envanteri (kapsam içi), Rapor teslim süresi (DeadlineFor), Audited Events (Denetlenen Olaylar), Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-4 | Sözleşme eki, Web ve mobil not (AC-22…AC-28, AC-32, AC-33; S-22…S-25, S-29, S-30) — DL-1'e dayanır | Okuma yanıtlarına eklemeli alanlar, Web Ziyaret Çalışma Alanı, Web Ziyaret Planlama ayrıntısı (OD-10), UTC gününü kullanan iki form (OD-7b), Layout & Shell Contract, Mobil notu (mobil ekip — Cihan), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-5 | Durak koordinatı (AC-34…AC-37; S-31…S-34) — öteki dilimlere dayanmaz | Durak koordinatı (OD-13), Repo Scope, Acceptance Criteria, Test Expectations, Mobil notu (mobil ekip — Cihan) | CT-E2 | plan kimliği yok | plan satırı yok |
 
-Kanıt kuralı (tur 2 F-15): dilimler tek dalda sırayla commit edilir; DL-1 commit'i tek başına derlenmediği için CT-E2 kanıtı dilim başına değil, dört dilim tamamlandıktan sonra **ortak E2** koşusunda alınır ve rapor AC'leri dilim tablosuna göre dilim başına gösterir.
+Kanıt kuralı (tur 2 F-15): DL-1…DL-4 tek dalda sırayla commit edilir; DL-1 commit'i tek başına derlenmediği için CT-E2 kanıtı dilim başına değil, dört dilim tamamlandıktan sonra **ortak E2** koşusunda alınır ve rapor AC'leri dilim tablosuna göre dilim başına gösterir. DL-5 tek başına derlenir ve kendi CT-E2 kanıtını verir.
 
-Dağıtım kuralı: dört dilim ayrı iş paketleri olabilir ama **birlikte birleşir ve canlıya birlikte çıkar** — DL-1 eski
+Dağıtım kuralı: DL-1…DL-4 ayrı iş paketleri olabilir ama **birlikte birleşir ve canlıya birlikte çıkar** — DL-1 eski
 UTC imzalarını kaldırdığı için tek başına derlenmez; DL-2 tek başına çıkarsa Web çalışma alanı (UTC "bugün") plansız ziyarette
-422 alır (§11.1). DL-2 ve DL-3 Web'siz çıkarsa §11.5'teki iki form da kendi önerdiği günü reddettirir. AC-29 (S-26) ve AC-30 dört
-dilimin ortak kapanışıdır.
+422 alır (§11.1). DL-2 ve DL-3 Web'siz çıkarsa §11.5'teki iki form da kendi önerdiği günü reddettirir. AC-29 (S-26) ve AC-30 bu dört
+dilimin ortak kapanışıdır. DL-5 tek başına ya da onlarla birlikte birleşip çıkabilir; E-0 kapısı ve dağıtım penceresi onu bekletmez.
 
 ## Handoff
 
 - **Yapıldı (2026-12-15):** OD-1…OD-12 sahip cevabı (CT önerileri aynen) ve karar kaydı `docs/records/decisions/2026-12/mod0155-fu11-owner-decisions-01.md`
   (K-FC-4'ün öne alınması dahil).
-- **Sıradaki adım:** CT-APR-02 tur 5 bağımsız inceleme (yazandan ayrı oturum; tur 4 kaydı `2026-12-25-c04b7c2a.md`, KOŞULLU) ve E-0 ölçümü (salt okuma, §17.3; ülke farkları dahil; sayılar `ready-for-dev`'den önce sahibe raporlanır; paralel)
+- **Yapıldı (2026-12-26):** OD-13 (durak koordinatı) sahip kararı işlendi; karar kaydına yeni bölüm eklendi.
+- **Sıradaki adım:** CT-APR-02 tur 5 bağımsız inceleme (yazandan ayrı oturum; OD-13 eki dahil; tur 4 kaydı `2026-12-25-c04b7c2a.md`, KOŞULLU) ve E-0 ölçümü (salt okuma, §17.3; ülke farkları dahil; sayılar `ready-for-dev`'den önce sahibe raporlanır; paralel)
   → CT-APR-01 onay satırı → `ready-for-dev` sahip kararı. Platform izni verildi; uç yeri ve kapısı OD-2b; Gateway görevi
   yok; GMG kiracı saat dilimi değiştirilmez (OD-9, 2026-12-16) — temsilcisi olan her ülkede temsilcilerin koltuk bağı
   ve E-0 kapısı dört dilimin ortak dağıtımından önce tamamlanır (OD-6b; tur 4 F-23, tur 5 F-31).
-- **Mobil ekibe:** "Mobil notu" bölümü / ayrı not dosyası; 6. maddenin cevabı istenir (iletim sahibin kararı; FU11
+- **Mobil ekibe:** "Mobil notu" bölümü / ayrı not dosyası; 6. maddenin cevabı istenir; 8. madde 2026-12-26'da yanıtlandı (çalışma alanı takvimi) (iletim sahibin kararı; FU11
   dağıtımından önce).
-- **Dağıtım:** dört dilim birlikte; 00:00 – (24 − E-0 (e)'de ölçülen en büyük fark) UTC; tablo değerleriyle 00:00–19:00 (OD-6b, tur 3 F-17).
+- **Dağıtım:** DL-1…DL-4 birlikte, DL-5 bağımsız; 00:00 – (24 − E-0 (e)'de ölçülen en büyük fark) UTC; tablo değerleriyle 00:00–19:00 (OD-6b, tur 3 F-17).
 - Bu paket kod, commit, push ya da dağıtım izni değildir.
