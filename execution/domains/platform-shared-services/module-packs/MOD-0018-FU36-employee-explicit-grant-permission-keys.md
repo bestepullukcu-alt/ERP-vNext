@@ -10,7 +10,7 @@ status: ready-for-dev
 owner: auth-owner
 branch: chore/ct/auth-ct-01
 started: 2026-12-25
-target: "TBD — FU33 DL-1 ve FU32 DL-1 main'e girdikten sonra (varsayılan sıra), K-1 ve K-3 kararlarından ve onaydan sonra; MOD-0251 DL-2'den önce main'de olmalı"
+target: "TBD — sıra: FU36 DL-1 önce (K-2 (b), sahip kararı 2026-12-26, work-ledger.md@ce96210da:778); onaydan sonra; MOD-0251 DL-2'den önce main'de olmalı"
 form_field_count: 0
 parent: MOD-0018
 consumer_module: [MOD-0251]
@@ -19,15 +19,16 @@ risk: "HIGH — yetki: üç yeni izin anahtarı kataloğa girer ve otomatik verm
 
 # MOD-0018-FU36 — Employee Explicit-Grant Permission Keys
 
-> **Sürüm: rev 1.2 (2026-12-25; rev 1.0 `07687fb1`, commit `5c9ca107d`; rev 1.1 `7e2e52eb`, commit `9bc53160d`). ONAY YOK, KOD İZNİ YOK.** Künye
+> **Sürüm: rev 1.3 (2026-12-26; rev 1.0 `07687fb1`, commit `5c9ca107d`; rev 1.1 `7e2e52eb`, commit `9bc53160d`; rev 1.2 `d683b623`,
+> commit `77007b146`). ONAY YOK, KOD İZNİ YOK. Sahibin 2026-12-26 sıra kararı (K-1, K-2, K-3) bu sürümün onayı değildir.** Künye
 > `status: ready-for-dev` onay için hazırlıktır, onay değildir (S-49, `DRAFT_WARNING`, `scripts/pack_approval.py`: `draft` künyeli sürüme
 > yazılan onay satırı kodu yetkilendirmez). Kod için dördü de gerekir:
 > 1. bağımsız inceleme (CT-APR-02; yazandan ayrı, ipucusuz, salt okunur oturum) ve `execution/approvals/reviews.tsv` satırı, açık ENGEL yok;
 > 2. sahibin (MOD-0018 sahibi) bu sürüme «onayla» sözü;
 > 3. bu sürümün sha256'sına bağlı CT-APR-01 onay satırı (`execution/approvals/approvals.tsv`; yüksek risk: yetki, kiracı verisi; paketi
 >    yazmamış, `high: evet` onaylayıcı);
-> 4. dilimin kendi kapısı ("Açık kararlar" ilk tablosu: FU33 DL-1 ve FU32 DL-1'in main'e girmesi, sıra kararları K-1, K-3 ve kaynak
->    kapısı K-6).
+> 4. dilimin kendi kapısı ("Açık kararlar" ilk tablosu: sıra FU36 DL-1 önce, K-1 (a), K-2 (b), K-3 (a), sahip kararı 2026-12-26,
+>    `work-ledger.md@ce96210da:778`; kaynak kapısı K-6).
 >
 > **Kapsamın dayanağı.**
 > - MOD-0251 **sürüm 9** (`execution/domains/human-capital-management/module-packs/MOD-0251-core-hr-employee-master.md@e261e547c`,
@@ -47,6 +48,9 @@ risk: "HIGH — yetki: üç yeni izin anahtarı kataloğa girer ve otomatik verm
 >   **Anahtar adları, sayısı (üç) ve "yalnız açık atama" kuralı sürüm 8 ile sürüm 9'da aynıdır** (ölçüldü: iki sürümün izin tablosu
 >   satırları). Kod kapısı için açık kalan tek şey onayın main'e girmesidir (K-6).
 >   **Kaynak sürüm değişirse bu paket yeniden ölçülür** (K-6).
+> - MOD-0251 **sürüm 10** (rev 1.3; sha256 `00c4eef0915b…`) geçerli sürümdür: sahip onayladı (2026-12-25), ikinci onaylayan bekleniyor
+>   (`work-ledger.md@ce96210da:580`). Dosya bu makinede bulunamadı; anahtar adları ondan ölçülemedi (K-6, Ölçülemeyenler). Sürüm 8 / 9
+>   satırları yukarıda tarihçe ve ölçülmüş kanıt olarak kalır.
 > - Sahip sözü «İkisi de başlasın» (CT · Destek aktarımı, 2026-12-25): yalnız bu paket taslağının izni. Kod, commit, push ya da kayıt satırı
 >   izni değildir.
 >
@@ -86,6 +90,18 @@ risk: "HIGH — yetki: üç yeni izin anahtarı kataloğa girer ve otomatik verm
 > **Rev 1.2 revizyon notu (CT).** Dar kapanış denetimi `docs/records/reviews/MOD-0018-FU36/2026-12-25-7e2e52eb.md` (commit `1540c63f5`,
 > UYGUN, tek DÜŞÜK F-1): AC-8'de B kiracısının kurulum yöntemi seçildi (rolleri izinsiz önce, izinleri ilk tohumdan sonra gerçek katalog
 > kimlikleriyle). Künye `status: draft` → `ready-for-dev` (onaya hazırlık). Başka satır değişmedi.
+>
+> **Rev 1.3 revizyon notu (CT).** Sahip sırayı değiştirdi (2026-12-26 akşamı, CT · 4Modul sohbeti, CT · Destek aktarımı; kayıt
+> `docs/roadmap/plans/four-modules-2027-01-10-work-ledger.md@ce96210da:778`, dal `chore/ct/mg-ct-03`). Soru: "Çalışan'ın izinlerini ekleyen
+> işin (MOD-0018-FU36), sıradaki öbür yetki işlerinin (FU32, FU33, Ö-7) ve CRM öneri işinin (MOD-0149-FU03) önüne alınmasını onaylıyor
+> musunuz?" Yanıt: "Okey, yapılsın o zaman. Tamam." Gerekçe: Çalışan'ın 6 Ocak canlı hedefi; `read-tenant-wide` yokken beş Çalışan sayfası
+> ortak yetkisiz görünümü açar (`work-ledger.md@ce96210da:766`). Değişenler: K-1 (a), K-2 (b), K-3 (a) karara bağlandı; AC-11'in tek
+> beklenen değeri 17 → 20 (19 → 22 kalktı) ve ona bağlı satırlar (Repo Scope test adı, Authorization Convention, Dependencies FU33 /
+> FU32 / Ö-7 / FU03 satırları, AC-14, Ready-for-dev, Keşif bulguları, Follow-up FU33, dilim kapısı, künye `target`, onay kapısı 4. madde);
+> K-6 metni MOD-0251 sürüm 10'a göre güncellendi (açık kalır), "Kapsamın dayanağı"na ve Ölçülemeyenler'e sürüm 10 satırı eklendi.
+> Dağıtım kapısı (AC-15), K-4, K-5, K-7 değişmedi. `@bbcf42ba2` çapaları yeniden ölçüldü, kayan yok: Auth ve Web anahtar dosyaları
+> `bbcf42ba2` ile 2026-12-26 origin/main `5796d6943` arasında değişmedi (`git diff --name-only bbcf42ba2 5796d6943 --
+> services/Diten.AuthService frontend/Diten.Web` yalnız `ServiceIdentityTokens` ve `Meetings` dosyalarını verir). **Sıra kararı onay değildir; sürüm 1.3 onaysızdır** (onay kapısı yukarıda).
 
 ## Module Summary
 
@@ -236,8 +252,9 @@ Kök: `services/Diten.AuthService/` ve `frontend/Diten.Web/`. Dilim dışında h
   `AuthSyncTestAudit.Recorder`, işleyici kurulumu `:464-465`).
 - `Authorization/permission-scope-baseline.csv` — üç satır: `mod0251.employee.cancel-any-draft,0` (`attach_evidence` `:147`'den sonra),
   `mod0251.employee.link-account,0` ve `mod0251.employee.read-tenant-wide,0` (`export` `:152`'den sonra). Sıra önerisidir; test sırayı ölçmez.
-- `Users/AccountKindTests.cs` — yorum bloğuna (`:55-61`) bir satır, test adı (`:63`; FU33 DL-1'den sonraki ad → "twenty-two"), üç
-  `Contains` satırı, sayı (`:85`). Sayı kuralı: AC-11. Satır numaraları main `bbcf42ba2`'dendir; FU33 DL-1'den sonra işçi yeniden ölçer.
+- `Users/AccountKindTests.cs` — yorum bloğuna (`:55-61`) bir satır, test adı (`:63`; FU36 önce olduğunda "seventeen" → "twenty"), üç
+  `Contains` satırı, sayı (`:85`). Sayı kuralı: AC-11. Satır numaraları main `bbcf42ba2`'dendir (origin/main `5796d6943`'te aynı); işçi
+  başlangıçta yeniden ölçer.
 - `Roles/SupplierPortalExplicitGrantPermissionTests.cs:65` — yalnız sayı ve bir satır yorum. Dosya MOD-0360-FU01'in testidir ama Auth
   projesindedir; başka satırı değişmez.
 
@@ -279,10 +296,10 @@ Kök: `services/Diten.AuthService/` ve `frontend/Diten.Web/`. Dilim dışında h
 |---|---|
 | Paket onayı (CT-APR-02, «onayla», CT-APR-01) | Yok |
 | Sahip kararı: üç anahtar, yalnız açık atama | **Var:** A-4 (`MOD-0251…md@e261e547c:1073`; sürüm 8'de `@ac6c96423:1042`) ve defter `@bbcf42ba2:283`. Kaynak sürüm 8 dal düzeyinde onaylı (`approvals.tsv@ac6c96423:177`), onay main'de değil (K-6) |
-| Ö-7 ile sıra (aynı kimlik servisi dosyaları; `work-ledger.md@bbcf42ba2:233-234`) | **Karar yok** (K-1) |
-| FU33 DL-1 ile sıra (aynı `ExplicitGrantOnlyPermissions.cs`, aynı iki sayı testi) | **Varsayılan sıra (rev 1.1, F-2): FU36 DL-1, FU33 DL-1 main'e girdikten sonra başlar.** FU33 `rev 1.1` (sha256 `8c42a907…`) main'de, onay satırı yalnız bu dalda (`approvals.tsv@1779fa85d:180`, `HIGH`); main'de onay satırı ve kodu yok. Sırayı değiştirmek yalnız sahibin açık kararıyla olur (K-2) |
-| FU32 DL-1 ile sıra | **Varsayılan sıra: FU36 DL-1, FU32 DL-1 main'e girdikten sonra başlar** (istenen sıra "önce FU32 / FU33"). FU32 rev 5.2 (`d53a023e`) main'de, onay satırı yalnız bu dalda (`approvals.tsv@1779fa85d:177`); main'e girmesini #579 bekler (commit `771d9f227` mesajı). FU32 `ExplicitGrantOnlyPermissions`'a anahtar eklemez (`MOD-0018-FU32…md@771d9f227:1027`), `DataSeeder.cs`'i değiştirmez (`:605` yasak listesi); sayı kuralını etkilemez. Tek ortak dosya `RoleAssignments/_IndexL10n.cshtml`: FU32 `RoleNames` sözlüğüne, FU36 `ActionVerbs` sözlüğüne yazar (`:103`, `:483`) |
-| MOD-0149-FU03 ile sıra (aynı katalog dosyası) | **Karar yok** (K-3). FU03 taslağı `DataSeeder.cs`'e dört satır yazar (`MOD-0149-FU03…md@f0e2f6fbb:335`, `:393`); defter "sıra FU06, sonra bu iş… sahibin kararı bekleniyor" (`work-ledger.md@bbcf42ba2:374`) |
+| Ö-7 ile sıra (aynı kimlik servisi dosyaları; `work-ledger.md@bbcf42ba2:233-234`) | **Karar var (rev 1.3): FU36 önce, Ö-7 sonra** (K-1 (a), sahip kararı 2026-12-26, `work-ledger.md@ce96210da:778`). Ö-7 sonra gelir; ortak dosya olursa metni sonra gelen iş birleştirir |
+| FU33 DL-1 ile sıra (aynı `ExplicitGrantOnlyPermissions.cs`, aynı iki sayı testi) | **Sıra (rev 1.3): FU36 DL-1 önce** (K-2 (b), sahip kararı 2026-12-26, `work-ledger.md@ce96210da:778`); FU33 DL-1 FU36'dan sonra gelir. FU33 `rev 1.1` (sha256 `8c42a907…`) main'de, onay satırı yalnız bu dalda (`approvals.tsv@1779fa85d:180`, `HIGH`); main'de onay satırı ve kodu yok. Ortak dosyalar (`ExplicitGrantOnlyPermissions.cs`, iki sayı testi): sonra gelen FU33 metni birleştirir ve sayıyı "taban + 2" ile yazar (Follow-up) |
+| FU32 DL-1 ile sıra | **Sıra (rev 1.3): FU36 DL-1 önce** (K-2 (b), aynı karar); FU32 DL-1 FU36'dan sonra gelir. FU32 rev 5.2 (`d53a023e`) main'de, onay satırı yalnız bu dalda (`approvals.tsv@1779fa85d:177`); main'e girmesini #579 bekler (commit `771d9f227` mesajı). FU32 `ExplicitGrantOnlyPermissions`'a anahtar eklemez (`MOD-0018-FU32…md@771d9f227:1027`), `DataSeeder.cs`'i değiştirmez (`:605` yasak listesi); sayı kuralını etkilemez. Tek ortak dosya `RoleAssignments/_IndexL10n.cshtml`: FU32 `RoleNames` sözlüğüne, FU36 `ActionVerbs` sözlüğüne yazar (`:103`, `:483`); farklı sözlüklerdir, sonra gelen FU32 metni birleştirir |
+| MOD-0149-FU03 ile sıra (aynı katalog dosyası) | **Karar var (rev 1.3): FU36 önce** (K-3 (a), sahip kararı 2026-12-26, `work-ledger.md@ce96210da:778`); sonra gelen FU03 metni birleştirir. FU03 taslağı `DataSeeder.cs`'e dört satır yazar (`MOD-0149-FU03…md@f0e2f6fbb:335`, `:393`); defter "sıra FU06, sonra bu iş… sahibin kararı bekleniyor" (`work-ledger.md@bbcf42ba2:374`) |
 | HCM manifesti (MOD-0251 Ö-9) | **DL-1 için gerekmez.** Ölçüm: tohum satırı manifest beklemeden yazılır (`DataSeeder.cs@bbcf42ba2:240-245`); tohum satırı `IsSystem = true` (`Permission.cs@bbcf42ba2:62`) ve katalog silme eşitlemesi sistem satırını silmez (`InternalPermissionsController.cs@bbcf42ba2:177`, `:202`); açık atama yalnız katalog satırı ve kiracı kapsamı ister (`AssignPermissionCommandHandler.cs@bbcf42ba2:51`, `:65-69`). Bugünkü manifest yalnız `view` ve `create_draft` bildirir (`HcmEmployeeMasterManifestProvider.cs@bbcf42ba2:21-22`). Ö-9 ile tek bağ dağıtım sırasıdır (Runtime Constraints) |
 | MOD-0251 DL-2 / DL-3 / DL-8 bu anahtarları bekler | Tersi yönde bağımlılık: MOD-0251 Ö-6 satırı (`@e261e547c:247`) bu paketi DL-2, DL-3, DL-8'in önüne koyar. Bugün HCM kodunda üç anahtar yok (`git grep` `services/` → 0) |
 | l10n-agent'ın beş dil metni (fr, es, zh, ar, ru) | Yazılmadı; yolu K-4 |
@@ -400,7 +417,7 @@ Yeni sayfa, JS ya da CSS yok. Yalnız rol izinleri ekranının fiil köprüsü (
 | `EmployeeCancelAnyDraft` | `mod0251.employee.cancel-any-draft` | MOD-0018-FU36 (MOD-0251 Ö-6, A-4) — cancelling ANOTHER user's employee draft or stalled hire request, with a reason (HR process owner). It overrides draft ownership, so by explicit assignment only (same decision). |
 | `EmployeeLinkAccount` | `mod0251.employee.link-account` | MOD-0018-FU36 (MOD-0251 Ö-6, A-4) — linking a user account to an employee from the profile. The link decides whose employment record a login is tied to; by explicit assignment only (same decision). |
 
-`Keys` kümesine üç ad eklenir. Toplam = taban + 3; varsayılan sırada 19 → 22 (AC-11).
+`Keys` kümesine üç ad eklenir. Toplam = taban + 3; FU36 önce olduğu için 17 → 20 (AC-11).
 
 **Rol → anahtar (beklenen kümeler buradan gelir):**
 
@@ -546,13 +563,13 @@ belirtilen `grep -c`) ile **1** ölçülür; 1 değilse sabotaj uygulanmaz, iş�
   yukarıdaki iki test kırmızı.
 - [ ] AC-11 (zorunlu) — Sayı kuralı: işçi **başlangıçta** tabanı ölçer: `N = AccountKindTests.cs`'teki `Assert.Equal(N, ExplicitGrantOnlyPermissions.Keys.Count)`
   ile `SupplierPortalExplicitGrantPermissionTests.cs`'teki aynı satır (ikisi eşit olmalı) ve `Keys` başlatıcısındaki ad sayısı. Yeni değer
-  **N + 3**'tür. **Beklenen tek değer (rev 1.1, F-2): 19 → 22.** Varsayılan sırada DL-1, FU33 DL-1 (iki `Procurement…` `const`'u) ve
-  FU32 DL-1 main'e girdikten sonra başlar; FU32 sayıyı değiştirmez.
+  **N + 3**'tür. **Beklenen tek değer (rev 1.3): 17 → 20.** Sahip FU36 DL-1'i FU33 DL-1 ve FU32 DL-1'in önüne aldı (K-2 (b), sahip
+  kararı 2026-12-26, `work-ledger.md@ce96210da:778`); 17 bu kayda bağlıdır ve teslim kaydı kayıt yolunu taşır. FU33 (iki `Procurement…`
+  `const`'u) sonra gelir ve "taban + 2" yazar; FU32 sayıyı değiştirmez. Rev 1.1'in 19 → 22 değeri kalktı.
 
-  Başka bir N ölçülürse işçi durur ve sorar. Tek istisna: **17 → 20** yalnız sahibin sırayı değiştiren **açık kararıyla** geçerlidir
-  (K-2 seçenek (b)); o durumda teslim kaydı K-2 kararının kayıt yolunu taşır ve 17 o kayda bağlıdır. Kayıt yoksa 17 ölçülmesi "dur ve
-  sor" demektir. İki testte yalnız sayı, test adı (sayının İngilizce adı), bir yorum satırı ve `AccountKindTests`'te üç `Contains`
-  satırı değişir. S-1 iki testi kırmızı yapar.
+  Başka bir N ölçülürse (19 dahil: FU33 DL-1 bu arada main'e girmiş demektir) işçi durur ve sorar. İki testte yalnız sayı, test adı
+  (sayının İngilizce adı, "seventeen" → "twenty"), bir yorum satırı ve `AccountKindTests`'te üç `Contains` satırı değişir. S-1 iki testi
+  kırmızı yapar.
 - [ ] AC-12 (zorunlu) — Gerileme: var olan ExplicitGrantOnly testleri değişmeden yeşil (`LeaveExplicitGrantPermissionTests`,
   `SupplierPortalExplicitGrantPermissionTests` yalnız `:65` ile, `DoctorInsightsPermissionSeedTests`, `KnowledgePermissionSeedTests`,
   `AccountContactReadAllPermissionSeedTests`, `DefaultRolePermissionTemplateTests`); `PermissionSegmentNormalizerTests`,
@@ -566,8 +583,8 @@ belirtilen `grep -c`) ile **1** ölçülür; 1 değilse sabotaj uygulanmaz, iş�
   dalda ölçüm farkı gösterir ve kabul durur.
 - [ ] AC-14 (zorunlu, süreç) — Kod kapısı: kod, bu paket sürümünün CT-APR-02 incelemesi ve CT-APR-01 onay satırı main'e girdikten ve
   "Açık kararlar" DL-1 kapısı kapandıktan sonra yazılır. Teslim kaydı `python3 scripts/pack_approval.py check <paket>` çıktısını (çıkış 0),
-  paket sha256'sını, FU33 DL-1 ve FU32 DL-1'in main'deki birleşme commit'lerini (ya da K-2'nin sırayı değiştiren kararının kayıt yolunu) ve
-  K-1, K-3, K-6 kararlarının kayıt yolunu taşır. Sabotaj (süreç): paketin bir boşlukla değiştirilmiş kopyasında
+  paket sha256'sını, sıra kararının kayıt yolunu (K-1 (a), K-2 (b), K-3 (a): `work-ledger.md@ce96210da:778`) ve K-6 kararının kayıt
+  yolunu taşır. Sabotaj (süreç): paketin bir boşlukla değiştirilmiş kopyasında
   `check` çıkış 0 vermez; ret çıktısı kayda yazılır.
 - [ ] AC-15 (zorunlu, süreç) — Dağıtım sırası ve salt okunur ölçüm, her ortam için ayrı satır:
   - (i) FU36'lı Auth sürümünün dağıtım zamanı, Ö-9 manifestinde üç anahtardan birini bildiren ilk Platform sürümününkinden öncedir
@@ -618,8 +635,8 @@ Yeni sayfa yok, sayfa yardımı yok, tur gerekmez. Var olan rol izinleri ekranı
 - [ ] Künye `ready-for-dev` yapılır (S-49), sonra bağımsız inceleme (CT-APR-02) ve `reviews.tsv` satırı; açık ENGEL yok.
 - [ ] Sahibin bu sürüme «onayla» sözü. V-1, V-2, V-3 kartta ayrı satırdır.
 - [ ] CT-APR-01 onay satırı (yüksek risk; paketi yazmamış onaylayıcı).
-- [ ] FU33 DL-1 ve FU32 DL-1 main'de (varsayılan sıra; K-2 yalnız sahip sırayı değiştirirse); K-1, K-3 kararları; K-6 (MOD-0251 onayının
-  main'e girmesi) (DL-1'i engeller).
+- [x] Sıra: FU36 DL-1 önce (K-1 (a), K-2 (b), K-3 (a); sahip kararı 2026-12-26, `work-ledger.md@ce96210da:778`). Onay değildir.
+- [ ] K-6 (MOD-0251 onayının main'e girmesi) (DL-1'i engeller).
 - [ ] K-4 kararı ve beş dil metni (DL-1'in AC-10'unu engeller).
 - [ ] K-5: kayıt satırı için ayrı söz.
 - [ ] Bilgi notları gönderildi (Follow-up): FU33 sahibi (sayı), MOD-0149-FU03 sahibi (CSV), Ö-9 sahibi (dağıtım sırası), MOD-0251 sahibi.
@@ -674,7 +691,7 @@ fiilsiz Vitest'i kırmızı yapar; liste katalogdan sonra gelirse ara sürümde 
 **Keşif bulguları (DCP-002, `DISCOVERY.txt`, iki bulgu).**
 1. `MOD-0018-FU33-procurement-approval-role-explicit-grants.md` (paket bulgusu, `:28`). **Karar: mükerrer değil, sıra bağı.** Aynı açık-atama
    desenidir ama başka anahtarlar (`procurement.*`) ve başka kaynak (MOD-0141 / MOD-0145). Ortak dosyalar `ExplicitGrantOnlyPermissions.cs`,
-   `AccountKindTests.cs`, `SupplierPortalExplicitGrantPermissionTests.cs:65`. Sıra: varsayılan FU33 önce (Dependencies, K-2); sayı kuralı AC-11.
+   `AccountKindTests.cs`, `SupplierPortalExplicitGrantPermissionTests.cs:65`. Sıra (rev 1.3): FU36 önce, FU33 sonra (Dependencies, K-2 (b)); sayı kuralı AC-11.
 2. `docs/roadmap/plans/mvp6-process-pilot-01/CT-QUEUE.tsv` Q241 (görev bulgusu, `:30`): MOD-0183 gateway rotaları ve izin anahtarları
    erişilebilirliği, durumu "NOT RUN". **Karar: ilgisiz.** Başka modül (sevkiyat izleme), başka anahtarlar; eşleşme yalnız "permission keys"
    sözcüklerindendir. İşlem yok.
@@ -696,9 +713,9 @@ da yetenek kimliği getirmez; MOD-0251 Ö-6'nın Auth karşılığıdır.
 ## Follow-up Items
 
 - **FU33 sahibine bilgi (aynı Auth sahibi).** FU33 rev 1.1 metni `Keys.Count` için 15 → 17 der (`MOD-0018-FU33…md@771d9f227:104`, `:239`,
-  AC-1 (iii) `:443`); main bugün 17'dir (MOD-0149-FU02 iki anahtar ekledi). FU33 DL-1 başlamadan sayı satırları dar revizyonla 17 → 19
-  olmalı. Varsayılan sırada FU36 FU33'ten sonra gelir (rev 1.1, F-2); sahip sırayı değiştirirse (K-2 (b)) FU33 "taban + 2" kuralıyla
-  yazar.
+  AC-1 (iii) `:443`); main bugün 17'dir (MOD-0149-FU02 iki anahtar ekledi). Sahip FU36'yı FU33'ün önüne aldı (K-2 (b), 2026-12-26,
+  `work-ledger.md@ce96210da:778`): FU33 DL-1 başlamadan sayı satırları dar revizyonla "taban + 2" kuralına geçmeli (FU36 main'e girdikten
+  sonra 20 → 22) ve ortak dosyalarda FU36 metniyle birleşmeli.
 - **MOD-0149-FU03 sahibine bilgi (XMC-001, yalnız bilgi).** FU03 `DataSeeder.cs`'e dört katalog satırı yazar (`@f0e2f6fbb:393`) ama paket
   metninde `permission-scope-baseline.csv` ve rol ekranı fiilleri yok (`grep` → 0). Aynı iki test onu da kırmızı yapar.
 - **Ö-9 (HCM manifesti) sahibine bilgi.** Manifest üç anahtardan birini bildirecekse önce her ortamda FU36'lı Auth (Runtime Constraints);
@@ -742,18 +759,18 @@ CT-APR-01 satırıyla onaylanır. İş notu `Kapsanan dilim: DL-1` satırı taş
 
 | Dilim | Engelleyen açık karar / bağımlılık |
 |---|---|
-| DL-1 | Kod kapısı (AC-14); **FU33 DL-1 ve FU32 DL-1 main'de** (varsayılan sıra; K-2 yalnız sahip sırayı değiştirirse); K-1 (Ö-7 ile sıra); K-3 (MOD-0149-FU03 ile sıra); K-6 (MOD-0251 onayının main'e girmesi); K-4 ve beş dil metni (AC-10). Dağıtım kapısı: Ö-9 manifest sürümünden önce, her ortamda (AC-15) |
+| DL-1 | Kod kapısı (AC-14); sıra: FU36 DL-1 önce (K-2 (b), K-1 (a), K-3 (a); sahip kararı 2026-12-26, `work-ledger.md@ce96210da:778`; kapandı); K-6 (MOD-0251 onayının main'e girmesi); K-4 ve beş dil metni (AC-10). Dağıtım kapısı: Ö-9 manifest sürümünden önce, her ortamda (AC-15) |
 
 **Kararlar:**
 
 | # | Konu | Seçenekler | CT önerisi (karar değil) | Sahip | Engellediği dilim |
 |---|---|---|---|---|---|
-| K-1 | Ö-7 (hesap–kişi bağı ve Çalışan rolü, başka ekip üyesine devredildi) ile sıra. Defter: "Kimlik servisinin aynı dosyalarına dokunan Ö-3 ve Ö-6 onunla aynı anda yazılmaz; sıra onunla kararlaştırılır" (`work-ledger.md@bbcf42ba2:233-234`) | (a) FU36 önce, Ö-7 sonra · (b) Ö-7 önce · (c) aynı anda, ortak dosya listesi önceden yazılarak | **(a):** FU36 küçüktür, yalnız ekleme yapar, MOD-0251 DL-2 / DL-3 / DL-8'in önündedir; Ö-7'nin dosyaları, dalı ve bitiş günü bilinmiyor (`:234`). Karar Ö-7'yi devralan kişiyle birlikte verilir | **TBD** (MOD-0018 sahibi ile Ö-7'yi devralan ekip üyesi) | DL-1 |
-| K-2 | FU33 DL-1 ve FU32 DL-1 ile sıra. **Varsayılan (rev 1.1, F-2): FU36 DL-1 ikisi main'e girdikten sonra başlar** (istenen sıra "önce FU32 / FU33, sonra FU36"); AC-11 tek değer 19 → 22. Soru yalnız şudur: sahip bu sırayı değiştirmek istiyor mu? | (a) Bekler (varsayılan) · (b) Beklemez: **yalnız sahibin sırayı değiştiren açık kararıyla** geçerlidir; o zaman AC-11 17 → 20 olur ve bu sayı K-2 kararının kaydına bağlanır, FU33 sonra "taban + 2" ile yazar | **(a) Bekler.** İstenen sıra budur; FU33 rev 1.1 ve FU32 rev 5.2 main'de, ikisinin onay satırı bu dalda (`approvals.tsv@1779fa85d:180`, `:177`). (b) yalnız MOD-0251 hedefi (2027-01-10) bunu zorlarsa sahibe sorulur | MOD-0018 sahibi (yalnız (b) için karar gerekir) | DL-1 (varsayılanda FU33 / FU32 DL-1'in main'e girmesi) |
-| K-3 | MOD-0149-FU03 ile sıra (aynı `DataSeeder.cs` katalog bloğu; defter "sıra FU06, sonra bu iş… Sahibin kararı bekleniyor", `work-ledger.md@bbcf42ba2:374`) | (a) FU36 önce · (b) FU03 önce | **(a):** FU03 zaten FU06'yı bekliyor; FU36 bağımsız ve küçük. Çakışma yalnız metin birleşmesidir (farklı satırlar) | **TBD** (sahip; FU03 hattı görüş verir) | DL-1 |
+| K-1 | Ö-7 (hesap–kişi bağı ve Çalışan rolü, başka ekip üyesine devredildi) ile sıra. Defter: "Kimlik servisinin aynı dosyalarına dokunan Ö-3 ve Ö-6 onunla aynı anda yazılmaz; sıra onunla kararlaştırılır" (`work-ledger.md@bbcf42ba2:233-234`) | (a) FU36 önce, Ö-7 sonra · (b) Ö-7 önce · (c) aynı anda, ortak dosya listesi önceden yazılarak | **(a):** FU36 küçüktür, yalnız ekleme yapar, MOD-0251 DL-2 / DL-3 / DL-8'in önündedir; Ö-7'nin dosyaları, dalı ve bitiş günü bilinmiyor (`:234`). Kararı sahip verdi (soru Ö-7'yi adıyla anar); Ö-7 sonra gelir ve ortak dosya olursa metni birleştirir | **Karar (2026-12-26): (a) FU36 önce, Ö-7 sonra.** MOD-0018 sahibi: "Çalışan'ın izinlerini ekleyen işin (MOD-0018-FU36), sıradaki öbür yetki işlerinin (FU32, FU33, Ö-7) ve CRM öneri işinin (MOD-0149-FU03) önüne alınmasını onaylıyor musunuz?" — "Okey, yapılsın o zaman. Tamam."; kaynak: CT · 4Modul sohbeti, CT · Destek aktarımı; kayıt `work-ledger.md@ce96210da:778`. Yalnız sıra kararıdır; sürüm onayı, push, kod, merge ya da canlı izni değildir | Hiçbiri (kapandı; önceden DL-1) |
+| K-2 | FU33 DL-1 ve FU32 DL-1 ile sıra. Rev 1.1–1.2 varsayılanı "FU36 DL-1 ikisi main'e girdikten sonra başlar" (AC-11 19 → 22) idi; soru, sahibin bu sırayı değiştirmek isteyip istemediğiydi | (a) Bekler (rev 1.1–1.2 varsayılanı) · (b) Beklemez: **yalnız sahibin sırayı değiştiren açık kararıyla** geçerlidir; o zaman AC-11 17 → 20 olur ve bu sayı K-2 kararının kaydına bağlanır, FU33 sonra "taban + 2" ile yazar | **(a) Bekler.** İstenen sıra budur; FU33 rev 1.1 ve FU32 rev 5.2 main'de, ikisinin onay satırı bu dalda (`approvals.tsv@1779fa85d:180`, `:177`). (b) yalnız MOD-0251 hedefi (2027-01-10) bunu zorlarsa sahibe sorulur (rev 1.1 önerisi; sahip (b)'yi seçti) | **Karar (2026-12-26): (b) Beklemez, FU36 DL-1 önce.** MOD-0018 sahibi: "Çalışan'ın izinlerini ekleyen işin (MOD-0018-FU36), sıradaki öbür yetki işlerinin (FU32, FU33, Ö-7) ve CRM öneri işinin (MOD-0149-FU03) önüne alınmasını onaylıyor musunuz?" — "Okey, yapılsın o zaman. Tamam."; kaynak: CT · 4Modul sohbeti, CT · Destek aktarımı; kayıt `work-ledger.md@ce96210da:778`. Yalnız sıra kararıdır; sürüm onayı, push, kod, merge ya da canlı izni değildir. Gerekçe: Çalışan'ın 6 Ocak canlı hedefi (`work-ledger.md@ce96210da:766`). AC-11 17 → 20, 17 bu kayda bağlı; FU33 ve FU32 sonra gelir, FU33 "taban + 2" yazar | Hiçbiri (kapandı; önceden DL-1) |
+| K-3 | MOD-0149-FU03 ile sıra (aynı `DataSeeder.cs` katalog bloğu; defter "sıra FU06, sonra bu iş… Sahibin kararı bekleniyor", `work-ledger.md@bbcf42ba2:374`) | (a) FU36 önce · (b) FU03 önce | **(a):** FU03 zaten FU06'yı bekliyor; FU36 bağımsız ve küçük. Çakışma yalnız metin birleşmesidir (farklı satırlar) | **Karar (2026-12-26): (a) FU36 önce.** MOD-0018 sahibi: "Çalışan'ın izinlerini ekleyen işin (MOD-0018-FU36), sıradaki öbür yetki işlerinin (FU32, FU33, Ö-7) ve CRM öneri işinin (MOD-0149-FU03) önüne alınmasını onaylıyor musunuz?" — "Okey, yapılsın o zaman. Tamam."; kaynak: CT · 4Modul sohbeti, CT · Destek aktarımı; kayıt `work-ledger.md@ce96210da:778`. Yalnız sıra kararıdır; sürüm onayı, push, kod, merge ya da canlı izni değildir. Sonra gelen FU03 metni birleştirir | Hiçbiri (kapandı; önceden DL-1) |
 | K-4 | Beş dilin (fr, es, zh, ar, ru) fiil metni nasıl bağlanır | (a) DL-1 içinde l10n-agent yazar; en ve tr bu paketten; Vitest "İngilizce kopya değil" ve "yedi dil" denetler · (b) metin önce bu pakete revizyonla girer (FU33 F-4 yolu) | **(a):** FU33'te revizyon yolunun nedeni, korumanın değerleri onaylı paketten okumasıydı; burada koruma değeri paketten okumaz, varlık ve İngilizce-olmamayı ölçer | MOD-0018 sahibi | DL-1 (AC-10) |
 | K-5 | Kayıt satırı `MOD-0018-FU36` (registry) | (a) satır açılır (FU32 `module-id-registry.md:96` biçimi, durum `draft`), ayrı commit · (b) şimdilik açılmaz | **(a)**, bu paketin onayından bağımsız; kimlik ön kontrolü satırsız da geçer | MOD-0018 sahibi; yazan CT · Auth | Hiçbiri (kod) |
-| K-6 | Kaynak MOD-0251'in onayı main'de değil. Sürüm 8 (`200ee8f0`) dal düzeyinde onaylı (`approvals.tsv@ac6c96423:177`, yalnız `feature/hcm/mod-0251-dl1-r2`); sürüm 9 (`3eea05de`) onaysız | (a) FU36 kodu A-4 ve defter `:283` sözüyle başlar; main'e giren onaylı sürüm anahtar adını, sayısını ya da "yalnız açık atama" kuralını değiştirirse önce FU36 revizyonu · (b) FU36 kodu MOD-0251 onay satırının main'e girmesini bekler | **(a):** anahtar adı, sayısı ve yalnız açık atama kuralı sürüm 8 ve sürüm 9'da aynıdır (`@ac6c96423:571-573`, `:580-584`, `:1042`; `@e261e547c:577-579`, `:582-594`, `:1073`); açık kalan yalnız onayın main'e girmesidir | **TBD** (MOD-0018 sahibi; MOD-0251 sahibi görüş verir) | DL-1 |
+| K-6 | Kaynak MOD-0251'in onayı main'de değil. **Geçerli sürüm (rev 1.3): sürüm 10** (sha256 `00c4eef0915b5fc48bb936e5f23aa1b37ba7ec0435283372d609688b850773ba`): bağımsız inceleme UYGUN (`work-ledger.md@ce96210da:573`), sahip onayladı (2026-12-25), ikinci onaylayan bekleniyor (`:580`). Sürüm 10 dosyası bu makinedeki hiçbir dalda bulunamadı; üç anahtar adı sürüm 10 metninden ölçülemedi, dayanak Destek beyanı "adlar aynı" (`:767`); defter onaysız bir sürüm 11 taslağından da söz eder (`:770`, yerel `8cbc277b7`). Tarihçe: sürüm 8 (`200ee8f0`) dal düzeyinde onaylı (`approvals.tsv@ac6c96423:177`, yalnız `feature/hcm/mod-0251-dl1-r2`); sürüm 9 (`3eea05de`) onaysız | (a) FU36 kodu A-4 ve defter `:283` sözüyle başlar; main'e giren onaylı sürüm anahtar adını, sayısını ya da "yalnız açık atama" kuralını değiştirirse önce FU36 revizyonu · (b) FU36 kodu MOD-0251 onay satırının main'e girmesini bekler | **(a):** anahtar adı, sayısı ve yalnız açık atama kuralı sürüm 8 ve sürüm 9'da aynıdır (`@ac6c96423:571-573`, `:580-584`, `:1042`; `@e261e547c:577-579`, `:582-594`, `:1073`); sürüm 10 için yalnız beyan (`work-ledger.md@ce96210da:767`), ölçüm yok. Açık kalan: sürüm 10'un (ya da main'e girecek onaylı sürümün) iki onayı ve main'e girmesi | **TBD** (MOD-0018 sahibi; MOD-0251 sahibi görüş verir) | DL-1 |
 | K-7 | Canlıda kiracı rollerine üç iznin elle verilmesi | Kim, hangi kiracıda, ne zaman | Paket dışıdır; MOD-0251'in "Kullanıma alma notu" (`@e261e547c:601-602`) ile birlikte ayrı sahip izniyle | **TBD** | Hiçbiri (kod); canlı kullanım |
 
 **CT varsayımları («onayla» ile kesinleşir):**
@@ -774,5 +791,8 @@ CT-APR-01 satırıyla onaylanır. İş notu `Kapsanan dilim: DL-1` satırı taş
   bildirmiyor, tohumda yok — çıkarım). AC-15 (ii) ölçer.
 - **HCM'nin `read-tenant-wide` denetimini MOD-0251'in yazdığı gibi kurup kurmayacağı:** kod main'de yok (`git grep` → 0); MOD-0251'in işidir.
 - **Beş dilin metni** (K-4).
+- **MOD-0251 sürüm 10 metni (rev 1.3):** sha256 `00c4eef0915b…` taşıyan dosya bu makinedeki hiçbir dalda ve çalışma ağacında yok (MOD-0251
+  dosyasına dokunan 25 commit'in hiçbiri eşleşmez; `8cbc277b7` (sürüm 11 taslağı) burada nesne olarak yok). Üç anahtar adı, sayısı ve
+  "yalnız açık atama" kuralı sürüm 10 metninden ölçülemedi; dayanak Destek beyanı "adlar aynı" (`work-ledger.md@ce96210da:767`). K-6 (a).
 - **CI'nin `[Trait("Category", "Mongo")]` testlerini Auth PR'ında süzüp süzmediği:** `service-tests.yml`'de süzgeç satırı görülmedi
   (`:71` Auth projesi satırı), iş akışının tamamı okunmadı.
