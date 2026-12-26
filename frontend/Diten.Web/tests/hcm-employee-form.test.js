@@ -1592,4 +1592,32 @@ describe("hiring form: a refused date, a list that could not be read and a save 
     expect(sentFor(server, name)).toEqual([]);
     expect(node.getAttribute("aria-invalid")).toBe("true");
   });
+
+  // The answer that opens the draft arrives just after the box is left, before the date has been judged.
+  it("waits for a date left while the draft was being opened before it sends the first values", async () => {
+    let release = null;
+    const server = service({
+      answers: (method, url) => (method === "POST" && url.endsWith("/drafts/api")
+        ? new Promise((resolve) => { release = () => resolve(ok({ draftSessionId: ID, eTag: "\"1\"" })); }) : null)
+    });
+    await mount(server);
+    await type("legalFirstName", "Yapay");
+    await click("#hcm-form-save");
+    await until(() => release !== null);
+
+    const node = shownBox("plannedStartDate");
+    node.focus();
+    expect(control("plannedStartDate")._flatpickr.isOpen).toBe(true);
+    node.value = "31.02.2027";
+    node.dispatchEvent(new Event("input", { bubbles: true }));
+    node.blur();
+    release();
+    await until(() => writes(server).some((r) => r.method === "PATCH"));
+    await settle();
+
+    expect(sentFor(server, "legalFirstName")).toEqual(["Yapay"]);
+    expect(sentFor(server, "plannedStartDate")).toEqual([]);
+    expect(node.getAttribute("aria-invalid")).toBe("true");
+    expect(messageKey()).toBe("ValidationFailed");
+  });
 });

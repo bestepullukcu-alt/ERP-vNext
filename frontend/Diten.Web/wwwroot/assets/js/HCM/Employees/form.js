@@ -364,6 +364,8 @@
                 return 'empty';
             }
             if (!(await create())) return 'failed';
+            // A date box may have been left while the draft was being opened.
+            await datesJudged();
         }
         const changed = changes();
         if (Object.keys(changed).length === 0) {
