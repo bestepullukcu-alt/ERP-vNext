@@ -70,6 +70,48 @@
 
 Bilinen sınır: `source = outcome` olan siparişte ikinci tekrar da 200 döner ve ikinci kayıt yazar (aynı kişi, aynı sipariş; zararsız).
 
+## Ek 1 — kod incelemesi tur 1'in kapanışı (2026-12-26)
+
+Hedef `b4fb9bc76`, sonuç KOŞULLU, engel yok. Aşağıdaki maddeler yukarıdaki metinle çelişirse bu bölüm geçerlidir.
+
+| Bulgu | Kapanış |
+|---|---|
+| F-1 Yüksek: kaybeden tur iptal edilemezse ya da iptal kodu hiç çalışmazsa (kayıt istisnası, kaybolan başlatma yanıtı) yeniden gönderim ikinci açık görev bırakır | K-1, AC-10…AC-12 |
+| F-2 Orta: istek iptal edilirse telafi yarım ve sessiz kalır | K-2, AC-13 |
+| F-3 Düşük: geri çekme tekrarının ikinci merkezi kaydı | Bilinen sınır genişledi (aşağıda); kod değişmez |
+| F-4 Düşük: taze okuma eski veri dönerse kazananın turu iptal edilir | K-3, AC-14 |
+| F-5 Düşük: karar kaydındaki 7 satır "Dosyalar"da yok | PR açıklamasında yazılır |
+
+- **K-1 — başarılı gönderim eski turları kapatır.** Sipariş yazımı başarılı olduktan sonra `GetInstancesByObjectsAsync` ile siparişin
+  turları okunur. Bu turdan **önce** başlamış ve hâlâ açık görevi olan her turun görevi, kaybeden turla aynı neden kodu ve aynı anahtar
+  kalıbıyla iptal edilir. "Önce", Platform'un sırasıdır (en yeni başta): listede bu turdan sonra gelenler. Bu tur listede yoksa hiçbir
+  tura dokunulmaz, uyarı yazılır. Bu turdan yeni olan tura asla dokunulmaz. İptal en iyi çabadır: gönderimin yanıtı değişmez, e-posta
+  yine çıkar, kapanmayan her tur `pre_order.submit.orphan_round` uyarısı yazar. Yazım **öncesinde** temizlik yapılmaz: henüz
+  yazmamış bir eş gönderimin turu kapatılabilirdi.
+- **K-2 — telafi istekten bağımsızdır.** Yazım kaybedince ya da istisna atınca bağlantı silme ve tur iptali, isteğin belirteciyle değil
+  toplam 5 saniye sınırlı kendi belirteciyle koşar; K-1 temizliği de öyledir. Yazım istisna atarsa da aynı telafi yapılır, sonra özgün
+  istisna aynen yükselir. Yazım belirsizse (istisna atıldı ama kaydolmuş olabilir) taze okuma kararı verir: sipariş bu tura bağlıysa
+  ne bağlantıya ne tura dokunulur.
+- **K-3 — bayat okuma "okunamadı" sayılır.** Yazım kaybedildiğinde taze siparişin `Version`'ı `expectedVersion`'dan büyük değilse tur
+  iptal edilmez, uyarı `order_stale` sonucuyla yazılır. Yazım istisna attıysa sürüm aynı kalmış olabilir; orada bu denetim uygulanmaz.
+
+**Düzeltilen cümle ("Kapsam dışı", ilk madde).** İptal izni verilene kadar sonuç "gerileme değil" sayılamaz: aynı sipariş için iki açık
+görev kalabilir. Yönetici eskisini onaylarsa siparişe işlenmez, sipariş yeni görevi bekler. K-1 bunu yalnız iptal izni varken kapatır.
+
+**Bilinen sınır (F-3).** `source = outcome` olan siparişte tekrar, taslak düzenlenmiş ya da yeniden imzalanmış olsa da 200 döner; sonuç
+olayı ilk komutun içinde düşerse merkezi kayıt iki olabilir. Kişi ve sipariş aynıdır, sipariş değişmez.
+
+| AC | Ölçüt | Sabotaj (kırmızı olmalı) |
+|---|---|---|
+| AC-10 | İptal izni varken incelemenin üç durumu (iptal 403 alıp izin sonradan gelir; kayıt istisnası; 503 ile kaybolan başlatma yanıtı), sonra düzenle ve gönder: yanıt 200, siparişin tam 1 açık görevi var ve sipariş ona bağlı. | K-1 çağrısı silinir. |
+| AC-11 | K-1 iptali 403 / 503 / istisna alır ya da tur listesi okunamaz: yanıt 200, e-posta çıkar, uyarı yazılır. | Sonuç yanıta yansıtılır. |
+| AC-12 | Listede bu turdan yeni bir tur varsa ona dokunulmaz; bu tur listede yoksa iptal çağrısı 0. | "Yalnız sonra gelenler" koşulu silinir. |
+| AC-13 | İstek, yazım sırasında ve yazımdan hemen sonra iptal edilir (iki durum): bağlantı silinir, tur iptal edilir ya da uyarı yazılır. Yazım kaydolup istisna atarsa bağlantı ve tur durur. | Telafi isteğin belirteciyle koşulur; "bu tura bağlı mı" denetimi silinir (iki ayrı koşu). |
+| AC-14 | Yazım kaybetti, taze okuma `expectedVersion` ile aynı sürümü döndü: iptal çağrısı 0, uyarı `order_stale`. | Sürüm denetimi silinir. |
+
+**Dosyalar:** `PO/PreOrderApprovalService.cs`, `PreOrderFu01FixATests.cs`, gerekirse `ClaimWorkflowTestSupport.cs` ve `PreOrderTestWorld.cs`. Ortak
+istemci arayüzü ve öteki onay akışları değişmez. AC-1…AC-9 ve mevcut testler olduğu gibi kalır.
+
 ## Test planı
 
 Taban: CRM Application takımı, değişiklikten önce ve sonra (kalanlar adıyla). `tests/architecture` denetim defteri sayısı değişmez.
