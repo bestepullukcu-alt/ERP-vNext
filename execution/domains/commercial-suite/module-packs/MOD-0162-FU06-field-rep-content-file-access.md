@@ -288,7 +288,7 @@ iç uç aynı alanları + `versionStatus` + `documentStatus` döner. Ölçüleme
    ilk sabitleme, `RepinFileVersion` ve öteki alanların değişimi bu alana dokunmaz. Alan `PinnedFile`'da değil içeriktedir:
    `FileRef` önce boşaltılıp sonra başka belgeyle doldurulursa iz kaybolmasın. Tek kullanım yeri §4.3 eski revizyon
    maddesi (AC-40, S-52). `FileRef`'i var olan kayıtta değiştiren tek kod Update'tir (aynı dosya `:457`; ölçüldü b0b6c0e02).
-   **`Url` için aynı iz (K-FU06-24 (a) — **sahip kararı, 2026-12-26**):** Update `Url`'i değiştirirse `KnowledgeContent.UrlChangedAt = now`
+   **`Url` için aynı iz (K-FU06-24 (a) — sahip kararı, 2026-12-26):** Update `Url`'i değiştirirse `KnowledgeContent.UrlChangedAt = now`
    yazılır; ölçüt, silinmeme ve dokunmayan işlemler `FileRefChangedAt` ile aynıdır (AC-42, S-54).
 
 İndeks gerekmez (alan sorgu anahtarı değil). Yeni gömülü sınıf `RegisterClassMaps`'e eklenir (FU02 Guid alt türü dersi;
