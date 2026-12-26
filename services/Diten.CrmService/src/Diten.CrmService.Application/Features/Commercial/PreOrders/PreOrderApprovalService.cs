@@ -23,6 +23,15 @@ public sealed class PreOrderApprovalService
     /// <summary>MOD-0168-FU01 — the reason the rep's withdrawal cancels the workflow task with (its outcome comes back with it).</summary>
     public const string WithdrawnReason = PreOrderApprovalDefaults.ReasonPrefix + "_WITHDRAWN";
 
+    /// <summary>WP-MOD-0168-FU01-FIX-a — the reason the round of a submission that lost its write is cancelled with. Never
+    /// <see cref="WithdrawnReason"/>: its outcome must not read as a withdrawal.</summary>
+    public const string SubmissionLostReason = PreOrderApprovalDefaults.ReasonPrefix + "_SUBMISSION_LOST";
+
+    // who wrote the "withdrawn" event: the rep's command, or the outcome of the cancellation (event / reconcile-on-read)
+    private const string WithdrawnSource = "source";
+    private const string WithdrawnByCommand = "command";
+    private const string WithdrawnByOutcome = "outcome";
+
     private readonly PreOrderContext _c;
     private readonly IPreOrderApprovalLinkRepository _links;
     private readonly IPreOrderLineManagerReader _managers;
@@ -72,6 +81,8 @@ public sealed class PreOrderApprovalService
     /// The approval round of a submission whose approvers ARE resolved: MOD-0023 first (nothing written when it refuses),
     /// then the link (inert until the order points at its submission), then the order (the link is removed again when the
     /// order write loses — the compensation of the two-root write, §8). The e-mail event goes last (K-N8).
+    /// <para>The start key carries the version the submission was read at (WP-MOD-0168-FU01-FIX-a): two sends of one version
+    /// share a round, a send of a later version never gets the closed round of a lost one back.</para>
     /// </summary>
     public async Task<Response<PreOrderDto>?> RequestAsync(PreOrder order, int expectedVersion, PreOrderSettings settings,
         PreOrderVisibility visibility, CancellationToken ct)
@@ -79,7 +90,8 @@ public sealed class PreOrderApprovalService
         var requirement = order.ApprovalRequirement!;
         var start = await _workflow.StartAsync(new ClaimWorkflowStartRequest(
             _settings?.TemplateCode ?? PreOrderApprovalDefaults.TemplateCode, PreOrderApprovalDefaults.ObjectType, order.Id.ToString("D"),
-            $"{PreOrderApprovalDefaults.ObjectType}:{order.Id:D}", $"{PreOrderApprovalDefaults.ObjectType}:{order.Id:D}:{order.SubmissionNo}",
+            $"{PreOrderApprovalDefaults.ObjectType}:{order.Id:D}",
+            $"{PreOrderApprovalDefaults.ObjectType}:{order.Id:D}:{order.SubmissionNo}:v{expectedVersion}",
             new ClaimWorkflowDisplayContext($"{order.Code} · {order.Pharmacy.Name}", order.Rep.DisplayName, PreOrderAudit.SourceModule,
                 PreOrderApprovalDefaults.Link(order.Id), new[] { order.Seller.Prefix, order.CountryCode }.Where(c => !string.IsNullOrEmpty(c)).ToList()),
             PreOrderApprovalDefaults.ReasonPrefix + "_SUBMITTED",
@@ -120,11 +132,65 @@ public sealed class PreOrderApprovalService
         {
             await _links.DeleteAsync(order.TenantId, link.Id, ct);
             _logger.LogWarning("pre_order.submit.lost_race PreOrderId={Id} WorkflowInstanceId={Instance}", order.Id, instanceId);
+            await CancelLostRoundAsync(order, instanceId, ct);
             return PreOrderResults.Stale<PreOrderDto>();
         }
 
         await _notifier.ApprovalRequestedAsync(order, token, link.ExpiresAt, ct);
         return null;
+    }
+
+    /// <summary>
+    /// WP-MOD-0168-FU01-FIX-a — the round of a submission whose order write lost: nobody's order points at it, so its open task is
+    /// cancelled. It is left alone when the stored order carries this very round (a twin send of the same version won) and when
+    /// the order cannot be read. Best effort: the answer of the submission never depends on it, a round left open is logged.
+    /// </summary>
+    private async Task CancelLostRoundAsync(PreOrder order, Guid instanceId, CancellationToken ct)
+    {
+        string? leftOpen;
+        Exception? failure = null;
+        try
+        {
+            leftOpen = await TryCancelLostRoundAsync(order, instanceId, ct);
+        }
+        catch (Exception ex) when (!ct.IsCancellationRequested) // a timed-out call is a failure of the call, not of the request
+        {
+            (leftOpen, failure) = (ex.GetType().Name, ex);
+        }
+
+        if (leftOpen is not null)
+        {
+            _logger.LogWarning(failure, "pre_order.submit.orphan_round PreOrderId={Id} WorkflowInstanceId={Instance} Result={Result}", order.Id, instanceId, leftOpen);
+        }
+    }
+
+    /// <summary>Null = no orphan is left; else why the round may still be open.</summary>
+    private async Task<string?> TryCancelLostRoundAsync(PreOrder order, Guid instanceId, CancellationToken ct)
+    {
+        if (await _c.Orders.GetByIdAsync(order.TenantId, order.Id, ct) is not { } stored)
+        {
+            return "order_not_found";
+        }
+
+        if (stored.Approval?.WorkflowInstanceId == instanceId)
+        {
+            return null;
+        }
+
+        if (await _workflow.GetTasksAsync([instanceId], ct) is not { } all)
+        {
+            return "tasks_unreadable";
+        }
+
+        var tasks = all.Where(t => t.WorkflowInstanceId == instanceId).ToList();
+        if (tasks.FirstOrDefault(t => t.IsOpen) is not { } open)
+        {
+            return tasks.Count == 0 ? "task_not_found" : null; // already closed (a twin that lost too)
+        }
+
+        var outcome = await _workflow.CancelTaskAsync(open.TaskId, _c.CallerText!, SubmissionLostReason,
+            $"{PreOrderApprovalDefaults.ObjectType}:{order.Id:D}:{instanceId:D}:lost", ct);
+        return outcome == ClaimWorkflowCallOutcome.Ok ? null : outcome.ToString();
     }
 
     /// <summary>The decision on MOD-0023's task (the caller's token): the task the Work Center shows. Null = done.</summary>
@@ -276,7 +342,7 @@ public sealed class PreOrderApprovalService
                 return (null, refusal);
             }
 
-            var (result, latest) = await ApplyWithdrawalAsync(order, _c.Now, ct);
+            var (result, latest) = await ApplyWithdrawalAsync(order, WithdrawnByCommand, _c.Now, ct);
             switch (result)
             {
                 case Withdrawal.Applied:
@@ -336,7 +402,7 @@ public sealed class PreOrderApprovalService
     /// The ONE place a withdrawal changes the order: pending → draft, the signature cleared like a change request (K-FC-11),
     /// every live link dead. The approval block stays as it is (a withdrawal is no decision) and nobody is mailed (K-PO-3).
     /// </summary>
-    private async Task<(Withdrawal Result, PreOrder? Order)> ApplyWithdrawalAsync(PreOrder order, DateTimeOffset at, CancellationToken ct)
+    private async Task<(Withdrawal Result, PreOrder? Order)> ApplyWithdrawalAsync(PreOrder order, string source, DateTimeOffset at, CancellationToken ct)
     {
         var (submissionNo, round) = (order.SubmissionNo, order.Approval?.WorkflowInstanceId);
         for (var attempt = 0; attempt < 2; attempt++)
@@ -354,7 +420,10 @@ public sealed class PreOrderApprovalService
             }
 
             if (!PreOrderStateMachine.TryApply(order, PreOrderStateMachine.Actions.Withdraw, PreOrderEventTypes.Withdrawn, by, at,
-                    new Dictionary<string, string?> { ["channel"] = PreOrderApprovalChannels.Rep, ["submissionNo"] = submissionNo.ToString() }))
+                    new Dictionary<string, string?>
+                    {
+                        ["channel"] = PreOrderApprovalChannels.Rep, ["submissionNo"] = submissionNo.ToString(), [WithdrawnSource] = source
+                    }))
             {
                 return (Withdrawal.NotPending, null);
             }
@@ -398,6 +467,15 @@ public sealed class PreOrderApprovalService
     private static bool IsWithdrawalOf(PreOrderEvent e, int submissionNo)
         => e.Type == PreOrderEventTypes.Withdrawn && e.Payload.GetValueOrDefault("submissionNo") == submissionNo.ToString();
 
+    /// <summary>
+    /// WP-MOD-0168-FU01-FIX-a — the outcome of the rep's cancellation made the current submission a draft (the CRM write of the
+    /// command itself failed): the rep's repeat has nothing left to do, but its success leaves the central record. An event
+    /// the command wrote, or one from before the source existed, is no such case.
+    /// </summary>
+    public static bool IsWithdrawnByOutcome(PreOrder order)
+        => order.Status == PreOrderStatuses.Draft
+           && order.Events.Any(e => IsWithdrawalOf(e, order.SubmissionNo) && e.Payload.GetValueOrDefault(WithdrawnSource) == WithdrawnByOutcome);
+
     private static Response<PreOrderDto> AlreadyDecided()
         => PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.AlreadyDecided, "The approval was already decided.", 409);
 
@@ -426,7 +504,7 @@ public sealed class PreOrderApprovalService
 
         if (outcome == ClaimReviewOutcomes.Cancelled && IsWithdrawal(order, completedBy, reasonCode))
         {
-            return (await ApplyWithdrawalAsync(order, completedAt, ct)).Result == Withdrawal.Applied
+            return (await ApplyWithdrawalAsync(order, WithdrawnByOutcome, completedAt, ct)).Result == Withdrawal.Applied
                 ? ClaimReviewApplyResult.Applied
                 : ClaimReviewApplyResult.NoMatchingOpenRound;
         }

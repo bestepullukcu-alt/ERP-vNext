@@ -350,8 +350,15 @@ internal sealed class MemoryPreOrders : CopyingStore<PreOrder>, IPreOrderReposit
     public Task<PreOrder?> FindByIdempotencyKeyAsync(Guid tenantId, Guid userId, string endpoint, string key, CancellationToken cancellationToken)
         => Task.FromResult(Live(tenantId).FirstOrDefault(o => o.Idempotency is { } i && i.UserId == userId && i.Endpoint == endpoint && i.Key == key));
 
+    /// <summary>WP-MOD-0168-FU01-FIX-a — the next read by id fails with this (it runs once).</summary>
+    public Exception? NextReadFails { get; set; }
+
     public Task<PreOrder?> GetByIdAsync(Guid tenantId, Guid id, CancellationToken cancellationToken)
-        => Task.FromResult(Live(tenantId).FirstOrDefault(x => x.Id == id));
+    {
+        var failure = NextReadFails;
+        NextReadFails = null;
+        return failure is null ? Task.FromResult(Live(tenantId).FirstOrDefault(x => x.Id == id)) : Task.FromException<PreOrder?>(failure);
+    }
 
     /// <summary>MOD-0168-FU01 — what someone else does right before the next save (it runs once).</summary>
     public Action? BeforeNextReplace { get; set; }

@@ -609,7 +609,8 @@ public sealed class PreOrderCommandHandlers :
     // ── after the decision ───────────────────────────────────────────────────────────────────────────────────────
 
     /// <summary>MOD-0168-FU01 §4.4: only the owner, only while the order waits; the workflow task and the order itself are the
-    /// approval service's (one place, like a decision). No mail goes out (K-PO-3).</summary>
+    /// approval service's (one place, like a decision). No mail goes out (K-PO-3). A withdrawal the outcome event finished before
+    /// the owner's repeat is answered as done, without a write (WP-MOD-0168-FU01-FIX-a).</summary>
     public async Task<Response<PreOrderDto>> Handle(WithdrawPreOrderCommand request, CancellationToken ct)
     {
         if (_c.Tenant.TenantId is not { } tenantId)
@@ -626,6 +627,11 @@ public sealed class PreOrderCommandHandlers :
         if (!visibility.IsOwner(order))
         {
             return PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.NotOwner, "Only the rep who opened the order withdraws it.", 403);
+        }
+
+        if (PreOrderApprovalService.IsWithdrawnByOutcome(order))
+        {
+            return Response<PreOrderDto>.Success(_c.Dto(order, visibility));
         }
 
         if (!PreOrderStateMachine.CanTransition(order.Status, PreOrderStateMachine.Actions.Withdraw))
