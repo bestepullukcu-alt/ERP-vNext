@@ -1,6 +1,7 @@
 @using Diten.Web.Views.HCM.Employees
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 @{
     ViewData["Title"] = Localizer["RequestSummaryTitle"].Value;
     Layout = "_LayoutTenantShell";
@@ -18,13 +19,21 @@
     return;
 }
 
-<div id="hcm-employee-request-page" data-draft-id="@draftSessionId">
-    <div class="mb-3">
-        <a href="/HCM/Employees" class="small"><i class="bx bx-arrow-back me-1" aria-hidden="true"></i>@Localizer["BackToList"]</a>
+<div id="hcm-employee-request-page" class="hcm-employee-request" data-draft-id="@draftSessionId">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+            <h5 class="mb-0">@Localizer["RequestSummaryTitle"]</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a asp-controller="Employees" asp-action="Index">@Localizer["EmployeesCrumb"]</a></li>
+                    <li class="breadcrumb-item active text-primary">@Localizer["RequestSummaryTitle"]</li>
+                </ol>
+            </nav>
+        </div>
+        <a asp-controller="Employees" asp-action="Index" class="btn btn-label-secondary">@SharedLocalizer["BackToList"]</a>
     </div>
 
     <div id="hcm-request-error" class="alert alert-danger d-none" role="alert"></div>
-    <div id="hcm-request-done" class="alert alert-success d-none" role="status"></div>
     @if (canCancel)
     {
         @* The owner cancels from the form; this is the cancellation of the process owner, shown for a draft only. *@
@@ -33,18 +42,23 @@
             <button type="button" class="btn btn-label-danger" id="hcm-request-cancel">@Localizer["CancelDraft"]</button>
         </div>
     }
-    <div id="hcm-request-loading" class="alert alert-info" role="status">@Localizer["LoadingState"]</div>
+    <div id="hcm-request-loading" class="card p-4 mb-4" role="status">
+        <span class="visually-hidden">@SharedLocalizer["Loading"]</span>
+        <div class="shimmer skeleton-row w-50" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row w-75" aria-hidden="true"></div>
+    </div>
 
     <div id="hcm-request-content" class="d-none">
         <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
             <div>
                 <h5 class="mb-0 text-break" data-field="fullName"></h5>
-                <div class="text-muted">@Localizer["RequestSummaryTitle"]</div>
             </div>
             <span class="badge" data-field="requestStatus"></span>
         </div>
 
-        <section class="card mb-4">
+        <section class="card backbone-preview-section mb-4">
             <div class="card-header"><h6 class="mb-0">@Localizer["TabGeneral"]</h6></div>
             <div class="card-body">
                 <dl class="row mb-0">
@@ -72,7 +86,7 @@
             </div>
         </section>
 
-        <section class="card mb-4">
+        <section class="card backbone-preview-section mb-4">
             <div class="card-header"><h6 class="mb-0">@Localizer["TabEmployment"]</h6></div>
             <div class="card-body">
                 <dl class="row mb-0">
@@ -92,7 +106,7 @@
 
         @if (canViewHistory)
         {
-            <section class="card mb-4" id="hcm-request-history">
+            <section class="card backbone-preview-section mb-4" id="hcm-request-history">
                 <div class="card-header"><h6 class="mb-0">@Localizer["TabHistory"]</h6></div>
                 <div class="card-body">
                     <partial name="~/Views/HCM/Employees/_DetailHistory.cshtml" />

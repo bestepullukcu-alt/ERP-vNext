@@ -40,6 +40,11 @@ window.HcmEmployeeUi = (function () {
             .join('');
     };
 
+    // The same order and separators as letters, for an empty box: the letters are words of the screen.
+    const dateFieldPlaceholder = (letters) => dateFormatter().formatToParts(new Date(Date.UTC(2001, 10, 22)))
+        .map((part) => letters[part.type] || part.value)
+        .join('');
+
     const formatMoment = (value) => {
         const moment = value ? new Date(value) : null;
         if (!moment || Number.isNaN(moment.getTime())) return '';
@@ -191,5 +196,5 @@ window.HcmEmployeeUi = (function () {
         return { load };
     };
 
-    return { errorText, parse, formatDate, dateFieldFormat, formatMoment, statusText, requestStatusText, statusClass, requestStatusClass, paint, codeText, coded, named, directoryName, managerName, entered, setText, history, historyRow, PERMISSIONS };
+    return { errorText, parse, formatDate, dateFieldFormat, dateFieldPlaceholder, formatMoment, statusText, requestStatusText, statusClass, requestStatusClass, paint, codeText, coded, named, directoryName, managerName, entered, setText, history, historyRow, PERMISSIONS };
 })();

@@ -1,6 +1,7 @@
 @using Diten.Web.Views.HCM.Employees
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 
 <script id="employeeform-l10n" type="application/json">
     @Json.Serialize(new
@@ -8,7 +9,7 @@
         FormCreateTitle = Localizer["FormCreateTitle"].Value,
         FormEditTitle = Localizer["FormEditTitle"].Value,
         EmployeesCrumb = Localizer["EmployeesCrumb"].Value,
-        BackToList = Localizer["BackToList"].Value,
+        BackToList = SharedLocalizer["BackToList"].Value,
         SaveDraft = Localizer["SaveDraft"].Value,
         Leave = Localizer["Leave"].Value,
         CancelDraft = Localizer["CancelDraft"].Value,
@@ -46,7 +47,7 @@
         FirstHireDate = Localizer["FirstHireDate"].Value,
         PersonalEmail = Localizer["PersonalEmail"].Value,
         MobilePhone = Localizer["MobilePhone"].Value,
-        Select = Localizer["Select"].Value,
+        Select = SharedLocalizer["SelectPlaceholder"].Value,
         WorkerPermanent = Localizer["WorkerPermanent"].Value,
         WorkerIntern = Localizer["WorkerIntern"].Value,
         ContractIndefinite = Localizer["ContractIndefinite"].Value,
@@ -111,7 +112,15 @@
         DecisionSamePersonState = Localizer["DecisionSamePersonState"].Value,
         DecisionDifferentPersonState = Localizer["DecisionDifferentPersonState"].Value,
         DecisionSamePersonUnavailable = Localizer["DecisionSamePersonUnavailable"].Value,
-        Loading = Localizer["Loading"].Value,
+        Loading = SharedLocalizer["Loading"].Value,
+        FieldRefused = Localizer["FieldRefused"].Value,
+        FieldDateUnreadable = Localizer["FieldDateUnreadable"].Value,
+        DraftCancelled = Localizer["DraftCancelled"].Value,
+        UnitNoMatches = Localizer["UnitNoMatches"].Value,
+        PositionNoMatches = Localizer["PositionNoMatches"].Value,
+        DateLetterDay = Localizer["DateLetterDay"].Value,
+        DateLetterMonth = Localizer["DateLetterMonth"].Value,
+        DateLetterYear = Localizer["DateLetterYear"].Value,
         DraftSaved = Localizer["DraftSaved"].Value,
         NothingToSave = Localizer["NothingToSave"].Value,
         DraftNotEditable = Localizer["DraftNotEditable"].Value,

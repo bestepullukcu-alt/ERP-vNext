@@ -4,7 +4,6 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="BackToList" xml:space="preserve"><value>Çalışanlara dön</value></data>
   <data name="ContractEndDate" xml:space="preserve"><value>Sözleşme bitiş tarihi</value></data>
   <data name="ContractFixedTerm" xml:space="preserve"><value>Belirli süreli</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>Belirsiz süreli</value></data>
@@ -33,7 +32,6 @@
   <data name="HistoryMore" xml:space="preserve"><value>Daha fazla göster</value></data>
   <data name="LastName" xml:space="preserve"><value>Soyad</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Şirket</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Yükleniyor…</value></data>
   <data name="Manager" xml:space="preserve"><value>Yöneticisi</value></data>
   <data name="MiddleName" xml:space="preserve"><value>İkinci ad</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Cep telefonu</value></data>
@@ -89,4 +87,5 @@
   <data name="CancelDraftKeep" xml:space="preserve"><value>Taslağı koru</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>Taslak iptal edildi.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>İstek bu arada değişti. Sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="EmployeesCrumb" xml:space="preserve"><value>Çalışanlar</value></data>
 </root>

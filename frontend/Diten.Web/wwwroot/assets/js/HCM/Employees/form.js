@@ -47,6 +47,7 @@
         optionsSequence: 0,
         checkSequence: 0,
         candidates: [],
+        checked: [],
         decision: null,
         applying: false,
         leaving: false,
@@ -107,6 +108,7 @@
         const control = input(name);
         if (!control) return;
         const text = next ?? '';
+        const before = control.value;
         state.applying = true;
         try {
             if (control.tagName === 'SELECT' && text) ensureOption(control, text);
@@ -120,6 +122,8 @@
         } finally {
             state.applying = false;
         }
+        // What was said about a value does not hold for another one.
+        if (control.value !== before) markField(name, false);
     };
 
     // A field that does not fit the contract type is hidden and emptied.
@@ -145,6 +149,8 @@
     // What the service answered. A field the user has typed in since the request left is not overwritten.
     const applyDraft = (draft, sent) => {
         state.draft = draft;
+        // A record that was read anew carries none of the earlier remarks.
+        if (!sent) NAMES.forEach((name) => { markField(name, false); feedback(name, ''); });
         NAMES.forEach((name) => {
             const stored = blank(draft[name]);
             const sentValue = sent && name in sent ? sent[name] : state.saved[name] ?? null;
@@ -184,14 +190,35 @@
         }
     };
 
-    const markField = (name, refusedByService) => {
-        const control = input(name);
-        const drawn = control?._flatpickr?.altInput || control;
-        if (!drawn || (!refusedByService && drawn.getAttribute('aria-invalid') !== 'true')) return;
-        drawn.classList.toggle('is-invalid', refusedByService);
-        if (refusedByService) drawn.setAttribute('aria-invalid', 'true');
-        else drawn.removeAttribute('aria-invalid');
+    const shownControl = (name) => input(name)?._flatpickr?.altInput || input(name);
+
+    // What is wrong with a field is said under it.
+    const feedback = (name, text) => {
+        const box = wrapper(name)?.querySelector('[data-feedback]');
+        if (!box) return;
+        box.textContent = text || '';
+        box.classList.toggle('d-block', !!text);
+        if (text) shownControl(name)?.setAttribute('aria-describedby', box.id);
+        else shownControl(name)?.removeAttribute('aria-describedby');
     };
+
+    const markField = (name, refused, text) => {
+        const drawn = shownControl(name);
+        if (!drawn || (!refused && drawn.getAttribute('aria-invalid') !== 'true')) return;
+        drawn.classList.toggle('is-invalid', refused);
+        if (refused) drawn.setAttribute('aria-invalid', 'true');
+        else drawn.removeAttribute('aria-invalid');
+        feedback(name, refused ? text || t('FieldRefused') : '');
+    };
+
+    // A typed date that could not be read is marked by the date field itself; only its sentence is added here.
+    const followRefusedDate = (name) => {
+        if (!input(name)?._flatpickr || shownControl(name).getAttribute('aria-invalid') === 'true') return;
+        feedback(name, refusedText(name) ? t('FieldDateUnreadable') : '');
+    };
+
+    // The result of a command is also given by the product's notification. A missing permission is not one.
+    const toast = (key, kind) => window.showToast?.(t(key), kind);
 
     // The code first, then the status. A 409 alone does not say the draft changed: that depends on what was being done.
     const errorKey = (result, context) => {
@@ -259,6 +286,7 @@
     const refused = (result, context) => {
         const key = errorKey(result, context);
         message(key, 'danger', result.status === 409 && key !== 'PersonSearchLimit' && key !== 'SimilarPersonListChanged');
+        if (context !== 'load' && result.status !== 401 && result.status !== 403) toast(key, 'error');
     };
 
     const offerCancel = (visible) => root.querySelectorAll('#hcm-form-actions [data-action="cancel-draft"]')
@@ -589,7 +617,16 @@
         show(block, candidates.length > 0 || made);
     };
 
+    // The values the check did not accept are also marked where they are typed.
+    const markChecked = (errors) => {
+        state.checked.forEach((name) => markField(name, false));
+        const known = errors.filter((item) => NAMES.includes(item.field));
+        state.checked = known.map((item) => item.field);
+        known.forEach((item) => markField(item.field, true, t(`Reason_${item.reason}`)));
+    };
+
     const renderCheck = (data) => {
+        markChecked(data.errors || []);
         section('missing', (data.missing || []).map((item) => fieldLink(item.field, labelOf(item.field))));
         section('errors', (data.errors || []).map((item) => fieldLink(item.field, `${labelOf(item.field)}: ${t(`Reason_${item.reason}`)}`)));
         section('dependencies', (data.dependencies || []).map((item) => element('li', '',
@@ -673,6 +710,7 @@
         await review();
         message('DecisionSaved', 'success');
         sayAtDecision();
+        toast('DecisionSaved', 'success');
     };
 
     const decide = async () => {
@@ -702,8 +740,11 @@
             { ...options, onCancel: () => resolve({ isConfirmed: false }) });
     });
 
+    // The box takes several lines so that Enter does not confirm; the service takes the reason as one line.
+    const oneLine = (reason) => String(reason || '').replace(/[\u0000-\u001F\u007F-\u009F]+/g, ' ').trim();
+
     const reasonIsUsable = (reason) => {
-        const trimmed = String(reason || '').trim();
+        const trimmed = oneLine(reason);
         return trimmed.length >= 3 && trimmed.length <= 500;
     };
 
@@ -712,7 +753,7 @@
             subtext: t('CancelDraftText'),
             type: 'danger',
             showInput: true,
-            inputType: 'text',
+            inputType: 'textarea',
             inputLabel: t('CancelReason'),
             inputAttributes: { maxlength: '500', autocomplete: 'off' },
             inputValidator: (reason) => (reasonIsUsable(reason) ? undefined : t('CancelReasonInvalid')),
@@ -721,7 +762,7 @@
         });
         if (!asked?.isConfirmed || !reasonIsUsable(asked.value)) return;
         await state.queue;
-        const reason = String(asked.value).trim();
+        const reason = oneLine(asked.value);
         const answer = await request(
             'POST', `${base}/drafts/api/${state.draftId}/cancel`,
             { idempotencyKey: attempt('cancel', { reason }), reason }, state.draft?.eTag);
@@ -729,6 +770,8 @@
             refused(answer, 'cancel');
             return;
         }
+        // The list page says it: this one is left.
+        window.BackboneShell?.handOverToast(t('DraftCancelled'), 'success');
         leave(base);
     };
 
@@ -830,8 +873,16 @@
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const outcome = await save();
-        if (outcome !== 'failed' && anyRefused()) message('ValidationFailed', 'danger');
-        else if (outcome === 'empty') message('NothingToSave', 'info');
+        if (outcome !== 'failed' && anyRefused()) {
+            message('ValidationFailed', 'danger');
+            toast('ValidationFailed', 'error');
+        } else if (outcome === 'empty') {
+            message('NothingToSave', 'info');
+        } else if (outcome === 'saved') {
+            // Asked for by the save button: the notification says it once.
+            find('#hcm-form-message').classList.add('d-none');
+            toast('DraftSaved', 'success');
+        }
     });
 
     root.addEventListener('click', async (event) => {
@@ -850,10 +901,20 @@
     find('[data-review="candidates"]').addEventListener('change', clearDecisionResult);
 
     NAMES.forEach((name) => {
-        const changedByHand = () => markField(name, false);
+        const changedByHand = () => {
+            if (state.applying) return;
+            markField(name, false);
+            followRefusedDate(name);
+        };
         if (window.jQuery) window.jQuery(input(name)).on('input change', changedByHand);
         else ['input', 'change'].forEach((type) => input(name).addEventListener(type, changedByHand));
     });
+
+    // What the service accepts: digits, spaces and + - ( ). A pasted tab or non-breaking space becomes a plain space.
+    form.querySelectorAll('.phone-mask').forEach((phone) => phone.addEventListener('input', () => {
+        const kept = phone.value.replace(/\s/g, ' ').replace(/[^0-9 +\-()]/g, '');
+        if (kept !== phone.value) phone.value = kept;
+    }));
 
     // The box the reader types in is the one that carries the label.
     const nameShownBox = (instance) => {
@@ -863,6 +924,11 @@
         const label = form.querySelector(`label[for="${source.id}"]`);
         if (label) label.htmlFor = shownBox.id;
     };
+    // The empty box tells the order in which a date is written.
+    const datePlaceholder = window.HcmEmployeeUi.dateFieldPlaceholder({
+        day: t('DateLetterDay'), month: t('DateLetterMonth'), year: t('DateLetterYear')
+    });
+    form.querySelectorAll('.flatpickr-date').forEach((field) => { field.placeholder = datePlaceholder; });
     // A date is shown as the profile and the summary write it; what is sent stays year-month-day.
     window.DitenDateField?.enhance(form, {
         altInput: true,
@@ -893,7 +959,9 @@
             }
         });
         ['organizationUnitId', 'positionId'].forEach((name) => window.jQuery(input(name)).select2({
-            width: '100%', dropdownParent: window.jQuery(wrapper(name))
+            width: '100%',
+            dropdownParent: window.jQuery(wrapper(name)),
+            language: { noResults: () => (name === 'organizationUnitId' ? t('UnitNoMatches') : t('PositionNoMatches')) }
         }));
     }
     if (root.dataset.canReadCompanies !== 'true') forbidCompanies();

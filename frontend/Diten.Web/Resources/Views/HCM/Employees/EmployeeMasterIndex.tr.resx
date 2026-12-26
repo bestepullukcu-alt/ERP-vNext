@@ -20,7 +20,6 @@
   <data name="ErrorUnavailable" xml:space="preserve"><value>Hizmete şu anda ulaşılamıyor. Daha sonra yeniden deneyin.</value></data>
   <data name="FilteredEmptyState" xml:space="preserve"><value>Arama veya filtrelerle eşleşen kayıt yok.</value></data>
   <data name="FullName" xml:space="preserve"><value>Ad soyad</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Yükleniyor…</value></data>
   <data name="Manager" xml:space="preserve"><value>Yöneticisi</value></data>
   <data name="NameForbidden" xml:space="preserve"><value>Adı görme izniniz yok</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>Bulunamadı</value></data>
@@ -32,7 +31,6 @@
   <data name="Position" xml:space="preserve"><value>Pozisyon</value></data>
   <data name="QuickView" xml:space="preserve"><value>Görüntüle</value></data>
   <data name="StartDate" xml:space="preserve"><value>Başlangıç tarihi</value></data>
-  <data name="Status" xml:space="preserve"><value>Durum</value></data>
   <data name="StatusActive" xml:space="preserve"><value>Aktif</value></data>
   <data name="StatusCancelled" xml:space="preserve"><value>İptal edildi</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>Taslak</value></data>

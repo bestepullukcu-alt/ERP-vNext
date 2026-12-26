@@ -70,10 +70,11 @@ const mount = async (screen, answers, { canCancel = false } = {}) => {
       .replace(/@if \(canCancel\)\s*\{([\s\S]*?<\/button>\s*<\/div>)\s*\}/, canCancel ? "$1" : "")
       .replace("@Html.AntiForgeryToken()", '<input type="hidden" name="__RequestVerificationToken" value="token-1">')
       .replace("@draftSessionId", "d-1")
-      .replace(/@Localizer\["(\w+)"\]/g, "$1");
+      .replace(/@(?:Shared)?Localizer\["(\w+)"\]/g, "$1");
     document.body.innerHTML = body;
   }
   window.L10n = words;
+  window.showToast = vi.fn();
   const asked = [];
   window.fetch = global.fetch = async (url, init = {}) => {
     asked.push(String(url));
@@ -377,7 +378,7 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
       return url.includes("/history") ? ok(historyPage) : ok(summary(status));
     }, { canCancel: true });
     button().click();
-    await until(() => visible("hcm-request-done") && !offered());
+    await until(() => window.showToast.mock.calls.length > 0 && !offered());
 
     expect(options.preConfirm("ab")).toBe(false);
     expect(window.Swal.showValidationMessage).toHaveBeenLastCalledWith("L:CancelReasonInvalid");
@@ -386,7 +387,7 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
     expect(sent[0].init.headers["If-Match"]).toBe("\"7\"");
     expect(sent[0].init.headers.RequestVerificationToken).toBe("token-1");
     expect(JSON.parse(sent[0].init.body).reason).toBe("Vazgeçildi");
-    expect(document.getElementById("hcm-request-done").textContent).toBe("L:DraftCancelled");
+    expect(window.showToast).toHaveBeenCalledWith("L:DraftCancelled", "success");
   });
 
   it("repeats a cancellation that was not answered with the same key, and a new reason with a new one", async () => {
@@ -418,6 +419,7 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
       : ok(summary("Draft"))), { canCancel: true });
     button().click();
     await until(() => document.getElementById("hcm-request-error").textContent === "L:CancelConflict");
+    expect(window.showToast).toHaveBeenCalledWith("L:CancelConflict", "error");
     expect(document.body.textContent).not.toContain("Server sentence");
     expect(offered()).toBe(true);
     expect(button().disabled).toBe(false);
@@ -492,5 +494,46 @@ describe("one colour for one status, and one word for the hiring request", () =>
       }
     }
     expect(wrong).toEqual([]);
+  });
+});
+
+describe("the two read screens: title, surface and tabs", () => {
+  const view = (name) => read("Views", "HCM", "Employees", name);
+
+  it("has a title and a breadcrumb that do not wait for data and name no person", () => {
+    for (const [file, key] of [["Details.cshtml", "EmployeeDetailTitle"], ["Request.cshtml", "RequestSummaryTitle"]]) {
+      const source = view(file);
+      const content = source.indexOf(file === "Details.cshtml" ? 'id="hcm-detail-content"' : 'id="hcm-request-content"');
+      const crumbs = source.slice(source.indexOf('<nav aria-label="breadcrumb">'), source.indexOf("</nav>"));
+      expect(source.indexOf('<nav aria-label="breadcrumb">')).toBeLessThan(content);
+      expect(source).toContain(`<h5 class="mb-0">@Localizer["${key}"]</h5>`);
+      expect(crumbs).toContain('<a asp-controller="Employees" asp-action="Index">@Localizer["EmployeesCrumb"]</a>');
+      expect(crumbs).toContain(`<li class="breadcrumb-item active text-primary">@Localizer["${key}"]</li>`);
+      expect(crumbs).not.toContain("data-field");
+      expect(source).not.toContain('href="/HCM/Employees"');
+    }
+  });
+
+  it("uses the surface of a details page and marks each page at its root", () => {
+    expect(view("Details.cshtml")).toContain('class="hcm-employee-details"');
+    expect(view("Request.cshtml")).toContain('class="hcm-employee-request"');
+    expect(view("Details.cshtml")).toContain('<div class="card backbone-preview-section mb-4">');
+    const sections = [...view("Request.cshtml").matchAll(/<section class="([^"]*)"/g)].map((m) => m[1]);
+    expect(sections).toHaveLength(3);
+    for (const classes of sections) expect(classes).toContain("card backbone-preview-section");
+  });
+
+  it("draws the tab buttons and their glyphs as the details standard does", () => {
+    const source = view("Details.cshtml");
+    const tabs = [...source.matchAll(/<button type="button" class="(nav-link[^"]*)"/g)].map((m) => m[1].split(" "));
+    for (const classes of tabs) expect(classes).toEqual(expect.arrayContaining(["small", "border", "shadow-none", "wc-tab-compact"]));
+    expect([...source.matchAll(/<i class="bx bx-[a-z]+ wc-tab-icon" aria-hidden="true">/g)]).toHaveLength(4);
+  });
+
+  it("shows a skeleton, with its sentence kept for a screen reader, while it loads", () => {
+    for (const [file, id] of [["Details.cshtml", "hcm-detail-loading"], ["Request.cshtml", "hcm-request-loading"]]) {
+      expect(view(file)).toMatch(new RegExp(`id="${id}" class="card p-4 mb-4" role="status">\\s*<span class="visually-hidden">@SharedLocalizer\\["Loading"\\]</span>`));
+    }
+    expect(view("_DetailHistory.cshtml")).toMatch(/data-history-loading role="status">\s*<span class="visually-hidden">@SharedLocalizer\["Loading"\]<\/span>\s*<div class="shimmer skeleton-row/);
   });
 });

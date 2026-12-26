@@ -4,7 +4,6 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="BackToList" xml:space="preserve"><value>Retour aux salariés</value></data>
   <data name="ContractEndDate" xml:space="preserve"><value>Fin du contrat</value></data>
   <data name="ContractFixedTerm" xml:space="preserve"><value>Durée déterminée</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>Durée indéterminée</value></data>
@@ -33,7 +32,6 @@
   <data name="HistoryMore" xml:space="preserve"><value>Afficher plus</value></data>
   <data name="LastName" xml:space="preserve"><value>Nom</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Société</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Chargement…</value></data>
   <data name="Manager" xml:space="preserve"><value>Responsable</value></data>
   <data name="MiddleName" xml:space="preserve"><value>Deuxième prénom</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Téléphone mobile</value></data>
@@ -89,4 +87,5 @@
   <data name="CancelDraftKeep" xml:space="preserve"><value>Conserver le brouillon</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>Le brouillon a été annulé.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>La demande a changé entre-temps. Rechargez la page et réessayez.</value></data>
+  <data name="EmployeesCrumb" xml:space="preserve"><value>Employés</value></data>
 </root>

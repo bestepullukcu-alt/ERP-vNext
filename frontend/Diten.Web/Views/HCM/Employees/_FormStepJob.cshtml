@@ -3,6 +3,7 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @model EmployeeFormViewModel
 @inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 
 <div class="row g-3">
     <div class="col-12 col-md-6" data-field="organizationUnitId">
@@ -10,9 +11,10 @@
         <div class="diten-field" data-control>
             <i class="bx bx-sitemap diten-field-icon" aria-hidden="true"></i>
             <select id="hcm-organizationUnitId" class="select2 form-select" required>
-                <option value="">@Localizer["Select"]</option>
+                <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
             </select>
         </div>
+        <div class="invalid-feedback" id="hcm-organizationUnitId-error" data-feedback></div>
         <div class="form-text" data-note aria-live="polite"></div>
     </div>
     <div class="col-12 col-md-6" data-field="positionId">
@@ -20,9 +22,10 @@
         <div class="diten-field" data-control>
             <i class="bx bx-briefcase diten-field-icon" aria-hidden="true"></i>
             <select id="hcm-positionId" class="select2 form-select" required>
-                <option value="">@Localizer["Select"]</option>
+                <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
             </select>
         </div>
+        <div class="invalid-feedback" id="hcm-positionId-error" data-feedback></div>
         <div class="form-text" data-note aria-live="polite"></div>
     </div>
     <div class="col-12">
@@ -34,11 +37,12 @@
         <div class="diten-field">
             <i class="bx bx-file diten-field-icon" aria-hidden="true"></i>
             <select id="hcm-contractType" class="form-select" required>
-                <option value="">@Localizer["Select"]</option>
+                <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
                 <option value="indefinite">@Localizer["ContractIndefinite"]</option>
                 <option value="fixed-term">@Localizer["ContractFixedTerm"]</option>
             </select>
         </div>
+        <div class="invalid-feedback" id="hcm-contractType-error" data-feedback></div>
     </div>
     <div class="col-12 col-md-6 d-none" data-field="contractEndDate">
         <label for="hcm-contractEndDate" class="form-label fw-medium">@Localizer["ContractEndDate"] <span class="text-danger">*</span></label>
@@ -46,17 +50,19 @@
             <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
             <input type="text" id="hcm-contractEndDate" class="form-control flatpickr-date" autocomplete="off" required />
         </div>
+        <div class="invalid-feedback" id="hcm-contractEndDate-error" data-feedback></div>
     </div>
     <div class="col-12 col-md-4" data-field="workMode">
         <label for="hcm-workMode" class="form-label fw-medium">@Localizer["WorkMode"]</label>
         <div class="diten-field">
             <i class="bx bx-time diten-field-icon" aria-hidden="true"></i>
             <select id="hcm-workMode" class="form-select">
-                <option value="">@Localizer["Select"]</option>
+                <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
                 <option value="full-time">@Localizer["WorkFullTime"]</option>
                 <option value="part-time">@Localizer["WorkPartTime"]</option>
             </select>
         </div>
+        <div class="invalid-feedback" id="hcm-workMode-error" data-feedback></div>
     </div>
     <div class="col-12 col-md-4" data-field="probationEndDate">
         <label for="hcm-probationEndDate" class="form-label fw-medium">@Localizer["ProbationEndDate"]</label>
@@ -64,6 +70,7 @@
             <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
             <input type="text" id="hcm-probationEndDate" class="form-control flatpickr-date" autocomplete="off" />
         </div>
+        <div class="invalid-feedback" id="hcm-probationEndDate-error" data-feedback></div>
     </div>
     <div class="col-12 col-md-4" data-field="firstHireDate">
         <label for="hcm-firstHireDate" class="form-label fw-medium">@Localizer["FirstHireDate"]</label>
@@ -71,6 +78,7 @@
             <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
             <input type="text" id="hcm-firstHireDate" class="form-control flatpickr-date" autocomplete="off" />
         </div>
+        <div class="invalid-feedback" id="hcm-firstHireDate-error" data-feedback></div>
     </div>
 </div>
 <div class="d-flex justify-content-between mt-4">

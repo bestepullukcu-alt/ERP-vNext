@@ -37,14 +37,16 @@ window.HcmEmployeeRequest = (function () {
             { ...options, onCancel: () => resolve({ isConfirmed: false }) });
     });
 
-    const usable = (reason) => String(reason || '').trim().length >= 3 && String(reason || '').trim().length <= 500;
+    // The box takes several lines so that Enter does not confirm; the service takes the reason as one line.
+    const oneLine = (reason) => String(reason || '').replace(/[\u0000-\u001F\u007F-\u009F]+/g, ' ').trim();
+    const usable = (reason) => oneLine(reason).length >= 3 && oneLine(reason).length <= 500;
 
     const cancel = async () => {
         const asked = await confirmAsked(L().CancelDraftTitle, {
             subtext: L().CancelDraftText,
             type: 'danger',
             showInput: true,
-            inputType: 'text',
+            inputType: 'textarea',
             inputLabel: L().CancelReason,
             inputAttributes: { maxlength: '500', autocomplete: 'off' },
             inputValidator: (reason) => (usable(reason) ? undefined : L().CancelReasonInvalid),
@@ -52,7 +54,7 @@ window.HcmEmployeeRequest = (function () {
             cancelButtonText: L().CancelDraftKeep
         });
         if (!asked?.isConfirmed || !usable(asked.value)) return;
-        const reason = String(asked.value).trim();
+        const reason = oneLine(asked.value);
         // The same reason sent again after a lost answer is the same request.
         if (state.attempt?.reason !== reason) state.attempt = { reason, key: window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}` };
         const button = document.getElementById('hcm-request-cancel');
@@ -73,14 +75,17 @@ window.HcmEmployeeRequest = (function () {
             payload = U.parse(await response.text());
             if (!response.ok) throw new Error('cancel');
         } catch (error) {
-            say('hcm-request-error', status === 409 ? L().CancelConflict : U.errorText(status, payload));
+            const text = status === 409 ? L().CancelConflict : U.errorText(status, payload);
+            say('hcm-request-error', text);
+            // A missing permission is not a notification.
+            if (status !== 401 && status !== 403) window.showToast?.(text, 'error');
             button.disabled = false;
             return;
         }
 
         state.attempt = null;
         say('hcm-request-error', '');
-        say('hcm-request-done', L().DraftCancelled);
+        window.showToast?.(L().DraftCancelled, 'success');
         offerCancel('Cancelled', '');
         await load();
     };

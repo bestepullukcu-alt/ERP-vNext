@@ -7,7 +7,6 @@
   <data name="FormCreateTitle" xml:space="preserve"><value>Новый сотрудник</value></data>
   <data name="FormEditTitle" xml:space="preserve"><value>Изменить черновик сотрудника</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Сотрудники</value></data>
-  <data name="BackToList" xml:space="preserve"><value>Вернуться к списку</value></data>
   <data name="SaveDraft" xml:space="preserve"><value>Сохранить черновик</value></data>
   <data name="Leave" xml:space="preserve"><value>Выйти</value></data>
   <data name="CancelDraft" xml:space="preserve"><value>Отменить черновик</value></data>
@@ -45,7 +44,6 @@
   <data name="FirstHireDate" xml:space="preserve"><value>Дата первого приёма</value></data>
   <data name="PersonalEmail" xml:space="preserve"><value>Личная эл. почта</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Мобильный телефон</value></data>
-  <data name="Select" xml:space="preserve"><value>Выберите</value></data>
   <data name="WorkerPermanent" xml:space="preserve"><value>Штатный</value></data>
   <data name="WorkerIntern" xml:space="preserve"><value>Стажёр</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>Бессрочный</value></data>
@@ -111,7 +109,6 @@
   <data name="DecisionSamePersonState" xml:space="preserve"><value>Отмечено как тот же человек.</value></data>
   <data name="DecisionDifferentPersonState" xml:space="preserve"><value>Отмечено как другой человек.</value></data>
   <data name="DecisionSamePersonUnavailable" xml:space="preserve"><value>Сопоставленного человека больше нельзя выбрать. Примите решение заново.</value></data>
-  <data name="Loading" xml:space="preserve"><value>Загрузка…</value></data>
   <data name="DraftSaved" xml:space="preserve"><value>Черновик сохранён.</value></data>
   <data name="NothingToSave" xml:space="preserve"><value>Пока нечего сохранять.</value></data>
   <data name="DraftNotEditable" xml:space="preserve"><value>Эта заявка больше не черновик, и изменить её нельзя.</value></data>
@@ -127,4 +124,12 @@
   <data name="RequestFailed" xml:space="preserve"><value>Запрос не выполнен. Повторите попытку.</value></data>
   <data name="DependencyUnavailable" xml:space="preserve"><value>Зависимая служба недоступна. Повторите позже.</value></data>
   <data name="CheckUnreachable" xml:space="preserve"><value>Это не связано с введёнными вами данными: зависимая служба недоступна. Проверьте ещё раз, когда информация появится.</value></data>
+  <data name="FieldRefused" xml:space="preserve"><value>Это значение не принято.</value></data>
+  <data name="FieldDateUnreadable" xml:space="preserve"><value>Дату не удалось распознать. Выберите её в календаре или введите заново.</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>Черновик отменён.</value></data>
+  <data name="UnitNoMatches" xml:space="preserve"><value>Подходящих подразделений нет</value></data>
+  <data name="PositionNoMatches" xml:space="preserve"><value>Подходящих должностей нет</value></data>
+  <data name="DateLetterDay" xml:space="preserve"><value>дд</value></data>
+  <data name="DateLetterMonth" xml:space="preserve"><value>мм</value></data>
+  <data name="DateLetterYear" xml:space="preserve"><value>гггг</value></data>
 </root>

@@ -7,7 +7,6 @@
   <data name="FormCreateTitle" xml:space="preserve"><value>Nuevo empleado</value></data>
   <data name="FormEditTitle" xml:space="preserve"><value>Editar borrador de empleado</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Empleados</value></data>
-  <data name="BackToList" xml:space="preserve"><value>Volver a la lista</value></data>
   <data name="SaveDraft" xml:space="preserve"><value>Guardar borrador</value></data>
   <data name="Leave" xml:space="preserve"><value>Salir</value></data>
   <data name="CancelDraft" xml:space="preserve"><value>Cancelar borrador</value></data>
@@ -45,7 +44,6 @@
   <data name="FirstHireDate" xml:space="preserve"><value>Fecha de primera contratación</value></data>
   <data name="PersonalEmail" xml:space="preserve"><value>Correo personal</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Teléfono móvil</value></data>
-  <data name="Select" xml:space="preserve"><value>Seleccionar</value></data>
   <data name="WorkerPermanent" xml:space="preserve"><value>Indefinido</value></data>
   <data name="WorkerIntern" xml:space="preserve"><value>Becario</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>Indefinido</value></data>
@@ -111,7 +109,6 @@
   <data name="DecisionSamePersonState" xml:space="preserve"><value>Registrado como la misma persona.</value></data>
   <data name="DecisionDifferentPersonState" xml:space="preserve"><value>Registrado como otra persona.</value></data>
   <data name="DecisionSamePersonUnavailable" xml:space="preserve"><value>La persona vinculada ya no se puede elegir. Decida de nuevo.</value></data>
-  <data name="Loading" xml:space="preserve"><value>Cargando…</value></data>
   <data name="DraftSaved" xml:space="preserve"><value>Borrador guardado.</value></data>
   <data name="NothingToSave" xml:space="preserve"><value>Todavía no hay nada que guardar.</value></data>
   <data name="DraftNotEditable" xml:space="preserve"><value>Esta solicitud ya no es un borrador y no se puede cambiar.</value></data>
@@ -127,4 +124,12 @@
   <data name="RequestFailed" xml:space="preserve"><value>La solicitud falló. Inténtelo de nuevo.</value></data>
   <data name="DependencyUnavailable" xml:space="preserve"><value>No se puede contactar con un servicio necesario. Inténtelo más tarde.</value></data>
   <data name="CheckUnreachable" xml:space="preserve"><value>No se debe a lo que ha introducido: no se puede contactar con un servicio necesario. Vuelva a comprobarlo cuando la información esté disponible.</value></data>
+  <data name="FieldRefused" xml:space="preserve"><value>No se ha aceptado este valor.</value></data>
+  <data name="FieldDateUnreadable" xml:space="preserve"><value>No se ha podido leer la fecha. Elíjala en el calendario o vuelva a escribirla.</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>El borrador se canceló.</value></data>
+  <data name="UnitNoMatches" xml:space="preserve"><value>No hay unidades que coincidan</value></data>
+  <data name="PositionNoMatches" xml:space="preserve"><value>No hay puestos que coincidan</value></data>
+  <data name="DateLetterDay" xml:space="preserve"><value>dd</value></data>
+  <data name="DateLetterMonth" xml:space="preserve"><value>mm</value></data>
+  <data name="DateLetterYear" xml:space="preserve"><value>aaaa</value></data>
 </root>

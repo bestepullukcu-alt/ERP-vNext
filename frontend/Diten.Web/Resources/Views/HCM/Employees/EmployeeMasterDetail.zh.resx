@@ -4,7 +4,6 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="BackToList" xml:space="preserve"><value>返回员工列表</value></data>
   <data name="ContractEndDate" xml:space="preserve"><value>合同结束日期</value></data>
   <data name="ContractFixedTerm" xml:space="preserve"><value>固定期限</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>无固定期限</value></data>
@@ -33,7 +32,6 @@
   <data name="HistoryMore" xml:space="preserve"><value>显示更多</value></data>
   <data name="LastName" xml:space="preserve"><value>姓</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>公司</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>正在加载…</value></data>
   <data name="Manager" xml:space="preserve"><value>直属经理</value></data>
   <data name="MiddleName" xml:space="preserve"><value>中间名</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>手机号码</value></data>
@@ -89,4 +87,5 @@
   <data name="CancelDraftKeep" xml:space="preserve"><value>保留草稿</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>草稿已取消。</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>该申请在此期间已更改。请重新加载页面后再试。</value></data>
+  <data name="EmployeesCrumb" xml:space="preserve"><value>员工</value></data>
 </root>

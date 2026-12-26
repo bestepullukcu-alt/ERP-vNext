@@ -20,7 +20,6 @@
   <data name="ErrorUnavailable" xml:space="preserve"><value>El servicio no está disponible en este momento. Inténtelo más tarde.</value></data>
   <data name="FilteredEmptyState" xml:space="preserve"><value>Ningún registro coincide con la búsqueda o los filtros.</value></data>
   <data name="FullName" xml:space="preserve"><value>Nombre completo</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Cargando…</value></data>
   <data name="Manager" xml:space="preserve"><value>Responsable</value></data>
   <data name="NameForbidden" xml:space="preserve"><value>Sin permiso para ver el nombre</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>No encontrado</value></data>
@@ -32,7 +31,6 @@
   <data name="Position" xml:space="preserve"><value>Puesto</value></data>
   <data name="QuickView" xml:space="preserve"><value>Ver</value></data>
   <data name="StartDate" xml:space="preserve"><value>Fecha de inicio</value></data>
-  <data name="Status" xml:space="preserve"><value>Estado</value></data>
   <data name="StatusActive" xml:space="preserve"><value>Activo</value></data>
   <data name="StatusCancelled" xml:space="preserve"><value>Cancelado</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>Borrador</value></data>

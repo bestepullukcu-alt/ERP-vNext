@@ -3,6 +3,7 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @model EmployeeFormViewModel
 @inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 @{
     var canReadCompanies = Diten.Web.Security.PermissionClaims.HasPermission(User, "mdm.legal-entities.read");
     var title = Model.DraftSessionId is null ? Localizer["FormCreateTitle"].Value : Localizer["FormEditTitle"].Value;
@@ -14,14 +15,14 @@
             <h5 class="mb-0">@title</h5>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-0">
-                    <li class="breadcrumb-item"><a href="/HCM/Employees">@Localizer["EmployeesCrumb"]</a></li>
+                    <li class="breadcrumb-item"><a asp-controller="Employees" asp-action="Index">@Localizer["EmployeesCrumb"]</a></li>
                     <li class="breadcrumb-item active text-primary">@title</li>
                 </ol>
             </nav>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2" id="hcm-form-actions">
             <div id="hcm-required-tracker" aria-live="polite"></div>
-            <a href="/HCM/Employees" class="btn btn-label-secondary" id="hcm-form-leave">@Localizer["Leave"]</a>
+            <a asp-controller="Employees" asp-action="Index" class="btn btn-label-secondary" id="hcm-form-leave">@Localizer["Leave"]</a>
             <button type="button" class="btn btn-label-danger d-none" data-action="cancel-draft">@Localizer["CancelDraft"]</button>
             <button type="submit" form="hcmEmployeeForm" class="btn btn-primary" id="hcm-form-save">@Localizer["SaveDraft"]</button>
         </div>
@@ -31,14 +32,20 @@
         <span data-message></span>
         <button type="button" class="btn btn-sm btn-label-secondary ms-2 d-none" data-action="reload">@Localizer["Reload"]</button>
     </div>
-    <div id="hcm-form-loading" class="alert alert-info d-none" role="status">@Localizer["Loading"]</div>
+    <div id="hcm-form-loading" class="card p-4 mb-4 d-none" role="status">
+        <span class="visually-hidden">@SharedLocalizer["Loading"]</span>
+        <div class="shimmer skeleton-row w-50" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row w-75" aria-hidden="true"></div>
+    </div>
     <div id="hcm-form-notfound" class="alert alert-warning d-none" role="alert">
-        @Localizer["DraftNotFound"] <a href="/HCM/Employees">@Localizer["BackToList"]</a>
+        @Localizer["DraftNotFound"] <a asp-controller="Employees" asp-action="Index">@SharedLocalizer["BackToList"]</a>
     </div>
     <div id="hcm-form-unreadable" class="alert alert-danger d-none" role="alert">
         <p class="mb-2">@Localizer["ProtectedFieldUnreadable"]</p>
         <button type="button" class="btn btn-danger d-none" data-action="cancel-draft">@Localizer["CancelDraft"]</button>
-        <a href="/HCM/Employees" class="btn btn-label-secondary">@Localizer["BackToList"]</a>
+        <a asp-controller="Employees" asp-action="Index" class="btn btn-label-secondary">@SharedLocalizer["BackToList"]</a>
     </div>
 
     <form id="hcmEmployeeForm" novalidate autocomplete="off" data-required-tracker-target="#hcm-required-tracker">
@@ -67,26 +74,26 @@
                     <div class="bs-stepper-content card">
                         <div id="hcm-step-1" class="content" aria-labelledby="hcm-step-1-trigger">
                             <section>
-                                <h6 class="mb-3">@Localizer["StepIdentity"]</h6>
-                                <partial name="~/Views/HCM/Employees/_FormIdentity.cshtml" model="Model" />
+                                <h6 class="card-section-title mb-4"><i class="bx bx-user" aria-hidden="true"></i>@Localizer["StepIdentity"]</h6>
+                                <partial name="~/Views/HCM/Employees/_FormStepPerson.cshtml" model="Model" />
                             </section>
                         </div>
                         <div id="hcm-step-2" class="content" aria-labelledby="hcm-step-2-trigger">
                             <section>
-                                <h6 class="mb-3">@Localizer["StepPlacement"]</h6>
-                                <partial name="~/Views/HCM/Employees/_FormPlacement.cshtml" model="Model" />
+                                <h6 class="card-section-title mb-4"><i class="bx bx-briefcase" aria-hidden="true"></i>@Localizer["StepPlacement"]</h6>
+                                <partial name="~/Views/HCM/Employees/_FormStepJob.cshtml" model="Model" />
                             </section>
                         </div>
                         <div id="hcm-step-3" class="content" aria-labelledby="hcm-step-3-trigger">
                             <section>
-                                <h6 class="mb-3">@Localizer["StepContact"]</h6>
-                                <partial name="~/Views/HCM/Employees/_FormContact.cshtml" model="Model" />
+                                <h6 class="card-section-title mb-4"><i class="bx bx-envelope" aria-hidden="true"></i>@Localizer["StepContact"]</h6>
+                                <partial name="~/Views/HCM/Employees/_FormStepContact.cshtml" model="Model" />
                             </section>
                         </div>
                         <div id="hcm-step-4" class="content" aria-labelledby="hcm-step-4-trigger">
                             <section>
-                                <h6 class="mb-3">@Localizer["StepReview"]</h6>
-                                <partial name="~/Views/HCM/Employees/_FormReview.cshtml" />
+                                <h6 class="card-section-title mb-4"><i class="bx bx-check-circle" aria-hidden="true"></i>@Localizer["StepReview"]</h6>
+                                <partial name="~/Views/HCM/Employees/_FormStepReview.cshtml" />
                             </section>
                         </div>
                     </div>

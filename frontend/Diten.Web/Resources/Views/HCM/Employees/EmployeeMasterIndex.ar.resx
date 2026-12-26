@@ -20,7 +20,6 @@
   <data name="ErrorUnavailable" xml:space="preserve"><value>الخدمة غير متاحة حالياً. أعد المحاولة لاحقاً.</value></data>
   <data name="FilteredEmptyState" xml:space="preserve"><value>لا يوجد سجل يطابق البحث أو عوامل التصفية.</value></data>
   <data name="FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>جارٍ التحميل…</value></data>
   <data name="Manager" xml:space="preserve"><value>المدير</value></data>
   <data name="NameForbidden" xml:space="preserve"><value>لا تملك صلاحية عرض الاسم</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>غير موجود</value></data>
@@ -32,7 +31,6 @@
   <data name="Position" xml:space="preserve"><value>المنصب</value></data>
   <data name="QuickView" xml:space="preserve"><value>عرض</value></data>
   <data name="StartDate" xml:space="preserve"><value>تاريخ البدء</value></data>
-  <data name="Status" xml:space="preserve"><value>الحالة</value></data>
   <data name="StatusActive" xml:space="preserve"><value>نشط</value></data>
   <data name="StatusCancelled" xml:space="preserve"><value>ملغى</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>مسودة</value></data>

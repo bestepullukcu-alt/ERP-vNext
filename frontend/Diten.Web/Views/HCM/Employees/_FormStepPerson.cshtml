@@ -3,6 +3,7 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @model EmployeeFormViewModel
 @inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 
 <div class="row g-3">
     <div class="col-12" data-field="legalEntityId">
@@ -10,9 +11,10 @@
         <div class="diten-field" data-control>
             <i class="bx bx-buildings diten-field-icon" aria-hidden="true"></i>
             <select id="hcm-legalEntityId" class="select2 form-select" required>
-                <option value="">@Localizer["Select"]</option>
+                <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
             </select>
         </div>
+        <div class="invalid-feedback" id="hcm-legalEntityId-error" data-feedback></div>
         <div class="form-text" data-note aria-live="polite"></div>
     </div>
     <div class="col-12 col-md-6" data-field="plannedStartDate">
@@ -21,17 +23,19 @@
             <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
             <input type="text" id="hcm-plannedStartDate" class="form-control flatpickr-date" autocomplete="off" required />
         </div>
+        <div class="invalid-feedback" id="hcm-plannedStartDate-error" data-feedback></div>
     </div>
     <div class="col-12 col-md-6" data-field="workerType">
         <label for="hcm-workerType" class="form-label fw-medium">@Localizer["WorkerType"] <span class="text-danger">*</span></label>
         <div class="diten-field">
             <i class="bx bx-id-card diten-field-icon" aria-hidden="true"></i>
             <select id="hcm-workerType" class="form-select" required>
-                <option value="">@Localizer["Select"]</option>
+                <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
                 <option value="permanent">@Localizer["WorkerPermanent"]</option>
                 <option value="intern">@Localizer["WorkerIntern"]</option>
             </select>
         </div>
+        <div class="invalid-feedback" id="hcm-workerType-error" data-feedback></div>
     </div>
     <div class="col-12 col-md-4" data-field="legalFirstName">
         <label for="hcm-legalFirstName" class="form-label fw-medium">@Localizer["FirstName"] <span class="text-danger">*</span></label>
@@ -39,6 +43,7 @@
             <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
             <input type="text" id="hcm-legalFirstName" class="form-control" maxlength="100" required />
         </div>
+        <div class="invalid-feedback" id="hcm-legalFirstName-error" data-feedback></div>
     </div>
     <div class="col-12 col-md-4" data-field="legalMiddleName">
         <label for="hcm-legalMiddleName" class="form-label fw-medium">@Localizer["MiddleName"]</label>
@@ -46,6 +51,7 @@
             <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
             <input type="text" id="hcm-legalMiddleName" class="form-control" maxlength="100" />
         </div>
+        <div class="invalid-feedback" id="hcm-legalMiddleName-error" data-feedback></div>
     </div>
     <div class="col-12 col-md-4" data-field="legalLastName">
         <label for="hcm-legalLastName" class="form-label fw-medium">@Localizer["LastName"] <span class="text-danger">*</span></label>
@@ -53,6 +59,7 @@
             <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
             <input type="text" id="hcm-legalLastName" class="form-control" maxlength="100" required />
         </div>
+        <div class="invalid-feedback" id="hcm-legalLastName-error" data-feedback></div>
     </div>
     <div class="col-12" data-name-locked-note hidden>
         <div class="form-text">@Localizer["NameLockedNote"]</div>
@@ -63,6 +70,7 @@
             <i class="bx bx-cake diten-field-icon" aria-hidden="true"></i>
             <input type="text" id="hcm-dateOfBirth" class="form-control flatpickr-date" autocomplete="off" required />
         </div>
+        <div class="invalid-feedback" id="hcm-dateOfBirth-error" data-feedback></div>
     </div>
     <div class="col-12 col-md-6 d-none" data-birth-date-on-record>
         <span class="form-label fw-medium d-block">@Localizer["DateOfBirth"]</span>
@@ -74,6 +82,7 @@
             <i class="bx bx-envelope diten-field-icon" aria-hidden="true"></i>
             <input type="email" id="hcm-workEmail" class="form-control" maxlength="256" required />
         </div>
+        <div class="invalid-feedback" id="hcm-workEmail-error" data-feedback></div>
     </div>
 </div>
 <div class="d-flex justify-content-end mt-4">

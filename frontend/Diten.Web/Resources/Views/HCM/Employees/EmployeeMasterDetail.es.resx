@@ -4,7 +4,6 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="BackToList" xml:space="preserve"><value>Volver a empleados</value></data>
   <data name="ContractEndDate" xml:space="preserve"><value>Fin del contrato</value></data>
   <data name="ContractFixedTerm" xml:space="preserve"><value>Temporal</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>Indefinido</value></data>
@@ -33,7 +32,6 @@
   <data name="HistoryMore" xml:space="preserve"><value>Mostrar más</value></data>
   <data name="LastName" xml:space="preserve"><value>Apellidos</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Empresa</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Cargando…</value></data>
   <data name="Manager" xml:space="preserve"><value>Responsable</value></data>
   <data name="MiddleName" xml:space="preserve"><value>Segundo nombre</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Teléfono móvil</value></data>
@@ -89,4 +87,5 @@
   <data name="CancelDraftKeep" xml:space="preserve"><value>Conservar borrador</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>El borrador se canceló.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>La solicitud cambió mientras tanto. Vuelva a cargar la página e inténtelo de nuevo.</value></data>
+  <data name="EmployeesCrumb" xml:space="preserve"><value>Empleados</value></data>
 </root>

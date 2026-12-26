@@ -1,6 +1,7 @@
 @using Diten.Web.Views.HCM.Employees
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 @{
     ViewData["Title"] = Localizer["EmployeeDetailTitle"].Value;
     Layout = "_LayoutTenantShell";
@@ -17,47 +18,62 @@
     return;
 }
 
-<div id="hcm-employee-detail-page" data-employee-id="@employeeId">
-    <div class="mb-3">
-        <a href="/HCM/Employees" class="small"><i class="bx bx-arrow-back me-1" aria-hidden="true"></i>@Localizer["BackToList"]</a>
+<div id="hcm-employee-detail-page" class="hcm-employee-details" data-employee-id="@employeeId">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+            <h5 class="mb-0">@Localizer["EmployeeDetailTitle"]</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a asp-controller="Employees" asp-action="Index">@Localizer["EmployeesCrumb"]</a></li>
+                    <li class="breadcrumb-item active text-primary">@Localizer["EmployeeDetailTitle"]</li>
+                </ol>
+            </nav>
+        </div>
+        <a asp-controller="Employees" asp-action="Index" class="btn btn-label-secondary">@SharedLocalizer["BackToList"]</a>
     </div>
 
     <div id="hcm-detail-error" class="alert alert-danger d-none" role="alert"></div>
-    <div id="hcm-detail-loading" class="alert alert-info" role="status">@Localizer["LoadingState"]</div>
+    <div id="hcm-detail-loading" class="card p-4 mb-4" role="status">
+        <span class="visually-hidden">@SharedLocalizer["Loading"]</span>
+        <div class="shimmer skeleton-row w-50" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row w-75" aria-hidden="true"></div>
+    </div>
 
     <div id="hcm-detail-content" class="d-none">
         <partial name="~/Views/HCM/Employees/_DetailHeader.cshtml" />
 
-        <div class="card mb-4">
+        <div class="card backbone-preview-section mb-4">
             <div class="card-header p-3">
                 <ul class="nav nav-pills d-inline-flex gap-2 flex-wrap" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button type="button" class="nav-link wc-tab-compact text-none active" data-bs-toggle="tab" id="hcm-tab-general-button" data-bs-target="#hcm-tab-general" aria-controls="hcm-tab-general"
+                        <button type="button" class="nav-link small border shadow-none wc-tab-compact text-none active" data-bs-toggle="tab" id="hcm-tab-general-button" data-bs-target="#hcm-tab-general" aria-controls="hcm-tab-general"
                                 role="tab" aria-selected="true" aria-label="@Localizer["TabGeneral"]">
-                            <i class="bx bx-user" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1">@Localizer["TabGeneral"]</span>
+                            <i class="bx bx-user wc-tab-icon" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1">@Localizer["TabGeneral"]</span>
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button type="button" class="nav-link wc-tab-compact text-none" data-bs-toggle="tab" id="hcm-tab-employment-button" data-bs-target="#hcm-tab-employment" aria-controls="hcm-tab-employment"
+                        <button type="button" class="nav-link small border shadow-none wc-tab-compact text-none" data-bs-toggle="tab" id="hcm-tab-employment-button" data-bs-target="#hcm-tab-employment" aria-controls="hcm-tab-employment"
                                 role="tab" aria-selected="false" aria-label="@Localizer["TabEmployment"]">
-                            <i class="bx bx-briefcase" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1">@Localizer["TabEmployment"]</span>
+                            <i class="bx bx-briefcase wc-tab-icon" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1">@Localizer["TabEmployment"]</span>
                         </button>
                     </li>
                     @if (canViewSensitive)
                     {
                         <li class="nav-item" role="presentation">
-                            <button type="button" class="nav-link wc-tab-compact text-none" data-bs-toggle="tab" id="hcm-tab-contact-button" data-bs-target="#hcm-tab-contact" aria-controls="hcm-tab-contact"
+                            <button type="button" class="nav-link small border shadow-none wc-tab-compact text-none" data-bs-toggle="tab" id="hcm-tab-contact-button" data-bs-target="#hcm-tab-contact" aria-controls="hcm-tab-contact"
                                     role="tab" aria-selected="false" aria-label="@Localizer["TabContact"]">
-                                <i class="bx bx-envelope" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1">@Localizer["TabContact"]</span>
+                                <i class="bx bx-envelope wc-tab-icon" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1">@Localizer["TabContact"]</span>
                             </button>
                         </li>
                     }
                     @if (canViewHistory)
                     {
                         <li class="nav-item" role="presentation">
-                            <button type="button" class="nav-link wc-tab-compact text-none" data-bs-toggle="tab" id="hcm-tab-history-button" data-bs-target="#hcm-tab-history" aria-controls="hcm-tab-history"
+                            <button type="button" class="nav-link small border shadow-none wc-tab-compact text-none" data-bs-toggle="tab" id="hcm-tab-history-button" data-bs-target="#hcm-tab-history" aria-controls="hcm-tab-history"
                                     role="tab" aria-selected="false" aria-label="@Localizer["TabHistory"]">
-                                <i class="bx bx-history" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1">@Localizer["TabHistory"]</span>
+                                <i class="bx bx-history wc-tab-icon" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1">@Localizer["TabHistory"]</span>
                             </button>
                         </li>
                     }

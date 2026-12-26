@@ -1,12 +1,13 @@
 @using Diten.Web.Views.HCM.Employees
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 
 <script id="employeemaster-detail-l10n" type="application/json">
     @Json.Serialize(new
     {
-        BackToList = Localizer["BackToList"].Value,
-        LoadingState = Localizer["LoadingState"].Value,
+        BackToList = SharedLocalizer["BackToList"].Value,
+        LoadingState = SharedLocalizer["Loading"].Value,
         NotEntered = Localizer["NotEntered"].Value,
         HiddenByPermission = Localizer["HiddenByPermission"].Value,
         HistoryEmpty = Localizer["HistoryEmpty"].Value,

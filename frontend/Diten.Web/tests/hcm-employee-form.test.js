@@ -20,7 +20,7 @@ const markup = (draftId) => {
     .replace("@Model.DraftSessionId", draftId || "")
     .replace('@(canReadCompanies ? "true" : "false")', "true")
     .replace(/@title/g, "title")
-    .replace(/@Localizer\["(\w+)"\]/g, "$1");
+    .replace(/@(?:Shared)?Localizer\["(\w+)"\]/g, "$1");
 };
 
 /* The product's confirmation component, run as it is written; only SweetAlert underneath it is fake. */
@@ -39,6 +39,10 @@ const resx = (language) => {
     .map(([, key, text]) => [key, text]));
 };
 const words = resx("tr");
+/* The words the page takes from the shared resource. */
+const sharedWords = Object.fromEntries([...read("Resources", "SharedResource.tr.resx")
+  .matchAll(/<data name="(BackToList|Loading|SelectPlaceholder)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)]
+  .map(([, key, text]) => [key, text]));
 
 const until = async (predicate, ms = 4000) => {
   const end = Date.now() + ms;
@@ -117,7 +121,12 @@ const mount = async (server, { draftId = "", canReadCompanies = true, swal, lang
   document.body.innerHTML = markup(draftId);
   if (!canReadCompanies) document.getElementById("hcm-employee-form-page").dataset.canReadCompanies = "false";
   window.history.replaceState(null, "", "/HCM/Employees/Create");
-  window.L10n = { ...words, RequiredProgressText: "{0} / {1}", ValidationErrorsText: "{0}" };
+  window.L10n = {
+    ...words, Select: sharedWords.SelectPlaceholder, BackToList: sharedWords.BackToList, Loading: sharedWords.Loading,
+    RequiredProgressText: "{0} / {1}", ValidationErrorsText: "{0}"
+  };
+  window.showToast = vi.fn();
+  window.BackboneShell = { handOverToast: vi.fn() };
   window.Swal = global.Swal = { fire: vi.fn(swal || (async () => ({ isConfirmed: false }))), showValidationMessage: vi.fn() };
   loadSharedConfirm();
   window.fetch = global.fetch = async (url, init = {}) => {
@@ -157,6 +166,14 @@ const type = async (name, text) => {
   await settle();
 };
 const click = async (selector) => { document.querySelector(selector).click(); await settle(); };
+const mistype = async (name, text) => {
+  const node = shownBox(name);
+  node.focus();
+  node.value = text;
+  node.dispatchEvent(new Event("input", { bubbles: true }));
+  node.blur();
+  await settle();
+};
 const counter = () => document.querySelector("[data-required-tracker] .required-text").textContent;
 const shown = (selector) => !document.querySelector(selector).classList.contains("d-none");
 const messageKey = () => (shown("#hcm-form-message") ? document.getElementById("hcm-form-message").dataset.key : "");
@@ -248,7 +265,7 @@ describe("hiring form", () => {
     await type("legalFirstName", "Yapay");
     document.getElementById("hcm-form-save").click();
     document.getElementById("hcm-form-save").click();
-    await until(() => messageKey() === "DraftSaved");
+    await until(() => window.showToast.mock.calls.length > 0);
     await settle();
 
     expect(server.stored.created).toBe(1);
@@ -279,7 +296,8 @@ describe("hiring form", () => {
     await click("#hcm-form-save");
     await until(() => server.asked.filter((r) => r.method === "PATCH").length === 2);
     await settle();
-    expect(messageKey()).toBe("DraftSaved");
+    expect(window.showToast).toHaveBeenLastCalledWith(words.DraftSaved, "success");
+    expect(messageKey()).toBe("");
     expect(document.getElementById("hcm-check-result").textContent).toBe(words.ReviewReady);
   });
 
@@ -433,14 +451,6 @@ describe("hiring form", () => {
     expect(form.changes()).toEqual({ positionId: null });
   });
 
-  const mistype = async (name, text) => {
-    const node = shownBox(name);
-    node.focus();
-    node.value = text;
-    node.dispatchEvent(new Event("input", { bubbles: true }));
-    node.blur();
-    await settle();
-  };
 
   it("does not send a date that was typed wrong, keeps the mark and does not call the draft saved", async () => {
     const server = service({ draft: { ...FULL } });
@@ -1057,7 +1067,7 @@ describe("hiring form", () => {
     await click('#hcm-form-actions [data-action="cancel-draft"]');
     await until(() => navigated.length === 1);
 
-    expect(options.input).toBe("text");
+    expect(options.input).toBe("textarea");
     for (const wrong of ["ab", "x".repeat(501)]) {
       expect(options.preConfirm(wrong)).toBe(false);
       expect(window.Swal.showValidationMessage).toHaveBeenLastCalledWith(words.CancelReasonInvalid);
@@ -1071,13 +1081,13 @@ describe("hiring form", () => {
   it("holds the four step sections and their headings in the form view itself, as the profile does (compact form)", () => {
     // The page rule reads each view's own text: a heading that moves into a part is not seen.
     const headings = (file) => [...read("Views", "HCM", "Employees", file).matchAll(/<section\b[\s\S]*?<\/section>/g)]
-      .map(([block]) => /<h[1-6][^>]*>\s*@Localizer\["(\w+)"\]\s*<\/h[1-6]>/.exec(block)?.[1]);
+      .map(([block]) => /<h[1-6][^>]*>\s*(?:<i [^>]*><\/i>)?\s*@Localizer\["(\w+)"\]\s*<\/h[1-6]>/.exec(block)?.[1]);
     expect(headings("_Form.cshtml")).toEqual(["StepIdentity", "StepPlacement", "StepContact", "StepReview"]);
     expect(headings("Details.cshtml")).toEqual(["TabGeneral", "TabEmployment", "TabContact", "TabHistory"]);
     const form = read("Views", "HCM", "Employees", "_Form.cshtml");
-    [["StepIdentity", "_FormIdentity"], ["StepPlacement", "_FormPlacement"], ["StepContact", "_FormContact"], ["StepReview", "_FormReview"]]
+    [["StepIdentity", "_FormStepPerson"], ["StepPlacement", "_FormStepJob"], ["StepContact", "_FormStepContact"], ["StepReview", "_FormStepReview"]]
       .forEach(([key, part], index) => expect(form).toMatch(new RegExp(
-        `id="hcm-step-${index + 1}" class="content"[^>]*>\\s*<section>\\s*<h6 class="mb-3">@Localizer\\["${key}"\\]</h6>\\s*`
+        `id="hcm-step-${index + 1}" class="content"[^>]*>\\s*<section>\\s*<h6 class="card-section-title mb-4"><i class="bx bx-[a-z-]+" aria-hidden="true"></i>@Localizer\\["${key}"\\]</h6>\\s*`
         + `<partial name="~/Views/HCM/Employees/${part}\\.cshtml"`)));
   });
 
@@ -1136,7 +1146,7 @@ describe("hiring form", () => {
   });
 
   it("writes no sentence of its own into the views or the script (AC-25)", () => {
-    const known = new Set([...Object.keys(words), "title", "—", "*"]);
+    const known = new Set([...Object.keys(words), ...Object.keys(sharedWords), "title", "—", "*"]);
     const holder = document.createElement("div");
     holder.innerHTML = markup("");
     const walker = document.createTreeWalker(holder, NodeFilter.SHOW_TEXT);
@@ -1147,5 +1157,153 @@ describe("hiring form", () => {
     }
     expect(written).toEqual([]);
     expect(read("wwwroot", "assets", "js", "HCM", "Employees", "form.js")).not.toMatch(/textContent = '[A-Za-zÇĞİÖŞÜçğıöşü]{3,}/);
+  });
+});
+
+/* Screen rules of the form. */
+describe("hiring form: what is said, and where", () => {
+  const feedbackOf = (name) => document.querySelector(`[data-field="${name}"] [data-feedback]`);
+  const said = (name) => (feedbackOf(name).classList.contains("d-block") ? feedbackOf(name).textContent : "");
+
+  it("has a place under each of the seventeen fields, after the control's wrapper", async () => {
+    await mount(service());
+    const boxes = [...document.querySelectorAll("#hcmEmployeeForm [data-field] [data-feedback]")];
+    expect(boxes).toHaveLength(17);
+    for (const box of boxes) {
+      expect(box.previousElementSibling.classList.contains("diten-field"), box.id).toBe(true);
+      expect(box.classList.contains("invalid-feedback"), box.id).toBe(true);
+    }
+  });
+
+  it("says under the field what the service did not accept, until the field is changed", async () => {
+    const server = service({
+      draft: { ...FULL },
+      answers: (method) => (method === "PATCH" ? failed(400, "HCM_VALIDATION", { fields: ["workEmail"] }) : null)
+    });
+    await mount(server, { draftId: ID });
+    await type("workEmail", "bozuk");
+    await click("#hcm-form-save");
+    expect(said("workEmail")).toBe(words.FieldRefused);
+    expect(control("workEmail").getAttribute("aria-describedby")).toBe(feedbackOf("workEmail").id);
+    expect(said("legalLastName")).toBe("");
+
+    await type("workEmail", "is@example.test");
+    expect(said("workEmail")).toBe("");
+    expect(control("workEmail").hasAttribute("aria-describedby")).toBe(false);
+  });
+
+  it("says under the field why the check did not accept it, and takes it back with the next check", async () => {
+    let errors = [{ field: "contractEndDate", reason: "afterStart" }];
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url) => (url.endsWith("/check") ? ok({ ...ready, ready: errors.length === 0, errors }) : null)
+    });
+    await mount(server, { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => said("contractEndDate") === words.Reason_afterStart);
+    expect(shownBox("contractEndDate").classList.contains("is-invalid")).toBe(true);
+
+    // Going to the field from the list keeps what was said.
+    await click('[data-goto-field="contractEndDate"]');
+    expect(said("contractEndDate")).toBe(words.Reason_afterStart);
+
+    errors = [];
+    await click("#hcm-step-4-trigger");
+    await until(() => said("contractEndDate") === "");
+    expect(shownBox("contractEndDate").classList.contains("is-invalid")).toBe(false);
+  });
+
+  it("says under a date field that the typed text could not be read", async () => {
+    await mount(service({ draft: { ...FULL } }), { draftId: ID });
+    await mistype("dateOfBirth", "31.02.abc");
+    expect(said("dateOfBirth")).toBe(words.FieldDateUnreadable);
+    await type("dateOfBirth", "1990-01-02");
+    expect(said("dateOfBirth")).toBe("");
+  });
+
+  it("gives a notification for a save that failed, and none for a missing permission", async () => {
+    let status = 503;
+    const server = service({ draft: { ...FULL }, answers: (method) => (method === "PATCH" ? failed(status) : null) });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Yeni");
+    await click("#hcm-form-save");
+    expect(window.showToast).toHaveBeenLastCalledWith(words.DependencyUnavailable, "error");
+
+    window.showToast.mockClear();
+    status = 403;
+    await click("#hcm-form-save");
+    expect(messageKey()).toBe("PermissionDenied");
+    expect(window.showToast).not.toHaveBeenCalled();
+  });
+
+  it("hands the word of a cancellation to the list page", async () => {
+    const server = service({ draft: { ...FULL }, answers: (method, url) => (url.endsWith("/cancel") ? ok({ requestStatus: "Cancelled" }) : null) });
+    await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: true, value: "Yanlış kişi" }) });
+    await click('#hcm-form-actions [data-action="cancel-draft"]');
+    await until(() => navigated.length === 1);
+    expect(window.BackboneShell.handOverToast).toHaveBeenCalledWith(words.DraftCancelled, "success");
+  });
+
+  it("takes a reason of several lines and sends it as one", async () => {
+    let body = null;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, sent) => {
+        if (!url.endsWith("/cancel")) return null;
+        body = sent;
+        return ok({ requestStatus: "Cancelled" });
+      }
+    });
+    await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: true, value: "Yanlış\r\n\tkişi\n" }) });
+    await click('#hcm-form-actions [data-action="cancel-draft"]');
+    await until(() => navigated.length === 1);
+    expect(body.reason).toBe("Yanlış kişi");
+  });
+
+  it("keeps of a telephone number only what the service accepts", async () => {
+    await mount(service());
+    await type("mobilePhone", "+90 (212)\u00a0555-00-00 dahili");
+    expect(control("mobilePhone").value).toBe("+90 (212) 555-00-00 ");
+    expect(control("mobilePhone").classList.contains("phone-mask")).toBe(true);
+  });
+
+  it("shows in an empty date box the order in which a date is written", async () => {
+    await mount(service());
+    for (const name of ["plannedStartDate", "dateOfBirth", "contractEndDate"]) {
+      expect(shownBox(name).placeholder).toBe(`${words.DateLetterDay}.${words.DateLetterMonth}.${words.DateLetterYear}`);
+    }
+  });
+
+  it("says in its own words that no unit or position matches", async () => {
+    await mount(service());
+    for (const [name, key] of [["organizationUnitId", "UnitNoMatches"], ["positionId", "PositionNoMatches"]]) {
+      const translations = window.jQuery(control(name)).data("select2").options.get("translations");
+      expect(translations.get("noResults")()).toBe(words[key]);
+    }
+  });
+
+  it("warns for each text that is not there, one by one", () => {
+    const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
+    document.body.innerHTML = '<script id="employeeform-l10n" type="application/json">'
+      + JSON.stringify({ saveDraft: "Kaydet", contractEndDate: "ContractEndDate", reload: "" }) + "</script>";
+    window.L10n = {};
+    loadScript("wwwroot/assets/js/HCM/Employees/form.l10n.js");
+    expect(warned.mock.calls.map(([line]) => line)).toEqual([
+      "[L10N WARNING] Missing localization key: ContractEndDate",
+      "[L10N WARNING] Missing localization key: Reload"
+    ]);
+    warned.mockRestore();
+  });
+
+  it("builds its links from the controller, titles its sections alike and shows a skeleton while it loads", () => {
+    const form = read("Views", "HCM", "Employees", "_Form.cshtml");
+    expect(form).not.toContain('href="/HCM/Employees"');
+    expect([...form.matchAll(/<a asp-controller="Employees" asp-action="Index"/g)]).toHaveLength(4);
+    const review = read("Views", "HCM", "Employees", "_FormStepReview.cshtml");
+    const titles = [...`${form}${review}`.matchAll(/<h6\b[^>]*>/g)].map((m) => m[0]);
+    expect(titles).toHaveLength(9);
+    for (const title of titles) expect(title).toContain("card-section-title");
+    expect(form).toMatch(/id="hcm-form-loading" class="card p-4 mb-4 d-none" role="status">\s*<span class="visually-hidden">/);
+    expect(form).toContain("shimmer skeleton-row");
   });
 });

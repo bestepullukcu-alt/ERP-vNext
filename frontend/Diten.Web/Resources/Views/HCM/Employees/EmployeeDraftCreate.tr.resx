@@ -7,7 +7,6 @@
   <data name="FormCreateTitle" xml:space="preserve"><value>Yeni çalışan</value></data>
   <data name="FormEditTitle" xml:space="preserve"><value>Çalışan taslağını düzenle</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Çalışanlar</value></data>
-  <data name="BackToList" xml:space="preserve"><value>Listeye dön</value></data>
   <data name="SaveDraft" xml:space="preserve"><value>Taslağı kaydet</value></data>
   <data name="Leave" xml:space="preserve"><value>Vazgeç</value></data>
   <data name="CancelDraft" xml:space="preserve"><value>Taslağı iptal et</value></data>
@@ -45,7 +44,6 @@
   <data name="FirstHireDate" xml:space="preserve"><value>İlk işe giriş tarihi</value></data>
   <data name="PersonalEmail" xml:space="preserve"><value>Kişisel e-posta</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Cep telefonu</value></data>
-  <data name="Select" xml:space="preserve"><value>Seç</value></data>
   <data name="WorkerPermanent" xml:space="preserve"><value>Kadrolu</value></data>
   <data name="WorkerIntern" xml:space="preserve"><value>Stajyer</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>Süresiz</value></data>
@@ -111,7 +109,6 @@
   <data name="DecisionSamePersonState" xml:space="preserve"><value>Aynı kişi olarak kaydedildi.</value></data>
   <data name="DecisionDifferentPersonState" xml:space="preserve"><value>Farklı kişi olarak kaydedildi.</value></data>
   <data name="DecisionSamePersonUnavailable" xml:space="preserve"><value>Eşleştirdiğiniz kişi artık seçilemiyor. Yeniden karar verin.</value></data>
-  <data name="Loading" xml:space="preserve"><value>Yükleniyor…</value></data>
   <data name="DraftSaved" xml:space="preserve"><value>Taslak kaydedildi.</value></data>
   <data name="NothingToSave" xml:space="preserve"><value>Henüz kaydedilecek bir şey yok.</value></data>
   <data name="DraftNotEditable" xml:space="preserve"><value>Bu istek artık taslak değil; değiştirilemez.</value></data>
@@ -127,4 +124,12 @@
   <data name="RequestFailed" xml:space="preserve"><value>İstek başarısız oldu. Tekrar deneyin.</value></data>
   <data name="DependencyUnavailable" xml:space="preserve"><value>Bağlı bir servise ulaşılamıyor. Daha sonra tekrar deneyin.</value></data>
   <data name="CheckUnreachable" xml:space="preserve"><value>Bu eksik sizden kaynaklanmıyor: bağlı bir servise ulaşılamıyor. Bilgi gelince yeniden kontrol edin.</value></data>
+  <data name="FieldRefused" xml:space="preserve"><value>Bu değer kabul edilmedi.</value></data>
+  <data name="FieldDateUnreadable" xml:space="preserve"><value>Bu tarih okunamadı. Takvimden seçin ya da yeniden yazın.</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>Taslak iptal edildi.</value></data>
+  <data name="UnitNoMatches" xml:space="preserve"><value>Eşleşen birim yok</value></data>
+  <data name="PositionNoMatches" xml:space="preserve"><value>Eşleşen pozisyon yok</value></data>
+  <data name="DateLetterDay" xml:space="preserve"><value>gg</value></data>
+  <data name="DateLetterMonth" xml:space="preserve"><value>aa</value></data>
+  <data name="DateLetterYear" xml:space="preserve"><value>yyyy</value></data>
 </root>

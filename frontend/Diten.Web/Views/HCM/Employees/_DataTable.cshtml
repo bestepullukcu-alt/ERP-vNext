@@ -2,6 +2,7 @@
 @using Diten.Web.Models.DataTable
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<EmployeeMasterIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 @{
     // The service pages, searches, sorts and filters. No selection column: employees are not changed or deleted in bulk.
     var listShell = new DataTableListShellViewModel
@@ -18,7 +19,7 @@
             new DataTableColumnViewModel { Header = Localizer["Position"].Value },
             new DataTableColumnViewModel { Header = Localizer["Manager"].Value },
             new DataTableColumnViewModel { Header = Localizer["StartDate"].Value },
-            new DataTableColumnViewModel { Header = Localizer["Status"].Value }
+            new DataTableColumnViewModel { Header = SharedLocalizer["Status"].Value }
         ],
         ActionsHeader = Localizer["Actions"].Value
     };

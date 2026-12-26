@@ -20,7 +20,6 @@
   <data name="ErrorUnavailable" xml:space="preserve"><value>Le service est momentanément inaccessible. Réessayez plus tard.</value></data>
   <data name="FilteredEmptyState" xml:space="preserve"><value>Aucun enregistrement ne correspond à la recherche ou aux filtres.</value></data>
   <data name="FullName" xml:space="preserve"><value>Nom complet</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Chargement…</value></data>
   <data name="Manager" xml:space="preserve"><value>Responsable</value></data>
   <data name="NameForbidden" xml:space="preserve"><value>Pas d’autorisation de lire le nom</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>Introuvable</value></data>
@@ -32,7 +31,6 @@
   <data name="Position" xml:space="preserve"><value>Poste</value></data>
   <data name="QuickView" xml:space="preserve"><value>Afficher</value></data>
   <data name="StartDate" xml:space="preserve"><value>Date d’arrivée</value></data>
-  <data name="Status" xml:space="preserve"><value>Statut</value></data>
   <data name="StatusActive" xml:space="preserve"><value>Actif</value></data>
   <data name="StatusCancelled" xml:space="preserve"><value>Annulé</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>Brouillon</value></data>

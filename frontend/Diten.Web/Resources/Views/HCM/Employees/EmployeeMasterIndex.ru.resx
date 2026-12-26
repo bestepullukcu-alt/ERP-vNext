@@ -20,7 +20,6 @@
   <data name="ErrorUnavailable" xml:space="preserve"><value>Служба сейчас недоступна. Повторите позже.</value></data>
   <data name="FilteredEmptyState" xml:space="preserve"><value>Нет записей, подходящих под поиск или фильтры.</value></data>
   <data name="FullName" xml:space="preserve"><value>ФИО</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Загрузка…</value></data>
   <data name="Manager" xml:space="preserve"><value>Руководитель</value></data>
   <data name="NameForbidden" xml:space="preserve"><value>Нет прав на просмотр названия</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>Не найдено</value></data>
@@ -32,7 +31,6 @@
   <data name="Position" xml:space="preserve"><value>Должность</value></data>
   <data name="QuickView" xml:space="preserve"><value>Открыть</value></data>
   <data name="StartDate" xml:space="preserve"><value>Дата выхода</value></data>
-  <data name="Status" xml:space="preserve"><value>Статус</value></data>
   <data name="StatusActive" xml:space="preserve"><value>Работает</value></data>
   <data name="StatusCancelled" xml:space="preserve"><value>Отменено</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>Черновик</value></data>

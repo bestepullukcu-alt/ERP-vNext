@@ -7,7 +7,6 @@
   <data name="FormCreateTitle" xml:space="preserve"><value>Nouvel employé</value></data>
   <data name="FormEditTitle" xml:space="preserve"><value>Modifier le brouillon d’employé</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Employés</value></data>
-  <data name="BackToList" xml:space="preserve"><value>Retour à la liste</value></data>
   <data name="SaveDraft" xml:space="preserve"><value>Enregistrer le brouillon</value></data>
   <data name="Leave" xml:space="preserve"><value>Quitter</value></data>
   <data name="CancelDraft" xml:space="preserve"><value>Annuler le brouillon</value></data>
@@ -45,7 +44,6 @@
   <data name="FirstHireDate" xml:space="preserve"><value>Date de première embauche</value></data>
   <data name="PersonalEmail" xml:space="preserve"><value>E-mail personnel</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Téléphone portable</value></data>
-  <data name="Select" xml:space="preserve"><value>Sélectionner</value></data>
   <data name="WorkerPermanent" xml:space="preserve"><value>Permanent</value></data>
   <data name="WorkerIntern" xml:space="preserve"><value>Stagiaire</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>Durée indéterminée</value></data>
@@ -111,7 +109,6 @@
   <data name="DecisionSamePersonState" xml:space="preserve"><value>Enregistré comme la même personne.</value></data>
   <data name="DecisionDifferentPersonState" xml:space="preserve"><value>Enregistré comme une autre personne.</value></data>
   <data name="DecisionSamePersonUnavailable" xml:space="preserve"><value>La personne associée ne peut plus être choisie. Décidez à nouveau.</value></data>
-  <data name="Loading" xml:space="preserve"><value>Chargement…</value></data>
   <data name="DraftSaved" xml:space="preserve"><value>Brouillon enregistré.</value></data>
   <data name="NothingToSave" xml:space="preserve"><value>Il n’y a encore rien à enregistrer.</value></data>
   <data name="DraftNotEditable" xml:space="preserve"><value>Cette demande n’est plus un brouillon et ne peut pas être modifiée.</value></data>
@@ -127,4 +124,12 @@
   <data name="RequestFailed" xml:space="preserve"><value>La demande a échoué. Réessayez.</value></data>
   <data name="DependencyUnavailable" xml:space="preserve"><value>Un service nécessaire est injoignable. Réessayez plus tard.</value></data>
   <data name="CheckUnreachable" xml:space="preserve"><value>Cela ne vient pas de votre saisie : un service nécessaire est injoignable. Relancez la vérification quand l’information sera disponible.</value></data>
+  <data name="FieldRefused" xml:space="preserve"><value>Cette valeur n'a pas été acceptée.</value></data>
+  <data name="FieldDateUnreadable" xml:space="preserve"><value>Cette date est illisible. Choisissez-la dans le calendrier ou saisissez-la à nouveau.</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>Le brouillon a été annulé.</value></data>
+  <data name="UnitNoMatches" xml:space="preserve"><value>Aucune unité correspondante</value></data>
+  <data name="PositionNoMatches" xml:space="preserve"><value>Aucun poste correspondant</value></data>
+  <data name="DateLetterDay" xml:space="preserve"><value>jj</value></data>
+  <data name="DateLetterMonth" xml:space="preserve"><value>mm</value></data>
+  <data name="DateLetterYear" xml:space="preserve"><value>aaaa</value></data>
 </root>

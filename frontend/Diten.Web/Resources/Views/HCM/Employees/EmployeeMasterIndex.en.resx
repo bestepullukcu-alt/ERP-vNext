@@ -20,7 +20,6 @@
   <data name="ErrorUnavailable" xml:space="preserve"><value>The service cannot be reached right now. Try again later.</value></data>
   <data name="FilteredEmptyState" xml:space="preserve"><value>No record matches the search or the filters.</value></data>
   <data name="FullName" xml:space="preserve"><value>Full name</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Loading…</value></data>
   <data name="Manager" xml:space="preserve"><value>Manager</value></data>
   <data name="NameForbidden" xml:space="preserve"><value>No permission to read the name</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>Not found</value></data>
@@ -32,7 +31,6 @@
   <data name="Position" xml:space="preserve"><value>Position</value></data>
   <data name="QuickView" xml:space="preserve"><value>View</value></data>
   <data name="StartDate" xml:space="preserve"><value>Start date</value></data>
-  <data name="Status" xml:space="preserve"><value>Status</value></data>
   <data name="StatusActive" xml:space="preserve"><value>Active</value></data>
   <data name="StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>Draft</value></data>

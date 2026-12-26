@@ -7,20 +7,20 @@
     <div class="alert d-none" id="hcm-check-result" role="status" aria-live="polite"></div>
 
     <section class="mb-4 d-none" data-review="missing">
-        <h6>@Localizer["MissingTitle"]</h6>
+        <h6 class="card-section-title mb-3"><i class="bx bx-error-circle" aria-hidden="true"></i>@Localizer["MissingTitle"]</h6>
         <ul class="mb-0" data-list></ul>
     </section>
     <section class="mb-4 d-none" data-review="errors">
-        <h6>@Localizer["ErrorsTitle"]</h6>
+        <h6 class="card-section-title mb-3"><i class="bx bx-x-circle" aria-hidden="true"></i>@Localizer["ErrorsTitle"]</h6>
         <ul class="mb-0" data-list></ul>
     </section>
     <section class="mb-4 d-none" data-review="dependencies">
-        <h6>@Localizer["DependenciesTitle"]</h6>
+        <h6 class="card-section-title mb-3"><i class="bx bx-link" aria-hidden="true"></i>@Localizer["DependenciesTitle"]</h6>
         <ul class="mb-0" data-list></ul>
     </section>
     <div class="alert alert-warning d-none" data-review="search" aria-live="polite"></div>
     <section class="mb-4 d-none" data-review="candidates">
-        <h6 id="hcm-candidates-title">@Localizer["CandidatesTitle"]</h6>
+        <h6 class="card-section-title mb-3" id="hcm-candidates-title"><i class="bx bx-group" aria-hidden="true"></i>@Localizer["CandidatesTitle"]</h6>
         <p class="text-muted" data-decision-state aria-live="polite"></p>
         <div data-list role="radiogroup" aria-labelledby="hcm-candidates-title"></div>
         <button type="button" class="btn btn-primary mt-2" data-action="decide">@Localizer["SaveDecision"]</button>
@@ -28,7 +28,7 @@
     @* Always in the page, so that a screen reader hears what is put into it. *@
     <div id="hcm-decision-result" class="mb-4" role="status" aria-live="polite"></div>
     <section class="mb-4">
-        <h6>@Localizer["SummaryTitle"]</h6>
+        <h6 class="card-section-title mb-3"><i class="bx bx-list-ul" aria-hidden="true"></i>@Localizer["SummaryTitle"]</h6>
         <div id="hcm-summary"></div>
     </section>
 </div>

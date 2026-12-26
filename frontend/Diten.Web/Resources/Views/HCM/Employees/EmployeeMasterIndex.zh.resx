@@ -20,7 +20,6 @@
   <data name="ErrorUnavailable" xml:space="preserve"><value>服务暂时无法访问，请稍后重试。</value></data>
   <data name="FilteredEmptyState" xml:space="preserve"><value>没有符合搜索或筛选条件的记录。</value></data>
   <data name="FullName" xml:space="preserve"><value>姓名</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>正在加载…</value></data>
   <data name="Manager" xml:space="preserve"><value>直属经理</value></data>
   <data name="NameForbidden" xml:space="preserve"><value>无权查看名称</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>未找到</value></data>
@@ -32,7 +31,6 @@
   <data name="Position" xml:space="preserve"><value>职位</value></data>
   <data name="QuickView" xml:space="preserve"><value>查看</value></data>
   <data name="StartDate" xml:space="preserve"><value>入职日期</value></data>
-  <data name="Status" xml:space="preserve"><value>状态</value></data>
   <data name="StatusActive" xml:space="preserve"><value>在职</value></data>
   <data name="StatusCancelled" xml:space="preserve"><value>已取消</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>草稿</value></data>

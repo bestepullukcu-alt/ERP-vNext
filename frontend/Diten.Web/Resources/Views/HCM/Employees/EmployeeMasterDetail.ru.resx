@@ -4,7 +4,6 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="BackToList" xml:space="preserve"><value>К списку сотрудников</value></data>
   <data name="ContractEndDate" xml:space="preserve"><value>Окончание договора</value></data>
   <data name="ContractFixedTerm" xml:space="preserve"><value>Срочный</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>Бессрочный</value></data>
@@ -33,7 +32,6 @@
   <data name="HistoryMore" xml:space="preserve"><value>Показать ещё</value></data>
   <data name="LastName" xml:space="preserve"><value>Фамилия</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Компания</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Загрузка…</value></data>
   <data name="Manager" xml:space="preserve"><value>Руководитель</value></data>
   <data name="MiddleName" xml:space="preserve"><value>Отчество</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Мобильный телефон</value></data>
@@ -89,4 +87,5 @@
   <data name="CancelDraftKeep" xml:space="preserve"><value>Оставить черновик</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>Черновик отменён.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>Заявка тем временем изменилась. Обновите страницу и повторите попытку.</value></data>
+  <data name="EmployeesCrumb" xml:space="preserve"><value>Сотрудники</value></data>
 </root>
