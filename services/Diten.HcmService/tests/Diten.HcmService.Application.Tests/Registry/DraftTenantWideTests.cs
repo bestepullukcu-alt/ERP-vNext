@@ -45,6 +45,7 @@ public sealed class DraftTenantWideTests(HcmReplicaSetFixture mongo)
     [InlineData("POST", "drafts/{draft}/similar-person-decision", HttpStatusCode.NotFound)]
     [InlineData("POST", "drafts/{draft}/cancel", HttpStatusCode.NotFound)]
     [InlineData("POST", "drafts/{draft}/cancel-any", HttpStatusCode.NotFound)]
+    // When DL-4 opens submitting, this address reads the record and the expectation becomes 404 like the others.
     [InlineData("POST", "drafts/{draft}/submit", HttpStatusCode.Conflict)]
     [InlineData("GET", "drafts/{draft}/summary", HttpStatusCode.NotFound)]
     [InlineData("GET", "drafts/{draft}/history", HttpStatusCode.NotFound)]
