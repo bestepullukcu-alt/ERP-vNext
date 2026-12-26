@@ -1,0 +1,8 @@
+E4: command succeeded entity=sample
+E4: outbox row before dispatch: Id=823cf0f8-54d1-4cff-8ac3-ad12976cb3ea Status=PendingV2 Operation=Update ChangedFields=[Name, Status] EntityType=Fu03Dl3E4Sample
+info: System.Net.Http.HttpClient.Diten.CentralAudit.LogicalHandler[100] Start processing HTTP request POST http://localhost:5057/api/internal/audit/append
+info: System.Net.Http.HttpClient.Diten.CentralAudit.ClientHandler[100] Sending HTTP request POST http://localhost:5057/api/internal/audit/append
+info: System.Net.Http.HttpClient.Diten.CentralAudit.ClientHandler[101] Received HTTP response headers after 152.2113ms - 202
+info: System.Net.Http.HttpClient.Diten.CentralAudit.LogicalHandler[101] End processing HTTP request after 166.2228ms - 202
+E4: dispatcher pass delivered=1
+E4: outbox row after dispatch: Id=823cf0f8-54d1-4cff-8ac3-ad12976cb3ea Status=Delivered Attempts=1 LastError=BsonNull

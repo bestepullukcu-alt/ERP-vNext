@@ -1,0 +1,9 @@
+Platform kuyruğu (salt okunur), IdempotencyKey audit:event:823cf0f854d14cff8ac3ad12976cb3ea:
+[
+ {
+  "_id": "f9dd8c54-1d0a-45a3-ada0-5678ebf3d1da",
+  "Status": 3,
+  "Attempts": 0,
+  "LastError": null
+ }
+]

@@ -1,0 +1,1 @@
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditCoreAssemblyTests.Core_assembly_does_not_reference_MediatR

@@ -235,6 +235,9 @@
   <data name="Ev_changes_requested" xml:space="preserve">
     <value>Değişiklik istendi</value>
   </data>
+  <data name="Ev_withdrawn" xml:space="preserve">
+    <value>Temsilci onaydan geri çekti</value>
+  </data>
   <data name="Ev_transmission_attempted" xml:space="preserve">
     <value>Depoya iletiliyor</value>
   </data>

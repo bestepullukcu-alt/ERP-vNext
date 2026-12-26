@@ -1,4 +1,5 @@
 using Diten.AuthService.Application.Common.Interfaces;
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Domain.Entities;
 
 namespace Diten.AuthService.Application.Features.Users.Services;
@@ -69,7 +70,8 @@ public static class AdminPasswordReset
         IUserRepository users,
         IRefreshTokenRepository refreshTokens,
         IUserAuditRecorder audit,
-        CancellationToken ct)
+        CancellationToken ct,
+        AdminResetSessionRevocation? sessionRevocation = null)
     {
         ArgumentNullException.ThrowIfNull(user);
         var targetUserId = user.Id;
@@ -81,6 +83,12 @@ public static class AdminPasswordReset
         // runs is never written over and never followed by a link: the reset stops as a conflict.
         var wasActive = user.IsActive;
         var wasMarked = user.DeactivatedByAdministrator;
+
+        // MOD-0360-FU02 DL-1 (AC-13, R4-2) — when the caller opened a revocation run (its attempt row and the opening
+        // "admin-reset" record are written BEFORE the first conditional write below), the keys this reset ends are counted
+        // into it and the run is closed (closing record → second scan → outcome row) right after them. A failure there leaves
+        // the reset standing (the e-mail still goes) and is thrown at the end: the caller answers 503.
+        SessionRevocationUnavailableException? closeFailure = null;
 
         try
         {
@@ -111,11 +119,39 @@ public static class AdminPasswordReset
                 {
                     // Only now, with the new hash stored: every session that exists ends here; any written later fails
                     // IssuedSessionGuard against the new hash.
-                    sessionsRevoked += await refreshTokens.RevokeLiveSessionsAsync(current.Id, tenantId, RevokeReason, ct);
+                    try
+                    {
+                        sessionsRevoked += await refreshTokens.RevokeLiveSessionsAsync(current.Id, tenantId, RevokeReason, ct);
+                    }
+                    catch (Exception exception) when (sessionRevocation is not null && !(exception is OperationCanceledException && ct.IsCancellationRequested))
+                    {
+                        // MOD-0360-FU02 (pack §13) — the key revocation fell after the write: the reset stands, the opening
+                        // record rejects the old access tokens, the new password fingerprint refuses the old keys; 503.
+                        closeFailure = new SessionRevocationUnavailableException("The live keys could not be ended.", exception);
+                    }
+
                     outcome = "reset";
+                    if (sessionRevocation is not null && closeFailure is null)
+                    {
+                        sessionRevocation.Run.CountEnded(current.Id, sessionsRevoked);
+                        try
+                        {
+                            await sessionRevocation.Writer.CloseAsync(sessionRevocation.Run, ct);
+                        }
+                        catch (SessionRevocationUnavailableException exception)
+                        {
+                            closeFailure = exception;
+                        }
+                    }
+
                     if (afterWrite is not null)
                     {
                         emailSent = await afterWrite(current, ct);
+                    }
+
+                    if (closeFailure is not null)
+                    {
+                        throw closeFailure;
                     }
 
                     return new Outcome(current, sessionsRevoked, Conflict: false);
