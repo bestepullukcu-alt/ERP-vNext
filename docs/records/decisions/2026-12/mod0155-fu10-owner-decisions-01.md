@@ -1,12 +1,12 @@
 ---
-status: kayıt — sahip kararları alındı (Beste, 2026-12-08 ve 2026-12-25); bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-08 (K-FU10-1…10), 2026-12-25 (K-FU10-11…13)
+status: kayıt — sahip kararları alındı (Beste, 2026-12-08, 2026-12-25 ve 2026-12-26); K-FU10-15 CT uygulamasıdır, sahip kararı değildir; bu belge yeni karar vermez, alınmış kararları kayda geçirir
+decided: 2026-12-08 (K-FU10-1…10), 2026-12-25 (K-FU10-11…13), 2026-12-26 (K-FU10-14, K-FU10-16)
 module: MOD-0155
 work_packages: MOD-0155-FU10 (Rep Visit Provenance Gate — temsilci kampanya / oyun kökenini görmez) — taslak paket
-decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur), K-FU10-9…K-FU10-10 (kapalı, üçüncü tur) — 2026-12-08; K-FU10-11…K-FU10-13 (kapalı, dördüncü tur) — 2026-12-25
+decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur), K-FU10-9…K-FU10-10 (kapalı, üçüncü tur) — 2026-12-08; K-FU10-11…K-FU10-13 (kapalı, dördüncü tur) — 2026-12-25; K-FU10-14 ve K-FU10-16 (kapalı, beşinci tur) — 2026-12-26; K-FU10-15 (CT uygulaması, sahip kararı değil) — 2026-12-26
 ---
 
-# MOD-0155-FU10 — sahip kararları (2026-12-08, 2026-12-25)
+# MOD-0155-FU10 — sahip kararları (2026-12-08, 2026-12-25, 2026-12-26)
 
 > **Karar sahibi:** commercial-suite sahibi (Beste, K2). Sahip kararı koordinatör (CT) üzerinden iletildi: "hepsi önerin
 > gibi" (2026-12-08).
@@ -65,6 +65,28 @@ kararı istedi.
 | K-FU10-11 (F-2) | Segment adı temsilciye yalnız bilgi rozeti olarak döner (`SegmentBadges`, `WorkspaceVisitDto.Badges`); K-4 teyit edildi. Temsilci segment kimliğini görmez, segment seçmez ve segmentle süzmez. |
 | K-FU10-12 (F-1) | `GET api/crm/planned-visits/{id}` yanıtının `frequency` bloğundan `selectedPolicyCode`, `selectedPolicyName` ve `selectionReason` herkes için çıkar; `reasonCodes` içinden `campaign_context_missing` ve `segment_context_missing` süzülür. Sıklık durumu, politika kimliği, sıklık türü, ziyaret sayısı, dönem, öteki neden kodları ve çözüm zamanı kalır. Saklanan veri değişmez. |
 | K-FU10-13 (F-8) | Hiç kullanılmayan `planned_visit_campaign_not_found` kodu ve çağrısız denetim kaldırılır; K-FU10-12'nin neden kodları da temsilciden gizlenir. |
+
+## Beşinci tur — bağımsız inceleme tur 3 sonrası (Beste, 2026-12-26)
+
+Kaynak: CT-APR-02 inceleme kaydı `docs/records/reviews/MOD-0155-FU10/2026-12-26-4ad3996c.md` (KOŞULLU, F-9) ve paketin §20'sindeki
+açık soru. Sorular, öneriler ve sahibin sözleri koordinatörün (CT) aktardığı gibi yazıldı.
+
+| Kimlik | Soru | Öneri | Beste'nin sözü | Karar |
+|---|---|---|---|---|
+| K-FU10-14 (F-9) | «Temsilci, plan önizlemesinde oyunla ilgili neden kodlarını görsün mü? Örnek: "bu doktor için oyun yok".» | gizlensin | «yedi karar da önerin gibi» (birlikte sorulan yedi sorunun hepsi için) | Oyun bilgisi plan önizlemesinde de gizlenir. `POST api/crm/visit-plan/preview` yanıtındaki `no-strategy`, `strategy_not_found` ve `multiple-plays` değerleri nötr kodlara çevrilir. Temsilci "bu ziyaret için hazır içerik yok" bilgisini almaya devam eder. Motorun iç kodları ve saklanan veri değişmez. |
+| K-FU10-16 | «Planlı ziyaret ayrıntısında "Strategy" sözcüğü bugün ekranda görünüyor. Temsilciden gizleyelim mi?» | «evet, FU10'u bekletmeyen ayrı küçük bir iş olarak» | «gizleyelim» | "Strategy" sözcüğü temsilciden gizlenir. Ayrı iş olarak açılır, FU10'u bekletmez ve FU10'un hiçbir diliminde değildir. Ölçülen kapsam paketin §20'sindedir. |
+
+K-FU10-14'ün üç nötr kodunun **adı** (`no-content`, `content_not_available`, `content_selected_by_rule`) sahibe sorulmadı; CT
+uygulamasıdır.
+
+## CT uygulaması — sahip kararı değildir (2026-12-26)
+
+| Kimlik | CT uygulaması | Dayanak |
+|---|---|---|
+| K-FU10-15 | Temsilci plan dönemlerini yeni ve dar bir uçtan okur: `GET api/crm/visit-plan/cycle-periods`, mevcut `crm.visit-plan.read` ile. Yeni anahtar yok, mevcut dönem uçlarının anahtarı değişmez. Yanıt yalnız kimlik, kod, ad, başlangıç, bitiş ve durum taşır. Kampanya, segment ve politika uçları temsilciye açılmaz. Paketin ayrı küçük dilimidir (DL-3, §3.5). | `crm.territory.read` temsilciye verilmeyecek anahtarlardandır (K-FU10-6), ama temsilcinin hafta planı açarken okuduğu dönem uçları da bu anahtarı ister. Anahtar kalkınca temsilci mobilde ve Web'de yeni plan açamazdı. |
+
+Sahibin yanıtlayacağı iki soru paketin §18'indedir: DL-3'ün FU09'u beklemeden çıkması (K-FU10-7 sırası) ve temsilcinin bütün
+ülkelerin dönemlerini görmeye devam etmesi.
 
 ## Kapının bağlayıcılığı
 
