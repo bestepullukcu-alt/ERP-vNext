@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Diten.Platform.Domain.Enums;
 
 namespace Diten.Platform.Application.Features.TimeEntry;
@@ -64,6 +65,8 @@ public static class TimeEntryReasonCodes
     public const string ReopenOwnWeek = "TIMESHEET_REOPEN_OWN_WEEK";
     public const string PersonNotFound = "TIMESHEET_PERSON_NOT_FOUND";
     public const string TimerSwitchConcurrencyConflict = "TIMER_SWITCH_CONCURRENCY_CONFLICT";
+    /// <summary>DL-11 — the named time zone is not an IANA zone this server knows.</summary>
+    public const string TimeZoneInvalid = "TIME_ZONE_INVALID";
     public const string ApprovalWeekNotFound = "TIMESHEET_APPROVAL_NOT_FOUND";
     public const string CategoryNotFound = "WORK_CATEGORY_NOT_FOUND";
     public const string CategoryCodeInvalid = "WORK_CATEGORY_CODE_INVALID";
@@ -117,6 +120,7 @@ public static class TimeEntryLimits
 
     public const int NoteMaxLength = 500;
     public const int ReasonMaxLength = 1000;
+    public const int TimeZoneIdMaxLength = 64;
     public const int CategoryDescriptionMaxLength = 500;
     public const int CategoryLabelMaxLength = 200;
     public const int ApprovalsMaxPageSize = 100;
@@ -293,6 +297,30 @@ public sealed record AcceptTimeSuggestionRequest(int ExpectedVersion, Guid? Task
 
 /// <summary><see cref="ExpectedVersion"/> is the switch row's version as last read, 0 when the entity has no row (F11).</summary>
 public sealed record SetLegalEntityTimerSwitchRequest(int ExpectedVersion, bool TimerEnabled, string? Reason);
+
+/// <summary>DL-11 — the company's time zone. The body must NAME <c>timeZoneId</c>: only an explicit null removes the
+/// zone (the tenant's zone applies then), so a forgotten or misspelt field cannot wipe a saved one.
+/// <see cref="ExpectedVersion"/> is the version of the same company row the switch uses, 0 when there is none.</summary>
+public sealed record SetLegalEntityTimeZoneRequest
+{
+    private readonly string? _timeZoneId;
+
+    public int ExpectedVersion { get; init; }
+
+    public string? TimeZoneId
+    {
+        get => _timeZoneId;
+        init
+        {
+            _timeZoneId = value;
+            NamesTimeZoneId = true;
+        }
+    }
+
+    /// <summary>True when the body carried <c>timeZoneId</c>: the serializer calls the setter only then.</summary>
+    [JsonIgnore]
+    public bool NamesTimeZoneId { get; private init; }
+}
 
 // ── Responses ────────────────────────────────────────────────────────────────────────────────────────────────────
 // No field here is, or is computed as, a ratio of recorded time to an estimate or a target (pack §8.7, Z-4):
@@ -566,10 +594,15 @@ public sealed record InstallRecommendedWorkCategoriesResultDto(IReadOnlyList<str
 public sealed record TimeEntrySettingsDto(
     Guid? TimeAdminPoolPositionId, int Version, bool WeeklyReminderEnabled = false, bool ReminderJobEnabled = false);
 
+/// <summary><see cref="ChangedAtUtc"/> is the timer switch's own time: null while the switch was never used (a row the
+/// time zone created, DL-11). The three time zone fields are null until the zone is first written.</summary>
 public sealed record LegalEntityTimeSettingDto(
     Guid LegalEntityId,
     bool TimerEnabled,
-    DateTimeOffset ChangedAtUtc,
+    DateTimeOffset? ChangedAtUtc,
     Guid ChangedByUserId,
     string? Reason,
-    int Version);
+    int Version,
+    string? TimeZoneId,
+    DateTime? TimeZoneChangedAtUtc,
+    Guid? TimeZoneChangedByUserId);

@@ -12,7 +12,11 @@ public static class WorkCategoryMapping
         category.CountsAsWork, category.SortOrder, category.IsActive, category.Version);
 
     public static LegalEntityTimeSettingDto ToDto(LegalEntityTimeSetting setting) => new(
-        setting.LegalEntityId, setting.TimerEnabled, setting.ChangedAtUtc, setting.ChangedByUserId, setting.Reason, setting.Version);
+        setting.LegalEntityId, setting.TimerEnabled,
+        // The store cannot hold "never": a row the time zone created keeps the default instant, and the answer says null.
+        setting.ChangedAtUtc == default ? null : setting.ChangedAtUtc,
+        setting.ChangedByUserId, setting.Reason, setting.Version,
+        setting.TimeZoneId, setting.TimeZoneChangedAtUtc, setting.TimeZoneChangedByUserId);
 
     public static async Task<Response<WorkCategoryDto>> SetActiveAsync(
         IWorkCategoryRepository categories, Guid id, int expectedVersion, bool active, Guid actor, string correlationId,

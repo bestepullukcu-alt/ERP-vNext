@@ -468,6 +468,7 @@
         TIMESHEET_REOPEN_OWN_WEEK: 'ErrReopenOwnWeek',
         TIMESHEET_PERSON_NOT_FOUND: 'ErrPersonNotFound',
         TIMER_SWITCH_CONCURRENCY_CONFLICT: 'ErrTimerSwitchConcurrencyConflict',
+        TIME_ZONE_INVALID: 'ErrTimeZoneInvalid',
         TIMESHEET_APPROVAL_NOT_FOUND: 'ErrApprovalNotFound',
         WORK_CATEGORY_NOT_FOUND: 'ErrCategoryNotFound',
         WORK_CATEGORY_CODE_INVALID: 'ErrCategoryCodeInvalid',

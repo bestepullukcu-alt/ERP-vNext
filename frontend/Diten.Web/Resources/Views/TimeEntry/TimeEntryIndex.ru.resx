@@ -190,6 +190,7 @@
   <data name="ErrReopenOwnWeek" xml:space="preserve"><value>Нельзя повторно открыть собственную неделю.</value></data>
   <data name="ErrPersonNotFound" xml:space="preserve"><value>Сотрудник не найден.</value></data>
   <data name="ErrTimerSwitchConcurrencyConflict" xml:space="preserve"><value>Настройка таймера за это время изменилась. Обновите страницу и повторите.</value></data>
+  <data name="ErrTimeZoneInvalid" xml:space="preserve"><value>Этот часовой пояс не распознан. Выберите его из списка.</value></data>
   <data name="ErrApprovalNotFound" xml:space="preserve"><value>Утверждение не найдено.</value></data>
   <data name="ErrCategoryNotFound" xml:space="preserve"><value>Категория не найдена.</value></data>
   <data name="ErrCategoryCodeInvalid" xml:space="preserve"><value>Код категории недопустим.</value></data>
