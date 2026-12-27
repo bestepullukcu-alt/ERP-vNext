@@ -500,7 +500,8 @@
     const renderManager = (manager) => {
         const texts = {
             ok: () => manager.name || '—',
-            none: () => t('NoManager'),
+            // Without a position there is nobody to work out yet, which is not the same as having no manager.
+            none: () => (value('positionId') ? t('NoManager') : '—'),
             forbidden: () => fill(t('PermissionRequired'), POSITION_PERMISSION),
             unavailable: () => t('NameUnavailable')
         };

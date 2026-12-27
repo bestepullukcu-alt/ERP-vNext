@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
   <data name="ContractEndDate" xml:space="preserve"><value>Contract end date</value></data>
   <data name="ContractFixedTerm" xml:space="preserve"><value>Fixed-term</value></data>
-  <data name="ContractIndefinite" xml:space="preserve"><value>Open-ended</value></data>
+  <data name="ContractIndefinite" xml:space="preserve"><value>Indefinite</value></data>
   <data name="ContractType" xml:space="preserve"><value>Contract type</value></data>
   <data name="DateOfBirth" xml:space="preserve"><value>Date of birth</value></data>
   <data name="EmployeeDetailTitle" xml:space="preserve"><value>Employee profile</value></data>

@@ -4,9 +4,9 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="ContractEndDate" xml:space="preserve"><value>Sözleşme bitiş tarihi</value></data>
+  <data name="ContractEndDate" xml:space="preserve"><value>Sözleşme bitişi</value></data>
   <data name="ContractFixedTerm" xml:space="preserve"><value>Belirli süreli</value></data>
-  <data name="ContractIndefinite" xml:space="preserve"><value>Belirsiz süreli</value></data>
+  <data name="ContractIndefinite" xml:space="preserve"><value>Süresiz</value></data>
   <data name="ContractType" xml:space="preserve"><value>Sözleşme türü</value></data>
   <data name="DateOfBirth" xml:space="preserve"><value>Doğum tarihi</value></data>
   <data name="EmployeeDetailTitle" xml:space="preserve"><value>Çalışan profili</value></data>
@@ -39,7 +39,7 @@
   <data name="NameNotFound" xml:space="preserve"><value>Bulunamadı</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>Kaldırılmış</value></data>
   <data name="NameUnavailable" xml:space="preserve"><value>Ad okunamadı</value></data>
-  <data name="NotEntered" xml:space="preserve"><value>Girilmemiş</value></data>
+  <data name="NotEntered" xml:space="preserve"><value>Girilmedi</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Birim</value></data>
   <data name="Owner" xml:space="preserve"><value>İstek sahibi</value></data>
   <data name="PersonalEmail" xml:space="preserve"><value>Kişisel e-posta</value></data>

@@ -1670,4 +1670,15 @@ describe("hiring form: a refused date, a list that could not be read and a save 
     expect(drawnIn("legalEntityId")).toContain(words.NameUnavailable);
     expect(control("legalEntityId").value).toBe(COMPANY);
   });
+
+  it("leaves the manager unsaid until a position is chosen, and says there is none only after that", async () => {
+    const lists = { units: { state: "ok", items: [{ id: UNIT, name: "Üretim" }] }, positions: { state: "ok", items: [{ id: POSITION, name: "Uzman" }] } };
+    const answers = (method, url) => (url.endsWith("/options") ? ok({ ...lists, manager: { state: "none" } }) : null);
+    await mount(service({ draft: { ...FULL, positionId: null }, answers }), { draftId: ID });
+    expect(document.getElementById("hcm-manager").textContent).toBe("—");
+
+    await type("positionId", POSITION);
+
+    expect(document.getElementById("hcm-manager").textContent).toBe(words.NoManager);
+  });
 });

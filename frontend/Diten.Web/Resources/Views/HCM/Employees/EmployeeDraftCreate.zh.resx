@@ -58,7 +58,7 @@
   <data name="NeedsStart" xml:space="preserve"><value>请先填写开始日期</value></data>
   <data name="SelectionRemoved" xml:space="preserve"><value>所选值已不适用，已移除：{0}。</value></data>
   <data name="AssignedToSameEmail" xml:space="preserve"><value>已分配给该工作邮箱</value></data>
-  <data name="NoManager" xml:space="preserve"><value>无经理</value></data>
+  <data name="NoManager" xml:space="preserve"><value>无上级经理</value></data>
   <data name="NameUnavailable" xml:space="preserve"><value>无法读取</value></data>
   <data name="LegalEntitySearching" xml:space="preserve"><value>正在搜索…</value></data>
   <data name="LegalEntityNoMatches" xml:space="preserve"><value>没有匹配的公司</value></data>

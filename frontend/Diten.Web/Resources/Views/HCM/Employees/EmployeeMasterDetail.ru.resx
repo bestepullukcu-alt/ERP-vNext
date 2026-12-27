@@ -39,7 +39,7 @@
   <data name="NameNotFound" xml:space="preserve"><value>Не найдено</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>Удалено</value></data>
   <data name="NameUnavailable" xml:space="preserve"><value>Не удалось прочитать название</value></data>
-  <data name="NotEntered" xml:space="preserve"><value>Не указано</value></data>
+  <data name="NotEntered" xml:space="preserve"><value>Не заполнено</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Подразделение</value></data>
   <data name="Owner" xml:space="preserve"><value>Автор заявки</value></data>
   <data name="PersonalEmail" xml:space="preserve"><value>Личная эл. почта</value></data>

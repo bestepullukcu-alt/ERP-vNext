@@ -4,7 +4,7 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="ContractEndDate" xml:space="preserve"><value>Fin du contrat</value></data>
+  <data name="ContractEndDate" xml:space="preserve"><value>Fin de contrat</value></data>
   <data name="ContractFixedTerm" xml:space="preserve"><value>Durée déterminée</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>Durée indéterminée</value></data>
   <data name="ContractType" xml:space="preserve"><value>Type de contrat</value></data>
@@ -39,7 +39,7 @@
   <data name="NameNotFound" xml:space="preserve"><value>Introuvable</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>Supprimé</value></data>
   <data name="NameUnavailable" xml:space="preserve"><value>Nom illisible</value></data>
-  <data name="NotEntered" xml:space="preserve"><value>Non renseigné</value></data>
+  <data name="NotEntered" xml:space="preserve"><value>Non saisi</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Unité</value></data>
   <data name="Owner" xml:space="preserve"><value>Auteur de la demande</value></data>
   <data name="PersonalEmail" xml:space="preserve"><value>E-mail personnel</value></data>

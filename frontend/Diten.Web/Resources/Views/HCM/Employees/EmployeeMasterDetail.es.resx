@@ -39,7 +39,7 @@
   <data name="NameNotFound" xml:space="preserve"><value>No encontrado</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>Eliminado</value></data>
   <data name="NameUnavailable" xml:space="preserve"><value>No se pudo leer el nombre</value></data>
-  <data name="NotEntered" xml:space="preserve"><value>Sin informar</value></data>
+  <data name="NotEntered" xml:space="preserve"><value>Sin indicar</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Unidad</value></data>
   <data name="Owner" xml:space="preserve"><value>Responsable de la solicitud</value></data>
   <data name="PersonalEmail" xml:space="preserve"><value>Correo personal</value></data>

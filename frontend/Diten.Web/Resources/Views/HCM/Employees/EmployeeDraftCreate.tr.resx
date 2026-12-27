@@ -58,7 +58,7 @@
   <data name="NeedsStart" xml:space="preserve"><value>Önce başlangıç tarihini girin</value></data>
   <data name="SelectionRemoved" xml:space="preserve"><value>Seçilen değer artık uygun değil ve kaldırıldı: {0}.</value></data>
   <data name="AssignedToSameEmail" xml:space="preserve"><value>bu iş e-postasına atanmış</value></data>
-  <data name="NoManager" xml:space="preserve"><value>Yönetici yok</value></data>
+  <data name="NoManager" xml:space="preserve"><value>Yöneticisi yok</value></data>
   <data name="NameUnavailable" xml:space="preserve"><value>Okunamadı</value></data>
   <data name="LegalEntitySearching" xml:space="preserve"><value>Aranıyor…</value></data>
   <data name="LegalEntityNoMatches" xml:space="preserve"><value>Eşleşen şirket yok</value></data>

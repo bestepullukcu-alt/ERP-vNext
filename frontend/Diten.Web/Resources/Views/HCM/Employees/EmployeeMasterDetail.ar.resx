@@ -39,7 +39,7 @@
   <data name="NameNotFound" xml:space="preserve"><value>غير موجود</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>تمت إزالته</value></data>
   <data name="NameUnavailable" xml:space="preserve"><value>تعذرت قراءة الاسم</value></data>
-  <data name="NotEntered" xml:space="preserve"><value>غير مُدخل</value></data>
+  <data name="NotEntered" xml:space="preserve"><value>لم يُدخل</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>الوحدة</value></data>
   <data name="Owner" xml:space="preserve"><value>صاحب الطلب</value></data>
   <data name="PersonalEmail" xml:space="preserve"><value>البريد الإلكتروني الشخصي</value></data>
