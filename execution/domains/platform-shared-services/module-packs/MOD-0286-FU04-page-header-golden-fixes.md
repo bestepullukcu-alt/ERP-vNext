@@ -18,8 +18,11 @@ slice: "İki dilim. DL-1: ortak sayfa başlığı parçası (`Views/Shared/Compo
 
 # MOD-0286-FU04 - Shared Page Header and Golden Reference Fixes (ortak sayfa başlığı ve Golden düzeltmeleri)
 
-> **Taslak, rev 02.6, 2026-12-28. Onaylı değil; sahip kararları alındı (2026-12-28).** Yazar: module-pack-author · model Opus 5.5 ·
-> effort high. rev 02.6, sahip kararlarını işler (O-1, O-2, O-4…O-9 kabul, O-7'de A; X-1…X-7 izin; kaynak: "sahip, 2026-12-28, CT ·
+> **Taslak, rev 02.7, 2026-12-28. Onaylı değil; sahip kararları alındı (2026-12-28).** Yazar: module-pack-author · model Opus 5.5 ·
+> effort high. rev 02.7, Zaman alanının iki liste sayfasını DL-2a etkisinde adıyla gösterir, `time-entry-t2b-admin.test.js`'i DL-2'nin
+> izlenen testlerine ve T-A11'i T-A tablosuna ekler, Zaman durum rozeti işini `diten-datatable.js` yazar sırasına FU04 DL-2'den sonra
+> koyar (kaynak: "Zaman kulesinin ölçümü, CT · 4Modul aracılığıyla, CT · Destek aktarımı, 2026-12-28") ve rev 02.6 bağımsız kontrolünün
+> F-1…F-8 bulgularını kapatır ("Değişiklik notu (rev 02.7)"; kod ölçümleri `1a4a09d44`'te). rev 02.6, sahip kararlarını işler (O-1, O-2, O-4…O-9 kabul, O-7'de A; X-1…X-7 izin; kaynak: "sahip, 2026-12-28, CT ·
 > 4Modul aktarımı"), sahibin kendi göz kontrolünü her iki dilime kabul adımı olarak ekler (AC-24; sahip bu koşulu onayladı), Toplantı
 > cümlesini düzeltir (Toplantı ayrıntısı bugün bu satır simgelerini kullanmıyor) ve komutları makineden bağımsız yazar ("Değişiklik notu
 > (rev 02.6)"; yeni ölçüm yok). Açık sahip kararı yok; onay satırı CT tarafında, bu baytların bağımsız kontrolünden sonra yazılır.
@@ -54,10 +57,32 @@ slice: "İki dilim. DL-1: ortak sayfa başlığı parçası (`Views/Shared/Compo
 > `Components/PageHeader/_PageHeader.cshtml`, yazanını MOD-0286-FU04 olarak planlar (`e5fbd4c3d:…:18`, `:40`; aynı dosya
 > `chore/ct/mg-ct-03` ucunda `21c74fab5:…:18`, `:21`, `:22`, `:46`). Dosya main'de yok (`git merge-base --is-ancestor e5fbd4c3d origin/main` -> değil).
 
+## Değişiklik notu (rev 02.7)
+
+Kaynak (Zaman maddeleri): "Zaman kulesinin ölçümü, CT · 4Modul aracılığıyla, CT · Destek aktarımı, 2026-12-28"; F-n maddeleri rev 02.6
+bağımsız kontrolünün bulgularıdır (sonuç KOŞULLU). Kod ölçümleri `1a4a09d44`'te yeniden yapıldı (git grep ve salt okunur Python). Durum `draft`.
+
+| Madde | Kapanış (rev 02.7) |
+|---|---|
+| Zaman sayfaları (DL-2a) | `TimeEntry/Categories/index.js:185` (kodda yazılı 18'de, kırmızılık koşula bağlı `:190`) ve `TimeEntry/Approvals/index.js:150` (tek öğe, kırmızısız) adıyla ve sınıfıyla yazıldı; sayılar değişmez; Owned Objects 2 "Zaman alanı" |
+| Zaman sahibi ve izin | MOD-0280-FU01 (MOD-0280 ailesi, human-capital-management) etkilenen sahip olarak yazıldı; XMC-001 izni gerekmez, sayfa dosyaları değişmez; Owned Objects 2, X-4 |
+| T-A11 | `TimeEntry/Categories/index.js:185` dizisi zorunlu durum: (a) etkin kategori çizgi, (b) pasif kategori çizgi yok; AC-9 aralığı T-A1…T-A11, SB-A1 beklentisine T-A11 (a); SB-A2…SB-A4 beklentisi değişmez |
+| Zaman testi | `frontend/Diten.Web/tests/time-entry-t2b-admin.test.js` DL-2'de adıyla izlenir (yeni kırmızı yok); çizgiyi ölçmez, yalnız gerilemeyi izler; AC-7, Test Expectations |
+| Zaman yazar sırası | Zaman durum rozeti (`diten-datatable.js:68-72` `renderStatusBadge`) FU04 DL-2'den sonra, kesin; FU04 DL-2 kapısının cümlesi değişmedi; Dependencies, Failure Path, Implementation Notes 13, O-10 eki, Ready-for-dev |
+| Risk tablosu | Ortak dosya yazar sırası satırı yok; satır eklenmedi |
+| F-1 (02.6 kontrolü) | Platform notu: paket özeti commit'teki blob baytlarından (`git cat-file blob`, `scripts/pack_approval.py:207` gibi) alınır; `git hash-object` / `git rev-parse <commit>:<yol>` yalnız "aynı blob" denetiminde (AC-3, AC-11, AC-19); `certutil` çalışma kopyası örneği kaldırıldı |
+| F-2 (02.6 kontrolü) | `Warehouse/PickTasks/index.js:166` (`...rules.menu(...)` yayması) çalışırken kurulana taşındı: kodda yazılı 76 -> 75 (74 -> 73 dosya), çalışırken 111 -> 112 (109 -> 110 dosya), kırmızısız 44 -> 43 ve 40 -> 41; 187 / 103 / 24 kesin + 55 kestirim ≈ 79 değişmez; Owned Objects 2, Implementation Notes 1 |
+| F-3 (02.6 kontrolü) | AC-24: sahibin bakacağı yeri ve ortamı CT belirler (ekran görüntüsünün tek başına yetip yetmediği dahil); AC -> dilim eşlemesi Acceptance Criteria başında ve Teslim kontrol listesinde; doğrulamada AC-5 DL-2'ye de eklendi (DL-2 layout satırı taşıyan `Details.cshtml`'i değiştirir) |
+| F-4 (02.6 kontrolü) | SB-B3 (SB-B1'in Details eşi) eklendi; AC-14 testi ve sabotajı adıyla anar |
+| F-5 (02.6 kontrolü) | O-7 "Sahip kararı" hücresi "(özet)" diye işaretlendi; sahibin aynen sözü pakette yok |
+| F-6 (02.6 kontrolü) | Yalnız yerel dallardaki commit'ler (`21c74fab5`, `e5fbd4c3d`, `0edfc9cf2`, `3bef3ccc7`, `49b26c8fe`) için cümle Implementation Notes "Ölçüm yöntemi"nde; FU02 / FU36 / Toplantı / Zaman durum ölçümü Ready-for-dev'de CT'nin adımı |
+| F-7 (02.6 kontrolü) | Registry satırı bu paketin işi değil; pakette değişiklik yok |
+| F-8 (02.6 kontrolü) | Platform notuna kabuk cümlesi: ölçüm kaydı komutları POSIX kabuğu ya da PowerShell içindir (Git Bash önerilir); cmd'de tırnaklar farklıdır |
+
 ## Değişiklik notu (rev 02.6)
 
 Kaynak: "sahip, 2026-12-28, CT · 4Modul aktarımı" (CT · Destek iletisi; 4Modul defteri madde 591, sesli yazım). Yeni ölçüm yok; ölçüm
-tabanı değişmedi (`1a4a09d44`). Sahibin sözleri aynen "Sahip kararları (2026-12-28)" tablosundadır.
+tabanı değişmedi (`1a4a09d44`). Sahibin sözleri aynen "Sahip kararları (2026-12-28)" tablosundadır (rev 02.7: O-7 hücresi özettir, F-5).
 
 | Madde | Kapanış (rev 02.6) |
 |---|---|
@@ -326,13 +351,20 @@ Taban (kesin): `DitenDataTable.renderActions(` çağrısı 187 (3 yorum satırı
 
 | Çağrı türü | Çağrı | Kırmızı işlemi olan | Paket kuralıyla en az bir durumda çizgi alabilen |
 |---|---|---|---|
-| Dizi kodda yazılı | 76 (74 dosya) | 32 (kesin) | 18 (kesin) |
-| Dizi çalışırken kurulur | 111 (109 dosya) | 71 (kestirim) | 6 kesin (elle okunarak) + 55 kestirim |
+| Dizi kodda yazılı | 75 (73 dosya) | 32 (kesin) | 18 (kesin) |
+| Dizi çalışırken kurulur | 112 (110 dosya) | 71 (kestirim) | 6 kesin (elle okunarak) + 55 kestirim |
 | Toplam | 187 (182 dosya) | 103 çağrı / 102 dosya (32 kesin + 71 kestirim) | 24 kesin (alt sınır) + 55 kestirim = yaklaşık 79 (79 dosya) |
 
-**Kodda yazılı 76 çağrının kırmızılı 32'si (kesin).** 18 çağrıda kırmızı en az bir durumda en alta düşer ve üstünde menü öğesi kalır
+rev 02.7 (F-2): `Warehouse/PickTasks/index.js:166` menü öğelerini `...rules.menu(...)` yaymasıyla aldığı için kodda yazılıdan çalışırken
+kurulana taşındı (76 -> 75, 111 -> 112; dosya 74 -> 73, 109 -> 110; dosyada başka çağrı yok). Çağrı kırmızısızdır; bu yüzden yalnız
+kırmızısız sayılar değişir (44 -> 43, 40 -> 41); 187, 103, 24 kesin, 55 kestirim ve yaklaşık 79 değişmez. Yeniden sayım (`1a4a09d44`): 190
+eşleşmenin 3'ü yorum, 187 çağrının 78'i ilk argümanı dizi değişmezi olarak açar; bunun 3'ü `...rules.menu(...)` yaymasıdır (iki Warehouse
+çağrısı ve PickTasks), kalan 75 kodda yazılıdır. Koşullu tek öğe yayması (`...(koşul ? [{…}] : [])`, ör. `Platform/WorkingCalendars/index.js:583`)
+kodda yazılı kalır.
+
+**Kodda yazılı 75 çağrının kırmızılı 32'si (kesin).** 18 çağrıda kırmızı en az bir durumda en alta düşer ve üstünde menü öğesi kalır
 -> o durumda çizgi gelir; 2'sinde kırmızı her görünür dizide ortadadır -> çizgi yok (aşağıda); 7'sinde menü tek kırmızı öğedir -> çizgi
-yok; 5'inde kırmızı yalnız birincil düğmededir -> menüde değil. Kırmızısız 44 çağrı çizgi almaz. Kodda yazılı 18 çağrı:
+yok; 5'inde kırmızı yalnız birincil düğmededir -> menüde değil. Kırmızısız 43 çağrı çizgi almaz. Kodda yazılı 18 çağrı:
 `CRM/Accounts/index.js:774`, `CRM/Contacts/index.js:830`, `DevEnablement/GoldenReferenceCompact/index.js:151`,
 `DevEnablement/GoldenReferenceSlim/index.js:218`, `Platform/NotificationSettings/index.js:478`, `Platform/SubscriptionFeatures/index.js:344`,
 `Platform/Tenants/details.js:2105`, `Platform/Tenants/index.js:664`, `Platform/WorkingCalendars/index.js:583`, `Procurement/Suppliers/index.js:528`,
@@ -347,12 +379,27 @@ yok; 5'inde kırmızı yalnız birincil düğmededir -> menüde değil. Kırmız
 koşula bağlıdır (`className: full.isActive ? 'text-danger' : 'text-success'`, yalnız etkin kategoride kırmızı); `Platform/Tenants/index.js:664`
 kiracı durumuna bağlıdır (aşağıda).
 
-**Çalışırken kurulan 111 çağrının kırmızılı 71'i (kestirim).** 6'sında kırmızı öğe koşulsuz en sona eklenir ve üstünde koşulsuz menü
+**Zaman alanı (rev 02.7; kaynak: "Zaman kulesinin ölçümü, CT · 4Modul aracılığıyla, CT · Destek aktarımı, 2026-12-28", `1a4a09d44`'te
+yeniden okundu).** Zaman alanının iki liste sayfası `renderActions` kullanır; ikisi de yukarıdaki sayıma zaten girmiştir, sayılar
+değişmez (187 / 103 / 24 kesin + 55 kestirim ≈ 79):
+
+- `TimeEntry/Categories/index.js:185` — kodda yazılı 18 çağrıdan biri. Dizi quickView (birincil), edit, toggleActive; kırmızılık koşula
+  bağlıdır (`className: full.isActive ? 'text-danger' : 'text-success'`, `:190`). Etkin kategoride menü edit, deactivate olur: deactivate
+  kırmızıdır, en alttadır ve üstünde edit vardır -> çizgi gelir. Pasif kategoride menü edit, activate olur: kırmızı yok -> çizgi yok (T-A11).
+- `TimeEntry/Approvals/index.js:150` — kodda yazılı, tek öğeli (quickView birincil düğme), menü ve kırmızı yok -> çizgi almaz; kodda yazılı
+  kırmızısız 43'ün içindedir (rev 02.6'da 44).
+
+Sahip: Zaman alanı, MOD-0280-FU01 (Time Entry & Weekly Timesheet, MOD-0280 ailesi; domain human-capital-management; ölçüm:
+`module-id-registry.md:187`, paket `MOD-0280-FU01-time-entry-weekly-timesheet.md` `screens:` Categories ve Approvals; künyedeki `owner:`
+değeri kişi tanıtıcısı taşıdığından yazılmadı). Bu iki sayfanın dosyası değişmez (dokunulmaz, AC-19), yalnız ortak bileşenin çizimi
+değişir; bu yüzden Zaman için ayrı XMC-001 satırı gerekmez, ortak bileşenin izni X-4'tür.
+
+**Çalışırken kurulan 112 çağrının kırmızılı 71'i (kestirim).** 6'sında kırmızı öğe koşulsuz en sona eklenir ve üstünde koşulsuz menü
 öğesi vardır; elle okunarak çizgi her satırda gelir (kesin): `CRM/VisitFrequencyPolicies/index.js:345`, `MasterData/LegalEntities/index.js:605`,
 `Organization/OrganizationUnits/index.js:441`, `Organization/PositionAssignments/index.js:417`, `Organization/Positions/index.js:381`,
 `PPM/ppm-crud.js:265`. 55'inde çizgi görünürlük koşullarına, izinlere ya da sunucunun döndürdüğü işlem listesine bağlıdır (kestirim).
 10'unda kırmızı öğe bulunan hiçbir dizide çizgi koşulu oluşmaz (ör. kırmızı menüdeki tek öğe: `Procurement/Contracts/index.js:284`,
-`Platform/DomainManagement/index.js:135`). Kırmızısız 40 çağrı çizgi almaz.
+`Platform/DomainManagement/index.js:135`). Kırmızısız 41 çağrı çizgi almaz (rev 02.7: `Warehouse/PickTasks/index.js:166` dahil).
 
 55'in içinde rev 02.2'nin saymadığı dört çağrı var (kodda okundu; menü kümesi çalışırken kurallar dosyasından ya da sunucudan geldiği için
 kestirimde):
@@ -368,7 +415,8 @@ kestirimde):
   eklenir (`:789`).
 
 `Warehouse/PickTasks/index.js:166` aynı yaymayı kullanır ama kırmızısızdır: tehlikeli tek işlem ResolveIntegrity'dir
-(`PickTasks/rules.js:36`) ve satır menüsü listesinde yoktur (`:28` `RowMenu = ['Confirm', 'Claim', 'CloseShort']`). rev 02.2'nin
+(`PickTasks/rules.js:36`) ve satır menüsü listesinde yoktur (`:28` `RowMenu = ['Confirm', 'Claim', 'CloseShort']`); menü kümesi
+yaymayla geldiği için rev 02.7'den beri çalışırken kurulan kırmızısız 41'in içindedir (F-2). rev 02.2'nin
 "yaymayla ya da yardımcı işlevle kurulur, ölçülmedi" dediği öteki beş çağrının dosyalarında menü öğesine giden `text-danger` yok
 (`CRM/TerritoryManagement/hierarchy.js:431`, `MasterDataManagement/ProductLegalEntityScopes/index.js:220`, `Platform/Workflow/index.js:671`,
 `Platform/Workflow/tasks.js:551`, `pages/management-governance/process-modeling/index.js:153`; `Platform/Workflow/index.js`'teki tek
@@ -378,7 +426,8 @@ kestirimde):
 geçti (109 -> 111). Kodda yazılı kırmızısız 45 -> 44: iki Warehouse çağrısı çıktı, rev 02.2'nin ayrıştıramadığı
 `TimeEntry/Approvals/index.js:150` (tek öğe, kırmızısız) girdi. Kodda yazılı etkilenen 17 -> 18 (`Platform/Tenants/index.js:664`), ortadaki
 kırmızı 3 -> 2. Çizgi alabilen yaklaşık 74 (17 + 57, sezgisel) -> yaklaşık 79 (24 kesin + 55 kestirim); fark +5: `Platform/Tenants/index.js:664`
-ve dört atlanmış çalışırken kurulan çağrı.
+ve dört atlanmış çalışırken kurulan çağrı. rev 02.7: PickTasks taşındı (kodda yazılı 76 -> 75, kırmızısız 44 -> 43; çalışırken
+111 -> 112, kırmızısız 40 -> 41); kırmızılı ve çizgi alabilen sayılar değişmedi.
 
 **Kırmızısı ortada kalabilen üç sayfa, dokunulmaz, testle kanıtlanır:** `ESignature/requests.js:85-89` (sign birincil, reject kırmızı,
 openRecord; sign görünmezse reject birincil olur, menüde kırmızı kalmaz) -> çizgi yok; `Inventory/Locations/index.js:128-137` (archive
@@ -771,15 +820,16 @@ Bir dilimin PR'ı yalnız o dilimin satırlarını değiştirir (AC-19).
 `.antigravity/**` (kural metni bu pakette değişmez), `execution/registries/**`, `execution/approvals/**`, `.github/**`, `services/**`,
 `gateway/**`, ana paket (bayt bayt aynı), `frontend/Diten.Web/Views/Archive/**`, `frontend/Diten.Web/Views/Shared/_Layout.cshtml`,
 `_LayoutTenantShell.cshtml` ve `_LayoutPlatformAdmin.cshtml`, `frontend/Diten.Web/wwwroot/assets/vendor/**` (Select2 üretici CSS'i dahil).
-Liste sayfalarının kendi JS dosyaları (`ESignature/requests.js`, `Inventory/Locations/index.js`, `Platform/Tenants/index.js` dahil), iki
+Liste sayfalarının kendi JS dosyaları (`ESignature/requests.js`, `Inventory/Locations/index.js`, `Platform/Tenants/index.js`,
+`TimeEntry/Categories/index.js`, `TimeEntry/Approvals/index.js` dahil), iki
 Golden'ın `index.js` dosyaları, Golden `Create.cshtml` / `Edit.cshtml`, `_DetailsQuickView.cshtml`, `Views/Meetings/**`, `Views/Tasks/**`.
 `WorkCenterNext/app.js`'te `:1838` ve `:1839` dışındaki her satır, `:1836` dahil (O-9 kabul edildi; X-2 izni yalnız bu iki satır içindir). Başka modülün dosyası XMC-001 izni olmadan değişmez.
 
 ## Dependencies
 
 - **Sıra (`diten-datatable.js` yazarları; CT kararı O-10, CT · Destek, 2026-12-27, kapandı):** MOD-0018-FU36 DL-1 -> MOD-0286-FU04
-  DL-2 -> sonra MOD-0286-FU02 DL-1 ve Toplantı açılış süzgeci, hangisi önce hazırsa. Aynı anda tek yazar; arkadaki, öndekinin
-  birleşmesinden sonra main'i alır ve çakışmayı kendi çözer. FU36 satırı 2026-12-30'a kadar gelmezse FU04 DL-2 öne geçer. FU02 DL-1
+  DL-2 -> sonra MOD-0286-FU02 DL-1, Toplantı açılış süzgeci ve Zaman durum rozeti (rev 02.7 eki, aşağıda), hangisi önce hazırsa;
+  Zaman için FU04 DL-2'den sonra kesindir. Aynı anda tek yazar; arkadaki, öndekinin birleşmesinden sonra main'i alır ve çakışmayı kendi çözer. FU36 satırı 2026-12-30'a kadar gelmezse FU04 DL-2 öne geçer. FU02 DL-1
   bugün iki alan izni bekliyor, erken hazır olmaz. **FU04 DL-2 kapısı (tek cümle, paketin her yerinde aynı):** FU36 DL-1 birleşti ya da
   2026-12-30'a kadar FU36 onay satırı gelmedi; aynı anda tek yazar kuralı korunur. FU36 onay satırı 2026-12-30'a kadar gelmiş ama FU36
   DL-1 henüz birleşmemişse kapı kapalıdır ve FU04 DL-2 bekler. Ölçüm notları: FU36 paketinin `chore/auth/mod0018-fu36-approval` ucundaki sürümü
@@ -787,7 +837,14 @@ Golden'ın `index.js` dosyaları, Golden `Create.cshtml` / `Edit.cshtml`, `_Deta
   taslak MOD-0286-FU02 (Saved View Field Scope; `status: draft`, rev 05.3, yalnız yerel dal `claude/mod0286-saved-view-scope-501c55`
   `49b26c8fe`, main'de değil) DL-1'inde aynı dosyaya yazar: `createViewState` içindeki iki kapı (FU02 tabanı `bbcf42ba2`'de `:410`,
   `:441`) ve `createList` tür doğrulaması. FU04 DL-2 `renderActions`'a (`:73-95`) yazar; işlevler ayrıdır ama dosya ortaktır, sonra
-  giden satır atıflarını yeniden ölçer.
+  giden satır atıflarını yeniden ölçer. Bu yerel kaynaklar için Implementation Notes "Ölçüm yöntemi"ndeki F-6 cümlesi geçerlidir: FU02
+  ve FU36 durumunu CT ölçer.
+- **Zaman durum rozeti (rev 02.7; kaynak: "Zaman kulesinin ölçümü, CT · 4Modul aracılığıyla, CT · Destek aktarımı, 2026-12-28"):**
+  Zaman alanı `diten-datatable.js:68-72`'ye (`renderStatusBadge`) durum rozeti seçeneği ekleyecek. Birleşik sıra: MOD-0018-FU36 DL-1 ->
+  MOD-0286-FU04 DL-2 -> (MOD-0286-FU02 DL-1, Toplantı açılış süzgeci, Zaman durum rozeti; hangisi önce hazırsa; aynı anda tek yazar).
+  Zaman için "FU04 DL-2'den sonra" kesindir: Zaman, FU04 DL-2'nin birleşmesinden sonra main'i alır ve çakışmayı kendi çözer; FU04 DL-2
+  Zaman'ı beklemez. FU04 DL-2 `renderActions`'a (`:73-95`), Zaman `renderStatusBadge`'e (`:68-72`) yazar; işlevler ayrı, dosya ortak.
+  FU04 DL-2 kapısı yukarıdaki "Sıra" maddesindeki tek cümledir, değişmedi. Zaman işinin paket ya da dilim kimliği bu pakette ölçülmedi.
 - **DL-1 ile DL-2 ilişkisi:** DL-2 DL-1'e dayanmaz. DL-2 uzarsa DL-1 kendi PR'ıyla gider (Toplantı ayrıntı işi onu bekliyor); Golden
   düzeltmeleri (a–f) DL-2'de birlikte kalır, sahip ayrı PR istemiyor. e) ve f) DL-1'i bekletmez; kararları alındı (O-7 A, O-8 kabul,
   2026-12-28), ikisi DL-2'de yapılır. İki dilim de `_Form.cshtml`'e dokunur (DL-1 `:12-32`, DL-2b kart
@@ -863,7 +920,7 @@ dayanır (AC-1, AC-6). `Breadcrumbs` boşsa
 - **Görünür liste:** `visible: false` öğeler çizilmez ve kural görünür listede çalışır (T-A6, T-A9: `Tenants/index.js` biçimi).
 - **Yetkisiz:** yeni endpoint ya da izin yok; Golden sayfalarının var olan izin denetimi değişmez; parça yalnız yetkili sayfanın içinde
   çizilir. Yetkisiz okura iskelet çizilmez kuralı (UAS-001) sayfanındır, parça bunu değiştirmez.
-- **Eşzamanlılık:** `diten-datatable.js`'e dört iş sırayla ve aynı anda tek yazarla yazar (Dependencies; CT kararı O-10). FU04 DL-2
+- **Eşzamanlılık:** `diten-datatable.js`'e beş iş (FU36 DL-1, FU04 DL-2, FU02 DL-1, Toplantı açılış süzgeci, Zaman durum rozeti) sırayla ve aynı anda tek yazarla yazar (Dependencies; CT kararı O-10). FU04 DL-2
   yalnız kapı açıkken başlar: FU36 DL-1 birleşti ya da 2026-12-30'a kadar FU36 onay satırı gelmedi; aynı anda tek yazar. Arkadaki iş
   öndekinin birleşmesinden sonra main'i alır, çakışmayı kendi çözer ve kendi değişikliğini yeniden ölçer. `_Form.cshtml` iki dilimde değişir; sonra gelen yeniden ölçülür.
 - **Gecikmiş alan:** `:482` değişikliği gecikmiş alanın kırmızısını ezmemeli (AC-17; SB-D1); ortak kuralda zemin olmamalı (O-7 A,
@@ -892,20 +949,22 @@ Karar: Gateway değişikliği gereksiz; endpoint yok, integration-agent işi yok
 
 ## Acceptance Criteria
 
+**Dilim eşlemesi (F-3; maddelerin metninden okundu).** DL-1: AC-1…AC-8, AC-19, AC-20, AC-21, AC-24. DL-2: AC-4, AC-5, AC-7, AC-8 ve AC-9…AC-24. Her iki dilimde: AC-4, AC-5, AC-7, AC-8, AC-19, AC-20, AC-21, AC-24. AC-5 iki dilimdedir, çünkü DL-2 de layout satırı taşıyan Golden Compact `Details.cshtml`'i değiştirir. AC-7'nin X-6 kısmı yalnız DL-1'e düşer; tam vitest ve `dotnet test` kısmı her iki dilime, `time-entry-t2b-admin.test.js` izlemesi DL-2'ye düşer. AC-21'in DL-1 ve DL-2 kısımları ayrı yazılıdır.
+
 - [ ] AC-1 (zorunlu) — DL-1 parça ve model: `frontend/Diten.Web/Views/Shared/Components/PageHeader/_PageHeader.cshtml` `@model Diten.Web.Models.PageHeader.PageHeaderViewModel` ile başlar; `frontend/Diten.Web/Models/PageHeader/PageHeaderViewModel.cs` Owned Objects 1 tablosundaki üç türü ve üyeleri taşır; `PageHeaderWebTests` parçayı Razor motoruyla gerçekten çizer ve T-H1…T-H8 durumlarının hepsi geçer; boş `Title` denetimi ve `Href` / `SubmitFormId` tekliği denetimi her biri parçada ya da modelde tek yerde, tek ifadedir (Validation Rules); parça konum satırını `<nav aria-label="breadcrumb">` dizisiyle, harfi harfine ve yerelleştirmesiz çizer (CT kararı O-3, kapandı).
 - [ ] AC-2 (zorunlu) — DL-1 başlık bölgesi eşitliği: Golden Compact `Index.cshtml`, `Details.cshtml`, `Create.cshtml`, `Edit.cshtml` ve Golden Slim `Index.cshtml` üretim görünümü (`.cshtml`) görünüm motoruyla (`IRazorViewEngine`, `frontend/Diten.Web.Tests/Traceability/TraceViewRenderer.cs` `:35-61` düzeni) `en` kültüründe çizilir ve **yalnız başlık bölgesi** karşılaştırılır. Bölge, normalleştirilmiş çıktıda Biçim A için `<div class="mb-3"><h5 class="mb-0">`, Biçim B için `<div class="d-flex align-items-center justify-content-between mb-3"><div><h5 class="mb-0">` açılış dizisinin başından eşleşen `</div>`'e kadardır; test bu dizinin çıktıda tam bir kez geçtiğini de iddia eder. Layout çıktısı (varlık bağlantıları ve `asp-append-version` `?v=` ekleri dahil; ör. `_LayoutTenantShell.cshtml:87` `backbone-custom.css`, `:663` `diten-datatable.js`) ve başlık dışındaki gövde karşılaştırmaya girmez; DL-2'nin bu dosyaları değiştirmesi DL-1 testini etkilemez. Normalleştirme `ListShellRenderEqualityTests.cs:176-181` ile aynıdır (metin düğümünün boşluğu korunur; düğme metni Owned Objects 1 "Boşluk" paragrafındaki gibi ayrı satırdadır). "Önce" metni işin tabanında aynı çıkarma ve normalleştirmeyle yakalanıp teste sabit yazılır; çıkarılan bölge sabitle eşittir. Golden Compact `Details.cshtml` başlık bölgesi model kimliğini taşır (`/GoldenReferenceCompact/Edit/@Model.Id`, `:27`; `GoldenReferenceCompactEditViewModel.Id` `Guid?`): "önce" yakalaması ve test aynı sabit `Guid` kimlikli modeli kullanır ve kimlik sabitte harfi harfine durur. `tr` kültüründe iki taraf `WebUtility.HtmlDecode` sonrası eşittir. Karşılaştırma yalnız üretim görünümünün gerçek çiziminden yapılır. Düzen (layout) çıktıda olmayabilir (`TraceViewRenderer` görünümü `isMainPage: false` ile alır ve kendi açıklamasında yalnız gövdeyi çizdiğini söyler); bu önemsizdir, çünkü karşılaştırma başlık bölgesini çıktıdan çıkarır ve düzen bölgenin parçası değildir. Görünüm hiç çizilemiyorsa (motor görünümü bulamaz ya da çizim istisna atar) uygulayıcı durur ve CT'ye sorar; yedek yol yoktur (parçayı modelle tek başına çizmek, elle kurulmuş metin ya da kopya görünüm kabul edilmez). Uygulanabilirlik dayanağı (ölçüm değil, test koşulmadı): `TraceViewRenderer` `Layout = "_LayoutTenantShell";` satırını taşıyan bir görünümü bu yolla çizer (`ESignaturePagesWebTests.cs:245`, görünüm `Views/ESignature/MySignature.cshtml:9`).
 - [ ] AC-3 (zorunlu) — Golden başlıkları parçadan gelir: Golden Compact `Index.cshtml`, `Details.cshtml`, `_Form.cshtml` ve Golden Slim `Index.cshtml` her biri `~/Views/Shared/Components/PageHeader/_PageHeader.cshtml` partial çağrısını tam bir kez taşır ve hiçbiri `<h5` içermez; Golden Compact `Create.cshtml` ile `Edit.cshtml` işin tabanıyla aynı blob'dur.
 - [ ] AC-4 (zorunlu) — Doğrulayıcı, **her iki dilimin** commit'inde: `python3 .antigravity/scripts/verify_datatable_page.py . --area DevEnablement --module GoldenReferenceCompact --reference compact --format gaps` ve `python3 .antigravity/scripts/verify_datatable_page.py . --area DevEnablement --module GoldenReferenceSlim --reference slim --format gaps`, DL-1 ve DL-2 commit'lerinin her birinde, o dilimin tabanında aynı bayraklarla alınan çıktıyla aynı çıktıyı ve çıkış kodunu verir (DL-2 doğrulayıcının okuduğu `diten-datatable.js`'i ve Golden form dosyalarını değiştirir); iki `Index.cshtml` `Localizer["PageDescription"]` metnini kendi içinde taşır. Ürün testi aynı Compact komutunu `--api-profile proxy` ile koşar (`frontend/Diten.Web.Tests/Controllers/PersonalizationTenantScopeWebTests.cs:99-101`); o test AC-7'deki `dotnet test` içinde yeşil kalır.
 - [ ] AC-5 (zorunlu) — Layout: değişen her Golden sayfası `Layout = "_LayoutTenantShell";` satırını açıkça taşır; `_PageHeader.cshtml` hiçbir `Layout` satırı taşımaz.
 - [ ] AC-6 (zorunlu) — DL-1 sabotajı: SB-H1, SB-H2, SB-H3, SB-H4, SB-H5 (Test Expectations) her biri tek kod değişikliği olarak üretim dosyasına uygulanır, adı geçen test ya da doğrulayıcı kırmızı olur (SB-H4 için T-H5, SB-H5 için T-H6'nın iki durumu birden), geri alınca yeşil; kayda geçer.
-- [ ] AC-7 (zorunlu) — Başka modül testleri: X-6 izni kayıtlıdır; `tasks-form-golden-alignment.test.js` `:70` ve `:89` ile `wcn-detail-last-four.test.js` `:81` (toplam üç iddia satırı) Golden dosyası ile `_PageHeader.cshtml`'in birleşik metnini okur; bu üç satır ve her dosyada parçayı okuyan en çok bir yeni sabit satırı dışında iki dosya tabanla aynıdır; `wcn-detail-last-four.test.js:82` değişmeden yeşildir (Golden Details modeli `SharedLocalizer["Back"].Value` ile kurar); tam vitest koşusu tabana göre yeni kırmızı vermez (ANSI temizlenmiş çıktıda FAIL satırları karşılaştırılır) ve `dotnet test frontend/Diten.Web.Tests` tabana göre yeni kırmızı vermez.
+- [ ] AC-7 (zorunlu) — Başka modül testleri: X-6 izni kayıtlıdır; `tasks-form-golden-alignment.test.js` `:70` ve `:89` ile `wcn-detail-last-four.test.js` `:81` (toplam üç iddia satırı) Golden dosyası ile `_PageHeader.cshtml`'in birleşik metnini okur; bu üç satır ve her dosyada parçayı okuyan en çok bir yeni sabit satırı dışında iki dosya tabanla aynıdır; `wcn-detail-last-four.test.js:82` değişmeden yeşildir (Golden Details modeli `SharedLocalizer["Back"].Value` ile kurar); tam vitest koşusu tabana göre yeni kırmızı vermez (ANSI temizlenmiş çıktıda FAIL satırları karşılaştırılır) ve `dotnet test frontend/Diten.Web.Tests` tabana göre yeni kırmızı vermez. DL-2'de ayrıca `frontend/Diten.Web/tests/time-entry-t2b-admin.test.js` adıyla izlenir ve tabana göre yeni kırmızı vermez (iki Zaman liste sayfasının gerçek betiğini yükler, `:35` ve `:192`; `diten-datatable.js`'i yüklemez ve `renderActions` çıktısını iddia etmez, yani çizgiyi ölçmez, yalnız gerilemeyi izler; çizginin kanıtı AC-9'dur).
 - [ ] AC-8 (zorunlu) — Kural metni değişmedi: `git diff --name-only <taban> <iş> -- .antigravity` boştur; FU04-T1…FU04-T3 izleme maddeleri Follow-up Items'ta durur.
-- [ ] AC-9 (zorunlu) — DL-2a kural: `frontend/Diten.Web/tests/datatable-row-menu-danger-divider.test.js` gerçek `wwwroot/assets/js/diten-datatable.js` dosyasını yükler (kopya değil) ve `window.DitenDataTable.renderActions` çıktısında T-A1…T-A10 durumlarının hepsi geçer: en alttaki kırmızı öğenin üstünde başka menü öğesi varsa tam bir `hr.dropdown-divider` tam o öğenin önünde; kırmızı ortadaysa, menü tek öğeyse ya da menünün hepsi kırmızıysa hiç `hr` yok.
-- [ ] AC-10 (zorunlu) — DL-2a sabotajı: SB-A1, SB-A2, SB-A3 `diten-datatable.js` üzerinde uygulanır, her biri adı geçen durumları kırmızı yapar (SB-A2 için tam olarak T-A5, T-A8, T-A9 (a); öteki T-A durumları yeşil kalır), geri alınca yeşil; kayda geçer. SB-A4 isteğe bağlıdır; koşulursa T-A10'u kırmızı yapar ve aynı kayda geçer.
+- [ ] AC-9 (zorunlu) — DL-2a kural: `frontend/Diten.Web/tests/datatable-row-menu-danger-divider.test.js` gerçek `wwwroot/assets/js/diten-datatable.js` dosyasını yükler (kopya değil) ve `window.DitenDataTable.renderActions` çıktısında T-A1…T-A11 durumlarının hepsi geçer (T-A11: `TimeEntry/Categories/index.js:185` dizisi, etkin kategoride çizgi, pasif kategoride çizgi yok): en alttaki kırmızı öğenin üstünde başka menü öğesi varsa tam bir `hr.dropdown-divider` tam o öğenin önünde; kırmızı ortadaysa, menü tek öğeyse ya da menünün hepsi kırmızıysa hiç `hr` yok.
+- [ ] AC-10 (zorunlu) — DL-2a sabotajı: SB-A1, SB-A2, SB-A3 `diten-datatable.js` üzerinde uygulanır, her biri adı geçen durumları kırmızı yapar (SB-A1 için T-A11 (a) dahil; SB-A2 için tam olarak T-A5, T-A8, T-A9 (a); öteki T-A durumları, T-A11 dahil, yeşil kalır), geri alınca yeşil; kayda geçer. SB-A4 isteğe bağlıdır; koşulursa T-A10'u kırmızı yapar ve aynı kayda geçer.
 - [ ] AC-11 (zorunlu) — Kırmızısı ortada kalabilen üç sayfa: `ESignature/requests.js`, `Inventory/Locations/index.js`, `Platform/Tenants/index.js` işin tabanıyla aynı blob'dur; T-A7, T-A8, T-A9 bu üç sayfanın gerçekte görünebilen dizilerini (Owned Objects 2) taklit eder: T-A7 (`ESignature/requests.js`) ve T-A8 (`Inventory/Locations/index.js`, hiçbir durumda çizgi yok) çizgi vermez; Tenants durumuna göre: T-A9 (a) (askıdaki kiracı, `Suspended`, reactivate görünür) çizgi vermez, T-A9 (b) (kurulum aşamasındaki `Provisioning` ya da kapatılmış `Deactivated` kiracı: suspend ve reactivate görünmez) delete en alta düşer ve tek çizgi alır.
 - [ ] AC-12 (zorunlu) — DL-2b Compact form: `_Form.cshtml`'deki dört `h6.card-section-title` `mb-1` taşır ve her birinin hemen ardından `<p class="card-section-desc mb-4">@Localizer["Card…Description"]</p>` gelir (Owned Objects 3 tablosundaki dört anahtar); en ve tr değerleri O-5'te sahibin kabul ettiği metindir (Owned Objects 3 tablosu; O-5 kabul, sahip, 2026-12-28); dört anahtar Compact'ın 7 resx dosyasının hepsinde vardır ve İngilizce dışı her değer İngilizce değerden farklıdır; `golden-card-descriptions.test.js` bunları üretim dosyalarından okur ve SB-B1 ile SB-B2 onu kırmızı yapar, geri alınca yeşil; `golden-reference-form-icons.test.js` yeşil kalır.
 - [ ] AC-13 (zorunlu) — DL-2b Slim panel (O-5 kabul, sahip, 2026-12-28; Owned Objects 3 çizimiyle): `_CreateEditOffcanvas.cshtml`'de gövdenin ilk öğesi `<p class="card-section-desc mb-4" id="offcanvasCreateEditDesc">@Localizer["FormPanelDescription"]</p>`, panel `aria-describedby="offcanvasCreateEditDesc"` taşır; anahtar Slim'in 7 resx dosyasında vardır, İngilizce dışı değerler farklıdır; dosyada `<h6` ve `<section class="card` yoktur (sabitlenen karar, `golden-reference-form-icons.test.js:240-249`, iddialar `:247-248`); SB-B1'in Slim eşi (açıklama satırı silinir) ve SB-B2'nin Slim eşi testi kırmızı yapar, geri alınca yeşil.
-- [ ] AC-14 (zorunlu) — DL-2b Compact Details (O-6 kabul, sahip, 2026-12-28): `Details.cshtml:37`, `:79`, `:87`, `:129` başlıkları `mb-1` alır ve AC-12'deki dört anahtarla `p.card-section-desc` gelir; yeni anahtar eklenmez.
+- [ ] AC-14 (zorunlu) — DL-2b Compact Details (O-6 kabul, sahip, 2026-12-28): `Details.cshtml:37`, `:79`, `:87`, `:129` başlıkları `mb-1` alır ve AC-12'deki dört anahtarla `p.card-section-desc` gelir; yeni anahtar eklenmez; `golden-card-descriptions.test.js` bunu üretim `Details.cshtml`'inden okur ve SB-B3 (SB-B1'in Details eşi) onu kırmızı yapar, geri alınca yeşil; kayda geçer.
 - [ ] AC-15 (zorunlu) — DL-2c: `invite-card-decline-tone.test.js` gerçek `shared/diten-invite-card.js`'i yükler; `DitenInviteCard.render` Reddet düğmesine `btn-label-danger`, Kabul düğmesine `btn-label-success` verir ve `btn-label-secondary` hiçbir davet düğmesinde yoktur. Simge ve yorum (O-9 kabul, sahip, 2026-12-28; X-2 izin): `git diff -U0 <taban> <iş> -- frontend/Diten.Web/wwwroot/assets/js/WorkCenterNext/app.js` tam iki satır değiştirir, bunlar `:1838` ve `:1839`'dur; `:1839` `acceptInvite: 'bx-check-circle', declineInvite: 'bx-x-circle',` olur; `:1838` yorumu Owned Objects 4'teki (a)–(c) koşullarını karşılar (ton `accept` / `decline` ile aynı, `acceptInvite` `bx-check-circle` taşır, iki simgenin aynı olduğu söylenmez; `:1831` "the icon carries the tone" sözlüğüyle tutarlı); `:1836`'da `accept: 'bx-check'` tabandakiyle aynıdır.
 - [ ] AC-16 (zorunlu) — DL-2c sabotajı: SB-C1 ve SB-C2 (O-9 kabul) adı geçen durumu kırmızı yapar, geri alınca yeşil; kayda geçer.
 - [ ] AC-17 (zorunlu) — DL-2d: `preview-field-icon-colour.test.js` üretim `backbone-custom.css`'ini okur; `.backbone-preview-field i` kuralının rengi `var(--bs-primary)`; `.backbone-preview-field-overdue i` kuralı dosyada ondan sonra gelir, özgüllüğü ondan düşük değildir ve rengi `var(--bs-danger)`'dır; SB-D1 ve SB-D2 testi kırmızı yapar, geri alınca yeşil.
@@ -915,12 +974,12 @@ Karar: Gateway değişikliği gereksiz; endpoint yok, integration-agent işi yok
 - [ ] AC-21 (zorunlu) — Tarayıcı denemesi (E3): DL-1 için beş Golden sayfası 1440 px ve 375 px genişlikte `en`, `tr`, `ar` dillerinde tabanla yan yana ekran görüntüsüyle aynı görünür; DL-2 için Golden Compact ve Slim listelerinde satır menüsü çizgisi, Compact form ve Details açıklamaları, Slim panel açıklaması (O-5 kabul) ve takvim davet kartında kırmızı Reddet açık ve koyu temada görüntülenir; görüntüler kabul kaydına bağlanır.
 - [ ] AC-22 (zorunlu) — DL-2e, O-7 sahip kararı A (sahip, 2026-12-28; Owned Objects 6). **A (seçildi, uygulanır):** `preview-field-icon-colour.test.js` üretim `backbone-custom.css`'inde seçicisi `.backbone-preview-field` simgesini hedefleyen (`.backbone-preview-field i`, `.backbone-preview-field > i`, `.backbone-preview-field-overdue i` ve `> i`) hiçbir kuralda `background` ya da `background-color` bildirimi olmadığını okur; SB-E0 testi kırmızı yapar, geri alınca yeşil; `:476` `22px` kalır. **B — seçilmedi (O-7 A, sahip, 2026-12-28); aşağıdaki (1)–(6) uygulanmaz, karar kaydı olarak durur:** (1) `:476` `grid-template-columns: 2rem minmax(0, 1fr)`; (2) `.backbone-preview-field > i` kuralı `width: 2rem`, `height: 2rem` ve `background-color: var(--bs-primary-bg-subtle)` taşır (sabit renk kodu yok); (3) `[data-bs-theme=dark] .backbone-preview-field:not(.backbone-preview-field-overdue) > i` kuralı `color: var(--bs-primary-text-emphasis)` taşır; (4) `.backbone-preview-field-overdue > i` kuralı `color: var(--bs-danger-text-emphasis)` ve `background-color: var(--bs-danger-bg-subtle)` taşır ve dosyada `:7626-7628`'den sonra gelir; `:7626-7628` tabandakiyle aynıdır; (5) zemin ve kutu bildirimleri yalnız `> i` seçicilerindedir, soyundan `i` seçicisinde yoktur; d)'nin test dosyası (1)–(5)'i üretim CSS'inden okur ve SB-E1, SB-E2, SB-E3 her biri testi kırmızı yapar, geri alınca yeşil; (6) tarayıcıda (E3) Golden Compact Details, Golden Slim hızlı bakış, Work Center gecikmiş görev, `Tasks/TaskTypes/Details` ve `SupplyChain/Claims` hızlı bakışta, 1440 ve 375 px, `en` ve `ar`, açık ve koyu temada `getComputedStyle` ile okunan simge ve zemin renklerinden hesaplanan simge / zemin oranı dört durumun (açık-normal, açık-gecikmiş, koyu-normal, koyu-gecikmiş) her birinde en az 3:1'dir (beklenen 3,33 / 9,91 / 5,19 / 5,17), `getBoundingClientRect` ile simge kutusu 32×32 px'tir ve kopyalama düğmesi simgesi zeminsizdir; görüntüler ve okunan değerler kabul kaydına bağlanır.
 - [ ] AC-23 (zorunlu) — DL-2f (O-8 kabul, sahip, 2026-12-28; X-7 izin): `backbone-custom.css`'te `.select2-selection--single .select2-selection__rendered` için `display: flex` yalnız `.diten-opt` taşıyan seçime uygulanır (seçicisiz genel kural kalmaz); `select2-single-rendered-scope.test.js` bunu üretim CSS'inden okur ve kapsam kaldırılınca kırmızı olur (SB-F1); tarayıcıda (1) uzun adlı düz bir seçimde metin okun önünde üç noktayla kesilir, (2) değer seçili `allowClear`'lı düz tek seçimli bir kutuda (ör. Golden Slim panel `#slimReferenceType`) temizleme düğmesi tabanla yan yana görüntüde sağda (sağdan sola dilde solda) durur, (3) Görev formundaki kişi seçicisinin iki katmanlı satırı bozulmaz; üçü ekran görüntüsüyle kayda geçer. (2)'nin bugünkü durumu tarayıcıda ölçülmedi; tabandaki görüntü kayda "önce" olarak girer.
-- [ ] AC-24 (zorunlu) — Sahibin göz kontrolü (sahibin koşulu, sahip onayladı; "sahip, 2026-12-28, CT · 4Modul aktarımı"), **her iki dilim için ayrı ayrı** (DL-1 de DL-2 de Golden'a dokunur): dilimin PR'ı birleştirilmeden (merge) önce, AC-1…AC-23'ün o dilime düşen maddeleri yeşilken, sahip o PR'ın baş commit'inde Golden Compact (`Index`, `Details`, `Create`, `Edit`) ve Golden Slim (`Index`, oluştur / düzenle paneli, hızlı bakış) sayfalarının son hâlini kendi gözüyle kontrol eder. Kanıt: sahibin sözü kaynağıyla (kim — "sahip", tarih, kanal, hangi dilim ve baş commit) o dilimin kabul kaydına yazılır. Sahibin sözü yoksa ya da sahip düzeltme isterse PR birleşmez; düzeltme aynı dilimde yapılır ve kontrol yeni baş commit'te yinelenir. Bu adım otomatik denetimlerin (AC-20, AC-21) yerine geçmez.
+- [ ] AC-24 (zorunlu) — Sahibin göz kontrolü (sahibin koşulu, sahip onayladı; "sahip, 2026-12-28, CT · 4Modul aktarımı"), **her iki dilim için ayrı ayrı** (DL-1 de DL-2 de Golden'a dokunur): dilimin PR'ı birleştirilmeden (merge) önce, AC-1…AC-23'ün o dilime düşen maddeleri yeşilken, sahip o PR'ın baş commit'inde Golden Compact (`Index`, `Details`, `Create`, `Edit`) ve Golden Slim (`Index`, oluştur / düzenle paneli, hızlı bakış) sayfalarının son hâlini kendi gözüyle kontrol eder. Sahibin bu son hâli nerede göreceğini (uygulayıcının çalışan uygulaması, ortak bir deneme ortamı ya da AC-21 ekran görüntüleri) ve ortamı kimin hazırlayacağını CT belirler; AC-21 ekran görüntülerinin tek başına yetip yetmediğini de CT belirler ve o dilimin kabul kaydına yazar. Kanıt: sahibin sözü kaynağıyla (kim — "sahip", tarih, kanal, hangi dilim ve baş commit) o dilimin kabul kaydına yazılır. Sahibin sözü yoksa ya da sahip düzeltme isterse PR birleşmez; düzeltme aynı dilimde yapılır ve kontrol yeni baş commit'te yinelenir. Bu adım otomatik denetimlerin (AC-20, AC-21) yerine geçmez.
 
 ## Test Expectations
 
 Taban: işin başladığı main commit'i. Derleme: `dotnet build frontend/Diten.Web` ve `dotnet test frontend/Diten.Web.Tests` (yeni
-`PageHeaderWebTests` dahil); `frontend/Diten.Web` klasöründe `npx vitest run` (yeni test dosyaları dahil). RESX: her yeni anahtar 7 dilde
+`PageHeaderWebTests` dahil); `frontend/Diten.Web` klasöründe `npx vitest run` (yeni test dosyaları dahil). DL-2'de adıyla izlenen var olan test (rev 02.7): `frontend/Diten.Web/tests/time-entry-t2b-admin.test.js` tabana göre yeni kırmızı vermez (AC-7); iki Zaman liste sayfasının gerçek betiğini yükler (`:35` Approvals, `:192` Categories) ama `diten-datatable.js`'i yüklemez ve `renderActions` çıktısını iddia etmez, yani çizgiyi ölçmez, yalnız gerilemeyi izler; çizginin kanıtı DL-2a testinin T-A durumlarıdır (Categories için T-A11). RESX: her yeni anahtar 7 dilde
 (AC-12, AC-13, AC-14). Doğrulayıcı: AC-4. Tarayıcı: AC-18, AC-21, AC-23. Sahibin göz kontrolü: AC-24 (her dilim, birleştirmeden önce). Kiracı yalıtımı ve soft delete: uygulanmaz (veri yok). Sabotaj her zaman
 üretim dosyasına uygulanır, testin kendi kopyasına değil; her sabotaj karalama dalında, itilmeden.
 
@@ -928,8 +987,12 @@ Taban: işin başladığı main commit'i. Derleme: `dotnet build frontend/Diten.
 köküne göreli yazılıdır; komutlar depo kökünden koşulur (`npx vitest run` `frontend/Diten.Web` klasöründen). Python komutlarındaki
 `python3`, Python 3 yorumlayıcısının adıdır; makinede adı farklıysa (ör. `python` ya da `py -3`) aynı argümanlarla o ad kullanılır.
 Kabuk boru hattı (`|`, `wc`, `sed`) gerektiren bir kabul adımı yoktur; sayım gerekiyorsa aracın kendi çıktısı ya da bir Python satırı
-kullanılır. Özet (sha256) gerekirse platformun aracıyla alınır (ör. `git hash-object`, `certutil -hashfile <dosya> SHA256` ya da
-`sha256sum <dosya>`); değer karşılaştırılır, araç adı değil.
+kullanılır. Paket özeti (sha256) commit'teki blob baytlarından alınır, çalışma kopyasındaki dosyadan değil (Windows'ta
+`core.autocrlf=true` çalışma kopyasını CRLF yapabilir); `scripts/pack_approval.py:207` de `git cat-file blob` ile LF baytlarını özetler.
+Örnek: `python3 -c "import hashlib,subprocess;print(hashlib.sha256(subprocess.check_output(['git','cat-file','blob','<commit>:<yol>'])).hexdigest())"`.
+`git hash-object` ve `git rev-parse <commit>:<yol>` sha256 vermez, git blob kimliğini (SHA-1) verir; yalnız "aynı blob" denetiminde
+(AC-3, AC-11, AC-19) iki commit'teki kimlikler karşılaştırılarak kullanılır. Ölçüm kaydı komutları POSIX kabuğu ya da PowerShell içindir
+(Git Bash önerilir); cmd'de tırnaklar farklıdır.
 
 **DL-1 — `PageHeaderWebTests` durumları** (Razor motoruyla gerçek çizim, `TabCardWebTests` ve `ListShellRenderEqualityTests` düzeni):
 
@@ -959,6 +1022,7 @@ yükleme yöntemi):
 | T-A8 | `Inventory/Locations/index.js:128-137` biçimi, gerçekte görünebilen dizi (yönetim izni, durum `Active`, tür `Bin` değil, stok izni var): edit birincil; menü addChild, deactivate, archive(kırmızı), locationHistory, viewStock | `hr` yok |
 | T-A9 | `Platform/Tenants/index.js:664-702` biçimi (suspend ile delete birlikte görünmez, `:658-662`): (a) askıdaki kiracı, reactivate görünür (`Suspended`): quickView birincil, menü edit, delete(kırmızı), reactivate; (b) kurulum aşamasındaki (`Provisioning`) ya da kapatılmış (`Deactivated`) kiracı, suspend ve reactivate görünmez: menü edit, delete(kırmızı) | (a) `hr` yok; (b) `hr` 1, delete'in önünde |
 | T-A10 | view, edit, cancel — cancel menü öğesinde yalnız `buttonClass: 'text-danger'` taşır (`Tenants/details.js:1016` biçimi), en altta ve üstünde menü öğesi var | `hr` yok |
+| T-A11 | `TimeEntry/Categories/index.js:185` biçimi (zorunlu, rev 02.7): quickView birincil; menü edit, toggleActive (`className` `:190`: etkinse `text-danger`, değilse `text-success`): (a) etkin kategori: edit, deactivate(kırmızı); (b) pasif kategori: edit, activate (`text-success`) | (a) `hr` 1, deactivate'in önünde; (b) `hr` yok |
 
 **DL-2b…f durumları:** `golden-card-descriptions.test.js` dört kart için başlık `mb-1` + hemen ardından `p.card-section-desc` + anahtarın
 7 resx'te varlığı ve İngilizce dışı farkı; Slim panel için aynı (O-5 kabul); Compact Details için başlık `mb-1` + açıklama (O-6 kabul). `invite-card-decline-tone.test.js` gerçek
@@ -976,12 +1040,13 @@ zemini, koyu tema satırı ve gecikmiş `> i` kuralı; AC-22) seçilmedi (O-7 A,
 | SB-H3 | Golden Compact `Index.cshtml`'de model kurulumu `Localizer["PageDescription"]` olmadan (sabit metinle) yazılır | AC-4 doğrulayıcı (`Missing PageDescription …`) ve T-H8 |
 | SB-H4 | Tek değişiklik: boş ya da yalnız boşluk `Title` için istisna atan tek ifade silinir. Koşul (Validation Rules): denetim parçada ya da modelde tek yerdedir; uygulama bunu sağlamıyorsa sabotaj geçersizdir ve kod düzeltilir | T-H5 |
 | SB-H5 | Tek değişiklik: `PageHeaderAction`'da `Href` / `SubmitFormId` tekliği için istisna atan tek ifade (iki dolu ve iki boş durumunu birlikte yakalayan) silinir. Koşul (Validation Rules): denetim parçada ya da modelde tek yerdedir; uygulama bunu sağlamıyorsa sabotaj geçersizdir ve kod düzeltilir | T-H6 (iki dolu ve iki boş durumunun ikisi) |
-| SB-A1 | `renderActions`'ta çizgi ekleme satırı kaldırılır | T-A1, T-A2, T-A5, T-A6, T-A9 (b) |
-| SB-A2 | Tek değişiklik: en sondaki ardışık tehlikeli grubu bulan adım kaldırılır ve kural her tehlikeli menü öğesine ayrı ayrı uygulanır — üstünde en az bir tehlikesiz menü öğesi olan her tehlikeli öğenin önüne bir çizgi | T-A5 (iki çizgi), T-A8 (archive önünde çizgi), T-A9 (a) (delete önünde çizgi); öteki T-A durumları yeşil kalır: T-A7'de reject menünün başındadır, üstünde tehlikesiz öğe yok; T-A4'te delete'in üstündeki tek öğe tehlikelidir |
+| SB-A1 | `renderActions`'ta çizgi ekleme satırı kaldırılır | T-A1, T-A2, T-A5, T-A6, T-A9 (b), T-A11 (a) |
+| SB-A2 | Tek değişiklik: en sondaki ardışık tehlikeli grubu bulan adım kaldırılır ve kural her tehlikeli menü öğesine ayrı ayrı uygulanır — üstünde en az bir tehlikesiz menü öğesi olan her tehlikeli öğenin önüne bir çizgi | T-A5 (iki çizgi), T-A8 (archive önünde çizgi), T-A9 (a) (delete önünde çizgi); öteki T-A durumları yeşil kalır: T-A7'de reject menünün başındadır, üstünde tehlikesiz öğe yok; T-A4'te delete'in üstündeki tek öğe tehlikelidir; T-A11 (a)'da deactivate'in üstündeki edit tehlikesizdir, çizgi doğru yerde kalır, (b)'de tehlikeli öğe yok |
 | SB-A3 | "üstünde en az bir menü öğesi" denetimi kaldırılır | T-A3, T-A4 |
 | SB-A4 (isteğe bağlı) | Tehlike tanımı `buttonClass` içindeki `text-danger`'ı da sayar | T-A10 |
 | SB-B1 | Golden Compact `_Form.cshtml`'de bir kartın `p.card-section-desc` satırı silinir ya da o kartın başlığı `mb-4`'e döner (iki ayrı koşu) | `golden-card-descriptions.test.js` o kartın durumu |
 | SB-B2 | Compact resx'lerinden birinde (ör. `GoldenReferenceCompactIndex.fr.resx`) bir `Card…Description` değeri İngilizce değerle aynı yapılır | `golden-card-descriptions.test.js` dil farkı durumu |
+| SB-B3 | SB-B1'in Details eşi: Golden Compact `Details.cshtml`'de bir kartın `p.card-section-desc` satırı silinir ya da o kartın başlığı `mb-1`'den tabandaki `mb-4` / `mb-3`'e döner (iki ayrı koşu) | `golden-card-descriptions.test.js` Compact Details o kartın durumu (AC-14) |
 | SB-C1 | `diten-invite-card.js:86` yeniden `'secondary'` | `invite-card-decline-tone.test.js` Reddet durumu |
 | SB-C2 | (O-9 kabul) `app.js:1839` yeniden `'bx-check'` | aynı dosyanın simge durumu |
 | SB-D1 | `.backbone-preview-field-overdue i` kuralı `:481`'in üstüne taşınır | `preview-field-icon-colour.test.js` sıra durumu |
@@ -1014,12 +1079,12 @@ Uygulanmaz: yeni sayfa yok; Golden sayfalarının yardım metinleri değişmez. 
 - [ ] Açık sahip kararı yok: O-1, O-2, O-4…O-9 sahip kararıyla kapandı ("Sahip kararları (2026-12-28)", sahibin sözü ve kaynağıyla); O-3, O-10 ve O-11 CT kararıyla kapalı ("Kapanan kararlar")
 - [ ] O-7 A (sahip, 2026-12-28); Toplantı zemininin kaynağı kayıtlı: Toplantı kulesinin taslak çizimi, üründe yok (kule beyanı; CT · 4Modul yanıtı, CT · Destek aracılığıyla, 2026-12-27; Owned Objects 6); Toplantı ayrıntısı bugün bu satır simgelerini kullanmıyor; DL-2 tabanında `.backbone-preview-field` simgesinde zemin olmadığı yeniden ölçüldü
 - [ ] Bu baytların bağımsız incelemesi UYGUN, açık ENGEL yok; onay satırı aynı baytlara bağlı (yazar hesabı ortak hesap ise onay satırını ikinci onaylayan yazar)
-- [ ] Sıra (Dependencies, CT kararı O-10) DL-2 dağıtımından önce uygulandı: FU36 DL-1 birleşti ya da 2026-12-30'a kadar FU36 onay satırı gelmedi; aynı anda tek yazar kuralı korunur (FU36 onay satırı geldi ve FU36 DL-1 birleşmediyse DL-2 bekler); MOD-0286-FU02 DL-1 ve Toplantı açılış süzgecinin durumu, `diten-datatable.js`, `backbone-custom.css` ve `_Form.cshtml` satır numaraları işin tabanında yeniden ölçüldü
+- [ ] Sıra (Dependencies, CT kararı O-10; Zaman durum rozeti rev 02.7 eki) DL-2 dağıtımından önce uygulandı: FU36 DL-1 birleşti ya da 2026-12-30'a kadar FU36 onay satırı gelmedi; aynı anda tek yazar kuralı korunur (FU36 onay satırı geldi ve FU36 DL-1 birleşmediyse DL-2 bekler). **CT'nin adımı:** FU36 DL-1, MOD-0286-FU02 DL-1, Toplantı açılış süzgeci ve Zaman durum rozetinin durumunu CT ölçer (kaynaklar yerel dallarda; Implementation Notes "Ölçüm yöntemi", F-6). **Uygulayıcının adımı:** `diten-datatable.js`, `backbone-custom.css` ve `_Form.cshtml` satır numaraları işin tabanında yeniden ölçüldü
 - [ ] Teslim adımı yazılı: sahibin göz kontrolü (AC-24) her iki dilimin kabul kaydında, birleştirmeden önce
 
 **Teslim kontrol listesi (Definition of Done), her dilim için ayrı ayrı (DL-1 ve DL-2):**
 
-- [ ] O dilime düşen zorunlu AC'ler (AC-1…AC-23) kanıtıyla kabul kaydında; sabotajlar kayıtlı
+- [ ] O dilime düşen zorunlu AC'ler kanıtıyla kabul kaydında (eşleme Acceptance Criteria başında: DL-1 AC-1…AC-8, AC-19…AC-21, AC-24; DL-2 AC-4, AC-5, AC-7, AC-8, AC-9…AC-24); sabotajlar kayıtlı
 - [ ] PR yalnız Repo Scope'ta o dilime yazılı dosyaları değiştirir (AC-19); CI yeşil (AC-20)
 - [ ] Sahibin göz kontrolü (AC-24): PR birleştirilmeden önce sahip, baş commit'te Golden Compact ve Golden Slim'in son hâlini kendi gözüyle kontrol etti; sahibin sözü kaynağıyla (kim, tarih, kanal, dilim, baş commit) kabul kaydında
 - [ ] Ancak bundan sonra PR birleştirilir
@@ -1031,14 +1096,18 @@ Satır menüsü sayımı rev 02.3'te yeniden yapıldı: çağrılar `DitenDataTa
 argüman bir JS sözcük çözümleyicisiyle okunur (yorum, dize, şablon, düzenli ifade ayrılır), öğe görünürlüğü ve kırmızılığı birleşimleriyle
 sayılır, çözümleyicinin kapatamadığı çağrılar elle okunur (Owned Objects 2). Derleme, test, tarayıcı ve servis koşusu yapılmadı.
 
+**Yalnız yerel dallardaki kaynaklar (F-6).** `21c74fab5`, `e5fbd4c3d`, `0edfc9cf2`, `3bef3ccc7` ve `49b26c8fe` yalnız yerel dallardadır
+(ölçüm: bu klonda `git branch -r --contains` boş, `origin/main`'in atası değil). Uygulayıcı bu kaynaklara gerek duymaz, içerik pakette
+özetli; FU02 ve FU36 durumunu CT ölçer.
+
 **CT ölçümünden sapan ya da düzeltilen noktalar.**
 
 1. `renderActions` etkisi: CT "71 çağrının 22'si". Ölçülen (rev 02.3, Owned Objects 2): 187 çağrı / 182 dosya (kesin); kırmızı işlemi
    olan 103 çağrı / 102 dosya (32 kesin + 71 kestirim); en az bir durumda çizgi alabilen 24 kesin + 55 kestirim, yaklaşık 79. CT'nin iki
    sayısı şu yöntemle yeniden üretilir; CT'nin bu yöntemi kullandığı kanıtlanamaz. 71 = `git grep -cE 'renderActions\(\[' --
    frontend/Diten.Web/wwwroot` satırlarının toplamı (69 dosya): yalnız aynı satırda `[` açan ve `?.` kullanmayan çağrıları bulur; 187'den
-   aynı satırda `[` açmayan 7 kodda yazılı çağrıyı ve 109 çalışırken kurulan çağrıyı kaçırır (iki Warehouse çağrısı `[` açtığı için 71'in
-   içindedir). 22 = bu 71 içinde son öğesi kırmızı olan ve en az 2 öğeli diziler; yöntem kırmızının üstünde menü öğesi olup olmadığına
+   aynı satırda `[` açmayan 7 kodda yazılı çağrıyı ve 109 çalışırken kurulan çağrıyı kaçırır (üç Warehouse çağrısı, yani iki yaymalı çağrı
+   ve rev 02.7'de taşınan `Warehouse/PickTasks/index.js:166`, `[` açtığı için 71'in içindedir; 68 kodda yazılı + 3 çalışırken kurulan). 22 = bu 71 içinde son öğesi kırmızı olan ve en az 2 öğeli diziler; yöntem kırmızının üstünde menü öğesi olup olmadığına
    bakmaz: 22'nin 6'sında menü tek öğedir (ilk öğe birincil düğmedir, kırmızı menüdeki tek öğe), paket kuralıyla 22'nin 16'sı çizgi alır.
 2. Golden Compact `Details.cshtml:13-19` başlık bloğunun tamamı değil: blok `:11-31` (`h5` `:13`, konum satırı `:14-21`, düğmeler `:23-30`).
    `Index.cshtml:34` ve Slim `Index.cshtml:34` (`h5`) tuttu; bloklar `:33-36`.
@@ -1071,7 +1140,8 @@ sayılır, çözümleyicinin kapatamadığı çağrılar elle okunur (Owned Obje
     başa eklenir; 119 betik dosyası `allowClear` geçirir (Owned Objects 7). Düğmenin `:7600` altındaki konumu tarayıcıda ölçülmedi.
 13. **`diten-datatable.js`'e yazan kardeş taslak:** MOD-0286-FU02 (rev 05.3, `status: draft`, yerel dal) DL-1'de `createViewState`'e
     yazar; rev 01 yazar sırasında yoktu. Sırası CT kararı O-10 ile kesinleşti (Dependencies): FU04 DL-2'den sonra, Toplantı açılış
-    süzgeciyle hangisi önce hazırsa. FU04 DL-2'nin kendi kapısı: FU36 DL-1 birleşti ya da 2026-12-30'a kadar FU36 onay satırı gelmedi;
+    süzgeci ve Zaman durum rozetiyle (rev 02.7; Zaman FU04 DL-2'den sonra kesin, `renderStatusBadge` `:68-72`) hangisi önce hazırsa.
+    FU04 DL-2'nin kendi kapısı: FU36 DL-1 birleşti ya da 2026-12-30'a kadar FU36 onay satırı gelmedi;
     aynı anda tek yazar. Ayrıca X-4'teki sahiplik dayanağı (FU02 K-2) o taslağın CT kararıdır.
 
 **Plan hizalaması.** Plan satırı bu pakete verilmedi (plan dosyası depoda değil): `plan kimliği yok`, `plan satırı yok`. DL-1 "çekirdek
@@ -1136,7 +1206,7 @@ sözüyle dolar. X-1…X-7 izinleri sahip kararlarıyla aynı soruda verildi ("s
 | X-1 | Golden dosyaları (`Views/DevEnablement/GoldenReference{Compact,Slim}/**`, iki resx klasörü) | developer-enablement (`domain-config.md:17-21`; DEV-0001 künyesi `owner: developer-enablement`, DEV-0000 `owner: ai-orchestrator`) | DL-1 başlıklar; DL-2b açıklamalar | İzin verildi (sahip, 2026-12-28; "sahip, 2026-12-28, CT · 4Modul aktarımı") |
 | X-2 | Work Center `WorkCenterNext/app.js:1838` ve `:1839` (`:1836` değişmez) | MOD-0024 (WC1B künyesi `owner: platform-team`, `MOD-0024-WC1B-frontend-wiring-module-manifest.md:14`) | Davet kabul simgesi (`acceptInvite`, `:1839`) ve onu anlatan yorum (`:1838`), iki satır | İzin verildi (sahip, 2026-12-28; "sahip, 2026-12-28, CT · 4Modul aktarımı"); O-9 kabul edildiği için etkin; yalnız `:1838` ve `:1839` |
 | X-3 | Davet kartı `shared/diten-invite-card.js:86` (betik üç görünümde yüklenir: CRM ziyaret, Toplantı, Work Center; kartı çizenler yalnız Toplantı takvimi ve Work Center) | MOD-0357 Toplantı (management-governance; künye `MOD-0357-management-review-cadence.md:11`, değer yazılmadı) ve MOD-0024 Work Center | Reddet rengi | İzin verildi (sahip, 2026-12-28; "sahip, 2026-12-28, CT · 4Modul aktarımı") |
-| X-4 | Paylaşılan liste bileşeni `diten-datatable.js` | MOD-0286 sahibi (K3). Dayanak: MOD-0286-FU02'nin K-2'si ("liste bileşeni MOD-0286 sayfa deseni kapsamında"); K-2 bir CT kararıdır ve onaylanmamış taslak pakette durur (FU02 rev 05.3, `status: draft`, yerel dal `49b26c8fe`, main'de değil); FU02 değişir ya da onaylanmazsa bu dayanak yeniden sorulur; etkilenen ekranlar: kesin 24 çağrı 11 üst klasörde (CRM, DevEnablement, MasterData, Organization, PPM, Platform, Procurement, Tasks, TimeEntry, Warehouse, WorkingCalendar), kestirimle yaklaşık 79 çağrı 17 üst klasörde (Owned Objects 2) | Satır menüsü çizgisi | İzin verildi (sahip, 2026-12-28; "sahip, 2026-12-28, CT · 4Modul aktarımı"); O-2 ile aynı soruda |
+| X-4 | Paylaşılan liste bileşeni `diten-datatable.js` | MOD-0286 sahibi (K3). Dayanak: MOD-0286-FU02'nin K-2'si ("liste bileşeni MOD-0286 sayfa deseni kapsamında"); K-2 bir CT kararıdır ve onaylanmamış taslak pakette durur (FU02 rev 05.3, `status: draft`, yerel dal `49b26c8fe`, main'de değil); FU02 değişir ya da onaylanmazsa bu dayanak yeniden sorulur; etkilenen ekranlar: kesin 24 çağrı 11 üst klasörde (CRM, DevEnablement, MasterData, Organization, PPM, Platform, Procurement, Tasks, TimeEntry, Warehouse, WorkingCalendar), kestirimle yaklaşık 79 çağrı 17 üst klasörde (Owned Objects 2). TimeEntry'nin sahibi Zaman alanıdır (MOD-0280-FU01): `TimeEntry/Categories/index.js:185` çizgi alabilir, `TimeEntry/Approvals/index.js:150` almaz; sayfa dosyaları değişmez, ayrı satır gerekmez (Owned Objects 2 "Zaman alanı") | Satır menüsü çizgisi | İzin verildi (sahip, 2026-12-28; "sahip, 2026-12-28, CT · 4Modul aktarımı"); O-2 ile aynı soruda |
 | X-5 | Paylaşılan stil `backbone-custom.css:482` (yalnız A hâli; B'nin `:474-486`, koyu tema satırı ve `:7626-7628`'in ardına kural seçilmedi (O-7 A, sahip, 2026-12-28), kapsam dışı) | MOD-0286 sahibi (K3); etkilenen 17 üst klasör (Owned Objects 5). Toplantı (MOD-0357) için satır gerekmez: Toplantı ayrıntısı bugün bu satır simgelerini kullanmıyor; zeminli görünüm yalnız Toplantı kulesinin taslak çiziminde (kule beyanı), üründe yok. Toplantı ileride aynı ortak stili kullanacak; O-7 A seçildiği için Toplantı kulesi taslak çizimini A'ya uydurur. FU04 Toplantı dosyalarına dokunmaz | Ayrıntı alanı simge rengi (zemin yok, O-7 A) | İzin verildi (sahip, 2026-12-28; "sahip, 2026-12-28, CT · 4Modul aktarımı"); yalnız A hâli: `backbone-custom.css:482`; `:474-486` ve `:7626-7628` kapsam dışı |
 | X-6 | İki başka modül testinde üç iddia satırı: `tests/tasks-form-golden-alignment.test.js:70` ve `:89` (Görev formu, MOD-0024), `tests/wcn-detail-last-four.test.js:81` (Work Center, MOD-0024); `:82` değişmez | MOD-0024 | Yalnız Golden metnini okuyan üç satır, parçayı da okuyacak (Repo Scope DL-1); CT kararı O-3 ile parça `<nav aria-label="breadcrumb">`'ı harfi harfine taşıdığından `:70` ve `:81`'in aradığı dizi anlamıyla korunur | İzin verildi (sahip, 2026-12-28; "sahip, 2026-12-28, CT · 4Modul aktarımı"); DL-1 birleşebilir |
 | X-7 | Paylaşılan stil `backbone-custom.css:7600` (MOD-0024 kişi / pozisyon seçicisi bloğu `:7514-7600`) | MOD-0024 ve MOD-0286 sahibi (K3) | Tek seçimli Select2'de `display: flex` kapsamı | İzin verildi (sahip, 2026-12-28; "sahip, 2026-12-28, CT · 4Modul aktarımı"); O-8 kabul edildiği için etkin |
@@ -1150,11 +1220,11 @@ tarih biçimi kapsam dışı.
 | # | Karar | Kim | Karar metni |
 |---|---|---|---|
 | O-3 | Konum satırının `aria-label`'ı | CT · Destek, 2026-12-27 (CT kararı; teknik karardır, sahibe sorulmaz) | `aria-label="breadcrumb"` DL-1'de aynen kalır (görünüm eşitliği; 264 görünüm satırıyla aynı; X-6'daki iddialar anlamını korur). Yerelleştirme izleme maddesidir (FU04-T5). Bağlı yerler: Owned Objects 1, Localization, AC-1, T-H7, X-6 |
-| O-10 | `diten-datatable.js` yazar sırası | CT · Destek, 2026-12-27 (CT kararı) | MOD-0018-FU36 DL-1 -> MOD-0286-FU04 DL-2 -> sonra MOD-0286-FU02 DL-1 ve Toplantı açılış süzgeci, hangisi önce hazırsa. Aynı anda tek yazar; arkadaki, öndekinin birleşmesinden sonra main'i alır ve çakışmayı kendi çözer. FU36 satırı 2026-12-30'a kadar gelmezse FU04 DL-2 öne geçer. FU02 DL-1 bugün iki alan izni bekliyor, erken hazır olmaz. FU04 DL-2 kapısı: FU36 DL-1 birleşti ya da 2026-12-30'a kadar FU36 onay satırı gelmedi; aynı anda tek yazar kuralı korunur (Dependencies, Failure Path, Ready-for-dev, Implementation Notes 13) |
+| O-10 | `diten-datatable.js` yazar sırası | CT · Destek, 2026-12-27 (CT kararı) | MOD-0018-FU36 DL-1 -> MOD-0286-FU04 DL-2 -> sonra MOD-0286-FU02 DL-1 ve Toplantı açılış süzgeci, hangisi önce hazırsa. Aynı anda tek yazar; arkadaki, öndekinin birleşmesinden sonra main'i alır ve çakışmayı kendi çözer. FU36 satırı 2026-12-30'a kadar gelmezse FU04 DL-2 öne geçer. FU02 DL-1 bugün iki alan izni bekliyor, erken hazır olmaz. FU04 DL-2 kapısı: FU36 DL-1 birleşti ya da 2026-12-30'a kadar FU36 onay satırı gelmedi; aynı anda tek yazar kuralı korunur (Dependencies, Failure Path, Ready-for-dev, Implementation Notes 13). rev 02.7 eki (CT kararı değil; kaynak: "Zaman kulesinin ölçümü, CT · 4Modul aracılığıyla, CT · Destek aktarımı, 2026-12-28"): Zaman durum rozeti (`renderStatusBadge`, `:68-72`) FU04 DL-2'den sonra kesin, FU02 DL-1 ve Toplantı açılış süzgeciyle hangisi önce hazırsa; aynı anda tek yazar |
 | O-11 | Kimlik numarası: neden FU04 | CT · Destek, 2026-12-27 (CT kararı) | FU03 numarası ayrı bir aday dilim (onay penceresi odağı) için ayrıldı, sahip kararı bekliyor; bu paket bilerek FU04. (Implementation Notes 11) |
 
 **Sahip kararları (2026-12-28).** Kaynak: "sahip, 2026-12-28, CT · 4Modul aktarımı" (CT · Destek iletisi; 4Modul defteri madde 591, sesli yazım). Sahip
-sözleri aynen; "Öneri" sütunu karar öncesi metindir.
+sözleri aynen; O-7 hücresi özettir (sahibin aynen sözü pakette yok, F-5); "Öneri" sütunu karar öncesi metindir.
 
 | # | Karar | Kim | Öneri (karar öncesi; sahip kararı değil) | Sahip kararı | Sonuç |
 |---|---|---|---|---|---|
@@ -1163,6 +1233,6 @@ sözleri aynen; "Öneri" sütunu karar öncesi metindir.
 | O-4 | BL-681'in öne alınması (kayıttaki tetikleyici 10 Ocak 2027 sonrası) | Sahip | Yazar önerisi: DL-2'de yapılsın (tek satır CSS, test ve tarayıcı denemesiyle) | "Tam okey", "Okey" — kabul | Kapandı. BL-681 DL-2d'de öne alınır (Owned Objects 5, AC-17, AC-18) |
 | O-5 | Slim panel açıklaması (çizim, Owned Objects 3) ve dört Compact açıklamasının metni | Sahip (metin için ikinci onaylayan da olabilir) | Yazar önerisi: çizimdeki yer ve Owned Objects 3'teki metinler | "Tamam, okey" — kabul | Kapandı. Slim panel çizimi ve Owned Objects 3 en / tr metinleri kesin; AC-12, AC-13 zorunlu |
 | O-6 | Compact Details kart açıklamaları (AC-14) | Sahip | Yazar önerisi: aynı dört anahtarla evet | "Tamam, okey" — kabul | Kapandı. Compact Details kart açıklamaları DL-2b'de; AC-14 zorunlu |
-| O-7 | Ayrıntı satırı simgesi. A: her yerde yalnız mavi simge, Toplantı dahil; B: her yerde zeminli, renkler okunur hâle getirilerek (çizim, renk / oran tabloları, hiza ve ek saat Owned Objects 6) | Sahip | CT ve 4Modul önerisi: A (öneri, sahip kararı değil; yazar önerisi de A). Gerekçe: +0,25 saat; dört durumda simge / kart 3,38–4,05:1. Toplantı ayrıntısı bugün bu satır simgelerini kullanmıyor; zeminli görünüm yalnız Toplantı kulesinin taslak çiziminde (kule beyanı), üründe yok. Toplantı ileride aynı ortak stili kullanacak; O-7 A seçildiği için Toplantı kulesi taslak çizimini A'ya uydurur. FU04 Toplantı dosyalarına dokunmaz. B +4–5 saat (dört durumda simge / zemin 3,33–9,91:1; sütun 32 px, 547 alanda etiket ve değer kayar) | A — her yerde yalnız mavi simge, Toplantı dahil; B seçilmedi (O-7 A, sahip, 2026-12-28) | Kapandı. AC-22 A kısmıyla zorunlu, SB-E0 uygulanır; B'nin CSS'i, AC-22 B kısmı, SB-E1…SB-E3, Repo Scope e B kısmı ve +4–5 saat uygulanmaz (silinmedi, işaretli). DL-2 tahmini 8,25–11,25 saat. X-5 yalnız `:482` |
+| O-7 | Ayrıntı satırı simgesi. A: her yerde yalnız mavi simge, Toplantı dahil; B: her yerde zeminli, renkler okunur hâle getirilerek (çizim, renk / oran tabloları, hiza ve ek saat Owned Objects 6) | Sahip | CT ve 4Modul önerisi: A (öneri, sahip kararı değil; yazar önerisi de A). Gerekçe: +0,25 saat; dört durumda simge / kart 3,38–4,05:1. Toplantı ayrıntısı bugün bu satır simgelerini kullanmıyor; zeminli görünüm yalnız Toplantı kulesinin taslak çiziminde (kule beyanı), üründe yok. Toplantı ileride aynı ortak stili kullanacak; O-7 A seçildiği için Toplantı kulesi taslak çizimini A'ya uydurur. FU04 Toplantı dosyalarına dokunmaz. B +4–5 saat (dört durumda simge / zemin 3,33–9,91:1; sütun 32 px, 547 alanda etiket ve değer kayar) | (özet) A — her yerde yalnız mavi simge, Toplantı dahil; B seçilmedi (O-7 A, sahip, 2026-12-28); sahibin aynen sözü pakette yok | Kapandı. AC-22 A kısmıyla zorunlu, SB-E0 uygulanır; B'nin CSS'i, AC-22 B kısmı, SB-E1…SB-E3, Repo Scope e B kısmı ve +4–5 saat uygulanmaz (silinmedi, işaretli). DL-2 tahmini 8,25–11,25 saat. X-5 yalnız `:482` |
 | O-8 | Açılır kutuda uzun ad ve `allowClear`'lı düz kutuda temizleme düğmesinin yeri: `:7600` kuralının `.diten-opt` taşıyan seçime daraltılması | Sahip (ve X-7) | Yazar önerisi: DL-2'de, +1–1,5 saat; etki uzun adla sınırlı değil, 119 betik dosyası `allowClear` geçirir (tarayıcıda ölçülmedi, AC-23 (2)) | "Tamam, okey" — kabul | Kapandı. `:7600` daraltması DL-2f'de; AC-23 zorunlu; X-7 etkin; FU04-T9 kapandı |
 | O-9 | Work Center davet kabul simgesi `bx-check` -> `bx-check-circle` (`WorkCenterNext/app.js:1839`, `acceptInvite`) ve `:1838` yorumunun `:1831` sözlüğüyle tutarlı güncellenmesi (Owned Objects 4 (a)–(c)); `:1836` (`accept`) değişmez | Sahip (ve X-2) | CT önerisi (CT · Destek, 2026-12-27). Kaynak: CT · 4Modul'ün 2026-12-27 tarihli "Toplantı liste ve Oluştur gezisi" iletisinin 4. maddesi; istek BL-688'e ek ölçüm olarak geldi (Toplantı'da Kabul Et `bx-check-circle`, Work Center davetinde `bx-check`); ardından aynı kaynak "ikonda yalnız :1839 (acceptInvite) değişsin, :1836'ya dokunma" dedi. Bu bir kule kaynağıdır; sahibin kendi sözü kayıtlı değil. BL-688 "Ne" satırı (`21c74fab5:…product-backlog.md:11204`) simgeyi anmaz | "Okey", `:1838` yorumu dahil — kabul | Kapandı. `WorkCenterNext/app.js:1838` ve `:1839` DL-2c'de, `:1836` değişmez; AC-15 simge ve yorum kısmı, SB-C2 uygulanır; X-2 etkin |
