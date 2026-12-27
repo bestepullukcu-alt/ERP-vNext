@@ -10,12 +10,12 @@ frontend: frontend/Diten.Web
 shell: tenant
 golden_reference: none
 entity_base: EntityBase
-status: draft
+status: ready-for-dev
 runtime_code_allowed: false
 owner: module-pack-author
 branch: feature/crm/mod-0162-fu06-field-rep-content-file-access
 started: 2026-12-07
-target: TBD (sahip onayı + CT-APR-02 bağımsız inceleme + ready-for-dev geçişi sonrası)
+target: TBD (bu sürümün CT-APR-02 incelemesi + CT-APR-01 onay satırı + sahibin kod izni sonrası)
 form_field_count: 25
 predecessor: MOD-0162-FU02 (KnowledgeContent, FileRef, katalog sorgusu, crm.knowledge.read) · MOD-0162-FU04 / WP-KP-2 / WP-KP-3 (KnowledgePath MLR turu ve yayın) · WP-VW-W6 PLT-W6-DOC (Platform iç anahtarlı uç emsali)
 consumers: mobil saha uygulamaları (iOS / Android — katalog, "Doktora göster", eğitim kataloğu) · CRM Admin → Knowledge (Web, içerik formu ve ayrıntı sayfası)
@@ -30,9 +30,8 @@ dependencies:
 
 # MOD-0162-FU06 — Saha temsilcisinin içerik dosyasına erişimi
 
-> **⛔ TASLAK — KOD YETKİSİ YOKTUR (`runtime_code_allowed: false`).**
-> Bu paket bir planlama + hazırlık belgesidir. `ready-for-dev` geçişi ve kod izni AYRI sahip kararıdır; önce CT-APR-02
-> bağımsız inceleme, sonra CT-APR-01 onay satırı gerekir. `@orchestrator` bu paketle kod yazamaz.
+> **`ready-for-dev` — onay satırı bekler; tek başına kod izni vermez.** Sıra: bu sürümün CT-APR-02 incelemesi → aynı SHA'ya
+> CT-APR-01 onay satırı → sahibin ayrı kod izni → kod. `runtime_code_allowed: false` bunu söyler; onaydan sonra künye değişmez.
 >
 > **Ne getirir (FU06-K1 — tek paket, dört istek; FU06-K7 ile beşinci parça):**
 > 1. **DOC-2** — temsilci içerik dosyasını CRM üzerinden açar: `GET api/crm/knowledge/contents/{contentId}/file` (bilgi) ve
@@ -75,6 +74,9 @@ dependencies:
 >
 > **Revizyon (2026-12-26, üçüncü):** inceleme e1d9b91d F-21…F-24 işlendi (§18.4). F-24 için K-FU06-27 (a)
 > **sahip kararı, 2026-12-26** (§19.5). Ölçüm tabanı aynı (`origin/main` 5f2784028).
+>
+> **Revizyon (2026-12-28, ikinci):** künye `ready-for-dev` oldu (sahip kararı, Beste: «geçir»). Kural, alan, dilim ve ölçüt
+> değişmedi. Önceki sürümün incelemesi UYGUN'dur (`docs/records/reviews/MOD-0162-FU06/2026-12-28-ab1bc4cd.md`).
 >
 > **Revizyon (2026-12-28):** inceleme 869ca598 F-29…F-31 işlendi (§18.6). Yeni sahip kararı yok.
 >
@@ -1071,7 +1073,7 @@ Node 16'da vitest koşmazsa nedeni yazılır), build 0 hata, mimari testler (tab
   - **Yazar:** "kontrol edilecek" her içerikte bağlı belgenin ya da adresin MLR'ye giden olduğunu doğrular; doğruysa K-FU06-21 kaydını yapar. Yanlışsa aynı kayıtta "Doktora gösterilebilir = Hayır" seçer ya da belgeyi / adresi düzeltir (ikisinde de `mlr` düşer) ve yeni MLR başlatır. "Hayır" seçilen içerikte yeni MLR yayımlanınca yazar seçimi **Otomatik** yapar: `no` MLR'yi geçersiz kılar, dosya değişince de düşmez ve her Update'te korunur (K-FU06-4, K-FU06-25, F-11), yani bu adım atlanırsa onaylı içerik gösterilemez kalır. "Hayır" seçilen satırları ve Otomatik'e dönüşü CRM ekibi izler (F-17). Sistem eski belgeyi saklamadığı için bu kontrol yazarın beyanıdır.
   - **Pencere (F-9, F-16):** sabitsiz GUID `FileRef`'li içerik ilk kayda kadar `none`'dur, ama kural 2 yüzünden **her** başarılı kayıt — yalnız başlık değişse bile — onu sabitler ve `mlr` yapabilir. Bu yüzden dağıtımdan sonra "kontrol edilecek" listesindeki bir içerik, sonucu kayda geçmeden kaydedilmez; CRM ekibi listeyi yazarlara iletirken bunu bildirir (süreç kuralı, kod engeli yok). `Url` ile bağlı ya da dosyasız eski içerik dağıtım anından itibaren `mlr` görünür; yanlış bulunanlar bu yüzden dağıtımdan sonra **ilk** düzeltilir.
   - **Canlı CFG sonra (F-16):** `CrmUser`'a `crm.knowledge.read` veren canlı CFG adımı (§19) AC-41 bittikten sonra yapılır; temsilci yanlış içeriği düzeltmeden önce `mlr` olarak görmesin.
-- [ ] Platform dilimi (DL-1) için XMC-001 onayı Beste'den (FU06-K6) kayıtlı.
+- [x] Platform dilimi (DL-1) için XMC-001 onayı Beste'den (FU06-K6) kayıtlı.
 - [ ] DL-2'nin MOD-0149 dosyasına (`AccountLookupApiTests.cs`, `RequireTokenTenantAttribute.cs` yorumu) dokunuşu için XMC-001 notu: K-FU06-14 (Beste) kayıtlı; dokunuş anında MOD-0149 sahibine bildirim (MOD-0155-FU08 / K-FU08-5 ile aynı liste — birleştirme sırası notu §5).
 - [x] Golden Reference: yeni DataTable yok (`golden_reference: none`); mevcut Compact form ve ayrıntı sayfası.
 - [x] Frontmatter zorunlu alanları dolu (service, shell, golden_reference, entity_base).
@@ -1082,7 +1084,7 @@ Node 16'da vitest koşmazsa nedeni yazılır), build 0 hata, mimari testler (tab
 - [x] Gateway kararı: gereksiz, tek ölçüm koşulu (AC-23) ve integration-agent yolu yazılı.
 - [x] Audited Events: her yazma komutu tam bir kez, yol b.
 - [ ] CT-APR-02 bağımsız inceleme (UYGUN ya da açık engel yok) + CT-APR-01 onay satırı.
-- [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
+- [x] `status: ready-for-dev` — sahip kararı, 2026-12-28 (Beste: «geçir»). Kod izni ayrıdır; onay satırından sonra sahip verir, künyede `runtime_code_allowed: false` kalır.
 
 ### 18.1 İnceleme a19ce1a3 — bulgu → nerede kapandı
 
@@ -1314,7 +1316,7 @@ toplu sabitleme operatör komutu yok; yeni yazma komutu eklenmez.
 
 ## Handoff
 
-- **Sıradaki adım:** CT-APR-02 bağımsız inceleme (yazandan ayrı oturum) → bulguların kapanışı → CT-APR-01 onay satırı.
+- **Sıradaki adım:** bu sürümün CT-APR-02 incelemesi (yazandan ayrı oturum; önceki sürüm ab1bc4cd UYGUN) → CT-APR-01 onay satırı → sahibin kod izni.
   K-FU06-1…K-FU06-21 ve FU06-K7 kilitli (§19.1; K-FU06-21 kaydı `crm-mobile-answers-2026-12-09-owner-decisions.md`).
   K-FU06-22 ve K-FU06-23 de kilitli (Beste, 2026-12-25; §19.2). K-FU06-24…K-FU06-27 de kilitli
   (Beste, 2026-12-26; §19.3, §19.4, §19.5). İnceleme 57ac11ff'in F-1…F-14'ü, 7286779b'nin F-1…F-7'si, b477c9af'ın F-1…F-4'ü,

@@ -154,3 +154,8 @@ açıkken başka bir yazar içeriğin sabit sürümünü taşırsa (F-24). Bu ek
 
 Not (K-FU06-25, F-22): kural yalnız alan gönderilmezse ya da boşsa işler; açıkça gönderilen `yes`, `no` ve `auto` her zaman
 yazılır, saklı `no` düşmez. Bu, kararın pakette netleşen okumasıdır; yeni karar değildir.
+
+## Geliştirmeye hazır — inceleme ab1bc4cd (UYGUN) sonrası (Beste, 2026-12-28)
+
+«İçerik dosyası paketini (FU06) "geliştirmeye hazır" durumuna geçireyim mi?» — **«geçir»**. Kod izni değildir; CT-APR-01 onay satırı
+ve sahibin ayrı kod izni beklenir. Pakette kural, alan, dilim ve ölçüt değişmedi.
