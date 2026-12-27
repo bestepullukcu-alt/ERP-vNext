@@ -1,6 +1,6 @@
 # WORK PACKAGE — WP-VW-W4-FIX-j · Planlı ziyaret düzenlenince içerik yolculuğu silinmesin — 2026-12-26
 
-> **Durum: `draft` — SAHİP ONAYI BEKLİYOR. Kod izni yok.** K-j1…K-j6 önerilerdir; Beste onaylamadan kod istemi başlatılmaz.
+> **Durum: `approved` — sahip onayı 2026-12-27 (Beste: «evet»), K-j3 sınırıyla birlikte.** K-j1…K-j6 bağlayıcıdır; kod izni yalnız bu paketin kapalı dosya listesi içindir.
 > - **Ebeveyn:** MOD-0155-FU01 Planlı Ziyaret; iş paketi hattı WP-VW-W4. Yeni MOD / FU kimliği açılmaz.
 > - **Kaynak:** MOD-0155-FU10 paketi §3.5 (4. ve 5. satır) ve §20 — inceleme sırasında bulundu, FU10'dan bağımsız mevcut hata.
 > - **Verilmiş karar:** temsilci rolüne yolculuk okuma yetkisi verilmez (Beste, 2026-12-26).
@@ -33,7 +33,7 @@ Kısaltmalar: `form.js` = `frontend/Diten.Web/wwwroot/assets/js/CRM/PlannedVisit
 `frontend/Diten.Web/wwwroot/assets/js/CRM/VisitExecution/visit-execution.js:230-232`). Donmuş ürün listesi (`contentItems`)
 düzenlemede yazılmaz, bugün de silinmez.
 
-## 0. Kararlar (öneri — sahip onayı bekliyor)
+## 0. Kararlar (sahip onayı 2026-12-27)
 
 - **K-j1 (sunucu):** Hedef, yolculuk ve aşama saklı değerle aynıysa içerik bağı **aynen** korunur, yeniden çözülmez.
   Neden: yalnız formu düzeltmek 5. ve 6. satırı çözmez; kullanıcı saatini bile değiştiremez.
@@ -129,14 +129,14 @@ Dağıtımda CRM ve Web aynı sürümde çıkar. Web önce çıkarsa yayımda ol
 4. `crm.territory.read`'i olmayan temsilci: ziyareti aç → yolculuk ve aşama adı görünür, seçilemez, "Strategy" yazmaz. Saati değiştir, kaydet → yönetici ayrıntıda bağı aynı görür.
 5. Aynı temsilci yeni ziyaret açar → yolculuk alanı boş ve kapalı, kayıt başarılı. Arapça ve 390 px.
 
-## Açık sorular
+## Kabul edilen sınır ve açık soru
 
-1. **Beste:** K-j3 — temsilci, yolculuğu yayımdan kalkmış ziyaretin hekimini değiştirirse kayıt reddedilir; alanı kendisi boşaltamadığı
-   için yeni ziyaret açması gerekir. Kabul mü? Öneri: evet; yayımdan kalkmış içerik yeni hekime taşınmasın.
+1. **Kabul edildi (Beste, 2026-12-27):** K-j3 — temsilci, yolculuğu yayımdan kalkmış ziyaretin hekimini değiştirirse kayıt reddedilir;
+   alanı kendisi boşaltamadığı için yeni ziyaret açar. Yayımdan kalkmış içerik yeni hekime taşınmaz.
 2. **Mobil ekip (bilgi, bu işi bekletmez):** Uygulama ziyareti düzenlerken yolculuk ve aşamayı geri gönderiyor mu? Göndermiyorsa
    mobilden yapılan her düzenleme yolculuğu siler; bu paket onu düzeltmez.
 
-## İstem (yalnız sahip onayından sonra kullanılır)
+## İstem
 
 ```text
 Görev: WP-VW-W4-FIX-j — planlı ziyaret düzenlenince içerik yolculuğu silinmesin.
