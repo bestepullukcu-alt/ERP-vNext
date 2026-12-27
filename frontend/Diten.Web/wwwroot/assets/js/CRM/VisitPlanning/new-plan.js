@@ -3,7 +3,8 @@
  *   - Country (WP-VP-4D, E4-4B-4): the rep's country, read-only. There is no rep-country field yet, so it is the
  *     country of the open periods (country-scoped); a choice only when those periods span several countries — never the
  *     tenant's whole country list.
- *   - Period: automatic — the period active today, else the next one; only active / future periods are offered.
+ *   - Period: automatic — the period active today, else the next one; only periods that are not over and not closed are
+ *     offered. When the server still refuses one (closed / gone meanwhile), the drawer says so and reads the periods again.
  *   - Opening week: every week of the period that is NOT over yet (a past week is never listed — E7-B5); default = the
  *     current week, else the period's first open week.
  *   - Rep: the signed-in person (resources/me), read-only. No audience or play picker at all (K-3, K-4).
@@ -51,26 +52,30 @@
         }
         return out;
     };
-    /** Only periods that are active today or still ahead. */
-    const openPeriods = (periods, now) => periods.filter(p => p.end && p.end >= now).sort((a, b) => a.start - b.start);
+    /** Only periods that are active today or still ahead, and not closed. */
+    const openPeriods = (periods, now) => periods.filter(p => p.end && p.end >= now && p.cycleStatus !== 'closed').sort((a, b) => a.start - b.start);
     const defaultPeriod = (list, now) => list.find(p => p.start <= now && now <= p.end) || list[0] || null;
 
     let countries = [], periods = [], me = null, plans = [], loaded = null;
+
+    const loadPeriods = () => api('/cycle-periods').then(r => {
+        if (!r.ok) return; // a failed re-read keeps the list it had
+        periods = items(r.body).map(p => ({
+            id: p.cyclePeriodId || p.id,
+            name: p.cycleName || p.cycleCode || p.name || (p.cyclePeriodId || p.id),
+            cycleStatus: String(p.cycleStatus || '').toLowerCase(),
+            scopeType: String(p.scopeType || '').toLowerCase(),
+            country: String(p.countryScope || p.country || '').toUpperCase(),
+            start: day(p.startDate || p.start), end: day(p.endDate || p.end)
+        })).filter(p => p.id && p.start && p.end);
+    }).catch(() => { });
 
     const load = () => loaded || (loaded = Promise.all([
         api('/scope-options').then(r => {
             const d = (r.body && (r.body.data !== undefined ? r.body.data : r.body)) || {};
             countries = (d.countries || d.Countries || []).map(c => ({ code: String(c.value || c.code || c.id || '').toUpperCase(), name: c.label || c.name || c.value || c.code })).filter(c => c.code);
         }).catch(() => { countries = []; }),
-        api('/cycle-periods').then(r => {
-            periods = items(r.body).map(p => ({
-                id: p.cyclePeriodId || p.id,
-                name: p.cycleName || p.cycleCode || p.name || (p.cyclePeriodId || p.id),
-                scopeType: String(p.scopeType || '').toLowerCase(),
-                country: String(p.countryScope || p.country || '').toUpperCase(),
-                start: day(p.startDate || p.start), end: day(p.endDate || p.end)
-            })).filter(p => p.id && p.start && p.end);
-        }).catch(() => { periods = []; }),
+        loadPeriods(),
         api('/me').then(r => { me = ((r.body && r.body.data && r.body.data.items) || [])[0] || null; }).catch(() => { me = null; }),
         api('/sessions').then(r => { plans = items(r.body); }).catch(() => { plans = []; })
     ]));
@@ -151,6 +156,19 @@
         el('vp-np-rep').value = me ? (me.displayName || me.resourceId || '—') : '—';
     };
 
+    /** Reads the periods again and redraws the choices; a chosen country stays chosen while it still has an open period. */
+    const reloadPeriods = () => {
+        const country = selectedCountry();
+        return loadPeriods().then(() => {
+            renderCountry();
+            const list = periodCountries();
+            if (list.length > 1 && list.indexOf(country) > -1) el('vp-np-country').value = country;
+            renderPeriods();
+        });
+    };
+    // The server's refusals of the period itself: gone (404), closed or over (409).
+    const PERIOD_REFUSALS = ['planning_session_period_not_found', 'planning_session_period_not_open'];
+
     const save = () => {
         showError('');
         const periodId = el('vp-np-period').value, week = el('vp-np-week').value;
@@ -169,6 +187,10 @@
             if (r.status === 409 && errors[0] === 'planning_session_exists') {
                 showExists((r.body && r.body.data) || errors[2]); // "You already have a plan for this period" → Go to plan
                 return;
+            }
+            if (PERIOD_REFUSALS.indexOf(errors[0]) > -1) {
+                showError(L.NewPlanPeriodNotOpen || L.ErrorOccurred);
+                return reloadPeriods(); // redraws the choices and the button; the drawer stays open
             }
             btn.disabled = false;
             showError(errors.length ? errors.join(' · ') : (L.ErrorOccurred || ('HTTP ' + r.status)));

@@ -149,6 +149,7 @@
   <data name="NewPlanTitle" xml:space="preserve"><value>Nouveau plan</value></data>
   <data name="NewPlanPeriodHint" xml:space="preserve"><value>La période active est sélectionnée. Seules les périodes actives et futures sont listées.</value></data>
   <data name="NewPlanNoPeriod" xml:space="preserve"><value>Aucune période active trouvée</value></data>
+  <data name="NewPlanPeriodNotOpen" xml:space="preserve"><value>Cette période est clôturée ou terminée. Choisissez une autre période.</value></data>
   <data name="NewPlanWeek" xml:space="preserve"><value>Semaine d'ouverture</value></data>
   <data name="NewPlanWeekHint" xml:space="preserve"><value>Les semaines déjà écoulées ne peuvent pas être sélectionnées.</value></data>
   <data name="NewPlanCreate" xml:space="preserve"><value>Créer le plan</value></data>

@@ -1,4 +1,5 @@
 using Diten.CrmService.Application.Common;
+using Diten.CrmService.Application.Features.CyclePeriod.Read;
 using Diten.CrmService.Application.Features.VisitFrequencyPolicy.Resolve;
 using Diten.CrmService.Application.Features.VisitPlanning;
 using Diten.CrmService.Application.Features.VisitPlanning.Commands;
@@ -11,6 +12,7 @@ using Diten.CrmService.Domain.Repositories;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
 using Xunit;
+using PeriodEntity = Diten.CrmService.Domain.Entities.CyclePeriod;
 using PlannedVisitEntity = Diten.CrmService.Domain.Entities.PlannedVisit;
 using VisitReportEntity = Diten.CrmService.Domain.Entities.VisitReport;
 
@@ -95,7 +97,8 @@ public sealed partial class VisitPlanningTests
         var store = new SessionList();
         var period = Id(30);
         var rep = new CreatePlanningSessionHandler(
-            TenantOf(Tenant), new NullActorContext(), store, new TestCallerScope("rep-1"), new NullUserDisplayNameResolver());
+            TenantOf(Tenant), new NullActorContext(), store, new TestCallerScope("rep-1"), new NullUserDisplayNameResolver(),
+            PeriodStore.AlwaysOpen(TenantOf(Tenant)));
 
         var first = await rep.Handle(NewPlan(period), default);
         Assert.Equal(201, first.StatusCode);
@@ -110,12 +113,192 @@ public sealed partial class VisitPlanningTests
         // another period, and another rep (a read-all manager planning for rep-2), are not blocked
         Assert.Equal(201, (await rep.Handle(NewPlan(Id(31)), default)).StatusCode);
         var manager = new CreatePlanningSessionHandler(
-            TenantOf(Tenant), new NullActorContext(), store, TestCallerScope.Unrestricted("rep-1"), new NullUserDisplayNameResolver());
+            TenantOf(Tenant), new NullActorContext(), store, TestCallerScope.Unrestricted("rep-1"), new NullUserDisplayNameResolver(),
+            PeriodStore.AlwaysOpen(TenantOf(Tenant)));
         Assert.Equal(201, (await manager.Handle(NewPlan(period, "rep-2"), default)).StatusCode);
 
         // an archived plan does not block a new one
         store.Items.Single(s => s.Id == first.Data).Status = PlanningSessionStatus.Archived;
         Assert.Equal(201, (await rep.Handle(NewPlan(period), default)).StatusCode);
+    }
+
+    // ── WP-VW-W4-FIX-k · a new plan needs an open period ──────────────────────────────────────────────────────────
+
+    private static readonly Guid ForeignTenant = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb");
+
+    /// <summary>The tenant's stored periods, read through the PRODUCTION <see cref="CyclePeriodReader"/>; like the Mongo
+    /// store it answers only the asked tenant's rows that are not deleted.</summary>
+    internal sealed class PeriodStore(params PeriodEntity[] items) : ICyclePeriodRepository
+    {
+        /// <summary>Any asked id is an active period without an end — for tests that are not about the period.</summary>
+        public static ICyclePeriodReader AlwaysOpen(ITenantContext tenant) => new CyclePeriodReader(tenant, new PeriodStore { _any = true });
+
+        private bool _any;
+        public int Reads { get; private set; }
+
+        public Task<PeriodEntity?> GetByIdAsync(Guid tenantId, Guid id, CancellationToken ct)
+        {
+            Reads++;
+            return Task.FromResult(_any
+                ? Period(id, CyclePeriodStatuses.Active, DateTimeOffset.MinValue, DateTimeOffset.MaxValue, tenantId)
+                : items.FirstOrDefault(p => p.TenantId == tenantId && p.Id == id && !p.IsDeleted));
+        }
+
+        public Task<IReadOnlyList<PeriodEntity>> ListAsync(Guid tenantId, CancellationToken ct) => throw new NotSupportedException();
+        public Task<IReadOnlyList<PeriodEntity>> ListByCodeAsync(Guid tenantId, string cycleCode, CancellationToken ct) => throw new NotSupportedException();
+        public Task<IReadOnlyList<PeriodEntity>> ListByYearAsync(Guid tenantId, int year, CancellationToken ct) => throw new NotSupportedException();
+        public Task<IReadOnlyList<PeriodEntity>> ListActiveAsync(Guid tenantId, CancellationToken ct) => throw new NotSupportedException();
+        public Task InsertAsync(PeriodEntity entity, CancellationToken ct) => throw new NotSupportedException();
+        public Task<bool> ReplaceAsync(PeriodEntity entity, int expectedVersion, CancellationToken ct) => throw new NotSupportedException();
+    }
+
+    private static PeriodEntity Period(Guid id, string status, DateTimeOffset start, DateTimeOffset end, Guid? tenant = null) => new()
+    {
+        Id = id, TenantId = tenant ?? Tenant, CycleCode = "C", CycleName = "Cycle", CycleStatus = status,
+        ScopeType = CyclePeriodScopeTypes.Tenant, StartDate = start, EndDate = end
+    };
+
+    private static DateTimeOffset Utc(string day) => DateTimeOffset.Parse(day + "T00:00:00Z");
+
+    /// <summary>The production create handler for "rep-1"; "now" is Wed 2 Sep 2026 08:00 UTC.</summary>
+    private static CreatePlanningSessionHandler Creator(SessionList store, PeriodStore periods, ICallerScope? caller = null)
+        => new(TenantOf(Tenant), new NullActorContext(), store, caller ?? new TestCallerScope("rep-1"),
+            new NullUserDisplayNameResolver(), new CyclePeriodReader(TenantOf(Tenant), periods), clock: new PinnedClock(Wed2Sep));
+
+    [Fact]
+    public async Task A_plan_for_a_missing_or_foreign_period_is_404_and_writes_nothing()
+    {
+        var store = new SessionList();
+        var deleted = Period(Id(42), CyclePeriodStatuses.Active, Utc("2026-09-01"), Utc("2026-09-28"));
+        deleted.IsDeleted = true;
+        var creator = Creator(store, new PeriodStore(
+            Period(Id(41), CyclePeriodStatuses.Active, Utc("2026-09-01"), Utc("2026-09-28"), ForeignTenant), deleted));
+
+        var missing = await creator.Handle(NewPlan(Id(40)), default);
+        Assert.Equal(404, missing.StatusCode);
+        Assert.False(missing.IsSuccessful);
+        Assert.Equal("planning_session_period_not_found", missing.Errors![0]);
+        Assert.Equal(2, missing.Errors.Count);
+
+        foreach (var hidden in new[] { Id(41), Id(42) }) // another tenant's and a deleted period: the same answer
+        {
+            var refused = await creator.Handle(NewPlan(hidden), default);
+            Assert.Equal(404, refused.StatusCode);
+            Assert.Equal(missing.Errors, refused.Errors!);
+        }
+
+        Assert.Empty(store.Items);
+    }
+
+    [Fact]
+    public async Task A_plan_for_a_closed_period_is_409_and_writes_nothing()
+    {
+        var store = new SessionList();
+        var refused = await Creator(store, new PeriodStore(
+                Period(Id(40), CyclePeriodStatuses.Closed, Utc("2026-09-01"), Utc("2026-09-28")))) // its end is still ahead
+            .Handle(NewPlan(Id(40)), default);
+
+        Assert.Equal(409, refused.StatusCode);
+        Assert.Equal("planning_session_period_not_open", refused.Errors![0]);
+        Assert.Equal(2, refused.Errors.Count);
+        Assert.Empty(store.Items);
+    }
+
+    [Fact]
+    public async Task A_plan_for_an_ended_period_is_409()
+    {
+        var store = new SessionList();
+        var refused = await Creator(store, new PeriodStore(
+                Period(Id(40), CyclePeriodStatuses.Active, Utc("2026-08-01"), Utc("2026-09-01")))) // ended yesterday
+            .Handle(NewPlan(Id(40)), default);
+
+        Assert.Equal(409, refused.StatusCode);
+        Assert.Equal("planning_session_period_not_open", refused.Errors![0]);
+        Assert.Empty(store.Items);
+    }
+
+    [Fact]
+    public async Task The_last_day_of_a_period_still_opens_a_plan()
+    {
+        // the end is today 00:00 UTC — already behind the clock's 08:00, but the end DAY belongs to the period
+        var opened = await Creator(new SessionList(), new PeriodStore(
+                Period(Id(40), CyclePeriodStatuses.Active, Utc("2026-08-01"), Utc("2026-09-02"))))
+            .Handle(NewPlan(Id(40)), default);
+
+        Assert.Equal(201, opened.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("draft", "2026-09-01", "2026-09-28")]
+    [InlineData("active", "2026-09-01", "2026-09-28")]
+    [InlineData("active", "2026-10-01", "2026-10-31")] // starts later
+    public async Task A_draft_active_or_future_period_opens_a_plan(string status, string start, string end)
+    {
+        var store = new SessionList();
+        var opened = await Creator(store, new PeriodStore(Period(Id(40), status, Utc(start), Utc(end))))
+            .Handle(NewPlan(Id(40)), default);
+
+        Assert.Equal(201, opened.StatusCode);
+        Assert.Equal(Id(40), Assert.Single(store.Items).CyclePeriodId);
+    }
+
+    [Fact]
+    public async Task An_existing_plan_of_a_closed_period_still_answers_with_its_id()
+    {
+        var store = new SessionList();
+        var periods = new PeriodStore(
+            Period(Id(40), CyclePeriodStatuses.Closed, Utc("2026-09-01"), Utc("2026-09-28")),
+            Period(Id(41), CyclePeriodStatuses.Active, Utc("2026-08-01"), Utc("2026-08-31")));
+        foreach (var period in new[] { Id(40), Id(41) })
+        {
+            var plan = new PlanningSession { Id = Guid.NewGuid(), TenantId = Tenant, CyclePeriodId = period, ResourceId = "rep-1" };
+            store.Items.Add(plan);
+
+            var answer = await Creator(store, periods).Handle(NewPlan(period), default);
+
+            Assert.Equal(409, answer.StatusCode);
+            Assert.Equal(PlanningSessionErrorCodes.SessionExists, answer.Errors![0]);
+            Assert.Equal(plan.Id, answer.Data);
+            Assert.Equal(plan.Id.ToString(), answer.Errors[2]);
+        }
+    }
+
+    [Fact]
+    public async Task Another_resource_is_403_before_the_period_is_read()
+    {
+        var periods = new PeriodStore(); // no period at all
+        var refused = await Creator(new SessionList(), periods).Handle(NewPlan(Id(40), "rep-2"), default);
+
+        Assert.Equal(403, refused.StatusCode);
+        Assert.Equal(VisitOwnership.ResourceNotCaller, refused.Errors![0]);
+        Assert.Equal(0, periods.Reads);
+    }
+
+    [Fact]
+    public async Task A_closed_period_does_not_change_existing_plans()
+    {
+        var store = new SessionList();
+        var plan = new PlanningSession { Id = Guid.NewGuid(), TenantId = Tenant, CyclePeriodId = Id(40), ResourceId = "rep-1" };
+        store.Items.Add(plan);
+        var reader = new CyclePeriodReader(TenantOf(Tenant),
+            new PeriodStore(Period(Id(40), CyclePeriodStatuses.Closed, Utc("2026-08-01"), Utc("2026-08-31"))));
+        var caller = new TestCallerScope("rep-1");
+
+        // read
+        var row = Assert.Single((await new ListPlanningSessionsHandler(TenantOf(Tenant), store, caller)
+            .Handle(new ListPlanningSessionsQuery(null, null, null), default)).Data!.Items);
+        Assert.Equal(plan.Id, row.PlanningSessionId);
+
+        // update, then archive the emptied plan
+        var update = new UpdatePlanningSessionSelectionHandler(
+            TenantOf(Tenant), new NullActorContext(), store, caller, periods: reader, clock: new PinnedClock(Wed2Sep));
+        UpdatePlanningSessionSelectionCommand Change(IReadOnlyList<Guid> pharmacies, string? status = null)
+            => new(plan.Id, null, pharmacies, null, null, null, null, status, null);
+
+        Assert.Equal(200, (await update.Handle(Change(new[] { Id(70) }), default)).StatusCode);
+        Assert.Equal(new[] { Id(70) }, plan.Selection.SelectedPharmacyIds);
+        Assert.Equal(200, (await update.Handle(Change(Array.Empty<Guid>(), PlanningSessionStatus.Archived), default)).StatusCode);
+        Assert.Equal(PlanningSessionStatus.Archived, plan.Status);
     }
 
     // ── 2 · only an empty plan may be archived ─────────────────────────────────────────────────────────────────────
