@@ -170,7 +170,19 @@ doldurma yanıtının en üst düzeyinde, `reportKind` ile aynı kayıtta olsun;
 - K-FU09-14: kapsam taslağı paketin §20'sindedir (yönetici, gerekçe, denetim kaydı, rapor sayılmaz); modül kimliği verilmedi.
 - Mobilin yer ricası kabul edildi (paket §3.6, AC-50).
 
-**Açık (sahibe sorulacak; FU09'u bekletmez) — K-FU09-15:** Web'in "Plan dışı ziyaret" penceresinde de tür seçilsin mi? Seçenekler ve
+**Açık (sahibe sorulacak; FU09'u bekletmez) — K-FU09-15** (yanıtlandı: sekizinci tur)**:** Web'in "Plan dışı ziyaret" penceresinde de tür seçilsin mi? Seçenekler ve
 öneri paketin §18'indedir.
+
+Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
+
+## Sekizinci tur — "Plan dışı ziyaret" penceresinde tür (Beste, 2026-12-27)
+
+Soru önerisiyle koordinatör (CT) üzerinden iletildi.
+
+| Kimlik | Soru (öneri dahil) | Söz | Karar |
+|---|---|---|---|
+| K-FU09-15 | «Web'deki "Plan dışı ziyaret" penceresine de "yüz yüze / uzaktan" seçimi ekleyelim mi? Önerim: evet, ayrı küçük bir iş olarak.» | «ekleyelim» | **A.** Seçim bu pencereye de eklenir; ayrı küçük iş, WP-VW-W4-FIX-g'den sonra, sahibi Beste. FU09'un kapsamına girmez, FU09'a kod eklemez (paket §20) |
+
+"FIX-g'den sonra" sırası CT uygulamasıdır (sahibin sözü değildir): iki iş aynı pencereyi değiştirir.
 
 Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
