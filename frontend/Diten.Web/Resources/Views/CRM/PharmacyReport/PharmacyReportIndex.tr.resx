@@ -47,6 +47,7 @@
   <data name="GeneralNote" xml:space="preserve"><value>Genel değerlendirme</value></data>
   <data name="OptionsUnavailable" xml:space="preserve"><value>Seçenekler yüklenemedi.</value></data>
   <data name="StockTitle" xml:space="preserve"><value>Ürün başına stok</value></data>
+  <data name="StockQuantity" xml:space="preserve"><value>Adet (kutu)</value></data>
   <data name="NearExpiry" xml:space="preserve"><value>Miadı yakın</value></data>
   <data name="ReturnIssue" xml:space="preserve"><value>İade sorunu</value></data>
   <data name="RemoveRow" xml:space="preserve"><value>Kaldır</value></data>
@@ -93,6 +94,7 @@
   <data name="AnswerYes" xml:space="preserve"><value>Evet</value></data>
   <data name="AnswerNo" xml:space="preserve"><value>Hayır</value></data>
   <data name="SumStock" xml:space="preserve"><value>Stok: {0} / {1}</value></data>
+  <data name="SumStockQuantity" xml:space="preserve"><value>Adet girilen: {0} / {1}</value></data>
   <data name="SumSales" xml:space="preserve"><value>Satış eğilimi: {0} / {1}</value></data>
   <data name="SumCompetitors" xml:space="preserve"><value>Rakip: {0}</value></data>
   <data name="SumAeYes" xml:space="preserve"><value>Advers olay bildirildi</value></data>
@@ -114,6 +116,7 @@
   <data name="Amended" xml:space="preserve"><value>Düzeltme kaydedildi.</value></data>
   <data name="WindowClosed" xml:space="preserve"><value>60 dakika geçti; düzeltme göndermek için gerekçe girin.</value></data>
   <data name="ErrStockLevel" xml:space="preserve"><value>Stok durumunu seçin.</value></data>
+  <data name="ErrStockQuantity" xml:space="preserve"><value>0 ile 100.000 arasında tam sayı girin.</value></data>
   <data name="ErrTrend" xml:space="preserve"><value>Satış eğilimini seçin.</value></data>
   <data name="ErrCompetitors" xml:space="preserve"><value>Bir rakip ya da "Rakip yok" seçin.</value></data>
   <data name="ErrAe" xml:space="preserve"><value>Advers olay sorusunu yanıtlayın.</value></data>

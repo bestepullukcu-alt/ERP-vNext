@@ -86,6 +86,8 @@
 .ph-check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--ph-h); min-height: 40px; }
 .ph-check input { accent-color: var(--ph-p); width: 18px; height: 18px; }
 .ph-line { border: 1px solid var(--ph-bd); border-radius: 8px; padding: 10px 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+/* W4-FIX-f — a stock row's quantity + flags: in the row's own flow; on a phone a line of their own under the level */
+.ph-stock-more { display: contents; }
 .ph-line-name { width: 180px; font-weight: 600; color: var(--ph-h); font-size: 14px; }
 .ph-x { width: 36px; height: 36px; border: 0; border-radius: 6px; background: transparent; color: var(--ph-mu); font-size: 20px; cursor: pointer; margin-inline-start: auto; }
 .ph-picker { display: flex; flex-direction: column; gap: 6px; }
@@ -135,6 +137,7 @@
 .ph-bar { position: sticky; inset-block-end: 0; background: var(--ph-card); border-block-start: 1px solid var(--ph-bd); padding: 10px 16px; display: flex; gap: 8px; align-items: center; z-index: 5; border-radius: 8px 8px 0 0; }
 @media (max-width: 575.98px) {
     .ph-line-name { width: 100%; }
+    .ph-stock-more { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; flex-basis: 100%; }
     .ph-card { padding: 14px; }
 }
 /* W4-FIX-c (G-10) — the line that tells same-named doctors apart */

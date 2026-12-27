@@ -47,6 +47,7 @@
   <data name="GeneralNote" xml:space="preserve"><value>Общая оценка</value></data>
   <data name="OptionsUnavailable" xml:space="preserve"><value>Не удалось загрузить варианты.</value></data>
   <data name="StockTitle" xml:space="preserve"><value>Запас по продуктам</value></data>
+  <data name="StockQuantity" xml:space="preserve"><value>Кол-во (кор.)</value></data>
   <data name="NearExpiry" xml:space="preserve"><value>Скоро истекает срок</value></data>
   <data name="ReturnIssue" xml:space="preserve"><value>Проблема с возвратом</value></data>
   <data name="RemoveRow" xml:space="preserve"><value>Убрать</value></data>
@@ -93,6 +94,7 @@
   <data name="AnswerYes" xml:space="preserve"><value>Да</value></data>
   <data name="AnswerNo" xml:space="preserve"><value>Нет</value></data>
   <data name="SumStock" xml:space="preserve"><value>Запас: {0} / {1}</value></data>
+  <data name="SumStockQuantity" xml:space="preserve"><value>Количество указано: {0} / {1}</value></data>
   <data name="SumSales" xml:space="preserve"><value>Тенденция продаж: {0} / {1}</value></data>
   <data name="SumCompetitors" xml:space="preserve"><value>Конкуренты: {0}</value></data>
   <data name="SumAeYes" xml:space="preserve"><value>Сообщено о нежелательном явлении</value></data>
@@ -114,6 +116,7 @@
   <data name="Amended" xml:space="preserve"><value>Исправление записано.</value></data>
   <data name="WindowClosed" xml:space="preserve"><value>60 минут прошло; укажите обоснование, чтобы отправить исправление.</value></data>
   <data name="ErrStockLevel" xml:space="preserve"><value>Выберите уровень запаса.</value></data>
+  <data name="ErrStockQuantity" xml:space="preserve"><value>Введите целое число от 0 до 100 000.</value></data>
   <data name="ErrTrend" xml:space="preserve"><value>Выберите тенденцию продаж.</value></data>
   <data name="ErrCompetitors" xml:space="preserve"><value>Выберите конкурента или «Конкурентов нет».</value></data>
   <data name="ErrAe" xml:space="preserve"><value>Ответьте на вопрос о нежелательном явлении.</value></data>
