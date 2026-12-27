@@ -666,10 +666,10 @@ kişi dış referansı (`CreateContactHandler.cs:62-64`), bağda (kurum, kişi, 
   Üç okuma 2.000 örnekte p95 6-9 ms, en yavaş tek örnek 324 ms (iki koşu; ad adımı `DisplayName` indeksiyle temsil edildi,
   `crm_duplicate_keys` henüz yok). Ad adımı hekim kaydını da getirdiği için hekimi `_id` ile okuma ayrıca ölçülmedi; bütün zinciri AC-58
   ölçer. 5.000 örneğin 154'ünde zayıf eşleşme vardı, en çok 6 kayıt.
-  Bir anahtarda en çok **200** aday okunur (ad, telefon ve e-posta ayrı ayrı). Sınır aşılırsa denetim **eksik** sayılır: onaylayan
+  Bir anahtarda en çok **200** aday okunur (ad, telefon ve e-posta ayrı ayrı); yalnız kurum adında sınır **500**'dür. Sınır aşılırsa denetim **eksik** sayılır: onaylayan
   `duplicateCheckIncomplete: true` görür ve gerekçe yazar. Demo hekimlerde telefon olmadığı için telefon anahtarı ölçülemedi.
-  Demo kurumların kaynak dosyasında (43.374 kurum) iki ad sınırı aşar: 269 ve 225 kurum; aynı ad ve aynı şehirde en çok 35 (ölçüm
-  2026-12-28). Bu iki adda kurum denetimi hep eksik sayılır, onaylayan gerekçe yazar.
+  Kurum sınırının nedeni: demo kurumların kaynak dosyasında (43.374 kurum) en kalabalık iki ad 269 ve 225 kurumdur, aynı ad ve aynı
+  şehirde en çok 35 (ölçüm 2026-12-28); 200 sınırında bu iki adda denetim hep eksik çıkardı.
 - Normalleştirme: büyük-küçük harf ve Türkçe harf katlama (ASCII), boşluk sıkıştırma, unvan atma (`Dr.`, `Uzm.`, `Prof.`,
   `Doç.`); telefon yalnız rakam, ülke koduyla. Şehir `CityRefMatcher` ile eşlenir (`CityRef` iki sözlükle durur,
   `AccountRepository.cs:30-40`); kısa kod olan taraf girdi olur, ikisi de kısa kodsa katlanmış değerler karşılaştırılır. Silinmiş kayıt sayılmaz.
@@ -1061,7 +1061,7 @@ wwwroot/assets/js/CRM/AccountContactProposals/  index.js · index.l10n.js
 | Bağlanacak hekimin ülkesi kurumunkinden farklı, neden yok | onaylayana 400 `proposal_cross_country_reason_required`; öneri `pending` |
 | Önceki öneri bekliyor, uygulanmış, geri çekilmiş ya da başka türde | 409 `proposal_previous_not_resendable`; hiçbir şey yazılmaz |
 | Öneren `approve` ya da `read-all` ile kendi önerisinin eşleşmelerine ya da gerçek hatasına bakar | eşleşme ucunda 403; ayrıntı ve listede temsilci görünümü (§3.9.1) |
-| Ad anahtarında 200'den çok aday | onaylayan `duplicateCheckIncomplete: true` görür, gerekçesiz onaylayamaz |
+| Bir anahtarda sınırdan çok aday (200; kurum adında 500) | onaylayan `duplicateCheckIncomplete: true` görür, gerekçesiz onaylayamaz |
 | Yeni hekim önerisinde kurum yok / kurum görünmüyor ya da yalnız öneri | 400 `proposal_link_account_missing` / 404 `proposal_target_not_found`; hiçbir şey yazılmaz |
 | Görev devredildi ya da yükseltildi, işlem yapmamış öteki aday karar verir | 403 `proposal_not_approver`; niyeti silinir, öneri `pending` |
 | DL-2 kaydı yokken üretimde gönderim | 503 `proposal_approver_unavailable`, hiçbir şey yazılmaz |
@@ -1130,7 +1130,7 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 - [ ] AC-27 (zorunlu) — `POST /duplicate-check` hiçbir kayıt yazmaz ve gönderimle aynı genel sonucu (`duplicateSuspected`) döner.
 - [ ] AC-28 (zorunlu) — Bu paketin her yazma komutu başarıda merkezi denetim kaydı yazar (`ICentralAuditDeclaration`); kayıtta kişisel veri değeri yoktur. Her dilim kendi komutlarıyla kanıtlar.
 - [ ] AC-29 (zorunlu) — Web listesi `Layout = "_LayoutTenantShell"` ile çizilir; `approve` ya da `read-all` olmayan kullanıcıya iskelet çizilmez ve yönlendirme olmaz.
-- [ ] AC-30 (zorunlu) — Web listesi ve hızlı görünüm 7 dilde metin taşır; sayfa kaynak dosyalarının anahtar kümeleri 7 dilde eşittir (yeni test; `resx-check` yalnız SharedResource'u okur).
+- [ ] AC-30 (zorunlu) — Web listesi ve hızlı görünüm 7 dilde metin taşır; sayfa kaynak dosyalarının anahtar kümeleri 7 dilde eşittir (yeni test; `resx-check` yalnız SharedResource'u okur). Sayfa `?id=` ile açılınca o önerinin hızlı görünümü kendiliğinden açılır.
 - [ ] AC-31 (zorunlu) — `verify_datatable_page.py` Web listesi için sapma vermez.
 - [ ] AC-32 (zorunlu) — Mobil sözleşmedeki her hata kodu CRM zarfının `errors` dizisinde makine kodu olarak döner (MOD-0149-FU01 biçimi).
 - [ ] AC-33 (isteğe bağlı) — Ofis yazma uçlarının (`crm.account.create` vb.) davranışı değişmez; var olan testleri yeşil kalır.
@@ -1201,7 +1201,7 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 - [ ] AC-98 (zorunlu) — Hazır hekimle yeniden gönderimde ya da ülkesi beklerken değişen kayıtta ülkeler farklı ve temsilcinin nedeni boşsa karar 400 `proposal_cross_country_reason_required` döner; onaylayanın `crossCountryReason`'ıyla bağ bu nedenle kurulur.
 - [ ] AC-99 (zorunlu) — `linkToContactId` ile seçilen hekimin ülkesi kurumunkinden farklıysa onaylayanın `crossCountryReason`'ı bağa yazılır; nedensiz karar 400 alır ve öneri `pending` kalır.
 - [ ] AC-100 (zorunlu) — Adı eşleşen ama şehri ya da uzmanlığı bilinmeyen kayıt onaylayana zayıf eşleşme olarak görünür, `linkToContactId` ile seçilebilir ve gerekçe ister; temsilciye gönderimde, ayrıntıda ve listede uyarı üretmez. İkisi de biliniyor ve biri farklıysa kayıt ad ve şehir yolundan eşleşmez; öteki yollar ayrıca çalışır: uzmanlığı farklı ama telefonu aynı hekim de, kendi şehri farklı ama önerideki kurumda etkin bağı olan aynı adlı ve uzmanlıklı hekim de listededir.
-- [ ] AC-101 (zorunlu) — Bir ad, telefon ya da e-posta anahtarında 200'den çok aday varsa onaylayan `duplicateCheckIncomplete: true` görür ve gerekçesiz onaylayamaz; temsilcinin yanıtında bu bilgi yoktur.
+- [ ] AC-101 (zorunlu) — Bir ad, telefon ya da e-posta anahtarında 200'den, kurum adında 500'den çok aday varsa onaylayan `duplicateCheckIncomplete: true` görür ve gerekçesiz onaylayamaz; temsilcinin yanıtında bu bilgi yoktur. Aynı adlı 269 kurumda denetim tamdır.
 
 ## 17. Test Expectations
 
@@ -1362,6 +1362,8 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 | S-151 | Hazır hekimde ya da ülkesi beklerken değişen kayıtta karar anındaki ülke farkı denetimini kaldırmak | `Decision_without_country_reason_stays_pending` (iki satır) | AC-98 |
 | S-152 | `linkToContactId` kararında ülke farkı denetimini kaldırmak | `Existing_link_without_country_reason_stays_pending` | AC-99 |
 | S-153 | Yalnız zayıf eşleşme varken gerekçe istememek | `Weak_match_requires_override_reason` | AC-100 |
+| S-154 | Kurum adında sınırı 200'e indirmek | `Institution_name_with_269_candidates_is_complete` | AC-101 |
+| S-155 | Sayfada `?id=` parametresini okumamak | `Proposal_link_opens_its_quick_view` | AC-30 |
 
 ### 17.2 Diğer testler
 
@@ -1470,6 +1472,8 @@ Kayıt: `docs/records/reviews/MOD-0149-FU03/2026-12-28-e74e9fd1.md` (KOŞULLU). 
 | F-27 şehir anahtarı iki türlü yazılı | §3.6 (`CityKey` şemadan çıktı), §17.2 | AC-92, AC-58; S-148 |
 | F-28 düğmenin açtığı sayfa canlıya çıkış koşulu değil | §7, §18.3, dağıtım kuralı, dilim tablosu, OD-23 (CT uygulaması) | §18.3 |
 | F-29 kabul kollarını kıran sabotaj yok | §17.1, dilim tablosu | S-149…S-153 |
+
+CT eki (bulgu dışı): kurum adında aday sınırı 500 (S-154) ve "Aç" bağlantısının doğru öneriyi açması (S-155).
 
 ## 19. Implementation Notes
 
@@ -1611,8 +1615,8 @@ uygulanamadı, yeniden gönderebilirsiniz" der ve yeniden gönderimi yine `conta
 | DL-1 | Çekirdek öneri kaydı — doğrulama, kayıt, okuma, izinler, kiracı, denetim, kayıt kodu; tur başlatma ve onaylayan çözümü arayüz arkasında, testte sahtesiyle; üretim kaydı DL-2'ye kadar 503 döner ve hiçbir şey yazmaz (§8); tek başına canlıya çıkmaz (AC-2…AC-7, AC-9, AC-28, AC-32, AC-33, AC-60, AC-62, AC-86, AC-87, AC-93; S-1…S-6, S-18, S-22, S-29, S-30, S-63, S-65, S-67, S-110…S-112, S-123…S-126) | Öneri kaydı, Durumlar, Uçlar, İzinler, Kayıt kodu (RCS-001), Entity Fields, Runtime Constraints, Validation Rules, Authorization Convention, Gateway / API Routing Decision, Audited Events (Denetlenen Olaylar), Mobil sözleşme (mobil ekip), Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-2 | Onaylayan çözümü, MOD-0023 turu, ret, geri çekme, yönetici kapatması ve yönlendirmesi — DL-1 ve DL-6'ya dayanır (AC-1, AC-8, AC-10…AC-17, AC-37, AC-49, AC-50, AC-57, AC-59, AC-61, AC-63, AC-65, AC-69, AC-72…AC-74, AC-77; S-7…S-10, S-20, S-21, S-23, S-24, S-35, S-47, S-48, S-51, S-52, S-60, S-62, S-64, S-66, S-68, S-72, S-78…S-80, S-83…S-86, S-90, S-103, S-106, S-107, S-129, S-149) | Onaylayan çözümü (A-1), İş akışı turu ve Work Center görevi, Karar ve ana kayda uygulama, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-3 | Onay, ana kayda uygulama, kurtarma, bildirim ve kişisel verinin silinmesi — DL-2'ye dayanır (AC-18…AC-24, AC-39…AC-47, AC-51, AC-52, AC-54, AC-56, AC-66…AC-68, AC-70, AC-79…AC-84, AC-88…AC-90, AC-95…AC-98; S-11…S-14, S-19, S-25, S-37…S-46, S-49, S-53, S-54, S-56, S-59, S-73…S-77, S-81, S-94…S-100, S-102, S-104, S-105, S-113…S-119, S-130…S-136, S-144, S-150, S-151) | Karar ve ana kayda uygulama, Bildirim, Kişisel verinin ömrü, Runtime Constraints, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-4 | Mükerrer denetimi ve var olan hekime bağ olarak onay — DL-2 ve DL-3'e dayanır (AC-25…AC-27, AC-55, AC-58, AC-75, AC-76, AC-78, AC-85, AC-91, AC-92, AC-94, AC-99…AC-101; S-15…S-17, S-57, S-58, S-61, S-87…S-89, S-91…S-93, S-101, S-108, S-109, S-120…S-122, S-127, S-128, S-137…S-143, S-145…S-148, S-152, S-153) | Mükerrer denetimi (A-3), Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-5 | Web listesi ve inceleme paneli, 7 dil, sayfa yardımı — DL-3'e dayanır; "Aç" düğmesinin açtığı sayfadır, canlıya çıkış DL-7 ile birlikte bunu da bekler (OD-23'ün gereği) (AC-29…AC-31; S-26…S-28) | Frontend File Contract, Layout & Shell Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-4 | Mükerrer denetimi ve var olan hekime bağ olarak onay — DL-2 ve DL-3'e dayanır (AC-25…AC-27, AC-55, AC-58, AC-75, AC-76, AC-78, AC-85, AC-91, AC-92, AC-94, AC-99…AC-101; S-15…S-17, S-57, S-58, S-61, S-87…S-89, S-91…S-93, S-101, S-108, S-109, S-120…S-122, S-127, S-128, S-137…S-143, S-145…S-148, S-152…S-154) | Mükerrer denetimi (A-3), Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-5 | Web listesi ve inceleme paneli, 7 dil, sayfa yardımı — DL-3'e dayanır; "Aç" düğmesinin açtığı sayfadır, canlıya çıkış DL-7 ile birlikte bunu da bekler (OD-23'ün gereği) (AC-29…AC-31; S-26…S-28, S-155) | Frontend File Contract, Layout & Shell Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-6 | Platform sunucu parçası: kart eylemsiz `deeplink`, `source` başlatma denetimleri ve MOD-0023 okuma kapısı — CRM koduna dayanmaz, MOD-0023-FU06'nın DL-1…DL-5 dilimleri main'e girdikten sonra başlar (OD-21, §7), DL-2'den önce yapılır ve canlıya CRM'den önce çıkar (AC-34…AC-36, AC-38, AC-48, AC-64, AC-71; S-31…S-34, S-36, S-50, S-69…S-71, S-82) | İş akışı turu ve Work Center görevi, Repo Scope, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-7 | Work Center Web görev ayrıntısında "Aç" düğmesi — DL-6'ya dayanır, OD-13 iznini bekler; öteki dilimlerin kodu bunu beklemez, canlıya çıkış bekler (OD-23) (AC-53; S-55) | İş akışı turu ve Work Center görevi, Repo Scope, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 
