@@ -418,7 +418,7 @@ yeni iş günü noktası A38'dir (6ed3533d1, PR 550 ile girdi).
 | A34 | `VisitExecutionQueryHandlers.cs:168` | ziyaret özetindeki son ziyaret günü `ExecutedAt.UtcDateTime.ToString("yyyy-MM-dd")` → `LocalDateOf` (tur 2 F-2; A14 ile aynı sınıf) | ziyaretin kaynağı | DL-3 |
 | A38 | `UpdatePlannedVisitExtraProductsHandler.cs:81` | ek ürün yazımı çalışma durumuna bağlı (`:82-88`): `planned` / `today` / `in_progress` dışı 409 `planned_visit_extra_products_closed` (tur 5 F-25) | ziyaretin kaynağı | DL-3 |
 
-A35, A36 ve A39 FU09'a, A37 FU08'e ayrılmıştır (§7; yalnız o paket önce birleşirse).
+A35, A36 ve A39 FU09'a, A37 FU08'e, A40 WP-VW-W4-FIX-k'ye ayrılmıştır (§7; yalnız o iş önce birleşirse).
 
 **B — saklı takvim günü (UTC gece yarısı kodlu) → değişmez, yalnız `UtcCalendarDay.Of`'a taşınır** (koruma testi için):
 `PlanningSessionCommandHandlers.cs:229-230`, `:272`, `:613-614`; `PlanningSessionQueryHandlers.cs:127-128`, `:242-243`;
@@ -560,7 +560,8 @@ Yeni alan, koleksiyon ya da indeks yok (OD-3 A kararı, 2026-12-15). Reddedilen 
 | MOD-0155-FU08 (draft; paket dalı `docs/crm/mod0155-fu08-pack-02`, 6b0c4b517, tur 7 F-38; kod dalı `feature/crm/mod-0155-fu08-workcenter-visit-provider`) | Dört UTC kuralı: (1) `VisitReportDeadline.For(DateOnly)` imzası (`report_missing` kaleminin `dueAt`'i, FU08 :246); (2) saatsiz ziyarette `dueAt` "günün sonu, UTC" (:246); (3) kalem penceresi [bugün − 2, bugün] ve 00:00Z kilit anı (:294-296, AC-9 :671); (4) iade iptalinde "`PlannedDate` ≥ bugün (UTC)" (:367-368, K-FU08-6) | **main'de kod yok.** **FU08 önce birleşirse** (K-FC-16 bunu öngörür) FU11 dördünü de A37 olarak envantere ve DL-3'e ekler: kilit yeni imzayla, gün sonu (ertesi günün `StartOfDay`'i), pencere ve iade kapsamının "bugün"ü ziyaretin kaynağının bölgesiyle; AC-15 ve AC-17'ye, S-15 ve S-17'ye birer satır. `VisitWorkItems` koruma taramasına kendiliğinden girer (§3.5), ama (4) `VisitPlanning` altında yazılır ve orada da taranır. (4) token'sız olay tüketicisinde de çalışır (FU08 §4.2 U-1): orada 1. halka sorulamaz, gün UTC'ye düşer — birleşme anında ölçülüp yazılır. **FU11 önce birleşirse** aynı dört noktayı FU08 bağlar (tur 2 F-6). FU08 paketi FU11'i anmıyor; önerilen karşı satır §20'de |
 | Yerel dal `wp/vw-w4-fix-f` (eczane stok adedi, 7d57c0eb9; main'de değil) | — | ortak dosya yok (`VisitReportV2Rules.cs` ve eczane rapor ekranı; FU11 `VisitReportV2Handlers.cs`'e dokunur); sıra serbest |
 | MOD-0155-FU10 (draft) | ortak dosyalar `SubmitVisitReportHandler.cs`, `VisitPlanningModels.cs`, `details.js`; OD-7b ile planlı ziyaret sözleşmesi (`PlannedVisitContract.cs`, handler'ı) | davranış çakışması yok (FU10 alan siler, FU11 gün hesabını değiştirir); kendi sırası FU08 → MOD-0162-FU06 → FU09 → FU10 (K-FU10-7). FU11 bu sıradan bağımsızdır; ikinci birleşen metin çakışmasını çözer (tur 2 F-6) |
-| MOD-0155-FU09 (df6c366de) ve FU10 (18afda638) — yalnız OD-13 için | `WorkspaceVisitDto`, `VisitCalendarItemDto`, `NamedTarget` | İki paket de bu üç kayda alan eklemez ya da alan silmez. FU10'un mimari kapısı ilk ikisini kök tür olarak tarar; `Latitude` / `Longitude` yasak sözcük değildir, kök listesi değişmez. **Birleşme kuralı:** hangi paket sonradan alan eklerse, önce birleşenin alanlarının **ardına** ekler; önce birleşenin alanı silinmez, yeri değişmez. Sıra serbest |
+| MOD-0155-FU09 (7734c9de) ve FU10 — yalnız OD-13 için | `WorkspaceVisitDto`, `VisitCalendarItemDto`, `NamedTarget` | FU09 `WorkspaceVisitDto`'nun sonuna `VisitType` (string?) ekler (K-FU09-13); FU10 bu üç kayda alan eklemez. İkisi de alan silmez. FU10'un mimari kapısı ilk ikisini kök tür olarak tarar; `Latitude` / `Longitude` yasak sözcük değildir, kök listesi değişmez. **Birleşme kuralı:** hangi paket sonradan alan eklerse, önce birleşenin alanlarının **ardına** ekler; önce birleşenin alanı silinmez, yeri değişmez. Sıra serbest |
+| WP-VW-W4-FIX-k (sahip onayı 2026-12-28; dal `docs/crm/wp-vw-w4-fix-k`) | yeni plan açarken dönemin bitiş günü `PlanningWeekCalendar.Today` ile denetlenir (409 `planning_session_period_not_open`) | **main'de kod yok.** **FIX-k önce birleşirse** FU11 envantere A40'ı ekler: `CreatePlanningSessionHandler`, DL-2 (dosya zaten DL-2'de), bölge planın kaynağının (temsilcinin) bölgesi; AC-13'e satır: T₁'de Bakü temsilcisi bitiş günü 15 Aralık olan dönemle 409, 16 Aralık olanla 201 alır; S-13'e satır. FU11 önce birleşirse saati FIX-k bağlar |
 | MOD-0149 kurum kaydı (`Account.cs:31-32`) ve MOD-0149-FU02 (main'de, b321fb4b6) | durak koordinatının kaynağı ve görünürlük kuralı (OD-13, §3.6) | var (main); koordinatın doluluğu kurum kaydına bağlıdır, FU11 doldurmaz |
 
 ## 8. Runtime Constraints
@@ -1032,6 +1033,8 @@ OD-2'yi yeniden açar.
 
 - **Tur 6 işlenişi (2026-12-26; sahip kararı OD-13, inceleme bulgusu değil; ölçüm 5f2784028):** §1, §2, §3.6, §5–§8, §11.1, §13–§15,
   AC-34…AC-37, S-31…S-34, §18, §20, §21, OD tablosu, Mobil notu 8, DL-5. Öteki bölümlerin kuralı değişmedi.
+- **Tur 8 işlenişi (2026-12-28; CT, inceleme bulgusu değil):** §7'de FU09 satırı güncellendi (`VisitType`) ve WP-VW-W4-FIX-k satırı
+  eklendi (A40; yalnız o iş önce birleşirse). Kural, dilim ve ölçüt değişmedi.
 - **Tur 7 işlenişi (2026-12-26; inceleme `docs/records/reviews/MOD-0155-FU11/2026-12-26-f4c3aac4.md`, incelemenin sayımıyla tur 5, KOŞULLU; ölçüm 5f2784028):**
 
   | Bulgu | İşleniş |
