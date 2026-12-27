@@ -27,8 +27,8 @@
   <data name="Previous" xml:space="preserve"><value>Назад</value></data>
   <data name="Fix" xml:space="preserve"><value>Исправить</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Компания</value></data>
-  <data name="StartDate" xml:space="preserve"><value>Дата начала</value></data>
-  <data name="WorkerType" xml:space="preserve"><value>Тип сотрудника</value></data>
+  <data name="StartDate" xml:space="preserve"><value>Дата выхода</value></data>
+  <data name="WorkerType" xml:space="preserve"><value>Тип работника</value></data>
   <data name="FirstName" xml:space="preserve"><value>Имя</value></data>
   <data name="MiddleName" xml:space="preserve"><value>Отчество</value></data>
   <data name="LastName" xml:space="preserve"><value>Фамилия</value></data>
@@ -44,7 +44,7 @@
   <data name="FirstHireDate" xml:space="preserve"><value>Дата первого приёма</value></data>
   <data name="PersonalEmail" xml:space="preserve"><value>Личная эл. почта</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Мобильный телефон</value></data>
-  <data name="WorkerPermanent" xml:space="preserve"><value>Штатный</value></data>
+  <data name="WorkerPermanent" xml:space="preserve"><value>Постоянный</value></data>
   <data name="WorkerIntern" xml:space="preserve"><value>Стажёр</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>Бессрочный</value></data>
   <data name="ContractFixedTerm" xml:space="preserve"><value>Срочный</value></data>
@@ -55,7 +55,7 @@
   <data name="PermissionRequired" xml:space="preserve"><value>Требуется разрешение {0}.</value></data>
   <data name="NeedsCompany" xml:space="preserve"><value>Сначала выберите компанию</value></data>
   <data name="NeedsUnit" xml:space="preserve"><value>Сначала выберите подразделение</value></data>
-  <data name="NeedsStart" xml:space="preserve"><value>Сначала укажите дату начала</value></data>
+  <data name="NeedsStart" xml:space="preserve"><value>Сначала укажите дату выхода</value></data>
   <data name="SelectionRemoved" xml:space="preserve"><value>Выбранное значение больше не подходит и удалено: {0}.</value></data>
   <data name="AssignedToSameEmail" xml:space="preserve"><value>назначено на эту рабочую почту</value></data>
   <data name="NoManager" xml:space="preserve"><value>Нет руководителя</value></data>
@@ -69,9 +69,9 @@
   <data name="ReviewReady" xml:space="preserve"><value>Готово</value></data>
   <data name="ReviewNotReady" xml:space="preserve"><value>Не готово</value></data>
   <data name="Reason_notBeforeToday" xml:space="preserve"><value>Должна быть раньше сегодняшнего дня.</value></data>
-  <data name="Reason_beforeStart" xml:space="preserve"><value>Не может быть раньше даты начала.</value></data>
+  <data name="Reason_beforeStart" xml:space="preserve"><value>Не может быть раньше даты выхода.</value></data>
   <data name="Reason_beforeToday" xml:space="preserve"><value>Не может быть раньше сегодняшнего дня.</value></data>
-  <data name="Reason_afterStart" xml:space="preserve"><value>Не может быть позже даты начала.</value></data>
+  <data name="Reason_afterStart" xml:space="preserve"><value>Не может быть позже даты выхода.</value></data>
   <data name="Reason_mustBeEmpty" xml:space="preserve"><value>Для этого типа договора поле должно быть пустым.</value></data>
   <data name="Reason_notReferenceable" xml:space="preserve"><value>Нельзя использовать.</value></data>
   <data name="Reason_notOpen" xml:space="preserve"><value>Не открыто.</value></data>
@@ -99,8 +99,8 @@
   <data name="MatchSameNameAndBirthDate" xml:space="preserve"><value>Те же имя и дата рождения</value></data>
   <data name="MatchSameNameInDirectory" xml:space="preserve"><value>То же имя</value></data>
   <data name="StatusPendingStart" xml:space="preserve"><value>Ожидает выхода</value></data>
-  <data name="StatusActive" xml:space="preserve"><value>Активен</value></data>
-  <data name="StatusCancelled" xml:space="preserve"><value>Отменён</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>Работает</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>Отменено</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>Черновик</value></data>
   <data name="StatusPendingApproval" xml:space="preserve"><value>Ожидает согласования</value></data>
   <data name="StatusInactive" xml:space="preserve"><value>Неактивен</value></data>

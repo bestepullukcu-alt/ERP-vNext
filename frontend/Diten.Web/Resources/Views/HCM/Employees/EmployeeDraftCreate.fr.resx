@@ -27,23 +27,23 @@
   <data name="Previous" xml:space="preserve"><value>Précédent</value></data>
   <data name="Fix" xml:space="preserve"><value>Corriger</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Société</value></data>
-  <data name="StartDate" xml:space="preserve"><value>Date de début</value></data>
+  <data name="StartDate" xml:space="preserve"><value>Date d’arrivée</value></data>
   <data name="WorkerType" xml:space="preserve"><value>Type de collaborateur</value></data>
   <data name="FirstName" xml:space="preserve"><value>Prénom</value></data>
   <data name="MiddleName" xml:space="preserve"><value>Deuxième prénom</value></data>
-  <data name="LastName" xml:space="preserve"><value>Nom de famille</value></data>
+  <data name="LastName" xml:space="preserve"><value>Nom</value></data>
   <data name="DateOfBirth" xml:space="preserve"><value>Date de naissance</value></data>
   <data name="WorkEmail" xml:space="preserve"><value>E-mail professionnel</value></data>
-  <data name="OrganizationUnit" xml:space="preserve"><value>Unité organisationnelle</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>Unité</value></data>
   <data name="Position" xml:space="preserve"><value>Poste</value></data>
   <data name="Manager" xml:space="preserve"><value>Responsable</value></data>
   <data name="ContractType" xml:space="preserve"><value>Type de contrat</value></data>
   <data name="ContractEndDate" xml:space="preserve"><value>Fin de contrat</value></data>
-  <data name="WorkMode" xml:space="preserve"><value>Mode de travail</value></data>
-  <data name="ProbationEndDate" xml:space="preserve"><value>Fin de période d’essai</value></data>
-  <data name="FirstHireDate" xml:space="preserve"><value>Date de première embauche</value></data>
+  <data name="WorkMode" xml:space="preserve"><value>Temps de travail</value></data>
+  <data name="ProbationEndDate" xml:space="preserve"><value>Fin de la période d’essai</value></data>
+  <data name="FirstHireDate" xml:space="preserve"><value>Première date d’embauche</value></data>
   <data name="PersonalEmail" xml:space="preserve"><value>E-mail personnel</value></data>
-  <data name="MobilePhone" xml:space="preserve"><value>Téléphone portable</value></data>
+  <data name="MobilePhone" xml:space="preserve"><value>Téléphone mobile</value></data>
   <data name="WorkerPermanent" xml:space="preserve"><value>Permanent</value></data>
   <data name="WorkerIntern" xml:space="preserve"><value>Stagiaire</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>Durée indéterminée</value></data>
@@ -55,7 +55,7 @@
   <data name="PermissionRequired" xml:space="preserve"><value>L’autorisation {0} est nécessaire.</value></data>
   <data name="NeedsCompany" xml:space="preserve"><value>Choisissez d’abord la société</value></data>
   <data name="NeedsUnit" xml:space="preserve"><value>Choisissez d’abord l’unité</value></data>
-  <data name="NeedsStart" xml:space="preserve"><value>Saisissez d’abord la date de début</value></data>
+  <data name="NeedsStart" xml:space="preserve"><value>Saisissez d’abord la date d’arrivée</value></data>
   <data name="SelectionRemoved" xml:space="preserve"><value>La valeur choisie ne convient plus et a été retirée : {0}.</value></data>
   <data name="AssignedToSameEmail" xml:space="preserve"><value>affecté à cet e-mail professionnel</value></data>
   <data name="NoManager" xml:space="preserve"><value>Aucun responsable</value></data>
@@ -69,9 +69,9 @@
   <data name="ReviewReady" xml:space="preserve"><value>Prêt</value></data>
   <data name="ReviewNotReady" xml:space="preserve"><value>Pas prêt</value></data>
   <data name="Reason_notBeforeToday" xml:space="preserve"><value>Doit être antérieure à aujourd’hui.</value></data>
-  <data name="Reason_beforeStart" xml:space="preserve"><value>Ne peut pas précéder la date de début.</value></data>
+  <data name="Reason_beforeStart" xml:space="preserve"><value>Ne peut pas précéder la date d’arrivée.</value></data>
   <data name="Reason_beforeToday" xml:space="preserve"><value>Ne peut pas précéder aujourd’hui.</value></data>
-  <data name="Reason_afterStart" xml:space="preserve"><value>Ne peut pas suivre la date de début.</value></data>
+  <data name="Reason_afterStart" xml:space="preserve"><value>Ne peut pas suivre la date d’arrivée.</value></data>
   <data name="Reason_mustBeEmpty" xml:space="preserve"><value>Doit rester vide pour ce type de contrat.</value></data>
   <data name="Reason_notReferenceable" xml:space="preserve"><value>Ne peut pas être utilisé.</value></data>
   <data name="Reason_notOpen" xml:space="preserve"><value>N’est pas ouvert.</value></data>
@@ -79,7 +79,7 @@
   <data name="DependenciesTitle" xml:space="preserve"><value>Vérifications impossibles</value></data>
   <data name="Dependency_legalEntity" xml:space="preserve"><value>Société</value></data>
   <data name="Dependency_timeZone" xml:space="preserve"><value>Fuseau horaire de la société</value></data>
-  <data name="Dependency_units" xml:space="preserve"><value>Unités organisationnelles</value></data>
+  <data name="Dependency_units" xml:space="preserve"><value>Unités</value></data>
   <data name="Dependency_positions" xml:space="preserve"><value>Postes</value></data>
   <data name="Dependency_assignments" xml:space="preserve"><value>Affectations de poste</value></data>
   <data name="SearchTemporary" xml:space="preserve"><value>Le contrôle des personnes similaires n'a pas pu être effectué pour le moment. Votre brouillon est enregistré ; réessayez dans quelques instants.</value></data>

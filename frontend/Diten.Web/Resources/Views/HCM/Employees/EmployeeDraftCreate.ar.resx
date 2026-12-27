@@ -34,7 +34,7 @@
   <data name="LastName" xml:space="preserve"><value>اسم العائلة</value></data>
   <data name="DateOfBirth" xml:space="preserve"><value>تاريخ الميلاد</value></data>
   <data name="WorkEmail" xml:space="preserve"><value>البريد الإلكتروني للعمل</value></data>
-  <data name="OrganizationUnit" xml:space="preserve"><value>الوحدة التنظيمية</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>الوحدة</value></data>
   <data name="Position" xml:space="preserve"><value>المنصب</value></data>
   <data name="Manager" xml:space="preserve"><value>المدير</value></data>
   <data name="ContractType" xml:space="preserve"><value>نوع العقد</value></data>
@@ -45,7 +45,7 @@
   <data name="PersonalEmail" xml:space="preserve"><value>البريد الإلكتروني الشخصي</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>الهاتف المحمول</value></data>
   <data name="WorkerPermanent" xml:space="preserve"><value>دائم</value></data>
-  <data name="WorkerIntern" xml:space="preserve"><value>متدرب</value></data>
+  <data name="WorkerIntern" xml:space="preserve"><value>متدرّب</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>غير محدد المدة</value></data>
   <data name="ContractFixedTerm" xml:space="preserve"><value>محدد المدة</value></data>
   <data name="WorkFullTime" xml:space="preserve"><value>دوام كامل</value></data>
@@ -79,7 +79,7 @@
   <data name="DependenciesTitle" xml:space="preserve"><value>تعذر التحقق من</value></data>
   <data name="Dependency_legalEntity" xml:space="preserve"><value>الشركة</value></data>
   <data name="Dependency_timeZone" xml:space="preserve"><value>المنطقة الزمنية للشركة</value></data>
-  <data name="Dependency_units" xml:space="preserve"><value>الوحدات التنظيمية</value></data>
+  <data name="Dependency_units" xml:space="preserve"><value>الوحدات</value></data>
   <data name="Dependency_positions" xml:space="preserve"><value>المناصب</value></data>
   <data name="Dependency_assignments" xml:space="preserve"><value>إسنادات المناصب</value></data>
   <data name="SearchTemporary" xml:space="preserve"><value>تعذّر إجراء التحقق من الأشخاص المشابهين حاليًا. المسودة محفوظة، أعد المحاولة بعد قليل.</value></data>

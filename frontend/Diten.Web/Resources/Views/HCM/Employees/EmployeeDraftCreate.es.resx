@@ -31,21 +31,21 @@
   <data name="WorkerType" xml:space="preserve"><value>Tipo de trabajador</value></data>
   <data name="FirstName" xml:space="preserve"><value>Nombre</value></data>
   <data name="MiddleName" xml:space="preserve"><value>Segundo nombre</value></data>
-  <data name="LastName" xml:space="preserve"><value>Apellido</value></data>
+  <data name="LastName" xml:space="preserve"><value>Apellidos</value></data>
   <data name="DateOfBirth" xml:space="preserve"><value>Fecha de nacimiento</value></data>
   <data name="WorkEmail" xml:space="preserve"><value>Correo de trabajo</value></data>
-  <data name="OrganizationUnit" xml:space="preserve"><value>Unidad organizativa</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>Unidad</value></data>
   <data name="Position" xml:space="preserve"><value>Puesto</value></data>
   <data name="Manager" xml:space="preserve"><value>Responsable</value></data>
   <data name="ContractType" xml:space="preserve"><value>Tipo de contrato</value></data>
   <data name="ContractEndDate" xml:space="preserve"><value>Fin del contrato</value></data>
-  <data name="WorkMode" xml:space="preserve"><value>Modalidad de trabajo</value></data>
+  <data name="WorkMode" xml:space="preserve"><value>Jornada</value></data>
   <data name="ProbationEndDate" xml:space="preserve"><value>Fin del periodo de prueba</value></data>
   <data name="FirstHireDate" xml:space="preserve"><value>Fecha de primera contratación</value></data>
   <data name="PersonalEmail" xml:space="preserve"><value>Correo personal</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Teléfono móvil</value></data>
   <data name="WorkerPermanent" xml:space="preserve"><value>Indefinido</value></data>
-  <data name="WorkerIntern" xml:space="preserve"><value>Becario</value></data>
+  <data name="WorkerIntern" xml:space="preserve"><value>En prácticas</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>Indefinido</value></data>
   <data name="ContractFixedTerm" xml:space="preserve"><value>Temporal</value></data>
   <data name="WorkFullTime" xml:space="preserve"><value>Jornada completa</value></data>
@@ -79,7 +79,7 @@
   <data name="DependenciesTitle" xml:space="preserve"><value>No se pudo comprobar</value></data>
   <data name="Dependency_legalEntity" xml:space="preserve"><value>Empresa</value></data>
   <data name="Dependency_timeZone" xml:space="preserve"><value>Zona horaria de la empresa</value></data>
-  <data name="Dependency_units" xml:space="preserve"><value>Unidades organizativas</value></data>
+  <data name="Dependency_units" xml:space="preserve"><value>Unidades</value></data>
   <data name="Dependency_positions" xml:space="preserve"><value>Puestos</value></data>
   <data name="Dependency_assignments" xml:space="preserve"><value>Asignaciones de puestos</value></data>
   <data name="SearchTemporary" xml:space="preserve"><value>La comprobación de personas similares no se ha podido hacer en este momento. Su borrador está guardado; inténtelo de nuevo en unos instantes.</value></data>

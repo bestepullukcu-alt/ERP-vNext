@@ -34,7 +34,7 @@
   <data name="LastName" xml:space="preserve"><value>Last name</value></data>
   <data name="DateOfBirth" xml:space="preserve"><value>Date of birth</value></data>
   <data name="WorkEmail" xml:space="preserve"><value>Work e-mail</value></data>
-  <data name="OrganizationUnit" xml:space="preserve"><value>Organization unit</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>Unit</value></data>
   <data name="Position" xml:space="preserve"><value>Position</value></data>
   <data name="Manager" xml:space="preserve"><value>Manager</value></data>
   <data name="ContractType" xml:space="preserve"><value>Contract type</value></data>
@@ -47,9 +47,9 @@
   <data name="WorkerPermanent" xml:space="preserve"><value>Permanent</value></data>
   <data name="WorkerIntern" xml:space="preserve"><value>Intern</value></data>
   <data name="ContractIndefinite" xml:space="preserve"><value>Indefinite</value></data>
-  <data name="ContractFixedTerm" xml:space="preserve"><value>Fixed term</value></data>
-  <data name="WorkFullTime" xml:space="preserve"><value>Full time</value></data>
-  <data name="WorkPartTime" xml:space="preserve"><value>Part time</value></data>
+  <data name="ContractFixedTerm" xml:space="preserve"><value>Fixed-term</value></data>
+  <data name="WorkFullTime" xml:space="preserve"><value>Full-time</value></data>
+  <data name="WorkPartTime" xml:space="preserve"><value>Part-time</value></data>
   <data name="DateOfBirthOnRecord" xml:space="preserve"><value>On record</value></data>
   <data name="NameLockedNote" xml:space="preserve"><value>The name comes from the person you matched and cannot be changed here.</value></data>
   <data name="PermissionRequired" xml:space="preserve"><value>You need the permission {0}.</value></data>
@@ -79,7 +79,7 @@
   <data name="DependenciesTitle" xml:space="preserve"><value>Could not be checked</value></data>
   <data name="Dependency_legalEntity" xml:space="preserve"><value>Company</value></data>
   <data name="Dependency_timeZone" xml:space="preserve"><value>Company time zone</value></data>
-  <data name="Dependency_units" xml:space="preserve"><value>Organization units</value></data>
+  <data name="Dependency_units" xml:space="preserve"><value>Units</value></data>
   <data name="Dependency_positions" xml:space="preserve"><value>Positions</value></data>
   <data name="Dependency_assignments" xml:space="preserve"><value>Position assignments</value></data>
   <data name="SearchTemporary" xml:space="preserve"><value>The similar-person check could not be run just now. Your draft is saved; try again in a little while.</value></data>
@@ -102,7 +102,7 @@
   <data name="StatusActive" xml:space="preserve"><value>Active</value></data>
   <data name="StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>Draft</value></data>
-  <data name="StatusPendingApproval" xml:space="preserve"><value>Waiting for approval</value></data>
+  <data name="StatusPendingApproval" xml:space="preserve"><value>Awaiting approval</value></data>
   <data name="StatusInactive" xml:space="preserve"><value>Not active</value></data>
   <data name="DecisionRequired" xml:space="preserve"><value>A decision is needed.</value></data>
   <data name="DecisionSaved" xml:space="preserve"><value>Decision saved.</value></data>

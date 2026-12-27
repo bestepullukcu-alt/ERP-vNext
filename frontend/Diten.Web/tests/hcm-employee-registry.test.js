@@ -355,6 +355,25 @@ describe("HCM employee list", () => {
     }
   });
 
+  it("says a shared word the same way on the form, the list and the profile, in all seven languages", () => {
+    // Left apart on purpose: the form's word for an unread name stands for a unit and a company too, and the two cancel
+    // windows are two windows.
+    const apart = ["NameUnavailable", "CancelDraftKeep", "CancelDraftText", "CancelReason", "CancelReasonInvalid"];
+    const entries = (resource, lang) => new Map([...read("Resources", "Views", "HCM", "Employees", `${resource}.${lang}.resx`)
+      .matchAll(/<data name="([\w.]+)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)].map((m) => [m[1], m[2]]));
+    const differing = new Map();
+    for (const lang of ["en", "tr", "fr", "es", "zh", "ar", "ru"]) {
+      const screens = ["EmployeeDraftCreate", "EmployeeMasterDetail", "EmployeeMasterIndex"].map((resource) => entries(resource, lang));
+      for (const key of new Set(screens.flatMap((words) => [...words.keys()]))) {
+        const said = new Set(screens.filter((words) => words.has(key)).map((words) => words.get(key)));
+        if (said.size > 1) differing.set(key, [...(differing.get(key) || []), lang]);
+      }
+    }
+    expect([...differing].filter(([key]) => !apart.includes(key))).toEqual([]);
+    // A word kept apart that no longer differs in any language has no place in the list.
+    expect(apart.filter((key) => !differing.has(key))).toEqual([]);
+  });
+
   it("explains the employee screens in all seven languages", () => {
     const keys = ["Purpose", "Audience", "Step1Title", "Step1", "Step2Title", "Step2", "Step3Title", "Step3"];
     for (const lang of ["en", "tr", "fr", "es", "zh", "ar", "ru"]) {
