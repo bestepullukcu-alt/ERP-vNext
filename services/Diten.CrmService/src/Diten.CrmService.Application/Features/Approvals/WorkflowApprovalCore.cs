@@ -174,8 +174,10 @@ public sealed class WorkflowApprovalFlow
         }
 
         var now = DateTimeOffset.UtcNow;
+        var submittedFrom = record.Status;
         var current = record;
-        // One retry on an optimistic conflict with a concurrent edit (MOD-0023 already holds the round).
+        // One retry on an optimistic conflict with a concurrent EDIT (MOD-0023 already holds the round). A concurrent SUBMIT
+        // got the same instance (same idempotency key): its round is never written twice, whatever the record's status is now.
         for (var attempt = 0; attempt < 2 && current is not null; attempt++)
         {
             current.ReviewRounds.Add(new ClaimReviewRound
@@ -191,6 +193,11 @@ public sealed class WorkflowApprovalFlow
             }
 
             current = await store.GetAsync(record.TenantId, record.Id, ct);
+            if (current is not null
+                && (current.Status != submittedFrom || current.ReviewRounds.Any(r => r.WorkflowInstanceId == instanceId)))
+            {
+                break;
+            }
         }
 
         return WorkflowApprovalRules.Conflict<TOut>();
@@ -406,8 +413,8 @@ public sealed class WorkflowApprovalFlow
 
 /// <summary>
 /// WP-VW-W3 (W3-BE-c) — the ONE place a round's outcome changes an objection answer or an evidence exception (event
-/// consumer routed by ObjectType, reconcile-on-read, withdraw). Safe to repeat: an outcome lands only on the record's OPEN
-/// round whose workflow instance id matches.
+/// consumer routed by ObjectType, reconcile-on-read, withdraw). Safe to repeat: an outcome lands only on a record IN REVIEW,
+/// on its OPEN round whose workflow instance id matches.
 /// <list type="bullet">
 /// <item><c>approved</c> → the CRM side checks first: an approval by the author / last editor / submitter → <c>draft</c>
 /// + <c>…_sod</c>; an answer whose claims are no longer approved → <c>draft</c> + <c>objection_claim_not_approved</c>; an
@@ -448,7 +455,7 @@ public sealed class WorkflowApprovalOutcomeApplier
         string outcome, string? completedBy, string? reasonCode, DateTimeOffset completedAt, CancellationToken ct)
         => objectType == WorkflowApprovalKind.ObjectionResponse.ObjectType
             ? ApplyAsync(Objections, tenantId, id, workflowInstanceId, outcome, completedBy, reasonCode, completedAt,
-                ObjectionResponseStatuses.Draft, ObjectionRefusalAsync, (r, by, at) =>
+                ObjectionResponseStatuses.InReview, ObjectionResponseStatuses.Draft, ObjectionRefusalAsync, (r, by, at) =>
                 {
                     r.Status = ObjectionResponseStatuses.Approved;
                     r.ApprovedAt = at;
@@ -456,7 +463,7 @@ public sealed class WorkflowApprovalOutcomeApplier
                 }, ct)
             : objectType == WorkflowApprovalKind.VisitEvidenceException.ObjectType
                 ? ApplyAsync(Exceptions, tenantId, id, workflowInstanceId, outcome, completedBy, reasonCode, completedAt,
-                    VisitEvidenceExceptionStatuses.Draft, ExceptionRefusalAsync, (r, by, at) =>
+                    VisitEvidenceExceptionStatuses.InReview, VisitEvidenceExceptionStatuses.Draft, ExceptionRefusalAsync, (r, by, at) =>
                     {
                         r.Status = VisitEvidenceExceptionStatuses.Approved;
                         r.ApprovedAt = at;
@@ -497,7 +504,7 @@ public sealed class WorkflowApprovalOutcomeApplier
 
     private async Task<ClaimReviewApplyResult> ApplyAsync<T>(IWorkflowApprovalStore<T> store, Guid tenantId, Guid id,
         Guid workflowInstanceId, string outcome, string? completedBy, string? reasonCode, DateTimeOffset completedAt,
-        string draftStatus, Func<T, string, CancellationToken, Task<string?>> refusal, Action<T, string, DateTimeOffset> approve,
+        string inReviewStatus, string draftStatus, Func<T, string, CancellationToken, Task<string?>> refusal, Action<T, string, DateTimeOffset> approve,
         CancellationToken ct) where T : EntityBase, IWorkflowApprovable
     {
         if (!ClaimReviewOutcomes.IsValid(outcome))
@@ -521,7 +528,7 @@ public sealed class WorkflowApprovalOutcomeApplier
             }
 
             var round = record.OpenRound();
-            if (round is null || round.WorkflowInstanceId != workflowInstanceId)
+            if (round is null || round.WorkflowInstanceId != workflowInstanceId || record.Status != inReviewStatus)
             {
                 _logger.LogInformation("approval.outcome_ignored Id={Id} Instance={Instance}", id, workflowInstanceId);
                 return ClaimReviewApplyResult.NoMatchingOpenRound;
