@@ -18,8 +18,10 @@ slice: "İki dilim. DL-1: ortak sayfa başlığı parçası (`Views/Shared/Compo
 
 # MOD-0286-FU04 - Shared Page Header and Golden Reference Fixes (ortak sayfa başlığı ve Golden düzeltmeleri)
 
-> **Taslak, rev 02.3, 2026-12-27. Onaylı değil; sahip kararları bekleniyor (O-1, O-2, O-4…O-9).** Yazar: module-pack-author · model
-> Opus 5.5 · effort high. rev 02.3, satır menüsü sayımlarını yeniden ölçer ve kesin / kestirim ayrımıyla yazar; `Platform/Tenants/index.js:664`'ü
+> **Taslak, rev 02.4, 2026-12-27. Onaylı değil; sahip kararları bekleniyor (O-1, O-2, O-4…O-9).** Yazar: module-pack-author · model
+> Opus 5.5 · effort high. rev 02.4, O-7'nin (ayrıntı satırı simgesi) iki seçeneğini sahibe sorulacak biçimde yeniden yazar: B'nin
+> karşıtlığı düzeltilmiş renkleri, oran tabloları, hiza etkisi, ek saat ve Toplantı zemininin kaynak ölçümü ("Değişiklik notu (rev 02.4)";
+> ölçüm `6995172e0`'da, kodu `1a4a09d44` ile aynı). rev 02.3, satır menüsü sayımlarını yeniden ölçer ve kesin / kestirim ayrımıyla yazar; `Platform/Tenants/index.js:664`'ü
 > paket içi tutarsızlıktan çıkarır ("Değişiklik notu (rev 02.3)"; ölçüm `9bc77e222`'de, kodu `1a4a09d44` ile aynı). rev 02.2, rev 02.1'in (`179d0e60`) dar bağımsız kontrol kaydındaki üç DÜŞÜK bulguyu kapatır
 > (`docs/records/reviews/MOD-0286-FU04/2026-12-27-179d0e60.md`, UYGUN) ve CT · Destek'in 2026-12-27 tarihli kararlarını (O-3 kapandı,
 > O-9 CT önerisi, O-10 kapısı) işler; kapanışlar "Değişiklik notu (rev 02.2)" tablosunda. rev 02.1, rev 02'nin (`c616872d`) kontrol
@@ -44,6 +46,18 @@ slice: "İki dilim. DL-1: ortak sayfa başlığı parçası (`Views/Shared/Compo
 > Tutarlılık: dört modülün ortak parça listesi `docs/roadmap/plans/four-modules-shared-parts.md` sayfa başlığının yerini
 > `Components/PageHeader/_PageHeader.cshtml`, yazanını MOD-0286-FU04 olarak planlar (`e5fbd4c3d:…:18`, `:40`; aynı dosya
 > `chore/ct/mg-ct-03` ucunda `21c74fab5:…:18`, `:21`, `:22`, `:46`). Dosya main'de yok (`git merge-base --is-ancestor e5fbd4c3d origin/main` -> değil).
+
+## Değişiklik notu (rev 02.4)
+
+| Madde | Kapanış (rev 02.4) |
+|---|---|
+| O-7 seçenek metni | Sahibe soru biçimi: "A: her yerde yalnız mavi simge, Toplantı dahil; B: her yerde zeminli, renkler okunur hâle getirilerek." Sahip kararı hücresi "bekleniyor" kalır (O-7, Owned Objects 6) |
+| B'nin karşıtlığı | rev 02.3'teki B (simge `--bs-primary`, zemin `--bs-primary-bg-subtle`) koyu temada 2,81:1, gecikmiş alanda açık temada 2,84:1 veriyordu (metin dışı öğe için gereken 3:1'in altı). Düzeltilmiş B yalnız var olan tema değişkenlerini kullanır; dört durumda simge / zemin 3,33–9,91:1 (Owned Objects 6 tablosu, `color-mix` gerekmedi) |
+| A'nın karşıtlığı | Aynı dört durum, simge kart zemininde: 3,38–4,05:1; bugünkü gri simge açık temada 2,55:1 (Owned Objects 5 ve 6) |
+| Hiza | Sütun 22 -> 32 px'in etkisi ölçüldü: 55 görünüm / 547 alan ve 8 betik / 17 eşleşme doğrulandı; 537 alan simgeyi doğrudan ilk çocuk taşır, 10 alan (`Tasks/TaskTypes/Details.cshtml`) simgeyi etiketin içinde taşır, 6 görünümde alanın değerinde ikinci bir simge var; B'nin zemini bu yüzden `> i` ile yalnız doğrudan çocuğa uygulanır (Owned Objects 6) |
+| Ek saat | B: +4–5 saat (eski +1,5–2); A: +0,25 saat (zeminsizlik testi); eklerle DL-2 en çok 16 saat (eski 13) (Owned Objects 6, Dependencies) |
+| Toplantı zemini | Yeniden ölçüldü: main'de, bu klonun 1214 dalında ve 69 çalışma kopyasında yok; kaynak ölçülemedi, aranan ifadeler yazılı. A seçilirse Toplantı'daki zemin Toplantı işinde kalkar; ne zaman yeni XMC-001 satırı gerektiği yazıldı (Owned Objects 6, FU04-T8) |
+| Bağlı yerler | Module Summary e, Ownership, Golden etki tablosu, Repo Scope e, Dependencies tahmini, Failure Path, AC-22, Test Expectations, sabotaj tablosu (SB-E0…SB-E3), risk tablosu, FU04-T8, O-7, X-5, Implementation Notes 10 |
 
 ## Değişiklik notu (rev 02.3)
 
@@ -125,7 +139,8 @@ DL-2, sahibin Golden ve ortak bileşen üzerindeki düzeltmelerini tek PR'da top
   (Owned Objects 4).
 - **d) BL-681 (ayrıntı sayfalarındaki bilgi ikonları mavi)** — `.backbone-preview-field i` rengi `#97a3b6` -> `var(--bs-primary)`;
   gecikmiş alan (`.backbone-preview-field-overdue`) kırmızı kalır.
-- **e) Ek, sahip kararına bağlı — simge zemini** — aynı kuralda yalnız renk mi, renk + açık mavi zemin mi (O-7; çizim Owned Objects 6).
+- **e) Ek, sahip kararına bağlı — simge zemini** — A: her yerde yalnız mavi simge, Toplantı dahil; B: her yerde zeminli, renkler
+  okunur hâle getirilerek (O-7; çizim, renk / oran tabloları ve hiza Owned Objects 6).
 - **f) Ek, öneri — açılır kutuda uzun ad** — `backbone-custom.css:7600`'deki genel `display: flex` kuralı tek seçimli Select2'de uzun adın
   okun altına girmesine yol açar (çıkarım); kural yalnız kişi / pozisyon seçicisine daraltılır (O-8; Owned Objects 7).
 
@@ -136,8 +151,8 @@ BL-686 `:11172`, BL-688 `:11198`, BL-690 `:11225`.
 
 **Kapsam içi.** Yeni ortak parça ve modeli; iki Golden'ın başlık blokları; Golden Compact form kartları ve Golden Slim form paneli
 açıklamaları ile iki Golden'ın 14 resx dosyası; `diten-datatable.js` `renderActions`; `shared/diten-invite-card.js:86`;
-`WorkCenterNext/app.js:1838` ve `:1839` (yalnız sahip O-9 CT önerisini kabul ederse; `:1836` değişmez); `backbone-custom.css:482` (O-7'de B seçilirse ayrıca `:474-486` ve
-gecikmiş alan kuralı `:7626-7628`; O-8 kabul edilirse `:7600`); bunların testleri.
+`WorkCenterNext/app.js:1838` ve `:1839` (yalnız sahip O-9 CT önerisini kabul ederse; `:1836` değişmez); `backbone-custom.css:482` (O-7'de B seçilirse ayrıca `:474-486`,
+koyu tema satırı ve gecikmiş alan kuralının `:7626-7628` hemen ardına bir kural; `:7626-7628` değişmez; O-8 kabul edilirse `:7600`); bunların testleri.
 
 **Kapsam dışı.**
 
@@ -433,6 +448,17 @@ Bu liste sahibin Work Center gözden geçirmesi içindir (BL-688 "Work Center'da
   Procurement, Shared, SupplyChain, Tasks, TimeEntry, WorkingCalendar. Betikler: `CRM/TerritoryManagement/plan-vs-current.js`,
   `DocumentManagement/MasterRegister/index.js`, `MasterData/LegalEntities/details.js`, `Organization/organization-unit-custom-fields.js`,
   `Platform/AuditLog/index.js`, `Platform/Tenants/details.js`, `Tasks/details-page.js`, `WorkCenterNext/app.js`. CT ölçümü (55, 8, 17) tuttu.
+- Alan yapısı (rev 02.4, `1a4a09d44`, salt okunur Python ile her eşleşmenin açılış etiketi ve kapanışına kadar okundu): görünümlerdeki 547
+  alanın 537'si simgeyi alanın doğrudan ilk çocuğu `<i>` olarak taşır; 10'u (`Tasks/TaskTypes/Details.cshtml:37-125`) simgeyi etiketin
+  (`span.backbone-preview-label`) içinde taşır ve ızgaranın ilk sütununa simge değil etiket düşer; 6 görünümde alanın değerinde ikinci bir
+  `<i>` vardır (ör. `SupplyChain/Claims/_DetailsQuickView.cshtml` kopyalama düğmesi; öteki beşi `CRM/Knowledge/Details.cshtml`,
+  `MasterDataManagement/StockBehaviour/_StockBehaviourSectionCard.cshtml`, `Platform/WorkingCalendars/Details.cshtml`,
+  `SupplyChain/Returns/_DetailsQuickView.cshtml`, `WorkingCalendar/Overrides/Details.cshtml`). Betiklerdeki 17 eşleşmenin 15'i alan kurar
+  ve simgeyi ilk çocuk yazar, 2'si yorumdur (`Tasks/details-page.js:16`, `WorkCenterNext/app.js:3077`). `.backbone-preview-field i` bir
+  soyundan seçicisidir: bugünkü renk (ve d)'nin mavisi) bu 16 iç simgeye de uygulanır.
+- Karşıtlık (WCAG göreli parlaklık, salt okunur Python; metin dışı öğe için gereken 3:1): bugünkü gri `#97a3b6` açık temada kart
+  zemininde (`--bs-paper-bg` `#fff`) 2,55:1, koyu temada (`#2b2c40`) 5,35:1; d)'den sonra `--bs-primary` `#696cff` açıkta 4,05:1, koyuda
+  3,38:1. Bu, O-7'nin A seçeneğidir (tablo Owned Objects 6).
 - BL-681'in yapım tetikleyicisi "10 Ocak 2027 sonrasında MOD-0286 ile"dir; bu paket onu öne alır. Sahibe sorulur (O-4).
 
 ### 6. DL-2e — ayrıntı satırındaki simgenin zemini (ek; karar sahibin)
@@ -440,42 +466,160 @@ Bu liste sahibin Work Center gözden geçirmesi içindir (BL-688 "Work Center'da
 **Gözlem (CT aktarımı):** Toplantı ayrıntısında ayrıntı satırlarındaki bilgi simgesi mavi zeminli görünüyor; sahip "Golden Compact'ta
 da bunu düzeltmek gerekir muhtemelen" dedi.
 
-**Ölçüm.** Zeminin geldiği kural bu ağaçta bulunamadı:
+**Sahibe soru (O-7).** "A: her yerde yalnız mavi simge, Toplantı dahil; B: her yerde zeminli, renkler okunur hâle getirilerek." Karar
+sahibindir; sahibe bu bölümün çizimi ve tabloları gösterilmeden kesinleşmez.
 
-- main'de `.backbone-preview-field i` (`backbone-custom.css:481-486`) yalnız `color`, `font-size`, `line-height`, `margin-top` taşır; zemin
-  yok. Bu sınıfı hedefleyen başka kural yok (`backbone-custom.css` içindeki `backbone-preview` kuralları `:442-500`, `:763-767`,
-  `:7626-7631`; öteki CSS dosyalarında 0).
-- main'deki Toplantı ayrıntısı (`Views/Meetings/Details.cshtml:52-77`) ayrıntı satırlarında simge kullanmıyor (yalnız
-  `backbone-preview-label` / `-value`). Gözlenen sayfa main'de değil; yerel dallarda ve yerel çalışma kopyalarında da
-  `Views/Meetings/Details.cshtml` içinde `backbone-preview-field` bulunamadı (son 15 Toplantı dalı ve bütün `.claude/worktrees/*`).
-- Aday (çıkarım, ölçülmedi): ürünün tek "mavi zeminli simge" kuralı `.backbone-preview-avatar` (`:456-462`: 44×44 px, `background:
-  #e7e7ff`, `color: #5f48ff`; 28 kullanım, ör. Golden Slim `_DetailsQuickView.cshtml:10` panel başlığı). Toplantı işi bu sınıfı ya da
-  benzerini satır simgesinde kullanmış olabilir. Kesin kaynak için Toplantı kulesinin dalı ya da ekran görüntüsü gerekir.
-- Golden Compact ve Golden Slim ayrıntı satırları aynı sınıfı kullanır (`Details.cshtml` 12 alan, `_DetailsQuickView.cshtml` 5 alan) ve
-  bugün zeminsizdir.
+**Toplantı zemininin kaynağı (rev 02.4 ölçümü): ölçülemedi.** Aranan yerler ve sonuçları:
 
-**İki seçenek (tek çizim). Karar sahibin; sahibe gösterilmeden kesinleşmez (O-7).**
+- main (`1a4a09d44` = `origin/main`): `Views/Meetings/Details.cshtml:52-77` ayrıntı satırları simgesizdir (yalnız
+  `backbone-preview-label` / `-value`); bu sayfadaki tek simgeler kart başlıklarındadır (`:53`, `:83`, `:95`, `:110`,
+  `h6.card-section-title`), onların kuralı `backbone-custom.css:3546-3550` yalnız boyut ve renk verir, zemin vermez.
+- Bütün dallar (bu klonda 1214 dal ucu, yerel ve uzak): `Views/Meetings/Details.cshtml`'in üç ayrı sürümü var (`6d3d49dc2` 728 uçta,
+  `5477039ed` 122 uçta, `74b9ade83` 19 uçta); üçünde de `backbone-preview-field`, `bg-label`, `avatar`, `field-icon`, `rounded` yok.
+  `wwwroot/assets/js/Meetings/details.js` hiçbir uçta yok. Dosyaya dokunan son commit `4ab7a90b5` (2026-10-04).
+- Geçmiş: `git log --all -S'backbone-preview-field' -- frontend/Diten.Web/Views/Meetings frontend/Diten.Web/wwwroot/assets/js/Meetings`
+  0 commit; aynı yollar için `-S'backbone-preview-avatar'` ve `-S'avatar-initial'` 0; `-S'bg-label-primary'` yalnız `be471444e`
+  (liste durum rozeti, bugün `Meetings/index.js:48`). `git log --all -G'backbone-preview-field' -- '*.css'` üç commit verir
+  (`32300561c`, `3e3fccae5`, `300df34c9`); hiçbiri simgeye zemin vermez, `.backbone-preview-field i` her sürümde aynı dört bildirimi taşır.
+- Yerel çalışma kopyaları (69 `git worktree`): hiçbir `Views/Meetings/*.cshtml` ya da `js/Meetings/*.js` dosyasında
+  `backbone-preview-field` yok.
+- main'deki "renkli zeminli simge" kuralları (`backbone-custom.css`): `.backbone-preview-avatar` `:456-462`, `.security-method-icon.is-active`
+  `:3588`, `.security-score-icon` `:3772`, `.wcn-business-icon` `:5235`, `.diten-tree-icon.lvl-0` `:6951`, `.wr-item-avatar` `:8092`,
+  `.diten-help-step-icon` `:8569`; hiçbiri Toplantı'ya özgü değil.
+
+Çıkarım (ölçülmedi): gözlenen zemin bu klonda olmayan bir kopyadadır (Toplantı kulesinin kendi kopyası) ya da başka bir yüzeydir
+(ör. `.backbone-preview-avatar`). Kesin kaynak için Toplantı kulesinin dalı ya da ekran görüntüsü gerekir. Golden Compact (`Details.cshtml`
+12 alan) ve Golden Slim (`_DetailsQuickView.cshtml` 5 alan) aynı sınıfı kullanır ve bugün zeminsizdir.
+
+**Çizim (iki seçenek).**
 
 ```text
-  Bugün (main)              Seçenek A: yalnız renk         Seçenek B: renk + zemin
-  +--------------------+    +--------------------+         +------------------------+
-  | #   KOD            |    | #   KOD            |         | [#]  KOD               |
-  |     GR-001         |    |     GR-001         |         |      GR-001            |
-  | @   AD             |    | @   AD             |         | [@]  AD                |
-  |     Örnek kayıt    |    |     Örnek kayıt    |         |      Örnek kayıt       |
-  +--------------------+    +--------------------+         +------------------------+
-   simge gri #97a3b6         simge mavi                     simge mavi, açık mavi kare
-   zemin yok                 var(--bs-primary)              zemin (öneri: tema değişkeni
-   sütun 22px (:476)         zemin yok, sütun 22px          --bs-primary-bg-subtle, yuvarlak köşe)
-                             = d) BL-681'in aynısı          sütun 22px -> yaklaşık 32px
+  Bugün (main)              Seçenek A: yalnız mavi simge   Seçenek B: zeminli, renkler okunur
+  +--------------------+    +--------------------+         +--------------------------+
+  | #   KOD            |    | #   KOD            |         | [ # ]  KOD               |
+  |     GR-001         |    |     GR-001         |         | [   ]  GR-001            |
+  | @   AD             |    | @   AD             |         | [ @ ]  AD                |
+  |     Örnek kayıt    |    |     Örnek kayıt    |         | [   ]  Örnek kayıt       |
+  +--------------------+    +--------------------+         +--------------------------+
+   simge gri #97a3b6         simge var(--bs-primary)        32x32 px açık mavi kare, köşe
+   zemin yok                 zemin yok                      var(--bs-border-radius); simge
+   sütun 22 px (:476)        sütun 22 px                    rengi temaya göre (tablo)
+                             = d) BL-681'in aynısı          sütun 22 px -> 32 px
 ```
 
-- **A:** ek iş yok; d) ile aynı satır. Toplantı tarafındaki zemin varsa Toplantı işinde kaldırılır (Golden'a uyar).
-- **B:** `:474-486` değişir: simgeye zemin, iç boşluk ve köşe; ızgara sütunu (`:476` `22px`) büyür, 55 görünüm ve 8 betikte satır hizası
-  değişir; gecikmiş alan (`:7626`) zemini de kırmızıya çevirmelidir (ayrı kural). Renk sabit `#e7e7ff` değil tema değişkeni olur (koyu
-  tema). Ek tahmin: 1,5–2 saat (CSS, test, açık / koyu tema ve telefon denemesi).
-- Yazar önerisi (sahip kararı değil; karar bekleniyor, O-7): DL-2'de, sahip hangisini seçerse; yazar A'yı önerir (Golden bugün zeminsiz;
-  B, 55 görünümün yerleşimini değiştirir).
+**Renk ve karşıtlık (WCAG göreli parlaklık; salt okunur Python, `L = 0,2126 R + 0,7152 G + 0,0722 B`, doğrusallaştırılmış sRGB; oran
+`(L1 + 0,05) / (L2 + 0,05)`; simge metin dışı öğedir, gereken 3:1).** Değerler varsayılan temanın değişkenleridir
+(`vendor/css/core.css`: açık `:7-132`, koyu `:134-188` ve `:8087-8132`; kart zemini `--bs-card-bg` = `--bs-paper-bg`, açık `#fff`
+`:8056`, koyu `#2b2c40` `:8123`, koyu `.card` `:12568`). Sayfa zemini (`--bs-body-bg`) alanların altında değildir; alanlar kartın ya
+da hızlı bakış bölümünün (`.backbone-preview-section`, `background: var(--bs-card-bg)`, `backbone-custom.css:464-468`) içindedir.
+
+Seçenek A — simge doğrudan kart zemininde (zemin yok):
+
+| Tema · durum | Simge | Kart zemini | Simge / kart |
+|---|---|---|---|
+| açık · normal | `var(--bs-primary)` `#696cff` | `#ffffff` | 4,05:1 |
+| açık · gecikmiş | `var(--bs-danger)` `#ff3e1d` (`:7626-7628`, değişmez) | `#ffffff` | 3,52:1 |
+| koyu · normal | `var(--bs-primary)` `#696cff` | `#2b2c40` | 3,38:1 |
+| koyu · gecikmiş | `var(--bs-danger)` `#ff3e1d` | `#2b2c40` | 3,88:1 |
+
+Seçenek B (düzeltilmiş) — rev 02.3'teki B (simge `--bs-primary` / `--bs-danger`, zemin `--bs-primary-bg-subtle` / `--bs-danger-bg-subtle`)
+koyu-normalde 2,81:1, açık-gecikmişte 2,84:1 veriyordu. Düzeltilmiş B'de zemin aynı kalır, simge rengi yalnız bu iki durumda temanın
+kendi "vurgu metni" değişkenine geçer; bütün renkler var olan değişkenlerdir, `color-mix` gerekmez:
+
+| Tema · durum | Simge | Zemin | Simge / zemin | Simge / kart | Zemin / kart |
+|---|---|---|---|---|---|
+| açık · normal | `var(--bs-primary)` `#696cff` | `var(--bs-primary-bg-subtle)` `#e7e7ff` | 3,33:1 | 4,05:1 | 1,22:1 |
+| açık · gecikmiş | `var(--bs-danger-text-emphasis)` `#66190c` | `var(--bs-danger-bg-subtle)` `#ffe0db` | 9,91:1 | 12,29:1 | 1,24:1 |
+| koyu · normal | `var(--bs-primary-text-emphasis)` `#a5a7ff` | `var(--bs-primary-bg-subtle)` `#35365f` | 5,19:1 | 6,23:1 | 1,20:1 |
+| koyu · gecikmiş | `var(--bs-danger-text-emphasis)` `#ff8b77` | `var(--bs-danger-bg-subtle)` `#4d2f3a` | 5,17:1 | 5,99:1 | 1,16:1 |
+
+Türetme: açık temada `--bs-primary-bg-subtle` `#e7e7ff`, `color-mix(in srgb, var(--bs-paper-bg) 84%, var(--bs-primary))`'nin sonucuyla
+aynıdır, yani Sneat'in `.bg-label-primary` tonu (`core.css:15032-15035`, `--bs-bg-label-tint-amount: 84%` `:8052`). `--bs-*-text-emphasis`
+değişkenleri temaya göre yeniden tanımlıdır (açık `:53`, `:58`; koyu `:150`, `:155`), bu yüzden gecikmiş kural tek kuraldır. Zemin / kart
+oranı süs içindir, 3:1 gerekmez (bilgiyi simge taşır). Seçilmeyen yol: gecikmiş simge `var(--bs-danger)` kalsın diye zemin
+`color-mix(in srgb, var(--bs-paper-bg) 90%, var(--bs-danger))` olursa açıkta `#ffece8` 3,09:1, koyuda `#402e3c` 3,56:1 verir; oran sınırda,
+zemin karttan güç ayrılır (1,14:1 ve 1,09:1). Bedeli: B'de gecikmiş simge etiket ve değerden (`--bs-danger`) farklı bir kırmızı tonudur
+(açıkta koyu, koyuda açık). Ölçüm notu (A ve B'de aynı, bu paket değiştirmez): gecikmiş etiket ve değer metni `#ff3e1d` açık kartta 3,52:1,
+metin için gereken 4,5:1'in altında; kapsam dışı "açık renkli rozet ve düğme kontrastı" satırına girer. Oranlar varsayılan ana renk
+içindir; şablon özelleştiricisi kullanıcıya ana rengi değiştirtir (`wwwroot/assets/js/config.js:345-350`, `controls: ['color', …]`),
+başka ana renkte oranlar ölçülmedi (A ve B için aynı sınır).
+
+**B'nin CSS'i (öneri; uygulayıcı satır numaralarını işin tabanında yeniden ölçer).**
+
+```text
+:476   grid-template-columns: 22px minmax(0, 1fr);  ->  grid-template-columns: 2rem minmax(0, 1fr);   (32 px)
+yeni (:481-486'nın ardı)
+.backbone-preview-field > i {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2rem; height: 2rem; margin-top: 0;
+    border-radius: var(--bs-border-radius);
+    background-color: var(--bs-primary-bg-subtle);
+}
+[data-bs-theme=dark] .backbone-preview-field:not(.backbone-preview-field-overdue) > i { color: var(--bs-primary-text-emphasis); }
+yeni (:7626-7628'in hemen ardı; :7626-7628 değişmez)
+.backbone-preview-field-overdue > i {
+    color: var(--bs-danger-text-emphasis);
+    background-color: var(--bs-danger-bg-subtle);
+}
+```
+
+Simge rengi açık temada `:482`'den (`var(--bs-primary)`, d) gelir. `> i` (doğrudan çocuk) bilerek seçilmiştir: soyundan `i` olsaydı zemin
+ve 32 px kutu `TaskTypes`'ın etiket içi 10 simgesine ve 6 görünümün değer içi simgelerine (ör. kopyalama düğmesi) de geçerdi (Owned
+Objects 5). Koyu tema satırındaki `:not(.backbone-preview-field-overdue)` olmazsa koyu temada gecikmiş simge maviye döner (koyu satırın
+özgüllüğü gecikmiş kuralınkinden yüksektir).
+
+**Hiza: sütun 22 -> 32 px (yalnız B).**
+
+- Kapsam (Owned Objects 5, rev 02.4'te doğrulandı): 55 görünüm / 547 alan, 8 betik / 15 alan kurucu. Zemin ve 32 px kutu 537 görünüm
+  alanına ve 15 betik kurucusuna gelir; sütun genişliği 547 alanın hepsinde değişir.
+- Etiket ve değer: ızgaranın ikinci sütunu 10 px sağa kayar (sağdan sola dilde sola); `column-gap: .75rem` değişmez. Kutu 32 px yüksektir,
+  etiket (`.875rem`, satır yüksekliği `1.375`) + `mt-1` + değer iki satırlık bloğu yaklaşık 44 px'tir (çıkarım, hesap): iki satırlı alanda
+  satır yüksekliği değişmez, `align-items: start` korunur; simgenin ortası bugünkü gibi etiket satırının değil, kutunun ortasına (etiketle
+  değer arasına) düşer. Bu görünür bir yerleşim değişikliğidir, çizimdeki gibidir.
+- `Tasks/TaskTypes/Details.cshtml` (10 alan): ilk sütunda etiket durur; sütun 32 px'e çıkınca bu sayfanın etiket sütunu da genişler. Bugünkü
+  görünümü tarayıcıda ölçülmedi; denemede bakılır (bozuksa ayrı izleme maddesi, bu paket o sayfaya dokunmaz).
+- Dar ekran ve hızlı bakış: hızlı bakış paneli `min(568px, 100vw)` (`:442-445`); 375 px'te değer sütunu 10 px daralır, uzun değer daha erken
+  kırılır (`overflow-wrap: anywhere`, `:496`, taşma yok). Golden Slim `_DetailsQuickView.cshtml` 5 alan tam genişlikte; Golden Compact
+  `Details.cshtml` 12 alan `col-md-6` ızgarasında.
+- Bozulma riski: 🟡 — yalnız görsel; tıklama ve veri değişmez. En olası bozulmalar: `TaskTypes` etiket sütunu, değer içinde simgesi olan
+  6 görünüm (seçici `> i` ile korunur), betikle kurulan Work Center alanları (`app.js:3167`, `:3314` gecikmiş ve çakışma alanları).
+- Ölçüm: (1) durağan test (d)'nin dosyası) üretim CSS'inden `:476` sütununu `2rem`, `> i` kuralının `width` / `height` `2rem` ve
+  `background-color` değişkenini, koyu satırın `:not(.backbone-preview-field-overdue)` taşıdığını ve gecikmiş `> i` kuralının `:7626-7628`'den
+  sonra geldiğini okur (AC-22, SB-E1…SB-E3). (2) Tarayıcı denemesinde (E3) Golden Compact Details, Golden Slim hızlı bakış, Work Center
+  gecikmiş görev, `TaskTypes` Details ve `SupplyChain/Claims` hızlı bakışta, 1440 ve 375 px, `en` ve `ar`, açık ve koyu temada:
+  `getBoundingClientRect` ile kutu 32×32, etiketin başlangıcı kutu kenarı + 32 + 12 px; `getComputedStyle` ile simge ve zemin renkleri
+  okunup yukarıdaki dört oran yeniden hesaplanır; kopyalama düğmesi simgesinin zeminsiz kaldığı görülür. Görüntüler ve okunan değerler kabul
+  kaydına bağlanır.
+
+**Toplantı ayrıntısı.**
+
+- A seçilirse: Toplantı ayrıntısındaki zemin de kalkmalıdır ("her yerde yalnız mavi simge"). Bu paket Toplantı görünümüne dokunmaz
+  (`Views/Meetings/**` korunan yol); zemini kaldırmak Toplantı işinin (MOD-0357) işidir. Zemin ortak kuraldan (`.backbone-preview-field i`)
+  gelmiyor (main'de ve bu klonun hiçbir dalında bu kural zemin taşımıyor); A seçilince d)'nin testi ortak kuralda zemin olmadığını kilitler
+  (SB-E0). Toplantı işi zemini ortak CSS'e yazarsa o test Toplantı'nın PR'ında kırmızı olur ve iş Golden'a uyar.
+- B seçilirse: Toplantı ayrıntısı `.backbone-preview-field` ile yazılırsa zemini ortak kuraldan alır; kendi zemin kuralı varsa Toplantı
+  işinde kaldırılır (iki kural olmaz).
+- XMC-001: bugün yeni X satırı gerekmez; FU04 Toplantı dosyasına ve Toplantı için yazılmış bir kurala dokunmaz. Bir koşulla gerekir:
+  FU04 DL-2 başlamadan önce Toplantı'nın simge zemini main'e ortak `backbone-custom.css`'te girerse, A'da onu kaldırmak (B'de onu
+  değiştirmek) MOD-0357 için yazılmış bir kurala dokunmaktır; o zaman yeni bir X satırı (MOD-0357 sahibi) açılır ve satırlar yeniden
+  ölçülür. İzleme: FU04-T8.
+
+**Ek saat (yazarın tahmini).**
+
+| Kalem | A | B |
+|---|---|---|
+| CSS (sütun, `> i` kutusu, koyu tema satırı, gecikmiş kural) | 0 (d ile aynı satır) | 0,5 |
+| İki tema (koyu satırın özgüllüğü, gecikmiş simgenin koyuda maviye dönmemesi) | 0 | 0,5 |
+| Gecikmiş alan (Work Center'da gecikmiş görev verisi, açık / koyu) | 0 (AC-18'de zaten) | 0,5 |
+| Hiza kontrolü (beş yüzey, 1440 / 375 px, `en` / `ar`) | 0 | 1–1,5 |
+| Test (durağan CSS testi, sabotaj ve kayıt) | 0,25 (zeminsizlik iddiası, SB-E0) | 0,75–1 |
+| Tarayıcı denemesi (renk okuma, oranlar, görüntüler, kabul kaydı) | 0 (AC-21 ortak denemede) | 0,75–1 |
+| Toplam | +0,25 saat | +4–5 saat |
+
+rev 02.3'teki "+1,5–2 saat" iki temayı, gecikmiş alanı ve hiza kontrolünü ayrı saymıyordu.
+
+- Yazar önerisi (sahip kararı değil; karar bekleniyor, O-7): A (Golden bugün zeminsiz; ek iş 0,25 saat; B 547 alanın yerleşimini
+  değiştirir ve gecikmiş simgenin tonunu etiketten ayırır).
 
 ### 7. DL-2f — açılır kutuda (Select2) uzun ad okun altına giriyor (ek; öneri)
 
@@ -523,7 +667,7 @@ tahmin: 1–1,5 saat (CSS, durağan test, kişi seçicisinde, uzun adlı düz bi
 | b) BL-690 kart açıklamaları | yapılacak — `_Form.cshtml:46`, `:89`, `:103`, `:139` + 7 resx; `Details.cshtml:37`, `:79`, `:87`, `:129` öneri (isteğe bağlı) | yapılacak (öneri, sahibe gösterilmeden kesinleşmez) — kart yok, çünkü form yan panelde (`_CreateEditOffcanvas.cshtml`); panel başlığının altına tek açıklama + 7 resx |
 | c) BL-688 davet kartı | Compact'ta yok, çünkü davet kartı yalnız takvim yüzeylerinde (Work Center, Toplantı takvimi) çizilir; Golden'da davet yok | Slim'de yok, çünkü davet kartı yalnız takvim yüzeylerinde çizilir; Golden'da davet yok |
 | d) BL-681 mavi simgeler | yapılacak, ortak CSS'ten kendiliğinden — `Details.cshtml` 12 alan (`:40` … `:162`); dosyaya dokunulmaz | yapılacak, ortak CSS'ten kendiliğinden — `_DetailsQuickView.cshtml` 5 alan; dosyaya dokunulmaz |
-| e) simge zemini (O-7) | zaten doğru (bugün zeminsiz; A seçilirse d ile biter) — B seçilirse yapılacak, ortak CSS'ten kendiliğinden, `Details.cshtml` 12 alan | zaten doğru (bugün zeminsiz; A seçilirse d ile biter) — B seçilirse yapılacak, ortak CSS'ten kendiliğinden, `_DetailsQuickView.cshtml` 5 alan |
+| e) simge zemini (O-7) | zaten doğru (bugün zeminsiz; A seçilirse d ile biter, zeminsizlik testle kilitlenir) — B seçilirse yapılacak, ortak CSS'ten kendiliğinden, `Details.cshtml` 12 alan, sütun 32 px | zaten doğru (bugün zeminsiz; A seçilirse d ile biter, zeminsizlik testle kilitlenir) — B seçilirse yapılacak, ortak CSS'ten kendiliğinden, `_DetailsQuickView.cshtml` 5 alan, sütun 32 px |
 | f) açılır kutuda uzun ad (O-8) | yapılacak, ortak CSS'ten kendiliğinden — `_Form.cshtml:60` kutusu kurala tabi; bugün uzun adlı seçenek yok, uzun ad kusuru görünmez; form kutusu `allowClear` taşımaz, liste süzgeci `filterPriority` taşır (temizleme düğmesi etkisi tarayıcıda ölçülmedi) | yapılacak, ortak CSS'ten kendiliğinden — `_CreateEditOffcanvas.cshtml:48` kurala tabi; uzun adlı seçenek yok; kutu `allowClear: true` (`index.js:127`), liste süzgeci `filterPriority` de; temizleme düğmesi etkisi tarayıcıda ölçülmedi |
 
 ## Entity Fields
@@ -561,7 +705,9 @@ Yok. Paket entity, alan ya da veri tutmaz.
 - c) `frontend/Diten.Web/wwwroot/assets/js/shared/diten-invite-card.js` (`:86`); yalnız sahip O-9 CT önerisini kabul ederse
   `frontend/Diten.Web/wwwroot/assets/js/WorkCenterNext/app.js` (yalnız `:1838` yorum ve `:1839` simge; `:1836` değişmez); yeni test `frontend/Diten.Web/tests/invite-card-decline-tone.test.js`
 - d) `frontend/Diten.Web/wwwroot/assets/css/backbone-custom.css` (`:482`); yeni test `frontend/Diten.Web/tests/preview-field-icon-colour.test.js`
-- e) yalnız O-7'de B seçilirse: aynı CSS dosyası `:474-486` ve gecikmiş alan kuralı `:7626-7628`; testi d)'nin dosyasında
+- e) O-7'de A seçilirse: CSS değişmez, d)'nin test dosyasına zeminsizlik iddiası; B seçilirse: aynı CSS dosyası `:474-486` (sütun `:476`,
+  yeni `> i` kuralı ve koyu tema satırı) ve gecikmiş alan kuralının `:7626-7628` hemen ardına bir `> i` kuralı (`:7626-7628` değişmez);
+  testi d)'nin dosyasında (Owned Objects 6)
 - f) yalnız O-8 kabul edilirse: aynı CSS dosyası `:7600`; yeni test `frontend/Diten.Web/tests/select2-single-rendered-scope.test.js`
 
 Bir dilimin PR'ı yalnız o dilimin satırlarını değiştirir (AC-19).
@@ -596,7 +742,8 @@ Golden'ın `index.js` dosyaları, Golden `Create.cshtml` / `Edit.cshtml`, `_Deta
 - **Onay ön koşulları:** açık kararların kapanma zamanı yalnız "Açık sahip kararları" tablosunun "Kapanma zamanı" sütunundadır (O-1
   registry satırı dahil); XMC-001 satırları (X-1…X-7) ilgili dilim başlamadan kapanır. O-3, O-10 ve O-11 kapandı ("Kapanan kararlar").
 - **Tahmin (kule):** DL-1 yaklaşık 3 saat; DL-2 7–9,5 saat (yazarın kırılımı: a 2–2,5; b 2–3; c 0,5–1; d 1–1,5; ortak tarayıcı
-  denemesi ve PR 1,5). Ekler (yazarın tahmini): e) A seçilirse 0, B seçilirse +1,5–2 saat; f) +1–1,5 saat. Eklerle DL-2 en çok 13 saat.
+  denemesi ve PR 1,5). Ekler (yazarın tahmini): e) A seçilirse +0,25 saat, B seçilirse +4–5 saat (kırılım Owned Objects 6); f) +1–1,5
+  saat. Eklerle DL-2 en çok 16 saat (B ve f ile).
   BL-686'nın ilk parça tahmini (4–5 saat) Toplantı ayrıntısını da içeriyordu; burada yok.
 - **Hedef tarih:** kod 3–5 Ocak 2027 (BL-686, BL-690 tetikleyicileri; ortak parça listesi `21c74fab5:…:18` "kod en erken 30 Aralık").
 
@@ -663,7 +810,9 @@ dayanır (AC-1, AC-6). `Breadcrumbs` boşsa
 - **Eşzamanlılık:** `diten-datatable.js`'e dört iş sırayla ve aynı anda tek yazarla yazar (Dependencies; CT kararı O-10). FU04 DL-2
   yalnız kapı açıkken başlar: FU36 DL-1 birleşti ya da 2026-12-30'a kadar FU36 onay satırı gelmedi; aynı anda tek yazar. Arkadaki iş
   öndekinin birleşmesinden sonra main'i alır, çakışmayı kendi çözer ve kendi değişikliğini yeniden ölçer. `_Form.cshtml` iki dilimde değişir; sonra gelen yeniden ölçülür.
-- **Gecikmiş alan:** `:482` değişikliği (ve B seçilirse zemin) gecikmiş alanın kırmızısını ezmemeli (AC-17; SB-D1).
+- **Gecikmiş alan:** `:482` değişikliği (ve B seçilirse zemin) gecikmiş alanın kırmızısını ezmemeli (AC-17; SB-D1). B'de koyu tema
+  satırı gecikmiş simgeyi maviye çevirmemeli (`:not(.backbone-preview-field-overdue)`, AC-22, SB-E2); zemin ve 32 px kutu alanın iç
+  simgelerine (etiket ya da değer içi) geçmemeli (`> i`, SB-E3).
 - **Açılır kutu:** f) kişi / pozisyon seçicisinin iki katmanlı satırını bozmamalı (`:7599` `.diten-opt` hâlâ esnek kutuda; AC-23);
   `allowClear`'lı düz kutuda temizleme düğmesi üreticinin yerine dönmeli (AC-23 (2); bugünkü yeri tarayıcıda ölçülmedi).
 - **Sağdan sola ve dar ekran:** `ar` ve 375 px genişlikte Golden başlıkları bugünküyle aynı görünür (AC-21). Biçim B'de `flex-wrap` yok;
@@ -709,7 +858,7 @@ Karar: Gateway değişikliği gereksiz; endpoint yok, integration-agent işi yok
 - [ ] AC-19 (zorunlu) — Kapsam: her dilimin PR'ında `git diff --name-only <taban> <iş>` yalnız Repo Scope'ta o dilime yazılı dosyaları listeler; tek istisna `scripts/run_record.py`'nin yazdığı koşu kanıtıdır (`docs/records/audits/**`, aynı PR'da ya da ayrı bir kayıt commit'iyle gelir; başka kanıt yolu kabul edilmez); ana paket ve `.antigravity/**` aynı blob'dur.
 - [ ] AC-20 (zorunlu) — CI: `ui-compliance` işi ve frontend test işleri PR başında yeşildir; kabul kaydı koşu kimliğini ve baş commit'i adlandırır.
 - [ ] AC-21 (zorunlu) — Tarayıcı denemesi (E3): DL-1 için beş Golden sayfası 1440 px ve 375 px genişlikte `en`, `tr`, `ar` dillerinde tabanla yan yana ekran görüntüsüyle aynı görünür; DL-2 için Golden Compact ve Slim listelerinde satır menüsü çizgisi, Compact form açıklamaları, Slim panel açıklaması (O-5'e bağlı) ve takvim davet kartında kırmızı Reddet açık ve koyu temada görüntülenir; görüntüler kabul kaydına bağlanır.
-- [ ] AC-22 (isteğe bağlı) — DL-2e, yalnız O-7'de B seçilirse: `.backbone-preview-field i` sahibin gördüğü çizimdeki zemini tema değişkeniyle taşır (sabit renk kodu yok); gecikmiş alan simgesinin hem rengi hem zemini kırmızı ailesindendir; d)'nin test dosyası bunu üretim CSS'inden okur ve zemin bildirimi silinince kırmızı olur (SB-E1); Golden Compact `Details` ve Golden Slim hızlı bakış açık / koyu temada ekran görüntüsüyle kayda geçer. A seçilirse bu madde "uygulanmaz, A seçildi" diye kayda geçer.
+- [ ] AC-22 (isteğe bağlı) — DL-2e, O-7 sahip kararına göre (Owned Objects 6). **A seçilirse:** `preview-field-icon-colour.test.js` üretim `backbone-custom.css`'inde seçicisi `.backbone-preview-field` simgesini hedefleyen (`.backbone-preview-field i`, `.backbone-preview-field > i`, `.backbone-preview-field-overdue i` ve `> i`) hiçbir kuralda `background` ya da `background-color` bildirimi olmadığını okur; SB-E0 testi kırmızı yapar, geri alınca yeşil; `:476` `22px` kalır. **B seçilirse:** (1) `:476` `grid-template-columns: 2rem minmax(0, 1fr)`; (2) `.backbone-preview-field > i` kuralı `width: 2rem`, `height: 2rem` ve `background-color: var(--bs-primary-bg-subtle)` taşır (sabit renk kodu yok); (3) `[data-bs-theme=dark] .backbone-preview-field:not(.backbone-preview-field-overdue) > i` kuralı `color: var(--bs-primary-text-emphasis)` taşır; (4) `.backbone-preview-field-overdue > i` kuralı `color: var(--bs-danger-text-emphasis)` ve `background-color: var(--bs-danger-bg-subtle)` taşır ve dosyada `:7626-7628`'den sonra gelir; `:7626-7628` tabandakiyle aynıdır; (5) zemin ve kutu bildirimleri yalnız `> i` seçicilerindedir, soyundan `i` seçicisinde yoktur; d)'nin test dosyası (1)–(5)'i üretim CSS'inden okur ve SB-E1, SB-E2, SB-E3 her biri testi kırmızı yapar, geri alınca yeşil; (6) tarayıcıda (E3) Golden Compact Details, Golden Slim hızlı bakış, Work Center gecikmiş görev, `Tasks/TaskTypes/Details` ve `SupplyChain/Claims` hızlı bakışta, 1440 ve 375 px, `en` ve `ar`, açık ve koyu temada `getComputedStyle` ile okunan simge ve zemin renklerinden hesaplanan simge / zemin oranı dört durumun (açık-normal, açık-gecikmiş, koyu-normal, koyu-gecikmiş) her birinde en az 3:1'dir (beklenen 3,33 / 9,91 / 5,19 / 5,17), `getBoundingClientRect` ile simge kutusu 32×32 px'tir ve kopyalama düğmesi simgesi zeminsizdir; görüntüler ve okunan değerler kabul kaydına bağlanır. O-7 kapanmazsa bu madde "uygulanmadı, sahip kararı bekliyor" diye kayda geçer (FU04-T8).
 - [ ] AC-23 (isteğe bağlı) — DL-2f, yalnız O-8 kabul edilirse: `backbone-custom.css`'te `.select2-selection--single .select2-selection__rendered` için `display: flex` yalnız `.diten-opt` taşıyan seçime uygulanır (seçicisiz genel kural kalmaz); `select2-single-rendered-scope.test.js` bunu üretim CSS'inden okur ve kapsam kaldırılınca kırmızı olur (SB-F1); tarayıcıda (1) uzun adlı düz bir seçimde metin okun önünde üç noktayla kesilir, (2) değer seçili `allowClear`'lı düz tek seçimli bir kutuda (ör. Golden Slim panel `#slimReferenceType`) temizleme düğmesi tabanla yan yana görüntüde sağda (sağdan sola dilde solda) durur, (3) Görev formundaki kişi seçicisinin iki katmanlı satırı bozulmaz; üçü ekran görüntüsüyle kayda geçer. (2)'nin bugünkü durumu tarayıcıda ölçülmedi; tabandaki görüntü kayda "önce" olarak girer.
 
 ## Test Expectations
@@ -751,7 +900,8 @@ yükleme yöntemi):
 **DL-2b…f durumları:** `golden-card-descriptions.test.js` dört kart için başlık `mb-1` + hemen ardından `p.card-section-desc` + anahtarın
 7 resx'te varlığı ve İngilizce dışı farkı; O-5 kapanınca Slim panel için aynı. `invite-card-decline-tone.test.js` gerçek
 `DitenInviteCard.render` ile iki ton; yalnız sahip O-9 CT önerisini kabul ederse `app.js` sözlüğünde `acceptInvite: 'bx-check-circle'` ve `accept: 'bx-check'` (yorum satırı `:1838` testle değil AC-15'teki fark denetimiyle ve incelemeyle ölçülür).
-`preview-field-icon-colour.test.js` CSS kural sırası, özgüllük ve iki renk (B seçilirse zemin). `select2-single-rendered-scope.test.js`
+`preview-field-icon-colour.test.js` CSS kural sırası, özgüllük ve iki renk; O-7'ye göre A'da zeminsizlik, B'de sütun, `> i` kutusu ve
+zemini, koyu tema satırı ve gecikmiş `> i` kuralı (AC-22). `select2-single-rendered-scope.test.js`
 (O-8) `display: flex` bildiriminin yalnız `.diten-opt` kapsamlı seçicide durduğunu üretim CSS'inden okur.
 
 **Sabotaj tablosu:**
@@ -773,7 +923,10 @@ yükleme yöntemi):
 | SB-C2 | (yalnız sahip O-9 CT önerisini kabul ederse; etmezse satır uygulanmaz) `app.js:1839` yeniden `'bx-check'` | aynı dosyanın simge durumu |
 | SB-D1 | `.backbone-preview-field-overdue i` kuralı `:481`'in üstüne taşınır | `preview-field-icon-colour.test.js` sıra durumu |
 | SB-D2 | `:482` yeniden `#97a3b6` | aynı dosyanın renk durumu |
-| SB-E1 | (B seçilirse) simge zemini bildirimi silinir | aynı dosyanın zemin durumu |
+| SB-E0 | (A seçilirse) `:481-486`'ya `background-color: var(--bs-primary-bg-subtle);` eklenir | `preview-field-icon-colour.test.js` zeminsizlik durumu |
+| SB-E1 | (B seçilirse) `.backbone-preview-field > i` kuralındaki `background-color` bildirimi silinir | aynı dosyanın zemin durumu |
+| SB-E2 | (B seçilirse) koyu tema satırından `:not(.backbone-preview-field-overdue)` silinir (koyu temada gecikmiş simge maviye döner) | aynı dosyanın gecikmiş-koyu durumu |
+| SB-E3 | (B seçilirse) `.backbone-preview-field > i` seçicisi `.backbone-preview-field i` yapılır (zemin iç simgelere geçer) | aynı dosyanın doğrudan çocuk durumu |
 | SB-F1 | (O-8 kabul edilirse) `:has(> .diten-opt)` kapsamı kaldırılır | `select2-single-rendered-scope.test.js` |
 
 Koşu kayıtları `scripts/run_record.py` ile tutulur.
@@ -830,7 +983,8 @@ sayılır, çözümleyicinin kapatamadığı çağrılar elle okunur (Owned Obje
 8. MOD-0018-FU36'nın `diten-datatable.js` yazarı olduğu bu ağaçta doğrulanamadı (Dependencies).
 9. Golden kural farkları (var olan, bu paket değiştirmez): `frontend-details-template.md:31-46` `h4.mb-1` + Home konum satırı, Golden Details
    `h5.mb-0`; `frontend-js-standard.md:56` "primary delete + dropdown quickView/edit", Golden'da birincil quickView ve menüde edit + delete.
-10. Ek 1 (simge zemini): CT `:481`'i işaret etti; main'de `:481-486` zemin taşımıyor, kaynak bulunamadı (Owned Objects 6). Ek 2 (açılır
+10. Ek 1 (simge zemini): CT `:481`'i işaret etti; main'de `:481-486` zemin taşımıyor, kaynak bulunamadı; rev 02.4'te bütün dallarda,
+    geçmişte ve çalışma kopyalarında yeniden arandı, yine ölçülemedi (Owned Objects 6). Ek 2 (açılır
     kutu): CT "`:7600` çevresi" dedi; kural tam `:7600` (`display: flex`), bloğu MOD-0024 seçicisinindir (`:7514-7515`).
 11. **Kimlik numarası: neden FU03 değil.** `git log --all --oneline -G'MOD-0286-FU03'` ve `git log --all -S'0286-FU03'` paket
     commit'leri dışında 0 commit döndürür (ölçüm commit'i `02d51aaf5`; 2026-12-27'de `ed9315aae`'de yeniden koşuldu, tek eşleşme bu
@@ -863,7 +1017,7 @@ tehlikeli işleme çizgi konmaz. Sayfa çizgiyi kendisi yazmaz."
 | DL-2b açıklamalar | 🟢 | Yalnız yeni metin; 7 dil ve 375 px denenir (AC-21); Slim sabitlenen "başlık yok" kararı bozulmaz |
 | DL-2c davet | 🟢 | Reddet rengi; simge yalnız sahip O-9 CT önerisini kabul ederse (iki satır, `app.js:1838` yorum ve `:1839` simge); açık/koyu tema denenir; renge (ve O-9 kabul edilirse simgeye) test eklenir |
 | DL-2d simgeler | 🟡 | 55 görünüm, 8 betik; koyu temada karşıtlık; gecikmiş alanın kırmızısı kural sırasına dayanır (AC-17, AC-18) |
-| DL-2e zemin (B) | 🟡 | Izgara sütunu büyür, 55 görünümde hiza değişir; gecikmiş alan zemini ayrıca kırmızılaşmalı |
+| DL-2e zemin (B) | 🟡 | Sütun 22 -> 32 px: 55 görünüm / 547 alan ve 8 betik / 15 kurucuda etiket ve değer 10 px kayar; `Tasks/TaskTypes/Details` etiket sütunu genişler; koyu temada ve gecikmiş alanda simge rengi değişkenle değişir (oranlar Owned Objects 6); önlem `> i`, `:not(...)`, AC-22 ölçümü ve SB-E1…SB-E3. A seçilirse 🟢: yalnız zeminsizlik testi (SB-E0) |
 | DL-2f açılır kutu | 🟡 | Bütün tek seçimli Select2 kutuları, `allowClear`'lı olanlarda temizleme düğmesinin yeri de (119 betik dosyası, tarayıcıda ölçülmedi); kişi seçicisinin iki katmanlı satırı bozulmamalı (AC-23); `:has` destekleyen tarayıcı gerekir |
 
 ## Follow-up Items
@@ -877,7 +1031,7 @@ tehlikeli işleme çizgi konmaz. Sayfa çizgiyi kendisi yazmaz."
 | FU04-T5 | Konum satırının erişilebilirliği: `aria-label` yerelleştirme (CT kararı O-3 ile DL-1'de `"breadcrumb"` aynen kaldı; yerelleştirme bu maddededir), son öğede `aria-current="page"`, dar ekranda `flex-wrap` | MOD-0286 | 🟡 ekran okuyucu İngilizce "breadcrumb" okur; telefonda düğmeler sıkışabilir (bugün de) |
 | FU04-T6 | Work Center'daki öteki Reddet düğmeleri (Owned Objects 4 tablosu) sahibin Work Center gözden geçirmesinde karşılaştırılır | MOD-0024 | 🟢 davet kartı ve takvim kartı farklı renkte kalır |
 | FU04-T7 | Golden paketleri (DEV-0000, DEV-0001) başlığın parçadan geldiğini anmıyor | developer-enablement | 🟢 kod doğru; paket metni geride kalır |
-| FU04-T8 | O-7 kapanmazsa: simge zemini kararı ve Toplantı ayrıntısındaki zeminin kaynağı | MOD-0286 + Toplantı kulesi | 🟢 Golden zeminsiz kalır; Toplantı ile Golden farklı görünür |
+| FU04-T8 | O-7 kapanmazsa simge zemini kararı; her durumda Toplantı ayrıntısındaki zeminin kaynağı (rev 02.4'te ölçülemedi: main, 1214 dal ucu, 69 çalışma kopyası). A seçilirse Toplantı'daki zemin Toplantı işinde kalkar; Toplantı zemini FU04 DL-2'den önce ortak CSS'te main'e girerse yeni X satırı (MOD-0357) açılır | MOD-0286 + Toplantı kulesi (MOD-0357) | 🟢 Golden zeminsiz kalır; Toplantı ile Golden farklı görünebilir |
 | FU04-T9 | O-8 kapanmazsa: `:7600` genel `display: flex` kuralının daraltılması (2027-01-10 sonrası) | MOD-0286 + MOD-0024 | 🟡 uzun adlı her tek seçimli kutuda ad okun altına girer; `allowClear`'lı kutularda temizleme düğmesi yanlış yerde kalabilir (çıkarım, tarayıcıda ölçülmedi) |
 
 ## Teslim dilimleri
@@ -901,7 +1055,7 @@ sütunundadır; paketin öteki bölümleri buraya bağlanır. O-3, O-10 ve O-11 
 | O-4 | BL-681'in öne alınması (kayıttaki tetikleyici 10 Ocak 2027 sonrası) | Sahip | Yazar önerisi: DL-2'de yapılsın (tek satır CSS, test ve tarayıcı denemesiyle) | bekleniyor | Açık; sahibe sorulacak | Onaydan önce |
 | O-5 | Slim panel açıklaması (çizim, Owned Objects 3) ve dört Compact açıklamasının metni | Sahip (metin için ikinci onaylayan da olabilir) | Yazar önerisi: çizimdeki yer ve Owned Objects 3'teki metinler | bekleniyor | Açık; sahibe gösterilmeden kesinleşmez | DL-2 kabulünden önce; kapanmazsa DL-2 kabul edilmez (AC-12, AC-13) |
 | O-6 | Compact Details kart açıklamaları (AC-14) | Sahip | Yazar önerisi: aynı dört anahtarla evet | bekleniyor | Açık | DL-2 başlamadan; kapanmazsa DL-2 onsuz gider, AC-14 uygulanmaz |
-| O-7 | Ayrıntı satırı simgesi: yalnız renk (A) mi, renk + açık mavi zemin (B) mi (çizim Owned Objects 6) | Sahip | Yazar önerisi: A (ek iş yok); B +1,5–2 saat | bekleniyor | Açık; sahibe gösterilmeden kesinleşmez; zeminin Toplantı'daki kaynağı ölçülemedi | DL-2 başlamadan; kapanmazsa DL-2 onsuz gider, AC-22 uygulanmaz, FU04-T8 |
+| O-7 | Ayrıntı satırı simgesi. A: her yerde yalnız mavi simge, Toplantı dahil; B: her yerde zeminli, renkler okunur hâle getirilerek (çizim, renk / oran tabloları, hiza ve ek saat Owned Objects 6) | Sahip | Yazar önerisi: A (+0,25 saat; dört durumda simge / kart 3,38–4,05:1; Toplantı'daki zemin Toplantı işinde kalkar). B +4–5 saat (dört durumda simge / zemin 3,33–9,91:1; sütun 32 px, 547 alanda etiket ve değer kayar) | bekleniyor | Açık; sahibe gösterilmeden kesinleşmez; zeminin Toplantı'daki kaynağı ölçülemedi (rev 02.4) | DL-2 başlamadan; kapanmazsa DL-2 onsuz gider, AC-22 uygulanmaz, FU04-T8 |
 | O-8 | Açılır kutuda uzun ad ve `allowClear`'lı düz kutuda temizleme düğmesinin yeri: `:7600` kuralının `.diten-opt` taşıyan seçime daraltılması | Sahip (ve X-7) | Yazar önerisi: DL-2'de, +1–1,5 saat; etki uzun adla sınırlı değil, 119 betik dosyası `allowClear` geçirir (tarayıcıda ölçülmedi, AC-23 (2)) | bekleniyor | Açık | DL-2 başlamadan; kapanmazsa DL-2 onsuz gider, AC-23 uygulanmaz, FU04-T9 (2027-01-10 sonrası) |
 | O-9 | Work Center davet kabul simgesi `bx-check` -> `bx-check-circle` (`WorkCenterNext/app.js:1839`, `acceptInvite`) ve `:1838` yorumunun `:1831` sözlüğüyle tutarlı güncellenmesi (Owned Objects 4 (a)–(c)); `:1836` (`accept`) değişmez | Sahip (ve X-2) | CT önerisi (CT · Destek, 2026-12-27). Kaynak: CT · 4Modul'ün 2026-12-27 tarihli "Toplantı liste ve Oluştur gezisi" iletisinin 4. maddesi; istek BL-688'e ek ölçüm olarak geldi (Toplantı'da Kabul Et `bx-check-circle`, Work Center davetinde `bx-check`); ardından aynı kaynak "ikonda yalnız :1839 (acceptInvite) değişsin, :1836'ya dokunma" dedi. Bu bir kule kaynağıdır; sahibin kendi sözü kayıtlı değil. BL-688 "Ne" satırı (`21c74fab5:…product-backlog.md:11204`) simgeyi anmaz | bekleniyor | Açık; sahibe tek iletiyle sorulacak. Kabul edilirse DL-2c'ye girer (AC-15 simge ve yorum kısmı, SB-C2, X-2); hayır derse kalem paketten çıkar: `app.js` değişmez, X-2 sorulmaz | DL-2 başlamadan; kapanmazsa kalem paketten çıkar, AC-15 simge kısmı ve SB-C2 uygulanmaz |
 
@@ -915,7 +1069,7 @@ sözüyle dolar; içindeki "öneri" metinleri yazar önerisidir, karar değildir
 | X-2 | Work Center `WorkCenterNext/app.js:1838` ve `:1839` (`:1836` değişmez) | MOD-0024 (WC1B künyesi `owner: platform-team`, `MOD-0024-WC1B-frontend-wiring-module-manifest.md:14`) | Davet kabul simgesi (`acceptInvite`, `:1839`) ve onu anlatan yorum (`:1838`), iki satır | Bekliyor (yalnız sahip O-9 CT önerisini kabul ederse sorulur; hayır derse satır düşer) |
 | X-3 | Davet kartı `shared/diten-invite-card.js:86` (betik üç görünümde yüklenir: CRM ziyaret, Toplantı, Work Center; kartı çizenler yalnız Toplantı takvimi ve Work Center) | MOD-0357 Toplantı (management-governance; künye `MOD-0357-management-review-cadence.md:11`, değer yazılmadı) ve MOD-0024 Work Center | Reddet rengi | Bekliyor |
 | X-4 | Paylaşılan liste bileşeni `diten-datatable.js` | MOD-0286 sahibi (K3). Dayanak: MOD-0286-FU02'nin K-2'si ("liste bileşeni MOD-0286 sayfa deseni kapsamında"); K-2 bir CT kararıdır ve onaylanmamış taslak pakette durur (FU02 rev 05.3, `status: draft`, yerel dal `49b26c8fe`, main'de değil); FU02 değişir ya da onaylanmazsa bu dayanak yeniden sorulur; etkilenen ekranlar: kesin 24 çağrı 11 üst klasörde (CRM, DevEnablement, MasterData, Organization, PPM, Platform, Procurement, Tasks, TimeEntry, Warehouse, WorkingCalendar), kestirimle yaklaşık 79 çağrı 17 üst klasörde (Owned Objects 2) | Satır menüsü çizgisi | Bekliyor. Yazar önerisi (karar değil): sahibin tek kararı yeter, çünkü değişiklik yalnız görseldir ve kural bileşen varsayılanıdır; sahip alan alan izin isterse MOD-0286-FU02'nin XMC-001 tablosu düzeni izlenir |
-| X-5 | Paylaşılan stil `backbone-custom.css:482` (ve B seçilirse `:474-486`) | MOD-0286 sahibi (K3); etkilenen 17 üst klasör (Owned Objects 5) | Ayrıntı alanı simge rengi (ve zemini) | Bekliyor. Yazar önerisi (karar değil): X-4 ile aynı |
+| X-5 | Paylaşılan stil `backbone-custom.css:482` (ve B seçilirse `:474-486`, koyu tema satırı ve `:7626-7628`'in ardına bir kural) | MOD-0286 sahibi (K3); etkilenen 17 üst klasör (Owned Objects 5) | Ayrıntı alanı simge rengi (ve zemini) | Bekliyor. Yazar önerisi (karar değil): X-4 ile aynı |
 | X-6 | İki başka modül testinde üç iddia satırı: `tests/tasks-form-golden-alignment.test.js:70` ve `:89` (Görev formu, MOD-0024), `tests/wcn-detail-last-four.test.js:81` (Work Center, MOD-0024); `:82` değişmez | MOD-0024 | Yalnız Golden metnini okuyan üç satır, parçayı da okuyacak (Repo Scope DL-1); CT kararı O-3 ile parça `<nav aria-label="breadcrumb">`'ı harfi harfine taşıdığından `:70` ve `:81`'in aradığı dizi anlamıyla korunur | Bekliyor; reddedilirse DL-1 birleşemez (üç iddia kırmızı olur) |
 | X-7 | Paylaşılan stil `backbone-custom.css:7600` (MOD-0024 kişi / pozisyon seçicisi bloğu `:7514-7600`) | MOD-0024 ve MOD-0286 sahibi (K3) | Tek seçimli Select2'de `display: flex` kapsamı | Bekliyor (yalnız O-8 kabul edilirse sorulur) |
 
