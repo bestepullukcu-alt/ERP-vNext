@@ -41,7 +41,7 @@ public static class PricingApprovalKinds
 /// <summary>
 /// The ONE place a round's outcome changes a price list or a rule (event consumer, reconcile-on-read, and the decision
 /// endpoint itself — which applies at once, so a decision taken here never waits for the event bus). Safe to repeat: an
-/// outcome lands only on the record's OPEN round whose workflow instance id matches.
+/// outcome lands only on a record IN REVIEW, on its OPEN round whose workflow instance id matches.
 /// </summary>
 public sealed class PricingApprovalOutcomeApplier
 {
@@ -71,10 +71,10 @@ public sealed class PricingApprovalOutcomeApplier
         string? completedBy, string? reasonCode, DateTimeOffset completedAt, CancellationToken ct)
         => objectType == PricingApprovalKinds.PriceList.ObjectType
             ? ApplyAsync(Lists, tenantId, id, workflowInstanceId, outcome, completedBy, reasonCode, completedAt,
-                PriceListStatuses.Draft, ListRefusalAsync, PublishListAsync, PricingChangeEntityTypes.PriceList, ct)
+                PriceListStatuses.InReview, PriceListStatuses.Draft, ListRefusalAsync, PublishListAsync, PricingChangeEntityTypes.PriceList, ct)
             : objectType == PricingApprovalKinds.PricingRule.ObjectType
                 ? ApplyAsync(Rules, tenantId, id, workflowInstanceId, outcome, completedBy, reasonCode, completedAt,
-                    PricingRuleStatuses.Draft, RuleRefusalAsync, ActivateRuleAsync, PricingChangeEntityTypes.PricingRule, ct)
+                    PricingRuleStatuses.InReview, PricingRuleStatuses.Draft, RuleRefusalAsync, ActivateRuleAsync, PricingChangeEntityTypes.PricingRule, ct)
                 : Task.FromResult(ClaimReviewApplyResult.NotFound);
 
     // ── what is checked again when an approval lands ─────────────────────────────────────────────────────────────
@@ -167,7 +167,7 @@ public sealed class PricingApprovalOutcomeApplier
     }
 
     private async Task<ClaimReviewApplyResult> ApplyAsync<T>(IWorkflowApprovalStore<T> store, Guid tenantId, Guid id, Guid workflowInstanceId,
-        string outcome, string? completedBy, string? reasonCode, DateTimeOffset completedAt, string draftStatus,
+        string outcome, string? completedBy, string? reasonCode, DateTimeOffset completedAt, string inReviewStatus, string draftStatus,
         Func<T, string, CancellationToken, Task<string?>> refusal, Func<T, string, DateTimeOffset, CancellationToken, Task> approve,
         string entityType, CancellationToken ct) where T : EntityBase, IWorkflowApprovable
     {
@@ -192,7 +192,7 @@ public sealed class PricingApprovalOutcomeApplier
             }
 
             var round = record.OpenRound();
-            if (round is null || round.WorkflowInstanceId != workflowInstanceId)
+            if (round is null || round.WorkflowInstanceId != workflowInstanceId || record.Status != inReviewStatus)
             {
                 return ClaimReviewApplyResult.NoMatchingOpenRound;
             }

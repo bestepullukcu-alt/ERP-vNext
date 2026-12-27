@@ -9,7 +9,7 @@ entity_base: EntityBase
 status: ready-for-dev
 build_gate: open
 operational_runtime_gate: closed
-owner: TBD
+owner: AT
 branch: feature/pvg/mod-0232-build-test-governance
 started: 2026-08-04
 target: TBD
@@ -643,6 +643,45 @@ Future implementation test expectations must include:
 
 ## Implementation Notes
 
+Slice-table planning basis (2026-12-21): the canonical pack and
+`execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv` at
+`0c0e06095aee6e5f64bccfefda1b55fa502d4946` contain no MOD-0232 DL identity; queue item PVG-M1-05
+records governance work, not a delivery slice. `execution/portfolio/master-development-plan.md` at that
+commit contains no MOD-0232 capability-plan row; an external capability-plan version/row was not supplied.
+The existing W-3C delivery label is not a capability ID or plan MVP. Therefore the first slice table below
+uses `plan kimliği yok` and `plan satırı yok`; it invents no plan mapping or registered work-package ID.
+DL-1 reserves the core-record contract boundary (identity, persistent data, authorization, tenant and audit),
+not a working persistent record: only its existing non-operational contracts/planning are within the build gate.
+Persistent/runtime delivery remains blocked by the more specific operational gate and all existing dependencies.
+DL-2 is independent of delivering DL-1: it evaluates only the already existing production contracts through
+no-dictionary tests. It cannot deliver persistence, actual audit, import, licensed content or clinical readiness.
+A future work package must name only its actual slice/subset; no whole-pack work-package grant is supplied.
+
+### Governance acceptance — 2026-12-21
+
+Ali accepted M1-05 D1–D4 as planning policy; the acceptance is recorded in
+[PVG owner decision acceptance](../../../../docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md).
+The source is [M1-05 MedDRA decisions](../../../../docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-05-MEDDRA-DECISIONS.md)
+at `0c0e06095aee6e5f64bccfefda1b55fa502d4946`. This note records the accepted direction; it does not
+prove executed licensing, clinical acceptance, implemented controls, or operational readiness.
+
+| Accepted item | Planning policy and remaining evidence |
+|---|---|
+| D1 | Preserve OD-5's MSSO-only source and licensed-tenant envelope. NY/Legal is accountable for written MSSO confirmation and executed agreement evidence mapping provider, sponsor/CRO, tenant legal entity, dataset/version/language and permitted storage/search/display/export/cache/backup. A system-developer licence is not customer production entitlement. Renewal/expiry, removal and lawful archive/restore handling remain to be confirmed; no retention year is selected. |
+| D2 | AT continues package coordination/ownership as a role, with no new person/account mapping. PVG technical implementation/operations executes future import; QA plus PVG-QPPV or an explicitly authorized clinical delegate accept use/activation; NY/Legal owns licence accountability. The importer cannot alone activate its own load. Named persons, backups and delegations remain TBD. A separately approved import package must evidence original authorized source, subscription reference, version/language/update identity, file SHA-256, controlled loader configuration, integrity/hierarchy/rejection checks, safe audit/correlation and no activation after failed loading; no such checks were run here. |
+| D3 | Preserve explicit immutable snapshots and original case/assignment version binding: candidate load → technical validation → QA plus QPPV/clinical-delegate acceptance → activation for entitled tenants. Record source-file digest and update identity with version/language. A new release never activates automatically. Recode requires a separate reasoned scope, reviewed preview/diff, approval and append-only history. Rollback changes only the active pointer to a prior approved, still licensed snapshot; clinical decisions are not erased/overwritten. Failed rollback closes access and enters exception review. Immutability grants no perpetual storage right. Target version/language, date, case scope, acceptance threshold and rollback authorities remain TBD. |
+| D4 | Reconcile `owner: TBD` to the previously assigned AT package role. Clinical business ownership stays with PVG-QPPV or an explicitly authorized delegate; role-to-person mapping and delegation remain TBD. Governance acceptance does not assert AT's personal acceptance, validate an account, or supply a version-bound package approval row. |
+
+OD-5's resolved MSSO, immutable-version, append-only and licence-scope controls remain binding; its historical
+release labels are not a current release selection. CODESET, MOD-0231 source-term/lifecycle, audit/evidence/workflow,
+masking/authorization/trace and MOD-0234 contracts remain operational blockers. The unchecked source/licence/import
+and other operational checklist entries below/above still require concrete evidence and owner approvals; accepting
+planning policy does not tick them. No build/buy/partner or AI provider/tool selection is made.
+`status: ready-for-dev` and `build_gate: open` retain only the separate-work-package non-operational class-library
+contracts/tests boundary; `operational_runtime_gate: closed` stays closed. No runtime, import, licensed term
+redistribution, code/test execution or dispatch is authorized by this governance note. Normal independent review,
+version-bound approval, authorized account/HIGH and mode gates remain CT responsibilities before any future dispatch.
+
 - Use canonical name exactly: `MedDRA Coding`.
 - Treat DCP-004 W-3C as delivery planning context only; it authorizes build/test class-library contracts/tests but
   does not authorize operational runtime work.
@@ -675,6 +714,13 @@ Future implementation test expectations must include:
 - No API host, frontend, gateway, operational runtime, appsettings, seed, collection, migration, job, dictionary
   import, dictionary redistribution, static MedDRA data, cache/search index, partner integration, AI, export,
   delete, or bulk-delete file is in scope for this build/test gate.
+
+## Teslim dilimleri
+
+| dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
+|---|---|---|---|---|---|
+| DL-1 | Çekirdek kayıt sözleşme sınırı; operasyonel teslim kapalı | Owned Objects, Entity Fields, Validation Rules, Authorization Convention, Dependencies, Runtime Constraints | Non-operational sözleşme/plan incelemesi; kimlik, kalıcı veri, yetki, kiracı ve gerçek denetim teslim kanıtı yok; operasyon kapıları ayrıca zorunlu | plan kimliği yok | plan satırı yok |
+| DL-2 | DL-1'den bağımsız — mevcut sözleşmelerde sözlük gerektirmeyen test eksikleri | Test Expectations, Failure Path to Verify, Acceptance Criteria | Gelecek ayrı onaylı işte gerçek mevcut guard/service dalına bağlı no-dictionary test ve kontrollü olumsuz kanıt; bugün test/build/coverage veya klinik/runtime kanıtı yok | plan kimliği yok | plan satırı yok |
 
 ## Follow-up Items
 

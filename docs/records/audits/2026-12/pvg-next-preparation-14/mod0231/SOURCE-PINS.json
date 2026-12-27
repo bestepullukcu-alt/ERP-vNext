@@ -1,0 +1,3182 @@
+{
+  "schema": "preparation-source-pins-v1",
+  "author": "/root/pvg_mod0231_boundary_prep_14",
+  "requested_profile": "inherited",
+  "actual_profile": "unknown/unmeasured",
+  "source_repo": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "source_commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+  "source_is_expected_head": false,
+  "discovery_report_semantic_sha256": "04d3a6ef20037e94a1078639941e06e26ca3e12f185b234dd99c8a65ad01657f",
+  "sources": [
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/code-style.md",
+      "blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+      "sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+      "bytes": 7831,
+      "logical_lines": 238,
+      "lf_count": 238,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "92e72d40029336bbb69291604f96eacc142a1c6500678aa596d2e95a388d978e",
+        "bytes": 8069,
+        "logical_lines": 238,
+        "lf_count": 238
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+      "sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+      "bytes": 4057,
+      "logical_lines": 68,
+      "lf_count": 68,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "6e3d7675c3e3f2c3ac8ced1258a91908df9ce9332b4e8e4745c95cee11bd8802",
+        "bytes": 4125,
+        "logical_lines": 68,
+        "lf_count": 68
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/docs-organization.md",
+      "blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "bytes": 8891,
+      "logical_lines": 159,
+      "lf_count": 159,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "c9d363f5eb7275e5c0ccf460abaa6d03fb16f862d6cbb7f4df9711bdbca0cacb",
+        "bytes": 9050,
+        "logical_lines": 159,
+        "lf_count": 159
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/git-safety.md",
+      "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "bytes": 5001,
+      "logical_lines": 87,
+      "lf_count": 87,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "91e467e3243ab5e8b32bc890854508a6af0bf53e30e66b189dbd1cfb969ae74a",
+        "bytes": 5088,
+        "logical_lines": 87,
+        "lf_count": 87
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+      "sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+      "bytes": 4760,
+      "logical_lines": 65,
+      "lf_count": 65,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "026b3c612c4bc4402215a34b56e4459a924deb2e9e16840175811f10f296413e",
+        "bytes": 4825,
+        "logical_lines": 65,
+        "lf_count": 65
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/security-jwt.md",
+      "blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+      "sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+      "bytes": 2882,
+      "logical_lines": 55,
+      "lf_count": 54,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "ac26349504eabae651c7f04ea8e81daaf188750ee00e5bda55ce3a4aed8e0aa0",
+        "bytes": 2936,
+        "logical_lines": 55,
+        "lf_count": 54
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/rules/status-reporting-and-evidence.md",
+      "blob": "463241d81c7776fbe9f788e72c890a104ea53abb",
+      "sha256": "fa39202f1aca2ee171dedfc363d6653bf1a1cdb651603b2a15355140e4afacdd",
+      "bytes": 19325,
+      "logical_lines": 265,
+      "lf_count": 265,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "eb80e08031f6fda4b4e593a4b0e226c010cf8361916fbaa0bcaad4999dfe3e3e",
+        "bytes": 19590,
+        "logical_lines": 265,
+        "lf_count": 265
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": ".antigravity/workflows/read-only-audit.md",
+      "blob": "34a5773d49879c5fb3590a2af5c8d10a81badc1e",
+      "sha256": "c2dd5917201613243b37f9031614436c0ece9a8822ab9de131386b5e6e066b2c",
+      "bytes": 4039,
+      "logical_lines": 119,
+      "lf_count": 119,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "473485027b31abc1e9ae5c5442b401a1b088bcd10adbf19bc06e93a1c6066513",
+        "bytes": 4158,
+        "logical_lines": 119,
+        "lf_count": 119
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "AGENTS.md",
+      "blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+      "sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+      "bytes": 21989,
+      "logical_lines": 310,
+      "lf_count": 310,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "823e325166ad26c4695910288e51feffc3a23bf71cb847c074240f8f84a5f381",
+        "bytes": 22299,
+        "logical_lines": 310,
+        "lf_count": 310
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-13/REPORT.md",
+      "blob": "db76a6819cfa1cb29191cbd2164d86bdea0ef697",
+      "sha256": "aa870935742c072391d3a1411368d70b5bc0a4eb68e5e2ec31836546c798245f",
+      "bytes": 7673,
+      "logical_lines": 44,
+      "lf_count": 44,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "aa870935742c072391d3a1411368d70b5bc0a4eb68e5e2ec31836546c798245f",
+        "bytes": 7673,
+        "logical_lines": 44,
+        "lf_count": 44
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/discovery/DISPOSITION.md",
+      "blob": "76a81e7b3c849396ccc57cfa379278b47b39dcb0",
+      "sha256": "1726231edfff87f460f1c13901e027ad4a4c29d192ad0188b53173d514d85f96",
+      "bytes": 4605,
+      "logical_lines": 27,
+      "lf_count": 27,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "1726231edfff87f460f1c13901e027ad4a4c29d192ad0188b53173d514d85f96",
+        "bytes": 4605,
+        "logical_lines": 27,
+        "lf_count": 27
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/audits/2026-12/pvg-next-preparation-14/discovery/MOD-0231.txt",
+      "blob": "b17d6a87d81c9ddd7de00f64abef914e3075128c",
+      "sha256": "ae4fa69fcd7c7bd7ac64a09958036a1fbb1542b6e06411c3cf4c3194d6077251",
+      "bytes": 76847,
+      "logical_lines": 739,
+      "lf_count": 739,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "ae4fa69fcd7c7bd7ac64a09958036a1fbb1542b6e06411c3cf4c3194d6077251",
+        "bytes": 76847,
+        "logical_lines": 739,
+        "lf_count": 739
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/records/reviews/MOD-0231/2026-12-22-preparation-13.md",
+      "blob": "9bd7d57a8a08ef1a69cb15be262055308e179ba9",
+      "sha256": "d2fe49422f833726a003e2d03d3401985b30287ac5829fe57ad9ed217cca02e9",
+      "bytes": 10486,
+      "logical_lines": 53,
+      "lf_count": 53,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "d2fe49422f833726a003e2d03d3401985b30287ac5829fe57ad9ed217cca02e9",
+        "bytes": 10486,
+        "logical_lines": 53,
+        "lf_count": 53
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DL1-PREPARATION.md",
+      "blob": "0c0effec078e035f77dd963a174d09ba1f18197f",
+      "sha256": "bc1fd2a71796c61ed289201b7775b3825137518a3c95b7d476f8fcc2fa79a3a1",
+      "bytes": 12298,
+      "logical_lines": 70,
+      "lf_count": 70,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "bc1fd2a71796c61ed289201b7775b3825137518a3c95b7d476f8fcc2fa79a3a1",
+        "bytes": 12298,
+        "logical_lines": 70,
+        "lf_count": 70
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-FIELD-MAPPING.md",
+      "blob": "018aa606011f7b24150d3df02f089c39f7dcb9d8",
+      "sha256": "22fbe359cd52f3e7e197211ad2544c1fd0234d417141a5ca9877ebeda7afece5",
+      "bytes": 24450,
+      "logical_lines": 83,
+      "lf_count": 83,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "22fbe359cd52f3e7e197211ad2544c1fd0234d417141a5ca9877ebeda7afece5",
+        "bytes": 24450,
+        "logical_lines": 83,
+        "lf_count": 83
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "blob": "d79d1431cda448137997c61a88072e83953d266e",
+      "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "bytes": 51000,
+      "logical_lines": 409,
+      "lf_count": 409,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+        "bytes": 51000,
+        "logical_lines": 409,
+        "lf_count": 409
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "bytes": 526854,
+      "logical_lines": 3583,
+      "lf_count": 3583,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+        "bytes": 526854,
+        "logical_lines": 3583,
+        "lf_count": 3583
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+      "blob": "56b18369accf471aee6841c6c457edc0ffb69b53",
+      "sha256": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+      "bytes": 55834,
+      "logical_lines": 760,
+      "lf_count": 760,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+        "bytes": 55834,
+        "logical_lines": 760,
+        "lf_count": 760
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "execution/portfolio/delivery-capability-packs/DCP-004-pvg-urgent-w3-development-block.md",
+      "blob": "b878c8acb64f76c1fd8d9e8d2d92c628560fea33",
+      "sha256": "ac1d72618b24224976f2c2bef8b5937752247f98dc5957b950fa683350267a43",
+      "bytes": 68277,
+      "logical_lines": 629,
+      "lf_count": 629,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "953d9383c81e9ab11d335b23680920b031bd76d48f3ad43e33a97fcd0b1dd63f",
+        "bytes": 68906,
+        "logical_lines": 629,
+        "lf_count": 629
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "frontend/Diten.Web/Diten.Web.csproj",
+      "blob": "4d7c1cb2b962564c7e060947151e6315bf710240",
+      "sha256": "5c5a85dd58a18f2ff97d65e3b520dc5b3b7df2abaf067956a65cce1b27200cce",
+      "bytes": 1091,
+      "logical_lines": 26,
+      "lf_count": 26,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "270fea32fc22cf259fa1b7abd2acf1bf4edf2795c8699e0b9a67179decb1496e",
+        "bytes": 1117,
+        "logical_lines": 26,
+        "lf_count": 26
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "gateway/Diten.ApiGateway/Diten.ApiGateway.csproj",
+      "blob": "109ba3d8895a5a6fb3160645a26adf402c9648dc",
+      "sha256": "992c9c4861b86175b9b3b052c41556d315d199364542bfcb4a844adbb61f1414",
+      "bytes": 1303,
+      "logical_lines": 26,
+      "lf_count": 26,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "a7df9ea8c7fc278af1aa05b11a87e51809b7075e0414e29580f1b6c1396e37c3",
+        "bytes": 1329,
+        "logical_lines": 26,
+        "lf_count": 26
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "gateway/Diten.ApiGateway/ocelot.json",
+      "blob": "91660c4fc7fb7832a050b44c543d7cd42ca5915a",
+      "sha256": "457a5bdc1aabddc5fb1d84bb1de6e6d0ff11d821d360b82f82998161af80dd2a",
+      "bytes": 167584,
+      "logical_lines": 6984,
+      "lf_count": 6984,
+      "read_extent": "rule_or_boundary_or_previous_preparation_sections_read",
+      "working_copy": {
+        "sha256": "e38379c4337156626630810b006af0a00ce8a720dd37ef559f8f1b06139201fc",
+        "bytes": 174568,
+        "logical_lines": 6984,
+        "lf_count": 6984
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/Diten.BuildingBlocks.Security.Secrets.csproj",
+      "blob": "a0a0400cef18e60e52391b1b243d5d883e553d0e",
+      "sha256": "19ec252014f3fba09b7e3dd0366552d96a3478dc978be8374da6d1377988a30e",
+      "bytes": 718,
+      "logical_lines": 15,
+      "lf_count": 15,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "23e41586a37fbc51ad139dc7433c77ed09b3bf53447ae09c2c635e892619513b",
+        "bytes": 733,
+        "logical_lines": 15,
+        "lf_count": 15
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/Diten.BuildingBlocks.ModuleRegistration.Abstractions.csproj",
+      "blob": "e8cd5992321c0e092003d80fe662bf886174668b",
+      "sha256": "12985a174dc55d6f519f2205bf7b35d0123d6d7dfa7fe3fe34f2f3028ba30604",
+      "bytes": 204,
+      "logical_lines": 7,
+      "lf_count": 7,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "427d1e050e34969c21ed62ae104c9f0d53391d4c9f6f6d67e43ac6cada4d0dca",
+        "bytes": 211,
+        "logical_lines": 7,
+        "lf_count": 7
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/Diten.PvgService.Api.csproj",
+      "blob": "84a034132062570363a934d1e93402714af67459",
+      "sha256": "afc878f0a4d3c4594c774a49871ce69f6442de8eb20f3bdcaaa2a4629fbc8f19",
+      "bytes": 1159,
+      "logical_lines": 17,
+      "lf_count": 17,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "50721efd760033d11c56982224a1e9982ac01bf7bf827e8639071c88be237adf",
+        "bytes": 1176,
+        "logical_lines": 17,
+        "lf_count": 17
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/ModuleRegistration/IModuleManifestProvider.cs",
+      "blob": "c8deb1c8a4f1a6e5ce4c33ed6cbda7c95c8d7acc",
+      "sha256": "777381ee6dbec42d50fed06fa5e6a17613e0e7358abbf038ebaf75216393b1d5",
+      "bytes": 330,
+      "logical_lines": 9,
+      "lf_count": 9,
+      "read_extent": "registration_file_inventory_and_symbol_search",
+      "working_copy": {
+        "sha256": "48281fb657e1723489e14b441055c37de780d79f3afc9fad0381a0c7b48c5236",
+        "bytes": 339,
+        "logical_lines": 9,
+        "lf_count": 9
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/ModuleRegistration/PvgCaseIntakeTriageManifestProvider.cs",
+      "blob": "e12d01b6dc5af1b21a3c2f215fd40f9dfa578f35",
+      "sha256": "932ff4d51e4813ada22cd9145a108c564bad1beb66d4d6755ed6aa2048b8276a",
+      "bytes": 7859,
+      "logical_lines": 163,
+      "lf_count": 163,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "337be5cb553e980ae498c96a2c8d754e4c8542d23d23d166bfe0775aeb00076b",
+        "bytes": 8022,
+        "logical_lines": 163,
+        "lf_count": 163
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/ModuleRegistration/PvgModuleRegistrationEnvironment.cs",
+      "blob": "889f176b1afb66abd44eb0d28c0af3853d7ae328",
+      "sha256": "1915656726b8f4897718fff728595b81e4bf02da4637ceccde32d8950c7ebb48",
+      "bytes": 1112,
+      "logical_lines": 24,
+      "lf_count": 24,
+      "read_extent": "registration_file_inventory_and_symbol_search",
+      "working_copy": {
+        "sha256": "5f35c98f06a9a2e4a599d4cd5df9ae3f53afa18e3e32292ecb2e9d5a534b4b88",
+        "bytes": 1136,
+        "logical_lines": 24,
+        "lf_count": 24
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/ModuleRegistration/PvgModuleRegistrationHostedService.cs",
+      "blob": "7fb5f1db69c5fa263c30c5bda58ebc2273b863b2",
+      "sha256": "2f390a02f37d09e46ac5ae32665ac3a913a8b2f5db6510345fbf0980f8146aa9",
+      "bytes": 9289,
+      "logical_lines": 226,
+      "lf_count": 226,
+      "read_extent": "registration_file_inventory_and_symbol_search",
+      "working_copy": {
+        "sha256": "9246328a6ecc76b71c81080026d270093fd325c6c6a7cb0795c0500410b6666a",
+        "bytes": 9515,
+        "logical_lines": 226,
+        "lf_count": 226
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/ModuleRegistration/PvgModuleRegistrationServiceCollectionExtensions.cs",
+      "blob": "60b84e7d5d3f1d135e30954d89d04ec5f0f24c5a",
+      "sha256": "583b2cab741fb5274d92ce65136c6728a8f39ec04dd2822f1b6f20cf2085879c",
+      "bytes": 1588,
+      "logical_lines": 30,
+      "lf_count": 30,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "b7d6647601e11633dd4fdc6ec9e9ad031ca0e21b540f3485f4f3e9bde7c133a9",
+        "bytes": 1618,
+        "logical_lines": 30,
+        "lf_count": 30
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/Program.cs",
+      "blob": "34c354a35565a3e20fad977e1892a8d4e77a9fe9",
+      "sha256": "f09920706646dd51f87c15d26decbdab4b663463a42a68a98dcbb0796aaaf9a1",
+      "bytes": 660,
+      "logical_lines": 22,
+      "lf_count": 22,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "bc82fa18f95d3a73a0cd0cfe074da18b344ed8e4872c4b483cbdede5b15f0a7b",
+        "bytes": 682,
+        "logical_lines": 22,
+        "lf_count": 22
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718",
+      "sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+      "bytes": 25799,
+      "logical_lines": 694,
+      "lf_count": 694,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "d20062123ae383b6765b52847d492126a3f317022630d2620f4009a40c311d82",
+        "bytes": 26493,
+        "logical_lines": 694,
+        "lf_count": 694
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "blob": "311177b4ca4522be0480650b09dee117e210e622",
+      "sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+      "bytes": 16006,
+      "logical_lines": 369,
+      "lf_count": 369,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "7c62a54337b30759ee9cba2cb83b4c5f46897223c378b0eb3b230fef6afae4b4",
+        "bytes": 16375,
+        "logical_lines": 369,
+        "lf_count": 369
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingApplicationService.cs",
+      "blob": "3ccebce3d4584afa1d6114224da01872189766d6",
+      "sha256": "db57f5427c00d51c860c5c0b6ec614b41e2e5bdbc4478708e83fe3920d37a358",
+      "bytes": 6724,
+      "logical_lines": 163,
+      "lf_count": 163,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "dd055392a11d2c8dea438ea1c395af1f6e251900424cf3caa13d8ccdcb874496",
+        "bytes": 6887,
+        "logical_lines": 163,
+        "lf_count": 163
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingCommands.cs",
+      "blob": "aa1e79a4fe8b5dc015af4ffeb46dad047234853b",
+      "sha256": "6bdb6491ee29acd1d9facaec2e84f65a1af5e1a1d09d4d8f9c59f4784dfd4ab6",
+      "bytes": 1049,
+      "logical_lines": 25,
+      "lf_count": 25,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "441f38e44a779f71c46c2ce10c0518a9f3bc59414d45b553ff381b7828758a14",
+        "bytes": 1074,
+        "logical_lines": 25,
+        "lf_count": 25
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingContexts.cs",
+      "blob": "bba51f1a44e06d6eec71e23e9449ad65a71c82a5",
+      "sha256": "cf41755b5dea89c14e89f7fccb6bbf8cef16ad06714f8ace4ec9cb055a023a09",
+      "bytes": 529,
+      "logical_lines": 13,
+      "lf_count": 13,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "a42b5bcb6b8bd62f2ceab80ed411a3b851cafb78a5aa271e7e593bebda7cea21",
+        "bytes": 542,
+        "logical_lines": 13,
+        "lf_count": 13
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingGuardContext.cs",
+      "blob": "61b9ba1aa57fb34b335719187f73cc2ed861c6fe",
+      "sha256": "4ce5c8f27727c5cc87e527d7f41a43cf24da274e2d2cac63c48349e1844dab83",
+      "bytes": 1116,
+      "logical_lines": 23,
+      "lf_count": 23,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "c58dca90e94d9f9def44e4f17231f2f69d30435a0c3d1d3f5f212cb5b793b222",
+        "bytes": 1139,
+        "logical_lines": 23,
+        "lf_count": 23
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingMutationResult.cs",
+      "blob": "1e83d208543d0f6e9d0c905e4e8e6990e92576e3",
+      "sha256": "6fc611ad0218fc68dfbb324e5b81cdf169907d1ce0794d6245fe154c6b8d61d5",
+      "bytes": 177,
+      "logical_lines": 5,
+      "lf_count": 5,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "228e04e96ec0dcecd444060934af74b54e14b7b137f77b41b3041291a186b021",
+        "bytes": 182,
+        "logical_lines": 5,
+        "lf_count": 5
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingQueries.cs",
+      "blob": "e2683a1c1210a8e90bf7d649a87041272a4cafc2",
+      "sha256": "db6fd517b778df88fd7f4ac68df296416fded34ccc7d1a8a8c5bd223a0b6a8c1",
+      "bytes": 972,
+      "logical_lines": 26,
+      "lf_count": 26,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "820feea8b5addc9d13be80b83f47ec2a0657710d76a0f37eff09cb47abd107da",
+        "bytes": 998,
+        "logical_lines": 26,
+        "lf_count": 26
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingQueryResult.cs",
+      "blob": "8b0900e6e5376d8f3b2f758a0706209c4cc3eff6",
+      "sha256": "25131b1f8defba132b138a375e19a37ed1e65f7c07b73e8c76f22a5d53e04d95",
+      "bytes": 200,
+      "logical_lines": 5,
+      "lf_count": 5,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "6fde1ea34a2d52fc04896f911827a080100ab301f6f4e75bcaf905de724500ff",
+        "bytes": 205,
+        "logical_lines": 5,
+        "lf_count": 5
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingReasonCodes.cs",
+      "blob": "e572174d846f7cde39fa0f51644ddb4ef61c9edb",
+      "sha256": "5704e0c711c4589e8ae802292a5268b9dec7b6a9481277dd81e7eda812a082ad",
+      "bytes": 1729,
+      "logical_lines": 22,
+      "lf_count": 22,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "3520f3a6c65107f996d6d7d19c36ce8cdcb73a92b235f802b4536018f53b4031",
+        "bytes": 1751,
+        "logical_lines": 22,
+        "lf_count": 22
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingResult.cs",
+      "blob": "5870fcac2b541cfcec6709dc6e3a719d4ecf76e8",
+      "sha256": "b713298f16e36d883043f8a45467e1627d6b5c844a865bb40f214b0e3aa78f96",
+      "bytes": 1488,
+      "logical_lines": 42,
+      "lf_count": 42,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "83020308f15c15886adb2e29dd119d6c20dafddcc65c29efcc6e66e0efa6e3c2",
+        "bytes": 1530,
+        "logical_lines": 42,
+        "lf_count": 42
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidationFailure.cs",
+      "blob": "d8f0c1dab3db5424154f391f3a63399cc4d6d381",
+      "sha256": "4f262d1b5f56ce6aa8b2cb7783dc83fb906ed52eab8f31dbf870d6151774f3d4",
+      "bytes": 147,
+      "logical_lines": 3,
+      "lf_count": 3,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "2b6bf4b1bb765bf215d92518ba8f00a5ba2fba98c70c755dcc7e9c6f48ff1f2a",
+        "bytes": 150,
+        "logical_lines": 3,
+        "lf_count": 3
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidationResult.cs",
+      "blob": "a02a919beda34e49aa4427c3219e8525e38ab6d4",
+      "sha256": "48d993a9f2e70c27497f68b3c871671daa4af127d7f19f497a995643bc7dd339",
+      "bytes": 302,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "499bdcd56ccecc6b85def5628740e0385cb2969747447d3dbb1d4d12b6ddf513",
+        "bytes": 310,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidator.cs",
+      "blob": "db36cc62703f74d49447d03ad95a60ddb938b84d",
+      "sha256": "f7a1620b3884132bd9b91b12abf0db8fa12e6d6835fad2f25671cc6153d830c2",
+      "bytes": 9047,
+      "logical_lines": 179,
+      "lf_count": 179,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "932959b16198725a5066c57f42ccc46e770accaa9d90fe57f767d3de55bb2091",
+        "bytes": 9226,
+        "logical_lines": 179,
+        "lf_count": 179
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/Diten.PvgService.Application.csproj",
+      "blob": "f60a5b50892d23f4140adb0ddbd14a80a3092155",
+      "sha256": "eaab895a70eaf6f80d520440b364821b198ab2bc88e707f0d2c254d478d715f9",
+      "bytes": 326,
+      "logical_lines": 10,
+      "lf_count": 10,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "b19d66c4cff5808a85090b28c64f533651fe08902e95cacd2319023190aa4304",
+        "bytes": 336,
+        "logical_lines": 10,
+        "lf_count": 10
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/InMemoryMeddraCodingApplicationService.cs",
+      "blob": "c3c6555cbe1ba4d1ec484c62afa9cd6b0865c090",
+      "sha256": "29da396dbcb77b1bfbc7387ea104dc8568982a00aa289abd72fe7b193156b88f",
+      "bytes": 5780,
+      "logical_lines": 156,
+      "lf_count": 156,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "63d3e1da46706e7cf696da745659efaa5442120e90983d98564959471163dfe0",
+        "bytes": 5936,
+        "logical_lines": 156,
+        "lf_count": 156
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/MeddraCodingApplicationContracts.cs",
+      "blob": "3171ed8e14c301990c73288aae4f1b9e41e709a9",
+      "sha256": "4c3c8b804ab6ccf81b3918bf5ba30204e432cda47d220fbf38dc5a78a0fd1ed0",
+      "bytes": 12998,
+      "logical_lines": 343,
+      "lf_count": 343,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "be2c52022d525845e0e548e1546366c098e7f32492d4c5505005e64e5f4d731e",
+        "bytes": 13341,
+        "logical_lines": 343,
+        "lf_count": 343
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/CreateIntakeDraftCommand.cs",
+      "blob": "a36f052914ad3ea3f63619c268a4eca66ea11f5a",
+      "sha256": "e3be7202b7d8ff18bbe58bf0058094a4c25de00f2501fa75e800874ee39f2c2c",
+      "bytes": 260,
+      "logical_lines": 7,
+      "lf_count": 7,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "4517211835391c32bbdf4288849bd9e1dcc35eeae04664507f3cdad8feafee32",
+        "bytes": 267,
+        "logical_lines": 7,
+        "lf_count": 7
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/GetIntakeDraftByIdQuery.cs",
+      "blob": "accf6a70f464a65dfeecc42d36fdb0378f87d654",
+      "sha256": "340d63d6319685a92661859f123a2a43fc7731334e0e7c1ca71934c316aa7a13",
+      "bytes": 246,
+      "logical_lines": 7,
+      "lf_count": 7,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "88eaaf8f4f6ea68b1748b7c3f457ae087bd61e423e78edbcf4e29f4aa8b56ef6",
+        "bytes": 253,
+        "logical_lines": 7,
+        "lf_count": 7
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/GetIntakeDraftListQuery.cs",
+      "blob": "6d61f184022d64d18624ddb0d099a076fdbfdeb3",
+      "sha256": "86161f1da798007e779dbfbeef10fc7ccfa1c0298ee2c29b564994106323bc34",
+      "bytes": 329,
+      "logical_lines": 11,
+      "lf_count": 11,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "367dc97cc17b23d2cd8e0e0f5269b31fbaa647f38b6830427ebf87841addb96e",
+        "bytes": 340,
+        "logical_lines": 11,
+        "lf_count": 11
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgEvidenceLinkPort.cs",
+      "blob": "98b3f5f7aa25287e16bd79128794985e1389dd83",
+      "sha256": "830269f4197f40b9bed6e17060872fe3fe3b6856f30a6c69a785606217334bdb",
+      "bytes": 235,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "180c61bf9d598be109c7b954c9db1a920c135fac97b5f22287e4ac326aba18eb",
+        "bytes": 243,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgFieldSecurityPolicy.cs",
+      "blob": "10c835479d04ca5b91ffb3ad06205f971dbc14d0",
+      "sha256": "c3717c75eef8e75b7d265041eaecf7cf82f26b4b31b16c192f593a74dfbccdcf",
+      "bytes": 239,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "a7ddc6ac260d86bae8f1b1f4ae7df90bcb6505fb9bdee94bcbef139fb4423426",
+        "bytes": 247,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgIntakeDraftStore.cs",
+      "blob": "766900bb2156aa2d19938024bd6cfdec98eacfbd",
+      "sha256": "af080238b64291547f770761372d00964cd257a605b51d3e7b5d10a260caf5cd",
+      "bytes": 2238,
+      "logical_lines": 67,
+      "lf_count": 67,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "5849a4dbd0286fae86d56b342a25a1531c783735ffee94ef8acc5c89f7dabebd",
+        "bytes": 2305,
+        "logical_lines": 67,
+        "lf_count": 67
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgPermissionGate.cs",
+      "blob": "389217f39a24a57fa5bc009b55a61ed40775b371",
+      "sha256": "540457d8900e089427b75895518b5312d44c19ef116961ae6633e29a9ea41e1b",
+      "bytes": 237,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "d287ad492049678a11a3cb88ecaccc7c00d91ad25d70b1af0f833149821f3475",
+        "bytes": 245,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgWorkflowTransitionGate.cs",
+      "blob": "a4ebacd497d6b49351642b08a984198e27031001",
+      "sha256": "1e188c2162d550c6536c8cea76986e05a958d62aeef5d611a1d91be9bd595767",
+      "bytes": 247,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "cc615e7bc8b3b6618647404b633fc9ee64b998249626f8cc6fef8f1a0f602ac8",
+        "bytes": 255,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgActorContext.cs",
+      "blob": "78748d95246b7e08814522b0d7a58aedaf2376c2",
+      "sha256": "fac4c4a968f3950047cc627d52d4b37ac5261ba1b0edf45b692abca660cd36bb",
+      "bytes": 123,
+      "logical_lines": 3,
+      "lf_count": 3,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "ddbbc57bdffc46376141d335a7f64392508bb7b90d85cd9494f86b0ceeceb43e",
+        "bytes": 126,
+        "logical_lines": 3,
+        "lf_count": 3
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationOutcome.cs",
+      "blob": "7cbba7cc84ae82507415859cef6e78a3cd5b01eb",
+      "sha256": "3ea2c52b2d96d748f5ef19065e00b82227dd61a17e0938ca3e03514b81ff80bd",
+      "bytes": 141,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "ab5eb6d4fef97dbb42b50f166077675fd41cfe060a81d647567bb0b4967b0c0b",
+        "bytes": 149,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationReasonCodes.cs",
+      "blob": "f60c75605c702bee5581bfe3b6105058d1730226",
+      "sha256": "a80e9c50c664a1737aaa63a62255ae588bf7275070ed465c13bb6fde4b7683c0",
+      "bytes": 349,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "1838b41b59191466244d792c231916bfcb41bbb13f5480abe56e99b5fb0fbdd2",
+        "bytes": 357,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationResult.cs",
+      "blob": "a4e3325fa6b730f559e59d2e73291bb1a6e9018d",
+      "sha256": "e4017b8b01bbc372bf9d4607ec091e4d45316325d9847686bd23e49e97751921",
+      "bytes": 851,
+      "logical_lines": 19,
+      "lf_count": 19,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "d1be841869fb1e895935af1d1ab17ab5225705c485f9ccd4395867be04456240",
+        "bytes": 870,
+        "logical_lines": 19,
+        "lf_count": 19
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationSuccessMetadata.cs",
+      "blob": "84122925474298310ae14cdd861869aebbd429d9",
+      "sha256": "be92060a134e1d049e431a34d3df64e8afb81cd5876962450c6f282ffe3c5e5f",
+      "bytes": 243,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "c81ea38b57323be197c76013613ee07426679a5b46e03cdd74870d789ea86a14",
+        "bytes": 251,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgAuditIntent.cs",
+      "blob": "114a2226cec12d9b988ebeabe80ae923de9a8911",
+      "sha256": "cf9a0ae7dd91d2e9625c19faf0e5a1b6a810ff88c4a8660c183b43400ba9a664",
+      "bytes": 354,
+      "logical_lines": 12,
+      "lf_count": 12,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "a999da8567ab5e5b26ba63678c0dedca44ea018d5908971f0fbf719a8e367cbc",
+        "bytes": 366,
+        "logical_lines": 12,
+        "lf_count": 12
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgCorrelationContext.cs",
+      "blob": "4d77e3ab3fef18814bdbcebfcc6f58081affe9be",
+      "sha256": "5638949df7666f22ea544179fe89cebcd629057b6e915e76ad487c32fa10e8a0",
+      "bytes": 117,
+      "logical_lines": 3,
+      "lf_count": 3,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "a6f21f36d9625139456d3ccd48b4f812d5631f7725ca37a9c25db406b83f7550",
+        "bytes": 120,
+        "logical_lines": 3,
+        "lf_count": 3
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgCreateIntakeDraftRequest.cs",
+      "blob": "b8650a417b37e729531c48dfbfb7e44ad538e7ea",
+      "sha256": "8c96d6240a04d6c4c377be2b3811234051d2a68e6eea5deffab7dfdc485dce4f",
+      "bytes": 836,
+      "logical_lines": 25,
+      "lf_count": 25,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "1965c16b26c74c56647dd846167929fcacc89ad9acd046793cf3509fa91446c6",
+        "bytes": 861,
+        "logical_lines": 25,
+        "lf_count": 25
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgEvidenceLinkRequest.cs",
+      "blob": "f6991ac0333c3073b5e8d86a5339a677adfbcaa8",
+      "sha256": "2a9810ec5d62a771b8f8a20d4980be88fc61744d868be10308895204d83dede8",
+      "bytes": 293,
+      "logical_lines": 11,
+      "lf_count": 11,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "ae5e0fd3b7c0a0681f211e62fd2b78684a5652cae3fe5bf61843d96c98e050c0",
+        "bytes": 304,
+        "logical_lines": 11,
+        "lf_count": 11
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgFieldSecurityRequest.cs",
+      "blob": "cae1e0d409e5ea6918e6fb45d501849f6c2a4b0b",
+      "sha256": "e166245e490a5d08f3fa1ad79ecc09a5dc0f77b9248e0252b18f196d79071df8",
+      "bytes": 308,
+      "logical_lines": 12,
+      "lf_count": 12,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "35ae113423c0dd498bcdcf6d985cca1a1d6c9259918d6c22c2188ca10315cb30",
+        "bytes": 320,
+        "logical_lines": 12,
+        "lf_count": 12
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+      "bytes": 36596,
+      "logical_lines": 875,
+      "lf_count": 875,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "c1b5ad4a9fdf6ff819be5a845a818079ae32211b9c9d694a4fb5b8d2a79f50b5",
+        "bytes": 37471,
+        "logical_lines": 875,
+        "lf_count": 875
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftMutationResult.cs",
+      "blob": "5468a8618fe16792501b3f459b7f40ec5d0fe367",
+      "sha256": "2884151af3304804df20e1fe68cc768c6ba1744df70de977e25b71ef9bb1be9f",
+      "bytes": 222,
+      "logical_lines": 7,
+      "lf_count": 7,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "6ca2058587294919122c0fed50a24a42b7f93dae5ebb4b536c7b8c03de1dd587",
+        "bytes": 229,
+        "logical_lines": 7,
+        "lf_count": 7
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftQueryResult.cs",
+      "blob": "fef32541213d1401f62705d0c693d7e76730bda6",
+      "sha256": "9b5c2ab5c51c5ad636732cd535ba463892371f07cc0e021017d40b8645abdd97",
+      "bytes": 319,
+      "logical_lines": 10,
+      "lf_count": 10,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "b99f513d66b3545dd779fdcf48c90111b2d9b5a890d2a50d82584d58147d9393",
+        "bytes": 329,
+        "logical_lines": 10,
+        "lf_count": 10
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftSummary.cs",
+      "blob": "865915fb6f60e1e6cf21655faa1c4025c7cd51d9",
+      "sha256": "bbddf07f5faacf1410e1f378fdc79e1fb8ce0dd3c69244cfa5ab633c6bbd7687",
+      "bytes": 210,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "06751f12709521e8a04dc70ae457edc25be328bf71fa2f06cc9e34ae0268ad0c",
+        "bytes": 218,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftValidator.cs",
+      "blob": "42e4e33955e8e0aac78f31e91bd1080855e5bb36",
+      "sha256": "a0fd788e0b5f33f28d2b390bfe4f88a9702e975f9d055719b8c1447e1a9cb405",
+      "bytes": 17512,
+      "logical_lines": 496,
+      "lf_count": 496,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "6c0f15368280ec26a423fceeb71e51588239c3b04ba802c1c4141d96b7c8951c",
+        "bytes": 18008,
+        "logical_lines": 496,
+        "lf_count": 496
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeProductLineRequest.cs",
+      "blob": "59be3d30402303915ce9296966b99250c2caae8b",
+      "sha256": "83abe1d659ab1bfa9ed2393c5ead8ff6e6b7f33138b2c623ab1f4ca7da2404c1",
+      "bytes": 246,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "befb63bcf045996f59a672013beeebed8f9fb929a3e3a66349ba561610e8f8d5",
+        "bytes": 254,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionDecision.cs",
+      "blob": "7e9f665869123f5e02b477af1aaebc6bd441fff4",
+      "sha256": "595e1b980af11edb087ab945ff2dcb80992489e199cc51a7bfea34f65b4b2e39",
+      "bytes": 317,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "e54e42fc5d6fa7e72d92f42808ff554f68531b0ef485ea3a3fb5aaf1c5b97593",
+        "bytes": 325,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionReasonCodes.cs",
+      "blob": "f25b167d1f4904fb9f3afd3408877928375d1264",
+      "sha256": "d61af1e10e5652ef59b892633b0d6fd56d08bc38e6ada5e64eb1b4a13ba92936",
+      "bytes": 421,
+      "logical_lines": 9,
+      "lf_count": 9,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "0bf85714da726dabc6602a2e7b6070722df13bda8c638581dfc2ce66cb6099ad",
+        "bytes": 430,
+        "logical_lines": 9,
+        "lf_count": 9
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionRequest.cs",
+      "blob": "9137b0871273637a991462abe319c2c99a14a778",
+      "sha256": "a1eb6c01cc370bde0eb6babe5281e144959c6b6d4f9789d34300f23773bc3875",
+      "bytes": 272,
+      "logical_lines": 10,
+      "lf_count": 10,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "5b069639d533a126f7b210e74e99f5af023d99f15c92525de9471c29df54533c",
+        "bytes": 282,
+        "logical_lines": 10,
+        "lf_count": 10
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPortDecision.cs",
+      "blob": "f3532b3ec99b060c422160513cb6b5eff2874a85",
+      "sha256": "cbe49539bec8edc18cf779ee1540c217cdde99bdaba0cfbd9d835e60baa7778a",
+      "bytes": 675,
+      "logical_lines": 20,
+      "lf_count": 20,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "d61fec50d6d83bbd920da64bc0d292fa0d76fdc385c0e00b50cb844e29baa4a4",
+        "bytes": 695,
+        "logical_lines": 20,
+        "lf_count": 20
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgRouteIntakeDraftRequest.cs",
+      "blob": "71088eb9da5172cdd87c629d3def6774f5697cab",
+      "sha256": "0246f42c5711985b95c131f422d655c47ae2975664ae8287133948d69e4b39c4",
+      "bytes": 126,
+      "logical_lines": 3,
+      "lf_count": 3,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "b9bcbf9b24449783027ce06e9b510527384c7975bc5a55022b2a61e6ea4d58d7",
+        "bytes": 129,
+        "logical_lines": 3,
+        "lf_count": 3
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgServerTenantContext.cs",
+      "blob": "a44a67211069584686624842668dd32885b7d00a",
+      "sha256": "92e7b79653ee3f00a62eb5f82955158addd57e26f35e0baf1845ba09d79a7f84",
+      "bytes": 113,
+      "logical_lines": 3,
+      "lf_count": 3,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "274667de0fdc126eed2007cc7183b3c55d6e72137ecdb457308d1338f2430b10",
+        "bytes": 116,
+        "logical_lines": 3,
+        "lf_count": 3
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgTriageIntakeDraftRequest.cs",
+      "blob": "c0efd39c3968eda347fbdeb2dd3deb12c2327962",
+      "sha256": "fbf60955885988d7962d40817a22e17c386c55d73761877ecefa234cd87a6a46",
+      "bytes": 237,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "bd3b114fea7ffb992290417a82bc745f81952fa0946ffbfb6694993f9e947441",
+        "bytes": 245,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgUpdateIntakeDraftRequest.cs",
+      "blob": "a41edde036f71a7e2e91f2da6949a005836327a5",
+      "sha256": "1b332602323e8dd673b642cb6b822e24079ce1621b190aa2df503330721123b3",
+      "bytes": 866,
+      "logical_lines": 26,
+      "lf_count": 26,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "264d697a7861e8cc274d4da9e759a85cc01050d18ca14e76cd1d26ca614c6057",
+        "bytes": 892,
+        "logical_lines": 26,
+        "lf_count": 26
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgValidationFailure.cs",
+      "blob": "554e12b18b4fb4ff1f5eb231ee6ce4b51aac76fa",
+      "sha256": "2e0fcf1ab7ee2648cd02e2496f4a41ad74cdfc5b69158cb154551c50ece98743",
+      "bytes": 178,
+      "logical_lines": 5,
+      "lf_count": 5,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "49f0f27865549d3912b8615bd08322223a6c024d16622ef766a98cbb65004e9b",
+        "bytes": 183,
+        "logical_lines": 5,
+        "lf_count": 5
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgValidationReasonCodes.cs",
+      "blob": "a841ac5dd0396b4a1337760a333ff570b9cae11d",
+      "sha256": "61178b78cce18178cda5f583cf813967568b5e2d69d69572d7528dba78e785d4",
+      "bytes": 1136,
+      "logical_lines": 17,
+      "lf_count": 17,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "9d24d0479b8b9987071dfb55235e5ea3c3b50505083ecdabb0fcae46f91a258e",
+        "bytes": 1153,
+        "logical_lines": 17,
+        "lf_count": 17
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgValidationResult.cs",
+      "blob": "6bad93c57466cc317d76f02cb04c3d6b9f7b3e63",
+      "sha256": "9b7f465747fb3cd9c49e697d41dd549c94107a979b71ed43f6fea0b774eac7cc",
+      "bytes": 255,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "c246ef76bb9a21c3b6a25815a315e39ee7019366866b61c7cf0d2c33d5c89b91",
+        "bytes": 263,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgWorkflowTransitionRequest.cs",
+      "blob": "b007b24e30455b7e670e2f7a52c30adb641e8fdf",
+      "sha256": "670a32082881ef4328052c2b27d452737d26ccf13faa8961df2a6a53f9fd8404",
+      "bytes": 340,
+      "logical_lines": 13,
+      "lf_count": 13,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "9bf56dc1427edcd8893443b0c88cfe46dd4cc59cb31a93c89272163bccf52395",
+        "bytes": 353,
+        "logical_lines": 13,
+        "lf_count": 13
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/RouteIntakeDraftCommand.cs",
+      "blob": "406794555d753c74ff12f8aac24f5d3c5a252ded",
+      "sha256": "b752f74de8072d8837a6ae0c492a25ebeab5f5bb0f4bbbf624db793596581bb1",
+      "bytes": 318,
+      "logical_lines": 9,
+      "lf_count": 9,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "6d1473523886a05f4c50bce1b3a888589a1a18ce8eaadd870498320a1e088a0d",
+        "bytes": 327,
+        "logical_lines": 9,
+        "lf_count": 9
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/TriageIntakeDraftCommand.cs",
+      "blob": "a338cd32c899d12e94460a7ed1cf5b1778a4cec8",
+      "sha256": "c88d298fd49232b82e9270990ef961205f823b3948da7160479760776621dc33",
+      "bytes": 320,
+      "logical_lines": 9,
+      "lf_count": 9,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "b74d12c87ee1a3aa249b59217c3709759a215a4d1e49f101fdcb8ebd66fb41f9",
+        "bytes": 329,
+        "logical_lines": 9,
+        "lf_count": 9
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/UpdateIntakeDraftCommand.cs",
+      "blob": "1f44621abfd2d5426cc01e04ec6ca4f198db59ac",
+      "sha256": "c232dd15a51bf986e151bac5902dfd72f9bb71c995f8630d219e121359075f1a",
+      "bytes": 320,
+      "logical_lines": 9,
+      "lf_count": 9,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "843e859d0734b5ec06cf52343bd74c8b1787bbf78307b481e990a4cb861924bf",
+        "bytes": 329,
+        "logical_lines": 9,
+        "lf_count": 9
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/SignalManagement/InMemorySignalManagementService.cs",
+      "blob": "9ebc69c0ddbfe1ed5ce70c0494cc047079763f39",
+      "sha256": "7017540719df6692164ca94c344acca71b0e9b74611963bf3f21e82cff8572dc",
+      "bytes": 9300,
+      "logical_lines": 247,
+      "lf_count": 247,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "6ce2ff6d0b0041b2d0693667612a07fd4f44372a1a8d7ddb4bea3c7895c9f37f",
+        "bytes": 9547,
+        "logical_lines": 247,
+        "lf_count": 247
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/SignalManagement/SignalManagementApplicationContracts.cs",
+      "blob": "cfb3f70c14f332e74d2255fd4d59024c8be061ec",
+      "sha256": "5d4dfe70cdccfb8735e35bdc90e9dc781f5e7126c0f7abc9928082422150a080",
+      "bytes": 17399,
+      "logical_lines": 425,
+      "lf_count": 425,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "087fd01213faa8a271ed95363692911dc9be8a981594a833de840cb5a58a1aec",
+        "bytes": 17824,
+        "logical_lines": 425,
+        "lf_count": 425
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/Mod0230HandoffReference.cs",
+      "blob": "7690ce2d1454530c0c7a1c490b4efe320c91e7d4",
+      "sha256": "b8cd96eee16354c38c4d873493ec2cb75126f16c498105f54b62ff891f18a622",
+      "bytes": 304,
+      "logical_lines": 9,
+      "lf_count": 9,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "61f510da3d1d0f3da6adcd029e3c1b4f0db4a4063f5c38149fe58b5bbc61e846",
+        "bytes": 313,
+        "logical_lines": 9,
+        "lf_count": 9
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SafetyCaseMaster.cs",
+      "blob": "0c946212ab860b0b76ebef52cb4d661f9cba0a7f",
+      "sha256": "da293f59c5adf819c122ffe4b284657d6fc321e104b60c35c91314185d0cdbdc",
+      "bytes": 1538,
+      "logical_lines": 44,
+      "lf_count": 44,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "d6ebf4cb95c7691e150baab03220309dc26d56ec32a87fe91a5b2176f2358dcf",
+        "bytes": 1582,
+        "logical_lines": 44,
+        "lf_count": 44
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SafetyCaseMasterStatus.cs",
+      "blob": "5d7336ef0cf60c9397b21d379e241e4fdc5ecc58",
+      "sha256": "079710bcc53ad18b24c0228ec68bfb86f8f70ec8ff7e2fb5c4066c7c1d79ad49",
+      "bytes": 313,
+      "logical_lines": 13,
+      "lf_count": 13,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "e2562d3225d15366a5335ad40d369e5dfc231677d31df7a1e619647e59ce4e4d",
+        "bytes": 326,
+        "logical_lines": 13,
+        "lf_count": 13
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SignalMinimumAssessment.cs",
+      "blob": "1058f8c09bee994f8b7b79c0d361d8e0088df97e",
+      "sha256": "c2668f6644a5d7966057d47aa40650c94992a58ad16047083e81e62c896bdd69",
+      "bytes": 655,
+      "logical_lines": 19,
+      "lf_count": 19,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "628a608bebb0e47c26a93a44c669edec30c7493c7a9299c9c61b31484c829b15",
+        "bytes": 674,
+        "logical_lines": 19,
+        "lf_count": 19
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SignalMinimumLifecycleState.cs",
+      "blob": "0b0614188141a03bf61d2d8794694b03fbc23036",
+      "sha256": "485d62738f9089c108fed46d4ddc5733d8a9c1781703ca4edbe24c15780c11af",
+      "bytes": 370,
+      "logical_lines": 16,
+      "lf_count": 16,
+      "read_extent": "source_content_read",
+      "working_copy": {
+        "sha256": "915bb38c91513aca8d3fb521ccbfa684c584685dd5bcafa90b3bc09cf77cc7d9",
+        "bytes": 386,
+        "logical_lines": 16,
+        "lf_count": 16
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/Diten.PvgService.Domain.csproj",
+      "blob": "bfa77a1116215ad2f90d990da1d5f2c903aa263b",
+      "sha256": "dfb15367c50f9bc35fca38db93c7eec37fe6b791cd0ebfa5c578c423ff1805fa",
+      "bytes": 204,
+      "logical_lines": 7,
+      "lf_count": 7,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "0c8774da4f6f49fb6579de656f6fb41d99ef3c8178ef8945068c40e4e4d22897",
+        "bytes": 211,
+        "logical_lines": 7,
+        "lf_count": 7
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/MeddraCoding/MeddraCodingDomainContracts.cs",
+      "blob": "0e60f534242d66b15201eb8f02d9458e2b86da1b",
+      "sha256": "fb57b1b76e1e200b0994c06fc704d99e5b2d728c3d5bfd835ce13196013d2186",
+      "bytes": 1674,
+      "logical_lines": 53,
+      "lf_count": 53,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "046456ee140e6139ea0c34b9e2c1638b9a2b5a137e872ea75fb770e09092be74",
+        "bytes": 1727,
+        "logical_lines": 53,
+        "lf_count": 53
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgFieldSensitivity.cs",
+      "blob": "a1201d5c9a53369fd35ef4fe20857e3107f6d386",
+      "sha256": "d2d02c48d2a2812cdfab2e45ebe3b1a03f36375ef4a465b5bff990b996787e7f",
+      "bytes": 178,
+      "logical_lines": 10,
+      "lf_count": 10,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "f4f0ab0a21f2908b6d4770264d15d2ca6cc5670815f151e5fdc8af68ca88cf80",
+        "bytes": 188,
+        "logical_lines": 10,
+        "lf_count": 10
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeField.cs",
+      "blob": "ae55cefcb8f39bf3c8ab304eea1a7e7b1d3dfdc5",
+      "sha256": "fd3ccbe2060f54d2826b3356610f2731debc31bab45b87b8a6db11865b6e0555",
+      "bytes": 983,
+      "logical_lines": 39,
+      "lf_count": 39,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "cfe32382ac110275f3fbbe9341b807c7c2ffe6ef091601f7768614d7b222d030",
+        "bytes": 1022,
+        "logical_lines": 39,
+        "lf_count": 39
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeFieldDefinition.cs",
+      "blob": "e2a959b7c9c78f534f68ca0595c56573a7a49ecc",
+      "sha256": "0475a2136f2f00fd9ab1a151edb1dc972202cd25b4187a5e94de58e7bdda69ae",
+      "bytes": 3449,
+      "logical_lines": 46,
+      "lf_count": 46,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "710dceffeb5958f899ef5df9f2ca538bdc814b310f958d27f8a0ba00c46b4182",
+        "bytes": 3495,
+        "logical_lines": 46,
+        "lf_count": 46
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeOperation.cs",
+      "blob": "70cab0dc4de21768a3f7a1e4bf448eafcf91f306",
+      "sha256": "1aff64cdb2d25b4fd6ca6ac74d751bf90ce0be2687af82d3f30606950aa24c4c",
+      "bytes": 177,
+      "logical_lines": 11,
+      "lf_count": 11,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "3fb679385d3acaf7182816fc310536ca375fbf687348035fbea18bb3bbd636c3",
+        "bytes": 188,
+        "logical_lines": 11,
+        "lf_count": 11
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeOptionSets.cs",
+      "blob": "527668b1e4eecc2b949b827e5c1d53137b225ede",
+      "sha256": "36ff46944d5e98e8eca101cb55e039c426f6b5986973c9687afc3ac79f2bafcb",
+      "bytes": 905,
+      "logical_lines": 29,
+      "lf_count": 29,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "4ae9cad4353391cc18d7684c00bb3a0e4d2093a6c8116fb4d2cf5345e9b3e210",
+        "bytes": 934,
+        "logical_lines": 29,
+        "lf_count": 29
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeProductLine.cs",
+      "blob": "96881104ac6874198649f56ba9064d3c1688ae95",
+      "sha256": "56f2ce5abf9e1a188bb9254336fca10b17a42f0821d2f31504f0f8466b7f978e",
+      "bytes": 232,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "8236e9ec6c7cb2b077a483a62fab0d2f02d1ec1bad0ba3fb091d1eca6321a487",
+        "bytes": 240,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeStatus.cs",
+      "blob": "a7307ac4b524a57c326bf51f42b6a7118975809d",
+      "sha256": "03cf598ac848434c74fc89641f6bac74519a3ac22a110c7f34bb1bd6e618daa2",
+      "bytes": 216,
+      "logical_lines": 12,
+      "lf_count": 12,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "8eb526f969fc2773f71c30323e5bf5cfc30f308449d4d47ea1b237a62ece8fc5",
+        "bytes": 228,
+        "logical_lines": 12,
+        "lf_count": 12
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgReporterCrmSearchState.cs",
+      "blob": "8e33b306f333178b3b48b207c14003006a4eae2d",
+      "sha256": "ac8e112b3d876621afac7a64ca3dd5506de5b5491498ab0a83942ea9f898d7dd",
+      "bytes": 150,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "54d020b732d4378c9cb9b19c1e8c115fcd836a051dcfb3bf7d7d5c9308942104",
+        "bytes": 158,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgReporterSource.cs",
+      "blob": "80e7594eca873f1abc41020d0d68c0f0c46b9cf6",
+      "sha256": "7114221b83ed9970186b7213899b3203981da74342534f2d6ad72e110f525d71",
+      "bytes": 133,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "a485a62db452d9e0aefdc959af69929167a184f9c28f133ac33cfb84a8b6df74",
+        "bytes": 141,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgSafeReasonCodes.cs",
+      "blob": "28e7826a2a2db9d22760ff972fa3705b2e70191f",
+      "sha256": "6054e423e54296b0fd0afeba9b4dec7e791ae51463f2b2b2b750bc3366aae2e4",
+      "bytes": 374,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "28c04466df93b52fe03b9206fa2af19e348ccbed6f372ccb6ba9c33aff3336af",
+        "bytes": 382,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgTriageOutcome.cs",
+      "blob": "847f4045f70011dfd2eecf060aa7398b29074e41",
+      "sha256": "f289aca392eb1a4a128b44174d455b55a2c028f6041bedd983c930fac05beb56",
+      "bytes": 132,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "fc5ce1f58b70b34e27453cf018a7da7079e75f00f4527af23e7d3d62ae185997",
+        "bytes": 140,
+        "logical_lines": 8,
+        "lf_count": 8
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/SafetyCaseIntake.cs",
+      "blob": "b320dbad8fe226b416cf2a619a0f9f763a882d7a",
+      "sha256": "f92e278ad02e5e385d8aed934e12a0d85864168aa187b1d01bbfba3a8c825d80",
+      "bytes": 2943,
+      "logical_lines": 76,
+      "lf_count": 76,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "7f0e32b67b5c61efe8f0c0b9c950f6054791a7641db0adc030aa742c36833b4a",
+        "bytes": 3019,
+        "logical_lines": 76,
+        "lf_count": 76
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/SignalManagement/SignalManagementDomainContracts.cs",
+      "blob": "58a12b16d66c93fb1fc51cac283d094bc1a66e19",
+      "sha256": "8a3e2ad8cb609dd08f53983ce9adcef92bae40ccd701f6e8b0de9f89a7307aa3",
+      "bytes": 1750,
+      "logical_lines": 53,
+      "lf_count": 53,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "dcffaf5e1128812ecc27935816e185ad3b9ae209edc6eb78292281f7442d3136",
+        "bytes": 1803,
+        "logical_lines": 53,
+        "lf_count": 53
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/Diten.PvgService.Infrastructure.csproj",
+      "blob": "8debb7418bdf1bd8c2d254033c144a48184e19a6",
+      "sha256": "21abde17bcdb2ff07f10d5aa10f4795f7ae2b8da0362217bcce29fe3a3f356be",
+      "bytes": 336,
+      "logical_lines": 10,
+      "lf_count": 10,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "26e0aea021f6a4ea0c8fae551c10bee26d88d71365d0a60d1918d92d7950a7ac",
+        "bytes": 346,
+        "logical_lines": 10,
+        "lf_count": 10
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllEvidenceLinkPort.cs",
+      "blob": "de8847f264f1f2df7e3c04936edc66186f1b6867",
+      "sha256": "4cd1e95bc78740489ebdd1eaac2a02b95f106ad04ba43ff74d912d20db5cab37",
+      "bytes": 391,
+      "logical_lines": 11,
+      "lf_count": 11,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "7d78c9a3e5dcbfbaa7d78067b4b6710980025c36c7b8cd9c455235b7d7bcef07",
+        "bytes": 402,
+        "logical_lines": 11,
+        "lf_count": 11
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllFieldSecurityPolicy.cs",
+      "blob": "c95be0b11ebcd176b4f6aec2b80ec6186fd80b3c",
+      "sha256": "6d92de9185f8744c99739663aa24e26d0088745b6d41d2e2bc612250dbcdf729",
+      "bytes": 399,
+      "logical_lines": 11,
+      "lf_count": 11,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "d847552d5741f23e3f01595ac3502e95a7d5cbfeef2abeace1f9070213ab0cac",
+        "bytes": 410,
+        "logical_lines": 11,
+        "lf_count": 11
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllPermissionGate.cs",
+      "blob": "66349a126f243cab6618d1de77adc6e63e8b0e49",
+      "sha256": "77afc596af88f44c1fb364013679d468464179e6c9e49b69a76ef2cd9334e4b8",
+      "bytes": 408,
+      "logical_lines": 11,
+      "lf_count": 11,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "d235e7bca84a917185a06a71816eeb5eee311b6a7e7d5afe59ba74418e8fdb25",
+        "bytes": 419,
+        "logical_lines": 11,
+        "lf_count": 11
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllWorkflowTransitionGate.cs",
+      "blob": "054b540d375758827345bc4dc8ba28a9d68582f6",
+      "sha256": "6e0a096fcea70be1dedcdf4a532b304b1aba7ad2f4f94766fda9f5d2d08e1767",
+      "bytes": 415,
+      "logical_lines": 11,
+      "lf_count": 11,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "9064b19b3786cdeb6ed567d0047707a97dc21e0c993a5e8acb89bfa0a5459bb9",
+        "bytes": 426,
+        "logical_lines": 11,
+        "lf_count": 11
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/InMemoryPvgIntakeDraftRepository.cs",
+      "blob": "6964c5b7ff1d48de68e5c313aca4cfba91f89ad4",
+      "sha256": "baa6973cbdc7ec61ed1b16d042533f88fe4a908bc643f356f5d881efebb8ade4",
+      "bytes": 9169,
+      "logical_lines": 237,
+      "lf_count": 237,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "ec2132db0cf6851759cd89a1d0c30a48f11df35b7d916ba8a64346fdd239e620",
+        "bytes": 9406,
+        "logical_lines": 237,
+        "lf_count": 237
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/PvgIntakeDraftIndexCatalog.cs",
+      "blob": "8beabda55eb5e414f11e06ec52e94096961b68ee",
+      "sha256": "b70d2e820f227fce5b91462df3a81745e5d61ab1a89ed050cdd1601ceb2cab3a",
+      "bytes": 1446,
+      "logical_lines": 37,
+      "lf_count": 37,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "f464d451d029e5d66c56c51161ecb5e3562a413bf91ef7fae6bd560ffcec3d5a",
+        "bytes": 1483,
+        "logical_lines": 37,
+        "lf_count": 37
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/Diten.PvgService.Persistence.csproj",
+      "blob": "c6e8feee4de47f7f33932edbda0e495874d35915",
+      "sha256": "dc25a8a3cdcd4ba9050c14c77104194586ea850aee361e4df15326117e82ca47",
+      "bytes": 1173,
+      "logical_lines": 20,
+      "lf_count": 20,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "d197653e5edc946946ad317aedfab624ddf04b9f3bcf1c64a42209867ac9acc8",
+        "bytes": 1193,
+        "logical_lines": 20,
+        "lf_count": 20
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgIntakeDraftDocument.cs",
+      "blob": "76f90e7c28028b7878dbc20ad8fb3ea8afcd6d78",
+      "sha256": "b64772594119d41f9bfee7366c4292b18124d68f3559a16143a375b854727d28",
+      "bytes": 3874,
+      "logical_lines": 112,
+      "lf_count": 112,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "a3194e875d43be515b05d3074d85f5dafffcf11e1d4c146cd8565a4e4ec8fdf5",
+        "bytes": 3986,
+        "logical_lines": 112,
+        "lf_count": 112
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgIntakeDraftDocumentMapper.cs",
+      "blob": "c1f45bdfef05fe3a0faa1f67995e161ef8ab2af3",
+      "sha256": "75f3364a38f9469fe85666b9b37525d58593295b59e1a8041ecb21d82e1c765e",
+      "bytes": 6560,
+      "logical_lines": 142,
+      "lf_count": 142,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "bfd71918536aca2f53f507849174ae0dfc5a1ca209a19f1dc16fd378011ef1a6",
+        "bytes": 6702,
+        "logical_lines": 142,
+        "lf_count": 142
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoContext.cs",
+      "blob": "c3690a83d381f7feab080e6f4d3ccea93805bf5a",
+      "sha256": "6ad350b638785c8ac9cd065d08df5e343ff5c29ee64f09a3ed1e5c0111dbb8fa",
+      "bytes": 2757,
+      "logical_lines": 57,
+      "lf_count": 57,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "97348491c7076c8d859f1214b34efb2cc8eb358b9d7a431456f92e5d8a5005d5",
+        "bytes": 2814,
+        "logical_lines": 57,
+        "lf_count": 57
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoIntakeDraftStore.cs",
+      "blob": "3360fe5d43edfef4d482fd729d0dbc0e9306d631",
+      "sha256": "3ef6fbc45a34d963b2d6c01247c0b4a292c4abac73a9a787b3cb71244238e3a0",
+      "bytes": 11199,
+      "logical_lines": 273,
+      "lf_count": 273,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "0e458aba01407a55420b6747b9593e44b67482811184b4f455ff1c0ac8e734d6",
+        "bytes": 11472,
+        "logical_lines": 273,
+        "lf_count": 273
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoSchemaBootstrap.cs",
+      "blob": "d64e70189d5f6229fd6ba0d1995dfc6c033b6698",
+      "sha256": "6e703691a5a406346245ddeea2ea7c17fea17402810c8150a04057e3f6bed467",
+      "bytes": 5408,
+      "logical_lines": 127,
+      "lf_count": 127,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "d89c87474c92ae2f2bc5487698226bc5ad3d02a399bdcb64ca9670117b64919e",
+        "bytes": 5535,
+        "logical_lines": 127,
+        "lf_count": 127
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoStoreReadiness.cs",
+      "blob": "366a76d29a4038f8c23b595abede715980ab4e86",
+      "sha256": "ae7ae785f791ebeedff55897e68687685a6296b2052d643cbab871a7e8da7bac",
+      "bytes": 1349,
+      "logical_lines": 43,
+      "lf_count": 43,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "e4f395506c363c021e29d8fac9e72a53f972e98b2df446f78a05e03bf185fc60",
+        "bytes": 1392,
+        "logical_lines": 43,
+        "lf_count": 43
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgPersistenceServiceCollectionExtensions.cs",
+      "blob": "8d3541f4e7ae0ffd69765ef0ac97eee41d8fc13d",
+      "sha256": "1df856a2eda92ada2922eab525520f19ead45a999979733a6efe5f1158b534b2",
+      "bytes": 4469,
+      "logical_lines": 87,
+      "lf_count": 87,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "0c08b0cf62def477ff79fb41670eb1fad60ab24014d24b6f214bdede22dc1499",
+        "bytes": 4556,
+        "logical_lines": 87,
+        "lf_count": 87
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+      "blob": "01029719fa0d0c503fec725fbbc905077737b26e",
+      "sha256": "09842861bc5bd092e5fdae93c5848e2e23561e990076f73bc4ae50cfdc4e6a8b",
+      "bytes": 1164,
+      "logical_lines": 23,
+      "lf_count": 23,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "278406f96cb884227448f0f04b57acc86839823b73e10050ced69ef9e74bf666",
+        "bytes": 1187,
+        "logical_lines": 23,
+        "lf_count": 23
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/ModuleRegistration/PvgCaseIntakeManifestTests.cs",
+      "blob": "87668ae97cafcf1c8eebca6ebfb651ae688726aa",
+      "sha256": "e9f8eb6a5e8ae228c57b8cdc159a4c6c218b8fdf8fc856dad8a9efb6244136d8",
+      "bytes": 12479,
+      "logical_lines": 227,
+      "lf_count": 227,
+      "read_extent": "registration_file_inventory_and_symbol_search",
+      "working_copy": {
+        "sha256": "c818ce4a3f13e204f9613c86389c5ed0d09a9a06b2268b4d2cfa82877a25d32d",
+        "bytes": 12706,
+        "logical_lines": 227,
+        "lf_count": 227
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/ModuleRegistration/PvgManifestChecks.cs",
+      "blob": "55521dc377023714a2099ed2f19d20ad604c48be",
+      "sha256": "ce21fdb0e105c66e7d6e4baa8a6cb07cfa42dfe48d6fa58f67fc49415f8068e6",
+      "bytes": 7114,
+      "logical_lines": 180,
+      "lf_count": 180,
+      "read_extent": "registration_file_inventory_and_symbol_search",
+      "working_copy": {
+        "sha256": "2e7ed391f7314ea170e42fc290f4d57c26875bac1dca38498c0ad5230ad00d87",
+        "bytes": 7294,
+        "logical_lines": 180,
+        "lf_count": 180
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/ModuleRegistration/PvgModuleRegistrationTests.cs",
+      "blob": "a2e5e0f51ffaba489113ddaf16f3217ac71a7c7b",
+      "sha256": "675f2edcc498de4f9e4a0191da6501827c646905ccb23ed198bfc4b441900ae4",
+      "bytes": 29485,
+      "logical_lines": 630,
+      "lf_count": 630,
+      "read_extent": "registration_file_inventory_and_symbol_search",
+      "working_copy": {
+        "sha256": "7726cf73c296df12d3cbc33b9ab5aa2284df5e79b4e435c57f4ae28da21398fb",
+        "bytes": 30115,
+        "logical_lines": 630,
+        "lf_count": 630
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/ModuleRegistration/PvgRegistrationTestSupport.cs",
+      "blob": "852093e5a896c0397682b484fa9160d07a83ecbf",
+      "sha256": "4b0dbbbe2d10215462442a3fefa07cf637b5be9abf79193705dfa8d0e7e2bade",
+      "bytes": 16154,
+      "logical_lines": 457,
+      "lf_count": 457,
+      "read_extent": "registration_file_inventory_and_symbol_search",
+      "working_copy": {
+        "sha256": "9cce958b6b33cc0e6b6e23e02589f310ddbd18b8862780efc42e1b044de48ca4",
+        "bytes": 16611,
+        "logical_lines": 457,
+        "lf_count": 457
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/ModuleRegistration/PvgRegistrationVariablesInitializer.cs",
+      "blob": "0b225cd84fcc49496b57cb11a7c53a6bce88405d",
+      "sha256": "d99765233b978593ad9922ab655ebc1a58128a7efb0300313a51d77998581d51",
+      "bytes": 2707,
+      "logical_lines": 57,
+      "lf_count": 57,
+      "read_extent": "registration_file_inventory_and_symbol_search",
+      "working_copy": {
+        "sha256": "35d3c1f911fa51ea16bb5633fcf6d366ebc8fdc6f00626f077926f208744d2fc",
+        "bytes": 2764,
+        "logical_lines": 57,
+        "lf_count": 57
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoApiHost.cs",
+      "blob": "125728366b652982f6b89f459f326a7ab14fc87d",
+      "sha256": "4b489542e816d720bb460842ced0469a9a72be00f5d19a3fd8feb65967df7755",
+      "bytes": 9562,
+      "logical_lines": 250,
+      "lf_count": 250,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "2a47a75dd7557e66583b52853cde9a5a264175f93b1c221c0555fb6c5087e8f3",
+        "bytes": 9812,
+        "logical_lines": 250,
+        "lf_count": 250
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoApiTests.cs",
+      "blob": "75b7268e9287d34173fb211a28cef7643f0fbbdb",
+      "sha256": "f9bcfa7843b9cc301dc730202093f4e31adb560d4d7d6491802f0a42e5216a0c",
+      "bytes": 19601,
+      "logical_lines": 392,
+      "lf_count": 392,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "dbe3649ffc15c313906a4628b457000acb78cf7a4a5354f6735fc9c8480fc997",
+        "bytes": 19993,
+        "logical_lines": 392,
+        "lf_count": 392
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoDedicatedTests.cs",
+      "blob": "a8212de537108282d2b8d69f795d138c9c746d8e",
+      "sha256": "86e7e92869b799a545491f97cfb90e04fb704128c4463cd37f455afd12e22c16",
+      "bytes": 14420,
+      "logical_lines": 358,
+      "lf_count": 358,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "1e04b062379ff7c7e108f3529af3b1a0ba5bdd2251550f8c432532966aa8d129",
+        "bytes": 14778,
+        "logical_lines": 358,
+        "lf_count": 358
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoStartRefusalTests.cs",
+      "blob": "9134d4e68c8d2076acba0481f91c1c3c7061e33a",
+      "sha256": "12edde7bad0da61cac83efb2d0b5aebdefde37258ae081e7b7ebb1a97494ab56",
+      "bytes": 4981,
+      "logical_lines": 107,
+      "lf_count": 107,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "56f1230bc6c71e531043021224f49d77a1c5e16d787ecd52f73755649858c2a3",
+        "bytes": 5088,
+        "logical_lines": 107,
+        "lf_count": 107
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoStoreTests.cs",
+      "blob": "bd54f4f09c0db59ea8d03a5648de8146ae77bda3",
+      "sha256": "ff9784528714398abe382af08afc0773453fcc6f6c682bc1ff29c865cea1e331",
+      "bytes": 28854,
+      "logical_lines": 566,
+      "lf_count": 566,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "b68c284343638228ebd45e6d50f3295c2b7d99f8c96bf8c6d0f7236e5fde2df4",
+        "bytes": 29420,
+        "logical_lines": 566,
+        "lf_count": 566
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestData.cs",
+      "blob": "eb5e93e0c34f3ca2414681864f5aadfebb043712",
+      "sha256": "e3c657642fbade19c1ebf64d7aca9b291615bdd55a43c5e6a499f583e496f93d",
+      "bytes": 5738,
+      "logical_lines": 124,
+      "lf_count": 124,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "1961e79cc609a6a265bd1a3feef8b0dfef447c5722b80aba1a00744f2bc25989",
+        "bytes": 5862,
+        "logical_lines": 124,
+        "lf_count": 124
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+      "blob": "8a8c69ab0086dd5c0bb893422c5224d99fc7148c",
+      "sha256": "6981496b72735be360ed41e45771faae9a3c99f41ba10c49bcfe37a499d6eea7",
+      "bytes": 14878,
+      "logical_lines": 424,
+      "lf_count": 424,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+        "bytes": 15302,
+        "logical_lines": 424,
+        "lf_count": 424
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+      "blob": "081258660b4331d441d3804852d9b73c8629ceb1",
+      "sha256": "f1dd99c82066961d4d16b59740e6e0f3a9b8b46cf880db61a44f0b9d1a925ac0",
+      "bytes": 19803,
+      "logical_lines": 437,
+      "lf_count": 437,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "763b3305f1207d7228e099437babc87bafb8140d43956b46b6aaf8933bba068a",
+        "bytes": 20240,
+        "logical_lines": 437,
+        "lf_count": 437
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeApiContractTests.cs",
+      "blob": "b29188f80d678fbdd84c60ca365bb7875d15f52c",
+      "sha256": "0bdc49053f7dcacd1928c3aa377dbdd7d2877a662c82650dcef2e8f13e13811f",
+      "bytes": 42972,
+      "logical_lines": 957,
+      "lf_count": 957,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "34e3c2b0d43e61d752804864a30f6e1a4c203fdcd8974ad5fd74422cb8340a46",
+        "bytes": 43929,
+        "logical_lines": 957,
+        "lf_count": 957
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeAuthenticationTests.cs",
+      "blob": "ff5da5a46b818a5e3e8007f26d8e510e0d4fda5f",
+      "sha256": "b55561c5dc00be3bb1c64174ef29af12deaf19005516f7e540760351a3acb92e",
+      "bytes": 25466,
+      "logical_lines": 607,
+      "lf_count": 607,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "945e111e2b52ab2333c46e4184660a233eb04cc208c4445e16d8108380747f5a",
+        "bytes": 26073,
+        "logical_lines": 607,
+        "lf_count": 607
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeEditKeepsStoredDataTests.cs",
+      "blob": "533820b56acb1a3a64f8cf7953b17cd9d239624b",
+      "sha256": "9539aa404b55d08d2953837fdb505c7d9de80f55bbc918f3e8049c5e20c60fb4",
+      "bytes": 35986,
+      "logical_lines": 678,
+      "lf_count": 678,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "e926bd580e4c8874aada8859770ad0e0ae810cb5ae64a9836d849ac9ed6de692",
+        "bytes": 36664,
+        "logical_lines": 678,
+        "lf_count": 678
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeOptionsTests.cs",
+      "blob": "320271227d17e9863f4d57b2273390df25cd167f",
+      "sha256": "bd292a34a7ed907e307bc87beaea37b0e094b6ba618c90854524573610de1bf6",
+      "bytes": 22502,
+      "logical_lines": 527,
+      "lf_count": 527,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "9204de2c1074d3b66db22f4518d2a5e8fe8837bc2feb7fb86ec96f9c35859006",
+        "bytes": 23029,
+        "logical_lines": 527,
+        "lf_count": 527
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeTriageBindingTests.cs",
+      "blob": "c8257dec98efcb017c8ab701e2f85fbfaefdaaf0",
+      "sha256": "69894a7758505726fdeaa7efbd7c1993e620c661614dbaee16afdaeaddd0171c",
+      "bytes": 11082,
+      "logical_lines": 262,
+      "lf_count": 262,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "088414789dfb72a99b6c074611ee8b7e386f71cf0124e97909b165fdde50bf31",
+        "bytes": 11344,
+        "logical_lines": 262,
+        "lf_count": 262
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+      "blob": "c87488cee787fead28332a3db946fde0a8014f23",
+      "sha256": "816eb80ade69d4823570cdb0574fa082ba906ee5bb8b868e6b559677dd856e83",
+      "bytes": 127058,
+      "logical_lines": 2843,
+      "lf_count": 2843,
+      "read_extent": "symbol_directed_content_read",
+      "working_copy": {
+        "sha256": "d1d855789e25723acf2b50103cf55149ca9e4cf15b99829a2c361862aec116d9",
+        "bytes": 129901,
+        "logical_lines": 2843,
+        "lf_count": 2843
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceHostEnvironmentTests.cs",
+      "blob": "15d5546c09a12191d794fedffbddf6016b61ef81",
+      "sha256": "84e8400d73ab2523086ae99b79716ec6734b531ed0078e9036f1bc1d55050713",
+      "bytes": 8375,
+      "logical_lines": 227,
+      "lf_count": 227,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "8d2ad0869be41c9e4ee80bc633966889b451564ecbd3d52f44864a19ffb00dbd",
+        "bytes": 8602,
+        "logical_lines": 227,
+        "lf_count": 227
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceRuntimeApprovalTests.cs",
+      "blob": "f86034889770a3055e7d79d606d15e50c8ef7a71",
+      "sha256": "2e631d191bb4ee448c4fa3b3cab05424ec367083a50ba0077c9ac8d06c25e226",
+      "bytes": 7860,
+      "logical_lines": 176,
+      "lf_count": 176,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "fdaa9e0c30f8a75a7873ca6e116c11fae7244c24a3e3ae43d7b85e4e02e922b7",
+        "bytes": 8036,
+        "logical_lines": 176,
+        "lf_count": 176
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgTestIdentity.cs",
+      "blob": "807edfcadeae2a22ff2208fc1d44a461eb0f2701",
+      "sha256": "17a46c0ee371c23b2612506dcdc64dac6545a1df1a8d6d9eb493085f2593a7b1",
+      "bytes": 3926,
+      "logical_lines": 95,
+      "lf_count": 95,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "614341776e0f2fb5ad873b89b0b63f9325f613403859aa8cb0228640426a60db",
+        "bytes": 4021,
+        "logical_lines": 95,
+        "lf_count": 95
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/Diten.PvgService.CaseProcessing.Tests.csproj",
+      "blob": "3437d5fa4a201c27dc863e1b38eb921adfed3956",
+      "sha256": "059802162e78f1ce10fc946bbb92bd52988c8558139610c0f622ddddcf19fdde",
+      "bytes": 886,
+      "logical_lines": 24,
+      "lf_count": 24,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "9fec57ceb61887b291d3605fd76983650f46875ad54d5cc4b0ea00da9b125786",
+        "bytes": 910,
+        "logical_lines": 24,
+        "lf_count": 24
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/PvgCaseProcessingApplicationServiceTests.cs",
+      "blob": "9e63329ccc0727cd6fd1b3de14c58c2dfee08741",
+      "sha256": "8cc7c5bd7a0aa381d964f2c480a2e53a6f1d0c79452b30247e4409651b29e321",
+      "bytes": 16150,
+      "logical_lines": 356,
+      "lf_count": 356,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "8abc7b41ae2f9b83c1bf18ab39b0dad2db839c314db4d60870785e13fa2b72ec",
+        "bytes": 16506,
+        "logical_lines": 356,
+        "lf_count": 356
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/PvgCaseProcessingContractTests.cs",
+      "blob": "d72dc474826bfdc449621360cc072c512d6dfb16",
+      "sha256": "56c121c753a6b5bb5bd76c1ab8ddf2f417aa7988781e5b6fd774108bb2407da0",
+      "bytes": 13653,
+      "logical_lines": 282,
+      "lf_count": 282,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "f486f18788d8ba844a0e8116455c59b4afdd41063de51be8277b10e0b2adefa1",
+        "bytes": 13935,
+        "logical_lines": 282,
+        "lf_count": 282
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/Diten.PvgService.MeddraCoding.Tests.csproj",
+      "blob": "f83e216c2a1e222716e1786edc67dad5e9589455",
+      "sha256": "00689d64e1cf3fd684c2f8a376d5b8d7425bb088d326f44f0f843ea3229cdf34",
+      "bytes": 782,
+      "logical_lines": 19,
+      "lf_count": 19,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "16d2ee855506ccb8f13561a22517da90c95560df32d971260be1a60523bbc75a",
+        "bytes": 801,
+        "logical_lines": 19,
+        "lf_count": 19
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingContractTests.cs",
+      "blob": "b4af687942f81bb43361d7477beee515f443f9e9",
+      "sha256": "deba5dd4118c6b2ba3d5f452f83c1aed5f1023e90766ca436e0238c2d45d7b4d",
+      "bytes": 15046,
+      "logical_lines": 397,
+      "lf_count": 397,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "8b35e7c0312b94dd46fbaa9fd67dda225123d5f109e959eaeb41e69627a1e01c",
+        "bytes": 15443,
+        "logical_lines": 397,
+        "lf_count": 397
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingInMemoryServiceTests.cs",
+      "blob": "4642bf378494bd84e50d6aa8d41e2573c3796f23",
+      "sha256": "f3324609c3536724ca4d7fbfcbd0db081d20e2062ddf175565e29b506c74d8b6",
+      "bytes": 19661,
+      "logical_lines": 430,
+      "lf_count": 430,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "96517fef6f8bb66c54055b2e3dc14cc42d9dae5bfe3725ac2eaf5a940ccaa7c3",
+        "bytes": 20091,
+        "logical_lines": 430,
+        "lf_count": 430
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/DenyAllRegPvBasePortTests.cs",
+      "blob": "46df6fd3c28ab901e04a11e8fde440ae6daacf96",
+      "sha256": "b8668a2407462df61e3342210cfb7b8291c5ab4822f2cecea116bc47f067a767",
+      "bytes": 4385,
+      "logical_lines": 126,
+      "lf_count": 126,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "0d9377243649b89b60e5d6354c175df0ef6e3f115ce5b3e7c06a2db9b65f585b",
+        "bytes": 4511,
+        "logical_lines": 126,
+        "lf_count": 126
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/Diten.PvgService.RegPvBase.Tests.csproj",
+      "blob": "4f729dea79900ef5d382ae1c458af3609c7c232a",
+      "sha256": "a43df55abea8db80871abcae06e0d9144dfdfdb9191149578ded0498aa404003",
+      "bytes": 998,
+      "logical_lines": 21,
+      "lf_count": 21,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "84648e593e0e87e2990416fdf98b16bcdc1a7a616144231e78b2f7534ca18a7c",
+        "bytes": 1019,
+        "logical_lines": 21,
+        "lf_count": 21
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgApplicationContractShapeTests.cs",
+      "blob": "97fe63652bcf46899ca504f8a4b09e343424a6a6",
+      "sha256": "b34263b4b35668f857ed2ba0679190508998707c2c7ebbdd0969e2be745a3885",
+      "bytes": 25503,
+      "logical_lines": 561,
+      "lf_count": 561,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "b8e7d7615bdb1bb4fa6736386c5323b53b7ec144802ba6cb6d34586003821ebf",
+        "bytes": 26064,
+        "logical_lines": 561,
+        "lf_count": 561
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgIntakeDomainValidationTests.cs",
+      "blob": "cbf1aeeb7a5a9fae0d3b348ab3c8576aa57aa099",
+      "sha256": "89ebf75248b877d140d7f6d5bfb1aaa78aacd1a86023d25ffed3dfe5e072d46d",
+      "bytes": 19480,
+      "logical_lines": 439,
+      "lf_count": 439,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "63be78b7fe606e255e0533881def6db34083e9d324402af9031bc9fb62af9c51",
+        "bytes": 19919,
+        "logical_lines": 439,
+        "lf_count": 439
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgIntakeDraftApplicationServiceTests.Revision04.cs",
+      "blob": "e86807827df1f3291fdd468fa6b3112a6bf99cec",
+      "sha256": "f91fa6cd362489b54944150d4f18626d14b1fb45871ccf78694291b6bf6d4b38",
+      "bytes": 63362,
+      "logical_lines": 1263,
+      "lf_count": 1263,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "a53494f9e07076e91eea9f8394f1f694775819b13062dcd840382869d67ea266",
+        "bytes": 64625,
+        "logical_lines": 1263,
+        "lf_count": 1263
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgIntakeDraftApplicationServiceTests.cs",
+      "blob": "54999140cf51374fea9a38fb4da72aedd17a61e4",
+      "sha256": "4af91c09a59607c7e612a4c90f89d0084190c6cc9b9a4cb589dd133db1343713",
+      "bytes": 76883,
+      "logical_lines": 1698,
+      "lf_count": 1698,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "8ba1eb601af0b78a40ecae6529b23c8b0cfa79674838a486cc42e4d8c13841c0",
+        "bytes": 78581,
+        "logical_lines": 1698,
+        "lf_count": 1698
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgIntakeDraftPersistenceBoundaryTests.cs",
+      "blob": "0f751e8f6a6963d315423aac29ad48379d540336",
+      "sha256": "9ed054a46d66d0c50c4aedeb653a3922491f64d537415a17a4dcb244abf10352",
+      "bytes": 13151,
+      "logical_lines": 285,
+      "lf_count": 285,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "c187a511848726baecc22e8437ac66b0248bc039bc7bb2118fd0243a074092ae",
+        "bytes": 13436,
+        "logical_lines": 285,
+        "lf_count": 285
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.SignalManagement.Tests/Diten.PvgService.SignalManagement.Tests.csproj",
+      "blob": "f83e216c2a1e222716e1786edc67dad5e9589455",
+      "sha256": "00689d64e1cf3fd684c2f8a376d5b8d7425bb088d326f44f0f843ea3229cdf34",
+      "bytes": 782,
+      "logical_lines": 19,
+      "lf_count": 19,
+      "read_extent": "project_xml_read_or_reference_inventory",
+      "working_copy": {
+        "sha256": "16d2ee855506ccb8f13561a22517da90c95560df32d971260be1a60523bbc75a",
+        "bytes": 801,
+        "logical_lines": 19,
+        "lf_count": 19
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.SignalManagement.Tests/SignalManagementContractTests.cs",
+      "blob": "624e45c164feb1f4526790ba5c13abfac2d98ff8",
+      "sha256": "dc21dee881fb2b782d241f04ac748b2176a5b31ec6aafc79da579d140c9b32db",
+      "bytes": 18113,
+      "logical_lines": 450,
+      "lf_count": 450,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "e854ebd70c56532c9ae5909bd5eee343392b6331d86f96f6cd1e561a8e76d45e",
+        "bytes": 18563,
+        "logical_lines": 450,
+        "lf_count": 450
+      },
+      "working_copy_lf_equivalent": true
+    },
+    {
+      "commit": "282b5805f4f7132b912debafb2e443b56ab208c7",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.SignalManagement.Tests/SignalManagementInMemoryServiceTests.cs",
+      "blob": "87555ee9d70737a5d67a4385a591b8f8541c0ff3",
+      "sha256": "151cff2814bee0e5b757677c27c6a062811290a3a82defed1da3b2dc6b7e1a32",
+      "bytes": 25159,
+      "logical_lines": 544,
+      "lf_count": 544,
+      "read_extent": "inventory_only_not_full_content_audit",
+      "working_copy": {
+        "sha256": "22b56dcf809eec32d1b3056b7f9b36f2481848b750ce1cc4103710a7b16a53fd",
+        "bytes": 25703,
+        "logical_lines": 544,
+        "lf_count": 544
+      },
+      "working_copy_lf_equivalent": true
+    }
+  ],
+  "historical_host_observations": [
+    {
+      "commit": "de4e93f3b39cae02cfb2f1d9056a54d36c1c9b33",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "blob": "311177b4ca4522be0480650b09dee117e210e622",
+      "sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+      "bytes": 16006,
+      "logical_lines": 369,
+      "lf_count": 369,
+      "observed_symbol": "AddSingleton<PvgCaseProcessingApplicationService>",
+      "purpose": "origin/main line observation or blame attribution; not authority/runtime proof"
+    },
+    {
+      "commit": "0860632f1cc77df6947593da0af4516df645a979",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "blob": "310cb63fbd340e69495aa05f60f1031fb1e46957",
+      "sha256": "b9c220f79d4cd53c42e410043f502b8d8eca9f302b87fc8205f41e9e4bd38726",
+      "bytes": 4325,
+      "logical_lines": 115,
+      "lf_count": 115,
+      "observed_symbol": "AddSingleton<PvgCaseProcessingApplicationService>",
+      "purpose": "origin/main line observation or blame attribution; not authority/runtime proof"
+    }
+  ],
+  "local_generated_artifacts_not_source_build_evidence": [
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/obj/Diten.PvgService.Api.csproj.nuget.g.props",
+      "sha256": "02acb9aa7b2226fcc75237703ecf111ee6476cd1b9af011499ac44b879f6968b",
+      "bytes": 1533,
+      "logical_lines": 19,
+      "lf_count": 18,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/obj/Diten.PvgService.Api.csproj.nuget.g.targets",
+      "sha256": "b4d686844a8698ef089b04daea4a392d2b360cc5dba6006266441ff5b1339b1f",
+      "bytes": 1201,
+      "logical_lines": 8,
+      "lf_count": 7,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/obj/Release/net8.0/Diten.PvgService.Api.GlobalUsings.g.cs",
+      "sha256": "1bc1691037c29525f4b104fe05a77bbef040a27cce2ab784ed28226f8c8b5e35",
+      "bytes": 770,
+      "logical_lines": 17,
+      "lf_count": 17,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/obj/Diten.PvgService.Application.csproj.nuget.g.props",
+      "sha256": "dbc169929c6af42347380a661ebbbea35abaa1b6dc2103732f7995393c45a0da",
+      "bytes": 1136,
+      "logical_lines": 15,
+      "lf_count": 14,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/obj/Diten.PvgService.Application.csproj.nuget.g.targets",
+      "sha256": "971cc9b535384849b5c661d776cd7a80833a416265e32e8968e06c367368b8b5",
+      "bytes": 150,
+      "logical_lines": 2,
+      "lf_count": 1,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/obj/Release/net8.0/Diten.PvgService.Application.GlobalUsings.g.cs",
+      "sha256": "f3f134e9e825e3e7268090f58b1af2bda2de513f61a09c56f48b9b8d08612abc",
+      "bytes": 295,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/obj/Diten.PvgService.Domain.csproj.nuget.g.props",
+      "sha256": "dbc169929c6af42347380a661ebbbea35abaa1b6dc2103732f7995393c45a0da",
+      "bytes": 1136,
+      "logical_lines": 15,
+      "lf_count": 14,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/obj/Diten.PvgService.Domain.csproj.nuget.g.targets",
+      "sha256": "971cc9b535384849b5c661d776cd7a80833a416265e32e8968e06c367368b8b5",
+      "bytes": 150,
+      "logical_lines": 2,
+      "lf_count": 1,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/obj/Release/net8.0/Diten.PvgService.Domain.GlobalUsings.g.cs",
+      "sha256": "f3f134e9e825e3e7268090f58b1af2bda2de513f61a09c56f48b9b8d08612abc",
+      "bytes": 295,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/obj/Diten.PvgService.Infrastructure.csproj.nuget.g.props",
+      "sha256": "dbc169929c6af42347380a661ebbbea35abaa1b6dc2103732f7995393c45a0da",
+      "bytes": 1136,
+      "logical_lines": 15,
+      "lf_count": 14,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/obj/Diten.PvgService.Infrastructure.csproj.nuget.g.targets",
+      "sha256": "971cc9b535384849b5c661d776cd7a80833a416265e32e8968e06c367368b8b5",
+      "bytes": 150,
+      "logical_lines": 2,
+      "lf_count": 1,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/obj/Release/net8.0/Diten.PvgService.Infrastructure.GlobalUsings.g.cs",
+      "sha256": "f3f134e9e825e3e7268090f58b1af2bda2de513f61a09c56f48b9b8d08612abc",
+      "bytes": 295,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/obj/Diten.PvgService.Persistence.csproj.nuget.g.props",
+      "sha256": "02acb9aa7b2226fcc75237703ecf111ee6476cd1b9af011499ac44b879f6968b",
+      "bytes": 1533,
+      "logical_lines": 19,
+      "lf_count": 18,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/obj/Diten.PvgService.Persistence.csproj.nuget.g.targets",
+      "sha256": "b4d686844a8698ef089b04daea4a392d2b360cc5dba6006266441ff5b1339b1f",
+      "bytes": 1201,
+      "logical_lines": 8,
+      "lf_count": 7,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/obj/Release/net8.0/Diten.PvgService.Persistence.GlobalUsings.g.cs",
+      "sha256": "f3f134e9e825e3e7268090f58b1af2bda2de513f61a09c56f48b9b8d08612abc",
+      "bytes": 295,
+      "logical_lines": 8,
+      "lf_count": 8,
+      "git_blob": null,
+      "provenance": "pre-existing ignored local generated artifact; source-build binding unmeasured",
+      "read_extent": "API/Application import/global-using content read; other projects inventory only"
+    }
+  ],
+  "unevaluated_compile_inventory": {
+    "services/Diten.PvgService/src/Diten.PvgService.Api/Diten.PvgService.Api.csproj": {
+      "unevaluated_project_local_tracked_cs_candidates": [
+        "services/Diten.PvgService/src/Diten.PvgService.Api/ModuleRegistration/IModuleManifestProvider.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/ModuleRegistration/PvgCaseIntakeTriageManifestProvider.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/ModuleRegistration/PvgModuleRegistrationEnvironment.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/ModuleRegistration/PvgModuleRegistrationHostedService.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/ModuleRegistration/PvgModuleRegistrationServiceCollectionExtensions.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/Program.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs"
+      ],
+      "evaluation_performed": false,
+      "limit": "SDK defaults/conditional imports/generated/external sources not evaluated"
+    },
+    "services/Diten.PvgService/src/Diten.PvgService.Application/Diten.PvgService.Application.csproj": {
+      "unevaluated_project_local_tracked_cs_candidates": [
+        "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingApplicationService.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingCommands.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingContexts.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingGuardContext.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingMutationResult.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingQueries.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingQueryResult.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingReasonCodes.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingResult.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidationFailure.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidationResult.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidator.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/InMemoryMeddraCodingApplicationService.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/MeddraCodingApplicationContracts.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/CreateIntakeDraftCommand.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/GetIntakeDraftByIdQuery.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/GetIntakeDraftListQuery.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgEvidenceLinkPort.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgFieldSecurityPolicy.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgIntakeDraftStore.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgPermissionGate.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgWorkflowTransitionGate.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgActorContext.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationOutcome.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationReasonCodes.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationResult.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationSuccessMetadata.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgAuditIntent.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgCorrelationContext.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgCreateIntakeDraftRequest.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgEvidenceLinkRequest.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgFieldSecurityRequest.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftMutationResult.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftQueryResult.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftSummary.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftValidator.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeProductLineRequest.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionDecision.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionReasonCodes.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionRequest.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPortDecision.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgRouteIntakeDraftRequest.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgServerTenantContext.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgTriageIntakeDraftRequest.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgUpdateIntakeDraftRequest.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgValidationFailure.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgValidationReasonCodes.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgValidationResult.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgWorkflowTransitionRequest.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/RouteIntakeDraftCommand.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/TriageIntakeDraftCommand.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/UpdateIntakeDraftCommand.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/SignalManagement/InMemorySignalManagementService.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/SignalManagement/SignalManagementApplicationContracts.cs"
+      ],
+      "evaluation_performed": false,
+      "limit": "SDK defaults/conditional imports/generated/external sources not evaluated"
+    },
+    "services/Diten.PvgService/src/Diten.PvgService.Domain/Diten.PvgService.Domain.csproj": {
+      "unevaluated_project_local_tracked_cs_candidates": [
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/Mod0230HandoffReference.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SafetyCaseMaster.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SafetyCaseMasterStatus.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SignalMinimumAssessment.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SignalMinimumLifecycleState.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/MeddraCoding/MeddraCodingDomainContracts.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgFieldSensitivity.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeField.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeFieldDefinition.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeOperation.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeOptionSets.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeProductLine.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeStatus.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgReporterCrmSearchState.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgReporterSource.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgSafeReasonCodes.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgTriageOutcome.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/SafetyCaseIntake.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/SignalManagement/SignalManagementDomainContracts.cs"
+      ],
+      "evaluation_performed": false,
+      "limit": "SDK defaults/conditional imports/generated/external sources not evaluated"
+    },
+    "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/Diten.PvgService.Infrastructure.csproj": {
+      "unevaluated_project_local_tracked_cs_candidates": [
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllEvidenceLinkPort.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllFieldSecurityPolicy.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllPermissionGate.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllWorkflowTransitionGate.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/InMemoryPvgIntakeDraftRepository.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/PvgIntakeDraftIndexCatalog.cs"
+      ],
+      "evaluation_performed": false,
+      "limit": "SDK defaults/conditional imports/generated/external sources not evaluated"
+    },
+    "services/Diten.PvgService/src/Diten.PvgService.Persistence/Diten.PvgService.Persistence.csproj": {
+      "unevaluated_project_local_tracked_cs_candidates": [
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgIntakeDraftDocument.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgIntakeDraftDocumentMapper.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoContext.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoIntakeDraftStore.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoSchemaBootstrap.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoStoreReadiness.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgPersistenceServiceCollectionExtensions.cs"
+      ],
+      "evaluation_performed": false,
+      "limit": "SDK defaults/conditional imports/generated/external sources not evaluated"
+    },
+    "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj": {
+      "unevaluated_project_local_tracked_cs_candidates": [
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/ModuleRegistration/PvgCaseIntakeManifestTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/ModuleRegistration/PvgManifestChecks.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/ModuleRegistration/PvgModuleRegistrationTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/ModuleRegistration/PvgRegistrationTestSupport.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/ModuleRegistration/PvgRegistrationVariablesInitializer.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoApiHost.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoApiTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoDedicatedTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoStartRefusalTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoStoreTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestData.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeApiContractTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeAuthenticationTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeEditKeepsStoredDataTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeOptionsTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeTriageBindingTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceHostEnvironmentTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceRuntimeApprovalTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgTestIdentity.cs"
+      ],
+      "evaluation_performed": false,
+      "limit": "SDK defaults/conditional imports/generated/external sources not evaluated"
+    },
+    "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/Diten.PvgService.CaseProcessing.Tests.csproj": {
+      "unevaluated_project_local_tracked_cs_candidates": [
+        "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/PvgCaseProcessingApplicationServiceTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.CaseProcessing.Tests/PvgCaseProcessingContractTests.cs"
+      ],
+      "evaluation_performed": false,
+      "limit": "SDK defaults/conditional imports/generated/external sources not evaluated"
+    },
+    "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/Diten.PvgService.MeddraCoding.Tests.csproj": {
+      "unevaluated_project_local_tracked_cs_candidates": [
+        "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingContractTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingInMemoryServiceTests.cs"
+      ],
+      "evaluation_performed": false,
+      "limit": "SDK defaults/conditional imports/generated/external sources not evaluated"
+    },
+    "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/Diten.PvgService.RegPvBase.Tests.csproj": {
+      "unevaluated_project_local_tracked_cs_candidates": [
+        "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/DenyAllRegPvBasePortTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgApplicationContractShapeTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgIntakeDomainValidationTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgIntakeDraftApplicationServiceTests.Revision04.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgIntakeDraftApplicationServiceTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgIntakeDraftPersistenceBoundaryTests.cs"
+      ],
+      "evaluation_performed": false,
+      "limit": "SDK defaults/conditional imports/generated/external sources not evaluated"
+    },
+    "services/Diten.PvgService/tests/Diten.PvgService.SignalManagement.Tests/Diten.PvgService.SignalManagement.Tests.csproj": {
+      "unevaluated_project_local_tracked_cs_candidates": [
+        "services/Diten.PvgService/tests/Diten.PvgService.SignalManagement.Tests/SignalManagementContractTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.SignalManagement.Tests/SignalManagementInMemoryServiceTests.cs"
+      ],
+      "evaluation_performed": false,
+      "limit": "SDK defaults/conditional imports/generated/external sources not evaluated"
+    }
+  },
+  "ancestor_name_observation": {
+    "names": [
+      "Directory.Build.props",
+      "Directory.Build.targets",
+      "Directory.Packages.props",
+      "global.json",
+      "NuGet.Config"
+    ],
+    "checked": "physical repo root through drive root; none found; no environment or SDK closure inference"
+  },
+  "outputs": {
+    "BOUNDARY-BASELINE.md": {
+      "sha256": "0112938c08e517e603188c7742a7d47e444ac6c9c1d17c7632e8c2e0a0da83da",
+      "bytes": 15867,
+      "logical_lines": 59,
+      "lf_count": 59
+    },
+    "NEXT-DECISIONS.md": {
+      "sha256": "5852c80c0904362bc68572618526c8d34450aa7059d1b6cf69b12d313c00df81",
+      "bytes": 7328,
+      "logical_lines": 20,
+      "lf_count": 20
+    },
+    "REPORT.md": {
+      "sha256": "98244ec17653810331c8fe35cce2b127e4f016a3a6687e518aad53bf057f0c81",
+      "bytes": 5638,
+      "logical_lines": 21,
+      "lf_count": 21
+    }
+  },
+  "self_hash_omitted": "SOURCE-PINS.json cannot contain its own full-file hash; supplied in author handoff",
+  "execution": "No build/test/checker/scratch/mutation/MSBuild/discovery rerun. Only read-only inventory and byte/hash measurement; four external documents written."
+}

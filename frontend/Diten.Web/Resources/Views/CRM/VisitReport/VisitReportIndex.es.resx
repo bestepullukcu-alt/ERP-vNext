@@ -286,4 +286,7 @@
   <data name="Form_extended_release_tablet" xml:space="preserve"><value>comprimido de liberación prolongada</value></data>
   <data name="Form_modified_release_capsule" xml:space="preserve"><value>cápsula de liberación modificada</value></data>
   <data name="Form_ampoule" xml:space="preserve"><value>ampolla</value></data>
+  <data name="ExtraTag" xml:space="preserve"><value>producto adicional</value></data>
+  <data name="AddUnplannedSearch" xml:space="preserve"><value>Buscar producto (al menos 2 letras)</value></data>
+  <data name="AddUnplannedNoMatch" xml:space="preserve"><value>Ningún producto coincide.</value></data>
 </root>

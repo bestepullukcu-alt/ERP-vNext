@@ -1528,7 +1528,12 @@ public sealed class VisitPlanningEngine
         IReadOnlyList<PlannedVisitEntity> pendingPlans, Guid contactId, DateOnly before)
         => Count(pendingPlans
             .Where(p => p.ContactId == contactId && p.PlannedDate < before)
-            .SelectMany(p => p.ContentItems.Select(i => (i.ProductId, i.JourneyId))));
+            .SelectMany(Told));
+
+    /// <summary>WP-VW-W4-FIX-e (§NE 3, §0.2) — what a stored visit TELLS for the projection: its plan items only. An extra
+    /// item (<c>rep-extra</c>) is presented but never counted as told — it never moves the doctor's next content.</summary>
+    private static IEnumerable<(Guid ProductId, Guid JourneyId)> Told(PlannedVisitEntity plan)
+        => plan.ContentItems.Where(i => !i.IsExtra()).Select(i => (i.ProductId, i.JourneyId));
 
     private static IReadOnlyList<VisitContentPendingExposure> Count(IEnumerable<(Guid ProductId, Guid JourneyId)> told)
         => told
@@ -1574,7 +1579,7 @@ public sealed class VisitPlanningEngine
 
             var pending = Count(pendingPlans
                 .Where(p => p.ContactId == contactId && p.PlannedDate < visit.Date)
-                .SelectMany(p => p.ContentItems.Select(i => (i.ProductId, i.JourneyId)))
+                .SelectMany(Told)
                 .Concat(told));
             var ordinal = priorVisits(contactId, visit.Date) + runCount.GetValueOrDefault(contactId) + 1;
             var carried = carry.GetValueOrDefault(contactId) ?? Array.Empty<Guid>();

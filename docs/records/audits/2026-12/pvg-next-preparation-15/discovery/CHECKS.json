@@ -1,0 +1,18 @@
+[
+  {
+    "path": "MOD-0231.txt",
+    "producer_exit": 3,
+    "check_exit": 0,
+    "stdout": "RAPOR GEÇERLİ: sonuç: inceleme gerekli — her bulgu için karar ve gerekçe iş paketi kaydına yazılmalı\n",
+    "bytes": 76847,
+    "sha256": "3efd30fd3485db387bcc5e0ccc6b1f21821222d59282f846d8341a0b3ccf5fee"
+  },
+  {
+    "path": "MOD-0232.txt",
+    "producer_exit": 3,
+    "check_exit": 0,
+    "stdout": "RAPOR GEÇERLİ: sonuç: inceleme gerekli — her bulgu için karar ve gerekçe iş paketi kaydına yazılmalı\n",
+    "bytes": 76775,
+    "sha256": "e609d3e6feff9481153060da854c9a6489d490855686bb317af68c327284d57f"
+  }
+]

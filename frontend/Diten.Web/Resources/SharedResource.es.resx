@@ -1391,4 +1391,6 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Vinculaciones de usuarios de proveedor</value>
   </data>
+  <data name="Nav.Module.LEAVE" xml:space="preserve"><value>Permisos y vacaciones</value></data>
+  <data name="Perm.Entity.TYPES" xml:space="preserve"><value>Tipos de permiso</value></data>
 </root>

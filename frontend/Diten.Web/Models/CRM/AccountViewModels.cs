@@ -98,6 +98,48 @@ public sealed class AccountEditViewModel
 
 public sealed record ReferenceOptionViewModel(string Value, string Text);
 
+/// <summary>CRM-ACC-LBL — the ONE path from MOD-0048 published values to what the Accounts screens show. Options carry
+/// the label in the UI language (<see cref="PublishedValueItemModel.TextFor"/>: <c>label_&lt;lang&gt;</c>, else the
+/// label, else the code); a code→label map turns a stored code into that label and an unknown code stays the code.</summary>
+public static class ReferenceOptionLabels
+{
+    /// <summary>Active values as options in <paramref name="culture"/>'s language, ordered by the set's sort order, then
+    /// by that language's label.</summary>
+    public static IReadOnlyList<ReferenceOptionViewModel> ToOptions(
+        IEnumerable<PublishedValueItemModel> items, System.Globalization.CultureInfo culture)
+    {
+        var language = culture.TwoLetterISOLanguageName;
+        return items
+            .Where(x => x.IsActive && !string.IsNullOrWhiteSpace(x.Value))
+            .Select(x => (x.SortOrder, Option: new ReferenceOptionViewModel(
+                x.Value!,
+                x.TextFor(language) is { } text && !string.IsNullOrWhiteSpace(text) ? text : x.Value!)))
+            .OrderBy(x => x.SortOrder)
+            .ThenBy(x => x.Option.Text, StringComparer.Create(culture, ignoreCase: true))
+            .Select(x => x.Option)
+            .ToList();
+    }
+
+    public static IReadOnlyDictionary<string, string> ToMap(IEnumerable<ReferenceOptionViewModel> options)
+    {
+        var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var option in options)
+        {
+            map.TryAdd(option.Value, option.Text);
+        }
+
+        return map;
+    }
+
+    /// <summary>The label of <paramref name="code"/>; the code itself when the set is unavailable or does not know it.</summary>
+    public static string LabelOf(IReadOnlyDictionary<string, string>? labels, string? code)
+        => string.IsNullOrWhiteSpace(code)
+            ? string.Empty
+            : labels is not null && labels.TryGetValue(code, out var label) && !string.IsNullOrWhiteSpace(label)
+                ? label
+                : code;
+}
+
 public sealed class AccountExternalReferenceViewModel
 {
     public Guid Id { get; set; }
@@ -244,6 +286,13 @@ public sealed class AccountOverviewViewModel
     /// reference options and the dependency message. Populated only when the caller carries
     /// <c>crm.account-relationship.manage</c>; null → the section renders read-only.</summary>
     public AccountRelationshipEditViewModel? RelationshipForm { get; set; }
+
+    // ---- CRM-ACC-LBL — account-type / account-status labels in the UI language (empty → codes are shown) ----
+    public IReadOnlyDictionary<string, string> AccountTypeLabels { get; set; } = new Dictionary<string, string>();
+    public IReadOnlyDictionary<string, string> AccountStatusLabels { get; set; } = new Dictionary<string, string>();
+
+    public string AccountTypeLabel(string? code) => ReferenceOptionLabels.LabelOf(AccountTypeLabels, code);
+    public string AccountStatusLabel(string? code) => ReferenceOptionLabels.LabelOf(AccountStatusLabels, code);
 }
 
 /// <summary>Read-only Account 360 "Related Contacts" row — mirrors CrmService <c>AccountRelatedContactDto</c>

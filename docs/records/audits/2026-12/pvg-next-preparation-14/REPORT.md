@@ -1,0 +1,42 @@
+# PVG — EA yayını ve sonraki hazırlıkların kapanışı
+
+2026-12-22 (Asia/Baku). Kullanıcı ea1518362'nin yalnız kendi CT dalına push'unu, PR568'in taslak/merge-yok kalmasını ve sonraki hazırlıkların ayrı teknik ajanlarla sürmesini istedi. İstenen EA yayınlandı; bu rapordaki sonraki hazırlıklar yalnız yereldedir. Bu modül/ürün veya operasyon kabulü değildir.
+
+## Gerçek yayın
+
+PUSH-RECEIPT.json: 11:59:09 UTC'de literal ea15183620cb41f5bb8ece94a60f52aba42d7b37 → origin:refs/heads/chore/ct/pvg-ct-01 normal/non-force push. Önceki remote30477255f… idi, son remoteEA olarak ölçüldü. main önce/sonra de4e93f3b39cae02cfb2f1d9056a54d36c1c9b33; main push/merge komutu yok. Yayın anında kaynak dal temiz ve exactEA idi. PR568 aynı başa geçti; API açık/drafttrue/mergedfalse doğruladı. Açıklama yeni hazırlıkları ve 1018 yol/284commit/144625ekleme/34silme bilgisini doğru kaydetti. Eski304/acee CI sonuçları yeniEA yerine sayılmadı.
+
+Bağımsız exact-head pre-push incelemesi /root/pvg_uri_security_12: yeni28path/27benzersizblob/422804byte ve4359ek satır tam kapsandı; yeni credential/K08/signedURL/Authorization eşleşmesi0, okunamayan0; eski139ZIP ve990eski yol byte/blob eşliğiyle önceki kanıtı korudu. Normal CLI50MiB cutoff/19binaryskip/iki satırkesmesi nedeniyle tek başına tam tarama değildir; yeni uncapped kapsam ve doğrulanmış eski kanıt zinciriyle tamamlandı. Beş yeni home-path provenance uyarısı, önceki yayımlanan Git kimliğiyle aynı dört commit-email uyarısı Root'un açık aynı-repo yayın sınırında değerlendirildi. Keyfi insan adları/evrensel gizlilik garantisi ve K08 seal yok. Eski helper clock-UNRESOLVED ve Root'un ayrı kaynak-bağlı non-actionable hükmü aynen korundu. Exact scan raporSHA c2c1fbb4aa1a34e74d93183f943d1497e43188c372053bc66b90f35c80f3222a; Root GO yalnızEA/nonforce hedefine aitti, sonraki yerel başa genişlemez. Tam tarama artefaktları dış security dizininde korunur; buraya rapor ve karar özeti kopyalandı, yeni kabul/normalgate kanıt paketi denmez.
+
+EA push otomatik yeni CI tetikledi; manuel Auth retry yapılmadı. 12:10:48 UTC fotoğrafı39check:37success,2inprogress (Auth kabul host ve phase1), beşPVGsuccess. Bu ara gözlem finalCI/40başarı değildir. PR açıklaması Checks sekmesini güncel kaynak gösterir. Auth beklenmeden aşağıdaki hazırlıklar sürdü. Önceden oluşturulan 22Aralık20:00 Asia/Baku tek seferlik yerel takip ACTIVE; güncel PR/job'u okuyup zaten başarılı/çalışan Auth için tekrarPOST yapmayacak. Bu tur yeni tekrar veya merge yok.
+
+## Sonraki iki hazırlık
+
+Kaynak S=282b5805f4f7132b912debafb2e443b56ab208c7. EA'dan sonra yalnız keşif/CT disposition yerelde commit edildi; yeni raporların kaynağı budur, ExpectedHEAD değildir. İki keşif normal gerçekexit3; ayrı --check-report gerçekexit0. Keşif anının ref listesi push öncesini gösterir, ham mtime ve sonradan değişen uzak ref güncel dispatch kanıtı sayılmaz. Her parent/fuzzy-match kararı discovery/DISPOSITION.md içinde; normal kod dağıtımı yapılmadı.
+
+| Hazırlık | Gerçek katkı ve sınırlama | Bağımsız sonuç |
+|---|---|---|
+| MOD-0231 sonraki boundary hazırlığı | E13 alan eşlemesi tekrarlanmadı. Program/host/DI, project input/ref/import ve seçili endpoint/config/persistence zinciri envanteri çıkarıldı; mevcut BE-01 composition-only kayıt ve yeni yasak binding ayrılandı. 163 tracked pinin84'ü inventory-only; 15 eski generated artifact HEAD-build/compiledclosure kanıtı değildir. Ayrı yeni-controller-file ve alias-endpoint bağlama witness'ları yalnız gelecekte izinli statik plan. | /root/pvg_mod0231_boundary_review_14: UYGUN/açık0. |
+| MOD-0232 sonraki hücre kataloğu | Yedi aile gerçek mevcut test/flow'a bağlı81plan satırına indirildi:53P0/28P1; üç X foreign/missing çağrı güçlendirmesi, dört koşullu culture hücresi. Koşmuş test/PASS/coverage değildir. Ayrı DoR, iki mevcut test dosyası tavanını ve mutation iznini ayırır. | /root/pvg_mod0232_catalog_review_14: ilk KOŞULLU/ORTA F-01; revision-01'de caller/target/U2 netleşti, yenidenUYGUN/açık0. |
+
+Yazarlar /root/pvg_mod0231_boundary_prep_14 ve /root/pvg_mod0232_catalog_prep_14; inceleyenler farklı geçmişsiz oturumlardır. İstenen profil inherited; fiili unknown/unmeasured. Root özgün incelemeleri gerçek kaynak ve değişmez çıktılarla karşılaştırdı; UYGUN sonuçlarını bu dar belge işi için benimsedi. İtiraz0. İlk KOŞULLU ve orijinal dört MedDRA çıktısı korunur; sadece yeni exact ardıldaki F-01 kapandı.
+
+Root ayrıca196tracked source pinini (163+33) Git cat-file commit:path/blob/rawSHA/byte/mantıksal satır ve fizikselLF eşliğiyle doğruladı: uyuşmazlık0. Inventory pin doğrulaması her dosyanın tam içerik audit'i değildir. Reviewer15yerel generated hashini eşleştirdi; bunlar üretildi/derlendi denmez. Root MedDRA farkını ayrıca ölçtü: yalnız46–53satır ve U2, kalan73satır ve DoR byte-eş,33source aynı, manifestte yalnızoutputs. Her owner yalnız kendi generatedID'sini görür; global count2 ile owner listesine birleşik{a,b} beklentisi ayrılır. CallerA→targetb ve callerB→targeta retleri artık açık.
+
+## CT'nin kaynaktan benimsediği önemli sınır
+
+Api/PvgServiceApiHost.cs:111 mevcut CaseProcessing singleton kaydı, Program→host zincirinde görülür; Development host testinin :59 çözümleme beklentisi sadece test kaynağıdır, koşmuş kanıt değil. DCP004:484–486 ve MOD0230 pack:1421–1425 bunu yalnız local/dev/CI composition-only istisna olarak açıklar. MOD0231 pack:612–630 yeni yüzey ve bağları baseline farkına göre yasaklar. Domain ifadesi farkı kayıtlı ve değiştirilmedi. Ne 'binding yok' ne otomatik yeni ihlal/borç ne de genel GREEN hükmü verildi. History0860632f1 varlık geçmişidir; endpoint/data/persistence/runtime yetkisi değildir. Root bu otorite satırlarını ayrıca okudu.
+
+Next-decisions belgesi AT/MOD0234'e mevcut summary/result reuse ve exact consumer/residual sorusunu, MOD0031'e requirement/pending/item-vs-port anlamını ve ilgili sahiplerine eventUTC/ref/controlled-value kökenini önerilerle taşır. Sıfır yeni tip hâlâ öneridir; bu tur consumer veya klinik karar verilmedi. Kişiler/account/QA/QPPV/delegeler TBD kalır; hazırlık bunlara bağlı durdurulmadı.
+
+## Yerleşim, doğrulama ve kapılar
+
+İleriye dönük dört ana belge docs/roadmap/plans/pvg-next-preparation-2026-12-22 altında; tarihli yazar/pin/Root/yayın kayıtları bu audit dizininde; ham incelemeler records/reviews/MOD-0231 ve MOD-0232 altında. FILE-MAP.json özgün dış byte kimliğini gerçek repo yoluna bağlar. Doğrudan kullanıcı değil Root dış author dizinlerini seçti. Yeni işçi Git worktree'si oluşturulmadı; yazar/inceleyen yalnız dış artefakt yazdı, Root aynı CT dalında kayıtları paketledi. Silinecek/birleştirilecek yeni işçi worktree yok.
+
+Ürün/test/checker dosyası, pack/domain, approvals/reviews ledger, kuyruk, .antigravity/shared/başka domain değişmez. Yeni MOD/FU/WP/AC/READY kimliği, formal/HIGH onay satırı, normal prompt/dispatch, ExpectedHEAD veya Root kodGO üretilmedi. Kaynak S yalnız pin; normal süreçte exact onay/güncellik/tek yazıcı kapıları ayrıca gerekir. Bu sonraki hazırlıklar push edilmez; remote/PREA olarak kalır, yeni yerel CT commit bu raporla oluşur. Merge yok.
+
+Teknik hazırlıkta build/test/restore/install/MSBuild, checker, scratch/mutation ve culture önkoşulu koşulmadı; yalnız statik okuma/hash/nesne doğrulaması yapıldı. EA push'un GitHub otomatik CI'ı ayrı olaydır. İki witness tüm yasak yüzeyleri veya evaluatedcompileclosure'ı kanıtlamaz; source/env/SDK/package/import/generated/reflection/callback sınırı açık. Publicmetadata privateproposalbytes, atomiklik, kalıcılık, gerçek RBAC/JWT/HTTP404, consumer/clinical/license/audit/evidence/workflow kabulü değildir.
+
+Her hazırlığın verilen işi tamamlandı. Sıradaki uygulama için AT/tüketici reuse kararı ve gerektiğinde ayrı path/body önerisi, gerçek kayıtlı WP/onay/normalgate/RootGO gerekir; bunlar bugün kod başlatılmış gibi doldurulmadı. Operasyonel kapı ve DL-5 donuk sınırı aynı. Ekranda yeni davranış yok.
+
+Yayın taşıma biçimi: bazı dış Windows author/review belgeleri tekdüze CRLF kullanır. Git okuma kopyaları normal LF ile alınır; FILE-MAP her dosyanın özgün artifact_sha256/byte ve ayrı canonical Git sha256/byte değerini taşır. Her dönüştürülen dosyada canonical LF→CRLF geri dönüşü özgün frozen baytları birebir üretip doğrulandı; mixed/bare CR kabul edilmez. Orijinal dış girdiler değiştirilmedi, içerik/satır sırası değişmedi ve yeniden inceleme sonucu türetilmedi. Bu taşıma düzeltmesi paketlemedir, teknik yazar içeriğine müdahale değildir. İlk installer CR önkontrolünde herhangi bir yeni belge kopyalamadan durdu; sonraki biçim açıkça bu kayıtta ölçülür.

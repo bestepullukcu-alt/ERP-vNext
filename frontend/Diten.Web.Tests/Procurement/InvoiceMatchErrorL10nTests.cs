@@ -26,10 +26,12 @@ public sealed class InvoiceMatchErrorL10nTests
     private const string Gateway = "http://gateway.test";
 
     private static readonly string[] Codes =
-        ["VALIDATION_FAILED", "LINE_AMOUNT_MISMATCH", "UNKNOWN_REFERENCE", "CURRENCY_MISMATCH", "DUPLICATE_INVOICE", "INVALID_STATE", "NOT_FOUND", "SUPPLIER_NOT_TRANSACTABLE"];
+        ["VALIDATION_FAILED", "LINE_AMOUNT_MISMATCH", "UNKNOWN_REFERENCE", "CURRENCY_MISMATCH", "DUPLICATE_INVOICE", "INVALID_STATE", "NOT_FOUND", "SUPPLIER_NOT_TRANSACTABLE",
+         "INVOICE_SELF_RESOLUTION_FORBIDDEN", "PO_NOT_INVOICEABLE"];
 
     private static readonly string[] Keys =
-        ["ErrorValidationFailed", "ErrorLineAmountMismatch", "ErrorUnknownReference", "ErrorCurrencyMismatch", "ErrorDuplicateInvoice", "ErrorInvalidState", "ErrorNotFound", "ErrorSupplierNotTransactable"];
+        ["ErrorValidationFailed", "ErrorLineAmountMismatch", "ErrorUnknownReference", "ErrorCurrencyMismatch", "ErrorDuplicateInvoice", "ErrorInvalidState", "ErrorNotFound", "ErrorSupplierNotTransactable",
+         "ErrorSelfResolutionForbidden", "ErrorPoNotInvoiceable"];
 
     private static readonly string[] Languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
 
@@ -38,6 +40,7 @@ public sealed class InvoiceMatchErrorL10nTests
     [InlineData("VALIDATION_FAILED", "page:ErrorValidationFailed")]
     [InlineData("DUPLICATE_INVOICE", "page:ErrorDuplicateInvoice")]
     [InlineData("SUPPLIER_NOT_TRANSACTABLE", "page:ErrorSupplierNotTransactable")] // WP-PROC-COMMON-01 DL-1, MOD-0143 AC-B2
+    [InlineData("PO_NOT_INVOICEABLE", "page:ErrorPoNotInvoiceable")]                // MOD-0143 DL-7 (H-5, J-2), AC-X13
     [InlineData("SOMETHING_NEW", "shared:GatewayError")]
     public async Task Capture_refusal_shows_the_localized_text_not_the_code(string code, string expected)
     {
@@ -52,6 +55,16 @@ public sealed class InvoiceMatchErrorL10nTests
     {
         Assert.Equal(["shared:GatewayError"], await CaptureErrors(500, "upstream exploded at line 42"));
         Assert.Equal(["shared:AccessDenied"], await CaptureErrors(403, "{\"errors\":[\"FORBIDDEN\"]}"));
+    }
+
+    // MOD-0143 DL-7 (AC-X10): the mapped code is read before the status code — a 403 naming a business rule shows its page
+    // text; a 403 with an unmapped code (or none) stays AccessDenied.
+    [Fact]
+    public async Task A_403_with_a_mapped_code_shows_the_page_text_and_an_unmapped_403_stays_access_denied()
+    {
+        Assert.Equal(["page:ErrorSelfResolutionForbidden"], await CaptureErrors(403, "{\"success\":false,\"errors\":[\"INVOICE_SELF_RESOLUTION_FORBIDDEN\"]}"));
+        Assert.Equal(["shared:AccessDenied"], await CaptureErrors(403, "{\"errors\":[\"SOMETHING_NEW\"]}"));
+        Assert.Equal(["shared:AccessDenied"], await CaptureErrors(403, "not json"));
     }
 
     [Fact]

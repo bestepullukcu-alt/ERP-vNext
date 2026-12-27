@@ -1,0 +1,12 @@
+{
+ "total": 24,
+ "executed": 24,
+ "passed": 24,
+ "failed": 0,
+ "notExecuted": 0,
+ "not_passed": [],
+ "rc": 0,
+ "must_pass": {
+  "RunnerCall_InSourceTypeFixture_CountsAsWriterTrail": true
+ }
+}

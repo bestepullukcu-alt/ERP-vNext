@@ -1,0 +1,27 @@
+{
+  "at_utc": "2026-12-23T10:05:14.357007+00:00",
+  "head": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+  "main": "86cec005202583977e711a194f2238f40d7190b7",
+  "target": "origin:refs/heads/chore/ct/pvg-ct-01",
+  "force": false,
+  "push_invocations": 1,
+  "git_push_exit": 0,
+  "publisher_exit": 1,
+  "publisher_after_push_assertion_failed": true,
+  "first_assertion_mismatch_detail": "Combined remote-ref/PR-head equality assertion failed; individual first values not persisted. Cause not independently established. No repeat push issued.",
+  "verification_method": "separate read-only PR and ls-remote recovery; exact branch and PR equality asserted",
+  "before": {
+    "refs/heads/chore/ct/pvg-ct-01": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a",
+    "refs/heads/main": "86cec005202583977e711a194f2238f40d7190b7"
+  },
+  "after": {
+    "refs/heads/chore/ct/pvg-ct-01": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+    "refs/heads/main": "86cec005202583977e711a194f2238f40d7190b7"
+  },
+  "ready_preserved": true,
+  "body_sha256": "072cc97c2d0114a5f3801b752dde087fa2211d93dfcaf882715957fac8991dd4",
+  "report_sha256": "6bba893351fa528cc51cd4e8a564bee66a2b827b8a21e00a361b81610a869907",
+  "main_push_or_merge_issued": false,
+  "clean": true,
+  "receipt_type": "Root recovery receipt, not original publisher completion"
+}

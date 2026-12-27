@@ -1,0 +1,8 @@
+hedef: execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md @ 0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9
+Araç: Codex; fiilî model: verilemiyor; fiilî effort: verilemiyor; oturum/ajan: /root/pvg_rev23_formal_codex_35.
+ZIP: 7342062 bayt; SHA256 f3bc44341f0b48d94d6ed0fa4e88de429da27350e6fbd1ce1f800ea83406324d doğrulandı. MANIFEST.sha256 içindeki 199 benzersiz dosyanın tamamı ve arşiv kapsamı doğrulandı. Hedef, domain, PLAN ve SOURCES verilen hashlerle eşleşti.
+Önceki F-1 paket ve negatif kanıt planı düzeyinde giderilmiştir: gerçek descriptor çiftiyle dört bağımsız yalnız-AI vektörü aynı fiziksel assertion bloğuna bağlanmış; 1→0 için belirli exception, tanık ve kaynak/stack bağı zorunlu tutulmuştur. Mevcut sekiz ayrı mutant, gerçek deny/scanner/restore/erişim/temizlik koşulları ve tek Windows metodu sınırı korunmuştur. Bu, henüz uygulanmış veya çalıştırılmış sonuç değildir.
+Önceki F-2 giderilmiştir: tests/known-failures-items.json ZIP ve manifestte bulunuyor; 15614 bayt ve canonical SHA256 989a917cd54977d4c245c98006d42dad85585c329763085bbe0de50f81694e0d eşleşiyor. İçerdiği iki öğe listesinin parmak izleri mevcut TSV kayıtlarıyla tutarlıdır; sınıflandırıcı çalıştırılmamıştır.
+Kimlik, dar insan yetkisi, sahiplik ve bağımlılıklar, kiracı/yetki sınırları, kabul ölçütleri ve kaynak bağlarında açık bulgu saptamadım. Kod GO, normal dağıtım kapıları, yeni M′/P′ ve gerçek Windows/Unix kanıtları tamamlanmış sayılmamıştır.
+İnceleme yalnız bu ZIP ile sınırlıdır. Repo, ağ, Git, build/test/restore/runtime kullanılmadı; dosya değiştirilmedi. Tarihsel incelemelerin ve CT yorumlarının sonuçları esas alınmadı.
+sonuç: UYGUN

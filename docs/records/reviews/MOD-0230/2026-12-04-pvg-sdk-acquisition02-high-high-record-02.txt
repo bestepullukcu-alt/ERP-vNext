@@ -1,0 +1,22 @@
+PROMPT İNCELEME KAYDI v1
+wp: WP-0230-DL12-SDK-ACQUIRE-02
+prompt: WP-0230-DL12-SDK-ACQUIRE-02 v2.1
+prompt-sha256: e772578fbc7e9a779b8076415126bf9529c13192b4c747b6b464c86ab29d2547
+kaynak-paketi-sha256: 4c883bb62798193556983ca09a9701ed1a8df35b65a042c33c02ca948e3aa173
+yazar: /root/sdk_pinned_document_transport_author_01; Root packaging
+inceleyen: /root/sdk02_transport_high_review_02
+kontrol sözleşme: eksik — docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md:34-36 ve docs/guides/operations/control-tower-sop.md:1214-1226 kapsam/bütçeyi korur; owner02 bir ek A2/official exec/same-user/tekDNS kapsamı vardır, pending Start actual-close960 bağı B1 açık.
+kontrol dosyalar: tamam — AGENTS.md §4 ve .antigravity/rules/docs-organization.md:14-20,82-89; normative74/digest/outer77/annex180/Source05nine/full13-07 eşliği doğrulandı; full A1 iki gövdesi artık mevcut. Living host pinleri ölçülmedi; sadece üç yeni inceleme çıktısı.
+kontrol ct-onayı: tamam — docs/guides/operations/control-tower-sop.md:1331-1359 ve execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv:57 normatif/current ayrımı incelendi; WP02 current PLANNED/future READY, DoR/normal0/reviewcommit/RootGO02/toolacceptance henüz yok. Bu kontrol bunları vermez; prompt523 tarihsel durum O2 açık.
+kontrol kabul: tamam — execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md:2699 AC45/E4 ve .antigravity/rules/status-reporting-and-evidence.md:154-168; Source05 üç unconditional retguard/V-F2OPEN/0çift/0stage. Dosya profili SDK/compiler/runtime/kabul kanıtı değildir.
+kontrol durma: açık — docs/guides/operations/control-tower-sop.md:1226 ve scripts/prompt_gate.py:1217-1229; START13:255-258,292-296,327-329 pending Start görevini actual owned Python exit gözlemi olmadan bırakabilir. UNKNOWN_STOP/noresubmit dürüst fakat fiziksel kapanış bağı değil.
+kontrol risk: açık — .antigravity/rules/configuration-safety.md:7-8 ve docs/guides/operations/control-tower-sop.md:605-620,1331-1359; independent HIGH kaynak incelemesi, B1açık, actualmodel/effort unknown/unmeasured; olumlu gate/GO yok.
+bulgu: engelleyici · açık · B1 EXTERNAL-ANNEX.zip!evidence/VT-R5-SDK-ACQUISITION-02-START-13.ps1.txt:254-258,290-298,327-329 pending native Start Task dalı yalnız start_unconfirmed yazar; owner hardcallback dispose ve exit98 yapabilir, late successful Start için ownedexit/deadline sorumluluğu yoktur. No-source-delivery acquisition'ı engeller; Python actualclose960 kanıtı değildir. Yeni somut lifecycle/fullreview gerekir.
+bulgu: diğer · açık · O1 EXTERNAL-ANNEX.zip!evidence/VT-R5-SDK-ACQUISITION-02-PAYLOAD-13.py.txt:745,807-808 selected_tasks unknown_required require öncesi proof'a bağlanmaz; failclosedSTOP doğru, ayrıntı kaybolabilir. Nonblocking diagnostic debt deferred; kapandı değil.
+bulgu: diğer · açık · O2 PROMPT.md:523 e00 R5 PLANNED derken execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv:57 arşiv normatif gövde READY der; currentannex R5 IN_PROGRESS/WP02PLANNED doğrudur. Tarihsel ifade düzeltilmeli, yeni yetki vermez.
+kritik-açık: 0
+engelleyici-açık: 1
+karar: UYGUN DEĞİL
+model-istenen: Codex HIGH / inherited
+model-kullanılan: unknown/unmeasured
+sınır: Exactrequest/currentZIP; archive/hash/JSON/XML/AST/text only. No preparedsource/selector/guard/gate/SDK/DNS/network/Git/identity/native subject execution. DoR/READY/normal0/RootGO/launch/acquisition/SDK/runtime/acceptance değildir. Sözleşme/durma/risk açıkken tamam uydurulmadı.

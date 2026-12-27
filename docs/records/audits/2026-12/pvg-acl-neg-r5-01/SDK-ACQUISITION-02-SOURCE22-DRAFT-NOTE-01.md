@@ -1,0 +1,29 @@
+# SDK02 Source22 — kaynak hazırlığı
+
+**DRAFT_STOP / UNKNOWN_STOP.** MOD-0230 DL-12, WP-0230-DL12-SDK-ACQUIRE-02. 2026-12-05 Asia/Baku. Üç sabit DLL ve aynı kullanılmamış edinim denemesi. Tarihsel çalışma ağacına ve SDK02 slotuna yazılmadı. İstenen model gpt-6.2-astra HIGH. Fiilî model, efor ve platform unknown/unmeasured.
+
+## Açık statik engeller
+
+| Bulgu | Kaynaktaki duruş ve gerekçe |
+|---|---|
+| D16-F1 | START-22.ps1.txt:3 ve HOST-INTEROP-22.cs.txt:537. Her iki sabit Python metni derlenip çalıştırılırken kendi compile/exec denetim olaylarını doğurur. İkinci olaylar ikinci gövdenin kullanıcı bağlamı, DNS ve payload kontrollerinden önce oluşur. Pinli Pythonrun kaynağında parse, audit ve eval sırası görülebilir. Kurulu CPython 3.13 belgeleri native global kancanın yorumlayıcı öncesinde kaydedilebildiğini gösterir. Seçilmiş host ve kancaların doğuracağı dış etkilerin sahip sınırında kaldığını gösteren kesin bağ yok. Ek callback, kanca sayımı veya bastırma yok. |
+| D16-F2 | START-22.ps1.txt:3, HOST-INTEROP-22.cs.txt:127, SUPERVISOR-22.py.txt:164 ve 297–299. Sağlayıcının gerçek gönderim/terminal ilişkisi, actor SID, logon ve non-elevation bağını ilk initializer öncesi göstermiyor. Mevcut kanıtla kurulamayan bu bağ nedeniyle constructor da koşulsuz durur. Geç Python tokenı, pinli yol veya GO içindeki beklenen değer ilk pencereyi ölçmez. |
+| D16-F3 | HOST-INTEROP-22.cs.txt:311 ve 537. İki izinli capture reader ile hard guard yaşamaya devam eder. Aynı worker, sözlük ve yorumlayıcı zinciri kaynakta tekil. Önceden kuyruğa alınmış yetkisiz asenkron Python/import işi olmadığını seçilmiş dış host için kanıtlayan kaynak burada yok. Ara kapı bu nedenle de durur. |
+
+## Kaynakta hazırlanan karşılıklar
+
+- HOST-INTEROP-22.cs.txt:58 ve 401. Var olan 18 CPython ve 10 CRT sembolüne ek olarak kernel32 listesi 8’den 9’a çıkar. Tek ek sembol, retained self SafeProcessHandle ile K32EnumProcessModules. İki ön ve iki son okuma, 1024 x64 HMODULE, çağrı başına 8192 bayt, en çok 4096 enum-yolu sorgusu, tek 32768 WCHAR scratch. Bir çiftte handle→tam yol haritaları geçici ve sırasız karşılaştırılır. Dönen ödünç handle’lar kapatılmaz. İlgisiz adlar ve adresler makbuza yazılmaz. Hata/ambiguous yol/duplicate/churn/deadline durur. Yeni PID açma, ikinci handle, resize, retry ya da preload yok.
+- D16-F4 / H16-F1. HOST-INTEROP-22.cs.txt:318 ve 395. Her pre1/pre2/post1/post2 okuması üç hedef için kendi güncel disk okumasını yapar. Ön sayımlar sıfır, son sayımlar bir olmalıdır. Ön gözlemde dosya yolu diskteki beklenen yoldur. Son gözlemde okuma görülen ve beklenenle karşılaştırılmış gerçek tam yoldandır. Makbuz sadece phase/count/path/bytes/disk_sha256 taşır. Root sınıflandırıcı gövdesi L153 dört sıralı üçlüyü, GO özeti ve aynı araç kaydının gerçek frame/terminal zinciri içinde tüketir. Bu taslağın sınıflandırması tüm girdilerde UNKNOWN_STOP kalır.
+- H16-F2. HOST-INTEROP-22.cs.txt:531 ve 548. Aynı worker üzerinde ilk 64 kaynak satırı ve kalan 65–364 iki sabit girdidir. Satır 48 ENTRY bir kez çalışacak biçimde kaynakta durur. Kaynak ve payload özetleri sabittir. Borrowed main/dict bir kez alınır; her normal new-result yalnız kendi başarılı çağrısından sonra bir kez bırakılır. Bekleyen veya belirsiz hatada ikinci evreye giriş ve spekülatif temizleme yoktur. İlk evre normal dönünce pythonRunSucceeded, finalize, restore veya 247 açılmaz. Yalnız ikinci normal dönüş terminal SystemExit sözleşmesini tamamlayabilir. Her iki kaynak tamponu son güvenli finalize ve reader dönüşüne dek tutulur. Hata/pending yolunda sahiplik aynı süreçte kalır. Gerçek lifetime, GIL, reader, guard ve timeout ölçümü yoktur.
+- START-22.ps1.txt:3 mevcut erken duruşu korur. Sonraki kaynak satırlarında owner07/rev07, 02/04/05/06 tarihsel kayıtlarına eklenir. SUPERVISOR-22.py.txt ve Root protokolü aynı authority key ve özetleri denetler. Host ve referans projeksiyonlarının baytları Source21 ile özdeştir. Profil şema adı 22’ye taşındı. Herhangi bir kaynak kabulü veya olumlu gerçek-sonuç alanı üretilmedi.
+- Önceki D20-F2/F3/F4 sözleşmeleri, süre ve hacim bütçeleri ve O1/119 aynı kaldı. Payload tam baytları Source21 ile eşit. 900/840/960 saniye, preflight45/call10/poll45, ayrı raw/wire16MiB, caller<25000 UTF-16, I/O peak8, 247 öncesi savedOut close0 ve strict <958000 ms, aynı boot alanında dış QPC≤959000 ms. Gerçek süre, DNS, tel veya çıkış gözlemi yapılmadı.
+
+## Ölçüm ve yetki sınırı
+
+Olağan güvenilen Windows süreç/yükleyici varsayımı altında giriş disk pinleri, iki yokluk ve iki singleton/path/diskpin gözlemi hedeflenir. Hatalı bir initializer daha önce ordinary-user haklarıyla çalışabilir; dış etki oluşturabilir veya makbuzu bozabilir. İki uyumlu anlık liste ilk initializer kökenini, ara değişmezliği, memory=disk ya da sibling/internal binding’i göstermez. Bozuk Windows listesi başarıyla yanlış veri verebilir. Saklanmayan tam envanter dışarıdan yeniden hesaplanamaz. Üç statik engeli altı inceleme koşulunun bağımsız kapanışı gibi yorumlamayın. Rev23 operasyonel kapısı kapalıdır. İki yeni exact-source incelemesi, normal gate/DoR, fresh ordinary-user bağlamı, exact adoption, ayrı Root GO02 ve gerçek araç kabulü gelecekteki koşullardır.
+
+Statik kontroller yalnız metin, Python AST/syntax, PowerShell syntax, JSON ve özetler içindir. C# derlemesi ve seçilmiş runtime gözlemi yapılmadı. Tarihsel stdio10 özgün boyutu 8132 bayttır, SHA256 5a802c56b3a56b84a23083e2532e15471194ec3f8ac0b73a2c9588e933c5ecc6. Yeni kayıt eski paketi değiştirmez.
+
+## Kullanıcı bağlamı ve CPython denetim kanıtı
+
+SDK02-SOURCE22-CONTEXT-AUDIT-EVIDENCE-01/REPORT-01.md:9–17 ve 18–26 erken kullanıcı bağı ile denetim politikasını inceler. Pinli 128 seçili .py dosyasında doğrudan kanca kayıt adı saptanmadı. Native, dinamik veya host tarafındaki etki belirsiz kalır. Raporun 30. satırı kalan dört bulgunun sınırını belirtir. Bu rapor hedef Source22 incelemesi değildir.

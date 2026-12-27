@@ -22,12 +22,16 @@ public sealed class ClaimReferenceReader(HttpClient client, IConfiguration confi
     }
     private static void Property(JsonElement e, string name, Func<JsonElement, bool> test)
     { if (e.TryGetProperty(name, out var value) && !test(value)) Invalid(); }
+    // SHIPMENT-BUNDLE 3.4.0 (MOD-0183 DL-1) adds five optional nullable text fields to a shipment line; the strict check
+    // answered 502 to every claim create on a shipment carrying them (B-6, CCC-112). Same set and check as
+    // ReturnReferenceReader: string or null, no length check on a read. Any other unknown name stays refused.
+    private static readonly string[] OptionalLineTexts = ["inventoryReferenceId", "skuLevel", "lotId", "fromLocationId", "fefoBypassReason", "issueTransactionId"];
     private static bool Line(JsonElement e)
     {
-        if (!ClaimWire.Object(e, ["lineNumber", "itemId", "skuId", "quantity", "uomId"], ["lineNumber", "itemId", "skuId", "quantity", "uomId", "inventoryReferenceId"])) return false;
+        if (!ClaimWire.Object(e, ["lineNumber", "itemId", "skuId", "quantity", "uomId"], ["lineNumber", "itemId", "skuId", "quantity", "uomId", .. OptionalLineTexts])) return false;
         return Text(e.GetProperty("lineNumber")) && Uuid(e.GetProperty("itemId")) && Uuid(e.GetProperty("skuId")) &&
             Text(e.GetProperty("quantity")) && Regex.IsMatch(e.GetProperty("quantity").GetString()!, @"\A-?[0-9]+(\.[0-9]+)?\z") && Text(e.GetProperty("uomId")) &&
-            (!e.TryGetProperty("inventoryReferenceId", out var reference) || Nullable(reference, Text));
+            OptionalLineTexts.All(n => !e.TryGetProperty(n, out var value) || Nullable(value, Text));
     }
     private static bool Pod(JsonElement e)
     {

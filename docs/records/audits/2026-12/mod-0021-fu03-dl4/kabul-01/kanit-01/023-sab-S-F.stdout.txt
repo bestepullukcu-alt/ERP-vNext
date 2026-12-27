@@ -1,0 +1,29 @@
+{
+ "id": "S-F",
+ "file": "services/Diten.Platform/src/Diten.Platform.Domain/Enums/AuditEnums.cs",
+ "named_test": "Outbox_mapper_accepts_read_operation",
+ "anchor_count": 1,
+ "restored_sha_ok": true,
+ "red": {
+  "total": 1,
+  "executed": 1,
+  "passed": 0,
+  "failed": 1,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.Platform.Application.Tests.Audit.AuditOutboxNewEnumMappingTests.Outbox_mapper_accepts_read_operation"
+  ],
+  "rc": 1
+ },
+ "named_not_passed": true,
+ "green_after": {
+  "total": 1,
+  "executed": 1,
+  "passed": 1,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean": true
+}

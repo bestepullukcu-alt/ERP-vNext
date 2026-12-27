@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-26T11:40:02.329891+00:00",
+  "finished_utc": "2026-11-26T11:40:18.942089+00:00",
+  "argv": [
+    "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+    "-B",
+    "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\CANONICAL-DISCOVERY-TOOL\\.antigravity\\scripts\\verify_module_id.py",
+    "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+    "--discover",
+    "Case Intake & Triage"
+  ],
+  "exit_code": 3,
+  "source_HEAD": "8058afcd99d9e8fc40d9e63cd97131392539f071",
+  "queue_sha256": "51f00117073a1624207c9f51feff683d3a3016c7efa17a1de1fbbf132c604c33",
+  "raw_sha256": "ee68be849b33af18f79f373c52ad62192d114d2da5fba8972ee0a9f812793740",
+  "repo_LF_sha256": "e1eba69358238fcfc10aa374cd491086ab12e720ab195dcf7b96a94a422aaaa4",
+  "stderr_bytes": 0
+}

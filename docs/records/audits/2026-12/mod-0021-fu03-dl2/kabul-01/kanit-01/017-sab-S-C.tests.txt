@@ -1,0 +1,1 @@
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Failed_row_is_sent_with_platform_outcome_2_and_denied_with_3

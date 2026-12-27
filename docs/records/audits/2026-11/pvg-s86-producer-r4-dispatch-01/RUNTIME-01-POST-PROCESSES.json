@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-26T12:41:37.4733589Z",
+  "recorded_pid_count": 32,
+  "cim_query_succeeded": true,
+  "tcp_query_succeeded": true,
+  "currently_matching_pids": [],
+  "scoped_commandline_candidates": [],
+  "assigned_listeners": [],
+  "private_run_acl_protected": true,
+  "private_run_acl_rules": [
+    {
+      "IdentityReference": {
+        "Value": "GMGRAPHIC\\epenc"
+      },
+      "FileSystemRights": 2032127,
+      "AccessControlType": 0,
+      "IsInherited": false
+    }
+  ],
+  "process_kills": 0,
+  "no_runtime_or_SDK_started": true
+}

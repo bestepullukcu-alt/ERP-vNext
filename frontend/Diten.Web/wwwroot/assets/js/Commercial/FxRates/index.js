@@ -27,32 +27,14 @@ const FxRatesList = (function () {
         { id: 'pr-from', key: 'from', kind: 'text' },
         { id: 'pr-to', key: 'to', kind: 'text' }
     ];
-    const seen = { from: {}, to: {} };
 
     const loadLookupOptions = async ({ fillSelect }) => {
         companies = await PU.loadCompanies();
         fillSelect(byId('filterLegalEntity'), companies.map((c) => ({ value: c.id, text: c.text + (c.sub ? ' · ' + c.sub : '') })), { showAllText: L().CompanyAll });
-        fillSelect(byId('filterFromCurrency'), [], { showAllText: L().CurrencyAll });
-        fillSelect(byId('filterToCurrency'), [], { showAllText: L().CurrencyAll });
-    };
-
-    const refill = (id, map) => {
-        const el = byId(id);
-        if (!el) return;
-        const current = el.value;
-        el.innerHTML = '<option value="">' + esc(L().CurrencyAll) + '</option>' + Object.keys(map).sort().map((k) => '<option value="' + esc(k) + '">' + esc(k) + '</option>').join('');
-        el.value = current || '';
-        if (window.jQuery) window.jQuery(el).trigger('change.select2');
-    };
-    const onListResponse = (json) => {
-        const items = (json && json.data && Array.isArray(json.data.items)) ? json.data.items : [];
-        let a = false, b = false;
-        items.forEach((r) => {
-            if (r.fromCurrency && !seen.from[r.fromCurrency]) { seen.from[r.fromCurrency] = 1; a = true; }
-            if (r.toCurrency && !seen.to[r.toCurrency]) { seen.to[r.toCurrency] = 1; b = true; }
-        });
-        if (a) refill('filterFromCurrency', seen.from);
-        if (b) refill('filterToCurrency', seen.to);
+        // PL-CUR — both currency filters are the published list (PricingUi), not the codes of the rows seen on a page
+        const currencies = PU.currencyOptions(await PU.loadCurrencies());
+        fillSelect(byId('filterFromCurrency'), currencies, { showAllText: L().CurrencyAll });
+        fillSelect(byId('filterToCurrency'), currencies, { showAllText: L().CurrencyAll });
     };
 
     function drawEmptyState() {
@@ -94,7 +76,6 @@ const FxRatesList = (function () {
             tableEl: dtTableEl,
             dataMode: 'server',
             ajax: { url: endpoint, type: 'GET' },
-            onResponse: onListResponse,
             quickView: { offcanvasId: 'offcanvasDetailsPreview', populate: populateQuickView, actionKey: 'quickView' },
             toolbar: {
                 addNewText: canCreate ? L().NewRate : '',

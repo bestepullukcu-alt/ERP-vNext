@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
+using Diten.CrmService.Application.Common.ReferenceValidation;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PriceListImports.Commands;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PriceListImports.Queries;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PriceListImports.Validators;
@@ -30,12 +31,14 @@ public sealed class UploadPriceListImportHandler : IRequestHandler<UploadPriceLi
     private readonly IPricingLegalEntityDirectory _legalEntities;
     private readonly IPricingSkuDirectory _skus;
     private readonly IPriceListFileParser _parser;
+    private readonly IReferenceDataValidator _references;
     private readonly TimeProvider _clock;
 
     public UploadPriceListImportHandler(ITenantContext tenant, IActorContext actor, IPriceListImportRepository imports, IPriceListRepository lists,
         IPriceListItemRepository items, IPricingLegalEntityDirectory legalEntities, IPricingSkuDirectory skus, IPriceListFileParser parser,
-        TimeProvider? clock = null)
+        IReferenceDataValidator references, TimeProvider? clock = null)
     {
+        _references = references;
         _tenant = tenant;
         _actor = actor;
         _imports = imports;
@@ -58,6 +61,12 @@ public sealed class UploadPriceListImportHandler : IRequestHandler<UploadPriceLi
         if (UploadPriceListImportValidator.Check(upload) is { } problem)
         {
             return PricingCommon.Fail<PriceListImportDto>(problem.Code, problem.Message, 400);
+        }
+
+        // PL-CUR — the head currency is a published BRD code (after the shape check, before anything is read or written)
+        if (await PricingCurrencyReference.CheckAsync(_references, [upload!.Currency], ct) is { } currency)
+        {
+            return PricingCommon.Fail<PriceListImportDto>(currency.Code, currency.Message, currency.Status);
         }
 
         var lookup = await _legalEntities.GetAsync(upload.LegalEntityId!.Value, ct);

@@ -1,0 +1,50 @@
+{
+  "schema": "pvg-readiness-normal-gate-v1",
+  "name": "mod0232-card",
+  "source_commit": "a556c652c9c96920897f42ac528d4206d4aa371f",
+  "argv": [
+    "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "scripts/pack_approval.py",
+    "card",
+    "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+    "--ref",
+    "a556c652c9c96920897f42ac528d4206d4aa371f",
+    "--deferred"
+  ],
+  "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "started_at_utc": "2026-12-23T09:05:58.772378+00:00",
+  "ended_at_utc": "2026-12-23T09:06:00.198672+00:00",
+  "actual_exit": 0,
+  "before": {
+    "at_utc": "2026-12-23T09:05:58.313091+00:00",
+    "head": "a556c652c9c96920897f42ac528d4206d4aa371f",
+    "branch": "chore/ct/pvg-ct-01",
+    "origin_main": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+    "status_porcelain": "",
+    "queue_working_sha256": "3561acb6044514c905791364bf59690f4853bcc15e451439a6f6e73803f5852b",
+    "registry_working_sha256": "882294218716c96e886905ff8611450ac9f0536beb585ca88d693d606354590d"
+  },
+  "after": {
+    "at_utc": "2026-12-23T09:06:00.198672+00:00",
+    "head": "a556c652c9c96920897f42ac528d4206d4aa371f",
+    "branch": "chore/ct/pvg-ct-01",
+    "origin_main": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+    "status_porcelain": "",
+    "queue_working_sha256": "3561acb6044514c905791364bf59690f4853bcc15e451439a6f6e73803f5852b",
+    "registry_working_sha256": "882294218716c96e886905ff8611450ac9f0536beb585ca88d693d606354590d"
+  },
+  "source_and_clean_unchanged": true,
+  "stdout": {
+    "path": "mod0232-card.stdout.txt",
+    "sha256": "5b2accfbccbadec72dc84d22730ab5c805bb2cc99bc32ce61a68d8ea98f53665",
+    "bytes": 4657
+  },
+  "stderr": {
+    "path": "mod0232-card.stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  }
+}

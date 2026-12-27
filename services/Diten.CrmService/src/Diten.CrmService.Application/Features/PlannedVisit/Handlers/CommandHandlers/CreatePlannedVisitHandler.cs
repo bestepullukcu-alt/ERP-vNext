@@ -2,6 +2,7 @@ using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Features.PlannedVisit.Commands;
 using Diten.CrmService.Application.Features.PlannedVisit.Contract;
+using Diten.CrmService.Application.Features.PlannedVisit.ExtraProducts;
 using Diten.CrmService.Application.Features.PlannedVisit.Provenance;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Repositories;
@@ -35,6 +36,7 @@ public sealed class CreatePlannedVisitHandler : IRequestHandler<CreatePlannedVis
     private readonly IVisitProvenanceDeriver _deriver;
 
     private readonly TimeProvider _clock;
+    private readonly PlannedVisitExtraProductResolver? _extraProducts;
 
     public CreatePlannedVisitHandler(
         ITenantContext tenant,
@@ -49,9 +51,12 @@ public sealed class CreatePlannedVisitHandler : IRequestHandler<CreatePlannedVis
         IUserDisplayNameResolver userNames,
         IVisitProvenanceDeriver deriver,
         // WP-VW-W2 — "today" for the unplanned rule and the past-date rule (UTC).
-        TimeProvider? clock = null)
+        TimeProvider? clock = null,
+        // WP-VW-W4-FIX-e (§NE 1) — resolves an unplanned visit's optional products (DI always supplies it).
+        PlannedVisitExtraProductResolver? extraProducts = null)
     {
         _clock = clock ?? TimeProvider.System;
+        _extraProducts = extraProducts;
         _caller = caller;
         _userNames = userNames;
         _deriver = deriver;
@@ -92,6 +97,19 @@ public sealed class CreatePlannedVisitHandler : IRequestHandler<CreatePlannedVis
         if (shapeFailure is not null)
         {
             return Fail(shapeFailure);
+        }
+
+        // WP-VW-W4-FIX-e (§NE 1) — products only on an unplanned visit; then the list's shape (≤ 5, no duplicate, roles).
+        if (request.Products is { Count: > 0 } && !request.Unplanned)
+        {
+            return Fail(new PlannedVisitValidation.Failure(
+                "Products can be given only when an unplanned visit is created.", PlannedVisitProductErrorCodes.UnplannedOnly));
+        }
+
+        var (products, productFailure) = PlannedVisitExtraProductRules.Normalize(request.Products, firstIsPromo: true, extraCommand: false);
+        if (productFailure is not null)
+        {
+            return Fail(productFailure);
         }
 
         // Source: FU01 writes only `manual` (V20); a reserved value is refused.
@@ -226,6 +244,17 @@ public sealed class CreatePlannedVisitHandler : IRequestHandler<CreatePlannedVis
         entity.Frequency = await _frequencyProbe.ResolveAsync(entity, null, cancellationToken); // DET-P derives segments
         entity.Consent = await _consentProbe.EvaluateAsync(entity, cancellationToken);
         entity.Availability = await _availabilityProbe.CaptureAsync(entity, cancellationToken);
+
+        // WP-VW-W4-FIX-e (§NE 1, §0.1) — an unplanned visit has no plan: every product it opens with is an EXTRA item.
+        if (products.Count > 0)
+        {
+            if (_extraProducts is null)
+            {
+                return Response<Guid>.Fail("The product resolver is not available.", 503);
+            }
+
+            entity.ContentItems = await _extraProducts.ResolveAsync(entity, products, 0, cancellationToken);
+        }
 
         await _repository.InsertAsync(entity, cancellationToken);
         return Response<Guid>.Success(entity.Id, 201);

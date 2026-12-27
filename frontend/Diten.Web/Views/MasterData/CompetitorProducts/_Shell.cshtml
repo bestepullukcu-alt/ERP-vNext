@@ -8,6 +8,7 @@
    its buttons reach the same delegated handlers. *@
 <div id="cp-root" class="cp-root"
      data-mode="@Model.Mode"
+     data-count-tab="@(Model.Mode == "proposals" ? "cp-tab-proposals" : string.Empty)"
      data-id="@(Model.Id?.ToString() ?? string.Empty)"
      data-proposal-id="@(Model.ProposalId?.ToString() ?? string.Empty)"
      data-api-base="/MasterDataManagement/CompetitorProducts/api"

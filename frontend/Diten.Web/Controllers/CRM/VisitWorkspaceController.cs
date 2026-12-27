@@ -33,6 +33,9 @@ public sealed class VisitWorkspaceController : Controller
     public const string ContactRead = "crm.contact.read";
     public const string AccountRead = "crm.account.read";
 
+    /// <summary>WP-VW-W4-FIX-e — the doctor's institutions in the unplanned-visit dialog (the CRM contacts/{id}/accounts key).</summary>
+    public const string AccountContactRead = "crm.account-contact.read";
+
     /// <summary>WP-VW-W2 (WEB-b) — Plan mode writes through the Visit Planning session update (its generate key).</summary>
     public const string VisitPlanGenerate = "crm.visit-plan.generate";
 
@@ -78,7 +81,9 @@ public sealed class VisitWorkspaceController : Controller
             CanSearchContacts = HasAll(ContactRead),
             CanSearchPharmacies = HasAll(AccountRead),
             CanPlan = HasAll(PlanKeys),
-            CanExecute = HasAll(ExecutionKeys)
+            CanExecute = HasAll(ExecutionKeys),
+            CanReadContactAccounts = HasAll(AccountContactRead),
+            CanEditProducts = HasAll(PlannedVisitManage, VisitPlanRead)
         });
 
     // ---------------- workspace reads ----------------
@@ -126,6 +131,13 @@ public sealed class VisitWorkspaceController : Controller
     public Task<IActionResult> SearchPharmacies([FromQuery] string? search, CancellationToken ct)
         => ProxyAsync(HttpMethod.Get, $"/api/crm/accounts?search={Uri.EscapeDataString((search ?? string.Empty).Trim())}&accountType=pharmacy&page=1&pageSize=10", null, ct, AccountRead);
 
+    /// <summary>WP-VW-W4-FIX-e (§NE 4) — the doctor's institutions (account-contact links) for the unplanned-visit dialog:
+    /// the CRM <c>GET api/crm/contacts/{contactId}/accounts</c> and ALL its keys. A refusal is its status code (the dialog
+    /// then works as before, without an institution).</summary>
+    [HttpGet("api/contacts/{contactId:guid}/accounts")]
+    public Task<IActionResult> ContactAccounts(Guid contactId, CancellationToken ct)
+        => ProxyAsync(HttpMethod.Get, $"/api/crm/contacts/{contactId}/accounts", null, ct, AccountContactRead);
+
     // ---------------- writes (existing CRM endpoints) ----------------
 
     /// <summary>Cancel with a reason code + note.</summary>
@@ -146,6 +158,12 @@ public sealed class VisitWorkspaceController : Controller
 
         return await ProxyAsync(HttpMethod.Post, "/api/crm/planned-visits", body, ct, PlannedVisitManage);
     }
+
+    /// <summary>WP-VW-W4-FIX-e (§NE 2 / §NE 5) — the visit's EXTRA products (the one narrow command): the CRM
+    /// <c>PUT api/crm/planned-visits/{id}/extra-products</c> and ALL its keys. The CRM decides what may change (§0.7).</summary>
+    [HttpPut("api/planned-visits/{plannedVisitId:guid}/extra-products")]
+    public Task<IActionResult> ExtraProducts(Guid plannedVisitId, CancellationToken ct)
+        => ProxyBodyAsync(HttpMethod.Put, $"/api/crm/planned-visits/{plannedVisitId}/extra-products", ct, PlannedVisitManage);
 
     /// <summary>Not done / reschedule — step 1: the outcome (reason, note, new day) as a draft.</summary>
     [HttpPost("api/outcome")]

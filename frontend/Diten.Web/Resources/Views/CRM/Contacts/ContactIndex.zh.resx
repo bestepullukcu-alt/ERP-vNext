@@ -175,4 +175,6 @@
   <data name="Weekday_friday" xml:space="preserve"><value>星期五</value></data>
   <data name="Weekday_saturday" xml:space="preserve"><value>星期六</value></data>
   <data name="Weekday_sunday" xml:space="preserve"><value>星期日</value></data>
+  <data name="VisibilityNoTerritory" xml:space="preserve"><value>您当前没有区域分配，因此不显示任何记录。请让您的经理为您分配区域。</value></data>
+  <data name="VisibilityTenantWide" xml:space="preserve"><value>无法确定您的公司范围（您没有主要职位、您的职位未关联公司、您的公司不在主数据中，或您的公司集团没有有效的国家），因此显示该租户的所有记录。请让您的管理员完善您的职位和公司信息。</value></data>
 </root>

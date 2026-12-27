@@ -29,13 +29,13 @@ const PriceListsList = (function () {
         { id: 'filterKind', key: 'kind', kind: 'single' },
         { id: 'filterStatus', key: 'status', kind: 'single' }
     ];
-    const seen = { country: {}, currency: {} };
+    const seen = { country: {} };          // PL-CUR — the currency filter is the published list (PricingUi), not the rows seen
 
     const loadLookupOptions = async ({ fillSelect }) => {
         const companies = await PU.loadCompanies();
         fillSelect(byId('filterLegalEntity'), companies.map((c) => ({ value: c.id, text: c.text + (c.sub ? ' · ' + c.sub : '') })), { showAllText: L().CompanyAll });
         fillSelect(byId('filterCountry'), [], { showAllText: L().CountryAll });
-        fillSelect(byId('filterCurrency'), [], { showAllText: L().CurrencyAll });
+        fillSelect(byId('filterCurrency'), PU.currencyOptions(await PU.loadCurrencies()), { showAllText: L().CurrencyAll });
         fillSelect(byId('filterKind'), K.KINDS.map((k) => ({ value: k, text: PU.kind(k) })), { showAllText: L().KindAll });
         fillSelect(byId('filterStatus'), Object.keys(K.BADGES).map((b) => ({ value: b, text: L()[K.BADGES[b].key] || b })), { showAllText: L().StatusAll });
     };
@@ -50,13 +50,11 @@ const PriceListsList = (function () {
     };
     const onListResponse = (json) => {
         const items = (json && json.data && Array.isArray(json.data.items)) ? json.data.items : [];
-        let c = false, m = false;
+        let c = false;
         items.forEach((r) => {
             if (r.countryCode && !seen.country[r.countryCode]) { seen.country[r.countryCode] = 1; c = true; }
-            if (r.currency && !seen.currency[r.currency]) { seen.currency[r.currency] = 1; m = true; }
         });
         if (c) refill('filterCountry', seen.country, 'CountryAll');
-        if (m) refill('filterCurrency', seen.currency, 'CurrencyAll');
     };
 
     function drawEmptyState() {

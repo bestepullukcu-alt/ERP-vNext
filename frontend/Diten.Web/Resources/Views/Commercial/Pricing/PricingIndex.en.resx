@@ -916,4 +916,16 @@
   <data name="ColCreated" xml:space="preserve">
     <value>Created</value>
   </data>
+  <data name="CurrencyPlaceholder" xml:space="preserve">
+    <value>Select a currency</value>
+  </data>
+  <data name="CurrencyNotInList" xml:space="preserve">
+    <value>Not in the published currency list — choose another currency</value>
+  </data>
+  <data name="CurrencyListUnavailable" xml:space="preserve">
+    <value>The currency list cannot be loaded, so this form cannot be saved. Try again later.</value>
+  </data>
+  <data name="CurrencySameAsFrom" xml:space="preserve">
+    <value>The target currency must differ from the source currency.</value>
+  </data>
 </root>

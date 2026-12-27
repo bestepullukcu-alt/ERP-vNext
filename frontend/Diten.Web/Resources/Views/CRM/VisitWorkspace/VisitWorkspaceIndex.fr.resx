@@ -341,4 +341,35 @@
   <data name="SeveralJourneys" xml:space="preserve"><value>Plusieurs parcours de contenu</value></data>
   <data name="ContentReason_no_approved_content" xml:space="preserve"><value>Aucun contenu n'a été publié pour ce produit.</value></data>
   <data name="ContentReason_ambiguous_journey" xml:space="preserve"><value>Ce produit a plusieurs parcours de contenu ; le marketing doit en choisir un.</value></data>
+  <data name="XpSearch" xml:space="preserve"><value>Rechercher un produit (au moins 2 lettres)</value></data>
+  <data name="XpNone" xml:space="preserve"><value>Aucun produit choisi.</value></data>
+  <data name="XpExtra" xml:space="preserve"><value>supplémentaire</value></data>
+  <data name="XpRole" xml:space="preserve"><value>Rôle</value></data>
+  <data name="XpRemove" xml:space="preserve"><value>Retirer le produit</value></data>
+  <data name="XpLocked" xml:space="preserve"><value>Produit du plan · non modifiable</value></data>
+  <data name="XpLockedExtra" xml:space="preserve"><value>Visite en cours · ajout uniquement</value></data>
+  <data name="XpMax" xml:space="preserve"><value>Au maximum {0} produits supplémentaires.</value></data>
+  <data name="XpDuplicate" xml:space="preserve"><value>Ce produit est déjà dans la liste.</value></data>
+  <data name="XpNoMatches" xml:space="preserve"><value>Aucun produit correspondant.</value></data>
+  <data name="XpSearchFailed" xml:space="preserve"><value>Impossible de lire les produits ; réessayez plus tard.</value></data>
+  <data name="XpNoContent" xml:space="preserve"><value>pas de contenu de présentation</value></data>
+  <data name="XpSeveralJourneys" xml:space="preserve"><value>plusieurs parcours de contenu</value></data>
+  <data name="Err_planned_visit_extra_products_draft" xml:space="preserve"><value>Les produits d'une visite d'une semaine brouillon se gèrent avec « Appliquer les produits ».</value></data>
+  <data name="Err_planned_visit_extra_products_closed" xml:space="preserve"><value>Les produits de cette visite ne peuvent plus être modifiés.</value></data>
+  <data name="Err_planned_visit_extra_products_locked_in_progress" xml:space="preserve"><value>La visite est en cours : un produit ajouté ne peut être retiré, ni son rôle ou son ordre modifiés.</value></data>
+  <data name="Err_planned_visit_extra_products_in_plan" xml:space="preserve"><value>Ce produit figure déjà dans le plan de la visite.</value></data>
+  <data name="Err_planned_visit_extra_products_too_many" xml:space="preserve"><value>Au maximum 5 produits supplémentaires par visite.</value></data>
+  <data name="Err_planned_visit_extra_products_duplicate" xml:space="preserve"><value>Le même produit ne peut pas être ajouté deux fois.</value></data>
+  <data name="Err_planned_visit_concurrency_conflict" xml:space="preserve"><value>La visite a été modifiée entre-temps ; rechargez la page et réessayez.</value></data>
+  <data name="Err_planned_visit_products_too_many" xml:space="preserve"><value>Au maximum 5 produits pour une visite non planifiée.</value></data>
+  <data name="NoInstitution" xml:space="preserve"><value>Aucune information sur l'établissement</value></data>
+  <data name="UnpAccountPick" xml:space="preserve"><value>Choisissez un établissement</value></data>
+  <data name="UnpAccountNone" xml:space="preserve"><value>Le médecin n'a aucun établissement enregistré ; la visite s'ouvre sans établissement.</value></data>
+  <data name="XpHintFull" xml:space="preserve"><value>Les produits du plan sont verrouillés. Vous pouvez ajouter, retirer des produits supplémentaires et changer leur rôle.</value></data>
+  <data name="XpHintAppend" xml:space="preserve"><value>La visite est en cours : seuls de nouveaux produits peuvent être ajoutés ; les produits ajoutés ne peuvent être retirés.</value></data>
+  <data name="XpSaved" xml:space="preserve"><value>Produits enregistrés.</value></data>
+  <data name="UnpAccountLabel" xml:space="preserve"><value>Établissement</value></data>
+  <data name="UnpProductsLabel" xml:space="preserve"><value>Produits (facultatif)</value></data>
+  <data name="EditProducts" xml:space="preserve"><value>Modifier les produits</value></data>
+  <data name="XpEditTitle" xml:space="preserve"><value>Produits de la visite</value></data>
 </root>

@@ -1,0 +1,32 @@
+{
+ "total": 76,
+ "executed": 76,
+ "passed": 76,
+ "failed": 0,
+ "notExecuted": 0,
+ "not_passed": [],
+ "rc": 0,
+ "must_pass": {
+  "Regulated_command_that_throws_leaves_one_failed_row_outside_the_aborted_transaction": true,
+  "Unregulated_command_that_fails_leaves_nothing_as_today": true,
+  "Denied_is_written_only_when_the_body_reports_it": true,
+  "Regulated_validation_envelope_is_not_recorded_when_the_declaration_classifies_it_so": true,
+  "Regulated_marker_requires_a_failure_classifier": true,
+  "Runner_without_mediatr_classifies_failures_through_the_declaration": true,
+  "Failure_class_type_lives_in_abstractions": true,
+  "Failed_row_is_sent_with_platform_outcome_2_and_denied_with_3": true,
+  "Failure_reason_never_carries_exception_message_or_stack": true,
+  "Refusal_row_is_written_with_PendingV2_status": true,
+  "Enlisted_v2_row_is_confirmed_to_PendingV2_never_Pending": true,
+  "Orphaned_v2_row_is_released_to_PendingV2_unconfirmed": true,
+  "Write_event_name_reaches_the_platform_payload": true,
+  "Event_name_not_in_the_service_catalog_is_refused": true,
+  "Backlog_counts_PendingV2_and_takes_the_oldest_of_both": true,
+  "Regulated_declaration_with_unknown_category_refuses_before_the_body": true,
+  "Regulated_command_never_succeeds_without_enlisting": true,
+  "Failure_reason_and_read_request_type_outside_the_catalog_never_reach_the_record": true,
+  "Classifier_exception_abandons_the_event_and_reaches_the_caller": true,
+  "Due_query_uses_the_status_next_attempt_index": true,
+  "A_failed_marked_command_leaves_nothing": true
+ }
+}

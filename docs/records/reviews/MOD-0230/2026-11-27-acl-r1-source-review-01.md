@@ -1,0 +1,39 @@
+# ACL R1 bağımsız kaynak incelemesi — SOURCE ONLY
+
+Karar: **UYGUN (yalnız donmuş kaynak)**. Kritik/orta kaynak bulgusu veya kaynak düzeltme talebi yok. Bu karar test PASS, runtime doğrulaması, teslim/kapanış, VERIFIED veya ACCEPTED değildir.
+
+WP: WP-0230-DL12-PREP-WIN-R1; lane PVG-AL-DEV-ACL-R1-01. Reviewer ayrı Codex ajanı /root/pvg_acl_r1_source_review; yazar değil. İstenen model/effort inherited/high; fiilî model/effort unknown (bağımsız ölçülemedi). Yeni alt ajan, SDK/test/native/ACL/CIM süreci, observer, mutant veya source/helper/scratch dosyası oluşturulmadı. Yalnız bu rapor ve komşu proof JSON create-new yazıldı.
+
+## Kimlik ve bağımsız kapsam ölçümü
+
+Baş ve son W HEAD a08c2bd49a822c931379eea43a0de62b6e5d1371; dal feature/pvg/mod-0230-acl-restore-r1. Tek unstaged CS değişikliği, staged liste boş; diff --check 0. Disk kaynak donmuş raw kopyaya byte eş. Raw SHA256 f590221d8b31b158dfb5399575091bcd8474d71e9677faaf9681c1f7ff20e8cb (138594B); Git-LF 0560f843e94ebb1a8062bd932c397c5d6b51e8eb9594fa0f9d39f78b0ced257b (135624B). TAM actual diff frozen d85539fc338e63efaaa268bade616f638d68da18407de2c83d427e55d082499d ile eş. Gelecek commit/F uydurulmadı.
+
+Baseline blob SHA256 816eb80ade69d4823570cdb0574fa082ba906ee5bb8b868e6b559677dd856e83. Bağımsız byte karşılaştırması baseline1–1884/candidate1–1884 ve baseline1913–EOF/candidate2040–EOF eşliğini ölçtü. Git-LF eşliği yanında baseline'ın CRLF gösterimine karşı raw prefix/suffix eşliği de ölçüldü. Böylece using, ad/imza/attribute, mevcut local AssertAccessible, Unix dalı, outer cleanup, fixture, scanner ve diğer bütün metotlar korunmuş. Değişiklik yalnız Windows snapshot/finally verification bölgesinde (1885–2039); full named metot1850–2066 okunmuştur. İlgili harness, boundary test, csproj, classifier, TSV ve items baseline bloblarıyla canonical-byte eş.
+
+## Gerçek davranışın kaynak değerlendirmesi
+
+1887–1888 bağımsız binary Access snapshot'ı deny uygulanmadan önce alır. 1906–1908 yalnız Access üzerinden restore yapar. Current SID/ListDirectory/None inheritance/None propagation deny ve private nonreparse path denetimi korunmuş. Owner/group/SACL veya üst/shared ACL yazımı eklenmemiştir. 1896/2037 aynı JSON için listing ve gerçek scanner erişimini ölçen korunmuş local helper'ı çağırır. 1900–1902 directory ve aynı scanner için exact UnauthorizedAccessException ve locked-path kontrolünü korur. Scanner WalkOptions IgnoreInaccessible=false ve gerçek recursive enumeration korunmuştur. 2060–2063 fixture dispose ve private root kalkış assertion'ı korunur.
+
+1909 gerçek GetAccessControl(Access) re-read, 1910/1911 actualBefore/actualAfter parse; 1926 döngüsünde pairIndex0 önce gerçek çifti işler. Tek fiziksel DACL/ControlFlags bloğu1997–2015'tir. DACL-present, null ayrımı ve ordered RawAcl GetBinaryForm byte eşliği (2008) null/empty/revision/count/order/SID/mask/flags/object/opaque farklarını korur. ControlFlags Assert.True2012–2015 yalnız AI dışı bit eşliği VE (!beforeAI || afterAI) kabul bağıntısıdır:0→0,0→1,1→1 kabul;1→0 ret. P/AR/present/defaulted/diğer bit farkları örtülmez.
+
+Dört vektör1917'de sabit; her beforeBytes/afterBytes1933–1934 aynı original seed'in yeni kopyasıdır. Önceki gerçek ve sentetik dizilerden/descriptorlardan/RawAcl'lardan NotSame kontrolleri; control bytes dışındaki bütün byte eşliği1951–1957 ve parsed nonAI bayrak eşliği1962–1970 ortak bloktan önce yapılır. Her çiftin RawAcl'ı seed'den yeniden parse edildiğinden DACL varlığı/null/empty ve bütün RawAcl byte içerikleri AI dışı byte eşliğiyle aynı tutulur. Gerçek original/reread veya OS ACL sentetik vektörlerle değiştirilmez.
+
+Yalnız son1→0 sentetik çiftte Xunit.Sdk.TrueException yakalanır. 2019 marker,2020–2022 gerçek named source frame'in tekliği,2025 CallerFilePath tabanlı mevcut TestSourceDirectory path eşliği ve2027 dinamik captured-frame+1 assertion line bağı ister. Fixed line/#line/kopya comparator yok. Gerçek pair'ın hatası bu catch'e girmez; diğer üç vektörün her hatası dışarı çıkar. Ret yoksa2033 PVG_ACL_AI_REJECTION_MISSING düşürür. Satır/PDB/stack davranışının fiilî çalışması normal hedef GREEN'de ayrıca ölçülmelidir; bu kaynak incelemesi onu çalıştırmadı.
+
+## Finally ve ilk hata sınırı
+
+Kaynakta önceki try/finally yapısı korunur: try1900/1901 hatası ile restore/common-block/AssertAccessible finally hatası aynı koşuda oluşursa C# finally hatası önceki try hatasını maskeleyebilir; outer fixture cleanup da önceki hatayı maskeleyebilir. Yeni kod gerçek finally hatasını yutmaz. Pack71, AC45 ve PLAN31/97 eski R4 finally RED'den try PASS çıkarılamayacağını açıkça korur; ayrı normal named/full GREEN tüm zorunlu try/restore/erişim/cleanup noktalarını bağlar. Bu nedenle bu risk, korunması istenen yapıda yeni kaynak ihlali veya kaynak düzeltme talebi olarak yükseltilmedi.
+
+Aynı sınırlama future7/8 intentional finally RED'e uygulanır: exact2008/2012 stack tek başına daha önceki try'ın o RED koşusunda PASS olduğunu ispatlamaz. Önceki failure ve cleanup hamları ayrı tutulmalı; unrelated/setup/wrong-assertion/cleanup belirsizliği varsa STOP. Salt nihai TRX exception'ından gizlenmiş bir ilk hatanın yokluğu iddia edilmemeli. Bu sınır normalGREEN ve tek-mutasyon source bağını ikame etmez; sonradan yeni kapsam gerekirse Root karar verir.
+
+## Future7/8 hedef bağları (çalıştırılmadı)
+
+Actual read-side anchor L1909 `var reread = directory.GetAccessControl(access).GetSecurityDescriptorBinaryForm();`; bunun gerçek descriptor'ı actualAfter L1911, ilk pair after L1929. Target7 gerçek re-read DACL/ACE/access-mask'ini bozup aynı bloktaki tek `Assert.Equal(beforeAcl, afterAcl);` L2008'de düşmelidir. Target8 aynı gerçek re-read'in protected bit farkını oluşturup tek ControlFlags Assert.True L2012–2015'te düşmelidir. Synthetic vector, copied validator/assertion, hardcoded stack line ve OS ACL yazımı hedef değildir. Executable mutant patch üretilmedi. Sekiz hedef korunur; vektörler dokuzuncu mutant değildir.
+
+## Okunan kaynaklar ve açık sınır
+
+AGENTS/core/reference ilgili §1–6/9, testing-agent ve daima kuralları (multi-tenancy, security-jwt, git-safety, code-style, docs-organization, cross-module-change-consent), configuration-safety/logging-observability; signed exact prompt TAM; owner3af4/provider9a2 kararları TAM; DoR/DISPATCH TAM okundu. Current module pack1–110 ve exact AC45 L2699/AC50 L2706, current domain1–74, PLAN current_v4 1–97, SOURCES bütün current_v4 root alanları incelendi. Tarihsel3583 satırlık pack'in/embedded v3 history'nin tamamına formal yeniden inceleme yapılmadı. Bu bounded kaynak incelemesidir; eski arşivlerin tamamı veya bütün repo semantiği için tam inceleme iddiası yoktur.
+
+Actual candidate çevre metot1800–2089, CallerFilePath helper1519–1530, ScanFixture2092–2124, scanner2131–2227/2321–2375; harness1–160/163–239/260–390, boundary test190–248 ve ilgili genel test başlangıcı; classifier1–65/143–181/239–294/606–641/647–684, TSV/items ilgili suite okuması yapıldı. W dışı Git okumaları explicit cwd W ile dar escalated read-only çalıştı; kendi gerçek .git kullanıldı. R2 env exact21 GIT_CONFIG adı,COUNT10 ve KEY değerleri doğrulandı; yalnız child copy'den çıkarıldı, VALUE'lar loglanmadı, global env/config değiştirilmedi. İki readonly Python encoding hatası tool geçmişinde korunur; UTF8 ile düzeltilmiştir ve SDK/test başarısızlığı değildir.
+
+PREPARATION-RAW.zip439bac... ve source-pins entrybf959e... bağımsız hash doğrulandı; bellekte456 unique referans displayname ve35 unique Mongo subset okundu. Bunlar yeni adayın sonucu değildir. Runtime/portable tools/build/normal target/full/Mongo cleanup sonuçları bu review tarafından ölçülmedi. Normal hedef1/full456/35Mongo, bağımsız8 compiledRED/restoreGREEN, gerçek son Unix CI, final M′ binding, ayrı producer pin/6RED ve liveE4/kapanış açık kalır. Parent'tan gelen runtime ilerleme bildirimleri source verdict kanıtı sayılmadı.

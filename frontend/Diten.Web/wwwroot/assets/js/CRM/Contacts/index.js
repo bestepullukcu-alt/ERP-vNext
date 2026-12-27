@@ -47,6 +47,44 @@ const ContactsList = (function () {
         if (current && typeof current === 'object' && Object.keys(current).length) L = current;
     };
 
+    // MOD-0149-FU02 DL-4 (§11.1): the list's own `data.visibility` decides the information banner above the table.
+    // `companyScope` is per list (the contact list's own scope). unassigned + none → no territory; tenant_wide →
+    // company scope unknown, whole tenant shown; anything else (e.g. unassigned + resolved, or an old server without
+    // the field) → no banner. Returns the L10n key, or null.
+    const bannerKeyFor = (visibility) => {
+        if (!visibility || typeof visibility !== 'object') return null;
+        const territoryStatus = visibility.territoryStatus ?? visibility.TerritoryStatus;
+        const companyScope = visibility.companyScope ?? visibility.CompanyScope;
+        if (companyScope === 'tenant_wide') return 'VisibilityTenantWide';
+        if (territoryStatus === 'unassigned' && companyScope === 'none') return 'VisibilityNoTerritory';
+        return null;
+    };
+    // The text comes only from the page's L10n bridge; without it the banner stays hidden (no literal fallback).
+    const renderVisibilityBanner = (visibility) => {
+        const banner = document.getElementById('contactsVisibilityBanner');
+        if (!banner) return;
+        syncL10n();
+        const key = bannerKeyFor(visibility);
+        const text = key ? (L[key] || '') : '';
+        const textEl = banner.querySelector('[data-visibility-banner-text]');
+        if (textEl) textEl.textContent = text;
+        banner.classList.toggle('d-none', !text);
+    };
+    // Reshape the Response<PagedResult> envelope into the DataTables server-side page. recordsTotal is the scoped
+    // unfilteredTotal (MOD-0149-FU02 AC-32), recordsFiltered the filtered total.
+    const toServerSidePage = (raw, draw) => {
+        let json;
+        try { json = JSON.parse(raw); } catch (e) { json = {}; }
+        const paged = json?.data ?? json?.Data ?? {};
+        const items = paged.items ?? paged.Items ?? [];
+        const filtered = paged.total ?? paged.Total ?? items.length;             // recordsFiltered
+        const totalAll = paged.unfilteredTotal ?? paged.UnfilteredTotal ?? filtered; // recordsTotal
+        return {
+            page: { draw, recordsTotal: totalAll, recordsFiltered: filtered, data: items },
+            visibility: paged.visibility ?? paged.Visibility ?? null
+        };
+    };
+
     const getAuthHeaders = (includeJson = false) =>
         window.DitenDataTable?.getAuthHeaders?.(includeJson) || {};
 
@@ -700,19 +738,11 @@ const ContactsList = (function () {
                 // Reshape the Response<PagedResult> envelope into the {draw,recordsTotal,recordsFiltered,data} contract
                 // DataTables server-side expects. Runs in jQuery BEFORE DataTables reads the counts, so it is the only
                 // reliable place to remap them (a dataSrc function runs too late for recordsTotal/recordsFiltered).
+                // Only successful responses reach it; a 503 keeps the existing general error path.
                 dataFilter: function (raw) {
-                    let json;
-                    try { json = JSON.parse(raw); } catch (e) { json = {}; }
-                    const paged = json?.data ?? json?.Data ?? {};
-                    const items = paged.items ?? paged.Items ?? [];
-                    const filtered = paged.total ?? paged.Total ?? items.length;             // recordsFiltered
-                    const totalAll = paged.unfilteredTotal ?? paged.UnfilteredTotal ?? filtered; // recordsTotal
-                    return JSON.stringify({
-                        draw: lastDrawToken,
-                        recordsTotal: totalAll,
-                        recordsFiltered: filtered,
-                        data: items
-                    });
+                    const result = toServerSidePage(raw, lastDrawToken);
+                    renderVisibilityBanner(result.visibility);
+                    return JSON.stringify(result.page);
                 },
                 dataSrc: 'data'
             },
@@ -844,7 +874,8 @@ const ContactsList = (function () {
             registerTableFilters();
             initDataTable();
             bindEvents();
-        }
+        },
+        bannerKeyFor
     };
 })();
 

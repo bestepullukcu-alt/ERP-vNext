@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-01T12:01:41.071725+00:00",
+  "actor": "/root",
+  "HEAD": "d4481af5e191a93d66e8d8165a72239cb3c1436e",
+  "all150_CRC_and_member_bytes_equal": true,
+  "all149_source_origins_reread_equal": true,
+  "completeO3_count": 138,
+  "indexed137_match": true,
+  "archive_bytes": 1764684,
+  "archive_sha256": "f00ea1d91bdf7b0e08b0623a1cce1873aac04184619d3f71a34e406a311a036a",
+  "uncompressed_member_bytes": 8801656,
+  "manifest_bytes": 57782,
+  "manifest_sha256": "a34f8027f7d7a488836a3bf8bc70d9c88d9f657a4373c7a186751d283c93a721",
+  "first_failed_reader_attempt": "3eb82d used nonexistent sha256 key; corrected to original raw_sha256 at02fe46/fec1c1 without writes or subject execution",
+  "review_scope": "Root full technical report d46770 and E2 report5d9c1e; actual immutable firsterror/CORE/outer322ed5; ownfilechecked6ba4; independent E2 proof identities and sections separately inspected; no claim to manually read every raw byte as text",
+  "no_runtime_reexecution": true
+}

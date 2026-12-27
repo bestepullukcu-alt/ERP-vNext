@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-26T10:57:04.796115+00:00",
+  "P": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+  "parent": "6778706acc04b05ed1f9d71128f27309cb8e12d3",
+  "tree": "245c3e372a742500e6a4e03d46bb225661cfe945",
+  "worker": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+  "branch": "feature/pvg/mod-0230-s86-producer-r3",
+  "status": "clean",
+  "only_changed_path": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1",
+  "blob": "3d936bcdcdba2d77734c34345201a8387eec6f01",
+  "raw_sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+  "bytes": 104692,
+  "lines": 1804,
+  "raw_equals_Git_blob_author_final_and_WIP02": true,
+  "BOM_or_CR": false,
+  "independent_static_review": "awaiting final exact P verdict",
+  "actual_RED_or_runtime": "not executed"
+}

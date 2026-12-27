@@ -51,6 +51,8 @@ public sealed class AccountEditTests : IDisposable
         var services = new ServiceCollection();
         services.AddLogging();
         services.AddApplication();
+        // MOD-0149-FU02 §17.2 — this suite's subject is the edit, not the row visibility.
+        services.AddScoped<Diten.CrmService.Application.Features.Account.Visibility.IAccountVisibility>(_ => Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         _audit.Register(services, configuration); // F8-b: the shared CentralAudit recorder (innermost) over an in-memory outbox
         services.AddSingleton<ITenantContext>(TerritoryFakes.TenantFactory.Tenant(Tenant));
         services.AddSingleton<IActorContext>(new SwitchActor("user-editor"));
@@ -103,6 +105,8 @@ public sealed class AccountEditTests : IDisposable
 
         Assert.True(ok.IsSuccessful, string.Join(" | ", ok.Errors ?? []));
         Assert.Equal(("Eczane Şifa Yeni", 4), (detail.Data!.AccountName, detail.Data.Version));
+        // MOD-0149-FU01 DL-1 (K-FC-14): the edit answers the record's id and its version after the write
+        Assert.Equal((account.Id, 4), (ok.Data!.AccountId, ok.Data.Version));
     }
 
     [Fact]
@@ -135,9 +139,12 @@ public sealed class AccountEditTests : IDisposable
 
         var results = await Task.WhenAll(Enumerable.Range(0, 6).Select(i => Send(Edit(account.Id, 1, name: "Ad " + i))));
 
-        Assert.Single(results, r => r.IsSuccessful);
+        var winner = Assert.Single(results, r => r.IsSuccessful);
         Assert.All(results.Where(r => !r.IsSuccessful), r => Assert.Equal((409, AccountErrors.VersionConflict), (r.StatusCode, Code(r))));
         Assert.Equal(2, _accounts.Peek(account.Id).Version);
+        // MOD-0149-FU01 DL-1: a loser gets no data (no version); the winner's version is the one stored
+        Assert.All(results.Where(r => !r.IsSuccessful), r => Assert.Null(r.Data));
+        Assert.Equal((account.Id, 2), (winner.Data!.AccountId, winner.Data.Version));
     }
 
     [Fact]

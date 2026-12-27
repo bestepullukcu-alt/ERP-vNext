@@ -1,0 +1,22 @@
+PROMPT İNCELEME KAYDI v1
+wp: WP-0230-DL12-SDK-ACQUIRE-02
+prompt: WP-0230-DL12-SDK-ACQUIRE-02 v2.0
+prompt-sha256: 6ef07eca376250d672f4d1f77d373703ab5bbbf36a85e55add04301efabbebc7
+kaynak-paketi-sha256: 4c883bb62798193556983ca09a9701ed1a8df35b65a042c33c02ca948e3aa173
+yazar: /root/sdk_pinned_document_transport_author_01
+inceleyen: /root/sdk02_transport_dialogue_review_01
+kontrol sözleşme: tamam — docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md:36 ve docs/guides/operations/control-tower-sop.md:1214-1226 kapsam değişiminin ayrı yetki/plan/WP gerektirdiğini bağlar; current annex Owner02 yalnız A2/tek ek edinim onayıdır, SDK/runtime izni değildir.
+kontrol dosyalar: tamam — scripts/prompt_gate.py:1161-1173 canonical source-pack formülüyle 74 blob ve digest yeniden doğrulandı; AGENTS.md:4 korunan yolları kapalı tutar. Full supervisor276/payload829, START ve exact07 izinli replacement eşliği incelendi; host runtime girdileri/acquisition yapılmış sayılmaz.
+kontrol ct-onayı: tamam — docs/guides/operations/control-tower-sop.md:1331-1359 ve execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv kaynakları sürüme bağlı inceleme/kapı ayrımını gösterir; current annex WP02 PLANNED, DoR/READY/normal registered gate0/review commit/RootGO02/tool acceptance gelecektir. Bu satır onay verildiği anlamına gelmez.
+kontrol kabul: tamam — execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md:2699 AC-45 açık kalır; Source05 üç unconditional ret guardı doğrudan okundu, V/F2 OPEN/0çift/0stage korunur. Dosya profili SDK/compiler/runtime/kabul ispatı değildir.
+kontrol durma: açık — docs/guides/operations/control-tower-sop.md:1226 ve AGENTS.md kapsamı ajan büyütemez; B1 watchdog öncesi bootstrap ve B2 own-child spawn/kill/close yolları owner'ın hard960 koşulunu karşılamıyor. FirstSTOP/no retry metni bu teknik açıkları kapatmaz.
+kontrol risk: açık — .antigravity/rules/configuration-safety.md:7-8 ve .antigravity/rules/status-reporting-and-evidence.md kanıtsız tamamlanmayı desteklemez; B1/B2 açıkken kaynak uygun değildir. Proxy örneklemleri atomik-global/per-request proof değildir; identity/DNS/tool acceptance/native çağrı hiç ölçülmedi.
+bulgu: engelleyici · açık · B1 SUPERVISOR12:3-6,170-172; START içinde bağımsız owning launcher deadline yok; watchdog kurulmadan bootstrap/import duraklaması outer960 ile sınırlı değil. Girişten itibaren somut own-handle lifecycle/deadline kaynağı ve yeni full review gerekir.
+bulgu: engelleyici · açık · B2 SUPERVISOR12:43-48,220-224,245-248,269-276; synchronous Popen öncesi/sonrası ownership gap ve kill/wait hatasında actual_exit_observed/EOF şartı olmadan self-exit var. Gerçek child close hard960 içinde bağlanmalı; genericPID/Job/yeni helper onaysız çözüm değildir.
+bulgu: diğer · açık · O1 PAYLOAD12:745,807-808 yeni selected_tasks unknown_required listesini require öncesi proof'a bağlamıyor; STOP doğru kalırken failure path/expression ayrıntısı kayboluyor. Sanitizeli tanı listeyi önce kaydetsin; checker gevşetilmesin.
+kritik-açık: 0
+engelleyici-açık: 2
+sonuç: UYGUN DEĞİL — source-only independent DIALOGUE HIGH review; DoR/normal0/GO/launch/acquisition/SDK/runtime/acceptance yetkisi değildir.
+model-istenen: inherited
+model-kullanılan: unknown/unmeasured
+inceleme-sınırı: exact S94/currentZIP; archive/hash/JSON/XML/AST/text only; no candidate/selector/guard/gate/SDK/DNS/identity/network/Git execution. Kontrol durma/risk açık olduğundan bu kayıt normal gate geçişi iddia etmez.

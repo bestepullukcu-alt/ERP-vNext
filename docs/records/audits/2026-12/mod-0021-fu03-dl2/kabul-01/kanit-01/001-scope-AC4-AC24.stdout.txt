@@ -1,0 +1,40 @@
+{
+ "head": "9534082541e79cec1f9fcdde93d58dc9d696c589",
+ "base": "efc5640209938b109fb54f74665ae5f9c4077378",
+ "code_changed": [
+  "services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditCatalogLeakTests.cs",
+  "services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditEnlistmentTests.cs",
+  "services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditRefusalTests.cs",
+  "services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditRollingDeployTests.cs",
+  "services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditTestMongo.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/CentralAuditFailureClass.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditEventCatalog.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditEventName.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditRegulated.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCommandRunner.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCoreServiceCollectionExtensions.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditEventCatalogGuard.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditNotEnlistedException.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditOutboxRecord.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditOutboxStore.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditPlatformValues.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditRecorder.cs",
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/PlatformCentralAuditClient.cs",
+  "services/Diten.Platform/tests/Diten.Platform.Application.Tests/Audit/CentralAuditAppendMongoTests.cs"
+ ],
+ "outside_allowed": [],
+ "untouched_violations": {
+  "tests/architecture/": [],
+  "services/Diten.CrmService/": [],
+  "services/Diten.SupplyChainService/": [],
+  "services/Diten.ProcurementService/": [],
+  "services/Diten.InventoryService/": [],
+  "services/Diten.PvgService/": [],
+  "services/Diten.Platform/src/": [],
+  "services/Diten.Platform.Common/": [],
+  "services/Diten.Platform.Contracts/": [],
+  "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditDeclaration.cs": []
+ },
+ "diff_check_rc": 0,
+ "diff_check_out": ""
+}

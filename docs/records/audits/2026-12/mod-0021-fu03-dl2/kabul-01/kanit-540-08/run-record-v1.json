@@ -1,0 +1,41 @@
+{
+ "argv": [
+  "bash",
+  "/private/tmp/claude-501/s/922903420803/scratchpad/fu03-dl2-e4host/pvgweb_baseline.sh",
+  "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-540-08"
+ ],
+ "artifacts": [
+  {
+   "bytes": 107219,
+   "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-540-08/branch-pvgweb.txt",
+   "sha256": "b40c60c3c844a2e1d6b3db9476f17f01e839bc145f835ff0085638eb163d1db2"
+  },
+  {
+   "bytes": 83469,
+   "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-540-08/main-pvgweb.txt",
+   "sha256": "08d809dcbfc65f256f507de6db093ce779319a090cf38a4d4dcf0d27db847bcc"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-540-08/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 434,
+   "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-540-08/stdout.txt",
+   "sha256": "f1c74adfc5298afccf44ee8d620c1105476df641f92e192ccf2559f5bed77f1c"
+  }
+ ],
+ "commit": "9ffa2cc3f3dae2248c518d9c25e69dca80ae3e6e",
+ "cwd": ".",
+ "exit": 0,
+ "finished_utc": "2026-12-15T07:52:12Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-540-08",
+ "started_utc": "2026-12-15T07:49:43Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf"
+ },
+ "tree": "aaa2479c05d5f0098b5d639d5d03e5ad8530a89c"
+}

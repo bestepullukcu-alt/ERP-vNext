@@ -1,0 +1,6 @@
+MDM-FU08-DL1 kabul kanıtı (talimat MDM-FU08-DL1-P v1.1) · betik execution/domains/master-data-management/work-packs/scripts/mdm_fu08_dl1_accept.py (sha256 03445a1e4ed77af2514325eecaceff2b78fec8fbcc5b15652743d00983282019) · repo HEAD 28abcee0cd1fd7b09eb888d7170d1c6e2cbbbcab · --base 758d1c5d327e51f3663b44d1309b4044e73b7c6b · --out-dir docs/records/audits/2026-12/mdm-fu08-dl1/red-baseline-1
+kapsam: taban 758d1c5d327e · 22 yol · izinli dışı 22 · silinen 0 · yanlış tür 0 · eksik 22 · korunan değişen 0 · onay satırı 1 · sahip kararı True · TUTMADI
+statik: 3 / 48 · TUTMADI
+sabotaj planı ön denetimi: 0 / 25 tamam
+ÖZET: AC-1=ÖLÇÜLMEDI, AC-2=ÖLÇÜLMEDI, AC-3=ÖLÇÜLMEDI, AC-4=ÖLÇÜLMEDI, AC-5=ÖLÇÜLMEDI, AC-6=ÖLÇÜLMEDI, AC-7=ÖLÇÜLMEDI, AC-8=ÖLÇÜLMEDI, AC-9=ÖLÇÜLMEDI, AC-10=ÖLÇÜLMEDI, AC-11=ÖLÇÜLMEDI, AC-12=ÖLÇÜLMEDI, AC-13=ÖLÇÜLMEDI, AC-14=ÖLÇÜLMEDI, AC-15=ÖLÇÜLMEDI, AC-16=ÖLÇÜLMEDI, AC-20=ÖLÇÜLMEDI, AC-21=ÖLÇÜLMEDI, AC-22=ÖLÇÜLMEDI, AC-23=ÖLÇÜLMEDI, KAPSAM=KALDI, STATİK=KALDI, KNOWN_FAILURES=ÖLÇÜLMEDI, TAM_SÜİT=ÖLÇÜLMEDI
+SONUÇ: DURUR — sabotaj planı: docs/records/audits/2026-12/mdm-fu08-dl1/sabotage-plan.json HEAD'de izlenen dosya değil

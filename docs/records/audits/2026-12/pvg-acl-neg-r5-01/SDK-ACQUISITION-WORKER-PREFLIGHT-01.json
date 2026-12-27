@@ -1,0 +1,29 @@
+{
+  "schema": "PVG-SDK-WORKER-PREFLIGHT-01",
+  "source": "actual collaboration worker report, not Root reexecution",
+  "agent": "/root/pvg_sdk_acquire_operator_01",
+  "reported_measurement_UTC": "2026-12-04T08:38:56Z",
+  "reported_group_check_seconds": 1.338,
+  "result": "PREFLIGHT_OK",
+  "reported_checks": [
+    "fullprompt33035/0ec989",
+    "annex2043143/f19d90 manifest132+CRC",
+    "mandatory9 physical/archive",
+    "fullsource07+payload11c98",
+    "GO8472/ac133 and repoidentical",
+    "owner/proposal",
+    "13review/gate receipt pins",
+    "source9 freeze/archive/physical",
+    "oldtool9",
+    "compile03 immutable3",
+    "normative74 rawread7492399B",
+    "Wfeature/e00 clean, RchoreCT/1e18 clean/commonrepo",
+    "queueDISPATCHED",
+    "Aabsent/Vcanonical9ancestorNonReparse/free158671708160B"
+  ],
+  "global_or_SDK_environment_changed": false,
+  "control_git_child_only_sanitization": true,
+  "candidate_or_node_child_SDK_network_gate_filewrite": false,
+  "platform_security_acceptance": "NOT_YET_OBSERVED",
+  "Root_received_UTC": "2026-12-04T08:40:47.428363+00:00"
+}

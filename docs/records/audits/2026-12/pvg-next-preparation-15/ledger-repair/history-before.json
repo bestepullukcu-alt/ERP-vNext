@@ -1,0 +1,16 @@
+{
+  "command": [
+    "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\scripts\\pack_approval.py",
+    "history",
+    "--ref",
+    "6d9a119ed58020966b0c47117a6993bf1102b1b8",
+    "--base",
+    "origin/main"
+  ],
+  "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "returncode": 1,
+  "stdout": "APPEND-ONLY — 6d9a119ed58020966b0c47117a6993bf1102b1b8 (yalnız origin/main'e göre yeni)\r\nexecution/approvals/approvals.tsv 6d9a119ed580'de ortak taban 9b106218ba07'nin satırları bayt olarak korunmamış (ilk fark: 153. dolu satır — yalnız satır sonu \\r farkı)\r\nexecution/approvals/reviews.tsv 6d9a119ed580'de ortak taban 9b106218ba07'nin satırları bayt olarak korunmamış (ilk fark: 519. dolu satır — yalnız satır sonu \\r farkı)\r\nçıkış: 1\r\n",
+  "stderr": "",
+  "classification": "existing production metadata history gate; not product/test execution"
+}

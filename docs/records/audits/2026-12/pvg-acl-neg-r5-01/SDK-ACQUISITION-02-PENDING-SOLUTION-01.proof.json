@@ -1,0 +1,263 @@
+{
+  "schema": "PVG-SDK-ACQUISITION-02-PENDING-SOLUTION-01",
+  "utc": "2026-12-04T17:07:20.594989+00:00",
+  "work_package": "WP-0230-DL12-SDK-ACQUIRE-02",
+  "module_slice": "MOD-0230 DL-12",
+  "author": "/root/sdk02_pending_ownership_solution_01",
+  "requested_model_effort": "Codex HIGH/inherited",
+  "actual_model_effort": "unknown/unmeasured",
+  "artifact_role": "technical research and concrete scope-change plan; no independent review/approval/CT acceptance",
+  "report": {
+    "file": "VT-R5-SDK-ACQUISITION-02-PENDING-SOLUTION-01.md",
+    "bytes": 16337,
+    "sha256": "fa434a999767b5b96e55862a16d0456441ece0b4b00bcce23f350ce1c79ecd37",
+    "utf8_no_bom": true,
+    "LF_only": true,
+    "exclusive_create": true
+  },
+  "result": {
+    "source15_F1_closed": false,
+    "in_scope_proven_fix_found": false,
+    "source16_created": false,
+    "one_proposed_alternative": "one embedded installed CPython interpreter in existing PowerShell host; no child launch; own stdio redirection/capture",
+    "requires_new_scope_permission": true,
+    "topological_removal_claim": "design conditional on no child creation throughout exact selected source/import/dependency path; not implemented or measured",
+    "new_CPython_lifecycle_config_IO_evidence_complete": false,
+    "formal_review03_preserved": {
+      "verdict": "UYGUN DEĞİL",
+      "critical": 0,
+      "blocking": 1,
+      "other": 4
+    }
+  },
+  "authority_pins": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\audits\\2026-12\\pvg-acl-neg-r5-01\\SDK-HOST-OWNERSHIP-OWNER-APPROVAL-03.md",
+      "bytes": 3400,
+      "sha256": "d60a8fe7ecb8dde2ae6356923f5d6de8f3b24c6a27fb77aecd5c54b004deb0eb"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\audits\\2026-12\\pvg-acl-neg-r5-01\\SDK-ACQUISITION-SUPPORT-WP-METHOD-REVISION-03.md",
+      "bytes": 2770,
+      "sha256": "0ff57ecb853b9e1abbee9182c13fc1f145944ffe4ac3ba43852fba70c703ff26"
+    }
+  ],
+  "inputs_preserved_before_after": [
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-REVIEW-03.zip",
+      "bytes": 11606274,
+      "sha256": "a9c32d931eecfda1c92654f059de83e07f8a095cb6d6d3270e86362513af3a9d"
+    },
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-DIALOGUE-REVIEW-03.md",
+      "bytes": 20969,
+      "sha256": "933637e56ab56601ebdf444360399fc3490de3eed769968aee994f176d3ba3f7"
+    },
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-DIALOGUE-REVIEW-03.proof.json",
+      "bytes": 37829,
+      "sha256": "3d69c9c89a18aa6c5872debcc02c9e41850015bb296c824d2e0f6e7daceac11d"
+    },
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-DIALOGUE-HIGH-RECORD-03.txt",
+      "bytes": 3623,
+      "sha256": "9795720d3c4777c31f74a5c44a91e23894ee71395d914215a76e8a56e6f0e7ab"
+    },
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-SOURCE15-AUTHOR-PENDING-CLARIFICATION-01.md",
+      "bytes": 2822,
+      "sha256": "c1c733bd038edbe764b27777557ead82a438b8e029206e57a787d3ec834dc011"
+    },
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-HOST-INTEROP-15.cs.txt",
+      "bytes": 21240,
+      "sha256": "0cf936e4ece7af5c851d34cf8678b66bedcf4cefb90b79175e76749d708ccdb5"
+    },
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-START-15.ps1.txt",
+      "bytes": 13547,
+      "sha256": "124c70e65c2d147fbff230a5a0ddf2d710118e2128337764b171448df8598f09"
+    },
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-SUPERVISOR-15.py.txt",
+      "bytes": 19530,
+      "sha256": "00f04d16dd19727821423950ead341df1c6ff321687e83d77f5f6c117923ea78"
+    },
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-PAYLOAD-15.py.txt",
+      "bytes": 70798,
+      "sha256": "7e7f71575ddd3fefedc020b19a95e11757b9d88cf8673a1fba078f035f67749e"
+    },
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-SOURCE-NOTE-15.md",
+      "bytes": 15549,
+      "sha256": "ec355ca963978f246d2d252ed0ff0528318268e36aa5e1ab591b8a38196fb38b"
+    },
+    {
+      "file": "VT-R5-SDK-ACQUISITION-02-TRANSPORT-PREPARATION-15.json",
+      "bytes": 64199,
+      "sha256": "c95a706adb4b30f50e07c477aac76dba5a2407f51c429d88a1bb555e03c115a0"
+    }
+  ],
+  "source15_static": {
+    "source07_document": {
+      "bytes": 70779,
+      "sha256": "10093cb4ba3fb4064844b73242aab624812b6d498b672150d97b6cf64721b62d"
+    },
+    "source07_body": {
+      "bytes": 70687,
+      "sha256": "4b4925c5b953d7687bf9f1de917ce3f7d00891f63c846c3a47b43bd967365b85"
+    },
+    "payload15_literal_counts": [
+      3,
+      3,
+      1,
+      1,
+      1,
+      1
+    ],
+    "payload15_exact_reconstruction": true,
+    "normalized_operational_AST_equal": true,
+    "normalized_ast_sha256": "04b25a00543ca04b1eff7bbfdb0348f01b7074f63338037bb4293be5ade96bdb",
+    "caller15_utf16_units": 13547
+  },
+  "evidence_inventory": [
+    {
+      "file": "DEBUG-KILL-ON-EXIT.webbody.txt",
+      "bytes": 3096,
+      "sha256": "f6f53a48a787a56c7e2573c68237dfa34aa6fb34527af9b444e1e6f0d12264c4"
+    },
+    {
+      "file": "EXISTING-ASSIGN-JOB.article.txt",
+      "bytes": 6598,
+      "sha256": "de3f3f6a1fb367fb2cb5398267f374dc766d30f34d87849fe747b6fca66ca1cc"
+    },
+    {
+      "file": "EXISTING-CREATE-JOB.article.txt",
+      "bytes": 4088,
+      "sha256": "7c1c4d6d8035ff10c806d5af11b33fdbcc9d4a3d77f5db8960bbbeb0898d6b74"
+    },
+    {
+      "file": "EXISTING-CREATE-PROCESS.article.txt",
+      "bytes": 18278,
+      "sha256": "52157f846998c3a66de0186fd85ac92f0f735a9fc511ba30ae194c29b1c53fe6"
+    },
+    {
+      "file": "EXISTING-JOB-LIMITS.article.txt",
+      "bytes": 12344,
+      "sha256": "e55d544943ddabbf5692039959cd271a8ed6047863dc4b7562d5acbfb9fde7ab"
+    },
+    {
+      "file": "EXISTING-OBJECT-LIFECYCLE.article.txt",
+      "bytes": 4240,
+      "sha256": "f478b987a197cbc152cdc095be5cbf52b1ba06435299c6d6c2e97248f9fc215b"
+    },
+    {
+      "file": "EXISTING-TERMINATE-JOB.article.txt",
+      "bytes": 2710,
+      "sha256": "9d6fcd2c89e67a003afc31e0df40f952d2cb56605d8bc06d25c7a193c872eb53"
+    },
+    {
+      "file": "EXISTING-UPDATE-ATTRIBUTE.article.txt",
+      "bytes": 25015,
+      "sha256": "91eca346aeee5520faf7e5de566c8b70dc969bcfcedf34f443cb3df0e414cf63"
+    },
+    {
+      "file": "EXIT-PROCESS.webbody.txt",
+      "bytes": 5197,
+      "sha256": "b25718137164a2f4cb49e207f76832fec138223e43b32e508140c31642fa739b"
+    },
+    {
+      "file": "GET-PROC-ADDRESS.webbody.txt",
+      "bytes": 5792,
+      "sha256": "eec91accf5295303ca9aa50320f64cd8bfa3bec12784cb93ad8080749da8b016"
+    },
+    {
+      "file": "LOAD-LIBRARY-EX.webbody.txt",
+      "bytes": 25719,
+      "sha256": "269454928091ce116d355776bae84e5054467bcc77e803634514aa232857eaa7"
+    },
+    {
+      "file": "PRIMARY-MANIFEST-01.json",
+      "bytes": 4486,
+      "sha256": "4411aed75035bad623a56b2fc3b9000f7715b778e57df7e6fb86be6d50265b25"
+    },
+    {
+      "file": "STATIC-INSPECTION-01.json",
+      "bytes": 5345,
+      "sha256": "46c264243391410cd71675984b588c1ceb5b87e1dcab2ed9581ea1b5d1535de0"
+    },
+    {
+      "file": "TERMINATE-PROCESS.webbody.txt",
+      "bytes": 4555,
+      "sha256": "95b2fcdae2bd564b804149523a67c9f31d994f14327226b28af1406a6d3fad04"
+    },
+    {
+      "file": "WEB-BODIES-PROVENANCE-01.json",
+      "bytes": 2286,
+      "sha256": "5efc1303f7a2a10e74dcd550d3f2cdbb8d02822dff635b2c9d9691878c4924b6"
+    }
+  ],
+  "bounded_research": {
+    "search_queries": 6,
+    "query_cap": 6,
+    "direct_document_HTTP_attempts": 7,
+    "direct_document_bodies_received": 0,
+    "direct_document_failure": "local DNS resolution failed; no SDK URL or SDK DNS preflight",
+    "web_distinct_document_bodies": 5,
+    "body_attempts_conservative_total": 12,
+    "different_URLs": 7,
+    "new_body_cap": 12,
+    "web_extracted_body_line_completeness_checked": true,
+    "original_HTTP_HTML_bytes_and_origin_status_available": false,
+    "existing_primary_copies": 7,
+    "QA_result_used_as_primary_contract": false,
+    "new_query_budget_exhausted": true
+  },
+  "required_new_scope": [
+    "installed CPython DLL and pinned host-only native dependency load/C API execution",
+    "fixed LoadLibraryExW/GetProcAddress/GetModuleFileNameW own module resolution",
+    "own process CRT stdout/stderr fd redirection with explicit own-stdio duplication; fixed CRT exports; max8 new explicit IO handles",
+    "GetStdHandle/SetStdHandle own stdout/stderr only",
+    "new supervisor transport/authority/receipt binding and honest logical sys.executable versus actual PowerShell image role"
+  ],
+  "before_source_freeze": [
+    "exact CPython3.13 source/header/ABI/binary provenance and finite API feasibility",
+    "main OS thread init/run/finalize, Python ref/GIL/delegate/DLL lifetime argument",
+    "argv/sys.orig_argv/sys.path/UTF8/-B/cwd/genuine environment equivalence without posthoc guard spoof",
+    "whole selected host/import/dependency no-child creation argument",
+    "complete CRT and Win32 stdout/stderr capture, partial failure/EOF/ownership/native cap argument"
+  ],
+  "before_GO": [
+    "new scope independent review and owner decision",
+    "new immutable full source16 and two exact-source independent technical reviews",
+    "F2 Add-Type startup/cache/loader plus embedded import/extension application IO closure",
+    "normal registered gate and DoR",
+    "current chosen-context baseline",
+    "exact method adoption and separate immutable Root GO",
+    "actual official tool safety acceptance"
+  ],
+  "not_executed": [
+    "prepared CSharp/PowerShell/Python/payload/selector",
+    "Add-Type/compiler/assembly/native/Job/probe",
+    "host/token/SDK/DNS-preflight measurement",
+    "SDK acquisition/restore/build/harness/native subject",
+    "Git/stage/commit/push/PR/cleanup",
+    "queue/pack/approval/GO writes"
+  ],
+  "writes": {
+    "existing_evidence_modified": false,
+    "R_or_W_written": false,
+    "A2_created": false,
+    "SDK_slot_used": false,
+    "new_report_and_proof_only_plus_explicit_new_evidence_subdir": true
+  },
+  "read_limits": [
+    "full historical49+19+7 corpus semantics not re-audited",
+    "module/domain semantic audit partial",
+    "CPython C API source/header/installed DLL evidence absent",
+    "web text is full numbered extraction, not raw HTTP HTML",
+    "Git/HEAD/worktree status not measured by this worker",
+    "runtime ABI lifecycle GIL capture IO deadline not measured"
+  ]
+}

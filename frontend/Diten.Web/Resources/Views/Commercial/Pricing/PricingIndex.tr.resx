@@ -916,4 +916,16 @@
   <data name="ColCreated" xml:space="preserve">
     <value>Oluşturma</value>
   </data>
+  <data name="CurrencyPlaceholder" xml:space="preserve">
+    <value>Para birimi seçin</value>
+  </data>
+  <data name="CurrencyNotInList" xml:space="preserve">
+    <value>Yayımlı para birimi listesinde yok — başka bir para birimi seçin</value>
+  </data>
+  <data name="CurrencyListUnavailable" xml:space="preserve">
+    <value>Para birimi listesi yüklenemedi; bu form kaydedilemez. Biraz sonra tekrar deneyin.</value>
+  </data>
+  <data name="CurrencySameAsFrom" xml:space="preserve">
+    <value>Hedef para birimi kaynak para biriminden farklı olmalı.</value>
+  </data>
 </root>

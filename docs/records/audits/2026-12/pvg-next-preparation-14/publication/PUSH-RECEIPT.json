@@ -1,0 +1,19 @@
+{
+  "at_utc": "2026-12-22T11:59:09.226560+00:00",
+  "head": "ea15183620cb41f5bb8ece94a60f52aba42d7b37",
+  "target": "origin:refs/heads/chore/ct/pvg-ct-01",
+  "force": false,
+  "before": {
+    "refs/heads/chore/ct/pvg-ct-01": "30477255f9a2fe94086109fce57d5f6779214244",
+    "refs/heads/main": "de4e93f3b39cae02cfb2f1d9056a54d36c1c9b33"
+  },
+  "after": {
+    "refs/heads/chore/ct/pvg-ct-01": "ea15183620cb41f5bb8ece94a60f52aba42d7b37",
+    "refs/heads/main": "de4e93f3b39cae02cfb2f1d9056a54d36c1c9b33"
+  },
+  "stdout": "",
+  "stderr": "To https://github.com/bestepullukcu-alt/ERP-vNext.git\n   30477255f..ea1518362  ea15183620cb41f5bb8ece94a60f52aba42d7b37 -> chore/ct/pvg-ct-01",
+  "working_tree_clean": true,
+  "main_push_or_merge_issued": false,
+  "security_report_sha256": "c2c1fbb4aa1a34e74d93183f943d1497e43188c372053bc66b90f35c80f3222a"
+}

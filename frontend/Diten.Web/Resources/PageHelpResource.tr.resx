@@ -3162,4 +3162,13 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Bir eylem seçmeden önce taslağın durumunu inceleyin. Triyaj ve yönlendirme işlemleri henüz kullanılamaz.</value>
   </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>İzin türlerini ve kurallarını tanımlayın.</value></data>
+  <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>İzinleri yöneten insan kaynakları çalışanları</value></data>
+  <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>İzin türü oluşturun</value></data>
+  <data name="Help.LEAVETYPES.Step1" xml:space="preserve"><value>Türe kısa bir kod ve herkesin tanıyacağı bir ad verin, kategorisini seçin: yıllık, mazeret, ücretsiz ya da diğer. Birim her zaman gündür; kod ve kategori sonradan değiştirilemez.</value></data>
+  <data name="Help.LEAVETYPES.Step2Title" xml:space="preserve"><value>Bakiye, onay ve sınırları belirleyin</value></data>
+  <data name="Help.LEAVETYPES.Step2" xml:space="preserve"><value>Türün izin bakiyesinden düşüp düşmeyeceğini ve onay isteyip istemediğini seçin. İsterseniz bir talepteki en çok gün sayısını, bakiyeden düşen türde de ertesi yıla devredecek en çok gün sayısını girin. Ücretsiz izin bakiyeden düşmez.</value></data>
+  <data name="Help.LEAVETYPES.Step3Title" xml:space="preserve"><value>Silmek yerine devre dışı bırakın</value></data>
+  <data name="Help.LEAVETYPES.Step3" xml:space="preserve"><value>Artık gerekmeyen türü devre dışı bırakın: tür artık seçeneklerde sunulmaz ama kayıtlarda durur. Daha sonra yeniden etkinleştirebilirsiniz.</value></data>
+  <data name="Help.LEAVETYPES.Immediate" xml:space="preserve"><value>Kaydetme, etkinleştirme, devre dışı bırakma</value></data>
 </root>

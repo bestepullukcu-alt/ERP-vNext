@@ -1,0 +1,53 @@
+{
+  "at_utc": "2026-12-23T09:08:26.360202+00:00",
+  "base": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+  "head": "86cec005202583977e711a194f2238f40d7190b7",
+  "status": "ahead",
+  "ahead_by": 2,
+  "behind_by": 0,
+  "merge_base": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+  "total_commits": 2,
+  "commits_returned": 2,
+  "commit_pages": 1,
+  "commits_complete_by_count": true,
+  "commits": [
+    {
+      "sha": "1df2b398185690e51ebda68dbcfbed6c0b98519c",
+      "subject": "run_record: mask home folder and machine name while writing"
+    },
+    {
+      "sha": "86cec005202583977e711a194f2238f40d7190b7",
+      "subject": "Merge pull request #570 from bestepullukcu-alt/claude/run-record-mask-home-paths-edcf80"
+    }
+  ],
+  "files_returned": 2,
+  "files": [
+    {
+      "filename": "scripts/run_record.py",
+      "previous_filename": null,
+      "status": "modified",
+      "additions": 240,
+      "deletions": 19,
+      "changes": 259,
+      "authority_relevant": false
+    },
+    {
+      "filename": "scripts/tests/test_run_record_mask.py",
+      "previous_filename": null,
+      "status": "added",
+      "additions": 323,
+      "deletions": 0,
+      "changes": 323,
+      "authority_relevant": false
+    }
+  ],
+  "file_limit": 300,
+  "files_limit_reached": false,
+  "limits": [
+    "GitHub compare file list is available on first page and capped at 300 files; below-cap list is used as supplied.",
+    "Commit pagination uses 100/page, up to 20 pages; completeness is measured against total_commits.",
+    "Relevant API patch excerpts are capped at 16000 characters each; missing patches are not treated as reviewed content.",
+    "Only authority-related filename filters received patch review; unrelated changes were not analyzed."
+  ],
+  "mutation_issued": false
+}

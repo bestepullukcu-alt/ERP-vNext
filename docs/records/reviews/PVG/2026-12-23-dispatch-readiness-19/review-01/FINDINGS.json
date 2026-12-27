@@ -1,0 +1,34 @@
+[
+  {
+    "id": "F-1",
+    "severity": "ORTA",
+    "path": "MOD-0231-DISPATCH-READINESS.md",
+    "line": 9,
+    "additional_locations": [
+      {
+        "path": "MOD-0231-DISPATCH-READINESS.md",
+        "line": 11
+      },
+      {
+        "path": "MOD-0231-DISPATCH-READINESS.md",
+        "line": 20
+      },
+      {
+        "path": "MOD-0232-DISPATCH-READINESS.md",
+        "line": 7
+      },
+      {
+        "path": "MOD-0232-DISPATCH-READINESS.md",
+        "line": 9
+      },
+      {
+        "path": "MOD-0232-DISPATCH-READINESS.md",
+        "line": 18
+      }
+    ],
+    "finding": "Roadmap için hazırlanan iki notun manifest/stdout/controller-stop Markdown bağları yazarın C:/Users/.../visualizations diskine gidiyor. Dış yazar konumunda dosyalar mevcut; repo/PR okuyucusu bu kanıtları bu bağlarla okuyamaz.",
+    "actual_source": "Frozen author notes at the listed lines; author REPORT.md identifies future roadmap target docs/roadmap/plans/pvg-next-preparation-2026-12-22/. Root supplied exact planned records destination docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/. .antigravity/rules/docs-organization.md K8 requires references to survive document relocation.",
+    "narrow_fix": "Root raw kanıtları exact bayt/hash ile belirtilen records konumuna entegre ettikten sonra yalnız iki notun altı Markdown reader linkini ../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/<aynı dosya> biçimine çevirsin. Ham JSON/provenance alanlarındaki V yollarını değiştirmesin. Yerleşim sonrası altı hedefi doğrulasın.",
+    "scope": "Document integration portability only; no rerun, approval, source or dispatch authority change."
+  }
+]

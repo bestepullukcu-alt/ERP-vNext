@@ -17,6 +17,7 @@ const PriceListImport = (function () {
     const ROW_STATUSES = ['', 'matched', 'unmatched', 'retired', 'duplicate', 'invalid-price', 'removed'];
     let current = null;
 
+    let currencyReady = false;
     const alertBox = (t) => { const a = byId('pr-alert'); a.textContent = t || ''; a.classList.toggle('d-none', !t); };
     const step = (n) => {
         [1, 2, 3].forEach((i) => byId('pr-step-' + i).classList.toggle('d-none', i !== n));
@@ -67,6 +68,7 @@ const PriceListImport = (function () {
 
     const upload = async (e) => {
         e.preventDefault();
+        if (!currencyReady) { alertBox(L().CurrencyListUnavailable); return; }
         const file = byId('pr-file').files[0];
         const currency = byId('pr-currency').value.trim().toUpperCase();
         if (!byId('pr-name').value.trim() || !byId('pr-company').value || !/^[A-Z]{3}$/.test(currency) || !byId('pr-from').value || !file) { alertBox(L().ErrImportHead); return; }
@@ -100,6 +102,8 @@ const PriceListImport = (function () {
         const altFormat = L().DateFormat || 'Y-m-d';
         ['pr-from', 'pr-to'].forEach((id) => { const n = byId(id); if (n && typeof n.flatpickr === 'function') { n.flatpickr({ dateFormat: 'Y-m-d', altInput: true, altFormat: altFormat, allowInput: true }); } });
         await PU.fillCompanies(byId('pr-company'), null);
+        currencyReady = await PU.fillCurrencies(byId('pr-currency'), null);
+        if (!currencyReady) byId('pr-upload').disabled = true;      // PL-CUR — no published list, no upload (never free text)
         byId('pr-row-status').innerHTML = ROW_STATUSES.map((s) => '<option value="' + s + '">' + U.esc(s ? (L()['Row_' + s.replace(/-/g, '_')] || s) : L().RowStatusAll) + '</option>').join('');
         byId('pr-row-status').addEventListener('change', () => current && showPreview(current.id));
         byId('pr-step-1').addEventListener('submit', upload);

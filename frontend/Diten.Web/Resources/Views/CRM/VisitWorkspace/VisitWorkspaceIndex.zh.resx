@@ -341,4 +341,35 @@
   <data name="SeveralJourneys" xml:space="preserve"><value>多个内容旅程</value></data>
   <data name="ContentReason_no_approved_content" xml:space="preserve"><value>该产品没有已发布的内容。</value></data>
   <data name="ContentReason_ambiguous_journey" xml:space="preserve"><value>该产品有多个内容旅程；需由市场部选择其一。</value></data>
+  <data name="XpSearch" xml:space="preserve"><value>搜索产品（至少 2 个字符）</value></data>
+  <data name="XpNone" xml:space="preserve"><value>未选择产品。</value></data>
+  <data name="XpExtra" xml:space="preserve"><value>额外</value></data>
+  <data name="XpRole" xml:space="preserve"><value>角色</value></data>
+  <data name="XpRemove" xml:space="preserve"><value>移除产品</value></data>
+  <data name="XpLocked" xml:space="preserve"><value>计划产品 · 不可更改</value></data>
+  <data name="XpLockedExtra" xml:space="preserve"><value>拜访进行中 · 只能添加产品</value></data>
+  <data name="XpMax" xml:space="preserve"><value>最多可添加 {0} 个额外产品。</value></data>
+  <data name="XpDuplicate" xml:space="preserve"><value>该产品已在列表中。</value></data>
+  <data name="XpNoMatches" xml:space="preserve"><value>没有匹配的产品。</value></data>
+  <data name="XpSearchFailed" xml:space="preserve"><value>无法读取产品，请稍后重试。</value></data>
+  <data name="XpNoContent" xml:space="preserve"><value>无展示内容</value></data>
+  <data name="XpSeveralJourneys" xml:space="preserve"><value>多个内容旅程</value></data>
+  <data name="Err_planned_visit_extra_products_draft" xml:space="preserve"><value>草稿周中拜访的产品通过“应用产品”管理。</value></data>
+  <data name="Err_planned_visit_extra_products_closed" xml:space="preserve"><value>此拜访的产品已无法更改。</value></data>
+  <data name="Err_planned_visit_extra_products_locked_in_progress" xml:space="preserve"><value>拜访进行中：已添加的产品不能移除，也不能更改其角色或顺序。</value></data>
+  <data name="Err_planned_visit_extra_products_in_plan" xml:space="preserve"><value>该产品已在拜访计划中。</value></data>
+  <data name="Err_planned_visit_extra_products_too_many" xml:space="preserve"><value>每次拜访最多可添加 5 个额外产品。</value></data>
+  <data name="Err_planned_visit_extra_products_duplicate" xml:space="preserve"><value>同一产品不能添加两次。</value></data>
+  <data name="Err_planned_visit_concurrency_conflict" xml:space="preserve"><value>拜访已在此期间更改，请刷新页面后重试。</value></data>
+  <data name="Err_planned_visit_products_too_many" xml:space="preserve"><value>计划外拜访最多可添加 5 个产品。</value></data>
+  <data name="NoInstitution" xml:space="preserve"><value>无机构信息</value></data>
+  <data name="UnpAccountPick" xml:space="preserve"><value>请选择机构</value></data>
+  <data name="UnpAccountNone" xml:space="preserve"><value>该医生没有登记的机构，拜访将不带机构创建。</value></data>
+  <data name="XpHintFull" xml:space="preserve"><value>计划产品已锁定。您可以添加、移除额外产品并更改其角色。</value></data>
+  <data name="XpHintAppend" xml:space="preserve"><value>拜访进行中：只能添加新产品，已添加的产品不能移除。</value></data>
+  <data name="XpSaved" xml:space="preserve"><value>产品已保存。</value></data>
+  <data name="UnpAccountLabel" xml:space="preserve"><value>机构</value></data>
+  <data name="UnpProductsLabel" xml:space="preserve"><value>产品（可选）</value></data>
+  <data name="EditProducts" xml:space="preserve"><value>编辑产品</value></data>
+  <data name="XpEditTitle" xml:space="preserve"><value>拜访产品</value></data>
 </root>

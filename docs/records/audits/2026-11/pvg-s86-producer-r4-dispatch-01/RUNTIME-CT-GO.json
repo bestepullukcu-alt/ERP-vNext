@@ -1,0 +1,29 @@
+{
+  "utc": "2026-11-26T12:36:01.957818+00:00",
+  "kind": "Root separate bounded synthetic measurement GO, not operational runtime or publication",
+  "P": "edb7fc2cb3e9338e5f5e4d708249e9a3c4368a66",
+  "producer_sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+  "M": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+  "tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+  "inputs_sha256": "b44cac1073b6e1af9c302883a4692c49a40ad1ac67e86566294c337a50f22ec8",
+  "instruction_sha256": "09fc68517ef1b470b5d5603f6baf4c6b7d792647e500fb9edcb5d22be1455f08",
+  "runtime_review_sha256": "720fb5438e745f7459a2d52bdeae3bc2a70b9f020d482e663748a731e7f1acaa",
+  "runtime_operator_sha256": "bbc7f05ae04aebe773364110dcfbbd103eed4b32d5c872a5d416b3cbd3d7b9a2",
+  "source_preflight_sha256": "d7bdb8eb2e0810639542ff6b1da5531187cdfaafe9dc90516caefac515bbd0ac",
+  "native_preflight_sha256": "1e283d7b33d9686b019a98a8f7adc327bee8478758314dd13c160982bfd6d3cc",
+  "bounded_measurement_authorized": true,
+  "only_one_new_Collect_attempt": true,
+  "Root_read_full_runtime_review_and_write_semantics": true,
+  "large_proof_read_limit": "whole-file hash and JSON bindings; not all duplicate proof fields visibly read",
+  "six_current_P_actual_RED_meaning_adopted": true,
+  "source_or_producer_changes_authorized": false,
+  "operational_runtime_authorized": false,
+  "publication_authorized": false,
+  "ACCEPTED_or_WPDone": false,
+  "first_failure_preserve_and_no_retry_same_out_private": true,
+  "parent_ACL_protection_flags": [
+    false,
+    false
+  ],
+  "no_OS_network_block_or_continuous_port_absence_claim": true
+}

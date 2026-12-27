@@ -20,6 +20,10 @@
  *   missing(body, ctx, extra)             the server's completeness rules + the total rule + the amendment reason
  *   missingDoctor(body, ctx, need)        the doctor part (products, doctor level, off-label)
  *   steps(kind, body, names)              the wizard steps (general → products → safety → doctor → summary)
+ *   addProductAt(step, sections)          WP-VW-W4-FIX-e — "+ unplanned product presented": under the LAST product step;
+ *                                         with no product step at all, at the end of the General step
+ *   sectionTag(section)                   WP-VW-W4-FIX-e — 'extra' (the rep's extra product: never advances the journey),
+ *                                         'unplanned' (added in the report) or null (a plan product)
  *   stepOf(missingRow, kind)              the step a missing answer jumps to
  *   missingByStep(rows, kind)             { stepKey: count }
  *   editWindow(submittedAt, nowMs)        the 60-minute free correction ({ open, minutesLeft })
@@ -285,7 +289,7 @@
         if (kind === 'pharmacy' && typeof api.pharmacySteps === 'function') { return api.pharmacySteps(body, names); } // WEB-b
         const out = [{ key: 'general' }];
         ((body && body.productSections) || []).forEach(s => out.push({
-            key: 'p:' + s.productId, productId: s.productId, unplanned: !!s.unplanned,
+            key: 'p:' + s.productId, productId: s.productId, unplanned: !!s.unplanned, extra: !!s.extra,
             name: (names && names[s.productId]) || null
         }));
         out.push({ key: 'safety' });
@@ -293,6 +297,17 @@
         out.push({ key: 'summary' });
         return out;
     };
+
+    /** WP-VW-W4-FIX-e (§NE 7) — the step that carries "+ unplanned product presented". */
+    const addProductAt = (step, sections) => {
+        const list = sections || [];
+        if (!step) { return false; }
+        if (!list.length) { return step.key === 'general'; }
+        return !!step.productId && step.productId === list[list.length - 1].productId;
+    };
+
+    /** WP-VW-W4-FIX-e — the tag over a product step (the server sets `extra` from the visit's frozen item). */
+    const sectionTag = section => (!section ? null : section.extra ? 'extra' : section.unplanned ? 'unplanned' : null);
 
     const stepOf = (row, kind) => {
         if (!row) { return 'summary'; }
@@ -473,7 +488,7 @@
         optionLabel, options, emptySection, bodyOf, contextOf,
         indicationTotal, doctorTotal, hasIndications, potentialAsked, storedPotential, totalRule, potentialClass, opportunity, preview,
         suggestionKey, suggestionText,
-        missing, missingDoctor, steps, stepOf, missingByStep, groupCounts,
+        missing, missingDoctor, steps, stepOf, missingByStep, groupCounts, addProductAt, sectionTag,
         editWindow, hoursLeft, minutesBetween,
         cycleAdvantage, advantageOf, toggleCompetitor, addProposal, libraryAnswers, gskuOptions,
         changesOf, requestBody, amendBody, errorText, fmt, pharmacyReportUrl

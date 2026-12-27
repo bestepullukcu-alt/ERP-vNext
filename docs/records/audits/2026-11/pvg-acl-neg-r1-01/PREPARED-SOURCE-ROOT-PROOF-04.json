@@ -1,0 +1,156 @@
+{
+  "utc": "2026-11-30T10:55:38.835742+00:00",
+  "Root_read_scope": "Whole02 observer/runner/parser previously read; whole03 main and unchanged remainder verified; complete04 delta2119B/manifest/handoff read, exact raw transform proves no additional executable changes. F5 commonexcept unconditional null is before all core/fallback; last verified fact stays timestamped history.",
+  "static_check_correction": "First raw-transform assertion assumed CRLF and stopped before proof write. Measured both Python files use LF, then compared exact LF bytes. No bundle code execution or change; no SDK/native/runtime retry.",
+  "members": [
+    {
+      "member": "run_matrix.py",
+      "bytes": 47909,
+      "sha256": "d97abd5d6cc67d153cf699b7c232e8298ffdfa520e23eab45555df4bc1c98bda",
+      "disk_equal": true
+    },
+    {
+      "member": "observe-case.ps1",
+      "bytes": 50957,
+      "sha256": "5ee3fcdcbc8ba82f579af93d0c7aec1eb7d32183c788b705531a874bbfbe06f3",
+      "disk_equal": true
+    },
+    {
+      "member": "portable_metadata.py",
+      "bytes": 13339,
+      "sha256": "f08ac450cd5986f44d67fe269b80e61104739d2a7cd7408767353dff8aa35634",
+      "disk_equal": true
+    },
+    {
+      "member": "INPUT-READ-MANIFEST-01.json",
+      "bytes": 73350,
+      "sha256": "c7698113f9d17e7f4b0ee607d9d484e9fd2b01365032c419df2103c540aed7e1",
+      "disk_equal": true
+    },
+    {
+      "member": "LINKED-EVIDENCE-READ-01.json",
+      "bytes": 188068,
+      "sha256": "85dcfdb0059ec9ec48ac6df461e7a9508e6088585aa4ab6ea381a809f04a3079",
+      "disk_equal": true
+    },
+    {
+      "member": "R1-PREPARATION-INPUTS-01.json",
+      "bytes": 60387,
+      "sha256": "cca69a194c2434bfaf4bcea2ae3be2d7fefc18f7447aa608be18c524a7530dea",
+      "disk_equal": true
+    },
+    {
+      "member": "SOURCE02-TO-R1-FULL-04.diff",
+      "bytes": 84584,
+      "sha256": "2f0a9a00700ef5ac6ed76528f05ad5c9d2555aab3bc08b1c1c2c400ea452ae4c",
+      "disk_equal": true
+    },
+    {
+      "member": "PREPARATION-03-TO-04-FULL.diff",
+      "bytes": 2119,
+      "sha256": "ac25e45b07fcf9d3ebcc8c0dcd994f76e206e90fb50cd55b14dbd9f884e3296b",
+      "disk_equal": true
+    },
+    {
+      "member": "R1-SOURCE-AST-IMPORTS-04.json",
+      "bytes": 24682,
+      "sha256": "5291b9e5d8d5be39f1f2d56b0312c6048043b161adefb662c4de6307043e9614",
+      "disk_equal": true
+    },
+    {
+      "member": "PREPARED-SOURCE-MANIFEST-R1-04.json",
+      "bytes": 16775,
+      "sha256": "9fd707bb4849b8ece24663a71bb2cf611abb2e2c799c0b03f658d8d07ca2f0cb",
+      "disk_equal": true
+    },
+    {
+      "member": "AUTHOR-HANDOFF-R1-PREPARATION-04.md",
+      "bytes": 1464,
+      "sha256": "5a90af04dc1f08d293f10e580caceee62c25e33bf83c6a3a05d1ceb1ddf7c648",
+      "disk_equal": true
+    },
+    {
+      "member": "FROZEN-R1-PREPARATION-SOURCE-03.zip",
+      "bytes": 622582,
+      "sha256": "0b7a60daa8cf32f30bd8323296a52c0c140b5eafcfffe53f5f30396fe2cba1b0",
+      "disk_equal": true
+    },
+    {
+      "member": "source02-originals/run_matrix.py",
+      "bytes": 36680,
+      "sha256": "bfcb031eaf55017868ea189fcb0403b777e785eda623234eea6b8b64d613acb3",
+      "disk_equal": true
+    },
+    {
+      "member": "source02-originals/observe-case.ps1",
+      "bytes": 24536,
+      "sha256": "8e4ad1c462db9b67d37ea5baf324dc33aa64b60475b90719837b6f84e9b17d91",
+      "disk_equal": true
+    },
+    {
+      "member": "source02-originals/portable_metadata.py",
+      "bytes": 13339,
+      "sha256": "f08ac450cd5986f44d67fe269b80e61104739d2a7cd7408767353dff8aa35634",
+      "disk_equal": true
+    },
+    {
+      "member": "preparation-recovery-20261130T101703288225Z/RECOVERY-MANIFEST.json",
+      "bytes": 1342,
+      "sha256": "3e72d8b81296aa4c6671dd381f86708c89624b71c8b92eec66486be27c887a70",
+      "disk_equal": true
+    },
+    {
+      "member": "preparation-recovery-20261130T101703288225Z/INTERRUPTED-SOURCE-RAW.zip",
+      "bytes": 60118,
+      "sha256": "cb4e6d8ed70282c5b91344e4d22ae7fb6778424fbc6223ef334ec7c9491fc876",
+      "disk_equal": true
+    },
+    {
+      "member": "review-inputs/PREPARED-SOURCE-APPRAISAL-03.md",
+      "bytes": 3045,
+      "sha256": "8223655b02f8e06d34962bf3ced232e26010592e54f636dec4df0764e3a3db50",
+      "disk_equal": true
+    },
+    {
+      "member": "review-inputs/PREPARED-SOURCE-REVIEW-03.md",
+      "bytes": 9912,
+      "sha256": "a30fb7307324d2591d36d8a44377abc2daf61e620e2321c0c9c9497f97ccea19",
+      "disk_equal": true
+    },
+    {
+      "member": "review-inputs/PREPARED-SOURCE-REVIEW-03.proof.json",
+      "bytes": 23832,
+      "sha256": "bb9e89b8f6b5cec892d60afd4a4d1d6701cb64297b1f0b0a7b15f9740fc44c2f",
+      "disk_equal": true
+    },
+    {
+      "member": "review-inputs/PREPARED-SOURCE-ROOT-PROOF-03.json",
+      "bytes": 5477,
+      "sha256": "5c8df5a357f89c2a0f19f912f7615722c9b52d5744268e4380809748ae9f0d32",
+      "disk_equal": true
+    }
+  ],
+  "zip_sha256": "7a6ec1a95d8eb3e80c9587ed561be07bc5021e53d3d51912ec74257413107029",
+  "diffs": [
+    {
+      "name": "SOURCE02-TO-R1-FULL-04.diff",
+      "bytes": 84584,
+      "sha256": "2f0a9a00700ef5ac6ed76528f05ad5c9d2555aab3bc08b1c1c2c400ea452ae4c",
+      "regenerated_equal": true
+    },
+    {
+      "name": "PREPARATION-03-TO-04-FULL.diff",
+      "bytes": 2119,
+      "sha256": "ac25e45b07fcf9d3ebcc8c0dcd994f76e206e90fb50cd55b14dbd9f884e3296b",
+      "regenerated_equal": true
+    }
+  ],
+  "exact_three_executable_edits_only": true,
+  "three_input_JSONs_unchanged": true,
+  "parser_unchanged": true,
+  "AST_only_main_changed": true,
+  "runtime_and_all8private_outputs_absent": true,
+  "source_closure": false,
+  "pending": "Independent full04 review and Root appraisal before separate phase GO",
+  "runtime": false
+}

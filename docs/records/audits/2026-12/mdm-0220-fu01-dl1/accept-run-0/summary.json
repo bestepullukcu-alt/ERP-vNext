@@ -1,0 +1,872 @@
+{
+ "betik": "execution/domains/master-data-management/work-packs/scripts/mdm_0220_fu01_dl1_accept.py",
+ "betik_sha256": "07cbe128e94d1f412b19f99e0807c8e2d759f79d896c5492b5ac4d896e9379db",
+ "talimat": "execution/domains/master-data-management/work-packs/prompts/MDM-0220-FU01-DL1-v1.4.md",
+ "talimat_sürümü": "MDM-0220-FU01-DL1-P v1.4",
+ "paket": "execution/domains/master-data-management/module-packs/MOD-0220-FU01-legal-entity-short-code-lock.md",
+ "paket_sha256": "4688fe91d56a9997909cac0f9fe7fe6cdd7f2269d003de462129f5b8d0f5bb05",
+ "out_dir": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0",
+ "base": "4a5c49a5782ee2424741c608ffc245534655018f",
+ "taban": "4a5c49a5782ee2424741c608ffc245534655018f",
+ "çıkış": 2,
+ "sonuç": "DURUR — çapa yok: sabotaj S01, işaret FU01-S01 src altında 0 kez (tam 1 olmalı) (+19 daha; anchors.json)",
+ "yük": [
+  {
+   "adım": "taban app",
+   "yük_1dk": 9.9
+  },
+  {
+   "adım": "taban api",
+   "yük_1dk": 8.6
+  },
+  {
+   "adım": "taban arch",
+   "yük_1dk": 5.44
+  }
+ ],
+ "temiz_ağaç": true,
+ "adımlar": {
+  "kapsam": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/diff-scope.json",
+  "kaynak": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/source-checks.json",
+  "süzgeç": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/filter.json",
+  "taban": {
+   "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json",
+   "yeşil": {
+    "app": false,
+    "api": false,
+    "arch": true
+   }
+  },
+  "çapa_ön_denetimi": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/anchors.json",
+  "sabotaj": null,
+  "son": null,
+  "known_failures": null,
+  "tam_süit": null,
+  "derleme": null,
+  "mongod": {
+   "önce": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/mongod-before.txt",
+   "sonra": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/mongod-after.txt"
+  }
+ },
+ "ac": {
+  "AC-1": {
+   "ölçüt": "etkin / askı / arşiv, rezervasyonlu ve rezervasyonsuz kilitli şirkette kod değişikliği 409 LOCKED; aynı kodla öbür alanlar 204; S01 / S02 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Code_change_in_a_locked_company_is_409_locked",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Other_fields_of_a_locked_company_stay_editable",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.trx",
+     "test": "LegalEntityShortCodeLockHttpTests.Locked_code_change_is_409_locked_over_http",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Code_change_in_a_locked_company_is_409_locked",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Other_fields_of_a_locked_company_stay_editable",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-api.trx",
+     "test": "LegalEntityShortCodeLockHttpTests.Locked_code_change_is_409_locked_over_http",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S01, S02].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S01-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockMongoTests.Code_change_in_a_locked_company_is_409_locked"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S01-api.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockHttpTests.Locked_code_change_is_409_locked_over_http"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S02-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockMongoTests.Code_change_in_a_locked_company_is_409_locked"
+    }
+   ]
+  },
+  "AC-2": {
+   "ölçüt": "taslak / kalıp dışı kodda kod değişikliği 204; taslakta kalıba uydurma rezervasyon yazmaz; Active / Suspended / Archived'de kalıba uydurma 204 + Source = Update",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Draft_or_off_pattern_company_code_change_is_204",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Draft_pattern_fix_writes_no_reservation",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Pattern_fix_in_lockable_status_reserves_with_source_update",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Draft_or_off_pattern_company_code_change_is_204",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Draft_pattern_fix_writes_no_reservation",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Pattern_fix_in_lockable_status_reserves_with_source_update",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    }
+   ]
+  },
+  "AC-3": {
+   "ölçüt": "etkinleştirme aynı işlemde Source = Activation; işlem içi hata kancasıyla iki koleksiyon değişmez; S03 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Activation_reserves_the_code_in_the_same_transaction",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Activation_failure_inside_the_transaction_changes_neither_collection",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Activation_reserves_the_code_in_the_same_transaction",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Activation_failure_inside_the_transaction_changes_neither_collection",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S03].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S03-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockMongoTests.Activation_failure_inside_the_transaction_changes_neither_collection"
+    }
+   ]
+  },
+  "AC-4": {
+   "ölçüt": "silinmiş kilitli şirketin koduyla oluşturma / güncelleme 409 RESERVED; rezervasyon kalır; S04 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Create_with_the_code_of_a_deleted_locked_company_is_409_reserved",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Update_to_the_code_of_a_deleted_locked_company_is_409_reserved",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.trx",
+     "test": "LegalEntityShortCodeLockHttpTests.Reserved_code_is_409_reserved_over_http",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Create_with_the_code_of_a_deleted_locked_company_is_409_reserved",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Update_to_the_code_of_a_deleted_locked_company_is_409_reserved",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-api.trx",
+     "test": "LegalEntityShortCodeLockHttpTests.Reserved_code_is_409_reserved_over_http",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S04].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S04-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockMongoTests.Create_with_the_code_of_a_deleted_locked_company_is_409_reserved"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S04-api.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockHttpTests.Reserved_code_is_409_reserved_over_http"
+    }
+   ]
+  },
+  "AC-5": {
+   "ölçüt": "ikinci kiracıda aynı kod etkinleşir ve kendi rezervasyonunu yazar; başka kiracının şirketi 404; S05 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.trx",
+     "test": "LegalEntityShortCodeLockHttpTests.Same_code_in_a_second_tenant_activates_and_reserves",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.trx",
+     "test": "LegalEntityShortCodeLockHttpTests.Other_tenant_company_is_404_for_update_and_activation",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-api.trx",
+     "test": "LegalEntityShortCodeLockHttpTests.Same_code_in_a_second_tenant_activates_and_reserves",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-api.trx",
+     "test": "LegalEntityShortCodeLockHttpTests.Other_tenant_company_is_404_for_update_and_activation",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S05].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S05-api.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockHttpTests.Same_code_in_a_second_tenant_activates_and_reserves"
+    }
+   ]
+  },
+  "AC-6": {
+   "ölçüt": "eşzamanlı etkinleştirme + kod değişikliği tek kazanan, kodlar aynı; kodu değiştirmeyen güncellemeden sonra etkinleştirme 409; aynı koda iki rezervasyonda tek kazanan; S06 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Concurrent_activation_and_code_change_leave_one_winner_with_matching_codes",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Activation_after_a_code_preserving_update_is_409_and_state_unchanged",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Two_companies_reserving_one_code_concurrently_leave_one_winner",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Concurrent_activation_and_code_change_leave_one_winner_with_matching_codes",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Activation_after_a_code_preserving_update_is_409_and_state_unchanged",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Two_companies_reserving_one_code_concurrently_leave_one_winner",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S06].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S06-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockMongoTests.Activation_after_a_code_preserving_update_is_409_and_state_unchanged"
+    }
+   ]
+  },
+  "AC-7": {
+   "ölçüt": "geri doldurma: yumuşak silinmiş dahil tek Backfill satırı; çakışanı atlar, raporlar, devam eder; uyuşmazlık sayısı; ikinci koşu değişiklik yok; açılış durmaz; MediatR + sistem aktörü; S07 / S18 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_reserves_every_eligible_company_including_soft_deleted",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_skips_and_reports_a_company_whose_code_another_company_holds_and_continues",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_counts_reservation_and_document_code_mismatches",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeBackfillTests.Second_backfill_run_changes_nothing",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_failure_does_not_stop_the_start",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_sends_one_command_per_company_through_mediator_with_the_system_actor",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_reserves_every_eligible_company_including_soft_deleted",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_skips_and_reports_a_company_whose_code_another_company_holds_and_continues",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_counts_reservation_and_document_code_mismatches",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeBackfillTests.Second_backfill_run_changes_nothing",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_failure_does_not_stop_the_start",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeBackfillTests.Backfill_sends_one_command_per_company_through_mediator_with_the_system_actor",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S07, S18].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S07-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeBackfillTests.Backfill_reserves_every_eligible_company_including_soft_deleted"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S18-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeBackfillTests.Backfill_skips_and_reports_a_company_whose_code_another_company_holds_and_continues"
+    }
+   ]
+  },
+  "AC-8": {
+   "ölçüt": "geri doldurma koşmadan P'yi sağlayan şirkette kod değişikliği 409 LOCKED; S08 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Without_backfill_an_eligible_company_is_locked",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Without_backfill_an_eligible_company_is_locked",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S08].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S08-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockMongoTests.Without_backfill_an_eligible_company_is_locked"
+    }
+   ]
+  },
+  "AC-9": {
+   "ölçüt": "dizin hazır değilken rezervasyon gerektiren yazım 503 STORE_UNAVAILABLE, iki koleksiyon değişmez, hazır olunca başarı; S09 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Reservation_write_is_503_until_indexes_are_ready",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Reservation_write_is_503_until_indexes_are_ready",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S09].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S09-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockMongoTests.Reservation_write_is_503_until_indexes_are_ready"
+    }
+   ]
+  },
+  "AC-10": {
+   "ölçüt": "anahtar kapalıyken mevcut tüzel kişi testleri değişmeden yeşil (taban ve son koşu, zorunlu sınıflar — MDM-0220-DL1 kapı sınıfları dahil; TAM SÜİT'te iki MdmService süiti; tests altında değişen yalnız InMemoryLegalEntityRepository.cs) ve rezervasyon yok; S10 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Switch_off_keeps_todays_behaviour_and_writes_no_reservation",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Switch_off_keeps_todays_behaviour_and_writes_no_reservation",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S10].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S10-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockMongoTests.Switch_off_keeps_todays_behaviour_and_writes_no_reservation"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json",
+     "satır": "projeler.app/api.zorunlu_sınıflar"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json",
+     "satır": "projeler.app/api.zorunlu_sınıflar"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/diff-scope.json",
+     "satır": "denetimler.tests_değişen_yalnız_inmemory"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/full-suite-summary.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "AC-11": {
+   "ölçüt": "6 işletme durumu × kalıp × 4 onay durumu: kilit sonucu gerçek ValidateLegalEntityReferenceHandler yanıtıyla aynı, onaydan bağımsız; S11 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeRuleTests.Pattern_accepts_only_two_to_five_ascii_capitals",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeRuleTests.Eligibility_follows_status_and_pattern",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeEligibilityContractTests.Lock_result_matches_the_real_lookup_validation_answer",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeRuleTests.Pattern_accepts_only_two_to_five_ascii_capitals",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeRuleTests.Eligibility_follows_status_and_pattern",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeEligibilityContractTests.Lock_result_matches_the_real_lookup_validation_answer",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S11].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S11-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeRuleTests.Pattern_accepts_only_two_to_five_ascii_capitals, LegalEntityShortCodeEligibilityContractTests.Lock_result_matches_the_real_lookup_validation_answer"
+    }
+   ]
+  },
+  "AC-12": {
+   "ölçüt": "her yazma ve ret yol b kaydı; retler kod biçiminde (LOCKED / RESERVED / DIVERGED / STORE_UNAVAILABLE — DIVERGED inceleme notu, paket §15 ve AC-20 ile uyumlu); geri doldurma sistem aktörlü; silinmiş kilitsiz şirketin koduyla oluşturma 409; S12A/B/C, S13 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Activation_refusal_is_recorded_with_its_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Create_refusal_is_recorded_with_its_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Update_refusal_is_recorded_with_its_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Lock_writes_are_recorded_as_short_code_locked",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Backfill_lock_is_recorded_with_the_system_actor",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.trx",
+     "test": "LegalEntityShortCodeLockHttpTests.Create_with_the_code_of_a_deleted_unlocked_company_is_409_not_500",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Activation_refusal_is_recorded_with_its_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Create_refusal_is_recorded_with_its_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Update_refusal_is_recorded_with_its_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Lock_writes_are_recorded_as_short_code_locked",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Backfill_lock_is_recorded_with_the_system_actor",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-api.trx",
+     "test": "LegalEntityShortCodeLockHttpTests.Create_with_the_code_of_a_deleted_unlocked_company_is_409_not_500",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S12A, S12B, S12C, S13].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S12A-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeAuditTests.Activation_refusal_is_recorded_with_its_code"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S12B-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeAuditTests.Create_refusal_is_recorded_with_its_code"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S12C-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeAuditTests.Update_refusal_is_recorded_with_its_code"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S13-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeAuditTests.Backfill_lock_is_recorded_with_the_system_actor"
+    }
+   ]
+  },
+  "AC-17": {
+   "ölçüt": "askı / arşiv yalnız durumu sürüm + kod koşullu yazar; yeni kod korunur; ApprovalStatus elementi değişmez (MDM-0220-DL1 §22.3.1 B.6); durum geçişinde UpdateAsync yok; S15 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Suspend_and_archive_write_status_only_and_keep_a_newer_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Suspend_and_archive_write_status_only_and_keep_a_newer_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S15].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S15-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockMongoTests.Suspend_and_archive_write_status_only_and_keep_a_newer_code"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/source-checks.json",
+     "satır": "denetimler.K1_AC17_bütün_belge_değiştirme_yok.geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/source-checks.json",
+     "satır": "denetimler.K3_dl1_çakışma.geçti"
+    }
+   ]
+  },
+  "AC-18": {
+   "ölçüt": "ayrışmış şirkette rezervasyon koduna dönüş ve üçüncü kod 409 DIVERGED; belge koduyla öbür alanlar 204; ayrışmamışta LOCKED; S16 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Diverged_company_refuses_every_code_change",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Diverged_company_accepts_other_fields_with_the_document_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Code_change_in_a_locked_company_is_409_locked",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Diverged_company_refuses_every_code_change",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Diverged_company_accepts_other_fields_with_the_document_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Code_change_in_a_locked_company_is_409_locked",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S16].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S16-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockMongoTests.Diverged_company_refuses_every_code_change"
+    }
+   ]
+  },
+  "AC-19": {
+   "ölçüt": "işlem içi çarpma iptal eder; aynı şirkete eşzamanlı iki kilit tek satır iki başarı; başka şirketin koduna çarpma 409 RESERVED; aynı şirketin farklı koduna çarpma 409 DIVERGED (inceleme notu); S17 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Reservation_collision_inside_the_transaction_changes_nothing",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Concurrent_lock_of_one_company_by_activation_and_backfill_gives_one_row_and_two_successes",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Collision_with_the_same_company_and_code_resolves_to_success",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Collision_with_another_company_code_is_409_reserved",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Collision_with_a_different_code_of_the_same_company_is_409_diverged",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Reservation_collision_inside_the_transaction_changes_nothing",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Concurrent_lock_of_one_company_by_activation_and_backfill_gives_one_row_and_two_successes",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Collision_with_the_same_company_and_code_resolves_to_success",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Collision_with_another_company_code_is_409_reserved",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Collision_with_a_different_code_of_the_same_company_is_409_diverged",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S17].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S17-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockMongoTests.Collision_with_the_same_company_and_code_resolves_to_success"
+    }
+   ]
+  },
+  "AC-20": {
+   "ölçüt": "farklı kodlu rezervasyon varken etkinleştirme ve kodu P'ye sokan güncelleme 409 DIVERGED, iki koleksiyon değişmez, ret kaydı kod biçiminde; S16B kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Activation_or_pattern_fix_with_a_different_code_reservation_is_409_diverged",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Activation_refusal_is_recorded_with_its_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Update_refusal_is_recorded_with_its_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeLockMongoTests.Activation_or_pattern_fix_with_a_different_code_reservation_is_409_diverged",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Activation_refusal_is_recorded_with_its_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-app.trx",
+     "test": "LegalEntityShortCodeAuditTests.Update_refusal_is_recorded_with_its_code",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "sabotajlar[S16B].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-S16B-app.trx",
+     "test": "outcome=Failed: LegalEntityShortCodeLockMongoTests.Activation_or_pattern_fix_with_a_different_code_reservation_is_409_diverged"
+    }
+   ]
+  },
+  "AC-15": {
+   "ölçüt": "DL-1 kısmı: §18 sabotajlarının DL-1'e düşen 20'si adlı testte kırmızı, geri alınca yeşil (son koşu); koşu sonunda --out-dir dışında değişiklik yok",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/sabotage-summary.json",
+     "satır": "hepsi_tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json",
+     "satır": "yeşil"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/summary.json",
+     "satır": "kapılar.TEMİZ"
+    }
+   ]
+  },
+  "§16-ayrıntı": {
+   "ölçüt": "AC değil (paket §3 / §16): ayrıntı yanıtında shortCodeLocked / shortCodeLockedAt; anahtar kapalıyken false",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.trx",
+     "test": "LegalEntityShortCodeLockHttpTests.Detail_answer_carries_the_short_code_lock_fields",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-api.trx",
+     "test": "LegalEntityShortCodeLockHttpTests.Detail_answer_carries_the_short_code_lock_fields",
+     "özet": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-final-summary.json"
+    }
+   ]
+  }
+ },
+ "kapılar": {
+  "KAPSAM": {
+   "ölçüt": "--base (Expected HEAD) HEAD'in atası ve farklı; aralıkta birleştirme yok, src commit'leri işçinin; DL-1 (kapı dahil yedi dosya) tabanda ve değişmedi, kapı özniteliği tabanda ve HEAD'de tam bir kez; yalnız İzinli yollar (kanıt yalnız accept-run-<n>); tests'te değişen yalnız InMemory, eklenen yalnız altı dosya; betik blob'u aynı; paket 4688fe91 onaylı",
+   "sonuç": "kaldı",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/diff-scope.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "KAYNAK": {
+   "ölçüt": "K1…K5 (AC-17 yazım yolu, anahtar tek özellik, DL-1 çakışması — silinen DL-1 satırı yok ve Program.cs'te kapı çağrısı < bakım koşullu FU01 çağrısı < UseSwagger, yazıcı listesi, anahtar kapalı)",
+   "sonuç": "kaldı",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/source-checks.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "ARCH_KNOWN_FAILURES": {
+   "ölçüt": "known_failures check mdm-app / mdm-api / TenantArchitecture.ArchitectureTests (AuditTrailStandardTests) çıkış 0; Api derlemesi çıkış 0",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/build-api.log",
+     "satır": "çıkış"
+    }
+   ]
+  },
+  "TAM_SÜİT": {
+   "ölçüt": "Platform API Release derlemesi çıkış 0; Diten.MdmService.Application.Tests ve Diten.MdmService.Api.Tests süzgeçsiz -c Release: çıkış 0, Failed 0, toplam ≥ accept-run-2 (3114 / 1274), atlama yalnız ALLOWED_SKIPS (ad + neden kodu), FU01 adlı testleri ve FULL_MUST (Bl598 iki test, DL-1 First_answer_after_start_is_approved) Passed; known_failures check 0",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/full-suite-summary.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "TEMİZ": {
+   "ölçüt": "koşu sonunda git status yalnız --out-dir altını gösterir",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/summary.json",
+     "satır": "temiz_ağaç"
+    }
+   ]
+  }
+ },
+ "koşmayan": {
+  "AC-13, AC-14, AC-16, sabotaj (14)": "DL-2 — bu dilimde yok",
+  "MDM-0220-DL1 hazırlık kapısı kapalıyken FU01 uçları": "DL-1'in AC-T7'si ölçer (503 PENDING, FU01 kodlarından önce); FU01 testleri açık kapıyla koşar"
+ },
+ "sınır": "Kayıt yalnız bu koşuda bu sonuçların alındığını gösterir; sabotajın ölçütü ölçtüğünü ya da işaretlerin talimatın tarif ettiği korumada durduğunu kanıtlamaz (bağımsız inceleme anchors.json'u okur)."
+}

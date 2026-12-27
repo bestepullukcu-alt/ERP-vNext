@@ -1,4 +1,5 @@
 using Diten.Platform.Application.Common;
+using Diten.Platform.Application.Features.TenantOrganization;
 using Diten.Platform.Application.Features.TenantOrganization.Services;
 using Diten.Platform.Common.Authorization;
 using Diten.Platform.Domain.Entities.Organization;
@@ -17,7 +18,7 @@ namespace Diten.Platform.Application.Authorization;
 /// <see cref="EntitlementDataScopeKind.LegalEntity"/> (read-only MOD-0220 reference already stored on the Org Unit).
 ///
 /// Role (action permission) and data scope (accessible rows) stay orthogonal: this resolver never produces an
-/// allow/deny decision and never reads or infers permissions from Position. It is fail-closed — no/expired/invalid
+/// allow/deny decision and never reads or infers permissions from Position. It is fail-closed — no/expired/cancelled/invalid
 /// Position Assignment yields no scope (zero rows for an opted-in module), and missing/archived nodes are skipped.
 /// The FU10a contract signature is consumed unchanged; the FU12 once-per-request + memoized + fail-safe call shape
 /// is preserved (FU12 swallows any exception thrown here and keeps the org fields empty).
@@ -63,14 +64,13 @@ public sealed class OrgDataScopeResolver : IDataScopeResolver
 
         var now = DateTimeOffset.UtcNow;
 
-        // Active, effective-dated assignments for this user: interval is [EffectiveFrom, EffectiveTo).
+        // Active assignments for this user, by MOD-0288's own rule: not cancelled, interval [EffectiveFrom, EffectiveTo).
         // Repository reads are already tenant-scoped + non-deleted; tenantId is re-checked as defense in depth.
         var allAssignments = await positionAssignments.GetAllAsync(cancellationToken);
         var activePositionIds = allAssignments
             .Where(a => a.TenantId == tenantId
                 && a.UserId == userId
-                && a.EffectiveFrom <= now
-                && (a.EffectiveTo == null || a.EffectiveTo > now))
+                && TenantOrganizationMapper.IsActiveNow(a, now))
             .Select(a => a.PositionId)
             .Distinct()
             .ToList();

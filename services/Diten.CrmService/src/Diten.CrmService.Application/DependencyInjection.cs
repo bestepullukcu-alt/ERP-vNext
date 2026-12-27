@@ -94,6 +94,8 @@ public static class DependencyInjection
         // persists nothing and only READS the already-registered strategy / journey / segment / content-linkage seams
         // plus the CycleCapacity repo, then delegates the arithmetic to the pure FU06B ActivityTimeBudgetCalculator.
         services.AddScoped<Features.VisitContentSequence.VisitContentSequenceResolver>();
+        // WP-VW-W4-FIX-e — a visit's EXTRA products (unplanned create + the extra-products command) through that resolver.
+        services.AddScoped<Features.PlannedVisit.ExtraProducts.PlannedVisitExtraProductResolver>();
         // WP-SB-3b — the resolver v2's extra READ seam: journey progress, knowledge paths, contact specialty, audience.
         services.AddScoped<Features.VisitContentSequence.IVisitContentSourceReader,
             Features.VisitContentSequence.VisitContentSourceReader>();
@@ -145,6 +147,7 @@ public static class DependencyInjection
         services.AddScoped<Features.DoctorInsights.TeamScopeResolver>();
         services.AddScoped<Features.VisitEvidenceFlags.VisitEvidenceFlagScopeResolver>(); // WP-VW-W3E (BE-b)
         services.AddScoped<Features.DoctorInsights.DoctorInsightsVisibility>();
+        services.AddScoped<Features.Account.Visibility.IAccountVisibility, Features.Account.Visibility.AccountVisibility>(); // MOD-0149-FU02
         services.AddScoped<Features.DoctorInsights.ProductIndicationProfileReader>();
         services.AddScoped<Features.DoctorInsights.DoctorInsightsRecorder>();
         services.AddScoped<Features.DoctorInsights.IDoctorInsightsRecorder>(sp => sp.GetRequiredService<Features.DoctorInsights.DoctorInsightsRecorder>());

@@ -1,0 +1,139 @@
+{
+  "status": "metadata validation passed; independent semantic document reports remain separate",
+  "source": "6c60d1648c8fee4038f39bff1b5288fa46702d97",
+  "exact_external_copies_checked": 14,
+  "source_pins_preintegration": 65,
+  "source_pin_mismatches": 0,
+  "markdown_links_checked": 25,
+  "markdown_links": [
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0231-FIELD-MAPPING.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0231-DL1-PREPARATION.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0231-BOUNDARY-BASELINE.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0231-NEXT-DECISIONS.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0231-CONSUMER-REUSE.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0232-TEST-MATRIX.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0232-DL2-PREPARATION.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0232-CASE-CATALOG.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0232-PREPARATION-DOR.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0232-TEST-SHAPE.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../../../records/audits/2026-12/pvg-next-preparation-13/REPORT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../../../records/audits/2026-12/pvg-next-preparation-14/REPORT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../../../records/audits/2026-12/pvg-next-preparation-15/REPORT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../../../records/audits/2026-12/pvg-next-preparation-17/REPORT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "target": "../pvg-next-preparation-2026-12-22/MOD-0231-FIELD-MAPPING.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "target": "../pvg-next-preparation-2026-12-22/MOD-0231-DL1-PREPARATION.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "target": "../pvg-next-preparation-2026-12-22/MOD-0231-BOUNDARY-BASELINE.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "target": "../pvg-next-preparation-2026-12-22/MOD-0231-NEXT-DECISIONS.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "target": "../pvg-next-preparation-2026-12-22/MOD-0231-CONSUMER-REUSE.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "target": "../pvg-next-preparation-2026-12-22/MOD-0232-CASE-CATALOG.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "target": "../pvg-next-preparation-2026-12-22/MOD-0232-TEST-SHAPE.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "target": "../pvg-next-preparation-2026-12-22/MOD-0232-TEST-MATRIX.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "target": "../pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md"
+    }
+  ],
+  "staged_paths_before_this_check": [
+    "docs/records/audits/2026-12/pvg-next-preparation-17/FILE-MAP.json",
+    "docs/records/audits/2026-12/pvg-next-preparation-17/REPORT.md",
+    "docs/records/audits/2026-12/pvg-next-preparation-17/ROOT-SOURCE-INTEGRITY.json",
+    "docs/records/audits/2026-12/pvg-next-preparation-17/mod0231/author/MOD-0231-DL1-PROMPT-DRAFT.md",
+    "docs/records/audits/2026-12/pvg-next-preparation-17/mod0231/author/REPORT.md",
+    "docs/records/audits/2026-12/pvg-next-preparation-17/mod0231/author/SOURCE-PINS.json",
+    "docs/records/audits/2026-12/pvg-next-preparation-17/mod0232/author/MOD-0232-DL2-PROMPT-DRAFT.md",
+    "docs/records/audits/2026-12/pvg-next-preparation-17/mod0232/author/REPORT.md",
+    "docs/records/audits/2026-12/pvg-next-preparation-17/mod0232/author/SOURCE-PINS.json",
+    "docs/records/reviews/MOD-0231/2026-12-22-preparation-17-01/FINDINGS.json",
+    "docs/records/reviews/MOD-0231/2026-12-22-preparation-17-01/REPORT.md",
+    "docs/records/reviews/MOD-0232/2026-12-22-preparation-17-01/FINDINGS.json",
+    "docs/records/reviews/MOD-0232/2026-12-22-preparation-17-01/REPORT.md",
+    "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+    "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+    "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+    "execution/domains/pharmacovigilance/work-packs/CT-TRACKING.md"
+  ],
+  "staged_diff_sha256_before_this_check": "8d7e6b21aba56af6ccb94c68e52a0720a6de5f8ba0def1c8fac5ad2b7a9cc538",
+  "staged_diff_bytes_before_this_check": 179131,
+  "staged_full_content_check": "Every staged file matched its expected live LF bytes; all mapped artifacts match frozen exact source bytes. Root read both complete author briefs/reports and raw reviews, own report, tracked prose changes; machine pin entries were individually checked against Git source.",
+  "whitespace_exit": 0,
+  "whitespace_note": "Current preparation commit only; prior generated discovery whitespace intentionally retained outside this staged range.",
+  "product_test_checker_runtime_execution": 0,
+  "pack_domain_queue_approval_ledger_writes": 0,
+  "git_worker_worktrees_created": 0,
+  "push": false,
+  "pr_merge": false
+}

@@ -1,0 +1,36 @@
+# PVG — tüketici ve test imzası hazırlığının kapanışı
+
+2026-12-22, Asia/Baku. Bu kayıt iki belge hazırlığını kapatır; ürün/WP/Module Done veya çalışma ortamı kabulü vermez. Tür: Belge; CT tarafından yeni ürün/test/checker kodu yazımı 0. İstenen profil inherited Codex, fiilî model/effort unknown/unmeasured. Teknik yazarlar ve inceleyenler ayrı oturumlardır; Root yönetim, kaynak doğrulama ve paketlemeyi yaptı.
+
+## Bu tur gerçekleşen yayın ve main uyumu
+
+Kullanıcının istediği exact bc265624e9b554fe3e6169cee5a8269a6d1c5a34, 12:43:35 UTC'de yalnız origin:refs/heads/chore/ct/pvg-ct-01 hedefine normal push edildi. Uzak SHA eşliği doğrulandı; main önce/sonra 9b106218ba07e772fb16e1fa325435f31a4da1ab idi. PR568 draft/open/merged=false ölçüldü. Receipt ve Root GO publication/ altındadır. Bağımsız güvenlik raporu 31 yeni blob/589078 bayt,32 yol/7339 uncapped ek satır ve139 eski ZIP/eşlik zincirini kapsar. Sekiz home-path ve aynı eski Git kimliklerine ait dört e-posta uyarısı gizlenmedi; yeni actionable credential engeli bulunmadı. Eski clock-UNRESOLVED ile ayrı Root non-actionable hükmü korunur; evrensel gizlilik PASS veya K08 seal yoktur.
+
+Main daha önce de4e93f3b'den ilerlemişti. Sadece yerel CT dalında 45119ae87000a90b148a262a278c4397ee8a2f86 merge commit'i oluşturuldu; parents bc265624e ve9b106218b. AGENTS/kart/SOP/PVG domain/iki pack/kuyruk olmak üzere yedi kaynak byte-aynı, review ledger'ın her iki parent'taki tüm satırları korunmuş olarak ölçüldü. İçe alınan diğer domain/kural/ürün değişiklikleri main'in mevcut işidir; CT'nin kapsam dışı yeni düzeltmesi değildir. GitHub'daki bc başı daha sonra mergeable=false/dirty olarak doğrulandı; yerel birleştirme henüz yayımlanmamıştı. Bu kayıt hazırlanırken güncel fetch main'i yine9b106218b gösterdi.
+
+Kullanıcı daha sonra Ali'nin yönlendirmesini iletti: hazırlık bitince güncel main ile uyum/çakışma çözümü yayımlansın, PR taslaktan çıkarılıp incelemeye hazır bildirilsin; PR merge yok. Bu raporun yazıldığı anda son yayın/ready adımı henüz gerçekleşmemiştir; sonuç yalnız sonraki exact-head push/PR API makbuzlarıyla bildirilecektir. Önceki EA40/40 sonucu yeni bc veya sonraki başın CI sonucu sayılmaz; bc üzerinde gözlenen0 check başarı iddiası değildir. Manuel Auth retry yapılmadı.
+
+## İki hazırlık ve bağımsız sonuç
+
+Teknik kaynak S=bbe6e116ed6d10396d645bd7e748e395e1d57aa2; ExpectedHEAD veya yürütme izni değildir. Önce normal keşif iki sorguda gerçek exit3, bütünlük kontrolü exit0 verdi; dört keşif kaydı bu commit'te tutuldu. Tüm bulgular discovery/DISPOSITION.md'de mevcut MOD-0231/0232 parent devamı olarak gerekçelendirildi; hr-case-management HCM fuzzy eşleşmesi PVG rotası sayılmadı. 695 ref kimliği sayıldı; tümünün semantik denetimi iddia edilmedi. Ham fetch mtime/tarih farkı ve görünmeyen kaynaklar açıkça korundu. Yeni MOD/FU/WP/AC/READY kimliği yoktur.
+
+| Modül | Kapsam cümlesi | Kanıt seviyesi | Kanıtın yeri | Karar | Tamamlanma | Sıradaki tek eksik |
+|---|---|---|---|---|---|---|
+| MOD-0231 | Mevcut create tüketicisinin üç CaseReference alanı ve ayrı CaseGuard girdisi üretici summary/result ile statik karşılaştırıldı. | E1 | SOURCE-PINS.json'da her yol@S; mod0231/ ve records/reviews/MOD-0231 altındaki ham incelemeler | Belge incelemesi UYGUN; ürün kararı yok | yok | AT + MOD-0234 exact token/lifecycle/approval/CaseGuard otoritesini karara bağlar. |
+| MOD-0232 | Mevcut81 plan hücresinin typed test imza/provider/fixture'larına gelecek yerleşimi karşılaştırıldı. | E1 | SOURCE-PINS.json'da her yol@S; mod0232/ ve records/reviews/MOD-0232 altındaki ham incelemeler | Belge incelemesi UYGUN; ürün kararı yok | yok | Gelecek test-only dilim için normal sürüm onayı ve kayıtlı yürütme kapıları gerekir. |
+
+MOD-0231 yazarı /root/pvg_next_scope_inspection_15; ayrı geçmişsiz inceleyen /root/pvg_mod0231_consumer_review_15. İlk exact sonuç KOŞULLU/açıkLOW1, semantik engel0: iki PR:15 atfı16'ya, PV:96–109 aralığı111'e düzeltildi. MOD-0232 yazarı /root/pvg_mod0232_test_shape_prep_15; ayrı geçmişsiz inceleyen /root/pvg_mod0232_test_shape_review_15. İlk exact sonuç UYGUN/açıkLOW1, engel0: T2:363–440 atfı359–412'ye düzeltildi. Root her iki F-1'i gerçek numaralı kaynaktan kabul etti, itiraz0; yazarlara tek dar ardıl yaptırdı. İlk ham raporlar korunur. Ardılları aynı bağımsız inceleyenler exact baytları yeniden okuyup UYGUN/açık0 kapattı. Bu formal/HIGH pack review, insan pack onayı, consumer kabulü veya kod GO değildir.
+
+Root45 pin girdisini (24+21) commit:path/blob/rawSHA/bayt/mantıksal satır ve canlı dosyanın LF eşliğiyle doğruladı: uyuşmazlık0. Tam hash kapsamı bütün kaynakların semantik tam denetimi değildir. Kaynak manifestleri iki revizyonda byte-aynıdır; yalnız istenen atıflar değişti. Author REPORT'ları özgün metinleri aynı byte öneki olarak korur, yeni revizyon ekini ayrı belirtir. Özgün iki ana belge original/ altında, ilk ve ardıl ham incelemeler records/reviews altında saklanır. FILE-MAP dış frozen girdinin gerçek repo yolunu ve exact SHA/baytını bağlar; bu tur metin dönüşümü yoktur.
+
+## Root'un benimsediği sonuç ve sınırlar
+
+Case Processing'in beş alanlı summary/result'u consumer create tarafından doğrudan alınmıyor. Consumer iki reference stringi, ayrı approval bool'u ve bağımsız caller CaseGuard kararını denetliyor; create'in sınırlı storage şekli case/lifecycle referanslarını tutmuyor. Yerel readiness/Accepted, yetkili approval veya downstream alındısı üretemez. Fixture sabit reference/true/Allow değerleri gerçek producer bağlantısı değildir. Sıfır yeni tip önerisi korunur; issuer, exposure/tenant provenance, lifecycle dönüşümü ve approval/CaseGuard kaynağı açık kararlardır.
+
+MedDRA81 hücre 1..81'i ayrık kapsar; mevcut create-only guard theory'si için typed varyant dispatch ve token theory'si için expectedAllowed/reason ilavesi yalnız future test içi önerilerdir. X/F sırası ve iki-owner U2 korunur. Hücre sayısı koşmuş test/PASS/coverage değildir. Kültür platform önkoşulu, xUnit discovery/serialization ve çalışma uygulanabilirliği ölçülmedi; private proposal baytları, klinik/lisans/dictionary, kalıcılık/atomiklik, gerçek RBAC/JWT/HTTP404 veya audit/trace teslimi iddia edilmez. Üretim mutation ayrı açık izin gerektirir.
+
+Bu tur teknik hazırlıkta build/test/restore/install/MSBuild, checker/scratch/mutation/runtime veya normal prompt/dispatch çalıştırılmadı. Ürün/test dosyası, pack/domain, kuyruk ve onay/inceleme ledger'ına CT yeni yazımı yoktur; main'den gelen iki ledger satırı ayrı kökenden korunur. Hazırlık yetkisi kod GO'ya çevrilmedi. Operasyon kapalı, MOD-0230 DL-5'in önceki FU03/ayrı kod izni koşulları değişmez; QA/QPPV/kişi/delege TBD'leri doldurulmadı. Auth hazırlık bağımlılığı değildir.
+
+Beş belge sorusu: ekip üretimi; gelecek tüketici/test şekli roadmap; tarihli rapor/pin/inceleme records; docs köküne yazım yok. Yeni işçi Git worktree'si oluşturulmadı; dış artifact yazarları çalıştı, Root aynı CT dalında paketledi. Bu yüzden silinecek veya birleştirilecek yeni işçi worktree yoktur. Donmuş kaynak/diğer işler kaldırılmadı. Ekranda bu tur yeni davranış yoktur.
+
+Sonraki adım mevcut tek PR'ın bu belge dalgası ve yerel main uyumuyla incelemeye açılmasıdır; ürün uygulamasını veya yeni bir hazırlık dalgasını kendiliğinden başlatan karar değildir. Dal yayın izni CT-BRANCH-PERMISSION.md içinde kayıtlıdır. PR/main merge hâlâ yetkisizdir.

@@ -1,0 +1,31 @@
+JSON.stringify(db.audit_events.find({ TenantId: UUID("f003d120-e4e4-4e4e-8e4e-00000000e4e4"), EntityType: "Fu03Dl2E4Sample", "Metadata.eventId": "95daaf1d-51d5-4f6d-8c5f-6244ef12adb0" }, { TenantId: 1, EntityType: 1, EntityId: 1, RequestType: 1, Operation: 1, Outcome: 1, ActorId: 1, ActorDisplayNameMasked: 1, OccurredAtUtc: 1, CorrelationId: 1, Category: 1, SourceService: 1, SourceModule: 1, "Metadata.failureReason": 1, "Metadata.eventId": 1 }).toArray(), null, 1)
+
+[
+ {
+  "_id": "9f3e073d-edb9-4d3a-8540-be2e893d5ea4",
+  "TenantId": "f003d120-e4e4-4e4e-8e4e-00000000e4e4",
+  "CorrelationId": "94f0f6cc-85f0-404b-80f5-05ce9055bf23",
+  "RequestType": "Fu03Dl2E4SampleFailingCommand",
+  "ActorId": "f003d120-e4e4-4e4e-8e4e-0000000ac701",
+  "ActorDisplayNameMasked": "F***)",
+  "Category": 12,
+  "EntityType": "Fu03Dl2E4Sample",
+  "EntityId": null,
+  "Operation": 1,
+  "Outcome": 2,
+  "Metadata": {
+   "eventId": "95daaf1d-51d5-4f6d-8c5f-6244ef12adb0",
+   "failureReason": "e4-sample-failure"
+  },
+  "OccurredAtUtc": [
+   {
+    "high": 148855275,
+    "low": 2083563600,
+    "unsigned": false
+   },
+   0
+  ],
+  "SourceService": "fu03-dl2-e4-sample-host",
+  "SourceModule": "MOD-0021-FU03-DL2-E4-TEST"
+ }
+]

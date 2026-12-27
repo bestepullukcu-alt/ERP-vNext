@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-07",
+  "kind": "SDK gerektirmeyen statik hazırlık; onay, çalışma kanıtı veya değişiklik değil",
+  "sourceRoot": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git",
+  "requestedModel": "gpt-6.2-astra",
+  "requestedEffort": "high",
+  "observedModel": "unknown/unmeasured",
+  "observedEffort": "unknown/unmeasured",
+  "sourceContext": {
+    "branchAsAssigned": "chore/ct/pvg-ct-01",
+    "headAsAssigned": "5efe6747e2179c77a1ea4539e89aa0f592ee8257",
+    "rootReportedFetchedMain": "b30aa12b2ee6bbacf3041f6926826fb93cc73bfb",
+    "localBranchAndHeadMeasuredByWorker": false,
+    "gitExecutedByWorker": false,
+    "sourceHashKind": "sha256 over raw worktree bytes; these are not Git blob IDs and are not a claim of branch parity",
+    "sampling": "Two read-only inventories of selected sources compared before writing; early exploratory reads preceded inventory. Additional last three sources inventoried separately, then all 48 rechecked.",
+    "changedBetweenInventories": [],
+    "ruleReading": "Task-relevant sections/line excerpts; not exhaustive whole-repository or upstream discovery."
+  },
+  "observed": {
+    "approvedPackRevision": 23,
+    "operationalRuntimeGate": "closed",
+    "dl5ExistingScope": "4 K2 commands + single successful safety-case read; AC-11/18/33, E5",
+    "dl10r1Queue": "INTEGRATED",
+    "dl12BE_FE_L10N": "INTEGRATED",
+    "newDL5WorkPackageCreated": false,
+    "auditContract": "open; no build/test substitute",
+    "draftSource": "files on disk, numbered line reads; main revision 22 and PR #460 were assigned context, not independently fetched",
+    "noRuntimeEvidence": true
+  },
+  "specificBoundaries": [
+    "no product/host/DB/schema/guard/ledger/registry/queue writes",
+    "no SDK check, download, install, build or tests",
+    "no Git, publication, external messages, acceptance or operational enablement"
+  ],
+  "sourcePins": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 22186,
+      "sha256": "1327a93c86f33d6140d6d04ce5cc8a8ef59345b38cb8c82a982b09f4a248c432"
+    },
+    {
+      "path": ".antigravity/AGENTS-REFERENCE.md",
+      "bytes": 20121,
+      "sha256": "464c3d794d194fac5f17ea38a528b86242bbf9e2dab84cc0aa7e0717434fb69d"
+    },
+    {
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "bytes": 4825,
+      "sha256": "026b3c612c4bc4402215a34b56e4459a924deb2e9e16840175811f10f296413e"
+    },
+    {
+      "path": ".antigravity/rules/security-jwt.md",
+      "bytes": 2936,
+      "sha256": "ac26349504eabae651c7f04ea8e81daaf188750ee00e5bda55ce3a4aed8e0aa0"
+    },
+    {
+      "path": ".antigravity/rules/git-safety.md",
+      "bytes": 5088,
+      "sha256": "91e467e3243ab5e8b32bc890854508a6af0bf53e30e66b189dbd1cfb969ae74a"
+    },
+    {
+      "path": ".antigravity/rules/code-style.md",
+      "bytes": 8069,
+      "sha256": "92e72d40029336bbb69291604f96eacc142a1c6500678aa596d2e95a388d978e"
+    },
+    {
+      "path": ".antigravity/rules/docs-organization.md",
+      "bytes": 9050,
+      "sha256": "c9d363f5eb7275e5c0ccf460abaa6d03fb16f862d6cbb7f4df9711bdbca0cacb"
+    },
+    {
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "bytes": 4125,
+      "sha256": "6e3d7675c3e3f2c3ac8ced1258a91908df9ce9332b4e8e4745c95cee11bd8802"
+    },
+    {
+      "path": ".antigravity/rules/audit-trail-standard.md",
+      "bytes": 33601,
+      "sha256": "ef5cf83fdc6d64f4f70f1f6c5f86d3633b7f5f40262f265e56835225b13d2dbf"
+    },
+    {
+      "path": ".antigravity/rules/handler-design.md",
+      "bytes": 8619,
+      "sha256": "e573956dbdfb4cef55a834127b48bff520106ad9e0a5f1cdef31de4cf212cd3e"
+    },
+    {
+      "path": ".antigravity/rules/pipeline-behaviors.md",
+      "bytes": 9288,
+      "sha256": "c328d43dbb2faa4eb1bd7130fb56b86bc410aa883f3be388b9d38f51ff03310c"
+    },
+    {
+      "path": ".antigravity/rules/status-reporting-and-evidence.md",
+      "bytes": 19590,
+      "sha256": "eb80e08031f6fda4b4e593a4b0e226c010cf8361916fbaa0bcaad4999dfe3e3e"
+    },
+    {
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "bytes": 102282,
+      "sha256": "5fa81b64c681b955e7c48f9fa95a1fceb080e92cc7770ad8e935d630e0c6fcf0"
+    },
+    {
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "bytes": 125497,
+      "sha256": "63be068c6d68048ea36f4a35d5395e3349c8aeb739777e9f00b38518a2443839"
+    },
+    {
+      "path": "docs/guides/operations/central-audit-connect.md",
+      "bytes": 11147,
+      "sha256": "375ed8324a0322651ca4a65cfc5f830693e8830ed39857688d422d100d2acd5d"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "bytes": 526854,
+      "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "bytes": 51000,
+      "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "bytes": 23443,
+      "sha256": "79407abff30ff03b7cf6c97abbd81a0a62c62e438c03294f6128668883cd4f1f"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-TRACKING.md",
+      "bytes": 43425,
+      "sha256": "f1356c22994628dbc5aa36ccf47ce21b5758dbf82e8c9a359f91271a7b63b3e8"
+    },
+    {
+      "path": "execution/approvals/reviews.tsv",
+      "bytes": 235914,
+      "sha256": "e72d2b6569a8e06690950add64bb809aa88cbec5f438b1b6dcbd7ab9c84c6aa4"
+    },
+    {
+      "path": "execution/registries/module-id-registry.md",
+      "bytes": 127467,
+      "sha256": "97b89064d516d715f4a885df6f448a6fafdf53467d7ab474cec50c7ab7ab4a3a"
+    },
+    {
+      "path": "execution/domains/platform-shared-services/module-packs/MOD-0021-general-audit-trail.md",
+      "bytes": 55290,
+      "sha256": "c1088413aa1e59b6ccf43be1d34139b1adad1ae0d3dd567834edbd6937e1e30b"
+    },
+    {
+      "path": "docs/records/decisions/2026-10/pvg-mod0230-kalici-depo-01.md",
+      "bytes": 4224,
+      "sha256": "1649dbdf1b84c82439cfbdac68da3bd11f48344654b2ff7b8c0c2b239881ff70"
+    },
+    {
+      "path": "docs/records/decisions/2026-10/pvg-mod0230-open-decisions-01.md",
+      "bytes": 14329,
+      "sha256": "8e42f733430ac17b1fd7df42d1c675247f58c3b32c2c615db831a3cc9b2acca3"
+    },
+    {
+      "path": "docs/records/decisions/2026-10/pvg-mod0230-kapali-kayit-04.md",
+      "bytes": 2766,
+      "sha256": "81b81bf26e312a6b59c790020481021b5aac021b1b943be883caa6ff56af2ffa"
+    },
+    {
+      "path": "tests/architecture/audit-ledger/Diten.PvgService.md",
+      "bytes": 1526,
+      "sha256": "c125b5b7c738d0cf7332a1c59294d5a643a5ed0b4ae9821e468d7c6a81079d76"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "bytes": 26493,
+      "sha256": "d20062123ae383b6765b52847d492126a3f317022630d2620f4009a40c311d82"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "bytes": 16375,
+      "sha256": "7c62a54337b30759ee9cba2cb83b4c5f46897223c378b0eb3b230fef6afae4b4"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/Diten.PvgService.Application.csproj",
+      "bytes": 336,
+      "sha256": "b19d66c4cff5808a85090b28c64f533651fe08902e95cacd2319023190aa4304"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgAuditIntent.cs",
+      "bytes": 366,
+      "sha256": "a999da8567ab5e5b26ba63678c0dedca44ea018d5908971f0fbf719a8e367cbc"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "bytes": 37471,
+      "sha256": "c1b5ad4a9fdf6ff819be5a845a818079ae32211b9c9d694a4fb5b8d2a79f50b5"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoIntakeDraftStore.cs",
+      "bytes": 11472,
+      "sha256": "0e458aba01407a55420b6747b9593e44b67482811184b4f455ff1c0ac8e734d6"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgPersistenceServiceCollectionExtensions.cs",
+      "bytes": 4556,
+      "sha256": "0c08b0cf62def477ff79fb41670eb1fad60ab24014d24b6f214bdede22dc1499"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoContext.cs",
+      "bytes": 2814,
+      "sha256": "97348491c7076c8d859f1214b34efb2cc8eb358b9d7a431456f92e5d8a5005d5"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditBehavior.cs",
+      "bytes": 2995,
+      "sha256": "92d5ad5ae73d3f03a4bee63d4c3f4f86f2ea538dfe84c66e986d63a3bed396c4"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditRecorder.cs",
+      "bytes": 10736,
+      "sha256": "8de074fbbe60c112f81cf52b6287f6b0607fc57c5ee63c5f081e8b55b9b9d8e5"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditOutboxRecord.cs",
+      "bytes": 4217,
+      "sha256": "f2c633118dc1c431437a279839c2576f5c3322c30f3306002e85b3474dac5ccf"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/ICentralAuditScope.cs",
+      "bytes": 1875,
+      "sha256": "9dae5af7625adeaebda041c3c8236f504a2252d68fafd48a380b84bb45a947d2"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditServiceCollectionExtensions.cs",
+      "bytes": 3338,
+      "sha256": "e5514c60fa4f18e343aee95597c73b51d1959b6f50274a7db02a47550200cf9f"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/PlatformCentralAuditClient.cs",
+      "bytes": 5330,
+      "sha256": "fb97b97d55fa0e047a65b15749ee2a33f549b5a798aa28623e223358e71fb95d"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditDispatcher.cs",
+      "bytes": 7951,
+      "sha256": "a1f9eb145c4c2f06bdabc3a5bbb2f0d2bebfdfc6f2a6749ec5bb66914e27d184"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditOutboxStore.cs",
+      "bytes": 12258,
+      "sha256": "50865e42a6725aeb54625df3d1be1e611fca7b69a59971d2e17073a67d7e0e3c"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditPlatformValues.cs",
+      "bytes": 3159,
+      "sha256": "d1f123c2edf06ad270d22540192a1f1325363b5819b1985c661e6fc6a3df7ef2"
+    },
+    {
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditDeclaration.cs",
+      "bytes": 2450,
+      "sha256": "3f283adf0e097a1bceed8f815c47c389d7cd4c238ee15c44568fe18dc7fdd404"
+    },
+    {
+      "path": "services/Diten.Platform/src/Diten.Platform.API/Controllers/Internal/InternalAuditController.cs",
+      "bytes": 4768,
+      "sha256": "d8f93fb2ca3b88869575c2836f55ae442407f166bb74e635dd9df3d8e9975f16"
+    },
+    {
+      "path": "docs/records/decisions/2026-10/pvg-mod0230-kalici-depo-03.md",
+      "bytes": 2591,
+      "sha256": "6316e40687155ae8a7e27197e07ecda3af5c22a333839513b04f2d16013e37d9"
+    },
+    {
+      "path": "services/Diten.Platform/src/Diten.Platform.Application/Contracts/Audit/AuditAppendRequest.cs",
+      "bytes": 1909,
+      "sha256": "a88e0a8b22c2c10d8153673971b855df61eedccb61cd97d95be7a077e45b44a6"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftMutationResult.cs",
+      "bytes": 229,
+      "sha256": "6ca2058587294919122c0fed50a24a42b7f93dae5ebb4b536c7b8c03de1dd587"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Rev23 son bakış37 — CT benimsemesi ve onay bağı
+
+27 Kasım2026. /root/pvg_rev23_blind_codex_37, fork_turns=none ve yalnız S-94 prompt/normal ZIP03 üzerinden gerçek UYGUN verdi. Ham sonuç84bb39d7cf667b3d67199787854f5ea3d30ef04fb58db9701564a94a6aa149ee değişmeden bce182216 commit'inde korundu. Fiilî model/effort verilemiyor; inherited/high istenendir. İlk inceleyen ve paket yazarından ayrı oturumdur. Önceki bulgular, CT görüşü veya S-93 listesi istek37 prompt'unda bulunmaz.
+
+Root sonucu, kendi C03 tam staged okuması ve kaynak/ZIP ölçümleriyle karşılaştırarak benimsiyor. Aynı0fe3... pack/b365... domain/73e7... PLAN/7449... SOURCES/ZIPf3bc.../199hash hedefi iki incelemede de aynıdır. AI yönlülüğü, gerçek ACL kanıtı, sekiz mutant,49AC/12DL korunumu ve E2/ertelenmiş E4 ayrımı tutarlıdır. İnceleyen Git nesnelerini veya dış tarihsel hamları tekrar ölçmediğini açık yazmıştır; bu sınır Root'un gerçek C/d250/ref/blob/ZIP bağlarının yerine konmaz. Hiçbir çalışma başarısı veya kod GO çıkarılmaz.
+
+Üretim review-row37 gerçek0, UYGUN/0 açık engel ve exact bulgu hash'ini üretti. Üretim row --deferred gerçek0, aynı0fe3... paket için HIGH/card01a83c89890498b0901d844e85d2896e6f784f02ec0af401fdbb498dac1752c8 satırını üretti. İki satır birlikte aynı CT commit'ine eklenecek; ilk UYGUN36 incelemesi zaten geçmiştedir. Normal check --deferred henüz koşmadı/geçti sayılmaz.
+
+Onay insan3af4... dar kaynak kararı ve9a2f... doğrudan Codex seçimine dayanır. Not alanındaki onayla normalleştirilmiş araç eylemidir; gerçek kullanıcı sözü onaylıyorum olarak ayrıca yazılmıştır. Onay mesajının26Kasım günü bilinir, kesin saati ölçülmedi; saat uydurulmaz. Satırın27Kasım tarihi kayıt üretim günüdür. Author ElikPenco/K5; declared approver bestepullukcu-alt/K2 mevcut listedeki farklı kişidir. Bu, doğrulanmış GitHub K2 kimliği değildir; deferred insan adımı bağımsız HIGH modül PR merge'ünde ölçülecek. Yeni push/PR/main merge veya operasyon yetkisi verilmez.
+
+Sıradaki normal check0, gerçek R1 DoR/READY/managed worker/source pack/HIGH prompt/registered gate0 ve ayrı Root kod GO'dur. Windows mevcut araç/process/port hazırlığı yalnız salt okunur ölçümdür. Queue49satır, R4 BLOCKED, DL12 IN_PROGRESS ve eski altı ACCEPTED aynen korunur. Ürün/test/PS1/SDK/Mongo/runtime çalıştırılmadı.

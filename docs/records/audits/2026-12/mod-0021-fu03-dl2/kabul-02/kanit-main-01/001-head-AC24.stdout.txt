@@ -1,0 +1,9 @@
+{
+ "head": "108153aa4e687321ea6f1305c6f9b9dd6293636b",
+ "accepted_code_commit": "9534082541e79cec1f9fcdde93d58dc9d696c589",
+ "accepted_is_ancestor": true,
+ "dirty_outside_record": [],
+ "audit_ledger_changed_since_accepted": [
+  "tests/architecture/audit-ledger/Diten.ProcurementService.md"
+ ]
+}

@@ -151,6 +151,35 @@ public sealed class MeetingSeriesSweepEndToEndMongoTests : IAsyncLifetime
         Assert.Equal(meeting.Id, (await _series.GetByIdAsync(rule.Id))!.LastGeneratedMeetingId);
     }
 
+    /// <summary>
+    /// S28-4 / S28-11 (P1 gap closed in P2) — the second occurrence goes through the REAL follow-up handler and the REAL create
+    /// handler, with the sweep's marker. The sweep has no user (the signed-in id is empty), so the chain source and the new
+    /// meeting are judged with the series organizer. Sabotage: drop <c>SystemOrigin: command.SystemOrigin</c> from
+    /// <c>MeetingFollowUpCommandHandlers.cs</c>; the second occurrence is refused and this row goes red.
+    /// </summary>
+    [Fact]
+    public async Task The_second_occurrence_is_chained_to_the_first_through_the_real_handlers_under_the_system_origin_marker()
+    {
+        var rule = await SeedDueSeriesAsync();
+        await RunSweepAsync();
+        var first = Assert.Single(await _meetings.ListAsync());
+
+        // Widen the lead time so the occurrence a week later is now due, then sweep again.
+        var stored = (await _series.GetByIdAsync(rule.Id))!;
+        var version = stored.Version;
+        stored.LeadTimeDays = 10;
+        Assert.True(await _series.UpdateAsync(stored, version));
+        await RunSweepAsync();
+
+        var second = Assert.Single((await _meetings.ListAsync()).Where(m => m.Id != first.Id));
+        Assert.Equal(first.Id, second.FollowUpOfMeetingId);
+        Assert.Equal(_organizer, second.OrganizerUserId);
+        Assert.Equal(
+            new[] { _organizer, _alice, _bob }.Order().ToArray(),
+            (await _attendees.ListByMeetingIdAsync(second.Id)).Select(a => a.UserId).Order().ToArray());
+        Assert.Equal(second.Id, (await _series.GetByIdAsync(rule.Id))!.LastGeneratedMeetingId);
+    }
+
     // ── harness ───────────────────────────────────────────────────────────────────────────────────────────────
 
     /// <summary>Its first occurrence starts in two days, inside a three-day lead time; the second is a week later
@@ -204,9 +233,9 @@ public sealed class MeetingSeriesSweepEndToEndMongoTests : IAsyncLifetime
             object result = request switch
             {
                 GenerateDueMeetingSeriesCommand cmd => new GenerateDueMeetingSeriesHandler(
-                    host._series, this, NullLogger<GenerateDueMeetingSeriesHandler>.Instance).Handle(cmd, ct),
+                    host._series, TestWriteAccess.For(host._meetings, host._attendees, new FakeCurrentUserContext(Guid.Empty)), this, NullLogger<GenerateDueMeetingSeriesHandler>.Instance).Handle(cmd, ct),
                 CreateMeetingCommand cmd => new CreateMeetingHandler(
-                    host._meetings, host._types, host._attendees, host._harness.TenantContext,
+                    host._meetings, TestWriteAccess.For(host._meetings, host._attendees, new FakeCurrentUserContext(Guid.Empty)), host._types, host._attendees, host._harness.TenantContext,
                     new FakeCurrentUserContext(Guid.Empty), new MeetingIdempotencyKeyResolver(), host._eligibility,
                     new MeetingInviteMailer(
                         host._dispatches, new EmailPerUserResolver(), host._harness.TenantContext,
@@ -216,7 +245,7 @@ public sealed class MeetingSeriesSweepEndToEndMongoTests : IAsyncLifetime
                 // NotSupportedException and hid a duplicate occurrence (measured under sabotage, 2026-09-13). These
                 // meetings carry no task link, so the carry-forward never reads tasks — an empty double stands in.
                 ScheduleFollowUpMeetingCommand cmd => new ScheduleFollowUpMeetingHandler(
-                    host._meetings, host._agenda, new FakeTaskItemRepository(),
+                    host._meetings, TestWriteAccess.For(host._meetings, host._attendees, new FakeCurrentUserContext(Guid.Empty)), host._agenda, new FakeTaskItemRepository(),
                     new RecordLinkService(host._links, host._harness.TenantContext, new FakeCurrentUserContext(Guid.Empty)),
                     host._harness.TenantContext, new MeetingIdempotencyKeyResolver(), new FakeCurrentUserContext(Guid.Empty),
                     this).Handle(cmd, ct),

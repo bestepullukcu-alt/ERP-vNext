@@ -367,3 +367,7 @@
 .vw-qr-full-x { background: transparent; border: 0; color: #fff; font-size: 26px; cursor: pointer; line-height: 1; }
 .vw-qr-full-mid { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
 .vw-qr-full-foot { position: relative; padding: 18px 18px 28px; }
+/* WP-VW-W4-FIX-e — an extra product (added by the rep after the plan) and the shared product picker */
+.vw-extra-chip { padding: 1px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; background: var(--vw-wab); color: var(--vw-wa); }
+.vxp-chip .form-select { width: auto; }
+.vxp-locked { color: var(--vw-mu); }

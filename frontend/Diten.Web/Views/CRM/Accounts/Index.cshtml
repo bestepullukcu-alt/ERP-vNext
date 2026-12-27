@@ -38,6 +38,12 @@
 @* ② Bulk Action Bar *@
 <partial name="~/Views/Shared/Components/DataTable/_BulkActionBar.cshtml" model="bulkActionBar" />
 
+@* MOD-0149-FU02 DL-4 — row-visibility banner (§11.1). Hidden at first; index.js shows it from the list response's
+   data.visibility and fills the text from the L10n bridge (VisibilityNoTerritory / VisibilityTenantWide). *@
+<div id="accountsVisibilityBanner" class="alert alert-primary d-none mb-3" role="status">
+    <i class="icon-base bx bx-info-circle me-2"></i><span data-visibility-banner-text></span>
+</div>
+
 @* ③ DataTable Card *@
 @* Contract markers are rendered by _DataTable.cshtml: id="skeleton-loader", <table id="dt-accounts" data-dt-standard="v2"> *@
 <partial name="~/Views/CRM/Accounts/_DataTable.cshtml" />

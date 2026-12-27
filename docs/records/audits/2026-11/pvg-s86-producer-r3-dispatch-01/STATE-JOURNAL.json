@@ -1,0 +1,89 @@
+{
+  "wp": "WP-0230-S86-PRODUCER-01-R3",
+  "events": [
+    {
+      "utc": "2026-11-26T10:44:08.045412+00:00",
+      "from": "READY",
+      "to": "DISPATCHED",
+      "reason": "actual registered normal R3 HIGH gate0 with all frozen input/ref witnesses equal; independent formal review0 and author PREFLIGHT_OK; CT GO follows",
+      "gate_report_sha256": "38fbe86b41099ab702df1f51a983e47c6f432b088bfad9a206bf2ad753e5fdf9",
+      "gate_source_main": "85e3b1eeca0e04c8089604cb04f85c1227b2c7a8",
+      "prompt_sha256": "2e465a49ecb7c47b99d54fb855ab2e65ffcd993b233827d9edab0af548ef333c",
+      "source_pack_digest": "4ec97434051323a00b89136da1efa40d3010fcc671f7444844e9f49f6eef1f9d",
+      "formal_review_sha256": "c2eb0ad259974f8a7213158a099cb024b311dfa11a200114c5ef1badd9525758",
+      "frozen_READY_sha256": "e6e46f0385b51b9573b400ddf4e1aa5fe8f8d42edf27cf7c1bf56910c9ccf834",
+      "current_queue_sha256": "3f13ef1c84b97b9c735ce9cfa93e7aa73aeed6028d314f8649094f31ac872172",
+      "worker_expected_HEAD": "6778706acc04b05ed1f9d71128f27309cb8e12d3",
+      "author": "/root/pvg_s86_r2_writer",
+      "requested_model_effort": "inherited/high",
+      "actual_model_effort": "unknown",
+      "report_transport": "raw CRLF preserved externally; canonical LF derivative actual check-report0 before state write",
+      "runtime_or_RED_started": false
+    },
+    {
+      "utc": "2026-11-26T10:44:39.6618415Z",
+      "recorded_utc": "2026-11-26T10:45:36.739670+00:00",
+      "from": "DISPATCHED",
+      "to": "IN_PROGRESS",
+      "reason": "actual separate author BAŞLADI after explicit CT GO; branch/ExpectedHEAD/status/script pins rechecked by author",
+      "worker_HEAD": "6778706acc04b05ed1f9d71128f27309cb8e12d3",
+      "prompt_sha256": "2e465a49ecb7c47b99d54fb855ab2e65ffcd993b233827d9edab0af548ef333c",
+      "previous_queue_sha256": "3f13ef1c84b97b9c735ce9cfa93e7aa73aeed6028d314f8649094f31ac872172",
+      "queue_sha256": "e1e71186b5a8a323ef22d19f558226bde8f973ceb99656ca7f8cdb6b8ba61d6a",
+      "requested_model_effort": "inherited/high",
+      "actual_model_effort": "unknown",
+      "runtime_or_RED_started": false,
+      "author": "/root/pvg_s86_r2_writer"
+    },
+    {
+      "utc": "2026-11-26T10:57:55.591113+00:00",
+      "from": "IN_PROGRESS",
+      "to": "REPORTED",
+      "reason": "actual author final P handoff independently verified by CT: one-file normal commit, clean worker and exact Git/raw/final/WIP02 identity",
+      "P": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+      "producer_sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+      "queue_sha256": "15241564849bc84f595931bd2328afb137dbd4036145b2fff93f590458bef372",
+      "accepted_or_integrated": false,
+      "runtime_or_RED_started": false
+    },
+    {
+      "utc": "2026-11-26T10:57:57.709783+00:00",
+      "from": "REPORTED",
+      "to": "VERIFYING",
+      "reason": "independent full static review of exact final P started; no RED/runtime or acceptance claim",
+      "P": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+      "producer_sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+      "queue_sha256": "daa36b7b1db4219ab53c7e9099e14d801d966f1663d732709d24f2b97cc60525",
+      "accepted_or_integrated": false,
+      "runtime_or_RED_started": false
+    },
+    {
+      "utc": "2026-11-26T11:10:51.071715+00:00",
+      "from": "VERIFYING",
+      "to": "VERIFYING",
+      "reason": "CT adopted final exact-P3 full static/input UYGUN and six actual target RED meaning UYGUN; runtime not started",
+      "P": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+      "producer_sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+      "targeted_RED_count": 6,
+      "actual_summary_sha256": "0e3cab08baaca5d97d6ba391d43c142296f047eaef52b6f41d88e2ba81b0c058",
+      "accepted_or_integrated": false
+    },
+    {
+      "utc": "2026-11-26T11:26:54.944266+00:00",
+      "from": "VERIFYING",
+      "to": "REWORK",
+      "reason": "actual bounded runtime child15 dependency-code case-insensitive local/global name collision; native plus7SDK succeeded only within partial scope; no GREEN",
+      "P": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+      "producer_sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+      "actual_outer_exit": 0,
+      "actual_child_exit": 15,
+      "first_assertion": "DEPENDENCY_CODE_SET",
+      "first_stage": "refusal:2b",
+      "cleanupError": null,
+      "fresh_post_recorded_pids_present": 0,
+      "fresh_post_assigned_listeners": 0,
+      "queue_sha256": "40c59c6628573b269db1ba783699cae804679c0f457ba34f012cdbd60879f168",
+      "accepted_or_integrated": false
+    }
+  ]
+}

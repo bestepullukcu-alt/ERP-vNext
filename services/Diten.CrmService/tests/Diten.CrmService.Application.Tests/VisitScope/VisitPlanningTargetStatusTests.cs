@@ -417,7 +417,7 @@ public sealed class VisitPlanningTargetStatusTests
         rels.Link(h1, p1, "preferred-pharmacy");
         rels.Link(p2, h2, "served-by");
         rels.Link(h3, lab, "refers-to");
-        var handler = new ListRelatedAccountsBulkQueryHandler(Ctx(Tenant), w.Accounts, rels, new Metadata());
+        var handler = new ListRelatedAccountsBulkQueryHandler(Ctx(Tenant), w.Accounts, rels, new Metadata(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
 
         var response = await handler.Handle(
             new ListRelatedAccountsBulkQuery($"{h1},{h2},{h3}", "pharmacy"), default);

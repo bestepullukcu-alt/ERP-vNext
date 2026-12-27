@@ -4823,7 +4823,10 @@
         }
         const renderValue = (field) => {
             if (field.restricted || field.redacted) { return `<span class="text-muted">${esc(t('RedactedValue'))}</span>`; }
-            if (field.kind === 'boolean') { return esc(t(field.value ? 'Yes' : 'No')); }
+            // The wire carries `valueType` and the value as TEXT, so "false" must not be read as truthy. Anything
+            // other than the two words (an empty value) falls through to the dash rather than answering "No".
+            const flag = field.valueType === 'boolean' ? String(field.value).trim().toLowerCase() : '';
+            if (flag === 'true' || flag === 'false') { return esc(t(flag === 'true' ? 'Yes' : 'No')); }
             if (field.kind === 'link' && field.href) {
                 return `<a href="${esc(field.href)}" target="_blank" rel="noopener noreferrer">${esc(data.resolveLabel(field.value) || t('RelatedRecordOpen'))}</a>`;
             }

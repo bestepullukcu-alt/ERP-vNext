@@ -1,6 +1,7 @@
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Features.Account.Queries;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Application.Features.Territory.AccountAssignments;
 using Diten.CrmService.Domain.Repositories;
 using MediatR;
@@ -16,6 +17,7 @@ public sealed class GetAccountListHandler : IRequestHandler<GetAccountListQuery,
     private readonly ITerritoryNodeRepository _territoryNodes;
     private readonly IAccountContactLinkRepository _links;
     private readonly IContactRepository _contacts;
+    private readonly IAccountVisibility _visibility;
 
     public GetAccountListHandler(
         ITenantContext tenant,
@@ -24,8 +26,10 @@ public sealed class GetAccountListHandler : IRequestHandler<GetAccountListQuery,
         ITerritoryModelRepository territoryModels,
         ITerritoryNodeRepository territoryNodes,
         IAccountContactLinkRepository links,
-        IContactRepository contacts)
+        IContactRepository contacts,
+        IAccountVisibility visibility)
     {
+        _visibility = visibility;
         _links = links;
         _contacts = contacts;
         _territoryNodes = territoryNodes;
@@ -47,6 +51,14 @@ public sealed class GetAccountListHandler : IRequestHandler<GetAccountListQuery,
         {
             return Response<PagedResult<AccountListItemDto>>.Fail(
                 new[] { AccountActiveContacts.InvalidFilterCode, "hasActiveContacts must be 'true' or 'false'." }, 400);
+        }
+
+        // MOD-0149-FU02 — the caller's row scope (territory ∪ company countries of the account read-all key); a read-all
+        // holder whose company scope could not be asked gets 503, never the whole tenant.
+        var outcome = await _visibility.ScopeAsync(tenantId, cancellationToken);
+        if (outcome.Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<PagedResult<AccountListItemDto>>();
         }
 
         var page = request.Page < 1 ? 1 : request.Page;
@@ -72,9 +84,15 @@ public sealed class GetAccountListHandler : IRequestHandler<GetAccountListQuery,
             (accountIdScope, excluded) = AccountActiveContacts.Apply(hasActiveContacts, accountIdScope, withActive);
         }
 
-        var (items, total, unfilteredTotal) = await _accounts.ListAsync(
-            tenantId, request.Search, page, pageSize, request.SortBy, request.SortDir, statuses, accountTypes,
-            accountIdScope, excluded, cancellationToken);
+        // The row scope is IN the query (chips, search and the active-contacts filter are ANDed inside it); a tenant-wide
+        // scope writes no row filter. UnfilteredTotal is the scoped count.
+        var (items, total, unfilteredTotal) = scope.AccountRowFilter is { } rowFilter
+            ? await _accounts.ListAsync(
+                tenantId, request.Search, page, pageSize, request.SortBy, request.SortDir, statuses, accountTypes,
+                accountIdScope, excluded, rowFilter, cancellationToken)
+            : await _accounts.ListAsync(
+                tenantId, request.Search, page, pageSize, request.SortBy, request.SortDir, statuses, accountTypes,
+                accountIdScope, excluded, cancellationToken);
         var dtos = items.Select(AccountMapper.ToListItem).ToList();
 
         await EnrichCurrentTerritoryAsync(tenantId, dtos, cancellationToken);
@@ -88,7 +106,7 @@ public sealed class GetAccountListHandler : IRequestHandler<GetAccountListQuery,
         }
 
         return Response<PagedResult<AccountListItemDto>>.Success(
-            new PagedResult<AccountListItemDto>(dtos, total, page, pageSize, unfilteredTotal));
+            new PagedResult<AccountListItemDto>(dtos, total, page, pageSize, unfilteredTotal, scope.AccountListVisibility));
     }
 
     /// <summary>Splits a comma-separated chip value (multi-select) into distinct, trimmed, non-empty codes.

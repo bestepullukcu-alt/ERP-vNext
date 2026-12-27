@@ -1,0 +1,3 @@
+JSON.stringify(db.audit_events.find({ TenantId: "f003d120-e4e4-4e4e-8e4e-00000000e4e4", EntityType: "Fu03Dl2E4Sample", "Metadata.eventId": "95daaf1d-51d5-4f6d-8c5f-6244ef12adb0" }, { TenantId: 1, EntityType: 1, EntityId: 1, RequestType: 1, Operation: 1, Outcome: 1, ActorId: 1, ActorDisplayNameMasked: 1, OccurredAtUtc: 1, CorrelationId: 1, Category: 1, SourceService: 1, SourceModule: 1, "Metadata.failureReason": 1, "Metadata.eventId": 1 }).toArray(), null, 1)
+
+[]

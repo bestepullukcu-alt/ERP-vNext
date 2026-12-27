@@ -204,7 +204,11 @@
         'unplanned_visit_today_only', 'reference_data_unavailable', 'visit_report_edit_window_closed',
         'visit_report_invalid_transition', 'resource_not_caller', 'visit_reason_applies_to_invalid',
         'visit_not_yet_due', 'planned_visit_invalid_transition', 'planned_visit_overlap',
-        'planned_visit_duplicate_same_day_type', 'planned_visit_time_window_invalid' // W4-FIX-c — the unplanned visit
+        'planned_visit_duplicate_same_day_type', 'planned_visit_time_window_invalid', // W4-FIX-c — the unplanned visit
+        // WP-VW-W4-FIX-e — the products of an unplanned visit and the extra products (the detail panel)
+        'planned_visit_products_too_many', 'planned_visit_extra_products_draft', 'planned_visit_extra_products_closed',
+        'planned_visit_extra_products_locked_in_progress', 'planned_visit_extra_products_in_plan',
+        'planned_visit_extra_products_too_many', 'planned_visit_extra_products_duplicate', 'planned_visit_concurrency_conflict'
     ];
 
     /** The first known code in an envelope's errors (the CRM puts the code next to the message). */
@@ -332,14 +336,20 @@
      * The unplanned-visit create body: today, the chosen target and time, a generated code, unplanned: true.
      * W4-FIX-c (G-3) — the target is a doctor (a contact id, as before) or { type: 'pharmacy', id: <account id> }.
      * (G-4) — a time sends start + end together; no time sends neither.
+     * WP-VW-W4-FIX-e — a doctor with an institution link ({ type: 'contact', id, linkId }) is sent as the
+     * 'account-contact-link' target (the CRM derives the institution; no account id from here); the doctor's optional
+     * products ([{ productId, role }], in order, at most 5) go as `products`. A pharmacy body is unchanged.
      */
-    const unplannedBody = (target, today, time, nowMs) => {
+    const UNPLANNED_MAX_PRODUCTS = 5;
+    const unplannedBody = (target, today, time, nowMs, products) => {
         const t = target && typeof target === 'object' ? target : { type: 'contact', id: target };
         const start = time && endTimeOf(time) ? time : null;
-        return {
+        const pharmacy = t.type === 'pharmacy';
+        const link = !pharmacy && t.linkId ? t.linkId : null;
+        const body = {
             visitCode: 'UNP-' + today.replace(/-/g, '') + '-' + String(nowMs).slice(-6),
-            targetType: t.type === 'pharmacy' ? 'pharmacy' : 'contact',
-            targetId: t.id,
+            targetType: pharmacy ? 'pharmacy' : link ? 'account-contact-link' : 'contact',
+            targetId: link || t.id,
             plannedDate: today,
             plannedStartTime: start,
             plannedEndTime: start ? endTimeOf(start) : null,
@@ -348,6 +358,11 @@
             planStatus: 'planned',
             unplanned: true
         };
+        const picked = !pharmacy && Array.isArray(products) ? products.filter(p => p && p.productId).slice(0, UNPLANNED_MAX_PRODUCTS) : [];
+        if (picked.length) {
+            body.products = picked.map(p => ({ productId: p.productId, role: String(p.role || '').toLowerCase() === 'promo' ? 'promo' : 'non-promo' }));
+        }
+        return body;
     };
 
     // ── Plan mode (WP-VW-W2 WEB-b) ───────────────────────────────────────────────────────────────────────────
@@ -786,7 +801,7 @@
         STATUSES, statusStyle, countdown, showsCountdown, layoutFor, PHONE_MAX, actionsFor, noteState, canSave,
         saveNotDone, ERROR_CODES, errorKey, errorText, productLabel, contentRoles, noContentReason, journeyBadge, filterVisits, loadFilters,
         saveFilters, FILTER_KEY, addDays, mondayOf, weekWindow, capacity, reopenOk, REOPEN_MIN, lastReportOf, visitKey,
-        eventOf, unplannedBody, endTimeOf, UNPLANNED_MINUTES,
+        eventOf, unplannedBody, endTimeOf, UNPLANNED_MINUTES, UNPLANNED_MAX_PRODUCTS,
         canPlanWeek, PIN_STEP, roundToStep, pinFromDrop, pinsWith, PIN_CODES, pinKey, pinText, pinMoveCode,
         dragItem, parseDragItem, accountOptions, unplacedRows, sessionVersionOf, weekStateOfSession,
         compactCard, tinyCard, cardModel, stepMinutes, estimate, monthCell, DIALOG_TABS, dialogTabs, dayHead, LEGEND, productDistribution, alertFor, isPromo,

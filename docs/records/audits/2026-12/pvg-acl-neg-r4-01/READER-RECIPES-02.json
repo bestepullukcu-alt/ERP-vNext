@@ -1,0 +1,59 @@
+{
+  "schema": "R4 G4 two actual reader bodies lossless reconstruction candidate02",
+  "status": "candidate; not independent acceptance or dispatch",
+  "matrix": {
+    "bytes": 145182,
+    "sha256": "a0c8a2b0041d2b7921a5ee4a4d10f2e100386f505f07c3b294d931f330f5f81d"
+  },
+  "normal_base": {
+    "normal_source": "docs/records/audits/2026-11/pvg-acl-neg-01/ACL-NEG-R4-REVIEW-CONTEXT-01.zip",
+    "member": "objects/d0be6e970dabac9f65077b0992a1bd6de36336fbb00d8adad2afa74f6c57687a",
+    "member_pin": {
+      "bytes": 17455819,
+      "sha256": "d0be6e970dabac9f65077b0992a1bd6de36336fbb00d8adad2afa74f6c57687a"
+    },
+    "helper_manifest_literal_pin": {
+      "bytes": 17503830,
+      "sha256": "e2b268040e29abccc6dd997d416691a7cbf01dacfd133db836805844ad0a9daa"
+    },
+    "scope": "normal d0be546 projection plus literal actual case/ancestor values; no 17.5MB helper annex"
+  },
+  "serialization": {
+    "encoding": "UTF-8",
+    "BOM": false,
+    "ensure_ascii": false,
+    "indent": 2,
+    "sort_keys": false,
+    "separators": "Python json.dumps defaults with indent=2",
+    "trailing_LF_count": 1,
+    "newline_translation": false
+  },
+  "steps": [
+    "Read exact normal G4 carrier MANIFEST/storage then objects/d0be... and verify its pin. Read exact literal matrix bytes and verify the separate supplied matrix pin.",
+    "Take all546 d0be all_effective_repository_raw_canonical_bridge rows in sorted unique path order. Verify G3 RAW equals F RAW and canonical/blob flags.",
+    "Construct each new row in exact insertion order: path,mode,blob,raw_bytes=G3_raw_bytes,raw_sha256=G3_raw_SHA256,canonical_bytes,canonical_sha256=canonical_SHA256,F_RAW_equal=true,recorded_helper_RAW_equal=true. The last fact is the dated actual CT claim bound in the literal matrix, not a fresh observation by HIGH.",
+    "For each literal matrix case NEG01..08 construct bridge case keys case,worktree,rows,ordered_rows_sha256. Compute rows digest with json.dumps ensure_ascii=False,sort_keys=True,separators comma/colon compact,UTF8,no trailing LF.",
+    "Derive sorted project_roots from normal d0be project_closure dirname plus slash. Require equality to literal actual reader_project_roots. PureWindowsPath(caseworktree)/eachroot plus all parents gives exactly21 sorted POSIX directory paths.",
+    "For each ordinal require the literal reader_ancestor_snapshot directory to equal the derived path. Copy actual non-reparse integer attributes and empty present_named_build_metadata. Construct each ancestor case keys case,worktree,project_roots,named_ancestor_checks; each check keys directory,attributes,present_named_build_metadata.",
+    "Construct both root objects in exact insertion order schema,execution_G,G_tree,helper_manifest,cases. Schema strings are exactly actual eight G4 RAW/canonical bridges and actual eight G4 build ancestor records. G4/tree and helper_manifest literal pin come from the matrix. No matrix_SHA256 is inserted.",
+    "Serialize with declared settings plus one LF. Verify complete reader bytes, lengths and hashes against reader_expected_bytes; stop on any mismatch."
+  ],
+  "actual_bridge": {
+    "bytes": 2362290,
+    "sha256": "75d6428b87df06c1665352159e5b536f1f8c459ded5de4545f46f1582ace9c10"
+  },
+  "actual_ancestors": {
+    "bytes": 41267,
+    "sha256": "5da5d57b378b183a3b2fda257f0684df13f3c32ed13c2673ecbef5230a051684"
+  },
+  "derived_bridge": {
+    "bytes": 2362290,
+    "sha256": "75d6428b87df06c1665352159e5b536f1f8c459ded5de4545f46f1582ace9c10"
+  },
+  "derived_ancestors": {
+    "bytes": 41267,
+    "sha256": "5da5d57b378b183a3b2fda257f0684df13f3c32ed13c2673ecbef5230a051684"
+  },
+  "whole_bytes_equal": true,
+  "live_H_or_current_helper_body_required_for_static_derivation": false
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "PVG-SDK-ACTUAL-TRANSPORT-01",
+  "source": "actual worker Node closed-state export via collaboration data message; Root did not rerun program or regenerate stdout",
+  "Root_capture_UTC": "2026-12-04T08:53:20.961269+00:00",
+  "status": "STOP",
+  "actualChildCloseObserved": true,
+  "enteredUTC": "2026-12-04T08:44:08.052Z",
+  "finishedUTC": "2026-12-04T08:44:13.080Z",
+  "cellElapsedMs": 5019.3853,
+  "spawnedUTC": "2026-12-04T08:44:08.089Z",
+  "creatorChildPID": 4036,
+  "exitCode": 98,
+  "signal": null,
+  "spawnError": null,
+  "stdinError": null,
+  "streamErrors": [],
+  "stopReasons": [],
+  "killAttempted": false,
+  "rawBuffersTruncated": false,
+  "raw": {
+    "stdout": {
+      "bytes": 294,
+      "sha256": "dc22276b8fec4c9886ac1350774a5af2dce0f3ef4f5cd52c9adca84322b4ecf6"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "rootGO": {
+    "bytes": 8472,
+    "sha256": "ac133ae1175ad51c18f958ccd71ad2ce8c4ac79e3ae48953a81e9bb9550fac54",
+    "externallyCheckedInlineCellSha256": "8779c28ee6464f6810c9562a61d23d224807c3d5ae3a16904317a03c086f30b7"
+  },
+  "outsideToolTiming": {
+    "source": "operator retained actual tool timing, not Root remeasurement",
+    "startBeforeUTC": "2026-12-04T08:44:07Z",
+    "startAfterUTC": "2026-12-04T08:44:08Z",
+    "startRoundtripMs": 443,
+    "firstPollUTC": "2026-12-04T08:44:28Z",
+    "pollRoundtripMs": 23
+  },
+  "parentNodeRuntime": "unknown/unmeasured",
+  "automatic_tool_acceptance": "actual START isError false and actual host child observed; not a claim that every source line was semantically inspected",
+  "Root_direct_kernel_capture": "separate Root kernel reset before execution; no files written by failed capture; worker original closed-state export succeeded",
+  "SDK_binary_execution": false
+}

@@ -85,6 +85,24 @@ public sealed class CompetitorProductsWebTests
         Assert.Contains("RoutePath: \"/MasterDataManagement/CompetitorProducts\"", manifest);
         Assert.Contains("[Route(\"MasterDataManagement/CompetitorProducts\")]", File.ReadAllText(Path.Combine(WebRoot(), "Controllers", "MasterData", "CompetitorProductsController.cs")));
         Assert.DoesNotContain("Pazar payı", Script("competitor-pages.js")); // no market share / sales (W7 placeholder only)
+
+        // WP-MDM-COMP-UI §NE 4 — the Golden list header, the shared tab card, the records pane (filter + table + quick view),
+        // the proposals pane only with manage (the card list of competitor-pages.js), "read only" only without manage
+        var index = View("Index.cshtml");
+        Assert.Matches(new Regex("<div class=\"mb-3\" id=\"cp-list\"[^>]*>\\s*<h5 class=\"mb-0\">", RegexOptions.Singleline), index);
+        Assert.Contains("<p class=\"mb-0 text-muted\">@Localizer[\"PageDescription\"]</p>", index);
+        Assert.Matches(new Regex("@if \\(!Model\\.CanManage\\)\\s*\\{\\s*<span class=\"badge bg-label-secondary[^\"]*\"><i class=\"bx bx-lock-alt[^\"]*\"></i>@Localizer\\[\"ReadOnly\"\\]", RegexOptions.Singleline), index);
+        Assert.Contains("~/Views/Shared/Components/Tabs/_TabCard.cshtml", index);
+        Assert.Matches(new Regex("if \\(Model\\.CanManage\\)\\s*\\{\\s*tabs\\.Add\\(", RegexOptions.Singleline), index);
+        Assert.Matches(new Regex("@if \\(Model\\.CanManage\\)\\s*\\{\\s*<div class=\"tab-pane fade@\\(proposalsActive[^\\n]*id=\"cp-pane-proposals\"", RegexOptions.Singleline), index);
+        Assert.Contains("Mode = \"proposals\"", index);
+        var recordsPane = index.Substring(index.IndexOf("id=\"cp-pane-records\"", StringComparison.Ordinal));
+        Assert.True(recordsPane.IndexOf("_Filter.cshtml", StringComparison.Ordinal) < recordsPane.IndexOf("_DataTable.cshtml", StringComparison.Ordinal));
+        Assert.Contains("_DetailsQuickView.cshtml", recordsPane);
+        Assert.Contains("DataMode = \"server\"", View("_DataTable.cshtml"));
+        Assert.Contains("data-count-tab=", View("_Shell.cshtml"));
+        Assert.DoesNotContain("listHtml", Script("competitor-pages.js"));                  // the old list mode is gone
+        Assert.DoesNotContain("exportCsv", Script("competitor-pages.js"));
     }
 
     // ═══ 2 · the pure rules (Node) ═══════════════════════════════════════════════════════════════════════════
@@ -216,36 +234,95 @@ public sealed class CompetitorProductsWebTests
     // ═══ 3 · the pages in a fake DOM ═════════════════════════════════════════════════════════════════════════
 
     [Fact]
-    public void A3_the_list_read_only_and_empty()
+    public void A3_the_records_list_is_the_golden_server_table_with_the_server_export_and_its_cells()
     {
-        if (Smoke("list") is not { } r) { return; }
-        var page = r.GetProperty("page").GetString()!;
-        Assert.Contains("Koronex 100", page);
-        Assert.Contains("Koroneks", page);                                                   // the other names under the name
-        Assert.Contains("TUTUKON", page);                                                    // our product chip
-        Assert.Contains("1/1 fiyatlı", page);
-        Assert.Contains("<td class=\"cp-strong\">61</td>", page);                             // the CRM usage (G2)
-        Assert.Contains("<td class=\"cp-strong\">&lt;5</td>", page);                          // "<5" as it comes
-        Assert.Contains("değiştirilmiş salımlı tablet", page);                                 // G4 form label
-        Assert.Contains("Yeni rakip ürün", page);
-        Assert.Contains("Temsilci önerileri<span class=\"cp-count\">4</span>", page);         // pending proposals (every one not applied)
-        Assert.Contains("/api/records?page=1&pageSize=25&productId=aaaaaaaa-0000-0000-0000-00000000000a", r.GetProperty("filterCall").GetString());
-        Assert.Contains("GET /api/usage?months=3&competitorIds=rrrrrrrr-0000-0000-0000-000000000001%2Crrrrrrrr-0000-0000-0000-000000000002", r.GetProperty("calls").EnumerateArray().Select(c => c.GetString()));
+        if (IndexSmoke("manage") is not { } r) { return; }
+        Assert.Equal("server", r.GetProperty("dataMode").GetString());
+        Assert.Equal("/api/records", r.GetProperty("listUrl").GetString());
+        var export = r.GetProperty("exportSpec");
+        Assert.Equal("server", export.GetProperty("mode").GetString());
+        Assert.Equal("/api/records/export", export.GetProperty("url").GetString());
+        Assert.Equal("Yeni rakip ürün", r.GetProperty("addNewText").GetString());
+        Assert.Equal(["productId", "company", "ingredient", "market", "reimbursement", "status"], Strings(r.GetProperty("filterKeys")));
+        Assert.Equal(["name", "company", "status", "updatedAt"], Strings(r.GetProperty("orderable")));               // MDM's orderBy whitelist
+        Assert.Equal(["name", "company", "activeIngredients", "formCode", "competesWithGlobalProductIds", "countryPrices", "status", "updatedAt"],
+            Strings(r.GetProperty("exportKeys")));                                                                    // the usage column is not in the file
+        Assert.DoesNotContain(Strings(r.GetProperty("callsBeforeDraw")), c => c.StartsWith("/api/people", StringComparison.Ordinal));
 
-        if (Smoke("readonly") is { } ro)
-        {
-            var p = ro.GetProperty("page").GetString()!;
-            Assert.Contains("Salt okuma", p);
-            Assert.DoesNotContain("Yeni rakip ürün", p);
-            Assert.DoesNotContain("Temsilci önerileri", p);
-            Assert.DoesNotContain("/Edit\"", p);
-            Assert.DoesNotContain("GET /api/proposals", ro.GetProperty("calls").EnumerateArray().Select(c => c.GetString()));
-        }
+        var cells = Strings(r.GetProperty("cells"));
+        Assert.Contains("Rakip 1", cells[1]);
+        Assert.Contains("ayrıca: Eski ad", cells[1]);                                // the other names under the name
+        Assert.Equal("Firma", cells[2]);
+        Assert.Contains("değiştirilmiş salımlı tablet <strong>35 mg</strong>", cells[4]);
+        Assert.Contains("TUTUKON", cells[5]);                                        // our product by name
+        Assert.Contains("1/1 fiyatlı", cells[6]);
+        Assert.Contains(">61<", cells[7]);                                           // the CRM usage of the row (G2)
+        Assert.Contains("Aktif", cells[8]);
+        Assert.Contains("Kişi 1", cells[9]);                                         // the person by id, then named
+        Assert.Contains("data-row-action=\"quickView\"", cells[10]);
+        Assert.Contains("/cp/cccccccc-0000-4000-8000-000000000001/Edit", cells[10]);  // edit: manage + an editable record
 
-        if (Smoke("empty") is { } e)
+        if (IndexSmoke("readonly") is { } ro)
         {
-            Assert.Contains("Henüz rakip ürün yok", e.GetProperty("page").GetString());
+            Assert.Equal("", ro.GetProperty("addNewText").GetString());               // "New" only with manage
+            var roCells = Strings(ro.GetProperty("cells"));
+            Assert.DoesNotContain("/Edit", roCells[10]);
+            Assert.Contains("title=\"Yetki yok\">—</span>", roCells[7]);              // no usage key: "—"
+            Assert.DoesNotContain(Strings(ro.GetProperty("drawCalls")), c => c.StartsWith("/api/usage", StringComparison.Ordinal));
         }
+    }
+
+    // ═══ WP-MDM-COMP-UI E2-7 — the Country filter and the people helper ═════════════════════════════════════
+
+    [Fact]
+    public void E2_7_the_country_options_are_the_market_set_and_the_people_are_asked_by_id_ten_at_a_time()
+    {
+        if (IndexSmoke("manage") is not { } r) { return; }
+        // the list has drawn no row (an unpriced, empty list): every country of the market set, name in the reader's language + code
+        var markets = r.GetProperty("marketOptions").EnumerateArray().Select(o => o.GetProperty("value").GetString()!).OrderBy(x => x).ToArray();
+        Assert.Equal(["AE", "AZ", "TR"], markets);
+        Assert.Contains(r.GetProperty("marketOptions").EnumerateArray(), o => o.GetProperty("text").GetString() == "Türkiye (TR)");
+
+        // 11 people on screen → 2 asks (10 + 1), every ask by ids, a second draw asks nobody again
+        var people = Strings(r.GetProperty("peopleCalls"));
+        Assert.Equal(2, people.Length);
+        Assert.All(people, c => Assert.StartsWith("/api/people?ids=", c));
+        Assert.Equal([10, 1], people.Select(c => Uri.UnescapeDataString(c["/api/people?ids=".Length..]).Split(',').Length).OrderByDescending(x => x).ToArray());
+        Assert.Empty(Strings(r.GetProperty("peopleCallsSecondDraw")));
+
+        // the helper itself (competitor-core.js) with a fake ask: 11 ids → 10 + 1, no search-less ask, a failed ask → UserShort
+        var node = RunNode(Core() + """
+            const asks = [];
+            const ids = []; for (let i = 1; i <= 11; i++) { ids.push('aaaaaaaa-0000-4000-8000-' + String(i).padStart(12, '0')); }
+            const cache = {};
+            (async () => {
+              const n = await C.loadPeople(ids.concat(['not-a-guid', null, ids[0].toUpperCase()]), cache, path => {
+                asks.push(path);
+                const got = decodeURIComponent((path.split('ids=')[1] || '')).split(',').filter(Boolean);
+                if (path.indexOf('ids=') < 0 || got.length > 10) { return Promise.resolve({ ok: false, status: 400, data: null }); }
+                if (got.length === 1) { return Promise.resolve({ ok: false, status: 503, data: null }); }
+                return Promise.resolve({ ok: true, status: 200, data: { people: got.map(id => ({ userId: id, displayName: 'N-' + id.slice(-2) })) } });
+              });
+              const again = await C.loadPeople(ids, cache, path => { asks.push(path); return Promise.resolve({ ok: true, data: { people: [] } }); });
+              const names = ids.map(id => C.personName(id, cache, { UserShort: 'kullanıcı {0}' }));
+              const opts = C.countryOptions([{ code: 'TR', name: 'Türkiye' }, { code: 'XK', name: 'Kosova' }], c => (c === 'TR' ? 'Türkiye' : c));
+              process.stdout.write(JSON.stringify({ n, again, asks, names, opts }));
+            })();
+            """);
+        if (node is null) { return; }
+        var h = JsonDocument.Parse(node).RootElement;
+        Assert.Equal(2, h.GetProperty("n").GetInt32());
+        Assert.Equal(0, h.GetProperty("again").GetInt32());
+        var asks = Strings(h.GetProperty("asks"));
+        Assert.Equal(2, asks.Length);
+        Assert.All(asks, a => Assert.StartsWith("/people?ids=", a));
+        var names = Strings(h.GetProperty("names"));
+        Assert.Equal(10, names.Count(n => n.StartsWith("N-", StringComparison.Ordinal)));
+        Assert.Equal("kullanıcı aaaaaaaa", names[10]);                                // the 503 ask: UserShort, asked once
+        Assert.Equal(["Kosova (XK)", "Türkiye (TR)"], h.GetProperty("opts").EnumerateArray().Select(o => o.GetProperty("text").GetString()!).ToArray());
+
+        Assert.DoesNotContain("'/people')", Script("competitor-pages.js"));
+        Assert.DoesNotContain("'/people'", Script("index.js"));
     }
 
     [Fact]
@@ -262,6 +339,10 @@ public sealed class CompetitorProductsWebTests
         Assert.Contains("%100", page);                                // the similarity from the server (G5)
         Assert.Contains("cp-sim likely", page);                       // ≥ 80
         Assert.Contains("Murat Demir", page);                         // the proposer's name
+        Assert.Equal("4", p.GetProperty("tabBadge").GetProperty("text").GetString());   // the pending proposals on the shared tab card
+        Assert.Contains("wcn-tab-count", p.GetProperty("tabBadge").GetProperty("className").GetString());
+        Assert.NotEmpty(Strings(p.GetProperty("peopleCalls")));
+        Assert.All(Strings(p.GetProperty("peopleCalls")), c => Assert.StartsWith("/api/people?ids=", c)); // §NE 5: never search-less
         Assert.Equal(0, p.GetProperty("putsWithoutReason").GetInt32());
         Assert.Contains("Gerekçe zorunlu.", p.GetProperty("modalAfterEmpty").GetString());
         var reject = p.GetProperty("rejectBody");
@@ -628,6 +709,7 @@ public sealed class CompetitorProductsWebTests
     [InlineData("Indications", "GET", "/api/crm/doctor-insights/products/" + Id + "/indication-profiles", InsightsRead)]
     [InlineData("Usage", "GET", "/api/crm/visit-report/v2/competitor-usage", Usage)]
     [InlineData("People", "GET", "/api/v1/meetings/lookups/attendees", People)]
+    [InlineData("Export", "GET", "/api/mdm/competitor-products/export", Read)]
     public async Task A9_every_proxy_goes_to_its_path_with_exactly_its_key(string action, string method, string path, string key)
     {
         var (denied, deniedController) = Arrange(new[] { Read, Manage, ProductRead }.Where(k => k != key).ToArray());
@@ -665,6 +747,58 @@ public sealed class CompetitorProductsWebTests
         Assert.Empty(g4.Requests);
     }
 
+    [Fact]
+    public async Task E2_5_the_list_passes_the_contract_through_the_export_needs_read_and_people_never_ask_the_directory()
+    {
+        // the list: the contract call goes through unchanged
+        var (g1, reader) = Arrange(Read);
+        const string contract = "?start=20&length=10&search=indap&orderBy=name&orderDir=desc&draw=3&market=TR&status=active";
+        reader.ControllerContext.HttpContext.Request.QueryString = new QueryString(contract);
+        Assert.Equal(200, Status(await reader.List(CancellationToken.None)));
+        Assert.Equal(GatewayUrl + "/api/mdm/competitor-products" + contract, Assert.Single(g1.Requests).Uri);
+
+        // the export: read only, bytes, no-store; the screen's composite columns ask for their parts; never start / length
+        var (g2, exporter) = Arrange(Read);
+        g2.Reply = _ =>
+        {
+            var content = new ByteArrayContent([1, 2, 3]);
+            content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("text/csv");
+            content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment") { FileName = "competitor-products-20261215.csv" };
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = content };
+        };
+        exporter.ControllerContext.HttpContext.Request.QueryString =
+            new QueryString("?format=csv&columns=name,company,formCode,countryPrices,status&search=a&orderBy=name&orderDir=asc&market=TR&start=0&length=10&draw=2&tenantId=x");
+        var file = Assert.IsType<FileContentResult>(await exporter.Export(CancellationToken.None));
+        Assert.Equal([1, 2, 3], file.FileContents);
+        Assert.Equal("text/csv", file.ContentType);
+        Assert.Equal("competitor-products-20261215.csv", file.FileDownloadName);
+        Assert.Equal("no-store", exporter.ControllerContext.HttpContext.Response.Headers.CacheControl.ToString());
+        Assert.Equal(GatewayUrl + "/api/mdm/competitor-products/export?format=csv&columns="
+            + Uri.EscapeDataString("name,aliases,company,formCode,strength,atcCode,countryPrices,pricedCount,status") + "&search=a&orderBy=name&orderDir=asc&market=TR",
+            Assert.Single(g2.Requests).Uri);
+
+        var (g3, manager) = Arrange(Manage, ProductRead, Usage, People);
+        Assert.Equal(403, Status(await manager.Export(CancellationToken.None)));     // manage alone is not read
+        Assert.Empty(g3.Requests);
+
+        var (g4, refused) = Arrange(Read);
+        g4.Reply = _ => new HttpResponseMessage((HttpStatusCode)413) { Content = new StringContent("{\"errors\":[\"EXPORT_TOO_LARGE\",\"too large\"]}", Encoding.UTF8, "application/json") };
+        Assert.Equal(413, Status(await refused.Export(CancellationToken.None)));     // MDM's refusal reaches the page as it is
+
+        // the people: neither search nor ids → 400 and NO Platform call; ids / search pass through; without the key 403
+        var (g5, people) = Arrange(People);
+        Assert.Equal(400, Status(await people.People(null, null, CancellationToken.None)));
+        Assert.Equal(400, Status(await people.People(" ", "", CancellationToken.None)));
+        Assert.Empty(g5.Requests);
+        Assert.Equal(200, Status(await people.People(null, "a,b", CancellationToken.None)));
+        Assert.Equal(GatewayUrl + "/api/v1/meetings/lookups/attendees?ids=a%2Cb", g5.Requests[^1].Uri);
+        Assert.Equal(200, Status(await people.People("Elif", null, CancellationToken.None)));
+        Assert.Equal(GatewayUrl + "/api/v1/meetings/lookups/attendees?search=Elif", g5.Requests[^1].Uri);
+        var (g6, nobody) = Arrange(Read);
+        Assert.Equal(403, Status(await nobody.People(null, "a", CancellationToken.None)));
+        Assert.Empty(g6.Requests);
+    }
+
     // ═══ 5 · seven languages, RTL, dark ══════════════════════════════════════════════════════════════════════
 
     [Fact]
@@ -688,6 +822,13 @@ public sealed class CompetitorProductsWebTests
         foreach (Match m in Regex.Matches(scripts, @"\bL\.([A-Z][A-Za-z_]+)"))
         {
             Assert.Contains(m.Groups[1].Value, CompetitorProductsIndex.ScriptKeys);
+        }
+
+        // WP-MDM-COMP-UI — the records list reads window.L10n (_IndexL10n: the page resource + the shared list words)
+        string[] sharedListWords = ["Actions", "QuickView"];
+        foreach (Match m in Regex.Matches(Script("index.js"), @"\bL\.([A-Z][A-Za-z_]+)"))
+        {
+            Assert.True(keys.Contains(m.Groups[1].Value) || sharedListWords.Contains(m.Groups[1].Value), m.Groups[1].Value);
         }
 
         var families = new Dictionary<string, string[]>
@@ -750,6 +891,7 @@ public sealed class CompetitorProductsWebTests
     private static int? Status(IActionResult result) => result switch
     {
         ContentResult c => c.StatusCode,
+        FileContentResult => 200,
         ObjectResult o => o.StatusCode ?? 200,
         StatusCodeResult s => s.StatusCode,
         _ => null
@@ -765,7 +907,7 @@ public sealed class CompetitorProductsWebTests
             "Deactivate" => c.Deactivate(id, ct), "MergeRecord" => c.MergeRecord(id, ct), "Proposals" => c.Proposals(ct), "GetProposal" => c.GetProposal(id, ct),
             "SaveDecision" => c.SaveDecision(id, ct), "SubmitDecision" => c.SubmitDecision(id, ct), "WithdrawDecision" => c.WithdrawDecision(id, ct),
             "ReviewDecision" => c.ReviewDecision(id, ct), "Products" => c.Products(ct), "Forms" => c.Forms(ct), "Indications" => c.Indications(id, ct),
-            "Usage" => c.Usage(ct), "People" => c.People(ct),
+            "Usage" => c.Usage(ct), "People" => c.People(null, Id, ct), "Export" => c.Export(ct),
             _ => throw new ArgumentOutOfRangeException(nameof(action))
         };
     }
@@ -795,6 +937,18 @@ public sealed class CompetitorProductsWebTests
         Assert.False(r.TryGetProperty("crash", out var crash), crash.ValueKind == JsonValueKind.String ? crash.GetString() : "");
         return r;
     }
+
+    private static JsonElement? IndexSmoke(string scenario)
+    {
+        var smoke = Path.Combine(Path.GetDirectoryName(WebRoot())!, "Diten.Web.Tests", "Js", "competitor-index-smoke.js").Replace("\\", "/");
+        var node = RunNode("process.argv[2] = '" + ScriptDir().Replace("\\", "/") + "'; process.argv[3] = '" + scenario + "'; require('" + smoke + "');");
+        if (node is null) { return null; }
+        var r = JsonDocument.Parse(node).RootElement.Clone();
+        Assert.False(r.TryGetProperty("crash", out var crash), crash.ValueKind == JsonValueKind.String ? crash.GetString() : "");
+        return r;
+    }
+
+    private static string[] Strings(JsonElement array) => array.EnumerateArray().Select(x => x.GetString() ?? string.Empty).ToArray();
 
     private static string Core() => "const C = require('" + Path.Combine(ScriptDir(), "competitor-core.js").Replace("\\", "/") + "');\n";
 
@@ -852,9 +1006,12 @@ public sealed class CompetitorProductsWebTests
     {
         public List<(string Method, string Uri, string? Tenant)> Requests { get; } = [];
 
+        public Func<HttpRequestMessage, HttpResponseMessage>? Reply { get; set; }
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
             Requests.Add((request.Method.Method, request.RequestUri!.ToString(), request.Headers.TryGetValues("X-Tenant-Id", out var t) ? t.Single() : null));
+            if (Reply is not null) return Task.FromResult(Reply(request));
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("{\"data\":{}}", Encoding.UTF8, "application/json") });
         }
     }

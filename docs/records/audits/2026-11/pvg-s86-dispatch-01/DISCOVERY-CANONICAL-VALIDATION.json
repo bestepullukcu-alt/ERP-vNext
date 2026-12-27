@@ -1,0 +1,12 @@
+{
+  "producer_validation": "actual unchanged production prompt_gate.report_contract with GitRepo.file callback",
+  "parse_problem": null,
+  "contract_problems": [],
+  "internal_report_sha256": "43472de6a5b9de340e38af889102cf660431d7ceaf9e7b21327d1e80137002f3",
+  "canonical_report_git_LF_sha256": "e2c18b979f64e88044d7d57ead24253820381cd53955c71a3514d0cba018c02e",
+  "report_producer_commit": "2cf830b80758cbc8d9cceab71175d527b1910d38",
+  "canonical_tool_sha256": "72d27f77dcf4aa6c40cf6bd6c44808fe79b15c9911f4cae835da637e0763368f",
+  "physical_repository_tool_sha256": "ae87a56615f581d6b648d31cfd636e97c0e8dba9f2b759d0ca1307b73482b51a",
+  "protected_repository_tool_modified": false,
+  "full_dispatch": "v1.1 failed1 retained; new version normal gate not run yet"
+}

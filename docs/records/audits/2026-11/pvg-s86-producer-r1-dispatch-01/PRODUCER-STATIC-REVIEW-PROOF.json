@@ -1,0 +1,231 @@
+{
+  "created_utc": "2026-11-25T11:58:57.834837+00:00",
+  "reviewer": "/root/pvg_r22_views_e2",
+  "requested_model_effort": "GPT-6.2-astra/high",
+  "observed_model": null,
+  "observed_effort": null,
+  "method": "Source reading, Git object and byte checks, no producer/execution",
+  "decision": "UYGUN DEĞİL",
+  "P_prime": "b0d409fa7cc26e9606a326c3075ef05c7b03c015",
+  "parent": "1c55109e81349eff15031b9fe391997b95262501",
+  "tree": "caabdb570ac9303a1a5e3bb365454c396b411951",
+  "M": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+  "M_tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+  "changed_paths": [
+    "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1"
+  ],
+  "script_blob": "a97cac950b17a6f70b083dc13f838b3142bd71a2",
+  "script": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R1-01\\measure-native.ps1",
+    "bytes": 80406,
+    "sha256": "63378f0650f4e83eceda7e7ec9e65bdee213be4c149ce00a29117a40fa512acd"
+  },
+  "identical_review_copy": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R1-01\\measure-native.ps1",
+    "bytes": 80406,
+    "sha256": "63378f0650f4e83eceda7e7ec9e65bdee213be4c149ce00a29117a40fa512acd"
+  },
+  "LF": 1388,
+  "CR": 0,
+  "BOM": false,
+  "prompt_sha256": "513dcd45f0201e1faa4d757e57592d6fa14ed749b16ea642c5208efc36b875bd",
+  "source_pack_sha256": "1264bbb370f71e554ba1470bea8a131f61a16444a193eb77f0f52b3210cc68e6",
+  "source_pack_count": 43,
+  "sources_at_M": [
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/scripts/dl3_host_smoke.sh",
+      "sha256_at_M": "63e47f8182909087144bc14027e796e99b9d2361e0f8143d1cba756208c38a8d",
+      "equals_R1_baseline": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/scripts/dl8_gateway_smoke.sh",
+      "sha256_at_M": "1ec92a1bcdd389ecdb6310d68a0c11ea47f187b9a59205f9cd6ad519d1cba198",
+      "equals_R1_baseline": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/scripts/dl4d_options_smoke.sh",
+      "sha256_at_M": "27fd307e35957342f5ab58f83a6a16d7cee557fee6658b9385db5cdc5846ccbb",
+      "equals_R1_baseline": true
+    },
+    {
+      "path": "scripts/run_record.py",
+      "sha256_at_M": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+      "equals_R1_baseline": true
+    },
+    {
+      "path": "scripts/known_failures.py",
+      "sha256_at_M": "55abd9ac2f6e7dc2ccc2ec8890c68b26d25878d33d906e44b6aac1bc8e9a0771",
+      "equals_R1_baseline": true
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "sha256_at_M": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+      "equals_R1_baseline": true
+    },
+    {
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+      "sha256_at_M": "816eb80ade69d4823570cdb0574fa082ba906ee5bb8b868e6b559677dd856e83",
+      "equals_R1_baseline": true
+    },
+    {
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceHostEnvironmentTests.cs",
+      "sha256_at_M": "84e8400d73ab2523086ae99b79716ec6734b531ed0078e9036f1bc1d55050713",
+      "equals_R1_baseline": true
+    },
+    {
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceRuntimeApprovalTests.cs",
+      "sha256_at_M": "2e631d191bb4ee448c4fa3b3cab05424ec367083a50ba0077c9ac8d06c25e226",
+      "equals_R1_baseline": true
+    },
+    {
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeOptionsTests.cs",
+      "sha256_at_M": "bd292a34a7ed907e307bc87beaea37b0e094b6ba618c90854524573610de1bf6",
+      "equals_R1_baseline": true
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "sha256_at_M": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+      "equals_R1_baseline": true
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeOptionSets.cs",
+      "sha256_at_M": "36ff46944d5e98e8eca101cb55e039c426f6b5986973c9687afc3ac79f2bafcb",
+      "equals_R1_baseline": true
+    },
+    {
+      "path": "gateway/Diten.ApiGateway/Program.cs",
+      "sha256_at_M": "210fb4fbbca60a2eb9fbec6d909e3220d2780e155938b0da69cedd21ef0d7c40",
+      "equals_R1_baseline": true
+    },
+    {
+      "path": "gateway/Diten.ApiGateway/ocelot.json",
+      "sha256_at_M": "0ca0bc5f02d507b5ca928aee955510063243978e5a0cfef30cd4a0446bb0f674",
+      "equals_R1_baseline": true
+    }
+  ],
+  "plan_sha256": "b4a03299147b5d10124748823347ea420ed1540d3f5deb330a5b5603136db9be",
+  "sources_json_sha256": "473c5645adde3f3d8de9efb8da90bf6bf6c322900be14c6d635fed37db6f0e66",
+  "prior_review_inputs": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-01\\STATIC-REVIEW.md",
+      "bytes": 8112,
+      "sha256": "1456d0b5ae0f86b9f6c0b684c2bcefcd563206821e0dd70432ee23a8061a940c"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R1-01\\PRELIMINARY\\FEEDBACK.md",
+      "bytes": 4340,
+      "sha256": "a2fc59df209a56e8f1e5dcffe811f5cd4710c1d6ad5efafe8c5c2da600cee533"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R1-01\\WRITER-PARSE-02.json",
+      "bytes": 561,
+      "sha256": "165b5783b8f32bebf1dda94b63354140d424b83d6637982e45702f02459f7045"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R1-01\\WRITER-REPORT.md",
+      "bytes": 5975,
+      "sha256": "877449767d5761c17cfa110e14b09a63c27177e2bea81b408178716a2efa30fe"
+    }
+  ],
+  "closed_code_criteria": [
+    1,
+    5,
+    7
+  ],
+  "partially_open_code_criteria": {
+    "2": [
+      "B2"
+    ],
+    "3": [
+      "B1"
+    ],
+    "4": [
+      "B3a host cwd",
+      "B3b refusal TCP observations"
+    ],
+    "6": [
+      "B4"
+    ]
+  },
+  "open_findings": {
+    "B1": {
+      "severity": "HIGH",
+      "lines": [
+        356,
+        364,
+        502,
+        507,
+        1325
+      ],
+      "contract": "PLAN.md:40"
+    },
+    "B2": {
+      "severity": "MEDIUM",
+      "lines": [
+        376,
+        499,
+        507,
+        1313,
+        1316
+      ]
+    },
+    "B3": {
+      "severity": "HIGH",
+      "subissues": {
+        "host_cwd": [
+          348,
+          456,
+          996,
+          998,
+          1034,
+          1046,
+          1123
+        ],
+        "refusal_sample_count_only": [
+          624,
+          629,
+          743,
+          753
+        ]
+      }
+    },
+    "B4": {
+      "severity": "MEDIUM",
+      "lines": [
+        248,
+        376,
+        568,
+        571,
+        622,
+        637,
+        946,
+        959,
+        1354
+      ],
+      "prior_helper": "dl3_host_smoke.sh:305"
+    }
+  },
+  "counts_by_group": {
+    "HIGH": 2,
+    "MEDIUM": 2,
+    "concrete_gaps": 5
+  },
+  "author_parse_only": {
+    "exit": 0,
+    "errors": 0
+  },
+  "reviewer_runs": {
+    "parser": 0,
+    "tests": 0,
+    "Evaluate": 0,
+    "Collect": 0,
+    "Phase0": 0,
+    "HTTP": 0,
+    "build": 0
+  },
+  "report": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R1-01\\STATIC-REVIEW.md",
+    "bytes": 8439,
+    "sha256": "6d218c7eafb96480d125de2611f0846eab744f62e7be46e4072ee340f1146cdf"
+  }
+}

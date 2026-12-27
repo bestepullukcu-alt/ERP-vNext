@@ -16,6 +16,9 @@
  * the presentation / Finish (/CRM/VisitPresentation), and E3 — the evidence dialog (photo: file or webcam, JPEG at most
  * 1600 px, quality 0.85; the browser position; the server's start time) whose Start follows the tenant setting
  * (contract.policy) and posts multipart to /api/execution/start. The distance is the SERVER's; this page only shows it.
+ * WP-VW-W4-FIX-e — the unplanned-visit dialog reads the doctor's institutions (one link: automatic; several: the rep
+ * picks; none: the contact target as before) and takes optional products; the detail panel says "no institution"
+ * instead of "—", marks the extra products and opens "edit products" (extra-products.js; the CRM decides, §0.7).
  */
 (function (window, document) {
     'use strict';
@@ -24,6 +27,8 @@
     const TC = window.VisitPlanningTargetsCore || null; // WP-VW-W2 (WEB-b) — Plan mode needs the shared Targets rules
     const F = window.VisitPlanningFormat;
     const L = window.VisitWorkspaceL10n || {};
+    const XC = window.VisitExtraProductsCore || null; // WP-VW-W4-FIX-e — the extra-product rules
+    const XP = window.VisitExtraProducts || null;     // WP-VW-W4-FIX-e — the ONE product picker
     const root = document.getElementById('vw-root');
     if (!C || !F || !root) { return; }
 
@@ -38,7 +43,9 @@
         contacts: root.getAttribute('data-can-search-contacts') === 'true',
         pharmacies: root.getAttribute('data-can-search-pharmacies') === 'true', // W4-FIX-c (G-3) — crm.account.read
         plan: root.getAttribute('data-can-plan') === 'true', // the Visit Planning read + generate keys
-        execute: root.getAttribute('data-can-execute') === 'true' // WP-VW-W3 — crm.visit-execution.read + record
+        execute: root.getAttribute('data-can-execute') === 'true', // WP-VW-W3 — crm.visit-execution.read + record
+        links: root.getAttribute('data-can-read-contact-accounts') === 'true', // WP-VW-W4-FIX-e — crm.account-contact.read
+        products: root.getAttribute('data-can-edit-products') === 'true' && !!XC && !!XP // WP-VW-W4-FIX-e — manage + plan read
     };
     const presentationBase = root.getAttribute('data-presentation-url') || '/CRM/VisitPresentation';
     const reportBase = root.getAttribute('data-report-url') || '/CRM/VisitReport'; // WP-VW-W4 (W4-WEB-a)
@@ -440,7 +447,8 @@
         tagBox.classList.toggle('d-none', !tags);
 
         // D2 — the institution block: the map placeholder, the name, the address, "Sal 6 Eki · 14:00–14:25 · 25 dk"
-        el('vw-detail-account').innerHTML = F.bidi(v.accountDisplayName || '—');
+        // WP-VW-W4-FIX-e — a visit without an institution says so (never a bare "—")
+        el('vw-detail-account').innerHTML = v.accountDisplayName ? F.bidi(v.accountDisplayName) : '<span class="text-muted">' + esc(L.NoInstitution || '') + '</span>';
         const address = el('vw-detail-address');
         address.innerHTML = v.accountAddress ? F.bidi(v.accountAddress) : '';
         address.classList.toggle('d-none', !v.accountAddress);
@@ -473,7 +481,8 @@
                 const parts = [c.stageName ? F.bidi(c.stageName) : '', steps ? esc(fmt(L.ContentSteps || '{0}', steps)) : noContent, minutes != null ? esc(fmt(L.AboutMinutes || '{0}', minutes)) : ''].filter(Boolean);
                 return '<div class="vw-prod"><span class="vw-prod-no">' + (i + 1) + '</span><div class="flex-grow-1" style="min-width:0">'
                     + '<div class="d-flex gap-1 align-items-center flex-wrap"><span class="vw-prod-name">' + F.bidi(C.productLabel(c)) + '</span>'
-                    + '<span class="vw-role ' + (promo ? 'vw-role-promo' : 'vw-role-reminder') + '">' + esc(L[promo ? 'RolePromo' : 'RoleReminder'] || '') + '</span></div>'
+                    + '<span class="vw-role ' + (promo ? 'vw-role-promo' : 'vw-role-reminder') + '">' + esc(L[promo ? 'RolePromo' : 'RoleReminder'] || '') + '</span>'
+                    + (XC && XC.isExtra(c) ? '<span class="vw-extra-chip">' + esc(L.XpExtra || '') + '</span>' : '') + '</div>'
                     + (parts.length ? '<div class="small">' + parts.join(' · ') + '</div>' : '') + '</div></div>';
             }).join('')
             : '<div class="text-muted">' + esc(L.NoContent || '') + '</div>';
@@ -484,6 +493,9 @@
         const reminders = items.length - promos; // the mockup: no "+ 0 reminder"
         estBox.innerHTML = est ? '<i class="bx bx-stopwatch"></i> ' + esc(reminders > 0 ? fmt(L.EstimateLine || '{2}', promos, reminders, est.minutes) : fmt(L.EstimateLineNoReminder || '{1}', promos, est.minutes)) : '';
         estBox.classList.toggle('d-none', !est);
+        // WP-VW-W4-FIX-e (§NE 5) — "edit products" on a stored (approved / unplanned) visit per §0.7; a draft week keeps "apply products"
+        const editBtn = el('vw-detail-edit-products');
+        if (editBtn) { editBtn.classList.toggle('d-none', !(perms.products && XC.editMode(v))); }
 
         renderPrevious(v);
         renderFrequency(v);
@@ -1126,11 +1138,66 @@
     // ── unplanned visit (today only) ─────────────────────────────────────────────────────────────────────────
     // W4-FIX-c (G-3) — the target is a doctor (contact) or a pharmacy (a pharmacy-type account); (G-4) the body sends the
     // time window (start + end) or no time at all — see workspace-core unplannedBody.
-    const unp = { type: 'contact', targetId: null, timer: null };
+    // WP-VW-W4-FIX-e (§NE 4) — choice: the doctor's institutions (XC.linkChoice) or null (none read / read failed: as before)
+    const unp = { type: 'contact', targetId: null, timer: null, choice: null, linkId: null, reading: false, linkAsk: 0, picker: null };
+
+    function syncUnplanned() {
+        const pickLink = !!unp.choice && unp.choice.mode === 'choose' && !unp.linkId;
+        el('vw-unp-save').disabled = !unp.targetId || unp.reading || pickLink;
+    }
+
+    function renderUnpAccount() {
+        const c = unp.choice;
+        const box = el('vw-unp-account-box'), none = el('vw-unp-account-none'), sel = el('vw-unp-account');
+        if (!box || !none || !sel) { return; }
+        box.classList.toggle('d-none', !c || c.mode === 'none');
+        none.classList.toggle('d-none', !c || c.mode !== 'none');
+        none.textContent = c && c.mode === 'none' ? (L.UnpAccountNone || '') : '';
+        if (c && c.mode !== 'none') {
+            sel.innerHTML = (c.mode === 'choose' ? '<option value="">' + esc(L.UnpAccountPick || '') + '</option>' : '')
+                + c.links.map(l => '<option value="' + esc(l.linkId) + '"' + (l.linkId === unp.linkId ? ' selected' : '') + '>' + esc(l.accountName || l.accountCode || '') + '</option>').join('');
+            sel.disabled = c.mode === 'auto';
+            const req = el('vw-unp-account-req'); if (req) { req.classList.toggle('d-none', c.mode !== 'choose'); }
+        }
+    }
+
+    /** No doctor chosen (a new search, another type): no institution, no product block. */
+    function resetDoctor() {
+        unp.linkAsk++;
+        unp.choice = null; unp.linkId = null; unp.reading = false;
+        renderUnpAccount();
+        const box = el('vw-unp-products-box'); if (box) { box.classList.add('d-none'); }
+    }
+
+    /** A doctor was chosen: read the institutions (a failure leaves the dialog as before) and show the product block. */
+    function chooseDoctor(contactId) {
+        resetDoctor();
+        const box = el('vw-unp-products-box');
+        if (box && perms.products) {
+            if (!unp.picker) {
+                unp.picker = XP.create({ host: el('vw-unp-products'), L: L, searchUrl: planBase + '/products', contentUrl: planBase + '/product-content', unplanned: true, chips: [] });
+            }
+            box.classList.remove('d-none');
+        }
+        if (!perms.links || !XC) { syncUnplanned(); return; }
+        const asked = unp.linkAsk;
+        unp.reading = true;
+        syncUnplanned();
+        get('/contacts/' + encodeURIComponent(contactId) + '/accounts').then(r => {
+            if (asked !== unp.linkAsk || unp.targetId !== contactId) { return; } // another doctor / type since
+            unp.reading = false;
+            const d = r.ok && r.body ? r.body.data : null;
+            unp.choice = r.ok ? XC.linkChoice(Array.isArray(d) ? d : (d && Array.isArray(d.items) ? d.items : [])) : null;
+            unp.linkId = unp.choice ? unp.choice.linkId : null;
+            renderUnpAccount();
+            syncUnplanned();
+        });
+    }
 
     function setUnplannedType(type) {
         unp.type = type === 'pharmacy' && perms.pharmacies ? 'pharmacy' : 'contact';
         unp.targetId = null;
+        resetDoctor();
         el('vw-unp-search').value = '';
         el('vw-unp-results').innerHTML = '';
         el('vw-unp-save').disabled = true;
@@ -1148,6 +1215,7 @@
         el('vw-unp-day').textContent = F.dayLabel(todayYmd());
         el('vw-unp-error').classList.add('d-none');
         el('vw-unp-save').disabled = true;
+        if (unp.picker) { unp.picker.set([], true); } // a new visit starts without products
         showModal('vw-unplanned-modal');
     }
 
@@ -1156,6 +1224,7 @@
         const pharmacy = unp.type === 'pharmacy';
         clearTimeout(unp.timer);
         unp.targetId = null;
+        resetDoctor();
         el('vw-unp-save').disabled = true;
         if (q.length < 2 || !(pharmacy ? perms.pharmacies : perms.contacts)) { el('vw-unp-results').innerHTML = ''; return; }
         unp.timer = setTimeout(() => {
@@ -1177,12 +1246,62 @@
     }
 
     function saveUnplanned() {
-        if (!unp.targetId) { return; }
+        if (!unp.targetId || unp.reading) { return; }
+        const doctor = unp.type === 'contact';
+        if (doctor && unp.choice && unp.choice.mode === 'choose' && !unp.linkId) { return; } // several institutions: one is required
         el('vw-unp-save').disabled = true;
-        post('/planned-visits/unplanned', C.unplannedBody({ type: unp.type, id: unp.targetId }, todayYmd(), el('vw-unp-time').value || null, Date.now())).then(r => {
-            el('vw-unp-save').disabled = false;
+        // WP-VW-W4-FIX-e — the doctor's link (the CRM derives the institution) and the optional products
+        const target = { type: unp.type, id: unp.targetId, linkId: doctor ? unp.linkId : null };
+        const products = doctor && unp.picker && perms.products ? XC.productsBody(unp.picker.chips()) : [];
+        post('/planned-visits/unplanned', C.unplannedBody(target, todayYmd(), el('vw-unp-time').value || null, Date.now(), products)).then(r => {
+            syncUnplanned();
             if (r.ok) { hideModal('vw-unplanned-modal'); toast(L.Saved || ''); load(true); return; }
             const box = el('vw-unp-error'); box.textContent = C.errorText(r, L); box.classList.remove('d-none');
+        });
+    }
+
+    // ── WP-VW-W4-FIX-e (§NE 5) — the visit's products from the detail panel ─────────────────────────────────
+    // Plan products are locked chips (never sent); the extras are the rep's (in progress: the stored ones locked, add only).
+    const xp = { visit: null, picker: null, before: [] };
+
+    function syncExtra() { el('vw-xp-save').disabled = !xp.picker || !XC.changed(xp.before, xp.picker.chips()); }
+
+    function openExtraProducts() {
+        const v = state.current;
+        const mode = perms.products ? XC.editMode(v) : null;
+        if (!v || !mode) { return; }
+        xp.visit = v;
+        xp.before = XC.chipsOf(v.plannedContent, mode);
+        const unplanned = v.source === 'unplanned';
+        if (!xp.picker) {
+            xp.picker = XP.create({ host: el('vw-xp-picker'), L: L, searchUrl: planBase + '/products', contentUrl: planBase + '/product-content', unplanned: unplanned, chips: xp.before, onChange: syncExtra });
+        } else {
+            xp.picker.set(xp.before, unplanned);
+        }
+        el('vw-xp-target').innerHTML = F.bidi(v.targetDisplayName || '');
+        setText('vw-xp-hint', L[mode === 'append' ? 'XpHintAppend' : 'XpHintFull'] || '');
+        el('vw-xp-error').classList.add('d-none');
+        syncExtra();
+        showModal('vw-xp-modal');
+    }
+
+    function saveExtraProducts() {
+        const v = xp.visit;
+        if (!v || !xp.picker) { return; }
+        el('vw-xp-save').disabled = true;
+        const id = v.plannedVisitId;
+        call('PUT', '/planned-visits/' + encodeURIComponent(id) + '/extra-products', { products: XC.productsBody(xp.picker.chips()) }).then(r => {
+            if (!r.ok) {
+                syncExtra();
+                const box = el('vw-xp-error'); box.textContent = C.errorText(r, L); box.classList.remove('d-none');
+                return;
+            }
+            hideModal('vw-xp-modal');
+            toast(L.XpSaved || L.Saved || '');
+            load(true).then(() => {
+                const next = (state.data ? state.data.visits : []).find(x => x.plannedVisitId === id);
+                if (next && state.current && state.current.plannedVisitId === id) { openDetail(next); }
+            });
         });
     }
 
@@ -1509,7 +1628,7 @@
         if (c) {
             unp.targetId = c.getAttribute('data-contact') || c.getAttribute('data-pharmacy');
             document.querySelectorAll('#vw-unp-results [data-contact], #vw-unp-results [data-pharmacy]').forEach(b => b.classList.toggle('active', b === c));
-            el('vw-unp-save').disabled = false;
+            if (c.getAttribute('data-contact')) { chooseDoctor(unp.targetId); } else { syncUnplanned(); } // WP-VW-W4-FIX-e
         }
     });
     document.addEventListener('change', e => {
@@ -1531,6 +1650,9 @@
     on('vw-unplanned-open', 'click', openUnplanned);
     on('vw-unp-search', 'input', searchContacts);
     on('vw-unp-save', 'click', saveUnplanned);
+    on('vw-unp-account', 'change', e => { unp.linkId = e.target.value || null; syncUnplanned(); }); // WP-VW-W4-FIX-e
+    on('vw-detail-edit-products', 'click', openExtraProducts);
+    on('vw-xp-save', 'click', saveExtraProducts);
     on('vw-prev', 'click', () => navigate(-1));
     on('vw-next', 'click', () => navigate(1));
     on('vw-today', 'click', () => navigate(0));

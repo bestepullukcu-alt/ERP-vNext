@@ -223,6 +223,12 @@ def content_lines(text: str) -> list[str]:
     return [l.rstrip(" \r") for l in text.replace("\r\n", "\n").split("\n") if l.strip()]
 
 
+def exact_rows(data: bytes) -> list[bytes]:
+    """The append-only ledgers' rows with their own bytes (a CRLF row keeps its \\r, trailing spaces stay); blank lines
+    are skipped, as in content_lines. Used by `history --base` (byte_prefix_problems)."""
+    return [l for l in data.split(b"\n") if l.strip()]
+
+
 def parse_tsv(text: str, columns: list[str], what: str) -> list[dict]:
     numbered = [(n, l) for n, l in enumerate(text.replace("\r\n", "\n").split("\n"), 1) if l.strip()]
     if not numbered or numbered[0][1].rstrip(" \r").split("\t") != columns:
@@ -3011,6 +3017,30 @@ def self_test_review(cases: list) -> None:
     cases.append(("sabotage CT-APR-02 (Codex K5): a merge that keeps every row but moves the approval A1 behind its revoke "
                   "R1 -> append-only problem", bool(append_only_problems(root, "HEAD"))))
     g("reset", "-q", "--hard", k4)
+    # MDM-FU08 finding 2026-12-21 (owner «Evet, düzelt»): a row whose line-ending \r alone is dropped is a changed row —
+    # merge 9cb72b4fa did this to 8 CRLF rows of reviews.tsv and the history guard (content_lines) did not see it
+    g("config", "core.autocrlf", "false")
+    g("checkout", "-q", "-b", "crlf-base")
+    crlf_row = "CRLF-A a row written with CRLF"
+    put(APPROVALS, get(APPROVALS) + crlf_row + "\r\n")
+    commit("a CRLF row (the base)")
+    bytes_msg = lambda ref: "\n".join(history(root, ref, "crlf-base")[1])
+    g("checkout", "-q", "-b", "crlf-ok")
+    put(APPROVALS, get(APPROVALS) + "CRLF-B a later LF row\n")
+    commit("an LF row after it")
+    cases.append(("MDM-FU08: an LF row after the base's CRLF row, the CRLF row untouched -> history --base clean",
+                  history(root, "crlf-ok", "crlf-base")[0] == 0 and "bayt olarak" not in bytes_msg("crlf-ok")))
+    g("checkout", "-q", "-b", "crlf-bad", "crlf-base")
+    put(APPROVALS, get(APPROVALS).replace(crlf_row + "\r\n", crlf_row + "\n") + "CRLF-B a later LF row\n")
+    commit("the base's CRLF row loses its \\r (the 9cb72b4fa case)")
+    cases.append(("sabotage MDM-FU08: a base row loses only its \\r (text the same, bytes changed) -> history --base red, "
+                  "named as a \\r difference",
+                  history(root, "crlf-bad", "crlf-base")[0] == 1 and "yalnız satır sonu \\r farkı" in bytes_msg("crlf-bad")))
+    put(APPROVALS, get(APPROVALS).replace(crlf_row + "\n", crlf_row + "\r\n"))
+    commit("the \\r restored (the 1e8099d02 case)")
+    cases.append(("MDM-FU08: the same branch after the \\r is restored -> history --base clean (ends compared)",
+                  history(root, "crlf-bad", "crlf-base")[0] == 0 and "bayt olarak" not in bytes_msg("crlf-bad")))
+    g("checkout", "-q", "main")
     # S-42: a CT branch that wrote its own row takes main in with `git merge main` (the branch is the FIRST parent) after
     # another CT's row reached main; card §7a-2 puts the own row below main's rows
     s42_start = g("rev-parse", "HEAD").strip()
@@ -4487,6 +4517,30 @@ def ci_main(root: str, before: str, after: str) -> tuple[int, list[str]]:
     return (1 if red else 0), lines
 
 
+def byte_prefix_problems(root: str, base: str, ref: str, path: str) -> list[str]:
+    """MDM-FU08 finding 2026-12-21 (owner «Evet, düzelt»): every row the ledger had at merge-base(base, ref) stays at
+    `ref`, in order, as a BYTE prefix — a row whose line-ending \\r alone was dropped is a changed row. Merge 9cb72b4fa
+    rewrote 8 CRLF rows of reviews.tsv that way; the per-commit walk (content_lines folds \\r) did not see it, and stays
+    as it is so main's own past CRLF edits are not re-judged. Compared at the two ends only: a branch that broke the bytes
+    and restored them later is clean."""
+    mb = git(root, "merge-base", base, ref, ok_fail=True)
+    if mb is None:
+        return []
+    mb = mb.decode().strip()
+    old, new = read(root, mb, path), read(root, ref, path)
+    if not old:
+        return []
+    old_rows, new_rows = exact_rows(old), exact_rows(new or b"")
+    for i, row in enumerate(old_rows):
+        if i >= len(new_rows) or new_rows[i] != row:
+            got = new_rows[i] if i < len(new_rows) else None
+            how = (" — yalnız satır sonu \\r farkı" if got is not None and got.rstrip(b"\r") == row.rstrip(b"\r")
+                   else "")
+            return [f"{path} {ref[:12]}'de ortak taban {mb[:12]}'nin satırları bayt olarak korunmamış (ilk fark: "
+                    f"{i + 1}. dolu satır{how})"]
+    return []
+
+
 def history(root: str, ref: str, base: str | None = None) -> tuple[int, list[str]]:
     """S-91: append-only problems of APPROVALS and REVIEWS at `ref`; with `base`, only those whose commit is not
     already a problem at `base` (a pull request is red only for a break it brings)."""
@@ -4505,6 +4559,7 @@ def history(root: str, ref: str, base: str | None = None) -> tuple[int, list[str
         key = lambda x: x.split(" ")[1][:12] if " " in x else x
         old = {(p, key(x)) for p in files for x in append_only_problems(root, b, p, main)}
         now = [(p, x) for p, x in now if (p, key(x)) not in old]
+        now += [(p, x) for p in files for x in byte_prefix_problems(root, b, c, p)]
     head = [f"APPEND-ONLY — {ref}" + (f" (yalnız {base}'e göre yeni)" if base else "")]
     if now:
         return 1, head + [x for _, x in now] + ["çıkış: 1"]

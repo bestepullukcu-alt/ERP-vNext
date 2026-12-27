@@ -1,0 +1,122 @@
+{
+  "source_pins": [
+    {
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-04-CASE-PROCESSING.md",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "90e1530ce4d23444c401283c76f79d02ccdac440892eba4388c68d112a9d9074",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-05-MEDDRA-DECISIONS.md",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "9caa34576d8d6e4caf421e56aa83163aecc1062e748bea253b8f4cdd5a11dcb1",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "85d5b5395b5c3141bd5b4bba1a5c0533541ec9f55e8d09a113fedcbf2049fa9a",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "eeac098d811fb7c08c27aa25afdbadd10fbbb4656a6af402c8735da37a02e315",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "94a419410ed9266eab6d05d752fe7e89ed1d1c32a0a1e3f70c01f571ddb114d2",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "0383e9feb223f82c52b529f6eb7d38788ce76210ff2fdb1721aad5d4cf550e6a",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-NEXT-DECISIONS.md",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "3be249a46c1801a213da7cd8d107f51568deb262b287b8236c2dccb8f078d93e",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "3561acb6044514c905791364bf59690f4853bcc15e451439a6f6e73803f5852b",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "execution/delivery/ct-queue-registry.tsv",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "713e2b2a5697d15368828625f3a16f34d6bdf4d2b1ba6061efebd818a0e38ecd",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "execution/approvals/approvals.tsv",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "8716dc734826faec606047abb5a2b6ed191ea11f44704445ce9cbea6efec9d90",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "execution/approvals/reviews.tsv",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "469b6bb45db6ebf624993cedd33be6faf1a085827ecc44f3b187914bebde3100",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "execution/approvals/approvers.tsv",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "f71187433e3277680c246f53a2b26f15bcddb0eab92ca229e08ef2efa021537c",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "scripts/pack_approval.py",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "5a1d538ea09b1b40c2495fd34fd8048a1eed7e436ddb08f8079bd4a1a990e283",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "ref": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+      "sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+      "live_normalized_equal": true
+    }
+  ],
+  "author_frozen_files_verified": 3,
+  "source_mismatches": 0,
+  "security_frozen_verified": 23,
+  "ci_raw_at_utc": "2026-12-23T10:06:02.324407+00:00"
+}

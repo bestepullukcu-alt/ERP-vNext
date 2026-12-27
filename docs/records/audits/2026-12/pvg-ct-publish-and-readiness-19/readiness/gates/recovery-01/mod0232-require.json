@@ -1,0 +1,25 @@
+{
+  "name": "mod0232-require",
+  "source_commit": "a556c652c9c96920897f42ac528d4206d4aa371f",
+  "status": "NOT-RUN",
+  "actual_exit": null,
+  "gate_verdict": null,
+  "argv_plan": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "scripts/ct_queue.py",
+    "require",
+    "PVG-M1-05",
+    "--queue",
+    "pvg",
+    "--in-force"
+  ],
+  "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "started_at_utc": null,
+  "ended_at_utc": null,
+  "stdout": null,
+  "stderr": null,
+  "reason": "Root stopped plan before second require started"
+}

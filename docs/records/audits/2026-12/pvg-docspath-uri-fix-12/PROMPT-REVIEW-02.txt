@@ -1,0 +1,20 @@
+PROMPT İNCELEME KAYDI v1
+wp: WP-0230-DOCSPATH-URI-01
+prompt: PVG-WP-0230-DOCSPATH-URI-01-P v1.1
+prompt-sha256: be64d305b5ace360849d8e58d1fc52542c9b1a641df29b8b136a4da4bbe5ceab
+kaynak-paketi-sha256: 5bbfd45bdf210c839d29d3c6f70a7f9fb8e4b858454217e4907108aaaf6c86b8
+yazar: /root
+inceleyen: /root/pvg_uri_prompt_high_12
+kontrol sözleşme: tamam — docs/records/decisions/2026-12/pvg-docspath-uri-xmc-approval-2026-12-21.md:15,21 alıntıları tek dosyalık URI ayrımını, mixed-line yerel ihlalin reddini ve gerçek sabotajı bağlıyor; API/İzin N/A gerekçeleri bakım kapsamıyla uyumlu. v1.1 teknik/test şartları v1.0 ile aynı.
+kontrol dosyalar: tamam — tests/architecture/TenantArchitecture.ArchitectureTests/DocsPathGuardTests.cs tek yazma yolu; Slashed/Combined/Hits/Classify/VerifyRoot, authority, contracts, nestedDocs ve presence korunuyor. docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-05-SOURCES.json iki SAP URL'siyle değişmemiş; önceki 17 paket blob'u aynı, tek yeni kaynak PREPARATION-02.md.
+kontrol ct-onayı: tamam — docs/records/decisions/2026-12/pvg-docspath-uri-xmc-approval-2026-12-21.md approved/tam WP bağını ve kullanıcı kapsam onayını koruyor. docs/records/audits/2026-12/pvg-docspath-uri-fix-12/PREPARATION-02.md eski sonuçsuz gate'in PASS olmadığını açıklar; yeni normal check 0 ve ayrı Root CODE GO zorunlu, bu inceleme bunların yerine geçmez.
+kontrol kabul: tamam — docs/records/audits/2026-12/pvg-docspath-uri-fix-12/ct_guard_evidence.py ve BASELINE-02.json aynı guard için korunmuş; exact filtered/full komutlar, case sayısı/TRX, URI/local/mixed/invalid URI ve gerçek assertion mutant RED/özgün GREEN isteniyor. PREPARATION-02.md yeni raporun üretici bağını açıklar; bu incelemede canonical raporun gerçek parse_report None ve report_contract [] sonucu bağımsız ölçüldü.
+kontrol durma: tamam — .antigravity/rules/git-safety.md, .antigravity/rules/cross-module-change-consent.md ve docs/guides/operations/control-tower-operating-card.md ile uyumlu kapsam/HEAD/dirty/tek writer/gate/kurulum/ölçülemeyen assertion duruşları mevcut; yalnız temiz beklenen worker ölçüldü, kod veya test başlatılmadı.
+kontrol risk: tamam — docs/guides/operations/control-tower-sop.md §9.1/§20.2 HIGH bağımsız kayıt ve kaynak sürüm bağını gerektiriyor; PREPARATION-02.md eski CRLF üretici kusurunu saklamıyor. Yeni LF üretici/helper fiziksel baytları üretici commit ve Expected HEAD ile birebir eş; .antigravity/rules/code-style.md S-56 koşullu tr-TR ve mutant şartı korunuyor.
+bulgu: engelleyici · kapandı · v1.0 DISCOVERY.txt producer hash'i Git commit'indeki araçla eşleşmiyordu; önceki inceleme bunu bağımsız doğrulamayı kaçırdı. v1.1 immutable yeni canonical rapora bağlı; gerçek üretim report_contract [] ve parse_report None ile yeni bağ ölçüldü, eski kayıt PASS sayılmadı.
+kritik-açık: 0
+engelleyici-açık: 0
+karar: UYGUN — v1.1 prompt incelemesi; dağıtım yetkisi değildir.
+istenen model-effort: inherited
+fiili model-effort: unknown/unmeasured
+inceleme-tarihi: 2026-12-22

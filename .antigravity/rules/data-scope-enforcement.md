@@ -103,6 +103,39 @@ Dört davranış ezberlenir:
   cevap "istisnamız var" değil, kendi iş paketidir: hesabı organizasyona bağlamak servisler arası bir iştir ve
   öyle planlanır.
 
+- **Şirketler arası kişi seçici (adlı istisna; sahip kararı 2026-12-10, MOD-0024-FU02 karar 14).** Aşağıda adı yazılı
+  iki kişi araması, kiracıdaki bütün tüzel kişilerden kişi gösterebilir. Amaç, başka şirketteki birinden iş istemek ya
+  da onu onaycı seçmektir. Bu yalnız aşağıdaki sınırların HEPSİ birlikte sağlanırsa geçerlidir:
+  1. **Arama zorunlu.** Terimsiz ya da en az uzunluktan kısa terimle gelen istek liste döndürmez. En az uzunluk modül
+     paketinde yazılıdır.
+  2. **En çok 20 satır.** Sayfalama yoktur; daha fazla sonuç için arama daraltılır.
+  3. **Hız sınırlı.** Kullanıcı başına `people-search` hız politikası uygulanır; değeri modül paketinde yazılıdır.
+  4. **Ekranda yalnız ad + pozisyon + şirket.** Satır kişinin adını, pozisyon adını ve tüzel kişisinin (şirketin)
+     adını taşır. Satırda kullanıcı kimliği de kalır: ekranda gösterilmez, yalnız seçim için kullanılır. Birim adı,
+     e-posta, telefon ve başka kimlik taşımaz.
+  5. **Kiracı ve yetki yerinde kalır.** İstisna yalnız bu kuralın (§3) daraltmasını kaldırır. Uç yine yetkiyle
+     korunur (`[HasPermission]`), yine yalnız çağıranın kiracısını okur (`multi-tenancy`); önbellek kiracı
+     anahtarlıdır.
+
+  İstisnaya girebilecek yüzeyler yalnız şu ikisidir: görev talebi alıcı araması (MOD-0024-FU02) ve onaycı seçicisi
+  (`lookups/decision-makers`, MOD-0024). Bir yüzey ancak beş sınırı sağladığı ve testle kanıtladığı gün girer: her
+  sınır için, sınır kaldırılınca kırmızıya dönen bir test gerekir. Yüzey kimlikle ad çeviren bir yol taşıyorsa, o
+  yolun aşağıdaki daraltması da aynı biçimde testle kanıtlanmadan yüzey girmez. O güne kadar kural o yüzeyi de bağlar.
+  Bu yüzeylerde §4 kapısı kapsam cümlesi olarak paketteki istisna adını, kanıt testi olarak da bu beş sınırın testini
+  ve varsa kimlik yolu daraltmasının testini arar. Listeye başka bir yüzey yalnız kural değişikliğiyle (sahip onayı,
+  AGENTS.md §4) eklenir.
+
+  **Kayıtlı seçimi ada çevirmek bu istisnanın parçası değildir.** Bu yüzeylerden biri kimlikle ad çeviren bir yol
+  taşıyorsa, yol yalnız çağıranın okuyabildiği bir kayıtta (ör. açtığı görev) zaten seçili olan kimlikleri çevirir.
+  Serbest kimlik listesiyle kişi okunmaz. Bu, o kaydı okuma hakkının parçasıdır, istisnanın genişletilmesi değildir.
+  Daraltma da sınırlar gibi testle kanıtlanır.
+
+  ⚠ Toplantı katılımcı araması (`meetings/lookups/attendees`) bu istisnaya girmez. Onaycı seçicisiyle aynı sorguyu
+  paylaşsa da §3'e tabidir.
+
+  ⚠ BU BİR LİSTE EKRANI DEĞİLDİR. Kişi dizini, çalışan listesi, rapor ya da dışa aktarma bu istisnaya giremez;
+  bunlar §3'e tabidir. ⚠ İstisna hukuki görünürlük kararının yerine geçmez (MOD-0024-FU02 karar 3: hukuk görüşü bekleniyor).
+
 Hangi istisnanın geçerli olduğu modül paketinde bir cümleyle yazılır; yazılmamışsa kural uygulanır. Ölçüldü
 (2026-09-23): Kullanıcılar listesi (`GetAllUsersQueryHandler` → `GetAllByTenantAsync`) yalnız `TenantId` ile
 süzüyor ve bu dördüncü duruma girer — paketine o cümle yazılana kadar kural onu da bağlar.

@@ -1,0 +1,1 @@
+replica set rsfu03 on a free local port, primary=true

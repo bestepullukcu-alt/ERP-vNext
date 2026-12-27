@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-30T11:07:44.358317+00:00",
+  "raw_archive": {
+    "bytes": 3121281,
+    "sha256": "1690fde4facd62ae77f2cc988f6dadc5e88d3aea8c9b0f480501cd130510fea0",
+    "members": 109,
+    "payloads_reopened_equal": 108
+  },
+  "original_index_sha256": "1cf6735025b263818d2ce5d008b8301767994fb2705cca0745e41eaf4c0b4fb9",
+  "driver_exit": 98,
+  "child_exit": 1,
+  "observer_exit": 98,
+  "valid_pairs": 0,
+  "first_error_sha256": "48f24d143e64f86188eb01bf7f92b1743124c9873bf436674799e24e9b919c50",
+  "actual_mutant_sha256": "eae1208c4dc15b6fbbeeafa6723eaeb4805ee7755de73642968d6201f25ffe03",
+  "first_core_current_unknown": true,
+  "post_core_actual_source_equal_mutant": true,
+  "events_read": 45,
+  "accepted_owned_count": 4,
+  "unvalidated_testhost_no_native_object": true,
+  "coverage_gap_count": 1,
+  "no_classifier_restore_green_or_next_case": true,
+  "source_files_changed_by_Root": false,
+  "runtime_or_API_commands_by_Root": false,
+  "read_scope": "All handoff/index and observer capture/receipts, first error/core/postcore, seq8 event chronology, source and archived bytes. Independent firstSTOP appraisal pending."
+}

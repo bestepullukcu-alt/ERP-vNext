@@ -1,0 +1,12 @@
+services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/
+services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/
+services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditRegulated.cs
+services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/CentralAuditFailureClass.cs
+services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditEventName.cs
+services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditEventCatalog.cs
+services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditRefusalTests.cs
+services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditRollingDeployTests.cs
+services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditEnlistmentTests.cs
+services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditCatalogLeakTests.cs
+services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditTestMongo.cs
+services/Diten.Platform/tests/Diten.Platform.Application.Tests/Audit/CentralAuditAppendMongoTests.cs

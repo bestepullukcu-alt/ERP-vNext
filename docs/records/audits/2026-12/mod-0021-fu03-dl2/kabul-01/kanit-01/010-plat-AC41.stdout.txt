@@ -1,0 +1,12 @@
+{
+ "total": 9,
+ "executed": 9,
+ "passed": 9,
+ "failed": 0,
+ "notExecuted": 0,
+ "not_passed": [],
+ "rc": 0,
+ "must_pass": {
+  "Same_event_id_sent_twice_leaves_one_central_record": true
+ }
+}

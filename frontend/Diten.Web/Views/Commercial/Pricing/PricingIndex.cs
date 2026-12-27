@@ -48,7 +48,10 @@ public sealed class PricingIndex
         "Act_returned", "Act_refused", "Act_withdrawn", "Act_superseded", "Act_retired", "Act_unknown", "ErrRateHead", "ErrRate",
         "Err_generic", "Err_unavailable", "Err_permission_denied", "Err_not_found", "Err_conflict",
         // W6-FIX-b (G-6) — the shared confirmation names the act with its button's own words
-        "SubmitForPublishing", "SubmitForApproval", "DiscardDraft", "Retire", "DiscardImport"
+        "SubmitForPublishing", "SubmitForApproval", "DiscardDraft", "Retire", "DiscardImport",
+        // PL-CUR — the currency pickers (the published BRD list): placeholder, a saved code no longer offered, the list unreadable,
+        // the FX pair of one currency
+        "CurrencyPlaceholder", "CurrencyNotInList", "CurrencyListUnavailable", "CurrencySameAsFrom"
     ];
 
     public static readonly string[] ViewKeys =

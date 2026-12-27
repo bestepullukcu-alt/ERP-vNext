@@ -325,4 +325,6 @@
   <data name="Form_extended_release_tablet" xml:space="preserve"><value>таблетка пролонгированного действия</value></data>
   <data name="Form_modified_release_capsule" xml:space="preserve"><value>капсула с модифицированным высвобождением</value></data>
   <data name="Form_ampoule" xml:space="preserve"><value>ампула</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Конкуренты наших продуктов: цены по странам, возмещение и предложения представителей.</value></data>
+  <data name="ColPricedCountries" xml:space="preserve"><value>Страны с ценой</value></data>
 </root>

@@ -3162,4 +3162,13 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>选择操作前，请检查草稿状态。目前尚不能执行分诊和转交操作。</value>
   </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>定义休假类型及其规则。</value></data>
+  <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>负责休假管理的人力资源人员</value></data>
+  <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>创建休假类型</value></data>
+  <data name="Help.LEAVETYPES.Step1" xml:space="preserve"><value>为该类型填写简短的代码和大家都能看懂的名称，并选择类别：年假、事假、无薪假或其他。单位始终为天；代码和类别之后不能更改。</value></data>
+  <data name="Help.LEAVETYPES.Step2Title" xml:space="preserve"><value>设置余额、审批和上限</value></data>
+  <data name="Help.LEAVETYPES.Step2" xml:space="preserve"><value>选择该类型是否扣减休假余额，以及是否需要审批。您还可以设置每次申请的最多天数；对于扣减余额的类型，还可以设置结转到下一年的最多天数。无薪假从不扣减余额。</value></data>
+  <data name="Help.LEAVETYPES.Step3Title" xml:space="preserve"><value>停用而不是删除</value></data>
+  <data name="Help.LEAVETYPES.Step3" xml:space="preserve"><value>停用不再需要的类型：它不再供选择，但仍保留在记录中。以后可以重新启用。</value></data>
+  <data name="Help.LEAVETYPES.Immediate" xml:space="preserve"><value>保存、启用、停用</value></data>
 </root>

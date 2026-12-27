@@ -1,0 +1,910 @@
+  Geri yüklenecek projeler belirleniyor...
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj : warning NU1900: Paket güvenlik açığı verileri alınırken hata oluştu: https://api.nuget.org/v3/index.json kaynağı için hizmet dizini yüklenemiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj : warning NU1900: Paket güvenlik açığı verileri alınırken hata oluştu: https://api.nuget.org/v3/index.json kaynağı için hizmet dizini yüklenemiyor.
+  Geri yükleme için tüm projeler güncel.
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj : warning NU1900: Paket güvenlik açığı verileri alınırken hata oluştu: https://api.nuget.org/v3/index.json kaynağı için hizmet dizini yüklenemiyor.
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj : warning NU1900: Paket güvenlik açığı verileri alınırken hata oluştu: https://api.nuget.org/v3/index.json kaynağı için hizmet dizini yüklenemiyor.
+  Diten.BuildingBlocks.ModuleRegistration.Abstractions -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/bin/Debug/net8.0/Diten.BuildingBlocks.ModuleRegistration.Abstractions.dll
+  Diten.PvgService.Domain -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.PvgService/src/Diten.PvgService.Domain/bin/Debug/net8.0/Diten.PvgService.Domain.dll
+  Diten.BuildingBlocks.Security.Secrets -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/bin/Debug/net8.0/Diten.BuildingBlocks.Security.Secrets.dll
+  Diten.BuildingBlocks.ListExport -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ListExport/bin/Debug/net8.0/Diten.BuildingBlocks.ListExport.dll
+  Diten.PvgService.Application -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.PvgService/src/Diten.PvgService.Application/bin/Debug/net8.0/Diten.PvgService.Application.dll
+  Diten.PvgService.Infrastructure -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.PvgService/src/Diten.PvgService.Infrastructure/bin/Debug/net8.0/Diten.PvgService.Infrastructure.dll
+  Diten.PvgService.Persistence -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.PvgService/src/Diten.PvgService.Persistence/bin/Debug/net8.0/Diten.PvgService.Persistence.dll
+  Diten.PvgService.Api -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.PvgService/src/Diten.PvgService.Api/bin/Debug/net8.0/Diten.PvgService.Api.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Controllers/CRM/RegulatoryTextsControllerBase.cs(41,46): warning CS0108: 'RegulatoryTextsControllerBase.Json', 'Controller.Json(object?)' devralınan üyesini gizler. Gizleme isteniyorsa yeni anahtar sözcük kullanın. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Controllers/CRM/TerritoryManagementController.cs(157,38): warning CS1998: Bu zaman uyumsuz yöntemde 'await' işleçleri yok ve zaman uyumlu çalışacak. 'await' işlecini kullanarak engelleyici olmayan API çağrılarını beklemeyi veya 'await Task.Run(...)' kullanarak bir arka plan iş parçacığında CPU bağlantılı iş yapmayı düşünün. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Controllers/CRM/TerritoryManagementController.cs(1776,30): warning CS8602: Olası bir null başvurunun başvurma işlemi. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Controllers/SupplyChainReturnsController.cs(716,40): warning CS8604: 'Dictionary<string, string>? SupplyChainReturnsController.RelayedDetailsOf(string code, string text)' içindeki 'code' parametresi için olası null başvuru bağımsız değişkeni. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/obj/Debug/net8.0/Microsoft.CodeAnalysis.Razor.Compiler/Microsoft.NET.Sdk.Razor.SourceGenerators.RazorSourceGenerator/Views_CRM_EligibilityPolicies__Form_cshtml.g.cs(1319,233): warning CS1998: Bu zaman uyumsuz yöntemde 'await' işleçleri yok ve zaman uyumlu çalışacak. 'await' işlecini kullanarak engelleyici olmayan API çağrılarını beklemeyi veya 'await Task.Run(...)' kullanarak bir arka plan iş parçacığında CPU bağlantılı iş yapmayı düşünün. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/obj/Debug/net8.0/Microsoft.CodeAnalysis.Razor.Compiler/Microsoft.NET.Sdk.Razor.SourceGenerators.RazorSourceGenerator/Views_CRM_EligibilityPolicies__Form_cshtml.g.cs(1353,233): warning CS1998: Bu zaman uyumsuz yöntemde 'await' işleçleri yok ve zaman uyumlu çalışacak. 'await' işlecini kullanarak engelleyici olmayan API çağrılarını beklemeyi veya 'await Task.Run(...)' kullanarak bir arka plan iş parçacığında CPU bağlantılı iş yapmayı düşünün. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/obj/Debug/net8.0/Microsoft.CodeAnalysis.Razor.Compiler/Microsoft.NET.Sdk.Razor.SourceGenerators.RazorSourceGenerator/Views_CRM_EligibilityPolicies__Form_cshtml.g.cs(1452,233): warning CS1998: Bu zaman uyumsuz yöntemde 'await' işleçleri yok ve zaman uyumlu çalışacak. 'await' işlecini kullanarak engelleyici olmayan API çağrılarını beklemeyi veya 'await Task.Run(...)' kullanarak bir arka plan iş parçacığında CPU bağlantılı iş yapmayı düşünün. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/obj/Debug/net8.0/Microsoft.CodeAnalysis.Razor.Compiler/Microsoft.NET.Sdk.Razor.SourceGenerators.RazorSourceGenerator/Views_CRM_EligibilityPolicies__Form_cshtml.g.cs(1550,233): warning CS1998: Bu zaman uyumsuz yöntemde 'await' işleçleri yok ve zaman uyumlu çalışacak. 'await' işlecini kullanarak engelleyici olmayan API çağrılarını beklemeyi veya 'await Task.Run(...)' kullanarak bir arka plan iş parçacığında CPU bağlantılı iş yapmayı düşünün. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Views/CRM/Segments/Details.cshtml(261,74): warning CS8604: 'string Views_CRM_Segments_Details.HumanizeAttribute(string code)' içindeki 'code' parametresi için olası null başvuru bağımsız değişkeni. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Views/CRM/Segments/Details.cshtml(262,70): warning CS8604: 'string Views_CRM_Segments_Details.OperatorLabelKey(string op)' içindeki 'op' parametresi için olası null başvuru bağımsız değişkeni. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Views/CRM/Segments/Details.cshtml(35,50): warning CS8603: Olası null başvuru dönüşü. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Views/EnterpriseStrategyBusinessPerformance/Components/Planning/_GovernancePanel.cshtml(2,48): warning CS8605: Olası bir null değeri kutudan çıkarma. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Views/EnterpriseStrategyBusinessPerformance/Components/Planning/_SectionCardHeader.cshtml(17,55): warning CS8605: Olası bir null değeri kutudan çıkarma. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Services/MasterData/StockBehaviourWrite.cs(201,33): warning CA2014: Olası yığın taşması. Stackalloc'u döngünün dışına taşıyın. (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2014) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/Diten.Web.csproj]
+  Diten.Web -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web/bin/Debug/net8.0/Diten.Web.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Auth/ChunkedAccessTokenTests.cs(109,21): warning CS8767: 'value' parametresinin 'bool FakeCookieCollection.TryGetValue(string key, out string? value)' türündeki başvuru türlerinin null atanabilirliği örtük olarak uygulanan 'bool IRequestCookieCollection.TryGetValue(string key, out string? value)' üyesiyle eşleşmiyor (muhtemelen null atanabilirlik öznitelikleri nedeniyle). [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Auth/UnverifiedTokenAuthorizationGuardTests.cs(336,21): warning CS8767: 'value' parametresinin 'bool FakeCookies.TryGetValue(string key, out string? value)' türündeki başvuru türlerinin null atanabilirliği örtük olarak uygulanan 'bool IRequestCookieCollection.TryGetValue(string key, out string? value)' üyesiyle eşleşmiyor (muhtemelen null atanabilirlik öznitelikleri nedeniyle). [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Auth/ShellAccessFilterConfigurationGuardTests.cs(355,21): warning CS8767: 'value' parametresinin 'bool FakeCookies.TryGetValue(string key, out string? value)' türündeki başvuru türlerinin null atanabilirliği örtük olarak uygulanan 'bool IRequestCookieCollection.TryGetValue(string key, out string? value)' üyesiyle eşleşmiyor (muhtemelen null atanabilirlik öznitelikleri nedeniyle). [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Platform/TenantsProxyRefusalPassThroughTests.cs(111,21): warning CS8767: 'value' parametresinin 'bool Cookies.TryGetValue(string key, out string? value)' türündeki başvuru türlerinin null atanabilirliği örtük olarak uygulanan 'bool IRequestCookieCollection.TryGetValue(string key, out string? value)' üyesiyle eşleşmiyor (muhtemelen null atanabilirlik öznitelikleri nedeniyle). [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/GlobalProductListComponentProxyTests.cs(199,54): warning CS8625: Null sabit değer, boş değer atanamayan başvuru türüne dönüştürülemiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/BrandsWebTests.cs(666,54): warning CS8625: Null sabit değer, boş değer atanamayan başvuru türüne dönüştürülemiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/KnowledgeClaimRefsTests.cs(89,9): warning CS8631: 'string?' türü 'Assert.Equal<T>(ReadOnlySpan<T>, T[])' genel türü veya metodu için 'T' tür parametresi olarak kullanılamıyor. 'string?' tür bağımsız değişkeninin boş değer atanabilirliği, 'System.IEquatable<string?>' kısıtlama türüyle eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/GskuListComponentProxyTests.cs(198,54): warning CS8625: Null sabit değer, boş değer atanamayan başvuru türüne dönüştürülemiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/ProductsWebTests.cs(578,54): warning CS8625: Null sabit değer, boş değer atanamayan başvuru türüne dönüştürülemiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PricingWebTests.cs(550,9): warning CS8631: 'string?' türü 'Assert.Equal<T>(ReadOnlySpan<T>, T[])' genel türü veya metodu için 'T' tür parametresi olarak kullanılamıyor. 'string?' tür bağımsız değişkeninin boş değer atanabilirliği, 'System.IEquatable<string?>' kısıtlama türüyle eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/VisitQrCodesWebTests.W3EFix.cs(192,48): warning CS8602: Olası bir null başvurunun başvurma işlemi. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/VisitQrCodesWebTests.W3EFix.cs(192,126): warning CS8602: Olası bir null başvurunun başvurma işlemi. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs(1178,113): warning CS8604: 'string PvgCaseIntakeTriageWebTests.ReceiptHash(object value)' içindeki 'value' parametresi için olası null başvuru bağımsız değişkeni. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs(1181,53): warning CS8604: 'string PvgCaseIntakeTriageWebTests.ReceiptHash(object value)' içindeki 'value' parametresi için olası null başvuru bağımsız değişkeni. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/GskuRefusalBridgeTests.cs(106,9): warning xUnit2029: Do not use Assert.Empty to check if a value does not exist in a collection. Use Assert.DoesNotContain instead. (https://xunit.net/xunit.analyzers/rules/xUnit2029) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/ItemRefusalBridgeTests.cs(53,9): warning xUnit2029: Do not use Assert.Empty to check if a value does not exist in a collection. Use Assert.DoesNotContain instead. (https://xunit.net/xunit.analyzers/rules/xUnit2029) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/ItemRefusalBridgeTests.cs(54,9): warning xUnit2029: Do not use Assert.Empty to check if a value does not exist in a collection. Use Assert.DoesNotContain instead. (https://xunit.net/xunit.analyzers/rules/xUnit2029) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Procurement/InvoiceMatchErrorL10nTests.cs(134,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Navigation/CrmPageHelpSync144WebTests.cs(165,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/TimeEntryT2bRouteTests.cs(175,24): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/TimeEntryT2bRouteTests.cs(179,13): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/VisitNotificationsWebTests.cs(109,13): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/VisitReportWebTests.cs(76,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/UsersLifecycleErrorCodeProxyTests.cs(253,9): warning xUnit2000: The literal or constant value UserEditViewModel.EmailMaxLength should be passed as the 'expected' argument in the call to 'Assert.Equal(expected, actual)' in method 'The_email_limit_of_the_form_is_the_validators' on type 'UsersLifecycleErrorCodeProxyTests'. Swap the parameter values. (https://xunit.net/xunit.analyzers/rules/xUnit2000) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/UsersLifecycleErrorCodeProxyTests.cs(241,9): warning xUnit2000: The literal or constant value UserEditViewModel.NameMaxLength should be passed as the 'expected' argument in the call to 'Assert.Equal(expected, actual)' in method 'The_name_limit_of_the_form_is_the_validators' on type 'UsersLifecycleErrorCodeProxyTests'. Swap the parameter values. (https://xunit.net/xunit.analyzers/rules/xUnit2000) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PreOrdersWebTests.cs(672,62): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/VisitWorkspaceDesignFitWebTests.cs(288,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/VwW3LScopeWebTests.cs(412,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/VisitNotificationsWebTests.cs(586,25): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Diten.Web.Tests.csproj]
+  Diten.Web.Tests -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/bin/Debug/net8.0/Diten.Web.Tests.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/bin/Debug/net8.0/Diten.Web.Tests.dll (.NETCoreApp,Version=v8.0) için test çalıştırması
+VSTest sürümü 17.11.1 (arm64)
+
+Test yürütmesi başlatılıyor, lütfen bekleyin...
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+[xUnit.net 00:00:02.91]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_submission_preserves_browser_antiforgery_request_token [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_submission_preserves_browser_antiforgery_request_token [2 s]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 10522.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+[xUnit.net 00:00:05.85]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_with_an_unusable_request_token_is_refused_by_mvc(fault: "MissingToken") [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_with_an_unusable_request_token_is_refused_by_mvc(fault: "MissingToken") [1 s]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 10736.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+[xUnit.net 00:00:06.99]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_with_an_unusable_request_token_is_refused_by_mvc(fault: "InvalidToken") [FAIL]
+[xUnit.net 00:00:08.05]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_clears_only_the_optional_field_the_user_emptied(field: "SourceReference") [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_with_an_unusable_request_token_is_refused_by_mvc(fault: "InvalidToken") [1 s]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 10818.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_clears_only_the_optional_field_the_user_emptied(field: "SourceReference") [1 s]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 10890.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+[xUnit.net 00:00:08.14]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_clears_only_the_optional_field_the_user_emptied(field: "PatientSubjectCode") [FAIL]
+[xUnit.net 00:00:08.29]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_clears_only_the_optional_field_the_user_emptied(field: "EventOnsetDate") [FAIL]
+[xUnit.net 00:00:08.36]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_clears_only_the_optional_field_the_user_emptied(field: "ReporterContactSummary") [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_clears_only_the_optional_field_the_user_emptied(field: "PatientSubjectCode") [89 ms]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 10899.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_clears_only_the_optional_field_the_user_emptied(field: "EventOnsetDate") [148 ms]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 10912.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_clears_only_the_optional_field_the_user_emptied(field: "ReporterContactSummary") [72 ms]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 10919.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+[xUnit.net 00:00:19.63]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(fault: "SuppressUpdate") [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(fault: "SuppressUpdate") [1 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "SuppressUpdate"
+Actual:   "StartFailure"
+            ↑ (pos 1)
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(String fault) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 846
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11225.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+[xUnit.net 00:00:24.22]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(fault: "MissingJsdom") [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(fault: "MissingJsdom") [2 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "MissingJsdom"
+Actual:   "StartFailure"
+           ↑ (pos 0)
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(String fault) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 846
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11295.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+[xUnit.net 00:00:28.96]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(fault: "MissingReceipt") [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(fault: "MissingReceipt") [1 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "MissingReceipt"
+Actual:   "StartFailure"
+           ↑ (pos 0)
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(String fault) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 846
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11357.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+[xUnit.net 00:00:36.20]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(fault: "BridgeFailure") [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(fault: "BridgeFailure") [3 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "BridgeFailure"
+Actual:   "StartFailure"
+           ↑ (pos 0)
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_test_fails_when_browser_runtime_or_update_leg_is_unavailable(String fault) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 846
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11429.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+[xUnit.net 00:00:36.38]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_preserves_subsecond_received_and_awareness_instants(caseName: "timestamp-mixed-offsets") [FAIL]
+[xUnit.net 00:00:36.52]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_preserves_subsecond_received_and_awareness_instants(caseName: "timestamp-seven-ticks--0400") [FAIL]
+[xUnit.net 00:00:36.92]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_preserves_subsecond_received_and_awareness_instants(caseName: "timestamp-seven-ticks-+0530") [FAIL]
+[xUnit.net 00:00:37.28]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_preserves_subsecond_received_and_awareness_instants(caseName: "timestamp-seven-ticks-Z") [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_preserves_subsecond_received_and_awareness_instants(caseName: "timestamp-mixed-offsets") [184 ms]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11434.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_preserves_subsecond_received_and_awareness_instants(caseName: "timestamp-seven-ticks--0400") [140 ms]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11436.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_preserves_subsecond_received_and_awareness_instants(caseName: "timestamp-seven-ticks-+0530") [391 ms]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11438.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_preserves_subsecond_received_and_awareness_instants(caseName: "timestamp-seven-ticks-Z") [364 ms]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11445.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+[xUnit.net 00:00:41.74]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_optional_source_reference_and_patient_code_match_service_validation [FAIL]
+[xUnit.net 00:00:41.97]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_sends_the_users_nonempty_change(field: "EventOnsetDate") [FAIL]
+[xUnit.net 00:00:42.12]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_sends_the_users_nonempty_change(field: "SourceReference") [FAIL]
+[xUnit.net 00:00:42.29]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_sends_the_users_nonempty_change(field: "ReporterContactSummary") [FAIL]
+[xUnit.net 00:00:42.52]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_sends_the_users_nonempty_change(field: "PatientSubjectCode") [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_optional_source_reference_and_patient_code_match_service_validation [402 ms]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_optional_source_reference_and_patient_code_match_service_validation() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 870
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11488.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_sends_the_users_nonempty_change(field: "EventOnsetDate") [221 ms]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11490.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_sends_the_users_nonempty_change(field: "SourceReference") [136 ms]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11492.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_sends_the_users_nonempty_change(field: "ReporterContactSummary") [166 ms]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11493.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_round_trip_sends_the_users_nonempty_change(field: "PatientSubjectCode") [229 ms]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11494.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+[xUnit.net 00:00:46.71]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_submission_reaches_the_real_store [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Connected_edit_submission_reaches_the_real_store [4 s]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11556.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+[xUnit.net 00:00:46.93]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_accepts_the_services_explicit_empty_product_collection [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_accepts_the_services_explicit_empty_product_collection [193 ms]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11557.
+ Child failure StartFailure, API updates 0, stored version 1.
+
+
+[xUnit.net 00:00:49.62]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Mvc_update_preserves_untouched_stored_text_and_reference_sequence [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Mvc_update_preserves_untouched_stored_text_and_reference_sequence [2 s]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.<>c__DisplayClass66_0.<<RunNewMatrixAsync>b__0>d.MoveNext() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 975
+--- End of stack trace from previous location ---
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.RunNewMatrixAsync(String kind, IEnumerable`1 names, Func`2 run) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 984
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11563.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Reaped browser PID 11560.
+ Matrix corpus case triaged-routed-shape failed; all other rows and child cleanup are still awaited.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case baseline failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11567.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case optional-three-whitespace-only failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11568.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case optional-three-leading-trailing failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11571.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case optional-source-contact-embedded-comma-CRLF failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11572.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case sourceReference-null failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11573.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case patientSubjectCode-null failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11574.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case sourceReference-empty failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11576.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case reporterContactSummary-null failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11575.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case patientSubjectCode-empty failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11577.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case source-and-patient-null failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11578.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case reporterContactSummary-empty failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11580.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case eventOnsetDate-null failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11579.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case source-and-patient-empty failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11586.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case reporterSourceId-null failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11582.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case companyRecipientPersonId-null failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11587.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case reporterNameOrInitials-null failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11588.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case reporterProfession-null failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11591.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case all-nullable-create-members-null failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11589.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case reporterCountry-null failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11593.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case evidence-absent failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11594.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case evidence-collection-null failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11596.
+ Reaped browser PID 11595.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case evidence-null-element failed; all other rows and child cleanup are still awaited.
+ Matrix corpus case evidence-empty failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11598.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case evidence-comma-CRLF-whitespace-duplicates failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11597.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case evidence-mixed-null-empty-duplicate-order failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11601.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case intakeChannel-API-free-string-outside-options failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11600.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case required-and-product-normalization failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11602.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case sourceType-API-free-string-outside-options failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11603.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case reporterType-API-free-string-outside-options failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11605.
+ Reaped browser PID 11608.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case intakePriority-API-free-string-outside-options failed; all other rows and child cleanup are still awaited.
+ Matrix corpus case seriousness-API-free-string-outside-options failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11612.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case reporterNameOrInitials-whitespace failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11614.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case reporterProfession-whitespace failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11616.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case reporterCountry-whitespace failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11617.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case companyRecipientPersonId-whitespace failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11619.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case timestamp-seven-ticks-Z failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11620.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case timestamp-seven-ticks-+0530 failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11622.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case timestamp-fraction-digits-1 failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11621.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case timestamp-seven-ticks--0400 failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11623.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case timestamp-fraction-digits-2 failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11624.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case timestamp-fraction-digits-3 failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11625.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case timestamp-fraction-digits-4 failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11626.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case timestamp-fraction-digits-5 failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11627.
+ Reaped browser PID 11628.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case timestamp-fraction-digits-6 failed; all other rows and child cleanup are still awaited.
+ Matrix corpus case timestamp-fraction-digits-7 failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11629.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix corpus case timestamp-mixed-offsets failed; all other rows and child cleanup are still awaited.
+
+
+[xUnit.net 00:01:00.46]     Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_requires_a_complete_well_shaped_detail_before_enabling_save [FAIL]
+  Başarısız Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.Edit_requires_a_complete_well_shaped_detail_before_enabling_save [7 s]
+  Hata İletisi:
+   Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests+BrowserFailure : StartFailure
+  Yığın İzleme:
+     at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1534
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.SubmitInBrowserAsync(String webRoot, String html, String id, String fault, HttpClient mvc, String cookie, String renderedToken, Boolean lossless, String editField, String editValue, String shapeCase, JsonElement firstRead) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1637
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1122
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.ConnectedEditAsync(String fault, String caseName, String editField, String editValue, String shapeCase, Boolean lossless, Boolean emptyProducts, String receiptKind) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 1204
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.<>c__DisplayClass66_0.<<RunNewMatrixAsync>b__0>d.MoveNext() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 975
+--- End of stack trace from previous location ---
+   at Diten.Web.Tests.Controllers.PvgCaseIntakeTriageWebTests.RunNewMatrixAsync(String kind, IEnumerable`1 names, Func`2 run) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs:line 984
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ Reaped browser PID 11772.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:version failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11769.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:status failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11773.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:productLines failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11775.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:intakeDraftId failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11780.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:awarenessAtUtc failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11785.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:eventCountry failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11782.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:companyRecipientPersonId failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11791.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:reportType failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11794.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:reporterSource failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11798.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:reporterSourceId failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11800.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:reporterCrmSearchState failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11803.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:reporterNameOrInitials failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11804.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:reporterProfession failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11806.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:reporterCountry failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11809.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:intakeChannel failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11811.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:sourceType failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11814.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:receivedAtUtc failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11816.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:sourceReference failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11820.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:reporterType failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11822.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:reporterContactSummary failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11824.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:patientSubjectCode failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11828.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:eventOnsetDate failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11835.
+ Reaped browser PID 11833.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:seriousness failed; all other rows and child cleanup are still awaited.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:adverseEventNarrative failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11838.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:intakePriority failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11842.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:triageOutcome failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11844.
+ Reaped browser PID 11846.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:triageReason failed; all other rows and child cleanup are still awaited.
+ Matrix shape case missing:routeTargetQueue failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11849.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case missing:evidenceLinkReferences failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11851.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:intakeDraftId failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11853.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:status failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11854.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:version failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11859.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:productLines failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11861.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:awarenessAtUtc failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11864.
+ Reaped browser PID 11862.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:eventCountry failed; all other rows and child cleanup are still awaited.
+ Matrix shape case type:companyRecipientPersonId failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11868.
+ Reaped browser PID 11866.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:reporterSource failed; all other rows and child cleanup are still awaited.
+ Matrix shape case type:reportType failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11869.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:reporterCrmSearchState failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11874.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:reporterSourceId failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11878.
+ Reaped browser PID 11876.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:reporterNameOrInitials failed; all other rows and child cleanup are still awaited.
+ Matrix shape case type:reporterProfession failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11880.
+ Reaped browser PID 11884.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:reporterCountry failed; all other rows and child cleanup are still awaited.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:intakeChannel failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11886.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:sourceType failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11887.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:sourceReference failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11888.
+ Reaped browser PID 11890.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:reporterType failed; all other rows and child cleanup are still awaited.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:receivedAtUtc failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11892.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:patientSubjectCode failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11893.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:reporterContactSummary failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11894.
+ Reaped browser PID 11895.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:eventOnsetDate failed; all other rows and child cleanup are still awaited.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:adverseEventNarrative failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11897.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:intakePriority failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11896.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:seriousness failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11898.
+ Reaped browser PID 11901.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:triageReason failed; all other rows and child cleanup are still awaited.
+ Matrix shape case type:triageOutcome failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11902.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:evidenceLinkReferences failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11903.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case type:routeTargetQueue failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11904.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case nested-missing:productRole failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11905.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case nested-missing:globalProductId failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11906.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case nested-missing:productNameAsReported failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11907.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case nested-missing:presentationGskuId failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11908.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case nested-missing:lotNumber failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11910.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case nested-type:productRole failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11911.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case nested-type:globalProductId failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11912.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case nested-type:productNameAsReported failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11914.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case nested-type:presentationGskuId failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11915.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case nested-type:lotNumber failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11916.
+ Reaped browser PID 11917.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case blank:status failed; all other rows and child cleanup are still awaited.
+ Matrix shape case empty:status failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11919.
+ Reaped browser PID 11918.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case blank:reporterSource failed; all other rows and child cleanup are still awaited.
+ Matrix shape case empty:reporterSource failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11920.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case blank:reporterCrmSearchState failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11921.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case empty:reporterCrmSearchState failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11923.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case blank:intakeChannel failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11924.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case empty:intakeChannel failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11926.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case blank:sourceType failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11927.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case empty:sourceType failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11928.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case blank:reporterType failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11929.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case empty:reporterType failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11930.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case empty:adverseEventNarrative failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11935.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case blank:adverseEventNarrative failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11938.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case empty:seriousness failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11939.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case blank:seriousness failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11942.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case blank:intakePriority failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11944.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case empty:intakePriority failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11945.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case empty:eventCountry failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11947.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case blank:eventCountry failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11949.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case blank:reportType failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11951.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case empty:reportType failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11953.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case nested-blank:productRole failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11956.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case nested-blank:productNameAsReported failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11955.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case nested-empty:productRole failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11958.
+ Reaped browser PID 11959.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case draft-absent failed; all other rows and child cleanup are still awaited.
+ Matrix shape case nested-empty:productNameAsReported failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11961.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case draft-number failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11962.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case draft-null failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11963.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case draft-array failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11965.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case version-only failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11969.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case wrong-version failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11966.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case wrong-id failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11972.
+ Reaped browser PID 11970.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case zero-version failed; all other rows and child cleanup are still awaited.
+ Matrix shape case fraction-version failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11975.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case bad-received failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11977.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case bad-day failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11990.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case null-evidence failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11995.
+ Reaped browser PID 11994.
+ Reaped browser PID 11993.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case number-evidence failed; all other rows and child cleanup are still awaited.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case bad-awareness failed; all other rows and child cleanup are still awaited.
+ Matrix shape case object-evidence failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 11999.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case null-products failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 12001.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case array-product failed; all other rows and child cleanup are still awaited.
+ Reaped browser PID 12003.
+ Child failure StartFailure, API updates 0, stored version 1.
+ Matrix shape case null-product failed; all other rows and child cleanup are still awaited.
+
+
+
+Başarısız! - Başarısız:    24, Başarılı:    54, Atlanan:     0, Toplam:    78, Süre: 59 s - Diten.Web.Tests.dll (net8.0)

@@ -1,0 +1,12 @@
+Passed	Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.A_wrong_key_is_refused_and_files_nothing
+Passed	Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.An_unconfirmed_row_is_filed_as_unconfirmed_and_a_confirmed_row_as_succeeded
+Passed	Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.Read_with_event_name_reaches_the_central_record
+Passed	Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.Same_event_id_sent_twice_leaves_one_central_record(outcome: "Denied", concurrently: False, read: False)
+Passed	Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.Same_event_id_sent_twice_leaves_one_central_record(outcome: "Denied", concurrently: True, read: False)
+Passed	Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.Same_event_id_sent_twice_leaves_one_central_record(outcome: "Failed", concurrently: False, read: False)
+Passed	Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.Same_event_id_sent_twice_leaves_one_central_record(outcome: "Failed", concurrently: True, read: False)
+Passed	Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.Same_event_id_sent_twice_leaves_one_central_record(outcome: "Succeeded", concurrently: False, read: True)
+Passed	Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.Same_event_id_sent_twice_leaves_one_central_record(outcome: "Succeeded", concurrently: True, read: True)
+Passed	Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.The_record_is_filed_under_its_tenant_with_who_what_when_and_another_tenant_cannot_read_it
+Passed	Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.The_same_event_id_sent_twice_is_one_record_and_both_sends_are_accepted
+Passed	Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.Two_events_that_share_correlation_type_entity_and_operation_are_two_records

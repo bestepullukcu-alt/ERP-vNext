@@ -1,0 +1,12 @@
+{
+ "total": 74,
+ "executed": 74,
+ "passed": 74,
+ "failed": 0,
+ "notExecuted": 0,
+ "not_passed": [],
+ "rc": 0,
+ "must_pass": {
+  "Platform_audit_log_resx_only_adds_the_skip_label": true
+ }
+}

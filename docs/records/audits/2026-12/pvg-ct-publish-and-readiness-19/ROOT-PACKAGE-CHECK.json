@@ -1,0 +1,231 @@
+{
+  "source": "a556c652c9c96920897f42ac528d4206d4aa371f",
+  "mapped_exact_artifacts": 54,
+  "source_pin_count": 32,
+  "source_pin_mismatch": 0,
+  "frozen_gate_manifest_files": 20,
+  "real_repository_links_checked": 35,
+  "links": [
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0231-FIELD-MAPPING.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0231-DL1-PREPARATION.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0231-BOUNDARY-BASELINE.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0231-NEXT-DECISIONS.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0231-CONSUMER-REUSE.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0232-TEST-MATRIX.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0232-DL2-PREPARATION.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0232-CASE-CATALOG.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0232-PREPARATION-DOR.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0232-TEST-SHAPE.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../../../records/audits/2026-12/pvg-next-preparation-13/REPORT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../../../records/audits/2026-12/pvg-next-preparation-14/REPORT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../../../records/audits/2026-12/pvg-next-preparation-15/REPORT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../../../records/audits/2026-12/pvg-next-preparation-17/REPORT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0231-EVIDENCE-SOURCE-COMPARISON.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0232-VERSION-BINDING-EVIDENCE.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../../../records/audits/2026-12/pvg-ct-publish-and-next-18/REPORT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0231-DISPATCH-READINESS.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "MOD-0232-DISPATCH-READINESS.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+      "target": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/REPORT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "target": "../pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "target": "MOD-0231-NEXT-DECISIONS.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "target": "MOD-0231-EVIDENCE-SOURCE-COMPARISON.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "target": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/MANIFEST.json"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "target": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0231-check.stdout.txt"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "target": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/CONTROLLER-STOP.json"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "target": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/discovery/DISPOSITION.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "target": "../pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "target": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/MANIFEST.json"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "target": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-check.stdout.txt"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "target": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/CONTROLLER-STOP.json"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "target": "MOD-0232-VERSION-BINDING-EVIDENCE.md"
+    },
+    {
+      "source": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "target": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/discovery/DISPOSITION.md"
+    }
+  ],
+  "stage_transport": "git -c core.autocrlf=false add with explicit paths; all staged blobs equal exact live/external bytes; no config/attributes/hook changes",
+  "staged_paths_before_this_check": [
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/FILE-MAP.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/REPORT.md",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/ROOT-INTEGRITY.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/ci/ci-current-recovery01.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/ci/ci-current-watch01.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/ci/ci-current-watch02.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/ci/ci-watch/FINDINGS.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/ci/ci-watch/MAIN-DELTA-NOTE.md",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/ci/ci-watch/MAIN-DELTA.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/ci/ci-watch/PR-FINAL-METADATA.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/ci/ci-watch/REPORT-ADDENDUM.md",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/ci/ci-watch/REPORT.md",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/author/MOD-0231-DISPATCH-READINESS.md",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/author/MOD-0232-DISPATCH-READINESS.md",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/author/REPORT.md",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/author/SOURCE-PINS.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/INITIAL-SNAPSHOT.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/SCOPE.md",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/measure_normal_gates.py",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/mod0231-card.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/mod0231-card.stderr.txt",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/mod0231-card.stdout.txt",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/mod0232-card.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/mod0232-card.stderr.txt",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/mod0232-card.stdout.txt",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/CONTROLLER-STOP.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/FINAL-SNAPSHOT.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/INITIAL-SNAPSHOT.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/MANIFEST.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/finalize_capture.py",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/measure_normal_gates.py",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0231-card.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0231-card.stderr.txt",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0231-card.stdout.txt",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0231-check.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0231-check.stderr.txt",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0231-check.stdout.txt",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0231-require.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-card.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-card.stderr.txt",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-card.stdout.txt",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-check.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-check.stderr.txt",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-check.stdout.txt",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-require.json",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/write_readiness.py",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/original/MOD-0231-DISPATCH-READINESS.md",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/original/MOD-0232-DISPATCH-READINESS.md",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/original/REPORT.md",
+    "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/original/SOURCE-PINS.json",
+    "docs/records/reviews/PVG/2026-12-23-dispatch-readiness-19/review-01/FINDINGS.json",
+    "docs/records/reviews/PVG/2026-12-23-dispatch-readiness-19/review-01/REPORT.md",
+    "docs/records/reviews/PVG/2026-12-23-dispatch-readiness-19/review-02/FINDINGS.json",
+    "docs/records/reviews/PVG/2026-12-23-dispatch-readiness-19/review-02/REPORT.md",
+    "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+    "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+    "docs/roadmap/plans/pvg-next-preparation-2026-12-22/README.md",
+    "execution/domains/pharmacovigilance/work-packs/CT-TRACKING.md"
+  ],
+  "staged_diff_sha256_before_this_check": "8eb004111ecd3e0965ccbb3248292c813849fc148ff94192e640087fcb7fef61",
+  "default_whitespace_exit": 2,
+  "cr_aware_whitespace_exit": 2,
+  "cr_aware_whitespace_output": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/ci/ci-watch/FINDINGS.json:77: new blank line at EOF.\ndocs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/ci/ci-watch/REPORT.md:15: new blank line at EOF.\ndocs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0231-card.stdout.txt:38: trailing whitespace.\n+- | MOD-0018 RBAC / permissions | canonical permission keys, seed/grant ownership, actor context, tenant authorization context, optional data-scope shape | actor \r\ndocs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-card.stdout.txt:42: trailing whitespace.\n+- | MOD-0018 RBAC / permissions | canonical permission keys, seed/grant ownership, actor context, tenant authorization context, optional data-scope shape | actor \r\ndocs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-card.stdout.txt:47: trailing whitespace.\n+- | Blueprint MOD-0040 / TRACE-BUNDLE | canonical/external ID semantics, `X-Correlation-Id`, trace stitching, regulated error model | coding work item ID policy, \r\ndocs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-card.stdout.txt:49: trailing whitespace.\n+- | sourceTermCandidateId | Yes | Existing same-tenant MOD-0231 source term candidate required | TBD | MOD-0231 contract | PHI / regulated-safety; missing source \r\ndocs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/write_readiness.py:88: trailing whitespace.\n+Before any implementation, CT must bind the explicitly selected subset to a real registered/in-force WP and exact reviewed prompt, clean single-writer worker branch/worktree and measured ExpectedHEAD, and selected/measured model/effort/mode; then obtain normal prompt/dispatch gate0 and separate Root code GO. Parent INSPECTION_REQUIRED rows are independent CSV source facts, not READY implementation rows; require did not provide a captured target-state verdict. This note creates no WP/ID, reservation, worker, approval, person mapping or mode choice. Source S is not ExpectedHEAD.''' \n",
+  "prose_whitespace_exit": 0,
+  "whitespace_scope": "Frozen CRLF/raw-producer bytes preserved; no whole-range clean claim when raw warnings exist; primary prose and controlled indices checked separately with CR-at-EOL allowed",
+  "product_test_code_or_runtime": 0,
+  "new_worker_worktrees": 0,
+  "queue_pack_domain_approval_ledger_writes": 0,
+  "published_head": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a",
+  "ci_on_published_head": "40/40 completed success at recorded observation",
+  "gate_result": "cards0/checks1; require04 unknown/incomplete, require05 notrun; no dispatch/code GO",
+  "this_preparation_push": false,
+  "pr_merge": false,
+  "default_whitespace_output_receipt": {
+    "sha256": "7e59b0ecc221c69afa4dbeb7b45b29689b43b401adec6141db4596e626bc5d10",
+    "bytes": 628037,
+    "line_count": 6770,
+    "scope": "Full default output retained in external ROOT-DEFAULT-WHITESPACE.txt; raw producer artifacts and CRLF bytes in repository permit reproducing the check. CR-aware warnings are retained in this record."
+  }
+}

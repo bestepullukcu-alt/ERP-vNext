@@ -1,0 +1,1 @@
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditReadRecordTests.Read_record_is_written_before_the_caller_receives_data
