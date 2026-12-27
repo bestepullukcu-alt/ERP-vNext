@@ -556,9 +556,11 @@ Yeni alan, koleksiyon ya da indeks yok (OD-3 A kararı, 2026-12-15). Reddedilen 
 | `RepTerritoryCoverage.CurrentAssignmentsAsync` (`RepTerritoryCoverage.cs:16`) + `TerritoryNode.CountryCode` (`TerritoryNode.cs:24`) | kullanılmaz (OD-1 A kararı; bölge düğümü halkası OD-1 B ile reddedildi) | var (main); FU11 okumaz |
 | Enjekte `TimeProvider` | sabit saatli testler | var (handler'ların çoğunda); `UpdatePlannedVisitHandler` ve `PlannedVisit` komutlarının bir kısmı `DateTimeOffset.UtcNow` kullanıyor — yalnız iş günü noktası (A11) saate taşınır |
 | CRM merkezi denetim iletici (`crm-merkezi-iletim`, yol b — `tests/architecture/audit-ledger/Diten.CrmService.md:18`) | dokunulan komutların denetimi (değişmez) | var |
-| MOD-0155-FU09 (draft; tur 6 dalı `docs/crm/mod0155-fu09-pack-02` OD-12 A'yı aynı kuralla yazar) | `visit_confirm_past_day` (K-FC-4), rapor listesi `from` / `to` günü ve planlı ziyaret liste satırının `workStatus` / `reportDeadline`'ı — üçü de "bugün" / gün kuralı | **main'de kod yok**. Sıra OD-12 A: hangisi ikinci birleşirse saati o kullanır. **FU09 önce birleşirse** (tur 2 F-6) FU11 envantere üç satır ekler — A35 `ConfirmPlannedVisitHandler` gün kuralı (DL-2; AC-13'e satır: T₁'de Bakü temsilcisinin 15 Aralık planı 409 `visit_confirm_past_day`, 16 Aralık planı 200; S-13'e satır) ve A36 rapor listesi `from` / `to` günü (DL-3; kimin bölgesi (tur 3 F-6): `from` / `to` verilmezse liste FU09'daki gibi tam döner, FU11 varsayılan pencere eklemez (tur 4 F-24; FU09 Mobil notu madde 5); verilen sınır her satırın `executedAt` gününe uygulanır ve o gün **satırın kaynağının** (temsilcinin) bölgesiyle — FU09'un "temsilcinin bölgesi" ifadesi (FU09 §8, Mobil notu madde 5) bu satır kuralıdır, temsilcinin kendi listesinde ikisi aynıdır; A35 ziyaret başına kuraldır, ziyaretin kaynağının bölgesi; AC-16'ya satır: `ExecutedAt = 2026-12-15T21:00Z` olan rapor Bakü temsilcisinde `from=2026-12-16` ile içeride; S-16'ya satır) ve A39 `ListPlannedVisitsHandler` satırındaki `workStatus` / `reportDeadline` (DL-3; her satırın kaynağı, `ZonesForAsync`; AC-15'e satır: liste ayrıntıyla aynı değeri verir; S-15'e satır — FU09 tur 6 F-19). A36 satır kuralı, A30 (kanıt işaretleri) çağıranın liste penceresidir; ikisi OD-4'ün iki yarısıdır, çelişmez. FU11 önce birleşirse bu üç noktayı FU09 bağlar |
+| MOD-0155-FU09 (`ready-for-dev`, f7837050; dal `docs/crm/mod0155-fu09-pack-02` OD-12 A'yı aynı kuralla yazar) | `visit_confirm_past_day` (K-FC-4), rapor listesi `from` / `to` günü ve planlı ziyaret liste satırının `workStatus` / `reportDeadline`'ı — üçü de "bugün" / gün kuralı | **main'de kod yok**. Sıra OD-12 A: hangisi ikinci birleşirse saati o kullanır. **FU09 önce birleşirse** (tur 2 F-6) FU11 envantere üç satır ekler — A35 `ConfirmPlannedVisitHandler` gün kuralı (DL-2; AC-13'e satır: T₁'de Bakü temsilcisinin 15 Aralık planı 409 `visit_confirm_past_day`, 16 Aralık planı 200; S-13'e satır) ve A36 rapor listesi `from` / `to` günü (DL-3; kimin bölgesi (tur 3 F-6): `from` / `to` verilmezse liste FU09'daki gibi tam döner, FU11 varsayılan pencere eklemez (tur 4 F-24; FU09 Mobil notu madde 5); verilen sınır her satırın `executedAt` gününe uygulanır ve o gün **satırın kaynağının** (temsilcinin) bölgesiyle — FU09'un "temsilcinin bölgesi" ifadesi (FU09 §8, Mobil notu madde 5) bu satır kuralıdır, temsilcinin kendi listesinde ikisi aynıdır; A35 ziyaret başına kuraldır, ziyaretin kaynağının bölgesi; AC-16'ya satır: `ExecutedAt = 2026-12-15T21:00Z` olan rapor Bakü temsilcisinde `from=2026-12-16` ile içeride; S-16'ya satır) ve A39 `ListPlannedVisitsHandler` satırındaki `workStatus` / `reportDeadline` (DL-3; her satırın kaynağı, `ZonesForAsync`; AC-15'e satır: liste ayrıntıyla aynı değeri verir; S-15'e satır — FU09 tur 6 F-19). A36 satır kuralı, A30 (kanıt işaretleri) çağıranın liste penceresidir; ikisi OD-4'ün iki yarısıdır, çelişmez. FU11 önce birleşirse bu üç noktayı FU09 bağlar |
 | MOD-0155-FU08 (draft; paket dalı `docs/crm/mod0155-fu08-pack-02`, 6b0c4b517, tur 7 F-38; kod dalı `feature/crm/mod-0155-fu08-workcenter-visit-provider`) | Dört UTC kuralı: (1) `VisitReportDeadline.For(DateOnly)` imzası (`report_missing` kaleminin `dueAt`'i, FU08 :246); (2) saatsiz ziyarette `dueAt` "günün sonu, UTC" (:246); (3) kalem penceresi [bugün − 2, bugün] ve 00:00Z kilit anı (:294-296, AC-9 :671); (4) iade iptalinde "`PlannedDate` ≥ bugün (UTC)" (:367-368, K-FU08-6) | **main'de kod yok.** **FU08 önce birleşirse** (K-FC-16 bunu öngörür) FU11 dördünü de A37 olarak envantere ve DL-3'e ekler: kilit yeni imzayla, gün sonu (ertesi günün `StartOfDay`'i), pencere ve iade kapsamının "bugün"ü ziyaretin kaynağının bölgesiyle; AC-15 ve AC-17'ye, S-15 ve S-17'ye birer satır. `VisitWorkItems` koruma taramasına kendiliğinden girer (§3.5), ama (4) `VisitPlanning` altında yazılır ve orada da taranır. (4) token'sız olay tüketicisinde de çalışır (FU08 §4.2 U-1): orada 1. halka sorulamaz, gün UTC'ye düşer — birleşme anında ölçülüp yazılır. **FU11 önce birleşirse** aynı dört noktayı FU08 bağlar (tur 2 F-6). FU08 paketi FU11'i anmıyor; önerilen karşı satır §20'de |
-| Yerel dal `wp/vw-w4-fix-f` (eczane stok adedi, 7d57c0eb9; main'de değil) | — | ortak dosya yok (`VisitReportV2Rules.cs` ve eczane rapor ekranı; FU11 `VisitReportV2Handlers.cs`'e dokunur); sıra serbest |
+| WP-VW-W4-FIX-f (eczane stok adedi; PR 594 ile main'de, 1a4a09d44) | — | ortak dosya yok (`VisitReportV2Rules.cs` ve eczane rapor ekranı; FU11 `VisitReportV2Handlers.cs`'e dokunur) |
+| WP-VW-W4-FIX-g (onaylı; kod yok) | `WorkspaceVisitDto`'ya `visitDepth`, plansız ziyaret gövdesi ve penceresi (`visit-workspace.js`) | DL-4 ve DL-5 ile ortak dosya. Sıra serbest; ikinci birleşen çakışmayı çözer ve kendi alanını öncekilerin ardına ekler. FIX-g sonra birleşirse plansız ziyaret günü yine `todayYmd()`'den gelir |
+| WP-VW-W4-FIX-i (onaylı; kodu yazılıyor) | hafta sonu sütunları "bugün cumartesi / pazar mı" sorusuna bağlı (`visit-workspace.js`, `workspace-core.js`) | DL-4 ile ortak dosya. FIX-i önce birleşir: o kuralın "bugün"ü de `todayYmd()`'den (§11.6) gelir, tarayıcı gününden değil; AC-24'e satır: T₁'de (Bakü'de cumartesi, UTC'de cuma) hafta sonu açıktır |
 | MOD-0155-FU10 (draft) | ortak dosyalar `SubmitVisitReportHandler.cs`, `VisitPlanningModels.cs`, `details.js`; OD-7b ile planlı ziyaret sözleşmesi (`PlannedVisitContract.cs`, handler'ı) | davranış çakışması yok (FU10 alan siler, FU11 gün hesabını değiştirir); kendi sırası FU08 → MOD-0162-FU06 → FU09 → FU10 (K-FU10-7). FU11 bu sıradan bağımsızdır; ikinci birleşen metin çakışmasını çözer (tur 2 F-6) |
 | MOD-0155-FU09 (7734c9de) ve FU10 — yalnız OD-13 için | `WorkspaceVisitDto`, `VisitCalendarItemDto`, `NamedTarget` | FU09 `WorkspaceVisitDto`'nun sonuna `VisitType` (string?) ekler (K-FU09-13); FU10 bu üç kayda alan eklemez. İkisi de alan silmez. FU10'un mimari kapısı ilk ikisini kök tür olarak tarar; `Latitude` / `Longitude` yasak sözcük değildir, kök listesi değişmez. **Birleşme kuralı:** hangi paket sonradan alan eklerse, önce birleşenin alanlarının **ardına** ekler; önce birleşenin alanı silinmez, yeri değişmez. Sıra serbest |
 | WP-VW-W4-FIX-k (sahip onayı 2026-12-28; dal `docs/crm/wp-vw-w4-fix-k`) | yeni plan açarken dönemin bitiş günü `PlanningWeekCalendar.Today` ile denetlenir (409 `planning_session_period_not_open`) | **main'de kod yok.** **FIX-k önce birleşirse** FU11 envantere A40'ı ekler: `CreatePlanningSessionHandler`, DL-2 (dosya zaten DL-2'de), bölge planın kaynağının (temsilcinin) bölgesi; AC-13'e satır: T₁'de Bakü temsilcisi bitiş günü 15 Aralık olan dönemle 409, 16 Aralık olanla 201 alır; S-13'e satır. FU11 önce birleşirse saati FIX-k bağlar |
@@ -612,7 +614,8 @@ istemcisi yoktur (OD-2 A kararının kiracı saat dilimi okuyucusu hariç — `I
   (`visit-workspace.js:1256`, sunucu kuralı A10) 422 alır. Bu yüzden DL-4, DL-2 ile **aynı sürümde** çıkar.
 - FU11: `todayYmd()` günü takvim yanıtının `today`'inden, gün değişmişse ilerletilmiş olarak verir (§11.6); ilk yüklemede
   (yanıt gelmeden) tarayıcı günüyle hafta istenir, yanıttaki `today` farklı haftadaysa durum `today`'in haftasına çekilir ve
-  takvim bir kez yeniden istenir. Yanıtta `today` yoksa (eski sunucu) ekran bugünkü gibi çalışır: gün, tarayıcının bugünkü ifadeyle
+  takvim bir kez yeniden istenir. Takvim okuması **başarısız** olursa (`load` hatada `state.data`'yı boşaltır, `visit-workspace.js:119`) son
+  geçerli yanıtın `today` / `timeZone` / geliş anı ayrıca saklandığı için korunur; tarayıcı gününe dönülmez (tur 9 F-43). Yanıtta `today` yoksa (eski sunucu) ekran bugünkü gibi çalışır: gün, tarayıcının bugünkü ifadeyle
   hesaplanan günüdür (tur 7 F-34; mobil notu 3 ile aynı kural). Bu ifade dosyada tek yerde kalır: ilk istek ve `today`'siz yanıt.
   `workspace-core.js` (`:284` `ymd` UTC biçimleyicisi) değişmez — tarih biçimlemesidir, "bugün" değil.
 - OD-13'ün `latitude` / `longitude` alanları Web'de çizilmez; ekran değişmez.
@@ -672,17 +675,25 @@ saklanırsa gece yarısını açık geçen sekme dünü gönderir (plansız ziya
 
   Cihazın saat **dilimi** ayarı sonucu değiştirmez (New York ayarıyla aynı sonuç). Her kullanımdan önce takvimi yeniden okumak
   seçilmedi: günün değiştiğini anlamak yine bir saat ister ve her pencere açılışına bir okuma ekler.
+- **Şüpheli okuma yenilenir (tur 9 F-42).** `readAt`'in bölge günü `today`'den farklıysa (cihaz birkaç dakika ileri ya da yanıt gece
+  yarısını geçerken gelmiş) farktan sayma günü bir gün geride tutar. Bu yüzden çalışma alanı, günü bir isteğe koymadan önce fark varsa ve
+  okuma 10 dakikadan eskiyse takvimi yeniden okur; sonra kural yeni yanıtla işler. Cihaz saati günlerce yanlışsa fark kalıcıdır: en çok 10
+  dakikada bir ek okuma olur, sonuç yine doğrudur. Yeniden okuma başarısızsa eldeki değerle sürülür.
 - **Son söz sunucunun.** Plansız ziyaret 422 `unplanned_visit_today_only` alırsa Web takvimi bir kez yeniden okur (`load(true)`),
   penceredeki günü yeniler ve bugünkü hata metnini gösterir; isteği kendiliğinden yeniden göndermez. Geçen güne taşınan ziyareti sunucu
-  400 `pin_not_working_day` ile reddeder (`PlanningDayPins.cs:105`).
+  400 `pin_not_working_day` ile reddeder (`PlanningDayPins.cs:105`); planlama ayrıntısı bu yanıtta oturumu bir kez yeniden okur, "bugün"ü
+  yeniler ve bugünkü hata metnini gösterir (`weeks.js:562-563`), taşımayı kendiliğinden yinelemez.
 - **Çalışma alanı.** Plansız ziyaretin günü kaydetme anında yeniden hesaplanır (`C.unplannedBody(target, todayYmd(), …)` çağrısı aynen
   kalır); pencerenin yazdığı gün de yenilenir.
 - **Planlama ayrıntısı.** `page.js` `setSession` geliş anını tutar, üç dosyanın "bugün"ü oradan gelir. Bırakma kuralı bugün de bırakma anında
   çalışır (`weeks.js:604-605` → `dropDays` `:568`; `details.js:1696`): geçen gün, çizimde açık görünse bile bırakmayı almaz.
-- **Kanıt istisnası ve planlı ziyaret formları.** Kendiliğinden dolmuş ve kullanıcının dokunmadığı gün, gönderim anında o anki "bugün"e
-  ilerler; `min` ve ön denetim de o günü kullanır. Kullanıcının yazdığı gün hiçbir zaman değiştirilmez.
+- **Kanıt istisnası ve planlı ziyaret formları (tur 9 F-41).** Sunucu yalnız geçmiş günü reddeder; ileri kaymış gün hatasız kaydolurdu.
+  Bu yüzden kendiliğinden dolmuş ve kullanıcının dokunmadığı gün gönderimden önce **yeniden okunur**: form kaynağını (etkin politika ya da
+  sözleşme) bir kez daha okur ve o yanıtın `today`'ini yazar; `min` ve ön denetim de o günü kullanır. Okuma başarısızsa gün yukarıdaki
+  kuralla ilerler. Kullanıcının yazdığı gün hiçbir zaman değiştirilmez ve onun için okuma yapılmaz.
 - **Bilinen sınır.** Açık sekmede zamanlayıcı yoktur: rozet ve kartların sunucudan gelen `workStatus`'u bir sonraki çizim ya da okumada
-  yenilenir (bugünkü davranış). Cihaz saati sekme açıkken düzeltilirse gün bir sonraki okumaya kadar yanlış ilerleyebilir; sunucu reddeder.
+  yenilenir (bugünkü davranış). Cihaz saati sekme açıkken düzeltilirse gün bir sonraki okumaya kadar yanlış ilerleyebilir. Geri kalan günü sunucu reddeder; ileri giden günü
+  plansız ziyarette sunucu reddeder, iki formda yeniden okuma önler. Yeniden okuma da başarısızsa ileri günle kayıt oluşabilir.
 
 ## 12. Validation Rules
 
@@ -716,6 +727,8 @@ Yeni kullanıcı girdisi yok. Mevcut kurallar aynı hata koduyla kalır; yalnız
 | Kurum temsilcinin bölgesinden çıkmış, ziyaret onun (OD-13) | satırda kurum adı ve koordinat birlikte gelir; kurum kartı 404 (FU02, değişmez) |
 | Başka kiracının ziyareti | 404 (değişmez) |
 | Sekme ya da uygulama gece yarısını açık geçer, yanıt önbellektedir (tur 7 F-33) | gün §11.6 kuralıyla ilerler; yine de eski gün giderse 422 `unplanned_visit_today_only` / 400 `pin_not_working_day`, takvim bir kez yeniden okunur, istek kendiliğinden yinelenmez |
+| Takvim okuması başarısız (tur 9 F-43) | son geçerli `today` / `timeZone` / geliş anı kullanılır; hiç geçerli yanıt gelmediyse §11.1'in ilk istek kuralı |
+| Dağıtımdan önce açılmış sekme (tur 9 F-47) | eski betik UTC gününü gönderir, plansız ziyaret 422 alabilir; sayfa yenilenince düzelir (§19) |
 | Tarayıcı `timeZone`'u tanımaz | `today` olduğu gibi kullanılır; hata yok |
 | Eşzamanlı yazma (sürüm çakışması) | bugünkü 409 sürüm çakışması; FU11 sırayı değiştirmez |
 | Yetkisiz çağıran | bugünkü 403 (uç kapıları değişmez) |
@@ -792,12 +805,12 @@ temsilci; "UTC temsilcisi" = zinciri UTC'ye düşen temsilci.
 - [ ] AC-28 (zorunlu) — Bu dalda yeni yazılan mobil not dosyası paketin "Mobil notu" bölümüyle aynı maddeleri taşır; iletim sahibin kararıdır ve FU11 canlıya çıkmadan mobil ekibe iletilmiş olur.
 - [ ] AC-32 (zorunlu; OD-7b — sahip kararı, 2026-12-25) — Kanıt istisnası formu: etkin politika yanıtı seçilen temsilcinin `today` / `timeZone`'unu taşır (T₁'de Bakü temsilcisi `2026-12-16`, UTC temsilcisi `2026-12-15`); Web testi tarayıcı saati T₁ iken temsilci seçilmeden tarihin boş, seçilince başlangıç ve `min`'in `2026-12-16` olduğunu, 15 Aralık'ın istemcide `XErrPast` aldığını ölçer; kullanıcının yazdığı gün temsilci değişince ezilmez (S-29).
 - [ ] AC-33 (zorunlu; OD-7b — sahip kararı, 2026-12-25) — Planlı ziyaret oluşturma formu: sözleşme yanıtı çağıranın `today` / `timeZone`'unu taşır; T₁'de Bakü temsilcisinin formu `2026-12-16` ile açılır; dolu alan ezilmez, düzenleme formu değişmez, sözleşme okunamazsa alan boştur; oluşturma sayfasının modelinde gün yoktur (S-30).
-- [ ] AC-38 (zorunlu; tur 7 F-33) — Gün değişimi, ortak işlev ve çalışma alanı: takvim `2026-12-15T19:50Z`'de `today = "2026-12-15"`, `timeZone = "Asia/Baku"` ile okunmuş, saat yeniden okuma olmadan `20:10Z`'ye geçmişken plansız ziyaret gövdesi `2026-12-16` taşır, pencere ve bir sonraki çizimde "Bugün" rozeti 16 Aralık'tır; sunucu 422 `unplanned_visit_today_only` dönerse takvim tam bir kez yeniden okunur ve ikinci gönderim yapılmaz; `businessToday` §11.6 tablosunun beş satırını verir (S-35).
-- [ ] AC-39 (zorunlu; tur 7 F-33) — Gün değişimi, planlama ayrıntısı: oturum 15 Aralık'ta okunmuş, Bakü'de gün 16 Aralık'a geçmişken 15 Aralık sütununa ve sekmesine bırakma istek göndermez, 16 Aralık'a bırakma kaydeder; hafta şeridinin bir sonraki çiziminde "Bugün" 16 Aralık'tır (`weeks.js` ve `details.js` ayrı test satırı) (S-36).
-- [ ] AC-40 (zorunlu; tur 7 F-33) — Gün değişimi, iki OD-7b formu: 15 Aralık'ta açılan ve gününe dokunulmayan form 16 Aralık'a geçildikten sonra `2026-12-16` gönderir; kullanıcının yazdığı gün aynen gider; kanıt formunda kullanıcının yazdığı 15 Aralık gün değişince istemcide `XErrPast` alır (S-37).
+- [ ] AC-38 (zorunlu; tur 7 F-33) — Gün değişimi, ortak işlev ve çalışma alanı: takvim `2026-12-15T19:50Z`'de `today = "2026-12-15"`, `timeZone = "Asia/Baku"` ile okunmuş, saat yeniden okuma olmadan `20:10Z`'ye geçmişken plansız ziyaret gövdesi `2026-12-16` taşır, pencere ve bir sonraki çizimde "Bugün" rozeti 16 Aralık'tır; sunucu 422 `unplanned_visit_today_only` dönerse takvim tam bir kez yeniden okunur ve ikinci gönderim yapılmaz; `businessToday` §11.6 tablosunun beş satırını verir; cihaz 2 dakika ileriyken okunan takvim ertesi gün ilk plansız ziyarette bir kez yeniden okunur ve gövde doğru günü taşır, 10 dakika içinde ikinci okuma yapılmaz; takvim okuması başarısız olduktan sonra gün son geçerli yanıttan gelir, UTC gününden değil (S-35, S-38).
+- [ ] AC-39 (zorunlu; tur 7 F-33) — Gün değişimi, planlama ayrıntısı: oturum 15 Aralık'ta okunmuş, Bakü'de gün 16 Aralık'a geçmişken 15 Aralık sütununa ve sekmesine bırakma istek göndermez, 16 Aralık'a bırakma kaydeder; hafta şeridinin bir sonraki çiziminde "Bugün" 16 Aralık'tır. `weeks.js` satırı ağ isteğinin gitmediğini, `details.js` satırı `request:move-visit` olayının yayılmadığını ölçer (yoksa öteki dosyanın denetimi sabotajı gizler); 400 `pin_not_working_day` gelince oturum tam bir kez yeniden okunur (S-36).
+- [ ] AC-40 (zorunlu; tur 7 F-33) — Gün değişimi, iki OD-7b formu: 15 Aralık'ta açılan ve gününe dokunulmayan form 16 Aralık'a geçildikten sonra `2026-12-16` gönderir; cihaz 3 saat ileri olup sunucunun günü hâlâ 15 Aralık'ken `2026-12-15` gönderir (gün yeniden okumadan gelir); kullanıcının yazdığı gün aynen gider; kanıt formunda kullanıcının yazdığı 15 Aralık gün değişince istemcide `XErrPast` alır (S-37).
 
 **DL-5 — durak koordinatı (OD-13 — sahip kararı, 2026-12-26)**
-- [ ] AC-34 (zorunlu) — `GET api/crm/visit-workspace/calendar` ve `GET api/crm/visit-report/calendar` ziyaret satırında `latitude` ve `longitude` ziyaretin kurumunun değerleridir: yazılmış hekim ziyareti, taslak hafta ziyareti (yalnız çalışma alanı) ve hedefi eczane olan ziyaret ayrı test satırı; A ve B kurumunda çalışan hekimin B'ye yazılmış ziyareti B'nin koordinatını verir. İki alan JSON satırının son iki anahtarıdır; önceki anahtarlar ve sıraları bugünkü gibidir (S-31).
+- [ ] AC-34 (zorunlu) — `GET api/crm/visit-workspace/calendar` ve `GET api/crm/visit-report/calendar` ziyaret satırında `latitude` ve `longitude` ziyaretin kurumunun değerleridir: yazılmış hekim ziyareti, taslak hafta ziyareti (yalnız çalışma alanı) ve hedefi eczane olan ziyaret ayrı test satırı; A ve B kurumunda çalışan hekimin B'ye yazılmış ziyareti B'nin koordinatını verir. İki alan, DL-5'ten önceki son anahtarın hemen ardında ve bu sıradadır; önceki anahtarlar ve sıraları bugünkü gibidir. Sonradan birleşen işin alanları (FU09 `visitType`, FIX-g `visitDepth`) bunların ardına gelebilir ve testi kırmaz (S-31).
 - [ ] AC-35 (zorunlu) — Kurumsuz ziyaret, koordinatsız kurum, yalnız enlemi dolu kurum, silinmiş kurum ve başka kiracının kurumu: beş ayrı satırda iki alan da `null`; hiçbirinde `0` ya da başka bir değer yok, yanıt 200 (S-32).
 - [ ] AC-36 (zorunlu) — Ek okuma yok: 1 ve 30 kurumlu pencerede kurum deposunun `ListByIdsAsync` çağrı sayısı DL-5 öncesiyle aynıdır (eski takvimde 1, çalışma alanında 2) ve `GetByIdAsync` çağrılmaz (S-33).
 - [ ] AC-37 (zorunlu) — Görünürlük kurum adıyla aynıdır: temsilcinin bölgesi dışındaki kuruma yazılmış kendi ziyaretinde koordinat iki uçta da gelir (çalışma alanında kurum adıyla birlikte); `crm.planned-visit.read-all` taşıyan yönetici başka temsilcinin satırında da görür; taşımayan çağıran çalışma alanında 403 `resource_not_caller` alır, eski takvimde o satırı hiç görmez (S-34).
@@ -853,13 +866,14 @@ atan ya da iki kez 503 dönen sahte işleyici kullanır, süre ölçmez (§3.1, 
 | S-28 | Çözülemeyen `Settings.Timezone`'u atlamamak, `DefaultTimezone`'u atlamak ya da kiracıyı yoldan / sorgudan almak | `TenantTimeZoneEndpointTests` (yedi satır) (AC-31) |
 | S-29 | Kanıt istisnası formunda günü tarayıcıdan almak ya da yanıta temsilci yerine çağıranın gününü koymak | Web `VisitEvidenceExceptionTodayTests` + `BusinessClockContractTests.Effective_policy_carries_the_reps_today` (AC-32) |
 | S-30 | Oluşturma sayfasında `DateTimeOffset.UtcNow`'ı bırakmak, dolu alanı ezmek ya da sözleşmeden `today`'i kaldırmak | Web `PlannedVisitCreateTodayTests` + `BusinessClockContractTests.Planned_visit_contract_carries_the_callers_today` (AC-33) |
-| S-31 | Bir uçta ya da taslak satırında iki alanı doldurmamak; koordinatı hekimin ilk kurum bağından almak; hedefi kurum olan ziyarette `TargetId`'yi atlamak; alanları kaydın ortasına koymak | `VisitStopCoordinatesTests.Stop_carries_the_visits_own_institution` (üç ziyaret türü, iki uç) + `.Doctor_with_two_institutions` + `.Coordinates_are_the_last_two_keys` (AC-34) |
+| S-31 | Bir uçta ya da taslak satırında iki alanı doldurmamak; koordinatı hekimin ilk kurum bağından almak; hedefi kurum olan ziyarette `TargetId`'yi atlamak; alanları kaydın ortasına koymak | `VisitStopCoordinatesTests.Stop_carries_the_visits_own_institution` (üç ziyaret türü, iki uç) + `.Doctor_with_two_institutions` + `.Coordinates_follow_the_former_last_key` (AC-34) |
 | S-32 | `?? 0` yazmak, şehir merkezine düşmek ya da yarım koordinatı olduğu gibi döndürmek | `VisitStopCoordinatesTests.Missing_coordinate_is_null_on_both` (beş satır) (AC-35) |
 | S-33 | Koordinatı satır başına `GetByIdAsync` ile ya da ikinci bir toplu okumayla almak | `VisitStopCoordinatesTests.No_extra_account_read` (AC-36) |
 | S-34 | Koordinatı addan ayrı bir kurala bağlamak (bölge dışı kurumda ad gelirken koordinatı düşürmek) ya da eski takvimin satır kapısını (`MayAccess`) kaldırmak | `VisitStopCoordinatesTests.Visibility_follows_the_institution_name` (temsilci, yönetici, anahtarsız çağıran) (AC-37) |
 | S-35 | `businessToday`'de `today`'i ilerletmeden döndürmek; günü yalnız cihaz saatinden hesaplamak; `readAt`'i yanıtın gelişi yerine soru anından almak; 422'de takvimi yeniden okumamak ya da isteği kendiliğinden yinelemek | Web `BusinessTodayRolloverTests.Shared_function_table` (beş satır) + `VisitWorkspaceTodayTests.Unplanned_after_midnight` + `.Refused_day_rereads_once` (AC-38) |
-| S-36 | `page.js`'te geliş anını tutmamak ya da günü sayfa açılışında bir kez hesaplamak; `dropOn`'da ya da `accepts`'te gün denetimini kaldırmak | Web `VisitPlanningTodayTests.Gone_day_takes_no_drop_after_midnight` (iki dosya ayrı satır) (AC-39) |
-| S-37 | Formda günü yalnız açılışta yazıp gönderimde ilerletmemek; kullanıcının yazdığı günü de ilerletmek; `Create.cshtml`'den `format.js` satırını silmek | Web `VisitEvidenceExceptionTodayTests.Untouched_day_advances` + `PlannedVisitCreateTodayTests.Untouched_day_advances` + `.Create_page_loads_the_shared_day` (AC-40) |
+| S-36 | `page.js`'te geliş anını tutmamak ya da günü sayfa açılışında bir kez hesaplamak; `dropOn`'da ya da `accepts`'te gün denetimini kaldırmak | Web `VisitPlanningTodayTests.Gone_day_takes_no_drop_after_midnight` (iki dosya ayrı satır: `weeks.js` ağ isteği, `details.js` `request:move-visit` olayı) + `.Refused_move_rereads_session_once` (AC-39) |
+| S-37 | Formda günü yalnız açılışta yazıp gönderimde yenilememek; gönderimden önce yeniden okumadan günü cihaz saatiyle ilerletmek; kullanıcının yazdığı günü de ilerletmek; `Create.cshtml`'den `format.js` satırını silmek | Web `VisitEvidenceExceptionTodayTests.Untouched_day_advances` + `PlannedVisitCreateTodayTests.Untouched_day_advances` + `.Create_page_loads_the_shared_day` (AC-40) |
+| S-38 | Şüpheli okumayı (`readAt` günü `today`'den farklı) yenilememek; her kullanımda yeniden okumak; başarısız okumada tarayıcı gününe dönmek | Web `VisitWorkspaceTodayTests.Suspicious_read_is_refreshed_once` + `.Failed_read_keeps_last_known_day` (AC-38) |
 
 ### 17.2 Diğer testler
 
@@ -1035,6 +1049,25 @@ OD-2'yi yeniden açar.
   AC-34…AC-37, S-31…S-34, §18, §20, §21, OD tablosu, Mobil notu 8, DL-5. Öteki bölümlerin kuralı değişmedi.
 - **Tur 8 işlenişi (2026-12-28; CT, inceleme bulgusu değil):** §7'de FU09 satırı güncellendi (`VisitType`) ve WP-VW-W4-FIX-k satırı
   eklendi (A40; yalnız o iş önce birleşirse). Kural, dilim ve ölçüt değişmedi.
+- **Tur 9 işlenişi (2026-12-28; inceleme `docs/records/reviews/MOD-0155-FU11/2026-12-28-921b0922.md`, incelemenin sayımıyla tur 6, KOŞULLU,
+  sekiz düşük; ölçüm 1a4a09d44). Yeni sahip kararı yok:**
+
+  | Bulgu | İşleniş |
+  |---|---|
+  | F-41 DÜŞÜK | İki formda dokunulmamış gün gönderimden önce sunucudan yeniden okunur — §11.6, AC-40, S-37 |
+  | F-42 DÜŞÜK | Şüpheli okuma 10 dakikadan eskiyse yenilenir; planlama ayrıntısı 400'den sonra oturumu bir kez okur — §11.6, AC-38, AC-39, S-36, S-38, Mobil notu 3 |
+  | F-43 DÜŞÜK | Başarısız okumada son geçerli gün korunur — §11.1, §13, AC-38, S-38 |
+  | F-44 DÜŞÜK | `details.js` satırı olayın yayılmadığını ölçer — AC-39, S-36 |
+  | F-45 DÜŞÜK | Ölçüt "önceki son anahtarın hemen ardında" oldu — AC-34, S-31 |
+  | F-46 DÜŞÜK | §7'de FIX-f yenilendi, FIX-g ve FIX-i eklendi |
+  | F-47 DÜŞÜK | Bilinen sınır (aşağıda), §13, dağıtım kuralı |
+  | F-48 DÜŞÜK | Bilinen sınır (aşağıda) |
+
+- **Bilinen sınır — dağıtımdan önce açılmış sekme (tur 9 F-47).** Eski betik günü UTC'den hesaplar (`visit-workspace.js:58`). Bakü'de
+  00:00–04:00 arasında plansız ziyaret 422 alır; kullanıcı sayfayı yenileyince düzelir. Sürüm notuna "açık sekmeleri yenileyin" yazılır.
+- **Bilinen sınır — hatadan sonra yeniden çizilen planlı ziyaret formu (tur 9 F-48).** Sunucu hatasında form dolu modelle yeniden çizilir
+  (`PlannedVisitsController.cs:103`, `:116`) ve "dokunulmadı" bilgisi kaybolur. Form gece yarısını böyle geçerse eski gün gider ve
+  `planned_visit_date_in_past` alır; kullanıcı günü elle düzeltir. Yanlış kayıt oluşmaz.
 - **Tur 7 işlenişi (2026-12-26; inceleme `docs/records/reviews/MOD-0155-FU11/2026-12-26-f4c3aac4.md`, incelemenin sayımıyla tur 5, KOŞULLU; ölçüm 5f2784028):**
 
   | Bulgu | İşleniş |
@@ -1231,7 +1264,8 @@ değişikliği ile OD-6b 2026-12-16 (aşağıdaki üç satır: OD-2b, OD-6b, OD-
    bugünkü gibi davranın. Alan adları kesindir (sahip kararı, 2026-12-15).
    **Gün değişince `today`'i ilerletin.** `today`, yanıtın geldiği andaki gündür. Uygulama gece yarısını açık geçerse ya da yanıt
    önbellekten / çevrimdışı okunursa olduğu gibi kullanmayın: yanıtla birlikte geldiği cihaz anını saklayın; o andan şimdiye
-   `timeZone` bölgesinde kaç gün değiştiyse `today`'e o kadar gün ekleyin (hiçbir zaman geri gitmeyin). Cihazın saat dilimi ayarını
+   `timeZone` bölgesinde kaç gün değiştiyse `today`'e o kadar gün ekleyin (hiçbir zaman geri gitmeyin). Yanıt geldiği anda cihazın
+   o bölgedeki günü `today`'den farklıysa (cihaz saati ileri / geri) ve okuma 10 dakikadan eskiyse günü kullanmadan önce takvimi yeniden okuyun. Cihazın saat dilimi ayarını
    kullanmayın; bölge cihazda tanınmazsa `today`'i olduğu gibi alın. Bağlantı gelince takvimi yeniden okuyun. Son sözü sunucu söyler:
    `unplanned_visit_today_only` ya da `visit_not_today` gelirse takvimi bir kez yeniden okuyup günü yenileyin, isteği kendiliğinden
    yeniden göndermeyin.
@@ -1260,7 +1294,7 @@ değişikliği ile OD-6b 2026-12-16 (aşağıdaki üç satır: OD-2b, OD-6b, OD-
 | DL-1 | İş saati, çözüm zinciri, teslim kuralı, koruma testi ve Platform ucu — çekirdek (AC-1…AC-8, AC-31; S-1…S-8, S-27, S-28) | İş saati soyutlaması (ICrmBusinessClock), Saat dilimi çözüm zinciri, Rapor teslim süresi (DeadlineFor), Mimari koruma testi, Runtime Constraints, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-2 | Planlama ve çalışma alanı (AC-9…AC-14; S-9…S-14) — DL-1'e dayanır | İş günü noktaları envanteri (kapsam içi), Repo Scope, Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-3 | Rapor, yürütme, kanıt ve bildirim (AC-15…AC-21, A34, A38; S-15…S-21; AC-22'nin sözleşme metinleri) — DL-1'e dayanır | İş günü noktaları envanteri (kapsam içi), Rapor teslim süresi (DeadlineFor), Audited Events (Denetlenen Olaylar), Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-4 | Sözleşme eki, Web ve mobil not (AC-22…AC-28, AC-32, AC-33, AC-38…AC-40; S-22…S-25, S-29, S-30, S-35…S-37) — DL-1'e dayanır | Okuma yanıtlarına eklemeli alanlar, Web Ziyaret Çalışma Alanı, Web Ziyaret Planlama ayrıntısı (OD-10), UTC gününü kullanan iki form (OD-7b), Gün değişince: tek kural (tur 7 F-33), Layout & Shell Contract, Mobil notu (mobil ekip — Cihan), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-4 | Sözleşme eki, Web ve mobil not (AC-22…AC-28, AC-32, AC-33, AC-38…AC-40; S-22…S-25, S-29, S-30, S-35…S-38) — DL-1'e dayanır | Okuma yanıtlarına eklemeli alanlar, Web Ziyaret Çalışma Alanı, Web Ziyaret Planlama ayrıntısı (OD-10), UTC gününü kullanan iki form (OD-7b), Gün değişince: tek kural (tur 7 F-33), Layout & Shell Contract, Mobil notu (mobil ekip — Cihan), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-5 | Durak koordinatı (AC-34…AC-37; S-31…S-34) — öteki dilimlere dayanmaz | Durak koordinatı (OD-13), Repo Scope, Acceptance Criteria, Test Expectations, Mobil notu (mobil ekip — Cihan) | CT-E2 | plan kimliği yok | plan satırı yok |
 
 Kanıt kuralı (tur 2 F-15): DL-1…DL-4 tek dalda sırayla commit edilir; DL-1 commit'i tek başına derlenmediği için CT-E2 kanıtı dilim başına değil, dört dilim tamamlandıktan sonra **ortak E2** koşusunda alınır ve rapor AC'leri dilim tablosuna göre dilim başına gösterir. DL-5 tek başına derlenir ve kendi CT-E2 kanıtını verir.
@@ -1268,7 +1302,8 @@ Kanıt kuralı (tur 2 F-15): DL-1…DL-4 tek dalda sırayla commit edilir; DL-1 
 Dağıtım kuralı: DL-1…DL-4 ayrı iş paketleri olabilir ama **birlikte birleşir ve canlıya birlikte çıkar** — DL-1 eski
 UTC imzalarını kaldırdığı için tek başına derlenmez; DL-2 tek başına çıkarsa Web çalışma alanı (UTC "bugün") plansız ziyarette
 422 alır (§11.1). DL-2 ve DL-3 Web'siz çıkarsa §11.5'teki iki form da kendi önerdiği günü reddettirir. AC-29 (S-26) ve AC-30 bu dört
-dilimin ortak kapanışıdır. DL-5 tek başına ya da onlarla birlikte birleşip çıkabilir; E-0 kapısı ve dağıtım penceresi onu bekletmez.
+dilimin ortak kapanışıdır. DL-5 tek başına ya da onlarla birlikte birleşip çıkabilir; E-0 kapısı ve dağıtım penceresi onu bekletmez. Dağıtımdan sonra açık Web
+sekmeleri yenilenir (sürüm notu; §19, tur 9 F-47).
 
 ## Handoff
 
@@ -1276,7 +1311,8 @@ dilimin ortak kapanışıdır. DL-5 tek başına ya da onlarla birlikte birleşi
   (K-FC-4'ün öne alınması dahil).
 - **Yapıldı (2026-12-26):** OD-13 (durak koordinatı) sahip kararı işlendi; karar kaydına yeni bölüm eklendi.
 - **Yapıldı (2026-12-26):** tur 5 incelemesinin F-33…F-40'ı işlendi (§19 Tur 7); yeni sahip kararı yok.
-- **Sıradaki adım:** CT-APR-02 tur 6 bağımsız inceleme (yazandan ayrı oturum; OD-13 eki ve tur 7 dahil; tur 5 kaydı `2026-12-26-f4c3aac4.md`, KOŞULLU) ve E-0 ölçümü (salt okuma, §17.3; ülke farkları dahil; sayılar `ready-for-dev`'den önce sahibe raporlanır; paralel)
+- **Yapıldı (2026-12-28):** tur 6 incelemesinin F-41…F-48'i işlendi (§19 Tur 9); yeni sahip kararı yok.
+- **Sıradaki adım:** CT-APR-02 tur 7 bağımsız inceleme (yazandan ayrı oturum; tur 6 kaydı `2026-12-28-921b0922.md`, KOŞULLU) ve E-0 ölçümü (salt okuma, §17.3; ülke farkları dahil; sayılar `ready-for-dev`'den önce sahibe raporlanır; paralel)
   → CT-APR-01 onay satırı → `ready-for-dev` sahip kararı. Platform izni verildi; uç yeri ve kapısı OD-2b; Gateway görevi
   yok; GMG kiracı saat dilimi değiştirilmez (OD-9, 2026-12-16) — temsilcisi olan her ülkede temsilcilerin koltuk bağı
   ve E-0 kapısı dört dilimin ortak dağıtımından önce tamamlanır (OD-6b; tur 4 F-23, tur 5 F-31).

@@ -32,7 +32,8 @@ source: MOD-0155-FU11 paketinin "Mobil notu" bölümü (`execution/domains/comme
    bugünkü gibi davranın. Alan adları kesindir (sahip kararı, 2026-12-15).
    **Gün değişince `today`'i ilerletin.** `today`, yanıtın geldiği andaki gündür. Uygulama gece yarısını açık geçerse ya da yanıt
    önbellekten / çevrimdışı okunursa olduğu gibi kullanmayın: yanıtla birlikte geldiği cihaz anını saklayın; o andan şimdiye
-   `timeZone` bölgesinde kaç gün değiştiyse `today`'e o kadar gün ekleyin (hiçbir zaman geri gitmeyin). Cihazın saat dilimi ayarını
+   `timeZone` bölgesinde kaç gün değiştiyse `today`'e o kadar gün ekleyin (hiçbir zaman geri gitmeyin). Yanıt geldiği anda cihazın
+   o bölgedeki günü `today`'den farklıysa (cihaz saati ileri / geri) ve okuma 10 dakikadan eskiyse günü kullanmadan önce takvimi yeniden okuyun. Cihazın saat dilimi ayarını
    kullanmayın; bölge cihazda tanınmazsa `today`'i olduğu gibi alın. Bağlantı gelince takvimi yeniden okuyun. Son sözü sunucu söyler:
    `unplanned_visit_today_only` ya da `visit_not_today` gelirse takvimi bir kez yeniden okuyup günü yenileyin, isteği kendiliğinden
    yeniden göndermeyin.
