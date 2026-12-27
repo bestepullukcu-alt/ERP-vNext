@@ -16,7 +16,7 @@ runtime_code_allowed: false
 owner: module-pack-author
 branch: feature/crm/mod-0149-fu03-account-contact-proposals
 started: 2026-12-21
-target: TBD (sahip kararı K-DCR-1'deki istenen tarih 2026-12-22; OD-1/2/3 ve A-6 yönü 2026-12-21 sahip kararıyla kapandı; A-6 2026-12-23'te Work Center sahibinin cevabıyla kapandı; inceleme turu 1 bulguları 2026-12-24'te, tur 2 bulguları 2026-12-25'te, tur 3 ve tur 4 bulguları 2026-12-26'da işlendi)
+target: TBD (sahip kararı K-DCR-1'deki istenen tarih 2026-12-22; OD-1/2/3 ve A-6 yönü 2026-12-21 sahip kararıyla kapandı; A-6 2026-12-23'te Work Center sahibinin cevabıyla kapandı; inceleme turu 1 bulguları 2026-12-24'te, tur 2 bulguları 2026-12-25'te, tur 3 ve tur 4 bulguları 2026-12-26'da, tur 5 bulguları 2026-12-28'de işlendi)
 form_field_count: 7
 risk: "HIGH — (1) yetki: temsilcinin doğrudan yazamadığı ana kayda onaylanan öneri sistem eliyle yazılır; onaylayanın yanlış çözülmesi yetkisiz kişiye karar verdirir; (2) Platform'a yeni okuma (onaylayan zinciri, XMC-001) ve Auth kataloğuna yeni anahtarlar (XMC-001); (3) iş akışı olay yolunda çağıran token'ı yok — ana kayda yazım ve referans doğrulaması bağlamsız çalışmalı; (4) kişisel veri (hekim adı, telefon, e-posta) bekleyen öneride saklanır; (5) mobil sözleşme yeni; (6) MOD-0023 okumaları bugün kiracıdaki her okuyucuya hekim adını ve ret nedenini verir — §3.4.3 okuma kapısı canlıya çıkış koşuludur."
 decision_ids: [K-DCR-1]
@@ -44,7 +44,7 @@ dependencies:
 > koşulları kapanınca yeni bir onay satırıyla açılır. E-0 canlı ölçümü (§17.3) DL-2 kodundan önce yapılır;
 > DL-1 onu beklemez. MOD-0023 okuma kapısı (§3.4.3) canlıda ölçülmeden hiçbir öneri ucu canlıya çıkmaz.
 >
-> **Kod atıfları:** satır numaraları `origin/main` `5f2784028` üzerinde ölçüldü (2026-12-26). `WorkflowApprovalCore.cs` hep
+> **Kod atıfları:** satır numaraları `origin/main` `1a4a09d44` üzerinde ölçüldü (2026-12-28). `WorkflowApprovalCore.cs` hep
 > CRM'deki dosyadır (MDM'de aynı adlı başka dosya vardır). Satır kayarsa adı yazılan üye esastır.
 >
 > **Ne getirir:** Temsilci müşteri (kurum), kişi (hekim) ve müşteri–kişi bağı için yeni kayıt ya da var olan kayıtta
@@ -464,7 +464,7 @@ devralır:
 |---|---|
 | Yaratma | `PlannedTargetId` ile kayıt varsa `applied`; yoksa aynı kimlikle komut yeniden |
 | Değişiklik | bugünkü değerler önerilen değerlere eşitse `applied`; önceki değerlere eşitse komut yeniden; ikisi de değilse `apply_failed` / `proposal_target_changed` |
-| Hekim + bağ | önce hekim, sonra bağ aynı kuralla |
+| Hekim + bağ | önce hekim, sonra bağ aynı kuralla; hekim oluşmuşsa kurum silinmiş olsa da bağ adımından sürer (§3.5.9) |
 | Yalnız bağ: var olan hekime bağ (`link-existing`, §3.5.7) ve `ResumeContactId` dolu yeniden gönderim (§3.5.6) | `PlannedLinkId` ile bağ varsa `applied`; yoksa yalnız bağ komutu aynı kimlikle yeniden; hekim yaratılmaz |
 
 Tamamlanma olayının tekil kaydı uygulamadan önce yazılır (`ClaimWorkflowOutcomeConsumer.cs:97-103`), yani yarıda kalan olay
@@ -554,8 +554,9 @@ oluşan hekimi gösterir. İkisi de saklanan değerdir; temsilci §3.5.8'deki ge
 - Onaylayan "hekim önceki öneriden oluştu, yalnız bağ kurulacak" bilgisini ve gönderilen değerlerin o hekimden farkını görür.
   Hekimin alanları değişmez; temsilci farkı bağ kurulunca `contact.update` ile önerir (sahip kararı, 2026-12-26).
 - **`ResumeContactId`'nin kaynağı yalnız önceki öneridir:** saklanan kodu `proposal_link_failed` ise onun `AppliedTargetId`'si; önceki
-  öneri uygulanmadan bittiyse (ret, kapanma, başka hata) onun kendi `ResumeContactId`'si. İkincisi olmasaydı reddedilen ikinci
-  denemeden sonra üçüncü öneri aynı hekimi yeniden yaratırdı.
+  öneri başka türlü bittiyse (ret, kapanma, `proposal_existing_link_failed` dahil başka hata) onun kendi `ResumeContactId`'si, o da
+  boşsa boş. İkincisi olmasaydı reddedilen ikinci denemeden sonra üçüncü öneri aynı hekimi yeniden yaratırdı. Bütün yeniden
+  gönderimler bu tek kuralı kullanır.
 - O hekim bu arada silindiyse `ResumeContactId` boş kalır ve öneri olağan `contact.create` olarak işler. Kuru denetim bunu karar
   anında yeniden okur ve onaylayana "yeni hekim yaratılacak" der.
 - Onaylayan `linkToContactId` seçerse o hekim bağlanır, `ResumeContactId` kullanılmaz.
@@ -580,7 +581,8 @@ Hekim zaten kayıtlıysa ama temsilci onu görmüyorsa (bağsız ya da başka b�
   Bağ kurulunca temsilci hekimi FU02 kuralıyla görür; bağ kurulmadıkça hiçbir şey öğrenmez.
 - **Bağ yazılamazsa** (kesin hata) öneri `apply_failed` / `proposal_existing_link_failed` olur. §3.5.6'nın kodu
   (`proposal_link_failed`) kullanılmaz, çünkü burada öneriden doğan bir hekim yoktur. `AppliedTargetId` boş kalır; bu yüzden
-  bu öneri yeni bir `ResumeContactId` doğurmaz ve yeniden gönderim olağan `contact.create` olarak işler. Bu kodu yalnız onaylayan ve
+  bu öneri yeni bir `ResumeContactId` doğurmaz. Yeniden gönderim §3.5.6 kuralını izler: önerinin kendi `ResumeContactId`'si varsa
+  korunur ve yalnız bağ kurulur, yoksa öneri olağan `contact.create` olarak işler. Bu kodu yalnız onaylayan ve
   `read-all` okuyucu görür (öneren hariç, §3.9.1).
 
 #### 3.5.8 Uygulanamayan yeni hekim önerisi temsilciye hep aynı görünür
@@ -603,7 +605,7 @@ onay; aday olmayanın onayı. Temsilcinin görebildiği yerler ve kapanışı:
 | Yeniden gönderimin türü | `account-contact.create` / `contact.create` | hep `contact.create` (§3.5.6) |
 | Yeniden gönderimin hatası | hazır hekimin bağ engeli yalnız bir yolda çıkar | gönderim yalnız olağan `contact.create` denetimini yapar; `ResumeContactId`'ye özgü engel karar anında onaylayana görünür |
 | Aynı öneriden ikinci açık yeniden gönderim | bir yolda 409, ötekinde kabul | hepsinde 409 `proposal_pending_exists` (`PendingKey` önceki önerinin kimliği) |
-| Benzer kayıt uyarısı (gönderim ve `duplicate-check`) | temsilcinin önerisinden doğan bağsız hekim uyarıyı sonradan başlatır | bu hekim o temsilcinin uyarısında sayılmaz; onaylayan görür |
+| Benzer kayıt uyarısı (gönderim ve `duplicate-check`) | temsilcinin önerisinden doğan bağsız hekim uyarıyı sonradan başlatır | bu hekim o temsilcinin uyarısında sayılmaz; onaylayan görür. Ayrıntı ve liste gönderimde saklanan uyarıyı verir (§4.1) |
 
 - Panel dışı ve aday dışı onayın kodları da yeni hekimde genel koda çevrilir. O yollarda sızıntı yoktu; istisna, sahibin sözü "neden
   ne olursa olsun" dediği için kaldırıldı.
@@ -622,8 +624,11 @@ Aşağıdaki tablo kapalıdır; `—` o adımın o kayda bakmadığını söyler
 | Kapıdan sonra kurumu okuma | `apply_failed` / `proposal_target_not_found`; hekim yaratılmaz (AC-95) | engel değil (AC-96) | — | — | — |
 | Hekim yaratma | — | — | — | — | — |
 | Bağ kurma | bağ düşer: §3.5.6 ya da §3.5.7 kodu | bağ kurulur, öneri `applied` (AC-96) | bağ düşer: §3.5.6 ya da §3.5.7 kodu (AC-20, AC-85) | bağ düşer, aynı kodlar; ikinci bağ oluşmaz | bağ düşer, aynı kodlar; yeniden gönderimde onaylayan neden yazar (AC-98) |
-| Kurtarma (yarıda kalan) | önce `Planned*` okunur, kayıt varsa başarı; yoksa ikinci satırdan devam | aynı | aynı | aynı | aynı |
+| Kurtarma (yarıda kalan) | önce `Planned*` okunur: bağ varsa `applied`; yalnız hekim varsa "Bağ kurma" satırından, hiçbiri yoksa ikinci satırdan devam (AC-95) | aynı | aynı | aynı | aynı |
 
+- **Hekim oluştuysa kurum satırına dönülmez.** Hekim yazıldıktan sonra kurum silindiyse, araya geçici hata ya da süreç düşmesi girse
+  de sonuç `apply_failed` / `proposal_link_failed`, `AppliedTargetId` o hekimdir (§3.5.6). `proposal_target_not_found` yalnız hekim hiç
+  oluşmadıysa yazılır; yoksa yeniden gönderim ikinci hekimi açardı.
 - **Bölgeden çıkan kurum:** bağ yine kurulur, çünkü öneri onaylandı ve ana kayıt doğrudur. Temsilci hekimi göremez ve yanıtında
   `appliedTargetId` dönmez; bunu yaratılan ve bağlanan hekimde aynı biçimde görür. Bölge atamasını düzeltmek ofis işidir.
 - **Öteki beş tür:** hedef (kurum, hekim ya da bağ) silindiyse karar anında 404, uygulamada `apply_failed` / `proposal_target_not_found`;
@@ -650,20 +655,27 @@ kişi dış referansı (`CreateContactHandler.cs:62-64`), bağda (kurum, kişi, 
   da boştur; hepsinin şehri bağlı kurumundan bulunur (ölçüm 2026-12-26, salt okuma; canlı kiracı ölçülmedi).
 - **Zayıf eşleşme.** Ad eşleşip şehir ya da uzmanlık iki taraftan birinde **bilinmiyorsa** kayıt onaylayana "zayıf eşleşme"
   işaretiyle gösterilir. `linkToContactId` ile seçilebilir ve öteki eşleşmeler gibi onayda gerekçe ister. Temsilciye uyarı
-  üretmez. İkisi de biliniyor ve farklıysa eşleşme değildir.
+  üretmez.
+- **Farklı şehir ya da uzmanlık.** İkisi de biliniyor ve biri farklıysa kayıt **ad ve şehir yolundan** eşleşmez. Bu sınır yalnız o yol
+  içindir. Öteki yollar ayrıca eşleşir: önerideki kurumda etkin bağ (ad ve uzmanlık aynı, şehre bakılmaz) ve aynı telefon ya da
+  e-posta (ada, şehre ve uzmanlığa bakılmaz).
 - **Maliyet ve üst sınır.** Ad, `(TenantId, TargetType, NameKey)` indeksiyle bulunur; şehir sorgu anında hesaplanır: aday hekimlerin
-  bağları (`ix_account_contact_links_tenant_contact`), sonra kurumlar (`_id`). Şehir anahtar satırına yazılmaz, yazılsaydı her bağ
-  ve kurum değişikliği satırı bayatlatırdı. Aynı demo kiracıda en kalabalık ad anahtarı 72 hekim (sonraki 40), hekim başına p99 15.
+  kendi kayıtları (`_id`), bağları (`ix_account_contact_links_tenant_contact`), sonra kurumlar (`_id`). Kurum aramasında aday kurumların
+  kendi kayıtları okunur (`_id`). Şehir anahtar satırına yazılmaz ve şemada alanı yoktur; yazılsaydı her bağ ve kurum değişikliği
+  satırı bayatlatırdı. Aynı demo kiracıda en kalabalık ad anahtarı 72 hekim (sonraki 40), hekim başına p99 15.
   Üç okuma 2.000 örnekte p95 6-9 ms, en yavaş tek örnek 324 ms (iki koşu; ad adımı `DisplayName` indeksiyle temsil edildi,
-  `crm_duplicate_keys` henüz yok). 5.000 örneğin 154'ünde zayıf eşleşme vardı, en çok 6 kayıt.
+  `crm_duplicate_keys` henüz yok). Ad adımı hekim kaydını da getirdiği için hekimi `_id` ile okuma ayrıca ölçülmedi; bütün zinciri AC-58
+  ölçer. 5.000 örneğin 154'ünde zayıf eşleşme vardı, en çok 6 kayıt.
   Bir anahtarda en çok **200** aday okunur (ad, telefon ve e-posta ayrı ayrı). Sınır aşılırsa denetim **eksik** sayılır: onaylayan
   `duplicateCheckIncomplete: true` görür ve gerekçe yazar. Demo hekimlerde telefon olmadığı için telefon anahtarı ölçülemedi.
+  Demo kurumların kaynak dosyasında (43.374 kurum) iki ad sınırı aşar: 269 ve 225 kurum; aynı ad ve aynı şehirde en çok 35 (ölçüm
+  2026-12-28). Bu iki adda kurum denetimi hep eksik sayılır, onaylayan gerekçe yazar.
 - Normalleştirme: büyük-küçük harf ve Türkçe harf katlama (ASCII), boşluk sıkıştırma, unvan atma (`Dr.`, `Uzm.`, `Prof.`,
   `Doç.`); telefon yalnız rakam, ülke koduyla. Şehir `CityRefMatcher` ile eşlenir (`CityRef` iki sözlükle durur,
   `AccountRepository.cs:30-40`); kısa kod olan taraf girdi olur, ikisi de kısa kodsa katlanmış değerler karşılaştırılır. Silinmiş kayıt sayılmaz.
 - **Arama anahtarları.** Kurum ve kişi koleksiyonlarında bu aramaya uygun indeks yoktur (CRM Persistence
   `DependencyInjection.cs`, `TryEnsureIndexes`). Yeni türetilmiş koleksiyon `crm_duplicate_keys`: `{ TenantId, TargetType, TargetId,
-  NameKey, CityKey, SpecialtyOrType, PhoneKey, EmailKey, Location, SourceUpdatedAt }`; indeksler `(TenantId, TargetType,
+  NameKey, SpecialtyOrType, PhoneKey, EmailKey, Location, SourceUpdatedAt }`; indeksler `(TenantId, TargetType,
   NameKey)`, `(TenantId, TargetType, PhoneKey)`, `(TenantId, TargetType, EmailKey)`, tekil `(TenantId, TargetType, TargetId)`
   ve konum için `2dsphere`. Satırı kurum ve kişi depoları her ekleme, güncelleme ve silmede yazar (içe aktarma dahil);
   yazılamazsa asıl kayıt bozulmaz, kiracının "hazır" işareti düşer.
@@ -678,7 +690,8 @@ kişi dış referansı (`CreateContactHandler.cs:62-64`), bağda (kurum, kişi, 
 - **Temsilciye ne döner (sahip kararı, 2026-12-24):** yalnız genel uyarı — `duplicateSuspected: true`; sayı, ad, kod, şehir
   ya da kimlik dönmez, kayıt kendi bölgesinde olsa bile. Görmediği bir kaydın **yalnız** telefon ya da e-posta eşleşmesi
   uyarıyı da tetiklemez; bu eşleşme onaylayana gider. Böylece uç, bir telefonun başka bölgede kayıtlı olup olmadığını
-  denemek için kullanılamaz. İki uçta (`POST /`, `POST /duplicate-check`) kullanıcı başına dakikada 30 istek sınırı vardır
+  denemek için kullanılamaz. Gönderimdeki uyarı öneride ayrı alanda saklanır (`DuplicateSuspected`, §4.1); ayrıntı ve liste onu
+  verir. İki uçta (`POST /`, `POST /duplicate-check`) kullanıcı başına dakikada 30 istek sınırı vardır
   (429 `proposal_rate_limited`). CRM'de hazır istek sınırı yoktur; `Program.cs`'e eklenir.
 - **Gönderimde:** uyarı varsa ve `duplicateAcknowledged` yoksa 409 `proposal_duplicate_suspected`; temsilci not yazıp
   onaylayarak yeniden gönderir.
@@ -741,7 +754,7 @@ Ayrıntı, liste, gönderim ve geri çekme yanıtları aynı tipi kullanır. Tip
 
 - `id`, `code`, `kind`, `status`, `applying`, `createdAt`, `closedAt`, `redactedAt`, `previousProposalId`, `clientRequestId`
 - `targetName` (öneride yazılan ad; değişiklikte hedefin gönderim anındaki adı), `targetId`, `targetVersion`, `accountId`, `contactId`, `link`, `values`, `changes`, `note` (temsilcinin kendi gönderdikleri)
-- `duplicateSuspected`, `duplicateAcknowledged`
+- `duplicateSuspected` (gönderimde saklanan uyarı, §4.1), `duplicateAcknowledged`
 - `approval`: `level`, `positionName`, `approverNames`
 - `decision`: `decision`, `byName`, `at`, `reason` (yalnız rette), `reasonPending`
 - `applyFailureCode` (yeni hekimde genel kod), `closeReasonCode`, `appliedTargetId` (yalnız `applied` ve kayıt görünürse)
@@ -832,6 +845,7 @@ koltuğunu okumak için `platform.organization-seats.read` verilir. Geri çekme 
 | `Changes` | liste `{ field, before, after }` | `*.update` için evet | yalnız §4.2 izinli alanlar; en az bir alan; `before` sunucu doldurur |
 | `Note` | string? | hayır | ≤ 1000 karakter; temsilcinin açıklaması |
 | `DuplicateAcknowledged` | bool | hayır | §3.6 |
+| `DuplicateSuspected` | bool | sunucu | gönderimde temsilciye gösterilen genel uyarı; §3.6'nın temsilci kuralıyla hesaplanır, bir kez yazılır, sonra değişmez. `DuplicateHits`'ten **türetilmez**: o liste temsilciye gösterilmeyen eşleşmeleri de taşır. Temsilciye dönen `duplicateSuspected` budur |
 | `DuplicateHits` | liste | sunucu | gönderim anındaki eşleşmeler (kimlik + tür + zayıf mı); yalnız açık turun adayına döner (§3.9.1) |
 | `Status` | string | evet | §3.2 |
 | `ProposedBy` | `{ userId, displayName }` | sunucu | token'dan |
@@ -935,6 +949,7 @@ koltuğunu okumak için `platform.organization-seats.read` verilir. Geri çekme 
 - Auth iç okuma ucu (OD-12) ve beşinci Auth satırı (OD-20) izni gelmeden DL-2 başlamaz; Work Center ayrıntı düğmesi (OD-13) ayrı dilimdir (**DL-7**).
   DL-2 için DL-6 yeter: sunucu parçasıdır (kart eylemsiz, `source` başlatma, okuma kapısı). OD-13 gelmezse yalnız DL-7 bekler; DL-2…DL-5
   kodu sürer. Düğmesiz canlıya çıkılmaz: akış DL-7'yi bekler (OD-23, sahip kararı 2026-12-27).
+  Düğmenin açtığı sayfa DL-5'tedir; bu yüzden canlıda DL-5 de aranır (OD-23'ün gereği, CT uygulaması).
 - **Denetim altyapısı var:** `tests/architecture/audit-ledger/Diten.CrmService.md` `## İzler` satırı
   `crm-merkezi-iletim | b | işaret | ICentralAuditDeclaration` (`tests/architecture/audit-ledger/Diten.CrmService.md:18`). Engel yok.
 
@@ -1041,7 +1056,7 @@ wwwroot/assets/js/CRM/AccountContactProposals/  index.js · index.l10n.js
 | Panel ve olay aynı anda / komut bitti, durum yazılmadan süreç düştü | ana kayıt bir kez yazılır; kurtarma `applied` yapar (§3.5.2) |
 | Kapı başka onaylayanın niyet yazımı yüzünden kaybedildi | öneri yeniden okunur, aynı turda `pending` ise en çok üç kez denenir (§3.5.2) |
 | Var olan hekime bağ yazılamadı | `apply_failed` / `proposal_existing_link_failed` (onaylayan ve `read-all`); temsilci yalnız `proposal_apply_error` görür, olağan yeni hekim hatasından ayırt edemez (§3.5.8) |
-| Kurum öneri beklerken silindi | karar anında 404 `proposal_target_not_found`, öneri `pending`; kapıdan sonra silindiyse `apply_failed` / `proposal_target_not_found`, hekim yaratılmaz (§3.5.9) |
+| Kurum öneri beklerken silindi | karar anında 404 `proposal_target_not_found`, öneri `pending`; kapıdan sonra silindiyse `apply_failed` / `proposal_target_not_found`, hekim yaratılmaz; hekim oluştuktan sonra silindiyse `proposal_link_failed` (§3.5.9) |
 | Kurum öneri beklerken temsilcinin bölgesinden çıktı | öneri uygulanır; temsilci hekimi görmez, yanıtında `appliedTargetId` yoktur |
 | Bağlanacak hekimin ülkesi kurumunkinden farklı, neden yok | onaylayana 400 `proposal_cross_country_reason_required`; öneri `pending` |
 | Önceki öneri bekliyor, uygulanmış, geri çekilmiş ya da başka türde | 409 `proposal_previous_not_resendable`; hiçbir şey yazılmaz |
@@ -1140,7 +1155,7 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 - [ ] AC-52 (zorunlu) — `proposal_link_failed` önerisinden yeniden gönderim onaylanınca önceki öneriden doğan hekime yalnız bağ kurulur; ikinci hekim oluşmaz ve hekimin alanları değişmez. Başkasının önerisinden yapılamaz (404). Aradaki deneme reddedilmiş olsa da üçüncü öneri aynı hekimi kullanır.
 - [ ] AC-53 (zorunlu) — Web görev ayrıntısı, çağıranda açık duran eylemsiz `deeplink` görevinde kaynağı açan tek düğmeyi çizer; `inline` görevlerin ekranı değişmez.
 - [ ] AC-54 (zorunlu) — Olay, uzlaştırma ve kurtarma yolunda hem hedefin hem önerinin denetim kaydında aktör `System`'dir; öneriyi okuyan kişi ikisinde de yazılmaz. Panel yolunda aktör karar verendir.
-- [ ] AC-55 (zorunlu) — Temsilcinin görmediği kaydın yalnız telefon ya da e-posta eşleşmesi temsilciye uyarı üretmez, onaylayanın listesinde görünür; dakikada 30 istekten sonrası 429 `proposal_rate_limited` döner.
+- [ ] AC-55 (zorunlu) — Temsilcinin görmediği kaydın yalnız telefon ya da e-posta eşleşmesi temsilciye uyarı üretmez (gönderim, ayrıntı ve listede `duplicateSuspected: false`), onaylayanın listesinde görünür; dakikada 30 istekten sonrası 429 `proposal_rate_limited` döner.
 - [ ] AC-56 (zorunlu) — `ClosedAt`'ten 90 gün sonra §3.11 tablosunun "Silinir" sütunundaki her alan boştur, "Kalır" sütunu durur; 89. günde hiçbir şey silinmez. Ret nedeninin 80. günde tamamlanması silme gününü değiştirmez.
 - [ ] AC-57 (zorunlu) — Görev başlığı, alt başlığı ve fişleri hekimin adı dışında kişisel bilgi (telefon, e-posta, adres, uzmanlık) taşımaz.
 - [ ] AC-58 (zorunlu) — 45.000 kurum ve 130.000 hekimlik veri kümesinde mükerrer denetiminin p95'i 500 ms altındadır; doldurma işi ikinci kez koşunca satır sayısı değişmez.
@@ -1170,22 +1185,22 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 - [ ] AC-82 (zorunlu) — İki kiracıda aynı anda süresi dolmuş öneri varken silme işi her kiracının değerlerini siler ve her kiracı için o kiracının `TenantId`'sini taşıyan ayrı denetim kaydı yazar; kurtarma işi de iki kiracının önerisini kendi kiracısında tamamlar. Listeleme adımı `(TenantId, Id)` dışında alan döndürmez.
 - [ ] AC-83 (zorunlu) — Devredilen ya da yükseltilen görevde, saklanan listede olup hiç işlem yapmamış öteki adayın kararı 403 `proposal_not_approver` döner, niyeti silinir ve öneri `pending` kalır; aynı okuma başarısızsa niyet kalır ve 503 döner.
 - [ ] AC-84 (zorunlu) — Öteki onaylayanın niyet yazımı kapıyla yarışınca onaylanan öneri yine uygulanır (panel ve olay yolu ayrı ayrı); hedef komut bir kez çağrılır ve hiçbir niyet satırı kaybolmaz.
-- [ ] AC-85 (zorunlu) — `linkToContactId` ile onayda bağ yazılamazsa öneri `apply_failed` / `proposal_existing_link_failed` olarak saklanır, saklanan `AppliedTargetId` boştur ve kodu onaylayan ile `read-all` okuyucu görür. Bu öneriden yeniden gönderimde `ResumeContactId` boştur ve onaylanınca olağan `contact.create` gibi işler.
+- [ ] AC-85 (zorunlu) — `linkToContactId` ile onayda bağ yazılamazsa öneri `apply_failed` / `proposal_existing_link_failed` olarak saklanır, saklanan `AppliedTargetId` boştur ve kodu onaylayan ile `read-all` okuyucu görür. Bu önerinin kendi `ResumeContactId`'si yoksa yeniden gönderimde de boştur ve öneri olağan `contact.create` gibi işler; varsa yeni öneriye geçer, yalnız o hekime bağ kurulur ve ikinci hekim oluşmaz.
 - [ ] AC-86 (zorunlu) — DL-1'in üretim DI kaydıyla (testte sahte yokken) geçerli bir gönderim 503 `proposal_approver_unavailable` döner; öneri, kayıt kodu ve MOD-0023 örneği yazılmaz.
 - [ ] AC-87 (zorunlu) — `link` ya da `link.accountId` taşımayan `contact.create` 400 `proposal_link_account_missing` döner. Kurum temsilciye görünmüyorsa, silinmişse, başka kiracıdaysa ya da verilen kimlik bekleyen bir kurum önerisininse 404 `proposal_target_not_found` döner. İki durumda da hiçbir şey yazılmaz.
 - [ ] AC-88 (zorunlu) — `apply_failed` olan `contact.create` önerisinde (hekim yaratılamadı; hekim oluştu, bağ kurulamadı; panel dışı onay; aday olmayanın onayı) temsilcinin ayrıntı, liste ve bildirimindeki kod `proposal_apply_error`'dır ve yanıtında `appliedTargetId` yoktur. Aynı öneride onaylayan ve öneren olmayan `read-all` okuyucu saklanan kodu, karar veren bildiriminde gerçek kodu görür. Üçüncü hata yolu AC-91'dedir.
 - [ ] AC-89 (zorunlu) — Uygulanamayan `contact.create` önerisinden yeniden gönderimin yanıtı, AC-88'deki dört nedenin hangisi olursa olsun aynıdır: tür `contact.create`'tir, `ResumeContactId`'ye özgü bağ engeli temsilciye dönmez ve aynı önceki öneriden ikinci açık gönderim 409 `proposal_pending_exists` alır.
 - [ ] AC-90 (zorunlu) — `approve` kararında MOD-0023'e yorum gitmez; onaylayan metin yazmış olsa bile temsilcinin okuduğu tur geçmişinde yalnız sabit neden kodu vardır ve öneri yanıtında `decision.reason` yoktur.
 - [ ] AC-91 (zorunlu) — Aynı kayıtlı hekim varken aynı gövdeyle açılan üç öneri (ikisinde onaylayan mükerrer gerekçesiyle yeni hekimi onaylar: hekim yaratılamadı; hekim oluştu, bağ kurulamadı. Üçüncüsünde var olan hekime bağ seçer, bağ kurulamadı) temsilcinin ayrıntı, liste, bildirim, tur geçmişi, `duplicate-check` ve yeniden gönderim yanıtlarında kimlik, öneri kodu ve zaman dışında alan alan aynıdır; aynı önceki öneriden ikinci açık gönderim üçünde de 409 alır ve onaylayanın mükerrer gerekçesi tur geçmişinde yoktur.
-- [ ] AC-92 (zorunlu) — Önerideki kurumla bağı olmayan kayıtlı hekim, ad, uzmanlık ve şehir eşleşince onaylayanın listesinde görünür. Hekimin `CityRef`'i boşsa etkin bağlı kurumunun şehri, öneride şehir boşsa seçilen kurumun şehri kullanılır.
+- [ ] AC-92 (zorunlu) — Önerideki kurumla bağı olmayan kayıtlı hekim, ad, uzmanlık ve şehir eşleşince onaylayanın listesinde görünür. Hekimin `CityRef`'i boşsa etkin bağlı kurumunun şehri, öneride şehir boşsa seçilen kurumun şehri kullanılır. Kendi şehri boş hekimin bağı başka şehirdeki kuruma geçince hekim hemen yeni şehirle bulunur, eski şehirle bulunmaz.
 - [ ] AC-93 (zorunlu) — Öneren `approve` ya da `read-all` taşısa da kendi önerisini ayrıntıda, `mine` ve `all` listesinde `AccountContactProposalRepDto` ile alır; bu tipin (iç tipler dahil) alanları §3.9'daki izin listesine tam eşittir. `approve` taşıyan ama turda yeri olmayan kişi ayrıntıda 404 alır, `to-decide` listesinde satır görmez.
 - [ ] AC-94 (zorunlu) — `GET /{id}/duplicates` yalnız açık turun saklanan adayına liste döner. Öneren `approve` ile 403 `proposal_self_decision`, turda yeri olmayan 404, önceki turun onaylayanı 403 `proposal_not_approver`, yalnız `read-all` taşıyan 403 alır; `read-all` okuyucunun ayrıntısında eşleşme listesi yoktur.
-- [ ] AC-95 (zorunlu) — Öneri beklerken kurum silindiyse karar 404 `proposal_target_not_found`, hekim aynı kuruma aynı rolle bağlandıysa 409 `proposal_target_conflict` döner ve öneri `pending` kalır. Kurum kuru denetimden sonra silinirse öneri `apply_failed` / `proposal_target_not_found` olur ve hekim yaratılmaz.
+- [ ] AC-95 (zorunlu) — Öneri beklerken kurum silindiyse karar 404 `proposal_target_not_found`, hekim aynı kuruma aynı rolle bağlandıysa 409 `proposal_target_conflict` döner ve öneri `pending` kalır. Kurum kuru denetimden sonra silinirse öneri `apply_failed` / `proposal_target_not_found` olur ve hekim yaratılmaz. Hekim oluştuktan sonra, bağ yazılmadan süreç düşer ya da geçici hata çıkar ve kurum bu arada silinirse kurtarma `apply_failed` / `proposal_link_failed` yazar, `AppliedTargetId` o hekimdir ve başka kurumla yeniden gönderim ikinci hekim açmaz.
 - [ ] AC-96 (zorunlu) — Kurum beklerken temsilcinin bölgesinden çıktıysa öneri uygulanır ve bağ kurulur; temsilcinin yanıtında `appliedTargetId` yoktur.
 - [ ] AC-97 (zorunlu) — `previousProposalId` bekleyen, uygulanan, geri çekilen ya da başka türdeki öneriyi gösteriyorsa 409 `proposal_previous_not_resendable`, başkasının önerisini gösteriyorsa 404 döner ve hiçbir şey yazılmaz. Hazır hekim karardan önce silindiyse öneri olağan `contact.create` olarak uygulanır.
 - [ ] AC-98 (zorunlu) — Hazır hekimle yeniden gönderimde ya da ülkesi beklerken değişen kayıtta ülkeler farklı ve temsilcinin nedeni boşsa karar 400 `proposal_cross_country_reason_required` döner; onaylayanın `crossCountryReason`'ıyla bağ bu nedenle kurulur.
 - [ ] AC-99 (zorunlu) — `linkToContactId` ile seçilen hekimin ülkesi kurumunkinden farklıysa onaylayanın `crossCountryReason`'ı bağa yazılır; nedensiz karar 400 alır ve öneri `pending` kalır.
-- [ ] AC-100 (zorunlu) — Adı eşleşen ama şehri ya da uzmanlığı bilinmeyen kayıt onaylayana zayıf eşleşme olarak görünür, `linkToContactId` ile seçilebilir ve gerekçe ister; temsilciye uyarı üretmez. İkisi de biliniyor ve biri farklıysa kayıt listede yoktur.
+- [ ] AC-100 (zorunlu) — Adı eşleşen ama şehri ya da uzmanlığı bilinmeyen kayıt onaylayana zayıf eşleşme olarak görünür, `linkToContactId` ile seçilebilir ve gerekçe ister; temsilciye gönderimde, ayrıntıda ve listede uyarı üretmez. İkisi de biliniyor ve biri farklıysa kayıt ad ve şehir yolundan eşleşmez; öteki yollar ayrıca çalışır: uzmanlığı farklı ama telefonu aynı hekim de, kendi şehri farklı ama önerideki kurumda etkin bağı olan aynı adlı ve uzmanlıklı hekim de listededir.
 - [ ] AC-101 (zorunlu) — Bir ad, telefon ya da e-posta anahtarında 200'den çok aday varsa onaylayan `duplicateCheckIncomplete: true` görür ve gerekçesiz onaylayamaz; temsilcinin yanıtında bu bilgi yoktur.
 
 ## 17. Test Expectations
@@ -1250,7 +1265,7 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 | S-54 | Yeniden gönderimde hekimi yeniden yaratmak | `Link_retry_reuses_contact` | AC-52 |
 | S-55 | `app.js`'te eylemsiz `deeplink` dalını kaldırmak | `deeplink task without actions draws one open button` | AC-53 |
 | S-56 | Uzlaştırmada aktörü HTTP'den almak ya da sonuç komutunu okuma kapsamında göndermek | `Reader_is_never_audit_actor` (hedef kaydı ve öneri kaydı ayrı satır) | AC-54 |
-| S-57 | Görünmeyen telefon eşleşmesinde temsilciyi uyarmak | `Hidden_phone_match_is_silent_for_rep` | AC-55 |
+| S-57 | Görünmeyen telefon eşleşmesinde temsilciyi uyarmak ya da `duplicateSuspected`'i `DuplicateHits`'ten türetmek | `Hidden_phone_match_is_silent_for_rep` (gönderim, ayrıntı ve liste ayrı satır) | AC-55 |
 | S-58 | İstek sınırını kaldırmak | `Duplicate_check_is_rate_limited` | AC-55 |
 | S-59 | Silme işinden bir alanı çıkarmak | `Redaction_leaves_no_values` (§3.11 "Silinir" sütunundaki her alan ayrı satır) | AC-56 |
 | S-60 | Görev başlığına telefon eklemek | `Work_item_carries_only_the_name` | AC-57 |
@@ -1334,9 +1349,19 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 | S-138 | Hekimin şehrini yalnız kendi `CityRef`'inden almak | `Contact_without_city_matches_by_institution_city` | AC-92 |
 | S-139 | Şehirsiz öneride seçilen kurumun şehrini kullanmamak | `Proposal_without_city_uses_chosen_institution_city` | AC-92 |
 | S-140 | Bilinmeyen şehri ya da uzmanlığı "farklı" saymak | `Unknown_city_or_specialty_is_a_weak_match` (iki satır) | AC-100 |
-| S-141 | Zayıf eşleşmede temsilciyi uyarmak | `Weak_match_is_silent_for_rep` | AC-100 |
+| S-141 | Zayıf eşleşmede temsilciyi uyarmak ya da `duplicateSuspected`'i `DuplicateHits`'ten türetmek | `Weak_match_is_silent_for_rep` (gönderim, ayrıntı ve liste ayrı satır) | AC-100 |
 | S-142 | Üst sınır aşılınca listeyi sessizce kesmek | `Candidate_cap_marks_check_incomplete` | AC-101 |
 | S-143 | Mükerrer gerekçesini MOD-0023 yorumuna koymak | `Override_reason_never_reaches_workflow` | AC-91 |
+| S-144 | Kurtarmada hekim oluşmuşken kurumu okuma adımına dönmek | `Deleted_institution_after_contact_creation_is_link_failure` (süreç düşmesi ve geçici hata ayrı satır) | AC-95 |
+| S-145 | Var olan hekime bağ düşünce önerinin kendi `ResumeContactId`'sini yeni öneriye taşımamak | `Failed_existing_link_keeps_earlier_resume_contact` | AC-85 |
+| S-146 | Farklı şehir ya da uzmanlıkta öteki eşleşme yollarını da kapatmak | `Phone_or_institution_link_still_matches` (telefon ve kurum bağı ayrı satır) | AC-100 |
+| S-147 | Farklı şehri ya da uzmanlığı zayıf eşleşme saymak | `Different_city_or_specialty_is_no_name_match` (iki satır) | AC-100 |
+| S-148 | Hekimin şehrini anahtar satırına yazıp oradan okumak | `Moved_link_is_matched_by_new_city` | AC-92 |
+| S-149 | Geri çekmede sahiplik denetimini kaldırmak | `Withdraw_of_another_reps_proposal_is_404` | AC-8 |
+| S-150 | `previousProposalId`'de sahiplik denetimini kaldırmak | `Previous_proposal_of_another_rep_is_404` | AC-97, AC-52 |
+| S-151 | Hazır hekimde ya da ülkesi beklerken değişen kayıtta karar anındaki ülke farkı denetimini kaldırmak | `Decision_without_country_reason_stays_pending` (iki satır) | AC-98 |
+| S-152 | `linkToContactId` kararında ülke farkı denetimini kaldırmak | `Existing_link_without_country_reason_stays_pending` | AC-99 |
+| S-153 | Yalnız zayıf eşleşme varken gerekçe istememek | `Weak_match_requires_override_reason` | AC-100 |
 
 ### 17.2 Diğer testler
 
@@ -1347,7 +1372,7 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
   `platform.organization-seats.read` kuralı (`OrganizationLineManagers.cs:30-49` emsali).
 - Mimari: her uçta `[HasPermission]`; AUD-001 defterinde CRM `Debt` sayısı değişmez, yeni komutlar borca girmez.
 - Web: `verify_datatable_page.py`, sayfa kaynaklarının 7 dilde anahtar eşitliği, sayfa yardımı defteri; ortak anahtar eklenirse `resx-check`.
-- AC-58 veri kümesinde hekimlerin `CityRef`'i boştur ve en az bir ad anahtarında 72 hekim vardır (§3.6 ölçümü).
+- AC-58 veri kümesinde hekimlerin `CityRef`'i boştur ve en az bir ad anahtarında 72 hekim, bir kurum adında 269 kurum vardır (§3.6 ölçümleri).
 - AC-58 veri kümesi üretilmiş (sentetik) kayıttır; gerçek hekim verisi teste konmaz.
 
 ### 17.3 Canlı E4 denetimi
@@ -1412,6 +1437,7 @@ kutu işaretlenince paketin özeti değişir; yeni onay satırı yeni sürüme v
 - [ ] E-3 canlı okuma kapısı ölçümü (canlıya çıkış koşulu).
 - [ ] E-5 iptal ölçümü (temsilciye iptal anahtarı hibesinin koşulu).
 - [ ] DL-7 ("Aç" düğmesi) canlıda (canlıya çıkış koşulu; OD-23, sahip kararı 2026-12-27). Kodu ve ilk onayı bekletmez.
+- [ ] DL-5 (düğmenin açtığı sayfa) DL-7 ile birlikte canlıda (canlıya çıkış koşulu; OD-23'ün gereği, CT uygulaması). Kodu ve ilk onayı bekletmez.
 - [ ] Mobil sözleşme mobil ekibe iletildi (iletim sahibin kararı).
 
 ### 18.4 İnceleme turu 4 kapanışı
@@ -1432,6 +1458,19 @@ Kayıt: `docs/records/reviews/MOD-0149-FU03/2026-12-26-8cbb4448.md` (KOŞULLU). 
 | F-22 iki kod istisnası | istisna kaldırıldı, §3.5.8 | AC-88, AC-89 |
 | F-23 e-imza açık listesi eksik | §3.11, §20 | kabul edilen risk |
 
+### 18.5 İnceleme turu 5 kapanışı
+
+Kayıt: `docs/records/reviews/MOD-0149-FU03/2026-12-28-e74e9fd1.md` (KOŞULLU). Kapanışı bağımsız inceleme ölçer.
+
+| Bulgu | Nerede kapandı | Ölçen |
+|---|---|---|
+| F-24 temsilciye dönen uyarının kaynağı yazılmamış | §4.1 (`DuplicateSuspected`), §3.6, §3.5.8, §3.9 | AC-55, AC-100; S-57, S-141 |
+| F-25 önceki denemeden doğan hekim iki köşede taşınmıyor | §3.5.9, §3.5.2, §3.5.6, §3.5.7, §13 | AC-95, AC-85; S-144, S-145 |
+| F-26 eşleşmeme kuralı öteki yollarla çelişiyor | §3.6 | AC-100; S-146, S-147 |
+| F-27 şehir anahtarı iki türlü yazılı | §3.6 (`CityKey` şemadan çıktı), §17.2 | AC-92, AC-58; S-148 |
+| F-28 düğmenin açtığı sayfa canlıya çıkış koşulu değil | §7, §18.3, dağıtım kuralı, dilim tablosu, OD-23 (CT uygulaması) | §18.3 |
+| F-29 kabul kollarını kıran sabotaj yok | §17.1, dilim tablosu | S-149…S-153 |
+
 ## 19. Implementation Notes
 
 - **Ölçülen emsaller.** Onaylayan okuması ve aday listesi: ön sipariş (`PreOrderApprovalService.ApproversOfAsync` ve `Requirement`,
@@ -1447,7 +1486,7 @@ Kayıt: `docs/records/reviews/MOD-0149-FU03/2026-12-26-8cbb4448.md` (KOŞULLU). 
 - **Plan.** Plan satırı bu pakete verilmedi (plan dosyası depoda değil): dilim tablosunda `plan kimliği yok` /
   `plan satırı yok`.
 - **Kaynak karar:** `docs/records/decisions/2026-12/crm-rep-account-contact-proposal-approval-decision-01.md` (K-DCR-1,
-  sahip cevapları A-1…A-5, A-6 cevabı 2026-12-23, ek kararlar 2026-12-24, 2026-12-25 ve 2026-12-26).
+  sahip cevapları A-1…A-5, A-6 cevabı 2026-12-23, ek kararlar 2026-12-24, 2026-12-25, 2026-12-26 ve 2026-12-27).
 
 ## 20. Follow-up Items
 
@@ -1562,7 +1601,7 @@ uygulanamadı, yeniden gönderebilirsiniz" der ve yeniden gönderimi yine `conta
 | OD-20 | Auth kataloğuna beşinci satır: `crm.account-contact-proposal.manage` (OD-5 izni dört satır içindi) | Ekle; `read-all` gibi yalnız açık hibeyle verilir | Auth sahibi | hayır (yazılı izin DL-2'den önce) | DL-2 |
 | OD-21 | DL-6 ile MOD-0023-FU06 aynı motor dosyalarını değiştirir; hangisi önce girer? (§7) | MOD-0023-FU06 önce, DL-6 sonra; beklenen parça FU06'nın DL-1…DL-5 dilimleri (§7); FU06 gecikirse DL-6 bekler; DL-6 S-69, S-70, S-71'i FU06'nın üzerinde koşar | Beste | **kapandı** — sahip kararı 2026-12-26 | DL-6 |
 | OD-22 | Temsilci yeni hekim önerirken kurum seçmek zorunda olsun mu? | Evet: kurumsuz hekimi hiçbir temsilci görmez (MOD-0149-FU02). Kurum kayıtlı ve temsilciye görünür olmalı; yoksa 400 `proposal_link_account_missing` (§3.1) | commercial-suite sahibi | **kapandı** — sahip kararı 2026-12-26 | DL-1 |
-| OD-23 | OD-13 izni gelmez ya da gecikirse akış, Web görev ayrıntısında "Aç" düğmesi olmadan canlıya çıksın mı? | Hayır: Web'de onaylayan kartı açar ama öneriye geçemez; ilke "her onay Work Center'da" işlemez. Kod beklemez, yalnız canlıya çıkış DL-7'yi bekler | commercial-suite sahibi | **kapandı** — sahip kararı 2026-12-27 | DL-7 |
+| OD-23 | OD-13 izni gelmez ya da gecikirse akış, Web görev ayrıntısında "Aç" düğmesi olmadan canlıya çıksın mı? | Hayır: Web'de onaylayan kartı açar ama öneriye geçemez; ilke "her onay Work Center'da" işlemez. Kod beklemez, yalnız canlıya çıkış DL-7'yi bekler. OD-23'ün gereği (CT uygulaması): düğmenin açtığı sayfa DL-5'te olduğu için DL-7 ile birlikte DL-5 de canlıda olmalı | commercial-suite sahibi | **kapandı** — sahip kararı 2026-12-27 | DL-7 |
 | A-6 | Kart nasıl davranır, Work Center tarafını kim yapar? | Kartta yalnız "Aç" | commercial-suite sahibi + Work Center sahibi | **kapandı** — yön: crm-dcr-od-01 (2026-12-21); uygulayıcı: kodu commercial-suite yazar, paketi ve kodu Work Center sahibi onaylar (2026-12-23, koşullar §3.4.1) | DL-6 |
 
 ## Teslim dilimleri
@@ -1570,26 +1609,27 @@ uygulanamadı, yeniden gönderebilirsiniz" der ve yeniden gönderimi yine `conta
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
 | DL-1 | Çekirdek öneri kaydı — doğrulama, kayıt, okuma, izinler, kiracı, denetim, kayıt kodu; tur başlatma ve onaylayan çözümü arayüz arkasında, testte sahtesiyle; üretim kaydı DL-2'ye kadar 503 döner ve hiçbir şey yazmaz (§8); tek başına canlıya çıkmaz (AC-2…AC-7, AC-9, AC-28, AC-32, AC-33, AC-60, AC-62, AC-86, AC-87, AC-93; S-1…S-6, S-18, S-22, S-29, S-30, S-63, S-65, S-67, S-110…S-112, S-123…S-126) | Öneri kaydı, Durumlar, Uçlar, İzinler, Kayıt kodu (RCS-001), Entity Fields, Runtime Constraints, Validation Rules, Authorization Convention, Gateway / API Routing Decision, Audited Events (Denetlenen Olaylar), Mobil sözleşme (mobil ekip), Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-2 | Onaylayan çözümü, MOD-0023 turu, ret, geri çekme, yönetici kapatması ve yönlendirmesi — DL-1 ve DL-6'ya dayanır (AC-1, AC-8, AC-10…AC-17, AC-37, AC-49, AC-50, AC-57, AC-59, AC-61, AC-63, AC-65, AC-69, AC-72…AC-74, AC-77; S-7…S-10, S-20, S-21, S-23, S-24, S-35, S-47, S-48, S-51, S-52, S-60, S-62, S-64, S-66, S-68, S-72, S-78…S-80, S-83…S-86, S-90, S-103, S-106, S-107, S-129) | Onaylayan çözümü (A-1), İş akışı turu ve Work Center görevi, Karar ve ana kayda uygulama, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-3 | Onay, ana kayda uygulama, kurtarma, bildirim ve kişisel verinin silinmesi — DL-2'ye dayanır (AC-18…AC-24, AC-39…AC-47, AC-51, AC-52, AC-54, AC-56, AC-66…AC-68, AC-70, AC-79…AC-84, AC-88…AC-90, AC-95…AC-98; S-11…S-14, S-19, S-25, S-37…S-46, S-49, S-53, S-54, S-56, S-59, S-73…S-77, S-81, S-94…S-100, S-102, S-104, S-105, S-113…S-119, S-130…S-136) | Karar ve ana kayda uygulama, Bildirim, Kişisel verinin ömrü, Runtime Constraints, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-4 | Mükerrer denetimi ve var olan hekime bağ olarak onay — DL-2 ve DL-3'e dayanır (AC-25…AC-27, AC-55, AC-58, AC-75, AC-76, AC-78, AC-85, AC-91, AC-92, AC-94, AC-99…AC-101; S-15…S-17, S-57, S-58, S-61, S-87…S-89, S-91…S-93, S-101, S-108, S-109, S-120…S-122, S-127, S-128, S-137…S-143) | Mükerrer denetimi (A-3), Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-5 | Web listesi ve inceleme paneli, 7 dil, sayfa yardımı — DL-3'e dayanır (AC-29…AC-31; S-26…S-28) | Frontend File Contract, Layout & Shell Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-2 | Onaylayan çözümü, MOD-0023 turu, ret, geri çekme, yönetici kapatması ve yönlendirmesi — DL-1 ve DL-6'ya dayanır (AC-1, AC-8, AC-10…AC-17, AC-37, AC-49, AC-50, AC-57, AC-59, AC-61, AC-63, AC-65, AC-69, AC-72…AC-74, AC-77; S-7…S-10, S-20, S-21, S-23, S-24, S-35, S-47, S-48, S-51, S-52, S-60, S-62, S-64, S-66, S-68, S-72, S-78…S-80, S-83…S-86, S-90, S-103, S-106, S-107, S-129, S-149) | Onaylayan çözümü (A-1), İş akışı turu ve Work Center görevi, Karar ve ana kayda uygulama, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-3 | Onay, ana kayda uygulama, kurtarma, bildirim ve kişisel verinin silinmesi — DL-2'ye dayanır (AC-18…AC-24, AC-39…AC-47, AC-51, AC-52, AC-54, AC-56, AC-66…AC-68, AC-70, AC-79…AC-84, AC-88…AC-90, AC-95…AC-98; S-11…S-14, S-19, S-25, S-37…S-46, S-49, S-53, S-54, S-56, S-59, S-73…S-77, S-81, S-94…S-100, S-102, S-104, S-105, S-113…S-119, S-130…S-136, S-144, S-150, S-151) | Karar ve ana kayda uygulama, Bildirim, Kişisel verinin ömrü, Runtime Constraints, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-4 | Mükerrer denetimi ve var olan hekime bağ olarak onay — DL-2 ve DL-3'e dayanır (AC-25…AC-27, AC-55, AC-58, AC-75, AC-76, AC-78, AC-85, AC-91, AC-92, AC-94, AC-99…AC-101; S-15…S-17, S-57, S-58, S-61, S-87…S-89, S-91…S-93, S-101, S-108, S-109, S-120…S-122, S-127, S-128, S-137…S-143, S-145…S-148, S-152, S-153) | Mükerrer denetimi (A-3), Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-5 | Web listesi ve inceleme paneli, 7 dil, sayfa yardımı — DL-3'e dayanır; "Aç" düğmesinin açtığı sayfadır, canlıya çıkış DL-7 ile birlikte bunu da bekler (OD-23'ün gereği) (AC-29…AC-31; S-26…S-28) | Frontend File Contract, Layout & Shell Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-6 | Platform sunucu parçası: kart eylemsiz `deeplink`, `source` başlatma denetimleri ve MOD-0023 okuma kapısı — CRM koduna dayanmaz, MOD-0023-FU06'nın DL-1…DL-5 dilimleri main'e girdikten sonra başlar (OD-21, §7), DL-2'den önce yapılır ve canlıya CRM'den önce çıkar (AC-34…AC-36, AC-38, AC-48, AC-64, AC-71; S-31…S-34, S-36, S-50, S-69…S-71, S-82) | İş akışı turu ve Work Center görevi, Repo Scope, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-7 | Work Center Web görev ayrıntısında "Aç" düğmesi — DL-6'ya dayanır, OD-13 iznini bekler; öteki dilimlerin kodu bunu beklemez, canlıya çıkış bekler (OD-23) (AC-53; S-55) | İş akışı turu ve Work Center görevi, Repo Scope, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 
 Dağıtım kuralı: önce DL-6 (Platform) canlıya çıkar ve E-3 temsilci token'ıyla ölçülür; sızıntı varsa
 CRM çıkmaz. Sonra DL-1…DL-4 canlıya **birlikte** çıkar (DL-1 tek başına onaylayansız öneri biriktirir). Mobil "Öner"
-düğmeleri ancak DL-1…DL-4 canlıdayken açılır. DL-5 Web'de karar panelini getirir; kart yalnız "Aç" verdiği için
-onaylayan Web kullanıyorsa DL-5 de aynı dağıtımda çıkar. DL-5 olmadan karar yalnız mobil karar ucundan verilebilir. AC-33 her dilimde yeşil kalır.
+düğmeleri ancak DL-1…DL-5 ve DL-7 canlıdayken açılır. AC-33 her dilimde yeşil kalır.
 DL-7 canlıya çıkış koşuludur (OD-23, sahip kararı 2026-12-27): OD-13 izni gecikirse DL-1…DL-5'in kodu sürer, ama akış ve mobil "Öner"
-düğmeleri DL-7 canlıya çıkana kadar açılmaz.
+düğmeleri DL-7 canlıya çıkana kadar açılmaz. **DL-7 ile birlikte DL-5 de canlıda olmalıdır** (OD-23'ün gereği, CT uygulaması): düğme
+DL-5'teki sayfayı açar; o sayfa yoksa onaylayan Web'de yine öneriye geçemez. Bu yüzden OD-7 cevabı (mockup) da canlıya çıkıştan önce gerekir.
 AC-28 ve AC-32 her dilimde o dilimin komut ve kodlarıyla yeniden kanıtlanır.
 
 ## Handoff
 
-- Paket `draft`. İnceleme turu 4'ün (KOŞULLU, F-13…F-23) bulguları bu sürümde işlendi (§18.4); kapanışı bağımsız inceleme ölçer. Sıradaki
-  adım: CT-APR-02 inceleme turu 5, sonra **yalnız DL-1 ve DL-6'yı** açan CT-APR-01 onay satırı (Work Center ve Auth sahibinin onayı
+- Paket `draft`. İnceleme turu 5'in (KOŞULLU, F-24…F-29) bulguları bu sürümde işlendi (§18.5); kapanışı bağımsız inceleme ölçer. Sıradaki
+  adım: CT-APR-02 inceleme turu 6, sonra **yalnız DL-1 ve DL-6'yı** açan CT-APR-01 onay satırı (Work Center ve Auth sahibinin onayı
   dahil; §18.1). DL-1 ile DL-6 birbirini beklemez; DL-6 MOD-0023-FU06'nın DL-1…DL-5 dilimlerini (OD-21), DL-7 OD-13'ü bekler. DL-2
   DL-6, OD-12, OD-20 ve E-0'ı, DL-5 OD-7'yi bekler (§18.2).
+- Canlıya çıkış hem DL-7'yi (OD-23) hem DL-5'i (OD-23'ün gereği, CT uygulaması) bekler; kod beklemez (§18.3).
 - Hazırlıkta Golden Reference slim dosya seti şablon alındı (Web yalnız DL-5); backend düzeni Golden Reference ile aynı.
 - Bu paket kod, commit, push ya da dağıtım izni değildir.
