@@ -76,6 +76,8 @@ dependencies:
 > **Revizyon (2026-12-26, üçüncü):** inceleme e1d9b91d F-21…F-24 işlendi (§18.4). F-24 için K-FU06-27 (a)
 > **sahip kararı, 2026-12-26** (§19.5). Ölçüm tabanı aynı (`origin/main` 5f2784028).
 >
+> **Revizyon (2026-12-28):** inceleme 869ca598 F-29…F-31 işlendi (§18.6). Yeni sahip kararı yok.
+>
 > **Revizyon (2026-12-26, dördüncü):** inceleme 23ce6318 F-25…F-28 işlendi (§18.5). Yeni sahip kararı yok. Ölçüm tabanı aynı
 > (`origin/main` 5f2784028).
 
@@ -680,7 +682,9 @@ silme yok); liste dosyalarına dokunulmadığı için BL-440 protokolü işlemez
 - Kutu: "Kaydederken belgenin güncel sürümünü kullan" (`RepinFileVersion`) — K-FU06-8, KARAR; yazar bilerek seçer, varsayılan
   işaretsiz. Kutu ve sabit sürüm satırı yalnız `Edit`'te çizilir: `RepinFileVersion` yalnız Update'tedir (§3.2), yeni kayıt zaten
   güncel sürümü sabitler (§4.1 kural 2). Kaynak türü belgeden çıkınca kutunun işareti kalkar; `value`'su silinmez (bugünkü `clearOthers`
-  her girdinin değerini siler, `form.js:244`; boş değerin Web'de bağlama hatası vermesi beklenir, ölçülmedi).
+  her girdinin değerini siler, `form.js:244`; boş değerin Web'de bağlama hatası vermesi beklenir, ölçülmedi). Başarısız kayıttan
+  sonra kutu gönderildiği gibi, işaretliyse işaretli çizilir (inceleme 869ca598 F-29): işaret kaybolursa yeni sürüm için verilen `Evet`
+  eski sabit sürüme yazılırdı.
 - **Seçimin gidişi ve yeniden teyit (K-FU06-25):** kural §4.3 form ve boşaltma tablolarıdır (W-1…W-3, B-1…B-3). CRM'e değer yalnız
   yazar bu açılışta seçtiyse gider; boşaltılan seçimde form yeniden teyit uyarısını gösterir (`HcpFacingReconfirm`). Boş giden
   alanın sonucu yazma tablosundadır.
@@ -691,7 +695,8 @@ silme yok); liste dosyalarına dokunulmadığı için BL-440 protokolü işlemez
 - **Sözleşme okunamazsa (inceleme 23ce6318 F-27):** Web bugün hiçbir seçenek listesini doldurmadan döner
   (`KnowledgeController.cs:413-420`). Seçeneksiz seçim kutusu taşınan değeri gösteremez ve boş yollar; içerik türü, durum, kaynak ve
   konu da zorunlu olduğu için yazar formu yeniden gönderemez. Kural: formdaki her seçim kutusunda modeldeki dolu değer listede yoksa
-  o değer, ek çağrı yapılmadan, tek seçenek olarak eklenir (`FileRef` dahil). Etiket: `HcpFacingSetting`'te `HcpFacingAuto` /
+  o değer, ek çağrı yapılmadan, tek seçenek olarak eklenir (`FileRef` ve isteğe bağlı `TopicId`, `AudienceProfileId`, `ConceptNodeId`,
+  `ProductId`, `CampaignId` dahil; onlar kaybolursa form yine geçer ve CRM'e boş yazılırdı, inceleme 869ca598 F-30). Etiket: `HcpFacingSetting`'te `HcpFacingAuto` /
   `HcpFacingYes` / `HcpFacingNo` anahtarı, öteki sözleşme değerlerinde bugünkü `CodeLabel` anahtarı (anahtar yoksa kod), başvuru
   kimliklerinde kimliğin kendisi. Bu sabit liste değildir: yalnız modeldeki değer eklenir, öteki seçenekler yine sözleşmeden gelir.
   Boş modelde (W-3) seçenek eklenmez.
@@ -821,7 +826,7 @@ Mobil ekibe yazılı iletilecek sözleşme (DL-2 kabulünden sonra; metni bu bö
 | Aynı değişiklikte saklı değer `no`, alan gönderilmez ya da boştur | `no` kalır (Y-4) |
 | Aynı değişiklikte `yes` / `no` / `auto` açıkça gönderilir | gönderilen değer yazılır; saklı `yes` iken açıkça gönderilen `no`, `no` olarak yazılır (Y-1; F-22) |
 | Web formunda yazar seçim yapar; kayıt Web doğrulamasıyla, CRM 4xx ya da 5xx ile düşer; yazar yeniden kaydeder | yeniden çizilen form seçimi korur; ikinci kayıtta aynı değer açıkça gider (W-2; e1d9b91d F-21) |
-| Aynı akışta CRM sözleşmesi de okunamaz | taşınan seçim, `FileRef` ve öteki seçim kutularının değerleri seçenek olarak kalır; form yeniden gönderilebilir ve aynı değerler gider; sabit sürüm satırı çizilmez (23ce6318 F-27) |
+| Aynı akışta CRM sözleşmesi de okunamaz | taşınan seçim, `FileRef` ve öteki seçim kutularının değerleri seçenek olarak kalır; form yeniden gönderilebilir ve aynı değerler gider; içerik de okunamazsa sabit sürüm satırı çizilmez, okunursa çizilir (23ce6318 F-27, 869ca598 F-31) |
 | Web formunda `Evet` görünürken belge ya da adres değişir veya boşalır (kaynak türüyle boşalması dahil), kutu işaretlenir ya da işareti kalkar | seçim boşalır, uyarı çizilir; yeniden seçilmezse alan boş gider (B-1, B-2, W-3; e1d9b91d F-23, 23ce6318 F-26) |
 | Yeni kayıtta `Evet` seçiliyken kayıt düşer, yazar belgeyi değiştirip yeniden kaydeder | seçim boşalır; yeniden seçilmezse `auto` yazılır (B-1; 23ce6318 F-25) |
 | Kaynak içerik `RepinFileVersion` ile yeni sürüme taşınır | arşivsiz çeviriler `needs_assessment`; ilk sabitlemede değişmez (K-FU06-23) |
@@ -890,7 +895,7 @@ Karar: Gateway değişikliği **gereksiz** (ölçüme bağlı tek koşulla).
 - [ ] AC-18 (zorunlu) — Bütünlük: Platform bilgisindeki `checksum` sabitlenmiş özetle uyuşmazsa 502 `knowledge_file_integrity_mismatch` ve hiç bayt gönderilmez.
 - [ ] AC-19 (zorunlu) — QMS durumu (K-FU06-3, KARAR (a)): sabit sürüm `Superseded` iken sunulur; `Draft` sürüm, `Archived` sürüm, arşivli ya da silinmiş belge → 404 `knowledge_file_unavailable`. Üretim kodu sürüme `Draft` / `Archived` atamadığı için bu iki kol test verisi tohumlanarak kurulur (F-12); her durum ayrı test.
 - [ ] AC-20 (zorunlu) — Denetim: `CreateKnowledgeContentCommand`, `UpdateKnowledgeContentCommand`, `ArchiveKnowledgeContentCommand`, `CreateContentVariantCommand`, `MarkTranslationAssessedCommand` `ICentralAuditDeclaration` taşır; `CreateContentVariantCommand` ve `MarkTranslationAssessedCommand`'ın API ucu olmadığı için bu ikisi MediatR hattı (`CentralAuditBehavior` dahil) üzerinden işleyici düzeyinde sınanır (F-7); her başarılı komut `central_audit_outbox`'a kategori `Crm`, kaynak modül `CRM` ile tek kayıt yazar; beşi `tests/architecture/audit-ledger/Diten.CrmService.md` `## Bilinen borç`'tan çıkar, `AuditTrailStandardTests`'teki CRM `Debt` sayısı beş azalır (§5) ve test yeşil; bilgi ve indirme uçları denetim kaydı yazmaz (DOC-7).
-- [ ] AC-21 (zorunlu) — İçerik formu (`Edit` ve `Create`): "Doktora gösterilebilir" seçimi (Otomatik / Evet / Hayır) "İçerik işaretçileri" bölümünde çizilir, kaydedilen değer yeniden açınca aynı gelir; `Edit`'te sabitlenmiş sürüm satırı ve "güncel sürümü kullan" kutusu da çizilir; seçenekler sözleşmeden gelir (Web testinde sabit liste yok). Boşaltma (§4.3 B-1…B-3; K-FU06-25): `Evet` görünürken belge değişince, adres değişince, kaynak türü değişip dolu belge ya da dolu adres boşalınca, kutu işaretlenince ve kutunun işareti kalkınca seçim boşalır ve uyarı çizilir (altısı ayrı test; belge, adres ve kaynak türü `Create`'te bu açılışta seçilmiş `Evet` ile de); B-3 olayları `Evet`'i, hiçbir olay `Hayır`'ı ve `Otomatik`'i boşaltmaz; yeniden seçilmeyen `Evet` CRM'e gitmez; yazarın dokunmadığı alan boş gider. Kutu işaretliyken kaynak türü belgeden çıkınca kutunun işareti kalkar ve kayıt bağlama hatası almaz. Başarısız kayıt (W-1…W-3): `Edit`'te yazar `Hayır` (saklı `yes`), `Evet` (saklı `auto`) ya da `Otomatik` (saklı `no`) seçer, ilk kayıt CRM'den 503 alır, form aynı değerle yeniden çizilir ve ikinci kayıtta aynı değer CRM'e açıkça gider (üçü ayrı test; ayrıca Web doğrulama hatası, CRM 400 ve `Create` için birer test); boşaltılmış seçim uyarısıyla, dokunulmamış alan ilk açılıştaki değeriyle yeniden çizilir ve ikisi de yine boş gider. Kayıt 503 alır ve sözleşme de okunamazsa taşınan seçim (üç değer ayrı; etiketi çeviri anahtarından), `FileRef` ve zorunlu seçim kutularının değerleri seçenek olarak çizilir; ikinci kayıt Web doğrulamasını geçer ve aynı değerler CRM'e gider. Yeniden çizimde sabit sürüm satırı CRM'den yeniden okunan içerikten dolar; içerik okunamazsa ne satır ne "sabitlenmemiş" uyarısı çizilir.
+- [ ] AC-21 (zorunlu) — İçerik formu (`Edit` ve `Create`): "Doktora gösterilebilir" seçimi (Otomatik / Evet / Hayır) "İçerik işaretçileri" bölümünde çizilir, kaydedilen değer yeniden açınca aynı gelir; `Edit`'te sabitlenmiş sürüm satırı ve "güncel sürümü kullan" kutusu da çizilir; seçenekler sözleşmeden gelir (Web testinde sabit liste yok). Boşaltma (§4.3 B-1…B-3; K-FU06-25): `Evet` görünürken belge değişince, adres değişince, kaynak türü değişip dolu belge ya da dolu adres boşalınca, kutu işaretlenince ve kutunun işareti kalkınca seçim boşalır ve uyarı çizilir (altısı ayrı test; belge, adres ve kaynak türü `Create`'te bu açılışta seçilmiş `Evet` ile de); B-3 olayları `Evet`'i, hiçbir olay `Hayır`'ı ve `Otomatik`'i boşaltmaz; yeniden seçilmeyen `Evet` CRM'e gitmez; yazarın dokunmadığı alan boş gider. Kutu işaretliyken kaynak türü belgeden çıkınca kutunun işareti kalkar ve kayıt bağlama hatası almaz. Başarısız kayıt (W-1…W-3): `Edit`'te yazar `Hayır` (saklı `yes`), `Evet` (saklı `auto`) ya da `Otomatik` (saklı `no`) seçer, ilk kayıt CRM'den 503 alır, form aynı değerle yeniden çizilir ve ikinci kayıtta aynı değer CRM'e açıkça gider (üçü ayrı test; ayrıca Web doğrulama hatası, CRM 400 ve `Create` için birer test); boşaltılmış seçim uyarısıyla, dokunulmamış alan ilk açılıştaki değeriyle yeniden çizilir ve ikisi de yine boş gider. Kayıt 503 alır ve sözleşme de okunamazsa taşınan seçim (üç değer ayrı; etiketi çeviri anahtarından), `FileRef`, zorunlu ve isteğe bağlı seçim kutularının (`TopicId`, `AudienceProfileId`, `ConceptNodeId`, `ProductId`, `CampaignId`) değerleri seçenek olarak çizilir; ikinci kayıt Web doğrulamasını geçer ve aynı değerler CRM'e gider. Kutu işaretli ve `Evet` seçiliyken kayıt 503 alırsa form kutuyu işaretli çizer; ikinci kayıtta `RepinFileVersion: true` ile `yes` birlikte gider. Yeniden çizimde sabit sürüm satırı CRM'den yeniden okunan içerikten dolar; içerik okunamazsa ne satır ne "sabitlenmemiş" uyarısı çizilir.
 - [ ] AC-22 (zorunlu) — Ayrıntı sayfası etkin değeri, kaynağını ve sabitlenmiş sürümü gösterir; önizleme sabitlenmiş sürümü açar (belgeye yeni sürüm yüklendikten sonra önizleme baytları değişmez). `versionId`'siz `document-preview` çağrısı bugünkü gibi güncel sürümü açar; liste küçük görseli ve yol formu önizlemesi güncel sürümde kalır, `wwwroot/assets/js/CRM/Knowledge/index.js` ve `wwwroot/assets/js/CRM/KnowledgePaths/form.js` diff'siz (K-FU06-16, KARAR (a)).
 - [ ] AC-23 (zorunlu) — Gateway üzerinden (5000) temsilci token'ıyla: katalog 200, indirme 200, `Range` ile 206 + `Content-Range`, `If-None-Match` ile 304 (E4 betiği). Başlık düşerse madde karşılanmamıştır ve integration-agent görevi açılır. Aynı E4 adımında sabitleme yoklaması (§4.1 kural 2) büyük bir dosyayla Gateway üzerinden koşulur: CRM başlıktan sonra bağlantıyı kapatınca Gateway'in Platform'dan gövde çekmeyi bırakıp bırakmadığı (Platform tarafında okunan bayt ya da bağlantı süresi) ölçülür ve kanıta yazılır; gövdeyi sonuna kadar çekiyorsa sonuç sahibe ve integration-agent'a bildirilir (F-5).
 - [ ] AC-24 (zorunlu) — Yeni kullanıcı metinleri 7 dilde (en, tr, fr, es, zh, ar, ru) `KnowledgeIndex.*.resx`'te; resx eşlik testi yeşil; `knowledge_file_*` kodları Web'de çevrilmiş metne eşlenir.
@@ -983,7 +988,7 @@ kırmızıya dönmeyen sabotaj test boşluğudur ve DL kanıtında adıyla yazı
 | S-56 | Update'te materyal değişirken gönderilmeyen alanda saklı `yes`'i korumak (`FileRef`, `Url`, sabit sürüm — üçü ayrı); aynı istekte açıkça gönderilen `yes`'i de düşürmek; saklı `yes` iken açıkça gönderilen `no`'yu `auto` yazmak; saklı `no`'yu da `auto` yapmak; ilk sabitlemeyi değişiklik saymak; ya da aynı sürüme yeniden sabitlemeyi değişiklik saymak (her kol ayrı) | `KnowledgeHcpFacingTests.Stored_yes_drops_when_material_changes` (üç değişiklik ayrı) + `Explicit_yes_survives_material_change` + `Explicit_no_is_written_when_material_changes` + `Stored_no_survives_material_change` + `First_pin_keeps_stored_yes` + `Same_version_repin_keeps_stored_yes` (K-FU06-25) (AC-43) |
 | S-57 | Adıma `FileRef` yazmamak; depo yönteminde `FileRef`'i döndürmemek; ya da yeni revizyon eşleşmesinde `FileRef`'i yok saymak (üçü ayrı) | `KnowledgePathReviewSubmissionTests.Snapshot_records_file_ref` + depo testi `KnowledgePathRevisionRepositoryTests.Release_state_step_files_carry_file_ref` + `KnowledgeHcpFacingTests.Free_text_fileref_change_after_mlr_drops_match` (K-FU06-26) (AC-31) |
 | S-58 | Formda belge ya da adres değişince `Evet`'i boşaltmamak; kaynak türü değişip belge ya da adres boşalınca boşaltmamak (yalnız `change` olayını dinlemek); kutu işaretlenince boşaltmamak; kutunun işareti kalkınca boşaltmamak; boşaltmayı yalnız `Edit`'te ya da yalnız saklı `Evet`'te işletmek; `Hayır` / `Otomatik`'i de boşaltmak; kaynak türü değişince kutunun işaretini kaldırmak yerine değerini silmek; ya da yazarın dokunmadığı alanı saklı değerle CRM'e göndermek (sekizi ayrı) | Web `knowledge-form-hcp-facing.test.js` "yes must be confirmed again after the material changes" + "yes is cleared when the source type empties the document or the url" + "yes is cleared when the repin box is checked" + "yes is cleared when the repin box is unchecked" + "yes chosen on create is cleared when the material changes" + "no and auto are never cleared" + "leaving the document source unchecks the repin box"; Web `KnowledgeFormHcpFacingTests.Untouched_setting_is_not_sent_to_crm` (K-FU06-25) (AC-21) |
-| S-59 | Başarısız kayıttan sonra seçimi ya da "seçti" bilgisini taşımamak; boşaltılmış seçimin uyarısını taşımamak; sözleşme okunamayınca taşınan seçimi seçenek olarak eklememek; sözleşme okunamayınca `FileRef`'i ya da zorunlu seçim kutularının değerini eklememek; sabit sürüm satırını yeniden okumadan boş ya da "sabitlenmemiş" çizmek (beşi ayrı) | Web `KnowledgeFormHcpFacingTests.Failed_save_keeps_author_choice` (Otomatik, Evet, Hayır ayrı) + `Failed_save_keeps_pending_reconfirm` + `Failed_save_without_contract_keeps_author_choice` + `Failed_save_without_contract_keeps_document_and_required_selections` + `Failed_save_rereads_pinned_version` (K-FU06-25) (AC-21) |
+| S-59 | Başarısız kayıttan sonra seçimi ya da "seçti" bilgisini taşımamak; boşaltılmış seçimin uyarısını taşımamak; sözleşme okunamayınca taşınan seçimi seçenek olarak eklememek; sözleşme okunamayınca `FileRef`'i ya da zorunlu seçim kutularının değerini eklememek; isteğe bağlı seçim kutularının değerini eklememek; kutunun işaretini taşımamak; sabit sürüm satırını yeniden okumadan boş ya da "sabitlenmemiş" çizmek (yedisi ayrı) | Web `KnowledgeFormHcpFacingTests.Failed_save_keeps_author_choice` (Otomatik, Evet, Hayır ayrı) + `Failed_save_keeps_pending_reconfirm` + `Failed_save_without_contract_keeps_author_choice` + `Failed_save_without_contract_keeps_document_and_required_selections` + `Failed_save_without_contract_keeps_optional_selections` (beş kutu ayrı) + `Failed_save_keeps_repin_box` + `Failed_save_rereads_pinned_version` (K-FU06-25) (AC-21) |
 
 ### 17.2 Kabul testleri ve negatif yollar
 
@@ -1134,6 +1139,16 @@ Node 16'da vitest koşmazsa nedeni yazılır), build 0 hata, mimari testler (tab
 | F-26 | §4.3 B-2, §11.1, §13, AC-21, S-58 |
 | F-27 | §11.1 "Sözleşme okunamazsa" ve sabit sürüm satırının kaynağı, §13, AC-21, S-59 |
 | F-28 | §4.3, §18 K-FU06-27 maddesi, §18.4, §19.5, §20 — ikinci yol sahip kararı olarak yazılmaz |
+
+### 18.6 İnceleme 869ca598 — bulgu → nerede kapandı
+
+Kayıt: `docs/records/reviews/MOD-0162-FU06/2026-12-27-869ca598.md` (KOŞULLU, üç düşük bulgu).
+
+| Bulgu | Nerede |
+|---|---|
+| F-29 | §11.1 kutu maddesi, AC-21, S-59 |
+| F-30 | §11.1 sözleşme maddesi, AC-21, S-59 |
+| F-31 | §13 ("CRM sözleşmesi de okunamaz" satırı) — §11.1 ile aynı sonuç |
 
 ## 19. Implementation Notes / Decisions
 
@@ -1304,7 +1319,7 @@ toplu sabitleme operatör komutu yok; yeni yazma komutu eklenmez.
   K-FU06-22 ve K-FU06-23 de kilitli (Beste, 2026-12-25; §19.2). K-FU06-24…K-FU06-27 de kilitli
   (Beste, 2026-12-26; §19.3, §19.4, §19.5). İnceleme 57ac11ff'in F-1…F-14'ü, 7286779b'nin F-1…F-7'si, b477c9af'ın F-1…F-4'ü,
   a19ce1a3'ün F-1…F-6'sı, 7e0fff89'un F-7…F-14'ü, 2e763334'ün F-15…F-20'si,
-  e1d9b91d'nin F-21…F-24'ü ve 23ce6318'in F-25…F-28'i pakete işlendi (§18, §18.1…§18.5); sonraki bağımsız inceleme bu sürümü ölçer.
+  e1d9b91d'nin F-21…F-24'ü, 23ce6318'in F-25…F-28'i ve 869ca598'in F-29…F-31'i pakete işlendi (§18, §18.1…§18.6); sonraki bağımsız inceleme bu sürümü ölçer.
 - **MOD-0155-FU08 sahibine (aynı sahip):** ayna düzeltmesi FU08 dalında yapıldı (5f7ea6383); iki daldan **ikinci birleşen** K-11 listesini (MOD-0149 + FU06 + FU08 eylemleri), yorumu, özeti ve test adını günceller (§5, §18).
 - **CRM ekibine (K-FU06-21, FU06 canlıya çıkınca):** ilk kayıttan önce §18'deki MLR'li eski içerik listesini çıkarır
   (AC-41; K-FU06-22), yazarlara "sonucu kayda geçmemiş içeriği kaydetmeyin; sonucu yazılanı düzeltin ya da kaydedin" der;
