@@ -1650,4 +1650,24 @@ describe("hiring form: a refused date, a list that could not be read and a save 
     expect(node.getAttribute("aria-invalid")).toBe("true");
     expect(messageKey()).toBe("ValidationFailed");
   });
+
+  // What the reader sees in a select box is what the widget drew, not the text of the option behind it.
+  const drawnIn = (name) => document.querySelector(`[data-field="${name}"] .select2-selection__rendered`).textContent;
+
+  it("draws the names in the select boxes when a draft is opened again", async () => {
+    await mount(service({ draft: { ...FULL } }), { draftId: ID });
+
+    expect(drawnIn("legalEntityId")).toContain("Deneme A.Ş.");
+    expect(drawnIn("organizationUnitId")).toContain("Üretim");
+    expect(drawnIn("positionId")).toContain("Uzman");
+    for (const name of ["legalEntityId", "organizationUnitId", "positionId"]) expect(drawnIn(name), name).not.toContain("…");
+  });
+
+  it("draws in the company box that the name could not be read", async () => {
+    const answers = (method, url) => (url.endsWith("lookup-validation") ? failed(503) : null);
+    await mount(service({ draft: { ...FULL }, answers }), { draftId: ID });
+
+    expect(drawnIn("legalEntityId")).toContain(words.NameUnavailable);
+    expect(control("legalEntityId").value).toBe(COMPANY);
+  });
 });

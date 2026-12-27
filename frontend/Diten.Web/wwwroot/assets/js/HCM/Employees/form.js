@@ -101,8 +101,14 @@
             option = element('option', '', text || '…');
             option.value = id;
             select.appendChild(option);
-        } else if (text) {
-            option.textContent = text;
+        } else if (text && option.textContent !== text) {
+            // The select widget keeps what it first read of an option element, so a new text needs a new element.
+            const chosen = select.value;
+            const named = element('option', '', text);
+            named.value = id;
+            option.replaceWith(named);
+            select.value = chosen;
+            option = named;
         }
         return option;
     };
