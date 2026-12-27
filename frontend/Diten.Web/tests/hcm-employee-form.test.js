@@ -1314,6 +1314,36 @@ describe("hiring form: a refused date, a list that could not be read and a save 
   const marked = (name) => shownBox(name).classList.contains("is-invalid");
   const selectionOf = (name) => document.querySelector(`[data-field="${name}"] .select2-selection`);
 
+  // What the page said about an empty date box ends with the first letter typed there, not only when the box is left.
+  it("takes the page's remark off an empty date box as soon as it is typed in, then says the text could not be read", async () => {
+    let refuse = true;
+    const server = service({
+      draft: { ...FULL, contractEndDate: null },
+      answers: (method) => {
+        if (method !== "PATCH" || !refuse) return null;
+        refuse = false;
+        return failed(400, "HCM_VALIDATION", { fields: ["contractEndDate"] });
+      }
+    });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Yeni");
+    await click("#hcm-form-save");
+    expect(said("contractEndDate")).toBe(words.FieldRefused);
+    expect(marked("contractEndDate")).toBe(true);
+
+    const node = shownBox("contractEndDate");
+    node.focus();
+    node.value = "abc";
+    node.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(said("contractEndDate")).toBe("");
+    expect(marked("contractEndDate")).toBe(false);
+
+    node.blur();
+    await settle();
+    expect(said("contractEndDate")).toBe(words.FieldDateUnreadable);
+    expect(marked("contractEndDate")).toBe(true);
+  });
+
   it("takes the sentence back when the box is emptied and left after a date that could not be read", async () => {
     await mount(service({ draft: { ...FULL } }), { draftId: ID });
     await mistype("dateOfBirth", "31.02.abc");
