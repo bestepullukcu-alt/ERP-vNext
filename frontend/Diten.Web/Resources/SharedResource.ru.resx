@@ -1390,4 +1390,6 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Привязки пользователей поставщиков</value>
   </data>
+  <data name="Nav.Module.LEAVE" xml:space="preserve"><value>Отпуска</value></data>
+  <data name="Perm.Entity.TYPES" xml:space="preserve"><value>Виды отпусков</value></data>
 </root>
