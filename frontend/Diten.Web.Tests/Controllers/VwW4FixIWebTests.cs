@@ -148,6 +148,18 @@ public sealed class VwW4FixIWebTests
         Assert.Equal(WorkWeek, Tabs(weekday, "first"));
     }
 
+    [Fact]
+    public void The_range_title_ends_on_sunday_while_the_weekend_is_open()
+    {
+        if (Smoke("weekendVisit") is not { } r || Smoke("weekdayOnly") is not { } weekday || Smoke("list") is not { } list) { return; }
+        string Title(JsonElement x, string shot) => x.GetProperty(shot).GetProperty("title").GetString()!;
+        Assert.Equal("21 Ara – 27 Ara 2026", Title(r, "first"));
+        Assert.Equal("28 Ara – 1 Oca 2027", Title(r, "next")); // closed: Friday, as before
+        Assert.Equal("21 Ara – 25 Ara 2026", Title(weekday, "first"));
+        Assert.Equal("21 Ara – 27 Ara 2026", Title(list, "first"));
+        Assert.Equal("28 Ara – 1 Oca 2027", Title(list, "next"));
+    }
+
     // ── helpers ─────────────────────────────────────────────────────────────────────────────────────────────────
 
     private static string[] Strings(JsonElement r, string shot, string name)

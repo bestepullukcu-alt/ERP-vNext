@@ -123,7 +123,7 @@ const view = async v => { listeners.root.click({ target: { closest: q => (q === 
 const shot = () => {
   const columns = [];
   for (let d = cal.from; d <= cal.to; d = C.addDays(d, 1)) { if (!hidden(d)) { columns.push(d); } }
-  return { view: cal.view, weekends: cal.weekends, columns, sets: cal.sets.slice(),
+  return { title: el('vw-range-title').textContent, view: cal.view, weekends: cal.weekends, columns, sets: cal.sets.slice(),
     cards: cal.events.filter(e => columns.indexOf(e.date || String(e.startUtc).slice(0, 10)) > -1).map(e => cal.opts.renderExtras({ id: e.id })) };
 };
 const puts = () => calls.filter(c => c.method === 'PUT').map(c => c.body.dayPins.pins[0]);
@@ -131,7 +131,7 @@ const puts = () => calls.filter(c => c.method === 'PUT').map(c => c.body.dayPins
 (async () => {
   await settle();
   const out = {};
-  const listShot = () => ({ tabs: (el('vw-day-list').innerHTML.match(/data-day="[^"]+"/g) || []).map(x => x.slice(10, -1)), html: el('vw-day-list').innerHTML });
+  const listShot = () => ({ title: el('vw-range-title').textContent, tabs: (el('vw-day-list').innerHTML.match(/data-day="[^"]+"/g) || []).map(x => x.slice(10, -1)), html: el('vw-day-list').innerHTML });
   if (S.width) {
     out.first = listShot();
     listeners.root.click({ target: { closest: q => (q === '.vw-list-day' ? { getAttribute: () => '2026-12-26' } : null) } });

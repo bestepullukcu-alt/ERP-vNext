@@ -165,8 +165,8 @@
             } catch (e) { return mid.slice(0, 7); }
         }
         if (state.view === 'day') { return F.dayLabel(state.day) + ' ' + yearOf(state.day); }
-        const friday = C.addDays(state.week, 4);
-        return F.dayMonth(state.week) + ' – ' + F.dayMonth(friday) + ' ' + yearOf(friday);
+        const last = C.addDays(state.week, weekendShown() ? 6 : 4); // WP-VW-W4-FIX-i — the last day drawn: Sunday or Friday
+        return F.dayMonth(state.week) + ' – ' + F.dayMonth(last) + ' ' + yearOf(last);
     }
 
     function renderHeader() {
