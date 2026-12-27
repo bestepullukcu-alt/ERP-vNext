@@ -153,3 +153,9 @@ Bu kararların uygulanışından doğan üç soru aynı gün sahibe ayrıca soru
   hekime işlenmesin mi? Önerim: işlenmesin. Onaylayan farkı görür, temsilci sonra değişiklik önerir.» **Karar:** «tamam» (işlenmez).
 
 Hâlâ izin bekleyenler değişmedi: OD-12, OD-13 ve OD-20.
+
+## İnceleme turu 4 sonrası sahip kararı (2026-12-27)
+
+- **OD-23 — "Aç" düğmesi ve canlıya çıkış.** Soru: «İzin gecikirse öneri akışı düğmesiz canlıya çıksın mı? Önerim: hayır, düğmeyi
+  bekleyelim. Kodlama beklemez, yalnız canlıya çıkış bekler.» **Karar:** «tamam». Akış, Work Center'daki "Aç" düğmesi (DL-7)
+  canlıya çıkmadan açılmaz; öteki dilimlerin kodu sürer.

@@ -934,7 +934,7 @@ koltuğunu okumak için `platform.organization-seats.read` verilir. Geri çekme 
   - DL-6, bu beş dilim main'e girdikten sonra S-69, S-70 ve S-71'i onun üzerinde koşar ve sonucu PR'a yazar.
 - Auth iç okuma ucu (OD-12) ve beşinci Auth satırı (OD-20) izni gelmeden DL-2 başlamaz; Work Center ayrıntı düğmesi (OD-13) ayrı dilimdir (**DL-7**).
   DL-2 için DL-6 yeter: sunucu parçasıdır (kart eylemsiz, `source` başlatma, okuma kapısı). OD-13 gelmezse yalnız DL-7 bekler; DL-2…DL-5
-  kodu sürer. Düğmesiz canlıya çıkılıp çıkılmayacağı açık karardır (OD-23).
+  kodu sürer. Düğmesiz canlıya çıkılmaz: akış DL-7'yi bekler (OD-23, sahip kararı 2026-12-27).
 - **Denetim altyapısı var:** `tests/architecture/audit-ledger/Diten.CrmService.md` `## İzler` satırı
   `crm-merkezi-iletim | b | işaret | ICentralAuditDeclaration` (`tests/architecture/audit-ledger/Diten.CrmService.md:18`). Engel yok.
 
@@ -1411,7 +1411,7 @@ kutu işaretlenince paketin özeti değişir; yeni onay satırı yeni sürüme v
 
 - [ ] E-3 canlı okuma kapısı ölçümü (canlıya çıkış koşulu).
 - [ ] E-5 iptal ölçümü (temsilciye iptal anahtarı hibesinin koşulu).
-- [ ] OD-23: "Aç" düğmesi (DL-7) olmadan canlıya çıkılıp çıkılmayacağı (canlıya çıkış koşulu).
+- [ ] DL-7 ("Aç" düğmesi) canlıda (canlıya çıkış koşulu; OD-23, sahip kararı 2026-12-27). Kodu ve ilk onayı bekletmez.
 - [ ] Mobil sözleşme mobil ekibe iletildi (iletim sahibin kararı).
 
 ### 18.4 İnceleme turu 4 kapanışı
@@ -1562,7 +1562,7 @@ uygulanamadı, yeniden gönderebilirsiniz" der ve yeniden gönderimi yine `conta
 | OD-20 | Auth kataloğuna beşinci satır: `crm.account-contact-proposal.manage` (OD-5 izni dört satır içindi) | Ekle; `read-all` gibi yalnız açık hibeyle verilir | Auth sahibi | hayır (yazılı izin DL-2'den önce) | DL-2 |
 | OD-21 | DL-6 ile MOD-0023-FU06 aynı motor dosyalarını değiştirir; hangisi önce girer? (§7) | MOD-0023-FU06 önce, DL-6 sonra; beklenen parça FU06'nın DL-1…DL-5 dilimleri (§7); FU06 gecikirse DL-6 bekler; DL-6 S-69, S-70, S-71'i FU06'nın üzerinde koşar | Beste | **kapandı** — sahip kararı 2026-12-26 | DL-6 |
 | OD-22 | Temsilci yeni hekim önerirken kurum seçmek zorunda olsun mu? | Evet: kurumsuz hekimi hiçbir temsilci görmez (MOD-0149-FU02). Kurum kayıtlı ve temsilciye görünür olmalı; yoksa 400 `proposal_link_account_missing` (§3.1) | commercial-suite sahibi | **kapandı** — sahip kararı 2026-12-26 | DL-1 |
-| OD-23 | OD-13 izni gelmez ya da gecikirse akış, Web görev ayrıntısında "Aç" düğmesi olmadan canlıya çıksın mı? | Hayır: Web'de onaylayan kartı açar ama öneriye geçemez; ilke "her onay Work Center'da" işlemez. Kod beklemez, yalnız canlıya çıkış DL-7'yi bekler. Seçenek: onaylayan CRM öneri listesinden (DL-5) karar verir | commercial-suite sahibi | hayır (canlıya çıkıştan önce) | DL-7 |
+| OD-23 | OD-13 izni gelmez ya da gecikirse akış, Web görev ayrıntısında "Aç" düğmesi olmadan canlıya çıksın mı? | Hayır: Web'de onaylayan kartı açar ama öneriye geçemez; ilke "her onay Work Center'da" işlemez. Kod beklemez, yalnız canlıya çıkış DL-7'yi bekler | commercial-suite sahibi | **kapandı** — sahip kararı 2026-12-27 | DL-7 |
 | A-6 | Kart nasıl davranır, Work Center tarafını kim yapar? | Kartta yalnız "Aç" | commercial-suite sahibi + Work Center sahibi | **kapandı** — yön: crm-dcr-od-01 (2026-12-21); uygulayıcı: kodu commercial-suite yazar, paketi ve kodu Work Center sahibi onaylar (2026-12-23, koşullar §3.4.1) | DL-6 |
 
 ## Teslim dilimleri
@@ -1575,13 +1575,14 @@ uygulanamadı, yeniden gönderebilirsiniz" der ve yeniden gönderimi yine `conta
 | DL-4 | Mükerrer denetimi ve var olan hekime bağ olarak onay — DL-2 ve DL-3'e dayanır (AC-25…AC-27, AC-55, AC-58, AC-75, AC-76, AC-78, AC-85, AC-91, AC-92, AC-94, AC-99…AC-101; S-15…S-17, S-57, S-58, S-61, S-87…S-89, S-91…S-93, S-101, S-108, S-109, S-120…S-122, S-127, S-128, S-137…S-143) | Mükerrer denetimi (A-3), Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-5 | Web listesi ve inceleme paneli, 7 dil, sayfa yardımı — DL-3'e dayanır (AC-29…AC-31; S-26…S-28) | Frontend File Contract, Layout & Shell Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-6 | Platform sunucu parçası: kart eylemsiz `deeplink`, `source` başlatma denetimleri ve MOD-0023 okuma kapısı — CRM koduna dayanmaz, MOD-0023-FU06'nın DL-1…DL-5 dilimleri main'e girdikten sonra başlar (OD-21, §7), DL-2'den önce yapılır ve canlıya CRM'den önce çıkar (AC-34…AC-36, AC-38, AC-48, AC-64, AC-71; S-31…S-34, S-36, S-50, S-69…S-71, S-82) | İş akışı turu ve Work Center görevi, Repo Scope, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-7 | Work Center Web görev ayrıntısında "Aç" düğmesi — DL-6'ya dayanır, OD-13 iznini bekler; öteki dilimler bunu beklemez, canlıya çıkışla ilişkisi OD-23 (AC-53; S-55) | İş akışı turu ve Work Center görevi, Repo Scope, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-7 | Work Center Web görev ayrıntısında "Aç" düğmesi — DL-6'ya dayanır, OD-13 iznini bekler; öteki dilimlerin kodu bunu beklemez, canlıya çıkış bekler (OD-23) (AC-53; S-55) | İş akışı turu ve Work Center görevi, Repo Scope, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 
 Dağıtım kuralı: önce DL-6 (Platform) canlıya çıkar ve E-3 temsilci token'ıyla ölçülür; sızıntı varsa
 CRM çıkmaz. Sonra DL-1…DL-4 canlıya **birlikte** çıkar (DL-1 tek başına onaylayansız öneri biriktirir). Mobil "Öner"
 düğmeleri ancak DL-1…DL-4 canlıdayken açılır. DL-5 Web'de karar panelini getirir; kart yalnız "Aç" verdiği için
 onaylayan Web kullanıyorsa DL-5 de aynı dağıtımda çıkar. DL-5 olmadan karar yalnız mobil karar ucundan verilebilir. AC-33 her dilimde yeşil kalır.
-DL-7'nin canlıya çıkış koşulu olup olmadığı OD-23'tür.
+DL-7 canlıya çıkış koşuludur (OD-23, sahip kararı 2026-12-27): OD-13 izni gecikirse DL-1…DL-5'in kodu sürer, ama akış ve mobil "Öner"
+düğmeleri DL-7 canlıya çıkana kadar açılmaz.
 AC-28 ve AC-32 her dilimde o dilimin komut ve kodlarıyla yeniden kanıtlanır.
 
 ## Handoff
