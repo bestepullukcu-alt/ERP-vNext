@@ -5,9 +5,9 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
   <data name="Actions" xml:space="preserve"><value>Actions</value></data>
-  <data name="EmployeeMasterTitle" xml:space="preserve"><value>Salariés</value></data>
+  <data name="EmployeeMasterTitle" xml:space="preserve"><value>Employés</value></data>
   <data name="EmployeeNumber" xml:space="preserve"><value>Matricule</value></data>
-  <data name="EmptyState" xml:space="preserve"><value>Aucun salarié pour le moment.</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>Aucun employé pour le moment.</value></data>
   <data name="ErrorAccessRefused" xml:space="preserve"><value>L’accès à ces informations a été refusé.</value></data>
   <data name="ErrorBadRequest" xml:space="preserve"><value>La demande n’est pas valide. Modifiez la recherche ou les filtres et réessayez.</value></data>
   <data name="ErrorDependency" xml:space="preserve"><value>Un service nécessaire à cette page n’a pas répondu. Réessayez plus tard.</value></data>
@@ -27,7 +27,7 @@
   <data name="NameUnavailable" xml:space="preserve"><value>Nom illisible</value></data>
   <data name="NumberOnApproval" xml:space="preserve"><value>Attribué à l’approbation</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Unité</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>Salariés et demandes d’embauche en cours</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Employés et demandes d’embauche en cours</value></data>
   <data name="Position" xml:space="preserve"><value>Poste</value></data>
   <data name="QuickView" xml:space="preserve"><value>Afficher</value></data>
   <data name="StartDate" xml:space="preserve"><value>Date d’arrivée</value></data>

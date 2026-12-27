@@ -98,7 +98,7 @@
   <data name="MatchSameEmail" xml:space="preserve"><value>邮箱相同</value></data>
   <data name="MatchSameNameAndBirthDate" xml:space="preserve"><value>姓名和出生日期相同</value></data>
   <data name="MatchSameNameInDirectory" xml:space="preserve"><value>姓名相同</value></data>
-  <data name="StatusPendingStart" xml:space="preserve"><value>尚未入职</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>待入职</value></data>
   <data name="StatusActive" xml:space="preserve"><value>在职</value></data>
   <data name="StatusCancelled" xml:space="preserve"><value>已取消</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>草稿</value></data>

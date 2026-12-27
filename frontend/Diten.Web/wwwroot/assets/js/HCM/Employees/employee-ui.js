@@ -139,6 +139,12 @@ window.HcmEmployeeUi = (function () {
         return element;
     };
 
+    // Right to left the old value stands on the right, so the arrow points left. Each value is kept to itself there, so
+    // that one in Latin letters or digits does not draw the arrow into its own direction.
+    const fromTo = (before, after) => (document.documentElement.getAttribute('dir') === 'rtl'
+        ? `\u2068${before}\u2069 ← \u2068${after}\u2069`
+        : `${before} → ${after}`);
+
     const historyRow = (item) => {
         const row = document.createElement('li');
         row.className = 'border-bottom pb-3 mb-3';
@@ -150,7 +156,7 @@ window.HcmEmployeeUi = (function () {
             let text;
             if (change.hidden) text = L().ValueHidden || '';
             else if (change.reference) text = L().ValueChanged || '';
-            else text = `${historyValue(change.field, change.oldValue)} → ${historyValue(change.field, change.newValue)}`;
+            else text = fromTo(historyValue(change.field, change.oldValue), historyValue(change.field, change.newValue));
             line(row, 'div', 'small text-break', `${label}: ${text}`);
         });
         return row;

@@ -98,7 +98,7 @@
   <data name="MatchSameEmail" xml:space="preserve"><value>Même e-mail</value></data>
   <data name="MatchSameNameAndBirthDate" xml:space="preserve"><value>Mêmes nom et date de naissance</value></data>
   <data name="MatchSameNameInDirectory" xml:space="preserve"><value>Même nom</value></data>
-  <data name="StatusPendingStart" xml:space="preserve"><value>Pas encore commencé</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>Arrivée prévue</value></data>
   <data name="StatusActive" xml:space="preserve"><value>Actif</value></data>
   <data name="StatusCancelled" xml:space="preserve"><value>Annulé</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>Brouillon</value></data>

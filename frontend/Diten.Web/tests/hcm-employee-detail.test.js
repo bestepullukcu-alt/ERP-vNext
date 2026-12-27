@@ -132,6 +132,20 @@ describe("HCM employee profile", () => {
     for (const name of ["dateOfBirth", "personalEmail", "mobilePhone"]) expect(field(name)).toBe("L:HiddenByPermission");
   });
 
+  // The arrow goes from the old value to the new one as the line is read; right to left each value is isolated.
+  it.each([["ltr", "L:WorkFullTime → L:WorkPartTime"], ["rtl", "\u2068L:WorkFullTime\u2069 ← \u2068L:WorkPartTime\u2069"]])(
+    "draws a changed value's arrow the way the page is read (%s)", async (direction, line) => {
+      document.documentElement.setAttribute("dir", direction);
+      try {
+        await mount("details", answers);
+        await until(() => document.querySelectorAll("[data-history-list] li").length === 1);
+
+        expect(document.querySelector("[data-history-list]").textContent).toContain(line);
+      } finally {
+        document.documentElement.removeAttribute("dir");
+      }
+    });
+
   it("writes the history without hidden or technical values", async () => {
     await mount("details", answers);
     await until(() => document.querySelectorAll("[data-history-list] li").length === 1);

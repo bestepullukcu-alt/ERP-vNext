@@ -9,7 +9,7 @@
   <data name="ContractIndefinite" xml:space="preserve"><value>Durée indéterminée</value></data>
   <data name="ContractType" xml:space="preserve"><value>Type de contrat</value></data>
   <data name="DateOfBirth" xml:space="preserve"><value>Date de naissance</value></data>
-  <data name="EmployeeDetailTitle" xml:space="preserve"><value>Profil du salarié</value></data>
+  <data name="EmployeeDetailTitle" xml:space="preserve"><value>Profil de l’employé</value></data>
   <data name="EmployeeNumber" xml:space="preserve"><value>Matricule</value></data>
   <data name="ErrorAccessRefused" xml:space="preserve"><value>L’accès à ces informations a été refusé.</value></data>
   <data name="ErrorBadRequest" xml:space="preserve"><value>La demande n’est pas valide. Modifiez la recherche ou les filtres et réessayez.</value></data>

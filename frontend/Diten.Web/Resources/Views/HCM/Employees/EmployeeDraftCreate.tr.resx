@@ -98,7 +98,7 @@
   <data name="MatchSameEmail" xml:space="preserve"><value>Aynı e-posta</value></data>
   <data name="MatchSameNameAndBirthDate" xml:space="preserve"><value>Aynı ad soyad ve doğum tarihi</value></data>
   <data name="MatchSameNameInDirectory" xml:space="preserve"><value>Aynı ad soyad</value></data>
-  <data name="StatusPendingStart" xml:space="preserve"><value>Henüz başlamadı</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>Başlangıcı bekliyor</value></data>
   <data name="StatusActive" xml:space="preserve"><value>Aktif</value></data>
   <data name="StatusCancelled" xml:space="preserve"><value>İptal edildi</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>Taslak</value></data>

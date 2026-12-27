@@ -98,7 +98,7 @@
   <data name="MatchSameEmail" xml:space="preserve"><value>البريد نفسه</value></data>
   <data name="MatchSameNameAndBirthDate" xml:space="preserve"><value>الاسم وتاريخ الميلاد نفسهما</value></data>
   <data name="MatchSameNameInDirectory" xml:space="preserve"><value>الاسم نفسه</value></data>
-  <data name="StatusPendingStart" xml:space="preserve"><value>لم يبدأ بعد</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>بانتظار البدء</value></data>
   <data name="StatusActive" xml:space="preserve"><value>نشط</value></data>
   <data name="StatusCancelled" xml:space="preserve"><value>ملغى</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>مسودة</value></data>
