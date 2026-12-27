@@ -17,6 +17,11 @@ const SCENARIOS = {
   todayButtonDay: { now: '2026-12-26', visits: [] },
   todayButtonMonth: { now: '2026-10-31', visits: [] },
   dayBack: { now: '2026-12-28', visits: ['2026-12-26'] },
+  mondayBack: { now: '2026-12-28', visits: ['2027-01-02'] },
+  saturdayBack: { now: '2026-12-26', visits: [] },
+  sundayNext: { now: '2026-12-27', visits: [] },
+  fridayNext: { now: '2026-12-25', visits: [] },
+  phoneAndBack: { now: '2026-12-26', visits: [] },
   drops: { now: '2026-12-23', visits: ['2026-12-22:draft', '2026-12-26'] },
   month: { now: '2026-12-09', visits: ['2026-12-19'] },
   monthClosed: { now: '2026-12-09', visits: ['2026-12-17'] },
@@ -96,7 +101,7 @@ function build(date, step) {
 }
 const shiftMonth = n => { const d = new RealDate(firstOf(cal.cur) + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 10); };
 const turn = n => (cal.view === 'day' ? build(C.addDays(cal.cur, n), n) : build(cal.view === 'month' ? shiftMonth(n) : C.addDays(C.mondayOf(cal.cur), 7 * n)));
-global.window = { document: global.document, innerWidth: S.width || 1280, addEventListener: () => {}, showToast: () => {},
+global.window = { document: global.document, innerWidth: S.width || 1280, addEventListener: (ev, fn) => { listeners[ev] = fn; }, showToast: () => {},
   localStorage: { getItem: () => (S.filters ? JSON.stringify(S.filters) : null), setItem: () => {} },
   DitenCalendar: { DRAG_TYPE: 'x', create: (host, opts) => {
     cal.opts = opts; cal.view = opts.view; cal.events = opts.events;
@@ -147,7 +152,18 @@ const puts = () => calls.filter(c => c.method === 'PUT').map(c => c.body.dayPins
     if (scenario === 'todayButtonDay') { await view('day'); await click('vw-today'); await click('vw-next'); await click('vw-next'); await click('vw-next'); out.away = shot(); await click('vw-today'); out.today = shot(); }
     if (scenario === 'todayButtonMonth') { await view('month'); await click('vw-next'); await click('vw-next'); out.away = shot(); await click('vw-today'); out.today = shot(); }
     if (scenario === 'dayBack') { await view('day'); await click('vw-today'); out.monday = shot(); await click('vw-prev'); out.sunday = shot(); await click('vw-prev'); out.saturday = shot(); }
-    if (scenario.startsWith('month')) {
+    const steps = { mondayBack: ['vw-prev', 'vw-next'], saturdayBack: Array(6).fill('vw-prev'), sundayNext: ['vw-next', 'vw-prev'], fridayNext: ['vw-next', 'vw-prev'] }[scenario];
+    if (steps) {
+      await view('day'); await click('vw-today');
+      out.days = [cal.from];
+      for (const id of steps) { await click(id); out.days.push(cal.from); }
+    }
+    if (scenario === 'phoneAndBack') {
+      const resize = async w => { global.window.innerWidth = w; listeners.resize(); await settle(); };
+      await resize(375); await click('vw-next'); await click('vw-next'); await resize(1280);
+      out.back = shot();
+    }
+    if (scenario === 'month' || scenario === 'monthClosed' || scenario === 'monthStartsOnSaturday') {
       await view('month'); out.month = shot();
       await view('week'); out.week = shot();
       out.reads = calls.filter(c => c.url.startsWith('/api/calendar')).map(c => c.url.split('?')[1]);

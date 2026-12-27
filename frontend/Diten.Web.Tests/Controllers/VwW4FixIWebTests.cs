@@ -75,10 +75,12 @@ public sealed class VwW4FixIWebTests
         Assert.Equal(r.GetProperty("first").GetProperty("sets").GetArrayLength(), r.GetProperty("changed").GetProperty("sets").GetArrayLength());
     }
 
+    // The order (open, then Today) decides the DAY view only: a closed day view jumps to Monday. The week and the month
+    // stay on today's week / month either way; there these cases pin that today's column is open after Today.
     [Theory]
     [InlineData("todayButtonWeek", Saturday, "week")]
     [InlineData("todayButtonDay", Saturday, "day")]
-    [InlineData("todayButtonMonth", "2026-10-31", "month")] // a closed calendar goes on to Monday 2 November: another month
+    [InlineData("todayButtonMonth", "2026-10-31", "month")]
     public void AC5_today_shows_a_weekend_today(string scenario, string today, string view)
     {
         if (Smoke(scenario) is not { } r) { return; }
@@ -97,6 +99,25 @@ public sealed class VwW4FixIWebTests
         Assert.Equal(new[] { "2026-12-27" }, Columns(r, "sunday"));
         Assert.Equal(new[] { Saturday }, Columns(r, "saturday"));
         Assert.Single(Cards(r, "saturday"));
+    }
+
+    [Theory]
+    [InlineData("mondayBack", "2026-12-28,2026-12-25,2026-12-28")] // this week is open (2 January), the one before is closed
+    [InlineData("saturdayBack", "2026-12-26,2026-12-25,2026-12-24,2026-12-23,2026-12-22,2026-12-21,2026-12-18")]
+    [InlineData("sundayNext", "2026-12-27,2026-12-28,2026-12-27")] // out of an open weekend: Monday, not Tuesday
+    [InlineData("fridayNext", "2026-12-25,2026-12-28,2026-12-25")] // a closed weekend is stepped over both ways, as before
+    public void The_day_view_steps_over_a_closed_weekend_and_into_an_open_one(string scenario, string days)
+    {
+        if (Smoke(scenario) is not { } r) { return; }
+        Assert.Equal(days, string.Join(",", r.GetProperty("days").EnumerateArray().Select(x => x.GetString())));
+    }
+
+    [Fact]
+    public void The_week_chosen_on_the_phone_list_stays_when_the_page_turns_wide_again()
+    {
+        if (Smoke("phoneAndBack") is not { } r) { return; }
+        Assert.Equal(new[] { "2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08" }, Columns(r, "back"));
+        Assert.Equal("4 Oca – 8 Oca 2027", r.GetProperty("back").GetProperty("title").GetString());
     }
 
     [Fact]

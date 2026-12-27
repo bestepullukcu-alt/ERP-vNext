@@ -299,11 +299,20 @@
         state.calendar.calendar.setOption('weekends', on);
     }
 
-    /** A move (Today, the day view's prev / next) onto `day`: with the weekend closed the calendar would jump over it,
-     *  so it opens BEFORE the move (the place moved to is drawn by the same rule). */
-    function moveTo(day, move) {
-        if (weekendIn(C.weekRange(C.mondayOf(day)))) { setWeekends(true); }
-        move();
+    const closedDay = day => C.isWeekend(day) && !weekendIn(C.weekRange(C.mondayOf(day)));
+
+    /** The day view's prev / next: the neighbour day, a closed weekend stepped over in the direction of the move. The
+     *  target is worked out here: the option still says what the week we LEAVE needs, not the one we go to. */
+    function stepDay(step) {
+        let day = C.addDays(state.day, step);
+        while (closedDay(day)) { day = C.addDays(day, step); }
+        goTo(day);
+    }
+
+    /** Onto `day`: with the weekends off the day view would jump over a Saturday / Sunday, so they open BEFORE the move. */
+    function goTo(day) {
+        if (C.isWeekend(day)) { setWeekends(true); }
+        state.calendar.calendar.gotoDate(day);
     }
 
     // ── desktop: the time grid (DitenCalendar over the vendored FullCalendar) ─────────────────────────────────
@@ -314,7 +323,9 @@
         if (list) { list.classList.add('d-none'); }
         if (!host) { return; }
         host.classList.remove('d-none');
-        setWeekends(weekendShown()); // first: closing the weekend under a day view moves it on (state.week too)
+        // The week chosen on the phone list first: setting the option reports the calendar's own place, which would win.
+        if (state.calendar && state.view !== 'month' && (state.calendar.date() < state.week || state.calendar.date() > C.addDays(state.week, 6))) { state.calendar.calendar.gotoDate(state.week); }
+        setWeekends(weekendShown()); // before the events: closing the weekend under a day view moves it on (state.week too)
         // WP-VW-W2 (WEB-b) — Plan mode on a draft week: the draft cards move; nothing else does (the month view: nothing)
         const editable = state.view !== 'month' && planEditable();
         let visits, events, dayFacts;
@@ -378,7 +389,6 @@
         if (state.calendar) {
             if (typeof state.calendar.setEditable === 'function') { state.calendar.setEditable(editable); }
             state.calendar.setData(events, days);
-            if (state.view !== 'month' && (state.calendar.date() < state.week || state.calendar.date() > C.addDays(state.week, 6))) { state.calendar.calendar.gotoDate(state.week); }
         }
         const empty = el('vw-empty');
         if (empty) { empty.classList.toggle('d-none', state.view === 'month' || visits.length > 0 || !!(weekOf(state.week) && weekOf(state.week).state !== 'none')); }
@@ -408,8 +418,7 @@
     function navigate(step) {
         if (state.calendar && state.calendar.calendar && state.layout === 'grid') {
             const fc = state.calendar.calendar;
-            const move = () => { if (step === 0) { fc.today(); } else if (step < 0) { fc.prev(); } else { fc.next(); } };
-            if (step === 0) { moveTo(todayYmd(), move); } else if (state.view === 'day') { moveTo(C.addDays(state.day, step), move); } else { move(); }
+            if (step === 0) { goTo(todayYmd()); } else if (state.view === 'day') { stepDay(step); } else if (step < 0) { fc.prev(); } else { fc.next(); }
             return;
         }
         if (step === 0) { state.week = C.mondayOf(todayYmd()); state.day = todayYmd(); } else { state.week = C.addDays(state.week, 7 * step); }
