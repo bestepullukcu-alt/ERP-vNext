@@ -1,6 +1,6 @@
 ---
 status: kayıt — sahip kararları alındı (Beste, 2026-12-07, 2026-12-08, 2026-12-25 ve 2026-12-26); bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-07; 2026-12-08 (K-FU09-1…6); 2026-12-25 (K-FU09-8); 2026-12-26 (K-FU09-9…K-FU09-14)
+decided: 2026-12-07; 2026-12-08 (K-FU09-1…6); 2026-12-25 (K-FU09-8); 2026-12-26 (K-FU09-9…K-FU09-14); 2026-12-27 (K-FU09-15); 2026-12-28 (FU09 ready-for-dev)
 module: MOD-0155, MOD-0168, MOD-0149
 work_packages: MOD-0155-FU09 (Visit Mobile Contract Alignment), MOD-0168-FU01 (Pre-Order Mobile Hardening), MOD-0149-FU01 (CRM Mobile API Envelope and Account Version) — üçü de yazılacak taslak paket
 decision_ids: K-FC-1…K-FC-17 (kapalı, birinci tur) — hepsi 2026-12-07; K-FU09-1…K-FU09-4 (kapalı, ikinci tur — 2026-12-08); K-FU09-5…K-FU09-6 (kapalı, üçüncü tur — 2026-12-08); K-FU09-8 (kapalı, dördüncü tur — 2026-12-25); K-FU09-9…K-FU09-10 (kapalı, beşinci tur — 2026-12-26); K-FU09-11…K-FU09-12 (kapalı, altıncı tur — 2026-12-26); K-FU09-13…K-FU09-14 (kapalı, yedinci tur — 2026-12-26); K-FU09-7 `crm-mobile-answers-2026-12-09-owner-decisions.md`'dedir
@@ -186,3 +186,12 @@ Soru önerisiyle koordinatör (CT) üzerinden iletildi.
 "FIX-g'den sonra" sırası CT uygulamasıdır (sahibin sözü değildir): iki iş aynı pencereyi değiştirir.
 
 Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
+
+## Dokuzuncu tur — FU09 `ready-for-dev` (Beste, 2026-12-28)
+
+| Soru | Söz | Karar |
+|---|---|---|
+| «Mobil ziyaret paketini (FU09) "geliştirmeye hazır" durumuna geçireyim mi?» | «geçir» | MOD-0155-FU09 künyesi `draft` → `ready-for-dev`. İncelemesi UYGUN bulunan sürüm: `7734c9de` |
+
+Bu karar kod, push, PR, birleştirme ya da dağıtım izni değildir. Sıra: geçen sürümün bağımsız incelemesi → CT-APR-01 onay satırı →
+sahibin ayrı kod izni. `runtime_code_allowed: false` kalır.

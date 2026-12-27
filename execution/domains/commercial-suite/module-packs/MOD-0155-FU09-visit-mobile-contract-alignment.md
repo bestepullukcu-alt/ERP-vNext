@@ -11,12 +11,12 @@ shell: none
 golden_reference: none (yeni ekran yok; on iki küçük sunucu kuralı ve sözleşme eki, var olan pencerede bir seçim — Golden DataTable yüzeyi değil, `verify_datatable_page` gerekmez)
 data_mode: n/a (liste ekranı yok)
 entity_base: n/a (yeni entity yok; dokunulan kayıtlar mevcut EntityBase türleri — PlannedVisit, VisitExecution, VisitReport, VisitNotificationSettings)
-status: draft
+status: ready-for-dev
 runtime_code_allowed: false
 owner: module-pack-author
 branch: feature/crm/mod-0155-fu09-visit-mobile-contract-alignment
 started: 2026-12-07
-target: TBD (sahip onayı + CT-APR-02 bağımsız inceleme + ready-for-dev geçişi sonrası; birleşme FU08 ve MOD-0162-FU06'dan sonra — K-FC-16)
+target: TBD (bu sürümün CT-APR-02 incelemesi + CT-APR-01 onay satırı + sahibin kod izni sonrası; birleşme FU08 ve MOD-0162-FU06'dan sonra — K-FC-16)
 form_field_count: 0
 decision_ids: [K-FC-1, K-FC-2, K-FC-3, K-FC-4, K-FC-5, K-FC-6, K-FC-7, K-FC-12, K-FC-13, K-FC-16, K-FU09-1, K-FU09-2, K-FU09-3, K-FU09-4, K-FU09-5, K-FU09-6, K-FU09-7, K-FU09-8, K-FU09-9, K-FU09-10, K-FU09-11, K-FU09-12, K-FU09-13, K-FU09-14, K-FU09-15]
 predecessor: MOD-0155-FU01 (PlannedVisit, onay, iptal) · MOD-0155-FU02 (rapor, 48 saat kuralı, VisitWorkStatus) · WP-VW-W3 / W3E (yürütme, konum, fotoğraf, QR) · WP-VW-W4 (rapor v2, rakip kullanımı) · WP-VW-W5 (bildirim ayarı)
@@ -31,9 +31,8 @@ dependencies:
 
 # MOD-0155-FU09 — Ziyaret mobil sözleşme hizalaması
 
-> **⛔ TASLAK — KOD YETKİSİ YOKTUR (`runtime_code_allowed: false`).**
-> Bu paket bir planlama + hazırlık belgesidir. `ready-for-dev` geçişi ve kod izni AYRI sahip kararıdır; önce CT-APR-02
-> bağımsız inceleme, sonra CT-APR-01 onay satırı gerekir. `@orchestrator` bu paketle kod yazamaz.
+> **`ready-for-dev` — onay satırı bekler; tek başına kod izni vermez.** Sıra: bu sürümün CT-APR-02 incelemesi → aynı SHA'ya
+> CT-APR-01 onay satırı → sahibin ayrı kod izni → kod. `runtime_code_allowed: false` bunu söyler; onaydan sonra künye değişmez.
 >
 > **Ne getirir (beş dilim; Faz C'den sekiz madde, ziyaret türü kuralı, başlamış ziyaretin korunması):** CRM mobil backend planının Faz C maddelerinden MOD-0155'e düşen sekizi
 > (K-FC-1): uzaktan ziyarette konum ve başlangıç fotoğrafı muafiyeti (A20-9, §5-5), günü geçen ziyaretin onayına 409
@@ -82,6 +81,9 @@ dependencies:
 > 0 engel) F-34…F-38 işlendi (§19 "F-34…F-38 işlenişi"). Sahip kararı K-FU09-15 (Beste, 2026-12-27): ayrı küçük iş, bu pakete kod
 > eklemez (§20). Ölçüm tabanı yerel `origin/main` 1a4a09d44; 5f2784028'den bu yana CRM ve Web'de yalnız WP-VW-W4-FIX-f'in dosyaları
 > değişti, kayan atıflar yenilendi.
+>
+> **Geçiş (2026-12-28).** Künye `ready-for-dev` oldu (sahip kararı, Beste: «geçir»). Kural, alan, dilim, ölçüt ve test değişmedi.
+> Önceki sürümün incelemesi UYGUN'dur (`docs/records/reviews/MOD-0155-FU09/2026-12-28-7734c9de.md`).
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -1033,7 +1035,7 @@ süresi testleri) ve `VisitPlanning/VisitPlanningTests.cs` (yalnız `The_mobile_
 - [x] **K-FU09-15 (kapalı — Beste, 2026-12-27): «ekleyelim».** Web'in "Plan dışı ziyaret" penceresine de "yüz yüze / uzaktan" seçimi
   eklenir; ayrı küçük iş, bu pakete kod eklemez — §20. O iş çıkana kadar bu pencere ve haftalık plan türü saha ziyareti yazar (§11.1).
 - [ ] CT-APR-02 bağımsız inceleme (UYGUN ya da açık engel yok) + CT-APR-01 onay satırı.
-- [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
+- [x] `status: ready-for-dev` — sahip kararı, 2026-12-28 (Beste: «geçir»). Kod izni ayrıdır; onay satırından sonra sahip verir, künyede `runtime_code_allowed: false` kalır.
 
 **Dış bağımlılıklar (FU09 kodu değil):**
 
@@ -1340,8 +1342,8 @@ istisna satırı yok. Birleşme sırası §18.
 
 ## Handoff
 
-- **Sıradaki adım:** 2026-12-28 incelemesinin (598da882, KOŞULLU) F-34…F-38'inin denetimi
-  (CT-APR-02 tur 8, yazandan ayrı oturum) → CT-APR-01 onay satırı → `ready-for-dev` sahip kararı.
+- **Sıradaki adım:** bu sürümün CT-APR-02 incelemesi (yazandan ayrı oturum; önceki sürüm 7734c9de UYGUN) →
+  CT-APR-01 onay satırı → sahibin kod izni.
 - **MDM sahibine (bilgi):** 50'den fazla rakip kimliği için toplu kart okuması ihtiyacı (§18); FU09 MDM'ye dokunmaz.
 - **Mobil ekibe:** "Mobil notu" bölümü; §4.6 kapalı tablo. §5-9 değer listesi isteği; `remote`'u tanıyan asgari mobil
   sürüm numarası (madde 2; aynı sürüm madde 10 ve 11'in davranışını da taşır) — CRM dağıtımının önkoşulu (F-29).
