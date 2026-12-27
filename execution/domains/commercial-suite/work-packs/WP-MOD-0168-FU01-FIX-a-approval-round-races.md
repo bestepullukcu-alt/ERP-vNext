@@ -101,6 +101,13 @@ görev kalabilir. Yönetici eskisini onaylarsa siparişe işlenmez, sipariş yen
 **Bilinen sınır (F-3).** `source = outcome` olan siparişte tekrar, taslak düzenlenmiş ya da yeniden imzalanmış olsa da 200 döner; sonuç
 olayı ilk komutun içinde düşerse merkezi kayıt iki olabilir. Kişi ve sipariş aynıdır, sipariş değişmez.
 
+**Bilinen sınır (sahip kararı, Beste, 2026-12-27: canlıya çıkışı bekletmez).** Temsilcide görev iptal izni yokken nadir bir durumda yöneticide
+aynı sipariş için iki açık görev kalabilir. Eskisi onaylanırsa siparişe işlenmez; sipariş yeni görevi bekler. İptal izni, yalnız
+başlatan iptal eder kuralı canlıya çıkınca verilir ve K-1 o günden sonra eski görevi kapatır.
+
+**Bilinen sınır (kod raporu, 2026-12-28).** Bağlantı silme sırasında taze okuma da başarısız olursa bağlantı silinmez, yalnız
+`pre_order.submit.link_left` uyarısı yazılır: siparişin hangi tura bağlı olduğu bilinmeden silmek doğru bağlantıyı koparabilir.
+
 | AC | Ölçüt | Sabotaj (kırmızı olmalı) |
 |---|---|---|
 | AC-10 | İptal izni varken incelemenin üç durumu (iptal 403 alıp izin sonradan gelir; kayıt istisnası; 503 ile kaybolan başlatma yanıtı), sonra düzenle ve gönder: yanıt 200, siparişin tam 1 açık görevi var ve sipariş ona bağlı. | K-1 çağrısı silinir. |
