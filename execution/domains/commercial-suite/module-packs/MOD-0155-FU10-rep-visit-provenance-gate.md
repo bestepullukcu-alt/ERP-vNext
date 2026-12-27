@@ -55,6 +55,9 @@ dependencies:
 > **Revizyon 6 (2026-12-28).** WP-VW-W4-FIX-k (sahip onayı 2026-12-28) ile uyum: sunucu kapanmış ya da bitmiş dönemle yeni hafta
 > planı açmayacak. Uç yine bütün dönemleri döndürür; AC-27'nin plan açma kolu yalnız açık dönemleri dener (§3.5, §16, S-44, Mobil
 > notu 8). Uç, alan ve dilim değişmedi.
+>
+> **Revizyon 7 (2026-12-28, inceleme tur 4 — `docs/records/reviews/MOD-0155-FU10/2026-12-28-307540ab.md`, F-15…F-22; kapanış §19).**
+> DL-1'in koduna kapı kondu (§18): listeler FU08, MOD-0162-FU06 ve FU09 main'e girince yeni sürümde yenilenir. K-FU10-20 açık.
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -321,10 +324,12 @@ yeni hafta planı açamaz.
 | 3 | `GET api/crm/cycle-periods/selector` (`CyclePeriodsController.cs:53-54`) | mobil: yeni hafta planı ve performansın dönem seçimi (mobil ekibin bildirimi; mobil kod bu depoda değil) | ikisi de çalışmaz | DL-3: mobil yeni uca geçer |
 | 4 | `GET api/crm/knowledge/content-engagement-journeys` (`ContentEngagementJourneysController.cs:33`) | Web Planlı Ziyaret formu (`PlannedVisits/form.js:114`) | yolculuk seçimi boş kalır; **düzenlenen ziyaretin saklı yolculuğu kayıtta silinir** (aşağıda) | açılmaz; takip §20 |
 | 5 | `GET api/crm/knowledge/content-engagement-journeys/{id}/stages` (`ContentEngagementJourneysController.cs:112`) | Web Planlı Ziyaret formu (`PlannedVisits/form.js:133`), eski Ziyaret Yürütme ekranı (`visit-execution.js:283`) | aşama listesi boş; yürütme ekranı planın aşamasıyla devam eder | açılmaz; takip §20 |
+| 6 | `GET api/crm/consents` (`ConsentsController.cs:48-49`) ve `GET api/crm/preferences` (`PreferencesController.cs:34-35`) | Müşteri ve Kişi ayrıntısındaki onay / tercih kartı (`Views/CRM/Accounts/Details.cshtml:231`, `Views/CRM/Contacts/Details.cshtml:294`; `consent-preference-embed.js:58`, `:70`) | kart "yetkiniz yok" uyarısı gösterir; sayfanın kalanı çalışır, veri kaybı yok | açılmaz; K-FU10-20 (§18), takip §20 |
+| 7 | `GET api/crm/cycle-capacities` (`CycleCapacitiesController.cs:36`, `:56`) | Web Ziyaret Planlama ayrıntısının yalnız `visitModel` yokken çalışan yedek yolu (`targets.js:119`, `:125`) | yedek yol boş döner; olağan yol etkilenmez | açılmaz |
 
 `GET api/crm/resources/me` etkilenmez: `[HasPermission]` taşımaz, yalnız `[Authorize]` ister (`ResourcesController.cs:14`,
 `ResourcesController.cs:23`). Ziyaret Çalışma Alanı, Ziyaret Raporu, sunum, eczane raporu ve bildirim ekranlarında bu anahtarı
-isteyen çağrı yok. `crm.territory.read` CRM'de 52 eylemi korur; kalanları yönetici ekranlarınındır.
+isteyen çağrı yok. `crm.territory.read` CRM'de elliden çok eylemi korur; kalanları yönetici ekranlarınındır.
 
 **Saklı yolculuğun silinmesi (4. satır).** Form, yolculuk listesini yeniden kurarken yalnız yanıtta gelenleri yazar
 (`PlannedVisits/form.js:118-119`); 403'te saklı değer listede kalmaz ve form boş gönderir. Sunucu boş yolculukta içerik
@@ -553,7 +558,7 @@ Web vekil uçları sorgu dizesini geçirir (§4.2). Yeni kullanıcı metni yok (
 | Dosya | Bugün | DL-3 sonrası |
 |---|---|---|
 | `Controllers/CRM/VisitPlanningController.cs` | `api/cycle-periods` → `/api/crm/cycle-periods` (`:195-197`); `api/scope-options` → `/api/crm/cycle-periods/scope-options` (`:308-310`) | `api/cycle-periods` → `/api/crm/visit-plan/cycle-periods`; `api/scope-options` vekili silinir (tek kullananı bu iki JS dosyasıdır) |
-| `VisitPlanning/new-plan.js` | ülke dönemlerin kapsam alanından kurulur (`:61-99`, `:138-151`); bugünü kapsayan ilk dönem seçili gelir (`:56`) | ülke kodu kalkar; açık dönemlerin hepsi listelenir (`closed` süzgeci ve iki hata metni FIX-k'dedir; ikinci birleşen korur); bugünü tek dönem kapsıyorsa o seçili gelir, birden çoksa hiçbiri seçili gelmez ve temsilci seçer |
+| `VisitPlanning/new-plan.js` | ülke dönemlerin kapsam alanından kurulur (`:61-99`, `:138-151`); bugünü kapsayan ilk dönem seçili gelir (`:56`) | ülke kodu kalkar; açık dönemlerin hepsi listelenir (`closed` süzgeci ve iki hata metni FIX-k'dedir; ikinci birleşen korur); kendiliğinden seçim yalnız bugünü **tek** dönem kapsıyorsa yapılır; birden çok dönem kapsıyorsa ya da hiçbiri kapsamıyorsa (yalnız gelecek dönemler) listenin başına boş seçenek konur, o seçili gelir ve temsilci seçer (kaydet düğmesi dönem seçilene kadar kapalıdır, `showExists`). `vp-np-period-hint` ("Aktif dönem seçildi") yalnız kendiliğinden seçim yapıldığında görünür; resx değişmez |
 | `VisitPlanning/form.js` | dönem listesi ülke seçilmeden açılmaz (`:69-106`); düzenlemede ülke dönemin kapsamından bulunur (`:157`) | ülke kodu kalkar; dönem listesi doğrudan dolar, düzenlemede planın dönemi seçili gelir |
 | `Views/CRM/VisitPlanning/_NewPlanDrawer.cshtml` | ülke alanı (`:25-35`) | alan silinir |
 | `Views/CRM/VisitPlanning/_Form.cshtml` | zorunlu ülke seçimi ve "önce ülke seçin" ipucu (`:43-51`) | ikisi silinir; dönem seçimi baştan etkindir |
@@ -643,7 +648,7 @@ işi yok.
 - [ ] AC-8 (zorunlu) — Türetme ve istek tarafı değişmez: üç anahtarı rastgele değerlerle taşıyan planlı ziyaret oluşturma 201, güncelleme 200 döner ve saklanan değerler türetilen değerlerdir; aynı üç anahtarı taşıyan oturum güncellemesi 200 döner ve saklanan `Selection.SegmentId` / `CampaignId` değişmez (iki ayrı test); mevcut `PlannedVisitRuntimeTests.Create_ignores_a_client_campaign_and_writes_the_derived_one` yeşil (S-10).
 - [ ] AC-9 (zorunlu) — K-FU10-3: G1 kampanyalı iki plan ve kampanyasız bir plan tohumlu kiracıda `?campaignId=G1`, `?campaignId=<rastgele>` ve parametresiz liste istekleri 200 döner ve aynı üç satırı aynı sırada verir (üç ayrı durum); `ListPlannedVisitsQuery` ve `PlannedVisitsController.List` imzasında `campaignId` adlı parametre ya da özellik yoktur (yansıma testi) (S-11, S-12).
 - [ ] AC-10 (zorunlu) — `GET api/crm/planned-visits/contract` yanıtında `supportedFilters.list` tam olarak {`plannedDateFrom`, `plannedDateTo`, `resourceId`, `targetType`, `targetId`, `planStatus`, `visitPurpose`, `territoryNodeId`, `includeArchived`}'dır (S-13).
-- [ ] AC-11 (zorunlu) — Mimari kapı: `RepVisitProvenanceGateTests` paket dosyasından okuduğu §17.3 kapalı kök listesinden (40 tür — planlı ziyaret, plan oturumu ve oturum listesi, temsilci takvimi / workspace, yürütme, sunum, rapor ve bildirim yanıtları) başlayıp özellik türlerini (liste, dizi, sözlük ve `Nullable<T>` argümanları dahil, `Diten.CrmService` ad alanında) özyineli gezer. Gezilen her türün her açık örnek özelliği için kırmızı: (a) özellik adının ya da `JsonPropertyName` değerinin PascalCase / camelCase sözcükleri arasında `Campaign(s)`, `Segment(s)`, `Play(s)` ya da `Strategy` / `Strategies` geçer (id ile bitmese de; `Strategy` yanında `Template` aranmaz — `StrategyId`, `StrategyCode`, `StrategyName` de düşer); (b) özellik türünün ya da tür argümanlarından birinin adı aynı sözcükleri taşır (ör. `CampaignRefDto`). Eşleşme sözcük eşleşmesidir, alt dize değil (`DisplayName` `Play` sayılmaz). İstisna yalnız §17.3 kapalı istisna listesindeki (tür, özellik, özellik türü) üçlüleridir; listedeki her istisna kodda birebir var olmalı (yoksa kırmızı). Kök ve istisna listelerini test paketten okur (okuma kuralı §17.5), kendi kopyasını taşımaz; paketteki her kök adı derlemede tam bir türe karşılık gelir ve sayı 39'dur; gezinti en az §17.3'teki yedi iç türe ulaşır (gezinti boş geçemez); her kök ayrı test durumudur (S-14, S-15, S-24, S-25, S-26, S-27, S-36).
+- [ ] AC-11 (zorunlu) — Mimari kapı: `RepVisitProvenanceGateTests` paket dosyasından okuduğu §17.3 kapalı kök listesinden (40 tür — planlı ziyaret, plan oturumu ve oturum listesi, temsilci takvimi / workspace, yürütme, sunum, rapor ve bildirim yanıtları) başlayıp özellik türlerini (liste, dizi, sözlük ve `Nullable<T>` argümanları dahil, `Diten.CrmService` ad alanında) özyineli gezer. Gezilen her türün her açık örnek özelliği için kırmızı: (a) özellik adının ya da `JsonPropertyName` değerinin PascalCase / camelCase sözcükleri arasında `Campaign(s)`, `Segment(s)`, `Play(s)` ya da `Strategy` / `Strategies` geçer (id ile bitmese de; `Strategy` yanında `Template` aranmaz — `StrategyId`, `StrategyCode`, `StrategyName` de düşer); (b) özellik türünün ya da tür argümanlarından birinin adı aynı sözcükleri taşır (ör. `CampaignRefDto`). Eşleşme sözcük eşleşmesidir, alt dize değil (`DisplayName` `Play` sayılmaz). İstisna yalnız §17.3 kapalı istisna listesindeki (tür, özellik, özellik türü) üçlüleridir; listedeki her istisna kodda birebir var olmalı (yoksa kırmızı). Kök ve istisna listelerini test paketten okur (okuma kuralı §17.5), kendi kopyasını taşımaz; paketteki her kök adı derlemede tam bir türe karşılık gelir ve sayı 40'tır; gezinti en az §17.3'teki yedi iç türe ulaşır (gezinti boş geçemez); her kök ayrı test durumudur (S-14, S-15, S-24, S-25, S-26, S-27, S-36).
 - [ ] AC-12 (zorunlu) — Mevcut mobil şekil testi (`VisitPlanningTests.The_mobile_planned_visit_contract_only_gains_trailing_fields`) yeni şekli sabitler: `PlannedVisitContentRefDto` = dokuz parametre (`StrategyTemplateId` yok); `PlannedVisitDetailDto` 52 parametre, `Content` … `UpdatedBy` dilimi bir sola kayar; liste satırının son alanları FU09 birleştikten sonraki değerle aynıdır; başka şekil değişikliği yoktur (S-16).
 - [ ] AC-13 (zorunlu) — Kiracı yalıtımı her uçta ayrı test: başka kiracının plan kimliği ayrıntıda 404, aynı kimlik sahibine 200 (farklı-çift); başka kiracının oturumu 404, sahibine 200; başka kiracının oturumuyla önizleme 404, sahibine 200; başka kiracının planı listede yok; read-all olmayan temsilciye başka temsilcinin planı, oturumu ve oturumunun önizlemesi 404 (S-17).
 - [ ] AC-14 (zorunlu) — Yetki her uçta ayrı test: liste, ayrıntı ve sözleşme `[HasPermission("crm.planned-visit.read")]`, oturum ayrıntısı `[HasPermission("crm.visit-plan.read")]`, plan önizlemesi `[HasPermission("crm.visit-plan.generate")]` taşır (yansıma); gerçek hostta anahtarsız imzalı token 403, tokensız istek 401 (beş uç × iki durum) (S-18).
@@ -662,7 +667,7 @@ işi yok.
 - [ ] AC-27 (zorunlu) — K-FU10-15, dönen dönemler kiracının bütün dönemleridir: `draft`, `active` ve `closed`; geçmiş, bugünü kapsayan ve gelecek; dört kapsamda tohumlanan dönemlerin hepsi listededir (her biri ayrı durum). Yalnız §17.5'teki temsilci anahtarlarını taşıyan (`crm.territory.read` yok) çağıran listeyi okur ve listedeki her **açık** dönemle (`draft` ya da `active`, bitiş günü geçmemiş) `POST api/crm/visit-plan/sessions` 201 alır (S-44). Kapanmış ya da bitmiş dönemle plan açma bu pakette denenmez (WP-VW-W4-FIX-k).
 - [ ] AC-28 (zorunlu) — K-FU10-15, kiracı ve kapalı kalma: başka kiracının dönemi listede yoktur, sahibinde vardır (farklı-çift); silinmiş dönem listede yoktur; kiracı bağlamı yokken handler 400 döner ve sahte depo hiç okunmaz (S-45, S-46).
 - [ ] AC-29 (zorunlu) — K-FU10-15, yetki: yeni eylem tam olarak `[HasPermission("crm.visit-plan.read")]` taşır (yansıma); gerçek hostta anahtarsız imzalı token 403, tokensız istek 401 alır. `crm.territory.read` taşımayan temsilci token'ı `GET api/crm/cycle-periods`, `/selector`, `/scope-options` uçlarında ve kampanya, segment ile sıklık politikası listelerinde bugünkü gibi 403 alır (uç başına ayrı durum) (S-47).
-- [ ] AC-30 (zorunlu) — K-FU10-15, Web: Ziyaret Planlama'nın `api/cycle-periods` vekili Gateway'de `/api/crm/visit-plan/cycle-periods` yolunu çağırır; `ScopeOptions` eylemi yoktur; `VisitPlanning/**` JS'inde `/scope-options`, `scopeType` ve `countryScope`, iki görünümde ülke alanı geçmez; `form.js`'te dönem listesi ülkeye bağlı değildir; `new-plan.js` bugünü birden çok dönem kapsıyorsa hiçbirini seçili getirmez; iki dosyada seçenek metni ad ve kodu taşır (S-48, S-49).
+- [ ] AC-30 (zorunlu) — K-FU10-15, Web: Ziyaret Planlama'nın `api/cycle-periods` vekili Gateway'de `/api/crm/visit-plan/cycle-periods` yolunu çağırır; `ScopeOptions` eylemi yoktur; `VisitPlanning/**` JS'inde `/scope-options`, `scopeType` ve `countryScope`, iki görünümde ülke alanı geçmez; `form.js`'te dönem listesi ülkeye bağlı değildir; `new-plan.js` yalnız bugünü tek dönem kapsıyorsa onu seçili getirir; birden çok dönem kapsıyorsa ve hiçbiri kapsamıyorsa boş seçenek seçilidir, ipucu gizlidir ve kaydet kapalıdır (üç ayrı durum); iki dosyada seçenek metni ad ve kodu taşır (S-48, S-49).
 - [ ] AC-31 (zorunlu) — K-FU10-15, sınır: DL-3 dalında `git diff --name-only origin/main...HEAD -- frontend services gateway` yalnız §5 DL-3 satırlarındaki üretim ve test dosyalarını verir; hiçbir `*.resx`, `Features/CyclePeriod/**`, `CyclePeriodsController.cs`, `ocelot.json` ve AuthService dosyası değişmez (S-50).
 
 ## 17. Test Expectations
@@ -726,7 +731,7 @@ dış HTTP okuyucuları her zaman başarılı dönen sahte), `PlannedVisit/RepVi
 | S-46 | Kiracı bağlamı yokken boş kimlikle okumak ya da 200 dönmek | `VisitPlanCyclePeriodsTests.No_tenant_is_400_and_reads_nothing` (AC-28) |
 | S-47 | Yeni eylemin anahtarını `crm.territory.read` yapmak ya da `[HasPermission]`'ı silmek; mevcut dönem uçlarından birini `crm.visit-plan.read`'e çevirmek | `VisitPlanCyclePeriodsTests.Action_requires_exactly_visit_plan_read` + `VisitPlanCyclePeriodsApiTests.Without_key_is_403`, `.Without_token_is_401`, `.Rep_token_is_still_403(endpoint)` (AC-29) |
 | S-48 | Web vekilini eski `/api/crm/cycle-periods` yolunda bırakmak ya da `ScopeOptions` vekilini geri koymak | `RepCyclePeriodsWebTests.Period_proxy_calls_the_visit_plan_path` + `.No_scope_options_proxy` (AC-30) |
-| S-49 | `form.js`'te dönem listesini yine ülke seçimine bağlamak; `new-plan.js`'te birden çok uygun dönemden ilkini seçili getirmek; seçenekten kodu çıkarmak | `RepCyclePeriodsWebTests.Edit_form_lists_periods_without_a_country` + `.New_plan_preselects_only_a_single_current_period` + `.Option_label_carries_name_and_code` (AC-30) |
+| S-49 | `form.js`'te dönem listesini yine ülke seçimine bağlamak; `new-plan.js`'te birden çok uygun dönemden ilkini ya da ilk gelecek dönemi seçili getirmek; seçimsizken ipucunu göstermek; seçenekten kodu çıkarmak | `RepCyclePeriodsWebTests.Edit_form_lists_periods_without_a_country` + `.New_plan_preselects_only_a_single_current_period` (tek, birden çok, yalnız gelecek: üç satır) + `.Option_label_carries_name_and_code` (AC-30) |
 | S-50 | DL-3 dalında `CyclePeriodsController.cs`'e, bir resx'e ya da `ocelot.json`'a dokunmak | Fark denetimi (CT-E2 kapısı, DL-3 dalı): `git diff --name-only origin/main...HEAD` çıktısı §5 DL-3 dosyalarıyla birebir (AC-31) |
 
 ### 17.2 Diğer testler
@@ -962,6 +967,9 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
   süzemez; dönemin yanında kodu görünür (§3.5, §11, AC-30).
 - [x] **K-FU10-16 (kapalı — Beste, 2026-12-26):** "Strategy" sözcüğü ve `play` / `strategy` değerleri temsilciden gizlenir; FU10'u
   bekletmeyen ayrı iş — §20.
+- [ ] **K-FU10-20 (açık — Beste; paketi, DL-2'yi ve DL-3'ü bekletmez, yalnız anahtarın rolden kalkmasını bekletir; tur 4 F-15):**
+  `crm.territory.read` temsilciden kalkınca Müşteri ve Kişi ayrıntısındaki onay / tercih kartı ne olsun? A (öneri): kart, okuma yetkisi
+  olmayan kullanıcıda hiç çizilmez (UAS-001); B: temsilci kartı görmeye devam eder, onun için dar bir okuma anahtarı açılır.
 - [ ] **FU04 ve FU05 geri işaret notu — `ready-for-dev` şartı (K-FU10-10 usulünün bu iki pakete uygulanması; paket yorumu, §19).**
   Aynı commit `MOD-0155-FU04-visit-content-sequence.md` (bugün FU04:35) ve
   `MOD-0155-FU05-microtarget-visit-planning-engine.md` (bugün FU05:36) başlık satırının hemen altına birer satır ekler; her iki
@@ -982,21 +990,22 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
   ise asgari / zorunlu mobil sürüm FU10'un CRM dağıtımından önce yayımlanır (§13, Mobil notu 6).
 - [ ] CT-APR-02 bağımsız inceleme: ilk tur 2026-12-08, sürüm a0666289 → KOŞULLU (0 engel, 2 orta, 4 düşük; F-1…F-6
   sonraki sürümde kapatıldı — §19 tablosu); tur 2 2026-12-25, sürüm 5020aa12 → KOŞULLU (0 engel, 3 orta, 5 düşük; F-1…F-8 — §19
-  tablosu); tur 3 2026-12-26, sürüm 4ad3996c → KOŞULLU (0 engel, 1 orta, 5 düşük; F-9…F-14 — §19 tablosu); bu sürüm için yeniden inceleme (UYGUN ya da açık engel yok) + CT-APR-01 onay satırı.
+  tablosu); tur 3 2026-12-26, sürüm 4ad3996c → KOŞULLU (0 engel, 1 orta, 5 düşük; F-9…F-14 — §19 tablosu); tur 4 2026-12-28, sürüm 307540ab → KOŞULLU (0 engel, 2 orta, 6 düşük; F-15…F-22); bu sürüm için yeniden inceleme (UYGUN ya da açık engel yok) + CT-APR-01 onay satırı.
 - [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
 
 **Birleşme sırası ve yeniden temellendirme notu (K-FU10-7):**
 
 | Konu | Not |
 |---|---|
-| Sıra (DL-1, DL-2) | FU08 → MOD-0162-FU06 → MOD-0155-FU09 → MOD-0155-FU10. FU08 ve MOD-0162-FU06, FU10'un dosyalarına dokunmaz (dal ölçümü: FU06 dalı yalnız belge; FU08 paketi bu dosyaları anmıyor). |
+| Sıra (DL-1, DL-2) | FU08 → MOD-0162-FU06 → MOD-0155-FU09 → MOD-0155-FU10. FU08 ve MOD-0162-FU06, DL-1 ve DL-2'nin dosyalarına dokunmaz (dal ölçümü: FU06 dalı yalnız belge; FU08 paketi bu dosyaları anmıyor), ama temsilci eylemi eklerler (alt satır). |
+| DL-1 kod kapısı: §17.3 ve §17.5 yeniden sayılır (tur 4 F-16) | FU08 ve MOD-0162-FU06 temsilci anahtarlarıyla yeni eylemler ekler; AC-22 onları listelerde bulamazsa kırmızıdır ve liste yalnız bu pakettedir. Bu yüzden **DL-1'in kodu, FU08, MOD-0162-FU06 ve FU09 main'e girmeden başlamaz**. Üçü girince CT o günkü main'de sayımı yineler, iki listeyi ve sayılarını yeni paket sürümünde günceller; o sürüm dar bağımsız inceleme ve yeni CT-APR-01 satırı alır, DL-1 onunla kodlanır. Bugünkü sürümün onayı yalnız DL-2 ve DL-3'ün kodunu açar. Beklenen sekiz eylem (bugünkü paket metinlerinden; adlar kodda kesinleşir): FU08 — iş kalemi izdüşümü ve dağıtımı, hafta gönderme, hafta geri çekme, hafta onayları, onay politikası okuması; MOD-0162-FU06 — `KnowledgeContentFilesController`'ın iki eylemi. Yeni kök türler onların yanıt türleridir. |
 | `PlannedVisitModels.cs` | FU09 `PlannedVisitListItemDto`'nun SONUNA `WorkStatus` / `ReportDeadline` ekler; FU10 ortadaki `CampaignId` satırını siler — ayrı parçalar, metin birleşmesi temiz beklenir. FU10 dalı FU09'lu main'i alır, sonra siler. |
 | `ListPlannedVisitsHandler.cs` | FU09 sayfa sonrasını (toplu okuma, türetme) değiştirir; FU10 yalnız kampanya süzgeci bloğunu siler. |
 | `PlannedVisitMapper.cs` | FU09 eşleyiciye alan eklerse FU10 yalnız `p.CampaignId` argümanını siler; konumlu kurucu sırası derleyiciyle doğrulanır. |
 | Testler | FU09'un `Row_json_properties_are_today_plus_two` testi `campaignId`'yi bugünkü küme içinde bekler (FU09 AC-16); FU10 o beklentiden `campaignId`'yi çıkarır (AC-19). `The_mobile_planned_visit_contract_only_gains_trailing_fields` FU09'un liste satırına alan eklemesiyle de değişir; FU10 o günkü hâli üzerine yalnız kendi silmelerini işler (AC-12). |
 | Denetim defteri | FU08 / FU06 / FU09 defterden satır siler; FU10 deftere dokunmaz — sıra bozulsa da defter çakışması doğmaz. |
-| DL-3 ve öteki dilimler | DL-3 ayrı daldır ve en acil dilimdir (mobil ekip 10 Ocak'a hazırlanıyor); DL-1'i ve DL-2'yi beklemez, onlar da onu dağıtım için beklemez. Tek bağ testtedir: §17.5 DL-3'ün eylemini ve kökünü sayar, bu yüzden DL-1 birleşirken DL-3 main'de ya da aynı birleşmede olmalıdır. FU08, FU06, FU09 ve FU11'in değiştireceği hiçbir dosyaya dokunmaz; K-FU10-7'nin gerekçesi (aynı liste DTO'su) onda yoktur. FU09'dan önce birleşir ve dağıtılır (K-FU10-17). Kod izni paketin `ready-for-dev` olmasına bağlıdır. |
-| `crm.territory.read`'in rolden kaldırılması | Sıra: (1) DL-3 canlıda — CRM önce ya da Web'le birlikte; (2) yeni ucu okuyan mobil sürüm telefonlarda, asgari sürüm olarak; (3) Planlı Ziyaret formunun saklı yolculuğu silmesi giderilmiş (§3.5, §20); (4) ancak sonra anahtar temsilci rolünden kalkar. DL-1 ve DL-2 bu sırayı beklemez, testleri anahtarı taşımayan token'la koşar. |
+| DL-3 ve öteki dilimler | DL-3 ayrı daldır ve en acil dilimdir (mobil ekip 10 Ocak'a hazırlanıyor); DL-1'i ve DL-2'yi beklemez, onlar da onu dağıtım için beklemez. Tek bağ testtedir: §17.5 DL-3'ün eylemini ve kökünü sayar, bu yüzden DL-1 birleşirken DL-3 main'de ya da aynı birleşmede olmalıdır. FU06, FU09 ve FU11 ile ortak dosyası yoktur; FU08 DL-2 ile tek ortak dosya CRM `VisitPlanningController.cs`'tir (ikisi de yalnız eylem ekler; ikinci birleşen çakışmayı çözer). K-FU10-7'nin gerekçesi (aynı liste DTO'su) onda yoktur. FU09'dan önce birleşir ve dağıtılır (K-FU10-17). Kod izni paketin `ready-for-dev` olmasına bağlıdır. |
+| `crm.territory.read`'in rolden kaldırılması | Sıra: (1) DL-3 canlıda — CRM önce ya da Web'le birlikte; (2) yeni ucu okuyan mobil sürüm telefonlarda, asgari sürüm olarak; (3) Planlı Ziyaret formunun saklı yolculuğu silmesi giderilmiş (§3.5, §20) ve onay / tercih kartı K-FU10-20 kararına göre düzenlenmiş; (4) ancak sonra anahtar temsilci rolünden kalkar. DL-1 ve DL-2 bu sırayı beklemez, testleri anahtarı taşımayan token'la koşar. |
 | Ara dönem riski | Anahtar rolde durdukça temsilci kampanya, sıklık politikası, strateji şablonu, segment ve kapasite uçlarını doğrudan okuyabilir. DL-1 canlıya çıksa bile bu yol açık kalır; ARCH GATE ancak 4. adımla tamamlanır. Anahtar bugün rolde değilse risk yoktur, ama temsilci DL-3'e kadar yeni plan açamaz. Canlı rol ölçülmedi. |
 | MOD-0155-FU11 (`draft`, dal `docs/crm/mod0155-fu11-pack-01`, 178617913) | Sıra bağı yok: FU11 bu sıradan bağımsızdır; **ikinci birleşen metin çakışmasını çözer** (FU11 paketi §7 aynı kuralı yazar). FU10'un da değiştirdiği ortak dosyalar: `VisitPlanningModels.cs` (FU10 `PlanningSessionDto`'dan iki alan siler, FU11 aynı türe alan ekler), `PlanningSessionQueryHandlers.cs` (FU10 yalnız `GeneratePlanPreviewHandler`), `PlannedVisitContract.cs` (FU10 süzgeç listesi, FU11 `PlannedVisitContractDto` eki), `VisitPlanning/details.js` (FU10 `saveTargets` gövdesi, FU11 "bugün"ün kaynağı). `SubmitVisitReportHandler.cs`'i yalnız FU11 değiştirir; FU10 dokunmaz, AC-6 ve AC-7 onun yolundan geçer. Konumlu kurucu sırasını derleyici yakalar; FU11 önce birleşirse AC-12'nin beklediği şekil o günkü hâlden türetilir. |
 | Web / CRM dağıtım sırası (paket yorumu, §19) | DL-2 (Web sıklık kartı) CRM'den ÖNCE ya da onunla birlikte çıkar. Yeni Web eski CRM ile sorunsuzdur (sayı ve dönem çizilir, ad çizilmez); eski Web yeni CRM ile ziyaret sayısını ve dönemi kaybeder. |
@@ -1074,6 +1083,19 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
   MOD-0162-FU06 ve FU09 main'de yalnız `draft` paket olarak var, kodları yok. CT-APR-01 satırı main'e giren paketin
   SHA-256'sıyla eşleşmelidir.
 
+- **Tur 4 (CT-APR-02 kaydı `docs/records/reviews/MOD-0155-FU10/2026-12-28-307540ab.md`, sürüm 307540ab, KOŞULLU) — bulgu → kapanış:**
+
+  | Bulgu | Önem | Kapanış | Pakette |
+  |---|---|---|---|
+  | F-15 | ORTA | iki eksik satır eklendi; kartın geleceği K-FU10-20 (açık, yalnız anahtarın kalkmasını bekletir) | §3.5, §18, §20 |
+  | F-16 | ORTA | DL-1 kod kapısı: sayım üç paket main'e girince yenilenir, yeni sürüm ve yeni onayla | §18, Handoff |
+  | F-17 | DÜŞÜK | AC-11'deki sayı 40 | AC-11 |
+  | F-18 | DÜŞÜK | Handoff K-FU10-17'ye göre | Handoff |
+  | F-19 | DÜŞÜK | kendiliğinden seçim yalnız tek güncel dönemde; boş seçenek; ipucu gizlenir | §11, AC-30, S-49 |
+  | F-20 | DÜŞÜK | FU08 ile ortak dosya yazıldı | §18 |
+  | F-21 | DÜŞÜK | mobil notun 8. maddesi paketle eşitlendi | mobil not dosyası |
+  | F-22 | DÜŞÜK | backlog satırı ayrı belge PR'ında (sahip Beste); BL numarası o PR'da verilir | §20 |
+
 - **Paketin doldurduğu boşluklar (paket yorumu, sahip kararı değil — inceleme bunları denetlemeli):**
   - `?campaignId=` için yok sayma (400 değil) — §4.2 gerekçesi; sahip "önerin gibi" dedi, öneri bu yöndeydi.
   - Web yankısının **silinmesi** (zararsız olduğu belgelenip bırakılması yerine) — §11 gerekçesi.
@@ -1094,7 +1116,7 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
   - **K-FU10-15'in biçimi:** yol ve sınıf adları; parametresiz tek liste; altı alan ve `selector` ile aynı adlar; yıl ve sıra
     numarasının dönmemesi; bütün durumların ve kapsamların dönmesi (oturum bugün hepsini kabul eder).
   - **DL-3'ün Web tarafı** (ülke alanının kalkması ve kodun görünmesi sahip kararıdır, K-FU10-19): bugünü birden çok dönem
-    kapsıyorsa seçimin temsilciye bırakılması (bugün ilki seçili gelir, başka ülkenin dönemi olabilir).
+    kapsıyorsa ya da hiçbiri kapsamıyorsa seçimin temsilciye bırakılması (bugün ilki seçili gelir, başka ülkenin dönemi olabilir).
   - `content_split_unresolved` çevrilmez: adı oyun ya da strateji söylemez, ama yalnız ürün satırı olmayan bir oyunda üretilir
     (`VisitContentSequenceResolver.cs:83`). Yani `no-content` ile `no-journey` arasındaki ayrım yanıtta kalır, nedeni yazmaz.
   - FU04 ve FU05'e geri işaret notu: K-FU10-10 yalnız FU01'i anar; aynı usul bu iki pakete de uygulandı.
@@ -1122,6 +1144,7 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
 - K-FU10-8: `POST api/crm/visit-content/preview` yanıtındaki `StrategyTemplateId` — `crm.visit-content.preview` anahtarı
   temsilciye (ya da temsilcinin taşıdığı bir role) verilmeden ÖNCE bu alan yanıttan çıkarılır; o iş ayrı küçük FU olarak
   açılır. Bugün anahtar rol belgesinde "temsilciye verilmeyecek" satırında (PR #521, 76cb075b0).
+- **Onay / tercih kartı (K-FU10-20, tur 4 F-15).** Karara göre ayrı küçük iş; `crm.territory.read` temsilciden kalkmadan önce biter.
 - **MOD-0162 takip FU — Knowledge içerik okumasında köken alanları (K-FU10-9).** Kimlik henüz yok; `verify_module_id`
   ön kontrolüyle (MOD-0162 altında FU) açılacak — burada kimlik yazılmaz. Kural: `GET api/crm/knowledge/contents` ve
   `GET api/crm/knowledge/contents/{contentId}` çağıranı `crm.knowledge.manage` taşımıyorsa yanıttan `CampaignId` ve
@@ -1265,8 +1288,8 @@ kayda yazılmıyor ve FU10 kayda alan eklemez.
 
 - **Sıradaki adım:** CT-APR-02 bağımsız inceleme (yazandan ayrı oturum) → CT-APR-01 onay satırı → `ready-for-dev` sahip
   kararı.
-- **Beste'ye:** K-FU10-1…K-FU10-14 ve K-FU10-16…K-FU10-19 kapalı. K-FU10-15 (DL-3'ün biçimi) CT uygulamasıdır; paket onayıyla kesinleşir. Anahtar rolden kalkmadan önce Planlı Ziyaret formunun saklı yolculuğu silmesi ayrı düzeltmeyle giderilir (§20). §19'daki "paketin doldurduğu boşluklar" yeniden incelemede denetlenir; itiraz bulgu olarak sahip kararına gelir.
-- **İnceleme:** tur 1 (a0666289), tur 2 (5020aa12) ve tur 3 (4ad3996c) KOŞULLU; bulguların kapanışı §19 tablolarında; bu sürüm yeniden inceleme
+- **Beste'ye:** K-FU10-1…K-FU10-14 ve K-FU10-16…K-FU10-19 kapalı. K-FU10-15 (DL-3'ün biçimi) CT uygulamasıdır; paket onayıyla kesinleşir. K-FU10-20 (onay / tercih kartı) açık. Anahtar rolden kalkmadan önce Planlı Ziyaret formunun saklı yolculuğu silmesi ayrı düzeltmeyle giderilir (§20). §19'daki "paketin doldurduğu boşluklar" yeniden incelemede denetlenir; itiraz bulgu olarak sahip kararına gelir.
+- **İnceleme:** tur 1 (a0666289), tur 2 (5020aa12), tur 3 (4ad3996c) ve tur 4 (307540ab) KOŞULLU; bulguların kapanışı §19 tablolarında; bu sürüm yeniden inceleme
   ister.
 - **CT'ye:** MOD-0162 takip paketinin kimliği `verify_module_id` ile (K-FU10-9); backlog satırı §20'deki metin, sahip ve
   tarihle ana dala giden ayrı belge PR'ında (tur 3 F-12); mobil ekibe giden birikmiş notun özet tablosunda 3. satıra (d) ve (e)
@@ -1275,5 +1298,5 @@ kayda yazılmıyor ve FU10 kayda alan eklemez.
 - **Mobil ekibe:** "Mobil notu" bölümü (K-FU10-12 ile üç anahtar, K-FU10-14 ile üç nötr kod), 5. maddedeki teyit sorusu, 6. maddedeki eski kurulum koşulu ve 8. maddedeki yeni dönem ucu.
 - **FU09 sahibine (bilgi):** `The_mobile_planned_visit_contract_only_gains_trailing_fields` FU09'un liste eklemesinde de
   kırılır (§19).
-- **Birleşme sırası:** FU08 → MOD-0162-FU06 → FU09 → FU10 (K-FU10-7; §18). DL-3 ayrı dal, FU09'dan önce çıkması sahip onayına bağlı. FU11 sıradan bağımsız; ikinci birleşen çakışmayı çözer.
+- **Birleşme sırası:** FU08 → MOD-0162-FU06 → FU09 → FU10 (K-FU10-7; §18). DL-3 ayrı dal, FU09'u beklemeden birleşir ve canlıya çıkar (K-FU10-17, sahip kararı). DL-1'in kodu ilk üçü main'de olunca, listeler yenilenmiş paket sürümüyle başlar (§18). FU11 sıradan bağımsız; ikinci birleşen çakışmayı çözer.
 - Bu paket kod, commit, push ya da dağıtım izni değildir.
