@@ -6,6 +6,7 @@ using Diten.CrmService.Application.Features.Commercial.PreOrders.Queries;
 using Diten.CrmService.Application.Features.ContentComposition.Claims;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Entities.Commercial;
+using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Xunit;
@@ -16,7 +17,8 @@ namespace Diten.CrmService.Application.Tests.Commercial.PreOrders;
 /// WP-MOD-0168-FU01-FIX-a — a submission that loses its write leaves no approval round behind (AC-1…AC-5, AC-9), and the rep's
 /// repeated withdrawal of an order the outcome event already took back is answered 200 with its central record (AC-6…AC-8).
 /// The workflow fake answers a repeated start key like MOD-0023 (StartWorkflowInstanceHandler): the same round, open or not;
-/// other candidates under the same key are refused.
+/// other candidates under the same key are refused. Addendum 1 (AC-10…AC-14): the next successful submission closes the rounds
+/// earlier ones left open, the compensation outlives the request, and a stale read decides nothing.
 /// </summary>
 public sealed class PreOrderFu01FixATests : PreOrderTestBase
 {
@@ -303,7 +305,289 @@ public sealed class PreOrderFu01FixATests : PreOrderTestBase
         Assert.Single(W.Links.Store);
     }
 
+    // ── AC-10 (K-1): the next successful submission closes the rounds earlier ones left open ─────────────────────
+
+    [Theory]
+    [InlineData("cancel-forbidden")]
+    [InlineData("write-throws")]
+    [InlineData("start-answer-lost")]
+    public async Task K1_the_next_submission_leaves_exactly_one_open_task_and_the_order_points_at_it(string how)
+    {
+        var draft = await SignedDraft();
+        await LeaveAnOrphan(draft.Id, how);
+        var orphan = Assert.Single(W.Workflow.Tasks);
+        Assert.True(orphan.IsOpen);
+        Edit(draft.Id);
+
+        var sent = Ok(await Submit(draft.Id));
+
+        Assert.Equal(PreOrderStatuses.PendingApproval, sent.Status);
+        var round = W.Stored(draft.Id).Approval!.WorkflowInstanceId!.Value;
+        Assert.NotEqual(orphan.WorkflowInstanceId, round);
+        Assert.Equal(round, Assert.Single(W.Workflow.Tasks, t => t.IsOpen).WorkflowInstanceId);
+        Assert.Equal((orphan.TaskId, PreOrderWorld.Rep.ToString("D"), LostReason, $"commercial.pre-order:{draft.Id:D}:{orphan.WorkflowInstanceId:D}:lost"),
+            W.Workflow.Cancels[^1]);
+        Assert.Single(W.Notifier.Events, e => e.Event == "approval-requested");
+    }
+
+    // ── AC-11 (K-1): the clean-up never changes the answer of the submission ─────────────────────────────────────
+
+    [Theory]
+    [InlineData("forbidden", true)]
+    [InlineData("unavailable", true)]
+    [InlineData("cancel-throws", true)]
+    [InlineData("tasks-unreadable-late", true)]
+    [InlineData("tasks-throw", true)]
+    [InlineData("rounds-unreadable", false)]
+    [InlineData("rounds-throw", false)]
+    public async Task K2_a_round_the_clean_up_cannot_close_is_logged_and_the_submission_is_still_200(string how, bool namesTheOldRound)
+    {
+        var draft = await SignedDraft();
+        await LeaveAnOrphan(draft.Id, "cancel-forbidden");
+        var orphan = Assert.Single(W.Workflow.Tasks);
+        Edit(draft.Id);
+        _log.Warnings.Clear();
+        Break(how);
+
+        var sent = Ok(await Submit(draft.Id));
+
+        Assert.Equal(PreOrderStatuses.PendingApproval, sent.Status);
+        Assert.Single(W.Notifier.Events, e => e.Event == "approval-requested");
+        var warning = Assert.Single(Orphans());
+        Assert.Contains(draft.Id.ToString("D"), warning);
+        Assert.Contains((namesTheOldRound ? orphan.WorkflowInstanceId : sent.Approval!.WorkflowInstanceId!.Value).ToString("D"), warning);
+    }
+
+    // ── AC-12 (K-1): only the rounds the Platform lists after this one ───────────────────────────────────────────
+
+    [Fact]
+    public async Task K3_a_round_newer_than_this_one_is_left_alone()
+    {
+        var draft = await SignedDraft();
+        await LeaveAnOrphan(draft.Id, "cancel-forbidden");
+        var orphan = Assert.Single(W.Workflow.Tasks);
+        Edit(draft.Id);
+        W.Orders.BeforeNextReplace = () => _platform.StartAsync(W.Workflow.Starts[^1] with { IdempotencyKey = "a later send" }, default).GetAwaiter().GetResult();
+        _platform.CancelCalls = 0;
+
+        var sent = Ok(await Submit(draft.Id));
+
+        var newer = W.Workflow.LastInstanceId;
+        Assert.NotEqual(newer, sent.Approval!.WorkflowInstanceId);
+        Assert.Equal(new HashSet<Guid> { newer, sent.Approval!.WorkflowInstanceId!.Value },
+            W.Workflow.Tasks.Where(t => t.IsOpen).Select(t => t.WorkflowInstanceId).ToHashSet());
+        Assert.Equal((1, orphan.TaskId), (_platform.CancelCalls, W.Workflow.Cancels[^1].TaskId));
+    }
+
+    [Fact]
+    public async Task K4_nothing_is_cancelled_when_the_list_does_not_have_this_round()
+    {
+        var draft = await SignedDraft();
+        await LeaveAnOrphan(draft.Id, "cancel-forbidden");
+        Edit(draft.Id);
+        _log.Warnings.Clear();
+        (_platform.CancelCalls, _platform.HidesTheLatestRound) = (0, true);
+
+        var sent = Ok(await Submit(draft.Id));
+
+        Assert.Equal(0, _platform.CancelCalls);
+        Assert.Equal(2, W.Workflow.Tasks.Count(t => t.IsOpen));
+        Assert.Contains(sent.Approval!.WorkflowInstanceId!.Value.ToString("D"), Assert.Single(Orphans()));
+    }
+
+    // ── AC-13 (K-2): the compensation does not depend on the request ─────────────────────────────────────────────
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task T1_a_request_cancelled_around_the_write_still_removes_the_link_and_cancels_the_round(bool duringTheWrite)
+    {
+        var draft = await SignedDraft();
+        using var request = new CancellationTokenSource();
+        var aborted = new OperationCanceledException(request.Token);
+        W.Orders.BeforeNextReplace = () =>
+        {
+            if (!duringTheWrite)
+            {
+                Edit(draft.Id);
+            }
+
+            request.Cancel();
+            if (duringTheWrite)
+            {
+                throw aborted;
+            }
+        };
+
+        if (duringTheWrite)
+        {
+            Assert.Same(aborted, await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Submit(draft.Id, request.Token)));
+        }
+        else
+        {
+            Assert.Equal((409, PreOrderErrors.Stale), Refusal(await Submit(draft.Id, request.Token)));
+        }
+
+        Assert.Empty(W.Links.Store);
+        Assert.False(Assert.Single(W.Workflow.Tasks).IsOpen);
+        Assert.Equal(LostReason, Assert.Single(W.Workflow.Cancels).Reason);
+        Assert.Empty(Orphans());
+        Assert.Equal(PreOrderStatuses.Draft, W.Stored(draft.Id).Status);
+    }
+
+    [Fact]
+    public async Task T2_a_write_that_was_stored_but_threw_keeps_its_link_and_its_round()
+    {
+        var draft = await SignedDraft();
+        var failure = new TimeoutException("the answer of the store was lost");
+        W.Orders.AfterNextReplace = () => throw failure;
+
+        Assert.Same(failure, await Assert.ThrowsAsync<TimeoutException>(() => Submit(draft.Id)));
+
+        AssertOneOpenRound(draft.Id, W.Workflow.LastInstanceId);
+        Assert.Single(W.Links.Store);
+    }
+
+    [Fact]
+    public async Task T3_a_write_that_threw_and_cannot_be_checked_leaves_the_round_and_is_logged()
+    {
+        var draft = await SignedDraft();
+        var failure = new TimeoutException("the answer of the store was lost");
+        W.Orders.AfterNextReplace = () =>
+        {
+            W.Orders.NextReadFails = new TimeoutException("the store did not answer");
+            throw failure;
+        };
+
+        Assert.Same(failure, await Assert.ThrowsAsync<TimeoutException>(() => Submit(draft.Id)));
+
+        Assert.Equal(0, _platform.CancelCalls);
+        Assert.True(Assert.Single(W.Workflow.Tasks).IsOpen);
+        Assert.Single(W.Links.Store);                                                 // the order may point at this submission
+        AssertOrphanLogged(draft.Id);
+    }
+
+    [Fact]
+    public async Task T4_a_link_that_cannot_be_removed_does_not_stop_the_cancellation()
+    {
+        var draft = await SignedDraft();
+        W.Links.DeleteFails = new TimeoutException("the store did not answer");
+        W.Orders.BeforeNextReplace = () => Edit(draft.Id);
+
+        Assert.Equal((409, PreOrderErrors.Stale), Refusal(await Submit(draft.Id)));
+
+        Assert.False(Assert.Single(W.Workflow.Tasks).IsOpen);
+        Assert.Contains(_log.Warnings, m => m.Contains("pre_order.submit.link_left", StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task T5_a_platform_that_hangs_holds_the_request_five_seconds_at_most(bool cleanUp)
+    {
+        var draft = await SignedDraft();
+        if (cleanUp)
+        {
+            await LeaveAnOrphan(draft.Id, "cancel-forbidden");
+            Edit(draft.Id);
+            _log.Warnings.Clear();
+        }
+        else
+        {
+            W.Orders.BeforeNextReplace = () => Edit(draft.Id);
+        }
+
+        _platform.CancelHangs = true;
+
+        var answer = await Submit(draft.Id).WaitAsync(TimeSpan.FromSeconds(30));
+
+        Assert.Equal(cleanUp ? 200 : 409, answer.StatusCode);
+        Assert.Single(Orphans());
+    }
+
+    [Fact]
+    public async Task T6_a_request_cancelled_right_after_a_stored_write_still_closes_the_earlier_round()
+    {
+        var draft = await SignedDraft();
+        await LeaveAnOrphan(draft.Id, "cancel-forbidden");
+        Edit(draft.Id);
+        _log.Warnings.Clear();
+        using var request = new CancellationTokenSource();
+        W.Orders.AfterNextReplace = request.Cancel;
+
+        var sent = Ok(await Submit(draft.Id, request.Token));
+
+        Assert.Equal(sent.Approval!.WorkflowInstanceId, Assert.Single(W.Workflow.Tasks, t => t.IsOpen).WorkflowInstanceId);
+        Assert.Empty(Orphans());
+    }
+
+    // ── AC-14 (K-3): a stale read decides nothing ────────────────────────────────────────────────────────────────
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task V1_an_order_read_back_at_the_old_version_leaves_the_round_alone(bool twinWon)
+    {
+        var draft = await SignedDraft();
+        var old = W.Stored(draft.Id);
+        W.Orders.BeforeNextReplace = () =>
+        {
+            if (twinWon)
+            {
+                Ok(Submit(draft.Id).GetAwaiter().GetResult());
+            }
+            else
+            {
+                Edit(draft.Id);
+            }
+
+            W.Orders.NextReadIsStale = old;
+        };
+
+        Assert.Equal((409, PreOrderErrors.Stale), Refusal(await Submit(draft.Id)));
+
+        Assert.Equal(0, _platform.CancelCalls);
+        Assert.True(Assert.Single(W.Workflow.Tasks).IsOpen);
+        AssertOrphanLogged(draft.Id);
+        Assert.Contains("order_stale", Assert.Single(Orphans()));
+    }
+
     // ── helpers ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+    private Task<Response<PreOrderDto>> Submit(Guid id, CancellationToken request)
+    {
+        W.As(PreOrderWorld.Rep);
+        return W.Get<IMediator>().Send(new SubmitPreOrderCommand(id, new PreOrderVersionInput()), request);
+    }
+
+    /// <summary>The three ways the review found a submission leaves an open round no order points at; afterwards the Platform is well again.</summary>
+    private async Task LeaveAnOrphan(Guid id, string how)
+    {
+        switch (how)
+        {
+            case "cancel-forbidden":
+                W.Orders.BeforeNextReplace = () => Edit(id);
+                W.Workflow.CancelOutcome = ClaimWorkflowCallOutcome.Forbidden;
+                Assert.Equal(409, (await Submit(id)).StatusCode);
+                W.Workflow.CancelOutcome = ClaimWorkflowCallOutcome.Ok;
+                break;
+            case "write-throws":
+                W.Orders.BeforeNextReplace = () =>
+                {
+                    W.Orders.NextReadFails = new TimeoutException("the store did not answer");
+                    throw new TimeoutException("the CRM write failed");
+                };
+                await Assert.ThrowsAsync<TimeoutException>(() => Submit(id));
+                break;
+            case "start-answer-lost":
+                _platform.NextStartAnswerIsLost = true;
+                Assert.Equal((503, PreOrderErrors.WorkflowUnavailable), Refusal(await Submit(id)));
+                break;
+            default: throw new ArgumentOutOfRangeException(nameof(how), how, null);
+        }
+
+        Assert.Equal(PreOrderStatuses.Draft, W.Stored(id).Status);
+    }
 
     private async Task<PreOrderDto> SignedDraft()
     {
@@ -331,6 +615,9 @@ public sealed class PreOrderFu01FixATests : PreOrderTestBase
             case "cancel-times-out": _platform.CancelFails = new TaskCanceledException("the call timed out"); break;
             case "tasks-unreadable": W.Workflow.Unreachable = true; break;
             case "tasks-throw": _platform.ReadFails = new HttpRequestException("platform down"); break;
+            case "tasks-unreadable-late": _platform.TasksUnreadable = true; break;
+            case "rounds-unreadable": W.Workflow.Unreachable = true; break;
+            case "rounds-throw": W.Workflow.Throws = true; break;
             case "task-not-listed": W.Workflow.Tasks.Clear(); break;
             default: throw new ArgumentOutOfRangeException(nameof(how), how, null);
         }
@@ -394,7 +681,15 @@ public sealed class PreOrderFu01FixATests : PreOrderTestBase
         public Exception? ReadFails { get; set; }
         public int Replays { get; private set; }
         public int Reads { get; private set; }
-        public int CancelCalls { get; private set; }
+        public int CancelCalls { get; set; }
+        public bool TasksUnreadable { get; set; }
+        public bool CancelHangs { get; set; }
+
+        /// <summary>The next start opens its round, its answer never arrives (503).</summary>
+        public bool NextStartAnswerIsLost { get; set; }
+
+        /// <summary>The list of an order's rounds misses the one started last.</summary>
+        public bool HidesTheLatestRound { get; set; }
 
         public async Task<ClaimWorkflowStartResult> StartAsync(ClaimWorkflowStartRequest request, CancellationToken ct)
         {
@@ -413,21 +708,44 @@ public sealed class PreOrderFu01FixATests : PreOrderTestBase
                 _rounds[request.IdempotencyKey] = (instance, candidates);
             }
 
+            if (NextStartAnswerIsLost)
+            {
+                NextStartAnswerIsLost = false;
+                return new ClaimWorkflowStartResult(ClaimWorkflowCallOutcome.Unavailable, null, "TaskCanceledException");
+            }
+
             return started;
         }
 
-        public Task<IReadOnlyDictionary<string, IReadOnlyList<ClaimWorkflowInstanceState>>?> GetInstancesByObjectsAsync(string objectType,
-            IReadOnlyList<string> objectIds, CancellationToken ct) => Fake.GetInstancesByObjectsAsync(objectType, objectIds, ct);
+        /// <summary>Newest first, like GetWorkflowInstancesByObjectsHandler (the shared fake answers in the order of the starts).</summary>
+        public async Task<IReadOnlyDictionary<string, IReadOnlyList<ClaimWorkflowInstanceState>>?> GetInstancesByObjectsAsync(string objectType,
+            IReadOnlyList<string> objectIds, CancellationToken ct)
+        {
+            ct.ThrowIfCancellationRequested();
+            return (await Fake.GetInstancesByObjectsAsync(objectType, objectIds, ct))?.ToDictionary(o => o.Key,
+                o => (IReadOnlyList<ClaimWorkflowInstanceState>)o.Value.Reverse()
+                    .Where(i => !HidesTheLatestRound || i.WorkflowInstanceId != Fake.LastInstanceId).ToList(),
+                StringComparer.OrdinalIgnoreCase);
+        }
 
         public Task<IReadOnlyList<ClaimWorkflowTaskState>?> GetTasksAsync(IReadOnlyCollection<Guid> ids, CancellationToken ct)
         {
             Reads++;
-            return ReadFails is { } failure ? throw failure : Fake.GetTasksAsync(ids, ct);
+            ct.ThrowIfCancellationRequested();
+            return ReadFails is { } failure ? throw failure
+                : TasksUnreadable ? Task.FromResult<IReadOnlyList<ClaimWorkflowTaskState>?>(null)
+                : Fake.GetTasksAsync(ids, ct);
         }
 
         public async Task<ClaimWorkflowCallOutcome> CancelTaskAsync(Guid taskId, string actorId, string reasonCode, string idempotencyKey, CancellationToken ct)
         {
             CancelCalls++;
+            ct.ThrowIfCancellationRequested();
+            if (CancelHangs)
+            {
+                await Task.Delay(Timeout.InfiniteTimeSpan, ct);
+            }
+
             if (CancelFails is { } failure)
             {
                 throw failure;

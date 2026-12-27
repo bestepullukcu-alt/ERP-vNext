@@ -27,6 +27,9 @@ public sealed class PreOrderApprovalService
     /// <see cref="WithdrawnReason"/>: its outcome must not read as a withdrawal.</summary>
     public const string SubmissionLostReason = PreOrderApprovalDefaults.ReasonPrefix + "_SUBMISSION_LOST";
 
+    /// <summary>FIX-a addendum 1 (K-2) — all a submission may spend on its compensation or its clean-up, whatever became of the request.</summary>
+    private static readonly TimeSpan CompensationBudget = TimeSpan.FromSeconds(5);
+
     // who wrote the "withdrawn" event: the rep's command, or the outcome of the cancellation (event / reconcile-on-read)
     private const string WithdrawnSource = "source";
     private const string WithdrawnByCommand = "command";
@@ -80,7 +83,8 @@ public sealed class PreOrderApprovalService
     /// <summary>
     /// The approval round of a submission whose approvers ARE resolved: MOD-0023 first (nothing written when it refuses),
     /// then the link (inert until the order points at its submission), then the order (the link is removed again when the
-    /// order write loses — the compensation of the two-root write, §8). The e-mail event goes last (K-N8).
+    /// order write loses — the compensation of the two-root write, §8). The e-mail event goes after the writes (K-N8); the rounds
+    /// earlier submissions left open are closed last, so that a slow Platform never holds the e-mail back.
     /// <para>The start key carries the version the submission was read at (WP-MOD-0168-FU01-FIX-a): two sends of one version
     /// share a round, a send of a later version never gets the closed round of a lost one back.</para>
     /// </summary>
@@ -128,32 +132,128 @@ public sealed class PreOrderApprovalService
         {
             PreOrderStateMachine.TryApply(order, PreOrderStateMachine.Actions.RequestApproval, PreOrderEventTypes.ApprovalRequested, _c.CallerText, now, payload);
         }
-        if (!await _c.SaveAsync(order, expectedVersion, ct))
+        bool saved;
+        try
         {
-            await _links.DeleteAsync(order.TenantId, link.Id, ct);
+            saved = await _c.SaveAsync(order, expectedVersion, ct);
+        }
+        catch
+        {
+            await CompensateAsync(order, link.Id, instanceId, expectedVersion, writeThrew: true);
+            throw;
+        }
+
+        if (!saved)
+        {
             _logger.LogWarning("pre_order.submit.lost_race PreOrderId={Id} WorkflowInstanceId={Instance}", order.Id, instanceId);
-            await CancelLostRoundAsync(order, instanceId, ct);
+            await CompensateAsync(order, link.Id, instanceId, expectedVersion, writeThrew: false);
             return PreOrderResults.Stale<PreOrderDto>();
         }
 
-        await _notifier.ApprovalRequestedAsync(order, token, link.ExpiresAt, ct);
+        try
+        {
+            await _notifier.ApprovalRequestedAsync(order, token, link.ExpiresAt, ct);
+        }
+        finally
+        {
+            await CloseEarlierRoundsAsync(order, instanceId);
+        }
+
         return null;
     }
 
     /// <summary>
-    /// WP-MOD-0168-FU01-FIX-a — the round of a submission whose order write lost: nobody's order points at it, so its open task is
-    /// cancelled. It is left alone when the stored order carries this very round (a twin send of the same version won) and when
-    /// the order cannot be read. Best effort: the answer of the submission never depends on it, a round left open is logged.
+    /// WP-MOD-0168-FU01-FIX-a — the submission's order write lost or threw: its link is removed and its round cancelled. The round
+    /// is left alone when the stored order carries it (a twin send of the same version won, or the write that threw was stored
+    /// after all — then the link stays too) and when the order cannot be read, or reads back no newer than the version the
+    /// write lost against (K-3: a stale read decides nothing). Runs on its own time, not on the request's (K-2). Best effort:
+    /// never throws, the answer of the submission never depends on it.
     /// </summary>
-    private async Task CancelLostRoundAsync(PreOrder order, Guid instanceId, CancellationToken ct)
+    private async Task CompensateAsync(PreOrder order, Guid linkId, Guid instanceId, int expectedVersion, bool writeThrew)
+    {
+        using var budget = new CancellationTokenSource(CompensationBudget);
+        var ct = budget.Token;
+        if (!writeThrew)
+        {
+            await RemoveLinkAsync(order, linkId, ct); // surely not stored: the link is nobody's
+        }
+
+        await OrLogOrphanAsync(order, instanceId, async () =>
+        {
+            var stored = await _c.Orders.GetByIdAsync(order.TenantId, order.Id, ct);
+            if (stored?.Approval?.WorkflowInstanceId == instanceId)
+            {
+                return null;
+            }
+
+            if (writeThrew)
+            {
+                await RemoveLinkAsync(order, linkId, ct);
+            }
+
+            if (stored is null)
+            {
+                return "order_not_found";
+            }
+
+            if (!writeThrew && stored.Version <= expectedVersion)
+            {
+                return "order_stale";
+            }
+
+            return await CancelOpenTaskAsync(order, instanceId, await _workflow.GetTasksAsync([instanceId], ct), ct);
+        });
+    }
+
+    /// <summary>
+    /// K-1 — the order now waits on <paramref name="instanceId"/>: the open task of every round the Platform lists AFTER it (newest
+    /// first, so: started before it) is a leftover of a submission that never reached the order. A newer round is never touched,
+    /// and nothing is when the list does not have this round. Only after the order write: before it, the round of a twin that
+    /// has not written yet could be closed. Best effort, on its own time.
+    /// </summary>
+    private async Task CloseEarlierRoundsAsync(PreOrder order, Guid instanceId)
+    {
+        using var budget = new CancellationTokenSource(CompensationBudget);
+        var ct = budget.Token;
+        IReadOnlyList<Guid> earlier = [];
+        await OrLogOrphanAsync(order, instanceId, async () =>
+        {
+            var objectId = order.Id.ToString("D");
+            if (await _workflow.GetInstancesByObjectsAsync(PreOrderApprovalDefaults.ObjectType, [objectId], ct) is not { } byObject
+                || !byObject.TryGetValue(objectId, out var rounds))
+            {
+                return "rounds_unreadable";
+            }
+
+            var newestFirst = rounds.Select(r => r.WorkflowInstanceId).ToList();
+            var current = newestFirst.IndexOf(instanceId);
+            if (current < 0)
+            {
+                return "round_not_listed";
+            }
+
+            earlier = newestFirst.Skip(current + 1).ToList();
+            return null;
+        });
+
+        IReadOnlyList<ClaimWorkflowTaskState>? tasks = null;
+        foreach (var round in earlier)
+        {
+            await OrLogOrphanAsync(order, round, async () =>
+                await CancelOpenTaskAsync(order, round, tasks ??= await _workflow.GetTasksAsync(earlier, ct), ct));
+        }
+    }
+
+    /// <summary>Runs a best-effort step on a round; a round that may still be open (a reason, or an exception) is logged.</summary>
+    private async Task OrLogOrphanAsync(PreOrder order, Guid instanceId, Func<Task<string?>> step)
     {
         string? leftOpen;
         Exception? failure = null;
         try
         {
-            leftOpen = await TryCancelLostRoundAsync(order, instanceId, ct);
+            leftOpen = await step();
         }
-        catch (Exception ex) when (!ct.IsCancellationRequested) // a timed-out call is a failure of the call, not of the request
+        catch (Exception ex)
         {
             (leftOpen, failure) = (ex.GetType().Name, ex);
         }
@@ -164,20 +264,22 @@ public sealed class PreOrderApprovalService
         }
     }
 
-    /// <summary>Null = no orphan is left; else why the round may still be open.</summary>
-    private async Task<string?> TryCancelLostRoundAsync(PreOrder order, Guid instanceId, CancellationToken ct)
+    private async Task RemoveLinkAsync(PreOrder order, Guid linkId, CancellationToken ct)
     {
-        if (await _c.Orders.GetByIdAsync(order.TenantId, order.Id, ct) is not { } stored)
+        try
         {
-            return "order_not_found";
+            await _links.DeleteAsync(order.TenantId, linkId, ct);
         }
-
-        if (stored.Approval?.WorkflowInstanceId == instanceId)
+        catch (Exception ex) // inert: the order does not point at its submission, and its token was never sent
         {
-            return null;
+            _logger.LogWarning(ex, "pre_order.submit.link_left PreOrderId={Id} LinkId={Link}", order.Id, linkId);
         }
+    }
 
-        if (await _workflow.GetTasksAsync([instanceId], ct) is not { } all)
+    /// <summary>Null = the round has no open task (any more); else why it may still be open.</summary>
+    private async Task<string?> CancelOpenTaskAsync(PreOrder order, Guid instanceId, IReadOnlyList<ClaimWorkflowTaskState>? all, CancellationToken ct)
+    {
+        if (all is null)
         {
             return "tasks_unreadable";
         }
@@ -185,7 +287,7 @@ public sealed class PreOrderApprovalService
         var tasks = all.Where(t => t.WorkflowInstanceId == instanceId).ToList();
         if (tasks.FirstOrDefault(t => t.IsOpen) is not { } open)
         {
-            return tasks.Count == 0 ? "task_not_found" : null; // already closed (a twin that lost too)
+            return tasks.Count == 0 ? "task_not_found" : null; // already closed (a twin that lost too, or a finished round)
         }
 
         var outcome = await _workflow.CancelTaskAsync(open.TaskId, _c.CallerText!, SubmissionLostReason,
