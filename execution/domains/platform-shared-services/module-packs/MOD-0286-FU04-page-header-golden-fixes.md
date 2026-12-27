@@ -18,8 +18,9 @@ slice: "İki dilim. DL-1: ortak sayfa başlığı parçası (`Views/Shared/Compo
 
 # MOD-0286-FU04 - Shared Page Header and Golden Reference Fixes (ortak sayfa başlığı ve Golden düzeltmeleri)
 
-> **Taslak, rev 02.2, 2026-12-27. Onaylı değil; sahip kararları bekleniyor (O-1, O-2, O-4…O-9).** Yazar: module-pack-author · model
-> Opus 5.5 · effort high. rev 02.2, rev 02.1'in (`179d0e60`) dar bağımsız kontrol kaydındaki üç DÜŞÜK bulguyu kapatır
+> **Taslak, rev 02.3, 2026-12-27. Onaylı değil; sahip kararları bekleniyor (O-1, O-2, O-4…O-9).** Yazar: module-pack-author · model
+> Opus 5.5 · effort high. rev 02.3, satır menüsü sayımlarını yeniden ölçer ve kesin / kestirim ayrımıyla yazar; `Platform/Tenants/index.js:664`'ü
+> paket içi tutarsızlıktan çıkarır ("Değişiklik notu (rev 02.3)"; ölçüm `9bc77e222`'de, kodu `1a4a09d44` ile aynı). rev 02.2, rev 02.1'in (`179d0e60`) dar bağımsız kontrol kaydındaki üç DÜŞÜK bulguyu kapatır
 > (`docs/records/reviews/MOD-0286-FU04/2026-12-27-179d0e60.md`, UYGUN) ve CT · Destek'in 2026-12-27 tarihli kararlarını (O-3 kapandı,
 > O-9 CT önerisi, O-10 kapısı) işler; kapanışlar "Değişiklik notu (rev 02.2)" tablosunda. rev 02.1, rev 02'nin (`c616872d`) kontrol
 > kaydındaki altı bulguyu kapatmıştı ("Değişiklik notu (rev 02.1)"); rev 02, rev 01'in (`ebc94c2a`) on iki bulgusunu ("Değişiklik notu
@@ -43,6 +44,17 @@ slice: "İki dilim. DL-1: ortak sayfa başlığı parçası (`Views/Shared/Compo
 > Tutarlılık: dört modülün ortak parça listesi `docs/roadmap/plans/four-modules-shared-parts.md` sayfa başlığının yerini
 > `Components/PageHeader/_PageHeader.cshtml`, yazanını MOD-0286-FU04 olarak planlar (`e5fbd4c3d:…:18`, `:40`; aynı dosya
 > `chore/ct/mg-ct-03` ucunda `21c74fab5:…:18`, `:21`, `:22`, `:46`). Dosya main'de yok (`git merge-base --is-ancestor e5fbd4c3d origin/main` -> değil).
+
+## Değişiklik notu (rev 02.3)
+
+| Madde | Kapanış (rev 02.3) |
+|---|---|
+| Satır menüsü sayımları | Yeniden ölçüldü, her sayı yöntemi ve kesin / kestirim ayrımıyla: taban 187 çağrı / 182 dosya (kesin); kırmızı işlemi olan 103 çağrı / 102 dosya = 32 kodda yazılı (kesin) + 71 çalışırken kurulan (kestirim); en az bir durumda çizgi alabilen 24 kesin (18 kodda yazılı + 6 elle okunan çalışırken kurulan) + 55 kestirim, toplam yaklaşık 79 (eski 74). "Kesin" gerçek veride o durumun olduğu anlamına gelmez (ölçülmedi) (Owned Objects 2, Implementation Notes 1, risk tablosu, O-2, X-4) |
+| `Platform/Tenants/index.js:664` (paket içi tutarsızlık) | "Kırmızı ortada, çizgi yok" sınıfından çıktı; durumuna göre: askıdaki kiracıda çizgi yok, kurulum aşamasındaki ve kapatılmış kiracıda çizgi var. Kodda yazılı etkilenen 17 -> 18; ortadaki kırmızı 3 -> 2 (Owned Objects 2, AC-11, T-A9) |
+| İki Warehouse çağrısı | `Warehouse/OutboundShipments/index.js:98` ve `Warehouse/PutawayTasks/index.js:162` kırmızı sayıldı (`state.dangerous ? 'text-danger' : ''`); rev 02.2 bunları "kodda kırmızı yok" sayıyordu. `Warehouse/PickTasks/index.js:166` kırmızısız kaldı (Owned Objects 2) |
+| Atlanmış iki dinamik çağrı | `MasterDataManagement/Items/index.js:179` ve `DocumentManagement/ControlledDocuments/index.js:810` kırmızı ve en az bir durumda çizgi alabilen kestirime girdi (Owned Objects 2) |
+| "71 çağrının 22'si" | Yeniden üretildi; CT'nin bu yöntemi kullandığı kanıtlanamaz; yöntem ve paket kuralıyla farkı yazıldı (Implementation Notes 1) |
+| Ölçüm betikleri | Paket betik adı ya da yeri taşımaz, yalnız yöntemi tarif eder (Owned Objects 2, Implementation Notes "Ölçüm yöntemi") |
 
 ## Değişiklik notu (rev 02.2)
 
@@ -234,47 +246,87 @@ değiştirilmez: kural öğeleri taşımaz, yalnız çizer. `buttonClass` yalnı
 belirlemez; `Platform/Tenants/details.js:1016` menü öğesine `buttonClass: 'text-danger'` verir, menüde kırmızı değildir ve kural onu
 tehlikeli saymaz.
 
-**Ölçülen etki** (ölçüm betiği `ra_scan.py`, `ra_dyn.py`, oturum karalaması; depoya yazılmadı): `DitenDataTable.renderActions(` çağrısı
-187 (3 yorum satırı hariç), 182 dosya, hepsi `wwwroot/assets/js/**`, görünümlerde 0.
+**Ölçülen etki (rev 02.3 yeniden ölçümü).** Yöntem: `git grep` ile bulunan her `DitenDataTable.renderActions(` çağrısı, yorum,
+dize, şablon ve düzenli ifade değişmezlerini ayırt eden bir JS sözcük çözümleyicisiyle okundu (salt okunur Python, depoya yazılmadı).
+İlk argüman dizi değişmeziyse ve öğeleri değişmez nesneyse çağrı "kodda yazılı" sayılır; değişkenden, `push` / `splice` ile, `.map` ile
+ya da kurallar dosyasından yaymayla (`...rules.menu(...)`) kuruluyorsa "çalışırken kurulan" sayılır. Her öğenin görünürlüğü (koşulsuz /
+koşullu) ve kırmızılığı (evet / koşula bağlı / hayır) çıkarıldı; görünürlük ve kırmızılık birleşimleri sayılıp paket kuralı (aşağıda)
+her birinde uygulandı. Çözümleyicinin kapatamadığı ya da öğelerini yaymayla alan çağrılar (`MasterDataManagement/Items/index.js:179`,
+`DocumentManagement/ControlledDocuments/index.js:810`, `MasterDataManagement/Lskus/index.js:526`, `Organization/FieldDefinitions/index.js:597`,
+`Platform/Tenants/details.js:1359`, `Procurement/InvoiceMatch/index.js:273`, iki Warehouse çağrısı ve `Warehouse/PickTasks/index.js:166`)
+elle okundu.
 
-| Çağrı türü | Sayı | Kurala göre |
-|---|---|---|
-| Dizi kodda yazılı (`[...]` doğrudan) | 78 (satır bazında; 77'si ayrıştırıldı) | Ayrıştırılan 77: 17 çağrıda kırmızı en altta ve üstünde menü öğesi var -> en az bir durumda çizgi gelir; 3'te kırmızı ortada -> çizgi yok; 7'de menü tek kırmızı öğe -> çizgi yok; 5'te kırmızı birincil düğme -> menüde değil; 45'te kodda kırmızı yok. Ayrıştırılamayan 1: `TimeEntry/Approvals/index.js:150` (tek öğe quickView, kırmızı yok; sonuca etkisi yok) |
-| Dizi çalışırken kurulur (`push`, değişken) | 109 | Sezgisel (çağrıdan önceki 60 satır): 57'de son öğe kırmızı ve en az 3 işlem; 10'da 2 işlem; 39'da kırmızı yok; 1 yanlış pozitif (`Tenants/details.js:1023`, kırmızılık `buttonClass`'ta); 2 çözülemedi (`MasterDataManagement/Lskus/index.js:526`, `Platform/Tenants/details.js:1359`). Gerçek sonuç görünürlük bayraklarına bağlı |
+**Kesin ve kestirim.** "Kesin": kod, kuralın çizgi koyduğu durumu mümkün kılıyor (dizi ve görünürlük koşulları okunarak); gerçek
+veride o durumun olup olmadığı (o durumda bir kayıt, o izne sahip bir kullanıcı) ölçülmedi. "Kestirim": menü öğeleri çalışırken,
+sunucu yanıtından ya da kurallar dosyasından geldiği için kod okunarak tek tek kesinleştirilmemiş sayı.
 
-**77 / 78 farkı (rev 02 ölçümü).** Satır bazında `renderActions(` sonrası ilk karakteri `[` olan çağrı 78'dir. rev 01'in ayrıştırıcısı
-(`ra_scan.py`) bunlardan birini kapatamadı: `TimeEntry/Approvals/index.js:150` dizisindeki `.replace(/'/g, '&#39;')` düzenli ifadesindeki
-tırnak, dize taramasını bozar; çağrı "çözülemedi" diye dinamik sütuna (110) yazıldı. Doğru dağılım 78 + 109 = 187. Çağrı tek öğelidir,
-sayılar ve sonuç değişmez.
+Taban (kesin): `DitenDataTable.renderActions(` çağrısı 187 (3 yorum satırı hariç), 182 dosya, hepsi `wwwroot/assets/js/**`, görünümlerde 0.
 
-**Yaymalı ve yardımcı işlevli doğrudan diziler (rev 02 ölçümü, `ra_nonlit.py`, oturum karalaması).** "Kodda yazılı" dizilerin bir kısmı
-öğelerini koşula bağlı yayma (`...(koşul ? [{…}] : [])`) ya da yardımcı işlevle kurar; sınıflama öğe metnine bakar, çalışma zamanına değil:
+| Çağrı türü | Çağrı | Kırmızı işlemi olan | Paket kuralıyla en az bir durumda çizgi alabilen |
+|---|---|---|---|
+| Dizi kodda yazılı | 76 (74 dosya) | 32 (kesin) | 18 (kesin) |
+| Dizi çalışırken kurulur | 111 (109 dosya) | 71 (kestirim) | 6 kesin (elle okunarak) + 55 kestirim |
+| Toplam | 187 (182 dosya) | 103 çağrı / 102 dosya (32 kesin + 71 kestirim) | 24 kesin (alt sınır) + 55 kestirim = yaklaşık 79 (79 dosya) |
 
-- 17'nin ikisinde kırmızı öğe yaymalıdır ve yalnız koşul doğruysa gelir: `Platform/WorkingCalendars/index.js:583`,
-  `WorkingCalendar/Overrides/index.js:613` (arşivlenmemiş takvim). 17'nin dördünde kırmızı öğe ya da üstündeki öğe `visible:` taşır
-  (`Platform/SubscriptionFeatures/index.js:344`, `Platform/Tenants/details.js:2105`, `Warehouse/CycleCounts/index.js:312`,
-  `Warehouse/WarehouseLocationRoles/index.js:210`). Bu yüzden 17 "kesin alt sınır" değil, **en az bir durumda çizgi alabilen 17 çağrıdır**.
-- "Kodda kırmızı yok" diye sayılan 45'in sekizinde öğeler yaymayla ya da yardımcı işlevle kurulur ve kırmızılık o işlevde belirlenebilir
-  (ölçülmedi): `CRM/TerritoryManagement/hierarchy.js:431`, `MasterDataManagement/ProductLegalEntityScopes/index.js:220`,
-  `Platform/Workflow/index.js:671` (`gateAction`), `Platform/Workflow/tasks.js:551` (`taskAction`), `Warehouse/OutboundShipments/index.js:98`,
-  `Warehouse/PickTasks/index.js:166`, `Warehouse/PutawayTasks/index.js:162`, `pages/management-governance/process-modeling/index.js:153`.
+**Kodda yazılı 76 çağrının kırmızılı 32'si (kesin).** 18 çağrıda kırmızı en az bir durumda en alta düşer ve üstünde menü öğesi kalır
+-> o durumda çizgi gelir; 2'sinde kırmızı her görünür dizide ortadadır -> çizgi yok (aşağıda); 7'sinde menü tek kırmızı öğedir -> çizgi
+yok; 5'inde kırmızı yalnız birincil düğmededir -> menüde değil. Kırmızısız 44 çağrı çizgi almaz. Kodda yazılı 18 çağrı:
+`CRM/Accounts/index.js:774`, `CRM/Contacts/index.js:830`, `DevEnablement/GoldenReferenceCompact/index.js:151`,
+`DevEnablement/GoldenReferenceSlim/index.js:218`, `Platform/NotificationSettings/index.js:478`, `Platform/SubscriptionFeatures/index.js:344`,
+`Platform/Tenants/details.js:2105`, `Platform/Tenants/index.js:664`, `Platform/WorkingCalendars/index.js:583`, `Procurement/Suppliers/index.js:528`,
+`Tasks/ChecklistTemplates/index.js:514`, `Tasks/FieldDefinitions/index.js:608`, `Tasks/RecurrenceRules/index.js:555`,
+`Tasks/Templates/index.js:617`, `TimeEntry/Categories/index.js:185`, `Warehouse/CycleCounts/index.js:312`,
+`Warehouse/WarehouseLocationRoles/index.js:210`, `WorkingCalendar/Overrides/index.js:613`.
 
-En az bir durumda çizgi alabilen 17 çağrı, sezgisel üst tahmin yaklaşık 74 / 187 (17 + 57; yaymalı sekiz çağrı bu tahmine girmez). CT
-ölçümü "71 çağrının 22'si" bu yöntemle yeniden üretilemedi (Implementation Notes). Kodda yazılı 17 çağrının dosyaları: `CRM/Accounts/index.js:774`, `CRM/Contacts/index.js:830`,
-`DevEnablement/GoldenReferenceCompact/index.js:151`, `DevEnablement/GoldenReferenceSlim/index.js:218`,
-`Platform/NotificationSettings/index.js:478`, `Platform/SubscriptionFeatures/index.js:344`, `Platform/Tenants/details.js:2105`,
-`Platform/WorkingCalendars/index.js:583`, `Procurement/Suppliers/index.js:528`, `Tasks/ChecklistTemplates/index.js:514`,
-`Tasks/FieldDefinitions/index.js:608`, `Tasks/RecurrenceRules/index.js:555`, `Tasks/Templates/index.js:617`,
-`TimeEntry/Categories/index.js:185`, `Warehouse/CycleCounts/index.js:312`, `Warehouse/WarehouseLocationRoles/index.js:210`,
-`WorkingCalendar/Overrides/index.js:613`.
+18'in 10'unda çizgi her satırda gelir; 8'inde yalnız bazı durumlarda: iki çağrıda kırmızı öğe yaymalıdır ve yalnız koşul doğruysa gelir
+(`Platform/WorkingCalendars/index.js:583`, `WorkingCalendar/Overrides/index.js:613`: arşivlenmemiş takvim); dördünde kırmızı öğe ya da
+üstündeki öğe `visible:` taşır (`Platform/SubscriptionFeatures/index.js:344`, `Platform/Tenants/details.js:2105`,
+`Warehouse/CycleCounts/index.js:312`, `Warehouse/WarehouseLocationRoles/index.js:210`); `TimeEntry/Categories/index.js:185`'te kırmızılık
+koşula bağlıdır (`className: full.isActive ? 'text-danger' : 'text-success'`, yalnız etkin kategoride kırmızı); `Platform/Tenants/index.js:664`
+kiracı durumuna bağlıdır (aşağıda).
 
-**Kırmızı ortada, dokunulmaz, testle kanıtlanır:** `ESignature/requests.js:85-89` (sign birincil, reject kırmızı, openRecord; sign
-görünmezse reject birincil olur, menüde kırmızı kalmaz); `Inventory/Locations/index.js:128-137` (archive kırmızı, ardından locationHistory
-görünürlük koşulsuz; activate ile deactivate birbirini dışlar, `Inactive` / `Active`); `Platform/Tenants/index.js:664-702` (delete
-kırmızı, ardından suspend / reactivate). Tenants'ta `canSuspend` yalnız `Active`, `canDelete` yalnız `Active` dışı durumdadır
-(`:658-662`): suspend ile delete hiçbir zaman birlikte görünmez. Delete ortada yalnız askıdaki (`Suspended`) kiracıda kalır, çünkü
-reactivate altında görünür; `Active` ve `Suspended` dışındaki durumlarda suspend ve reactivate görünmez, delete en alta düşer ve çizgi
-alır — kural görünür listede çalışır.
+**Çalışırken kurulan 111 çağrının kırmızılı 71'i (kestirim).** 6'sında kırmızı öğe koşulsuz en sona eklenir ve üstünde koşulsuz menü
+öğesi vardır; elle okunarak çizgi her satırda gelir (kesin): `CRM/VisitFrequencyPolicies/index.js:345`, `MasterData/LegalEntities/index.js:605`,
+`Organization/OrganizationUnits/index.js:441`, `Organization/PositionAssignments/index.js:417`, `Organization/Positions/index.js:381`,
+`PPM/ppm-crud.js:265`. 55'inde çizgi görünürlük koşullarına, izinlere ya da sunucunun döndürdüğü işlem listesine bağlıdır (kestirim).
+10'unda kırmızı öğe bulunan hiçbir dizide çizgi koşulu oluşmaz (ör. kırmızı menüdeki tek öğe: `Procurement/Contracts/index.js:284`,
+`Platform/DomainManagement/index.js:135`). Kırmızısız 40 çağrı çizgi almaz.
+
+55'in içinde rev 02.2'nin saymadığı dört çağrı var (kodda okundu; menü kümesi çalışırken kurallar dosyasından ya da sunucudan geldiği için
+kestirimde):
+
+- `Warehouse/OutboundShipments/index.js:98` ve `Warehouse/PutawayTasks/index.js:162`: menü öğeleri `...rules.menu(...)` yaymasıyla gelir
+  ve etkin öğe `className: state.dangerous ? 'text-danger' : ''` alır (`OutboundShipments/index.js:87`, `PutawayTasks/index.js:151`);
+  devre dışı öğe `disabled text-muted` alır, kırmızı değildir. Cancel menünün sonundadır (`OutboundShipments/rules.js:26-33` `StatusMenu`,
+  ör. `Picked: ['Pack', 'Cancel']`; `PutawayTasks/rules.js:31` `RowMenu`, Cancel tehlikeli `:41`). rev 02.2 bu ikisini "kodda kırmızı
+  yok" sayıyordu.
+- `MasterDataManagement/Items/index.js:179`: menü sunucunun `availableActions` listesinden `actionOrder` sırasıyla kurulur (`:34`, `:74-80`);
+  RETIRE en sondadır ve `text-danger` taşır.
+- `DocumentManagement/ControlledDocuments/index.js:810`: `actions` dizisi `push` ile kurulur; belge satırında delete (`text-danger`) en son
+  eklenir (`:789`).
+
+`Warehouse/PickTasks/index.js:166` aynı yaymayı kullanır ama kırmızısızdır: tehlikeli tek işlem ResolveIntegrity'dir
+(`PickTasks/rules.js:36`) ve satır menüsü listesinde yoktur (`:28` `RowMenu = ['Confirm', 'Claim', 'CloseShort']`). rev 02.2'nin
+"yaymayla ya da yardımcı işlevle kurulur, ölçülmedi" dediği öteki beş çağrının dosyalarında menü öğesine giden `text-danger` yok
+(`CRM/TerritoryManagement/hierarchy.js:431`, `MasterDataManagement/ProductLegalEntityScopes/index.js:220`, `Platform/Workflow/index.js:671`,
+`Platform/Workflow/tasks.js:551`, `pages/management-governance/process-modeling/index.js:153`; `Platform/Workflow/index.js`'teki tek
+`text-danger` `:1123` bir sayaç kutusudur).
+
+**rev 02.2 sayılarıyla ilişki.** Kodda yazılı 78 -> 76: iki Warehouse çağrısı menü öğelerini yaymayla aldığı için çalışırken kurulana
+geçti (109 -> 111). Kodda yazılı kırmızısız 45 -> 44: iki Warehouse çağrısı çıktı, rev 02.2'nin ayrıştıramadığı
+`TimeEntry/Approvals/index.js:150` (tek öğe, kırmızısız) girdi. Kodda yazılı etkilenen 17 -> 18 (`Platform/Tenants/index.js:664`), ortadaki
+kırmızı 3 -> 2. Çizgi alabilen yaklaşık 74 (17 + 57, sezgisel) -> yaklaşık 79 (24 kesin + 55 kestirim); fark +5: `Platform/Tenants/index.js:664`
+ve dört atlanmış çalışırken kurulan çağrı.
+
+**Kırmızısı ortada kalabilen üç sayfa, dokunulmaz, testle kanıtlanır:** `ESignature/requests.js:85-89` (sign birincil, reject kırmızı,
+openRecord; sign görünmezse reject birincil olur, menüde kırmızı kalmaz) -> çizgi yok; `Inventory/Locations/index.js:128-137` (archive
+kırmızı, ardından locationHistory görünürlük koşulsuz; activate ile deactivate birbirini dışlar, `Inactive` / `Active`) -> hiçbir durumda
+çizgi yok; `Platform/Tenants/index.js:664-702` (delete kırmızı, ardından suspend / reactivate) -> durumuna göre. Tenants'ta `canSuspend`
+yalnız `Active`, `canReactivate` yalnız `Suspended`, `canDelete` yalnız `Active` dışı durumdadır (`:658-662`); kiracı durumları
+`Provisioning`, `Active`, `Suspended`, `Deactivated` (`services/Diten.Platform/src/Diten.Platform.Domain/Entities/Tenant.cs:136-142`).
+Askıdaki (`Suspended`) kiracıda menü edit, delete, reactivate olur: delete ortadadır, çizgi yok. Kurulum aşamasındaki (`Provisioning`)
+ve kapatılmış (`Deactivated`) kiracıda suspend ve reactivate görünmez, menü edit, delete olur: delete en alta düşer ve çizgi alır.
+`Active` kiracıda delete görünmez. Kural görünür listede çalışır; bu yüzden Tenants kodda yazılı 18 çağrıdan biridir (T-A9).
 
 Work Center kendi menüsünde aynı ilkeyi zaten uygular (`WorkCenterNext/app.js:1919-1929`: ret ailesi en altta, üstünde
 `<li><hr class="dropdown-divider m-0"></li>`); bu paket Work Center menüsüne dokunmaz.
@@ -646,7 +698,7 @@ Karar: Gateway değişikliği gereksiz; endpoint yok, integration-agent işi yok
 - [ ] AC-8 (zorunlu) — Kural metni değişmedi: `git diff --name-only <taban> <iş> -- .antigravity` boştur; FU04-T1…FU04-T3 izleme maddeleri Follow-up Items'ta durur.
 - [ ] AC-9 (zorunlu) — DL-2a kural: `frontend/Diten.Web/tests/datatable-row-menu-danger-divider.test.js` gerçek `wwwroot/assets/js/diten-datatable.js` dosyasını yükler (kopya değil) ve `window.DitenDataTable.renderActions` çıktısında T-A1…T-A10 durumlarının hepsi geçer: en alttaki kırmızı öğenin üstünde başka menü öğesi varsa tam bir `hr.dropdown-divider` tam o öğenin önünde; kırmızı ortadaysa, menü tek öğeyse ya da menünün hepsi kırmızıysa hiç `hr` yok.
 - [ ] AC-10 (zorunlu) — DL-2a sabotajı: SB-A1, SB-A2, SB-A3 `diten-datatable.js` üzerinde uygulanır, her biri adı geçen durumları kırmızı yapar (SB-A2 için tam olarak T-A5, T-A8, T-A9 (a); öteki T-A durumları yeşil kalır), geri alınca yeşil; kayda geçer. SB-A4 isteğe bağlıdır; koşulursa T-A10'u kırmızı yapar ve aynı kayda geçer.
-- [ ] AC-11 (zorunlu) — Kırmızı ortada olan üç sayfa: `ESignature/requests.js`, `Inventory/Locations/index.js`, `Platform/Tenants/index.js` işin tabanıyla aynı blob'dur; T-A7, T-A8, T-A9 bu üç sayfanın gerçekte görünebilen dizilerini (Owned Objects 2) taklit eder: T-A7, T-A8 ve T-A9 (a) (askıdaki kiracı, reactivate görünür) çizgi vermez; T-A9 (b) (`Active` ve `Suspended` dışı durum: suspend ve reactivate görünmez) delete en alta düşer ve tek çizgi alır.
+- [ ] AC-11 (zorunlu) — Kırmızısı ortada kalabilen üç sayfa: `ESignature/requests.js`, `Inventory/Locations/index.js`, `Platform/Tenants/index.js` işin tabanıyla aynı blob'dur; T-A7, T-A8, T-A9 bu üç sayfanın gerçekte görünebilen dizilerini (Owned Objects 2) taklit eder: T-A7 (`ESignature/requests.js`) ve T-A8 (`Inventory/Locations/index.js`, hiçbir durumda çizgi yok) çizgi vermez; Tenants durumuna göre: T-A9 (a) (askıdaki kiracı, `Suspended`, reactivate görünür) çizgi vermez, T-A9 (b) (kurulum aşamasındaki `Provisioning` ya da kapatılmış `Deactivated` kiracı: suspend ve reactivate görünmez) delete en alta düşer ve tek çizgi alır.
 - [ ] AC-12 (zorunlu) — DL-2b Compact form: `_Form.cshtml`'deki dört `h6.card-section-title` `mb-1` taşır ve her birinin hemen ardından `<p class="card-section-desc mb-4">@Localizer["Card…Description"]</p>` gelir (Owned Objects 3 tablosundaki dört anahtar); en ve tr değerleri O-5'te sahibin (ya da ikinci onaylayanın) kabul ettiği metindir, O-5 kapanmadan bu madde kabul edilmez; dört anahtar Compact'ın 7 resx dosyasının hepsinde vardır ve İngilizce dışı her değer İngilizce değerden farklıdır; `golden-card-descriptions.test.js` bunları üretim dosyalarından okur ve SB-B1 ile SB-B2 onu kırmızı yapar, geri alınca yeşil; `golden-reference-form-icons.test.js` yeşil kalır.
 - [ ] AC-13 (zorunlu) — DL-2b Slim panel (yalnız O-5 kapandıktan sonra, sahibin gördüğü çizimle): `_CreateEditOffcanvas.cshtml`'de gövdenin ilk öğesi `<p class="card-section-desc mb-4" id="offcanvasCreateEditDesc">@Localizer["FormPanelDescription"]</p>`, panel `aria-describedby="offcanvasCreateEditDesc"` taşır; anahtar Slim'in 7 resx dosyasında vardır, İngilizce dışı değerler farklıdır; dosyada `<h6` ve `<section class="card` yoktur (sabitlenen karar, `golden-reference-form-icons.test.js:240-249`, iddialar `:247-248`); SB-B1'in Slim eşi (açıklama satırı silinir) ve SB-B2'nin Slim eşi testi kırmızı yapar, geri alınca yeşil. O-5 açıksa bu madde "uygulanmadı, sahip kararı bekliyor" diye kayda geçer ve DL-2 onsuz kabul edilmez.
 - [ ] AC-14 (isteğe bağlı) — DL-2b Compact Details (O-6 kabul ederse): `Details.cshtml:37`, `:79`, `:87`, `:129` başlıkları `mb-1` alır ve AC-12'deki dört anahtarla `p.card-section-desc` gelir; yeni anahtar eklenmez.
@@ -693,7 +745,7 @@ yükleme yöntemi):
 | T-A6 | view, edit, delete(kırmızı), extra(`visible: false`) | `hr` 1, delete'in önünde |
 | T-A7 | `ESignature/requests.js:85-89` biçimi: sign, reject(kırmızı), openRecord | `hr` yok |
 | T-A8 | `Inventory/Locations/index.js:128-137` biçimi, gerçekte görünebilen dizi (yönetim izni, durum `Active`, tür `Bin` değil, stok izni var): edit birincil; menü addChild, deactivate, archive(kırmızı), locationHistory, viewStock | `hr` yok |
-| T-A9 | `Platform/Tenants/index.js:664-702` biçimi (suspend ile delete birlikte görünmez, `:658-662`): (a) reactivate görünür (`Suspended`): quickView birincil, menü edit, delete(kırmızı), reactivate; (b) `Active` ve `Suspended` dışı durum, suspend ve reactivate görünmez: menü edit, delete(kırmızı) | (a) `hr` yok; (b) `hr` 1, delete'in önünde |
+| T-A9 | `Platform/Tenants/index.js:664-702` biçimi (suspend ile delete birlikte görünmez, `:658-662`): (a) askıdaki kiracı, reactivate görünür (`Suspended`): quickView birincil, menü edit, delete(kırmızı), reactivate; (b) kurulum aşamasındaki (`Provisioning`) ya da kapatılmış (`Deactivated`) kiracı, suspend ve reactivate görünmez: menü edit, delete(kırmızı) | (a) `hr` yok; (b) `hr` 1, delete'in önünde |
 | T-A10 | view, edit, cancel — cancel menü öğesinde yalnız `buttonClass: 'text-danger'` taşır (`Tenants/details.js:1016` biçimi), en altta ve üstünde menü öğesi var | `hr` yok |
 
 **DL-2b…f durumları:** `golden-card-descriptions.test.js` dört kart için başlık `mb-1` + hemen ardından `p.card-section-desc` + anahtarın
@@ -750,16 +802,20 @@ Uygulanmaz: yeni sayfa yok; Golden sayfalarının yardım metinleri değişmez. 
 
 ## Implementation Notes
 
-**Ölçüm yöntemi.** `1a4a09d44` (origin/main) temiz ağaç; `git grep`, `sed -n`, `grep -n` ve iki salt okunur Python betiği (oturum
-karalaması, depoya yazılmadı): `ra_scan.py` (`DitenDataTable\s*(?:\?\.|\.)\s*renderActions\s*(?:\?\.)?\s*\(` eşleşmeleri, dizi kodda
-yazılıysa öğeleri ayrıştırır ve `text-danger` konumunu bulur) ve `ra_dyn.py` (dizi çalışırken kuruluyorsa çağrıdan önceki 60 satırdaki
-işlem nesneleri; sezgisel). Derleme, test, tarayıcı ve servis koşusu yapılmadı.
+**Ölçüm yöntemi.** `1a4a09d44` (origin/main) temiz ağaç; `git grep`, `sed -n`, `grep -n` ve salt okunur Python (depoya yazılmadı).
+Satır menüsü sayımı rev 02.3'te yeniden yapıldı: çağrılar `DitenDataTable\s*(?:\?\.|\.)\s*renderActions\s*(?:\?\.)?\s*\(` ile bulunur,
+argüman bir JS sözcük çözümleyicisiyle okunur (yorum, dize, şablon, düzenli ifade ayrılır), öğe görünürlüğü ve kırmızılığı birleşimleriyle
+sayılır, çözümleyicinin kapatamadığı çağrılar elle okunur (Owned Objects 2). Derleme, test, tarayıcı ve servis koşusu yapılmadı.
 
 **CT ölçümünden sapan ya da düzeltilen noktalar.**
 
-1. `renderActions` etkisi: CT "71 çağrının 22'si". Ölçülen: 187 çağrı / 182 dosya; kodda yazılı 78'in (77'si ayrıştırıldı) 17'si en az
-   bir durumda çizgi alabilir; çalışırken kurulan 109'un sezgisel olarak 57'si (rev 02 düzeltmesi, Owned Objects 2). CT'nin sayım yöntemi
-   bilinmediği için fark açıklanamadı.
+1. `renderActions` etkisi: CT "71 çağrının 22'si". Ölçülen (rev 02.3, Owned Objects 2): 187 çağrı / 182 dosya (kesin); kırmızı işlemi
+   olan 103 çağrı / 102 dosya (32 kesin + 71 kestirim); en az bir durumda çizgi alabilen 24 kesin + 55 kestirim, yaklaşık 79. CT'nin iki
+   sayısı şu yöntemle yeniden üretilir; CT'nin bu yöntemi kullandığı kanıtlanamaz. 71 = `git grep -cE 'renderActions\(\[' --
+   frontend/Diten.Web/wwwroot` satırlarının toplamı (69 dosya): yalnız aynı satırda `[` açan ve `?.` kullanmayan çağrıları bulur; 187'den
+   aynı satırda `[` açmayan 7 kodda yazılı çağrıyı ve 109 çalışırken kurulan çağrıyı kaçırır (iki Warehouse çağrısı `[` açtığı için 71'in
+   içindedir). 22 = bu 71 içinde son öğesi kırmızı olan ve en az 2 öğeli diziler; yöntem kırmızının üstünde menü öğesi olup olmadığına
+   bakmaz: 22'nin 6'sında menü tek öğedir (ilk öğe birincil düğmedir, kırmızı menüdeki tek öğe), paket kuralıyla 22'nin 16'sı çizgi alır.
 2. Golden Compact `Details.cshtml:13-19` başlık bloğunun tamamı değil: blok `:11-31` (`h5` `:13`, konum satırı `:14-21`, düğmeler `:23-30`).
    `Index.cshtml:34` ve Slim `Index.cshtml:34` (`h5`) tuttu; bloklar `:33-36`.
 3. `.antigravity/workflows/add-page.md:38` başlık (`h5.mb-0`) satırıdır; başlık standardı `:36-41` ve sarmalayıcıyı `d-flex ... mb-3 row-gap-4`
@@ -803,7 +859,7 @@ tehlikeli işleme çizgi konmaz. Sayfa çizgiyi kendisi yazmaz."
 | Değişiklik | Risk | Neden / önlem |
 |---|---|---|
 | DL-1 parça | 🟢 | Görünüm eşitliği testi (AC-2) ve sabotajı; iki dış test X-6 ile güncellenir; doğrulayıcı (AC-4) |
-| DL-2a çizgi | 🟡 | En az bir durumda 17, sezgisel olarak yaklaşık 74 liste görsel olarak değişir (yaymalı sekiz çağrı ölçülmedi); menü yüksekliği bir çizgi kadar artar; davranış (tık, `data-row-action`) değişmez; T-A7…T-A10 yanlış yere çizgiyi kilitler |
+| DL-2a çizgi | 🟡 | En az bir durumda çizgi alabilen 24 çağrı kesin (kod bu durumu mümkün kılıyor; gerçek veride ölçülmedi), kestirimle yaklaşık 79 çağrı / 187 görsel olarak değişir (Owned Objects 2); menü yüksekliği bir çizgi kadar artar; davranış (tık, `data-row-action`) değişmez; T-A7…T-A10 yanlış yere çizgiyi kilitler |
 | DL-2b açıklamalar | 🟢 | Yalnız yeni metin; 7 dil ve 375 px denenir (AC-21); Slim sabitlenen "başlık yok" kararı bozulmaz |
 | DL-2c davet | 🟢 | Reddet rengi; simge yalnız sahip O-9 CT önerisini kabul ederse (iki satır, `app.js:1838` yorum ve `:1839` simge); açık/koyu tema denenir; renge (ve O-9 kabul edilirse simgeye) test eklenir |
 | DL-2d simgeler | 🟡 | 55 görünüm, 8 betik; koyu temada karşıtlık; gecikmiş alanın kırmızısı kural sırasına dayanır (AC-17, AC-18) |
@@ -841,7 +897,7 @@ sütunundadır; paketin öteki bölümleri buraya bağlanır. O-3, O-10 ve O-11 
 | # | Karar | Kim | Öneri (sahip kararı değil) | Sahip kararı | Durum | Kapanma zamanı |
 |---|---|---|---|---|---|---|
 | O-1 | Registry'ye `MOD-0286-FU04` `Follow-up` satırı | Registry sahibi (sahip onayıyla) | Yazar önerisi: kendi onaylı commit'inde, MOD-0286-FU01 satırı (`module-id-registry.md:190`) gibi | bekleniyor | Açık | Onaydan önce |
-| O-2 | DL-2a kuralı herkese kendiliğinden mi, sayfa başına seçenekle mi | Sahip | Yazar önerisi: herkese kendiliğinden (tek kural, sayfa çizgi yazmaz; en az bir durumda 17, sezgisel olarak yaklaşık 74 liste birlikte değişir; seçenek, 187 çağrıda kararı sayfalara dağıtır) | bekleniyor | Açık (ortak parça listesi `21c74fab5:…:21` de soruyor) | Onaydan önce |
+| O-2 | DL-2a kuralı herkese kendiliğinden mi, sayfa başına seçenekle mi | Sahip | Yazar önerisi: herkese kendiliğinden (tek kural, sayfa çizgi yazmaz; en az bir durumda çizgi alabilen 24 çağrı kesin, kestirimle yaklaşık 79 çağrı birlikte değişir; seçenek, 187 çağrıda kararı sayfalara dağıtır) | bekleniyor | Açık (ortak parça listesi `21c74fab5:…:21` de soruyor) | Onaydan önce |
 | O-4 | BL-681'in öne alınması (kayıttaki tetikleyici 10 Ocak 2027 sonrası) | Sahip | Yazar önerisi: DL-2'de yapılsın (tek satır CSS, test ve tarayıcı denemesiyle) | bekleniyor | Açık; sahibe sorulacak | Onaydan önce |
 | O-5 | Slim panel açıklaması (çizim, Owned Objects 3) ve dört Compact açıklamasının metni | Sahip (metin için ikinci onaylayan da olabilir) | Yazar önerisi: çizimdeki yer ve Owned Objects 3'teki metinler | bekleniyor | Açık; sahibe gösterilmeden kesinleşmez | DL-2 kabulünden önce; kapanmazsa DL-2 kabul edilmez (AC-12, AC-13) |
 | O-6 | Compact Details kart açıklamaları (AC-14) | Sahip | Yazar önerisi: aynı dört anahtarla evet | bekleniyor | Açık | DL-2 başlamadan; kapanmazsa DL-2 onsuz gider, AC-14 uygulanmaz |
@@ -858,7 +914,7 @@ sözüyle dolar; içindeki "öneri" metinleri yazar önerisidir, karar değildir
 | X-1 | Golden dosyaları (`Views/DevEnablement/GoldenReference{Compact,Slim}/**`, iki resx klasörü) | developer-enablement (`domain-config.md:17-21`; DEV-0001 künyesi `owner: developer-enablement`, DEV-0000 `owner: ai-orchestrator`) | DL-1 başlıklar; DL-2b açıklamalar | Bekliyor |
 | X-2 | Work Center `WorkCenterNext/app.js:1838` ve `:1839` (`:1836` değişmez) | MOD-0024 (WC1B künyesi `owner: platform-team`, `MOD-0024-WC1B-frontend-wiring-module-manifest.md:14`) | Davet kabul simgesi (`acceptInvite`, `:1839`) ve onu anlatan yorum (`:1838`), iki satır | Bekliyor (yalnız sahip O-9 CT önerisini kabul ederse sorulur; hayır derse satır düşer) |
 | X-3 | Davet kartı `shared/diten-invite-card.js:86` (betik üç görünümde yüklenir: CRM ziyaret, Toplantı, Work Center; kartı çizenler yalnız Toplantı takvimi ve Work Center) | MOD-0357 Toplantı (management-governance; künye `MOD-0357-management-review-cadence.md:11`, değer yazılmadı) ve MOD-0024 Work Center | Reddet rengi | Bekliyor |
-| X-4 | Paylaşılan liste bileşeni `diten-datatable.js` | MOD-0286 sahibi (K3). Dayanak: MOD-0286-FU02'nin K-2'si ("liste bileşeni MOD-0286 sayfa deseni kapsamında"); K-2 bir CT kararıdır ve onaylanmamış taslak pakette durur (FU02 rev 05.3, `status: draft`, yerel dal `49b26c8fe`, main'de değil); FU02 değişir ya da onaylanmazsa bu dayanak yeniden sorulur; etkilenen ekranlar en az 8 üst klasör (CRM, DevEnablement, Platform, Procurement, Tasks, TimeEntry, Warehouse, WorkingCalendar) ve sezgisel olarak daha fazlası | Satır menüsü çizgisi | Bekliyor. Yazar önerisi (karar değil): sahibin tek kararı yeter, çünkü değişiklik yalnız görseldir ve kural bileşen varsayılanıdır; sahip alan alan izin isterse MOD-0286-FU02'nin XMC-001 tablosu düzeni izlenir |
+| X-4 | Paylaşılan liste bileşeni `diten-datatable.js` | MOD-0286 sahibi (K3). Dayanak: MOD-0286-FU02'nin K-2'si ("liste bileşeni MOD-0286 sayfa deseni kapsamında"); K-2 bir CT kararıdır ve onaylanmamış taslak pakette durur (FU02 rev 05.3, `status: draft`, yerel dal `49b26c8fe`, main'de değil); FU02 değişir ya da onaylanmazsa bu dayanak yeniden sorulur; etkilenen ekranlar: kesin 24 çağrı 11 üst klasörde (CRM, DevEnablement, MasterData, Organization, PPM, Platform, Procurement, Tasks, TimeEntry, Warehouse, WorkingCalendar), kestirimle yaklaşık 79 çağrı 17 üst klasörde (Owned Objects 2) | Satır menüsü çizgisi | Bekliyor. Yazar önerisi (karar değil): sahibin tek kararı yeter, çünkü değişiklik yalnız görseldir ve kural bileşen varsayılanıdır; sahip alan alan izin isterse MOD-0286-FU02'nin XMC-001 tablosu düzeni izlenir |
 | X-5 | Paylaşılan stil `backbone-custom.css:482` (ve B seçilirse `:474-486`) | MOD-0286 sahibi (K3); etkilenen 17 üst klasör (Owned Objects 5) | Ayrıntı alanı simge rengi (ve zemini) | Bekliyor. Yazar önerisi (karar değil): X-4 ile aynı |
 | X-6 | İki başka modül testinde üç iddia satırı: `tests/tasks-form-golden-alignment.test.js:70` ve `:89` (Görev formu, MOD-0024), `tests/wcn-detail-last-four.test.js:81` (Work Center, MOD-0024); `:82` değişmez | MOD-0024 | Yalnız Golden metnini okuyan üç satır, parçayı da okuyacak (Repo Scope DL-1); CT kararı O-3 ile parça `<nav aria-label="breadcrumb">`'ı harfi harfine taşıdığından `:70` ve `:81`'in aradığı dizi anlamıyla korunur | Bekliyor; reddedilirse DL-1 birleşemez (üç iddia kırmızı olur) |
 | X-7 | Paylaşılan stil `backbone-custom.css:7600` (MOD-0024 kişi / pozisyon seçicisi bloğu `:7514-7600`) | MOD-0024 ve MOD-0286 sahibi (K3) | Tek seçimli Select2'de `display: flex` kapsamı | Bekliyor (yalnız O-8 kabul edilirse sorulur) |
