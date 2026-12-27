@@ -51,6 +51,10 @@ dependencies:
 > **Revizyon 5 (2026-12-26).** K-FU10-14 sahip kararı oldu; K-FU10-15 ile DL-3 (temsilcinin dönem okuması, §3.5) eklendi;
 > K-FU10-16 ayrı izleme işi olarak §20'ye yazıldı. DL-3'ün üç sorusu yanıtlandı: K-FU10-17…K-FU10-19 (sahip kararı, §19).
 > Ölçüm commit'i aynı (5f2784028).
+>
+> **Revizyon 6 (2026-12-28).** WP-VW-W4-FIX-k (sahip onayı 2026-12-28) ile uyum: sunucu kapanmış ya da bitmiş dönemle yeni hafta
+> planı açmayacak. Uç yine bütün dönemleri döndürür; AC-27'nin plan açma kolu yalnız açık dönemleri dener (§3.5, §16, S-44, Mobil
+> notu 8). Uç, alan ve dilim değişmedi.
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -330,6 +334,8 @@ davranıştır; anahtar kaldırılmadan önce ele alınmalıdır (§18, §20).
 **Planlama oturumunun kabul ettiği dönemler.** Oturum oluşturma dönemin yalnız boş kimlik olmadığını, çağıranı ve aynı dönem
 için açık plan olup olmadığını denetler (`PlanningSessionCommandHandlers.cs:43-80`). Dönemin durumuna, tarihine, ülkesine,
 şirketine ya da iş birimine **bakmaz**. Motor dönemi yalnız kiracı ve kimlikle okur (`VisitPlanningEngine.cs:300`).
+WP-VW-W4-FIX-k bunu değiştirir: `closed` ya da bitiş günü geçmiş dönem 409, olmayan dönem 404 alır; `draft`, `active` ve ileride
+başlayan dönem kabul edilir. DL-3 o işi beklemez; sıra hangisi olursa olsun aşağıdaki liste ve AC-27 aynen geçerlidir.
 
 **Uç.**
 
@@ -338,7 +344,7 @@ için açık plan olup olmadığını denetler (`PlanningSessionCommandHandlers.
 | Yol ve kapı | `GET api/crm/visit-plan/cycle-periods`, `[HasPermission("crm.visit-plan.read")]` (mevcut anahtar); parametre yok |
 | Yanıt | `Response<VisitPlanCyclePeriodListDto>` = {`items`, `totalCount`}; satır `VisitPlanCyclePeriodDto` = {`cyclePeriodId`, `cycleCode`, `cycleName`, `startDate`, `endDate`, `cycleStatus`} |
 | Alan adları | `selector` ucuyla aynı ad ve tür (`CyclePeriodModels.cs:77-90`): kimlik, kod, ad, başlangıç, bitiş, durum. Mobil yalnız yolu değiştirir |
-| Dönen dönemler | kiracının silinmemiş bütün dönemleri: `draft`, `active`, `closed`; geçmiş ve gelecek; her kapsam. Oturumun kabul ettiği hiçbir dönem dışarıda kalmaz; geçmiş dönemler plan listesi ve performans için de gerekir |
+| Dönen dönemler | kiracının silinmemiş bütün dönemleri: `draft`, `active`, `closed`; geçmiş ve gelecek; her kapsam. Oturumun kabul ettiği hiçbir dönem dışarıda kalmaz; kapanmış ve geçmiş dönemler plan listesi ve performans için gerekir, onlarla yeni plan açılmaz (FIX-k) |
 | Sıra | `selector` ile aynı: yıl azalan, yıl içi sıra artan (`CyclePeriodRepository.cs`, `Ordered`) |
 | Okuma | `ICyclePeriodRepository.ListAsync(tenantId)`, tek okuma. Kiracı bağlamı yoksa 400 ve depo okunmaz |
 | Dosya | `Features/VisitPlanning/CyclePeriods/GetVisitPlanCyclePeriodsQuery.cs` (sorgu, DTO'lar ve handler tek dosyada; emsal `GetVisitPlanProductContentQuery.cs`); eylem `VisitPlanningController.CyclePeriods` |
@@ -547,7 +553,7 @@ Web vekil uçları sorgu dizesini geçirir (§4.2). Yeni kullanıcı metni yok (
 | Dosya | Bugün | DL-3 sonrası |
 |---|---|---|
 | `Controllers/CRM/VisitPlanningController.cs` | `api/cycle-periods` → `/api/crm/cycle-periods` (`:195-197`); `api/scope-options` → `/api/crm/cycle-periods/scope-options` (`:308-310`) | `api/cycle-periods` → `/api/crm/visit-plan/cycle-periods`; `api/scope-options` vekili silinir (tek kullananı bu iki JS dosyasıdır) |
-| `VisitPlanning/new-plan.js` | ülke dönemlerin kapsam alanından kurulur (`:61-99`, `:138-151`); bugünü kapsayan ilk dönem seçili gelir (`:56`) | ülke kodu kalkar; açık dönemlerin hepsi listelenir; bugünü tek dönem kapsıyorsa o seçili gelir, birden çoksa hiçbiri seçili gelmez ve temsilci seçer |
+| `VisitPlanning/new-plan.js` | ülke dönemlerin kapsam alanından kurulur (`:61-99`, `:138-151`); bugünü kapsayan ilk dönem seçili gelir (`:56`) | ülke kodu kalkar; açık dönemlerin hepsi listelenir (`closed` süzgeci ve iki hata metni FIX-k'dedir; ikinci birleşen korur); bugünü tek dönem kapsıyorsa o seçili gelir, birden çoksa hiçbiri seçili gelmez ve temsilci seçer |
 | `VisitPlanning/form.js` | dönem listesi ülke seçilmeden açılmaz (`:69-106`); düzenlemede ülke dönemin kapsamından bulunur (`:157`) | ülke kodu kalkar; dönem listesi doğrudan dolar, düzenlemede planın dönemi seçili gelir |
 | `Views/CRM/VisitPlanning/_NewPlanDrawer.cshtml` | ülke alanı (`:25-35`) | alan silinir |
 | `Views/CRM/VisitPlanning/_Form.cshtml` | zorunlu ülke seçimi ve "önce ülke seçin" ipucu (`:43-51`) | ikisi silinir; dönem seçimi baştan etkindir |
@@ -583,7 +589,7 @@ K-FU10-13).
 | Temsilci hafta planını önizler; bir doktorun oyunu yok, bir doktorun iki oyunu var | 200; "hazır içerik yok" bilgisi nötr kodla gelir, oyun / strateji adı taşıyan üç değer yanıtta yok; süre, gün ve ürünler aynen (AC-24) |
 | Motora ya da çözücüye sonradan `strategy_…` / `…-play` adlı yeni bir kod eklenir | değer kapısı kırmızı (AC-25); kod ya nötr adla yazılır ya eşleyiciye eklenir |
 | CRM, DL-2'den önce dağıtılır | Web ayrıntısında ziyaret sayısı ve dönem kaybolur (hata yok, bilgi kaybı) — bu yüzden DL-2 önce ya da birlikte (§18) |
-| Temsilci `crm.territory.read` olmadan yeni hafta planı açar | dönemleri yeni uçtan okur, plan 201 ile açılır (AC-27) |
+| Temsilci `crm.territory.read` olmadan yeni hafta planı açar | dönemleri yeni uçtan okur, açık bir dönemle plan 201 ile açılır (AC-27) |
 | Kiracıda hiç dönem yok | 200, `items` boş, `totalCount` 0; Web bugünkü "dönem yok" ipucunu gösterir |
 | Yeni Web, DL-3'ün CRM ucundan önce dağıtılır | dönem listesi 404 alır, plan açılamaz — CRM önce ya da birlikte (§18) |
 | Anahtar, yeni mobil sürüm telefonlara ulaşmadan kaldırılır | eski sürüm `selector`'dan 403 alır, temsilci plan açamaz — sıra §18 |
@@ -653,7 +659,7 @@ işi yok.
 - [ ] AC-24 (zorunlu) — K-FU10-14: §4.1'in D1, D2, D3 doktorlu oturumu için `POST api/crm/visit-plan/preview` ham yanıtında `no-strategy`, `strategy_not_found` ve `multiple-plays` geçmez (her değer ayrı durum). D1'in `content[]` satırında ve `scheduled[]` slotunda `contentStatus` = `no-content`, `reasonCodes` içinde `content_not_available` ile `no_products` vardır; D2'nin `reasonCodes`'unda `content_selected_by_rule` vardır; D3'te durum `resolved`'dur ve üç nötr koddan hiçbiri yoktur. Aynı oturum için `VisitPlanningEngine.PreviewAsync` sonucu üç iç kodu taşır ve yanıtın bu üç değer dışındaki her alanı (süre, ürünler, gün, hafta, kapasite, öteki kodlar) motor sonucuyla aynıdır (çağrı başına üretilen `visitRef` ve `generatedAt` hariç). Aynı oturumun haftasını gösteren `GET api/crm/visit-workspace/calendar` ham yanıtında üç iç kod geçmez (her değer ayrı durum) (S-37, S-38, S-39, S-41).
 - [ ] AC-25 (zorunlu) — Değer kapısı (AC-11 yalnız adları okur, bu ölçüt değerleri okur): (a) `VisitContentSequenceStatus`, `VisitContentSequenceReasonCodes`, `VisitProvenanceDeriver` ve `PlanningVisitReasons` sınıflarının yansımayla okunan bütün açık `const string` değerleri üretimdeki `VisitPlanPreviewRepCodes`'tan geçirilir; çıkan değerin `-` ve `_` ile ayrılan sözcükleri arasında `campaign(s)`, `segment(s)`, `play(s)`, `strategy` / `strategies` yoktur (her sabit ayrı durum) ve §3.4 tablosundaki üç değer dışında her değer aynen çıkar. (b) Application derlemesindeki `IRequest<Response<T>>` türlerinden, `T` gezintisi `VisitPlanPreview`, `PlannedSlotPreview` ya da `DoctorContentPreview` türüne ulaşan tek istek `GeneratePlanPreviewQuery`; `VisitContentSequenceResult` türüne ulaşan tek istek `PreviewVisitContentQuery`'dir (K-FU10-8 ile kapsam dışı) (S-40, S-41).
 - [ ] AC-26 (zorunlu) — K-FU10-15, yanıt: `GET api/crm/visit-plan/cycle-periods` 200 döner; `data` = {`items`, `totalCount`}, her satırın özellik kümesi tam olarak {`cyclePeriodId`, `cycleCode`, `cycleName`, `startDate`, `endDate`, `cycleStatus`}'dır. Dört kapsamda (kiracı, ülke, şirket, iş birimi) tohumlanmış dönemler için ham yanıtta `scopeType`, `scopeRef`, `countryScope`, `legalEntityId`, `businessUnitId`, `campaignCount`, `plannedVisitCount`, `hasCapacity`, `description` anahtarları ile tohumlanan şirket ve iş birimi değerleri geçmez (her anahtar ve değer ayrı durum). Altı alanın adı ve değeri aynı dönem için `GET api/crm/cycle-periods/selector` satırıyla, satır sırası da onunla aynıdır (S-42, S-43).
-- [ ] AC-27 (zorunlu) — K-FU10-15, dönen dönemler oturumun kabul ettikleridir: `draft`, `active` ve `closed`; geçmiş, bugünü kapsayan ve gelecek; dört kapsamda tohumlanan dönemlerin hepsi listededir (her biri ayrı durum). Yalnız §17.5'teki temsilci anahtarlarını taşıyan (`crm.territory.read` yok) çağıran listeyi okur ve listedeki her dönemle `POST api/crm/visit-plan/sessions` 201 alır (S-44).
+- [ ] AC-27 (zorunlu) — K-FU10-15, dönen dönemler kiracının bütün dönemleridir: `draft`, `active` ve `closed`; geçmiş, bugünü kapsayan ve gelecek; dört kapsamda tohumlanan dönemlerin hepsi listededir (her biri ayrı durum). Yalnız §17.5'teki temsilci anahtarlarını taşıyan (`crm.territory.read` yok) çağıran listeyi okur ve listedeki her **açık** dönemle (`draft` ya da `active`, bitiş günü geçmemiş) `POST api/crm/visit-plan/sessions` 201 alır (S-44). Kapanmış ya da bitmiş dönemle plan açma bu pakette denenmez (WP-VW-W4-FIX-k).
 - [ ] AC-28 (zorunlu) — K-FU10-15, kiracı ve kapalı kalma: başka kiracının dönemi listede yoktur, sahibinde vardır (farklı-çift); silinmiş dönem listede yoktur; kiracı bağlamı yokken handler 400 döner ve sahte depo hiç okunmaz (S-45, S-46).
 - [ ] AC-29 (zorunlu) — K-FU10-15, yetki: yeni eylem tam olarak `[HasPermission("crm.visit-plan.read")]` taşır (yansıma); gerçek hostta anahtarsız imzalı token 403, tokensız istek 401 alır. `crm.territory.read` taşımayan temsilci token'ı `GET api/crm/cycle-periods`, `/selector`, `/scope-options` uçlarında ve kampanya, segment ile sıklık politikası listelerinde bugünkü gibi 403 alır (uç başına ayrı durum) (S-47).
 - [ ] AC-30 (zorunlu) — K-FU10-15, Web: Ziyaret Planlama'nın `api/cycle-periods` vekili Gateway'de `/api/crm/visit-plan/cycle-periods` yolunu çağırır; `ScopeOptions` eylemi yoktur; `VisitPlanning/**` JS'inde `/scope-options`, `scopeType` ve `countryScope`, iki görünümde ülke alanı geçmez; `form.js`'te dönem listesi ülkeye bağlı değildir; `new-plan.js` bugünü birden çok dönem kapsıyorsa hiçbirini seçili getirmez; iki dosyada seçenek metni ad ve kodu taşır (S-48, S-49).
@@ -715,7 +721,7 @@ dış HTTP okuyucuları her zaman başarılı dönen sahte), `PlannedVisit/RepVi
 | S-41 | Önizleme türünü eşleyicisiz ikinci bir istekten döndürmek ya da `WorkspaceVisitDto`'ya slotun `ContentStatus`'unu taşımak | `RepVisitProvenanceGateTests.Preview_types_leave_only_through_the_mapped_request` (AC-25) + `RepVisitProvenanceApiTests.Calendar_never_carries(value)` (AC-24) |
 | S-42 | Satıra `ScopeType`, `CountryScope` ya da `BusinessUnitId` eklemek (her biri ayrı deneme); yeni ucu `CyclePeriodSelectorDto` döndürerek yazmak | `VisitPlanCyclePeriodsApiTests.Row_has_exactly_six_fields` + `.Response_never_carries_scope(aranan)` (AC-26) |
 | S-43 | Alan adını değiştirmek (`cycleName` → `name`), kodu ya da durumu boş döndürmek, sıralamayı kaldırmak | `VisitPlanCyclePeriodsApiTests.Rows_equal_the_selector_rows_in_the_same_order` (AC-26) |
-| S-44 | Listeyi yalnız `active` dönemlere, bitmemiş dönemlere ya da `tenant` kapsamına süzmek (her biri ayrı deneme) | `VisitPlanCyclePeriodsApiTests.Every_seeded_period_is_listed(period)` + `.Rep_without_territory_key_opens_a_plan_for_every_listed_period` (AC-27) |
+| S-44 | Listeyi yalnız `active` dönemlere, bitmemiş dönemlere ya da `tenant` kapsamına süzmek (her biri ayrı deneme) | `VisitPlanCyclePeriodsApiTests.Every_seeded_period_is_listed(period)` + `.Rep_without_territory_key_opens_a_plan_for_every_open_listed_period` (AC-27) |
 | S-45 | Depo okumasında kiracı süzgecini ya da silinmiş süzgecini kaldırmak | `VisitPlanCyclePeriodsApiTests.Foreign_period_is_absent_and_present_for_its_owner` + `.Deleted_period_is_absent` (AC-28) |
 | S-46 | Kiracı bağlamı yokken boş kimlikle okumak ya da 200 dönmek | `VisitPlanCyclePeriodsTests.No_tenant_is_400_and_reads_nothing` (AC-28) |
 | S-47 | Yeni eylemin anahtarını `crm.territory.read` yapmak ya da `[HasPermission]`'ı silmek; mevcut dönem uçlarından birini `crm.visit-plan.read`'e çevirmek | `VisitPlanCyclePeriodsTests.Action_requires_exactly_visit_plan_read` + `VisitPlanCyclePeriodsApiTests.Without_key_is_403`, `.Without_token_is_401`, `.Rep_token_is_still_403(endpoint)` (AC-29) |
@@ -1240,7 +1246,8 @@ kayda yazılmıyor ve FU10 kayda alan eklemez.
    - Yanıt `data.items[]` ve `data.totalCount`. Satır: `cyclePeriodId`, `cycleCode`, `cycleName`, `startDate`, `endDate`,
      `cycleStatus` (`draft`, `active`, `closed`). Adlar, türler ve sıra `selector` ile aynıdır.
    - `year`, `sequenceInYear`, `scopeType`, `scopeRef`, `countryScope`, `legalEntityId`, `businessUnitId` **gelmez**. Parametre yok.
-   - Kiracının bütün dönemleri gelir, geçmiş ve kapalı olanlar dahil. Yeni planda bitmiş dönemleri siz süzün; performansta
+   - Kiracının bütün dönemleri gelir, geçmiş ve kapalı olanlar dahil. Yeni planda bitmiş ve
+     `closed` dönemleri siz süzün (sunucu 409 `planning_session_period_not_open` döner, WP-VW-W4-FIX-k); performansta
      hepsini gösterebilirsiniz. Aynı adlı dönemler olabilir, adın yanında kodu da gösterin.
    - **Sizden istenen:** (a) gelmeyen alanlardan birini, özellikle `year` / `sequenceInYear`'ı, kullanıyor musunuz? (b) Yeni
      ucu okuyan sürümün numarası. Sıra: uç canlıya çıkar → sürümünüz telefonlara ulaşır → `crm.territory.read` temsilci
