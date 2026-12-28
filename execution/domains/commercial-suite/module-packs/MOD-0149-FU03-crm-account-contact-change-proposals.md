@@ -11,12 +11,12 @@ shell: tenant
 golden_reference: slim (Web'de öneri oluşturma formu yok; karar formu 5 alan, yönetici işlemi formu 2 alan, §11)
 data_mode: server
 entity_base: EntityBase (yeni `AccountContactProposal`; `Account`, `Contact`, `AccountContactLink` aynen)
-status: draft
+status: ready-for-dev
 runtime_code_allowed: false
 owner: module-pack-author
 branch: feature/crm/mod-0149-fu03-account-contact-proposals
 started: 2026-12-21
-target: TBD (sahip kararı K-DCR-1'deki istenen tarih 2026-12-22; OD-1/2/3 ve A-6 yönü 2026-12-21 sahip kararıyla kapandı; A-6 2026-12-23'te Work Center sahibinin cevabıyla kapandı; inceleme turu 1 bulguları 2026-12-24'te, tur 2 bulguları 2026-12-25'te, tur 3 ve tur 4 bulguları 2026-12-26'da, tur 5…tur 8 bulguları 2026-12-28'de işlendi)
+target: TBD (bu sürümün CT-APR-02 incelemesi + CT-APR-01 onay satırı + sahibin kod izni sonrası; sahip kararı K-DCR-1'deki istenen tarih 2026-12-22; OD-1/2/3 ve A-6 yönü 2026-12-21 sahip kararıyla kapandı; A-6 2026-12-23'te Work Center sahibinin cevabıyla kapandı; inceleme turu 1 bulguları 2026-12-24'te, tur 2 bulguları 2026-12-25'te, tur 3 ve tur 4 bulguları 2026-12-26'da, tur 5…tur 8 bulguları 2026-12-28'de işlendi)
 form_field_count: 7
 risk: "HIGH — (1) yetki: temsilcinin doğrudan yazamadığı ana kayda onaylanan öneri sistem eliyle yazılır; onaylayanın yanlış çözülmesi yetkisiz kişiye karar verdirir; (2) Platform'a yeni okuma (onaylayan zinciri, XMC-001) ve Auth kataloğuna yeni anahtarlar (XMC-001); (3) iş akışı olay yolunda çağıran token'ı yok — ana kayda yazım ve referans doğrulaması bağlamsız çalışmalı; (4) kişisel veri (hekim adı, telefon, e-posta) bekleyen öneride saklanır; (5) mobil sözleşme yeni; (6) MOD-0023 okumaları bugün kiracıdaki her okuyucuya hekim adını ve ret nedenini verir — §3.4.3 okuma kapısı canlıya çıkış koşuludur."
 decision_ids: [K-DCR-1]
@@ -38,11 +38,14 @@ dependencies:
 
 # MOD-0149-FU03 — Temsilcinin müşteri ve kişi önerisi, bölge yöneticisi onayı
 
-> **TASLAK (draft).** Bu paket kod, commit, push, PR ya da dağıtım izni değildir. Kod yalnız paket `ready-for-dev`
-> olduktan sonra yazılır: bağımsız inceleme (CT-APR-02, yazandan ayrı oturum), onay satırı (CT-APR-01; yüksek risk,
-> paketi yazmamış biri) ve sahip kararı gerekir. İlk onay yalnız DL-1 ve DL-6'yı açar; öteki dilimler §18.2'deki
+> **`ready-for-dev` — onay satırı bekler; tek başına kod izni vermez.** Sıra: bu sürümün CT-APR-02 incelemesi → aynı SHA'ya
+> CT-APR-01 onay satırı → sahibin ayrı kod izni → kod. `runtime_code_allowed: false` bunu söyler; onaydan sonra künye değişmez.
+> Onaylayan paketi yazmamış biridir (yüksek risk). Bu paket commit, push, PR ya da dağıtım izni değildir. İlk onay yalnız DL-1 ve DL-6'yı açar; öteki dilimler §18.2'deki
 > koşulları kapanınca yeni bir onay satırıyla açılır. E-0 canlı ölçümü (§17.3) DL-2 kodundan önce yapılır;
 > DL-1 onu beklemez. MOD-0023 okuma kapısı (§3.4.3) canlıda ölçülmeden hiçbir öneri ucu canlıya çıkmaz.
+>
+> **Revizyon (2026-12-28):** künye `ready-for-dev` oldu (sahip kararı, Beste: «geçir»). Kural, alan, dilim ve ölçüt değişmedi.
+> Önceki sürümün incelemesi UYGUN'dur (`docs/records/reviews/MOD-0149-FU03/2026-12-28-4ebff7fb.md`).
 >
 > **Kod atıfları:** satır numaraları `origin/main` `1a4a09d44` üzerinde ölçüldü (2026-12-28). `WorkflowApprovalCore.cs` hep
 > CRM'deki dosyadır (MDM'de aynı adlı başka dosya vardır). Satır kayarsa adı yazılan üye esastır.
@@ -855,7 +858,7 @@ koltuğunu okumak için `platform.organization-seats.read` verilir. Geri çekme 
 | `TargetId` | Guid? | yalnız `*.update` için evet | değişecek kurumun, hekimin ya da **bağın** kimliği; aynı kiracıda, silinmemiş, temsilciye görünür. Yaratma türlerinde gönderilmez |
 | `TargetVersion` | int? | yalnız `account.update` için evet | gönderim anındaki sürüm (§3.5.4) |
 | `AccountId` / `ContactId` | Guid? | `account-contact.create` için evet | bağın iki ucu; ikisi de temsilciye görünür |
-| `Link` | `{ accountId, roleCode, isPrimary, validFrom?, validTo?, crossCountryReason? }`? | `contact.create` için evet; öteki türlerde gönderilmez | hekimle birlikte kurulacak bağ; `accountId` kayıtlı ve temsilciye görünür kurum (OD-22) |
+| `Link` | `{ accountId, roleCode, isPrimary, validFrom?, validTo?, crossCountryReason? }` (boş olabilir) | `contact.create` için evet; öteki türlerde gönderilmez | hekimle birlikte kurulacak bağ; `accountId` kayıtlı ve temsilciye görünür kurum (OD-22) |
 | `PendingKey` | string? | sunucu | `submitting` / `pending` / `applying` iken dolu: `*.update` için hedef kimliği, `account-contact.create` için kurum + hekim + rol, `PreviousProposalId` taşıyan `account.create` ve `contact.create` için `ChainRootId` (§3.2, §3.5.8); son durumda boş |
 | `Values` | sözlük (alan → değer) | `*.create` için evet | yalnız §4.2 izinli alanlar |
 | `Changes` | liste `{ field, before, after }` | `*.update` için evet | yalnız §4.2 izinli alanlar; en az bir alan; `before` sunucu doldurur |
@@ -1447,7 +1450,8 @@ kutu işaretlenince paketin özeti değişir; yeni onay satırı yeni sürüme v
 - [x] OD-21 ve OD-22 karara bağlandı; uygulanamayan yeni hekim önerisinin temsilciye görünümü (§3.5.8) ve e-imza kaydındaki ad (§3.11) kararları yazıldı (sahip kararları, 2026-12-26).
 - [ ] OD-5 (DL-1): Auth sahibinin dört katalog satırı için XMC-001 izni yazılı. Koşullu cevap alındı (2026-12-23): satırların adı ve kapsamı §3.10'da yazılıdır; izin, Auth sahibinin paketi onaylamasıyla geçerli olur. Dosyalar §5'te adıyla yazılıdır.
 - [ ] Work Center sahibi paketi onayladı (DL-6; §3.4.1).
-- [ ] CT-APR-02 bağımsız inceleme UYGUN.
+- [x] `status: ready-for-dev` — sahip kararı, 2026-12-28 (Beste: «geçir»). Kod izni ayrıdır; onay satırından sonra sahip verir, künyede `runtime_code_allowed: false` kalır.
+- [ ] CT-APR-02 bağımsız inceleme UYGUN (önceki sürüm 4ebff7fb UYGUN; bu sürüm için yeniden).
 - [ ] CT-APR-01 onay satırı (yüksek risk, yazandan farklı onaylayan); notu "yalnız DL-1 ve DL-6".
 - [ ] `verify_module_id.py --check-id MOD-0149-FU03 --parent MOD-0149` yeniden 0; `pack_readiness.py` 0 ENGEL.
 
@@ -1687,8 +1691,8 @@ AC-28 ve AC-32 her dilimde o dilimin komut ve kodlarıyla yeniden kanıtlanır.
 
 ## Handoff
 
-- Paket `draft`. İnceleme turu 8'in (KOŞULLU, F-35…F-37) bulguları bu sürümde işlendi (§18.8); kapanışı bağımsız inceleme ölçer. Sıradaki
-  adım: CT-APR-02 inceleme turu 9, sonra **yalnız DL-1 ve DL-6'yı** açan CT-APR-01 onay satırı (Work Center ve Auth sahibinin onayı
+- Paket `ready-for-dev` (sahip kararı, 2026-12-28); önceki sürüm 4ebff7fb tur 9'da UYGUN. Sıradaki
+  adım: bu sürümün CT-APR-02 incelemesi, sonra **yalnız DL-1 ve DL-6'yı** açan CT-APR-01 onay satırı (Work Center ve Auth sahibinin onayı
   dahil; §18.1). DL-1 ile DL-6 birbirini beklemez; DL-6 MOD-0023-FU06'nın DL-1…DL-5 dilimlerini (OD-21), DL-7 OD-13'ü bekler. DL-2
   DL-6, OD-12, OD-20 ve E-0'ı, DL-5 OD-7'yi bekler (§18.2).
 - Canlıya çıkış hem DL-7'yi (OD-23) hem DL-5'i (OD-23'ün gereği, CT uygulaması) bekler; kod beklemez (§18.3).
