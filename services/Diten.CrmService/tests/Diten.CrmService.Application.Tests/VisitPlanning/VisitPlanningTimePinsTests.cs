@@ -248,6 +248,31 @@ public sealed partial class VisitPlanningTests
         Assert.Empty(env.Session.DayPins);
     }
 
+    // ── WP-VW-W4-FIX-l · an unchanged time pin outlives narrower hours; a changed or unreadable time is checked ─────
+
+    [Fact]
+    public async Task An_unchanged_time_pin_survives_narrower_hours()
+    {
+        var env = Env.WithTwoDoctors();
+        await StorePinsAsync(env, ContactPin(env.DoctorA, "2026-09-10", "16:00"), ContactPin(env.DoctorB, "2026-09-11"));
+        var before = PinRows(env);
+        env.Capacities.Capacity = new Diten.CrmService.Domain.Entities.CycleCapacity { DailyWorkMinutes = 240 }; // now 09:00–13:00
+        var handler = PinHandler(env, Wednesday9Sep);
+
+        var unchanged = await handler.Handle(Update(env, WeekOf7Sep(
+            ContactPin(env.DoctorA, "2026-09-10", "16:00"), ContactPin(env.DoctorB, "2026-09-11"))), default);
+        Assert.Equal(200, unchanged.StatusCode);
+        Assert.Equal(before, PinRows(env));
+
+        var changed = await handler.Handle(Update(env, WeekOf7Sep(ContactPin(env.DoctorA, "2026-09-10", "15:00"))), default);
+        Assert.Equal((400, PlanningDayPins.PinTimeOutsideHours), (changed.StatusCode, changed.Errors![0]));
+
+        // an unreadable time is not "no time": it never matches the stored day pin
+        var unreadable = await handler.Handle(Update(env, WeekOf7Sep(ContactPin(env.DoctorB, "2026-09-11", "ten"))), default);
+        Assert.Equal((400, PlanningDayPins.PinTimeInvalid), (unreadable.StatusCode, unreadable.Errors![0]));
+        Assert.Equal(before, PinRows(env));
+    }
+
     // ── storage: the time is stored; an older pin (no time) reads as a day pin ────────────────────────────────────
 
     [Fact]

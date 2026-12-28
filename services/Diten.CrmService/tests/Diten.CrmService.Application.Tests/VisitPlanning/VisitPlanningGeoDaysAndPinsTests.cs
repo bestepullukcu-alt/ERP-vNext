@@ -374,6 +374,167 @@ public sealed partial class VisitPlanningTests
             (stored.WeekStart, stored.TargetType, stored.TargetId, stored.Date, stored.Scope));
     }
 
+    // ── WP-VW-W4-FIX-l · an unchanged pin is not re-checked (today = Wed 9 Sep, the week of 7 Sep still a draft) ───
+
+    private static readonly DateTimeOffset Wednesday9Sep = new(2026, 9, 9, 8, 0, 0, TimeSpan.Zero);
+
+    private static DayPinInput ContactPin(Guid doctor, string date, string? time = null) => new("contact", doctor, null, date, "visit", time);
+
+    private static DayPinsInput WeekOf7Sep(params DayPinInput[] pins) => new(Week7Sep, pins);
+
+    private static string[] PinRows(Env env) => env.Session.DayPins
+        .Select(p => $"{p.WeekStart}|{p.TargetType}|{p.TargetId}|{p.ContactId}|{p.Date}|{p.Scope}|{p.StartTime}")
+        .OrderBy(x => x, StringComparer.Ordinal).ToArray();
+
+    /// <summary>Stores the week's pins through the production handler while every day is still ahead (Sat 5 Sep).</summary>
+    private async Task StorePinsAsync(Env env, params DayPinInput[] pins)
+        => Assert.Equal(200, (await PinHandler(env, Saturday5Sep).Handle(Update(env, WeekOf7Sep(pins)), default)).StatusCode);
+
+    [Fact]
+    public async Task Moving_a_visit_keeps_an_unchanged_pin_of_a_past_day()
+    {
+        var env = Env.WithTwoDoctors();
+        await StorePinsAsync(env, ContactPin(env.DoctorA, "2026-09-07"), ContactPin(env.DoctorB, "2026-09-10"));
+
+        // the client sends the whole week; Monday's row is the same after normalization (type casing, absent scope)
+        var moved = await PinHandler(env, Wednesday9Sep).Handle(Update(env, WeekOf7Sep(
+            new DayPinInput(" Contact ", env.DoctorA, null, "2026-09-07", null), ContactPin(env.DoctorB, "2026-09-11"))), default);
+
+        Assert.Equal(200, moved.StatusCode);
+        Assert.Equal(2, env.Session.DayPins.Count);
+        Assert.Equal("2026-09-07", env.Session.DayPins.Single(p => p.TargetId == env.DoctorA).Date);
+        Assert.Equal("2026-09-11", env.Session.DayPins.Single(p => p.TargetId == env.DoctorB).Date);
+    }
+
+    [Fact]
+    public async Task Unpinning_works_while_the_week_holds_a_past_pin()
+    {
+        var env = Env.WithTwoDoctors();
+        await StorePinsAsync(env, ContactPin(env.DoctorA, "2026-09-07"), ContactPin(env.DoctorB, "2026-09-10"));
+
+        var unpinned = await PinHandler(env, Wednesday9Sep)
+            .Handle(Update(env, WeekOf7Sep(ContactPin(env.DoctorA, "2026-09-07"))), default);
+
+        Assert.Equal(200, unpinned.StatusCode);
+        var left = Assert.Single(env.Session.DayPins);
+        Assert.Equal((env.DoctorA, "2026-09-07"), (left.TargetId, left.Date));
+    }
+
+    [Fact]
+    public async Task A_new_pin_on_a_past_day_is_still_refused()
+    {
+        var env = Env.WithTwoDoctors();
+        await StorePinsAsync(env, ContactPin(env.DoctorA, "2026-09-07"));
+        var before = PinRows(env);
+
+        // another target already sits on that Monday: it does not open the day for a new one
+        var refused = await PinHandler(env, Wednesday9Sep).Handle(Update(env, WeekOf7Sep(
+            ContactPin(env.DoctorA, "2026-09-07"), ContactPin(env.DoctorB, "2026-09-07"))), default);
+
+        Assert.Equal((400, PlanningDayPins.PinNotWorkingDay), (refused.StatusCode, refused.Errors![0]));
+        Assert.Equal(before, PinRows(env)); // nothing written by a refusal
+    }
+
+    [Theory]
+    [InlineData(null, "contact", "2026-09-08", "visit", null)] // the day (Tuesday, past too)
+    [InlineData("10:00", "contact", "2026-09-07", "visit", "11:00")] // the time
+    [InlineData(null, "contact", "2026-09-07", "institution", null)] // the scope
+    [InlineData(null, "pharmacy", "2026-09-07", "visit", null)] // the target type
+    public async Task A_changed_past_pin_is_still_refused(string? storedTime, string type, string date, string scope, string? time)
+    {
+        var env = Env.WithTwoDoctors();
+        await StorePinsAsync(env, ContactPin(env.DoctorA, "2026-09-07", storedTime));
+        var before = PinRows(env);
+
+        var refused = await PinHandler(env, Wednesday9Sep).Handle(Update(env, WeekOf7Sep(
+            new DayPinInput(type, env.DoctorA, null, date, scope, time))), default);
+
+        Assert.Equal((400, PlanningDayPins.PinNotWorkingDay), (refused.StatusCode, refused.Errors![0]));
+        Assert.Equal(before, PinRows(env));
+    }
+
+    [Fact]
+    public async Task An_unchanged_pin_survives_a_later_holiday()
+    {
+        var env = Env.WithTwoDoctors();
+        await StorePinsAsync(env, ContactPin(env.DoctorA, "2026-09-10"));
+        var before = PinRows(env);
+        env.WorkingDays.Holidays.Add(Thu10); // announced after the pin was stored; still ahead of today
+        var handler = PinHandler(env, Wednesday9Sep);
+
+        Assert.Equal(200, (await handler.Handle(Update(env, WeekOf7Sep(ContactPin(env.DoctorA, "2026-09-10"))), default)).StatusCode);
+        Assert.Equal(before, PinRows(env));
+
+        var added = await handler.Handle(Update(env, WeekOf7Sep(
+            ContactPin(env.DoctorA, "2026-09-10"), ContactPin(env.DoctorB, "2026-09-10"))), default);
+        Assert.Equal((400, PlanningDayPins.PinNotWorkingDay), (added.StatusCode, added.Errors![0]));
+        Assert.Equal(before, PinRows(env));
+    }
+
+    [Fact]
+    public async Task An_unchanged_pin_keeps_the_stored_contact()
+    {
+        var env = Env.WithTwoDoctors();
+        await StorePinsAsync(env, ContactPin(env.DoctorA, "2026-09-07"));
+
+        var saved = await PinHandler(env, Wednesday9Sep).Handle(Update(env, WeekOf7Sep(
+            new DayPinInput("contact", env.DoctorA, env.DoctorB, "2026-09-07", "visit"))), default);
+
+        Assert.Equal(200, saved.StatusCode);
+        Assert.Equal(env.DoctorA, Assert.Single(env.Session.DayPins).ContactId);
+    }
+
+    [Fact]
+    public async Task The_last_row_of_a_repeated_target_wins_when_it_is_the_unchanged_one()
+    {
+        var env = Env.WithTwoDoctors();
+        await StorePinsAsync(env, ContactPin(env.DoctorA, "2026-09-07"));
+        var before = PinRows(env);
+
+        // the same target twice: Friday (new) first, then the stored Monday row
+        var saved = await PinHandler(env, Wednesday9Sep).Handle(Update(env, WeekOf7Sep(
+            ContactPin(env.DoctorA, "2026-09-11"), ContactPin(env.DoctorA, "2026-09-07"))), default);
+
+        Assert.Equal(200, saved.StatusCode);
+        Assert.Equal(before, PinRows(env)); // one row per target, not both days
+    }
+
+    [Fact]
+    public async Task Another_weeks_pin_is_not_a_match()
+    {
+        var env = Env.WithTwoDoctors();
+        // never written by production: another week's key with a day of the asked week — it measures the week condition alone
+        env.Session.DayPins.Add(new PlanningDayPin
+        {
+            WeekStart = "2026-09-14", TargetType = PlannedVisitTargetType.Contact, TargetId = env.DoctorA, ContactId = env.DoctorA,
+            Date = "2026-09-07", Scope = PlanningDayPinScopes.Visit
+        });
+        var before = PinRows(env);
+
+        var refused = await PinHandler(env, Wednesday9Sep)
+            .Handle(Update(env, WeekOf7Sep(ContactPin(env.DoctorA, "2026-09-07"))), default);
+
+        Assert.Equal((400, PlanningDayPins.PinNotWorkingDay), (refused.StatusCode, refused.Errors![0]));
+        Assert.Equal(before, PinRows(env));
+    }
+
+    [Fact]
+    public async Task An_approved_or_past_week_is_409_even_with_unchanged_pins()
+    {
+        var env = Env.WithTwoDoctors();
+        await StorePinsAsync(env, ContactPin(env.DoctorA, "2026-09-07"));
+        var before = PinRows(env);
+        var unchanged = WeekOf7Sep(ContactPin(env.DoctorA, "2026-09-07"));
+
+        var past = await PinHandler(env, new DateTimeOffset(2026, 9, 14, 8, 0, 0, TimeSpan.Zero)).Handle(Update(env, unchanged), default);
+        Assert.Equal((409, PlanningSessionErrorCodes.WeekInPast), (past.StatusCode, past.Errors![0]));
+
+        env.Session.Weeks.Add(new PlanningWeek { WeekStart = Week7Sep, Status = PlanningWeekStatus.Approved });
+        var approved = await PinHandler(env, Wednesday9Sep).Handle(Update(env, unchanged), default);
+        Assert.Equal((409, PlanningSessionErrorCodes.WeekAlreadyApproved), (approved.StatusCode, approved.Errors![0]));
+        Assert.Equal(before, PinRows(env));
+    }
+
     [Fact]
     public async Task A_pin_whose_target_has_no_visit_that_week_is_ignored_with_a_warning()
     {
