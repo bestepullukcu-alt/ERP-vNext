@@ -1,12 +1,12 @@
 ---
-status: kayıt — sahip kararları alındı (Beste, 2026-12-07); bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-07
+status: kayıt — sahip kararları alındı (Beste, 2026-12-07, 2026-12-25 ve 2026-12-26); bu belge yeni karar vermez, alınmış kararları kayda geçirir
+decided: 2026-12-07; 2026-12-25 (K-FU06-22, K-FU06-23); 2026-12-26 (K-FU06-24, K-FU06-25, K-FU06-26, K-FU06-27)
 module: MOD-0162
 work_packages: MOD-0162-FU06 (Saha temsilcisinin içerik dosyasına erişimi — DOC-2, DOC-1, DOC-6, DOC-3) — taslak paket
-decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası); K-FU06-17, K-FU06-18 (kapalı, beşinci tur — inceleme 7286779b sonrası); K-FU06-19, K-FU06-20 (kapalı, altıncı tur — inceleme b477c9af sonrası) — hepsi 2026-12-07
+decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası); K-FU06-17, K-FU06-18 (kapalı, beşinci tur — inceleme 7286779b sonrası); K-FU06-19, K-FU06-20 (kapalı, altıncı tur — inceleme b477c9af sonrası) — hepsi 2026-12-07; K-FU06-22, K-FU06-23 (kapalı, yedinci tur — inceleme a19ce1a3 sonrası, 2026-12-25); K-FU06-24 (kapalı, sekizinci tur — inceleme 7e0fff89 sonrası, 2026-12-26); K-FU06-25, K-FU06-26 (kapalı, dokuzuncu tur — inceleme 2e763334 sonrası, 2026-12-26); K-FU06-27 (kapalı, onuncu tur — inceleme e1d9b91d sonrası, 2026-12-26)
 ---
 
-# MOD-0162-FU06 — sahip kararları (2026-12-07)
+# MOD-0162-FU06 — sahip kararları (2026-12-07, 2026-12-25, 2026-12-26)
 
 > **Karar sahibi:** commercial-suite sahibi (Beste, K2). Bu pakette Platform tarafının onayı da Beste'dedir (FU06-K6).
 > **Sınır:** Bu kayıt push, PR, birleştirme, kod ya da dağıtım izni değildir.
@@ -102,3 +102,60 @@ koordinatör (CT) üzerinden iletildi.
 | K-FU06-20 | Sayfalı tam eşitlemede atlanan sınır satırı istemcide hiç yoksa (ör. cihaz çevrimdışıyken yayımlanmış içerik) K-FU06-17 teyidi onu görmez ve sonraki `updatedSince` yanıtına da girmez (F-3) | **(a)** Kabul edilmiş risk, bir sonraki oturuma kadar sınırlı: satır bir sonraki oturumun tam eşitlemesinde gelir. Sunucu değişmez; sayfalı tam eşitlemeden sonra ek sayfasız doğrulama istenmez. Paketin §11.4'üne ve AC-33'e yazılır |
 
 Teyit (Beste, 2026-12-07): K-FU06-19'un "temsilciye asla verilmez" kuralı `crm.knowledge.path.manage` ve `crm.knowledge.path.publish` için de geçerlidir (paket yazarının tamamlaması onaylandı). Rol belgesine satır eklendi (PR #508, 8993d858e).
+
+## Yedinci tur — inceleme a19ce1a3 sonrası (Beste, 2026-12-25)
+
+> Sahip iki öneriyi kabul etti; karar koordinatör (CT) üzerinden iletildi. Yukarıdaki kararları değiştirmez. Kaynak: `docs/records/reviews/MOD-0162-FU06/2026-12-25-a19ce1a3.md`
+> (F-2, F-6). Kanıtlar `origin/main` b0b6c0e02'de ölçüldü. Seçeneklerin etkisi paketin §19.2'sindedir.
+
+| Kimlik | Soru (bulgu) | Seçenekler | Öneri | Sahip kararı |
+|---|---|---|---|---|
+| K-FU06-22 | FU06'dan önceki MLR revizyonu dosyayı saklamıyor; belge ya da sürüm MLR'den sonra değiştiyse K-FU06-21'in yeniden kaydı yeni dosyayı sabitler ve içerik "MLR onaylı" görünür (F-2; FU06-K2 ve K-FU06-5 ile çelişir). Amaç: MLR onayından sonra dosya değişirse yeni dosya onaylı görünmesin | (a) eski revizyon yalnız `PinnedFile.UploadedAt` gönderim anından sonra değilse eşleşir — `FileRef` önceden yüklenmiş başka belgeye çevrilince amacı karşılamaz · (a+) (a) + `FileRef`'i FU06'dan sonra değişen içerik eşleşmez + FU06 canlıya çıkarken, toplu kayıttan önce, MLR'li eski içeriklerin belgesini yazar bir kez kontrol eder · (b) risk kabul edilir, yazar elle karşılaştırır · (c) eski revizyon hiç eşleşmez. Açık sınır: FU06'dan **önceki** `FileRef` değişimi izsizdir; (a+)'da onu yalnız yazar kontrolü (beyan) kapatır | (a+) | **(a+)** — «Dosya değişirse eski onay düşer; yeni MLR ya da elle teyit gerekir. Yanlış dosyayı düzeltmek de buna dahil.» (2026-12-25) |
+| K-FU06-23 | Sabitlenen sürüm değişince (`RepinFileVersion`, `FileRef` aynı) çeviriler `needs_assessment` olsun mu? (F-6; bugün ölçüt yalnız metin alanlarına bakıyor — `KnowledgeContentCommandHandlers.cs:502-507`) | (a) olur; ilk sabitleme hariç · (b) kapsam dışı, takip | (a) | **(a)** — «Asıl dosya değişince çeviriler yeniden kontrol edilir.» (2026-12-25) |
+
+Not (F-1): K-FU06-21'in (`crm-mobile-answers-2026-12-09-owner-decisions.md`) canlı kabul ölçümü pakette
+`contentStatus=published&includeArchived=false&filePinned=false` sorgusuyla yazıldı; süzgeçsiz liste kaydedilemeyen arşivli
+satır yüzünden boşalmayabilir. Kararın özü (yazar bir kez kaydeder) değişmez.
+
+## Sekizinci tur — inceleme 7e0fff89 sonrası (Beste, 2026-12-26)
+
+> Sahip öneriyi kabul etti; karar koordinatör (CT) üzerinden iletildi. Kaynak: `docs/records/reviews/MOD-0162-FU06/2026-12-26-7e0fff89.md` (F-8). Kanıtlar `origin/main`
+> 5f2784028'de okundu. Öteki bulgular (F-7, F-9…F-14) var olan kararları netleştirir; paketin §18.2'sinde yerleri yazılıdır.
+
+| Kimlik | Soru (bulgu) | Seçenekler | Öneri | Sahip kararı |
+|---|---|---|---|---|
+| K-FU06-24 | Video içeriğe adresle (`Url`) bağlanır; MLR'den sonra adres başka videoya çevrilirse içerik "MLR onaylı" kalıyor (F-8) | (a) `Url` değişimi de eski onayı düşürür; yeni MLR ya da elle teyit gerekir · (b) sınır adıyla kabul edilir | (a) | **(a)** — «düşsün» (soru: «Video adresi değişince eski MLR onayı düşsün mü?», 2026-12-26) |
+
+## Dokuzuncu tur — inceleme 2e763334 sonrası (Beste, 2026-12-26)
+
+> Sahip iki öneriyi kabul etti; karar koordinatör (CT) üzerinden iletildi. Kaynak: `docs/records/reviews/MOD-0162-FU06/2026-12-26-2e763334.md` (F-15, F-20). Kanıtlar
+> `origin/main` 5f2784028'de okundu. Öteki bulgular (F-16…F-19) var olan kararları netleştirir; paketin §18.3'ünde yerleri yazılıdır.
+
+| Kimlik | Soru (bulgu) | Seçenekler | Öneri | Sahip kararı |
+|---|---|---|---|---|
+| K-FU06-25 | Yazar içeriği elle "Doktora gösterilebilir = Evet" yaptı; sonra dosya, sabit sürüm ya da video adresi değişti. Elle verilmiş `yes` kalıyor: eski dosya için verilen teyit yeni dosya için de geçerli görünüyor (F-15) | (a) Update bunlardan birini değiştirirken aynı istekte `yes` açıkça gönderilmemişse saklı `yes` `auto` olur; form yazardan yeniden teyit ister · (b) sınır adıyla kabul edilir ve pakete yazılır | (a) | **(a)** — «soruların önerilerin gibi» (2026-12-26). `no` düşmez |
+| K-FU06-26 | MLR'den sonra serbest metin `FileRef` değişirse ya da boşalırsa yeni revizyonda içerik "MLR onaylı" kalıyor; adım `FileRef`'i saklamıyor (F-20) | (a) adım `FileRef`'i de saklar ve `SameText` ile karşılaştırılır; değişince onay düşer · (b) serbest metin `FileRef` adıyla sınıra eklenir | (a) | **(a)** — «soruların önerilerin gibi» (2026-12-26) |
+
+Not (K-FU06-22 ile ilişki): bu alanı taşımayan eski revizyonlarda davranış değişmez; `FileRef`'in FU06'dan sonraki değişimini
+`FileRefChangedAt` izi düşürür. Not (F-16): canlı yazar kontrolü satır bazında yürür — içerik, kendi sonucu kayda geçmeden
+kaydedilmez; K-FU06-22'nin "toplu kayıttan önce kontrol" koşulu her satır için aynen geçerlidir.
+
+## Onuncu tur — inceleme e1d9b91d sonrası (Beste, 2026-12-26)
+
+> Karar koordinatör (CT) üzerinden iletildi. Kaynak: `docs/records/reviews/MOD-0162-FU06/2026-12-26-e1d9b91d.md` (F-24). Öteki
+> bulgular (F-21…F-23) var olan kararı netleştirir; paketin §18.4'ünde yerleri yazılıdır.
+
+| Kimlik | Soru (bulgu) | Seçenekler | Öneri | Sahip kararı |
+|---|---|---|---|---|
+| K-FU06-27 | «Yazar formda "Evet, doktora gösterilebilir" derken başka biri aynı belgeye yeni sürüm yüklerse, "Evet" yazarın görmediği sürüme yazılır. Bunu bilinen sınır olarak yazalım mı, yoksa sistem engellesin mi?» (F-24) | (a) adıyla bilinen sınır olarak pakete yazılır · (b) sistem engeller: form gördüğü sürümün kimliğini gönderir, uyuşmazsa `yes` yazılmaz (kabaca bir komut alanı, bir ret kodu, yedi kod dosyası, yedi dil dosyası) | (a) | **(a)** — «bilinen sınır olarak yazalım» (2026-12-26) |
+
+Not (K-FU06-27): sahibe sorulan örnek belgeye yeni sürüm yüklenmesidir. Paket aynı sınırın ikinci yolunu da adıyla yazar: form
+açıkken başka bir yazar içeriğin sabit sürümünü taşırsa (F-24). Bu ek, inceleme bulgusundan gelir; sahibin sözü değildir.
+
+Not (K-FU06-25, F-22): kural yalnız alan gönderilmezse ya da boşsa işler; açıkça gönderilen `yes`, `no` ve `auto` her zaman
+yazılır, saklı `no` düşmez. Bu, kararın pakette netleşen okumasıdır; yeni karar değildir.
+
+## Geliştirmeye hazır — inceleme ab1bc4cd (UYGUN) sonrası (Beste, 2026-12-28)
+
+«İçerik dosyası paketini (FU06) "geliştirmeye hazır" durumuna geçireyim mi?» — **«geçir»**. Kod izni değildir; CT-APR-01 onay satırı
+ve sahibin ayrı kod izni beklenir. Pakette kural, alan, dilim ve ölçüt değişmedi.

@@ -55,7 +55,13 @@ public enum AuditOperation
     Logout = 13,
     PermissionDenied = 14,
     Execute = 15,
-    LifecycleTransition = 16
+    LifecycleTransition = 16,
+
+    /// <summary>
+    /// MOD-0021-FU03 DL-4 (G-b) — a single-entity read (AUD-001 §7). Additive; the library mirror
+    /// (CentralAuditPlatformValues.Operations) carries the same number.
+    /// </summary>
+    Read = 17
 }
 
 public enum AuditOutcome

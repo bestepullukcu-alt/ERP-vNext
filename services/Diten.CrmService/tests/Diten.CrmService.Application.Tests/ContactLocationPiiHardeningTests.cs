@@ -211,7 +211,7 @@ public sealed class ContactLocationPiiHardeningTests
         var contacts = new FakeContactRepo(); contacts.Items.Add(contact);
         var links = new FakeLinkRepo();
         var audit = new CapturingAudit();
-        var handler = new LinkContactToAccountHandler(Ctx(), accounts, contacts, links, new ConfigurableValidator(), audit);
+        var handler = new LinkContactToAccountHandler(Ctx(), accounts, contacts, links, new ConfigurableValidator(), audit, Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         return (handler, links, audit);
     }
 
@@ -273,7 +273,7 @@ public sealed class ContactLocationPiiHardeningTests
     {
         var accounts = new FakeAccountRepo(); accounts.Items.Add(a); accounts.Items.Add(b);
         var rels = new FakeRelRepo();
-        var handler = new CreateAccountRelationshipHandler(Ctx(), accounts, rels, new ConfigurableValidator(), new FakeMetadataReader(), new CapturingAudit());
+        var handler = new CreateAccountRelationshipHandler(Ctx(), accounts, rels, new ConfigurableValidator(), new FakeMetadataReader(), new CapturingAudit(), Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         return (handler, rels);
     }
 

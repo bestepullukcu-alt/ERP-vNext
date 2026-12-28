@@ -8,6 +8,7 @@ using Diten.Platform.Application.Features.Meetings.Services;
 using Diten.Platform.Application.Tests.Tasks;
 using Diten.Platform.Domain.Entities.Meetings;
 using Diten.Platform.Domain.Entities.Tasks;
+using Diten.Platform.Domain.Enums.Meetings;
 using Diten.Platform.Domain.Enums.Tasks;
 using MediatR;
 using Xunit;
@@ -138,6 +139,28 @@ public sealed class MeetingFollowUpCommandHandlerTests
 
         Assert.True(result.IsSuccessful);
         Assert.Equal(0, result.Data!.CarriedAgendaItemCount);
+    }
+
+    [Fact]
+    public async Task S28_a_source_meeting_the_caller_cannot_view_is_404_FollowUpNotFound_with_the_same_body_and_nothing_is_written()
+    {
+        var (handler, meetings, agendaItems, links, mediator) = Build(Guid.NewGuid(), new FakeTaskItemRepository(), TaskTestData.Other);
+        SeedSourceMeeting(meetings); // organized by Me; Other is neither organizer nor attendee
+
+        var result = await handler.Handle(
+            new ScheduleFollowUpMeetingCommand(
+                SourceMeetingId,
+                new ScheduleFollowUpMeetingRequest(
+                    DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddHours(1), null, null, null, null, null, null, "key-hidden"),
+                CorrelationId),
+            CancellationToken.None);
+
+        Assert.False(result.IsSuccessful);
+        Assert.Equal(404, result.StatusCode);
+        Assert.Equal(MeetingReasonCodes.FollowUpNotFound, result.ReasonCode);
+        Assert.Equal("This meeting could not be found.", result.Errors[0]);
+        Assert.Equal(0, mediator.CreateMeetingCallCount);
+        Assert.Empty(links.Items);
     }
 
     [Fact]
@@ -282,8 +305,15 @@ public sealed class MeetingFollowUpCommandHandlerTests
         {
             var newMeetingId = Guid.NewGuid();
             var tasks = new FakeTaskItemRepository(MakeTask(mine, "Benim işim", TaskLifecycle.Open), hidden);
-            var (handler, meetings, agendaItems, links, _) = Build(newMeetingId, tasks, scheduler);
+            var attendees = new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant };
+            var (handler, meetings, agendaItems, links, _) = Build(newMeetingId, tasks, scheduler, attendees);
             SeedSourceMeeting(meetings);
+            if (scheduler == TaskTestData.Other)
+            {
+                // S28 — a scheduler who is not the source organizer must be a party of the source: an attendee row.
+                await attendees.CreateAsync(new MeetingAttendee { TenantId = TaskTestData.Tenant, MeetingId = SourceMeetingId, UserId = scheduler });
+            }
+
             await SeedAgendaItem(agendaItems, (await SeedAgendaLink(links, mine)).Id, sortOrder: 0);
             await SeedAgendaItem(agendaItems, (await SeedAgendaLink(links, notMine)).Id, sortOrder: 1);
 
@@ -293,7 +323,9 @@ public sealed class MeetingFollowUpCommandHandlerTests
                     new ScheduleFollowUpMeetingRequest(
                         DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddHours(1), null, null, null, null, null, null,
                         "key-read-" + scheduler),
-                    CorrelationId),
+                    CorrelationId,
+                    // The series sweep has no person: it acts as a system-origin marker naming the series organizer.
+                    SystemOrigin: scheduler == Guid.Empty ? new MeetingSystemOrigin(TaskTestData.Me) : null),
                 CancellationToken.None);
 
             Assert.True(result.IsSuccessful);
@@ -306,6 +338,442 @@ public sealed class MeetingFollowUpCommandHandlerTests
             Assert.DoesNotContain(carried, a => a.Text.Contains("işi", StringComparison.Ordinal) || a.Text.Contains("işim", StringComparison.Ordinal));
             Assert.Equal([mine, notMine], carried.Select(a => TargetOf(links, a)).ToList());
         }
+    }
+
+
+    // ── S28-10 (K-5, review 05 F-29) — the creator rule on the follow-up path ──────────────────────────────────
+
+    private static async Task<CreateMeetingCommand> SentCreateCommandAsync(
+        Guid scheduler, Action<FakeMeetingAttendeeRepository>? seedAttendees = null,
+        FakeActorPermissionContext? permissions = null, MeetingSystemOrigin? systemOrigin = null)
+    {
+        var attendees = new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant };
+        var (handler, meetings, _, _, mediator) = Build(Guid.NewGuid(), new FakeTaskItemRepository(), scheduler, attendees, permissions);
+        SeedSourceMeeting(meetings); // organized by Me
+        seedAttendees?.Invoke(attendees);
+
+        var result = await handler.Handle(
+            new ScheduleFollowUpMeetingCommand(
+                SourceMeetingId,
+                new ScheduleFollowUpMeetingRequest(
+                    DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddHours(1), null, null, null, null, null, null, "key-rule-" + Guid.NewGuid()),
+                CorrelationId,
+                SystemOrigin: systemOrigin),
+            CancellationToken.None);
+
+        Assert.True(result.IsSuccessful);
+        return Assert.IsType<CreateMeetingCommand>(mediator.LastCreateMeetingCommand);
+    }
+
+    [Fact]
+    public async Task S28_a_scheduler_who_is_no_party_of_the_source_keeps_the_creator_rule()
+    {
+        // Reaches the source only through read-all; not the organizer, no attendee row.
+        var sent = await SentCreateCommandAsync(
+            TaskTestData.Other, permissions: new FakeActorPermissionContext(MeetingPermissions.ReadAll));
+
+        Assert.True(sent.RequireCreatorCanView);
+        Assert.Null(sent.SystemOrigin);
+        Assert.Null(sent.PreAcceptedUserId);
+    }
+
+    [Fact]
+    public async Task S28_the_source_organizer_does_not_get_the_creator_rule()
+    {
+        var sent = await SentCreateCommandAsync(TaskTestData.Me);
+
+        Assert.False(sent.RequireCreatorCanView);
+    }
+
+    [Theory]
+    [InlineData(InvitationResponse.Pending)]
+    [InlineData(InvitationResponse.Accepted)]
+    [InlineData(InvitationResponse.Declined)]
+    public async Task S28_a_source_attendee_does_not_get_the_creator_rule_whatever_their_answer(InvitationResponse answer)
+    {
+        var sent = await SentCreateCommandAsync(TaskTestData.Other, attendees => attendees.CreateAsync(new MeetingAttendee
+        {
+            TenantId = TaskTestData.Tenant, MeetingId = SourceMeetingId, UserId = TaskTestData.Other, InvitationResponse = answer
+        }).GetAwaiter().GetResult());
+
+        Assert.False(sent.RequireCreatorCanView);
+    }
+
+    [Fact]
+    public async Task S28_under_the_system_origin_marker_the_creator_rule_is_off_and_the_marker_is_forwarded()
+    {
+        var origin = new MeetingSystemOrigin(TaskTestData.Me);
+
+        var sent = await SentCreateCommandAsync(Guid.Empty, systemOrigin: origin);
+
+        Assert.False(sent.RequireCreatorCanView);
+        Assert.Same(origin, sent.SystemOrigin);
+    }
+
+    // ── S28-10 (Q25) — the scheduler as attendee, handler level over a recording mediator ─────────────────────────────
+
+    private static ScheduleFollowUpMeetingRequest RequestWith(
+        Guid? organizer = null, IReadOnlyList<Guid>? attendees = null, string key = "key-q25")
+        => new(DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddHours(1), null, null, null, organizer, null, attendees, key);
+
+    private static async Task<CreateMeetingCommand> SentAsync(
+        Guid scheduler, ScheduleFollowUpMeetingRequest request, bool asAttendee = false,
+        FakeActorPermissionContext? permissions = null, MeetingSystemOrigin? systemOrigin = null)
+    {
+        var attendees = new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant };
+        var (handler, meetings, _, _, mediator) = Build(Guid.NewGuid(), new FakeTaskItemRepository(), scheduler, attendees, permissions);
+        SeedSourceMeeting(meetings); // organized by Me
+        if (asAttendee)
+        {
+            await attendees.CreateAsync(new MeetingAttendee { TenantId = TaskTestData.Tenant, MeetingId = SourceMeetingId, UserId = scheduler });
+        }
+
+        var result = await handler.Handle(new ScheduleFollowUpMeetingCommand(SourceMeetingId, request, CorrelationId, SystemOrigin: systemOrigin), CancellationToken.None);
+
+        Assert.True(result.IsSuccessful);
+        return Assert.IsType<CreateMeetingCommand>(mediator.LastCreateMeetingCommand);
+    }
+
+    [Fact]
+    public async Task Q25_a_source_attendee_who_is_not_the_new_organizer_is_added_and_pre_accepted()
+    {
+        var sent = await SentAsync(TaskTestData.Other, RequestWith(), asAttendee: true);
+
+        Assert.Equal([TaskTestData.Other], sent.Request.AttendeeUserIds);
+        Assert.Equal(TaskTestData.Other, sent.PreAcceptedUserId);
+    }
+
+    [Fact]
+    public async Task Q25_a_request_that_already_names_the_scheduler_gets_exactly_one_scheduler_entry()
+    {
+        var colleague = Guid.NewGuid();
+        var sent = await SentAsync(TaskTestData.Other, RequestWith(attendees: [colleague, TaskTestData.Other]), asAttendee: true);
+
+        Assert.Equal([colleague, TaskTestData.Other], sent.Request.AttendeeUserIds);
+        Assert.Equal(TaskTestData.Other, sent.PreAcceptedUserId);
+    }
+
+    [Fact]
+    public async Task Q25_the_source_organizer_naming_another_organizer_is_added_and_pre_accepted()
+    {
+        var sent = await SentAsync(TaskTestData.Me, RequestWith(organizer: Guid.NewGuid()));
+
+        Assert.Equal([TaskTestData.Me], sent.Request.AttendeeUserIds);
+        Assert.Equal(TaskTestData.Me, sent.PreAcceptedUserId);
+    }
+
+    [Fact]
+    public async Task Q25_the_source_organizer_who_stays_the_organizer_is_not_added()
+    {
+        var sent = await SentAsync(TaskTestData.Me, RequestWith());
+
+        Assert.Null(sent.Request.AttendeeUserIds);
+        Assert.Null(sent.PreAcceptedUserId);
+    }
+
+    [Fact]
+    public async Task Q25_a_read_all_caller_who_is_no_party_is_not_added()
+    {
+        var sent = await SentAsync(
+            TaskTestData.Other, RequestWith(), permissions: new FakeActorPermissionContext(MeetingPermissions.ReadAll));
+
+        Assert.Null(sent.Request.AttendeeUserIds);
+        Assert.Null(sent.PreAcceptedUserId);
+        Assert.True(sent.RequireCreatorCanView);
+    }
+
+    [Fact]
+    public async Task Q25_a_non_party_who_lists_themself_is_not_pre_accepted()
+    {
+        var sent = await SentAsync(
+            TaskTestData.Other, RequestWith(attendees: [TaskTestData.Other]),
+            permissions: new FakeActorPermissionContext(MeetingPermissions.ReadAll));
+
+        Assert.Equal([TaskTestData.Other], sent.Request.AttendeeUserIds);
+        Assert.Null(sent.PreAcceptedUserId);
+    }
+
+    [Fact]
+    public async Task Q25_under_the_marker_the_request_list_is_forwarded_as_it_is_with_no_caller_id_and_no_pre_accept()
+    {
+        var a = Guid.NewGuid();
+        var b = Guid.NewGuid();
+        var named = await SentAsync(Guid.Empty, RequestWith(attendees: [a, b]), systemOrigin: new MeetingSystemOrigin(TaskTestData.Me));
+        var none = await SentAsync(Guid.Empty, RequestWith(), systemOrigin: new MeetingSystemOrigin(TaskTestData.Me));
+
+        Assert.Equal([a, b], named.Request.AttendeeUserIds);
+        Assert.Null(named.PreAcceptedUserId);
+        Assert.DoesNotContain(Guid.Empty, named.Request.AttendeeUserIds!);
+        Assert.Null(none.Request.AttendeeUserIds);
+        Assert.Null(none.PreAcceptedUserId);
+    }
+
+    // ── S28-10 (review 06 F-35) — the follow-up's own idempotency link checks its target ────────────────────────────
+
+    private static async Task<(ScheduleFollowUpMeetingHandler Handler, FollowUpMediator Mediator, FakeRecordLinkRepository Links, FakeAgendaItemRepository Agenda, Guid TargetId)>
+        WithExistingLinkAsync(Guid caller, bool targetExists, Guid? targetOrganizer, string key)
+    {
+        var targetId = Guid.NewGuid();
+        var attendees = new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant };
+        var (handler, meetings, agenda, links, mediator) = Build(Guid.NewGuid(), new FakeTaskItemRepository(), caller, attendees);
+        SeedSourceMeeting(meetings);
+        if (caller != TaskTestData.Me)
+        {
+            await attendees.CreateAsync(new MeetingAttendee { TenantId = TaskTestData.Tenant, MeetingId = SourceMeetingId, UserId = caller });
+        }
+
+        if (targetExists)
+        {
+            meetings.Seed(new Meeting
+            {
+                Id = targetId, TenantId = TaskTestData.Tenant, Title = "Hedef", MeetingTypeId = TypeId,
+                StartAt = DateTimeOffset.UtcNow, EndAt = DateTimeOffset.UtcNow.AddHours(1),
+                OrganizerUserId = targetOrganizer ?? TaskTestData.Me, FollowUpOfMeetingId = SourceMeetingId,
+                IdempotencyKey = "target-" + targetId.ToString("N")
+            });
+        }
+
+        var linkService = new RecordLinkService(links, new FakeTenantContext(TaskTestData.Tenant), new FakeCurrentUserContext(TaskTestData.Me));
+        await linkService.AddLinkAsync(
+            new RecordLinkEndpoint(RecordLinkModuleCodes.Meetings, SourceMeetingId),
+            new RecordLinkEndpoint(RecordLinkModuleCodes.Meetings, targetId),
+            RecordLinkTypes.FollowUp,
+            new MeetingIdempotencyKeyResolver().ResolveForFollowUp(SourceMeetingId, caller, key));
+        await agenda.CreateAsync(new AgendaItem
+        {
+            TenantId = TaskTestData.Tenant, MeetingId = targetId, Text = MeetingAgendaCodes.CarriedOpenAction, SortOrder = 0,
+            RecordLinkId = Guid.NewGuid(), CarriedFromMeetingId = SourceMeetingId
+        });
+        return (handler, mediator, links, agenda, targetId);
+    }
+
+    private static ScheduleFollowUpMeetingCommand RetryOf(string key)
+        => new(SourceMeetingId, RequestWith(key: key), CorrelationId);
+
+    [Fact]
+    public async Task S28_the_link_target_the_caller_can_view_answers_200_with_the_id_and_count_whatever_its_lifecycle()
+    {
+        var (handler, mediator, _, _, targetId) = await WithExistingLinkAsync(TaskTestData.Me, true, TaskTestData.Me, "key-link-ok");
+
+        var response = await handler.Handle(RetryOf("key-link-ok"), CancellationToken.None);
+
+        Assert.Equal(200, response.StatusCode);
+        Assert.Equal(targetId, response.Data!.MeetingId);
+        Assert.Equal(1, response.Data.CarriedAgendaItemCount);
+        Assert.Equal(0, mediator.CreateMeetingCallCount);
+    }
+
+    [Theory]
+    [InlineData(true)]   // the target exists but the caller is neither its organizer nor an attendee
+    [InlineData(false)]  // the target no longer exists
+    public async Task S28_a_link_target_the_caller_cannot_view_or_that_is_gone_answers_the_fixed_409_and_reads_no_agenda(bool targetExists)
+    {
+        var (handler, mediator, links, agenda, _) = await WithExistingLinkAsync(
+            TaskTestData.Other, targetExists, Guid.NewGuid(), "key-link-hidden");
+        var linkRows = links.Items.Count;
+        var agendaReadsBefore = agenda.Reads;
+
+        var response = await handler.Handle(RetryOf("key-link-hidden"), CancellationToken.None);
+
+        Assert.False(response.IsSuccessful);
+        Assert.Equal(409, response.StatusCode);
+        Assert.Equal(MeetingReasonCodes.CreateConflict, response.ReasonCode);
+        Assert.Equal("A meeting with these details could not be created.", Assert.Single(response.Errors));
+        Assert.Null(response.Data);
+        Assert.Equal(0, mediator.CreateMeetingCallCount);
+        Assert.Equal(linkRows, links.Items.Count);
+        Assert.Equal(agendaReadsBefore, agenda.Reads);   // the agenda was not read at all before the target was judged
+    }
+
+    // ── S28-10 (review 03 F-24, 04 F-26, 05 F-32) — the 200 decision tree ───────────────────────────────────────────
+
+    private static async Task<(ScheduleFollowUpMeetingHandler Handler, FakeMeetingRepository Meetings, FakeAgendaItemRepository Agenda, FakeRecordLinkRepository Links, Meeting Existing)>
+        ReplayAsync(Guid? followUpOf, Domain.Enums.Meetings.MeetingLifecycle lifecycle, bool linked)
+    {
+        var existingId = Guid.NewGuid();
+        var (handler, meetings, agenda, links, mediator) = Build(existingId, new FakeTaskItemRepository());
+        SeedSourceMeeting(meetings);
+        var existing = new Meeting
+        {
+            Id = existingId, TenantId = TaskTestData.Tenant, Title = "Var olan", MeetingTypeId = TypeId,
+            StartAt = DateTimeOffset.UtcNow, EndAt = DateTimeOffset.UtcNow.AddHours(1), OrganizerUserId = TaskTestData.Me,
+            FollowUpOfMeetingId = followUpOf, Lifecycle = lifecycle, IdempotencyKey = "existing-" + existingId.ToString("N")
+        };
+        meetings.Seed(existing);
+        mediator.CreateMeetingResult = Response<MeetingDto>.Success(MakeMeetingDto(existingId), 200, CorrelationId);
+        if (linked)
+        {
+            var linkService = new RecordLinkService(links, new FakeTenantContext(TaskTestData.Tenant), new FakeCurrentUserContext(TaskTestData.Me));
+            await linkService.AddLinkAsync(
+                new RecordLinkEndpoint(RecordLinkModuleCodes.Meetings, SourceMeetingId),
+                new RecordLinkEndpoint(RecordLinkModuleCodes.Meetings, existingId),
+                RecordLinkTypes.FollowUp,
+                "written-by-another-call");
+        }
+
+        return (handler, meetings, agenda, links, existing);
+    }
+
+    private static ScheduleFollowUpMeetingCommand Replay(string key = "key-replay") => new(SourceMeetingId, RequestWith(key: key), CorrelationId);
+
+    [Theory]
+    [InlineData(false)] // FollowUpOfMeetingId is null
+    [InlineData(true)]  // FollowUpOfMeetingId is another meeting
+    public async Task S28_a_replay_that_is_not_a_follow_up_of_the_source_is_409_FOLLOW_UP_CONFLICT_with_only_its_id(bool another)
+    {
+        var (handler, _, agenda, links, existing) = await ReplayAsync(
+            another ? Guid.NewGuid() : null, Domain.Enums.Meetings.MeetingLifecycle.Scheduled, linked: false);
+        var linkRows = links.Items.Count;
+
+        var response = await handler.Handle(Replay(), CancellationToken.None);
+
+        Assert.Equal(409, response.StatusCode);
+        Assert.Equal(MeetingReasonCodes.FollowUpConflict, response.ReasonCode);
+        Assert.Equal("A meeting with these details already exists and is not a follow-up of this meeting.", Assert.Single(response.Errors));
+        Assert.Equal(existing.Id, response.Data!.MeetingId);
+        Assert.Null(response.Data.CarriedAgendaItemCount);
+        Assert.Equal(linkRows, links.Items.Count);
+        Assert.Empty(await agenda.ListByMeetingIdAsync(existing.Id));
+    }
+
+    [Theory]
+    [InlineData(Domain.Enums.Meetings.MeetingLifecycle.Cancelled)]
+    [InlineData(Domain.Enums.Meetings.MeetingLifecycle.Completed)]
+    public async Task S28_a_cancelled_meeting_that_is_not_a_follow_up_of_the_source_is_FOLLOW_UP_CONFLICT_never_the_lifecycle_409(
+        Domain.Enums.Meetings.MeetingLifecycle lifecycle)
+    {
+        var (handler, _, _, _, _) = await ReplayAsync(null, lifecycle, linked: false);
+
+        var response = await handler.Handle(Replay(), CancellationToken.None);
+
+        Assert.Equal(MeetingReasonCodes.FollowUpConflict, response.ReasonCode);
+    }
+
+    [Theory]
+    [InlineData(Domain.Enums.Meetings.MeetingLifecycle.Scheduled)]
+    [InlineData(Domain.Enums.Meetings.MeetingLifecycle.Cancelled)]
+    [InlineData(Domain.Enums.Meetings.MeetingLifecycle.Completed)]
+    public async Task S28_a_replay_whose_follow_up_link_already_exists_is_200_with_the_id_and_count_and_writes_nothing(
+        Domain.Enums.Meetings.MeetingLifecycle lifecycle)
+    {
+        var (handler, _, agenda, links, existing) = await ReplayAsync(SourceMeetingId, lifecycle, linked: true);
+        var linkRows = links.Items.Count;
+
+        var response = await handler.Handle(Replay(), CancellationToken.None);
+
+        Assert.Equal(200, response.StatusCode);
+        Assert.Equal(existing.Id, response.Data!.MeetingId);
+        Assert.Equal(0, response.Data.CarriedAgendaItemCount);
+        Assert.Equal(linkRows, links.Items.Count);
+        Assert.Empty(await agenda.ListByMeetingIdAsync(existing.Id));
+    }
+
+    [Theory]
+    [InlineData(Domain.Enums.Meetings.MeetingLifecycle.Cancelled, "MEETING_CANCELLED")]
+    [InlineData(Domain.Enums.Meetings.MeetingLifecycle.Completed, "MEETING_COMPLETED")]
+    public async Task S28_a_completion_on_a_cancelled_or_completed_meeting_is_the_lifecycle_409_and_writes_nothing(
+        Domain.Enums.Meetings.MeetingLifecycle lifecycle, string reasonCode)
+    {
+        var (handler, _, agenda, links, existing) = await ReplayAsync(SourceMeetingId, lifecycle, linked: false);
+        var linkRows = links.Items.Count;
+
+        var response = await handler.Handle(Replay(), CancellationToken.None);
+
+        Assert.Equal(409, response.StatusCode);
+        Assert.Equal(reasonCode, response.ReasonCode);
+        Assert.Equal(linkRows, links.Items.Count);
+        Assert.Empty(await agenda.ListByMeetingIdAsync(existing.Id));
+    }
+
+    [Fact]
+    public async Task S28_a_completion_on_a_scheduled_meeting_writes_the_follow_up_link_with_this_calls_key_and_answers_200()
+    {
+        var (handler, _, _, links, existing) = await ReplayAsync(SourceMeetingId, Domain.Enums.Meetings.MeetingLifecycle.Scheduled, linked: false);
+
+        var response = await handler.Handle(Replay("key-completion"), CancellationToken.None);
+
+        Assert.Equal(200, response.StatusCode);
+        Assert.Equal(existing.Id, response.Data!.MeetingId);
+        var link = Assert.Single(links.Items, l => l.LinkType == RecordLinkTypes.FollowUp);
+        Assert.Equal(existing.Id, link.TargetRecordId);
+        Assert.Equal(new MeetingIdempotencyKeyResolver().ResolveForFollowUp(SourceMeetingId, TaskTestData.Me, "key-completion"), link.IdempotencyKey);
+    }
+
+    /// <summary>K-13 — the cycle check still runs before the replay decision: a replay that lands on the source itself is 400.</summary>
+    [Fact]
+    public async Task S28_the_cycle_check_runs_before_the_replay_decision()
+    {
+        var (handler, meetings, _, _, mediator) = Build(SourceMeetingId, new FakeTaskItemRepository());
+        SeedSourceMeeting(meetings);
+        mediator.CreateMeetingResult = Response<MeetingDto>.Success(MakeMeetingDto(SourceMeetingId), 200, CorrelationId);
+
+        var response = await handler.Handle(Replay(), CancellationToken.None);
+
+        Assert.Equal(MeetingReasonCodes.SelfFollowUp, response.ReasonCode);
+    }
+
+    /// <summary>The link is written LAST: when the carry throws, no follow-up link exists.</summary>
+    [Fact]
+    public async Task S28_the_follow_up_link_is_written_after_the_carry_not_before()
+    {
+        var openTask = Guid.NewGuid();
+        var newMeetingId = Guid.NewGuid();
+        var tasks = new FakeTaskItemRepository(MakeTask(openTask, "Açık", TaskLifecycle.Open));
+        var (_, meetings, agenda, links, _) = Build(newMeetingId, tasks);
+        SeedSourceMeeting(meetings);
+        await SeedAgendaItem(agenda, (await SeedAgendaLink(links, openTask)).Id, sortOrder: 0);
+        var failing = new ThrowingTryCreate(agenda);
+        var failingHandler = new ScheduleFollowUpMeetingHandler(
+            meetings, TestWriteAccess.For(meetings, new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant }, new FakeCurrentUserContext(TaskTestData.Me)),
+            failing, tasks, new RecordLinkService(links, new FakeTenantContext(TaskTestData.Tenant), new FakeCurrentUserContext(TaskTestData.Me)),
+            new FakeTenantContext(TaskTestData.Tenant), new MeetingIdempotencyKeyResolver(), new FakeCurrentUserContext(TaskTestData.Me),
+            new FollowUpMediator { Meetings = meetings, CreateMeetingResult = Response<MeetingDto>.Success(MakeMeetingDto(newMeetingId), 201, CorrelationId) });
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => failingHandler.Handle(
+            new ScheduleFollowUpMeetingCommand(SourceMeetingId, RequestWith(key: "key-order"), CorrelationId), CancellationToken.None));
+
+        Assert.DoesNotContain(links.Items, l => l.LinkType == RecordLinkTypes.FollowUp);
+    }
+
+    /// <summary>A refused carried line (the unique index answered null) ends the call with 409 and no link.</summary>
+    [Fact]
+    public async Task S28_a_refused_carried_line_is_409_MEETING_CONCURRENCY_CONFLICT_and_writes_no_link()
+    {
+        var openTask = Guid.NewGuid();
+        var newMeetingId = Guid.NewGuid();
+        var tasks = new FakeTaskItemRepository(MakeTask(openTask, "Açık", TaskLifecycle.Open));
+        var (_, meetings, agenda, links, _) = Build(newMeetingId, tasks);
+        SeedSourceMeeting(meetings);
+        await SeedAgendaItem(agenda, (await SeedAgendaLink(links, openTask)).Id, sortOrder: 0);
+        var refusing = new ThrowingTryCreate(agenda) { ReturnNull = true };
+        var handler = new ScheduleFollowUpMeetingHandler(
+            meetings, TestWriteAccess.For(meetings, new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant }, new FakeCurrentUserContext(TaskTestData.Me)),
+            refusing, tasks, new RecordLinkService(links, new FakeTenantContext(TaskTestData.Tenant), new FakeCurrentUserContext(TaskTestData.Me)),
+            new FakeTenantContext(TaskTestData.Tenant), new MeetingIdempotencyKeyResolver(), new FakeCurrentUserContext(TaskTestData.Me),
+            new FollowUpMediator { Meetings = meetings, CreateMeetingResult = Response<MeetingDto>.Success(MakeMeetingDto(newMeetingId), 201, CorrelationId) });
+
+        var response = await handler.Handle(
+            new ScheduleFollowUpMeetingCommand(SourceMeetingId, RequestWith(key: "key-refused"), CorrelationId), CancellationToken.None);
+
+        Assert.Equal(409, response.StatusCode);
+        Assert.Equal(MeetingReasonCodes.ConcurrencyConflict, response.ReasonCode);
+        Assert.Equal("The meeting changed meanwhile; reload and retry.", Assert.Single(response.Errors));
+        Assert.DoesNotContain(links.Items, l => l.LinkType == RecordLinkTypes.FollowUp);
+    }
+
+    private sealed class ThrowingTryCreate(FakeAgendaItemRepository inner) : Diten.Platform.Domain.Repositories.IAgendaItemRepository
+    {
+        public bool ReturnNull { get; init; }
+
+        public Task<AgendaItem> CreateAsync(AgendaItem item, CancellationToken ct = default) => inner.CreateAsync(item, ct);
+
+        public Task<AgendaItem?> TryCreateAsync(AgendaItem item, CancellationToken ct = default)
+            => ReturnNull ? Task.FromResult<AgendaItem?>(null) : throw new InvalidOperationException("cut off");
+
+        public Task<AgendaItem?> GetByIdAsync(Guid id, CancellationToken ct = default) => inner.GetByIdAsync(id, ct);
+        public Task<IReadOnlyList<AgendaItem>> ListByMeetingIdAsync(Guid meetingId, CancellationToken ct = default) => inner.ListByMeetingIdAsync(meetingId, ct);
+        public Task<bool> UpdateAsync(AgendaItem item, int expectedVersion, CancellationToken ct = default) => inner.UpdateAsync(item, expectedVersion, ct);
+        public Task DeleteAsync(Guid id, CancellationToken ct = default) => inner.DeleteAsync(id, ct);
     }
 
     private static Guid TargetOf(FakeRecordLinkRepository links, AgendaItem line) =>
@@ -413,7 +881,8 @@ public sealed class MeetingFollowUpCommandHandlerTests
         => Build(newMeetingId, tasks, TaskTestData.Me);
 
     private static (ScheduleFollowUpMeetingHandler Handler, FakeMeetingRepository Meetings, FakeAgendaItemRepository AgendaItems, FakeRecordLinkRepository Links, FollowUpMediator Mediator)
-        Build(Guid newMeetingId, FakeTaskItemRepository tasks, Guid caller)
+        Build(Guid newMeetingId, FakeTaskItemRepository tasks, Guid caller, FakeMeetingAttendeeRepository? attendees = null,
+            FakeActorPermissionContext? permissions = null)
     {
         var meetings = new FakeMeetingRepository { Tenant = TaskTestData.Tenant };
         var agendaItems = new FakeAgendaItemRepository { Tenant = TaskTestData.Tenant };
@@ -424,8 +893,10 @@ public sealed class MeetingFollowUpCommandHandlerTests
             Meetings = meetings,
             CreateMeetingResult = Response<MeetingDto>.Success(MakeMeetingDto(newMeetingId), 201, CorrelationId)
         };
+        var writeAccess = TestWriteAccess.For(
+            meetings, attendees ?? new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant }, new FakeCurrentUserContext(caller), permissions);
         var handler = new ScheduleFollowUpMeetingHandler(
-            meetings, agendaItems, tasks, linkService, new FakeTenantContext(TaskTestData.Tenant),
+            meetings, writeAccess, agendaItems, tasks, linkService, new FakeTenantContext(TaskTestData.Tenant),
             new MeetingIdempotencyKeyResolver(), new FakeCurrentUserContext(caller), mediator);
         return (handler, meetings, agendaItems, linksRepo, mediator);
     }
@@ -437,6 +908,7 @@ public sealed class MeetingFollowUpCommandHandlerTests
         public required FakeMeetingRepository Meetings { get; init; }
         public Response<MeetingDto>? CreateMeetingResult { get; set; }
         public CreateMeetingRequest? LastCreateMeetingRequest { get; private set; }
+        public CreateMeetingCommand? LastCreateMeetingCommand { get; private set; }
         public int CreateMeetingCallCount { get; private set; }
 
         public Task<TResponse> Send<TResponse>(IRequest<TResponse> request, CancellationToken ct = default)
@@ -445,6 +917,7 @@ public sealed class MeetingFollowUpCommandHandlerTests
             {
                 CreateMeetingCallCount++;
                 LastCreateMeetingRequest = createMeeting.Request;
+                LastCreateMeetingCommand = createMeeting;
 
                 // LIVE-MEASURED BUG (fixed in ScheduleFollowUpMeetingHandler.CreatesCycleAsync): the real
                 // CreateMeetingHandler PERSISTS the new row with FollowUpOfMeetingId already set — a fake that

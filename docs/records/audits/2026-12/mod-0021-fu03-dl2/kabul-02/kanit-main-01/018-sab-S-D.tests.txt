@@ -1,0 +1,4 @@
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Event_name_not_in_the_service_catalog_is_refused(case: 1)
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Event_name_not_in_the_service_catalog_is_refused(case: 2)
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Event_name_not_in_the_service_catalog_is_refused(case: 3)
+Passed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditRefusalTests.Event_name_not_in_the_service_catalog_is_refused(case: 4)

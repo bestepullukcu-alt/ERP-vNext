@@ -49,8 +49,13 @@ public static class CentralAuditPlatformValues
         ["Logout"] = 13,
         ["PermissionDenied"] = 14,
         ["Execute"] = 15,
-        ["LifecycleTransition"] = 16
+        ["LifecycleTransition"] = 16,
+        // MOD-0021-FU03 DL-4 — Platform AuditEnums.AuditOperation.Read (a single-entity read record).
+        [ReadOperation] = 17
     };
+
+    /// <summary>MOD-0021-FU03 DL-4 — the operation of every read row (<see cref="ICentralAuditReadRecorder"/>).</summary>
+    public const string ReadOperation = "Read";
 
     public static readonly IReadOnlyDictionary<string, int> ActorTypes = new Dictionary<string, int>(StringComparer.Ordinal)
     {

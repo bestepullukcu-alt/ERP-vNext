@@ -1,0 +1,1 @@
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditDispatcherTests.The_platform_enum_mirror_matches_AuditEnums_cs

@@ -1,6 +1,7 @@
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Common.ReferenceValidation;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Application.Features.Contact;
 using Diten.CrmService.Domain.Repositories;
 using MediatR;
@@ -175,10 +176,13 @@ public sealed class ExportAccountContactsHandler : IRequestHandler<ExportAccount
     private readonly ITenantContext _tenant;
     private readonly IAccountContactLinkRepository _links;
     private readonly IContactAuditPublisher _audit;
+    private readonly IAccountVisibility _visibility;
 
-    public ExportAccountContactsHandler(ITenantContext tenant, IAccountContactLinkRepository links, IContactAuditPublisher audit)
+    public ExportAccountContactsHandler(ITenantContext tenant, IAccountContactLinkRepository links, IContactAuditPublisher audit,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _links = links;
         _audit = audit;
     }
@@ -190,7 +194,16 @@ public sealed class ExportAccountContactsHandler : IRequestHandler<ExportAccount
             return Response<string>.Fail("Tenant context is required.", 400);
         }
 
-        var links = await _links.ListAllAsync(tenantId, cancellationToken);
+        // MOD-0149-FU02 §3.2 / AC-29 — the scope BEFORE any read (could not ask ⇒ 503, no file); then visible rows only.
+        if (await ExportVisibility.ForAsync(_visibility, tenantId, accounts: true, contacts: true, cancellationToken) is not { } visible)
+        {
+            return AccountVisibilityErrors.Unavailable<string>();
+        }
+
+        // both sides visible: the account by the account rule, the contact by the contact rule
+        var links = (await _links.ListAllAsync(tenantId, cancellationToken))
+            .Where(l => visible.SeesAccount(l.AccountId) && visible.SeesContact(l.ContactId))
+            .ToList();
         var rows = links.Select(l => (IReadOnlyList<object?>)new object?[]
         {
             string.Empty, l.AccountId, string.Empty, string.Empty, l.ContactId, l.RoleCode, l.IsPrimary, l.ValidFrom, l.ValidTo, l.Notes

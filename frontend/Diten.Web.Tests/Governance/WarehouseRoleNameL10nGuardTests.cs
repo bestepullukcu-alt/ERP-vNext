@@ -151,8 +151,8 @@ public sealed class WarehouseRoleNameL10nGuardTests
     // Digests of the base tree 603802760 (measured at code time): the resx (name, value) set and the payload file text.
     private static readonly IReadOnlyDictionary<string, string> BaseResxDigest = new Dictionary<string, string>
     {
-        ["en"] = "0ea620c153cd4b5c7ae5380e1424fd0f4e38107d17a2ef0975a9c1ffb03fae50",
-        ["tr"] = "a6ac08fa6b23aeea3c17d4f258215cd22391a411b3d2dfdd6152db5eebf080b5"
+        ["en"] = "b397fc7ce3458aa780349fd95c3d487ae00ce7de53a5345915a0d576ae5933eb",
+        ["tr"] = "11340ab54626dceda9f2af6f392bdf9fec9d122bbcbccc48350d73eba054cac0"
     };
 
     private const string BasePayloadDigest = "e761c2eeb901aeef47bd747b0bfaac1ab98d65169667feea1d630450db13d3aa";

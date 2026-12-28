@@ -187,19 +187,27 @@ public sealed class CentralAuditAppendMongoTests : IAsyncLifetime
     /// <summary>
     /// MOD-0021-FU03 DL-2 (AC-41, refusal cases) — a Failed / Denied refusal row sent twice with the same event id, one after
     /// the other or at the same moment, is ONE central record (AuditService: EventId → idempotency key; the unique
-    /// ux_audit_outbox_idempotency_key). The read case (Operation = Read) comes with DL-4.
+    /// ux_audit_outbox_idempotency_key). DL-4 (CT decision 2): the read case — a read row (operation Read = 17, given by the
+    /// library's name, never the Platform symbol) sent twice is one record too.
     /// </summary>
     [Theory]
-    [InlineData(CentralAuditFailureClass.FailedOutcome, false)]
-    [InlineData(CentralAuditFailureClass.FailedOutcome, true)]
-    [InlineData(CentralAuditFailureClass.DeniedOutcome, false)]
-    [InlineData(CentralAuditFailureClass.DeniedOutcome, true)]
-    public async Task Same_event_id_sent_twice_leaves_one_central_record(string outcome, bool concurrently)
+    [InlineData(CentralAuditFailureClass.FailedOutcome, false, false)]
+    [InlineData(CentralAuditFailureClass.FailedOutcome, true, false)]
+    [InlineData(CentralAuditFailureClass.DeniedOutcome, false, false)]
+    [InlineData(CentralAuditFailureClass.DeniedOutcome, true, false)]
+    [InlineData("Succeeded", false, true)]
+    [InlineData("Succeeded", true, true)]
+    public async Task Same_event_id_sent_twice_leaves_one_central_record(string outcome, bool concurrently, bool read)
     {
         var record = Event(TenantA, Guid.NewGuid());
         record.Outcome = outcome;
         record.FailureReason = "widget-not-found";
         record.Status = CentralAuditOutboxStatus.PendingV2;
+        if (read)
+        {
+            record.Operation = CentralAuditPlatformValues.ReadOperation;
+            record.FailureReason = null;
+        }
 
         CentralAuditDeliveryResult[] results;
         if (concurrently)
@@ -217,9 +225,65 @@ public sealed class CentralAuditAppendMongoTests : IAsyncLifetime
         await ProcessOutboxAsync();
 
         var filed = Assert.Single(await ReadAsync(TenantA, record.CorrelationId));
+        if (read)
+        {
+            Assert.Equal(17, (int)filed.Operation);
+            Assert.Equal(AuditOutcome.Succeeded, filed.Outcome);
+            Assert.Equal(record.Id.ToString(), filed.Metadata["eventId"]?.ToString());
+            return;
+        }
+
         Assert.Equal(outcome == CentralAuditFailureClass.FailedOutcome ? AuditOutcome.Failed : AuditOutcome.Denied, filed.Outcome);
         Assert.Equal(record.Id.ToString(), filed.Metadata["eventId"]?.ToString());
         Assert.Equal("widget-not-found", filed.Metadata["failureReason"]?.ToString());
+    }
+
+    /// <summary>
+    /// MOD-0021-FU03 DL-4 (AC-29) — a read row with a catalogued event name is filed with operation 17 and
+    /// Metadata["eventName"] in audit_events (the operation given by the library's name, never the Platform symbol).
+    /// </summary>
+    [Fact]
+    public async Task Read_with_event_name_reaches_the_central_record()
+    {
+        var record = Event(TenantA, Guid.NewGuid());
+        record.Operation = CentralAuditPlatformValues.ReadOperation;
+        record.RequestType = "GetCaseIntakeByIdQuery";
+        record.EventName = "pvg.case-intake.viewed";
+        record.Outcome = "Succeeded";
+        record.Status = CentralAuditOutboxStatus.PendingV2;
+
+        Assert.Equal(CentralAuditDeliveryOutcome.Accepted, (await Client().SendAsync(record, CancellationToken.None)).Outcome);
+        await ProcessOutboxAsync();
+
+        var filed = Assert.Single(await ReadAsync(TenantA, record.CorrelationId));
+        Assert.Equal(17, (int)filed.Operation);
+        Assert.Equal(AuditOutcome.Succeeded, filed.Outcome);
+        Assert.Equal("pvg.case-intake.viewed", filed.Metadata["eventName"]?.ToString());
+        Assert.Equal("GetCaseIntakeByIdQuery", filed.RequestType);
+        Assert.Equal(TenantA, filed.TenantId);
+    }
+
+    /// <summary>
+    /// MOD-0021-FU03 DL-3 (AC-12) — a row's changed-field names reach the central record as Metadata["changedFields"] (names
+    /// only); a row without names carries no such key.
+    /// </summary>
+    [Fact]
+    public async Task Changed_field_names_reach_the_central_record_as_metadata()
+    {
+        var named = Event(TenantA, Guid.NewGuid());
+        named.ChangedFields = ["Name", "Status", "lines[].Quantity"];
+        named.Status = CentralAuditOutboxStatus.PendingV2;
+        var unnamed = Event(TenantA, Guid.NewGuid());
+
+        Assert.Equal(CentralAuditDeliveryOutcome.Accepted, (await Client().SendAsync(named, CancellationToken.None)).Outcome);
+        Assert.Equal(CentralAuditDeliveryOutcome.Accepted, (await Client().SendAsync(unnamed, CancellationToken.None)).Outcome);
+        await ProcessOutboxAsync();
+
+        var filed = Assert.Single(await ReadAsync(TenantA, named.CorrelationId));
+        var names = Assert.IsAssignableFrom<System.Collections.IEnumerable>(filed.Metadata["changedFields"]);
+        Assert.Equal(new[] { "Name", "Status", "lines[].Quantity" }, names.Cast<object?>().Select(n => n?.ToString()));
+        Assert.Equal(AuditOutcome.Succeeded, filed.Outcome);
+        Assert.False(Assert.Single(await ReadAsync(TenantA, unnamed.CorrelationId)).Metadata.ContainsKey("changedFields"));
     }
 
     [Fact]

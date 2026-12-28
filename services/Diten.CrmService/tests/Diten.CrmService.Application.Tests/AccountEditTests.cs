@@ -51,6 +51,8 @@ public sealed class AccountEditTests : IDisposable
         var services = new ServiceCollection();
         services.AddLogging();
         services.AddApplication();
+        // MOD-0149-FU02 §17.2 — this suite's subject is the edit, not the row visibility.
+        services.AddScoped<Diten.CrmService.Application.Features.Account.Visibility.IAccountVisibility>(_ => Diten.CrmService.Application.Tests.RowVisibility.AllSeeingAccountVisibility.Instance);
         _audit.Register(services, configuration); // F8-b: the shared CentralAudit recorder (innermost) over an in-memory outbox
         services.AddSingleton<ITenantContext>(TerritoryFakes.TenantFactory.Tenant(Tenant));
         services.AddSingleton<IActorContext>(new SwitchActor("user-editor"));

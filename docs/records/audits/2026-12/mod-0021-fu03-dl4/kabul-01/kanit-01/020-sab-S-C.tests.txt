@@ -1,0 +1,1 @@
+Failed	Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditReadRecordTests.Read_record_tenant_is_the_scope_tenant

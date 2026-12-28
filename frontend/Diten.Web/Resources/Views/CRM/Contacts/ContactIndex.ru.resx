@@ -175,4 +175,6 @@
   <data name="Weekday_friday" xml:space="preserve"><value>Пятница</value></data>
   <data name="Weekday_saturday" xml:space="preserve"><value>Суббота</value></data>
   <data name="Weekday_sunday" xml:space="preserve"><value>Воскресенье</value></data>
+  <data name="VisibilityNoTerritory" xml:space="preserve"><value>У вас нет текущего назначения территории, поэтому записи не отображаются. Попросите своего руководителя назначить вам территорию.</value></data>
+  <data name="VisibilityTenantWide" xml:space="preserve"><value>Не удалось определить область вашей компании (у вас нет основной должности, к вашей должности не привязана компания, вашей компании нет в основных данных или в группе ваших компаний нет допустимой страны), поэтому отображаются все записи арендатора. Попросите администратора заполнить данные о вашей должности и компании.</value></data>
 </root>

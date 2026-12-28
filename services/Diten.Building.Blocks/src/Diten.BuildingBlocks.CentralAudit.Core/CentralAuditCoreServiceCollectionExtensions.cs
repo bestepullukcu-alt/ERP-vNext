@@ -43,6 +43,8 @@ public static class CentralAuditCoreServiceCollectionExtensions
         // DL-2: the service registers its ICentralAuditEventCatalog (none registered = every set empty).
         services.AddScoped<CentralAuditEventCatalogGuard>();
         services.AddScoped<ICentralAuditCommandRunner, CentralAuditCommandRunner>();
+        // DL-4: the single-entity read record (write-first, closed-fail).
+        services.AddScoped<ICentralAuditReadRecorder, CentralAuditReadRecorder>();
 
         services.AddHttpClient(PlatformCentralAuditClient.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(15));
         services.AddSingleton<ICentralAuditPlatformClient, PlatformCentralAuditClient>();

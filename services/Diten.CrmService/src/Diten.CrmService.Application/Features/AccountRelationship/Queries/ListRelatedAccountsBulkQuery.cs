@@ -1,6 +1,7 @@
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Common.ReferenceValidation;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Application.Features.AccountRelationship.Handlers;
 using Diten.CrmService.Domain.Repositories;
 using MediatR;
@@ -44,13 +45,16 @@ public sealed class ListRelatedAccountsBulkQueryHandler
     private readonly IAccountRepository _accounts;
     private readonly IAccountRelationshipRepository _relationships;
     private readonly IReferenceMetadataReader _metadataReader;
+    private readonly IAccountVisibility _visibility;
 
     public ListRelatedAccountsBulkQueryHandler(
         ITenantContext tenant,
         IAccountRepository accounts,
         IAccountRelationshipRepository relationships,
-        IReferenceMetadataReader metadataReader)
+        IReferenceMetadataReader metadataReader,
+        IAccountVisibility visibility)
     {
+        _visibility = visibility;
         _tenant = tenant;
         _accounts = accounts;
         _relationships = relationships;
@@ -94,6 +98,13 @@ public sealed class ListRelatedAccountsBulkQueryHandler
                 new[] { RelatedAccountsBulkCodes.TooManyIds, $"At most {MaxIds} account ids per request." }, 400);
         }
 
+        // MOD-0149-FU02 — scope before any read; an invisible requested id is treated as missing (no group) and an
+        // invisible related account gives no row (OD-4).
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<RelatedAccountsBulkDto>();
+        }
+
         var relationships = (await _relationships.ListByAccountIdsAsync(tenantId, ids, cancellationToken))
             .Where(r => r.TenantId == tenantId && !r.IsDeleted)
             .ToList();
@@ -103,7 +114,7 @@ public sealed class ListRelatedAccountsBulkQueryHandler
             .Distinct()
             .ToList();
         var accounts = (await _accounts.ListByIdsAsync(tenantId, accountIds, cancellationToken))
-            .Where(a => a.TenantId == tenantId && !a.IsDeleted)
+            .Where(a => a.TenantId == tenantId && !a.IsDeleted && scope.SeesAccount(a))
             .GroupBy(a => a.Id)
             .ToDictionary(g => g.Key, g => g.First());
 

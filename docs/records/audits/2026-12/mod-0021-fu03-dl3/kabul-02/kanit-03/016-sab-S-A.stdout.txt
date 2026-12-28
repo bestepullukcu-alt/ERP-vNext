@@ -1,0 +1,33 @@
+{
+ "id": "S-A",
+ "file": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditOutboxStore.cs",
+ "named_test": "Merge_never_reopens_a_released_delivered_or_abandoned_row",
+ "anchor_count": 1,
+ "restored_sha_ok": true,
+ "red": {
+  "total": 5,
+  "executed": 5,
+  "passed": 0,
+  "failed": 5,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditChangedFieldsTests.Merge_never_reopens_a_released_delivered_or_abandoned_row(moved: Abandoned)",
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditChangedFieldsTests.Merge_never_reopens_a_released_delivered_or_abandoned_row(moved: Delivered)",
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditChangedFieldsTests.Merge_never_reopens_a_released_delivered_or_abandoned_row(moved: Pending)",
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditChangedFieldsTests.Merge_never_reopens_a_released_delivered_or_abandoned_row(moved: PendingV2)",
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditChangedFieldsTests.Merge_never_reopens_a_released_delivered_or_abandoned_row(moved: Rejected)"
+  ],
+  "rc": 1
+ },
+ "named_not_passed": true,
+ "green_after": {
+  "total": 5,
+  "executed": 5,
+  "passed": 5,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean": true
+}

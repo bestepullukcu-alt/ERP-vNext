@@ -1,6 +1,7 @@
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Common.ReferenceValidation;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Application.Features.AccountContact.Commands;
 using Diten.CrmService.Application.Features.Contact;
 using Diten.CrmService.Domain.Repositories;
@@ -107,12 +108,15 @@ public sealed class LinkContactToAccountHandler : IRequestHandler<LinkContactToA
     private readonly IAccountContactLinkRepository _links;
     private readonly IReferenceDataValidator _referenceValidator;
     private readonly IContactAuditPublisher _audit;
+    private readonly IAccountVisibility _visibility;
 
     public LinkContactToAccountHandler(
         ITenantContext tenant, IAccountRepository accounts, IContactRepository contacts,
-        IAccountContactLinkRepository links, IReferenceDataValidator referenceValidator, IContactAuditPublisher audit)
+        IAccountContactLinkRepository links, IReferenceDataValidator referenceValidator, IContactAuditPublisher audit,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _accounts = accounts;
         _contacts = contacts;
         _links = links;
@@ -129,8 +133,15 @@ public sealed class LinkContactToAccountHandler : IRequestHandler<LinkContactToA
 
         // Missing OR soft-deleted account/contact both surface as 404 (the repos filter IsDeleted; a link may not
         // reference a non-active account/contact). Decision recorded in the FU03 audit.
+        // MOD-0149-FU02 §3.3 (OD-5) — the scope before the path record; an invisible {accountId} answers like a missing
+        // record; the contact in the body is not scoped.
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<Guid>();
+        }
+
         var account = await _accounts.GetByIdAsync(tenantId, request.AccountId, cancellationToken);
-        if (account is null)
+        if (account is null || !await _visibility.CanSeeAccountAsync(tenantId, scope, account, cancellationToken))
         {
             return Response<Guid>.Fail("Account not found.", 404);
         }
@@ -209,11 +220,14 @@ public sealed class UpdateAccountContactLinkHandler : IRequestHandler<UpdateAcco
     private readonly IAccountContactLinkRepository _links;
     private readonly IReferenceDataValidator _referenceValidator;
     private readonly IContactAuditPublisher _audit;
+    private readonly IAccountVisibility _visibility;
 
     public UpdateAccountContactLinkHandler(
-        ITenantContext tenant, IAccountContactLinkRepository links, IReferenceDataValidator referenceValidator, IContactAuditPublisher audit)
+        ITenantContext tenant, IAccountContactLinkRepository links, IReferenceDataValidator referenceValidator, IContactAuditPublisher audit,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _links = links;
         _referenceValidator = referenceValidator;
         _audit = audit;
@@ -226,8 +240,16 @@ public sealed class UpdateAccountContactLinkHandler : IRequestHandler<UpdateAcco
             return Response<bool>.Fail("Tenant context is required.", 400);
         }
 
+        // MOD-0149-FU02 §3.3 (OD-5) — the scope before the path record; an invisible {accountId} answers like a missing
+        // record; the contact in the body is not scoped.
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<bool>();
+        }
+
         var link = await _links.GetByIdAsync(tenantId, request.LinkId, cancellationToken);
-        if (link is null || link.AccountId != request.AccountId)
+        if (link is null || link.AccountId != request.AccountId
+            || !(await _visibility.VisibleAccountIdsAsync(tenantId, scope, new[] { request.AccountId }, cancellationToken)).Contains(request.AccountId))
         {
             return Response<bool>.Fail("Account-contact link not found.", 404);
         }
@@ -293,10 +315,13 @@ public sealed class DeleteAccountContactLinkHandler : IRequestHandler<DeleteAcco
     private readonly ITenantContext _tenant;
     private readonly IAccountContactLinkRepository _links;
     private readonly IContactAuditPublisher _audit;
+    private readonly IAccountVisibility _visibility;
 
-    public DeleteAccountContactLinkHandler(ITenantContext tenant, IAccountContactLinkRepository links, IContactAuditPublisher audit)
+    public DeleteAccountContactLinkHandler(ITenantContext tenant, IAccountContactLinkRepository links, IContactAuditPublisher audit,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _links = links;
         _audit = audit;
     }
@@ -308,8 +333,16 @@ public sealed class DeleteAccountContactLinkHandler : IRequestHandler<DeleteAcco
             return Response<bool>.Fail("Tenant context is required.", 400);
         }
 
+        // MOD-0149-FU02 §3.3 (OD-5) — the scope before the path record; an invisible {accountId} answers like a missing
+        // record; the contact in the body is not scoped.
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<bool>();
+        }
+
         var link = await _links.GetByIdAsync(tenantId, request.LinkId, cancellationToken);
-        if (link is null || link.AccountId != request.AccountId)
+        if (link is null || link.AccountId != request.AccountId
+            || !(await _visibility.VisibleAccountIdsAsync(tenantId, scope, new[] { request.AccountId }, cancellationToken)).Contains(request.AccountId))
         {
             return Response<bool>.Fail("Account-contact link not found.", 404);
         }

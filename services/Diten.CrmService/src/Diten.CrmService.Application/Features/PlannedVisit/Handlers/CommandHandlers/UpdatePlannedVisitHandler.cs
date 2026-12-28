@@ -16,8 +16,9 @@ namespace Diten.CrmService.Application.Features.PlannedVisit.Handlers.CommandHan
 /// planned_visit_invalid_transition, WP-VW-W1). A past PlannedDate is refused unless the
 /// plan is still <c>draft</c> (V7). Optimistic concurrency is enforced against the expected Version (409 on mismatch).
 /// <para>Every re-derivable provenance block (frequency / consent / availability) is recomputed on the new shape so a
-/// stored snapshot never silently diverges from the plan it describes. The content-position ref is rebuilt from 26/27
-/// (the single source of truth, D10) with the same published/effective + stage-in-journey checks as create.</para>
+/// stored snapshot never silently diverges from the plan it describes. The content-position ref is kept as stored while the
+/// target, the journey and the stage are all unchanged (WP-VW-W4-FIX-j); otherwise it is rebuilt from 26/27 (the single
+/// source of truth, D10) with the same published/effective + stage-in-journey checks as create.</para>
 /// </summary>
 public sealed class UpdatePlannedVisitHandler : IRequestHandler<UpdatePlannedVisitCommand, Response<bool>>
 {
@@ -135,9 +136,14 @@ public sealed class UpdatePlannedVisitHandler : IRequestHandler<UpdatePlannedVis
         var derived = await PlannedVisitProvenance.DeriveAsync(
             _deriver, targetResult.Target.ContactId, targetResult.Target.AccountId, date, cancellationToken);
 
+        // WP-VW-W4-FIX-j (K-j1 / K-j3) — content that is no longer published is never carried over to a new target.
+        var sameTarget = plan.TargetId == request.TargetId
+            && string.Equals(
+                PlannedVisitTargetType.Normalize(plan.TargetType), PlannedVisitTargetType.Normalize(request.TargetType),
+                StringComparison.Ordinal);
         var journeyResult = await _journeyProbe.ResolveAsync(
             request.ContentEngagementJourneyId, request.ContentEngagementJourneyStageId,
-            request.ContentSource, derived.StrategyTemplateId, cancellationToken);
+            request.ContentSource, derived.StrategyTemplateId, cancellationToken, sameTarget ? plan.Content : null);
         if (journeyResult.Failure is { } journeyFailure)
         {
             return Fail(journeyFailure);

@@ -1,6 +1,7 @@
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Common.ReferenceValidation;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Application.Features.AccountRelationship.Commands;
 using Diten.CrmService.Application.Features.Contact;
 using Diten.CrmService.Domain.Repositories;
@@ -45,12 +46,15 @@ public sealed class CreateAccountRelationshipHandler : IRequestHandler<CreateAcc
     private readonly IReferenceDataValidator _referenceValidator;
     private readonly IReferenceMetadataReader _metadataReader;
     private readonly IContactAuditPublisher _audit;
+    private readonly IAccountVisibility _visibility;
 
     public CreateAccountRelationshipHandler(
         ITenantContext tenant, IAccountRepository accounts, IAccountRelationshipRepository relationships,
-        IReferenceDataValidator referenceValidator, IReferenceMetadataReader metadataReader, IContactAuditPublisher audit)
+        IReferenceDataValidator referenceValidator, IReferenceMetadataReader metadataReader, IContactAuditPublisher audit,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _accounts = accounts;
         _relationships = relationships;
         _referenceValidator = referenceValidator;
@@ -65,8 +69,15 @@ public sealed class CreateAccountRelationshipHandler : IRequestHandler<CreateAcc
             return Response<Guid>.Fail("Tenant context is required.", 400);
         }
 
+        // MOD-0149-FU02 §3.3 (OD-5) — the scope before the path record; an invisible source {accountId} answers like a
+        // missing record; the target account in the body is not scoped.
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<Guid>();
+        }
+
         var sourceAccount = await _accounts.GetByIdAsync(tenantId, request.SourceAccountId, cancellationToken);
-        if (sourceAccount is null)
+        if (sourceAccount is null || !await _visibility.CanSeeAccountAsync(tenantId, scope, sourceAccount, cancellationToken))
         {
             return Response<Guid>.Fail("Source account not found.", 404);
         }
@@ -151,12 +162,15 @@ public sealed class UpdateAccountRelationshipHandler : IRequestHandler<UpdateAcc
     private readonly IReferenceDataValidator _referenceValidator;
     private readonly IReferenceMetadataReader _metadataReader;
     private readonly IContactAuditPublisher _audit;
+    private readonly IAccountVisibility _visibility;
 
     public UpdateAccountRelationshipHandler(
         ITenantContext tenant, IAccountRelationshipRepository relationships,
-        IReferenceDataValidator referenceValidator, IReferenceMetadataReader metadataReader, IContactAuditPublisher audit)
+        IReferenceDataValidator referenceValidator, IReferenceMetadataReader metadataReader, IContactAuditPublisher audit,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _relationships = relationships;
         _referenceValidator = referenceValidator;
         _metadataReader = metadataReader;
@@ -170,8 +184,17 @@ public sealed class UpdateAccountRelationshipHandler : IRequestHandler<UpdateAcc
             return Response<bool>.Fail("Tenant context is required.", 400);
         }
 
+        // MOD-0149-FU02 §3.3 (OD-5) — the scope before the path record; an invisible source {accountId} answers like a
+        // missing record; the target account in the body is not scoped.
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<bool>();
+        }
+
         var relationship = await _relationships.GetByIdAsync(tenantId, request.RelationshipId, cancellationToken);
-        if (relationship is null || relationship.SourceAccountId != request.SourceAccountId)
+        if (relationship is null || relationship.SourceAccountId != request.SourceAccountId
+            || !(await _visibility.VisibleAccountIdsAsync(tenantId, scope, new[] { request.SourceAccountId }, cancellationToken))
+                .Contains(request.SourceAccountId))
         {
             return Response<bool>.Fail("Account relationship not found.", 404);
         }
@@ -228,10 +251,13 @@ public sealed class DeleteAccountRelationshipHandler : IRequestHandler<DeleteAcc
     private readonly ITenantContext _tenant;
     private readonly IAccountRelationshipRepository _relationships;
     private readonly IContactAuditPublisher _audit;
+    private readonly IAccountVisibility _visibility;
 
-    public DeleteAccountRelationshipHandler(ITenantContext tenant, IAccountRelationshipRepository relationships, IContactAuditPublisher audit)
+    public DeleteAccountRelationshipHandler(ITenantContext tenant, IAccountRelationshipRepository relationships, IContactAuditPublisher audit,
+        IAccountVisibility visibility)
     {
         _tenant = tenant;
+        _visibility = visibility;
         _relationships = relationships;
         _audit = audit;
     }
@@ -243,8 +269,17 @@ public sealed class DeleteAccountRelationshipHandler : IRequestHandler<DeleteAcc
             return Response<bool>.Fail("Tenant context is required.", 400);
         }
 
+        // MOD-0149-FU02 §3.3 (OD-5) — the scope before the path record; an invisible source {accountId} answers like a
+        // missing record; the target account in the body is not scoped.
+        if ((await _visibility.ScopeAsync(tenantId, cancellationToken)).Scope is not { } scope)
+        {
+            return AccountVisibilityErrors.Unavailable<bool>();
+        }
+
         var relationship = await _relationships.GetByIdAsync(tenantId, request.RelationshipId, cancellationToken);
-        if (relationship is null || relationship.SourceAccountId != request.SourceAccountId)
+        if (relationship is null || relationship.SourceAccountId != request.SourceAccountId
+            || !(await _visibility.VisibleAccountIdsAsync(tenantId, scope, new[] { request.SourceAccountId }, cancellationToken))
+                .Contains(request.SourceAccountId))
         {
             return Response<bool>.Fail("Account relationship not found.", 404);
         }
