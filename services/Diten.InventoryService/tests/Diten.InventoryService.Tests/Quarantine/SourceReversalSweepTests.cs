@@ -418,7 +418,7 @@ public sealed class SourceReversalSweepTests : IClassFixture<ObserverlessQuarant
         records.Add(("Manual", Id(manual, "holdId"), w.HoldDoc(Id(manual, "holdId"))["SourceMovementId"].AsString, false, manualDecision));
 
         // Retest (a retest-due lot)
-        var due = await w.S.Lots.CreateLotAsync(expiryDate: "2028-01-31T00:00:00Z", retestDate: FutureWire);
+        var due = await w.S.Lots.CreateLotAsync(expiryDate: LotLedgerScenario.Midnight(DateOnly.FromDateTime(DateTime.UtcNow).AddDays(800)), retestDate: FutureWire);
         await w.S.Lots.ReleaseAsync(due);
         await w.S.Lots.PostOkAsync(w.S.Lots.Receipt("6", due, location: w.S.Ledger.LocationB));
         await w.S.Lots.SetRetestDateAsync(due, DateOnly.FromDateTime(DateTime.UtcNow).AddDays(-2));
@@ -525,7 +525,7 @@ public sealed class SourceReversalSweepTests : IClassFixture<ObserverlessQuarant
     public async Task AC41a_a_lineless_failed_decision_whose_lot_changed_is_voided_and_marked_LotChanged()
     {
         var w = new ReversalWorld(_factory);
-        var lot = await w.S.Lots.CreateLotAsync(expiryDate: "2028-01-31T00:00:00Z"); // Draft: the Release releases the lot (CT-Q5)
+        var lot = await w.S.Lots.CreateLotAsync(expiryDate: LotLedgerScenario.Midnight(DateOnly.FromDateTime(DateTime.UtcNow).AddDays(800))); // Draft: the Release releases the lot (CT-Q5)
         var source = await w.ReceiveAsync("4", lot, "QUALITY_INSPECTION");
         var holdId = HoldIdOf(w, source);
         var decision = await PendingAsync(w, holdId, Release(4m));
@@ -554,7 +554,7 @@ public sealed class SourceReversalSweepTests : IClassFixture<ObserverlessQuarant
     {
         var w = new ReversalWorld(_factory);
         var retest = DateOnly.FromDateTime(DateTime.UtcNow).AddDays(200);
-        var lot = await w.S.Lots.CreateLotAsync(expiryDate: "2028-01-31T00:00:00Z", retestDate: LotLedgerScenario.Midnight(retest));
+        var lot = await w.S.Lots.CreateLotAsync(expiryDate: LotLedgerScenario.Midnight(DateOnly.FromDateTime(DateTime.UtcNow).AddDays(800)), retestDate: LotLedgerScenario.Midnight(retest));
         await w.S.Lots.ReleaseAsync(lot);
         var source = await w.ReceiveAsync("4", lot, "QUARANTINE");
         var holdId = HoldIdOf(w, source);
