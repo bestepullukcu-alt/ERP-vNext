@@ -1,0 +1,413 @@
+{
+  "source": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "source_is_expected_head": false,
+  "root_frozen_artifact_checks": [
+    {
+      "artifact": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "sha256": "c8269704ce6ee9d9e4646e8430a36cfe4cbaa94664a3435e6d333f30387ded12",
+      "bytes": 7187
+    },
+    {
+      "artifact": "field-author/REPORT.md",
+      "sha256": "77aac4a6a6a6d5662b440c1f28bf175056ff3d076e2b0503a8b7a6758286d371",
+      "bytes": 3972
+    },
+    {
+      "artifact": "field-author/SOURCE-PINS.json",
+      "sha256": "8d22d40e11e35aadd293d9a1c6e6622bf9d5f4dbbd35301d9ba4a2618a24f10d",
+      "bytes": 33134
+    },
+    {
+      "artifact": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "sha256": "6321d8173bce4923a3aa21ce0ff932c9b221d7e9013b397311d39195bc5bcf34",
+      "bytes": 7454
+    },
+    {
+      "artifact": "evidence-author/REPORT.md",
+      "sha256": "de17c512c117ecfc27efe36dc9a600e0a499004193e7b6dd53cb56914af14a68",
+      "bytes": 5765
+    },
+    {
+      "artifact": "evidence-author/SOURCE-PINS.json",
+      "sha256": "86944d483e3025e4a22d80e29b8111a455083b16c09c8d5f8834c1ec7a257f53",
+      "bytes": 45023
+    },
+    {
+      "artifact": "review-01/REPORT.md",
+      "sha256": "3e268701d75eff3820025abd4b33d77bed9ee7caec899fdd11a93ab76cd23bcb",
+      "bytes": 6123
+    },
+    {
+      "artifact": "review-01/FINDINGS.json",
+      "sha256": "d740a7159f862f816fb51bccdd57a3d8027a9ebe16a36f0574ea7bab834ae62c",
+      "bytes": 4137
+    }
+  ],
+  "root_critical_Git_pins_verified": [
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "raw_sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "bytes": 526854,
+      "lines": 3583
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "raw_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "bytes": 3867,
+      "lines": 38
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "blob": "64c5325297402b9e9cd1991d68c3ce253af55368",
+      "raw_sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "bytes": 13203,
+      "lines": 31
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgFieldSecurityRequest.cs",
+      "blob": "cae1e0d409e5ea6918e6fb45d501849f6c2a4b0b",
+      "raw_sha256": "e166245e490a5d08f3fa1ad79ecc09a5dc0f77b9248e0252b18f196d79071df8",
+      "bytes": 308,
+      "lines": 12
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgEvidenceLinkRequest.cs",
+      "blob": "f6991ac0333c3073b5e8d86a5339a677adfbcaa8",
+      "raw_sha256": "2a9810ec5d62a771b8f8a20d4980be88fc61744d868be10308895204d83dede8",
+      "bytes": 293,
+      "lines": 11
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "raw_sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+      "bytes": 36596,
+      "lines": 875
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeFieldDefinition.cs",
+      "blob": "e2a959b7c9c78f534f68ca0595c56573a7a49ecc",
+      "raw_sha256": "0475a2136f2f00fd9ab1a151edb1dc972202cd25b4187a5e94de58e7bdda69ae",
+      "bytes": 3449,
+      "lines": 46
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllFieldSecurityPolicy.cs",
+      "blob": "c95be0b11ebcd176b4f6aec2b80ec6186fd80b3c",
+      "raw_sha256": "6d92de9185f8744c99739663aa24e26d0088745b6d41d2e2bc612250dbcdf729",
+      "bytes": 399,
+      "lines": 11
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllEvidenceLinkPort.cs",
+      "blob": "de8847f264f1f2df7e3c04936edc66186f1b6867",
+      "raw_sha256": "4cd1e95bc78740489ebdd1eaac2a02b95f106ad04ba43ff74d912d20db5cab37",
+      "bytes": 391,
+      "lines": 11
+    }
+  ],
+  "future_link_checks": [
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../../../records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "resolved_repo_path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f"
+    },
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "resolved_repo_path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "64c5325297402b9e9cd1991d68c3ce253af55368"
+    },
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../../../../execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "resolved_repo_path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385"
+    },
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../../../../execution/domains/pharmacovigilance/domain-config.md",
+      "resolved_repo_path": "execution/domains/pharmacovigilance/domain-config.md",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "d79d1431cda448137997c61a88072e83953d266e"
+    },
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd"
+    },
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeFieldDefinition.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeFieldDefinition.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "e2a959b7c9c78f534f68ca0595c56573a7a49ecc"
+    },
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgFieldSecurityPolicy.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgFieldSecurityPolicy.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "10c835479d04ca5b91ffb3ad06205f971dbc14d0"
+    },
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgFieldSecurityRequest.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgFieldSecurityRequest.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "cae1e0d409e5ea6918e6fb45d501849f6c2a4b0b"
+    },
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPortDecision.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPortDecision.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "f3532b3ec99b060c422160513cb6b5eff2874a85"
+    },
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllFieldSecurityPolicy.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllFieldSecurityPolicy.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "c95be0b11ebcd176b4f6aec2b80ec6186fd80b3c"
+    },
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "311177b4ca4522be0480650b09dee117e210e622"
+    },
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718"
+    },
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../../../records/decisions/2026-11/pvg-mod0230-g25-karar-01.md",
+      "resolved_repo_path": "docs/records/decisions/2026-11/pvg-mod0230-g25-karar-01.md",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "8c7f98a9befde82c9db7f954ca4dcc9b073f3ac9"
+    },
+    {
+      "source": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "href": "../../../records/audits/2026-12/pvg-field-evidence-preparation-29/field-author/SOURCE-PINS.json",
+      "resolved_repo_path": "docs/records/audits/2026-12/pvg-field-evidence-preparation-29/field-author/SOURCE-PINS.json",
+      "kind": "proposed_new_sidecar_not_present_in_source_tree",
+      "source_artifact": "field-author/SOURCE-PINS.json",
+      "sha256": "8d22d40e11e35aadd293d9a1c6e6622bf9d5f4dbbd35301d9ba4a2618a24f10d",
+      "bytes": 33134
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd"
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgEvidenceLinkRequest.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgEvidenceLinkRequest.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "f6991ac0333c3073b5e8d86a5339a677adfbcaa8"
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgEvidenceLinkPort.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgEvidenceLinkPort.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "98b3f5f7aa25287e16bd79128794985e1389dd83"
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPortDecision.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPortDecision.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "f3532b3ec99b060c422160513cb6b5eff2874a85"
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllEvidenceLinkPort.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllEvidenceLinkPort.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "de8847f264f1f2df7e3c04936edc66186f1b6867"
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718"
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftValidator.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftValidator.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "42e4e33955e8e0aac78f31e91bd1080855e5bb36"
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgIntakeDraftDocumentMapper.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgIntakeDraftDocumentMapper.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "c1f45bdfef05fe3a0faa1f67995e161ef8ab2af3"
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "311177b4ca4522be0480650b09dee117e210e622"
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../../../../execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "resolved_repo_path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385"
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../../../../execution/domains/pharmacovigilance/domain-config.md",
+      "resolved_repo_path": "execution/domains/pharmacovigilance/domain-config.md",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "d79d1431cda448137997c61a88072e83953d266e"
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../../../records/audits/2026-12/pvg-field-evidence-preparation-29/evidence-author/SOURCE-PINS.json",
+      "resolved_repo_path": "docs/records/audits/2026-12/pvg-field-evidence-preparation-29/evidence-author/SOURCE-PINS.json",
+      "kind": "proposed_new_sidecar_not_present_in_source_tree",
+      "source_artifact": "evidence-author/SOURCE-PINS.json",
+      "sha256": "86944d483e3025e4a22d80e29b8111a455083b16c09c8d5f8834c1ec7a257f53",
+      "bytes": 45023
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../../../records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "resolved_repo_path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f"
+    },
+    {
+      "source": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "href": "../pvg-next-preparation-2026-12-22/MOD-0231-EVIDENCE-SOURCE-COMPARISON.md",
+      "resolved_repo_path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-EVIDENCE-SOURCE-COMPARISON.md",
+      "kind": "existing_source_object",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "11a9853447085e6cc743ff9d5cd812776cdb7172"
+    }
+  ],
+  "static_controlled_field_derivation": {
+    "definition_rows": 34,
+    "PublicMetadata_rows": 7,
+    "controlled_names": [
+      "SourceReference",
+      "ReceivedAtUtc",
+      "ReporterContactSummary",
+      "PatientSubjectCode",
+      "EventOnsetDate",
+      "AdverseEventNarrative",
+      "Seriousness",
+      "IntakePriority",
+      "TriageOutcome",
+      "TriageReason",
+      "RouteTargetQueue",
+      "EvidenceLinkReferences",
+      "ProductLines",
+      "ProductRole",
+      "GlobalProductId",
+      "ProductNameAsReported",
+      "PresentationGskuId",
+      "LotNumber",
+      "AwarenessAtUtc",
+      "CompanyRecipientPersonId",
+      "EventCountry",
+      "ReportType",
+      "ReporterSelectionId",
+      "ReporterSourceId",
+      "ReporterNameOrInitials",
+      "ReporterProfession",
+      "ReporterCountry"
+    ],
+    "not_runtime_call_count": true
+  },
+  "peer_verdict": "UYGUN",
+  "peer_findings_artifact": "review-01/FINDINGS.json",
+  "verification_boundary": "Root read both main drafts and selected primary source passages; peer checked the broader source manifests. No new tests, normal gates, runtime, exhaustive security or clinical audit."
+}

@@ -44,7 +44,7 @@ public sealed class PreOrderFu01WithdrawTests : PreOrderTestBase
         var last = stored.Events.TakeLast(2).ToList();
         Assert.Equal(new[] { "withdrawn", "signature-cleared" }, last.Select(e => e.Type));
         Assert.All(last, e => Assert.Equal(PreOrderWorld.Rep.ToString("D"), e.ByUserId));
-        Assert.Equal(("rep", "1", 2), (last[0].Payload["channel"], last[0].Payload["submissionNo"], last[0].Payload.Count));
+        Assert.Equal(("rep", "1", 3), (last[0].Payload["channel"], last[0].Payload["submissionNo"], last[0].Payload.Count));
         Assert.Contains(signature.BinaryRef.ToString("D"), last[1].Payload.Values);
 
         Assert.Equal((task.TaskId, PreOrderWorld.Rep.ToString("D"), Reason, $"{PreOrderApprovalDefaults.ObjectType}:{pending.Id:D}:1:withdraw"),

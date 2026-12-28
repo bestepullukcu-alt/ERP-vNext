@@ -1,0 +1,39 @@
+{
+  "at_utc": "2026-12-24T10:12:58.991209+00:00",
+  "head": "f54b8fbbcc4194b59c8f88fac6aba4fde0df3b2d",
+  "checks_success": 40,
+  "conflict": false,
+  "expected_merger": "Beste after review",
+  "github_writes": [
+    {
+      "method": "PATCH",
+      "resource": "pulls/568 body",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "resource": "review-call comment",
+      "status": 201,
+      "id": 8029351512
+    }
+  ],
+  "push_or_merge_issued": false,
+  "source_changes": 0,
+  "body_patch_intent_sha256": "f8d665035fbda8ebade0dddad27b96c58b90e6548cf5c2658ddcc281ee78d118",
+  "review_request_already_pending": [
+    "Bestepul",
+    "bestepullukcu-alt"
+  ],
+  "review_comment_intent_sha256": "b0fe29fbba04fbb2ca0ed81f868c92cfc88ea4e8a829282bcea20bf8cf085c6f",
+  "review_call_url": "https://github.com/bestepullukcu-alt/ERP-vNext/pull/568#issuecomment-8029351512",
+  "pr_open": true,
+  "draft": false,
+  "merged_observed": false,
+  "reviewers_pending": [
+    "Bestepul",
+    "bestepullukcu-alt",
+    "GMG-ERP",
+    "gmg-10"
+  ],
+  "body_sha256": "f8d665035fbda8ebade0dddad27b96c58b90e6548cf5c2658ddcc281ee78d118"
+}

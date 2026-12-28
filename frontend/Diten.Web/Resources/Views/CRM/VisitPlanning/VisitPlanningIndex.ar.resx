@@ -149,6 +149,7 @@
   <data name="NewPlanTitle" xml:space="preserve"><value>خطة جديدة</value></data>
   <data name="NewPlanPeriodHint" xml:space="preserve"><value>تم اختيار الفترة النشطة. تُعرض الفترات النشطة والمستقبلية فقط.</value></data>
   <data name="NewPlanNoPeriod" xml:space="preserve"><value>لم يتم العثور على فترة نشطة</value></data>
+  <data name="NewPlanPeriodNotOpen" xml:space="preserve"><value>هذه الفترة مغلقة أو منتهية. اختر فترة أخرى.</value></data>
   <data name="NewPlanWeek" xml:space="preserve"><value>أسبوع البداية</value></data>
   <data name="NewPlanWeekHint" xml:space="preserve"><value>لا يمكن اختيار الأسابيع المنقضية.</value></data>
   <data name="NewPlanCreate" xml:space="preserve"><value>إنشاء الخطة</value></data>
