@@ -74,6 +74,18 @@ public static class PricingErrors
     public const string RuleSod = "pricing_rule_sod";
     public const string SegmentNotEnabled = "pricing_segment_not_enabled";
 
+    /// <summary>MOD-0156-FU03 §12 — the destination country is not a published code of the BRD set <c>country</c>.</summary>
+    public const string DestinationInvalid = "pricing_destination_invalid";
+
+    /// <summary>MOD-0156-FU03 §12 — not a live distributor / wholesaler account of the tenant that sells in its own name.</summary>
+    public const string DistributorInvalid = "pricing_distributor_invalid";
+    public const string CostBearerInvalid = "pricing_cost_bearer_invalid";
+
+    /// <summary>MOD-0156-FU03 §12 — the request is valid, but the write gate (<see cref="IPricingScopedRuleSettings"/>) is closed.</summary>
+    public const string DestinationNotEnabled = "pricing_destination_not_enabled";
+    public const string DistributorNotEnabled = "pricing_distributor_not_enabled";
+    public const string CostBearerNotEnabled = "pricing_cost_bearer_not_enabled";
+
     public const string FxRateDuplicate = "fx_rate_duplicate";
     public const string FxRateInvalid = "fx_rate_invalid";
 

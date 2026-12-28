@@ -1,0 +1,61 @@
+// MOD-0156-FU03 (iskonto kuralında varış ülkesi, distribütör ve maliyet) — GERİ DÖNÜŞ betiği. CRM'i FU03 öncesi sürüme
+// döndürmeden ÖNCE çalışır.
+//
+// NEDEN: CRM sınıf eşlemeleri katıdır; eski sürüm tanımadığı alanı taşıyan kuralı OKUYAMAZ (hata verir). Alan silinince de ülkeye
+//        ya da distribütöre özel kural HERKESE açılırdı; bu yüzden böyle bir kural taslak, onayda ya da etkinken betik durur.
+// HAZIRLIK (ayrı izinle): yazma kapısını kapat (Commercial:Pricing:ScopedRuleWritesEnabled = false, CRM'i yeniden başlat),
+//        ölçütlü taslakları at, onaydakileri sonuçlandır, etkin olanları emekliye ayır.
+// SIRA (paket §4.4): 1) yazımı durdur  2) yedek al  3) bu betiği KURU çalıştır, sayıları oku  4) FU03_APPLY=YES ile çalıştır
+//        5) "kalan yeni alan: 0" satırını gör  6) ancak ondan sonra eski sürümü aç.
+//
+// NASIL (PowerShell):
+//   $env:FU03_APPLY = ''             # boş = KURU çalışma (hiçbir şey yazmaz); YES = yaz
+//   mongosh "<CRM veritabanı bağlantısı>" scripts/golive/mod0156-fu03-rollback.js
+//
+// Ne yapar: kurallardan yeni alanları siler. Silinen ölçüt ve maliyet bilgisi geri GELMEZ (yedekten okunur); sınırlar kalır.
+//   Bugün yalnız DL-1 alanları vardır; DL-2 ve DL-3 siparişe yazdıkları alanları aşağıdaki FIELDS tablosuna ekler.
+// Eski sürüm hiçbir kiracının belgesini okuyamayacağı için betik BÜTÜN kiracılarda çalışır; kiracı parametresi yoktur.
+// Tekrar çalıştırmak güvenlidir.
+
+(function () {
+  const env = (typeof process !== 'undefined' && process.env) || {};
+  const APPLY = env.FU03_APPLY === 'YES';
+  const RULES = 'commercial_pricing_rules';
+  const FIELDS = {
+    [RULES]: ['DestinationCountryCode', 'DistributorAccountId', 'DistributorName', 'DistributorCode', 'CostBearer']
+  };
+  const CLOSED = ['superseded', 'retired', 'discarded'];
+  const anyOf = fields => ({ $or: fields.map(f => ({ [f]: { $exists: true } })) });
+
+  print('MOD-0156-FU03 geri dönüş · ' + (APPLY ? 'YAZMA' : 'KURU ÇALIŞMA'));
+
+  // a rule with a criterion that is a draft, in review or active (any status that is not closed)
+  const blocking = db.getCollection(RULES).find(
+    { $and: [{ $or: [{ DestinationCountryCode: { $type: 'string' } }, { DistributorAccountId: { $type: 'string' } }] }, { Status: { $nin: CLOSED } }, { IsDeleted: { $ne: true } }] },
+    { _id: 1, TenantId: 1, Status: 1, SkuCode: 1, DestinationCountryCode: 1, DistributorCode: 1 }).toArray();
+  blocking.forEach(r => print('ÖLÇÜTLÜ KURAL ' + r._id + ' · kiracı ' + r.TenantId + ' · ' + r.Status + ' · ' + (r.SkuCode || '-')
+    + ' · ülke ' + (r.DestinationCountryCode || '-') + ' · distribütör ' + (r.DistributorCode || '-')));
+  if (blocking.length > 0) {
+    throw new Error('DUR: ' + blocking.length + ' ölçütlü kural taslak, onayda ya da etkin; önce HAZIRLIK adımını bitirin. Hiçbir şey yazılmadı.');
+  }
+
+  let left = 0;
+  Object.entries(FIELDS).forEach(([name, fields]) => {
+    const count = db.getCollection(name).countDocuments(anyOf(fields));
+    print((APPLY ? 'alanları siliniyor' : 'alanları silinecek') + ': ' + name + ' = ' + count);
+    if (APPLY && count > 0) {
+      db.getCollection(name).updateMany(anyOf(fields), { $unset: Object.fromEntries(fields.map(f => [f, ''])) });
+    }
+
+    left += db.getCollection(name).countDocuments(anyOf(fields));
+  });
+
+  print('kalan yeni alan: ' + left);
+  if (APPLY && left !== 0) {
+    throw new Error('DUR: yeni alan taşıyan ' + left + ' kayıt kaldı; eski sürümü AÇMAYIN');
+  }
+
+  if (!APPLY) {
+    print('KURU ÇALIŞMA: hiçbir şey yazılmadı.');
+  }
+})();

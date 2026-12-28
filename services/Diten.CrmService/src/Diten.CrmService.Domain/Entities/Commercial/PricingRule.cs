@@ -5,6 +5,7 @@ namespace Diten.CrmService.Domain.Entities.Commercial;
 /// period), versioned. A <see cref="RuleKey"/> keeps its identity across versions; a change (create / revise / retire) is a
 /// new version that goes through four eyes (D13) and, when published, supersedes (or retires) the previous active one.
 /// The first release is segment-less (§20.3 AÇIK-3): <see cref="SegmentCode"/> is carried, evaluation ignores segment rules.
+/// MOD-0156-FU03 adds two optional criteria (the destination country, the selling distributor) and who bears the cost.
 /// </summary>
 public sealed class PricingRule : EntityBase, IWorkflowApprovable
 {
@@ -21,6 +22,20 @@ public sealed class PricingRule : EntityBase, IWorkflowApprovable
 
     /// <summary>BRD <c>pharmacy-segment</c> value code (D8); null = every pharmacy.</summary>
     public string? SegmentCode { get; set; }
+
+    /// <summary>MOD-0156-FU03 §4.1 — the country the goods go to (two upper-case letters); null = every country. Fixed once the rule
+    /// is created, like the legal entity and the SKU.</summary>
+    public string? DestinationCountryCode { get; set; }
+
+    /// <summary>MOD-0156-FU03 §4.1 — the distributor that sells (never one of its depots); null = every distributor. Fixed once the
+    /// rule is created; the name and the code are the ones of that moment.</summary>
+    public Guid? DistributorAccountId { get; set; }
+    public string? DistributorName { get; set; }
+    public string? DistributorCode { get; set; }
+
+    /// <summary>MOD-0156-FU03 §4.2.1 — who bears the cost of the discount and of the free boxes (<see cref="PricingCostBearers"/>).
+    /// Only <c>distributor</c> is stored; null = our company. Read it through <see cref="CostBearerOrDefault"/>.</summary>
+    public string? CostBearer { get; set; }
 
     /// <summary>The "period" (D8): both null = without end.</summary>
     public DateOnly? ValidFrom { get; set; }
@@ -47,6 +62,7 @@ public sealed class PricingRule : EntityBase, IWorkflowApprovable
 
     public bool IsDraft() => Status == PricingRuleStatuses.Draft;
     public bool IsActive() => Status == PricingRuleStatuses.Active;
+    public string CostBearerOrDefault() => CostBearer ?? PricingCostBearers.OwnCompany;
 }
 
 /// <summary>A soft / hard pair of percentages (0–100, one decimal; Soft ≤ Hard).</summary>
@@ -92,6 +108,15 @@ public static class PricingRuleStatuses
     public const string Discarded = "discarded";
 
     public static readonly IReadOnlyList<string> All = new[] { Draft, InReview, Active, Superseded, Retired, Discarded };
+}
+
+/// <summary>MOD-0156-FU03 §4.2.1 (K-HU-4) — closed list; no choice = our company (Y-10).</summary>
+public static class PricingCostBearers
+{
+    public const string OwnCompany = "own-company";
+    public const string Distributor = "distributor";
+
+    public static readonly IReadOnlyList<string> All = new[] { OwnCompany, Distributor };
 }
 
 public static class PricingRuleChangeKinds

@@ -304,6 +304,24 @@
   <data name="Rule.pricing_segment_not_enabled" xml:space="preserve">
     <value>Los segmentos de farmacia aún no se usan: deje el segmento vacío.</value>
   </data>
+  <data name="Rule.pricing_destination_invalid" xml:space="preserve">
+    <value>El país de destino no es un código de país publicado. Elija un país de la lista.</value>
+  </data>
+  <data name="Rule.pricing_destination_not_enabled" xml:space="preserve">
+    <value>Las reglas por país de destino aún no están disponibles: deje vacío el país de destino.</value>
+  </data>
+  <data name="Rule.pricing_distributor_invalid" xml:space="preserve">
+    <value>El distribuidor de una regla debe ser una cuenta de distribuidor o mayorista que venda en su propio nombre; no se puede elegir una cuenta de depósito.</value>
+  </data>
+  <data name="Rule.pricing_distributor_not_enabled" xml:space="preserve">
+    <value>Las reglas por distribuidor aún no están disponibles: deje vacío el distribuidor.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_invalid" xml:space="preserve">
+    <value>Elija quién asume el coste del descuento: nuestra empresa o el distribuidor.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_not_enabled" xml:space="preserve">
+    <value>Todavía no se puede elegir que el distribuidor asuma el coste: elija nuestra empresa.</value>
+  </data>
   <data name="Rule.fx_rate_duplicate" xml:space="preserve">
     <value>Ya existe un tipo para esta empresa, par y día: corrija ese.</value>
   </data>
@@ -314,6 +332,6 @@
     <value>Otra persona lo cambió mientras tanto. Recargue e inténtelo de nuevo.</value>
   </data>
   <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
-    <value>No se puede leer la lista de monedas en este momento. No se guardó nada; inténtelo más tarde.</value>
+    <value>No se puede leer la lista de monedas o de países en este momento. No se guardó nada; inténtelo más tarde.</value>
   </data>
 </root>

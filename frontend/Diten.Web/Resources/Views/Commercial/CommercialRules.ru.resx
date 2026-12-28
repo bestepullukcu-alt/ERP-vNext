@@ -304,6 +304,24 @@
   <data name="Rule.pricing_segment_not_enabled" xml:space="preserve">
     <value>Сегменты аптек пока не используются: оставьте поле пустым.</value>
   </data>
+  <data name="Rule.pricing_destination_invalid" xml:space="preserve">
+    <value>Страна назначения не является опубликованным кодом страны. Выберите страну из списка.</value>
+  </data>
+  <data name="Rule.pricing_destination_not_enabled" xml:space="preserve">
+    <value>Правила для страны назначения пока недоступны: оставьте страну назначения пустой.</value>
+  </data>
+  <data name="Rule.pricing_distributor_invalid" xml:space="preserve">
+    <value>Дистрибьютором правила должен быть контрагент — дистрибьютор или оптовик, который продаёт от своего имени; склад выбрать нельзя.</value>
+  </data>
+  <data name="Rule.pricing_distributor_not_enabled" xml:space="preserve">
+    <value>Правила для дистрибьютора пока недоступны: оставьте дистрибьютора пустым.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_invalid" xml:space="preserve">
+    <value>Выберите, кто несёт расходы на скидку: наша компания или дистрибьютор.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_not_enabled" xml:space="preserve">
+    <value>Пока нельзя выбрать, чтобы расходы нёс дистрибьютор: выберите нашу компанию.</value>
+  </data>
   <data name="Rule.fx_rate_duplicate" xml:space="preserve">
     <value>Курс для этой компании, пары и дня уже есть: исправьте его.</value>
   </data>
@@ -314,6 +332,6 @@
     <value>Кто-то изменил это тем временем. Обновите и повторите.</value>
   </data>
   <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
-    <value>Список валют сейчас недоступен. Ничего не сохранено; повторите попытку позже.</value>
+    <value>Список валют или стран сейчас недоступен. Ничего не сохранено; повторите попытку позже.</value>
   </data>
 </root>

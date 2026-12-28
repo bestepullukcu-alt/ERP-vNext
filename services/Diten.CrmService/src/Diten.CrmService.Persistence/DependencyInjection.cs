@@ -1506,6 +1506,13 @@ public static class DependencyInjection
             map.GetMemberMap(r => r.SkuId).SetSerializer(stringGuid);
             map.GetMemberMap(r => r.ValidFrom).SetSerializer(pricingDate);
             map.GetMemberMap(r => r.ValidTo).SetSerializer(pricingDate);
+            // MOD-0156-FU03 — written only when set: the maps are strict, so an older service version could not read a rule that
+            // carries them (§4.4); a rule without the new choices is stored as before.
+            map.GetMemberMap(r => r.DestinationCountryCode).SetIgnoreIfNull(true);
+            map.GetMemberMap(r => r.DistributorAccountId).SetSerializer(nullableStringGuid).SetIgnoreIfNull(true);
+            map.GetMemberMap(r => r.DistributorName).SetIgnoreIfNull(true);
+            map.GetMemberMap(r => r.DistributorCode).SetIgnoreIfNull(true);
+            map.GetMemberMap(r => r.CostBearer).SetIgnoreIfNull(true);
         });
         Map<Domain.Entities.Commercial.PricingPctLimit>(_ => { });
         Map<Domain.Entities.Commercial.PricingMfLimit>(_ => { });

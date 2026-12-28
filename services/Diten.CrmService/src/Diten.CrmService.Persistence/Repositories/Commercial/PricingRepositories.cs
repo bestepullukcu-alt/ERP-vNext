@@ -242,6 +242,8 @@ public sealed class PricingRuleRepository : IPricingRuleRepository
         if (filter.LegalEntityId is { } le) f &= b.Eq(x => x.LegalEntityId, le);
         if (filter.SkuId is { } sku) f &= b.Eq(x => x.SkuId, sku);
         if (filter.SegmentCode is { } segment) f &= b.Eq(x => x.SegmentCode, segment);
+        if (filter.DestinationCountryCode is { } destination) f &= b.Eq(x => x.DestinationCountryCode, destination);
+        if (filter.DistributorAccountId is { } distributor) f &= b.Eq(x => x.DistributorAccountId, distributor);
         if (filter.Statuses is { Count: > 0 } statuses) f &= b.In(x => x.Status, statuses);
         if (filter.Search is { } search)
         {

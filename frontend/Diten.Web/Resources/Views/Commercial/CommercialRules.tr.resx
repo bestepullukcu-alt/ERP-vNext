@@ -304,6 +304,24 @@
   <data name="Rule.pricing_segment_not_enabled" xml:space="preserve">
     <value>Eczane segmentleri henüz kullanılmıyor: segmenti boş bırakın.</value>
   </data>
+  <data name="Rule.pricing_destination_invalid" xml:space="preserve">
+    <value>Varış ülkesi yayımlı bir ülke kodu değil. Listeden bir ülke seçin.</value>
+  </data>
+  <data name="Rule.pricing_destination_not_enabled" xml:space="preserve">
+    <value>Varış ülkesine özel kural henüz açık değil: varış ülkesini boş bırakın.</value>
+  </data>
+  <data name="Rule.pricing_distributor_invalid" xml:space="preserve">
+    <value>Kuralın distribütörü, kendi adına satış yapan bir distribütör ya da toptancı hesabı olmalıdır; depo hesabı seçilemez.</value>
+  </data>
+  <data name="Rule.pricing_distributor_not_enabled" xml:space="preserve">
+    <value>Distribütöre özel kural henüz açık değil: distribütörü boş bırakın.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_invalid" xml:space="preserve">
+    <value>İskontonun maliyetini kimin üstlendiğini seçin: şirketimiz ya da distribütör.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_not_enabled" xml:space="preserve">
+    <value>Maliyeti distribütörün üstlenmesi henüz seçilemiyor: şirketimizi seçin.</value>
+  </data>
   <data name="Rule.fx_rate_duplicate" xml:space="preserve">
     <value>Bu şirket, çift ve gün için kur zaten var: onu düzeltin.</value>
   </data>
@@ -314,6 +332,6 @@
     <value>Bu arada başka biri değiştirdi. Yenileyip tekrar deneyin.</value>
   </data>
   <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
-    <value>Para birimi listesi şu an okunamıyor. Hiçbir şey kaydedilmedi; biraz sonra tekrar deneyin.</value>
+    <value>Para birimi ya da ülke listesi şu an okunamıyor. Hiçbir şey kaydedilmedi; biraz sonra tekrar deneyin.</value>
   </data>
 </root>
