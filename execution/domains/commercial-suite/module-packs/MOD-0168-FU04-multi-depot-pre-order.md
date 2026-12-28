@@ -139,7 +139,7 @@ Yeni entity, koleksiyon, izin anahtarı, olay adı ya da kayıt kodu yok.
 - Yalnız oluşturmada yazılır, sonra değişmez. Düzenlemede gelmezse saklı değer korunur; farklı değer gelirse 400.
 - Anlamsız bir bağdır: adı, kodu, durumu yoktur; ekranda gösterilmez; kampanya ya da strateji kimliği olarak kullanılamaz (§8).
 - Çok depolu ekran tek depo seçilse de kimlik gönderir; tek üyeli grup sıradan sipariş gibi görünür.
-- Kopya (`PreOrderCommandHandlers.cs:698-746`) grup kimliği **taşımaz**: yeni taslak bağımsızdır. Tek istisna bölünen miktar ölçüsüdür: kopya, kaynağın grubuyla birlikte toplanır (§4.6).
+- Kopya (`PreOrderCommandHandlers.cs:698-746`) grup kimliği **taşımaz**: yeni taslak bağımsızdır. Tek istisna bölünen miktar ölçüsüdür: kaynağı iletilmemiş kopya, kaynağın grubuyla birlikte toplanır (§4.6).
 
 ### 4.2 Sunucu kuralları
 
@@ -259,7 +259,7 @@ Karar (K-MD-1): **eczacı bir kez imzalar.** İmza alanının üstünde bütün 
 
 | Konu | Kesin kural |
 |---|---|
-| Hangi siparişler toplanır | aynı kiracı, **aynı temsilci**, aynı `groupId`, aynı ürün (SKU), **etkin** (§4.2). Taslak, onay bekleyen, onaylanmış, iletilmiş ve iletimi başarısız olan sayılır; reddedilen ve iptal edilen sayılmaz. Bu gruptan alınmış etkin kopyalar da sayılır (aşağıda, "Kopya") |
+| Hangi siparişler toplanır | aynı kiracı, **aynı temsilci**, aynı `groupId`, aynı ürün (SKU), **etkin** (§4.2). Taslak, onay bekleyen, onaylanmış, iletilmiş ve iletimi başarısız olan sayılır; reddedilen ve iptal edilen sayılmaz. Bu gruptan alınmış etkin kopyalar da, kaynakları iletilmemişse, sayılır (aşağıda, "Kopya") |
 | Hangi adet | satırın adedi; MF kutuları sayılmaz. Tek siparişteki sınır da böyle ölçülür (`PricingEvaluator.cs:82`) |
 | Ne zaman | her gönderimde, siparişin o anki satırları ve kardeşlerin saklı satırlarıyla. Ürün bu kümede yalnız bu siparişteyse ikinci ölçüm yapılmaz |
 | Nasıl | aynı değerlendirme arayüzü toplam adetle, MF ve iskonto verilmeden ikinci kez çağrılır; yalnız iki miktar üst sınırı bulgusu okunur. En az miktar siparişin kendi satırında kalır. MOD-0156 formülü kopyalanmaz (AC-PRICE-2) |
@@ -315,21 +315,35 @@ orada da taşınır, yoksa yönetici toplamı göremez.
 **Kopya.** Reddedilen ya da iptal edilen siparişin kopyası grupsuzdur; tek başına ölçülseydi yöneticinin reddettiği bölünme kopyayla onaysız geçerdi. Yeni alan gerekmez: kopya kaynağını zaten saklar
 (`CopiedFromPreOrderId`, `PreOrderCommandHandlers.cs:742`). Gönderilen ya da önizlenen sipariş grubun üyesi de olsa kopyası da olsa **aynı küme** ölçülür:
 
-1. Sipariş kopyaysa kaynak zinciri gruplu bir siparişe ya da zincirin başına kadar izlenir; kopyanın kopyası da böyle çözülür.
+1. Sipariş kopyaysa kaynak zinciri gruplu bir siparişe, **iletilmiş** bir kaynağa ya da zincirin başına kadar izlenir; kopyanın kopyası da böyle çözülür.
 2. Bir gruba varılırsa o grubun etkin siparişleri toplama girer.
-3. O gruptan alınmış bütün etkin kopyalar da girer: iki kardeş de reddedilip ikisi de kopyalanırsa toplam yine 80'dir. Gruptaki kardeş kopyadan **sonra** gönderilirse kopya onun toplamında da vardır.
+3. O gruptan alınmış, kaynağı iletilmemiş bütün etkin kopyalar da girer: iki kardeş de reddedilip ikisi de kopyalanırsa toplam yine 80'dir. Gruptaki kardeş kopyadan **sonra** gönderilirse kopya onun toplamında da vardır.
 4. Gruba varılmazsa (grupsuz siparişin kopyası) davranış bugünkü gibidir.
+
+**Kaynağın durumu** her ölçümde, o anda okunur. Zincirin her halkasında, kopya gönderilirken de kardeşi gönderilirken de aynı ölçüt geçerlidir:
+
+| Kaynağın o anki durumu | Kopya |
+|---|---|
+| iletilmemiş: `draft`, `pending_approval`, `approved`, `transmission_failed`, `rejected`, `cancelled` | bağlıdır: toplama girer, kaynağın grubu da toplanır |
+| iletilmiş: `transmitted` | **yeni bir sipariştir**: toplama girmez, kaynağın grubunu toplatmaz |
+
+Durumlar `PreOrder.cs:332-344`'tekilerin tamamıdır. `transmitted`'dan sonra gelen tek durum `cancelled`'dır (`PreOrderStateMachine.cs:44`) ve iletilmemiş sayılır: kopyası onun yerine geçer.
+Deponun yanıtı durum değil alandır (`:57-58`). İleride `transmitted`'dan sonra iptal dışında bir durum eklenirse o da iletilmiş sayılır.
+
+*Bugün:* yalnız reddedilen ve iptal edilen sipariş kopyalanabilir (`PreOrderStateMachine.cs:55`) ve o durumlardan çıkış yoktur. Yani kaynak bugün hep iletilmemiştir; `transmitted` satırı, kopyalama iletilmiş
+siparişe de açılırsa olağan yeniden siparişin yöneticiye gitmemesi içindir. Bu paket kopyalama hakkını genişletmez.
 
 - Tablodaki öteki ölçütler aynıdır: aynı temsilci, aynı ürün, etkin. Başka temsilcinin siparişini kopyalayan yalnız kendi siparişleriyle ölçülür.
 - Kopyanın grubu yine boştur (AC-9); grubun depo ve 5 sipariş sınırına girmez. Kullanıcıya görünen yeni alan ve izin yok. Arama mevcut kiracı ve temsilci indeksiyle yapılır.
 - **Kaynak kimliği kopyanın ilk yazımında saklanır.** Bugün ikinci bir yazımla eklenir ve o yazımın sonucuna bakılmaz (`PreOrderCommandHandlers.cs:739-744`); ikinci yazım kaybolursa kopya kaynaksız kalır ve bu kural
   çalışmazdı. DL-5 bunu düzeltir.
-- Bilinen sonuç: iletilmiş sipariş de etkindir, bu yüzden eski bir grubun siparişi çok sonra kopyalanınca da toplanır. Yöneticiye fazladan bir sipariş gidebilir; onaysız geçiş olmaz.
+- Bilinen sonuç: reddedilen ya da iptal edilen eski bir sipariş çok sonra kopyalanırsa, grubundaki iletilmiş kardeşler etkin olduğu için yine toplanır. Yöneticiye fazladan bir sipariş gidebilir; onaysız geçiş olmaz.
 
 **Bilinen sınırlar**
 
 - *Sınır kardeşlerde farklıysa:* kural gönderim gününe göre seçilir (`PricingEvaluator.cs:61-63`) ve her sipariş toplamı kendi sınırıyla karşılaştırır. Örnek: B'nin sınırı 50, A'nınki 100; B 40 ile tek başına geçer,
   sonra A 40 ile gelir, toplam 80 yüzün altındadır ve ikisi de onaysız geçer.
+- *İletilmiş kaynağın kopyası:* iletildiği gün bile kopyalansa toplama girmez; grup dışında açılan iki ayrı siparişle aynı durumdur.
 - *Ayrı açılan siparişler:* kural aynı gruba ve o gruptan alınan kopyalara bakar. Temsilci ayrı ayrı ön sipariş açarsa, ayrı gruplar kullanırsa ya da `groupId` göndermeyen bir istemciyle çalışırsa siparişler bugünkü gibi
 tek tek değerlendirilir; o yol açık kalır. Onu eczane ve dönem bazlı bir miktar kuralı kapatır; bu MOD-0156'nın ayrı işidir (§20).
 
@@ -612,6 +626,8 @@ Metinler 7 dil + nötr = 8 resx; kodda sabit metin yok.
 | 40 + 40'tan ikincisi reddedildi, temsilci onu kopyalayıp gönderdi (DL-5) | kopya grupsuzdur ama toplam 80'dir: onaya gider |
 | ikisi de reddedildi, ikisi de kopyalandı (DL-5) | iki kopya birbirini sayar; ikisi birden onaysız geçmez |
 | kopya onaysız geçti (toplam 50), sonra gruptaki kardeşin adedi artırılıp gönderildi (DL-5) | kopya sayılır: kardeş onaya gider |
+| kaynak onaydayken alınmış kopya (kayıt olarak hazırlanır), sonra kaynak iptal edildi (DL-5) | kopya iki durumda da toplama girer: onaya gider |
+| kaynağı iletilmiş kopya (kayıt olarak hazırlanır), sınır içinde (DL-5) | toplam ölçülmez, kendiliğinden onaylanır; kardeşin toplamına da girmez |
 | kopya da reddedildi, yeniden kopyalandı (DL-5) | zincir gruba kadar izlenir; yine onaya gider |
 | onaycı, kendiliğinden onaylanmış ya da taslak kardeşi göremiyor (DL-5) | tabloda numara, depo ve adet yazar; kardeşin kendisi 404 |
 | iki gönderim sürerken iki siparişin adedi artırıldı (DL-5) | ikisi birden onaysız geçmez |
@@ -707,7 +723,7 @@ DL-6 için karar stok paketinin sözleşmesiyle verilir.
 - [ ] AC-47 (zorunlu) — Depo seçilince satırın altında adet ve tarih yazar; 0 "Depoda yok"tur; kayıt yok, tarih yok, okuma hatası ve kaynak kurulmamış halleri §4.13'teki gibi ayrıdır; metin, tarih ve sayı 7 dilde doğrudur (S-47).
 - [ ] AC-48 (zorunlu) — Depodan çıkacak kutu (adet + MF kutuları) depodakinden fazlaysa uyarı çıkar (stok 11, "10+2" → uyarı); kaydetme, imza, gönderim ve onay gereği değişmez (S-48).
 - [ ] AC-49 (zorunlu) — Başka ülkenin ya da başka kiracının deposunun adedi görülmez, yanıt var olmayan deponunkiyle aynıdır; yanıt sorulmayan depo ya da distribütör hakkında bilgi taşımaz; adet belgeye ve e-postaya yazılmaz (S-49).
-- [ ] AC-50 (zorunlu) — Kendiliğinden onay açıkken sınır 50 ve 40 + 40'ta ikinci sipariş reddedilip ya da iptal edilip kopyalanınca kopya `group-quantity` ile yöneticiye gider; kopyanın kopyası da; ikisi de reddedilip ikisi de kopyalanırsa ikisi birden onaysız geçmez; kopyadan sonra gönderilen kardeş kopyayı da sayar; kopyanın önizlemesi aynı sonucu verir; grupsuz siparişin kopyası bugünkü gibi değerlendirilir; kaynak kimliği kopyanın ilk yazımındadır (gerçek Mongo ile) (S-50).
+- [ ] AC-50 (zorunlu) — Kendiliğinden onay açıkken sınır 50 ve 40 + 40'ta ikinci sipariş reddedilip ya da iptal edilip kopyalanınca kopya `group-quantity` ile yöneticiye gider; kopyanın kopyası da; ikisi de reddedilip ikisi de kopyalanırsa ikisi birden onaysız geçmez; kopyadan sonra gönderilen kardeş kopyayı da sayar; kopyanın önizlemesi aynı sonucu verir; grupsuz siparişin kopyası bugünkü gibi değerlendirilir; kaynak onaydayken alınmış kopya, kaynak sonra iptal edilse de toplama girer; iletilmiş kaynağın kopyası fazladan onaya gitmez ve kardeşin toplamına girmez (bu iki koşunun kaydı testte hazırlanır); kaynak kimliği kopyanın ilk yazımındadır (gerçek Mongo ile) (S-50).
 - [ ] AC-51 (zorunlu) — Sipariş ve önizleme yanıtındaki `groupQuantities` tam olarak §4.6'daki alanları taşır ve `total` = kendi adedi + `orders[].quantity` toplamıdır; temsilcisi bölge ekibinde olmayan onaycı, kendiliğinden onaylanmış ve taslak kardeşin numarasını, deposunu ve adedini görür, ama o siparişi açınca 404 alır; bilgi depo ve eczane belgesine ve e-postalara yazılmaz (gerçek Mongo ile) (S-51).
 
 ## 17. Test Expectations
@@ -765,7 +781,7 @@ Her sabotaj üretim kodunda yapılır, ilgili test kırmızı görülür, sabota
 | S-47 | Sabotaj: 0'ı "bilgi yok" yaz; ayrı koşuda tarihsiz kaydı göster; ayrı koşuda okuma hatasını "bilgi yok" say; ayrı koşuda kaynak yokken satırı çiz | AC-47 |
 | S-48 | Sabotaj: adet fazlayken gönderimi kapat; ayrı koşuda uyarıyı kaldır; ayrı koşuda MF kutularını karşılaştırmadan çıkar | AC-48 |
 | S-49 | Sabotaj: ülke denetimini kaldır; ayrı koşuda kiracı süzgecini kaldır; ayrı koşuda yanıta öteki depoların kayıt sayısını ekle; ayrı koşularda adedi depo belgesine ve e-postaya yazdır | AC-49 |
-| S-50 | Sabotaj: kopyayı yalnız kendi satırlarıyla ölç; ayrı koşuda zinciri bir adımda kes; ayrı koşuda öteki kopyaları sayma; ayrı koşuda kopyaları yalnız kopya gönderilirken say; ayrı koşuda önizlemede kaynağa bakma; ayrı koşuda kaynak kimliğini ikinci yazıma bırakıp o yazımı düşür | AC-50 |
+| S-50 | Sabotaj: kopyayı yalnız kendi satırlarıyla ölç; ayrı koşuda zinciri bir adımda kes; ayrı koşuda öteki kopyaları sayma; ayrı koşuda kopyaları yalnız kopya gönderilirken say; ayrı koşuda iptal edilen kaynağı iletilmiş say; ayrı koşuda onaydaki kaynağı iletilmiş say; ayrı koşuda iletilmiş kaynağın kopyasını da topla; ayrı koşuda kaynağın durumunu yalnız kopya gönderilirken denetle; ayrı koşuda önizlemede kaynağa bakma; ayrı koşuda kaynak kimliğini ikinci yazıma bırakıp o yazımı düşür | AC-50 |
 | S-51 | Sabotaj: kardeş listesini görünürlük süzgecinden geçir; ayrı koşuda taslağı listeden çıkar; ayrı koşuda kardeşin kimliğini ekle; ayrı koşuda onaycıya kardeşi açtır; ayrı koşularda listeyi depo belgesine ve e-postaya yazdır | AC-51 |
 
 **Nerede:** kural, sözleşme ve gerçek Mongo testleri CRM test projesinde; vekil ve metin testleri `PreOrdersWebTests.cs`'te; ekran kuralları `group-core.js` (yeni) için
@@ -821,7 +837,8 @@ Sınırı bilinen bir ürünü iki depoya bölüp gönder → iki sipariş de y�
 | Durum rozetinde ürünün renkleri geçerli | CT kararı, 2026-12-28 | §11, AC-46 |
 | Adet + MF kutuları depodakinden fazlaysa yalnız uyarı | CT kararı, 2026-12-28 | §4.13, AC-48 |
 | Kopya gönderilirken kaynağın grubundaki etkin siparişler de toplanır; yeni alan yok | CT kararı, 2026-12-28 (F-16) | §4.6, AC-50 |
-| Aynı gruptan alınan **bütün kopyalar** toplanır, gruptaki kardeş gönderilirken de; kaynak kimliği kopyanın ilk yazımında saklanır | paket yazarının tamamlaması, 2026-12-28 (F-16); CT incelemesine açık | §4.6, AC-50 |
+| Aynı gruptan alınan **bütün kopyalar** toplanır, gruptaki kardeş gönderilirken de; kaynak kimliği kopyanın ilk yazımında saklanır | CT kararı, 2026-12-28 (F-16) | §4.6, AC-50 |
+| Kopya yalnız kaynağı iletilmemişse toplanır (ölçüm anında okunur); iletilmiş kaynağın kopyası yeni sipariştir | CT kararı, 2026-12-28 (F-16) | §4.6, §13, AC-50 |
 | Toplama giren kardeşin yalnız numarası, deposu ve o ürünün adedi onaycıya yazılır; siparişi açma hakkı doğmaz | CT kararı, 2026-12-28 (F-17) | §4.6, §8, AC-51 |
 | `groupId` gönderen mobil sürüm DL-3 ve DL-5'i bekler | CT kararı, 2026-12-28 (F-18) | §4.12, §7, Mobil notu |
 | 500 bilinmeyen sonuçtur; `key_reused` grubu yeniden okutur; kodlu 503 kaydı oluşturmamıştır | CT kararı, 2026-12-28 (F-20) | §4.4, AC-15, AC-44 |
