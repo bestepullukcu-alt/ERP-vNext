@@ -1,11 +1,11 @@
 ---
 status: taslak — mobil ekibe HENÜZ İLETİLMEDİ (biriken notlar)
-updated: 2026-12-26 (FU09 bölümü ve özet tablo; FU10 bölümü 2026-12-25)
+updated: 2026-12-28 (FU09 ve FU10 bölümleri ve özet tablo birleştirildi)
 audience: mobil ekip (Cihan) — Android, iOS
 sources:
-  - MOD-0162-FU06 §11.4 (main, PR #505)
-  - MOD-0155-FU09 "Mobil notu" (dal docs/crm/mod0155-fu09-pack-02, tur 6 sonrası, 2026-12-26)
-  - MOD-0155-FU10 "Mobil notu" (dal docs/crm/mod0155-fu10-pack-02, 2026-12-25)
+  - MOD-0162-FU06 §11.4 (main)
+  - MOD-0155-FU09 "Mobil notu" (main, PR #598)
+  - MOD-0155-FU10 "Mobil notu" (dal docs/crm/mod0155-fu10-pack-03)
 ---
 
 # CRM → mobil: biriken sözleşme notları (Faz B ve Faz C)
@@ -20,10 +20,11 @@ sources:
 |---|---|---|---|
 | 1 | Rapor kodları | İki uygulamanın `feedback.outcomeCode` ve `samples[].itemType` alanına bugün gönderdiği değerlerin listesi | FU09 madde 7 |
 | 2 | Uzaktan ziyaret | `location.status = "remote"` değerini tanıyan **asgari / zorunlu mobil sürüm** numarası — FU09'un CRM dağıtımından ÖNCE yayımlanır | FU09 madde 2 |
-| 3 | Kampanya / segment / şablon ve sıklık politikası alanları | (a) Android, (b) iOS bu alanlar yanıtta hiç yokken ayrıştırma hatası verir mi; (c) `?campaignId=` gönderiliyor mu; (d) `frequency` içindeki politika adı, kodu ya da gerekçesi ekranda gösteriliyor mu. Cevap "hata verir" ise asgari sürüm FU10'un CRM dağıtımından ÖNCE | FU10 madde 5–6 |
+| 3 | Kampanya / segment / şablon ve sıklık politikası alanları | (a) Android, (b) iOS bu alanlar yanıtta hiç yokken ayrıştırma hatası verir mi; (c) `?campaignId=` gönderiliyor mu; (d) `frequency` içindeki politika kodu, adı ya da gerekçesi ekranda gösteriliyor mu; (e) hafta planı önizlemesi çağrılıyor ve üç eski koda (`no-strategy`, `strategy_not_found`, `multiple-plays`) göre dallanılıyor mu. Cevap "hata verir" ise asgari sürüm FU10'un CRM dağıtımından ÖNCE | FU10 madde 5–7 |
 | 4 | Doküman eşitleme | Oturumun ilk eşitlemesinin tam liste olması, sayfalı tam eşitlemede silme adayının tekil okumayla teyidi ve DOC-8 kuralının uygulanması | FU06 §11.4 |
 | 5 | Ziyaret türü değişimi | Yanıtlandı (2026-12-26): iki uygulama da ziyaret başladıktan sonra tür seçtirmiyor ve `capture` / `finish`'te `kind` göndermiyor; derlendi, test edilmedi, telefonlarda değil (1.0 (43) hâlâ gönderiyor). Sunucu gelmeyen `kind`'ta kayıttaki türü korur. **Kalan:** bu davranışı taşıyan asgari sürümün numarası — FU09'un CRM dağıtımından ÖNCE yayımlanır | FU09 madde 10 |
 | 6 | Raporda ziyaret türü | Yanıtlandı (2026-12-26): `general.visitKindCode` ön doldurmadan geliyor, temsilci formda değiştirebiliyor, sabit değer yok; kilit iOS'ta kodlandı (test edilmedi), Android'de sırada. Ricanız kabul: `allowedVisitKinds` ön doldurma yanıtında `reportKind` ile aynı düzeyde. **Kalan:** iki uygulamada da kilidi taşıyan sürüm; numara satır 5 ile ortak | FU09 madde 11 |
+| 7 | Plan dönemi listesi | Yeni hafta planı ve performansın dönem seçimi `GET api/crm/visit-plan/cycle-periods` ucuna geçer. (a) `year` / `sequenceInYear` ya da kapsam alanları kullanılıyor mu; (b) yeni ucu okuyan sürümün numarası. O sürüm telefonlara ulaşmadan `crm.territory.read` temsilci rolünden kaldırılmaz | FU10 madde 8 |
 
 ## 1. Doküman erişimi ve katalog — MOD-0162-FU06 (Faz B)
 
@@ -156,6 +157,7 @@ Mobil ekibe yazılı iletilecek sözleşme (DL-2 kabulünden sonra; metni bu bö
 ## 3. Temsilci kampanya / oyun görmez — MOD-0155-FU10
 
 > CRM'den mobil ekibe; FU10 main'e girdiğinde geçerli olur (FU09'dan sonra). O güne kadar bugünkü yanıt sürer.
+> 8. madde ayrı dilimdir ve daha önce canlıya çıkabilir; tarihi ayrıca bildirilir.
 
 1. **Kalkan anahtarlar.** Aşağıdaki anahtarlar yanıttan **tamamen** çıkar (değer `null` olarak değil, anahtar olarak yok):
    - `GET api/crm/planned-visits` → `items[].campaignId`
@@ -179,7 +181,8 @@ Mobil ekibe yazılı iletilecek sözleşme (DL-2 kabulünden sonra; metni bu bö
    sayılır (hata yok).
 5. **Sizden istenen teyit (K-FU10-4):** (a) Android'in bugünkü sürümünde 1. maddedeki alanlar nullable ve varsayılanlı mı,
    yoksa anahtar yokken ayrıştırma hatası mı verir? (b) iOS'ta aynı soru. (c) Uygulamalardan biri `?campaignId=` gönderiyor
-   mu? (d) `frequency` içindeki üç alandan birini ekranda gösteriyor musunuz?
+   mu? (d) `frequency` içindeki üç alandan birini ekranda gösteriyor musunuz? (e) Hafta planı
+   önizlemesini çağırıyor ve 7. maddedeki üç eski koda göre dallanıyor musunuz?
    Cevap "hata verir" ise 6. madde uygulanır; sıralamayı birlikte belirleriz.
 6. **Cihazda kalan eski sürümler.** Cevap "hata verir" ise yalnız yeni sürümü yayımlamak yetmez: eski sürüm kurulu kalan
    cihazlar FU10 canlıya alındığı gün liste / ayrıntı / oturum ekranında ayrıştırma hatası alır. Bu yüzden:
@@ -190,3 +193,22 @@ Mobil ekibe yazılı iletilecek sözleşme (DL-2 kabulünden sonra; metni bu bö
    kanıtı olarak saklanır, hiçbir uç sürüme göre farklı yanıt vermez. Geçiş döneminde anahtarı `null` değerle tutmayı
    değerlendirdik ve seçmedik: karar (K-FU10-4) anahtarın tamamen çıkmasıdır ve sürüme göre iki yanıt şekli CRM'de
    olmayan bir sürüm kapısı isterdi. Cevap "hata vermez" ise bu madde gerekmez.
+7. **Hafta planı önizlemesinin kodları.** `POST api/crm/visit-plan/preview` yanıtında alanlar aynı kalır, üç değer değişir:
+   - `content[].contentStatus` ve `scheduled[].contentStatus`: `no-strategy` → `no-content`
+   - `content[].reasonCodes[]`: `strategy_not_found` → `content_not_available`; `multiple-plays` → `content_selected_by_rule`
+   İlk ikisini "bu ziyaret için hazır içerik yok" diye gösterin; `content_selected_by_rule` bilgi amaçlıdır, göstermeniz
+   gerekmez. Öteki kodlar (`no_products`, `resolved`, `no-journey` …) aynen gelir. Eski üç değere göre dallanan kodunuz varsa
+   yenilerini ekleyin; tanımadığınız kodu genel bilgi olarak ele alın. 2026-10-08 raporunuza göre Android bu ucu çağırmıyordu
+   (`ANDROID-REPORT-2026-10-08.md:25`); iOS için ölçüm yok.
+8. **Plan dönemi listesi — yeni uç.** `GET api/crm/visit-plan/cycle-periods`; anahtar `crm.visit-plan.read` (temsilcide var).
+   Bugün okuduğunuz `GET api/crm/cycle-periods/selector` temsilcide kapanacak bir anahtar ister. Yeni ucu iki yerde kullanın:
+   yeni hafta planı ve performansın dönem seçimi.
+   - Yanıt `data.items[]` ve `data.totalCount`. Satır: `cyclePeriodId`, `cycleCode`, `cycleName`, `startDate`, `endDate`,
+     `cycleStatus` (`draft`, `active`, `closed`). Adlar, türler ve sıra `selector` ile aynıdır.
+   - `year`, `sequenceInYear`, `scopeType`, `scopeRef`, `countryScope`, `legalEntityId`, `businessUnitId` **gelmez**. Parametre yok.
+   - Kiracının bütün dönemleri gelir, geçmiş ve kapalı olanlar dahil. Yeni planda bitmiş ve
+     `closed` dönemleri siz süzün (sunucu 409 `planning_session_period_not_open` döner, WP-VW-W4-FIX-k); performansta
+     hepsini gösterebilirsiniz. Aynı adlı dönemler olabilir, adın yanında kodu da gösterin.
+   - **Sizden istenen:** (a) gelmeyen alanlardan birini, özellikle `year` / `sequenceInYear`'ı, kullanıyor musunuz? (b) Yeni
+     ucu okuyan sürümün numarası. Sıra: uç canlıya çıkar → sürümünüz telefonlara ulaşır → `crm.territory.read` temsilci
+     rolünden kalkar. O günden sonra eski sürüm `selector`'dan 403 alır ve yeni plan açamaz.
