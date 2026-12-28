@@ -1,6 +1,9 @@
 /* WP-VW-W2 (WEB-a) - DOM smoke of visit-workspace.js in Node: a fake document, a stub fetch and a stub DitenCalendar.
    Run by VisitWorkspaceWebTests.A8 with the CRM script folder as argv[2]; prints one JSON object. */
 const dir = process.argv[2];
+// WP-VW-W4-FIX-i — a fixed weekday: on a Saturday / Sunday the weekend columns are open (today is one of them)
+const RealDate = Date, NOW = RealDate.parse('2026-12-23T09:00:00Z');
+global.Date = class extends RealDate { constructor(...a) { if (a.length) { super(...a); } else { super(NOW); } } static now() { return NOW; } };
 const nodes = {};
 const listeners = { doc: {}, root: {} };
 const mk = id => ({ id, innerHTML: '', textContent: '', value: '', disabled: false, dataset: {}, style: {}, attrs: {},

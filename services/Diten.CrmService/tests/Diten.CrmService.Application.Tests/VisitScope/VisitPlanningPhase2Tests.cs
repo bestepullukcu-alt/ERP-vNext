@@ -268,7 +268,8 @@ public sealed class VisitPlanningPhase2Tests
     {
         var store = new SessionStore();
         var handler = new CreatePlanningSessionHandler(
-            TenantCtx(), new NullActorContext(), store, Rep(), new FixedUserNames(Me, "Beste"));
+            TenantCtx(), new NullActorContext(), store, Rep(), new FixedUserNames(Me, "Beste"),
+            VisitPlanning.VisitPlanningTests.PeriodStore.AlwaysOpen(TenantCtx()));
 
         var foreign = await handler.Handle(SessionCmd(Other), default);
         Assert.Equal(403, foreign.StatusCode);
