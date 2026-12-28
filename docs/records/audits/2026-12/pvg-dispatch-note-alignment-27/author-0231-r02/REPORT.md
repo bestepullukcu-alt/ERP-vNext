@@ -1,0 +1,28 @@
+# r02 — tek cümlelik inceleme kaynağı düzeltmesi
+
+2026-12-24 · `author-0231` dört dosyası donuk korunmuştur; bu yeni teslim yalnız `author-0231-r02` altındadır. ENTRY'de tek cümle düzeltildi: E25 iki brief'inin bağımsız UYGUN sonucu E25/review-01'e; E26 iki destek notunun sonucu E26/review-01'e bağlandı. E26 incelemesinin E25 girdilerinde ayrıca yaptığı işlem yalnız hash/bayt kontrolü olarak açık yazıldı. Yeni okunan tek esas kaynak E25/review-01/REPORT.md'dir; tam ham SHA-256/bayt/satır pini SOURCE-PINS'e eklendi. Güncel dış girdi sayısı16; önceki15 girdinin pinleri değişmedi. Önceki26 Git pini ve13 bağlantı çözümlemesi aynen korunur.
+
+MOD-0231-DISPATCH-READINESS.md önceki teslimle bayt aynıdır; ENTRY'nin kalan bütün baytları değişmedi. REPORT/SOURCE-PINS yalnız bu delta ve E25 inceleme kaynağı için güncellendi. R başlangıç/bitiş aynı S/temiz; yeni keşif, kapı/CLI, ağ, test/build/restore, kod veya Git mutasyonu yok. Bağımsız inceleme Root'tadır. Aşağıdaki bölüm r01 tesliminin değişmeyen tarihî raporudur; kendi ölçüm sayıları r01'e aittir.
+
+---
+
+# MOD-0231 readiness ve ENTRY hizalama raporu
+
+2026-12-24 · Yazar `/root/pvg_readiness_0231_27`. İstenen profil inherited Codex; override yok. Fiilî model/effort unknown/unmeasured. Yalnız bu dış `author-0231` klasöründe dört çıktı yazıldı; R ve W'ye dosya yazılmadı. İki kısa Markdown dosyası aşağıdaki mevcut yollar için tam replacement hazırlığıdır; henüz repo entegrasyonu, bağımsız inceleme kararı veya dispatch değildir.
+
+- `docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md`
+- `docs/roadmap/plans/pvg-next-preparation-2026-12-22/ENTRY-DECISION-SHEET.md`
+
+Ali'nin 23 Aralık producer-only tek yeni test dosyası/sıfır yeni ürün tipi seçimi tamamlanmış seçim olarak yazıldı; yeniden AT kişisi veya kapsam kararı istenmiyor. AT roldür. Beste belirlenmiştir; istek TASLAK/gönderim kaydı değildir ve gerçek sürüme bağlı HIGH cümlesi kaydedilmemiştir. Bu görev kimseye mesaj göndermedi. Exact pack/formal-HIGH review ile insan onayı, normal check, registered dispatch ve ayrı Root code GO birbirinden ayrıldı.
+
+E25'in iki donuk brief'i ile E26'nın iki destek replacement'ı ve iki review raporu ayrı dış girdi olarak korundu; repodaki eski hedefin varlığı entegrasyon sayılmadı. MOD-0231 producer/consumer ayrımı, kontrollü fixture/sentinel kanıt tavanı, keyfî ActorKind/reason sınırlaması ve ertelenmiş geniş matris/checker/scratch korundu. MOD-0232 ilk19/T2, 17 deny+2 allow plan sayısı, salt okunur T1, korunan correlation Fact/diğer testler ve açık diğer62 korundu. Operasyonel lisans/klinik/QA/QPPV kişi TBD'leri dar sentetik hazırlığın toplu yeni önkoşulu yapılmadı; uygulanabilir paket bağımlılıkları kaldırılmadı.
+
+Güncel araç paragrafı E26'nın saklı gerçek ölçümlerine bağlandı: signed gh2.108.0 child PATH, read-only ElikPenco user/exit0 ve iki normal check actual_exit1/onay eksikliği. Receipt'lerdeki stdout/stderr ham SHA-256 ve bayt sayıları bu görevde mevcut dosyalarla karşılaştırıldı; dört eşleşme bulundu, iki stderr boştur. CLI/signature/auth/check yeniden çalıştırılmadı. Eski a556/WinError2/check1 ve sonuçsuz0231/çalışmayan0232 require tarihî kaldı; defter bozukluğu, bugünkü eksik araç veya güncel require kararı iddia edilmedi. Eski kanıtlar değişmedi.
+
+Kalan sıra mevcut yetki sınırlarıyla yazıldı: gerçek HIGH cümlesi/sürüm ve normal kayıt/check; gerçek kayıtlı/yürürlükte WP/kuyruk/exact incelenmiş istem; temiz tek-yazıcı worker/ExpectedHEAD, ölçülmüş profil/mode, uygulanabilir normal kapılar0; ayrı Root kod GO. Hiçbir WP/ID, kişi ataması, onay veya READY/PASS satırı üretilmedi. Root'un aktardığı son kullanıcı sınırı olarak DL5 diğer FU03 DL3…DL6 kapanışı ve ayrıca Ali PVG kod iznine kadar donuk; PR#568 birleşene kadar push/merge yok, işler tamamlanınca tek sonraki birleşik PR korunuyor. Bu son sınırlar bu alt görevde bağımsız uzak doğrulama yapılmış olgu gibi sunulmadı.
+
+`SOURCE-PINS.json` 26 Git girdisi için tam S/ref, path, blob, Git ham SHA-256, bayt ve satır; 15 dış girdi için ayrı actual ham SHA/bayt/satır taşır. E25 iki hash'i görevde verilen donuk değerlerle, iki paket hash'i Beste taslağıyla eşleşti. İki ana belgenin 13 Markdown bağı gelecekteki repo hedef dizinlerinden çözümlenerek S'de mevcut Git nesnesine bağlandı. Bu çözümleme E25/E26 entegrasyonunu veya hedef içeriğinin bugünkü doğruluğunu kanıtlamaz. İki belge yaklaşık 500'er kelimedir.
+
+Kısmi inceleme: R AGENTS, alt talimat bulunması için belirtilmiş ata dizinleri, altı daima kuralı, CT skill/kart §0-onay-§7 ve SOP §17.1; mevcut iki hedef belge, güncel pack girişleri/ilgili kapsamı, domain sınırı, Ali kararı/Beste taslağı, hedef review satırları ve approver/approval girdileri hedefli okundu. İlk birleşik bazı okumalar çıktı sınırına takıldı; esas karar/pack/brief/kanıt pasajları daha küçük okumalarla görüldü. REP-001 için yalnız raporla ilgili statik okuma yapıldı; çok modüllü kabul/durum raporu veya yüzdelik üretilmedi. Tam dosya pini tam semantik denetim değildir. Blueprint/discovery yeniden incelenmedi/çalıştırılmadı; bu aynı işin dar belgesel devamıdır. Mevcut canonical parent'lar korunur; yeni aday/kimlik yoktur. Uzak/başka makine/dirty/kayıt dışı iş veya tüm pack/üretim kaynakları taranmadı.
+
+Network/fetch/install/login, ürün CLI/gate/helper/discovery, test/build/restore, signature tekrar ölçümü, runtime veya scratch/mutant yoktur. Yalnız salt okunur Git/dosya analizi ve yetkili dış belge yazımı yapıldı. R başlangıçta ve bitişte `chore/ct/pvg-ct-01`, HEAD `6ff4349ca8d53f790b705c466da31b6621047316`, boş status/diff/staged diff olarak ölçüldü; final `git diff --check` exit0. Commit/push/PR/merge, ref/index/pack/queue/approval/kurallar ve eski kanıt mutasyonu yoktur. Bağımsız inceleme Root tarafından yönetilecektir.

@@ -1,0 +1,17 @@
+{
+  "at_utc": "2026-12-24T11:22:01.101476+00:00",
+  "branch": "chore/ct/pvg-ct-01",
+  "local_head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "published_reference": "f54b8fbbcc4194b59c8f88fac6aba4fde0df3b2d",
+  "local_unpushed_paths": [
+    "docs/records/audits/2026-12/pvg-beste-high-request-21/SOURCE-PINS.json",
+    "docs/records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+    "docs/records/reviews/PVG/2026-12-23-beste-high-request-21/FINDINGS.json",
+    "docs/records/reviews/PVG/2026-12-23-beste-high-request-21/REPORT.md",
+    "docs/roadmap/plans/pvg-next-preparation-2026-12-22/BESTE-HIGH-APPROVAL-REQUEST.md",
+    "execution/domains/pharmacovigilance/work-packs/CT-TRACKING.md"
+  ],
+  "working_tree_clean": true,
+  "push_merge_pr_allowed_now": false,
+  "normal_gates_or_code_started": false
+}
