@@ -19,6 +19,8 @@
  * WP-VW-W4-FIX-e — the unplanned-visit dialog reads the doctor's institutions (one link: automatic; several: the rep
  * picks; none: the contact target as before) and takes optional products; the detail panel says "no institution"
  * instead of "—", marks the extra products and opens "edit products" (extra-products.js; the CRM decides, §0.7).
+ * WP-VW-W4-FIX-i — Saturday and Sunday are drawn only when needed (C.showWeekend: a visit there, or today is one of
+ * them), in the week, day and month views and the phone's day list; visible only, never planned on (a drop goes back).
  */
 (function (window, document) {
     'use strict';
@@ -92,6 +94,7 @@
         filters: C.loadFilters(safeStorage()),
         layout: C.layoutFor(window.innerWidth),
         calendar: null,
+        weekends: null, // WP-VW-W4-FIX-i — the calendar's weekends option as last set (null = not set yet)
         current: null,
         loadSeq: 0,     // W6-FIX-e (G-16) — the latest calendar read; an older one answering later is dropped
         dataSeq: 0,     // the read whose answer state.data holds
@@ -101,8 +104,10 @@
     function safeStorage() { try { return window.localStorage; } catch (e) { return null; } }
 
     // ── loading ──────────────────────────────────────────────────────────────────────────────────────────────
-    // The read window: the week view reads two weeks around (C.weekWindow); the month view reads its visible grid.
-    const needed = () => (state.view === 'month' && state.range ? { from: state.range.from, to: state.range.to } : C.weekWindow(state.week));
+    // The read window: the week view reads two weeks around (C.weekWindow); the month view reads its grid.
+    // WP-VW-W4-FIX-i — the month's WHOLE grid, weekend included: a hidden weekend day must be read to know it has a visit.
+    const monthShown = () => (state.view === 'month' && state.layout === 'grid' && state.range ? C.monthGrid(C.addDays(state.range.from, 15)) : null);
+    const needed = () => monthShown() || C.weekWindow(state.week);
     const covers = n => !!state.window && n.from >= state.window.from && n.to <= state.window.to;
 
     function load(force) {
@@ -160,8 +165,8 @@
             } catch (e) { return mid.slice(0, 7); }
         }
         if (state.view === 'day') { return F.dayLabel(state.day) + ' ' + yearOf(state.day); }
-        const friday = C.addDays(state.week, 4);
-        return F.dayMonth(state.week) + ' – ' + F.dayMonth(friday) + ' ' + yearOf(friday);
+        const last = C.addDays(state.week, weekendShown() ? 6 : 4); // WP-VW-W4-FIX-i — the last day drawn: Sunday or Friday
+        return F.dayMonth(state.week) + ' – ' + F.dayMonth(last) + ' ' + yearOf(last);
     }
 
     function renderHeader() {
@@ -282,6 +287,34 @@
             + '<span class="vw-dots">' + cell.dots.map(code => '<span class="vw-dot vw-st-' + code + '" title="' + esc(L['Status_' + code] || code) + '"></span>').join('') + '</span></div>';
     }
 
+    // ── the weekend columns (WP-VW-W4-FIX-i) ─────────────────────────────────────────────────────────────────
+    // Every visit of the read, before the filters (K-i2): picking a filter never opens or closes a column.
+    const weekendIn = range => C.showWeekend(state.data ? state.data.visits : [], range, todayYmd());
+    const weekendShown = () => weekendIn(monthShown() || C.weekRange(state.week));
+
+    /** The calendar's option; an unchanged value is not set again (setting it redraws and reports the range again). */
+    function setWeekends(on) {
+        if (!state.calendar || state.weekends === on) { return; }
+        state.weekends = on;
+        state.calendar.calendar.setOption('weekends', on);
+    }
+
+    const closedDay = day => C.isWeekend(day) && !weekendIn(C.weekRange(C.mondayOf(day)));
+
+    /** The day view's prev / next: the neighbour day, a closed weekend stepped over in the direction of the move. The
+     *  target is worked out here: the option still says what the week we LEAVE needs, not the one we go to. */
+    function stepDay(step) {
+        let day = C.addDays(state.day, step);
+        while (closedDay(day)) { day = C.addDays(day, step); }
+        goTo(day);
+    }
+
+    /** Onto `day`: with the weekends off the day view would jump over a Saturday / Sunday, so they open BEFORE the move. */
+    function goTo(day) {
+        if (C.isWeekend(day)) { setWeekends(true); }
+        state.calendar.calendar.gotoDate(day);
+    }
+
     // ── desktop: the time grid (DitenCalendar over the vendored FullCalendar) ─────────────────────────────────
     const isMonthId = id => String(id || '').indexOf('m:') === 0;
 
@@ -290,6 +323,9 @@
         if (list) { list.classList.add('d-none'); }
         if (!host) { return; }
         host.classList.remove('d-none');
+        // The week chosen on the phone list first: setting the option reports the calendar's own place, which would win.
+        if (state.calendar && state.view !== 'month' && (state.calendar.date() < state.week || state.calendar.date() > C.addDays(state.week, 6))) { state.calendar.calendar.gotoDate(state.week); }
+        setWeekends(weekendShown()); // before the events: closing the weekend under a day view moves it on (state.week too)
         // WP-VW-W2 (WEB-b) — Plan mode on a draft week: the draft cards move; nothing else does (the month view: nothing)
         const editable = state.view !== 'month' && planEditable();
         let visits, events, dayFacts;
@@ -336,7 +372,7 @@
             });
             if (state.calendar) {
                 const fc = state.calendar.calendar;
-                fc.setOption('weekends', false);
+                setWeekends(weekendShown());
                 fc.setOption('headerToolbar', false); // T3 — the card head is ours (prev / next / today / the view switch)
                 fc.setOption('allDaySlot', false);    // T6 — no all-day row
                 fc.setOption('slotMinTime', '08:30:00'); // T6 — the hour labels at :30 (the mockup's grid)
@@ -353,7 +389,6 @@
         if (state.calendar) {
             if (typeof state.calendar.setEditable === 'function') { state.calendar.setEditable(editable); }
             state.calendar.setData(events, days);
-            if (state.view !== 'month' && (state.calendar.date() < state.week || state.calendar.date() > C.addDays(state.week, 6))) { state.calendar.calendar.gotoDate(state.week); }
         }
         const empty = el('vw-empty');
         if (empty) { empty.classList.toggle('d-none', state.view === 'month' || visits.length > 0 || !!(weekOf(state.week) && weekOf(state.week).state !== 'none')); }
@@ -383,7 +418,7 @@
     function navigate(step) {
         if (state.calendar && state.calendar.calendar && state.layout === 'grid') {
             const fc = state.calendar.calendar;
-            if (step === 0) { fc.today(); } else if (step < 0) { fc.prev(); } else { fc.next(); }
+            if (step === 0) { goTo(todayYmd()); } else if (state.view === 'day') { stepDay(step); } else if (step < 0) { fc.prev(); } else { fc.next(); }
             return;
         }
         if (step === 0) { state.week = C.mondayOf(todayYmd()); state.day = todayYmd(); } else { state.week = C.addDays(state.week, 7 * step); }
@@ -410,7 +445,7 @@
         if (!list) { return; }
         list.classList.remove('d-none');
         if (state.day < state.week || state.day > C.addDays(state.week, 6)) { state.day = state.week; }
-        const tabs = [0, 1, 2, 3, 4].map(i => {
+        const tabs = [0, 1, 2, 3, 4].concat(weekendShown() ? [5, 6] : []).map(i => { // WP-VW-W4-FIX-i — the same rule
             const day = C.addDays(state.week, i);
             return '<button type="button" class="btn btn-sm ' + (day === state.day ? 'btn-primary' : 'btn-outline-secondary') + ' vw-list-day" data-day="' + day + '">' + esc(F.dayLabel(day)) + '</button>';
         }).join('');
@@ -1521,7 +1556,7 @@
         const item = C.parseDragItem(info && info.itemId);
         const day = info && (info.date || String(info.startUtc || '').slice(0, 10));
         const week = day ? weekOf(C.mondayOf(day)) : null;
-        if (!item || !week || week.planningSessionId !== plan.sessionId) { return; }
+        if (!item || !week || week.planningSessionId !== plan.sessionId || C.isWeekend(day)) { return; } // K-i4 — a weekend is seen, not planned
         pinTo({ targetType: 'contact', targetId: item.contactId, contactId: item.contactId }, item.accountId, info, week);
     }
 
@@ -1529,7 +1564,7 @@
         const v = (state.byId || {})[info.id];
         const pin = C.pinFromDrop(info);
         const week = v ? weekOf(v.weekStart) : null;
-        if (!v || v.workStatus !== 'draft' || !pin || !C.canPlanWeek(week, state.mode) || C.mondayOf(pin.date) !== v.weekStart) {
+        if (!v || v.workStatus !== 'draft' || !pin || !C.canPlanWeek(week, state.mode) || C.mondayOf(pin.date) !== v.weekStart || C.isWeekend(pin.date)) {
             if (info.revert) { info.revert(); }
             return;
         }

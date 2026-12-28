@@ -1,0 +1,1259 @@
+{
+  "schema": "pvg-document-review-27-v1",
+  "date_utc": "2026-12-24",
+  "reviewer_session": "/root/pvg_readiness_review_27",
+  "requested_profile": "inherited Codex; no override",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "independence": "Separate reviewer from both authors and Root CT; no subagent created",
+  "verdict": "UYGUN",
+  "blocking_findings": 0,
+  "findings": [],
+  "reviewed_inputs": [
+    {
+      "path": "author-0231-r02/MOD-0231-DISPATCH-READINESS.md",
+      "sha256": "aa82c9124e2ee98e89fd8d9bd2cb268d15a1a89c640b960eba31ed514799209e",
+      "bytes": 4948,
+      "lines": 25
+    },
+    {
+      "path": "author-0231-r02/ENTRY-DECISION-SHEET.md",
+      "sha256": "aaa7acb2be1506b02817d519371d7dba2b743edf1021926a3b06dd8b4f3aff78",
+      "bytes": 5621,
+      "lines": 26
+    },
+    {
+      "path": "author-0231-r02/REPORT.md",
+      "sha256": "894a37d15ddbdd8442fe416b7d2266601a7c509c7d1bd29b9d5ac303a27f3ab8",
+      "bytes": 6186,
+      "lines": 28
+    },
+    {
+      "path": "author-0231-r02/SOURCE-PINS.json",
+      "sha256": "d3bec04e212afe56ad7116d09cc67cd2b30ed553eccb2611f63b3f1f2109f053",
+      "bytes": 25725,
+      "lines": 495
+    },
+    {
+      "path": "author-0232/MOD-0232-DISPATCH-READINESS.md",
+      "sha256": "78a1a900f641face8280fa3d7d47bd53982c3a1fd7897a38a76c207a37fec579",
+      "bytes": 5413,
+      "lines": 23
+    },
+    {
+      "path": "author-0232/REPORT.md",
+      "sha256": "9d123e441e0eb5924739345933c839dd66e2bb5b52cb4cbbbd2f937a6a253d96",
+      "bytes": 3989,
+      "lines": 17
+    },
+    {
+      "path": "author-0232/SOURCE-PINS.json",
+      "sha256": "182d5b48ecbcaa4bf9b4bfcb6b1ec48f794c500d463447b8fde0165189182860",
+      "bytes": 21342,
+      "lines": 441
+    },
+    {
+      "path": "FUTURE-PR-BODY-DRAFT.md",
+      "sha256": "1a05fe5ac7e7fca88082f97e3731da774f5379e2bddb49fc6682d4d083fa6935",
+      "bytes": 1532,
+      "lines": 11
+    }
+  ],
+  "item_verdicts": {
+    "author-0231-r02/MOD-0231-DISPATCH-READINESS.md": "UYGUN",
+    "author-0231-r02/ENTRY-DECISION-SHEET.md": "UYGUN",
+    "author-0232/MOD-0232-DISPATCH-READINESS.md": "UYGUN",
+    "FUTURE-PR-BODY-DRAFT.md": "UYGUN as a future PR description proposal only"
+  },
+  "verification_summary": {
+    "git_pin_entries": 52,
+    "external_pin_entries": 27,
+    "pin_errors": 0,
+    "future_markdown_links": 21,
+    "link_errors": 0,
+    "r02_readiness_equal_r01": true,
+    "r02_entry_only_one_attribution_sentence_changed": true
+  },
+  "source_pin_verification": [
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "AGENTS.md",
+      "actual": {
+        "blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+        "sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+        "bytes": 21989,
+        "lines": 310
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".agents/skills/control-tower/SKILL.md",
+      "actual": {
+        "blob": "76cc3d312a500fae72f0304e9a62c908508d0265",
+        "sha256": "f5985d8b36e05f9318a698a4994007cf1c78a68dd4fd79b7b3c14c1138e4e135",
+        "bytes": 8399,
+        "lines": 103
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "actual": {
+        "blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+        "sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+        "bytes": 4760,
+        "lines": 65
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/security-jwt.md",
+      "actual": {
+        "blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+        "sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+        "bytes": 2882,
+        "lines": 55
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/git-safety.md",
+      "actual": {
+        "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+        "sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+        "bytes": 5001,
+        "lines": 87
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/code-style.md",
+      "actual": {
+        "blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+        "sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+        "bytes": 7831,
+        "lines": 238
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/docs-organization.md",
+      "actual": {
+        "blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+        "sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+        "bytes": 8891,
+        "lines": 159
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "actual": {
+        "blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+        "sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+        "bytes": 4057,
+        "lines": 68
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/status-reporting-and-evidence.md",
+      "actual": {
+        "blob": "463241d81c7776fbe9f788e72c890a104ea53abb",
+        "sha256": "fa39202f1aca2ee171dedfc363d6653bf1a1cdb651603b2a15355140e4afacdd",
+        "bytes": 19325,
+        "lines": 265
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "actual": {
+        "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+        "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+        "bytes": 101350,
+        "lines": 932
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "actual": {
+        "blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+        "sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+        "bytes": 122665,
+        "lines": 2832
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "actual": {
+        "blob": "3d838aee1a18a744dabaf33411d17e55fcdd2616",
+        "sha256": "94a419410ed9266eab6d05d752fe7e89ed1d1c32a0a1e3f70c01f571ddb114d2",
+        "bytes": 6584,
+        "lines": 32
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/ENTRY-DECISION-SHEET.md",
+      "actual": {
+        "blob": "7ba2fedfe4ec35e9d6490b1e016032ba553022c1",
+        "sha256": "60a0799d6699cf86c6b313a63f9d8b0c8a33549022173964e0c2439fccb21387",
+        "bytes": 5705,
+        "lines": 20
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "actual": {
+        "blob": "25be999f06ebf7b2e88838319cf940effdb22bde",
+        "sha256": "a97b5d156e9dbaed5c9aac66b841ae847aa811c02ca485f901e140f2427e2560",
+        "bytes": 2491,
+        "lines": 25
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/BESTE-HIGH-APPROVAL-REQUEST.md",
+      "actual": {
+        "blob": "1d8a93d39b42aad670af6097ba7b4a72f3a7a95c",
+        "sha256": "7474c4c5070b9ed359a55d1479ba9cc3e00b297dec236f0ff4effe2333e5796c",
+        "bytes": 1911,
+        "lines": 20
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "actual": {
+        "blob": "d79d1431cda448137997c61a88072e83953d266e",
+        "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+        "bytes": 51000,
+        "lines": 409
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+      "actual": {
+        "blob": "56b18369accf471aee6841c6c457edc0ffb69b53",
+        "sha256": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+        "bytes": 55834,
+        "lines": 760
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+      "actual": {
+        "blob": "b6802eef35038df56970718f7c94444a235fb402",
+        "sha256": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+        "bytes": 52813,
+        "lines": 741
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/approvals/reviews.tsv",
+      "actual": {
+        "blob": "365dc5359e3c3cb0291ed6089822cc17d966b68b",
+        "sha256": "469b6bb45db6ebf624993cedd33be6faf1a085827ecc44f3b187914bebde3100",
+        "bytes": 249689,
+        "lines": 558
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/approvals/approvals.tsv",
+      "actual": {
+        "blob": "6ccf43422df4f71c27fa0fb723087c6e3dafa66f",
+        "sha256": "8716dc734826faec606047abb5a2b6ed191ea11f44704445ce9cbea6efec9d90",
+        "bytes": 116896,
+        "lines": 174
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/approvals/approvers.tsv",
+      "actual": {
+        "blob": "4951bb215f748f2b3a19998a20172875b4d8bc71",
+        "sha256": "f71187433e3277680c246f53a2b26f15bcddb0eab92ca229e08ef2efa021537c",
+        "bytes": 262,
+        "lines": 8
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "actual": {
+        "blob": "9f15991c32901001d82d29274fc425f921246fdd",
+        "sha256": "85d5b5395b5c3141bd5b4bba1a5c0533541ec9f55e8d09a113fedcbf2049fa9a",
+        "bytes": 13017,
+        "lines": 64
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-NEXT-DECISIONS.md",
+      "actual": {
+        "blob": "a390241a0c64935208007accc25f534a9a00198b",
+        "sha256": "3be249a46c1801a213da7cd8d107f51568deb262b287b8236c2dccb8f078d93e",
+        "bytes": 7308,
+        "lines": 20
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "actual": {
+        "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+        "sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+        "bytes": 3867,
+        "lines": 38
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "actual": {
+        "blob": "8402078220f27fd1c243eb89ab1f71c374eca33b",
+        "sha256": "eeac098d811fb7c08c27aa25afdbadd10fbbb4656a6af402c8735da37a02e315",
+        "bytes": 15550,
+        "lines": 100
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "actual": {
+        "blob": "16a1eaf6c65bf15e4dbca308174c7f00d2aae859",
+        "sha256": "091872df65494a5a90915292c490d33a61d7a7a5502a8613e226aa9078827d0f",
+        "bytes": 5757,
+        "lines": 47
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-post568-preparation-20261224-25/mod0231-author/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "actual": {
+        "sha256": "2138708364a28cd210500b3fedcd7aa0b23f4e6d58eb00a22bf0ac3f81c0fd33",
+        "bytes": 15073,
+        "lines": 65
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-post568-preparation-20261224-25/mod0232-author/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "actual": {
+        "sha256": "0462fa0abceea7a80ef42d4165112f1e969d7e1c1b5586ec4f8214ac6ddf433d",
+        "bytes": 17179,
+        "lines": 106
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/support-author/MOD-0231-NEXT-DECISIONS.md",
+      "actual": {
+        "sha256": "3aba729da93cffde89b936a446ec4ecb31cf19e40a03248b56f508214502268c",
+        "bytes": 9273,
+        "lines": 32
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/support-author/MOD-0232-PREPARATION-DOR.md",
+      "actual": {
+        "sha256": "5cdd8946fcffbb9a2426dbb7d656f84eeb8f8aacde443f6719f7de5353d6d81e",
+        "bytes": 8236,
+        "lines": 46
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/review-01/REPORT.md",
+      "actual": {
+        "sha256": "9bb6cde796274981ff43a196411365aa72f591d95559e13e9ea3c4b533cb693e",
+        "bytes": 6123,
+        "lines": 31
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/review-cli-01/REPORT.md",
+      "actual": {
+        "sha256": "c69e1e671b2e58772abccacdde3bb08a311f3f70b0c53b49f6e50c5124de96bf",
+        "bytes": 4999,
+        "lines": 21
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/cli-tool/REPORT.md",
+      "actual": {
+        "sha256": "fb1a1b9375e3105a14b0a9d98b22e0d3e36b1ac70d00222eee3d397a1978e5ad",
+        "bytes": 3545,
+        "lines": 22
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/cli-tool/LOCAL-INVOKE.md",
+      "actual": {
+        "sha256": "638183783365bb86d70334c97b532aa865f53b275013f5f481d56fd9b17d1b83",
+        "bytes": 2135,
+        "lines": 25
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/normal-gates/AUTH-SMOKE.json",
+      "actual": {
+        "sha256": "d1b973062bc3b38f305ca8721b53b45fbfda9d956a32a2f1634c1e803aeb3750",
+        "bytes": 808,
+        "lines": 22
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/normal-gates/MOD-0231-CHECK.json",
+      "actual": {
+        "sha256": "64ebc1efd236e6c56bb66774bf6169f7975b97333c4efd2fac9ed75cec7988d6",
+        "bytes": 940,
+        "lines": 26
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/normal-gates/MOD-0231-CHECK.stdout.txt",
+      "actual": {
+        "sha256": "e6000d8b94e5e9ba097637e7b681e87c4155161881aaced782a6f4c1792852c8",
+        "bytes": 278,
+        "lines": 3
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/normal-gates/MOD-0231-CHECK.stderr.txt",
+      "actual": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "lines": 0
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/normal-gates/MOD-0232-CHECK.json",
+      "actual": {
+        "sha256": "5324d20b7ca17955423ea7485d2e88f2edca879438ac980d42c79265121e147f",
+        "bytes": 938,
+        "lines": 26
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/normal-gates/MOD-0232-CHECK.stdout.txt",
+      "actual": {
+        "sha256": "a122686245cd6b04ec6e4738d797b16844595aed6c0a6c53bf6c9f68e985339e",
+        "bytes": 276,
+        "lines": 3
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/normal-gates/MOD-0232-CHECK.stderr.txt",
+      "actual": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "lines": 0
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0231-r02",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-post568-preparation-20261224-25/review-01/REPORT.md",
+      "actual": {
+        "sha256": "31fd54b3af29fe895ebd86b2d2846386fc5d53f44daea69591f58d36814d46ed",
+        "bytes": 9579,
+        "lines": 51
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "AGENTS.md",
+      "actual": {
+        "blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+        "sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+        "bytes": 21989,
+        "lines": 310
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".agents/skills/control-tower/SKILL.md",
+      "actual": {
+        "blob": "76cc3d312a500fae72f0304e9a62c908508d0265",
+        "sha256": "f5985d8b36e05f9318a698a4994007cf1c78a68dd4fd79b7b3c14c1138e4e135",
+        "bytes": 8399,
+        "lines": 103
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "actual": {
+        "blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+        "sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+        "bytes": 4760,
+        "lines": 65
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/security-jwt.md",
+      "actual": {
+        "blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+        "sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+        "bytes": 2882,
+        "lines": 55
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/git-safety.md",
+      "actual": {
+        "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+        "sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+        "bytes": 5001,
+        "lines": 87
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/code-style.md",
+      "actual": {
+        "blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+        "sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+        "bytes": 7831,
+        "lines": 238
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/docs-organization.md",
+      "actual": {
+        "blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+        "sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+        "bytes": 8891,
+        "lines": 159
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "actual": {
+        "blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+        "sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+        "bytes": 4057,
+        "lines": 68
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "actual": {
+        "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+        "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+        "bytes": 101350,
+        "lines": 932
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "actual": {
+        "blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+        "sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+        "bytes": 122665,
+        "lines": 2832
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "actual": {
+        "blob": "d79d1431cda448137997c61a88072e83953d266e",
+        "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+        "bytes": 51000,
+        "lines": 409
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+      "actual": {
+        "blob": "b6802eef35038df56970718f7c94444a235fb402",
+        "sha256": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+        "bytes": 52813,
+        "lines": 741
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/approvals/reviews.tsv",
+      "actual": {
+        "blob": "365dc5359e3c3cb0291ed6089822cc17d966b68b",
+        "sha256": "469b6bb45db6ebf624993cedd33be6faf1a085827ecc44f3b187914bebde3100",
+        "bytes": 249689,
+        "lines": 558
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/approvals/approvals.tsv",
+      "actual": {
+        "blob": "6ccf43422df4f71c27fa0fb723087c6e3dafa66f",
+        "sha256": "8716dc734826faec606047abb5a2b6ed191ea11f44704445ce9cbea6efec9d90",
+        "bytes": 116896,
+        "lines": 174
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "actual": {
+        "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+        "sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+        "bytes": 3867,
+        "lines": 38
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "actual": {
+        "blob": "25be999f06ebf7b2e88838319cf940effdb22bde",
+        "sha256": "a97b5d156e9dbaed5c9aac66b841ae847aa811c02ca485f901e140f2427e2560",
+        "bytes": 2491,
+        "lines": 25
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/BESTE-HIGH-APPROVAL-REQUEST.md",
+      "actual": {
+        "blob": "1d8a93d39b42aad670af6097ba7b4a72f3a7a95c",
+        "sha256": "7474c4c5070b9ed359a55d1479ba9cc3e00b297dec236f0ff4effe2333e5796c",
+        "bytes": 1911,
+        "lines": 20
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "actual": {
+        "blob": "c4c1dec63f48badc92395b4add6125dcb5e752a8",
+        "sha256": "0383e9feb223f82c52b529f6eb7d38788ce76210ff2fdb1721aad5d4cf550e6a",
+        "bytes": 6419,
+        "lines": 32
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/discovery/DISPOSITION.md",
+      "actual": {
+        "blob": "d994b95e6d9269cbc4759e39547d5fa3bcc38f52",
+        "sha256": "23309dda45a0d9ccc8070d559866727d654eebae8105198fdfa2b41161372efc",
+        "bytes": 3358,
+        "lines": 17
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/MANIFEST.json",
+      "actual": {
+        "blob": "fbf2aca0562ad31b86264f4f15c8065a0fe77f45",
+        "sha256": "4c6412650a9f73991821a856d928d3f51d5f3ca6bc9cd7ab17b1214b0e4908af",
+        "bytes": 4427,
+        "lines": 145
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/CONTROLLER-STOP.json",
+      "actual": {
+        "blob": "9b43ea83f16365ed8c737850fdfa50d490d77984",
+        "sha256": "60b063f8f8bcff6aa12b2f650a05eb14bc60e89e2c4e4a65863885d658fa0897",
+        "bytes": 888,
+        "lines": 22
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-card.json",
+      "actual": {
+        "blob": "cd8b5088473964078eeb536a88a414ef5da50620",
+        "sha256": "b405b6efa231fdb5c5a5aac3ce6365ac922560777ed2d0259ed6f4565463c412",
+        "bytes": 2040,
+        "lines": 50
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-check.json",
+      "actual": {
+        "blob": "59f805080e290a3d7821961fa3b5e714caf92c74",
+        "sha256": "ea514ff71c778bb266448c970701b7c4122d3d763ba0c08b282d78ada894afa2",
+        "bytes": 2045,
+        "lines": 50
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-require.json",
+      "actual": {
+        "blob": "862fabc8fcdfb087568861a0192d303dbf2f1038",
+        "sha256": "322bc097e70a556650b782ff23a993f677673dc33eaabbfc63dfc6ae909c1490",
+        "bytes": 588,
+        "lines": 25
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-check.stdout.txt",
+      "actual": {
+        "blob": "3f9652fa212ee7d671efe96b969149bc6a653720",
+        "sha256": "abf3cf98955c7cfd583f5b416080a36d04958851ab28a36b2fbaaaae63b4f011",
+        "bytes": 16885,
+        "lines": 67
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "git",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-check.stderr.txt",
+      "actual": {
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "lines": 0
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-post568-preparation-20261224-25/mod0232-author/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "actual": {
+        "sha256": "0462fa0abceea7a80ef42d4165112f1e969d7e1c1b5586ec4f8214ac6ddf433d",
+        "bytes": 17179,
+        "lines": 106
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/support-author/MOD-0232-PREPARATION-DOR.md",
+      "actual": {
+        "sha256": "5cdd8946fcffbb9a2426dbb7d656f84eeb8f8aacde443f6719f7de5353d6d81e",
+        "bytes": 8236,
+        "lines": 46
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/cli-tool/REPORT.md",
+      "actual": {
+        "sha256": "fb1a1b9375e3105a14b0a9d98b22e0d3e36b1ac70d00222eee3d397a1978e5ad",
+        "bytes": 3545,
+        "lines": 22
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/cli-tool/LOCAL-INVOKE.md",
+      "actual": {
+        "sha256": "638183783365bb86d70334c97b532aa865f53b275013f5f481d56fd9b17d1b83",
+        "bytes": 2135,
+        "lines": 25
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/normal-gates/AUTH-SMOKE.json",
+      "actual": {
+        "sha256": "d1b973062bc3b38f305ca8721b53b45fbfda9d956a32a2f1634c1e803aeb3750",
+        "bytes": 808,
+        "lines": 22
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/normal-gates/SIGNATURE-ROOT.json",
+      "actual": {
+        "sha256": "f5a8c6afc4d3355f6fb2a2a4d1f64ed51b4f41cab08bd3b83c9e971c2b040a97",
+        "bytes": 232,
+        "lines": 6
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/normal-gates/MOD-0232-CHECK.json",
+      "actual": {
+        "sha256": "5324d20b7ca17955423ea7485d2e88f2edca879438ac980d42c79265121e147f",
+        "bytes": 938,
+        "lines": 26
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/normal-gates/MOD-0232-CHECK.stdout.txt",
+      "actual": {
+        "sha256": "a122686245cd6b04ec6e4738d797b16844595aed6c0a6c53bf6c9f68e985339e",
+        "bytes": 276,
+        "lines": 3
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/normal-gates/MOD-0232-CHECK.stderr.txt",
+      "actual": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "lines": 0
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/review-cli-01/REPORT.md",
+      "actual": {
+        "sha256": "c69e1e671b2e58772abccacdde3bb08a311f3f70b0c53b49f6e50c5124de96bf",
+        "bytes": 4999,
+        "lines": 21
+      },
+      "matched": true
+    },
+    {
+      "author": "author-0232",
+      "kind": "external",
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/review-cli-01/FINDINGS.json",
+      "actual": {
+        "sha256": "872b12c208cd0282dd9391e51e5d81b677bb7f73c57db847b8faa1f04f3620a8",
+        "bytes": 4660,
+        "lines": 75
+      },
+      "matched": true
+    }
+  ],
+  "future_markdown_link_resolution": [
+    {
+      "document": "author-0231-r02/ENTRY-DECISION-SHEET.md",
+      "link": "../../../records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "future_repo_resolved_path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f"
+    },
+    {
+      "document": "author-0231-r02/ENTRY-DECISION-SHEET.md",
+      "link": "../../../records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "future_repo_resolved_path": "docs/records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "25be999f06ebf7b2e88838319cf940effdb22bde"
+    },
+    {
+      "document": "author-0231-r02/ENTRY-DECISION-SHEET.md",
+      "link": "../pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "future_repo_resolved_path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "9f15991c32901001d82d29274fc425f921246fdd"
+    },
+    {
+      "document": "author-0231-r02/ENTRY-DECISION-SHEET.md",
+      "link": "../pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "future_repo_resolved_path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "8402078220f27fd1c243eb89ab1f71c374eca33b"
+    },
+    {
+      "document": "author-0231-r02/ENTRY-DECISION-SHEET.md",
+      "link": "MOD-0232-PREPARATION-DOR.md",
+      "future_repo_resolved_path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "16a1eaf6c65bf15e4dbca308174c7f00d2aae859"
+    },
+    {
+      "document": "author-0231-r02/ENTRY-DECISION-SHEET.md",
+      "link": "../../../../execution/approvals/reviews.tsv",
+      "future_repo_resolved_path": "execution/approvals/reviews.tsv",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "365dc5359e3c3cb0291ed6089822cc17d966b68b"
+    },
+    {
+      "document": "author-0231-r02/ENTRY-DECISION-SHEET.md",
+      "link": "BESTE-HIGH-APPROVAL-REQUEST.md",
+      "future_repo_resolved_path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/BESTE-HIGH-APPROVAL-REQUEST.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "1d8a93d39b42aad670af6097ba7b4a72f3a7a95c"
+    },
+    {
+      "document": "author-0231-r02/MOD-0231-DISPATCH-READINESS.md",
+      "link": "../../../records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "future_repo_resolved_path": "docs/records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "25be999f06ebf7b2e88838319cf940effdb22bde"
+    },
+    {
+      "document": "author-0231-r02/MOD-0231-DISPATCH-READINESS.md",
+      "link": "../pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "future_repo_resolved_path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "9f15991c32901001d82d29274fc425f921246fdd"
+    },
+    {
+      "document": "author-0231-r02/MOD-0231-DISPATCH-READINESS.md",
+      "link": "MOD-0231-NEXT-DECISIONS.md",
+      "future_repo_resolved_path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-NEXT-DECISIONS.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "a390241a0c64935208007accc25f534a9a00198b"
+    },
+    {
+      "document": "author-0231-r02/MOD-0231-DISPATCH-READINESS.md",
+      "link": "../../../../execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+      "future_repo_resolved_path": "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "56b18369accf471aee6841c6c457edc0ffb69b53"
+    },
+    {
+      "document": "author-0231-r02/MOD-0231-DISPATCH-READINESS.md",
+      "link": "../../../../execution/approvals/reviews.tsv",
+      "future_repo_resolved_path": "execution/approvals/reviews.tsv",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "365dc5359e3c3cb0291ed6089822cc17d966b68b"
+    },
+    {
+      "document": "author-0231-r02/MOD-0231-DISPATCH-READINESS.md",
+      "link": "BESTE-HIGH-APPROVAL-REQUEST.md",
+      "future_repo_resolved_path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/BESTE-HIGH-APPROVAL-REQUEST.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "1d8a93d39b42aad670af6097ba7b4a72f3a7a95c"
+    },
+    {
+      "document": "author-0232/MOD-0232-DISPATCH-READINESS.md",
+      "link": "../pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "future_repo_resolved_path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "8402078220f27fd1c243eb89ab1f71c374eca33b"
+    },
+    {
+      "document": "author-0232/MOD-0232-DISPATCH-READINESS.md",
+      "link": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/MANIFEST.json",
+      "future_repo_resolved_path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/MANIFEST.json",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "fbf2aca0562ad31b86264f4f15c8065a0fe77f45"
+    },
+    {
+      "document": "author-0232/MOD-0232-DISPATCH-READINESS.md",
+      "link": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-check.stdout.txt",
+      "future_repo_resolved_path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/mod0232-check.stdout.txt",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "3f9652fa212ee7d671efe96b969149bc6a653720"
+    },
+    {
+      "document": "author-0232/MOD-0232-DISPATCH-READINESS.md",
+      "link": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/CONTROLLER-STOP.json",
+      "future_repo_resolved_path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/CONTROLLER-STOP.json",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "9b43ea83f16365ed8c737850fdfa50d490d77984"
+    },
+    {
+      "document": "author-0232/MOD-0232-DISPATCH-READINESS.md",
+      "link": "../../../records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "future_repo_resolved_path": "docs/records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "25be999f06ebf7b2e88838319cf940effdb22bde"
+    },
+    {
+      "document": "author-0232/MOD-0232-DISPATCH-READINESS.md",
+      "link": "BESTE-HIGH-APPROVAL-REQUEST.md",
+      "future_repo_resolved_path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/BESTE-HIGH-APPROVAL-REQUEST.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "1d8a93d39b42aad670af6097ba7b4a72f3a7a95c"
+    },
+    {
+      "document": "author-0232/MOD-0232-DISPATCH-READINESS.md",
+      "link": "../../../records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "future_repo_resolved_path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f"
+    },
+    {
+      "document": "author-0232/MOD-0232-DISPATCH-READINESS.md",
+      "link": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/discovery/DISPOSITION.md",
+      "future_repo_resolved_path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/discovery/DISPOSITION.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "d994b95e6d9269cbc4759e39547d5fa3bcc38f52"
+    }
+  ],
+  "current_recorded_checks": {
+    "source_ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "AUTH-SMOKE": {
+      "exit": 0,
+      "login": "ElikPenco",
+      "stdout_bytes": 10,
+      "stderr_bytes": 0,
+      "human_high_approval": false
+    },
+    "MOD-0231-CHECK": {
+      "actual_exit": 1,
+      "stdout_bytes": 278,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e6000d8b94e5e9ba097637e7b681e87c4155161881aaced782a6f4c1792852c8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_receipt_match": true
+    },
+    "MOD-0232-CHECK": {
+      "actual_exit": 1,
+      "stdout_bytes": 276,
+      "stderr_bytes": 0,
+      "stdout_sha256": "a122686245cd6b04ec6e4738d797b16844595aed6c0a6c53bf6c9f68e985339e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_receipt_match": true
+    },
+    "normal_check_meaning": "no approval row; not PASS",
+    "exe_read_only_hash": {
+      "bytes": 42445624,
+      "sha256": "0f91a3524706cd8dd4842ba269d972952683e5380dbf73c86330195e7a6e8cab"
+    },
+    "signature": "Read stored Valid/GitHub Inc receipt only; no new trust/revocation validation",
+    "gate_or_binary_reexecuted": false
+  },
+  "historical_require": {
+    "source_ref": "a556c652c9c96920897f42ac528d4206d4aa371f",
+    "MOD-0231": "ROOT-STOPPED-INCOMPLETE; actual_exit=null; gate_verdict=null",
+    "MOD-0232": "NOT-RUN; actual_exit=null; gate_verdict=null"
+  },
+  "review_provenance": {
+    "E25_briefs": "E25/review-01 UYGUN",
+    "E26_support_notes": "E26/review-01 UYGUN; E25 inputs hash/byte verification only",
+    "E26_CLI_receipts": "E26/review-cli-01 UYGUN documentary consistency only"
+  },
+  "baseline": {
+    "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "branch": "chore/ct/pvg-ct-01",
+    "status_porcelain": ""
+  },
+  "end": {
+    "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "branch": "chore/ct/pvg-ct-01",
+    "status_porcelain": "",
+    "diff_stat": "",
+    "staged_paths": ""
+  },
+  "partial_review": "Blueprint, full696ref semantics, full packs/domain, runtime and production/test implementations not exhaustively re-audited; discovery not rerun. Current remote/PR state and historical subprocess execution not independently authenticated. Stored evidence read and bytes verified.",
+  "remaining_authority": "Genuine exact-version HIGH approval/normal record, real registered subset WP/queue/reviewed prompt, clean single-writer worker ExpectedHEAD, measured profile/mode, normal gates0, separate Root code GO remain absent; this review creates none.",
+  "no_mutation": "Only E27/review-01/REPORT.md and FINDINGS.json written; R and W unchanged; no network/API/GCM/credential/CLI/gate/install/login/build/test/restore/discovery/Git mutation, queue/approval/pack/code writes, push/PR/merge."
+}

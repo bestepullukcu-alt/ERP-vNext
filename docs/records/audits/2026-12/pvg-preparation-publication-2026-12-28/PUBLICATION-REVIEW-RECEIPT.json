@@ -1,0 +1,25 @@
+{
+  "observed_at_utc": "2026-12-28T11:30:53.930107+00:00",
+  "kind": "Root adoption and canonical publication review mapping",
+  "Root_adoption": "UYGUN adopted after full report and findings read; no objections/corrective findings. No code, human HIGH or operational permission follows.",
+  "reviewed_tree": "16376b28e95fb9e63a4a6346dc15146f0eb3db66",
+  "tree_with_added_review_records": "80982c0c7342727f769467a3ccd3d57660c24ebd",
+  "review_records": [
+    {
+      "path": "docs/records/reviews/PVG/2026-12-28-preparation-publication/REPORT.md",
+      "artifact_raw_sha256": "8cf88d1780ac6dfb9b0baf9ea3e1c9bf763ba159deaa2801afffa0e5b3b414d8",
+      "Git_raw_sha256": "8cf88d1780ac6dfb9b0baf9ea3e1c9bf763ba159deaa2801afffa0e5b3b414d8",
+      "Git_blob": "bfa9186146ccb7ea19f3c30a92e4301c63226da4",
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/reviews/PVG/2026-12-28-preparation-publication/FINDINGS.json",
+      "artifact_raw_sha256": "5aaf46d64fef721b42e3862af9978f340b2283a450239826ebd2cca462cc51e6",
+      "Git_raw_sha256": "5aaf46d64fef721b42e3862af9978f340b2283a450239826ebd2cca462cc51e6",
+      "Git_blob": "b8ab73be285841a1d92cba9ce002a37f851e5283",
+      "LF_equal": true
+    }
+  ],
+  "receipt_itself_excluded_from_self_hash": true,
+  "new_PR_merge_by_Root": false
+}

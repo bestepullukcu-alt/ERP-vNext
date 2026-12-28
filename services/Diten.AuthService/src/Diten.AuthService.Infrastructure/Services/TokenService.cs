@@ -29,6 +29,35 @@ public sealed class TokenService : ITokenService
     }
 
     public string GenerateAccessToken(User user, IEnumerable<string> roles, IEnumerable<string> permissions, int expiresInMinutes)
+        => WriteTenantToken(TenantClaims(user, roles, permissions), expiresInMinutes);
+
+    /// <summary>
+    /// MOD-0360-FU02 DL-1 (AC-3, SQ-18) — the tenant claims, unchanged (the same builder as
+    /// <see cref="GenerateAccessToken(User, IEnumerable{string}, IEnumerable{string}, int)"/>), plus <c>iat</c> (whole UNIX
+    /// seconds of <paramref name="issuedAt"/>, rounded down) and <c>sid</c> (the session's <c>RefreshToken.SessionId</c>). The
+    /// claim names and their production live here only; FU01 DL-2 uses the same member.
+    /// </summary>
+    public string GenerateTenantSessionAccessToken(
+        User user,
+        IEnumerable<string> roles,
+        IEnumerable<string> permissions,
+        int expiresInMinutes,
+        Guid sessionId,
+        DateTimeOffset issuedAt)
+    {
+        if (sessionId == Guid.Empty) throw new ArgumentException("A session id is required.", nameof(sessionId));
+
+        var claims = TenantClaims(user, roles, permissions);
+        // ToUnixTimeSeconds rounds toward the past for any instant after 1970: the whole second the token was issued in.
+        claims.Add(new Claim(
+            JwtRegisteredClaimNames.Iat,
+            issuedAt.ToUnixTimeSeconds().ToString(System.Globalization.CultureInfo.InvariantCulture),
+            ClaimValueTypes.Integer64));
+        claims.Add(new Claim(JwtRegisteredClaimNames.Sid, sessionId.ToString("D")));
+        return WriteTenantToken(claims, expiresInMinutes);
+    }
+
+    private static List<Claim> TenantClaims(User user, IEnumerable<string> roles, IEnumerable<string> permissions)
     {
         var claims = new List<Claim>
         {
@@ -53,6 +82,11 @@ public sealed class TokenService : ITokenService
             claims.Add(new Claim("permission", permission));
         }
 
+        return claims;
+    }
+
+    private string WriteTenantToken(IEnumerable<Claim> claims, int expiresInMinutes)
+    {
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Secret));
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 

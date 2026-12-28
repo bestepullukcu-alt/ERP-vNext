@@ -15,7 +15,13 @@ public sealed record PreOrderFilter(
 
 public interface IPreOrderRepository
 {
-    Task InsertAsync(PreOrder order, CancellationToken cancellationToken);
+    /// <summary>False = the caller already has an order with this <see cref="PreOrder.Idempotency"/> key (the unique index
+    /// refused a concurrent twin); nothing was written. Any other duplicate throws.</summary>
+    Task<bool> InsertAsync(PreOrder order, CancellationToken cancellationToken);
+
+    /// <summary>MOD-0168-FU01 — the order this user made with this key on this endpoint (<see cref="PreOrderIdempotencyEndpoints"/>).
+    /// A soft-deleted order still answers: it still holds its key.</summary>
+    Task<PreOrder?> FindByIdempotencyKeyAsync(Guid tenantId, Guid userId, string endpoint, string key, CancellationToken cancellationToken);
 
     Task<PreOrder?> GetByIdAsync(Guid tenantId, Guid id, CancellationToken cancellationToken);
 

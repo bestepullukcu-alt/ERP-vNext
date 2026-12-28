@@ -1,0 +1,366 @@
+{
+  "schema": "pvg-readonly-source-pins-v1",
+  "observed_at_utc": "2026-12-24T11:36:40.151338+00:00",
+  "author_profile": {
+    "requested": "inherited Codex",
+    "actual_model": "unmeasured",
+    "actual_effort": "unmeasured",
+    "override": false
+  },
+  "read_only_repository": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "source_pair": {
+    "supplier_main": "86cec005202583977e711a194f2238f40d7190b7",
+    "consumer_local": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "meaning": "source comparison only; not ExpectedHEAD, integration/test proof or gate result"
+  },
+  "future_target": "docs/roadmap/plans/pvg-mod0230-dl5-audit-write-2026-12-07/FU03-DEPENDENCY-CHECK-2026-12-24.md",
+  "sources": [
+    {
+      "key": "PACK",
+      "commit": "86cec005202583977e711a194f2238f40d7190b7",
+      "path": "execution/domains/platform-shared-services/module-packs/MOD-0021-FU03-central-audit-forwarder-extensions.md",
+      "git_blob": "22ed3926ba6d336f1c3f12e9ae91a50aeb77ce44",
+      "sha256_raw": "bac14a08e4f271cf7740e53c422c8d683a0a1451a19587961a135b322fbd54e6",
+      "bytes": 123350,
+      "lines": 881,
+      "read_extents_1based": [
+        [
+          1,
+          14
+        ],
+        [
+          47,
+          66
+        ],
+        [
+          82,
+          111
+        ],
+        [
+          302,
+          309
+        ],
+        [
+          653,
+          667
+        ],
+        [
+          740,
+          741
+        ],
+        [
+          825,
+          831
+        ],
+        [
+          852,
+          862
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "QUEUE",
+      "commit": "86cec005202583977e711a194f2238f40d7190b7",
+      "path": "execution/domains/platform-shared-services/work-packs/audit/CT-QUEUE.tsv",
+      "git_blob": "f73d8391ac2f4faf958daee8b6761fe53dad83bd",
+      "sha256_raw": "1891f6198073ec5c271a7f4a7da68e15ac9685e05be3623c727da7c62bb7d42e",
+      "bytes": 1637,
+      "lines": 3,
+      "read_extents_1based": [
+        [
+          1,
+          3
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "REG",
+      "commit": "86cec005202583977e711a194f2238f40d7190b7",
+      "path": "execution/delivery/ct-queue-registry.tsv",
+      "git_blob": "f5801ac16d150d65085621f4e442cdcaac723344",
+      "sha256_raw": "713e2b2a5697d15368828625f3a16f34d6bdf4d2b1ba6061efebd818a0e38ecd",
+      "bytes": 12852,
+      "lines": 13,
+      "read_extents_1based": [
+        [
+          1,
+          1
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "RUNNER_API",
+      "commit": "86cec005202583977e711a194f2238f40d7190b7",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/ICentralAuditCommandRunner.cs",
+      "git_blob": "2319324d508a1cc04e680896c99f6d2359fb0f76",
+      "sha256_raw": "2756ff621c9e81ed010c3cc4e66b3a25b6cea7f260f5e95aa76292507d0c80f1",
+      "bytes": 1735,
+      "lines": 29,
+      "read_extents_1based": [
+        [
+          1,
+          29
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "RUNNER",
+      "commit": "86cec005202583977e711a194f2238f40d7190b7",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditCommandRunner.cs",
+      "git_blob": "9b9e16421d6434d00fb9754083942f80318d591a",
+      "sha256_raw": "289ed12d4c57e97d76077d8a054323af37f0e7d1b2da5c1f87be01c5867fe17c",
+      "bytes": 9250,
+      "lines": 217,
+      "read_extents_1based": [
+        [
+          1,
+          217
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "RECORDER",
+      "commit": "86cec005202583977e711a194f2238f40d7190b7",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditRecorder.cs",
+      "git_blob": "45d8d4753349c5d2571ef93856cecc2e0f737ddb",
+      "sha256_raw": "fe7507f8bf17edebf9fc6f4bd96c2a40cf8d905605b993aa22a0159484088ed8",
+      "bytes": 14551,
+      "lines": 311,
+      "read_extents_1based": [
+        [
+          1,
+          93
+        ],
+        [
+          186,
+          222
+        ],
+        [
+          245,
+          310
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "OUTBOX",
+      "commit": "86cec005202583977e711a194f2238f40d7190b7",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditOutboxRecord.cs",
+      "git_blob": "2707ee68e3830266c426d615da199109470348be",
+      "sha256_raw": "c4ea0fc9680fde683c8e50488f32e0f3a7d468da5380b7d32b5bbcb239f6404b",
+      "bytes": 5891,
+      "lines": 131,
+      "read_extents_1based": [
+        [
+          1,
+          131
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "VALUES",
+      "commit": "86cec005202583977e711a194f2238f40d7190b7",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditPlatformValues.cs",
+      "git_blob": "166f6450f799dda31cf65afc60de75b85f7e6bc1",
+      "sha256_raw": "d92b9018cee319ce415bcc11d3ad88372f066bffd31edc0abd8ebc73afc945e3",
+      "bytes": 3532,
+      "lines": 85,
+      "read_extents_1based": [
+        [
+          1,
+          85
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "CLIENT",
+      "commit": "86cec005202583977e711a194f2238f40d7190b7",
+      "path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/PlatformCentralAuditClient.cs",
+      "git_blob": "7ec3a8157c0696aeebd8916c34eab71f6cf65832",
+      "sha256_raw": "dc919923bbf5b3b07e7bb9dec058892ce5235250199501aab0698a8a92fad074",
+      "bytes": 5546,
+      "lines": 134,
+      "read_extents_1based": [
+        [
+          34,
+          106
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "ENUM",
+      "commit": "86cec005202583977e711a194f2238f40d7190b7",
+      "path": "services/Diten.Platform/src/Diten.Platform.Domain/Enums/AuditEnums.cs",
+      "git_blob": "fc4fa8d7c889897b1c3cd7645af5c66b408d08b1",
+      "sha256_raw": "b398129fc4018978e220988f398a5e4e3f274b960570f17ca54041a5c74d5d30",
+      "bytes": 2459,
+      "lines": 91,
+      "read_extents_1based": [
+        [
+          1,
+          91
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "ACCEPT1",
+      "commit": "86cec005202583977e711a194f2238f40d7190b7",
+      "path": "docs/records/audits/2026-12/mod-0021-fu03-dl1/kabul-01/KABUL.md",
+      "git_blob": "b881fe5636432ef870275a54347871b6fb2b273f",
+      "sha256_raw": "209d7f803f0a4665ad276d599ac917ef0fd72b1007d75232a0051849dcd1a1b1",
+      "bytes": 4112,
+      "lines": 59,
+      "read_extents_1based": [
+        [
+          1,
+          26
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "ACCEPT2",
+      "commit": "86cec005202583977e711a194f2238f40d7190b7",
+      "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/KABUL.md",
+      "git_blob": "3599a8f890c7ff6999473098915228ed49c0f840",
+      "sha256_raw": "5cd6c402c1e7bae8dc465ab14295145b0994b1f79794d285f0c1fad0f2368f3f",
+      "bytes": 6908,
+      "lines": 81,
+      "read_extents_1based": [
+        [
+          1,
+          26
+        ],
+        [
+          69,
+          74
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "DL5D3",
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-mod0230-dl5-audit-write-2026-12-07/DRAFT-03.md",
+      "git_blob": "945a9ca1489544700792f2a656b7259d14ee93e9",
+      "sha256_raw": "ad2c896a94d18f88edc71deaf8026467a31589b6bbe5392b4b076ffddfca0d88",
+      "bytes": 13979,
+      "lines": 55,
+      "read_extents_1based": [
+        [
+          1,
+          55
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "EVENTD2",
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-mod0230-audit-event-v1-2026-12-08/DRAFT-02.md",
+      "git_blob": "c1b9b0ea00216048e6c9fa4e5e53401ed72d8977",
+      "sha256_raw": "a9916993e640fafa78292e4bb789e7c7f25c5ff5dae37459a661e03a31470f9e",
+      "bytes": 24987,
+      "lines": 88,
+      "read_extents_1based": [
+        [
+          1,
+          88
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    },
+    {
+      "key": "FIELDS",
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-mod0230-audit-event-v1-2026-12-08/FIELD-LIST-02.md",
+      "git_blob": "a60c685f1b6221e8729acd0e297e2fc42f2e96dc",
+      "sha256_raw": "cfc9b7fd916ab6a4f12510bf790e04984505a5cc28dae10c54ff4dd21dc916f0",
+      "bytes": 11709,
+      "lines": 53,
+      "read_extents_1based": [
+        [
+          1,
+          53
+        ]
+      ],
+      "inspection": "selective numbered source reading; some combined output truncated; full blob hashed, not all bytes semantically audited"
+    }
+  ],
+  "bounded_absence_query": {
+    "argv": [
+      "grep",
+      "-n",
+      "-E",
+      "ICentralAuditReadRecorder|CentralAuditReadRequest|CentralAuditChangedFields|ICentralAuditFieldCatalog|ParsePrefixedGuid",
+      "86cec005202583977e711a194f2238f40d7190b7",
+      "--",
+      "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core",
+      "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions"
+    ],
+    "exit_code": 1,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0,
+    "meaning": "no matches in named Core and Abstractions trees at supplier commit; not repository-wide or branch-wide absence"
+  },
+  "historical_record_ref_ancestry": [
+    {
+      "record_ref": "9b0b72d57841a358cf79756c66aae55a9641d779",
+      "main": "86cec005202583977e711a194f2238f40d7190b7",
+      "git_exit": 0,
+      "meaning": "local object ancestry only; not normal acceptance validation"
+    },
+    {
+      "record_ref": "f6c1679ab1d8a6a4ce3cef8e48d3974f5a552e30",
+      "main": "86cec005202583977e711a194f2238f40d7190b7",
+      "git_exit": 0,
+      "meaning": "local object ancestry only; not normal acceptance validation"
+    }
+  ],
+  "working_tree_observation": {
+    "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "branch": "chore/ct/pvg-ct-01",
+    "status_porcelain": ""
+  },
+  "limitations": [
+    "Selective static reading, some combined output truncated; full blob hashes do not mean full semantic audit.",
+    "No network, API, gate, build, test, restore, runtime, process, migration or sabotage measurement.",
+    "No source file, Git index/ref, approval, queue or pack mutation; outputs external only.",
+    "Current metadata, historical acceptance and usable source surface are separate observations.",
+    "Latest Ali freeze rule is relayed in Root task, not newly measured repository permission."
+  ],
+  "authority_reads": {
+    "repository_revision": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "paths": [
+      "AGENTS.md",
+      ".antigravity/rules/git-safety.md",
+      ".antigravity/rules/docs-organization.md",
+      ".antigravity/rules/cross-module-change-consent.md",
+      ".antigravity/rules/multi-tenancy.md",
+      ".antigravity/rules/security-jwt.md",
+      ".antigravity/rules/code-style.md",
+      ".antigravity/rules/audit-trail-standard.md",
+      "docs/guides/operations/control-tower-operating-card.md",
+      "docs/guides/operations/control-tower-sop.md"
+    ],
+    "extent": "partial relevant excerpts; not full audit"
+  },
+  "skill_read": {
+    "path": "C:/Users/epenc/.codex/worktrees/pvg-vt-source-prep-03/ERP-vNext-git/.agents/skills/control-tower/SKILL.md",
+    "extent": "first100lines; output partially truncated; no new authority or gate execution inferred"
+  }
+}

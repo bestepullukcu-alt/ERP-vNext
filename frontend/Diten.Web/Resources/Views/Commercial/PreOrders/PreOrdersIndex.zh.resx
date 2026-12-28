@@ -235,6 +235,9 @@
   <data name="Ev_changes_requested" xml:space="preserve">
     <value>已要求修改</value>
   </data>
+  <data name="Ev_withdrawn" xml:space="preserve">
+    <value>代表已从审批中撤回</value>
+  </data>
   <data name="Ev_transmission_attempted" xml:space="preserve">
     <value>正在转交经销商</value>
   </data>

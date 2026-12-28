@@ -199,6 +199,24 @@
   <data name="Rule.pre_order_store_unavailable" xml:space="preserve">
     <value>Le fichier n'a pas pu être enregistré. Réessayez dans un instant.</value>
   </data>
+  <data name="Rule.pre_order_picker_query_invalid" xml:space="preserve">
+    <value>La page ou la taille de page n'est pas valide.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_invalid" xml:space="preserve">
+    <value>La clé de la demande n'est pas valide.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_reused" xml:space="preserve">
+    <value>Cette clé a déjà été utilisée pour une autre demande.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_in_progress" xml:space="preserve">
+    <value>La même demande est encore en cours de traitement. Réessayez dans un instant.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_forbidden" xml:space="preserve">
+    <value>Vous n'êtes pas autorisé à retirer cette pré-commande de l'approbation.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_not_possible" xml:space="preserve">
+    <value>Cette pré-commande ne peut pas être retirée de l'approbation pour le moment.</value>
+  </data>
   <data name="Rule.pricing_request_invalid" xml:space="preserve">
     <value>La demande n'est pas valide.</value>
   </data>

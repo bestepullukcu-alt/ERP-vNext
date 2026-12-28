@@ -89,3 +89,13 @@ Beste, tur 3 UYGUN sonucundan sonra `status: ready-for-dev` + `runtime_code_allo
 ready-for-dev"). Geçiş, tur 3 düşük bulgularının (F-17…F-23) işlendiği sürümle birlikte yapılır. Bu sürüm için yalnız farkı
 ölçen kısa CT-APR-02 tur 4 ve aynı SHA'ya CT-APR-01 onay satırı gerekir; kod onay satırından sonra başlar. Bu karar push,
 PR, birleştirme ya da dağıtım izni değildir.
+
+## Kararlar — kod sırasında (2026-12-24, sahip; CT oturumunda)
+
+- **Hata metinleri.** 6 yeni hata kodunun metinleri 8 `CommercialRules` resx dosyasına eklendi ("Evet, ekle"). Dosyalar
+  paketin §5 kapsamında yoktu; `PreOrdersWebTests.P11` bu metinleri ister.
+- **Birleşme sırası (K-FC-16).** Bu iş, MOD-0155-FU08 ve MOD-0162-FU06'dan sonra birleşme sırasından muaftır ("evet muaf
+  tutalım"). Sıra paylaşılan denetim defteri için konmuştu; bu iş defterde yalnız bir ölçüm notunu değiştirir, `Debt`,
+  `Exceptions` ve `AuditTrailStandardTests.cs`'e dokunmaz.
+
+Bu kararlar push, PR, birleştirme ya da dağıtım izni değildir.

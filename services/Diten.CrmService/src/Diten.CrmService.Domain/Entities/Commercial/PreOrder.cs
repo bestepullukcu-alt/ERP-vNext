@@ -50,8 +50,35 @@ public sealed class PreOrder : EntityBase
     /// <summary>Append-only (DESIGN-GAP §3) — a change request does not remove a row.</summary>
     public List<PreOrderEvent> Events { get; set; } = new();
 
+    /// <summary>MOD-0168-FU01 (K-FC-10) — the retry key the order was created / copied with; null without an
+    /// <c>Idempotency-Key</c> header. Written with the order's one insert, never changed, never in a DTO.</summary>
+    public PreOrderIdempotency? Idempotency { get; set; }
+
     public string? CreatedBy { get; set; }
     public string? UpdatedBy { get; set; }
+}
+
+/// <summary>MOD-0168-FU01 §4.3 — one key per tenant + user + endpoint (the unique index
+/// <c>ux_commercial_pre_orders_tenant_idempotency</c>); the key lives as long as the order.</summary>
+public sealed class PreOrderIdempotency
+{
+    /// <summary>The header's value as it came (case kept).</summary>
+    public string Key { get; set; } = string.Empty;
+
+    /// <summary><see cref="PreOrderIdempotencyEndpoints"/>.</summary>
+    public string Endpoint { get; set; } = string.Empty;
+
+    /// <summary>The caller (= <c>Rep.UserId</c>).</summary>
+    public Guid UserId { get; set; }
+
+    /// <summary><c>v1:</c> + SHA-256 (hex) of the request.</summary>
+    public string Fingerprint { get; set; } = string.Empty;
+}
+
+public static class PreOrderIdempotencyEndpoints
+{
+    public const string Create = "create";
+    public const string Copy = "copy";
 }
 
 /// <summary>The selling legal entity (MDM) as it was when the draft was opened.</summary>
@@ -349,6 +376,10 @@ public static class PreOrderApprovalChannels
     public const string WorkCenter = "work-center";
     public const string EmailLink = "email-link";
     public const string Auto = "auto";
+
+    /// <summary>MOD-0168-FU01 — the withdrawal's event payload only: a withdrawal is no decision, <see cref="PreOrderApproval"/>
+    /// does not record it.</summary>
+    public const string Rep = "rep";
 }
 
 public static class PreOrderApprovalReasons
@@ -386,6 +417,10 @@ public static class PreOrderEventTypes
     public const string Approved = "approved";
     public const string Rejected = "rejected";
     public const string ChangesRequested = "changes-requested";
+
+    /// <summary>MOD-0168-FU01 — the rep took the order back from approval (payload: <c>channel</c>, <c>submissionNo</c>).</summary>
+    public const string Withdrawn = "withdrawn";
+
     public const string TransmissionAttempted = "transmission-attempted";
     public const string Transmitted = "transmitted";
     public const string TransmissionFailed = "transmission-failed";

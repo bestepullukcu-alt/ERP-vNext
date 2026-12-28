@@ -1,0 +1,180 @@
+{
+  "observed_at_utc": "2026-12-24T10:13:21.354743+00:00",
+  "source_head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "remote_pr_head_parent_supplied": "f54b8fbbcc4194b59c8f88fac6aba4fde0df3b2d",
+  "remote_pr_head_independently_fetched": false,
+  "profile_requested": "inherited Codex, no override",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "source_semantics": "Targeted excerpts only; full source bytes hashed, not an exhaustive semantic audit. SourceHEAD is not ExpectedHEAD.",
+  "sources": [
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "scripts/pack_approval.py",
+      "blob": "debaf80349298c947df28645e676c0fab170f043",
+      "git_raw_sha256": "5a1d538ea09b1b40c2495fd34fd8048a1eed7e436ddb08f8079bd4a1a990e283",
+      "bytes": 288726,
+      "lines": 4671,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "blob": "3d838aee1a18a744dabaf33411d17e55fcdd2616",
+      "git_raw_sha256": "94a419410ed9266eab6d05d752fe7e89ed1d1c32a0a1e3f70c01f571ddb114d2",
+      "bytes": 6584,
+      "lines": 32,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "blob": "c4c1dec63f48badc92395b4add6125dcb5e752a8",
+      "git_raw_sha256": "0383e9feb223f82c52b529f6eb7d38788ce76210ff2fdb1721aad5d4cf550e6a",
+      "bytes": 6419,
+      "lines": 32,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "blob": "25be999f06ebf7b2e88838319cf940effdb22bde",
+      "git_raw_sha256": "a97b5d156e9dbaed5c9aac66b841ae847aa811c02ca485f901e140f2427e2560",
+      "bytes": 2491,
+      "lines": 25,
+      "live_lf_normalized_equal": true
+    }
+  ],
+  "cli_probe": {
+    "observed_at_utc": "2026-12-24T10:11:47.6322660+00:00",
+    "get_command_gh_applications": [],
+    "fixed_candidates": 9,
+    "candidate_paths_probed": 9,
+    "winget_root_exists": false,
+    "winget_matching_package_dirs": 0,
+    "winget_package_dir_cap": 6,
+    "winget_nested_dir_cap": 2,
+    "winget_nested_cap_reached": false,
+    "winget_package_dir_cap_reached": false,
+    "winget_error_category": null,
+    "paths": [
+      {
+        "path": "C:/Program Files/GitHub CLI/gh.exe",
+        "exists": false,
+        "kind": null,
+        "sha256": null,
+        "signature_status": null,
+        "publisher": null,
+        "version_executed": false,
+        "version_first_line": null,
+        "error_category": null
+      },
+      {
+        "path": "C:/Program Files/GitHubCLI/gh.exe",
+        "exists": false,
+        "kind": null,
+        "sha256": null,
+        "signature_status": null,
+        "publisher": null,
+        "version_executed": false,
+        "version_first_line": null,
+        "error_category": null
+      },
+      {
+        "path": "C:/Program Files (x86)/GitHub CLI/gh.exe",
+        "exists": false,
+        "kind": null,
+        "sha256": null,
+        "signature_status": null,
+        "publisher": null,
+        "version_executed": false,
+        "version_first_line": null,
+        "error_category": null
+      },
+      {
+        "path": "%LOCALAPPDATA%/Programs/GitHub CLI/gh.exe",
+        "exists": false,
+        "kind": null,
+        "sha256": null,
+        "signature_status": null,
+        "publisher": null,
+        "version_executed": false,
+        "version_first_line": null,
+        "error_category": null
+      },
+      {
+        "path": "%LOCALAPPDATA%/Programs/GitHubCLI/gh.exe",
+        "exists": false,
+        "kind": null,
+        "sha256": null,
+        "signature_status": null,
+        "publisher": null,
+        "version_executed": false,
+        "version_first_line": null,
+        "error_category": null
+      },
+      {
+        "path": "%LOCALAPPDATA%/Microsoft/WinGet/Links/gh.exe",
+        "exists": false,
+        "kind": null,
+        "sha256": null,
+        "signature_status": null,
+        "publisher": null,
+        "version_executed": false,
+        "version_first_line": null,
+        "error_category": null
+      },
+      {
+        "path": "C:/ProgramData/chocolatey/bin/gh.exe",
+        "exists": false,
+        "kind": null,
+        "sha256": null,
+        "signature_status": null,
+        "publisher": null,
+        "version_executed": false,
+        "version_first_line": null,
+        "error_category": null
+      },
+      {
+        "path": "%USERPROFILE%/scoop/apps/gh/current/bin/gh.exe",
+        "exists": false,
+        "kind": null,
+        "sha256": null,
+        "signature_status": null,
+        "publisher": null,
+        "version_executed": false,
+        "version_first_line": null,
+        "error_category": null
+      },
+      {
+        "path": "%USERPROFILE%/scoop/apps/gh/current/gh.exe",
+        "exists": false,
+        "kind": null,
+        "sha256": null,
+        "signature_status": null,
+        "publisher": null,
+        "version_executed": false,
+        "version_first_line": null,
+        "error_category": null
+      }
+    ],
+    "search_scope": "Explicit known gh.exe paths; only GitHub.cli* WinGet package directories and at most two gh_*_windows_* child directories. No recursion, other users, installer, auth or PATH/config change."
+  },
+  "python_resolution_probe": {
+    "observed_at_utc": "2026-12-24T10:12:19.695732+00:00",
+    "python_shutil_which_gh": null,
+    "subprocess_gh_executed": false,
+    "path_or_auth_configuration_changed": false
+  },
+  "path_privacy": "Current-user path prefixes replaced with %USERPROFILE% / %LOCALAPPDATA%; no PATH, auth/config or environment secret values captured.",
+  "not_run": [
+    "gh executable/version/auth/API",
+    "approval/require/prompt gate",
+    "network/fetch",
+    "download/install/login/PATH/config changes",
+    "build/test/runtime",
+    "Git/index/ref/repository mutation"
+  ],
+  "source_status_start_end": "clean6ff",
+  "writes": "Only this external author directory"
+}

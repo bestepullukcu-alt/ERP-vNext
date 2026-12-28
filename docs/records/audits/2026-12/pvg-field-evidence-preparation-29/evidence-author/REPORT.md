@@ -1,0 +1,28 @@
+# Evidence author handoff — 2026-12-24
+
+Preparation only, existing MOD-0230 / M103-EVIDENCE. Requested model profile inherited Codex without override; actual model/effort unknown/unmeasured. No sub-agent was spawned. Independent peer review is Root's next step; this author's source check is not independent acceptance.
+
+Read-only source R: `C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git`. Expected and observed starting HEAD S: `6ff4349ca8d53f790b705c466da31b6621047316`, branch `chore/ct/pvg-ct-01`. Initial `status --porcelain=v1`, unstaged `diff --stat` and staged `diff --cached --stat` were empty. Full diff bodies were not captured at the start; both were captured empty at the end. Final measurements and source pins are in `SOURCE-PINS.json`; R and W receive no writes.
+
+Only the three authorized files reside under `pvg-field-evidence-preparation-20261224-29/evidence-author/`. Proposed eventual main target: `docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md`. Proposed eventual record targets: `docs/records/audits/2026-12/pvg-field-evidence-preparation-29/evidence-author/REPORT.md` and adjacent `SOURCE-PINS.json`. These new targets are proposals, absent at S. Root owns adoption and future-map integration. Main-document links are composed for its future directory; this report intentionally uses plain/backtick paths.
+
+## Findings checked against source
+
+- APP94–106 and 206–218: Create/Update conditionally call once, on `Any(!IsNullOrWhiteSpace(reference))`; this is not Count>0. Null, empty and all-blank collections bypass this gate subject to other checks. VALIDATOR15/248–251 enforces only the collection's 20-item cap on this field.
+- APP609–622: port payload always has null EvidenceReference/EvidenceText. Create CaseId is null, because Add/ID allocation follows evaluation. Other mutation paths pass command IntakeDraftId. There is no evidence reference loop, durable link receipt, correlation or expected version in this request.
+- APP174–223: Update looks up the tenant-scoped stored record and checks editability/reporter-link constraints before evidence; its explicit version check follows evidence. APP266–455: Triage/Route reach evidence only after context, validation, record, field and workflow checks; source reachability is not an observed runtime call.
+- APP458–557: detail/list make no evidence call. API536–568 returns stored references on detail. API628–682 tenant/actor context parsing is separate from reference validation.
+- APP785–855: null coalesces to empty, not retain-old. Null/empty updates clear references on successful replacement; all-blank entries remain in a non-null collection. The mapper63/122 copies entries with no per-reference parsing. Mongo store26–115,117–186 shows scoped draft storage, not EvidenceLink persistence. In-memory repository188/222 copies the reference array.
+- DECISION5–19 and DENY5–10: only both booleans true continue. DenyAll performs no write. HOST115–120 registers DenyAll only under its non-production-adapter option; earlier DenyAll gates may prevent this port from being reached.
+
+## Authority and limits
+
+Read AGENTS and applicable nested-instruction inventory (no nested AGENTS found in scoped PVG/execution/docs trees), CT skill, operating card §0/§7, SOP17.1, six always rules and audit/pipeline passages. The initial skill read was from W's host-provided skill location, then the matching R skill was read; this external input is separately pinned. Explicit task limits override automatic fetch/discovery/write/owner-question workflows. No claim of fresh origin/main currency or live task/gate state follows from these reads.
+
+PACK1–45 and DOMAIN7–13 separate revision23 human narrow ACL scope consent from final gates; neither permits this evidence adapter. Owner acceptance record33–38 accepts the seven approaches without producing signatures, actual enabler integration or E5. M1-03 is historical revision22 planning and names a future contract, not an implemented adapter. PACK1336/1358/1376/2081–2096/2751–2762/2829 retain the evidence, audit, issuer and runtime boundaries. The pack's historical broad “no runtime” claims are not reused to declare current Platform code absent. Review-ledger exact-path matches exist; last three rows were inspected only for bounded record presence, not re-adjudicated as current formal approval.
+
+The older MOD-0231 comparison remains explicitly bound to `4eb76a8de2eca2708c926ccec1cb44bad93a46c4`. Its Platform retrieval observations were read as historical context only. No Platform code rescan or current full MOD-0031/Blueprint/696-reference/clinical audit was done. Missing identity/reference mapping, tenant/object-version/doc-access acceptance, completeness/pending contract and issuer evidence remain open. Actual people/delegates remain TBD without a new owner assignment or question.
+
+No API/network/fetch, credential/GCM/login/CLI-install, gate/build/test/restore/runtime/discovery/mutant execution, Git mutation, source/pack/approval/queue write or external message was performed. The instruction to keep DL-5 frozen until FU03 DL-3…DL-6 closure plus Ali's permission, Beste's pending MOD-0231/0232 HIGH approvals, #568-before-push/merge boundary and eventual single combined PR is preserved as Root task context, not independently verified external state.
+
+Checks for this document are limited to raw Git/disk pinning, main word count, Markdown future-link resolution and clean source-tree end-state. They are document verification, not test/clinical/operational acceptance. Final three file SHA-256 values are delivered to Root outside these immutable file bodies to avoid a self-hash cycle.

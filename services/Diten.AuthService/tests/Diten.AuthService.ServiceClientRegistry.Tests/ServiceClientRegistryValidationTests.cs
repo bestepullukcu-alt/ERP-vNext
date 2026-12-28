@@ -311,6 +311,72 @@ public sealed class ServiceClientRegistryValidationTests
         Assert.Equal("Configuration error: ServiceClientRegistry:Clients[0] AllowedAudience is required.", exception.Message);
     }
 
+    // ── MOD-0033-FU05 DL-1 — svc-platform declarations ──────────────────────────────────────────────────────────────
+
+    [Fact]
+    public void Startup_WhenThePlatformClientIsDeclaredForTheMdmAudience_AcceptsItWithBothTenants()
+    {
+        // AC-7: the declaration IA-1 will make, with two tenants.
+        Guid[] tenants = [Guid.NewGuid(), Guid.NewGuid()];
+        var settings = Entry(0, clientCode: "svc-platform", tenants: tenants.Select(tenant => tenant.ToString("D")).ToArray());
+        settings["ServiceClientRegistry:Clients:0:ServiceName"] = "Diten.Platform";
+        settings["ServiceClientRegistry:Clients:0:AllowedAudience"] = "TRUSTED_MDM_REFERENCE_CONSUMER";
+
+        using var provider = Register(settings).BuildServiceProvider();
+
+        var declared = Assert.Single(provider.GetRequiredService<ServiceClientRegistryDeclarations>().Clients);
+        Assert.Equal(("svc-platform", "Diten.Platform", "TRUSTED_MDM_REFERENCE_CONSUMER"),
+            (declared.ClientCode, declared.ServiceName, declared.AllowedAudience));
+        Assert.Equal(tenants, declared.Tenants);
+    }
+
+    [Theory]
+    // AC-7: the audiences Platform receives itself, Procurement's, and the receiver asking for itself.
+    [InlineData("Diten.Platform", "TRUSTED_AUDIT_SOURCE_INGEST")]
+    [InlineData("Diten.Platform", "TRUSTED_WORKFLOW_CONSUMER")]
+    [InlineData("Diten.Platform", "TRUSTED_REFERENCE_DATA_CONSUMER")]
+    [InlineData("Diten.Platform", "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER")]
+    [InlineData("Diten.MDM", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    // AC-3 / Failure Path: spelling variants of the service name.
+    [InlineData("diten.platform", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData("DITEN.PLATFORM", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData("Diten.Platform ", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData(" Diten.Platform", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData("Diten.Platform\t", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData("Diten.PlatformService", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData("Diten.Platform.API", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData("Diten.Plat", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    public void Startup_WhenAPlatformDeclarationIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue(string serviceName, string audience)
+    {
+        var settings = Entry(0, clientCode: "registry-validation-first");
+        foreach (var pair in Entry(1, clientCode: "svc-platform")) settings[pair.Key] = pair.Value;
+        settings["ServiceClientRegistry:Clients:1:ServiceName"] = serviceName;
+        settings["ServiceClientRegistry:Clients:1:AllowedAudience"] = audience;
+
+        var exception = Assert.Throws<ServiceClientRegistryConfigurationException>(() => Register(settings));
+
+        Assert.Equal("Configuration error: ServiceClientRegistry:Clients[1] ServiceName is not a service the issuer accepts.", exception.Message);
+        Assert.DoesNotContain(serviceName, exception.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain(audience, exception.ToString(), StringComparison.Ordinal);
+        Assert.DoesNotContain("svc-platform", exception.ToString(), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Startup_WhenThePlatformDeclarationHasNoAudience_Stops(bool keyPresent)
+    {
+        // AC-6: svc-platform without AllowedAudience never reaches the legacy audit default — startup stops.
+        var settings = Entry(0, clientCode: "svc-platform");
+        settings["ServiceClientRegistry:Clients:0:ServiceName"] = "Diten.Platform";
+        if (keyPresent) settings["ServiceClientRegistry:Clients:0:AllowedAudience"] = "";
+        else settings.Remove("ServiceClientRegistry:Clients:0:AllowedAudience");
+
+        var exception = Assert.Throws<ServiceClientRegistryConfigurationException>(() => Register(settings));
+
+        Assert.Equal("Configuration error: ServiceClientRegistry:Clients[0] AllowedAudience is required.", exception.Message);
+    }
+
     private static IServiceCollection Register(Dictionary<string, string?> settings)
     {
         var services = new ServiceCollection();
