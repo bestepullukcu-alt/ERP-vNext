@@ -435,12 +435,12 @@ DL-4 ucu: `POST /api/commercial/pre-orders/depot-prices`.
 | M-8 | imzadan sonra depo ilk kez seçilir ya da değişirse imza silinir; gönderim 422 `pre_order_signature_required` alır | **davranış**, bütün ön siparişlerde (MOD-0168-FU02 M-8 ile aynı kural) | DL-1 |
 | M-9 | `preview` gövdesinde `groupId` ve `preOrderId` (kaydedilmiş siparişin kendisi iki kez sayılmasın; kopyada `groupId` yoktur, `preOrderId` tek başına gönderilir) ve `depotAccountId` (depo sayısı için, §4.6); yanıtta `groupQuantities` (alanları §4.6) | isteğe bağlı girdi / eklemeli | DL-5 |
 | M-10 | `approvalReasons` ve `approvalRequirement.reasons` içinde yeni değer `group-quantity` | eklemeli; tanınmayan nedeni genel "onay gerekiyor" diye gösterin | DL-5 |
-| M-11 | `groupId` taşıyan sipariş, tek başına sınır içindeyken de yöneticiye gidebilir | **davranış**, yalnız `groupId` gönderene ve gruplu siparişin kopyasında | DL-5 |
+| M-11 | `groupId` taşıyan sipariş, tek başına sınır içindeyken de yöneticiye gidebilir | **davranış**, yalnız gruplu siparişte ve kopyasında; `groupId` göndermeyen sürüm de karşılaşabilir | DL-5 |
 | M-12 | sipariş yanıtında `approvalRequirement.groupQuantities` (alanları §4.6) | eklemeli; yoksa ya da boşsa hiçbir şey göstermeyin | DL-5 |
 
 **Yayımlama koşulu:** **`groupId` gönderen mobil sürüm, DL-3 ve DL-5 canlıda olmadan yayımlanmaz.**
 
-`groupId` göndermeyen bugünkü mobil sürüm için tek değişiklik M-8'dir, gruplu siparişin kopyası hariç (AC-50): Web'de açılmış gruplu siparişi kopyalayan bugünkü sürüm de M-10, M-11 ve M-12 ile karşılaşır. Boş alan parmak izine girmez (`PreOrders/PreOrderIdempotency.cs:17-24`), bu yüzden eski
+`groupId` göndermeyen bugünkü mobil sürüm için tek değişiklik M-8'dir, gruplu sipariş ve kopyası hariç (AC-35, AC-50): Web'de açılmış gruplu taslağı düzenleyen ya da gönderen bugünkü sürüm de M-5 ve M-10…M-12 ile, gruplu siparişi kopyalayan M-10…M-12 ile karşılaşabilir; `groupId` sunucuda saklıdır. Boş alan parmak izine girmez (`PreOrders/PreOrderIdempotency.cs:17-24`), bu yüzden eski
 istemcinin saklı anahtarı aynı sonucu vermeye devam eder. Depodaki adedin mobil sözleşmesi bu tabloda **yoktur**: onu stok paketi verir (§4.13).
 
 ### 4.13 Depodaki adet (K-MD-8, DL-6)
@@ -683,7 +683,7 @@ DL-6 için karar stok paketinin sözleşmesiyle verilir.
 ## 16. Acceptance Criteria
 
 - [ ] AC-1 (zorunlu) — Aynı `groupId` ile üç ayrı depoya oluşturulan üç sipariş üç ayrı numara, tek depo ve kendi satırlarını taşır (S-1).
-- [ ] AC-2 (zorunlu) — `groupId` göndermeyen istemcinin oluşturma, düzenleme, kopyalama ve gönderme istekleri aynen çalışır; önceki sürümde saklanmış tekrar anahtarı aynı siparişi döner. AC-33 ve gruplu siparişin kopyası hariç (AC-50) (S-2).
+- [ ] AC-2 (zorunlu) — `groupId` göndermeyen istemcinin oluşturma, düzenleme, kopyalama ve gönderme istekleri aynen çalışır; önceki sürümde saklanmış tekrar anahtarı aynı siparişi döner. AC-33 ile gruplu sipariş ve kopyası hariç (AC-35, AC-50) (S-2).
 - [ ] AC-3 (zorunlu) — `groupId` düzenlemeyle değişmez: gelmezse korunur, farklı gelirse 400 (S-3).
 - [ ] AC-4 (zorunlu) — Başka temsilcinin grubuna sipariş eklenemez; grup dolu, başka eczanenin ya da aynı deponun olsa da yanıt boş UUID'ninkiyle aynı gövdedir (S-4).
 - [ ] AC-5 (zorunlu) — Grupta farklı eczane oluşturmada ve düzenlemede reddedilir; reddedilen istek numara harcamaz (S-5).
@@ -721,7 +721,7 @@ DL-6 için karar stok paketinin sözleşmesiyle verilir.
 - [ ] AC-37 (zorunlu) — Önce kendiliğinden onaylanmış ya da iletilmiş kardeş toplama girer; kendi durumu, onayı ve e-postası değişmez (S-37).
 - [ ] AC-38 (zorunlu) — Toplam aşılamaz sınırı geçer, satırların hiçbiri geçmezse sipariş reddedilmez, yöneticiye gider; satırın kendisi geçerse 422 `pre_order_hard_limit` (K-MD-9) (S-38).
 - [ ] AC-39 (zorunlu) — Sınırı aşan iki kardeş aynı anda gönderilince ikisi de yöneticiye gider; iki gönderim sürerken iki siparişin adedi 10'dan 40'a çıkarılırsa (sınır 50) ikisi birden onaysız geçmez (gerçek Mongo ile) (S-39).
-- [ ] AC-40 (zorunlu) — `groupId` ile önizleme, saklı kardeşler için gönderimle aynı onay gereğini ve toplamı verir; başkasının grubunda 400, başkasının `preOrderId`'sinde 404 döner; ikisinde de toplam ve sipariş numarası sızmaz; `groupId` göndermeyen önizleme bugünkü yanıtı verir, gruplu siparişin kopyası hariç (AC-50) (S-40).
+- [ ] AC-40 (zorunlu) — `groupId` ile önizleme, saklı kardeşler için gönderimle aynı onay gereğini ve toplamı verir; başkasının grubunda 400, başkasının `preOrderId`'sinde 404 döner; ikisinde de toplam ve sipariş numarası sızmaz; `groupId` göndermeyen önizleme bugünkü yanıtı verir, gruplu sipariş ve kopyası hariç (AC-35, AC-50) (S-40).
 - [ ] AC-41 (zorunlu) — Onay ekranı, kart ve bugünkü form ürünü, toplamı, sınırı ve türünü 7 dilde yazar; yeni nedeni "yumuşak sınır" diye göstermez; onaycı sonradan bulunduğunda da toplam görünür (S-41).
 - [ ] AC-42 (zorunlu) — Boş `GroupQuantities` belgeye yazılmaz, dolu olan aynen okunur; geri dönüş betiğinden sonra alan ve yeni neden kalmaz (gerçek Mongo ile) (S-42).
 - [ ] AC-43 (zorunlu) — O depoda zaten taslak varsa "Taslağa kaydet" de "Taslakları kaydet" de girilenleri taslağa ekler; taslağın satırları, notu, tarihi ve ziyaret bağı durur; not, tarih ya da ziyaret farklıysa ekran sorar; aynı ürünün adedi toplanmaz, ekran uyarır; birleşen satırlar 50'yi aşarsa istek gitmez, taslak değişmez ve ekran nedeni yazar (S-43).
@@ -1015,8 +1015,9 @@ Sunucuda yeni bir "çoklu sipariş" ucu yok. Bugün kullandığınız uçları d
 Depodaki adet için sözleşme henüz yok; stok paketi yayımlayacak. Alan adı varsaymayın.
 
 Geri çekme ve iptal sipariş başınadır, uçları aynıdır. `groupId` göndermeyen sürüm bugünkü gibi çalışır; tek fark, imzadan sonra depo
-değişince imzanın silinmesidir (M-8), gruplu siparişin kopyası hariç (AC-50): Web'de açılmış gruplu siparişi kopyalarsanız bugünkü sürümde de `group-quantity` nedenini, yöneticiye gidişi ve
-`groupQuantities` listesini görebilirsiniz (M-10, M-11, M-12).
+değişince imzanın silinmesidir (M-8), gruplu sipariş ve kopyası hariç (AC-35, AC-50): `groupId` sunucuda saklı olduğu için, Web'de açılmış gruplu bir taslağı
+bugünkü sürümle düzenler ya da gönderirseniz yukarıdaki `pre_order_group_…` kodlarını (M-5), `group-quantity` nedenini, yöneticiye gidişi ve `groupQuantities` listesini (M-10…M-12) görebilirsiniz.
+Gruplu siparişin kopyasında M-10…M-12 geçerlidir.
 
 ## Teslim dilimleri
 
