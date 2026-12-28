@@ -3,6 +3,8 @@
 > **Çıktı:** tek HTML dosyası, çalışan mockup. Bütün hâller üstteki "Mockup" denetim çubuğundan açılır; çubuk ürünün parçası değildir.
 > **Yeni bir tasarım dili kurma.** Ekran bugünkü ön sipariş formundan kurulur; ölçüler ve bileşenler bu belgenin 6. bölümündedir.
 > Depoyu açman gerekmez.
+>
+> **Sonraki kararlar (2026-12-28) bu metnin önüne geçer:** mockup kabul edildi, Düzen 1 seçildi (K-MD-4); depodaki adet artık istenen bir bilgidir (K-MD-8, paket §4.13). Çelişkide paket kazanır.
 
 - **Tarih:** 2026-12-28 · **Paket:** MOD-0168-FU04 · **Hedef:** 10 Ocak 2027
 - **Kullanan:** ilaç firmasının satış temsilcisi, çoğunlukla eczanede tabletle. İmzayı eczacı atar.

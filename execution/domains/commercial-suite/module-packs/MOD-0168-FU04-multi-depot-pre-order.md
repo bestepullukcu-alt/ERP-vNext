@@ -370,7 +370,7 @@ araştırmasıyla alır (DCP-002).
 | kaynak kurulu, bu depo ve ürün için kayıt yok | "Stok bilgisi yok" |
 | hiç stok kaynağı kurulmamış | satır **hiç çizilmez**; yer tutucu yok |
 | okuma başarısız | "Stok bilgisi alınamadı"; "Stok bilgisi yok" ile karıştırılmaz |
-| satırın adedi depodakinden fazla | uyarı: "Depoda 120 kutu var, 150 yazdınız." Kaydetmeyi, imzayı ve gönderimi **engellemez** |
+| satırın depodan çıkacak kutusu (adet + MF kutuları) depodakinden fazla | uyarı: "Depoda 120 kutu var, 150 gerekiyor." Kaydetmeyi, imzayı ve gönderimi **engellemez** |
 
 - **Tarih zorunludur:** tarihi olmayan kayıt gösterilmez, "Stok bilgisi yok" sayılır. Tarih ve sayı kullanıcının dilinde yazılır.
 - Adet bilgi amaçlıdır: ayırma yapılmaz, siparişe, belgeye ve e-postaya yazılmaz, onay gereğini değiştirmez.
@@ -502,7 +502,7 @@ Metinler 7 dil + nötr = 8 resx; kodda sabit metin yok.
 | grup büyüklüğü (oluşturma) | en çok 5 etkin sipariş | 400 `pre_order_group_full` |
 | `groupId` (liste süzgeci) | UUID | çerçevenin 400 yanıtı |
 | satır sayısı | sipariş başına 1–50 (mevcut) | 400 (mevcut) |
-| depodaki adet (DL-6) | satırın adedi depodakinden fazla olabilir | hata değil, ekran uyarısı |
+| depodaki adet (DL-6) | satırın adedi + MF kutuları depodakinden fazla olabilir | hata değil, ekran uyarısı |
 | depo | taslakta isteğe bağlı, gönderimde zorunlu (mevcut); çok depolu ekran her ürün için ister | 400 (mevcut) |
 | `groupId` (önizleme, DL-5) | yok ya da çağıranın grubu; `preOrderId` verilmişse o gruptaki kendi siparişi | 400 `pre_order_group_invalid` |
 | bölünen miktar (gönderim, DL-5) | toplam sınırı geçerse hata **değildir** | 200, `pending_approval`, neden `group-quantity` |
@@ -621,7 +621,7 @@ DL-6 için karar stok paketinin sözleşmesiyle verilir.
 - [ ] AC-45 (zorunlu) — Aşılamaz sınırı aşan sipariş imza özetinde yoktur ve imzalanmaz; reddedilen ve iptal edilen genel özete ve 5 depo sınırına girmez; kutu toplamı MF kutularını içermez (S-45).
 - [ ] AC-46 (zorunlu) — Durum rozetleri ürünün bugünkü renk ve simge tablosundan gelir (S-46).
 - [ ] AC-47 (zorunlu) — Depo seçilince satırın altında adet ve tarih yazar; 0 "Depoda yok"tur; kayıt yok, tarih yok, okuma hatası ve kaynak kurulmamış halleri §4.13'teki gibi ayrıdır; metin, tarih ve sayı 7 dilde doğrudur (S-47).
-- [ ] AC-48 (zorunlu) — Adet depodakinden fazlaysa uyarı çıkar; kaydetme, imza, gönderim ve onay gereği değişmez (S-48).
+- [ ] AC-48 (zorunlu) — Depodan çıkacak kutu (adet + MF kutuları) depodakinden fazlaysa uyarı çıkar (stok 11, "10+2" → uyarı); kaydetme, imza, gönderim ve onay gereği değişmez (S-48).
 - [ ] AC-49 (zorunlu) — Başka ülkenin ya da başka kiracının deposunun adedi görülmez, yanıt var olmayan deponunkiyle aynıdır; yanıt sorulmayan depo ya da distribütör hakkında bilgi taşımaz; adet belgeye ve e-postaya yazılmaz (S-49).
 
 ## 17. Test Expectations
@@ -677,7 +677,7 @@ Her sabotaj üretim kodunda yapılır, ilgili test kırmızı görülür, sabota
 | S-45 | Sabotaj: aşılamaz sınırdakini özete koy; ayrı koşuda reddedileni toplama kat; ayrı koşuda MF kutularını ekle | AC-45 |
 | S-46 | Sabotaj: onay bekleyenin rengini mockup'takiyle değiştir | AC-46 |
 | S-47 | Sabotaj: 0'ı "bilgi yok" yaz; ayrı koşuda tarihsiz kaydı göster; ayrı koşuda okuma hatasını "bilgi yok" say; ayrı koşuda kaynak yokken satırı çiz | AC-47 |
-| S-48 | Sabotaj: adet fazlayken gönderimi kapat; ayrı koşuda uyarıyı kaldır | AC-48 |
+| S-48 | Sabotaj: adet fazlayken gönderimi kapat; ayrı koşuda uyarıyı kaldır; ayrı koşuda MF kutularını karşılaştırmadan çıkar | AC-48 |
 | S-49 | Sabotaj: ülke denetimini kaldır; ayrı koşuda yanıta öteki depoların kayıt sayısını ekle | AC-49 |
 
 **Nerede:** kural, sözleşme ve gerçek Mongo testleri CRM test projesinde; vekil ve metin testleri `PreOrdersWebTests.cs`'te; ekran kuralları `group-core.js` (yeni) için
@@ -731,7 +731,7 @@ Sınırı bilinen bir ürünü iki depoya bölüp gönder → iki sipariş de y�
 | Aşılamaz sınırı aşan sipariş imza özetine girmez | CT kararı, 2026-12-28 (mockup d) | §4.5, AC-45 |
 | Kutu toplamına MF kutuları dahil değil | CT kararı, 2026-12-28 (mockup e) | §4.6, AC-45 |
 | Durum rozetinde ürünün renkleri geçerli | CT kararı, 2026-12-28 | §11, AC-46 |
-| Adet depodakinden fazlaysa yalnız uyarı | CT kararı, 2026-12-28 | §4.13, AC-48 |
+| Adet + MF kutuları depodakinden fazlaysa yalnız uyarı | CT kararı, 2026-12-28 | §4.13, AC-48 |
 
 ### Bulgu → nerede kapandı
 
