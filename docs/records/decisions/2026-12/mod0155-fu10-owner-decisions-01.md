@@ -1,9 +1,9 @@
 ---
 status: kayıt — sahip kararları alındı (Beste, 2026-12-08, 2026-12-25, 2026-12-26 ve 2026-12-28); K-FU10-15 CT uygulamasıdır, sahip kararı değildir; bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-08 (K-FU10-1…10), 2026-12-25 (K-FU10-11…13), 2026-12-26 (K-FU10-14, K-FU10-16, K-FU10-17, K-FU10-18, K-FU10-19), 2026-12-28 (K-FU10-20)
+decided: 2026-12-08 (K-FU10-1…10), 2026-12-25 (K-FU10-11…13), 2026-12-26 (K-FU10-14, K-FU10-16, K-FU10-17, K-FU10-18, K-FU10-19), 2026-12-28 (K-FU10-20, K-FU10-21)
 module: MOD-0155
-work_packages: MOD-0155-FU10 (Rep Visit Provenance Gate — temsilci kampanya / oyun kökenini görmez) — taslak paket
-decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur), K-FU10-9…K-FU10-10 (kapalı, üçüncü tur) — 2026-12-08; K-FU10-11…K-FU10-13 (kapalı, dördüncü tur) — 2026-12-25; K-FU10-14 ve K-FU10-16 (kapalı, beşinci tur), K-FU10-17…K-FU10-19 (kapalı, altıncı tur) — 2026-12-26; K-FU10-20 (kapalı, yedinci tur) — 2026-12-28; K-FU10-15 (CT uygulaması, sahip kararı değil) — 2026-12-26
+work_packages: MOD-0155-FU10 (Rep Visit Provenance Gate — temsilci kampanya / oyun kökenini görmez) — `ready-for-dev` (sahip kararı, 2026-12-28: «geçir»); kod izni ayrıdır
+decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur), K-FU10-9…K-FU10-10 (kapalı, üçüncü tur) — 2026-12-08; K-FU10-11…K-FU10-13 (kapalı, dördüncü tur) — 2026-12-25; K-FU10-14 ve K-FU10-16 (kapalı, beşinci tur), K-FU10-17…K-FU10-19 (kapalı, altıncı tur) — 2026-12-26; K-FU10-20 (kapalı, yedinci tur), K-FU10-21 (kapalı, sekizinci tur) — 2026-12-28; K-FU10-15 (CT uygulaması, sahip kararı değil) — 2026-12-26
 ---
 
 # MOD-0155-FU10 — sahip kararları (2026-12-08, 2026-12-25, 2026-12-26, 2026-12-28)
@@ -53,7 +53,7 @@ kararı istedi; F-2, F-3, F-5, F-6 paket yazarına / CT'ye düşer ("diğerleri 
 | Kimlik | Soru | Karar |
 |---|---|---|
 | K-FU10-9 (F-1) | Temsilcinin taşıdığı `crm.knowledge.read` ile açılan `GET api/crm/knowledge/contents` (liste ve ayrıntı) `CampaignId` / `SegmentId` döndürüyor ve `?campaignId=` süzgecini kabul ediyor. Aynı okuma Knowledge yönetim formunda (`Views/CRM/Knowledge/_Form.cshtml`, `Details.cshtml`) kullanılıyor; "herkes için çıkar" yazar formunu bozar | **B: FU10 kapsamı dışında; ayrı MOD-0162 takip paketi.** Kural: çağıran `crm.knowledge.manage` taşımıyorsa iki alan Knowledge içerik yanıtlarından çıkar ve `campaignId` süzgeci yok sayılır; yazar alanları görmeye devam eder. FU10 §2'ye gerekçeli kapsam dışı satırı ve §20 takip maddesi yazılır. Açık bugün de mevcut (FU10'un yarattığı değil); takip paketi FU10'dan hemen sonra yazılır |
-| K-FU10-10 (F-4) | Aynı katmandaki onaylı FU01'in maddelerini FU10'un geçersiz kılma usulü | FU10 §1.1 tablosuna eksik FU01 yerleri eklenir (frontmatter `form_field_count` :20, SoR satırı :137, "18 > 8" :684, `_Form` "18 alan" :703). **Kural:** FU10 `ready-for-dev` olduğu commit'te FU01'e tek satırlık geri işaret notu konur ("§1.1'deki maddeler MOD-0155-FU10 ile geçersiz — sahip onayı, tarih"); FU01'in öteki maddeleri ve onayı değişmez |
+| K-FU10-10 (F-4) | Aynı katmandaki onaylı FU01'in maddelerini FU10'un geçersiz kılma usulü | FU10 §1.1 tablosuna eksik FU01 yerleri eklenir (frontmatter `form_field_count` :20, SoR satırı :137, "18 > 8" :684, `_Form` "18 alan" :703). **Kural:** FU10 `ready-for-dev` olduğu commit'te FU01'e tek satırlık geri işaret notu konur ("§1.1'deki maddeler MOD-0155-FU10 ile geçersiz — sahip onayı, tarih"); FU01'in öteki maddeleri ve onayı değişmez. **Not kuralının yerine 2026-12-28'de K-FU10-21 geçti** |
 
 ## Dördüncü tur — bağımsız inceleme tur 2 sonrası (Beste, 2026-12-25)
 
@@ -100,6 +100,12 @@ Bu uygulamadan doğan üç soruyu sahip aynı gün yanıtladı (altıncı tur).
 | Kimlik | Soru | Öneri | Beste'nin sözü | Karar |
 |---|---|---|---|---|
 | K-FU10-20 | «Temsilcinin geniş bölge yetkisini kaldırınca Müşteri ve Kişi ayrıntısındaki onay / tercih kartı "yetkiniz yok" gösterir. Kartı temsilciden tamamen gizleyelim mi?» | «gizlemek» | «tamam gizleyelim» | Kart, okuma yetkisi olmayan kullanıcıda hiç çizilmez. Ayrı küçük Web işidir (paket §20); `crm.territory.read` temsilci rolünden kalkmadan önce canlıda olur. |
+
+## Sekizinci tur — eski paketlere not (Beste, 2026-12-28)
+
+| Kimlik | Soru | Öneri | Beste'nin sözü | Karar |
+|---|---|---|---|---|
+| K-FU10-21 | «FU10 için üç eski pakete not eklemekten vazgeçelim mi?» | «evet» | «evet» | FU01, FU04 ve FU05'e not eklenmez, üç dosya değişmez. Neden (ölçüldü, `pack_approval.py check`): tek satır bile üç paketin ana daldaki geçerli onayını düşürüyor, sonradan geri alınsa da; K-FU10-10 ise onayın değişmemesini istiyordu. Değişen maddeler yalnız FU10 §1.1 ve §1.2'de yazılıdır. K-FU10-10'un geri kalanı aynen geçerlidir. |
 
 ## Kapının bağlayıcılığı
 
