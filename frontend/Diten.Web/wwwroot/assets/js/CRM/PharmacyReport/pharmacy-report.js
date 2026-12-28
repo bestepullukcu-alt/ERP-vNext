@@ -4,7 +4,8 @@
  * option labels (the pre-fill's optionSets) or MDM / CRM (SKU, competitor and doctor names). Dates / numbers in the
  * APPLICATION language through VisitPlanningFormat; every data name isolated (bidi) for RTL. Calls go to the same-origin
  * proxy /CRM/PharmacyReport/api/*.
- *   Steps: General (met role, note) · Stock and shelf (a stock level per SKU, near expiry / return issue, shelf position,
+ *   Steps: General (met role, note) · Stock and shelf (a stock level per SKU, its optional quantity in boxes (W4-FIX-f),
+ *   near expiry / return issue, shelf position,
  *   material / stand, the shelf PHOTO) · Order and sales (the pre-order is PASSIVE — "soon", W6 —; a TREND per SKU is
  *   required, boxes / month optional) · Competitor and recommendation (MDM competitors or a proposal, advantages,
  *   recommendation level, linked doctors, staff training and requests) · Safety (adverse event) · Summary (the missing list).
@@ -64,7 +65,8 @@
         prefill: null, body: null, version: 0, reportId: null, status: null, step: 'general', mode: 'draft',
         editing: false, dirty: false, savedAt: null, serverMissing: null, tried: false,
         gskus: [], gskuNames: {}, gskuProducts: {}, gskuError: null, gskuResults: [], contactNames: {}, contactResults: [],
-        proposalOpen: false, proposalErrors: {}, fixReason: '', photoUrl: null, busy: false, target: null, reimbursement: []
+        proposalOpen: false, proposalErrors: {}, fixReason: '', photoUrl: null, busy: false, target: null, reimbursement: [],
+        qtyErrors: {} // W4-FIX-f — gskuId → { text } of a refused stock quantity (kept over a redraw; its value is null)
     };
 
     const options = set => C.optionsOf(state.prefill, set);
@@ -85,6 +87,7 @@
             show('ph-main', true);
             state.prefill = d;
             state.body = C.draftOf(d);
+            state.qtyErrors = {};
             state.version = d.version || 0;
             state.reportId = d.visitReportId || null;
             state.status = d.reportStatus || null;
@@ -236,14 +239,24 @@
             + '<div class="ph-results">' + state.gskuResults.map(g => '<button type="button" class="ph-result" data-act="gsku-add" data-id="' + esc(g.id) + '"><i class="bx bx-plus"></i> ' + F.bidi(gskuName(g.id)) + '</button>').join('') + '</div></div>';
     }
 
+    /** W4-FIX-f — the optional stock quantity: the sales box's control; read-only an empty one reads "—". */
+    function qtyBox(r) {
+        const bad = writable() ? state.qtyErrors[r.gskuId] : null;
+        const value = bad ? bad.text : (r.quantity == null ? '' : r.quantity);
+        return '<input type="number" class="ph-input ph-input-num' + (bad ? ' is-invalid' : '') + '" min="0" max="' + C.MAX_STOCK_QUANTITY + '" step="1" inputmode="numeric" data-act="stock-qty" data-gsku="' + esc(r.gskuId) + '" value="' + esc(value) + '" placeholder="' + esc(writable() ? L.StockQuantity : '—') + '" aria-label="' + esc(L.StockQuantity) + '"' + dis() + '>';
+    }
+    const qtyError = r => '<span class="ph-err' + (writable() && state.qtyErrors[r.gskuId] ? '' : ' d-none') + '" id="ph-qty-err-' + esc(r.gskuId) + '">' + esc(L.ErrStockQuantity) + '</span>';
+
     function renderStock() {
         const p = state.body.pharmacy;
         const rows = p.stock.map(r => '<div class="ph-line">'
             + '<span class="ph-line-name">' + F.bidi(gskuName(r.gskuId)) + '</span>'
             + brdSeg('stock', C.SETS.stockLevel, r.levelCode, ' data-gsku="' + esc(r.gskuId) + '"')
+            + '<div class="ph-stock-more">' + qtyBox(r)
             + '<label class="ph-check"><input type="checkbox" data-act="flag" data-flag="nearExpiry" data-gsku="' + esc(r.gskuId) + '"' + (r.nearExpiry ? ' checked' : '') + dis() + '> ' + esc(L.NearExpiry) + '</label>'
             + '<label class="ph-check"><input type="checkbox" data-act="flag" data-flag="returnIssue" data-gsku="' + esc(r.gskuId) + '"' + (r.returnIssue ? ' checked' : '') + dis() + '> ' + esc(L.ReturnIssue) + '</label>'
             + (writable() ? '<button type="button" class="ph-x" data-act="gsku-rm" data-id="' + esc(r.gskuId) + '" aria-label="' + esc(L.RemoveRow) + '"><i class="bx bx-x"></i></button>' : '')
+            + '</div>' + qtyError(r)
             + (state.tried && !r.levelCode ? '<span class="ph-err">' + esc(L.ErrStockLevel) + '</span>' : '')
             + '</div>').join('');
         const shelf = p.shelf;
@@ -362,6 +375,7 @@
         const chips = [
             L.MetRole + ': ' + (b.general.metRoleCode ? optLabel(C.SETS.metRole, b.general.metRoleCode) : '—'),
             T('SumStock', p.stock.filter(r => r.levelCode).length, p.stock.length),
+            T('SumStockQuantity', p.stock.filter(r => r.quantity != null).length, p.stock.length),
             T('SumSales', p.sales.filter(r => r.trendCode).length, p.sales.length),
             p.noCompetitor ? L.NoCompetitor : T('SumCompetitors', p.competitors.length),
             L.ShelfPhoto + ': ' + (p.shelf.photoEvidenceId ? L.AnswerYes : L.AnswerNo)
@@ -559,7 +573,7 @@
             case 'shelf': p.shelf.positionCode = p.shelf.positionCode === val ? null : val; break;
             case 'photo': { const input = el('ph-photo-input'); if (input && input.click) { input.click(); } return; }
             case 'gsku-add': b.pharmacy = C.addGsku(p, t.getAttribute('data-id')); state.gskuResults = []; ensureCompetitors(); break;
-            case 'gsku-rm': b.pharmacy = C.removeGsku(p, t.getAttribute('data-id')); break;
+            case 'gsku-rm': b.pharmacy = C.removeGsku(p, t.getAttribute('data-id')); delete state.qtyErrors[t.getAttribute('data-id')]; break;
             case 'comp': { const item = C.competitorOptions(state.prefill).find(x => x.id === t.getAttribute('data-id')); if (item) { b.pharmacy = C.toggleCompetitor(p, item); } break; }
             case 'no-comp': b.pharmacy = C.setNoCompetitor(p, !p.noCompetitor); break;
             case 'comp-rm': p.competitors.splice(idx, 1); break;
@@ -625,6 +639,15 @@
             const v = C.boxesOf(t.value);
             if (r) { r.boxesPerMonth = v.value; }
             if (t.classList) { t.classList.toggle('is-invalid', !!v.error); }
+        } else if (act === 'stock-qty') {
+            const id = t.getAttribute('data-gsku');
+            const r = row(b.pharmacy.stock, id);
+            // a number box hands text it cannot read ("1,5" in some languages) over as '' + badInput: not "empty"
+            const v = t.validity && t.validity.badInput ? { value: null, error: 'ErrStockQuantity' } : C.stockQtyOf(t.value);
+            if (r) { r.quantity = v.value; }
+            if (v.error) { state.qtyErrors[id] = { text: t.value || '' }; } else { delete state.qtyErrors[id]; }
+            if (t.classList) { t.classList.toggle('is-invalid', !!v.error); }
+            show('ph-qty-err-' + id, !!v.error);
         } else { return; }
         changed();
         renderHead();
@@ -636,7 +659,7 @@
     on('ph-next', 'click', () => goStep(C.STEPS[C.STEPS.indexOf(state.step) + 1]));
     on('ph-draft', 'click', () => saveDraft(false));
     on('ph-submit', 'click', () => submit());
-    on('ph-unlock', 'click', () => { state.editing = true; state.mode = 'sent'; state.step = 'general'; render(); });
+    on('ph-unlock', 'click', () => { state.editing = true; state.mode = 'sent'; state.step = 'general'; state.qtyErrors = {}; render(); });
     on('ph-photo-input', 'change', e => { const f = e && e.target && e.target.files ? e.target.files[0] : null; uploadPhoto(f); if (e && e.target) { e.target.value = ''; } });
     on('ph-retry', 'click', () => load());
 
