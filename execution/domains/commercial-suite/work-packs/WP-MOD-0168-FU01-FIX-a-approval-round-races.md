@@ -103,10 +103,11 @@ olayı ilk komutun içinde düşerse merkezi kayıt iki olabilir. Kişi ve sipar
 
 **Bilinen sınır (sahip kararı, Beste, 2026-12-27: canlıya çıkışı bekletmez).** Temsilcide görev iptal izni yokken nadir bir durumda yöneticide
 aynı sipariş için iki açık görev kalabilir. Eskisi onaylanırsa siparişe işlenmez; sipariş yeni görevi bekler. İptal izni, yalnız
-başlatan iptal eder kuralı canlıya çıkınca verilir ve K-1 o günden sonra eski görevi kapatır.
+başlatan iptal eder kuralı canlıya çıkınca verilir. K-1 o günden sonra eski görevi, siparişin **bir sonraki başarılı gönderiminde**
+kapatır; yeniden gönderilmeyen siparişin eski görevi açık kalır (F-9).
 
 **Bilinen sınır (kod raporu, 2026-12-28).** Bağlantı silme sırasında taze okuma da başarısız olursa bağlantı silinmez, yalnız
-`pre_order.submit.link_left` uyarısı yazılır: siparişin hangi tura bağlı olduğu bilinmeden silmek doğru bağlantıyı koparabilir.
+`pre_order.submit.orphan_round` uyarısı yazılır (`link_left` yalnız silme çağrısı hata verince çıkar; F-7): siparişin hangi tura bağlı olduğu bilinmeden silmek doğru bağlantıyı koparabilir.
 
 | AC | Ölçüt | Sabotaj (kırmızı olmalı) |
 |---|---|---|
@@ -118,6 +119,36 @@ başlatan iptal eder kuralı canlıya çıkınca verilir ve K-1 o günden sonra 
 
 **Dosyalar:** `PO/PreOrderApprovalService.cs`, `PreOrderFu01FixATests.cs`, gerekirse `ClaimWorkflowTestSupport.cs` ve `PreOrderTestWorld.cs`. Ortak
 istemci arayüzü ve öteki onay akışları değişmez. AC-1…AC-9 ve mevcut testler olduğu gibi kalır.
+
+## Ek 2 — kapanış incelemesi tur 2'nin kapanışı (2026-12-28)
+
+Hedef `96120a4a3`, sonuç KOŞULLU (F-6 yüksek, F-7 orta, F-8 ve F-9 düşük). Bu bölüm yukarıdaki metinle çelişirse geçerlidir.
+
+| Bulgu | Kapanış |
+|---|---|
+| F-6: kayıt istisnasında tur iptal edilir; aynı sürümle yeniden gönderim ya da eş gönderim bu ölü tura bağlanır | K-4, AC-15, AC-16; AC-13'ün "yazım sırasında" satırı değişir |
+| F-7: bilinen sınır yanlış uyarı adını söylüyor | metin düzeltildi |
+| F-8: bağlantı yazımı hata verirse uyarı yok | K-5, AC-17 |
+| F-9: K-1'in ne zaman kapattığı geniş anlatılmış | metin düzeltildi |
+
+- **K-4 — sürüm ilerlemediyse karar verilmez, istisnada da.** K-3'ün son cümlesi ("orada bu denetim uygulanmaz") kalkar. Yazım istisna
+  attığında taze siparişin `Version`'ı `expectedVersion`'dan büyük değilse ne tura ne bağlantıya dokunulur; `orphan_round` uyarısı
+  `order_stale` sonucuyla yazılır ve özgün istisna yükselir. Neden: tur anahtarı aynı sürümde aynıdır; aynı sürümle gönderim ya da henüz
+  yazmamış eş gönderim bu turu kullanacaktır. Sipariş düzenlenip gönderilirse yeni tur açılır ve eskisini K-1 kapatır.
+  Sürüm ilerlemiş ve sipariş bu tura bağlı değilse bugünkü telafi sürer (bağlantı silinir, tur iptal edilir).
+- **K-5 — bağlantı yazımı hata verirse iz kalır.** `_links.InsertAsync` istisna atarsa `orphan_round` uyarısı `link_not_written` sonucuyla
+  yazılır, tura dokunulmaz (aynı gerekçe), özgün istisna aynen yükselir.
+
+| AC | Ölçüt | Sabotaj (kırmızı olmalı) |
+|---|---|---|
+| AC-13 (değişen satır) | İstek yazım **sırasında** iptal edilir ve sipariş yazılmamıştır: tur açık kalır, bağlantı durur, iptal çağrısı 0, uyarı `order_stale`. Yazımdan hemen sonra iptal ve "kaydoldu ama istisna attı" satırları değişmez. | Telafi isteğin belirteciyle koşulur (bugünkü sabotaj). |
+| AC-15 | Yazım istisna atar; temsilci **düzenlemeden** yeniden gönderir: yanıt 200, sipariş aynı tura bağlı, o turun görevi açık, siparişin tam 1 açık görevi var. | İstisna yolundaki sürüm denetimi silinir. |
+| AC-16 | Aynı sürümden iki gönderim: A'nın yazımı istisna atar ve telafisi biter, sonra B yazar: B 200, tur ve görevi açık. | AC-15 ile aynı satır. |
+| AC-17 | Bağlantı yazımı istisna atar: istisna aynen yükselir, uyarı `link_not_written`, iptal çağrısı 0; sipariş değişmez. | Uyarı satırı silinir. |
+
+Sahte onay istemcisi, aynı anahtarla gelen başlatmada **kapanmış turu da** aynen geri vermelidir (Platform böyle davranır:
+`StartWorkflowInstanceHandler.cs`, `ExistingStartResponseAsync`); vermiyorsa AC-15'in sabotajı kırmızı olmaz.
+**Dosyalar:** Ek 1 ile aynı. AC-10'un üç durumu ve öteki testler olduğu gibi yeşil kalır.
 
 ## Test planı
 
