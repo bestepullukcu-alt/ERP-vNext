@@ -1,5 +1,5 @@
 ---
-status: kayıt — OD-1…OD-12 CT önerileriyle karara bağlandı (2026-12-15); K-FC-4 ("UTC bugün" Faz G'de değişir) öne alındı (2026-12-15); OD-2 için Platform sahibinin XMC-001 izni verildi (2026-12-15), integration-agent görevi OD-2b ile kalktı (2026-12-16); OD-6b ve OD-9 değişikliği 2026-12-16, OD-7b 2026-12-25, OD-13 2026-12-26 (aşağıdaki bölümler); bu belge yeni karar vermez, alınmış kararları kayda geçirir
+status: kayıt — OD-1…OD-12 CT önerileriyle karara bağlandı (2026-12-15); K-FC-4 ("UTC bugün" Faz G'de değişir) öne alındı (2026-12-15); OD-2 için Platform sahibinin XMC-001 izni verildi (2026-12-15), integration-agent görevi OD-2b ile kalktı (2026-12-16); OD-6b ve OD-9 değişikliği 2026-12-16, OD-7b 2026-12-25, OD-13 2026-12-26, `ready-for-dev` 2026-12-28 (aşağıdaki bölümler); bu belge yeni karar vermez, alınmış kararları kayda geçirir
 decided: 2026-12-15
 module: MOD-0155
 work_package: MOD-0155-FU11 (CRM Business Clock (Tenant and Country Time Zone)) — taslak paket `execution/domains/commercial-suite/module-packs/MOD-0155-FU11-crm-business-clock.md`
@@ -11,8 +11,8 @@ parent_record: `docs/records/decisions/2026-12/crm-mobile-faz-c-owner-decisions-
 
 > **Karar sahibi:** commercial-suite sahibi (Beste). Kararlar CT oturumunda sohbetle verildi (kule sohbeti
 > 780dee5f · CT · CRM); CT yazıya geçirdi.
-> **Sınır:** Bu kayıt push, PR, birleştirme, kod ya da dağıtım izni değildir. Paket `draft`, `runtime_code_allowed: false`.
-> Paket ayrı bağımsız inceleme (CT-APR-02), ayrı onay satırı (CT-APR-01) ve ayrı `ready-for-dev` kararı ister.
+> **Sınır:** Bu kayıt push, PR, birleştirme, kod ya da dağıtım izni değildir. Paket 2026-12-28'den beri `ready-for-dev`, `runtime_code_allowed: false`.
+> Paket ayrı bağımsız inceleme (CT-APR-02), ayrı onay satırı (CT-APR-01) ve sahibin ayrı kod iznini ister.
 
 ## Kaynak — canlı bulgu (2026-12-15)
 
@@ -142,3 +142,12 @@ Karar: durağın koordinatı haftalık plan ve ajanda cevaplarına eklenir; iş 
 Pakette nasıl işlendi (CT uygulaması, sahip sözü değil; paket §3.6): `latitude` / `longitude` iki takvim satırının sonuna eklenir
 (`visit-workspace/calendar`, `visit-report/calendar`); değer ziyaretin kendi kurumundandır, yoksa ikisi de `null`; görünürlük aynı
 satırdaki kurum adının kuralıdır; ayrı küçük dilim DL-5, saat dilimlerini ve E-0 kapısını beklemez.
+
+## `ready-for-dev` kararı (2026-12-28; inceleme 2acc5b42 F-59)
+
+CT'nin sorusu: «Müşteri/hekim önerisi, FU10 ve FU11 paketlerini "geliştirmeye hazır" durumuna geçireyim mi?» Beste'nin cevabı:
+«geçir».
+
+Karar: MOD-0155-FU11 paketi `ready-for-dev` olur. Bu karar kod izni değildir. Sıra: bu sürümün incelemesi, onay satırı, E-0 canlı
+sayımları, sahibin ayrı kod izni, kod. Kod izni verildiğinde bu kayda ayrı bölüm olarak yazılır; künyedeki `runtime_code_allowed`
+alanı izin yerine geçmez.
