@@ -1,0 +1,71 @@
+{
+  "observed_at_utc": "2026-12-24T11:58:00.625368+00:00",
+  "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "branch": "chore/ct/pvg-ct-01",
+  "status_porcelain": "",
+  "frozen_delivery_hashes": {
+    "author-0231-r02/MOD-0231-DISPATCH-READINESS.md": {
+      "sha256": "aa82c9124e2ee98e89fd8d9bd2cb268d15a1a89c640b960eba31ed514799209e",
+      "bytes": 4948
+    },
+    "author-0231-r02/ENTRY-DECISION-SHEET.md": {
+      "sha256": "aaa7acb2be1506b02817d519371d7dba2b743edf1021926a3b06dd8b4f3aff78",
+      "bytes": 5621
+    },
+    "author-0231-r02/REPORT.md": {
+      "sha256": "894a37d15ddbdd8442fe416b7d2266601a7c509c7d1bd29b9d5ac303a27f3ab8",
+      "bytes": 6186
+    },
+    "author-0231-r02/SOURCE-PINS.json": {
+      "sha256": "d3bec04e212afe56ad7116d09cc67cd2b30ed553eccb2611f63b3f1f2109f053",
+      "bytes": 25725
+    },
+    "author-0232/MOD-0232-DISPATCH-READINESS.md": {
+      "sha256": "78a1a900f641face8280fa3d7d47bd53982c3a1fd7897a38a76c207a37fec579",
+      "bytes": 5413
+    },
+    "author-0232/REPORT.md": {
+      "sha256": "9d123e441e0eb5924739345933c839dd66e2bb5b52cb4cbbbd2f937a6a253d96",
+      "bytes": 3989
+    },
+    "author-0232/SOURCE-PINS.json": {
+      "sha256": "182d5b48ecbcaa4bf9b4bfcb6b1ec48f794c500d463447b8fde0165189182860",
+      "bytes": 21342
+    },
+    "FUTURE-PR-BODY-DRAFT.md": {
+      "sha256": "1a05fe5ac7e7fca88082f97e3731da774f5379e2bddb49fc6682d4d083fa6935",
+      "bytes": 1532
+    },
+    "review-01/REPORT.md": {
+      "sha256": "414d483f44375e2e0c1a09dba35f2a766bc0f971f6a40c3195767781dae4e18d",
+      "bytes": 7287
+    },
+    "review-01/FINDINGS.json": {
+      "sha256": "3e8305f7a58851cafb3a2274896caed05f3a2ef9311689c7472d159e6741bd0c",
+      "bytes": 48262
+    }
+  },
+  "root_review_adoption": "UYGUN adopted after Root read all three final notes, author reports, PR draft and full independent report. No corrective finding remains; Root attribution concern fixed in r02. No human HIGH approval or code GO follows.",
+  "review_objections": [],
+  "review_limitations_retained": "No remote PR/main refresh, no new CLI/gate/runtime/build/test, no exhaustive Blueprint or 696-ref semantic audit. Future combined diff requires fresh review and applicable gates.",
+  "git_pin_entries_verified": 52,
+  "external_input_entries_verified": 27,
+  "future_links_verified": 21,
+  "normal_checks_repeated": false,
+  "new_product_or_test_code": false,
+  "source_index_queue_pack_approval_changed": false,
+  "commit": false,
+  "push": false,
+  "merge": false,
+  "new_PR": false,
+  "new_worker_worktrees": 0,
+  "future_map_entries": 55,
+  "future_single_PR_condition": "Authorized work complete and PR568 merge separately observed; actual diff and gates must be refreshed before publication.",
+  "external_only_operator_index_exclusions": [
+    {
+      "source_artifact": "pvg-support-and-audit-preparation-20261224-26/README.md",
+      "reason": "Local operator index uses artifact-relative links and is retained externally; it is not a prepared repository-relative publication document. Frozen source unchanged."
+    }
+  ],
+  "independent_review_findings_artifact": "review-01/FINDINGS.json"
+}

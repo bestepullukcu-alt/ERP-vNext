@@ -1,0 +1,26 @@
+{
+  "started_at_utc": "2026-12-24T11:42:29.480669+00:00",
+  "completed_at_utc": "2026-12-24T11:44:16.692092+00:00",
+  "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "argv": [
+    "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "scripts/pack_approval.py",
+    "check",
+    "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+    "--ref",
+    "6ff4349ca8d53f790b705c466da31b6621047316",
+    "--deferred"
+  ],
+  "actual_exit": 1,
+  "stdout_bytes": 278,
+  "stderr_bytes": 0,
+  "stdout_sha256": "e6000d8b94e5e9ba097637e7b681e87c4155161881aaced782a6f4c1792852c8",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "child_uses_real_signed_gh": true,
+  "credential_serialized": false,
+  "approval_row_or_code_GO_written": false
+}

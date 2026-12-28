@@ -1,0 +1,64 @@
+{
+  "kind": "CT local preparation index; not a dispatch queue or an approval ledger",
+  "source": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "snapshot_date": "2026-12-24",
+  "closed_out_utc": "2026-12-28T10:10:33.595641+00:00",
+  "implementation_or_operational_authority_created": false,
+  "rows": [
+    {
+      "decision": "M103-RBAC",
+      "kind": "Belge",
+      "state": "local_reviewed_source_draft",
+      "source_artifact": "pvg-operational-contract-preparation-20261224-28/rbac-author/PVG-MOD0230-RBAC-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+      "sha256": "1a748e8572acb0b5a8a46c110a0dc5886a7a72d7b9122d5a17a18171e02f3e5b",
+      "source_owner_signature_or_operational_acceptance": false
+    },
+    {
+      "decision": "M103-WORKFLOW",
+      "kind": "Belge",
+      "state": "local_reviewed_source_draft",
+      "source_artifact": "pvg-operational-contract-preparation-20261224-28/workflow-author-r02/PVG-MOD0230-WORKFLOW-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/WORKFLOW-CONSUMPTION-DRAFT.md",
+      "sha256": "b5038c8c33e130d5ca71c909564dbb6cb99be632d9cfee302d19823ea53f9b44",
+      "source_owner_signature_or_operational_acceptance": false
+    },
+    {
+      "decision": "M103-FIELD",
+      "kind": "Belge",
+      "state": "local_reviewed_source_draft",
+      "source_artifact": "pvg-field-evidence-preparation-20261224-29/field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "sha256": "c8269704ce6ee9d9e4646e8430a36cfe4cbaa94664a3435e6d333f30387ded12",
+      "source_owner_signature_or_operational_acceptance": false
+    },
+    {
+      "decision": "M103-EVIDENCE",
+      "kind": "Belge",
+      "state": "local_reviewed_source_draft",
+      "source_artifact": "pvg-field-evidence-preparation-20261224-29/evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "sha256": "6321d8173bce4923a3aa21ce0ff932c9b221d7e9013b397311d39195bc5bcf34",
+      "source_owner_signature_or_operational_acceptance": false
+    },
+    {
+      "decision": "M103-AUDIT",
+      "kind": "Belge",
+      "state": "partial_dependency_reference_only",
+      "source_artifact": "pvg-support-and-audit-preparation-20261224-26/audit-author/PVG-DL5-FU03-READINESS.md",
+      "limit": "Historical supplier dependency note and separately frozen AuditEvent preparation; not complete operational audit consumption or new DL5 permission."
+    },
+    {
+      "decision": "M103-TRACE",
+      "kind": "Belge",
+      "state": "not_dispatched_in_this_batch",
+      "limit": "Previously accepted M103 preparation policy retained; no new detailed source map or operational owner decision supplied by this batch."
+    },
+    {
+      "decision": "M103-RETENTION",
+      "kind": "Belge",
+      "state": "not_dispatched_in_this_batch",
+      "limit": "Previously accepted M103 preparation policy retained; no new detailed source map or operational owner decision supplied by this batch."
+    }
+  ]
+}
