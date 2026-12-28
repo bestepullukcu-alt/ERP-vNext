@@ -257,7 +257,7 @@
     <value>You prepared this list: a second person must decide on it.</value>
   </data>
   <data name="Rule.price_list_seller_invalid" xml:space="preserve">
-    <value>The owner of the list must be an active distributor or depot account whose distributor can be found. If the list is still in review, return it to draft.</value>
+    <value>The owner of the list must be a distributor or depot account whose distributor can be found. If the list is still in review, return it to draft.</value>
   </data>
   <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
     <value>The account of the distributor or depot has no valid country. Enter the country on the account card, then create the list.</value>

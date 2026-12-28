@@ -257,7 +257,7 @@
     <value>Usted preparó esta lista: debe decidir otra persona.</value>
   </data>
   <data name="Rule.price_list_seller_invalid" xml:space="preserve">
-    <value>El titular de la lista debe ser una cuenta activa de distribuidor o depósito cuyo distribuidor se pueda encontrar. Si la lista sigue en aprobación, devuélvala a borrador.</value>
+    <value>El titular de la lista debe ser una cuenta de distribuidor o depósito cuyo distribuidor se pueda encontrar. Si la lista sigue en aprobación, devuélvala a borrador.</value>
   </data>
   <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
     <value>La cuenta del distribuidor o depósito no tiene un país válido. Indique el país en la ficha de la cuenta y después cree la lista.</value>

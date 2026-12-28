@@ -4,6 +4,7 @@ using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Features.Commercial.Pricing;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PriceLists;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PriceLists.Commands;
+using Diten.CrmService.Application.Features.Commercial.Sellers;
 using Diten.CrmService.Application.Features.ContentComposition.Claims;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Entities.Commercial;
@@ -130,6 +131,40 @@ public sealed class PriceListSellerApprovalTests(PricingMongo mongo) : IDisposab
         await ReturnedToDraft(refused, PricingErrors.PriceListOverlap);
     }
 
+    /// <summary>Another write first takes one of the two attempts; then the unique index refuses: the list is still answered.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task AC40_a_version_conflict_before_the_index_refuses_does_not_leave_the_list_in_review(bool byEvent)
+    {
+        var (refused, winner) = await TwoAtOnce(_w.Today.AddDays(5));
+        var publishTheOther = _w.Lists.BeforeReplace!;
+        var conflicts = 0;
+        _w.Lists.BeforeReplace = async list =>
+        {
+            if (list.Id == refused && list.Status == PriceListStatuses.Published && conflicts++ == 0)
+            {
+                await _w.Lists.Touch(refused);
+                return false;
+            }
+
+            return await publishTheOther(list);
+        };
+
+        if (byEvent)
+        {
+            Assert.Equal(ClaimReviewApplyResult.Applied, await _w.ApproveByEvent(refused));
+        }
+        else
+        {
+            Assert.Equal((PricingErrors.PriceListOverlap, 409), Answer(await _w.Decide(refused)));
+        }
+
+        Assert.Equal(2, conflicts);
+        await ReturnedToDraft(refused, PricingErrors.PriceListOverlap);
+        Assert.Equal(PriceListStatuses.Published, (await _w.Stored(winner)).Status);
+    }
+
     // ── whoever touched a price never decides ──────────────────────────────────────────────────────────────
 
     [Theory]
@@ -153,6 +188,88 @@ public sealed class PriceListSellerApprovalTests(PricingMongo mongo) : IDisposab
 
         Ok(await _w.Submit(draft.Id));
         Assert.Equal(PriceListStatuses.Published, Ok(await _w.Decide(draft.Id)).Status);
+    }
+
+    /// <summary>The people stay on the list when it comes back to draft: returned by the approver, or refused when the approval is
+    /// applied. Sent again unchanged, the one who changed a price still cannot decide.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task AC13_somebody_who_changed_a_price_cannot_decide_after_the_list_came_back_either(bool returned)
+    {
+        var draft = await _w.Draft(await _w.Account(), _w.Today.AddDays(5));
+        var tut = (await _w.StoredItems(draft.Id)).Single(i => i.SkuCode == "LS-TUT");
+        Ok(await _w.P.Send(new UpdatePriceListCommand(draft.Id, Edit([Item("TUT", 90m, tut.Id)])), Second));
+        Ok(await _w.P.Send(new UpdatePriceListCommand(draft.Id, Edit(name: "Last word")), PricingWorld.Marketing));
+        Ok(await _w.Submit(draft.Id));
+        if (returned)
+        {
+            Assert.Equal(PriceListStatuses.Draft, Ok(await _w.Decide(draft.Id, "return")).Status);
+        }
+        else
+        {
+            await ChangeItems(draft.Id, "changed");
+            await _w.ApproveByEvent(draft.Id);
+            await ReturnedToDraft(draft.Id, PricingErrors.PriceListItemsChanged);
+        }
+
+        var callsBefore = _w.P.Decisions.Calls.Count;
+        Ok(await _w.Submit(draft.Id));
+
+        Assert.Equal((PricingErrors.PriceListSod, 403), Answer(await _w.Decide(draft.Id, actor: Second)));
+        await StillInReview(draft.Id, callsBefore);
+        Assert.Equal(ClaimReviewApplyResult.Applied, await _w.ApproveByEvent(draft.Id, Second));
+        await ReturnedToDraft(draft.Id, PricingErrors.PriceListSod);
+    }
+
+    private Task Legacy(Guid id, UpdateDefinition<PriceList>? more = null)
+    {
+        var strip = Builders<PriceList>.Update.Unset(l => l.ContributorIds);
+        return mongo.Db.GetCollection<PriceList>("commercial_price_lists")
+            .UpdateOneAsync(l => l.Id == id, more is null ? strip : Builders<PriceList>.Update.Combine(strip, more));
+    }
+
+    /// <summary>A draft from before the field existed: the next save would overwrite its last editor, so that person is kept.</summary>
+    [Theory]
+    [InlineData("form")]
+    [InlineData("add")]
+    [InlineData("change")]
+    [InlineData("remove")]
+    public async Task AC13_the_last_editor_of_an_earlier_draft_is_kept_by_the_next_save(string save)
+    {
+        var draft = await _w.Draft(await _w.Account(), _w.Today.AddDays(5));
+        var tut = (await _w.StoredItems(draft.Id)).Single(i => i.SkuCode == "LS-TUT");
+        Ok(await _w.P.Send(new UpdatePriceListCommand(draft.Id, Edit([Item("TUT", 90m, tut.Id)])), Second));
+        await Legacy(draft.Id);
+        Assert.Null((await _w.Stored(draft.Id)).ContributorIds);
+
+        Ok(await _w.P.Send(new UpdatePriceListCommand(draft.Id, save switch
+        {
+            "add" => Edit([Item("URO", 5m)]),
+            "change" => Edit([Item("TUT", 80m, tut.Id)]),
+            "remove" => Edit(remove: [tut.Id]),
+            _ => Edit(name: "Renamed")
+        }), PricingWorld.Marketing));
+
+        Assert.Equal([Second, PricingWorld.Marketing], (await _w.Stored(draft.Id)).ContributorIds);
+        Ok(await _w.Submit(draft.Id));
+        Assert.Equal((PricingErrors.PriceListSod, 403), Answer(await _w.Decide(draft.Id, actor: Second)));
+        await StillInReview(draft.Id);
+    }
+
+    [Theory]
+    [InlineData(null, PricingWorld.Marketing, new[] { PricingWorld.Marketing, Second })]                    // never edited: its author
+    [InlineData(" ", PricingWorld.Marketing, new[] { PricingWorld.Marketing, Second })]
+    [InlineData(null, null, new[] { Second })]
+    [InlineData("script:mod0156-fu04-distributor-recompute", PricingWorld.Marketing, new[] { Second })]    // a script is not a person
+    public async Task AC13_an_earlier_draft_without_a_last_editor_keeps_its_author_and_never_a_script(string? updatedBy, string? createdBy, string[] expected)
+    {
+        var draft = await _w.Draft(await _w.Account(), _w.Today.AddDays(5));
+        await Legacy(draft.Id, Builders<PriceList>.Update.Set(l => l.UpdatedBy, updatedBy).Set(l => l.CreatedBy, createdBy));
+
+        Ok(await _w.P.Send(new UpdatePriceListCommand(draft.Id, Edit(name: "Renamed")), Second));
+
+        Assert.Equal(expected, (await _w.Stored(draft.Id)).ContributorIds);
     }
 
     [Fact]
@@ -296,6 +413,39 @@ public sealed class PriceListSellerApprovalTests(PricingMongo mongo) : IDisposab
         Assert.Equal((Reason(gone), 409), Answer(await _w.Decide(list.Id)));
 
         await ReturnedToDraft(list.Id, Reason(gone));
+    }
+
+    /// <summary>The depot starts to sell in its own name while its list is in review: its parent is emptied, or it is linked as a
+    /// sub-distributor. It is another distributor than the one the list was sent for.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task AC39_a_depot_that_became_its_own_distributor_stops_the_approval_on_every_way(bool parentEmptied)
+    {
+        async Task<(Guid List, Func<Task> Change)> Sent()
+        {
+            var distributor = await _w.Account();
+            var depot = await _w.Account("wholesaler", distributor);
+            var list = await _w.InReview(depot, _w.Today.AddDays(5));
+            Assert.Equal(distributor, list.DistributorAccountId);
+            return (list.Id, async () =>
+            {
+                await (parentEmptied ? _w.MoveTo(depot, null) : _w.Link(depot, distributor));
+                Assert.Equal(depot, (await _w.P.Get<SellerResolver>().ResolveAsync(Tenant, depot, default)).DistributorAccountId);
+            });
+        }
+
+        var first = await Sent();
+        await first.Change();
+        Assert.Equal((PricingErrors.PriceListSellerChanged, 409), Answer(await _w.Decide(first.List)));
+        await StillInReview(first.List);
+        Assert.Equal(ClaimReviewApplyResult.Applied, await _w.ApproveByEvent(first.List));
+        await ReturnedToDraft(first.List, PricingErrors.PriceListSellerChanged);
+
+        var second = await Sent();
+        _w.P.Decisions.OnDecide = second.Change;
+        Assert.Equal((PricingErrors.PriceListSellerChanged, 409), Answer(await _w.Decide(second.List)));
+        await ReturnedToDraft(second.List, PricingErrors.PriceListSellerChanged);
     }
 
     [Fact]
@@ -499,12 +649,15 @@ public sealed class PriceListSellerApprovalTests(PricingMongo mongo) : IDisposab
     }
 
     [Theory]
-    [InlineData("added")]
-    [InlineData("changed")]
-    [InlineData("removed")]
-    public async Task AC42_a_changed_item_stops_the_approval_on_every_way(string change)
+    [InlineData("added", true)]
+    [InlineData("changed", true)]
+    [InlineData("removed", true)]
+    [InlineData("added", false)]
+    [InlineData("changed", false)]
+    [InlineData("removed", false)]
+    public async Task AC42_a_changed_item_stops_the_approval_on_every_way(string change, bool ofDistributor)
     {
-        var distributor = await _w.Account();
+        Guid? distributor = ofDistributor ? await _w.Account() : null;      // our company's list is judged the same way
         var first = await _w.InReview(distributor, _w.Today.AddDays(5));
         await ChangeItems(first.Id, change);
         Assert.Equal((PricingErrors.PriceListItemsChanged, 409), Answer(await _w.Decide(first.Id)));

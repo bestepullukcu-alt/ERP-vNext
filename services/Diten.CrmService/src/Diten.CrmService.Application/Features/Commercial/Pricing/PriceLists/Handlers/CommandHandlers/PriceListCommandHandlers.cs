@@ -276,7 +276,7 @@ public sealed class UpdatePriceListHandler : IRequestHandler<UpdatePriceListComm
         if (changes.Count > 0 || !batch.IsEmpty)
         {
             // the person first, on the draft as it was read; when this write is refused no item is touched
-            list.AddContributor(actor);
+            list.AddEditor(actor);
             list.DistributorAccountId = distributorId;
             list.Name = name;
             list.Currency = currency;

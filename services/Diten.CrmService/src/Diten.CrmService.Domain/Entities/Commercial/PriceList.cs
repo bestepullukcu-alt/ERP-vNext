@@ -82,6 +82,22 @@ public sealed class PriceList : EntityBase, IWorkflowApprovable
         => TenantId == other.TenantId && LegalEntityId == other.LegalEntityId && SellerAccountId == other.SellerAccountId
            && (SellerAccountId is null ? CountryCode == other.CountryCode : DistributorAccountId == other.DistributorAccountId);
 
+    /// <summary>Records the person who saves an existing draft. A draft from before the field existed first gets its last editor
+    /// (else its author), whom this save would otherwise erase; a script is not a person. Call before UpdatedBy is set.</summary>
+    public void AddEditor(string? userId)
+    {
+        if (ContributorIds is null)
+        {
+            var last = string.IsNullOrWhiteSpace(UpdatedBy) ? CreatedBy : UpdatedBy;
+            if (last?.TrimStart().StartsWith("script:", StringComparison.OrdinalIgnoreCase) != true)
+            {
+                AddContributor(last);
+            }
+        }
+
+        AddContributor(userId);
+    }
+
     /// <summary>Records a person who touched the prices (once).</summary>
     public void AddContributor(string? userId)
     {

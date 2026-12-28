@@ -327,6 +327,29 @@ public sealed class PriceListSellerTests(PricingMongo mongo) : IDisposable
         Assert.Equal([main, main, main, main], new[] { await Seller(expired), await Seller(future), await Seller(ended), await Seller(main) });
     }
 
+    /// <summary>The link stops the climb of the sub-distributor only: the main distributor it names goes on to its own parent.</summary>
+    [Fact]
+    public async Task AC32_the_main_distributor_of_a_link_still_climbs_to_its_own_parent()
+    {
+        var top = await _w.Account();
+        var main = await _w.Account(parent: top);
+        var sub = await _w.Account(parent: main);
+        await _w.Link(sub, main);
+        var depotOfMain = await _w.Account("wholesaler", main);
+        var depotOfSub = await _w.Account("wholesaler", sub);
+        Guid[] asked = [main, sub, depotOfMain, depotOfSub];
+        Guid?[] expected = [top, sub, top, sub];
+
+        foreach (var (account, seller) in asked.Zip(expected))
+        {
+            Assert.Equal(seller, await Seller(account));
+        }
+
+        var many = (await _w.P.Get<SellerResolver>().ResolveManyAsync(Tenant, asked, default))!;
+        Assert.Equal(expected, asked.Select(a => many[a].DistributorAccountId));
+        Assert.Equal((top, sub), ((await _w.Draft(main, _w.Today.AddDays(5))).DistributorAccountId, (await _w.Draft(sub, _w.Today.AddDays(5))).DistributorAccountId));
+    }
+
     [Fact]
     public async Task AC32_accounts_that_cannot_be_read_are_503_and_nothing_is_written()
     {

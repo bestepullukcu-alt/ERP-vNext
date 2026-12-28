@@ -257,7 +257,7 @@
     <value>Bu listeyi siz hazırladınız: kararı ikinci bir kişi vermeli.</value>
   </data>
   <data name="Rule.price_list_seller_invalid" xml:space="preserve">
-    <value>Liste sahibi, distribütörü bulunabilen etkin bir distribütör ya da depo hesabı olmalıdır. Liste hâlâ onaydaysa taslağa iade edin.</value>
+    <value>Liste sahibi, distribütörü bulunabilen bir distribütör ya da depo hesabı olmalıdır. Liste hâlâ onaydaysa taslağa iade edin.</value>
   </data>
   <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
     <value>Distribütör ya da depo hesabının geçerli bir ülkesi yok. Ülkeyi hesap kartına girin, sonra listeyi oluşturun.</value>

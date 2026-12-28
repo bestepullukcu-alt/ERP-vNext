@@ -257,7 +257,7 @@
     <value>Vous avez préparé cette liste : une autre personne doit statuer.</value>
   </data>
   <data name="Rule.price_list_seller_invalid" xml:space="preserve">
-    <value>Le titulaire de la liste doit être un compte distributeur ou dépôt actif dont le distributeur est identifiable. Si la liste est encore en approbation, renvoyez-la en brouillon.</value>
+    <value>Le titulaire de la liste doit être un compte distributeur ou dépôt dont le distributeur est identifiable. Si la liste est encore en approbation, renvoyez-la en brouillon.</value>
   </data>
   <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
     <value>Le compte du distributeur ou du dépôt n'a pas de pays valide. Saisissez le pays sur la fiche du compte, puis créez la liste.</value>
