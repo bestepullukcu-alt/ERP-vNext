@@ -216,4 +216,11 @@ public sealed class TimeEntryController : CustomBaseController
     public async Task<IActionResult> SetLegalEntityTimerSwitch(
         Guid legalEntityId, [FromBody] SetLegalEntityTimerSwitchRequest request, CancellationToken ct)
         => CreateActionResultInstance(await _mediator.Send(new SetLegalEntityTimerSwitchCommand(legalEntityId, request, CorrelationId), ct));
+
+    /// <summary>DL-11 — the company's time zone, by its own command: the timer switch is not touched.</summary>
+    [HttpPut("settings/legal-entities/{legalEntityId:guid}/time-zone")]
+    [HasPermission(TimeEntryPermissions.SettingsManage)]
+    public async Task<IActionResult> SetLegalEntityTimeZone(
+        Guid legalEntityId, [FromBody] SetLegalEntityTimeZoneRequest request, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new SetLegalEntityTimeZoneCommand(legalEntityId, request, CorrelationId), ct));
 }
