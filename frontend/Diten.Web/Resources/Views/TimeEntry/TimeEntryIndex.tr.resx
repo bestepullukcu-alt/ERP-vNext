@@ -190,6 +190,7 @@
   <data name="ErrReopenOwnWeek" xml:space="preserve"><value>Kendi haftanızı yeniden açamazsınız.</value></data>
   <data name="ErrPersonNotFound" xml:space="preserve"><value>Bu kişi bulunamadı.</value></data>
   <data name="ErrTimerSwitchConcurrencyConflict" xml:space="preserve"><value>Sayaç ayarı bu arada değişti. Sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="ErrTimeZoneInvalid" xml:space="preserve"><value>Bu saat dilimi tanınmıyor. Listeden birini seçin.</value></data>
   <data name="ErrApprovalNotFound" xml:space="preserve"><value>Bu onay bulunamadı.</value></data>
   <data name="ErrCategoryNotFound" xml:space="preserve"><value>Bu kategori bulunamadı.</value></data>
   <data name="ErrCategoryCodeInvalid" xml:space="preserve"><value>Kategori kodu geçerli değil.</value></data>

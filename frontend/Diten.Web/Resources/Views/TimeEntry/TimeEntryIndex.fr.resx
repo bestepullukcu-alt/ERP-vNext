@@ -190,6 +190,7 @@
   <data name="ErrReopenOwnWeek" xml:space="preserve"><value>Vous ne pouvez pas rouvrir votre propre semaine.</value></data>
   <data name="ErrPersonNotFound" xml:space="preserve"><value>Cette personne est introuvable.</value></data>
   <data name="ErrTimerSwitchConcurrencyConflict" xml:space="preserve"><value>Le réglage du chronomètre a changé entre-temps. Rechargez et réessayez.</value></data>
+  <data name="ErrTimeZoneInvalid" xml:space="preserve"><value>Ce fuseau horaire n’est pas reconnu. Choisissez-en un dans la liste.</value></data>
   <data name="ErrApprovalNotFound" xml:space="preserve"><value>Cette approbation est introuvable.</value></data>
   <data name="ErrCategoryNotFound" xml:space="preserve"><value>Cette catégorie est introuvable.</value></data>
   <data name="ErrCategoryCodeInvalid" xml:space="preserve"><value>Le code de catégorie n’est pas valide.</value></data>

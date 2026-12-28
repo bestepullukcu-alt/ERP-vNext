@@ -190,6 +190,7 @@
   <data name="ErrReopenOwnWeek" xml:space="preserve"><value>You cannot reopen your own week.</value></data>
   <data name="ErrPersonNotFound" xml:space="preserve"><value>That person was not found.</value></data>
   <data name="ErrTimerSwitchConcurrencyConflict" xml:space="preserve"><value>The timer setting changed meanwhile. Reload and try again.</value></data>
+  <data name="ErrTimeZoneInvalid" xml:space="preserve"><value>That time zone is not recognised. Choose one from the list.</value></data>
   <data name="ErrApprovalNotFound" xml:space="preserve"><value>That approval was not found.</value></data>
   <data name="ErrCategoryNotFound" xml:space="preserve"><value>That category was not found.</value></data>
   <data name="ErrCategoryCodeInvalid" xml:space="preserve"><value>The category code is not valid.</value></data>
