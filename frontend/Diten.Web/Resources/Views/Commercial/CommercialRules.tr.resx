@@ -236,13 +236,13 @@
     <value>Ürün kullanımdan kalktı, kullanılamaz.</value>
   </data>
   <data name="Rule.price_list_overlap" xml:space="preserve">
-    <value>Bu şirket ve ülkenin yayımlanmış başka bir listesi aynı gün başlıyor.</value>
+    <value>Aynı liste sahibinin yayımlanmış başka bir listesi aynı gün başlıyor. Liste hâlâ onaydaysa taslağa iade edin.</value>
   </data>
   <data name="Rule.price_list_not_editable" xml:space="preserve">
     <value>Yalnız taslak liste değiştirilebilir; yayımlanmış listeye yeni sürüm açılır.</value>
   </data>
   <data name="Rule.price_list_item_invalid" xml:space="preserve">
-    <value>Kalemi kontrol edin: ürün, en az bir fiyat (0 ya da üstü, en çok 4 ondalık) ve KDV 0–100.</value>
+    <value>Kalemi kontrol edin: bir ürün, en az bir fiyat (0 ya da üstü, distribütör ve depo listesinde 0'dan büyük, en çok 4 ondalık) ve %0–100 KDV.</value>
   </data>
   <data name="Rule.price_list_item_duplicate" xml:space="preserve">
     <value>Bu ürün listede zaten var.</value>
@@ -255,6 +255,21 @@
   </data>
   <data name="Rule.price_list_sod" xml:space="preserve">
     <value>Bu listeyi siz hazırladınız: kararı ikinci bir kişi vermeli.</value>
+  </data>
+  <data name="Rule.price_list_seller_invalid" xml:space="preserve">
+    <value>Liste sahibi, distribütörü bulunabilen etkin bir distribütör ya da depo hesabı olmalıdır. Liste hâlâ onaydaysa taslağa iade edin.</value>
+  </data>
+  <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
+    <value>Distribütör ya da depo hesabının geçerli bir ülkesi yok. Ülkeyi hesap kartına girin, sonra listeyi oluşturun.</value>
+  </data>
+  <data name="Rule.price_list_seller_changed" xml:space="preserve">
+    <value>Liste kaydedildikten sonra bu hesabın distribütörü değişti. Taslağı yeniden kaydedin. Liste hâlâ onaydaysa taslağa iade edin.</value>
+  </data>
+  <data name="Rule.price_list_items_changed" xml:space="preserve">
+    <value>Liste onaya gönderildikten sonra kalemler değişti. Kalemleri kontrol edip listeyi yeniden gönderin. Liste hâlâ onaydaysa taslağa iade edin.</value>
+  </data>
+  <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
+    <value>Hesap bilgileri şu anda okunamıyor. Hiçbir şey değiştirilmedi; biraz sonra yeniden deneyin.</value>
   </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>Dosya okunamadı. Adı verilen sütunlarla en çok 5 MB xlsx ya da csv kullanın.</value>

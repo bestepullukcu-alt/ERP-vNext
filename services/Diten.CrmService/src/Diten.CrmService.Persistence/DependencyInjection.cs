@@ -1470,7 +1470,17 @@ public static class DependencyInjection
             map.GetMemberMap(l => l.SourceImportId).SetSerializer(nullableStringGuid);
             map.GetMemberMap(l => l.ValidFrom).SetSerializer(dateOnlyString);
             map.GetMemberMap(l => l.ValidTo).SetSerializer(pricingDate);
+            // MOD-0156-FU04 — the owner members are written only when set: the maps are strict, so an older service version
+            // could not read a document that carries them (§4.5); the two Guids are strings like every other one.
+            map.GetMemberMap(l => l.SellerAccountId).SetSerializer(nullableStringGuid).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.SellerAccountName).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.SellerAccountCode).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.DistributorAccountId).SetSerializer(nullableStringGuid).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.EntryOrigin).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.ContributorIds).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.SubmittedItems).SetIgnoreIfNull(true);
         });
+        Map<Domain.Entities.Commercial.PriceListSubmittedItems>(_ => { });
         Map<Domain.Entities.Commercial.PriceListItem>(map =>
         {
             map.GetMemberMap(i => i.PriceListId).SetSerializer(stringGuid);
@@ -2403,6 +2413,23 @@ public static class DependencyInjection
                 Builders<Domain.Entities.Commercial.PriceList>.IndexKeys.Ascending(l => l.TenantId).Ascending(l => l.LegalEntityId)
                     .Ascending(l => l.CountryCode).Ascending(l => l.Status).Ascending(l => l.ValidFrom),
                 new CreateIndexOptions { Name = "ix_commercial_price_lists_tenant_le_country_status_from" }));
+            // MOD-0156-FU04 §4.6 - an account's lists are read by their owner; one distributor publishes one list per owner and first
+            // day (two approvals at the same moment: only the index stops the second). Our company's lists are outside the index.
+            priceLists.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PriceList>(
+                Builders<Domain.Entities.Commercial.PriceList>.IndexKeys.Ascending(l => l.TenantId).Ascending(l => l.LegalEntityId)
+                    .Ascending(l => l.SellerAccountId).Ascending(l => l.Status).Ascending(l => l.ValidFrom),
+                new CreateIndexOptions { Name = "ix_commercial_price_lists_tenant_le_seller_status_from" }));
+            priceLists.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PriceList>(
+                Builders<Domain.Entities.Commercial.PriceList>.IndexKeys.Ascending(l => l.TenantId).Ascending(l => l.LegalEntityId)
+                    .Ascending(l => l.SellerAccountId).Ascending(l => l.DistributorAccountId).Ascending(l => l.ValidFrom),
+                new CreateIndexOptions<Domain.Entities.Commercial.PriceList>
+                {
+                    Name = "ux_commercial_price_lists_tenant_le_seller_distributor_from_published",
+                    Unique = true,
+                    PartialFilterExpression = Builders<Domain.Entities.Commercial.PriceList>.Filter.Type(l => l.SellerAccountId, BsonType.String)
+                                              & Builders<Domain.Entities.Commercial.PriceList>.Filter.Eq(l => l.Status, Domain.Entities.Commercial.PriceListStatuses.Published)
+                                              & Builders<Domain.Entities.Commercial.PriceList>.Filter.Eq(l => l.IsDeleted, false)
+                }));
             var priceListItems = database.GetCollection<Domain.Entities.Commercial.PriceListItem>(Repositories.Commercial.PriceListItemRepository.CollectionName);
             priceListItems.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PriceListItem>(
                 Builders<Domain.Entities.Commercial.PriceListItem>.IndexKeys.Ascending(i => i.TenantId).Ascending(i => i.PriceListId).Ascending(i => i.SkuId),

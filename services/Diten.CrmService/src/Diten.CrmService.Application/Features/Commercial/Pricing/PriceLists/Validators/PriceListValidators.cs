@@ -49,7 +49,7 @@ public static class PriceListValidator
 /// <summary>
 /// EK-1 — ONE check for an item, whether typed by hand or imported (the import uses it row by row): at least one tier,
 /// every tier ≥ 0 with at most four decimals, VAT 0–100. The SKU checks (exists, not Retired, unique in the list) are the
-/// handler's, against MDM and the list — also shared.
+/// handler's, against MDM and the list — also shared. MOD-0156-FU04 §4.2: a price on an account's list is also above zero.
 /// </summary>
 public static class PriceListItemValidator
 {
@@ -75,4 +75,8 @@ public static class PriceListItemValidator
 
         return null;
     }
+
+    /// <summary>MOD-0156-FU04 §4.2 — every price written on a distributor's or depot's list is above zero.</summary>
+    public static string? CheckSellerPrices(decimal? depot, decimal? pharmacist, decimal? publicPrice)
+        => new[] { depot, pharmacist, publicPrice }.Any(p => p is <= 0m) ? "A price on a distributor or depot list must be above zero." : null;
 }

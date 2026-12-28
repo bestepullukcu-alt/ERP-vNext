@@ -236,13 +236,13 @@
     <value>Le produit est retiré et ne peut pas être utilisé.</value>
   </data>
   <data name="Rule.price_list_overlap" xml:space="preserve">
-    <value>Une autre liste publiée de cette société et de ce pays commence le même jour.</value>
+    <value>Une autre liste publiée du même titulaire commence le même jour. Si la liste est encore en approbation, renvoyez-la en brouillon.</value>
   </data>
   <data name="Rule.price_list_not_editable" xml:space="preserve">
     <value>Seule une liste brouillon peut être modifiée ; une liste publiée reçoit une nouvelle version.</value>
   </data>
   <data name="Rule.price_list_item_invalid" xml:space="preserve">
-    <value>Vérifiez l'article : un produit, au moins un prix (0 ou plus, 4 décimales au plus) et une TVA de 0 à 100.</value>
+    <value>Vérifiez l'article : un produit, au moins un prix (0 ou plus, supérieur à 0 sur une liste de distributeur ou de dépôt, 4 décimales au plus) et une TVA de 0 à 100.</value>
   </data>
   <data name="Rule.price_list_item_duplicate" xml:space="preserve">
     <value>Ce produit figure déjà dans la liste.</value>
@@ -255,6 +255,21 @@
   </data>
   <data name="Rule.price_list_sod" xml:space="preserve">
     <value>Vous avez préparé cette liste : une autre personne doit statuer.</value>
+  </data>
+  <data name="Rule.price_list_seller_invalid" xml:space="preserve">
+    <value>Le titulaire de la liste doit être un compte distributeur ou dépôt actif dont le distributeur est identifiable. Si la liste est encore en approbation, renvoyez-la en brouillon.</value>
+  </data>
+  <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
+    <value>Le compte du distributeur ou du dépôt n'a pas de pays valide. Saisissez le pays sur la fiche du compte, puis créez la liste.</value>
+  </data>
+  <data name="Rule.price_list_seller_changed" xml:space="preserve">
+    <value>Le distributeur de ce compte a changé depuis l'enregistrement de la liste. Enregistrez à nouveau le brouillon. Si la liste est encore en approbation, renvoyez-la en brouillon.</value>
+  </data>
+  <data name="Rule.price_list_items_changed" xml:space="preserve">
+    <value>Les articles ont changé après l'envoi de la liste en approbation. Vérifiez-les et renvoyez la liste. Si la liste est encore en approbation, remettez-la en brouillon.</value>
+  </data>
+  <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
+    <value>Les données des comptes sont illisibles pour le moment. Rien n'a été modifié ; réessayez dans un instant.</value>
   </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>Le fichier n'a pas pu être lu. Utilisez un xlsx ou csv de 5 Mo au plus avec les colonnes indiquées.</value>

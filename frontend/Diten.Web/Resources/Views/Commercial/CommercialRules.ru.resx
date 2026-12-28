@@ -236,13 +236,13 @@
     <value>Препарат выведен из оборота и не может использоваться.</value>
   </data>
   <data name="Rule.price_list_overlap" xml:space="preserve">
-    <value>Другой опубликованный прайс-лист этой компании и страны начинается в тот же день.</value>
+    <value>Другой опубликованный прайс-лист того же владельца начинается в тот же день. Если прайс-лист ещё на согласовании, верните его в черновик.</value>
   </data>
   <data name="Rule.price_list_not_editable" xml:space="preserve">
     <value>Изменить можно только черновик; для опубликованного создаётся новая версия.</value>
   </data>
   <data name="Rule.price_list_item_invalid" xml:space="preserve">
-    <value>Проверьте позицию: препарат, хотя бы одна цена (от 0, не более 4 знаков) и НДС 0–100.</value>
+    <value>Проверьте позицию: продукт, хотя бы одна цена (0 или больше, в прайс-листе дистрибьютора или склада больше 0, не более 4 знаков после запятой) и НДС 0–100.</value>
   </data>
   <data name="Rule.price_list_item_duplicate" xml:space="preserve">
     <value>Этот препарат уже есть в прайс-листе.</value>
@@ -255,6 +255,21 @@
   </data>
   <data name="Rule.price_list_sod" xml:space="preserve">
     <value>Вы подготовили этот прайс-лист: решение должен принять другой человек.</value>
+  </data>
+  <data name="Rule.price_list_seller_invalid" xml:space="preserve">
+    <value>Владельцем прайс-листа должен быть действующий контрагент — дистрибьютор или склад, для которого можно определить дистрибьютора. Если прайс-лист ещё на согласовании, верните его в черновик.</value>
+  </data>
+  <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
+    <value>У контрагента (дистрибьютора или склада) не указана действительная страна. Укажите страну в карточке контрагента, затем создайте прайс-лист.</value>
+  </data>
+  <data name="Rule.price_list_seller_changed" xml:space="preserve">
+    <value>После сохранения прайс-листа дистрибьютор этого контрагента изменился. Сохраните черновик ещё раз. Если прайс-лист ещё на согласовании, верните его в черновик.</value>
+  </data>
+  <data name="Rule.price_list_items_changed" xml:space="preserve">
+    <value>Позиции изменились после отправки прайс-листа на согласование. Проверьте их и отправьте прайс-лист снова. Если прайс-лист ещё на согласовании, верните его в черновик.</value>
+  </data>
+  <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
+    <value>Данные контрагентов сейчас недоступны. Ничего не изменено; повторите попытку чуть позже.</value>
   </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>Файл не прочитан. Используйте xlsx или csv до 5 МБ с указанными столбцами.</value>
