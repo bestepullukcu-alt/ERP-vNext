@@ -6,6 +6,9 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
+- **Karar:** Sonraki canlı GitHub gözlemi, PR #611'in 28 Aralık **12:26:23 UTC'de MERGED** olduğunu doğruladı (gözlem12:29:53UTC, APPROVED,40/40 yeşil, aynı uzak `23268afc7`). CT birleştirmedi. PR #611'e bağlı koşullu yayın beklemesi gerçekleşmiştir; önceki12:14 OPEN/hold kayıtları tarihlidir. İki readiness notunun yalnız zaman paragrafları ayrı ajana düzelttirildi; F-1 ORTA kapandı, bağımsız delta incelemesi UYGUN/açık0 ve Root benimsedi. Kod0/belge2 zaman güncellemesi. Yeni hazırlıklar yereldedir; bu tur push/yeniPR/merge yoktur. Mevcut ayrı izinler yeniden tanımlanmaz; PR onayı exact paket HIGH/normal kapı/kod GO veya operasyon izni değildir. Kaynak `docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGE-FOLLOWUP.json`.
+
+
 - **Belge:** MOD-0231/MOD-0232 mevcut dispatch hazırlık notları iki ayrı teknik yazarla güncellendi. E25/E26 brief/karar/DoR kopyalarının PR #611 başında gerçekten bulunduğu doğrulandı; eski dış-kopya ve PR #568 bekleme ifadeleri tarihlendi. İlk 0231 producer-only tek yeni test dosyası/sıfır ürün tipi ve 0232 ilk19/T2 sınırları korunur. Geçmişsiz bağımsız inceleme UYGUN/açık0; Root 100 Git pini kaydı, 12 dış girdi ve 24 bağlantıyı doğrulayıp sonucu benimsedi. Kod0/belge2 güncelleme. Kaynak: `docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/ROOT-INTEGRATION.json`.
 
 - **Karar:** Kullanıcı önceki PR #611 raporunu Beste'ye ilettiğini bildirdi; bu bildirim alınmış HIGH onayı değildir. 28 Aralık 12:14 UTC ölçümü: PR #611, uzak `23268afc7`, OPEN/Ready, 40/40 yeşil, REVIEW_REQUIRED. Güncel kullanıcı sınırı PR #611 birleşene kadar push ve merge yoktur; bu tur ikisi de yapılmadı. Yeni hazırlıklar yalnız yerel CT dalında kalır. Exact iki HIGH onayı 23 Aralık belirlemesinden beri bekleniyor (5 gün); DL-5 ve operasyonel/mobil kullanım kapalıdır. Yeni WP/READY/worker/kod GO üretilmedi.
