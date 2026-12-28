@@ -47,7 +47,7 @@ reddedilir. Bir ziyaretin sabitlemesini kaldırmak da reddedilir.
 
 ## Acceptance
 
-Testler üretim işleyicisini çalıştırır (`UpdatePlanningSessionHandler`). Hafta 2026-09-07 (pazartesi), bugün 9 Eylül çarşamba.
+Testler üretim işleyicisini çalıştırır (`UpdatePlanningSessionSelectionHandler`). Hafta 2026-09-07 (pazartesi), bugün 9 Eylül çarşamba.
 
 | # | Ölçüt | Test | Sabotaj |
 |---|---|---|---|
