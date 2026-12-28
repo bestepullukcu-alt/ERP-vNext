@@ -1,9 +1,9 @@
 ---
 status: kayıt — sahip kararları alındı (Beste, 2026-12-08, 2026-12-25 ve 2026-12-26); K-FU10-15 CT uygulamasıdır, sahip kararı değildir; bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-08 (K-FU10-1…10), 2026-12-25 (K-FU10-11…13), 2026-12-26 (K-FU10-14, K-FU10-16, K-FU10-17, K-FU10-18, K-FU10-19)
+decided: 2026-12-08 (K-FU10-1…10), 2026-12-25 (K-FU10-11…13), 2026-12-26 (K-FU10-14, K-FU10-16, K-FU10-17, K-FU10-18, K-FU10-19), 2026-12-28 (K-FU10-20)
 module: MOD-0155
 work_packages: MOD-0155-FU10 (Rep Visit Provenance Gate — temsilci kampanya / oyun kökenini görmez) — taslak paket
-decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur), K-FU10-9…K-FU10-10 (kapalı, üçüncü tur) — 2026-12-08; K-FU10-11…K-FU10-13 (kapalı, dördüncü tur) — 2026-12-25; K-FU10-14 ve K-FU10-16 (kapalı, beşinci tur), K-FU10-17…K-FU10-19 (kapalı, altıncı tur) — 2026-12-26; K-FU10-15 (CT uygulaması, sahip kararı değil) — 2026-12-26
+decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur), K-FU10-9…K-FU10-10 (kapalı, üçüncü tur) — 2026-12-08; K-FU10-11…K-FU10-13 (kapalı, dördüncü tur) — 2026-12-25; K-FU10-14 ve K-FU10-16 (kapalı, beşinci tur), K-FU10-17…K-FU10-19 (kapalı, altıncı tur) — 2026-12-26; K-FU10-20 (kapalı, yedinci tur) — 2026-12-28; K-FU10-15 (CT uygulaması, sahip kararı değil) — 2026-12-26
 ---
 
 # MOD-0155-FU10 — sahip kararları (2026-12-08, 2026-12-25, 2026-12-26)
@@ -94,6 +94,12 @@ Bu uygulamadan doğan üç soruyu sahip aynı gün yanıtladı (altıncı tur).
 | K-FU10-17 | «Yeni dönem listesi, mobil ziyaret kuralları paketini (FU09) beklemeden canlıya çıksın mı?» | «evet, Cihan 10 Ocak'a hazırlanıyor» | «evet» | DL-3 FU09'u beklemez. K-FU10-7 sırası DL-1 ve DL-2 için aynen sürer. |
 | K-FU10-18 | «Temsilci bugün bütün ülkelerin dönemlerini listede görüyor. Şimdilik böyle kalsın mı?» | «evet, yalnız kendi ülkesini göstermek ayrı bir iş olsun» | «tamam» | Liste daraltılmaz; daraltma ayrı iştir (paket §20). |
 | K-FU10-19 | «Yeni listede ülke bilgisi olmadığı için Ziyaret Planlama'daki ülke alanı kalkıyor, yönetici de dönemleri ülkeye göre süzemez. Kabul mü?» | «evet, dönemin yanında kodu da görünecek» | «tamam» | Ülke alanı kalkar; dönem seçeneği "ad (kod)" yazılır. |
+
+## Yedinci tur — onay / tercih kartı (Beste, 2026-12-28)
+
+| Kimlik | Soru | Öneri | Beste'nin sözü | Karar |
+|---|---|---|---|---|
+| K-FU10-20 | «Temsilcinin geniş bölge yetkisini kaldırınca Müşteri ve Kişi ayrıntısındaki onay / tercih kartı "yetkiniz yok" gösterir. Kartı temsilciden tamamen gizleyelim mi?» | «gizlemek» | «tamam gizleyelim» | Kart, okuma yetkisi olmayan kullanıcıda hiç çizilmez. Ayrı küçük Web işidir (paket §20); `crm.territory.read` temsilci rolünden kalkmadan önce canlıda olur. |
 
 ## Kapının bağlayıcılığı
 
