@@ -18,7 +18,8 @@ namespace Diten.CrmService.Application.Tests.Commercial.PreOrders;
 /// repeated withdrawal of an order the outcome event already took back is answered 200 with its central record (AC-6…AC-8).
 /// The workflow fake answers a repeated start key like MOD-0023 (StartWorkflowInstanceHandler): the same round, open or not;
 /// other candidates under the same key are refused. Addendum 1 (AC-10…AC-14): the next successful submission closes the rounds
-/// earlier ones left open, the compensation outlives the request, and a stale read decides nothing.
+/// earlier ones left open, the compensation outlives the request, and a stale read decides nothing. Addendum 2 (AC-15…AC-17): a
+/// write that threw without moving the order on leaves its round to the next send of that version.
 /// </summary>
 public sealed class PreOrderFu01FixATests : PreOrderTestBase
 {
@@ -397,42 +398,63 @@ public sealed class PreOrderFu01FixATests : PreOrderTestBase
 
     // ── AC-13 (K-2): the compensation does not depend on the request ─────────────────────────────────────────────
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public async Task T1_a_request_cancelled_around_the_write_still_removes_the_link_and_cancels_the_round(bool duringTheWrite)
+    [Fact]
+    public async Task T1_a_request_cancelled_right_after_a_lost_write_still_removes_the_link_and_cancels_the_round()
     {
         var draft = await SignedDraft();
         using var request = new CancellationTokenSource();
-        var aborted = new OperationCanceledException(request.Token);
         W.Orders.BeforeNextReplace = () =>
         {
-            if (!duringTheWrite)
-            {
-                Edit(draft.Id);
-            }
-
+            Edit(draft.Id);
             request.Cancel();
-            if (duringTheWrite)
-            {
-                throw aborted;
-            }
         };
 
-        if (duringTheWrite)
-        {
-            Assert.Same(aborted, await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Submit(draft.Id, request.Token)));
-        }
-        else
-        {
-            Assert.Equal((409, PreOrderErrors.Stale), Refusal(await Submit(draft.Id, request.Token)));
-        }
+        Assert.Equal((409, PreOrderErrors.Stale), Refusal(await Submit(draft.Id, request.Token)));
 
         Assert.Empty(W.Links.Store);
         Assert.False(Assert.Single(W.Workflow.Tasks).IsOpen);
         Assert.Equal(LostReason, Assert.Single(W.Workflow.Cancels).Reason);
         Assert.Empty(Orphans());
         Assert.Equal(PreOrderStatuses.Draft, W.Stored(draft.Id).Status);
+    }
+
+    /// <summary>Addendum 2 (K-4): nothing was stored, so the next send of this version gets this very round back — it stays open.</summary>
+    [Fact]
+    public async Task T7_a_request_cancelled_during_the_write_leaves_the_round_and_the_link_and_is_logged()
+    {
+        var draft = await SignedDraft();
+        using var request = new CancellationTokenSource();
+        var aborted = new OperationCanceledException(request.Token);
+        W.Orders.BeforeNextReplace = () =>
+        {
+            request.Cancel();
+            throw aborted;
+        };
+
+        Assert.Same(aborted, await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Submit(draft.Id, request.Token)));
+
+        AssertRoundLeftAlone(draft, "order_stale");
+        Assert.Single(W.Links.Store);
+    }
+
+    /// <summary>Addendum 2 (K-4): the order moved on without this round, so no later send can get it back — it is cancelled as before.</summary>
+    [Fact]
+    public async Task T8_a_write_that_threw_after_another_change_still_removes_the_link_and_cancels_the_round()
+    {
+        var draft = await SignedDraft();
+        var failure = new TimeoutException("the CRM write failed");
+        W.Orders.BeforeNextReplace = () =>
+        {
+            Edit(draft.Id);
+            throw failure;
+        };
+
+        Assert.Same(failure, await Assert.ThrowsAsync<TimeoutException>(() => Submit(draft.Id)));
+
+        Assert.Empty(W.Links.Store);
+        Assert.False(Assert.Single(W.Workflow.Tasks).IsOpen);
+        Assert.Equal(LostReason, Assert.Single(W.Workflow.Cancels).Reason);
+        Assert.Empty(Orphans());
     }
 
     [Fact]
@@ -552,6 +574,63 @@ public sealed class PreOrderFu01FixATests : PreOrderTestBase
         Assert.Contains("order_stale", Assert.Single(Orphans()));
     }
 
+    // ── AC-15 (K-4): the write threw, the rep sends the unchanged order again ────────────────────────────────────
+
+    [Fact]
+    public async Task E1_an_order_sent_again_unchanged_after_a_write_that_threw_waits_on_the_same_open_round()
+    {
+        var draft = await SignedDraft();
+        W.Orders.BeforeNextReplace = () => throw new TimeoutException("the CRM write failed");
+        await Assert.ThrowsAsync<TimeoutException>(() => Submit(draft.Id));
+        var round = Assert.Single(W.Workflow.Tasks).WorkflowInstanceId;
+        _log.Warnings.Clear();
+
+        var sent = Ok(await Submit(draft.Id));
+
+        Assert.Equal(1, _platform.Replays);
+        Assert.Equal(round, sent.Approval!.WorkflowInstanceId);
+        AssertOneOpenRound(draft.Id, round);
+        Assert.Single(W.Notifier.Events, e => e.Event == "approval-requested");
+    }
+
+    // ── AC-16 (K-4): the twin of a write that threw ──────────────────────────────────────────────────────────────
+
+    [Fact]
+    public async Task E2_a_twin_that_writes_after_the_other_one_threw_keeps_the_shared_round_open()
+    {
+        var draft = await SignedDraft();
+        W.Orders.BeforeNextReplace = () =>                                            // B has started; A throws and compensates; B writes
+        {
+            W.Orders.BeforeNextReplace = () => throw new TimeoutException("the CRM write failed");
+            Assert.ThrowsAsync<TimeoutException>(() => Submit(draft.Id)).GetAwaiter().GetResult();
+            _log.Warnings.Clear();
+        };
+
+        var twin = Ok(await Submit(draft.Id));
+
+        Assert.Equal(1, _platform.Replays);
+        AssertOneOpenRound(draft.Id, twin.Approval!.WorkflowInstanceId!.Value);
+    }
+
+    // ── AC-17 (K-5): the link cannot be written ──────────────────────────────────────────────────────────────────
+
+    [Fact]
+    public async Task E3_a_link_that_cannot_be_written_leaves_the_round_and_is_logged()
+    {
+        var draft = await SignedDraft();
+        var failure = new TimeoutException("the store did not answer");
+        W.Links.NextInsertFails = failure;
+
+        Assert.Same(failure, await Assert.ThrowsAsync<TimeoutException>(() => Submit(draft.Id)));
+
+        AssertRoundLeftAlone(draft, "link_not_written");
+        Assert.Empty(W.Links.Store);
+        var round = Assert.Single(W.Workflow.Tasks).WorkflowInstanceId;
+        _log.Warnings.Clear();
+        Ok(await Submit(draft.Id));
+        AssertOneOpenRound(draft.Id, round);
+    }
+
     // ── helpers ──────────────────────────────────────────────────────────────────────────────────────────────────
 
     private Task<Response<PreOrderDto>> Submit(Guid id, CancellationToken request)
@@ -630,6 +709,18 @@ public sealed class PreOrderFu01FixATests : PreOrderTestBase
         var warning = Assert.Single(Orphans());
         Assert.Contains(orderId.ToString("D"), warning);
         Assert.Contains(W.Workflow.LastInstanceId.ToString("D"), warning);
+    }
+
+    /// <summary>The submission failed and decided nothing: the order is as it was, its round is open, one warning says why.</summary>
+    private void AssertRoundLeftAlone(PreOrderDto before, string result)
+    {
+        Assert.Equal(0, _platform.CancelCalls);
+        Assert.True(Assert.Single(W.Workflow.Tasks).IsOpen);
+        AssertOrphanLogged(before.Id);
+        Assert.EndsWith($"Result={result}", Assert.Single(Orphans()));
+        var stored = W.Stored(before.Id);
+        Assert.Equal((PreOrderStatuses.Draft, before.Version, 0, (Guid?)null),
+            (stored.Status, stored.Version, stored.SubmissionNo, stored.Approval?.WorkflowInstanceId));
     }
 
     private void AssertOneOpenRound(Guid orderId, Guid instanceId)

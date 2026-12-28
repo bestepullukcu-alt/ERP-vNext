@@ -449,7 +449,15 @@ internal sealed class MemoryPreOrderSettingsHistory : CopyingStore<PreOrderSetti
 
 internal sealed class MemoryPreOrderLinks : CopyingStore<PreOrderApprovalLink>, IPreOrderApprovalLinkRepository
 {
-    public Task InsertAsync(PreOrderApprovalLink link, CancellationToken cancellationToken) => Add(link);
+    /// <summary>WP-MOD-0168-FU01-FIX-a — the next insert fails with this (it runs once).</summary>
+    public Exception? NextInsertFails { get; set; }
+
+    public Task InsertAsync(PreOrderApprovalLink link, CancellationToken cancellationToken)
+    {
+        var failure = NextInsertFails;
+        NextInsertFails = null;
+        return failure is null ? Add(link) : Task.FromException(failure);
+    }
 
     public Task<PreOrderApprovalLink?> GetByHashAsync(Guid tenantId, string tokenHash, CancellationToken cancellationToken)
         => Task.FromResult(Live(tenantId).FirstOrDefault(l => l.TokenHash == tokenHash));

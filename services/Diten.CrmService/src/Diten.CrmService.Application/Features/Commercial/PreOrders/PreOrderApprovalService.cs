@@ -119,7 +119,15 @@ public sealed class PreOrderApprovalService
             TenantId = order.TenantId, PreOrderId = order.Id, SubmissionNo = order.SubmissionNo, TokenHash = HashToken(token),
             ApproverUserIds = requirement.ApproverUserIds.ToList(), ExpiresAt = now.AddHours(settings.ApprovalLinkTtlHours), CreatedAt = now
         };
-        await _links.InsertAsync(link, ct);
+        try
+        {
+            await _links.InsertAsync(link, ct);
+        }
+        catch (Exception ex) // K-5: the round stays open — the next send of this version gets it back
+        {
+            LogOrphan(order, instanceId, "link_not_written", ex);
+            throw;
+        }
 
         order.Approval = new PreOrderApproval { WorkflowInstanceId = instanceId, SubmissionNo = order.SubmissionNo };
         var payload = new Dictionary<string, string?> { ["approvers"] = requirement.ApproverUserIds.Count.ToString(), ["resolution"] = requirement.FallbackLevel };
@@ -166,8 +174,9 @@ public sealed class PreOrderApprovalService
     /// WP-MOD-0168-FU01-FIX-a — the submission's order write lost or threw: its link is removed and its round cancelled. The round
     /// is left alone when the stored order carries it (a twin send of the same version won, or the write that threw was stored
     /// after all — then the link stays too) and when the order cannot be read, or reads back no newer than the version the
-    /// write lost against (K-3: a stale read decides nothing). Runs on its own time, not on the request's (K-2). Best effort:
-    /// never throws, the answer of the submission never depends on it.
+    /// write started from: a stale read decides nothing (K-3), and after a write that threw the next send of that version, or a
+    /// twin that has not written yet, gets this very round back (K-4 — the link stays too). Runs on its own time, not on the
+    /// request's (K-2). Best effort: never throws, the answer of the submission never depends on it.
     /// </summary>
     private async Task CompensateAsync(PreOrder order, Guid linkId, Guid instanceId, int expectedVersion, bool writeThrew)
     {
@@ -186,6 +195,11 @@ public sealed class PreOrderApprovalService
                 return null;
             }
 
+            if (stored is not null && stored.Version <= expectedVersion)
+            {
+                return "order_stale";
+            }
+
             if (writeThrew)
             {
                 await RemoveLinkAsync(order, linkId, ct);
@@ -194,11 +208,6 @@ public sealed class PreOrderApprovalService
             if (stored is null)
             {
                 return "order_not_found";
-            }
-
-            if (!writeThrew && stored.Version <= expectedVersion)
-            {
-                return "order_stale";
             }
 
             return await CancelOpenTaskAsync(order, instanceId, await _workflow.GetTasksAsync([instanceId], ct), ct);
@@ -260,9 +269,12 @@ public sealed class PreOrderApprovalService
 
         if (leftOpen is not null)
         {
-            _logger.LogWarning(failure, "pre_order.submit.orphan_round PreOrderId={Id} WorkflowInstanceId={Instance} Result={Result}", order.Id, instanceId, leftOpen);
+            LogOrphan(order, instanceId, leftOpen, failure);
         }
     }
+
+    private void LogOrphan(PreOrder order, Guid instanceId, string result, Exception? failure)
+        => _logger.LogWarning(failure, "pre_order.submit.orphan_round PreOrderId={Id} WorkflowInstanceId={Instance} Result={Result}", order.Id, instanceId, result);
 
     private async Task RemoveLinkAsync(PreOrder order, Guid linkId, CancellationToken ct)
     {
