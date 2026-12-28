@@ -16,7 +16,7 @@ runtime_code_allowed: false
 owner: module-pack-author
 branch: feature/crm/mod-0149-fu03-account-contact-proposals
 started: 2026-12-21
-target: TBD (sahip kararı K-DCR-1'deki istenen tarih 2026-12-22; OD-1/2/3 ve A-6 yönü 2026-12-21 sahip kararıyla kapandı; A-6 2026-12-23'te Work Center sahibinin cevabıyla kapandı; inceleme turu 1 bulguları 2026-12-24'te, tur 2 bulguları 2026-12-25'te, tur 3 ve tur 4 bulguları 2026-12-26'da, tur 5, tur 6 ve tur 7 bulguları 2026-12-28'de işlendi)
+target: TBD (sahip kararı K-DCR-1'deki istenen tarih 2026-12-22; OD-1/2/3 ve A-6 yönü 2026-12-21 sahip kararıyla kapandı; A-6 2026-12-23'te Work Center sahibinin cevabıyla kapandı; inceleme turu 1 bulguları 2026-12-24'te, tur 2 bulguları 2026-12-25'te, tur 3 ve tur 4 bulguları 2026-12-26'da, tur 5…tur 8 bulguları 2026-12-28'de işlendi)
 form_field_count: 7
 risk: "HIGH — (1) yetki: temsilcinin doğrudan yazamadığı ana kayda onaylanan öneri sistem eliyle yazılır; onaylayanın yanlış çözülmesi yetkisiz kişiye karar verdirir; (2) Platform'a yeni okuma (onaylayan zinciri, XMC-001) ve Auth kataloğuna yeni anahtarlar (XMC-001); (3) iş akışı olay yolunda çağıran token'ı yok — ana kayda yazım ve referans doğrulaması bağlamsız çalışmalı; (4) kişisel veri (hekim adı, telefon, e-posta) bekleyen öneride saklanır; (5) mobil sözleşme yeni; (6) MOD-0023 okumaları bugün kiracıdaki her okuyucuya hekim adını ve ret nedenini verir — §3.4.3 okuma kapısı canlıya çıkış koşuludur."
 decision_ids: [K-DCR-1]
@@ -186,7 +186,7 @@ Bağ silme önerilmez: bağı sonlandırmak bir değişikliktir (`Status = inact
 | `timed-out` | `closed` / `proposal_round_timed_out` | `closed` |
 
 - **Gönderim sırası.** Doğrulama ve onaylayan çözümü geçmeden hiçbir şey yazılmaz. Sonra öneri `submitting` yazılır (aday
-  listesi ve şablon kodu öneride saklanır), yeniden gönderimse zincir bir kez daha okunur (aşağıda), tur genel akışın anahtarıyla başlatılır
+  listesi ve şablon kodu öneride saklanır), yaratma türünde yeniden gönderimse zincir bir kez daha okunur (aşağıda), tur genel akışın anahtarıyla başlatılır
   (`crm.account-contact-proposal:{öneri kimliği}:r{tur no}`, `WorkflowApprovalCore.cs:48`), öneri `pending` olur.
 - **İlk denemede** kesin ret (şablon yok, 4xx) → `not_sent`. Sonuç bilinmiyorsa (zaman aşımı, 5xx) öneri `submitting` kalır
   ve 503 döner.
@@ -194,6 +194,8 @@ Bağ silme önerilmez: bağı sonlandırmak bir değişikliktir (`Status = inact
   **saklanan** aday listesi ve şablonla yinelenir; onaylayan yeniden çözülmez, çünkü MOD-0023 aynı anahtarda farklı veri
   görürse 409 döner (`StartWorkflowInstanceHandler.cs:590-608`). Yinelemede 4xx gelirse önce `instances/by-objects` okunur:
   tur varsa öneri `pending` olur, okuma başarılı ve boşsa `not_sent`, okunamazsa `submitting` kalır (503).
+  Yaratma türünde yeniden gönderimin **her** başlatma yinelemesi önce zinciri okur; süreç öneri yazıldıktan sonra düşmüşse de öneri
+  hazır hekimsiz başlatılmaz.
 - **Aday öneriyi açınca.** Kart açıkken öneri hâlâ `submitting` ise adayın kendi token'ıyla yapılan okuma turu bulur ve
   öneriyi `pending` yapar; "Aç" boşa çıkmaz.
 - **`not_sent` ve aynı `clientRequestId`:** ilk kesin hata (`StartFailureCode`) aynen döner; yeni deneme yeni
@@ -208,11 +210,12 @@ Bağ silme önerilmez: bağı sonlandırmak bir değişikliktir (`Status = inact
   **Deneme zinciri:** ilk öneri ve ondan doğan bütün yeniden gönderimler aynı `ChainRootId`'yi taşır (§4.1). Temsilci zincirin eski
   bir halkasını da gösterebilir; ama yaratma türlerinde (`account.create`, `contact.create`) zincirde aynı anda tek açık öneri olur (409
   `proposal_pending_exists`) ve zincirde `applied` öneri varsa yeniden gönderilemez (409 `proposal_previous_not_resendable`).
-  **Zincir iki kez okunur:** gönderimin başında ve öneri `submitting` yazılıp `PendingKey` alındıktan sonra, tur başlamadan. Anahtar
+  **Yaratma türlerinde zincir iki kez okunur** (öteki türlerde ikinci okuma da bu 409 da yoktur): gönderimin başında ve öneri `submitting` yazılıp `PendingKey` alındıktan sonra, tur başlamadan. Anahtar
   alındıktan sonra zincirde başka açık öneri kalamaz, bu yüzden ikinci okuma kesindir. O anda `applied` halka varsa öneri `not_sent`
   olur (`StartFailureCode` = `proposal_previous_not_resendable`, anahtar boşalır) ve yanıt 409 `proposal_previous_not_resendable`'dır; tur
   başlamaz. Oluşmuş hekim varsa `ResumeContactId` bu okumayla yazılır (§3.5.6). İkinci okuma yapılamazsa tur başlatılmaz, öneri
-  `submitting` kalır ve 503 döner; yineleme bu okumadan devam eder.
+  `submitting` kalır ve 503 `proposal_workflow_unavailable` döner (temsilci için anlamı aynıdır: tur başlamadı, aynı `clientRequestId` ile
+  yeniden dene); yineleme bu okumadan devam eder.
 - Silme yoktur; öneri soft delete edilmez, son durumuyla kalır. Taşıdığı kişisel veri §3.11'e göre silinir.
 
 ### 3.3 Onaylayan çözümü (A-1)
@@ -1065,6 +1068,7 @@ wwwroot/assets/js/CRM/AccountContactProposals/  index.js · index.l10n.js
 | Başka kiracının / başka temsilcinin önerisi | 404 |
 | Onaylayan çözülemedi / Platform kapalı | 503 `proposal_approver_unavailable`, hiçbir şey yazılmaz |
 | MOD-0023 kapalı | 503 `proposal_workflow_unavailable`; öneri görünmez `submitting`; aynı `clientRequestId` ile yineleme tek öneri ve tek tur verir |
+| Öneri yazıldıktan sonra zincir okunamadı ya da süreç düştü (yaratma türünde yeniden gönderim) | tur başlamaz; okunamadıysa 503 `proposal_workflow_unavailable`; öneri görünmez `submitting`; yineleme önce zinciri okur, hazır hekim varsa onu taşır |
 | Şablon yok / şablonun kendi adayı ya da ikinci adımı var | 409 `proposal_workflow_template_missing` / `proposal_workflow_template_invalid`; öneri görünmez `not_sent` |
 | Onaylayan hiç yok | 409 `proposal_approver_not_found`, hiçbir şey yazılmaz |
 | Panel ve olay aynı anda / komut bitti, durum yazılmadan süreç düştü | ana kayıt bir kez yazılır; kurtarma `applied` yapar (§3.5.2) |
@@ -1166,7 +1170,7 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 - [ ] AC-49 (zorunlu) — MOD-0023 `cancelled` ve `timed-out` sonuçları öneriyi `closed` yapar (neden kodu ayrı), `WithdrawRequestedAt` doluysa `withdrawn`; ardından aynı hedefe yeni öneri açılabilir.
 - [ ] AC-50 (zorunlu) — Panel dışından gelen ret öneriyi `rejected` yapar; ilk yetkili okuma nedeni tamamlar, yorum boşsa ekranda neden yazılmadığı görünür.
 - [ ] AC-51 (zorunlu) — §3.5.5 tablosundaki her kaynak hata kendi öneri koduyla saklanır ve FU01 biçiminde döner; tabloda olmayan hata `proposal_apply_error` olur. Onaylanmış `contact.create` hatasında temsilcinin gördüğü kod AC-88'dedir.
-- [ ] AC-52 (zorunlu) — `proposal_link_failed` önerisinden yeniden gönderim onaylanınca önceki öneriden doğan hekime yalnız bağ kurulur; ikinci hekim oluşmaz ve hekimin alanları değişmez. Başkasının önerisinden yapılamaz (404). Aradaki deneme reddedilmiş olsa da üçüncü öneri aynı hekimi kullanır. P0 reddedilip ondan açılan P1'de hekim oluştuysa, yeniden P0'dan gönderilen öneri de aynı hekime bağ kurar. Zincirde açık öneri varken başka halkadan gönderim 409 `proposal_pending_exists`, zincirde `applied` öneri varken 409 `proposal_previous_not_resendable` alır (kurum ve hekim ayrı satır). Önceki halka, gönderimin başındaki okuma ile önerinin yazılması arasında `applied` olursa yanıt yine 409'dur ve tur başlamaz; o arada hekim oluşup bağı düşerse yeni öneri o hekimi taşır.
+- [ ] AC-52 (zorunlu) — `proposal_link_failed` önerisinden yeniden gönderim onaylanınca önceki öneriden doğan hekime yalnız bağ kurulur; ikinci hekim oluşmaz ve hekimin alanları değişmez. Başkasının önerisinden yapılamaz (404). Aradaki deneme reddedilmiş olsa da üçüncü öneri aynı hekimi kullanır. P0 reddedilip ondan açılan P1'de hekim oluştuysa, yeniden P0'dan gönderilen öneri de aynı hekime bağ kurar. Zincirde açık öneri varken başka halkadan gönderim 409 `proposal_pending_exists`, zincirde `applied` öneri varken 409 `proposal_previous_not_resendable` alır (kurum ve hekim ayrı satır). Önceki halka, gönderimin başındaki okuma ile önerinin yazılması arasında `applied` olursa yanıt yine 409'dur ve tur başlamaz; o arada hekim oluşup bağı düşerse yeni öneri o hekimi taşır. Bu ikinci okuma başarısızsa ya da süreç ondan önce düşerse tur başlamaz ve yineleme aynı hekimi taşır. Değişiklik türünde zincirde `applied` öneri olması yeniden gönderimi engellemez.
 - [ ] AC-53 (zorunlu) — Web görev ayrıntısı, çağıranda açık duran eylemsiz `deeplink` görevinde kaynağı açan tek düğmeyi çizer; `inline` görevlerin ekranı değişmez.
 - [ ] AC-54 (zorunlu) — Olay, uzlaştırma ve kurtarma yolunda hem hedefin hem önerinin denetim kaydında aktör `System`'dir; öneriyi okuyan kişi ikisinde de yazılmaz. Panel yolunda aktör karar verendir.
 - [ ] AC-55 (zorunlu) — Temsilcinin görmediği kaydın yalnız telefon ya da e-posta eşleşmesi temsilciye uyarı üretmez (gönderim, ayrıntı ve listede `duplicateSuspected: false`), onaylayanın listesinde görünür; dakikada 30 istekten sonrası 429 `proposal_rate_limited` döner.
@@ -1378,10 +1382,13 @@ rotaları vardır (`ocelot.json:236-276`); aynı `integration-agent` görevine e
 | S-153 | Yalnız zayıf eşleşme varken gerekçe istememek | `Weak_match_requires_override_reason` | AC-100 |
 | S-154 | Kurum adında sınırı 200'e indirmek | `Institution_name_with_269_candidates_is_complete` | AC-101 |
 | S-155 | Sayfada `?id=` parametresini okumamak | `Proposal_link_opens_its_quick_view` | AC-30 |
-| S-156 | `ResumeContactId`'yi zincir yerine yalnız gösterilen öneriden okumak | `Resend_from_older_attempt_reuses_chain_contact` (iki satır: P0 reddedildi, P1'de hekim oluştu, P0'dan gönderim; P1'de var olan hekime bağ düştü, P2'de hekim oluşup bağ düştü, P1'den gönderim) | AC-52, AC-85 |
+| S-156 | `ResumeContactId`'yi zincir yerine yalnız gösterilen öneriden okumak | `Resend_from_older_attempt_reuses_chain_contact` (P0 reddedildi, P1'de hekim oluştu, P0'dan gönderim) | AC-52 |
 | S-157 | `PendingKey`'e zincirin kökü yerine gösterilen önerinin kimliğini yazmak | `One_open_attempt_per_chain` (kurum ve hekim ayrı satır) | AC-52 |
 | S-158 | Zincirde uygulanmış öneri olduğuna bakmamak | `Applied_chain_cannot_be_resent` (kurum ve hekim ayrı satır) | AC-52 |
-| S-159 | Öneri yazıldıktan sonraki ikinci zincir okumasını silmek | `Chain_change_before_the_write_is_seen` (iki satır: araya `applied` girer → 409, tur yok; araya `proposal_link_failed` girer → aynı hekim) | AC-52 |
+| S-159 | Öneri yazıldıktan sonraki ikinci zincir okumasını silmek | `Chain_change_before_the_write_is_seen` (üç satır: araya `applied` girer → 409, tur yok — kurum ve hekim ayrı; araya `proposal_link_failed` girer → aynı hekim) | AC-52 |
+| S-160 | AC-85 durumunda zincir yerine gösterilen önerinin alanını okumak | `Resend_after_existing_link_failure_reuses_chain_contact` (P1'de var olan hekime bağ düştü, P2'de hekim oluşup bağ düştü, P1'den gönderim → P2'nin hekimi) | AC-85 |
+| S-161 | Zincir okunamayınca turu yine başlatmak; yinelemede zinciri okumadan başlatmak (iki ayrı koşu) | `Unread_chain_never_starts_a_round` (iki satır: okuma hatası → 503, yineleme aynı hekim; öneri yazıldıktan sonra düşen süreç → yineleme aynı hekim) | AC-52 |
+| S-162 | İkinci okumayı ve 409'unu öteki türlere de uygulamak | `Applied_update_does_not_block_resend` | AC-52 |
 
 ### 17.2 Diğer testler
 
@@ -1512,8 +1519,18 @@ Kayıt: `docs/records/reviews/MOD-0149-FU03/2026-12-28-7d6c7a57.md` (KOŞULLU, i
 
 | Bulgu | Nerede kapandı | Ölçen |
 |---|---|---|
-| F-33 AC-85 zincir kuralıyla çelişiyor | AC-85 | AC-85; S-156 (ikinci satır) |
+| F-33 AC-85 zincir kuralıyla çelişiyor | AC-85 | AC-85; S-160 |
 | F-34 zincirin okunması ile önerinin yazılması arası korunmuyor | §3.2 (ikinci okuma), §3.5.6 | AC-52; S-159 |
+
+### 18.8 İnceleme turu 8 kapanışı
+
+Kayıt: `docs/records/reviews/MOD-0149-FU03/2026-12-28-7b9e276c.md` (KOŞULLU, üç düşük). Kapanışı bağımsız inceleme ölçer.
+
+| Bulgu | Nerede kapandı | Ölçen |
+|---|---|---|
+| F-35 ikinci okumanın türü yazılı değil, kurum ayrı ölçülmüyor | §3.2 | AC-52; S-159 (kurum satırı), S-162 |
+| F-36 okuma hatası ve yarıda düşen süreç eksik | §3.2 (Yineleme, 503 kodu), §13 | AC-52; S-161 |
+| F-37 test satırı yanlış dilimde | S-156 bölündü, dilim tablosu | S-160 (DL-4) |
 
 ## 19. Implementation Notes
 
@@ -1654,8 +1671,8 @@ uygulanamadı, yeniden gönderebilirsiniz" der ve yeniden gönderimi yine `conta
 |---|---|---|---|---|---|
 | DL-1 | Çekirdek öneri kaydı — doğrulama, kayıt, okuma, izinler, kiracı, denetim, kayıt kodu; tur başlatma ve onaylayan çözümü arayüz arkasında, testte sahtesiyle; üretim kaydı DL-2'ye kadar 503 döner ve hiçbir şey yazmaz (§8); tek başına canlıya çıkmaz (AC-2…AC-7, AC-9, AC-28, AC-32, AC-33, AC-60, AC-62, AC-86, AC-87, AC-93; S-1…S-6, S-18, S-22, S-29, S-30, S-63, S-65, S-67, S-110…S-112, S-123…S-126) | Öneri kaydı, Durumlar, Uçlar, İzinler, Kayıt kodu (RCS-001), Entity Fields, Runtime Constraints, Validation Rules, Authorization Convention, Gateway / API Routing Decision, Audited Events (Denetlenen Olaylar), Mobil sözleşme (mobil ekip), Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-2 | Onaylayan çözümü, MOD-0023 turu, ret, geri çekme, yönetici kapatması ve yönlendirmesi — DL-1 ve DL-6'ya dayanır (AC-1, AC-8, AC-10…AC-17, AC-37, AC-49, AC-50, AC-57, AC-59, AC-61, AC-63, AC-65, AC-69, AC-72…AC-74, AC-77; S-7…S-10, S-20, S-21, S-23, S-24, S-35, S-47, S-48, S-51, S-52, S-60, S-62, S-64, S-66, S-68, S-72, S-78…S-80, S-83…S-86, S-90, S-103, S-106, S-107, S-129, S-149) | Onaylayan çözümü (A-1), İş akışı turu ve Work Center görevi, Karar ve ana kayda uygulama, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-3 | Onay, ana kayda uygulama, kurtarma, bildirim ve kişisel verinin silinmesi — DL-2'ye dayanır (AC-18…AC-24, AC-39…AC-47, AC-51, AC-52, AC-54, AC-56, AC-66…AC-68, AC-70, AC-79…AC-84, AC-88…AC-90, AC-95…AC-98; S-11…S-14, S-19, S-25, S-37…S-46, S-49, S-53, S-54, S-56, S-59, S-73…S-77, S-81, S-94…S-100, S-102, S-104, S-105, S-113…S-119, S-130…S-136, S-144, S-150, S-151, S-156…S-159) | Karar ve ana kayda uygulama, Bildirim, Kişisel verinin ömrü, Runtime Constraints, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-4 | Mükerrer denetimi ve var olan hekime bağ olarak onay — DL-2 ve DL-3'e dayanır (AC-25…AC-27, AC-55, AC-58, AC-75, AC-76, AC-78, AC-85, AC-91, AC-92, AC-94, AC-99…AC-101; S-15…S-17, S-57, S-58, S-61, S-87…S-89, S-91…S-93, S-101, S-108, S-109, S-120…S-122, S-127, S-128, S-137…S-143, S-145…S-148, S-152…S-154) | Mükerrer denetimi (A-3), Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-3 | Onay, ana kayda uygulama, kurtarma, bildirim ve kişisel verinin silinmesi — DL-2'ye dayanır (AC-18…AC-24, AC-39…AC-47, AC-51, AC-52, AC-54, AC-56, AC-66…AC-68, AC-70, AC-79…AC-84, AC-88…AC-90, AC-95…AC-98; S-11…S-14, S-19, S-25, S-37…S-46, S-49, S-53, S-54, S-56, S-59, S-73…S-77, S-81, S-94…S-100, S-102, S-104, S-105, S-113…S-119, S-130…S-136, S-144, S-150, S-151, S-156…S-159, S-161, S-162) | Karar ve ana kayda uygulama, Bildirim, Kişisel verinin ömrü, Runtime Constraints, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
+| DL-4 | Mükerrer denetimi ve var olan hekime bağ olarak onay — DL-2 ve DL-3'e dayanır (AC-25…AC-27, AC-55, AC-58, AC-75, AC-76, AC-78, AC-85, AC-91, AC-92, AC-94, AC-99…AC-101; S-15…S-17, S-57, S-58, S-61, S-87…S-89, S-91…S-93, S-101, S-108, S-109, S-120…S-122, S-127, S-128, S-137…S-143, S-145…S-148, S-152…S-154, S-160) | Mükerrer denetimi (A-3), Validation Rules, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-5 | Web listesi ve inceleme paneli, 7 dil, sayfa yardımı — DL-3'e dayanır; "Aç" düğmesinin açtığı sayfadır, canlıya çıkış DL-7 ile birlikte bunu da bekler (OD-23'ün gereği) (AC-29…AC-31; S-26…S-28, S-155) | Frontend File Contract, Layout & Shell Contract, Page Help (UXH-001), Acceptance Criteria | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-6 | Platform sunucu parçası: kart eylemsiz `deeplink`, `source` başlatma denetimleri ve MOD-0023 okuma kapısı — CRM koduna dayanmaz, MOD-0023-FU06'nın DL-1…DL-5 dilimleri main'e girdikten sonra başlar (OD-21, §7), DL-2'den önce yapılır ve canlıya CRM'den önce çıkar (AC-34…AC-36, AC-38, AC-48, AC-64, AC-71; S-31…S-34, S-36, S-50, S-69…S-71, S-82) | İş akışı turu ve Work Center görevi, Repo Scope, Failure Path to Verify, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
 | DL-7 | Work Center Web görev ayrıntısında "Aç" düğmesi — DL-6'ya dayanır, OD-13 iznini bekler; öteki dilimlerin kodu bunu beklemez, canlıya çıkış bekler (OD-23) (AC-53; S-55) | İş akışı turu ve Work Center görevi, Repo Scope, Acceptance Criteria, Test Expectations | CT-E2 | plan kimliği yok | plan satırı yok |
@@ -1670,8 +1687,8 @@ AC-28 ve AC-32 her dilimde o dilimin komut ve kodlarıyla yeniden kanıtlanır.
 
 ## Handoff
 
-- Paket `draft`. İnceleme turu 7'nin (KOŞULLU, F-33 ve F-34) bulguları bu sürümde işlendi (§18.7); kapanışı bağımsız inceleme ölçer. Sıradaki
-  adım: CT-APR-02 inceleme turu 8, sonra **yalnız DL-1 ve DL-6'yı** açan CT-APR-01 onay satırı (Work Center ve Auth sahibinin onayı
+- Paket `draft`. İnceleme turu 8'in (KOŞULLU, F-35…F-37) bulguları bu sürümde işlendi (§18.8); kapanışı bağımsız inceleme ölçer. Sıradaki
+  adım: CT-APR-02 inceleme turu 9, sonra **yalnız DL-1 ve DL-6'yı** açan CT-APR-01 onay satırı (Work Center ve Auth sahibinin onayı
   dahil; §18.1). DL-1 ile DL-6 birbirini beklemez; DL-6 MOD-0023-FU06'nın DL-1…DL-5 dilimlerini (OD-21), DL-7 OD-13'ü bekler. DL-2
   DL-6, OD-12, OD-20 ve E-0'ı, DL-5 OD-7'yi bekler (§18.2).
 - Canlıya çıkış hem DL-7'yi (OD-23) hem DL-5'i (OD-23'ün gereği, CT uygulaması) bekler; kod beklemez (§18.3).
