@@ -291,6 +291,35 @@ public sealed class TimerHttpMongoTests : TimerScenario
         Assert.Equal(30 * 60, segment.DurationSeconds);
     }
 
+    // ── DL-11 / CZ-3: the company's time zone is not the switch ─────────────────────────────────────────────────
+
+    [Fact]
+    public async Task Changing_the_company_time_zone_leaves_the_switch_and_the_running_timer_as_they_are()
+    {
+        await EnableTimerAsync();
+        Ok(await StartTimerAsync(TaskA));
+        var settings = Collection<LegalEntityTimeSetting>(PlatformCollections.TimeEntryLegalEntitySettings);
+        var before = await settings.Find(s => s.TenantId == Tenant).SingleAsync();
+        Host.Clock.UtcNow = Wednesday.AddMinutes(20);
+
+        Ok(await Host.PutAsync($"/api/v1/time-entry/settings/legal-entities/{LegalEntity}/time-zone", AdminToken(),
+            new { expectedVersion = before.Version, timeZoneId = "Europe/Madrid" }));
+
+        var segment = Assert.Single(await SegmentsAsync());
+        Assert.True(segment.IsRunning);
+        Assert.Null(segment.StoppedAtUtc);
+        var timer = await GetTimerAsync();
+        Ok(timer);
+        Assert.Equal(TaskA, timer.Data.GetProperty("running").GetProperty("taskItemId").GetGuid());
+        Assert.Equal(1, await RunningCountAsync()); // and the read after it did not close it either
+        var after = await settings.Find(s => s.TenantId == Tenant).SingleAsync();
+        Assert.Equal("Europe/Madrid", after.TimeZoneId);
+        Assert.True(after.TimerEnabled);
+        Assert.Equal(before.ChangedAtUtc, after.ChangedAtUtc);
+        Assert.Equal(before.ChangedByUserId, after.ChangedByUserId);
+        Assert.Equal(before.Reason, after.Reason);
+    }
+
     // ── §13 "hook failed": the read reconciles ──────────────────────────────────────────────────────────────────
 
     [Fact]
