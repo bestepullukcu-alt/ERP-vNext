@@ -177,6 +177,21 @@ public sealed class PreOrderQueryHandlers :
             return error;
         }
 
+        // MOD-0168-FU02 §4.3.1: a given pharmacy passes the order's own check; without one nothing is checked
+        if (request.Input?.PharmacyAccountId is { } pharmacyId)
+        {
+            var (scope, scopeError) = await _parts.Reps.ScopeAsync<PreOrderPreviewDto>(tenantId, seller, ct);
+            if (scopeError is not null)
+            {
+                return scopeError;
+            }
+
+            if ((await _parts.PharmacyAccountAsync<PreOrderPreviewDto>(tenantId, pharmacyId, scope!, ct)).Error is { } pharmacyError)
+            {
+                return pharmacyError;
+            }
+        }
+
         var (built, linesError) = await _parts.LinesAsync<PreOrderPreviewDto>(lines, ct);
         if (linesError is not null)
         {

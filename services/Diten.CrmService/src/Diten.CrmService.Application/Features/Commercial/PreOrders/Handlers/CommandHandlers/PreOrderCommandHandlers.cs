@@ -24,20 +24,56 @@ public sealed class PreOrderParts
     private readonly IPreOrderMdmDirectory _mdm;
     private readonly IReferenceDataCatalogReader? _references;
 
-    public PreOrderParts(IAccountRepository accounts, IPreOrderMdmDirectory mdm, IReferenceDataCatalogReader? references = null)
+    public PreOrderParts(IAccountRepository accounts, IPreOrderMdmDirectory mdm, PreOrderContext context,
+        ITerritoryResourceAssignmentRepository resourceAssignments, ITerritoryModelRepository models, ITerritoryNodeRepository nodes,
+        IAccountTerritoryAssignmentRepository accountAssignments, IReferenceDataCatalogReader? references = null)
     {
+        Reps = new PreOrderRepCountries(context, resourceAssignments, models, nodes, accountAssignments);
         _accounts = accounts;
         _mdm = mdm;
         _references = references;
     }
 
-    /// <summary>The pharmacy (tenant's account of type pharmacy) as a snapshot; 400 otherwise.</summary>
-    public async Task<(PreOrderParty? Party, Response<T>? Error)> PharmacyAsync<T>(Guid tenantId, Guid accountId, CancellationToken ct)
+    /// <summary>MOD-0168-FU02 §4.3 — the caller's countries, read once per request and handed to the checks below.</summary>
+    public PreOrderRepCountries Reps { get; }
+
+    /// <summary>The pharmacy (tenant's account of type pharmacy, in the rep's reach) as a snapshot; 400 otherwise.</summary>
+    public async Task<(PreOrderParty? Party, Response<T>? Error)> PharmacyAsync<T>(Guid tenantId, Guid accountId, PreOrderRepScope scope, CancellationToken ct)
     {
+        var (account, error) = await PharmacyAccountAsync<T>(tenantId, accountId, scope, ct);
+        return error is not null ? (null, error) : (Party(account!, await CityNameAsync(account!.CityRef, ct)), null);
+    }
+
+    /// <summary>MOD-0168-FU02 §4.3.1 (Y-6, Y-8) — the pharmacy the rep may order for: of one of their countries, or with no
+    /// recognized country and inside their territory. Another country's pharmacy gets the very answer of a missing one.</summary>
+    public async Task<(Domain.Entities.Account? Account, Response<T>? Error)> PharmacyAccountAsync<T>(Guid tenantId, Guid accountId, PreOrderRepScope scope,
+        CancellationToken ct)
+    {
+        var refused = PreOrderResults.Fail<T>(PreOrderErrors.PharmacyInvalid, "The pharmacy is not a pharmacy account of this tenant.", 400);
         var account = await _accounts.GetByIdAsync(tenantId, accountId, ct);
-        return account is null || account.TenantId != tenantId || account.IsDeleted || !PreOrderAccountTypes.IsPharmacy(account.AccountType)
-            ? (null, PreOrderResults.Fail<T>(PreOrderErrors.PharmacyInvalid, "The pharmacy is not a pharmacy account of this tenant.", 400))
-            : (Party(account, await CityNameAsync(account.CityRef, ct)), null);
+        if (account is null || account.TenantId != tenantId || account.IsDeleted || !PreOrderAccountTypes.IsPharmacy(account.AccountType))
+        {
+            return (null, refused);
+        }
+
+        if (PreOrderCountryRule.IsOwnCountry(scope.Countries, account.CountryRef))
+        {
+            return (account, null);
+        }
+
+        if (!PreOrderCountryRule.NeedsTerritory(scope.Countries, account.CountryRef))
+        {
+            return (null, refused);
+        }
+
+        try
+        {
+            return await Reps.CoveredAccountIdsAsync(tenantId, scope, ct) is { } covered && covered.Contains(account.Id) ? (account, null) : (null, refused);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            return (null, PreOrderResults.ContextUnavailable<T>("The caller's territory"));
+        }
     }
 
     /// <summary>W6-FIX-c (V-18) — the published MOD-0048 <c>city</c> name of the account's city code, for the document's
@@ -62,11 +98,13 @@ public sealed class PreOrderParts
         }
     }
 
-    /// <summary>The depot (a distributor / wholesaler account, K-W13) as a snapshot; 400 otherwise.</summary>
-    public async Task<(PreOrderParty? Party, Response<T>? Error)> DepotAsync<T>(Guid tenantId, Guid accountId, CancellationToken ct)
+    /// <summary>The depot (a distributor / wholesaler account, K-W13) as a snapshot; 400 otherwise — also for a depot of another
+    /// country or of none (MOD-0168-FU02 §4.3.2, S-CC): the very answer of a missing one.</summary>
+    public async Task<(PreOrderParty? Party, Response<T>? Error)> DepotAsync<T>(Guid tenantId, Guid accountId, PreOrderRepScope scope, CancellationToken ct)
     {
         var account = await _accounts.GetByIdAsync(tenantId, accountId, ct);
         return account is null || account.TenantId != tenantId || account.IsDeleted || !PreOrderAccountTypes.IsDepot(account.AccountType)
+               || !PreOrderCountryRule.IsOwnCountry(scope.Countries, account.CountryRef)
             ? (null, PreOrderResults.Fail<T>(PreOrderErrors.DepotInvalid, "The depot is not a distributor / wholesaler account of this tenant.", 400))
             : (Party(account), null);
     }
@@ -206,7 +244,7 @@ public sealed class PreOrderCommandHandlers :
         }
 
         var order = new PreOrder { TenantId = tenantId, CreatedBy = _c.Actor.ActorName, CreatedAt = _c.Now };
-        if (await FillAsync(order, request.Input, seller.LegalEntity, tenantId, ct) is { } fillError)
+        if (await FillAsync(order, request.Input, seller.LegalEntity, seller, tenantId, ct) is { } fillError)
         {
             return fillError;
         }
@@ -267,7 +305,7 @@ public sealed class PreOrderCommandHandlers :
         var pharmacyBefore = order.Pharmacy.AccountId;
         var draftBefore = PreOrderChanges.DraftSnapshot.Of(order);
         PreOrderParts.Letterhead(order.Seller, legalEntity!);
-        if (await FillAsync(order, request.Input!, legalEntity!, order.TenantId, ct) is { } fillError)
+        if (await FillAsync(order, request.Input!, legalEntity!, null, order.TenantId, ct) is { } fillError)
         {
             return fillError;
         }
@@ -287,11 +325,18 @@ public sealed class PreOrderCommandHandlers :
     }
 
     /// <summary>The draft's editable part from the input (full replace): pharmacy, depot, date, note, visit, lines; the price
-    /// mode follows the seller's list in force today (a discount in quantity mode is 400).</summary>
-    private async Task<Response<PreOrderDto>?> FillAsync(PreOrder order, PreOrderInput input, PreOrderLegalEntity seller, Guid tenantId,
-        CancellationToken ct)
+    /// mode follows the seller's list in force today (a discount in quantity mode is 400). <paramref name="caller"/> = the
+    /// caller's seller context when it was already read (MOD-0168-FU02 §4.3: their countries).</summary>
+    private async Task<Response<PreOrderDto>?> FillAsync(PreOrder order, PreOrderInput input, PreOrderLegalEntity seller, PreOrderSellerContext? caller,
+        Guid tenantId, CancellationToken ct)
     {
-        var (pharmacy, pharmacyError) = await _parts.PharmacyAsync<PreOrderDto>(tenantId, input.PharmacyAccountId!.Value, ct);
+        var (scope, scopeError) = await _parts.Reps.ScopeAsync<PreOrderDto>(tenantId, caller, ct);
+        if (scopeError is not null)
+        {
+            return scopeError;
+        }
+
+        var (pharmacy, pharmacyError) = await _parts.PharmacyAsync<PreOrderDto>(tenantId, input.PharmacyAccountId!.Value, scope!, ct);
         if (pharmacyError is not null)
         {
             return pharmacyError;
@@ -300,7 +345,7 @@ public sealed class PreOrderCommandHandlers :
         PreOrderParty? depot = null;
         if (input.DepotAccountId is { } depotId)
         {
-            var (party, depotError) = await _parts.DepotAsync<PreOrderDto>(tenantId, depotId, ct);
+            var (party, depotError) = await _parts.DepotAsync<PreOrderDto>(tenantId, depotId, scope!, ct);
             if (depotError is not null)
             {
                 return depotError;
@@ -413,14 +458,21 @@ public sealed class PreOrderCommandHandlers :
             return PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.SignatureRequired, "The pharmacist's signature is required.", 422);
         }
 
-        // the parties and the SKUs are read again: the snapshot is the one of the submission
-        var (pharmacy, pharmacyError) = await _parts.PharmacyAsync<PreOrderDto>(tenantId, order.Pharmacy.AccountId, ct);
+        // the parties and the SKUs are read again: the snapshot is the one of the submission — and so are the rep's countries
+        // (MOD-0168-FU02 §4.3: an assignment that changed while the draft was open counts)
+        var (scope, scopeError) = await _parts.Reps.ScopeAsync<PreOrderDto>(tenantId, null, ct);
+        if (scopeError is not null)
+        {
+            return scopeError;
+        }
+
+        var (pharmacy, pharmacyError) = await _parts.PharmacyAsync<PreOrderDto>(tenantId, order.Pharmacy.AccountId, scope!, ct);
         if (pharmacyError is not null)
         {
             return pharmacyError;
         }
 
-        var (depot, depotError) = await _parts.DepotAsync<PreOrderDto>(tenantId, order.Depot.AccountId, ct);
+        var (depot, depotError) = await _parts.DepotAsync<PreOrderDto>(tenantId, order.Depot.AccountId, scope!, ct);
         if (depotError is not null)
         {
             return depotError;

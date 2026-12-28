@@ -232,6 +232,68 @@ public sealed class PreOrdersWebTests
         Assert.Empty(gn.Calls);
     }
 
+    /// <summary>MOD-0168-FU02 DL-3 (AC-39, S-39).</summary>
+    [Fact]
+    public async Task P5b_the_form_s_pharmacy_and_depot_come_from_the_order_pickers_and_the_list_filter_stays_on_the_account_read()
+    {
+        const string answer = "{\"data\":{\"items\":[{\"accountId\":\"" + OrderId + "\",\"name\":\"Ecz. Deniz\",\"accountCode\":\"ACC-1\",\"linked\":true}],\"countries\":[\"TR\"]}}";
+        async Task<(string Path, JsonElement Data)> Ask(Func<PreOrdersController, Task<IActionResult>> call)
+        {
+            var (gw, c) = Arrange([Create], answer);
+            var data = Json(Assert.IsType<OkObjectResult>(await call(c)).Value).GetProperty("data");
+            return (Assert.Single(gw.Calls).Path, data);
+        }
+
+        var pharmacies = await Ask(c => c.PharmacyPicker(" hay at ", CancellationToken.None));
+        Assert.Equal("/api/commercial/pre-orders/pickers/pharmacies?page=1&pageSize=20&search=hay%20at", pharmacies.Path);
+        var option = Assert.Single(pharmacies.Data.GetProperty("items").EnumerateArray());
+        Assert.Equal((OrderId, "Ecz. Deniz", "ACC-1"), (option.GetProperty("Id").GetString(), option.GetProperty("Text").GetString(), option.GetProperty("Sub").GetString()));
+        Assert.True(pharmacies.Data.GetProperty("available").GetBoolean());
+        Assert.Equal("/api/commercial/pre-orders/pickers/depots?scope=all&page=1&pageSize=20", (await Ask(c => c.DepotPicker(null, CancellationToken.None))).Path);
+
+        // the pickers need the create key (the CRM's own), checked here first
+        foreach (var call in new Func<PreOrdersController, Task<IActionResult>>[] { c => c.PharmacyPicker("x", CancellationToken.None), c => c.DepotPicker("x", CancellationToken.None) })
+        {
+            var (gw, c) = Arrange([Read, ReadAll], answer);
+            Assert.Equal(403, Status(await call(c)));
+            Assert.Empty(gw.Calls);
+        }
+
+        // the list's filter is unchanged: a manager filters another country's orders
+        var (gl, list) = Arrange([Read], "{\"data\":{\"items\":[]}}");
+        await list.Pharmacies("hay", CancellationToken.None);
+        await list.Depots("hay", CancellationToken.None);
+        Assert.Equal(["/api/crm/accounts?accountType=pharmacy&page=1&pageSize=20&search=hay", "/api/crm/accounts?accountType=distributor&page=1&pageSize=20&search=hay",
+            "/api/crm/accounts?accountType=wholesaler&page=1&pageSize=20&search=hay"], gl.Calls.Select(x => x.Path));
+        Assert.Contains("endpoint + '/lookups/' + source + '?q='", Script("index.js"));
+
+        // the form itself, driven in Node: what each of its two searches asks for
+        if (RunNode("process.stdout.write('ok')") is null) return;
+        var node = RunNode(Ui() + @"
+const els = {};
+const el = (id) => els[id] || (els[id] = { id: id, attrs: id === 'po-root' ? { 'data-screen': 'create', 'data-can-submit': 'true' } : {}, listeners: {}, innerHTML: '', textContent: '', value: '', disabled: false,
+  classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } }, getAttribute(n) { return this.attrs[n] || null; }, setAttribute(n, v) { this.attrs[n] = v; },
+  addEventListener(n, f) { this.listeners[n] = f; }, querySelectorAll: () => [], querySelector: () => null, closest: () => null, scrollIntoView() {} });
+globalThis.window = globalThis;
+globalThis.window.addEventListener = () => {};
+globalThis.document = { getElementById: el, addEventListener: (n, f) => { globalThis.ready = f; }, documentElement: { lang: 'en' } };
+globalThis.L10n = {};
+globalThis.requestAnimationFrame = () => {};
+const searches = {};
+globalThis.jQuery = Object.assign((x) => ({ select2: (o) => { if (x && x.id && o && o.ajax) { searches[x.id] = o.ajax; } }, on() { return this; }, trigger() { return this; }, hasClass: () => false, append() { return this; }, text() { return this; } }), { fn: { select2: true } });
+const urls = [];
+globalThis.fetch = (url) => { urls.push(url); return Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve(JSON.stringify({ data: { priceMode: 'quantity', items: [] } })) }); };
+" + "require('" + Path.Combine(ScriptDir(), "form.js").Replace("\\", "/") + "');" + @"
+(async () => {
+  await globalThis.ready();
+  await new Promise((r) => setTimeout(r, 20));
+  urls.length = 0;
+  for (const id of ['po-pharmacy', 'po-depot']) { await searches[id].transport({ data: { term: 'hay at' } }, () => {}, () => {}); }
+  process.stdout.write(JSON.stringify(urls));
+})();")!;
+        Assert.Equal(["/Commercial/PreOrders/api/pickers/pharmacies?q=hay%20at", "/Commercial/PreOrders/api/pickers/depots?q=hay%20at"], JsonSerializer.Deserialize<string[]>(node)!);
+    }
+
     [Fact]
     public async Task P6_the_list_contract_becomes_the_crm_query_rows_pass_an_allow_list_and_the_refusals_ask_nothing()
     {
@@ -691,6 +753,7 @@ process.stdout.write(JSON.stringify(out));")!;
                      ("POST", "/api/commercial/pre-orders/" + OrderId + "/submit"), ("GET", "/api/commercial/pre-orders/" + OrderId + "/document"),
                      ("GET", "/api/commercial/pre-orders/" + OrderId + "/pharmacy-history"), ("GET", "/api/commercial/pre-order-settings"), ("PUT", "/api/commercial/pre-order-settings"),
                      ("GET", "/api/commercial/pre-order-approval-links/tok"), ("GET", "/api/crm/accounts"), ("GET", "/api/product-master/stockable-items"),
+                     ("GET", "/api/commercial/pre-orders/pickers/pharmacies"), ("GET", "/api/commercial/pre-orders/pickers/depots"),
                      ("GET", "/api/legal-entities/lookup")
                  })
         {

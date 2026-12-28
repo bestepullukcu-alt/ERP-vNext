@@ -260,6 +260,7 @@ const PreOrderForm = (function () {
     const changed = () => { S.dirty = true; drawSend(); schedulePreview(); };
 
     // ── the pickers ──────────────────────────────────────────────────────────────────────────────────────────
+    // MOD-0168-FU02 — the CRM's order pickers (the rep's own countries), never the account list: the order refuses the rest
     const accountPicker = (id, source, onPick) => {
         const el = byId(id);
         if (!$ || !$.fn.select2 || !el) return;
@@ -270,7 +271,7 @@ const PreOrderForm = (function () {
             language: { inputTooShort: () => L().SearchHint || '', noResults: () => L().NoMatch || '', searching: () => L().Searching || '' },
             ajax: {
                 delay: 250,
-                transport: (params, success, failure) => U.request('GET', endpoint + '/lookups/' + source + '?q=' + encodeURIComponent((params.data && params.data.term) || '')).then((r) => (r.ok ? success(r.body) : failure())),
+                transport: (params, success, failure) => U.request('GET', endpoint + '/pickers/' + source + '?q=' + encodeURIComponent((params.data && params.data.term) || '')).then((r) => (r.ok ? success(r.body) : failure())),
                 processResults: (body) => ({ results: (((body || {}).data || {}).items || []).map((o) => ({ id: o.id, text: o.text + (o.sub ? ' · ' + o.sub : '') })) })
             }
         });
