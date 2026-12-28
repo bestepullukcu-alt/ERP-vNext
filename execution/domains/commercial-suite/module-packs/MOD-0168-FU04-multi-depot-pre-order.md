@@ -30,7 +30,7 @@ dependencies:
 
 # MOD-0168-FU04 — Tek ekrandan birden çok depoya ön sipariş
 
-> **`draft` — ilk taslak.** Kod izni vermez. Sıra: sahibin K-MD-3'ü yanıtlaması → CT-APR-02 incelemesi → `ready-for-dev` →
+> **`draft` — ilk taslak.** Kod izni vermez. Sahip kararlarının altısı da verildi (2026-12-28). Sıra: CT-APR-02 incelemesi → `ready-for-dev` →
 > aynı SHA'ya CT-APR-01 onay satırı → ayrı kod izni → kod.
 >
 > **Ne getirir:** temsilci tek ekranda bir eczanenin ürünlerini girer, her ürünün deposunu seçer. Kaydedince **depo başına ayrı ön
@@ -289,7 +289,7 @@ istemcinin saklı anahtarı aynı sonucu vermeye devam eder.
 | MOD-0168-FU02 DL-1 | hiçbiri | beklenmez; hangisi önce birleşirse öteki uyar (§19) |
 | MOD-0168-FU02 DL-2 (depoya göre fiyat) | DL-4 | kod yok; onun beklediği: MOD-0168-FU02 DL-1, MOD-0156-FU04 DL-1 ve DL-2 |
 | MOD-0168-FU02 DL-3 (temsilcinin ülkesi) | DL-4 | kod yok; başka dilim beklemez. DL-2'nin canlıya açılmasıyla ilişkisi K-MD-6 |
-| Sahip yanıtları | DL-1: K-MD-3 | bekleniyor; ötekiler 2026-12-28'de karara bağlandı (§18) |
+| Sahip yanıtları | DL-1, DL-2 | tamam: altı karar 2026-12-28'de verildi (§18) |
 | Mockup (K-MD-4) | DL-2 | çizim bekleniyor; brief: `execution/domains/commercial-suite/work-packs/mockups/multi-depot-pre-order/BRIEF-multi-depot-pre-order.md` (yeni) |
 | Mobil ekip | — | DL-1 test ortamında olunca başlayabilir |
 | Denetim izi | — | var, yol b — engel yok |
@@ -485,7 +485,7 @@ vitest'te (`web-js-tests` iş akışı). Yalnız ekran kopyasını ölçen test 
 - [x] Tur gerekiyor mu: tur yok (UXH-001).
 - [x] Kayıt defteri satırı var (`draft`).
 - [x] Sahip kararları K-MD-1, K-MD-2, K-MD-4, K-MD-5, K-MD-6 (2026-12-28).
-- [ ] Sahip kararı K-MD-3.
+- [x] Sahip kararı K-MD-3: en çok 5 depo (2026-12-28).
 - [ ] Mockup kabulü (DL-2).
 - [ ] CT-APR-02 bağımsız inceleme.
 - [ ] `ready-for-dev` sahip kararı.
@@ -497,7 +497,7 @@ vitest'te (`web-js-tests` iş akışı). Yalnız ekran kopyasını ölçen test 
 |---|---|---|---|---|
 | K-MD-1 | Eczacı bütün siparişler için bir kez mi imzalasın, her sipariş için ayrı ayrı mı? | **Bir kez.** İmzanın üstünde bütün siparişler görünür; imza her siparişin belgesine ayrı basılır. Sonradan değişen sipariş yeniden imza ister | Eczacı üç depoya giden siparişi tek sayfada görür, tek imza atar; üç depo da imzalı belge alır | **karar:** bir kez — Beste, 2026-12-28 |
 | K-MD-2 | Siparişlerden biri gönderilemezse ötekiler gitsin mi? | **Gitsin.** Gidemeyen taslak kalır, nedeni yazar | Üç depodan birinin e-postası kayıtlı değil: ikisi hemen gider, üçüncüsü e-posta tamamlanınca gönderilir | **karar:** gitsin — Beste, 2026-12-28 |
-| K-MD-3 | Bir seferde en çok kaç depo? | **5.** Sonradan artırmak küçük iştir | Eczane ürünlerini altı depoya bölmek isterse temsilci altıncısı için ikinci bir ön sipariş açar | sahip yanıtı bekliyor |
+| K-MD-3 | Bir seferde en çok kaç depo? | **5.** Sonradan artırmak küçük iştir | Eczane ürünlerini altı depoya bölmek isterse temsilci altıncısı için ikinci bir ön sipariş açar | **karar:** 5 depo — Beste, 2026-12-28 |
 | K-MD-4 | Yeni ekran için önce çizim (mockup) hazırlansın mı? | **Beklenmesin.** Ekran bugünkü formun kartlarından kurulur; ilk hâli test ortamında gösterilir, düzeltme oradan alınır | Çizim beklenirse 10 Ocak zorlaşır; CRM tarafı (DL-1) çizimi beklemez | **karar:** önce mockup — Beste, 2026-12-28 («mockup yaptıralım bir tane»); DL-2 mockup'ı bekler, DL-1 beklemez |
 | K-MD-5 | Eczaneye sipariş başına ayrı kopya e-postası gitmesi uygun mu? | **Uygun.** Her e-posta bir deponun belgesidir; birleştirmek ayrı iştir | Üç depoya sipariş veren eczane üç e-posta alır, her birinde bir deponun siparişi vardır | **karar:** uygun — Beste, 2026-12-28 |
 | K-MD-6 | Yeni ekran, "yalnız kendi ülkesinin depoları" kuralı (MOD-0168-FU02 DL-3) canlıya çıkmadan açılsın mı? | **Açılsın**, DL-3 de öne alınsın. Ekran bugünküyle aynı depo aramasını kullanır, kural gelince kendiliğinden daralır. "Hayır" denirse 10 Ocak, DL-3'e ve depo ülkelerinin tamamlanmasına bağlanır | Temsilci depo ararken bugün hangi listeyi görüyorsa yeni ekranda da onu görür | **karar:** açılsın — Beste, 2026-12-28 |
@@ -601,7 +601,7 @@ Geri çekme ve iptal sipariş başınadır, uçları aynıdır. Sözleşme kır�
 
 | Dilim | Beklediği (kod) | MOD-0168-FU02 / MOD-0156-FU04 gerekir mi | Beklediği (sahip yanıtı) | Boyut | Kod süresi (kod ajanı) |
 |---|---|---|---|---|---|
-| DL-1 | — | **hayır** | K-MD-3 | orta (~18 dosya, 8'i resx; ~600 satır) | ~1 saat |
+| DL-1 | — | **hayır** | yok | orta (~18 dosya, 8'i resx; ~600 satır) | ~1 saat |
 | DL-2 | DL-1 | **hayır** | mockup kabulü (K-MD-4) | orta-büyük (~25 dosya, 15'i resx; ~1.300 satır) | ~2 saat |
 | DL-3 | DL-1 | **hayır** | — | orta (~20 dosya, çoğu resx; ~450 satır) | ~1 saat |
 | DL-4 | DL-2, MOD-0168-FU02 DL-2 ve DL-3 | **evet** (ve onlar üzerinden MOD-0156-FU04 DL-1, DL-2) | — | orta (~18 dosya; ~700 satır) | ~1,5 saat |
@@ -612,7 +612,7 @@ Geri çekme ve iptal sipariş başınadır, uçları aynıdır. Sözleşme kır�
 
 ## Handoff
 
-- **Sahibe:** K-MD-3 (depo sınırı) ve mockup kabulü. DL-1 yalnız K-MD-3'ü bekler.
+- **Sahibe:** mockup kabulü (yalnız DL-2). DL-1 için açık soru yok.
 - **CT'ye:** CT-APR-02 incelemesi; MOD-0168-FU02 §7'ye DL-4 koşulu (§20); aynı dosyalara dokunan MOD-0168-FU02 dilimleriyle sıra.
 - **Mobil ekibe:** "Mobil notu" ve §4.12 kapalı tablo.
 - **Dağıtım listesine:** önce CRM, sonra Web; `FeatureFlags:EnablePreOrderMultiDepotForm = true` yalnız DL-1 ve DL-2 canlıda denendikten sonra, elle.
