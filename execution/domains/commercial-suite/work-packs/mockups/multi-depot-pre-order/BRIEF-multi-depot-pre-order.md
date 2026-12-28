@@ -21,12 +21,13 @@ Temsilci bugün üç depoya sipariş vermek için aynı formu üç kez doldurur,
 
 ## 2. Kesin kurallar
 
-- Bir siparişin tek deposu vardır. Aynı depodaki ürünler tek kartta toplanır.
+- Bir siparişin tek deposu vardır. **Kart = sipariş.** Bir depoya aynı anda tek geçerli sipariş olur; aynı depodaki ürünler onun taslağında toplanır.
+- Siparişi gönderilmiş depo ürün satırında yeniden seçilemez: "Bu depoya ek ürün için yeni ön sipariş açın." Siparişi reddedilen ya da iptal edilen depoya yenisi açılabilir; reddedilen kilitli kart olarak kalır.
 - En çok **5 depo**. Beşinciden sonra yeni depo seçilemez; neden yazar.
 - **Fiyat yazılamaz.** Kilit simgesiyle, sistemden gelir. Fiyat listesi olmayan ülkede ekran "Yalnız adet" kipindedir: iskonto, birim fiyat ve tutar **hiç çizilmez**.
 - İskonto, bedelsiz ürün (MF) ve onay gereği **her kart için ayrı** hesaplanır. A'dan 6, B'den 4 kutu alan eczane "10+2" kazanmaz.
 - Para birimi kartlarda farklıysa genel tutar **toplanmaz**; yalnız toplam adet yazar.
-- İmza yalnız **kaydedilmiş** ve özette görünen siparişe basılır. İmzadan sonra bir kart değişirse yalnız o kart yeniden imza ister.
+- İmza yalnız **kaydedilmiş** ve özette görünen siparişe basılır. İmzadan sonra bir kartın ürünü ya da deposu değişirse yalnız o kart yeniden imza ister.
 - "Hepsini iptal et" yoktur. İptal, tek siparişin ayrıntı sayfasındadır.
 - Depo stoku gösterilmez; yer tutucu da konmaz.
 - Temsilcinin gördüğü hiçbir yerde kampanya ya da strateji adı geçmez.
@@ -53,7 +54,7 @@ Sol sütun:
 Sağ sütun:
 1. **Genel özet:** "3 depo · 7 ürün · 84 kutu"; bütün kartlar aynı para birimindeyse genel toplam. Farklıysa: "Para birimleri farklı olduğu için tutarlar toplanmaz."
 2. **Eczacı imzası:** özet tablosu (C bölümü) ve imza alanı.
-3. **Gönder:** "Hepsini gönder" tam genişlik düğme. Kapalıyken nedenleri altında madde madde yazar.
+3. **Gönder:** "Hepsini gönder" tam genişlik düğme. **Gönderilebilir en az bir kart varken açıktır**; altında "3 siparişten 2'si gönderilecek." yazar. Gönderilemeyen kart taslak kalır, nedeni kartındadır. Hiç gönderilebilir kart yoksa düğme kapalıdır ve nedenleri altında madde madde yazar.
 
 **Telefonda (390 px):** tek sütun. Ürün satırları etiketli bloğa döner. Depo kartları kapalı başlar; başlığında depo, tutar ve durum görünür, dokununca açılır. "Hepsini gönder" alttaki yapışık çubukta kalır.
 
@@ -77,11 +78,14 @@ Sağ sütun:
 | Gönderildi | Onay bekliyor · info · `bx-time-five`, ya da Onaylandı · success · `bx-check-circle` | kilitli kart + "Siparişi aç" |
 | Gönderilemedi | Taslak kaldı · danger · `bx-error-circle` | "Depoda e-posta adresi yok. Adres eklenince bu siparişi yeniden gönderin." + "Yeniden dene" |
 | Aşılamaz sınır | Sınır aşıldı · danger | "Bir satır aşılamaz bir sınırı aşıyor." Yalnız bu kart gönderilemez |
-| Başka cihazda değişti | — | "Bu sipariş başka bir yerde değişti." + "Yenile" |
+| Başka cihazda değişti | — | "Bu sipariş başka bir yerde değişti." + "Yenile"; yenilenince o sipariş için yeniden imza istenir |
+| Bu depoda taslak var | Taslak var · warning · `bx-error` | "Bu depo için zaten bir taslak var." Kart var olan taslağı ve numarasını gösterir; girilenler kaydedilmemiş değişiklik olarak üstünde durur + "Taslağa kaydet" |
+| Sonuç bilinmiyor | Yanıt bekleniyor · warning · `bx-time-five` | "Bağlantı koptu, sonuç bilinmiyor. Kontrol ediliyor." + "Yeniden kontrol et" |
+| Reddedildi | Reddedildi · danger · `bx-x-circle` | kilitli kart + "Siparişi aç"; aynı depoya yeni kart açılabilir |
 
 ### C. İmza özeti ve imza
 
-- İmza alanının üstünde bütün siparişlerin özeti: **Depo · Ürün · Adet · MF · Tutar**, depoya göre gruplu. Tablette kaydırmadan okunabilmeli; uzunsa özet kendi içinde kayar ve sona inilmeden imza açılmaz.
+- İmza alanının üstünde bütün siparişlerin özeti: **Depo · Ürün · Adet · MF · Tutar**, depoya göre gruplu. Tablette kaydırmadan okunabilmeli; uzunsa özet kendi içinde kayar ve **sonuna kadar inilmeden imza açılmaz**: "İmzalamak için özetin sonuna kadar inin." Özet sığıyorsa imza hemen açıktır.
 - Metin: "Bu imza aşağıdaki 3 siparişin her birine ayrı ayrı basılır."
 - "Eczacının adı" (zorunlu), imza alanı, "Temizle", "İmzayı kaydet". "İmza için cihazı eczacıya verin."
 - Kaydedilmemiş sipariş varsa imza kapalıdır: "Önce taslakları kaydedin."
@@ -101,14 +105,14 @@ Bugünkü ön sipariş listesi. Her sipariş **ayrı satır** kalır. Numaranın
 
 ### G. Ayrıntı ve onay ekranında kardeşler (küçük ek)
 
-"Birlikte açılan diğer siparişler" kartı: numara, depo, durum, "Aç". Onay ekranında altında: "Kararınız yalnız açık olan siparişe yazılır."
+"Birlikte açılan diğer siparişler" kartı: numara, depo, durum, imzalayan ve imza zamanı, "Aç". Onay ekranında altında: "Kararınız yalnız açık olan siparişe yazılır."
 
 ## 4. Gösterilecek hâller (denetim çubuğu)
 
 1. Boş form · 2. İki depo, kaydedilmemiş · 3. Üç depo, kayıtlı, imzasız · 4. İmzalı, gönderilebilir · 5. İmzadan sonra biri değişmiş ·
 6. Biri kaydedilemedi · 7. Kısmi gönderim · 8. Hepsi gitti · 9. Bir kartta aşılamaz sınır · 10. Farklı para birimleri · 11. Yalnız adet kipi ·
 12. 5 depo dolu ("Bir seferde en çok 5 depo seçilir. Altıncısı için yeni ön sipariş açın.") · 13. Yükleniyor · 14. Fiyat alınamadı ("Fiyat alınamadı. Yeniden dene.") ·
-15. Yetkisiz · 16. Liste ve ayrıntıda kardeşler.
+15. Yetkisiz · 16. Liste ve ayrıntıda kardeşler · 17. Bu depoda zaten taslak var · 18. Kaydetme sonucu bilinmiyor · 19. Biri reddedilmiş, yerine yenisi açılmış.
 
 Ayrıca: açık/koyu tema, 1440 / 820 / 390 px, Arapça.
 
@@ -202,14 +206,14 @@ Simgeler: eczane `bx-plus-medical`, depo `bx-building-house`, ürün `bx-capsule
 
 Her maddeyi deneyip sonucunu yaz.
 
-1. 4. bölümdeki 16 hâlin hepsi denetim çubuğundan açılıyor.
+1. 4. bölümdeki 19 hâlin hepsi denetim çubuğundan açılıyor.
 2. Hiçbir yerde fiyat yazılabilen alan yok; "Yalnız adet" kipinde fiyat ve iskonto hiç çizilmiyor.
 3. Aynı depodaki iki ürün tek kartta; depo değişince ürün öteki karta geçiyor.
 4. Altıncı depo seçilemiyor ve neden yazıyor.
 5. Kısmi gönderimde gidenler kilitli, kalan taslak ve nedeni yazılı.
 6. İmza, özette olmayan ya da kaydedilmemiş siparişe basılmıyor; bir kart değişince yalnız o kart imza istiyor.
 7. Farklı para birimlerinde genel tutar yok.
-8. "Hepsini gönder" kapalıyken nedeni altında yazıyor.
+8. "Hepsini gönder" gönderilebilir bir kart varken açık, hiç yokken kapalı ve nedeni altında yazıyor. İmza, özetin sonuna inilmeden açılmıyor.
 9. Kendi düğme, rozet, kart ya da pencere sınıfı yok; `--bs-primary` değişince bütün birincil parçalar değişiyor.
 10. 390 px'te sayfa yatay kaymıyor; dokunma hedefleri en az 44 px; koyu tema ve Arapça bozulmuyor.
 11. Kampanya, strateji ya da stok yazısı hiçbir yerde yok.
