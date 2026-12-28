@@ -150,6 +150,14 @@ Sahte onay istemcisi, aynı anahtarla gelen başlatmada **kapanmış turu da** a
 `StartWorkflowInstanceHandler.cs`, `ExistingStartResponseAsync`); vermiyorsa AC-15'in sabotajı kırmızı olmaz.
 **Dosyalar:** Ek 1 ile aynı. AC-10'un üç durumu ve öteki testler olduğu gibi yeşil kalır.
 
+**Kapanış incelemesi tur 3 (2026-12-28, hedef `13b438a7b`): UYGUN.** F-6…F-9 kapandı; iki yeni düşük bulgu, kod değişmez:
+
+- **Bilinen sınır (F-10; K-4'ün sonucu, kod okuması).** Kayıt istisna atıp tur açık kalırsa ve yönetici görevi temsilcinin yeniden
+  gönderiminden **önce** onaylarsa, düzenlenmeden yeniden gönderilen sipariş aynı bitmiş tura bağlanır ve eski karar uygulanır. Gönderim
+  fiyatı ve kuru yeniden hesapladığı için arada fiyat listesi değişmişse eski onay yeni tutara uygulanır. Ayrı iş adayı: bitmiş tura
+  bağlanan gönderimde yeni onay istemek.
+- **F-11.** "Kayıt istisna attı ve sipariş bulunamadı" birleşiminin testi yok; kod doğru. Dosyaya dokunan sonraki işte eklenir.
+
 ## Test planı
 
 Taban: CRM Application takımı, değişiklikten önce ve sonra (kalanlar adıyla). `tests/architecture` denetim defteri sayısı değişmez.
