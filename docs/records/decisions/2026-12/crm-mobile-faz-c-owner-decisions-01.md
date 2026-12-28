@@ -1,9 +1,9 @@
 ---
-status: kayıt — sahip kararları alındı (Beste, 2026-12-07); bu belge yeni karar vermez, alınmış kararları kayda geçirir
-decided: 2026-12-07
+status: kayıt — sahip kararları alındı (Beste, 2026-12-07, 2026-12-08, 2026-12-25 ve 2026-12-26); bu belge yeni karar vermez, alınmış kararları kayda geçirir
+decided: 2026-12-07; 2026-12-08 (K-FU09-1…6); 2026-12-25 (K-FU09-8); 2026-12-26 (K-FU09-9…K-FU09-14); 2026-12-27 (K-FU09-15); 2026-12-28 (FU09 ready-for-dev)
 module: MOD-0155, MOD-0168, MOD-0149
 work_packages: MOD-0155-FU09 (Visit Mobile Contract Alignment), MOD-0168-FU01 (Pre-Order Mobile Hardening), MOD-0149-FU01 (CRM Mobile API Envelope and Account Version) — üçü de yazılacak taslak paket
-decision_ids: K-FC-1…K-FC-17 (kapalı, birinci tur) — hepsi 2026-12-07; K-FU09-1…K-FU09-4 (kapalı, ikinci tur — 2026-12-08); K-FU09-5…K-FU09-6 (kapalı, üçüncü tur — 2026-12-08)
+decision_ids: K-FC-1…K-FC-17 (kapalı, birinci tur) — hepsi 2026-12-07; K-FU09-1…K-FU09-4 (kapalı, ikinci tur — 2026-12-08); K-FU09-5…K-FU09-6 (kapalı, üçüncü tur — 2026-12-08); K-FU09-8 (kapalı, dördüncü tur — 2026-12-25); K-FU09-9…K-FU09-10 (kapalı, beşinci tur — 2026-12-26); K-FU09-11…K-FU09-12 (kapalı, altıncı tur — 2026-12-26); K-FU09-13…K-FU09-14 (kapalı, yedinci tur — 2026-12-26); K-FU09-7 `crm-mobile-answers-2026-12-09-owner-decisions.md`'dedir
 ---
 
 # CRM mobil backend Faz C — sahip kararları (2026-12-07)
@@ -84,3 +84,114 @@ kararı istedi; öteki bulgular paket yazarına düşer.
 | K-FU09-6 (F-7) | Paket §19 "kararın doldurduğu boşluklar" listesi (set okunamadı → 503 ayrımı; P-4 `page` / `pageSize` 1 / 25, aralık dışı 400, sayfasız sıra aynen; P-3 "hepsi" sırası, 100 kesmesi, 1–4 tek grup; P-3 ad / firma her iki kipte; Confirm gün kuralı sırası; muaf uzak başlangıçta koordinat kaydı) onaylanıyor mu? | Kabul. Bağımsız inceleme F-1 dışında itiraz etmedi; F-1'in 503 tarafı K-FU09-5 ile güvenceye alındı. Paket Handoff'undaki onay satırı kalkar |
 
 Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
+
+## Dördüncü tur — FU09 altıncı tur incelemesi sonrası (Beste, 2026-12-25)
+
+Kaynak: CT-APR-02 inceleme kaydı `docs/records/reviews/MOD-0155-FU09/2026-12-25-c5c5a62c.md` (KOŞULLU) — F-18 sahip kararı
+istedi. Sahip kararı koordinatör (CT) üzerinden iletildi.
+
+| Kimlik | Soru | Karar |
+|---|---|---|
+| K-FU09-8 (F-18) | Ziyaret başladıktan sonra `capture` / `finish` ile ziyaret türü (`kind`) değişebilir mi? (seçenekler: paket §18) | **A.** «Uzaktan başlayan ziyaret sonradan yüz yüzeye çevrilemez. Yüz yüzeden uzaktana geçiş yalnız izinli türlerde olur.» |
+
+Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
+
+## Beşinci tur — FU09 tur 6 incelemesi sonrası (Beste, 2026-12-26)
+
+Kaynak: CT-APR-02 inceleme kaydı `docs/records/reviews/MOD-0155-FU09/2026-12-26-6851772c.md` (KOŞULLU) — F-26 ve F-27 sahip
+kararı istedi. Sorular önerileriyle koordinatör (CT) üzerinden iletildi. Sahibin sözü, iki soru için birlikte:
+«soruların önerilerin gibi». Aşağıdaki "Karar" sütunu kabul edilen önerinin metnidir; sahibin kendi cümlesi değildir. Sahibe giden metin (2026-12-26): (1) «Rapordaki
+ziyaret türü gerçek ziyaretle aynı olmak zorunda mı?», öneri «Evet; başlatılmış ziyarette tür kilitli gelsin.» (2) «Yüz yüze
+başlayıp "Uzaktan"a çevrilen ziyaret geri dönebilsin mi?», öneri «Evet; yalnız uzaktan başlayan dönemesin.» Tablodaki B seçenekleri
+inceleme kaydındaki kapanış önerilerinden yazıldı.
+
+| Kimlik | Soru ve seçenekler | Karar |
+|---|---|---|
+| K-FU09-9 (F-26) | Rapordaki ziyaret türü (`visitKindCode`) gerçek ziyaretten farklı olabilir mi? Sahibe gösterilen örnek: "Telefonla yapılan ziyaret bugün 'Yüz yüze' diye raporlanabiliyor." **A (öneri):** rapordaki tür gerçek ziyaretle aynı olmak zorunda. **B:** bugünkü gibi serbest kalır, kapsam dışı yazılır | **A.** Rapordaki tür gerçek ziyaretle aynı olmak zorundadır: yürütme kaydı varsa kayıttaki türe eşittir ve Web'de kilitli gelir |
+| K-FU09-10 (F-27) | K-FU09-8 "uzaktan başlayan" diyordu; paket kayıttaki güncel türe bakıp yüz yüze başlayıp uzaktana alınan ziyareti de geri döndürmüyordu. **A (öneri):** yalnız uzaktan başlayan ziyaret yüz yüzeye dönemez. **B:** `remote` olan hiçbir ziyaret dönemez | **A.** Yalnız uzaktan BAŞLAYAN ziyaret yüz yüzeye dönemez. Yüz yüze başlayıp `remote`'a çevrilen ziyaret `in_person`'a dönebilir (konum ve fotoğraf başlangıçta alınmıştı) |
+
+**CT uygulaması (sahibin sözü değildir; pakette böyle işaretli):**
+
+- K-FU09-9: yürütme kaydı yoksa `remote` yalnız üç uzak plan türünde, `in_person` her türde kabul edilir. Kural taslak, gönderme
+  ve gerekçeli düzeltmede aynıdır. Ret 409 `visit_report_visit_kind_mismatch`. Tür göndermeyen taslak kabul edilir. Dağıtımdan
+  önce yanlış türle gönderilmiş rapor saklı hâliyle okunur; düzeltilirken kayıttaki tür istenir. Ön doldurma izinli türleri
+  `allowedVisitKinds` olarak döner.
+- K-FU09-10: ziyaretin uzaktan başladığı `location.status = remote`'tan anlaşılır, yeni alan eklenmez. Dağıtımdan önce başlamış
+  ziyaretler yüz yüze başlamış gibi işlenir, çünkü o gün konum ve fotoğraf kuralı onlara uygulanmıştı.
+
+Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
+
+## Altıncı tur — mobil yanıt ve başlamış ziyaretin korunması (Beste, 2026-12-26)
+
+Sorular önerileriyle koordinatör (CT) üzerinden iletildi. Sahibin sözü, sorular için birlikte: «yedi karar da önerin gibi». Bu kayda
+FU09'u ilgilendiren iki karar yazılır. "Karar" sütunu kabul edilen önerinin metnidir; sahibin kendi cümlesi değildir.
+
+| Kimlik | Soru | Karar |
+|---|---|---|
+| K-FU09-11 | «Temsilci, ziyaret başladıktan sonra "yüz yüze / uzaktan" seçimini değiştirebilsin mi?» | Hayır, mobilde kapansın |
+| K-FU09-12 | «Başlamış ya da bitmiş ziyaretin onaylanmasını ve arşivlenmesini sunucu da engellesin mi?» | Evet |
+
+**Mobil ekibin yanıtı (2026-12-26; koddan okundu, canlıda denenmedi):** iOS ve Android `kind`'ı hem `capture` hem `finish`'te
+gönderiyor; değer sunucudaki ziyaretin `kind`'ı, sabit değil; sunucu `kind` döndürmezse ya da tanınmayan değer dönerse `in_person`
+gidebilir; temsilci bugün türü ziyaret sürerken değiştirebiliyor.
+
+**CT uygulaması (sahibin sözü değildir; pakette böyle işaretli):**
+
+- K-FU09-11: asgari mobil sürüm seçimi kapatır. Sunucu kuralları (K-FU09-8, K-FU09-10) aynen kalır; geri dönüş yolu eski sürümler ve
+  eski kayıtlar için durur. Web de aynı kurala bağlanır: başladıktan sonra tür seçilemez, gövdede `kind` gönderilmez.
+- K-FU09-12: yürütme kaydı varsa `confirm` ve `archive` 409 `planned_visit_execution_started` döner, hiçbir şey yazılmaz; read-all
+  sahibi muaf değildir. Başlatma, kaydı yazmadan hemen önce planı yeniden okur. `ArchivePlannedVisitCommand` denetim borcundan çıkar.
+
+**Açık (sahibe sorulacak) — K-FU09-13** (yanıtlandı: yedinci tur)**:** Web bugün her ziyareti yüz yüze başlatıyor ve tür ancak başladıktan sonra değişebiliyordu;
+kilitle birlikte Web'den uzaktan ziyaret kaydedilemez. Seçenekler ve öneri paketin §18'indedir. Karar gelmeden DL-1'in Web kısmı
+kodlanmaz.
+
+Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
+
+## Yedinci tur — Web'de uzaktan başlatma ve bitirilmeyen ziyaret (Beste, 2026-12-26)
+
+Sorular önerileriyle koordinatör (CT) üzerinden iletildi; her birine sahibin sözü «evet» oldu.
+
+| Kimlik | Soru (öneri dahil) | Söz | Karar |
+|---|---|---|---|
+| K-FU09-13 | «Web her ziyareti yüz yüze başlatıyor. Tür başladıktan sonra kilitlenince telefon görüşmesi Web'den kaydedilemez. Başlatırken "yüz yüze / uzaktan" seçimi ekleyelim mi? Önerim: evet, yalnız plan türü izin veriyorsa.» | «evet» | **A.** Web'in başlatma penceresine, plan türü izin veriyorsa, tür seçimi eklenir |
+| K-FU09-14 | «Başlatılıp bitirilmeyen ziyaret 48 saat sonra listede takılı kalır, çünkü arşivlemeyi de kapattık. Yöneticiye "kapat" yetkisi verelim mi? Önerim: evet, ayrı bir iş olarak.» | «evet» | Yönetici kapatabilir; ayrı iş, sahibi Beste. FU09'a kod eklemez |
+
+**Mobil ekibin yanıtı (2026-12-26; veri):** raporda `visitKindCode` ön doldurmadan (`v2/prefill`, `body.general.visitKindCode`) geliyor;
+temsilci iki uygulamada da formda değiştirebiliyor; sabit değer yok. `allowedVisitKinds` tek değerse alanın kilitlenmesi iOS'ta kodlandı,
+test edilmedi; Android'de sırada. İki uygulama da artık ziyaret başladıktan sonra tür seçtirmiyor ve `capture` / `finish`'te `kind`
+göndermiyor (derlendi, test edilmedi, telefonlarda değil; telefondaki 1.0 (43) hâlâ gönderiyor). Ricaları: `allowedVisitKinds` ön
+doldurma yanıtının en üst düzeyinde, `reportKind` ile aynı kayıtta olsun; değerler `in_person` / `remote`.
+
+**CT uygulaması (sahibin sözü değildir; pakette böyle işaretli):**
+
+- K-FU09-13: seçim çizildiğinde hiçbir tür hazır seçili gelmez; "uzaktan" seçilince konum, fotoğraf ve QR istenmez ve gönderilmez. Hangi
+  türlerde çizileceği sözleşmenin `remoteAllowedVisitTypes` listesinden okunur; takvim satırı bunun için planın türünü (`visitType`) taşır.
+- K-FU09-14: kapsam taslağı paketin §20'sindedir (yönetici, gerekçe, denetim kaydı, rapor sayılmaz); modül kimliği verilmedi.
+- Mobilin yer ricası kabul edildi (paket §3.6, AC-50).
+
+**Açık (sahibe sorulacak; FU09'u bekletmez) — K-FU09-15** (yanıtlandı: sekizinci tur)**:** Web'in "Plan dışı ziyaret" penceresinde de tür seçilsin mi? Seçenekler ve
+öneri paketin §18'indedir.
+
+Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
+
+## Sekizinci tur — "Plan dışı ziyaret" penceresinde tür (Beste, 2026-12-27)
+
+Soru önerisiyle koordinatör (CT) üzerinden iletildi.
+
+| Kimlik | Soru (öneri dahil) | Söz | Karar |
+|---|---|---|---|
+| K-FU09-15 | «Web'deki "Plan dışı ziyaret" penceresine de "yüz yüze / uzaktan" seçimi ekleyelim mi? Önerim: evet, ayrı küçük bir iş olarak.» | «ekleyelim» | **A.** Seçim bu pencereye de eklenir; ayrı küçük iş, WP-VW-W4-FIX-g'den sonra, sahibi Beste. FU09'un kapsamına girmez, FU09'a kod eklemez (paket §20) |
+
+"FIX-g'den sonra" sırası CT uygulamasıdır (sahibin sözü değildir): iki iş aynı pencereyi değiştirir.
+
+Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
+
+## Dokuzuncu tur — FU09 `ready-for-dev` (Beste, 2026-12-28)
+
+| Soru | Söz | Karar |
+|---|---|---|
+| «Mobil ziyaret paketini (FU09) "geliştirmeye hazır" durumuna geçireyim mi?» | «geçir» | MOD-0155-FU09 künyesi `draft` → `ready-for-dev`. İncelemesi UYGUN bulunan sürüm: `7734c9de` |
+
+Bu karar kod, push, PR, birleştirme ya da dağıtım izni değildir. Sıra: geçen sürümün bağımsız incelemesi → CT-APR-01 onay satırı →
+sahibin ayrı kod izni. `runtime_code_allowed: false` kalır.
