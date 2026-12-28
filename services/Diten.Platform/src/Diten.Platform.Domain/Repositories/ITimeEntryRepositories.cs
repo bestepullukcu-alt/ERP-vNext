@@ -121,6 +121,10 @@ public interface ILegalEntityTimeSettingRepository
 
     Task<LegalEntityTimeSetting?> GetByLegalEntityIdAsync(Guid legalEntityId, CancellationToken ct = default);
 
+    /// <summary>The settings of these legal entities, in ONE query; an entity with no row is simply absent.</summary>
+    Task<IReadOnlyList<LegalEntityTimeSetting>> ListByLegalEntityIdsAsync(
+        IReadOnlyCollection<Guid> legalEntityIds, CancellationToken ct = default);
+
     /// <summary>Is the timer switched on for ANY legal entity of the tenant? One cheap read — the transition hook's first
     /// question, so a tenant with the timer off everywhere pays nothing on a task write (v2 F6).</summary>
     Task<bool> AnyTimerEnabledAsync(CancellationToken ct = default);

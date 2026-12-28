@@ -48,6 +48,13 @@ public sealed class DismissTimeSuggestionHandler : IRequestHandler<DismissTimeSu
 
         var userId = _currentUser.UserId;
         var context = await _reader.LoadAsync(userId, monday, ct);
+        if (context.LocalDayUnreadable)
+        {
+            // The decision stores the suggestion's local date; a closed week is still dismissible, as before.
+            return Response<TimeSuggestionMutationDto>.Fail(TimesheetRules.LocalDayUnavailableMessage, 503,
+                TimeEntryReasonCodes.LocalDayUnavailable, request.CorrelationId);
+        }
+
         var suggestion = (await _suggestions.ListForWeekAsync(context, ct))
             .FirstOrDefault(s => s.Id == request.SuggestionId && s.Offered);
         if (suggestion is null)

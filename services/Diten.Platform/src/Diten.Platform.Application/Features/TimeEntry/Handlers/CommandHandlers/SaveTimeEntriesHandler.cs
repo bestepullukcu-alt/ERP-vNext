@@ -94,6 +94,11 @@ public sealed class SaveTimeEntriesHandler : IRequestHandler<SaveTimeEntriesComm
         var userId = _currentUser.UserId;
         var context = await _reader.LoadAsync(userId, monday, ct);
 
+        if (context.LocalDayUnreadable)
+        {
+            return Fail(TimesheetRules.LocalDayUnavailableMessage, 503, TimeEntryReasonCodes.LocalDayUnavailable, request);
+        }
+
         // ── The week must be open to writes (§12 "any write to a week") ──────────────────────────────────────────
         var refusal = TimesheetRules.WriteRefusal(context);
         if (refusal is not null)
@@ -111,13 +116,16 @@ public sealed class SaveTimeEntriesHandler : IRequestHandler<SaveTimeEntriesComm
             return Fail("A row's date is outside this week.", 400, TimeEntryReasonCodes.DateOutsideWeek, request);
         }
 
-        if (rows.Any(r => r.LocalDate > context.LocalToday))
+        var open = context.Open;
+        List<TimeEntryRow> existing = open is null ? [] : (await _entries.ListByWeekAsync(open.Id, ct)).ToList();
+
+        // DL-11 — after a move west the draft may already hold a row dated later than the person's today. Sent back
+        // unchanged (same day, target, minutes and source; a meeting row also the same meeting) it is not a new record of
+        // a future day. A new or a changed row is.
+        if (rows.Any(r => r.LocalDate > context.LocalToday && !AlreadyInDraft(existing, r)))
         {
             return Fail("Time cannot be recorded for a future day.", 400, TimeEntryReasonCodes.FutureDate, request);
         }
-
-        var open = context.Open;
-        List<TimeEntryRow> existing = open is null ? [] : (await _entries.ListByWeekAsync(open.Id, ct)).ToList();
 
         var typed = rows.Where(r => IsPersonTyped(SourceOf(r))).ToList();
         var captured = rows.Where(r => !IsPersonTyped(SourceOf(r))).ToList();
@@ -186,6 +194,11 @@ public sealed class SaveTimeEntriesHandler : IRequestHandler<SaveTimeEntriesComm
         }
 
         context = await _reader.LoadAsync(userId, monday, ct);
+        if (context.LocalDayUnreadable)
+        {
+            return Fail(TimesheetRules.LocalDayUnavailableMessage, 503, TimeEntryReasonCodes.LocalDayUnavailable, request);
+        }
+
         refusal = TimesheetRules.WriteRefusal(context);
         if (refusal is not null)
         {
@@ -407,6 +420,15 @@ public sealed class SaveTimeEntriesHandler : IRequestHandler<SaveTimeEntriesComm
 
     /// <summary>The rows the person writes themselves — typed, or accepted from the plan (D9).</summary>
     private static bool IsPersonTyped(TimeEntrySource source) => source is TimeEntrySource.Manual or TimeEntrySource.Plan;
+
+    /// <summary>The sent row says nothing the draft does not already say: day, target, minutes and source (DL-11).</summary>
+    private static bool AlreadyInDraft(IEnumerable<TimeEntryRow> existing, TimeEntryRowRequest row)
+    {
+        var source = SourceOf(row);
+        return existing.Any(e => e.Source == source && e.LocalDate == row.LocalDate && e.TaskItemId == row.TaskItemId
+                                 && e.CategoryCode == row.CategoryCode && e.DurationMinutes == row.DurationMinutes
+                                 && (source != TimeEntrySource.Meeting || e.SourceRef == row.SourceRef));
+    }
 
     /// <summary>The row's declared source. The validator guarantees one of the four names is present.</summary>
     private static TimeEntrySource SourceOf(TimeEntryRowRequest row)

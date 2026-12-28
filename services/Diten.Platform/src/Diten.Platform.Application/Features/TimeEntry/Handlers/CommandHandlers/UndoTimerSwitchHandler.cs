@@ -52,7 +52,13 @@ public sealed class UndoTimerSwitchHandler : IRequestHandler<UndoTimerSwitchComm
             return Fail("This switch can no longer be undone.", 409, TimeEntryReasonCodes.TimerUndoExpired, request);
         }
 
-        if (!await _timer.IsEnabledForAsync(userId, ct))
+        var gate = await _timer.StartGateAsync(userId, ct);
+        if (gate == TimerStartGate.Unreadable)
+        {
+            return Fail(TimesheetRules.LocalDayUnavailableMessage, 503, TimeEntryReasonCodes.LocalDayUnavailable, request);
+        }
+
+        if (gate == TimerStartGate.Off)
         {
             return Fail("The timer is not switched on for your legal entity.", 409,
                 TimeEntryReasonCodes.TimerDisabledForLegalEntity, request);
@@ -75,6 +81,11 @@ public sealed class UndoTimerSwitchHandler : IRequestHandler<UndoTimerSwitchComm
         // StartAsync closes the running (switched-to) segment as a switch, then starts the previous target from now.
         var outcome = await _timer.StartAsync(
             userId, new TimerTarget(previous.TaskItemId, previous.CategoryCode), TimerStartSource.UndoSwitch, null, ct);
+        if (outcome.ReasonCode == TimeEntryReasonCodes.LocalDayUnavailable)
+        {
+            return Fail(TimesheetRules.LocalDayUnavailableMessage, 503, outcome.ReasonCode, request);
+        }
+
         if (outcome.ReasonCode is not null)
         {
             return Fail("Another start for you landed at the same moment; reload and retry.", 409, outcome.ReasonCode, request);

@@ -8,7 +8,9 @@ namespace Diten.Platform.Application.Features.TimeEntry.Services;
 
 /// <summary>
 /// Everything a week handler needs to decide anything: the person's revisions of the week, which one is open and
-/// which one is in force, the tenant-zone calendar of its seven days (targets, holidays) and the person's local today.
+/// which one is in force, the calendar of its seven days (targets, holidays) and the person's local today — in the time
+/// zone of the person's company (DL-11; the tenant's when the company has none). <see cref="LocalDayUnreadable"/> says
+/// that zone could not be read: the rest is still filled, for reading, and no write may decide by it.
 /// </summary>
 public sealed record TimesheetWeekContext(
     Guid UserId,
@@ -17,7 +19,8 @@ public sealed record TimesheetWeekContext(
     TimeZoneInfo Zone,
     DateOnly LocalToday,
     IReadOnlyList<TimesheetWeek> Revisions,
-    IReadOnlyList<WorkingDay> Days)
+    IReadOnlyList<WorkingDay> Days,
+    bool LocalDayUnreadable = false)
 {
     /// <summary>The Draft or Submitted revision, if any (at most one — a unique index says so).</summary>
     public TimesheetWeek? Open => Revisions.FirstOrDefault(r => r.IsOpen);
@@ -57,7 +60,8 @@ public sealed class TimesheetWeekReader : ITimesheetWeekReader
         var hours = await _workingHours.GetWorkingWindowsAsync(userId, monday, monday.AddDays(6), ct);
         var localToday = WeekCalendar.LocalDateOf(_clock.GetUtcNow(), hours.TimeZone);
         var revisions = await _weeks.ListRevisionsAsync(userId, weekKey, ct);
-        return new TimesheetWeekContext(userId, weekKey, monday, hours.TimeZone, localToday, revisions, hours.Days);
+        return new TimesheetWeekContext(userId, weekKey, monday, hours.TimeZone, localToday, revisions, hours.Days,
+            hours.ZoneSource == CompanyTimeZoneSource.Unreadable);
     }
 }
 
@@ -67,10 +71,16 @@ public static class TimesheetRules
     /// <summary>
     /// Why the person may NOT write to the week's open draft right now, or null when they may (pack §12 row "any write
     /// to a week"): the revision must be a Draft, and inside the edit window unless a time admin reopened it or it is a
-    /// correction (corrections are not bound by the window in v1 — §20).
+    /// correction (corrections are not bound by the window in v1 — §20). A local date that cannot be known comes first:
+    /// nothing about the window can be decided without it (DL-11).
     /// </summary>
     public static string? WriteRefusal(TimesheetWeekContext context)
     {
+        if (context.LocalDayUnreadable)
+        {
+            return TimeEntryReasonCodes.LocalDayUnavailable;
+        }
+
         var open = context.Open;
         if (open is null)
         {
@@ -95,6 +105,10 @@ public static class TimesheetRules
 
         return null;
     }
+
+    /// <summary>What a refused write says when the person's local date cannot be known (503).</summary>
+    public const string LocalDayUnavailableMessage =
+        "The local date cannot be determined right now, so nothing was changed. Try again later.";
 
     /// <summary>Per-day totals of a set of rows.</summary>
     public static IReadOnlyDictionary<DateOnly, int> DayTotals(IEnumerable<TimeEntryRow> entries)
