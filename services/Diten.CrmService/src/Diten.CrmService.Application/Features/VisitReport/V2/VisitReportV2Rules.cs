@@ -323,6 +323,10 @@ public static class VisitReportV2Rules
             if (s.Objections.Concat<object>(s.Requests).Count() > VisitReportV2Limits.MaxRows) return "Too many rows.";
         }
 
+        // WP-VW-W4-FIX-f — the pharmacy numbers are optional (null passes), never negative or absurd.
+        if ((body.Pharmacy?.Stock ?? new List<VisitReportStockRow>()).Any(r => r.Quantity is < 0 or > VisitReportV2Limits.MaxStockQuantity)) return "stock quantity is 0–100000.";
+        if ((body.Pharmacy?.Sales ?? new List<VisitReportSalesRow>()).Any(r => r.BoxesPerMonth is < 0 or > VisitReportV2Limits.MaxBoxesPerMonth)) return "boxesPerMonth is 0–100000.";
+
         return null;
     }
 

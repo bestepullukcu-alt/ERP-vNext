@@ -1391,4 +1391,6 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Liaisons des utilisateurs fournisseurs</value>
   </data>
+  <data name="Nav.Module.LEAVE" xml:space="preserve"><value>Congés</value></data>
+  <data name="Perm.Entity.TYPES" xml:space="preserve"><value>Types de congé</value></data>
 </root>
