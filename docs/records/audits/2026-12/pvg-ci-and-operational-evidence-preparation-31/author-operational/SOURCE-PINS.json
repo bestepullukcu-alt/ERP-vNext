@@ -1,0 +1,410 @@
+{
+  "format": "pvg-operational-evidence-source-pins-v1",
+  "author_role": "delegated technical-document author",
+  "requested_profile": {
+    "model": "inherited Codex parent profile",
+    "effort": "inherited parent profile"
+  },
+  "actual_profile": {
+    "exact_model": "UNKNOWN_UNMEASURED",
+    "effort": "UNKNOWN_UNMEASURED"
+  },
+  "repository": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "head_before": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+  "head_after": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+  "status_porcelain_before": "",
+  "status_porcelain_after": "",
+  "main_context": {
+    "git_ref": "202dde1d25d780e048ba95cc58358e9917341587",
+    "commit_exists": true,
+    "role": "parent-supplied main context; not combined runtime proof"
+  },
+  "future_repo_path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/OPERATIONAL-EVIDENCE-COLLECTION-DRAFT.md",
+  "future_source_pins_path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-operational/SOURCE-PINS.json",
+  "output_draft_sha256": "24e5f208762971fba15e5c5e7c80b19c5b9315d8683592e5012893c05d0357f2",
+  "future_relative_links": [
+    {
+      "link": "../../../../execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "resolved_repo_path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "../../../../execution/domains/pharmacovigilance/domain-config.md",
+      "resolved_repo_path": "execution/domains/pharmacovigilance/domain-config.md",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "../../../records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "resolved_repo_path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "../pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "resolved_repo_path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "../../../guides/operations/control-tower-sop.md",
+      "resolved_repo_path": "docs/guides/operations/control-tower-sop.md",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "../../../../services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgIntakeDraftApplicationServiceTests.cs",
+      "resolved_repo_path": "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgIntakeDraftApplicationServiceTests.cs",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "../../../../services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeAuthenticationTests.cs",
+      "resolved_repo_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeAuthenticationTests.cs",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "RBAC-CONSUMPTION-DRAFT.md",
+      "resolved_repo_path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "resolved_repo_path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "WORKFLOW-CONSUMPTION-DRAFT.md",
+      "resolved_repo_path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/WORKFLOW-CONSUMPTION-DRAFT.md",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "resolved_repo_path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "TRACE-BUNDLE-CONSUMPTION-DRAFT.md",
+      "resolved_repo_path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/TRACE-BUNDLE-CONSUMPTION-DRAFT.md",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "RETENTION-BOUNDARY-DRAFT.md",
+      "resolved_repo_path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RETENTION-BOUNDARY-DRAFT.md",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "../pvg-mod0230-audit-event-v1-2026-12-08/DRAFT-02.md",
+      "resolved_repo_path": "docs/roadmap/plans/pvg-mod0230-audit-event-v1-2026-12-08/DRAFT-02.md",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    },
+    {
+      "link": "../../../records/audits/2026-12/pvg-field-evidence-preparation-29/CT-DECISIONS-2026-12-28.json",
+      "resolved_repo_path": "docs/records/audits/2026-12/pvg-field-evidence-preparation-29/CT-DECISIONS-2026-12-28.json",
+      "verified_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "exists": true
+    }
+  ],
+  "sources": [
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": ".agents/skills/control-tower/SKILL.md",
+      "blob": "76cc3d312a500fae72f0304e9a62c908508d0265",
+      "raw_git_sha256": "f5985d8b36e05f9318a698a4994007cf1c78a68dd4fd79b7b3c14c1138e4e135",
+      "raw_git_bytes": 8399,
+      "disk_sha256": "3d70a339525e6c99e856a3c3fac59fd7c08369fe7dcdd11a88e93dfbd697b9ee",
+      "disk_bytes": 8502,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": ".antigravity/rules/code-style.md",
+      "blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+      "raw_git_sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+      "raw_git_bytes": 7831,
+      "disk_sha256": "92e72d40029336bbb69291604f96eacc142a1c6500678aa596d2e95a388d978e",
+      "disk_bytes": 8069,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+      "raw_git_sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+      "raw_git_bytes": 4057,
+      "disk_sha256": "6e3d7675c3e3f2c3ac8ced1258a91908df9ce9332b4e8e4745c95cee11bd8802",
+      "disk_bytes": 4125,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": ".antigravity/rules/docs-organization.md",
+      "blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "raw_git_sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "raw_git_bytes": 8891,
+      "disk_sha256": "c9d363f5eb7275e5c0ccf460abaa6d03fb16f862d6cbb7f4df9711bdbca0cacb",
+      "disk_bytes": 9050,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": ".antigravity/rules/git-safety.md",
+      "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "raw_git_sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "raw_git_bytes": 5001,
+      "disk_sha256": "91e467e3243ab5e8b32bc890854508a6af0bf53e30e66b189dbd1cfb969ae74a",
+      "disk_bytes": 5088,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+      "raw_git_sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+      "raw_git_bytes": 4760,
+      "disk_sha256": "026b3c612c4bc4402215a34b56e4459a924deb2e9e16840175811f10f296413e",
+      "disk_bytes": 4825,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": ".antigravity/rules/security-jwt.md",
+      "blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+      "raw_git_sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+      "raw_git_bytes": 2882,
+      "disk_sha256": "ac26349504eabae651c7f04ea8e81daaf188750ee00e5bda55ce3a4aed8e0aa0",
+      "disk_bytes": 2936,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": ".antigravity/rules/status-reporting-and-evidence.md",
+      "blob": "463241d81c7776fbe9f788e72c890a104ea53abb",
+      "raw_git_sha256": "fa39202f1aca2ee171dedfc363d6653bf1a1cdb651603b2a15355140e4afacdd",
+      "raw_git_bytes": 19325,
+      "disk_sha256": "eb80e08031f6fda4b4e593a4b0e226c010cf8361916fbaa0bcaad4999dfe3e3e",
+      "disk_bytes": 19590,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "AGENTS.md",
+      "blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+      "raw_git_sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+      "raw_git_bytes": 21989,
+      "disk_sha256": "823e325166ad26c4695910288e51feffc3a23bf71cb847c074240f8f84a5f381",
+      "disk_bytes": 22299,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "raw_git_sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "raw_git_bytes": 101350,
+      "disk_sha256": "5fa81b64c681b955e7c48f9fa95a1fceb080e92cc7770ad8e935d630e0c6fcf0",
+      "disk_bytes": 102282,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+      "raw_git_sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+      "raw_git_bytes": 122665,
+      "disk_sha256": "63be068c6d68048ea36f4a35d5395e3349c8aeb739777e9f00b38518a2443839",
+      "disk_bytes": 125497,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "docs/records/audits/2026-12/pvg-field-evidence-preparation-29/CT-DECISIONS-2026-12-28.json",
+      "blob": "6a026a14db3503520fd0e6c5bc1a611c73861096",
+      "raw_git_sha256": "e2f3304230fef9c06438b8950094f3bc4a753cc1d53232850e6b4a83e09cdcf3",
+      "raw_git_bytes": 3506,
+      "disk_sha256": "e2f3304230fef9c06438b8950094f3bc4a753cc1d53232850e6b4a83e09cdcf3",
+      "disk_bytes": 3506,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "raw_git_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "raw_git_bytes": 3867,
+      "disk_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "disk_bytes": 3867,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "docs/roadmap/plans/pvg-mod0230-audit-event-v1-2026-12-08/DRAFT-02.md",
+      "blob": "c1b9b0ea00216048e6c9fa4e5e53401ed72d8977",
+      "raw_git_sha256": "a9916993e640fafa78292e4bb789e7c7f25c5ff5dae37459a661e03a31470f9e",
+      "raw_git_bytes": 24987,
+      "disk_sha256": "a9916993e640fafa78292e4bb789e7c7f25c5ff5dae37459a661e03a31470f9e",
+      "disk_bytes": 24987,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "blob": "b666da3320147f83a562cc829cffa19f87e46157",
+      "raw_git_sha256": "6321d8173bce4923a3aa21ce0ff932c9b221d7e9013b397311d39195bc5bcf34",
+      "raw_git_bytes": 7454,
+      "disk_sha256": "6321d8173bce4923a3aa21ce0ff932c9b221d7e9013b397311d39195bc5bcf34",
+      "disk_bytes": 7454,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "blob": "1f2588b596bcb3fd1340c9636356eddab6400730",
+      "raw_git_sha256": "c8269704ce6ee9d9e4646e8430a36cfe4cbaa94664a3435e6d333f30387ded12",
+      "raw_git_bytes": 7187,
+      "disk_sha256": "c8269704ce6ee9d9e4646e8430a36cfe4cbaa94664a3435e6d333f30387ded12",
+      "disk_bytes": 7187,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+      "blob": "651ddd6cfadb5c9eddfea2d183eab21d9fc61fa9",
+      "raw_git_sha256": "1a748e8572acb0b5a8a46c110a0dc5886a7a72d7b9122d5a17a18171e02f3e5b",
+      "raw_git_bytes": 7071,
+      "disk_sha256": "1a748e8572acb0b5a8a46c110a0dc5886a7a72d7b9122d5a17a18171e02f3e5b",
+      "disk_bytes": 7071,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RETENTION-BOUNDARY-DRAFT.md",
+      "blob": "3aa3438a3dd0e336cc9af91b4feeb002b42f3f1c",
+      "raw_git_sha256": "6cdc7ef96a0c20ca903e9a618f155cfdd652a5b1cba7b1e1ea81a45c8adba7c4",
+      "raw_git_bytes": 6221,
+      "disk_sha256": "6cdc7ef96a0c20ca903e9a618f155cfdd652a5b1cba7b1e1ea81a45c8adba7c4",
+      "disk_bytes": 6221,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/TRACE-BUNDLE-CONSUMPTION-DRAFT.md",
+      "blob": "1f71f883396f991cff70be9a99ae455da70c49f1",
+      "raw_git_sha256": "79fe6139d39f6f6ac345173a1f91717c7e683461b0e1c902cadc44676f04c851",
+      "raw_git_bytes": 7103,
+      "disk_sha256": "79fe6139d39f6f6ac345173a1f91717c7e683461b0e1c902cadc44676f04c851",
+      "disk_bytes": 7103,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/WORKFLOW-CONSUMPTION-DRAFT.md",
+      "blob": "e67053cd1ced5d5d9d991c2fc42374f081eff618",
+      "raw_git_sha256": "b5038c8c33e130d5ca71c909564dbb6cb99be632d9cfee302d19823ea53f9b44",
+      "raw_git_bytes": 7386,
+      "disk_sha256": "b5038c8c33e130d5ca71c909564dbb6cb99be632d9cfee302d19823ea53f9b44",
+      "disk_bytes": 7386,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "blob": "64c5325297402b9e9cd1991d68c3ce253af55368",
+      "raw_git_sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "raw_git_bytes": 13203,
+      "disk_sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "disk_bytes": 13203,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "blob": "d79d1431cda448137997c61a88072e83953d266e",
+      "raw_git_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "raw_git_bytes": 51000,
+      "disk_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "disk_bytes": 51000,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "raw_git_sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "raw_git_bytes": 526854,
+      "disk_sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "disk_bytes": 526854,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718",
+      "raw_git_sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+      "raw_git_bytes": 25799,
+      "disk_sha256": "d20062123ae383b6765b52847d492126a3f317022630d2620f4009a40c311d82",
+      "disk_bytes": 26493,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "blob": "311177b4ca4522be0480650b09dee117e210e622",
+      "raw_git_sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+      "raw_git_bytes": 16006,
+      "disk_sha256": "7c62a54337b30759ee9cba2cb83b4c5f46897223c378b0eb3b230fef6afae4b4",
+      "disk_bytes": 16375,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "raw_git_sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+      "raw_git_bytes": 36596,
+      "disk_sha256": "c1b5ad4a9fdf6ff819be5a845a818079ae32211b9c9d694a4fb5b8d2a79f50b5",
+      "disk_bytes": 37471,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeAuthenticationTests.cs",
+      "blob": "ff5da5a46b818a5e3e8007f26d8e510e0d4fda5f",
+      "raw_git_sha256": "b55561c5dc00be3bb1c64174ef29af12deaf19005516f7e540760351a3acb92e",
+      "raw_git_bytes": 25466,
+      "disk_sha256": "945e111e2b52ab2333c46e4184660a233eb04cc208c4445e16d8108380747f5a",
+      "disk_bytes": 26073,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/DenyAllRegPvBasePortTests.cs",
+      "blob": "46df6fd3c28ab901e04a11e8fde440ae6daacf96",
+      "raw_git_sha256": "b8668a2407462df61e3342210cfb7b8291c5ab4822f2cecea116bc47f067a767",
+      "raw_git_bytes": 4385,
+      "disk_sha256": "0d9377243649b89b60e5d6354c175df0ef6e3f115ce5b3e7c06a2db9b65f585b",
+      "disk_bytes": 4511,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    },
+    {
+      "git_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgIntakeDraftApplicationServiceTests.cs",
+      "blob": "54999140cf51374fea9a38fb4da72aedd17a61e4",
+      "raw_git_sha256": "4af91c09a59607c7e612a4c90f89d0084190c6cc9b9a4cb589dd133db1343713",
+      "raw_git_bytes": 76883,
+      "disk_sha256": "8ba1eb601af0b78a40ecae6529b23c8b0cfa79674838a486cc42e4d8c13841c0",
+      "disk_bytes": 78581,
+      "read_scope": "bounded targeted source inspection; full-file hash is identity only"
+    }
+  ],
+  "boundary": "External preparation only. No repository write, Git mutation, build/test/runtime/install/network, external message, self-review verdict or approval record."
+}
