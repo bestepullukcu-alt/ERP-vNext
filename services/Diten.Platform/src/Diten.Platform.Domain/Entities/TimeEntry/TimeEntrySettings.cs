@@ -33,4 +33,13 @@ public sealed class LegalEntityTimeSetting : TenantScopedEntity
 
     /// <summary>Required when switching on; the legal basis the tenant admin recorded (§22).</summary>
     public string? Reason { get; set; }
+
+    /// <summary>DL-11 (pack §5.6) — the company's IANA time zone, at most 64 characters; null = the tenant's zone. Written
+    /// only by its own command, never by the switch. A row written before DL-11 has none of the three fields.</summary>
+    public string? TimeZoneId { get; set; }
+
+    /// <summary>UTC; null while the time zone was never written.</summary>
+    public DateTime? TimeZoneChangedAtUtc { get; set; }
+
+    public Guid? TimeZoneChangedByUserId { get; set; }
 }
