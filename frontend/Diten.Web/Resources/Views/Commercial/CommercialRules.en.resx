@@ -271,6 +271,9 @@
   <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
     <value>The account data cannot be read right now. Nothing was changed; try again shortly.</value>
   </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>Your approval was recorded but has not been applied to the list yet. No need to approve again; reopen the list shortly to see the result.</value>
+  </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>The file could not be read. Use xlsx or csv up to 5 MB with the named columns.</value>
   </data>

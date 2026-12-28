@@ -271,6 +271,9 @@
   <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
     <value>Les données des comptes sont illisibles pour le moment. Rien n'a été modifié ; réessayez dans un instant.</value>
   </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>Votre approbation a été enregistrée mais n'est pas encore appliquée à la liste. Inutile d'approuver de nouveau ; rouvrez la liste dans un instant pour voir le résultat.</value>
+  </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>Le fichier n'a pas pu être lu. Utilisez un xlsx ou csv de 5 Mo au plus avec les colonnes indiquées.</value>
   </data>

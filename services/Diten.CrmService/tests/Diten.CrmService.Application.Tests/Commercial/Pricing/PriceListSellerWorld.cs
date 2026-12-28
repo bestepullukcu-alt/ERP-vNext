@@ -49,7 +49,7 @@ public sealed class PricingMongo : IDisposable
     public void Clear()
     {
         foreach (var name in new[] { "commercial_price_lists", "commercial_price_list_items", "commercial_price_list_imports",
-                     "commercial_price_list_import_rows", "accounts", "account_relationships" }.SelectMany(n => new[] { n, n + "_fu04_rollback" }))
+                     "commercial_price_list_import_rows", "commercial_pricing_change_log", "accounts", "account_relationships" }.SelectMany(n => new[] { n, n + "_fu04_rollback" }))
         {
             Raw(name).DeleteMany(new BsonDocument());
         }
@@ -308,8 +308,11 @@ internal static class MongoScript
           return answer.value;
         };
         globalThis.print = (...parts) => send({ op: 'print', text: parts.join(' ') });
+        globalThis.require = require;
+        globalThis.NumberLong = text => ({ $numberLong: String(text) });
         globalThis.db = { getCollection: c => ({
           countDocuments: f => call('count', c, f), deleteMany: f => call('deleteMany', c, f),
+          insertOne: d => call('insertOne', c, d), getIndexes: () => call('getIndexes', c, {}),
           updateMany: (f, u) => call('updateMany', c, f, u), updateOne: (f, u) => call('updateOne', c, f, u),
           find: (f, p) => ({ toArray: () => call('find', c, f || {}, p || {}) }), aggregate: p => ({ toArray: () => call('aggregate', c, { p }) })
         }) };
@@ -374,6 +377,8 @@ internal static class MongoScript
             return new BsonDocument("value", message["op"].AsString switch
             {
                 "count" => (BsonValue)(int)rows.CountDocuments(args[0]),
+                "insertOne" => Insert(rows, args[0]),
+                "getIndexes" => new BsonArray(rows.Indexes.List().ToList()),
                 "deleteMany" => new BsonDocument("deletedCount", (int)rows.DeleteMany(args[0]).DeletedCount),
                 "updateMany" => new BsonDocument("modifiedCount", (int)rows.UpdateMany(args[0], args[1]).ModifiedCount),
                 "updateOne" => new BsonDocument("modifiedCount", (int)rows.UpdateOne(args[0], args[1]).ModifiedCount),
@@ -386,6 +391,12 @@ internal static class MongoScript
         {
             return new BsonDocument { ["error"] = ex.Message, ["code"] = ex.WriteError?.Code ?? 0 };
         }
+    }
+
+    private static BsonDocument Insert(IMongoCollection<BsonDocument> rows, BsonDocument row)
+    {
+        rows.InsertOne(row);
+        return new BsonDocument("acknowledged", true);
     }
 
     private static BsonArray Aggregate(IMongoCollection<BsonDocument> rows, BsonArray stages)

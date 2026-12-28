@@ -636,7 +636,9 @@ public sealed class DecidePriceListHandler : IRequestHandler<DecidePriceListComm
 
             if (current.SellerAccountId is not null)
             {
-                return PricingCommon.AccountsUnavailable<PriceListDto>(); // deferred: the next read applies the approval
+                // the accounts could not be read or the list kept changing: MOD-0023 has the decision, the next read applies it
+                return PricingCommon.Fail<PriceListDto>(PricingErrors.PriceListApprovalPending,
+                    "The approval was recorded but is not applied to the list yet; it is applied when the list is read again.", 409);
             }
         }
 

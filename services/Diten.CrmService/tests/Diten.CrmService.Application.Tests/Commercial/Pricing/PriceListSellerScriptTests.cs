@@ -1,6 +1,9 @@
+using Diten.CrmService.Application.Features.Commercial.Pricing;
 using Diten.CrmService.Application.Features.Commercial.Sellers;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Entities.Commercial;
+using Diten.CrmService.Domain.Repositories.Commercial;
+using Diten.CrmService.Persistence.Repositories.Commercial;
 using MongoDB.Bson;
 using MongoDB.Driver;
 using Xunit;
@@ -175,6 +178,199 @@ public sealed class PriceListSellerScriptTests(PricingMongo mongo) : IDisposable
         Assert.Contains("yazılan liste: 3", output);
         Assert.Equal(PriceListPhases.InForce, SellerWorld.Ok(await _w.Read(ofSub.Id)).Phase);
     }
+
+    // ── the two indexes: measured, required, reported (§4.6) ───────────────────────────────────────
+
+    private const string ReadIndex = "ix_commercial_price_lists_tenant_le_seller_status_from";
+    private const string UniqueIndex = "ux_commercial_price_lists_tenant_le_seller_distributor_from_published";
+    private const string EarlierIndex = "ix_commercial_price_lists_tenant_le_country_status_from";
+    private const string LaterIndex = "ux_commercial_price_list_items_tenant_list_sku";
+
+    private string Check()
+    {
+        var (exit, output, error) = MongoScript.Run(mongo.Db, "mod0156-fu04-distributor-recompute.js", ("FU04_MODE", "CHECK"));
+        Assert.True(exit == 0, output + error);
+        return output;
+    }
+
+    private bool HasIndex(string collection, string name) => mongo.Raw(collection).Indexes.List().ToList().Any(i => i["name"] == name);
+
+    /// <summary>An index of another shape under the name: creating the real one fails with a conflict.</summary>
+    private void Occupy(string name)
+    {
+        mongo.Raw(Lists).Indexes.DropOne(name);
+        mongo.Raw(Lists).Indexes.CreateOne(new CreateIndexModel<BsonDocument>(new BsonDocument("Occupied_" + name, 1), new CreateIndexOptions { Name = name }));
+    }
+
+    /// <summary>The start of the service; returns what it wrote to the standard error.</summary>
+    private string StartService()
+    {
+        var before = Console.Error;
+        using var captured = new StringWriter();
+        Console.SetError(TextWriter.Synchronized(captured));
+        try
+        {
+            mongo.RestoreIndexes();
+        }
+        finally
+        {
+            Console.SetError(before);
+        }
+
+        return captured.ToString();
+    }
+
+    private void WithIndexesRestored(Action test)
+    {
+        try
+        {
+            test();
+        }
+        finally
+        {
+            mongo.Clear();
+            foreach (var name in new[] { ReadIndex, UniqueIndex, EarlierIndex }.Where(n => HasIndex(Lists, n)))
+            {
+                mongo.Raw(Lists).Indexes.DropOne(name);
+            }
+
+            mongo.RestoreIndexes();
+        }
+    }
+
+    [Fact]
+    public async Task F1_a_pair_that_stops_the_unique_index_is_reported_and_stops_nothing_else()
+    {
+        var distributor = await _w.Account();
+        mongo.Raw(Lists).Indexes.DropOne(UniqueIndex);
+        mongo.Raw(Lists).Indexes.DropOne(ReadIndex);
+        mongo.Raw(Items).Indexes.DropOne(LaterIndex);
+        await _w.Seed(distributor, distributor, _w.Today);
+        await _w.Seed(distributor, distributor, _w.Today);
+        WithIndexesRestored(() =>
+        {
+            var errors = StartService();
+
+            Assert.Contains($"Index={UniqueIndex} Reason=11000 DuplicateKey", errors);
+            Assert.DoesNotContain(ReadIndex, errors);
+            Assert.DoesNotContain(SellerWorld.Tenant.ToString("D"), errors);
+            Assert.DoesNotContain(distributor.ToString("D"), errors);
+            Assert.Equal((false, true, true), (HasIndex(Lists, UniqueIndex), HasIndex(Lists, ReadIndex), HasIndex(Items, LaterIndex)));
+        });
+        Assert.DoesNotContain("commercial_price_lists", StartService());
+    }
+
+    [Fact]
+    public void F1_neither_an_earlier_index_nor_the_other_one_keeps_an_index_from_being_created() => WithIndexesRestored(() =>
+    {
+        Occupy(EarlierIndex);
+        mongo.Raw(Lists).Indexes.DropOne(UniqueIndex);
+        mongo.Raw(Lists).Indexes.DropOne(ReadIndex);
+        StartService();
+        Assert.Equal((true, true), (HasIndex(Lists, UniqueIndex), HasIndex(Lists, ReadIndex)));
+
+        Occupy(ReadIndex);
+        mongo.Raw(Lists).Indexes.DropOne(UniqueIndex);
+        Assert.Contains($"Index={ReadIndex} Reason=", StartService());
+        Assert.True(HasIndex(Lists, UniqueIndex));
+    });
+
+    [Fact]
+    public async Task F1_the_check_counts_the_pairs_of_every_tenant_and_names_a_missing_index_without_writing()
+    {
+        var output = Check();
+        Assert.Contains("çift yayımlı liste: 0", output);
+        Assert.Contains($"indeks {ReadIndex}: var", output);
+        Assert.Contains($"indeks {UniqueIndex}: var", output);
+
+        var distributor = await _w.Account();
+        mongo.Raw(Lists).Indexes.DropOne(UniqueIndex);
+        Occupy(ReadIndex);
+        var first = await _w.Seed(distributor, distributor, _w.Today, tenant: PricingWorld.OtherTenant);
+        var second = await _w.Seed(distributor, distributor, _w.Today, tenant: PricingWorld.OtherTenant);
+        await _w.Seed(distributor, distributor, _w.Today);
+        await _w.Seed(distributor, distributor, _w.Today, status: PriceListStatuses.Draft);
+        await _w.Seed(null, null, _w.Today);
+        await _w.Seed(null, null, _w.Today);
+        var before = await mongo.Raw(Lists).Find(new BsonDocument()).ToListAsync();
+        WithIndexesRestored(() =>
+        {
+            output = Check();
+
+            Assert.Contains("çift yayımlı liste: 1", output);
+            Assert.Contains(first.Id.ToString("D"), output);
+            Assert.Contains(second.Id.ToString("D"), output);
+            Assert.Contains($"indeks {UniqueIndex}: YOK", output);
+            Assert.Contains($"indeks {ReadIndex}: FARKLI", output);
+            Assert.Equal(before, mongo.Raw(Lists).Find(new BsonDocument()).ToList());
+        });
+        Assert.NotEqual(0, MongoScript.Run(mongo.Db, "mod0156-fu04-distributor-recompute.js", ("FU04_MODE", "CHEK")).Exit);
+    }
+
+    [Fact]
+    public async Task F1_the_recomputation_writes_nothing_without_the_unique_index()
+    {
+        var main = await _w.Account();
+        var sub = await _w.Account(parent: main);
+        await _w.Link(sub, main);
+        var list = await _w.Seed(sub, main, _w.Today);
+        var before = await Distributors();
+        mongo.Raw(Lists).Indexes.DropOne(UniqueIndex);
+        try
+        {
+            var (exit, _, error) = MongoScript.Run(mongo.Db, "mod0156-fu04-distributor-recompute.js", ("FU04_TENANT_ID", SellerWorld.Tenant.ToString("D")),
+                ("FU04_LIST_IDS", list.Id.ToString("D")), ("FU04_APPLY", "YES"));
+
+            Assert.NotEqual(0, exit);
+            Assert.Contains("DUR: tekil indeks yok", error);
+            Assert.Equal(before, await Distributors());
+        }
+        finally
+        {
+            mongo.RestoreIndexes();
+        }
+    }
+
+    // ── the change log of the recomputation ───────────────────────────────────────────────────────
+
+    [Fact]
+    public async Task F6_a_written_list_leaves_the_row_the_application_would_write_and_the_rollback_keeps_it()
+    {
+        var main = await _w.Account();
+        var sub = await _w.Account(parent: main);
+        await _w.Link(sub, main);
+        var list = await _w.Seed(sub, main, _w.Today);
+        var skipped = await _w.Seed(sub, main, _w.Today.AddDays(1), status: PriceListStatuses.InReview);
+        Recompute();
+        Assert.Equal(0, Count(Log));
+
+        Recompute(list.Id, skipped.Id);
+
+        var row = await mongo.Raw(Log).Find(new BsonDocument()).SingleAsync();
+        var repository = new PricingChangeLogRepository(mongo.Db);
+        var filter = new PricingChangeLogFilter([PricingChangeEntityTypes.PriceList], list.Id, null, null, null, null);
+        var read = Assert.Single((await repository.ListAsync(SellerWorld.Tenant, filter, 0, 10, default)).Items);
+        Assert.Equal((PricingChangeEntityTypes.PriceList, list.Id, list.Version + 1, (Guid?)list.FamilyId, PricingChangeActions.Updated),
+            (read.EntityType, read.EntityId, read.EntityVersion, read.ParentId, read.Action));
+        Assert.Equal("script:mod0156-fu04-distributor-recompute", read.ByUserId);
+        Assert.InRange(read.At, DateTimeOffset.UtcNow.AddMinutes(-2), DateTimeOffset.UtcNow.AddMinutes(2));
+
+        // the same row by the application's own writer: the same fields, types and change
+        await new PricingChangeLogWriter(repository).WriteAsync(SellerWorld.Tenant, PricingChangeEntityTypes.PriceList, list.Id, list.Version + 1,
+            list.FamilyId, PricingChangeActions.Updated, "someone", PricingChangeLogWriter.Diff(("distributorAccountId", main, sub)), default);
+        var own = await mongo.Raw(Log).Find(new BsonDocument("ByUserId", "someone")).SingleAsync();
+        Assert.Equal(own["Changes"], row["Changes"]);
+        Assert.Equal(Shape(own), Shape(row));
+
+        Rollback("DL-1");
+        Assert.Equal((0L, 2L), (Count(Lists), Count(Log)));
+        Assert.Equal(2, (await repository.ListAsync(SellerWorld.Tenant, filter, 0, 10, default)).Total);
+    }
+
+    private const string Log = "commercial_pricing_change_log";
+
+    private static IEnumerable<string> Shape(BsonDocument row)
+        => row.Elements.Select(e => $"{e.Name}:{e.Value.BsonType}" + (e.Value is BsonArray a ? $"[{string.Join(',', a.Select(x => x.BsonType))}]" : "")).Order(StringComparer.Ordinal);
 
     [Fact]
     public async Task AC41_a_main_distributor_above_the_link_counts_an_ended_link_does_not_and_a_taken_day_is_skipped()

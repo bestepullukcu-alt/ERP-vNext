@@ -271,6 +271,9 @@
   <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
     <value>目前无法读取客户数据。未做任何更改；请稍后重试。</value>
   </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>您的批准已记录，但尚未应用到该价目表。无需再次批准；请稍后重新打开价目表查看结果。</value>
+  </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>无法读取文件。请使用不超过 5 MB 且含指定列的 xlsx 或 csv。</value>
   </data>

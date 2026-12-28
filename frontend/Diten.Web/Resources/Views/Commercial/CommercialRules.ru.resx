@@ -271,6 +271,9 @@
   <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
     <value>Данные контрагентов сейчас недоступны. Ничего не изменено; повторите попытку чуть позже.</value>
   </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>Ваше утверждение зарегистрировано, но ещё не применено к прайс-листу. Утверждать повторно не нужно; чуть позже откройте прайс-лист снова, чтобы увидеть результат.</value>
+  </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>Файл не прочитан. Используйте xlsx или csv до 5 МБ с указанными столбцами.</value>
   </data>

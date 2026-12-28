@@ -2413,23 +2413,6 @@ public static class DependencyInjection
                 Builders<Domain.Entities.Commercial.PriceList>.IndexKeys.Ascending(l => l.TenantId).Ascending(l => l.LegalEntityId)
                     .Ascending(l => l.CountryCode).Ascending(l => l.Status).Ascending(l => l.ValidFrom),
                 new CreateIndexOptions { Name = "ix_commercial_price_lists_tenant_le_country_status_from" }));
-            // MOD-0156-FU04 §4.6 - an account's lists are read by their owner; one distributor publishes one list per owner and first
-            // day (two approvals at the same moment: only the index stops the second). Our company's lists are outside the index.
-            priceLists.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PriceList>(
-                Builders<Domain.Entities.Commercial.PriceList>.IndexKeys.Ascending(l => l.TenantId).Ascending(l => l.LegalEntityId)
-                    .Ascending(l => l.SellerAccountId).Ascending(l => l.Status).Ascending(l => l.ValidFrom),
-                new CreateIndexOptions { Name = "ix_commercial_price_lists_tenant_le_seller_status_from" }));
-            priceLists.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PriceList>(
-                Builders<Domain.Entities.Commercial.PriceList>.IndexKeys.Ascending(l => l.TenantId).Ascending(l => l.LegalEntityId)
-                    .Ascending(l => l.SellerAccountId).Ascending(l => l.DistributorAccountId).Ascending(l => l.ValidFrom),
-                new CreateIndexOptions<Domain.Entities.Commercial.PriceList>
-                {
-                    Name = "ux_commercial_price_lists_tenant_le_seller_distributor_from_published",
-                    Unique = true,
-                    PartialFilterExpression = Builders<Domain.Entities.Commercial.PriceList>.Filter.Type(l => l.SellerAccountId, BsonType.String)
-                                              & Builders<Domain.Entities.Commercial.PriceList>.Filter.Eq(l => l.Status, Domain.Entities.Commercial.PriceListStatuses.Published)
-                                              & Builders<Domain.Entities.Commercial.PriceList>.Filter.Eq(l => l.IsDeleted, false)
-                }));
             var priceListItems = database.GetCollection<Domain.Entities.Commercial.PriceListItem>(Repositories.Commercial.PriceListItemRepository.CollectionName);
             priceListItems.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PriceListItem>(
                 Builders<Domain.Entities.Commercial.PriceListItem>.IndexKeys.Ascending(i => i.TenantId).Ascending(i => i.PriceListId).Ascending(i => i.SkuId),
@@ -2546,6 +2529,49 @@ public static class DependencyInjection
         catch (MongoException)
         {
             // Index creation is best-effort at startup; a running Mongo is not required for DI wiring/build.
+        }
+
+        EnsurePriceListOwnerIndexes(database);
+    }
+
+    /// <summary>MOD-0156-FU04 §4.6 - an account's lists are read by their owner; one distributor publishes one list per owner and
+    /// first day (two approvals at the same moment: only the unique index stops the second). Our company's lists are outside it.
+    /// Each index stands alone: neither the block above nor the other one keeps it from being created, and a failure is reported.</summary>
+    private static void EnsurePriceListOwnerIndexes(IMongoDatabase database)
+    {
+        var priceLists = database.GetCollection<Domain.Entities.Commercial.PriceList>(Repositories.Commercial.PriceListRepository.CollectionName);
+        var keys = Builders<Domain.Entities.Commercial.PriceList>.IndexKeys;
+        var filter = Builders<Domain.Entities.Commercial.PriceList>.Filter;
+        Ensure(new CreateIndexModel<Domain.Entities.Commercial.PriceList>(
+            keys.Ascending(l => l.TenantId).Ascending(l => l.LegalEntityId)
+                .Ascending(l => l.SellerAccountId).Ascending(l => l.Status).Ascending(l => l.ValidFrom),
+            new CreateIndexOptions { Name = "ix_commercial_price_lists_tenant_le_seller_status_from" }));
+        Ensure(new CreateIndexModel<Domain.Entities.Commercial.PriceList>(
+            keys.Ascending(l => l.TenantId).Ascending(l => l.LegalEntityId)
+                .Ascending(l => l.SellerAccountId).Ascending(l => l.DistributorAccountId).Ascending(l => l.ValidFrom),
+            new CreateIndexOptions<Domain.Entities.Commercial.PriceList>
+            {
+                Name = "ux_commercial_price_lists_tenant_le_seller_distributor_from_published",
+                Unique = true,
+                PartialFilterExpression = filter.Type(l => l.SellerAccountId, BsonType.String)
+                                          & filter.Eq(l => l.Status, Domain.Entities.Commercial.PriceListStatuses.Published)
+                                          & filter.Eq(l => l.IsDeleted, false)
+            }));
+
+        void Ensure(CreateIndexModel<Domain.Entities.Commercial.PriceList> index)
+        {
+            try
+            {
+                priceLists.Indexes.CreateOne(index);
+            }
+            catch (MongoException ex)
+            {
+                // The code only: the server's message carries the duplicate key (tenant and account ids). Standard error, because
+                // this runs before the host is built and the CRM host registers no logging provider.
+                var reason = ex is MongoCommandException command ? $"{command.Code} {command.CodeName}" : ex.GetType().Name;
+                Console.Error.WriteLine($"[ERROR] crm.index.create_failed Index={index.Options.Name} Reason={reason}. Do not enter distributor "
+                    + "price lists until it exists: scripts/golive/mod0156-fu04-distributor-recompute.js, FU04_MODE=CHECK.");
+            }
         }
     }
 

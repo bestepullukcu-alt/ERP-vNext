@@ -271,6 +271,9 @@
   <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
     <value>Hesap bilgileri şu anda okunamıyor. Hiçbir şey değiştirilmedi; biraz sonra yeniden deneyin.</value>
   </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>Onayınız alındı ama listeye henüz uygulanmadı. Yeniden onaylamanız gerekmez; sonucu görmek için biraz sonra listeyi yeniden açın.</value>
+  </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>Dosya okunamadı. Adı verilen sütunlarla en çok 5 MB xlsx ya da csv kullanın.</value>
   </data>

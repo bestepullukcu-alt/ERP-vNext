@@ -271,6 +271,9 @@
   <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
     <value>تتعذر قراءة بيانات الحسابات حاليًا. لم يتغير شيء؛ حاول مرة أخرى بعد قليل.</value>
   </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>تم تسجيل موافقتك لكنها لم تُطبَّق على القائمة بعد. لا حاجة إلى الموافقة مرة أخرى؛ أعد فتح القائمة بعد قليل لرؤية النتيجة.</value>
+  </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>تعذّرت قراءة الملف. استخدم xlsx أو csv حتى 5 ميغابايت بالأعمدة المسماة.</value>
   </data>

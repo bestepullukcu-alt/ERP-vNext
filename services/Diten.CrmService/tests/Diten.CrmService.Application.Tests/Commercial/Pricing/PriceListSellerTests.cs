@@ -227,6 +227,37 @@ public sealed class PriceListSellerTests(PricingMongo mongo) : IDisposable
         return one.DistributorAccountId;
     }
 
+    /// <summary>One question for many accounts of every kind answers what each account is answered alone.</summary>
+    [Fact]
+    public async Task F5_many_accounts_at_once_are_answered_like_one_by_one()
+    {
+        var top = await _w.Account();
+        var depot = await _w.Account("wholesaler", top);
+        var deep = await _w.Account(parent: depot);
+        var linked = await _w.Account(parent: top);
+        await _w.Link(linked, top);
+        var ofLinked = await _w.Account("wholesaler", linked);
+        var cycle = await _w.Account();
+        var inCycle = await _w.Account(parent: cycle);
+        await _w.MoveTo(cycle, inCycle);
+        var gone = await _w.Account(parent: top);
+        await _w.DeleteAccount(gone);
+        Guid[] asked = [deep, cycle, ofLinked, top, inCycle, gone, linked, depot, deep];
+        var resolver = _w.P.Get<SellerResolver>();
+        using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+
+        var many = (await resolver.ResolveManyAsync(Tenant, asked, limit.Token))!;
+
+        Assert.Equal(asked.Distinct().Order(), many.Keys.Order());
+        foreach (var account in asked)
+        {
+            var one = await resolver.ResolveAsync(Tenant, account, limit.Token);
+            Assert.Equal((one.Outcome, one.Account?.Id, one.DistributorAccountId), (many[account].Outcome, many[account].Account?.Id, many[account].DistributorAccountId));
+        }
+
+        Assert.Equal([top, null, linked, top, null, null, linked, top, top], asked.Select(a => many[a].DistributorAccountId));
+    }
+
     [Fact]
     public async Task AC32_the_seller_is_found_through_the_parents()
     {

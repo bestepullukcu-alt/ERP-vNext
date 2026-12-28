@@ -1,3 +1,5 @@
+using System.Reflection;
+using System.Text.Json;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Features.Commercial.Pricing;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PriceLists;
@@ -5,7 +7,11 @@ using Diten.CrmService.Application.Features.Commercial.Pricing.PriceLists.Comman
 using Diten.CrmService.Application.Features.ContentComposition.Claims;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Entities.Commercial;
+using Diten.CrmService.Domain.Repositories;
+using Diten.CrmService.Infrastructure.Eventing;
+using Diten.Platform.Application.Contracts.Eventing;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging.Abstractions;
 using MongoDB.Driver;
 using Xunit;
 using static Diten.CrmService.Application.Tests.Commercial.Pricing.SellerWorld;
@@ -336,12 +342,135 @@ public sealed class PriceListSellerApprovalTests(PricingMongo mongo) : IDisposab
             _w.Accounts.Down = true;
             return Task.CompletedTask;
         };
-        Assert.Equal((PricingErrors.AccountDataUnavailable, 503), Answer(await _w.Decide(list.Id)));
+        Assert.Equal((PricingErrors.PriceListApprovalPending, 409), Answer(await _w.Decide(list.Id)));   // MOD-0023 has it: not "nothing changed"
         await StillInReview(list.Id, decisionCalls: 1);
 
         _w.Accounts.Down = false;
         Assert.Equal(ClaimReviewApplyResult.Applied, await _w.ApproveByEvent(list.Id));
         Assert.Equal(PriceListStatuses.Published, (await _w.Stored(list.Id)).Status);
+    }
+
+    [Fact]
+    public async Task F2_an_approval_that_keeps_losing_to_other_writes_is_recorded_and_waiting()
+    {
+        var list = await _w.InReview(await _w.Account(), _w.Today.AddDays(5));
+        _w.P.Decisions.OnDecide = () =>
+        {
+            _w.Lists.BeforeReplace = async record =>
+            {
+                if (record.Status != PriceListStatuses.InReview)
+                {
+                    await _w.Lists.Touch(record.Id);                       // before every write that would publish the list
+                }
+
+                return false;
+            };
+            return Task.CompletedTask;
+        };
+
+        Assert.Equal((PricingErrors.PriceListApprovalPending, 409), Answer(await _w.Decide(list.Id)));
+
+        await StillInReview(list.Id, decisionCalls: 1);
+    }
+
+    /// <summary>The approval waits because the accounts could not be read; whoever opens the list next publishes it.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task F5_an_approval_that_waited_for_the_accounts_is_published_by_the_next_read(bool byDecision)
+    {
+        var list = await _w.InReview(await _w.Account(), _w.Today.AddDays(5));
+        var instance = (await _w.Stored(list.Id)).ReviewRounds[^1].WorkflowInstanceId;
+        if (byDecision)
+        {
+            _w.P.Decisions.OnDecide = () =>
+            {
+                _w.Accounts.Down = true;
+                return Task.CompletedTask;
+            };
+            await _w.Decide(list.Id);
+        }
+        else
+        {
+            _w.Accounts.Down = true;
+            await Consume(list.Id, instance);
+            _w.P.Workflow.Complete(instance, ClaimReviewOutcomes.Approved);
+        }
+
+        await StillInReview(list.Id, byDecision ? 1 : 0);
+        _w.P.Workflow.Tasks.Clear();
+        _w.P.Workflow.Tasks.Add(new ClaimWorkflowTaskState(Guid.NewGuid(), instance, "stage-1", "step-1", "Approved", null, PricingWorld.SalesOps, null, null, null));
+        _w.P.Clock.Now = DateTimeOffset.UtcNow.AddMinutes(5);               // the round carries the machine's time
+        await _w.Read(list.Id);
+        await StillInReview(list.Id, byDecision ? 1 : 0);                   // still unreadable: a read changes nothing
+
+        _w.Accounts.Down = false;
+        Assert.Equal(PriceListStatuses.Published, Ok(await _w.Read(list.Id)).Status);
+
+        var stored = await _w.Stored(list.Id);
+        Assert.Equal((PriceListStatuses.Published, PricingWorld.SalesOps), (stored.Status, stored.PublishedBy));
+        Assert.Null(stored.OpenRound());
+    }
+
+    // ── the refusals through the real event consumer (§4.6.2, last row) ──────────────────────────────────
+
+    /// <summary>MOD-0023's completion event as it arrives from the broker, twice.</summary>
+    private async Task Consume(Guid id, Guid instance)
+    {
+        var consumer = new ClaimWorkflowOutcomeConsumer(
+            new ClaimReviewOutcomeApplier(DispatchProxy.Create<IClaimRepository, ThrowingProxy>(), new EmptyCountryVersionRepo()),
+            _inbox, NullLogger<ClaimWorkflowOutcomeConsumer>.Instance, pricingApplier: _w.P.Get<PricingApprovalOutcomeApplier>());
+        var payload = JsonSerializer.Serialize(new
+        {
+            tenantId = Tenant, workflowInstanceId = instance, objectType = PricingApprovalKinds.PriceList.ObjectType, objectId = id.ToString("D"),
+            outcome = ClaimReviewOutcomes.Approved, completedAt = _w.P.Clock.GetUtcNow(), completedBy = PricingWorld.SalesOps
+        });
+        var message = new EventTransportMessage(Guid.NewGuid(), ClaimWorkflowOutcomeConsumer.CompletedEventName, 1, Guid.NewGuid(), null, Tenant,
+            "Diten.Platform", _w.P.Clock.GetUtcNow(), payload);
+        await consumer.ConsumeAsync(message);
+        await consumer.ConsumeAsync(message);
+    }
+
+    private readonly Inbox _inbox = new();
+
+    private sealed class Inbox : ICrmEventInboxRepository
+    {
+        private readonly HashSet<Guid> _seen = new();
+        public Task<bool> TryInsertAsync(Guid eventId, string eventName, Guid tenantId, CancellationToken ct = default) => Task.FromResult(_seen.Add(eventId));
+    }
+
+    [Theory]
+    [InlineData(PricingErrors.PriceListSellerChanged)]
+    [InlineData(PricingErrors.PriceListSellerInvalid)]
+    [InlineData(PricingErrors.PriceListItemsChanged)]
+    [InlineData(PricingErrors.PriceListOverlap)]
+    [InlineData(PricingErrors.PriceListSod)]
+    public async Task F5_the_completion_event_returns_the_list_to_draft_with_the_reason(string reason)
+    {
+        var (depot, change) = await Changing(reason == PricingErrors.PriceListSellerInvalid);
+        var list = await _w.InReview(depot, _w.Today.AddDays(5));
+        switch (reason)
+        {
+            case PricingErrors.PriceListItemsChanged:
+                await ChangeItems(list.Id, "changed");
+                break;
+            case PricingErrors.PriceListOverlap:
+                await _w.Seed(depot, (await _w.Stored(list.Id)).DistributorAccountId, _w.Today.AddDays(5));
+                break;
+            case PricingErrors.PriceListSod:
+                var touched = await _w.Stored(list.Id);
+                touched.AddContributor(PricingWorld.SalesOps);
+                Assert.True(await _w.Lists.Inner.ReplaceAsync(touched, touched.Version, default));
+                break;
+            default:
+                await change();
+                break;
+        }
+
+        await Consume(list.Id, (await _w.Stored(list.Id)).ReviewRounds[^1].WorkflowInstanceId);
+
+        await ReturnedToDraft(list.Id, reason);
+        Assert.Single(_w.P.Log.Store, e => e.EntityId == list.Id && e.Action == PricingChangeActions.Refused);
     }
 
     // ── the items changed after the list was sent (§4.1, §4.6.2) ─────────────────────────────────────────

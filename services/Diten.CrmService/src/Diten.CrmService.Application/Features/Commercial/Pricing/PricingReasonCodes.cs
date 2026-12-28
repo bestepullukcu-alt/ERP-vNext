@@ -59,6 +59,9 @@ public static class PricingErrors
     /// <summary>The accounts or their relationships cannot be read: 503, nothing written.</summary>
     public const string AccountDataUnavailable = "pricing_account_data_unavailable";
 
+    /// <summary>The workflow took the approval, but the list is not published yet: its round stays open and the next read applies it.</summary>
+    public const string PriceListApprovalPending = "price_list_approval_pending";
+
     public const string ImportInvalid = "price_list_import_invalid";
     public const string ImportNotOpen = "price_list_import_not_open";
     public const string ImportNothingMatched = "price_list_import_nothing_matched";
