@@ -1192,7 +1192,9 @@ public sealed partial class AdminResetInvalidatesEndpointTests : IClassFixture<A
         var liveAfter = await TokenAsync(live);
         Assert.NotNull(liveAfter.RevokedAt);
         Assert.Equal(AdminPasswordReset.RevokeReason, liveAfter.RevokedReason);
-        Assert.Null((await TokenAsync(expired)).RevokedAt);           // nothing to end
+        // Nothing to end. MongoDB's TTL monitor may already have removed the expired row (ExpiresAt, ExpireAfter = 0), so a
+        // missing row is fine; the count of 1 above is what proves the reset did not touch it.
+        Assert.Null((await FindTokenAsync(expired))?.RevokedAt);
         var revokedAfter = await TokenAsync(revoked);
         Assert.Equal(revokedBefore.RevokedAt, revokedAfter.RevokedAt); // its own time and reason kept
         Assert.Equal(revokedBefore.RevokedReason, revokedAfter.RevokedReason);
@@ -3091,6 +3093,9 @@ public sealed partial class AdminResetInvalidatesEndpointTests : IClassFixture<A
         await _host.Database.GetCollection<RefreshToken>("refreshTokens").InsertOneAsync(token);
         return token.Id;
     }
+
+    private async Task<RefreshToken?> FindTokenAsync(Guid id)
+        => await _host.Database.GetCollection<RefreshToken>("refreshTokens").Find(t => t.Id == id).SingleOrDefaultAsync();
 
     private async Task<RefreshToken> TokenAsync(Guid id)
         => await _host.Database.GetCollection<RefreshToken>("refreshTokens").Find(t => t.Id == id).SingleAsync();

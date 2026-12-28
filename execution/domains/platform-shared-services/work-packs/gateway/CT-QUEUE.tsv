@@ -1,0 +1,2 @@
+id	item	module	state	owner	depends_on	redispatch_trigger	since	record	reassessment_record
+GATEWAY-FU03-DL1	MOD-0032-FU03 Gateway Log Field Scope DL-1 (tek dilim, whole_pack): Gateway günlük enricher kaydı ve testleri; paket dalı docs/pss/mod-0032-fu03-gateway-log-field-scope	MOD-0032-FU03	PLANNED	CT · Destek	-	-	2026-12-27	-	-
