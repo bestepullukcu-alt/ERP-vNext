@@ -1,0 +1,65 @@
+{
+  "reviewed_at_utc": "2026-12-24T10:15:34.285846+00:00",
+  "reviewer": "/root/pvg_gh_cli_readiness_review_24",
+  "requested_profile": "inherited Codex, no overrides",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "verdict": "UYGUN",
+  "verdict_scope": "Frozen three-file preparation documentary review only",
+  "blocking_findings": 0,
+  "input_sha256": {
+    "GH-CLI-READINESS.md": "531647bfba22d59986b23c0248f3dc51cc18af654b411217a28110e6464bddb1",
+    "REPORT.md": "a346b20f253fca0ef3379149932814b537213c2c44f5e31380361a760d2b5baa",
+    "SOURCE-PINS.json": "f413a4e451c9c242129d7b09fd87b113fc55eae67cf7a3279bae9c13f0e2f286"
+  },
+  "all_input_hashes_match": true,
+  "all_four_immutable_source_pins_match": true,
+  "all_four_future_target_links_resolve": true,
+  "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "remote_pr_head_parent_supplied": "f54b8fbbcc4194b59c8f88fac6aba4fde0df3b2d",
+  "remote_verified": false,
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "INFO",
+      "blocking": false,
+      "title": "Documentary provenance boundary",
+      "evidence": [
+        "author/SOURCE-PINS.json:cli_probe",
+        "author/SOURCE-PINS.json:python_resolution_probe",
+        "author/GH-CLI-READINESS.md:5"
+      ],
+      "finding": "Historical process observations are author-retained metadata; this reviewer checked consistency and immutable sources without independently rerunning CLI probes.",
+      "required_change": null,
+      "disposition": "Preserve the existing limited-observation wording during CT adoption."
+    }
+  ],
+  "not_certified": [
+    "CLI installation or resolution",
+    "binary authenticity/version/authentication",
+    "machine-wide absence",
+    "normal approval or dispatch gate PASS",
+    "human HIGH approval",
+    "worker ExpectedHEAD",
+    "implementation authorization",
+    "remote PR status",
+    "merge authority"
+  ],
+  "source_baseline_and_final": {
+    "branch": "chore/ct/pvg-ct-01",
+    "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "status_short": "",
+    "baseline_diff_names": [],
+    "baseline_staged_names": [],
+    "same": true
+  },
+  "author_inputs_unchanged": true,
+  "writes": [
+    "review-01/REPORT.md",
+    "review-01/FINDINGS.json"
+  ],
+  "pr_push_freeze_preserved": true,
+  "no_merge_preserved": true,
+  "network_or_gate_or_cli_probe_executed": false,
+  "source_git_index_ref_approval_workflow_test_mutations": false
+}

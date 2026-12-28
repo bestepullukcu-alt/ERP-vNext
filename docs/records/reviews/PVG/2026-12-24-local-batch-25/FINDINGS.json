@@ -1,0 +1,54 @@
+{
+  "review_date_utc": "2026-12-24",
+  "reviewer_session": "/root/pvg_local_batch_review_25",
+  "requested_profile": "inherited Codex; no override",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "review_kind": "bounded independent documentary review; not formal pack-ledger review or human approval",
+  "source_head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "source_is_expected_head": false,
+  "verdicts": [
+    { "path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md", "verdict": "UYGUN", "open_blocking_findings": 0 },
+    { "path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md", "verdict": "UYGUN", "open_blocking_findings": 0 },
+    { "path": "BATCH-PLAN.md", "verdict": "UYGUN", "open_blocking_findings": 0 }
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "INFO",
+      "status": "OPEN",
+      "blocking": false,
+      "path": "BATCH-PLAN.md",
+      "line": 15,
+      "related_line": 16,
+      "title": "Historical auxiliary evidence remains historical",
+      "detail": "Previous CLI review and PR handoff/closeout records were read as historical source records. No probe replay, historical process authentication or current remote PR verification was performed. The existing plan already preserves these limits.",
+      "disposition": "Retain dated sources and provenance limits during CT adoption; no author edit required. Nonblocking for all three documentary verdicts."
+    }
+  ],
+  "checks": {
+    "frozen_expected_hashes_matched": 7,
+    "source_pin_entries_verified": 27,
+    "source_pin_mismatches": 0,
+    "future_target_markdown_links_resolved": 12,
+    "mod0231_technical_assertions_and_proof_section_unchanged": true,
+    "mod0232_technical_section_unchanged": true,
+    "mod0232_reported_body_hash_reproduced_excluding_first_heading_line": true,
+    "mod0232_historical_technical_blobs_equal": 6,
+    "local_metadata_delta_matches_baseline": true,
+    "ali_selected_mod0231_scope_preserved": true,
+    "at_person_mapping_required": false,
+    "beste_designated_but_actual_approval_not_inferred": true,
+    "new_wp_ready_code_or_runtime_authority_created": false,
+    "source_branch_head_status_unchanged": true,
+    "frozen_author_inputs_unchanged": true
+  },
+  "limitations": [
+    "Targeted static semantic review; full-file hashing is not exhaustive semantic audit.",
+    "No Blueprint XLSX or discovery rerun/696-ref semantic audit; historical discovery is not fresh.",
+    "No application runtime/build/test/restore/mutant proof or evaluated MSBuild closure.",
+    "No network, current remote PR/ref verification, CLI/gate/helper execution or installation.",
+    "No formal pack-ledger review, human approval, worker dispatch, code GO or merge certification."
+  ],
+  "writes": ["review-01/REPORT.md", "review-01/FINDINGS.json"]
+}
