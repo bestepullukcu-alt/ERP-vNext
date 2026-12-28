@@ -1,0 +1,74 @@
+{
+  "observed_at_utc": "2026-12-28T12:16:47.115799+00:00",
+  "map_ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+  "map_path": "docs/records/audits/2026-12/pvg-preparation-publication-2026-12-28/INTEGRATION.json",
+  "map_Git_sha256": "5254848fbd9268e5d0ed5b54c3483ac363afd6458cd24cea4caceaa7bfcae8c6",
+  "selected_roadmap_copies": [
+    {
+      "target": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "published_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "local_ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "blob": "a2246d310e8d13631b4f14755faa56d4329e7d11",
+      "Git_LF_sha256": "2138708364a28cd210500b3fedcd7aa0b23f4e6d58eb00a22bf0ac3f81c0fd33",
+      "original_raw_sha256": "2138708364a28cd210500b3fedcd7aa0b23f4e6d58eb00a22bf0ac3f81c0fd33",
+      "only_line_ending_normalization": false,
+      "source_artifact": "pvg-post568-preparation-20261224-25/mod0231-author/MOD-0231-DL1-PROMPT-DRAFT.md"
+    },
+    {
+      "target": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "published_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "local_ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "blob": "b9ba51f7399c57d1d596ed798bcdefe95988f848",
+      "Git_LF_sha256": "0462fa0abceea7a80ef42d4165112f1e969d7e1c1b5586ec4f8214ac6ddf433d",
+      "original_raw_sha256": "0462fa0abceea7a80ef42d4165112f1e969d7e1c1b5586ec4f8214ac6ddf433d",
+      "only_line_ending_normalization": false,
+      "source_artifact": "pvg-post568-preparation-20261224-25/mod0232-author/MOD-0232-DL2-PROMPT-DRAFT.md"
+    },
+    {
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-NEXT-DECISIONS.md",
+      "published_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "local_ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "blob": "ae77e03570a5d134695efb634adfb7e3fadf91e0",
+      "Git_LF_sha256": "3aba729da93cffde89b936a446ec4ecb31cf19e40a03248b56f508214502268c",
+      "original_raw_sha256": "3aba729da93cffde89b936a446ec4ecb31cf19e40a03248b56f508214502268c",
+      "only_line_ending_normalization": false,
+      "source_artifact": "pvg-support-and-audit-preparation-20261224-26/support-author/MOD-0231-NEXT-DECISIONS.md"
+    },
+    {
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "published_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "local_ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "blob": "2cbfb13b7adfc1bcb6603773ab196320793476b2",
+      "Git_LF_sha256": "5cdd8946fcffbb9a2426dbb7d656f84eeb8f8aacde443f6719f7de5353d6d81e",
+      "original_raw_sha256": "5cdd8946fcffbb9a2426dbb7d656f84eeb8f8aacde443f6719f7de5353d6d81e",
+      "only_line_ending_normalization": false,
+      "source_artifact": "pvg-support-and-audit-preparation-20261224-26/support-author/MOD-0232-PREPARATION-DOR.md"
+    },
+    {
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "published_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "local_ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "blob": "a38207981e6866c3df4ce815b26d186e4488914f",
+      "Git_LF_sha256": "aa82c9124e2ee98e89fd8d9bd2cb268d15a1a89c640b960eba31ed514799209e",
+      "original_raw_sha256": "aa82c9124e2ee98e89fd8d9bd2cb268d15a1a89c640b960eba31ed514799209e",
+      "only_line_ending_normalization": false,
+      "source_artifact": "pvg-dispatch-note-alignment-20261224-27/author-0231-r02/MOD-0231-DISPATCH-READINESS.md"
+    },
+    {
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "published_ref": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "local_ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "blob": "8f9c2d52aad5a3f23a127698efc08d12589aee1a",
+      "Git_LF_sha256": "78a1a900f641face8280fa3d7d47bd53982c3a1fd7897a38a76c207a37fec579",
+      "original_raw_sha256": "78a1a900f641face8280fa3d7d47bd53982c3a1fd7897a38a76c207a37fec579",
+      "only_line_ending_normalization": false,
+      "source_artifact": "pvg-dispatch-note-alignment-20261224-27/author-0232/MOD-0232-DISPATCH-READINESS.md"
+    }
+  ],
+  "mismatches": 0,
+  "remote_PR_state_source": "PR611-OBSERVATION.json, separately measured; a local commit object alone does not prove remote presence",
+  "runtime_or_normal_gate_run": false,
+  "Git_mutation": false,
+  "push": false,
+  "merge": false
+}
