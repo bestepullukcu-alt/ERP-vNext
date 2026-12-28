@@ -3162,4 +3162,13 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Проверьте статус черновика перед выбором действия. Триаж и маршрутизация пока недоступны.</value>
   </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>Задайте виды отпусков и их правила.</value></data>
+  <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>Сотрудники отдела кадров, которые управляют отпусками</value></data>
+  <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>Создайте вид отпуска</value></data>
+  <data name="Help.LEAVETYPES.Step1" xml:space="preserve"><value>Укажите короткий код и понятное всем название, затем выберите категорию: ежегодный, по уважительной причине, без сохранения зарплаты или другой. Единица — всегда день; код и категорию потом изменить нельзя.</value></data>
+  <data name="Help.LEAVETYPES.Step2Title" xml:space="preserve"><value>Настройте баланс, согласование и лимиты</value></data>
+  <data name="Help.LEAVETYPES.Step2" xml:space="preserve"><value>Выберите, списывается ли этот вид с баланса отпуска и нужно ли согласование. При желании задайте наибольшее число дней в одной заявке, а для вида, который списывается с баланса, — и наибольшее число дней, переносимых на следующий год. Отпуск без сохранения зарплаты никогда не списывается с баланса.</value></data>
+  <data name="Help.LEAVETYPES.Step3Title" xml:space="preserve"><value>Отключайте вместо удаления</value></data>
+  <data name="Help.LEAVETYPES.Step3" xml:space="preserve"><value>Отключите вид, который больше не нужен: его больше нельзя выбрать, но он остаётся в записях. Позже его можно снова включить.</value></data>
+  <data name="Help.LEAVETYPES.Immediate" xml:space="preserve"><value>Сохранение, включение, отключение</value></data>
 </root>

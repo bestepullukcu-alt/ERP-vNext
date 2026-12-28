@@ -1,6 +1,7 @@
 using Diten.Platform.Application.Common;
 using Diten.Platform.Application.Contracts;
 using Diten.Platform.Application.Features.Meetings.Commands;
+using Diten.Platform.Application.Features.Meetings.Services;
 using Diten.Platform.Domain.Entities.Meetings;
 using Diten.Platform.Domain.Enums.Meetings;
 using Diten.Platform.Domain.Repositories;
@@ -104,20 +105,20 @@ internal static class MinutesEligibility
 /// </summary>
 public sealed class SaveMinutesDraftHandler : IRequestHandler<SaveMinutesDraftCommand, Response<MeetingMinutesVersionDto>>
 {
-    private readonly IMeetingRepository _meetings;
+    private readonly MeetingWriteAccess _writeAccess;
     private readonly IMeetingAttendeeRepository _attendees;
     private readonly IMeetingMinutesVersionRepository _minutes;
     private readonly ICurrentUserContext _currentUser;
     private readonly IUserDisplayNameResolver _displayNames;
 
     public SaveMinutesDraftHandler(
-        IMeetingRepository meetings,
+        MeetingWriteAccess writeAccess,
         IMeetingAttendeeRepository attendees,
         IMeetingMinutesVersionRepository minutes,
         ICurrentUserContext currentUser,
         IUserDisplayNameResolver displayNames)
     {
-        _meetings = meetings;
+        _writeAccess = writeAccess;
         _attendees = attendees;
         _minutes = minutes;
         _currentUser = currentUser;
@@ -126,7 +127,8 @@ public sealed class SaveMinutesDraftHandler : IRequestHandler<SaveMinutesDraftCo
 
     public async Task<Response<MeetingMinutesVersionDto>> Handle(SaveMinutesDraftCommand command, CancellationToken ct)
     {
-        var meeting = await _meetings.GetByIdAsync(command.MeetingId, ct);
+        var access = await _writeAccess.LoadAsync(command.MeetingId, null, ct);
+        var meeting = access.Meeting;
         if (meeting is null)
         {
             return Response<MeetingMinutesVersionDto>.Fail(
@@ -214,6 +216,7 @@ public sealed class SaveMinutesDraftHandler : IRequestHandler<SaveMinutesDraftCo
 public sealed class PublishMinutesHandler : IRequestHandler<PublishMinutesCommand, Response<MeetingMinutesVersionDto>>
 {
     private readonly IMeetingRepository _meetings;
+    private readonly MeetingWriteAccess _writeAccess;
     private readonly IMeetingAttendeeRepository _attendees;
     private readonly IMeetingMinutesVersionRepository _minutes;
     private readonly ICurrentUserContext _currentUser;
@@ -224,6 +227,7 @@ public sealed class PublishMinutesHandler : IRequestHandler<PublishMinutesComman
 
     public PublishMinutesHandler(
         IMeetingRepository meetings,
+        MeetingWriteAccess writeAccess,
         IMeetingAttendeeRepository attendees,
         IMeetingMinutesVersionRepository minutes,
         ICurrentUserContext currentUser,
@@ -233,6 +237,7 @@ public sealed class PublishMinutesHandler : IRequestHandler<PublishMinutesComman
         ILogger<PublishMinutesHandler>? logger = null)
     {
         _meetings = meetings;
+        _writeAccess = writeAccess;
         _attendees = attendees;
         _minutes = minutes;
         _currentUser = currentUser;
@@ -244,7 +249,8 @@ public sealed class PublishMinutesHandler : IRequestHandler<PublishMinutesComman
 
     public async Task<Response<MeetingMinutesVersionDto>> Handle(PublishMinutesCommand command, CancellationToken ct)
     {
-        var meeting = await _meetings.GetByIdAsync(command.MeetingId, ct);
+        var access = await _writeAccess.LoadAsync(command.MeetingId, null, ct);
+        var meeting = access.Meeting;
         if (meeting is null)
         {
             return Response<MeetingMinutesVersionDto>.Fail(
@@ -369,6 +375,7 @@ public sealed class CorrectPublishedMinutesHandler
     : IRequestHandler<CorrectPublishedMinutesCommand, Response<MeetingMinutesVersionDto>>
 {
     private readonly IMeetingRepository _meetings;
+    private readonly MeetingWriteAccess _writeAccess;
     private readonly IMeetingAttendeeRepository _attendees;
     private readonly IMeetingMinutesVersionRepository _minutes;
     private readonly ICurrentUserContext _currentUser;
@@ -379,6 +386,7 @@ public sealed class CorrectPublishedMinutesHandler
 
     public CorrectPublishedMinutesHandler(
         IMeetingRepository meetings,
+        MeetingWriteAccess writeAccess,
         IMeetingAttendeeRepository attendees,
         IMeetingMinutesVersionRepository minutes,
         ICurrentUserContext currentUser,
@@ -388,6 +396,7 @@ public sealed class CorrectPublishedMinutesHandler
         ILogger<CorrectPublishedMinutesHandler>? logger = null)
     {
         _meetings = meetings;
+        _writeAccess = writeAccess;
         _attendees = attendees;
         _minutes = minutes;
         _currentUser = currentUser;
@@ -399,7 +408,8 @@ public sealed class CorrectPublishedMinutesHandler
 
     public async Task<Response<MeetingMinutesVersionDto>> Handle(CorrectPublishedMinutesCommand command, CancellationToken ct)
     {
-        var meeting = await _meetings.GetByIdAsync(command.MeetingId, ct);
+        var access = await _writeAccess.LoadAsync(command.MeetingId, null, ct);
+        var meeting = access.Meeting;
         if (meeting is null)
         {
             return Response<MeetingMinutesVersionDto>.Fail(

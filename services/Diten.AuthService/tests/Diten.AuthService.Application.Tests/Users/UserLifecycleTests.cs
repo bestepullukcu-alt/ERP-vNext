@@ -1,3 +1,4 @@
+using Diten.AuthService.Application.Features.SessionRevocation;
 using System.Text.RegularExpressions;
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Exceptions;
@@ -248,7 +249,11 @@ public sealed class UserLifecycleTests
     }
 
     private static SetUserActiveStatusCommandHandler StatusHandler(IUserRepository repo)
-        => new(repo, new NoRefreshTokens(), TenantContextFor(TenantA), new SomeoneElse(), UserAuditForTests.None(), new RecordingUserQuotaClient(), RecoveryGuardForTests.Permits(), NullLogger<SetUserActiveStatusCommandHandler>.Instance);
+    {
+        var tokens = new NoRefreshTokens();
+        return new(repo, tokens, TenantContextFor(TenantA), new SomeoneElse(), UserAuditForTests.None(), new RecordingUserQuotaClient(), RecoveryGuardForTests.Permits(), NullLogger<SetUserActiveStatusCommandHandler>.Instance,
+            new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(tokens));
+    }
 
     /// <summary>The signed-in administrator is never the row under test here; self-deactivation has its own guard file.</summary>
     private sealed class SomeoneElse : ICurrentUserAccessor
@@ -260,7 +265,8 @@ public sealed class UserLifecycleTests
         => UpdateHandler(repo, new SomeoneElse(), new NoRefreshTokens());
 
     private static UpdateUserCommandHandler UpdateHandler(IUserRepository repo, ICurrentUserAccessor actor, IRefreshTokenRepository tokens)
-        => new(repo, new NoRolesRepository(), TenantContextFor(TenantA), new AccountKindWriter(UserAuditForTests.Over(new NoAudit())), UserAuditForTests.None(), new RecordingUserQuotaClient(), actor, tokens, RecoveryGuardForTests.Permits(), NullLogger<UpdateUserCommandHandler>.Instance);
+        => new(repo, new NoRolesRepository(), TenantContextFor(TenantA), new AccountKindWriter(UserAuditForTests.Over(new NoAudit())), UserAuditForTests.None(), new RecordingUserQuotaClient(), actor, tokens, RecoveryGuardForTests.Permits(), NullLogger<UpdateUserCommandHandler>.Instance,
+            new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(tokens));
 
     private static CreateUserCommandHandler CreateHandler(IUserRepository repo, FakeInvitationEmailService email)
         => new(repo, new FakePasswordHasher(), new FakePasswordPolicyService(), TenantContextFor(TenantA), new FakeTokenService(),
@@ -440,7 +446,7 @@ public sealed class UserLifecycleTests
 
         Assert.True(result.IsSuccessful);
         Assert.False((await repo.GetByIdAndTenantAsync(other.Id, TenantA, CancellationToken.None))!.IsActive);
-        Assert.Equal(1, tokens.RevokeAllCount);
+        Assert.Equal(2, tokens.RevokeAllCount); // MOD-0360-FU02 DL-1: the keys are ended, then scanned again after the closing record
     }
 
     [Fact]
@@ -530,7 +536,8 @@ public sealed class UserLifecycleTests
 
     private static UpdateUserCommandHandler UpdateHandlerWith(IUserRepository repo, AuditRows rows, RecordingUserQuotaClient quota)
         => new(repo, new NoRolesRepository(), TenantContextFor(TenantA), new AccountKindWriter(UserAuditForTests.Over(new NoAudit())),
-            UserAuditForTests.Over(rows), quota, new Actor(Guid.NewGuid()), new CountingRevokes(), RecoveryGuardForTests.Permits(), NullLogger<UpdateUserCommandHandler>.Instance);
+            UserAuditForTests.Over(rows), quota, new Actor(Guid.NewGuid()), new CountingRevokes(), RecoveryGuardForTests.Permits(), NullLogger<UpdateUserCommandHandler>.Instance,
+            new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(new EndedSessionsForTests()));
 
     private sealed class AuditRows : IRbacAuditRecorder
     {

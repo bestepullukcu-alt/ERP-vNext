@@ -78,7 +78,8 @@ public sealed class MeetingTaskReadRuleTests
         meetings.Seed(NewMeeting());
         var linkService = Links(out var links);
         var handler = new LinkExistingTaskHandler(
-            meetings, new FakeAgendaItemRepository { Tenant = TaskTestData.Tenant }, tasks, linkService,
+            TestWriteAccess.For(meetings, new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant }, new FakeCurrentUserContext(TaskTestData.Me)),
+            new FakeAgendaItemRepository { Tenant = TaskTestData.Tenant }, tasks, linkService,
             RealTaskReadRule.Over(tasks, TaskTestData.Me), new FakeCurrentUserContext(TaskTestData.Me));
 
         async Task<(int, string?, string)> LinkAsync(Guid id)
@@ -161,8 +162,12 @@ public sealed class MeetingTaskReadRuleTests
         var meetings = new FakeMeetingRepository { Tenant = TaskTestData.Tenant };
         meetings.Seed(NewMeeting());
         var linkService = Links(out var links);
+        // S28 — this test measures the TASK read rule, so the caller must be able to view the meeting: an attendee of it.
+        var attendees = new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant };
+        await attendees.CreateAsync(new MeetingAttendee { TenantId = TaskTestData.Tenant, MeetingId = MeetingId, UserId = TaskTestData.Other });
         var handler = new LinkExistingTaskHandler(
-            meetings, new FakeAgendaItemRepository { Tenant = TaskTestData.Tenant }, tasks, linkService,
+            TestWriteAccess.For(meetings, attendees, new FakeCurrentUserContext(TaskTestData.Other)),
+            new FakeAgendaItemRepository { Tenant = TaskTestData.Tenant }, tasks, linkService,
             RealTaskReadRule.Over(tasks, TaskTestData.Other), new FakeCurrentUserContext(TaskTestData.Other));
 
         var answer = await handler.Handle(

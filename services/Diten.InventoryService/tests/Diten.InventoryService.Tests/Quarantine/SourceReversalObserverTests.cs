@@ -137,7 +137,7 @@ public sealed class SourceReversalObserverTests : IClassFixture<HookedQuarantine
     public async Task AC18_the_retest_queue_does_not_count_a_voided_hold()
     {
         var w = new ReversalWorld(_factory);
-        var lot = await w.S.Lots.CreateLotAsync(expiryDate: "2028-01-31T00:00:00Z", retestDate: LotLedgerScenario.Midnight(DateOnly.FromDateTime(DateTime.UtcNow).AddDays(400)));
+        var lot = await w.S.Lots.CreateLotAsync(expiryDate: LotLedgerScenario.Midnight(DateOnly.FromDateTime(DateTime.UtcNow).AddDays(800)), retestDate: LotLedgerScenario.Midnight(DateOnly.FromDateTime(DateTime.UtcNow).AddDays(400)));
         await w.S.Lots.ReleaseAsync(lot);
         await w.S.Lots.PostOkAsync(w.S.Lots.Receipt("6", lot));
         await w.S.Lots.SetRetestDateAsync(lot, DateOnly.FromDateTime(DateTime.UtcNow).AddDays(-2));

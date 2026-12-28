@@ -89,6 +89,9 @@
   <data name="ErrorConcurrencyConflict" xml:space="preserve"><value>Cette réunion a changé entre-temps ; rechargez et réessayez.</value></data>
   <data name="ErrorSelfFollowUp" xml:space="preserve"><value>Une réunion ne peut pas être sa propre suite.</value></data>
   <data name="ErrorFollowUpNotFound" xml:space="preserve"><value>La réunion dont celle-ci est la suite est introuvable.</value></data>
+  <data name="ErrorCreateConflict" xml:space="preserve"><value>Impossible de créer une réunion avec ces informations.</value></data>
+  <data name="ErrorCreatorCannotView" xml:space="preserve"><value>Vous ne pourriez pas voir cette réunion ; elle n'a donc pas été créée. Indiquez-vous comme organisateur ou participant.</value></data>
+  <data name="ErrorFollowUpConflict" xml:space="preserve"><value>Une réunion avec ces informations existe déjà et n'est pas la suite de cette réunion.</value></data>
   <data name="ErrorOrganizerInvalid" xml:space="preserve"><value>L'organisateur doit être un utilisateur actif du tenant.</value></data>
   <data name="ErrorAttendeeNotEligible" xml:space="preserve"><value>Cette personne ne peut pas être invitée pour le moment.</value></data>
   <data name="ErrorAttendeeDuplicate" xml:space="preserve"><value>Cette personne est déjà invitée.</value></data>

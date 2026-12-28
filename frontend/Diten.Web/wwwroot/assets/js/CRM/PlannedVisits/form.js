@@ -3,9 +3,12 @@
  *
  * Every vocabulary control is filled from the runtime CONTRACT (target type, purpose, visit type, resource type,
  * status) — no hardcoded list. The target picker is chained to the target type (accounts for account/pharmacy, contacts
- * for contact; a pharmacy narrows accounts to account-type=pharmacy). The journey → stage picker is chained too, and it
- * marks the content-position ContentSource: a rep-entered journey is `manual` (FU01 has no strategy resolver — the
- * `strategy` default-fill arrives with F-STRATEGY/FU04), and the badge reflects which one is in force.
+ * for contact; a pharmacy narrows accounts to account-type=pharmacy). The journey → stage picker is chained too.
+ *
+ * WP-VW-W4-FIX-j — an edit never drops a journey / stage the user did not touch. The stored values stand in the fields
+ * from the first paint; a list that cannot be read leaves its field read-only on the stored value (still posted); a
+ * stored value that is not listed stays as an extra option. ContentSource changes only when the USER changes the target,
+ * the journey or the stage (`manual`), and only `manual` has a badge.
  */
 (function (window, document) {
     'use strict';
@@ -48,9 +51,12 @@
     };
 
     const getJson = async url => {
-        const res = await fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
-        const body = await res.json().catch(() => ({}));
-        return res.ok ? (body.data ?? body) : null;
+        // null = could not be read (refused, offline, not JSON) — an empty list is an answer, this is not.
+        try {
+            const res = await fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+            const body = res.ok ? await res.json() : null;
+            return body?.data ?? body;
+        } catch (e) { return null; }
     };
 
     const asItems = data => Array.isArray(data) ? data : (data?.items || data?.Items || []);
@@ -83,8 +89,7 @@
             return;
         }
 
-        let items = [];
-        try { items = asItems(await getJson(source)); } catch (e) { items = []; }
+        let items = asItems(await getJson(source));
         if (type === 'pharmacy') {
             items = items.filter(i => String(pick(i, ['accountType', 'AccountType']) || '').toLowerCase() === 'pharmacy' || !pick(i, ['accountType', 'AccountType']));
         }
@@ -98,57 +103,107 @@
     };
 
     // ── journey → stage picker + content-source marker ──────────────────────────────────────────────────────────────
-    const setContentSource = value => {
-        if (contentSourceEl) contentSourceEl.value = value || '';
+    const drawBadge = () => {
         if (!contentSourceBadge) return;
-        if (!value) { contentSourceBadge.classList.add('d-none'); return; }
-        contentSourceBadge.classList.remove('d-none');
-        contentSourceBadge.textContent = value === 'strategy' ? (L.ContentSourceStrategy || 'strategy') : (L.ContentSourceManual || 'manual');
-        contentSourceBadge.className = 'badge ' + (value === 'strategy' ? 'bg-label-primary' : 'bg-label-secondary');
+        const manual = contentSourceEl?.value === 'manual';
+        contentSourceBadge.classList.toggle('d-none', !manual);
+        contentSourceBadge.textContent = manual ? (L.ContentSourceManual || 'manual') : '';
+    };
+
+    // Called on a user change only: opening the form never rewrites the stored source.
+    const markManual = () => {
+        if (contentSourceEl) contentSourceEl.value = journeyEl?.value ? 'manual' : '';
+        drawBadge();
+    };
+
+    const storedJourney = sel(journeyEl);
+    const storedStage = storedJourney ? sel(stageEl) : '';
+
+    const optionHtml = (value, label) => `<option value="${esc(value)}">${esc(label)}</option>`;
+    const placeholder = optionHtml('', L.SelectPlaceholder || '');
+
+    // A disabled select is not posted: while a field is read-only a hidden input of the same name carries its value.
+    const carriers = new Map();
+    const setReadOnly = (el, on) => {
+        carriers.get(el)?.remove();
+        carriers.delete(el);
+        el.disabled = on;
+        if (!on) return;
+        const carrier = document.createElement('input');
+        carrier.type = 'hidden';
+        carrier.name = el.name;
+        carrier.value = el.value;
+        form.appendChild(carrier);
+        carriers.set(el, carrier);
+    };
+
+    // The names the visit was planned with; read once, and only when a list does not hold the stored value.
+    let plannedNames = null;
+    const readPlannedNames = () => plannedNames ??= (async () => {
+        const id = document.getElementById('PlannedVisitId')?.value;
+        const content = id ? (await getJson(`/CRM/PlannedVisits/api/plans/${encodeURIComponent(id)}`))?.content : null;
+        const sameJourney = content?.journeyId === storedJourney;
+        return {
+            journey: (sameJourney && content.journeyDisplayName) || storedJourney,
+            stage: (sameJourney && content.stageId === storedStage && content.stageDisplayName) || storedStage
+        };
+    })();
+
+    const placeStored = () => {
+        [[journeyEl, storedJourney], [stageEl, storedStage]].forEach(([el, value]) => {
+            if (!el || !value) return;
+            el.innerHTML = placeholder + optionHtml(value, L.Loading || value);
+            el.value = value;
+            setReadOnly(el, true); // until its list answers
+        });
     };
 
     const loadJourneys = async () => {
         if (!journeyEl) return;
-        const current = sel(journeyEl);
-        let items = [];
-        try { items = asItems(await getJson(journeysUrl)); } catch (e) { items = []; }
+        const data = await getJson(journeysUrl);
         // Only published journeys are selectable (the runtime enforces this too — V17).
-        items = items.filter(i => { const s = String(pick(i, ['journeyStatus', 'status']) || '').toLowerCase(); return !s || s === 'published'; });
-        const head = `<option value="">${esc(L.SelectPlaceholder || '')}</option>`;
-        journeyEl.innerHTML = head + items.map(i => { const v = pick(i, ['journeyId', 'id']); return `<option value="${esc(v)}"${String(v) === current ? ' selected' : ''}>${esc(pick(i, ['journeyName', 'name']) || v)}</option>`; }).join('');
-        if (current) journeyEl.value = current;
+        const items = asItems(data).filter(i => { const s = String(pick(i, ['journeyStatus', 'status']) || '').toLowerCase(); return !s || s === 'published'; });
+        const idOf = i => String(pick(i, ['journeyId', 'id']));
+        const extra = storedJourney && !items.some(i => idOf(i) === storedJourney)
+            ? optionHtml(storedJourney, (await readPlannedNames()).journey) : '';
+        journeyEl.innerHTML = placeholder + extra + items.map(i => optionHtml(idOf(i), pick(i, ['journeyName', 'name']) || idOf(i))).join('');
+        journeyEl.value = storedJourney;
+        setReadOnly(journeyEl, data === null);
         await loadStages(false);
     };
 
+    let stageTurn = 0;
     const loadStages = async (userChanged) => {
         if (!stageEl || !journeyEl) return;
+        const turn = ++stageTurn; // an answer for a journey that is no longer chosen is dropped
         const journeyId = journeyEl.value;
-        const currentStage = sel(stageEl);
-        if (!journeyId) {
-            stageEl.innerHTML = `<option value="">${esc(L.SelectPlaceholder || '')}</option>`;
-            setContentSource('');
-            return;
+        if (userChanged || !journeyId) {
+            stageEl.innerHTML = placeholder;
+            setReadOnly(stageEl, false);
         }
-        let items = [];
-        try { items = asItems(await getJson(`/CRM/PlannedVisits/api/journeys/${journeyId}/stages`)); } catch (e) { items = []; }
-        const head = `<option value="">${esc(L.SelectPlaceholder || '')}</option>`;
-        stageEl.innerHTML = head + items.map(i => { const v = pick(i, ['stageId', 'id']); return `<option value="${esc(v)}"${String(v) === currentStage ? ' selected' : ''}>${esc(pick(i, ['stageName', 'name', 'stageCode']) || v)}</option>`; }).join('');
-        if (!userChanged && currentStage) stageEl.value = currentStage;
-        // A rep-selected journey/stage is a manual content position in FU01 (no strategy resolver here).
-        setContentSource(journeyId ? 'manual' : '');
+        if (!journeyId) return;
+
+        const data = await getJson(`/CRM/PlannedVisits/api/journeys/${journeyId}/stages`);
+        const items = asItems(data);
+        const idOf = i => String(pick(i, ['stageId', 'id']));
+        const kept = journeyId === storedJourney ? storedStage : ''; // the stored stage belongs to the stored journey only
+        const extra = kept && !items.some(i => idOf(i) === kept) ? optionHtml(kept, (await readPlannedNames()).stage) : '';
+        if (turn !== stageTurn) return;
+        stageEl.innerHTML = placeholder + extra + items.map(i => optionHtml(idOf(i), pick(i, ['stageName', 'name', 'stageCode']) || idOf(i))).join('');
+        stageEl.value = userChanged && data !== null ? '' : kept;
+        setReadOnly(stageEl, data === null);
     };
 
-    targetTypeEl?.addEventListener('change', () => { void loadTargets(); });
-    journeyEl?.addEventListener('change', () => { void loadStages(true); });
-    stageEl?.addEventListener('change', () => setContentSource(journeyEl?.value ? 'manual' : ''));
+    targetTypeEl?.addEventListener('change', () => { markManual(); void loadTargets(); });
+    targetIdEl?.addEventListener('change', markManual);
+    journeyEl?.addEventListener('change', () => { markManual(); void loadStages(true); });
+    stageEl?.addEventListener('change', markManual);
 
+    placeStored();
+    drawBadge();
     (async function init() {
         await loadContract();
         await loadTargets();
         await loadJourneys();
-        // Reflect the server's stored content-source on first paint (edit), else derive from the current journey.
-        const stored = contentSourceEl?.value;
-        if (stored) setContentSource(stored);
-        else setContentSource(journeyEl?.value ? 'manual' : '');
     })();
 })(window, document);

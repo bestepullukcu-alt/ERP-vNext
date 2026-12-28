@@ -1,0 +1,15 @@
+{
+ "Program.cs": "1faed78c0f2861af9b196068cf136d70f51808261f8f5a7bf5f3bd0a2700f4d7",
+ "Fu03Dl3E4Host.csproj": "0d883b53410a36e433374fd82c3cddd70bfcfb667baf213417f80a6132b7d11a",
+ "run_e4.py": "3aa2622620ab7c2b7c7012f92b4a9e6df8da316e0fba7d387f9613d53f863f30",
+ "head": "c08a8b851a1cfab26ee999bbf07b1ebbba671e7d",
+ "correlation_id": "3028f0bb-2e70-4471-be5c-1eaa257bc87b",
+ "environment": "dev (yerel geliştirme yığını: Platform 5057 bu worktree'nin kodundan, mongod 27017, veritabanı diten_personalization_dev)",
+ "test_markers": {
+  "TargetTenantId": "f003d130-e4e4-4e4e-8e4e-00000000e4e4 (uydurma test kiracısı)",
+  "ActorDisplayName": "FU03-DL3 E4 sample host (TEST)",
+  "EntityType": "Fu03Dl3E4Sample",
+  "SourceService": "fu03-dl3-e4-sample-host",
+  "SourceModule": "MOD-0021-FU03-DL3-E4-TEST"
+ }
+}
