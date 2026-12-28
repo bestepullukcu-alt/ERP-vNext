@@ -1,0 +1,16 @@
+{
+  "observed_at_utc": "2026-12-28T11:19:59.868427+00:00",
+  "phase": "preparation before local integration/publication",
+  "branch": "chore/ct/pvg-ct-01",
+  "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "provider_main": "202dde1d25d780e048ba95cc58358e9917341587",
+  "status_porcelain": "",
+  "source_index_pack_approval_queue_changed_in_preparation": false,
+  "new_product_or_test_code": false,
+  "gate_build_runtime_test": false,
+  "Root_network_actions": "Fetch origin and genuine authenticated read-only gh pr view568; no API writes. Authors/reviewer no network.",
+  "PR568": "MERGED observed, so its conditional publication hold is met; user still requires one combined later PR after preparation wave complete.",
+  "publication_plan": "Merge current main into own CT branch locally, integrate reviewed docs, check actual canonical files, obtain bounded publication review, commit and push only own CT branch, open one PR. Root never merges the new PR.",
+  "module_HIGH_and_DL5_and_operational_gates_unchanged": true,
+  "future_map_entries": 93
+}
