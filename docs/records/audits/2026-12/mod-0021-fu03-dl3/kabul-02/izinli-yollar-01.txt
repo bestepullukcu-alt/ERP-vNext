@@ -1,0 +1,6 @@
+services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/
+services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/
+services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditFieldCatalog.cs
+services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditChangedFieldsTests.cs
+services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditEnlistmentTests.cs
+services/Diten.Platform/tests/Diten.Platform.Application.Tests/Audit/CentralAuditAppendMongoTests.cs

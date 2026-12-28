@@ -13,12 +13,35 @@ namespace Diten.CrmService.Persistence.Repositories.Commercial;
 public sealed class PreOrderRepository : IPreOrderRepository
 {
     public const string CollectionName = "commercial_pre_orders";
+    public const string IdempotencyIndexName = "ux_commercial_pre_orders_tenant_idempotency";
 
     private readonly IMongoCollection<PreOrder> _collection;
 
     public PreOrderRepository(IMongoDatabase database) => _collection = database.GetCollection<PreOrder>(CollectionName);
 
-    public Task InsertAsync(PreOrder order, CancellationToken cancellationToken) => _collection.InsertOneAsync(order, cancellationToken: cancellationToken);
+    public async Task<bool> InsertAsync(PreOrder order, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await _collection.InsertOneAsync(order, cancellationToken: cancellationToken);
+            return true;
+        }
+        catch (MongoWriteException ex) when (ex.WriteError?.Category == ServerErrorCategory.DuplicateKey
+                                             && ex.WriteError.Message.Contains(IdempotencyIndexName, StringComparison.Ordinal))
+        {
+            return false; // a twin with the same key won; a duplicate CODE is not this case and still throws
+        }
+    }
+
+    public async Task<PreOrder?> FindByIdempotencyKeyAsync(Guid tenantId, Guid userId, string endpoint, string key, CancellationToken cancellationToken)
+    {
+        // Served by ux_commercial_pre_orders_tenant_idempotency. Not limited to live rows: the index is not either, so a key of
+        // a deleted order would otherwise be "free" here and refused at every insert.
+        var b = Builders<PreOrder>.Filter;
+        return await _collection.Find(b.Eq(o => o.TenantId, tenantId) & b.Eq(o => o.Idempotency!.UserId, userId)
+                                      & b.Eq(o => o.Idempotency!.Endpoint, endpoint) & b.Eq(o => o.Idempotency!.Key, key))
+            .FirstOrDefaultAsync(cancellationToken);
+    }
 
     public async Task<PreOrder?> GetByIdAsync(Guid tenantId, Guid id, CancellationToken cancellationToken)
         => await _collection.Find(Builders<PreOrder>.Filter.And(PricingFilters.Live<PreOrder>(tenantId), Builders<PreOrder>.Filter.Eq(o => o.Id, id)))

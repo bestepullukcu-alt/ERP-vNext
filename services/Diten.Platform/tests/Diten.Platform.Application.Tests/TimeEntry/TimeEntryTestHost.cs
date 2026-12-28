@@ -473,6 +473,7 @@ public sealed class TimeEntryHost : IDisposable
                 services.AddScoped<IMeetingRepository, MeetingRepository>();
                 services.AddScoped<IMeetingMinutesVersionRepository, MeetingMinutesVersionRepository>();
                 services.AddScoped<IMeetingAttendeeRepository, MeetingAttendeeRepository>();
+                services.AddScoped<Diten.Platform.Application.Features.Meetings.Services.MeetingWriteAccess>();
                 services.AddScoped<IWorkflowTemplateRepository, WorkflowTemplateRepository>();
                 services.AddScoped<IWorkflowTemplateVersionRepository, WorkflowTemplateVersionRepository>();
                 services.AddScoped<IWorkflowInstanceRepository, WorkflowInstanceRepository>();

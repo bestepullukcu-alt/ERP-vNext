@@ -1,3 +1,4 @@
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.Users.Commands;
@@ -246,7 +247,9 @@ public sealed class DeleteUserGuardTests
             TenantContext(),
             new FakeCurrentUser(actor),
             UserAuditForTests.None(),
-            NullLogger<DeleteUserCommandHandler>.Instance);
+            NullLogger<DeleteUserCommandHandler>.Instance,
+            new RecordingSessionAccessAudit(),
+            SessionRevocationForTests.Writer(new EndedSessionsForTests()));
     }
 
     private static ITenantContext TenantContext()

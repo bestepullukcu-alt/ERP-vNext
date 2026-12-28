@@ -3162,4 +3162,13 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Revise el estado del borrador antes de elegir una acción. El triaje y la derivación aún no están disponibles.</value>
   </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>Defina los tipos de permiso y sus reglas.</value></data>
+  <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>Personal de recursos humanos que gestiona los permisos</value></data>
+  <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>Cree un tipo de permiso</value></data>
+  <data name="Help.LEAVETYPES.Step1" xml:space="preserve"><value>Asigne al tipo un código corto y un nombre que todos reconozcan, y elija su categoría: anual, justificado, no retribuido u otro. La unidad es siempre el día; el código y la categoría no se pueden cambiar después.</value></data>
+  <data name="Help.LEAVETYPES.Step2Title" xml:space="preserve"><value>Defina el saldo, la aprobación y los límites</value></data>
+  <data name="Help.LEAVETYPES.Step2" xml:space="preserve"><value>Indique si el tipo se descuenta del saldo de permisos y si necesita aprobación. Si quiere, fije el máximo de días por solicitud y, para un tipo que se descuenta del saldo, el máximo de días que pasan al año siguiente. El permiso no retribuido nunca se descuenta del saldo.</value></data>
+  <data name="Help.LEAVETYPES.Step3Title" xml:space="preserve"><value>Desactive en lugar de eliminar</value></data>
+  <data name="Help.LEAVETYPES.Step3" xml:space="preserve"><value>Desactive un tipo que ya no necesite: deja de ofrecerse, pero permanece en los registros. Puede volver a activarlo más adelante.</value></data>
+  <data name="Help.LEAVETYPES.Immediate" xml:space="preserve"><value>Guardar, activar, desactivar</value></data>
 </root>

@@ -34,6 +34,7 @@ public sealed class RegisterCommandHandler : IRequestHandler<RegisterCommand, Re
     private readonly IPasswordPolicyService _passwordPolicyService;
     private readonly ITenantContext _tenantContext;
     private readonly IAuthAuditService _authAuditService;
+    private readonly TimeProvider _clock;
     private readonly ILogger<RegisterCommandHandler> _logger;
 
     public RegisterCommandHandler(
@@ -49,8 +50,10 @@ public sealed class RegisterCommandHandler : IRequestHandler<RegisterCommand, Re
         IPasswordPolicyService passwordPolicyService,
         ITenantContext tenantContext,
         IAuthAuditService authAuditService,
-        ILogger<RegisterCommandHandler> logger)
+        ILogger<RegisterCommandHandler> logger,
+        TimeProvider clock)
     {
+        _clock = clock;
         _userRepository = userRepository;
         _roleRepository = roleRepository;
         _userRoleRepository = userRoleRepository;
@@ -121,7 +124,10 @@ public sealed class RegisterCommandHandler : IRequestHandler<RegisterCommand, Re
             ct);
 
         var roles = new[] { role.Name };
-        var accessToken = _tokenService.GenerateAccessToken(created, roles, Array.Empty<string>(), settings.SessionTimeoutMinutes);
+        // MOD-0360-FU02 DL-1 (AC-3) — the access token names its session (sid) and the second it was issued in (iat).
+        var sessionId = Guid.NewGuid();
+        var accessToken = _tokenService.GenerateTenantSessionAccessToken(
+            created, roles, Array.Empty<string>(), settings.SessionTimeoutMinutes, sessionId, _clock.GetUtcNow());
         var refreshTokenStr = _tokenService.GenerateRefreshToken();
         var refreshTokenHash = _refreshTokenHasher.Hash(refreshTokenStr);
 
@@ -132,7 +138,8 @@ public sealed class RegisterCommandHandler : IRequestHandler<RegisterCommand, Re
             request.RequestIp,
             _tenantContext.TenantId,
             "tenant_user",
-            request.UserAgent);
+            request.UserAgent,
+            sessionId);
         // BL-529 FIX3 — the session is bound to the password it was opened with (SessionPasswordBinding).
         SessionPasswordBinding.Bind(refreshToken, _refreshTokenHasher, created);
         await _refreshTokenRepository.CreateAsync(refreshToken, ct);

@@ -135,6 +135,38 @@ public static class MongoDbIndexConfigurations
 
         await EnsureServiceIdentityIndexesAsync(database);
         await EnsureSupplierActorBindingIndexesAsync(database);
+        await EnsureTokenRevocationIndexesAsync(database);
+    }
+
+    /// <summary>MOD-0360-FU02 DL-1 — the feed reads in <c>(CreatedAtUtc, _id)</c> order (pack §8, §12).</summary>
+    public const string TokenRevocationCreatedIndexName = "ix_token_revocation_created";
+
+    /// <summary>MOD-0360-FU02 DL-1 — the issued-session guard's lookup (AC-34): a user's records in a tenant, newest first.</summary>
+    public const string TokenRevocationTenantUserIndexName = "ix_token_revocation_tenant_user";
+
+    /// <summary>MOD-0360-FU02 DL-1 (SQ-25, AC-50) — a record is removed once <c>ExpiresAtUtc</c> (NotBeforeUtc + 24 h 30 s) passes.</summary>
+    public const string TokenRevocationExpiresIndexName = "ix_token_revocation_expires";
+
+    /// <summary>
+    /// MOD-0360-FU02 DL-1 — the three indexes of <c>tokenRevocations</c>. The TTL index is the named exception to soft delete
+    /// (owner decision SQ-25): a record matters only while a token it can reject may still be alive. Its audit trail lives in
+    /// <c>authAuditLogs</c>, which has no TTL index.
+    /// </summary>
+    public static async Task EnsureTokenRevocationIndexesAsync(IMongoDatabase database)
+    {
+        var revocations = database.GetCollection<TokenRevocation>(TokenRevocationRepository.CollectionName);
+        await revocations.Indexes.CreateManyAsync(new[]
+        {
+            new CreateIndexModel<TokenRevocation>(
+                Builders<TokenRevocation>.IndexKeys.Ascending(x => x.CreatedAtUtc).Ascending(x => x.Id),
+                new CreateIndexOptions { Name = TokenRevocationCreatedIndexName }),
+            new CreateIndexModel<TokenRevocation>(
+                Builders<TokenRevocation>.IndexKeys.Ascending(x => x.TenantId).Ascending(x => x.UserId).Ascending(x => x.NotBeforeUtc),
+                new CreateIndexOptions { Name = TokenRevocationTenantUserIndexName }),
+            new CreateIndexModel<TokenRevocation>(
+                Builders<TokenRevocation>.IndexKeys.Ascending(x => x.ExpiresAtUtc),
+                new CreateIndexOptions { ExpireAfter = TimeSpan.Zero, Name = TokenRevocationExpiresIndexName })
+        });
     }
 
     /// <summary>MOD-0360-FU01 (D5) — at most ONE active binding per tenant + legal entity + user. Partial: a revoked

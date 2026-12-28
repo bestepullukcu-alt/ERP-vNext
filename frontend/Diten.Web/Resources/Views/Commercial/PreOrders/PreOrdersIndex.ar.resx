@@ -235,6 +235,9 @@
   <data name="Ev_changes_requested" xml:space="preserve">
     <value>طُلبت تعديلات</value>
   </data>
+  <data name="Ev_withdrawn" xml:space="preserve">
+    <value>سحبه المندوب من الموافقة</value>
+  </data>
   <data name="Ev_transmission_attempted" xml:space="preserve">
     <value>جارٍ الإرسال إلى المستودع</value>
   </data>

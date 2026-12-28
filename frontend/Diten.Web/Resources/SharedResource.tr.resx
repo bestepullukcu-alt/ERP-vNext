@@ -1449,4 +1449,6 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Tedarikçi Kullanıcı Bağları</value>
   </data>
+  <data name="Nav.Module.LEAVE" xml:space="preserve"><value>İzin</value></data>
+  <data name="Perm.Entity.TYPES" xml:space="preserve"><value>İzin türleri</value></data>
 </root>

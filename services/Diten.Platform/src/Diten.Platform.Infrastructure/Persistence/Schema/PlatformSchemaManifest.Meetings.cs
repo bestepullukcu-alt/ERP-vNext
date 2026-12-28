@@ -1,4 +1,5 @@
 using Diten.Platform.Domain.Entities.Meetings;
+using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace Diten.Platform.Infrastructure.Persistence.Schema;
@@ -106,8 +107,10 @@ public static partial class PlatformSchemaManifest
                     new CreateIndexOptions { Name = "ix_meeting_attendees_tenant_user" })
             }),
 
-        // MOD-0357 S2 — one ordered agenda line. No unique index: SortOrder is server-assigned and re-typed
-        // lines are expected to share no natural key.
+        // MOD-0357 S2 — one ordered agenda line. SortOrder has no unique index: it is server-assigned and re-typed
+        // lines share no natural key. MOD-0357 S28 adds ONE unique index, over carried lines only: a task is carried
+        // onto a follow-up meeting once (the agenda link per task is already unique), so two simultaneous completions
+        // cannot write two lines for it. Lines that are not carried, and deleted lines, are outside the index.
         Collection<AgendaItem>(
             SchemaProfile.Meetings,
             PlatformCollections.MeetingAgendaItems,
@@ -118,7 +121,22 @@ public static partial class PlatformSchemaManifest
                         .Ascending(x => x.TenantId)
                         .Ascending(x => x.MeetingId)
                         .Ascending(x => x.SortOrder),
-                    new CreateIndexOptions { Name = "ix_meeting_agenda_items_tenant_meeting_sort" })
+                    new CreateIndexOptions { Name = "ix_meeting_agenda_items_tenant_meeting_sort" }),
+                new CreateIndexModel<AgendaItem>(
+                    Builders<AgendaItem>.IndexKeys
+                        .Ascending(x => x.TenantId)
+                        .Ascending(x => x.MeetingId)
+                        .Ascending(x => x.RecordLinkId),
+                    new CreateIndexOptions<AgendaItem>
+                    {
+                        Name = "ux_meeting_agenda_items_tenant_meeting_carried_link",
+                        Unique = true,
+                        PartialFilterExpression = new BsonDocumentFilterDefinition<AgendaItem>(new BsonDocument
+                        {
+                            { "CarriedFromMeetingId", new BsonDocument("$type", "binData") },
+                            { "IsDeleted", false }
+                        })
+                    })
             }),
 
         // MOD-0357 S2 — the tenant setting a meeting is created against. Name is tenant-unique (pack §12);
