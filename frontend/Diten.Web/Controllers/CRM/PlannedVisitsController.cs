@@ -256,7 +256,7 @@ public sealed class PlannedVisitsController : Controller
         visitCode = Clean(model.VisitCode),
         targetType = Clean(model.TargetType),
         targetId = model.TargetId,
-        plannedDate = model.PlannedDate?.UtcDateTime.ToString("yyyy-MM-dd"),
+        plannedDate = PickedDay(model.PlannedDate),
         plannedStartTime = Clean(model.PlannedStartTime),
         plannedEndTime = Clean(model.PlannedEndTime),
         plannedDurationMinutes = model.PlannedDurationMinutes,
@@ -308,6 +308,11 @@ public sealed class PlannedVisitsController : Controller
         Source = detail.Source,
         ExpectedVersion = detail.Version
     };
+
+    /// <summary>The calendar day the author picked. The date input is bound in the SERVER's offset, so its UTC date is the
+    /// previous day on any host east of Greenwich — every save moved the visit one day back.</summary>
+    public static string? PickedDay(DateTimeOffset? value)
+        => value?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
 
     private static DateTimeOffset? ParseDay(string? value)
         => DateTimeOffset.TryParse(value, System.Globalization.CultureInfo.InvariantCulture,

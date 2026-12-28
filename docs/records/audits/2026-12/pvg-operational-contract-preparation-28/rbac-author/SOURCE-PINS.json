@@ -1,0 +1,523 @@
+{
+  "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "source_root": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "future_document_path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+  "requested_model_effort": "inherited Codex; no override",
+  "actual_model_effort": "unknown/unmeasured",
+  "source_inputs": [
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "AGENTS.md",
+      "blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+      "raw_sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+      "bytes": 21989,
+      "lines": 310,
+      "read_scope": [
+        "full; user-provided plus numbered authority/mapping read"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "823e325166ad26c4695910288e51feffc3a23bf71cb847c074240f8f84a5f381",
+      "worktree_bytes": 22299,
+      "worktree_lines": 310
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+      "raw_sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+      "bytes": 4760,
+      "lines": 65,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "026b3c612c4bc4402215a34b56e4459a924deb2e9e16840175811f10f296413e",
+      "worktree_bytes": 4825,
+      "worktree_lines": 65
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/security-jwt.md",
+      "blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+      "raw_sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+      "bytes": 2882,
+      "lines": 55,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "ac26349504eabae651c7f04ea8e81daaf188750ee00e5bda55ce3a4aed8e0aa0",
+      "worktree_bytes": 2936,
+      "worktree_lines": 55
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/git-safety.md",
+      "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "raw_sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "bytes": 5001,
+      "lines": 87,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "91e467e3243ab5e8b32bc890854508a6af0bf53e30e66b189dbd1cfb969ae74a",
+      "worktree_bytes": 5088,
+      "worktree_lines": 87
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/code-style.md",
+      "blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+      "raw_sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+      "bytes": 7831,
+      "lines": 238,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "92e72d40029336bbb69291604f96eacc142a1c6500678aa596d2e95a388d978e",
+      "worktree_bytes": 8069,
+      "worktree_lines": 238
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/docs-organization.md",
+      "blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "raw_sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "bytes": 8891,
+      "lines": 159,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "c9d363f5eb7275e5c0ccf460abaa6d03fb16f862d6cbb7f4df9711bdbca0cacb",
+      "worktree_bytes": 9050,
+      "worktree_lines": 159
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+      "raw_sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+      "bytes": 4057,
+      "lines": 68,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "6e3d7675c3e3f2c3ac8ced1258a91908df9ce9332b4e8e4745c95cee11bd8802",
+      "worktree_bytes": 4125,
+      "worktree_lines": 68
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/permission-key-standard.md",
+      "blob": "7bce8338cf8c5dcb4d8a38eec0bf4b514b487125",
+      "raw_sha256": "b123b22c8a2802cbd3e73748ce54149a119f991c463e346c17edc2fc1ffc8dcf",
+      "bytes": 23558,
+      "lines": 237,
+      "read_scope": [
+        "1-153; rest not relied on"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "704ed5df6b3baa10e94d8ce6005ac873dfed02deecce6e826f31f828a2f9d165",
+      "worktree_bytes": 23795,
+      "worktree_lines": 237
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/unauthorized-surface-standard.md",
+      "blob": "958362ef3109c7ddf65789b33f805c4a71204847",
+      "raw_sha256": "16f9fab927f45420c934b12d28f3a4673661cbdc30da6a5c3b22b924c3657331",
+      "bytes": 5147,
+      "lines": 112,
+      "read_scope": [
+        "1-112"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "5660d48a70a200eef05825f75a242cb82f2c3027509578eae66f484f3482f043",
+      "worktree_bytes": 5259,
+      "worktree_lines": 112
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/data-scope-enforcement.md",
+      "blob": "789ce9b609f97113127a450dc5359debfe6364f9",
+      "raw_sha256": "2a778e63e208ebd98192a61ed31209d00e15053ddb4ca4162d83a66a6c01b018",
+      "bytes": 12827,
+      "lines": 189,
+      "read_scope": [
+        "1-160"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "842081a2a47f6d18459d6b0dd2a71f424b49fd5c774f2a8b05acfee1cda80b1b",
+      "worktree_bytes": 13016,
+      "worktree_lines": 189
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/business-module-enforcement-standard.md",
+      "blob": "c74780b975cebb50b6a6b3bccddadffcf49696af",
+      "raw_sha256": "c5881e2e7350f6e0f909a0f95bdb8c099e0037df0e2b77c0b6359b5c042ff22a",
+      "bytes": 18560,
+      "lines": 296,
+      "read_scope": [
+        "1-105"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "3fee99f76fafe180b871c2f03aad37a04587025c57edcc5688647debbc6623fb",
+      "worktree_bytes": 18856,
+      "worktree_lines": 296
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "raw_sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "bytes": 101350,
+      "lines": 932,
+      "read_scope": [
+        "362-547 (section 0)",
+        "774-913 (section 7)"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "5fa81b64c681b955e7c48f9fa95a1fceb080e92cc7770ad8e935d630e0c6fcf0",
+      "worktree_bytes": 102282,
+      "worktree_lines": 932
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+      "raw_sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+      "bytes": 122665,
+      "lines": 2832,
+      "read_scope": [
+        "888-968"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "63be068c6d68048ea36f4a35d5395e3349c8aeb739777e9f00b38518a2443839",
+      "worktree_bytes": 125497,
+      "worktree_lines": 2832
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "blob": "d79d1431cda448137997c61a88072e83953d266e",
+      "raw_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "bytes": 51000,
+      "lines": 409,
+      "read_scope": [
+        "1-78 relevant current-revision passages",
+        "167-245",
+        "352-377",
+        "398-409"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "worktree_bytes": 51000,
+      "worktree_lines": 409
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "raw_sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "bytes": 526854,
+      "lines": 3583,
+      "read_scope": [
+        "1-45",
+        "718-727 historical context",
+        "809-813",
+        "1250-1286",
+        "2745-2760",
+        "2816-2841",
+        "3020-3050",
+        "bounded keyword matches; clipped initial combined output not relied on"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "worktree_bytes": 526854,
+      "worktree_lines": 3583
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "blob": "64c5325297402b9e9cd1991d68c3ce253af55368",
+      "raw_sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "bytes": 13203,
+      "lines": 31,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "worktree_bytes": 13203,
+      "worktree_lines": 31
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "raw_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "bytes": 3867,
+      "lines": 38,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "worktree_bytes": 3867,
+      "worktree_lines": 38
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/approvals/reviews.tsv",
+      "blob": "365dc5359e3c3cb0291ed6089822cc17d966b68b",
+      "raw_sha256": "469b6bb45db6ebf624993cedd33be6faf1a085827ecc44f3b187914bebde3100",
+      "bytes": 249689,
+      "lines": 558,
+      "read_scope": [
+        "553-554 matching pack rows only"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "469b6bb45db6ebf624993cedd33be6faf1a085827ecc44f3b187914bebde3100",
+      "worktree_bytes": 249689,
+      "worktree_lines": 558
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718",
+      "raw_sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+      "bytes": 25799,
+      "lines": 694,
+      "read_scope": [
+        "1-241",
+        "243-401 request signatures and converter comments",
+        "530-694"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "d20062123ae383b6765b52847d492126a3f317022630d2620f4009a40c311d82",
+      "worktree_bytes": 26493,
+      "worktree_lines": 694
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "blob": "311177b4ca4522be0480650b09dee117e210e622",
+      "raw_sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+      "bytes": 16006,
+      "lines": 369,
+      "read_scope": [
+        "24-369; initial imports not relied on"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "7c62a54337b30759ee9cba2cb83b4c5f46897223c378b0eb3b230fef6afae4b4",
+      "worktree_bytes": 16375,
+      "worktree_lines": 369
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/Program.cs",
+      "blob": "34c354a35565a3e20fad977e1892a8d4e77a9fe9",
+      "raw_sha256": "f09920706646dd51f87c15d26decbdab4b663463a42a68a98dcbb0796aaaf9a1",
+      "bytes": 660,
+      "lines": 22,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "bc82fa18f95d3a73a0cd0cfe074da18b344ed8e4872c4b483cbdede5b15f0a7b",
+      "worktree_bytes": 682,
+      "worktree_lines": 22
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "raw_sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+      "bytes": 36596,
+      "lines": 875,
+      "read_scope": [
+        "1-78",
+        "125-175",
+        "266-311",
+        "362-408",
+        "458-558",
+        "666-720",
+        "788-789 matched Scope lines"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "c1b5ad4a9fdf6ff819be5a845a818079ae32211b9c9d694a4fb5b8d2a79f50b5",
+      "worktree_bytes": 37471,
+      "worktree_lines": 875
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "frontend/Diten.Web/Controllers/PharmacovigilanceCaseIntakeTriageController.cs",
+      "blob": "466dd73499ce65db1acb41f62b41c159c5b5acba",
+      "raw_sha256": "1b7ffe7d4cea66826ee21fd79e3085c4b3f50ee32edb61042af2ef1773d30257",
+      "bytes": 25995,
+      "lines": 578,
+      "read_scope": [
+        "1-166",
+        "220-268",
+        "287-316",
+        "347-389",
+        "414-431"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "69ef0c06a1aba5a62893da90d59d2588c2bbc1f7d1c55f3a4e1d58249355c9a9",
+      "worktree_bytes": 26573,
+      "worktree_lines": 578
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "frontend/Diten.Web/Security/PermissionClaims.cs",
+      "blob": "71eaf758bc288307c964b7b1d4bcf3489b0a03f1",
+      "raw_sha256": "3c893ebac4962092d13cf091db4538fee6201a31fdecf9b97722bfd0e29da2c0",
+      "bytes": 1866,
+      "lines": 58,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "881ee444f570f1ba94a24c4fc151a186c0269a8e3e32ada6767cff177321bc9f",
+      "worktree_bytes": 1924,
+      "worktree_lines": 58
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgPermissionGate.cs",
+      "blob": "389217f39a24a57fa5bc009b55a61ed40775b371",
+      "raw_sha256": "540457d8900e089427b75895518b5312d44c19ef116961ae6633e29a9ea41e1b",
+      "bytes": 237,
+      "lines": 8,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "d287ad492049678a11a3cb88ecaccc7c00d91ad25d70b1af0f833149821f3475",
+      "worktree_bytes": 245,
+      "worktree_lines": 8
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionRequest.cs",
+      "blob": "9137b0871273637a991462abe319c2c99a14a778",
+      "raw_sha256": "a1eb6c01cc370bde0eb6babe5281e144959c6b6d4f9789d34300f23773bc3875",
+      "bytes": 272,
+      "lines": 10,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "5b069639d533a126f7b210e74e99f5af023d99f15c92525de9471c29df54533c",
+      "worktree_bytes": 282,
+      "worktree_lines": 10
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionDecision.cs",
+      "blob": "7e9f665869123f5e02b477af1aaebc6bd441fff4",
+      "raw_sha256": "595e1b980af11edb087ab945ff2dcb80992489e199cc51a7bfea34f65b4b2e39",
+      "bytes": 317,
+      "lines": 8,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "e54e42fc5d6fa7e72d92f42808ff554f68531b0ef485ea3a3fb5aaf1c5b97593",
+      "worktree_bytes": 325,
+      "worktree_lines": 8
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionReasonCodes.cs",
+      "blob": "f25b167d1f4904fb9f3afd3408877928375d1264",
+      "raw_sha256": "d61af1e10e5652ef59b892633b0d6fd56d08bc38e6ada5e64eb1b4a13ba92936",
+      "bytes": 421,
+      "lines": 9,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "0bf85714da726dabc6602a2e7b6070722df13bda8c638581dfc2ce66cb6099ad",
+      "worktree_bytes": 430,
+      "worktree_lines": 9
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgActorContext.cs",
+      "blob": "78748d95246b7e08814522b0d7a58aedaf2376c2",
+      "raw_sha256": "fac4c4a968f3950047cc627d52d4b37ac5261ba1b0edf45b692abca660cd36bb",
+      "bytes": 123,
+      "lines": 3,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "ddbbc57bdffc46376141d335a7f64392508bb7b90d85cd9494f86b0ceeceb43e",
+      "worktree_bytes": 126,
+      "worktree_lines": 3
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgServerTenantContext.cs",
+      "blob": "a44a67211069584686624842668dd32885b7d00a",
+      "raw_sha256": "92e7b79653ee3f00a62eb5f82955158addd57e26f35e0baf1845ba09d79a7f84",
+      "bytes": 113,
+      "lines": 3,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "274667de0fdc126eed2007cc7183b3c55d6e72137ecdb457308d1338f2430b10",
+      "worktree_bytes": 116,
+      "worktree_lines": 3
+    },
+    {
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllPermissionGate.cs",
+      "blob": "66349a126f243cab6618d1de77adc6e63e8b0e49",
+      "raw_sha256": "77afc596af88f44c1fb364013679d468464179e6c9e49b69a76ef2cd9334e4b8",
+      "bytes": 408,
+      "lines": 11,
+      "read_scope": [
+        "full"
+      ],
+      "raw_definition": "exact git blob bytes at S; not normalized",
+      "worktree_raw_sha256": "d235e7bca84a917185a06a71816eeb5eee311b6a7e7d5afe59ba74418e8fdb25",
+      "worktree_bytes": 419,
+      "worktree_lines": 11
+    }
+  ],
+  "external_inputs": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-vt-source-prep-03\\ERP-vNext-git\\.agents\\skills\\control-tower\\SKILL.md",
+      "raw_sha256": "3d70a339525e6c99e856a3c3fac59fd7c08369fe7dcdd11a88e93dfbd697b9ee",
+      "bytes": 8502,
+      "lines": 103,
+      "read_scope": "full skill"
+    }
+  ],
+  "baseline": {
+    "branch": "chore/ct/pvg-ct-01",
+    "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "porcelain": "",
+    "diff_stat": "",
+    "staged_diff_stat": ""
+  },
+  "final_measurement": {
+    "branch": "chore/ct/pvg-ct-01",
+    "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "porcelain": "",
+    "diff_stat": "",
+    "staged_diff_stat": "",
+    "staged_paths": ""
+  },
+  "verification": "static source reading only; no build/test/gate/runtime execution",
+  "outputs_frozen_for_independent_review": true
+}

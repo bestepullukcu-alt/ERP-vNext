@@ -1,0 +1,62 @@
+{
+  "observed_at_utc": "2026-12-24T12:31:11.555518+00:00",
+  "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "branch": "chore/ct/pvg-ct-01",
+  "status_porcelain": "",
+  "frozen_artifacts": {
+    "rbac-author/PVG-MOD0230-RBAC-CONSUMPTION-DRAFT.md": {
+      "sha256": "1a748e8572acb0b5a8a46c110a0dc5886a7a72d7b9122d5a17a18171e02f3e5b",
+      "bytes": 7071
+    },
+    "rbac-author/REPORT.md": {
+      "sha256": "c43ba17879d3cb9eaece8ca05847d1074fd060d34c2b6ede5be2e4ed18c1be29",
+      "bytes": 3768
+    },
+    "rbac-author/SOURCE-PINS.json": {
+      "sha256": "69c91947285fdc576e53c53f710f823d01dddc02ec68912804ae02cdf13ac2d4",
+      "bytes": 20976
+    },
+    "workflow-author-r02/PVG-MOD0230-WORKFLOW-CONSUMPTION-DRAFT.md": {
+      "sha256": "b5038c8c33e130d5ca71c909564dbb6cb99be632d9cfee302d19823ea53f9b44",
+      "bytes": 7386
+    },
+    "workflow-author-r02/REPORT.md": {
+      "sha256": "2783905fffef8bd1dcb67d5eafb9c014653d471efa9bee6f2d0c1e087ff48551",
+      "bytes": 5971
+    },
+    "workflow-author-r02/SOURCE-PINS.json": {
+      "sha256": "19e3dfaf928ba667f1dadb402c84ecc73da7ccbae410f661a78aa325dc80aa62",
+      "bytes": 33268
+    },
+    "review-01/REPORT.md": {
+      "sha256": "6b8d85c8f9a9767c8c1669fb545b8c15b6b6a32c0a981c02366ffee6f0d814aa",
+      "bytes": 7096
+    },
+    "review-01/FINDINGS.json": {
+      "sha256": "936394c5b13a93c78be06c9d273046f39f473c0505deec47a1fe9189f3deebc9",
+      "bytes": 33401
+    }
+  },
+  "root_review_adoption": "UYGUN adopted after Root read both final drafts, author reports and full independent report; F-01 was independently confirmed and resolved in r02. N-01 future sidecar is mapped explicitly; N-02 frozen RBAC operator report is external only. No human approval or operational permission created.",
+  "Git_pin_entries_verified": 71,
+  "unique_Git_objects_verified": 55,
+  "disk_checks": 71,
+  "external_inputs_verified": 1,
+  "future_links_verified": 18,
+  "new_product_or_test_code": false,
+  "runtime_or_gate_execution": false,
+  "source_index_pack_queue_approval_changed": false,
+  "commit_push_merge_new_PR": false,
+  "new_worker_worktrees": 0,
+  "prior_future_map_entries_retained": 55,
+  "future_map_entries": 65,
+  "future_single_PR_condition": "Authorized work complete and PR568 merge separately observed; actual integration diff, source freshness, review and applicable gates before publication.",
+  "future_PR_description_requires_refresh": true,
+  "Beste_HIGH_and_DL5_freeze_unchanged": true,
+  "external_only_RBAC_author_report": {
+    "artifact": "rbac-author/REPORT.md",
+    "reason": "Frozen operator report contains relative links intended for main-note directory; retained externally, excluded from publication candidates. Content and hash preserved in this closeout."
+  },
+  "review_objections": [],
+  "review_limits_retained": "Targeted static source comparison only; no remote PR/main refresh, exhaustive Blueprint/ref audit or runtime/build/test/gate/security acceptance."
+}

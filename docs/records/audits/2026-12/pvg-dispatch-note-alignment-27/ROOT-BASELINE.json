@@ -1,0 +1,89 @@
+{
+  "observed_at_utc": "2026-12-24T11:50:59.799250+00:00",
+  "branch": "chore/ct/pvg-ct-01",
+  "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "status_porcelain": "",
+  "local_origin_main": "86cec005202583977e711a194f2238f40d7190b7",
+  "remote_ref_freshness_verified": false,
+  "git_pins": [
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+      "blob": "56b18369accf471aee6841c6c457edc0ffb69b53",
+      "sha256_raw": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+      "bytes": 55834,
+      "lines": 760,
+      "frontmatter_approval_status_present": false,
+      "observed_status": "ready-for-dev",
+      "operational_runtime_gate": "closed"
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+      "blob": "b6802eef35038df56970718f7c94444a235fb402",
+      "sha256_raw": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+      "bytes": 52813,
+      "lines": 741,
+      "frontmatter_approval_status_present": false,
+      "observed_status": "ready-for-dev",
+      "operational_runtime_gate": "closed"
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "blob": "3d838aee1a18a744dabaf33411d17e55fcdd2616",
+      "sha256_raw": "94a419410ed9266eab6d05d752fe7e89ed1d1c32a0a1e3f70c01f571ddb114d2",
+      "bytes": 6584,
+      "lines": 32
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "blob": "c4c1dec63f48badc92395b4add6125dcb5e752a8",
+      "sha256_raw": "0383e9feb223f82c52b529f6eb7d38788ce76210ff2fdb1721aad5d4cf550e6a",
+      "bytes": 6419,
+      "lines": 32
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/ENTRY-DECISION-SHEET.md",
+      "blob": "7ba2fedfe4ec35e9d6490b1e016032ba553022c1",
+      "sha256_raw": "60a0799d6699cf86c6b313a63f9d8b0c8a33549022173964e0c2439fccb21387",
+      "bytes": 5705,
+      "lines": 20
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "blob": "25be999f06ebf7b2e88838319cf940effdb22bde",
+      "sha256_raw": "a97b5d156e9dbaed5c9aac66b841ae847aa811c02ca485f901e140f2427e2560",
+      "bytes": 2491,
+      "lines": 25
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/BESTE-HIGH-APPROVAL-REQUEST.md",
+      "blob": "1d8a93d39b42aad670af6097ba7b4a72f3a7a95c",
+      "sha256_raw": "7474c4c5070b9ed359a55d1479ba9cc3e00b297dec236f0ff4effe2333e5796c",
+      "bytes": 1911,
+      "lines": 20
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "blob": "73bafa5144a3524ed7c702d946ec7723b0fef450",
+      "sha256_raw": "3561acb6044514c905791364bf59690f4853bcc15e451439a6f6e73803f5852b",
+      "bytes": 23619,
+      "lines": 60
+    }
+  ],
+  "target_approval_rows": 0,
+  "target_review_rows": [
+    "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md\tb5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c\tdocs/records/reviews/MOD-0231/2026-12-21-b5a0eec6-formal-02.md\tab5ecc31c7a5adc1a476038a14dfb5225e7eae030e948c869aa2e664e38b8334\tUYGUN\t0\tcodex\tunknown/unmeasured\tunknown/unmeasured\t/root/pvg_mod0231_formal_10\tK5\t/root/pvg_mod0231_governance_pack_author_09\tElikPenco\t2026-12-21",
+    "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md\t63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3\tdocs/records/reviews/MOD-0232/2026-12-21-63a574a4-formal-02.md\t87348464dbe2ea64b1da958a6729a718aa774a4447351c1ecb93d7193ec39165\tUYGUN\t0\tcodex\tunknown/unmeasured\tunknown/unmeasured\t/root/pvg_mod0232_formal_10\tK5\t/root/pvg_mod0232_governance_pack_author_09\tElikPenco\t2026-12-21",
+    "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md\tb5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c\tdocs/records/reviews/MOD-0231/2026-12-21-b5a0eec6-high-03.md\t29bfcace92acf77e17536386f8ce3964a56491fbd307d4675f30832e2bf3c028\tUYGUN\t0\tcodex\tunknown/unmeasured\tunknown/unmeasured\t/root/pvg_mod0231_high_10\tK5\t/root/pvg_mod0231_governance_pack_author_09\tElikPenco\t2026-12-21",
+    "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md\t63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3\tdocs/records/reviews/MOD-0232/2026-12-21-63a574a4-high-03.md\taefcbfb019dd98a5c2c26bd7910650ded258e35e41a55f211406df542b10d78c\tUYGUN\t0\tcodex\tunknown/unmeasured\tunknown/unmeasured\t/root/pvg_mod0232_high_10\tK5\t/root/pvg_mod0232_governance_pack_author_09\tElikPenco\t2026-12-21"
+  ],
+  "network_Git_mutation_gate_or_product_execution": false,
+  "user_scope": "preparation with separate agents; no push or merge before PR568 merge; one later combined PR"
+}

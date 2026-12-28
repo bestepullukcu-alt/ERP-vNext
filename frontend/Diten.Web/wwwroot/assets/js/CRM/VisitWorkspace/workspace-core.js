@@ -62,6 +62,10 @@
  *   qrNoCodeState(mode, check)        "I can't find the code" -> nocodeOpt | nocodeReq | noPrinted
  *   qrSatisfied(mode, qr)             may the required QR let the start go (ok, noPrinted, scanned-unchecked)
  *   showDeviceLine(policy)            S7: antiFraudMode = flag (a browser is never verified)
+ * WP-VW-W4-FIX-i — a weekend visit is visible:
+ *   isWeekend(day)                    Saturday / Sunday
+ *   weekRange(monday) / monthGrid(day)   the shown range: the seven days / the month's six rows, weekend included
+ *   showWeekend(visits, range, today) are the Saturday / Sunday columns open (a visit there, or today is one of them)
  * Reason codes / labels are NOT here: they come from the reference set (GET reasons), never a local list.
  */
 (function (root, factory) {
@@ -287,6 +291,21 @@
 
     /** The read window around a week: two weeks back, two ahead (35 days ≤ the 42-day limit). */
     const weekWindow = monday => ({ from: addDays(monday, -14), to: addDays(monday, 20) });
+
+    // ── the weekend columns (WP-VW-W4-FIX-i) ─────────────────────────────────────────────────────────────────
+    const isWeekend = day => { const d = new Date(day + 'T00:00:00Z').getUTCDay(); return d === 0 || d === 6; };
+    const weekRange = monday => ({ from: monday, to: addDays(monday, 6) });
+
+    /** The month's grid as the calendar draws it WITH its weekends: six rows from the first day's Monday (42 days, the
+     *  read's limit). With the weekends off a month that starts on one loses that row, so the range on screen cannot tell. */
+    const monthGrid = day => { const from = mondayOf(day.slice(0, 7) + '-01'); return { from, to: addDays(from, 41) }; };
+
+    /** Saturday and Sunday open only when needed (K-i1): a visit on one of them in the range, or today is one of them.
+     *  visits = ALL the read's visits, before the reader's filters (K-i2). */
+    const showWeekend = (visits, range, today) => {
+        const open = day => day >= range.from && day <= range.to && isWeekend(day);
+        return open(today) || (visits || []).some(v => open(v.plannedDate));
+    };
 
     /** The capacity bar: planned / capacity in percent (an empty capacity is 0 %, over 100 % is flagged). */
     const capacity = (planned, cap) => {
@@ -800,7 +819,7 @@
     return {
         STATUSES, statusStyle, countdown, showsCountdown, layoutFor, PHONE_MAX, actionsFor, noteState, canSave,
         saveNotDone, ERROR_CODES, errorKey, errorText, productLabel, contentRoles, noContentReason, journeyBadge, filterVisits, loadFilters,
-        saveFilters, FILTER_KEY, addDays, mondayOf, weekWindow, capacity, reopenOk, REOPEN_MIN, lastReportOf, visitKey,
+        saveFilters, FILTER_KEY, addDays, mondayOf, weekWindow, isWeekend, weekRange, monthGrid, showWeekend, capacity, reopenOk, REOPEN_MIN, lastReportOf, visitKey,
         eventOf, unplannedBody, endTimeOf, UNPLANNED_MINUTES, UNPLANNED_MAX_PRODUCTS,
         canPlanWeek, PIN_STEP, roundToStep, pinFromDrop, pinsWith, PIN_CODES, pinKey, pinText, pinMoveCode,
         dragItem, parseDragItem, accountOptions, unplacedRows, sessionVersionOf, weekStateOfSession,

@@ -1,0 +1,159 @@
+{
+  "observed_at_utc": "2026-12-24T11:35:22.065687+00:00",
+  "source_head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "source_is_expected_head": false,
+  "requested_profile": "inherited Codex; no override",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "source_semantics": "Targeted document/authority excerpts only; technical question rows preserved as historical citations, not re-audited production behavior. No current remote claims.",
+  "sources": [
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-NEXT-DECISIONS.md",
+      "blob": "a390241a0c64935208007accc25f534a9a00198b",
+      "git_raw_sha256": "3be249a46c1801a213da7cd8d107f51568deb262b287b8236c2dccb8f078d93e",
+      "bytes": 7308,
+      "lines": 20,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "blob": "16a1eaf6c65bf15e4dbca308174c7f00d2aae859",
+      "git_raw_sha256": "091872df65494a5a90915292c490d33a61d7a7a5502a8613e226aa9078827d0f",
+      "bytes": 5757,
+      "lines": 47,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "blob": "25be999f06ebf7b2e88838319cf940effdb22bde",
+      "git_raw_sha256": "a97b5d156e9dbaed5c9aac66b841ae847aa811c02ca485f901e140f2427e2560",
+      "bytes": 2491,
+      "lines": 25,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/BESTE-HIGH-APPROVAL-REQUEST.md",
+      "blob": "1d8a93d39b42aad670af6097ba7b4a72f3a7a95c",
+      "git_raw_sha256": "7474c4c5070b9ed359a55d1479ba9cc3e00b297dec236f0ff4effe2333e5796c",
+      "bytes": 1911,
+      "lines": 20,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+      "blob": "56b18369accf471aee6841c6c457edc0ffb69b53",
+      "git_raw_sha256": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+      "bytes": 55834,
+      "lines": 760,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+      "blob": "b6802eef35038df56970718f7c94444a235fb402",
+      "git_raw_sha256": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+      "bytes": 52813,
+      "lines": 741,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "blob": "d79d1431cda448137997c61a88072e83953d266e",
+      "git_raw_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "bytes": 51000,
+      "lines": 409,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "git_raw_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "bytes": 3867,
+      "lines": 38,
+      "live_lf_normalized_equal": true
+    }
+  ],
+  "provided_external_inputs": [
+    {
+      "source_artifact_relative_to_V": "pvg-post568-preparation-20261224-25/mod0231-author/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "sha256": "2138708364a28cd210500b3fedcd7aa0b23f4e6d58eb00a22bf0ac3f81c0fd33",
+      "bytes": 15073,
+      "future_repo_target": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "source_kind": "provided frozen external replacement; not a Git object or integrated repository file"
+    },
+    {
+      "source_artifact_relative_to_V": "pvg-post568-preparation-20261224-25/mod0232-author/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "sha256": "0462fa0abceea7a80ef42d4165112f1e969d7e1c1b5586ec4f8214ac6ddf433d",
+      "bytes": 17179,
+      "future_repo_target": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "source_kind": "provided frozen external replacement; not a Git object or integrated repository file"
+    },
+    {
+      "source_artifact_relative_to_V": "pvg-post568-preparation-20261224-25/review-01/FINDINGS.json",
+      "sha256": "7767f650bdac24f99788469e5168c4e5640cd75037bac9416d403dc6dbe33caa",
+      "bytes": 2893,
+      "source_kind": "prior independent documentary review; not human approval or a fresh runtime result"
+    }
+  ],
+  "preserved_mod0231_technical_question_rows": 8,
+  "preserved_table_lf_sha256": "24769da6b094d967a7085ea7d7ff511fa4acd13195f0764efece0dc7c36155b5",
+  "future_target_links": [
+    {
+      "target_file": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-NEXT-DECISIONS.md",
+      "link": "../../../records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "exists_at_pinned_local_context": true,
+      "does_not_assert_external_replacement_integrated": true
+    },
+    {
+      "target_file": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-NEXT-DECISIONS.md",
+      "link": "../pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "exists_at_pinned_local_context": true,
+      "does_not_assert_external_replacement_integrated": true
+    },
+    {
+      "target_file": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-NEXT-DECISIONS.md",
+      "link": "BESTE-HIGH-APPROVAL-REQUEST.md",
+      "exists_at_pinned_local_context": true,
+      "does_not_assert_external_replacement_integrated": true
+    },
+    {
+      "target_file": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "link": "../pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "exists_at_pinned_local_context": true,
+      "does_not_assert_external_replacement_integrated": true
+    },
+    {
+      "target_file": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "link": "../../../records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "exists_at_pinned_local_context": true,
+      "does_not_assert_external_replacement_integrated": true
+    },
+    {
+      "target_file": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "link": "BESTE-HIGH-APPROVAL-REQUEST.md",
+      "exists_at_pinned_local_context": true,
+      "does_not_assert_external_replacement_integrated": true
+    },
+    {
+      "target_file": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "link": "../../../records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "exists_at_pinned_local_context": true,
+      "does_not_assert_external_replacement_integrated": true
+    },
+    {
+      "target_file": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "link": "MOD-0232-CASE-CATALOG.md",
+      "exists_at_pinned_local_context": true,
+      "does_not_assert_external_replacement_integrated": true
+    }
+  ],
+  "normal_gate_or_runtime_results_created": false,
+  "repository_write": false
+}
