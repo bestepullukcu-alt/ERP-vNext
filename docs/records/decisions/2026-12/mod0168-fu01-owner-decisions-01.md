@@ -99,3 +99,10 @@ PR, birleştirme ya da dağıtım izni değildir.
   `Exceptions` ve `AuditTrailStandardTests.cs`'e dokunmaz.
 
 Bu kararlar push, PR, birleştirme ya da dağıtım izni değildir.
+
+## Not — numara değişti (2026-12-25)
+
+"Görevi yalnız başlatan iptal eder" kuralının paketi **MOD-0023-FU07** numarasını alır. MOD-0023-FU06 başka bir işte
+(onay motorunda gizli içerik) kullanılıyor; sahibi GMG-ERP 2026-12-25'te numaranın orada kalmasını istedi. Bu kayıtta ve
+MOD-0168-FU01 paketinde bu kural için geçen "MOD-0023-FU06", MOD-0023-FU07 diye okunur. Paket metni değişmedi: onayı
+SHA-256'ya bağlıdır. `verify_module_id.py --check-id MOD-0023-FU07 --parent MOD-0023` çıkış 0.
