@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using MongoDB.Driver;
+using MongoDB.Driver.Core.Bindings;
 
 namespace Diten.BuildingBlocks.CentralAudit;
 
@@ -14,6 +15,15 @@ namespace Diten.BuildingBlocks.CentralAudit;
 public interface ICentralAuditTransaction
 {
     Task EnlistAsync(IClientSessionHandle session, Guid? entityId = null, CancellationToken ct = default);
+
+    /// <summary>
+    /// MOD-0021-FU03 DL-3 (G-d) — the same enlistment, with the NAMES of the fields this transaction changed (never values).
+    /// The names are written into the row IN this transaction (they survive a crash after the commit). The entity type's
+    /// catalog (<see cref="ICentralAuditFieldCatalog"/>) is checked first: a name outside it throws
+    /// <see cref="ArgumentException"/> before anything is written, so the transaction — and its business write — does not
+    /// commit. A later transaction of the same command adds its names to the same row (merged, unique, ordinal-sorted).
+    /// </summary>
+    Task EnlistAsync(IClientSessionHandle session, Guid? entityId, CentralAuditChangedFields changedFields, CancellationToken ct = default);
 
     /// <summary>
     /// MOD-0021-FU03 DL-2 (F-8, AC-39) — the explicit "nothing to write" of a regulated command's idempotent replay: called
@@ -38,6 +48,12 @@ public static class CentralAuditTransaction
     public static Task EnlistAsync(IClientSessionHandle session, Guid? entityId = null, CancellationToken ct = default) =>
         CentralAuditRecorder.Ambient.Value is { } recorder
             ? recorder.EnlistAsync(session, entityId, ct)
+            : Task.CompletedTask;
+
+    /// <summary>The same as <see cref="ICentralAuditTransaction.EnlistAsync(IClientSessionHandle, Guid?, CentralAuditChangedFields, CancellationToken)"/>, through the ambient recorder (none → no-op).</summary>
+    public static Task EnlistAsync(IClientSessionHandle session, Guid? entityId, CentralAuditChangedFields changedFields, CancellationToken ct = default) =>
+        CentralAuditRecorder.Ambient.Value is { } recorder
+            ? recorder.EnlistAsync(session, entityId, changedFields, ct)
             : Task.CompletedTask;
 
     /// <summary>The same as <see cref="ICentralAuditTransaction.DeclareNoChange"/>, through the ambient recorder (none → no-op).</summary>
@@ -74,6 +90,7 @@ public sealed class CentralAuditRecorder : ICentralAuditTransaction
     private readonly TimeProvider _clock;
     private readonly bool _requireEnlistment;
     private readonly ILogger<CentralAuditRecorder> _logger;
+    private readonly IReadOnlyList<ICentralAuditFieldCatalog> _fieldCatalogs;
 
     public CentralAuditRecorder(
         ICentralAuditOutboxStore store,
@@ -81,7 +98,8 @@ public sealed class CentralAuditRecorder : ICentralAuditTransaction
         CentralAuditSource source,
         TimeProvider clock,
         Microsoft.Extensions.Options.IOptions<CentralAuditOptions> options,
-        ILogger<CentralAuditRecorder> logger)
+        ILogger<CentralAuditRecorder> logger,
+        IEnumerable<ICentralAuditFieldCatalog> fieldCatalogs)
     {
         _store = store;
         _scope = scope;
@@ -89,6 +107,7 @@ public sealed class CentralAuditRecorder : ICentralAuditTransaction
         _clock = clock;
         _requireEnlistment = options.Value.RequireEnlistment;
         _logger = logger;
+        _fieldCatalogs = fieldCatalogs.ToList();
     }
 
     /// <summary>Opens the event when the marked command starts — the scope is read NOW, from the caller's resolved context.</summary>
@@ -133,7 +152,16 @@ public sealed class CentralAuditRecorder : ICentralAuditTransaction
         return pending;
     }
 
-    public async Task EnlistAsync(IClientSessionHandle session, Guid? entityId = null, CancellationToken ct = default)
+    public Task EnlistAsync(IClientSessionHandle session, Guid? entityId = null, CancellationToken ct = default) =>
+        EnlistCoreAsync(session, entityId, changedFields: null, ct);
+
+    public Task EnlistAsync(IClientSessionHandle session, Guid? entityId, CentralAuditChangedFields changedFields, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(changedFields);
+        return EnlistCoreAsync(session, entityId, changedFields, ct);
+    }
+
+    private async Task EnlistCoreAsync(IClientSessionHandle session, Guid? entityId, CentralAuditChangedFields? changedFields, CancellationToken ct)
     {
         if (_inFlight.Count == 0)
         {
@@ -141,17 +169,61 @@ public sealed class CentralAuditRecorder : ICentralAuditTransaction
         }
 
         var pending = _inFlight.Peek();
+        var names = changedFields is { Names.Count: > 0 } ? changedFields : null;
+        if (names is not null)
+        {
+            // DL-3 (AC-11): before anything is written — the throw aborts the caller's transaction and its business write.
+            EnsureCatalogued(pending, names);
+        }
+
         var row = pending.Snapshot(entityId);
+        // DL-3 (AC-12): the names are written IN the transaction, with the row — never later by a separate update.
+        row.ChangedFields = names?.ToRowList();
         row.WrittenInCommandTransaction = true;
         row.Status = row.IsV2() ? CentralAuditOutboxStatus.AwaitingCommandV2 : CentralAuditOutboxStatus.AwaitingCommand;
         // Never swallowed (AC-39): a row that cannot be written fails the transaction, so the business write does not commit
         // without its record.
         await _store.InsertInTransactionAsync(session, row, ct);
 
-        // Set on every attempt: WithTransactionAsync re-runs the callback after a transient conflict, and an attempt that
-        // aborted took its row with it — only a committed attempt's row exists.
-        pending.Enlisted = true;
+        // Recorded per transaction attempt: WithTransactionAsync re-runs the callback after a transient conflict, and an
+        // attempt that aborted took its row (and its names) with it — only a committed attempt counts (DL-2 low finding).
+        pending.MarkEnlisted(AttemptOf(session));
         pending.Record.EntityId ??= entityId;
+    }
+
+    /// <summary>
+    /// DL-3 — every name is in the catalog of the event's entity type (the union of the service's catalogs; none registered =
+    /// empty = every name refused). <see cref="ArgumentException"/> naming the request type only.
+    /// </summary>
+    internal void EnsureCatalogued(PendingCentralAuditEvent pending, CentralAuditChangedFields changedFields)
+    {
+        var permitted = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var catalog in _fieldCatalogs)
+        {
+            if (catalog.ChangedFields?.TryGetValue(pending.Record.EntityType, out var names) == true && names is not null)
+            {
+                permitted.UnionWith(names);
+            }
+        }
+
+        changedFields.EnsureCatalogued(permitted, pending.Record.RequestType);
+    }
+
+    /// <summary>
+    /// The transaction attempt a call belongs to (the driver starts a new one for every retry and marks an aborted one
+    /// <see cref="CoreTransactionState.Aborted"/>). Null when the session has no open transaction, or when it is a test double
+    /// that cannot report one — counted as today (the attempt is not known to have aborted).
+    /// </summary>
+    private static CoreTransaction? AttemptOf(IClientSessionHandle session)
+    {
+        try
+        {
+            return session.IsInTransaction ? session.WrappedCoreSession?.CurrentTransaction : null;
+        }
+        catch (NotSupportedException)
+        {
+            return null;
+        }
     }
 
     /// <summary>
@@ -173,7 +245,7 @@ public sealed class CentralAuditRecorder : ICentralAuditTransaction
         }
 
         var pending = _inFlight.Peek();
-        pending.NoChangeDeclared = true;
+        pending.MarkNoChange(AttemptOf(session));
         // Read NOW: once the callback returns the transaction is over. Without an open transaction the "no change" is not
         // tied to anything the command wrote — refused by the runner (not-enlisted, nothing written).
         if (!session.IsInTransaction)
@@ -194,6 +266,8 @@ public sealed class CentralAuditRecorder : ICentralAuditTransaction
         row.Id = Guid.NewGuid();
         row.Outcome = outcome;
         row.FailureReason = reasonCode;
+        // DL-3: a refusal row carries no changed-field names (CT decision 1: the not-enlisted row's ChangedFields is null).
+        row.ChangedFields = null;
         row.WrittenInCommandTransaction = false;
         row.ConfirmedByCommand = true;
         row.Status = CentralAuditOutboxStatus.PendingV2;
@@ -206,13 +280,30 @@ public sealed class CentralAuditRecorder : ICentralAuditTransaction
     }
 
     /// <summary>The command succeeded.</summary>
-    internal async Task CompleteAsync(PendingCentralAuditEvent pending, Guid? entityId, CancellationToken ct)
+    internal Task CompleteAsync(PendingCentralAuditEvent pending, Guid? entityId, CancellationToken ct) =>
+        CompleteAsync(pending, entityId, changedFields: null, ct);
+
+    /// <summary>
+    /// The command succeeded; DL-3 <paramref name="changedFields"/> are the names its ending carries (already checked against
+    /// the catalog by the runner). They are written only on the outside-transaction row: an enlisted command names its fields
+    /// in its transaction.
+    /// </summary>
+    internal async Task CompleteAsync(PendingCentralAuditEvent pending, Guid? entityId, CentralAuditChangedFields? changedFields, CancellationToken ct)
     {
         Pop(pending);
         var record = pending.Record;
 
         if (pending.Enlisted)
         {
+            if (changedFields is { Names.Count: > 0 })
+            {
+                // Never a separate update after the commit (AC-12): the names of an enlisted command go through EnlistAsync.
+                _logger.LogError(
+                    "Central audit: {RequestType} enlisted its event and also named changed fields on its ending; ending names are not recorded for an enlisted event (name them in EnlistAsync). EventId={EventId}",
+                    record.RequestType,
+                    record.Id);
+            }
+
             // Entity id first: the row is not deliverable until it is confirmed, so the dispatcher never sends it without one.
             if (entityId is { } late)
             {
@@ -235,6 +326,12 @@ public sealed class CentralAuditRecorder : ICentralAuditTransaction
         }
 
         record.EntityId = entityId ?? record.EntityId;
+        if (changedFields is { Names.Count: > 0 })
+        {
+            // DL-3: a row with names is a V2 row (an earlier version never sends it without them).
+            record.ChangedFields = changedFields.ToRowList();
+            record.Status = CentralAuditOutboxStatus.PendingV2;
+        }
 
         // ⚠ THE GAP, BY NAME: the command's data is already written. If this insert fails (or the process dies between the
         // command and this line) the event is lost and only this error line says so. A command that owns a Mongo
@@ -290,10 +387,23 @@ internal sealed class PendingCentralAuditEvent(CentralAuditOutboxRecord record, 
     /// <summary>The declaration carries <see cref="ICentralAuditRegulated"/> (DL-2).</summary>
     public bool Regulated { get; } = regulated;
 
-    public bool Enlisted { get; set; }
+    private readonly List<CoreTransaction?> _enlistedIn = [];
+    private readonly List<CoreTransaction?> _noChangeIn = [];
 
-    /// <summary><see cref="ICentralAuditTransaction.DeclareNoChange"/> was called for this event (DL-2).</summary>
-    public bool NoChangeDeclared { get; set; }
+    /// <summary>
+    /// The event was enlisted in a transaction attempt that did not abort. An attempt WithTransactionAsync aborted and re-ran
+    /// (TransientTransactionError) leaves no flag behind: its row went with it (DL-2 low finding, closed in DL-3).
+    /// </summary>
+    public bool Enlisted => _enlistedIn.Exists(Counts);
+
+    /// <summary><see cref="ICentralAuditTransaction.DeclareNoChange"/> was called for this event (DL-2), in an attempt that did not abort.</summary>
+    public bool NoChangeDeclared => _noChangeIn.Exists(Counts);
+
+    public void MarkEnlisted(CoreTransaction? attempt) => _enlistedIn.Add(attempt);
+
+    public void MarkNoChange(CoreTransaction? attempt) => _noChangeIn.Add(attempt);
+
+    private static bool Counts(CoreTransaction? attempt) => attempt is null || attempt.State != CoreTransactionState.Aborted;
 
     /// <summary>...with a session that had no open transaction (refused by the runner).</summary>
     public bool NoChangeOutsideTransaction { get; set; }

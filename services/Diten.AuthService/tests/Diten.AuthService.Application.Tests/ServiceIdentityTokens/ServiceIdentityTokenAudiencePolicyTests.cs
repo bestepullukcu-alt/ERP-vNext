@@ -6,13 +6,15 @@ namespace Diten.AuthService.Application.Tests.ServiceIdentityTokens;
 /// <summary>
 /// MOD-0033-FU03 DL-1 AC-1 — the closed (service_name, audience) pair table, measured as a full matrix of the known
 /// service names and the allowed audiences, plus case, whitespace, prefix and list variants. MOD-0033-FU04 DL-1 AC-1
-/// extends it: one audience and one pair added against the baseline, none removed. The expected table is
+/// extends it: one audience and one pair added against the baseline, none removed. MOD-0033-FU05 DL-1 AC-1 adds one
+/// pair (Diten.Platform reads MDM reference data) and no audience. The expected table is
 /// written here as literals on purpose: a renamed constant in the policy must turn this red, not follow along.
 /// </summary>
 public sealed class ServiceIdentityTokenAudiencePolicyTests
 {
     private static readonly string[] KnownServices =
-        ["Diten.MDM", "Diten.Manufacturing", "Diten.SupplyChain", "Diten.GOAL", "Diten.Procurement", "Diten.SupplyChainService"];
+        ["Diten.MDM", "Diten.Manufacturing", "Diten.SupplyChain", "Diten.GOAL", "Diten.Procurement", "Diten.SupplyChainService",
+            "Diten.Platform"];
 
     private static readonly string[] Audiences =
     [
@@ -31,7 +33,8 @@ public sealed class ServiceIdentityTokenAudiencePolicyTests
         ("Diten.Manufacturing", "TRUSTED_MDM_REFERENCE_CONSUMER"),
         ("Diten.SupplyChain", "TRUSTED_MDM_REFERENCE_CONSUMER"),
         ("Diten.SupplyChain", "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER"),
-        ("Diten.GOAL", "TRUSTED_MDM_REFERENCE_CONSUMER")
+        ("Diten.GOAL", "TRUSTED_MDM_REFERENCE_CONSUMER"),
+        ("Diten.Platform", "TRUSTED_MDM_REFERENCE_CONSUMER")
     ];
 
     public static TheoryData<string, string, bool> FullMatrix()
@@ -230,4 +233,70 @@ public sealed class ServiceIdentityTokenAudiencePolicyTests
     [InlineData("SUPPLIER_ELIGIBILITY_READ")]
     public void Supplier_eligibility_persisted_variant_does_not_resolve(string persisted) =>
         Assert.False(ServiceIdentityTokenAudiencePolicy.TryResolveIdentityAudience(persisted, out _));
+
+    // ── MOD-0033-FU05 DL-1 — (Diten.Platform, TRUSTED_MDM_REFERENCE_CONSUMER), and nothing else for Diten.Platform ──
+
+    /// <summary>
+    /// AC-2 "every other audience": each audience the policy itself accepts, except Platform's one. Read from the
+    /// policy's own constants, not written here: an audience another pack adds later is covered without an edit.
+    /// </summary>
+    public static TheoryData<string> EveryOtherAudienceForPlatform()
+    {
+        var data = new TheoryData<string>();
+        foreach (var audience in AcceptedAudienceConstants().Where(value => value != "TRUSTED_MDM_REFERENCE_CONSUMER"))
+            data.Add(audience);
+        return data;
+    }
+
+    private static string[] AcceptedAudienceConstants() =>
+        typeof(ServiceIdentityTokenAudiencePolicy)
+            .GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)
+            .Where(field => field.IsLiteral && field.FieldType == typeof(string))
+            .Select(field => (string)field.GetRawConstantValue()!)
+            .Where(ServiceIdentityTokenAudiencePolicy.IsAllowedAudience)
+            .ToArray();
+
+    // The derived list is the whole accepted list; otherwise the "every other audience" rows would pass by being absent.
+    [Fact]
+    public void Derived_audience_list_is_the_whole_accepted_list() =>
+        Assert.Equal(Audiences, AcceptedAudienceConstants());
+
+    [Theory]
+    [MemberData(nameof(EveryOtherAudienceForPlatform))]
+    public void Platform_is_refused_every_other_audience(string audience) =>
+        Assert.False(ServiceIdentityTokenAudiencePolicy.IsAllowedPair("Diten.Platform", audience));
+
+    [Fact]
+    public void Platform_is_allowed_the_mdm_reference_audience() =>
+        Assert.True(ServiceIdentityTokenAudiencePolicy.IsAllowedPair("Diten.Platform", "TRUSTED_MDM_REFERENCE_CONSUMER"));
+
+    // AC-1: the service name is a cross-service contract — MDM's allow list names it.
+    [Fact]
+    public void Platform_service_name_is_the_exact_literal() =>
+        Assert.Equal("Diten.Platform", ServiceIdentityTokenAudiencePolicy.PlatformServiceName);
+
+    // AC-3: case, whitespace, longer and shorter spellings of the service name.
+    [Theory]
+    [InlineData("diten.platform")]
+    [InlineData("DITEN.PLATFORM")]
+    [InlineData("Diten.platform")]
+    [InlineData("Diten.Platform ")]
+    [InlineData(" Diten.Platform")]
+    [InlineData("Diten.Platform\t")]
+    [InlineData("Diten.PlatformService")]
+    [InlineData("Diten.Platform.API")]
+    [InlineData("Diten.Plat")]
+    [InlineData("Diten.")]
+    public void Platform_name_variant_is_refused_the_mdm_reference_audience(string service) =>
+        Assert.False(ServiceIdentityTokenAudiencePolicy.IsAllowedPair(service, "TRUSTED_MDM_REFERENCE_CONSUMER"));
+
+    // AC-3: case, whitespace and list variants of the audience.
+    [Theory]
+    [InlineData("trusted_mdm_reference_consumer")]
+    [InlineData("Trusted_Mdm_Reference_Consumer")]
+    [InlineData("TRUSTED_MDM_REFERENCE_CONSUMER ")]
+    [InlineData(" TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData("TRUSTED_MDM_REFERENCE_CONSUMER,TRUSTED_WORKFLOW_CONSUMER")]
+    public void Platform_with_a_variant_of_the_mdm_reference_literal_is_refused(string audience) =>
+        Assert.False(ServiceIdentityTokenAudiencePolicy.IsAllowedPair("Diten.Platform", audience));
 }

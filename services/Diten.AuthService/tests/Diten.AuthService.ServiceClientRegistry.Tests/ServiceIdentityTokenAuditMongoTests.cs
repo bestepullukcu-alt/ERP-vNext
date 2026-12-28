@@ -163,6 +163,58 @@ public sealed class ServiceIdentityTokenAuditMongoTests(OwnedMongo mongo)
         }
     }
 
+    // MOD-0033-FU05 DL-1 AC-10: svc-platform leaves one issued row per (client, tenant, audience, UTC day) and one denied
+    // row per the same key plus the result code. This is NOT one row per request: a second token the same day adds none.
+    [Fact]
+    public async Task Platform_client_leaves_one_row_per_key_and_day_and_one_denied_row_per_result_with_nothing_else_in_them()
+    {
+        const string reference = "TRUSTED_MDM_REFERENCE_CONSUMER";
+        var (code, identity) = await SeedIdentityAsync("svc-platform-" + Guid.NewGuid().ToString("N")[..12], "Diten.Platform", reference);
+        var tenantA = Guid.NewGuid();
+        var tenantB = Guid.NewGuid();
+        await SeedGrantAsync(identity, tenantA, reference);
+        // Wrong-purpose row: an audit grant does not let Platform obtain the audit audience.
+        await SeedGrantAsync(identity, tenantA, Audience);
+        var issuer = new DistinctIssuer();
+        var clock = new FixedClock(new DateTimeOffset(2026, 12, 25, 8, 0, 0, TimeSpan.Zero));
+        var handler = Handler(issuer, clock);
+        async Task AskAsync(Guid tenant, string audience, int status, int times)
+        {
+            for (var i = 0; i < times; i++)
+                Assert.Equal(status, (await handler.Handle(
+                    new IssueServiceIdentityTokenCommand(code, Secret, tenant, audience), CancellationToken.None)).StatusCode);
+        }
+
+        await AskAsync(tenantA, reference, 200, 3);
+        await AskAsync(tenantB, reference, 403, 2);
+        await AskAsync(tenantA, Audience, 403, 2);
+
+        var day = ServiceIdentityTokenAudit.Day(clock.Now);
+        Guid[] expected =
+        [
+            ServiceIdentityTokenAudit.IssuedAuditId(code, tenantA, reference, day),
+            ServiceIdentityTokenAudit.DeniedAuditId(code, tenantB, reference, day, ServiceIdentityTokenAudit.Results.TenantGrantMissing),
+            ServiceIdentityTokenAudit.DeniedAuditId(code, tenantA, Audience, day, ServiceIdentityTokenAudit.Results.AudienceNotPermitted)
+        ];
+        var rows = await RowsForAsync(code);
+        Assert.Equal(expected.Order(), rows.Select(row => row.Id).Order());
+
+        // The next UTC day is a new key.
+        clock.Now = clock.Now.AddDays(1);
+        await AskAsync(tenantA, reference, 200, 2);
+        rows = await RowsForAsync(code);
+        Assert.Equal(4, rows.Count);
+
+        Assert.All(rows, row => Assert.Equal(["audience", "clientCode", "dayUtc", "result"],
+            BsonDocument.Parse(row.Metadata).Names.Order(StringComparer.Ordinal)));
+        foreach (var json in rows.Select(row => row.ToBsonDocument().ToJson()))
+        {
+            Assert.DoesNotContain(Secret, json, StringComparison.Ordinal);
+            Assert.DoesNotContain(identity.ActiveCredentialHash, json, StringComparison.Ordinal);
+            Assert.All(issuer.Issued, token => Assert.DoesNotContain(token, json, StringComparison.Ordinal));
+        }
+    }
+
     private IssueServiceIdentityTokenHandler Handler(IServiceIdentityTokenIssuer issuer, TimeProvider clock) => new(
         new ServiceClientIdentityRepository(mongo.Database),
         new ServiceClientTenantGrantRepository(mongo.Database),

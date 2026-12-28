@@ -1,3 +1,4 @@
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.Users.Commands;
@@ -53,7 +54,7 @@ public sealed class SetUserActiveStatusGuardTests
 
         Assert.True(result.IsSuccessful);
         Assert.False((await repo.GetByIdAndTenantAsync(other.Id, TenantA, CancellationToken.None))!.IsActive);
-        Assert.Equal(1, tokens.RevokeAllCount);
+        Assert.Equal(2, tokens.RevokeAllCount); // MOD-0360-FU02 DL-1: the keys are ended, then scanned again after the closing record
     }
 
     [Fact]
@@ -80,7 +81,8 @@ public sealed class SetUserActiveStatusGuardTests
         var tenant = new FakeTenantContext();
         tenant.SetTenant(TenantA);
         return new SetUserActiveStatusCommandHandler(
-            users, tokens, tenant, new FakeCurrentUser(actor), UserAuditForTests.None(), new RecordingUserQuotaClient(), RecoveryGuardForTests.Permits(), NullLogger<SetUserActiveStatusCommandHandler>.Instance);
+            users, tokens, tenant, new FakeCurrentUser(actor), UserAuditForTests.None(), new RecordingUserQuotaClient(), RecoveryGuardForTests.Permits(), NullLogger<SetUserActiveStatusCommandHandler>.Instance,
+            new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(tokens));
     }
 
     private sealed class FakeTenantContext : ITenantContext

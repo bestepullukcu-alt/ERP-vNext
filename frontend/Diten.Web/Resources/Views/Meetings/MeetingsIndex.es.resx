@@ -89,6 +89,9 @@
   <data name="ErrorConcurrencyConflict" xml:space="preserve"><value>Esta reunión cambió mientras tanto; recargue e inténtelo de nuevo.</value></data>
   <data name="ErrorSelfFollowUp" xml:space="preserve"><value>Una reunión no puede ser continuación de sí misma.</value></data>
   <data name="ErrorFollowUpNotFound" xml:space="preserve"><value>No se pudo encontrar la reunión de la que esta es continuación.</value></data>
+  <data name="ErrorCreateConflict" xml:space="preserve"><value>No se pudo crear una reunión con estos datos.</value></data>
+  <data name="ErrorCreatorCannotView" xml:space="preserve"><value>No podría ver esta reunión, por lo que no se ha creado. Indíquese como organizador o asistente.</value></data>
+  <data name="ErrorFollowUpConflict" xml:space="preserve"><value>Ya existe una reunión con estos datos y no es continuación de esta reunión.</value></data>
   <data name="ErrorOrganizerInvalid" xml:space="preserve"><value>El organizador debe ser un usuario activo del tenant.</value></data>
   <data name="ErrorAttendeeNotEligible" xml:space="preserve"><value>Esta persona no puede ser invitada en este momento.</value></data>
   <data name="ErrorAttendeeDuplicate" xml:space="preserve"><value>Esta persona ya está invitada.</value></data>

@@ -1,3 +1,5 @@
+using Diten.AuthService.Application.Tests.Testing;
+using Diten.AuthService.Application.Features.SessionRevocation;
 using System.Security.Claims;
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
@@ -108,7 +110,10 @@ public sealed class PlatformRefreshActorTypeFromRecordTests
                 RefreshTokens,
                 new UnresolvedTenantContext(),
                 new RecordStatus(record),
-                NullLogger<RefreshTokenCommandHandler>.Instance);
+                NullLogger<RefreshTokenCommandHandler>.Instance,
+                new InMemoryTokenRevocations(),
+                NoSessionRevocationProbe.Instance,
+                TimeProvider.System);
         }
 
         public RecordingTokenService Tokens { get; }

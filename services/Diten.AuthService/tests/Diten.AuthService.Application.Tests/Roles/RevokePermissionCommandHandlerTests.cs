@@ -1,3 +1,4 @@
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Application.Tests.Testing;
 using Diten.AuthService.Application.Tests.Users;
 using Diten.AuthService.Application.Common;
@@ -19,7 +20,7 @@ public sealed class RevokePermissionCommandHandlerTests
     private static readonly Guid User2 = Guid.Parse("22222222-2222-2222-2222-222222222222");
 
     [Fact]
-    public async Task Successful_revoke_does_permission_revoke_then_holder_lookup_then_per_holder_token_revoke()
+    public async Task Successful_revoke_reads_the_holders_then_removes_the_permission_then_ends_each_holders_keys_and_scans_again()
     {
         var callLog = new List<string>();
         var rolePerms = new FakeRolePermissionRepository(callLog);
@@ -33,10 +34,11 @@ public sealed class RevokePermissionCommandHandlerTests
         Assert.Equal(204, result.StatusCode);
         Assert.Equal((RoleId, PermissionId, TenantId), rolePerms.RevokedCall);
         Assert.Equal((RoleId, TenantId), userRoles.LookupCall);
-        Assert.Equal(new[] { User1, User2 }, refreshTokens.RevokedUsers);
-        // Ordering: permission revoke → holder lookup → token revokes.
+        // MOD-0360-FU02 DL-1 — each holder's keys are ended, then scanned a second time after the closing records.
+        Assert.Equal(new[] { User1, User2, User1, User2 }, refreshTokens.RevokedUsers);
+        // Ordering (R4-2, F-2): holder lookup → permission revoke → holder lookup again → token revokes → second scan.
         Assert.Equal(
-            new[] { "perm-revoke", "holder-lookup", "token-revoke", "token-revoke" },
+            new[] { "holder-lookup", "perm-revoke", "holder-lookup", "token-revoke", "token-revoke", "token-revoke", "token-revoke" },
             callLog);
     }
 
@@ -64,7 +66,8 @@ public sealed class RevokePermissionCommandHandlerTests
 
         await handler.Handle(new RevokePermissionCommand(RoleId, PermissionId), CancellationToken.None);
 
-        Assert.Equal(new[] { User1, User2 }, refreshTokens.RevokedUsers);
+        // Once per user per scan (the second scan is MOD-0360-FU02 DL-1).
+        Assert.Equal(new[] { User1, User2, User1, User2 }, refreshTokens.RevokedUsers);
     }
 
     [Fact]
@@ -98,7 +101,7 @@ public sealed class RevokePermissionCommandHandlerTests
         Assert.Equal(204, result.StatusCode);
         Assert.Equal((RoleId, PermissionId, TenantId), rolePerms.RevokedCall);   // removal happened
         Assert.Equal((RoleId, TenantId), userRoles.LookupCall);                  // holder lookup reached
-        Assert.Equal(new[] { User1 }, refreshTokens.RevokedUsers);              // token revoke reached
+        Assert.Equal(new[] { User1, User1 }, refreshTokens.RevokedUsers);       // token revoke + second scan reached
     }
 
     [Fact]
@@ -121,17 +124,18 @@ public sealed class RevokePermissionCommandHandlerTests
     }
 
     [Fact]
-    public async Task Permission_revoke_failure_skips_holder_lookup_and_token_revoke()
+    public async Task Permission_revoke_failure_answers_503_and_skips_the_token_revoke()
     {
         var rolePerms = new FakeRolePermissionRepository { ThrowOnRevoke = true };
         var userRoles = new FakeUserRoleRepository { Holders = [User1] };
         var refreshTokens = new FakeRefreshTokenRepository();
         var handler = CreateHandler(role: null, rolePerms, userRoles, refreshTokens);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
-            () => handler.Handle(new RevokePermissionCommand(RoleId, PermissionId), CancellationToken.None));
+        // MOD-0360-FU02 DL-1 (pack §13) — the failure after the opening records is the incomplete 503, not an exception.
+        var result = await handler.Handle(new RevokePermissionCommand(RoleId, PermissionId), CancellationToken.None);
 
-        Assert.Null(userRoles.LookupCall);          // holder lookup not reached
+        Assert.Equal(503, result.StatusCode);
+        Assert.Equal((RoleId, TenantId), userRoles.LookupCall); // holders are read BEFORE the removal now (R4-2)
         Assert.Empty(refreshTokens.RevokedUsers);   // token revoke not reached
     }
 
@@ -146,8 +150,8 @@ public sealed class RevokePermissionCommandHandlerTests
         await Assert.ThrowsAsync<InvalidOperationException>(
             () => handler.Handle(new RevokePermissionCommand(RoleId, PermissionId), CancellationToken.None));
 
-        // Permission removal stands (reached); only the holder lookup failed.
-        Assert.Equal((RoleId, PermissionId, TenantId), rolePerms.RevokedCall);
+        // MOD-0360-FU02 DL-1 (R4-2) — the holders are read before the removal now: nothing is removed.
+        Assert.Null(rolePerms.RevokedCall);
         Assert.Empty(refreshTokens.RevokedUsers);
     }
 
@@ -159,8 +163,9 @@ public sealed class RevokePermissionCommandHandlerTests
         var refreshTokens = new FakeRefreshTokenRepository { ThrowForUser = User2 };
         var handler = CreateHandler(role: null, rolePerms, userRoles, refreshTokens);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
-            () => handler.Handle(new RevokePermissionCommand(RoleId, PermissionId), CancellationToken.None));
+        // MOD-0360-FU02 DL-1 (pack §13) — not swallowed: the command answers the incomplete 503.
+        var result = await handler.Handle(new RevokePermissionCommand(RoleId, PermissionId), CancellationToken.None);
+        Assert.Equal(503, result.StatusCode);
 
         // Permission removal stands; the first user's successful revoke is not rolled back; fail-fast on User2.
         Assert.Equal((RoleId, PermissionId, TenantId), rolePerms.RevokedCall);
@@ -228,7 +233,7 @@ public sealed class RevokePermissionCommandHandlerTests
         Assert.True(result.IsSuccessful);
         Assert.Equal(204, result.StatusCode);
         Assert.Equal((RoleId, PermissionId, TenantId), rolePerms.RevokedCall);
-        Assert.Equal(new[] { User1 }, refreshTokens.RevokedUsers);
+        Assert.Equal(new[] { User1, User1 }, refreshTokens.RevokedUsers); // + the second scan (MOD-0360-FU02 DL-1)
     }
 
     [Fact]
@@ -320,7 +325,7 @@ public sealed class RevokePermissionCommandHandlerTests
         var result = await handler.Handle(new RevokePermissionCommand(RoleId, PermissionId), CancellationToken.None);
 
         Assert.True(result.IsSuccessful);
-        Assert.Equal(new[] { ordinary.Id }, refreshTokens.RevokedUsers);
+        Assert.Equal(new[] { ordinary.Id, ordinary.Id }, refreshTokens.RevokedUsers); // + the second scan
     }
 
     // The control: a caller that is not a tenant actor (platform door, internal call) ends every holder's sessions, as before.
@@ -337,7 +342,7 @@ public sealed class RevokePermissionCommandHandlerTests
 
         await handler.Handle(new RevokePermissionCommand(RoleId, PermissionId), CancellationToken.None);
 
-        Assert.Equal(new[] { ordinary.Id, platform.Id }, refreshTokens.RevokedUsers);
+        Assert.Equal(new[] { ordinary.Id, platform.Id, ordinary.Id, platform.Id }, refreshTokens.RevokedUsers); // + the second scan
     }
 
     private static RevokePermissionCommandHandler CreateHandler(
@@ -360,7 +365,12 @@ public sealed class RevokePermissionCommandHandlerTests
             tenantContext,
             new FakePermissionRepository(),
             RoleAuditForTests.Over(new NoOpRbacAuditRecorder()),
-            RecoveryGuardForTests.Permits());
+            RecoveryGuardForTests.Permits(),
+            ActorForTests.Admin(),
+            new RecordingSessionAccessAudit(),
+            SessionRevocationForTests.Writer(refreshTokens),
+            NoSessionRevocationProbe.Instance,
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<RevokePermissionCommandHandler>.Instance);
     }
 
     // FEAT-AUDIT-RBAC — permission lookup is best-effort (for the audit key); audit itself asserted in

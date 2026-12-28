@@ -21,7 +21,8 @@ public sealed class TenantEffectivePermissionIssuanceArchitectureTests
     {
         var source = ReadApplicationSource("Features/Auth/Handlers/CommandHandlers/RegisterCommandHandler.cs");
 
-        Assert.Contains("GenerateAccessToken(created, roles, Array.Empty<string>(), settings.SessionTimeoutMinutes)", source, StringComparison.Ordinal);
+        // MOD-0360-FU02 DL-1 (AC-3): register mints through the session-carrying member (sid + iat); the permission set stays empty.
+        Assert.Contains("GenerateTenantSessionAccessToken(\n            created, roles, Array.Empty<string>(), settings.SessionTimeoutMinutes, sessionId,", source, StringComparison.Ordinal);
         Assert.DoesNotContain("ITenantEffectivePermissionResolver", source, StringComparison.Ordinal);
     }
 

@@ -1,9 +1,17 @@
 using Diten.Platform.Application.Common;
+using Diten.Platform.Application.Features.Meetings.Services;
 using MediatR;
 
 namespace Diten.Platform.Application.Features.Meetings.Commands;
 
-public sealed record CreateMeetingCommand(CreateMeetingRequest Request, string CorrelationId)
+/// <remarks>
+/// S28-10 — <paramref name="RequireCreatorCanView"/> and <paramref name="PreAcceptedUserId"/> are command-only:
+/// they never ride on an HTTP request model. The former is switched off only by the follow-up scheduler for a
+/// source party or a system-origin call; the latter pre-accepts exactly one listed attendee (Q25, from P3).
+/// </remarks>
+public sealed record CreateMeetingCommand(
+    CreateMeetingRequest Request, string CorrelationId, MeetingSystemOrigin? SystemOrigin = null,
+    bool RequireCreatorCanView = true, Guid? PreAcceptedUserId = null)
     : IRequest<Response<MeetingDto>>;
 
 public sealed record UpdateMeetingCommand(Guid Id, UpdateMeetingRequest Request, string CorrelationId)
@@ -72,7 +80,8 @@ public sealed record CorrectPublishedMinutesCommand(
 // ── S7 — continuation scheduling ────────────────────────────────────────────────────────────────────────────
 
 public sealed record ScheduleFollowUpMeetingCommand(
-    Guid SourceMeetingId, ScheduleFollowUpMeetingRequest Request, string CorrelationId)
+    Guid SourceMeetingId, ScheduleFollowUpMeetingRequest Request, string CorrelationId,
+    MeetingSystemOrigin? SystemOrigin = null)
     : IRequest<Response<ScheduleFollowUpMeetingResultDto>>;
 
 // ── S11 — recurring meeting series ──────────────────────────────────────────────────────────────────────────
