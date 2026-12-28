@@ -1,7 +1,8 @@
 # WORK PACKAGE — WP-VW-W4-FIX-l · Haftada geçmiş günlü sabitleme varken ziyaret taşınabilsin — 2026-12-28
 
-> **Durum: `draft` — paketin yazılması sahip onaylı (Beste, 2026-12-28).** Soru: «Haftalık planda ziyaret taşıma hatası için
-> düzeltme paketi yazayım mı?» — «yaz». **Kod izni henüz verilmedi**; verilince bu satır `approved` olur.
+> **Durum: `approved` — sahip onayı 2026-12-28.** Soru: «Haftalık planda ziyaret taşıma hatası için düzeltme paketi yazayım mı?» —
+> Beste: «yaz». Kod sorusu: «Ziyaret taşıma hatasının kodu yazılsın mı?» — «evet». Sabitlemeden sonra tatil olan gün ve kısalan
+> çalışma saati de kapsamdadır; bu, soruların önünde yazılıydı. Kod izni yalnız aşağıdaki kapalı dosya listesi içindir.
 > K-l1…K-l4 CT uygulamasıdır.
 > - **Ebeveyn:** MOD-0155 ziyaret planlama; iş paketi hattı WP-VW-W4. Yeni MOD / FU kimliği açılmaz.
 > - **Kaynak:** MOD-0155-FU11 incelemesi tur 9, kapsam dışı gözlem; CT kodu okuyarak doğruladı, ekranda denenmedi.
