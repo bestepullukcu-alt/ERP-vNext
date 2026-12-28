@@ -190,6 +190,7 @@
   <data name="ErrReopenOwnWeek" xml:space="preserve"><value>No puede reabrir su propia semana.</value></data>
   <data name="ErrPersonNotFound" xml:space="preserve"><value>No se encontró a esa persona.</value></data>
   <data name="ErrTimerSwitchConcurrencyConflict" xml:space="preserve"><value>La configuración del temporizador cambió mientras tanto. Recargue e inténtelo de nuevo.</value></data>
+  <data name="ErrTimeZoneInvalid" xml:space="preserve"><value>No se reconoce esa zona horaria. Elija una de la lista.</value></data>
   <data name="ErrApprovalNotFound" xml:space="preserve"><value>No se encontró esa aprobación.</value></data>
   <data name="ErrCategoryNotFound" xml:space="preserve"><value>No se encontró esa categoría.</value></data>
   <data name="ErrCategoryCodeInvalid" xml:space="preserve"><value>El código de categoría no es válido.</value></data>

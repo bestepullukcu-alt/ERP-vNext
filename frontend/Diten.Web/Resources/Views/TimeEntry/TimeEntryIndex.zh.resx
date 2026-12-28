@@ -190,6 +190,7 @@
   <data name="ErrReopenOwnWeek" xml:space="preserve"><value>您不能重新打开自己的周。</value></data>
   <data name="ErrPersonNotFound" xml:space="preserve"><value>未找到此人。</value></data>
   <data name="ErrTimerSwitchConcurrencyConflict" xml:space="preserve"><value>计时器设置在此期间已被修改。请刷新后重试。</value></data>
+  <data name="ErrTimeZoneInvalid" xml:space="preserve"><value>无法识别该时区。请从列表中选择。</value></data>
   <data name="ErrApprovalNotFound" xml:space="preserve"><value>未找到该审批。</value></data>
   <data name="ErrCategoryNotFound" xml:space="preserve"><value>未找到该类别。</value></data>
   <data name="ErrCategoryCodeInvalid" xml:space="preserve"><value>类别代码无效。</value></data>
