@@ -1,0 +1,23 @@
+{
+  "head": "f54b8fbbcc4194b59c8f88fac6aba4fde0df3b2d",
+  "observed_at_utc": "2026-12-23T10:16:48.217273+00:00",
+  "source_scope": "Package byte checks; existing reviews/approvers visible targeted read. No gate/runtime/new human approval.",
+  "sources": [
+    {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+      "ref": "f54b8fbbcc4194b59c8f88fac6aba4fde0df3b2d",
+      "git_raw_sha256": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+      "git_raw_bytes": 55834,
+      "worktree_raw_sha256": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+      "live_normalized_equal": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+      "ref": "f54b8fbbcc4194b59c8f88fac6aba4fde0df3b2d",
+      "git_raw_sha256": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+      "git_raw_bytes": 52813,
+      "worktree_raw_sha256": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+      "live_normalized_equal": true
+    }
+  ]
+}

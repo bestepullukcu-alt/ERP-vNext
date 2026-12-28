@@ -1,0 +1,1303 @@
+{
+  "source": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "source_is_expected_head": false,
+  "Git_pin_entries": 71,
+  "unique_Git_objects": 55,
+  "git_checks": [
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "AGENTS.md",
+      "blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+      "sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+      "bytes": 21989,
+      "lines": 310
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+      "sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+      "bytes": 4760,
+      "lines": 65
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/security-jwt.md",
+      "blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+      "sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+      "bytes": 2882,
+      "lines": 55
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/git-safety.md",
+      "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "bytes": 5001,
+      "lines": 87
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/code-style.md",
+      "blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+      "sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+      "bytes": 7831,
+      "lines": 238
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/docs-organization.md",
+      "blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "bytes": 8891,
+      "lines": 159
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+      "sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+      "bytes": 4057,
+      "lines": 68
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/permission-key-standard.md",
+      "blob": "7bce8338cf8c5dcb4d8a38eec0bf4b514b487125",
+      "sha256": "b123b22c8a2802cbd3e73748ce54149a119f991c463e346c17edc2fc1ffc8dcf",
+      "bytes": 23558,
+      "lines": 237
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/unauthorized-surface-standard.md",
+      "blob": "958362ef3109c7ddf65789b33f805c4a71204847",
+      "sha256": "16f9fab927f45420c934b12d28f3a4673661cbdc30da6a5c3b22b924c3657331",
+      "bytes": 5147,
+      "lines": 112
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/data-scope-enforcement.md",
+      "blob": "789ce9b609f97113127a450dc5359debfe6364f9",
+      "sha256": "2a778e63e208ebd98192a61ed31209d00e15053ddb4ca4162d83a66a6c01b018",
+      "bytes": 12827,
+      "lines": 189
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/business-module-enforcement-standard.md",
+      "blob": "c74780b975cebb50b6a6b3bccddadffcf49696af",
+      "sha256": "c5881e2e7350f6e0f909a0f95bdb8c099e0037df0e2b77c0b6359b5c042ff22a",
+      "bytes": 18560,
+      "lines": 296
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "bytes": 101350,
+      "lines": 932
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+      "sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+      "bytes": 122665,
+      "lines": 2832
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "blob": "d79d1431cda448137997c61a88072e83953d266e",
+      "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "bytes": 51000,
+      "lines": 409
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "bytes": 526854,
+      "lines": 3583
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "blob": "64c5325297402b9e9cd1991d68c3ce253af55368",
+      "sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "bytes": 13203,
+      "lines": 31
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "bytes": 3867,
+      "lines": 38
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/approvals/reviews.tsv",
+      "blob": "365dc5359e3c3cb0291ed6089822cc17d966b68b",
+      "sha256": "469b6bb45db6ebf624993cedd33be6faf1a085827ecc44f3b187914bebde3100",
+      "bytes": 249689,
+      "lines": 558
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718",
+      "sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+      "bytes": 25799,
+      "lines": 694
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "blob": "311177b4ca4522be0480650b09dee117e210e622",
+      "sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+      "bytes": 16006,
+      "lines": 369
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/Program.cs",
+      "blob": "34c354a35565a3e20fad977e1892a8d4e77a9fe9",
+      "sha256": "f09920706646dd51f87c15d26decbdab4b663463a42a68a98dcbb0796aaaf9a1",
+      "bytes": 660,
+      "lines": 22
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+      "bytes": 36596,
+      "lines": 875
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "frontend/Diten.Web/Controllers/PharmacovigilanceCaseIntakeTriageController.cs",
+      "blob": "466dd73499ce65db1acb41f62b41c159c5b5acba",
+      "sha256": "1b7ffe7d4cea66826ee21fd79e3085c4b3f50ee32edb61042af2ef1773d30257",
+      "bytes": 25995,
+      "lines": 578
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "frontend/Diten.Web/Security/PermissionClaims.cs",
+      "blob": "71eaf758bc288307c964b7b1d4bcf3489b0a03f1",
+      "sha256": "3c893ebac4962092d13cf091db4538fee6201a31fdecf9b97722bfd0e29da2c0",
+      "bytes": 1866,
+      "lines": 58
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgPermissionGate.cs",
+      "blob": "389217f39a24a57fa5bc009b55a61ed40775b371",
+      "sha256": "540457d8900e089427b75895518b5312d44c19ef116961ae6633e29a9ea41e1b",
+      "bytes": 237,
+      "lines": 8
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionRequest.cs",
+      "blob": "9137b0871273637a991462abe319c2c99a14a778",
+      "sha256": "a1eb6c01cc370bde0eb6babe5281e144959c6b6d4f9789d34300f23773bc3875",
+      "bytes": 272,
+      "lines": 10
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionDecision.cs",
+      "blob": "7e9f665869123f5e02b477af1aaebc6bd441fff4",
+      "sha256": "595e1b980af11edb087ab945ff2dcb80992489e199cc51a7bfea34f65b4b2e39",
+      "bytes": 317,
+      "lines": 8
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionReasonCodes.cs",
+      "blob": "f25b167d1f4904fb9f3afd3408877928375d1264",
+      "sha256": "d61af1e10e5652ef59b892633b0d6fd56d08bc38e6ada5e64eb1b4a13ba92936",
+      "bytes": 421,
+      "lines": 9
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgActorContext.cs",
+      "blob": "78748d95246b7e08814522b0d7a58aedaf2376c2",
+      "sha256": "fac4c4a968f3950047cc627d52d4b37ac5261ba1b0edf45b692abca660cd36bb",
+      "bytes": 123,
+      "lines": 3
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgServerTenantContext.cs",
+      "blob": "a44a67211069584686624842668dd32885b7d00a",
+      "sha256": "92e7b79653ee3f00a62eb5f82955158addd57e26f35e0baf1845ba09d79a7f84",
+      "bytes": 113,
+      "lines": 3
+    },
+    {
+      "author": "rbac-author",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllPermissionGate.cs",
+      "blob": "66349a126f243cab6618d1de77adc6e63e8b0e49",
+      "sha256": "77afc596af88f44c1fb364013679d468464179e6c9e49b69a76ef2cd9334e4b8",
+      "bytes": 408,
+      "lines": 11
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "AGENTS.md",
+      "blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+      "sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+      "bytes": 21989,
+      "lines": 310
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+      "sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+      "bytes": 4760,
+      "lines": 65
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/security-jwt.md",
+      "blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+      "sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+      "bytes": 2882,
+      "lines": 55
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/git-safety.md",
+      "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "bytes": 5001,
+      "lines": 87
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/code-style.md",
+      "blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+      "sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+      "bytes": 7831,
+      "lines": 238
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/docs-organization.md",
+      "blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "bytes": 8891,
+      "lines": 159
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+      "sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+      "bytes": 4057,
+      "lines": 68
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/pipeline-behaviors.md",
+      "blob": "c1faa7e5925be40726195f6f5dd4ebe7381b9eb5",
+      "sha256": "8b3a6ade05292631515a1e63f454676e203968c2f591bfd3135df48c6e6fdfab",
+      "bytes": 9020,
+      "lines": 268
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/audit-trail-standard.md",
+      "blob": "52acbda8e02021874f49e76e6e1d3ee8140bbf9c",
+      "sha256": "d69dee79b5b0c440615bd88b08790b3d1c85a8d4e3687d0e77ac1d59fd0545d5",
+      "bytes": 35032,
+      "lines": 383
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "bytes": 101350,
+      "lines": 932
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+      "sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+      "bytes": 122665,
+      "lines": 2832
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "blob": "d79d1431cda448137997c61a88072e83953d266e",
+      "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "bytes": 51000,
+      "lines": 409
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "bytes": 526854,
+      "lines": 3583
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "blob": "64c5325297402b9e9cd1991d68c3ce253af55368",
+      "sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "bytes": 13203,
+      "lines": 31
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "bytes": 3867,
+      "lines": 38
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+      "bytes": 36596,
+      "lines": 875
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718",
+      "sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+      "bytes": 25799,
+      "lines": 694
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "blob": "311177b4ca4522be0480650b09dee117e210e622",
+      "sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+      "bytes": 16006,
+      "lines": 369
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgWorkflowTransitionRequest.cs",
+      "blob": "b007b24e30455b7e670e2f7a52c30adb641e8fdf",
+      "sha256": "670a32082881ef4328052c2b27d452737d26ccf13faa8961df2a6a53f9fd8404",
+      "bytes": 340,
+      "lines": 13
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgWorkflowTransitionGate.cs",
+      "blob": "a4ebacd497d6b49351642b08a984198e27031001",
+      "sha256": "1e188c2162d550c6536c8cea76986e05a958d62aeef5d611a1d91be9bd595767",
+      "bytes": 247,
+      "lines": 8
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPortDecision.cs",
+      "blob": "f3532b3ec99b060c422160513cb6b5eff2874a85",
+      "sha256": "cbe49539bec8edc18cf779ee1540c217cdde99bdaba0cfbd9d835e60baa7778a",
+      "bytes": 675,
+      "lines": 20
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllWorkflowTransitionGate.cs",
+      "blob": "054b540d375758827345bc4dc8ba28a9d68582f6",
+      "sha256": "6e0a096fcea70be1dedcdf4a532b304b1aba7ad2f4f94766fda9f5d2d08e1767",
+      "bytes": 415,
+      "lines": 11
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgTriageIntakeDraftRequest.cs",
+      "blob": "c0efd39c3968eda347fbdeb2dd3deb12c2327962",
+      "sha256": "fbf60955885988d7962d40817a22e17c386c55d73761877ecefa234cd87a6a46",
+      "bytes": 237,
+      "lines": 8
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgRouteIntakeDraftRequest.cs",
+      "blob": "71088eb9da5172cdd87c629d3def6774f5697cab",
+      "sha256": "0246f42c5711985b95c131f422d655c47ae2975664ae8287133948d69e4b39c4",
+      "bytes": 126,
+      "lines": 3
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/TriageIntakeDraftCommand.cs",
+      "blob": "a338cd32c899d12e94460a7ed1cf5b1778a4cec8",
+      "sha256": "c88d298fd49232b82e9270990ef961205f823b3948da7160479760776621dc33",
+      "bytes": 320,
+      "lines": 9
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/RouteIntakeDraftCommand.cs",
+      "blob": "406794555d753c74ff12f8aac24f5d3c5a252ded",
+      "sha256": "b752f74de8072d8837a6ae0c492a25ebeab5f5bb0f4bbbf624db793596581bb1",
+      "bytes": 318,
+      "lines": 9
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgFieldSecurityRequest.cs",
+      "blob": "cae1e0d409e5ea6918e6fb45d501849f6c2a4b0b",
+      "sha256": "e166245e490a5d08f3fa1ad79ecc09a5dc0f77b9248e0252b18f196d79071df8",
+      "bytes": 308,
+      "lines": 12
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgEvidenceLinkRequest.cs",
+      "blob": "f6991ac0333c3073b5e8d86a5339a677adfbcaa8",
+      "sha256": "2a9810ec5d62a771b8f8a20d4980be88fc61744d868be10308895204d83dede8",
+      "bytes": 293,
+      "lines": 11
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftValidator.cs",
+      "blob": "42e4e33955e8e0aac78f31e91bd1080855e5bb36",
+      "sha256": "a0fd788e0b5f33f28d2b390bfe4f88a9702e975f9d055719b8c1447e1a9cb405",
+      "bytes": 17512,
+      "lines": 496
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/SafetyCaseIntake.cs",
+      "blob": "b320dbad8fe226b416cf2a619a0f9f763a882d7a",
+      "sha256": "f92e278ad02e5e385d8aed934e12a0d85864168aa187b1d01bbfba3a8c825d80",
+      "bytes": 2943,
+      "lines": 76
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeStatus.cs",
+      "blob": "a7307ac4b524a57c326bf51f42b6a7118975809d",
+      "sha256": "03cf598ac848434c74fc89641f6bac74519a3ac22a110c7f34bb1bd6e618daa2",
+      "bytes": 216,
+      "lines": 12
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgTriageOutcome.cs",
+      "blob": "847f4045f70011dfd2eecf060aa7398b29074e41",
+      "sha256": "f289aca392eb1a4a128b44174d455b55a2c028f6041bedd983c930fac05beb56",
+      "bytes": 132,
+      "lines": 8
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgSafeReasonCodes.cs",
+      "blob": "28e7826a2a2db9d22760ff972fa3705b2e70191f",
+      "sha256": "6054e423e54296b0fd0afeba9b4dec7e791ae51463f2b2b2b750bc3366aae2e4",
+      "bytes": 374,
+      "lines": 8
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationReasonCodes.cs",
+      "blob": "f60c75605c702bee5581bfe3b6105058d1730226",
+      "sha256": "a80e9c50c664a1737aaa63a62255ae588bf7275070ed465c13bb6fde4b7683c0",
+      "bytes": 349,
+      "lines": 8
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationOutcome.cs",
+      "blob": "7cbba7cc84ae82507415859cef6e78a3cd5b01eb",
+      "sha256": "3ea2c52b2d96d748f5ef19065e00b82227dd61a17e0938ca3e03514b81ff80bd",
+      "bytes": 141,
+      "lines": 8
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationResult.cs",
+      "blob": "a4e3325fa6b730f559e59d2e73291bb1a6e9018d",
+      "sha256": "e4017b8b01bbc372bf9d4607ec091e4d45316325d9847686bd23e49e97751921",
+      "bytes": 851,
+      "lines": 19
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgAuditIntent.cs",
+      "blob": "114a2226cec12d9b988ebeabe80ae923de9a8911",
+      "sha256": "cf9a0ae7dd91d2e9625c19faf0e5a1b6a810ff88c4a8660c183b43400ba9a664",
+      "bytes": 354,
+      "lines": 12
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgIntakeDraftStore.cs",
+      "blob": "766900bb2156aa2d19938024bd6cfdec98eacfbd",
+      "sha256": "af080238b64291547f770761372d00964cd257a605b51d3e7b5d10a260caf5cd",
+      "bytes": 2238,
+      "lines": 67
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoIntakeDraftStore.cs",
+      "blob": "3360fe5d43edfef4d482fd729d0dbc0e9306d631",
+      "sha256": "3ef6fbc45a34d963b2d6c01247c0b4a292c4abac73a9a787b3cb71244238e3a0",
+      "bytes": 11199,
+      "lines": 273
+    },
+    {
+      "author": "workflow-author-r02",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/InMemoryPvgIntakeDraftRepository.cs",
+      "blob": "6964c5b7ff1d48de68e5c313aca4cfba91f89ad4",
+      "sha256": "baa6973cbdc7ec61ed1b16d042533f88fe4a908bc643f356f5d881efebb8ade4",
+      "bytes": 9169,
+      "lines": 237
+    }
+  ],
+  "separate_disk_byte_checks": [
+    {
+      "author": "rbac-author",
+      "path": "AGENTS.md",
+      "sha256": "823e325166ad26c4695910288e51feffc3a23bf71cb847c074240f8f84a5f381",
+      "bytes": 22299,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "sha256": "026b3c612c4bc4402215a34b56e4459a924deb2e9e16840175811f10f296413e",
+      "bytes": 4825,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": ".antigravity/rules/security-jwt.md",
+      "sha256": "ac26349504eabae651c7f04ea8e81daaf188750ee00e5bda55ce3a4aed8e0aa0",
+      "bytes": 2936,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": ".antigravity/rules/git-safety.md",
+      "sha256": "91e467e3243ab5e8b32bc890854508a6af0bf53e30e66b189dbd1cfb969ae74a",
+      "bytes": 5088,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": ".antigravity/rules/code-style.md",
+      "sha256": "92e72d40029336bbb69291604f96eacc142a1c6500678aa596d2e95a388d978e",
+      "bytes": 8069,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": ".antigravity/rules/docs-organization.md",
+      "sha256": "c9d363f5eb7275e5c0ccf460abaa6d03fb16f862d6cbb7f4df9711bdbca0cacb",
+      "bytes": 9050,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "sha256": "6e3d7675c3e3f2c3ac8ced1258a91908df9ce9332b4e8e4745c95cee11bd8802",
+      "bytes": 4125,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": ".antigravity/rules/permission-key-standard.md",
+      "sha256": "704ed5df6b3baa10e94d8ce6005ac873dfed02deecce6e826f31f828a2f9d165",
+      "bytes": 23795,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": ".antigravity/rules/unauthorized-surface-standard.md",
+      "sha256": "5660d48a70a200eef05825f75a242cb82f2c3027509578eae66f484f3482f043",
+      "bytes": 5259,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": ".antigravity/rules/data-scope-enforcement.md",
+      "sha256": "842081a2a47f6d18459d6b0dd2a71f424b49fd5c774f2a8b05acfee1cda80b1b",
+      "bytes": 13016,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": ".antigravity/rules/business-module-enforcement-standard.md",
+      "sha256": "3fee99f76fafe180b871c2f03aad37a04587025c57edcc5688647debbc6623fb",
+      "bytes": 18856,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "sha256": "5fa81b64c681b955e7c48f9fa95a1fceb080e92cc7770ad8e935d630e0c6fcf0",
+      "bytes": 102282,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "sha256": "63be068c6d68048ea36f4a35d5395e3349c8aeb739777e9f00b38518a2443839",
+      "bytes": 125497,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "bytes": 51000,
+      "Git_raw_equal": true
+    },
+    {
+      "author": "rbac-author",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "bytes": 526854,
+      "Git_raw_equal": true
+    },
+    {
+      "author": "rbac-author",
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "bytes": 13203,
+      "Git_raw_equal": true
+    },
+    {
+      "author": "rbac-author",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "bytes": 3867,
+      "Git_raw_equal": true
+    },
+    {
+      "author": "rbac-author",
+      "path": "execution/approvals/reviews.tsv",
+      "sha256": "469b6bb45db6ebf624993cedd33be6faf1a085827ecc44f3b187914bebde3100",
+      "bytes": 249689,
+      "Git_raw_equal": true
+    },
+    {
+      "author": "rbac-author",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "sha256": "d20062123ae383b6765b52847d492126a3f317022630d2620f4009a40c311d82",
+      "bytes": 26493,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "sha256": "7c62a54337b30759ee9cba2cb83b4c5f46897223c378b0eb3b230fef6afae4b4",
+      "bytes": 16375,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/Program.cs",
+      "sha256": "bc82fa18f95d3a73a0cd0cfe074da18b344ed8e4872c4b483cbdede5b15f0a7b",
+      "bytes": 682,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "sha256": "c1b5ad4a9fdf6ff819be5a845a818079ae32211b9c9d694a4fb5b8d2a79f50b5",
+      "bytes": 37471,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "frontend/Diten.Web/Controllers/PharmacovigilanceCaseIntakeTriageController.cs",
+      "sha256": "69ef0c06a1aba5a62893da90d59d2588c2bbc1f7d1c55f3a4e1d58249355c9a9",
+      "bytes": 26573,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "frontend/Diten.Web/Security/PermissionClaims.cs",
+      "sha256": "881ee444f570f1ba94a24c4fc151a186c0269a8e3e32ada6767cff177321bc9f",
+      "bytes": 1924,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgPermissionGate.cs",
+      "sha256": "d287ad492049678a11a3cb88ecaccc7c00d91ad25d70b1af0f833149821f3475",
+      "bytes": 245,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionRequest.cs",
+      "sha256": "5b069639d533a126f7b210e74e99f5af023d99f15c92525de9471c29df54533c",
+      "bytes": 282,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionDecision.cs",
+      "sha256": "e54e42fc5d6fa7e72d92f42808ff554f68531b0ef485ea3a3fb5aaf1c5b97593",
+      "bytes": 325,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionReasonCodes.cs",
+      "sha256": "0bf85714da726dabc6602a2e7b6070722df13bda8c638581dfc2ce66cb6099ad",
+      "bytes": 430,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgActorContext.cs",
+      "sha256": "ddbbc57bdffc46376141d335a7f64392508bb7b90d85cd9494f86b0ceeceb43e",
+      "bytes": 126,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgServerTenantContext.cs",
+      "sha256": "274667de0fdc126eed2007cc7183b3c55d6e72137ecdb457308d1338f2430b10",
+      "bytes": 116,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "rbac-author",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllPermissionGate.cs",
+      "sha256": "d235e7bca84a917185a06a71816eeb5eee311b6a7e7d5afe59ba74418e8fdb25",
+      "bytes": 419,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "AGENTS.md",
+      "sha256": "823e325166ad26c4695910288e51feffc3a23bf71cb847c074240f8f84a5f381",
+      "bytes": 22299,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "sha256": "026b3c612c4bc4402215a34b56e4459a924deb2e9e16840175811f10f296413e",
+      "bytes": 4825,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": ".antigravity/rules/security-jwt.md",
+      "sha256": "ac26349504eabae651c7f04ea8e81daaf188750ee00e5bda55ce3a4aed8e0aa0",
+      "bytes": 2936,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": ".antigravity/rules/git-safety.md",
+      "sha256": "91e467e3243ab5e8b32bc890854508a6af0bf53e30e66b189dbd1cfb969ae74a",
+      "bytes": 5088,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": ".antigravity/rules/code-style.md",
+      "sha256": "92e72d40029336bbb69291604f96eacc142a1c6500678aa596d2e95a388d978e",
+      "bytes": 8069,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": ".antigravity/rules/docs-organization.md",
+      "sha256": "c9d363f5eb7275e5c0ccf460abaa6d03fb16f862d6cbb7f4df9711bdbca0cacb",
+      "bytes": 9050,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "sha256": "6e3d7675c3e3f2c3ac8ced1258a91908df9ce9332b4e8e4745c95cee11bd8802",
+      "bytes": 4125,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": ".antigravity/rules/pipeline-behaviors.md",
+      "sha256": "c328d43dbb2faa4eb1bd7130fb56b86bc410aa883f3be388b9d38f51ff03310c",
+      "bytes": 9288,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": ".antigravity/rules/audit-trail-standard.md",
+      "sha256": "fc15dc239e4a7f3191ce313e7b5faf5e186097c32c8ffc23e22b0d1158ab35a1",
+      "bytes": 35415,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "sha256": "5fa81b64c681b955e7c48f9fa95a1fceb080e92cc7770ad8e935d630e0c6fcf0",
+      "bytes": 102282,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "sha256": "63be068c6d68048ea36f4a35d5395e3349c8aeb739777e9f00b38518a2443839",
+      "bytes": 125497,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "bytes": 51000,
+      "Git_raw_equal": true
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "bytes": 526854,
+      "Git_raw_equal": true
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "bytes": 13203,
+      "Git_raw_equal": true
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "bytes": 3867,
+      "Git_raw_equal": true
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "sha256": "c1b5ad4a9fdf6ff819be5a845a818079ae32211b9c9d694a4fb5b8d2a79f50b5",
+      "bytes": 37471,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "sha256": "d20062123ae383b6765b52847d492126a3f317022630d2620f4009a40c311d82",
+      "bytes": 26493,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "sha256": "7c62a54337b30759ee9cba2cb83b4c5f46897223c378b0eb3b230fef6afae4b4",
+      "bytes": 16375,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgWorkflowTransitionRequest.cs",
+      "sha256": "9bf56dc1427edcd8893443b0c88cfe46dd4cc59cb31a93c89272163bccf52395",
+      "bytes": 353,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgWorkflowTransitionGate.cs",
+      "sha256": "cc615e7bc8b3b6618647404b633fc9ee64b998249626f8cc6fef8f1a0f602ac8",
+      "bytes": 255,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPortDecision.cs",
+      "sha256": "d61fec50d6d83bbd920da64bc0d292fa0d76fdc385c0e00b50cb844e29baa4a4",
+      "bytes": 695,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllWorkflowTransitionGate.cs",
+      "sha256": "9064b19b3786cdeb6ed567d0047707a97dc21e0c993a5e8acb89bfa0a5459bb9",
+      "bytes": 426,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgTriageIntakeDraftRequest.cs",
+      "sha256": "bd3b114fea7ffb992290417a82bc745f81952fa0946ffbfb6694993f9e947441",
+      "bytes": 245,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgRouteIntakeDraftRequest.cs",
+      "sha256": "b9bcbf9b24449783027ce06e9b510527384c7975bc5a55022b2a61e6ea4d58d7",
+      "bytes": 129,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/TriageIntakeDraftCommand.cs",
+      "sha256": "b74d12c87ee1a3aa249b59217c3709759a215a4d1e49f101fdcb8ebd66fb41f9",
+      "bytes": 329,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/RouteIntakeDraftCommand.cs",
+      "sha256": "6d1473523886a05f4c50bce1b3a888589a1a18ce8eaadd870498320a1e088a0d",
+      "bytes": 327,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgFieldSecurityRequest.cs",
+      "sha256": "35ae113423c0dd498bcdcf6d985cca1a1d6c9259918d6c22c2188ca10315cb30",
+      "bytes": 320,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgEvidenceLinkRequest.cs",
+      "sha256": "ae5e0fd3b7c0a0681f211e62fd2b78684a5652cae3fe5bf61843d96c98e050c0",
+      "bytes": 304,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftValidator.cs",
+      "sha256": "6c0f15368280ec26a423fceeb71e51588239c3b04ba802c1c4141d96b7c8951c",
+      "bytes": 18008,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/SafetyCaseIntake.cs",
+      "sha256": "7f0e32b67b5c61efe8f0c0b9c950f6054791a7641db0adc030aa742c36833b4a",
+      "bytes": 3019,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeStatus.cs",
+      "sha256": "8eb526f969fc2773f71c30323e5bf5cfc30f308449d4d47ea1b237a62ece8fc5",
+      "bytes": 228,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgTriageOutcome.cs",
+      "sha256": "fc5ce1f58b70b34e27453cf018a7da7079e75f00f4527af23e7d3d62ae185997",
+      "bytes": 140,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgSafeReasonCodes.cs",
+      "sha256": "28c04466df93b52fe03b9206fa2af19e348ccbed6f372ccb6ba9c33aff3336af",
+      "bytes": 382,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationReasonCodes.cs",
+      "sha256": "1838b41b59191466244d792c231916bfcb41bbb13f5480abe56e99b5fb0fbdd2",
+      "bytes": 357,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationOutcome.cs",
+      "sha256": "ab5eb6d4fef97dbb42b50f166077675fd41cfe060a81d647567bb0b4967b0c0b",
+      "bytes": 149,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationResult.cs",
+      "sha256": "d1be841869fb1e895935af1d1ab17ab5225705c485f9ccd4395867be04456240",
+      "bytes": 870,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgAuditIntent.cs",
+      "sha256": "a999da8567ab5e5b26ba63678c0dedca44ea018d5908971f0fbf719a8e367cbc",
+      "bytes": 366,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgIntakeDraftStore.cs",
+      "sha256": "5849a4dbd0286fae86d56b342a25a1531c783735ffee94ef8acc5c89f7dabebd",
+      "bytes": 2305,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoIntakeDraftStore.cs",
+      "sha256": "0e458aba01407a55420b6747b9593e44b67482811184b4f455ff1c0ac8e734d6",
+      "bytes": 11472,
+      "Git_raw_equal": false
+    },
+    {
+      "author": "workflow-author-r02",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/InMemoryPvgIntakeDraftRepository.cs",
+      "sha256": "ec2132db0cf6851759cd89a1d0c30a48f11df35b7d916ba8a64346fdd239e620",
+      "bytes": 9406,
+      "Git_raw_equal": false
+    }
+  ],
+  "external_inputs": [
+    {
+      "author": "rbac-author",
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-vt-source-prep-03\\ERP-vNext-git\\.agents\\skills\\control-tower\\SKILL.md",
+      "sha256": "3d70a339525e6c99e856a3c3fac59fd7c08369fe7dcdd11a88e93dfbd697b9ee",
+      "bytes": 8502
+    }
+  ],
+  "future_Markdown_links": [
+    {
+      "source": "rbac-author/PVG-MOD0230-RBAC-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+      "href": "../../../records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "resolved_repo_path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f"
+    },
+    {
+      "source": "rbac-author/PVG-MOD0230-RBAC-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+      "href": "../pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "resolved_repo_path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "64c5325297402b9e9cd1991d68c3ce253af55368"
+    },
+    {
+      "source": "rbac-author/PVG-MOD0230-RBAC-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+      "href": "../../../../execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "resolved_repo_path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385"
+    },
+    {
+      "source": "rbac-author/PVG-MOD0230-RBAC-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+      "href": "../../../../execution/domains/pharmacovigilance/domain-config.md",
+      "resolved_repo_path": "execution/domains/pharmacovigilance/domain-config.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "d79d1431cda448137997c61a88072e83953d266e"
+    },
+    {
+      "source": "rbac-author/PVG-MOD0230-RBAC-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718"
+    },
+    {
+      "source": "rbac-author/PVG-MOD0230-RBAC-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd"
+    },
+    {
+      "source": "rbac-author/PVG-MOD0230-RBAC-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+      "href": "../../../../frontend/Diten.Web/Controllers/PharmacovigilanceCaseIntakeTriageController.cs",
+      "resolved_repo_path": "frontend/Diten.Web/Controllers/PharmacovigilanceCaseIntakeTriageController.cs",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "466dd73499ce65db1acb41f62b41c159c5b5acba"
+    },
+    {
+      "source": "rbac-author/PVG-MOD0230-RBAC-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "311177b4ca4522be0480650b09dee117e210e622"
+    },
+    {
+      "source": "rbac-author/PVG-MOD0230-RBAC-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionRequest.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionRequest.cs",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "9137b0871273637a991462abe319c2c99a14a778"
+    },
+    {
+      "source": "rbac-author/PVG-MOD0230-RBAC-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RBAC-CONSUMPTION-DRAFT.md",
+      "href": "../../../../frontend/Diten.Web/Security/PermissionClaims.cs",
+      "resolved_repo_path": "frontend/Diten.Web/Security/PermissionClaims.cs",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "71eaf758bc288307c964b7b1d4bcf3489b0a03f1"
+    },
+    {
+      "source": "workflow-author-r02/PVG-MOD0230-WORKFLOW-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/WORKFLOW-CONSUMPTION-DRAFT.md",
+      "href": "../../../records/audits/2026-12/pvg-operational-contract-preparation-28/workflow-author/SOURCE-PINS.json",
+      "resolved_repo_path": "docs/records/audits/2026-12/pvg-operational-contract-preparation-28/workflow-author/SOURCE-PINS.json",
+      "kind": "proposed_new_sidecar_not_present_in_source_tree",
+      "source_artifact": "workflow-author-r02/SOURCE-PINS.json",
+      "sha256": "19e3dfaf928ba667f1dadb402c84ecc73da7ccbae410f661a78aa325dc80aa62",
+      "bytes": 33268
+    },
+    {
+      "source": "workflow-author-r02/PVG-MOD0230-WORKFLOW-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/WORKFLOW-CONSUMPTION-DRAFT.md",
+      "href": "../../../../execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "resolved_repo_path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385"
+    },
+    {
+      "source": "workflow-author-r02/PVG-MOD0230-WORKFLOW-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/WORKFLOW-CONSUMPTION-DRAFT.md",
+      "href": "../../../../execution/domains/pharmacovigilance/domain-config.md",
+      "resolved_repo_path": "execution/domains/pharmacovigilance/domain-config.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "d79d1431cda448137997c61a88072e83953d266e"
+    },
+    {
+      "source": "workflow-author-r02/PVG-MOD0230-WORKFLOW-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/WORKFLOW-CONSUMPTION-DRAFT.md",
+      "href": "../../../records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "resolved_repo_path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f"
+    },
+    {
+      "source": "workflow-author-r02/PVG-MOD0230-WORKFLOW-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/WORKFLOW-CONSUMPTION-DRAFT.md",
+      "href": "../pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "resolved_repo_path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "64c5325297402b9e9cd1991d68c3ce253af55368"
+    },
+    {
+      "source": "workflow-author-r02/PVG-MOD0230-WORKFLOW-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/WORKFLOW-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd"
+    },
+    {
+      "source": "workflow-author-r02/PVG-MOD0230-WORKFLOW-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/WORKFLOW-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718"
+    },
+    {
+      "source": "workflow-author-r02/PVG-MOD0230-WORKFLOW-CONSUMPTION-DRAFT.md",
+      "future_repo_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/WORKFLOW-CONSUMPTION-DRAFT.md",
+      "href": "../../../../services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "blob": "311177b4ca4522be0480650b09dee117e210e622"
+    }
+  ],
+  "semantics_limit": "Targeted Root source reads and independent review; full-file hash is not exhaustive semantic or runtime audit."
+}

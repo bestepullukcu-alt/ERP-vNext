@@ -350,18 +350,42 @@ internal sealed class MemoryPreOrders : CopyingStore<PreOrder>, IPreOrderReposit
     public Task<PreOrder?> FindByIdempotencyKeyAsync(Guid tenantId, Guid userId, string endpoint, string key, CancellationToken cancellationToken)
         => Task.FromResult(Live(tenantId).FirstOrDefault(o => o.Idempotency is { } i && i.UserId == userId && i.Endpoint == endpoint && i.Key == key));
 
+    /// <summary>WP-MOD-0168-FU01-FIX-a — the next read by id fails with this (it runs once).</summary>
+    public Exception? NextReadFails { get; set; }
+
+    /// <summary>WP-MOD-0168-FU01-FIX-a (F-4) — the next read by id answers with this older copy (it runs once).</summary>
+    public PreOrder? NextReadIsStale { get; set; }
+
     public Task<PreOrder?> GetByIdAsync(Guid tenantId, Guid id, CancellationToken cancellationToken)
-        => Task.FromResult(Live(tenantId).FirstOrDefault(x => x.Id == id));
+    {
+        cancellationToken.ThrowIfCancellationRequested(); // like the driver
+        var failure = NextReadFails;
+        NextReadFails = null;
+        if (failure is null && NextReadIsStale is { } stale)
+        {
+            NextReadIsStale = null;
+            return Task.FromResult<PreOrder?>(stale);
+        }
+
+        return failure is null ? Task.FromResult(Live(tenantId).FirstOrDefault(x => x.Id == id)) : Task.FromException<PreOrder?>(failure);
+    }
 
     /// <summary>MOD-0168-FU01 — what someone else does right before the next save (it runs once).</summary>
     public Action? BeforeNextReplace { get; set; }
 
-    public Task<bool> ReplaceAsync(PreOrder order, int expectedVersion, CancellationToken cancellationToken)
+    /// <summary>WP-MOD-0168-FU01-FIX-a — what happens right after the next save was stored, before its answer (it runs once).</summary>
+    public Action? AfterNextReplace { get; set; }
+
+    public async Task<bool> ReplaceAsync(PreOrder order, int expectedVersion, CancellationToken cancellationToken)
     {
         var other = BeforeNextReplace;
         BeforeNextReplace = null;
         other?.Invoke();
-        return Replace(order, expectedVersion);
+        var stored = await Replace(order, expectedVersion);
+        var after = AfterNextReplace;
+        AfterNextReplace = null;
+        after?.Invoke();
+        return stored;
     }
 
     public Task<IReadOnlyList<(Guid TenantId, Guid Id)>> ListDueTransmissionRetriesAsync(long nowTicks, int take, CancellationToken cancellationToken)
@@ -425,7 +449,15 @@ internal sealed class MemoryPreOrderSettingsHistory : CopyingStore<PreOrderSetti
 
 internal sealed class MemoryPreOrderLinks : CopyingStore<PreOrderApprovalLink>, IPreOrderApprovalLinkRepository
 {
-    public Task InsertAsync(PreOrderApprovalLink link, CancellationToken cancellationToken) => Add(link);
+    /// <summary>WP-MOD-0168-FU01-FIX-a — the next insert fails with this (it runs once).</summary>
+    public Exception? NextInsertFails { get; set; }
+
+    public Task InsertAsync(PreOrderApprovalLink link, CancellationToken cancellationToken)
+    {
+        var failure = NextInsertFails;
+        NextInsertFails = null;
+        return failure is null ? Add(link) : Task.FromException(failure);
+    }
 
     public Task<PreOrderApprovalLink?> GetByHashAsync(Guid tenantId, string tokenHash, CancellationToken cancellationToken)
         => Task.FromResult(Live(tenantId).FirstOrDefault(l => l.TokenHash == tokenHash));
@@ -448,8 +480,17 @@ internal sealed class MemoryPreOrderLinks : CopyingStore<PreOrderApprovalLink>, 
         return Task.CompletedTask;
     }
 
+    /// <summary>WP-MOD-0168-FU01-FIX-a — a removal fails with this.</summary>
+    public Exception? DeleteFails { get; set; }
+
     public Task DeleteAsync(Guid tenantId, Guid linkId, CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested(); // like the driver
+        if (DeleteFails is { } failure)
+        {
+            return Task.FromException(failure);
+        }
+
         RemoveWhere(l => l.TenantId == tenantId && l.Id == linkId);
         return Task.CompletedTask;
     }

@@ -98,3 +98,64 @@ Cevap Beste üzerinden aktarıldı.
 
 Yönetici CRM ekranını atlayıp onayı doğrudan iş akışı ucuna gönderirse mükerrer uyarısını görmemiş olur. **Karar:** öneri
 uygulanmaz; yöneticiye ve temsilciye bildirim gider; temsilci yeniden gönderir.
+
+## İnceleme turu 1 sonrası sahip kararları (2026-12-24)
+
+CT önerileri sahip tarafından aynen kabul edildi:
+
+- **OD-14 — geri çekme yetkisi.** Ön siparişteki yol izlenir: temsilciye `platform.workflow.tasks.cancel`, "yalnız kendi
+  başlattığını iptal eder" kuralı gelince verilir; daha önce verilmez.
+- **OD-15 — benzer kayıt uyarısı.** Temsilci yalnız "benzer kayıt olabilir" uyarısını görür; sayı ve ayrıntı yalnız
+  onaylayana gösterilir.
+- **OD-16 — kişisel verinin ömrü.** Sonuçlanan önerideki değerler 90 gün sonra silinir. Görev kartında ve bildirimde
+  hekimin yalnız adı geçer.
+
+## İnceleme turu 2 sonrası sahip kararları (2026-12-25)
+
+Kararları sahip (Beste) verdi, koordinatör oturum iletti. Tırnak içi sahibin sözüdür; anahtar adı, kimin hangi uçta ne
+göreceği gibi ayrıntılar paketin tasarımıdır ve paket onayıyla kesinleşir.
+
+- **OD-17 — takılan öneri (inceleme bulgusu F-9).** CRM yöneticisi takılan öneriyi kapatabilir ya da başka onaylayana
+  yönlendirebilir («tamam»). Yeni onaylayan temsilcinin kendisi ya da öneren olamaz; işlem denetim izi bırakır. Anahtar ve ayrıntı
+  paketin §3.4.4 bölümündedir.
+- **OD-18 — kayıtlı ama temsilcinin görmediği hekim (F-13).** Onaylayan, yeni hekim önerisini var olan hekime **bağ** olarak
+  onaylayabilir («tamam»). Temsilciye o hekimin varlığı ya da bilgisi karardan önce sızmaz (OD-15 korunur).
+- **OD-19 — hekim adının sızması (F-2).** Adı görev başlığından çıkarma önerisi **reddedildi**
+  («o zaman anlamazlar ki hangi hekim olduğunu»). Ad başlıkta kalır; sızıntı iş akışı okuma uçlarında kapatılır. Bu tür görevi yalnız başlatan, adayı, karar
+  vermiş kişi ve yetkili yönetici okur. Temsilci token'ıyla ölçüm canlıya çıkış koşuludur.
+
+Hâlâ izin bekleyenler: Auth iç okuma ucu (OD-12), Work Center ekranı (OD-13) ve OD-17'nin getirdiği beşinci Auth izin satırı
+(OD-20).
+
+## İnceleme turu 3 sonrası sahip kararları (2026-12-26)
+
+Kararları sahip (Beste) verdi, koordinatör oturum iletti. Sahip CT önerilerini aynen kabul etti: «yedi karar da önerin gibi» ve
+«8 - 9 - 10 önerin gibi». Bu pakete düşen dört karar aşağıdadır; ayrıntılar paketin tasarımıdır ve paket onayıyla kesinleşir.
+
+- **OD-22 — yeni hekimde kurum.** Soru: «Temsilci yeni hekim önerirken kurum seçmek zorunda olsun mu?» **Karar:** evet. Kurumsuz
+  hekimi hiçbir temsilci göremez (MOD-0149-FU02). Kurum kayıtlı ve temsilciye görünür olmalıdır; onaylanmamış kurum önerisine
+  hekim bağlanamaz.
+- **Kayıtlı hekime bağ kurulamadığında temsilci ne öğrenir (inceleme bulgusu F-8, OD-18'in devamı).** Soru: «Öneri zaten kayıtlı bir
+  hekime denk geldi ama kuruma bağlanamadı. Temsilci "bu hekim zaten kayıtlı" bilgisini öğrensin mi?» **Karar:** hayır. Temsilci
+  olağan bir yeni hekim hatasından ayırt edemeyeceği genel bir hata görür; gerçek nedeni yalnız onaylayan ve bütün önerileri okuma
+  yetkisi olan görür. Ayrıntı paketin §3.5.8 bölümündedir.
+- **OD-21 — sıra.** Önce MOD-0023-FU06, sonra bu paketin DL-6 dilimi. FU06 gecikirse DL-6 bekler.
+- **E-imza kaydındaki hekim adı (F-9).** Risk şimdilik kabul edildi; kapatmak MOD-0022 sahibiyle ayrı iştir. Ayrıntı paketin §3.11
+  bölümündedir.
+
+Bu kararların uygulanışından doğan üç soru aynı gün sahibe ayrıca soruldu:
+
+- **Benzer hekim araması (OD-8 tablosu, §3.6).** Soru: «Yeni hekim önerilince yalnız seçilen kurumda değil, aynı şehirde de arayalım
+  mı? Önerim: evet, yoksa başka hastanede kayıtlı hekim bulunmaz.» **Karar:** «evet».
+- **Temsilcinin göreceği hata (§3.5.8).** Soru: «Onaylanan yeni hekim önerisi kaydedilemezse temsilci neden ne olursa olsun yalnız
+  "uygulanamadı, yeniden gönderin" görsün mü? Önerim: evet, yoksa hekimin zaten kayıtlı olduğunu anlayabilir.» **Karar:** «evet».
+- **Yeniden gönderilen öneri (§3.5.6).** Soru: «Hekim ilk denemede oluştuysa, temsilcinin ikinci gönderimde değiştirdiği bilgiler
+  hekime işlenmesin mi? Önerim: işlenmesin. Onaylayan farkı görür, temsilci sonra değişiklik önerir.» **Karar:** «tamam» (işlenmez).
+
+Hâlâ izin bekleyenler değişmedi: OD-12, OD-13 ve OD-20.
+
+## İnceleme turu 4 sonrası sahip kararı (2026-12-27)
+
+- **OD-23 — "Aç" düğmesi ve canlıya çıkış.** Soru: «İzin gecikirse öneri akışı düğmesiz canlıya çıksın mı? Önerim: hayır, düğmeyi
+  bekleyelim. Kodlama beklemez, yalnız canlıya çıkış bekler.» **Karar:** «tamam». Akış, Work Center'daki "Aç" düğmesi (DL-7)
+  canlıya çıkmadan açılmaz; öteki dilimlerin kodu sürer.
