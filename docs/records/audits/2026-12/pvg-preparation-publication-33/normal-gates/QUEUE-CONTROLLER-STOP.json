@@ -1,0 +1,13 @@
+{
+  "observed_at_utc": "2026-12-28T13:20:10.1265514Z",
+  "action": "Stop only owned read-only baseline validation process",
+  "process_id": 10328,
+  "parent_process_id": 24596,
+  "creation_utc": "2026-12-28T13:18:19.6934720Z",
+  "command": "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -X utf8 scripts/ct_queue.py validate --queue pvg --ref 4bfac330baa6d543c48e47c0c526ff0d6d197c43",
+  "reason": "Current H queue validation already timed out after420s; repeat baseline read is bounded as unmeasured, not converted to PASS",
+  "baseline_validation_verdict": "UNKNOWN_CONTROLLER_STOPPED",
+  "product_or_repository_mutation": false,
+  "push": false,
+  "merge": false
+}

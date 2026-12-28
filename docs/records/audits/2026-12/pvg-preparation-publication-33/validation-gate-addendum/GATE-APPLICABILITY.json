@@ -1,0 +1,1109 @@
+{
+  "observed_at_utc": "2026-12-28T13:21:45.404787+00:00",
+  "requested_profile": "Codex inherited parent",
+  "actual_model_effort": "UNKNOWN_UNMEASURED",
+  "H": "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+  "M": "4bfac330baa6d543c48e47c0c526ff0d6d197c43",
+  "scope": "32 documentation files and CT-TRACKING only; no product/test/pack/queue/approval-ledger or CI/workflow source change",
+  "before": {
+    "HEAD": "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+    "tree": "f55b7b8ac0d0ea5c312e7429fe8f3aa6079d669e",
+    "status": "",
+    "branch": "chore/ct/pvg-ct-01",
+    "index_raw_sha256": "30e5ac052f0009bb2eabe03d0eea125576825318bf6b7e2d0cb559a8d2d3899b"
+  },
+  "after": {
+    "HEAD": "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+    "tree": "f55b7b8ac0d0ea5c312e7429fe8f3aa6079d669e",
+    "status": "",
+    "branch": "chore/ct/pvg-ct-01",
+    "index_raw_sha256": "30e5ac052f0009bb2eabe03d0eea125576825318bf6b7e2d0cb559a8d2d3899b"
+  },
+  "repository_read_only": true,
+  "frozen_validation_01_raw_sha256": {
+    "REPORT.md": "63eb59cba6427ae8d44120f8fe4924d32bd7165f46e35bc8564f03b9ea413ff8",
+    "VALIDATION.json": "9ac881f8463a778966a98ef12edce517eac7c7a251fa48be7523e82bea27a6d5",
+    "SHA256SUMS.json": "6c20d75958ee6d8655df64da66c5592fd13691667af64d54d3db8e9904f309fd"
+  },
+  "paths": [
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/CI-ATTEMPT2-CLOSEOUT.json",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/ROOT-DISPOSITION.json",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-audit/REPORT.md",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-audit/SOURCE-PINS.json",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-operational/REPORT.md",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-operational/SOURCE-PINS.json",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/review-01/FINDINGS.json",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/review-01/REPORT.md",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/BASELINE.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGE-FOLLOWUP.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGED-OBSERVATION.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-OBSERVATION.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/ROOT-INTEGRATION.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/ROOT-LANDING-SNAPSHOT.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0231/revision-01/FREEZE.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0231/revision-01/REPORT.md",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0231/revision-01/SOURCE-PINS.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-02/REPORT.md",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-02/SOURCE-PINS.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-04/REPORT.md",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-04/SOURCE-PINS.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-01/FINDINGS.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-01/REPORT.md",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-01/VERIFICATION.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-02/FINDINGS.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-02/REPORT.md",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-03/FINDINGS.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-03/REPORT.md",
+    "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/DL5-SUPPLIER-DELTA-DRAFT.md",
+    "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/OPERATIONAL-EVIDENCE-COLLECTION-DRAFT.md",
+    "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+    "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+    "execution/domains/pharmacovigilance/work-packs/CT-TRACKING.md"
+  ],
+  "unchanged_source_identities": [
+    {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+      "M_Git_LF_sha256": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+      "H_Git_LF_sha256": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+      "bytes_identical": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+      "M_Git_LF_sha256": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+      "H_Git_LF_sha256": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+      "bytes_identical": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "M_Git_LF_sha256": "3561acb6044514c905791364bf59690f4853bcc15e451439a6f6e73803f5852b",
+      "H_Git_LF_sha256": "3561acb6044514c905791364bf59690f4853bcc15e451439a6f6e73803f5852b",
+      "bytes_identical": true
+    },
+    {
+      "path": "execution/delivery/ct-queue-registry.tsv",
+      "M_Git_LF_sha256": "63f469b3b98f823f941eed44fd3aeb906737af2181f5868bcc30febdbfeece88",
+      "H_Git_LF_sha256": "63f469b3b98f823f941eed44fd3aeb906737af2181f5868bcc30febdbfeece88",
+      "bytes_identical": true
+    },
+    {
+      "path": "execution/delivery/ct-queue-states.tsv",
+      "M_Git_LF_sha256": "4a9439c6831cbc8170464c0ff936d1d094559a749dd1f0580c0ad559520a6c8d",
+      "H_Git_LF_sha256": "4a9439c6831cbc8170464c0ff936d1d094559a749dd1f0580c0ad559520a6c8d",
+      "bytes_identical": true
+    },
+    {
+      "path": "execution/delivery/ct-sop7-transitions.tsv",
+      "M_Git_LF_sha256": "563a1c10853ea1b9b72f31e2d2d6ac3ec26b02066aa331a99e8e9cd473c0e5ae",
+      "H_Git_LF_sha256": "563a1c10853ea1b9b72f31e2d2d6ac3ec26b02066aa331a99e8e9cd473c0e5ae",
+      "bytes_identical": true
+    },
+    {
+      "path": "execution/approvals/approvals.tsv",
+      "M_Git_LF_sha256": "9244eb1eb284a0550a247a27dc3b7df18266d9072fe727340010ea8e8d365528",
+      "H_Git_LF_sha256": "9244eb1eb284a0550a247a27dc3b7df18266d9072fe727340010ea8e8d365528",
+      "bytes_identical": true
+    },
+    {
+      "path": "execution/approvals/reviews.tsv",
+      "M_Git_LF_sha256": "4b6b8b511607ddc5db3f18b3691c11a815f6fc3ff7b4acab874f91ca8600dc55",
+      "H_Git_LF_sha256": "4b6b8b511607ddc5db3f18b3691c11a815f6fc3ff7b4acab874f91ca8600dc55",
+      "bytes_identical": true
+    },
+    {
+      "path": "execution/approvals/POLICY-START.md",
+      "M_Git_LF_sha256": "390bb148471bba4dcfd19866946d272c4cd75dcfe4faf853650d6616cc196e4c",
+      "H_Git_LF_sha256": "390bb148471bba4dcfd19866946d272c4cd75dcfe4faf853650d6616cc196e4c",
+      "bytes_identical": true
+    },
+    {
+      "path": "execution/approvals/POLICY-DISPATCH-REVIEW-START.md",
+      "M_Git_LF_sha256": "c63196a15eefe2b890587dc10d3a620260bdc3b8478f3f9ce6a2d6ff985eeb1f",
+      "H_Git_LF_sha256": "c63196a15eefe2b890587dc10d3a620260bdc3b8478f3f9ce6a2d6ff985eeb1f",
+      "bytes_identical": true
+    },
+    {
+      "path": "scripts/pack_approval.py",
+      "M_Git_LF_sha256": "5a1d538ea09b1b40c2495fd34fd8048a1eed7e436ddb08f8079bd4a1a990e283",
+      "H_Git_LF_sha256": "5a1d538ea09b1b40c2495fd34fd8048a1eed7e436ddb08f8079bd4a1a990e283",
+      "bytes_identical": true
+    },
+    {
+      "path": "scripts/ct_queue.py",
+      "M_Git_LF_sha256": "ac0e3d683025a82c1b2ffaf732aa5231637b4df29ffd214bf20c4d7a33ad38c2",
+      "H_Git_LF_sha256": "ac0e3d683025a82c1b2ffaf732aa5231637b4df29ffd214bf20c4d7a33ad38c2",
+      "bytes_identical": true
+    },
+    {
+      "path": "scripts/prompt_gate.py",
+      "M_Git_LF_sha256": "1179bb3692094d8a8b344ac574dc318efd6f4444b047d6c849570db90f28886f",
+      "H_Git_LF_sha256": "1179bb3692094d8a8b344ac574dc318efd6f4444b047d6c849570db90f28886f",
+      "bytes_identical": true
+    },
+    {
+      "path": ".github/workflows/approvals-append-only.yml",
+      "M_Git_LF_sha256": "1abfdc707d7cbe9f8d7949454c412660953e9ff7d5efa253865823d16f2d3430",
+      "H_Git_LF_sha256": "1abfdc707d7cbe9f8d7949454c412660953e9ff7d5efa253865823d16f2d3430",
+      "bytes_identical": true
+    },
+    {
+      "path": ".github/workflows/phase1-gates.yml",
+      "M_Git_LF_sha256": "c5e112e8416dd112401a71241306332173690a5c3cd53bed1bf5bfb0b75357fa",
+      "H_Git_LF_sha256": "c5e112e8416dd112401a71241306332173690a5c3cd53bed1bf5bfb0b75357fa",
+      "bytes_identical": true
+    }
+  ],
+  "gate_metadata_and_output_hashes_verified": [
+    {
+      "metadata": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\history-vs-main.json",
+      "metadata_raw_sha256": "06a910785086050496aea349616160e7a9e9c184250b6473c3b9b282ef4c098d",
+      "argv": [
+        "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/pack_approval.py",
+        "history",
+        "--ref",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+        "--base",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43"
+      ],
+      "actual_exit": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-28T13:05:11.778388+00:00",
+      "ended_at_utc": "2026-12-28T13:10:31.632269+00:00",
+      "stdout_raw_sha256": "b31d43b401af6a3d1d2d0111771ccd9ccd886875b8bc5797769b70a200b1b1bf",
+      "stderr_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 168,
+      "stderr_bytes": 0,
+      "stdout": "APPEND-ONLY — dbd33f21b29b789925f7df1ee0fa5250d48a296e (yalnız 4bfac330baa6d543c48e47c0c526ff0d6d197c43'e göre yeni)\r\nyalnız ekleme — bozulma yok\r\nçıkış: 0\r\n",
+      "stderr": "",
+      "classification": "append-only-history",
+      "ref": "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+      "against": null,
+      "queue": null,
+      "outputs_match_metadata": true
+    },
+    {
+      "metadata": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\mod0231-check.json",
+      "metadata_raw_sha256": "49fd7b6c14b90f49c64a9ec59bf41a9510175eb0a4bf17e714536e2aaddc8055",
+      "argv": [
+        "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/pack_approval.py",
+        "check",
+        "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+        "--ref",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+        "--deferred"
+      ],
+      "actual_exit": 1,
+      "timed_out": false,
+      "started_at_utc": "2026-12-28T13:05:11.778684+00:00",
+      "ended_at_utc": "2026-12-28T13:07:52.419670+00:00",
+      "stdout_raw_sha256": "979d6ecfc8cc0e2f1eb0a1511eb5da0c0e3ce0d4e9c622a7f6953f7f061eae0b",
+      "stderr_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 278,
+      "stderr_bytes": 0,
+      "stdout": "PACK-APPROVAL v1 — execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md @ dbd33f21b29b789925f7df1ee0fa5250d48a296e · dal onayı okuması (S-115)\r\nsonuç: onay yok — paket kural başlangıcından sonra değişti; onay satırı gerekli\r\nçıkış: 1\r\n",
+      "stderr": "",
+      "classification": "version-bound-pack-approval",
+      "ref": "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+      "against": null,
+      "queue": null,
+      "outputs_match_metadata": true
+    },
+    {
+      "metadata": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\mod0232-check.json",
+      "metadata_raw_sha256": "6584dcd86f37142dd15047e19d86da2a21f96c0eec862038c056b6cfd207dea1",
+      "argv": [
+        "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/pack_approval.py",
+        "check",
+        "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+        "--ref",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+        "--deferred"
+      ],
+      "actual_exit": 1,
+      "timed_out": false,
+      "started_at_utc": "2026-12-28T13:07:52.421024+00:00",
+      "ended_at_utc": "2026-12-28T13:10:32.435770+00:00",
+      "stdout_raw_sha256": "24ff1026c9df2161eff965f19ca1a37edae3b4650963df762dcf054a1b62f3c2",
+      "stderr_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 276,
+      "stderr_bytes": 0,
+      "stdout": "PACK-APPROVAL v1 — execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md @ dbd33f21b29b789925f7df1ee0fa5250d48a296e · dal onayı okuması (S-115)\r\nsonuç: onay yok — paket kural başlangıcından sonra değişti; onay satırı gerekli\r\nçıkış: 1\r\n",
+      "stderr": "",
+      "classification": "version-bound-pack-approval",
+      "ref": "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+      "against": null,
+      "queue": null,
+      "outputs_match_metadata": true
+    },
+    {
+      "metadata": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\pvg-queue-current-corrected.json",
+      "metadata_raw_sha256": "b3eb7fecbc3124c09c3c6b81b1b0011c87bc2cfa9da5aac83fc2593e4024ac53",
+      "argv": [
+        "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/ct_queue.py",
+        "validate",
+        "--queue",
+        "pvg",
+        "--ref",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+        "--against",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43"
+      ],
+      "actual_exit": null,
+      "timed_out": true,
+      "started_at_utc": "2026-12-28T13:11:19.556648+00:00",
+      "ended_at_utc": "2026-12-28T13:18:19.686645+00:00",
+      "stdout_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout": "",
+      "stderr": "",
+      "classification": "corrected-queue-validation",
+      "ref": "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+      "against": "4bfac330baa6d543c48e47c0c526ff0d6d197c43",
+      "queue": "pvg",
+      "outputs_match_metadata": true
+    },
+    {
+      "metadata": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\pvg-queue-current.json",
+      "metadata_raw_sha256": "61b75a62589cbad08f75c681f6b3ba6e4f792064baad73964a7ab95b1551efed",
+      "argv": [
+        "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/ct_queue.py",
+        "validate",
+        "--queue",
+        "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+        "--ref",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+        "--against",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43"
+      ],
+      "actual_exit": 1,
+      "timed_out": false,
+      "started_at_utc": "2026-12-28T13:10:32.436809+00:00",
+      "ended_at_utc": "2026-12-28T13:10:32.618276+00:00",
+      "stdout_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_raw_sha256": "f5e141d3261203b5898421caa3f09e33f8f144e4782883f326ea1bd95f6bf9d4",
+      "stdout_bytes": 0,
+      "stderr_bytes": 194,
+      "stdout": "",
+      "stderr": "DUR: 'execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv' için kayıtlı görev kaynağı yok (execution/delivery/ct-queue-registry.tsv); dağıtım kendiliğinden serbest değildir.\r\n",
+      "classification": "invalid-selector-attempt-not-queue-validation",
+      "ref": "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+      "against": "4bfac330baa6d543c48e47c0c526ff0d6d197c43",
+      "queue": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "outputs_match_metadata": true
+    },
+    {
+      "metadata": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\pvg-queue-main-baseline-corrected.json",
+      "metadata_raw_sha256": "678025d3262b912a2e7aa1827cc6d282b59a05d18866dbf31fce54ada45a73e0",
+      "argv": [
+        "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/ct_queue.py",
+        "validate",
+        "--queue",
+        "pvg",
+        "--ref",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43"
+      ],
+      "actual_exit": 4294967295,
+      "timed_out": false,
+      "started_at_utc": "2026-12-28T13:18:19.690131+00:00",
+      "ended_at_utc": "2026-12-28T13:20:10.245064+00:00",
+      "stdout_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout": "",
+      "stderr": "",
+      "classification": "corrected-queue-validation",
+      "ref": "4bfac330baa6d543c48e47c0c526ff0d6d197c43",
+      "against": null,
+      "queue": "pvg",
+      "outputs_match_metadata": true
+    },
+    {
+      "metadata": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\pvg-queue-main-baseline.json",
+      "metadata_raw_sha256": "b8d0b5d45a7300d4bbf318b9a13718e025c2e5d46f6d590862a524b659f7247e",
+      "argv": [
+        "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/ct_queue.py",
+        "validate",
+        "--queue",
+        "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+        "--ref",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43"
+      ],
+      "actual_exit": 1,
+      "timed_out": false,
+      "started_at_utc": "2026-12-28T13:10:32.618882+00:00",
+      "ended_at_utc": "2026-12-28T13:10:32.770569+00:00",
+      "stdout_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_raw_sha256": "f5e141d3261203b5898421caa3f09e33f8f144e4782883f326ea1bd95f6bf9d4",
+      "stdout_bytes": 0,
+      "stderr_bytes": 194,
+      "stdout": "",
+      "stderr": "DUR: 'execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv' için kayıtlı görev kaynağı yok (execution/delivery/ct-queue-registry.tsv); dağıtım kendiliğinden serbest değildir.\r\n",
+      "classification": "invalid-selector-attempt-not-queue-validation",
+      "ref": "4bfac330baa6d543c48e47c0c526ff0d6d197c43",
+      "against": null,
+      "queue": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "outputs_match_metadata": true
+    }
+  ],
+  "all_normal_gate_json_inputs": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\CORRECTED-QUEUE-RESULTS.json",
+      "raw_sha256": "5950cab17b7c078299e2445703733cc80382493055f7e87431e5c3c01f48fa72",
+      "bytes": 2127
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\history-vs-main.json",
+      "raw_sha256": "06a910785086050496aea349616160e7a9e9c184250b6473c3b9b282ef4c098d",
+      "bytes": 731
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\mod0231-check.json",
+      "raw_sha256": "49fd7b6c14b90f49c64a9ec59bf41a9510175eb0a4bf17e714536e2aaddc8055",
+      "bytes": 767
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\mod0232-check.json",
+      "raw_sha256": "6584dcd86f37142dd15047e19d86da2a21f96c0eec862038c056b6cfd207dea1",
+      "bytes": 765
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\pvg-queue-current-corrected.json",
+      "raw_sha256": "b3eb7fecbc3124c09c3c6b81b1b0011c87bc2cfa9da5aac83fc2593e4024ac53",
+      "bytes": 768
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\pvg-queue-current.json",
+      "raw_sha256": "61b75a62589cbad08f75c681f6b3ba6e4f792064baad73964a7ab95b1551efed",
+      "bytes": 814
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\pvg-queue-main-baseline-corrected.json",
+      "raw_sha256": "678025d3262b912a2e7aa1827cc6d282b59a05d18866dbf31fce54ada45a73e0",
+      "bytes": 716
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\pvg-queue-main-baseline.json",
+      "raw_sha256": "b8d0b5d45a7300d4bbf318b9a13718e025c2e5d46f6d590862a524b659f7247e",
+      "bytes": 755
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\QUEUE-CONTROLLER-STOP.json",
+      "raw_sha256": "adbd539021f78f476bca895e416c7f015d92a20d6151a49484317807b99e88bc",
+      "bytes": 711
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\RESULTS.json",
+      "raw_sha256": "973b9c2df8b1fe8815c88ddfd1d7b732ea451c06f68dd8cca40bac47976f5200",
+      "bytes": 5252
+    }
+  ],
+  "queue_comparison": {
+    "H_status": "UNKNOWN_TIMEOUT",
+    "M_status": "UNKNOWN_CONTROLLER_STOPPED",
+    "H_actual_exit": null,
+    "M_raw_process_termination_code": 4294967295,
+    "M_validator_exit": null,
+    "H_timed_out": true,
+    "M_timed_out": false,
+    "error_or_warning_comparison": "NOT_PERFORMED: neither corrected invocation produced a validator result; empty captured output is not zero validation errors.",
+    "same_error_multiset": null,
+    "same_warning_multiset": null,
+    "new_H_error_lines": null,
+    "controller_stop_receipt": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-preparation-publication-20261228-33\\normal-gates\\QUEUE-CONTROLLER-STOP.json",
+    "controller_stop_raw_sha256": "adbd539021f78f476bca895e416c7f015d92a20d6151a49484317807b99e88bc",
+    "controller_stop_record": {
+      "observed_at_utc": "2026-12-28T13:20:10.1265514Z",
+      "action": "Stop only owned read-only baseline validation process",
+      "process_id": 10328,
+      "parent_process_id": 24596,
+      "creation_utc": "2026-12-28T13:18:19.6934720Z",
+      "command": "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -B -X utf8 scripts/ct_queue.py validate --queue pvg --ref 4bfac330baa6d543c48e47c0c526ff0d6d197c43",
+      "reason": "Current H queue validation already timed out after420s; repeat baseline read is bounded as unmeasured, not converted to PASS",
+      "baseline_validation_verdict": "UNKNOWN_CONTROLLER_STOPPED",
+      "product_or_repository_mutation": false,
+      "push": false,
+      "merge": false
+    },
+    "prior_six_error_result_reused": false
+  },
+  "primary_sources": [
+    {
+      "path": "AGENTS.md",
+      "H_Git_LF_sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d"
+    },
+    {
+      "path": ".antigravity/rules/git-safety.md",
+      "H_Git_LF_sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9"
+    },
+    {
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "H_Git_LF_sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194"
+    },
+    {
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "H_Git_LF_sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe"
+    },
+    {
+      "path": "execution/approvals/POLICY-START.md",
+      "H_Git_LF_sha256": "390bb148471bba4dcfd19866946d272c4cd75dcfe4faf853650d6616cc196e4c"
+    },
+    {
+      "path": "execution/approvals/POLICY-DISPATCH-REVIEW-START.md",
+      "H_Git_LF_sha256": "c63196a15eefe2b890587dc10d3a620260bdc3b8478f3f9ce6a2d6ff985eeb1f"
+    },
+    {
+      "path": "scripts/pack_approval.py",
+      "H_Git_LF_sha256": "5a1d538ea09b1b40c2495fd34fd8048a1eed7e436ddb08f8079bd4a1a990e283"
+    },
+    {
+      "path": "scripts/ct_queue.py",
+      "H_Git_LF_sha256": "ac0e3d683025a82c1b2ffaf732aa5231637b4df29ffd214bf20c4d7a33ad38c2"
+    },
+    {
+      "path": "scripts/prompt_gate.py",
+      "H_Git_LF_sha256": "1179bb3692094d8a8b344ac574dc318efd6f4444b047d6c849570db90f28886f"
+    },
+    {
+      "path": ".github/workflows/approvals-append-only.yml",
+      "H_Git_LF_sha256": "1abfdc707d7cbe9f8d7949454c412660953e9ff7d5efa253865823d16f2d3430"
+    },
+    {
+      "path": "scripts/run_phase1_gates.sh",
+      "H_Git_LF_sha256": "9a5886dae1494672597b12101d8b926e88ad7034c244cfeab0f50adaa436ddd1"
+    }
+  ],
+  "demonstrated_new_docs_content_or_ledger_blockers": [],
+  "unresolved_prepublication_verification": [
+    "Corrected registered-queue validation remains UNKNOWN at H and M. Card 7a/1 post-merge verification cannot be declared successful; no all-gates-clear or publication-ready verdict is issued."
+  ],
+  "publication_ready_verdict": "NOT_ISSUED",
+  "code_dispatch_blockers_preserved": [
+    "Both exact pack checks return actual exit 1: no approval row; not PASS.",
+    "Corrected queue UNKNOWN cannot permit queue-backed dispatch or acceptance; raw termination is not a validator FAIL.",
+    "No require/prompt dispatch/clinical/operational/Root code GO is issued."
+  ],
+  "publication_applicability_conclusion": "Append-only history is measured clean; both pack approvals are refused; corrected queue validation is unresolved. No blanket publication clearance is issued.",
+  "other_publication_conditions": [
+    "Actual PR required CI/review remains pending and unmeasured by this agent.",
+    "Existing 117 home-path warning-only scan findings remain disclosed in frozen validation-01.",
+    "Root owns publication under existing user authorization; this report grants no new authority."
+  ],
+  "commands_this_agent": [
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "rev-parse",
+        "--git-path",
+        "index"
+      ],
+      "exit": 0,
+      "stdout_bytes": 135,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit": 0,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "status",
+        "--porcelain=v2"
+      ],
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "branch",
+        "--show-current"
+      ],
+      "exit": 0,
+      "stdout_bytes": 19,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43...dbd33f21b29b789925f7df1ee0fa5250d48a296e"
+      ],
+      "exit": 0,
+      "stdout_bytes": 3142,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 55834,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 55834,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 52813,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 52813,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv"
+      ],
+      "exit": 0,
+      "stdout_bytes": 23619,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv"
+      ],
+      "exit": 0,
+      "stdout_bytes": 23619,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:execution/delivery/ct-queue-registry.tsv"
+      ],
+      "exit": 0,
+      "stdout_bytes": 14938,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:execution/delivery/ct-queue-registry.tsv"
+      ],
+      "exit": 0,
+      "stdout_bytes": 14938,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:execution/delivery/ct-queue-states.tsv"
+      ],
+      "exit": 0,
+      "stdout_bytes": 4109,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:execution/delivery/ct-queue-states.tsv"
+      ],
+      "exit": 0,
+      "stdout_bytes": 4109,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:execution/delivery/ct-sop7-transitions.tsv"
+      ],
+      "exit": 0,
+      "stdout_bytes": 4680,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:execution/delivery/ct-sop7-transitions.tsv"
+      ],
+      "exit": 0,
+      "stdout_bytes": 4680,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:execution/approvals/approvals.tsv"
+      ],
+      "exit": 0,
+      "stdout_bytes": 132668,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:execution/approvals/approvals.tsv"
+      ],
+      "exit": 0,
+      "stdout_bytes": 132668,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:execution/approvals/reviews.tsv"
+      ],
+      "exit": 0,
+      "stdout_bytes": 262761,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:execution/approvals/reviews.tsv"
+      ],
+      "exit": 0,
+      "stdout_bytes": 262761,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:execution/approvals/POLICY-START.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 2178,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:execution/approvals/POLICY-START.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 2178,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:execution/approvals/POLICY-DISPATCH-REVIEW-START.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 8329,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:execution/approvals/POLICY-DISPATCH-REVIEW-START.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 8329,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:scripts/pack_approval.py"
+      ],
+      "exit": 0,
+      "stdout_bytes": 288726,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:scripts/pack_approval.py"
+      ],
+      "exit": 0,
+      "stdout_bytes": 288726,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:scripts/ct_queue.py"
+      ],
+      "exit": 0,
+      "stdout_bytes": 149959,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:scripts/ct_queue.py"
+      ],
+      "exit": 0,
+      "stdout_bytes": 149959,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:scripts/prompt_gate.py"
+      ],
+      "exit": 0,
+      "stdout_bytes": 171060,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:scripts/prompt_gate.py"
+      ],
+      "exit": 0,
+      "stdout_bytes": 171060,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:.github/workflows/approvals-append-only.yml"
+      ],
+      "exit": 0,
+      "stdout_bytes": 4305,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:.github/workflows/approvals-append-only.yml"
+      ],
+      "exit": 0,
+      "stdout_bytes": 4305,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43:.github/workflows/phase1-gates.yml"
+      ],
+      "exit": 0,
+      "stdout_bytes": 2788,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:.github/workflows/phase1-gates.yml"
+      ],
+      "exit": 0,
+      "stdout_bytes": 2788,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:AGENTS.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 21989,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:.antigravity/rules/git-safety.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 5001,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:docs/guides/operations/control-tower-operating-card.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 101350,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:docs/guides/operations/control-tower-sop.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 122665,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:execution/approvals/POLICY-START.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 2178,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:execution/approvals/POLICY-DISPATCH-REVIEW-START.md"
+      ],
+      "exit": 0,
+      "stdout_bytes": 8329,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:scripts/pack_approval.py"
+      ],
+      "exit": 0,
+      "stdout_bytes": 288726,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:scripts/ct_queue.py"
+      ],
+      "exit": 0,
+      "stdout_bytes": 149959,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:scripts/prompt_gate.py"
+      ],
+      "exit": 0,
+      "stdout_bytes": 171060,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:.github/workflows/approvals-append-only.yml"
+      ],
+      "exit": 0,
+      "stdout_bytes": 4305,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "show",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e:scripts/run_phase1_gates.sh"
+      ],
+      "exit": 0,
+      "stdout_bytes": 20807,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "rev-parse",
+        "--git-path",
+        "index"
+      ],
+      "exit": 0,
+      "stdout_bytes": 135,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit": 0,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "status",
+        "--porcelain=v2"
+      ],
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "branch",
+        "--show-current"
+      ],
+      "exit": 0,
+      "stdout_bytes": 19,
+      "stderr_bytes": 0
+    }
+  ],
+  "not_run_by_this_agent": [
+    "all normal gate commands; observed Root raw results only",
+    "network/auth/install/build/restore/product tests/runtime",
+    "Git mutation, push, PR creation or merge"
+  ],
+  "read_limits": [
+    "Primary rule clauses and actual validator implementations/workflow invocations only; not a repeat full semantic/module audit.",
+    "No H/M queue error or warning comparison is possible from these two empty, incomplete outputs. Byte identity does not prove a validator outcome. Historical six-error and ACCEPTED facts are not reused as fresh results.",
+    "Pack checks are deferred branch readings as actually invoked; no strict check or approval is fabricated."
+  ]
+}

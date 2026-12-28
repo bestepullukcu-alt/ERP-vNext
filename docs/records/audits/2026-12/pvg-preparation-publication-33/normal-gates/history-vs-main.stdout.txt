@@ -1,0 +1,3 @@
+APPEND-ONLY — dbd33f21b29b789925f7df1ee0fa5250d48a296e (yalnız 4bfac330baa6d543c48e47c0c526ff0d6d197c43'e göre yeni)
+yalnız ekleme — bozulma yok
+çıkış: 0

@@ -6,6 +6,11 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
+- **Belge:** Kullanıcının tek PR gönderme talimatıyla main `4bfac330b` CT dalına, CT birinci ebeveyn kalacak biçimde çakışmasız alındı. Main'e karşı 33 dosyalık hazırlık farkı ayrı içerik incelemesinde UYGUN/açık0 ve mekanik belge kontrolünde uygun bulundu; yeni yayın kanıt kopyaları Root tarafından ayrıca birebir doğrulandı. İki yeni MOD-0230 taslağı ve iki MOD-0231/0232 hazırlık notu birlikte tek belge PR'ına hazırlanır; ürün/test/workflow/pack/kuyruk/onay defteri değişmez. Kod0/ana belge4.
+
+- **Karar:** Birleşme sonrası gerçek history kontrolü0; MOD-0231/0232 paket kontrolleri1 (exact HIGH onay satırı yok). Doğru `pvg` kuyruk çağrısı420s zaman aşımı/UNKNOWN; main tekrar okuması kontrollü durduruldu/UNKNOWN, validator FAIL veya PASS değildir. İlk yanlış dosya-yolu seçicili çağrılar kuyruk doğrulaması sayılmadı. Sonuç sayısı/eşliği veya eski6hata yeniden ölçülmüş sayılmaz. Bu eksik nedeniyle tek PR **taslak** olarak gönderilir; tam yayın-hazır ya da kod GO kararı yoktur. PR #611'in eski40/40 sonucu yeni başa taşınmaz. Yeni PR'ı CT merge etmez. Kaynak `docs/records/audits/2026-12/pvg-preparation-publication-33/PUBLICATION-RECEIPT.json`.
+
+
 - **Karar:** Sonraki canlı GitHub gözlemi, PR #611'in 28 Aralık **12:26:23 UTC'de MERGED** olduğunu doğruladı (gözlem12:29:53UTC, APPROVED,40/40 yeşil, aynı uzak `23268afc7`). CT birleştirmedi. PR #611'e bağlı koşullu yayın beklemesi gerçekleşmiştir; önceki12:14 OPEN/hold kayıtları tarihlidir. İki readiness notunun yalnız zaman paragrafları ayrı ajana düzelttirildi; F-1 ORTA kapandı, bağımsız delta incelemesi UYGUN/açık0 ve Root benimsedi. Kod0/belge2 zaman güncellemesi. Yeni hazırlıklar yereldedir; bu tur push/yeniPR/merge yoktur. Mevcut ayrı izinler yeniden tanımlanmaz; PR onayı exact paket HIGH/normal kapı/kod GO veya operasyon izni değildir. Kaynak `docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGE-FOLLOWUP.json`.
 
 

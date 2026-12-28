@@ -1,0 +1,546 @@
+{
+  "schema": "pvg-publication-independent-content-review-v1",
+  "reviewer_task": "/root/pvg_publication_content_review_33",
+  "requested_profile": "Inherited Codex parent; no override",
+  "actual_exact_model": "UNKNOWN_UNMEASURED",
+  "actual_effort": "UNKNOWN_UNMEASURED",
+  "verdict": "UYGUN",
+  "verdict_scope": "Only frozen M...H 33-path publication baseline; E1 document/source review",
+  "open_blockers": 0,
+  "open_findings_by_severity": {
+    "ENGEL": 0,
+    "YUKSEK": 0,
+    "ORTA": 0,
+    "DUSUK": 0
+  },
+  "findings": [],
+  "author_corrections_required": [],
+  "repository": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "main_base": "4bfac330baa6d543c48e47c0c526ff0d6d197c43",
+  "frozen_HEAD": "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+  "frozen_tree": "f55b7b8ac0d0ea5c312e7429fe8f3aa6079d669e",
+  "parents": [
+    "43eea0bc32ed03c1ad98f2d5fd04ac9b76247d05",
+    "4bfac330baa6d543c48e47c0c526ff0d6d197c43"
+  ],
+  "initial_direct_measurement": {
+    "HEAD": "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+    "tree": "f55b7b8ac0d0ea5c312e7429fe8f3aa6079d669e",
+    "branch": "chore/ct/pvg-ct-01",
+    "status_porcelain_v1": "",
+    "timestamp": "NOT_SEPARATELY_CAPTURED"
+  },
+  "repository_after": {
+    "observed_at_utc": "2026-12-28T13:06:07.504714+00:00",
+    "HEAD": "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+    "tree": "f55b7b8ac0d0ea5c312e7429fe8f3aa6079d669e",
+    "branch": "chore/ct/pvg-ct-01",
+    "status_porcelain_v1": "",
+    "staged_paths": [],
+    "unstaged_paths": []
+  },
+  "repository_unchanged": true,
+  "checks": {
+    "manifest_paths_matched": 33,
+    "docs_paths": 32,
+    "CT_tracking_paths": 1,
+    "external_copy_records": 28,
+    "external_raw_equal": 17,
+    "external_LF_only": 11,
+    "Git_source_pin_records_matched": 172,
+    "Git_source_pin_split": [
+      43,
+      29,
+      57,
+      43
+    ],
+    "changed_Markdown_link_occurrences_resolved": 59,
+    "JSON_parse_errors": 0,
+    "git_diff_check_exit": 0,
+    "bounded_secret_pattern_hits": 0,
+    "conflict_markers": 0,
+    "binary_entries": 0,
+    "forbidden_scope_changed_paths": [],
+    "modified_deleted_renamed_existing_historical_records": [],
+    "exact_MOD0231_approval_rows": 0,
+    "exact_MOD0232_approval_rows": 0
+  },
+  "frozen_baseline_files": [
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/CI-ATTEMPT2-CLOSEOUT.json",
+      "Git_blob": "758084f4c7ae3c56b596b5b5d453e70a27fe5474",
+      "Git_raw_sha256": "5a79097f4fa1928a9f047d609b6486f7e3f2f8625937e8856e0963a2352dc900",
+      "Git_bytes": 15671
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/ROOT-DISPOSITION.json",
+      "Git_blob": "fbc0d253c6e8dcedb10c58f0ec3e640782dcb51d",
+      "Git_raw_sha256": "b90ca019f4ca403ee5f2bb34e4e09597baa747ef59ccd37143c34273fbce8cca",
+      "Git_bytes": 4252
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-audit/REPORT.md",
+      "Git_blob": "182b6940d3b8f851be94ae37507a7556464be7c2",
+      "Git_raw_sha256": "fb11180645064812a5b2d4ec9acae0e62b22fd82cd1a755be91474f8ffdb0d3e",
+      "Git_bytes": 5494
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-audit/SOURCE-PINS.json",
+      "Git_blob": "8624833a2f072a0d7dc6aaed0238afc84dd2a9e5",
+      "Git_raw_sha256": "a31301070c3da814d5bf7ed5b214cd35b9a0ae455edfe01df27e86403b8abc3d",
+      "Git_bytes": 27250
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-operational/REPORT.md",
+      "Git_blob": "c374a325af7d51fae109c8c77b46d96082750207",
+      "Git_raw_sha256": "3c921dcd38c35d862451f571dfe15103d22307d15b94bf28d4c8653e13a24c8f",
+      "Git_bytes": 2982
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-operational/SOURCE-PINS.json",
+      "Git_blob": "3c861cac4936c82d2b5181ffceea01cb80932094",
+      "Git_raw_sha256": "78ef5550647276c57ba4ffb0d4d125ddc132005aca4fd2ca08dc337702c15b3d",
+      "Git_bytes": 21728
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/review-01/FINDINGS.json",
+      "Git_blob": "881ff532fb5f3b2af345de8c6dd545a6bbb5265a",
+      "Git_raw_sha256": "3d8738e8d6fd718c8e71c1731252efda0e5f96a403dc1d3d6bb8e766cd025ed8",
+      "Git_bytes": 4156
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/review-01/REPORT.md",
+      "Git_blob": "6082470f9cefbc4bd3fd4fdb4a5d0719f4a147d7",
+      "Git_raw_sha256": "b15677aebf38f1720be26007403a2fbfb605b25e0fbed2d0e0c6875a00953eac",
+      "Git_bytes": 11452
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/BASELINE.json",
+      "Git_blob": "d28e41269e907c1384b74af6eb6b23d7baa6c47a",
+      "Git_raw_sha256": "ba22c4a81e843324d06ddea43abee8ccf2a7046cb13676005e22f911d80b10bf",
+      "Git_bytes": 849
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGE-FOLLOWUP.json",
+      "Git_blob": "cad65822d33cafd72b9466fe1789b41b45ed2ff9",
+      "Git_raw_sha256": "41817dddd5038adaf69f1fa7c32e10521bea73791b62a4f2e3a87df5b9a57909",
+      "Git_bytes": 6944
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGED-OBSERVATION.json",
+      "Git_blob": "307b233f3b80e64864a3aa1e8c03b33fc898f739",
+      "Git_raw_sha256": "f1cc3673f0e508d012894a68bb1bb4df35928b356438143f7dd248203001bf84",
+      "Git_bytes": 27399
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-OBSERVATION.json",
+      "Git_blob": "01b13a5c7cc459ea6b4ecc8d4c37ef5d8f32d445",
+      "Git_raw_sha256": "faf21f91bee749a4d8c00c50b620d8a572cff0ea3334b39366e0fbc513bde1ac",
+      "Git_bytes": 27388
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/ROOT-INTEGRATION.json",
+      "Git_blob": "163c6bd55071879d3c4b973bee9ca88378f48184",
+      "Git_raw_sha256": "3fc397ea6a01aed30546e650974fb2d046e47704ace98f00aef459af158d5f40",
+      "Git_bytes": 9630
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/ROOT-LANDING-SNAPSHOT.json",
+      "Git_blob": "13a683cc66f86fd465f99a64f5a9d5a7cf51dd08",
+      "Git_raw_sha256": "d8cfbb699898f82f602acfbd507f589272ad7c2c8e61a304c542e200f3c75e3e",
+      "Git_bytes": 4482
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0231/revision-01/FREEZE.json",
+      "Git_blob": "026ac6866502c98a65953401997822ea999f54f9",
+      "Git_raw_sha256": "a23cb54d35e654541b1f1285e1d2257cde65d5a3dd633d8b37c6e8b447ecbf8a",
+      "Git_bytes": 4365
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0231/revision-01/REPORT.md",
+      "Git_blob": "895cd49d6a5357b3ec3e383c7dc135b95c6127be",
+      "Git_raw_sha256": "b7d81b5eebcbbd84d1f3c16ac9ded764479efd40dd7abe6e63b8dd03d3f66d5a",
+      "Git_bytes": 5014
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0231/revision-01/SOURCE-PINS.json",
+      "Git_blob": "66dfe342e9f7499006f80eaed72a8e09c93f6de0",
+      "Git_raw_sha256": "a49c82e06e14d8b007beba68bf947dd29770682314b62233ac5f180466574420",
+      "Git_bytes": 47611
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-02/REPORT.md",
+      "Git_blob": "57050ca626a0d8db47d6905c55dc31c7db4006b9",
+      "Git_raw_sha256": "e052c1dea9c92dbf1a546a9ebaf36ba50a35609f036ae5e48f3257fefbb46d22",
+      "Git_bytes": 5401
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-02/SOURCE-PINS.json",
+      "Git_blob": "5030b3f3ac7f463b415113dd5849a2b385b2c7b4",
+      "Git_raw_sha256": "c18cc8dddb731f321b2055cc3adff681593bc955e0bf8d35384b587ff35f8f97",
+      "Git_bytes": 39850
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-04/REPORT.md",
+      "Git_blob": "5bf1dabebc670fdc55609376fe289c6dc3b1df3e",
+      "Git_raw_sha256": "bcb134fd2a741f0eeeca1e38dc3a50c0986a4d85a05ac8156878d69c64b77a7d",
+      "Git_bytes": 2814
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-04/SOURCE-PINS.json",
+      "Git_blob": "62c6220f42c62e0bbcd74a66a86a979fcbff5f01",
+      "Git_raw_sha256": "abd0c61d0dcd63caceaf7658fc661454140da66d8cc8abcca95278ca8fd9f4c3",
+      "Git_bytes": 13808
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-01/FINDINGS.json",
+      "Git_blob": "84a69783d516f461f753bf05eb74923c9f99225d",
+      "Git_raw_sha256": "4015b127a77e0a48cd4606b9086649bb965cb22e78ab2095157affc59a645cc7",
+      "Git_bytes": 8550
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-01/REPORT.md",
+      "Git_blob": "fff6ab8a647076f1e45054d4b08e7beb5c6efcef",
+      "Git_raw_sha256": "6abfbffc7a1a15fe50ae774eec1991ac8e4d149a9ea5407763fecc3146f7369e",
+      "Git_bytes": 8693
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-01/VERIFICATION.json",
+      "Git_blob": "1109338e30a94608eb4782050f20427943b44d8e",
+      "Git_raw_sha256": "b6f4af2122a740ec9b8760a00e56c55cb32d204c88ba6545683923aebb92187c",
+      "Git_bytes": 72328
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-02/FINDINGS.json",
+      "Git_blob": "2e46b981223b5e062b75fb3f8430efbed7a41fd6",
+      "Git_raw_sha256": "bab2505d0244f99c8e0d3ce03106e5ad3ea8e0b868a94750912f1fa3b4a8b5ff",
+      "Git_bytes": 8857
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-02/REPORT.md",
+      "Git_blob": "eb7d2ecf94b1da42a7352b67c925a04f4be84705",
+      "Git_raw_sha256": "e38e867222a15cae0ff064886edbee064c9c4e9f5719d9e35a238c352063e47e",
+      "Git_bytes": 5226
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-03/FINDINGS.json",
+      "Git_blob": "d0c9af867f10d48477973066fb0edd5468e380e5",
+      "Git_raw_sha256": "b02cdb310e700e53b23c2e7f1620010ace4bf380c5a6414747be3a2dc3697d26",
+      "Git_bytes": 13499
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-03/REPORT.md",
+      "Git_blob": "801c73f3e2d1f67ecd9576d057ac346dc1ba48e6",
+      "Git_raw_sha256": "474587db3c0e919cca3825716e9fd046a862f98272ab30df9a3e908c896bc810",
+      "Git_bytes": 5370
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/DL5-SUPPLIER-DELTA-DRAFT.md",
+      "Git_blob": "95399ad853d82e50c121a9789f5eb9eb0c458905",
+      "Git_raw_sha256": "7362bea8db15996fefed911a009a82c13d9955d02f9556212bf841338f101caf",
+      "Git_bytes": 5526
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/OPERATIONAL-EVIDENCE-COLLECTION-DRAFT.md",
+      "Git_blob": "4147d65b0edef8b0dd70c6f50c63e7fefdc68263",
+      "Git_raw_sha256": "24e5f208762971fba15e5c5e7c80b19c5b9315d8683592e5012893c05d0357f2",
+      "Git_bytes": 6676
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "Git_blob": "c875d2f495328d27ca382fe7655f99b912f6d9d1",
+      "Git_raw_sha256": "d19c8c123f8e82313a3d3bd95d9b4ae7d51601680b94d2f7ec1ad7e005cda44e",
+      "Git_bytes": 6391
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "Git_blob": "896df14cba2ee931d39ae898c7d22958432597b2",
+      "Git_raw_sha256": "bfe6d0ab58887fd6d32357020d3bc50408d9d9172376aaac932c322e7a2763ab",
+      "Git_bytes": 6891
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-TRACKING.md",
+      "Git_blob": "690b9c16c32c2e44d34027c260bf507c0904ba25",
+      "Git_raw_sha256": "0fdb0f9defea9891576790d0b02e70464eac6fbe37608733367a7403376b4625",
+      "Git_bytes": 60016
+    }
+  ],
+  "verified_external_copy_records": [
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-audit/REPORT.md",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ci-and-operational-evidence-preparation-20261228-31\\author-audit\\REPORT.md",
+      "external_raw_sha256": "fb11180645064812a5b2d4ec9acae0e62b22fd82cd1a755be91474f8ffdb0d3e",
+      "external_bytes": 5494,
+      "Git_LF_sha256": "fb11180645064812a5b2d4ec9acae0e62b22fd82cd1a755be91474f8ffdb0d3e",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-audit/SOURCE-PINS.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ci-and-operational-evidence-preparation-20261228-31\\author-audit\\SOURCE-PINS.json",
+      "external_raw_sha256": "a31301070c3da814d5bf7ed5b214cd35b9a0ae455edfe01df27e86403b8abc3d",
+      "external_bytes": 27250,
+      "Git_LF_sha256": "a31301070c3da814d5bf7ed5b214cd35b9a0ae455edfe01df27e86403b8abc3d",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-operational/REPORT.md",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ci-and-operational-evidence-preparation-20261228-31\\author-operational\\REPORT.md",
+      "external_raw_sha256": "3c921dcd38c35d862451f571dfe15103d22307d15b94bf28d4c8653e13a24c8f",
+      "external_bytes": 2982,
+      "Git_LF_sha256": "3c921dcd38c35d862451f571dfe15103d22307d15b94bf28d4c8653e13a24c8f",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-operational/SOURCE-PINS.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ci-and-operational-evidence-preparation-20261228-31\\author-operational\\SOURCE-PINS.json",
+      "external_raw_sha256": "78ef5550647276c57ba4ffb0d4d125ddc132005aca4fd2ca08dc337702c15b3d",
+      "external_bytes": 21728,
+      "Git_LF_sha256": "78ef5550647276c57ba4ffb0d4d125ddc132005aca4fd2ca08dc337702c15b3d",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/review-01/FINDINGS.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ci-and-operational-evidence-preparation-20261228-31\\review-01\\FINDINGS.json",
+      "external_raw_sha256": "3d8738e8d6fd718c8e71c1731252efda0e5f96a403dc1d3d6bb8e766cd025ed8",
+      "external_bytes": 4156,
+      "Git_LF_sha256": "3d8738e8d6fd718c8e71c1731252efda0e5f96a403dc1d3d6bb8e766cd025ed8",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/review-01/REPORT.md",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ci-and-operational-evidence-preparation-20261228-31\\review-01\\REPORT.md",
+      "external_raw_sha256": "b15677aebf38f1720be26007403a2fbfb605b25e0fbed2d0e0c6875a00953eac",
+      "external_bytes": 11452,
+      "Git_LF_sha256": "b15677aebf38f1720be26007403a2fbfb605b25e0fbed2d0e0c6875a00953eac",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/BASELINE.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\BASELINE.json",
+      "external_raw_sha256": "2bf5478af1543b518db3f5264b34b3b91c46eec2371dfebb44e9a77121c37833",
+      "external_bytes": 866,
+      "Git_LF_sha256": "ba22c4a81e843324d06ddea43abee8ccf2a7046cb13676005e22f911d80b10bf",
+      "raw_equal": false,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGED-OBSERVATION.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\PR611-MERGED-OBSERVATION.json",
+      "external_raw_sha256": "65bf1b160168da0bd6805e255e286cb32ec15069a6b5880583b2b7da1a207ea7",
+      "external_bytes": 28204,
+      "Git_LF_sha256": "f1cc3673f0e508d012894a68bb1bb4df35928b356438143f7dd248203001bf84",
+      "raw_equal": false,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-OBSERVATION.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\PR611-OBSERVATION.json",
+      "external_raw_sha256": "02e807ad68d22e7948e3856a18b42a7e39edfc1ed8c91d0fa91ef76172121c21",
+      "external_bytes": 28193,
+      "Git_LF_sha256": "faf21f91bee749a4d8c00c50b620d8a572cff0ea3334b39366e0fbc513bde1ac",
+      "raw_equal": false,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/ROOT-LANDING-SNAPSHOT.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\ROOT-LANDING-SNAPSHOT.json",
+      "external_raw_sha256": "4b3eec4f46899df59682adb60385f7f830a00db6ce224a647bf8bebddf8082b0",
+      "external_bytes": 4556,
+      "Git_LF_sha256": "d8cfbb699898f82f602acfbd507f589272ad7c2c8e61a304c542e200f3c75e3e",
+      "raw_equal": false,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0231/revision-01/FREEZE.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-01\\FREEZE.json",
+      "external_raw_sha256": "a23cb54d35e654541b1f1285e1d2257cde65d5a3dd633d8b37c6e8b447ecbf8a",
+      "external_bytes": 4365,
+      "Git_LF_sha256": "a23cb54d35e654541b1f1285e1d2257cde65d5a3dd633d8b37c6e8b447ecbf8a",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0231/revision-01/REPORT.md",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-01\\REPORT.md",
+      "external_raw_sha256": "b7d81b5eebcbbd84d1f3c16ac9ded764479efd40dd7abe6e63b8dd03d3f66d5a",
+      "external_bytes": 5014,
+      "Git_LF_sha256": "b7d81b5eebcbbd84d1f3c16ac9ded764479efd40dd7abe6e63b8dd03d3f66d5a",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0231/revision-01/SOURCE-PINS.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-01\\SOURCE-PINS.json",
+      "external_raw_sha256": "a49c82e06e14d8b007beba68bf947dd29770682314b62233ac5f180466574420",
+      "external_bytes": 47611,
+      "Git_LF_sha256": "a49c82e06e14d8b007beba68bf947dd29770682314b62233ac5f180466574420",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-02/REPORT.md",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-02\\REPORT.md",
+      "external_raw_sha256": "e052c1dea9c92dbf1a546a9ebaf36ba50a35609f036ae5e48f3257fefbb46d22",
+      "external_bytes": 5401,
+      "Git_LF_sha256": "e052c1dea9c92dbf1a546a9ebaf36ba50a35609f036ae5e48f3257fefbb46d22",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-02/SOURCE-PINS.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-02\\SOURCE-PINS.json",
+      "external_raw_sha256": "c18cc8dddb731f321b2055cc3adff681593bc955e0bf8d35384b587ff35f8f97",
+      "external_bytes": 39850,
+      "Git_LF_sha256": "c18cc8dddb731f321b2055cc3adff681593bc955e0bf8d35384b587ff35f8f97",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-04/REPORT.md",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-04\\REPORT.md",
+      "external_raw_sha256": "bcb134fd2a741f0eeeca1e38dc3a50c0986a4d85a05ac8156878d69c64b77a7d",
+      "external_bytes": 2814,
+      "Git_LF_sha256": "bcb134fd2a741f0eeeca1e38dc3a50c0986a4d85a05ac8156878d69c64b77a7d",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-04/SOURCE-PINS.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-04\\SOURCE-PINS.json",
+      "external_raw_sha256": "abd0c61d0dcd63caceaf7658fc661454140da66d8cc8abcca95278ca8fd9f4c3",
+      "external_bytes": 13808,
+      "Git_LF_sha256": "abd0c61d0dcd63caceaf7658fc661454140da66d8cc8abcca95278ca8fd9f4c3",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-01/FINDINGS.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\review-01\\FINDINGS.json",
+      "external_raw_sha256": "bac5f6e721b11cfb32db68f8de5474c3844cf62c9b8f3093cf1b8c4227716b64",
+      "external_bytes": 8693,
+      "Git_LF_sha256": "4015b127a77e0a48cd4606b9086649bb965cb22e78ab2095157affc59a645cc7",
+      "raw_equal": false,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-01/REPORT.md",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\review-01\\REPORT.md",
+      "external_raw_sha256": "e89e389c7dacfcccaab34c49e97ff592ccb7ceacbb25335ba582ea76a78281f0",
+      "external_bytes": 8752,
+      "Git_LF_sha256": "6abfbffc7a1a15fe50ae774eec1991ac8e4d149a9ea5407763fecc3146f7369e",
+      "raw_equal": false,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-01/VERIFICATION.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\review-01\\VERIFICATION.json",
+      "external_raw_sha256": "fddc1273140c3e9a4cfdf49ea923acd79502a7bb31d9956639fd5dfc5d7cd98f",
+      "external_bytes": 73937,
+      "Git_LF_sha256": "b6f4af2122a740ec9b8760a00e56c55cb32d204c88ba6545683923aebb92187c",
+      "raw_equal": false,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-02/FINDINGS.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\review-delta-02\\FINDINGS.json",
+      "external_raw_sha256": "078ab2764dfdba6227701496830b5802c2a1846ced9732ccf84ee9d8745a015e",
+      "external_bytes": 9050,
+      "Git_LF_sha256": "bab2505d0244f99c8e0d3ce03106e5ad3ea8e0b868a94750912f1fa3b4a8b5ff",
+      "raw_equal": false,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-02/REPORT.md",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\review-delta-02\\REPORT.md",
+      "external_raw_sha256": "2195f85356ac794bef89eb49bccc4cc942706ab0e9a6e9ab081d61c14b8f777a",
+      "external_bytes": 5263,
+      "Git_LF_sha256": "e38e867222a15cae0ff064886edbee064c9c4e9f5719d9e35a238c352063e47e",
+      "raw_equal": false,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-03/FINDINGS.json",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\review-delta-03\\FINDINGS.json",
+      "external_raw_sha256": "b0bc734d3f3b733e2511d3432a780b467433b92c3468a153d91eb5c465f0f204",
+      "external_bytes": 13778,
+      "Git_LF_sha256": "b02cdb310e700e53b23c2e7f1620010ace4bf380c5a6414747be3a2dc3697d26",
+      "raw_equal": false,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-03/REPORT.md",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\review-delta-03\\REPORT.md",
+      "external_raw_sha256": "32522f566251cc609b2e5bf479039da744cc505eac388fe1dd2d084df3b7b93e",
+      "external_bytes": 5410,
+      "Git_LF_sha256": "474587db3c0e919cca3825716e9fd046a862f98272ab30df9a3e908c896bc810",
+      "raw_equal": false,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/DL5-SUPPLIER-DELTA-DRAFT.md",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ci-and-operational-evidence-preparation-20261228-31\\author-audit\\DL5-SUPPLIER-DELTA-DRAFT.md",
+      "external_raw_sha256": "7362bea8db15996fefed911a009a82c13d9955d02f9556212bf841338f101caf",
+      "external_bytes": 5526,
+      "Git_LF_sha256": "7362bea8db15996fefed911a009a82c13d9955d02f9556212bf841338f101caf",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/OPERATIONAL-EVIDENCE-COLLECTION-DRAFT.md",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ci-and-operational-evidence-preparation-20261228-31\\author-operational\\OPERATIONAL-EVIDENCE-COLLECTION-DRAFT.md",
+      "external_raw_sha256": "24e5f208762971fba15e5c5e7c80b19c5b9315d8683592e5012893c05d0357f2",
+      "external_bytes": 6676,
+      "Git_LF_sha256": "24e5f208762971fba15e5c5e7c80b19c5b9315d8683592e5012893c05d0357f2",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-04\\MOD-0231-DISPATCH-READINESS.md",
+      "external_raw_sha256": "d19c8c123f8e82313a3d3bd95d9b4ae7d51601680b94d2f7ec1ad7e005cda44e",
+      "external_bytes": 6391,
+      "Git_LF_sha256": "d19c8c123f8e82313a3d3bd95d9b4ae7d51601680b94d2f7ec1ad7e005cda44e",
+      "raw_equal": true,
+      "LF_equal": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "external_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-04\\MOD-0232-DISPATCH-READINESS.md",
+      "external_raw_sha256": "bfe6d0ab58887fd6d32357020d3bc50408d9d9172376aaac932c322e7a2763ab",
+      "external_bytes": 6891,
+      "Git_LF_sha256": "bfe6d0ab58887fd6d32357020d3bc50408d9d9172376aaac932c322e7a2763ab",
+      "raw_equal": true,
+      "LF_equal": true
+    }
+  ],
+  "Root_authored_records_reviewed_separately": [
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/CI-ATTEMPT2-CLOSEOUT.json",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/ROOT-DISPOSITION.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGE-FOLLOWUP.json",
+    "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/ROOT-INTEGRATION.json"
+  ],
+  "review_history": {
+    "E31_review01": "UYGUN",
+    "E32_review01": "UYGUN for earlier frozen versions/time",
+    "E32_review_delta02": "Historical ORTA F-1 retained",
+    "E32_review_delta03": "UYGUN; F-1 closed for exact revision04",
+    "all_prior_review_artifacts_rehashed": 9
+  },
+  "report_raw_sha256": "65347d434e5126864c93ef34535bd6a1b03950253017254583cd0b15fd342f02",
+  "limits": [
+    "No full new-module/clinical/runtime/approval-history audit.",
+    "No Blueprint/all-ref/other-workspace discovery, network/fetch/live PR or main freshness query.",
+    "No tests/build/restore/install/runtime/normal gates/CI execution or raw TRX replay.",
+    "Full-file source identity is not exhaustive semantic source review.",
+    "Historical PR611 CI success is not prospective PR CI or pack approval.",
+    "Only REPORT.md and FINDINGS.json written under content-review-01; no repository or Git mutations.",
+    "Root must separately verify any later publication copies/receipt additions; PR merge remains unauthorized."
+  ],
+  "self_hash_excluded": true
+}
