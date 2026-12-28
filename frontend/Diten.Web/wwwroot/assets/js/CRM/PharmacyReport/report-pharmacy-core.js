@@ -5,6 +5,7 @@
  * what is missing BEFORE the submit — the server's missing[] always wins.
  *
  *   STEPS / stepOf(missing)            the mockup's six pharmacy steps; a missing answer → its step
+ *   isLight(prefill) / stepsOf(light)  WP-VW-W4-FIX-g — a short visit: General · Stock and shelf (optional) · Safety · Summary
  *   productIdsOf(prefill)              the plan's products (the pre-fill's competitor probes, in plan order)
  *   competitorsListed(prefill)         MDM answered for the first plan product ⇒ "competitor or none" is asked (server rule)
  *   gskuProductIds(pharmacy, map)      the global products of the stock then sales GSKUs, once each (W4-FIX-d G-9)
@@ -38,6 +39,11 @@
 
     /** The mockup's pharmacy steps (03-rapor): Genel → Stok ve raf → Sipariş ve satış → Rakip ve tavsiye → Güvenlik → Özet. */
     const STEPS = ['general', 'stock', 'order', 'market', 'safety', 'summary'];
+
+    /** WP-VW-W4-FIX-g — the short report of a short visit: no order / sales step, no competitor step. */
+    const SHORT_STEPS = ['general', 'stock', 'safety', 'summary'];
+    const isLight = prefill => !!prefill && prefill.visitDepth === 'light';
+    const stepsOf = light => (light ? SHORT_STEPS : STEPS);
 
     /** The BRD sets of a pharmacy report (the pre-fill's optionSets). */
     const SETS = {
@@ -137,8 +143,13 @@
         return p;
     };
 
-    /** A GSKU the rep adds by search (outside the plan products): a stock and a sales row. */
-    const addGsku = (pharmacy, gskuId) => seedRows(pharmacy, [{ id: gskuId, productId: '*' }], ['*']);
+    /** A GSKU the rep adds by search (outside the plan products): a stock and a sales row. WP-VW-W4-FIX-g — on a short
+     *  report the stock row only: the sales step is not there, so its answer cannot be asked. */
+    const addGsku = (pharmacy, gskuId, light) => {
+        const p = seedRows(pharmacy, [{ id: gskuId, productId: '*' }], ['*']);
+        if (light) { p.sales = arr(pharmacy && pharmacy.sales); }
+        return p;
+    };
 
     const removeGsku = (pharmacy, gskuId) => {
         const p = clone(pharmacy) || {};
@@ -160,7 +171,7 @@
         need(!blank(g.metRoleCode), 'general', null, 'metRoleCode');
         arr(p.stock).forEach(r => need(!blank(r.levelCode), 'pharmacy', r.gskuId, 'stock.levelCode'));
         arr(p.sales).forEach(r => need(!blank(r.trendCode), 'pharmacy', r.gskuId, 'sales.trendCode'));
-        need(!(ctx && ctx.competitorsListed) || arr(p.competitors).length > 0 || p.noCompetitor === true, 'pharmacy', null, 'competitors');
+        need((ctx && ctx.light) || !(ctx && ctx.competitorsListed) || arr(p.competitors).length > 0 || p.noCompetitor === true, 'pharmacy', null, 'competitors');
         return out;
     };
 
@@ -340,7 +351,7 @@
     const headerParts = (target, day) => [target && target.name, target && target.city, day].filter(x => typeof x === 'string' && x.trim());
 
     return {
-        KIND, STEPS, SETS, MAX_NAME, MAX_NOTE, MAX_REASON, MAX_BOXES, MAX_STOCK_QUANTITY, MAX_REQUESTS, AMEND_CODE, ERROR_CODES,
+        KIND, STEPS, SHORT_STEPS, isLight, stepsOf, SETS, MAX_NAME, MAX_NOTE, MAX_REASON, MAX_BOXES, MAX_STOCK_QUANTITY, MAX_REQUESTS, AMEND_CODE, ERROR_CODES,
         productIdsOf, gskuProductIds, competitorsListed, competitorOptions, draftOf, seedRows, addGsku, removeGsku,
         missing, stepOf, missingByStep, missingKey, toggleCompetitor, proposalErrors, addProposal, setNoCompetitor,
         cycleAdvantage, boxesOf, stockQtyOf, requestBody, amendBody, reasonError, modeOf, errorKey, isAmendRefusal, serverMissing,

@@ -60,6 +60,9 @@ public sealed class CreatePlannedVisitRequest
 
     /// <summary>WP-VW-W4-FIX-e (§NE 1, additive) — an unplanned visit's optional products (at most 5).</summary>
     public List<PlannedVisitProductRequest>? Products { get; set; }
+
+    /// <summary>WP-VW-W4-FIX-g (§NE 1, additive, last) — <c>full</c> (default) | <c>light</c>: a quick unplanned visit.</summary>
+    public string? VisitDepth { get; set; }
 }
 
 /// <summary>WP-VW-W4-FIX-e — one product of a visit's product list: the MDM Global Product id and its role

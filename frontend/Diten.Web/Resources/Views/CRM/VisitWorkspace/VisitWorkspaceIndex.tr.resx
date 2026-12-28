@@ -372,4 +372,9 @@
   <data name="UnpProductsLabel" xml:space="preserve"><value>Ürünler (isteğe bağlı)</value></data>
   <data name="EditProducts" xml:space="preserve"><value>Ürünleri düzenle</value></data>
   <data name="XpEditTitle" xml:space="preserve"><value>Ziyaretin ürünleri</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>Kısa ziyaret</value></data>
+  <data name="UnpLightVisit" xml:space="preserve"><value>Kısa ziyaret</value></data>
+  <data name="UnpLightHint" xml:space="preserve"><value>Sunum zorunlu değil; kısa rapor doldurulur.</value></data>
+  <data name="Err_planned_visit_depth_invalid" xml:space="preserve"><value>Ziyaret türü tanınmadı; sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="Err_planned_visit_depth_unplanned_only" xml:space="preserve"><value>Kısa ziyaret yalnız plan dışı ziyarette seçilebilir.</value></data>
 </root>

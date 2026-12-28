@@ -9,6 +9,7 @@
    a reason = POST amend).
    quantity / quantity-readonly (W4-FIX-f): three stock rows (24, 0, not given) → the number boxes; -5 and an unreadable text
    are refused beside the box, 7 is kept; the summary counts the given ones; read-only the boxes are disabled.
+   light (WP-VW-W4-FIX-g): a short visit — General, Stock and shelf (no row until the rep adds one), Safety, Summary.
    W4-FIX-c (G-6) — the options come in the REAL pre-fill contract (CRM VisitReportOptionDto: the BRD value's English label
    + its attributes as labels: { label_tr, label_fr, … }); G-7 the header's pharmacy (the target proxy); G-10 the doctor
    results with specialty / institution / city. */
@@ -63,6 +64,7 @@ if (qty) {
     stock: [{ gskuId: 'G1', levelCode: 'in_stock', quantity: 24 }, { gskuId: 'G2', levelCode: 'out', quantity: 0 }, { gskuId: 'G3', levelCode: 'low', quantity: null }],
     sales: ['G1', 'G2', 'G3'].map(id => ({ gskuId: id, trendCode: 'up', boxesPerMonth: null })) });
 }
+if (mode === 'light') { prefill.visitDepth = 'light'; el('ph-chip-light').classList.add('d-none'); }
 const gskus = [{ id: 'G1', code: 'URO-30', productId: 'P1', productName: 'Ürofleks', pack: '30 TAB' }, { id: 'G9', code: 'OTHER-1', productId: 'P9', productName: 'Başka', pack: '' }];
 const calls = [];
 global.fetch = (url, o) => {
@@ -133,6 +135,35 @@ const writes = () => calls.filter(c => c.method !== 'GET');
       out.valueAfterInput = type('G1', '99').value;
       out.writes = writes().length;
     }
+  } else if (mode === 'light') { // WP-VW-W4-FIX-g
+    out.badgeShown = !el('ph-chip-light').classList.contains('d-none');
+    out.steps = [...el('ph-steps').innerHTML.matchAll(/data-step="([a-z]+)"/g)].map(m => m[1]);
+    await page().goStep('market'); await tick();
+    out.stepAfterMarket = st.step; // not a step of the short report
+    tap({ 'data-act': 'met', 'data-val': 'pharmacist' });
+    el('ph-next').l.click(); await tick(); await tick();
+    out.second = st.step;
+    out.stockHtml = el('ph-stock').innerHTML;
+    out.stepLabel = el('ph-step-label').textContent;
+    el('ph-next').l.click(); await tick(); await tick();
+    out.third = st.step;
+    tap({ 'data-act': 'ae', 'data-val': 'no' });
+    el('ph-next').l.click(); await tick(); await tick();
+    out.fourth = st.step;
+    out.nextHidden = el('ph-next').classList.contains('d-none');
+    out.summaryHtml = el('ph-summary').innerHTML;
+    out.readyChip = el('ph-chip-valid').innerHTML;
+    // an entered row needs its level
+    await page().goStep('stock'); await tick();
+    tap({ 'data-act': 'gsku-add', 'data-id': 'G1' });
+    out.rowsAfterAdd = { stock: st.body.pharmacy.stock.map(r => r.gskuId), sales: st.body.pharmacy.sales.map(r => r.gskuId) };
+    await page().submit(); await tick();
+    out.postsWithoutLevel = writes().filter(c => c.url === '/api/submit').length;
+    await page().goStep('stock'); await tick();
+    tap({ 'data-act': 'stock', 'data-val': 'low', 'data-gsku': 'G1' });
+    await page().submit(); await tick(); await tick();
+    out.submitBody = (calls.find(c => c.url === '/api/submit') || {}).body || null;
+    out.competitorCalls = calls.filter(c => c.url.indexOf('/api/lookups/competitors') === 0).length;
   } else if (mode === 'submit') {
     // the photo: a gif is refused before any call; a jpeg is posted multipart, its id kept and the draft saved
     const before = calls.length;

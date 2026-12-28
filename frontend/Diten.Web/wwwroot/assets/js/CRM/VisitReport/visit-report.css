@@ -199,3 +199,6 @@
 /* WP-VW-W4-FIX-e — the searchable "+ unplanned product presented" */
 .vr-add-product { display: grid; gap: 6px; margin-top: 12px; }
 .vr-add-results { max-height: 260px; overflow: auto; }
+/* WP-VW-W4-FIX-g — the short report's product rows: the name, then "was it presented?" (wraps on a phone) */
+.vr-presented { margin-block-start: 10px; }
+.vr-presented .vr-grow { min-width: min(100%, 180px); }

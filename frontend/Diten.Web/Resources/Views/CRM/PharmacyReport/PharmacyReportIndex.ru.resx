@@ -148,4 +148,6 @@
   <data name="Err_permission_denied" xml:space="preserve"><value>У вас нет прав на это действие.</value></data>
   <data name="Err_unavailable" xml:space="preserve"><value>Сервер недоступен; ваши ответы сохранены на этом экране.</value></data>
   <data name="Err_generic" xml:space="preserve"><value>Не удалось выполнить операцию.</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>Короткий визит</value></data>
+  <data name="LightStockHint" xml:space="preserve"><value>Необязательно: если добавляете продукт, выберите и уровень его запаса.</value></data>
 </root>

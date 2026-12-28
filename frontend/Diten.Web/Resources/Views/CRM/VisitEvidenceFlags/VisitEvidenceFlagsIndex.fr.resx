@@ -64,7 +64,7 @@
   <data name="Flag_location_missing" xml:space="preserve"><value>Position non obtenue</value></data>
   <data name="Flag_location_inaccurate" xml:space="preserve"><value>Précision de position faible</value></data>
   <data name="Flag_account_location_unknown" xml:space="preserve"><value>Aucune position d'établissement</value></data>
-  <data name="Flag_short_visit" xml:space="preserve"><value>Visite courte</value></data>
+  <data name="Flag_short_visit" xml:space="preserve"><value>Durée courte</value></data>
   <data name="Flag_started_with_exception" xml:space="preserve"><value>Commencée avec une dérogation</value></data>
   <data name="Flag_qr_not_issued" xml:space="preserve"><value>L'établissement n'a pas de code QR</value></data>
   <data name="Flag_qr_invalid" xml:space="preserve"><value>QR non valide</value></data>

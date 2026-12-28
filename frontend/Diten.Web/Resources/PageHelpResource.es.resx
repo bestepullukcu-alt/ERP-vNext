@@ -2096,7 +2096,7 @@
     <value>Gestionar la excepción</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Purpose" xml:space="preserve">
-    <value>Revise las señales de evidencia de las visitas iniciadas: ubicación lejana o ausente, visita corta, código QR no escaneado o no válido, inicio con excepción. Una señal es un indicio que revisar; por sí sola no significa que se haya incumplido una regla.</value>
+    <value>Revise las señales de evidencia de las visitas iniciadas: ubicación lejana o ausente, duración corta, código QR no escaneado o no válido, inicio con excepción. Una señal es un indicio que revisar; por sí sola no significa que se haya incumplido una regla.</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Audience" xml:space="preserve">
     <value>Gerentes de zona y equipo de operaciones comerciales</value>
@@ -2351,16 +2351,16 @@
     <value>Iniciar la visita</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4" xml:space="preserve">
-    <value>Después de la visita, haga clic en «Enviar el informe». Tiene 48 horas para el informe; después el registro se bloquea.</value>
+    <value>Después de la visita, haga clic en «Enviar el informe». Tiene 48 horas para el informe; después el registro se bloquea. Para una visita que no se realizó, elija «No realizada» o «Reprogramar» e indique el motivo.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4Title" xml:space="preserve">
-    <value>Informar</value>
+    <value>Informe o cierre</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5" xml:space="preserve">
-    <value>Para una visita que no se realizó, elija «No realizada» o «Reprogramar» e indique el motivo. Puede añadir una visita no planificada para hoy con «Visita no planificada».</value>
+    <value>Añada una visita para hoy con «Visita no planificada». Para un paso breve deje marcada «Visita corta»: la presentación no es obligatoria y basta un informe corto. La visita corta no cuenta para el objetivo de frecuencia; actualiza la fecha de la última visita. Desmárquela para la presentación y el informe completos.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5Title" xml:space="preserve">
-    <value>Cerrar lo que no ocurrió</value>
+    <value>Visitas no planificadas y cortas</value>
   </data>
   <data name="Help.PREORDERS.Purpose" xml:space="preserve">
     <value>Lista los prepedidos de farmacia que puede ver —los suyos, los de su equipo y los pendientes de su aprobación— con su estado y la respuesta del distribuidor.</value>

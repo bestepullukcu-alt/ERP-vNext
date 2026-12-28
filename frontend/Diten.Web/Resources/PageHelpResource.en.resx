@@ -2096,7 +2096,7 @@
     <value>Manage the exception</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Purpose" xml:space="preserve">
-    <value>Review the evidence flags of started visits: a far or missing location, a short visit, a QR code not scanned or invalid, a start under an exception. A flag is a hint to look into; on its own it does not mean a rule was broken.</value>
+    <value>Review the evidence flags of started visits: a far or missing location, a short duration, a QR code not scanned or invalid, a start under an exception. A flag is a hint to look into; on its own it does not mean a rule was broken.</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Audience" xml:space="preserve">
     <value>Area managers and the sales operations team</value>
@@ -2351,16 +2351,16 @@
     <value>Start the visit</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4" xml:space="preserve">
-    <value>After the visit, click “Send the report”. You have 48 hours for the report; after that the record is locked.</value>
+    <value>After the visit, click “Send the report”. You have 48 hours for the report; after that the record is locked. For a visit that did not take place, choose “Not done” or “Reschedule” and give the reason.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4Title" xml:space="preserve">
-    <value>Report</value>
+    <value>Report or close</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5" xml:space="preserve">
-    <value>For a visit that did not take place, choose “Not done” or “Reschedule” and give the reason. You can add an unplanned visit for today with “Unplanned visit”.</value>
+    <value>Add a visit for today with “Unplanned visit”. For a brief call keep “Short visit” on: no presentation is required and a short report is enough. A short visit does not count toward the frequency target; it updates the last visit date. Switch it off for the full presentation and report.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5Title" xml:space="preserve">
-    <value>Close what did not happen</value>
+    <value>Unplanned and short visits</value>
   </data>
   <data name="Help.PREORDERS.Purpose" xml:space="preserve">
     <value>Lists the pharmacy pre-orders you may see — your own, your team's and those waiting for your approval — with their status and the depot's answer.</value>

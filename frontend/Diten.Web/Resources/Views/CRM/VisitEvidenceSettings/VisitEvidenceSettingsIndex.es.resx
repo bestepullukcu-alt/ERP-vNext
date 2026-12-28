@@ -60,7 +60,7 @@
   <data name="XNewTitle" xml:space="preserve"><value>Nueva excepción temporal</value></data>
   <data name="XRep" xml:space="preserve"><value>Representante</value></data>
   <data name="XRules" xml:space="preserve"><value>Reglas a flexibilizar</value></data>
-  <data name="XRulesHint" xml:space="preserve"><value>Los umbrales (distancia, precisión, visita corta) no se pueden cambiar con una excepción.</value></data>
+  <data name="XRulesHint" xml:space="preserve"><value>Los umbrales (distancia, precisión, duración corta) no se pueden cambiar con una excepción.</value></data>
   <data name="XFrom" xml:space="preserve"><value>Inicio</value></data>
   <data name="XTo" xml:space="preserve"><value>Fin</value></data>
   <data name="XReason" xml:space="preserve"><value>Motivo</value></data>
@@ -75,7 +75,7 @@
   <data name="F_photoMode" xml:space="preserve"><value>Foto</value></data>
   <data name="F_doctorConfirmation" xml:space="preserve"><value>Aprobación del médico (firma)</value></data>
   <data name="F_durationConsistency" xml:space="preserve"><value>Coherencia de duración</value></data>
-  <data name="F_shortVisitSeconds" xml:space="preserve"><value>Umbral de visita corta</value></data>
+  <data name="F_shortVisitSeconds" xml:space="preserve"><value>Umbral de duración corta</value></data>
   <data name="D_locationMode_required" xml:space="preserve"><value>Obligatorio: el representante no puede iniciar la visita si no está cerca de la institución.</value></data>
   <data name="D_locationMode_info" xml:space="preserve"><value>Información: la ubicación se registra; la visita siempre se puede iniciar.</value></data>
   <data name="D_accountWithoutLocation" xml:space="preserve"><value>Cuando el registro de la institución no tiene coordenadas</value></data>
@@ -89,7 +89,7 @@
   <data name="Opt_accountWithoutLocation_block" xml:space="preserve"><value>Bloquear</value></data>
   <data name="R_radiusMeters" xml:space="preserve"><value>50–5000 m · predeterminado del inquilino 300</value></data>
   <data name="R_maxAccuracyMeters" xml:space="preserve"><value>10–1000 m · predeterminado del inquilino 150</value></data>
-  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 s · una visita más corta se marca.</value></data>
+  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 s · se marca la visita que dura menos.</value></data>
   <data name="G_location" xml:space="preserve"><value>Ubicación</value></data>
   <data name="G_photo" xml:space="preserve"><value>Foto</value></data>
   <data name="G_approval" xml:space="preserve"><value>Aprobación y duración</value></data>
@@ -112,7 +112,7 @@
   <data name="PvAccuracy" xml:space="preserve"><value>Una ubicación con precisión peor que {0} m se considera no válida.</value></data>
   <data name="PvNoLocationFlag" xml:space="preserve"><value>En una institución sin coordenadas la visita se inicia y se marca.</value></data>
   <data name="PvNoLocationBlock" xml:space="preserve"><value>En una institución sin coordenadas la visita no se puede iniciar.</value></data>
-  <data name="PvShort" xml:space="preserve"><value>Las visitas de menos de {0} s se marcan.</value></data>
+  <data name="PvShort" xml:space="preserve"><value>Se marcan las visitas que duran menos de {0} s.</value></data>
   <data name="Reps" xml:space="preserve"><value>{0} representantes</value></data>
   <data name="AllFields" xml:space="preserve"><value>Todos los campos completos</value></data>
   <data name="DefaultPolicy" xml:space="preserve"><value>Valores predeterminados · aún no guardados</value></data>

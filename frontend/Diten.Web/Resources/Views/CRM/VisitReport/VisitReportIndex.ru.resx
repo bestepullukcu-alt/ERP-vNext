@@ -289,4 +289,13 @@
   <data name="ExtraTag" xml:space="preserve"><value>доп. продукт</value></data>
   <data name="AddUnplannedSearch" xml:space="preserve"><value>Поиск продукта (не менее 2 букв)</value></data>
   <data name="AddUnplannedNoMatch" xml:space="preserve"><value>Подходящих продуктов нет.</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>Короткий визит</value></data>
+  <data name="StepProducts" xml:space="preserve"><value>Продукты</value></data>
+  <data name="PresentedQuestion" xml:space="preserve"><value>Был ли представлен?</value></data>
+  <data name="PresentedYes" xml:space="preserve"><value>Представлен</value></data>
+  <data name="PresentedNo" xml:space="preserve"><value>Не представлен</value></data>
+  <data name="LightProductsHint" xml:space="preserve"><value>Для каждого продукта отметьте только, был ли он представлен.</value></data>
+  <data name="LightNoProducts" xml:space="preserve"><value>В этом визите нет продуктов; добавьте продукт, если вы его представили.</value></data>
+  <data name="LightProductAdded" xml:space="preserve"><value>{0} добавлен как представленный продукт.</value></data>
+  <data name="Field_presented" xml:space="preserve"><value>был ли представлен</value></data>
 </root>

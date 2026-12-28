@@ -1311,7 +1311,7 @@ public sealed class VisitPlanningEngine
             : visit.TargetId;
 
     /// <summary>WP-VP-3A — the rep's visits inside the period (not cancelled / archived) that have a COMPLETED report.
-    /// One bulk report read.</summary>
+    /// One bulk report read. WP-VW-W4-FIX-g (K-g8): a quick visit does not count toward the frequency.</summary>
     private async Task<IReadOnlyList<PlannedVisitEntity>> CompletedInPeriodAsync(
         Guid tenantId, PlanningSession session, IReadOnlyList<PlannedVisitEntity> allPlans, DateOnly periodStart,
         DateOnly periodEnd, CancellationToken cancellationToken)
@@ -1324,7 +1324,8 @@ public sealed class VisitPlanningEngine
         var mine = allPlans
             .Where(p => string.Equals(p.Resource.ResourceId, session.ResourceId, StringComparison.OrdinalIgnoreCase)
                         && p.PlannedDate >= periodStart && p.PlannedDate <= periodEnd
-                        && !p.IsCancelled() && !p.IsArchived())
+                        && !p.IsCancelled() && !p.IsArchived()
+                        && PlannedVisitDepths.CountsTowardFrequency(p))
             .ToList();
         if (mine.Count == 0)
         {

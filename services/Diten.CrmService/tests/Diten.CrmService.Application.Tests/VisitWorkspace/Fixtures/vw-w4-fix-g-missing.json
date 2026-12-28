@@ -1,0 +1,32 @@
+{
+  "about": "WP-VW-W4-FIX-g (AC-12) - ONE fixture for the completeness of the short report: the CRM test (VwW4FixGShortReportTests, VisitReportV2Rules.Missing) and the Web test (VwW4FixGWebTests, report-core.js / report-pharmacy-core.js missing) read this file. missing = section|productId or gskuId|field.",
+  "cases": [
+    { "name": "short doctor report, nothing answered", "kind": "doctor", "light": true, "planned": ["a0000000-0000-0000-0000-00000000000a"], "due": ["a0000000-0000-0000-0000-00000000000a"], "totalDue": true, "competitorsListed": ["a0000000-0000-0000-0000-00000000000a"],
+      "body": { "general": {}, "productSections": [{ "productId": "a0000000-0000-0000-0000-00000000000a" }], "doctor": {}, "safety": {}, "followUp": {} },
+      "missing": ["general||metContactId", "general||visitKindCode", "product|a0000000-0000-0000-0000-00000000000a|presented", "safety||adverseEvent", "safety||offLabelRequest"] },
+    { "name": "short doctor report, complete: one product presented, one not", "kind": "doctor", "light": true, "planned": ["a0000000-0000-0000-0000-00000000000a", "b0000000-0000-0000-0000-00000000000b"], "due": ["a0000000-0000-0000-0000-00000000000a"], "totalDue": true, "competitorsListed": ["a0000000-0000-0000-0000-00000000000a"],
+      "body": { "general": { "visitKindCode": "in_person", "metContactId": "c0000000-0000-0000-0000-00000000000c" }, "productSections": [{ "productId": "a0000000-0000-0000-0000-00000000000a", "presented": true }, { "productId": "b0000000-0000-0000-0000-00000000000b", "presented": false }], "doctor": {}, "safety": { "adverseEvent": false, "offLabelRequest": false }, "followUp": {} },
+      "missing": [] },
+    { "name": "short doctor report without products, complete", "kind": "doctor", "light": true, "planned": [], "due": [], "totalDue": true, "competitorsListed": [],
+      "body": { "general": { "visitKindCode": "remote", "metContactId": "c0000000-0000-0000-0000-00000000000c" }, "productSections": [], "doctor": {}, "safety": { "adverseEvent": false, "offLabelRequest": true }, "followUp": {} },
+      "missing": [] },
+    { "name": "short doctor report, a visit product has no section and an adverse event has no note", "kind": "doctor", "light": true, "planned": ["a0000000-0000-0000-0000-00000000000a", "b0000000-0000-0000-0000-00000000000b"], "due": [], "totalDue": false, "competitorsListed": [],
+      "body": { "general": { "visitKindCode": "in_person", "metContactId": "c0000000-0000-0000-0000-00000000000c" }, "productSections": [{ "productId": "a0000000-0000-0000-0000-00000000000a", "presented": false }], "doctor": {}, "safety": { "adverseEvent": true, "offLabelRequest": false }, "followUp": {} },
+      "missing": ["product|b0000000-0000-0000-0000-00000000000b|section", "safety||adverseEventNote"] },
+    { "name": "full doctor report with the short answers only: unchanged", "kind": "doctor", "light": false, "planned": ["a0000000-0000-0000-0000-00000000000a"], "due": ["a0000000-0000-0000-0000-00000000000a"], "totalDue": true, "competitorsListed": ["a0000000-0000-0000-0000-00000000000a"],
+      "body": { "general": { "visitKindCode": "in_person", "metContactId": "c0000000-0000-0000-0000-00000000000c" }, "productSections": [{ "productId": "a0000000-0000-0000-0000-00000000000a", "presented": true }], "doctor": {}, "safety": { "adverseEvent": false, "offLabelRequest": false }, "followUp": {} },
+      "missing": ["doctor||totalMonthlyPatients", "product|a0000000-0000-0000-0000-00000000000a|adoptionStageCode", "product|a0000000-0000-0000-0000-00000000000a|commitmentCode", "product|a0000000-0000-0000-0000-00000000000a|competitors", "product|a0000000-0000-0000-0000-00000000000a|interestCode", "product|a0000000-0000-0000-0000-00000000000a|minutes", "product|a0000000-0000-0000-0000-00000000000a|nextMessage", "product|a0000000-0000-0000-0000-00000000000a|objections", "product|a0000000-0000-0000-0000-00000000000a|potential", "product|a0000000-0000-0000-0000-00000000000a|requests", "product|a0000000-0000-0000-0000-00000000000a|sample", "product|a0000000-0000-0000-0000-00000000000a|shareBucketCode", "product|a0000000-0000-0000-0000-00000000000a|visitSuccessCode"] },
+    { "name": "short pharmacy report, nothing answered", "kind": "pharmacy", "light": true, "pharmacyCompetitorsListed": true,
+      "body": { "general": {}, "pharmacy": { "stock": [], "sales": [], "competitors": [], "noCompetitor": false }, "safety": {}, "followUp": {} },
+      "missing": ["general||metRoleCode", "general||visitKindCode", "safety||adverseEvent"] },
+    { "name": "short pharmacy report, complete with no row", "kind": "pharmacy", "light": true, "pharmacyCompetitorsListed": true,
+      "body": { "general": { "visitKindCode": "in_person", "metRoleCode": "pharmacist" }, "pharmacy": { "stock": [], "sales": [], "competitors": [], "noCompetitor": false }, "safety": { "adverseEvent": false }, "followUp": {} },
+      "missing": [] },
+    { "name": "short pharmacy report, a row that is entered needs its answer", "kind": "pharmacy", "light": true, "pharmacyCompetitorsListed": true,
+      "body": { "general": { "visitKindCode": "in_person", "metRoleCode": "pharmacist" }, "pharmacy": { "stock": [{ "gskuId": "f0000000-0000-0000-0000-0000000000f1", "levelCode": null }], "sales": [{ "gskuId": "f0000000-0000-0000-0000-0000000000f2", "trendCode": null }], "competitors": [], "noCompetitor": false }, "safety": { "adverseEvent": false }, "followUp": {} },
+      "missing": ["pharmacy|f0000000-0000-0000-0000-0000000000f1|stock.levelCode", "pharmacy|f0000000-0000-0000-0000-0000000000f2|sales.trendCode"] },
+    { "name": "full pharmacy report without the competitor answer: unchanged", "kind": "pharmacy", "light": false, "pharmacyCompetitorsListed": true,
+      "body": { "general": { "visitKindCode": "in_person", "metRoleCode": "pharmacist" }, "pharmacy": { "stock": [], "sales": [], "competitors": [], "noCompetitor": false }, "safety": { "adverseEvent": false }, "followUp": {} },
+      "missing": ["pharmacy||competitors"] }
+  ]
+}

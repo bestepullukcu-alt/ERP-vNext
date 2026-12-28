@@ -74,7 +74,9 @@ public sealed record WorkspaceVisitDto(
     Guid? ExecutionId = null,
     string? ExecutionStatus = null,
     DateTimeOffset? StartedAt = null,
-    DateTimeOffset? FinishedAt = null);
+    DateTimeOffset? FinishedAt = null,
+    // WP-VW-W4-FIX-g (additive, last) — full | light (a quick unplanned visit); a draft week's visit is full.
+    string VisitDepth = Diten.CrmService.Domain.Entities.PlannedVisitDepths.Full);
 
 /// <summary>One Monday-week of the window: its plan state and load.</summary>
 public sealed record WorkspaceWeekDto(

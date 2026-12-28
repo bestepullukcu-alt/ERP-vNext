@@ -41,7 +41,9 @@ public sealed record VisitReportV2PrefillDto(
     IReadOnlyList<ProductIndicationProfilesDto> IndicationRows,
     IReadOnlyList<VisitReportV2CompetitorOptionsDto> Competitors,
     bool CompetitorsUnavailable,
-    IReadOnlyDictionary<string, IReadOnlyList<VisitReportOptionDto>> OptionSets);
+    IReadOnlyDictionary<string, IReadOnlyList<VisitReportOptionDto>> OptionSets,
+    // WP-VW-W4-FIX-g (additive, last) — full | light: light draws the short report.
+    string VisitDepth = PlannedVisitDepths.Full);
 
 /// <summary>A draft / submit answer: on a refused submit (400 <c>report_incomplete</c>) <see cref="Missing"/> lists what
 /// is not given; <see cref="Warnings"/> are the side effects that could not run (the report itself is saved).</summary>
@@ -243,7 +245,8 @@ public sealed class VisitReportV2Service
             execution?.Signature is { Confirmed: true, Context: VisitSignatureContexts.Sample },
             body, previous, profile, potentials, indications, competitorOptions,
             competitorOptions.Count > 0 && competitorOptions.All(c => !c.Available),
-            await OptionSetsAsync(kind, ct));
+            await OptionSetsAsync(kind, ct),
+            PlannedVisitDepths.Of(plan));
     }
 
     /// <summary>The doctor's last finalised v2 report by this rep before this visit (own history; never another rep's).</summary>
@@ -338,7 +341,8 @@ public sealed class VisitReportV2Service
 
         var pharmacyListed = pharmacyProduct is { } probe
                              && (await _competitors.LookupAsync(probe, null, market, null, ct)).Available;
-        return new VisitReportV2CheckContext(kind, planned, due, totalDue, listed, pharmacyListed, withIndications, pharmacyProduct, pharmacyUnavailable);
+        return new VisitReportV2CheckContext(kind, planned, due, totalDue, listed, pharmacyListed, withIndications, pharmacyProduct, pharmacyUnavailable,
+            PlannedVisitDepths.IsLight(plan));
     }
 
     /// <summary>Every code of the body is an active value of its BRD set (submit / amend). Null = all valid.</summary>

@@ -4,6 +4,10 @@
      emptyDraft  - the same, but the visit is a draft-week visit: no "+ add product"
      add         - a running visit with one plan product: "+ add product" -> PUT extra-products -> the re-read; the timers,
                    marks and notes stay, the rep moves to the new (extra) product, the capture carries both products
+     light       - WP-VW-W4-FIX-g: a short visit with one product: the short mode (no slide, preview, navigation, strip, Marks),
+                   an empty capture, then "open the presentation" -> today's page and today's capture
+     lightFinish - the short visit finished without the presentation: an empty finish body, today's summary
+     lightResumed- a short visit whose execution already carries presented seconds: the page goes on with the presentation
    Prints one JSON object. The shared picker (extra-products.js) is a stub here: its DOM is not under test, the page flow is. */
 const dir = process.argv[2];
 const scenario = process.argv[3] || 'empty';
@@ -42,18 +46,20 @@ const slideA = { index: 0, productId: A, productCode: 'TUTU', productName: 'Tutu
   subtitle: null, bullets: [], references: [], asset: { kind: 'none', url: null }, presentation: { targetSeconds: 60 }, objections: [], kind: 'content', source: 'play' };
 const slideB = { index: 1, productId: B, productCode: 'ALM', productName: 'Almiba', role: 'non-promo', stepId: '00000000-0000-0000-0000-000000000000', contentId: '00000000-0000-0000-0000-000000000000',
   title: 'Almiba', subtitle: null, bullets: [], references: [], asset: { kind: 'none', url: null }, presentation: {}, objections: [], kind: 'product', noContentReason: 'no_approved_content', source: 'rep-extra' };
+const lightVisit = scenario.indexOf('light') === 0; // WP-VW-W4-FIX-g
+const timed = scenario === 'add' || scenario === 'lightResumed';
 let added = false; // after the PUT the read carries the extra product at the end
-const presentation = () => ({ plannedVisitId: 'pv1', slides: scenario === 'add' ? (added ? [slideA, slideB] : [slideA]) : [], objectionCategories: [], warnings: [] });
+const presentation = () => ({ plannedVisitId: 'pv1', visitDepth: lightVisit ? 'light' : 'full', slides: lightVisit ? [slideA] : scenario === 'add' ? (added ? [slideA, slideB] : [slideA]) : [], objectionCategories: [], warnings: [] });
 const itemA = { productId: A, productCode: 'TUTU', productName: 'Tutukon', role: 'promo', source: 'play', order: 0 };
 const itemB = { productId: B, productCode: 'ALM', productName: 'Almiba', role: 'non-promo', source: 'rep-extra', order: 1 };
 const visit = () => ({
   plannedVisitId: 'pv1', targetDisplayName: 'Dr. Ayşe Kaya', accountDisplayName: '', source: scenario === 'add' ? 'approved' : 'unplanned',
   planStatus: scenario === 'emptyDraft' ? 'draft' : 'confirmed', isDraft: scenario === 'emptyDraft', isCancelled: false, isArchived: false, version: added ? 4 : 3,
-  workStatus: 'in_progress', contentItems: scenario === 'add' ? (added ? [itemA, itemB] : [itemA]) : []
+  workStatus: 'in_progress', contentItems: lightVisit ? [Object.assign({}, itemA, { source: 'rep-extra' })] : scenario === 'add' ? (added ? [itemA, itemB] : [itemA]) : []
 });
 const started = {
   id: 'ex1', plannedVisitId: 'pv1', status: 'started', kind: 'in_person', startedAt: '2026-10-15T09:00:00Z',
-  productTimings: scenario === 'add' ? [{ productId: A, seconds: 40 }] : [], slideTimings: scenario === 'add' ? [{ productId: A, stepId: 's1', seconds: 40 }] : [],
+  productTimings: timed ? [{ productId: A, seconds: 40 }] : [], slideTimings: timed ? [{ productId: A, stepId: 's1', seconds: 40 }] : [],
   marks: scenario === 'add' ? [{ productId: A, interest: 'interested', flags: ['question'], objectionCategory: null }] : [],
   note: 'Ziyaret notu', personalNotes: scenario === 'add' ? [{ productId: A, text: 'kendi notum' }] : [], coVisitors: [], signature: { present: false }, flags: []
 };
@@ -68,6 +74,7 @@ global.fetch = (url, o) => {
   else if (url === '/api/execution/contract') data = { policy: {} };
   else if (url === '/api/visits/pv1') data = visit();
   else if (url.endsWith('/capture')) data = started;
+  else if (url.endsWith('/finish')) data = Object.assign({}, started, { status: 'finished', finishedAt: '2026-10-15T09:05:00Z', durationSeconds: 300 });
   else if (url === '/CRM/VisitWorkspace/api/planned-visits/pv1/extra-products' && method === 'PUT') { added = true; data = { plannedVisitId: 'pv1', version: 4, contentItems: [itemA, itemB] }; }
   return Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve(JSON.stringify({ data })) });
 };
@@ -89,6 +96,7 @@ global.window.VisitPresentationCore = require(dir + '/VisitPresentation/presenta
 global.window.VisitPresentationL10n = {
   NoSlides: 'Bu ziyarette sunulacak onaylı içerik yok.', TabNotes: 'Notlar', TabMarks: 'İşaretler', TabNote: 'Not al', FinishVisit: 'Ziyareti bitir',
   PrevSlide: 'Geri', NextSlide: 'İleri', SkipProduct: 'Ürün atla', AddProduct: 'Ürün ekle', AddProductTitle: 'Ziyarete ürün ekle', AddProductSave: 'Ekle',
+  LightVisitText: 'Kısa ziyaret — sunum zorunlu değil.', OpenPresentation: 'Sunumu aç', SummaryTitle: 'Ziyaret bitti', EnterReport: 'Rapor gir',
   CancelButton: 'Vazgeç', XpExtra: 'ekstra', TotalLabel: 'Toplam {0}', RolePromo: 'Tanıtım', RoleReminder: 'Hatırlatma', LiveChip: 'Devam ediyor · {0}'
 };
 require(dir + '/VisitPresentation/visit-presentation.js');
@@ -108,6 +116,36 @@ const puts = suffix => calls.filter(c => c.method === 'PUT' && c.url.endsWith(su
     await settle();
     const cap = puts('/capture').pop();
     out.captureBody = cap ? JSON.parse(cap.body) : null;
+    process.stdout.write(JSON.stringify(out));
+    return;
+  }
+  if (lightVisit) {
+    const note = text => listeners.root.input({ target: { value: text, getAttribute: k => (k === 'data-field' ? 'note' : null) } });
+    out.shortClass = root.classList.contains('vp-short');
+    intervalFn(); intervalFn(); // two visible seconds: nothing is presented, nothing is counted
+    note('Uğradım');
+    flush();
+    await settle();
+    out.captureBody = JSON.parse(puts('/capture').pop().body);
+    if (scenario === 'lightFinish') {
+      click('finish');
+      click('confirm-yes');
+      await settle();
+      const fin = calls.filter(c => c.method === 'POST' && c.url.endsWith('/finish'))[0];
+      out.finishBody = fin ? JSON.parse(fin.body) : null;
+      out.summary = el('vp-summary').innerHTML;
+      out.shortClassAfter = root.classList.contains('vp-short');
+    } else if (scenario === 'light') {
+      click('open-presentation');
+      out.repOpened = el('vp-rep').innerHTML;
+      out.slideOpened = el('vp-slide').innerHTML;
+      out.shortClassAfter = root.classList.contains('vp-short');
+      intervalFn(); intervalFn(); intervalFn();
+      note('Uğradım, sundum');
+      flush();
+      await settle();
+      out.captureOpened = JSON.parse(puts('/capture').pop().body);
+    }
     process.stdout.write(JSON.stringify(out));
     return;
   }

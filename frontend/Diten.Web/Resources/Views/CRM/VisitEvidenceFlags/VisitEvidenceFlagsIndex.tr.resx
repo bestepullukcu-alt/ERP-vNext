@@ -64,7 +64,7 @@
   <data name="Flag_location_missing" xml:space="preserve"><value>Konum alınamadı</value></data>
   <data name="Flag_location_inaccurate" xml:space="preserve"><value>Konum hassasiyeti düşük</value></data>
   <data name="Flag_account_location_unknown" xml:space="preserve"><value>Kurum konumu yok</value></data>
-  <data name="Flag_short_visit" xml:space="preserve"><value>Kısa ziyaret</value></data>
+  <data name="Flag_short_visit" xml:space="preserve"><value>Kısa süre</value></data>
   <data name="Flag_started_with_exception" xml:space="preserve"><value>İstisna ile başladı</value></data>
   <data name="Flag_qr_not_issued" xml:space="preserve"><value>Kurumun QR kodu yok</value></data>
   <data name="Flag_qr_invalid" xml:space="preserve"><value>Geçersiz QR</value></data>

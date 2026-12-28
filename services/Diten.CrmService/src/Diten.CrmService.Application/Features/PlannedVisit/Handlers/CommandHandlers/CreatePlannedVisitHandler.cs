@@ -112,6 +112,20 @@ public sealed class CreatePlannedVisitHandler : IRequestHandler<CreatePlannedVis
             return Fail(productFailure);
         }
 
+        // WP-VW-W4-FIX-g (§NE 1, K-g2) — the depth: full | light, and light only on an unplanned visit.
+        var depth = string.IsNullOrWhiteSpace(request.VisitDepth) ? null : PlannedVisitDepths.Normalize(request.VisitDepth);
+        if (depth is not null && !PlannedVisitDepths.IsKnown(depth))
+        {
+            return Fail(new PlannedVisitValidation.Failure(
+                "VisitDepth is full or light.", PlannedVisitErrorCodes.DepthInvalid));
+        }
+
+        if (string.Equals(depth, PlannedVisitDepths.Light, StringComparison.Ordinal) && !request.Unplanned)
+        {
+            return Fail(new PlannedVisitValidation.Failure(
+                "Only an unplanned visit can be a light one.", PlannedVisitErrorCodes.DepthUnplannedOnly));
+        }
+
         // Source: FU01 writes only `manual` (V20); a reserved value is refused.
         var source = string.IsNullOrWhiteSpace(request.Source) ? PlannedVisitSource.Manual : request.Source!.Trim().ToLowerInvariant();
         if (!string.Equals(source, PlannedVisitSource.Manual, StringComparison.Ordinal))
@@ -219,6 +233,7 @@ public sealed class CreatePlannedVisitHandler : IRequestHandler<CreatePlannedVis
             CampaignId = derived.CampaignId,
             PlanStatus = status,
             Source = request.Unplanned ? PlannedVisitSource.Unplanned : source,
+            VisitDepth = depth,
             Content = journeyResult.ContentRef,
             Selection = PlannedVisitProvenance.Selection(derived, actor, now),
             Slot = new PlannedVisitScheduleSlot(), // motor-filled, born empty (D12/V26)
