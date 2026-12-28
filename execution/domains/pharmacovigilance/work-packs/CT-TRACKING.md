@@ -6,6 +6,9 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
+- **Test:** 28 Aralık 12:04 UTC son gözleminde PR #611, uzak HEAD `23268afc7`, **40/40 başarılı; bekleyen/hata 0**. Koşu `52286374821` deneme 2'de gerçek Auth Test, sıfır atlama, sonuç yükleme ve toplu sonuç başarılıdır. Ayrı ajanın terminal kanıtı Root tarafından doğrulandı; tek failed-only tekrar kullanıldı. PR açıklaması güncellendi, incelemeye hazır ve çakışmasız; Beste incelemesi bekleniyor. Bu tur push ve merge yok. İki yeni hazırlık yerel `5f0e894fe` commit'indedir ve PR #611'e dahil değildir. Kapanış: `docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/CI-ATTEMPT2-CLOSEOUT.json`. HIGH paket onayları bekleniyor; DL-5 ve operasyonel kullanım kapalı kalır. Önceki deneme/bekleyen satırları tarihlidir.
+
+
 - **Belge:** PR611 incelemesi beklenirken iki ayrı teknik yazarla DL5 supplier-delta ve yedi sözleşmeli operasyonel kanıt toplama taslağı hazırlandı; geçmişsiz bağımsız inceleme UYGUN/açık0. Root 72 Git kaynak pini kaydı ve27 gelecek bağlantıyı doğrulayıp sonucu benimsedi. Kod0/iki ana belge; yalnız yerel CT kaydı, PR611 içeriği değildir. Kaynak `docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/ROOT-DISPOSITION.json`. DL3/4 kaynak varlığı PVG kabulü değildir; DL5, HIGH ve operasyon kapıları korunur.
 
 - **Test:** PR611 uzak başı23268afc7 korunuyor. Koşu52286374821 ilk deneme38success/iki kırmızı: Auth hosted runner_id0/steps0, macOS ARM64 kapasite edinim hatası; test çalışmadı. Ayrı ajan kanıtını Root workflow ve annotation/job verisiyle doğruladı; aggregate Linuxsuccess/macOSabandoned nedeniyle1. Yalnız başarısız işler bir kez tekrar istendi; deneme2 Auth runner aldı, sonuç kayıt hazırlığında bekleniyor. Başarılı Auth iddiası yok; bu tur push/yeniPR/merge yok. Yeni hazırlıklar yerelde tutulur. Beste'nin23Aralık HIGH ataması onay cümlesi değildir (28Aralık itibarıyla5gün).
