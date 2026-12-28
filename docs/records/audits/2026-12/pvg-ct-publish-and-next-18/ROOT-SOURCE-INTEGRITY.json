@@ -1,0 +1,329 @@
+{
+  "kind": "Root metadata integrity; not full semantic/runtime audit",
+  "results": [
+    {
+      "module": "mod0231",
+      "source": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "manifest_sha256": "8d00e1e5f1ee57f0165f58dd6a6328404d6de2d1e0efde3ab9effc188b706cf8",
+      "source_count": 22,
+      "sources": [
+        {
+          "path": "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+          "git_raw_sha256": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+          "bytes": 55834,
+          "git_blob": "56b18369accf471aee6841c6c457edc0ffb69b53",
+          "logical_lines": 760
+        },
+        {
+          "path": "execution/domains/pharmacovigilance/domain-config.md",
+          "git_raw_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+          "bytes": 51000,
+          "git_blob": "d79d1431cda448137997c61a88072e83953d266e",
+          "logical_lines": 409
+        },
+        {
+          "path": "execution/domains/platform-shared-services/module-packs/MOD-0031-evidence-linking-service.md",
+          "git_raw_sha256": "8028a61c6b136bca41a0b2e6c9b53b1052248f6041a575942a3cd71ac0e5a9e8",
+          "bytes": 7120,
+          "git_blob": "fd56b0e3ea32320d5418676b801047a00fa0be68",
+          "logical_lines": 117
+        },
+        {
+          "path": "execution/domains/platform-shared-services/domain-config.md",
+          "git_raw_sha256": "455c89525469967bc15a739efe0fe3f5a2e2ce6c730fda1e5e8db990b27eccba",
+          "bytes": 6425,
+          "git_blob": "76ddebf50414ccc27982ff850d97c2c6f0c3c50d",
+          "logical_lines": 70
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingGuardContext.cs",
+          "git_raw_sha256": "4ce5c8f27727c5cc87e527d7f41a43cf24da274e2d2cac63c48349e1844dab83",
+          "bytes": 1116,
+          "git_blob": "61b9ba1aa57fb34b335719187f73cc2ed861c6fe",
+          "logical_lines": 23
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidator.cs",
+          "git_raw_sha256": "f7a1620b3884132bd9b91b12abf0db8fa12e6d6835fad2f25671cc6153d830c2",
+          "bytes": 9047,
+          "git_blob": "db36cc62703f74d49447d03ad95a60ddb938b84d",
+          "logical_lines": 179
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingApplicationService.cs",
+          "git_raw_sha256": "db57f5427c00d51c860c5c0b6ec614b41e2e5bdbc4478708e83fe3920d37a358",
+          "bytes": 6724,
+          "git_blob": "3ccebce3d4584afa1d6114224da01872189766d6",
+          "logical_lines": 163
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/Mod0230HandoffReference.cs",
+          "git_raw_sha256": "b8cd96eee16354c38c4d873493ec2cb75126f16c498105f54b62ff891f18a622",
+          "bytes": 304,
+          "git_blob": "7690ce2d1454530c0c7a1c490b4efe320c91e7d4",
+          "logical_lines": 9
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/CaseProcessing/SignalMinimumLifecycleState.cs",
+          "git_raw_sha256": "485d62738f9089c108fed46d4ddc5733d8a9c1781703ca4edbe24c15780c11af",
+          "bytes": 370,
+          "git_blob": "0b0614188141a03bf61d2d8794694b03fbc23036",
+          "logical_lines": 16
+        },
+        {
+          "path": "services/Diten.Platform/src/Diten.Platform.Domain/Entities/EvidenceLinking/EvidenceLink.cs",
+          "git_raw_sha256": "11990b15f1536025379bb3aaf06caebb43c6bfefd64942716bf1b9c968ccfbd7",
+          "bytes": 5051,
+          "git_blob": "e571f06ba3d38f10d6d0054556fc6441e4b330b3",
+          "logical_lines": 120
+        },
+        {
+          "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/EvidenceLinking/EvidenceLinkingModels.cs",
+          "git_raw_sha256": "30ab68162516bf9ec95495c72015a53297a725a781101df73cc3cdb37a6191e2",
+          "bytes": 6973,
+          "git_blob": "7883d71e61b4d04239ad4bfa31b5058914a98203",
+          "logical_lines": 161
+        },
+        {
+          "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/EvidenceLinking/EvidenceLinkingRequests.cs",
+          "git_raw_sha256": "1d4e9c09c667a2d50ecc4ce138d6b9139505ae52a4b12f9af2f069b18fbdc664",
+          "bytes": 2252,
+          "git_blob": "a9e8a7765048a1cfe2026713945ae69f5628507a",
+          "logical_lines": 45
+        },
+        {
+          "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/EvidenceLinking/EvidenceLinkingHandlers.cs",
+          "git_raw_sha256": "eacda436297516f10f4a79d261f5f6353a3c7eb7b79f169c6b280ca7e97910f1",
+          "bytes": 36162,
+          "git_blob": "57eb44ac242c413ba54c24922e9da6d6ba992829",
+          "logical_lines": 769
+        },
+        {
+          "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/EvidenceLinking/Services/EvidenceDocumentStateResolver.cs",
+          "git_raw_sha256": "ab99e6e9d6dc9e2edb0cab9ba6e205b10d49cd4cb3ff2519697d50a4e4c52d65",
+          "bytes": 9136,
+          "git_blob": "34466d55840cc0469648c35182466ce68f07bf44",
+          "logical_lines": 190
+        },
+        {
+          "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/EvidenceLinking/Services/EvidenceDocumentAccessGate.cs",
+          "git_raw_sha256": "a7ebd724114a8210f46553a1f2b5f3e37d085ddb0dc92fd9456f4ce06d2e4eed",
+          "bytes": 2137,
+          "git_blob": "29d39d84f44c22181419e4485c8f3bcc77cf3913",
+          "logical_lines": 42
+        },
+        {
+          "path": "services/Diten.Platform/src/Diten.Platform.API/Controllers/EvidenceLinksController.cs",
+          "git_raw_sha256": "078f56cb4a9b2fa45e22fd34a70e7b44e1508a007f1f0e8c0ea9afd7d59a6364",
+          "bytes": 5153,
+          "git_blob": "3f0f6c6c07f3a1eba3dd9af5ff86a97c818b3ee9",
+          "logical_lines": 103
+        },
+        {
+          "path": "services/Diten.Platform/src/Diten.Platform.Infrastructure/Persistence/Repositories/EvidenceLinkRepository.cs",
+          "git_raw_sha256": "faaf994eb31630cf57abf57a697aa1d048c6f6d4b51fcdc3c8d03dd28103b771",
+          "bytes": 5524,
+          "git_blob": "11fd3072fb3500d50d314730045b5afde76ca0ff",
+          "logical_lines": 130
+        },
+        {
+          "path": "services/Diten.Platform.Common/src/Diten.Platform.Common/Persistence/Repositories.cs",
+          "git_raw_sha256": "9d35765f0be11430c12cbbe3d44989bf3def743f8da0cca348146d59972795d2",
+          "bytes": 4135,
+          "git_blob": "44cca9716edac09b27dfb3b42e3e9abe689b6cfe",
+          "logical_lines": 110
+        },
+        {
+          "path": "services/Diten.Platform/src/Diten.Platform.Infrastructure/Persistence/Schema/PlatformSchemaManifest.EvidenceLinking.cs",
+          "git_raw_sha256": "a6d90af0f0493253d18b390347e8e38ea341e5451802e779f780c028ec24db26",
+          "bytes": 2461,
+          "git_blob": "472bfd84fb41c3b4e1d422c4219010dc3e6287ea",
+          "logical_lines": 44
+        },
+        {
+          "path": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/discovery/MOD-0231.txt",
+          "git_raw_sha256": "625c3e7182c712e2ec884f70456b43ce799814bc1c479b01c5815a9a8abeb915",
+          "bytes": 76954,
+          "git_blob": "e412f55693e411d90fa1f172047155064263ca2a",
+          "logical_lines": 740
+        },
+        {
+          "path": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/discovery/INTEGRITY.json",
+          "git_raw_sha256": "e46384d6274cc25d9bf32807d677af1ba07da49cf28826a64d99625c9776b18f",
+          "bytes": 903,
+          "git_blob": "fa448e0910f836ab6da869ef3a381d1bdc81baee",
+          "logical_lines": 24
+        },
+        {
+          "path": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/discovery/DISPOSITION.md",
+          "git_raw_sha256": "dc7c30d9b0a831384296490aa0ef9371cf954405fbe456ff95bec66f93003299",
+          "bytes": 3625,
+          "git_blob": "98c6274ee8d311fb1a112115ca9456a6db8faad7",
+          "logical_lines": 17
+        }
+      ]
+    },
+    {
+      "module": "mod0232",
+      "source": "4eb76a8de2eca2708c926ccec1cb44bad93a46c4",
+      "manifest_sha256": "ce68364fbb28ee094e782ec8561eeeb191e8b1d89256acec1995efa18c9b720c",
+      "source_count": 22,
+      "sources": [
+        {
+          "path": "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+          "git_raw_sha256": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+          "bytes": 52813,
+          "git_blob": "b6802eef35038df56970718f7c94444a235fb402",
+          "logical_lines": 741
+        },
+        {
+          "path": "execution/domains/pharmacovigilance/domain-config.md",
+          "git_raw_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+          "bytes": 51000,
+          "git_blob": "d79d1431cda448137997c61a88072e83953d266e",
+          "logical_lines": 409
+        },
+        {
+          "path": "execution/portfolio/delivery-capability-packs/DCP-004-pvg-urgent-w3-development-block.md",
+          "git_raw_sha256": "ac1d72618b24224976f2c2bef8b5937752247f98dc5957b950fa683350267a43",
+          "bytes": 68277,
+          "git_blob": "b878c8acb64f76c1fd8d9e8d2d92c628560fea33",
+          "logical_lines": 629
+        },
+        {
+          "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+          "git_raw_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+          "bytes": 3867,
+          "git_blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+          "logical_lines": 38
+        },
+        {
+          "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-05-MEDDRA-DECISIONS.md",
+          "git_raw_sha256": "9caa34576d8d6e4caf421e56aa83163aecc1062e748bea253b8f4cdd5a11dcb1",
+          "bytes": 13581,
+          "git_blob": "42497e08122c7cd379c84725ce49812a0211fe87",
+          "logical_lines": 67
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/MeddraCoding/MeddraCodingDomainContracts.cs",
+          "git_raw_sha256": "fb57b1b76e1e200b0994c06fc704d99e5b2d728c3d5bfd835ce13196013d2186",
+          "bytes": 1674,
+          "git_blob": "0e60f534242d66b15201eb8f02d9458e2b86da1b",
+          "logical_lines": 53
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/MeddraCodingApplicationContracts.cs",
+          "git_raw_sha256": "4c3c8b804ab6ccf81b3918bf5ba30204e432cda47d220fbf38dc5a78a0fd1ed0",
+          "bytes": 12998,
+          "git_blob": "3171ed8e14c301990c73288aae4f1b9e41e709a9",
+          "logical_lines": 343
+        },
+        {
+          "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/InMemoryMeddraCodingApplicationService.cs",
+          "git_raw_sha256": "29da396dbcb77b1bfbc7387ea104dc8568982a00aa289abd72fe7b193156b88f",
+          "bytes": 5780,
+          "git_blob": "c3c6555cbe1ba4d1ec484c62afa9cd6b0865c090",
+          "logical_lines": 156
+        },
+        {
+          "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingContractTests.cs",
+          "git_raw_sha256": "deba5dd4118c6b2ba3d5f452f83c1aed5f1023e90766ca436e0238c2d45d7b4d",
+          "bytes": 15046,
+          "git_blob": "b4af687942f81bb43361d7477beee515f443f9e9",
+          "logical_lines": 397
+        },
+        {
+          "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingInMemoryServiceTests.cs",
+          "git_raw_sha256": "f3324609c3536724ca4d7fbfcbd0db081d20e2062ddf175565e29b506c74d8b6",
+          "bytes": 19661,
+          "git_blob": "4642bf378494bd84e50d6aa8d41e2573c3796f23",
+          "logical_lines": 430
+        },
+        {
+          "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/Diten.PvgService.MeddraCoding.Tests.csproj",
+          "git_raw_sha256": "00689d64e1cf3fd684c2f8a376d5b8d7425bb088d326f44f0f843ea3229cdf34",
+          "bytes": 782,
+          "git_blob": "f83e216c2a1e222716e1786edc67dad5e9589455",
+          "logical_lines": 19
+        },
+        {
+          "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DL2-PREPARATION.md",
+          "git_raw_sha256": "4cceb7965a53261e1e2ee81d8de9e21ae311c361cefa73ebc51c4d6512566e6d",
+          "bytes": 5511,
+          "git_blob": "20651091c2be867274f9f83c762061baed62e571",
+          "logical_lines": 34
+        },
+        {
+          "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-TEST-MATRIX.md",
+          "git_raw_sha256": "6e3e1049ec4668747ef3b5b244302b4a6b8bdabae12040697ea7c85f02339d14",
+          "bytes": 17185,
+          "git_blob": "acda278124db311df5d9b8a8c024fe43424972ed",
+          "logical_lines": 123
+        },
+        {
+          "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-TEST-SHAPE.md",
+          "git_raw_sha256": "fb9ade4556a965b5cbb74c3bc54d61a06ae46bc73674bd2c43810eccfa51e0ff",
+          "bytes": 16905,
+          "git_blob": "f35903b460d8dbdd86626392423d49aca7417148",
+          "logical_lines": 77
+        },
+        {
+          "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+          "git_raw_sha256": "091872df65494a5a90915292c490d33a61d7a7a5502a8613e226aa9078827d0f",
+          "bytes": 5757,
+          "git_blob": "16a1eaf6c65bf15e4dbca308174c7f00d2aae859",
+          "logical_lines": 47
+        },
+        {
+          "path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+          "git_raw_sha256": "eeac098d811fb7c08c27aa25afdbadd10fbbb4656a6af402c8735da37a02e315",
+          "bytes": 15550,
+          "git_blob": "8402078220f27fd1c243eb89ab1f71c374eca33b",
+          "logical_lines": 100
+        },
+        {
+          "path": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/discovery/MOD-0232.txt",
+          "git_raw_sha256": "5438ce172fbad5db0f094c26421e24410f7b98f2a0b180a6a3ad4218bfc0309e",
+          "bytes": 76882,
+          "git_blob": "82780de1f01c6a2544587376c7fb538c8ed92d72",
+          "logical_lines": 739
+        },
+        {
+          "path": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/discovery/INTEGRITY.json",
+          "git_raw_sha256": "e46384d6274cc25d9bf32807d677af1ba07da49cf28826a64d99625c9776b18f",
+          "bytes": 903,
+          "git_blob": "fa448e0910f836ab6da869ef3a381d1bdc81baee",
+          "logical_lines": 24
+        },
+        {
+          "path": "docs/records/audits/2026-12/pvg-ct-publish-and-next-18/discovery/DISPOSITION.md",
+          "git_raw_sha256": "dc7c30d9b0a831384296490aa0ef9371cf954405fbe456ff95bec66f93003299",
+          "bytes": 3625,
+          "git_blob": "98c6274ee8d311fb1a112115ca9456a6db8faad7",
+          "logical_lines": 17
+        },
+        {
+          "path": "execution/registries/module-id-registry.md",
+          "git_raw_sha256": "27fffeb78e45ed01eb8b43e213bf73bf52c04618e90a93e987a415706ca14ddf",
+          "bytes": 130122,
+          "git_blob": "0563606a8d3253f037567a896208d61aa4cc2a65",
+          "logical_lines": 393
+        },
+        {
+          "path": "docs/records/reviews/MOD-0232/2026-12-21-63a574a4-formal-02.md",
+          "git_raw_sha256": "87348464dbe2ea64b1da958a6729a718aa774a4447351c1ecb93d7193ec39165",
+          "bytes": 2646,
+          "git_blob": "67301becd94f882dfce6c35177b6909d32b77825",
+          "logical_lines": 16
+        },
+        {
+          "path": "docs/records/reviews/MOD-0232/2026-12-21-63a574a4-high-03.md",
+          "git_raw_sha256": "aefcbfb019dd98a5c2c26bd7910650ded258e35e41a55f211406df542b10d78c",
+          "bytes": 1738,
+          "git_blob": "776046778711dbc1ce1f3facd566d8c4e3fab4bb",
+          "logical_lines": 12
+        }
+      ]
+    }
+  ]
+}

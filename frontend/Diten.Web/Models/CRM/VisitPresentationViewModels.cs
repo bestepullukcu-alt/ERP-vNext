@@ -22,4 +22,8 @@ public sealed class VisitPresentationIndexViewModel
 
     /// <summary><c>&amp;phase=summary</c>: open the finish summary (a started execution is finished first).</summary>
     public bool Summary { get; set; }
+
+    /// <summary>WP-VW-W4-FIX-e — "+ add product" while the visit runs: crm.planned-visit.manage (the extra-products
+    /// command, the workspace proxy) AND crm.visit-plan.read (the Visit Planning product search).</summary>
+    public bool CanAddProducts { get; set; }
 }

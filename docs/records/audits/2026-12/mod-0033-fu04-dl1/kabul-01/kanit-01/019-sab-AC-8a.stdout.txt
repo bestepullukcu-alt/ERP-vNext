@@ -1,0 +1,42 @@
+{
+ "id": "AC-8a",
+ "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Features/ServiceIdentityTokens/Registry/ServiceClientRegistryValidator.cs",
+ "expect": "Startup_WhenASupplierEligibilityDeclarationIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue",
+ "project": "services/Diten.AuthService/tests/Diten.AuthService.ServiceClientRegistry.Tests/Diten.AuthService.ServiceClientRegistry.Tests.csproj",
+ "filter": null,
+ "anchor_count": 1,
+ "restored_sha_equal": true,
+ "red": {
+  "total": 183,
+  "executed": 183,
+  "passed": 170,
+  "failed": 13,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceClientRegistryValidationTests.Startup_WhenADeclaredPairIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue(serviceName: \"Diten.GOAL\", audience: \"TRUSTED_REFERENCE_DATA_CONSUMER\")",
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceClientRegistryValidationTests.Startup_WhenADeclaredPairIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue(serviceName: \"Diten.MDM\", audience: \"TRUSTED_MDM_REFERENCE_CONSUMER\")",
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceClientRegistryValidationTests.Startup_WhenADeclaredPairIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue(serviceName: \"Diten.Manufacturing\", audience: \"TRUSTED_AUDIT_SOURCE_INGEST\")",
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceClientRegistryValidationTests.Startup_WhenADeclaredPairIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue(serviceName: \"Diten.Procurement\", audience: \"TRUSTED_MDM_REFERENCE_CONSUMER\")",
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceClientRegistryValidationTests.Startup_WhenADeclaredPairIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue(serviceName: \"Diten.SupplyChain\", audience: \"TRUSTED_WORKFLOW_CONSUMER\")",
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceClientRegistryValidationTests.Startup_WhenAFieldIsBlankOrMalformed_StopsBeforeAnyWrite_NamingIndexAndFieldOnly(field: \"ServiceName\", value: \"Diten.Other\", expected: \"ServiceName is not a service the issuer accepts\")",
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceClientRegistryValidationTests.Startup_WhenAFieldIsRejected_NeverEchoesItsValue(field: \"ServiceName\")",
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceClientRegistryValidationTests.Startup_WhenASupplierEligibilityDeclarationIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue(serviceName: \"Diten.GOAL\", audience: \"TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER\")",
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceClientRegistryValidationTests.Startup_WhenASupplierEligibilityDeclarationIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue(serviceName: \"Diten.MDM\", audience: \"TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER\")",
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceClientRegistryValidationTests.Startup_WhenASupplierEligibilityDeclarationIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue(serviceName: \"Diten.Manufacturing\", audience: \"TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER\")",
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceClientRegistryValidationTests.Startup_WhenASupplierEligibilityDeclarationIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue(serviceName: \"Diten.Procurement\", audience: \"TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER\")",
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceClientRegistryValidationTests.Startup_WhenASupplierEligibilityDeclarationIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue(serviceName: \"Diten.SupplyChain\", audience: \"TRUSTED_WORKFLOW_CONSUMER\")",
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceClientRegistryValidationTests.Startup_WhenASupplierEligibilityDeclarationIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue(serviceName: \"Diten.SupplyChainService\", audience: \"TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER\")"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 183,
+  "executed": 183,
+  "passed": 183,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

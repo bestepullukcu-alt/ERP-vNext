@@ -1,0 +1,267 @@
+{
+  "kind": "Immutable six-file prepared source candidate02; B1/D1 author closure only; independent source02 review and MEASUREMENT_GO pending",
+  "WP": "WP-0230-DL12-ACL-NEG-01-R4",
+  "lane": "PVG-ACL-NEG-R4-01",
+  "files": [
+    {
+      "relative_path": "run_matrix-r4-02b.py",
+      "bytes": 53247,
+      "sha256": "b18b090aa08d71caa1119d4c1c0a49ecbe985e744455ed9cef701d9fc7249f3a",
+      "SOURCE02_relative_path": "run_matrix.py",
+      "SOURCE02": {
+        "bytes": 49388,
+        "sha256": "719bdf4f33c4186ee625f2d9e75f5bd74f8032d191f7f0cdfd5de5a6b7f53ae8"
+      },
+      "byte_equal": false,
+      "candidate01": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\run_matrix.py",
+        "bytes": 53226,
+        "sha256": "b7544ed719d47491949f71d9f6c13602581ae653773bcbb16d563414af036233"
+      },
+      "candidate01_byte_equal": false
+    },
+    {
+      "relative_path": "observe-case-r4-02b.ps1",
+      "bytes": 74809,
+      "sha256": "454e2a34c70192a1aa6243fa744564361aacaf6e63c7837e2e1cffefc1e0e22e",
+      "SOURCE02_relative_path": "observe-case.ps1",
+      "SOURCE02": {
+        "bytes": 62366,
+        "sha256": "36c1c4f93f52d9fcb3609005a78465829b2bb9e25e613ef08f541ad5323f647b"
+      },
+      "byte_equal": false,
+      "candidate01": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\observe-case.ps1",
+        "bytes": 74621,
+        "sha256": "92038592fa576f843a860ce57379ef3a2392ecb2ae75fa3238d5dc0e41faae72"
+      },
+      "candidate01_byte_equal": false
+    },
+    {
+      "relative_path": "portable_metadata.py",
+      "bytes": 13339,
+      "sha256": "f08ac450cd5986f44d67fe269b80e61104739d2a7cd7408767353dff8aa35634",
+      "SOURCE02_relative_path": "portable_metadata.py",
+      "SOURCE02": {
+        "bytes": 13339,
+        "sha256": "f08ac450cd5986f44d67fe269b80e61104739d2a7cd7408767353dff8aa35634"
+      },
+      "byte_equal": true,
+      "candidate01": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\portable_metadata.py",
+        "bytes": 13339,
+        "sha256": "f08ac450cd5986f44d67fe269b80e61104739d2a7cd7408767353dff8aa35634"
+      },
+      "candidate01_byte_equal": true
+    },
+    {
+      "relative_path": "INPUT-READ-MANIFEST-01.json",
+      "bytes": 73350,
+      "sha256": "c7698113f9d17e7f4b0ee607d9d484e9fd2b01365032c419df2103c540aed7e1",
+      "SOURCE02_relative_path": "INPUT-READ-MANIFEST-01.json",
+      "SOURCE02": {
+        "bytes": 73350,
+        "sha256": "c7698113f9d17e7f4b0ee607d9d484e9fd2b01365032c419df2103c540aed7e1"
+      },
+      "byte_equal": true,
+      "candidate01": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\INPUT-READ-MANIFEST-01.json",
+        "bytes": 73350,
+        "sha256": "c7698113f9d17e7f4b0ee607d9d484e9fd2b01365032c419df2103c540aed7e1"
+      },
+      "candidate01_byte_equal": true
+    },
+    {
+      "relative_path": "LINKED-EVIDENCE-READ-01.json",
+      "bytes": 188068,
+      "sha256": "85dcfdb0059ec9ec48ac6df461e7a9508e6088585aa4ab6ea381a809f04a3079",
+      "SOURCE02_relative_path": "LINKED-EVIDENCE-READ-01.json",
+      "SOURCE02": {
+        "bytes": 188068,
+        "sha256": "85dcfdb0059ec9ec48ac6df461e7a9508e6088585aa4ab6ea381a809f04a3079"
+      },
+      "byte_equal": true,
+      "candidate01": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\LINKED-EVIDENCE-READ-01.json",
+        "bytes": 188068,
+        "sha256": "85dcfdb0059ec9ec48ac6df461e7a9508e6088585aa4ab6ea381a809f04a3079"
+      },
+      "candidate01_byte_equal": true
+    },
+    {
+      "relative_path": "R4-PREPARATION-INPUTS-01.json",
+      "bytes": 192453,
+      "sha256": "4aafda0ae588d55a4579daf123e3883659eace9eb0fe8b8c2599170948b4fe59",
+      "SOURCE02_relative_path": "R3-PREPARATION-INPUTS-01.json",
+      "SOURCE02": {
+        "bytes": 41582,
+        "sha256": "2150171aedc14ebdfabf0d565666c3693a15a9596cd4e515ff0ceff60a66dcd3"
+      },
+      "byte_equal": false,
+      "candidate01": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\R4-PREPARATION-INPUTS-01.json",
+        "bytes": 192453,
+        "sha256": "4aafda0ae588d55a4579daf123e3883659eace9eb0fe8b8c2599170948b4fe59"
+      },
+      "candidate01_byte_equal": true
+    }
+  ],
+  "prompt_sha256": "160bfc8a33417c376e59fe3eabb40654e2a92fc28ddaeb521f534ec331e2ad5c",
+  "matrix_sha256": "a0c8a2b0041d2b7921a5ee4a4d10f2e100386f505f07c3b294d931f330f5f81d",
+  "preparation_go": {
+    "path": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-PREPARATION-GO-01.md",
+    "bytes": 6938,
+    "sha256": "5daaab49db5b109d32a8553d7aa4534043db159b36d3f4b6edf56c1fd01032a5"
+  },
+  "preparation_go_commit": "e2fe6fcdd887fa69cb305d46531dbc6ace19c0db",
+  "dated_started_Root_commit": "9e934514be73be65b6b042c144726ccd88fecd04",
+  "execution_G4": "b50d3822bd747ba4e05deb93fd0aac71328e9547",
+  "tree": "e9c06a07ee36d1b7509afcc3d392fb90a4bbda09",
+  "source_pack_sha256": "3ef6d92b5bfbcf29542b0b3d62e48faf5a1eac0e9ebc2adf3d6b2810a21ca262",
+  "actual_normal_source_count": 67,
+  "baseline_SOURCE02": {
+    "normal_carrier": "docs/records/audits/2026-11/pvg-acl-neg-01/ACL-NEG-R4-REVIEW-CONTEXT-01.zip",
+    "member_chain": [
+      "objects/f00ea1d91bdf7b0e08b0623a1cce1873aac04184619d3f71a34e406a311a036a",
+      "O3/FROZEN-R3-PREPARATION-SOURCE-02.zip"
+    ],
+    "bytes": 115131,
+    "sha256": "69b7550ebd8bd10d2027b9a2943706374d7c6c43dd88db6308f0b35b7df77b68"
+  },
+  "baseline_SOURCE02_manifest_sha256": "d405684346f2a6a9fb29c1448d1d2132f319b16b9a5f5f164cf679c363dc8f71",
+  "static_evidence": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\SOURCE02-TO-R4-02b.full.diff",
+      "bytes": 255916,
+      "sha256": "46a91a38d0515fa3a2ff01426b3a4f06e2597ac45047f01f1bf1ee935178b3de"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\R4-CANDIDATE01-TO-02b.full.diff",
+      "bytes": 11972,
+      "sha256": "b1b0f51cd35d75c27d15605f196aeacdcd7c9450afc35060b639ddf2f16687fc"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\R4-SOURCE-AST-IMPORTS-02b.json",
+      "bytes": 2023001,
+      "sha256": "849b2cfbeb1e2da99dfcca346960df8884566d7e2412e84800733ee6475a88b7"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\R4-POWERSHELL-AST-02b.json",
+      "bytes": 3315474,
+      "sha256": "964e0feefb960684d335c972fb3ba9303da00cdc9bab2d0797ca8249be1ddf2d"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\BASELINE-POWERSHELL-AST-01.json",
+      "bytes": 244453,
+      "sha256": "e6a414203fda458e868956421dceaa94e4afcb2c24a217feed75e81b0dfb90ac"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\R4-ONCE-READ-BINDING-02b.json",
+      "bytes": 5105,
+      "sha256": "8fcb7deebeaed731d076cb3e2d0116e9ecfce87a55ca031f33a2c8dcc68748d2"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\R4-SOURCE-COVERAGE-02.json",
+      "bytes": 9734,
+      "sha256": "6f0308e7f3c34564016b05fd43a840f447951bc8254950619be246b886d1362a"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\R4-PREPARATION-READ-SCOPE-01.json",
+      "bytes": 115357,
+      "sha256": "6065d6a2dc7525b2ea2abbf72c06e86a5a83369cfaa18b53ef6511a3a96b9f93"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\PREPARATION-START-PREFLIGHT-01.py",
+      "bytes": 11629,
+      "sha256": "5adca55ab347acda0a8754bafa86c0db0f5dd25c0ee07a56a6c2407569577d3a"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\PRE-DISPATCH-TO-PREPARATION-START-01.full.diff",
+      "bytes": 1731,
+      "sha256": "8cb3fabf8d4fe1f82017b4ff20b30979d71e147dc28b0bf157c5a58470d699bc"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\PREPARATION-START-FILES-01.proof.json",
+      "bytes": 59236,
+      "sha256": "b97d2adb9dfb05f631d1e9cb723eba2964930e30cab5314ae98689767b001674"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\PREPARATION-START-TOOL-RECEIPT-01.json",
+      "bytes": 1945,
+      "sha256": "8fd47f90e13e100810f9c05f3d6ffd3f0bb526afb794968b36091cdb8fc49ec8"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\SOURCE01-NEGATIVE-REVIEW.md",
+      "bytes": 10200,
+      "sha256": "8cf93ec2575e02d14572a4d3ed2da0a265035f42e2b309a29fdbcc5f9cba4f47"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\SOURCE01-NEGATIVE-REVIEW.proof.json",
+      "bytes": 256548,
+      "sha256": "ae6abcc8a5b2e0123706bd473167eb100a2371b9f58002b3f1982704b3fff2b4"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\SOURCE02-FIRST-DRAFT-01.zip",
+      "bytes": 440213,
+      "sha256": "3e465538261712ecae91962e249da4ff3b8b0f3f3f2138546e969e78d6be4130"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\SOURCE02-FIRST-DRAFT-01.proof.json",
+      "bytes": 2070,
+      "sha256": "09274735af50fe9bbd35d911d6a1e03d26c47738cdea822e1838cea4bcbd5d35"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\prepare_source02_static_closure_02.py",
+      "bytes": 8691,
+      "sha256": "31a3c6cb4801dca24910446f741b6711b6700cd68ff6eeb195c807ec716c5a77"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\seal_preparation_source_candidate02_01.py",
+      "bytes": 16230,
+      "sha256": "e5c934cc89482fb250478a4fcdcc3e82ee9167016edcdda50d00f9f9445becb0"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\METADATA-UTILITY-NAME-COLLISION-01.json",
+      "bytes": 991,
+      "sha256": "6fa1d4b0309bbb452bbc74207d5c351944c6d5bfbe584f49bc518ed0e83ecbd1"
+    }
+  ],
+  "measurement_authorized": false,
+  "valid_pairs": 0,
+  "future_MEASUREMENT_GO": {
+    "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\audits\\2026-12\\pvg-acl-neg-r4-01\\MEASUREMENT-GO-01.md",
+    "sha256": null,
+    "contract": "Root separate strict seven-field decision; CLI --measurement-go/--measurement-go-sha256 and --prepared-manifest-sha256 bind actual frozen manifest; both phase readers verify independently."
+  },
+  "requested_model_effort": "inherited",
+  "actual_model_effort": "unknown",
+  "source01_negative_report": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\SOURCE01-NEGATIVE-REVIEW.md",
+    "bytes": 10200,
+    "sha256": "8cf93ec2575e02d14572a4d3ed2da0a265035f42e2b309a29fdbcc5f9cba4f47"
+  },
+  "source01_negative_proof": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\SOURCE01-NEGATIVE-REVIEW.proof.json",
+    "bytes": 256548,
+    "sha256": "ae6abcc8a5b2e0123706bd473167eb100a2371b9f58002b3f1982704b3fff2b4"
+  },
+  "source01_archive_preserved": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\FROZEN-R4-PREPARATION-SOURCE-01.zip",
+    "bytes": 589068,
+    "sha256": "20a813b919d89a4ad290295410b6adec8f41d8e3ccfaf4db4ff535b6562d0805"
+  },
+  "source01_manifest_preserved": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r4-g4\\PREPARED-SOURCE-MANIFEST-R4-01.json",
+    "bytes": 8367,
+    "sha256": "3e26bc9dbe9965437d1f9594f7c2c43214c528fac712a20ebd9668f73fb48b01"
+  },
+  "versioned_files": [
+    "run_matrix-r4-02b.py",
+    "observe-case-r4-02b.ps1",
+    "portable_metadata.py",
+    "INPUT-READ-MANIFEST-01.json",
+    "LINKED-EVIDENCE-READ-01.json",
+    "R4-PREPARATION-INPUTS-01.json"
+  ],
+  "source02_independent_verdict": null
+}

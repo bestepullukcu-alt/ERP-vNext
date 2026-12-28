@@ -1,0 +1,182 @@
+{
+ "head": "28abcee0cd1fd7b09eb888d7170d1c6e2cbbbcab",
+ "base_argümanı": "758d1c5d327e51f3663b44d1309b4044e73b7c6b",
+ "taban": "758d1c5d327e51f3663b44d1309b4044e73b7c6b",
+ "taban_kuralı": "--base = talimatın Expected HEAD'i (kule commit'i); HEAD'in atası, HEAD'den farklı; taban..HEAD'de birleştirme yok",
+ "taban_head_atası": true,
+ "taban_head_farklı": true,
+ "birleştirmeler": [],
+ "diff_seçeneği": "--no-renames",
+ "commitler": [
+  "28abcee0cd1fd7b09eb888d7170d1c6e2cbbbcab fix(mdm): MDM-FU08-DL1 review fixes — B1 Infrastructure.csproj allowed (JwtBearer + Security.Secrets lines only, STATİK), TRX start-marker scan on output elements, P-12 gate-open wait (FU08_GATE_NOT_OPEN), S23 HandleResponse, MdmHttpCollection; prompt v1.1",
+  "7b0253170005fed19bc729539b16ac07548bf53b docs(mdm): dispatch-ready prompt MDM-0220-FU01-DL1 v1.5 (v1.4 + Expected HEAD 65231bb4d, accept script 07cbe128; talimat_sürümü stays 'P v1.4' = script TALIMAT)",
+  "65231bb4df0da4930027534492caaaa5d32c5163 docs(mdm): MDM-0220-FU01-DL1 S-83 red baseline (accept-run-0) at 007dc0f38 for script 07cbe128 (exit 2 'DURUR — çapa yok')",
+  "007dc0f385be7956ae427b3b2753902de2537ca9 fix(mdm): MDM-0220-FU01-DL1 closure B-2 — TALIMAT exactly 'MDM-0220-FU01-DL1-P v1.4' (prompt checks talimat_sürümü 3x); self-check TAMAM",
+  "4a5c49a5782ee2424741c608ffc245534655018f fix(mdm): MDM-0220-FU01-DL1 review B-1 — start-marker scan reads TRX output elements only (passing MdmOwnedMongoGuardTests names carry the marker); self-check proves both cases; prompt v1.4"
+ ],
+ "değişen_yollar": {
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/anchors.json": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/diff-scope.json": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/filter.json": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/mongod-after.txt": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/mongod-before.txt": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/run-record-v1.json": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/source-checks.json": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/stderr.txt": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/stdout.txt": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/summary.json": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.log": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.trx": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.log": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-arch.log": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-arch.trx": "A",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json": "A",
+  "execution/domains/master-data-management/work-packs/prompts/MDM-0220-FU01-DL1-v1.4.md": "A",
+  "execution/domains/master-data-management/work-packs/prompts/MDM-0220-FU01-DL1-v1.5.md": "A",
+  "execution/domains/master-data-management/work-packs/prompts/MDM-FU08-DL1-v1.1.md": "A",
+  "execution/domains/master-data-management/work-packs/scripts/mdm_0220_fu01_dl1_accept.py": "M",
+  "execution/domains/master-data-management/work-packs/scripts/mdm_fu08_dl1_accept.py": "M"
+ },
+ "izinli": {
+  "yeni_dosyalar_A": [
+   "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerAuthentication.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerOptions.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerAllowlist.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerRequirement.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerAuthorizationHandler.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedConsumerLegalEntityScopeProvider.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/ActorAwareLegalEntityScopeProvider.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Middleware/TrustedReferenceConsumerAuthenticationMiddleware.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/Internal/InternalProductMasterController.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/Internal/InternalLegalEntitiesController.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/Internal/TrustedConsumerLegalEntityContextFilter.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/Internal/TrustedReferenceConsumerControllerFeatureProvider.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerRefusal.cs",
+   "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/TrustedReferenceConsumerHttpTests.cs",
+   "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/TrustedReferenceConsumerCompositionTests.cs",
+   "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Authorization/TrustedReferenceConsumerTokenContractTests.cs",
+   "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Authorization/TrustedReferenceConsumerAllowlistTests.cs",
+   "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Authorization/TrustedReferenceConsumerAuthorizationHandlerTests.cs"
+  ],
+  "değişen_dosyalar_M": [
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/DependencyInjection.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/appsettings.json",
+   "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Diten.MdmService.Infrastructure.csproj"
+  ],
+  "önekler_A": [
+   "docs/records/audits/2026-12/mdm-fu08-dl1/"
+  ]
+ },
+ "izinli_dışı": [
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/anchors.json",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/diff-scope.json",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/filter.json",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/mongod-after.txt",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/mongod-before.txt",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/run-record-v1.json",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/source-checks.json",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/stderr.txt",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/stdout.txt",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/summary.json",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.log",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-api.trx",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.log",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-app.trx",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-arch.log",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-arch.trx",
+  "docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-0/tests-summary.json",
+  "execution/domains/master-data-management/work-packs/prompts/MDM-0220-FU01-DL1-v1.4.md",
+  "execution/domains/master-data-management/work-packs/prompts/MDM-0220-FU01-DL1-v1.5.md",
+  "execution/domains/master-data-management/work-packs/prompts/MDM-FU08-DL1-v1.1.md",
+  "execution/domains/master-data-management/work-packs/scripts/mdm_0220_fu01_dl1_accept.py",
+  "execution/domains/master-data-management/work-packs/scripts/mdm_fu08_dl1_accept.py"
+ ],
+ "silinen": [],
+ "yanlış_tür": [],
+ "eksik_izinli_dosya": [
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerAuthentication.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerOptions.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerAllowlist.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerRequirement.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerAuthorizationHandler.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedConsumerLegalEntityScopeProvider.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/ActorAwareLegalEntityScopeProvider.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Middleware/TrustedReferenceConsumerAuthenticationMiddleware.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/Internal/InternalProductMasterController.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/Internal/InternalLegalEntitiesController.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/Internal/TrustedConsumerLegalEntityContextFilter.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/Internal/TrustedReferenceConsumerControllerFeatureProvider.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerRefusal.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/TrustedReferenceConsumerHttpTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/TrustedReferenceConsumerCompositionTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Authorization/TrustedReferenceConsumerTokenContractTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Authorization/TrustedReferenceConsumerAllowlistTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Authorization/TrustedReferenceConsumerAuthorizationHandlerTests.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/DependencyInjection.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/appsettings.json",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Diten.MdmService.Infrastructure.csproj"
+ ],
+ "korunan": [
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/ProductMasterController.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Middleware/TenantResolutionMiddleware.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/PermissionAuthorizationHandler.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/PermissionPolicyProvider.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/PlatformTrustedLegalEntityScopeProviderClient.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/CompositionRootGuardTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/MdmTestMongo.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/MdmHttpHost.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/ProductMasterS4HttpTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Authorization/LegalEntitiesControllerPermissionTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Authorization/TrustedLegalEntityScopeDelegatedTokenForwardingTests.cs",
+  "tests/architecture/TenantArchitecture.ArchitectureTests/JwtClockSkewGuardTests.cs",
+  "tests/architecture/TenantArchitecture.ArchitectureTests/TenantContradictionSiteGuardTests.cs",
+  "gateway/Diten.ApiGateway/ocelot.json",
+  "gateway/Diten.ApiGateway.Tests/Mod0290Fu04ProductMasterRouteCoverageTests.cs",
+  "docs/records/audits/2026-12/mdm-fu08-dl1/DISCOVERY-mod0290-fu08-r1.txt",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGateFilter.cs"
+ ],
+ "korunan_değişen": [],
+ "ac10_dosyaları_farksız": {
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/ProductMasterController.cs": true,
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs": true,
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Middleware/TenantResolutionMiddleware.cs": true,
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/PermissionAuthorizationHandler.cs": true,
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/PermissionPolicyProvider.cs": true,
+  "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/PlatformTrustedLegalEntityScopeProviderClient.cs": true
+ },
+ "bilinen_kesişim_MDM_0220_FU01_DL1": {
+  "dosyalar": [
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/appsettings.json"
+  ],
+  "not": "bilgi; birleştirmede sonra giren çözer"
+ },
+ "sabotaj_planı_farkta": false,
+ "betik_blob": {
+  "taban": "b159c18c4b7080b545db6c3023bc31116d58d40e",
+  "head": "5d2db56145479561f8e9d4a8bad195682b9636cb",
+  "aynı": false
+ },
+ "talimat_tabanda": false,
+ "paket_sha256": {
+  "beklenen": "910a0f921328cdc22467f5e43c0051bc88221e16ca855720eb8774a09f05c491",
+  "tabanda_ve_headde": true
+ },
+ "onay_satırları_tabanda": {
+  "dosya": "execution/approvals/approvals.tsv",
+  "satırlar": [
+   128
+  ],
+  "kural": "aynı satırda paket yolu, 910a0f92… ve approve"
+ },
+ "sahip_kararı_tabanda": {
+  "dosya": "docs/records/decisions/2026-12/ct-owner-decisions-2026-12-17-01.md",
+  "madde_13": true
+ },
+ "geçti": false
+}

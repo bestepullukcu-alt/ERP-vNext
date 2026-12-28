@@ -1,0 +1,13 @@
+{
+  "head": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a",
+  "main": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+  "target": "origin:refs/heads/chore/ct/pvg-ct-01",
+  "push_go": true,
+  "force": false,
+  "pr": 568,
+  "ready_required": true,
+  "merge_authorized": false,
+  "report_path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-ct-publish-and-next-20261222-19/security/REPORT.md",
+  "report_sha256": "c9babaecd638b38d9d8f0ae8e7427b5d7a760f30f981925e6905c35d8b6f884d",
+  "root_disposition": "Full exact-head report read; 22 current frozen files verified against actual bytes/hashes. Root inspected the current FILE-MAP/provenance, placement-correction and raw review/source locations in the explicitly user-requested exact publication. The 29 new same-user path warnings and four unchanged Git attribution occurrences are within that scope; retained, not suppressed. No new actionable credential blocker. Raw delta and uncapped textual diff supplement scanner caps; verified prior archive chain is inherited by immutable identity. Old clock/helper UNRESOLVED/external-receiver/privacy and scanner binary/cutoff limits remain. No helper PASS, K08 seal, universal secrecy/privacy or clinical/functional acceptance. Prior c67 CI40/40 is separately observed and is not the new057 CI result. User requested normal own-branch exact push and Ready preservation; no main/force/PR merge."
+}

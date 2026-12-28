@@ -3,6 +3,7 @@ using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Common.ReferenceValidation;
 using Diten.CrmService.Application.Features.Knowledge.ObjectionResponses;
 using Diten.CrmService.Application.Features.PlannedVisit;
+using Diten.CrmService.Application.Features.VisitContentSequence;
 using Diten.CrmService.Application.Features.VisitWorkspace.Handlers.QueryHandlers;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Repositories;
@@ -32,7 +33,22 @@ public sealed record VisitPresentationSlideDto(
     IReadOnlyList<string> References,
     VisitPresentationAssetDto Asset,
     VisitPresentationNotesDto Presentation,
-    IReadOnlyList<VisitPresentationObjectionDto> Objections);
+    IReadOnlyList<VisitPresentationObjectionDto> Objections,
+    // WP-VW-W3-FIX-2 (additive, LAST, defaulted — the mobile contract keeps every earlier field) — content | product: a
+    // product WITHOUT a frozen step is one "product card" (no claim, bullet, reference, image or note), and the card says
+    // why (no_approved_content | ambiguous_journey); null on a content slide.
+    string Kind = VisitPresentationSlideKinds.Content,
+    string? NoContentReason = null,
+    // WP-VW-W4-FIX-e (additive, LAST) — where the slide's product came from (the item's source; an older item reads
+    // play): rep-extra = an extra product, labelled on its tab and never a journey move.
+    string? Source = null);
+
+/// <summary>WP-VW-W3-FIX-2 — what a slide is: a content step, or the card of a product without approved content.</summary>
+public static class VisitPresentationSlideKinds
+{
+    public const string Content = "content";
+    public const string Product = "product";
+}
 
 public sealed record VisitPresentationAssetDto(string Kind, string? Url);
 
@@ -81,7 +97,8 @@ public static class VisitPresentationErrors
 /// <item><b>Who:</b> <c>crm.visit-report.read</c> + ownership (<see cref="ICallerScope"/>; read-all holders see all) —
 /// another rep's visit is 404 like a missing one.</item>
 /// <item><b>Which slides:</b> the visit's product lines in their <c>Order</c>; a PROMO line shows every frozen step, a
-/// reminder (non-promo) line only its FIRST step, and a PHARMACY visit the first step of every product.</item>
+/// reminder (non-promo) line only its FIRST step, and a PHARMACY visit the first step of every product. WP-VW-W3-FIX-2 —
+/// a line WITHOUT a frozen step is one product card (<c>kind = product</c>) in its own place, never skipped.</item>
 /// <item><b>Step fields</b> come from the path version the plan froze (<c>PathId</c> + <c>PathVersion</c>): title, notes,
 /// estimated time. Gone / another version ⇒ the frozen title + minutes, no notes, warning
 /// <c>path_version_missing</c>.</item>
@@ -166,15 +183,18 @@ public sealed class GetVisitPresentationHandler : IRequestHandler<GetVisitPresen
         var pharmacy = string.Equals(plan.TargetType, PlannedVisitTargetType.Pharmacy, StringComparison.Ordinal);
         foreach (var item in items)
         {
-            if (item.Steps.Count == 0)
-            {
-                warnings.Add(VisitPresentationWarnings.NoSteps);
-                continue;
-            }
-
             var role = string.Equals(item.Role, StrategyProductLineRoles.NonPromo, StringComparison.Ordinal)
                 ? StrategyProductLineRoles.NonPromo
                 : StrategyProductLineRoles.Promo;
+            if (item.Steps.Count == 0)
+            {
+                // WP-VW-W3-FIX-2 (user 2026-12-11) — a product without content is never skipped: ONE product card in its
+                // own place (the same on a pharmacy visit and on a reminder line). It claims nothing.
+                warnings.Add(VisitPresentationWarnings.NoSteps);
+                slides.Add(ProductCard(slides.Count, item, role));
+                continue;
+            }
+
             // a reminder line and a pharmacy visit show the FIRST step only; a promo line every frozen step
             var steps = role == StrategyProductLineRoles.Promo && !pharmacy ? item.Steps.ToList() : item.Steps.Take(1).ToList();
 
@@ -218,17 +238,36 @@ public sealed class GetVisitPresentationHandler : IRequestHandler<GetVisitPresen
                         notes?.KeyMessage, notes?.TalkTrack,
                         notes?.TargetSeconds ?? (minutes is { } m && m > 0 ? m * 60 : null),
                         notes?.Transition),
-                    objections));
+                    objections,
+                    Source: item.EffectiveSource()));
             }
         }
 
-        if (slides.Count > 0)
+        if (slides.Any(s => s.Kind == VisitPresentationSlideKinds.Content))
         {
-            warnings.Add(VisitPresentationWarnings.AssetNotAvailable);
+            warnings.Add(VisitPresentationWarnings.AssetNotAvailable); // a product card has no image to miss
         }
 
         return Response<VisitPresentationDto>.Success(new VisitPresentationDto(
             plan.Id, slides, categories, warnings.Distinct(StringComparer.Ordinal).ToList()));
+    }
+
+    /// <summary>WP-VW-W3-FIX-2 — the card of a product without a frozen step: the product name (else its code), the role
+    /// and the reason (the item's first <c>no_approved_content</c> / <c>ambiguous_journey</c>, else
+    /// <c>no_approved_content</c>). No subtitle, bullet, reference, image, note or answer — no claim without approved
+    /// content (decision 0.1).</summary>
+    private static VisitPresentationSlideDto ProductCard(int index, PlannedVisitContentItem item, string role)
+    {
+        var reason = (item.Warnings ?? new List<string>()).FirstOrDefault(w =>
+                         string.Equals(w, VisitContentSequenceReasonCodes.NoApprovedContent, StringComparison.Ordinal)
+                         || string.Equals(w, VisitContentSequenceReasonCodes.AmbiguousJourney, StringComparison.Ordinal))
+                     ?? VisitContentSequenceReasonCodes.NoApprovedContent;
+        var title = !string.IsNullOrWhiteSpace(item.ProductName) ? item.ProductName.Trim() : item.ProductCode ?? string.Empty;
+        return new VisitPresentationSlideDto(
+            index, item.ProductId, item.ProductCode, item.ProductName, role, Guid.Empty, Guid.Empty, title, null,
+            Array.Empty<string>(), Array.Empty<string>(), new VisitPresentationAssetDto("none", null),
+            new VisitPresentationNotesDto(null, null, null, null), Array.Empty<VisitPresentationObjectionDto>(),
+            VisitPresentationSlideKinds.Product, reason, item.EffectiveSource());
     }
 
     private async Task<IReadOnlyList<VisitObjectionCategoryDto>> CategoriesAsync(

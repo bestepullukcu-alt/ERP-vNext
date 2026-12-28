@@ -1,0 +1,10 @@
+Mongo address sources in the test project (every line):
+services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditTestMongo.cs:20:/// (≥ 27022 — never the developer's 27017), a temporary dbpath, stopped by its own process at the end. No mongod → the
+services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditTestMongo.cs:41:        var settings = MongoClientSettings.FromConnectionString(ConnectionString);
+services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditTestMongo.cs:44:        return new MongoClient(settings);
+services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditTestMongo.cs:72:        var direct = new MongoClient(new MongoClientSettings
+services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditTestMongo.cs:85:        ConnectionString = $"mongodb://127.0.0.1:{Port}/?replicaSet={ReplicaSet}&directConnection=true";
+services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditTestMongo.cs:158:            Environment.GetEnvironmentVariable("DITEN_TEST_MONGOD"),
+
+assertions:
+ok: only mongodb://127.0.0.1:{Port} (Port = FreePort() >= 27022, the started child's --port); DITEN_TEST_MONGOD is the binary path (File.Exists)

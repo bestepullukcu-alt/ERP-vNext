@@ -1,0 +1,242 @@
+{
+  "kind": "Portable exact-source snapshots for PVG owner review; no source mutation or runtime proof",
+  "basis": "Git blob bytes, unchanged; Ali reviewed his disk, equivalence to his disk was not measured",
+  "local_pvg_commit_not_published": "f19600f40f337ea6e412998900994312cc94394b",
+  "fu03_pr520_commit": "9c5ae4953d5a1476b7a10de304038460012f67da",
+  "files": [
+    {
+      "archive_path": "sources/01-AGENTS.md",
+      "original_path": "AGENTS.md",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+      "bytes": 21989,
+      "sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+      "utf8_lines": 310
+    },
+    {
+      "archive_path": "sources/02-audit-trail-standard.md",
+      "original_path": ".antigravity/rules/audit-trail-standard.md",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "c540a53b478b628bd8d53f3751c36cc334d59230",
+      "bytes": 33228,
+      "sha256": "72e3f6d4b6039eff35f634704ce97b2eb5cd34ad60ac24526b771960def41622",
+      "utf8_lines": 373
+    },
+    {
+      "archive_path": "sources/03-docs-organization.md",
+      "original_path": ".antigravity/rules/docs-organization.md",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "bytes": 8891,
+      "sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "utf8_lines": 159
+    },
+    {
+      "archive_path": "sources/04-MOD-0230-case-intake-triage.md",
+      "original_path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "bytes": 526854,
+      "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "utf8_lines": 3583
+    },
+    {
+      "archive_path": "sources/05-SafetyCaseIntake.cs",
+      "original_path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/SafetyCaseIntake.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "b320dbad8fe226b416cf2a619a0f9f763a882d7a",
+      "bytes": 2943,
+      "sha256": "f92e278ad02e5e385d8aed934e12a0d85864168aa187b1d01bbfba3a8c825d80",
+      "utf8_lines": 76
+    },
+    {
+      "archive_path": "sources/06-PvgIntakeStatus.cs",
+      "original_path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeStatus.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "a7307ac4b524a57c326bf51f42b6a7118975809d",
+      "bytes": 216,
+      "sha256": "03cf598ac848434c74fc89641f6bac74519a3ac22a110c7f34bb1bd6e618daa2",
+      "utf8_lines": 12
+    },
+    {
+      "archive_path": "sources/07-PvgTriageOutcome.cs",
+      "original_path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgTriageOutcome.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "847f4045f70011dfd2eecf060aa7398b29074e41",
+      "bytes": 132,
+      "sha256": "f289aca392eb1a4a128b44174d455b55a2c028f6041bedd983c930fac05beb56",
+      "utf8_lines": 8
+    },
+    {
+      "archive_path": "sources/08-PvgIntakeOptionSets.cs",
+      "original_path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeOptionSets.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "527668b1e4eecc2b949b827e5c1d53137b225ede",
+      "bytes": 905,
+      "sha256": "36ff46944d5e98e8eca101cb55e039c426f6b5986973c9687afc3ac79f2bafcb",
+      "utf8_lines": 29
+    },
+    {
+      "archive_path": "sources/09-PvgIntakeFieldDefinition.cs",
+      "original_path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeFieldDefinition.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "e2a959b7c9c78f534f68ca0595c56573a7a49ecc",
+      "bytes": 3449,
+      "sha256": "0475a2136f2f00fd9ab1a151edb1dc972202cd25b4187a5e94de58e7bdda69ae",
+      "utf8_lines": 46
+    },
+    {
+      "archive_path": "sources/10-PvgFieldSensitivity.cs",
+      "original_path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgFieldSensitivity.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "a1201d5c9a53369fd35ef4fe20857e3107f6d386",
+      "bytes": 178,
+      "sha256": "d2d02c48d2a2812cdfab2e45ebe3b1a03f36375ef4a465b5bff990b996787e7f",
+      "utf8_lines": 10
+    },
+    {
+      "archive_path": "sources/11-PvgIntakeField.cs",
+      "original_path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeField.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "ae55cefcb8f39bf3c8ab304eea1a7e7b1d3dfdc5",
+      "bytes": 983,
+      "sha256": "fd3ccbe2060f54d2826b3356610f2731debc31bab45b87b8a6db11865b6e0555",
+      "utf8_lines": 39
+    },
+    {
+      "archive_path": "sources/12-PvgAuditIntent.cs",
+      "original_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgAuditIntent.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "114a2226cec12d9b988ebeabe80ae923de9a8911",
+      "bytes": 354,
+      "sha256": "cf9a0ae7dd91d2e9625c19faf0e5a1b6a810ff88c4a8660c183b43400ba9a664",
+      "utf8_lines": 12
+    },
+    {
+      "archive_path": "sources/13-PvgIntakeDraftApplicationService.cs",
+      "original_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "bytes": 36596,
+      "sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+      "utf8_lines": 875
+    },
+    {
+      "archive_path": "sources/14-PvgIntakeDraftValidator.cs",
+      "original_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftValidator.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "42e4e33955e8e0aac78f31e91bd1080855e5bb36",
+      "bytes": 17512,
+      "sha256": "a0fd788e0b5f33f28d2b390bfe4f88a9702e975f9d055719b8c1447e1a9cb405",
+      "utf8_lines": 496
+    },
+    {
+      "archive_path": "sources/15-PvgCaseIntakeTriageEndpoints.cs",
+      "original_path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718",
+      "bytes": 25799,
+      "sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+      "utf8_lines": 694
+    },
+    {
+      "archive_path": "sources/16-PvgMongoIntakeDraftStore.cs",
+      "original_path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoIntakeDraftStore.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "3360fe5d43edfef4d482fd729d0dbc0e9306d631",
+      "bytes": 11199,
+      "sha256": "3ef6fbc45a34d963b2d6c01247c0b4a292c4abac73a9a787b3cb71244238e3a0",
+      "utf8_lines": 273
+    },
+    {
+      "archive_path": "sources/17-PvgIntakeDraftDocument.cs",
+      "original_path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgIntakeDraftDocument.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "76f90e7c28028b7878dbc20ad8fb3ea8afcd6d78",
+      "bytes": 3874,
+      "sha256": "b64772594119d41f9bfee7366c4292b18124d68f3559a16143a375b854727d28",
+      "utf8_lines": 112
+    },
+    {
+      "archive_path": "sources/18-CentralAuditRecorder.cs",
+      "original_path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/CentralAuditRecorder.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "dbef118958a3ad87bb88b6866b6ae62743dee5a0",
+      "bytes": 10500,
+      "sha256": "79b9a441b399d1cdf47371da89dab7f223d1b7e9587535b0a35dc0ea1f71eeb6",
+      "utf8_lines": 236
+    },
+    {
+      "archive_path": "sources/19-PlatformCentralAuditClient.cs",
+      "original_path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/PlatformCentralAuditClient.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "136c2d5f9b9e5c62e3233d0b83930e5791d3beee",
+      "bytes": 5208,
+      "sha256": "fe73c8d8a499c1fc1f918a7ab3b070821b2d3959309bc34a71769c781af19e52",
+      "utf8_lines": 122
+    },
+    {
+      "archive_path": "sources/20-ICentralAuditScope.cs",
+      "original_path": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/ICentralAuditScope.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "9228466153fb8f2b4b822dfed1fb533703eb3e9d",
+      "bytes": 1833,
+      "sha256": "3dd122b1a8f50985a45bbfa890c79a073027f100629bfb0af9733bac629e9b99",
+      "utf8_lines": 42
+    },
+    {
+      "archive_path": "sources/21-AuditEnums.cs",
+      "original_path": "services/Diten.Platform/src/Diten.Platform.Domain/Enums/AuditEnums.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "fc4fa8d7c889897b1c3cd7645af5c66b408d08b1",
+      "bytes": 2459,
+      "sha256": "b398129fc4018978e220988f398a5e4e3f274b960570f17ca54041a5c74d5d30",
+      "utf8_lines": 91
+    },
+    {
+      "archive_path": "sources/22-AuditService.cs",
+      "original_path": "services/Diten.Platform/src/Diten.Platform.Application/Features/Audit/AuditService.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "69c1be90516f8b5c02135e28dcb318a5caab9ca9",
+      "bytes": 10620,
+      "sha256": "796e551f190740e864f3919a0e9497eac2ee843c5512567c39e91fa3b496a351",
+      "utf8_lines": 264
+    },
+    {
+      "archive_path": "sources/23-AuditCorrelation.cs",
+      "original_path": "services/Diten.Platform/src/Diten.Platform.Application/Contracts/Audit/AuditCorrelation.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "6b67c0f78d4a0071049732d6fff39a03b53da998",
+      "bytes": 2368,
+      "sha256": "38e9e8434602634810339ffdfee345de881ec390051eb24f8de99aa873a89ca8",
+      "utf8_lines": 53
+    },
+    {
+      "archive_path": "sources/24-AuditActorTypeResolver.cs",
+      "original_path": "services/Diten.Platform/src/Diten.Platform.Application/Contracts/Audit/AuditActorTypeResolver.cs",
+      "source_commit": "f19600f40f337ea6e412998900994312cc94394b",
+      "git_blob": "510edaf5be059fffb02da6154e345c7cb7899932",
+      "bytes": 4007,
+      "sha256": "049bad0a89941dfbf97e0f6b2baa7b17c2b02fb40c6b90df053d8cc579790d6c",
+      "utf8_lines": 74
+    },
+    {
+      "archive_path": "sources/25-MOD-0021-FU03-central-audit-forwarder-extensions.md",
+      "original_path": "execution/domains/platform-shared-services/module-packs/MOD-0021-FU03-central-audit-forwarder-extensions.md",
+      "source_commit": "9c5ae4953d5a1476b7a10de304038460012f67da",
+      "git_blob": "28b4bc8b680984e2cdec8d3de50153fc73b4bd19",
+      "bytes": 122241,
+      "sha256": "3dc65ab1a8c86b6f39f5d2d5d06db4f19a919e7ecff00d129c9d31bafca6e9ea",
+      "utf8_lines": 876
+    },
+    {
+      "archive_path": "sources/26-2026-12-08-3dc65ab1.md",
+      "original_path": "docs/records/reviews/MOD-0021-FU03/2026-12-08-3dc65ab1.md",
+      "source_commit": "9c5ae4953d5a1476b7a10de304038460012f67da",
+      "git_blob": "d8c5dba4250475fea58a29ee8e077fde78ccbc4b",
+      "bytes": 3968,
+      "sha256": "2a270cb3a04b284d8985de5c4ca7f57562361c3743b4be2675cee96866756850",
+      "utf8_lines": 22
+    }
+  ]
+}

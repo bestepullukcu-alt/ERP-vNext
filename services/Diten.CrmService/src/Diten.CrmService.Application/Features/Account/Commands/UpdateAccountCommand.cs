@@ -29,7 +29,7 @@ public sealed record UpdateAccountCommand(
     string? Notes,
     string? LogoDataUri = null,
     int? ExpectedVersion = null,
-    bool RemoveLogo = false) : IRequest<Response<bool>>, ICentralAuditDeclaration
+    bool RemoveLogo = false) : IRequest<Response<AccountUpdateResult>>, ICentralAuditDeclaration
 {
     public CentralAuditMetadata CentralAudit => CrmCentralAudit.Update(AccountAudit.Entity);
     public Guid? CentralAuditEntityId(object? response) => Id;

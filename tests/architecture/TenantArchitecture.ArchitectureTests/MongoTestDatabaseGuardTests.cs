@@ -106,7 +106,18 @@ public class MongoTestDatabaseGuardTests
         // In the same round three MDM files LEFT this list (fixed names now): AuditIntentDeliveryMongoTests,
         // LegalEntityMongoRoundTripTests, ProductAbbreviationRegisterMongoTests.
         "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/ApiStartupExecutionModeTests.cs",
-        "services/Diten.Platform/tests/Diten.Platform.Application.Tests/Audit/AuditOutboxTemporalStorageMigrationMongoTests.cs"
+        "services/Diten.Platform/tests/Diten.Platform.Application.Tests/Audit/AuditOutboxTemporalStorageMigrationMongoTests.cs",
+        // Same category, MOD-0021-FU03 DL-2 (2026-12-14, #540): CentralAuditTestMongo names a database per run ONLY
+        // inside a single-member replica set the fixture itself starts (mongod binary from DITEN_TEST_MONGOD or the
+        // usual install paths) on a free loopback port >= 27022 with its own --dbpath under the temp directory, and
+        // stops by its own process on dispose. Its subject is the server's shape too: the library's V2 / refusal /
+        // enlistment rules are measured on real transactions, which need a replica set the shared instance is not.
+        // Its connection string is built only from that port; there is NO fallback variable or shared address
+        // (measured: docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/kanit-540-02 — shared 27017 test
+        // databases before = after = 0). It came under this guard when the project moved under .../tests/ (cross-DB
+        // gate). CONTROL TOWER accepted the entry on the same terms (2026-12-14): no database per run on the SHARED
+        // instance.
+        "services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditTestMongo.cs"
     };
 
     private static readonly string[] KnownTestSideIndexBuild =

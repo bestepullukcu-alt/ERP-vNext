@@ -1,5 +1,6 @@
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
+using Diten.CrmService.Application.Common.ReferenceValidation;
 using Diten.CrmService.Application.Features.Approvals;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PriceLists.Commands;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PriceLists.Validators;
@@ -15,8 +16,10 @@ namespace Diten.CrmService.Application.Features.Commercial.Pricing.PriceLists.Ha
 public sealed class PriceListCommandContext
 {
     public PriceListCommandContext(ITenantContext tenant, IActorContext actor, IPriceListRepository lists, IPriceListItemRepository items,
-        IPricingLegalEntityDirectory legalEntities, PriceListItemWriter itemWriter, PricingChangeLogWriter log, TimeProvider? clock = null)
+        IPricingLegalEntityDirectory legalEntities, PriceListItemWriter itemWriter, PricingChangeLogWriter log, IReferenceDataValidator references,
+        TimeProvider? clock = null)
     {
+        References = references;
         Tenant = tenant;
         Actor = actor;
         Lists = lists;
@@ -35,6 +38,9 @@ public sealed class PriceListCommandContext
     public PriceListItemWriter ItemWriter { get; }
     public PricingChangeLogWriter Log { get; }
     public TimeProvider Clock { get; }
+
+    /// <summary>PL-CUR — the BRD read of the currency set (<see cref="PricingCurrencyReference"/>).</summary>
+    public IReferenceDataValidator References { get; }
 
     public async Task<PriceList?> GetAsync(Guid tenantId, Guid id, CancellationToken ct)
         => await Lists.GetByIdAsync(tenantId, id, ct) is { } list && list.TenantId == tenantId && !list.IsDeleted ? list : null;
@@ -77,6 +83,11 @@ public sealed class CreatePriceListHandler : IRequestHandler<CreatePriceListComm
         if (PriceListValidator.CheckPeriod(input.ValidFrom!.Value, input.ValidTo) is { } period)
         {
             return PricingCommon.Fail<PriceListDto>(period.Code, period.Message, 400);
+        }
+
+        if (await PricingCurrencyReference.CheckAsync(_c.References, [input.Currency], ct) is { } currency)
+        {
+            return PricingCommon.Fail<PriceListDto>(currency.Code, currency.Message, currency.Status);
         }
 
         var lookup = await _c.LegalEntities.GetAsync(input.LegalEntityId!.Value, ct);
@@ -141,6 +152,12 @@ public sealed class UpdatePriceListHandler : IRequestHandler<UpdatePriceListComm
         if (input.LegalEntityId is { } le && le != Guid.Empty)
         {
             return PricingCommon.Invalid<PriceListDto>("The legal entity of a list is fixed; create a new list for another company.");
+        }
+
+        if (input.Currency is not null
+            && await PricingCurrencyReference.CheckAsync(_c.References, [input.Currency], ct) is { } unpublished)
+        {
+            return PricingCommon.Fail<PriceListDto>(unpublished.Code, unpublished.Message, unpublished.Status);
         }
 
         var list = await _c.GetAsync(tenantId, request.Id, ct);

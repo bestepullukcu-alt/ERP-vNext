@@ -21,7 +21,7 @@ const friday = C0.addDays(nextMonday, 4); // next week: the actions are open (no
 const visits = [
   { plannedVisitId: 'a1', plannedDate: friday, weekStart: nextMonday, startTime: '10:15', endTime: '10:45', durationMinutes: 30, targetType: 'contact', targetId: 't1', accountId: 'acc1', contactId: 't1',
     targetDisplayName: 'Dr. Ayşe Kaya', accountDisplayName: 'Hacettepe Hastanesi', accountAddress: 'Sıhhiye, Ankara', specialtyCode: 'SPEC_CARD_X', specialtyLabel: 'Kardiyoloji', badges: ['KOL'],
-    workStatus: 'planned', plannedContent: [{ productId: 'p1', productName: 'Tutukon', role: 'promo', steps: [{ title: 'Açılış' }, { title: 'Klinik' }] }, { productId: 'p2', productName: 'Almiba', role: 'reminder', steps: [] }], isPinned: true, pinnedTime: '10:15' },
+    workStatus: 'planned', plannedContent: [{ productId: 'p1', productName: 'Tutukon', role: 'promo', steps: [{ title: 'Açılış' }, { title: 'Klinik' }] }, { productId: 'p2', productName: 'Almiba', role: 'reminder', steps: [], warnings: ['journey_audience_mismatch', 'ambiguous_journey'] }], isPinned: true, pinnedTime: '10:15' },
   { plannedVisitId: 'a3', plannedDate: C0.addDays(nextMonday, 1), weekStart: nextMonday, startTime: '09:00', endTime: '09:20', targetType: 'contact', targetId: 't3', contactId: 't3', targetDisplayName: 'Dr. Can',
     workStatus: 'missed', reportDeadline: new Date(Date.now() + 3600e3 * 3).toISOString(), plannedContent: [{ productId: 'p1', productName: 'Tutukon' }] },
   { plannedVisitId: null, previewKey: 'k1', plannedDate: friday, weekStart: nextMonday, targetType: 'contact', targetId: 't2', targetDisplayName: '018 KLİNİK', workStatus: 'draft', plannedContent: [] }];
@@ -53,6 +53,8 @@ global.window.VisitWorkspaceL10n = { WeekLabel: '{0}. Hafta', Unplaced: '⚠ {0}
   LegendPinned: 'sabit', LegendUnplanned: 'plan dışı', LegendProduct: 'ÜRÜN', RolePromo: 'tanıtım', RoleReminder: 'hatırlatma',
   DetailPinned: 'Güne sabit', AlertTitle_planned: 'Hafta onaylı', AlertText_planned: 'Güne taşımak için haftayı yeniden açın.',
   EstimateLine: '{0} tanıtım + {1} hatırlatma + rapor ≈ {2} dk', DetailFrequency: 'Sıklık: dönemde {0} · {1}', ContentSteps: '{0} içerik adımı',
+  NoPresentationContent: 'Sunum içeriği yok', ContentReason_no_approved_content: 'Bu ürün için yayımlanmış içerik yok.',
+  ContentReason_ambiguous_journey: 'Bu ürün için birden fazla içerik yolculuğu var; pazarlama birini seçmeli.',
   DlgTab_cancel: 'İptal et', DlgTab_notDone: 'Yapılamadı', DlgTab_reschedule: 'Ertele', DlgMean_reschedule: 'Başka güne kaydırın; yeni tarih seçin.',
   DlgConfirm_reschedule: 'Ziyareti ertele', CardMarkLeft: 'İşaretlemek için {0} sa', DlgRescheduleTitle: 'Ertele', Action_reschedule: 'Ertele', Action_cancel: 'İptal et' };
 require(dir + '/VisitWorkspace/visit-workspace.js');

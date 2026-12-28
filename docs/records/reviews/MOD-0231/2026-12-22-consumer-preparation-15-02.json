@@ -1,0 +1,116 @@
+{
+  "review_kind": "Independent narrow revision-01 document/source re-review; not formal/HIGH",
+  "reviewer": "/root/pvg_mod0231_consumer_review_15; same independent reviewer, not author/root",
+  "requested_profile": "inherited Codex; no override",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "source_commit": "bbe6e116ed6d10396d645bd7e748e395e1d57aa2",
+  "verdict": "UYGUN",
+  "verdict_scope": "Only the exact revision-01 preparation documents; no code GO, human pack approval, dispatch, integration/test PASS, consumer acceptance or module completion.",
+  "open_findings": 0,
+  "new_findings": 0,
+  "semantic_blocking_findings": 0,
+  "findings": [],
+  "resolved_prior_findings": [
+    {
+      "id": "F-1",
+      "severity": "LOW",
+      "status": "closed_for_revision_01_only",
+      "source": [
+        "author/revision-01/CONSUMER-REUSE.md:30",
+        "author/revision-01/CONSUMER-REUSE.md:38",
+        "author/revision-01/CONSUMER-REUSE.md:39",
+        "bbe6e116ed6d10396d645bd7e748e395e1d57aa2:services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingResult.cs:16",
+        "bbe6e116ed6d10396d645bd7e748e395e1d57aa2:services/Diten.PvgService/src/Diten.PvgService.Application/CaseProcessing/PvgCaseProcessingValidator.cs:96-111"
+      ],
+      "problem": "Original citations pointed to PR:15 rather than Succeeded at 16, and PV:96-109 omitted workflow/evidence checks at 110-111.",
+      "correction": "Measured exactly two PR:15 to PR:16 replacements and one PV:96-109 to PV:96-111 replacement, with all other consumer bytes unchanged. Reread source supports all three corrected citations.",
+      "original_review_preserved": true
+    }
+  ],
+  "frozen_revision_inputs_verified": [
+    {
+      "path": "author/revision-01/CONSUMER-REUSE.md",
+      "bytes": 9078,
+      "sha256": "4791cbcc78bb750b2df1924ca0bb3e606f7f60efe72cfb0d579ab5f029742b7d",
+      "utf8": true,
+      "lf_only": true,
+      "bom": false
+    },
+    {
+      "path": "author/revision-01/SOURCE-PINS.json",
+      "bytes": 12141,
+      "sha256": "23cedd89ba58b5f68adfae3f76c9c19b7d9e3b72526e2daba798632f38bfde05",
+      "utf8": true,
+      "lf_only": true,
+      "bom": false
+    },
+    {
+      "path": "author/revision-01/REPORT.md",
+      "bytes": 3718,
+      "sha256": "cf43612c4e89ea6288548bf9596796044fe84fd8a23a27e72a476cde52a11ac4",
+      "utf8": true,
+      "lf_only": true,
+      "bom": false
+    }
+  ],
+  "preserved_originals_and_first_review": [
+    {
+      "path": "author/CONSUMER-REUSE.md",
+      "bytes": 9078,
+      "sha256": "3b6e1362d948fb81ce911f358fe6e6dff71573523938e1870060b257a3aaaa03"
+    },
+    {
+      "path": "author/SOURCE-PINS.json",
+      "bytes": 12141,
+      "sha256": "23cedd89ba58b5f68adfae3f76c9c19b7d9e3b72526e2daba798632f38bfde05"
+    },
+    {
+      "path": "author/REPORT.md",
+      "bytes": 2025,
+      "sha256": "99d78562b10c6326e55ff5c14017d8d448e2e679d35881cae3f1150152abc0c6"
+    },
+    {
+      "path": "review/REPORT.md",
+      "bytes": 4772,
+      "sha256": "c3aaeefd2435a88dce4bb52f768ddaba7d6d9d6d6d278399da8304d5e4cfb33d"
+    },
+    {
+      "path": "review/FINDINGS.json",
+      "bytes": 3473,
+      "sha256": "05b6d53b83ae70fb21b3eb2e079342960567787997bd9be6cd5a78fd83397a00"
+    }
+  ],
+  "difference_measurement": {
+    "consumer_equals_original_with_only_requested_replacements": true,
+    "PR_15_to_16_count": 2,
+    "PV_range_96_109_to_111_count": 1,
+    "source_pins_identical_bytes": true,
+    "author_report_original_prefix_identical": true,
+    "author_report_appended_bytes": 1693
+  },
+  "source_pin_reverification": {
+    "count": 24,
+    "mismatches": 0,
+    "scope": "Full source Git blob IDs/SHA256/bytes/logical lines independently remeasured; source reading extent recorded separately in REPORT.md."
+  },
+  "start_snapshot": {
+    "HEAD": "bbe6e116ed6d10396d645bd7e748e395e1d57aa2",
+    "branch": "chore/ct/pvg-ct-01",
+    "status": ""
+  },
+  "end_snapshot": {
+    "HEAD": "bbe6e116ed6d10396d645bd7e748e395e1d57aa2",
+    "branch": "chore/ct/pvg-ct-01",
+    "status": "",
+    "diff_names": "",
+    "cached_diff_names": ""
+  },
+  "repo_changes_observed": false,
+  "limitations": [
+    "Prior independent review remains historical KOŞULLU with open LOW1; this separate verdict closes F-1 only for revision-01.",
+    "Source semantic reread is bounded to listed producer/consumer/create/fixture and pack/domain ranges; no whole-repository absence claim.",
+    "No discovery rerun, Blueprint XLSX reading, 695-ref independent semantic audit, runtime, coverage, product/test/checker/build/restore/install/scratch/normal-gate execution or Git mutation.",
+    "Authority/provenance/clinical/lifecycle/CaseGuard decisions and person mappings remain open; documents do not deliver them."
+  ]
+}

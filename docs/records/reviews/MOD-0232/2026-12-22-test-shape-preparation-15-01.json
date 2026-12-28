@@ -1,0 +1,46 @@
+{
+  "format": "MOD-0232 independent document-only review",
+  "source_commit": "bbe6e116ed6d10396d645bd7e748e395e1d57aa2",
+  "requested_profile": "Codex inherited; no override",
+  "actual_model_effort": "unknown/unmeasured",
+  "verdict": "UYGUN",
+  "verdict_scope": "Static feasibility of placing existing 81 planned cells into future typed tests; not formal/HIGH pack review, approval, code GO, dispatch or completion",
+  "open_findings": 1,
+  "blocking_findings": 0,
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "LOW",
+      "blocking": false,
+      "status": "open",
+      "source": {
+        "proposal": "author/TEST-SHAPE.md:16",
+        "actual": "bbe6e116ed6d10396d645bd7e748e395e1d57aa2:services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingInMemoryServiceTests.cs:359-412; file ends at 430"
+      },
+      "problem": "T2:363–440 citation excludes the Create factory declaration at 359 and exceeds the 430-line pinned blob; listed signatures are correct.",
+      "correction": "In a future author revision cite T2:359–412 or individual declarations 359,371,384,397,406; frozen author was not changed."
+    }
+  ],
+  "verified_source_objects": 21,
+  "source_pin_mismatches": 0,
+  "executed_product_tests": false,
+  "runtime_prerequisites_measured": false,
+  "partial_inspection": [
+    "Blueprint XLSX not directly opened",
+    "695 discovery ref lines and all historical upstream sources not semantically audited",
+    "No discovery/preflight/checker/build/restore/install/test/runtime/coverage/mutation or normal gate execution"
+  ],
+  "future_conditions": [
+    "Culture witness prerequisite remains unmeasured",
+    "Version-bound human approval and authorized account/HIGH/model-mode/prompt/READY/dispatch plus separate Root code GO remain open",
+    "Production mutation needs separate explicit authority"
+  ],
+  "repository_observation": {
+    "begin_head": "bbe6e116ed6d10396d645bd7e748e395e1d57aa2",
+    "end_head": "bbe6e116ed6d10396d645bd7e748e395e1d57aa2",
+    "branch": "chore/ct/pvg-ct-01",
+    "begin_status": "clean",
+    "end_status": "clean"
+  },
+  "author_mutated": false
+}

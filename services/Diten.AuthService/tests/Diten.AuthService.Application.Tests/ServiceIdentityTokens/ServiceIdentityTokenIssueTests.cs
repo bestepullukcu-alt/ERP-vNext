@@ -161,6 +161,17 @@ public sealed class ServiceIdentityTokenIssueTests
     [InlineData("Diten.Procurement", "TRUSTED_MDM_REFERENCE_CONSUMER")]
     [InlineData("diten.manufacturing", "TRUSTED_MDM_REFERENCE_CONSUMER")]
     [InlineData("Diten.Manufacturing", "trusted_mdm_reference_consumer")]
+    // MOD-0033-FU04 DL-1 AC-9: the receiver, the other clients and spellings of Diten.SupplyChain × the new audience.
+    [InlineData("Diten.Procurement", "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER")]
+    [InlineData("Diten.MDM", "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER")]
+    [InlineData("Diten.Manufacturing", "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER")]
+    [InlineData("Diten.GOAL", "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER")]
+    [InlineData("Diten.SupplyChainService", "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER")]
+    [InlineData("diten.supplychain", "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER")]
+    [InlineData("Diten.SupplyChain", "trusted_supplier_eligibility_consumer")]
+    // MOD-0033-FU05 DL-1 AC-8: Diten.Platform × an audience it receives itself, and a case variant of its name.
+    [InlineData("Diten.Platform", "TRUSTED_WORKFLOW_CONSUMER")]
+    [InlineData("diten.platform", "TRUSTED_MDM_REFERENCE_CONSUMER")]
     public void Issuer_defends_the_first_bounded_pair(string serviceName, string audience)
     {
         using var rsa = RSA.Create(2048);
@@ -266,6 +277,157 @@ public sealed class ServiceIdentityTokenIssueTests
         Assert.Equal(serviceName, jwt.Claims.Single(x => x.Type == "service_name").Value);
     }
 
+    // ── MOD-0033-FU04 DL-1 AC-2 / AC-9: the supplier eligibility client gets one RS256 token naming Procurement ─────
+
+    private const string SupplierEligibility = "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER";
+    private const string EligibilityCode = "svc-supplychain-supplier-eligibility";
+
+    [Fact]
+    public async Task Registered_supplier_eligibility_client_gets_one_rs256_token_naming_the_procurement_receiver()
+    {
+        using var rsa = RSA.Create(2048);
+        var now = DateTimeOffset.UtcNow;
+        var verifier = new ServiceClientCredentialVerifier();
+        var identity = ReferenceClient(verifier, EligibilityCode, "Diten.SupplyChain", SupplierEligibility);
+        var tenantA = Guid.NewGuid();
+        var handler = new IssueServiceIdentityTokenHandler(
+            new SingleIdentity(identity), new SingleGrant(tenantA, identity.Id, SupplierEligibility), verifier,
+            RealIssuer(rsa, now), new AcceptingAudit(), new FrozenTimeProvider(now));
+
+        var response = await handler.Handle(
+            new IssueServiceIdentityTokenCommand(EligibilityCode, "reference-secret", tenantA, SupplierEligibility), CancellationToken.None);
+
+        Assert.True(response.IsSuccessful);
+        Assert.Equal(300, response.Data!.ExpiresIn);
+        var jwt = new JwtSecurityTokenHandler().ReadJwtToken(response.Data.AccessToken);
+        Assert.Equal(SecurityAlgorithms.RsaSha256, jwt.Header.Alg);
+        Assert.Equal("service-key-1", jwt.Header.Kid);
+        Assert.Equal(SupplierEligibility, Assert.Single(jwt.Audiences));
+        Assert.Equal("Diten.SupplyChain", jwt.Claims.Single(x => x.Type == "service_name").Value);
+        Assert.Equal(tenantA.ToString("D"), jwt.Claims.Single(x => x.Type == "tenant_id").Value);
+        Assert.Equal(ServiceClientIdentityIds.FromClientCode(EligibilityCode).ToString("D"), jwt.Subject);
+        Assert.Equal("service", jwt.Claims.Single(x => x.Type == "actor_type").Value);
+        var iat = long.Parse(jwt.Claims.Single(x => x.Type == JwtRegisteredClaimNames.Iat).Value);
+        var nbf = long.Parse(jwt.Claims.Single(x => x.Type == JwtRegisteredClaimNames.Nbf).Value);
+        var exp = long.Parse(jwt.Claims.Single(x => x.Type == JwtRegisteredClaimNames.Exp).Value);
+        Assert.Equal(iat, nbf);
+        Assert.Equal(300, exp - nbf);
+        Assert.Equal(
+            new[] { "actor_type", "aud", "exp", "iat", "iss", "jti", "nbf", "service_name", "sub", "tenant_id" },
+            jwt.Claims.Select(x => x.Type).OrderBy(x => x, StringComparer.Ordinal).ToArray());
+        Assert.DoesNotContain("reference-secret", response.Data.AccessToken, StringComparison.Ordinal);
+    }
+
+    // AC-9: the handler still maps an issuer refusal to 503 for the new pair (the issuer's own defense is above).
+    [Fact]
+    public async Task Issuer_refusal_for_the_supplier_eligibility_client_maps_to_503()
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var identity = ReferenceClient(verifier, EligibilityCode, "Diten.SupplyChain", SupplierEligibility);
+        var tenantA = Guid.NewGuid();
+        var invalidIssuer = new ServiceIdentityTokenIssuer(Options.Create(new ServiceIdentityTokenIssuerOptions
+        {
+            Issuer = "issuer",
+            ActiveKeyId = "key",
+            ActivePrivateKeyPem = "not-a-pem",
+            TokenLifetimeSeconds = 300
+        }), TimeProvider.System);
+        var handler = new IssueServiceIdentityTokenHandler(
+            new SingleIdentity(identity), new SingleGrant(tenantA, identity.Id, SupplierEligibility), verifier,
+            invalidIssuer, new AcceptingAudit(), TimeProvider.System);
+
+        var response = await handler.Handle(
+            new IssueServiceIdentityTokenCommand(EligibilityCode, "reference-secret", tenantA, SupplierEligibility), CancellationToken.None);
+
+        Assert.Equal(503, response.StatusCode);
+        Assert.Null(response.Data);
+    }
+
+    [Fact]
+    public void Issuer_emits_the_supplier_eligibility_audience_for_supply_chain_directly()
+    {
+        using var rsa = RSA.Create(2048);
+        var issued = RealIssuer(rsa, DateTimeOffset.UtcNow).Issue(Guid.NewGuid(), "Diten.SupplyChain", Guid.NewGuid(), SupplierEligibility);
+        var jwt = new JwtSecurityTokenHandler().ReadJwtToken(issued.AccessToken);
+
+        Assert.Equal(SupplierEligibility, Assert.Single(jwt.Audiences));
+        Assert.Equal("Diten.SupplyChain", jwt.Claims.Single(x => x.Type == "service_name").Value);
+    }
+
+    // ── MOD-0033-FU05 DL-1 AC-4 / AC-8: svc-platform gets one RS256 token naming MDM ────────────────────────────────
+
+    [Fact]
+    public async Task Registered_platform_client_gets_one_rs256_token_naming_the_mdm_receiver()
+    {
+        using var rsa = RSA.Create(2048);
+        var now = DateTimeOffset.UtcNow;
+        var verifier = new ServiceClientCredentialVerifier();
+        var identity = ReferenceClient(verifier, "svc-platform", "Diten.Platform");
+        var tenantA = Guid.NewGuid();
+        var handler = new IssueServiceIdentityTokenHandler(
+            new SingleIdentity(identity), new SingleGrant(tenantA, identity.Id, MdmReference), verifier,
+            RealIssuer(rsa, now), new AcceptingAudit(), new FrozenTimeProvider(now));
+
+        var response = await handler.Handle(
+            new IssueServiceIdentityTokenCommand("svc-platform", "reference-secret", tenantA, MdmReference), CancellationToken.None);
+
+        Assert.True(response.IsSuccessful);
+        Assert.Equal(300, response.Data!.ExpiresIn);
+        var jwt = new JwtSecurityTokenHandler().ReadJwtToken(response.Data.AccessToken);
+        Assert.Equal(SecurityAlgorithms.RsaSha256, jwt.Header.Alg);
+        Assert.Equal("service-key-1", jwt.Header.Kid);
+        Assert.Equal(MdmReference, Assert.Single(jwt.Audiences));
+        Assert.Equal("Diten.Platform", jwt.Claims.Single(x => x.Type == "service_name").Value);
+        Assert.Equal(tenantA.ToString("D"), jwt.Claims.Single(x => x.Type == "tenant_id").Value);
+        Assert.Equal(ServiceClientIdentityIds.FromClientCode("svc-platform").ToString("D"), jwt.Subject);
+        Assert.Equal("service", jwt.Claims.Single(x => x.Type == "actor_type").Value);
+        var iat = long.Parse(jwt.Claims.Single(x => x.Type == JwtRegisteredClaimNames.Iat).Value);
+        var nbf = long.Parse(jwt.Claims.Single(x => x.Type == JwtRegisteredClaimNames.Nbf).Value);
+        var exp = long.Parse(jwt.Claims.Single(x => x.Type == JwtRegisteredClaimNames.Exp).Value);
+        Assert.Equal(iat, nbf);
+        Assert.Equal(300, exp - nbf);
+        Assert.Equal(
+            new[] { "actor_type", "aud", "exp", "iat", "iss", "jti", "nbf", "service_name", "sub", "tenant_id" },
+            jwt.Claims.Select(x => x.Type).OrderBy(x => x, StringComparer.Ordinal).ToArray());
+        Assert.DoesNotContain("reference-secret", response.Data.AccessToken, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Issuer_emits_the_mdm_reference_audience_for_platform_directly()
+    {
+        using var rsa = RSA.Create(2048);
+        var issued = RealIssuer(rsa, DateTimeOffset.UtcNow).Issue(Guid.NewGuid(), "Diten.Platform", Guid.NewGuid(), MdmReference);
+        var jwt = new JwtSecurityTokenHandler().ReadJwtToken(issued.AccessToken);
+
+        Assert.Equal(MdmReference, Assert.Single(jwt.Audiences));
+        Assert.Equal("Diten.Platform", jwt.Claims.Single(x => x.Type == "service_name").Value);
+    }
+
+    // AC-8: the handler still maps an issuer refusal to 503 for the new pair.
+    [Fact]
+    public async Task Issuer_refusal_for_the_platform_client_maps_to_503()
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var identity = ReferenceClient(verifier, "svc-platform", "Diten.Platform");
+        var tenantA = Guid.NewGuid();
+        var invalidIssuer = new ServiceIdentityTokenIssuer(Options.Create(new ServiceIdentityTokenIssuerOptions
+        {
+            Issuer = "issuer",
+            ActiveKeyId = "key",
+            ActivePrivateKeyPem = "not-a-pem",
+            TokenLifetimeSeconds = 300
+        }), TimeProvider.System);
+        var handler = new IssueServiceIdentityTokenHandler(
+            new SingleIdentity(identity), new SingleGrant(tenantA, identity.Id, MdmReference), verifier,
+            invalidIssuer, new AcceptingAudit(), TimeProvider.System);
+
+        var response = await handler.Handle(
+            new IssueServiceIdentityTokenCommand("svc-platform", "reference-secret", tenantA, MdmReference), CancellationToken.None);
+
+        Assert.Equal(503, response.StatusCode);
+        Assert.Null(response.Data);
+    }
+
     private const string MdmReference = "TRUSTED_MDM_REFERENCE_CONSUMER";
 
     private static ServiceIdentityTokenIssuer RealIssuer(RSA rsa, DateTimeOffset now) =>
@@ -277,13 +439,14 @@ public sealed class ServiceIdentityTokenIssueTests
             TokenLifetimeSeconds = 300
         }), new FrozenTimeProvider(now));
 
-    private static ServiceClientIdentity ReferenceClient(ServiceClientCredentialVerifier verifier, string clientCode, string serviceName) => new()
+    private static ServiceClientIdentity ReferenceClient(
+        ServiceClientCredentialVerifier verifier, string clientCode, string serviceName, string audience = MdmReference) => new()
     {
         // The registry creates declared clients under the id derived from the code (FU02 §F); FU08 pins `sub` to it.
         Id = ServiceClientIdentityIds.FromClientCode(clientCode),
         ClientCode = clientCode,
         ServiceName = serviceName,
-        AllowedAudience = MdmReference,
+        AllowedAudience = audience,
         ActiveCredentialHash = verifier.Hash("reference-secret"),
         ActiveCredentialVersion = "v1"
     };

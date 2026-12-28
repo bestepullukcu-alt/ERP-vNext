@@ -289,6 +289,10 @@ public sealed class PlannedVisitContentItem
 
     /// <summary>The source, an older (null) item reading as <c>play</c>.</summary>
     public string EffectiveSource() => string.IsNullOrWhiteSpace(Source) ? PlannedVisitContentItemSources.Play : Source;
+
+    /// <summary>WP-VW-W4-FIX-e (§0.1) — a product the rep added after the plan was approved (or on an unplanned visit):
+    /// it is presented and reported, but it never moves a content journey (§0.2, §NE 3).</summary>
+    public bool IsExtra() => string.Equals(Source, PlannedVisitContentItemSources.RepExtra, StringComparison.Ordinal);
 }
 
 /// <summary>WP-VP-3C (K-7) — the sources of a visit's product list, in priority order (an earlier source wins a product
@@ -300,7 +304,11 @@ public static class PlannedVisitContentItemSources
     public const string LastVisit = "last-visit";
     public const string Portfolio = "portfolio";
 
-    public static readonly IReadOnlyList<string> All = new[] { Play, RepPick, LastVisit, Portfolio };
+    /// <summary>WP-VW-W4-FIX-e (§0.1) — an EXTRA product: added by the rep to an approved or unplanned visit. Not a plan
+    /// product: it never advances a journey and the planning engine never counts it as told.</summary>
+    public const string RepExtra = "rep-extra";
+
+    public static readonly IReadOnlyList<string> All = new[] { Play, RepPick, LastVisit, Portfolio, RepExtra };
 }
 
 /// <summary>WP-SB-3b — one step of the path version the visit tells.</summary>

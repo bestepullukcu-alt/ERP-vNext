@@ -175,6 +175,11 @@
 .vw-role { padding: 1px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; border: 1px solid transparent; }
 .vw-role-promo { background: var(--vw-pl); color: var(--vw-pt); border-color: var(--vw-pbd); }
 .vw-role-reminder { background: var(--vw-card); color: var(--vw-h); border-color: var(--vw-bd2); }
+/* WP-VW-W3-FIX-2 — a planned product without presentation content (detail panel) and the "apply products" signs */
+.vw-no-content { color: var(--vw-wa); display: inline-flex; gap: 3px; align-items: center; cursor: help; }
+.vw-content-badge { display: inline-block; margin-inline-start: 6px; padding: 1px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.vw-content-badge-none { background: var(--vw-wab); color: var(--vw-wa); }
+.vw-content-badge-several { background: var(--vw-inb); color: var(--vw-in); }
 .vw-estimate { font-size: 13px; display: flex; gap: 6px; align-items: center; color: var(--vw-h); }
 .vw-prev { padding: 10px 12px; background: var(--vw-soft2); border-radius: 6px; font-size: 13px; }
 .vw-detail-actions { padding: 14px 20px; border-top: 1px solid var(--vw-bd); display: flex; gap: 8px; flex-wrap: wrap; }
@@ -362,3 +367,7 @@
 .vw-qr-full-x { background: transparent; border: 0; color: #fff; font-size: 26px; cursor: pointer; line-height: 1; }
 .vw-qr-full-mid { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
 .vw-qr-full-foot { position: relative; padding: 18px 18px 28px; }
+/* WP-VW-W4-FIX-e — an extra product (added by the rep after the plan) and the shared product picker */
+.vw-extra-chip { padding: 1px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; background: var(--vw-wab); color: var(--vw-wa); }
+.vxp-chip .form-select { width: auto; }
+.vxp-locked { color: var(--vw-mu); }

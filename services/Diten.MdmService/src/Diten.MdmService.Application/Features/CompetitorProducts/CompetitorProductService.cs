@@ -77,6 +77,64 @@ public sealed class CompetitorProductService
         string? reimbursement, string? status, string? q, string? includeProposed, int? page, int? pageSize, CancellationToken ct)
     {
         var all = await _products.ListAsync(TenantId, ct);
+        var rows = Filter(all, productId, company, ingredient, market, reimbursement, status, q, includeProposed)
+            .OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+        var size = Math.Clamp(pageSize ?? DefaultPageSize, 1, 100);
+        var number = Math.Max(page ?? 1, 1);
+        return Response<CompetitorListDto>.Success(new CompetitorListDto(
+            rows.Skip((number - 1) * size).Take(size).Select(r => CompetitorProductDto.From(r)).ToList(), rows.Count, number, size));
+    }
+
+    /// <summary>
+    /// WP-MDM-COMP-UI §NE 1 — a CONTRACT call of the shared server-mode list: the same filters as the legacy call, <c>search</c>
+    /// (wins over <c>q</c>; the same folding over the name and the aliases), sorted on the server by a whitelisted key with the
+    /// id ALWAYS the last key (equal names never move between pages), then cut. <c>Total</c> = the tenant's list before the
+    /// status filter (proposals left out); <c>FilteredTotal</c> = after every filter and the search.
+    /// </summary>
+    public async Task<Response<CompetitorListDto>> ListPageAsync(ListCompetitorProductsQuery query, CancellationToken ct)
+    {
+        if (CompetitorListContract.Invalid(query) is { } invalid)
+        {
+            return CompetitorErrors.Fail<CompetitorListDto>(CompetitorErrors.ListQueryInvalid, invalid, 400);
+        }
+
+        var all = await _products.ListAsync(TenantId, ct);
+        var matching = Sort(Filter(all, query.ProductId, query.Company, query.Ingredient, query.Market, query.Reimbursement, query.Status,
+            query.Search ?? query.Q, query.IncludeProposed), query.OrderBy, query.OrderDir).ToList();
+        var length = query.Length ?? DefaultPageSize;
+        var start = query.Start ?? 0;
+        return Response<CompetitorListDto>.Success(new CompetitorListDto(
+            matching.Skip(start).Take(length).Select(r => CompetitorProductDto.From(r)).ToList(),
+            all.Count(r => r.Status != CompetitorProductStatuses.Proposed),
+            start / length + 1,
+            length,
+            matching.Count));
+    }
+
+    /// <summary>
+    /// WP-MDM-COMP-UI §NE 2 — the export's rows: the contract's filters, search and order (start / length ignored), every
+    /// matching row up to <paramref name="rowCap"/> + 1; <c>Matched</c> is the full count, so the caller refuses an export
+    /// over the cap without writing a partial file.
+    /// </summary>
+    public async Task<Response<CompetitorExportDto>> ExportRowsAsync(ListCompetitorProductsQuery query, int rowCap, CancellationToken ct)
+    {
+        var filter = query with { Start = null, Length = null };
+        if (CompetitorListContract.Invalid(filter) is { } invalid)
+        {
+            return CompetitorErrors.Fail<CompetitorExportDto>(CompetitorErrors.ListQueryInvalid, invalid, 400);
+        }
+
+        var matching = Sort(Filter(await _products.ListAsync(TenantId, ct), filter.ProductId, filter.Company, filter.Ingredient, filter.Market,
+            filter.Reimbursement, filter.Status, filter.Search ?? filter.Q, filter.IncludeProposed), filter.OrderBy, filter.OrderDir).ToList();
+        return Response<CompetitorExportDto>.Success(new CompetitorExportDto(
+            matching.Take(rowCap + 1).Select(r => CompetitorProductDto.From(r)).ToList(), matching.Count, new Dictionary<Guid, string>()));
+    }
+
+    /// <summary>The list's server-applied filters — ONE place for the legacy call, the contract call and the export.</summary>
+    private IEnumerable<CompetitorProduct> Filter(IReadOnlyList<CompetitorProduct> all, Guid? productId, string? company, string? ingredient,
+        string? market, string? reimbursement, string? status, string? q, string? includeProposed)
+    {
         var statuses = string.IsNullOrWhiteSpace(status)
             ? new HashSet<string> { CompetitorProductStatuses.Active, CompetitorProductStatuses.Inactive }
             : status.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
@@ -85,20 +143,32 @@ public sealed class CompetitorProductService
         var actor = Actor;
         var folded = CompetitorNames.Fold(q);
 
-        var rows = all.Where(r => statuses.Contains(r.Status) || (mine && IsMyProposal(r, actor)))
+        return all.Where(r => statuses.Contains(r.Status) || (mine && IsMyProposal(r, actor)))
             .Where(r => productId is null || r.CompetesWithGlobalProductIds.Contains(productId.Value))
             .Where(r => string.IsNullOrWhiteSpace(company) || CompetitorNames.Fold(r.Company).Contains(CompetitorNames.Fold(company), StringComparison.Ordinal))
             .Where(r => string.IsNullOrWhiteSpace(ingredient) || r.ActiveIngredients.Any(i => CompetitorNames.Fold(i).Contains(CompetitorNames.Fold(ingredient), StringComparison.Ordinal)))
             .Where(r => string.IsNullOrWhiteSpace(market) || r.CountryPrices.Any(p => string.Equals(p.MarketCode, market.Trim(), StringComparison.OrdinalIgnoreCase)))
             .Where(r => string.IsNullOrWhiteSpace(reimbursement) || r.CountryPrices.Any(p => string.Equals(p.ReimbursementStatusCode, reimbursement.Trim(), StringComparison.OrdinalIgnoreCase)
                                                                                          && (string.IsNullOrWhiteSpace(market) || string.Equals(p.MarketCode, market.Trim(), StringComparison.OrdinalIgnoreCase))))
-            .Where(r => folded.Length == 0 || r.Aliases.Prepend(r.Name).Any(n => CompetitorNames.Fold(n).Contains(folded, StringComparison.Ordinal)))
-            .OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase)
-            .ToList();
-        var size = Math.Clamp(pageSize ?? DefaultPageSize, 1, 100);
-        var number = Math.Max(page ?? 1, 1);
-        return Response<CompetitorListDto>.Success(new CompetitorListDto(
-            rows.Skip((number - 1) * size).Take(size).Select(r => CompetitorProductDto.From(r)).ToList(), rows.Count, number, size));
+            .Where(r => folded.Length == 0 || r.Aliases.Prepend(r.Name).Any(n => CompetitorNames.Fold(n).Contains(folded, StringComparison.Ordinal)));
+    }
+
+    /// <summary>The contract's order: a whitelisted key (<see cref="CompetitorListContract.SortableFields"/>), then ALWAYS the id.</summary>
+    private static IEnumerable<CompetitorProduct> Sort(IEnumerable<CompetitorProduct> rows, string? orderBy, string? orderDir)
+    {
+        var descending = orderDir == "desc";
+        var sorted = orderBy switch
+        {
+            "company" => By(r => r.Company, StringComparer.CurrentCultureIgnoreCase),
+            "status" => By(r => r.Status, StringComparer.Ordinal),
+            "updatedAt" => By(r => r.UpdatedAt ?? r.CreatedAt, Comparer<DateTimeOffset>.Default),
+            _ => By(r => r.Name, StringComparer.CurrentCultureIgnoreCase)
+        };
+        // A stable last key: the same request always returns the same page, and equal names never drift between pages.
+        return sorted.ThenBy(r => r.Id);
+
+        IOrderedEnumerable<CompetitorProduct> By<TKey>(Func<CompetitorProduct, TKey> key, IComparer<TKey> comparer)
+            => descending ? rows.OrderByDescending(key, comparer) : rows.OrderBy(key, comparer);
     }
 
     /// <summary>One record. A merged record names its survivor (followed through a chain of merges); another rep's proposal

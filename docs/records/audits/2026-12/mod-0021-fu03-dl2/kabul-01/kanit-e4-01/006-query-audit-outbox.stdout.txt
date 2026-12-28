@@ -1,0 +1,10 @@
+Platform kuyruğu (salt okunur):
+[
+ {
+  "_id": "719e39d7-ff8a-4fae-ab80-f49e5dd01d2d",
+  "IdempotencyKey": "audit:event:95daaf1d51d54f6d8c5f6244ef12adb0",
+  "Status": 3,
+  "Attempts": 0,
+  "LastError": null
+ }
+]

@@ -154,10 +154,7 @@ public static class VisitExecutionRules
             return Capture($"kind must be one of: {string.Join(", ", VisitExecutionKinds.All)}.");
         }
 
-        var products = (plan.ContentItems ?? new List<PlannedVisitContentItem>())
-            .GroupBy(i => i.ProductId)
-            .ToDictionary(g => g.Key, g => g.SelectMany(i => i.Steps ?? new List<PlannedVisitContentStep>())
-                .Select(s => s.StepId).ToHashSet());
+        var products = StepsByProduct(plan);
 
         var timings = capture.ProductTimings ?? Array.Empty<VisitProductTimingInput>();
         if (timings.Any(t => !products.ContainsKey(t.ProductId)) || timings.Any(t => !InRange(t.Seconds))
@@ -166,7 +163,11 @@ public static class VisitExecutionRules
             return Capture("productTimings: each product of the visit once, seconds 0–86400.");
         }
 
-        var slides = capture.SlideTimings ?? Array.Empty<VisitSlideTimingInput>();
+        // WP-VW-W3-FIX-2 (§NE 4) — an older client draws a product card as a slide and sends its time with an EMPTY step
+        // id: on a plan product WITHOUT steps that one entry is not a 400; it is dropped (never stored, DropProductCardSlides).
+        var slides = (capture.SlideTimings ?? Array.Empty<VisitSlideTimingInput>())
+            .Where(s => !IsProductCardSlide(products, s))
+            .ToList();
         if (slides.Any(s => !products.TryGetValue(s.ProductId, out var steps) || !steps.Contains(s.StepId))
             || slides.Any(s => !InRange(s.Seconds))
             || slides.GroupBy(s => (s.ProductId, s.StepId)).Any(g => g.Count() > 1))
@@ -249,6 +250,31 @@ public static class VisitExecutionRules
         }
 
         return (null, ids);
+    }
+
+    /// <summary>The plan's products, each with its frozen step ids (a product without content has none).</summary>
+    private static Dictionary<Guid, HashSet<Guid>> StepsByProduct(PlanAtom plan)
+        => (plan.ContentItems ?? new List<PlannedVisitContentItem>())
+            .GroupBy(i => i.ProductId)
+            .ToDictionary(g => g.Key, g => g.SelectMany(i => i.Steps ?? new List<PlannedVisitContentStep>())
+                .Select(s => s.StepId).ToHashSet());
+
+    /// <summary>WP-VW-W3-FIX-2 (§NE 4) — the slide time an older client sends for a product card: an EMPTY step id on a
+    /// plan product that has NO step. Both together, nothing else.</summary>
+    private static bool IsProductCardSlide(IReadOnlyDictionary<Guid, HashSet<Guid>> products, VisitSlideTimingInput slide)
+        => slide.StepId == Guid.Empty && products.TryGetValue(slide.ProductId, out var steps) && steps.Count == 0;
+
+    /// <summary>WP-VW-W3-FIX-2 (§NE 4) — the capture without the product-card slide times (<see cref="ValidateCapture"/>
+    /// accepts them; they are never stored). Everything else of the capture is unchanged.</summary>
+    public static VisitCaptureInput DropProductCardSlides(PlanAtom plan, VisitCaptureInput capture)
+    {
+        if (capture.SlideTimings is not { Count: > 0 } slides)
+        {
+            return capture;
+        }
+
+        var products = StepsByProduct(plan);
+        return capture with { SlideTimings = slides.Where(s => !IsProductCardSlide(products, s)).ToList() };
     }
 
     /// <summary>A FULL replacement of the capture on the record (kind kept when the body leaves it out).</summary>

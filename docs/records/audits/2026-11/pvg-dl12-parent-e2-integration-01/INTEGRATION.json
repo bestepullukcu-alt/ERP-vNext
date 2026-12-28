@@ -1,0 +1,142 @@
+{
+  "kind": "ct-e2-integration-record-v1",
+  "queue": "pvg",
+  "work_package": "WP-0230-DL12",
+  "module": "MOD-0230",
+  "state": "PENDING_GOVERNANCE_REVALIDATION",
+  "evidence_level": "E2",
+  "code_commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+  "events": [
+    {
+      "from": "IN_PROGRESS",
+      "to": "REPORTED",
+      "recorded_utc": "2026-11-25T08:10:02.373783+00:00",
+      "record": "docs/records/audits/2026-11/pvg-dl12-parent-e2-integration-01/REPORT.md",
+      "kind": "New parent CT administrative state application, not a backdated child event"
+    },
+    {
+      "from": "REPORTED",
+      "to": "VERIFYING",
+      "recorded_utc": "2026-11-25T08:10:02.374206+00:00",
+      "record": "docs/records/audits/2026-11/pvg-dl12-parent-e2-integration-01/REPORT.md",
+      "kind": "New parent CT administrative state application, not a backdated child event"
+    },
+    {
+      "from": "VERIFYING",
+      "to": "VERIFIED",
+      "recorded_utc": "2026-11-25T08:10:02.374607+00:00",
+      "record": "docs/records/audits/2026-11/pvg-dl12-parent-e2-integration-01/REPORT.md",
+      "kind": "New parent CT administrative state application, not a backdated child event"
+    },
+    {
+      "from": "VERIFIED",
+      "to": "INTEGRATION_READY",
+      "recorded_utc": "2026-11-25T08:10:02.375034+00:00",
+      "record": "docs/records/audits/2026-11/pvg-dl12-parent-e2-integration-01/REPORT.md",
+      "kind": "New parent CT administrative state application, not a backdated child event"
+    },
+    {
+      "from": "INTEGRATION_READY",
+      "to": "INTEGRATED",
+      "recorded_utc": "2026-11-25T08:10:02.375437+00:00",
+      "record": "docs/records/audits/2026-11/pvg-dl12-parent-e2-integration-01/REPORT.md",
+      "kind": "New parent CT administrative state application, not a backdated child event"
+    }
+  ],
+  "independent_review_raw_sha256": "d4f1aedc1fc41e5ed525870e3b32c8d54b00049e556d3fc2d2bc09fc944a730b",
+  "independent_review_canonical_LF_sha256": "d4f1aedc1fc41e5ed525870e3b32c8d54b00049e556d3fc2d2bc09fc944a730b",
+  "strict_main_pack": {
+    "argv": [
+      "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+      "-B",
+      "scripts/pack_approval.py",
+      "check",
+      "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "--ref",
+      "origin/main"
+    ],
+    "main": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+    "started_utc": "2026-11-25T07:51:46.789304+00:00",
+    "finished_utc": "2026-11-25T07:55:01.228869+00:00",
+    "exit": 0,
+    "deferred_used": false,
+    "gh_path": "C:/Users/epenc/AppData/Local/Temp/pvg-ct-gh/bin\\gh.EXE",
+    "stdout_sha256": "3674117467b2fa0f75afa652f60c1a97c07f38af39db3972cb95208304d38082",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "known_failures_checks": {
+    "pvg-api": {
+      "argv": [
+        "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+        "-B",
+        "scripts/known_failures.py",
+        "check",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\CI-IMPACT\\pvg-api.trx",
+        "--suite",
+        "pvg-api"
+      ],
+      "main": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "started_utc": "2026-11-25T08:05:23.658268+00:00",
+      "finished_utc": "2026-11-25T08:05:25.946223+00:00",
+      "exit": 0,
+      "trx_sha256": "eb7947809ffda8d77a19305bc59d0f4fbc2e9c2e06bf8e660e51933eea964d6c",
+      "stdout_sha256": "6d9aa8d1033d68f4ebd982a9ef35dd35413b94c088ca55b3a3bb4a79ae2b360e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "new_test_run": false
+    },
+    "pvg-regpv-base": {
+      "argv": [
+        "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+        "-B",
+        "scripts/known_failures.py",
+        "check",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\CI-IMPACT\\pvg-regpv-base.trx",
+        "--suite",
+        "pvg-regpv-base"
+      ],
+      "main": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "started_utc": "2026-11-25T08:05:23.639059+00:00",
+      "finished_utc": "2026-11-25T08:05:25.933242+00:00",
+      "exit": 0,
+      "trx_sha256": "79f3489652f9f581af57eebdeaef10641d5b36d520679f8803e9140c76ea6c74",
+      "stdout_sha256": "6d9aa8d1033d68f4ebd982a9ef35dd35413b94c088ca55b3a3bb4a79ae2b360e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "new_test_run": false
+    }
+  },
+  "operational_authorization": false,
+  "new_ACCEPTED_or_DONE": false,
+  "proposed_state": "INTEGRATED",
+  "current_queue_state": "IN_PROGRESS",
+  "events_scope": "Earlier uncommitted draft workspace writes only; never a published parent state history",
+  "draft_withdrawn_utc": "2026-11-25T08:39:27.880985+00:00",
+  "reason": "Full current queue gate rejected six historical accepted package bindings under S-86",
+  "queue_gate_exit": 1,
+  "blocking_historical_records": [
+    "WP-0230-DL8",
+    "WP-0230-DL3A",
+    "WP-0230-DL3B",
+    "WP-0230-DL3C",
+    "WP-0230-DL3D",
+    "WP-0230-DL4D"
+  ],
+  "proposed_queue_counts": {
+    "INSPECTION_REQUIRED": 4,
+    "INSPECTED": 1,
+    "DISCOVERED": 10,
+    "INTEGRATED": 20,
+    "SUPERSEDED": 1,
+    "ACCEPTED": 6,
+    "REWORK": 2
+  },
+  "current_queue_counts": {
+    "INSPECTION_REQUIRED": 4,
+    "INSPECTED": 1,
+    "DISCOVERED": 10,
+    "INTEGRATED": 19,
+    "IN_PROGRESS": 1,
+    "SUPERSEDED": 1,
+    "ACCEPTED": 6,
+    "REWORK": 2
+  }
+}

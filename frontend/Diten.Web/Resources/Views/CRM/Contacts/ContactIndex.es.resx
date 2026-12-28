@@ -175,4 +175,6 @@
   <data name="Weekday_friday" xml:space="preserve"><value>Viernes</value></data>
   <data name="Weekday_saturday" xml:space="preserve"><value>Sábado</value></data>
   <data name="Weekday_sunday" xml:space="preserve"><value>Domingo</value></data>
+  <data name="VisibilityNoTerritory" xml:space="preserve"><value>No tiene ninguna asignación de territorio vigente, por lo que no se muestran registros. Pida a su responsable que le asigne un territorio.</value></data>
+  <data name="VisibilityTenantWide" xml:space="preserve"><value>No se pudo determinar el ámbito de su empresa (no tiene un puesto principal, su puesto no tiene empresa, su empresa no está en los datos maestros o su grupo de empresas no tiene ningún país válido), por lo que se muestran todos los registros del inquilino. Pida a su administrador que complete los datos de su puesto y de su empresa.</value></data>
 </root>

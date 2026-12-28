@@ -1,0 +1,44 @@
+{
+ "id": "AC-4",
+ "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Features/ServiceIdentityTokens/Handlers/CommandHandlers/IssueServiceIdentityTokenHandler.cs",
+ "expect": "Supplier_eligibility_identity_asking_another_audience_is_audience_not_permitted_despite_a_matching_grant",
+ "project": "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Diten.AuthService.Application.Tests.csproj",
+ "filter": "FullyQualifiedName~ServiceIdentityTokens",
+ "anchor_count": 1,
+ "restored_sha_equal": true,
+ "red": {
+  "total": 489,
+  "executed": 489,
+  "passed": 474,
+  "failed": 15,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Dedicated_reference_data_identity_cannot_issue_other_purposes(audience: \"TRUSTED_AUDIT_SOURCE_INGEST\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Dedicated_reference_data_identity_cannot_issue_other_purposes(audience: \"TRUSTED_WORKFLOW_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Mdm_reference_supply_chain_identity_asking_the_supplier_eligibility_audience_is_audience_not_permitted",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_identity_whose_audience_differs_from_the_request_is_audience_not_permitted(persisted: \"TRUSTED_AUDIT_SOURCE_INGEST\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_identity_whose_audience_differs_from_the_request_is_audience_not_permitted(persisted: \"TRUSTED_REFERENCE_DATA_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_identity_whose_audience_differs_from_the_request_is_audience_not_permitted(persisted: \"TRUSTED_WORKFLOW_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_identity_with_empty_audience_cannot_get_the_new_audience(persisted: \"\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_identity_with_empty_audience_cannot_get_the_new_audience(persisted: null)",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Same_identity_cannot_issue_both_audiences_even_when_grant_exists",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Supplier_eligibility_identity_asking_another_audience_is_audience_not_permitted_despite_a_matching_grant(requested: \"TRUSTED_MDM_REFERENCE_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Supply_chain_identity_with_empty_audience_cannot_get_the_supplier_eligibility_audience(persisted: \"\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Supply_chain_identity_with_empty_audience_cannot_get_the_supplier_eligibility_audience(persisted: null)",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Two_supply_chain_identities_each_get_only_their_own_audience_when_crossed",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenMongoTests.Fixed_database_enforces_unique_lifecycle_and_exact_tenant_grant_isolation",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenMongoTests.Supplier_eligibility_client_grants_keep_tenants_apart_for_the_new_audience"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 489,
+  "executed": 489,
+  "passed": 489,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

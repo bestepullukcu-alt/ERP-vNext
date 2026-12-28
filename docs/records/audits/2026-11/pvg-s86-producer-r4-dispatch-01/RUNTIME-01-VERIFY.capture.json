@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "scripts/run_record.py",
+    "verify",
+    "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r4-20261126-01/run-record-v1.json"
+  ],
+  "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git",
+  "started_utc": "2026-11-26T12:41:18.706697+00:00",
+  "finished_utc": "2026-11-26T12:41:19.008541+00:00",
+  "exit": 0,
+  "child_exit_is_NOT_verify_exit": true,
+  "stdout_sha256": "435ec1a06bda23203afda4e51c84ddb5c1ad54258b07770db9353782160112cb",
+  "stdout_bytes": 69,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_bytes": 0
+}

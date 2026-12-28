@@ -4,7 +4,8 @@ namespace Diten.CrmService.Application.Features.Commercial.PreOrders;
 
 /// <summary>
 /// WP-VW-W6 W6-BE-a — MOD-0168 §12: the ONE place a pre-order changes state (two copies are forbidden, §10). Every
-/// change appends its event row; the only way back is <c>pending_approval → draft</c> (request changes).
+/// change appends its event row; the only way back is <c>pending_approval → draft</c> (the approver requests changes, or the
+/// rep withdraws — MOD-0168-FU01).
 /// </summary>
 public static class PreOrderStateMachine
 {
@@ -18,6 +19,7 @@ public static class PreOrderStateMachine
         public const string Approve = "approve";
         public const string Reject = "reject";
         public const string RequestChanges = "request-changes";
+        public const string Withdraw = "withdraw";
         public const string TransmitOk = "transmit-ok";
         public const string TransmitFailed = "transmit-failed";
         public const string Cancel = "cancel";
@@ -33,6 +35,7 @@ public static class PreOrderStateMachine
         [(PreOrderStatuses.PendingApproval, Actions.Approve)] = PreOrderStatuses.Approved,
         [(PreOrderStatuses.PendingApproval, Actions.Reject)] = PreOrderStatuses.Rejected,
         [(PreOrderStatuses.PendingApproval, Actions.RequestChanges)] = PreOrderStatuses.Draft,
+        [(PreOrderStatuses.PendingApproval, Actions.Withdraw)] = PreOrderStatuses.Draft,
         [(PreOrderStatuses.Approved, Actions.TransmitOk)] = PreOrderStatuses.Transmitted,
         [(PreOrderStatuses.Approved, Actions.TransmitFailed)] = PreOrderStatuses.TransmissionFailed,
         [(PreOrderStatuses.TransmissionFailed, Actions.TransmitOk)] = PreOrderStatuses.Transmitted,

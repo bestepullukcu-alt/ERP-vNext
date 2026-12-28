@@ -1,0 +1,14 @@
+{
+ "ref": "3b19ec0ef8f1754d4ab0a45786731d89e5a9fae0",
+ "allowed": 3,
+ "code_changed": [
+  "services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/DefaultRolePermissionTemplate.cs",
+  "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/DefaultRolePermissionTemplateTests.cs",
+  "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/EntitlementPermissionSyncServiceTests.cs",
+  "services/Diten.Platform/AC13-sabotage.txt"
+ ],
+ "changed_not_allowed": [
+  "services/Diten.Platform/AC13-sabotage.txt"
+ ],
+ "allowed_not_changed": []
+}

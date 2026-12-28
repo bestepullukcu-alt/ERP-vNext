@@ -102,14 +102,20 @@ public sealed class CrmManifestProvider : IModuleManifestProvider
                 new ModuleManifestPage("ACCOUNTS", "Accounts", "/CRM/Accounts", AccountsRead, null, true, "List", 10,
                 [
                     new ModuleManifestAction("CREATE", "New Account", "crm.account.create", "Toolbar", 10, false, true, false),
-                    new ModuleManifestAction("EDIT", "Edit Account", "crm.account.update", "RowAction", 20, false, false, true)
+                    new ModuleManifestAction("EDIT", "Edit Account", "crm.account.update", "RowAction", 20, false, false, true),
+                    // MOD-0149-FU02 (§3.5, OD-11) — the explicit-grant-only company-country read (the crm.visit-plan.read-all
+                    // precedent below): a declared AUTHORITY so an authorized person can grant it to a tenant role; the
+                    // entitlement sync and the full-catalog path never grant it (ExplicitGrantOnly).
+                    new ModuleManifestAction("READ_ALL", "Read All Accounts (Company Countries)", "crm.account.read-all", "Toolbar", 30, false, true, false)
                 ]),
                 new ModuleManifestPage("CONTACTS", "Contacts", "/CRM/Contacts", ContactsRead, null, true, "List", 20,
                 [
                     new ModuleManifestAction("CREATE", "New Contact", "crm.contact.create", "Toolbar", 10, false, true, false),
                     new ModuleManifestAction("IMPORT", "Import Contacts", "crm.contact.import", "Toolbar", 20, false, true, false),
                     new ModuleManifestAction("EXPORT", "Export Contacts", "crm.contact.export", "Toolbar", 30, false, true, false),
-                    new ModuleManifestAction("EDIT", "Edit Contact", "crm.contact.update", "RowAction", 40, false, false, true)
+                    new ModuleManifestAction("EDIT", "Edit Contact", "crm.contact.update", "RowAction", 40, false, false, true),
+                    // MOD-0149-FU02 (§3.5, OD-11) — the contact twin of the account READ_ALL above.
+                    new ModuleManifestAction("READ_ALL", "Read All Contacts (Company Countries)", "crm.contact.read-all", "Toolbar", 50, false, true, false)
                 ]),
                 new ModuleManifestPage("TERRITORY_MANAGEMENT", "Territory Management", "/CRM/TerritoryManagement", TerritoryRead, null, true, "List", 30,
                 [

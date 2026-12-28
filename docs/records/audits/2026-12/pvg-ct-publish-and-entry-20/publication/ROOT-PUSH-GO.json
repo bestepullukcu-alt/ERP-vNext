@@ -1,0 +1,15 @@
+{
+  "at_utc": "2026-12-23T10:04:45.440449+00:00",
+  "head": "3667f798901349286c30664d6a4ea8bf67ffc3dd",
+  "main": "86cec005202583977e711a194f2238f40d7190b7",
+  "merge_base": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+  "target": "origin:refs/heads/chore/ct/pvg-ct-01",
+  "report_path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-ct-publish-and-entry-20\\security\\REPORT.md",
+  "report_sha256": "6bba893351fa528cc51cd4e8a564bee66a2b827b8a21e00a361b81610a869907",
+  "frozen_verified_files": 23,
+  "root_disposition": "Root read full report and adopts 81 same-user provenance paths and four byte-equal Git attribution occurrences for exact user-authorized own-CT-branch publication only; new actionable credential blocker absent in measured scope. Inherited helper UNRESOLVED, privacy/encoding/binary/cap limits retained; no helper/K08/universal secret PASS. Exact requested pre-main-integration SHA published; no force/main/PR mutation/merge.",
+  "push_go": true,
+  "main_not_head_ancestor": true,
+  "code_go": false,
+  "pr_merge_allowed": false
+}

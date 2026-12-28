@@ -1,0 +1,261 @@
+{
+  "source": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+  "pr_head": "b5639b2569ce44ecb836a3a941e4bb56803ad11e",
+  "queue_parent_snapshot": "WP-0230-DL12\tMOD-0230 DL-12 - rev21 approved scope; both PREPs and registry independently verified and integrated; BE/L10N ready, FE follows their integration; operational use closed\tMOD-0230\tIN_PROGRESS\tPVG CT\tWP-0230-DL4E,WP-0230-DL7C,WP-0230-DL10-R1,WP-0230-DL12-PREP-WIN,WP-0230-DL12-PREP-WEB\t-\t2026-11-21\tdocs/records/audits/2026-11/pvg-dl12-feature-prompts-02/STATE-JOURNAL.md\t-",
+  "children": [
+    "WP-0230-DL12-PREP-WIN\tMOD-0230 DL-12 — Windows test hazırlığı: donmuş iki harness/guard test dosyası ve insan onaylı üçüncü dosyada yalnız inaccessible-directory ACL test gövdesi; üç test yolu, gerçek395/35Mongo/sabotaj; parent feature değişmez\tMOD-0230\tINTEGRATED\tPVG CT\tWP-0230-DL4E,WP-0230-DL7C,WP-0230-DL10-R1\t-\t2026-11-20\tdocs/records/audits/2026-11/pvg-dl12-prep-win-r2-01/STATE-JOURNAL.md\t-",
+    "WP-0230-DL12-PREP-WEB\tMOD-0230 DL-12 — sınırlı Web alias/Node-jsdom gerçek MVC-PVG-store test bağlantısı ve iki CI hazırlık adımı, yalnız üç onaylı yol; feasibility kendi çıktısı, parent veri-koruma feature değişmez\tMOD-0230\tINTEGRATED\tPVG CT\tWP-0230-DL4E,WP-0230-DL7C,WP-0230-DL10-R1\t-\t2026-11-20\tdocs/records/audits/2026-11/pvg-dl12-prep-web-verify-01/REOPEN-STATE-JOURNAL.md\t-",
+    "WP-0230-DL12-REGISTRY-01\tMOD-0230 DL-12 — insan XMC onaylı ortak regresyon kaydında yalnız beş fixed rerun_trigger hücresinden ölü ,*.xml öğesini kaldırma; ürün/guard değişmez\tortak:MOD-0230\tINTEGRATED\tPVG CT\t-\t-\t2026-11-20\tdocs/records/audits/2026-11/pvg-dl12-registry-01/STATE-JOURNAL.md\t-",
+    "WP-0230-DL12-BE\tMOD-0230 DL-12 - backend/API: update snapshot/editability/policy order and complete item response; exact seven approved paths, AC40/41/42c/43/44; no frontend/live use\tMOD-0230\tINTEGRATED\tPVG CT\tWP-0230-DL12-PREP-WIN,WP-0230-DL12-PREP-WEB,WP-0230-DL12-REGISTRY-01\t-\t2026-11-21\tdocs/records/audits/2026-11/pvg-dl12-feature-prompts-02/STATE-JOURNAL.md\t-",
+    "WP-0230-DL12-L10N\tMOD-0230 DL-12 - seven page RESX resources, only DraftNotEditable key; no SharedResource/JS/bridge or behavior changes\tMOD-0230\tINTEGRATED\tPVG CT\tWP-0230-DL12-PREP-WIN,WP-0230-DL12-PREP-WEB,WP-0230-DL12-REGISTRY-01\t-\t2026-11-21\tdocs/records/audits/2026-11/pvg-dl12-feature-prompts-02/STATE-JOURNAL.md\t-",
+    "WP-0230-DL12-FE\tMOD-0230 DL-12 - lossless Edit prefill and full replacement through actual browser/MVC/API/store; six approved frontend paths; BE and L10N integrated first\tMOD-0230\tINTEGRATED\tPVG CT\tWP-0230-DL12-BE,WP-0230-DL12-L10N\t-\t2026-11-21\tdocs/records/audits/2026-11/pvg-dl12-feature-prompts-02/STATE-JOURNAL.md\t-"
+  ],
+  "source_continuity": {
+    "be": {
+      "candidate": "67005d85137f61ffe8c24eabb46bcd2cf15b9d87",
+      "child_merge": "0f9bedbbe0f6bc64ecbfbabfb8f751dcf728c381",
+      "identical_candidate_to_main": [
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationReasonCodes.cs",
+        "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.RegPvBase.Tests/PvgIntakeDraftApplicationServiceTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeEditKeepsStoredDataTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoStartRefusalTests.cs",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeTriageBindingTests.cs"
+      ]
+    },
+    "fe": {
+      "candidate": "fbcb33533daacb9ae5b3b215736ad14d2b466c11",
+      "child_merge": "3881b13b4a7238326d41e1b777916c248a34cdaf",
+      "identical_candidate_to_main": [
+        "frontend/Diten.Web.Tests/Controllers/PvgCaseIntakeTriageWebTests.cs",
+        "frontend/Diten.Web/Controllers/PharmacovigilanceCaseIntakeTriageController.cs",
+        "frontend/Diten.Web/Views/Pharmacovigilance/CaseIntakeTriage/_Form.cshtml",
+        "frontend/Diten.Web/Views/Pharmacovigilance/CaseIntakeTriage/_IndexL10n.cshtml",
+        "frontend/Diten.Web/tests/pvg-case-intake-triage-ui.test.js",
+        "frontend/Diten.Web/wwwroot/assets/js/Pharmacovigilance/CaseIntakeTriage/form.js"
+      ]
+    },
+    "l10n": {
+      "candidate": "43f856f22f0549be1d61fab09d40086b755661ba",
+      "child_merge": "77ecab323fc731d157cedeae63d653bb604517db",
+      "identical_candidate_to_main": [
+        "frontend/Diten.Web/Resources/Views/Pharmacovigilance/CaseIntakeTriage/CaseIntakeTriageIndex.ar.resx",
+        "frontend/Diten.Web/Resources/Views/Pharmacovigilance/CaseIntakeTriage/CaseIntakeTriageIndex.en.resx",
+        "frontend/Diten.Web/Resources/Views/Pharmacovigilance/CaseIntakeTriage/CaseIntakeTriageIndex.es.resx",
+        "frontend/Diten.Web/Resources/Views/Pharmacovigilance/CaseIntakeTriage/CaseIntakeTriageIndex.fr.resx",
+        "frontend/Diten.Web/Resources/Views/Pharmacovigilance/CaseIntakeTriage/CaseIntakeTriageIndex.ru.resx",
+        "frontend/Diten.Web/Resources/Views/Pharmacovigilance/CaseIntakeTriage/CaseIntakeTriageIndex.tr.resx",
+        "frontend/Diten.Web/Resources/Views/Pharmacovigilance/CaseIntakeTriage/CaseIntakeTriageIndex.zh.resx"
+      ]
+    }
+  },
+  "main_named_trx_rows": {
+    "Update_of_a_triaged_or_routed_draft_is_refused_and_changes_nothing": [
+      "Diten.PvgService.Api.Tests.PvgCaseIntakeEditKeepsStoredDataTests.Update_of_a_triaged_or_routed_draft_is_refused_and_changes_nothing(store: \"Mongo\", transition: \"triage\")",
+      "Diten.PvgService.Api.Tests.PvgCaseIntakeEditKeepsStoredDataTests.Update_of_a_triaged_or_routed_draft_is_refused_and_changes_nothing(store: \"InMemory\", transition: \"both\")",
+      "Diten.PvgService.Api.Tests.PvgCaseIntakeEditKeepsStoredDataTests.Update_of_a_triaged_or_routed_draft_is_refused_and_changes_nothing(store: \"Mongo\", transition: \"both\")",
+      "Diten.PvgService.Api.Tests.PvgCaseIntakeEditKeepsStoredDataTests.Update_of_a_triaged_or_routed_draft_is_refused_and_changes_nothing(store: \"InMemory\", transition: \"route\")",
+      "Diten.PvgService.Api.Tests.PvgCaseIntakeEditKeepsStoredDataTests.Update_of_a_triaged_or_routed_draft_is_refused_and_changes_nothing(store: \"InMemory\", transition: \"triage\")",
+      "Diten.PvgService.Api.Tests.PvgCaseIntakeEditKeepsStoredDataTests.Update_of_a_triaged_or_routed_draft_is_refused_and_changes_nothing(store: \"Mongo\", transition: \"route\")"
+    ],
+    "Get_by_id_returns_the_fifteen_stored_fields": [
+      "Diten.PvgService.Api.Tests.PvgCaseIntakeEditKeepsStoredDataTests.Get_by_id_returns_the_fifteen_stored_fields(store: \"InMemory\")",
+      "Diten.PvgService.Api.Tests.PvgCaseIntakeEditKeepsStoredDataTests.Get_by_id_returns_the_fifteen_stored_fields(store: \"Mongo\")"
+    ],
+    "Unknown_store_value_refuses_start": [
+      "Diten.PvgService.Api.Tests.Persistence.PvgMongoStartRefusalTests.Unknown_store_value_refuses_start(value: \"Postgres\")",
+      "Diten.PvgService.Api.Tests.Persistence.PvgMongoStartRefusalTests.Unknown_store_value_refuses_start(value: \" \")",
+      "Diten.PvgService.Api.Tests.Persistence.PvgMongoStartRefusalTests.Unknown_store_value_refuses_start(value: \"mongo\")",
+      "Diten.PvgService.Api.Tests.Persistence.PvgMongoStartRefusalTests.Unknown_store_value_refuses_start(value: \"inmemory\")",
+      "Diten.PvgService.Api.Tests.Persistence.PvgMongoStartRefusalTests.Unknown_store_value_refuses_start(value: \"\")",
+      "Diten.PvgService.Api.Tests.Persistence.PvgMongoStartRefusalTests.Unknown_store_value_refuses_start(value: \" Mongo\")",
+      "Diten.PvgService.Api.Tests.Persistence.PvgMongoStartRefusalTests.Unknown_store_value_refuses_start(value: \"Mongo \")",
+      "Diten.PvgService.Api.Tests.Persistence.PvgMongoStartRefusalTests.Unknown_store_value_refuses_start(value: \"mongo-db\")",
+      "Diten.PvgService.Api.Tests.Persistence.PvgMongoStartRefusalTests.Unknown_store_value_refuses_start(value: \"INMEMORY\")",
+      "Diten.PvgService.Api.Tests.Persistence.PvgMongoStartRefusalTests.Unknown_store_value_refuses_start(value: \"MONGO\")"
+    ],
+    "Triage_with_the_outcome_as_the_form_sends_it_reaches_the_permission_gate": [
+      "Diten.PvgService.Api.Tests.PvgCaseIntakeTriageBindingTests.Triage_with_the_outcome_as_the_form_sends_it_reaches_the_permission_gate(outcome: \"Rejected\")",
+      "Diten.PvgService.Api.Tests.PvgCaseIntakeTriageBindingTests.Triage_with_the_outcome_as_the_form_sends_it_reaches_the_permission_gate(outcome: \"Duplicate\")",
+      "Diten.PvgService.Api.Tests.PvgCaseIntakeTriageBindingTests.Triage_with_the_outcome_as_the_form_sends_it_reaches_the_permission_gate(outcome: \"Triaged\")"
+    ],
+    "Cross_tenant_mutations_do_not_leak_existence_through_evidence_link_denial": [
+      "Diten.PvgService.RegPvBase.Tests.PvgIntakeDraftApplicationServiceTests.Cross_tenant_mutations_do_not_leak_existence_through_evidence_link_denial(operation: Triage)",
+      "Diten.PvgService.RegPvBase.Tests.PvgIntakeDraftApplicationServiceTests.Cross_tenant_mutations_do_not_leak_existence_through_evidence_link_denial(operation: Update)",
+      "Diten.PvgService.RegPvBase.Tests.PvgIntakeDraftApplicationServiceTests.Cross_tenant_mutations_do_not_leak_existence_through_evidence_link_denial(operation: Route)"
+    ]
+  },
+  "main_phase1_summary": [
+    "2026-11-25T07:37:37.0818928Z Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 390 ms - TenantArchitecture.TenancyTests.dll (net8.0)",
+    "2026-11-25T07:37:57.3646889Z Passed!  - Failed:     0, Passed:   231, Skipped:     0, Total:   231, Duration: 16 s - TenantArchitecture.ArchitectureTests.dll (net8.0)",
+    "2026-11-25T07:42:14.1630287Z Passed!  - Failed:     0, Passed:  4585, Skipped:     0, Total:  4585, Duration: 3 m 17 s - Diten.Web.Tests.dll (net8.0)"
+  ],
+  "evidence": {
+    "pack": {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 500087,
+      "sha256": "d20813b2a4290bc299d29c4c72fbb7c64c095908294213b820533e6fafeafd0b"
+    },
+    "queue": {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 17597,
+      "sha256": "efe7f2c7d3391b01e5f04f607235932b50715dceb7bd4c73b538bf9ddd8f2469"
+    },
+    "prior_parent": {
+      "path": "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-v1.1.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 40848,
+      "sha256": "27261afce7e47887f6e479df76d42247f05db4ba42f828decdc162be0dd8ceb1"
+    },
+    "be_prompt": {
+      "path": "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-BE-v1.1.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 25964,
+      "sha256": "65b0005ecf7700c7e77ad84d1d97dd9cc708cbd9cd8ddd284cec21e7c841fc58"
+    },
+    "fe_prompt": {
+      "path": "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-FE-v1.0.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 33718,
+      "sha256": "d02639654b0551cb572e5b91738e98b2320d9e0ee7ba44890bf5a40917ba6789"
+    },
+    "l10n_prompt": {
+      "path": "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-L10N-v1.1.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 15718,
+      "sha256": "501ed6f6cf4284984f4e0bf6c4554f1c065440ba4c1eddc1e3c084043ba69f8c"
+    },
+    "charter": {
+      "path": "docs/records/audits/2026-11/pvg-dl12-feature-prompts-02/STATE-JOURNAL.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 11782,
+      "sha256": "1f3b75b2fa38ea8bd869f0e07ecc8da1613cc31a15dea27b2ed22c82188bf8fe"
+    },
+    "normal_gate": {
+      "path": "docs/records/audits/2026-11/pvg-dl12-feature-prompts-02/NORMAL-GATE-VERIFY.json@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 4699,
+      "sha256": "a5587248edbf6e01e146aa7b68ae663173d5caf6333f0eed900f4d4fc517b06f"
+    },
+    "win": {
+      "path": "docs/records/audits/2026-11/pvg-dl12-prep-win-r2-01/INTEGRATION.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 2068,
+      "sha256": "9e4c819b466e74a29142c1929d4ebf68b67c651c1a866db5e87655ba7cf2c248"
+    },
+    "web": {
+      "path": "docs/records/audits/2026-11/pvg-dl12-prep-web-verify-01/REOPEN-STATE-JOURNAL.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 2210,
+      "sha256": "8ad4468d80ee41bda5110847a73bd8a209f76ac4ea5e622f5a7cc6e13f59bdbd"
+    },
+    "registry": {
+      "path": "docs/records/audits/2026-11/pvg-dl12-registry-01/INTEGRATION.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 828,
+      "sha256": "b19859fa793225684e6308b25daf1666d89138a552576687d7eaf1bcf9fafe99"
+    },
+    "be_review": {
+      "path": "docs/records/audits/2026-11/pvg-dl12-be-independent-01/REVIEW.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 7975,
+      "sha256": "4e9aec18294af1b11e39c51179b2580cf6f69b0d076242e2ab5554e8d20cc04e"
+    },
+    "fe_review": {
+      "path": "docs/records/audits/2026-11/pvg-dl12-fe-independent-02/CT-DISPOSITION.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 1974,
+      "sha256": "dfa8a74bd720e5832860d54ff922cc83d5c28caab505435f8203004d9a1f4029"
+    },
+    "fe_pairs": {
+      "path": "docs/records/audits/2026-11/pvg-dl12-fe-independent-02/INDEPENDENT-PAIRS.json@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 23064,
+      "sha256": "54f11435fb6b0dc9a9f001d4b36829b937957079b5c6a142fdc7ddc54a611981"
+    },
+    "l10n_review": {
+      "path": "docs/records/audits/2026-11/pvg-dl12-l10n-01/independent/REVIEW.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 9800,
+      "sha256": "78f57b24eb4005d78c9a9edfbe9331a31c903de6fcd9ee16621c860a0999e7d9"
+    },
+    "combined21": {
+      "path": "docs/records/audits/2026-11/pvg-final-integration-01/CT-DISPOSITION.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 3346,
+      "sha256": "57d992eaafaada321e69d7978f639b31f2846589b34239681a18062f03be87b0"
+    },
+    "combined22": {
+      "path": "docs/records/audits/2026-11/pvg-rev22-combined-int-01/REVIEW.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 6499,
+      "sha256": "45a9d1abbb31eed09f98fed799f295869edea4cef908f8c4382b8a2c67c4d58a"
+    },
+    "combined22_assessment": {
+      "path": "docs/records/audits/2026-11/pvg-rev22-combined-int-01/CT-ASSESSMENT.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 1619,
+      "sha256": "7c2f71101b31e938c25d859843493ce63c6ec3ebd64a22fe7c928b071946af05"
+    },
+    "rev22_journal": {
+      "path": "docs/records/audits/2026-11/pvg-rev22-dispatch-02/STATE-JOURNAL.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 4343,
+      "sha256": "f3e554043d20d91026f9ff56558e38f09d25b701792a1e7fc47e7211fb73d149"
+    },
+    "revision22_limit": {
+      "path": "docs/records/audits/2026-11/pvg-rev22-final-preparation-01/REPORT.md@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 3252,
+      "sha256": "4c356bc4442d270db9295da31f02cdaea8b7d3de006defbaeee0c98f87715455"
+    },
+    "be_integration": {
+      "path": "docs/records/audits/2026-11/pvg-dl12-be-independent-01/CT-INTEGRATION.json@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 2509,
+      "sha256": "e6533877d5cea336ee3770f6976417d9eca7d877df8088ecfc19210f047ec839"
+    },
+    "fe_integration": {
+      "path": "docs/records/audits/2026-11/pvg-dl12-fe-independent-02/CT-INTEGRATION.json@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 3183,
+      "sha256": "fb58a1693cd26f01a278b722ef7f927d841abb153c3ec61a598224ac39c10810"
+    },
+    "l10n_integration": {
+      "path": "docs/records/audits/2026-11/pvg-dl12-l10n-01/CT-INTEGRATION.json@22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "bytes": 3990,
+      "sha256": "f7ffa304297abab76a30133bdda05fe24ac822b225c7f606b0da4a1dc4abc45c"
+    },
+    "H_CI": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-b563-ci-01\\FINAL-REQUIRED-CI.json",
+      "bytes": 2961,
+      "sha256": "506b784885ea52e44f136d37b25bf7508425bc430e0eab1001759fd1ed53a744"
+    },
+    "H_PVG": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-b563-ci-01\\SOURCE-BOUND-PVG-CI.json",
+      "bytes": 45926,
+      "sha256": "7cb168446e52aeb8f9691aa89108950e348f8460ec1310c612473305adde82e6"
+    },
+    "H_review": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-b563-final-review-01\\REPORT.md",
+      "bytes": 8387,
+      "sha256": "2a82bc9835f5650aae8abc531691bbaea7250814b0da7a8cbe0659c9647421c5"
+    },
+    "H_main_impact": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\CI-IMPACT\\MAIN-CI-IMPACT-PROOF.json",
+      "bytes": 22692,
+      "sha256": "060fd314adf86499601254ac3197594be44e688e34a2fa13588b9a2c85d87cd5"
+    },
+    "human": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\HUMAN-MERGE-PROOF.json",
+      "bytes": 724,
+      "sha256": "dbefd35d7792c0f79a1209fcca7ffb1b0838a5ae0361d1bd8a774c96e3282efc"
+    },
+    "strict_gate": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\STRICT-MAIN-PACK.capture.json",
+      "bytes": 712,
+      "sha256": "1d38defb96ab8bb9fa6b45fa2126a3242f281a472c12e718dc651c01f89df4e0"
+    },
+    "main_reg": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\CI-IMPACT\\pvg-regpv-base.trx",
+      "bytes": 348090,
+      "sha256": "79f3489652f9f581af57eebdeaef10641d5b36d520679f8803e9140c76ea6c74"
+    },
+    "main_api": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\CI-IMPACT\\pvg-api.trx",
+      "bytes": 760551,
+      "sha256": "eb7947809ffda8d77a19305bc59d0f4fbc2e9c2e06bf8e660e51933eea964d6c"
+    },
+    "main_phase_job": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\PARENT-E2-REVIEW\\main-phase1-job.json",
+      "bytes": 2619,
+      "sha256": "2ec738b09d89aa6a765805bceb05d9ed6649bb431559ff249a74bc7bb5db0d59"
+    },
+    "main_phase_log": {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\PARENT-E2-REVIEW\\main-phase1.log",
+      "bytes": 656860,
+      "sha256": "48206bf2a111169131ff87b06107b642a2227bf035a5a3308068f8b858df0b1a"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+E4: body exception reached the caller (command failed as intended)
+E4: outbox row before dispatch: Id=95daaf1d-51d5-4f6d-8c5f-6244ef12adb0 Status=PendingV2 Outcome=Failed FailureReason=e4-sample-failure TenantId=f003d120-e4e4-4e4e-8e4e-00000000e4e4 CorrelationId=d0e8e6e9-696e-44f1-ba3e-a750e249cdfe
+info: System.Net.Http.HttpClient.Diten.CentralAudit.LogicalHandler[100] Start processing HTTP request POST http://localhost:5057/api/internal/audit/append
+info: System.Net.Http.HttpClient.Diten.CentralAudit.ClientHandler[100] Sending HTTP request POST http://localhost:5057/api/internal/audit/append
+info: System.Net.Http.HttpClient.Diten.CentralAudit.ClientHandler[101] Received HTTP response headers after 102.8032ms - 202
+info: System.Net.Http.HttpClient.Diten.CentralAudit.LogicalHandler[101] End processing HTTP request after 117.9339ms - 202
+E4: dispatcher pass delivered=1
+E4: outbox row after dispatch: Id=95daaf1d-51d5-4f6d-8c5f-6244ef12adb0 Status=Delivered Attempts=1 LastError=BsonNull

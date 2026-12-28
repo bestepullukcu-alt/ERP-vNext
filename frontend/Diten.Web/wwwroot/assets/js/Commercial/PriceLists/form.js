@@ -18,6 +18,7 @@ const PriceListForm = (function () {
     let rows = [];
     let removed = [];
     let seq = 0;
+    let currencyReady = false;              // PL-CUR — the published currency list was read (else the save is locked)
 
     const alertBox = (t) => { const a = byId('pr-alert'); a.textContent = t || ''; a.classList.toggle('d-none', !t); if (t) a.scrollIntoView({ block: 'nearest' }); };
     const amount = (v) => (v == null ? '' : String(v));
@@ -41,13 +42,17 @@ const PriceListForm = (function () {
         kind: byId('pr-kind').value, validFrom: byId('pr-from').value || null, validTo: byId('pr-to').value || null
     });
 
+    /** A refusal in words; a 400 on a saved code the published list no longer offers says so (PL-CUR). */
+    const refusal = (r) => (r.status === 400 && PU.currencyMissing(byId('pr-currency')) ? L().CurrencyNotInList : U.errorText(r));
+
     const save = async () => {
         const head = headInput();
+        if (!currencyReady) { alertBox(L().CurrencyListUnavailable); return; }
         if (!head.name || (!list && !head.legalEntityId) || !/^[A-Z]{3}$/.test(head.currency) || !head.validFrom) { alertBox(L().ErrListHead); return; }
         let r;
         if (!list) {
             r = await U.request('POST', endpoint, head);
-            if (!r.ok) { alertBox(U.errorText(r)); return; }
+            if (!r.ok) { alertBox(refusal(r)); return; }
             window.location.href = '/Commercial/Pricing/PriceLists/Edit/' + encodeURIComponent(U.data(r).id);
             return;
         }
@@ -63,7 +68,7 @@ const PriceListForm = (function () {
         // such field and refused the body), and the field is locked on the edit page.
         delete head.legalEntityId;
         r = await U.request('PUT', endpoint + '/' + encodeURIComponent(list.id), Object.assign(head, { items: items, removeItemIds: removed, expectedVersion: list.version }));
-        if (!r.ok) { alertBox(r.status === 409 && !window.CommercialRules?.has(window.PreOrdersCore.errorCode(r.body)) ? L().Err_conflict : U.errorText(r)); return; }
+        if (!r.ok) { alertBox(r.status === 409 && !window.CommercialRules?.has(window.PreOrdersCore.errorCode(r.body)) ? L().Err_conflict : refusal(r)); return; }
         U.toast(L().DraftSaved, 'success');
         window.location.href = '/Commercial/Pricing/PriceLists/Details/' + encodeURIComponent(list.id);
     };
@@ -74,6 +79,7 @@ const PriceListForm = (function () {
         ['pr-from', 'pr-to'].forEach((id) => { const n = byId(id); if (n && typeof n.flatpickr === 'function') { n.flatpickr({ dateFormat: 'Y-m-d', altInput: true, altFormat: altFormat, allowInput: true }); } });
         const id = root.getAttribute('data-id');
         await PU.fillCompanies(byId('pr-company'), null);
+        currencyReady = await PU.fillCurrencies(byId('pr-currency'), null);
         if (id) {
             const r = await U.request('GET', endpoint + '/' + encodeURIComponent(id));
             list = U.data(r);
@@ -81,7 +87,7 @@ const PriceListForm = (function () {
             byId('pr-name').value = list.name || '';
             await PU.fillCompanies(byId('pr-company'), list.legalEntityId);
             byId('pr-company').disabled = true;
-            byId('pr-currency').value = list.currency || '';
+            currencyReady = await PU.fillCurrencies(byId('pr-currency'), list.currency);
             byId('pr-kind').value = list.kind || 'official';
             byId('pr-from')._flatpickr ? byId('pr-from')._flatpickr.setDate(list.validFrom, false) : (byId('pr-from').value = list.validFrom || '');
             if (list.validTo) { byId('pr-to')._flatpickr ? byId('pr-to')._flatpickr.setDate(list.validTo, false) : (byId('pr-to').value = list.validTo); }
@@ -102,6 +108,7 @@ const PriceListForm = (function () {
             draw();
         });
         byId('pr-add-item').addEventListener('click', () => { rows.push({ key: 'r' + (++seq), itemId: null, skuId: null, depot: '', pharmacist: '', public: '', vat: '', dirty: true }); draw(); });
+        if (!currencyReady) byId('pr-save').disabled = true;
         byId('pr-save').addEventListener('click', save);
     };
 

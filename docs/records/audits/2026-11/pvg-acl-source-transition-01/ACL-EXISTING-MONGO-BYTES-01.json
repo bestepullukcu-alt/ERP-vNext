@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-26T13:07:42.9552371Z",
+  "binary": "C:\\Users\\epenc\\Documents\\Codex\\2026-09-29\\https-github-com-bestepullukcu-alt-erp\\work\\ERP-vNext-main\\.tools\\mongodb\\mongodb-win32-x86_64-windows-7.0.43\\bin\\mongod.exe",
+  "bytes": 65378304,
+  "sha256": "4c77acf7b6dadc4222a00239bda820ad74e8ff7382e1069fd1e150a522ad5003",
+  "check_kind": "existing file bytes only; executable not invoked",
+  "mongo_or_sdk_started": false
+}

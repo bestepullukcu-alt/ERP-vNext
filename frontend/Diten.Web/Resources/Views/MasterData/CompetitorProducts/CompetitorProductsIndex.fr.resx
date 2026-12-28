@@ -325,4 +325,6 @@
   <data name="Form_extended_release_tablet" xml:space="preserve"><value>comprimé à libération prolongée</value></data>
   <data name="Form_modified_release_capsule" xml:space="preserve"><value>gélule à libération modifiée</value></data>
   <data name="Form_ampoule" xml:space="preserve"><value>ampoule</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Les concurrents de nos produits : prix par pays, remboursement et propositions des délégués.</value></data>
+  <data name="ColPricedCountries" xml:space="preserve"><value>Pays avec prix</value></data>
 </root>

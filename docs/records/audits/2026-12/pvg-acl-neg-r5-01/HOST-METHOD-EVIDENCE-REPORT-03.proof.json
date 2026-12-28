@@ -1,0 +1,57 @@
+{
+  "schema": "PVG-SDK02-EXACT-CLR-SOURCE-03",
+  "utc": "2026-12-04T13:46:47.9006753Z",
+  "requested": "Codex HIGH/inherited",
+  "actualExactModelEffort": "unknown/unmeasured",
+  "sameInstalledClaimedCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
+  "officialRepo": "dotnet/dotnet",
+  "officialHttpBodies": 3,
+  "rawSourceBodies": 2,
+  "versionSubstitution": false,
+  "managedLoadFromStreamSourceNowRetrieved": true,
+  "selectedManagedApplicationFileWriteFound": false,
+  "nativeQCallImplementationRetrieved": false,
+  "fullDependencyClosureProven": false,
+  "binaryBuildEqualityProven": false,
+  "previousPackages": {
+    "package01Files": 49,
+    "package01VerifiedEntries": 48,
+    "package01Mismatches": 0,
+    "package02Files": 19,
+    "package02VerifiedEntries": 18,
+    "package02Mismatches": 0
+  },
+  "runtimeOrCompileProbe": false,
+  "assemblyLoad": false,
+  "nativeOrJobInvocation": false,
+  "sdkSlotConsumed": false,
+  "gitCommands": false,
+  "newHostMeasurement": false,
+  "artifacts": [
+    {
+      "file": "DOTNET-RUNTIME-ISSUE-136839.html",
+      "bytes": 303476,
+      "sha256": "B3A4205D343171E9E8348C4C8620A1DBFF26371C41494DB58632D2D94045EE09"
+    },
+    {
+      "file": "REPORT-03.md",
+      "bytes": 3977,
+      "sha256": "503C59AE3246154D0476CDAA820AAF9204809C20354FFBCFE738977F73D7E915"
+    },
+    {
+      "file": "Runtime-AssemblyLoadContext.CoreCLR.cs.txt",
+      "bytes": 12179,
+      "sha256": "13885A3F63BCFC8A13F625056EEC6211913489D261FC6470439489538D500B93"
+    },
+    {
+      "file": "Runtime-AssemblyLoadContext.cs.txt",
+      "bytes": 33549,
+      "sha256": "3188B58824BC9D43C3A4B7B5BF7BF66ACA544EA4DDBF3D421FB0E27003FA1B33"
+    },
+    {
+      "file": "SOURCES-03.json",
+      "bytes": 1497,
+      "sha256": "C0320EF6B62DDAE830A8DD77BEA4CD2640C2BAE6BD9BA44FDE4E6AC6A74E35A8"
+    }
+  ]
+}

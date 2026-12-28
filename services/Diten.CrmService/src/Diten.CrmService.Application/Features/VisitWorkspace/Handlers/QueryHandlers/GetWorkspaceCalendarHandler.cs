@@ -282,7 +282,8 @@ public sealed class GetWorkspaceCalendarHandler : IRequestHandler<GetWorkspaceCa
                             c.StageCode, c.StageName,
                             c.Steps.Select(s => new VisitCalendarPlannedStepDto(s.Title, s.Type, s.Minutes,
                                 s.ContentId == Guid.Empty ? null : s.ContentId)).ToList(),
-                            c.ProductName))
+                            c.ProductName,
+                            (c.Warnings ?? Array.Empty<string>()).ToList())) // WP-VW-W3-FIX-2 — the item's reason
                         .ToList(),
                     PlannedVisitSource.RoutePlan, null, null, null, null, null,
                     slot.IsPinned, PinnedTime: slot.PinnedTime, slot.IsExtra, // W2-BE-b (CT wiring)

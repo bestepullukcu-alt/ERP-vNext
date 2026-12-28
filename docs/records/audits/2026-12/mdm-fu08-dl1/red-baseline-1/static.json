@@ -1,0 +1,235 @@
+{
+ "denetimler": {
+  "Infrastructure.csproj yalnız izinli başvurular eklendi (inceleme B1, kule eki)": {
+   "silinen": [],
+   "eklenen": [],
+   "izinsiz_eklenen": [],
+   "eksik_zorunlu": [
+    "<PackageReference Include=\"Microsoft.AspNetCore.Authentication.JwtBearer\" Version=\"8.0.11\" />",
+    "<ProjectReference Include=\"..\\..\\..\\Diten.Building.Blocks\\Diten.BuildingBlocks.Security.Secrets\\Diten.BuildingBlocks.Security.Secrets.csproj\" />"
+   ],
+   "yinelenen": [],
+   "itemgroup_sarmalı": {
+    "<ItemGroup>": 0,
+    "</ItemGroup>": 0
+   },
+   "geçti": false
+  },
+  "TrustedReferenceConsumerHttpTests.cs: [Collection(MdmHttpCollection.Name)] (inceleme D4)": {
+   "geçti": false
+  },
+  "TrustedReferenceConsumerCompositionTests.cs: [Collection(MdmHttpCollection.Name)] (inceleme D4)": {
+   "geçti": false
+  },
+  "TrustedReferenceConsumerHttpTests.cs: FU08_GATE_NOT_OPEN belirteci (talimat P-12)": {
+   "geçti": false
+  },
+  "src: TRUSTED_MDM_REFERENCE_CONSUMER": {
+   "aranan": "\"TRUSTED_MDM_REFERENCE_CONSUMER\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: MdmTrustedReferenceConsumer": {
+   "aranan": "\"MdmTrustedReferenceConsumer\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: svc-manufacturing": {
+   "aranan": "\"svc-manufacturing\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: svc-supplychain": {
+   "aranan": "\"svc-supplychain\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: svc-goal": {
+   "aranan": "\"svc-goal\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: Diten.Manufacturing": {
+   "aranan": "\"Diten.Manufacturing\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: Diten.SupplyChain": {
+   "aranan": "\"Diten.SupplyChain\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: Diten.GOAL": {
+   "aranan": "\"Diten.GOAL\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: TrustedReferenceConsumer": {
+   "aranan": "\"TrustedReferenceConsumer\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: TrustedReferenceConsumer:ProductMasterValidate": {
+   "aranan": "\"TrustedReferenceConsumer:ProductMasterValidate\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: TrustedReferenceConsumer:ProductMasterSearch": {
+   "aranan": "\"TrustedReferenceConsumer:ProductMasterSearch\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: TrustedReferenceConsumer:LegalEntityReference": {
+   "aranan": "\"TrustedReferenceConsumer:LegalEntityReference\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: SERVICE_TOKEN_INVALID": {
+   "aranan": "\"SERVICE_TOKEN_INVALID\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: SERVICE_CONSUMER_NOT_ALLOWED": {
+   "aranan": "\"SERVICE_CONSUMER_NOT_ALLOWED\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: LEGAL_ENTITY_CONTEXT_REQUIRED": {
+   "aranan": "\"LEGAL_ENTITY_CONTEXT_REQUIRED\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: LEGAL_ENTITY_CONTEXT_NOT_REFERENCEABLE": {
+   "aranan": "\"LEGAL_ENTITY_CONTEXT_NOT_REFERENCEABLE\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: LEGAL_ENTITY_SCOPE_FORBIDDEN": {
+   "aranan": "\"LEGAL_ENTITY_SCOPE_FORBIDDEN\"",
+   "satır": 2,
+   "geçti": true
+  },
+  "src: mdm.trusted-consumer.request": {
+   "aranan": "\"mdm.trusted-consumer.request\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: Diten.MdmService.TrustedReferenceConsumer": {
+   "aranan": "\"Diten.MdmService.TrustedReferenceConsumer\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: api/internal/v1/product-master": {
+   "aranan": "\"api/internal/v1/product-master\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: api/internal/v1/legal-entities": {
+   "aranan": "\"api/internal/v1/legal-entities\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: /api/internal/v1/product-master": {
+   "aranan": "\"/api/internal/v1/product-master\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: /api/internal/v1/legal-entities": {
+   "aranan": "\"/api/internal/v1/legal-entities\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "şema: MapInboundClaims = false": {
+   "dosya": "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerAuthentication.cs",
+   "geçti": false
+  },
+  "şema: IncludeErrorDetails = false": {
+   "dosya": "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerAuthentication.cs",
+   "geçti": false
+  },
+  "şema: JwtValidationDefaults.ClockSkew": {
+   "dosya": "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerAuthentication.cs",
+   "geçti": false
+  },
+  "şema: OnChallenge": {
+   "dosya": "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerAuthentication.cs",
+   "geçti": false
+  },
+  "şema: OnForbidden": {
+   "dosya": "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerAuthentication.cs",
+   "geçti": false
+  },
+  "şema: OnTokenValidated": {
+   "dosya": "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerAuthentication.cs",
+   "geçti": false
+  },
+  "şema: HandleResponse()": {
+   "dosya": "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerAuthentication.cs",
+   "geçti": false
+  },
+  "iç yol adımı okumaz: \"X-Tenant-Id\"": {
+   "dosya": "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Middleware/TrustedReferenceConsumerAuthenticationMiddleware.cs",
+   "geçti": false
+  },
+  "iç yol adımı okumaz: TenantContext": {
+   "dosya": "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Middleware/TrustedReferenceConsumerAuthenticationMiddleware.cs",
+   "geçti": false
+  },
+  "iç yol adımı okumaz: SetTenant(": {
+   "dosya": "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Middleware/TrustedReferenceConsumerAuthenticationMiddleware.cs",
+   "geçti": false
+  },
+  "iç yol adımı okumaz: \"Authorization\"": {
+   "dosya": "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Middleware/TrustedReferenceConsumerAuthenticationMiddleware.cs",
+   "geçti": false
+  },
+  "iç yol adımı okumaz: Headers.Authorization": {
+   "dosya": "services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Middleware/TrustedReferenceConsumerAuthenticationMiddleware.cs",
+   "geçti": false
+  },
+  "InternalProductMasterController.cs: HasPermission yok": {
+   "geçti": false
+  },
+  "InternalLegalEntitiesController.cs: HasPermission yok": {
+   "geçti": false
+  },
+  "InternalLegalEntitiesController.cs: hazırlık kapısı özniteliği (MDM-0220-DL1)": {
+   "aranan": "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]",
+   "geçti": false
+  },
+  "InternalProductMasterController.cs: hazırlık kapısı yok (ürün okuması, karar 05 'diğer uçlar etkilenmez')": {
+   "geçti": false
+  },
+  "src: Permission: önekli iç ilke yok": {
+   "satır": 0,
+   "geçti": true
+  },
+  "Program.cs hat sırası (K-5, N-1)": {
+   "sıra": [
+    "app.UseAuthentication();",
+    "TrustedReferenceConsumerAuthenticationMiddleware",
+    "app.UseTenantResolution();",
+    "app.UseAuthorization();"
+   ],
+   "konumlar": [
+    37177,
+    -1,
+    37202,
+    37229
+   ],
+   "geçti": false
+  },
+  "Program.cs özellik sağlayıcısı kayıtlı (K-10)": {
+   "geçti": false
+  },
+  "appsettings.json TrustedReferenceConsumer = {\"Enabled\": false}": {
+   "değer": null,
+   "geçti": false
+  },
+  "src eklenen satırlarda yeni MediatR tipi yok (AC-14, K-11)": {
+   "bulunan": [],
+   "geçti": true
+  }
+ },
+ "geçti": false
+}

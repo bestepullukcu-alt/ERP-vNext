@@ -1,0 +1,29 @@
+{
+ "id": "S3",
+ "file": "services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/DefaultRolePermissionTemplate.cs",
+ "expect": "FU32_DL0_AC30_i_default_Viewer_template_excludes_the_ship_to_read_and_keeps_the_other_crm_reads",
+ "filter": "FullyQualifiedName~DefaultRolePermissionTemplateTests|FullyQualifiedName~EntitlementPermissionSyncServiceTests|FullyQualifiedName~PutawayPickingPackingEntitlementSyncTests",
+ "anchor_count": 1,
+ "restored_sha_equal": true,
+ "red": {
+  "total": 226,
+  "executed": 226,
+  "passed": 225,
+  "failed": 1,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Roles.DefaultRolePermissionTemplateTests.FU32_DL0_AC30_i_default_Viewer_template_excludes_the_ship_to_read_and_keeps_the_other_crm_reads"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 226,
+  "executed": 226,
+  "passed": 226,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

@@ -32,6 +32,8 @@ public static class PricingErrors
     public const string NotFound = "pricing_not_found";
     public const string LegalEntityInvalid = "pricing_legal_entity_invalid";
     public const string MdmUnavailable = "pricing_mdm_unavailable";
+    /// <summary>PL-CUR — the currency reference set (BRD <c>currency-minor-units</c>) cannot be read: 503, nothing written.</summary>
+    public const string ReferenceUnavailable = "pricing_reference_data_unavailable";
     public const string SkuInvalid = "pricing_sku_invalid";
     public const string SkuRetired = "pricing_sku_retired";
 

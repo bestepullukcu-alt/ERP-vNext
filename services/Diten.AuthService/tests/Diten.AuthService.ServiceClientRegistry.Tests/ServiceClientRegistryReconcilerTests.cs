@@ -160,6 +160,87 @@ public sealed class ServiceClientRegistryReconcilerTests
         Assert.DoesNotContain(notices, notice => notice.Outcome == ServiceClientRegistryOutcome.IdentityDiffers);
     }
 
+    // MOD-0033-FU04 DL-1 AC-8: the supplier eligibility client, declared beside FU03's svc-supplychain, reconciles to its
+    // own code-derived identity and a grant for its own audience — one service name, two identities.
+    [Fact]
+    public async Task Apply_WhenTheSupplierEligibilityClientIsDeclaredBesideTheMdmReferenceClient_CreatesTwoIdentitiesForOneServiceName()
+    {
+        const string reference = "TRUSTED_MDM_REFERENCE_CONSUMER";
+        const string eligibility = "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER";
+        const string code = "svc-supplychain-supplier-eligibility";
+        var world = new World();
+        var declarations = new[]
+        {
+            new ServiceClientDeclaration("svc-supplychain", "Diten.SupplyChain", reference, "declared-hash-1", "v1", [Tenant]),
+            new ServiceClientDeclaration(code, "Diten.SupplyChain", eligibility, "declared-hash-2", "v1", [Tenant])
+        };
+
+        await world.Reconciler.ApplyAsync(declarations, CancellationToken.None);
+
+        var referenceIdentity = world.Identities.Documents["svc-supplychain"];
+        var eligibilityIdentity = world.Identities.Documents[code];
+        Assert.Equal(ServiceClientIdentityIds.FromClientCode(code), eligibilityIdentity.Id);
+        Assert.NotEqual(referenceIdentity.Id, eligibilityIdentity.Id);
+        Assert.Equal(("Diten.SupplyChain", eligibility), (eligibilityIdentity.ServiceName, eligibilityIdentity.AllowedAudience));
+        Assert.Equal(("Diten.SupplyChain", reference), (referenceIdentity.ServiceName, referenceIdentity.AllowedAudience));
+        Assert.Equal(2, world.Grants.Documents.Count);
+        Assert.Single(world.Grants.Documents, grant => grant.IsEnabled
+            && (grant.TenantId, grant.ServiceClientIdentityId, grant.Audience) == (Tenant, eligibilityIdentity.Id, eligibility));
+        Assert.Single(world.Grants.Documents, grant => grant.IsEnabled
+            && (grant.TenantId, grant.ServiceClientIdentityId, grant.Audience) == (Tenant, referenceIdentity.Id, reference));
+        Assert.All(world.Audit.Events, entry =>
+        {
+            Assert.DoesNotContain("declared-hash-1", entry.Metadata, StringComparison.Ordinal);
+            Assert.DoesNotContain("declared-hash-2", entry.Metadata, StringComparison.Ordinal);
+        });
+
+        // A second start with the same declarations writes nothing (create-if-absent, never modified).
+        var notices = await world.Reconciler.ApplyAsync(declarations, CancellationToken.None);
+        Assert.Equal(2, world.Identities.CreateAttempts);
+        Assert.Equal(2, world.Grants.CreateAttempts);
+        Assert.DoesNotContain(notices, notice => notice.Outcome == ServiceClientRegistryOutcome.IdentityDiffers);
+    }
+
+    // MOD-0033-FU05 DL-1 AC-7 / AC-9: svc-platform with two tenants reconciles to one code-derived identity and two
+    // enabled grants, each creation recorded, and the credential hash in neither the rows nor the captured log.
+    [Fact]
+    public async Task Apply_WhenThePlatformClientIsDeclaredForTwoTenants_CreatesOneIdentityAndTwoGrantsEachAudited()
+    {
+        const string reference = "TRUSTED_MDM_REFERENCE_CONSUMER";
+        var otherTenant = Guid.Parse("7a1f0c52-6f0e-4a55-9c11-0d6b8c3e9a02");
+        var world = new World();
+        var declaration = new ServiceClientDeclaration("svc-platform", "Diten.Platform", reference, "declared-hash", "v1", [Tenant, otherTenant]);
+
+        await world.Reconciler.ApplyAsync([declaration], CancellationToken.None);
+
+        var identity = Assert.Single(world.Identities.Documents).Value;
+        Assert.Equal(ServiceClientIdentityIds.FromClientCode("svc-platform"), identity.Id);
+        Assert.Equal(("Diten.Platform", reference), (identity.ServiceName, identity.AllowedAudience));
+        Assert.Equal([Tenant, otherTenant], world.Grants.Documents.Select(grant => grant.TenantId));
+        Assert.All(world.Grants.Documents, grant => Assert.Equal((true, identity.Id, reference),
+            (grant.IsEnabled, grant.ServiceClientIdentityId, grant.Audience)));
+        Assert.Equal(
+            [
+                (ServiceClientRegistryReconciler.IdentityRegisteredEvent, Guid.Empty),
+                (ServiceClientRegistryReconciler.TenantGrantedEvent, Tenant),
+                (ServiceClientRegistryReconciler.TenantGrantedEvent, otherTenant)
+            ],
+            world.Audit.Events.Select(entry => (entry.Event, entry.TenantId)).ToArray());
+        Assert.All(world.Audit.Events, entry =>
+        {
+            Assert.Contains("svc-platform", entry.Metadata, StringComparison.Ordinal);
+            Assert.DoesNotContain("declared-hash", entry.Metadata, StringComparison.Ordinal);
+        });
+        Assert.NotEmpty(world.Log);
+        Assert.All(world.Log, line => Assert.DoesNotContain("declared-hash", line.Text, StringComparison.Ordinal));
+
+        // A second start with the same declaration writes nothing (create-if-absent, never modified).
+        var notices = await world.Reconciler.ApplyAsync([declaration], CancellationToken.None);
+        Assert.Equal(1, world.Identities.CreateAttempts);
+        Assert.Equal(2, world.Grants.CreateAttempts);
+        Assert.DoesNotContain(notices, notice => notice.Outcome == ServiceClientRegistryOutcome.IdentityDiffers);
+    }
+
     // ── Item 1: write-ahead audit ─────────────────────────────────────────────────────────────────────────────
 
     [Fact]

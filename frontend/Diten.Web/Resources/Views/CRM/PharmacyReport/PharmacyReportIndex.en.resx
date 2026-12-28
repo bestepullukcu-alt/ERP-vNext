@@ -47,6 +47,7 @@
   <data name="GeneralNote" xml:space="preserve"><value>General assessment</value></data>
   <data name="OptionsUnavailable" xml:space="preserve"><value>The options could not be loaded.</value></data>
   <data name="StockTitle" xml:space="preserve"><value>Stock per product</value></data>
+  <data name="StockQuantity" xml:space="preserve"><value>Qty (boxes)</value></data>
   <data name="NearExpiry" xml:space="preserve"><value>Near expiry</value></data>
   <data name="ReturnIssue" xml:space="preserve"><value>Return issue</value></data>
   <data name="RemoveRow" xml:space="preserve"><value>Remove</value></data>
@@ -93,6 +94,7 @@
   <data name="AnswerYes" xml:space="preserve"><value>Yes</value></data>
   <data name="AnswerNo" xml:space="preserve"><value>No</value></data>
   <data name="SumStock" xml:space="preserve"><value>Stock: {0} / {1}</value></data>
+  <data name="SumStockQuantity" xml:space="preserve"><value>Quantities given: {0} / {1}</value></data>
   <data name="SumSales" xml:space="preserve"><value>Sales trend: {0} / {1}</value></data>
   <data name="SumCompetitors" xml:space="preserve"><value>Competitors: {0}</value></data>
   <data name="SumAeYes" xml:space="preserve"><value>Adverse event reported</value></data>
@@ -114,6 +116,7 @@
   <data name="Amended" xml:space="preserve"><value>Correction recorded.</value></data>
   <data name="WindowClosed" xml:space="preserve"><value>The 60 minutes have passed; enter a reason to send a correction.</value></data>
   <data name="ErrStockLevel" xml:space="preserve"><value>Choose the stock level.</value></data>
+  <data name="ErrStockQuantity" xml:space="preserve"><value>Enter a whole number from 0 to 100,000.</value></data>
   <data name="ErrTrend" xml:space="preserve"><value>Choose the sales trend.</value></data>
   <data name="ErrCompetitors" xml:space="preserve"><value>Choose a competitor or "No competitor".</value></data>
   <data name="ErrAe" xml:space="preserve"><value>Answer the adverse event question.</value></data>

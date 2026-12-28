@@ -1,0 +1,40 @@
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/bin/Debug/net8.0/Diten.InventoryService.Tests.dll (.NETCoreApp,Version=v8.0) için test çalıştırması
+VSTest sürümü 17.11.1 (arm64)
+
+Test yürütmesi başlatılıyor, lütfen bekleyin...
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+[xUnit.net 00:08:17.58]     Diten.InventoryService.Tests.Warehouse.PutawaySweeperTests.AC66_the_201st_committed_row_is_reconciled_on_the_next_tick_and_the_defensive_branch_has_its_own_budget [FAIL]
+  Başarısız Diten.InventoryService.Tests.Warehouse.PutawaySweeperTests.AC66_the_201st_committed_row_is_reconciled_on_the_next_tick_and_the_defensive_branch_has_its_own_budget [27 s]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: 1
+Actual:   0
+  Yığın İzleme:
+     at Diten.InventoryService.Tests.Warehouse.PutawaySweeperTests.AC66_the_201st_committed_row_is_reconciled_on_the_next_tick_and_the_defensive_branch_has_its_own_budget() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/Warehouse/PutawaySweeperTests.cs:line 160
+--- End of stack trace from previous location ---
+[xUnit.net 00:11:06.26]     Diten.InventoryService.Tests.Warehouse.OutboundRecoveryTests.AC71_ii_a_batch_committed_before_transaction_B_is_completed_with_the_same_keys_and_one_reservation_set [FAIL]
+  Başarısız Diten.InventoryService.Tests.Warehouse.OutboundRecoveryTests.AC71_ii_a_batch_committed_before_transaction_B_is_completed_with_the_same_keys_and_one_reservation_set [1 m]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: Tuple (1, 0)
+Actual:   Tuple (0, 0)
+  Yığın İzleme:
+     at Diten.InventoryService.Tests.Warehouse.OutboundRecoveryTests.AC71_ii_a_batch_committed_before_transaction_B_is_completed_with_the_same_keys_and_one_reservation_set() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/Warehouse/OutboundRecoveryTests.cs:line 73
+--- End of stack trace from previous location ---
+[xUnit.net 00:14:21.30]     Diten.InventoryService.Tests.Expiry.ExpiryHookPerformanceTests.The_hooks_add_at_most_50_ms_p95_with_200_lots_per_SKU [SKIP]
+[xUnit.net 00:14:21.49]     Diten.InventoryService.Tests.Expiry.ExpiryReadPerformanceTests.Panel_lists_and_order_answer_within_500_ms_p95_with_1000_lots [SKIP]
+  Atlandı Diten.InventoryService.Tests.Expiry.ExpiryHookPerformanceTests.The_hooks_add_at_most_50_ms_p95_with_200_lots_per_SKU [1 ms]
+  Atlandı Diten.InventoryService.Tests.Expiry.ExpiryReadPerformanceTests.Panel_lists_and_order_answer_within_500_ms_p95_with_1000_lots [1 ms]
+[xUnit.net 00:14:38.90]     Diten.InventoryService.Tests.Recall.RecallCustomerDirectoryTests.Budget_per_read_in_flight_and_partial_result [FAIL]
+  Başarısız Diten.InventoryService.Tests.Recall.RecallCustomerDirectoryTests.Budget_per_read_in_flight_and_partial_result [5 s]
+  Hata İletisi:
+   00:00:02.5482354
+  Yığın İzleme:
+     at Diten.InventoryService.Tests.Recall.RecallCustomerDirectoryTests.Budget_per_read_in_flight_and_partial_result() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/docs-mod0021-fu-pvg-audit-55f22c/services/Diten.InventoryService/tests/Diten.InventoryService.Tests/Recall/RecallCustomerDirectoryTests.cs:line 122
+--- End of stack trace from previous location ---
+[xUnit.net 00:16:47.72]     Diten.InventoryService.Tests.Recall.RecallTracePerformanceTests.Three_levels_about_500_nodes_answer_within_2_s_p95 [SKIP]
+[xUnit.net 00:16:47.72]     Diten.InventoryService.Tests.Recall.RecallTracePerformanceTests.About_5000_nodes_answer_within_8_s [SKIP]
+  Atlandı Diten.InventoryService.Tests.Recall.RecallTracePerformanceTests.Three_levels_about_500_nodes_answer_within_2_s_p95 [1 ms]
+  Atlandı Diten.InventoryService.Tests.Recall.RecallTracePerformanceTests.About_5000_nodes_answer_within_8_s [1 ms]
+
+Başarısız! - Başarısız:     3, Başarılı:  2211, Atlanan:     4, Toplam:  2218, Süre: 16 m 50 s - Diten.InventoryService.Tests.dll (net8.0)

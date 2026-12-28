@@ -217,12 +217,12 @@ public sealed class MeetingTaskBridgeHttpTests
                 object result = request switch
                 {
                     CreateTaskFromMeetingCommand cmd => new CreateTaskFromMeetingHandler(
-                        host._meetings, host._types, host._agenda,
+                        TestWriteAccess.For(host._meetings, new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant }, new FakeCurrentUserContext(Actor)), host._types, host._agenda,
                         new FakeMeetingMinutesVersionRepository { Tenant = TaskTestData.Tenant },
                         new RecordLinkService(host._links, new FakeTenantContext(TaskTestData.Tenant), new FakeCurrentUserContext(Actor)),
                         new MeetingIdempotencyKeyResolver(), new FakeCurrentUserContext(Actor), this).Handle(cmd, ct),
                     LinkExistingTaskCommand cmd => new LinkExistingTaskHandler(
-                        host._meetings, host._agenda, host._tasks,
+                        TestWriteAccess.For(host._meetings, new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant }, new FakeCurrentUserContext(Actor)), host._agenda, host._tasks,
                         new RecordLinkService(host._links, new FakeTenantContext(TaskTestData.Tenant), new FakeCurrentUserContext(Actor)),
                         new Tasks.AlwaysAdmitReadAccessPolicy(), new FakeCurrentUserContext(Actor))
                         .Handle(cmd, ct),

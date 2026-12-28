@@ -114,4 +114,33 @@
   <data name="Err_visit_execution_concurrency_conflict" xml:space="preserve"><value>تغيّرت الزيارة على شاشة أخرى. أعد تحميل الصفحة.</value></data>
   <data name="Err_resource_not_caller" xml:space="preserve"><value>لا يسجّل الزيارة إلا مندوبها.</value></data>
   <data name="SummaryLineNoAccount" xml:space="preserve"><value>{0} · {1}–{2}</value></data>
+  <data name="ProductInfo" xml:space="preserve"><value>معلومات المنتج</value></data>
+  <data name="NoApprovedContent" xml:space="preserve"><value>لا يوجد محتوى عرض معتمد · عرض شفهي</value></data>
+  <data name="NoContentReason_no_approved_content" xml:space="preserve"><value>لا يوجد محتوى منشور لهذا المنتج.</value></data>
+  <data name="NoContentReason_ambiguous_journey" xml:space="preserve"><value>لهذا المنتج أكثر من رحلة محتوى؛ يجب على التسويق اختيار واحدة.</value></data>
+  <data name="XpSearch" xml:space="preserve"><value>ابحث عن منتج (حرفان على الأقل)</value></data>
+  <data name="XpNone" xml:space="preserve"><value>لم يتم اختيار أي منتج.</value></data>
+  <data name="XpExtra" xml:space="preserve"><value>إضافي</value></data>
+  <data name="XpRole" xml:space="preserve"><value>الدور</value></data>
+  <data name="XpRemove" xml:space="preserve"><value>إزالة المنتج</value></data>
+  <data name="XpLocked" xml:space="preserve"><value>منتج الخطة · لا يمكن تغييره</value></data>
+  <data name="XpLockedExtra" xml:space="preserve"><value>الزيارة جارية · يمكن الإضافة فقط</value></data>
+  <data name="XpMax" xml:space="preserve"><value>يمكن إضافة {0} منتجات إضافية كحد أقصى.</value></data>
+  <data name="XpDuplicate" xml:space="preserve"><value>هذا المنتج موجود في القائمة بالفعل.</value></data>
+  <data name="XpNoMatches" xml:space="preserve"><value>لا يوجد منتج مطابق.</value></data>
+  <data name="XpSearchFailed" xml:space="preserve"><value>تعذرت قراءة المنتجات؛ حاول لاحقًا.</value></data>
+  <data name="XpNoContent" xml:space="preserve"><value>لا يوجد محتوى عرض</value></data>
+  <data name="XpSeveralJourneys" xml:space="preserve"><value>أكثر من رحلة محتوى</value></data>
+  <data name="Err_planned_visit_extra_products_draft" xml:space="preserve"><value>تُدار منتجات زيارة في أسبوع مسودة عبر "تطبيق المنتجات".</value></data>
+  <data name="Err_planned_visit_extra_products_closed" xml:space="preserve"><value>لم يعد من الممكن تغيير منتجات هذه الزيارة.</value></data>
+  <data name="Err_planned_visit_extra_products_locked_in_progress" xml:space="preserve"><value>الزيارة جارية: لا يمكن إزالة منتج مضاف أو تغيير دوره أو ترتيبه.</value></data>
+  <data name="Err_planned_visit_extra_products_in_plan" xml:space="preserve"><value>هذا المنتج موجود بالفعل في خطة الزيارة.</value></data>
+  <data name="Err_planned_visit_extra_products_too_many" xml:space="preserve"><value>يمكن إضافة 5 منتجات إضافية كحد أقصى إلى الزيارة.</value></data>
+  <data name="Err_planned_visit_extra_products_duplicate" xml:space="preserve"><value>لا يمكن إضافة المنتج نفسه مرتين.</value></data>
+  <data name="Err_planned_visit_concurrency_conflict" xml:space="preserve"><value>تغيرت الزيارة في هذه الأثناء؛ أعد تحميل الصفحة وحاول مجددًا.</value></data>
+  <data name="AddProduct" xml:space="preserve"><value>إضافة منتج</value></data>
+  <data name="AddProductTitle" xml:space="preserve"><value>إضافة منتج إلى الزيارة</value></data>
+  <data name="AddProductHint" xml:space="preserve"><value>يأتي المنتج المضاف في نهاية القائمة ولا يُقدِّم رحلة المحتوى، ولا يمكن إزالته أثناء الزيارة.</value></data>
+  <data name="AddProductSave" xml:space="preserve"><value>إضافة</value></data>
+  <data name="ProductsAdded" xml:space="preserve"><value>تمت إضافة المنتج.</value></data>
 </root>

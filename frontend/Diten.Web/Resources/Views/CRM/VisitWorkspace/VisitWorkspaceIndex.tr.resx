@@ -336,4 +336,40 @@
   <data name="StartErr_visit_qr_wrong_account" xml:space="preserve"><value>Bu QR kodu başka bir kuruma ait.</value></data>
   <data name="StartErr_visit_qr_revoked" xml:space="preserve"><value>Bu QR kodu yenilenmiş ya da iptal edilmiş. Kurumun güncel kodunu okutun.</value></data>
   <data name="StartErr_visit_qr_signing_unavailable" xml:space="preserve"><value>QR kodu şu an doğrulanamıyor. Biraz sonra yeniden deneyin.</value></data>
+  <data name="NoPresentationContent" xml:space="preserve"><value>Sunum içeriği yok</value></data>
+  <data name="NoPresentationContentHint" xml:space="preserve"><value>Bu ürünün yayımlanmış sunum içeriği yok; ziyarette ürün kartı olarak gelir.</value></data>
+  <data name="SeveralJourneys" xml:space="preserve"><value>Birden fazla içerik yolculuğu</value></data>
+  <data name="ContentReason_no_approved_content" xml:space="preserve"><value>Bu ürün için yayımlanmış içerik yok.</value></data>
+  <data name="ContentReason_ambiguous_journey" xml:space="preserve"><value>Bu ürün için birden fazla içerik yolculuğu var; pazarlama birini seçmeli.</value></data>
+  <data name="XpSearch" xml:space="preserve"><value>Ürün ara (en az 2 harf)</value></data>
+  <data name="XpNone" xml:space="preserve"><value>Ürün seçilmedi.</value></data>
+  <data name="XpExtra" xml:space="preserve"><value>ekstra</value></data>
+  <data name="XpRole" xml:space="preserve"><value>Rol</value></data>
+  <data name="XpRemove" xml:space="preserve"><value>Ürünü çıkar</value></data>
+  <data name="XpLocked" xml:space="preserve"><value>Plan ürünü · değiştirilemez</value></data>
+  <data name="XpLockedExtra" xml:space="preserve"><value>Ziyaret sürüyor · yalnız ürün eklenebilir</value></data>
+  <data name="XpMax" xml:space="preserve"><value>En çok {0} ekstra ürün eklenebilir.</value></data>
+  <data name="XpDuplicate" xml:space="preserve"><value>Bu ürün zaten listede.</value></data>
+  <data name="XpNoMatches" xml:space="preserve"><value>Eşleşen ürün yok.</value></data>
+  <data name="XpSearchFailed" xml:space="preserve"><value>Ürünler okunamadı; daha sonra yeniden deneyin.</value></data>
+  <data name="XpNoContent" xml:space="preserve"><value>sunum içeriği yok</value></data>
+  <data name="XpSeveralJourneys" xml:space="preserve"><value>birden çok içerik yolculuğu</value></data>
+  <data name="Err_planned_visit_extra_products_draft" xml:space="preserve"><value>Taslak haftadaki ziyaretin ürünleri "Ürün uygula" ile yönetilir.</value></data>
+  <data name="Err_planned_visit_extra_products_closed" xml:space="preserve"><value>Bu ziyaretin ürünleri artık değiştirilemez.</value></data>
+  <data name="Err_planned_visit_extra_products_locked_in_progress" xml:space="preserve"><value>Ziyaret sürüyor: eklenen ürün çıkarılamaz, rolü ve sırası değiştirilemez.</value></data>
+  <data name="Err_planned_visit_extra_products_in_plan" xml:space="preserve"><value>Bu ürün zaten ziyaretin planında.</value></data>
+  <data name="Err_planned_visit_extra_products_too_many" xml:space="preserve"><value>Ziyarete en çok 5 ekstra ürün eklenebilir.</value></data>
+  <data name="Err_planned_visit_extra_products_duplicate" xml:space="preserve"><value>Aynı ürün iki kez eklenemez.</value></data>
+  <data name="Err_planned_visit_concurrency_conflict" xml:space="preserve"><value>Ziyaret bu arada değişti; sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="Err_planned_visit_products_too_many" xml:space="preserve"><value>Plan dışı ziyarete en çok 5 ürün eklenebilir.</value></data>
+  <data name="NoInstitution" xml:space="preserve"><value>Kurum bilgisi yok</value></data>
+  <data name="UnpAccountPick" xml:space="preserve"><value>Kurum seçin</value></data>
+  <data name="UnpAccountNone" xml:space="preserve"><value>Doktorun kayıtlı kurumu yok; ziyaret kurumsuz açılır.</value></data>
+  <data name="XpHintFull" xml:space="preserve"><value>Plan ürünleri kilitli. Ekstra ürün ekleyebilir, çıkarabilir ve rolünü değiştirebilirsiniz.</value></data>
+  <data name="XpHintAppend" xml:space="preserve"><value>Ziyaret sürüyor: yalnız yeni ürün eklenebilir; eklenen ürünler çıkarılamaz.</value></data>
+  <data name="XpSaved" xml:space="preserve"><value>Ürünler kaydedildi.</value></data>
+  <data name="UnpAccountLabel" xml:space="preserve"><value>Kurum</value></data>
+  <data name="UnpProductsLabel" xml:space="preserve"><value>Ürünler (isteğe bağlı)</value></data>
+  <data name="EditProducts" xml:space="preserve"><value>Ürünleri düzenle</value></data>
+  <data name="XpEditTitle" xml:space="preserve"><value>Ziyaretin ürünleri</value></data>
 </root>

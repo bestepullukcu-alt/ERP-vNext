@@ -53,7 +53,9 @@ public sealed class VisitReportIndex
         "Err_visit_report_amendment_reason_required", "Err_visit_report_not_finalised", "Err_resource_not_caller",
         "Err_visit_report_planned_visit_not_found", "Form_tablet", "Form_capsule", "Form_syrup", "Form_injection",
         "Form_ointment", "Form_cream", "Form_drops", "Form_inhaler", "Form_patch", "Form_other", "Form_film_coated_tablet",
-        "Form_modified_release_tablet", "Form_extended_release_tablet", "Form_modified_release_capsule", "Form_ampoule"
+        "Form_modified_release_tablet", "Form_extended_release_tablet", "Form_modified_release_capsule", "Form_ampoule",
+        // WP-VW-W4-FIX-e — the extra product's tag and the searchable "+ unplanned product presented"
+        "ExtraTag", "AddUnplannedSearch", "AddUnplannedNoMatch"
     ];
 
     /// <summary>The strings the view itself writes.</summary>

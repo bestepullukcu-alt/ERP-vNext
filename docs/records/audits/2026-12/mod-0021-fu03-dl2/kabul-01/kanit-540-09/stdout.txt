@@ -1,0 +1,17 @@
+== code facts
+diff 764341a7d..2236ce75d in Inventory + Building.Blocks (files):        0
+dispatcher: ReleaseOrphansAsync before IsConfigured (HEAD):
+54:        var released = await store.ReleaseOrphansAsync(now - options.OrphanAfter, ct);
+62:        if (!options.IsConfigured)
+same on main efc564020:
+54:        var released = await store.ReleaseOrphansAsync(now - options.OrphanAfter, ct);
+62:        if (!options.IsConfigured)
+factories that disable the dispatcher:
+services/Diten.InventoryService/tests/Diten.InventoryService.Tests/CentralAudit/CentralAuditOutboxStartupTests.cs:99:            builder.UseSetting("CentralAudit:DispatcherEnabled", "false");
+services/Diten.InventoryService/tests/Diten.InventoryService.Tests/CentralAudit/CentralAuditInventoryTests.cs:256:            builder.UseSetting("CentralAudit:DispatcherEnabled", "false");
+Binary file services/Diten.InventoryService/tests/Diten.InventoryService.Tests/bin/Debug/net8.0/Diten.BuildingBlocks.CentralAudit.Core.dll matches
+test classes on the base InventoryApiFactory (dispatcher on, same fixed database):       28
+fixed database:
+62:        new MongoClient(TestSettings.MongoConnectionString).GetDatabase(TestSettings.DatabaseName);
+== isolation loop: class CentralAuditInventoryDeliveryTests x10
+isolation: pass=0 fail=10

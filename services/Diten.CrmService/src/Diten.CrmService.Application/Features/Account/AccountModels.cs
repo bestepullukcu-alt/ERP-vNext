@@ -2,7 +2,14 @@ namespace Diten.CrmService.Application.Features.Account;
 
 // UnfilteredTotal is the tenant-wide count ignoring the search term (DataTables recordsTotal); Total is the filtered
 // count (recordsFiltered). UnfilteredTotal defaults to 0 for callers that do not populate it (server-side grids only).
-public sealed record PagedResult<T>(IReadOnlyList<T> Items, long Total, int Page, int PageSize, long UnfilteredTotal = 0);
+// MOD-0149-FU02 (§3.6, §4.4) — Visibility (additive, last): the caller's row scope on the account / contact list; under it
+// UnfilteredTotal is the SCOPED count (tenant + row visibility), never the tenant-wide one. Null for every other list.
+public sealed record PagedResult<T>(IReadOnlyList<T> Items, long Total, int Page, int PageSize, long UnfilteredTotal = 0,
+    ListVisibilityDto? Visibility = null);
+
+/// <summary>MOD-0149-FU02 §4.4 — <c>territoryStatus</c> (assigned | unassigned), <c>companyScope</c> (none | resolved |
+/// tenant_wide; per list) and <c>countries</c> (upper-case ISO-2, filled only when resolved).</summary>
+public sealed record ListVisibilityDto(string TerritoryStatus, string CompanyScope, IReadOnlyList<string> Countries);
 
 public sealed record AccountListItemDto(
     Guid Id,
@@ -86,6 +93,10 @@ public sealed record AccountHierarchyNodeDto(
 /// <summary>External-reference quick-entry carried on create (§10.1b). Persisted into AccountExternalReference
 /// with the supplied or default SourceSystem; never kept as an Account master string field.</summary>
 public sealed record ExternalReferenceInput(string ExternalId, string? SourceSystem, string? SourceEntity, string? DisplayName);
+
+/// <summary>MOD-0149-FU01 DL-1 (K-FC-14) — a successful <c>PUT api/crm/accounts/{id}</c>: the record's id and its version AFTER
+/// the write (<c>expectedVersion + 1</c>), the caller's next <c>expectedVersion</c> — no re-read needed.</summary>
+public sealed record AccountUpdateResult(Guid AccountId, int Version);
 
 /// <summary>MOD-0149 §30 U-1 — CRM-ACCOUNT-LOOKUP 1.0 §2.2. The validation fields ONLY: no address, responsible person,
 /// external reference, attribute or logo. Built by <see cref="AccountLookupContract.ToValidation"/>.</summary>

@@ -1,0 +1,76 @@
+{
+  "utc": "2026-11-26T12:34:42.1989935+00:00",
+  "source": "actual authorized native preflight; no SDK/producer run",
+  "pwsh_version": "7.6.9",
+  "is64bit": true,
+  "pwsh_path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+  "pwsh_sha256": "2a6769a3330dc1084d0154bfde7d164ab750ca7f700f313f9d417c1be78b2233",
+  "own_process": {
+    "image": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+    "parent_pid": 31864,
+    "pid": 35816,
+    "created": "2026-11-26T12:34:39.9406940Z"
+  },
+  "assigned_ports": [
+    5000,
+    5011
+  ],
+  "listeners": [],
+  "cim_query_succeeded": true,
+  "tcp_query_succeeded": true,
+  "acl": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r4-01",
+      "AreAccessRulesProtected": false,
+      "owner": "GMGRAPHIC\\epenc",
+      "rules": [
+        {
+          "sid": "S-1-5-18",
+          "type": "Allow",
+          "rights": "FullControl",
+          "inherited": true
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "type": "Allow",
+          "rights": "FullControl",
+          "inherited": true
+        },
+        {
+          "sid": "S-1-5-21-281083448-2679341364-3299517020-1001",
+          "type": "Allow",
+          "rights": "FullControl",
+          "inherited": true
+        }
+      ],
+      "unexpected_allow_count": 0
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R4-20261126-01",
+      "AreAccessRulesProtected": false,
+      "owner": "GMGRAPHIC\\epenc",
+      "rules": [
+        {
+          "sid": "S-1-5-18",
+          "type": "Allow",
+          "rights": "FullControl",
+          "inherited": true
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "type": "Allow",
+          "rights": "FullControl",
+          "inherited": true
+        },
+        {
+          "sid": "S-1-5-21-281083448-2679341364-3299517020-1001",
+          "type": "Allow",
+          "rights": "FullControl",
+          "inherited": true
+        }
+      ],
+      "unexpected_allow_count": 0
+    }
+  ],
+  "SDK_or_producer_started": false
+}

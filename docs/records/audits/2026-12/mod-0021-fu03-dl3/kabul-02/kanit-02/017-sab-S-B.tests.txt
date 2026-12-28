@@ -1,0 +1,1 @@
+Failed	Diten.Platform.Application.Tests.Audit.CentralAuditAppendMongoTests.Changed_field_names_reach_the_central_record_as_metadata

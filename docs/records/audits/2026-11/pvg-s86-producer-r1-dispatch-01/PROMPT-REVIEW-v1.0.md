@@ -1,0 +1,18 @@
+PROMPT İNCELEME KAYDI v1
+wp: WP-0230-S86-PRODUCER-01-R1
+prompt: PVG-WP-0230-S86-PRODUCER-01-R1-P v1.0
+prompt-sha256: 513dcd45f0201e1faa4d757e57592d6fa14ed749b16ea642c5208efc36b875bd
+kaynak-paketi-sha256: 1264bbb370f71e554ba1470bea8a131f61a16444a193eb77f0f52b3210cc68e6
+yazar: /root
+inceleyen: /root/pvg_r22_views_e2
+kontrol sözleşme: tamam — docs/records/audits/2026-11/pvg-s86-dispatch-01/PRODUCER-STATIC-REVIEW.md ile docs/records/audits/2026-11/pvg-s86-dispatch-01/PRODUCER-AUTHOR-RESPONSE.md karşılaştırıldı. İlk P'deki dört HIGH ve üç MEDIUM için yedi ayrı kapanış var. İki özgün eski kaydın bütünlük pini ayrı, ret gerçek ortak M/tree karşılaştırmasında. PID negatifinin geçerli dayanağından tek hedef farkıyla ayrılması ve kuruluma özgü retlerin dışlanması isteniyor. Bu iki karar davranış ölçümü gerektirir.
+kontrol dosyalar: tamam — docs/records/decisions/2026-11/pvg-mod0230-s86-producer-r1-scope-01.md tek üretici dosyasına izin veriyor. Yazar ağacında gerçek temiz R1 dalı ve Expected HEAD 1c55109e81349eff15031b9fe391997b95262501 ölçüldü. Başlangıç dosyasının ham SHA-256 değeri 0fb9ac16e1c05e7dbb43e679f9e247f082e3a18fc2f5d28580cd4141c7b5eafb, aynı yoldaki Git blob kimliği db82fb229cee5933dc4c3204a7cd38f00e48279d. Yazarın teslimi bir açık dosya, parse, kapsam kontrolü ve bir normal yerel commit ile sınırlı.
+kontrol ct-onayı: tamam — docs/records/audits/2026-11/pvg-s86-producer-r1-dispatch-01/DOR-UPDATE-01.md ve docs/guides/operations/control-tower-operating-card.md Y1/Y4 uyarınca ilk iş REWORK'te korunuyor. Yeni READY işinin kimliği ve asıl işe bağı promptta. Keşif kaydında 37 BULGU ve promptta sıralı 37 karar var. Aktif CT kuyruğunun ham SHA-256 değeri 7ae737ac635e2d8e041e2033f6047589657a2532cf74f59d9f044a48231b933d. İşçi başlangıcında R1'e ait gerçek normal kapı makbuzu ve CT talimatı aranacak.
+kontrol kabul: tamam — scripts/run_record.py ile scripts/known_failures.py gerçek çıktı sözleşmesini belirliyor. Dördüncü kapanış tam mutlak pwsh Collect çağrısını ve alt komutları, iki ayrı TRX/ledger ve stdout/stderr'lerini, gerçek DLL boyut ve hashlerini, altı ilk RED makbuzunu ve girdilerini aynı koşuya bağlıyor. Saniye çözünürlüklü runner kaydında PID alanı bulunmuyor. Süreç ilişkisi canlı CIM/tutamaçtan alınacak. Yazarın parse sonucundan sonra ayrı statik inceleme, ayrı ölçücüyle altı gerçek RED ve ancak sonra izinli Collect var.
+kontrol durma: tamam — execution/domains/pharmacovigilance/work-packs/scripts/dl3_host_smoke.sh hızlı ret ile bind ve açılış arızasını ayırıyor. Prompt yanlış veya fazladan 1d alanı, 2b/6b ek kod/tip, dinleme ve bağlama hatasını kapsıyor. Her elde edilebilir karar sonraki isteğin önkoşulu. İki ledger DL8 öncesinde, route ilk Gateway çağrısından önce, iki gerçek 401 ve eşit gövde sentetik Options kimliğinden önce doğrulanacak. İlk hata ve cleanup delilleri ayrı saklanacak.
+kontrol risk: tamam — docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md ile docs/records/audits/2026-11/pvg-s86-dispatch-01/PRODUCER-CT-DISPOSITION.md iki hostu her Gateway isteğinin öncesi ve sonrasında kimlikleri ve tüm listener'larıyla bağlıyor. Dış yollar için checkout eşitliği, alt yol, reparse/UNC/ağ/ADS kontrolleri ve AC health/ret içeriği için sınırlı gizlilik taraması isteniyor. Sentetik JWT, kayıt okumayan Options, yalnız atanmış loopback portları ve sahipli cleanup sınırları korunuyor.
+kritik-açık: 0
+engelleyici-açık: 0
+
+Sonuç: R1 v1.0 promptu formal HIGH içerik incelemesine göre UYGUN. İlk P'nin yedi kod bulgusu yeni sürüm incelenene kadar açıktır. Bu kayıt yalnız belirtilen promptu ve 43 kaynaklık paketi kapsar.
+İstenen model/çaba: GPT-6.2-astra/high. Fiilî model/çaba: unknown.

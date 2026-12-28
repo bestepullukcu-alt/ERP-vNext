@@ -3,6 +3,8 @@
    the CRM script folder as argv[2] and the week state ('draft' | 'approved') as argv[3]; prints one JSON object. */
 const dir = process.argv[2];
 const weekState = process.argv[3] || 'draft';
+// WP-VW-W3-FIX-2 — the "apply products" content read: 'ok' answers pA 0 / pB 2 journeys, 'fail' answers 500 (argv[4])
+const contentMode = process.argv[4] || 'ok';
 const nodes = {};
 const mk = id => ({ id, innerHTML: '', textContent: '', value: '', disabled: false, dataset: {}, style: {}, attrs: {}, className: '',
   classList: { s: new Set(), add(c) { this.s.add(c); }, remove(c) { this.s.delete(c); }, toggle(c, on) { if (on === undefined ? !this.s.has(c) : on) this.s.add(c); else this.s.delete(c); }, contains(c) { return this.s.has(c); } },
@@ -40,6 +42,10 @@ global.fetch = (url, o) => {
   const method = (o && o.method) || 'GET';
   calls.push({ url, method, body: o && o.body });
   let body;
+  if (url.startsWith('/plan/product-content')) {
+    if (contentMode === 'fail') { return Promise.resolve({ ok: false, status: 500, text: () => Promise.resolve('{}') }); }
+    return Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve(JSON.stringify({ data: [{ productId: 'pA', publishedJourneyCount: 0 }, { productId: 'pB', publishedJourneyCount: 2 }] })) });
+  }
   if (url.startsWith('/api/calendar')) body = { data };
   else if (url.startsWith('/plan/sessions/s1/targets')) body = { data: { accounts: [{ accountId: 'acc1', accountName: 'Acıbadem Taksim' }] } };
   else if (url.startsWith('/plan/sessions/s1') && method === 'GET') body = { data: session };
@@ -62,7 +68,9 @@ global.window = { document: global.document, innerWidth: 1280, localStorage: { g
 global.window.VisitWorkspaceCore = C0;
 global.window.VisitPlanningTargetsCore = TC0;
 require(dir + '/VisitPlanning/format.js');
-global.window.VisitWorkspaceL10n = { WeekLabel: '{0}. Hafta', TargetsTitle: 'Hedefler · {0}', PlanReadOnlyWeek: '{0} onaylı — değiştirmek için Haftayı yeniden aç.',
+global.window.VisitWorkspaceL10n = { WeekLabel: '{0}. Hafta', TargetsTitle: 'Hedefler · {0}',
+  NoPresentationContent: 'Sunum içeriği yok', SeveralJourneys: 'Birden fazla içerik yolculuğu',
+  NoPresentationContentHint: 'Bu ürünün yayımlanmış sunum içeriği yok; ziyarette ürün kartı olarak gelir.', PlanReadOnlyWeek: '{0} onaylı — değiştirmek için Haftayı yeniden aç.',
   PlanDoctorsHeading: 'Planda ({0})', OtherDoctorsHeading: 'Diğer doktorlar', SelectAll: 'Tümünü seç ({0})', ApplyProducts: 'Ürün uygula ({0})',
   SelectionSummary: '{0} doktor · {1} eczane · {2} hesap', DueThisWeek: 'Bu hafta görülmeli', QuickDue: 'Bu hafta', QuickNever: 'Hiç', QuickAll: 'Tümü',
   FrequencyPerPeriod: 'dönemde {0}', FrequencyDefaultWeekly: 'haftada 1 (varsayılan)', RolePromo: 'tanıtım', RoleReminder: 'hatırlatma',
@@ -111,6 +119,8 @@ const puts = () => calls.filter(c => c.method === 'PUT').map(c => [c.url, JSON.p
   // P4 — apply products to the institution's plan doctors: the first promo, the others reminders
   el('vw-tg-apply').l.click();
   el('vw-prod-search').value = 'tu'; el('vw-prod-search').l.input(); await tick(320);
+  await tick(); await tick(); await tick(); // WP-VW-W3-FIX-2 — the one content read after the results
+  out.productResults = el('vw-prod-results').innerHTML;
   const clickProducts = (cls, pid) => el('vw-products-modal').l.click({ target: { closest: q => (q === cls ? { getAttribute: () => pid } : null) } });
   clickProducts('.vw-prod-add', 'pA'); clickProducts('.vw-prod-add', 'pB');
   out.picked = el('vw-prod-picked').innerHTML;

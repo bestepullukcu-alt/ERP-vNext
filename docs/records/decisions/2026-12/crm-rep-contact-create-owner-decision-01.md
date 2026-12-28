@@ -5,6 +5,8 @@ decision_ids: K-CC-1 (kapalı — Beste, 2026-12-10)
 source: kullanıcı sorusu (mobil uygulamada yeni hekim kim ekler?), CT ölçümü origin/main 93cd3489c
 ---
 
+> **Superseded (2026-12-17/18):** bu kaydın yerini K-DCR-1 aldı — `crm-rep-account-contact-proposal-approval-decision-01.md`; seçenek (B) geri alındı.
+
 # Saha temsilcisi yeni hekim ekleyebilir — K-CC-1
 
 ## Soru

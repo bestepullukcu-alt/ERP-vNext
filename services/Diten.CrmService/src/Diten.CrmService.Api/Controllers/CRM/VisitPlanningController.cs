@@ -143,6 +143,17 @@ public sealed class VisitPlanningController : CustomBaseController
             new Application.Features.VisitPlanning.TargetStatus.GetSessionTargetsQuery(planningSessionId, weekStart),
             cancellationToken));
 
+    /// <summary>WP-VW-W3-FIX-2 (§NE 5) — the published content journeys per product (at most 50; a sign for the "apply
+    /// products" dialog, never a block). READ query, tenant-bound; the existing <c>/api/crm/visit-plan/{everything}</c>
+    /// gateway route covers it.</summary>
+    [HttpGet("api/crm/visit-plan/product-content")]
+    [HasPermission(Perms.Read)]
+    public async Task<IActionResult> ProductContent(
+        [FromQuery] string? productIds, CancellationToken cancellationToken = default)
+        => CreateActionResultInstance(await _mediator.Send(
+            new Application.Features.VisitPlanning.ProductContent.GetVisitPlanProductContentQuery(productIds),
+            cancellationToken));
+
     [HttpGet("api/crm/visit-plan/sessions/{planningSessionId:guid}")]
     [HasPermission(Perms.Read)]
     public async Task<IActionResult> GetSession(Guid planningSessionId, CancellationToken cancellationToken)

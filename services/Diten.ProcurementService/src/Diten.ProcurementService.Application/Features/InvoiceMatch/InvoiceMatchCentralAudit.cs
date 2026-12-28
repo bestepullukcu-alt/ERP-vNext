@@ -15,5 +15,8 @@ internal static class InvoiceMatchCentralAudit
     public const string SourceModule = "procurement-invoice-match";
     public const string InvoiceEntity = "Invoice";
 
+    /// <summary>MOD-0143 DL-7 (§21): the entity of <c>ResolveMatchExceptionCommand</c>'s record.</summary>
+    public const string MatchExceptionEntity = "MatchException";
+
     public static CentralAuditMetadata Of(string operation, string entityType) => new(Category, operation, entityType, SourceModule);
 }

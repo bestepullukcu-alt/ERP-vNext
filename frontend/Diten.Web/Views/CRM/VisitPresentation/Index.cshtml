@@ -30,7 +30,11 @@
      data-phase="@(Model.Summary ? "summary" : "run")"
      data-can-record="@Model.CanRecord.ToString().ToLowerInvariant()"
      data-can-read-visit="@Model.CanReadVisit.ToString().ToLowerInvariant()"
-     data-can-pick-people="@Model.CanPickPeople.ToString().ToLowerInvariant()">
+     data-can-pick-people="@Model.CanPickPeople.ToString().ToLowerInvariant()"
+     data-can-add-products="@Model.CanAddProducts.ToString().ToLowerInvariant()"
+     data-extra-products-url="/CRM/VisitWorkspace/api/planned-visits"
+     data-products-url="/CRM/VisitPlanning/api/products"
+     data-product-content-url="/CRM/VisitPlanning/api/product-content">
 
     @* the top bar (desktop / tablet): back, the visit, the live chip, in person / remote *@
     <div class="vp-topbar d-none" id="vp-topbar">
@@ -75,6 +79,8 @@
     @* the PIN pad (tablet) and the finish confirmation *@
     <div class="vp-overlay d-none" id="vp-pin" role="dialog" aria-modal="true"></div>
     <div class="vp-overlay d-none" id="vp-confirm" role="dialog" aria-modal="true"></div>
+    @* WP-VW-W4-FIX-e — "+ add product" (the shared picker; drawn by visit-presentation.js) *@
+    <div class="vp-overlay d-none" id="vp-add" role="dialog" aria-modal="true"></div>
 </div>
 
 @section Styles {
@@ -89,6 +95,12 @@
     @if (Model.CanPickPeople)
     {
         <script src="~/assets/js/shared/diten-person-picker.js" asp-append-version="true"></script>
+    }
+    @* WP-VW-W4-FIX-e — the extra-product rules (the "extra" tag) and the ONE picker shared with the Visit Workspace *@
+    <script src="~/assets/js/CRM/VisitWorkspace/extra-products-core.js" asp-append-version="true"></script>
+    @if (Model.CanAddProducts)
+    {
+        <script src="~/assets/js/CRM/VisitWorkspace/extra-products.js" asp-append-version="true"></script>
     }
     <script src="~/assets/js/CRM/VisitPresentation/presentation-core.js" asp-append-version="true"></script>
     <script src="~/assets/js/CRM/VisitPresentation/visit-presentation.js" asp-append-version="true"></script>

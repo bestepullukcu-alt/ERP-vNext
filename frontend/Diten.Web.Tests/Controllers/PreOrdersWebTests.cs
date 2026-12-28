@@ -568,8 +568,9 @@ process.stdout.write(JSON.stringify(out));")!;
         // every timeline event of the CRM has its words (PreOrderEventTypes)
         var types = File.ReadAllText(Path.Combine(Repo(), "services", "Diten.CrmService", "src", "Diten.CrmService.Domain", "Entities", "Commercial", "PreOrder.cs"));
         var events = Regex.Matches(Regex.Match(types, @"public static class PreOrderEventTypes\s*\{([\s\S]*?)\n\}").Groups[1].Value, @"= ""([a-z-]+)"";").Select(m => m.Groups[1].Value).ToList();
-        Assert.Equal(18, events.Count);
+        Assert.Equal(19, events.Count);
         Assert.All(events, e => Assert.Contains("Ev_" + e.Replace('-', '_'), PreOrdersIndex.ScriptKeys));
+        Assert.All(events, e => Assert.Contains($"'{e}': {{ icon: 'bx-", Script("preorders-core.js")));
         Assert.All(PreOrdersController.Statuses, s => Assert.Contains("St_" + s, PreOrdersIndex.ScriptKeys));
     }
 

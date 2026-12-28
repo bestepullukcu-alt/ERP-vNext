@@ -1,0 +1,12 @@
+001-baseline exit 0
+S-1 entry lines left: 1
+002-S1-entry-removed exit 0
+  UNEXPECTED green
+S-1 restored sha ok
+003-S1-restored exit 0
+004-S2-pattern-in-other-file exit 1
+  Hata İletisi:
+   a Mongo test named its database with a fresh Guid — share one database and isolate by TenantId, or add the file to KnownPerRunDatabase with a reason:
+services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/SabotageProbeGuidDatabase.cs
+005-S2-removed exit 0
+tree clean (services, tests)

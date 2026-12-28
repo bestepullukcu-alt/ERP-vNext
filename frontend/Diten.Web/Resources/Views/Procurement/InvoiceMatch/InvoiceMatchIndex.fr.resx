@@ -89,6 +89,8 @@
   <data name="ErrorInvalidState" xml:space="preserve"><value>Cette action n'est pas autorisée dans le statut actuel de la facture.</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>La facture ou l'exception est introuvable.</value></data>
   <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Ce fournisseur est fermé aux transactions dans cette société. Vérifiez son statut dans la fiche fournisseur.</value></data>
+  <data name="ErrorSelfResolutionForbidden" xml:space="preserve"><value>Vous avez saisi cette facture : vous ne pouvez donc pas résoudre son exception. Un autre utilisateur habilité doit la résoudre (séparation des tâches).</value></data>
+  <data name="ErrorPoNotInvoiceable" xml:space="preserve"><value>Le bon de commande n'est pas approuvé, ou il est clôturé ou annulé. Aucune facture ne peut y être saisie ni rapprochée ; son exception peut seulement être rejetée.</value></data>
   <data name="RecordNotFoundTitle" xml:space="preserve"><value>Facture introuvable</value></data>
   <data name="RecordNotFoundMessage" xml:space="preserve"><value>Il a peut-être été supprimé ou appartient à une autre société. Revenez à la liste et ouvrez l'enregistrement depuis celle-ci.</value></data>
   <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Impossible de charger l'enregistrement</value></data>

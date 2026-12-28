@@ -1,0 +1,29 @@
+{
+ "id": "S-G",
+ "file": "frontend/Diten.Web/Resources/Views/Platform/AuditLog/AuditLogIndex.en.resx",
+ "named_test": "Platform_audit_log_resx_only_adds_the_skip_label",
+ "anchor_count": 1,
+ "restored_sha_ok": true,
+ "red": {
+  "total": 2,
+  "executed": 2,
+  "passed": 1,
+  "failed": 1,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.Web.Tests.Governance.WarehouseRoleNameL10nGuardTests.Platform_audit_log_resx_only_adds_the_skip_label(lang: \"en\", expected: \"Role setup skipped (name in use)\")"
+  ],
+  "rc": 1
+ },
+ "named_not_passed": true,
+ "green_after": {
+  "total": 2,
+  "executed": 2,
+  "passed": 2,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean": true
+}

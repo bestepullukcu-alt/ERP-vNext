@@ -116,6 +116,32 @@ public sealed class ClaimReferenceTests
   var ex=await Assert.ThrowsAsync<ClaimFailureException>(()=>BranchReader(handler).ObserveAsync(new Claim {ShipmentId=id,CarrierId=carrier},default));
   Assert.Equal(status,ex.Status);Assert.Equal(code,ex.Code);Assert.Equal(reads,handler.Paths.Count);Assert.DoesNotContain("private-source-error",ex.Message);
  }
+ // B-6 (CCC-112): SHIPMENT-BUNDLE 3.4.0 line fields (shipment-bundle.openapi.yaml ShipmentLine) are accepted as string or null.
+ [Theory][InlineData(false)][InlineData(true)]
+ public async Task Reader_Shipment340LineFields_ClaimCreateSucceeds(bool nulls)
+ {
+  var id=Guid.NewGuid();var shipment=Shipment(id);var line=Line340();
+  if(nulls)foreach(var name in new[]{"skuLevel","lotId","fromLocationId","fefoBypassReason","issueTransactionId"})line[name]=null;
+  shipment["lines"]=new JsonArray(line);
+  var reader=Reader(shipment,out var transport,out _);var claim=new Claim{ShipmentId=id,ClaimedAmount="1"};
+  var snapshot=await reader.ObserveAsync(claim,default);ClaimLifecycle.ValidateCreate(claim,snapshot);
+  Assert.Equal("Delivered",snapshot.ShipmentStatus);Assert.Single(transport.Requests);
+ }
+ [Theory][InlineData("skuLevel")][InlineData("lotId")][InlineData("fromLocationId")][InlineData("fefoBypassReason")][InlineData("issueTransactionId")]
+ public async Task Reader_Shipment340LineFieldWrongType_IsMalformed502(string field)
+ {
+  var id=Guid.NewGuid();var shipment=Shipment(id);var line=Line340();line[field]=42;shipment["lines"]=new JsonArray(line);
+  var ex=await Assert.ThrowsAsync<ClaimFailureException>(()=>Reader(shipment,out _,out _).ObserveAsync(new Claim{ShipmentId=id},default));
+  Assert.Equal(502,ex.Status);Assert.Equal("CLAIM_REFERENCE_INVALID",ex.Code);
+ }
+ [Fact] public async Task Reader_ShipmentLineUndefinedKey_StaysMalformed502()
+ {
+  var id=Guid.NewGuid();var shipment=Shipment(id);var line=Line340();line["binId"]="B-01";shipment["lines"]=new JsonArray(line);
+  var ex=await Assert.ThrowsAsync<ClaimFailureException>(()=>Reader(shipment,out _,out _).ObserveAsync(new Claim{ShipmentId=id},default));
+  Assert.Equal(502,ex.Status);Assert.Equal("CLAIM_REFERENCE_INVALID",ex.Code);
+ }
+ private static JsonObject Line340()=>new(){["lineNumber"]="1",["itemId"]=Guid.NewGuid().ToString(),["skuId"]=Guid.NewGuid().ToString(),["quantity"]="2",["uomId"]="EA",["inventoryReferenceId"]=null,
+  ["skuLevel"]="Variant",["lotId"]="LOT-2026-01",["fromLocationId"]="LOC-A1",["fefoBypassReason"]="Customer asked for the newer lot",["issueTransactionId"]=Guid.NewGuid().ToString()};
  private sealed class RefusingTransport(string shipment,string carriers,string refusedPath,HttpStatusCode refusal):HttpMessageHandler
  {
   public List<string> Paths {get;}=[];

@@ -1,0 +1,24 @@
+001-scope-AC11: geçti
+002-AC11-sabotage-file-outside-list: geçti
+003-AC15-literal-only-in-auth: geçti
+004-pack-approval-check: geçti
+005-pack-approval-sabotage-one-char-space: geçti
+006-D5-auth-api-release-build: geçti
+007-D1-auth-app-service-identity-tokens: geçti
+008-D2-auth-service-client-registry: geçti
+009-D4-platform-trusted-service-token-validation: geçti
+010-D3-auth-app-full: geçti
+011-sab-AC-1a: geçti
+012-sab-AC-1b: geçti
+013-sab-AC-2: geçti
+014-sab-AC-3: geçti
+015-sab-AC-4: geçti
+016-sab-AC-5: geçti
+017-sab-AC-6: geçti
+018-sab-AC-7: geçti
+019-sab-AC-8a: geçti
+020-sab-AC-8b: geçti
+021-sab-AC-9: geçti
+022-sab-AC-10a: geçti
+023-sab-AC-10b: geçti
+zorunlu geçti 23 / 23

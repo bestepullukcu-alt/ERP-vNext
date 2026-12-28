@@ -46,4 +46,9 @@ public sealed record CreatePlannedVisitCommand(
     Guid? SegmentId = null,
     /// <summary>WP-VW-W2 (A3) — a visit made TODAY without a plan: PlannedDate must be today (UTC, else 400
     /// unplanned_visit_today_only), Source = unplanned, born planned. False = the unchanged manual create.</summary>
-    bool Unplanned = false) : IRequest<Response<Guid>>;
+    bool Unplanned = false,
+    /// <summary>WP-VW-W4-FIX-e (§NE 1, additive, last) — an UNPLANNED visit's optional products (at most 5; role promo /
+    /// non-promo, none = the first promo, the rest non-promo). They are EXTRA items (<c>rep-extra</c>): the visit has no
+    /// plan. Any other create that sends products is a 400 (<c>planned_visit_products_unplanned_only</c>).</summary>
+    IReadOnlyList<Diten.CrmService.Application.Features.PlannedVisit.ExtraProducts.PlannedVisitProductInput>? Products = null)
+    : IRequest<Response<Guid>>;

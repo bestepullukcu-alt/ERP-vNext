@@ -62,9 +62,10 @@ public sealed class CompetitorProductsIndex
         "Form_modified_release_capsule", "Form_ampoule"
     ];
 
-    /// <summary>The strings the views themselves write.</summary>
+    /// <summary>The strings the views themselves write. WP-MDM-COMP-UI: the Golden list header's description, and the
+    /// priced-country count the MDM export writes as its own column (CompetitorExport.resx keeps the same words).</summary>
     public static readonly string[] ViewKeys =
     [
-        "PageTitle", "Loading"
+        "PageTitle", "Loading", "PageDescription", "ColPricedCountries"
     ];
 }

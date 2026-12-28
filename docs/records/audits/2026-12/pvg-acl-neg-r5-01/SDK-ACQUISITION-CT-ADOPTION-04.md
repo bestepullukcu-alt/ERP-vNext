@@ -1,0 +1,13 @@
+# Test: SDK command07 / v1.3 — Root inceleme benimsemesi
+
+2026-12-03 Asia/Baku. Dialogue04 (kendi01/02/03 geçmişiyle) ve ayrı geçmişsiz HIGH04 tam incelemeleri UYGUN; her birinde kritik0/engelleyici0/diğer0. Root tam raporları okudu, gerçek kaynak bulgularıyla karşılaştırdı ve pinleri doğruladı. Requested model/effort inherited; actual unknown/unmeasured. Yazar, Root ve iki inceleyen farklıdır; fresh HIGH'a akran hükmü aktarılmadı.
+
+R03-B1 kapanışı kabul: gerçek84 Csc attribute ve18 CoreCompile input üç projede eşleşir; ApplicationIcon ve yakın manifest/resource/key/config/response/search aliasları23 property matrisiyle sınıflıdır. Etkin CLI>frozenSource>genuineEnv>metadata önceliği korunur. Bağsız explicit dosya/provider/tool girdisi özel dosya açılmadan A/GET öncesi UNKNOWN_REQUIRED/STOP olur. Actual FunctionDef AST pinli sentetik3/3 kontrol bu dar korumayı destekler; gerçek host ortamı, SDK veya runtime kanıtı değildir. Önceki analyzer/generatedconfig/toolselector/currentmember/status onarımları korunmuştur. Açık bulgu veya kaynağa dayalı itiraz yoktur.
+
+Prospective profile04 yalnız koşullu dosya edinim adayıdır: derleyici/default/intrinsic/loader/CLR/OS uygunluğu ölçülmedi. Generated15 kayıt fresh producer/path/hash ve exact compile binding için ertelidir. Files-only sonuç bağımsız inceleme bekler; SDK programı/--version/build/test/native/Job/IPC/runtime çalıştırılmaz. Source05 exact9 ve V kanıtı açık/üç hardguard korunur; AC45/E4/0validpair/0stage kapanmaz.
+
+Formal review-check04 actual0 kendi kayıt biçimini doğruladı; normal kayıtlı dispatch kapısı değildir. W/e00 normative74 ile güncelCT external annex ayrıdır. Tam prompt SHA c7cfb0ad57cdec35771e297790c3851efb0add72a4dac7021a9e51a890cf4091; command SHA10093cb4ba3fb4064844b73242aab624812b6d498b672150d97b6cf64721b62d. Ham17 özgün gövde+manifest ZIP 2116398B/SHA81da10d861e4095e92d5d099cc86ae2b509b501dabcff0b31548b71c9b1de83d; asıl raporlar değiştirilmedi.
+
+Bu kayıt teknik edinim adayını benimser. DoR/READY ayrı kayıtta; normalPQG0 ve ayrı ACQUISITION_ONLY_GO olmadan edinim yok. Sahip kapsam onayı80e9065de302950d457e58e662d1b1ec600a7808 geçerlidir; tekrar insan onayı gerekmez. Push/PR/main commit veya ürün değişikliği yapılmaz.
+
+Operatör hazırlığında yeni platform engeli: exact70KB inline command Win32 error206 ile launch edilemiyor; SDKmain/GET/A başlamadı. Bu teknik kaynak incelemelerini bozmaz, fakat current07 için DoR/READY ve normal dispatch açılmaz. Root aynı decoded gövde için yalnız inline encode/decode taşıma onarımı08 kaynak hazırlığını işçiye verdi; kaydedilmiş script/helper execution yok. Yeni exactcell/prompt bağımsız incelenecek. Kullanıcının mevcut kapsam onayı geçerli, no retry veya edinim girişimi tüketildiği iddiası yok.

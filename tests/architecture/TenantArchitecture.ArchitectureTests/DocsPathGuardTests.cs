@@ -95,6 +95,12 @@ public class DocsPathGuardTests
         $@"(?<![{NameChars}])docs[/\\]+(?<x>[{NameChars}]+)[/\\]",
         RegexOptions.Compiled);
 
+    // Source delimiters bound each candidate; an unrelated path on the same line remains visible.
+    // Ambiguous punctuation ends the candidate rather than extending an exemption over local text.
+    private static readonly Regex HttpUri = new(
+        """(?<![^\s"'<>\(\)\[\]\{\},;`=])https?://[^\s"'<>\(\)\[\]\{\},;`]+""",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
     /* …, "docs", "‹x›", … — the trailing comma is what makes x a folder rather than the last (file) segment. */
     private static readonly Regex Combined = new(
         $@"""docs""\s*,\s*@?""(?<x>[{NameChars}]+)""\s*,",
@@ -120,6 +126,98 @@ public class DocsPathGuardTests
     public void Only_the_contracts_folder_under_analysis_is_the_registered_exception(string line, string expected)
     {
         Assert.Equal([expected], Hits(line, new HashSet<string>(StringComparer.Ordinal)).ToArray());
+    }
+
+    [Theory]
+    [InlineData(""" "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/ff6d35a34fbe4bea99e4ac41b0d5db03/2302ba53422bb54ce10000000a174cb4.html", """)]
+    [InlineData(""" "supporting_search_url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/1b4bdbde3faf42e7a1d477e7691646eb/2302ba53422bb54ce10000000a174cb4.html?locale=en-US&state=PRODUCTION&version=2023.latest" """)]
+    [InlineData("http://example.org/docs/remote/file.html")]
+    [InlineData("url=HTTPS://example.org:8443/docs/remote/file?q=a%20b&x=1#part")]
+    [InlineData("<https://example.net/docs/remote/a>")]
+    [InlineData("(https://example.net/docs/remote/a), 'http://example.org/docs/other/b';")]
+    [InlineData("[https://example.net/docs/remote/a] {http://example.org/docs/other/b}")]
+    public void Hits_AbsoluteHttpUri_DoesNotClassifyRemoteDocsAsLocal(string line)
+    {
+        Assert.Empty(Hits(line, new HashSet<string>(StringComparer.Ordinal)));
+
+        using var f = new AuthorityFixture();
+        f.Write("external.json", line);
+        VerifyRoot(f.Root, syntheticFixture: true);
+    }
+
+    [Theory]
+    [InlineData("// docs/" + "obsolete/file.cs")]
+    [InlineData(@"// docs\" + @"obsolete\file.cs")]
+    [InlineData("Path.Combine(root, \"docs\", \"obsolete\", file)")]
+    [InlineData("Path.Join(root, \"docs\", \"obsolete\", file)")]
+    [InlineData("https://example.org/docs/remote/a docs/" + "obsolete/file.cs")]
+    [InlineData("docs/" + "obsolete/file.cs https://example.org/docs/remote/a")]
+    [InlineData(""" "https://example.org/docs/remote/a", "docs/""" + """obsolete/file.cs" """)]
+    [InlineData("https://example.org/docs/remote/a;docs/" + "obsolete/file.cs")]
+    [InlineData("https://example.org/docs/remote/a Path.Combine(root, \"docs\", \"obsolete\", file)")]
+    [InlineData("https://example.org/docs/remote/a http://example.net/docs/remote/b docs/" + "obsolete/file.cs")]
+    public void Hits_LocalDocsIncludingMixedUriLine_RemainsRejected(string line)
+    {
+        Assert.Equal(["obsolete"], Hits(line, new HashSet<string>(StringComparer.Ordinal)).ToArray());
+
+        using var f = new AuthorityFixture();
+        f.Write("local.cs", line);
+        var error = Assert.ThrowsAny<Exception>(() => VerifyRoot(f.Root, syntheticFixture: true));
+        Assert.Contains("local.cs:1 → docs/obsolete", error.Message);
+    }
+
+    [Theory]
+    [InlineData("https:///docs/" + "obsolete/file")]
+    [InlineData("http:/docs/" + "obsolete/file")]
+    [InlineData("ftp://example.org/docs/" + "obsolete/file")]
+    [InlineData("prefixhttps://example.org/docs/" + "obsolete/file")]
+    [InlineData("ftp:https://example.org/docs/" + "obsolete/file")]
+    [InlineData("folder/https://example.org/docs/" + "obsolete/file")]
+    [InlineData("https://example.org/docs/" + "obsolete/%zz")]
+    [InlineData("https://example.org/docs/" + @"obsolete/file\suffix")]
+    [InlineData("https://bad host/docs/" + "obsolete/file")]
+    public void Hits_UntrustedUriText_DoesNotHideLocalDocs(string line)
+    {
+        Assert.Equal(["obsolete"], Hits(line, new HashSet<string>(StringComparer.Ordinal)).ToArray());
+
+        using var f = new AuthorityFixture();
+        f.Write("untrusted.json", line);
+        var error = Assert.ThrowsAny<Exception>(() => VerifyRoot(f.Root, syntheticFixture: true));
+        Assert.Contains("untrusted.json:1 → docs/obsolete", error.Message);
+    }
+
+    [Fact]
+    public void Hits_HttpSchemeInTurkishCulture_RemainsCultureIndependent()
+    {
+        var originalCulture = System.Globalization.CultureInfo.CurrentCulture;
+        var originalUiCulture = System.Globalization.CultureInfo.CurrentUICulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("tr-TR");
+            System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo("tr-TR");
+            var line = "HTTP://example.org/docs/remote/a HTTPS://example.net/docs/remote/b";
+            Assert.Empty(Hits(line, new HashSet<string>(StringComparer.Ordinal)));
+            using var f = new AuthorityFixture();
+            f.Write("culture.json", line);
+            VerifyRoot(f.Root, syntheticFixture: true);
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = originalCulture;
+            System.Globalization.CultureInfo.CurrentUICulture = originalUiCulture;
+        }
+    }
+
+    [Fact]
+    public void Hits_NestedDocsAndUri_StillRejectsRootNeighbor()
+    {
+        using var f = new AuthorityFixture();
+        f.Write("services/sample/docs/readme.md", "nested documentation");
+        f.Write("nested.cs", "services/sample/docs/" + "local/file https://example.org/docs/remote/a");
+        VerifyRoot(f.Root, syntheticFixture: true);
+        f.Write("neighbor.cs", "services/other/docs/" + "obsolete/file");
+        var error = Assert.ThrowsAny<Exception>(() => VerifyRoot(f.Root, syntheticFixture: true));
+        Assert.Contains("neighbor.cs:1 → docs/obsolete", error.Message);
     }
 
     [Fact]
@@ -494,8 +592,18 @@ public class DocsPathGuardTests
     /// <summary>Every docs folder a line names — minus the ones that belong to a service's own docs tree.</summary>
     private static IEnumerable<string> Hits(string line, IReadOnlySet<string> nestedDocsParents)
     {
+        var externalUris = HttpUri.Matches(line).Cast<Match>()
+            .Where(m => !m.Value.Contains('\\') && !m.Value.Any(char.IsControl)
+                && Uri.TryCreate(m.Value, UriKind.Absolute, out var uri)
+                && (uri.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)
+                    || uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
+                && !string.IsNullOrEmpty(uri.Host) && uri.IsWellFormedOriginalString())
+            .ToArray();
+
         foreach (Match m in Slashed.Matches(line))
         {
+            if (externalUris.Any(uri => m.Index >= uri.Index
+                && m.Index + m.Length <= uri.Index + uri.Length)) continue;
             var parent = SlashedParent.Match(line[..m.Index]);
             if (parent.Success && nestedDocsParents.Contains(parent.Groups["p"].Value)) continue;
             yield return Classify(m, line);

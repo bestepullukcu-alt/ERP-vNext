@@ -1,0 +1,30 @@
+{
+ "id": "S-G",
+ "file": "services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/CentralAuditRecorder.cs",
+ "named_test": "Retried_transaction_callback_does_not_double_count_enlistment_or_names",
+ "anchor_count": 1,
+ "restored_sha_ok": true,
+ "red": {
+  "total": 4,
+  "executed": 4,
+  "passed": 2,
+  "failed": 2,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditChangedFieldsTests.Retried_transaction_callback_does_not_double_count_enlistment_or_names(case: EnlistThenNoChange)",
+   "Diten.BuildingBlocks.CentralAudit.Tests.CentralAuditChangedFieldsTests.Retried_transaction_callback_does_not_double_count_enlistment_or_names(case: EnlistThenNothing)"
+  ],
+  "rc": 1
+ },
+ "named_not_passed": true,
+ "green_after": {
+  "total": 4,
+  "executed": 4,
+  "passed": 4,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean": true
+}

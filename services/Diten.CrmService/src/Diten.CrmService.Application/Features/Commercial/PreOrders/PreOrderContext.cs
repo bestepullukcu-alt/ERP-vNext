@@ -136,7 +136,9 @@ public sealed class PreOrderContext
                     && Caller.HasPermission(PreOrderPermissions.Cancel),
             Copy: PreOrderStateMachine.CanCopy(o.Status) && Caller.HasPermission(PreOrderPermissions.Create),
             RecordDepotResponse: PreOrderStateMachine.CanRecordDepotResponse(o.Status) && Caller.HasPermission(PreOrderPermissions.RecordDepotResponse),
-            RetryTransmission: o.Status == PreOrderStatuses.TransmissionFailed && Caller.HasPermission(PreOrderPermissions.RetryTransmission));
+            RetryTransmission: o.Status == PreOrderStatuses.TransmissionFailed && Caller.HasPermission(PreOrderPermissions.RetryTransmission),
+            Withdraw: v.IsOwner(o) && PreOrderStateMachine.CanTransition(o.Status, PreOrderStateMachine.Actions.Withdraw)
+                      && Caller.HasPermission(PreOrderPermissions.Submit));
 
     public PreOrderDto Dto(PreOrder o, PreOrderVisibility v) => PreOrderMapping.ToDto(o, Abilities(o, v));
 

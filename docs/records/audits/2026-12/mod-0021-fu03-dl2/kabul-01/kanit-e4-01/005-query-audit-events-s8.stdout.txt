@@ -1,0 +1,40 @@
+§8 sorgusu (salt okunur), filtre EntityType + RequestType (red satırında EntityId yok):
+JSON.stringify(db.audit_events.find({ EntityType: "Fu03Dl2E4Sample", RequestType: "Fu03Dl2E4SampleFailingCommand" }, { TenantId: 1, EntityType: 1, EntityId: 1, RequestType: 1, Operation: 1, Outcome: 1, ActorId: 1, ActorDisplayNameMasked: 1, OccurredAtUtc: 1, CorrelationId: 1, SourceService: 1, Category: 1, Metadata: 1 }).sort({ OccurredAtUtc: -1 }).limit(5).toArray(), null, 1)
+
+sonuç:
+[
+ {
+  "_id": "9f3e073d-edb9-4d3a-8540-be2e893d5ea4",
+  "TenantId": "f003d120-e4e4-4e4e-8e4e-00000000e4e4",
+  "CorrelationId": "94f0f6cc-85f0-404b-80f5-05ce9055bf23",
+  "RequestType": "Fu03Dl2E4SampleFailingCommand",
+  "ActorId": "f003d120-e4e4-4e4e-8e4e-0000000ac701",
+  "ActorDisplayNameMasked": "F***)",
+  "Category": 12,
+  "EntityType": "Fu03Dl2E4Sample",
+  "EntityId": null,
+  "Operation": 1,
+  "Outcome": 2,
+  "Metadata": {
+   "eventId": "95daaf1d-51d5-4f6d-8c5f-6244ef12adb0",
+   "companyId": null,
+   "writtenInCommandTransaction": false,
+   "confirmedByCommand": true,
+   "failureReason": "e4-sample-failure",
+   "AuditOutboxIdempotencyKey": "audit:event:95daaf1d51d54f6d8c5f6244ef12adb0",
+   "AuditOutboxMessageId": "719e39d7-ff8a-4fae-ab80-f49e5dd01d2d"
+  },
+  "OccurredAtUtc": [
+   {
+    "high": 148855275,
+    "low": 2083563600,
+    "unsigned": false
+   },
+   0
+  ],
+  "SourceService": "fu03-dl2-e4-sample-host"
+ }
+]
+
+
+bu koşunun CorrelationId'li kayıt sayısı: 0

@@ -1,0 +1,13 @@
+# Test: R5 source02 — iki inceleme sonrası Root hükmü
+
+2026-12-03 Asia/Baku. Exact f1fc74f530f6cf4c4e663267ec04354a1454dcef3a9bbad68a836d190588247a için diyalog **UYGUN0/0/0**, geçmişsiz HIGH **UYGUN DEĞİL kritik0/ENGEL1/diğer1**. En kısıtlayıcı hüküm geçerli; Source02 build/runtime için benimsenmedi. İki tam rapor okundu/pinleri doğrulandı; kaynakların source01→02 tam code diff'i Root tarafından okundu. Eski source01 F1/F2/F3/RootC2 kapanışları kabul edilir. Source02-HIGH etiketleri ayrı: HIGH02-F1 version komut boşluğu kabul, HIGH02-F2 Vproducer/consumer boşluğu kabul. Birinde UYGUN olması öteki engeli örtmez.
+
+Root actual baselineversion [pinned dotnet.exe,--version] ile bind_fresh/main650–651'i karşılaştırdı: stdout tek başına actualkomut seçimini bağlamıyor. Driverprefix runtimeconfig/deps kapanışı ise main556–574'te var; bunun için ek bulgu yok. Git/Python zaten kullanılan kontrol executablelarının file-only kimlikleri yeni dar metadata makbuzunda; yeni araç/çalıştırma yok.
+
+Vactualcwd/fullenv/stdin/streams için bugünkü producer/consumer eksik; yalnız runtimeunmeasured denip kapatılamaz. Configured expectation, GetProcessById.StartInfo veya D/Hreceipt Vactualkanıt değildir. Ayrı kaynak yazarı da kabul etti; yakın resmi17.11.1 private manager/stdio örneği exacthotfix eşliği değildir. Yeni private/native/API/SDKextension/instrumentation gerçekscope kararı gerektirir; metadataScope04 yalnız taslakaraştırma, kod/native/yürütme izni yok.
+
+HIGH inceleyeni gate-order diyalogunda F2'nin runtime/test/measurement kapısını kapattığını, F1fixed+Veksikliğinde nonbypassable runtime ret içeren source03 tam yeniden inceleme alırsa yalnız3csprojofflinecompile için koşullu Rootbenimsemenin03+gateekiyle teknikuyumlu olduğunu söyledi. Bu görüş GO değildir. Root source03'ü yalnız compilationcandidate olarak dar kaynak onarımına verir; henüz source03/hash/review/adoption/buildGO yok. V F2 açık kalır, hiçbirJSONboolean/hash waiveedemez; başarılı derleme de F2kapatmaz. Genel kaynak uygunluğu/operasyon/kabul yok.
+
+HIGH raporu requested-effort satırında HIGH inceleme türünü eforla karıştırdı. Gerçek teslimde model/efort **inherited**, HIGH risk/incelemetürüdür; actualmodel/effortunknown. Ham rapor değiştirilmeden saklanır; bu Rootkünye notudur.
+
+Tam source02 ve iki rapor/proof ham pakette WRITTEN-SOURCE-REVIEWS-RAW-02.zip 205847B/SHA42b02e322e716ee267e0bb9c9cabd3348f64ebd1911df367c86d2ceef7651946,15asıl+MANIFEST. Q R5IN_PROGRESS, parent/WindowsIN_PROGRESS, R4REWORK0/8, producerR4BLOCKED, altı eski kabul sürüm kusuru korunur. YeniSDK/native/test/stage/geçerliçift/ACCEPTED/Done/push/PR/mainmerge yok.

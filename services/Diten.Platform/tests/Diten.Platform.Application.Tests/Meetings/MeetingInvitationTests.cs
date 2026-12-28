@@ -32,10 +32,13 @@ public sealed class MeetingInvitationTests
             => new(Meetings, Attendees, new FakeCurrentUserContext(actingUserId));
 
         public UpdateMeetingHandler UpdateHandler()
-            => new(Meetings, Types, Attendees, new FakeCurrentUserContext(Organizer), InviteMailer);
+            => new(Meetings, WriteAccess(Organizer), Types, Attendees, new FakeCurrentUserContext(Organizer), InviteMailer);
 
         public CancelMeetingHandler CancelHandler()
-            => new(Meetings, Types, Attendees, new FakeCurrentUserContext(Organizer), InviteMailer);
+            => new(Meetings, WriteAccess(Organizer), Types, Attendees, new FakeCurrentUserContext(Organizer), InviteMailer);
+
+        public MeetingWriteAccess WriteAccess(Guid actingUserId)
+            => TestWriteAccess.For(Meetings, Attendees, new FakeCurrentUserContext(actingUserId));
 
         public MeetingType SeedType()
         {
@@ -117,7 +120,53 @@ public sealed class MeetingInvitationTests
 
         Assert.False(response.IsSuccessful);
         Assert.Equal(404, response.StatusCode);
-        Assert.Equal(MeetingReasonCodes.AttendeeNotFound, response.ReasonCode);
+        // S28-1 — the same body as a meeting that does not exist: the caller never learns the meeting is there.
+        Assert.Equal(MeetingReasonCodes.NotFound, response.ReasonCode);
+    }
+
+    [Fact]
+    public async Task S28_a_caller_with_no_attendee_row_gets_404_on_a_cancelled_meeting_not_the_409()
+    {
+        var fx = new Fixture();
+        var type = fx.SeedType();
+        var meeting = fx.SeedMeeting(type.Id, MeetingLifecycle.Cancelled);
+
+        var response = await fx.RespondHandler(Invitee).Handle(
+            new RespondToInvitationCommand(meeting.Id, new RespondToInvitationRequest("Accept"), "corr"), CancellationToken.None);
+
+        Assert.Equal(404, response.StatusCode);
+        Assert.Equal(MeetingReasonCodes.NotFound, response.ReasonCode);
+        Assert.Equal("The meeting does not exist.", response.Errors[0]);
+    }
+
+    [Fact]
+    public async Task S28_a_caller_with_an_attendee_row_gets_409_on_a_cancelled_meeting()
+    {
+        var fx = new Fixture();
+        var type = fx.SeedType();
+        var meeting = fx.SeedMeeting(type.Id, MeetingLifecycle.Cancelled);
+        fx.SeedAttendee(meeting.Id, Invitee);
+
+        var response = await fx.RespondHandler(Invitee).Handle(
+            new RespondToInvitationCommand(meeting.Id, new RespondToInvitationRequest("Accept"), "corr"), CancellationToken.None);
+
+        Assert.Equal(409, response.StatusCode);
+        Assert.Equal(MeetingReasonCodes.Cancelled, response.ReasonCode);
+    }
+
+    [Fact]
+    public async Task S28_a_caller_with_an_attendee_row_gets_400_on_an_invalid_response()
+    {
+        var fx = new Fixture();
+        var type = fx.SeedType();
+        var meeting = fx.SeedMeeting(type.Id);
+        fx.SeedAttendee(meeting.Id, Invitee);
+
+        var response = await fx.RespondHandler(Invitee).Handle(
+            new RespondToInvitationCommand(meeting.Id, new RespondToInvitationRequest("Maybe"), "corr"), CancellationToken.None);
+
+        Assert.Equal(400, response.StatusCode);
+        Assert.Equal(MeetingReasonCodes.InvitationResponseInvalid, response.ReasonCode);
     }
 
     [Fact]
@@ -297,7 +346,8 @@ public sealed class MeetingInvitationTests
         var mediator = new FakeEligibilityMediator();
         mediator.EligibleUserIds.Add(Organizer);
         var handler = new CreateMeetingHandler(
-            meetings, fx.Types, attendees, new FakeTenantContext(Tenant), new FakeCurrentUserContext(Organizer),
+            meetings, TestWriteAccess.For(meetings, attendees, new FakeCurrentUserContext(Organizer)), fx.Types, attendees,
+            new FakeTenantContext(Tenant), new FakeCurrentUserContext(Organizer),
             new MeetingIdempotencyKeyResolver(), mediator, fx.InviteMailer);
 
         var request = new CreateMeetingRequest(

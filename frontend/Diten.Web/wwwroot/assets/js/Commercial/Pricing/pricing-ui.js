@@ -111,6 +111,86 @@
         if ($()) $()(el).trigger('change.select2');
     };
 
+    // ── PL-CUR — the currencies: the published Business Reference Data set (currency-minor-units, ISO 4217) through the
+    //    Platform's tenant read (the proxy /lookups/currencies). ONE source for the four form fields and the three filters.
+
+    let currencies = null;
+    /** The published currencies, read once per page: { available, items: [{ id: code, text: name }] }; unreadable → none. */
+    const loadCurrencies = () => {
+        if (currencies) return currencies;
+        currencies = U().request('GET', api + '/lookups/currencies').then((r) => {
+            const d = (r && r.ok && U().data(r)) || {};
+            const items = Array.isArray(d.items) ? d.items.filter((c) => c && /^[A-Z]{3}$/.test(String(c.id || ''))) : [];
+            return { available: d.available === true && items.length > 0, items: items };
+        }).catch(() => ({ available: false, items: [] }));
+        return currencies;
+    };
+
+    /** "CODE — name" (the code alone when the list has no name for it). */
+    const currencyText = (c) => c.id + (c.text && c.text !== c.id ? ' — ' + c.text : '');
+
+    /** A list filter's options ({ value, text }) from the same list. */
+    const currencyOptions = (list) => ((list && list.items) || []).map((c) => ({ value: c.id, text: currencyText(c) }));
+
+    /** The note under a currency field (created once beside its .diten-field). */
+    const currencyNote = (el, text, tone) => {
+        const host = (el.closest && el.closest('.diten-field')) || el;
+        let note = host.parentNode ? host.parentNode.querySelector('.pr-cur-note[data-for="' + el.id + '"]') : null;
+        if (!note && host.parentNode) {
+            note = document.createElement('small');
+            note.className = 'pr-cur-note d-block';
+            note.setAttribute('data-for', el.id);
+            note.setAttribute('role', 'status');
+            host.insertAdjacentElement('afterend', note);
+        }
+        if (!note) return;
+        note.textContent = text || '';
+        note.classList.remove('text-danger', 'text-warning');
+        if (text) note.classList.add(tone === 'warning' ? 'text-warning' : 'text-danger');
+        note.classList.toggle('d-none', !text);
+    };
+
+    /** The chosen option is a saved code the published list no longer offers. */
+    const currencyMissing = (el) => !!(el && el.selectedOptions && el.selectedOptions[0] && el.selectedOptions[0].getAttribute('data-missing') === '1');
+
+    /**
+     * A currency select of a form (select2): value = the ISO code, text "CODE — name"; only the published codes are offered.
+     * A saved code the list does not offer stays SELECTED, marked "not in the list" — the value never changes silently and the
+     * CRM refuses it on save. The list unreadable (network, a refusal, empty) → the field is locked with the message and the
+     * answer is false: the caller locks its save. There is no free-text fallback.
+     */
+    const fillCurrencies = async (el, selected) => {
+        if (!el) return false;
+        const list = await loadCurrencies();
+        const code = String(selected || '').trim().toUpperCase();
+        const jq = $();
+        if (!list.available) {
+            el.innerHTML = code ? '<option value="' + esc(code) + '" selected>' + esc(code) + '</option>' : '<option value=""></option>';
+            el.disabled = true;
+            el.setAttribute('aria-invalid', 'true');
+            currencyNote(el, L().CurrencyListUnavailable, 'danger');
+            if (jq && jq.fn.select2 && jq(el).hasClass('select2-hidden-accessible')) jq(el).prop('disabled', true).trigger('change.select2');
+            return false;
+        }
+
+        const known = list.items.some((c) => c.id === code);
+        el.innerHTML = '<option value=""></option>'
+            + list.items.map((c) => '<option value="' + esc(c.id) + '"' + (c.id === code ? ' selected' : '') + '>' + esc(currencyText(c)) + '</option>').join('')
+            + (code && !known ? '<option value="' + esc(code) + '" data-missing="1" selected>' + esc(code + ' — ' + (L().CurrencyNotInList || '')) + '</option>' : '');
+        el.removeAttribute('aria-invalid');
+        currencyNote(el, code && !known ? L().CurrencyNotInList : '', 'warning');
+        if (jq && jq.fn.select2) {
+            if (!jq(el).hasClass('select2-hidden-accessible')) {
+                jq(el).select2({ width: '100%', placeholder: L().CurrencyPlaceholder || '', language: { noResults: () => L().NoMatch || '' } });
+                jq(el).on('change', () => currencyNote(el, currencyMissing(el) ? L().CurrencyNotInList : '', 'warning'));
+            }
+            jq(el).trigger('change.select2');
+        } else {
+            el.addEventListener('change', () => currencyNote(el, currencyMissing(el) ? L().CurrencyNotInList : '', 'warning'));
+        }
+        return true;
+    };
+
     /** The product picker: product-master stockable items (Active only), searched as you type. */
     const skuPicker = (el, onPick) => {
         const jq = $();
@@ -152,7 +232,9 @@
 
     const out = { api: api, badge: badge, ruleStatus: ruleStatus, kind: kind, tier: tier, validity: validity, num: num, approvalHtml: approvalHtml,
         decisionHtml: decisionHtml, itemsTable: itemsTable, limitsHtml: limitsHtml, loadCompanies: loadCompanies, companyName: companyName,
-        fillCompanies: fillCompanies, skuPicker: skuPicker, historyCells: historyCells, decide: decide };
+        fillCompanies: fillCompanies, skuPicker: skuPicker, historyCells: historyCells, decide: decide,
+        loadCurrencies: loadCurrencies, currencyText: currencyText, currencyOptions: currencyOptions, fillCurrencies: fillCurrencies,
+        currencyMissing: currencyMissing, currencyNote: currencyNote };
     root.PricingUi = out;
     if (typeof module !== 'undefined' && module.exports) module.exports = out;
 })(typeof window !== 'undefined' ? window : globalThis);

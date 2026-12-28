@@ -1,0 +1,27 @@
+DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod
+== code facts
+diff 764341a7d..2236ce75d in Inventory + Building.Blocks (files):        0
+dispatcher: ReleaseOrphansAsync before IsConfigured (HEAD):
+54:        var released = await store.ReleaseOrphansAsync(now - options.OrphanAfter, ct);
+62:        if (!options.IsConfigured)
+same on main efc564020:
+54:        var released = await store.ReleaseOrphansAsync(now - options.OrphanAfter, ct);
+62:        if (!options.IsConfigured)
+factories that disable the dispatcher:
+services/Diten.InventoryService/tests/Diten.InventoryService.Tests/CentralAudit/CentralAuditOutboxStartupTests.cs:99:            builder.UseSetting("CentralAudit:DispatcherEnabled", "false");
+services/Diten.InventoryService/tests/Diten.InventoryService.Tests/CentralAudit/CentralAuditInventoryTests.cs:256:            builder.UseSetting("CentralAudit:DispatcherEnabled", "false");
+Binary file services/Diten.InventoryService/tests/Diten.InventoryService.Tests/bin/Debug/net8.0/Diten.BuildingBlocks.CentralAudit.Core.dll matches
+test classes on the base InventoryApiFactory (dispatcher on, same fixed database):       28
+fixed database:
+62:        new MongoClient(TestSettings.MongoConnectionString).GetDatabase(TestSettings.DatabaseName);
+== isolation loop: class CentralAuditInventoryDeliveryTests x10
+isolation: pass=10 fail=0
+== full Inventory suite x3 (other classes in parallel on the same database)
+full-1 exit 1: Başarısız! - Başarısız:     3, Başarılı:  2211, Atlanan:     4, Toplam:  2218, Süre: 16 m 
+   failed:   Başarısız Diten.InventoryService.Tests.Warehouse.PutawaySweeperTests.AC66_the_201st_committed_row_is_reconciled_on_the_next_tick_and_the_defensive_branch_has_its_own_budget
+   failed:   Başarısız Diten.InventoryService.Tests.Warehouse.OutboundRecoveryTests.AC71_ii_a_batch_committed_before_transaction_B_is_completed_with_the_same_keys_and_one_reservation_set
+   failed:   Başarısız Diten.InventoryService.Tests.Recall.RecallCustomerDirectoryTests.Budget_per_read_in_flight_and_partial_result
+full-2 exit 0: Başarılı!  - Başarısız:     0, Başarılı:  2214, Atlanan:     4, Toplam:  2218, Süre: 5 m 5
+full-3 exit 1: Başarısız! - Başarısız:     2, Başarılı:  2212, Atlanan:     4, Toplam:  2218, Süre: 10 m 
+   failed:   Başarısız Diten.InventoryService.Tests.Recall.RecallCustomerExportBudgetTests.Silent_CRM_one_wave_then_the_breaker_and_the_kept_answers
+   failed:   Başarısız Diten.InventoryService.Tests.Recall.RecallCustomerExportBudgetTests.V400_the_breaker_keeps_every_export_far_below_the_gateway_limit

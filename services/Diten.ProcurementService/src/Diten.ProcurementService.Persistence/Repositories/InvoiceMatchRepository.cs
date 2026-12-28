@@ -285,6 +285,84 @@ public sealed class InvoiceMatchRepository : IInvoiceMatchRepository
         }
     }
 
+    // ── MOD-0143 DL-7 (R-5): capture and resolution, each in one transaction with its audit row ─────────────────────────
+
+    public async Task<Invoice> CreateCapturedAsync(Invoice entity, CancellationToken cancellationToken = default)
+    {
+        var now = DateTimeOffset.UtcNow;
+        entity.TenantId = _tenantId;
+        entity.LegalEntityId = _legalEntityId;
+        entity.CreatedAt = now;
+        entity.UpdatedAt = now;
+        entity.IsDeleted = false;
+
+        using var session = await _client.StartSessionAsync(cancellationToken: cancellationToken);
+        await session.WithTransactionAsync(async (s, ct) =>
+        {
+            await _invoices.InsertOneAsync(s, entity, cancellationToken: ct);
+            await CentralAuditTransaction.EnlistAsync(s, entity.Id, ct);
+            return true;
+        }, cancellationToken: cancellationToken);
+        return entity;
+    }
+
+    public async Task<bool> SaveResolutionAsync(MatchException exception, int exceptionExpectedVersion, Invoice invoice, int invoiceExpectedVersion,
+        CancellationToken cancellationToken = default)
+    {
+        var now = DateTimeOffset.UtcNow;
+        exception.TenantId = _tenantId;
+        exception.LegalEntityId = _legalEntityId;
+        exception.UpdatedAt = now;
+        invoice.TenantId = _tenantId;
+        invoice.LegalEntityId = _legalEntityId;
+        invoice.UpdatedAt = now;
+
+        var exceptionFilter = Builders<MatchException>.Filter.And(
+            ExceptionTenantFilter(),
+            Builders<MatchException>.Filter.Eq(x => x.Id, exception.Id),
+            Builders<MatchException>.Filter.Eq(x => x.Version, exceptionExpectedVersion));
+        var invoiceFilter = Builders<Invoice>.Filter.And(
+            InvoiceTenantFilter(),
+            Builders<Invoice>.Filter.Eq(x => x.Id, invoice.Id),
+            Builders<Invoice>.Filter.Eq(x => x.Version, invoiceExpectedVersion));
+
+        exception.Version = exceptionExpectedVersion + 1;
+        invoice.Version = invoiceExpectedVersion + 1;
+        try
+        {
+            using var session = await _client.StartSessionAsync(cancellationToken: cancellationToken);
+            await session.WithTransactionAsync(async (s, ct) =>
+            {
+                if ((await _exceptions.ReplaceOneAsync(s, exceptionFilter, exception, cancellationToken: ct)).ModifiedCount == 0)
+                {
+                    throw new MatchWriteConflictException();   // the exception moved on: nothing of the resolution is written
+                }
+
+                if ((await _invoices.ReplaceOneAsync(s, invoiceFilter, invoice, cancellationToken: ct)).ModifiedCount == 0)
+                {
+                    throw new MatchWriteConflictException();   // the invoice moved on: undo the exception write
+                }
+
+                await CentralAuditTransaction.EnlistAsync(s, exception.Id, ct);
+                return true;
+            }, cancellationToken: cancellationToken);
+            return true;
+        }
+        catch (Exception e) when (e is MatchWriteConflictException or MongoWriteException)
+        {
+            // Nothing of the resolution is written (the transaction aborted); today's answer for a lost write is 409.
+            exception.Version = exceptionExpectedVersion;
+            invoice.Version = invoiceExpectedVersion;
+            return false;
+        }
+        catch
+        {
+            exception.Version = exceptionExpectedVersion;
+            invoice.Version = invoiceExpectedVersion;
+            throw;
+        }
+    }
+
     /// <summary>The invoice's version-conditional replace did not take inside <see cref="SaveMatchAsync"/> — aborts the transaction.</summary>
     private sealed class MatchWriteConflictException : Exception;
 

@@ -87,13 +87,90 @@ public sealed class AccountRepository : IAccountRepository
         return types.Where(t => !string.IsNullOrWhiteSpace(t)).OrderBy(t => t, StringComparer.Ordinal).ToList();
     }
 
-    public async Task<(IReadOnlyList<Account> Items, long Total, long UnfilteredTotal)> ListAsync(
+    public Task<(IReadOnlyList<Account> Items, long Total, long UnfilteredTotal)> ListAsync(
         Guid tenantId, string? search, int page, int pageSize, string? sortBy, string? sortDir,
         IReadOnlyCollection<string>? statuses, IReadOnlyCollection<string>? accountTypes,
         IReadOnlyCollection<Guid>? accountIdScope, IReadOnlyCollection<Guid>? excludedAccountIds,
         CancellationToken cancellationToken)
+        => ListCoreAsync(tenantId, search, page, pageSize, sortBy, sortDir, statuses, accountTypes, accountIdScope,
+            excludedAccountIds, null, cancellationToken);
+
+    /// <summary>MOD-0149-FU02 (§4.3) — the list with the caller's row visibility. The row filter is ANDed right after the
+    /// tenant filter and <c>UnfilteredTotal</c> counts tenant + row filter (never the whole tenant). No branch ⇒ no query.</summary>
+    public Task<(IReadOnlyList<Account> Items, long Total, long UnfilteredTotal)> ListAsync(
+        Guid tenantId, string? search, int page, int pageSize, string? sortBy, string? sortDir,
+        IReadOnlyCollection<string>? statuses, IReadOnlyCollection<string>? accountTypes,
+        IReadOnlyCollection<Guid>? accountIdScope, IReadOnlyCollection<Guid>? excludedAccountIds,
+        AccountRowFilter rowFilter, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(rowFilter);
+        return ListCoreAsync(tenantId, search, page, pageSize, sortBy, sortDir, statuses, accountTypes, accountIdScope,
+            excludedAccountIds, rowFilter, cancellationToken);
+    }
+
+    /// <summary>MOD-0149-FU02 (§4.3) — the contact read-all rule's account ids: a projection over
+    /// <c>ix_accounts_tenant_country</c>.</summary>
+    public async Task<IReadOnlyList<Guid>> ListIdsByCountryVariantsAsync(
+        Guid tenantId, IReadOnlyCollection<string> countryVariants, bool includeUnrecognized, CancellationToken cancellationToken)
+    {
+        var rows = RowFilter(new AccountRowFilter(Array.Empty<Guid>(), countryVariants ?? Array.Empty<string>(), includeUnrecognized));
+        if (rows is null)
+        {
+            return Array.Empty<Guid>();
+        }
+
+        return await _collection.Find(ActiveTenant(tenantId) & rows).Project(a => a.Id).ToListAsync(cancellationToken);
+    }
+
+    /// <summary>MOD-0149-FU02 (§4.2 / §4.3) — <c>{ $or: [ { _id: { $in: Ids } }, { CountryRef: { $in: variants } },
+    /// { CountryRef: { $not: /\A(?:[A-Z]{2}|[a-z]{2})\z/ } } ] }</c>; an empty branch is not written; null when no branch
+    /// remains. The pattern carries no option and only the string anchors (<c>$</c> would let "TR\n" pass as canonical).</summary>
+    public static FilterDefinition<Account>? RowFilter(AccountRowFilter rowFilter)
+    {
+        var branches = new List<FilterDefinition<Account>>();
+        if (rowFilter.Ids.Count > 0)
+        {
+            branches.Add(Builders<Account>.Filter.In(a => a.Id, rowFilter.Ids));
+        }
+
+        if (rowFilter.CountryVariants.Count > 0)
+        {
+            branches.Add(Builders<Account>.Filter.In(a => a.CountryRef, rowFilter.CountryVariants));
+        }
+
+        if (rowFilter.IncludeUnrecognized)
+        {
+            branches.Add(Builders<Account>.Filter.Not(Builders<Account>.Filter.Regex(
+                a => a.CountryRef, new MongoDB.Bson.BsonRegularExpression(Application.Features.Account.Visibility.CountryCodes.CanonicalStoredPattern))));
+        }
+
+        return branches.Count switch
+        {
+            0 => null,
+            1 => branches[0],
+            _ => Builders<Account>.Filter.Or(branches)
+        };
+    }
+
+    private async Task<(IReadOnlyList<Account> Items, long Total, long UnfilteredTotal)> ListCoreAsync(
+        Guid tenantId, string? search, int page, int pageSize, string? sortBy, string? sortDir,
+        IReadOnlyCollection<string>? statuses, IReadOnlyCollection<string>? accountTypes,
+        IReadOnlyCollection<Guid>? accountIdScope, IReadOnlyCollection<Guid>? excludedAccountIds,
+        AccountRowFilter? rowFilter, CancellationToken cancellationToken)
     {
         var tenantFilter = ActiveTenant(tenantId);
+        var hasRowFilter = rowFilter is not null;
+        if (hasRowFilter)
+        {
+            // MOD-0149-FU02 — the caller's row visibility right after the tenant filter; it is the "unfiltered" base too.
+            if (RowFilter(rowFilter!) is not { } rows)
+            {
+                return ([], 0, 0);
+            }
+
+            tenantFilter &= rows;
+        }
+
         var filter = tenantFilter;
 
         // MOD-0151 territory-coverage constraint (Territory Node / Country Scope chips), pre-resolved by the handler to

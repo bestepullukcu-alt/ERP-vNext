@@ -121,12 +121,26 @@ public static class ExplicitGrantOnlyPermissions
     /// </summary>
     public const string SupplierPortalSubmit = "supplychain.supplier-portal.submit";
 
+    /// <summary>
+    /// MOD-0149-FU02 (K-VIS-4) — the CRM accounts of the holder's company countries (Platform seat → MDM legal-entity tree)
+    /// on top of their territory. Without it a field rep sees only the accounts of their own territory; if the
+    /// module-entitlement sync handed it to every tenant Admin, that row visibility would have nothing left to enforce.
+    /// A person grants it explicitly (owner decision, 2026-12-15; Auth owner's XMC-001 permission, 2026-12-15).
+    /// </summary>
+    public const string AccountReadAll = "crm.account.read-all";
+
+    /// <summary>
+    /// MOD-0149-FU02 (K-VIS-4) — the CRM contacts actively linked to an account of the holder's company countries. Same
+    /// reasoning as <see cref="AccountReadAll"/>: by explicit assignment only.
+    /// </summary>
+    public const string ContactReadAll = "crm.contact.read-all";
+
     public static readonly IReadOnlySet<string> Keys =
         new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             PortfoliosAssignOwner, UsersAccountKindManage, TasksReadAll, WorkReportReadTenantWide,
             TimeEntryTeamTotalsRead, TimeEntryPersonReportsRead, TaskRequestsCreate, PlannedVisitReadAll, VisitPlanReadAll, DoctorInsightsReadAll,
             LeaveAdminRequestsRead, LeaveEntitlementsRead, LeaveSyncRunsRead,
-            SupplierPortalRead, SupplierPortalSubmit
+            SupplierPortalRead, SupplierPortalSubmit, AccountReadAll, ContactReadAll
         };
 }

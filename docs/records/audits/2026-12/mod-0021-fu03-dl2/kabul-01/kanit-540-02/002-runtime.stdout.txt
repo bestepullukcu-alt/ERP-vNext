@@ -1,0 +1,6 @@
+dotnet test exit 0
+shared 27017 diten_central_audit_test_* databases: before=0 after=0
+CENTRAL_AUDIT_TEST_MONGO_START port=53884 pid=47717
+CENTRAL_AUDIT_TEST_MONGO_STOP port=53884 pid=47717
+Toplam test sayısı: 76
+     Geçti: 76

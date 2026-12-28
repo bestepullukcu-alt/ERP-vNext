@@ -916,4 +916,16 @@
   <data name="ColCreated" xml:space="preserve">
     <value>الإنشاء</value>
   </data>
+  <data name="CurrencyPlaceholder" xml:space="preserve">
+    <value>اختر العملة</value>
+  </data>
+  <data name="CurrencyNotInList" xml:space="preserve">
+    <value>غير موجودة في قائمة العملات المنشورة — اختر عملة أخرى</value>
+  </data>
+  <data name="CurrencyListUnavailable" xml:space="preserve">
+    <value>تعذّر تحميل قائمة العملات، لذا لا يمكن حفظ هذا النموذج. حاول مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="CurrencySameAsFrom" xml:space="preserve">
+    <value>يجب أن تختلف العملة الهدف عن العملة المصدر.</value>
+  </data>
 </root>

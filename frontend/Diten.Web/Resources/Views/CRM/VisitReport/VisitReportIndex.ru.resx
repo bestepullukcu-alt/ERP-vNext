@@ -286,4 +286,7 @@
   <data name="Form_extended_release_tablet" xml:space="preserve"><value>таблетка пролонгированного действия</value></data>
   <data name="Form_modified_release_capsule" xml:space="preserve"><value>капсула с модифицированным высвобождением</value></data>
   <data name="Form_ampoule" xml:space="preserve"><value>ампула</value></data>
+  <data name="ExtraTag" xml:space="preserve"><value>доп. продукт</value></data>
+  <data name="AddUnplannedSearch" xml:space="preserve"><value>Поиск продукта (не менее 2 букв)</value></data>
+  <data name="AddUnplannedNoMatch" xml:space="preserve"><value>Подходящих продуктов нет.</value></data>
 </root>

@@ -162,7 +162,7 @@ eklenir (`AuditEnums.cs:3-35`, `:37-59`).
 
 ### Ortak kütüphane — testler
 
-- `services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/**` (mevcut dosyalar **değişmeden** yeşil kalır; yeni: `CentralAuditCommandRunnerTests.cs`, `CentralAuditCoreAssemblyTests.cs`, `CentralAuditRefusalTests.cs`, `CentralAuditChangedFieldsTests.cs`, `CentralAuditReadRecordTests.cs`, `CentralAuditEntityKeyTests.cs`, `CentralAuditRollingDeployTests.cs`, `CentralAuditEnlistmentTests.cs` — AC-39, `CentralAuditCatalogLeakTests.cs` — AC-42)
+- `services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/**` (proje 2026-12-14'te `services/Diten.Building.Blocks/Diten.BuildingBlocks.CentralAudit.Tests/` yolundan buraya `git mv` ile taşındı: cross-DB kapısı gerçek Mongo açan test dosyasını yalnız `/tests/` altında kabul eder; csproj'da yalnız ProjectReference göreli yolu bir düzey derinleşti, CT teknik kararı 2026-12-14; mevcut dosyalar **değişmeden** yeşil kalır; yeni: `CentralAuditCommandRunnerTests.cs`, `CentralAuditCoreAssemblyTests.cs`, `CentralAuditRefusalTests.cs`, `CentralAuditChangedFieldsTests.cs`, `CentralAuditReadRecordTests.cs`, `CentralAuditEntityKeyTests.cs`, `CentralAuditRollingDeployTests.cs`, `CentralAuditEnlistmentTests.cs` — AC-39, `CentralAuditCatalogLeakTests.cs` — AC-42)
 
 ### Platform
 
@@ -186,6 +186,11 @@ eklenir (`AuditEnums.cs:3-35`, `:37-59`).
   — `ICentralAuditCommandRunner` bugün repoda yok ve yazıcı izi üretim kodunda tanımsız `Tip.Metot`'u reddeder
   (`AuditTrailStandardTests.cs:433-436`, "iz hayalet"); ölçüm DL-1'de AC-38 ile `AuditTrailStandardTests.cs` içinde bellek içi
   `SourceType` fikstürüyle yapılır (kalıp `:940`; defter değişmez, AC-24, §6). AC-25 (DL-0) yalnız okuma tahminidir.
+
+### CI kapıları gereği — DL-2 (#540, CT teknik kararı 2026-12-14)
+
+- `.github/workflows/service-tests.yml`, `.github/ci/service-suites.tsv`, `scripts/run_phase1_gates.sh` — yalnız test projesinin yeni yolu (`services/Diten.Building.Blocks/tests/…`); başka satır değişmez.
+- `tests/architecture/TenantArchitecture.ArchitectureTests/MongoTestDatabaseGuardTests.cs` — `KnownPerRunDatabase` listesine yalnız `services/Diten.Building.Blocks/tests/Diten.BuildingBlocks.CentralAudit.Tests/CentralAuditTestMongo.cs` tam yolu, gerekçesiyle (fikstür kendi başlattığı replica set'te çalıştırma başına veritabanı açar, paylaşılan sunucuya düşen yol yok; emsal: aynı listedeki iki sahipli-mongod fikstürü). Kural ve öteki girişler değişmez.
 
 ### Yönetişim
 

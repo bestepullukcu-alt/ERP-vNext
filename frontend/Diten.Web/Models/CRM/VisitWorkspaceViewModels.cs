@@ -31,4 +31,11 @@ public sealed class VisitWorkspaceIndexViewModel
     /// <summary>WP-VW-W3 (WEB-a) — start a visit (E3) and go back to its presentation: crm.visit-execution.read AND
     /// crm.visit-execution.record. Without them the panel keeps the W2 actions and E3 is not drawn.</summary>
     public bool CanExecute { get; set; }
+
+    /// <summary>WP-VW-W4-FIX-e — the unplanned-visit dialog reads the doctor's institutions: crm.account-contact.read.</summary>
+    public bool CanReadContactAccounts { get; set; }
+
+    /// <summary>WP-VW-W4-FIX-e — the visit's products (unplanned dialog, "edit products"): crm.planned-visit.manage AND
+    /// crm.visit-plan.read (the product search is the Visit Planning product proxy).</summary>
+    public bool CanEditProducts { get; set; }
 }

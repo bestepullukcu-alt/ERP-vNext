@@ -1,0 +1,18 @@
+{
+  "at_utc": "2026-12-23T09:07:12.730479+00:00",
+  "pr": 568,
+  "pr_head": "0572bf5f5f5a497ecb27ef4a30bb1a42199c720a",
+  "head_ref": "chore/ct/pvg-ct-01",
+  "base_sha": "9b106218ba07e772fb16e1fa325435f31a4da1ab",
+  "base_ref": "main",
+  "main_live_sha": "86cec005202583977e711a194f2238f40d7190b7",
+  "state": "open",
+  "draft": false,
+  "merged": false,
+  "mergeable": true,
+  "mergeable_state": "blocked",
+  "body_sha256": "072cc97c2d0114a5f3801b752dde087fa2211d93dfcaf882715957fac8991dd4",
+  "expected_head_unchanged": true,
+  "pinned_main_unchanged": false,
+  "mutation_issued": false
+}

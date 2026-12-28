@@ -1,0 +1,1423 @@
+{
+  "final_index": {
+    "path": "runtime-launch-01/final-raw-index-01.json",
+    "bytes": 18889,
+    "sha256": "1cf6735025b263818d2ce5d008b8301767994fb2705cca0745e41eaf4c0b4fb9",
+    "verified_count": 107,
+    "unindexed_files_excluding_index": [],
+    "files": [
+      {
+        "relative_path": "AUTHOR-HANDOFF-R1-PREPARATION-01.md",
+        "bytes": 2278,
+        "sha256": "ef865ab140fa8cbf00b2c2b11e6190c98690203173a646394fdcd690fe289ad9"
+      },
+      {
+        "relative_path": "AUTHOR-HANDOFF-R1-PREPARATION-02.md",
+        "bytes": 1846,
+        "sha256": "647a22e16e5027af7fc6e45ae03eaff1bad8d7fa3c0e869acd16c76117c769cc"
+      },
+      {
+        "relative_path": "AUTHOR-HANDOFF-R1-PREPARATION-03.md",
+        "bytes": 1789,
+        "sha256": "e3384f30268bb8fcb628a0a3425868cf4b942cd06acab2a98399bdc59e14672a"
+      },
+      {
+        "relative_path": "AUTHOR-HANDOFF-R1-PREPARATION-04.md",
+        "bytes": 1464,
+        "sha256": "5a90af04dc1f08d293f10e580caceee62c25e33bf83c6a3a05d1ceb1ddf7c648"
+      },
+      {
+        "relative_path": "FROZEN-R1-PREPARATION-SOURCE-01.zip",
+        "bytes": 187107,
+        "sha256": "3747eb5fe61b9a8e0ef04651f34d46d45df22563f001ac4045f956a7aaa5460e"
+      },
+      {
+        "relative_path": "FROZEN-R1-PREPARATION-SOURCE-02.zip",
+        "bytes": 407509,
+        "sha256": "01f9c65f0c15093c15231f253b498b9017547edc468b247731e3c51db7117736"
+      },
+      {
+        "relative_path": "FROZEN-R1-PREPARATION-SOURCE-03.zip",
+        "bytes": 622582,
+        "sha256": "0b7a60daa8cf32f30bd8323296a52c0c140b5eafcfffe53f5f30396fe2cba1b0"
+      },
+      {
+        "relative_path": "FROZEN-R1-PREPARATION-SOURCE-04.zip",
+        "bytes": 833892,
+        "sha256": "7a6ec1a95d8eb3e80c9587ed561be07bc5021e53d3d51912ec74257413107029"
+      },
+      {
+        "relative_path": "INPUT-READ-MANIFEST-01.json",
+        "bytes": 73350,
+        "sha256": "c7698113f9d17e7f4b0ee607d9d484e9fd2b01365032c419df2103c540aed7e1"
+      },
+      {
+        "relative_path": "LINKED-EVIDENCE-READ-01.json",
+        "bytes": 188068,
+        "sha256": "85dcfdb0059ec9ec48ac6df461e7a9508e6088585aa4ab6ea381a809f04a3079"
+      },
+      {
+        "relative_path": "neg01/ancestor-inputs.json",
+        "bytes": 3338,
+        "sha256": "de3be709f9c8d95cff03d6fced244916f5962e36ae03ce0132905190f0ecb3fa"
+      },
+      {
+        "relative_path": "neg01/dotnet-home/.dotnet/8.0.428.dotnetFirstUseSentinel",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative_path": "neg01/environment.json",
+        "bytes": 2402,
+        "sha256": "80029d0aa37a948265af3ea0ba10afe6a9eeb388883ba05d1b8362625ef90342"
+      },
+      {
+        "relative_path": "neg01/git-branch/capture-state.json",
+        "bytes": 833,
+        "sha256": "779527cf4cfbaefbd4c0fb318e74198a2e3979a7c98c5b18b994db17d2060968"
+      },
+      {
+        "relative_path": "neg01/git-branch/capture.json",
+        "bytes": 1722,
+        "sha256": "c5c5c73ace6c5583829ab08a84b5211f1e664faaa67b5fc20d55b3d87c78b5f5"
+      },
+      {
+        "relative_path": "neg01/git-branch/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative_path": "neg01/git-branch/stdout",
+        "bytes": 35,
+        "sha256": "b44571d5a46ec936f57fc27675b34dd8d57105d6e14890726a500a0dcdf052fc"
+      },
+      {
+        "relative_path": "neg01/git-clean/capture-state.json",
+        "bytes": 884,
+        "sha256": "ca35cf1cce29091ccc93a70a25cad980019a6ae775089824755c92ff4d7d7bdf"
+      },
+      {
+        "relative_path": "neg01/git-clean/capture.json",
+        "bytes": 1770,
+        "sha256": "baa39389956f2ddca9fffd48380205070bbc71e34d90d98cd33c08ca25a87cea"
+      },
+      {
+        "relative_path": "neg01/git-clean/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative_path": "neg01/git-clean/stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative_path": "neg01/git-head/capture-state.json",
+        "bytes": 826,
+        "sha256": "e9581a8a7840196597759d04aaa62aa4674e586c10a3e9b4153aa97156b51c42"
+      },
+      {
+        "relative_path": "neg01/git-head/capture.json",
+        "bytes": 1711,
+        "sha256": "8eaf4e0de7ca9b8982879b18de11289020db3f75b4631635b740954b6d6d53a1"
+      },
+      {
+        "relative_path": "neg01/git-head/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative_path": "neg01/git-head/stdout",
+        "bytes": 41,
+        "sha256": "aecf11602f7e1f959b51a0de7442dba3136451951bb290120d3eabf12a418525"
+      },
+      {
+        "relative_path": "neg01/git-tree/capture-state.json",
+        "bytes": 833,
+        "sha256": "97d7a6ecd025686024b66c936e70069b749a011088dded98eea2a32ab0c3b8a1"
+      },
+      {
+        "relative_path": "neg01/git-tree/capture.json",
+        "bytes": 1718,
+        "sha256": "2d7da15b49291afaada5bc2e33e41040f60f960b9957741a83e5ce43517685af"
+      },
+      {
+        "relative_path": "neg01/git-tree/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative_path": "neg01/git-tree/stdout",
+        "bytes": 41,
+        "sha256": "bea6fdfdff2e7f09af8aadc81fe8a1428b5f4475173e30b3a637552f28c212e2"
+      },
+      {
+        "relative_path": "neg01/initial-effective-inputs.json",
+        "bytes": 327154,
+        "sha256": "284fc9b139db1b8492b7ef5f51f0f12f0fbe920be82a27befaa70a4ebe825d52"
+      },
+      {
+        "relative_path": "neg01/initial-inventory.json",
+        "bytes": 3085777,
+        "sha256": "dc20ec6daa8fdf57bdeeaaf49b3946bda958733041d3bc6397ae0a0933f0f295"
+      },
+      {
+        "relative_path": "neg01/mutant.raw",
+        "bytes": 15277,
+        "sha256": "eae1208c4dc15b6fbbeeafa6723eaeb4805ee7755de73642968d6201f25ffe03"
+      },
+      {
+        "relative_path": "neg01/mutation.diff",
+        "bytes": 430,
+        "sha256": "509468f5eef5dafe65241dbc49d38f838114926f15869e701f6dfca53a6aaaf3"
+      },
+      {
+        "relative_path": "neg01/NuGet.Config",
+        "bytes": 129,
+        "sha256": "22706d2be0373c832ef6a7900c13a08885512ccfed2d4a0940a4d9dd7bcc7ae4"
+      },
+      {
+        "relative_path": "neg01/observer-red/capture.json",
+        "bytes": 24825,
+        "sha256": "c66602b9dcac913bd7a4f9d712a0bd442ef66331d7406b16eaf34e8cd9097551"
+      },
+      {
+        "relative_path": "neg01/observer-red/events.jsonl",
+        "bytes": 123399,
+        "sha256": "c9b046a92ef8fb2df28aafd888e067f158b0df42db65fdf93cb13a90ce2f2284"
+      },
+      {
+        "relative_path": "neg01/observer-red/first-observer-error.json",
+        "bytes": 5776,
+        "sha256": "48f24d143e64f86188eb01bf7f92b1743124c9873bf436674799e24e9b919c50"
+      },
+      {
+        "relative_path": "neg01/observer-red/test.stderr",
+        "bytes": 187,
+        "sha256": "ff80aed84db35d9d562fe9402630d77b5dd31c6837ea6f6e2dce92329fd43059"
+      },
+      {
+        "relative_path": "neg01/observer-red/test.stdout",
+        "bytes": 1668,
+        "sha256": "83531f99c7ddc0916e60086e651ba7c801f8cc3ae5b40db049db7939df25397c"
+      },
+      {
+        "relative_path": "neg01/original.raw",
+        "bytes": 15302,
+        "sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053"
+      },
+      {
+        "relative_path": "neg01/red/ancestor-inputs-after-build.json",
+        "bytes": 3338,
+        "sha256": "de3be709f9c8d95cff03d6fced244916f5962e36ae03ce0132905190f0ecb3fa"
+      },
+      {
+        "relative_path": "neg01/red/build/capture-state.json",
+        "bytes": 862,
+        "sha256": "9cf2b5c2a13de005283ef26aeb8ad5defd95877315a2b104dda9efd71bf82633"
+      },
+      {
+        "relative_path": "neg01/red/build/capture.json",
+        "bytes": 1753,
+        "sha256": "8ecbad269dd708450d3a82ac0d4fd4e71ca54347f52d742be1370c2e8f52a4aa"
+      },
+      {
+        "relative_path": "neg01/red/build/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative_path": "neg01/red/build/stdout",
+        "bytes": 1817,
+        "sha256": "4b495c1418bb6bdfafb449e47ec6fd68e0e59024512358a09d87c5cf19d1d11b"
+      },
+      {
+        "relative_path": "neg01/red/compiled/Diten.PvgService.Api.Tests.dll",
+        "bytes": 643584,
+        "sha256": "03f3ad628757d0c7ba9e7e05e08bf22e6dff598bc4fc107d55c11e131b2f766f"
+      },
+      {
+        "relative_path": "neg01/red/compiled/Diten.PvgService.Api.Tests.pdb",
+        "bytes": 149224,
+        "sha256": "323f5f4db86de92bb207688a2ba73af405af60fb2401c8436dfb398c28f1af86"
+      },
+      {
+        "relative_path": "neg01/red/compiled-source-map.json",
+        "bytes": 19025,
+        "sha256": "812c4fb8b05c6b3c2dcaf7ccba58b4040d0d4179fdb6bfd5a883c9694c4dce08"
+      },
+      {
+        "relative_path": "neg01/red/effective-inputs-after-build.json",
+        "bytes": 327154,
+        "sha256": "f510ce53226febb78433e4ed9ffd0c9dc480500bc6b41b2f9764516585caf22d"
+      },
+      {
+        "relative_path": "neg01/red/effective-inputs-before-build.json",
+        "bytes": 327154,
+        "sha256": "f510ce53226febb78433e4ed9ffd0c9dc480500bc6b41b2f9764516585caf22d"
+      },
+      {
+        "relative_path": "neg01/red/observer-launch/capture-state.json",
+        "bytes": 1589,
+        "sha256": "0bd55f41bda83261a1446ef5ac4abec83e6ec85b5eb779ee182642164d5dc87c"
+      },
+      {
+        "relative_path": "neg01/red/observer-launch/capture.json",
+        "bytes": 2498,
+        "sha256": "9d9a5792bc4fa9d608743dc14486a70de9fff582e54174aed93a5c6c9a2d9b44"
+      },
+      {
+        "relative_path": "neg01/red/observer-launch/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative_path": "neg01/red/observer-launch/stdout",
+        "bytes": 78,
+        "sha256": "f0e0ea44f2b86828e3781f63cfaf3200b0a201cec43a8f2565bf3623a4c7050b"
+      },
+      {
+        "relative_path": "neg01/red/test-binding.json",
+        "bytes": 2257,
+        "sha256": "e4be3f848915992d9f9a50ad0d8c16535702c4a9939d51c49bd5255a04245e70"
+      },
+      {
+        "relative_path": "neg01/restore/capture-state.json",
+        "bytes": 1207,
+        "sha256": "eda1415b304442439bf7c911fc372542fbbfc395406af5dbb6764974ac4bcb4f"
+      },
+      {
+        "relative_path": "neg01/restore/capture.json",
+        "bytes": 2092,
+        "sha256": "fa7be6e434b5f2fc0dcd3188dc910944edbb4f9d5b659805e2616c15747e1fc2"
+      },
+      {
+        "relative_path": "neg01/restore/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative_path": "neg01/restore/stdout",
+        "bytes": 1548,
+        "sha256": "a8277d90ef38529523076d4b8fb8ddf8694b47544562cdce8ff8e9e735ca77c2"
+      },
+      {
+        "relative_path": "neg01/results/red/acl-neg01-red.trx",
+        "bytes": 5817,
+        "sha256": "f123b6933861c44cdaf0da895ca2fa6f8832a2ccab3c20aca7f876b0b2cc2a82"
+      },
+      {
+        "relative_path": "neg02/NuGet.Config",
+        "bytes": 129,
+        "sha256": "22706d2be0373c832ef6a7900c13a08885512ccfed2d4a0940a4d9dd7bcc7ae4"
+      },
+      {
+        "relative_path": "neg03/NuGet.Config",
+        "bytes": 129,
+        "sha256": "22706d2be0373c832ef6a7900c13a08885512ccfed2d4a0940a4d9dd7bcc7ae4"
+      },
+      {
+        "relative_path": "neg04/NuGet.Config",
+        "bytes": 129,
+        "sha256": "22706d2be0373c832ef6a7900c13a08885512ccfed2d4a0940a4d9dd7bcc7ae4"
+      },
+      {
+        "relative_path": "neg05/NuGet.Config",
+        "bytes": 129,
+        "sha256": "22706d2be0373c832ef6a7900c13a08885512ccfed2d4a0940a4d9dd7bcc7ae4"
+      },
+      {
+        "relative_path": "neg06/NuGet.Config",
+        "bytes": 129,
+        "sha256": "22706d2be0373c832ef6a7900c13a08885512ccfed2d4a0940a4d9dd7bcc7ae4"
+      },
+      {
+        "relative_path": "neg07/NuGet.Config",
+        "bytes": 129,
+        "sha256": "22706d2be0373c832ef6a7900c13a08885512ccfed2d4a0940a4d9dd7bcc7ae4"
+      },
+      {
+        "relative_path": "neg08/NuGet.Config",
+        "bytes": 129,
+        "sha256": "22706d2be0373c832ef6a7900c13a08885512ccfed2d4a0940a4d9dd7bcc7ae4"
+      },
+      {
+        "relative_path": "observe-case.ps1",
+        "bytes": 50957,
+        "sha256": "5ee3fcdcbc8ba82f579af93d0c7aec1eb7d32183c788b705531a874bbfbe06f3"
+      },
+      {
+        "relative_path": "portable_metadata.py",
+        "bytes": 13339,
+        "sha256": "f08ac450cd5986f44d67fe269b80e61104739d2a7cd7408767353dff8aa35634"
+      },
+      {
+        "relative_path": "PREPARATION-01-TO-02-FULL.diff",
+        "bytes": 46820,
+        "sha256": "303ada0517dec654a8c02df59218ba04a3a5a9b5d6852a94dac037d2d13169fb"
+      },
+      {
+        "relative_path": "PREPARATION-02-TO-03-FULL.diff",
+        "bytes": 13239,
+        "sha256": "dd3c5077caf2c86e7973541eea312ba0c29003549bf6bf463af80e546cb20ac8"
+      },
+      {
+        "relative_path": "PREPARATION-03-TO-04-FULL.diff",
+        "bytes": 2119,
+        "sha256": "ac25e45b07fcf9d3ebcc8c0dcd994f76e206e90fb50cd55b14dbd9f884e3296b"
+      },
+      {
+        "relative_path": "preparation-recovery-20261130T101703288225Z/INTERRUPTED-SOURCE-RAW.zip",
+        "bytes": 60118,
+        "sha256": "cb4e6d8ed70282c5b91344e4d22ae7fb6778424fbc6223ef334ec7c9491fc876"
+      },
+      {
+        "relative_path": "preparation-recovery-20261130T101703288225Z/RECOVERY-MANIFEST.json",
+        "bytes": 1342,
+        "sha256": "3e72d8b81296aa4c6671dd381f86708c89624b71c8b92eec66486be27c887a70"
+      },
+      {
+        "relative_path": "PREPARED-SOURCE-MANIFEST-R1-01.json",
+        "bytes": 12821,
+        "sha256": "113ad6ad279396ffae3aff5f8052c9b6afe9dbb571a94a87962c597f4de964ee"
+      },
+      {
+        "relative_path": "PREPARED-SOURCE-MANIFEST-R1-02.json",
+        "bytes": 16908,
+        "sha256": "2bad76921e98575e0286549a617f2258df0fd0dac72bae6d9f74145266e8e239"
+      },
+      {
+        "relative_path": "PREPARED-SOURCE-MANIFEST-R1-03.json",
+        "bytes": 16911,
+        "sha256": "d5499f495e203bc7ab1fd47a88ec095cead007a3724c3c9b35979809a54f71c8"
+      },
+      {
+        "relative_path": "PREPARED-SOURCE-MANIFEST-R1-04.json",
+        "bytes": 16775,
+        "sha256": "9fd707bb4849b8ece24663a71bb2cf611abb2e2c799c0b03f658d8d07ca2f0cb"
+      },
+      {
+        "relative_path": "R1-PREPARATION-INPUTS-01.json",
+        "bytes": 60387,
+        "sha256": "cca69a194c2434bfaf4bcea2ae3be2d7fefc18f7447aa608be18c524a7530dea"
+      },
+      {
+        "relative_path": "R1-SOURCE-AST-IMPORTS-01.json",
+        "bytes": 20217,
+        "sha256": "a492f97a891a546e0061112f9d6c96bed5930b0e8622e0a5e6015be4df3a5d56"
+      },
+      {
+        "relative_path": "R1-SOURCE-AST-IMPORTS-02.json",
+        "bytes": 24745,
+        "sha256": "8c3264b6a70b93b8a33b1df71763c5c1297aa343d121d98d51f2d66e24824d8c"
+      },
+      {
+        "relative_path": "R1-SOURCE-AST-IMPORTS-03.json",
+        "bytes": 24715,
+        "sha256": "aa1e75be714805eadf69d9b0f0d4ad35399e9eeaa177fd8d20a0fa89fca3ed1d"
+      },
+      {
+        "relative_path": "R1-SOURCE-AST-IMPORTS-04.json",
+        "bytes": 24682,
+        "sha256": "5291b9e5d8d5be39f1f2d56b0312c6048043b161adefb662c4de6307043e9614"
+      },
+      {
+        "relative_path": "run_matrix.py",
+        "bytes": 47909,
+        "sha256": "d97abd5d6cc67d153cf699b7c232e8298ffdfa520e23eab45555df4bc1c98bda"
+      },
+      {
+        "relative_path": "runtime-01/authority.json",
+        "bytes": 1226,
+        "sha256": "b24d932f45107ed9c6a8bedd059d8f262c9ff64b9c29be29b062ac53ff978dad"
+      },
+      {
+        "relative_path": "runtime-01/cache-after-or-STOP.json",
+        "bytes": 305,
+        "sha256": "5ad664180b8c998689220829f6db0bc1928302a6c8c55a0ef01ffbbc49803e06"
+      },
+      {
+        "relative_path": "runtime-01/cache-before.json",
+        "bytes": 305,
+        "sha256": "30f3d91ea593046f2694584e35648f2fb73132f809006a8d639b66758afb2d39"
+      },
+      {
+        "relative_path": "runtime-01/evidence-index.json",
+        "bytes": 48229,
+        "sha256": "05f087f8e8c12390c1c4d5984533824a104c314bb46837f56e1c2149d29540ad"
+      },
+      {
+        "relative_path": "runtime-01/FIRST-UNEXPECTED-STOP-CORE.json",
+        "bytes": 2325,
+        "sha256": "95375c10aeb47cf627e12427079afb538dfc665e0d4248b5895dbfd8b05f2283"
+      },
+      {
+        "relative_path": "runtime-01/FIRST-UNEXPECTED-STOP.json",
+        "bytes": 3414,
+        "sha256": "b451369693263bb262769cc3364fcbe78534500a8815fc47e47577a0ad5df44e"
+      },
+      {
+        "relative_path": "runtime-01/sdk-version/capture-state.json",
+        "bytes": 633,
+        "sha256": "ef6f13cc10697cd170c9e2c553ebdf8d39351a96808a68f13dc60442ca5c7556"
+      },
+      {
+        "relative_path": "runtime-01/sdk-version/capture.json",
+        "bytes": 1533,
+        "sha256": "3a2a5d6a1ee19d1b1f469701910c0fef5e5ff53b0ae13df9d5cea11a69312168"
+      },
+      {
+        "relative_path": "runtime-01/sdk-version/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative_path": "runtime-01/sdk-version/stdout",
+        "bytes": 9,
+        "sha256": "f2b6fa0c5e7ae5edd939389eef1878aad8f9f436f76375b72f3fc2f2cd5e1d84"
+      },
+      {
+        "relative_path": "runtime-01/technical-handoff.json",
+        "bytes": 1407,
+        "sha256": "946a397f590cd445ea24b34815860a9d506edff4cd8576b9106691eb0191f61c"
+      },
+      {
+        "relative_path": "runtime-launch-01/finished.json",
+        "bytes": 1026,
+        "sha256": "005de9aee11a7457f745da3799e303f1fa042e7dbbb6798ecc99b4f320ec149b"
+      },
+      {
+        "relative_path": "runtime-launch-01/measurement-handoff-01.json",
+        "bytes": 13583,
+        "sha256": "39dde6a330a8b0b39e06510a94432e14232014c675996f3b848e07dd6a50301d"
+      },
+      {
+        "relative_path": "runtime-launch-01/started.json",
+        "bytes": 953,
+        "sha256": "b6f362c3749c7d57ad8c91e5179359c74b1642e2a49005dd66e164fcd47e09d9"
+      },
+      {
+        "relative_path": "runtime-launch-01/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative_path": "runtime-launch-01/stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative_path": "source02-originals/observe-case.ps1",
+        "bytes": 24536,
+        "sha256": "8e4ad1c462db9b67d37ea5baf324dc33aa64b60475b90719837b6f84e9b17d91"
+      },
+      {
+        "relative_path": "source02-originals/portable_metadata.py",
+        "bytes": 13339,
+        "sha256": "f08ac450cd5986f44d67fe269b80e61104739d2a7cd7408767353dff8aa35634"
+      },
+      {
+        "relative_path": "source02-originals/run_matrix.py",
+        "bytes": 36680,
+        "sha256": "bfcb031eaf55017868ea189fcb0403b777e785eda623234eea6b8b64d613acb3"
+      },
+      {
+        "relative_path": "SOURCE02-TO-R1-FULL-01.diff",
+        "bytes": 51689,
+        "sha256": "5d17bfeff7f75cbad2892e2a22afe8d3046e59506abfd5c2726e2473d801b703"
+      },
+      {
+        "relative_path": "SOURCE02-TO-R1-FULL-02.diff",
+        "bytes": 75486,
+        "sha256": "60f113e990187096d30120d3277eee623fc63e84c022803e1f60515a1cdcb3a3"
+      },
+      {
+        "relative_path": "SOURCE02-TO-R1-FULL-03.diff",
+        "bytes": 84525,
+        "sha256": "b6ba49a745dcd7c1b3fe5a956dc259b273d83726ba2a24fd364f9ff5982c86c6"
+      },
+      {
+        "relative_path": "SOURCE02-TO-R1-FULL-04.diff",
+        "bytes": 84584,
+        "sha256": "2f0a9a00700ef5ac6ed76528f05ad5c9d2555aab3bc08b1c1c2c400ea452ae4c"
+      }
+    ]
+  },
+  "prior_index": {
+    "count": 104,
+    "mismatches_vs_final": [],
+    "added_in_outer": [
+      "runtime-01/evidence-index.json",
+      "runtime-launch-01/finished.json",
+      "runtime-launch-01/measurement-handoff-01.json"
+    ]
+  },
+  "captures": {
+    "neg01/git-branch": {
+      "argv": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\git\\cmd\\git.EXE",
+        "--no-optional-locks",
+        "-C",
+        "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r1-01/ERP-vNext-git",
+        "branch",
+        "--show-current"
+      ],
+      "cwd": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r1-01/ERP-vNext-git",
+      "shell": false,
+      "pid": 17580,
+      "actual_exit": 0,
+      "started_utc": "2026-11-30T11:01:15.879279+00:00",
+      "finished_utc": "2026-11-30T11:01:15.931384+00:00",
+      "first_capture_error": null,
+      "independent_cleanup_error": null,
+      "preservation_errors": [],
+      "stream_close_errors": [],
+      "stream_metadata_errors": {}
+    },
+    "neg01/git-clean": {
+      "argv": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\git\\cmd\\git.EXE",
+        "--no-optional-locks",
+        "-C",
+        "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r1-01/ERP-vNext-git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all",
+        "--ignored=matching"
+      ],
+      "cwd": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r1-01/ERP-vNext-git",
+      "shell": false,
+      "pid": 7816,
+      "actual_exit": 0,
+      "started_utc": "2026-11-30T11:01:15.958274+00:00",
+      "finished_utc": "2026-11-30T11:01:16.197176+00:00",
+      "first_capture_error": null,
+      "independent_cleanup_error": null,
+      "preservation_errors": [],
+      "stream_close_errors": [],
+      "stream_metadata_errors": {}
+    },
+    "neg01/git-head": {
+      "argv": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\git\\cmd\\git.EXE",
+        "--no-optional-locks",
+        "-C",
+        "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r1-01/ERP-vNext-git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r1-01/ERP-vNext-git",
+      "shell": false,
+      "pid": 27076,
+      "actual_exit": 0,
+      "started_utc": "2026-11-30T11:01:15.638351+00:00",
+      "finished_utc": "2026-11-30T11:01:15.699123+00:00",
+      "first_capture_error": null,
+      "independent_cleanup_error": null,
+      "preservation_errors": [],
+      "stream_close_errors": [],
+      "stream_metadata_errors": {}
+    },
+    "neg01/git-tree": {
+      "argv": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\git\\cmd\\git.EXE",
+        "--no-optional-locks",
+        "-C",
+        "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r1-01/ERP-vNext-git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r1-01/ERP-vNext-git",
+      "shell": false,
+      "pid": 10868,
+      "actual_exit": 0,
+      "started_utc": "2026-11-30T11:01:15.724360+00:00",
+      "finished_utc": "2026-11-30T11:01:15.855253+00:00",
+      "first_capture_error": null,
+      "independent_cleanup_error": null,
+      "preservation_errors": [],
+      "stream_close_errors": [],
+      "stream_metadata_errors": {}
+    },
+    "neg01/red/build": {
+      "argv": [
+        "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+        "build",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "--no-restore",
+        "--disable-build-servers",
+        "-c",
+        "Debug",
+        "-p:UseSharedCompilation=false",
+        "--nologo"
+      ],
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r1-01\\ERP-vNext-git",
+      "shell": false,
+      "pid": 33048,
+      "actual_exit": 0,
+      "started_utc": "2026-11-30T11:01:27.790832+00:00",
+      "finished_utc": "2026-11-30T11:01:45.219376+00:00",
+      "first_capture_error": null,
+      "independent_cleanup_error": null,
+      "preservation_errors": [],
+      "stream_close_errors": [],
+      "stream_metadata_errors": {}
+    },
+    "neg01/red/observer-launch": {
+      "argv": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-File",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\observe-case.ps1",
+        "-CaseId",
+        "NEG01",
+        "-Stage",
+        "red",
+        "-BindingPath",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\neg01\\red\\test-binding.json",
+        "-BindingSHA256",
+        "e4be3f848915992d9f9a50ad0d8c16535702c4a9939d51c49bd5255a04245e70",
+        "-MeasurementGOPath",
+        "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-acl-neg-r1-01\\MEASUREMENT-GO-01.md",
+        "-MeasurementGOSHA256",
+        "2e66480adf940d44f5939cc41ada974389d9b32b1a55f663552786f8021618a6",
+        "-PreparedManifestSHA256",
+        "9fd707bb4849b8ece24663a71bb2cf611abb2e2c799c0b03f658d8d07ca2f0cb"
+      ],
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r1-01\\ERP-vNext-git",
+      "shell": false,
+      "pid": 8364,
+      "actual_exit": 98,
+      "started_utc": "2026-11-30T11:01:45.475388+00:00",
+      "finished_utc": "2026-11-30T11:01:52.114526+00:00",
+      "first_capture_error": null,
+      "independent_cleanup_error": null,
+      "preservation_errors": [],
+      "stream_close_errors": [],
+      "stream_metadata_errors": {}
+    },
+    "neg01/restore": {
+      "argv": [
+        "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+        "restore",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "--configfile",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg01/NuGet.Config",
+        "--source",
+        "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg01/empty-feed",
+        "-p:RestoreAdditionalProjectSources=",
+        "-p:RestoreFallbackFolders=",
+        "--packages",
+        "C:/Users/epenc/.nuget/packages",
+        "--disable-parallel",
+        "-p:NuGetAudit=false"
+      ],
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r1-01\\ERP-vNext-git",
+      "shell": false,
+      "pid": 24984,
+      "actual_exit": 0,
+      "started_utc": "2026-11-30T11:01:24.682025+00:00",
+      "finished_utc": "2026-11-30T11:01:27.610752+00:00",
+      "first_capture_error": null,
+      "independent_cleanup_error": null,
+      "preservation_errors": [],
+      "stream_close_errors": [],
+      "stream_metadata_errors": {}
+    },
+    "runtime-01/sdk-version": {
+      "argv": [
+        "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+        "--version"
+      ],
+      "cwd": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r1-01/ERP-vNext-git",
+      "shell": false,
+      "pid": 12140,
+      "actual_exit": 0,
+      "started_utc": "2026-11-30T11:01:24.326069+00:00",
+      "finished_utc": "2026-11-30T11:01:24.672954+00:00",
+      "first_capture_error": null,
+      "independent_cleanup_error": null,
+      "preservation_errors": [],
+      "stream_close_errors": [],
+      "stream_metadata_errors": {}
+    }
+  },
+  "driver": {
+    "started_utc": "2026-11-30T11:00:53.7082857Z",
+    "driver_pid": 26812,
+    "argv": [
+      "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/run_matrix.py",
+      "--measurement-go",
+      "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git/docs/records/audits/2026-11/pvg-acl-neg-r1-01/MEASUREMENT-GO-01.md",
+      "--measurement-go-sha256",
+      "2e66480adf940d44f5939cc41ada974389d9b32b1a55f663552786f8021618a6",
+      "--prepared-manifest-sha256",
+      "9fd707bb4849b8ece24663a71bb2cf611abb2e2c799c0b03f658d8d07ca2f0cb"
+    ],
+    "cwd": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1",
+    "finished_utc": "2026-11-30T11:02:07.4378365Z",
+    "actual_exit": 98
+  },
+  "authority": {
+    "measurement_GO_path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-acl-neg-r1-01\\MEASUREMENT-GO-01.md",
+    "measurement_GO_sha256": "2e66480adf940d44f5939cc41ada974389d9b32b1a55f663552786f8021618a6",
+    "prompt_sha256": "39126ed975baa417d249494922c6f2b8b1f158f4906662ec4970fe9c629dcd76",
+    "preparation_GO_sha256": "c1a65926e3a90248090d9b2f16f0ece3d51f4bcd4af4a2dcfba70c9ef6945c7a",
+    "matrix_sha256": "0be307caa613f0a3617590118400671f2971eeae0504d5a7b4dba84ba41a10d9",
+    "source_pack_sha256": "102ace4faf1530a62e65d70c4576b79179927f404f59d83f7ad9310cc19d8b30",
+    "prepared_source_manifest_sha256": "9fd707bb4849b8ece24663a71bb2cf611abb2e2c799c0b03f658d8d07ca2f0cb",
+    "original_STOP": {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-acl-neg-01\\FIRST-STOP-RAW-01.zip",
+      "bytes": 888914,
+      "sha256": "7e9b7e6e8c7e206f7c1fbef49a5ac67558d245cc0f6742183fb1c9d59f91fde3"
+    },
+    "original_valid_pairs": 0,
+    "requested_model_effort": "inherited/high",
+    "actual_model_effort": "unknown",
+    "F": "c97efc9b3683f90dfa09650f9be875deb9b26cfc",
+    "G": "c7d550e0d70c790dec042a941f66d596200f302c"
+  },
+  "observer": {
+    "error": {
+      "error": {
+        "exceptionMessage": "Exception calling \"GetProcessById\" with \"1\" argument(s): \"Process with an Id of 21668 is not running.\"",
+        "text": "Exception calling \"GetProcessById\" with \"1\" argument(s): \"Process with an Id of 21668 is not running.\"",
+        "scriptStackTrace": "at Acquire-Owned, C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\observe-case.ps1: line 325\r\nat Poll, C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\observe-case.ps1: line 440\r\nat <ScriptBlock>, C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\observe-case.ps1: line 550",
+        "exceptionType": "System.Management.Automation.MethodInvocationException",
+        "category": "NotSpecified: (:) [], MethodInvocationException",
+        "invocation": {
+          "positionMessage": "At C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\observe-case.ps1:325 char:13\r\n+             $entry.process=[Diagnostics.Process]::GetProcessById($row …\r\n+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+          "line": 325,
+          "file": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\observe-case.ps1",
+          "offset": 13,
+          "sourceLine": "            $entry.process=[Diagnostics.Process]::GetProcessById($row.pid)\n"
+        },
+        "exceptionFull": "System.Management.Automation.MethodInvocationException: Exception calling \"GetProcessById\" with \"1\" argument(s): \"Process with an Id of 21668 is not running.\"\r\n ---> System.ArgumentException: Process with an Id of 21668 is not running.\r\n   at System.Diagnostics.Process.GetProcessById(Int32 processId, String machineName)\r\n   at CallSite.Target(Closure, CallSite, Type, Object)\r\n   --- End of inner exception stack trace ---\r\n   at System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)\r\n   at System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)\r\n   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)\r\n   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)",
+        "fullyQualifiedErrorId": "ArgumentException"
+      },
+      "utc": "2026-11-30T11:01:49.5597456Z",
+      "kind": "first-observer-error",
+      "context": {
+        "missingFields": [],
+        "query": {
+          "phase": "test-observation",
+          "callsite": "poll-snapshot",
+          "endUtc": "2026-11-30T11:01:49.3295665Z",
+          "startUtc": "2026-11-30T11:01:49.2281526Z",
+          "kind": "CIM",
+          "sequence": 8,
+          "pidFilter": null,
+          "error": null
+        },
+        "phase": "test-observation",
+        "rawCandidates": [
+          {
+            "missingFields": [],
+            "fields": {
+              "ParentProcessId": {
+                "present": true,
+                "value": "30316"
+              },
+              "CreationDate": {
+                "value": "2026-11-30T15:01:48.7277560+04:00",
+                "kind": "Local",
+                "utc": "2026-11-30T11:01:48.7277560Z",
+                "present": true,
+                "utcTicks": "639316333087277560"
+              },
+              "ProcessId": {
+                "present": true,
+                "value": "21668"
+              },
+              "ExecutablePath": {
+                "present": true,
+                "value": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r1-01\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\bin\\Debug\\net8.0\\testhost.exe"
+              },
+              "Name": {
+                "present": true,
+                "value": "testhost.exe"
+              }
+            }
+          }
+        ],
+        "expectedFullTuple": {
+          "parent": 30316,
+          "cimCreationTicks": "639316333087277560",
+          "rawCimCreationUtc": "2026-11-30T11:01:48.7277560Z",
+          "identityPrecision": "Full CIM UTC ticks; native/CIM microsecond comparison recorded separately",
+          "pid": 21668,
+          "image": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r1-01\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\bin\\Debug\\net8.0\\testhost.exe",
+          "name": "testhost.exe",
+          "creationUtc": "2026-11-30T11:01:48.7277560Z"
+        },
+        "observationUtc": "2026-11-30T11:01:49.5428113Z",
+        "expectedOwnedKey": "21668|639316333087277560|C:\\USERS\\EPENC\\.CODEX\\WORKTREES\\PVG-ACL-NEG-R1-01\\ERP-VNEXT-GIT\\SERVICES\\DITEN.PVGSERVICE\\TESTS\\DITEN.PVGSERVICE.API.TESTS\\BIN\\DEBUG\\NET8.0\\TESTHOST.EXE|30316",
+        "snapshotUtc": "2026-11-30T11:01:49.2281526Z",
+        "snapshotSequence": 8,
+        "rawCandidateCount": 1,
+        "callsite": "new-child",
+        "rawCandidate": {
+          "missingFields": [],
+          "fields": {
+            "ParentProcessId": {
+              "present": true,
+              "value": "30316"
+            },
+            "CreationDate": {
+              "value": "2026-11-30T15:01:48.7277560+04:00",
+              "kind": "Local",
+              "utc": "2026-11-30T11:01:48.7277560Z",
+              "present": true,
+              "utcTicks": "639316333087277560"
+            },
+            "ProcessId": {
+              "present": true,
+              "value": "21668"
+            },
+            "ExecutablePath": {
+              "present": true,
+              "value": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r1-01\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\bin\\Debug\\net8.0\\testhost.exe"
+            },
+            "Name": {
+              "present": true,
+              "value": "testhost.exe"
+            }
+          }
+        }
+      }
+    },
+    "three_error_records_equal": true,
+    "event_counts": {
+      "identity-input": 30,
+      "observer-ready": 1,
+      "actual-test-child": 1,
+      "own-process-live-identity": 4,
+      "owned-listener": 1,
+      "first-observer-error": 1,
+      "actual-test-exit": 1,
+      "owned-final": 4,
+      "coverage-gap": 1,
+      "observer-disposed": 1
+    },
+    "q8_contexts": [
+      {
+        "observationUtc": "2026-11-30T11:01:49.3517150Z",
+        "snapshotSequence": 8,
+        "callsite": "owned-refresh",
+        "expectedOwnedKey": "36616|639316333075733280|C:\\USERS\\EPENC\\APPDATA\\LOCAL\\TEMP\\PVG-CT-TOOLS-20261120\\DOTNET8\\DOTNET.EXE|8364"
+      },
+      {
+        "observationUtc": "2026-11-30T11:01:49.3541286Z",
+        "snapshotSequence": 8,
+        "callsite": "owned-refresh",
+        "expectedOwnedKey": "30316|639316333084133980|C:\\USERS\\EPENC\\APPDATA\\LOCAL\\TEMP\\PVG-CT-TOOLS-20261120\\DOTNET8\\DOTNET.EXE|34416"
+      },
+      {
+        "observationUtc": "2026-11-30T11:01:49.3557302Z",
+        "snapshotSequence": 8,
+        "callsite": "owned-refresh",
+        "expectedOwnedKey": "25008|639316333075895400|C:\\WINDOWS\\SYSTEM32\\CONHOST.EXE|36616"
+      },
+      {
+        "observationUtc": "2026-11-30T11:01:49.3572134Z",
+        "snapshotSequence": 8,
+        "callsite": "owned-refresh",
+        "expectedOwnedKey": "34416|639316333078464760|C:\\USERS\\EPENC\\APPDATA\\LOCAL\\TEMP\\PVG-CT-TOOLS-20261120\\DOTNET8\\DOTNET.EXE|36616"
+      },
+      {
+        "observationUtc": "2026-11-30T11:01:49.5388035Z",
+        "snapshotSequence": 8,
+        "callsite": "same-snapshot-parent",
+        "expectedOwnedKey": "30316|639316333084133980|C:\\USERS\\EPENC\\APPDATA\\LOCAL\\TEMP\\PVG-CT-TOOLS-20261120\\DOTNET8\\DOTNET.EXE|34416"
+      },
+      {
+        "observationUtc": "2026-11-30T11:01:49.5407301Z",
+        "snapshotSequence": 8,
+        "callsite": "new-child",
+        "expectedOwnedKey": null
+      }
+    ],
+    "test_exit_event": {
+      "pid": 36616,
+      "actual_exit": 1,
+      "utc": "2026-11-30T11:01:49.5922401Z",
+      "kind": "actual-test-exit"
+    },
+    "actual_test_argv": [
+      "C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe",
+      "test",
+      "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+      "-c",
+      "Debug",
+      "--no-build",
+      "--no-restore",
+      "--disable-build-servers",
+      "--filter",
+      "FullyQualifiedName=Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+      "--logger",
+      "trx;LogFileName=acl-neg01-red.trx",
+      "--results-directory",
+      "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg01/results/red"
+    ],
+    "accepted_processes": [
+      {
+        "pid": 36616,
+        "parent": 8364,
+        "name": "dotnet.exe",
+        "lastCompleteCimUtc": "2026-11-30T11:01:49.2281526Z",
+        "observedGone": true,
+        "sameProcessAbsent": true,
+        "listenerAbsent": true,
+        "nativeAssociationId": "2e0fce0d5eec4113b5fde12152177f37"
+      },
+      {
+        "pid": 30316,
+        "parent": 34416,
+        "name": "dotnet.exe",
+        "lastCompleteCimUtc": "2026-11-30T11:01:49.2281526Z",
+        "observedGone": true,
+        "sameProcessAbsent": true,
+        "listenerAbsent": true,
+        "nativeAssociationId": "028d30305a6b4ef1abd69fcb11813b1b"
+      },
+      {
+        "pid": 25008,
+        "parent": 36616,
+        "name": "conhost.exe",
+        "lastCompleteCimUtc": "2026-11-30T11:01:49.2281526Z",
+        "observedGone": true,
+        "sameProcessAbsent": true,
+        "listenerAbsent": true,
+        "nativeAssociationId": "eee9fa6422604577a8ab0cf71de50ee4"
+      },
+      {
+        "pid": 34416,
+        "parent": 36616,
+        "name": "dotnet.exe",
+        "lastCompleteCimUtc": "2026-11-30T11:01:49.2281526Z",
+        "observedGone": true,
+        "sameProcessAbsent": true,
+        "listenerAbsent": true,
+        "nativeAssociationId": "4e22677bdbef444a8979c184085ff410"
+      }
+    ],
+    "native_receipts": [
+      {
+        "associationId": "2e0fce0d5eec4113b5fde12152177f37",
+        "identityKey": "36616|639316333075733280|C:\\USERS\\EPENC\\APPDATA\\LOCAL\\TEMP\\PVG-CT-TOOLS-20261120\\DOTNET8\\DOTNET.EXE|8364",
+        "processCreated": true,
+        "handlePinned": true,
+        "fullyValidatedAlive": true,
+        "disposeAttempts": 1,
+        "disposed": true,
+        "handleClosedAfterDisposal": true,
+        "disposeOwner": "launcher",
+        "disposalError": null
+      },
+      {
+        "associationId": "eee9fa6422604577a8ab0cf71de50ee4",
+        "identityKey": "25008|639316333075895400|C:\\WINDOWS\\SYSTEM32\\CONHOST.EXE|36616",
+        "processCreated": true,
+        "handlePinned": true,
+        "fullyValidatedAlive": true,
+        "disposeAttempts": 1,
+        "disposed": true,
+        "handleClosedAfterDisposal": true,
+        "disposeOwner": "registry",
+        "disposalError": null
+      },
+      {
+        "associationId": "4e22677bdbef444a8979c184085ff410",
+        "identityKey": "34416|639316333078464760|C:\\USERS\\EPENC\\APPDATA\\LOCAL\\TEMP\\PVG-CT-TOOLS-20261120\\DOTNET8\\DOTNET.EXE|36616",
+        "processCreated": true,
+        "handlePinned": true,
+        "fullyValidatedAlive": true,
+        "disposeAttempts": 1,
+        "disposed": true,
+        "handleClosedAfterDisposal": true,
+        "disposeOwner": "registry",
+        "disposalError": null
+      },
+      {
+        "associationId": "028d30305a6b4ef1abd69fcb11813b1b",
+        "identityKey": "30316|639316333084133980|C:\\USERS\\EPENC\\APPDATA\\LOCAL\\TEMP\\PVG-CT-TOOLS-20261120\\DOTNET8\\DOTNET.EXE|34416",
+        "processCreated": true,
+        "handlePinned": true,
+        "fullyValidatedAlive": true,
+        "disposeAttempts": 1,
+        "disposed": true,
+        "handleClosedAfterDisposal": true,
+        "disposeOwner": "registry",
+        "disposalError": null
+      },
+      {
+        "associationId": "86498d924e52409d8e4468db99362d9a",
+        "identityKey": "21668|639316333087277560|C:\\USERS\\EPENC\\.CODEX\\WORKTREES\\PVG-ACL-NEG-R1-01\\ERP-VNEXT-GIT\\SERVICES\\DITEN.PVGSERVICE\\TESTS\\DITEN.PVGSERVICE.API.TESTS\\BIN\\DEBUG\\NET8.0\\TESTHOST.EXE|30316",
+        "processCreated": false,
+        "handlePinned": false,
+        "fullyValidatedAlive": false,
+        "disposeAttempts": 0,
+        "disposed": false,
+        "handleClosedAfterDisposal": null,
+        "disposeOwner": "registry",
+        "disposalError": null
+      }
+    ],
+    "polls": [
+      {
+        "begin": "2026-11-30T11:01:47.6218658Z",
+        "queryMilliseconds": 796.7036,
+        "startIntervalMilliseconds": null,
+        "end": "2026-11-30T11:01:48.4185694Z"
+      },
+      {
+        "begin": "2026-11-30T11:01:48.4476537Z",
+        "queryMilliseconds": 756.0853,
+        "startIntervalMilliseconds": 825.7879,
+        "end": "2026-11-30T11:01:49.2037390Z"
+      },
+      {
+        "begin": "2026-11-30T11:01:49.8940036Z",
+        "queryMilliseconds": 510.2305,
+        "startIntervalMilliseconds": 1446.3499,
+        "end": "2026-11-30T11:01:50.4042341Z"
+      },
+      {
+        "begin": "2026-11-30T11:01:50.7877638Z",
+        "queryMilliseconds": 505.4117,
+        "startIntervalMilliseconds": 893.7602,
+        "end": "2026-11-30T11:01:51.2931755Z"
+      }
+    ],
+    "actual_test_exit": 1,
+    "ownedListeners": [
+      {
+        "pid": 30316,
+        "identityKey": "30316|639316333084133980|C:\\USERS\\EPENC\\APPDATA\\LOCAL\\TEMP\\PVG-CT-TOOLS-20261120\\DOTNET8\\DOTNET.EXE|34416",
+        "creationUtc": "2026-11-30T11:01:48.4133980Z",
+        "address": "127.0.0.1",
+        "seenUtc": "2026-11-30T11:01:49.1935586Z",
+        "port": 52298
+      }
+    ],
+    "ownRoots": [],
+    "coverage_gaps": [
+      "Missing unique live testhost identity; sub-poll or unexpected testhost count"
+    ],
+    "cleanup_errors": [],
+    "diagnostic_errors": [],
+    "unresolved_native_count": 0,
+    "watchers_disposed": 2,
+    "subscriptions_removed": 8,
+    "remaining_queued_events": 0,
+    "streams_flushed": true,
+    "observer_ready_before_child": true,
+    "foreign_commandline_read": false,
+    "by_name_or_tree_kill": false,
+    "persistent_WMI": false
+  },
+  "git_start": {
+    "head": "c7d550e0d70c790dec042a941f66d596200f302c",
+    "branch": "feature/pvg/mod-0230-acl-neg-r1-01",
+    "tree": "e360f5650a86307890f7473f3cc092ff4c684409",
+    "clean": ""
+  },
+  "inputs": {
+    "receipt_lengths": [
+      546,
+      546,
+      546
+    ],
+    "changed_only": [
+      "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs"
+    ],
+    "red_before_after_byte_hashes_equal": true,
+    "initial_inventory_counts": {
+      "files": 27161,
+      "directories": 4681
+    },
+    "ancestor_equal": true,
+    "ancestor_count": 21
+  },
+  "trx": {
+    "id": "db1ce744-ac81-41b5-936f-d36cbb477a2b",
+    "target": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+    "result": "Failed",
+    "summary": "Failed",
+    "counters": {
+      "total": "1",
+      "executed": "1",
+      "passed": "0",
+      "failed": "1",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "times": {
+      "creation": "2026-11-30T15:01:49.5312862+04:00",
+      "queuing": "2026-11-30T15:01:49.5312864+04:00",
+      "start": "2026-11-30T15:01:48.6907371+04:00",
+      "finish": "2026-11-30T15:01:49.5364891+04:00"
+    },
+    "test_result_attributes": {
+      "executionId": "6842e5bb-646f-4c75-866c-f8afa15abfdb",
+      "testId": "57470346-841a-1c5f-f9ec-222a3c997c70",
+      "testName": "Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+      "computerName": "GMGRAPHIC",
+      "duration": "00:00:00.0101478",
+      "startTime": "2026-11-30T15:01:49.4303045+04:00",
+      "endTime": "2026-11-30T15:01:49.4303258+04:00",
+      "testType": "13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b",
+      "outcome": "Failed",
+      "testListId": "8c84fa94-04c1-424b-9868-57a2d4851a1d",
+      "relativeResultsDirectory": "6842e5bb-646f-4c75-866c-f8afa15abfdb"
+    },
+    "first_stack_frame": "   at Diten.PvgService.Api.Tests.Persistence.PvgPersistenceBoundaryScanTests.Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation() in C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r1-01\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\Persistence\\PvgPersistenceBoundaryScanTests.cs:line 207",
+    "raw_message": "Assert.DoesNotContain() Failure: Item found in collection\r\n                                                            ↓ (pos 12)\r\nCollection: [···, \"--setParameter\", \"enableTestCommands=1\", \"--nounixsocket\", \"--replSet\", \"pvgintake\", ···]\r\nFound:      \"--nounixsocket\"",
+    "dll_sha256": "03f3ad628757d0c7ba9e7e05e08bf22e6dff598bc4fc107d55c11e131b2f766f",
+    "pdb_sha256": "323f5f4db86de92bb207688a2ba73af405af60fb2401c8436dfb398c28f1af86",
+    "MVID": "80b45c09-fad7-4919-a350-d67f66c507ca",
+    "method_token": "0x6000150",
+    "static_point": {
+      "ILStart": 45,
+      "hidden": false,
+      "document_id": 13,
+      "sourceStart": 207,
+      "columnStart": 9,
+      "sourceEnd": 207,
+      "columnEnd": 67,
+      "ILEnd": 57,
+      "document": {
+        "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-acl-neg-r1-01\\ERP-vNext-git\\services\\Diten.PvgService\\tests\\Diten.PvgService.Api.Tests\\Persistence\\PvgPersistenceBoundaryScanTests.cs",
+        "algorithm": "8829d00f-11b8-4213-878b-770e8597ac16",
+        "checksum": "763b3305f1207d7228e099437babc87bafb8140d43956b46b6aaf8933bba068a",
+        "language": "3f5162f8-07c6-11d3-9053-00c04fa302a1"
+      },
+      "sourceSpan": "        Assert.DoesNotContain(\"--nounixsocket\", windowsArguments);"
+    },
+    "dynamic_frame_or_IL_claim": false
+  },
+  "runner_stop": {
+    "core_post_common_fields_equal": true,
+    "core_utc": "2026-11-30T11:01:52.124948+00:00",
+    "current_source_is_mutant_at_core": null,
+    "historical_verified_source": {
+      "content": "mutant",
+      "raw_sha256": "eae1208c4dc15b6fbbeeafa6723eaeb4805ee7755de73642968d6201f25ffe03",
+      "verified_utc": "2026-11-30T11:01:24.681567+00:00"
+    },
+    "post_observation_utc": "2026-11-30T11:01:52.126942+00:00",
+    "post_observed_source_sha256": "eae1208c4dc15b6fbbeeafa6723eaeb4805ee7755de73642968d6201f25ffe03",
+    "independent_original_raw_sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+    "independent_mutant_raw_sha256": "eae1208c4dc15b6fbbeeafa6723eaeb4805ee7755de73642968d6201f25ffe03",
+    "historical_runner_traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\run_matrix.py\", line 509, in main\n    require(observed['observer_ready_before_child'] and observed['first_observer_error'] is None and not observed['cleanup_errors'] and not observed['coverage_gaps'], 'Observer coverage/cleanup failure')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1\\run_matrix.py\", line 46, in require\n    if not ok: raise RuntimeError(message)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Observer coverage/cleanup failure\n",
+    "complete_pairs": [],
+    "retry_or_fix": false
+  },
+  "cache_receipts": [
+    {
+      "utc": "2026-11-30T11:01:15.587822+00:00",
+      "path": "C:\\Users\\epenc\\.nuget\\packages",
+      "files": 7578,
+      "sha256": "c53a8769a8212c1b97fcc1d36380a8e81e5577b36cb193be709a3fb1873a3ad8",
+      "algorithm": "sorted ordinal POSIX path; SHA256 + two spaces + decimal bytes + two spaces + path + LF, UTF8"
+    },
+    {
+      "utc": "2026-11-30T11:02:07.306280+00:00",
+      "path": "C:\\Users\\epenc\\.nuget\\packages",
+      "files": 7578,
+      "sha256": "c53a8769a8212c1b97fcc1d36380a8e81e5577b36cb193be709a3fb1873a3ad8",
+      "algorithm": "sorted ordinal POSIX path; SHA256 + two spaces + decimal bytes + two spaces + path + LF, UTF8"
+    }
+  ],
+  "runtime_handoff_cases": [
+    {
+      "case": "NEG01",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-r1-01/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg01",
+      "case_restore_invoked": true,
+      "red_build": 0,
+      "child_test_exit": 1,
+      "observer_exit": 98,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "STOP during RED observer acquisition"
+    },
+    {
+      "case": "NEG02",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-02/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg02",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    },
+    {
+      "case": "NEG03",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-03/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg03",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    },
+    {
+      "case": "NEG04",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-04/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg04",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    },
+    {
+      "case": "NEG05",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-05/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg05",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    },
+    {
+      "case": "NEG06",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-06/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg06",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    },
+    {
+      "case": "NEG07",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-07/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg07",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    },
+    {
+      "case": "NEG08",
+      "worktree": "C:/Users/epenc/.codex/worktrees/pvg-acl-neg-08/ERP-vNext-git",
+      "planned_private_output": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-neg-01-r1/neg08",
+      "case_restore_invoked": false,
+      "red_build": null,
+      "child_test_exit": null,
+      "observer_exit": null,
+      "classifier_exit": null,
+      "restore_original_invoked": false,
+      "restore_green": null,
+      "valid_pair": false,
+      "state": "unstarted after NEG01 STOP; private directories/NuGet config prepared by initial setup"
+    }
+  ],
+  "audit": {
+    "reviewer": "/root/pvg_acl_neg_r1_source_recovery_review_01",
+    "requested_model_effort": "gpt-6.2-astra/high",
+    "actual_model_effort": "unknown",
+    "review_utc": "2026-11-30T11:08:06.156190+00:00",
+    "scope": "independent offline first-STOP evidence review",
+    "decision": "STOP upheld",
+    "valid_pairs": 0,
+    "planned_pairs": 8,
+    "accepted_RED": 0,
+    "unstarted_cases": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "new_authorization": false,
+    "first_material_failure": "new-child acquisition GetProcessById(21668) raised before Process or SafeHandle existed",
+    "limits": [
+      "no failed worktree access or writes",
+      "no package execution, classifier, native calls, new queries, SDK, live cache/Git re-scan or rerun",
+      "durability filters reviewed in source with persisted files; no physical storage assessment",
+      "no process exit timestamp or exit code for PID 21668, no dynamic IL proof or loaded observer CLR measurement",
+      "source review and diagnostic attribution do not establish runtime acceptance"
+    ],
+    "durations_ms": {
+      "query8": 101.4139,
+      "query8_end_to_acquire_context": 213.2448,
+      "acquire_context_to_error_record": 16.9343,
+      "q8_final_refresh_context_to_parent_context": 181.5901
+    },
+    "inference": "Consistent with process lifetime ending before native acquisition. Exact timing and exclusive contribution of individual code paths are unobserved.",
+    "next_read_only_scope": "One offline timing and source-order analysis of the query 8 snapshot-to-acquisition interval. Map observed boundaries to Poll 421-440 and examine whether same-snapshot candidate ordering can preserve every acceptance requirement. No experiment or implementation."
+  },
+  "external_pins": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-acl-neg-r1-01\\MEASUREMENT-GO-01.md",
+      "bytes": 5587,
+      "sha256": "2e66480adf940d44f5939cc41ada974389d9b32b1a55f663552786f8021618a6"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R1-PREPARED-SOURCE-REVIEW-04.md",
+      "bytes": 8495,
+      "sha256": "6c516aeddb452c3cf51379c48017aef7b8a165ea1b41744b4e65422284d774ff"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R1-PREPARED-SOURCE-REVIEW-04.proof.json",
+      "bytes": 24169,
+      "sha256": "6107c41b5e15ef4c6e6fedd0147f2b29708ddd3c8f1409080103580e85841787"
+    }
+  ],
+  "prior_source_prepared_manifest04": "9fd707bb4849b8ece24663a71bb2cf611abb2e2c799c0b03f658d8d07ca2f0cb",
+  "raw_root": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-neg-01-r1",
+  "report": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-R1-FIRST-STOP-REVIEW-01.md",
+    "bytes": 7911,
+    "sha256": "07f597ecec2d93157ab587a51429bf0d4d49e6e6b3516db7608544daad596266"
+  }
+}

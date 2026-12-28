@@ -1,0 +1,34 @@
+AUTH-FU32-DL0 main giriş ölçümü 01 — CT · Auth, 2026-12-07T10:44Z
+
+$ git rev-parse origin/main   # main ucu (fetch sonrası)
+ec07cf006580a68f96651fb947e6315981f2bd7d
+çıkış: 0
+
+$ git log -1 --format=%H %P%n%s%n%an / %cn / %cI ec07cf006580a68f96651fb947e6315981f2bd7d   # giriş commit'i: #497 birleştirmesi
+ec07cf006580a68f96651fb947e6315981f2bd7d b30aa12b2ee6bbacf3041f6926826fb93cc73bfb f6ffc50eb045d2280c08cb0245f1fe0437c3b513
+Merge pull request #497 from bestepullukcu-alt/feature/pss/mod-0018-fu32-role-grants-dl0
+bestepullukcu-alt / GitHub / 2026-12-07T13:41:35+03:00
+çıkış: 0
+
+$ git merge-base --is-ancestor 7c90efe4543c117ef94fd92043d3770fdc0784d8 ec07cf006580a68f96651fb947e6315981f2bd7d   # kod commit'i main'de
+(boş)
+çıkış: 0
+
+$ git merge-base --is-ancestor ec07cf006580a68f96651fb947e6315981f2bd7d origin/main   # giriş commit'i main'de
+(boş)
+çıkış: 0
+
+$ git diff --name-only ec07cf006580a68f96651fb947e6315981f2bd7d^1 ec07cf006580a68f96651fb947e6315981f2bd7d   # birleştirmenin main'e getirdiği dosyalar (ilk ebeveyne göre)
+services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/DefaultRolePermissionTemplate.cs
+services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/DefaultRolePermissionTemplateTests.cs
+services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/EntitlementPermissionSyncServiceTests.cs
+çıkış: 0
+
+$ git ls-tree -r --name-only ec07cf006580a68f96651fb947e6315981f2bd7d -- services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/CrossModuleRoleGrantRules.cs services/Diten.AuthService/src/Diten.AuthService.Persistence/Seed/Fu32ExistingTenantGrantRunner.cs services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/Fu32DepotLayoutViewKeyTests.cs   # main'de FU32'nin öteki dilimlerinin izi (DL-1..DL-6 yeni dosyaları)
+(boş)
+çıkış: 0
+
+$ git grep -c layout-view.read ec07cf006580a68f96651fb947e6315981f2bd7d -- services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/PutawayPickingPackingEntitlementGrantProfile.cs   # main'de layout-view anahtarı (DL-6 (a) izi)
+(boş)
+çıkış: 1
+

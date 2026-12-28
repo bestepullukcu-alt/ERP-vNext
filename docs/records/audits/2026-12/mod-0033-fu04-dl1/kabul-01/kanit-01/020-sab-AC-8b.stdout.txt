@@ -1,0 +1,42 @@
+{
+ "id": "AC-8b",
+ "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Features/ServiceIdentityTokens/Operational/ServiceClientOperationalProvisioningService.cs",
+ "expect": "Operational_service_refuses_a_supplier_eligibility_pair_outside_the_table",
+ "project": "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Diten.AuthService.Application.Tests.csproj",
+ "filter": "FullyQualifiedName~ServiceIdentityTokens",
+ "anchor_count": 1,
+ "restored_sha_equal": true,
+ "red": {
+  "total": 489,
+  "executed": 489,
+  "passed": 476,
+  "failed": 13,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_refuses_a_pair_outside_the_table_with_the_contract_error(operation: \"read-grant\", serviceName: \"Diten.MDM\", audience: \"TRUSTED_MDM_REFERENCE_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_refuses_a_pair_outside_the_table_with_the_contract_error(operation: \"read-grant\", serviceName: \"Diten.SupplyChain\", audience: \"TRUSTED_AUDIT_SOURCE_INGEST\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_refuses_a_pair_outside_the_table_with_the_contract_error(operation: \"read-identity\", serviceName: \"Diten.MDM\", audience: \"TRUSTED_MDM_REFERENCE_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_refuses_a_pair_outside_the_table_with_the_contract_error(operation: \"read-identity\", serviceName: \"Diten.Manufacturing\", audience: \"TRUSTED_WORKFLOW_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_refuses_a_pair_outside_the_table_with_the_contract_error(operation: \"read-identity\", serviceName: \"Diten.Procurement\", audience: \"TRUSTED_MDM_REFERENCE_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_refuses_a_pair_outside_the_table_with_the_contract_error(operation: \"rotate-credential\", serviceName: \"Diten.GOAL\", audience: \"TRUSTED_REFERENCE_DATA_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_refuses_a_pair_outside_the_table_with_the_contract_error(operation: \"rotate-credential\", serviceName: \"Diten.MDM\", audience: \"TRUSTED_MDM_REFERENCE_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_refuses_a_supplier_eligibility_pair_outside_the_table(operation: \"read-grant\", serviceName: \"Diten.MDM\", audience: \"TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_refuses_a_supplier_eligibility_pair_outside_the_table(operation: \"read-grant\", serviceName: \"Diten.SupplyChainService\", audience: \"TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_refuses_a_supplier_eligibility_pair_outside_the_table(operation: \"read-identity\", serviceName: \"Diten.GOAL\", audience: \"TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_refuses_a_supplier_eligibility_pair_outside_the_table(operation: \"read-identity\", serviceName: \"Diten.Procurement\", audience: \"TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_refuses_a_supplier_eligibility_pair_outside_the_table(operation: \"rotate-credential\", serviceName: \"Diten.Manufacturing\", audience: \"TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_refuses_a_supplier_eligibility_pair_outside_the_table(operation: \"rotate-credential\", serviceName: \"Diten.SupplyChain\", audience: \"TRUSTED_WORKFLOW_CONSUMER\")"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 489,
+  "executed": 489,
+  "passed": 489,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

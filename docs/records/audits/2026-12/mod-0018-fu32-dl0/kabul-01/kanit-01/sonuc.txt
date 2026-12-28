@@ -1,0 +1,13 @@
+001-scope-AC13-AC31: geçti
+002-AC13-sabotage-file-outside-list: geçti
+003-AC31-sabotage-sync-service-line: geçti
+004-pack-approval-check: geçti
+005-pack-approval-sabotage-one-char-space: geçti
+006-D4-auth-api-release-build: geçti
+007-D1-auth-app-dl0-roles: geçti
+008-D2-auth-app-fu31-product-regression: geçti
+009-D3-auth-app-full: geçti
+010-sab-S1: geçti
+011-sab-S2: geçti
+012-sab-S3: geçti
+zorunlu geçti 12 / 12

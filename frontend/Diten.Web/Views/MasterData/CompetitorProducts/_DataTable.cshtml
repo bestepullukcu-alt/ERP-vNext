@@ -1,0 +1,35 @@
+@using Diten.Web.Views.MasterData.CompetitorProducts
+@using Diten.Web.Models.DataTable
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<CompetitorProductsIndex> Localizer
+@{
+    // WP-MDM-COMP-UI §NE 4 — the records table is the shared component (BL-440): the page describes it, _ListShell renders
+    // it, with the shared shaped skeleton. Every header is localized HERE; the shell produces no text.
+    //
+    // SERVER data: MDM pages, searches (name + other names), filters and sorts (orderBy whitelist: name, company, status,
+    // updatedAt); index.js declares the same mode. The columns keep the order of the page before the standard.
+    //
+    // NO SELECTION COLUMN: competitor records are never bulk-changed (deactivate and merge are one decision per record).
+    var listShell = new DataTableListShellViewModel
+    {
+        TableId = "dt-competitorproducts",
+        DataMode = "server",
+        Slug = "competitorproducts",
+        HasSelection = false,
+        Columns =
+        [
+            new DataTableColumnViewModel { Header = Localizer["ColName"].Value, CssClass = "all" },
+            new DataTableColumnViewModel { Header = Localizer["ColCompany"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColIngredient"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColForm"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColOurs"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColCountries"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColUsage"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColStatus"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColLast"].Value }
+        ],
+        ActionsHeader = Localizer["ColActions"].Value
+    };
+}
+
+<partial name="~/Views/Shared/Components/DataTable/_ListShell.cshtml" model="listShell" />
