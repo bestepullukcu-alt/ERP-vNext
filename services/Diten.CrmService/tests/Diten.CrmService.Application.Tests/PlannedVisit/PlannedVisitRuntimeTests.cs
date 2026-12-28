@@ -792,6 +792,167 @@ public sealed class PlannedVisitRuntimeTests
         Assert.Equal("res-1", detail.Resource.ResourceId);
     }
 
+    // ── WP-VW-W4-FIX-j — an edit keeps the content journey it did not touch ─────────────────────────────────────────
+
+    /// <summary>A planned visit whose stored content ref differs in EVERY derived field from what a new resolve would
+    /// write, so "kept" and "resolved again to something similar" cannot be confused.</summary>
+    private static async Task<(PlannedVisitEntity Row, Guid Journey, Guid Stage)> SeedWithContentAsync(Fixture f, bool published = true)
+    {
+        var journey = Guid.NewGuid();
+        var stage = Guid.NewGuid();
+        var created = await f.Create().Handle(Cmd(f.SeedAccount(), "P1", planStatus: "planned"), default);
+        var row = f.Repo.Items.Single(x => x.Id == created.Data);
+        row.Content = new PlannedVisitContentRef
+        {
+            JourneyId = journey, StageId = stage, StageIndex = 3, StageCode = "OLD", ContentSource = PlannedVisitContentSource.Strategy,
+            IsOverridden = false, StrategyTemplateId = Guid.NewGuid(), JourneyDisplayName = "Planned journey",
+            StageDisplayName = "Planned stage", ResolvedAt = new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero)
+        };
+        row.ContentItems = new List<PlannedVisitContentItem> { new() { ProductId = Guid.NewGuid(), ProductCode = "URO", Role = "promo", JourneyId = journey, StageId = stage } };
+        f.Deriver.Play = new DerivedPlay(Guid.NewGuid(), null, Array.Empty<Guid>(), null);
+        if (published)
+        {
+            f.Journeys.Journeys.Add(FakeJourneyReader.Journey(journey, "Renamed journey",
+                new[] { FakeJourneyReader.Stage(stage, 1, "S1", "Renamed stage"), FakeJourneyReader.Stage(Guid.NewGuid(), 2, "S2", "Second") }));
+        }
+
+        return (row, journey, stage);
+    }
+
+    private static string Json(object? value) => System.Text.Json.JsonSerializer.Serialize(value);
+
+    [Theory] // AC-1
+    [InlineData(null)]
+    [InlineData("manual")]
+    [InlineData("strategy")]
+    public async Task Update_with_unchanged_journey_keeps_the_stored_content_ref(string? contentSource)
+    {
+        var f = new Fixture();
+        var (row, _, _) = await SeedWithContentAsync(f);
+        var (content, items) = (Json(row.Content), Json(row.ContentItems));
+
+        var r = await f.Update().Handle(UpdateOf(row) with { PlannedStartTime = "10:00", PlannedEndTime = "10:30", ContentSource = contentSource }, default);
+
+        Assert.True(r.IsSuccessful);
+        var after = Assert.Single(f.Repo.Items);
+        Assert.Equal("10:00", after.PlannedStartTime);
+        Assert.Equal(content, Json(after.Content));
+        Assert.Equal(items, Json(after.ContentItems));
+        Assert.Equal(f.Deriver.Play.StrategyTemplateId, after.Selection!.StrategyTemplateId); // Selection is still re-derived
+    }
+
+    [Theory] // AC-2
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Update_with_unchanged_unpublished_journey_succeeds(bool withStage)
+    {
+        var f = new Fixture();
+        var (row, _, _) = await SeedWithContentAsync(f, published: false);
+        if (!withStage)
+        {
+            row.Content!.StageId = null;
+        }
+
+        var content = Json(row.Content);
+        var cmd = UpdateOf(row) with { PlannedStartTime = "10:00", PlannedEndTime = "10:30" };
+        // an empty id is the same as no id
+        var r = await f.Update().Handle(withStage ? cmd : cmd with { ContentEngagementJourneyStageId = Guid.Empty }, default);
+
+        Assert.True(r.IsSuccessful);
+        Assert.Equal(200, r.StatusCode);
+        var after = Assert.Single(f.Repo.Items);
+        Assert.Equal("10:00", after.PlannedStartTime);
+        Assert.Equal(content, Json(after.Content));
+    }
+
+    [Theory] // AC-3
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Update_without_a_journey_still_removes_the_content_ref(bool emptyIds)
+    {
+        var f = new Fixture();
+        var (row, _, _) = await SeedWithContentAsync(f);
+        var items = Json(row.ContentItems);
+        Guid? none = emptyIds ? Guid.Empty : null;
+
+        var r = await f.Update().Handle(
+            UpdateOf(row) with { ContentEngagementJourneyId = none, ContentEngagementJourneyStageId = none }, default);
+
+        Assert.True(r.IsSuccessful);
+        var after = Assert.Single(f.Repo.Items);
+        Assert.Null(after.Content);
+        Assert.Equal(items, Json(after.ContentItems));
+    }
+
+    [Fact] // AC-4
+    public async Task Update_with_a_changed_journey_or_stage_is_resolved_again()
+    {
+        var f = new Fixture();
+        var (row, journey, _) = await SeedWithContentAsync(f);
+        var content = Json(row.Content);
+
+        // another journey that is not published
+        var refused = await f.Update().Handle(UpdateOf(row) with { ContentEngagementJourneyId = Guid.NewGuid() }, default);
+        Assert.Equal(400, refused.StatusCode);
+        Assert.Contains(PlannedVisitErrorCodes.JourneyNotPublished, refused.Errors!);
+        Assert.Equal(content, Json(Assert.Single(f.Repo.Items).Content));
+
+        // another stage of the same journey
+        var second = f.Journeys.Journeys[0].Stages[1].StageId;
+        Assert.True((await f.Update().Handle(UpdateOf(row) with { ContentEngagementJourneyStageId = second }, default)).IsSuccessful);
+        var after = Assert.Single(f.Repo.Items).Content!;
+        Assert.Equal((journey, second, 1, "S2", "Second"),
+            (after.JourneyId!.Value, after.StageId!.Value, after.StageIndex!.Value, after.StageCode, after.StageDisplayName));
+        Assert.Equal(("Renamed journey", PlannedVisitContentSource.Manual, true), (after.JourneyDisplayName, after.ContentSource, after.IsOverridden));
+        Assert.Equal(f.Deriver.Play.StrategyTemplateId, after.StrategyTemplateId);
+
+        // no stage: only the stage goes
+        row = Assert.Single(f.Repo.Items);
+        Assert.True((await f.Update().Handle(UpdateOf(row) with { ContentEngagementJourneyStageId = null }, default)).IsSuccessful);
+        after = Assert.Single(f.Repo.Items).Content!;
+        Assert.Equal(journey, after.JourneyId);
+        Assert.Null(after.StageId);
+        Assert.Null(after.StageDisplayName);
+    }
+
+    [Theory] // AC-5
+    [InlineData("id")]
+    [InlineData("type")]
+    public async Task Update_with_a_changed_target_is_resolved_again(string changed)
+    {
+        var f = new Fixture();
+        var (row, _, _) = await SeedWithContentAsync(f, published: false);
+        var content = Json(row.Content);
+        var cmd = UpdateOf(row);
+        if (changed == "id")
+        {
+            cmd = cmd with { TargetId = f.SeedAccount() };
+        }
+        else
+        {
+            f.Accounts.Items.Single(a => a.Id == row.TargetId).AccountType = "pharmacy";
+            cmd = cmd with { TargetType = "pharmacy" };
+        }
+
+        var r = await f.Update().Handle(cmd, default);
+
+        Assert.Equal(400, r.StatusCode);
+        Assert.Contains(PlannedVisitErrorCodes.JourneyNotPublished, r.Errors!);
+        Assert.Equal(content, Json(Assert.Single(f.Repo.Items).Content));
+    }
+
+    [Fact] // AC-6
+    public async Task Update_with_an_unknown_content_source_is_still_400()
+    {
+        var f = new Fixture();
+        var (row, _, _) = await SeedWithContentAsync(f);
+
+        var r = await f.Update().Handle(UpdateOf(row) with { ContentSource = "guess" }, default);
+
+        Assert.Equal(400, r.StatusCode);
+        Assert.Contains(PlannedVisitErrorCodes.UnsupportedVocabularyValue, r.Errors!);
+    }
+
     // ── helper: build an Update command mirroring a stored row ──────────────────────────────────────────────────────
     private static UpdatePlannedVisitCommand UpdateOf(PlannedVisitEntity row) => new(
         row.Id, row.TargetType, row.TargetId, row.PlannedDate.ToString("yyyy-MM-dd"),

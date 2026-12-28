@@ -23,12 +23,16 @@ public sealed class PlannedVisitJourneyProbe
     /// content ref (null when no journey was chosen — the binding is genuinely optional).</summary>
     public sealed record Result(PlannedVisitValidation.Failure? Failure, PlannedVisitContentRef? ContentRef);
 
+    /// <param name="stored">WP-VW-W4-FIX-j (K-j1) — the content ref already on the plan, passed ONLY while its target is
+    /// unchanged. When the request names the same journey and stage it is returned as it is: not resolved again, so an
+    /// edit of another field neither fails on a journey that has since been unpublished nor rewrites its provenance.</param>
     public async Task<Result> ResolveAsync(
         Guid? journeyId,
         Guid? stageId,
         string? contentSource,
         Guid? strategyTemplateId,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        PlannedVisitContentRef? stored = null)
     {
         // A ContentSource value, when supplied, is fail-closed vocabulary (AC-CONTENT-3).
         if (PlannedVisitValidation.Trim(contentSource) is { } cs
@@ -38,6 +42,14 @@ public sealed class PlannedVisitJourneyProbe
                 new PlannedVisitValidation.Failure(
                     $"Unsupported ContentSource '{cs}'.", PlannedVisitErrorCodes.UnsupportedVocabularyValue),
                 null);
+        }
+
+        if (stored is not null
+            && IdOrNull(stored.JourneyId) is { } storedJourney
+            && storedJourney == IdOrNull(journeyId)
+            && IdOrNull(stored.StageId) == IdOrNull(stageId))
+        {
+            return new Result(null, stored);
         }
 
         // No journey → no content ref. A stage without a journey is a contradiction (V18).
@@ -110,6 +122,9 @@ public sealed class PlannedVisitJourneyProbe
 
         return new Result(null, contentRef);
     }
+
+    /// <summary>An empty id and no id mean the same thing.</summary>
+    private static Guid? IdOrNull(Guid? id) => id == Guid.Empty ? null : id;
 
     /// <summary>Server-set marker (V27). FU01 has no strategy resolver (F-STRATEGY), so a rep-entered journey defaults to
     /// <c>manual</c>; a UI that default-filled 26/27 from a resolved strategy chain passes <c>strategy</c> explicitly.</summary>
