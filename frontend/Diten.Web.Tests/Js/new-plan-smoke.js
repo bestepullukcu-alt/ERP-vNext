@@ -6,6 +6,7 @@
      notopen   - the server answers 409 planning_session_period_not_open
      exists    - the server answers 409 planning_session_exists (unchanged)
      other     - any other refusal (unchanged)
+   After the refusal the select named in argv[5] (default: the period) changes; "chosen" is the drawer after that.
    After the refused save the period list of the server no longer holds the refused period. Prints one JSON object. */
 const dir = process.argv[2];
 const scenario = process.argv[3] || 'offer';
@@ -83,6 +84,10 @@ const state = () => ({
     el('vp-np-save').l.click();
     await settle();
     out.after = state();
+    // the person makes another choice: argv[5] names the select
+    const chosen = el(process.argv[5] || 'vp-np-period');
+    if (chosen.l.change) { chosen.l.change(); await settle(); }
+    out.chosen = state();
   }
   out.goto = el('vp-np-goto').attrs.href || null;
   out.shown = shown; out.hidden = hidden; out.assigned = location.assigned;

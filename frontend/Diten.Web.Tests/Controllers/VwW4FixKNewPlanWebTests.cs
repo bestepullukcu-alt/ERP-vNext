@@ -72,6 +72,24 @@ public sealed class VwW4FixKNewPlanWebTests
         Assert.Equal(1, other.GetProperty("periodReads").GetInt32());
     }
 
+    // E4 F-2: the refusal stays on the screen until the person makes another choice, then it goes
+    [Theory]
+    [InlineData("notopen", "vp-np-country")]
+    [InlineData("notopen", "vp-np-period")]
+    [InlineData("notfound", "vp-np-period")]
+    [InlineData("other", "vp-np-week")]
+    public void Another_choice_clears_the_refusal(string scenario, string select)
+    {
+        if (Smoke(scenario, select) is not { } r) { return; }
+        Assert.True(r.GetProperty("after").GetProperty("errorShown").GetBoolean());
+
+        var chosen = r.GetProperty("chosen");
+        Assert.False(chosen.GetProperty("errorShown").GetBoolean());
+        Assert.Equal(string.Empty, chosen.GetProperty("error").GetString());
+        Assert.False(chosen.GetProperty("saveDisabled").GetBoolean());
+        Assert.Equal(r.GetProperty("after").GetProperty("periodReads").GetInt32(), chosen.GetProperty("periodReads").GetInt32());
+    }
+
     // AC-10 (with the existing key-parity tests)
     [Fact]
     public void The_refused_period_text_is_on_the_bridge_and_in_every_language()
@@ -91,7 +109,7 @@ public sealed class VwW4FixKNewPlanWebTests
     private static string[] Strings(JsonElement array) => array.EnumerateArray().Select(x => x.GetString()!).ToArray();
 
     /// <summary>Runs the smoke with the Turkish texts; null when Node is not on the machine.</summary>
-    private static JsonElement? Smoke(string scenario)
+    private static JsonElement? Smoke(string scenario, string select = "vp-np-period")
     {
         var smoke = Path.Combine(WebRoot(), "..", "Diten.Web.Tests", "Js", "new-plan-smoke.js");
         var scripts = Path.Combine(WebRoot(), "wwwroot", "assets", "js", "CRM", "VisitPlanning").Replace("\\", "/");
@@ -101,7 +119,7 @@ public sealed class VwW4FixKNewPlanWebTests
         };
         // the drawer's own texts only: the whole resx is longer than a Windows command line may be
         var texts = Resx("tr").Where(t => t.Key is Key or "WeekNumberLabel").ToDictionary(t => t.Key, t => t.Value);
-        foreach (var argument in new[] { smoke, scripts, scenario, JsonSerializer.Serialize(texts) })
+        foreach (var argument in new[] { smoke, scripts, scenario, JsonSerializer.Serialize(texts), select })
         {
             start.ArgumentList.Add(argument);
         }

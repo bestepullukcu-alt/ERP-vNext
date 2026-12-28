@@ -204,9 +204,10 @@
         load().then(() => { renderCountry(); renderPeriods(); });
     };
 
-    el('vp-np-country')?.addEventListener('change', renderPeriods);
-    el('vp-np-period')?.addEventListener('change', renderWeeks);
-    el('vp-np-week')?.addEventListener('change', () => { const p = el('vp-np-period').value; const ex = existingPlanFor(p); showExists(ex ? (ex.planningSessionId || ex.id) : null); });
+    // A refusal belongs to the choice that was refused: another choice clears its text (reloadPeriods redraws, it does not).
+    el('vp-np-country')?.addEventListener('change', () => { showError(''); renderPeriods(); });
+    el('vp-np-period')?.addEventListener('change', () => { showError(''); renderWeeks(); });
+    el('vp-np-week')?.addEventListener('change', () => { showError(''); const p = el('vp-np-period').value; const ex = existingPlanFor(p); showExists(ex ? (ex.planningSessionId || ex.id) : null); });
     el('vp-np-save')?.addEventListener('click', save);
     document.addEventListener('click', e => { const t = e.target.closest('[data-vp-new-plan]'); if (t) { e.preventDefault(); open(); } });
 
