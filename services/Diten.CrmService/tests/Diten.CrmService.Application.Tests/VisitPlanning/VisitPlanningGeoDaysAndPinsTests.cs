@@ -485,6 +485,21 @@ public sealed partial class VisitPlanningTests
     }
 
     [Fact]
+    public async Task The_last_row_of_a_repeated_target_wins_when_it_is_the_unchanged_one()
+    {
+        var env = Env.WithTwoDoctors();
+        await StorePinsAsync(env, ContactPin(env.DoctorA, "2026-09-07"));
+        var before = PinRows(env);
+
+        // the same target twice: Friday (new) first, then the stored Monday row
+        var saved = await PinHandler(env, Wednesday9Sep).Handle(Update(env, WeekOf7Sep(
+            ContactPin(env.DoctorA, "2026-09-11"), ContactPin(env.DoctorA, "2026-09-07"))), default);
+
+        Assert.Equal(200, saved.StatusCode);
+        Assert.Equal(before, PinRows(env)); // one row per target, not both days
+    }
+
+    [Fact]
     public async Task Another_weeks_pin_is_not_a_match()
     {
         var env = Env.WithTwoDoctors();
