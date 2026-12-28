@@ -90,7 +90,16 @@
         }
 
         const payload = global.TaskForm.buildCreatePayload(draft);
-        const result = await global.TasksApi.create(payload);
+        // BL-325 — locked for the life of the request: a second press would create a second task. A disabled
+        // button takes neither a click nor the Enter shortcut; `finally` reopens it however the request ends.
+        const button = el('quickSubmit');
+        if (button) { button.disabled = true; }
+        let result;
+        try {
+            result = await global.TasksApi.create(payload);
+        } finally {
+            if (button) { button.disabled = false; }
+        }
 
         if (!result.ok) {
             /*

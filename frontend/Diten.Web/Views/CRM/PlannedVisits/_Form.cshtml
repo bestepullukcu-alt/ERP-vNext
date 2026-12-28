@@ -73,7 +73,7 @@
 
                         <div class="col-12 col-md-4">
                             <label asp-for="PlannedDate" class="form-label fw-medium">@Localizer["PlannedDate"] <span class="text-danger">*</span></label>
-                            <input asp-for="PlannedDate" type="date" class="form-control" required value="@Model.PlannedDate?.UtcDateTime.ToString("yyyy-MM-dd")" />
+                            <input asp-for="PlannedDate" type="date" class="form-control" required value="@Diten.Web.Controllers.CRM.PlannedVisitsController.PickedDay(Model.PlannedDate)" />
                             <span asp-validation-for="PlannedDate" class="text-danger small mt-1"></span>
                         </div>
                         <div class="col-6 col-md-3">
