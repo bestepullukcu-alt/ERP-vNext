@@ -16,8 +16,9 @@ public sealed record FindPreOrderIdempotentReplayQuery(string Endpoint, string K
 
 public sealed record GetPreOrderByIdQuery(Guid Id) : IRequest<Response<PreOrderDto>>;
 
-/// <summary>Screen A's strip (seller, country, currencies, price mode) + the approver preview.</summary>
-public sealed record GetPreOrderContextQuery : IRequest<Response<PreOrderContextDto>>;
+/// <summary>Screen A's strip (seller, country, currencies, price mode) + the approver preview; with a depot also the
+/// distributor that sells through it (MOD-0168-FU02).</summary>
+public sealed record GetPreOrderContextQuery(Guid? DepotAccountId = null) : IRequest<Response<PreOrderContextDto>>;
 
 /// <summary>MOD-0168-FU01 (K-FC-8) — the pharmacies of the caller's current territory; without a current assignment every
 /// pharmacy of the tenant, marked <c>unassigned</c> (K-PO-2). A screen filter, not a gate: the creation rules decide.</summary>

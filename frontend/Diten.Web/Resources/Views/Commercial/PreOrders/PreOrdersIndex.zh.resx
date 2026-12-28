@@ -532,6 +532,9 @@
   <data name="SignedNote" xml:space="preserve">
     <value>属于订单单据的一部分。</value>
   </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>通过该经销商销售的公司已变更，因此签名已被删除。请让药剂师重新签名，然后再发送。</value>
+  </data>
   <data name="Resign" xml:space="preserve">
     <value>重新签名</value>
   </data>

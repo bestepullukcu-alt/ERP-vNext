@@ -532,6 +532,9 @@
   <data name="SignedNote" xml:space="preserve">
     <value>Forma parte del documento del pedido.</value>
   </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>La empresa que vende a través de este distribuidor ha cambiado, por lo que se eliminó la firma. Pida al farmacéutico que firme de nuevo y después envíe.</value>
+  </data>
   <data name="Resign" xml:space="preserve">
     <value>Volver a firmar</value>
   </data>

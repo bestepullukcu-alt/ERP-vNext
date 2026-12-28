@@ -532,6 +532,9 @@
   <data name="SignedNote" xml:space="preserve">
     <value>Sipariş belgesinin parçasıdır.</value>
   </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>Bu depo üzerinden satan distribütör değişti; bu yüzden imza silindi. Eczacıya yeniden imzalatın, sonra gönderin.</value>
+  </data>
   <data name="Resign" xml:space="preserve">
     <value>Yeniden imzalat</value>
   </data>

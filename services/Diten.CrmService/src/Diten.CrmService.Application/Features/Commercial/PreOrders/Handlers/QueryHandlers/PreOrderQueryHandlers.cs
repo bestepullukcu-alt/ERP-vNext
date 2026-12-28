@@ -147,6 +147,12 @@ public sealed class PreOrderQueryHandlers :
             return error;
         }
 
+        var (distributor, depotError) = await _parts.DistributorOfDepotAsync<PreOrderContextDto>(tenantId, request.DepotAccountId, ct);
+        if (depotError is not null)
+        {
+            return depotError;
+        }
+
         var settings = await _c.SettingsAsync(tenantId, ct);
         var le = seller!.LegalEntity;
         var tier = PreOrderContext.TierFor(settings, le.CountryCode);
@@ -155,7 +161,8 @@ public sealed class PreOrderQueryHandlers :
         return Response<PreOrderContextDto>.Success(new PreOrderContextDto(le.Id, le.Code, le.Name, seller.Prefix, le.CountryCode.ToUpperInvariant(),
             le.BaseCurrencyCode.ToUpperInvariant(), mode.Mode == PricingModes.Priced ? PreOrderPriceModes.Priced : PreOrderPriceModes.Quantity,
             mode.PriceList?.Currency, mode.PriceList, tier, settings.ApprovalMode,
-            new PreOrderApproverPreview(managers.Available, managers.Resolution, managers.PositionCode, managers.PositionName, managers.Managers)));
+            new PreOrderApproverPreview(managers.Available, managers.Resolution, managers.PositionCode, managers.PositionName, managers.Managers),
+            distributor));
     }
 
     public async Task<Response<PreOrderPreviewDto>> Handle(PreviewPreOrderQuery request, CancellationToken ct)
@@ -175,6 +182,13 @@ public sealed class PreOrderQueryHandlers :
         if (error is not null)
         {
             return error;
+        }
+
+        // MOD-0168-FU02 §4.1: the distributor the order would keep for this depot; no depot, no distributor
+        var (distributor, depotError) = await _parts.DistributorOfDepotAsync<PreOrderPreviewDto>(tenantId, request.Input?.DepotAccountId, ct);
+        if (depotError is not null)
+        {
+            return depotError;
         }
 
         var (built, linesError) = await _parts.LinesAsync<PreOrderPreviewDto>(lines, ct);
@@ -209,7 +223,7 @@ public sealed class PreOrderQueryHandlers :
             result.Lines.Select(l => new PreOrderPreviewLineDto(l.LineNo, l.SkuId, l.Outcome, l.UnitPrice, l.VatRate, l.NetAmount, l.VatAmount, l.FreeQuantity,
                 l.MfRatioPct, l.CombinedDiscountPct, l.Findings.Select(f => PreOrderMapping.ToDto(PreOrderPricing.Finding(f))).ToList(), l.Rule?.RuleKey,
                 l.Rule?.RuleVersion)).ToList(),
-            result.Totals, fx, reasons.Count > 0, reasons, result.RuleSetFingerprint));
+            result.Totals, fx, reasons.Count > 0, reasons, result.RuleSetFingerprint, distributor));
     }
 
     public async Task<Response<PreOrderPharmacyHistoryDto>> Handle(GetPharmacyOrderHistoryQuery request, CancellationToken ct)

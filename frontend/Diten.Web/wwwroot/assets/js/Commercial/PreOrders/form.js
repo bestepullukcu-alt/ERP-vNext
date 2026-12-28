@@ -8,8 +8,10 @@
  * computes none of them (MOD-0168 §4.2). In quantity mode there is no discount and no price field (AC-PRICE-3).
  *
  * The draft is saved explicitly ("Save draft"; the first save gives the ORD number — D15). The pharmacist signs on the
- * pad (touch / pen / mouse); a change of lines or pharmacy after signing clears the signature (the CRM's rule). "Send" stays
- * closed with its reasons written under it; the CRM refuses on its own too (AC-FLOW-3). A submitted order is drawn locked:
+ * pad (touch / pen / mouse); a change of lines, pharmacy or depot after signing clears the signature (the CRM's rule), so
+ * the page drops the drawing and the name at that moment too: they were given for something else (MOD-0168-FU02). "Send"
+ * stays closed with its reasons written under it; the CRM refuses on its own too (AC-FLOW-3) — when it refuses because the
+ * selling distributor changed, the draft is read again and the pad opens. A submitted order is drawn locked:
  * the timeline, and "Cancel and open a new order" (approved / transmitted / failed — a reason is required, D5) or "Copy
  * and open a new order" (rejected / cancelled — D6).
  */
@@ -25,7 +27,7 @@ const PreOrderForm = (function () {
     const endpoint = '/Commercial/PreOrders/api';
     const flag = (name) => !!root && root.getAttribute('data-' + name) === 'true';
 
-    const S = { order: null, context: null, preview: null, lines: [], pharmacy: null, depot: null, dirty: false, busy: false, seq: 0, previewToken: 0, previewTimer: null };
+    const S = { order: null, context: null, preview: null, lines: [], pharmacy: null, depot: null, dirty: false, busy: false, seq: 0, previewToken: 0, previewTimer: null, signReason: '' };
 
     const isPriced = () => {
         if (S.order && S.order.status !== 'draft') return S.order.priceMode === 'priced';
@@ -37,7 +39,8 @@ const PreOrderForm = (function () {
     const locked = () => !!lock().locked;
     const newKey = () => 'l' + (++S.seq);
 
-    const alertBox = (text) => { const a = byId('po-alert'); if (!a) return; a.textContent = text || ''; a.classList.toggle('d-none', !text); if (text) { a.scrollIntoView({ block: 'nearest' }); } };
+    /** The page's one message line. Without a message of its own it shows why the pharmacist must sign again, until they did. */
+    const alertBox = (message) => { const text = message || S.signReason; const a = byId('po-alert'); if (!a) return; a.textContent = text || ''; a.classList.toggle('d-none', !text); if (text) { a.scrollIntoView({ block: 'nearest' }); } };
 
     // ── the "from the system 🔒" strip ────────────────────────────────────────────────────────────────────────
     const drawSystem = () => {
@@ -112,6 +115,7 @@ const PreOrderForm = (function () {
             line.skuId = e.params.data.id;
             line.skuText = e.params.data.text;
             line.sku = null;
+            voidSignature();
             changed();
         });
     };
@@ -138,6 +142,7 @@ const PreOrderForm = (function () {
         if (t.classList.contains('po-qty')) line.quantity = t.value;
         if (t.classList.contains('po-mf')) { line.mf = t.value; t.classList.toggle('is-invalid', C.parseMf(t.value) === 'invalid'); }
         if (t.classList.contains('po-disc')) { line.discount = t.value; t.classList.toggle('is-invalid', C.parseDiscount(t.value) === 'invalid'); }
+        if (line.skuId) voidSignature();
         changed();
     };
 
@@ -259,6 +264,19 @@ const PreOrderForm = (function () {
 
     const changed = () => { S.dirty = true; drawSend(); schedulePreview(); };
 
+    /**
+     * MOD-0168-FU02 — what was signed is no longer what is on the screen (depot, pharmacy, a line): the CRM drops the saved
+     * signature with the next save, and a drawing or name not saved yet belongs to the old order as well. Done at the change,
+     * not after the save: a signature drawn after the change is a new one and stays.
+     */
+    const voidSignature = () => {
+        if (locked()) return;
+        if (S.order) { S.order.signature = null; }
+        byId('po-signer').value = '';
+        drawSignature();
+        pad.clear();
+    };
+
     // ── the pickers ──────────────────────────────────────────────────────────────────────────────────────────
     const accountPicker = (id, source, onPick) => {
         const el = byId(id);
@@ -346,7 +364,7 @@ const PreOrderForm = (function () {
     };
 
     // the signature pad: pointer events (touch, pen, mouse), drawn in the theme's text colour
-    const pad = { drawing: false, empty: true };
+    const pad = { drawing: false, empty: true, clear: () => { pad.drawing = false; pad.empty = true; syncPad(); } };
     const initPad = () => {
         const canvas = byId('po-sign-canvas');
         if (!canvas || !canvas.getContext) return;
@@ -355,6 +373,7 @@ const PreOrderForm = (function () {
         canvas.addEventListener('pointerdown', (e) => { if (locked()) return; pad.drawing = true; canvas.setPointerCapture(e.pointerId); const p = at(e); const g = canvas.getContext('2d'); g.beginPath(); g.moveTo(p.x, p.y); });
         canvas.addEventListener('pointermove', (e) => { if (!pad.drawing) return; const p = at(e); const g = canvas.getContext('2d'); g.lineTo(p.x, p.y); g.stroke(); pad.empty = false; });
         ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => canvas.addEventListener(n, () => { if (pad.drawing) { pad.drawing = false; syncPad(); } }));
+        pad.clear = () => { pad.drawing = false; fit(); };
         byId('po-sign-clear').addEventListener('click', fit);
         byId('po-signer').addEventListener('input', syncPad);
         window.addEventListener('resize', () => { if (pad.empty) { fit(); } });
@@ -362,16 +381,37 @@ const PreOrderForm = (function () {
     };
     const syncPad = () => { byId('po-sign-save').disabled = pad.empty || !byId('po-signer').value.trim() || S.busy; };
 
+    const signerName = () => byId('po-signer').value.trim();
     const sign = async () => {
+        if (S.busy || pad.empty || !signerName()) return;
         if ((!S.order || S.dirty) && !(await save(true))) return;
+        if (pad.empty || !signerName()) return; // changed again while the draft was being saved
         S.busy = true; syncPad();
         const image = byId('po-sign-canvas').toDataURL('image/png');
-        const r = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/signature', { signerName: byId('po-signer').value.trim(), imageBase64: image, mediaType: 'image/png', expectedVersion: S.order.version });
+        const r = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/signature', { signerName: signerName(), imageBase64: image, mediaType: 'image/png', expectedVersion: S.order.version });
         S.busy = false; syncPad();
         if (!r.ok) { alertBox(U.errorText(r)); return; }
+        S.signReason = '';
         alertBox('');
         fill(U.data(r));
         U.toast(L().SignatureSaved, 'success');
+        schedulePreview();
+    };
+
+    /**
+     * MOD-0168-FU02 (AC-42) — the depot's distributor changed after the pharmacist signed: the CRM took the signature off the
+     * draft and saved it, so this page's version is old. The draft is read again, the pad opens empty and the reason stays
+     * until a new signature is saved.
+     */
+    const signAgain = async () => {
+        const r = await U.request('GET', endpoint + '/orders/' + encodeURIComponent(S.order.id));
+        const order = U.data(r);
+        if (!order) { alertBox(U.errorText(r)); return; }
+        S.signReason = L().SignAgainDistributor || '';
+        fill(order);
+        byId('po-signer').value = '';
+        pad.clear();
+        alertBox('');
         schedulePreview();
     };
 
@@ -379,6 +419,7 @@ const PreOrderForm = (function () {
         if (blockers().length || !S.order) return;
         S.busy = true; drawSend();
         const r = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/submit', { expectedVersion: S.order.version });
+        if (r.status === 422 && C.errorCode(r.body) === 'pre_order_signature_required') { await signAgain(); S.busy = false; syncPad(); drawSend(); return; }
         S.busy = false;
         if (!r.ok) { alertBox(U.errorText(r)); drawSend(); return; }
         alertBox('');
@@ -428,14 +469,16 @@ const PreOrderForm = (function () {
             window.DitenDateField?.guardAgainstSilentMisparse?.(delivery._flatpickr, 'altFormat');
             delivery.closest('.diten-field')?.querySelector('.diten-field-icon')?.addEventListener('click', () => delivery._flatpickr?.open());
         }
-        accountPicker('po-pharmacy', 'pharmacies', (v) => { S.pharmacy = v; changed(); loadPrevious(); });
-        accountPicker('po-depot', 'depots', (v) => { S.depot = v; changed(); });
+        accountPicker('po-pharmacy', 'pharmacies', (v) => { if (!S.pharmacy || S.pharmacy.id !== v.id) voidSignature(); S.pharmacy = v; changed(); loadPrevious(); });
+        accountPicker('po-depot', 'depots', (v) => { if (!S.depot || S.depot.id !== v.id) voidSignature(); S.depot = v; changed(); });
         byId('po-note').addEventListener('input', () => changed());
         byId('po-lines').addEventListener('input', onLineInput);
         byId('po-lines').addEventListener('click', (e) => {
             const b = e.target.closest && e.target.closest('.po-remove');
             if (!b) return;
-            S.lines = S.lines.filter((l) => l.key !== b.getAttribute('data-key'));
+            const gone = S.lines.find((l) => l.key === b.getAttribute('data-key'));
+            if (gone && gone.skuId) voidSignature();
+            S.lines = S.lines.filter((l) => l !== gone);
             drawLines(); changed();
         });
         byId('po-add-line').addEventListener('click', () => { S.lines.push({ key: newKey(), skuId: null, skuText: '', quantity: '', mf: '', discount: '' }); drawLines(); drawSend(); });
@@ -443,7 +486,7 @@ const PreOrderForm = (function () {
         byId('po-discard').addEventListener('click', discard);
         byId('po-send').addEventListener('click', send);
         byId('po-sign-save').addEventListener('click', sign);
-        byId('po-resign').addEventListener('click', () => { byId('po-sign-pad').classList.remove('d-none'); byId('po-resign').classList.add('d-none'); });
+        byId('po-resign').addEventListener('click', () => { byId('po-sign-pad').classList.remove('d-none'); byId('po-resign').classList.add('d-none'); pad.clear(); });
         byId('po-lock-action').addEventListener('click', wayOut);
         initPad();
 

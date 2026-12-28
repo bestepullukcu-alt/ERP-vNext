@@ -44,10 +44,12 @@ public sealed class PreOrdersController : CustomBaseController
     public async Task<IActionResult> Create([FromBody] PreOrderInput input, CancellationToken ct)
         => Idempotent(await _idempotency.CreateAsync(IdempotencyKey(), input, ct));
 
+    /// <summary>MOD-0168-FU02 — with <paramref name="depotAccountId"/> also the distributor that sells through that depot.</summary>
     [HttpGet(Base + "/context")]
     [HasPermission(PreOrderPermissions.Create)]
-    public async Task<IActionResult> Context(CancellationToken ct)
-        => CreateActionResultInstance(await _mediator.Send(new GetPreOrderContextQuery(), ct));
+    public async Task<IActionResult> Context([FromQuery] string? depotAccountId, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetPreOrderContextQuery(
+            string.IsNullOrWhiteSpace(depotAccountId) ? null : Guid.TryParse(depotAccountId, out var depot) ? depot : Guid.Empty), ct));
 
     /// <summary>MOD-0168-FU01 — the caller's pharmacies (their territory; <c>unassigned</c> = every pharmacy).</summary>
     [HttpGet(Base + "/pickers/pharmacies")]

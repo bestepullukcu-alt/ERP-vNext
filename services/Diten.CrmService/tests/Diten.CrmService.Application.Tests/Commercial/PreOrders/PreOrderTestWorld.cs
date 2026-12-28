@@ -80,6 +80,7 @@ internal sealed class PreOrderWorld : IDisposable
     public readonly FakeLineManagers Managers = new();
     public readonly FakeTeam Team = new();
     public readonly FakeAccountRepository Accounts = new();
+    public readonly PickerRelationships Relationships = new();
     public readonly FakeVisitEvidenceStore Evidence = new();
     public readonly FakeClaimWorkflowClient Workflow = new();
     public readonly FakeDecisionClient Decisions;
@@ -163,6 +164,7 @@ internal sealed class PreOrderWorld : IDisposable
         services.AddSingleton<IPreOrderLineManagerReader>(Managers);
         services.AddSingleton<IPreOrderTeamScope>(Team);
         services.AddSingleton<IAccountRepository>(Accounts);
+        services.AddSingleton<IAccountRelationshipRepository>(Relationships); // MOD-0168-FU02: the seller resolver reads it
         services.AddSingleton<IVisitEvidenceStore>(Evidence);
         services.AddSingleton<IClaimWorkflowClient>(Workflow);
         services.AddSingleton<IWorkflowDecisionClient>(Decisions);

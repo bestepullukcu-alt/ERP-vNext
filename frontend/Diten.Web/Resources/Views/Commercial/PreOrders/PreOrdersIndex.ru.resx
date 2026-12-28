@@ -532,6 +532,9 @@
   <data name="SignedNote" xml:space="preserve">
     <value>Входит в документ заказа.</value>
   </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>Компания, которая продаёт через этого дистрибьютора, изменилась, поэтому подпись удалена. Попросите провизора подписать ещё раз, затем отправьте.</value>
+  </data>
   <data name="Resign" xml:space="preserve">
     <value>Подписать снова</value>
   </data>

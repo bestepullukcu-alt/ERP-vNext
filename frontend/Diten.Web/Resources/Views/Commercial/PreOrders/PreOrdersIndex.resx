@@ -532,6 +532,9 @@
   <data name="SignedNote" xml:space="preserve">
     <value>Part of the order document.</value>
   </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>The distributor that sells through this depot has changed, so the signature was removed. Have the pharmacist sign again, then send.</value>
+  </data>
   <data name="Resign" xml:space="preserve">
     <value>Sign again</value>
   </data>

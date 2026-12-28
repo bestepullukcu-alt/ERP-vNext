@@ -5,6 +5,7 @@ using Diten.CrmService.Application.Features.Contact;
 using Diten.CrmService.Application.Features.Commercial.PreOrders.Commands;
 using Diten.CrmService.Application.Features.Commercial.PreOrders.Validators;
 using Diten.CrmService.Application.Features.Commercial.Pricing.Contracts;
+using Diten.CrmService.Application.Features.Commercial.Sellers;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Entities.Commercial;
 using Diten.CrmService.Domain.Repositories;
@@ -22,12 +23,14 @@ public sealed class PreOrderParts
 {
     private readonly IAccountRepository _accounts;
     private readonly IPreOrderMdmDirectory _mdm;
+    private readonly SellerResolver _sellers;
     private readonly IReferenceDataCatalogReader? _references;
 
-    public PreOrderParts(IAccountRepository accounts, IPreOrderMdmDirectory mdm, IReferenceDataCatalogReader? references = null)
+    public PreOrderParts(IAccountRepository accounts, IPreOrderMdmDirectory mdm, SellerResolver sellers, IReferenceDataCatalogReader? references = null)
     {
         _accounts = accounts;
         _mdm = mdm;
+        _sellers = sellers;
         _references = references;
     }
 
@@ -71,12 +74,49 @@ public sealed class PreOrderParts
             : (Party(account), null);
     }
 
+    /// <summary>MOD-0168-FU02 §4.1 — who sells through this depot (a depot <see cref="DepotAsync{T}"/> accepted), as the snapshot the
+    /// order keeps. The one answer of the shared <see cref="SellerResolver"/>: unreadable accounts or links are 503, never "the
+    /// depot sells itself"; parents that do not end (a cycle) make the depot unusable, 400.</summary>
+    public async Task<(PreOrderDistributor? Distributor, Response<T>? Error)> DistributorAsync<T>(Guid tenantId, Guid depotAccountId, CancellationToken ct)
+    {
+        var resolution = await _sellers.ResolveAsync(tenantId, depotAccountId, ct);
+        if (resolution.Outcome == SellerResolutionOutcome.Unavailable)
+        {
+            return (null, PreOrderResults.ContextUnavailable<T>("The depot's distributor"));
+        }
+
+        return resolution.Distributor is not { } account
+            ? (null, PreOrderResults.Fail<T>(PreOrderErrors.DepotInvalid, "No distributor can be found above the depot: check its parent accounts.", 400))
+            : (new PreOrderDistributor
+            {
+                AccountId = account.Id, Name = account.AccountName, AccountCode = account.AccountCode, Address = account.AddressLine,
+                CountryCode = Country(account)
+            }, null);
+    }
+
+    /// <summary>The same for a depot the caller only asks about (context, preview): the order's own depot check, then its
+    /// distributor. No depot: no distributor and no check.</summary>
+    public async Task<(PreOrderDistributor? Distributor, Response<T>? Error)> DistributorOfDepotAsync<T>(Guid tenantId, Guid? depotAccountId, CancellationToken ct)
+    {
+        if (depotAccountId is not { } depotId)
+        {
+            return (null, null);
+        }
+
+        var (_, depotError) = await DepotAsync<T>(tenantId, depotId, ct);
+        return depotError is not null ? (null, depotError) : await DistributorAsync<T>(tenantId, depotId, ct);
+    }
+
+    /// <summary>The account's country as it is stored there; a blank one is no country.</summary>
+    private static string? Country(Domain.Entities.Account a) => string.IsNullOrWhiteSpace(a.CountryRef) ? null : a.CountryRef;
+
     /// <summary>MOD-0149 carries no GLN, pharmacy code or tax number yet (W6-BE-a measurement) — those stay null.</summary>
     private static PreOrderParty Party(Domain.Entities.Account a, string? cityName = null) => new()
     {
         AccountId = a.Id, Name = a.AccountName, AccountCode = a.AccountCode, AccountType = a.AccountType, CityRef = a.CityRef, CityName = cityName,
         Address = a.AddressLine,
-        Email = PreOrderResults.Clean(a.ResponsiblePersonEmail)
+        Email = PreOrderResults.Clean(a.ResponsiblePersonEmail),
+        CountryCode = Country(a)
     };
 
     /// <summary>The lines with their SKU snapshot from product-master v1.1: only an ACTIVE SKU enters (Retired → 400
@@ -265,6 +305,8 @@ public sealed class PreOrderCommandHandlers :
         var expected = order.Version;
         var before = order.Lines.ToList();
         var pharmacyBefore = order.Pharmacy.AccountId;
+        var depotBefore = order.Depot?.AccountId;
+        var distributorBefore = order.Distributor?.AccountId;
         var draftBefore = PreOrderChanges.DraftSnapshot.Of(order);
         PreOrderParts.Letterhead(order.Seller, legalEntity!);
         if (await FillAsync(order, request.Input!, legalEntity!, order.TenantId, ct) is { } fillError)
@@ -272,18 +314,27 @@ public sealed class PreOrderCommandHandlers :
             return fillError;
         }
 
-        if (order.Signature is not null && (!PreOrderParts.SameLines(before, order.Lines) || pharmacyBefore != order.Pharmacy.AccountId))
+        // MOD-0168-FU02 (S-Y): the pharmacist signed for this depot and this distributor — a first depot is a change too; the block a
+        // draft from before FU02 gets here for the first time is not (nobody chose another seller)
+        if (order.Signature is not null && (!PreOrderParts.SameLines(before, order.Lines) || pharmacyBefore != order.Pharmacy.AccountId
+                                            || depotBefore != order.Depot?.AccountId
+                                            || (distributorBefore is not null && distributorBefore != order.Distributor?.AccountId)))
         {
-            // B0a (MOD-0168 §21): which signature was removed (content id + the signer's name, never the image)
-            var cleared = PreOrderChanges.SignatureClearedPayload(order.Signature);
-            order.Signature = null; // the pharmacist signed other lines
-            PreOrderStateMachine.Append(order, PreOrderEventTypes.SignatureCleared, _c.CallerText, _c.Now, cleared);
+            ClearSignature(order); // the pharmacist signed something else
         }
 
         // B0a (MOD-0168 §21 "Before/After: Lines, Depot, Note, Date" + K-3: pharmacy, visit ids): only the fields that changed, old → new
         PreOrderStateMachine.Append(order, PreOrderEventTypes.Updated, _c.CallerText, _c.Now,
             PreOrderChanges.UpdatedPayload(draftBefore, PreOrderChanges.DraftSnapshot.Of(order)));
         return await _c.SaveAsync(order, expected, ct) ? Response<PreOrderDto>.Success(_c.Dto(order, visibility!)) : PreOrderResults.Stale<PreOrderDto>();
+    }
+
+    /// <summary>B0a (MOD-0168 §21): which signature was removed goes to the history (content id + the signer's name, never the image).</summary>
+    private void ClearSignature(PreOrder order)
+    {
+        var cleared = PreOrderChanges.SignatureClearedPayload(order.Signature!);
+        order.Signature = null;
+        PreOrderStateMachine.Append(order, PreOrderEventTypes.SignatureCleared, _c.CallerText, _c.Now, cleared);
     }
 
     /// <summary>The draft's editable part from the input (full replace): pharmacy, depot, date, note, visit, lines; the price
@@ -298,6 +349,7 @@ public sealed class PreOrderCommandHandlers :
         }
 
         PreOrderParty? depot = null;
+        PreOrderDistributor? distributor = null;
         if (input.DepotAccountId is { } depotId)
         {
             var (party, depotError) = await _parts.DepotAsync<PreOrderDto>(tenantId, depotId, ct);
@@ -307,6 +359,11 @@ public sealed class PreOrderCommandHandlers :
             }
 
             depot = party;
+            (distributor, var distributorError) = await _parts.DistributorAsync<PreOrderDto>(tenantId, depotId, ct);
+            if (distributorError is not null)
+            {
+                return distributorError;
+            }
         }
 
         var settings = await _c.SettingsAsync(tenantId, ct);
@@ -325,6 +382,7 @@ public sealed class PreOrderCommandHandlers :
 
         order.Pharmacy = pharmacy!;
         order.Depot = depot;
+        order.Distributor = distributor;
         order.RequestedDeliveryDate = input.RequestedDeliveryDate;
         order.Note = PreOrderResults.Clean(input.Note);
         order.VisitId = input.VisitId is { } visit && visit != Guid.Empty ? visit : null;
@@ -426,6 +484,28 @@ public sealed class PreOrderCommandHandlers :
             return depotError;
         }
 
+        var (distributor, distributorError) = await _parts.DistributorAsync<PreOrderDto>(tenantId, order.Depot.AccountId, ct);
+        if (distributorError is not null)
+        {
+            return distributorError;
+        }
+
+        // MOD-0168-FU02 (S-Y): the depot's parent changed since the pharmacist signed — another company would sell. The draft keeps
+        // the new distributor, loses the signature and is not sent (a draft from before FU02 has no distributor to compare)
+        if (order.Distributor is { } signedFor && signedFor.AccountId != distributor!.AccountId)
+        {
+            var draftVersion = order.Version;
+            var draftBefore = PreOrderChanges.DraftSnapshot.Of(order);
+            ClearSignature(order);
+            order.Distributor = distributor;
+            PreOrderStateMachine.Append(order, PreOrderEventTypes.Updated, _c.CallerText, _c.Now,
+                PreOrderChanges.UpdatedPayload(draftBefore, PreOrderChanges.DraftSnapshot.Of(order)));
+            return await _c.SaveAsync(order, draftVersion, ct)
+                ? PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.SignatureRequired,
+                    "The distributor that sells through this depot changed: the pharmacist signs again.", 422)
+                : PreOrderResults.Stale<PreOrderDto>();
+        }
+
         if (depot!.Email is null)
         {
             return PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.DepotNoEmail, "The depot account has no e-mail address to send the order to.", 422);
@@ -468,6 +548,7 @@ public sealed class PreOrderCommandHandlers :
         var now = _c.Now;
         order.Pharmacy = pharmacy!;
         order.Depot = depot;
+        order.Distributor = distributor;
         order.Lines = fresh!;
         PreOrderPricing.Apply(order, result);
         order.Price = result.PriceList is { } list
@@ -477,7 +558,11 @@ public sealed class PreOrderCommandHandlers :
         order.Fx = await _pricing.FxAsync(tenantId, order.Seller.LegalEntityId, order.Currency, order.LocalCurrencyCode, order.Totals?.Gross, today, ct);
         order.SubmissionNo++;
         PreOrderStateMachine.Append(order, PreOrderEventTypes.Submitted, _c.CallerText, now,
-            new Dictionary<string, string?> { ["outcome"] = result.Outcome, ["submission"] = order.SubmissionNo.ToString() });
+            new Dictionary<string, string?>
+            {
+                ["outcome"] = result.Outcome, ["submission"] = order.SubmissionNo.ToString(),
+                [PreOrderChanges.Distributor] = distributor!.AccountId.ToString("D") // MOD-0168-FU02 §21
+            });
 
         // D1: always → the manager; auto-within-limits → only a soft finding needs the manager
         var reasons = new List<string>();

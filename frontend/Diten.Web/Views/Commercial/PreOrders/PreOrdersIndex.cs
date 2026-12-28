@@ -34,7 +34,7 @@ public sealed class PreOrdersIndex
         "PriceSourceShort", "Tier_pharmacist_purchase", "Tier_depot", "Tier_public", "ChangeBannerTitle", "LinesNotePriced",
         "LinesNoteQuantity", "RemoveLine", "NoLinesYet", "ProductPlaceholder", "PreviousOrdersNone", "LinesCount", "SummaryPending",
         "Need_yes", "Need_no", "Need_unknown", "Need_tenant_setting", "Need_soft", "Approver_line", "Approver_chain", "Approver_none",
-        "Approver_unavailable", "ApproverPosition", "SignatureSaved", "SignatureNone", "SignedBy", "SignedNote", "Send",
+        "Approver_unavailable", "ApproverPosition", "SignatureSaved", "SignatureNone", "SignedBy", "SignedNote", "SignAgainDistributor", "Send",
         "Why_no_permission", "Why_no_lines", "Why_hard", "Why_no_depot", "Why_no_signature", "Why_unsaved", "SubmittedPending",
         "SubmittedApproved", "Lock_pending", "Lock_sent", "Lock_rejected", "Lock_cancelled", "Lock_not_owner", "CancelAndNew", "CopyAndNew",
         "CancelTitle", "CancelText", "CancelConfirm", "CancelledToast", "ErrQuantity", "ErrMf", "ErrDiscount", "ErrRangeMissing",
