@@ -993,14 +993,14 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
   ise asgari / zorunlu mobil sürüm FU10'un CRM dağıtımından önce yayımlanır (§13, Mobil notu 6).
 - [ ] CT-APR-02 bağımsız inceleme: ilk tur 2026-12-08, sürüm a0666289 → KOŞULLU (0 engel, 2 orta, 4 düşük; F-1…F-6
   sonraki sürümde kapatıldı — §19 tablosu); tur 2 2026-12-25, sürüm 5020aa12 → KOŞULLU (0 engel, 3 orta, 5 düşük; F-1…F-8 — §19
-  tablosu); tur 3 2026-12-26, sürüm 4ad3996c → KOŞULLU (0 engel, 1 orta, 5 düşük; F-9…F-14 — §19 tablosu); tur 4 2026-12-28, sürüm 307540ab → KOŞULLU (0 engel, 2 orta, 6 düşük; F-15…F-22); tur 5 2026-12-28, sürüm 0704ad6b → KOŞULLU (0 engel, 5 düşük; F-23…F-27); bu sürüm için yeniden inceleme (UYGUN ya da açık engel yok) + CT-APR-01 onay satırı.
+  tablosu); tur 3 2026-12-26, sürüm 4ad3996c → KOŞULLU (0 engel, 1 orta, 5 düşük; F-9…F-14 — §19 tablosu); tur 4 2026-12-28, sürüm 307540ab → KOŞULLU (0 engel, 2 orta, 6 düşük; F-15…F-22); tur 5 2026-12-28, sürüm 0704ad6b → KOŞULLU (0 engel, 5 düşük; F-23…F-27); tur 6 2026-12-28, sürüm e5518c94 → KOŞULLU (0 engel, 4 düşük; F-28…F-31); bu sürüm için yeniden inceleme (UYGUN ya da açık engel yok) + CT-APR-01 onay satırı.
 - [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
 
 **Birleşme sırası ve yeniden temellendirme notu (K-FU10-7):**
 
 | Konu | Not |
 |---|---|
-| Sıra (DL-1, DL-2) | FU08 → MOD-0162-FU06 → MOD-0155-FU09 → MOD-0155-FU10. MOD-0162-FU06, DL-1 ve DL-2'nin dosyalarına dokunmaz (dal ölçümü: FU06 dalı yalnız belge). FU08 paketi dosya adı vermez, ama hafta durumunu CRM `Features/VisitPlanning`'e ve Web hafta başlığına ekler; olası ortak dosyalar: `VisitPlanningModels.cs`, `PlanningSessionMapper.cs`, Web `VisitPlanning/details.js` ve `VisitPlanningController.cs`; ikinci birleşen çözer (tur 5 F-26). İkisi de temsilci eylemi ekler (alt satır). |
+| Sıra (DL-1, DL-2) | FU08 → MOD-0162-FU06 → MOD-0155-FU09 → MOD-0155-FU10. MOD-0162-FU06, DL-1 ve DL-2'nin dosyalarına dokunmaz (dal ölçümü: FU06 dalı yalnız belge). FU08 paketi dosya adı vermez, ama hafta durumunu CRM `Features/VisitPlanning`'e ve Web hafta başlığına ekler; olası ortak dosyalar: `VisitPlanningModels.cs`, `PlanningSessionMapper.cs`, `PlanningSessionQueryHandlers.cs` ve Web `VisitPlanning/details.js`; ikinci birleşen çözer (tur 5 F-26). İkisi de temsilci eylemi ekler (alt satır). |
 | DL-1 kod kapısı: §17.3 ve §17.5 yeniden sayılır (tur 4 F-16) | FU08 ve MOD-0162-FU06 temsilci anahtarlarıyla yeni eylemler ekler; AC-22 onları listelerde bulamazsa kırmızıdır ve liste yalnız bu pakettedir. Bu yüzden **DL-1'in kodu, FU08, MOD-0162-FU06 ve FU09 main'e girmeden başlamaz**. Üçü girince CT o günkü main'de sayımı yineler, iki listeyi ve sayılarını yeni paket sürümünde günceller; o sürüm dar bağımsız inceleme ve yeni CT-APR-01 satırı alır, DL-1 onunla kodlanır. Bugünkü sürümün onayı yalnız DL-2 ve DL-3'ün kodunu açar. Yeni sürüm çıktığında henüz birleşmemiş dilim (DL-2 dahil) yeni sürümün onay satırına bağlanır; eski satır yalnız o güne kadar birleşenler için geçerlidir (tur 5 F-27). Beklenen sekiz eylem (bugünkü paket metinlerinden; adlar kodda kesinleşir): FU08 — iş kalemi izdüşümü ve dağıtımı, hafta gönderme, hafta geri çekme, hafta onayları, onay politikası okuması; MOD-0162-FU06 — `KnowledgeContentFilesController`'ın iki eylemi. Yeni kök türler onların yanıt türleridir. |
 | `PlannedVisitModels.cs` | FU09 `PlannedVisitListItemDto`'nun SONUNA `WorkStatus` / `ReportDeadline` ekler; FU10 ortadaki `CampaignId` satırını siler — ayrı parçalar, metin birleşmesi temiz beklenir. FU10 dalı FU09'lu main'i alır, sonra siler. |
 | `ListPlannedVisitsHandler.cs` | FU09 sayfa sonrasını (toplu okuma, türetme) değiştirir; FU10 yalnız kampanya süzgeci bloğunu siler. |
@@ -1016,7 +1016,7 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
 
 ## 19. Implementation Notes / Decisions
 
-- **Kilitli sahip kararları (Beste; K-FU10-1…10 2026-12-08, K-FU10-11…13 2026-12-25, K-FU10-14 ve K-FU10-16…K-FU10-19 2026-12-26; karar kaydı `docs/records/decisions/2026-12/mod0155-fu10-owner-decisions-01.md`):**
+- **Kilitli sahip kararları (Beste; K-FU10-1…10 2026-12-08, K-FU10-11…13 2026-12-25, K-FU10-14 ve K-FU10-16…K-FU10-19 2026-12-26, K-FU10-20 2026-12-28; karar kaydı `docs/records/decisions/2026-12/mod0155-fu10-owner-decisions-01.md`):**
 
   | Kimlik | Karar (özet) | Pakette |
   |---|---|---|
@@ -1038,6 +1038,7 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
   | K-FU10-17 | DL-3 FU09'u beklemeden birleşir ve canlıya çıkar | §18 |
   | K-FU10-18 | temsilci şimdilik bütün ülkelerin dönemlerini görür; daraltma ayrı iş | §3.5, §20, AC-27 |
   | K-FU10-19 | Ziyaret Planlama'nın ülke alanı kalkar (yönetici dahil); seçenek "ad (kod)" | §3.5, §11, AC-30 |
+  | K-FU10-20 | onay / tercih kartı, okuma yetkisi olmayan kullanıcıda hiç çizilmez; ayrı iş, FU10'u bekletmez | §18, §20 |
 
 - **CT uygulaması (sahip kararı değil):** K-FU10-15 (2026-12-26) — temsilci plan dönemlerini mevcut `crm.visit-plan.read` ile dar
   bir uçtan okur; mevcut dönem uçlarının anahtarı değişmez; kampanya, segment ve politika uçları açılmaz (§3.5, DL-3, AC-26…AC-31).
@@ -1090,7 +1091,7 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
 
   | Bulgu | Önem | Kapanış | Pakette |
   |---|---|---|---|
-  | F-15 | ORTA | iki eksik satır eklendi; kartın geleceği K-FU10-20 (açık, yalnız anahtarın kalkmasını bekletir) | §3.5, §18, §20 |
+  | F-15 | ORTA | iki eksik satır eklendi; kartın geleceği K-FU10-20 (o gün açıktı, 2026-12-28'de kapandı; yalnız anahtarın kalkmasını bekletir) | §3.5, §18, §20 |
   | F-16 | ORTA | DL-1 kod kapısı: sayım üç paket main'e girince yenilenir, yeni sürüm ve yeni onayla | §18, Handoff |
   | F-17 | DÜŞÜK | AC-11'deki sayı 40 | AC-11 |
   | F-18 | DÜŞÜK | Handoff K-FU10-17'ye göre | Handoff |
@@ -1108,6 +1109,15 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
   | F-25 | DÜŞÜK | FIX-k'nin iki test dosyası koşullu olarak listede | §5 |
   | F-26 | DÜŞÜK | FU08 ile olası ortak dosyalar yazıldı | §18 |
   | F-27 | DÜŞÜK | DL-1 kod kapısı ve birleşme sırası dilim satırlarında, onay geçişi yazıldı | Teslim dilimleri, §18 |
+
+- **İnceleme tur 6 (`docs/records/reviews/MOD-0155-FU10/2026-12-28-e5518c94.md`, sürüm e5518c94, KOŞULLU) — bulgu → kapanış:**
+
+  | Bulgu | Önem | Kapanış | Yer |
+  |---|---|---|---|
+  | F-28 | DÜŞÜK | kartın bakacağı anahtar yazıldı: CRM ucunun kabul ettiği | §20 |
+  | F-29 | DÜŞÜK | K-FU10-20 kilitli kararlar tablosuna ve karar kaydının başına eklendi | §19, karar kaydı |
+  | F-30 | DÜŞÜK | saklı yolculuk işi kimliği ve durumuyla yazıldı (WP-VW-W4-FIX-j) | §20 |
+  | F-31 | DÜŞÜK | FU08 ortak dosya listesi düzeltildi | §18 |
 
 - **Paketin doldurduğu boşluklar (paket yorumu, sahip kararı değil — inceleme bunları denetlemeli):**
   - `?campaignId=` için yok sayma (400 değil) — §4.2 gerekçesi; sahip "önerin gibi" dedi, öneri bu yöndeydi.
@@ -1159,6 +1169,9 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
   açılır. Bugün anahtar rol belgesinde "temsilciye verilmeyecek" satırında (PR #521, 76cb075b0).
 - **Ayrı iş — onay / tercih kartının gizlenmesi (K-FU10-20; sahip kararı, 2026-12-28).** Sahip: Beste. Kart, onay ve tercih okuma yetkisi
   olmayan kullanıcıda Müşteri ve Kişi ayrıntısında hiç çizilmez; "yetkiniz yok" uyarısı da çıkmaz. Yetkisi olan için değişmez.
+  Koşul, CRM okuma uçlarının o gün gerçekten kabul ettiği anahtardır (bugün `crm.territory.read`; `ConsentsController.cs:49`,
+  `PreferencesController.cs:35`). `crm.consent.read` tek başına kartı çizdirmez: Web'in bugünkü kalıbı onu da kabul eder, CRM etmez.
+  Uçların anahtarı değişirse koşul aynı sürümde değişir.
   `crm.territory.read` temsilciden kalkmadan önce canlıda olur.
 - **MOD-0162 takip FU — Knowledge içerik okumasında köken alanları (K-FU10-9).** Kimlik henüz yok; `verify_module_id`
   ön kontrolüyle (MOD-0162 altında FU) açılacak — burada kimlik yazılmaz. Kural: `GET api/crm/knowledge/contents` ve
@@ -1206,7 +1219,7 @@ VisitEvidenceSettingsController | kod içi kapı temsilcinin taşımadığı ana
     `play` nötr bir değerle değişir ve Web'in kilit koşulu aynı sürümde o değere geçer, yoksa önerilen ürünlerin kilidi açılır.
 - **İçerik yolculuğu seçimi `crm.territory.read` istiyor (§3.5, 4. ve 5. satır).** Anahtar temsilci rolünden kalkmadan önce iki
   sorun ele alınır: (a) Planlı Ziyaret formu yolculuk listesini okuyamazsa saklı yolculuğu ve aşamayı kayıtta siler — en küçük
-  çözüm, listeyi okuyamayan formun saklı değeri korumasıdır; ayrı düzeltme paketi yazılıyor; (b) temsilciye
+  çözüm, listeyi okuyamayan formun saklı değeri korumasıdır; WP-VW-W4-FIX-j (Beste onayı 2026-12-27), ana dala ve canlıya girmesi bekleniyor; (b) temsilciye
   `crm.knowledge.content-engagement-journey.read` verilmez (Beste, 2026-12-26); sonucu olarak temsilci bu formda yolculuk
   seçemez, saklı olan korunur. Sahip: Beste. FU10 bu iki ucu açmaz ve formu değiştirmez.
 
@@ -1304,7 +1317,7 @@ kayda yazılmıyor ve FU10 kayda alan eklemez.
 - **Sıradaki adım:** CT-APR-02 bağımsız inceleme (yazandan ayrı oturum) → CT-APR-01 onay satırı → `ready-for-dev` sahip
   kararı.
 - **Beste'ye:** K-FU10-1…K-FU10-14 ve K-FU10-16…K-FU10-20 kapalı. K-FU10-15 (DL-3'ün biçimi) CT uygulamasıdır; paket onayıyla kesinleşir. Anahtar rolden kalkmadan önce saklı yolculuk düzeltmesi (FIX-j) ve kartın gizlenmesi (K-FU10-20) canlıda olur (§18, §20). §19'daki "paketin doldurduğu boşluklar" yeniden incelemede denetlenir; itiraz bulgu olarak sahip kararına gelir.
-- **İnceleme:** tur 1 (a0666289), tur 2 (5020aa12), tur 3 (4ad3996c), tur 4 (307540ab) ve tur 5 (0704ad6b) KOŞULLU; bulguların kapanışı §19 tablolarında; bu sürüm yeniden inceleme
+- **İnceleme:** tur 1 (a0666289), tur 2 (5020aa12), tur 3 (4ad3996c), tur 4 (307540ab), tur 5 (0704ad6b) ve tur 6 (e5518c94) KOŞULLU; bulguların kapanışı §19 tablolarında; bu sürüm yeniden inceleme
   ister.
 - **CT'ye:** MOD-0162 takip paketinin kimliği `verify_module_id` ile (K-FU10-9); backlog satırı §20'deki metin, sahip ve
   tarihle ana dala giden ayrı belge PR'ında (tur 3 F-12); mobil ekibe giden birikmiş notun özet tablosunda 3. satıra (d) ve (e)

@@ -1,12 +1,12 @@
 ---
-status: kayıt — sahip kararları alındı (Beste, 2026-12-08, 2026-12-25 ve 2026-12-26); K-FU10-15 CT uygulamasıdır, sahip kararı değildir; bu belge yeni karar vermez, alınmış kararları kayda geçirir
+status: kayıt — sahip kararları alındı (Beste, 2026-12-08, 2026-12-25, 2026-12-26 ve 2026-12-28); K-FU10-15 CT uygulamasıdır, sahip kararı değildir; bu belge yeni karar vermez, alınmış kararları kayda geçirir
 decided: 2026-12-08 (K-FU10-1…10), 2026-12-25 (K-FU10-11…13), 2026-12-26 (K-FU10-14, K-FU10-16, K-FU10-17, K-FU10-18, K-FU10-19), 2026-12-28 (K-FU10-20)
 module: MOD-0155
 work_packages: MOD-0155-FU10 (Rep Visit Provenance Gate — temsilci kampanya / oyun kökenini görmez) — taslak paket
 decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur), K-FU10-9…K-FU10-10 (kapalı, üçüncü tur) — 2026-12-08; K-FU10-11…K-FU10-13 (kapalı, dördüncü tur) — 2026-12-25; K-FU10-14 ve K-FU10-16 (kapalı, beşinci tur), K-FU10-17…K-FU10-19 (kapalı, altıncı tur) — 2026-12-26; K-FU10-20 (kapalı, yedinci tur) — 2026-12-28; K-FU10-15 (CT uygulaması, sahip kararı değil) — 2026-12-26
 ---
 
-# MOD-0155-FU10 — sahip kararları (2026-12-08, 2026-12-25, 2026-12-26)
+# MOD-0155-FU10 — sahip kararları (2026-12-08, 2026-12-25, 2026-12-26, 2026-12-28)
 
 > **Karar sahibi:** commercial-suite sahibi (Beste, K2). Sahip kararı koordinatör (CT) üzerinden iletildi: "hepsi önerin
 > gibi" (2026-12-08).
