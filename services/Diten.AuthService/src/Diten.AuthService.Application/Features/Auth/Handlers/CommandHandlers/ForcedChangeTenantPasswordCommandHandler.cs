@@ -4,6 +4,7 @@ using Diten.AuthService.Application.Features.Auth.Services;
 using Diten.AuthService.Application.Common.Services;
 using Diten.AuthService.Application.DTOs;
 using Diten.AuthService.Application.Features.Auth.Commands;
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Domain.Entities;
 using MediatR;
 using Microsoft.Extensions.Logging;
@@ -33,6 +34,9 @@ public sealed class ForcedChangeTenantPasswordCommandHandler
     private readonly ITenantLoginSettingsClient _tenantLoginSettingsClient;
     private readonly ITenantAdminActivationClient _tenantAdminActivationClient;
     private readonly IAuthAuditService _authAuditService;
+    private readonly ITokenRevocationRepository _tokenRevocations;
+    private readonly ISessionRevocationProbe _probe;
+    private readonly TimeProvider _clock;
     private readonly ILogger<ForcedChangeTenantPasswordCommandHandler> _logger;
 
     // MOD-0022 E1 — revokes KS-3 e-signature windows; optional so direct constructions stay valid (DI always supplies it).
@@ -53,8 +57,14 @@ public sealed class ForcedChangeTenantPasswordCommandHandler
         ITenantAdminActivationClient tenantAdminActivationClient,
         IAuthAuditService authAuditService,
         ILogger<ForcedChangeTenantPasswordCommandHandler> logger,
+        ITokenRevocationRepository tokenRevocations,
+        ISessionRevocationProbe probe,
+        TimeProvider clock,
         IESignReauthTicketService? eSignTickets = null)
     {
+        _tokenRevocations = tokenRevocations;
+        _probe = probe;
+        _clock = clock;
         _eSignTickets = eSignTickets;
         _userRepository = userRepository;
         _userRoleRepository = userRoleRepository;
@@ -74,6 +84,8 @@ public sealed class ForcedChangeTenantPasswordCommandHandler
 
     public async Task<Response<AuthResponse>> Handle(ForcedChangeTenantPasswordCommand request, CancellationToken ct)
     {
+        // MOD-0360-FU02 DL-1 — the guard compares revocation records with the moment this change began (AC-34).
+        var startedAtUtc = _clock.GetUtcNow().UtcDateTime;
         var user = await _userRepository.GetByIdAndTenantAsync(request.UserId, request.TenantId, ct);
 
         // BL-521 FIX6 item 13 (A') — this door mints a tenant token and a refresh row, so it refuses a platform account like the
@@ -93,6 +105,8 @@ public sealed class ForcedChangeTenantPasswordCommandHandler
         {
             return Response<AuthResponse>.Fail("Current password is incorrect.", [new ResponseError(AuthRefusalCodes.CurrentPasswordIncorrect)], 401);
         }
+
+        await _probe.ReachedAsync(SessionRevocationProbePoint.IssuerAfterAccountRead, request.TenantId, user.Id, ct);
 
         // Enforce the tenant password policy (throws ValidationException → 400 via the pipeline, like the platform flow).
         await _passwordPolicyService.ValidateTenantPasswordAsync(request.TenantId, user.Id, request.NewPassword, "tenant_forced_change", ct);
@@ -122,11 +136,15 @@ public sealed class ForcedChangeTenantPasswordCommandHandler
             _logger.LogWarning(ex, "Tenant admin activation callback failed (non-blocking). UserId={UserId} TenantId={TenantId}", user.Id, request.TenantId);
         }
 
-        var authResponse = await BuildAuthResponseAsync(user, request, ct);
-        return Response<AuthResponse>.Success(authResponse);
+        var authResponse = await BuildAuthResponseAsync(user, request, startedAtUtc, ct);
+        return authResponse is null
+            ? LoginCommandHandler.SessionEnded()
+            : Response<AuthResponse>.Success(authResponse);
     }
 
-    private async Task<AuthResponse> BuildAuthResponseAsync(User user, ForcedChangeTenantPasswordCommand request, CancellationToken ct)
+    // MOD-0360-FU02 DL-1 (AC-34) — null when the issued-session guard refused the session just written: the account was
+    // switched off or deleted, its password changed again, or a revocation record was written since this change began.
+    private async Task<AuthResponse?> BuildAuthResponseAsync(User user, ForcedChangeTenantPasswordCommand request, DateTime startedAtUtc, CancellationToken ct)
     {
         var settings = await _tenantLoginSettingsClient.GetAsync(request.TenantId, ct);
 
@@ -148,7 +166,10 @@ public sealed class ForcedChangeTenantPasswordCommandHandler
             ct);
 
         // MustChangePassword is now cleared, so the re-issued token carries pwd_change_required=false.
-        var accessToken = _tokenService.GenerateAccessToken(user, roles, permissions, settings.SessionTimeoutMinutes);
+        // MOD-0360-FU02 DL-1 (AC-3) — the access token names its session (sid) and the second it was issued in (iat).
+        var sessionId = Guid.NewGuid();
+        var accessToken = _tokenService.GenerateTenantSessionAccessToken(
+            user, roles, permissions, settings.SessionTimeoutMinutes, sessionId, _clock.GetUtcNow());
         var refreshTokenStr = _tokenService.GenerateRefreshToken();
         var refreshTokenHash = _refreshTokenHasher.Hash(refreshTokenStr);
         var refreshExpiresAt = DateTime.UtcNow.AddDays(request.RememberMe ? 30 : settings.RefreshTokenLifetimeDays);
@@ -160,10 +181,26 @@ public sealed class ForcedChangeTenantPasswordCommandHandler
             request.RequestIp,
             request.TenantId,
             TenantActorType,
-            request.UserAgent);
+            request.UserAgent,
+            sessionId);
         // BL-529 FIX3 — the session is bound to the password it was opened with (SessionPasswordBinding).
         SessionPasswordBinding.Bind(refreshToken, _refreshTokenHasher, user);
         await _refreshTokenRepository.CreateAsync(refreshToken, ct);
+
+        // MOD-0360-FU02 DL-1 (pack §5) — this door now runs the issued-session guard like the other tenant issuers: the
+        // account read at the start may have been switched off, deleted or revoked while the change ran.
+        await _probe.ReachedAsync(SessionRevocationProbePoint.IssuerBeforeGuard, request.TenantId, user.Id, ct);
+        var verdict = await IssuedSessionGuard.StillValidAsync(
+            _userRepository,
+            _refreshTokenRepository,
+            _tokenRevocations,
+            new TenantSessionIssue(user.Id, request.TenantId, sessionId, user.PasswordHash, refreshTokenStr, startedAtUtc),
+            ct);
+        if (verdict != IssuedSessionVerdict.Valid)
+        {
+            _logger.LogWarning("Forced password change refused its new session: {Verdict}. UserId={UserId}", verdict, user.Id);
+            return null;
+        }
 
         return new AuthResponse(
             accessToken,

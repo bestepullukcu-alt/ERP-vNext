@@ -386,6 +386,67 @@ public sealed class ServiceIdentityTokenMongoTests(DisposableAuthMongoReplicaSet
         }
     }
 
+    // MOD-0033-FU05 DL-1 AC-5: tenant A / tenant B isolation for svc-platform through the real grant repository on the
+    // owned mongod. Platform serves every tenant, so the persisted (tenant, identity, audience) row is the only thing
+    // that keeps a tenant without a grant closed. A wrong-purpose row opens none of Platform's own audiences.
+    [OwnedMongoFact]
+    public async Task Platform_client_grants_keep_tenants_apart_for_the_mdm_reference_audience()
+    {
+        const string audience = "TRUSTED_MDM_REFERENCE_CONSUMER";
+        const string workflow = "TRUSTED_WORKFLOW_CONSUMER";
+        var settings = MongoClientSettings.FromConnectionString(ownedMongo.ConnectionString);
+        settings.ServerSelectionTimeout = TimeSpan.FromSeconds(5);
+        var client = new MongoClient(settings);
+        await client.GetDatabase("admin").RunCommandAsync<BsonDocument>(new BsonDocument("ping", 1));
+        var database = client.GetDatabase(DatabaseName);
+        await MongoDbIndexConfigurations.EnsureServiceIdentityIndexesAsync(database);
+        var identities = database.GetCollection<ServiceClientIdentity>("serviceClientIdentities");
+        var grants = database.GetCollection<ServiceClientTenantGrant>("serviceClientTenantGrants");
+        var tenantA = Guid.NewGuid();
+        var tenantB = Guid.NewGuid();
+        var disabledTenant = Guid.NewGuid();
+        var verifier = new ServiceClientCredentialVerifier();
+        var platform = new ServiceClientIdentity
+        {
+            ClientCode = "svc-platform-" + Guid.NewGuid().ToString("N"),
+            ServiceName = "Diten.Platform",
+            AllowedAudience = audience,
+            ActiveCredentialHash = verifier.Hash("platform-secret"),
+            ActiveCredentialVersion = "v1"
+        };
+
+        try
+        {
+            await identities.InsertOneAsync(platform);
+            await grants.InsertManyAsync([
+                new ServiceClientTenantGrant { TenantId = tenantA, ServiceClientIdentityId = platform.Id, Audience = audience, IsEnabled = true },
+                new ServiceClientTenantGrant { TenantId = disabledTenant, ServiceClientIdentityId = platform.Id, Audience = audience, IsEnabled = false },
+                new ServiceClientTenantGrant { TenantId = tenantA, ServiceClientIdentityId = platform.Id, Audience = workflow, IsEnabled = true }
+            ]);
+
+            var grantRepository = new ServiceClientTenantGrantRepository(database);
+            Assert.True(await grantRepository.HasEnabledGrantAsync(tenantA, platform.Id, audience, CancellationToken.None));
+            Assert.False(await grantRepository.HasEnabledGrantAsync(tenantB, platform.Id, audience, CancellationToken.None));
+
+            var handler = new IssueServiceIdentityTokenHandler(
+                new ServiceClientIdentityRepository(database), grantRepository, verifier, new StubIssuer(), new NoAudit(), TimeProvider.System);
+            Task<Diten.AuthService.Application.Common.Response<ServiceIdentityTokenResponse>> Ask(Guid tenant, string requested) =>
+                handler.Handle(new IssueServiceIdentityTokenCommand(platform.ClientCode, "platform-secret", tenant, requested), CancellationToken.None);
+
+            Assert.True((await Ask(tenantA, audience)).IsSuccessful);
+            foreach (var refused in new[] { await Ask(tenantB, audience), await Ask(disabledTenant, audience), await Ask(tenantA, workflow) })
+            {
+                Assert.Equal(403, refused.StatusCode);
+                Assert.Null(refused.Data);
+            }
+        }
+        finally
+        {
+            await identities.DeleteManyAsync(x => x.ClientCode == platform.ClientCode);
+            await grants.DeleteManyAsync(x => x.ServiceClientIdentityId == platform.Id);
+        }
+    }
+
     private sealed class StubIssuer : IServiceIdentityTokenIssuer
     {
         public ServiceIdentityTokenIssue Issue(Guid clientId, string serviceName, Guid tenantId, string audience) =>

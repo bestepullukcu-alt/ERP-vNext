@@ -20,7 +20,7 @@ public sealed class PharmacyReportIndex
         "Outcome", "OutcomeDone", "OutcomeHint", "ActualTimes", "ServerTime", "Minutes", "VisitKind", "Kind_in_person",
         "Kind_remote", "MetRole", "GeneralNote", "OptionsUnavailable",
         // stock and shelf
-        "StockTitle", "NearExpiry", "ReturnIssue", "RemoveRow", "NoSkus", "GskuSearch", "GskusNoPermission", "ShelfTitle",
+        "StockTitle", "StockQuantity", "NearExpiry", "ReturnIssue", "RemoveRow", "NoSkus", "GskuSearch", "GskusNoPermission", "ShelfTitle",
         "MaterialStand", "ShelfPhoto", "PhotoTake", "PhotoReplace", "PhotoHint", "PhotoSaved",
         // order and sales
         "OrderTitle", "NoOrder", "CreateOrder", "Soon", "OrderSoonHint", "SalesTitle", "SalesHint", "BoxesPerMonth",
@@ -31,13 +31,13 @@ public sealed class PharmacyReportIndex
         // safety
         "AeQuestion", "AeWarning", "AeNote", "AnswerYes", "AnswerNo",
         // summary
-        "SumStock", "SumSales", "SumCompetitors", "SumAeYes", "SumAeNo", "SumAeOpen",
+        "SumStock", "SumStockQuantity", "SumSales", "SumCompetitors", "SumAeYes", "SumAeNo", "SumAeOpen",
         "Miss_visitKindCode", "Miss_adverseEvent", "Miss_adverseEventNote", "Miss_metRoleCode", "Miss_stock_levelCode",
         "Miss_sales_trendCode", "Miss_competitors", "Miss_generic",
         // the actions
         "SubmitButton", "SendFix", "DraftSaved", "Submitted", "SubmittedWithWarnings", "Amended", "WindowClosed",
         // the field checks
-        "ErrStockLevel", "ErrTrend", "ErrCompetitors", "ErrAe", "ErrAeNote", "ErrProposalName", "ErrProposalCompany",
+        "ErrStockLevel", "ErrStockQuantity", "ErrTrend", "ErrCompetitors", "ErrAe", "ErrAeNote", "ErrProposalName", "ErrProposalCompany",
         "ErrTooLong", "ErrBoxes", "ErrReason", "ErrReasonLong",
         // the refusals
         "Err_report_incomplete", "Err_report_code_invalid", "Err_report_v2_invalid", "Err_reference_data_unavailable",
