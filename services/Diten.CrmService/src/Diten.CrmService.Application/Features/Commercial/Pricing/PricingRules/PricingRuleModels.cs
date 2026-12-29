@@ -1,4 +1,5 @@
 using Diten.CrmService.Application.Features.Approvals;
+using Diten.CrmService.Application.Features.Commercial.Pricing.Contracts;
 using Diten.CrmService.Application.Features.Commercial.Pricing.Evaluation;
 using Diten.CrmService.Domain.Entities.Commercial;
 
@@ -54,6 +55,24 @@ public sealed record PricingTrialLineInput(Guid? SkuId, int? Quantity, PricingMf
 public sealed record PricingTrialInput(
     Guid? LegalEntityId, string? CountryCode, DateOnly? AsOf, string? Tier, string? PharmacySegmentCode, IReadOnlyList<PricingTrialLineInput>? Lines,
     string? DestinationCountryCode = null, Guid? DistributorAccountId = null);
+
+/// <summary>MOD-0156-FU03 §4.2, §4.3 — whether the trial was given a criterion. <see cref="Required"/> (distributor only): it was not,
+/// and a distributor's rule could apply — an order always has a distributor, so its result may differ.</summary>
+public static class PricingTrialStates
+{
+    public const string Selected = "selected";
+    public const string NotSelected = "not-selected";
+    public const string Required = "required";
+}
+
+/// <summary>The evaluation of a trial, member by member, and the two states beside it.</summary>
+public sealed record PricingTrialDto(
+    string Mode, string? Currency, PriceListRef? PriceList, string Outcome, IReadOnlyList<EvaluatedLine> Lines, EvaluationTotals? Totals,
+    string RuleSetFingerprint, string DestinationState, string DistributorState)
+{
+    public static PricingTrialDto Of(EvaluationResult r, string destinationState, string distributorState)
+        => new(r.Mode, r.Currency, r.PriceList, r.Outcome, r.Lines, r.Totals, r.RuleSetFingerprint, destinationState, distributorState);
+}
 
 public static class PricingRuleMapping
 {

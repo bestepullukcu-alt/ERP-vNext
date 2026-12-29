@@ -488,7 +488,7 @@
     <value>يرسل إعداد المستأجر كل طلب إلى المدير.</value>
   </data>
   <data name="Need_soft" xml:space="preserve">
-    <value>يتجاوز أحد البنود حدًا مرنًا.</value>
+    <value>يتجاوز أحد البنود حدًا مرنًا أو تنقصه معلومات.</value>
   </data>
   <data name="Approver_line" xml:space="preserve">
     <value>المعتمِد: {0}</value>
@@ -707,7 +707,7 @@
     <value>إعداد المستأجر: كل طلب مسبق يذهب إلى المدير.</value>
   </data>
   <data name="Why_me_soft" xml:space="preserve">
-    <value>يتجاوز أحد البنود حدًا مرنًا:</value>
+    <value>يتجاوز أحد البنود حدًا مرنًا أو تنقصه معلومات:</value>
   </data>
   <data name="YouAreReportsTo" xml:space="preserve">
     <value>أنت في منصب المدير المباشر لـ {0} ({1}).</value>

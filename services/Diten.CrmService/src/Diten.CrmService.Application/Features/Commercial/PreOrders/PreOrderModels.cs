@@ -54,7 +54,7 @@ public sealed record PreOrderDto(
     PreOrderEvaluationSnapshot? Evaluation, PreOrderApprovalRequirement? ApprovalRequirement, PreOrderSignature? Signature,
     PreOrderApproval? Approval, PreOrderTransmission? Transmission, PreOrderCancellation? Cancellation, PreOrderDepotResponse? DepotResponse,
     Guid? CopiedFromPreOrderId, int SubmissionNo, IReadOnlyList<PreOrderEvent> Events, string? CreatedBy, DateTimeOffset CreatedAt,
-    DateTimeOffset? UpdatedAt, int Version, PreOrderAbilities Can, PreOrderDistributor? Distributor = null);
+    DateTimeOffset? UpdatedAt, int Version, PreOrderAbilities Can, PreOrderDistributor? Distributor = null, string? DestinationCountryCode = null);
 
 public sealed record PreOrderRowDto(
     Guid Id, string Code, DateTimeOffset CreatedAt, string Status, Guid PharmacyAccountId, string PharmacyName, string? PharmacyCityRef,
@@ -224,7 +224,7 @@ public static class PreOrderMapping
         => new(o.Id, o.Code, o.Status, o.Fulfilment, o.PriceMode, o.Seller, o.CountryCode, o.LocalCurrencyCode, o.Currency, o.Pharmacy, o.Depot,
             o.Rep, o.VisitId, o.RequestedDeliveryDate, o.Note, o.Lines, PreOrderTotalsReading.Of(o), o.Fx, o.Price, o.Evaluation, o.ApprovalRequirement, o.Signature,
             o.Approval, o.Transmission, o.Cancellation, o.DepotResponse, o.CopiedFromPreOrderId, o.SubmissionNo, o.Events, o.CreatedBy,
-            o.CreatedAt, o.UpdatedAt, o.Version, can, o.Distributor);
+            o.CreatedAt, o.UpdatedAt, o.Version, can, o.Distributor, o.DestinationCountryCode);
 
     public static PreOrderRowDto ToRow(PreOrder o, Guid? caller)
         => new(o.Id, o.Code, o.CreatedAt, o.Status, o.Pharmacy.AccountId, o.Pharmacy.Name, o.Pharmacy.CityRef, o.Depot?.AccountId, o.Depot?.Name,

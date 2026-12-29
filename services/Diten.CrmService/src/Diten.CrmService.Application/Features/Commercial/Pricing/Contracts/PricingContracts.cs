@@ -59,9 +59,12 @@ public sealed record EvaluationLine(int LineNo, Guid SkuId, int Quantity, MfInpu
 /// <param name="CountryCode">The country of the price list (our company's), never the destination.</param>
 /// <param name="DestinationCountryCode">MOD-0156-FU03 — the country the goods go to; null = only rules without a country apply.</param>
 /// <param name="DistributorAccountId">MOD-0156-FU03 — the selling distributor (not the depot); null = only rules without one apply.</param>
+/// <param name="DestinationUnknown">MOD-0156-FU03 §4.3 — the pharmacy was read and its country is blank or not recognized. Never set
+/// because a country is merely missing from the request (a preview without a pharmacy, a trial without a country).</param>
 public sealed record EvaluationRequest(
     Guid TenantId, Guid LegalEntityId, string CountryCode, DateOnly AsOf, string Tier, string? PharmacySegmentCode,
-    IReadOnlyList<EvaluationLine> Lines, string? DestinationCountryCode = null, Guid? DistributorAccountId = null);
+    IReadOnlyList<EvaluationLine> Lines, string? DestinationCountryCode = null, Guid? DistributorAccountId = null,
+    bool DestinationUnknown = false);
 
 /// <summary>A reason CODE with its parameters (§4.6.3) — never a sentence: the client words it in seven languages.</summary>
 public sealed record PricingFinding(string Code, string Severity, IReadOnlyDictionary<string, object?> Params);
