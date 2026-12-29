@@ -1377,6 +1377,15 @@ describe("hiring form: what is said, and where", () => {
     expect(control("mobilePhone").classList.contains("phone-mask")).toBe(true);
   });
 
+  it("keeps the dots of a telephone number and saves it as written (AC-106)", async () => {
+    const server = service();
+    await mount(server, { draftId: ID });
+    await type("mobilePhone", "+1 555.123.4567");
+    expect(control("mobilePhone").value).toBe("+1 555.123.4567");
+    await click("#hcm-form-save");
+    expect(writes(server).map((request) => request.body.mobilePhone)).toEqual(["+1 555.123.4567"]);
+  });
+
   it("shows in an empty date box the order in which a date is written", async () => {
     await mount(service());
     for (const name of ["plannedStartDate", "dateOfBirth", "contractEndDate"]) {
