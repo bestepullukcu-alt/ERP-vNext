@@ -364,7 +364,7 @@
         if (box.classList.contains('d-none')) return;
         const region = find('#hcm-decision-result');
         const kind = ['alert-success', 'alert-info'].find((name) => box.classList.contains(name)) || 'alert-danger';
-        const line = element('div', `alert ${kind} mt-3 mb-0`);
+        const line = element('div', `alert ${kind} mb-4`);
         const words = element('span', '', box.querySelector('[data-message]').textContent);
         words.dataset.message = '';
         line.appendChild(words);

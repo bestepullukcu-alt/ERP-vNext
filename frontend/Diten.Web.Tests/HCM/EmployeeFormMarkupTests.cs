@@ -132,6 +132,40 @@ public sealed class EmployeeFormMarkupTests : IClassFixture<EmployeeMarkupApps>
         Assert.Equal(new[] { "person", "job", "contact" }, ReviewCards(page));
     }
 
+    /// <summary>The cards of the review are drawn as those of the request summary: icon, line under the title, two columns.</summary>
+    [Fact]
+    public async Task The_cards_of_the_review_have_their_icon_their_line_and_two_columns()
+    {
+        var page = await FormAsync(false);
+
+        var cards = Regex.Matches(page, "<section class=\"card backbone-preview-section[\\s\\S]*?</section>").Select(match => match.Value).ToArray();
+        var expected = new[] { ("bx-buildings", "SummaryPersonText"), ("bx-briefcase", "SummaryJobText"), ("bx-envelope", "SummaryContactText") };
+        Assert.Equal(expected.Length, cards.Length);
+        foreach (var (card, (icon, line)) in cards.Zip(expected))
+        {
+            Assert.Matches($"<h6 class=\"card-section-title mb-1\"><i class=\"bx {icon}\"", card);
+            Assert.Contains($"<div class=\"card-section-desc\">{line}</div>", card, StringComparison.Ordinal);
+            var fields = Regex.Matches(card, "data-preview-field=").Count;
+            Assert.Equal(fields, Regex.Matches(card, "<div class=\"col-12 col-md-6\">").Count);
+            Assert.Contains(">Fix</button>", card, StringComparison.Ordinal);
+        }
+    }
+
+    /// <summary>
+    /// Nothing stands above the first card of the review: the column holds a result box that is empty until a decision, so
+    /// the column has no gap of its own and each card keeps its distance below.
+    /// </summary>
+    [Fact]
+    public async Task The_review_starts_at_the_same_height_as_the_other_steps()
+    {
+        var page = await FormAsync(false);
+
+        Assert.Contains("<div id=\"hcm-review\">", page, StringComparison.Ordinal);
+        Assert.Contains("<section class=\"card mb-4 d-none\" data-review=\"candidates\">", page, StringComparison.Ordinal);
+        Assert.Contains("<div class=\"card mb-4 d-none\" data-review=\"status\">", page, StringComparison.Ordinal);
+        Assert.Contains("<div id=\"hcm-decision-result\" role=\"status\" aria-live=\"polite\"></div>", page, StringComparison.Ordinal);
+    }
+
     /// <summary>Only the setting of the server decides: nothing sent with the request turns the fields on.</summary>
     [Fact]
     public async Task The_request_cannot_turn_them_on()

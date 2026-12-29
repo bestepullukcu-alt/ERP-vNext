@@ -369,8 +369,8 @@
                         <div id="hcm-step-review" class="content" role="tabpanel" aria-labelledby="hcm-step-review-trigger" data-required-section="review">
                             <section>
                                 <h5 class="card-section-title visually-hidden">StepReview</h5>
-<div id="hcm-review" class="d-flex flex-column gap-4">
-    <section class="card d-none" data-review="candidates">
+<div id="hcm-review">
+    <section class="card mb-4 d-none" data-review="candidates">
         <div class="card-body p-4">
             <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
                 <div>
@@ -385,7 +385,7 @@
         </div>
     </section>
     <div id="hcm-decision-result" role="status" aria-live="polite"></div>
-    <div class="card d-none" data-review="status">
+    <div class="card mb-4 d-none" data-review="status">
         <div class="card-body p-4">
             <div class="alert d-none" id="hcm-check-result" role="status" aria-live="polite"></div>
             <div class="alert alert-warning d-none" data-review="decision">DecisionAwaited</div>
@@ -414,12 +414,13 @@
         <div class="card-body p-4">
             <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
                 <div>
-                    <h6 class="card-section-title mb-0">StepIdentity</h6>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-buildings" aria-hidden="true"></i>StepIdentity</h6>
+                        <div class="card-section-desc">SummaryPersonText</div>
                 </div>
                         <button type="button" class="btn btn-sm btn-label-primary" id="hcm-review-fix-person">Fix</button>
             </div>
             <div class="row g-3">
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-legalEntityId">
     <i class="bx bx-buildings" aria-hidden="true"></i>
     <div>
@@ -428,7 +429,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-plannedStartDate">
     <i class="bx bx-calendar" aria-hidden="true"></i>
     <div>
@@ -437,7 +438,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-workerType">
     <i class="bx bx-id-card" aria-hidden="true"></i>
     <div>
@@ -446,7 +447,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-legalFirstName">
     <i class="bx bx-user" aria-hidden="true"></i>
     <div>
@@ -455,7 +456,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-legalMiddleName">
     <i class="bx bx-user" aria-hidden="true"></i>
     <div>
@@ -464,7 +465,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-legalLastName">
     <i class="bx bx-user" aria-hidden="true"></i>
     <div>
@@ -473,7 +474,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-dateOfBirth">
     <i class="bx bx-cake" aria-hidden="true"></i>
     <div>
@@ -482,7 +483,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-workEmail">
     <i class="bx bx-envelope" aria-hidden="true"></i>
     <div>
@@ -498,12 +499,13 @@
         <div class="card-body p-4">
             <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
                 <div>
-                    <h6 class="card-section-title mb-0">StepPlacement</h6>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-briefcase" aria-hidden="true"></i>StepPlacement</h6>
+                        <div class="card-section-desc">SummaryJobText</div>
                 </div>
                         <button type="button" class="btn btn-sm btn-label-primary" id="hcm-review-fix-job">Fix</button>
             </div>
             <div class="row g-3">
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-organizationUnitId">
     <i class="bx bx-sitemap" aria-hidden="true"></i>
     <div>
@@ -512,7 +514,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-positionId">
     <i class="bx bx-briefcase" aria-hidden="true"></i>
     <div>
@@ -521,7 +523,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-manager">
     <i class="bx bx-user-check" aria-hidden="true"></i>
     <div>
@@ -530,7 +532,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-contractType">
     <i class="bx bx-file" aria-hidden="true"></i>
     <div>
@@ -539,7 +541,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-contractEndDate">
     <i class="bx bx-calendar" aria-hidden="true"></i>
     <div>
@@ -548,7 +550,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-workMode">
     <i class="bx bx-time" aria-hidden="true"></i>
     <div>
@@ -557,7 +559,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-probationEndDate">
     <i class="bx bx-calendar" aria-hidden="true"></i>
     <div>
@@ -566,7 +568,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-firstHireDate">
     <i class="bx bx-calendar" aria-hidden="true"></i>
     <div>
@@ -582,12 +584,13 @@
         <div class="card-body p-4">
             <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
                 <div>
-                    <h6 class="card-section-title mb-0">StepContact</h6>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-envelope" aria-hidden="true"></i>StepContact</h6>
+                        <div class="card-section-desc">SummaryContactText</div>
                 </div>
                         <button type="button" class="btn btn-sm btn-label-primary" id="hcm-review-fix-contact">Fix</button>
             </div>
             <div class="row g-3">
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-personalEmail">
     <i class="bx bx-envelope" aria-hidden="true"></i>
     <div>
@@ -596,7 +599,7 @@
     </div>
 </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-md-6">
                         <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-mobilePhone">
     <i class="bx bx-phone" aria-hidden="true"></i>
     <div>

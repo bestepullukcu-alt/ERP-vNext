@@ -4,12 +4,17 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @model EmployeeFormViewModel
 @inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+@inject IHtmlLocalizer<EmployeeMasterDetail> SummaryText
 @{
     // One card for each step that has working fields. The script writes the values by these ids.
     var titles = EmployeeFormSteps.For(Model.ShowPendingFields).ToDictionary(step => step.Key, step => step.TitleKey);
-    PreviewCardViewModel Card(string step, params (string Name, string Icon, string Label)[] fields) => new()
+    // The icon and the line under the title are those of the same cards on the request summary.
+    PreviewCardViewModel Card(string step, string icon, string description, params (string Name, string Icon, string Label)[] fields) => new()
     {
         Title = Localizer[titles[step]].Value,
+        Icon = icon,
+        Description = SummaryText[description].Value,
+        Columns = 2,
         Corner = new PreviewCardCorner { Id = "hcm-review-fix-" + step, Text = Localizer["Fix"].Value, IsButton = true, Tone = PreviewCardTone.Primary },
         Fields = fields.Select(field => new PreviewFieldViewModel
         {
@@ -21,23 +26,23 @@
     };
     var cards = new[]
     {
-        Card(EmployeeFormSteps.Person,
+        Card(EmployeeFormSteps.Person, "bx-buildings", "SummaryPersonText",
             ("legalEntityId", "bx-buildings", "LegalEntity"), ("plannedStartDate", "bx-calendar", "StartDate"), ("workerType", "bx-id-card", "WorkerType"),
             ("legalFirstName", "bx-user", "FirstName"), ("legalMiddleName", "bx-user", "MiddleName"), ("legalLastName", "bx-user", "LastName"),
             ("dateOfBirth", "bx-cake", "DateOfBirth"), ("workEmail", "bx-envelope", "WorkEmail")),
-        Card(EmployeeFormSteps.Job,
+        Card(EmployeeFormSteps.Job, "bx-briefcase", "SummaryJobText",
             ("organizationUnitId", "bx-sitemap", "OrganizationUnit"), ("positionId", "bx-briefcase", "Position"), ("manager", "bx-user-check", "Manager"),
             ("contractType", "bx-file", "ContractType"), ("contractEndDate", "bx-calendar", "ContractEndDate"), ("workMode", "bx-time", "WorkMode"),
             ("probationEndDate", "bx-calendar", "ProbationEndDate"), ("firstHireDate", "bx-calendar", "FirstHireDate")),
-        Card(EmployeeFormSteps.Contact,
+        Card(EmployeeFormSteps.Contact, "bx-envelope", "SummaryContactText",
             ("personalEmail", "bx-envelope", "PersonalEmail"), ("mobilePhone", "bx-phone", "MobilePhone"))
     };
 }
 
 @* What the check of the saved draft says. There is no send button here: sending a request is another delivery. *@
-<div id="hcm-review" class="d-flex flex-column gap-4">
+<div id="hcm-review">
     @* The question stands first, on a phone too. *@
-    <section class="card d-none" data-review="candidates">
+    <section class="card mb-4 d-none" data-review="candidates">
         <div class="card-body p-4">
             <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
                 <div>
@@ -54,7 +59,7 @@
     @* Always in the page, so that a screen reader hears what is put into it. *@
     <div id="hcm-decision-result" role="status" aria-live="polite"></div>
 
-    <div class="card d-none" data-review="status">
+    <div class="card mb-4 d-none" data-review="status">
         <div class="card-body p-4">
             <div class="alert d-none" id="hcm-check-result" role="status" aria-live="polite"></div>
             <div class="alert alert-warning d-none" data-review="decision">@Localizer["DecisionAwaited"]</div>
