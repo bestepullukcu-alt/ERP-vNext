@@ -36,6 +36,37 @@ public sealed class DraftEnteredValuesTests(HcmReplicaSetFixture mongo)
         Assert.True(stored.GetValue("LinkedPersonId", BsonNull.Value).IsBsonNull);
     }
 
+    /// <summary>
+    /// While the draft carries the record's name and date, someone found by the owner's own is no candidate. With the owner's
+    /// values they are one again, and the decision did not see them.
+    /// </summary>
+    [Fact]
+    public async Task Who_is_found_again_by_the_owners_name_is_asked_about()
+    {
+        await using var world = new RegistryWorld(mongo, "hcm_ent_again");
+        var former = await FormerAsync(world);
+        var (namesake, _) = await world.AddEmployeeAsync("E-2", "Ayşe", "Yılmaz", status: EmploymentStatuses.Cancelled, workEmail: "adas@example.test",
+            values: new EmployeeSensitiveValues(DateOnly.Parse(Entered, null), "adas.ozel@example.test", "+90 555 000 00 08"));
+        var desk = await OpenAsync(world, Entered);
+        Assert.Equal(new HashSet<Guid> { former.Id, namesake.Id }, await CandidatesAsync());
+        await desk.DecideAsync(former.Id);
+        Assert.Equal(new HashSet<Guid> { former.Id }, await CandidatesAsync());
+
+        Assert.Equal("DifferentPerson", (await desk.DecideAsync(null)).GetProperty("similarPersonDecision").GetString());
+
+        Assert.Equal(new HashSet<Guid> { former.Id, namesake.Id }, await CandidatesAsync());
+        Assert.Equal("required", await desk.StateAsync());
+        Assert.False((await desk.CheckAsync()).GetProperty("ready").GetBoolean());
+
+        // Now both were seen.
+        await desk.DecideAsync(null);
+        Assert.Equal("differentPerson", await desk.StateAsync());
+        Assert.True((await desk.CheckAsync()).GetProperty("ready").GetBoolean());
+
+        async Task<HashSet<Guid>> CandidatesAsync()
+            => (await desk.CheckAsync()).GetProperty("candidates").EnumerateArray().Select(candidate => candidate.GetProperty("key").GetGuid()).ToHashSet();
+    }
+
     [Theory]
     [InlineData("different", true)]
     [InlineData("different", false)]

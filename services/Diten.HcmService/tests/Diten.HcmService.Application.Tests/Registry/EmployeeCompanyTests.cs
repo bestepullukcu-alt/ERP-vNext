@@ -109,7 +109,8 @@ public sealed class EmployeeCompanyTests(HcmReplicaSetFixture mongo)
 
         Assert.Equal(4, paged.Distinct().Count());
         Assert.Equal((9, 1), Counts(await ListAsync(world, $"legalEntityId={A:D}&organizationUnitId={UnitA:D}&search=Alfal")));
-        Assert.Equal((1, 1), Counts(await ListAsync(world, $"legalEntityId={A:D}&view=drafts")) with { Total = 1 });
+        // The total is that of the view, before the filter: the caller's own two drafts, one of them of this company.
+        Assert.Equal((2, 1), Counts(await ListAsync(world, $"legalEntityId={A:D}&view=drafts")));
 
         // A company of another tenant, and one nobody has, bring no row.
         foreach (var stranger in new[] { Theirs, Guid.NewGuid() })

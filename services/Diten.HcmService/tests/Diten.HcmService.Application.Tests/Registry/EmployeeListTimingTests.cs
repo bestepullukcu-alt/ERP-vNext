@@ -22,7 +22,9 @@ public sealed class EmployeeListTimingTests(HcmReplicaSetFixture mongo, ITestOut
     private const int People = 5000;
     private const int Requests = 500;
     private const int Others = 1000;
+    private const int Units = 250;
     private const int Rounds = 30;
+    private const string First = "E-00000";
     private static readonly TimeSpan Limit = TimeSpan.FromSeconds(2);
     private static readonly string[] Reader = [Search, View, Wide, DecisionDesk.LegalEntities];
 
@@ -32,10 +34,24 @@ public sealed class EmployeeListTimingTests(HcmReplicaSetFixture mongo, ITestOut
         await using var world = new RegistryWorld(mongo, "hcm_list_timing");
         var companies = Enumerable.Range(0, 5).Select(_ => Guid.NewGuid()).ToArray();
         world.Upstream.Returns("/api/legal-entities", companies.Select((id, i) => new { legalEntityId = id, displayName = $"Şirket {i}" }).ToArray());
-        await FillAsync(world, world.Tenant, companies, People, Requests);
-        await FillAsync(world, Guid.NewGuid(), companies, Others, Others / 10);
+        var units = Enumerable.Range(0, Units).Select(_ => Guid.NewGuid()).ToArray();
+        world.Upstream.Returns(FakeUpstream.Units, units.Select((id, i) => new { id, name = $"Birim {i}", legalEntityId = companies[i % companies.Length], isArchived = false, status = "Active" }).ToArray());
+        // One position for each employee and each request; eight report to each, so everyone but the first has a manager.
+        var positions = Enumerable.Range(0, People + Requests).Select(_ => Guid.NewGuid()).ToArray();
+        world.Upstream.Returns(FakeUpstream.Positions, positions.Select((id, i) => new
+        {
+            id,
+            name = $"Pozisyon {i}",
+            organizationUnitId = units[i % units.Length],
+            reportsToPositionId = i == 0 ? (Guid?)null : positions[(i - 1) / 8],
+            isArchived = false,
+            status = "Active"
+        }).ToArray());
+        await FillAsync(world, world.Tenant, companies, units, positions, People, Requests);
+        await FillAsync(world, Guid.NewGuid(), companies, units, positions, Others, Others / 10);
         output.WriteLine($"machine: {Environment.ProcessorCount} processors, {GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / (1024 * 1024)} MB, "
-            + $"{Environment.OSVersion.Platform}, .NET {Environment.Version}; {People} employees and {Requests} requests, {Others} employees of another tenant");
+            + $"{Environment.OSVersion.Platform}, .NET {Environment.Version}; {People} employees and {Requests} requests, {Others} employees of another tenant, "
+            + $"{units.Length} units and {positions.Length} positions");
 
         var queries = new (string Name, string Query)[]
         {
@@ -43,7 +59,7 @@ public sealed class EmployeeListTimingTests(HcmReplicaSetFixture mongo, ITestOut
             ("search", $"length=25&search={Uri.EscapeDataString("Soyad12")}"),
             ("company", $"length=25&legalEntityId={companies[1]:D}")
         };
-        // The host starts here, so the first request is that of a service that was just started.
+        // The service has started to fill the store, but was asked for nothing yet.
         output.WriteLine($"first request after the start: {Text(await TimeAsync(world, queries[0].Query))}");
 
         var slowest = new List<(string Name, TimeSpan P95)>();
@@ -74,13 +90,27 @@ public sealed class EmployeeListTimingTests(HcmReplicaSetFixture mongo, ITestOut
         var answer = await caller.GetAsync($"{Employees}?{query}");
         clock.Stop();
         Assert.True(answer.Status == HttpStatusCode.OK, answer.Body);
-        Assert.NotEmpty(answer.Data.GetProperty("items").EnumerateArray());
+        var rows = answer.Data.GetProperty("items").EnumerateArray().ToArray();
+        Assert.NotEmpty(rows);
+        // Only a list that names everything is measured: without the positions the managers would not be looked for.
+        foreach (var row in rows)
+        {
+            foreach (var name in new[] { "legalEntity", "organizationUnit", "position", "manager" })
+            {
+                if (name != "manager" || row.GetProperty("employeeNumber").GetString() != First)
+                {
+                    Assert.True(row.GetProperty(name).GetProperty("state").GetString() == "ok", $"{name}: {row}");
+                    Assert.False(string.IsNullOrWhiteSpace(row.GetProperty(name).GetProperty("name").GetString()), $"{name}: {row}");
+                }
+            }
+        }
+
         Assert.NotEmpty(answer.Data.GetProperty("legalEntityOptions").EnumerateArray());
         return clock.Elapsed;
     }
 
     /// <summary>Written straight into the store, as the service stores them, encrypted values included.</summary>
-    private static async Task FillAsync(RegistryWorld world, Guid tenant, Guid[] companies, int people, int requests)
+    private static async Task FillAsync(RegistryWorld world, Guid tenant, Guid[] companies, Guid[] units, Guid[] positions, int people, int requests)
     {
         var protector = world.ServiceProtector;
         var employees = new List<Employee>();
@@ -99,8 +129,8 @@ public sealed class EmployeeListTimingTests(HcmReplicaSetFixture mongo, ITestOut
             {
                 var record = new EmploymentRecord
                 {
-                    TenantId = tenant, EmployeeId = employee.Id, LegalEntityId = companies[i % companies.Length], OrganizationUnitId = Guid.NewGuid(),
-                    PositionId = Guid.NewGuid(), StartDate = new DateOnly(2018 + (term * 4), 1, 1).AddDays(i % 300),
+                    TenantId = tenant, EmployeeId = employee.Id, LegalEntityId = companies[i % companies.Length], OrganizationUnitId = units[i % units.Length],
+                    PositionId = positions[i], StartDate = new DateOnly(2018 + (term * 4), 1, 1).AddDays(i % 300),
                     WorkerType = "permanent", ContractType = "indefinite", WorkMode = "full-time"
                 };
                 record.ChangeStatus(term == 0 ? EmploymentStatuses.Cancelled : EmploymentStatuses.Active);
@@ -111,7 +141,8 @@ public sealed class EmployeeListTimingTests(HcmReplicaSetFixture mongo, ITestOut
         var drafts = Enumerable.Range(0, requests).Select(i => new EmployeeDraftSession
         {
             TenantId = tenant, OwnerUserId = i % 2 == 0 ? world.User : Guid.NewGuid(), CreateIdempotencyKeyHash = Guid.NewGuid().ToString("N"),
-            LegalFirstName = $"İstek{i}", LegalLastName = "Soyad", LegalEntityId = companies[i % companies.Length], PlannedStartDate = new DateOnly(2027, 3, 1)
+            LegalFirstName = $"İstek{i}", LegalLastName = "Soyad", LegalEntityId = companies[i % companies.Length], PlannedStartDate = new DateOnly(2027, 3, 1),
+            OrganizationUnitId = units[(people + i) % units.Length], PositionId = positions[people + i]
         });
         await world.Db.GetCollection<Employee>(HcmCollections.Employees).InsertManyAsync(employees);
         await world.Db.GetCollection<EmploymentRecord>(HcmCollections.EmploymentRecords).InsertManyAsync(employments);

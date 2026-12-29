@@ -46,11 +46,11 @@ internal sealed class DecisionDesk(RegistryWorld world)
     }
 
     /// <summary>A complete draft; nothing is missing but what is left out here.</summary>
-    public static async Task<DecisionDesk> OpenAsync(RegistryWorld world, string? born = "1990-01-02")
+    public static async Task<DecisionDesk> OpenAsync(RegistryWorld world, string? born = "1990-01-02", string key = "open")
     {
         Arrange(world);
         var desk = new DecisionDesk(world);
-        (desk.Id, desk._eTag) = await world.Caller(Owner).OpenAsync();
+        (desk.Id, desk._eTag) = await world.Caller(Owner).OpenAsync(key);
         await desk.SaveAsync(new Dictionary<string, object?>
         {
             ["legalFirstName"] = "Ayşe",

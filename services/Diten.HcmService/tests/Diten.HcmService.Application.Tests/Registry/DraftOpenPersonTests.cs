@@ -147,12 +147,19 @@ public sealed class DraftOpenPersonTests(HcmReplicaSetFixture mongo)
         var (key, _) = await TakenAsync(world, "active");
         var desk = await OpenAsync(world);
         await desk.DecideAsync(key);
-        var other = await world.AddDraftAsync("İkinci", "İstek", owner: Guid.NewGuid());
-        await world.SetRawAsync(HcmCollections.DraftSessions, other.Id, "WorkEmail", "ikinci@example.test");
+        var other = await OpenAsync(world, key: "second");
+        Assert.NotEqual(desk.Id, other.Id);
 
-        await world.SetRawAsync(HcmCollections.DraftSessions, other.Id, "SimilarPersonCandidateKey", key.ToString("D"));
+        Assert.Equal("SamePersonAlreadyEmployed", (await other.DecideAsync(key)).GetProperty("similarPersonDecision").GetString());
 
-        Assert.Equal(Employed, await desk.StateAsync());
+        foreach (var decided in new[] { desk, other })
+        {
+            Assert.Equal(Employed, await decided.StateAsync());
+            var stored = await decided.StoredAsync();
+            Assert.Equal(key.ToString("D"), stored["SimilarPersonCandidateKey"].AsString);
+            Assert.True(stored.GetValue("LinkedEmployeeId", BsonNull.Value).IsBsonNull);
+            Assert.True(stored.GetValue("LinkedPersonId", BsonNull.Value).IsBsonNull);
+        }
     }
 
     /// <summary>The kept key is looked up in the caller's tenant only.</summary>

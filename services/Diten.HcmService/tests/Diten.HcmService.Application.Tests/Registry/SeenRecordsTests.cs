@@ -85,22 +85,24 @@ public sealed class SeenRecordsTests(HcmReplicaSetFixture mongo)
         var kept = await FormerAsync(world);
         var gone = await FormerAsync(world, "E-2", last: "Silinen");
         await world.AddDraftAsync("Diğer", "İstek", owner: Guid.NewGuid());
+        var removed = await world.AddDraftAsync("Silinen", "İstek", owner: Guid.NewGuid());
         world.Directory.Add("Ayşe Can Yılmaz", "Passive");
         var desk = await OpenAsync(world);
         await desk.DecideAsync(null);
 
-        // An employee is read as it is now, not as it was; one that was removed is said to be unreadable.
+        // An employee is read as it is now, not as it was; one that was removed is said to be unreadable, a request too.
         await world.SetRawAsync(HcmCollections.Employees, kept.Id, "LegalLastName", "Yenisoyad");
         await world.SetRawAsync(HcmCollections.Employees, gone.Id, "IsDeleted", BsonBoolean.True);
+        await world.SetRawAsync(HcmCollections.DraftSessions, removed.Id, "IsDeleted", BsonBoolean.True);
 
         var (part, body) = await SummaryAsync(world, desk);
         Assert.Equal("DifferentPerson", part.GetProperty("decision").GetString());
         Assert.Equal(
-            ["read|Ayşe Can Yılmaz|-|Inactive", "read|Diğer İstek|-|Draft", "read|Eski Yenisoyad|E-1|Cancelled", "unread|-|-|-"],
+            ["read|Ayşe Can Yılmaz|-|Inactive", "read|Diğer İstek|-|Draft", "read|Eski Yenisoyad|E-1|Cancelled", "unread|-|-|-", "unread|-|-|-"],
             Records(part));
         Assert.All(part.GetProperty("records").EnumerateArray(), record => Assert.Equal(
             ["employeeNumber", "fullName", "readable", "status"], record.EnumerateObject().Select(property => property.Name).Order(StringComparer.Ordinal)));
-        foreach (var never in new[] { "sameEmail", "sameName", "e-1@example.test", "taslak.gizli", "1960-05-06", "1971-07-08", "+90 555", kept.Id.ToString("D"), gone.Id.ToString("D") })
+        foreach (var never in new[] { "sameEmail", "sameName", "e-1@example.test", "taslak.gizli", "1960-05-06", "1971-07-08", "+90 555", kept.Id.ToString("D"), gone.Id.ToString("D"), removed.Id.ToString("D"), "Silinen" })
         {
             Assert.DoesNotContain(never, body, StringComparison.OrdinalIgnoreCase);
         }
