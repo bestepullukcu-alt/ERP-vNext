@@ -23,10 +23,13 @@ public sealed class EmployeesController : Controller
     private const string LegalEntityReadPermission = "mdm.legal-entities.read";
     private const string TenantHeaderName = "X-Tenant-Id";
     private const string CorrelationHeaderName = "X-Correlation-Id";
+    // Fields that do not work yet are drawn, closed, only where this is set; unset means hidden.
+    private const string PendingFieldsSetting = "FeatureFlags:ShowPendingEmployeeFields";
 
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly string _gatewayUrl;
     private readonly ILogger<EmployeesController> _logger;
+    private readonly bool _showPendingFields;
 
     public EmployeesController(
         IHttpClientFactory httpClientFactory,
@@ -36,6 +39,7 @@ public sealed class EmployeesController : Controller
         _httpClientFactory = httpClientFactory;
         _gatewayUrl = configuration["GatewayUrl"]?.TrimEnd('/') ?? "http://localhost:5000";
         _logger = logger;
+        _showPendingFields = configuration.GetValue(PendingFieldsSetting, false);
     }
 
     // UAS-001: the page itself answers 403; the view reads the same claims and draws nothing but the refusal.
@@ -44,6 +48,7 @@ public sealed class EmployeesController : Controller
     {
         RefuseUnless(SearchPermission);
         ViewData["CanViewEmployees"] = HasPermission(ViewPermission);
+        ViewData["ShowPendingFields"] = _showPendingFields;
         return View("~/Views/HCM/Employees/Index.cshtml");
     }
 
@@ -54,6 +59,7 @@ public sealed class EmployeesController : Controller
         ViewData["EmployeeId"] = employeeId.ToString("D");
         ViewData["CanViewSensitive"] = HasPermission(SensitivePermission);
         ViewData["CanViewHistory"] = HasPermission(HistoryPermission);
+        ViewData["ShowPendingFields"] = _showPendingFields;
         return View("~/Views/HCM/Employees/Details.cshtml");
     }
 
@@ -70,14 +76,14 @@ public sealed class EmployeesController : Controller
     public IActionResult Create()
     {
         RefuseUnless(DraftPermission);
-        return View("~/Views/HCM/Employees/Create.cshtml", new EmployeeFormViewModel());
+        return View("~/Views/HCM/Employees/Create.cshtml", new EmployeeFormViewModel { ShowPendingFields = _showPendingFields });
     }
 
     [HttpGet("Edit/{draftSessionId:guid}")]
     public IActionResult Edit(Guid draftSessionId)
     {
         RefuseUnless(DraftPermission);
-        return View("~/Views/HCM/Employees/Edit.cshtml", new EmployeeFormViewModel { DraftSessionId = draftSessionId });
+        return View("~/Views/HCM/Employees/Edit.cshtml", new EmployeeFormViewModel { DraftSessionId = draftSessionId, ShowPendingFields = _showPendingFields });
     }
 
     [HttpPost("drafts/api")]
