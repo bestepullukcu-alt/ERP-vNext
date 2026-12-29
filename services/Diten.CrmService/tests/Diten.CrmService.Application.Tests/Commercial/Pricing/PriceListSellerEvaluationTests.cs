@@ -220,6 +220,57 @@ public sealed class PriceListSellerEvaluationTests(PricingMongo mongo) : IDispos
         AssertNoList(await Order(depot));
     }
 
+    /// <summary>Every key reads its own owner of its own legal entity only: our company's list (in its country) and the accounts'
+    /// lists of two of our companies, in one call.</summary>
+    [Fact]
+    public async Task The_store_returns_exactly_the_lists_of_the_asked_owners_of_two_companies()
+    {
+        var (first, second) = (await _w.Account(), await _w.Account());
+        var from = _w.Today.AddDays(-5);
+        var ours = await _w.Seed(null, null, from);
+        var ofFirst = await _w.Seed(first, first, from, country: "AE");
+        var ofSecond = await _w.Seed(second, second, from, legalEntity: PricingWorld.LeAe);
+        await _w.Seed(null, null, from, country: "AE");
+        await _w.Seed(null, null, from, legalEntity: PricingWorld.LeAe);
+        await _w.Seed(second, second, from);
+        await _w.Seed(first, first, from, legalEntity: PricingWorld.LeAe);
+        await _w.Seed(await _w.Account(), first, from);
+        await _w.Seed(first, first, _w.Today.AddDays(-9), status: PriceListStatuses.Draft);
+
+        var read = await _w.Lists.Inner.ListPublishedForAsync(Tenant,
+            [(PricingWorld.LeTr, "TR", null), (PricingWorld.LeTr, "TR", first), (PricingWorld.LeAe, "TR", second)], default);
+
+        Assert.Equal(new[] { ours.Id, ofFirst.Id, ofSecond.Id }.Order(), read.Select(l => l.Id).Order());
+    }
+
+    /// <summary>MongoDB may reuse the plan of an earlier read. Measured on 7.0.2: without the deletion condition the reused plan kept
+    /// the accounts of the EARLIER read, and the list of the next distributor was not found. Every round asks for new accounts.</summary>
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    public async Task The_store_finds_the_list_of_new_accounts_in_every_repeated_read(int accounts)
+    {
+        await mongo.Db.RunCommandAsync<BsonDocument>(new BsonDocument("planCacheClear", "commercial_price_lists"));
+        for (var round = 1; round <= 12; round++)
+        {
+            mongo.Clear();
+            var keys = new List<(Guid, string, Guid?)>();
+            for (var i = 0; i < accounts; i++)
+            {
+                keys.Add((PricingWorld.LeTr, "TR", await _w.Account()));
+            }
+
+            var seller = keys[1].Item3;
+            var list = await _w.Seed(seller, seller, _w.Today.AddDays(-5));
+
+            for (var repeat = 0; repeat < 2; repeat++)
+            {
+                var read = await _w.Lists.Inner.ListPublishedForAsync(Tenant, keys, default);
+                Assert.Equal((round, repeat, list.Id.ToString()), (round, repeat, string.Join(",", read.Select(l => l.Id))));
+            }
+        }
+    }
+
     /// <summary>The distributor's list for another legal entity of ours starts later, so it would win if it were read.</summary>
     [Fact]
     public async Task AC15_the_distributors_list_for_another_of_our_companies_does_not_price_an_order()
