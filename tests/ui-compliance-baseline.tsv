@@ -446,6 +446,7 @@ Governance/Users	CI-7	wwwroot/assets/js/Governance/Users/index.js	1	sahip karar�
 Governance/Users	CI-10	wwwroot/assets/js/Governance/Users/index.js	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	management-governance
 HCM/Employees	CI-3	Compact _Form.cshtml matches Details.cshtml section/card map	-	sahip kararı (2026-12-25): form dört adım, profil dört bölüm, başlıkları bilerek farklı (MOD-0251 paket sürüm 9, Beklenen sapmalar DL-3, AC-76)	FU-14	human-capital-management
 HCM/Employees	CI-3	Server mode: export declared server-side (BL-452	-	sahip kararı (2026-12-25): dışa aktarma bilerek kapalı (MOD-0251 paket sürüm 9, Beklenen sapmalar DL-2, AC-15); açan iş BL-452	FU-14	human-capital-management
+HCM/Employees	CI-10	wwwroot/assets/js/HCM/Employees/index.js	1	sahip kararı (2026-12-29): çalışan numarası sütunu taşınabilsin (MOD-0251 paket sürüm 11, DL-10)	FU-14	human-capital-management
 HumanCapital/ApplicantIntake	CI-3	Compact reference has Edit.cshtml	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
 HumanCapital/ApplicantIntake	CI-3	_Filter.cshtml exists	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
 HumanCapital/ApplicantIntake	CI-4	wwwroot/assets/js/HumanCapital/ApplicantIntake/index.js	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
