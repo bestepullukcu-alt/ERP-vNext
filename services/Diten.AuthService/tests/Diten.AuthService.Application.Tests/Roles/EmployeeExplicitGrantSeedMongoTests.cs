@@ -1,3 +1,4 @@
+using System.Reflection;
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.Roles;
@@ -16,6 +17,9 @@ namespace Diten.AuthService.Application.Tests.Roles;
 /// MOD-0018-FU36 DL-1 (AC-8, AC-5 (iii)) on a REAL Mongo — the acceptance host's own ephemeral mongod, never the application
 /// port. AC-8: the PRODUCTION <see cref="DataSeeder.SeedAsync(IMongoDatabase, Microsoft.Extensions.Logging.ILogger?)"/> puts the
 /// three MOD-0251 keys into the catalog of a fresh and of an existing database and gives them to NO role of any tenant.
+/// The seed swallows an exception of its own steps, so before every later start-up an ordinary MOD-0251 row of the Admin is taken
+/// away: its return proves that the role steps of THAT start-up really ran. The filter of the seed's module assignment is measured
+/// on its own as well (the seed's lists carry none of the three keys, so a start-up alone cannot show it).
 /// AC-5 (iii): the production repositories and handler refuse a role of another tenant (404) and write nothing.
 /// The seed tests use their own fixed databases (dropped first); the cross-tenant test uses the host's seeded database with fresh
 /// tenant ids.
@@ -61,7 +65,7 @@ public sealed class EmployeeExplicitGrantSeedMongoTests : IClassFixture<AccountK
         await w.DeleteTheThreeRowsAsync();
         Assert.Empty(await w.ThreeRowsAsync());
 
-        await DataSeeder.SeedAsync(w.Database);
+        await w.StartUpAgainAsync();
 
         var rows = await w.ThreeRowsAsync();
         Assert.Equal(ThreeKeys, rows.Select(p => p.Key)); // back, once each
@@ -69,11 +73,11 @@ public sealed class EmployeeExplicitGrantSeedMongoTests : IClassFixture<AccountK
         Assert.All(rows, p => Assert.Equal(PermissionScope.Tenant, p.Scope));
         AssertSameSets(before, await w.GrantSetsAsync());
 
-        // (iii) the next start-up writes nothing
+        // (iii) the next start-up writes nothing (but the ordinary row taken away before it)
         var permissions = await w.Permissions.CountDocumentsAsync(_ => true);
         var grants = await w.Grants.CountDocumentsAsync(_ => true);
 
-        await DataSeeder.SeedAsync(w.Database);
+        await w.StartUpAgainAsync();
 
         Assert.Equal(permissions, await w.Permissions.CountDocumentsAsync(_ => true));
         Assert.Equal(grants, await w.Grants.CountDocumentsAsync(_ => true));
@@ -88,11 +92,33 @@ public sealed class EmployeeExplicitGrantSeedMongoTests : IClassFixture<AccountK
         await w.AssertNoAutomaticGrantAsync("first start-up");
 
         await w.DeleteTheThreeRowsAsync();
-        await DataSeeder.SeedAsync(w.Database);
+        await w.StartUpAgainAsync();
         await w.AssertNoAutomaticGrantAsync("second start-up");
 
-        await DataSeeder.SeedAsync(w.Database);
+        await w.StartUpAgainAsync();
         await w.AssertNoAutomaticGrantAsync("third start-up");
+    }
+
+    /// <summary>
+    /// The filter of the seeder's private module assignment, called as the seed calls it but with a list that DOES carry the three
+    /// keys beside an ordinary one: only the ordinary key becomes a Module row.
+    /// </summary>
+    [Fact]
+    public async Task The_seeds_module_assignment_skips_the_keys_even_when_its_list_carries_them()
+    {
+        var w = new World(await FreshDatabaseAsync("diten_auth_itest_fu36_filter"));
+        var admin = new Role("Admin", "Administrator", null, SeedTenantId);
+        string[] listed = [.. ThreeKeys, ViewKey];
+        var catalog = DataSeeder.BuildCanonicalPermissions().Where(p => listed.Contains(p.Key)).ToList();
+        Assert.Equal(listed.Order(StringComparer.Ordinal), catalog.Select(p => p.Key).Order(StringComparer.Ordinal));
+        var assign = typeof(DataSeeder).GetMethod("AssignModuleGrantsAsync", BindingFlags.NonPublic | BindingFlags.Static)
+            ?? throw new InvalidOperationException("DataSeeder.AssignModuleGrantsAsync not found.");
+
+        await (Task)assign.Invoke(null, [w.Grants, admin, catalog, new HashSet<string>(listed, StringComparer.OrdinalIgnoreCase), "mod0251"])!;
+
+        var written = (await w.Grants.Find(_ => true).ToListAsync())
+            .Select(g => (catalog.Single(p => p.Id == g.PermissionId).Key, g.RoleId, g.GrantSource, g.SourceModuleCode));
+        Assert.Equal([(ViewKey, admin.Id, GrantSource.Module, "mod0251")], written);
     }
 
     // ── AC-5 (iii): an explicit assignment across tenants ──────────────────────────────────────────────
@@ -173,9 +199,7 @@ public sealed class EmployeeExplicitGrantSeedMongoTests : IClassFixture<AccountK
     /// </summary>
     private async Task<World> SeededWorldAsync(string name)
     {
-        var client = new MongoClient(_host.ConnectionString);
-        await client.DropDatabaseAsync(name);
-        var w = new World(client.GetDatabase(name));
+        var w = new World(await FreshDatabaseAsync(name));
         var roles = SecondTenantRoles.Select(r => new Role(r, r, null, w.SecondTenant)).ToList();
         foreach (var role in roles.Where(r => r.Name != CustomRoleName)) role.MarkAsSystem();
         await w.Roles.InsertManyAsync(roles);
@@ -196,6 +220,13 @@ public sealed class EmployeeExplicitGrantSeedMongoTests : IClassFixture<AccountK
         }
 
         return w;
+    }
+
+    private async Task<IMongoDatabase> FreshDatabaseAsync(string name)
+    {
+        var client = new MongoClient(_host.ConnectionString);
+        await client.DropDatabaseAsync(name);
+        return client.GetDatabase(name);
     }
 
     private static void AssertSameSets(IReadOnlyDictionary<string, string> before, IReadOnlyDictionary<string, string> after)
@@ -227,6 +258,23 @@ public sealed class EmployeeExplicitGrantSeedMongoTests : IClassFixture<AccountK
         {
             await ThreeRowsAsync();
             await Permissions.DeleteManyAsync(Builders<Permission>.Filter.In(p => p.Key, ThreeKeys));
+        }
+
+        /// <summary>
+        /// A later start-up, with the proof that its role steps ran: the seed-tenant Admin's ordinary <c>mod0251.employee.view</c>
+        /// Module row is removed first and must be back afterwards.
+        /// </summary>
+        public async Task StartUpAgainAsync()
+        {
+            var admin = await Roles.Find(r => r.TenantId == SeedTenantId && r.Name == "Admin").SingleAsync();
+            var view = await Permissions.Find(p => p.Key == ViewKey).SingleAsync();
+            var removed = await Grants.DeleteManyAsync(g => g.RoleId == admin.Id && g.PermissionId == view.Id);
+            Assert.Equal(1, removed.DeletedCount);
+
+            await DataSeeder.SeedAsync(Database);
+
+            var back = Assert.Single(await Grants.Find(g => g.RoleId == admin.Id && g.PermissionId == view.Id).ToListAsync());
+            Assert.Equal((GrantSource.Module, "mod0251"), (back.GrantSource, back.SourceModuleCode));
         }
 
         public async Task AssertNoRoleHoldsTheKeysAsync(Guid tenant, string[] roleNames)

@@ -136,11 +136,11 @@ public static class ExplicitGrantOnlyPermissions
     public const string ContactReadAll = "crm.contact.read-all";
 
     /// <summary>
-    /// MOD-0018-FU36 (MOD-0251 Ö-6, A-4) — working with employee records in every legal entity of the tenant. MOD-0251 asks
-    /// for it on every user endpoint beside the function key and for HR approver candidacy; it reads the personal data of the
-    /// whole tenant's workforce. If the default role template, the SuperAdmin full-catalog path or the module-entitlement sync
-    /// handed it out, every Admin and Viewer would read every employee and become an approver candidate. A person grants it
-    /// explicitly (owner decision A-4, 2026-12-24).
+    /// MOD-0018-FU36 (MOD-0251 Ö-6, A-4) — working with employee records in every legal entity of the tenant. MOD-0251
+    /// DL-2 will ask for it on every user endpoint beside the function key and for HR approver candidacy; it covers the personal
+    /// data of the whole tenant's workforce. If the default role template, the SuperAdmin full-catalog path or the
+    /// module-entitlement sync handed it out, every Admin and Viewer would read every employee and become an approver candidate.
+    /// A person grants it explicitly (owner decision A-4, 2026-12-24).
     /// </summary>
     public const string EmployeeReadTenantWide = "mod0251.employee.read-tenant-wide";
 
