@@ -22,6 +22,8 @@ namespace Diten.Web.Tests.HCM;
 public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactory<Program>>
 {
     private const string Setting = "FeatureFlags:ShowPendingEmployeeFields";
+    private const string NewForm = "/HCM/Employees/Create";
+    private const string SavedForm = "/HCM/Employees/Edit/22222222-3333-4444-5555-666666666666";
     private static readonly Guid Tenant = Guid.Parse("11111111-2222-3333-4444-555555555555");
 
     /// <summary>The fields of the form that have a place and do not work yet, by name.</summary>
@@ -65,10 +67,12 @@ public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactor
         Assert.Equal((await File.ReadAllTextAsync(fixture)).ReplaceLineEndings("\n"), page);
     }
 
-    [Fact]
-    public async Task With_the_setting_on_every_field_that_does_not_work_yet_is_drawn_closed_and_empty()
+    [Theory]
+    [InlineData(NewForm)]
+    [InlineData(SavedForm)]
+    public async Task With_the_setting_on_every_field_that_does_not_work_yet_is_drawn_closed_and_empty(string address)
     {
-        var page = await FormAsync(true);
+        var page = await FormAsync(true, address);
 
         Assert.Equal(
             Closed.Order(StringComparer.Ordinal),
@@ -101,12 +105,20 @@ public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactor
     }
 
     [Theory]
-    [InlineData(false)]
-    [InlineData(null)]
-    public async Task With_the_setting_off_or_unset_nothing_of_them_is_drawn(bool? shown)
+    [InlineData(false, NewForm)]
+    [InlineData(null, NewForm)]
+    [InlineData(false, SavedForm)]
+    [InlineData(null, SavedForm)]
+    public async Task With_the_setting_off_or_unset_nothing_of_them_is_drawn(bool? shown, string address)
     {
-        var page = await FormAsync(shown);
+        // The whole answer, not the form's part of it: nothing of them may reach the browser anywhere.
+        var body = await BodyAsync(shown, address);
+        var page = Form(body);
 
+        Assert.DoesNotContain("data-closed-field", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("hcm-x-", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("StepContactAddress", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("StepDocuments", body, StringComparison.Ordinal);
         Assert.DoesNotContain("data-closed-field", page, StringComparison.Ordinal);
         Assert.DoesNotContain("hcm-x-", page, StringComparison.Ordinal);
         Assert.DoesNotContain("StepContactAddress", page, StringComparison.Ordinal);
@@ -135,7 +147,18 @@ public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactor
         => Regex.Matches(page, "data-step-key=\"(\\w+)\"").Select(match => match.Groups[1].Value).ToArray();
 
     /// <summary>The form's own part of the page, with line ends and the forgery token made the same every time.</summary>
-    private async Task<string> FormAsync(bool? shown, string address = "/HCM/Employees/Create", Action<HttpRequestMessage>? with = null)
+    private async Task<string> FormAsync(bool? shown, string address = NewForm, Action<HttpRequestMessage>? with = null)
+        => Form(await BodyAsync(shown, address, with));
+
+    private static string Form(string html)
+    {
+        var page = Element(html, "<div id=\"hcm-employee-form-page\"");
+        page = Regex.Replace(page, "(name=\"__RequestVerificationToken\" type=\"hidden\" value=\")[^\"]*\"", "$1token-1\"");
+        var lines = page.ReplaceLineEndings("\n").Split('\n').Select(line => line.TrimEnd()).Where(line => line.Length > 0);
+        return string.Join('\n', lines) + "\n";
+    }
+
+    private async Task<string> BodyAsync(bool? shown, string address = NewForm, Action<HttpRequestMessage>? with = null)
     {
         using var app = _factory.WithWebHostBuilder(builder =>
         {
@@ -165,11 +188,7 @@ public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactor
         var answer = await client.SendAsync(request);
         var html = await answer.Content.ReadAsStringAsync();
         Assert.True(answer.StatusCode == HttpStatusCode.OK, answer.StatusCode.ToString());
-
-        var page = Element(html, "<div id=\"hcm-employee-form-page\"");
-        page = Regex.Replace(page, "(name=\"__RequestVerificationToken\" type=\"hidden\" value=\")[^\"]*\"", "$1token-1\"");
-        var lines = page.ReplaceLineEndings("\n").Split('\n').Select(line => line.TrimEnd()).Where(line => line.Length > 0);
-        return string.Join('\n', lines) + "\n";
+        return html;
     }
 
     internal static string Element(string html, string opening)
