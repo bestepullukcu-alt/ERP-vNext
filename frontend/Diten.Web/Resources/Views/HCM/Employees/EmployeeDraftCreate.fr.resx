@@ -142,7 +142,7 @@
   <data name="StepBackgroundText" xml:space="preserve"><value>Études, emplois, compétences</value></data>
   <data name="StepDocuments" xml:space="preserve"><value>Documents</value></data>
   <data name="StepDocumentsText" xml:space="preserve"><value>Contrat et pièces</value></data>
-  <data name="StepReviewText" xml:space="preserve"><value>Vérifier et envoyer</value></data>
+  <data name="StepReviewText" xml:space="preserve"><value>Vérifier</value></data>
   <data name="UnreadableTitle" xml:space="preserve"><value>Impossible d’ouvrir ce brouillon</value></data>
   <data name="UnreadableWhat" xml:space="preserve"><value>La date de naissance, l’e-mail personnel ou le numéro de mobile enregistré est illisible. Le brouillon a été fermé pour qu’aucune information erronée ne s’affiche.</value></data>
   <data name="UnreadableDo" xml:space="preserve"><value>Annulez ce brouillon, puis ajoutez de nouveau l’employé. Si cela se reproduit, prévenez votre administrateur système.</value></data>
@@ -271,4 +271,5 @@
   <data name="ChoiceNoMatches" xml:space="preserve"><value>Aucune option correspondante</value></data>
   <data name="DraftSaveFailed" xml:space="preserve"><value>Le brouillon n’a pas pu être enregistré. Réessayez.</value></data>
   <data name="DraftCancelFailed" xml:space="preserve"><value>Le brouillon n’a pas pu être annulé. Réessayez.</value></data>
+  <data name="NoUnitsYet" xml:space="preserve"><value>Cette société n’a pas encore d’unité. Créez-les d’abord aux pages Unités organisationnelles et Postes du menu Organisation. Vous pouvez enregistrer le brouillon maintenant et le compléter plus tard.</value></data>
 </root>

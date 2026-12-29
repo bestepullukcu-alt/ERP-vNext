@@ -142,7 +142,7 @@
   <data name="StepBackgroundText" xml:space="preserve"><value>الدراسة والأعمال والمهارات</value></data>
   <data name="StepDocuments" xml:space="preserve"><value>المستندات</value></data>
   <data name="StepDocumentsText" xml:space="preserve"><value>العقد والوثائق</value></data>
-  <data name="StepReviewText" xml:space="preserve"><value>راجِع وأرسِل</value></data>
+  <data name="StepReviewText" xml:space="preserve"><value>راجِع</value></data>
   <data name="UnreadableTitle" xml:space="preserve"><value>تعذّر فتح هذه المسودة</value></data>
   <data name="UnreadableWhat" xml:space="preserve"><value>تعذّرت قراءة تاريخ الميلاد أو البريد الشخصي أو رقم الجوال المسجّل. أُغلقت المسودة حتى لا تظهر معلومات خاطئة.</value></data>
   <data name="UnreadableDo" xml:space="preserve"><value>ألغِ هذه المسودة ثم أضف الموظف من جديد. وإذا تكرر ذلك فأبلغ مسؤول النظام.</value></data>
@@ -271,4 +271,5 @@
   <data name="ChoiceNoMatches" xml:space="preserve"><value>لا يوجد خيار مطابق</value></data>
   <data name="DraftSaveFailed" xml:space="preserve"><value>تعذّر حفظ المسودة. أعد المحاولة.</value></data>
   <data name="DraftCancelFailed" xml:space="preserve"><value>تعذّر إلغاء المسودة. أعد المحاولة.</value></data>
+  <data name="NoUnitsYet" xml:space="preserve"><value>لا توجد وحدات في هذه الشركة بعد. أنشئها أولًا في صفحتي الوحدات التنظيمية والمناصب ضمن قائمة المؤسسة. يمكنك حفظ المسودة الآن وإكمالها لاحقًا.</value></data>
 </root>

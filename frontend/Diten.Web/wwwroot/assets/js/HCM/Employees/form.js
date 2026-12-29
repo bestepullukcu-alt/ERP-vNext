@@ -69,7 +69,9 @@
         picked: null,
         manager: null,
         // The reason of a cancellation that failed: kept in this page's memory only.
-        cancelReason: ''
+        cancelReason: '',
+        // The company's units were read and there is none.
+        noUnits: false
     };
 
     const find = (selector) => root.querySelector(selector);
@@ -542,6 +544,8 @@
 
     // The manager is worked out, not typed. No position yet and a position without a manager are two different things.
     const managerView = () => {
+        // Without a unit there is nothing to choose a position in: that is said first.
+        if (state.noUnits) return { text: t('NoUnitsYet'), short: '', tone: 'warning', icon: 'bx-error' };
         const manager = state.manager;
         const views = {
             ok: () => ({ text: manager.name ? fill(t('ManagerFound'), manager.name) : '—', short: manager.name || '—', tone: 'primary', icon: 'bx-user-check' }),
@@ -571,6 +575,8 @@
     // reading is dropped.
     const refreshOptions = async (saved) => {
         const sequence = ++state.optionsSequence;
+        // Said only of an answer that is in: what was read before may be of another company.
+        state.noUnits = false;
         // A step change has saved already; with nothing to send this asks nothing of the service.
         if (failed(saved ?? await save())) return;
         if (sequence !== state.optionsSequence) return;
@@ -587,6 +593,7 @@
             renderManager({ state: 'unavailable' });
             return;
         }
+        state.noUnits = result.data.units?.state === 'ok' && !result.data.units.items?.length;
         const unitGone = renderChoice('organizationUnitId', result.data.units, (unit) => unit.name);
         // The positions and the manager belonged to the unit that was taken away.
         renderChoice('positionId', unitGone ? waiting('needsUnit') : result.data.positions,
@@ -1130,6 +1137,10 @@
     onChange('contractType', followContractType);
     ['legalEntityId', 'organizationUnitId', 'plannedStartDate'].forEach((name) => onChange(name, () => {
         note(name, '');
+        if (state.noUnits) {
+            state.noUnits = false;
+            renderManager(state.manager);
+        }
         // Only a saved draft is read again; a form that has none yet is saved when its choices are asked for.
         if (state.draftId || state.step === 'job') refreshOptions();
     }));

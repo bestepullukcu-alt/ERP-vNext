@@ -142,7 +142,7 @@
   <data name="StepBackgroundText" xml:space="preserve"><value>学校、工作、技能</value></data>
   <data name="StepDocuments" xml:space="preserve"><value>文件</value></data>
   <data name="StepDocumentsText" xml:space="preserve"><value>合同与证件</value></data>
-  <data name="StepReviewText" xml:space="preserve"><value>检查并发送</value></data>
+  <data name="StepReviewText" xml:space="preserve"><value>检查</value></data>
   <data name="UnreadableTitle" xml:space="preserve"><value>无法打开此草稿</value></data>
   <data name="UnreadableWhat" xml:space="preserve"><value>无法读取已记录的出生日期、个人邮箱或手机号码。为避免显示错误信息，草稿已关闭。</value></data>
   <data name="UnreadableDo" xml:space="preserve"><value>请取消此草稿，然后重新添加该员工。如果问题再次出现，请告知系统管理员。</value></data>
@@ -271,4 +271,5 @@
   <data name="ChoiceNoMatches" xml:space="preserve"><value>没有匹配的选项</value></data>
   <data name="DraftSaveFailed" xml:space="preserve"><value>草稿保存失败。请重试。</value></data>
   <data name="DraftCancelFailed" xml:space="preserve"><value>草稿取消失败。请重试。</value></data>
+  <data name="NoUnitsYet" xml:space="preserve"><value>该公司还没有部门。请先在“组织”菜单的“组织单位”和“职位”页面中建立。您可以现在保存草稿，之后再补充。</value></data>
 </root>

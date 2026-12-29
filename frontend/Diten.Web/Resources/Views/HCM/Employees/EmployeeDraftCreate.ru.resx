@@ -142,7 +142,7 @@
   <data name="StepBackgroundText" xml:space="preserve"><value>Учёба, работа, навыки</value></data>
   <data name="StepDocuments" xml:space="preserve"><value>Документы</value></data>
   <data name="StepDocumentsText" xml:space="preserve"><value>Договор и документы</value></data>
-  <data name="StepReviewText" xml:space="preserve"><value>Проверить и отправить</value></data>
+  <data name="StepReviewText" xml:space="preserve"><value>Проверить</value></data>
   <data name="UnreadableTitle" xml:space="preserve"><value>Этот черновик нельзя открыть</value></data>
   <data name="UnreadableWhat" xml:space="preserve"><value>Не удалось прочитать сохранённые дату рождения, личную почту или мобильный номер. Черновик закрыт, чтобы не показывать неверные сведения.</value></data>
   <data name="UnreadableDo" xml:space="preserve"><value>Отмените этот черновик и добавьте сотрудника заново. Если это повторится, сообщите системному администратору.</value></data>
@@ -271,4 +271,5 @@
   <data name="ChoiceNoMatches" xml:space="preserve"><value>Нет подходящих вариантов</value></data>
   <data name="DraftSaveFailed" xml:space="preserve"><value>Не удалось сохранить черновик. Повторите попытку.</value></data>
   <data name="DraftCancelFailed" xml:space="preserve"><value>Не удалось отменить черновик. Повторите попытку.</value></data>
+  <data name="NoUnitsYet" xml:space="preserve"><value>В этой компании пока нет подразделений. Сначала создайте их на страницах «Организационные единицы» и «Должности» в меню «Организация». Черновик можно сохранить сейчас и заполнить позже.</value></data>
 </root>

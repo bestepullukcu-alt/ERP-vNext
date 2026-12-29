@@ -142,7 +142,7 @@
   <data name="StepBackgroundText" xml:space="preserve"><value>Schools, jobs, skills</value></data>
   <data name="StepDocuments" xml:space="preserve"><value>Documents</value></data>
   <data name="StepDocumentsText" xml:space="preserve"><value>Contract and documents</value></data>
-  <data name="StepReviewText" xml:space="preserve"><value>Look it over and send</value></data>
+  <data name="StepReviewText" xml:space="preserve"><value>Look it over</value></data>
   <data name="UnreadableTitle" xml:space="preserve"><value>This draft cannot be opened</value></data>
   <data name="UnreadableWhat" xml:space="preserve"><value>The recorded date of birth, personal e-mail or mobile number could not be read. The draft was closed so that no wrong information is shown.</value></data>
   <data name="UnreadableDo" xml:space="preserve"><value>Cancel this draft, then add the employee again. If it happens again, tell your system administrator.</value></data>
@@ -271,4 +271,5 @@
   <data name="ChoiceNoMatches" xml:space="preserve"><value>No matching option</value></data>
   <data name="DraftSaveFailed" xml:space="preserve"><value>The draft could not be saved. Try again.</value></data>
   <data name="DraftCancelFailed" xml:space="preserve"><value>The draft could not be cancelled. Try again.</value></data>
+  <data name="NoUnitsYet" xml:space="preserve"><value>This company has no unit yet. Open them first on the Organization Units and Positions pages of the Organization menu. You can save the draft now and complete it later.</value></data>
 </root>

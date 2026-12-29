@@ -142,7 +142,7 @@
   <data name="StepBackgroundText" xml:space="preserve"><value>Estudios, empleos, habilidades</value></data>
   <data name="StepDocuments" xml:space="preserve"><value>Documentos</value></data>
   <data name="StepDocumentsText" xml:space="preserve"><value>Contrato y documentos</value></data>
-  <data name="StepReviewText" xml:space="preserve"><value>Revisar y enviar</value></data>
+  <data name="StepReviewText" xml:space="preserve"><value>Revisar</value></data>
   <data name="UnreadableTitle" xml:space="preserve"><value>No se puede abrir este borrador</value></data>
   <data name="UnreadableWhat" xml:space="preserve"><value>No se pudo leer la fecha de nacimiento, el correo personal o el móvil registrados. El borrador se cerró para no mostrar información errónea.</value></data>
   <data name="UnreadableDo" xml:space="preserve"><value>Cancele este borrador y vuelva a añadir al empleado. Si vuelve a ocurrir, avise a su administrador del sistema.</value></data>
@@ -271,4 +271,5 @@
   <data name="ChoiceNoMatches" xml:space="preserve"><value>Ninguna opción coincide</value></data>
   <data name="DraftSaveFailed" xml:space="preserve"><value>No se pudo guardar el borrador. Inténtelo de nuevo.</value></data>
   <data name="DraftCancelFailed" xml:space="preserve"><value>No se pudo cancelar el borrador. Inténtelo de nuevo.</value></data>
+  <data name="NoUnitsYet" xml:space="preserve"><value>Esta empresa todavía no tiene unidades. Primero hay que crearlas en las páginas Unidades organizativas y Puestos del menú Organización. Puede guardar el borrador ahora y completarlo más tarde.</value></data>
 </root>

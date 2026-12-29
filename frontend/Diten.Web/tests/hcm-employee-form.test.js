@@ -181,6 +181,33 @@ const decisionKey = () => (decisionBox()?.querySelector(".alert") ? decisionBox(
 const writes = (server) => server.asked.filter((r) => r.method !== "GET");
 
 describe("hiring form", () => {
+  /* The send button comes with a later delivery: until then no step says it sends. */
+  it("calls the last step a review only, in seven languages", () => {
+    const send = { tr: /gönder/i, en: /send|submit/i, fr: /envoy/i, es: /env[ií]/i, zh: /发送|提交/, ar: /رسل/, ru: /отправ/i };
+    for (const [language, word] of Object.entries(send)) {
+      const value = new RegExp('<data name="StepReviewText"[^>]*>\\s*<value>([^<]*)</value>')
+        .exec(fs.readFileSync(path.join(webRoot, "Resources", "Views", "HCM", "Employees", `EmployeeDraftCreate.${language}.resx`), "utf8"))[1];
+      expect(value.trim(), language).not.toBe("");
+      expect(value, language).not.toMatch(word);
+    }
+  });
+
+  it.each([
+    [{ state: "ok", items: [] }, true],
+    [{ state: "ok", items: [{ id: UNIT, name: "Üretim" }] }, false],
+    [{ state: "unavailable", items: [] }, false],
+    [{ state: "forbidden", items: [] }, false]
+  ])("says that the company has no unit only when the list arrived and is empty (%j)", async (units, said) => {
+    const server = service({ draft: { ...FULL, organizationUnitId: null, positionId: null }, answers: (method, url) => (url.endsWith("/options")
+      ? ok({ units, positions: { state: "needsUnit", items: [] }, manager: { state: "none" } }) : null) });
+    await mount(server, { draftId: ID });
+    await stepTo("job");
+
+    const box = document.querySelector("[data-manager-box]");
+    expect(box.textContent.includes(words.NoUnitsYet)).toBe(said);
+    expect(box.classList.contains("alert-warning")).toBe(said);
+  });
+
   it("opens the last step of an empty form, lists ten missing fields as links and opens no draft (AC-18)", async () => {
     const server = service();
     const form = await mount(server);

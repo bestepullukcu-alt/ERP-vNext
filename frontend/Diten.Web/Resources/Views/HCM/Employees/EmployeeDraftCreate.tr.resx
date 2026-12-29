@@ -142,7 +142,7 @@
   <data name="StepBackgroundText" xml:space="preserve"><value>Okul, işler, beceriler</value></data>
   <data name="StepDocuments" xml:space="preserve"><value>Evraklar</value></data>
   <data name="StepDocumentsText" xml:space="preserve"><value>Sözleşme ve belgeler</value></data>
-  <data name="StepReviewText" xml:space="preserve"><value>Gözden geçir ve gönder</value></data>
+  <data name="StepReviewText" xml:space="preserve"><value>Gözden geçir</value></data>
   <data name="UnreadableTitle" xml:space="preserve"><value>Bu taslak açılamıyor</value></data>
   <data name="UnreadableWhat" xml:space="preserve"><value>Kayıtlı doğum tarihi, kişisel e-posta ya da cep telefonu okunamadı. Yanlış bilgi görünmesin diye taslak kapatıldı.</value></data>
   <data name="UnreadableDo" xml:space="preserve"><value>Bu taslağı iptal edin, sonra çalışanı yeniden ekleyin. Yine olursa sistem yöneticinize haber verin.</value></data>
@@ -271,4 +271,5 @@
   <data name="ChoiceNoMatches" xml:space="preserve"><value>Eşleşen seçenek yok</value></data>
   <data name="DraftSaveFailed" xml:space="preserve"><value>Taslak kaydedilemedi. Yeniden deneyin.</value></data>
   <data name="DraftCancelFailed" xml:space="preserve"><value>Taslak iptal edilemedi. Yeniden deneyin.</value></data>
+  <data name="NoUnitsYet" xml:space="preserve"><value>Bu şirkette henüz birim yok. Organizasyon menüsündeki Birimler ve Pozisyonlar sayfalarında önce onlar açılmalı. Taslağı şimdi kaydedip sonra tamamlayabilirsiniz.</value></data>
 </root>
