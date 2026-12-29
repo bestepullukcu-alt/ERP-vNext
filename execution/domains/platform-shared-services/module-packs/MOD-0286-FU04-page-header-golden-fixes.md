@@ -7,7 +7,7 @@ service: Diten.Platform
 shell: tenant
 golden_reference: none
 entity_base: GlobalEntity
-status: draft
+status: ready-for-dev
 owner: K3
 branch: feature/pss/mod-0286-fu04-page-header-golden-fixes
 started: 2026-12-27
@@ -18,7 +18,7 @@ slice: "İki dilim. DL-1: ortak sayfa başlığı parçası (`Views/Shared/Compo
 
 # MOD-0286-FU04 - Shared Page Header and Golden Reference Fixes (ortak sayfa başlığı ve Golden düzeltmeleri)
 
-> **Taslak, rev 02.7, 2026-12-28. Onaylı değil; sahip kararları alındı (2026-12-28).** Yazar: module-pack-author · model Opus 5.5 ·
+> **Geliştirmeye hazır (ready-for-dev), rev 02.8, 2026-12-29. Onaylı değil; sahip kararları alındı (2026-12-28).** Yazar: module-pack-author · model Opus 5.5 ·
 > effort high. rev 02.7, Zaman alanının iki liste sayfasını DL-2a etkisinde adıyla gösterir, `time-entry-t2b-admin.test.js`'i DL-2'nin
 > izlenen testlerine ve T-A11'i T-A tablosuna ekler, Zaman durum rozeti işini `diten-datatable.js` yazar sırasına FU04 DL-2'den sonra
 > koyar (kaynak: "Zaman kulesinin ölçümü, CT · 4Modul aracılığıyla, CT · Destek aktarımı, 2026-12-28") ve rev 02.6 bağımsız kontrolünün
@@ -56,6 +56,11 @@ slice: "İki dilim. DL-1: ortak sayfa başlığı parçası (`Views/Shared/Compo
 > Tutarlılık: dört modülün ortak parça listesi `docs/roadmap/plans/four-modules-shared-parts.md` sayfa başlığının yerini
 > `Components/PageHeader/_PageHeader.cshtml`, yazanını MOD-0286-FU04 olarak planlar (`e5fbd4c3d:…:18`, `:40`; aynı dosya
 > `chore/ct/mg-ct-03` ucunda `21c74fab5:…:18`, `:21`, `:22`, `:46`). Dosya main'de yok (`git merge-base --is-ancestor e5fbd4c3d origin/main` -> değil).
+
+## Değişiklik notu (rev 02.8)
+
+rev 02.8 — yalnız künye: status ready-for-dev (onay kapısı S-49); içerik, AC, dilim, sayı değişmedi; rev 02.7 a655ab49 incelemesi UYGUN
+(`docs/records/reviews/MOD-0286-FU04/2026-12-28-a655ab49.md`). Başlık satırı da künyeye uyduruldu.
 
 ## Değişiklik notu (rev 02.7)
 
@@ -1066,7 +1071,7 @@ Uygulanmaz: yeni sayfa yok; Golden sayfalarının yardım metinleri değişmez. 
 ## Ready-for-dev Checklist
 
 - [ ] Golden Compact ve Golden Slim gerçek kodu okundu (Owned Objects ve Golden etki tablosu satır atıflarıyla)
-- [ ] Künye zorunlu alanları dolu; `shell`, `golden_reference`, `entity_base` gerekçeli
+- [x] Künye zorunlu alanları dolu; `shell`, `golden_reference`, `entity_base` gerekçeli
 - [ ] Layout & Shell Contract'ta `_LayoutTenantShell` açıkça yazılı ve AC-5'te test edilir
 - [ ] Backend File Convention: servis yok, yazılı
 - [ ] Frontend File Contract: Golden dosya setleri değişmez, yeni parça yazılı, BL-440 dokunma protokolü yazılı
