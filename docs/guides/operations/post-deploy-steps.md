@@ -426,10 +426,12 @@ Eski anahtar erken çıkarılırsa servis açılmaz. Anahtarı geri koymak yeter
 
 | Ekrandaki alan | Gereken izin |
 |---|---|
-| Şirket (form) | `mdm.legal-entities.read` |
+| Şirket (form; listede sütun ve süzgeç; profil ve istek özeti) | `mdm.legal-entities.read` |
 | Birim | `platform.organization-units.read` |
 | Pozisyon | `platform.positions.read` ve `platform.position-assignments.read` |
 | Yönetici | Pozisyon alanının izinleri |
+| Doğum tarihi, kişisel e-posta, cep telefonu ("Gizli: görme yetkiniz yok"); profilde İletişim kartı | `mod0251.employee.view_sensitive` |
+| Profilde ve istek özetinde Geçmiş (izin yoksa hiç çizilmez) | `mod0251.employee.view_status_history` |
 
 **Henüz çalışmayan alanlar.** `FeatureFlags:ShowPendingEmployeeFields` yazılmazsa ya da `false` ise bu alanlar ekranda hiç
 yoktur; canlıda böyle bırakın. `true` olursa adlarıyla ve kapalı kutuyla çizilir, hiçbir değer alınmaz ve saklanmaz.
