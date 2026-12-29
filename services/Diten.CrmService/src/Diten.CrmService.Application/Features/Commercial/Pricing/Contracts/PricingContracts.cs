@@ -1,3 +1,5 @@
+using Diten.CrmService.Domain.Entities.Commercial;
+
 namespace Diten.CrmService.Application.Features.Commercial.Pricing.Contracts;
 
 // WP-VW-W6 W6-BE-b — MOD-0156 §4.6.1: the in-process surface MOD-0168 (Order Capture) consumes. Pure reads: no write, no
@@ -54,14 +56,19 @@ public sealed record MfInput(int Buy, int Free);
 
 public sealed record EvaluationLine(int LineNo, Guid SkuId, int Quantity, MfInput? Mf = null, decimal? DiscountPct = null);
 
+/// <param name="CountryCode">The country of the price list (our company's), never the destination.</param>
+/// <param name="DestinationCountryCode">MOD-0156-FU03 — the country the goods go to; null = only rules without a country apply.</param>
+/// <param name="DistributorAccountId">MOD-0156-FU03 — the selling distributor (not the depot); null = only rules without one apply.</param>
 public sealed record EvaluationRequest(
     Guid TenantId, Guid LegalEntityId, string CountryCode, DateOnly AsOf, string Tier, string? PharmacySegmentCode,
-    IReadOnlyList<EvaluationLine> Lines);
+    IReadOnlyList<EvaluationLine> Lines, string? DestinationCountryCode = null, Guid? DistributorAccountId = null);
 
 /// <summary>A reason CODE with its parameters (§4.6.3) — never a sentence: the client words it in seven languages.</summary>
 public sealed record PricingFinding(string Code, string Severity, IReadOnlyDictionary<string, object?> Params);
 
-public sealed record AppliedRuleRef(Guid RuleKey, int RuleVersion, int Specificity);
+/// <param name="CostBearer">MOD-0156-FU03 §4.2.1 — information only: no amount, finding or fingerprint depends on it. Never sent to
+/// the representative or to mobile (§8).</param>
+public sealed record AppliedRuleRef(Guid RuleKey, int RuleVersion, int Specificity, string CostBearer = PricingCostBearers.OwnCompany);
 
 public sealed record EvaluatedLine(
     int LineNo, Guid SkuId, string Outcome, decimal? UnitPrice, decimal? VatRate, decimal? NetAmount, decimal? VatAmount,

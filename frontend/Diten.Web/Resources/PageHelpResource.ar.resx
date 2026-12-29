@@ -2096,7 +2096,7 @@
     <value>أدِر الاستثناء</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Purpose" xml:space="preserve">
-    <value>راجِع إشارات الأدلة للزيارات التي بدأت: موقع بعيد أو غير متاح، زيارة قصيرة، رمز QR لم يُمسح أو غير صالح، بدء باستثناء. الإشارة مؤشر يستحق المراجعة، ولا تعني وحدها مخالفة قاعدة.</value>
+    <value>راجِع إشارات الأدلة للزيارات التي بدأت: موقع بعيد أو غير متاح، مدة قصيرة، رمز QR لم يُمسح أو غير صالح، بدء باستثناء. الإشارة مؤشر يستحق المراجعة، ولا تعني وحدها مخالفة قاعدة.</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Audience" xml:space="preserve">
     <value>مديرو المناطق وفريق عمليات المبيعات</value>
@@ -2351,16 +2351,16 @@
     <value>ابدأ الزيارة</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4" xml:space="preserve">
-    <value>بعد الزيارة انقر «إرسال التقرير». لديك 48 ساعة للتقرير؛ وبعدها يُقفل السجل.</value>
+    <value>بعد الزيارة انقر «إرسال التقرير». لديك 48 ساعة للتقرير؛ وبعدها يُقفل السجل. للزيارة التي لم تتم اختر «لم تتم» أو «تأجيل» واذكر السبب.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4Title" xml:space="preserve">
-    <value>أبلِغ</value>
+    <value>أرسل التقرير أو أغلق الزيارة</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5" xml:space="preserve">
-    <value>للزيارة التي لم تتم اختر «لم تتم» أو «تأجيل» واذكر السبب. يمكنك إضافة زيارة غير مخططة لليوم عبر «زيارة غير مخطط لها».</value>
+    <value>أضف زيارة لليوم عبر «زيارة غير مخطط لها». للمرور السريع أبقِ «زيارة قصيرة» محددة: العرض التقديمي غير إلزامي ويكفي تقرير قصير. لا تُحتسب الزيارة القصيرة ضمن هدف التكرار، لكنها تحدّث تاريخ آخر زيارة. ألغِ التحديد للعرض والتقرير الكاملين.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5Title" xml:space="preserve">
-    <value>أغلِق ما لم يتم</value>
+    <value>الزيارات غير المخططة والقصيرة</value>
   </data>
   <data name="Help.PREORDERS.Purpose" xml:space="preserve">
     <value>يعرض الطلبات المسبقة للصيدليات التي يمكنك رؤيتها — طلباتك وطلبات فريقك وتلك التي تنتظر موافقتك — مع حالتها ورد المستودع.</value>
@@ -3162,4 +3162,13 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>راجع حالة المسودة قبل اختيار إجراء. الفرز والتوجيه غير متاحين بعد.</value>
   </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>حدِّد أنواع الإجازات وقواعدها.</value></data>
+  <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>موظفو الموارد البشرية الذين يديرون الإجازات</value></data>
+  <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>أنشئ نوع إجازة</value></data>
+  <data name="Help.LEAVETYPES.Step1" xml:space="preserve"><value>أعطِ النوع رمزًا قصيرًا واسمًا يعرفه الجميع، واختر فئته: سنوية أو بعذر أو بدون راتب أو أخرى. الوحدة هي اليوم دائمًا؛ ولا يمكن تغيير الرمز والفئة لاحقًا.</value></data>
+  <data name="Help.LEAVETYPES.Step2Title" xml:space="preserve"><value>حدّد الرصيد والموافقة والحدود</value></data>
+  <data name="Help.LEAVETYPES.Step2" xml:space="preserve"><value>اختر ما إذا كان النوع يُخصم من رصيد الإجازات وما إذا كان يحتاج إلى موافقة. ويمكنك تحديد الحد الأقصى للأيام في الطلب الواحد، وكذلك الحد الأقصى للأيام المرحّلة إلى السنة التالية للنوع الذي يُخصم من الرصيد. الإجازة بدون راتب لا تُخصم من الرصيد أبدًا.</value></data>
+  <data name="Help.LEAVETYPES.Step3Title" xml:space="preserve"><value>عطّل بدلًا من الحذف</value></data>
+  <data name="Help.LEAVETYPES.Step3" xml:space="preserve"><value>عطّل النوع الذي لم تعد تحتاج إليه: لن يُعرض للاختيار بعد ذلك، لكنه يبقى في السجلات. ويمكنك تفعيله من جديد لاحقًا.</value></data>
+  <data name="Help.LEAVETYPES.Immediate" xml:space="preserve"><value>الحفظ، التفعيل، التعطيل</value></data>
 </root>

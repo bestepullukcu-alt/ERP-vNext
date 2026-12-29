@@ -45,6 +45,23 @@ public static class PricingErrors
     public const string PriceListNotPublished = "price_list_not_published";
     public const string PriceListSod = "price_list_sod";
 
+    /// <summary>MOD-0156-FU04 — the list owner: not a live distributor / wholesaler account of the tenant, or its distributor cannot
+    /// be found (400 on a write; 409 when the list is sent or approved, §4.6.2).</summary>
+    public const string PriceListSellerInvalid = "price_list_seller_invalid";
+    public const string PriceListSellerCountryMissing = "price_list_seller_country_missing";
+
+    /// <summary>The owner's distributor is no longer the one stored on the list (§4.6.2).</summary>
+    public const string PriceListSellerChanged = "price_list_seller_changed";
+
+    /// <summary>An item was added, changed or removed after the list was sent for approval (§4.6.2).</summary>
+    public const string PriceListItemsChanged = "price_list_items_changed";
+
+    /// <summary>The accounts or their relationships cannot be read: 503, nothing written.</summary>
+    public const string AccountDataUnavailable = "pricing_account_data_unavailable";
+
+    /// <summary>The workflow took the approval, but the list is not published yet: its round stays open and the next read applies it.</summary>
+    public const string PriceListApprovalPending = "price_list_approval_pending";
+
     public const string ImportInvalid = "price_list_import_invalid";
     public const string ImportNotOpen = "price_list_import_not_open";
     public const string ImportNothingMatched = "price_list_import_nothing_matched";
@@ -56,6 +73,18 @@ public static class PricingErrors
     public const string RuleOpenDraftExists = "pricing_rule_open_draft_exists";
     public const string RuleSod = "pricing_rule_sod";
     public const string SegmentNotEnabled = "pricing_segment_not_enabled";
+
+    /// <summary>MOD-0156-FU03 §12 — the destination country is not a published code of the BRD set <c>country</c>.</summary>
+    public const string DestinationInvalid = "pricing_destination_invalid";
+
+    /// <summary>MOD-0156-FU03 §12 — not a live distributor / wholesaler account of the tenant that sells in its own name.</summary>
+    public const string DistributorInvalid = "pricing_distributor_invalid";
+    public const string CostBearerInvalid = "pricing_cost_bearer_invalid";
+
+    /// <summary>MOD-0156-FU03 §12 — the request is valid, but the write gate (<see cref="IPricingScopedRuleSettings"/>) is closed.</summary>
+    public const string DestinationNotEnabled = "pricing_destination_not_enabled";
+    public const string DistributorNotEnabled = "pricing_distributor_not_enabled";
+    public const string CostBearerNotEnabled = "pricing_cost_bearer_not_enabled";
 
     public const string FxRateDuplicate = "fx_rate_duplicate";
     public const string FxRateInvalid = "fx_rate_invalid";

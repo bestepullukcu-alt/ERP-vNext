@@ -26,7 +26,7 @@ namespace Diten.CrmService.Application.Tests.VisitScope;
 /// week), ownership and tenant isolation, the quick filters and Turkish search of the doctors read, the one-response
 /// plan targets, and the bulk related-accounts read.
 /// </summary>
-public sealed class VisitPlanningTargetStatusTests
+public sealed partial class VisitPlanningTargetStatusTests
 {
     private static readonly Guid Tenant = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa");
     private static readonly Guid OtherTenant = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb");

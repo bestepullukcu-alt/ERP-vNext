@@ -2096,7 +2096,7 @@
     <value>管理例外</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Purpose" xml:space="preserve">
-    <value>查看已开始拜访的证据标记：位置过远或缺失、拜访过短、二维码未扫描或无效、在例外下开始。标记是需要查看的线索，本身并不表示违反了规则。</value>
+    <value>查看已开始拜访的证据标记：位置过远或缺失、时长过短、二维码未扫描或无效、在例外下开始。标记是需要查看的线索，本身并不表示违反了规则。</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Audience" xml:space="preserve">
     <value>区域经理和销售运营团队</value>
@@ -2351,16 +2351,16 @@
     <value>开始拜访</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4" xml:space="preserve">
-    <value>拜访后点击“提交报告”。报告有 48 小时时限；超时后记录会被锁定。</value>
+    <value>拜访后点击“提交报告”。报告有 48 小时时限；超时后记录会被锁定。对于未进行的拜访，选择“未完成”或“改期”并填写原因。</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4Title" xml:space="preserve">
-    <value>报告</value>
+    <value>提交报告或关闭</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5" xml:space="preserve">
-    <value>对于未进行的拜访，选择“未完成”或“改期”并填写原因。可用“计划外拜访”为今天添加一个计划外拜访。</value>
+    <value>用“计划外拜访”为今天添加拜访。短暂到访时保持勾选“短拜访”：无需演示，填写简短报告即可。短拜访不计入频率目标，但会更新最近拜访日期。如需完整演示和报告，请取消勾选。</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5Title" xml:space="preserve">
-    <value>关闭未完成的拜访</value>
+    <value>计划外拜访和短拜访</value>
   </data>
   <data name="Help.PREORDERS.Purpose" xml:space="preserve">
     <value>列出您可查看的药店预订单——您自己的、团队的以及等待您审批的——及其状态和经销商答复。</value>
@@ -3162,4 +3162,13 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>选择操作前，请检查草稿状态。目前尚不能执行分诊和转交操作。</value>
   </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>定义休假类型及其规则。</value></data>
+  <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>负责休假管理的人力资源人员</value></data>
+  <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>创建休假类型</value></data>
+  <data name="Help.LEAVETYPES.Step1" xml:space="preserve"><value>为该类型填写简短的代码和大家都能看懂的名称，并选择类别：年假、事假、无薪假或其他。单位始终为天；代码和类别之后不能更改。</value></data>
+  <data name="Help.LEAVETYPES.Step2Title" xml:space="preserve"><value>设置余额、审批和上限</value></data>
+  <data name="Help.LEAVETYPES.Step2" xml:space="preserve"><value>选择该类型是否扣减休假余额，以及是否需要审批。您还可以设置每次申请的最多天数；对于扣减余额的类型，还可以设置结转到下一年的最多天数。无薪假从不扣减余额。</value></data>
+  <data name="Help.LEAVETYPES.Step3Title" xml:space="preserve"><value>停用而不是删除</value></data>
+  <data name="Help.LEAVETYPES.Step3" xml:space="preserve"><value>停用不再需要的类型：它不再供选择，但仍保留在记录中。以后可以重新启用。</value></data>
+  <data name="Help.LEAVETYPES.Immediate" xml:space="preserve"><value>保存、启用、停用</value></data>
 </root>

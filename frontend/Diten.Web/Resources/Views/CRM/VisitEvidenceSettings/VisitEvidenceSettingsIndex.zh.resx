@@ -60,7 +60,7 @@
   <data name="XNewTitle" xml:space="preserve"><value>新建限时例外</value></data>
   <data name="XRep" xml:space="preserve"><value>代表</value></data>
   <data name="XRules" xml:space="preserve"><value>要放宽的规则</value></data>
-  <data name="XRulesHint" xml:space="preserve"><value>阈值（距离、精度、短拜访）不能通过例外更改。</value></data>
+  <data name="XRulesHint" xml:space="preserve"><value>阈值（距离、精度、短时长）不能通过例外更改。</value></data>
   <data name="XFrom" xml:space="preserve"><value>开始</value></data>
   <data name="XTo" xml:space="preserve"><value>结束</value></data>
   <data name="XReason" xml:space="preserve"><value>理由</value></data>
@@ -75,7 +75,7 @@
   <data name="F_photoMode" xml:space="preserve"><value>照片</value></data>
   <data name="F_doctorConfirmation" xml:space="preserve"><value>医生确认（签名）</value></data>
   <data name="F_durationConsistency" xml:space="preserve"><value>时长一致性</value></data>
-  <data name="F_shortVisitSeconds" xml:space="preserve"><value>短拜访阈值</value></data>
+  <data name="F_shortVisitSeconds" xml:space="preserve"><value>短时长阈值</value></data>
   <data name="D_locationMode_required" xml:space="preserve"><value>必需：代表不在机构附近时无法开始拜访。</value></data>
   <data name="D_locationMode_info" xml:space="preserve"><value>仅记录：记录位置；拜访始终可以开始。</value></data>
   <data name="D_accountWithoutLocation" xml:space="preserve"><value>当机构记录没有坐标时</value></data>
@@ -89,7 +89,7 @@
   <data name="Opt_accountWithoutLocation_block" xml:space="preserve"><value>阻止</value></data>
   <data name="R_radiusMeters" xml:space="preserve"><value>50–5000 米 · 租户默认 300</value></data>
   <data name="R_maxAccuracyMeters" xml:space="preserve"><value>10–1000 米 · 租户默认 150</value></data>
-  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 秒 · 短于此时长的拜访会被标记。</value></data>
+  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 秒 · 时长低于此值的拜访会被标记。</value></data>
   <data name="G_location" xml:space="preserve"><value>位置</value></data>
   <data name="G_photo" xml:space="preserve"><value>照片</value></data>
   <data name="G_approval" xml:space="preserve"><value>确认与时长</value></data>
@@ -112,7 +112,7 @@
   <data name="PvAccuracy" xml:space="preserve"><value>定位精度低于 {0} 米时视为无效。</value></data>
   <data name="PvNoLocationFlag" xml:space="preserve"><value>在无坐标的机构，拜访可开始并会被标记。</value></data>
   <data name="PvNoLocationBlock" xml:space="preserve"><value>在无坐标的机构，无法开始拜访。</value></data>
-  <data name="PvShort" xml:space="preserve"><value>短于 {0} 秒的拜访会被标记。</value></data>
+  <data name="PvShort" xml:space="preserve"><value>时长低于 {0} 秒的拜访会被标记。</value></data>
   <data name="Reps" xml:space="preserve"><value>{0} 名代表</value></data>
   <data name="AllFields" xml:space="preserve"><value>所有字段均已填写</value></data>
   <data name="DefaultPolicy" xml:space="preserve"><value>默认值 · 尚未保存</value></data>

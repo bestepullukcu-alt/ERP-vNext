@@ -88,6 +88,7 @@
 
         if (!execution.ok) { return notice(C.errorText(execution.errors, L) || L.LoadFailed || '', false); }
         state.slides = C.deck(presentation.ok ? presentation.data : null);
+        state.short = C.isShort(presentation.ok ? presentation.data : null, execution.data); // WP-VW-W4-FIX-g (§NE 6)
         (presentation.ok && presentation.data ? presentation.data.objectionCategories || [] : []).forEach(c => {
             state.categories[c.code] = c.label;
             state.categoryList.push(c);
@@ -163,6 +164,7 @@
         show('vp-notice', false);
         root.classList.remove('vp-desktop', 'vp-tablet', 'vp-phone', 'vp-panel-open');
         root.classList.add('vp-' + state.device);
+        root.classList.toggle('vp-short', state.short && state.phase === 'run'); // the doctor's screen is not drawn, the rep's side fills the page
         if (state.panelOpen) { root.classList.add('vp-panel-open'); }
         if (state.phase === 'summary') {
             show('vp-split', false);
@@ -176,7 +178,7 @@
         show('vp-split', true);
         show('vp-topbar', state.device !== 'phone');
         renderTopbar();
-        renderDoc();
+        if (!state.short) { renderDoc(); } // WP-VW-W4-FIX-g — no slide side on a short visit
         renderRep();
         renderPin();
     }
@@ -260,6 +262,10 @@
         const tablet = state.device === 'tablet';
         // WP-VW-W4-FIX-e (§0.11) — no slide and no product card: no preview, navigation, product strip or Marks tab
         const empty = !state.slides.length;
+        // WP-VW-W4-FIX-g (§NE 6) — a short visit: the same bare layout, one tab (the visit's notes), "open the presentation"
+        const short = !!state.short;
+        const bare = empty || short;
+        if (short) { state.tab = 'note'; }
         if (empty && state.tab === 'marks') { state.tab = 'notes'; }
         const extra = !!slide && !!XC && XC.isExtra(slide);
         const add = canAdd()
@@ -271,20 +277,23 @@
             + (state.device === 'phone' ? '<a class="vp-icon-btn" href="' + esc(workspaceUrl) + '" aria-label="' + esc(L.BackToWorkspace || '') + '"><i class="bx bx-chevron-left vp-flip"></i></a>' : '')
             + '<div class="flex-grow-1" style="min-width:0"><div class="vp-muted small">' + esc(L.RepTitle || '') + '</div><div class="vp-rep-name">' + esc(visitName()) + '</div></div>'
             + (tablet && state.pin.phase === 'open' ? '<button type="button" class="vp-btn-outline" data-act="relock">' + esc(L.BackToDoctor || '') + '</button>' : '')
-            + (tablet && state.pin.phase === 'none' ? '<button type="button" class="vp-btn-primary" data-act="doctor-mode"><i class="bx bx-lock-alt"></i> ' + esc(L.DoctorMode || '') + '</button>' : '')
+            + (tablet && !short && state.pin.phase === 'none' ? '<button type="button" class="vp-btn-primary" data-act="doctor-mode"><i class="bx bx-lock-alt"></i> ' + esc(L.DoctorMode || '') + '</button>' : '')
             + '</div>'
-            + (empty ? '' : '<div class="vp-strip"><span class="vp-pulse"></span><span class="vp-strip-product" id="vp-prod-timer"></span>'
+            + (bare ? '' : '<div class="vp-strip"><span class="vp-pulse"></span><span class="vp-strip-product" id="vp-prod-timer"></span>'
                 + (extra ? '<span class="vp-extra-tag">' + esc(L.XpExtra || '') + '</span>' : '') + '<span class="vp-strip-total" id="vp-total"></span></div>')
             + '</div>';
 
         const tabs = '<div class="vp-tabs" role="tablist">'
-            + [['notes', 'bx-notepad', L.TabNotes, 0], ['marks', 'bx-flag', L.TabMarks, C.markCount(m)], ['note', 'bx-edit', L.TabNote, state.note ? 1 : 0]]
+            + (short ? [['note', 'bx-notepad', L.TabNotes, state.note ? 1 : 0]] : [['notes', 'bx-notepad', L.TabNotes, 0], ['marks', 'bx-flag', L.TabMarks, C.markCount(m)], ['note', 'bx-edit', L.TabNote, state.note ? 1 : 0]])
                 .filter(t => !(empty && t[0] === 'marks'))
                 .map(t => '<button type="button" role="tab" class="vp-tab' + (state.tab === t[0] ? ' active' : '') + '" aria-selected="' + (state.tab === t[0])
                     + '" data-act="tab" data-tab="' + t[0] + '"><i class="bx ' + t[1] + '"></i>' + esc(t[2] || '') + (t[3] ? '<span class="vp-count">' + t[3] + '</span>' : '') + '</button>').join('')
             + '</div>';
 
-        const preview = empty
+        const preview = short
+            ? '<div class="vp-rep-top"><div class="vp-empty-rep vp-short-note"><span>' + esc(L.LightVisitText || '') + '</span>'
+                + '<button type="button" class="vp-btn-outline" data-act="open-presentation"><i class="bx bx-slideshow"></i> ' + esc(L.OpenPresentation || '') + '</button></div>' + tabs + '</div>'
+            : empty
             ? '<div class="vp-rep-top"><div class="vp-empty-rep">' + esc(L.NoSlides || '') + '</div>' + add + tabs + '</div>'
             : '<div class="vp-rep-top">'
             + '<div class="d-flex gap-2 align-items-center"><div class="vp-mini">' + (slide ? '<span class="vp-mini-kick">' + esc(product) + '</span><span class="vp-mini-title">' + esc(slide.title || '') + '</span>' : '') + '</div>'
@@ -664,7 +673,7 @@
     }
 
     const body = () => C.captureBody({
-        kind: state.kind, slides: state.slides, timers: state.timers, marks: state.marks, note: state.note,
+        kind: state.kind, slides: state.short ? [] : state.slides, timers: state.timers, marks: state.marks, note: state.note,
         personalNotes: state.personalNotes, coVisitorUserIds: state.coVisitorUserIds
     });
 
@@ -802,6 +811,7 @@
                 break;
             }
             case 'add-product': openAdd(); break; // WP-VW-W4-FIX-e
+            case 'open-presentation': state.short = false; state.tab = 'notes'; render(); break; // WP-VW-W4-FIX-g (K-g4) — today's full page
             case 'add-cancel': renderAdd(false); break;
             case 'add-save': saveAdd(); break;
             case 'finish': renderConfirm(true); break;
@@ -884,7 +894,7 @@
     });
     window.setInterval(() => {
         if (state.phase !== 'run') { return; }
-        C.tick(state.timers, current(), state.visible, 1);
+        C.tick(state.timers, state.short ? null : current(), state.visible, 1); // a short visit presents nothing until the presentation is opened
         if (state.visible) { state.sinceCapture++; }
         updateClocks();
         if (state.sinceCapture >= C.CAPTURE_EVERY_SECONDS) { capture(); }

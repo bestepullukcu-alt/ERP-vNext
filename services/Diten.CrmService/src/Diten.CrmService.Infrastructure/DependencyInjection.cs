@@ -115,6 +115,8 @@ public static class DependencyInjection
         services.AddHttpClient<Application.Features.Commercial.Pricing.IPricingLegalEntityDirectory, Commercial.MdmPricingLegalEntityDirectory>();
         services.AddSingleton<Application.Features.Commercial.Pricing.IPriceListFileParser, Commercial.PriceListFileParser>();
         services.AddSingleton<Application.Features.Commercial.Pricing.IPricingApprovalSettings, Commercial.ConfigurationPricingApprovalSettings>();
+        // MOD-0156-FU03 — the write gate of the rules' destination country, distributor and cost bearer; closed unless set to true.
+        services.AddSingleton<Application.Features.Commercial.Pricing.IPricingScopedRuleSettings, Commercial.ConfigurationPricingScopedRuleSettings>();
         // WP-VW-W6 W6-BE-a — MOD-0168: MDM (seller legal entity, SKUs) and Platform line managers through the Gateway with the
         // caller's token; the e-mail events and the depot transmission stay unwired until W6-BE-c (log line / "deferred").
         services.AddHttpClient<Application.Features.Commercial.PreOrders.IPreOrderMdmDirectory, Commercial.MdmPreOrderDirectory>();

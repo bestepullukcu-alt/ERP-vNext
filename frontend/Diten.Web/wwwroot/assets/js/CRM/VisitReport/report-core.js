@@ -19,13 +19,14 @@
  *   suggestionText(key, L, stageLabel)    the key in the rep's words
  *   missing(body, ctx, extra)             the server's completeness rules + the total rule + the amendment reason
  *   missingDoctor(body, ctx, need)        the doctor part (products, doctor level, off-label)
- *   steps(kind, body, names)              the wizard steps (general → products → safety → doctor → summary)
+ *   steps(kind, body, names, light)       the wizard steps (general → products → safety → doctor → summary); WP-VW-W4-FIX-g —
+ *                                         a short visit: general → ONE products step → safety → summary
  *   addProductAt(step, sections)          WP-VW-W4-FIX-e — "+ unplanned product presented": under the LAST product step;
  *                                         with no product step at all, at the end of the General step
  *   sectionTag(section)                   WP-VW-W4-FIX-e — 'extra' (the rep's extra product: never advances the journey),
  *                                         'unplanned' (added in the report) or null (a plan product)
- *   stepOf(missingRow, kind)              the step a missing answer jumps to
- *   missingByStep(rows, kind)             { stepKey: count }
+ *   stepOf(missingRow, kind, light)       the step a missing answer jumps to
+ *   missingByStep(rows, kind, light)      { stepKey: count }
  *   editWindow(submittedAt, nowMs)        the 60-minute free correction ({ open, minutesLeft })
  *   hoursLeft(deadline, nowMs)            the report deadline chip
  *   cycleAdvantage(competitor, code)      none → + (advantage) → − (disadvantage) → none
@@ -85,8 +86,12 @@
         productId: productId, unplanned: !!unplanned, presentedSteps: [], matchedPlan: null, minutes: null,
         visitSuccessCode: null, commitmentCode: null, interestCode: null, adoptionStageCode: null, potential: null,
         shareBucketCode: null, competitors: [], noCompetitor: false, objections: [], noObjection: false,
-        requests: [], noRequest: false, sample: null, noSample: false, nextMessage: null, nextMessageSuggestion: null
+        requests: [], noRequest: false, sample: null, noSample: false, nextMessage: null, nextMessageSuggestion: null,
+        presented: null // WP-VW-W4-FIX-g — "was it presented?", asked on a short report only (the CRM clears it on a full one)
     });
+
+    /** "+ unplanned product presented": the section added in the report; on a short report the question is answered with it. */
+    const addedSection = (productId, light) => Object.assign(emptySection(productId, true), light ? { presented: true } : {});
 
     /** The editable body: the stored (or pre-filled) v2 body, every list present. */
     const bodyOf = prefill => {
@@ -114,6 +119,7 @@
         const flagged = sections.some(s => typeof s.potentialAsked === 'boolean');
         return {
             kind: p.reportKind || 'doctor',
+            light: p.visitDepth === 'light', // WP-VW-W4-FIX-g — the stored visit's depth, as the server says it
             plannedProductIds: sections.filter(s => !s.unplanned).map(s => s.productId),
             duePotentialProductIds: flagged
                 ? sections.filter(s => s.potentialAsked === true).map(s => s.productId)
@@ -244,7 +250,7 @@
             if (typeof api.missingPharmacy === 'function') { api.missingPharmacy(b, c, need); } // WEB-b
         } else {
             missingDoctor(b, c, need);
-            totalRule(b, extra && extra.prefill, c).forEach(r => need(false, r.asked ? 'product' : 'doctor', r.asked ? r.productId : null,
+            (c.light ? [] : totalRule(b, extra && extra.prefill, c)).forEach(r => need(false, r.asked ? 'product' : 'doctor', r.asked ? r.productId : null,
                 r.asked ? 'potentialExceedsTotal' : 'totalBelowProducts'));
         }
         if (extra && extra.amend) { need(has(extra.reason), 'summary', null, 'amendReason'); }
@@ -256,9 +262,13 @@
         const safety = b.safety || {};
         need(has(g.metContactId), 'general', null, 'metContactId');
         need(safety.offLabelRequest === true || safety.offLabelRequest === false, 'safety', null, 'offLabelRequest');
-        need(!c.totalDue || (b.doctor && num(b.doctor.totalMonthlyPatients) !== null), 'doctor', null, 'totalMonthlyPatients');
         const sections = b.productSections || [];
         (c.plannedProductIds || []).filter(p => !sections.some(s => s.productId === p)).forEach(p => need(false, 'product', p, 'section'));
+        if (c.light) { // WP-VW-W4-FIX-g — the short report asks one answer per product and nothing else
+            sections.forEach(s => need(s.presented === true || s.presented === false, 'product', s.productId, 'presented'));
+            return;
+        }
+        need(!c.totalDue || (b.doctor && num(b.doctor.totalMonthlyPatients) !== null), 'doctor', null, 'totalMonthlyPatients');
         sections.forEach(s => {
             const id = s.productId;
             const m = num(s.minutes);
@@ -285,8 +295,9 @@
 
     // ── the steps ─────────────────────────────────────────────────────────────────────────────────────────────
     /** The doctor report: general → one step per product → follow-up + safety → the doctor profile card → summary. */
-    const steps = (kind, body, names) => {
+    const steps = (kind, body, names, light) => {
         if (kind === 'pharmacy' && typeof api.pharmacySteps === 'function') { return api.pharmacySteps(body, names); } // WEB-b
+        if (light && kind !== 'pharmacy') { return ['general', 'products', 'safety', 'summary'].map(k => ({ key: k })); } // WP-VW-W4-FIX-g
         const out = [{ key: 'general' }];
         ((body && body.productSections) || []).forEach(s => out.push({
             key: 'p:' + s.productId, productId: s.productId, unplanned: !!s.unplanned, extra: !!s.extra,
@@ -302,6 +313,7 @@
     const addProductAt = (step, sections) => {
         const list = sections || [];
         if (!step) { return false; }
+        if (step.key === 'products') { return true; } // WP-VW-W4-FIX-g — the short report's one products step
         if (!list.length) { return step.key === 'general'; }
         return !!step.productId && step.productId === list[list.length - 1].productId;
     };
@@ -309,17 +321,17 @@
     /** WP-VW-W4-FIX-e — the tag over a product step (the server sets `extra` from the visit's frozen item). */
     const sectionTag = section => (!section ? null : section.extra ? 'extra' : section.unplanned ? 'unplanned' : null);
 
-    const stepOf = (row, kind) => {
+    const stepOf = (row, kind, light) => {
         if (!row) { return 'summary'; }
         if (kind === 'pharmacy' && typeof api.pharmacyStepOf === 'function') { return api.pharmacyStepOf(row); } // WEB-b
-        if (row.section === 'product' && row.productId) { return 'p:' + row.productId; }
+        if (row.section === 'product' && row.productId) { return light ? 'products' : 'p:' + row.productId; }
         if (row.section === 'general' || row.section === 'safety' || row.section === 'doctor') { return row.section; }
         return 'summary';
     };
 
-    const missingByStep = (rows, kind) => {
+    const missingByStep = (rows, kind, light) => {
         const out = {};
-        (rows || []).forEach(r => { const k = stepOf(r, kind); out[k] = (out[k] || 0) + 1; });
+        (rows || []).forEach(r => { const k = stepOf(r, kind, light); out[k] = (out[k] || 0) + 1; });
         return out;
     };
 
@@ -485,7 +497,7 @@
     const api = {
         EDIT_WINDOW_MINUTES, MIN_MINUTES, MAX_MINUTES, MAX_NEXT_MESSAGE, MAX_GENERAL_NOTE, MAX_SAMPLE,
         ADOPTION_STAGES, SHARE_BUCKETS, RESOLUTIONS, KINDS, SETS,
-        optionLabel, options, emptySection, bodyOf, contextOf,
+        optionLabel, options, emptySection, addedSection, bodyOf, contextOf,
         indicationTotal, doctorTotal, hasIndications, potentialAsked, storedPotential, totalRule, potentialClass, opportunity, preview,
         suggestionKey, suggestionText,
         missing, missingDoctor, steps, stepOf, missingByStep, groupCounts, addProductAt, sectionTag,

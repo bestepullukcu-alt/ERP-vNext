@@ -372,4 +372,9 @@
   <data name="UnpProductsLabel" xml:space="preserve"><value>Products (optional)</value></data>
   <data name="EditProducts" xml:space="preserve"><value>Edit products</value></data>
   <data name="XpEditTitle" xml:space="preserve"><value>Products of the visit</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>Short visit</value></data>
+  <data name="UnpLightVisit" xml:space="preserve"><value>Short visit</value></data>
+  <data name="UnpLightHint" xml:space="preserve"><value>No presentation is required; a short report is filled in.</value></data>
+  <data name="Err_planned_visit_depth_invalid" xml:space="preserve"><value>The kind of visit is not recognised; reload the page and try again.</value></data>
+  <data name="Err_planned_visit_depth_unplanned_only" xml:space="preserve"><value>A short visit can only be chosen for an unplanned visit.</value></data>
 </root>

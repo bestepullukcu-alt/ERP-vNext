@@ -43,7 +43,7 @@ public sealed class PriceResolver : IPriceResolver
         string countryCode, DateOnly asOf, IReadOnlyCollection<Guid> skuIds, CancellationToken cancellationToken)
     {
         var published = await _lists.ListPublishedAsync(tenantId, legalEntityId, (countryCode ?? string.Empty).Trim().ToUpperInvariant(),
-            cancellationToken);
+            sellerAccountId: null, cancellationToken);
         var list = PricingCommon.InForceOn(published.Where(l => l.TenantId == tenantId), asOf);
         if (list is null)
         {

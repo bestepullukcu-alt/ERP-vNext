@@ -372,4 +372,9 @@
   <data name="UnpProductsLabel" xml:space="preserve"><value>المنتجات (اختياري)</value></data>
   <data name="EditProducts" xml:space="preserve"><value>تعديل المنتجات</value></data>
   <data name="XpEditTitle" xml:space="preserve"><value>منتجات الزيارة</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>زيارة قصيرة</value></data>
+  <data name="UnpLightVisit" xml:space="preserve"><value>زيارة قصيرة</value></data>
+  <data name="UnpLightHint" xml:space="preserve"><value>العرض التقديمي غير إلزامي؛ ويُملأ تقرير قصير.</value></data>
+  <data name="Err_planned_visit_depth_invalid" xml:space="preserve"><value>نوع الزيارة غير معروف؛ أعد تحميل الصفحة وحاول مجددًا.</value></data>
+  <data name="Err_planned_visit_depth_unplanned_only" xml:space="preserve"><value>لا يمكن اختيار الزيارة القصيرة إلا لزيارة غير مخططة.</value></data>
 </root>

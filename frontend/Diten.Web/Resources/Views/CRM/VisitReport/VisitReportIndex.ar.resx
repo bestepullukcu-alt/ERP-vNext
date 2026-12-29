@@ -289,4 +289,13 @@
   <data name="ExtraTag" xml:space="preserve"><value>منتج إضافي</value></data>
   <data name="AddUnplannedSearch" xml:space="preserve"><value>ابحث عن منتج (حرفان على الأقل)</value></data>
   <data name="AddUnplannedNoMatch" xml:space="preserve"><value>لا يوجد منتج مطابق.</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>زيارة قصيرة</value></data>
+  <data name="StepProducts" xml:space="preserve"><value>المنتجات</value></data>
+  <data name="PresentedQuestion" xml:space="preserve"><value>هل تم عرضه؟</value></data>
+  <data name="PresentedYes" xml:space="preserve"><value>تم العرض</value></data>
+  <data name="PresentedNo" xml:space="preserve"><value>لم يُعرض</value></data>
+  <data name="LightProductsHint" xml:space="preserve"><value>حدّد لكل منتج فقط ما إذا كان قد عُرض.</value></data>
+  <data name="LightNoProducts" xml:space="preserve"><value>لا يوجد منتج في هذه الزيارة؛ أضف منتجًا إن كنت قد عرضته.</value></data>
+  <data name="LightProductAdded" xml:space="preserve"><value>تمت إضافة {0} كمنتج معروض.</value></data>
+  <data name="Field_presented" xml:space="preserve"><value>هل تم عرضه</value></data>
 </root>

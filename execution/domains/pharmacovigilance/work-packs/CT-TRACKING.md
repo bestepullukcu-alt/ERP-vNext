@@ -1,10 +1,22 @@
 # PVG İş Takibi
 
-Son güncelleme: **2026-12-23 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; PR #460 kesin başı `b5639b2569ce44ecb836a3a941e4bb56803ad11e`, main merge `22d30cc75b75215c6efc3094cebe0ef9c0c470b6`. Bu güncelleme yerel CT kayıtlarıdır; yeni ürün, push veya canlı kullanım izni değildir. Çelişkide kuyruk ve kesin kaynağa bağlı kayıt esas alınır.
+Son güncelleme: **2026-12-28 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; PR #460 kesin başı `b5639b2569ce44ecb836a3a941e4bb56803ad11e`, main merge `22d30cc75b75215c6efc3094cebe0ef9c0c470b6`. Bu güncelleme yerel CT kayıtlarıdır; yeni ürün, push veya canlı kullanım izni değildir. Çelişkide kuyruk ve kesin kaynağa bağlı kayıt esas alınır.
 
 Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai bağlantısı web okuyucusunda erişilemedi, içeriği/rolü doğrulanmadı. Yeni bir site veya farklı tasarım açılmadı. SOP22.2/9 uyarınca aynı iş listesi bu Markdown dosyasında tutulur; uygun Artifact aracı geldiğinde mevcut tek sayfayla eşleştirilir. Onay kutuları durum gösterimidir; değişiklik için PVG Control Tower sohbetine yazılır.
 
 ## Güncel odak
+
+- **Belge:** 28 Aralık hazırlık dalgası: mevcut RBAC/Workflow/Field/Evidence kaynak haritalarına TraceBundle ve retention sınır taslakları eklendi; ayrı teknik yazarlar ve bağımsız incelemeler UYGUN/açık0. Bu tur kod0/iki yeni ana belge; altı sözleşme kaynak taslağı imzalı adapter veya operasyonel kabul değildir. Güncel indeks `docs/records/audits/2026-12/pvg-trace-retention-preparation-30/M103-PREPARATION-INDEX.json`; source consumer6ff/provider202dde ayrı snapshot'lardır. AuditEvent/DL5 tüketimi ayrı donuktur; yeni READY/WP/kod GO yoktur.
+
+- **Karar:** GitHub salt-okunur ölçümünde PR568 state MERGED, 24 Aralık12:51:17UTC, merge745a0c861a41bed7cca4755973bd530911150626 doğrulandı. Bu PR'a bağlı eski push beklemesi bitmiştir; önceki open/unmerged/CI-retry/CLI-yok satırları tarihli gözlemlerdir. Root güncel main202dde'yi yalnız kendi CT dalına yerelde aldı. Birleşik hazırlık farkı doğrulanıp tek sonraki PR açılacaktır; yeni PR merge'ü Root tarafından yapılmaz. Kanıt `docs/records/audits/2026-12/pvg-trace-retention-preparation-30/ROOT-PR568-OBSERVATION.json`.
+
+- **Karar:** Beste 23 Aralıkta iki exact paket için HIGH onaylayıcı olarak belirlenmiştir; 28 Aralık main202dde exact hedef onay satırı0. İstek taslağı gönderim veya alınmış onay kanıtı değildir; normal check/registered WP/prompt/worker/Root kod GO ayrı kalır. AT kişi değil roldür. Operasyonel runtime ve DL5'in FU03 DL3…6 + Ali kod izni koşulu korunur. M'de yeni supplier DL3/4 kabul kayıtları queue veya PVG E5 ile eşitlenmez; QPPV audit yılı TBD, archive/void özel imzası slice1 intake kritik yoluna topluca eklenmez.
+
+- **Karar:** MOD0286-FU02 yalnız belirtilen createList arama/kayıtlı-görünüm değişikliği için PVG tüketici izni verildi; kullanıcı Ali/CT·Destek'e ilettiğini bildirdi. Mobil MOD0230 canlı kullanımı ve 30Aralık canlı tarihi onaylanmadı; source-owner imzaları, uygulanabilir doğrulama/eğitim ve isimle vaka takip sorumlusu/yedeği ayrı açık. Bunlar ürün değişikliği, rol grant'ı veya deploy değildir. Yönetim kaydı `docs/records/audits/2026-12/pvg-field-evidence-preparation-29/CT-DECISIONS-2026-12-28.json`.
+
+Önceki odak maddeleri aşağıda kendi tarihli kaynaklarıyla korunur; bugünkü durum için üstteki 28 Aralık ölçümleri esas alınır.
+
+- **Karar:** Ali 2026-12-23 MOD-0231 koşullu DL3 producer-only tek yeni test dosyası/sıfır ürün tipi kapsamını seçti. AT rol etiketi korunur, kişi eşlemesi aranmaz. İki exact paket için HIGH onaylayıcı Beste olarak belirlendi; bu belirleme henüz onay cümlesi değildir. Tam yol/SHA256 içeren istek hazır, bağımsız belge kontrolü UYGUN; approvals.tsv değişmedi. Kayıt: docs/records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md. Kod0/ana onay isteği1; yeni kod GO/operasyon/merge yok. Küçük kayıtlar yerel CT commit'inde birikir.
 
 - **Belge:** Exact3667f7989 uzak CT dalı/PR568 başında doğrulandı; PR Ready/open/unmerged, merge yok. Tekrar push olmadan recovery ref ölçümü korundu. İlk366CI39check:7başarılı/17çalışıyor/15kuyrukta; eski05740/40 bu başa taşınmadı. Ayrı yazar+geçmişsiz reviewer ile tek uygulama giriş karar özeti UYGUN/açık0; Root19kaynakpini uyuşmazlık0. Kod0/ana belge1; yeni kapsam/kimlik/onay veya runtime yok. KişiHIGH/exactscope/normalaraç ve uygulamaistem bağları ayrı açık. Kaynak docs/records/audits/2026-12/pvg-ct-publish-and-entry-20/REPORT.md; kalıcı CT push izni alındı, main/force/merge yok.
 

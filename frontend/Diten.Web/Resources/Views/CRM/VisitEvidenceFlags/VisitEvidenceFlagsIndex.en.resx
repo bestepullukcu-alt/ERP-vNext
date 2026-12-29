@@ -64,7 +64,7 @@
   <data name="Flag_location_missing" xml:space="preserve"><value>Location not obtained</value></data>
   <data name="Flag_location_inaccurate" xml:space="preserve"><value>Low location accuracy</value></data>
   <data name="Flag_account_location_unknown" xml:space="preserve"><value>No institution location</value></data>
-  <data name="Flag_short_visit" xml:space="preserve"><value>Short visit</value></data>
+  <data name="Flag_short_visit" xml:space="preserve"><value>Short duration</value></data>
   <data name="Flag_started_with_exception" xml:space="preserve"><value>Started with an exception</value></data>
   <data name="Flag_qr_not_issued" xml:space="preserve"><value>Institution has no QR code</value></data>
   <data name="Flag_qr_invalid" xml:space="preserve"><value>Invalid QR</value></data>

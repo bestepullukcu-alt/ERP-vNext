@@ -532,6 +532,9 @@
   <data name="SignedNote" xml:space="preserve">
     <value>جزء من مستند الطلب.</value>
   </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>تغيّر الموزّع الذي يبيع عبر هذا المستودع، لذلك حُذف التوقيع. اطلب من الصيدلي التوقيع مرة أخرى ثم أرسل الطلب.</value>
+  </data>
   <data name="Resign" xml:space="preserve">
     <value>التوقيع مجددًا</value>
   </data>
@@ -594,6 +597,15 @@
   </data>
   <data name="CancelConfirm" xml:space="preserve">
     <value>إلغاء الطلب</value>
+  </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>لا يمكن فتح طلب جديد. هل تريد إلغاء هذا الطلب فقط؟</value>
+  </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>لم يعد من الممكن استخدام صيدلية الطلب.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>لم يعد من الممكن استخدام مستودع الطلب.</value>
   </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>أُلغي الطلب المسبق.</value>

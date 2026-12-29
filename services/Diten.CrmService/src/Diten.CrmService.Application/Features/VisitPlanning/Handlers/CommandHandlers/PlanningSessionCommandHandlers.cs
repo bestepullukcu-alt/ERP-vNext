@@ -17,14 +17,21 @@ public sealed class CreatePlanningSessionHandler : IRequestHandler<CreatePlannin
     private readonly IPlanningSessionRepository _repository;
     private readonly ICallerScope _caller;
     private readonly IUserDisplayNameResolver _userNames;
+    private readonly Features.CyclePeriod.Read.ICyclePeriodReader _periods;
     private readonly IStrategyTemplateProductReferenceValidator? _products;
+    private readonly TimeProvider _clock;
 
     public CreatePlanningSessionHandler(
         ITenantContext tenant, IActorContext actor, IPlanningSessionRepository repository,
         ICallerScope caller, IUserDisplayNameResolver userNames,
+        // WP-VW-W4-FIX-k — required: a new plan is never written without proving its period.
+        Features.CyclePeriod.Read.ICyclePeriodReader periods,
         // WP-VP-3C — the MDM Global Product proof of a picked product (fail-closed).
-        IStrategyTemplateProductReferenceValidator? products = null)
+        IStrategyTemplateProductReferenceValidator? products = null,
+        TimeProvider? clock = null)
     {
+        _periods = periods;
+        _clock = clock ?? TimeProvider.System;
         _products = products;
         _caller = caller;
         _userNames = userNames;
@@ -77,6 +84,26 @@ public sealed class CreatePlanningSessionHandler : IRequestHandler<CreatePlannin
                 StatusCode = 409,
                 IsSuccessful = false
             };
+        }
+
+        // WP-VW-W4-FIX-k (K-k1, K-k2) — a NEW plan needs an open period: one of the tenant's own (missing, deleted and
+        // foreign are the same 404), not closed, whose last day is today or later. After the ownership and "already has a
+        // plan" answers, so a rep still reaches the existing plan of a period that is over.
+        if (await _periods.GetByIdAsync(request.CyclePeriodId, cancellationToken) is not { } period)
+        {
+            return Response<Guid>.Fail(
+                new[] { PlanningSessionErrorCodes.PeriodNotFound, "The period does not exist." }, 404);
+        }
+
+        if (string.Equals(period.CycleStatus, CyclePeriodStatuses.Closed, StringComparison.Ordinal)
+            || DateOnly.FromDateTime(period.EndDate.UtcDateTime) < PlanningWeekCalendar.Today(_clock.GetUtcNow()))
+        {
+            return Response<Guid>.Fail(
+                new[]
+                {
+                    PlanningSessionErrorCodes.PeriodNotOpen,
+                    "The period is closed or already over; a new plan needs an open period."
+                }, 409);
         }
 
         // WP-VP-3C (K-7, S-4) — a product pick given on create is checked like on update.
@@ -706,6 +733,10 @@ public static class PlanningSessionErrorCodes
     public const string WeekAlreadyApproved = "week_already_approved";
     public const string WeekNotApproved = "week_not_approved";
     public const string ReopenReasonRequired = "reopen_reason_required";
+
+    // WP-VW-W4-FIX-k — a new plan's period
+    public const string PeriodNotFound = "planning_session_period_not_found";
+    public const string PeriodNotOpen = "planning_session_period_not_open";
 
     /// <summary>The cancellation reason a reopened week writes on the visits it cancels.</summary>
     public const string WeekReopenedCancellationReason = "week_reopened";

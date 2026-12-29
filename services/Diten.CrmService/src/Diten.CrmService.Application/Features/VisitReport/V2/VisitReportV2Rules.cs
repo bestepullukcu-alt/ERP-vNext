@@ -27,7 +27,9 @@ public sealed record VisitReportV2CheckContext(
     bool PharmacyCompetitorsListed,
     IReadOnlySet<Guid>? IndicationProductIds = null,
     Guid? PharmacyProductId = null,
-    bool PharmacyProductsUnavailable = false);
+    bool PharmacyProductsUnavailable = false,
+    bool Light = false);
+// WP-VW-W4-FIX-g (§NE 2) — Light: the SHORT report of a quick visit. Read from the STORED plan, never from the client.
 // WP-VW-W4 (W4-FIX-d, G-9) — PharmacyProductId: the product a pharmacy report's competitor list is probed with and its
 // proposals are filed under (the plan's first product, else the first stock / sales GSKU's global product);
 // PharmacyProductsUnavailable: MDM could not map the GSKUs (the old plan-only rule applied, the submit warns).
@@ -99,6 +101,8 @@ public static class VisitReportV2Rules
         ApplyServerFields(section, plan, execution);
         var seconds = execution?.ProductTimings.Where(t => t.ProductId == productId).Sum(t => t.Seconds) ?? 0;
         section.Minutes = seconds > 0 ? Math.Clamp((seconds + 59) / 60, VisitReportV2Limits.MinMinutes, VisitReportV2Limits.MaxMinutes) : null;
+        // WP-VW-W4-FIX-g — the short report: a product the presentation timed was presented; else the rep answers.
+        section.Presented = seconds > 0 && PlannedVisitDepths.IsLight(plan) ? true : null;
 
         var mark = execution?.Marks.FirstOrDefault(m => m.ProductId == productId);
         if (mark is not null)
@@ -154,6 +158,11 @@ public static class VisitReportV2Rules
         return warnings;
     }
 
+    /// <summary>WP-VW-W4-FIX-g (F-6) — a short report is sent without the sales rows that carry no trend (left in a draft; the
+    /// short report has no step to answer them). A row with its trend stays. Mirror: report-pharmacy-core.js sentBody.</summary>
+    public static void DropUnansweredSales(VisitReportV2Body body)
+        => body.Pharmacy?.Sales?.RemoveAll(r => string.IsNullOrWhiteSpace(r.TrendCode));
+
     /// <summary>The members only the server sets (the steps shown, the plan match, the suggestion) — recomputed on every write.</summary>
     public static void ApplyServerFields(VisitReportProductSection section, Domain.Entities.PlannedVisit plan, Domain.Entities.VisitExecution? execution)
     {
@@ -171,6 +180,7 @@ public static class VisitReportV2Rules
             : section.PresentedSteps.All(s => item.Steps.Any(p => p.StepId == s.StepId));
         section.NextMessageSuggestion = Suggestion(section.CommitmentCode, section.AdoptionStageCode);
         section.PotentialAsked = null; // pre-fill only (W4-FIX-b); never stored
+        if (!PlannedVisitDepths.IsLight(plan)) section.Presented = null; // WP-VW-W4-FIX-g — the short report's answer only
     }
 
     /// <summary>
@@ -235,17 +245,19 @@ public static class VisitReportV2Rules
 
             foreach (var row in pharmacy?.Sales ?? new List<VisitReportSalesRow>())
             {
-                Need(!string.IsNullOrWhiteSpace(row.TrendCode), VisitReportV2Sections.Pharmacy, row.GskuId, "sales.trendCode");
+                // WP-VW-W4-FIX-g (F-6) — the short report has no sales step: a row left in a draft cannot be answered there.
+                Need(context.Light || !string.IsNullOrWhiteSpace(row.TrendCode), VisitReportV2Sections.Pharmacy, row.GskuId, "sales.trendCode");
             }
 
-            Need(!context.PharmacyCompetitorsListed || (pharmacy?.Competitors.Count ?? 0) > 0 || pharmacy?.NoCompetitor == true,
+            // WP-VW-W4-FIX-g — the short report never asks the competitors.
+            Need(context.Light || !context.PharmacyCompetitorsListed || (pharmacy?.Competitors.Count ?? 0) > 0 || pharmacy?.NoCompetitor == true,
                 VisitReportV2Sections.Pharmacy, null, "competitors");
             return missing;
         }
 
         Need(general?.MetContactId is not null, VisitReportV2Sections.General, null, "metContactId");
         Need(safety?.OffLabelRequest is not null, VisitReportV2Sections.Safety, null, "offLabelRequest");
-        Need(!context.TotalDue || body.Doctor?.TotalMonthlyPatients is not null, VisitReportV2Sections.Doctor, null, "totalMonthlyPatients");
+        Need(context.Light || !context.TotalDue || body.Doctor?.TotalMonthlyPatients is not null, VisitReportV2Sections.Doctor, null, "totalMonthlyPatients");
 
         var sections = body.ProductSections ?? Array.Empty<VisitReportProductSection>();
         foreach (var planned in context.PlannedProductIds.Where(p => sections.All(s => s.ProductId != p)))
@@ -256,6 +268,13 @@ public static class VisitReportV2Rules
         foreach (var s in sections)
         {
             var id = s.ProductId;
+            if (context.Light)
+            {
+                // WP-VW-W4-FIX-g (§NE 2) — the short report: one answer per product, none of the full form's questions.
+                Need(s.Presented is not null, VisitReportV2Sections.Product, id, "presented");
+                continue;
+            }
+
             Need(s.Minutes is >= VisitReportV2Limits.MinMinutes and <= VisitReportV2Limits.MaxMinutes, VisitReportV2Sections.Product, id, "minutes");
             Need(!string.IsNullOrWhiteSpace(s.VisitSuccessCode), VisitReportV2Sections.Product, id, "visitSuccessCode");
             Need(!string.IsNullOrWhiteSpace(s.CommitmentCode), VisitReportV2Sections.Product, id, "commitmentCode");

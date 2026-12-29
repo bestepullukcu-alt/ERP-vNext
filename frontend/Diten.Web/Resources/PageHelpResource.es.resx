@@ -2096,7 +2096,7 @@
     <value>Gestionar la excepción</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Purpose" xml:space="preserve">
-    <value>Revise las señales de evidencia de las visitas iniciadas: ubicación lejana o ausente, visita corta, código QR no escaneado o no válido, inicio con excepción. Una señal es un indicio que revisar; por sí sola no significa que se haya incumplido una regla.</value>
+    <value>Revise las señales de evidencia de las visitas iniciadas: ubicación lejana o ausente, duración corta, código QR no escaneado o no válido, inicio con excepción. Una señal es un indicio que revisar; por sí sola no significa que se haya incumplido una regla.</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Audience" xml:space="preserve">
     <value>Gerentes de zona y equipo de operaciones comerciales</value>
@@ -2351,16 +2351,16 @@
     <value>Iniciar la visita</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4" xml:space="preserve">
-    <value>Después de la visita, haga clic en «Enviar el informe». Tiene 48 horas para el informe; después el registro se bloquea.</value>
+    <value>Después de la visita, haga clic en «Enviar el informe». Tiene 48 horas para el informe; después el registro se bloquea. Para una visita que no se realizó, elija «No realizada» o «Reprogramar» e indique el motivo.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4Title" xml:space="preserve">
-    <value>Informar</value>
+    <value>Informe o cierre</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5" xml:space="preserve">
-    <value>Para una visita que no se realizó, elija «No realizada» o «Reprogramar» e indique el motivo. Puede añadir una visita no planificada para hoy con «Visita no planificada».</value>
+    <value>Añada una visita para hoy con «Visita no planificada». Para un paso breve deje marcada «Visita corta»: la presentación no es obligatoria y basta un informe corto. La visita corta no cuenta para el objetivo de frecuencia; actualiza la fecha de la última visita. Desmárquela para la presentación y el informe completos.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5Title" xml:space="preserve">
-    <value>Cerrar lo que no ocurrió</value>
+    <value>Visitas no planificadas y cortas</value>
   </data>
   <data name="Help.PREORDERS.Purpose" xml:space="preserve">
     <value>Lista los prepedidos de farmacia que puede ver —los suyos, los de su equipo y los pendientes de su aprobación— con su estado y la respuesta del distribuidor.</value>
@@ -3162,4 +3162,13 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Revise el estado del borrador antes de elegir una acción. El triaje y la derivación aún no están disponibles.</value>
   </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>Defina los tipos de permiso y sus reglas.</value></data>
+  <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>Personal de recursos humanos que gestiona los permisos</value></data>
+  <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>Cree un tipo de permiso</value></data>
+  <data name="Help.LEAVETYPES.Step1" xml:space="preserve"><value>Asigne al tipo un código corto y un nombre que todos reconozcan, y elija su categoría: anual, justificado, no retribuido u otro. La unidad es siempre el día; el código y la categoría no se pueden cambiar después.</value></data>
+  <data name="Help.LEAVETYPES.Step2Title" xml:space="preserve"><value>Defina el saldo, la aprobación y los límites</value></data>
+  <data name="Help.LEAVETYPES.Step2" xml:space="preserve"><value>Indique si el tipo se descuenta del saldo de permisos y si necesita aprobación. Si quiere, fije el máximo de días por solicitud y, para un tipo que se descuenta del saldo, el máximo de días que pasan al año siguiente. El permiso no retribuido nunca se descuenta del saldo.</value></data>
+  <data name="Help.LEAVETYPES.Step3Title" xml:space="preserve"><value>Desactive en lugar de eliminar</value></data>
+  <data name="Help.LEAVETYPES.Step3" xml:space="preserve"><value>Desactive un tipo que ya no necesite: deja de ofrecerse, pero permanece en los registros. Puede volver a activarlo más adelante.</value></data>
+  <data name="Help.LEAVETYPES.Immediate" xml:space="preserve"><value>Guardar, activar, desactivar</value></data>
 </root>

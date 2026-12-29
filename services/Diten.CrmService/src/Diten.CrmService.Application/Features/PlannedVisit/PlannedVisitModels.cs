@@ -42,7 +42,9 @@ public sealed record PlannedVisitListItemDto(
     string? TargetDisplayName = null,
     string? AccountDisplayName = null,
     string? ContactDisplayName = null,
-    bool TargetInactive = false);
+    bool TargetInactive = false,
+    // WP-VW-W4-FIX-g (additive, last) — full | light (a quick unplanned visit); an older plan reads full.
+    string VisitDepth = Diten.CrmService.Domain.Entities.PlannedVisitDepths.Full);
 
 public sealed record PlannedVisitListDto(IReadOnlyList<PlannedVisitListItemDto> Items, int TotalCount);
 
@@ -105,7 +107,9 @@ public sealed record PlannedVisitDetailDto(
     // second) and the "lock + notify manager" flag. Same derivation as the execution calendar (VisitWorkStatus).
     string? WorkStatus = null,
     DateTimeOffset? ReportDeadline = null,
-    bool ManagerAttention = false);
+    bool ManagerAttention = false,
+    // WP-VW-W4-FIX-g (additive, last) — full | light (a quick unplanned visit); an older plan reads full.
+    string VisitDepth = Diten.CrmService.Domain.Entities.PlannedVisitDepths.Full);
 
 /// <summary>WP-SB-3b — one product of a planned visit, as frozen at plan time. No play / campaign id (ARCH GATE).</summary>
 public sealed record PlannedVisitContentItemDto(

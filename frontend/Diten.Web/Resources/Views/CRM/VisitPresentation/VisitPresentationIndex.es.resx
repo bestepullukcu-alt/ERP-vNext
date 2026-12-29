@@ -68,7 +68,7 @@
   <data name="CoVisitorsPlaceholder" xml:space="preserve"><value>Elija los acompañantes</value></data>
   <data name="CoVisitorsMax" xml:space="preserve"><value>Como máximo {0} personas.</value></data>
   <data name="NoPeople" xml:space="preserve"><value>No hay nadie para elegir.</value></data>
-  <data name="DurationConsistency" xml:space="preserve"><value>Coherencia de duración activada: se registran los tiempos de las diapositivas; una visita de menos de {0} se marca.</value></data>
+  <data name="DurationConsistency" xml:space="preserve"><value>Coherencia de duración activada: se registran los tiempos de las diapositivas; se marca la visita que dura menos de {0}.</value></data>
   <data name="FinishVisit" xml:space="preserve"><value>Finalizar la visita</value></data>
   <data name="FinishConfirmTitle" xml:space="preserve"><value>¿Finalizar la visita?</value></data>
   <data name="FinishConfirmText" xml:space="preserve"><value>La hora de fin la fija el servidor; la presentación ya no podrá cambiar.</value></data>
@@ -85,7 +85,7 @@
   <data name="RolePromo" xml:space="preserve"><value>promoción</value></data>
   <data name="RoleReminder" xml:space="preserve"><value>recordatorio</value></data>
   <data name="MinutesClock" xml:space="preserve"><value>{0} min</value></data>
-  <data name="ShortVisitWarning" xml:space="preserve"><value>La visita duró menos de {0}; se marca por coherencia de duración.</value></data>
+  <data name="ShortVisitWarning" xml:space="preserve"><value>Duración corta: la visita duró menos de {0}; se marca por coherencia de duración.</value></data>
   <data name="NotesHeading" xml:space="preserve"><value>Notas</value></data>
   <data name="CoVisitorsLine" xml:space="preserve"><value>Visita conjunta: {0}</value></data>
   <data name="SignatureTitleApproval" xml:space="preserve"><value>Confirmación del médico</value></data>
@@ -143,4 +143,6 @@
   <data name="AddProductHint" xml:space="preserve"><value>El producto añadido va al final de la lista y no hace avanzar el recorrido de contenido. No se puede quitar durante la visita.</value></data>
   <data name="AddProductSave" xml:space="preserve"><value>Añadir</value></data>
   <data name="ProductsAdded" xml:space="preserve"><value>Producto añadido.</value></data>
+  <data name="LightVisitText" xml:space="preserve"><value>Visita corta: la presentación no es obligatoria.</value></data>
+  <data name="OpenPresentation" xml:space="preserve"><value>Abrir la presentación</value></data>
 </root>

@@ -1,0 +1,22 @@
+{
+  "review": "21",
+  "reviewer_session": "/root/pvg_beste_request_review_21",
+  "requested_model": "Codex inherited",
+  "requested_effort": "inherited",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "source_head": "f54b8fbbcc4194b59c8f88fac6aba4fde0df3b2d",
+  "verdict": "UYGUN",
+  "blockers_open": 0,
+  "findings": [],
+  "frozen_hashes": {
+    "ALI-DECISION.md": "a97b5d156e9dbaed5c9aac66b841ae847aa811c02ca485f901e140f2427e2560",
+    "BESTE-HIGH-APPROVAL-REQUEST.md": "7474c4c5070b9ed359a55d1479ba9cc3e00b297dec236f0ff4effe2333e5796c",
+    "SOURCE-PINS.json": "47bbdad03da18e8daea4c63d81cfc82551b6978eca8c0d9e285caabfc53af1c6"
+  },
+  "scope": "Frozen CT decision and HIGH approval request preparation only",
+  "human_high_approval_received": false,
+  "implementation_authorized": false,
+  "network_or_git_mutation": false,
+  "gate_test_build_restore_install_runtime_run": false
+}
