@@ -245,6 +245,72 @@ describe("HCM employee list", () => {
     expect(requests[requests.length - 1]).not.toContain("legalEntityId");
   });
 
+  /* What the box shows and what is asked for are the same, also when the companies could not be named for a while. */
+  const viewByCompany = () => {
+    window.personalizationClient = { getViews: async () => [{ id: "v-1", isDefault: true, viewDefinition: { filters: { legalEntityId: ["c-1"] } } }] };
+  };
+  // Waits until the list has stopped asking; a list that never stops is the failure.
+  const settled = async (requests) => {
+    for (let turn = 0; turn < 12; turn += 1) {
+      const seen = requests.length;
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      if (requests.length === seen) return seen;
+    }
+    throw new Error(`the list keeps asking: ${requests.length} requests`);
+  };
+  const boxed = (ctx) => ctx.jQuery("#filterCompany").val();
+  const hidden = () => document.querySelector("#filterCompany").closest(".filter-chip").classList.contains("d-none");
+
+  it("shows the company of a saved view in the box it filters by", async () => {
+    viewByCompany();
+    try {
+      const { ctx, requests } = await mount({ list: () => ok(withCompany()) });
+      await until(() => cells().length === 3);
+      await settled(requests);
+
+      expect(boxed(ctx)).toEqual(["c-1"]);
+      expect(requests.every((url) => url.includes("legalEntityId=c-1"))).toBe(true);
+    } finally {
+      delete window.personalizationClient;
+    }
+  });
+
+  it("writes the applied company into the box when companies can be named again, and asks once more for it", async () => {
+    viewByCompany();
+    let readable = false;
+    try {
+      const { ctx, requests, table } = await mount({ list: () => ok(readable ? withCompany() : { ...page, legalEntityOptions: null }) });
+      await settled(requests);
+      expect(requests[requests.length - 1]).not.toContain("legalEntityId");
+      expect(hidden()).toBe(true);
+
+      readable = true;
+      const before = requests.length;
+      table().ajax.reload();
+      await settled(requests);
+
+      // The reload itself leaves the company out; the one that follows carries it.
+      expect(requests.slice(before).map((url) => url.includes("legalEntityId=c-1"))).toEqual([false, true]);
+      expect(boxed(ctx)).toEqual(["c-1"]);
+      expect(hidden()).toBe(false);
+    } finally {
+      delete window.personalizationClient;
+    }
+  });
+
+  it("stops asking where companies are named only for a list that is not filtered by one", async () => {
+    viewByCompany();
+    try {
+      const { requests } = await mount({ list: (url) => ok(url.includes("legalEntityId") ? { ...page, legalEntityOptions: null } : withCompany()) });
+      await settled(requests);
+
+      expect(requests[requests.length - 1]).not.toContain("legalEntityId");
+      expect(hidden()).toBe(true);
+    } finally {
+      delete window.personalizationClient;
+    }
+  });
+
   it("offers no company filter when the service answers none, and drops one that was carried along", async () => {
     const { screen, requests } = await mount({ list: () => ok({ ...page, legalEntityOptions: null }) });
     await until(() => cells().length === 3);

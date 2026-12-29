@@ -62,26 +62,43 @@ window.HcmEmployeeRegistry = (function () {
     let companies;
     let list = null;
     let filledCompanies = '';
+    // What the last request was to filter by, and whether it carried it or had to leave it out.
+    let appliedCompanies = [];
     let askedByCompany = false;
+    let heldBack = false;
+    let askedAgain = false;
+    const askAgain = () => setTimeout(() => list?.dt.ajax.reload(), 0);
     const showCompanies = (json) => {
         const select = document.getElementById('filterCompany');
         if (!select) return;
         const options = json?.data?.legalEntityOptions;
         companies = Array.isArray(options) ? options : null;
+        // Asked again for a company once and still not given it: no filter is drawn, and there is no third try.
+        if (heldBack && askedAgain) companies = null;
         select.closest('.filter-chip')?.classList.toggle('d-none', !companies);
         if (!companies) {
             // Their names could not be read: no filter is drawn, and a company a saved view holds is asked for no more.
-            if (askedByCompany) setTimeout(() => list?.dt.ajax.reload(), 0);
+            filledCompanies = '';
+            if (askedByCompany) askAgain();
             return;
         }
 
         const key = JSON.stringify(companies);
-        if (key === filledCompanies) return;
-        filledCompanies = key;
-        const chosen = Array.from(select.selectedOptions).map((option) => option.value);
-        window.DitenDataTable.fillSelect(select, companies.map((company) => ({ value: company.id, text: company.name })));
-        Array.from(select.options).forEach((option) => { option.selected = chosen.includes(option.value); });
-        window.jQuery?.(select).trigger('change');
+        if (key !== filledCompanies) {
+            // A box that had no choices yet takes what the list is filtered by; a filled one keeps what is in it.
+            const chosen = filledCompanies ? Array.from(select.selectedOptions).map((option) => option.value) : appliedCompanies;
+            filledCompanies = key;
+            window.DitenDataTable.fillSelect(select, companies.map((company) => ({ value: company.id, text: company.name })));
+            Array.from(select.options).forEach((option) => { option.selected = chosen.includes(option.value); });
+            window.jQuery?.(select).trigger('change');
+        }
+        // The rows of this answer were not filtered by the company the box now shows: they are asked for again.
+        if (heldBack) {
+            askedAgain = true;
+            askAgain();
+        } else if (askedByCompany) {
+            askedAgain = false;
+        }
     };
 
     // The name opens what the row's action opens.
@@ -157,8 +174,10 @@ window.HcmEmployeeRegistry = (function () {
     // filtered by.
     const prepareRequest = (xhr, settings) => {
         let url = settings.url.replace(/'/g, '%27');
+        appliedCompanies = Array.from(url.matchAll(/[?&]legalEntityId=([^&]*)/g), (match) => decodeURIComponent(match[1]));
+        heldBack = companies === null && appliedCompanies.length > 0;
+        askedByCompany = !heldBack && appliedCompanies.length > 0;
         if (companies === null) url = url.replace(/&legalEntityId=[^&]*/g, '').replace(/\?legalEntityId=[^&]*&?/, '?');
-        askedByCompany = /[?&]legalEntityId=/.test(url);
         settings.url = url;
     };
 
