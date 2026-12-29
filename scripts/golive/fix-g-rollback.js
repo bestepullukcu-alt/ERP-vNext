@@ -4,7 +4,7 @@
 //        ziyarette yazılır: planned_visits.VisitDepth ("light") ve visit_reports.ProductSections[].Presented. Tam ziyaretin ve tam
 //        raporun belgesinde alan yoktur; betik onlara dokunmaz.
 // SIRA: 1) CRM'i durdur  2) yedek al  3) bu betiği KURU çalıştır, sayıları oku  4) FIXG_APPLY=YES ile çalıştır
-//       5) "kalan yeni alan: 0" satırını gör  6) ancak ondan sonra eski sürümü aç.
+//       5) veritabanı adını ve "kalan yeni alan: 0" satırını gör  6) ancak ondan sonra eski sürümü aç.
 //
 // NASIL (PowerShell):
 //   $env:FIXG_APPLY = ''             # boş = KURU çalışma (hiçbir şey yazmaz); YES = yaz
@@ -24,6 +24,13 @@
   ];
 
   print('WP-VW-W4-FIX-g geri dönüş · ' + (APPLY ? 'YAZMA' : 'KURU ÇALIŞMA'));
+
+  // a wrong database would also say "0 left": the operator sees where the script ran, and an empty one stops it
+  const visits = db.getCollection('planned_visits').countDocuments({});
+  print('veritabanı: ' + (typeof db.getName === 'function' ? db.getName() : '?') + ' · toplam ziyaret: ' + visits);
+  if (visits === 0) {
+    throw new Error('DUR: bu veritabanında ziyaret yok; bağlantıyı kontrol edin, eski sürümü AÇMAYIN');
+  }
 
   let left = 0;
   FIELDS.forEach(({ name, field, unset }) => {

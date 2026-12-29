@@ -23,6 +23,11 @@ public sealed class VwW4FixGRollbackTests
     public async Task FixG_F1_the_rollback_script_counts_dry_and_removes_only_the_two_fields_on_apply()
     {
         using var mongo = new FixGMongo();
+        // a database without visits (the wrong one) never says "0 left": the script stops
+        var empty = mongo.Rollback(apply: "YES");
+        Assert.NotEqual(0, empty.Exit);
+        Assert.DoesNotContain("kalan yeni alan", empty.Output);
+
         Guid tenant = Guid.NewGuid(), other = Guid.NewGuid();
         var full = await mongo.PlanAsync(tenant, null);
         var light = await mongo.PlanAsync(tenant, PlannedVisitDepths.Light);
@@ -37,6 +42,7 @@ public sealed class VwW4FixGRollbackTests
         var dry = mongo.Rollback(apply: null);
         Assert.True(dry.Exit == 0, dry.Error);
         Assert.Contains("KURU ÇALIŞMA", dry.Output);
+        Assert.Contains("toplam ziyaret: 4", dry.Output);
         Assert.Contains("alan silinecek: planned_visits.VisitDepth = 3", dry.Output);
         Assert.Contains("alan silinecek: visit_reports.ProductSections.Presented = 2", dry.Output);
         Assert.Contains("kalan yeni alan: 5", dry.Output);
