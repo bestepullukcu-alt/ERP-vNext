@@ -114,6 +114,14 @@ public sealed class PreviewCardTests : IClassFixture<WebApplicationFactory<Progr
         Assert.Equal(open, closed.Replace(" opacity-50", string.Empty));
     }
 
+    [Fact]
+    public async Task Draws_an_empty_many_lined_field_like_any_empty_field()
+    {
+        var many = new PreviewFieldViewModel { Id = "n", Icon = "bx-envelope", Label = "L:Label", EmptyText = "L:None", Multiline = true };
+
+        Assert.Equal(await Render(Card(Field("n", value: null))), await Render(Card(many)));
+    }
+
     [Theory]
     [InlineData("https://example.org/a", "https://example.org/a")]
     [InlineData("http://example.org/", "http://example.org/")]

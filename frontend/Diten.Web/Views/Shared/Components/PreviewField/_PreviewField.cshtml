@@ -7,7 +7,7 @@
 @{
     var href = Model.LinkHref;
     var text = Model.HasValue ? Model.Value : Model.EmptyText;
-    var valueClass = Model.Multiline ? "backbone-preview-description" : "backbone-preview-value";
+    var valueClass = Model.Multiline && Model.HasValue ? "backbone-preview-description" : "backbone-preview-value";
     var hasSuffix = !string.IsNullOrWhiteSpace(Model.Suffix);
 }
 <div class="backbone-preview-field@(Model.HasValue ? "" : " backbone-preview-field-muted")@(Model.IsClosed ? " opacity-50" : "")" data-preview-field="@Model.Id">
