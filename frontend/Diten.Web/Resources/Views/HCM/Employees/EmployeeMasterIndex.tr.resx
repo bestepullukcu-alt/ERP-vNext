@@ -27,7 +27,7 @@
   <data name="NameUnavailable" xml:space="preserve"><value>Ad okunamadı</value></data>
   <data name="NumberOnApproval" xml:space="preserve"><value>onayla verilir</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Birim</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>Çalışanlar ve açık işe alım istekleri</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Çalışanlar ve açık işe giriş istekleri</value></data>
   <data name="Position" xml:space="preserve"><value>Pozisyon</value></data>
   <data name="QuickView" xml:space="preserve"><value>Görüntüle</value></data>
   <data name="StartDate" xml:space="preserve"><value>Başlangıç tarihi</value></data>

@@ -27,7 +27,7 @@
   <data name="NameUnavailable" xml:space="preserve"><value>Не удалось прочитать название</value></data>
   <data name="NumberOnApproval" xml:space="preserve"><value>Присваивается при согласовании</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Подразделение</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>Сотрудники и открытые заявки на приём</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Сотрудники и открытые заявки на выход на работу</value></data>
   <data name="Position" xml:space="preserve"><value>Должность</value></data>
   <data name="QuickView" xml:space="preserve"><value>Открыть</value></data>
   <data name="StartDate" xml:space="preserve"><value>Дата выхода</value></data>

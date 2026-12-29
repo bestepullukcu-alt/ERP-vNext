@@ -27,7 +27,7 @@
   <data name="NameUnavailable" xml:space="preserve"><value>Name could not be read</value></data>
   <data name="NumberOnApproval" xml:space="preserve"><value>Given on approval</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Unit</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>Employees and open hiring requests</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Employees and open onboarding requests</value></data>
   <data name="Position" xml:space="preserve"><value>Position</value></data>
   <data name="QuickView" xml:space="preserve"><value>View</value></data>
   <data name="StartDate" xml:space="preserve"><value>Start date</value></data>

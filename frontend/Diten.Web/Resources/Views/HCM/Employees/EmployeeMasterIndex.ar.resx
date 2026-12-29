@@ -27,7 +27,7 @@
   <data name="NameUnavailable" xml:space="preserve"><value>تعذرت قراءة الاسم</value></data>
   <data name="NumberOnApproval" xml:space="preserve"><value>يُمنح عند الموافقة</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>الوحدة</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>الموظفون وطلبات التوظيف المفتوحة</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>الموظفون وطلبات الالتحاق المفتوحة</value></data>
   <data name="Position" xml:space="preserve"><value>المنصب</value></data>
   <data name="QuickView" xml:space="preserve"><value>عرض</value></data>
   <data name="StartDate" xml:space="preserve"><value>تاريخ البدء</value></data>
