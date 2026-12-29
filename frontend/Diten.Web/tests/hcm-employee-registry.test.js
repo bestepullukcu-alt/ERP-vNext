@@ -570,6 +570,10 @@ describe("HCM employee list", () => {
         expect(found.filter(([, value]) => !value.trim()), `${resource}.${lang}`).toEqual([]);
       }
       expect(entries("tr").filter(([, value]) => /tenant/i.test(value))).toEqual([]);
+      // No sentence of the screens writes the name of a permission, in any of the seven.
+      for (const lang of ["en", "tr", "fr", "es", "zh", "ar", "ru"]) {
+        expect(entries(lang).filter(([, value]) => /(mod0251|mdm|platform)\./i.test(value)), `${resource}.${lang}`).toEqual([]);
+      }
     }
   });
 
