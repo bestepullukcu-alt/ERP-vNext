@@ -590,7 +590,12 @@
         // Said only of an answer that is in: what was read before may be of another company.
         state.noUnits = false;
         // A step change has saved already; with nothing to send this asks nothing of the service.
-        if (failed(saved ?? await save())) return;
+        if (failed(saved ?? await save())) {
+            // The choices are not read. A note that asks for a company that is chosen would be wrong.
+            const note = wrapper('organizationUnitId')?.querySelector('[data-note]');
+            if (value('legalEntityId') && note?.textContent === t('NeedsCompany')) note.textContent = '';
+            return;
+        }
         if (sequence !== state.optionsSequence) return;
         if (!state.draftId) {
             renderChoice('organizationUnitId', waiting('needsCompany'), (unit) => unit.name);

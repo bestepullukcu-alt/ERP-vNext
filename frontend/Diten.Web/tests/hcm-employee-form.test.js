@@ -374,6 +374,21 @@ describe("hiring form", () => {
     }
   });
 
+  it("does not go on asking for a company that is chosen when the first save is refused", async () => {
+    const server = service({ answers: (method) => (method === "PATCH" ? failed(400, "HCM_VALIDATION", { fields: ["legalFirstName"] }) : null) });
+    await mount(server);
+    const note = () => document.querySelector('[data-field="organizationUnitId"] [data-note]').textContent;
+    expect(note()).toBe(words.NeedsCompany);
+
+    await type("legalEntityId", COMPANY);
+    await type("legalFirstName", "1");
+    await click("#hcm-step-job-trigger");
+
+    await until(() => writes(server).some((request) => request.method === "PATCH"));
+    await settle();
+    expect(note()).toBe("");
+  });
+
   it("removes a choice that no longer fits, says so, and does not let a late answer bring it back", async () => {
     let slow;
     let calls = 0;
