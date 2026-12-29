@@ -145,6 +145,32 @@ describe("HCM employee list", () => {
     expect([...document.querySelectorAll("#dt-employees tbody td .text-break")]).toHaveLength(0);
   });
 
+  it("says the status under the name on a phone, and not twice in the detail of a row", async () => {
+    await mount({ canCreate: true });
+    const { columnDefs, statusBadge } = window.HcmEmployeeRegistry._test;
+    const drawName = (row) => columnDefs.find((def) => def.targets === at("fullName")).render(row.fullName, "display", row);
+    const holder = document.createElement("div");
+    holder.innerHTML = drawName({ id: "e-1", kind: "employee", fullName: "Yapay Bir", status: "Active" });
+
+    const under = holder.querySelector("[data-narrow-status]");
+    expect([...under.classList]).toEqual(["d-block", "d-sm-none", "mt-1"]);
+    expect(under.innerHTML).toBe(statusBadge("Active"));
+    expect(under.textContent).toBe("L:StatusActive");
+    // Sorting and searching read the name alone.
+    expect(columnDefs.find((def) => def.targets === at("fullName")).render("Yapay Bir", "sort", { fullName: "Yapay Bir", status: "Active" })).toBe("Yapay Bir");
+
+    // The detail window draws the same cell; the status column says it there.
+    const modal = document.createElement("div");
+    modal.innerHTML = `<div class="modal-body">${holder.innerHTML}</div>`;
+    document.body.appendChild(modal);
+    modal.dispatchEvent(new window.Event("show.bs.modal", { bubbles: true }));
+    expect(modal.querySelector("[data-narrow-status]")).toBeNull();
+    expect(modal.textContent).toContain("Yapay Bir");
+    // Only the window that opens is touched: the rows of the list keep theirs.
+    expect(document.querySelectorAll("#dt-employees tbody [data-narrow-status]").length).toBeGreaterThan(0);
+    modal.remove();
+  });
+
   it("bridges the name of the column order, which the list lets the reader change", () => {
     expect(read("Views", "HCM", "Employees", "_IndexL10n.cshtml")).toContain('ColumnOrder = SharedLocalizer["ColumnOrder"].Value,');
   });
@@ -160,14 +186,17 @@ describe("HCM employee list", () => {
 
     expect(document.querySelectorAll("#dt-employees tbody img, #dt-employees tbody b, #dt-employees tbody i:not(.bx):not(.icon-base), #dt-employees tbody u")).toHaveLength(0);
     const [first, second, third] = cells();
-    expect(first[at("fullName")]).toBe("<img src=x onerror=alert(1)>");
+    // The name is the first thing of its cell; on a phone the status stands under it.
+    const names = () => [...document.querySelectorAll("#dt-employees tbody tr")]
+      .map((tr) => tr.querySelectorAll("td")[at("fullName")].firstElementChild.textContent);
+    expect(names()[0]).toBe("<img src=x onerror=alert(1)>");
     expect(first[at("organizationUnit")]).toBe("<b>Birim</b>");
     expect(first[at("position")]).toBe("<i>Poz</i>");
     expect(first[at("manager")]).toBe("<u>Yön</u>");
     expect(first[at("startDate")]).toBe("01.03.2026");
     expect(first[at("status")]).toBe("L:StatusActive");
     expect(second[at("employeeNumber")]).toBe("L:NumberOnApproval");
-    expect(second[at("fullName")]).toBe("L:UnnamedDraft");
+    expect(names()[1]).toBe("L:UnnamedDraft");
     expect(second[at("organizationUnit")]).toBe("L:NameForbidden");
     expect(second[at("position")]).toBe("L:NameUnavailable");
     expect(third[at("organizationUnit")]).toBe("L:NameNotFound");

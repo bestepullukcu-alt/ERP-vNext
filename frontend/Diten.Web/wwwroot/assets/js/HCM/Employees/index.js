@@ -102,12 +102,19 @@ window.HcmEmployeeRegistry = (function () {
     };
 
     // The name opens what the row's action opens.
+    // On a phone the status column is folded away, so the status stands under the name.
     const nameCell = (row) => {
         const name = escapeHtml(nameOf(row));
-        return opens(row)
+        const shown = opens(row)
             ? `<a href="${escapeHtml(addressOf(row))}">${name}</a>`
             : `<span>${name}</span>`;
+        const status = statusBadge(row.status);
+        return status ? `${shown}<span class="d-block d-sm-none mt-1" data-narrow-status>${status}</span>` : shown;
     };
+    // The detail of a row lists every column, the status among them: the copy under the name leaves it.
+    document.addEventListener('show.bs.modal', (event) => {
+        event.target.querySelectorAll?.('[data-narrow-status]').forEach((copy) => copy.remove());
+    });
 
     // Each sentence on its own line: the shared ones are not written with a full stop.
     const unitMessage = (...sentences) => {
