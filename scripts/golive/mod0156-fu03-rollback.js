@@ -13,6 +13,7 @@
 //   mongosh "<CRM veritabanı bağlantısı>" scripts/golive/mod0156-fu03-rollback.js
 //
 // Ne yapar: kurallardan yeni alanları siler. Silinen ölçüt ve maliyet bilgisi geri GELMEZ (yedekten okunur); sınırlar kalır.
+//   Ölçütü olmayan ama maliyeti distribütörde olan etkin kuralları ayrıca listeler; bunlar betiği durdurmaz.
 //   Bugün yalnız DL-1 alanları vardır; DL-2 ve DL-3 siparişe yazdıkları alanları aşağıdaki FIELDS tablosuna ekler.
 // Eski sürüm hiçbir kiracının belgesini okuyamayacağı için betik BÜTÜN kiracılarda çalışır; kiracı parametresi yoktur.
 // Tekrar çalıştırmak güvenlidir.
@@ -29,9 +30,18 @@
 
   print('MOD-0156-FU03 geri dönüş · ' + (APPLY ? 'YAZMA' : 'KURU ÇALIŞMA'));
 
+  const scoped = [{ DestinationCountryCode: { $type: 'string' } }, { DistributorAccountId: { $type: 'string' } }];
+
+  // information only: an active rule without a criterion keeps its limits, but who bears its cost is lost (= our company again)
+  const costOnly = db.getCollection(RULES).find(
+    { $and: [{ CostBearer: 'distributor' }, { Status: 'active' }, { $nor: scoped }, { IsDeleted: { $ne: true } }] },
+    { _id: 1, TenantId: 1, SkuCode: 1 }).toArray();
+  print('maliyeti distribütörde olan ölçütsüz etkin kural: ' + costOnly.length + ' (durdurmaz)');
+  costOnly.forEach(r => print('MALİYET BİLGİSİ SİLİNECEK ' + r._id + ' · kiracı ' + r.TenantId + ' · ' + (r.SkuCode || '-')));
+
   // a rule with a criterion that is a draft, in review or active (any status that is not closed)
   const blocking = db.getCollection(RULES).find(
-    { $and: [{ $or: [{ DestinationCountryCode: { $type: 'string' } }, { DistributorAccountId: { $type: 'string' } }] }, { Status: { $nin: CLOSED } }, { IsDeleted: { $ne: true } }] },
+    { $and: [{ $or: scoped }, { Status: { $nin: CLOSED } }, { IsDeleted: { $ne: true } }] },
     { _id: 1, TenantId: 1, Status: 1, SkuCode: 1, DestinationCountryCode: 1, DistributorCode: 1 }).toArray();
   blocking.forEach(r => print('ÖLÇÜTLÜ KURAL ' + r._id + ' · kiracı ' + r.TenantId + ' · ' + r.Status + ' · ' + (r.SkuCode || '-')
     + ' · ülke ' + (r.DestinationCountryCode || '-') + ' · distribütör ' + (r.DistributorCode || '-')));

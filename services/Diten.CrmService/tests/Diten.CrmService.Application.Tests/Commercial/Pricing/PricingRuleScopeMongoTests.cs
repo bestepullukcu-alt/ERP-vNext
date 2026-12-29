@@ -165,6 +165,27 @@ public sealed class PricingRuleScopeMongoTests : IDisposable
         Assert.Equal(4, await _w.Applied("AZ", null));
     }
 
+    [Fact]
+    public async Task AC34_the_dry_run_names_the_active_rules_that_only_lose_their_cost_choice_and_is_not_stopped_by_them()
+    {
+        var ours = await Insert(Entity(1, 50, bearer: PricingCostBearers.Distributor));
+        var theirs = await Insert(Entity(2, 50, bearer: PricingCostBearers.Distributor, tenant: PricingWorld.OtherTenant));
+        var others = new[]
+        {
+            await Insert(Entity(3, 50)), await Insert(Entity(4, 50, bearer: PricingCostBearers.Distributor, status: PricingRuleStatuses.Draft)),
+            await Insert(Full(5, PricingRuleStatuses.Retired))
+        };
+        var before = await Raw.Find(new BsonDocument()).ToListAsync();
+
+        var (exit, output, error) = Rollback(apply: false);
+
+        Assert.True(exit == 0, output + error);
+        Assert.Contains("maliyeti distribütörde olan ölçütsüz etkin kural: 2", output);
+        Assert.All(new[] { ours, theirs }, r => Assert.Contains("MALİYET BİLGİSİ SİLİNECEK " + r.Id.ToString("D"), output));
+        Assert.All(others, r => Assert.DoesNotContain(r.Id.ToString("D"), output));
+        Assert.Equal(before, await Raw.Find(new BsonDocument()).ToListAsync());
+    }
+
     [Theory]
     [InlineData(PricingRuleStatuses.Draft, "AZ", false, false)]
     [InlineData(PricingRuleStatuses.InReview, "AZ", false, false)]

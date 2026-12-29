@@ -1,9 +1,12 @@
 using System.Text.Json;
+using Diten.CrmService.Application.Features.Approvals;
 using Diten.CrmService.Application.Features.Commercial.Pricing;
 using Diten.CrmService.Application.Features.Commercial.Pricing.Contracts;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PricingRules;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PricingRules.Commands;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PricingRules.Queries;
+using Diten.CrmService.Application.Features.ContentComposition.Claims;
+using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Entities.Commercial;
 using Diten.CrmService.Infrastructure;
 using Diten.CrmService.Infrastructure.Commercial;
@@ -43,6 +46,29 @@ public sealed class PricingRuleScopeWriteTests : IDisposable
 
         Assert.Equal((PricingErrors.RuleOverlap, 409), Answer(await _w.Decide(second.Id)));
         Assert.Equal((PricingErrors.RuleOverlap, 409), Answer(await _w.Submit(third.Id)));
+        Assert.Equal(first.Id, Assert.Single(_w.Store, r => r.IsActive()).Id);
+    }
+
+    /// <summary>An approval given in the Work Center arrives by the event or by the reconcile: no decision command checked the overlap.</summary>
+    [Theory]
+    [InlineData("AZ", false)]
+    [InlineData(null, true)]
+    [InlineData("AZ", true)]
+    public async Task AC5_an_approval_that_arrives_from_the_Work_Center_for_a_second_rule_of_the_same_criteria_returns_it_to_draft(string? country, bool withDistributor)
+    {
+        Guid? distributor = withDistributor ? _w.Account() : null;
+        var first = await _w.Draft(Rule(country, distributor));
+        var second = await _w.Draft(Rule(country, distributor));
+        Ok(await _w.Submit(second.Id));
+        await _w.Approve(first.Id);
+        var round = _w.Store.Single(r => r.Id == second.Id).ReviewRounds.Single();
+
+        var result = await _w.P.Get<PricingApprovalOutcomeApplier>().ApplyAsync(PricingWorld.Tenant, PricingApprovalKinds.PricingRule.ObjectType, second.Id,
+            round.WorkflowInstanceId, ClaimReviewOutcomes.Approved, PricingWorld.SalesOps, null, _w.P.Clock.Now, default);
+
+        Assert.Equal(ClaimReviewApplyResult.Applied, result);
+        var after = _w.Store.Single(r => r.Id == second.Id);
+        Assert.Equal((PricingRuleStatuses.Draft, PricingErrors.RuleOverlap), (after.Status, after.ReviewRounds.Single().ReasonCode));
         Assert.Equal(first.Id, Assert.Single(_w.Store, r => r.IsActive()).Id);
     }
 

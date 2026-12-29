@@ -152,13 +152,16 @@ public sealed class PricingRuleScopeSelectionTests : IDisposable
     {
         var distributor = Guid.NewGuid();
         var day = _w.Today;
-        int Of(string? country, Guid? account, DateOnly? from) => RuleSpecificity.Of(RuleScopeWorld.Entity(1, 1, country, account, from));
+        int Of(string? country, Guid? account, DateOnly? from, DateOnly? to = null) => RuleSpecificity.Of(RuleScopeWorld.Entity(1, 1, country, account, from, to));
 
         Assert.Equal(new[] { 0, 1, 4, 5, 8, 9, 12, 13 }, new[]
         {
             Of(null, null, null), Of(null, null, day), Of("AZ", null, null), Of("AZ", null, day),
             Of(null, distributor, null), Of(null, distributor, day), Of("AZ", distributor, null), Of("AZ", distributor, day)
         });
+
+        // a rule with an end date only has a period too
+        Assert.Equal(new[] { 1, 5, 9, 13 }, new[] { Of(null, null, null, day), Of("AZ", null, null, day), Of(null, distributor, null, day), Of("AZ", distributor, null, day) });
     }
 
     // ── AC-25: a tie never depends on the read order ─────────────────────────────────────────────────────────────
