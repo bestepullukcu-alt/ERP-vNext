@@ -141,4 +141,6 @@
   <data name="CancelledReason" xml:space="preserve"><value>Motivo de la cancelación</value></data>
   <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>La misma persona, ya contratada</value></data>
   <data name="DecisionSamePersonRequest" xml:space="preserve"><value>La misma persona, con una solicitud abierta</value></data>
+  <data name="PeopleNoManager" xml:space="preserve"><value>Este puesto no tiene responsable.</value></data>
+  <data name="PeopleManagerLater" xml:space="preserve"><value>El responsable aparece al elegir el puesto.</value></data>
 </root>

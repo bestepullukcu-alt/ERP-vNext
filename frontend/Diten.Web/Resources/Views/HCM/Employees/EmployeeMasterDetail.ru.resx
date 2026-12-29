@@ -141,4 +141,6 @@
   <data name="CancelledReason" xml:space="preserve"><value>Причина отмены</value></data>
   <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>Тот же человек, уже работает</value></data>
   <data name="DecisionSamePersonRequest" xml:space="preserve"><value>Тот же человек, есть открытая заявка</value></data>
+  <data name="PeopleNoManager" xml:space="preserve"><value>У этой должности нет руководителя.</value></data>
+  <data name="PeopleManagerLater" xml:space="preserve"><value>Руководитель подставится после выбора должности.</value></data>
 </root>

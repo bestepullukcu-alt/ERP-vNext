@@ -141,4 +141,6 @@
   <data name="CancelledReason" xml:space="preserve"><value>Reason for cancelling</value></data>
   <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>Same person, already employed</value></data>
   <data name="DecisionSamePersonRequest" xml:space="preserve"><value>Same person, with an open request</value></data>
+  <data name="PeopleNoManager" xml:space="preserve"><value>This position has no manager.</value></data>
+  <data name="PeopleManagerLater" xml:space="preserve"><value>The manager comes once a position is chosen.</value></data>
 </root>

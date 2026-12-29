@@ -125,7 +125,7 @@ describe("HCM employee profile", () => {
     expect(field("summaryLegalEntity")).toBe("Deneme A.Ş.");
     expect(field("summaryStatus")).toBe("L:StatusActive");
     expect(people()).toEqual([]);
-    expect(note()).toBe("L:NoManager");
+    expect(note()).toBe("L:PeopleNoManager");
   });
 
   it("names the manager among the people, and keeps left to right what is read left to right", async () => {
@@ -318,7 +318,7 @@ describe("HCM request summary", () => {
 
     expect(field("fullName")).toBe("L:UnnamedDraft");
     expect(field("manager")).toBe("L:NoManager");
-    expect(note()).toBe("L:NoManager");
+    expect(note()).toBe("L:PeopleNoManager");
     expect(field("summarySubmitted")).not.toBe("");
   });
 
@@ -380,6 +380,22 @@ describe("HCM request summary", () => {
     await mount("request", answers("PendingApproval"));
     await until(() => rows().length === 1);
     expect(visible("hcm-request-closed-note")).toBe(false);
+  });
+
+  /* The people card says why there is no manager, and says "there is none" only when that is known. */
+  it.each([
+    [{ state: "none" }, { state: "ok", name: "Uzman" }, "L:PeopleNoManager"],
+    [{ state: "none" }, { state: "none" }, "L:PeopleManagerLater"],
+    [{ state: "unavailable" }, { state: "ok", name: "Uzman" }, "L:NameUnavailable"],
+    [{ state: "forbidden" }, { state: "forbidden" }, "L:NameForbidden"],
+    [{ state: "notFound" }, { state: "ok", name: "Uzman" }, "L:NameNotFound"]
+  ])("never leaves the people card empty (manager %j, position %j)", async (manager, position, sentence) => {
+    for (const screen of ["details", "request"]) {
+      const answered = screen === "details" ? { ...profile, manager, position } : { ...summary, manager, position };
+      await mount(screen, (url) => (url.includes("/history") ? ok(historyPage) : ok(answered)));
+      expect([screen, note()]).toEqual([screen, sentence]);
+      expect(visible(`hcm-${screen === "details" ? "detail" : "request"}-content`)).toBe(true);
+    }
   });
 
   it.each([

@@ -141,4 +141,6 @@
   <data name="CancelledReason" xml:space="preserve"><value>取消原因</value></data>
   <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>同一人，已在职</value></data>
   <data name="DecisionSamePersonRequest" xml:space="preserve"><value>同一人，有未结申请</value></data>
+  <data name="PeopleNoManager" xml:space="preserve"><value>该职位没有直属经理。</value></data>
+  <data name="PeopleManagerLater" xml:space="preserve"><value>选择职位后带出直属经理。</value></data>
 </root>

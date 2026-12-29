@@ -33,13 +33,13 @@ window.HcmEmployeeDetail = (function () {
     // A number is given on approval; a request that was closed before has none.
     const number = (detail) => detail.employeeNumber || L().NumberNotGiven || '';
 
-    const people = (manager) => {
+    const people = (manager, position) => {
         const list = page.querySelector('[data-people]');
         const note = page.querySelector('[data-people-note]');
         if (!list || !note) return;
         list.textContent = '';
         const known = manager?.state === 'ok' && !!manager.name;
-        note.textContent = known ? '' : U.managerName(manager);
+        note.textContent = known ? '' : U.withoutManager(manager, position);
         note.classList.toggle('d-none', known);
         if (known) U.person(list, manager.name, L().ManagerFromPosition || '', L().Manager || '');
     };
@@ -91,7 +91,7 @@ window.HcmEmployeeDetail = (function () {
         if (badge) badge.textContent = U.statusText(detail.status);
         U.paint(badge, U.statusClass(detail.status));
 
-        people(detail.manager);
+        people(detail.manager, detail.position);
         onlyAtWork(detail.status);
     };
 

@@ -141,4 +141,6 @@
   <data name="CancelledReason" xml:space="preserve"><value>İptal nedeni</value></data>
   <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>Aynı kişi, zaten çalışıyor</value></data>
   <data name="DecisionSamePersonRequest" xml:space="preserve"><value>Aynı kişi, açık isteği var</value></data>
+  <data name="PeopleNoManager" xml:space="preserve"><value>Bu pozisyonun yöneticisi yok.</value></data>
+  <data name="PeopleManagerLater" xml:space="preserve"><value>Yönetici, pozisyon seçilince gelir.</value></data>
 </root>

@@ -141,4 +141,6 @@
   <data name="CancelledReason" xml:space="preserve"><value>سبب الإلغاء</value></data>
   <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>الشخص نفسه، يعمل بالفعل</value></data>
   <data name="DecisionSamePersonRequest" xml:space="preserve"><value>الشخص نفسه، لديه طلب مفتوح</value></data>
+  <data name="PeopleNoManager" xml:space="preserve"><value>ليس لهذا المنصب مدير.</value></data>
+  <data name="PeopleManagerLater" xml:space="preserve"><value>يظهر المدير بعد اختيار المنصب.</value></data>
 </root>

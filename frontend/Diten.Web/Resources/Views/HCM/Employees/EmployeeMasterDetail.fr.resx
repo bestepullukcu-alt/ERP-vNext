@@ -141,4 +141,6 @@
   <data name="CancelledReason" xml:space="preserve"><value>Motif de l’annulation</value></data>
   <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>Même personne, déjà employée</value></data>
   <data name="DecisionSamePersonRequest" xml:space="preserve"><value>Même personne, avec une demande ouverte</value></data>
+  <data name="PeopleNoManager" xml:space="preserve"><value>Ce poste n’a pas de responsable.</value></data>
+  <data name="PeopleManagerLater" xml:space="preserve"><value>Le responsable s’affiche dès qu’un poste est choisi.</value></data>
 </root>

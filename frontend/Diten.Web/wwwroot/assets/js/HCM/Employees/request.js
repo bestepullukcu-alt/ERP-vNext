@@ -136,17 +136,18 @@ window.HcmEmployeeRequest = (function () {
         });
     };
 
-    const people = (manager, owner) => {
+    const people = (manager, owner, position) => {
         const list = page.querySelector('[data-people]');
         const note = page.querySelector('[data-people-note]');
         if (!list || !note) return;
         list.textContent = '';
         const notes = [];
         if (manager?.state === 'ok' && manager.name) U.person(list, manager.name, L().ManagerFromPosition || '', L().Manager || '');
-        else notes.push(U.managerName(manager));
+        else notes.push(U.withoutManager(manager, position));
         if (owner?.state === 'ok' && owner.name) U.person(list, owner.name, L().Owner || '', L().EnteredBy || '');
         else notes.push(`${L().EnteredBy || ''}: ${U.named(owner)}`);
-        note.textContent = notes.join(' · ');
+        note.textContent = '';
+        notes.forEach((text) => span(note, 'd-block', text));
         note.classList.toggle('d-none', !notes.length);
     };
 
@@ -180,7 +181,7 @@ window.HcmEmployeeRequest = (function () {
         cell('summaryNumber', summary.requestStatus === 'Cancelled' ? '—' : L().NumberAfterApproval || '', true);
         cell('summarySubmitted', U.formatMoment(summary.submittedAtUtc) || L().NotSubmitted || '', !summary.submittedAtUtc);
         decision(summary.similarPerson);
-        people(summary.manager, summary.owner);
+        people(summary.manager, summary.owner, summary.position);
     };
 
     // The reason of a cancellation is history: it stands above the record only for a reader of the history.

@@ -91,6 +91,10 @@ window.HcmEmployeeUi = (function () {
     };
 
     const managerName = (value) => (value?.state === 'none' ? L().NoManager || '' : named(value));
+    // The people card never stays empty. Only a manager that is known to be missing is said to be missing.
+    const withoutManager = (manager, position) => (manager?.state === 'none'
+        ? (position?.state === 'none' ? L().PeopleManagerLater : L().PeopleNoManager) || ''
+        : named(manager));
     // A code of the record: nothing recorded says so, a word this screen does not know is left blank.
     const coded = (kind, value) => (value ? codeText(kind, value) : L().NotEntered || '');
 
@@ -242,5 +246,5 @@ window.HcmEmployeeUi = (function () {
         return { load, reload };
     };
 
-    return { errorText, parse, formatDate, dateFieldFormat, dateFieldPlaceholder, formatMoment, statusText, requestStatusText, decisionText, statusClass, requestStatusClass, paint, codeText, coded, named, managerName, entered, setText, fill, person, history, historyRow };
+    return { errorText, parse, formatDate, dateFieldFormat, dateFieldPlaceholder, formatMoment, statusText, requestStatusText, decisionText, statusClass, requestStatusClass, paint, codeText, coded, named, managerName, withoutManager, entered, setText, fill, person, history, historyRow };
 })();
