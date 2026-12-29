@@ -220,6 +220,31 @@ public sealed class PriceListSellerEvaluationTests(PricingMongo mongo) : IDispos
         AssertNoList(await Order(depot));
     }
 
+    /// <summary>The distributor's list for another legal entity of ours starts later, so it would win if it were read.</summary>
+    [Fact]
+    public async Task AC15_the_distributors_list_for_another_of_our_companies_does_not_price_an_order()
+    {
+        var (distributor, depot) = await Pair();
+        await _w.Seed(distributor, distributor, _w.Today.AddDays(-5), legalEntity: PricingWorld.LeAe, price: 60m);
+        AssertNoList(await Order(depot));
+
+        var ours = await _w.Seed(distributor, distributor, _w.Today.AddDays(-20), price: 80m);
+        AssertPriced(ours, await Order(depot));
+    }
+
+    [Fact]
+    public async Task AC15_a_deleted_distributor_list_does_not_price_an_order()
+    {
+        var (distributor, depot) = await Pair();
+        var deleted = await _w.Seed(distributor, distributor, _w.Today.AddDays(-5), price: 60m);
+        await mongo.Raw("commercial_price_lists").UpdateOneAsync(new BsonDocument("_id", deleted.Id.ToString("D")),
+            new BsonDocument("$set", new BsonDocument("IsDeleted", true)));
+        AssertNoList(await Order(depot));
+
+        var live = await _w.Seed(distributor, distributor, _w.Today.AddDays(-20), price: 80m);
+        AssertPriced(live, await Order(depot));
+    }
+
     [Fact]
     public async Task AC29_a_distributor_in_another_country_prices_the_order()
     {
@@ -304,6 +329,28 @@ public sealed class PriceListSellerEvaluationTests(PricingMongo mongo) : IDispos
 
         Assert.Equal(scenario == "main-of-main" ? [main] : Array.Empty<Guid>(), (await Candidates(sub)).Where(c => c.Fallback).Select(c => c.AccountId));
         AssertNoList(await Order(sub));
+    }
+
+    /// <summary>A deleted target is no main distributor (§4.1.1): of two active links the live one is the only main.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task AC35_of_two_links_the_live_main_distributor_is_used_when_the_other_one_is_deleted(bool deletedFirst)
+    {
+        var sub = await _w.Account();
+        var mains = new[] { await _w.Account(), await _w.Account() };
+        foreach (var main in mains)
+        {
+            await _w.Link(sub, main);
+        }
+
+        var (gone, live) = deletedFirst ? (mains[0], mains[1]) : (mains[1], mains[0]);
+        await _w.Seed(gone, gone, _w.Today.AddDays(-3), price: 60m);
+        var ofLive = await _w.Seed(live, live, _w.Today.AddDays(-9), price: 80m);
+        await _w.DeleteAccount(gone);
+
+        Assert.Equal([new SellerCandidate(sub, sub), new SellerCandidate(live, live, Fallback: true)], await Candidates(sub));
+        AssertPriced(ofLive, await Order(sub));
     }
 
     /// <summary>A link names a main distributor; the links of others TO this account do not make them its main.</summary>

@@ -194,9 +194,10 @@ public sealed class PriceListSellerScriptTests(PricingMongo mongo) : IDisposable
 
         async Task<Guid?> Used()
         {
-            var candidates = (await _w.P.Get<SellerResolver>().ResolveCandidatesAsync(SellerWorld.Tenant, depot, default)).Candidates;
+            var found = await _w.P.Get<SellerResolver>().ResolveCandidatesAsync(SellerWorld.Tenant, depot, default);
+            Assert.Equal(SellerResolutionOutcome.Found, found.Seller.Outcome);
             return (await _w.P.Get<IPricingEvaluator>().EvaluateAsync(new EvaluationRequest(SellerWorld.Tenant, PricingWorld.LeTr, "TR", _w.Today,
-                PriceTiers.PharmacistPurchase, null, [new EvaluationLine(1, PricingWorld.Sku("TUT"), 5)], SellerCandidates: candidates))).PriceList?.Id;
+                PriceTiers.PharmacistPurchase, null, [new EvaluationLine(1, PricingWorld.Sku("TUT"), 5)], SellerCandidates: found.Candidates))).PriceList?.Id;
         }
 
         Recompute();
