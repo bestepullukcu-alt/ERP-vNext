@@ -85,7 +85,7 @@ internal sealed class FixGMongo : IDisposable
     public FixGMongo()
     {
         Persistence.DependencyInjection.EnsureClassMapsForTests();
-        _db = new MongoClient(_server.ConnectionString).GetDatabase("fix_g_" + Guid.NewGuid().ToString("N"));
+        _db = new MongoClient(_server.ConnectionString).GetDatabase("fix_g_rollback");
         Plans = new PlannedVisitRepository(_db);
         Reports = new VisitReportRepository(_db);
     }
