@@ -84,6 +84,8 @@ const element = (name) => document.querySelector(`[data-field="${name}"]`)
 const field = (name) => element(name).textContent;
 const people = () => [...document.querySelectorAll("[data-people] li")].map((li) => li.textContent);
 const note = () => document.querySelector("[data-people-note]").textContent;
+/* Every element that says just this word, by its id (none for one that has no id). */
+const statusPlaces = (word) => [...document.querySelectorAll("span")].filter((node) => node.textContent === word).map((node) => node.id);
 const rows = () => [...document.querySelectorAll("[data-history-list] li")];
 const visible = (id) => !document.getElementById(id).classList.contains("d-none");
 
@@ -108,7 +110,6 @@ describe("HCM employee profile", () => {
     expect(visible("hcm-detail-content")).toBe(true);
     expect(field("fullName")).toBe("<b>Yapay</b> Bir");
     expect(document.querySelector('[data-field="fullName"] b')).toBeNull();
-    expect(field("status")).toBe("L:StatusActive");
     expect(field("startDate")).toBe("01.03.2026");
     expect(field("firstHireDate")).toBe("29.02.2020");
     expect(field("workerType")).toBe("L:WorkerPermanent");
@@ -124,6 +125,8 @@ describe("HCM employee profile", () => {
     expect(field("summaryNumber")).toBe("E-1");
     expect(field("summaryLegalEntity")).toBe("Deneme A.Ş.");
     expect(field("summaryStatus")).toBe("L:StatusActive");
+    // The status is said once, by the card of the record.
+    expect(statusPlaces("L:StatusActive")).toEqual(["hcm-detail-summaryStatus"]);
     expect(people()).toEqual([]);
     expect(note()).toBe("L:PeopleNoManager");
   });
@@ -291,7 +294,6 @@ describe("HCM request summary", () => {
 
     expect(asked[0]).toBe("/HCM/Employees/requests/api/d-1/summary");
     expect(asked[1]).toBe("/HCM/Employees/requests/api/d-1/history?start=0&length=20");
-    expect(field("requestStatus")).toBe("L:StatusPendingApproval");
     expect(field("fullName")).toBe("Yapay İstek");
     expect(field("legalEntity")).toBe("Deneme A.Ş.");
     expect(people()).toHaveLength(1);
@@ -300,6 +302,7 @@ describe("HCM request summary", () => {
     expect(note()).toBe("L:NameUnavailable");
     expect(field("manager")).toBe("L:NameUnavailable");
     expect(field("summaryStatus")).toBe("L:StatusPendingApproval");
+    expect(statusPlaces("L:StatusPendingApproval")).toEqual(["hcm-request-summaryStatus"]);
     expect(field("summaryNumber")).toBe("L:NumberAfterApproval");
     expect(field("summarySubmitted")).not.toBe("L:NotSubmitted");
     expect(field("summaryDecision")).toBe("L:NoDecision");
@@ -603,7 +606,7 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
       if (url.includes("/history")) return ok(historyPage);
       return cancelled ? failed(503) : ok(summary("Draft"));
     }, { canCancel: true });
-    const badge = document.querySelector('[data-field="requestStatus"]');
+    const badge = document.getElementById("hcm-request-summaryStatus");
     expect(badge.textContent).toBe("L:StatusDraft");
 
     button().click();
@@ -722,13 +725,13 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
 describe("one colour for one status, and one word for the hiring request", () => {
   const languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
   const colours = (element) => [...element.classList].filter((name) => name.startsWith("bg-label-"));
-  const badge = (name) => document.querySelector(`[data-field="${name}"]`);
+  const badge = (id) => document.getElementById(id);
 
   it("paints the status of the profile as the list paints it", async () => {
     const expected = { Draft: "secondary", PendingApproval: "warning", PendingStart: "info", Active: "success", Cancelled: "danger" };
     for (const [status, colour] of Object.entries(expected)) {
       await mount("details", (url) => (url.includes("/history") ? ok(historyPage) : ok({ ...profile, status })));
-      expect([status, colours(badge("status"))]).toEqual([status, [`bg-label-${colour}`]]);
+      expect([status, colours(badge("hcm-detail-summaryStatus"))]).toEqual([status, [`bg-label-${colour}`]]);
       expect([status, window.HcmEmployeeUi.statusClass(status)]).toEqual([status, `bg-label-${colour}`]);
     }
   });
@@ -737,7 +740,7 @@ describe("one colour for one status, and one word for the hiring request", () =>
     const expected = { Draft: "secondary", Submitting: "warning", PendingApproval: "warning", Withdrawing: "warning", Approved: "success", Cancelled: "danger" };
     for (const [requestStatus, colour] of Object.entries(expected)) {
       await mount("request", (url) => (url.includes("/history") ? ok(historyPage) : ok({ ...summary, requestStatus })));
-      expect([requestStatus, colours(badge("requestStatus"))]).toEqual([requestStatus, [`bg-label-${colour}`]]);
+      expect([requestStatus, colours(badge("hcm-request-summaryStatus"))]).toEqual([requestStatus, [`bg-label-${colour}`]]);
     }
   });
 

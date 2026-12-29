@@ -32,11 +32,9 @@ window.HcmEmployeeRequest = (function () {
 
     const paintStatus = (requestStatus) => {
         state.requestStatus = requestStatus;
-        U.setText(page, 'requestStatus', U.requestStatusText(requestStatus));
         const summaryBadge = document.getElementById('hcm-request-summaryStatus');
         if (summaryBadge) summaryBadge.textContent = U.requestStatusText(requestStatus);
-        [page.querySelector('[data-field="requestStatus"]'), summaryBadge]
-            .forEach((badge) => U.paint(badge, U.requestStatusClass(requestStatus)));
+        U.paint(summaryBadge, U.requestStatusClass(requestStatus));
     };
 
     const say = (id, message) => {

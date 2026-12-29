@@ -112,6 +112,18 @@ public sealed class EmployeeReadMarkupTests : IClassFixture<EmployeeMarkupApps>
         }
     }
 
+    /// <summary>The record's status has one place on a page: the card of the record.</summary>
+    [Theory]
+    [InlineData(Profile, "hcm-detail-summaryStatus")]
+    [InlineData(Request, "hcm-request-summaryStatus")]
+    public async Task The_status_badge_is_drawn_once(string address, string place)
+    {
+        var page = await PageAsync(address, false);
+
+        Assert.Single(Regex.Matches(page, $"<span class=\"badge[^\"]*\" id=\"{place}\""));
+        Assert.DoesNotMatch("data-field=\"(status|requestStatus)\"", page);
+    }
+
     [Fact]
     public async Task The_contact_card_and_the_history_keep_their_permissions()
     {

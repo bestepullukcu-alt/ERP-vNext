@@ -56,8 +56,6 @@ window.HcmEmployeeDetail = (function () {
         const set = (name, value) => U.setText(page, name, value);
         set('fullName', detail.fullName || '');
         set('employeeNumber', number(detail));
-        set('status', U.statusText(detail.status));
-        U.paint(page.querySelector('[data-field="status"]'), U.statusClass(detail.status));
 
         cell('firstName', U.entered(detail.firstName), !detail.firstName);
         plain('middleName', detail.middleName);
