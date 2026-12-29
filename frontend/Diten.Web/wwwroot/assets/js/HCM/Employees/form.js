@@ -1301,7 +1301,6 @@
             const shared = { width: '100%', dropdownParent: window.jQuery(select.parentElement), language: { noResults: noResults(select.id) } };
             if (select.id === 'hcm-legalEntityId') {
                 Object.assign(shared, {
-                    placeholder: t('Select'),
                     language: { searching: () => t('LegalEntitySearching'), noResults: () => t('LegalEntityNoMatches') },
                     ajax: {
                         delay: 250,

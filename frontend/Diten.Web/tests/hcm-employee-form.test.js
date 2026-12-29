@@ -117,7 +117,7 @@ const mount = async (server, { draftId = "", canReadCompanies = true, swal, lang
   if (!canReadCompanies) document.getElementById("hcm-employee-form-page").dataset.canReadCompanies = "false";
   window.history.replaceState(null, "", "/HCM/Employees/Create");
   window.L10n = {
-    ...words, Select: sharedWords.SelectPlaceholder, BackToList: sharedWords.BackToList, Loading: sharedWords.Loading,
+    ...words, BackToList: sharedWords.BackToList, Loading: sharedWords.Loading,
     RequiredProgressText: "{0} / {1}", ValidationErrorsText: "{0}",
     NoViewPermission: sharedWords.NoViewPermission, AskManagerForPermission: sharedWords.AskManagerForPermission,
     ErrorOccurred: sharedWords.ErrorOccurred
@@ -1998,6 +1998,12 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
       const names = box.getAttribute("aria-labelledby").split(" ");
       expect(document.getElementById(names[0]).getAttribute("for"), name).toBe(`hcm-${name}`);
     }
+    // An empty box says "Select..." as the value it holds, the same in all six: a box given a placeholder of its own is
+    // drawn by the theme in the colours of a closed one.
+    const fresh = ["legalEntityId", "workerType", "organizationUnitId", "positionId", "contractType", "workMode"]
+      .map((name) => document.querySelector(`[data-field="${name}"] .select2-selection__rendered`));
+    expect(fresh.map((box) => box.textContent)).toEqual(Array(6).fill("SelectPlaceholder"));
+    expect(document.querySelectorAll("#hcmEmployeeForm .select2-selection__placeholder")).toHaveLength(0);
     expect(words.ManagerAfterPosition).not.toBe(words.ManagerNone);
     // The box says what will come into it, in every language.
     const manager = { en: "manager", tr: "Yönetici", fr: "responsable", es: "responsable", zh: "经理", ar: "المدير", ru: "Руководитель" };
