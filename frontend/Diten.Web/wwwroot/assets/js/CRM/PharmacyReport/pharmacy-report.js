@@ -455,7 +455,7 @@
         if (local.length) { state.step = 'summary'; render(); toast(T('MissingCount', local.length), 'warning'); return Promise.resolve(); }
         state.busy = true;
         render();
-        return send('POST', '/submit', C.requestBody(planId, state.body, state.version), ifMatch()).then(r => {
+        return send('POST', '/submit', C.requestBody(planId, C.sentBody(state.body, light()), state.version), ifMatch()).then(r => {
             state.busy = false;
             if (r.ok) {
                 const d = data(r) || {};
@@ -485,7 +485,7 @@
         if (k) { render(); return Promise.resolve(); }
         state.busy = true;
         render();
-        return send('POST', '/' + encodeURIComponent(state.reportId) + '/amend', C.amendBody(state.fixReason, planId, state.body, state.version)).then(r => {
+        return send('POST', '/' + encodeURIComponent(state.reportId) + '/amend', C.amendBody(state.fixReason, planId, C.sentBody(state.body, light()), state.version)).then(r => {
             state.busy = false;
             if (!r.ok) { showError(errText(r)); render(); return; }
             const d = data(r) || {};

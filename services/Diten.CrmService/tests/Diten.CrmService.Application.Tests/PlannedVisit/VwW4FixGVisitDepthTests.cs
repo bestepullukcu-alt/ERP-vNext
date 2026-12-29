@@ -45,6 +45,7 @@ public sealed partial class VwW4FixEExtraProductsTests
 
         Assert.Equal(201, (await w.Create().Handle(Unplanned(w.SeedContact(), "contact"), default)).StatusCode); // no field = full
         Assert.Equal(201, (await w.Create().Handle(Unplanned(w.SeedContact(), "contact") with { VisitDepth = "full" }, default)).StatusCode);
+        Assert.All(w.Plans.Items.Skip(1), full => Assert.Null(full.VisitDepth)); // F-1: full is stored as "no field"
 
         var tenant = new Diten.CrmService.Application.Common.TenantContext();
         tenant.SetTenant(TenantA);
@@ -75,6 +76,45 @@ public sealed partial class VwW4FixEExtraProductsTests
 
         // full is allowed on a planned create: nothing changes for it
         Assert.Equal(201, (await w.Create().Handle(Unplanned(doctor, "contact") with { Unplanned = false, PlanStatus = "draft", VisitDepth = "full" }, default)).StatusCode);
+    }
+
+    [Theory]
+    [InlineData(" LIGHT ", "light", "light")]
+    [InlineData(" Full ", null, "full")]
+    public async Task FixG_F8b_the_depth_is_stored_trimmed_and_in_lower_case(string sent, string? stored, string read)
+    {
+        var w = new World();
+        Assert.Equal(201, (await w.Create().Handle(Unplanned(w.SeedContact(), "contact") with { VisitDepth = sent }, default)).StatusCode);
+        var plan = Assert.Single(w.Plans.Items);
+        Assert.Equal((stored, read), (plan.VisitDepth, PlannedVisitDepths.Of(plan)));
+    }
+
+    /// <summary>F-1 — what the create command writes, as the RAW document of a real Mongo: only a short visit carries the field.</summary>
+    [Fact]
+    public async Task FixG_F1_on_a_real_mongo_only_a_short_visit_document_carries_the_depth()
+    {
+        var w = new World();
+        foreach (var depth in new[] { null, "full", "light" })
+        {
+            Assert.Equal(201, (await w.Create().Handle(Unplanned(w.SeedContact(), "contact") with { VisitDepth = depth }, default)).StatusCode);
+        }
+
+        using var mongo = new FixGMongo();
+        foreach (var plan in w.Plans.Items) await mongo.Plans.InsertAsync(plan, default);
+
+        var raw = mongo.Raw("planned_visits");
+        Assert.Equal(3, raw.Count);
+        for (var i = 0; i < 3; i++)
+        {
+            var plan = w.Plans.Items[i];
+            var document = raw.Single(d => d["VisitCode"] == plan.VisitCode && d["TargetId"] == plan.TargetId.ToString("D"));
+            Assert.Equal(i == 2, document.Contains("VisitDepth"));
+            var read = (await mongo.Plans.GetByIdAsync(TenantA, plan.Id, default))!;
+            Assert.Equal(i == 2 ? "light" : "full", PlannedVisitDepths.Of(read));
+            Assert.True(await mongo.Plans.ReplaceAsync(read, read.Version, default)); // a later write adds no field either
+        }
+
+        Assert.Equal("light", Assert.Single(mongo.Raw("planned_visits"), d => d.Contains("VisitDepth"))["VisitDepth"].AsString);
     }
 
     [Fact]

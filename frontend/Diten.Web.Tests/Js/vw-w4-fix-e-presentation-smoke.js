@@ -8,6 +8,7 @@
                    an empty capture, then "open the presentation" -> today's page and today's capture
      lightFinish - the short visit finished without the presentation: an empty finish body, today's summary
      lightResumed- a short visit whose execution already carries presented seconds: the page goes on with the presentation
+     lightMarked - the same with only a mark (no second presented)
    Prints one JSON object. The shared picker (extra-products.js) is a stub here: its DOM is not under test, the page flow is. */
 const dir = process.argv[2];
 const scenario = process.argv[3] || 'empty';
@@ -60,7 +61,7 @@ const visit = () => ({
 const started = {
   id: 'ex1', plannedVisitId: 'pv1', status: 'started', kind: 'in_person', startedAt: '2026-10-15T09:00:00Z',
   productTimings: timed ? [{ productId: A, seconds: 40 }] : [], slideTimings: timed ? [{ productId: A, stepId: 's1', seconds: 40 }] : [],
-  marks: scenario === 'add' ? [{ productId: A, interest: 'interested', flags: ['question'], objectionCategory: null }] : [],
+  marks: scenario === 'add' || scenario === 'lightMarked' ? [{ productId: A, interest: 'interested', flags: ['question'], objectionCategory: null }] : [],
   note: 'Ziyaret notu', personalNotes: scenario === 'add' ? [{ productId: A, text: 'kendi notum' }] : [], coVisitors: [], signature: { present: false }, flags: []
 };
 const calls = [];

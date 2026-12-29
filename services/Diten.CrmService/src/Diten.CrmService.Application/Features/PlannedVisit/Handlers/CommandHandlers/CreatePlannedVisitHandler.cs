@@ -233,7 +233,7 @@ public sealed class CreatePlannedVisitHandler : IRequestHandler<CreatePlannedVis
             CampaignId = derived.CampaignId,
             PlanStatus = status,
             Source = request.Unplanned ? PlannedVisitSource.Unplanned : source,
-            VisitDepth = depth,
+            VisitDepth = depth == PlannedVisitDepths.Light ? depth : null, // full = no field (F-1): every read says full
             Content = journeyResult.ContentRef,
             Selection = PlannedVisitProvenance.Selection(derived, actor, now),
             Slot = new PlannedVisitScheduleSlot(), // motor-filled, born empty (D12/V26)

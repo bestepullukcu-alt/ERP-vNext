@@ -14,6 +14,7 @@
  *   missing(body, ctx)                 the server's pharmacy completeness: AE (+ note), met role, visit kind, every stock
  *                                      row's level, every sales row's TREND (boxes / month and the stock quantity
  *                                      optional), competitor or none
+ *   sentBody(body, light)              what a submit / correction sends: a short report without its unanswered sales rows
  *   boxesOf / stockQtyOf(text)         an optional whole number 0..100000 → { value, error } (W4-FIX-f: the stock boxes)
  *   proposalErrors(name, company)      a "not in the list" competitor needs a name and a company (≤ 200)
  *   toggleCompetitor / addProposal     the competitor chips; a proposal is { competitorProductId: null, proposed: true }
@@ -170,9 +171,17 @@
         need(s.adverseEvent !== true || !blank(s.adverseEventNote), 'safety', null, 'adverseEventNote');
         need(!blank(g.metRoleCode), 'general', null, 'metRoleCode');
         arr(p.stock).forEach(r => need(!blank(r.levelCode), 'pharmacy', r.gskuId, 'stock.levelCode'));
-        arr(p.sales).forEach(r => need(!blank(r.trendCode), 'pharmacy', r.gskuId, 'sales.trendCode'));
+        arr(p.sales).forEach(r => need((ctx && ctx.light) || !blank(r.trendCode), 'pharmacy', r.gskuId, 'sales.trendCode'));
         need((ctx && ctx.light) || !(ctx && ctx.competitorsListed) || arr(p.competitors).length > 0 || p.noCompetitor === true, 'pharmacy', null, 'competitors');
         return out;
+    };
+
+    /** WP-VW-W4-FIX-g (F-6) — the short report has no sales step: a sales row left in a draft without its trend is not sent
+     *  (VisitReportV2Rules.DropUnansweredSales). A full report is sent as it is. */
+    const sentBody = (body, light) => {
+        const b = clone(body) || {};
+        if (light && b.pharmacy) { b.pharmacy.sales = arr(b.pharmacy.sales).filter(r => !blank(r.trendCode)); }
+        return b;
     };
 
     /** A missing answer → the step that asks it. */
@@ -353,7 +362,7 @@
     return {
         KIND, STEPS, SHORT_STEPS, isLight, stepsOf, SETS, MAX_NAME, MAX_NOTE, MAX_REASON, MAX_BOXES, MAX_STOCK_QUANTITY, MAX_REQUESTS, AMEND_CODE, ERROR_CODES,
         productIdsOf, gskuProductIds, competitorsListed, competitorOptions, draftOf, seedRows, addGsku, removeGsku,
-        missing, stepOf, missingByStep, missingKey, toggleCompetitor, proposalErrors, addProposal, setNoCompetitor,
+        missing, sentBody, stepOf, missingByStep, missingKey, toggleCompetitor, proposalErrors, addProposal, setNoCompetitor,
         cycleAdvantage, boxesOf, stockQtyOf, requestBody, amendBody, reasonError, modeOf, errorKey, isAmendRefusal, serverMissing,
         optionLabel, optionsOf, contactDetail, headerParts, referenceOptions
     };

@@ -1,13 +1,15 @@
 /* WP-VW-W4 (W4-WEB-a) - DOM smoke of visit-report.js in Node: a fake document, a stub fetch and controlled timers.
    Run by VisitReportWebTests with the CRM script folder as argv[2], the scenario as argv[3] and the page language as argv[4] (tr)
-   (doctor | amend | unlock | incomplete | noind | noproducts | extra | light); prints one JSON object.
+   (doctor | amend | unlock | incomplete | noind | noproducts | extra | light | lightMarkup); prints one JSON object.
    light (WP-VW-W4-FIX-g): a short visit — General, ONE products step ("was it presented?"), Safety, Summary; the submit body.
+   lightMarkup: the same with a product name that carries markup.
    noproducts / extra (WP-VW-W4-FIX-e): a visit with no product step — "+ unplanned product presented" under General,
    searchable; a section the server marks `extra` — the "extra product" tag.
    noind (W4-FIX-b, F-5): the product has NO approved indication rows and the server's pre-fill flag says
    potentialAsked=false — the B card shows the note only (no "no patients" button, no star), the preview is "—". */
 const dir = process.argv[2];
-const scenario = process.argv[3] || 'doctor';
+const markup = process.argv[3] === 'lightMarkup';
+const scenario = markup ? 'light' : process.argv[3] || 'doctor';
 const pageLang = process.argv[4] || 'tr'; // W4-FIX-c — 'en': the English label of a BRD option is its `label`
 const nodes = {};
 Date.now = () => Date.parse('2026-10-15T12:00:00Z');
@@ -96,7 +98,7 @@ if (scenario === 'light') { // WP-VW-W4-FIX-g — the CRM's pre-fill of a short 
 }
 if (scenario === 'extra') { Object.assign(prefill.body.productSections[0], { unplanned: true, extra: true }); }
 const visit = { targetDisplayName: 'Dr. Ayşe Kaya', contactDisplayName: 'Dr. Ayşe Kaya', accountDisplayName: 'Hacettepe', plannedDate: '2026-10-15', reportDeadline: '2026-10-17T12:00:00Z',
-  contentItems: [{ productId: A, productCode: 'UROF', productName: 'Ürofleks', role: 'promo', steps: [{ stepId: 's1', title: 'Gece idrarı mesajı' }] }] };
+  contentItems: [{ productId: A, productCode: 'UROF', productName: markup ? '<img src=x onerror=alert(1)> & Ürofleks' : 'Ürofleks', role: 'promo', steps: [{ stepId: 's1', title: 'Gece idrarı mesajı' }] }] };
 const calls = [];
 const toasts = [];
 let submits = 0;

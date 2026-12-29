@@ -209,9 +209,10 @@ public sealed class ContactPeriodStatusReader
             // never drops under 0.
             OverFrequency = required is { } over && period is not null ? Math.Max(0, done + planned - over) : 0,
             // WP-VP-4M (2) — a WRITTEN (planned / approved, not cancelled / archived) visit in the selected week; a draft
-            // week's visits live in the preview only, so they are not counted here. Null without a selected week.
+            // week's visits live in the preview only, so they are not counted here. Null without a selected week. A quick visit
+            // is no planned visit of the week (WP-VW-W4-FIX-g, K-g8).
             PlannedThisWeek = weekStart is { } ws
-                ? counting.Any(p => p.PlannedDate >= ws && p.PlannedDate <= ws.AddDays(6))
+                ? counting.Any(p => PlannedVisitDepths.CountsTowardFrequency(p) && p.PlannedDate >= ws && p.PlannedDate <= ws.AddDays(6))
                 : null
         };
     }

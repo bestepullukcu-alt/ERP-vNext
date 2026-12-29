@@ -5,10 +5,12 @@ using Diten.CrmService.Application.Features.DoctorInsights;
 using Diten.CrmService.Application.Features.VisitPresentation;
 using Diten.CrmService.Application.Features.VisitReport.Commands;
 using Diten.CrmService.Application.Features.VisitReport.V2;
+using Diten.CrmService.Application.Tests.PlannedVisit;
 using Diten.CrmService.Domain.Entities;
 using Xunit;
 using PlanAtom = Diten.CrmService.Domain.Entities.PlannedVisit;
 using ExecutionEntity = Diten.CrmService.Domain.Entities.VisitExecution;
+using ReportEntity = Diten.CrmService.Domain.Entities.VisitReport;
 
 namespace Diten.CrmService.Application.Tests.VisitWorkspace;
 
@@ -246,7 +248,7 @@ public sealed partial class VwW4ReportV2Tests
     {
         using var doc = JsonDocument.Parse(File.ReadAllText(FixturePath()));
         var cases = doc.RootElement.GetProperty("cases").EnumerateArray().ToList();
-        Assert.True(cases.Count >= 9);
+        Assert.True(cases.Count >= 11);
         foreach (var c in cases)
         {
             HashSet<Guid> Ids(string name) => c.TryGetProperty(name, out var a) ? a.EnumerateArray().Select(x => x.GetGuid()).ToHashSet() : new HashSet<Guid>();
@@ -260,11 +262,139 @@ public sealed partial class VwW4ReportV2Tests
 
             Assert.True(c.GetProperty("missing").EnumerateArray().Select(x => x.GetString()!).OrderBy(x => x, StringComparer.Ordinal).SequenceEqual(missing),
                 c.GetProperty("name").GetString() + " → " + string.Join(", ", missing));
+
+            if (!c.TryGetProperty("sentSales", out var sent)) continue; // F-6 — the sales rows the sent report keeps
+            if (context.Light) VisitReportV2Rules.DropUnansweredSales(body);
+            Assert.Equal(sent.EnumerateArray().Select(x => x.GetGuid()), body.Pharmacy!.Sales.Select(r => r.GskuId));
         }
+
+        Assert.Equal(3, cases.Count(c => c.TryGetProperty("sentSales", out _)));
     }
 
     private static string FixturePath([CallerFilePath] string here = "")
         => Path.Combine(Path.GetDirectoryName(here)!, "Fixtures", "vw-w4-fix-g-missing.json");
+
+    // ═══ F-1 · only a short report's document carries the answer ════════════════════════════════════════════════
+
+    [Fact]
+    public async Task FixG_F1_on_a_real_mongo_a_full_report_document_has_no_presented_field()
+    {
+        var w = new World();
+        var full = w.DoctorPlan();
+        var complete = w.Complete(full);
+        complete.ProductSections![0].Presented = true; // the client's claim is not stored
+        Assert.True((await w.Handlers().Handle(new SubmitVisitReportV2Command(full.Id, complete, null), default)).IsSuccessful);
+        var light = Light(w.DoctorPlan());
+        Assert.True((await w.Handlers().Handle(new SubmitVisitReportV2Command(light.Id, ShortDoctor(light, presented: false), null), default)).IsSuccessful);
+
+        using var mongo = new FixGMongo();
+        foreach (var report in w.Reports.Items) await mongo.Reports.InsertAsync(report, default);
+
+        MongoDB.Bson.BsonDocument Section(PlanAtom plan) => mongo.Raw("visit_reports")
+            .Single(d => d["PlannedVisitId"] == plan.Id.ToString("D"))["ProductSections"].AsBsonArray.Single().AsBsonDocument;
+        Assert.False(Section(full).Contains("Presented"));
+        Assert.False(Section(light)["Presented"].AsBoolean); // "not presented" is an answer: it is stored
+        Assert.Null((await mongo.Reports.GetByPlannedVisitIdAsync(Tenant, full.Id, default))!.ProductSections.Single().Presented);
+        Assert.False((await mongo.Reports.GetByPlannedVisitIdAsync(Tenant, light.Id, default))!.ProductSections.Single().Presented);
+    }
+
+    // ═══ F-3 · the last FULL report stays the previous one ═════════════════════════════════════════════════════
+
+    [Fact]
+    public async Task FixG_F3_a_short_report_does_not_hide_the_values_of_the_full_report_before_it()
+    {
+        var w = new World();
+        var full = w.DoctorPlan(daysAgo: 20);
+        var quick = Light(w.DoctorPlan(daysAgo: 5, contactId: full.ContactId));
+        var today = w.DoctorPlan(contactId: full.ContactId);
+        ReportEntity Stored(PlanAtom plan, int daysAgo, VisitReportProductSection section) => new()
+        {
+            TenantId = Tenant, PlannedVisitId = plan.Id, SchemaVersion = 2, ReportKind = VisitReportKinds.Doctor, ReportStatus = VisitReportStatus.Submitted,
+            ExecutionOutcome = VisitExecutionOutcome.Completed, ExecutedAt = w.Clock.GetUtcNow().AddDays(-daysAgo), ProductSections = { section }
+        };
+        w.Reports.Items.Add(Stored(full, 20, new VisitReportProductSection { ProductId = ProductA, AdoptionStageCode = "trying", ShareBucketCode = "half" }));
+        w.Reports.Items.Add(Stored(quick, 5, new VisitReportProductSection { ProductId = ProductA, Presented = true }));
+
+        var previous = (await w.Queries().Handle(new GetVisitReportV2PrefillQuery(today.Id), default)).Data!.Previous!;
+        Assert.Equal(w.Reports.Items[0].Id, previous.VisitReportId);
+        Assert.Equal(("trying", "half"), (previous.ProductSections.Single().AdoptionStageCode, previous.ProductSections.Single().ShareBucketCode));
+
+        // only a quick visit before it: nothing to show
+        w.Reports.Items.RemoveAt(0);
+        Assert.Null((await w.Queries().Handle(new GetVisitReportV2PrefillQuery(today.Id), default)).Data!.Previous);
+    }
+
+    // ═══ F-4 · the manager's e-mail ════════════════════════════════════════════════════════════════════════════
+
+    [Fact]
+    public async Task FixG_F4_the_managers_mail_leaves_out_a_product_that_was_not_presented()
+    {
+        async Task<Dictionary<string, string>> ProductsOf(bool light)
+        {
+            var w = new World();
+            var n = Wire(w);
+            var plan = w.DoctorPlan();
+            plan.ContentItems[0].ProductCode = "TUTU";
+            plan.ContentItems.Add(new PlannedVisitContentItem { ProductId = ProductB, ProductCode = "ALM", Order = 2 });
+            VisitReportV2Body body;
+            if (light)
+            {
+                Light(plan);
+                body = ShortDoctor(plan) with
+                {
+                    ProductSections = new List<VisitReportProductSection> { new() { ProductId = ProductA, Presented = true }, new() { ProductId = ProductB, Presented = false } }
+                };
+            }
+            else
+            {
+                body = w.Complete(plan) with { ProductSections = new List<VisitReportProductSection> { Section(ProductA), Section(ProductB) } };
+            }
+
+            body.Safety!.AdverseEvent = true;
+            body.Safety.AdverseEventNote = "Baş dönmesi";
+            var sent = await w.Handlers().Handle(new SubmitVisitReportV2Command(plan.Id, body, null), default);
+            Assert.True(sent.IsSuccessful, string.Join(",", sent.Data is null ? sent.Errors! : Fields(sent.Data)));
+            return n.Platform.Requests.ToDictionary(r => r.EventCode, r => r.Variables["products"]);
+        }
+
+        var quick = await ProductsOf(light: true);
+        Assert.Equal("TUTU", quick[VisitNotificationEvents.ReportSubmitted]);
+        Assert.Equal("TUTU, ALM", quick[VisitNotificationEvents.AdverseEvent]); // the safety mail: every product of the visit
+        var full = await ProductsOf(light: false);
+        Assert.Equal("TUTU, ALM", full[VisitNotificationEvents.ReportSubmitted]); // no answer = as before
+    }
+
+    // ═══ F-6 · a sales row left in the draft of a short pharmacy report ════════════════════════════════════════
+
+    [Fact]
+    public async Task FixG_F6_a_left_over_sales_row_neither_blocks_the_short_report_nor_is_stored()
+    {
+        Guid left = Guid.NewGuid(), answered = Guid.NewGuid();
+        VisitReportV2Body Body()
+        {
+            var body = ShortPharmacy();
+            body.Pharmacy!.Sales.Add(new VisitReportSalesRow { GskuId = left, BoxesPerMonth = 4 });
+            body.Pharmacy.Sales.Add(new VisitReportSalesRow { GskuId = answered, TrendCode = "up" });
+            return body;
+        }
+
+        var w = new World();
+        var plan = Light(w.PharmacyPlan());
+        Assert.True((await w.Handlers().Handle(new SaveVisitReportV2DraftCommand(plan.Id, Body(), null), default)).IsSuccessful);
+        Assert.Equal(new[] { left, answered }, w.Reports.Items.Single().Pharmacy!.Sales.Select(r => r.GskuId)); // a draft is kept as it is
+
+        var sent = await w.Handlers().Handle(new SubmitVisitReportV2Command(plan.Id, Body(), null), default);
+        Assert.True(sent.IsSuccessful, string.Join(",", sent.Data is null ? sent.Errors! : Fields(sent.Data)));
+        Assert.Equal(new[] { answered }, w.Reports.Items.Single().Pharmacy!.Sales.Select(r => r.GskuId));
+
+        Assert.True((await w.Handlers().Handle(new AmendVisitReportV2Command(sent.Data!.VisitReportId!.Value, "Not eklendi", Body(), null), default)).IsSuccessful);
+        Assert.Equal(new[] { answered }, w.Reports.Items.Single().Pharmacy!.Sales.Select(r => r.GskuId));
+
+        // the full pharmacy report still asks the trend
+        var full = w.PharmacyPlan();
+        var refused = await w.Handlers().Handle(new SubmitVisitReportV2Command(full.Id, Body(), null), default);
+        Assert.Equal(new[] { $"pharmacy|{left:D}|sales.trendCode" }, Fields(refused.Data));
+    }
 
     // ═══ AC-14 · tenant and ownership with a short body ════════════════════════════════════════════════════════
 

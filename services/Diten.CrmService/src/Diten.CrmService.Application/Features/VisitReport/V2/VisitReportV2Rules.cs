@@ -158,6 +158,11 @@ public static class VisitReportV2Rules
         return warnings;
     }
 
+    /// <summary>WP-VW-W4-FIX-g (F-6) — a short report is sent without the sales rows that carry no trend (left in a draft; the
+    /// short report has no step to answer them). A row with its trend stays. Mirror: report-pharmacy-core.js sentBody.</summary>
+    public static void DropUnansweredSales(VisitReportV2Body body)
+        => body.Pharmacy?.Sales?.RemoveAll(r => string.IsNullOrWhiteSpace(r.TrendCode));
+
     /// <summary>The members only the server sets (the steps shown, the plan match, the suggestion) — recomputed on every write.</summary>
     public static void ApplyServerFields(VisitReportProductSection section, Domain.Entities.PlannedVisit plan, Domain.Entities.VisitExecution? execution)
     {
@@ -240,7 +245,8 @@ public static class VisitReportV2Rules
 
             foreach (var row in pharmacy?.Sales ?? new List<VisitReportSalesRow>())
             {
-                Need(!string.IsNullOrWhiteSpace(row.TrendCode), VisitReportV2Sections.Pharmacy, row.GskuId, "sales.trendCode");
+                // WP-VW-W4-FIX-g (F-6) — the short report has no sales step: a row left in a draft cannot be answered there.
+                Need(context.Light || !string.IsNullOrWhiteSpace(row.TrendCode), VisitReportV2Sections.Pharmacy, row.GskuId, "sales.trendCode");
             }
 
             // WP-VW-W4-FIX-g — the short report never asks the competitors.

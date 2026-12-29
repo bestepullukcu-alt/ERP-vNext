@@ -135,21 +135,48 @@ public sealed partial class VwW4FixEWebTests
         var node = RunNode(Require("VisitReport/report-core.js", "R") + Require("PharmacyReport/report-pharmacy-core.js", "P")
             + "const f = JSON.parse(require('fs').readFileSync('" + fixture.Replace("\\", "/") + "', 'utf8'));\n" + """
             const row = m => m.section + '|' + (m.productId || '') + '|' + m.field;
-            process.stdout.write(JSON.stringify(f.cases.map(c => (c.kind === 'pharmacy'
+            process.stdout.write(JSON.stringify(f.cases.map(c => ({ sales: c.sentSales ? P.sentBody(c.body, c.light).pharmacy.sales.map(r => r.gskuId) : [], missing: (c.kind === 'pharmacy'
               ? P.missing(c.body, { competitorsListed: c.pharmacyCompetitorsListed, light: c.light })
               : R.missing(c.body, { kind: c.kind, light: c.light, plannedProductIds: c.planned, duePotentialProductIds: c.due, indicationProductIds: null,
-                  totalDue: c.totalDue, competitorListedProductIds: c.competitorsListed }, {})).map(row))));
+                  totalDue: c.totalDue, competitorListedProductIds: c.competitorsListed }, {})).map(row) }))));
             """);
         if (node is null) { return; }
         var results = JsonDocument.Parse(node).RootElement.EnumerateArray().ToList();
         var cases = doc.RootElement.GetProperty("cases").EnumerateArray().ToList();
-        Assert.True(cases.Count >= 9);
+        Assert.True(cases.Count >= 11);
         for (var i = 0; i < cases.Count; i++)
         {
             var expected = cases[i].GetProperty("missing").EnumerateArray().Select(x => x.GetString()!).Order(StringComparer.Ordinal);
-            var actual = results[i].EnumerateArray().Select(x => x.GetString()!).Order(StringComparer.Ordinal).ToArray();
+            var actual = results[i].GetProperty("missing").EnumerateArray().Select(x => x.GetString()!).Order(StringComparer.Ordinal).ToArray();
             Assert.True(expected.SequenceEqual(actual), cases[i].GetProperty("name").GetString() + " → " + string.Join(", ", actual));
+            if (!cases[i].TryGetProperty("sentSales", out var sent)) { continue; }                  // F-6 — the sales rows the sent report keeps
+            Assert.Equal(sent.EnumerateArray().Select(x => x.GetString()), results[i].GetProperty("sales").EnumerateArray().Select(x => x.GetString()));
         }
+
+        Assert.Equal(3, cases.Count(c => c.TryGetProperty("sentSales", out _)));
+    }
+
+    /// <summary>F-8c — a product's name is text on the short report's products step and on its summary, never markup.</summary>
+    [Fact]
+    public void FixG_F8c_a_product_name_is_escaped_on_the_short_report()
+    {
+        if (ReportSmoke("lightMarkup") is not { } r) { return; }
+        foreach (var drawn in new[] { "products", "summaryMissing", "summary" })
+        {
+            var html = r.GetProperty(drawn).GetString()!;
+            Assert.DoesNotContain("<img", html);
+            Assert.Contains("&lt;img src=x onerror=alert(1)&gt; &amp; Ürofleks", html);
+        }
+    }
+
+    /// <summary>F-8d — a short visit whose execution carries only a mark (no seconds) goes on with the presentation; the mark is sent again.</summary>
+    [Fact]
+    public void FixG_F8d_a_short_visit_with_only_a_mark_opens_with_the_presentation()
+    {
+        if (PresentationSmoke("lightMarked") is not { } r) { return; }
+        Assert.False(r.GetProperty("shortClass").GetBoolean());
+        Assert.Contains("vp-nav", ClassesIn(r.GetProperty("rep").GetString()!));
+        Assert.Equal("interested", Assert.Single(r.GetProperty("captureBody").GetProperty("marks").EnumerateArray()).GetProperty("interest").GetString());
     }
 
     [Fact]
@@ -296,6 +323,19 @@ public sealed partial class VwW4FixEWebTests
 
 public sealed partial class VwW4PharmacyThresholdsWebTests
 {
+    /// <summary>F-6 on the page: a short pharmacy report whose draft carries a sales row without its trend is sent (and corrected)
+    /// without that row; the row with a trend goes.</summary>
+    [Fact]
+    public void FixG_F6_the_pharmacy_page_sends_a_short_report_without_the_left_over_sales_row()
+    {
+        if (Smoke("pharmacy-report-smoke.js", PharmacyReportIndex.ScriptKeys, "PharmacyReport", "PharmacyReportIndex", "lightSales") is not { } r) { return; }
+        Assert.Equal(JsonValueKind.Null, r.GetProperty("createError").ValueKind);
+        Assert.Equal(["G1", "G9"], r.GetProperty("salesRows").EnumerateArray().Select(x => x.GetString()));
+        string?[] Sales(JsonElement body) => body.GetProperty("pharmacy").GetProperty("sales").EnumerateArray().Select(x => x.GetProperty("gskuId").GetString()).ToArray();
+        Assert.Equal(["G1"], Sales(r.GetProperty("submitBody")));
+        Assert.Equal(["G1"], Sales(r.GetProperty("amendBody").GetProperty("v2")));
+    }
+
     [Fact]
     public void FixG_AC12_the_pharmacy_short_report_has_four_steps_no_seeded_row_and_an_optional_stock()
     {
