@@ -181,7 +181,8 @@ window.HcmEmployeeRegistry = (function () {
             // Nothing here makes a file of the list; the new-record button needs both keys.
             toolbar: { addNewText: canCreate() ? L().NewEmployee : '', addNewAttr: { href: '/HCM/Employees/Create' }, onAddNew: () => window.location.assign('/HCM/Employees/Create'), exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS, exportPermitted: false },
             filters: { hostId: 'inlineFilterHost', collapseId: 'inlineFilterCollapse', fields: filterFields, loadOptions: loadUnits },
-            savedView: { moduleKey: 'HCM', pageKey: 'Employees', saveViewColumnIndexes: DATA_COLUMNS, defaultVisibleColumnIndexes: DATA_COLUMNS.filter((index) => NAMES[index] !== 'account'), baseOrder: [[2, 'asc']] },
+            // A saved view keeps columns by number, so each set of columns has a name of its own.
+            savedView: { moduleKey: 'HCM', pageKey: showAccount ? 'EmployeeListWithAccount' : 'EmployeeList', saveViewColumnIndexes: DATA_COLUMNS, defaultVisibleColumnIndexes: DATA_COLUMNS.filter((index) => NAMES[index] !== 'account'), baseOrder: [[2, 'asc']] },
             config: {
                 order: [[2, 'asc']],
                 columns: columns,

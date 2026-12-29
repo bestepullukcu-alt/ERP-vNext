@@ -436,6 +436,9 @@ Eski anahtar erken çıkarılırsa servis açılmaz. Anahtarı geri koymak yeter
 **Henüz çalışmayan alanlar.** `FeatureFlags:ShowPendingEmployeeFields` yazılmazsa ya da `false` ise bu alanlar ekranda hiç
 yoktur; canlıda böyle bırakın. `true` olursa adlarıyla ve kapalı kutuyla çizilir, hiçbir değer alınmaz ve saklanmaz.
 
+**Kayıtlı liste görünümü (DL-10).** Listeye yeni sütunlar geldiği için Çalışan listesinde daha önce kaydedilmiş görünümler
+bir kez sıfırlanır; yapılacak bir iş yoktur, kişi görünümünü yeniden kaydeder.
+
 ---
 
 ## Tamamlananlar

@@ -286,6 +286,26 @@ describe("HCM employee list", () => {
     expect(cells()[0][at("employeeNumber")]).toBe("—");
   });
 
+  /* A view holds its columns by number: one saved before the columns changed would hide the wrong one. */
+  it.each([[false, "EmployeeList"], [true, "EmployeeListWithAccount"]])("asks for a saved view under the name of its own columns (account column: %s)", async (account, key) => {
+    const asked = [];
+    window.personalizationClient = {
+      getViews: async (moduleKey, pageKey) => {
+        asked.push([moduleKey, pageKey]);
+        return pageKey === "Employees" ? [{ id: "old", isDefault: true, viewDefinition: { colVis: { 3: false } } }] : [];
+      }
+    };
+    try {
+      const { table } = await mount({ account });
+      await until(() => cells().length === 3);
+
+      expect(asked).toEqual([["HCM", key]]);
+      expect(table().column(at("legalEntity")).visible()).toBe(true);
+    } finally {
+      delete window.personalizationClient;
+    }
+  });
+
   it("lets the employee number be moved, and neither the first nor the last column", async () => {
     const { table } = await mount();
     await until(() => cells().length === 3);
