@@ -1600,6 +1600,7 @@ public static class DependencyInjection
         {
             map.GetMemberMap(t => t.DepotDocumentRef).SetSerializer(nullableStringGuid);
             map.GetMemberMap(t => t.PharmacyCopyRef).SetSerializer(nullableStringGuid);
+            map.GetMemberMap(t => t.PharmacyCopyFormat).SetIgnoreIfNull(true); // MOD-0168-FU02
         });
         Map<Domain.Entities.Commercial.PreOrderTransmissionAttempt>(_ => { });
         Map<Domain.Entities.Commercial.PreOrderCancellation>(map => map.GetMemberMap(c => c.ByUserId).SetSerializer(stringGuid));
