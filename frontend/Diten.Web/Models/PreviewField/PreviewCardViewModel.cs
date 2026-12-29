@@ -59,6 +59,10 @@ public sealed class PreviewFieldViewModel
     /// <summary>Line breaks of the value are kept.</summary>
     public bool Multiline { get; init; }
 
+    /// <summary>The field is closed, which is not the same as empty: it is drawn faded (<c>opacity-50</c>) and shows the
+    /// same value or empty text.</summary>
+    public bool IsClosed { get; init; }
+
     /// <summary>Do not draw the field where the model has no value. Not for a value the browser writes later.</summary>
     public bool HideWhenEmpty { get; init; }
 

@@ -10,7 +10,7 @@
     var valueClass = Model.Multiline ? "backbone-preview-description" : "backbone-preview-value";
     var hasSuffix = !string.IsNullOrWhiteSpace(Model.Suffix);
 }
-<div class="backbone-preview-field@(Model.HasValue ? "" : " backbone-preview-field-muted")" data-preview-field="@Model.Id">
+<div class="backbone-preview-field@(Model.HasValue ? "" : " backbone-preview-field-muted")@(Model.IsClosed ? " opacity-50" : "")" data-preview-field="@Model.Id">
     <i class="bx @Model.Icon" aria-hidden="true"></i>
     <div>
         <div class="backbone-preview-label">@Model.Label</div>

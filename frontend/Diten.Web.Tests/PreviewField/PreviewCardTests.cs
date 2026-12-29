@@ -100,6 +100,21 @@ public sealed class PreviewCardTests : IClassFixture<WebApplicationFactory<Progr
     }
 
     [Theory]
+    [InlineData("L:Value")]
+    [InlineData(null)]
+    public async Task Fades_a_closed_field_and_changes_nothing_else(string? value)
+    {
+        var closedField = new PreviewFieldViewModel { Id = "a", Icon = "bx-envelope", Label = "L:Label", Value = value, EmptyText = "L:None", IsClosed = true };
+
+        var open = await Render(Card(Field("a", value)));
+        var closed = await Render(Card(closedField));
+
+        Assert.DoesNotContain("opacity", open);
+        Assert.Single(Regex.Matches(closed, " opacity-50\" data-preview-field=\"a\""));
+        Assert.Equal(open, closed.Replace(" opacity-50", string.Empty));
+    }
+
+    [Theory]
     [InlineData("https://example.org/a", "https://example.org/a")]
     [InlineData("http://example.org/", "http://example.org/")]
     [InlineData("  HTTPS://example.org/a  ", "https://example.org/a")]
