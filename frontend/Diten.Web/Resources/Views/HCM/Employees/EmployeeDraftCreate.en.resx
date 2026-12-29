@@ -272,4 +272,8 @@
   <data name="DraftSaveFailed" xml:space="preserve"><value>The draft could not be saved. Try again.</value></data>
   <data name="DraftCancelFailed" xml:space="preserve"><value>The draft could not be cancelled. Try again.</value></data>
   <data name="NoUnitsYet" xml:space="preserve"><value>This company has no unit yet. Open them first on the Organization Units and Positions pages of the Organization menu. You can save the draft now and complete it later.</value></data>
+  <data name="RefusedName" xml:space="preserve"><value>Only letters, spaces, full stops, hyphens and apostrophes can be used; at most 100 characters.</value></data>
+  <data name="RefusedEmail" xml:space="preserve"><value>This email address is not valid.</value></data>
+  <data name="RefusedPhone" xml:space="preserve"><value>Only digits, spaces and + - . ( ) can be used; at least 7 digits are needed.</value></data>
+  <data name="RefusedDate" xml:space="preserve"><value>The date must be between 1900 and 2100.</value></data>
 </root>

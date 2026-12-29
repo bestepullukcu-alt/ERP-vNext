@@ -25,6 +25,14 @@
         ['personalEmail', 'contact', 'PersonalEmail'], ['mobilePhone', 'contact', 'MobilePhone']
     ];
     const NAMES = FIELDS.map(([name]) => name);
+    // What to say under a field whose value the service refuses; its own sentence is never shown. A field that is not
+    // here gets the general one.
+    const REFUSED_WORDS = {
+        legalFirstName: 'RefusedName', legalMiddleName: 'RefusedName', legalLastName: 'RefusedName',
+        workEmail: 'RefusedEmail', personalEmail: 'RefusedEmail', mobilePhone: 'RefusedPhone',
+        plannedStartDate: 'RefusedDate', dateOfBirth: 'RefusedDate', contractEndDate: 'RefusedDate',
+        probationEndDate: 'RefusedDate', firstHireDate: 'RefusedDate'
+    };
     const REQUIRED = ['legalEntityId', 'plannedStartDate', 'workerType', 'legalFirstName', 'legalLastName', 'dateOfBirth',
         'workEmail', 'organizationUnitId', 'positionId', 'contractType'];
     const NAME_FIELDS = ['legalFirstName', 'legalMiddleName', 'legalLastName'];
@@ -435,7 +443,8 @@
             Object.keys(changed).forEach((name) => markField(name, false));
             refused(result, 'save');
             if (result.status === 400 && Array.isArray(result.data?.fields)) {
-                result.data.fields.filter((name) => NAMES.includes(name)).forEach((name) => markField(name, true));
+                result.data.fields.filter((name) => NAMES.includes(name))
+                    .forEach((name) => markField(name, true, t(REFUSED_WORDS[name] || 'FieldRefused')));
             }
             return correctable(result.status) ? 'failed' : 'stayed';
         }

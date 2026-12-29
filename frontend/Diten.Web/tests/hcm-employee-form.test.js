@@ -1277,6 +1277,31 @@ describe("hiring form: what is said, and where", () => {
     }
   });
 
+  // AC-106: the sentence says how to put the value right; a field with no sentence of its own gets the general one.
+  it("says under each field why the service did not accept its value, never in the service's words", async () => {
+    const byWord = {
+      RefusedName: ["legalFirstName", "legalMiddleName", "legalLastName"],
+      RefusedEmail: ["workEmail", "personalEmail"],
+      RefusedPhone: ["mobilePhone"],
+      RefusedDate: ["plannedStartDate", "dateOfBirth", "contractEndDate", "probationEndDate", "firstHireDate"],
+      FieldRefused: ["legalEntityId", "workerType", "organizationUnitId", "positionId", "contractType", "workMode"]
+    };
+    const fields = Object.values(byWord).flat();
+    expect(fields).toHaveLength(17);
+    const server = service({
+      draft: { ...FULL },
+      answers: (method) => (method === "PATCH" ? failed(400, "HCM_VALIDATION", { fields }) : null)
+    });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Yeni");
+    await click("#hcm-form-save");
+    for (const [word, names] of Object.entries(byWord)) {
+      expect(words[word], word).toBeTruthy();
+      expect(names.map(said), word).toEqual(names.map(() => words[word]));
+    }
+    expect(document.body.textContent).not.toContain("Server sentence that must never show.");
+  });
+
   it("says under the field what the service did not accept, until the field is changed", async () => {
     const server = service({
       draft: { ...FULL },
@@ -1285,7 +1310,7 @@ describe("hiring form: what is said, and where", () => {
     await mount(server, { draftId: ID });
     await type("workEmail", "bozuk");
     await click("#hcm-form-save");
-    expect(said("workEmail")).toBe(words.FieldRefused);
+    expect(said("workEmail")).toBe(words.RefusedEmail);
     expect(control("workEmail").getAttribute("aria-describedby")).toBe(feedbackOf("workEmail").id);
     expect(said("legalLastName")).toBe("");
 
@@ -1448,7 +1473,7 @@ describe("hiring form: a refused date, a list that could not be read and a save 
     await mount(server, { draftId: ID });
     await type("legalLastName", "Yeni");
     await click("#hcm-form-save");
-    expect(said("contractEndDate")).toBe(words.FieldRefused);
+    expect(said("contractEndDate")).toBe(words.RefusedDate);
     expect(marked("contractEndDate")).toBe(true);
 
     const node = shownBox("contractEndDate");

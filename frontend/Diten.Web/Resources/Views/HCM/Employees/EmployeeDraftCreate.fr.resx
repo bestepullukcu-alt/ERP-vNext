@@ -272,4 +272,8 @@
   <data name="DraftSaveFailed" xml:space="preserve"><value>Le brouillon n’a pas pu être enregistré. Réessayez.</value></data>
   <data name="DraftCancelFailed" xml:space="preserve"><value>Le brouillon n’a pas pu être annulé. Réessayez.</value></data>
   <data name="NoUnitsYet" xml:space="preserve"><value>Cette société n’a pas encore d’unité. Créez-les d’abord aux pages Unités organisationnelles et Postes du menu Organisation. Vous pouvez enregistrer le brouillon maintenant et le compléter plus tard.</value></data>
+  <data name="RefusedName" xml:space="preserve"><value>Seuls les lettres, les espaces, les points, les traits d’union et les apostrophes sont admis ; 100 caractères au plus.</value></data>
+  <data name="RefusedEmail" xml:space="preserve"><value>Cette adresse e-mail n’est pas valide.</value></data>
+  <data name="RefusedPhone" xml:space="preserve"><value>Seuls les chiffres, les espaces et + - . ( ) sont admis ; 7 chiffres au moins.</value></data>
+  <data name="RefusedDate" xml:space="preserve"><value>La date doit être comprise entre 1900 et 2100.</value></data>
 </root>

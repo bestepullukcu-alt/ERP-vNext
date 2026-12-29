@@ -272,4 +272,8 @@
   <data name="DraftSaveFailed" xml:space="preserve"><value>Не удалось сохранить черновик. Повторите попытку.</value></data>
   <data name="DraftCancelFailed" xml:space="preserve"><value>Не удалось отменить черновик. Повторите попытку.</value></data>
   <data name="NoUnitsYet" xml:space="preserve"><value>В этой компании пока нет подразделений. Сначала создайте их на страницах «Организационные единицы» и «Должности» в меню «Организация». Черновик можно сохранить сейчас и заполнить позже.</value></data>
+  <data name="RefusedName" xml:space="preserve"><value>Допускаются только буквы, пробелы, точки, дефисы и апострофы; не более 100 символов.</value></data>
+  <data name="RefusedEmail" xml:space="preserve"><value>Недопустимый адрес электронной почты.</value></data>
+  <data name="RefusedPhone" xml:space="preserve"><value>Допускаются только цифры, пробелы и знаки + - . ( ); нужно не менее 7 цифр.</value></data>
+  <data name="RefusedDate" xml:space="preserve"><value>Дата должна быть в пределах от 1900 до 2100 года.</value></data>
 </root>

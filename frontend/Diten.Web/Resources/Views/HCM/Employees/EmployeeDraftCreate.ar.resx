@@ -272,4 +272,8 @@
   <data name="DraftSaveFailed" xml:space="preserve"><value>تعذّر حفظ المسودة. أعد المحاولة.</value></data>
   <data name="DraftCancelFailed" xml:space="preserve"><value>تعذّر إلغاء المسودة. أعد المحاولة.</value></data>
   <data name="NoUnitsYet" xml:space="preserve"><value>لا توجد وحدات في هذه الشركة بعد. أنشئها أولًا في صفحتي الوحدات التنظيمية والمناصب ضمن قائمة المؤسسة. يمكنك حفظ المسودة الآن وإكمالها لاحقًا.</value></data>
+  <data name="RefusedName" xml:space="preserve"><value>يُسمح فقط بالحروف والمسافات والنقاط والشرطات والفواصل العليا، وبحد أقصى 100 حرف.</value></data>
+  <data name="RefusedEmail" xml:space="preserve"><value>عنوان البريد الإلكتروني غير صالح.</value></data>
+  <data name="RefusedPhone" xml:space="preserve"><value>يُسمح فقط بالأرقام والمسافات و + - . ( )، ويلزم 7 أرقام على الأقل.</value></data>
+  <data name="RefusedDate" xml:space="preserve"><value>يجب أن يكون التاريخ بين عامي 1900 و2100.</value></data>
 </root>

@@ -272,4 +272,8 @@
   <data name="DraftSaveFailed" xml:space="preserve"><value>草稿保存失败。请重试。</value></data>
   <data name="DraftCancelFailed" xml:space="preserve"><value>草稿取消失败。请重试。</value></data>
   <data name="NoUnitsYet" xml:space="preserve"><value>该公司还没有部门。请先在“组织”菜单的“组织单位”和“职位”页面中建立。您可以现在保存草稿，之后再补充。</value></data>
+  <data name="RefusedName" xml:space="preserve"><value>只能填写字母、空格、点号、连字符和撇号；最多 100 个字符。</value></data>
+  <data name="RefusedEmail" xml:space="preserve"><value>电子邮件地址无效。</value></data>
+  <data name="RefusedPhone" xml:space="preserve"><value>只能填写数字、空格和 + - . ( )；至少需要 7 位数字。</value></data>
+  <data name="RefusedDate" xml:space="preserve"><value>日期必须在 1900 年到 2100 年之间。</value></data>
 </root>
