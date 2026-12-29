@@ -27,7 +27,10 @@ internal static class HcmIndexes
                 Search("ix_draft_work_email", "TenantId", "WorkEmail"),
                 Search("ix_draft_date_of_birth_digest", "TenantId", "Protected.DateOfBirthDigest"),
                 Search("ix_draft_personal_email_digest", "TenantId", "Protected.PersonalEmailDigest"),
-                Search("ix_draft_key_versions", "TenantId", EncryptionVersion, DigestVersion)
+                Search("ix_draft_key_versions", "TenantId", EncryptionVersion, DigestVersion),
+                // The unique indexes above are partial, so a search for closed or unmarked requests cannot use them.
+                Search("ix_draft_linked_employee", "TenantId", "LinkedEmployeeId", "IsDeleted"),
+                Search("ix_draft_linked_person", "TenantId", "LinkedPersonId", "IsDeleted")
             ],
             [HcmCollections.Employees] =
             [
@@ -36,7 +39,8 @@ internal static class HcmIndexes
                 Search("ix_employee_work_email", "TenantId", "WorkEmail"),
                 Search("ix_employee_date_of_birth_digest", "TenantId", "Protected.DateOfBirthDigest"),
                 Search("ix_employee_personal_email_digest", "TenantId", "Protected.PersonalEmailDigest"),
-                Search("ix_employee_key_versions", "TenantId", EncryptionVersion, DigestVersion)
+                Search("ix_employee_key_versions", "TenantId", EncryptionVersion, DigestVersion),
+                Search("ix_employee_person", "TenantId", "PersonId", "IsDeleted")
             ],
             [HcmCollections.EmploymentRecords] =
             [
@@ -44,7 +48,9 @@ internal static class HcmIndexes
                 Unique("ux_employment_open_position", new BsonDocument("IsOpen", true), "TenantId", "PositionId"),
                 ListInTurkish("ix_employment_list_tr"),
                 Search("ix_employment_status_start", "TenantId", "EmploymentStatus", "StartDate"),
-                Search("ix_employment_organization_unit", "TenantId", "OrganizationUnitId")
+                Search("ix_employment_organization_unit", "TenantId", "OrganizationUnitId"),
+                Search("ix_employment_employee", "TenantId", "EmployeeId", "IsDeleted"),
+                Search("ix_employment_position", "TenantId", "PositionId", "IsDeleted")
             ],
             [HcmCollections.ChangeHistory] =
             [
